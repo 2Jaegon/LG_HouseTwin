@@ -1,0 +1,381 @@
+{
+ "32LB650-stand": {
+  "file": "32LB650-stand.glb",
+  "bytes": 75944,
+  "sha256": "868ce22b044fd7fbdb0a360b25137138c3ab6e4b77094093e9a54612c199de74",
+  "extensionsUsed": [
+   "KHR_materials_clearcoat",
+   "KHR_materials_variants"
+  ],
+  "variants": [
+   "32LB650BES.AKRG"
+  ],
+  "materials": [
+   {
+    "name": "tv_back",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.02518685907125473,
+     0.02518685907125473,
+     0.028426039963960648,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "tv_chin",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.021219009533524513,
+     0.021219009533524513,
+     0.023153366521000862,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "tv_frame",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.011612244881689548,
+     0.011612244881689548,
+     0.012983032502233982,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "32LB650BES.AKRG__logo",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "tv_port",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.005181516520678997,
+     0.005181516520678997,
+     0.005605391692370176,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "tv_plate",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.023153366521000862,
+     0.023153366521000862,
+     0.026241222396492958,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "tv_screen",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.0030352699104696512,
+     0.0030352699104696512,
+     0.0033465358428657055,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "stand_dark",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.02518685907125473,
+     0.02518685907125473,
+     0.028426039963960648,
+     1
+    ],
+    "textured": false
+   }
+  ],
+  "images": [
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   }
+  ],
+  "nodes": [
+   {
+    "name": "BottomBand",
+    "primitives": [
+     {
+      "material": "tv_back",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -359.5,
+      31.2,
+      -40.05
+     ],
+     "max": [
+      359.5,
+      121.3,
+      20.0
+     ]
+    }
+   },
+   {
+    "name": "Chin",
+    "primitives": [
+     {
+      "material": "tv_chin",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -359.5,
+      31.2,
+      27.5
+     ],
+     "max": [
+      359.5,
+      49.0,
+      29.95
+     ]
+    }
+   },
+   {
+    "name": "FrontFrame",
+    "primitives": [
+     {
+      "material": "tv_frame",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -359.5,
+      31.2,
+      25.0
+     ],
+     "max": [
+      359.5,
+      456.0,
+      28.0
+     ]
+    }
+   },
+   {
+    "name": "Housing",
+    "primitives": [
+     {
+      "material": "tv_back",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -359.5,
+      31.2,
+      -11.11
+     ],
+     "max": [
+      359.5,
+      456.0,
+      25.5
+     ]
+    }
+   },
+   {
+    "name": "Joystick",
+    "primitives": [
+     {
+      "material": "tv_frame",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -19.05,
+      26.0,
+      0
+     ],
+     "max": [
+      17.85,
+      31.7,
+      24.3
+     ]
+    }
+   },
+   {
+    "name": "Logo",
+    "primitives": [
+     {
+      "material": "32LB650BES.AKRG__logo",
+      "variant_mappings": [
+       {
+        "material": "32LB650BES.AKRG__logo",
+        "variants": [
+         "32LB650BES.AKRG"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -10.3,
+      37.1,
+      30.0
+     ],
+     "max": [
+      9.7,
+      46.1,
+      30.0
+     ]
+    }
+   },
+   {
+    "name": "PortPanel",
+    "primitives": [
+     {
+      "material": "tv_port",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -74.4,
+      53.4,
+      -29.45
+     ],
+     "max": [
+      75.7,
+      107.2,
+      -28.05
+     ]
+    }
+   },
+   {
+    "name": "RearPlate",
+    "primitives": [
+     {
+      "material": "tv_plate",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -104.1,
+      31.2,
+      -41.05
+     ],
+     "max": [
+      104.1,
+      280.0,
+      -2.0
+     ]
+    }
+   },
+   {
+    "name": "Ribs",
+    "primitives": [
+     {
+      "material": "tv_back",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -300.0,
+      151.07,
+      -13.35
+     ],
+     "max": [
+      300.0,
+      410.5,
+      5.0
+     ]
+    }
+   },
+   {
+    "name": "Screen",
+    "primitives": [
+     {
+      "material": "tv_screen",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -357.8,
+      49.0,
+      25.0
+     ],
+     "max": [
+      357.8,
+      454.3,
+      28.0
+     ]
+    }
+   },
+   {
+    "name": "Stand",
+    "primitives": [
+     {
+      "material": "stand_dark",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -294.5,
+      0,
+      -90.0
+     ],
+     "max": [
+      294.5,
+      35.0,
+      90.0
+     ]
+    }
+   }
+  ],
+  "bbox_m": {
+   "min": [
+    -0.3595,
+    0,
+    -0.09
+   ],
+   "max": [
+    0.3595,
+    0.456,
+    0.09
+   ]
+  },
+  "size_mm": {
+   "x_w": 719.0,
+   "y_h": 456.0,
+   "z_d": 180.0
+  },
+  "cameras": 0,
+  "lights": 0,
+  "warnings": [],
+  "variant_check": {
+   "expected": [
+    "32LB650BES.AKRG"
+   ],
+   "names_and_order_match": true,
+   "index_of": {
+    "32LB650BES.AKRG": 0
+   },
+   "every_variant_has_mapping": true,
+   "material_per_variant": {
+    "32LB650BES.AKRG": [
+     "32LB650BES.AKRG__logo"
+    ]
+   }
+  }
+ }
+}

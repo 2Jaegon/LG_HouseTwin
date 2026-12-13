@@ -1,0 +1,218 @@
+{
+ "note": "site_test_values 는 시험용으로 만든 값이다. 공식값·현장 실측값이 아니다. 결과는 '적합 후보'가 최고이며 설치 승인이 아니다.",
+ "checker": "tools/modeling/air-purifier/install_check.py",
+ "geometry": {
+  "PLUS-1T-floor": {
+   "bbox_mm": {
+    "glb": [
+     343.0,
+     587.0,
+     342.96
+    ],
+    "spec": [
+     343.0,
+     587.0,
+     343.0
+    ],
+    "pass": true
+   },
+   "origin_bottom_centre": {
+    "min_y": 0,
+    "centre_x": 0.0,
+    "centre_z": 0.0,
+    "pass": true
+   },
+   "floor_contact": {
+    "parts_at_y0": [
+     "Base"
+    ],
+    "allowed": [
+     "Base"
+    ],
+    "pass": true
+   }
+  }
+ },
+ "results": {
+  "AS195DWWA": [
+   {
+    "case": "기준값 그대로",
+    "site_test_values": {
+     "space_w": 1000,
+     "space_d": 1000,
+     "wall_gap": 1200,
+     "top_height": 2300
+    },
+    "verdict": "적합 후보",
+    "expected": "적합 후보",
+    "items": []
+   },
+   {
+    "case": "자리 폭 = 제품 폭",
+    "site_test_values": {
+     "space_w": 343.0,
+     "space_d": 1000,
+     "wall_gap": 1200,
+     "top_height": 2300
+    },
+    "verdict": "적합 후보",
+    "expected": "적합 후보",
+    "items": []
+   },
+   {
+    "case": "자리 폭 = 제품 폭 -1",
+    "site_test_values": {
+     "space_w": 342.0,
+     "space_d": 1000,
+     "wall_gap": 1200,
+     "top_height": 2300
+    },
+    "verdict": "부적합",
+    "expected": "부적합",
+    "items": [
+     {
+      "result": "부적합",
+      "detail": "놓을 자리 폭(제품 폭) 342.0 < 343"
+     }
+    ]
+   },
+   {
+    "case": "자리 깊이 = 제품 깊이",
+    "site_test_values": {
+     "space_w": 1000,
+     "space_d": 343.0,
+     "wall_gap": 1200,
+     "top_height": 2300
+    },
+    "verdict": "적합 후보",
+    "expected": "적합 후보",
+    "items": []
+   },
+   {
+    "case": "자리 깊이 = 제품 깊이 -1",
+    "site_test_values": {
+     "space_w": 1000,
+     "space_d": 342.0,
+     "wall_gap": 1200,
+     "top_height": 2300
+    },
+    "verdict": "부적합",
+    "expected": "부적합",
+    "items": [
+     {
+      "result": "부적합",
+      "detail": "놓을 자리 깊이(제품 깊이) 342.0 < 343"
+     }
+    ]
+   },
+   {
+    "case": "위 공간 = 부스터 작동 높이",
+    "site_test_values": {
+     "space_w": 1000,
+     "space_d": 1000,
+     "wall_gap": 1200,
+     "top_height": 824
+    },
+    "verdict": "적합 후보",
+    "expected": "적합 후보",
+    "items": []
+   },
+   {
+    "case": "위 공간 = 부스터 작동 높이 -1",
+    "site_test_values": {
+     "space_w": 1000,
+     "space_d": 1000,
+     "wall_gap": 1200,
+     "top_height": 823
+    },
+    "verdict": "확인 필요",
+    "expected": "확인 필요",
+    "items": [
+     {
+      "result": "확인 필요",
+      "detail": "위 공간(클린부스터 작동 높이) 823 < 824 (부스터가 올라오면 닿을 수 있음)"
+     }
+    ]
+   },
+   {
+    "case": "위 공간 = 제품 높이 -1",
+    "site_test_values": {
+     "space_w": 1000,
+     "space_d": 1000,
+     "wall_gap": 1200,
+     "top_height": 586.0
+    },
+    "verdict": "부적합",
+    "expected": "부적합",
+    "items": [
+     {
+      "result": "부적합",
+      "detail": "위 공간(바닥에서 위 물건까지, 제품 높이) 586.0 < 587"
+     }
+    ]
+   },
+   {
+    "case": "벽 1000",
+    "site_test_values": {
+     "space_w": 1000,
+     "space_d": 1000,
+     "wall_gap": 1000,
+     "top_height": 2300
+    },
+    "verdict": "적합 후보",
+    "expected": "적합 후보",
+    "items": []
+   },
+   {
+    "case": "벽 999",
+    "site_test_values": {
+     "space_w": 1000,
+     "space_d": 1000,
+     "wall_gap": 999,
+     "top_height": 2300
+    },
+    "verdict": "확인 필요",
+    "expected": "확인 필요",
+    "items": [
+     {
+      "result": "확인 필요",
+      "detail": "벽까지 간격 999 < 1000 (설명서 권장 미만: 청정 능력 저하 가능)"
+     }
+    ]
+   },
+   {
+    "case": "벽 값 누락",
+    "site_test_values": {
+     "space_w": 1000,
+     "space_d": 1000,
+     "wall_gap": null,
+     "top_height": 2300
+    },
+    "verdict": "확인 필요",
+    "expected": "확인 필요",
+    "items": [
+     {
+      "result": "확인 필요",
+      "detail": "벽까지 간격: 현장 값 없음"
+     }
+    ]
+   }
+  ]
+ },
+ "expected_vs_actual_all_pass": true,
+ "expected_checks": {
+  "AS195DWWA": {
+   "기준값 그대로": true,
+   "자리 폭 = 제품 폭": true,
+   "자리 폭 = 제품 폭 -1": true,
+   "자리 깊이 = 제품 깊이": true,
+   "자리 깊이 = 제품 깊이 -1": true,
+   "위 공간 = 부스터 작동 높이": true,
+   "위 공간 = 부스터 작동 높이 -1": true,
+   "위 공간 = 제품 높이 -1": true,
+   "벽 1000": true,
+   "벽 999": true,
+   "벽 값 누락": true
+  }
+ }
+}

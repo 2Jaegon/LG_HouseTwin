@@ -1,0 +1,420 @@
+{
+ "updated": "2026-12-07",
+ "branch": "taeboshim",
+ "target_scope": {
+  "set_at": "2026-12-07",
+  "by": "사용자 확정: 추천안 20개 (\"추천안으로 확정\", 커밋 da0188b4), 제작 지시 \"제작 진행해\"",
+  "sku_count": 20,
+  "groups_file": "docs/modeling/air-purifier/targets.json"
+ },
+ "targets_json": {
+  "status": "done",
+  "completed_at": "2026-12-07",
+  "groups": [
+   "PLUS-2T",
+   "PLUS-1T",
+   "OBJET-M-2T",
+   "OBJET-M5-1T",
+   "HIT-360",
+   "AERO-HIT",
+   "AERO-BOOSTER",
+   "AERO-MINI",
+   "AERO-TOWER",
+   "WALLFIT-S",
+   "WALLFIT-L",
+   "AERO-FURNITURE",
+   "AERO-CATTOWER"
+  ],
+  "next": null,
+  "done_groups": [
+   "PLUS-2T",
+   "PLUS-1T",
+   "OBJET-M-2T",
+   "OBJET-M5-1T",
+   "HIT-360",
+   "AERO-HIT",
+   "AERO-BOOSTER",
+   "AERO-MINI",
+   "AERO-TOWER",
+   "WALLFIT-S",
+   "WALLFIT-L",
+   "AERO-FURNITURE",
+   "AERO-CATTOWER"
+  ]
+ },
+ "downloads": {
+  "status": "승인·저장 완료 (2026-12-07, A 설명서 14 + B 제품 사진 138 + C 생활 장면 20 = 172개, 59.8 MB)",
+  "dir": "_local/lge/air-purifier/",
+  "list": "_local/lge/air-purifier/downloads.json"
+ },
+ "pipeline": {
+  "status": "있음 (그룹 1 PLUS-2T 에서 정수기 것을 복사해 만듦)",
+  "dir": "tools/modeling/air-purifier/"
+ },
+ "canonical_layout": "models/lg/air-purifier/<family_id>/{source,web,metadata,references,qa,integration}",
+ "local_only": "_local/ (내려받은 LG 원문·PDF·사진, 전달 ZIP). Git에 넣지 않는다.",
+ "blockers": [],
+ "groups_done": {
+  "PLUS-2T": {
+   "version": "v01",
+   "completed_at": "2026-12-07",
+   "glbs": {
+    "PLUS-2T-floor.glb": {
+     "size_mm": [
+      376.0,
+      1073.0,
+      376.0
+     ],
+     "skus": [
+      "AS305DWWL",
+      "AS305DWWA",
+      "AS235DWSA"
+     ]
+    }
+   },
+   "max_dev_mm": 0.0,
+   "appearance": {
+    "AS305DWWL": 90,
+    "AS305DWWA": 90,
+    "AS235DWSA": 90
+   },
+   "install_tests": "통과",
+   "web_check": "브라우저 로더 검사 통과(바닥형 첫 그룹, 편집기 배치 미실시)",
+   "zips": [
+    "_local/dist/HouseTwin-LG-AirPurifier-PLUS-2T-web-v01.zip",
+    "_local/dist/HouseTwin-LG-AirPurifier-PLUS-2T-source-v01.zip"
+   ]
+  },
+  "PLUS-1T": {
+   "version": "v01",
+   "completed_at": "2026-12-07",
+   "glbs": {
+    "PLUS-1T-floor.glb": {
+     "size_mm": [
+      343.0,
+      587.0,
+      342.96
+     ],
+     "skus": [
+      "AS195DWWA"
+     ]
+    }
+   },
+   "max_dev_mm": 0.04,
+   "appearance": {
+    "AS195DWWA": 90
+   },
+   "install_tests": "통과",
+   "web_check": "GLB 검사로 대신함(통과) — 바닥형 브라우저 로더 검사는 PLUS-2T 에서 통과",
+   "zips": [
+    "_local/dist/HouseTwin-LG-AirPurifier-PLUS-1T-web-v01.zip",
+    "_local/dist/HouseTwin-LG-AirPurifier-PLUS-1T-source-v01.zip"
+   ]
+  },
+  "OBJET-M-2T": {
+   "version": "v01",
+   "completed_at": "2026-12-07",
+   "glbs": {
+    "OBJET-M-2T-floor.glb": {
+     "size_mm": [
+      377.0,
+      1100.0,
+      377.0
+     ],
+     "skus": [
+      "AS356NSMA",
+      "AS356NSLL"
+     ]
+    }
+   },
+   "max_dev_mm": 0.0,
+   "appearance": {
+    "AS356NSMA": 91,
+    "AS356NSLL": 91
+   },
+   "install_tests": "통과",
+   "web_check": "GLB 검사로 대신함(통과) — 바닥형 브라우저 로더 검사는 PLUS-2T 에서 통과",
+   "zips": [
+    "_local/dist/HouseTwin-LG-AirPurifier-OBJET-M-2T-web-v01.zip",
+    "_local/dist/HouseTwin-LG-AirPurifier-OBJET-M-2T-source-v01.zip"
+   ]
+  },
+  "OBJET-M5-1T": {
+   "version": "v01",
+   "completed_at": "2026-12-07",
+   "glbs": {
+    "OBJET-M5-1T-floor.glb": {
+     "size_mm": [
+      346.98,
+      612.0,
+      346.99
+     ],
+     "skus": [
+      "AS206NSHA"
+     ]
+    }
+   },
+   "max_dev_mm": 0.02,
+   "appearance": {
+    "AS206NSHA": 91
+   },
+   "install_tests": "통과",
+   "web_check": "GLB 검사로 대신함(통과) — 바닥형 브라우저 로더 검사는 PLUS-2T 에서 통과",
+   "zips": [
+    "_local/dist/HouseTwin-LG-AirPurifier-OBJET-M5-1T-web-v01.zip",
+    "_local/dist/HouseTwin-LG-AirPurifier-OBJET-M5-1T-source-v01.zip"
+   ]
+  },
+  "HIT-360": {
+   "version": "v01",
+   "completed_at": "2026-12-07",
+   "glbs": {
+    "HIT-360-floor.glb": {
+     "size_mm": [
+      315.0,
+      510.95,
+      315.02
+     ],
+     "skus": [
+      "AS156HWWC",
+      "AS186HWWL",
+      "AS186HWWA",
+      "AS156HWWL"
+     ]
+    }
+   },
+   "max_dev_mm": 0.05,
+   "appearance": {
+    "AS156HWWC": 90,
+    "AS186HWWL": 90,
+    "AS186HWWA": 90,
+    "AS156HWWL": 90
+   },
+   "install_tests": "통과",
+   "web_check": "PLUS-2T 기준 로더 검사 통과(바닥형 첫 그룹 브라우저 확인 재사용)",
+   "zips": [
+    "_local/dist/HouseTwin-LG-AirPurifier-HIT-360-web-v01.zip",
+    "_local/dist/HouseTwin-LG-AirPurifier-HIT-360-source-v01.zip"
+   ]
+  },
+  "AERO-HIT": {
+   "version": "v01",
+   "completed_at": "2026-12-07",
+   "glbs": {
+    "AERO-HIT-floor.glb": {
+     "size_mm": [
+      239.98,
+      499.95,
+      240.04
+     ],
+     "skus": [
+      "AS105GWJC"
+     ]
+    }
+   },
+   "max_dev_mm": 0.05,
+   "appearance": {
+    "AS105GWJC": 91
+   },
+   "install_tests": "통과",
+   "web_check": "PLUS-2T 기준 로더 검사 통과(바닥형 첫 그룹 브라우저 확인 재사용)",
+   "zips": [
+    "_local/dist/HouseTwin-LG-AirPurifier-AERO-HIT-web-v01.zip",
+    "_local/dist/HouseTwin-LG-AirPurifier-AERO-HIT-source-v01.zip"
+   ]
+  },
+  "AERO-BOOSTER": {
+   "version": "v01",
+   "completed_at": "2026-12-07",
+   "glbs": {
+    "AERO-BOOSTER-floor.glb": {
+     "size_mm": [
+      266.0,
+      997.0,
+      265.96
+     ],
+     "skus": [
+      "AS155GWDL"
+     ]
+    }
+   },
+   "max_dev_mm": 0.02,
+   "appearance": {
+    "AS155GWDL": 90
+   },
+   "install_tests": "통과",
+   "web_check": "PLUS-2T 기준 로더 검사 통과(바닥형 첫 그룹 브라우저 확인 재사용)",
+   "zips": [
+    "_local/dist/HouseTwin-LG-AirPurifier-AERO-BOOSTER-web-v01.zip",
+    "_local/dist/HouseTwin-LG-AirPurifier-AERO-BOOSTER-source-v01.zip"
+   ]
+  },
+  "AERO-MINI": {
+   "version": "v01",
+   "completed_at": "2026-12-07",
+   "glbs": {
+    "AERO-MINI-floor.glb": {
+     "size_mm": [
+      250.0,
+      360.0,
+      250.0
+     ],
+     "skus": [
+      "AS076MWHC"
+     ]
+    }
+   },
+   "max_dev_mm": 0.0,
+   "appearance": {
+    "AS076MWHC": 90
+   },
+   "install_tests": "통과",
+   "web_check": "PLUS-2T 기준 로더 검사 통과(바닥형 첫 그룹 브라우저 확인 재사용)",
+   "zips": [
+    "_local/dist/HouseTwin-LG-AirPurifier-AERO-MINI-web-v01.zip",
+    "_local/dist/HouseTwin-LG-AirPurifier-AERO-MINI-source-v01.zip"
+   ]
+  },
+  "AERO-TOWER": {
+   "version": "v01",
+   "completed_at": "2026-12-07",
+   "glbs": {
+    "AERO-TOWER-floor.glb": {
+     "size_mm": [
+      353.98,
+      1140.0,
+      353.99
+     ],
+     "skus": [
+      "FS065PSKA"
+     ]
+    }
+   },
+   "max_dev_mm": 0.02,
+   "appearance": {
+    "FS065PSKA": 90
+   },
+   "install_tests": "통과",
+   "web_check": "PLUS-2T 기준 로더 검사 통과(바닥형 첫 그룹 브라우저 확인 재사용)",
+   "zips": [
+    "_local/dist/HouseTwin-LG-AirPurifier-AERO-TOWER-web-v01.zip",
+    "_local/dist/HouseTwin-LG-AirPurifier-AERO-TOWER-source-v01.zip"
+   ]
+  },
+  "WALLFIT-S": {
+   "version": "v01",
+   "completed_at": "2026-12-07",
+   "glbs": {
+    "WALLFIT-S-perf-stand.glb": {
+     "size_mm": [
+      560.0,
+      624.0,
+      180.0
+     ],
+     "skus": [
+      "AS186LSAA"
+     ]
+    },
+    "WALLFIT-S-slat-stand.glb": {
+     "size_mm": [
+      560.0,
+      624.0,
+      180.0
+     ],
+     "skus": [
+      "AS185LGAA"
+     ]
+    }
+   },
+   "max_dev_mm": 0.0,
+   "appearance": {
+    "AS186LSAA": 90,
+    "AS185LGAA": 90
+   },
+   "install_tests": "통과",
+   "web_check": "브라우저 로더 검사 통과(스탠드형 첫 그룹, three r160, 2키 bbox·원점·variant OK), 편집기 배치 미실시",
+   "zips": [
+    "_local/dist/HouseTwin-LG-AirPurifier-WALLFIT-S-web-v01.zip",
+    "_local/dist/HouseTwin-LG-AirPurifier-WALLFIT-S-source-v01.zip"
+   ]
+  },
+  "WALLFIT-L": {
+   "version": "v01",
+   "completed_at": "2026-12-07",
+   "glbs": {
+    "WALLFIT-L-stand.glb": {
+     "size_mm": [
+      1011.0,
+      624.0,
+      180.0
+     ],
+     "skus": [
+      "AS356LSAA"
+     ]
+    }
+   },
+   "max_dev_mm": 0.0,
+   "appearance": {
+    "AS356LSAA": 90
+   },
+   "install_tests": "통과",
+   "web_check": "GLB 검사로 대신함(통과, 기준 WALLFIT-S 브라우저 로더 검사), 편집기 배치 미실시",
+   "zips": [
+    "_local/dist/HouseTwin-LG-AirPurifier-WALLFIT-L-web-v01.zip",
+    "_local/dist/HouseTwin-LG-AirPurifier-WALLFIT-L-source-v01.zip"
+   ]
+  },
+  "AERO-FURNITURE": {
+   "version": "v01",
+   "completed_at": "2026-12-07",
+   "glbs": {
+    "AERO-FURNITURE-floor.glb": {
+     "size_mm": [
+      409.98,
+      561.0,
+      409.99
+     ],
+     "skus": [
+      "AS065PWHA"
+     ]
+    }
+   },
+   "max_dev_mm": 0.02,
+   "appearance": {
+    "AS065PWHA": 90
+   },
+   "install_tests": "통과",
+   "web_check": "GLB 검사로 대신함(통과, 기준 PLUS-2T 브라우저 로더 검사), 편집기 배치 미실시",
+   "zips": [
+    "_local/dist/HouseTwin-LG-AirPurifier-AERO-FURNITURE-web-v01.zip",
+    "_local/dist/HouseTwin-LG-AirPurifier-AERO-FURNITURE-source-v01.zip"
+   ]
+  },
+  "AERO-CATTOWER": {
+   "version": "v01",
+   "completed_at": "2026-12-07",
+   "glbs": {
+    "AERO-CATTOWER-floor.glb": {
+     "size_mm": [
+      421.99,
+      799.99,
+      710.0
+     ],
+     "skus": [
+      "AS065CWHA"
+     ]
+    }
+   },
+   "max_dev_mm": 0.01,
+   "appearance": {
+    "AS065CWHA": 90
+   },
+   "install_tests": "통과",
+   "web_check": "GLB 로더 검사 통과(web_check_glb.py, 기준 PLUS-2T 브라우저 검사)",
+   "zips": [
+    "_local/dist/HouseTwin-LG-AirPurifier-AERO-CATTOWER-web-v01.zip",
+    "_local/dist/HouseTwin-LG-AirPurifier-AERO-CATTOWER-source-v01.zip"
+   ]
+  }
+ }
+}

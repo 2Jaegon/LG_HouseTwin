@@ -1,0 +1,106 @@
+{
+ "rubric": {
+  "silhouette": 30,
+  "burners": 25,
+  "controls_logo": 20,
+  "glass_frame_color": 15,
+  "side_lower": 10
+ },
+ "scorer": "Claude (AI) 눈 비교. 사람이 한 번 더 봐 주는 것을 권함. 90은 경계 통과",
+ "meaning": "외관 비교 점수이며 실물 치수·설치 정확도가 아니다",
+ "render": "최종 GLB를 Blender Cycles로 다시 불러와 렌더 (tools/modeling/induction/blender_render_qa.py)",
+ "skus": {
+  "BEF3ASMLE": {
+   "photos": {
+    "top": "BEF3ASMLE large-m01.jpg",
+    "oblique": "BEF3ASMLE large-m03.jpg",
+    "side": "BEF3ASMLE large-m04.jpg"
+   },
+   "renders": [
+    "qa/renders/BEF3ASMLE-top.png",
+    "qa/renders/BEF3ASMLE-oblique.png",
+    "qa/renders/BEF3ASMLE-side.png"
+   ],
+   "compare_images": [
+    "qa/compare/BEF3ASMLE-top-compare.jpg (전달 ZIP에만, 공식 사진 포함)",
+    "qa/compare/BEF3ASMLE-oblique-compare.jpg (전달 ZIP에만, 공식 사진 포함)",
+    "qa/compare/BEF3ASMLE-side-compare.jpg (전달 ZIP에만, 공식 사진 포함)"
+   ],
+   "items": {
+    "silhouette": {
+     "score": 28,
+     "max": 30,
+     "reason": "575×515 외곽·둥근 모서리(사진 추정 9.5 mm)·두께·하부 본체 비율이 위(m01)·옆(m04) 사진과 맞음. 렌더와 같은 해상도(1.06 px/mm)로 줄인 사진의 모서리 원호 맞춤 8.9·10.0 mm / 렌더 8.3·9.0 mm(비 1.08~1.11, BEI3AMBL-OE R6.5 의 1.11~1.16 과 같은 수준). 본체 윗단 플랜지·앞 모서리 작은 부품 일부 생략(-2). 사선 사진은 렌더 카메라보다 더 돌아간 구도라 사선 비교는 어림"
+    },
+    "burners": {
+     "score": 24,
+     "max": 25,
+     "reason": "와이드존 경계선 3줄·전/후면 + 표시·우측 18 cm 표시선 위치·길이가 위 사진과 맞음(사진값 그대로, 시험 인쇄 대조), 세로선이 가로선과 떨어진 모양도 같음. 표시선이 사진보다 밝음(우측 선 렌더 대비 56 / 사진 38, 공용 인쇄 재질 자체 반사 때문에 BEI3ASML-OE 처럼 더 낮추지 못함)(-1)"
+    },
+    "controls_logo": {
+     "score": 17,
+     "max": 20,
+     "reason": "WIDE 아이콘(상자·점 2개·글자·표시등)·LG 로고·전원·선택 상자 3개·빨간 7세그먼트·끓음 알림 블록·눈금 0~9·터보·타이머 10·자동 감지·일시 낮춤·*잠금·*Wi-Fi·ThinQ·경고 문구 위치와 크기가 사진과 같음(WIDE 말고는 BEI3ASMLOE 사진과 이동 0.25 mm 이하). 글자가 사진보다 밝음(렌더 대비 60~73 / 사진 33~50), LG 심볼 단순화, 유리 제작사 마크(SCHOTT CERAN) 뺌(-3)"
+    },
+    "glass_frame_color": {
+     "score": 13,
+     "max": 15,
+     "reason": "검은 유리 한 장(이음선 없음). 렌더 유리 중앙값 위 43(사진 41~44)·사선 48(사진 54)·옆 78(사진 70), BEI3ASML-OE 와 같은 차이. 매트라인 표면의 알갱이 결과 사진의 왼쪽 위 밝은 반사 그라데이션이 없음(-2) / 매트라인 글라스(PDP 색상 '무광블랙', 두 SKU 같음): 렌더용 바탕색. BEI3ASML-OE 값. 공식 사진 m01 두 SKU 바이트 동일, 유리 네 곳 중앙값 [48,71,31,40] 이 BEI3ASMLOE 사진과 같아 같은 바탕·metal 0.5·거칠기 0.45 (build-config color_measure)"
+    },
+    "side_lower": {
+     "score": 8,
+     "max": 10,
+     "reason": "오른쪽 옆 환기구 2묶음(13·10)·앞 고정부품·나사 표현이 옆 사진(m04)과 같은 배치. 슬롯이 사진보다 옅고 짧아 보임, 왼쪽 환기구는 오른쪽과 같다고 가정(-2)"
+    }
+   },
+   "total": 90,
+   "pass_90": true
+  },
+  "BEF3ASMLOE": {
+   "photos": {
+    "top": "BEF3ASMLOE large-m01.jpg",
+    "oblique": "BEF3ASMLOE large-m04.jpg",
+    "side": "BEF3ASMLOE large-m05.jpg"
+   },
+   "renders": [
+    "qa/renders/BEF3ASMLOE-top.png",
+    "qa/renders/BEF3ASMLOE-oblique.png",
+    "qa/renders/BEF3ASMLOE-side.png"
+   ],
+   "compare_images": [
+    "qa/compare/BEF3ASMLOE-top-compare.jpg (전달 ZIP에만, 공식 사진 포함)",
+    "qa/compare/BEF3ASMLOE-oblique-compare.jpg (전달 ZIP에만, 공식 사진 포함)",
+    "qa/compare/BEF3ASMLOE-side-compare.jpg (전달 ZIP에만, 공식 사진 포함)"
+   ],
+   "items": {
+    "silhouette": {
+     "score": 28,
+     "max": 30,
+     "reason": "575×515 외곽·둥근 모서리(사진 추정 9.5 mm)·두께·하부 본체 비율이 위(m01)·옆(m04) 사진과 맞음. 렌더와 같은 해상도(1.06 px/mm)로 줄인 사진의 모서리 원호 맞춤 8.9·10.0 mm / 렌더 8.3·9.0 mm(비 1.08~1.11, BEI3AMBL-OE R6.5 의 1.11~1.16 과 같은 수준). 본체 윗단 플랜지·앞 모서리 작은 부품 일부 생략(-2). 사선 사진은 렌더 카메라보다 더 돌아간 구도라 사선 비교는 어림"
+    },
+    "burners": {
+     "score": 24,
+     "max": 25,
+     "reason": "와이드존 경계선 3줄·전/후면 + 표시·우측 18 cm 표시선 위치·길이가 위 사진과 맞음(사진값 그대로, 시험 인쇄 대조), 세로선이 가로선과 떨어진 모양도 같음. 표시선이 사진보다 밝음(우측 선 렌더 대비 56 / 사진 38, 공용 인쇄 재질 자체 반사 때문에 BEI3ASML-OE 처럼 더 낮추지 못함)(-1)"
+    },
+    "controls_logo": {
+     "score": 17,
+     "max": 20,
+     "reason": "WIDE 아이콘(상자·점 2개·글자·표시등)·LG 로고·전원·선택 상자 3개·빨간 7세그먼트·끓음 알림 블록·눈금 0~9·터보·타이머 10·자동 감지·일시 낮춤·*잠금·*Wi-Fi·ThinQ·경고 문구 위치와 크기가 사진과 같음(WIDE 말고는 BEI3ASMLOE 사진과 이동 0.25 mm 이하). 글자가 사진보다 밝음(렌더 대비 60~73 / 사진 33~50), LG 심볼 단순화, 유리 제작사 마크(SCHOTT CERAN) 뺌(-3)"
+    },
+    "glass_frame_color": {
+     "score": 13,
+     "max": 15,
+     "reason": "검은 유리 한 장(이음선 없음). 렌더 유리 중앙값 위 43(사진 41~44)·사선 48(사진 54)·옆 78(사진 70), BEI3ASML-OE 와 같은 차이. 매트라인 표면의 알갱이 결과 사진의 왼쪽 위 밝은 반사 그라데이션이 없음(-2) / 매트라인 글라스(PDP 색상 '무광블랙', 두 SKU 같음): 렌더용 바탕색. BEI3ASML-OE 값. 공식 사진 m01 두 SKU 바이트 동일, 유리 네 곳 중앙값 [48,71,31,40] 이 BEI3ASMLOE 사진과 같아 같은 바탕·metal 0.5·거칠기 0.45 (build-config color_measure)"
+    },
+    "side_lower": {
+     "score": 8,
+     "max": 10,
+     "reason": "오른쪽 옆 환기구 2묶음(13·10)·앞 고정부품·나사 표현이 옆 사진(m04)과 같은 배치. 슬롯이 사진보다 옅고 짧아 보임, 왼쪽 환기구는 오른쪽과 같다고 가정(-2)"
+    }
+   },
+   "total": 90,
+   "pass_90": true
+  }
+ }
+}

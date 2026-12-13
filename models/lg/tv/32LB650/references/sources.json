@@ -1,0 +1,44 @@
+{
+ "family_id": "32LB650",
+ "checked_at": "2026-12-04",
+ "general": {
+  "PDP": "각 SKU product_url 의 사양표 \"크기/무게\"와 \"구성품\" (2026-12-03 조회)",
+  "manual_search": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=<model_name>&type=manual (판매 코드 ...ES/...EW 로는 결과 0건, model_name 으로 조회)",
+  "local_only": "내려받는 파일은 모두 _local/lge/tv/ (Git 제외)"
+ },
+ "manual_pages": {
+  "32LB650BENA": {
+   "edge": 1,
+   "stand": 1,
+   "wall": 1
+  },
+  "basis": "저장한 사용설명서 PDF(2쪽)에서 '가장자리에 걸치지'·'스탠드로 설치하기'·'벽걸이로 설치하기' 가 있는 쪽 (2026-12-04)"
+ },
+ "skus": [
+  {
+   "sku": "32LB650BES",
+   "full_code": "32LB650BES.AKRG",
+   "model_name": "32LB650BENA",
+   "product_url": "https://www.lge.co.kr/tvs/32lb650bena-stand",
+   "spec_checked_at": "2026-12-04",
+   "user_manual_pdf": {
+    "date": "2026.09.18",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=5QMvuif18TEexj5xgpqsw"
+   },
+   "install_quick_guide_pdf": {
+    "date": "2026.03.27",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=1HI61ykJM4IcryzuUsPdzQ"
+   },
+   "eguide_html": "http://kr.eguide.lgappstv.com/manual/w26_tv/w26_k07.html",
+   "gallery_dir": "https://www.lge.co.kr/kr/images/tvs/md10791858/gallery/",
+   "photos_used": {
+    "front": "32LB650BENA_large-m04.jpg",
+    "side": "32LB650BENA_large-m05.jpg",
+    "back": "32LB650BENA_large-m06.jpg",
+    "oblique": "32LB650BENA_large-m07.jpg"
+   },
+   "photo_note": "사진은 상세 페이지 갤러리(다른 SKU 폴더 md10791858 의 사진을 페이지가 씀). 레포에는 넣지 않고 _local/lge/tv/gallery 에만"
+  }
+ ],
+ "local_only": "PDF·사진 원본은 _local/ (Git·ZIP 제외)"
+}

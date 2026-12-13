@@ -1,0 +1,19 @@
+{
+ "models": {
+  "BEF3AMB4E": {
+   "file": "BEF3AMB4-E.glb",
+   "variant": "BEF3AMB4E.AKOR",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 575,
+    "h": 59,
+    "d": 515
+   }
+  }
+ },
+ "replaces": {
+  "BEF3AMB4E": "BEF3A-team-r1-5f524b.glb (기존 전달본) → BEF3AMB4-E.glb. 키·variant(BEF3AMB4E.AKOR)·layout·bbox_mm 는 그대로. 기존 BEF3A-team-r1-5f524b.glb 는 BEF3ASMLE 와 같이 쓰던 파일이다. BEF3ASMLE 도 BEF3ASML-E v01 로 바꾸면 이 파일을 쓰는 키가 없다(e0b686b 기준). 지울지는 웹개발자가 정한다"
+ },
+ "target": "apps/web/models/products/index.json 의 models 안 한 항목만 바꾼다. index.json 전체를 바꾸지 않는다",
+ "glb_copy_to": "apps/web/models/products/BEF3AMB4-E.glb"
+}

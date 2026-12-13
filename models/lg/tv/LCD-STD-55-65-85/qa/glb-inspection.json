@@ -1,0 +1,1920 @@
+{
+ "LCD-STD-55-65-85-55-stand": {
+  "file": "LCD-STD-55-65-85-55-stand.glb",
+  "bytes": 78996,
+  "sha256": "4c5d3a6609a1d666b15c60528c9ce2de7cf10c3aaba4b65ffc77f9357ce6ebaf",
+  "extensionsUsed": [
+   "KHR_materials_clearcoat",
+   "KHR_materials_variants"
+  ],
+  "variants": [
+   "55NU850BES.AKRG"
+  ],
+  "materials": [
+   {
+    "name": "tv_back",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.02518685907125473,
+     0.02518685907125473,
+     0.028426039963960648,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "tv_chin",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.021219009533524513,
+     0.021219009533524513,
+     0.023153366521000862,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "tv_frame",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.011612244881689548,
+     0.011612244881689548,
+     0.012983032502233982,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "55NU850BES.AKRG__logo",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "tv_port",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.005181516520678997,
+     0.005181516520678997,
+     0.005605391692370176,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "tv_plate",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.023153366521000862,
+     0.023153366521000862,
+     0.026241222396492958,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "tv_screen",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.0030352699104696512,
+     0.0030352699104696512,
+     0.0033465358428657055,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "stand_dark",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.02518685907125473,
+     0.02518685907125473,
+     0.028426039963960648,
+     1
+    ],
+    "textured": false
+   }
+  ],
+  "images": [
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   }
+  ],
+  "nodes": [
+   {
+    "name": "BottomBand",
+    "primitives": [
+     {
+      "material": "tv_back",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -614.0,
+      65.0,
+      -31.6
+     ],
+     "max": [
+      614.0,
+      196.3,
+      27.1
+     ]
+    }
+   },
+   {
+    "name": "Chin",
+    "primitives": [
+     {
+      "material": "tv_chin",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -614.0,
+      65.0,
+      36.2
+     ],
+     "max": [
+      614.0,
+      83.5,
+      38.2
+     ]
+    }
+   },
+   {
+    "name": "FrontFrame",
+    "primitives": [
+     {
+      "material": "tv_frame",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -614.0,
+      65.0,
+      33.7
+     ],
+     "max": [
+      614.0,
+      776.0,
+      36.7
+     ]
+    }
+   },
+   {
+    "name": "Housing",
+    "primitives": [
+     {
+      "material": "tv_back",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -614.0,
+      65.0,
+      1.7
+     ],
+     "max": [
+      614.0,
+      776.0,
+      34.2
+     ]
+    }
+   },
+   {
+    "name": "Joystick",
+    "primitives": [
+     {
+      "material": "tv_frame",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -194.95,
+      61.0,
+      8.7
+     ],
+     "max": [
+      -157.65,
+      65.5,
+      33.0
+     ]
+    }
+   },
+   {
+    "name": "Logo",
+    "primitives": [
+     {
+      "material": "55NU850BES.AKRG__logo",
+      "variant_mappings": [
+       {
+        "material": "55NU850BES.AKRG__logo",
+        "variants": [
+         "55NU850BES.AKRG"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      575.5,
+      69.75,
+      38.25
+     ],
+     "max": [
+      607.5,
+      78.75,
+      38.25
+     ]
+    }
+   },
+   {
+    "name": "PortPanel",
+    "primitives": [
+     {
+      "material": "tv_port",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -213.0,
+      79.0,
+      -21.0
+     ],
+     "max": [
+      -110.5,
+      170.0,
+      -19.6
+     ]
+    }
+   },
+   {
+    "name": "RearPlate",
+    "primitives": [
+     {
+      "material": "tv_plate",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -216.0,
+      65.0,
+      -32.6
+     ],
+     "max": [
+      216.0,
+      522.9,
+      6.7
+     ]
+    }
+   },
+   {
+    "name": "Ribs",
+    "primitives": [
+     {
+      "material": "tv_back",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -533.9,
+      211.61,
+      -5.5
+     ],
+     "max": [
+      533.9,
+      685.49,
+      2.2
+     ]
+    }
+   },
+   {
+    "name": "Screen",
+    "primitives": [
+     {
+      "material": "tv_screen",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -612.0,
+      83.5,
+      33.7
+     ],
+     "max": [
+      612.0,
+      774.0,
+      36.7
+     ]
+    }
+   },
+   {
+    "name": "Stand",
+    "primitives": [
+     {
+      "material": "stand_dark",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -494.5,
+      0,
+      -115.0
+     ],
+     "max": [
+      494.5,
+      67.0,
+      115.0
+     ]
+    }
+   }
+  ],
+  "bbox_m": {
+   "min": [
+    -0.614,
+    0,
+    -0.115
+   ],
+   "max": [
+    0.614,
+    0.776,
+    0.115
+   ]
+  },
+  "size_mm": {
+   "x_w": 1228.0,
+   "y_h": 776.0,
+   "z_d": 230.0
+  },
+  "cameras": 0,
+  "lights": 0,
+  "warnings": [],
+  "variant_check": {
+   "expected": [
+    "55NU850BES.AKRG"
+   ],
+   "names_and_order_match": true,
+   "index_of": {
+    "55NU850BES.AKRG": 0
+   },
+   "every_variant_has_mapping": true,
+   "material_per_variant": {
+    "55NU850BES.AKRG": [
+     "55NU850BES.AKRG__logo"
+    ]
+   }
+  }
+ },
+ "LCD-STD-55-65-85-65-stand": {
+  "file": "LCD-STD-55-65-85-65-stand.glb",
+  "bytes": 86244,
+  "sha256": "c6482c426b38224d9a23ea2fe06b6a5e4730e760f89424ac26e8cb29a66e33e2",
+  "extensionsUsed": [
+   "KHR_materials_clearcoat",
+   "KHR_materials_variants"
+  ],
+  "variants": [
+   "65NU850BES.AKRG",
+   "65QNED8MBES.AKRG",
+   "65QNED65BBS.AKRG"
+  ],
+  "materials": [
+   {
+    "name": "tv_back",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.02518685907125473,
+     0.02518685907125473,
+     0.028426039963960648,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "tv_chin",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.021219009533524513,
+     0.021219009533524513,
+     0.023153366521000862,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "tv_frame",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.011612244881689548,
+     0.011612244881689548,
+     0.012983032502233982,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "65NU850BES.AKRG__logo",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "65QNED8MBES.AKRG__logo",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "65QNED65BBS.AKRG__logo",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "tv_port",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.005181516520678997,
+     0.005181516520678997,
+     0.005605391692370176,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "tv_plate",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.023153366521000862,
+     0.023153366521000862,
+     0.026241222396492958,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "tv_screen",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.0030352699104696512,
+     0.0030352699104696512,
+     0.0033465358428657055,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "stand_dark",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.02518685907125473,
+     0.02518685907125473,
+     0.028426039963960648,
+     1
+    ],
+    "textured": false
+   }
+  ],
+  "images": [
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   },
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   }
+  ],
+  "nodes": [
+   {
+    "name": "BottomBand",
+    "primitives": [
+     {
+      "material": "tv_back",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -723.5,
+      67.0,
+      -35.6
+     ],
+     "max": [
+      723.5,
+      198.2,
+      23.6
+     ]
+    }
+   },
+   {
+    "name": "Chin",
+    "primitives": [
+     {
+      "material": "tv_chin",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -723.5,
+      67.0,
+      32.2
+     ],
+     "max": [
+      723.5,
+      86.0,
+      34.2
+     ]
+    }
+   },
+   {
+    "name": "FrontFrame",
+    "primitives": [
+     {
+      "material": "tv_frame",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -723.5,
+      67.0,
+      29.7
+     ],
+     "max": [
+      723.5,
+      901.0,
+      32.7
+     ]
+    }
+   },
+   {
+    "name": "Housing",
+    "primitives": [
+     {
+      "material": "tv_back",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -723.5,
+      67.0,
+      -2.1
+     ],
+     "max": [
+      723.5,
+      901.0,
+      30.2
+     ]
+    }
+   },
+   {
+    "name": "Joystick",
+    "primitives": [
+     {
+      "material": "tv_frame",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -194.3,
+      63.0,
+      4.7
+     ],
+     "max": [
+      -157.3,
+      67.5,
+      29.0
+     ]
+    }
+   },
+   {
+    "name": "Logo",
+    "primitives": [
+     {
+      "material": "65NU850BES.AKRG__logo",
+      "variant_mappings": [
+       {
+        "material": "65NU850BES.AKRG__logo",
+        "variants": [
+         "65NU850BES.AKRG"
+        ]
+       },
+       {
+        "material": "65QNED8MBES.AKRG__logo",
+        "variants": [
+         "65QNED8MBES.AKRG"
+        ]
+       },
+       {
+        "material": "65QNED65BBS.AKRG__logo",
+        "variants": [
+         "65QNED65BBS.AKRG"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      685.0,
+      72.0,
+      34.25
+     ],
+     "max": [
+      717.0,
+      81.0,
+      34.25
+     ]
+    }
+   },
+   {
+    "name": "PortPanel",
+    "primitives": [
+     {
+      "material": "tv_port",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -212.9,
+      80.5,
+      -25.0
+     ],
+     "max": [
+      -110.9,
+      172.0,
+      -23.6
+     ]
+    }
+   },
+   {
+    "name": "RearPlate",
+    "primitives": [
+     {
+      "material": "tv_plate",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -215.9,
+      67.0,
+      -36.6
+     ],
+     "max": [
+      215.9,
+      523.3,
+      2.7
+     ]
+    }
+   },
+   {
+    "name": "Ribs",
+    "primitives": [
+     {
+      "material": "tv_back",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -646.8,
+      198.99,
+      -11.1
+     ],
+     "max": [
+      646.8,
+      847.21,
+      -1.6
+     ]
+    }
+   },
+   {
+    "name": "Screen",
+    "primitives": [
+     {
+      "material": "tv_screen",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -721.5,
+      86.0,
+      29.7
+     ],
+     "max": [
+      721.5,
+      899.0,
+      32.7
+     ]
+    }
+   },
+   {
+    "name": "Stand",
+    "primitives": [
+     {
+      "material": "stand_dark",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -592.5,
+      0,
+      -134.5
+     ],
+     "max": [
+      592.5,
+      69.0,
+      134.5
+     ]
+    }
+   }
+  ],
+  "bbox_m": {
+   "min": [
+    -0.7235,
+    0,
+    -0.1345
+   ],
+   "max": [
+    0.7235,
+    0.901,
+    0.1345
+   ]
+  },
+  "size_mm": {
+   "x_w": 1447.0,
+   "y_h": 901.0,
+   "z_d": 269.0
+  },
+  "cameras": 0,
+  "lights": 0,
+  "warnings": [],
+  "variant_check": {
+   "expected": [
+    "65NU850BES.AKRG",
+    "65QNED8MBES.AKRG",
+    "65QNED65BBS.AKRG"
+   ],
+   "names_and_order_match": true,
+   "index_of": {
+    "65NU850BES.AKRG": 0,
+    "65QNED8MBES.AKRG": 1,
+    "65QNED65BBS.AKRG": 2
+   },
+   "every_variant_has_mapping": true,
+   "material_per_variant": {
+    "65NU850BES.AKRG": [
+     "65NU850BES.AKRG__logo"
+    ],
+    "65QNED8MBES.AKRG": [
+     "65QNED8MBES.AKRG__logo"
+    ],
+    "65QNED65BBS.AKRG": [
+     "65QNED65BBS.AKRG__logo"
+    ]
+   }
+  }
+ },
+ "LCD-STD-55-65-85-65-wall": {
+  "file": "LCD-STD-55-65-85-65-wall.glb",
+  "bytes": 71600,
+  "sha256": "ac7d66a86844e5aa94ce97105830d79cea8de4b27c17f2a650c39804378bfb16",
+  "extensionsUsed": [
+   "KHR_materials_clearcoat",
+   "KHR_materials_variants"
+  ],
+  "variants": [
+   "65NU850BEW.AKRG",
+   "65QNED8MBEW.AKRG"
+  ],
+  "materials": [
+   {
+    "name": "tv_back",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.02518685907125473,
+     0.02518685907125473,
+     0.028426039963960648,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "tv_chin",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.021219009533524513,
+     0.021219009533524513,
+     0.023153366521000862,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "tv_frame",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.011612244881689548,
+     0.011612244881689548,
+     0.012983032502233982,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "65NU850BEW.AKRG__logo",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "65QNED8MBEW.AKRG__logo",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "tv_port",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.005181516520678997,
+     0.005181516520678997,
+     0.005605391692370176,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "tv_plate",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.023153366521000862,
+     0.023153366521000862,
+     0.026241222396492958,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "tv_screen",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.0030352699104696512,
+     0.0030352699104696512,
+     0.0033465358428657055,
+     1
+    ],
+    "textured": false
+   }
+  ],
+  "images": [
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   },
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   }
+  ],
+  "nodes": [
+   {
+    "name": "BottomBand",
+    "primitives": [
+     {
+      "material": "tv_back",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -723.5,
+      4.0,
+      -34.4
+     ],
+     "max": [
+      723.5,
+      135.2,
+      24.8
+     ]
+    }
+   },
+   {
+    "name": "Chin",
+    "primitives": [
+     {
+      "material": "tv_chin",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -723.5,
+      4.0,
+      33.4
+     ],
+     "max": [
+      723.5,
+      23.0,
+      35.4
+     ]
+    }
+   },
+   {
+    "name": "FrontFrame",
+    "primitives": [
+     {
+      "material": "tv_frame",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -723.5,
+      4.0,
+      30.9
+     ],
+     "max": [
+      723.5,
+      838.0,
+      33.9
+     ]
+    }
+   },
+   {
+    "name": "Housing",
+    "primitives": [
+     {
+      "material": "tv_back",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -723.5,
+      4.0,
+      -0.9
+     ],
+     "max": [
+      723.5,
+      838.0,
+      31.4
+     ]
+    }
+   },
+   {
+    "name": "Joystick",
+    "primitives": [
+     {
+      "material": "tv_frame",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -194.3,
+      0,
+      5.9
+     ],
+     "max": [
+      -157.3,
+      4.5,
+      30.2
+     ]
+    }
+   },
+   {
+    "name": "Logo",
+    "primitives": [
+     {
+      "material": "65NU850BEW.AKRG__logo",
+      "variant_mappings": [
+       {
+        "material": "65NU850BEW.AKRG__logo",
+        "variants": [
+         "65NU850BEW.AKRG"
+        ]
+       },
+       {
+        "material": "65QNED8MBEW.AKRG__logo",
+        "variants": [
+         "65QNED8MBEW.AKRG"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      685.0,
+      9.0,
+      35.45
+     ],
+     "max": [
+      717.0,
+      18.0,
+      35.45
+     ]
+    }
+   },
+   {
+    "name": "PortPanel",
+    "primitives": [
+     {
+      "material": "tv_port",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -212.9,
+      17.5,
+      -23.8
+     ],
+     "max": [
+      -110.9,
+      109.0,
+      -22.4
+     ]
+    }
+   },
+   {
+    "name": "RearPlate",
+    "primitives": [
+     {
+      "material": "tv_plate",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -215.9,
+      4.0,
+      -35.4
+     ],
+     "max": [
+      215.9,
+      460.3,
+      3.9
+     ]
+    }
+   },
+   {
+    "name": "Ribs",
+    "primitives": [
+     {
+      "material": "tv_back",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -646.8,
+      135.99,
+      -9.9
+     ],
+     "max": [
+      646.8,
+      784.21,
+      -0.4
+     ]
+    }
+   },
+   {
+    "name": "Screen",
+    "primitives": [
+     {
+      "material": "tv_screen",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -721.5,
+      23.0,
+      30.9
+     ],
+     "max": [
+      721.5,
+      836.0,
+      33.9
+     ]
+    }
+   }
+  ],
+  "bbox_m": {
+   "min": [
+    -0.7235,
+    0,
+    -0.0354
+   ],
+   "max": [
+    0.7235,
+    0.838,
+    0.03545
+   ]
+  },
+  "size_mm": {
+   "x_w": 1447.0,
+   "y_h": 838.0,
+   "z_d": 70.85
+  },
+  "cameras": 0,
+  "lights": 0,
+  "warnings": [],
+  "variant_check": {
+   "expected": [
+    "65NU850BEW.AKRG",
+    "65QNED8MBEW.AKRG"
+   ],
+   "names_and_order_match": true,
+   "index_of": {
+    "65NU850BEW.AKRG": 0,
+    "65QNED8MBEW.AKRG": 1
+   },
+   "every_variant_has_mapping": true,
+   "material_per_variant": {
+    "65NU850BEW.AKRG": [
+     "65NU850BEW.AKRG__logo"
+    ],
+    "65QNED8MBEW.AKRG": [
+     "65QNED8MBEW.AKRG__logo"
+    ]
+   }
+  }
+ },
+ "LCD-STD-55-65-85-85-stand": {
+  "file": "LCD-STD-55-65-85-85-stand.glb",
+  "bytes": 85388,
+  "sha256": "a412a0890cfdc9f8103251c2cc3376f170807c3ab6eefd0814ab1d09df00b887",
+  "extensionsUsed": [
+   "KHR_materials_clearcoat",
+   "KHR_materials_variants"
+  ],
+  "variants": [
+   "85QNED8MBES.AKRG"
+  ],
+  "materials": [
+   {
+    "name": "tv_back",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.02518685907125473,
+     0.02518685907125473,
+     0.028426039963960648,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "tv_chin",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.021219009533524513,
+     0.021219009533524513,
+     0.023153366521000862,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "tv_frame",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.011612244881689548,
+     0.011612244881689548,
+     0.012983032502233982,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "85QNED8MBES.AKRG__logo",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "tv_port",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.005181516520678997,
+     0.005181516520678997,
+     0.005605391692370176,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "tv_plate",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.023153366521000862,
+     0.023153366521000862,
+     0.026241222396492958,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "tv_screen",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.0030352699104696512,
+     0.0030352699104696512,
+     0.0033465358428657055,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "stand_dark",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.02518685907125473,
+     0.02518685907125473,
+     0.028426039963960648,
+     1
+    ],
+    "textured": false
+   }
+  ],
+  "images": [
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   }
+  ],
+  "nodes": [
+   {
+    "name": "BottomBand",
+    "primitives": [
+     {
+      "material": "tv_back",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -945.0,
+      64.0,
+      -30.9
+     ],
+     "max": [
+      945.0,
+      305.0,
+      28.4
+     ]
+    }
+   },
+   {
+    "name": "Chin",
+    "primitives": [
+     {
+      "material": "tv_chin",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -945.0,
+      64.0,
+      38.5
+     ],
+     "max": [
+      945.0,
+      83.5,
+      40.5
+     ]
+    }
+   },
+   {
+    "name": "FrontFrame",
+    "primitives": [
+     {
+      "material": "tv_frame",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -945.0,
+      64.0,
+      36.0
+     ],
+     "max": [
+      945.0,
+      1148.0,
+      39.0
+     ]
+    }
+   },
+   {
+    "name": "Housing",
+    "primitives": [
+     {
+      "material": "tv_back",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -945.0,
+      64.0,
+      2.7
+     ],
+     "max": [
+      945.0,
+      1148.0,
+      36.5
+     ]
+    }
+   },
+   {
+    "name": "Joystick",
+    "primitives": [
+     {
+      "material": "tv_frame",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -408.15,
+      60.0,
+      11.0
+     ],
+     "max": [
+      -373.25,
+      64.5,
+      35.3
+     ]
+    }
+   },
+   {
+    "name": "Logo",
+    "primitives": [
+     {
+      "material": "85QNED8MBES.AKRG__logo",
+      "variant_mappings": [
+       {
+        "material": "85QNED8MBES.AKRG__logo",
+        "variants": [
+         "85QNED8MBES.AKRG"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      906.5,
+      69.25,
+      40.55
+     ],
+     "max": [
+      938.5,
+      78.25,
+      40.55
+     ]
+    }
+   },
+   {
+    "name": "PortPanel",
+    "primitives": [
+     {
+      "material": "tv_port",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -427.8,
+      79.0,
+      -20.3
+     ],
+     "max": [
+      -325.5,
+      170.5,
+      -18.9
+     ]
+    }
+   },
+   {
+    "name": "RearPlate",
+    "primitives": [
+     {
+      "material": "tv_plate",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -430.8,
+      64.0,
+      -31.9
+     ],
+     "max": [
+      430.8,
+      666.4,
+      9.0
+     ]
+    }
+   },
+   {
+    "name": "Ribs",
+    "primitives": [
+     {
+      "material": "tv_back",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -867.4,
+      337.11,
+      -6.4
+     ],
+     "max": [
+      867.4,
+      1089.99,
+      3.2
+     ]
+    }
+   },
+   {
+    "name": "Screen",
+    "primitives": [
+     {
+      "material": "tv_screen",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -943.0,
+      83.5,
+      36.0
+     ],
+     "max": [
+      943.0,
+      1146.0,
+      39.0
+     ]
+    }
+   },
+   {
+    "name": "Stand",
+    "primitives": [
+     {
+      "material": "stand_dark",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -782.5,
+      0,
+      -181.0
+     ],
+     "max": [
+      782.5,
+      66.0,
+      181.0
+     ]
+    }
+   }
+  ],
+  "bbox_m": {
+   "min": [
+    -0.945,
+    0,
+    -0.181
+   ],
+   "max": [
+    0.945,
+    1.148,
+    0.181
+   ]
+  },
+  "size_mm": {
+   "x_w": 1890.0,
+   "y_h": 1148.0,
+   "z_d": 362.0
+  },
+  "cameras": 0,
+  "lights": 0,
+  "warnings": [],
+  "variant_check": {
+   "expected": [
+    "85QNED8MBES.AKRG"
+   ],
+   "names_and_order_match": true,
+   "index_of": {
+    "85QNED8MBES.AKRG": 0
+   },
+   "every_variant_has_mapping": true,
+   "material_per_variant": {
+    "85QNED8MBES.AKRG": [
+     "85QNED8MBES.AKRG__logo"
+    ]
+   }
+  }
+ },
+ "LCD-STD-55-65-85-85-wall": {
+  "file": "LCD-STD-55-65-85-85-wall.glb",
+  "bytes": 75824,
+  "sha256": "ed22e950855d857a67374b8043040f8ff110f2ac2812bf5efbb4edb658e3f5cb",
+  "extensionsUsed": [
+   "KHR_materials_clearcoat",
+   "KHR_materials_variants"
+  ],
+  "variants": [
+   "85NU850BEW.AKRG",
+   "85QNED8MBEW.AKRG"
+  ],
+  "materials": [
+   {
+    "name": "tv_back",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.02518685907125473,
+     0.02518685907125473,
+     0.028426039963960648,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "tv_chin",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.021219009533524513,
+     0.021219009533524513,
+     0.023153366521000862,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "tv_frame",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.011612244881689548,
+     0.011612244881689548,
+     0.012983032502233982,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "85NU850BEW.AKRG__logo",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "85QNED8MBEW.AKRG__logo",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "tv_port",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.005181516520678997,
+     0.005181516520678997,
+     0.005605391692370176,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "tv_plate",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.023153366521000862,
+     0.023153366521000862,
+     0.026241222396492958,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "tv_screen",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.0030352699104696512,
+     0.0030352699104696512,
+     0.0033465358428657055,
+     1
+    ],
+    "textured": false
+   }
+  ],
+  "images": [
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   },
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   }
+  ],
+  "nodes": [
+   {
+    "name": "BottomBand",
+    "primitives": [
+     {
+      "material": "tv_back",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -945.0,
+      4.0,
+      -35.2
+     ],
+     "max": [
+      945.0,
+      245.0,
+      24.1
+     ]
+    }
+   },
+   {
+    "name": "Chin",
+    "primitives": [
+     {
+      "material": "tv_chin",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -945.0,
+      4.0,
+      34.2
+     ],
+     "max": [
+      945.0,
+      23.5,
+      36.2
+     ]
+    }
+   },
+   {
+    "name": "FrontFrame",
+    "primitives": [
+     {
+      "material": "tv_frame",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -945.0,
+      4.0,
+      31.7
+     ],
+     "max": [
+      945.0,
+      1088.0,
+      34.7
+     ]
+    }
+   },
+   {
+    "name": "Housing",
+    "primitives": [
+     {
+      "material": "tv_back",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -945.0,
+      4.0,
+      -1.6
+     ],
+     "max": [
+      945.0,
+      1088.0,
+      32.2
+     ]
+    }
+   },
+   {
+    "name": "Joystick",
+    "primitives": [
+     {
+      "material": "tv_frame",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -408.15,
+      0,
+      6.7
+     ],
+     "max": [
+      -373.25,
+      4.5,
+      31.0
+     ]
+    }
+   },
+   {
+    "name": "Logo",
+    "primitives": [
+     {
+      "material": "85NU850BEW.AKRG__logo",
+      "variant_mappings": [
+       {
+        "material": "85NU850BEW.AKRG__logo",
+        "variants": [
+         "85NU850BEW.AKRG"
+        ]
+       },
+       {
+        "material": "85QNED8MBEW.AKRG__logo",
+        "variants": [
+         "85QNED8MBEW.AKRG"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      906.5,
+      9.25,
+      36.25
+     ],
+     "max": [
+      938.5,
+      18.25,
+      36.25
+     ]
+    }
+   },
+   {
+    "name": "PortPanel",
+    "primitives": [
+     {
+      "material": "tv_port",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -427.8,
+      19.0,
+      -24.6
+     ],
+     "max": [
+      -325.5,
+      110.5,
+      -23.2
+     ]
+    }
+   },
+   {
+    "name": "RearPlate",
+    "primitives": [
+     {
+      "material": "tv_plate",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -430.8,
+      4.0,
+      -36.2
+     ],
+     "max": [
+      430.8,
+      606.4,
+      4.7
+     ]
+    }
+   },
+   {
+    "name": "Ribs",
+    "primitives": [
+     {
+      "material": "tv_back",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -867.4,
+      277.11,
+      -10.7
+     ],
+     "max": [
+      867.4,
+      1029.99,
+      -1.1
+     ]
+    }
+   },
+   {
+    "name": "Screen",
+    "primitives": [
+     {
+      "material": "tv_screen",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -943.0,
+      23.5,
+      31.7
+     ],
+     "max": [
+      943.0,
+      1086.0,
+      34.7
+     ]
+    }
+   }
+  ],
+  "bbox_m": {
+   "min": [
+    -0.945,
+    0,
+    -0.0362
+   ],
+   "max": [
+    0.945,
+    1.088,
+    0.03625
+   ]
+  },
+  "size_mm": {
+   "x_w": 1890.0,
+   "y_h": 1088.0,
+   "z_d": 72.45
+  },
+  "cameras": 0,
+  "lights": 0,
+  "warnings": [],
+  "variant_check": {
+   "expected": [
+    "85NU850BEW.AKRG",
+    "85QNED8MBEW.AKRG"
+   ],
+   "names_and_order_match": true,
+   "index_of": {
+    "85NU850BEW.AKRG": 0,
+    "85QNED8MBEW.AKRG": 1
+   },
+   "every_variant_has_mapping": true,
+   "material_per_variant": {
+    "85NU850BEW.AKRG": [
+     "85NU850BEW.AKRG__logo"
+    ],
+    "85QNED8MBEW.AKRG": [
+     "85QNED8MBEW.AKRG__logo"
+    ]
+   }
+  }
+ }
+}

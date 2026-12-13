@@ -1,0 +1,370 @@
+{
+ "STAND-WS513-stand": {
+  "file": "STAND-WS513-stand.glb",
+  "bytes": 626320,
+  "sha256": "984b20684f752cd89e6029c86f84b16c615fb508e62117db1ee51df75bafd1ce",
+  "extensionsUsed": [
+   "KHR_materials_variants"
+  ],
+  "variants": [
+   "WS513SH.AKOR"
+  ],
+  "materials": [
+   {
+    "name": "wp_back_beige",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.5647115111351013,
+     0.5149176716804504,
+     0.4677838087081909,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "wp_body_white",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.7605245113372803,
+     0.7605245113372803,
+     0.7605245113372803,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "wp_faucet",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.4910208582878113,
+     0.4910208582878113,
+     0.5028864741325378,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "wp_print_faucet_win",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "wp_print_head",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "wp_print_ribs",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "wp_plinth",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.6583748459815979,
+     0.6583748459815979,
+     0.6583748459815979,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "wp_print_grille",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "wp_nozzle",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.42869049310684204,
+     0.43965718150138855,
+     0.4564110338687897,
+     1
+    ],
+    "textured": false
+   }
+  ],
+  "images": [
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   },
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   },
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   },
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   }
+  ],
+  "nodes": [
+   {
+    "name": "BackPanel",
+    "primitives": [
+     {
+      "material": "wp_back_beige",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -175.0,
+      738.0,
+      146.5
+     ],
+     "max": [
+      175.0,
+      1026.0,
+      147.5
+     ]
+    }
+   },
+   {
+    "name": "Body",
+    "primitives": [
+     {
+      "material": "wp_body_white",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -180.0,
+      20.0,
+      -231.0
+     ],
+     "max": [
+      180.0,
+      1257.0,
+      231.0
+     ]
+    }
+   },
+   {
+    "name": "Faucets",
+    "primitives": [
+     {
+      "material": "wp_faucet",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -115.0,
+      897.0,
+      147.5
+     ],
+     "max": [
+      115.0,
+      986.0,
+      172.5
+     ]
+    }
+   },
+   {
+    "name": "FaucetWinL",
+    "primitives": [
+     {
+      "material": "wp_print_faucet_win",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -115.0,
+      897.0,
+      172.55
+     ],
+     "max": [
+      -61.0,
+      986.0,
+      172.55
+     ]
+    }
+   },
+   {
+    "name": "FaucetWinR",
+    "primitives": [
+     {
+      "material": "wp_print_faucet_win",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      61.0,
+      897.0,
+      172.55
+     ],
+     "max": [
+      115.0,
+      986.0,
+      172.55
+     ]
+    }
+   },
+   {
+    "name": "HeadPrint",
+    "primitives": [
+     {
+      "material": "wp_print_head",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -177.0,
+      1029.0,
+      211.55
+     ],
+     "max": [
+      177.0,
+      1254.0,
+      211.55
+     ]
+    }
+   },
+   {
+    "name": "PanelRibs",
+    "primitives": [
+     {
+      "material": "wp_print_ribs",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -175.0,
+      738.0,
+      147.55
+     ],
+     "max": [
+      175.0,
+      1026.0,
+      147.55
+     ]
+    }
+   },
+   {
+    "name": "Plinth",
+    "primitives": [
+     {
+      "material": "wp_plinth",
+      "variant_mappings": [
+       {
+        "material": "wp_plinth",
+        "variants": [
+         "WS513SH.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -169.0,
+      0,
+      -223.0
+     ],
+     "max": [
+      169.0,
+      20.0,
+      204.5
+     ]
+    }
+   },
+   {
+    "name": "ShelfGrille",
+    "primitives": [
+     {
+      "material": "wp_print_grille",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -178.0,
+      738.05,
+      149.5
+     ],
+     "max": [
+      178.0,
+      738.05,
+      228.0
+     ]
+    }
+   },
+   {
+    "name": "Spouts",
+    "primitives": [
+     {
+      "material": "wp_nozzle",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -97.0,
+      1011.0,
+      179.0
+     ],
+     "max": [
+      97.0,
+      1026.0,
+      195.0
+     ]
+    }
+   }
+  ],
+  "bbox_m": {
+   "min": [
+    -0.18,
+    0,
+    -0.231
+   ],
+   "max": [
+    0.18,
+    1.257,
+    0.231
+   ]
+  },
+  "size_mm": {
+   "x_w": 360.0,
+   "y_h": 1257.0,
+   "z_d": 462.0
+  },
+  "cameras": 0,
+  "lights": 0,
+  "warnings": [],
+  "variant_check": {
+   "expected": [
+    "WS513SH.AKOR"
+   ],
+   "names_and_order_match": true,
+   "index_of": {
+    "WS513SH.AKOR": 0
+   },
+   "every_variant_has_mapping": true,
+   "material_per_variant": {
+    "WS513SH.AKOR": [
+     "wp_plinth"
+    ]
+   }
+  }
+ }
+}

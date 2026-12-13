@@ -1,0 +1,33 @@
+{
+ "HouseTwin-LG-WaterPurifier-BUILTIN-WU523-web-v01.zip": {
+  "files": 35,
+  "bytes": 2435890,
+  "absolute_path_hits": []
+ },
+ "HouseTwin-LG-WaterPurifier-BUILTIN-WU523-source-v01.zip": {
+  "files": 29,
+  "bytes": 993225,
+  "absolute_path_hits": []
+ },
+ "web_checks": {
+  "manifest_sha256_mismatch": [],
+  "glbs": {
+   "BUILTIN-WU523-body": {
+    "external_uris": [],
+    "variants": [
+     "WU523AWB.AKOR",
+     "WU523ACB.AKOR"
+    ]
+   },
+   "BUILTIN-WU523-faucet": {
+    "external_uris": [],
+    "variants": [
+     "WU523AWB.AKOR",
+     "WU523ACB.AKOR"
+    ]
+   }
+  },
+  "index_entry_files_exist": true,
+  "index_variants_in_glb": true
+ }
+}

@@ -1,0 +1,101 @@
+{
+ "family_id": "BEI3QH-E",
+ "measured_from": [
+  "qa/fusion-reopen.json (F3D 다시 열기)",
+  "qa/glb-inspection.json (최종 GLB accessor)"
+ ],
+ "rows": [
+  {
+   "item": "제품 폭 W",
+   "official_mm": 575,
+   "fusion_mm": 575.0,
+   "glb_mm": 575.0,
+   "dev_fusion_mm": 0.0,
+   "dev_glb_mm": 0.0,
+   "source": "M911 #topic_35",
+   "reference_surface": "유리 좌우 끝"
+  },
+  {
+   "item": "제품 깊이 D",
+   "official_mm": 515,
+   "fusion_mm": 515.0,
+   "glb_mm": 515.0,
+   "dev_fusion_mm": 0.0,
+   "dev_glb_mm": 0.0,
+   "source": "M911 #topic_35",
+   "reference_surface": "유리 앞뒤 끝"
+  },
+  {
+   "item": "제품 높이 H",
+   "official_mm": 59,
+   "fusion_mm": 59.0,
+   "glb_mm": 59.05,
+   "dev_fusion_mm": 0.0,
+   "dev_glb_mm": 0.05,
+   "source": "M911 #topic_35",
+   "reference_surface": "유리 윗면~본체 바닥 (GLB는 인쇄 면 0.05 포함)"
+  },
+  {
+   "item": "매입 본체 폭",
+   "official_mm": 550,
+   "fusion_mm": 550.0,
+   "glb_mm": 550.0,
+   "dev_fusion_mm": 0.0,
+   "dev_glb_mm": 0.0,
+   "source": "M911 #topic_35",
+   "reference_surface": "본체 좌우"
+  },
+  {
+   "item": "매입 본체 깊이",
+   "official_mm": 470,
+   "fusion_mm": 470.0,
+   "glb_mm": 470.0,
+   "dev_fusion_mm": 0.0,
+   "dev_glb_mm": 0.0,
+   "source": "M911 #topic_35",
+   "reference_surface": "본체 앞뒤"
+  },
+  {
+   "item": "매입 깊이",
+   "official_mm": 55,
+   "fusion_mm": 55.0,
+   "glb_mm": 55.0,
+   "dev_fusion_mm": 0.0,
+   "dev_glb_mm": 0.0,
+   "source": "M911 #topic_9·#topic_35",
+   "reference_surface": "조리대 윗면(z=0)~본체 바닥"
+  },
+  {
+   "item": "타공 검사 폭",
+   "official_mm": 560,
+   "fusion_mm": 560.0,
+   "glb_mm": null,
+   "dev_fusion_mm": 0.0,
+   "dev_glb_mm": null,
+   "source": "M911 #topic_35",
+   "reference_surface": "검사용 형상 (GLB에 없음)"
+  },
+  {
+   "item": "타공 검사 깊이",
+   "official_mm": 480,
+   "fusion_mm": 480.0,
+   "glb_mm": null,
+   "dev_fusion_mm": 0.0,
+   "dev_glb_mm": null,
+   "source": "M911 #topic_35",
+   "reference_surface": "검사용 형상"
+  },
+  {
+   "item": "상판 윗면~받침판",
+   "official_mm": 65,
+   "fusion_mm": 65.0,
+   "glb_mm": null,
+   "dev_fusion_mm": 0.0,
+   "dev_glb_mm": null,
+   "source": "M911 #topic_9 e",
+   "reference_surface": "검사용 형상"
+  }
+ ],
+ "max_abs_dev_mm": 0.05,
+ "note": "외관 점수로 치수 편차를 상쇄하지 않는다. GLB 높이 +0.05 mm 는 유리 위 인쇄 면(GlassPrint) 때문."
+}

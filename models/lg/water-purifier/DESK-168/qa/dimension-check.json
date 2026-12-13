@@ -1,0 +1,78 @@
+{
+ "family_id": "DESK-168",
+ "measured_from": [
+  "qa/fusion-reopen.json (F3D 다시 열기, 출력별)",
+  "qa/glb-inspection.json (최종 GLB accessor)"
+ ],
+ "outputs": {
+  "DESK-168-desk": [
+   {
+    "item": "폭 W",
+    "official_mm": 168,
+    "fusion_mm": 168.0,
+    "glb_mm": 168.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 '제품 크기' 168×398×400 (lge.co.kr, 2026-12-05)"
+   },
+   {
+    "item": "높이 H (출수부 포함)",
+    "official_mm": 418,
+    "fusion_mm": 418.0,
+    "glb_mm": 418.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "LG 공식 정수기 설치가이드 desk-detail-image-1 (출수부 포함)"
+   },
+   {
+    "item": "깊이 D (출수부 포함)",
+    "official_mm": 485,
+    "fusion_mm": 484.95,
+    "glb_mm": 485.0,
+    "dev_fusion_mm": -0.05,
+    "dev_glb_mm": 0.0,
+    "source": "LG 공식 정수기 설치가이드 desk-detail-image-1 (출수부 포함)"
+   },
+   {
+    "item": "본체 높이 (바닥~본체 윗면, 출수부 제외)",
+    "official_mm": 398,
+    "fusion_mm": 398.0,
+    "glb_mm": 398.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 '제품 크기' 168×398×400 (lge.co.kr, 2026-12-05)"
+   },
+   {
+    "item": "본체 깊이 (출수부 제외)",
+    "official_mm": 400,
+    "fusion_mm": 400.0,
+    "glb_mm": 400.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 '제품 크기' 168×398×400 (lge.co.kr, 2026-12-05)"
+   },
+   {
+    "item": "본체 폭",
+    "official_mm": 168,
+    "fusion_mm": 168.0,
+    "glb_mm": 168.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 '제품 크기' 168×398×400 (lge.co.kr, 2026-12-05)"
+   },
+   {
+    "item": "바닥~노즐 끝",
+    "official_mm": 226,
+    "fusion_mm": 226.0,
+    "glb_mm": 226.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "공식 갤러리 m02 치수 그림 '226mm'",
+    "note": "그림 숫자는 공식, '바닥~노즐 끝'으로 읽은 해석은 추정"
+   }
+  ]
+ },
+ "max_abs_dev_mm": 0.0,
+ "max_abs_dev_fusion_mm": 0.05,
+ "note": "외관 점수로 치수 편차를 상쇄하지 않는다. 'all' 은 GLB 전체(인쇄 데칼 판 포함). Fusion 에는 데칼이 없어 데칼이 바깥 면이면 Fusion 값이 0.05 mm 작다"
+}

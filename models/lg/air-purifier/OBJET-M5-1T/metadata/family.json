@@ -1,0 +1,54 @@
+{
+ "family_id": "OBJET-M5-1T",
+ "category": "air-purifier",
+ "version": "v01",
+ "install": "floor",
+ "shared_geometry": "원통 1단 몸체(진회색 받침·세로 살 몸체·검은 링·크림색 클린부스터 닫힌 자세·윗면 토출 그릴·검은 유리 표시부). 세로 살 무늬는 회색조 텍스처 × 살 색",
+ "grouping_evidence": "SKU 1개 그룹. 사양표 347 x 612 x 347·12.6 kg",
+ "outputs": [
+  {
+   "id": "OBJET-M5-1T-floor",
+   "install": "floor",
+   "install_ko": "바닥형(이동형)",
+   "glb": "web/OBJET-M5-1T-floor.glb",
+   "glb_sha256": "0ea46ef6fb22347fd99dde5d5261478e047943141c5ca453ef2c25021ee6927a",
+   "bytes": 910880,
+   "size_mm_glb": {
+    "x_w": 346.98,
+    "y_h": 612.0,
+    "z_d": 346.99
+   },
+   "bbox_mm": {
+    "w": 347.0,
+    "h": 612.0,
+    "d": 347.0
+   },
+   "bbox_basis": "사양표·설명서 347 x 612 x 347 (클린 부스터 정지 시). 작동 시 높이 803 은 만들지 않음(정지 상태 하나)",
+   "parts": {
+    "Band": "ap_black",
+    "BandLed": "ap_print_led",
+    "Base": "ap_base",
+    "Body": "AS206NSHA.AKOR__body_slat",
+    "Booster": "AS206NSHA.AKOR__booster",
+    "BoosterGrille": "ap_grille_top",
+    "Display": "ap_display_dark",
+    "DisplayPrint": "ap_print_display"
+   },
+   "variants": [
+    {
+     "index": 0,
+     "name": "AS206NSHA.AKOR",
+     "sku": "AS206NSHA",
+     "metadata": "metadata/AS206NSHA.json"
+    }
+   ]
+  }
+ ],
+ "color_roles": [
+  "body_slat",
+  "booster"
+ ],
+ "origin": "원점 = bbox 바닥 가운데 = 원통 축 바닥(받침 밑면 y=0)",
+ "axes": "m, Y 위, 정면 +Z, 배율 1",
+ "loader_note": "HouseTwin viewer.js loadVariant 가 index.json 의 variant(=전체 SKU) 이름으로 KHR_materials_variants 를 고른다 (qa/web-check.json)"
+}

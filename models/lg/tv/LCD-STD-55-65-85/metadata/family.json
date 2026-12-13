@@ -1,0 +1,239 @@
+{
+ "family_id": "LCD-STD-55-65-85",
+ "category": "tv",
+ "version": "v01",
+ "shared_geometry": "같은 크기의 SKU 는 몸체(화면·앞 테두리·턱·뒷면 덮개·골·가운데 판·아래 띠·단자부·조이스틱)가 같다. 스탠드형 GLB 에만 양끝 다리. 로고 데칼 재질만 SKU 별 variant. 크기마다 GLB 가 따로이며 골 수·판 크기·VESA 가 다르다",
+ "grouping_evidence": "같은 크기끼리 라인(NU850·QNED8M·QNED65)이 달라도 사양표 값 동일(55: 1228×715×70.8 / 65: 1447×838×70.8 / 85: 1890×1088×72.4), 65NU850·65QNED8M 큰 사진 m04~m07 같음, 65QNED65 옆 단면 같음, 스탠드 SB-85DO 계열(5550·65·85). 그룹 1 75형과 같은 구성(가로 골, 가운데 판, 아래 띠, 양끝 ㅅ자 다리)",
+ "product_source": "lge.co.kr 상세 페이지 사양표 (2026-12-03 조회)",
+ "outputs": [
+  {
+   "id": "LCD-STD-55-65-85-55-stand",
+   "size_in": 55,
+   "install": "stand",
+   "install_ko": "스탠드형",
+   "glb": "web/LCD-STD-55-65-85-55-stand.glb",
+   "glb_sha256": "4c5d3a6609a1d666b15c60528c9ce2de7cf10c3aaba4b65ffc77f9357ce6ebaf",
+   "bytes": 78996,
+   "size_mm_glb": {
+    "x_w": 1228.0,
+    "y_h": 776.0,
+    "z_d": 230.0
+   },
+   "official_bbox_mm": {
+    "w": 1228,
+    "h": 776,
+    "d": 230
+   },
+   "parts": {
+    "BottomBand": "tv_back",
+    "Chin": "tv_chin",
+    "FrontFrame": "tv_frame",
+    "Housing": "tv_back",
+    "Joystick": "tv_frame",
+    "Logo": "55NU850BES.AKRG__logo",
+    "PortPanel": "tv_port",
+    "RearPlate": "tv_plate",
+    "Ribs": "tv_back",
+    "Screen": "tv_screen",
+    "Stand": "stand_dark"
+   },
+   "variants": [
+    {
+     "index": 0,
+     "name": "55NU850BES.AKRG",
+     "sku": "55NU850BES",
+     "metadata": "metadata/55NU850BES.json"
+    }
+   ]
+  },
+  {
+   "id": "LCD-STD-55-65-85-65-stand",
+   "size_in": 65,
+   "install": "stand",
+   "install_ko": "스탠드형",
+   "glb": "web/LCD-STD-55-65-85-65-stand.glb",
+   "glb_sha256": "c6482c426b38224d9a23ea2fe06b6a5e4730e760f89424ac26e8cb29a66e33e2",
+   "bytes": 86244,
+   "size_mm_glb": {
+    "x_w": 1447.0,
+    "y_h": 901.0,
+    "z_d": 269.0
+   },
+   "official_bbox_mm": {
+    "w": 1447,
+    "h": 901,
+    "d": 269
+   },
+   "parts": {
+    "BottomBand": "tv_back",
+    "Chin": "tv_chin",
+    "FrontFrame": "tv_frame",
+    "Housing": "tv_back",
+    "Joystick": "tv_frame",
+    "Logo": "65NU850BES.AKRG__logo",
+    "PortPanel": "tv_port",
+    "RearPlate": "tv_plate",
+    "Ribs": "tv_back",
+    "Screen": "tv_screen",
+    "Stand": "stand_dark"
+   },
+   "variants": [
+    {
+     "index": 0,
+     "name": "65NU850BES.AKRG",
+     "sku": "65NU850BES",
+     "metadata": "metadata/65NU850BES.json"
+    },
+    {
+     "index": 1,
+     "name": "65QNED8MBES.AKRG",
+     "sku": "65QNED8MBES",
+     "metadata": "metadata/65QNED8MBES.json"
+    },
+    {
+     "index": 2,
+     "name": "65QNED65BBS.AKRG",
+     "sku": "65QNED65BBS",
+     "metadata": "metadata/65QNED65BBS.json"
+    }
+   ]
+  },
+  {
+   "id": "LCD-STD-55-65-85-65-wall",
+   "size_in": 65,
+   "install": "wall",
+   "install_ko": "벽걸이형",
+   "glb": "web/LCD-STD-55-65-85-65-wall.glb",
+   "glb_sha256": "ac7d66a86844e5aa94ce97105830d79cea8de4b27c17f2a650c39804378bfb16",
+   "bytes": 71600,
+   "size_mm_glb": {
+    "x_w": 1447.0,
+    "y_h": 838.0,
+    "z_d": 70.85
+   },
+   "official_bbox_mm": {
+    "w": 1447,
+    "h": 838,
+    "d": 70.8
+   },
+   "parts": {
+    "BottomBand": "tv_back",
+    "Chin": "tv_chin",
+    "FrontFrame": "tv_frame",
+    "Housing": "tv_back",
+    "Joystick": "tv_frame",
+    "Logo": "65NU850BEW.AKRG__logo",
+    "PortPanel": "tv_port",
+    "RearPlate": "tv_plate",
+    "Ribs": "tv_back",
+    "Screen": "tv_screen"
+   },
+   "variants": [
+    {
+     "index": 0,
+     "name": "65NU850BEW.AKRG",
+     "sku": "65NU850BEW",
+     "metadata": "metadata/65NU850BEW.json"
+    },
+    {
+     "index": 1,
+     "name": "65QNED8MBEW.AKRG",
+     "sku": "65QNED8MBEW",
+     "metadata": "metadata/65QNED8MBEW.json"
+    }
+   ]
+  },
+  {
+   "id": "LCD-STD-55-65-85-85-stand",
+   "size_in": 85,
+   "install": "stand",
+   "install_ko": "스탠드형",
+   "glb": "web/LCD-STD-55-65-85-85-stand.glb",
+   "glb_sha256": "a412a0890cfdc9f8103251c2cc3376f170807c3ab6eefd0814ab1d09df00b887",
+   "bytes": 85388,
+   "size_mm_glb": {
+    "x_w": 1890.0,
+    "y_h": 1148.0,
+    "z_d": 362.0
+   },
+   "official_bbox_mm": {
+    "w": 1890,
+    "h": 1148,
+    "d": 362
+   },
+   "parts": {
+    "BottomBand": "tv_back",
+    "Chin": "tv_chin",
+    "FrontFrame": "tv_frame",
+    "Housing": "tv_back",
+    "Joystick": "tv_frame",
+    "Logo": "85QNED8MBES.AKRG__logo",
+    "PortPanel": "tv_port",
+    "RearPlate": "tv_plate",
+    "Ribs": "tv_back",
+    "Screen": "tv_screen",
+    "Stand": "stand_dark"
+   },
+   "variants": [
+    {
+     "index": 0,
+     "name": "85QNED8MBES.AKRG",
+     "sku": "85QNED8MBES",
+     "metadata": "metadata/85QNED8MBES.json"
+    }
+   ]
+  },
+  {
+   "id": "LCD-STD-55-65-85-85-wall",
+   "size_in": 85,
+   "install": "wall",
+   "install_ko": "벽걸이형",
+   "glb": "web/LCD-STD-55-65-85-85-wall.glb",
+   "glb_sha256": "ed22e950855d857a67374b8043040f8ff110f2ac2812bf5efbb4edb658e3f5cb",
+   "bytes": 75824,
+   "size_mm_glb": {
+    "x_w": 1890.0,
+    "y_h": 1088.0,
+    "z_d": 72.45
+   },
+   "official_bbox_mm": {
+    "w": 1890,
+    "h": 1088,
+    "d": 72.4
+   },
+   "parts": {
+    "BottomBand": "tv_back",
+    "Chin": "tv_chin",
+    "FrontFrame": "tv_frame",
+    "Housing": "tv_back",
+    "Joystick": "tv_frame",
+    "Logo": "85NU850BEW.AKRG__logo",
+    "PortPanel": "tv_port",
+    "RearPlate": "tv_plate",
+    "Ribs": "tv_back",
+    "Screen": "tv_screen"
+   },
+   "variants": [
+    {
+     "index": 0,
+     "name": "85NU850BEW.AKRG",
+     "sku": "85NU850BEW",
+     "metadata": "metadata/85NU850BEW.json"
+    },
+    {
+     "index": 1,
+     "name": "85QNED8MBEW.AKRG",
+     "sku": "85QNED8MBEW",
+     "metadata": "metadata/85QNED8MBEW.json"
+    }
+   ]
+  }
+ ],
+ "variant_part": "Logo",
+ "origin": {
+  "stand": "바닥(다리 밑면)의 가운데, 다리 앞뒤 끝 사이 가운데가 z=0",
+  "wall": "본체 아래 끝의 가운데, 몸체 앞(턱)~뒤 가운데 판 사이 가운데가 z=0"
+ },
+ "axes": "m, Y 위, 정면(화면) +Z, 배율 1",
+ "loader_note": "HouseTwin viewer.js loadVariant 가 index.json 의 variant(=전체 SKU) 이름으로 KHR_materials_variants 를 고른다 (qa/web-check.json 로더 검사)"
+}

@@ -1,0 +1,2556 @@
+{
+ "schema_version": 1,
+ "status": "추천안 20개로 사용자 확정(2026-12-07)",
+ "confirmed": {
+  "date": "2026-12-07",
+  "choice": "recommended",
+  "user_message": "추천안으로 확정",
+  "not_adopted": [
+   "A",
+   "B",
+   "C"
+  ],
+  "deferred": [
+   "색상·벽걸이형 옵션 SKU는 이번 20개에 넣지 않고 나중 결정"
+  ]
+ },
+ "queried_at": "2026-12-07",
+ "source_page": "https://www.lge.co.kr/category/air-purifier",
+ "category_id": {
+  "구매 공기청정기": "CT50000143",
+  "구독(가전구독) 공기청정기": "CT50000177",
+  "가습 공기청정기(제외, 2개)": "CT50399001",
+  "시스템 공기청정기(제외, 2개)": "CT50389000"
+ },
+ "list_api": "POST https://apiv2.lge.co.kr/plpsvc/ajax/v1/plp/category/<카테고리ID>/model (body: b2cYn=Y, sortType, page, productFilterList)",
+ "sort": {
+  "최신순": "sort_new",
+  "판매량순": "sort_sales_desc"
+ },
+ "filter": {
+  "productFilterList 형식": "[{attrId, inputModeCode, keywdList:[{attrId, keywdId, inputModeCode}]}]  (사이트 목록 스크립트가 만드는 모양)",
+  "라인업 AT0000000109": {
+   "에어로미니": "KY0000005213",
+   "AI 360°": "KY0000003421",
+   "360˚": "KY0000000344",
+   "360˚ 플러스": "KY0000001884",
+   "360˚ Hit": "KY0000001887",
+   "에어로타워": "KY0000000987",
+   "에어로퍼니처": "KY0000000988",
+   "에어로부스터": "KY0000005271",
+   "에어로Hit": "KY0000005272",
+   "에어로캣타워": "KY0000005273"
+  },
+  "공기청정면적 AT0000000097": {
+   "100㎡ 이상": "KY0000000059",
+   "83~99㎡": "KY0000000526",
+   "51~82㎡": "KY0000000413",
+   "50㎡ 이하": "KY0000000411"
+  },
+  "형태 AT0000000163": {
+   "1단": "KY0000000218",
+   "2단": "KY0000000302"
+  },
+  "필터 AT0000000161": {
+   "M7": "KY0000004778",
+   "M5": "KY0000004779",
+   "V2": "KY0000004780",
+   "V": "KY0000000641",
+   "H": "KY0000000602"
+  },
+  "주요 기능 AT0000001251": {
+   "펫 모드": "KY0000001238",
+   "아기 케어": "KY0000000924",
+   "온풍 겸용": "KY0000001008",
+   "UV 팬살균": "KY0000001574",
+   "UV 공기살균": "KY0000002335"
+  },
+  "세트 구성 AT0000000129": {
+   "공기청정기+무빙휠": "KY0000002161"
+  },
+  "메모": "월핏·구형 스탠드는 라인업 필터에 없고 소분류(subCategoryName) \"스탠드 공기청정기\"로만 구분된다. 목록 카드는 SKU 단위이며(정수기와 달리 색상 묶음 카드 아님), 색·설치타입 옵션 SKU는 대표 하나만 목록에 나오고 나머지는 제품 페이지의 옵션 목록에 있다."
+ },
+ "selection_rule": "구매 공기청정기 목록(CT50000143)의 판매 중 SKU 중, 형상(사양표 크기) 그룹 13개마다 판매량순 최상위 1개 + 남는 7개는 전체 판매량순 상위(무빙휠·선반 Kit 번들 SKU 제외)",
+ "counts": {
+  "list_total": 45,
+  "by_status": {
+   "ACTIVE": 35,
+   "SOLD_OUT": 3,
+   "NOT_FOR_SALE": 7
+  },
+  "subscription_list_total": 24,
+  "subscription_only_skus": [
+   "AS405BWRR (rentalOnlyFlag=Y, 구형 스탠드)"
+  ],
+  "lineup_filter_counts": {
+   "에어로미니": 1,
+   "AI 360°": 22,
+   "360˚": 1,
+   "360˚ 플러스": 13,
+   "360˚ Hit": 6,
+   "에어로타워": 1,
+   "에어로퍼니처": 3,
+   "에어로부스터": 1,
+   "에어로Hit": 1,
+   "에어로캣타워": 1
+  }
+ },
+ "boundary": [
+  "포함: 공기청정기 카테고리 CT50000143 목록의 SKU (에어로시리즈 · 360˚ · 월핏 · 구형 스탠드)",
+  "겸용: 에어로타워 FS065PSKA(온풍 겸용), 에어로퍼니처 AS065PWHA(테이블 겸용), 에어로캣타워 AS065CWHA(캣타워 겸용)는 공기청정기 카테고리 목록에 있어 추천안에 넣되 겸용 표시. 제외하는 안은 대안 B",
+  "제외: 가습 공기청정기 카테고리 CT50399001(하이드로타워 Max 2종, 가습기 계열)",
+  "제외: 시스템 공기청정기 CT50389000(M-X0140ABSB, M-X0070ABSB, 판매 안 함, 천장·시스템 설치)",
+  "제외: 판매 안 함·품절 SKU 10개",
+  "제외: 무빙휠 세트·선반 Kit 번들 SKU(본체와 같은 형상에 액세서리가 더해진 SKU이고 설명서 조회 결과가 없음). 대안 A는 포함",
+  "제외: 구형 AS405BWRP(2020, 구독 전용 형제 AS405BWRR)·오브제컬렉션 360° 2022년형(AS322DSFAM, AS192DSFAM, 사양표에 크기 없음)",
+  "필터·부품 등 소모품은 별도 카테고리(care-accessories)이고 이 목록에 섞이지 않았다"
+ ],
+ "web_existing": {
+  "ref": "origin/jiye de54ff7b apps/web/models/products/index.json",
+  "air_purifier_keys": {
+   "AS305DWWL": {
+    "file": "AS305DWWL-reuse-r1-314f02.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "376x1073x376"
+   },
+   "AS356NSMA": {
+    "file": "AS356NSMA-reuse-r1-ef1795.glb",
+    "variant": "AS356NSMA.AKOR",
+    "bbox_wxhxd_mm": "377x1100x377"
+   },
+   "AS356NGMA": {
+    "file": "AS356NSMA-reuse-r1-ef1795.glb",
+    "variant": "AS356NGMA.AKOR",
+    "bbox_wxhxd_mm": "377x1100x377"
+   },
+   "AS186HWWL": {
+    "file": "AS186HWWL-reuse-r1-94408d.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "315x511x315"
+   },
+   "AS186HWWA": {
+    "file": "AS186-A-b24-c2ac48.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "315x511x315"
+   },
+   "AS305DWWA": {
+    "file": "AS305-A-b24-125b34.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "376x1073x376"
+   },
+   "AS156HWWC": {
+    "file": "AS156-b25-50102c.glb",
+    "variant": "AS156HWWC.AKOR",
+    "bbox_wxhxd_mm": "315x511x315"
+   },
+   "AS156HWWL": {
+    "file": "AS156-b25-50102c.glb",
+    "variant": "AS156HWWL.AKOR",
+    "bbox_wxhxd_mm": "315x511x315"
+   },
+   "AS185DWWD": {
+    "file": "AS185-195-b30-3c55af.glb",
+    "variant": "AS185DWWD.AKOR",
+    "bbox_wxhxd_mm": "343x587x343"
+   },
+   "AS195DWWA": {
+    "file": "AS185-195-b30-3c55af.glb",
+    "variant": "AS195DWWA.AKOR",
+    "bbox_wxhxd_mm": "343x587x343"
+   },
+   "AS235DWSA": {
+    "file": "AS235-285-b31-399545.glb",
+    "variant": "AS235DWSA.AKOR",
+    "bbox_wxhxd_mm": "376x1073x376"
+   },
+   "AS285DWWA": {
+    "file": "AS235-285-b31-399545.glb",
+    "variant": "AS285DWWA.AKOR",
+    "bbox_wxhxd_mm": "376x1073x376"
+   },
+   "AS285DWWC": {
+    "file": "AS235-285-b31-399545.glb",
+    "variant": "AS285DWWC.AKOR",
+    "bbox_wxhxd_mm": "376x1073x376"
+   },
+   "AS285DWWD": {
+    "file": "AS235-285-b31-399545.glb",
+    "variant": "AS285DWWD.AKOR",
+    "bbox_wxhxd_mm": "376x1073x376"
+   },
+   "AS185LGAA": {
+    "file": "WallFit-LG-b32-9cc0a1.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "560x624x180"
+   },
+   "AS186LSAA": {
+    "file": "WallFit-LS-b32-bdeb23.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "560x624x180"
+   },
+   "AS206NSHA": {
+    "file": "AS206-b32-eec922.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "347x612x347"
+   },
+   "AS356NSLL": {
+    "file": "AS356-LL-b32-575ef6.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "377x1100x377"
+   },
+   "AS206NGHA": {
+    "file": "AS206-b32-ddd6fb.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "347x612x347"
+   },
+   "AS356NSHH": {
+    "file": "AS356-LL-b32-f1ce2c.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "377x1100x377"
+   },
+   "AS105GWJC": {
+    "file": "AS105-b54-818b4a.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "240x500x240"
+   },
+   "AS155GWDL": {
+    "file": "AS155-b54-c494a2.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "240x997x240"
+   },
+   "AS076MWHC": {
+    "file": "AS076-b55-9b9f9d.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "250x360x250"
+   },
+   "AS405BWRP": {
+    "file": "AS405-b56-522be5.glb",
+    "variant": "AS405BWRP.AKOR",
+    "bbox_wxhxd_mm": "590x1840x320"
+   },
+   "AS405BWRR": {
+    "file": "AS405-b56-522be5.glb",
+    "variant": "AS405BWRR.AKOR",
+    "bbox_wxhxd_mm": "590x1840x320"
+   },
+   "AS520HA": {
+    "file": "AS5-Air-b57-4ef835.glb",
+    "variant": "AS520HA.CKOR",
+    "bbox_wxhxd_mm": "251x1026x242"
+   },
+   "AS520WA": {
+    "file": "AS5-Air-b57-4ef835.glb",
+    "variant": "AS520WA.CKOR",
+    "bbox_wxhxd_mm": "251x1026x242"
+   },
+   "AS527WA": {
+    "file": "AS5-Air-b57-4ef835.glb",
+    "variant": "AS527WA.CKOR",
+    "bbox_wxhxd_mm": "251x1026x242"
+   },
+   "AS720WA": {
+    "file": "AS720-b57-0d4181.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "250x1120x260"
+   }
+  }
+ },
+ "raw_lists": {
+  "구매|전체|sort_new": [
+   "AS076MWHC",
+   "AS356LSAA",
+   "AS186LSAA",
+   "AS186HWWA",
+   "AS156HWWC",
+   "AS186HWWL",
+   "AS156HWWL",
+   "AS185LGAA",
+   "AS185LGAAS",
+   "AS206NSHA",
+   "AS356NSLL",
+   "AS206NSHAM",
+   "AS356NSLLM",
+   "AS356NSMA",
+   "AS356NSMAM",
+   "AS105GWJC",
+   "AS186LSAAS",
+   "AS235DWSA",
+   "AS065CWHA",
+   "AS065PWHA",
+   "AS195DWWAM.AKOR2",
+   "AS285DWWAM.AKOR2",
+   "AS305DWWA",
+   "AS195DWWA",
+   "AS305DWWL",
+   "AS285DWWA",
+   "AS285DWWC",
+   "AS285DWWD",
+   "AS185DWWD",
+   "AS305DWWLM.AKOR2",
+   "AS155GWDL",
+   "FS065PSKA",
+   "AS322DSFAM.AKOR2",
+   "AS192DSFAM.AKOR2",
+   "AS405BWRP",
+   "AS305DWWAM.AKOR2",
+   "AS153HWFS1.AKORR",
+   "AS064PCBAR",
+   "AS336NSLC",
+   "AS356NSHHM",
+   "AS336NSLCM",
+   "AS064PWBAS",
+   "AS305DWWLM",
+   "AS183HWFS.AKOR1",
+   "AS153HWFS.AKOR1"
+  ],
+  "구매|전체|sort_sales_desc": [
+   "AS305DWWL",
+   "AS305DWWLM.AKOR2",
+   "AS356NSMA",
+   "AS356NSMAM",
+   "AS156HWWC",
+   "AS186HWWL",
+   "AS186LSAA",
+   "AS206NSHA",
+   "AS356NSLL",
+   "AS186HWWA",
+   "AS356NSLLM",
+   "AS206NSHAM",
+   "FS065PSKA",
+   "AS065PWHA",
+   "AS195DWWA",
+   "AS356LSAA",
+   "AS065CWHA",
+   "AS105GWJC",
+   "AS156HWWL",
+   "AS076MWHC",
+   "AS185LGAA",
+   "AS305DWWA",
+   "AS235DWSA",
+   "AS195DWWAM.AKOR2",
+   "AS155GWDL",
+   "AS185DWWD",
+   "AS285DWWD",
+   "AS186LSAAS",
+   "AS322DSFAM.AKOR2",
+   "AS185LGAAS",
+   "AS285DWWA",
+   "AS285DWWAM.AKOR2",
+   "AS285DWWC",
+   "AS192DSFAM.AKOR2",
+   "AS405BWRP",
+   "AS305DWWAM.AKOR2",
+   "AS064PCBAR",
+   "AS153HWFS1.AKORR",
+   "AS336NSLC",
+   "AS356NSHHM",
+   "AS336NSLCM",
+   "AS064PWBAS",
+   "AS305DWWLM",
+   "AS183HWFS.AKOR1",
+   "AS153HWFS.AKOR1"
+  ],
+  "구독|전체|sort_new": [
+   "AS356LSAA",
+   "AS186LSAA",
+   "AS185LGAA",
+   "AS356NSLL",
+   "AS206NSHAM",
+   "AS356NSLLM",
+   "AS356NSMAM",
+   "AS235DWSA",
+   "AS065CWHA",
+   "AS065PWHA",
+   "AS195DWWAM.AKOR2",
+   "AS285DWWAM.AKOR2",
+   "AS305DWWA",
+   "AS195DWWA",
+   "AS305DWWL",
+   "AS285DWWA",
+   "AS305DWWLM.AKOR2",
+   "AS155GWDL",
+   "FS065PSKA",
+   "AS322DSFAM.AKOR2",
+   "AS192DSFAM.AKOR2",
+   "AS405BWRR",
+   "AS305DWWAM.AKOR2",
+   "AS336NSLCM"
+  ],
+  "구독|전체|sort_sales_desc": [
+   "AS356NSMAM",
+   "AS206NSHAM",
+   "AS195DWWAM.AKOR2",
+   "AS305DWWLM.AKOR2",
+   "AS065CWHA",
+   "AS065PWHA",
+   "AS356NSLLM",
+   "AS185LGAA",
+   "FS065PSKA",
+   "AS186LSAA",
+   "AS195DWWA",
+   "AS192DSFAM.AKOR2",
+   "AS322DSFAM.AKOR2",
+   "AS235DWSA",
+   "AS155GWDL",
+   "AS305DWWL",
+   "AS285DWWAM.AKOR2",
+   "AS356LSAA",
+   "AS356NSLL",
+   "AS305DWWA",
+   "AS285DWWA",
+   "AS405BWRR",
+   "AS305DWWAM.AKOR2",
+   "AS336NSLCM"
+  ]
+ },
+ "shape_groups": [
+  {
+   "id": "G1",
+   "label": "360˚ 플러스 2단 (AI 360˚ 플러스, 대형)",
+   "size_wxhxd_mm": "376 x 1,073 x 376",
+   "note": "AI 360˚ 플러스 2단. 모델 번호(185/195/235/285/305)로 청정면적이 다르지만 크기는 같음. 무빙휠 세트는 본체가 같고 휠이 추가됨",
+   "skus": [
+    "AS235DWSA",
+    "AS285DWWAM.AKOR2",
+    "AS305DWWA",
+    "AS305DWWL",
+    "AS285DWWA",
+    "AS285DWWC",
+    "AS285DWWD",
+    "AS305DWWLM.AKOR2",
+    "AS305DWWAM.AKOR2",
+    "AS305DWWLM"
+   ]
+  },
+  {
+   "id": "G2",
+   "label": "360˚ 플러스 1단 (AI 360˚ 플러스, 소형)",
+   "size_wxhxd_mm": "343 x 587 x 343",
+   "note": "G1과 같은 계열 1단. 크기가 다름",
+   "skus": [
+    "AS195DWWAM.AKOR2",
+    "AS195DWWA",
+    "AS185DWWD"
+   ]
+  },
+  {
+   "id": "G3",
+   "label": "AI 오브제컬렉션 360˚ M5·M7 2단",
+   "size_wxhxd_mm": "377 x 1,100 x 377",
+   "note": "M7과 M5(2단)는 사양표 크기가 같음. M7은 필터·UV 공기살균·펫 모드가 다름. 겉모습 차이는 갤러리 사진 대조 필요",
+   "skus": [
+    "AS356NSLL",
+    "AS356NSLLM",
+    "AS356NSMA",
+    "AS356NSMAM",
+    "AS336NSLC",
+    "AS356NSHHM",
+    "AS336NSLCM"
+   ]
+  },
+  {
+   "id": "G4",
+   "label": "AI 오브제컬렉션 360˚ M5 1단",
+   "size_wxhxd_mm": "347 x 612 x 347",
+   "note": "G3과 같은 계열 1단. 크기가 다름",
+   "skus": [
+    "AS206NSHA",
+    "AS206NSHAM"
+   ]
+  },
+  {
+   "id": "G5",
+   "label": "360˚ Hit",
+   "size_wxhxd_mm": "315 x 511 x 315",
+   "note": "청정면적 50㎡/62㎡ 모델이 같은 크기(1단)",
+   "skus": [
+    "AS186HWWA",
+    "AS156HWWC",
+    "AS186HWWL",
+    "AS156HWWL",
+    "AS183HWFS.AKOR1",
+    "AS153HWFS.AKOR1"
+   ]
+  },
+  {
+   "id": "G6",
+   "label": "월핏 (소형 · 스탠드형/벽걸이형 옵션)",
+   "size_wxhxd_mm": "560 x 540 x 180",
+   "note": "사양표 크기는 스탠드형·벽걸이형 모두 같음(스탠드 다리·벽 거치 부품 포함 여부는 확인 필요). 웹 기존 GLB는 높이 624",
+   "skus": [
+    "AS186LSAA",
+    "AS185LGAA",
+    "AS185LGAAS",
+    "AS186LSAAS"
+   ]
+  },
+  {
+   "id": "G7",
+   "label": "월핏 (대형 · 115㎡)",
+   "size_wxhxd_mm": "1,011 x 540 x 180",
+   "note": "월핏 소형과 같은 계열, 폭이 다름",
+   "skus": [
+    "AS356LSAA"
+   ]
+  },
+  {
+   "id": "G8",
+   "label": "에어로타워 Hit (온풍 겸용)",
+   "size_wxhxd_mm": "265 x 1,120 x 265",
+   "note": "공기청정 + 온풍 겸용(모델명 FS…). 타워형",
+   "skus": [
+    "FS065PSKA"
+   ]
+  },
+  {
+   "id": "G9",
+   "label": "에어로퍼니처 (테이블 겸용)",
+   "size_wxhxd_mm": "410 x 561 x 410",
+   "note": "공기청정기 + 상판(테이블) 겸용",
+   "skus": [
+    "AS065PWHA",
+    "AS064PCBAR",
+    "AS064PWBAS"
+   ]
+  },
+  {
+   "id": "G10",
+   "label": "에어로캣타워 (펫 가구 겸용)",
+   "size_wxhxd_mm": "710 x 800 x 422",
+   "note": "공기청정기 + 캣타워 겸용",
+   "skus": [
+    "AS065CWHA"
+   ]
+  },
+  {
+   "id": "G11",
+   "label": "에어로 Hit",
+   "size_wxhxd_mm": "240 x 500 x 240",
+   "note": "소형 원통",
+   "skus": [
+    "AS105GWJC"
+   ]
+  },
+  {
+   "id": "G12",
+   "label": "에어로부스터",
+   "size_wxhxd_mm": "240 x 997 x 240",
+   "note": "에어로 계열 슬림 타워",
+   "skus": [
+    "AS155GWDL"
+   ]
+  },
+  {
+   "id": "G13",
+   "label": "에어로미니",
+   "size_wxhxd_mm": "250 x 360 x 250",
+   "note": "소형. 상판 테이블 모양이 목록 이미지 설명에 있음",
+   "skus": [
+    "AS076MWHC"
+   ]
+  }
+ ],
+ "recommended": [
+  {
+   "sku": "AS305DWWL",
+   "group": "G1",
+   "name": "AI 360˚ 공기청정기 플러스",
+   "color": "크리미 스노우",
+   "category_sub": "360˚ 공기청정기",
+   "size_wxhxd_mm": "376x1073x376",
+   "release_date": "2025-02-14",
+   "rank": {
+    "newest_all": 25,
+    "sales_all": 1
+   },
+   "subscription": {
+    "newest": 15,
+    "sales": 16,
+    "status": "ACTIVE"
+   },
+   "reason": "그룹 대표 · 판매량순 1위",
+   "web_existing": {
+    "file": "AS305DWWL-reuse-r1-314f02.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "376x1073x376"
+   },
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as305dwwl",
+   "manual_lookup": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=AS305DWWL&type=manual",
+   "manuals_listed": "OWM 2025.02.07, OLM 2025.06.24"
+  },
+  {
+   "sku": "AS305DWWA",
+   "group": "G1",
+   "name": "AI 360˚ 공기청정기 플러스",
+   "color": "크리미 스노우",
+   "category_sub": "360˚ 공기청정기",
+   "size_wxhxd_mm": "376x1073x376",
+   "release_date": "2025-02-14",
+   "rank": {
+    "newest_all": 23,
+    "sales_all": 22
+   },
+   "subscription": {
+    "newest": 13,
+    "sales": 20,
+    "status": "ACTIVE"
+   },
+   "reason": "판매량순 상위(22위) 보충",
+   "web_existing": {
+    "file": "AS305-A-b24-125b34.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "376x1073x376"
+   },
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as305dwwa",
+   "manual_lookup": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=AS305DWWA&type=manual",
+   "manuals_listed": "OWM 2025.02.07, OLM 2025.06.24"
+  },
+  {
+   "sku": "AS235DWSA",
+   "group": "G1",
+   "name": "AI 360˚ 공기청정기 플러스",
+   "color": "크리미 스노우",
+   "category_sub": "360˚ 공기청정기",
+   "size_wxhxd_mm": "376x1073x376",
+   "release_date": "2025-06-03",
+   "rank": {
+    "newest_all": 18,
+    "sales_all": 23
+   },
+   "subscription": {
+    "newest": 8,
+    "sales": 14,
+    "status": "ACTIVE"
+   },
+   "reason": "판매량순 상위(23위) 보충 · 2025-06 출시",
+   "web_existing": {
+    "file": "AS235-285-b31-399545.glb",
+    "variant": "AS235DWSA.AKOR",
+    "bbox_wxhxd_mm": "376x1073x376"
+   },
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as235dwsa",
+   "manual_lookup": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=AS235DWSA&type=manual",
+   "manuals_listed": "OWM 2024.12.02, OLM 2025.06.24"
+  },
+  {
+   "sku": "AS195DWWA",
+   "group": "G2",
+   "name": "AI 360˚ 공기청정기 플러스",
+   "color": "크리미 스노우",
+   "category_sub": "360˚ 공기청정기",
+   "size_wxhxd_mm": "343x587x343",
+   "release_date": "2025-02-14",
+   "rank": {
+    "newest_all": 24,
+    "sales_all": 15
+   },
+   "subscription": {
+    "newest": 14,
+    "sales": 11,
+    "status": "ACTIVE"
+   },
+   "reason": "그룹 대표 · 판매량순 15위",
+   "web_existing": {
+    "file": "AS185-195-b30-3c55af.glb",
+    "variant": "AS195DWWA.AKOR",
+    "bbox_wxhxd_mm": "343x587x343"
+   },
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as195dwwa",
+   "manual_lookup": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=AS195DWWA&type=manual",
+   "manuals_listed": "OWM 2025.02.07, OLM 2025.06.24"
+  },
+  {
+   "sku": "AS356NSMA",
+   "group": "G3",
+   "name": "AI 오브제컬렉션 360˚ 공기청정기 M7",
+   "color": "카밍 베이지",
+   "category_sub": "360˚ 공기청정기",
+   "size_wxhxd_mm": "377x1100x377",
+   "release_date": "2026-01-27",
+   "rank": {
+    "newest_all": 14,
+    "sales_all": 3
+   },
+   "subscription": null,
+   "reason": "그룹 대표 · 판매량순 3위",
+   "web_existing": {
+    "file": "AS356NSMA-reuse-r1-ef1795.glb",
+    "variant": "AS356NSMA.AKOR",
+    "bbox_wxhxd_mm": "377x1100x377"
+   },
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as356nsma",
+   "manual_lookup": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=AS356NSMA&type=manual",
+   "manuals_listed": "OWM 2026.01.07, OLM 2026.01.07"
+  },
+  {
+   "sku": "AS356NSLL",
+   "group": "G3",
+   "name": "AI 오브제컬렉션 360˚ 공기청정기 M5",
+   "color": "카밍 베이지",
+   "category_sub": "360˚ 공기청정기",
+   "size_wxhxd_mm": "377x1100x377",
+   "release_date": "2026-01-27",
+   "rank": {
+    "newest_all": 11,
+    "sales_all": 9
+   },
+   "subscription": {
+    "newest": 4,
+    "sales": 19,
+    "status": "ACTIVE"
+   },
+   "reason": "판매량순 상위(9위) 보충 · M5 2단",
+   "web_existing": {
+    "file": "AS356-LL-b32-575ef6.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "377x1100x377"
+   },
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as356nsll",
+   "manual_lookup": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=AS356NSLL&type=manual",
+   "manuals_listed": "OWM 2026.01.07, OLM 2026.01.07"
+  },
+  {
+   "sku": "AS206NSHA",
+   "group": "G4",
+   "name": "AI 오브제컬렉션 360˚ 공기청정기 M5",
+   "color": "카밍 베이지",
+   "category_sub": "360˚ 공기청정기",
+   "size_wxhxd_mm": "347x612x347",
+   "release_date": "2026-01-27",
+   "rank": {
+    "newest_all": 10,
+    "sales_all": 8
+   },
+   "subscription": null,
+   "reason": "그룹 대표 · 판매량순 8위",
+   "web_existing": {
+    "file": "AS206-b32-eec922.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "347x612x347"
+   },
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as206nsha",
+   "manual_lookup": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=AS206NSHA&type=manual",
+   "manuals_listed": "OWM 2026.01.07, OLM 2026.01.07"
+  },
+  {
+   "sku": "AS156HWWC",
+   "group": "G5",
+   "name": "360˚ 공기청정기 Hit",
+   "color": "화이트",
+   "category_sub": "360˚ 공기청정기",
+   "size_wxhxd_mm": "315x511x315",
+   "release_date": "2026-02-03",
+   "rank": {
+    "newest_all": 5,
+    "sales_all": 5
+   },
+   "subscription": null,
+   "reason": "그룹 대표 · 판매량순 5위",
+   "web_existing": {
+    "file": "AS156-b25-50102c.glb",
+    "variant": "AS156HWWC.AKOR",
+    "bbox_wxhxd_mm": "315x511x315"
+   },
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as156hwwc",
+   "manual_lookup": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=AS156HWWC&type=manual",
+   "manuals_listed": "OWM 2026.01.09, OLM 2026.08.12"
+  },
+  {
+   "sku": "AS186HWWL",
+   "group": "G5",
+   "name": "360˚ 공기청정기 Hit",
+   "color": "화이트",
+   "category_sub": "360˚ 공기청정기",
+   "size_wxhxd_mm": "315x511x315",
+   "release_date": "2026-02-03",
+   "rank": {
+    "newest_all": 6,
+    "sales_all": 6
+   },
+   "subscription": null,
+   "reason": "판매량순 상위(6위) 보충",
+   "web_existing": {
+    "file": "AS186HWWL-reuse-r1-94408d.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "315x511x315"
+   },
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as186hwwl",
+   "manual_lookup": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=AS186HWWL&type=manual",
+   "manuals_listed": "OWM 2026.01.09, OLM 2026.08.12"
+  },
+  {
+   "sku": "AS186HWWA",
+   "group": "G5",
+   "name": "360˚ 공기청정기 Hit",
+   "color": "화이트",
+   "category_sub": "360˚ 공기청정기",
+   "size_wxhxd_mm": "315x511x315",
+   "release_date": "2026-02-03",
+   "rank": {
+    "newest_all": 4,
+    "sales_all": 10
+   },
+   "subscription": null,
+   "reason": "판매량순 상위(10위) 보충",
+   "web_existing": {
+    "file": "AS186-A-b24-c2ac48.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "315x511x315"
+   },
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as186hwwa",
+   "manual_lookup": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=AS186HWWA&type=manual",
+   "manuals_listed": "OWM 2026.01.09, OLM 2026.08.12"
+  },
+  {
+   "sku": "AS156HWWL",
+   "group": "G5",
+   "name": "360˚ 공기청정기 Hit",
+   "color": "화이트",
+   "category_sub": "360˚ 공기청정기",
+   "size_wxhxd_mm": "315x511x315",
+   "release_date": "2026-02-03",
+   "rank": {
+    "newest_all": 7,
+    "sales_all": 19
+   },
+   "subscription": null,
+   "reason": "판매량순 상위(19위) 보충",
+   "web_existing": {
+    "file": "AS156-b25-50102c.glb",
+    "variant": "AS156HWWL.AKOR",
+    "bbox_wxhxd_mm": "315x511x315"
+   },
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as156hwwl",
+   "manual_lookup": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=AS156HWWL&type=manual",
+   "manuals_listed": "OWM 2026.01.09, OLM 2026.08.12"
+  },
+  {
+   "sku": "AS186LSAA",
+   "group": "G6",
+   "name": "AI 오브제컬렉션 월핏 (스탠드)",
+   "color": "카밍 베이지",
+   "category_sub": "스탠드 공기청정기",
+   "size_wxhxd_mm": "560x540x180",
+   "release_date": "2026-02-05",
+   "rank": {
+    "newest_all": 3,
+    "sales_all": 7
+   },
+   "subscription": {
+    "newest": 2,
+    "sales": 10,
+    "status": "ACTIVE"
+   },
+   "reason": "그룹 대표 · 판매량순 7위",
+   "web_existing": {
+    "file": "WallFit-LS-b32-bdeb23.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "560x624x180"
+   },
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as186lsaa",
+   "manual_lookup": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=AS186LSAA&type=manual",
+   "manuals_listed": "OWM 2026.03.07, OLM 2026.01.26"
+  },
+  {
+   "sku": "AS185LGAA",
+   "group": "G6",
+   "name": "AI 오브제컬렉션 월핏 (스탠드)",
+   "color": "카밍 베이지",
+   "category_sub": "스탠드 공기청정기",
+   "size_wxhxd_mm": "560x540x180",
+   "release_date": "2026-01-30",
+   "rank": {
+    "newest_all": 8,
+    "sales_all": 21
+   },
+   "subscription": {
+    "newest": 3,
+    "sales": 8,
+    "status": "ACTIVE"
+   },
+   "reason": "판매량순 상위(21위) 보충",
+   "web_existing": {
+    "file": "WallFit-LG-b32-9cc0a1.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "560x624x180"
+   },
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as185lgaa",
+   "manual_lookup": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=AS185LGAA&type=manual",
+   "manuals_listed": "OWM 2025.10.23, OLM 2026.01.26"
+  },
+  {
+   "sku": "AS356LSAA",
+   "group": "G7",
+   "name": "AI 오브제컬렉션 월핏 (스탠드)",
+   "color": "카밍 베이지",
+   "category_sub": "스탠드 공기청정기",
+   "size_wxhxd_mm": "1011x540x180",
+   "release_date": "2026-04-22",
+   "rank": {
+    "newest_all": 2,
+    "sales_all": 16
+   },
+   "subscription": {
+    "newest": 1,
+    "sales": 18,
+    "status": "ACTIVE"
+   },
+   "reason": "그룹 대표 · 판매량순 16위 · 최신순 2위",
+   "web_existing": null,
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as356lsaa",
+   "manual_lookup": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=AS356LSAA&type=manual",
+   "manuals_listed": "OWM 2026.05.08, OLM 2026.01.26"
+  },
+  {
+   "sku": "FS065PSKA",
+   "group": "G8",
+   "name": "오브제컬렉션 에어로타워 Hit (온풍 겸용)",
+   "color": "카밍 베이지",
+   "category_sub": "에어로시리즈",
+   "size_wxhxd_mm": "265x1120x265",
+   "release_date": "2024-12-31",
+   "rank": {
+    "newest_all": 32,
+    "sales_all": 13
+   },
+   "subscription": {
+    "newest": 19,
+    "sales": 9,
+    "status": "ACTIVE"
+   },
+   "reason": "그룹 대표 · 판매량순 13위 (온풍 겸용)",
+   "web_existing": null,
+   "product_page": "https://www.lge.co.kr/product/air-purifier/fs065pska",
+   "manual_lookup": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=FS065PSKA&type=manual",
+   "manuals_listed": "OWM 2025.01.10, OLM 2025.06.24"
+  },
+  {
+   "sku": "AS065PWHA",
+   "group": "G9",
+   "name": "AI 오브제컬렉션 에어로퍼니처",
+   "color": "에센스 화이트",
+   "category_sub": "에어로시리즈",
+   "size_wxhxd_mm": "410x561x410",
+   "release_date": "2025-03-20",
+   "rank": {
+    "newest_all": 20,
+    "sales_all": 14
+   },
+   "subscription": {
+    "newest": 10,
+    "sales": 6,
+    "status": "ACTIVE"
+   },
+   "reason": "그룹 대표 · 판매량순 14위 (테이블 겸용)",
+   "web_existing": null,
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as065pwha",
+   "manual_lookup": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=AS065PWHA&type=manual",
+   "manuals_listed": "OWM 2025.03.07, OLM 2025.04.08"
+  },
+  {
+   "sku": "AS065CWHA",
+   "group": "G10",
+   "name": "AI 오브제컬렉션 에어로캣타워",
+   "color": "에센스 화이트",
+   "category_sub": "에어로시리즈",
+   "size_wxhxd_mm": "710x800x422",
+   "release_date": "2025-03-20",
+   "rank": {
+    "newest_all": 19,
+    "sales_all": 17
+   },
+   "subscription": {
+    "newest": 9,
+    "sales": 5,
+    "status": "ACTIVE"
+   },
+   "reason": "그룹 대표 · 판매량순 17위 (캣타워 겸용)",
+   "web_existing": null,
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as065cwha",
+   "manual_lookup": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=AS065CWHA&type=manual",
+   "manuals_listed": "OWM 2025.03.12, OLM 2025.04.08"
+  },
+  {
+   "sku": "AS105GWJC",
+   "group": "G11",
+   "name": "에어로 Hit",
+   "color": "화이트",
+   "category_sub": "에어로시리즈",
+   "size_wxhxd_mm": "240x500x240",
+   "release_date": "2025-12-16",
+   "rank": {
+    "newest_all": 16,
+    "sales_all": 18
+   },
+   "subscription": null,
+   "reason": "그룹 대표 · 판매량순 18위",
+   "web_existing": {
+    "file": "AS105-b54-818b4a.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "240x500x240"
+   },
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as105gwjc",
+   "manual_lookup": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=AS105GWJC&type=manual",
+   "manuals_listed": "OWM 2025.12.04, OLM 2025.11.26"
+  },
+  {
+   "sku": "AS155GWDL",
+   "group": "G12",
+   "name": "오브제컬렉션 에어로부스터",
+   "color": "에센스 화이트",
+   "category_sub": "에어로시리즈",
+   "size_wxhxd_mm": "240x997x240",
+   "release_date": "2025-01-03",
+   "rank": {
+    "newest_all": 31,
+    "sales_all": 25
+   },
+   "subscription": {
+    "newest": 18,
+    "sales": 15,
+    "status": "ACTIVE"
+   },
+   "reason": "그룹 대표 · 판매량순 25위 (그룹 유일)",
+   "web_existing": {
+    "file": "AS155-b54-c494a2.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "240x997x240"
+   },
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as155gwdl",
+   "manual_lookup": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=AS155GWDL&type=manual",
+   "manuals_listed": "OWM 2025.03.19, OLM 2026.05.08"
+  },
+  {
+   "sku": "AS076MWHC",
+   "group": "G13",
+   "name": "에어로미니",
+   "color": "화이트",
+   "category_sub": "에어로시리즈",
+   "size_wxhxd_mm": "250x360x250",
+   "release_date": "2026-08-11",
+   "rank": {
+    "newest_all": 1,
+    "sales_all": 20
+   },
+   "subscription": null,
+   "reason": "그룹 대표 · 최신순 1위 · 판매량순 20위",
+   "web_existing": {
+    "file": "AS076-b55-9b9f9d.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "250x360x250"
+   },
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as076mwhc",
+   "manual_lookup": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=AS076MWHC&type=manual",
+   "manuals_listed": "OWM 2026.07.09, OLM 2026.06.29"
+  }
+ ],
+ "alternatives": {
+  "A_sales_top20_with_bundles": {
+   "rule": "구매 판매량순 상위 20(무빙휠 번들 포함)",
+   "skus": [
+    "AS305DWWL",
+    "AS305DWWLM.AKOR2",
+    "AS356NSMA",
+    "AS356NSMAM",
+    "AS156HWWC",
+    "AS186HWWL",
+    "AS186LSAA",
+    "AS206NSHA",
+    "AS356NSLL",
+    "AS186HWWA",
+    "AS356NSLLM",
+    "AS206NSHAM",
+    "FS065PSKA",
+    "AS065PWHA",
+    "AS195DWWA",
+    "AS356LSAA",
+    "AS065CWHA",
+    "AS105GWJC",
+    "AS156HWWL",
+    "AS076MWHC"
+   ]
+  },
+  "B_exclude_combo": {
+   "rule": "겸용 3종(에어로타워·에어로퍼니처·에어로캣타워) 제외, 판매량순 다음 순위 3개로 대체",
+   "drop": [
+    "FS065PSKA",
+    "AS065PWHA",
+    "AS065CWHA"
+   ],
+   "add": [
+    "AS185DWWD",
+    "AS285DWWD",
+    "AS285DWWA"
+   ],
+   "skus": [
+    "AS305DWWL",
+    "AS305DWWA",
+    "AS235DWSA",
+    "AS195DWWA",
+    "AS356NSMA",
+    "AS356NSLL",
+    "AS206NSHA",
+    "AS156HWWC",
+    "AS186HWWL",
+    "AS186HWWA",
+    "AS156HWWL",
+    "AS186LSAA",
+    "AS185LGAA",
+    "AS356LSAA",
+    "AS105GWJC",
+    "AS155GWDL",
+    "AS076MWHC",
+    "AS185DWWD",
+    "AS285DWWD",
+    "AS285DWWA"
+   ]
+  },
+  "C_gap_fill": {
+   "rule": "웹에 키가 없는 SKU 위주(신규 형상 4 + 번들·옵션)",
+   "skus_not_in_web": [
+    "AS356LSAA",
+    "AS185LGAAS",
+    "AS206NSHAM",
+    "AS356NSLLM",
+    "AS356NSMAM",
+    "AS186LSAAS",
+    "AS065CWHA",
+    "AS065PWHA",
+    "AS195DWWAM.AKOR2",
+    "AS285DWWAM.AKOR2",
+    "AS305DWWLM.AKOR2",
+    "FS065PSKA",
+    "AS322DSFAM.AKOR2",
+    "AS192DSFAM.AKOR2"
+   ]
+  }
+ },
+ "option_siblings": {
+  "AS186LSAA": [
+   {
+    "sku": "AS186LSAAW",
+    "option": "벽걸이형",
+    "page": "https://www.lge.co.kr/product/air-purifier/as186lsaaw",
+    "status": "ACTIVE",
+    "size_wxhxd_mm": "560x540x180",
+    "web_existing": null
+   }
+  ],
+  "AS185LGAA": [
+   {
+    "sku": "AS185LGAAW",
+    "option": "벽걸이형",
+    "page": "https://www.lge.co.kr/product/air-purifier/as185lgaaw",
+    "status": "ACTIVE",
+    "size_wxhxd_mm": "560x540x180",
+    "web_existing": null
+   }
+  ],
+  "AS206NSHA": [
+   {
+    "sku": "AS206NGHA",
+    "option": "네이처 그린",
+    "page": "https://www.lge.co.kr/product/air-purifier/as206ngha",
+    "status": "ACTIVE",
+    "size_wxhxd_mm": "347x612x347",
+    "web_existing": {
+     "file": "AS206-b32-ddd6fb.glb",
+     "variant": null,
+     "bbox_wxhxd_mm": "347x612x347"
+    }
+   }
+  ],
+  "AS206NSHAM": [
+   {
+    "sku": "AS206NGHAM",
+    "option": "네이처 그린",
+    "page": "https://www.lge.co.kr/product/air-purifier/as206ngham",
+    "status": "ACTIVE",
+    "size_wxhxd_mm": null,
+    "web_existing": null
+   }
+  ],
+  "AS356NSMA": [
+   {
+    "sku": "AS356NGMA",
+    "option": "네이처 그린",
+    "page": "https://www.lge.co.kr/product/air-purifier/as356ngma",
+    "status": "ACTIVE",
+    "size_wxhxd_mm": "377x1100x377",
+    "web_existing": {
+     "file": "AS356NSMA-reuse-r1-ef1795.glb",
+     "variant": "AS356NGMA.AKOR",
+     "bbox_wxhxd_mm": "377x1100x377"
+    }
+   }
+  ],
+  "AS356NSMAM": [
+   {
+    "sku": "AS356NGMAM",
+    "option": "네이처 그린",
+    "page": "https://www.lge.co.kr/product/air-purifier/as356ngmam",
+    "status": "ACTIVE",
+    "size_wxhxd_mm": null,
+    "web_existing": null
+   }
+  ]
+ },
+ "all_skus": [
+  {
+   "sku": "AS076MWHC",
+   "sales_model_code": "AS076MWHC",
+   "suffix": "AKOR",
+   "model_id": "MD10850829",
+   "name": "에어로미니",
+   "color": "화이트",
+   "category_sub": "에어로시리즈",
+   "attrs": {
+    "필터": "H 필터"
+   },
+   "area_grade": "21.5㎡^2등급",
+   "size_wxhxd_mm": "250x360x250",
+   "release_date": "2026-08-11",
+   "status": "ACTIVE",
+   "option_group": null,
+   "rank": {
+    "newest_all": 1,
+    "sales_all": 20
+   },
+   "subscription": null,
+   "group": "G13",
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as076mwhc",
+   "web_existing": {
+    "file": "AS076-b55-9b9f9d.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "250x360x250"
+   }
+  },
+  {
+   "sku": "AS356LSAA",
+   "sales_model_code": "AS356LSAA",
+   "suffix": "AKOR",
+   "model_id": "MD10810830",
+   "name": "AI 오브제컬렉션 월핏 (스탠드)",
+   "color": "카밍 베이지",
+   "category_sub": "스탠드 공기청정기",
+   "attrs": {
+    "필터": "V 필터",
+    "주요 기능": "UV 팬살균"
+   },
+   "area_grade": "115㎡^2등급",
+   "size_wxhxd_mm": "1011x540x180",
+   "release_date": "2026-04-22",
+   "status": "ACTIVE",
+   "option_group": null,
+   "rank": {
+    "newest_all": 2,
+    "sales_all": 16
+   },
+   "subscription": {
+    "newest": 1,
+    "sales": 18,
+    "status": "ACTIVE"
+   },
+   "group": "G7",
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as356lsaa",
+   "web_existing": null
+  },
+  {
+   "sku": "AS186LSAA",
+   "sales_model_code": "AS186LSAA",
+   "suffix": "AKOR",
+   "model_id": "MD10776835",
+   "name": "AI 오브제컬렉션 월핏 (스탠드)",
+   "color": "카밍 베이지",
+   "category_sub": "스탠드 공기청정기",
+   "attrs": {
+    "필터": "V 필터",
+    "주요 기능": "UV 팬살균"
+   },
+   "area_grade": "59.4㎡^2등급",
+   "size_wxhxd_mm": "560x540x180",
+   "release_date": "2026-02-05",
+   "status": "ACTIVE",
+   "option_group": "설치타입",
+   "rank": {
+    "newest_all": 3,
+    "sales_all": 7
+   },
+   "subscription": {
+    "newest": 2,
+    "sales": 10,
+    "status": "ACTIVE"
+   },
+   "group": "G6",
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as186lsaa",
+   "web_existing": {
+    "file": "WallFit-LS-b32-bdeb23.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "560x624x180"
+   }
+  },
+  {
+   "sku": "AS186HWWA",
+   "sales_model_code": "AS186HWWA",
+   "suffix": "AKOR",
+   "model_id": "MD10745831",
+   "name": "360˚ 공기청정기 Hit",
+   "color": "화이트",
+   "category_sub": "360˚ 공기청정기",
+   "attrs": {
+    "형태": "1단",
+    "필터": "V2 필터"
+   },
+   "area_grade": "62㎡^2등급",
+   "size_wxhxd_mm": "315x511x315",
+   "release_date": "2026-02-03",
+   "status": "ACTIVE",
+   "option_group": null,
+   "rank": {
+    "newest_all": 4,
+    "sales_all": 10
+   },
+   "subscription": null,
+   "group": "G5",
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as186hwwa",
+   "web_existing": {
+    "file": "AS186-A-b24-c2ac48.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "315x511x315"
+   }
+  },
+  {
+   "sku": "AS156HWWC",
+   "sales_model_code": "AS156HWWC",
+   "suffix": "AKOR",
+   "model_id": "MD10745832",
+   "name": "360˚ 공기청정기 Hit",
+   "color": "화이트",
+   "category_sub": "360˚ 공기청정기",
+   "attrs": {
+    "형태": "1단",
+    "필터": "V2 필터",
+    "공기청정기 청정면적": "50㎡"
+   },
+   "area_grade": "50㎡^2등급",
+   "size_wxhxd_mm": "315x511x315",
+   "release_date": "2026-02-03",
+   "status": "ACTIVE",
+   "option_group": null,
+   "rank": {
+    "newest_all": 5,
+    "sales_all": 5
+   },
+   "subscription": null,
+   "group": "G5",
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as156hwwc",
+   "web_existing": {
+    "file": "AS156-b25-50102c.glb",
+    "variant": "AS156HWWC.AKOR",
+    "bbox_wxhxd_mm": "315x511x315"
+   }
+  },
+  {
+   "sku": "AS186HWWL",
+   "sales_model_code": "AS186HWWL",
+   "suffix": "AKOR",
+   "model_id": "MD10745833",
+   "name": "360˚ 공기청정기 Hit",
+   "color": "화이트",
+   "category_sub": "360˚ 공기청정기",
+   "attrs": {
+    "형태": "1단",
+    "필터": "V2 필터"
+   },
+   "area_grade": "62㎡^2등급",
+   "size_wxhxd_mm": "315x511x315",
+   "release_date": "2026-02-03",
+   "status": "ACTIVE",
+   "option_group": null,
+   "rank": {
+    "newest_all": 6,
+    "sales_all": 6
+   },
+   "subscription": null,
+   "group": "G5",
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as186hwwl",
+   "web_existing": {
+    "file": "AS186HWWL-reuse-r1-94408d.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "315x511x315"
+   }
+  },
+  {
+   "sku": "AS156HWWL",
+   "sales_model_code": "AS156HWWL",
+   "suffix": "AKOR",
+   "model_id": "MD10745834",
+   "name": "360˚ 공기청정기 Hit",
+   "color": "화이트",
+   "category_sub": "360˚ 공기청정기",
+   "attrs": {
+    "형태": "1단",
+    "필터": "V2 필터"
+   },
+   "area_grade": "50㎡^2등급",
+   "size_wxhxd_mm": "315x511x315",
+   "release_date": "2026-02-03",
+   "status": "ACTIVE",
+   "option_group": null,
+   "rank": {
+    "newest_all": 7,
+    "sales_all": 19
+   },
+   "subscription": null,
+   "group": "G5",
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as156hwwl",
+   "web_existing": {
+    "file": "AS156-b25-50102c.glb",
+    "variant": "AS156HWWL.AKOR",
+    "bbox_wxhxd_mm": "315x511x315"
+   }
+  },
+  {
+   "sku": "AS185LGAA",
+   "sales_model_code": "AS185LGAA",
+   "suffix": "AKOR",
+   "model_id": "MD10689826",
+   "name": "AI 오브제컬렉션 월핏 (스탠드)",
+   "color": "카밍 베이지",
+   "category_sub": "스탠드 공기청정기",
+   "attrs": {
+    "필터": "V 필터",
+    "주요 기능": "UV 팬살균"
+   },
+   "area_grade": "59.4㎡^2등급",
+   "size_wxhxd_mm": "560x540x180",
+   "release_date": "2026-01-30",
+   "status": "ACTIVE",
+   "option_group": "설치타입",
+   "rank": {
+    "newest_all": 8,
+    "sales_all": 21
+   },
+   "subscription": {
+    "newest": 3,
+    "sales": 8,
+    "status": "ACTIVE"
+   },
+   "group": "G6",
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as185lgaa",
+   "web_existing": {
+    "file": "WallFit-LG-b32-9cc0a1.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "560x624x180"
+   }
+  },
+  {
+   "sku": "AS185LGAAS",
+   "sales_model_code": "AS185LGAAS",
+   "suffix": "AKOR",
+   "model_id": "MD10697830",
+   "name": "AI 오브제컬렉션 월핏 (스탠드) + 선반 Kit",
+   "color": "카밍 베이지",
+   "category_sub": "스탠드 공기청정기",
+   "attrs": {
+    "필터": "V 필터",
+    "주요 기능": "UV 팬살균"
+   },
+   "area_grade": "59.4㎡^2등급",
+   "size_wxhxd_mm": "560x540x180",
+   "release_date": "2026-01-30",
+   "status": "ACTIVE",
+   "option_group": null,
+   "rank": {
+    "newest_all": 9,
+    "sales_all": 30
+   },
+   "subscription": null,
+   "group": "G6",
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as185lgaas",
+   "web_existing": null
+  },
+  {
+   "sku": "AS206NSHA",
+   "sales_model_code": "AS206NSHA",
+   "suffix": "AKOR",
+   "model_id": "MD10736828",
+   "name": "AI 오브제컬렉션 360˚ 공기청정기 M5",
+   "color": "카밍 베이지",
+   "category_sub": "360˚ 공기청정기",
+   "attrs": {
+    "형태": "1단",
+    "필터": "M5 필터",
+    "주요 기능": "UV 팬살균"
+   },
+   "area_grade": "66.0㎡^2등급",
+   "size_wxhxd_mm": "347x612x347",
+   "release_date": "2026-01-27",
+   "status": "ACTIVE",
+   "option_group": "색상",
+   "rank": {
+    "newest_all": 10,
+    "sales_all": 8
+   },
+   "subscription": null,
+   "group": "G4",
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as206nsha",
+   "web_existing": {
+    "file": "AS206-b32-eec922.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "347x612x347"
+   }
+  },
+  {
+   "sku": "AS356NSLL",
+   "sales_model_code": "AS356NSLL",
+   "suffix": "AKOR",
+   "model_id": "MD10752827",
+   "name": "AI 오브제컬렉션 360˚ 공기청정기 M5",
+   "color": "카밍 베이지",
+   "category_sub": "360˚ 공기청정기",
+   "attrs": {
+    "형태": "2단",
+    "필터": "M5 필터",
+    "주요 기능": "UV 팬살균"
+   },
+   "area_grade": "114.0㎡^2등급",
+   "size_wxhxd_mm": "377x1100x377",
+   "release_date": "2026-01-27",
+   "status": "ACTIVE",
+   "option_group": null,
+   "rank": {
+    "newest_all": 11,
+    "sales_all": 9
+   },
+   "subscription": {
+    "newest": 4,
+    "sales": 19,
+    "status": "ACTIVE"
+   },
+   "group": "G3",
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as356nsll",
+   "web_existing": {
+    "file": "AS356-LL-b32-575ef6.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "377x1100x377"
+   }
+  },
+  {
+   "sku": "AS206NSHAM",
+   "sales_model_code": "AS206NSHAM",
+   "suffix": "AKOR",
+   "model_id": "MD10762834",
+   "name": "AI 오브제컬렉션 360˚ 공기청정기 M5 + 무빙휠 세트",
+   "color": "카밍 베이지",
+   "category_sub": "360˚ 공기청정기",
+   "attrs": {
+    "형태": "1단",
+    "필터": "M5 필터",
+    "주요 기능": "UV 팬살균"
+   },
+   "area_grade": "66㎡^2등급",
+   "size_wxhxd_mm": "347x612x347",
+   "release_date": "2026-01-27",
+   "status": "ACTIVE",
+   "option_group": "색상",
+   "rank": {
+    "newest_all": 12,
+    "sales_all": 12
+   },
+   "subscription": {
+    "newest": 5,
+    "sales": 2,
+    "status": "ACTIVE"
+   },
+   "group": "G4",
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as206nsham",
+   "web_existing": null
+  },
+  {
+   "sku": "AS356NSLLM",
+   "sales_model_code": "AS356NSLLM",
+   "suffix": "AKOR",
+   "model_id": "MD10762836",
+   "name": "AI 오브제컬렉션 360˚ 공기청정기 M5 + 무빙휠 세트",
+   "color": "카밍 베이지",
+   "category_sub": "360˚ 공기청정기",
+   "attrs": {
+    "형태": "2단",
+    "필터": "M5 필터",
+    "주요 기능": "UV 팬살균"
+   },
+   "area_grade": "114㎡^2등급",
+   "size_wxhxd_mm": "377x1100x377",
+   "release_date": "2026-01-27",
+   "status": "ACTIVE",
+   "option_group": null,
+   "rank": {
+    "newest_all": 13,
+    "sales_all": 11
+   },
+   "subscription": {
+    "newest": 6,
+    "sales": 7,
+    "status": "ACTIVE"
+   },
+   "group": "G3",
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as356nsllm",
+   "web_existing": null
+  },
+  {
+   "sku": "AS356NSMA",
+   "sales_model_code": "AS356NSMA",
+   "suffix": "AKOR",
+   "model_id": "MD10736826",
+   "name": "AI 오브제컬렉션 360˚ 공기청정기 M7",
+   "color": "카밍 베이지",
+   "category_sub": "360˚ 공기청정기",
+   "attrs": {
+    "형태": "2단",
+    "필터": "M7 필터",
+    "주요 기능": "펫 모드^UV 팬살균^UV 공기살균"
+   },
+   "area_grade": "114.0㎡^2등급",
+   "size_wxhxd_mm": "377x1100x377",
+   "release_date": "2026-01-27",
+   "status": "ACTIVE",
+   "option_group": "색상",
+   "rank": {
+    "newest_all": 14,
+    "sales_all": 3
+   },
+   "subscription": null,
+   "group": "G3",
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as356nsma",
+   "web_existing": {
+    "file": "AS356NSMA-reuse-r1-ef1795.glb",
+    "variant": "AS356NSMA.AKOR",
+    "bbox_wxhxd_mm": "377x1100x377"
+   }
+  },
+  {
+   "sku": "AS356NSMAM",
+   "sales_model_code": "AS356NSMAM",
+   "suffix": "AKOR",
+   "model_id": "MD10762830",
+   "name": "AI 오브제컬렉션 360˚ 공기청정기 M7 + 무빙휠 세트",
+   "color": "카밍 베이지",
+   "category_sub": "360˚ 공기청정기",
+   "attrs": {
+    "형태": "2단",
+    "필터": "M7 필터",
+    "주요 기능": "UV 팬살균^UV 공기살균"
+   },
+   "area_grade": "114㎡^2등급",
+   "size_wxhxd_mm": "377x1100x377",
+   "release_date": "2026-01-27",
+   "status": "ACTIVE",
+   "option_group": "색상",
+   "rank": {
+    "newest_all": 15,
+    "sales_all": 4
+   },
+   "subscription": {
+    "newest": 7,
+    "sales": 1,
+    "status": "ACTIVE"
+   },
+   "group": "G3",
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as356nsmam",
+   "web_existing": null
+  },
+  {
+   "sku": "AS105GWJC",
+   "sales_model_code": "AS105GWJC",
+   "suffix": "AKOR",
+   "model_id": "MD10675841",
+   "name": "에어로 Hit",
+   "color": "화이트",
+   "category_sub": "에어로시리즈",
+   "attrs": {
+    "형태": "1단",
+    "필터": "H 필터"
+   },
+   "area_grade": "31.4㎡^3등급",
+   "size_wxhxd_mm": "240x500x240",
+   "release_date": "2025-12-16",
+   "status": "ACTIVE",
+   "option_group": null,
+   "rank": {
+    "newest_all": 16,
+    "sales_all": 18
+   },
+   "subscription": null,
+   "group": "G11",
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as105gwjc",
+   "web_existing": {
+    "file": "AS105-b54-818b4a.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "240x500x240"
+   }
+  },
+  {
+   "sku": "AS186LSAAS",
+   "sales_model_code": "AS186LSAAS",
+   "suffix": "AKOR",
+   "model_id": "MD10795827",
+   "name": "AI 오브제컬렉션 월핏 (스탠드) + 선반 Kit",
+   "color": "카밍 베이지",
+   "category_sub": "스탠드 공기청정기",
+   "attrs": {
+    "필터": "V 필터",
+    "주요 기능": "UV 팬살균"
+   },
+   "area_grade": "59.4㎡^2등급",
+   "size_wxhxd_mm": "560x540x180",
+   "release_date": "2025-11-10",
+   "status": "ACTIVE",
+   "option_group": null,
+   "rank": {
+    "newest_all": 17,
+    "sales_all": 28
+   },
+   "subscription": null,
+   "group": "G6",
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as186lsaas",
+   "web_existing": null
+  },
+  {
+   "sku": "AS235DWSA",
+   "sales_model_code": "AS235DWSA",
+   "suffix": "AKOR",
+   "model_id": "MD10612826",
+   "name": "AI 360˚ 공기청정기 플러스",
+   "color": "크리미 스노우",
+   "category_sub": "360˚ 공기청정기",
+   "attrs": {
+    "형태": "2단",
+    "필터": "V 필터"
+   },
+   "area_grade": "74.7㎡^1등급",
+   "size_wxhxd_mm": "376x1073x376",
+   "release_date": "2025-06-03",
+   "status": "ACTIVE",
+   "option_group": null,
+   "rank": {
+    "newest_all": 18,
+    "sales_all": 23
+   },
+   "subscription": {
+    "newest": 8,
+    "sales": 14,
+    "status": "ACTIVE"
+   },
+   "group": "G1",
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as235dwsa",
+   "web_existing": {
+    "file": "AS235-285-b31-399545.glb",
+    "variant": "AS235DWSA.AKOR",
+    "bbox_wxhxd_mm": "376x1073x376"
+   }
+  },
+  {
+   "sku": "AS065CWHA",
+   "sales_model_code": "AS065CWHA",
+   "suffix": "AKOR",
+   "model_id": "MD10570830",
+   "name": "AI 오브제컬렉션 에어로캣타워",
+   "color": "에센스 화이트",
+   "category_sub": "에어로시리즈",
+   "attrs": {
+    "필터": null,
+    "주요 기능": "UV 팬살균"
+   },
+   "area_grade": "19.8㎡^3등급",
+   "size_wxhxd_mm": "710x800x422",
+   "release_date": "2025-03-20",
+   "status": "ACTIVE",
+   "option_group": null,
+   "rank": {
+    "newest_all": 19,
+    "sales_all": 17
+   },
+   "subscription": {
+    "newest": 9,
+    "sales": 5,
+    "status": "ACTIVE"
+   },
+   "group": "G10",
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as065cwha",
+   "web_existing": null
+  },
+  {
+   "sku": "AS065PWHA",
+   "sales_model_code": "AS065PWHA",
+   "suffix": "AKOR",
+   "model_id": "MD10570829",
+   "name": "AI 오브제컬렉션 에어로퍼니처",
+   "color": "에센스 화이트",
+   "category_sub": "에어로시리즈",
+   "attrs": {
+    "필터": "V 필터",
+    "주요 기능": "UV 팬살균"
+   },
+   "area_grade": "19.8㎡^3등급",
+   "size_wxhxd_mm": "410x561x410",
+   "release_date": "2025-03-20",
+   "status": "ACTIVE",
+   "option_group": null,
+   "rank": {
+    "newest_all": 20,
+    "sales_all": 14
+   },
+   "subscription": {
+    "newest": 10,
+    "sales": 6,
+    "status": "ACTIVE"
+   },
+   "group": "G9",
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as065pwha",
+   "web_existing": null
+  },
+  {
+   "sku": "AS195DWWAM.AKOR2",
+   "sales_model_code": "AS195DWWAM",
+   "suffix": "AKOR2",
+   "model_id": "MD10772840",
+   "name": "AI 360˚ 공기청정기 플러스 + 무빙휠 세트",
+   "color": "크리미 스노우",
+   "category_sub": "360˚ 공기청정기",
+   "attrs": {
+    "형태": "1단",
+    "필터": "V2 필터"
+   },
+   "area_grade": "61.2㎡^2등급",
+   "size_wxhxd_mm": "343x587x343",
+   "release_date": "2025-02-21",
+   "status": "ACTIVE",
+   "option_group": null,
+   "rank": {
+    "newest_all": 21,
+    "sales_all": 24
+   },
+   "subscription": {
+    "newest": 11,
+    "sales": 3,
+    "status": "ACTIVE"
+   },
+   "group": "G2",
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as195dwwam-akor2",
+   "web_existing": null
+  },
+  {
+   "sku": "AS285DWWAM.AKOR2",
+   "sales_model_code": "AS285DWWAM",
+   "suffix": "AKOR2",
+   "model_id": "MD10772841",
+   "name": "AI 360˚ 공기청정기 플러스 + 무빙휠 세트",
+   "color": "크리미 스노우",
+   "category_sub": "360˚ 공기청정기",
+   "attrs": {
+    "형태": "2단",
+    "필터": "V2 필터"
+   },
+   "area_grade": "97㎡^2등급",
+   "size_wxhxd_mm": "376x1073x376",
+   "release_date": "2025-02-21",
+   "status": "ACTIVE",
+   "option_group": null,
+   "rank": {
+    "newest_all": 22,
+    "sales_all": 32
+   },
+   "subscription": {
+    "newest": 12,
+    "sales": 17,
+    "status": "ACTIVE"
+   },
+   "group": "G1",
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as285dwwam-akor2",
+   "web_existing": null
+  },
+  {
+   "sku": "AS305DWWA",
+   "sales_model_code": "AS305DWWA",
+   "suffix": "AKOR",
+   "model_id": "MD10526828",
+   "name": "AI 360˚ 공기청정기 플러스",
+   "color": "크리미 스노우",
+   "category_sub": "360˚ 공기청정기",
+   "attrs": {
+    "형태": "2단",
+    "필터": "V2 필터",
+    "주요 기능": "아기 케어"
+   },
+   "area_grade": "100㎡^2등급",
+   "size_wxhxd_mm": "376x1073x376",
+   "release_date": "2025-02-14",
+   "status": "ACTIVE",
+   "option_group": null,
+   "rank": {
+    "newest_all": 23,
+    "sales_all": 22
+   },
+   "subscription": {
+    "newest": 13,
+    "sales": 20,
+    "status": "ACTIVE"
+   },
+   "group": "G1",
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as305dwwa",
+   "web_existing": {
+    "file": "AS305-A-b24-125b34.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "376x1073x376"
+   }
+  },
+  {
+   "sku": "AS195DWWA",
+   "sales_model_code": "AS195DWWA",
+   "suffix": "AKOR",
+   "model_id": "MD10526829",
+   "name": "AI 360˚ 공기청정기 플러스",
+   "color": "크리미 스노우",
+   "category_sub": "360˚ 공기청정기",
+   "attrs": {
+    "형태": "1단",
+    "필터": "V2 필터",
+    "주요 기능": "아기 케어"
+   },
+   "area_grade": "61.2㎡^2등급",
+   "size_wxhxd_mm": "343x587x343",
+   "release_date": "2025-02-14",
+   "status": "ACTIVE",
+   "option_group": null,
+   "rank": {
+    "newest_all": 24,
+    "sales_all": 15
+   },
+   "subscription": {
+    "newest": 14,
+    "sales": 11,
+    "status": "ACTIVE"
+   },
+   "group": "G2",
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as195dwwa",
+   "web_existing": {
+    "file": "AS185-195-b30-3c55af.glb",
+    "variant": "AS195DWWA.AKOR",
+    "bbox_wxhxd_mm": "343x587x343"
+   }
+  },
+  {
+   "sku": "AS305DWWL",
+   "sales_model_code": "AS305DWWL",
+   "suffix": "AKOR",
+   "model_id": "MD10526830",
+   "name": "AI 360˚ 공기청정기 플러스",
+   "color": "크리미 스노우",
+   "category_sub": "360˚ 공기청정기",
+   "attrs": {
+    "형태": "2단",
+    "필터": "V2 필터",
+    "주요 기능": "아기 케어"
+   },
+   "area_grade": "100㎡^2등급",
+   "size_wxhxd_mm": "376x1073x376",
+   "release_date": "2025-02-14",
+   "status": "ACTIVE",
+   "option_group": null,
+   "rank": {
+    "newest_all": 25,
+    "sales_all": 1
+   },
+   "subscription": {
+    "newest": 15,
+    "sales": 16,
+    "status": "ACTIVE"
+   },
+   "group": "G1",
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as305dwwl",
+   "web_existing": {
+    "file": "AS305DWWL-reuse-r1-314f02.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "376x1073x376"
+   }
+  },
+  {
+   "sku": "AS285DWWA",
+   "sales_model_code": "AS285DWWA",
+   "suffix": "AKOR",
+   "model_id": "MD10526831",
+   "name": "AI 360˚ 공기청정기 플러스",
+   "color": "크리미 스노우",
+   "category_sub": "360˚ 공기청정기",
+   "attrs": {
+    "형태": "2단",
+    "필터": "V2 필터",
+    "주요 기능": "아기 케어"
+   },
+   "area_grade": "97㎡^2등급",
+   "size_wxhxd_mm": "376x1073x376",
+   "release_date": "2025-02-14",
+   "status": "ACTIVE",
+   "option_group": null,
+   "rank": {
+    "newest_all": 26,
+    "sales_all": 31
+   },
+   "subscription": {
+    "newest": 16,
+    "sales": 21,
+    "status": "ACTIVE"
+   },
+   "group": "G1",
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as285dwwa",
+   "web_existing": {
+    "file": "AS235-285-b31-399545.glb",
+    "variant": "AS285DWWA.AKOR",
+    "bbox_wxhxd_mm": "376x1073x376"
+   }
+  },
+  {
+   "sku": "AS285DWWC",
+   "sales_model_code": "AS285DWWC",
+   "suffix": "AKOR",
+   "model_id": "MD10526832",
+   "name": "AI 360˚ 공기청정기 플러스",
+   "color": "크리미 스노우",
+   "category_sub": "360˚ 공기청정기",
+   "attrs": {
+    "형태": "2단",
+    "필터": "V2 필터",
+    "주요 기능": "아기 케어"
+   },
+   "area_grade": "97㎡^2등급",
+   "size_wxhxd_mm": "376x1073x376",
+   "release_date": "2025-02-14",
+   "status": "ACTIVE",
+   "option_group": null,
+   "rank": {
+    "newest_all": 27,
+    "sales_all": 33
+   },
+   "subscription": null,
+   "group": "G1",
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as285dwwc",
+   "web_existing": {
+    "file": "AS235-285-b31-399545.glb",
+    "variant": "AS285DWWC.AKOR",
+    "bbox_wxhxd_mm": "376x1073x376"
+   }
+  },
+  {
+   "sku": "AS285DWWD",
+   "sales_model_code": "AS285DWWD",
+   "suffix": "AKOR",
+   "model_id": "MD10526833",
+   "name": "AI 360˚ 공기청정기 플러스",
+   "color": "크리미 스노우",
+   "category_sub": "360˚ 공기청정기",
+   "attrs": {
+    "형태": "2단",
+    "필터": "V2 필터",
+    "주요 기능": "아기 케어"
+   },
+   "area_grade": "97㎡^2등급",
+   "size_wxhxd_mm": "376x1073x376",
+   "release_date": "2025-02-14",
+   "status": "ACTIVE",
+   "option_group": null,
+   "rank": {
+    "newest_all": 28,
+    "sales_all": 27
+   },
+   "subscription": null,
+   "group": "G1",
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as285dwwd",
+   "web_existing": {
+    "file": "AS235-285-b31-399545.glb",
+    "variant": "AS285DWWD.AKOR",
+    "bbox_wxhxd_mm": "376x1073x376"
+   }
+  },
+  {
+   "sku": "AS185DWWD",
+   "sales_model_code": "AS185DWWD",
+   "suffix": "AKOR",
+   "model_id": "MD10526834",
+   "name": "AI 360˚ 공기청정기 플러스",
+   "color": "크리미 스노우",
+   "category_sub": "360˚ 공기청정기",
+   "attrs": {
+    "형태": "1단",
+    "필터": "V2 필터"
+   },
+   "area_grade": "59.4㎡^2등급",
+   "size_wxhxd_mm": "343x587x343",
+   "release_date": "2025-02-14",
+   "status": "ACTIVE",
+   "option_group": null,
+   "rank": {
+    "newest_all": 29,
+    "sales_all": 26
+   },
+   "subscription": null,
+   "group": "G2",
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as185dwwd",
+   "web_existing": {
+    "file": "AS185-195-b30-3c55af.glb",
+    "variant": "AS185DWWD.AKOR",
+    "bbox_wxhxd_mm": "343x587x343"
+   }
+  },
+  {
+   "sku": "AS305DWWLM.AKOR2",
+   "sales_model_code": "AS305DWWLM",
+   "suffix": "AKOR2",
+   "model_id": "MD10772832",
+   "name": "AI 360˚ 공기청정기 플러스 + 무빙휠 세트",
+   "color": "크리미 스노우",
+   "category_sub": "360˚ 공기청정기",
+   "attrs": {
+    "형태": "2단",
+    "필터": "V2 필터"
+   },
+   "area_grade": "100㎡^2등급",
+   "size_wxhxd_mm": "376x1073x376",
+   "release_date": "2025-02-14",
+   "status": "ACTIVE",
+   "option_group": null,
+   "rank": {
+    "newest_all": 30,
+    "sales_all": 2
+   },
+   "subscription": {
+    "newest": 17,
+    "sales": 4,
+    "status": "ACTIVE"
+   },
+   "group": "G1",
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as305dwwlm-akor2",
+   "web_existing": null
+  },
+  {
+   "sku": "AS155GWDL",
+   "sales_model_code": "AS155GWDL",
+   "suffix": "AKOR",
+   "model_id": "MD10495853",
+   "name": "오브제컬렉션 에어로부스터",
+   "color": "에센스 화이트",
+   "category_sub": "에어로시리즈",
+   "attrs": {
+    "형태": "1단",
+    "필터": "V 필터",
+    "주요 기능": "UV 팬살균"
+   },
+   "area_grade": "48.2㎡^3등급",
+   "size_wxhxd_mm": "240x997x240",
+   "release_date": "2025-01-03",
+   "status": "ACTIVE",
+   "option_group": null,
+   "rank": {
+    "newest_all": 31,
+    "sales_all": 25
+   },
+   "subscription": {
+    "newest": 18,
+    "sales": 15,
+    "status": "ACTIVE"
+   },
+   "group": "G12",
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as155gwdl",
+   "web_existing": {
+    "file": "AS155-b54-c494a2.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "240x997x240"
+   }
+  },
+  {
+   "sku": "FS065PSKA",
+   "sales_model_code": "FS065PSKA",
+   "suffix": "AKOR",
+   "model_id": "MD10526826",
+   "name": "오브제컬렉션 에어로타워 Hit (온풍 겸용)",
+   "color": "카밍 베이지",
+   "category_sub": "에어로시리즈",
+   "attrs": {
+    "필터": "V 필터",
+    "주요 기능": "온풍 겸용^UV 팬살균"
+   },
+   "area_grade": "18.4㎡^3등급",
+   "size_wxhxd_mm": "265x1120x265",
+   "release_date": "2024-12-31",
+   "status": "ACTIVE",
+   "option_group": null,
+   "rank": {
+    "newest_all": 32,
+    "sales_all": 13
+   },
+   "subscription": {
+    "newest": 19,
+    "sales": 9,
+    "status": "ACTIVE"
+   },
+   "group": "G8",
+   "product_page": "https://www.lge.co.kr/product/air-purifier/fs065pska",
+   "web_existing": null
+  },
+  {
+   "sku": "AS322DSFAM.AKOR2",
+   "sales_model_code": "AS322DSFAM",
+   "suffix": "AKOR2",
+   "model_id": "MD10784833",
+   "name": "오브제컬렉션 360° 공기청정기 + 무빙휠 세트",
+   "color": "네이처 베이지",
+   "category_sub": "360˚ 공기청정기",
+   "attrs": {
+    "형태": "2단",
+    "필터": "V 필터"
+   },
+   "area_grade": "104㎡^2등급",
+   "size_wxhxd_mm": null,
+   "release_date": "2022-07-15",
+   "status": "ACTIVE",
+   "option_group": null,
+   "rank": {
+    "newest_all": 33,
+    "sales_all": 29
+   },
+   "subscription": {
+    "newest": 20,
+    "sales": 13,
+    "status": "ACTIVE"
+   },
+   "group": "X-2022",
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as322dsfam-akor2",
+   "web_existing": null
+  },
+  {
+   "sku": "AS192DSFAM.AKOR2",
+   "sales_model_code": "AS192DSFAM",
+   "suffix": "AKOR2",
+   "model_id": "MD10784830",
+   "name": "오브제컬렉션 360° 공기청정기 + 무빙휠 세트",
+   "color": null,
+   "category_sub": "360˚ 공기청정기",
+   "attrs": {},
+   "area_grade": null,
+   "size_wxhxd_mm": null,
+   "release_date": "2022-07-11",
+   "status": "ACTIVE",
+   "option_group": null,
+   "rank": {
+    "newest_all": 34,
+    "sales_all": 34
+   },
+   "subscription": {
+    "newest": 21,
+    "sales": 12,
+    "status": "ACTIVE"
+   },
+   "group": "X-2022",
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as192dsfam-akor2",
+   "web_existing": null
+  },
+  {
+   "sku": "AS405BWRP",
+   "sales_model_code": "AS405BWRP",
+   "suffix": "AKOR",
+   "model_id": "MD10628830",
+   "name": "스탠드 공기청정기",
+   "color": "화이트",
+   "category_sub": "스탠드 공기청정기",
+   "attrs": {
+    "필터": "V 필터"
+   },
+   "area_grade": "130.9㎡^1등급",
+   "size_wxhxd_mm": "590x320x1840",
+   "release_date": "2020-04-22",
+   "status": "ACTIVE",
+   "option_group": null,
+   "rank": {
+    "newest_all": 35,
+    "sales_all": 35
+   },
+   "subscription": null,
+   "group": "X-STAND2020",
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as405bwrp",
+   "web_existing": {
+    "file": "AS405-b56-522be5.glb",
+    "variant": "AS405BWRP.AKOR",
+    "bbox_wxhxd_mm": "590x1840x320"
+   }
+  },
+  {
+   "sku": "AS305DWWAM.AKOR2",
+   "sales_model_code": "AS305DWWAM",
+   "suffix": "AKOR2",
+   "model_id": "MD10772839",
+   "name": "AI 360˚ 공기청정기 플러스+ 무빙휠 세트",
+   "color": "크리미 스노우",
+   "category_sub": "360˚ 공기청정기",
+   "attrs": {
+    "형태": "2단",
+    "필터": "V2 필터"
+   },
+   "area_grade": "100㎡^2등급",
+   "size_wxhxd_mm": "376x1073x376",
+   "release_date": "2025-02-14",
+   "status": "SOLD_OUT",
+   "option_group": null,
+   "rank": {
+    "newest_all": 36,
+    "sales_all": 36
+   },
+   "subscription": {
+    "newest": 23,
+    "sales": 23,
+    "status": "SOLD_OUT"
+   },
+   "group": "G1",
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as305dwwam-akor2",
+   "web_existing": null
+  },
+  {
+   "sku": "AS153HWFS1.AKORR",
+   "sales_model_code": "AS153HWFS1",
+   "suffix": "AKORR",
+   "model_id": "MD10472839",
+   "name": "360˚ 공기청정기 Hit",
+   "color": null,
+   "category_sub": "360˚ 공기청정기",
+   "attrs": {},
+   "area_grade": null,
+   "size_wxhxd_mm": null,
+   "release_date": "2024-10-11",
+   "status": "SOLD_OUT",
+   "option_group": null,
+   "rank": {
+    "newest_all": 37,
+    "sales_all": 38
+   },
+   "subscription": null,
+   "group": "X-hit-soldout",
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as153hwfs1-akorr",
+   "web_existing": null
+  },
+  {
+   "sku": "AS064PCBAR",
+   "sales_model_code": "AS064PCBAR",
+   "suffix": "AKOR",
+   "model_id": "MD10330829",
+   "name": "오브제컬렉션 에어로퍼니처(원형)",
+   "color": "클레이 브라운",
+   "category_sub": "에어로시리즈",
+   "attrs": {
+    "필터": "V 필터",
+    "주요 기능": "UV 팬살균"
+   },
+   "area_grade": "19.8㎡^3등급",
+   "size_wxhxd_mm": "410x561x410",
+   "release_date": "2024-03-15",
+   "status": "SOLD_OUT",
+   "option_group": null,
+   "rank": {
+    "newest_all": 38,
+    "sales_all": 37
+   },
+   "subscription": null,
+   "group": "G9",
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as064pcbar",
+   "web_existing": null
+  },
+  {
+   "sku": "AS336NSLC",
+   "sales_model_code": "AS336NSLC",
+   "suffix": "AKOR",
+   "model_id": "MD10736831",
+   "name": "AI 오브제컬렉션 360˚ 공기청정기 M5",
+   "color": "카밍 베이지",
+   "category_sub": "360˚ 공기청정기",
+   "attrs": {
+    "형태": "2단",
+    "필터": "M5 필터",
+    "주요 기능": "UV 팬살균"
+   },
+   "area_grade": "109.0㎡^2등급",
+   "size_wxhxd_mm": "377x1100x377",
+   "release_date": "2026-01-27",
+   "status": "NOT_FOR_SALE",
+   "option_group": null,
+   "rank": {
+    "newest_all": 39,
+    "sales_all": 39
+   },
+   "subscription": null,
+   "group": "G3",
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as336nslc",
+   "web_existing": null
+  },
+  {
+   "sku": "AS356NSHHM",
+   "sales_model_code": "AS356NSHHM",
+   "suffix": "AKOR",
+   "model_id": "MD10762837",
+   "name": "AI 오브제컬렉션 360˚ 공기청정기 M5 + 무빙휠 세트",
+   "color": "카밍 베이지",
+   "category_sub": "360˚ 공기청정기",
+   "attrs": {
+    "형태": "2단",
+    "필터": "M5 필터",
+    "주요 기능": "UV 팬살균"
+   },
+   "area_grade": "114㎡^2등급",
+   "size_wxhxd_mm": "377x1100x377",
+   "release_date": "2026-01-27",
+   "status": "NOT_FOR_SALE",
+   "option_group": null,
+   "rank": {
+    "newest_all": 40,
+    "sales_all": 40
+   },
+   "subscription": null,
+   "group": "G3",
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as356nshhm",
+   "web_existing": null
+  },
+  {
+   "sku": "AS336NSLCM",
+   "sales_model_code": "AS336NSLCM",
+   "suffix": "AKOR",
+   "model_id": "MD10762838",
+   "name": "AI 오브제컬렉션 360˚ 공기청정기 M5 + 무빙휠 세트",
+   "color": "카밍 베이지",
+   "category_sub": "360˚ 공기청정기",
+   "attrs": {
+    "형태": "2단",
+    "필터": "M5 필터",
+    "주요 기능": "UV 팬살균"
+   },
+   "area_grade": "109㎡^2등급",
+   "size_wxhxd_mm": "377x1100x377",
+   "release_date": "2026-01-27",
+   "status": "NOT_FOR_SALE",
+   "option_group": null,
+   "rank": {
+    "newest_all": 41,
+    "sales_all": 41
+   },
+   "subscription": {
+    "newest": 24,
+    "sales": 24,
+    "status": "NOT_FOR_SALE"
+   },
+   "group": "G3",
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as336nslcm",
+   "web_existing": null
+  },
+  {
+   "sku": "AS064PWBAS",
+   "sales_model_code": "AS064PWBAS",
+   "suffix": "AKOR",
+   "model_id": "MD10565827",
+   "name": "오브제컬렉션 에어로퍼니처 시나모롤 리미티드 에디션",
+   "color": null,
+   "category_sub": "에어로시리즈",
+   "attrs": {
+    "필터": "V 필터",
+    "주요 기능": "UV 팬살균"
+   },
+   "area_grade": "19.8㎡^3등급",
+   "size_wxhxd_mm": "410x561x410",
+   "release_date": "2025-03-18",
+   "status": "NOT_FOR_SALE",
+   "option_group": null,
+   "rank": {
+    "newest_all": 42,
+    "sales_all": 42
+   },
+   "subscription": null,
+   "group": "G9",
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as064pwbas",
+   "web_existing": null
+  },
+  {
+   "sku": "AS305DWWLM",
+   "sales_model_code": "AS305DWWLM",
+   "suffix": "AKOR",
+   "model_id": "MD10552830",
+   "name": "AI 360˚ 공기청정기 플러스 + 무빙휠 세트",
+   "color": "크리미 스노우",
+   "category_sub": "360˚ 공기청정기",
+   "attrs": {
+    "형태": "2단",
+    "필터": "V2 필터"
+   },
+   "area_grade": "100㎡^2등급",
+   "size_wxhxd_mm": "376x1073x376",
+   "release_date": "2025-02-14",
+   "status": "NOT_FOR_SALE",
+   "option_group": null,
+   "rank": {
+    "newest_all": 43,
+    "sales_all": 43
+   },
+   "subscription": null,
+   "group": "G1",
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as305dwwlm",
+   "web_existing": null
+  },
+  {
+   "sku": "AS183HWFS.AKOR1",
+   "sales_model_code": "AS183HWFS",
+   "suffix": "AKOR1",
+   "model_id": "MD10523826",
+   "name": "360˚ 공기청정기 Hit",
+   "color": "화이트",
+   "category_sub": "360˚ 공기청정기",
+   "attrs": {
+    "형태": "1단",
+    "필터": "V 필터"
+   },
+   "area_grade": "62㎡^2등급",
+   "size_wxhxd_mm": "315x511x315",
+   "release_date": "2025-01-31",
+   "status": "NOT_FOR_SALE",
+   "option_group": null,
+   "rank": {
+    "newest_all": 44,
+    "sales_all": 44
+   },
+   "subscription": null,
+   "group": "G5",
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as183hwfs-akor1",
+   "web_existing": null
+  },
+  {
+   "sku": "AS153HWFS.AKOR1",
+   "sales_model_code": "AS153HWFS",
+   "suffix": "AKOR1",
+   "model_id": "MD10523827",
+   "name": "360˚ 공기청정기 Hit",
+   "color": "화이트",
+   "category_sub": "360˚ 공기청정기",
+   "attrs": {
+    "형태": "1단",
+    "필터": "V 필터"
+   },
+   "area_grade": "50㎡^2등급",
+   "size_wxhxd_mm": "315x511x315",
+   "release_date": "2024-12-26",
+   "status": "NOT_FOR_SALE",
+   "option_group": null,
+   "rank": {
+    "newest_all": 45,
+    "sales_all": 45
+   },
+   "subscription": null,
+   "group": "G5",
+   "product_page": "https://www.lge.co.kr/product/air-purifier/as153hwfs-akor1",
+   "web_existing": null
+  }
+ ],
+ "downloads": "없음(설명서는 조회 결과의 목록만 확인, 파일 내용은 보지 않음)"
+}

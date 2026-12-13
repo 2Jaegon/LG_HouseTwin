@@ -1,0 +1,55 @@
+{
+ "sku": "86MRGB83BES",
+ "full_code": "86MRGB83BES.AKRG",
+ "model_name": "86MRGB83BEA",
+ "family_id": "86MRGB83",
+ "output": "86MRGB83-stand",
+ "install_type": "스탠드형",
+ "size_in": 86,
+ "screen_cm": 217,
+ "display": "Mini RGB",
+ "glb": "web/86MRGB83-stand.glb",
+ "variant_name": "86MRGB83BES.AKRG",
+ "variant_index": 0,
+ "material_overrides": {
+  "Logo": "86MRGB83BES.AKRG__logo"
+ },
+ "logo": "lg_mark",
+ "official_url": "https://www.lge.co.kr/tvs/86mrgb83bea-stand",
+ "checked_at": "2026-12-04",
+ "product_dims_mm": {
+  "without_stand": {
+   "w": 1929,
+   "h": 1108,
+   "d": 51.9
+  },
+  "with_stand": {
+   "w": 1929,
+   "h": 1174,
+   "d": 359
+  },
+  "source": {
+   "title": "lge.co.kr 상세 페이지 사양표",
+   "url": "https://www.lge.co.kr/tvs/86mrgb83bea-stand",
+   "checked_at": "2026-12-03"
+  }
+ },
+ "glb_bbox_mm": {
+  "w": 1929,
+  "h": 1174,
+  "d": 359
+ },
+ "included_part": "SA-85DO86 (스탠드)",
+ "installation": {
+  "file": "metadata/installation/86MRGB83BES.json",
+  "policy": "결과는 '적합 후보'가 최고. 설치 승인 아님"
+ },
+ "qa": {
+  "appearance_total": 91,
+  "appearance_file": "qa/appearance-score.json",
+  "dimension_file": "qa/dimension-check.json",
+  "install_tests_file": "qa/installation-tests.json",
+  "web_file": "qa/web-check.json"
+ },
+ "notes": []
+}

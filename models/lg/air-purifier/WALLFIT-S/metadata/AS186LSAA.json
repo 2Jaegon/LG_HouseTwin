@@ -1,0 +1,50 @@
+{
+ "sku": "AS186LSAA",
+ "full_code": "AS186LSAA.AKOR",
+ "name": "LG 퓨리케어 AI 오브제컬렉션 월핏 (스탠드)",
+ "color": "카밍 베이지",
+ "category_sub": "스탠드 공기청정기",
+ "family_id": "WALLFIT-S",
+ "install": "stand",
+ "output": "WALLFIT-S-perf-stand",
+ "glb": "web/WALLFIT-S-perf-stand.glb",
+ "variant_name": "AS186LSAA.AKOR",
+ "variant_index": 0,
+ "official_url": "https://www.lge.co.kr/product/air-purifier/as186lsaa",
+ "checked_at": "2026-12-07",
+ "official_spec": {
+  "body_mm": {
+   "w": 560.0,
+   "h": 540.0,
+   "d": 180.0
+  },
+  "weight_kg": 10.1,
+  "features": {
+   "청정 사용 면적 (㎡)": "59.4",
+   "색상": "카밍 베이지",
+   "필터 인식 센서": "O",
+   "공기청정 필터": "퓨리청정 V 필터 × 1개"
+  },
+  "source": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)', '제품무게 (kg)' (2026-12-07 조회)"
+ },
+ "glb_bbox_mm": {
+  "w": 560.0,
+  "h": 624.0,
+  "d": 180.0
+ },
+ "installation": {
+  "file": "metadata/installation/AS186LSAA.json",
+  "policy": "결과는 '적합 후보'가 최고. 설치 승인 아님"
+ },
+ "qa": {
+  "appearance_total": 90,
+  "appearance_file": "qa/appearance-score.json",
+  "dimension_file": "qa/dimension-check.json",
+  "install_tests_file": "qa/installation-tests.json",
+  "web_file": "qa/web-check.json"
+ },
+ "notes": [
+  "갤러리 사진 일부/전부가 다른 모델 폴더(md10698828)에 있음. 제품 페이지가 그렇게 연결함",
+  "네모 타공 커버 (사진 f01)"
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "family_id": "BUILTIN-WU523",
+ "category": "water-purifier",
+ "version": "v01",
+ "install": "builtin",
+ "shared_geometry": "SKU 2개(WU523AWB 크림 화이트·WU523ACB 베이지) 같은 모양. 출력 2개: 언더싱크 본체(은색 몸통·검은 뚜껑·받침) + 상판 파우셋(지름 48 기둥, 길이 188 트랙 모양 머리, 출수구, 윗면 조작부)",
+ "grouping_evidence": "사양표 두 SKU 본체 170×420×410·파우셋 48×264×188·무게 11.8 kg 같음, 갤러리 사진 구도 같고 색만 다름",
+ "outputs": [
+  {
+   "id": "BUILTIN-WU523-body",
+   "install": "builtin_body",
+   "install_ko": "빌트인 본체(싱크대 아래)",
+   "glb": "web/BUILTIN-WU523-body.glb",
+   "glb_sha256": "9f70dc84bffe45ee715b009651018f17cb4b1d9cd022ec047dc8d81e59fcea94",
+   "bytes": 144192,
+   "size_mm_glb": {
+    "x_w": 170.0,
+    "y_h": 420.0,
+    "z_d": 410.0
+   },
+   "bbox_mm": {
+    "w": 170,
+    "h": 420,
+    "d": 410
+   },
+   "bbox_basis": "폭 170·높이 420·깊이 410 모두 사양표(설치가이드 그림과 같음). 본체만(파우셋은 따로 GLB)",
+   "parts": {
+    "BodyLG": "wp_print_body_lg",
+    "Cap": "wp_cap_black",
+    "Plinth": "wp_plinth_grey",
+    "Shell": "wp_shell_silver"
+   },
+   "variants": [
+    {
+     "index": 0,
+     "name": "WU523AWB.AKOR",
+     "sku": "WU523AWB",
+     "metadata": "metadata/WU523AWB.json"
+    },
+    {
+     "index": 1,
+     "name": "WU523ACB.AKOR",
+     "sku": "WU523ACB",
+     "metadata": "metadata/WU523ACB.json"
+    }
+   ]
+  },
+  {
+   "id": "BUILTIN-WU523-faucet",
+   "install": "builtin_faucet",
+   "install_ko": "빌트인 파우셋(상판)",
+   "glb": "web/BUILTIN-WU523-faucet.glb",
+   "glb_sha256": "b3d38a5072a56a7855cf72fef3ac707bd6a441f14287c7b897be90f258d83545",
+   "bytes": 210516,
+   "size_mm_glb": {
+    "x_w": 48.0,
+    "y_h": 264.0,
+    "z_d": 188.0
+   },
+   "bbox_mm": {
+    "w": 48,
+    "h": 264,
+    "d": 188
+   },
+   "bbox_basis": "폭 48(기둥 지름)·높이 264·깊이 188(머리 길이, 출수 방향) 사양표. 데코링 Ø52 는 상판 위 링이라 만들지 않음(사양표 지름 48 이 bbox)",
+   "parts": {
+    "Column": "WU523AWB.AKOR__faucet",
+    "Head": "WU523AWB.AKOR__faucet",
+    "Nozzle": "wp_nozzle",
+    "ThinQPrint": "wp_print_thinq",
+    "TopPrint": "wp_print_top"
+   },
+   "variants": [
+    {
+     "index": 0,
+     "name": "WU523AWB.AKOR",
+     "sku": "WU523AWB",
+     "metadata": "metadata/WU523AWB.json"
+    },
+    {
+     "index": 1,
+     "name": "WU523ACB.AKOR",
+     "sku": "WU523ACB",
+     "metadata": "metadata/WU523ACB.json"
+    }
+   ]
+  }
+ ],
+ "color_roles": [
+  "faucet"
+ ],
+ "origin": "출력마다 원점 = bbox 바닥 가운데. 본체: 받침 밑면 y=0, 앞면 z=+205. 파우셋: 기둥 밑면(상판 윗면) y=0, 출수 방향 +z, 기둥 축 x=0·z=-70 mm, 출수구 가운데 z=+78 mm",
+ "axes": "m, Y 위, 정면 +Z, 배율 1",
+ "loader_note": "HouseTwin viewer.js loadVariant 가 index.json 의 variant(=전체 SKU) 이름으로 KHR_materials_variants 를 고른다 (qa/web-check.json)"
+}

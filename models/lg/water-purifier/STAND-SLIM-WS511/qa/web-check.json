@@ -1,0 +1,60 @@
+{
+ "checked_at": "2026-12-05",
+ "browser_check": {
+  "result": "통과(로더 검사, 스탠드형 첫 그룹) — 편집기 배치는 미실시",
+  "environment": {
+   "web_source": "origin/jiye de54ff7b 의 apps/web/vendor (three r160, GLTFLoader, meshopt decoder) 를 _local/webcheck/wp/ 에서 정적 서버(127.0.0.1:8771)로 실행. 웹 코드·저장소 수정 없음",
+   "page": "_local/webcheck/wp/check.html: viewer.js loadVariant·loadModel 과 같은 순서(index.json → glb → KHR_materials_variants 선택)로 적재",
+   "temp_only": "임시 index.json 에 키 WS511SH → STAND-SLIM-WS511-stand.glb"
+  },
+  "loader_check": {
+   "three_revision": "160",
+   "results": [
+    {
+     "key": "WS511SH",
+     "glb": "STAND-SLIM-WS511-stand.glb",
+     "variant": "WS511SH.AKOR",
+     "variant_index": 0,
+     "size_mm": [
+      260,
+      1158,
+      467
+     ],
+     "min_mm": [
+      -130,
+      0,
+      -233.5
+     ],
+     "materials": [
+      "BackPanel=wp_back_beige",
+      "Body=wp_body_white",
+      "Faucets=wp_faucet",
+      "FaucetWinL/R=wp_print_faucet_win",
+      "HeadPrint=wp_print_head",
+      "PanelRibs=wp_print_ribs",
+      "Plinth=wp_plinth",
+      "ShelfGrille=wp_print_grille",
+      "Spouts=wp_nozzle"
+     ],
+     "bbox_match": true,
+     "origin_ok": true,
+     "pass": true
+    }
+   ],
+   "all_pass": true,
+   "screenshot": "브라우저 패널 화면(로컬만)",
+   "notes": "크기 = index bbox(260×1158×467), 받침대 밑면 y=0·x·z 가운데 원점, variant 1개 선택됨"
+  },
+  "editor_placement": {
+   "result": "미실시",
+   "reason": "앱 편집기 배치는 프로젝트 생성에 usd-core 등 추가 설치(다운로드)가 필요해 DESK-168 과 같이 하지 않음",
+   "substitute": "qa/glb-inspection.json + qa/installation-tests.json(받침대만 y=0 접지, 벽 간격·상부장 규칙)"
+  },
+  "not_verified": [
+   "앱 편집기에서 바닥 배치·벽 간격 100~150 mm 스냅",
+   "웹 조명에서 베이지 골 뒤판이 사진처럼 보이는지",
+   "index.json 등록(웹개발자 결정)"
+  ],
+  "web_registration": "하지 않음(웹 배포·병합 금지). 제안은 integration/housetwin-index-entry.json"
+ }
+}

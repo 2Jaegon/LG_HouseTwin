@@ -1,0 +1,58 @@
+{
+ "sku": "32LB650BES",
+ "full_code": "32LB650BES.AKRG",
+ "model_name": "32LB650BENA",
+ "family_id": "32LB650",
+ "output": "32LB650-stand",
+ "install_type": "스탠드형",
+ "size_in": 32,
+ "screen_cm": 80,
+ "display": "LED",
+ "glb": "web/32LB650-stand.glb",
+ "variant_name": "32LB650BES.AKRG",
+ "variant_index": 0,
+ "material_overrides": {
+  "Logo": "32LB650BES.AKRG__logo"
+ },
+ "logo": "lg_mark",
+ "official_url": "https://www.lge.co.kr/tvs/32lb650bena-stand",
+ "checked_at": "2026-12-04",
+ "product_dims_mm": {
+  "without_stand": {
+   "w": 719,
+   "h": 430,
+   "d": 71
+  },
+  "with_stand": {
+   "w": 719,
+   "h": 456,
+   "d": 180
+  },
+  "source": {
+   "title": "lge.co.kr 상세 페이지 사양표",
+   "url": "https://www.lge.co.kr/tvs/32lb650bena-stand",
+   "checked_at": "2026-12-03"
+  }
+ },
+ "glb_bbox_mm": {
+  "w": 719,
+  "h": 456,
+  "d": 180
+ },
+ "included_part": null,
+ "installation": {
+  "file": "metadata/installation/32LB650BES.json",
+  "policy": "결과는 '적합 후보'가 최고. 설치 승인 아님"
+ },
+ "qa": {
+  "appearance_total": 90,
+  "appearance_file": "qa/appearance-score.json",
+  "dimension_file": "qa/dimension-check.json",
+  "install_tests_file": "qa/installation-tests.json",
+  "web_file": "qa/web-check.json"
+ },
+ "notes": [
+  "included_part null: 이 SKU 상세 페이지에서 스탠드 부품명 표기를 찾지 못함",
+  "공식 목록·상세 페이지가 다른 SKU 폴더(md10791858)의 사진을 씀"
+ ]
+}

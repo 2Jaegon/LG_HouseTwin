@@ -1,0 +1,95 @@
+{
+ "family_id": "WALLFIT-S",
+ "category": "air-purifier",
+ "version": "v01",
+ "install": "stand_or_wall",
+ "shared_geometry": "평면 트랙 모양(양끝 반원) 얇은 판형 몸체: 위 띠(LG 로고·상태표시부) + 앞 커버(앞면과 양끝을 감쌈) + 민무늬 뒤 몸체, 윗면 배출구(검은 그릴 + 닫힌 풍향 조절기), 은색 둥근 관 하단 스탠드 2개(뒤집은 U). 두 GLB 는 형상이 같고 앞 커버 무늬만 다름(AS186LSAA 네모 타공, AS185LGAA 세로 슬랫)",
+ "grouping_evidence": "사양표 두 SKU 모두 560 x 540 x 180 mm(10.1 / 10.5 kg). 갤러리 정면 사진에서 앞 커버 무늬가 달라 GLB 2개",
+ "outputs": [
+  {
+   "id": "WALLFIT-S-perf-stand",
+   "install": "stand",
+   "install_ko": "스탠드형(월핏, 바닥에 하단 스탠드)",
+   "glb": "web/WALLFIT-S-perf-stand.glb",
+   "glb_sha256": "2303f086348258260aac13b07168f8b0da1de798b05fa5cbe6bfbaba2655db22",
+   "bytes": 586724,
+   "size_mm_glb": {
+    "x_w": 560.0,
+    "y_h": 624.0,
+    "z_d": 180.0
+   },
+   "bbox_mm": {
+    "w": 560.0,
+    "h": 624.0,
+    "d": 180.0
+   },
+   "bbox_basis": "몸체 560 x 540 x 180 = 사양표·설명서, 높이 624 = 몸체 540 + 하단 스탠드 84(제품 페이지 갤러리 치수 그림 large-m02, 설명서 p8 스탠드 조립 필수)",
+   "parts": {
+    "Back": "AS186LSAA.AKOR__body",
+    "Band": "AS186LSAA.AKOR__body",
+    "Cover": "AS186LSAA.AKOR__cover",
+    "Grille": "AS186LSAA.AKOR__grille",
+    "LegL": "ap_leg",
+    "LegR": "ap_leg",
+    "Logo": "ap_print_lg_logo",
+    "PillPrint": "ap_print_pill",
+    "Vane": "AS186LSAA.AKOR__vane"
+   },
+   "variants": [
+    {
+     "index": 0,
+     "name": "AS186LSAA.AKOR",
+     "sku": "AS186LSAA",
+     "metadata": "metadata/AS186LSAA.json"
+    }
+   ]
+  },
+  {
+   "id": "WALLFIT-S-slat-stand",
+   "install": "stand",
+   "install_ko": "스탠드형(월핏, 바닥에 하단 스탠드)",
+   "glb": "web/WALLFIT-S-slat-stand.glb",
+   "glb_sha256": "64616eb0d8fa8af8974704818e33376a6e9295e107363989a307a1abfdc12c7b",
+   "bytes": 580780,
+   "size_mm_glb": {
+    "x_w": 560.0,
+    "y_h": 624.0,
+    "z_d": 180.0
+   },
+   "bbox_mm": {
+    "w": 560.0,
+    "h": 624.0,
+    "d": 180.0
+   },
+   "bbox_basis": "몸체 560 x 540 x 180 = 사양표·설명서, 높이 624 = 몸체 540 + 하단 스탠드 84(제품 페이지 갤러리 치수 그림 large-m02, 설명서 p8 스탠드 조립 필수)",
+   "parts": {
+    "Back": "AS185LGAA.AKOR__body",
+    "Band": "AS185LGAA.AKOR__body",
+    "Cover": "AS185LGAA.AKOR__cover",
+    "Grille": "AS185LGAA.AKOR__grille",
+    "LegL": "ap_leg",
+    "LegR": "ap_leg",
+    "Logo": "ap_print_lg_logo",
+    "PillPrint": "ap_print_pill",
+    "Vane": "AS185LGAA.AKOR__vane"
+   },
+   "variants": [
+    {
+     "index": 0,
+     "name": "AS185LGAA.AKOR",
+     "sku": "AS185LGAA",
+     "metadata": "metadata/AS185LGAA.json"
+    }
+   ]
+  }
+ ],
+ "color_roles": [
+  "body",
+  "cover",
+  "grille",
+  "vane"
+ ],
+ "origin": "원점 = bbox 바닥 가운데 = 두 다리 바닥 사이 가운데(y=0)",
+ "axes": "m, Y 위, 정면 +Z, 배율 1",
+ "loader_note": "HouseTwin viewer.js loadVariant 가 index.json 의 variant(=전체 SKU) 이름으로 KHR_materials_variants 를 고른다 (qa/web-check.json)"
+}

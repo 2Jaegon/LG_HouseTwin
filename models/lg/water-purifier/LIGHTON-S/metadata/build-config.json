@@ -1,0 +1,649 @@
+{
+ "outputs": [
+  {
+   "id": "LIGHTON-S-desk",
+   "install": "desk",
+   "skus": [
+    "WD121MCB",
+    "WD221MCB"
+   ]
+  }
+ ],
+ "skus": [
+  {
+   "sku": "WD121MCB",
+   "full": "WD121MCB.AKOR",
+   "color": "카밍 베이지",
+   "photo_model": "WD121MCB",
+   "photo_views": {
+    "front": "m01",
+    "side": "m06",
+    "top": "m07",
+    "oblique": "m04"
+   }
+  },
+  {
+   "sku": "WD221MCB",
+   "full": "WD221MCB.AKOR",
+   "color": "카밍 베이지",
+   "photo_model": "WD221MCB",
+   "photo_views": {
+    "front": "m01",
+    "side": "m06",
+    "top": "m07",
+    "oblique": "m04"
+   }
+  }
+ ],
+ "materials": {
+  "base": {
+   "wp_body_white": {
+    "rgb": [
+     229,
+     229,
+     229
+    ],
+    "rough": 0.35
+   },
+   "wp_front_beige": {
+    "rgb": [
+     221,
+     214,
+     209
+    ],
+    "rough": 0.3
+   },
+   "wp_outlet_beige": {
+    "rgb": [
+     226,
+     220,
+     214
+    ],
+    "rough": 0.3
+   },
+   "wp_nozzle": {
+    "rgb": [
+     170,
+     172,
+     175
+    ],
+    "rough": 0.25,
+    "metal": 1.0
+   },
+   "wp_feet": {
+    "rgb": [
+     205,
+     205,
+     205
+    ],
+    "rough": 0.6
+   }
+  },
+  "roles": {},
+  "parts": {
+   "Base": "wp_feet",
+   "Body": "wp_body_white",
+   "FrontPanel": "wp_front_beige",
+   "Outlet": "wp_outlet_beige",
+   "Nozzle": "wp_nozzle"
+  },
+  "basis": "두 SKU 같은 색(카밍 베이지). 사진 색: 앞 228/222/218, 큐브 233/229/223, 옆 236, 위 241"
+ },
+ "decal_kinds": {
+  "top_121": {
+   "size_mm": [
+    128,
+    226
+   ],
+   "px_per_mm": 8,
+   "basis": "m07 위 사진 4.394 px/mm 로 재어 다시 그림 (정수전용: 조명·용량)",
+   "elements": [
+    {
+     "t": "digits",
+     "text": "120",
+     "x": 67.6,
+     "y": 143,
+     "h": 13.7,
+     "rgb": [
+      208,
+      208,
+      208
+     ]
+    },
+    {
+     "t": "text",
+     "text": "ml",
+     "x": 90,
+     "y": 147,
+     "h": 2.2,
+     "rgb": [
+      195,
+      195,
+      195
+     ]
+    },
+    {
+     "t": "drop",
+     "x": 65.4,
+     "y": 203.7,
+     "h": 13,
+     "rgb": [
+      198,
+      198,
+      198
+     ],
+     "outline": true,
+     "bubbles": true
+    },
+    {
+     "t": "cup",
+     "x": 104,
+     "y": 193,
+     "h": 6.5,
+     "rgb": [
+      175,
+      175,
+      175
+     ]
+    },
+    {
+     "t": "text",
+     "text": "조명",
+     "x": 24.4,
+     "y": 202.4,
+     "h": 3.6,
+     "rgb": [
+      120,
+      120,
+      120
+     ],
+     "bold": true
+    },
+    {
+     "t": "text",
+     "text": "* Wi-Fi",
+     "x": 24.4,
+     "y": 207.4,
+     "h": 2.2,
+     "rgb": [
+      150,
+      150,
+      150
+     ]
+    },
+    {
+     "t": "text",
+     "text": "용량",
+     "x": 104,
+     "y": 202.4,
+     "h": 3.6,
+     "rgb": [
+      120,
+      120,
+      120
+     ],
+     "bold": true
+    },
+    {
+     "t": "text",
+     "text": "* 출수구살균",
+     "x": 104,
+     "y": 207.4,
+     "h": 2.2,
+     "rgb": [
+      150,
+      150,
+      150
+     ]
+    },
+    {
+     "t": "text",
+     "text": "* 3초간 누름",
+     "x": 4.4,
+     "y": 220,
+     "h": 2.4,
+     "rgb": [
+      150,
+      150,
+      150
+     ],
+     "anchor": "lm"
+    },
+    {
+     "t": "text",
+     "text": "ThinQ",
+     "x": 116,
+     "y": 220,
+     "h": 4.4,
+     "rgb": [
+      150,
+      150,
+      150
+     ],
+     "bold": true
+    }
+   ]
+  },
+  "top_221": {
+   "size_mm": [
+    128,
+    226
+   ],
+   "px_per_mm": 8,
+   "basis": "WD221MCB m07 (온정: 정수·맞춤·온수 줄 추가)",
+   "elements": [
+    {
+     "t": "digits",
+     "text": "120",
+     "x": 67.6,
+     "y": 143,
+     "h": 13.7,
+     "rgb": [
+      208,
+      208,
+      208
+     ]
+    },
+    {
+     "t": "text",
+     "text": "ml",
+     "x": 90,
+     "y": 147,
+     "h": 2.2,
+     "rgb": [
+      195,
+      195,
+      195
+     ]
+    },
+    {
+     "t": "drop",
+     "x": 65.4,
+     "y": 203.7,
+     "h": 13,
+     "rgb": [
+      198,
+      198,
+      198
+     ],
+     "outline": true,
+     "bubbles": true
+    },
+    {
+     "t": "cup",
+     "x": 104,
+     "y": 193,
+     "h": 6.5,
+     "rgb": [
+      175,
+      175,
+      175
+     ]
+    },
+    {
+     "t": "text",
+     "text": "조명",
+     "x": 24.4,
+     "y": 202.4,
+     "h": 3.6,
+     "rgb": [
+      120,
+      120,
+      120
+     ],
+     "bold": true
+    },
+    {
+     "t": "text",
+     "text": "* Wi-Fi",
+     "x": 24.4,
+     "y": 207.4,
+     "h": 2.2,
+     "rgb": [
+      150,
+      150,
+      150
+     ]
+    },
+    {
+     "t": "text",
+     "text": "용량",
+     "x": 104,
+     "y": 202.4,
+     "h": 3.6,
+     "rgb": [
+      120,
+      120,
+      120
+     ],
+     "bold": true
+    },
+    {
+     "t": "text",
+     "text": "* 출수구살균",
+     "x": 104,
+     "y": 207.4,
+     "h": 2.2,
+     "rgb": [
+      150,
+      150,
+      150
+     ]
+    },
+    {
+     "t": "text",
+     "text": "* 3초간 누름",
+     "x": 4.4,
+     "y": 220,
+     "h": 2.4,
+     "rgb": [
+      150,
+      150,
+      150
+     ],
+     "anchor": "lm"
+    },
+    {
+     "t": "text",
+     "text": "ThinQ",
+     "x": 116,
+     "y": 220,
+     "h": 4.4,
+     "rgb": [
+      150,
+      150,
+      150
+     ],
+     "bold": true
+    },
+    {
+     "t": "drop",
+     "x": 24.4,
+     "y": 166.9,
+     "h": 6.5,
+     "rgb": [
+      185,
+      185,
+      185
+     ],
+     "outline": true
+    },
+    {
+     "t": "text",
+     "text": "정수",
+     "x": 24.4,
+     "y": 176,
+     "h": 3.6,
+     "rgb": [
+      120,
+      120,
+      120
+     ],
+     "bold": true
+    },
+    {
+     "t": "text",
+     "text": "맞춤",
+     "x": 64.5,
+     "y": 176,
+     "h": 3.6,
+     "rgb": [
+      120,
+      120,
+      120
+     ],
+     "bold": true
+    },
+    {
+     "t": "text",
+     "text": "온수",
+     "x": 104.6,
+     "y": 176,
+     "h": 3.6,
+     "rgb": [
+      120,
+      120,
+      120
+     ],
+     "bold": true
+    },
+    {
+     "t": "text",
+     "text": "* 잠금/풀림",
+     "x": 104.6,
+     "y": 181,
+     "h": 2.2,
+     "rgb": [
+      150,
+      150,
+      150
+     ]
+    }
+   ]
+  },
+  "front_logo": {
+   "size_mm": [
+    30,
+    12
+   ],
+   "px_per_mm": 10,
+   "basis": "m01 앞면 왼쪽 위 옅은 LG",
+   "elements": [
+    {
+     "t": "lg",
+     "x": 16,
+     "y": 6,
+     "h": 8,
+     "rgb": [
+      212,
+      206,
+      200
+     ]
+    }
+   ]
+  }
+ },
+ "decals": [
+  {
+   "name": "TopPrint",
+   "kind_by_sku": {
+    "WD121MCB": "top_121",
+    "WD221MCB": "top_221"
+   },
+   "center": [
+    0,
+    358,
+    -31
+   ],
+   "size": [
+    128,
+    226
+   ],
+   "facing": "+y"
+  },
+  {
+   "name": "FrontLogo",
+   "kind": "front_logo",
+   "center": [
+    -46.8,
+    345.4,
+    84.05
+   ],
+   "size": [
+    30,
+    12
+   ],
+   "facing": "+z"
+  }
+ ],
+ "photos": {
+  "init": {
+   "front": [
+    0,
+    12
+   ],
+   "side": [
+    90,
+    4
+   ],
+   "top": [
+    0,
+    89
+   ],
+   "oblique": [
+    -35,
+    12
+   ]
+  },
+  "mask_threshold": 250
+ },
+ "render": {
+  "world": 0.86,
+  "key": 22,
+  "fill": 15,
+  "back": 12,
+  "basis": "DESK-168 에서 맞춘 값"
+ },
+ "qa": {
+  "dims": [
+   {
+    "output": "LIGHTON-S-desk",
+    "item": "폭 W",
+    "official": 132,
+    "parts": "all",
+    "axis": "x",
+    "source": "사양표 132 x 358 x 230"
+   },
+   {
+    "output": "LIGHTON-S-desk",
+    "item": "높이 H",
+    "official": 358,
+    "parts": "all",
+    "axis": "y",
+    "source": "사양표·설치가이드 35.8 cm"
+   },
+   {
+    "output": "LIGHTON-S-desk",
+    "item": "본체 깊이 D (출수 큐브 제외)",
+    "official": 230,
+    "parts": [
+     "Body",
+     "FrontPanel",
+     "Base"
+    ],
+    "axis": "z",
+    "source": "사양표·설치가이드 '두께 23 cm'"
+   },
+   {
+    "output": "LIGHTON-S-desk",
+    "item": "본체 폭",
+    "official": 132,
+    "parts": [
+     "Body"
+    ],
+    "axis": "x",
+    "source": "사양표"
+   },
+   {
+    "output": "LIGHTON-S-desk",
+    "item": "바닥~노즐 끝",
+    "official": 251,
+    "parts": [
+     "Nozzle"
+    ],
+    "axis": "y",
+    "measure": "min",
+    "source": "갤러리 m02 치수 그림 '251mm'",
+    "note": "그림 숫자는 공식, 해석은 추정"
+   }
+  ],
+  "floor_parts": [
+   "Base"
+  ]
+ },
+ "installation": {
+  "test_base": {
+   "counter_w": 600,
+   "counter_d": 600,
+   "back_gap": 20,
+   "side_gap": 150,
+   "top_gap": 200,
+   "counter_load_kg": 50,
+   "on_floor": true,
+   "hole_dia": 35,
+   "cabinet_w": 800,
+   "cabinet_h": 600,
+   "cabinet_d": 550,
+   "faucet_to_body": 500
+  },
+  "test_base_note": "시험용으로 만든 값 (공식값·실측값 아님)",
+  "footprint_d": {
+   "value": 230,
+   "basis": "사양표 깊이(본체). 출수 큐브는 위쪽에서 앞으로 나와 받침면에 닿지 않음"
+  }
+ },
+ "package": {
+  "version": "v01",
+  "created": "2026-12-05"
+ },
+ "appearance": {
+  "rubric": {
+   "silhouette": 25,
+   "parts": 20,
+   "color": 20,
+   "print": 15,
+   "details": 10,
+   "shading": 10
+  },
+  "rubric_meaning": {
+   "silhouette": "같은 카메라 실루엣·비율 (XOR)",
+   "parts": "주요 부품(본체·머리·조작부·출수구·노즐·밑판) 형상과 위치",
+   "color": "SKU 색·재질(광택 판·크롬)",
+   "print": "조작부 인쇄 배치·글자·아이콘",
+   "details": "이음선·옆판 테두리·발·밑판",
+   "shading": "흰 배경 촬영과 같은 조명·음영"
+  },
+  "common": {
+   "silhouette": [
+    23,
+    "XOR 정면 1.0~1.1%·옆 1.0~1.2%·위 2.4%·사선 2.6%. 사선 사진에서 출수 큐브가 렌더보다 오른쪽·앞으로 조금 더 나와 보임(돌출 62 는 옆·위 사진 추정)"
+   ],
+   "parts": [
+    18,
+    "본체·베이지 앞판·출수 큐브·크롬 노즐·밑판 있음. 큐브 아래 조명(라이트온 LED)·뒷면 호스 연결부는 없음"
+   ],
+   "color": [
+    19,
+    "앞판·큐브 베이지, 옆·위 흰색이 사진과 실루엣 칸별 밝기 ±4 안"
+   ],
+   "print": [
+    14,
+    "윗면 표시창(120 ml)·버튼 글자 배치를 SKU 별로(정수전용 2줄 / 온정 3줄) 다시 그림, 앞면 옅은 LG. 아이콘 단순화"
+   ],
+   "details": [
+    9,
+    "밑판(앞 12·뒤 11.5 안쪽)·앞판 테두리. 윗면 뒤 왼쪽 작은 표시는 없음"
+   ],
+   "shading": [
+    9,
+    "흰 배경 조명과 비슷. 윗면이 사진보다 약 5 밝음"
+   ]
+  },
+  "by_sku": {},
+  "per_sku_note": {
+   "WD121MCB": "정수전용: 윗면 버튼 조명·용량",
+   "WD221MCB": "온정: 윗면 정수·맞춤·온수 줄 추가"
+  }
+ },
+ "texts": {
+  "shared_geometry": "2개 SKU 같은 몸체(흰 몸체·베이지 앞판·출수 큐브·크롬 노즐·밑판)와 같은 색(카밍 베이지). 윗면 조작부 인쇄만 SKU variant",
+  "grouping_evidence": "사양표 132×358×230 두 SKU 같음, 갤러리 사진 형상 같음. 정수전용(WD121MCB, 4.6 kg)과 온정(WD221MCB, 5.3 kg)은 윗면 버튼 줄 수만 다름",
+  "origin": "원점 = bbox 바닥 가운데(밑판 y=0, x 가운데, 큐브 포함 깊이 292 의 가운데 z=0). 본체 뒷면 z = -146, 본체 앞면 z = +84, 출수 큐브 앞면 z = +146 mm",
+  "coord_note_md": "- 카탈로그 `product_dims_mm` 132×358×230 은 본체 값이고, GLB 깊이 292 는 출수 큐브 돌출 62 mm(**사진 추정**, 공식 자료 없음)를 더한 값입니다.\n- 조작부는 **윗면**에 있습니다(라이트온). 위에 상부장이 붙으면 조작이 어렵다는 점은 앱에서 따로 안내할지 정해 주세요(공식 숫자는 위 150 mm 만 있음).\n",
+  "color_note": "두 SKU 색이 같아(카밍 베이지) 바뀌는 재질은 윗면 인쇄 `wp_print_top_121` ↔ `wp_print_top_221` 하나입니다. 공통: wp_body_white(몸체), wp_front_beige(앞판), wp_outlet_beige(큐브), wp_nozzle, wp_feet(밑판), wp_print_front_logo",
+  "install_note": "데스크형: 제품 위 150 mm, 벽면 측 10 mm, 옆면 측 100 mm (미확보 시 설치 불가). 받침면 깊이는 본체 230 기준(뒤 간격 포함). 라이트온은 설치가이드 '배수호스 연결 위해 타공 필수' 목록 문구가 있으나 대상 모델명 목록에 WD121/221 이 없어 참고로만",
+  "decide_md": "- 옆면 간격 100 mm 해석(한쪽/합)과 배치 상자(본체 132×358×230 / GLB 132×358×292) — DESK-168 과 같은 결정.\n- 출수 큐브 돌출 62 mm 는 사진 추정입니다. 공식 값이 나오면 바꿔야 합니다.\n",
+  "test_md": "1. 주방 카운터 위에 WD121MCB 를 놓고 크기 0.132×0.358×0.292 m, 밑판만 카운터에 닿는지, 큐브·노즐이 방 쪽(+Z)인지 봅니다.\n2. WD221MCB 로 바꿔 윗면 버튼 줄(정수·맞춤·온수)이 생기는지, 새로고침 뒤 유지되는지 봅니다.\n3. 데스크형 로더 브라우저 검사는 DESK-168 에서 통과, 이 그룹은 GLB 검사로 대신(`qa/web-check.json`).\n",
+  "not_verified_md": "- 앱 편집기 배치·새로고침 유지.\n- 큐브 아래 조명(라이트온 LED) 켜진 모습은 만들지 않음(꺼진 상태).\n- 출수 큐브 돌출 깊이 공식 값.\n"
+ }
+}

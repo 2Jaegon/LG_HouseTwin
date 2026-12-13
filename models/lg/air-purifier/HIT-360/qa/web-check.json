@@ -1,0 +1,76 @@
+{
+ "checked_at": "2026-12-07",
+ "browser_check": {
+  "result": "GLB 검사로 대신함(통과) — 같은 설치 방식의 브라우저 로더 검사는 PLUS-2T 에서 통과, 편집기 배치는 미실시",
+  "basis": "docs/modeling/air-purifier/NEXT.md 규칙: 브라우저 검수는 새 설치 방식 첫 그룹만(바닥형 1 PLUS-2T, 스탠드형 10 WALLFIT-S). 같은 파이프라인·같은 variant 방식이라 GLB 구조 검사로 대신",
+  "reference_loader_check": "models/lg/air-purifier/PLUS-2T/qa/web-check.json",
+  "glb_checks": [
+   {
+    "output": "HIT-360-floor",
+    "glb": "web/HIT-360-floor.glb",
+    "bytes": 694560,
+    "checks": {
+     "size_vs_bbox_mm": {
+      "glb": [
+       315.0,
+       510.95,
+       315.02
+      ],
+      "bbox": [
+       315.0,
+       511.0,
+       315.0
+      ],
+      "pass": true
+     },
+     "origin_bottom_centre": {
+      "min_y_mm": 0,
+      "x_centre_mm": 0.0,
+      "z_centre_mm": 0.03,
+      "pass": true
+     },
+     "variants_are_full_skus_in_order": {
+      "variants": [
+       "AS156HWWC.AKOR",
+       "AS186HWWL.AKOR",
+       "AS186HWWA.AKOR",
+       "AS156HWWL.AKOR"
+      ],
+      "pass": true
+     },
+     "no_surface_js_pattern_in_materials": {
+      "materials": [
+       "AS156HWWC.AKOR__body",
+       "AS156HWWC.AKOR__body_grille",
+       "AS156HWWL.AKOR__body",
+       "AS156HWWL.AKOR__body_grille",
+       "AS186HWWA.AKOR__body",
+       "AS186HWWA.AKOR__body_grille",
+       "AS186HWWL.AKOR__body",
+       "AS186HWWL.AKOR__body_grille",
+       "ap_grille_top",
+       "ap_neck_gray",
+       "ap_print_display",
+       "ap_print_lg_logo"
+      ],
+      "pass": true
+     },
+     "no_external_uri_camera_light": {
+      "pass": true
+     }
+    }
+   }
+  ],
+  "all_pass": true,
+  "editor_placement": {
+   "result": "미실시",
+   "reason": "앱 편집기 배치는 프로젝트 생성에 추가 설치(다운로드)가 필요해 하지 않음"
+  },
+  "not_verified": [
+   "앱 편집기 배치·새로고침 유지",
+   "웹 조명에서의 광택·색 (Blender Cycles 렌더로만 비교)",
+   "index.json 등록(웹개발자 결정)"
+  ],
+  "web_registration": "하지 않음(웹 배포·병합 금지). 제안은 integration/housetwin-index-entry.json"
+ }
+}

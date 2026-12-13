@@ -1,0 +1,255 @@
+{
+ "family_id": "115QNED90",
+ "note": "TV 공용 스크립트(tools/modeling/tv/*.py <FAMILY>)가 읽는 설정. 형상은 geometry-spec.json sizes.<size>, 설치 규칙은 installation/<SKU>.json",
+ "outputs": [
+  {
+   "id": "115QNED90-stand",
+   "size": "115",
+   "install": "stand",
+   "skus": [
+    "115QNED90BS"
+   ]
+  },
+  {
+   "id": "115QNED90-wall",
+   "size": "115",
+   "install": "wall",
+   "skus": [
+    "115QNED90BW"
+   ]
+  }
+ ],
+ "skus": [
+  {
+   "sku": "115QNED90BS",
+   "full": "115QNED90BS.AKRQ",
+   "model_name": "115QNED90BK",
+   "install": "stand",
+   "logo": "lg_qned",
+   "photo_model": "115QNED90BK",
+   "url": "https://www.lge.co.kr/tvs/115qned90bk-stand"
+  },
+  {
+   "sku": "115QNED90BW",
+   "full": "115QNED90BW.AKRQ",
+   "model_name": "115QNED90BK",
+   "install": "wall",
+   "logo": "lg_qned",
+   "photo_model": "115QNED90BK",
+   "url": "https://www.lge.co.kr/tvs/115qned90bk-wall"
+  }
+ ],
+ "photo_note": "115QNED90BK 사진은 스탠드형 페이지(다리 있음, 낮은 단계 1524) → 벽걸이 SKU 115QNED90BW 는 몸체만 비교",
+ "logos": {
+  "lg_qned": {
+   "text": "LG QNED",
+   "mark": false,
+   "basis": "115QNED90BK m04: 턱 오른쪽 끝 'LG QNED'"
+  },
+  "rgb": [
+   150,
+   150,
+   152
+  ],
+  "px_per_mm": 20
+ },
+ "materials": {
+  "base": {
+   "tv_screen": {
+    "rgb": [
+     10,
+     10,
+     11
+    ],
+    "rough": 0.08,
+    "coat": 1.0
+   },
+   "tv_frame": {
+    "rgb": [
+     150,
+     150,
+     155
+    ],
+    "rough": 0.4,
+    "metal": 0.1
+   },
+   "tv_chin": {
+    "rgb": [
+     40,
+     40,
+     42
+    ],
+    "rough": 0.35,
+    "metal": 0.15
+   },
+   "tv_back": {
+    "rgb": [
+     44,
+     44,
+     47
+    ],
+    "rough": 0.55
+   },
+   "tv_plate": {
+    "rgb": [
+     42,
+     42,
+     45
+    ],
+    "rough": 0.65
+   },
+   "tv_port": {
+    "rgb": [
+     16,
+     16,
+     17
+    ],
+    "rough": 0.6
+   },
+   "stand_dark": {
+    "rgb": [
+     44,
+     44,
+     47
+    ],
+    "rough": 0.45,
+    "metal": 0.3
+   }
+  },
+  "parts": {
+   "Screen": "tv_screen",
+   "FrontFrame": "tv_frame",
+   "Chin": "tv_chin",
+   "Housing": "tv_back",
+   "Ribs": "tv_back",
+   "BottomBand": "tv_back",
+   "RearPlate": "tv_plate",
+   "PortPanel": "tv_port",
+   "Joystick": "tv_chin",
+   "Stand": "stand_dark"
+  },
+  "variant_part": "Logo",
+  "variant_suffix": "__logo",
+  "color_basis": "공식 사진 평균 밝기(sRGB): 화면 꺼짐 51~72, 턱 41~42, 옆면 회색 금속 146, 뒷면 69, 아래 조각 34~43. 그룹 1 렌더용 값(뒷면 사진 68~79 → 44)과 같은 비율로 정한 렌더용 값이며 공식 색상값이 아니다. 회색 금속 = 앞 테두리 고리(옆면), 아래 조각은 턱 재질"
+ },
+ "photos": {
+  "front": "m04",
+  "side": "m05",
+  "back": "m06",
+  "oblique": "m07",
+  "frame": {
+   "ortho_front_back_px_per_mm": 0.6542,
+   "ortho_side_px_per_mm": 0.9186,
+   "image_px": 2000,
+   "stand_center": {
+    "y": 732.2,
+    "y_side": 760.9,
+    "z": 43.5
+   },
+   "wall_center": {
+    "y": 677.2,
+    "y_side": 705.9,
+    "z": 27.0
+   },
+   "basis": "사진 가운데(1000 px)의 GLB 좌표: m04 위끝 482 px = y 1524 → y 1524 - 518/0.6542 = 732.2, m05 위끝 299 px → 1524 - 701/0.9186 = 760.9. m05 화면 앞 998 px → 가운데 z_s 2.18, 스탠드 c 45.66 → z 43.5. 벽걸이는 다리 높이 55 만큼 내리고 c 29.15 → z 27.0"
+  },
+  "oblique_cam": {
+   "az_deg": 35.24,
+   "dist": 9228.7,
+   "lens_mm": 130.33,
+   "shift_x": -0.0395,
+   "shift_y": -0.0004,
+   "basis": "m07 핀홀 맞춤(그룹 2~5 와 같은 식, 옆 끝은 전체 깊이 58.6): 몸체 왼쪽 끝 x 162·오른쪽 끝 1840 px, 두 끝 위아래 4개 px 오차 0.75 px 이하"
+  }
+ },
+ "texts": {
+  "shared_geometry": "스탠드형·벽걸이형 SKU 몸체(화면·회색 금속 테두리·턱·뒷면 덮개·뒷판·ㄱ자 단자부·아래 조각)가 같다. 스탠드형 GLB 에만 양끝 판형 다리(몸체 뒤 받침 기둥 포함, 사양표 높이 두 단계 중 사진의 낮은 단계 1524). 로고 데칼 재질 variant 는 SKU 마다 하나",
+  "grouping_evidence": "115QNED90BS·BW 사양표 값 동일(제외 2565×1469×58.9, 포함 2565×1524~1554×465, 스탠드 1880×465, VESA 1000×700·1000×500, 93.3 kg), 같은 model_name 115QNED90BK",
+  "product_source": "lge.co.kr 상세 페이지 사양표 (2026-12-03 조회)",
+  "sources_photo_note": "사진은 상세 페이지 갤러리(스탠드형 페이지 사진을 벽걸이형 SKU 에도 씀). 레포에는 넣지 않고 _local/lge/tv/gallery 에만",
+  "web_test_note": "이 그룹은 브라우저 검수 대신 GLB 검사로 대신했습니다(스탠드형·벽걸이형 로더 검사는 그룹 1 에서 통과, `qa/web-check.json`). 2.5 m 급이라 방 배치에서 크기(2.565×1.524 m)가 맞게 보이는지, 등록 뒤 위 항목과 편집기 배치를 확인해 주세요.",
+  "logo_note": "두 SKU 모두 턱 오른쪽 끝 'LG QNED'. SKU 마다 variant 하나",
+  "logo_test_note": "스탠드형·벽걸이형 모두 턱 오른쪽 끝 'LG QNED' 가 보이고 새로고침 뒤 SKU 가 유지되는지 봅니다."
+ },
+ "installation": {
+  "stand_test_base": {
+   "furniture_w": 2000,
+   "furniture_d": 500,
+   "back_gap": 150,
+   "side_gap": 150,
+   "ceiling_gap": 600,
+   "furniture_load_kg": 100
+  },
+  "wall_test_base": {
+   "wall_material": "concrete",
+   "bracket": "WB26GEA",
+   "wall_w": 3000,
+   "wall_h": 2700,
+   "mount_bottom": 600,
+   "tv_x_from_left": 217.5
+  },
+  "test_base_note": "시험용 현장 값(공식·실측 아님). 가구는 스탠드 폭·깊이·무게보다 크게, 벽은 TV 를 가운데에",
+  "manual_pages": {
+   "115QNED90BK": {
+    "edge": 2,
+    "stand": 3,
+    "wall": 4
+   },
+   "basis": "저장한 사용설명서 PDF 에서 '가장자리에 걸치지'·'스탠드로 설치하기'·'벽걸이로 설치하기' 가 있는 쪽 (2026-12-04)"
+  }
+ },
+ "appearance": {
+  "rubric": {
+   "front": 25,
+   "side_section": 25,
+   "back": 20,
+   "stand_mount": 15,
+   "color_logo": 15
+  },
+  "common": {
+   "front": [
+    24,
+    "정면 bbox 2565×1524(1469) 사양표·m02 치수 그림과 같고 같은 배율 사진과 실루엣 차이 0.4~0.6%. 테두리 2 mm·턱 15.4 mm·아래 가운데 조각·다리 x ±900~940 일치. 턱이 화면보다 조금 더 밝게 보임 (-1)"
+   ],
+   "side_section": [
+    23,
+    "옆 단면: 평평한 몸체 58.9, 판형 다리(발판 465×14.5, 뒤로 오르는 팔, 몸체 뒤 받침 기둥 h 246)가 사진과 일치(스탠드형 실루엣 차이 0.6%). 위 끝 3.5 mm 얇은 턱(21.8) 생략, 옆면 회색 금속이 사진은 뒤 끝까지인데 z_s 48 까지만 (-2)"
+   ],
+   "back": [
+    16,
+    "VESA 구멍 6개(1000×700·1000×500, 아래 줄 공유), ㄱ자 단자부, 다리 받침 기둥 자리가 사진과 일치(뒤 실루엣 차이 0.4~0.6%). 위·아래 통풍 구멍 줄 2개, 위 줄 바깥 구멍 2개, 왼쪽 아래 작은 사각, 라벨 없음 (-4)"
+   ],
+   "stand_mount": [
+    14,
+    "스탠드형: 판형 다리 폭 39.8·발판 깊이 465·바닥~몸체 55 가 사진·사양표와 일치. 사양표 높이 두 단계 중 높은 단계(1554)는 만들지 않음, 받침 기둥 폭이 사진(약 31)보다 넓음 (-1)"
+   ],
+   "color_logo": [
+    13,
+    "화면 꺼짐 반사 기울기·뒷면 밝기는 그룹 1 재질값과 비슷(뒷면 렌더 79 / 사진 69). 'LG QNED' 자리·크기 일치하지만 글꼴 근사. 옆면 회색 금속이 렌더 104 / 사진 146 로 어둡고, 사선 구도 왼쪽 화면 반사 띠가 사진보다 어두움 (-2)"
+   ]
+  },
+  "by_output": {
+   "115QNED90-wall": {
+    "stand_mount": [
+     14,
+     "벽걸이형: 거치대 WB26GEA 는 공식 치수가 없어 넣지 않았고(벽밀착 여부 확인 못 함), 비교 사진이 스탠드형 페이지 것이라 거치대 모습은 비교 못 함 (-1)"
+    ]
+   }
+  },
+  "per_sku_note": {
+   "115QNED90BW": "벽걸이 SKU 인데 공식 사진은 스탠드형 페이지 것(같은 model_name 115QNED90BK). 몸체만 비교, 옆 구도 실루엣 차이 17.4% 는 사진의 다리 때문"
+  }
+ },
+ "index_entry": {
+  "layout": "handoff",
+  "key_policy": "제안: 키 = SKU 코드(접미 .AKRG 뺀 것). 지금 index.json 키는 model_name(…NA/…EA)인데 스탠드형·벽걸이형 model_name 이 같아 한 키에 두 GLB 를 둘 수 없음. 웹개발자 결정 사항",
+  "existing_note_md": "- 115QNED90 은 웹 카탈로그에 기존 항목이 없습니다(새 키 제안).",
+  "existing": {}
+ },
+ "package": {
+  "version": "v01",
+  "created": "2026-12-04",
+  "web_zip": "HouseTwin-LG-TV-115QNED90-web-v01.zip",
+  "source_zip": "HouseTwin-LG-TV-115QNED90-source-v01.zip"
+ }
+}

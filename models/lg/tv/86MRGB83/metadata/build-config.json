@@ -1,0 +1,259 @@
+{
+ "family_id": "86MRGB83",
+ "note": "TV 공용 스크립트(tools/modeling/tv/*.py <FAMILY>)가 읽는 설정. 형상은 geometry-spec.json sizes.<size>, 설치 규칙은 installation/<SKU>.json",
+ "outputs": [
+  {
+   "id": "86MRGB83-stand",
+   "size": "86",
+   "install": "stand",
+   "skus": [
+    "86MRGB83BES"
+   ]
+  },
+  {
+   "id": "86MRGB83-wall",
+   "size": "86",
+   "install": "wall",
+   "skus": [
+    "86MRGB83BEW"
+   ]
+  }
+ ],
+ "skus": [
+  {
+   "sku": "86MRGB83BES",
+   "full": "86MRGB83BES.AKRG",
+   "model_name": "86MRGB83BEA",
+   "install": "stand",
+   "logo": "lg_mark",
+   "photo_model": "86MRGB83BEA",
+   "url": "https://www.lge.co.kr/tvs/86mrgb83bea-stand"
+  },
+  {
+   "sku": "86MRGB83BEW",
+   "full": "86MRGB83BEW.AKRG",
+   "model_name": "86MRGB83BEA",
+   "install": "wall",
+   "logo": "lg_mark",
+   "photo_model": "86MRGB83BEA",
+   "url": "https://www.lge.co.kr/tvs/86mrgb83bea-wall"
+  }
+ ],
+ "photo_note": "86MRGB83BEA 사진은 스탠드형 페이지(다리 있음) → 벽걸이 SKU 86MRGB83BEW 는 몸체만 비교",
+ "logos": {
+  "lg_mark": {
+   "text": "LG",
+   "mark": true,
+   "basis": "86MRGB83BEA m04: 턱 가운데 LG 얼굴 마크 + 'LG'"
+  },
+  "lg_qned": {
+   "text": "LG QNED",
+   "mark": false,
+   "basis": "75QNED8MBEA·75QNED65BBA m04: 턱 오른쪽 끝 'LG QNED'"
+  },
+  "rgb": [
+   150,
+   150,
+   152
+  ],
+  "px_per_mm": 20
+ },
+ "materials": {
+  "base": {
+   "tv_screen": {
+    "rgb": [
+     10,
+     10,
+     11
+    ],
+    "rough": 0.08,
+    "coat": 1.0
+   },
+   "tv_frame": {
+    "rgb": [
+     28,
+     28,
+     30
+    ],
+    "rough": 0.35
+   },
+   "tv_chin": {
+    "rgb": [
+     40,
+     40,
+     42
+    ],
+    "rough": 0.35,
+    "metal": 0.15
+   },
+   "tv_back": {
+    "rgb": [
+     44,
+     44,
+     47
+    ],
+    "rough": 0.55
+   },
+   "tv_plate": {
+    "rgb": [
+     42,
+     42,
+     45
+    ],
+    "rough": 0.65
+   },
+   "tv_port": {
+    "rgb": [
+     16,
+     16,
+     17
+    ],
+    "rough": 0.6
+   },
+   "stand_dark": {
+    "rgb": [
+     44,
+     44,
+     47
+    ],
+    "rough": 0.45,
+    "metal": 0.3
+   }
+  },
+  "parts": {
+   "Screen": "tv_screen",
+   "FrontFrame": "tv_frame",
+   "Chin": "tv_chin",
+   "Housing": "tv_back",
+   "Ribs": "tv_back",
+   "BottomBand": "tv_back",
+   "RearPlate": "tv_plate",
+   "PortPanel": "tv_port",
+   "Joystick": "tv_frame",
+   "Stand": "stand_dark"
+  },
+  "variant_part": "Logo",
+  "variant_suffix": "__logo",
+  "color_basis": "공식 사진 평균 밝기(sRGB): 화면 꺼짐 33~70(반사 기울기), 턱 46~49, 뒷면 68~79, 가운데 판 68. 렌더 조명으로 밝아지는 만큼 낮춘 렌더용 값이며 공식 색상값이 아니다"
+ },
+ "photos": {
+  "front": "m04",
+  "side": "m05",
+  "back": "m06",
+  "oblique": "m07",
+  "frame": {
+   "ortho_front_back_px_per_mm": 0.8704,
+   "ortho_side_px_per_mm": 1.1917,
+   "image_px": 2000,
+   "stand_center": {
+    "y": 584.2,
+    "y_side": 586.6,
+    "z": 0.0
+   },
+   "wall_center": {
+    "y": 518.2,
+    "y_side": 520.6,
+    "z": -13.95
+   },
+   "basis": "m04 위아래 486~1508 px, m05 300~1698 px 가 사진 가운데에 대칭 → 스탠드 bbox 높이 가운데(정면 584.2, 옆 586.6). m05 좌우 786~1212 px 가운데 = 다리 앞뒤 끝 가운데 → z 0. 벽걸이 GLB 좌표는 다리 높이 66 과 출력 원점(c 스탠드 39.6 → 벽걸이 25.65) 차이만큼 옮김"
+  },
+  "oblique_cam": {
+   "az_deg": 35.28,
+   "dist": 6770.9,
+   "lens_mm": 128.21,
+   "shift_x": -0.0368,
+   "shift_y": -0.0223,
+   "basis": "m07 핀홀 맞춤(그룹 2·3 과 같은 식, 옆 끝은 평판 깊이 18.5 까지): 몸체 왼쪽 끝 x 161·오른쪽 끝 1839 px, 두 끝 위아래 6개 px 오차 0 px(오른쪽 끝 아래 다리 1570~1580 px 는 뺌)"
+  }
+ },
+ "texts": {
+  "shared_geometry": "스탠드형·벽걸이형 SKU 몸체(화면·앞 테두리·턱·위 평판·아래 몸체·단자부·조이스틱)가 같다. 스탠드형 GLB 에만 양끝 다리(몸체 뒤로 올라가는 기둥 포함). 로고 데칼 재질 variant 는 SKU 마다 하나",
+  "grouping_evidence": "86MRGB83BES·BEW 사양표 값 동일(제외 1929×1108×51.9, 포함 1929×1174×359, 스탠드 1700×359, VESA 600×400, 45.5 kg), 같은 model_name 86MRGB83BEA",
+  "product_source": "lge.co.kr 상세 페이지 사양표 (2026-12-03 조회)",
+  "sources_photo_note": "사진은 상세 페이지 갤러리(스탠드형 페이지 사진을 벽걸이형 SKU 에도 씀). 레포에는 넣지 않고 _local/lge/tv/gallery 에만",
+  "web_test_note": "이 그룹은 브라우저 검수 대신 GLB 검사로 대신했습니다(스탠드형·벽걸이형 로더 검사는 그룹 1 에서 통과, `qa/web-check.json`). 등록 뒤 위 1~3과 편집기 배치를 확인해 주세요.",
+  "logo_note": "두 SKU 모두 턱 가운데 LG 마크. SKU 마다 variant 하나",
+  "logo_test_note": "스탠드형·벽걸이형 모두 턱 가운데 LG 마크가 보이고 새로고침 뒤 SKU 가 유지되는지 봅니다."
+ },
+ "installation": {
+  "stand_test_base": {
+   "furniture_w": 1900,
+   "furniture_d": 420,
+   "back_gap": 150,
+   "side_gap": 150,
+   "ceiling_gap": 600,
+   "furniture_load_kg": 60
+  },
+  "wall_test_base": {
+   "wall_material": "concrete",
+   "bracket": "WB24GDC",
+   "wall_w": 2400,
+   "wall_h": 2400,
+   "mount_bottom": 600,
+   "tv_x_from_left": 235.5
+  },
+  "test_base_note": "시험용 현장 값(공식·실측 아님). 가구는 스탠드 폭·깊이보다 크게, 벽은 TV 를 가운데에",
+  "manual_pages": {
+   "86MRGB83BEA": {
+    "edge": 2,
+    "stand": 3,
+    "wall": 4
+   },
+   "basis": "저장한 사용설명서 PDF 에서 '가장자리에 걸치지'·'스탠드로 설치하기'·'벽걸이로 설치하기' 가 있는 쪽 (2026-12-04)"
+  }
+ },
+ "appearance": {
+  "rubric": {
+   "front": 25,
+   "side_section": 25,
+   "back": 20,
+   "stand_mount": 15,
+   "color_logo": 15
+  },
+  "common": {
+   "front": [
+    24,
+    "정면 bbox 1929×1174(1108) 사양표·m02 치수 그림과 같고, 같은 배율 사진과 실루엣 차이 1.2~1.4%. 테두리 2 mm·턱 17 mm·조이스틱(왼쪽 아래)·다리 위치 일치. 턱과 화면의 밝기 차이가 사진보다 약함 (-1)"
+   ],
+   "side_section": [
+    23,
+    "옆 단면: 얇은 위쪽 몸체(앞뒤 38.5)와 아래 모듈 계단(51.6), 위 끝 기울기, 다리 세움대가 사진과 일치(스탠드형 실루엣 차이 1.2%). 모듈 옆 경사면(944~960)·뒤 모서리 둥글기를 평면 근사 (-2)"
+   ],
+   "back": [
+    17,
+    "위 얇은 몸체와 아래 모듈 경계(502.5), VESA 600×400 구멍 4개, 단자 자리, 다리 자리가 사진과 일치(뒤 실루엣 차이 0.9~1.0%). 단자부는 상자 근사(사진은 ㄱ자 덮개), 라벨 스티커·통풍 구멍 없음 (-3)"
+   ],
+   "stand_mount": [
+    14,
+    "스탠드형: 다리 세움대(높이 221)·발 ㅅ자·폭 1700·깊이 359 가 사진 실루엣과 일치, 윗면 모따기 없음 (-1)"
+   ],
+   "color_logo": [
+    13,
+    "뒤 위쪽이 아래 모듈보다 밝은 것(사진 70/53)과 화면·턱 밝기는 그룹 1 재질값으로 비슷. 로고 'LG 얼굴 마크 + LG' 자리 일치하지만 글꼴 근사·마크 단순화, 사선 구도 왼쪽 화면 반사 띠가 사진보다 어두움 (-2)"
+   ]
+  },
+  "by_output": {
+   "86MRGB83-wall": {
+    "stand_mount": [
+     14,
+     "벽걸이형: 거치대 WB24GDC 는 공식 치수가 없어 넣지 않았고(벽밀착 여부 확인 못 함), 비교 사진이 스탠드형 페이지 것이라 거치대 모습은 비교 못 함 (-1)"
+    ]
+   }
+  },
+  "per_sku_note": {
+   "86MRGB83BEW": "벽걸이 SKU 인데 공식 사진은 스탠드형 페이지 것(같은 model_name 86MRGB83BEA). 몸체만 비교, 옆 구도 실루엣 차이 20.9% 는 사진의 다리 때문"
+  }
+ },
+ "index_entry": {
+  "layout": "handoff",
+  "key_policy": "제안: 키 = SKU 코드(접미 .AKRG 뺀 것). 지금 index.json 키는 model_name(…NA/…EA)인데 스탠드형·벽걸이형 model_name 이 같아 한 키에 두 GLB 를 둘 수 없음. 웹개발자 결정 사항",
+  "existing_note_md": "- 86MRGB83 은 웹 카탈로그에 기존 항목이 없습니다(새 키 제안).",
+  "existing": {}
+ },
+ "package": {
+  "version": "v01",
+  "created": "2026-12-04",
+  "web_zip": "HouseTwin-LG-TV-86MRGB83-web-v01.zip",
+  "source_zip": "HouseTwin-LG-TV-86MRGB83-source-v01.zip"
+ }
+}

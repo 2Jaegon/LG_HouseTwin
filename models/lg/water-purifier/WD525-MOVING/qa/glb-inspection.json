@@ -1,0 +1,528 @@
+{
+ "WD525-MOVING-desk": {
+  "file": "WD525-MOVING-desk.glb",
+  "bytes": 510656,
+  "sha256": "304efde32ad4511a88aa7d4326a4be85bd2cbf9c0bb5c12fcd2e466fd163ac04",
+  "extensionsUsed": [
+   "KHR_materials_variants"
+  ],
+  "variants": [
+   "WD525ACB.AKOR"
+  ],
+  "materials": [
+   {
+    "name": "wp_body_beige",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.7379103899002075,
+     0.68668532371521,
+     0.6307571530342102,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "wp_tray_beige",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.68668532371521,
+     0.637596845626831,
+     0.577580451965332,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "wp_cap_black",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "wp_print_captop",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "wp_print_display",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "wp_feet",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.22322796285152435,
+     0.22322796285152435,
+     0.22322796285152435,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "wp_nozzle",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.4019777774810791,
+     0.4125426113605499,
+     0.42869049310684204,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "wp_print_seam",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "wp_print_tray",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "wp_chrome",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.577580451965332,
+     0.5906188488006592,
+     0.6104955673217773,
+     1
+    ],
+    "textured": false
+   }
+  ],
+  "images": [
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   },
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   },
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   },
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   }
+  ],
+  "nodes": [
+   {
+    "name": "Band",
+    "primitives": [
+     {
+      "material": "wp_body_beige",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -85.0,
+      296.0,
+      37.0
+     ],
+     "max": [
+      85.0,
+      338.0,
+      136.0
+     ]
+    }
+   },
+   {
+    "name": "Base",
+    "primitives": [
+     {
+      "material": "wp_tray_beige",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -80.0,
+      4.0,
+      -238.0
+     ],
+     "max": [
+      80.0,
+      24.0,
+      140.0
+     ]
+    }
+   },
+   {
+    "name": "Body",
+    "primitives": [
+     {
+      "material": "wp_body_beige",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -84.0,
+      24.0,
+      -274.0
+     ],
+     "max": [
+      84.0,
+      377.0,
+      134.0
+     ]
+    }
+   },
+   {
+    "name": "Cap",
+    "primitives": [
+     {
+      "material": "wp_cap_black",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -85.0,
+      379.0,
+      -275.0
+     ],
+     "max": [
+      85.0,
+      419.0,
+      135.0
+     ]
+    }
+   },
+   {
+    "name": "CapPrint",
+    "primitives": [
+     {
+      "material": "wp_print_captop",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -60.0,
+      419.05,
+      -220.0
+     ],
+     "max": [
+      60.0,
+      419.05,
+      -20.0
+     ]
+    }
+   },
+   {
+    "name": "Column",
+    "primitives": [
+     {
+      "material": "wp_body_beige",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -28.5,
+      259.0,
+      128.0
+     ],
+     "max": [
+      28.5,
+      392.0,
+      211.0
+     ]
+    }
+   },
+   {
+    "name": "DisplayPrint",
+    "primitives": [
+     {
+      "material": "wp_print_display",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -31.0,
+      411.54,
+      91.27
+     ],
+     "max": [
+      31.0,
+      450.55,
+      204.76
+     ]
+    }
+   },
+   {
+    "name": "Feet",
+    "primitives": [
+     {
+      "material": "wp_feet",
+      "variant_mappings": [
+       {
+        "material": "wp_feet",
+        "variants": [
+         "WD525ACB.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -58.0,
+      0,
+      -175.0
+     ],
+     "max": [
+      58.0,
+      4.0,
+      73.0
+     ]
+    }
+   },
+   {
+    "name": "HeadPanel",
+    "primitives": [
+     {
+      "material": "wp_cap_black",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -35.0,
+      386.0,
+      28.0
+     ],
+     "max": [
+      35.0,
+      460.0,
+      212.0
+     ]
+    }
+   },
+   {
+    "name": "Nozzle",
+    "primitives": [
+     {
+      "material": "wp_nozzle",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -4.5,
+      247.0,
+      186.5
+     ],
+     "max": [
+      4.5,
+      259.0,
+      195.5
+     ]
+    }
+   },
+   {
+    "name": "SeamFL",
+    "primitives": [
+     {
+      "material": "wp_print_seam",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -84.05,
+      26.0,
+      54.2
+     ],
+     "max": [
+      -84.05,
+      376.0,
+      55.8
+     ]
+    }
+   },
+   {
+    "name": "SeamFR",
+    "primitives": [
+     {
+      "material": "wp_print_seam",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      84.05,
+      26.0,
+      54.2
+     ],
+     "max": [
+      84.05,
+      376.0,
+      55.8
+     ]
+    }
+   },
+   {
+    "name": "SeamRL",
+    "primitives": [
+     {
+      "material": "wp_print_seam",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -84.05,
+      26.0,
+      -161.8
+     ],
+     "max": [
+      -84.05,
+      376.0,
+      -160.2
+     ]
+    }
+   },
+   {
+    "name": "SeamRR",
+    "primitives": [
+     {
+      "material": "wp_print_seam",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      84.05,
+      26.0,
+      -161.8
+     ],
+     "max": [
+      84.05,
+      376.0,
+      -160.2
+     ]
+    }
+   },
+   {
+    "name": "Tray",
+    "primitives": [
+     {
+      "material": "wp_tray_beige",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -80.0,
+      4.0,
+      120.0
+     ],
+     "max": [
+      80.0,
+      34.0,
+      275.0
+     ]
+    }
+   },
+   {
+    "name": "TrayPrint",
+    "primitives": [
+     {
+      "material": "wp_print_tray",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -75.0,
+      34.05,
+      162.0
+     ],
+     "max": [
+      75.0,
+      34.05,
+      262.0
+     ]
+    }
+   },
+   {
+    "name": "Trim",
+    "primitives": [
+     {
+      "material": "wp_chrome",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -84.6,
+      376.0,
+      -274.6
+     ],
+     "max": [
+      84.6,
+      379.5,
+      134.6
+     ]
+    }
+   }
+  ],
+  "bbox_m": {
+   "min": [
+    -0.085,
+    0,
+    -0.275
+   ],
+   "max": [
+    0.085,
+    0.46,
+    0.275
+   ]
+  },
+  "size_mm": {
+   "x_w": 170.0,
+   "y_h": 460.0,
+   "z_d": 550.0
+  },
+  "cameras": 0,
+  "lights": 0,
+  "warnings": [],
+  "variant_check": {
+   "expected": [
+    "WD525ACB.AKOR"
+   ],
+   "names_and_order_match": true,
+   "index_of": {
+    "WD525ACB.AKOR": 0
+   },
+   "every_variant_has_mapping": true,
+   "material_per_variant": {
+    "WD525ACB.AKOR": [
+     "wp_feet"
+    ]
+   }
+  }
+ }
+}

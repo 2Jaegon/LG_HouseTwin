@@ -1,0 +1,41 @@
+{
+ "family_id": "OBJET-M-2T",
+ "measured_from": [
+  "qa/fusion-reopen.json (F3D 다시 열기, 출력별)",
+  "qa/glb-inspection.json (최종 GLB accessor)"
+ ],
+ "outputs": {
+  "OBJET-M-2T-floor": [
+   {
+    "item": "폭 W",
+    "official_mm": 377,
+    "fusion_mm": 377.0,
+    "glb_mm": 377.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 377 x 1,100 x 377"
+   },
+   {
+    "item": "높이 H (부스터 정지)",
+    "official_mm": 1100,
+    "fusion_mm": 1100.0,
+    "glb_mm": 1100.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표·설명서 제품 규격(정지 시)"
+   },
+   {
+    "item": "깊이 D",
+    "official_mm": 377,
+    "fusion_mm": 377.0,
+    "glb_mm": 377.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 377 x 1,100 x 377"
+   }
+  ]
+ },
+ "max_abs_dev_mm": 0.0,
+ "max_abs_dev_fusion_mm": 0.0,
+ "note": "외관 점수로 치수 편차를 상쇄하지 않는다. 'all' 은 GLB 전체(인쇄 데칼 판 포함). Fusion 에는 데칼이 없어 데칼이 바깥 면이면 Fusion 값이 0.05 mm 작다"
+}

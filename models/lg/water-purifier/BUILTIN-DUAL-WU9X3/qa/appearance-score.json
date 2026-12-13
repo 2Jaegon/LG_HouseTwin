@@ -1,0 +1,186 @@
+{
+ "rubric": {
+  "silhouette": 25,
+  "parts": 20,
+  "color": 20,
+  "print": 15,
+  "details": 10,
+  "shading": 10
+ },
+ "scorer": "Claude (AI) 눈 비교 + 같은 카메라 실루엣 차이(XOR). 사람이 한 번 더 봐 주는 것을 권함",
+ "meaning": "외관 비교 점수이며 실물 치수·설치 정확도가 아니다",
+ "render": "최종 GLB 를 Blender Cycles 로 다시 불러와 공식 사진마다 맞춘 핀홀 카메라(metadata/photo-cameras.json)로 렌더 (tools/modeling/water-purifier/blender_render_qa.py)",
+ "skus": {
+  "WU923AS": {
+   "photos": {
+    "body_fig": "BUILTIN-FIG_large-body1.jpg",
+    "side": "WU923AS_large-m07.jpg",
+    "front": "WU923AS_large-m06.jpg"
+   },
+   "renders": [
+    "qa/renders/WU923AS-body_fig.png",
+    "qa/renders/WU923AS-side.png",
+    "qa/renders/WU923AS-front.png"
+   ],
+   "compare_images": [
+    "qa/compare/WU923AS-body_fig-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/WU923AS-side-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/WU923AS-front-compare.jpg (전달 ZIP 에만, 공식 사진 포함)"
+   ],
+   "silhouette_xor_percent": {
+    "body_fig": 5.1,
+    "side": 5.4,
+    "front": 3.9
+   },
+   "note": "냉온정+세척수(듀얼 스윙)",
+   "items": {
+    "silhouette": {
+     "score": 22,
+     "max": 25,
+     "reason": "XOR 본체 5.1%(설치가이드 그림 = WU923AS), 파우셋 옆(m07) 5.4·6.8·7.1%, 정면(m06) 3.9·3.6·4.1%. 사진 기둥 밑 데코링(Ø52) 테두리는 만들지 않음"
+    },
+    "parts": {
+     "score": 18,
+     "max": 20,
+     "reason": "본체 몸통·검은 뚜껑·받침, 파우셋 기둥·위 머리(두께 34)·위 출수구·스윙 팔(두께 27)·스윙 출수구. 두 팔을 접은 자세만(사진 m01~m05·m08 의 펼친 자세는 없음)"
+    },
+    "color": {
+     "score": 18,
+     "max": 20,
+     "reason": "파우셋 SKU 색 칸별 ±12 안(실버는 금속 0.6, 브러시 결은 없음), 본체 은색 칸별 ±15 안. 검은 뚜껑은 흰 스튜디오 조명 반사로 짙은 회색"
+    },
+    "print": {
+     "score": 14,
+     "max": 15,
+     "reason": "윗면 SKU별 조작부(WU923: 온수 40·75·85·온수·잠금/풀림·출수구살균, WU823AS: Wi-Fi·UVnano 안심살균), 용량 120·250·500·정수·연속(3분)·냉수·3초간 누름·출수 링, 스윙 팔 끝 버튼 링, 기둥 ThinQ, 본체 LG. 맨 위 Wi-Fi 아이콘·물결 아이콘은 단순화/생략"
+    },
+    "details": {
+     "score": 9,
+     "max": 10,
+     "reason": "본체 세로 모서리 r60·뚜껑 윗모서리 r5, 머리 r4·스윙 팔 r3 윗모서리. 기둥 이음 줄·본체 옆 슬롯은 없음"
+    },
+    "shading": {
+     "score": 9,
+     "max": 10,
+     "reason": "흰 배경 조명과 비슷. 실버 브러시 결 반사는 단순 금속"
+    }
+   },
+   "total": 90,
+   "pass_90": true
+  },
+  "WU923ACB": {
+   "photos": {
+    "body_fig": "BUILTIN-FIG_large-body1.jpg",
+    "side": "WU923ACB_large-m07.jpg",
+    "front": "WU923ACB_large-m06.jpg"
+   },
+   "renders": [
+    "qa/renders/WU923ACB-body_fig.png",
+    "qa/renders/WU923ACB-side.png",
+    "qa/renders/WU923ACB-front.png"
+   ],
+   "compare_images": [
+    "qa/compare/WU923ACB-body_fig-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/WU923ACB-side-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/WU923ACB-front-compare.jpg (전달 ZIP 에만, 공식 사진 포함)"
+   ],
+   "silhouette_xor_percent": {
+    "body_fig": 5.1,
+    "side": 6.8,
+    "front": 3.6
+   },
+   "note": "냉온정+세척수(듀얼 스윙)",
+   "items": {
+    "silhouette": {
+     "score": 22,
+     "max": 25,
+     "reason": "XOR 본체 5.1%(설치가이드 그림 = WU923AS), 파우셋 옆(m07) 5.4·6.8·7.1%, 정면(m06) 3.9·3.6·4.1%. 사진 기둥 밑 데코링(Ø52) 테두리는 만들지 않음"
+    },
+    "parts": {
+     "score": 18,
+     "max": 20,
+     "reason": "본체 몸통·검은 뚜껑·받침, 파우셋 기둥·위 머리(두께 34)·위 출수구·스윙 팔(두께 27)·스윙 출수구. 두 팔을 접은 자세만(사진 m01~m05·m08 의 펼친 자세는 없음)"
+    },
+    "color": {
+     "score": 18,
+     "max": 20,
+     "reason": "파우셋 SKU 색 칸별 ±12 안(실버는 금속 0.6, 브러시 결은 없음), 본체 은색 칸별 ±15 안. 검은 뚜껑은 흰 스튜디오 조명 반사로 짙은 회색"
+    },
+    "print": {
+     "score": 14,
+     "max": 15,
+     "reason": "윗면 SKU별 조작부(WU923: 온수 40·75·85·온수·잠금/풀림·출수구살균, WU823AS: Wi-Fi·UVnano 안심살균), 용량 120·250·500·정수·연속(3분)·냉수·3초간 누름·출수 링, 스윙 팔 끝 버튼 링, 기둥 ThinQ, 본체 LG. 맨 위 Wi-Fi 아이콘·물결 아이콘은 단순화/생략"
+    },
+    "details": {
+     "score": 9,
+     "max": 10,
+     "reason": "본체 세로 모서리 r60·뚜껑 윗모서리 r5, 머리 r4·스윙 팔 r3 윗모서리. 기둥 이음 줄·본체 옆 슬롯은 없음"
+    },
+    "shading": {
+     "score": 9,
+     "max": 10,
+     "reason": "흰 배경 조명과 비슷. 실버 브러시 결 반사는 단순 금속"
+    }
+   },
+   "total": 90,
+   "pass_90": true
+  },
+  "WU823AS": {
+   "photos": {
+    "body_fig": "BUILTIN-FIG_large-body1.jpg",
+    "side": "WU823AS_large-m07.jpg",
+    "front": "WU823AS_large-m06.jpg"
+   },
+   "renders": [
+    "qa/renders/WU823AS-body_fig.png",
+    "qa/renders/WU823AS-side.png",
+    "qa/renders/WU823AS-front.png"
+   ],
+   "compare_images": [
+    "qa/compare/WU823AS-body_fig-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/WU823AS-side-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/WU823AS-front-compare.jpg (전달 ZIP 에만, 공식 사진 포함)"
+   ],
+   "silhouette_xor_percent": {
+    "body_fig": 5.1,
+    "side": 7.1,
+    "front": 4.1
+   },
+   "note": "냉정+세척수(듀얼 스윙, 온수 없음: 윗면 Wi-Fi·UVnano 안심살균)",
+   "items": {
+    "silhouette": {
+     "score": 22,
+     "max": 25,
+     "reason": "XOR 본체 5.1%(설치가이드 그림 = WU923AS), 파우셋 옆(m07) 5.4·6.8·7.1%, 정면(m06) 3.9·3.6·4.1%. 사진 기둥 밑 데코링(Ø52) 테두리는 만들지 않음"
+    },
+    "parts": {
+     "score": 18,
+     "max": 20,
+     "reason": "본체 몸통·검은 뚜껑·받침, 파우셋 기둥·위 머리(두께 34)·위 출수구·스윙 팔(두께 27)·스윙 출수구. 두 팔을 접은 자세만(사진 m01~m05·m08 의 펼친 자세는 없음)"
+    },
+    "color": {
+     "score": 18,
+     "max": 20,
+     "reason": "파우셋 SKU 색 칸별 ±12 안(실버는 금속 0.6, 브러시 결은 없음), 본체 은색 칸별 ±15 안. 검은 뚜껑은 흰 스튜디오 조명 반사로 짙은 회색"
+    },
+    "print": {
+     "score": 14,
+     "max": 15,
+     "reason": "윗면 SKU별 조작부(WU923: 온수 40·75·85·온수·잠금/풀림·출수구살균, WU823AS: Wi-Fi·UVnano 안심살균), 용량 120·250·500·정수·연속(3분)·냉수·3초간 누름·출수 링, 스윙 팔 끝 버튼 링, 기둥 ThinQ, 본체 LG. 맨 위 Wi-Fi 아이콘·물결 아이콘은 단순화/생략"
+    },
+    "details": {
+     "score": 9,
+     "max": 10,
+     "reason": "본체 세로 모서리 r60·뚜껑 윗모서리 r5, 머리 r4·스윙 팔 r3 윗모서리. 기둥 이음 줄·본체 옆 슬롯은 없음"
+    },
+    "shading": {
+     "score": 9,
+     "max": 10,
+     "reason": "흰 배경 조명과 비슷. 실버 브러시 결 반사는 단순 금속"
+    }
+   },
+   "total": 90,
+   "pass_90": true
+  }
+ }
+}

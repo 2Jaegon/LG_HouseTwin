@@ -1,0 +1,71 @@
+{
+ "checked_at": "2026-12-05",
+ "browser_check": {
+  "result": "GLB 검사로 대신함(통과) — 같은 설치 방식의 브라우저 로더 검사는 DESK-168 에서 통과, 편집기 배치는 미실시",
+  "basis": "docs/modeling/water-purifier/NEXT.md 규칙: 브라우저 검수는 새 설치 방식 첫 그룹만(데스크 1, 스탠드 7, 빌트인 9). 같은 파이프라인·같은 variant 방식이라 GLB 구조 검사로 대신",
+  "reference_loader_check": "models/lg/water-purifier/DESK-168/qa/web-check.json",
+  "glb_checks": [
+   {
+    "output": "WD525-MOVING-desk",
+    "glb": "web/WD525-MOVING-desk.glb",
+    "bytes": 510656,
+    "checks": {
+     "size_vs_bbox_mm": {
+      "glb": [
+       170.0,
+       460.0,
+       550.0
+      ],
+      "bbox": [
+       170,
+       460,
+       550
+      ],
+      "pass": true
+     },
+     "origin_bottom_centre": {
+      "min_y_mm": 0,
+      "x_centre_mm": 0.0,
+      "z_centre_mm": 0.0,
+      "pass": true
+     },
+     "variants_are_full_skus_in_order": {
+      "variants": [
+       "WD525ACB.AKOR"
+      ],
+      "pass": true
+     },
+     "no_surface_js_pattern_in_materials": {
+      "materials": [
+       "wp_body_beige",
+       "wp_cap_black",
+       "wp_chrome",
+       "wp_feet",
+       "wp_nozzle",
+       "wp_print_captop",
+       "wp_print_display",
+       "wp_print_seam",
+       "wp_print_tray",
+       "wp_tray_beige"
+      ],
+      "pass": true
+     },
+     "no_external_uri_camera_light": {
+      "pass": true
+     }
+    }
+   }
+  ],
+  "all_pass": true,
+  "editor_placement": {
+   "result": "미실시",
+   "reason": "앱 편집기 배치는 프로젝트 생성에 추가 설치(다운로드)가 필요해 하지 않음"
+  },
+  "not_verified": [
+   "앱 편집기 배치·새로고침 유지",
+   "웹 조명에서의 광택·색 (Blender Cycles 렌더로만 비교)",
+   "index.json 등록(웹개발자 결정)"
+  ],
+  "web_registration": "하지 않음(웹 배포·병합 금지). 제안은 integration/housetwin-index-entry.json"
+ }
+}

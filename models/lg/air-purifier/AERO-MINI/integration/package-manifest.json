@@ -1,0 +1,135 @@
+{
+ "package": "HouseTwin-LG-AirPurifier-AERO-MINI-web-v01.zip",
+ "version": "v01",
+ "created": "2026-12-07",
+ "family_id": "AERO-MINI",
+ "sku_count": 1,
+ "glb_count": 1,
+ "skus": [
+  "AS076MWHC.AKOR"
+ ],
+ "outputs": {
+  "AERO-MINI-floor": [
+   "AS076MWHC.AKOR"
+  ]
+ },
+ "supported": [
+  "SKU별 색·인쇄 variant (KHR_materials_variants, 이름=전체 SKU)",
+  "원점 = bbox 바닥 가운데, m 단위·Y 위·정면 +Z",
+  "공식 치수·설치 규칙 JSON (출처 포함)"
+ ],
+ "verified": {
+  "appearance_90": {
+   "AS076MWHC": 90
+  },
+  "dimension_max_dev_mm": 0.0,
+  "install_tests": "qa/installation-tests.json",
+  "web": "GLB 검사로 대신함(통과) — 같은 설치 방식의 브라우저 로더 검사는 PLUS-2T 에서 통과, 편집기 배치는 미실시"
+ },
+ "not_verified": [
+  "앱 편집기 배치·새로고침 유지",
+  "웹 조명에서의 광택·색 (Blender Cycles 렌더로만 비교)",
+  "index.json 등록(웹개발자 결정)"
+ ],
+ "files": [
+  {
+   "path": "web/AERO-MINI-floor.glb",
+   "bytes": 542756,
+   "sha256": "0eafb2ea0a3b88cd8f67ddde1011b594f614d6bdda26c48854a4584a124ba3ed"
+  },
+  {
+   "path": "metadata/family.json",
+   "bytes": 1751,
+   "sha256": "abaaba6262453a2e61c61271189d69bc65cbb9cebf6323d4c252ced1f34f67f5"
+  },
+  {
+   "path": "metadata/AS076MWHC.json",
+   "bytes": 1352,
+   "sha256": "c1fd806c12d43946d312892cd8063c1ead7ec05d87cc94f0122965e5d83fe6b3"
+  },
+  {
+   "path": "metadata/installation/AS076MWHC.json",
+   "bytes": 2308,
+   "sha256": "42b79cd3ffd0ca02ba38ae43bdaace08b27c458d08276cf5a3d29d89ecf74113"
+  },
+  {
+   "path": "references/sources.json",
+   "bytes": 4103,
+   "sha256": "a65193618bea9786b0d37312997757bc5ada6a17091cccfb3e409c35ecc1145b"
+  },
+  {
+   "path": "integration/housetwin-index-entry.json",
+   "bytes": 976,
+   "sha256": "b39d8ef0bd2b90b32bc219831e8263d673a7d4b7689f46d6f663a3ecbe7c9421"
+  },
+  {
+   "path": "integration/README.md",
+   "bytes": 879,
+   "sha256": "29629d3f0726e7f97714fe29bd49e2beed5382881509e61a9556091e75de6108"
+  },
+  {
+   "path": "integration/WEB-DEVELOPER-KO.md",
+   "bytes": 3858,
+   "sha256": "09a99dbcf9b03ea4ce7faa28c7ec9dc355bd62764c6082b238846f77ecd2a139"
+  },
+  {
+   "path": "qa/appearance-score.json",
+   "bytes": 2318,
+   "sha256": "5f9cd282a282cf382594f1bddc956149743fefbc3a0e1ba59c393506c89c4eea"
+  },
+  {
+   "path": "qa/dimension-check.json",
+   "bytes": 1095,
+   "sha256": "3adfea0402ff2804f3c17dfae5697c75ecb8d7fd26b8d7a52fcd4d65c8e4bd65"
+  },
+  {
+   "path": "qa/installation-tests.json",
+   "bytes": 4461,
+   "sha256": "a653134e87eddf9adc3aa2e7f160084a5d90123f6a96aa40675cf1f999758f48"
+  },
+  {
+   "path": "qa/glb-inspection.json",
+   "bytes": 4164,
+   "sha256": "8b9a4d15ede67a4988f41d1107b782e759d1c6d3897f33bde8f4c218b9694ad5"
+  },
+  {
+   "path": "qa/web-check.json",
+   "bytes": 2007,
+   "sha256": "6f37c89eac8871e686680053fc3ace83216330a96ac0c9910502acf612b85614"
+  },
+  {
+   "path": "qa/fusion-reopen.json",
+   "bytes": 1204,
+   "sha256": "4c9fde89557827313bf61d6e864a1a4b84bbe055b42e923cdcdcaf2837b9f2dd"
+  },
+  {
+   "path": "qa/renders/AS076MWHC-front.png",
+   "bytes": 360517,
+   "sha256": "5de81bca31462f53d3a2c02c3c83d95150f1e9341209d15acc1ac518c656c333"
+  },
+  {
+   "path": "qa/renders/AS076MWHC-top.png",
+   "bytes": 375856,
+   "sha256": "8528d2dd88b74272af3cdf6448d8acdc29e688a32037f8ac75211c3e853613d2"
+  },
+  {
+   "path": "qa/compare/AS076MWHC-front-compare.jpg",
+   "bytes": 67712,
+   "sha256": "30bd1680c2f5386fca90dd3e3075b9494d47fa1e55860852368726afafc56c4a",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/AS076MWHC-top-compare.jpg",
+   "bytes": 83341,
+   "sha256": "68a20e0398ac89b85f8086045838f3d609dea11aeb4e750b4324cc311e1dafcc",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "integration/install_check.py",
+   "bytes": 3903,
+   "sha256": "d580f32d3d69624e8acc5927a2d6e4305ed4cf7eba006581c10a83e943c15646",
+   "note": "설치 판정 참고 구현 (Python)"
+  }
+ ],
+ "source_package": "HouseTwin-LG-AirPurifier-AERO-MINI-source-v01.zip (편집 원본, 웹 등록에는 필요 없음)"
+}

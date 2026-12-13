@@ -1,0 +1,644 @@
+{
+ "86MRGB83-stand": {
+  "file": "86MRGB83-stand.glb",
+  "bytes": 86032,
+  "sha256": "b4f031d3a97b38aa6bbafd85b5aa8a87e4da507053f2eab679809ef87ccb79f7",
+  "extensionsUsed": [
+   "KHR_materials_clearcoat",
+   "KHR_materials_variants"
+  ],
+  "variants": [
+   "86MRGB83BES.AKRG"
+  ],
+  "materials": [
+   {
+    "name": "tv_chin",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.021219009533524513,
+     0.021219009533524513,
+     0.023153366521000862,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "tv_frame",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.011612244881689548,
+     0.011612244881689548,
+     0.012983032502233982,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "tv_back",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.02518685907125473,
+     0.02518685907125473,
+     0.028426039963960648,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "86MRGB83BES.AKRG__logo",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "tv_port",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.005181516520678997,
+     0.005181516520678997,
+     0.005605391692370176,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "tv_plate",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.023153366521000862,
+     0.023153366521000862,
+     0.026241222396492958,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "tv_screen",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.0030352699104696512,
+     0.0030352699104696512,
+     0.0033465358428657055,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "stand_dark",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.02518685907125473,
+     0.02518685907125473,
+     0.028426039963960648,
+     1
+    ],
+    "textured": false
+   }
+  ],
+  "images": [
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   }
+  ],
+  "nodes": [
+   {
+    "name": "Chin",
+    "primitives": [
+     {
+      "material": "tv_chin",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -964.5,
+      71.1,
+      39.1
+     ],
+     "max": [
+      964.5,
+      88.1,
+      39.9
+     ]
+    }
+   },
+   {
+    "name": "FrontFrame",
+    "primitives": [
+     {
+      "material": "tv_frame",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -964.5,
+      71.1,
+      36.6
+     ],
+     "max": [
+      964.5,
+      1174.0,
+      39.6
+     ]
+    }
+   },
+   {
+    "name": "Housing",
+    "primitives": [
+     {
+      "material": "tv_back",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -964.5,
+      71.1,
+      19.55
+     ],
+     "max": [
+      964.5,
+      1174.0,
+      37.1
+     ]
+    }
+   },
+   {
+    "name": "Joystick",
+    "primitives": [
+     {
+      "material": "tv_frame",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -655.35,
+      66.0,
+      -5.4
+     ],
+     "max": [
+      -618.65,
+      71.6,
+      16.9
+     ]
+    }
+   },
+   {
+    "name": "Logo",
+    "primitives": [
+     {
+      "material": "86MRGB83BES.AKRG__logo",
+      "variant_mappings": [
+       {
+        "material": "86MRGB83BES.AKRG__logo",
+        "variants": [
+         "86MRGB83BES.AKRG"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -9.0,
+      79.2,
+      39.95
+     ],
+     "max": [
+      9.0,
+      87.2,
+      39.95
+     ]
+    }
+   },
+   {
+    "name": "PortPanel",
+    "primitives": [
+     {
+      "material": "tv_port",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -799.0,
+      95.0,
+      -0.4
+     ],
+     "max": [
+      -556.0,
+      173.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "name": "RearPlate",
+    "primitives": [
+     {
+      "material": "tv_plate",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -944.0,
+      71.1,
+      -12.0
+     ],
+     "max": [
+      944.0,
+      671.5,
+      20.1
+     ]
+    }
+   },
+   {
+    "name": "Screen",
+    "primitives": [
+     {
+      "material": "tv_screen",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -962.5,
+      88.1,
+      36.6
+     ],
+     "max": [
+      962.5,
+      1172.0,
+      39.6
+     ]
+    }
+   },
+   {
+    "name": "Stand",
+    "primitives": [
+     {
+      "material": "stand_dark",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -850.0,
+      0,
+      -179.5
+     ],
+     "max": [
+      850.0,
+      223.0,
+      179.5
+     ]
+    }
+   }
+  ],
+  "bbox_m": {
+   "min": [
+    -0.9645,
+    0,
+    -0.1795
+   ],
+   "max": [
+    0.9645,
+    1.174,
+    0.1795
+   ]
+  },
+  "size_mm": {
+   "x_w": 1929.0,
+   "y_h": 1174.0,
+   "z_d": 359.0
+  },
+  "cameras": 0,
+  "lights": 0,
+  "warnings": [],
+  "variant_check": {
+   "expected": [
+    "86MRGB83BES.AKRG"
+   ],
+   "names_and_order_match": true,
+   "index_of": {
+    "86MRGB83BES.AKRG": 0
+   },
+   "every_variant_has_mapping": true,
+   "material_per_variant": {
+    "86MRGB83BES.AKRG": [
+     "86MRGB83BES.AKRG__logo"
+    ]
+   }
+  }
+ },
+ "86MRGB83-wall": {
+  "file": "86MRGB83-wall.glb",
+  "bytes": 45324,
+  "sha256": "27d4e39d75e965ea9d4cb9d5819ab754a72ec178eba35db8f25211dc7c66e092",
+  "extensionsUsed": [
+   "KHR_materials_clearcoat",
+   "KHR_materials_variants"
+  ],
+  "variants": [
+   "86MRGB83BEW.AKRG"
+  ],
+  "materials": [
+   {
+    "name": "tv_chin",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.021219009533524513,
+     0.021219009533524513,
+     0.023153366521000862,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "tv_frame",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.011612244881689548,
+     0.011612244881689548,
+     0.012983032502233982,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "tv_back",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.02518685907125473,
+     0.02518685907125473,
+     0.028426039963960648,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "86MRGB83BEW.AKRG__logo",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "tv_port",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.005181516520678997,
+     0.005181516520678997,
+     0.005605391692370176,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "tv_plate",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.023153366521000862,
+     0.023153366521000862,
+     0.026241222396492958,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "tv_screen",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.0030352699104696512,
+     0.0030352699104696512,
+     0.0033465358428657055,
+     1
+    ],
+    "textured": false
+   }
+  ],
+  "images": [
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   }
+  ],
+  "nodes": [
+   {
+    "name": "Chin",
+    "primitives": [
+     {
+      "material": "tv_chin",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -964.5,
+      5.1,
+      25.15
+     ],
+     "max": [
+      964.5,
+      22.1,
+      25.95
+     ]
+    }
+   },
+   {
+    "name": "FrontFrame",
+    "primitives": [
+     {
+      "material": "tv_frame",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -964.5,
+      5.1,
+      22.65
+     ],
+     "max": [
+      964.5,
+      1108.0,
+      25.65
+     ]
+    }
+   },
+   {
+    "name": "Housing",
+    "primitives": [
+     {
+      "material": "tv_back",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -964.5,
+      5.1,
+      5.6
+     ],
+     "max": [
+      964.5,
+      1108.0,
+      23.15
+     ]
+    }
+   },
+   {
+    "name": "Joystick",
+    "primitives": [
+     {
+      "material": "tv_frame",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -655.35,
+      0,
+      -19.35
+     ],
+     "max": [
+      -618.65,
+      5.6,
+      2.95
+     ]
+    }
+   },
+   {
+    "name": "Logo",
+    "primitives": [
+     {
+      "material": "86MRGB83BEW.AKRG__logo",
+      "variant_mappings": [
+       {
+        "material": "86MRGB83BEW.AKRG__logo",
+        "variants": [
+         "86MRGB83BEW.AKRG"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -9.0,
+      13.2,
+      26.0
+     ],
+     "max": [
+      9.0,
+      21.2,
+      26.0
+     ]
+    }
+   },
+   {
+    "name": "PortPanel",
+    "primitives": [
+     {
+      "material": "tv_port",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -799.0,
+      29.0,
+      -14.35
+     ],
+     "max": [
+      -556.0,
+      107.0,
+      -12.95
+     ]
+    }
+   },
+   {
+    "name": "RearPlate",
+    "primitives": [
+     {
+      "material": "tv_plate",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -944.0,
+      5.1,
+      -25.95
+     ],
+     "max": [
+      944.0,
+      605.5,
+      6.15
+     ]
+    }
+   },
+   {
+    "name": "Screen",
+    "primitives": [
+     {
+      "material": "tv_screen",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -962.5,
+      22.1,
+      22.65
+     ],
+     "max": [
+      962.5,
+      1106.0,
+      25.65
+     ]
+    }
+   }
+  ],
+  "bbox_m": {
+   "min": [
+    -0.9645,
+    0,
+    -0.02595
+   ],
+   "max": [
+    0.9645,
+    1.108,
+    0.026
+   ]
+  },
+  "size_mm": {
+   "x_w": 1929.0,
+   "y_h": 1108.0,
+   "z_d": 51.95
+  },
+  "cameras": 0,
+  "lights": 0,
+  "warnings": [],
+  "variant_check": {
+   "expected": [
+    "86MRGB83BEW.AKRG"
+   ],
+   "names_and_order_match": true,
+   "index_of": {
+    "86MRGB83BEW.AKRG": 0
+   },
+   "every_variant_has_mapping": true,
+   "material_per_variant": {
+    "86MRGB83BEW.AKRG": [
+     "86MRGB83BEW.AKRG__logo"
+    ]
+   }
+  }
+ }
+}

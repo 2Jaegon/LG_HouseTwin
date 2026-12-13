@@ -1,0 +1,70 @@
+{
+ "family_id": "BUILTIN-DUAL-WU9X3",
+ "measured_from": [
+  "qa/fusion-reopen.json (F3D 다시 열기, 출력별)",
+  "qa/glb-inspection.json (최종 GLB accessor)"
+ ],
+ "outputs": {
+  "BUILTIN-DUAL-WU9X3-body": [
+   {
+    "item": "본체 폭 W",
+    "official_mm": 170,
+    "fusion_mm": 170.0,
+    "glb_mm": 170.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표"
+   },
+   {
+    "item": "본체 높이 H",
+    "official_mm": 420,
+    "fusion_mm": 420.0,
+    "glb_mm": 420.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표"
+   },
+   {
+    "item": "본체 깊이 D",
+    "official_mm": 410,
+    "fusion_mm": 410.0,
+    "glb_mm": 410.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표"
+   }
+  ],
+  "BUILTIN-DUAL-WU9X3-faucet": [
+   {
+    "item": "파우셋 지름 Ø",
+    "official_mm": 48,
+    "fusion_mm": 48.0,
+    "glb_mm": 48.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 파우셋 크기"
+   },
+   {
+    "item": "파우셋 높이 H",
+    "official_mm": 264,
+    "fusion_mm": 263.95,
+    "glb_mm": 264.0,
+    "dev_fusion_mm": -0.05,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 파우셋 크기"
+   },
+   {
+    "item": "파우셋 깊이 D",
+    "official_mm": 188,
+    "fusion_mm": 188.0,
+    "glb_mm": 188.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 파우셋 크기"
+   }
+  ]
+ },
+ "max_abs_dev_mm": 0.0,
+ "max_abs_dev_fusion_mm": 0.05,
+ "note": "외관 점수로 치수 편차를 상쇄하지 않는다. 'all' 은 GLB 전체(인쇄 데칼 판 포함). Fusion 에는 데칼이 없어 데칼이 바깥 면이면 Fusion 값이 0.05 mm 작다"
+}

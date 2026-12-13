@@ -1,0 +1,435 @@
+{
+ "HIT-360-floor": {
+  "file": "HIT-360-floor.glb",
+  "bytes": 694560,
+  "sha256": "9c11614b4c4f342b575ead65914facb811a9a8ac0b85b8fa32260ae1f0624219",
+  "extensionsUsed": [
+   "KHR_materials_variants"
+  ],
+  "variants": [
+   "AS156HWWC.AKOR",
+   "AS186HWWL.AKOR",
+   "AS186HWWA.AKOR",
+   "AS156HWWL.AKOR"
+  ],
+  "materials": [
+   {
+    "name": "AS156HWWC.AKOR__body_grille",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.8307698965072632,
+     0.8307698965072632,
+     0.8307698965072632,
+     1
+    ],
+    "textured": true
+   },
+   {
+    "name": "AS186HWWL.AKOR__body_grille",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.8307698965072632,
+     0.8307698965072632,
+     0.8307698965072632,
+     1
+    ],
+    "textured": true
+   },
+   {
+    "name": "AS186HWWA.AKOR__body_grille",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.8307698965072632,
+     0.8307698965072632,
+     0.8307698965072632,
+     1
+    ],
+    "textured": true
+   },
+   {
+    "name": "AS156HWWL.AKOR__body_grille",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.8307698965072632,
+     0.8307698965072632,
+     0.8307698965072632,
+     1
+    ],
+    "textured": true
+   },
+   {
+    "name": "AS156HWWC.AKOR__body",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.8307698965072632,
+     0.8307698965072632,
+     0.8307698965072632,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "AS186HWWL.AKOR__body",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.8307698965072632,
+     0.8307698965072632,
+     0.8307698965072632,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "AS186HWWA.AKOR__body",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.8307698965072632,
+     0.8307698965072632,
+     0.8307698965072632,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "AS156HWWL.AKOR__body",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.8307698965072632,
+     0.8307698965072632,
+     0.8307698965072632,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "ap_print_display",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "ap_print_lg_logo",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "ap_neck_gray",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.1384316086769104,
+     0.1384316086769104,
+     0.14995978772640228,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "ap_grille_top",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.006995410192757845,
+     0.006995410192757845,
+     0.00802319310605526,
+     1
+    ],
+    "textured": false
+   }
+  ],
+  "images": [
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   },
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   },
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   }
+  ],
+  "nodes": [
+   {
+    "name": "Body",
+    "primitives": [
+     {
+      "material": "AS156HWWC.AKOR__body_grille",
+      "variant_mappings": [
+       {
+        "material": "AS156HWWC.AKOR__body_grille",
+        "variants": [
+         "AS156HWWC.AKOR"
+        ]
+       },
+       {
+        "material": "AS186HWWL.AKOR__body_grille",
+        "variants": [
+         "AS186HWWL.AKOR"
+        ]
+       },
+       {
+        "material": "AS186HWWA.AKOR__body_grille",
+        "variants": [
+         "AS186HWWA.AKOR"
+        ]
+       },
+       {
+        "material": "AS156HWWL.AKOR__body_grille",
+        "variants": [
+         "AS156HWWL.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -157.5,
+      40.0,
+      -157.48
+     ],
+     "max": [
+      157.5,
+      503.0,
+      157.48
+     ]
+    }
+   },
+   {
+    "name": "Display",
+    "primitives": [
+     {
+      "material": "AS156HWWC.AKOR__body",
+      "variant_mappings": [
+       {
+        "material": "AS156HWWC.AKOR__body",
+        "variants": [
+         "AS156HWWC.AKOR"
+        ]
+       },
+       {
+        "material": "AS186HWWL.AKOR__body",
+        "variants": [
+         "AS186HWWL.AKOR"
+        ]
+       },
+       {
+        "material": "AS186HWWA.AKOR__body",
+        "variants": [
+         "AS186HWWA.AKOR"
+        ]
+       },
+       {
+        "material": "AS156HWWL.AKOR__body",
+        "variants": [
+         "AS156HWWL.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -108.7,
+      496.0,
+      -108.7
+     ],
+     "max": [
+      108.7,
+      510.9,
+      108.7
+     ]
+    }
+   },
+   {
+    "name": "DisplayPrint",
+    "primitives": [
+     {
+      "material": "ap_print_display",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -104.7,
+      510.95,
+      -104.7
+     ],
+     "max": [
+      104.7,
+      510.95,
+      104.7
+     ]
+    }
+   },
+   {
+    "name": "Logo",
+    "primitives": [
+     {
+      "material": "ap_print_lg_logo",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -17.96,
+      445.0,
+      156.51
+     ],
+     "max": [
+      17.96,
+      457.0,
+      157.54
+     ]
+    }
+   },
+   {
+    "name": "Neck",
+    "primitives": [
+     {
+      "material": "ap_neck_gray",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -146.0,
+      9.0,
+      -145.98
+     ],
+     "max": [
+      146.0,
+      44.0,
+      145.98
+     ]
+    }
+   },
+   {
+    "name": "Plate",
+    "primitives": [
+     {
+      "material": "AS156HWWC.AKOR__body",
+      "variant_mappings": [
+       {
+        "material": "AS156HWWC.AKOR__body",
+        "variants": [
+         "AS156HWWC.AKOR"
+        ]
+       },
+       {
+        "material": "AS186HWWL.AKOR__body",
+        "variants": [
+         "AS186HWWL.AKOR"
+        ]
+       },
+       {
+        "material": "AS186HWWA.AKOR__body",
+        "variants": [
+         "AS186HWWA.AKOR"
+        ]
+       },
+       {
+        "material": "AS156HWWL.AKOR__body",
+        "variants": [
+         "AS156HWWL.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -157.5,
+      0,
+      -157.48
+     ],
+     "max": [
+      157.5,
+      10.0,
+      157.48
+     ]
+    }
+   },
+   {
+    "name": "TopGrille",
+    "primitives": [
+     {
+      "material": "ap_grille_top",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -152.5,
+      496.0,
+      -152.48
+     ],
+     "max": [
+      152.5,
+      499.0,
+      152.48
+     ]
+    }
+   }
+  ],
+  "bbox_m": {
+   "min": [
+    -0.1575,
+    0,
+    -0.15748
+   ],
+   "max": [
+    0.1575,
+    0.51095,
+    0.15754
+   ]
+  },
+  "size_mm": {
+   "x_w": 315.0,
+   "y_h": 510.95,
+   "z_d": 315.02
+  },
+  "cameras": 0,
+  "lights": 0,
+  "warnings": [],
+  "variant_check": {
+   "expected": [
+    "AS156HWWC.AKOR",
+    "AS186HWWL.AKOR",
+    "AS186HWWA.AKOR",
+    "AS156HWWL.AKOR"
+   ],
+   "names_and_order_match": true,
+   "index_of": {
+    "AS156HWWC.AKOR": 0,
+    "AS186HWWL.AKOR": 1,
+    "AS186HWWA.AKOR": 2,
+    "AS156HWWL.AKOR": 3
+   },
+   "every_variant_has_mapping": true,
+   "material_per_variant": {
+    "AS156HWWC.AKOR": [
+     "AS156HWWC.AKOR__body",
+     "AS156HWWC.AKOR__body_grille"
+    ],
+    "AS186HWWL.AKOR": [
+     "AS186HWWL.AKOR__body",
+     "AS186HWWL.AKOR__body_grille"
+    ],
+    "AS186HWWA.AKOR": [
+     "AS186HWWA.AKOR__body",
+     "AS186HWWA.AKOR__body_grille"
+    ],
+    "AS156HWWL.AKOR": [
+     "AS156HWWL.AKOR__body",
+     "AS156HWWL.AKOR__body_grille"
+    ]
+   }
+  }
+ }
+}

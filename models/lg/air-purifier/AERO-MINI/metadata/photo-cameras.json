@@ -1,0 +1,28 @@
+{
+ "AERO-MINI-floor|AS076MWHC_m01": {
+  "view": "front",
+  "photo": "AS076MWHC_large-m01.jpg",
+  "image_px": 1500,
+  "az_deg": -0.391,
+  "el_deg": 4.001,
+  "dist_mm": 958.6,
+  "lens_mm": 60.89,
+  "shift_x": -0.00039,
+  "shift_y": -0.0015,
+  "max_err_px": 12.5,
+  "median_err_px": 1.2
+ },
+ "AERO-MINI-floor|AS076MWHC_m08": {
+  "view": "top",
+  "photo": "AS076MWHC_large-m08.jpg",
+  "image_px": 1500,
+  "az_deg": 0.009,
+  "el_deg": 89.5,
+  "dist_mm": 4252.6,
+  "lens_mm": 445.607,
+  "shift_x": -0.00027,
+  "shift_y": -0.00406,
+  "max_err_px": 3.6,
+  "median_err_px": 1.6
+ }
+}

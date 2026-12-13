@@ -1,0 +1,72 @@
+{
+ "rubric": {
+  "silhouette": 25,
+  "parts": 20,
+  "color": 20,
+  "print": 15,
+  "details": 10,
+  "shading": 10
+ },
+ "scorer": "Claude (AI) 눈 비교 + 같은 카메라 실루엣 차이(XOR). 사람이 한 번 더 봐 주는 것을 권함",
+ "meaning": "외관 비교 점수이며 실물 치수·설치 정확도가 아니다",
+ "render": "최종 GLB 를 Blender Cycles 로 다시 불러와 공식 사진마다 맞춘 핀홀 카메라(metadata/photo-cameras.json)로 렌더 (tools/modeling/water-purifier/blender_render_qa.py)",
+ "skus": {
+  "WD522MH": {
+   "photos": {
+    "front": "WD522MH_large-m01.jpg",
+    "side": "WD522MH_large-m11.jpg",
+    "oblique": "WD522MH_large-m07.jpg"
+   },
+   "renders": [
+    "qa/renders/WD522MH-front.png",
+    "qa/renders/WD522MH-side.png",
+    "qa/renders/WD522MH-oblique.png"
+   ],
+   "compare_images": [
+    "qa/compare/WD522MH-front-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/WD522MH-side-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/WD522MH-oblique-compare.jpg (전달 ZIP 에만, 공식 사진 포함)"
+   ],
+   "silhouette_xor_percent": {
+    "front": 3.0,
+    "side": 2.7,
+    "oblique": 4.1
+   },
+   "note": "물받이 포함(공식 정면 사진 m01~m06 기준). m08 사선 사진은 출수구를 내린 모습이라 비교에서 뺌",
+   "items": {
+    "silhouette": {
+     "score": 22,
+     "max": 25,
+     "reason": "XOR 정면 3.0%·옆 2.7%·사선 4.1%. 옆(m11)·사선(m07) 사진은 물받이를 뺀 모습이라 물받이가 렌더에만 보임(파랑). 그 밖은 1~2 px 안"
+    },
+    "parts": {
+     "score": 18,
+     "max": 20,
+     "reason": "L자 몸체(머리 91 mm 돌출)·검은 유리 조작판·흰 띠·출수판·노즐·물받이·발 4개. 상하 무빙 출수구는 기본(올린) 위치 하나"
+    },
+    "color": {
+     "score": 18,
+     "max": 20,
+     "reason": "흰 몸체 칸별 ±7 안. 검은 유리판은 흰 스튜디오 조명이 비쳐 사진(검정)보다 진회색으로 보임"
+    },
+    "print": {
+     "score": 14,
+     "max": 15,
+     "reason": "조작판 LG·LCD 창(정수 250 mL)·꺾쇠·버튼 5개 글자, 흰 띠 물방울. 아이콘 단순화"
+    },
+    "details": {
+     "score": 9,
+     "max": 10,
+     "reason": "아래 앞면 세로 골(음영 데칼)·옆 통풍구 4열·발·물받이 배수 구멍"
+    },
+    "shading": {
+     "score": 9,
+     "max": 10,
+     "reason": "흰 배경 조명과 비슷"
+    }
+   },
+   "total": 90,
+   "pass_90": true
+  }
+ }
+}

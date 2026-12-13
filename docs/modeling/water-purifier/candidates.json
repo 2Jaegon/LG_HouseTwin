@@ -1,0 +1,4548 @@
+{
+ "schema_version": 1,
+ "status": "추천안 20개로 사용자 확정(2026-12-05)",
+ "confirmed": {"date": "2026-12-05", "choice": "recommended", "user_message": "추천안 20개"},
+ "queried_at": "2026-12-05 03:27",
+ "source_page": "https://www.lge.co.kr/category/water-purifiers",
+ "category_id": {
+  "구매": "CT50000094",
+  "구독(가전구독)": "CT50000175"
+ },
+ "list_api": "POST https://apiv2.lge.co.kr/plpsvc/ajax/v1/plp/category/<카테고리ID>/model (b2cYn=Y, sortType, productFilterList, page)",
+ "best_ranking_api": "POST https://apiv2.lge.co.kr/plpsvc/ajax/v1/plp/category/<카테고리ID>/best-ranking-model (SKU 단위 30개)",
+ "sort": {
+  "최신순": "sort_new",
+  "판매량순": "sort_sales_desc"
+ },
+ "filter": {
+  "유형 AT0000000144": {
+   "데스크": "KY0000000730",
+   "빌트인": "KY0000000849",
+   "스탠드": "KY0000000891"
+  },
+  "출수 타입 AT0000001371": {
+   "냉온정수기+얼음": "KY0000004902",
+   "냉온정수기": "KY0000000691",
+   "냉정수기": "KY0000000692",
+   "온정수기": "KY0000002611",
+   "정수전용": "KY0000001091"
+  }
+ },
+ "selection_rule": "구매 목록의 카드(색상 묶음)당 SKU 1개: 빌트인 5·스탠드 2 카드 전부 + 데스크 13개(최신순 상위 5, 판매량순 상위 5(겹치면 다음 순위), 빠진 상하좌우·음성인식·냉정의 판매량순 1위)",
+ "counts": {
+  "cards": 29,
+  "skus_with_colors": 59
+ },
+ "boundary": [
+  "포함: 정수기 카테고리 CT50000094 목록의 제품(냉동얼음정수기 WD72x 포함)",
+  "제외: 다른 카테고리(냉장고 계열, 필터·부품·액세서리). 조회한 SKU는 모두 카테고리명이 '정수기'",
+  "제외: 품절·판매 안 함 카드 WD523AWB, WD523ACB, WD524ACB"
+ ],
+ "web_existing": {
+  "ref": "origin/jiye 5f6d06e2 apps/web/models/products/index.json",
+  "water_purifier_keys": {
+   "WU523ACB": {
+    "file": "WU523-reuse-r1-3c87ee.glb",
+    "variant": "WU523ACB.AKOR",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 170,
+     "h": 420,
+     "d": 410
+    }
+   },
+   "WU523AWB": {
+    "file": "WU523-reuse-r1-3c87ee.glb",
+    "variant": "WU523AWB.AKOR",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 170,
+     "h": 420,
+     "d": 410
+    }
+   },
+   "WU823AS": {
+    "file": "WU-dual-body-b66-facec5.glb",
+    "variant": "WU823AS.AKOR",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 170,
+     "h": 420,
+     "d": 410
+    }
+   },
+   "WU923ACB": {
+    "file": "WU-dual-body-b66-facec5.glb",
+    "variant": "WU923ACB.AKOR",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 170,
+     "h": 420,
+     "d": 410
+    }
+   },
+   "WU923AS": {
+    "file": "WU-dual-body-b66-facec5.glb",
+    "variant": "WU923AS.AKOR",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 170,
+     "h": 420,
+     "d": 410
+    }
+   },
+   "WU923AWB": {
+    "file": "WU-dual-body-b66-facec5.glb",
+    "variant": "WU923AWB.AKOR",
+    "layout": "handoff",
+    "bbox_mm": {
+     "w": 170,
+     "h": 420,
+     "d": 410
+    }
+   }
+  }
+ },
+ "raw_lists": {
+  "구매|전체|sort_sales_desc": [
+   "WD520VHT",
+   "WU923AS",
+   "WD523VCT",
+   "WD723RH",
+   "WU523AWB",
+   "WD724RE",
+   "WD522MH",
+   "WD520AWB",
+   "WD721RE",
+   "WD520MH",
+   "WU923ACB",
+   "WD121MCB",
+   "WU523ACB",
+   "WD722RE",
+   "WD525ACB",
+   "WU823AS",
+   "WS511SH",
+   "WD524VHMT",
+   "WD221MCB",
+   "WD323ACB",
+   "WD325AHB",
+   "WD520VCT",
+   "WD524VCT",
+   "WD325AS",
+   "WD525AHB",
+   "WS513SH",
+   "WD523AWB",
+   "WD523ACB",
+   "WD524ACB"
+  ],
+  "구매|전체|sort_new": [
+   "WD522MH",
+   "WD121MCB",
+   "WD221MCB",
+   "WD520MH",
+   "WD724RE",
+   "WD520VCT",
+   "WD520VHT",
+   "WD523VCT",
+   "WD524VCT",
+   "WD524VHMT",
+   "WD723RH",
+   "WD722RE",
+   "WS513SH",
+   "WS511SH",
+   "WD721RE",
+   "WU523AWB",
+   "WU523ACB",
+   "WD525AHB",
+   "WD325AHB",
+   "WD520AWB",
+   "WU923ACB",
+   "WD525ACB",
+   "WU923AS",
+   "WU823AS",
+   "WD325AS",
+   "WD323ACB",
+   "WD523ACB",
+   "WD523AWB",
+   "WD524ACB"
+  ],
+  "구매|데스크|sort_new": [
+   "WD522MH",
+   "WD121MCB",
+   "WD221MCB",
+   "WD520MH",
+   "WD724RE",
+   "WD520VCT",
+   "WD520VHT",
+   "WD523VCT",
+   "WD524VCT",
+   "WD524VHMT",
+   "WD723RH",
+   "WD722RE",
+   "WD721RE",
+   "WD525AHB",
+   "WD325AHB",
+   "WD520AWB",
+   "WD525ACB",
+   "WD325AS",
+   "WD323ACB",
+   "WD523ACB",
+   "WD523AWB",
+   "WD524ACB"
+  ],
+  "구매|데스크|sort_sales_desc": [
+   "WD520VHT",
+   "WD523VCT",
+   "WD723RH",
+   "WD724RE",
+   "WD522MH",
+   "WD520AWB",
+   "WD721RE",
+   "WD520MH",
+   "WD121MCB",
+   "WD722RE",
+   "WD525ACB",
+   "WD524VHMT",
+   "WD221MCB",
+   "WD323ACB",
+   "WD325AHB",
+   "WD520VCT",
+   "WD524VCT",
+   "WD325AS",
+   "WD525AHB",
+   "WD523AWB",
+   "WD523ACB",
+   "WD524ACB"
+  ],
+  "구매|빌트인|sort_new": [
+   "WU523AWB",
+   "WU523ACB",
+   "WU923ACB",
+   "WU923AS",
+   "WU823AS"
+  ],
+  "구매|빌트인|sort_sales_desc": [
+   "WU923AS",
+   "WU523AWB",
+   "WU923ACB",
+   "WU523ACB",
+   "WU823AS"
+  ],
+  "구매|스탠드|sort_new": [
+   "WS513SH",
+   "WS511SH"
+  ],
+  "구매|스탠드|sort_sales_desc": [
+   "WS511SH",
+   "WS513SH"
+  ],
+  "구매|냉온정수기+얼음|sort_new": [
+   "WD724RE",
+   "WD723RH",
+   "WD722RH",
+   "WD721RE"
+  ],
+  "구매|냉온정수기+얼음|sort_sales_desc": [
+   "WD723RH",
+   "WD724RE",
+   "WD721RE",
+   "WD722RH"
+  ],
+  "구매|냉온정수기|sort_new": [
+   "WD522MH",
+   "WD520MH",
+   "WD520VCT",
+   "WD520VHT",
+   "WD523VCT",
+   "WD524VCT",
+   "WD524VHMT",
+   "WS513SH",
+   "WS511SH",
+   "WU523AWB",
+   "WU523ACB",
+   "WD525AHB",
+   "WD520AWB",
+   "WU923ACB",
+   "WD525ACB",
+   "WU923AS",
+   "WD523ACB",
+   "WD523AWB",
+   "WD524ACB"
+  ],
+  "구매|냉온정수기|sort_sales_desc": [
+   "WD520VHT",
+   "WU923AS",
+   "WD523VCT",
+   "WU523AWB",
+   "WD522MH",
+   "WD520AWB",
+   "WD520MH",
+   "WU923ACB",
+   "WU523ACB",
+   "WD525ACB",
+   "WS511SH",
+   "WD524VHMT",
+   "WD520VCT",
+   "WD524VCT",
+   "WD525AHB",
+   "WS513SH",
+   "WD523AWB",
+   "WD523ACB",
+   "WD524ACB"
+  ],
+  "구매|냉정수기|sort_new": [
+   "WD325AHB",
+   "WU823AS",
+   "WD325AS",
+   "WD323ACB"
+  ],
+  "구매|냉정수기|sort_sales_desc": [
+   "WU823AS",
+   "WD323ACB",
+   "WD325AHB",
+   "WD325AS"
+  ],
+  "구매|온정수기|sort_new": [
+   "WD221MCB"
+  ],
+  "구매|온정수기|sort_sales_desc": [
+   "WD221MCB"
+  ],
+  "구매|정수전용|sort_new": [
+   "WD121MCB"
+  ],
+  "구매|정수전용|sort_sales_desc": [
+   "WD121MCB"
+  ],
+  "구독|전체|sort_new": [
+   "WD522MH",
+   "WD121MCB",
+   "WD221MCB",
+   "WD520MH",
+   "WD724RE",
+   "WD520VCT",
+   "WD520VHT",
+   "WD523VCT",
+   "WD524VCT",
+   "WD524VHMT",
+   "WD723RH",
+   "WD722RE",
+   "WS513SH",
+   "WS511SH",
+   "WD721RE",
+   "WU523AWB",
+   "WU523ACB",
+   "WD325AHB",
+   "WD520AWB",
+   "WU923ACB",
+   "WD525ACB",
+   "WU923AS",
+   "WU823AS",
+   "WD325AS",
+   "WD323ACB",
+   "WD523ACB",
+   "WD523AWB"
+  ],
+  "구독|전체|sort_sales_desc": [
+   "WD523VCT",
+   "WD520VHT",
+   "WU923AS",
+   "WD724RE",
+   "WU523AWB",
+   "WD723RH",
+   "WD522MH",
+   "WU923ACB",
+   "WD520AWB",
+   "WD121MCB",
+   "WD721RE",
+   "WD520MH",
+   "WD722RE",
+   "WD221MCB",
+   "WU523ACB",
+   "WD323ACB",
+   "WS511SH",
+   "WU823AS",
+   "WD525ACB",
+   "WD524VHMT",
+   "WD520VCT",
+   "WD524VCT",
+   "WD325AHB",
+   "WS513SH",
+   "WD325AS",
+   "WD523AWB",
+   "WD523ACB"
+  ],
+  "구매|베스트랭킹": [
+   "WD520VHT",
+   "WU923AS",
+   "WD723RH",
+   "WD523VCT",
+   "WU523AWB",
+   "WD522MC",
+   "WD520AWB",
+   "WD724RE",
+   "WD522MH",
+   "WD721RE",
+   "WD520MH",
+   "WD724RK",
+   "WD520ACB",
+   "WU923ACB",
+   "WD121MHB",
+   "WD221MHB",
+   "WD724RH",
+   "WD723RE",
+   "WD523VHT",
+   "WD520MC",
+   "WD121MCB",
+   "WD721RH",
+   "WU523ACB",
+   "WD722RE",
+   "WD525ACB",
+   "WD722RH",
+   "WU823AS",
+   "WD721RK",
+   "WD522MN",
+   "WD723RK"
+  ],
+  "구독|베스트랭킹": [
+   "WD523VCT",
+   "WD520VHT",
+   "WU923AS",
+   "WD522MC",
+   "WD724RK",
+   "WU523AWB",
+   "WD723RH",
+   "WD724RE",
+   "WD522MH",
+   "WD520AWB",
+   "WU923ACB",
+   "WD523VHT",
+   "WD121MCB",
+   "WD724RH",
+   "WD721RE",
+   "WD520MH",
+   "WD722RE",
+   "WD520ACB",
+   "WD221MCB",
+   "WD723RE",
+   "WD722RH",
+   "WD520MC",
+   "WU523ACB",
+   "WD221MHB",
+   "WD323ACB",
+   "WD522MN",
+   "WD721RH",
+   "WS511SH",
+   "WU823AS",
+   "WD525ACB"
+  ]
+ },
+ "shape_groups": [
+  {
+   "id": "G1",
+   "label": "데스크 폭 168 본체(맞춤 출수·맞춤 lite·음성인식)",
+   "note": "썸네일에서 본체 외형 차이를 찾지 못함. 2023년형(…A/AWB)과 2026년형(…V)은 조작부가 다를 수 있음",
+   "size_wxhxd_mm": "168 x 398 x 400",
+   "all_skus": [
+    "WD323ACB",
+    "WD323AWB",
+    "WD520ACB",
+    "WD520AWB",
+    "WD520VCT",
+    "WD520VHT",
+    "WD523ACB",
+    "WD523AWB",
+    "WD523VCT",
+    "WD523VHT",
+    "WD523VMT",
+    "WD523VPT",
+    "WD523VST",
+    "WD524ACB",
+    "WD524VCT",
+    "WD524VHMT",
+    "WD524VHPT",
+    "WD524VHT",
+    "WD524VST"
+   ],
+   "recommended_skus": [
+    "WD520VHT",
+    "WD523VCT",
+    "WD520AWB",
+    "WD524VHMT",
+    "WD323ACB"
+   ]
+  },
+  {
+   "id": "G2",
+   "label": "라이트온 소형(정수전용·온정)",
+   "note": "크기가 같고 외형이 비슷함",
+   "size_wxhxd_mm": "132 x 358 x 230",
+   "all_skus": [
+    "WD121MCB",
+    "WD121MHB",
+    "WD121MNB",
+    "WD221MCB",
+    "WD221MHB",
+    "WD221MNB"
+   ],
+   "recommended_skus": [
+    "WD121MCB",
+    "WD221MCB"
+   ]
+  },
+  {
+   "id": "G3",
+   "label": "라이트온 냉온정",
+   "note": "G2와 같은 계열이지만 깊이·높이가 다름",
+   "size_wxhxd_mm": "132 x 363 x 425",
+   "all_skus": [
+    "WD520MC",
+    "WD520MH",
+    "WD520MN"
+   ],
+   "recommended_skus": [
+    "WD520MH"
+   ]
+  },
+  {
+   "id": "G4",
+   "label": "슬림맞춤",
+   "note": "측면 통풍구·전면 화면이 G3과 다름",
+   "size_wxhxd_mm": "132 x 363 x 451",
+   "all_skus": [
+    "WD522MC",
+    "WD522MH",
+    "WD522MN"
+   ],
+   "recommended_skus": [
+    "WD522MH"
+   ]
+  },
+  {
+   "id": "G5",
+   "label": "상하좌우 무빙 출수탭",
+   "note": "모서리가 둥근 좁은 본체와 앞으로 나온 받침",
+   "size_wxhxd_mm": "170 x 419 x 550",
+   "all_skus": [
+    "WD325AHB",
+    "WD325AS",
+    "WD525ACB",
+    "WD525AGB",
+    "WD525AHB",
+    "WD525AS"
+   ],
+   "recommended_skus": [
+    "WD525ACB"
+   ]
+  },
+  {
+   "id": "G6",
+   "label": "냉동얼음정수기",
+   "note": "본체 크기는 같고 전면 판·화면이 다름(WD723 세로 골, WD724 넓은 화면)",
+   "size_wxhxd_mm": "240 x 465 x 497",
+   "all_skus": [
+    "WD721RE",
+    "WD721RH",
+    "WD721RK",
+    "WD722RE",
+    "WD722RH",
+    "WD722RK",
+    "WD723RE",
+    "WD723RH",
+    "WD723RK",
+    "WD724RE",
+    "WD724RH",
+    "WD724RK"
+   ],
+   "recommended_skus": [
+    "WD723RH",
+    "WD724RE",
+    "WD721RE"
+   ]
+  },
+  {
+   "id": "G7",
+   "label": "슬림스탠드",
+   "note": "G8과 같은 계열, 폭·높이가 다름",
+   "size_wxhxd_mm": "260 x 1,158 x 467",
+   "all_skus": [
+    "WS511SH"
+   ],
+   "recommended_skus": [
+    "WS511SH"
+   ]
+  },
+  {
+   "id": "G8",
+   "label": "스탠드",
+   "note": "G7과 같은 계열, 폭·높이가 다름",
+   "size_wxhxd_mm": "360 x 1,257 x 462",
+   "all_skus": [
+    "WS513SH"
+   ],
+   "recommended_skus": [
+    "WS513SH"
+   ]
+  },
+  {
+   "id": "G9",
+   "label": "빌트인 듀얼(언더싱크 본체 + 듀얼 파우셋)",
+   "note": "G10과 본체 크기가 같음. 파우셋 형상이 다름",
+   "size_wxhxd_mm": "170 x 420 x 410",
+   "all_skus": [
+    "WU823AS",
+    "WU923ABB",
+    "WU923ACB",
+    "WU923ANB",
+    "WU923AS",
+    "WU923AWB"
+   ],
+   "recommended_skus": [
+    "WU923AS",
+    "WU923ACB",
+    "WU823AS"
+   ]
+  },
+  {
+   "id": "G10",
+   "label": "빌트인 싱글(언더싱크 본체 + 파우셋 1개)",
+   "note": "G9와 본체 크기가 같음",
+   "size_wxhxd_mm": "170 x 420 x 410",
+   "all_skus": [
+    "WU523ACB",
+    "WU523AWB"
+   ],
+   "recommended_skus": [
+    "WU523AWB",
+    "WU523ACB"
+   ]
+  }
+ ],
+ "recommended": [
+  {
+   "sku": "WD520VHT",
+   "full_code": "WD520VHT.AKOR",
+   "model_id": "MD10801847",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기(맞춤 lite, 냉온정)",
+   "color": "카밍 에센스 화이트",
+   "install_type": "데스크형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기",
+   "site_release_date": "2026-05-04",
+   "release_ym": "2026-05",
+   "rank": {
+    "newest_all": 7,
+    "sales_all": 1,
+    "newest_install": 7,
+    "sales_install": 1,
+    "subscribe_sales": 2,
+    "buy_best_sku": 1,
+    "subscribe_best_sku": 2
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "168 x 398 x 400",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "10.2",
+   "shape_group": "G1",
+   "web_existing_key": null,
+   "card_color_siblings": [],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd520vht",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD520VHT&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.04.24",
+     "file_id": "BZ1vEFoby00ykhfbMQV5A"
+    }
+   ],
+   "selected_by": "데스크 판매량순 1위"
+  },
+  {
+   "sku": "WD523VCT",
+   "full_code": "WD523VCT.AKOR",
+   "model_id": "MD10801834",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기(맞춤 출수, 냉온정)",
+   "color": "카밍 베이지",
+   "install_type": "데스크형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기",
+   "site_release_date": "2026-05-04",
+   "release_ym": "2026-05",
+   "rank": {
+    "newest_all": 8,
+    "sales_all": 3,
+    "newest_install": 8,
+    "sales_install": 2,
+    "subscribe_sales": 1,
+    "buy_best_sku": 4,
+    "subscribe_best_sku": 1
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "168 x 398 x 400",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "10.4",
+   "shape_group": "G1",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD523VHT",
+    "WD523VMT",
+    "WD523VPT",
+    "WD523VST"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd523vct",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD523VCT&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.04.24",
+     "file_id": "BZ1vEFoby00ykhfbMQV5A"
+    }
+   ],
+   "selected_by": "데스크 판매량순 2위"
+  },
+  {
+   "sku": "WD520AWB",
+   "full_code": "WD520AWB.AKOR",
+   "model_id": "MD09951827",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기(맞춤 lite, 냉온정)",
+   "color": "카밍 크림 화이트",
+   "install_type": "데스크형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기",
+   "site_release_date": "2024-02-01",
+   "release_ym": "2023-05",
+   "rank": {
+    "newest_all": 20,
+    "sales_all": 8,
+    "newest_install": 16,
+    "sales_install": 6,
+    "subscribe_sales": 9,
+    "buy_best_sku": 7,
+    "subscribe_best_sku": 10
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "168 x 398 x 400",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "11.4",
+   "shape_group": "G1",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD520ACB"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd520awb",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD520AWB&type=manual",
+   "manuals": [
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2026.03.09",
+     "file_id": "BoNeokZAx9vQLiFSixjOfg"
+    },
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.03.09",
+     "file_id": "jO7RH8OLgibKoMzZYJqKw"
+    }
+   ],
+   "selected_by": "데스크 판매량순 6위"
+  },
+  {
+   "sku": "WD524VHMT",
+   "full_code": "WD524VHMT.AKOR",
+   "model_id": "MD10801844",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기(음성인식/맞춤 출수, 냉온정)",
+   "color": "카밍 에센스 화이트/크림스카이",
+   "install_type": "데스크형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기",
+   "site_release_date": "2026-05-04",
+   "release_ym": "2026-05",
+   "rank": {
+    "newest_all": 10,
+    "sales_all": 18,
+    "newest_install": 10,
+    "sales_install": 12,
+    "subscribe_sales": 20,
+    "buy_best_sku": null,
+    "subscribe_best_sku": null
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "168 x 398 x 400",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "10.4",
+   "shape_group": "G1",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD524VHPT"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd524vhmt",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD524VHMT&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.04.24",
+     "file_id": "BZ1vEFoby00ykhfbMQV5A"
+    }
+   ],
+   "selected_by": "음성인식 라인업 판매량순 1위(데스크 12위)"
+  },
+  {
+   "sku": "WD323ACB",
+   "full_code": "WD323ACB.AKOR",
+   "model_id": "MD09976827",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기(맞춤 출수, 냉정)",
+   "color": "카밍 베이지",
+   "install_type": "데스크형",
+   "function": "냉정수기",
+   "product_class": "냉정수기",
+   "site_release_date": "2023-05-05",
+   "release_ym": "2023-06",
+   "rank": {
+    "newest_all": 26,
+    "sales_all": 20,
+    "newest_install": 19,
+    "sales_install": 14,
+    "subscribe_sales": 16,
+    "buy_best_sku": null,
+    "subscribe_best_sku": 25
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "168 x 398 x 400",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "10.4",
+   "shape_group": "G1",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD323AWB"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd323acb",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD323ACB&type=manual",
+   "manuals": [
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2026.03.09",
+     "file_id": "BoNeokZAx9vQLiFSixjOfg"
+    },
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.03.09",
+     "file_id": "jO7RH8OLgibKoMzZYJqKw"
+    }
+   ],
+   "selected_by": "데스크 냉정 판매량순 1위(데스크 14위)"
+  },
+  {
+   "sku": "WD121MCB",
+   "full_code": "WD121MCB.AKOR",
+   "model_id": "MD10894829",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기 (라이트온, 정수전용)",
+   "color": "카밍 베이지",
+   "install_type": "데스크형",
+   "function": "정수전용",
+   "product_class": "정수전용",
+   "site_release_date": "2026-09-14",
+   "release_ym": "2026-08",
+   "rank": {
+    "newest_all": 2,
+    "sales_all": 12,
+    "newest_install": 2,
+    "sales_install": 9,
+    "subscribe_sales": 10,
+    "buy_best_sku": 21,
+    "subscribe_best_sku": 13
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "132 x 358 x 230",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "4.6",
+   "shape_group": "G2",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD121MHB",
+    "WD121MNB"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd121mcb",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD121MCB&type=manual",
+   "manuals": [
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2026.06.30",
+     "file_id": "GS4Lz8iTLh0sjGQsOQHXvw"
+    },
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.08.13",
+     "file_id": "mHMAPmgV10l0IRUX8SnJQ"
+    }
+   ],
+   "selected_by": "데스크 최신순 2위"
+  },
+  {
+   "sku": "WD221MCB",
+   "full_code": "WD221MCB.AKOR",
+   "model_id": "MD10894832",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기(라이트온, 온정)",
+   "color": "카밍 베이지",
+   "install_type": "데스크형",
+   "function": "온정수기",
+   "product_class": "온정수기",
+   "site_release_date": "2026-09-14",
+   "release_ym": "2026-08",
+   "rank": {
+    "newest_all": 3,
+    "sales_all": 19,
+    "newest_install": 3,
+    "sales_install": 13,
+    "subscribe_sales": 14,
+    "buy_best_sku": null,
+    "subscribe_best_sku": 19
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "132 x 358 x 230",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "5.3",
+   "shape_group": "G2",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD221MHB",
+    "WD221MNB"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd221mcb",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD221MCB&type=manual",
+   "manuals": [
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2026.08.25",
+     "file_id": "ajKpxjLacpdSRwPBJydZQ"
+    },
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.08.13",
+     "file_id": "2Y4sq8427xAX09Zk3CjQ"
+    }
+   ],
+   "selected_by": "데스크 최신순 3위"
+  },
+  {
+   "sku": "WD520MH",
+   "full_code": "WD520MH.AKOR",
+   "model_id": "MD10699831",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기(라이트온, 냉온정)",
+   "color": "에센스 화이트",
+   "install_type": "데스크형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기",
+   "site_release_date": "2026-07-23",
+   "release_ym": "2026-07",
+   "rank": {
+    "newest_all": 4,
+    "sales_all": 10,
+    "newest_install": 4,
+    "sales_install": 8,
+    "subscribe_sales": 12,
+    "buy_best_sku": 11,
+    "subscribe_best_sku": 16
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "132 x 363 x 425",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "9.01",
+   "shape_group": "G3",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD520MC",
+    "WD520MN"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd520mh",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD520MH&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.07.31",
+     "file_id": "oI4aOkMsvE4B2xfn8CHI1Q"
+    },
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2026.07.31",
+     "file_id": "j805Sd0bsO6WuzjsRdZ6QQ"
+    }
+   ],
+   "selected_by": "데스크 최신순 4위"
+  },
+  {
+   "sku": "WD522MH",
+   "full_code": "WD522MH.AKOR",
+   "model_id": "MD10822827",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기(슬림맞춤, 냉온정)",
+   "color": "에센스 화이트",
+   "install_type": "데스크형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기",
+   "site_release_date": "2026-11-11",
+   "release_ym": "2026-11",
+   "rank": {
+    "newest_all": 1,
+    "sales_all": 7,
+    "newest_install": 1,
+    "sales_install": 5,
+    "subscribe_sales": 7,
+    "buy_best_sku": 9,
+    "subscribe_best_sku": 9
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "132 x 363 x 451",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "9.6",
+   "shape_group": "G4",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD522MC",
+    "WD522MN"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd522mh",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD522MH&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.11.04",
+     "file_id": "v70wMNesYtJb00rw0eHg"
+    },
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2026.09.27",
+     "file_id": "V0kyDV646r1v5nHoTKcDZw"
+    }
+   ],
+   "selected_by": "데스크 최신순 1위"
+  },
+  {
+   "sku": "WD525ACB",
+   "full_code": "WD525ACB.AKOR",
+   "model_id": "MD10017842",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기(상하좌우, 냉온정)",
+   "color": "카밍 베이지",
+   "install_type": "데스크형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기",
+   "site_release_date": "2023-06-08",
+   "release_ym": "2023-11",
+   "rank": {
+    "newest_all": 22,
+    "sales_all": 15,
+    "newest_install": 17,
+    "sales_install": 11,
+    "subscribe_sales": 19,
+    "buy_best_sku": 25,
+    "subscribe_best_sku": 30
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "170 x 419 x 550",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "11.6",
+   "shape_group": "G5",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD525AGB",
+    "WD525AS"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd525acb",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD525ACB&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2024.06.05",
+     "file_id": "bpB3MYf6FzgyvIRjyVRKA"
+    },
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2025.08.26",
+     "file_id": "lv6D5mL4qrh8wEiEkYqqQ"
+    }
+   ],
+   "selected_by": "상하좌우 라인업 판매량순 1위(데스크 11위)"
+  },
+  {
+   "sku": "WD723RH",
+   "full_code": "WD723RH.AKOR",
+   "model_id": "MD10748847",
+   "name": "LG 퓨리케어 오브제컬렉션 냉동얼음정수기",
+   "color": "에센스 화이트",
+   "install_type": "데스크형",
+   "function": "냉동얼음정수기",
+   "product_class": "냉온정수기(제빙기 겸용)",
+   "site_release_date": "2026-03-04",
+   "release_ym": "2026-02",
+   "rank": {
+    "newest_all": 11,
+    "sales_all": 4,
+    "newest_install": 11,
+    "sales_install": 3,
+    "subscribe_sales": 6,
+    "buy_best_sku": 3,
+    "subscribe_best_sku": 7
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "240 x 465 x 497",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "18.2",
+   "shape_group": "G6",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD723RE",
+    "WD723RK"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd723rh",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD723RH&type=manual",
+   "manuals": [
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2026.07.23",
+     "file_id": "X9Lfd5chNTeXbU21rWHrmA"
+    },
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.03.05",
+     "file_id": "EvJIqO9BwYFaPYLnOPrQw"
+    }
+   ],
+   "selected_by": "데스크 판매량순 3위"
+  },
+  {
+   "sku": "WD724RE",
+   "full_code": "WD724RE.AKOR",
+   "model_id": "MD10833833",
+   "name": "LG 퓨리케어 AI 오브제컬렉션 냉동얼음정수기",
+   "color": "카밍 베이지",
+   "install_type": "데스크형",
+   "function": "냉동얼음정수기",
+   "product_class": "냉온정수기(제빙기 겸용)",
+   "site_release_date": "2026-07-16",
+   "release_ym": "2026-07",
+   "rank": {
+    "newest_all": 5,
+    "sales_all": 6,
+    "newest_install": 5,
+    "sales_install": 4,
+    "subscribe_sales": 4,
+    "buy_best_sku": 8,
+    "subscribe_best_sku": 8
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "240 x 465 x 497",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "18.4",
+   "shape_group": "G6",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD724RH",
+    "WD724RK"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd724re",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD724RE&type=manual",
+   "manuals": [
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2026.06.29",
+     "file_id": "LIPgtunr2BSekx05PCw"
+    },
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.06.29",
+     "file_id": "MKQg1hjRoYi9s9LtnK9qvA"
+    }
+   ],
+   "selected_by": "데스크 최신순 5위"
+  },
+  {
+   "sku": "WD721RE",
+   "full_code": "WD721RE.AKOR",
+   "model_id": "MD10597923",
+   "name": "LG 퓨리케어 오브제컬렉션 냉동얼음정수기",
+   "color": "카밍 베이지",
+   "install_type": "데스크형",
+   "function": "냉동얼음정수기",
+   "product_class": "냉온정수기(제빙기 겸용)",
+   "site_release_date": "2025-06-23",
+   "release_ym": "2025-06",
+   "rank": {
+    "newest_all": 15,
+    "sales_all": 9,
+    "newest_install": 13,
+    "sales_install": 7,
+    "subscribe_sales": 11,
+    "buy_best_sku": 10,
+    "subscribe_best_sku": 15
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "240 x 465 x 497",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "18.2",
+   "shape_group": "G6",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD721RH",
+    "WD721RK"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd721re",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD721RE&type=manual",
+   "manuals": [
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2025.12.04",
+     "file_id": "lWZq9k9eJocmtw0Hq3BhBw"
+    },
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2025.04.23",
+     "file_id": "7CAtruxcnUuDPQBTeCyJA"
+    }
+   ],
+   "selected_by": "데스크 판매량순 7위"
+  },
+  {
+   "sku": "WS511SH",
+   "full_code": "WS511SH.AKOR",
+   "model_id": "MD10646834",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기 (슬림스탠드, 냉온정)",
+   "color": "에센스 화이트",
+   "install_type": "스탠드형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기",
+   "site_release_date": "2025-10-20",
+   "release_ym": "2025-10",
+   "rank": {
+    "newest_all": 14,
+    "sales_all": 17,
+    "newest_install": 2,
+    "sales_install": 1,
+    "subscribe_sales": 17,
+    "buy_best_sku": null,
+    "subscribe_best_sku": 28
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "260 x 1,158 x 467",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "22.3",
+   "shape_group": "G7",
+   "web_existing_key": null,
+   "card_color_siblings": [],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/ws511sh",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WS511SH&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2025.09.16",
+     "file_id": "MMXc3Co7oTT3xshbzUYQMA"
+    },
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2025.09.16",
+     "file_id": "luU7FSZCkw18ehce6m1mpg"
+    }
+   ],
+   "selected_by": "스탠드 전부(판매량순 1위)"
+  },
+  {
+   "sku": "WS513SH",
+   "full_code": "WS513SH.AKOR",
+   "model_id": "MD10646833",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기 (스탠드, 냉온정)",
+   "color": "에센스 화이트",
+   "install_type": "스탠드형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기",
+   "site_release_date": "2025-10-20",
+   "release_ym": "2025-10",
+   "rank": {
+    "newest_all": 13,
+    "sales_all": 26,
+    "newest_install": 1,
+    "sales_install": 2,
+    "subscribe_sales": 24,
+    "buy_best_sku": null,
+    "subscribe_best_sku": null
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "360 x 1,257 x 462",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "28.5",
+   "shape_group": "G8",
+   "web_existing_key": null,
+   "card_color_siblings": [],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/ws513sh",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WS513SH&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2025.09.16",
+     "file_id": "FYyIgXZ2karTaVi6eVtGg"
+    },
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2025.09.16",
+     "file_id": "j2tF3nHag57RhKoymZ4yOg"
+    }
+   ],
+   "selected_by": "스탠드 전부(판매량순 2위)"
+  },
+  {
+   "sku": "WU923AS",
+   "full_code": "WU923AS.AKOR",
+   "model_id": "MD10017840",
+   "name": "LG 퓨리케어 정수기(듀얼, 냉온정)",
+   "color": "실버",
+   "install_type": "언더싱크형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기+세척수",
+   "site_release_date": "2023-06-08",
+   "release_ym": "2023-10",
+   "rank": {
+    "newest_all": 23,
+    "sales_all": 2,
+    "newest_install": 4,
+    "sales_install": 1,
+    "subscribe_sales": 3,
+    "buy_best_sku": 2,
+    "subscribe_best_sku": 3
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "170 x 420 x 410",
+   "faucet_dxhxd_mm": "48 x 264 x 188",
+   "weight_kg": "12.8",
+   "shape_group": "G9",
+   "web_existing_key": "WU923AS",
+   "card_color_siblings": [],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wu923as",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WU923AS&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2024.04.25",
+     "file_id": "XoaK2sDJUZtwyAiavHAcSg"
+    },
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2025.08.26",
+     "file_id": "tL8uexuTDPJpCO1rAMbQ"
+    }
+   ],
+   "selected_by": "빌트인 전부(판매량순 1위)"
+  },
+  {
+   "sku": "WU923ACB",
+   "full_code": "WU923ACB.AKOR",
+   "model_id": "MD10017839",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기(듀얼, 냉온정)",
+   "color": "솔리드 베이지",
+   "install_type": "언더싱크형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기+세척수",
+   "site_release_date": "2023-06-08",
+   "release_ym": "2023-10",
+   "rank": {
+    "newest_all": 21,
+    "sales_all": 11,
+    "newest_install": 3,
+    "sales_install": 3,
+    "subscribe_sales": 8,
+    "buy_best_sku": 14,
+    "subscribe_best_sku": 11
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "170 x 420 x 410",
+   "faucet_dxhxd_mm": "48 x 264 x 188",
+   "weight_kg": "12.8",
+   "shape_group": "G9",
+   "web_existing_key": "WU923ACB",
+   "card_color_siblings": [
+    "WU923ABB",
+    "WU923ANB",
+    "WU923AWB"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wu923acb",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WU923ACB&type=manual",
+   "manuals": [
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2025.08.26",
+     "file_id": "tL8uexuTDPJpCO1rAMbQ"
+    },
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2024.04.25",
+     "file_id": "XoaK2sDJUZtwyAiavHAcSg"
+    }
+   ],
+   "selected_by": "빌트인 전부(판매량순 3위)"
+  },
+  {
+   "sku": "WU823AS",
+   "full_code": "WU823AS.AKOR",
+   "model_id": "MD10017841",
+   "name": "LG 퓨리케어 정수기(듀얼, 냉정)",
+   "color": "실버",
+   "install_type": "언더싱크형",
+   "function": "냉정수기",
+   "product_class": "냉정수기+세척수",
+   "site_release_date": "2023-06-08",
+   "release_ym": "2023-10",
+   "rank": {
+    "newest_all": 24,
+    "sales_all": 16,
+    "newest_install": 5,
+    "sales_install": 5,
+    "subscribe_sales": 18,
+    "buy_best_sku": 27,
+    "subscribe_best_sku": 29
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "170 x 420 x 410",
+   "faucet_dxhxd_mm": "48 x 264 x 188",
+   "weight_kg": "11.4",
+   "shape_group": "G9",
+   "web_existing_key": "WU823AS",
+   "card_color_siblings": [],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wu823as",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WU823AS&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2024.04.25",
+     "file_id": "XoaK2sDJUZtwyAiavHAcSg"
+    },
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2025.08.26",
+     "file_id": "tL8uexuTDPJpCO1rAMbQ"
+    }
+   ],
+   "selected_by": "빌트인 전부(판매량순 5위)"
+  },
+  {
+   "sku": "WU523AWB",
+   "full_code": "WU523AWB.AKOR",
+   "model_id": "MD10035827",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기 (빌트인, 냉온정)",
+   "color": "솔리드 크림 화이트",
+   "install_type": "언더싱크형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기",
+   "site_release_date": "2024-09-23",
+   "release_ym": "2024-09",
+   "rank": {
+    "newest_all": 16,
+    "sales_all": 5,
+    "newest_install": 1,
+    "sales_install": 2,
+    "subscribe_sales": 5,
+    "buy_best_sku": 5,
+    "subscribe_best_sku": 6
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "170 x 420 x 410",
+   "faucet_dxhxd_mm": "48 x 264 x 188",
+   "weight_kg": "11.8",
+   "shape_group": "G10",
+   "web_existing_key": "WU523AWB",
+   "card_color_siblings": [],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wu523awb",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WU523AWB&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2024.07.12",
+     "file_id": "hjZTkCty6kmRULKanW9nA"
+    }
+   ],
+   "selected_by": "빌트인 전부(판매량순 2위)"
+  },
+  {
+   "sku": "WU523ACB",
+   "full_code": "WU523ACB.AKOR",
+   "model_id": "MD10035828",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기 (빌트인, 냉온정)",
+   "color": "솔리드 베이지",
+   "install_type": "언더싱크형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기",
+   "site_release_date": "2024-09-23",
+   "release_ym": "2024-09",
+   "rank": {
+    "newest_all": 17,
+    "sales_all": 13,
+    "newest_install": 2,
+    "sales_install": 4,
+    "subscribe_sales": 15,
+    "buy_best_sku": 23,
+    "subscribe_best_sku": 23
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "170 x 420 x 410",
+   "faucet_dxhxd_mm": "48 x 264 x 188",
+   "weight_kg": "11.8",
+   "shape_group": "G10",
+   "web_existing_key": "WU523ACB",
+   "card_color_siblings": [],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wu523acb",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WU523ACB&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2024.07.12",
+     "file_id": "hjZTkCty6kmRULKanW9nA"
+    }
+   ],
+   "selected_by": "빌트인 전부(판매량순 4위)"
+  }
+ ],
+ "alternatives": {
+  "A_buy_best_ranking_sku": {
+   "rule": "구매 베스트랭킹(SKU 단위) 상위 20",
+   "skus": [
+    "WD520VHT",
+    "WU923AS",
+    "WD723RH",
+    "WD523VCT",
+    "WU523AWB",
+    "WD522MC",
+    "WD520AWB",
+    "WD724RE",
+    "WD522MH",
+    "WD721RE",
+    "WD520MH",
+    "WD724RK",
+    "WD520ACB",
+    "WU923ACB",
+    "WD121MHB",
+    "WD221MHB",
+    "WD724RH",
+    "WD723RE",
+    "WD523VHT",
+    "WD520MC"
+   ],
+   "shape_groups": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G6",
+    "G9",
+    "G10"
+   ]
+  },
+  "B_no_ice": {
+   "rule": "추천안에서 냉동얼음정수기를 빼고 데스크 판매량순 다음 카드로 채움",
+   "removed": [
+    "WD724RE",
+    "WD723RH",
+    "WD721RE"
+   ],
+   "added": [
+    "WD325AHB",
+    "WD520VCT",
+    "WD524VCT"
+   ],
+   "skus": [
+    "WD522MH",
+    "WD121MCB",
+    "WD221MCB",
+    "WD520MH",
+    "WD520VHT",
+    "WD523VCT",
+    "WD520AWB",
+    "WD525ACB",
+    "WD524VHMT",
+    "WD323ACB",
+    "WU523AWB",
+    "WU523ACB",
+    "WU923ACB",
+    "WU923AS",
+    "WU823AS",
+    "WS513SH",
+    "WS511SH",
+    "WD325AHB",
+    "WD520VCT",
+    "WD524VCT"
+   ],
+   "shape_groups": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G7",
+    "G8",
+    "G9",
+    "G10"
+   ]
+  }
+ },
+ "all_skus": [
+  {
+   "sku": "WD121MCB",
+   "full_code": "WD121MCB.AKOR",
+   "model_id": "MD10894829",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기 (라이트온, 정수전용)",
+   "color": "카밍 베이지",
+   "install_type": "데스크형",
+   "function": "정수전용",
+   "product_class": "정수전용",
+   "site_release_date": "2026-09-14",
+   "release_ym": "2026-08",
+   "rank": {
+    "newest_all": 2,
+    "sales_all": 12,
+    "newest_install": 2,
+    "sales_install": 9,
+    "subscribe_sales": 10,
+    "buy_best_sku": 21,
+    "subscribe_best_sku": 13
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "132 x 358 x 230",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "4.6",
+   "shape_group": "G2",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD121MHB",
+    "WD121MNB"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd121mcb",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD121MCB&type=manual",
+   "manuals": [
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2026.06.30",
+     "file_id": "GS4Lz8iTLh0sjGQsOQHXvw"
+    },
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.08.13",
+     "file_id": "mHMAPmgV10l0IRUX8SnJQ"
+    }
+   ],
+   "card": "WD121MCB",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WD121MHB",
+   "full_code": "WD121MHB.AKOR",
+   "model_id": "MD10894830",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기 (라이트온, 정수전용)",
+   "color": "카밍 에센스 화이트",
+   "install_type": "데스크형",
+   "function": "정수전용",
+   "product_class": "정수전용",
+   "site_release_date": "2026-09-14",
+   "release_ym": "2026-08",
+   "rank": {
+    "newest_all": 2,
+    "sales_all": 12,
+    "newest_install": 2,
+    "sales_install": 9,
+    "subscribe_sales": 10,
+    "buy_best_sku": 15,
+    "subscribe_best_sku": null
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "132 x 358 x 230",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "4.6",
+   "shape_group": "G2",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD121MCB",
+    "WD121MNB"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd121mhb",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD121MHB&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.08.13",
+     "file_id": "mHMAPmgV10l0IRUX8SnJQ"
+    },
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2026.06.30",
+     "file_id": "GS4Lz8iTLh0sjGQsOQHXvw"
+    }
+   ],
+   "card": "WD121MCB",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WD121MNB",
+   "full_code": "WD121MNB.AKOR",
+   "model_id": "MD10894831",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기 (라이트온, 정수전용)",
+   "color": "카밍 클레이 브라운",
+   "install_type": "데스크형",
+   "function": "정수전용",
+   "product_class": "정수전용",
+   "site_release_date": "2026-09-14",
+   "release_ym": "2026-08",
+   "rank": {
+    "newest_all": 2,
+    "sales_all": 12,
+    "newest_install": 2,
+    "sales_install": 9,
+    "subscribe_sales": 10,
+    "buy_best_sku": null,
+    "subscribe_best_sku": null
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "132 x 358 x 230",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "4.6",
+   "shape_group": "G2",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD121MCB",
+    "WD121MHB"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd121mnb",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD121MNB&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.08.13",
+     "file_id": "mHMAPmgV10l0IRUX8SnJQ"
+    },
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2026.06.30",
+     "file_id": "GS4Lz8iTLh0sjGQsOQHXvw"
+    }
+   ],
+   "card": "WD121MCB",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WD221MCB",
+   "full_code": "WD221MCB.AKOR",
+   "model_id": "MD10894832",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기(라이트온, 온정)",
+   "color": "카밍 베이지",
+   "install_type": "데스크형",
+   "function": "온정수기",
+   "product_class": "온정수기",
+   "site_release_date": "2026-09-14",
+   "release_ym": "2026-08",
+   "rank": {
+    "newest_all": 3,
+    "sales_all": 19,
+    "newest_install": 3,
+    "sales_install": 13,
+    "subscribe_sales": 14,
+    "buy_best_sku": null,
+    "subscribe_best_sku": 19
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "132 x 358 x 230",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "5.3",
+   "shape_group": "G2",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD221MHB",
+    "WD221MNB"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd221mcb",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD221MCB&type=manual",
+   "manuals": [
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2026.08.25",
+     "file_id": "ajKpxjLacpdSRwPBJydZQ"
+    },
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.08.13",
+     "file_id": "2Y4sq8427xAX09Zk3CjQ"
+    }
+   ],
+   "card": "WD221MCB",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WD221MHB",
+   "full_code": "WD221MHB.AKOR",
+   "model_id": "MD10894833",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기(라이트온, 온정)",
+   "color": "카밍 에센스 화이트",
+   "install_type": "데스크형",
+   "function": "온정수기",
+   "product_class": "온정수기",
+   "site_release_date": "2026-09-14",
+   "release_ym": "2026-08",
+   "rank": {
+    "newest_all": 3,
+    "sales_all": 19,
+    "newest_install": 3,
+    "sales_install": 13,
+    "subscribe_sales": 14,
+    "buy_best_sku": 16,
+    "subscribe_best_sku": 24
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "132 x 358 x 230",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "5.3",
+   "shape_group": "G2",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD221MCB",
+    "WD221MNB"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd221mhb",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD221MHB&type=manual",
+   "manuals": [
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2026.08.25",
+     "file_id": "ajKpxjLacpdSRwPBJydZQ"
+    },
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.08.13",
+     "file_id": "2Y4sq8427xAX09Zk3CjQ"
+    }
+   ],
+   "card": "WD221MCB",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WD221MNB",
+   "full_code": "WD221MNB.AKOR",
+   "model_id": "MD10894834",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기(라이트온, 온정)",
+   "color": "카밍 클레이 브라운",
+   "install_type": "데스크형",
+   "function": "온정수기",
+   "product_class": "온정수기",
+   "site_release_date": "2026-09-14",
+   "release_ym": "2026-08",
+   "rank": {
+    "newest_all": 3,
+    "sales_all": 19,
+    "newest_install": 3,
+    "sales_install": 13,
+    "subscribe_sales": 14,
+    "buy_best_sku": null,
+    "subscribe_best_sku": null
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "132 x 358 x 230",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "5.3",
+   "shape_group": "G2",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD221MCB",
+    "WD221MHB"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd221mnb",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD221MNB&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.08.13",
+     "file_id": "2Y4sq8427xAX09Zk3CjQ"
+    },
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2026.08.25",
+     "file_id": "ajKpxjLacpdSRwPBJydZQ"
+    }
+   ],
+   "card": "WD221MCB",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WD323ACB",
+   "full_code": "WD323ACB.AKOR",
+   "model_id": "MD09976827",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기(맞춤 출수, 냉정)",
+   "color": "카밍 베이지",
+   "install_type": "데스크형",
+   "function": "냉정수기",
+   "product_class": "냉정수기",
+   "site_release_date": "2023-05-05",
+   "release_ym": "2023-06",
+   "rank": {
+    "newest_all": 26,
+    "sales_all": 20,
+    "newest_install": 19,
+    "sales_install": 14,
+    "subscribe_sales": 16,
+    "buy_best_sku": null,
+    "subscribe_best_sku": 25
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "168 x 398 x 400",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "10.4",
+   "shape_group": "G1",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD323AWB"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd323acb",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD323ACB&type=manual",
+   "manuals": [
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2026.03.09",
+     "file_id": "BoNeokZAx9vQLiFSixjOfg"
+    },
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.03.09",
+     "file_id": "jO7RH8OLgibKoMzZYJqKw"
+    }
+   ],
+   "card": "WD323ACB",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WD323AWB",
+   "full_code": "WD323AWB.AKOR",
+   "model_id": "MD09976826",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기(맞춤 출수, 냉정)",
+   "color": "카밍 크림 화이트",
+   "install_type": "데스크형",
+   "function": "냉정수기",
+   "product_class": "냉정수기",
+   "site_release_date": "2023-05-05",
+   "release_ym": "2023-06",
+   "rank": {
+    "newest_all": 26,
+    "sales_all": 20,
+    "newest_install": 19,
+    "sales_install": 14,
+    "subscribe_sales": 16,
+    "buy_best_sku": null,
+    "subscribe_best_sku": null
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "168 x 398 x 400",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "10.4",
+   "shape_group": "G1",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD323ACB"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd323awb",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD323AWB&type=manual",
+   "manuals": [
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2026.03.09",
+     "file_id": "BoNeokZAx9vQLiFSixjOfg"
+    },
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.03.09",
+     "file_id": "jO7RH8OLgibKoMzZYJqKw"
+    }
+   ],
+   "card": "WD323ACB",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WD325AHB",
+   "full_code": "WD325AHB.AKOR",
+   "model_id": "MD10353831",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기(상하좌우, 냉정)",
+   "color": "에센스 화이트",
+   "install_type": "데스크형",
+   "function": "냉정수기",
+   "product_class": "냉정수기",
+   "site_release_date": "2024-06-17",
+   "release_ym": "2023-11",
+   "rank": {
+    "newest_all": 19,
+    "sales_all": 21,
+    "newest_install": 15,
+    "sales_install": 15,
+    "subscribe_sales": 23,
+    "buy_best_sku": null,
+    "subscribe_best_sku": null
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "170 x 419 x 550",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "10.4",
+   "shape_group": "G5",
+   "web_existing_key": null,
+   "card_color_siblings": [],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd325ahb",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD325AHB&type=manual",
+   "manuals": [
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2025.08.26",
+     "file_id": "lv6D5mL4qrh8wEiEkYqqQ"
+    },
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2024.06.05",
+     "file_id": "bpB3MYf6FzgyvIRjyVRKA"
+    }
+   ],
+   "card": "WD325AHB",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WD325AS",
+   "full_code": "WD325AS.AKOR",
+   "model_id": "MD10017847",
+   "name": "LG 퓨리케어 정수기(상하좌우, 냉정)",
+   "color": "실버",
+   "install_type": "데스크형",
+   "function": "냉정수기",
+   "product_class": "냉정수기",
+   "site_release_date": "2023-06-08",
+   "release_ym": "2023-11",
+   "rank": {
+    "newest_all": 25,
+    "sales_all": 24,
+    "newest_install": 18,
+    "sales_install": 18,
+    "subscribe_sales": 25,
+    "buy_best_sku": null,
+    "subscribe_best_sku": null
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "170 x 419 x 550",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "10.4",
+   "shape_group": "G5",
+   "web_existing_key": null,
+   "card_color_siblings": [],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd325as",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD325AS&type=manual",
+   "manuals": [
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2025.08.26",
+     "file_id": "lv6D5mL4qrh8wEiEkYqqQ"
+    },
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2024.06.05",
+     "file_id": "bpB3MYf6FzgyvIRjyVRKA"
+    }
+   ],
+   "card": "WD325AS",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WD520ACB",
+   "full_code": "WD520ACB.AKOR",
+   "model_id": "MD09951826",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기(맞춤 lite, 냉온정)",
+   "color": "카밍 베이지",
+   "install_type": "데스크형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기",
+   "site_release_date": "2023-04-04",
+   "release_ym": "2023-05",
+   "rank": {
+    "newest_all": 20,
+    "sales_all": 8,
+    "newest_install": 16,
+    "sales_install": 6,
+    "subscribe_sales": 9,
+    "buy_best_sku": 13,
+    "subscribe_best_sku": 18
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "168 x 398 x 400",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "11.4",
+   "shape_group": "G1",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD520AWB"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd520acb",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD520ACB&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.03.09",
+     "file_id": "jO7RH8OLgibKoMzZYJqKw"
+    },
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2026.03.09",
+     "file_id": "BoNeokZAx9vQLiFSixjOfg"
+    }
+   ],
+   "card": "WD520AWB",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WD520AWB",
+   "full_code": "WD520AWB.AKOR",
+   "model_id": "MD09951827",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기(맞춤 lite, 냉온정)",
+   "color": "카밍 크림 화이트",
+   "install_type": "데스크형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기",
+   "site_release_date": "2024-02-01",
+   "release_ym": "2023-05",
+   "rank": {
+    "newest_all": 20,
+    "sales_all": 8,
+    "newest_install": 16,
+    "sales_install": 6,
+    "subscribe_sales": 9,
+    "buy_best_sku": 7,
+    "subscribe_best_sku": 10
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "168 x 398 x 400",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "11.4",
+   "shape_group": "G1",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD520ACB"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd520awb",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD520AWB&type=manual",
+   "manuals": [
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2026.03.09",
+     "file_id": "BoNeokZAx9vQLiFSixjOfg"
+    },
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.03.09",
+     "file_id": "jO7RH8OLgibKoMzZYJqKw"
+    }
+   ],
+   "card": "WD520AWB",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WD520MC",
+   "full_code": "WD520MC.AKOR",
+   "model_id": "MD10699832",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기(라이트온, 냉온정)",
+   "color": "카밍 베이지",
+   "install_type": "데스크형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기",
+   "site_release_date": "2026-07-23",
+   "release_ym": "2026-07",
+   "rank": {
+    "newest_all": 4,
+    "sales_all": 10,
+    "newest_install": 4,
+    "sales_install": 8,
+    "subscribe_sales": 12,
+    "buy_best_sku": 20,
+    "subscribe_best_sku": 22
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "132 x 363 x 425",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "9.01",
+   "shape_group": "G3",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD520MH",
+    "WD520MN"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd520mc",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD520MC&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.07.31",
+     "file_id": "oI4aOkMsvE4B2xfn8CHI1Q"
+    },
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2026.07.31",
+     "file_id": "j805Sd0bsO6WuzjsRdZ6QQ"
+    }
+   ],
+   "card": "WD520MH",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WD520MH",
+   "full_code": "WD520MH.AKOR",
+   "model_id": "MD10699831",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기(라이트온, 냉온정)",
+   "color": "에센스 화이트",
+   "install_type": "데스크형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기",
+   "site_release_date": "2026-07-23",
+   "release_ym": "2026-07",
+   "rank": {
+    "newest_all": 4,
+    "sales_all": 10,
+    "newest_install": 4,
+    "sales_install": 8,
+    "subscribe_sales": 12,
+    "buy_best_sku": 11,
+    "subscribe_best_sku": 16
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "132 x 363 x 425",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "9.01",
+   "shape_group": "G3",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD520MC",
+    "WD520MN"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd520mh",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD520MH&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.07.31",
+     "file_id": "oI4aOkMsvE4B2xfn8CHI1Q"
+    },
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2026.07.31",
+     "file_id": "j805Sd0bsO6WuzjsRdZ6QQ"
+    }
+   ],
+   "card": "WD520MH",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WD520MN",
+   "full_code": "WD520MN.AKOR",
+   "model_id": "MD10699833",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기(라이트온, 냉온정)",
+   "color": "카밍 클레이 브라운",
+   "install_type": "데스크형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기",
+   "site_release_date": "2026-07-23",
+   "release_ym": "2026-07",
+   "rank": {
+    "newest_all": 4,
+    "sales_all": 10,
+    "newest_install": 4,
+    "sales_install": 8,
+    "subscribe_sales": 12,
+    "buy_best_sku": null,
+    "subscribe_best_sku": null
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "132 x 363 x 425",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "9.01",
+   "shape_group": "G3",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD520MC",
+    "WD520MH"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd520mn",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD520MN&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.07.31",
+     "file_id": "oI4aOkMsvE4B2xfn8CHI1Q"
+    },
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2026.07.31",
+     "file_id": "j805Sd0bsO6WuzjsRdZ6QQ"
+    }
+   ],
+   "card": "WD520MH",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WD520VCT",
+   "full_code": "WD520VCT.AKOR",
+   "model_id": "MD10801846",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기(맞춤 lite, 냉온정)",
+   "color": "카밍 베이지",
+   "install_type": "데스크형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기",
+   "site_release_date": "2026-05-04",
+   "release_ym": "2026-05",
+   "rank": {
+    "newest_all": 6,
+    "sales_all": 22,
+    "newest_install": 6,
+    "sales_install": 16,
+    "subscribe_sales": 21,
+    "buy_best_sku": null,
+    "subscribe_best_sku": null
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "168 x 398 x 400",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "10.2",
+   "shape_group": "G1",
+   "web_existing_key": null,
+   "card_color_siblings": [],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd520vct",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD520VCT&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.04.24",
+     "file_id": "BZ1vEFoby00ykhfbMQV5A"
+    }
+   ],
+   "card": "WD520VCT",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WD520VHT",
+   "full_code": "WD520VHT.AKOR",
+   "model_id": "MD10801847",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기(맞춤 lite, 냉온정)",
+   "color": "카밍 에센스 화이트",
+   "install_type": "데스크형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기",
+   "site_release_date": "2026-05-04",
+   "release_ym": "2026-05",
+   "rank": {
+    "newest_all": 7,
+    "sales_all": 1,
+    "newest_install": 7,
+    "sales_install": 1,
+    "subscribe_sales": 2,
+    "buy_best_sku": 1,
+    "subscribe_best_sku": 2
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "168 x 398 x 400",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "10.2",
+   "shape_group": "G1",
+   "web_existing_key": null,
+   "card_color_siblings": [],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd520vht",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD520VHT&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.04.24",
+     "file_id": "BZ1vEFoby00ykhfbMQV5A"
+    }
+   ],
+   "card": "WD520VHT",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WD522MC",
+   "full_code": "WD522MC.AKOR",
+   "model_id": "MD10822828",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기(슬림맞춤, 냉온정)",
+   "color": "카밍 베이지",
+   "install_type": "데스크형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기",
+   "site_release_date": "2026-11-11",
+   "release_ym": "2026-11",
+   "rank": {
+    "newest_all": 1,
+    "sales_all": 7,
+    "newest_install": 1,
+    "sales_install": 5,
+    "subscribe_sales": 7,
+    "buy_best_sku": 6,
+    "subscribe_best_sku": 4
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "132 x 363 x 451",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "9.6",
+   "shape_group": "G4",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD522MH",
+    "WD522MN"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd522mc",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD522MC&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.11.04",
+     "file_id": "v70wMNesYtJb00rw0eHg"
+    },
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2026.09.27",
+     "file_id": "V0kyDV646r1v5nHoTKcDZw"
+    }
+   ],
+   "card": "WD522MH",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WD522MH",
+   "full_code": "WD522MH.AKOR",
+   "model_id": "MD10822827",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기(슬림맞춤, 냉온정)",
+   "color": "에센스 화이트",
+   "install_type": "데스크형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기",
+   "site_release_date": "2026-11-11",
+   "release_ym": "2026-11",
+   "rank": {
+    "newest_all": 1,
+    "sales_all": 7,
+    "newest_install": 1,
+    "sales_install": 5,
+    "subscribe_sales": 7,
+    "buy_best_sku": 9,
+    "subscribe_best_sku": 9
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "132 x 363 x 451",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "9.6",
+   "shape_group": "G4",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD522MC",
+    "WD522MN"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd522mh",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD522MH&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.11.04",
+     "file_id": "v70wMNesYtJb00rw0eHg"
+    },
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2026.09.27",
+     "file_id": "V0kyDV646r1v5nHoTKcDZw"
+    }
+   ],
+   "card": "WD522MH",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WD522MN",
+   "full_code": "WD522MN.AKOR",
+   "model_id": "MD10822829",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기(슬림맞춤, 냉온정)",
+   "color": "카밍 클레이 브라운",
+   "install_type": "데스크형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기",
+   "site_release_date": "2026-11-11",
+   "release_ym": "2026-11",
+   "rank": {
+    "newest_all": 1,
+    "sales_all": 7,
+    "newest_install": 1,
+    "sales_install": 5,
+    "subscribe_sales": 7,
+    "buy_best_sku": 29,
+    "subscribe_best_sku": 26
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "132 x 363 x 451",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "9.6",
+   "shape_group": "G4",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD522MC",
+    "WD522MH"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd522mn",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD522MN&type=manual",
+   "manuals": [
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2026.09.27",
+     "file_id": "V0kyDV646r1v5nHoTKcDZw"
+    },
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.11.04",
+     "file_id": "v70wMNesYtJb00rw0eHg"
+    }
+   ],
+   "card": "WD522MH",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WD523ACB",
+   "full_code": "WD523ACB.AKOR",
+   "model_id": "MD10017831",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기(맞춤 출수, 냉온정)",
+   "color": "카밍 베이지",
+   "install_type": "데스크형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기",
+   "site_release_date": "2023-06-09",
+   "release_ym": "2023-07",
+   "rank": {
+    "newest_all": 27,
+    "sales_all": 28,
+    "newest_install": 20,
+    "sales_install": 21,
+    "subscribe_sales": 27,
+    "buy_best_sku": null,
+    "subscribe_best_sku": null
+   },
+   "purchase": true,
+   "subscription": false,
+   "size_wxhxd_mm": "168 x 398 x 400",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "11.6",
+   "shape_group": "G1",
+   "web_existing_key": null,
+   "card_color_siblings": [],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd523acb",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD523ACB&type=manual",
+   "manuals": [
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2026.03.09",
+     "file_id": "BoNeokZAx9vQLiFSixjOfg"
+    },
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.03.09",
+     "file_id": "jO7RH8OLgibKoMzZYJqKw"
+    }
+   ],
+   "card": "WD523ACB",
+   "status": "SOLD_OUT"
+  },
+  {
+   "sku": "WD523AWB",
+   "full_code": "WD523AWB.AKOR",
+   "model_id": "MD10017832",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기(맞춤 출수, 냉온정)",
+   "color": "카밍 크림 화이트",
+   "install_type": "데스크형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기",
+   "site_release_date": "2023-06-09",
+   "release_ym": "2023-07",
+   "rank": {
+    "newest_all": 28,
+    "sales_all": 27,
+    "newest_install": 21,
+    "sales_install": 20,
+    "subscribe_sales": 26,
+    "buy_best_sku": null,
+    "subscribe_best_sku": null
+   },
+   "purchase": true,
+   "subscription": false,
+   "size_wxhxd_mm": "168 x 398 x 400",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "11.6",
+   "shape_group": "G1",
+   "web_existing_key": null,
+   "card_color_siblings": [],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd523awb",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD523AWB&type=manual",
+   "manuals": [
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2026.03.09",
+     "file_id": "BoNeokZAx9vQLiFSixjOfg"
+    },
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.03.09",
+     "file_id": "jO7RH8OLgibKoMzZYJqKw"
+    }
+   ],
+   "card": "WD523AWB",
+   "status": "SOLD_OUT"
+  },
+  {
+   "sku": "WD523VCT",
+   "full_code": "WD523VCT.AKOR",
+   "model_id": "MD10801834",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기(맞춤 출수, 냉온정)",
+   "color": "카밍 베이지",
+   "install_type": "데스크형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기",
+   "site_release_date": "2026-05-04",
+   "release_ym": "2026-05",
+   "rank": {
+    "newest_all": 8,
+    "sales_all": 3,
+    "newest_install": 8,
+    "sales_install": 2,
+    "subscribe_sales": 1,
+    "buy_best_sku": 4,
+    "subscribe_best_sku": 1
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "168 x 398 x 400",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "10.4",
+   "shape_group": "G1",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD523VHT",
+    "WD523VMT",
+    "WD523VPT",
+    "WD523VST"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd523vct",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD523VCT&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.04.24",
+     "file_id": "BZ1vEFoby00ykhfbMQV5A"
+    }
+   ],
+   "card": "WD523VCT",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WD523VHT",
+   "full_code": "WD523VHT.AKOR",
+   "model_id": "MD10801835",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기(맞춤 출수, 냉온정)",
+   "color": "카밍 에센스 화이트",
+   "install_type": "데스크형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기",
+   "site_release_date": "2026-05-04",
+   "release_ym": "2026-05",
+   "rank": {
+    "newest_all": 8,
+    "sales_all": 3,
+    "newest_install": 8,
+    "sales_install": 2,
+    "subscribe_sales": 1,
+    "buy_best_sku": 19,
+    "subscribe_best_sku": 12
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "168 x 398 x 400",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "10.4",
+   "shape_group": "G1",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD523VCT",
+    "WD523VMT",
+    "WD523VPT",
+    "WD523VST"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd523vht",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD523VHT&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.04.24",
+     "file_id": "BZ1vEFoby00ykhfbMQV5A"
+    }
+   ],
+   "card": "WD523VCT",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WD523VMT",
+   "full_code": "WD523VMT.AKOR",
+   "model_id": "MD10801837",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기(맞춤 출수, 냉온정)",
+   "color": "카밍 크림 스카이",
+   "install_type": "데스크형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기",
+   "site_release_date": "2026-05-04",
+   "release_ym": "2026-05",
+   "rank": {
+    "newest_all": 8,
+    "sales_all": 3,
+    "newest_install": 8,
+    "sales_install": 2,
+    "subscribe_sales": 1,
+    "buy_best_sku": null,
+    "subscribe_best_sku": null
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "168 x 398 x 400",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "10.4",
+   "shape_group": "G1",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD523VCT",
+    "WD523VHT",
+    "WD523VPT",
+    "WD523VST"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd523vmt",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD523VMT&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.04.24",
+     "file_id": "BZ1vEFoby00ykhfbMQV5A"
+    }
+   ],
+   "card": "WD523VCT",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WD523VPT",
+   "full_code": "WD523VPT.AKOR",
+   "model_id": "MD10801838",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기(맞춤 출수, 냉온정)",
+   "color": "카밍 핑크",
+   "install_type": "데스크형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기",
+   "site_release_date": "2026-05-04",
+   "release_ym": "2026-05",
+   "rank": {
+    "newest_all": 8,
+    "sales_all": 3,
+    "newest_install": 8,
+    "sales_install": 2,
+    "subscribe_sales": 1,
+    "buy_best_sku": null,
+    "subscribe_best_sku": null
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "168 x 398 x 400",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "10.4",
+   "shape_group": "G1",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD523VCT",
+    "WD523VHT",
+    "WD523VMT",
+    "WD523VST"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd523vpt",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD523VPT&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.04.24",
+     "file_id": "BZ1vEFoby00ykhfbMQV5A"
+    }
+   ],
+   "card": "WD523VCT",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WD523VST",
+   "full_code": "WD523VST.AKOR",
+   "model_id": "MD10801836",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기(맞춤 출수, 냉온정)",
+   "color": "카밍 크림 그레이",
+   "install_type": "데스크형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기",
+   "site_release_date": "2026-05-04",
+   "release_ym": "2026-05",
+   "rank": {
+    "newest_all": 8,
+    "sales_all": 3,
+    "newest_install": 8,
+    "sales_install": 2,
+    "subscribe_sales": 1,
+    "buy_best_sku": null,
+    "subscribe_best_sku": null
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "168 x 398 x 400",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "10.4",
+   "shape_group": "G1",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD523VCT",
+    "WD523VHT",
+    "WD523VMT",
+    "WD523VPT"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd523vst",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD523VST&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.04.24",
+     "file_id": "BZ1vEFoby00ykhfbMQV5A"
+    }
+   ],
+   "card": "WD523VCT",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WD524ACB",
+   "full_code": "WD524ACB.AKOR",
+   "model_id": "MD10017826",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기(음성인식/맞춤 출수, 냉온정)",
+   "color": "카밍 베이지",
+   "install_type": "데스크형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기",
+   "site_release_date": "2023-06-30",
+   "release_ym": "2023-07",
+   "rank": {
+    "newest_all": 29,
+    "sales_all": 29,
+    "newest_install": 22,
+    "sales_install": 22,
+    "subscribe_sales": null,
+    "buy_best_sku": null,
+    "subscribe_best_sku": null
+   },
+   "purchase": true,
+   "subscription": false,
+   "size_wxhxd_mm": "168 x 398 x 400",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "11.6",
+   "shape_group": "G1",
+   "web_existing_key": null,
+   "card_color_siblings": [],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd524acb",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD524ACB&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.03.09",
+     "file_id": "jO7RH8OLgibKoMzZYJqKw"
+    },
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2026.03.09",
+     "file_id": "BoNeokZAx9vQLiFSixjOfg"
+    }
+   ],
+   "card": "WD524ACB",
+   "status": "NOT_FOR_SALE"
+  },
+  {
+   "sku": "WD524VCT",
+   "full_code": "WD524VCT.AKOR",
+   "model_id": "MD10801841",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기(음성인식/맞춤 출수, 냉온정)",
+   "color": "카밍 베이지",
+   "install_type": "데스크형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기",
+   "site_release_date": "2026-05-04",
+   "release_ym": "2026-05",
+   "rank": {
+    "newest_all": 9,
+    "sales_all": 23,
+    "newest_install": 9,
+    "sales_install": 17,
+    "subscribe_sales": 22,
+    "buy_best_sku": null,
+    "subscribe_best_sku": null
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "168 x 398 x 400",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "10.4",
+   "shape_group": "G1",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD524VHT",
+    "WD524VST"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd524vct",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD524VCT&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.04.24",
+     "file_id": "BZ1vEFoby00ykhfbMQV5A"
+    }
+   ],
+   "card": "WD524VCT",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WD524VHMT",
+   "full_code": "WD524VHMT.AKOR",
+   "model_id": "MD10801844",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기(음성인식/맞춤 출수, 냉온정)",
+   "color": "카밍 에센스 화이트/크림스카이",
+   "install_type": "데스크형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기",
+   "site_release_date": "2026-05-04",
+   "release_ym": "2026-05",
+   "rank": {
+    "newest_all": 10,
+    "sales_all": 18,
+    "newest_install": 10,
+    "sales_install": 12,
+    "subscribe_sales": 20,
+    "buy_best_sku": null,
+    "subscribe_best_sku": null
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "168 x 398 x 400",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "10.4",
+   "shape_group": "G1",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD524VHPT"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd524vhmt",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD524VHMT&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.04.24",
+     "file_id": "BZ1vEFoby00ykhfbMQV5A"
+    }
+   ],
+   "card": "WD524VHMT",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WD524VHPT",
+   "full_code": "WD524VHPT.AKOR",
+   "model_id": "MD10801845",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기(음성인식/맞춤 출수, 냉온정)",
+   "color": "카밍 에센스 화이트/핑크",
+   "install_type": "데스크형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기",
+   "site_release_date": "2026-05-04",
+   "release_ym": "2026-05",
+   "rank": {
+    "newest_all": 10,
+    "sales_all": 18,
+    "newest_install": 10,
+    "sales_install": 12,
+    "subscribe_sales": 20,
+    "buy_best_sku": null,
+    "subscribe_best_sku": null
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "168 x 398 x 400",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "10.4",
+   "shape_group": "G1",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD524VHMT"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd524vhpt",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD524VHPT&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.04.24",
+     "file_id": "BZ1vEFoby00ykhfbMQV5A"
+    }
+   ],
+   "card": "WD524VHMT",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WD524VHT",
+   "full_code": "WD524VHT.AKOR",
+   "model_id": "MD10801842",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기(음성인식/맞춤 출수, 냉온정)",
+   "color": "카밍 에센스 화이트",
+   "install_type": "데스크형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기",
+   "site_release_date": "2026-05-04",
+   "release_ym": "2026-05",
+   "rank": {
+    "newest_all": 9,
+    "sales_all": 23,
+    "newest_install": 9,
+    "sales_install": 17,
+    "subscribe_sales": 22,
+    "buy_best_sku": null,
+    "subscribe_best_sku": null
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "168 x 398 x 400",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "10.4",
+   "shape_group": "G1",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD524VCT",
+    "WD524VST"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd524vht",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD524VHT&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.04.24",
+     "file_id": "BZ1vEFoby00ykhfbMQV5A"
+    }
+   ],
+   "card": "WD524VCT",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WD524VST",
+   "full_code": "WD524VST.AKOR",
+   "model_id": "MD10801843",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기(음성인식/맞춤 출수, 냉온정)",
+   "color": "카밍 크림 그레이",
+   "install_type": "데스크형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기",
+   "site_release_date": "2026-05-04",
+   "release_ym": "2026-05",
+   "rank": {
+    "newest_all": 9,
+    "sales_all": 23,
+    "newest_install": 9,
+    "sales_install": 17,
+    "subscribe_sales": 22,
+    "buy_best_sku": null,
+    "subscribe_best_sku": null
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "168 x 398 x 400",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "10.4",
+   "shape_group": "G1",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD524VCT",
+    "WD524VHT"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd524vst",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD524VST&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.04.24",
+     "file_id": "BZ1vEFoby00ykhfbMQV5A"
+    }
+   ],
+   "card": "WD524VCT",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WD525ACB",
+   "full_code": "WD525ACB.AKOR",
+   "model_id": "MD10017842",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기(상하좌우, 냉온정)",
+   "color": "카밍 베이지",
+   "install_type": "데스크형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기",
+   "site_release_date": "2023-06-08",
+   "release_ym": "2023-11",
+   "rank": {
+    "newest_all": 22,
+    "sales_all": 15,
+    "newest_install": 17,
+    "sales_install": 11,
+    "subscribe_sales": 19,
+    "buy_best_sku": 25,
+    "subscribe_best_sku": 30
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "170 x 419 x 550",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "11.6",
+   "shape_group": "G5",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD525AGB",
+    "WD525AS"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd525acb",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD525ACB&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2024.06.05",
+     "file_id": "bpB3MYf6FzgyvIRjyVRKA"
+    },
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2025.08.26",
+     "file_id": "lv6D5mL4qrh8wEiEkYqqQ"
+    }
+   ],
+   "card": "WD525ACB",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WD525AGB",
+   "full_code": "WD525AGB.AKOR",
+   "model_id": "MD10017843",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기(상하좌우, 냉온정)",
+   "color": "카밍 그린",
+   "install_type": "데스크형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기",
+   "site_release_date": "2023-06-08",
+   "release_ym": "2023-11",
+   "rank": {
+    "newest_all": 22,
+    "sales_all": 15,
+    "newest_install": 17,
+    "sales_install": 11,
+    "subscribe_sales": 19,
+    "buy_best_sku": null,
+    "subscribe_best_sku": null
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "170 x 419 x 550",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "11.6",
+   "shape_group": "G5",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD525ACB",
+    "WD525AS"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd525agb",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD525AGB&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2024.06.05",
+     "file_id": "bpB3MYf6FzgyvIRjyVRKA"
+    },
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2025.08.26",
+     "file_id": "lv6D5mL4qrh8wEiEkYqqQ"
+    }
+   ],
+   "card": "WD525ACB",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WD525AHB",
+   "full_code": "WD525AHB.AKOR",
+   "model_id": "MD10353830",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기(상하좌우, 냉온정)",
+   "color": "카밍 에센스 화이트",
+   "install_type": "데스크형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기",
+   "site_release_date": "2024-06-17",
+   "release_ym": "2023-11",
+   "rank": {
+    "newest_all": 18,
+    "sales_all": 25,
+    "newest_install": 14,
+    "sales_install": 19,
+    "subscribe_sales": null,
+    "buy_best_sku": null,
+    "subscribe_best_sku": null
+   },
+   "purchase": true,
+   "subscription": false,
+   "size_wxhxd_mm": "170 x 419 x 550",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "11.6",
+   "shape_group": "G5",
+   "web_existing_key": null,
+   "card_color_siblings": [],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd525ahb",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD525AHB&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2024.06.05",
+     "file_id": "bpB3MYf6FzgyvIRjyVRKA"
+    },
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2025.08.26",
+     "file_id": "lv6D5mL4qrh8wEiEkYqqQ"
+    }
+   ],
+   "card": "WD525AHB",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WD525AS",
+   "full_code": "WD525AS.AKOR",
+   "model_id": "MD10017845",
+   "name": "LG 퓨리케어 정수기(상하좌우, 냉온정)",
+   "color": "실버",
+   "install_type": "데스크형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기",
+   "site_release_date": "2023-06-08",
+   "release_ym": "2023-11",
+   "rank": {
+    "newest_all": 22,
+    "sales_all": 15,
+    "newest_install": 17,
+    "sales_install": 11,
+    "subscribe_sales": 19,
+    "buy_best_sku": null,
+    "subscribe_best_sku": null
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "170 x 419 x 550",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "11.6",
+   "shape_group": "G5",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD525ACB",
+    "WD525AGB"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd525as",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD525AS&type=manual",
+   "manuals": [
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2025.08.26",
+     "file_id": "lv6D5mL4qrh8wEiEkYqqQ"
+    },
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2024.06.05",
+     "file_id": "bpB3MYf6FzgyvIRjyVRKA"
+    }
+   ],
+   "card": "WD525ACB",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WD721RE",
+   "full_code": "WD721RE.AKOR",
+   "model_id": "MD10597923",
+   "name": "LG 퓨리케어 오브제컬렉션 냉동얼음정수기",
+   "color": "카밍 베이지",
+   "install_type": "데스크형",
+   "function": "냉동얼음정수기",
+   "product_class": "냉온정수기(제빙기 겸용)",
+   "site_release_date": "2025-06-23",
+   "release_ym": "2025-06",
+   "rank": {
+    "newest_all": 15,
+    "sales_all": 9,
+    "newest_install": 13,
+    "sales_install": 7,
+    "subscribe_sales": 11,
+    "buy_best_sku": 10,
+    "subscribe_best_sku": 15
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "240 x 465 x 497",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "18.2",
+   "shape_group": "G6",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD721RH",
+    "WD721RK"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd721re",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD721RE&type=manual",
+   "manuals": [
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2025.12.04",
+     "file_id": "lWZq9k9eJocmtw0Hq3BhBw"
+    },
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2025.04.23",
+     "file_id": "7CAtruxcnUuDPQBTeCyJA"
+    }
+   ],
+   "card": "WD721RE",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WD721RH",
+   "full_code": "WD721RH.AKOR",
+   "model_id": "MD10545831",
+   "name": "LG 퓨리케어 오브제컬렉션 냉동얼음정수기",
+   "color": "에센스 화이트",
+   "install_type": "데스크형",
+   "function": "냉동얼음정수기",
+   "product_class": "냉온정수기(제빙기 겸용)",
+   "site_release_date": "2025-02-28",
+   "release_ym": "2025-02",
+   "rank": {
+    "newest_all": 15,
+    "sales_all": 9,
+    "newest_install": 13,
+    "sales_install": 7,
+    "subscribe_sales": 11,
+    "buy_best_sku": 22,
+    "subscribe_best_sku": 27
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "240 x 465 x 497",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "18.2",
+   "shape_group": "G6",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD721RE",
+    "WD721RK"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd721rh",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD721RH&type=manual",
+   "manuals": [
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2025.12.04",
+     "file_id": "lWZq9k9eJocmtw0Hq3BhBw"
+    },
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2025.03.10",
+     "file_id": "PfHwBEaqfQsdx7y5WRKkFQ"
+    }
+   ],
+   "card": "WD721RE",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WD721RK",
+   "full_code": "WD721RK.AKOR",
+   "model_id": "MD10545832",
+   "name": "LG 퓨리케어 오브제컬렉션 냉동얼음정수기",
+   "color": "블랙",
+   "install_type": "데스크형",
+   "function": "냉동얼음정수기",
+   "product_class": "냉온정수기(제빙기 겸용)",
+   "site_release_date": "2025-02-28",
+   "release_ym": "2025-02",
+   "rank": {
+    "newest_all": 15,
+    "sales_all": 9,
+    "newest_install": 13,
+    "sales_install": 7,
+    "subscribe_sales": 11,
+    "buy_best_sku": 28,
+    "subscribe_best_sku": null
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "240 x 465 x 497",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "18.2",
+   "shape_group": "G6",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD721RE",
+    "WD721RH"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd721rk",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD721RK&type=manual",
+   "manuals": [
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2025.12.04",
+     "file_id": "lWZq9k9eJocmtw0Hq3BhBw"
+    },
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2025.03.10",
+     "file_id": "PfHwBEaqfQsdx7y5WRKkFQ"
+    }
+   ],
+   "card": "WD721RE",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WD722RE",
+   "full_code": "WD722RE.AKOR",
+   "model_id": "MD10612833",
+   "name": "LG 퓨리케어 오브제컬렉션 냉동얼음정수기",
+   "color": "카밍 베이지",
+   "install_type": "데스크형",
+   "function": "냉동얼음정수기",
+   "product_class": "냉온정수기(제빙기 겸용)",
+   "site_release_date": "2025-12-22",
+   "release_ym": "2025-12",
+   "rank": {
+    "newest_all": 12,
+    "sales_all": 14,
+    "newest_install": 12,
+    "sales_install": 10,
+    "subscribe_sales": 13,
+    "buy_best_sku": 24,
+    "subscribe_best_sku": 17
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "240 x 465 x 497",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "18.2",
+   "shape_group": "G6",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD722RH",
+    "WD722RK"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd722re",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD722RE&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2025.12.23",
+     "file_id": "3GfUt9qgLCBhAyQiEC0GaA"
+    },
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2025.12.22",
+     "file_id": "bCvYJ3Lj6ebVAYK0q21Ug"
+    }
+   ],
+   "card": "WD722RE",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WD722RH",
+   "full_code": "WD722RH.AKOR",
+   "model_id": "MD10612831",
+   "name": "LG 퓨리케어 오브제컬렉션 냉동얼음정수기",
+   "color": "에센스 화이트",
+   "install_type": "데스크형",
+   "function": "냉동얼음정수기",
+   "product_class": "냉온정수기(제빙기 겸용)",
+   "site_release_date": "2025-12-22",
+   "release_ym": "2025-12",
+   "rank": {
+    "newest_all": 12,
+    "sales_all": 14,
+    "newest_install": 12,
+    "sales_install": 10,
+    "subscribe_sales": 13,
+    "buy_best_sku": 26,
+    "subscribe_best_sku": 21
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "240 x 465 x 497",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "18.2",
+   "shape_group": "G6",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD722RE",
+    "WD722RK"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd722rh",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD722RH&type=manual",
+   "manuals": [
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2025.12.22",
+     "file_id": "bCvYJ3Lj6ebVAYK0q21Ug"
+    },
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2025.12.23",
+     "file_id": "3GfUt9qgLCBhAyQiEC0GaA"
+    }
+   ],
+   "card": "WD722RE",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WD722RK",
+   "full_code": "WD722RK.AKOR",
+   "model_id": "MD10612832",
+   "name": "LG 퓨리케어 오브제컬렉션 냉동얼음정수기",
+   "color": "블랙",
+   "install_type": "데스크형",
+   "function": "냉동얼음정수기",
+   "product_class": "냉온정수기(제빙기 겸용)",
+   "site_release_date": "2025-12-22",
+   "release_ym": "2025-12",
+   "rank": {
+    "newest_all": 12,
+    "sales_all": 14,
+    "newest_install": 12,
+    "sales_install": 10,
+    "subscribe_sales": 13,
+    "buy_best_sku": null,
+    "subscribe_best_sku": null
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "240 x 465 x 497",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "18.2",
+   "shape_group": "G6",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD722RE",
+    "WD722RH"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd722rk",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD722RK&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2025.12.23",
+     "file_id": "3GfUt9qgLCBhAyQiEC0GaA"
+    },
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2025.12.22",
+     "file_id": "bCvYJ3Lj6ebVAYK0q21Ug"
+    }
+   ],
+   "card": "WD722RE",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WD723RE",
+   "full_code": "WD723RE.AKOR",
+   "model_id": "MD10748849",
+   "name": "LG 퓨리케어 오브제컬렉션 냉동얼음정수기",
+   "color": "카밍 베이지",
+   "install_type": "데스크형",
+   "function": "냉동얼음정수기",
+   "product_class": "냉온정수기(제빙기 겸용)",
+   "site_release_date": "2026-03-04",
+   "release_ym": "2026-02",
+   "rank": {
+    "newest_all": 11,
+    "sales_all": 4,
+    "newest_install": 11,
+    "sales_install": 3,
+    "subscribe_sales": 6,
+    "buy_best_sku": 18,
+    "subscribe_best_sku": 20
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "240 x 465 x 497",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "18.2",
+   "shape_group": "G6",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD723RH",
+    "WD723RK"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd723re",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD723RE&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.03.05",
+     "file_id": "EvJIqO9BwYFaPYLnOPrQw"
+    },
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2026.07.23",
+     "file_id": "X9Lfd5chNTeXbU21rWHrmA"
+    }
+   ],
+   "card": "WD723RH",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WD723RH",
+   "full_code": "WD723RH.AKOR",
+   "model_id": "MD10748847",
+   "name": "LG 퓨리케어 오브제컬렉션 냉동얼음정수기",
+   "color": "에센스 화이트",
+   "install_type": "데스크형",
+   "function": "냉동얼음정수기",
+   "product_class": "냉온정수기(제빙기 겸용)",
+   "site_release_date": "2026-03-04",
+   "release_ym": "2026-02",
+   "rank": {
+    "newest_all": 11,
+    "sales_all": 4,
+    "newest_install": 11,
+    "sales_install": 3,
+    "subscribe_sales": 6,
+    "buy_best_sku": 3,
+    "subscribe_best_sku": 7
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "240 x 465 x 497",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "18.2",
+   "shape_group": "G6",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD723RE",
+    "WD723RK"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd723rh",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD723RH&type=manual",
+   "manuals": [
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2026.07.23",
+     "file_id": "X9Lfd5chNTeXbU21rWHrmA"
+    },
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.03.05",
+     "file_id": "EvJIqO9BwYFaPYLnOPrQw"
+    }
+   ],
+   "card": "WD723RH",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WD723RK",
+   "full_code": "WD723RK.AKOR",
+   "model_id": "MD10748848",
+   "name": "LG 퓨리케어 오브제컬렉션 냉동얼음정수기",
+   "color": "블랙",
+   "install_type": "데스크형",
+   "function": "냉동얼음정수기",
+   "product_class": "냉온정수기(제빙기 겸용)",
+   "site_release_date": "2026-03-04",
+   "release_ym": "2026-02",
+   "rank": {
+    "newest_all": 11,
+    "sales_all": 4,
+    "newest_install": 11,
+    "sales_install": 3,
+    "subscribe_sales": 6,
+    "buy_best_sku": 30,
+    "subscribe_best_sku": null
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "240 x 465 x 497",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "18.2",
+   "shape_group": "G6",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD723RE",
+    "WD723RH"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd723rk",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD723RK&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.03.05",
+     "file_id": "EvJIqO9BwYFaPYLnOPrQw"
+    },
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2026.07.23",
+     "file_id": "X9Lfd5chNTeXbU21rWHrmA"
+    }
+   ],
+   "card": "WD723RH",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WD724RE",
+   "full_code": "WD724RE.AKOR",
+   "model_id": "MD10833833",
+   "name": "LG 퓨리케어 AI 오브제컬렉션 냉동얼음정수기",
+   "color": "카밍 베이지",
+   "install_type": "데스크형",
+   "function": "냉동얼음정수기",
+   "product_class": "냉온정수기(제빙기 겸용)",
+   "site_release_date": "2026-07-16",
+   "release_ym": "2026-07",
+   "rank": {
+    "newest_all": 5,
+    "sales_all": 6,
+    "newest_install": 5,
+    "sales_install": 4,
+    "subscribe_sales": 4,
+    "buy_best_sku": 8,
+    "subscribe_best_sku": 8
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "240 x 465 x 497",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "18.4",
+   "shape_group": "G6",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD724RH",
+    "WD724RK"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd724re",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD724RE&type=manual",
+   "manuals": [
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2026.06.29",
+     "file_id": "LIPgtunr2BSekx05PCw"
+    },
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.06.29",
+     "file_id": "MKQg1hjRoYi9s9LtnK9qvA"
+    }
+   ],
+   "card": "WD724RE",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WD724RH",
+   "full_code": "WD724RH.AKOR",
+   "model_id": "MD10833832",
+   "name": "LG 퓨리케어 AI 오브제컬렉션 냉동얼음정수기",
+   "color": "에센스 화이트",
+   "install_type": "데스크형",
+   "function": "냉동얼음정수기",
+   "product_class": "냉온정수기(제빙기 겸용)",
+   "site_release_date": "2026-07-16",
+   "release_ym": "2026-07",
+   "rank": {
+    "newest_all": 5,
+    "sales_all": 6,
+    "newest_install": 5,
+    "sales_install": 4,
+    "subscribe_sales": 4,
+    "buy_best_sku": 17,
+    "subscribe_best_sku": 14
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "240 x 465 x 497",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "18.4",
+   "shape_group": "G6",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD724RE",
+    "WD724RK"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd724rh",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD724RH&type=manual",
+   "manuals": [
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2026.06.29",
+     "file_id": "LIPgtunr2BSekx05PCw"
+    },
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.06.29",
+     "file_id": "MKQg1hjRoYi9s9LtnK9qvA"
+    }
+   ],
+   "card": "WD724RE",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WD724RK",
+   "full_code": "WD724RK.AKOR",
+   "model_id": "MD10833834",
+   "name": "LG 퓨리케어 AI 오브제컬렉션 냉동얼음정수기",
+   "color": "블랙",
+   "install_type": "데스크형",
+   "function": "냉동얼음정수기",
+   "product_class": "냉온정수기(제빙기 겸용)",
+   "site_release_date": "2026-07-16",
+   "release_ym": "2026-07",
+   "rank": {
+    "newest_all": 5,
+    "sales_all": 6,
+    "newest_install": 5,
+    "sales_install": 4,
+    "subscribe_sales": 4,
+    "buy_best_sku": 12,
+    "subscribe_best_sku": 5
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "240 x 465 x 497",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "18.4",
+   "shape_group": "G6",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WD724RE",
+    "WD724RH"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd724rk",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WD724RK&type=manual",
+   "manuals": [
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2026.06.29",
+     "file_id": "LIPgtunr2BSekx05PCw"
+    },
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.06.29",
+     "file_id": "MKQg1hjRoYi9s9LtnK9qvA"
+    }
+   ],
+   "card": "WD724RE",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WS511SH",
+   "full_code": "WS511SH.AKOR",
+   "model_id": "MD10646834",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기 (슬림스탠드, 냉온정)",
+   "color": "에센스 화이트",
+   "install_type": "스탠드형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기",
+   "site_release_date": "2025-10-20",
+   "release_ym": "2025-10",
+   "rank": {
+    "newest_all": 14,
+    "sales_all": 17,
+    "newest_install": 2,
+    "sales_install": 1,
+    "subscribe_sales": 17,
+    "buy_best_sku": null,
+    "subscribe_best_sku": 28
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "260 x 1,158 x 467",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "22.3",
+   "shape_group": "G7",
+   "web_existing_key": null,
+   "card_color_siblings": [],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/ws511sh",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WS511SH&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2025.09.16",
+     "file_id": "MMXc3Co7oTT3xshbzUYQMA"
+    },
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2025.09.16",
+     "file_id": "luU7FSZCkw18ehce6m1mpg"
+    }
+   ],
+   "card": "WS511SH",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WS513SH",
+   "full_code": "WS513SH.AKOR",
+   "model_id": "MD10646833",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기 (스탠드, 냉온정)",
+   "color": "에센스 화이트",
+   "install_type": "스탠드형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기",
+   "site_release_date": "2025-10-20",
+   "release_ym": "2025-10",
+   "rank": {
+    "newest_all": 13,
+    "sales_all": 26,
+    "newest_install": 1,
+    "sales_install": 2,
+    "subscribe_sales": 24,
+    "buy_best_sku": null,
+    "subscribe_best_sku": null
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "360 x 1,257 x 462",
+   "faucet_dxhxd_mm": null,
+   "weight_kg": "28.5",
+   "shape_group": "G8",
+   "web_existing_key": null,
+   "card_color_siblings": [],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/ws513sh",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WS513SH&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2025.09.16",
+     "file_id": "FYyIgXZ2karTaVi6eVtGg"
+    },
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2025.09.16",
+     "file_id": "j2tF3nHag57RhKoymZ4yOg"
+    }
+   ],
+   "card": "WS513SH",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WU523ACB",
+   "full_code": "WU523ACB.AKOR",
+   "model_id": "MD10035828",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기 (빌트인, 냉온정)",
+   "color": "솔리드 베이지",
+   "install_type": "언더싱크형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기",
+   "site_release_date": "2024-09-23",
+   "release_ym": "2024-09",
+   "rank": {
+    "newest_all": 17,
+    "sales_all": 13,
+    "newest_install": 2,
+    "sales_install": 4,
+    "subscribe_sales": 15,
+    "buy_best_sku": 23,
+    "subscribe_best_sku": 23
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "170 x 420 x 410",
+   "faucet_dxhxd_mm": "48 x 264 x 188",
+   "weight_kg": "11.8",
+   "shape_group": "G10",
+   "web_existing_key": "WU523ACB",
+   "card_color_siblings": [],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wu523acb",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WU523ACB&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2024.07.12",
+     "file_id": "hjZTkCty6kmRULKanW9nA"
+    }
+   ],
+   "card": "WU523ACB",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WU523AWB",
+   "full_code": "WU523AWB.AKOR",
+   "model_id": "MD10035827",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기 (빌트인, 냉온정)",
+   "color": "솔리드 크림 화이트",
+   "install_type": "언더싱크형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기",
+   "site_release_date": "2024-09-23",
+   "release_ym": "2024-09",
+   "rank": {
+    "newest_all": 16,
+    "sales_all": 5,
+    "newest_install": 1,
+    "sales_install": 2,
+    "subscribe_sales": 5,
+    "buy_best_sku": 5,
+    "subscribe_best_sku": 6
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "170 x 420 x 410",
+   "faucet_dxhxd_mm": "48 x 264 x 188",
+   "weight_kg": "11.8",
+   "shape_group": "G10",
+   "web_existing_key": "WU523AWB",
+   "card_color_siblings": [],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wu523awb",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WU523AWB&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2024.07.12",
+     "file_id": "hjZTkCty6kmRULKanW9nA"
+    }
+   ],
+   "card": "WU523AWB",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WU823AS",
+   "full_code": "WU823AS.AKOR",
+   "model_id": "MD10017841",
+   "name": "LG 퓨리케어 정수기(듀얼, 냉정)",
+   "color": "실버",
+   "install_type": "언더싱크형",
+   "function": "냉정수기",
+   "product_class": "냉정수기+세척수",
+   "site_release_date": "2023-06-08",
+   "release_ym": "2023-10",
+   "rank": {
+    "newest_all": 24,
+    "sales_all": 16,
+    "newest_install": 5,
+    "sales_install": 5,
+    "subscribe_sales": 18,
+    "buy_best_sku": 27,
+    "subscribe_best_sku": 29
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "170 x 420 x 410",
+   "faucet_dxhxd_mm": "48 x 264 x 188",
+   "weight_kg": "11.4",
+   "shape_group": "G9",
+   "web_existing_key": "WU823AS",
+   "card_color_siblings": [],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wu823as",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WU823AS&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2024.04.25",
+     "file_id": "XoaK2sDJUZtwyAiavHAcSg"
+    },
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2025.08.26",
+     "file_id": "tL8uexuTDPJpCO1rAMbQ"
+    }
+   ],
+   "card": "WU823AS",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WU923ABB",
+   "full_code": "WU923ABB.AKOR",
+   "model_id": "MD10017837",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기(듀얼, 냉온정)",
+   "color": "솔리드 블랙",
+   "install_type": "언더싱크형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기+세척수",
+   "site_release_date": "2023-06-08",
+   "release_ym": "2023-10",
+   "rank": {
+    "newest_all": 21,
+    "sales_all": 11,
+    "newest_install": 3,
+    "sales_install": 3,
+    "subscribe_sales": 8,
+    "buy_best_sku": null,
+    "subscribe_best_sku": null
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "170 x 420 x 410",
+   "faucet_dxhxd_mm": "48 x 264 x 188",
+   "weight_kg": "12.8",
+   "shape_group": "G9",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WU923ACB",
+    "WU923ANB",
+    "WU923AWB"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wu923abb",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WU923ABB&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2024.04.25",
+     "file_id": "XoaK2sDJUZtwyAiavHAcSg"
+    },
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2025.08.26",
+     "file_id": "tL8uexuTDPJpCO1rAMbQ"
+    }
+   ],
+   "card": "WU923ACB",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WU923ACB",
+   "full_code": "WU923ACB.AKOR",
+   "model_id": "MD10017839",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기(듀얼, 냉온정)",
+   "color": "솔리드 베이지",
+   "install_type": "언더싱크형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기+세척수",
+   "site_release_date": "2023-06-08",
+   "release_ym": "2023-10",
+   "rank": {
+    "newest_all": 21,
+    "sales_all": 11,
+    "newest_install": 3,
+    "sales_install": 3,
+    "subscribe_sales": 8,
+    "buy_best_sku": 14,
+    "subscribe_best_sku": 11
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "170 x 420 x 410",
+   "faucet_dxhxd_mm": "48 x 264 x 188",
+   "weight_kg": "12.8",
+   "shape_group": "G9",
+   "web_existing_key": "WU923ACB",
+   "card_color_siblings": [
+    "WU923ABB",
+    "WU923ANB",
+    "WU923AWB"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wu923acb",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WU923ACB&type=manual",
+   "manuals": [
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2025.08.26",
+     "file_id": "tL8uexuTDPJpCO1rAMbQ"
+    },
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2024.04.25",
+     "file_id": "XoaK2sDJUZtwyAiavHAcSg"
+    }
+   ],
+   "card": "WU923ACB",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WU923ANB",
+   "full_code": "WU923ANB.AKOR",
+   "model_id": "MD10017836",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기(듀얼, 냉온정)",
+   "color": "솔리드 클레이 브라운",
+   "install_type": "언더싱크형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기+세척수",
+   "site_release_date": "2023-06-08",
+   "release_ym": "2023-10",
+   "rank": {
+    "newest_all": 21,
+    "sales_all": 11,
+    "newest_install": 3,
+    "sales_install": 3,
+    "subscribe_sales": 8,
+    "buy_best_sku": null,
+    "subscribe_best_sku": null
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "170 x 420 x 410",
+   "faucet_dxhxd_mm": "48 x 264 x 188",
+   "weight_kg": "12.8",
+   "shape_group": "G9",
+   "web_existing_key": null,
+   "card_color_siblings": [
+    "WU923ABB",
+    "WU923ACB",
+    "WU923AWB"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wu923anb",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WU923ANB&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2024.04.25",
+     "file_id": "XoaK2sDJUZtwyAiavHAcSg"
+    },
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2025.08.26",
+     "file_id": "tL8uexuTDPJpCO1rAMbQ"
+    }
+   ],
+   "card": "WU923ACB",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WU923AS",
+   "full_code": "WU923AS.AKOR",
+   "model_id": "MD10017840",
+   "name": "LG 퓨리케어 정수기(듀얼, 냉온정)",
+   "color": "실버",
+   "install_type": "언더싱크형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기+세척수",
+   "site_release_date": "2023-06-08",
+   "release_ym": "2023-10",
+   "rank": {
+    "newest_all": 23,
+    "sales_all": 2,
+    "newest_install": 4,
+    "sales_install": 1,
+    "subscribe_sales": 3,
+    "buy_best_sku": 2,
+    "subscribe_best_sku": 3
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "170 x 420 x 410",
+   "faucet_dxhxd_mm": "48 x 264 x 188",
+   "weight_kg": "12.8",
+   "shape_group": "G9",
+   "web_existing_key": "WU923AS",
+   "card_color_siblings": [],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wu923as",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WU923AS&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2024.04.25",
+     "file_id": "XoaK2sDJUZtwyAiavHAcSg"
+    },
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2025.08.26",
+     "file_id": "tL8uexuTDPJpCO1rAMbQ"
+    }
+   ],
+   "card": "WU923AS",
+   "status": "ACTIVE"
+  },
+  {
+   "sku": "WU923AWB",
+   "full_code": "WU923AWB.AKOR",
+   "model_id": "MD10017838",
+   "name": "LG 퓨리케어 오브제컬렉션 정수기(듀얼, 냉온정)",
+   "color": "솔리드 크림 화이트",
+   "install_type": "언더싱크형",
+   "function": "냉온정수기",
+   "product_class": "냉온정수기+세척수",
+   "site_release_date": "2023-06-08",
+   "release_ym": "2023-10",
+   "rank": {
+    "newest_all": 21,
+    "sales_all": 11,
+    "newest_install": 3,
+    "sales_install": 3,
+    "subscribe_sales": 8,
+    "buy_best_sku": null,
+    "subscribe_best_sku": null
+   },
+   "purchase": true,
+   "subscription": true,
+   "size_wxhxd_mm": "170 x 420 x 410",
+   "faucet_dxhxd_mm": "48 x 264 x 188",
+   "weight_kg": "12.8",
+   "shape_group": "G9",
+   "web_existing_key": "WU923AWB",
+   "card_color_siblings": [
+    "WU923ABB",
+    "WU923ACB",
+    "WU923ANB"
+   ],
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wu923awb",
+   "spec_location": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)'",
+   "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=WU923AWB&type=manual",
+   "manuals": [
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2024.04.25",
+     "file_id": "XoaK2sDJUZtwyAiavHAcSg"
+    },
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2025.08.26",
+     "file_id": "tL8uexuTDPJpCO1rAMbQ"
+    }
+   ],
+   "card": "WU923ACB",
+   "status": "ACTIVE"
+  }
+ ],
+ "downloads": "없음(페이지·조회 결과만 읽음)"
+}

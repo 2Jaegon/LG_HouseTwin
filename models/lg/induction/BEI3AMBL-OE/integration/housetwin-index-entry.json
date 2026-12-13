@@ -1,0 +1,19 @@
+{
+ "models": {
+  "BEI3AMBLOE": {
+   "file": "BEI3AMBL-OE.glb",
+   "variant": "BEI3AMBLOE.AKOR",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 575,
+    "h": 59,
+    "d": 515
+   }
+  }
+ },
+ "replaces": {
+  "BEI3AMBLOE": "BEI3AMBLO-b20-9fb68f.glb (기존 전달본) → BEI3AMBL-OE.glb. 키·layout·bbox_mm 는 그대로, variant BEI3AMBLOE.AKOR 를 새로 넣는다(기존 항목에는 variant 가 없음). 기존 BEI3AMBLO-b20-9fb68f.glb 는 다른 키가 쓰지 않는다(789b91e 기준)"
+ },
+ "target": "apps/web/models/products/index.json 의 models 안 한 항목만 바꾼다. index.json 전체를 바꾸지 않는다",
+ "glb_copy_to": "apps/web/models/products/BEI3AMBL-OE.glb"
+}

@@ -1,0 +1,42 @@
+{
+ "status": "제안 (웹개발자 결정 전). index.json 에 아직 반영하지 않음",
+ "key_policy": "제안: 키 = SKU 코드(접미 .AKRG 뺀 것). 지금 index.json 키는 model_name(…NA/…EA)인데 스탠드형·벽걸이형 model_name 이 같아 한 키에 두 GLB 를 둘 수 없음. 웹개발자 결정 사항",
+ "models": {
+  "115QNED90BS": {
+   "file": "115QNED90-stand.glb",
+   "variant": "115QNED90BS.AKRQ",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 2565,
+    "h": 1524,
+    "d": 465
+   }
+  },
+  "115QNED90BW": {
+   "file": "115QNED90-wall.glb",
+   "variant": "115QNED90BW.AKRQ",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 2565,
+    "h": 1469,
+    "d": 58.9
+   }
+  }
+ },
+ "model_name_key_clash": {
+  "115QNED90BK": {
+   "skus": [
+    "115QNED90BS",
+    "115QNED90BW"
+   ],
+   "note": "같은 model_name 에 스탠드형·벽걸이형 GLB 가 둘 다 있어 model_name 키로는 하나만 둘 수 있다"
+  }
+ },
+ "if_model_name_keys_kept": "지금처럼 model_name 키를 쓰면 키당 GLB 하나: 스탠드형(…S)을 기본으로 두고 벽걸이형은 별도 키가 필요하다. 결정은 웹개발자",
+ "existing_untouched": {},
+ "target": "apps/web/models/products/index.json 의 models 에 위 키만 더한다. index.json 전체를 바꾸지 않는다",
+ "glb_copy_to": [
+  "apps/web/models/products/115QNED90-stand.glb",
+  "apps/web/models/products/115QNED90-wall.glb"
+ ]
+}

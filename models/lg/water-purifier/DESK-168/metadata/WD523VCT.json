@@ -1,0 +1,46 @@
+{
+ "sku": "WD523VCT",
+ "full_code": "WD523VCT.AKOR",
+ "name": "LG 퓨리케어 오브제컬렉션 정수기(맞춤 출수, 냉온정)",
+ "color": "카밍 베이지",
+ "function": "냉온정수기",
+ "family_id": "DESK-168",
+ "install": "desk",
+ "output": "DESK-168-desk",
+ "glb": "web/DESK-168-desk.glb",
+ "variant_name": "WD523VCT.AKOR",
+ "variant_index": 1,
+ "official_url": "https://www.lge.co.kr/product/water-purifiers/wd523vct",
+ "checked_at": "2026-12-05",
+ "official_spec": {
+  "body_mm": {
+   "w": 168.0,
+   "h": 398.0,
+   "d": 400.0
+  },
+  "faucet_mm": null,
+  "weight_kg": 10.4,
+  "features": {
+   "직수방식": "냉수(순간냉각), 온수(순간가열), 정수",
+   "상하 무빙 출수구": "O"
+  },
+  "source": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)' (2026-12-05 조회)"
+ },
+ "glb_bbox_mm": {
+  "w": 168,
+  "h": 418,
+  "d": 485
+ },
+ "installation": {
+  "file": "metadata/installation/WD523VCT.json",
+  "policy": "결과는 '적합 후보'가 최고. 설치 승인 아님"
+ },
+ "qa": {
+  "appearance_total": 91,
+  "appearance_file": "qa/appearance-score.json",
+  "dimension_file": "qa/dimension-check.json",
+  "install_tests_file": "qa/installation-tests.json",
+  "web_file": "qa/web-check.json"
+ },
+ "notes": []
+}

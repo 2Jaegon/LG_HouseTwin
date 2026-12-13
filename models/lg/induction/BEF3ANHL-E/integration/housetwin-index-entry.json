@@ -1,0 +1,30 @@
+{
+ "models": {
+  "BEF3ANHLE": {
+   "file": "BEF3ANHL-E.glb",
+   "variant": "BEF3ANHLE.AKOR",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 580,
+    "h": 59,
+    "d": 520
+   }
+  },
+  "BEF3ANHLOE": {
+   "file": "BEF3ANHL-E.glb",
+   "variant": "BEF3ANHLOE.AKOR",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 580,
+    "h": 59,
+    "d": 520
+   }
+  }
+ },
+ "replaces": {
+  "BEF3ANHLE": "BEF3AN-b23-c113df.glb (기존 전달본) → BEF3ANHL-E.glb. 키·variant(BEF3ANHLE.AKOR)·layout·bbox_mm 는 그대로. 기존 BEF3AN-b23-c113df.glb 는 BEF3ANBLE·BEF3ANPLE·BEF3ANSLE 가 계속 쓰므로 지우지 않는다",
+  "BEF3ANHLOE": "BEF3AN-O-b24-f144bd.glb (기존 전달본) → BEF3ANHL-E.glb. 키·layout·bbox_mm 는 그대로, variant BEF3ANHLOE.AKOR 를 새로 넣는다(기존 항목에는 variant 가 없음). 기존 BEF3AN-O-b24-f144bd.glb 는 다른 키가 쓰지 않는다(789b91e 기준)"
+ },
+ "target": "apps/web/models/products/index.json 의 models 안 두 항목만 바꾼다. index.json 전체를 바꾸지 않는다",
+ "glb_copy_to": "apps/web/models/products/BEF3ANHL-E.glb"
+}

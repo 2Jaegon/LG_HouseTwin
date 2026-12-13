@@ -1,0 +1,137 @@
+{
+ "rubric": {
+  "silhouette": 25,
+  "parts": 20,
+  "color": 20,
+  "print": 15,
+  "details": 10,
+  "shading": 10
+ },
+ "scorer": "Claude (AI) 눈 비교 + 같은 카메라 실루엣 차이(XOR). 사람이 한 번 더 봐 주는 것을 권함",
+ "meaning": "외관 비교 점수이며 실물 치수·설치 정확도가 아니다",
+ "render": "최종 GLB 를 Blender Cycles 로 다시 불러와 공식 사진마다 맞춘 핀홀 카메라(metadata/photo-cameras.json)로 렌더 (tools/modeling/water-purifier/blender_render_qa.py)",
+ "skus": {
+  "WU523AWB": {
+   "photos": {
+    "body_fig": "BUILTIN-FIG_large-body1.jpg",
+    "oblique": "WU523AWB_large-m01.jpg",
+    "side": "WU523AWB_large-m02.jpg",
+    "front": "WU523AWB_large-m04.jpg"
+   },
+   "renders": [
+    "qa/renders/WU523AWB-body_fig.png",
+    "qa/renders/WU523AWB-oblique.png",
+    "qa/renders/WU523AWB-side.png",
+    "qa/renders/WU523AWB-front.png"
+   ],
+   "compare_images": [
+    "qa/compare/WU523AWB-body_fig-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/WU523AWB-oblique-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/WU523AWB-side-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/WU523AWB-front-compare.jpg (전달 ZIP 에만, 공식 사진 포함)"
+   ],
+   "silhouette_xor_percent": {
+    "body_fig": 5.1,
+    "oblique": 5.3,
+    "side": 3.7,
+    "front": 1.4
+   },
+   "note": "냉온정(사양표 직수방식 냉수·온수·정수)",
+   "items": {
+    "silhouette": {
+     "score": 22,
+     "max": 25,
+     "reason": "XOR 본체 5.1%(설치가이드 공용 그림), 파우셋 사선 5.3·5.6%, 옆 3.7·4.5%, 정면 1.4·1.4%. 본체 뒤 아래 모서리가 그림보다 조금 아래로 나옴"
+    },
+    "parts": {
+     "score": 18,
+     "max": 20,
+     "reason": "본체 몸통·검은 뚜껑·받침, 파우셋 기둥·트랙 모양 머리(두께 34)·출수구. 데코링·배관은 만들지 않음"
+    },
+    "color": {
+     "score": 18,
+     "max": 20,
+     "reason": "파우셋 SKU 색 칸별 ±8 안, 본체 은색 칸별 ±15 안. 검은 뚜껑은 흰 스튜디오 조명 반사로 짙은 회색으로 보임"
+    },
+    "print": {
+     "score": 14,
+     "max": 15,
+     "reason": "파우셋 윗면 LG·120·용량 컵·온수·잠금/풀림·용량·정수 물방울·Wi-Fi·연속·냉수·출수구살균·3초간 누름·파란 출수 링·거품 물방울, 기둥 ThinQ, 본체 LG. 아이콘 단순화"
+    },
+    "details": {
+     "score": 9,
+     "max": 10,
+     "reason": "본체 세로 모서리 r60·뚜껑 윗모서리 r5, 머리 윗모서리 r4. 본체 옆 슬롯·앞 아래 작은 창은 없음"
+    },
+    "shading": {
+     "score": 9,
+     "max": 10,
+     "reason": "흰 배경 조명과 비슷"
+    }
+   },
+   "total": 90,
+   "pass_90": true
+  },
+  "WU523ACB": {
+   "photos": {
+    "body_fig": "BUILTIN-FIG_large-body1.jpg",
+    "oblique": "WU523ACB_large-m01.jpg",
+    "side": "WU523ACB_large-m02.jpg",
+    "front": "WU523ACB_large-m04.jpg"
+   },
+   "renders": [
+    "qa/renders/WU523ACB-body_fig.png",
+    "qa/renders/WU523ACB-oblique.png",
+    "qa/renders/WU523ACB-side.png",
+    "qa/renders/WU523ACB-front.png"
+   ],
+   "compare_images": [
+    "qa/compare/WU523ACB-body_fig-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/WU523ACB-oblique-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/WU523ACB-side-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/WU523ACB-front-compare.jpg (전달 ZIP 에만, 공식 사진 포함)"
+   ],
+   "silhouette_xor_percent": {
+    "body_fig": 5.1,
+    "oblique": 5.6,
+    "side": 4.5,
+    "front": 1.4
+   },
+   "note": "냉온정(사양표 직수방식 냉수·온수·정수)",
+   "items": {
+    "silhouette": {
+     "score": 22,
+     "max": 25,
+     "reason": "XOR 본체 5.1%(설치가이드 공용 그림), 파우셋 사선 5.3·5.6%, 옆 3.7·4.5%, 정면 1.4·1.4%. 본체 뒤 아래 모서리가 그림보다 조금 아래로 나옴"
+    },
+    "parts": {
+     "score": 18,
+     "max": 20,
+     "reason": "본체 몸통·검은 뚜껑·받침, 파우셋 기둥·트랙 모양 머리(두께 34)·출수구. 데코링·배관은 만들지 않음"
+    },
+    "color": {
+     "score": 18,
+     "max": 20,
+     "reason": "파우셋 SKU 색 칸별 ±8 안, 본체 은색 칸별 ±15 안. 검은 뚜껑은 흰 스튜디오 조명 반사로 짙은 회색으로 보임"
+    },
+    "print": {
+     "score": 14,
+     "max": 15,
+     "reason": "파우셋 윗면 LG·120·용량 컵·온수·잠금/풀림·용량·정수 물방울·Wi-Fi·연속·냉수·출수구살균·3초간 누름·파란 출수 링·거품 물방울, 기둥 ThinQ, 본체 LG. 아이콘 단순화"
+    },
+    "details": {
+     "score": 9,
+     "max": 10,
+     "reason": "본체 세로 모서리 r60·뚜껑 윗모서리 r5, 머리 윗모서리 r4. 본체 옆 슬롯·앞 아래 작은 창은 없음"
+    },
+    "shading": {
+     "score": 9,
+     "max": 10,
+     "reason": "흰 배경 조명과 비슷"
+    }
+   },
+   "total": 90,
+   "pass_90": true
+  }
+ }
+}

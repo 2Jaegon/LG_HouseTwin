@@ -1,0 +1,192 @@
+{
+ "package": "HouseTwin-LG-Induction-BEF3ANHL-E-web-v01.zip",
+ "version": "v01",
+ "created": "2026-12-02",
+ "sku_count": 2,
+ "unique_shape_count": 1,
+ "families": [
+  "BEF3ANHL-E"
+ ],
+ "skus": [
+  "BEF3ANHLE.AKOR",
+  "BEF3ANHLOE.AKOR"
+ ],
+ "supported": [
+  "SKU별 색상 variant (KHR_materials_variants, 이름=전체 SKU)",
+  "HouseTwin index.json 항목 교체 (키 유지)",
+  "조리대 접촉면 원점·정면 +Z·m 단위",
+  "공식 치수·설치 규칙 JSON (출처·위치 포함)"
+ ],
+ "verified": {
+  "appearance_90": {
+   "BEF3ANHLE": 90,
+   "BEF3ANHLOE": 90
+  },
+  "dimension_max_dev_mm": 0.05,
+  "web": "브라우저 검수 생략: 설치 방식(빌트인 + 프리스탠딩 케이스 별도 판매, 같은 치수·문구·설치 그림)·원점·축·variant 구조가 BEI3AN-E(웹 등록 확인)와 같아 inspect 단계 GLB 검사(variant 이름·순서·매핑, 크기, 원점, 텍스처 내장)로 대신함 (qa/glb-inspection.json, qa/web-check.json)"
+ },
+ "not_verified": [
+  "웹 화면 로딩·색 전환 (브라우저 검수 생략, GLB 검사로 대신)",
+  "BEF3ANHLOE 항목에 variant 를 새로 넣은 뒤 앱 동작 (기존 항목에 variant 없음, 브라우저 검수 생략)",
+  "저장본(saves) 저장·복원 (로그인 필요)",
+  "앱 안에서 설치 규칙 JSON 조회 (앱에 연결 코드 없음)",
+  "타공 허용 범위·코너 반경 (공식 자료에 없음)",
+  "빌트인 케이스 HZ6020AD·HZ6060AD 조건 (설명서 단위 없음)",
+  "운영 배포 (하지 않음)"
+ ],
+ "files": [
+  {
+   "path": "web/BEF3ANHL-E.glb",
+   "bytes": 108112,
+   "sha256": "8cd0a288709a27d122ddb18a315f7a9da81da63720c1e5a22c6f2c680521e2f8"
+  },
+  {
+   "path": "metadata/family.json",
+   "bytes": 2451,
+   "sha256": "f9f337e15a948ea84aea7e6ee37d96d11b3d349501cace25b2d7dd77c77add73"
+  },
+  {
+   "path": "metadata/BEF3ANHLE.json",
+   "bytes": 2785,
+   "sha256": "d7f152a9a5bd177b9c2f5e6c56fca6ecfe8a5a59ed8e9ff3618fbdc698a7bc47"
+  },
+  {
+   "path": "metadata/BEF3ANHLOE.json",
+   "bytes": 2791,
+   "sha256": "904d380c627a2f587bd01dd3b20d9a38a1300303005d3973d6644897f8979e38"
+  },
+  {
+   "path": "metadata/installation/BEF3ANHLE.json",
+   "bytes": 13371,
+   "sha256": "fdb4c0fb61e763e21ce9b549c6cfff23394ca3158a5ad7bfac1c56edb9ed0212"
+  },
+  {
+   "path": "metadata/installation/BEF3ANHLOE.json",
+   "bytes": 13354,
+   "sha256": "fe09fb9224221fcdbb0f2b482f354f236da46d02cbd08e7401742e0ed0a7c412"
+  },
+  {
+   "path": "references/sources.json",
+   "bytes": 4097,
+   "sha256": "1434369a5f2e1bdcd7814bd1844a351463bf3ed130d32fcae2348a2ebe279e84"
+  },
+  {
+   "path": "integration/housetwin-index-entry.json",
+   "bytes": 1125,
+   "sha256": "9621a68c4540ede2af840fc342bfa610f5c716ab16d731e3c1322307e6cff5a8"
+  },
+  {
+   "path": "integration/README.md",
+   "bytes": 2649,
+   "sha256": "f6b226ea0108fa8d1ad2c56d2ed072860a76f980330a155188f43e94935fc6af"
+  },
+  {
+   "path": "integration/WEB-DEVELOPER-KO.md",
+   "bytes": 6360,
+   "sha256": "fcdc47b8d3ed6092529bcdad3f4dbf394154a278dc8d35221d648fb83da11dbf"
+  },
+  {
+   "path": "qa/appearance-score.json",
+   "bytes": 5055,
+   "sha256": "657a3778f450c35e8a0310e364e009c36ab7ded13cc06181ac9089e3986750b8"
+  },
+  {
+   "path": "qa/dimension-check.json",
+   "bytes": 2555,
+   "sha256": "f09f0b12620c9391bd641490654852030741694f105c0597072b9be9a7d5df56"
+  },
+  {
+   "path": "qa/installation-tests.json",
+   "bytes": 20785,
+   "sha256": "8d29e753b75a26e39cf5c0cd686ae887594ac9f19845996e345ec48db4189967"
+  },
+  {
+   "path": "qa/glb-inspection.json",
+   "bytes": 4667,
+   "sha256": "9b7270c5fd5e61adddf65b995bd2a1a2fba00b110818758bfb40a4f5f1524860"
+  },
+  {
+   "path": "qa/web-check.json",
+   "bytes": 4416,
+   "sha256": "ea4a22c50f16f062c08ea79c21d93109034ff108dd8503bfaa9a38d1787dc86b"
+  },
+  {
+   "path": "qa/fusion-reopen.json",
+   "bytes": 4190,
+   "sha256": "a0d4636113c0e541c15e3a56f3e6e0cc0a7f2e66ce70c1af6103bf9e26d08a26"
+  },
+  {
+   "path": "qa/renders/BEF3ANHLE-top.png",
+   "bytes": 383579,
+   "sha256": "e7c1a626d095671d732ad6308a6f057f9c31fe35298d7339c49f16317c499f20"
+  },
+  {
+   "path": "qa/renders/BEF3ANHLE-oblique.png",
+   "bytes": 254782,
+   "sha256": "aca3d2143ead0bb94223849a044eb118f70b95694d1b7b80e9bd53432eb843ea"
+  },
+  {
+   "path": "qa/renders/BEF3ANHLE-side.png",
+   "bytes": 215412,
+   "sha256": "992ab17b978fe7f0fcdf1fe43372b3ec474aee5306916d3f8837cbcd9561ae07"
+  },
+  {
+   "path": "qa/renders/BEF3ANHLOE-top.png",
+   "bytes": 383579,
+   "sha256": "162e0b0e11e66848c5ece3ee59c98ff63d585ab6d6a7cc91e36a33c3619eed7c"
+  },
+  {
+   "path": "qa/renders/BEF3ANHLOE-oblique.png",
+   "bytes": 254782,
+   "sha256": "6ad0f0f0a15faec3bb03b8c5da3432fbdaff6ca5ba316ad55dc591ee307a0097"
+  },
+  {
+   "path": "qa/renders/BEF3ANHLOE-side.png",
+   "bytes": 215412,
+   "sha256": "d6c1e2f0781e39aa3b50add2bd89566b5f8f212b9b3142b7f163911fb4ca8b77"
+  },
+  {
+   "path": "qa/compare/BEF3ANHLE-oblique-compare.jpg",
+   "bytes": 34682,
+   "sha256": "a3a3e912ba01f36e76760b4bc81db34522d3a9d663abc4eeaf4a2e58b9752d1e",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/BEF3ANHLE-side-compare.jpg",
+   "bytes": 31830,
+   "sha256": "e52b6d2a24b96b483d3d9328863c2db96cd7f6ed4f2eff31e55a281fe1613864",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/BEF3ANHLE-top-compare.jpg",
+   "bytes": 31004,
+   "sha256": "05b4a270dd3ef8a2c7be13d31d3400ac08b3aaf510867dce91bfed5a72e1ce93",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/BEF3ANHLOE-oblique-compare.jpg",
+   "bytes": 34775,
+   "sha256": "7c5aeca939bbcff6659fd03b443de18f2d0f89d5a37d91b3f14870fbee6c306e",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/BEF3ANHLOE-side-compare.jpg",
+   "bytes": 31916,
+   "sha256": "abf8de5bde8de5d58bd0743bccf69961702eab6ca3b921b7b5a5610012ee8e0c",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/BEF3ANHLOE-top-compare.jpg",
+   "bytes": 31090,
+   "sha256": "95ffa7395e548f2a92e431dca7edb3b9efd426ba961866ed7cc74939f32e00b9",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "integration/install_check.py",
+   "bytes": 4471,
+   "sha256": "199a6aea83290808d2e9d2fe0ddbf5e063a7be875edf1eb1680b76c0dd1aa083",
+   "note": "설치 판정 참고 구현 (Python)"
+  }
+ ],
+ "source_package": "HouseTwin-LG-Induction-BEF3ANHL-E-source-v01.zip (편집 원본, 웹 등록에는 필요 없음)"
+}

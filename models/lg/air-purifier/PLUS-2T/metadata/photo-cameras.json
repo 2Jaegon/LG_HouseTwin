@@ -1,0 +1,82 @@
+{
+ "PLUS-2T-floor|AS305DWWL_m02": {
+  "view": "front",
+  "photo": "AS305DWWL_large-m02.jpg",
+  "image_px": 1500,
+  "az_deg": -12.178,
+  "el_deg": 6.008,
+  "dist_mm": 2072.8,
+  "lens_mm": 47.004,
+  "shift_x": -0.00249,
+  "shift_y": 0.05119,
+  "max_err_px": 75.0,
+  "median_err_px": 2.2
+ },
+ "PLUS-2T-floor|AS305DWWL_m06": {
+  "view": "top",
+  "photo": "AS305DWWL_large-m06.jpg",
+  "image_px": 1500,
+  "az_deg": 10.751,
+  "el_deg": 85.96,
+  "dist_mm": 1728.4,
+  "lens_mm": 94.318,
+  "shift_x": -0.0022,
+  "shift_y": 0.07834,
+  "max_err_px": 5.0,
+  "median_err_px": 1.2
+ },
+ "PLUS-2T-floor|AS305DWWA_m02": {
+  "view": "front",
+  "photo": "AS305DWWA_large-m02.jpg",
+  "image_px": 1500,
+  "az_deg": -12.178,
+  "el_deg": 6.008,
+  "dist_mm": 2072.8,
+  "lens_mm": 47.004,
+  "shift_x": -0.00249,
+  "shift_y": 0.05119,
+  "max_err_px": 75.0,
+  "median_err_px": 2.2
+ },
+ "PLUS-2T-floor|AS305DWWA_m06": {
+  "view": "top",
+  "photo": "AS305DWWA_large-m06.jpg",
+  "image_px": 1500,
+  "az_deg": 10.751,
+  "el_deg": 85.96,
+  "dist_mm": 1728.4,
+  "lens_mm": 94.318,
+  "shift_x": -0.0022,
+  "shift_y": 0.07834,
+  "max_err_px": 5.0,
+  "median_err_px": 1.2
+ },
+ "PLUS-2T-floor|AS235DWSA_m02": {
+  "view": "front",
+  "photo": "AS235DWSA_large-m02.jpg",
+  "image_px": 1500,
+  "az_deg": -12.182,
+  "el_deg": 6.01,
+  "dist_mm": 2069.7,
+  "lens_mm": 46.937,
+  "shift_x": -0.0025,
+  "shift_y": 0.05118,
+  "max_err_px": 75.0,
+  "median_err_px": 2.2,
+  "seeded_from_sibling": true,
+  "xor_pct_fit": 2.83
+ },
+ "PLUS-2T-floor|AS235DWSA_m06": {
+  "view": "top",
+  "photo": "AS235DWSA_large-m06.jpg",
+  "image_px": 1500,
+  "az_deg": -4.237,
+  "el_deg": 85.952,
+  "dist_mm": 1713.5,
+  "lens_mm": 93.145,
+  "shift_x": -0.00223,
+  "shift_y": 0.0784,
+  "max_err_px": 5.0,
+  "median_err_px": 1.2
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "sku": "AS155GWDL",
+ "full_code": "AS155GWDL.AKOR",
+ "install": "floor",
+ "product_mm": {
+  "body": {
+   "w": 240,
+   "h": 997,
+   "d": 240
+  },
+  "source": {
+   "title": "lge.co.kr 상세 페이지 사양표",
+   "url": "https://www.lge.co.kr/product/air-purifier/as155gwdl",
+   "checked_at": "2026-12-07"
+  },
+  "glb_bbox": {
+   "w": 266.0,
+   "h": 997.0,
+   "d": 266.0
+  },
+  "glb_bbox_basis": "높이 997 = 사양표·설명서. 폭·깊이 266 = 받침판(사진 추정). 공식 240 은 몸체 지름(설명서 p40 치수선이 몸체에서 시작)"
+ },
+ "weight_kg": {
+  "value": 9.3,
+  "status": "공식",
+  "source": {
+   "title": "lge.co.kr 상세 페이지 사양표",
+   "url": "https://www.lge.co.kr/product/air-purifier/as155gwdl",
+   "checked_at": "2026-12-07"
+  }
+ },
+ "footprint": {
+  "w": {
+   "value": 266.0,
+   "status": "추정",
+   "basis": "받침판 지름 266 은 m01 정면 사진 비(331/299 × 240) 추정. 공식 240 은 몸체 지름"
+  },
+  "d": {
+   "value": 266.0,
+   "status": "추정",
+   "basis": "받침판 지름 266 은 m01 정면 사진 비(331/299 × 240) 추정. 공식 240 은 몸체 지름"
+  }
+ },
+ "clearances": {
+  "top_min": {
+   "value": 997.0,
+   "status": "공식",
+   "text": "제품 높이(GLB bbox 높이)",
+   "basis": "높이 997 = 사양표·설명서. 폭·깊이 266 = 받침판(사진 추정). 공식 240 은 몸체 지름(설명서 p40 치수선이 몸체에서 시작)"
+  },
+  "wall_min": {
+   "value": 1000,
+   "status": "공식",
+   "text": "벽면에서 1m 이상 간격을 유지하여 설치하세요 (공기 흡입 공간이 충분히 확보되지 않으면 청정 능력이 떨어질 수 있음)",
+   "source": {
+    "title": "LG 제품 사용 설명서(OWM)",
+    "manual": "AS155GWDL_OWM_20250319.pdf p18",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=RWt50vQiU30poDsI7ihhmQ"
+   },
+   "rule": "미만이면 '확인 필요'(설명서: 확보되지 않으면 청정 능력이 떨어질 수 있음 — 설치 불가 문구 아님)"
+  }
+ },
+ "install_type": "바닥에 놓는 형(이동형)",
+ "reference_surfaces": {
+  "floor": "GLB y=0 = 바닥",
+  "centre": "GLB x=z=0 = 바닥 가운데(원통 축)",
+  "top": "GLB y = 997 mm"
+ },
+ "policy": "결과는 '적합 후보'가 최고이며 설치 승인이 아니다"
+}

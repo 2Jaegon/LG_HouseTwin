@@ -1,0 +1,92 @@
+{
+ "family_id": "115QNED90",
+ "category": "tv",
+ "version": "v01",
+ "shared_geometry": "스탠드형·벽걸이형 SKU 몸체(화면·회색 금속 테두리·턱·뒷면 덮개·뒷판·ㄱ자 단자부·아래 조각)가 같다. 스탠드형 GLB 에만 양끝 판형 다리(몸체 뒤 받침 기둥 포함, 사양표 높이 두 단계 중 사진의 낮은 단계 1524). 로고 데칼 재질 variant 는 SKU 마다 하나",
+ "grouping_evidence": "115QNED90BS·BW 사양표 값 동일(제외 2565×1469×58.9, 포함 2565×1524~1554×465, 스탠드 1880×465, VESA 1000×700·1000×500, 93.3 kg), 같은 model_name 115QNED90BK",
+ "product_source": "lge.co.kr 상세 페이지 사양표 (2026-12-03 조회)",
+ "outputs": [
+  {
+   "id": "115QNED90-stand",
+   "size_in": 115,
+   "install": "stand",
+   "install_ko": "스탠드형",
+   "glb": "web/115QNED90-stand.glb",
+   "glb_sha256": "4dee4533e3c04213dec1e545e3228e53938f40eb6efea89a9e8b334125233ea6",
+   "bytes": 82496,
+   "size_mm_glb": {
+    "x_w": 2565.0,
+    "y_h": 1524.0,
+    "z_d": 465.0
+   },
+   "official_bbox_mm": {
+    "w": 2565,
+    "h": 1524,
+    "d": 465
+   },
+   "parts": {
+    "Chin": "tv_chin",
+    "FrontFrame": "tv_frame",
+    "Housing": "tv_back",
+    "Joystick": "tv_chin",
+    "Logo": "115QNED90BS.AKRQ__logo",
+    "PortPanel": "tv_port",
+    "RearPlate": "tv_plate",
+    "Screen": "tv_screen",
+    "Stand": "stand_dark"
+   },
+   "variants": [
+    {
+     "index": 0,
+     "name": "115QNED90BS.AKRQ",
+     "sku": "115QNED90BS",
+     "metadata": "metadata/115QNED90BS.json"
+    }
+   ]
+  },
+  {
+   "id": "115QNED90-wall",
+   "size_in": 115,
+   "install": "wall",
+   "install_ko": "벽걸이형",
+   "glb": "web/115QNED90-wall.glb",
+   "glb_sha256": "d0bb9d2047ddb23f4795de3834e8fe749f275a1e2862dd644bf351de17362e5c",
+   "bytes": 60364,
+   "size_mm_glb": {
+    "x_w": 2565.0,
+    "y_h": 1469.0,
+    "z_d": 58.95
+   },
+   "official_bbox_mm": {
+    "w": 2565,
+    "h": 1469,
+    "d": 58.9
+   },
+   "parts": {
+    "Chin": "tv_chin",
+    "FrontFrame": "tv_frame",
+    "Housing": "tv_back",
+    "Joystick": "tv_chin",
+    "Logo": "115QNED90BW.AKRQ__logo",
+    "PortPanel": "tv_port",
+    "RearPlate": "tv_plate",
+    "Screen": "tv_screen"
+   },
+   "variants": [
+    {
+     "index": 0,
+     "name": "115QNED90BW.AKRQ",
+     "sku": "115QNED90BW",
+     "metadata": "metadata/115QNED90BW.json"
+    }
+   ]
+  }
+ ],
+ "variant_part": "Logo",
+ "origin": {
+  "stand": "바닥(다리 밑면)의 가운데, 다리 앞뒤 끝 사이 가운데가 z=0",
+  "wall": "본체 아래 끝의 가운데, 몸체 앞(턱)~뒤 가운데 판 사이 가운데가 z=0"
+ },
+ "axes": "m, Y 위, 정면(화면) +Z, 배율 1",
+ "loader_note": "HouseTwin viewer.js loadVariant 가 index.json 의 variant(=전체 SKU) 이름으로 KHR_materials_variants 를 고른다 (qa/web-check.json 로더 검사)"
+}

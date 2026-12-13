@@ -1,0 +1,110 @@
+{
+ "family_id": "BUILTIN-DUAL-WU9X3",
+ "category": "water-purifier",
+ "version": "v01",
+ "install": "builtin",
+ "shared_geometry": "SKU 3개(WU923AS 실버·WU923ACB 베이지·WU823AS 실버) 같은 모양. 출력 2개: 언더싱크 본체(은색 몸통·검은 뚜껑·받침) + 듀얼 스윙 파우셋(지름 48 기둥, 길이 188 위 머리 + 출수구, 아래 스윙 팔 + 출수구, 두 팔을 +z 로 접은 자세)",
+ "grouping_evidence": "사양표 세 SKU 본체 170×420×410·파우셋 48×264×188·듀얼 스윙 출수구 O 같음(무게 12.8/12.8/11.4). 갤러리 사진 구도 같고 색·윗면 표시만 다름",
+ "outputs": [
+  {
+   "id": "BUILTIN-DUAL-WU9X3-body",
+   "install": "builtin_body",
+   "install_ko": "빌트인 본체(싱크대 아래)",
+   "glb": "web/BUILTIN-DUAL-WU9X3-body.glb",
+   "glb_sha256": "04c4bf54cb86e2e8beaf3b95ac11be7f213e157bfae63de5ce944b5ebe8ccbba",
+   "bytes": 144252,
+   "size_mm_glb": {
+    "x_w": 170.0,
+    "y_h": 420.0,
+    "z_d": 410.0
+   },
+   "bbox_mm": {
+    "w": 170,
+    "h": 420,
+    "d": 410
+   },
+   "bbox_basis": "폭 170·높이 420·깊이 410 모두 사양표(설치가이드 그림과 같음). 본체만(파우셋은 따로 GLB)",
+   "parts": {
+    "BodyLG": "wp_print_body_lg",
+    "Cap": "wp_cap_black",
+    "Plinth": "wp_plinth_grey",
+    "Shell": "wp_shell_silver"
+   },
+   "variants": [
+    {
+     "index": 0,
+     "name": "WU923AS.AKOR",
+     "sku": "WU923AS",
+     "metadata": "metadata/WU923AS.json"
+    },
+    {
+     "index": 1,
+     "name": "WU923ACB.AKOR",
+     "sku": "WU923ACB",
+     "metadata": "metadata/WU923ACB.json"
+    },
+    {
+     "index": 2,
+     "name": "WU823AS.AKOR",
+     "sku": "WU823AS",
+     "metadata": "metadata/WU823AS.json"
+    }
+   ]
+  },
+  {
+   "id": "BUILTIN-DUAL-WU9X3-faucet",
+   "install": "builtin_faucet",
+   "install_ko": "빌트인 파우셋(상판)",
+   "glb": "web/BUILTIN-DUAL-WU9X3-faucet.glb",
+   "glb_sha256": "2387b694333ba289854717313ec790157c915df113e2d59d8cc5d0f7a5d5d505",
+   "bytes": 418396,
+   "size_mm_glb": {
+    "x_w": 48.0,
+    "y_h": 264.0,
+    "z_d": 188.0
+   },
+   "bbox_mm": {
+    "w": 48,
+    "h": 264,
+    "d": 188
+   },
+   "bbox_basis": "폭 48(기둥 지름)·높이 264·깊이 188(위 머리 길이) 사양표. 두 팔을 같은 방향으로 접은 자세(이때 폭이 지름 48 과 같음). 데코링 Ø52 는 만들지 않음",
+   "parts": {
+    "Column": "WU923AS.AKOR__faucet",
+    "Head": "WU923AS.AKOR__faucet",
+    "Nozzle": "wp_nozzle",
+    "SwingArm": "WU923AS.AKOR__faucet",
+    "SwingNozzle": "wp_nozzle",
+    "SwingPrint": "wp_print_lower_sil",
+    "ThinQPrint": "wp_print_thinq_sil",
+    "TopPrint": "wp_print_top_wu923as"
+   },
+   "variants": [
+    {
+     "index": 0,
+     "name": "WU923AS.AKOR",
+     "sku": "WU923AS",
+     "metadata": "metadata/WU923AS.json"
+    },
+    {
+     "index": 1,
+     "name": "WU923ACB.AKOR",
+     "sku": "WU923ACB",
+     "metadata": "metadata/WU923ACB.json"
+    },
+    {
+     "index": 2,
+     "name": "WU823AS.AKOR",
+     "sku": "WU823AS",
+     "metadata": "metadata/WU823AS.json"
+    }
+   ]
+  }
+ ],
+ "color_roles": [
+  "faucet"
+ ],
+ "origin": "출력마다 원점 = bbox 바닥 가운데. 본체: 받침 밑면 y=0, 앞면 z=+205. 파우셋: 기둥 밑면 y=0, 출수 방향 +z, 기둥 축 x=0·z=-70 mm, 위 출수구 z=+77, 스윙 팔 출수구 z=+53 mm",
+ "axes": "m, Y 위, 정면 +Z, 배율 1",
+ "loader_note": "HouseTwin viewer.js loadVariant 가 index.json 의 variant(=전체 SKU) 이름으로 KHR_materials_variants 를 고른다 (qa/web-check.json)"
+}

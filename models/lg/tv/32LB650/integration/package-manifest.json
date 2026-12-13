@@ -1,0 +1,163 @@
+{
+ "package": "HouseTwin-LG-TV-32LB650-web-v01.zip",
+ "version": "v01",
+ "created": "2026-12-04",
+ "family_id": "32LB650",
+ "sku_count": 1,
+ "glb_count": 1,
+ "skus": [
+  "32LB650BES.AKRG"
+ ],
+ "outputs": {
+  "32LB650-stand": [
+   "32LB650BES.AKRG"
+  ]
+ },
+ "supported": [
+  "SKU별 로고 variant (KHR_materials_variants, 이름=전체 SKU)",
+  "스탠드형: 바닥(다리 밑면) 원점, 벽걸이형: 본체 아래 원점·뒷면 = 벽",
+  "m 단위·Y 위·정면 +Z",
+  "공식 치수·설치 규칙 JSON (출처·쪽 번호 포함)"
+ ],
+ "verified": {
+  "appearance_90": {
+   "32LB650BES": 90
+  },
+  "dimension_max_dev_mm": 0.0,
+  "install_tests": "qa/installation-tests.json",
+  "web": "GLB 검사로 대신함(통과) — 브라우저 로더 검사는 그룹 1 LCD-STD-75 에서 스탠드형·벽걸이형 모두 통과, 편집기 배치는 미실시"
+ },
+ "not_verified": [
+  "편집기 배치(스탠드 가구 위·벽걸이 벽 부착)는 프로젝트가 있어야 하는데 프로젝트 생성(_new_project/_rebuild)이 worker.converter 에서 pxr(usd-core)을 import 한다. 로컬 Python 에 usd-core·python-multipart 가 없고, 설치는 다운로드라 사용자 승인이 필요해 멈춤",
+  "벽걸이 거치대 형상·벽 돌출 깊이 (공식 자료 없음)",
+  "index.json 키 규칙 (웹개발자 결정)"
+ ],
+ "files": [
+  {
+   "path": "web/32LB650-stand.glb",
+   "bytes": 75944,
+   "sha256": "868ce22b044fd7fbdb0a360b25137138c3ab6e4b77094093e9a54612c199de74"
+  },
+  {
+   "path": "metadata/family.json",
+   "bytes": 1898,
+   "sha256": "1c708daf1731eddbe9c708df8457cf13287fcf3a50a775d6f878d730194f9cab"
+  },
+  {
+   "path": "metadata/32LB650BES.json",
+   "bytes": 1508,
+   "sha256": "882846622f316123ed78bd468af537d77113ef282b2a1985561816ef3f6576b7"
+  },
+  {
+   "path": "metadata/installation/32LB650BES.json",
+   "bytes": 2964,
+   "sha256": "4c71b8df17f8a71ed60a37d79036434a64f027682fa42d6cf6f93f9986e86772"
+  },
+  {
+   "path": "references/sources.json",
+   "bytes": 1844,
+   "sha256": "725ac94a14890e960232d46a24a1252ab4db8a2a10456161af64c1a3300a1a3b"
+  },
+  {
+   "path": "integration/housetwin-index-entry.json",
+   "bytes": 990,
+   "sha256": "0fb34f0ecc4be62f1852a797f716a89cb1664520adbce3bd8143cc106c134ed4"
+  },
+  {
+   "path": "integration/README.md",
+   "bytes": 838,
+   "sha256": "4e24d7e34c869149165e18b3c39e1ee96c19e7ea77df903215bf9150aef98df8"
+  },
+  {
+   "path": "integration/WEB-DEVELOPER-KO.md",
+   "bytes": 4338,
+   "sha256": "82d70ab2cb5e29cd7c28739af1baaae0dcb5cad1290ab4490c3b4236ba6dd18b"
+  },
+  {
+   "path": "qa/appearance-score.json",
+   "bytes": 3511,
+   "sha256": "338381919ca92c8ba3cec3bb8ebb101977f3f2a17add9576bb7c2a6f1efeb76b"
+  },
+  {
+   "path": "qa/dimension-check.json",
+   "bytes": 2840,
+   "sha256": "79310c2c8576b3660ca71241dfbb0df94431c98f3e84daf0ad0da760260514d7"
+  },
+  {
+   "path": "qa/installation-tests.json",
+   "bytes": 7341,
+   "sha256": "995b5386faef50c218a108b700b919f0e16f2c0c718375e4b6ea9c9df14b77f0"
+  },
+  {
+   "path": "qa/glb-inspection.json",
+   "bytes": 6018,
+   "sha256": "ac534aed6e2236a0587eeed2410287836da8a047de7340e108b5a2dd7e023e09"
+  },
+  {
+   "path": "qa/web-check.json",
+   "bytes": 3167,
+   "sha256": "64667387c4a540af1c42632b9d4abf0c33728093f9c75610f18ac9d0156b9e17"
+  },
+  {
+   "path": "qa/fusion-reopen.json",
+   "bytes": 4620,
+   "sha256": "8f1ea91aca1d6f0e437f6b4536d714d6bcc6b8cfcf6f596604155de4cc7915ce"
+  },
+  {
+   "path": "qa/renders/32LB650BES-front.png",
+   "bytes": 295177,
+   "sha256": "c0ad8b81051862ebc78aeea2792e1b1c03f6ebba7d05f50433ddb6baf9592d30"
+  },
+  {
+   "path": "qa/renders/32LB650BES-side.png",
+   "bytes": 206137,
+   "sha256": "c611f7438e6dabe4b9f0e91975fee81733e3103d05f282ddc3a8de02ea443137"
+  },
+  {
+   "path": "qa/renders/32LB650BES-back.png",
+   "bytes": 308889,
+   "sha256": "8e29a9e7b15df6c7258f77229eb3e090fefe3f80074bdc61cf3b3aa12a657f40"
+  },
+  {
+   "path": "qa/renders/32LB650BES-oblique.png",
+   "bytes": 348262,
+   "sha256": "54a2c6da75280faf4c6e3b795f726c592a0c16c23309f3d02688cc03c91d499b"
+  },
+  {
+   "path": "qa/renders/32LB650BES-logo.png",
+   "bytes": 121550,
+   "sha256": "c8b2962aa4560ab921e4048b26d85f6a66d5066daf43fcb24bb4974647e3d52a"
+  },
+  {
+   "path": "qa/compare/32LB650BES-back-compare.jpg",
+   "bytes": 39118,
+   "sha256": "d44cda32f3bc9ca4f7cbf10aa283b4f4843bbbeb68caac5a7954f3028331ecf6",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/32LB650BES-front-compare.jpg",
+   "bytes": 29767,
+   "sha256": "cb1cee2d965454107bc4ea0ae6cd40af27d4c5e5ade134d149df2d185617f992",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/32LB650BES-oblique-compare.jpg",
+   "bytes": 34788,
+   "sha256": "28456168433020ee8183b8c942589ac855448d03dee69baa9494bc3286c32904",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/32LB650BES-side-compare.jpg",
+   "bytes": 26736,
+   "sha256": "402000511e439a383b6ce4bb45e62af140569bf2c29bbbb324c9d853a2112377",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "integration/install_check.py",
+   "bytes": 5211,
+   "sha256": "23e3f281bf278dadc8a9bb0a232a730572d8991edf7573d5811388a397d79efd",
+   "note": "설치 판정 참고 구현 (Python)"
+  }
+ ],
+ "source_package": "HouseTwin-LG-TV-32LB650-source-v01.zip (편집 원본, 웹 등록에는 필요 없음)"
+}

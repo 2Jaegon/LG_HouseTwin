@@ -1,0 +1,64 @@
+{
+ "rubric": {
+  "silhouette": 25,
+  "parts": 20,
+  "color": 20,
+  "print": 15,
+  "details": 10,
+  "shading": 10
+ },
+ "scorer": "Claude (AI) 눈 비교 + 같은 카메라 실루엣 차이(XOR). 사람이 한 번 더 봐 주는 것을 권함",
+ "meaning": "외관 비교 점수이며 실물 치수·설치 정확도가 아니다",
+ "render": "최종 GLB 를 Blender Cycles 로 다시 불러와 공식 사진마다 맞춘 핀홀 카메라(metadata/photo-cameras.json)로 렌더 (tools/modeling/air-purifier/blender_render_qa.py)",
+ "skus": {
+  "AS155GWDL": {
+   "photos": {
+    "front": "AS155GWDL_large-m01.jpg"
+   },
+   "renders": [
+    "qa/renders/AS155GWDL-front.png"
+   ],
+   "compare_images": [
+    "qa/compare/AS155GWDL-front-compare.jpg (전달 ZIP 에만, 공식 사진 포함)"
+   ],
+   "silhouette_xor_percent": {
+    "front": 2.6
+   },
+   "note": null,
+   "items": {
+    "silhouette": {
+     "score": 23,
+     "max": 25,
+     "reason": "XOR 정면 2.6 %. 받침판·목·세로 살 몸체·목테·기울어진 그릇 머리 비례 맞음. 머리 아래쪽 곡면은 회전 타원체 근사(사진보다 조금 둥긂), 정면 사진 한 장만 비교(다른 사진은 머리가 옆으로 돈 자세)"
+    },
+    "parts": {
+     "score": 18,
+     "max": 20,
+     "reason": "흰 받침판·목·세로 살 몸체·흰 목테·목테 안 검은 그릴 링·진회색 기둥·흰 그릇 머리·파란 빛 띠·흰 얼굴 원판 있음. 얼굴 아래 받침 고리는 없음"
+    },
+    "color": {
+     "score": 18,
+     "max": 20,
+     "reason": "흰색·세로 살 평균 밝기 사진과 비슷. 파란 띠가 옆쪽에서 사진보다 조금 두꺼움"
+    },
+    "print": {
+     "score": 13,
+     "max": 15,
+     "reason": "세로 살 줄무늬(텍스처), LG 로고, 얼굴 원판 아이콘·글자(단순화)"
+    },
+    "details": {
+     "score": 9,
+     "max": 10,
+     "reason": "목테 위 테·받침판 모서리·몸체 아래 말림·얼굴 원판 모서리 있음"
+    },
+    "shading": {
+     "score": 9,
+     "max": 10,
+     "reason": "흰 배경 스튜디오 조명과 비슷"
+    }
+   },
+   "total": 90,
+   "pass_90": true
+  }
+ }
+}

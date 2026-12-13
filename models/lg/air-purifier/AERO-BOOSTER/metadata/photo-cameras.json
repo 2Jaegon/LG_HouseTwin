@@ -1,0 +1,15 @@
+{
+ "AERO-BOOSTER-floor|AS155GWDL_m01": {
+  "view": "front",
+  "photo": "AS155GWDL_large-m01.jpg",
+  "image_px": 1500,
+  "az_deg": 0.165,
+  "el_deg": 5.36,
+  "dist_mm": 6764.2,
+  "lens_mm": 200.794,
+  "shift_x": 0.00079,
+  "shift_y": -0.00378,
+  "max_err_px": 11.1,
+  "median_err_px": 2.0
+ }
+}

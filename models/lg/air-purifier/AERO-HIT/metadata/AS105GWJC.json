@@ -1,0 +1,47 @@
+{
+ "sku": "AS105GWJC",
+ "full_code": "AS105GWJC.AKOR",
+ "name": "LG 퓨리케어 에어로 Hit",
+ "color": "화이트",
+ "category_sub": "에어로시리즈",
+ "family_id": "AERO-HIT",
+ "install": "floor",
+ "output": "AERO-HIT-floor",
+ "glb": "web/AERO-HIT-floor.glb",
+ "variant_name": "AS105GWJC.AKOR",
+ "variant_index": 0,
+ "official_url": "https://www.lge.co.kr/product/air-purifier/as105gwjc",
+ "checked_at": "2026-12-07",
+ "official_spec": {
+  "body_mm": {
+   "w": 240.0,
+   "h": 500.0,
+   "d": 240.0
+  },
+  "weight_kg": 4.15,
+  "features": {
+   "청정 사용 면적 (㎡)": "31.4",
+   "색상": "화이트",
+   "필터 인식 센서": "O",
+   "공기청정 필터": "에어로 퓨리청정 H 필터 × 1개"
+  },
+  "source": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)', '제품무게 (kg)' (2026-12-07 조회)"
+ },
+ "glb_bbox_mm": {
+  "w": 240.0,
+  "h": 500.0,
+  "d": 240.0
+ },
+ "installation": {
+  "file": "metadata/installation/AS105GWJC.json",
+  "policy": "결과는 '적합 후보'가 최고. 설치 승인 아님"
+ },
+ "qa": {
+  "appearance_total": 91,
+  "appearance_file": "qa/appearance-score.json",
+  "dimension_file": "qa/dimension-check.json",
+  "install_tests_file": "qa/installation-tests.json",
+  "web_file": "qa/web-check.json"
+ },
+ "notes": []
+}

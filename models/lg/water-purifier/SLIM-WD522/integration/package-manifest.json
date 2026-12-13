@@ -1,0 +1,146 @@
+{
+ "package": "HouseTwin-LG-WaterPurifier-SLIM-WD522-web-v01.zip",
+ "version": "v01",
+ "created": "2026-12-05",
+ "family_id": "SLIM-WD522",
+ "sku_count": 1,
+ "glb_count": 1,
+ "skus": [
+  "WD522MH.AKOR"
+ ],
+ "outputs": {
+  "SLIM-WD522-desk": [
+   "WD522MH.AKOR"
+  ]
+ },
+ "supported": [
+  "SKU별 색·인쇄 variant (KHR_materials_variants, 이름=전체 SKU)",
+  "원점 = bbox 바닥 가운데, m 단위·Y 위·정면 +Z",
+  "공식 치수·설치 규칙 JSON (출처 포함)"
+ ],
+ "verified": {
+  "appearance_90": {
+   "WD522MH": 90
+  },
+  "dimension_max_dev_mm": 0.0,
+  "install_tests": "qa/installation-tests.json",
+  "web": "GLB 검사로 대신함(통과) — 같은 설치 방식의 브라우저 로더 검사는 DESK-168 에서 통과, 편집기 배치는 미실시"
+ },
+ "not_verified": [
+  "앱 편집기 배치·새로고침 유지",
+  "웹 조명에서의 광택·색 (Blender Cycles 렌더로만 비교)",
+  "index.json 등록(웹개발자 결정)"
+ ],
+ "files": [
+  {
+   "path": "web/SLIM-WD522-desk.glb",
+   "bytes": 488692,
+   "sha256": "1961b0bee98134875e0645b12bbe8e31e54fa57e708cccbfed1dbbba434677b6"
+  },
+  {
+   "path": "metadata/family.json",
+   "bytes": 2063,
+   "sha256": "f531332e54143845311ab0761b8e161768d869897022716ec6fa8368cbe2257f"
+  },
+  {
+   "path": "metadata/WD522MH.json",
+   "bytes": 1484,
+   "sha256": "d1dcba0a91e4b284a391d8be4faefcfd234a33a0148cd9ef6341b753a9986d5e"
+  },
+  {
+   "path": "metadata/installation/WD522MH.json",
+   "bytes": 3197,
+   "sha256": "f9ff3983d267efb40412b0b85eb432316443fa5d52b6ba8aa1ed441b48033217"
+  },
+  {
+   "path": "references/sources.json",
+   "bytes": 1922,
+   "sha256": "aa6a2609b44ae8706d0975dce9c3705b48d4155ad6ad2f6679e1a28317dbdfea"
+  },
+  {
+   "path": "integration/housetwin-index-entry.json",
+   "bytes": 716,
+   "sha256": "c0c8bef827660bb72a6f534c348cf194fc9f1f9b92409218e55231a483f667c6"
+  },
+  {
+   "path": "integration/README.md",
+   "bytes": 892,
+   "sha256": "01d5df7b85a80a86f7d29c79659e3615ffbca9ddcd516433a6b480cad611af32"
+  },
+  {
+   "path": "integration/WEB-DEVELOPER-KO.md",
+   "bytes": 4385,
+   "sha256": "3aaf885c1d185d53fedb9444845f3ea259d1f11ff5508019e078d3377b0e174e"
+  },
+  {
+   "path": "qa/appearance-score.json",
+   "bytes": 2596,
+   "sha256": "63c601728364a3a29639af1db99231c40decc909d33948c582651d55d6bf3765"
+  },
+  {
+   "path": "qa/dimension-check.json",
+   "bytes": 1326,
+   "sha256": "15732b066b98ac3ccfca0aa33883be982b2c632d58a5942fc3fc94c3f466b3cb"
+  },
+  {
+   "path": "qa/installation-tests.json",
+   "bytes": 9117,
+   "sha256": "f35ae61416c33591119582762a684abc8e275325da27d5ffd6c13de6fcf4cb5a"
+  },
+  {
+   "path": "qa/glb-inspection.json",
+   "bytes": 6817,
+   "sha256": "27d658c14b42e66620b510771cbdf81037d5e910bc8a753b07e599fbb1a129f2"
+  },
+  {
+   "path": "qa/web-check.json",
+   "bytes": 2101,
+   "sha256": "de3f9e014fab2212a395e35f79247036bc72f5dc1f9729f9f59ffdf3b34e79af"
+  },
+  {
+   "path": "qa/fusion-reopen.json",
+   "bytes": 2442,
+   "sha256": "8389e6bbccc1456f152987d6687d4352906ce346cf296d2554e5cf8bd9332c04"
+  },
+  {
+   "path": "qa/renders/WD522MH-front.png",
+   "bytes": 309808,
+   "sha256": "206d98f36ea3cea72c0afa68891dad32b97d3bb532a38458dbcbe8e1756094a2"
+  },
+  {
+   "path": "qa/renders/WD522MH-side.png",
+   "bytes": 364576,
+   "sha256": "18aafc834b379b2ea4ae3a5da127c8129e1081139312b98d6de17d10132e847c"
+  },
+  {
+   "path": "qa/renders/WD522MH-oblique.png",
+   "bytes": 387544,
+   "sha256": "4900df5423b6f7113af1b45456d3c832b7ae8cf2181aa5457214a278612db300"
+  },
+  {
+   "path": "qa/compare/WD522MH-front-compare.jpg",
+   "bytes": 37931,
+   "sha256": "625affb027ecd706da0e748ec78561f9f6b214c42d2e875345c95ca9fa849186",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WD522MH-oblique-compare.jpg",
+   "bytes": 46348,
+   "sha256": "33e9e5da864805507dbb9a6246d048ed7dea9c266e1d332f29ac2173cfe6f5c3",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WD522MH-side-compare.jpg",
+   "bytes": 35411,
+   "sha256": "8eaba8ff0795c4125c207292b567d21032e84ed9e8da0009ad0fc0856ac6e17b",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "integration/install_check.py",
+   "bytes": 5424,
+   "sha256": "4a8ba32d7bb10a81b6ebb134a7f60a35b65176d12d63019ceaa9a931a8e267f6",
+   "note": "설치 판정 참고 구현 (Python)"
+  }
+ ],
+ "source_package": "HouseTwin-LG-WaterPurifier-SLIM-WD522-source-v01.zip (편집 원본, 웹 등록에는 필요 없음)"
+}

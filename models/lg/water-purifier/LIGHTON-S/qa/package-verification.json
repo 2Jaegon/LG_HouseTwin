@@ -1,0 +1,26 @@
+{
+ "HouseTwin-LG-WaterPurifier-LIGHTON-S-web-v01.zip": {
+  "files": 34,
+  "bytes": 2846057,
+  "absolute_path_hits": []
+ },
+ "HouseTwin-LG-WaterPurifier-LIGHTON-S-source-v01.zip": {
+  "files": 26,
+  "bytes": 757494,
+  "absolute_path_hits": []
+ },
+ "web_checks": {
+  "manifest_sha256_mismatch": [],
+  "glbs": {
+   "LIGHTON-S-desk": {
+    "external_uris": [],
+    "variants": [
+     "WD121MCB.AKOR",
+     "WD221MCB.AKOR"
+    ]
+   }
+  },
+  "index_entry_files_exist": true,
+  "index_variants_in_glb": true
+ }
+}

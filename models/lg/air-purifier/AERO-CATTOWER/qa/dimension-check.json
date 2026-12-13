@@ -1,0 +1,41 @@
+{
+ "family_id": "AERO-CATTOWER",
+ "measured_from": [
+  "qa/fusion-reopen.json (F3D 다시 열기, 출력별)",
+  "qa/glb-inspection.json (최종 GLB accessor)"
+ ],
+ "outputs": {
+  "AERO-CATTOWER-floor": [
+   {
+    "item": "폭 x = 캣 돔 지름 (사양표 D)",
+    "official_mm": 422,
+    "fusion_mm": 422.0,
+    "glb_mm": 422.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 710 x 800 x 422 의 D·설명서 그림 ②"
+   },
+   {
+    "item": "높이 H",
+    "official_mm": 800,
+    "fusion_mm": 800.0,
+    "glb_mm": 799.99,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": -0.01,
+    "source": "사양표·설명서 제품 규격 ③"
+   },
+   {
+    "item": "깊이 z = 전체 (사양표 W)",
+    "official_mm": 710,
+    "fusion_mm": 710.0,
+    "glb_mm": 710.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 710 x 800 x 422 의 W·설명서 그림 ①(전체 깊이로 해석)"
+   }
+  ]
+ },
+ "max_abs_dev_mm": 0.01,
+ "max_abs_dev_fusion_mm": 0.0,
+ "note": "외관 점수로 치수 편차를 상쇄하지 않는다. 'all' 은 GLB 전체(인쇄 데칼 판 포함). Fusion 에는 데칼이 없어 데칼이 바깥 면이면 Fusion 값이 0.05 mm 작다"
+}

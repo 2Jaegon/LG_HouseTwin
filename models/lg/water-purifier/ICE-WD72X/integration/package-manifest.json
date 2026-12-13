@@ -1,0 +1,245 @@
+{
+ "package": "HouseTwin-LG-WaterPurifier-ICE-WD72X-web-v01.zip",
+ "version": "v01",
+ "created": "2026-12-05",
+ "family_id": "ICE-WD72X",
+ "sku_count": 3,
+ "glb_count": 2,
+ "skus": [
+  "WD723RH.AKOR",
+  "WD724RE.AKOR",
+  "WD721RE.AKOR"
+ ],
+ "outputs": {
+  "ICE-WD72X-nocover": [
+   "WD723RH.AKOR"
+  ],
+  "ICE-WD72X-cover": [
+   "WD724RE.AKOR",
+   "WD721RE.AKOR"
+  ]
+ },
+ "supported": [
+  "SKU별 색·인쇄 variant (KHR_materials_variants, 이름=전체 SKU)",
+  "원점 = bbox 바닥 가운데, m 단위·Y 위·정면 +Z",
+  "공식 치수·설치 규칙 JSON (출처 포함)"
+ ],
+ "verified": {
+  "appearance_90": {
+   "WD723RH": 90,
+   "WD724RE": 90,
+   "WD721RE": 90
+  },
+  "dimension_max_dev_mm": 0.0,
+  "install_tests": "qa/installation-tests.json",
+  "web": "GLB 검사로 대신함(통과) — 같은 설치 방식의 브라우저 로더 검사는 DESK-168 에서 통과, 편집기 배치는 미실시"
+ },
+ "not_verified": [
+  "앱 편집기 배치·새로고침 유지",
+  "웹 조명에서의 광택·색 (Blender Cycles 렌더로만 비교)",
+  "index.json 등록(웹개발자 결정)"
+ ],
+ "files": [
+  {
+   "path": "web/ICE-WD72X-nocover.glb",
+   "bytes": 438404,
+   "sha256": "afeb578b6439181ccfdc7fa4f15563f58f12a341b81a4fed193f74be0811887d"
+  },
+  {
+   "path": "web/ICE-WD72X-cover.glb",
+   "bytes": 502920,
+   "sha256": "0d2bfec3a0bd0416698f95194c570253c9ad54c16a7f09887f0a12b0e34f0451"
+  },
+  {
+   "path": "metadata/family.json",
+   "bytes": 3452,
+   "sha256": "bd35ecf8a42660c994b913d79d33f03d7fe427120d056782cfc4e5a0926f9cc7"
+  },
+  {
+   "path": "metadata/WD723RH.json",
+   "bytes": 1421,
+   "sha256": "2bfe15526b924b979b0219bd29603ae5e9f17c19dcb6368d58ad248a6f889e08"
+  },
+  {
+   "path": "metadata/WD724RE.json",
+   "bytes": 1441,
+   "sha256": "322e4e07348c5fa3d3a6fae7de22c165c81456b762930c9031c44b154066d358"
+  },
+  {
+   "path": "metadata/WD721RE.json",
+   "bytes": 1358,
+   "sha256": "5039f83cc8444b3c54b1f32e94d94b9df7435b485f8def990109fed02ab01190"
+  },
+  {
+   "path": "metadata/installation/WD723RH.json",
+   "bytes": 3202,
+   "sha256": "e691dc4910f4f773ef54f5b90a752bc7fca4ce8a3128f0739c7c9ea1ad9d6610"
+  },
+  {
+   "path": "metadata/installation/WD724RE.json",
+   "bytes": 3202,
+   "sha256": "5e79359a5466cc9939aa665c832e2a3c13c4babf6889236d1918eaa118daead7"
+  },
+  {
+   "path": "metadata/installation/WD721RE.json",
+   "bytes": 3202,
+   "sha256": "5674b68ff807f2130bc065d043ced8ae7e44d50bb96f4166e1032ede075454c4"
+  },
+  {
+   "path": "references/sources.json",
+   "bytes": 3804,
+   "sha256": "1b0e9b441feebc191c76a54feb35ff4cf26efe3ebd8e83b7ad6dbed279bd27d1"
+  },
+  {
+   "path": "integration/housetwin-index-entry.json",
+   "bytes": 1131,
+   "sha256": "43ca280271602f8210726abce3ad2f130a23e0a6d427d691d6642b0c972bff49"
+  },
+  {
+   "path": "integration/README.md",
+   "bytes": 1146,
+   "sha256": "f6385ecbc4e4ba6a6fe05f4d1bb4c85b3f1ff6f00823687c84400dc635091a7e"
+  },
+  {
+   "path": "integration/WEB-DEVELOPER-KO.md",
+   "bytes": 4932,
+   "sha256": "94cdf40fec5f6980e71eb020157da317ab5de4942fbf735831cc79fd345259a7"
+  },
+  {
+   "path": "qa/appearance-score.json",
+   "bytes": 6142,
+   "sha256": "765647de0e1197a9c8cc5900c822029a9012d85e800e12b57d192598df901636"
+  },
+  {
+   "path": "qa/dimension-check.json",
+   "bytes": 2364,
+   "sha256": "3ecda7e6bb91d12229177e02e9d88065ec88d691d12d6b9e37eb2c104f769e84"
+  },
+  {
+   "path": "qa/installation-tests.json",
+   "bytes": 26315,
+   "sha256": "49d669c86d62ab218cdfe6cc5604b2f05d395ca004de5848f3f6cb8f41b97870"
+  },
+  {
+   "path": "qa/glb-inspection.json",
+   "bytes": 15976,
+   "sha256": "5b42a95a6f669dad94e21ad6ca196f20de5275ca94c38eb8b37e4ad855bbfbdb"
+  },
+  {
+   "path": "qa/web-check.json",
+   "bytes": 3297,
+   "sha256": "22caceba34eb5ab5f67c1ca78eea7973d221e4d0304c6ff0937524c7fdbb8c4c"
+  },
+  {
+   "path": "qa/fusion-reopen.json",
+   "bytes": 5146,
+   "sha256": "8c6c434cafe627a5012e82b618c2c4253ac004f72792e56231afbe2642dbbd4f"
+  },
+  {
+   "path": "qa/renders/WD723RH-front.png",
+   "bytes": 320761,
+   "sha256": "3fd6bc8d93c8c6a5af325679ba2c1c6cdf2d3c3764c65a30d7d891609f8cf312"
+  },
+  {
+   "path": "qa/renders/WD723RH-side.png",
+   "bytes": 402801,
+   "sha256": "31e8bdf15239888db9354c78743a405335fe4820fdd0894b7867c035d3ca4b36"
+  },
+  {
+   "path": "qa/renders/WD723RH-oblique_l.png",
+   "bytes": 381355,
+   "sha256": "72bb74409c6222d434d3158ea59e61f1bfa5bc15bdd709b58ba7cb750208ed8b"
+  },
+  {
+   "path": "qa/renders/WD724RE-front.png",
+   "bytes": 323041,
+   "sha256": "e2c4d3359f7285b439865860f9f07a9b8aa7775eeba2c80970f935077c83fa24"
+  },
+  {
+   "path": "qa/renders/WD724RE-side.png",
+   "bytes": 438727,
+   "sha256": "7f8017e1d22c01a138b695c7a5ec84179720fbe2ca2d274c817ab9e54145cf52"
+  },
+  {
+   "path": "qa/renders/WD724RE-oblique.png",
+   "bytes": 413075,
+   "sha256": "bb03c09f8d39a029716d4f545c9bf2177ee2b78493ef8902de5a97d4a0826f8d"
+  },
+  {
+   "path": "qa/renders/WD721RE-front.png",
+   "bytes": 311070,
+   "sha256": "b51455e10b6f57a045154e37f114f6286c9633b62decb858f6c472a069bb9841"
+  },
+  {
+   "path": "qa/renders/WD721RE-side.png",
+   "bytes": 436589,
+   "sha256": "28647172d1b51441a8c34c91db5682238faec441796f41d3592fdc6bd4cf4cce"
+  },
+  {
+   "path": "qa/renders/WD721RE-oblique.png",
+   "bytes": 391399,
+   "sha256": "093f21a5053bbd02be10b82aa01cf32b903a4068edca4fd4d647d00e89e6df8f"
+  },
+  {
+   "path": "qa/compare/WD721RE-front-compare.jpg",
+   "bytes": 31141,
+   "sha256": "cd0ab8932e6e9fa8c7a836bc9db515c8d20724389c000e719c896fba7b7b0123",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WD721RE-oblique-compare.jpg",
+   "bytes": 39118,
+   "sha256": "87f37ceb9225b19f93c7cc198f0b22f5522fefa1428793dd466a72c94b2ff593",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WD721RE-side-compare.jpg",
+   "bytes": 38930,
+   "sha256": "e6463e9a4f8fdb3f593506b246bee6b6af84eed708c191286830432a415d0b6f",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WD723RH-front-compare.jpg",
+   "bytes": 37835,
+   "sha256": "7c30b816a3def4cc6a52dacc807759aeec0a52c15685cac1612d0e6ff52773ad",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WD723RH-oblique_l-compare.jpg",
+   "bytes": 44047,
+   "sha256": "c7c55c320ba3a5327d9dee81e4445a80df68f130689fdb02e1aa1e08a7083a7f",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WD723RH-side-compare.jpg",
+   "bytes": 38221,
+   "sha256": "e53c0ec8aef97b18cd9712069044941c32f202c66619c29d9dfcfdd9eb986772",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WD724RE-front-compare.jpg",
+   "bytes": 42328,
+   "sha256": "513d60d386c14bf76d891244a0b3f0a89fa50c922f10a68e2d0a503030ec3093",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WD724RE-oblique-compare.jpg",
+   "bytes": 51217,
+   "sha256": "e648f6730e4e77e493e0dabb62175f089ba6fbe4c179187db3a866083451a92b",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WD724RE-side-compare.jpg",
+   "bytes": 43539,
+   "sha256": "19a56deaef1755b1fe3271af5c79fd81d43ad2650d7b29be177b0daaf6239cae",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "integration/install_check.py",
+   "bytes": 5424,
+   "sha256": "4a8ba32d7bb10a81b6ebb134a7f60a35b65176d12d63019ceaa9a931a8e267f6",
+   "note": "설치 판정 참고 구현 (Python)"
+  }
+ ],
+ "source_package": "HouseTwin-LG-WaterPurifier-ICE-WD72X-source-v01.zip (편집 원본, 웹 등록에는 필요 없음)"
+}

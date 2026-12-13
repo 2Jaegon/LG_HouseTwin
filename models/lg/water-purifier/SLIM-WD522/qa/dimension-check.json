@@ -1,0 +1,51 @@
+{
+ "family_id": "SLIM-WD522",
+ "measured_from": [
+  "qa/fusion-reopen.json (F3D 다시 열기, 출력별)",
+  "qa/glb-inspection.json (최종 GLB accessor)"
+ ],
+ "outputs": {
+  "SLIM-WD522-desk": [
+   {
+    "item": "폭 W",
+    "official_mm": 132,
+    "fusion_mm": 131.9,
+    "glb_mm": 132.0,
+    "dev_fusion_mm": -0.1,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 132 x 363 x 451"
+   },
+   {
+    "item": "높이 H",
+    "official_mm": 363,
+    "fusion_mm": 363.0,
+    "glb_mm": 363.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표"
+   },
+   {
+    "item": "깊이 D",
+    "official_mm": 451,
+    "fusion_mm": 450.95,
+    "glb_mm": 451.0,
+    "dev_fusion_mm": -0.05,
+    "dev_glb_mm": 0.0,
+    "source": "사양표"
+   },
+   {
+    "item": "바닥~노즐 끝",
+    "official_mm": 230,
+    "fusion_mm": 230.0,
+    "glb_mm": 230.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "갤러리 m02 '230mm'",
+    "note": "그림 숫자는 공식, 해석은 추정"
+   }
+  ]
+ },
+ "max_abs_dev_mm": 0.0,
+ "max_abs_dev_fusion_mm": 0.1,
+ "note": "외관 점수로 치수 편차를 상쇄하지 않는다. 'all' 은 GLB 전체(인쇄 데칼 판 포함). Fusion 에는 데칼이 없어 데칼이 바깥 면이면 Fusion 값이 0.05 mm 작다"
+}

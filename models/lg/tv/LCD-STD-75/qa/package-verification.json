@@ -1,0 +1,34 @@
+{
+ "HouseTwin-LG-TV-LCD-STD-75-web-v01.zip": {
+  "files": 70,
+  "bytes": 6708511,
+  "absolute_path_hits": []
+ },
+ "HouseTwin-LG-TV-LCD-STD-75-source-v01.zip": {
+  "files": 25,
+  "bytes": 1370117,
+  "absolute_path_hits": []
+ },
+ "web_checks": {
+  "manifest_sha256_mismatch": [],
+  "glbs": {
+   "LCD-STD-75-stand": {
+    "external_uris": [],
+    "variants": [
+     "75NU850BES.AKRG",
+     "75QNED8MBES.AKRG"
+    ]
+   },
+   "LCD-STD-75-wall": {
+    "external_uris": [],
+    "variants": [
+     "75NU850BEW.AKRG",
+     "75QNED8MBEW.AKRG",
+     "75QNED65BBW.AKRG"
+    ]
+   }
+  },
+  "index_entry_files_exist": true,
+  "index_variants_in_glb": true
+ }
+}

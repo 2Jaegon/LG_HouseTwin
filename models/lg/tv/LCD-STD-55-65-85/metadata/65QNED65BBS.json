@@ -1,0 +1,57 @@
+{
+ "sku": "65QNED65BBS",
+ "full_code": "65QNED65BBS.AKRG",
+ "model_name": "65QNED65BBA",
+ "family_id": "LCD-STD-55-65-85",
+ "output": "LCD-STD-55-65-85-65-stand",
+ "install_type": "스탠드형",
+ "size_in": 65,
+ "screen_cm": 163,
+ "display": "mini LED",
+ "glb": "web/LCD-STD-55-65-85-65-stand.glb",
+ "variant_name": "65QNED65BBS.AKRG",
+ "variant_index": 2,
+ "material_overrides": {
+  "Logo": "65QNED65BBS.AKRG__logo"
+ },
+ "logo": "lg_qned",
+ "official_url": "https://www.lge.co.kr/tvs/65qned65bba-stand",
+ "checked_at": "2026-12-04",
+ "product_dims_mm": {
+  "without_stand": {
+   "w": 1447,
+   "h": 838,
+   "d": 70.8
+  },
+  "with_stand": {
+   "w": 1447,
+   "h": 901,
+   "d": 269
+  },
+  "source": {
+   "title": "lge.co.kr 상세 페이지 사양표",
+   "url": "https://www.lge.co.kr/tvs/65qned65bba-stand",
+   "checked_at": "2026-12-03"
+  }
+ },
+ "glb_bbox_mm": {
+  "w": 1447,
+  "h": 901,
+  "d": 269
+ },
+ "included_part": "SB-85DO65 (스탠드)",
+ "installation": {
+  "file": "metadata/installation/65QNED65BBS.json",
+  "policy": "결과는 '적합 후보'가 최고. 설치 승인 아님"
+ },
+ "qa": {
+  "appearance_total": 91,
+  "appearance_file": "qa/appearance-score.json",
+  "dimension_file": "qa/dimension-check.json",
+  "install_tests_file": "qa/installation-tests.json",
+  "web_file": "qa/web-check.json"
+ },
+ "notes": [
+  "공식 목록·상세 페이지가 다른 SKU 폴더(md10784845)의 사진을 씀"
+ ]
+}

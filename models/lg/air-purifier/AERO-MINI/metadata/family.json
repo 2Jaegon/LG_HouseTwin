@@ -1,0 +1,52 @@
+{
+ "family_id": "AERO-MINI",
+ "category": "air-purifier",
+ "version": "v01",
+ "install": "floor",
+ "shared_geometry": "위가 좁은 원뿔대 몸체(아래 250 → 위 215, 아래 끝 둥글게 들어감), 아래 절반 흡입 구멍, 윗면 흰 살 그릴(앞쪽 현으로 자름)과 앞 띠 버튼 인쇄. 구멍·살 무늬는 회색조 텍스처 × 흰색",
+ "grouping_evidence": "SKU 1개 그룹. 사양표 250 x 360 x 250·2.8 kg",
+ "outputs": [
+  {
+   "id": "AERO-MINI-floor",
+   "install": "floor",
+   "install_ko": "바닥형(이동형)",
+   "glb": "web/AERO-MINI-floor.glb",
+   "glb_sha256": "0eafb2ea0a3b88cd8f67ddde1011b594f614d6bdda26c48854a4584a124ba3ed",
+   "bytes": 542756,
+   "size_mm_glb": {
+    "x_w": 250.0,
+    "y_h": 360.0,
+    "z_d": 250.0
+   },
+   "bbox_mm": {
+    "w": 250.0,
+    "h": 360.0,
+    "d": 250.0
+   },
+   "bbox_basis": "사양표·설명서 250 x 360 x 250 (가장 넓은 아래 지름 250, 윗면 215 는 갤러리 치수 그림)",
+   "parts": {
+    "Body": "AS076MWHC.AKOR__body_grille",
+    "ButtonPrint": "ap_print_buttons",
+    "Foot": "AS076MWHC.AKOR__body",
+    "Logo": "ap_print_lg_logo",
+    "TopGrille": "AS076MWHC.AKOR__top_slats"
+   },
+   "variants": [
+    {
+     "index": 0,
+     "name": "AS076MWHC.AKOR",
+     "sku": "AS076MWHC",
+     "metadata": "metadata/AS076MWHC.json"
+    }
+   ]
+  }
+ ],
+ "color_roles": [
+  "body",
+  "body_grille",
+  "top_slats"
+ ],
+ "origin": "원점 = bbox 바닥 가운데 = 원통 축 바닥(바닥 받침 밑면 y=0)",
+ "axes": "m, Y 위, 정면 +Z, 배율 1",
+ "loader_note": "HouseTwin viewer.js loadVariant 가 index.json 의 variant(=전체 SKU) 이름으로 KHR_materials_variants 를 고른다 (qa/web-check.json)"
+}

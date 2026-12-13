@@ -1,0 +1,120 @@
+{
+ "checked_at": "2026-12-06",
+ "browser_check": {
+  "result": "GLB 검사로 대신함(통과) — 같은 설치 방식의 브라우저 로더 검사는 BUILTIN-WU523 에서 통과, 편집기 배치는 미실시",
+  "basis": "docs/modeling/water-purifier/NEXT.md 규칙: 브라우저 검수는 새 설치 방식 첫 그룹만(데스크 1, 스탠드 7, 빌트인 9). 같은 파이프라인·같은 variant 방식이라 GLB 구조 검사로 대신",
+  "reference_loader_check": "models/lg/water-purifier/BUILTIN-WU523/qa/web-check.json",
+  "glb_checks": [
+   {
+    "output": "BUILTIN-DUAL-WU9X3-body",
+    "glb": "web/BUILTIN-DUAL-WU9X3-body.glb",
+    "bytes": 144252,
+    "checks": {
+     "size_vs_bbox_mm": {
+      "glb": [
+       170.0,
+       420.0,
+       410.0
+      ],
+      "bbox": [
+       170,
+       420,
+       410
+      ],
+      "pass": true
+     },
+     "origin_bottom_centre": {
+      "min_y_mm": 0,
+      "x_centre_mm": 0.0,
+      "z_centre_mm": 0.0,
+      "pass": true
+     },
+     "variants_are_full_skus_in_order": {
+      "variants": [
+       "WU923AS.AKOR",
+       "WU923ACB.AKOR",
+       "WU823AS.AKOR"
+      ],
+      "pass": true
+     },
+     "no_surface_js_pattern_in_materials": {
+      "materials": [
+       "wp_cap_black",
+       "wp_plinth_grey",
+       "wp_print_body_lg",
+       "wp_shell_silver"
+      ],
+      "pass": true
+     },
+     "no_external_uri_camera_light": {
+      "pass": true
+     }
+    }
+   },
+   {
+    "output": "BUILTIN-DUAL-WU9X3-faucet",
+    "glb": "web/BUILTIN-DUAL-WU9X3-faucet.glb",
+    "bytes": 418396,
+    "checks": {
+     "size_vs_bbox_mm": {
+      "glb": [
+       48.0,
+       264.0,
+       188.0
+      ],
+      "bbox": [
+       48,
+       264,
+       188
+      ],
+      "pass": true
+     },
+     "origin_bottom_centre": {
+      "min_y_mm": 0,
+      "x_centre_mm": 0.0,
+      "z_centre_mm": 0.0,
+      "pass": true
+     },
+     "variants_are_full_skus_in_order": {
+      "variants": [
+       "WU923AS.AKOR",
+       "WU923ACB.AKOR",
+       "WU823AS.AKOR"
+      ],
+      "pass": true
+     },
+     "no_surface_js_pattern_in_materials": {
+      "materials": [
+       "WU823AS.AKOR__faucet",
+       "WU923ACB.AKOR__faucet",
+       "WU923AS.AKOR__faucet",
+       "wp_nozzle",
+       "wp_print_lower_bei",
+       "wp_print_lower_sil",
+       "wp_print_thinq_bei",
+       "wp_print_thinq_sil",
+       "wp_print_top_wu823as",
+       "wp_print_top_wu923acb",
+       "wp_print_top_wu923as"
+      ],
+      "pass": true
+     },
+     "no_external_uri_camera_light": {
+      "pass": true
+     }
+    }
+   }
+  ],
+  "all_pass": true,
+  "editor_placement": {
+   "result": "미실시",
+   "reason": "앱 편집기 배치는 프로젝트 생성에 추가 설치(다운로드)가 필요해 하지 않음"
+  },
+  "not_verified": [
+   "앱 편집기 배치·새로고침 유지",
+   "웹 조명에서의 광택·색 (Blender Cycles 렌더로만 비교)",
+   "index.json 등록(웹개발자 결정)"
+  ],
+  "web_registration": "하지 않음(웹 배포·병합 금지). 제안은 integration/housetwin-index-entry.json"
+ }
+}

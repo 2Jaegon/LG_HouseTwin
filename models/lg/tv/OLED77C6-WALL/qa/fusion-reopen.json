@@ -1,0 +1,141 @@
+{
+ "OLED77C6-wall": {
+  "f3d": {
+   "bodies": {
+    "Screen/Screen": [
+     -854.0,
+     -23.25,
+     9.0,
+     854.0,
+     -21.25,
+     980.5
+    ],
+    "FrontFrame/FrontFrame": [
+     -855.5,
+     -23.25,
+     6.0,
+     855.5,
+     -21.25,
+     982.0
+    ],
+    "Chin/Chin": [
+     -855.5,
+     -23.55,
+     6.0,
+     855.5,
+     -22.75,
+     9.0
+    ],
+    "Housing/Housing": [
+     -855.5,
+     -21.75,
+     6.0,
+     855.5,
+     -15.99,
+     982.0
+    ],
+    "RearPlate/RearPlate": [
+     -571.5,
+     -16.45,
+     6.0,
+     571.5,
+     23.55,
+     629.7
+    ],
+    "PortPanel/PortPanel": [
+     -39.0,
+     10.55,
+     126.0,
+     37.0,
+     11.95,
+     162.0
+    ],
+    "Joystick/Joystick": [
+     -42.8,
+     -21.05,
+     0.0,
+     42.8,
+     -1.85,
+     6.5
+    ]
+   },
+   "parametric": true,
+   "timeline_count": 39,
+   "user_parameters": 6,
+   "attributes": {
+    "front": "-Y (screen side). GLB front +Z",
+    "origin": "bbox bottom centre, bbox depth centre at Y=0",
+    "units": "mm",
+    "family_id": "OLED77C6-WALL",
+    "output": "OLED77C6-wall",
+    "install": "wall",
+    "size_in": "77",
+    "skus": "OLED77C6QW.AKRG"
+   }
+  },
+  "step": {
+   "bodies": {
+    "Screen/본체1": [
+     -854.0,
+     -23.25,
+     9.0,
+     854.0,
+     -21.25,
+     980.5
+    ],
+    "FrontFrame/본체1": [
+     -855.5,
+     -23.25,
+     6.0,
+     855.5,
+     -21.25,
+     982.0
+    ],
+    "Chin/본체1": [
+     -855.5,
+     -23.55,
+     6.0,
+     855.5,
+     -22.75,
+     9.0
+    ],
+    "Housing/본체1": [
+     -855.5,
+     -21.75,
+     6.0,
+     855.5,
+     -15.99,
+     982.0
+    ],
+    "RearPlate/본체1": [
+     -571.5,
+     -16.45,
+     6.0,
+     571.5,
+     23.55,
+     629.7
+    ],
+    "PortPanel/본체1": [
+     -39.0,
+     10.55,
+     126.0,
+     37.0,
+     11.95,
+     162.0
+    ],
+    "Joystick/본체1": [
+     -42.8,
+     -21.05,
+     0.0,
+     42.8,
+     -1.85,
+     6.5
+    ]
+   },
+   "parametric": false,
+   "timeline_count": null,
+   "user_parameters": null,
+   "attributes": {}
+  }
+ }
+}

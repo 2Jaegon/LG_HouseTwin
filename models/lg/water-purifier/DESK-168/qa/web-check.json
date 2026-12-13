@@ -1,0 +1,130 @@
+{
+ "checked_at": "2026-12-05",
+ "browser_check": {
+  "result": "통과(로더 검사, 데스크형 첫 그룹) — 편집기 배치는 미실시",
+  "environment": {
+   "web_source": "origin/jiye de54ff7b 의 apps/web/vendor (three r160, GLTFLoader, meshopt decoder) 를 git show 로 _local/webcheck/wp/ 에 꺼내 정적 서버(127.0.0.1:8771)로 실행. 웹 코드·저장소 수정 없음",
+   "page": "_local/webcheck/wp/check.html: viewer.js loadVariant·loadModel(본체 + companions offset_m) 과 같은 순서(index.json → glb → KHR_materials_variants 선택)로 적재",
+   "temp_only": "임시 index.json 에 이 그룹 5개 키(WD520VHT, WD523VCT, WD520AWB, WD524VHMT, WD323ACB → DESK-168-desk.glb)"
+  },
+  "loader_check": {
+   "three_revision": "160",
+   "results": [
+    {
+     "key": "WD520VHT",
+     "glb": "DESK-168-desk.glb",
+     "variant": "WD520VHT.AKOR",
+     "variant_index": 0,
+     "size_mm": [
+      168,
+      418,
+      485
+     ],
+     "min_mm": [
+      -84,
+      0,
+      -242.5
+     ],
+     "print_material": "wp_print_panel_vht",
+     "bbox_match": true,
+     "origin_ok": true,
+     "pass": true
+    },
+    {
+     "key": "WD523VCT",
+     "glb": "DESK-168-desk.glb",
+     "variant": "WD523VCT.AKOR",
+     "variant_index": 1,
+     "size_mm": [
+      168,
+      418,
+      485
+     ],
+     "min_mm": [
+      -84,
+      0,
+      -242.5
+     ],
+     "print_material": "wp_print_panel_vct",
+     "bbox_match": true,
+     "origin_ok": true,
+     "pass": true
+    },
+    {
+     "key": "WD520AWB",
+     "glb": "DESK-168-desk.glb",
+     "variant": "WD520AWB.AKOR",
+     "variant_index": 2,
+     "size_mm": [
+      168,
+      418,
+      485
+     ],
+     "min_mm": [
+      -84,
+      0,
+      -242.5
+     ],
+     "print_material": "wp_print_panel_awb",
+     "bbox_match": true,
+     "origin_ok": true,
+     "pass": true
+    },
+    {
+     "key": "WD524VHMT",
+     "glb": "DESK-168-desk.glb",
+     "variant": "WD524VHMT.AKOR",
+     "variant_index": 3,
+     "size_mm": [
+      168,
+      418,
+      485
+     ],
+     "min_mm": [
+      -84,
+      0,
+      -242.5
+     ],
+     "print_material": "wp_print_panel_vhmt",
+     "bbox_match": true,
+     "origin_ok": true,
+     "pass": true
+    },
+    {
+     "key": "WD323ACB",
+     "glb": "DESK-168-desk.glb",
+     "variant": "WD323ACB.AKOR",
+     "variant_index": 4,
+     "size_mm": [
+      168,
+      418,
+      485
+     ],
+     "min_mm": [
+      -84,
+      0,
+      -242.5
+     ],
+     "print_material": "wp_print_panel_323",
+     "bbox_match": true,
+     "origin_ok": true,
+     "pass": true
+    }
+   ],
+   "all_pass": true,
+   "screenshot": "_local/work/DESK-168/webcheck-loader.jpg (로컬만)",
+   "notes": "5개 키 모두 크기 = index bbox(168×418×485), 바닥 y=0·x·z 가운데 원점, variant 마다 색 역할 재질과 조작부 인쇄 재질이 바뀜"
+  },
+  "editor_placement": {
+   "result": "미실시",
+   "reason": "앱 편집기 배치는 프로젝트 생성에 usd-core 등 추가 설치(다운로드)가 필요해 TV 때와 같이 하지 않음",
+   "substitute": "qa/glb-inspection.json(원점·축·크기·variant) + qa/installation-tests.json(발만 y=0 접지, bbox·원점)"
+  },
+  "not_verified": [
+   "앱 편집기에서 카운터 위 배치·새로고침 유지",
+   "앱 surface.js·조명에서 광택 조작판이 사진처럼 보이는지 (Blender Cycles 렌더로만 비교)",
+   "index.json 등록(웹개발자 결정)"
+  ],
+  "web_registration": "하지 않음(웹 배포·병합 금지). 제안은 integration/housetwin-index-entry.json"
+ }
+}

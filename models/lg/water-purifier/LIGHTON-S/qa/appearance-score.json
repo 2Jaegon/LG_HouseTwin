@@ -1,0 +1,137 @@
+{
+ "rubric": {
+  "silhouette": 25,
+  "parts": 20,
+  "color": 20,
+  "print": 15,
+  "details": 10,
+  "shading": 10
+ },
+ "scorer": "Claude (AI) 눈 비교 + 같은 카메라 실루엣 차이(XOR). 사람이 한 번 더 봐 주는 것을 권함",
+ "meaning": "외관 비교 점수이며 실물 치수·설치 정확도가 아니다",
+ "render": "최종 GLB 를 Blender Cycles 로 다시 불러와 공식 사진마다 맞춘 핀홀 카메라(metadata/photo-cameras.json)로 렌더 (tools/modeling/water-purifier/blender_render_qa.py)",
+ "skus": {
+  "WD121MCB": {
+   "photos": {
+    "front": "WD121MCB_large-m01.jpg",
+    "side": "WD121MCB_large-m06.jpg",
+    "top": "WD121MCB_large-m07.jpg",
+    "oblique": "WD121MCB_large-m04.jpg"
+   },
+   "renders": [
+    "qa/renders/WD121MCB-front.png",
+    "qa/renders/WD121MCB-side.png",
+    "qa/renders/WD121MCB-top.png",
+    "qa/renders/WD121MCB-oblique.png"
+   ],
+   "compare_images": [
+    "qa/compare/WD121MCB-front-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/WD121MCB-side-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/WD121MCB-top-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/WD121MCB-oblique-compare.jpg (전달 ZIP 에만, 공식 사진 포함)"
+   ],
+   "silhouette_xor_percent": {
+    "front": 1.1,
+    "side": 1.2,
+    "top": 2.4,
+    "oblique": 2.6
+   },
+   "note": "정수전용: 윗면 버튼 조명·용량",
+   "items": {
+    "silhouette": {
+     "score": 23,
+     "max": 25,
+     "reason": "XOR 정면 1.0~1.1%·옆 1.0~1.2%·위 2.4%·사선 2.6%. 사선 사진에서 출수 큐브가 렌더보다 오른쪽·앞으로 조금 더 나와 보임(돌출 62 는 옆·위 사진 추정)"
+    },
+    "parts": {
+     "score": 18,
+     "max": 20,
+     "reason": "본체·베이지 앞판·출수 큐브·크롬 노즐·밑판 있음. 큐브 아래 조명(라이트온 LED)·뒷면 호스 연결부는 없음"
+    },
+    "color": {
+     "score": 19,
+     "max": 20,
+     "reason": "앞판·큐브 베이지, 옆·위 흰색이 사진과 실루엣 칸별 밝기 ±4 안"
+    },
+    "print": {
+     "score": 14,
+     "max": 15,
+     "reason": "윗면 표시창(120 ml)·버튼 글자 배치를 SKU 별로(정수전용 2줄 / 온정 3줄) 다시 그림, 앞면 옅은 LG. 아이콘 단순화"
+    },
+    "details": {
+     "score": 9,
+     "max": 10,
+     "reason": "밑판(앞 12·뒤 11.5 안쪽)·앞판 테두리. 윗면 뒤 왼쪽 작은 표시는 없음"
+    },
+    "shading": {
+     "score": 9,
+     "max": 10,
+     "reason": "흰 배경 조명과 비슷. 윗면이 사진보다 약 5 밝음"
+    }
+   },
+   "total": 92,
+   "pass_90": true
+  },
+  "WD221MCB": {
+   "photos": {
+    "front": "WD221MCB_large-m01.jpg",
+    "side": "WD221MCB_large-m06.jpg",
+    "top": "WD221MCB_large-m07.jpg",
+    "oblique": "WD221MCB_large-m04.jpg"
+   },
+   "renders": [
+    "qa/renders/WD221MCB-front.png",
+    "qa/renders/WD221MCB-side.png",
+    "qa/renders/WD221MCB-top.png",
+    "qa/renders/WD221MCB-oblique.png"
+   ],
+   "compare_images": [
+    "qa/compare/WD221MCB-front-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/WD221MCB-side-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/WD221MCB-top-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/WD221MCB-oblique-compare.jpg (전달 ZIP 에만, 공식 사진 포함)"
+   ],
+   "silhouette_xor_percent": {
+    "front": 1.0,
+    "side": 1.0,
+    "top": 2.4,
+    "oblique": 2.6
+   },
+   "note": "온정: 윗면 정수·맞춤·온수 줄 추가",
+   "items": {
+    "silhouette": {
+     "score": 23,
+     "max": 25,
+     "reason": "XOR 정면 1.0~1.1%·옆 1.0~1.2%·위 2.4%·사선 2.6%. 사선 사진에서 출수 큐브가 렌더보다 오른쪽·앞으로 조금 더 나와 보임(돌출 62 는 옆·위 사진 추정)"
+    },
+    "parts": {
+     "score": 18,
+     "max": 20,
+     "reason": "본체·베이지 앞판·출수 큐브·크롬 노즐·밑판 있음. 큐브 아래 조명(라이트온 LED)·뒷면 호스 연결부는 없음"
+    },
+    "color": {
+     "score": 19,
+     "max": 20,
+     "reason": "앞판·큐브 베이지, 옆·위 흰색이 사진과 실루엣 칸별 밝기 ±4 안"
+    },
+    "print": {
+     "score": 14,
+     "max": 15,
+     "reason": "윗면 표시창(120 ml)·버튼 글자 배치를 SKU 별로(정수전용 2줄 / 온정 3줄) 다시 그림, 앞면 옅은 LG. 아이콘 단순화"
+    },
+    "details": {
+     "score": 9,
+     "max": 10,
+     "reason": "밑판(앞 12·뒤 11.5 안쪽)·앞판 테두리. 윗면 뒤 왼쪽 작은 표시는 없음"
+    },
+    "shading": {
+     "score": 9,
+     "max": 10,
+     "reason": "흰 배경 조명과 비슷. 윗면이 사진보다 약 5 밝음"
+    }
+   },
+   "total": 92,
+   "pass_90": true
+  }
+ }
+}

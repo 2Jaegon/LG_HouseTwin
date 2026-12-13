@@ -1,0 +1,146 @@
+{
+ "package": "HouseTwin-LG-WaterPurifier-WD525-MOVING-web-v01.zip",
+ "version": "v01",
+ "created": "2026-12-05",
+ "family_id": "WD525-MOVING",
+ "sku_count": 1,
+ "glb_count": 1,
+ "skus": [
+  "WD525ACB.AKOR"
+ ],
+ "outputs": {
+  "WD525-MOVING-desk": [
+   "WD525ACB.AKOR"
+  ]
+ },
+ "supported": [
+  "SKU별 색·인쇄 variant (KHR_materials_variants, 이름=전체 SKU)",
+  "원점 = bbox 바닥 가운데, m 단위·Y 위·정면 +Z",
+  "공식 치수·설치 규칙 JSON (출처 포함)"
+ ],
+ "verified": {
+  "appearance_90": {
+   "WD525ACB": 90
+  },
+  "dimension_max_dev_mm": 0.0,
+  "install_tests": "qa/installation-tests.json",
+  "web": "GLB 검사로 대신함(통과) — 같은 설치 방식의 브라우저 로더 검사는 DESK-168 에서 통과, 편집기 배치는 미실시"
+ },
+ "not_verified": [
+  "앱 편집기 배치·새로고침 유지",
+  "웹 조명에서의 광택·색 (Blender Cycles 렌더로만 비교)",
+  "index.json 등록(웹개발자 결정)"
+ ],
+ "files": [
+  {
+   "path": "web/WD525-MOVING-desk.glb",
+   "bytes": 510656,
+   "sha256": "304efde32ad4511a88aa7d4326a4be85bd2cbf9c0bb5c12fcd2e466fd163ac04"
+  },
+  {
+   "path": "metadata/family.json",
+   "bytes": 2513,
+   "sha256": "0721161c13a3833aa412fc54078c72901227c79451632537ffee4bbff9b21ddc"
+  },
+  {
+   "path": "metadata/WD525ACB.json",
+   "bytes": 1426,
+   "sha256": "0adea79205f1a3865fd37327db9f69a3b27c66f71aff8578ed4308d9de107919"
+  },
+  {
+   "path": "metadata/installation/WD525ACB.json",
+   "bytes": 3205,
+   "sha256": "a91e4d0ce9d6fa658e001ae92d48cb5ebb123203b9a3e40ea9d7169b7bd222bc"
+  },
+  {
+   "path": "references/sources.json",
+   "bytes": 1930,
+   "sha256": "fb46a5d1d41848ebc30843e6e597b8ab2c72c8e20da029f9d289e14375426812"
+  },
+  {
+   "path": "integration/housetwin-index-entry.json",
+   "bytes": 722,
+   "sha256": "77f273cb76835b1bb877bf3b0040c503028fe8bedbf1222a0c7cd4c3c97d6cbf"
+  },
+  {
+   "path": "integration/README.md",
+   "bytes": 960,
+   "sha256": "d7aca9861a9c8a8ba207c976bd53f60c6cb337e7fe085f31a3683e5beafe75d8"
+  },
+  {
+   "path": "integration/WEB-DEVELOPER-KO.md",
+   "bytes": 5236,
+   "sha256": "b3fa3d8151a5abf3d8ae2f7238d8c86f256fe66c6f14e4a2de07f446181d888e"
+  },
+  {
+   "path": "qa/appearance-score.json",
+   "bytes": 2757,
+   "sha256": "b9f6b6b3f51f6c6f30a6084ff9b86cf347833c5a1f4c75aeb733cea6429853e7"
+  },
+  {
+   "path": "qa/dimension-check.json",
+   "bytes": 1688,
+   "sha256": "a7ea4f2df7c02ece71e4aa269c1ca092e2592af7c982e2501531360ff0eaacc8"
+  },
+  {
+   "path": "qa/installation-tests.json",
+   "bytes": 9125,
+   "sha256": "0cf46b977170d79a1d76255d959aaf2e68cad9918a64fbfc81a5b39b54e985f3"
+  },
+  {
+   "path": "qa/glb-inspection.json",
+   "bytes": 8107,
+   "sha256": "3ed24baf99936fc6a9d743d6f723d408f346dea193ae94d7bc03bf4b38096afb"
+  },
+  {
+   "path": "qa/web-check.json",
+   "bytes": 2077,
+   "sha256": "0d04ae1258f3f1657c4a336ec365b1d2798c34e48a1f4567ef20e0ed14199944"
+  },
+  {
+   "path": "qa/fusion-reopen.json",
+   "bytes": 3285,
+   "sha256": "d75df00e2a89b217ad96dc2400f9149985a16ed3a7ccdf8c9e31fb8f390724ed"
+  },
+  {
+   "path": "qa/renders/WD525ACB-front.png",
+   "bytes": 295882,
+   "sha256": "46394d551e74823f6c9fdf194ac7817fd33d2935e9650300305bdea509ab9d46"
+  },
+  {
+   "path": "qa/renders/WD525ACB-side.png",
+   "bytes": 375724,
+   "sha256": "be6b0fd63e7c9283471691cefdbe183decb02c768d3347aed3568dcc9103b515"
+  },
+  {
+   "path": "qa/renders/WD525ACB-oblique.png",
+   "bytes": 340171,
+   "sha256": "7f804fb9a69b601911538a2a07b137ee2f74145a8c04e7a9c5cb21bd90369319"
+  },
+  {
+   "path": "qa/compare/WD525ACB-front-compare.jpg",
+   "bytes": 34047,
+   "sha256": "d98db09da9e0f30dba2b3a9a8df765e245ded1c734bd632f965f100663cfa721",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WD525ACB-oblique-compare.jpg",
+   "bytes": 41202,
+   "sha256": "06c7208ad09bf8bd71ab2b89559a99f64b0015d6c661261428dc92effc5737b3",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WD525ACB-side-compare.jpg",
+   "bytes": 44754,
+   "sha256": "e6be3e80c21282dbe2c7318ddb6a53a7f374c53e8d122a912b2814218ecb37b8",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "integration/install_check.py",
+   "bytes": 5424,
+   "sha256": "4a8ba32d7bb10a81b6ebb134a7f60a35b65176d12d63019ceaa9a931a8e267f6",
+   "note": "설치 판정 참고 구현 (Python)"
+  }
+ ],
+ "source_package": "HouseTwin-LG-WaterPurifier-WD525-MOVING-source-v01.zip (편집 원본, 웹 등록에는 필요 없음)"
+}

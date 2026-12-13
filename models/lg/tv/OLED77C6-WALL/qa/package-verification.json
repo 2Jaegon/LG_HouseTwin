@@ -1,0 +1,25 @@
+{
+ "HouseTwin-LG-TV-OLED77C6-WALL-web-v01.zip": {
+  "files": 25,
+  "bytes": 1296169,
+  "absolute_path_hits": []
+ },
+ "HouseTwin-LG-TV-OLED77C6-WALL-source-v01.zip": {
+  "files": 21,
+  "bytes": 401041,
+  "absolute_path_hits": []
+ },
+ "web_checks": {
+  "manifest_sha256_mismatch": [],
+  "glbs": {
+   "OLED77C6-wall": {
+    "external_uris": [],
+    "variants": [
+     "OLED77C6QW.AKRG"
+    ]
+   }
+  },
+  "index_entry_files_exist": true,
+  "index_variants_in_glb": true
+ }
+}

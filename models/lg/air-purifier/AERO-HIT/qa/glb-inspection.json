@@ -1,0 +1,290 @@
+{
+ "AERO-HIT-floor": {
+  "file": "AERO-HIT-floor.glb",
+  "bytes": 611376,
+  "sha256": "267351ac9bd1db8bd172c760de5b1e12cbfa1f910a87e16902ee3b4f46bc0ebf",
+  "extensionsUsed": [
+   "KHR_materials_variants"
+  ],
+  "variants": [
+   "AS105GWJC.AKOR"
+  ],
+  "materials": [
+   {
+    "name": "AS105GWJC.AKOR__body_grille",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.7835378050804138,
+     0.7758222222328186,
+     0.7681511640548706,
+     1
+    ],
+    "textured": true
+   },
+   {
+    "name": "AS105GWJC.AKOR__body",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.7835378050804138,
+     0.7758222222328186,
+     0.7681511640548706,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "ap_print_display",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "ap_print_lg_logo",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "ap_grille_top",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.006995410192757845,
+     0.006995410192757845,
+     0.00802319310605526,
+     1
+    ],
+    "textured": false
+   }
+  ],
+  "images": [
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   },
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   },
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   }
+  ],
+  "nodes": [
+   {
+    "name": "Body",
+    "primitives": [
+     {
+      "material": "AS105GWJC.AKOR__body_grille",
+      "variant_mappings": [
+       {
+        "material": "AS105GWJC.AKOR__body_grille",
+        "variants": [
+         "AS105GWJC.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -119.98,
+      44.0,
+      -120.0
+     ],
+     "max": [
+      120.0,
+      492.0,
+      120.0
+     ]
+    }
+   },
+   {
+    "name": "Display",
+    "primitives": [
+     {
+      "material": "AS105GWJC.AKOR__body",
+      "variant_mappings": [
+       {
+        "material": "AS105GWJC.AKOR__body",
+        "variants": [
+         "AS105GWJC.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -88.78,
+      486.0,
+      -88.8
+     ],
+     "max": [
+      88.8,
+      499.9,
+      88.8
+     ]
+    }
+   },
+   {
+    "name": "DisplayPrint",
+    "primitives": [
+     {
+      "material": "ap_print_display",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -84.8,
+      499.95,
+      -84.8
+     ],
+     "max": [
+      84.8,
+      499.95,
+      84.8
+     ]
+    }
+   },
+   {
+    "name": "Logo",
+    "primitives": [
+     {
+      "material": "ap_print_lg_logo",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -13.97,
+      445.0,
+      119.22
+     ],
+     "max": [
+      13.97,
+      455.0,
+      120.04
+     ]
+    }
+   },
+   {
+    "name": "Neck",
+    "primitives": [
+     {
+      "material": "AS105GWJC.AKOR__body",
+      "variant_mappings": [
+       {
+        "material": "AS105GWJC.AKOR__body",
+        "variants": [
+         "AS105GWJC.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -109.98,
+      11.0,
+      -110.0
+     ],
+     "max": [
+      110.0,
+      46.0,
+      110.0
+     ]
+    }
+   },
+   {
+    "name": "Plate",
+    "primitives": [
+     {
+      "material": "AS105GWJC.AKOR__body",
+      "variant_mappings": [
+       {
+        "material": "AS105GWJC.AKOR__body",
+        "variants": [
+         "AS105GWJC.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -119.98,
+      0,
+      -120.0
+     ],
+     "max": [
+      120.0,
+      12.0,
+      120.0
+     ]
+    }
+   },
+   {
+    "name": "TopGrille",
+    "primitives": [
+     {
+      "material": "ap_grille_top",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -114.0,
+      486.0,
+      -114.0
+     ],
+     "max": [
+      114.0,
+      489.0,
+      114.0
+     ]
+    }
+   }
+  ],
+  "bbox_m": {
+   "min": [
+    -0.11998,
+    0,
+    -0.12
+   ],
+   "max": [
+    0.12,
+    0.49995,
+    0.12004
+   ]
+  },
+  "size_mm": {
+   "x_w": 239.98,
+   "y_h": 499.95,
+   "z_d": 240.04
+  },
+  "cameras": 0,
+  "lights": 0,
+  "warnings": [],
+  "variant_check": {
+   "expected": [
+    "AS105GWJC.AKOR"
+   ],
+   "names_and_order_match": true,
+   "index_of": {
+    "AS105GWJC.AKOR": 0
+   },
+   "every_variant_has_mapping": true,
+   "material_per_variant": {
+    "AS105GWJC.AKOR": [
+     "AS105GWJC.AKOR__body",
+     "AS105GWJC.AKOR__body_grille"
+    ]
+   }
+  }
+ }
+}

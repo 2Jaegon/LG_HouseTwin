@@ -1,0 +1,59 @@
+{
+ "family_id": "WD525-MOVING",
+ "measured_from": [
+  "qa/fusion-reopen.json (F3D 다시 열기, 출력별)",
+  "qa/glb-inspection.json (최종 GLB accessor)"
+ ],
+ "outputs": {
+  "WD525-MOVING-desk": [
+   {
+    "item": "폭 W",
+    "official_mm": 170,
+    "fusion_mm": 170.0,
+    "glb_mm": 170.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 170 x 419 x 550"
+   },
+   {
+    "item": "전체 높이 (조작부 꼭대기)",
+    "official_mm": 460,
+    "fusion_mm": 460.0,
+    "glb_mm": 460.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "설치가이드 사이즈 그림 '높이 460 mm' (기준 모델 WD505ACB)"
+   },
+   {
+    "item": "깊이 D (받침 포함)",
+    "official_mm": 550,
+    "fusion_mm": 550.0,
+    "glb_mm": 550.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표·설치가이드 그림 '두께 550 mm'"
+   },
+   {
+    "item": "몸체 높이 (윗판 윗면)",
+    "official_mm": 419,
+    "fusion_mm": 419.0,
+    "glb_mm": 419.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 높이 419·설치가이드 그림 '높이 419 mm'"
+   },
+   {
+    "item": "몸체 두께",
+    "official_mm": 410,
+    "fusion_mm": 410.0,
+    "glb_mm": 410.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "설치가이드 그림 '두께 410 mm'"
+   }
+  ]
+ },
+ "max_abs_dev_mm": 0.0,
+ "max_abs_dev_fusion_mm": 0.0,
+ "note": "외관 점수로 치수 편차를 상쇄하지 않는다. 'all' 은 GLB 전체(인쇄 데칼 판 포함). Fusion 에는 데칼이 없어 데칼이 바깥 면이면 Fusion 값이 0.05 mm 작다"
+}

@@ -1,0 +1,114 @@
+{
+ "family_id": "LCD-STD-75",
+ "category": "tv",
+ "version": "v01",
+ "shared_geometry": "몸체(화면·앞 테두리·턱·뒷면 덮개·골·가운데 판·아래 띠·단자부·조이스틱)는 다섯 SKU 가 같다. 스탠드형 GLB 에만 양끝 다리. 로고 데칼 재질만 SKU 별 variant",
+ "grouping_evidence": "세 라인 75형 사양표 값 동일(제외 1669×963×72.1, 포함 1669×1026×361, 스탠드 1299×361, VESA 300×300, 22.1 kg), 큰 사진 m04·m05·m06·m07 bbox·옆 단면 골 위치 동일, 스탠드 SB-85DO75·거치대 WB24GCA 동일",
+ "product_source": "lge.co.kr 상세 페이지 사양표 (2026-12-03 조회)",
+ "outputs": [
+  {
+   "id": "LCD-STD-75-stand",
+   "size_in": 75,
+   "install": "stand",
+   "install_ko": "스탠드형",
+   "glb": "web/LCD-STD-75-stand.glb",
+   "glb_sha256": "4cb5d332c07244d01674ce7c5b49391978d76ba844c94615f7e56d6b27bce0e7",
+   "bytes": 87196,
+   "size_mm_glb": {
+    "x_w": 1669.0,
+    "y_h": 1026.0,
+    "z_d": 361.0
+   },
+   "official_bbox_mm": {
+    "w": 1669,
+    "h": 1026,
+    "d": 361
+   },
+   "parts": {
+    "BottomBand": "tv_back",
+    "Chin": "tv_chin",
+    "FrontFrame": "tv_frame",
+    "Housing": "tv_back",
+    "Joystick": "tv_frame",
+    "Logo": "75NU850BES.AKRG__logo",
+    "PortPanel": "tv_port",
+    "RearPlate": "tv_plate",
+    "Ribs": "tv_back",
+    "Screen": "tv_screen",
+    "Stand": "stand_dark"
+   },
+   "variants": [
+    {
+     "index": 0,
+     "name": "75NU850BES.AKRG",
+     "sku": "75NU850BES",
+     "metadata": "metadata/75NU850BES.json"
+    },
+    {
+     "index": 1,
+     "name": "75QNED8MBES.AKRG",
+     "sku": "75QNED8MBES",
+     "metadata": "metadata/75QNED8MBES.json"
+    }
+   ]
+  },
+  {
+   "id": "LCD-STD-75-wall",
+   "size_in": 75,
+   "install": "wall",
+   "install_ko": "벽걸이형",
+   "glb": "web/LCD-STD-75-wall.glb",
+   "glb_sha256": "6e3f6490300201aa6491ef7273ffd036ee16867ba473be20bf37f320639de3bb",
+   "bytes": 73552,
+   "size_mm_glb": {
+    "x_w": 1669.0,
+    "y_h": 963.0,
+    "z_d": 72.15
+   },
+   "official_bbox_mm": {
+    "w": 1669,
+    "h": 963,
+    "d": 72.1
+   },
+   "parts": {
+    "BottomBand": "tv_back",
+    "Chin": "tv_chin",
+    "FrontFrame": "tv_frame",
+    "Housing": "tv_back",
+    "Joystick": "tv_frame",
+    "Logo": "75NU850BEW.AKRG__logo",
+    "PortPanel": "tv_port",
+    "RearPlate": "tv_plate",
+    "Ribs": "tv_back",
+    "Screen": "tv_screen"
+   },
+   "variants": [
+    {
+     "index": 0,
+     "name": "75NU850BEW.AKRG",
+     "sku": "75NU850BEW",
+     "metadata": "metadata/75NU850BEW.json"
+    },
+    {
+     "index": 1,
+     "name": "75QNED8MBEW.AKRG",
+     "sku": "75QNED8MBEW",
+     "metadata": "metadata/75QNED8MBEW.json"
+    },
+    {
+     "index": 2,
+     "name": "75QNED65BBW.AKRG",
+     "sku": "75QNED65BBW",
+     "metadata": "metadata/75QNED65BBW.json"
+    }
+   ]
+  }
+ ],
+ "variant_part": "Logo",
+ "origin": {
+  "stand": "바닥(다리 밑면)의 가운데, 다리 앞뒤 끝 사이 가운데가 z=0",
+  "wall": "본체 아래 끝의 가운데, 몸체 앞(턱)~뒤 가운데 판 사이 가운데가 z=0"
+ },
+ "axes": "m, Y 위, 정면(화면) +Z, 배율 1",
+ "loader_note": "HouseTwin viewer.js loadVariant 가 index.json 의 variant(=전체 SKU) 이름으로 KHR_materials_variants 를 고른다 (qa/web-check.json 로더 검사)"
+}

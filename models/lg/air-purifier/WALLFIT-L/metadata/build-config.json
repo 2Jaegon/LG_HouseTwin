@@ -1,0 +1,465 @@
+{
+ "family_id": "WALLFIT-L",
+ "note": "공기청정기 공용 스크립트가 읽는 설정. 생성: tools/modeling/air-purifier/families/wallfit_l.py",
+ "outputs": [
+  {
+   "id": "WALLFIT-L-stand",
+   "install": "stand",
+   "skus": [
+    "AS356LSAA"
+   ]
+  }
+ ],
+ "skus": [
+  {
+   "sku": "AS356LSAA",
+   "full": "AS356LSAA.AKOR",
+   "color": "카밍 베이지",
+   "photo_model": "AS356LSAA",
+   "photo_views": {
+    "front": "AS356LSAA_f01_2g"
+   },
+   "url": "https://www.lge.co.kr/product/air-purifier/as356lsaa"
+  }
+ ],
+ "materials": {
+  "base": {
+   "ap_leg": {
+    "rgb": [
+     218,
+     220,
+     224
+    ],
+    "rough": 0.28,
+    "metal": 0.85
+   }
+  },
+  "roles": {
+   "body": {
+    "AS356LSAA": {
+     "rgb": [
+      221,
+      216,
+      210
+     ],
+     "rough": 0.45
+    }
+   },
+   "cover": {
+    "AS356LSAA": {
+     "rgb": [
+      221,
+      216,
+      210
+     ],
+     "rough": 0.45,
+     "tex": "perf"
+    }
+   },
+   "vane": {
+    "AS356LSAA": {
+     "rgb": [
+      222,
+      216,
+      208
+     ],
+     "rough": 0.45
+    }
+   },
+   "grille": {
+    "AS356LSAA": {
+     "rgb": [
+      235,
+      235,
+      235
+     ],
+     "rough": 0.5,
+     "tex": "topgrille"
+    }
+   }
+  },
+  "parts": {
+   "Back": "@body",
+   "Band": "@body",
+   "Cover": "@cover",
+   "Vane": "@vane",
+   "Grille": "@grille",
+   "LegL": "ap_leg",
+   "LegR": "ap_leg"
+  },
+  "uv": {
+   "Cover": {
+    "map": "obround",
+    "L": 415.5,
+    "r": 90.0,
+    "tile_mm": [
+     1113.7433388230813,
+     492.0
+    ],
+    "y0": 84.0,
+    "u0": -556.8716694115407
+   },
+   "Grille": {
+    "map": "+y",
+    "tile_mm": [
+     30.0,
+     40
+    ],
+    "y0": 0.0
+   }
+  },
+  "color_basis": "사양표 색상 '카밍 베이지'. 사진 띠 231/225/221, 커버 평균 175, 다리 210 에 렌더 밝기를 맞춘 값이며 공식 색상값이 아님"
+ },
+ "decal_kinds": {
+  "perf": {
+   "size_mm": [
+    1113.7433388230813,
+    492.0
+   ],
+   "px_per_mm": 5,
+   "bg": [
+    255,
+    255,
+    255
+   ],
+   "basis": "f01 정면 타공: 네모 구멍 4.2, 간격 7.1854 x 7.2, 위 띠 아래 18·밑 14 은 구멍 없음. UV = 앞 커버 둘레 길이 한 장(가운데 = 앞), 둘레 155 칸. 텍스처 y = 위에서 mm",
+   "elements": [
+    {
+     "t": "rect",
+     "x0": 0,
+     "y0": 0,
+     "x1": 1113.7433388230813,
+     "y1": 0.8,
+     "rgb": [
+      175,
+      171,
+      166
+     ]
+    },
+    {
+     "t": "holes",
+     "x0": 0,
+     "y0": 18.0,
+     "x1": 1113.7433388230813,
+     "y1": 478.0,
+     "pitch": [
+      7.1854,
+      7.2
+     ],
+     "size": [
+      4.2,
+      4.2
+     ],
+     "shape": "rect",
+     "rgb": [
+      24,
+      22,
+      21
+     ]
+    }
+   ]
+  },
+  "topgrille": {
+   "size_mm": [
+    30.0,
+    40
+   ],
+   "px_per_mm": 20,
+   "bg": [
+    60,
+    60,
+    62
+   ],
+   "basis": "f02~f04 윗면 검은 그릴: 앞뒤로 달리는 살, 간격 약 7.5",
+   "elements": [
+    {
+     "t": "stripes",
+     "x0": 0,
+     "y0": 0,
+     "x1": 30.0,
+     "y1": 40,
+     "pitch": 7.5,
+     "w": 3.375,
+     "dir": "v",
+     "rgb": [
+      18,
+      18,
+      20
+     ]
+    }
+   ]
+  },
+  "lg_logo": {
+   "size_mm": [
+    34,
+    12
+   ],
+   "px_per_mm": 20,
+   "elements": [
+    {
+     "t": "lg",
+     "x": 17,
+     "y": 6,
+     "h": 11,
+     "rgb": [
+      158,
+      153,
+      148
+     ]
+    }
+   ]
+  },
+  "pill": {
+   "size_mm": [
+    178.0,
+    11.0
+   ],
+   "px_per_mm": 20,
+   "basis": "f01 상태표시부: 가는 테두리 가로 막대(꺼진 상태)",
+   "elements": [
+    {
+     "t": "rect",
+     "x0": 1,
+     "y0": 1,
+     "x1": 177.0,
+     "y1": 10.0,
+     "rgb": [
+      196,
+      192,
+      186
+     ],
+     "r": 4.5
+    },
+    {
+     "t": "rect",
+     "x0": 1.6,
+     "y0": 1.6,
+     "x1": 176.4,
+     "y1": 9.4,
+     "rgb": [
+      226,
+      221,
+      215
+     ],
+     "r": 3.9
+    },
+    {
+     "t": "text",
+     "text": "• ≈      UV  ▪   ◦",
+     "x": 89.0,
+     "y": 5.5,
+     "h": 2.2,
+     "rgb": [
+      175,
+      172,
+      168
+     ]
+    }
+   ]
+  }
+ },
+ "decals": [
+  {
+   "name": "Logo",
+   "kind": "lg_logo",
+   "facing": "+z",
+   "center": [
+    -392.0,
+    597.0,
+    89.95
+   ],
+   "size": [
+    34,
+    12
+   ]
+  },
+  {
+   "name": "PillPrint",
+   "kind": "pill",
+   "facing": "+z",
+   "center": [
+    0,
+    587.0,
+    89.95
+   ],
+   "size": [
+    178.0,
+    11.0
+   ]
+  }
+ ],
+ "photos": {
+  "init": {
+   "front": [
+    0,
+    3
+   ]
+  },
+  "el_range": {
+   "front": [
+    -3,
+    15
+   ]
+  },
+  "az_range": {
+   "front": [
+    -0.5,
+    0.5
+   ]
+  },
+  "mask_threshold": 246,
+  "fill_holes": true,
+  "note": "정면 f01 한 장. 좌우 대칭이라 방위 0 으로 묶음. 다리(관)는 직선 토막 원기둥 점으로 맞춤. 타공 커버 사이 면이 배경만큼 밝아 실루엣 안 구멍을 메움(fill_holes)"
+ },
+ "render": {
+  "world": 0.86,
+  "key": 22,
+  "fill": 15,
+  "back": 12,
+  "basis": "정수기 DESK-168 값에서 시작(흰 배경 촬영 사진 밝기에 맞춤)"
+ },
+ "qa": {
+  "dims": [
+   {
+    "output": "WALLFIT-L-stand",
+    "item": "폭 W",
+    "official": 1011.0,
+    "parts": [
+     "Cover",
+     "Band"
+    ],
+    "axis": "x",
+    "source": "사양표 1,011 x 540 x 180 (설명서 1010)"
+   },
+   {
+    "output": "WALLFIT-L-stand",
+    "item": "몸체 높이 H(스탠드 제외)",
+    "official": 540.0,
+    "parts": [
+     "Back",
+     "Cover",
+     "Band"
+    ],
+    "axis": "y",
+    "source": "사양표·설명서 제품 규격"
+   },
+   {
+    "output": "WALLFIT-L-stand",
+    "item": "전체 높이(스탠드 포함)",
+    "official": 624.0,
+    "parts": "all",
+    "axis": "y",
+    "source": "갤러리 치수 그림 540 + 84"
+   },
+   {
+    "output": "WALLFIT-L-stand",
+    "item": "하단 스탠드 높이(몸체 밑면 y)",
+    "official": 84.0,
+    "parts": [
+     "Back",
+     "Cover"
+    ],
+    "axis": "y",
+    "measure": "min",
+    "source": "갤러리 치수 그림 84 mm (다리 윗 가로대는 몸체 밑 안쪽으로 들어가 몸체 밑면 높이로 잼)"
+   },
+   {
+    "output": "WALLFIT-L-stand",
+    "item": "깊이 D",
+    "official": 180.0,
+    "parts": [
+     "Cover",
+     "Back",
+     "Band"
+    ],
+    "axis": "z",
+    "source": "사양표 1,011 x 540 x 180"
+   }
+  ],
+  "floor_parts": [
+   "LegL",
+   "LegR"
+  ]
+ },
+ "installation": {
+  "test_base": {
+   "floor": {
+    "space_w": 1000,
+    "space_d": 1000,
+    "wall_gap": 1200,
+    "top_height": 2300
+   },
+   "stand": {
+    "on_floor": true,
+    "space_w": 1500,
+    "space_d": 500,
+    "side_gap": 1200,
+    "top_height": 2300,
+    "back_gap": 100
+   },
+   "note": "시험용으로 만든 값 (공식값·실측값 아님)"
+  }
+ },
+ "appearance": {
+  "rubric": {
+   "silhouette": 25,
+   "parts": 20,
+   "color": 20,
+   "print": 15,
+   "details": 10,
+   "shading": 10
+  },
+  "rubric_meaning": {
+   "silhouette": "같은 카메라 실루엣·비율 (XOR)",
+   "parts": "주요 부품(몸체·흡입부·토출부·조작부·받침) 형상과 위치",
+   "color": "SKU 색·재질",
+   "print": "조작부·로고 인쇄, 흡입 그릴 무늬",
+   "details": "이음선·링·받침 모서리",
+   "shading": "흰 배경 촬영과 같은 조명·음영"
+  },
+  "common": {
+   "silhouette": [
+    23,
+    "XOR 정면 0.6 %. 넓은 트랙 모양 판형 몸체·위 띠·은색 다리 위치 맞음. 정면 사진 한 장만 비교(옆·뒤는 눈으로 대조)"
+   ],
+   "parts": [
+    18,
+    "위 띠·타공 앞 커버(양끝 감쌈)·민무늬 뒤 몸체·윗면 배출구(그릴·닫힌 풍향 조절기)·하단 스탠드 2개 있음. 뒷면 손잡이 홈·벽걸이 결합부 커버·전원선 수납함은 없음"
+   ],
+   "color": [
+    18,
+    "띠 233/228/222(사진 231/224/220), 커버 평균 174(사진 175), 다리 236(사진 236)"
+   ],
+   "print": [
+    13,
+    "네모 타공(둘레 155 칸), 띠 이음선, LG 로고·상태표시부 막대(꺼진 상태, 단순화)"
+   ],
+   "details": [
+    9,
+    "양끝 반원에서 구멍이 좁아짐, 몸체 밑 둥근 모서리, 다리 위 꺾임 있음. 구멍 깊이는 텍스처"
+   ],
+   "shading": [
+    9,
+    "흰 배경 스튜디오 조명과 비슷"
+   ]
+  },
+  "by_sku": {},
+  "per_sku_note": {}
+ },
+ "package": {
+  "version": "v01",
+  "created": "2026-12-07"
+ },
+ "index_entry": {},
+ "texts": {
+  "shared_geometry": "그룹 10 월핏과 같은 디자인의 2 Fan(폭 1011): 평면 트랙 모양 판형 몸체, 위 띠(LG 로고·상태표시부) + 네모 타공 앞 커버(앞면과 양끝을 감쌈) + 민무늬 뒤 몸체, 윗면 배출구(검은 그릴 + 닫힌 풍향 조절기), 은색 둥근 관 하단 스탠드 2개(뒤집은 U)",
+  "grouping_evidence": "SKU 1개 그룹. 사양표 1,011 x 540 x 180·16.7 kg",
+  "origin": "원점 = bbox 바닥 가운데 = 두 다리 바닥 사이 가운데(y=0)",
+  "coord_note_md": "- GLB 는 하단 스탠드를 끼운 설치 모습입니다(설명서 p8 '반드시 조립'). 몸체 밑면 y = 84 mm, 윗면 y = 624 mm.\n- 사양표 높이 540 은 몸체만입니다. 84 는 갤러리 치수 그림의 스탠드 높이입니다.\n- 폭은 사양표·갤러리 1,011 mm 입니다(설명서 규격 표는 1010 mm).\n- 윗면 풍향 조절기는 닫힌 모습(정면 사진과 같음)입니다.\n",
+  "color_note": "variant 재질 `AS356LSAA.AKOR__body`(띠·뒤 몸체), `__cover`(타공 텍스처), `__vane`(풍향 조절기), `__grille`(윗면 그릴). 공통: ap_leg(은색 다리)",
+  "install_note": "스탠드형: 바닥 직접(단단하고 수평, 턱 없는 곳 — 아니면 부적합), 좌우 1 m 이상(설명서 p21, 미만이면 '확인 필요'), 벽에서 0.1 m 는 성능 시험 조건(p22, 참고값). 놓을 자리 1011 × 180, 위 공간 624",
+  "decide_md": "- 지금 웹에 이 SKU 키가 없습니다(새 키).\n- 폭 1011(사양표·갤러리) vs 1010(설명서) — GLB 는 1011.\n- 좌우 1 m 간격을 배치 경고로 쓸지(설명서 문구는 성능 권장), 벽 0.1 m 는 참고값으로만 둘지.\n- 벽걸이형 옵션 SKU 는 이번 범위 밖입니다.\n",
+  "test_md": "1. 샘플 집 바닥에 AS356LSAA 를 놓고 크기 1.011×0.624×0.180 m, 다리 4 끝만 바닥에 닿는지, LG 로고·상태표시부가 방 쪽(+Z)인지 봅니다.\n2. 뒷면(-Z)을 벽에 붙이고 좌우 1 m 안쪽에 가구를 두어 경고(확인 필요)가 나오는지 봅니다(앱이 규칙을 쓰는 경우).\n",
+  "not_verified_md": "- 앱 편집기 배치·새로고침 유지 (편집기 배치는 추가 설치가 필요해 하지 않음)\n- 웹 조명에서의 베이지 밝기 (Blender 렌더로만 비교)\n- 풍향 조절기 열린 모습, 뒷면 손잡이 홈·벽걸이 결합부 커버·전원선 수납함(평면으로 단순화)\n"
+ }
+}

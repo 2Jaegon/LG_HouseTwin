@@ -1,0 +1,56 @@
+{
+ "family_id": "LIGHTON-S",
+ "category": "water-purifier",
+ "version": "v01",
+ "install": "desk",
+ "shared_geometry": "2개 SKU 같은 몸체(흰 몸체·베이지 앞판·출수 큐브·크롬 노즐·밑판)와 같은 색(카밍 베이지). 윗면 조작부 인쇄만 SKU variant",
+ "grouping_evidence": "사양표 132×358×230 두 SKU 같음, 갤러리 사진 형상 같음. 정수전용(WD121MCB, 4.6 kg)과 온정(WD221MCB, 5.3 kg)은 윗면 버튼 줄 수만 다름",
+ "outputs": [
+  {
+   "id": "LIGHTON-S-desk",
+   "install": "desk",
+   "install_ko": "데스크형(카운터 위)",
+   "glb": "web/LIGHTON-S-desk.glb",
+   "glb_sha256": "3201e52b668c41b781077306f5023342e03e2bcf450bc3508207e4c8e0b097c0",
+   "bytes": 446596,
+   "size_mm_glb": {
+    "x_w": 132.0,
+    "y_h": 358.0,
+    "z_d": 292.0
+   },
+   "bbox_mm": {
+    "w": 132,
+    "h": 358,
+    "d": 292
+   },
+   "bbox_basis": "폭 132·높이 358(사양표, 설치가이드) × 깊이 292 = 본체 230(사양표·설치가이드) + 출수 큐브 돌출 62(사진 추정)",
+   "parts": {
+    "Base": "wp_feet",
+    "Body": "wp_body_white",
+    "FrontLogo": "wp_print_front_logo",
+    "FrontPanel": "wp_front_beige",
+    "Nozzle": "wp_nozzle",
+    "Outlet": "wp_outlet_beige",
+    "TopPrint": "wp_print_top_121"
+   },
+   "variants": [
+    {
+     "index": 0,
+     "name": "WD121MCB.AKOR",
+     "sku": "WD121MCB",
+     "metadata": "metadata/WD121MCB.json"
+    },
+    {
+     "index": 1,
+     "name": "WD221MCB.AKOR",
+     "sku": "WD221MCB",
+     "metadata": "metadata/WD221MCB.json"
+    }
+   ]
+  }
+ ],
+ "color_roles": [],
+ "origin": "원점 = bbox 바닥 가운데(밑판 y=0, x 가운데, 큐브 포함 깊이 292 의 가운데 z=0). 본체 뒷면 z = -146, 본체 앞면 z = +84, 출수 큐브 앞면 z = +146 mm",
+ "axes": "m, Y 위, 정면 +Z, 배율 1",
+ "loader_note": "HouseTwin viewer.js loadVariant 가 index.json 의 variant(=전체 SKU) 이름으로 KHR_materials_variants 를 고른다 (qa/web-check.json)"
+}

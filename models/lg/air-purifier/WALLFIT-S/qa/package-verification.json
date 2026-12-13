@@ -1,0 +1,31 @@
+{
+ "HouseTwin-LG-AirPurifier-WALLFIT-S-web-v01.zip": {
+  "files": 23,
+  "bytes": 1625061,
+  "absolute_path_hits": []
+ },
+ "HouseTwin-LG-AirPurifier-WALLFIT-S-source-v01.zip": {
+  "files": 31,
+  "bytes": 1987390,
+  "absolute_path_hits": []
+ },
+ "web_checks": {
+  "manifest_sha256_mismatch": [],
+  "glbs": {
+   "WALLFIT-S-perf-stand": {
+    "external_uris": [],
+    "variants": [
+     "AS186LSAA.AKOR"
+    ]
+   },
+   "WALLFIT-S-slat-stand": {
+    "external_uris": [],
+    "variants": [
+     "AS185LGAA.AKOR"
+    ]
+   }
+  },
+  "index_entry_files_exist": true,
+  "index_variants_in_glb": true
+ }
+}

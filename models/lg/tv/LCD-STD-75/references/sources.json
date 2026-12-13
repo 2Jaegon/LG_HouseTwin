@@ -1,0 +1,144 @@
+{
+ "family_id": "LCD-STD-75",
+ "checked_at": "2026-12-03",
+ "general": {
+  "PDP": "각 SKU product_url 의 사양표 \"크기/무게\"와 \"구성품\" (2026-12-03 조회)",
+  "manual_search": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=<model_name>&type=manual (판매 코드 ...ES/...EW 로는 결과 0건, model_name 으로 조회)",
+  "local_only": "내려받는 파일은 모두 _local/lge/tv/ (Git 제외)"
+ },
+ "manual_pages": {
+  "75NU850BENA": {
+   "edge": 1,
+   "stand": 1,
+   "wall": 1
+  },
+  "75QNED8MBEA": {
+   "edge": 2,
+   "stand": 3,
+   "wall": 4
+  },
+  "75QNED65BBA": {
+   "edge": 2,
+   "stand": 3,
+   "wall": 4
+  },
+  "basis": "저장한 사용설명서 PDF 에서 '가장자리에 걸치지'·'스탠드로 설치하기'·'벽걸이로 설치하기' 가 있는 쪽 (2026-12-03)"
+ },
+ "skus": [
+  {
+   "sku": "75NU850BES",
+   "full_code": "75NU850BES.AKRG",
+   "model_name": "75NU850BENA",
+   "product_url": "https://www.lge.co.kr/tvs/75nu850bena-stand",
+   "spec_checked_at": "2026-12-03",
+   "user_manual_pdf": {
+    "date": "2026.01.26",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=ruOeMxkPfW2yrOH0G4Mvg"
+   },
+   "install_quick_guide_pdf": {
+    "date": "2026.01.26",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=km1N8PykCsH0JfRAriHQ"
+   },
+   "eguide_html": "http://kr.eguide.lgappstv.com/manual/w26_tv/w26_k14.html",
+   "gallery_dir": "https://www.lge.co.kr/kr/images/tvs/md10799849/gallery/",
+   "photos_used": {
+    "front": "75NU850BENA_large-m04.jpg",
+    "side": "75NU850BENA_large-m05.jpg",
+    "back": "75NU850BENA_large-m06.jpg",
+    "oblique": "75NU850BENA_large-m07.jpg"
+   },
+   "photo_note": "사진은 상세 페이지 갤러리(스탠드형 페이지 사진을 벽걸이형 SKU 에도 씀). 레포에는 넣지 않고 _local/lge/tv/gallery 에만"
+  },
+  {
+   "sku": "75QNED8MBES",
+   "full_code": "75QNED8MBES.AKRG",
+   "model_name": "75QNED8MBEA",
+   "product_url": "https://www.lge.co.kr/tvs/75qned8mbea-stand",
+   "spec_checked_at": "2026-12-03",
+   "user_manual_pdf": {
+    "date": "2026.08.13",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=qehAkEUI9PVyl1E5XYSGwQ"
+   },
+   "install_quick_guide_pdf": null,
+   "eguide_html": "http://kr.eguide.lgappstv.com/manual/w26_tv/w26_k17.html",
+   "gallery_dir": "https://www.lge.co.kr/kr/images/tvs/md10903835/gallery/",
+   "photos_used": {
+    "front": "75QNED8MBEA_large-m04.jpg",
+    "side": "75QNED8MBEA_large-m05.jpg",
+    "back": "75QNED8MBEA_large-m06.jpg",
+    "oblique": "75QNED8MBEA_large-m07.jpg"
+   },
+   "photo_note": "사진은 상세 페이지 갤러리(스탠드형 페이지 사진을 벽걸이형 SKU 에도 씀). 레포에는 넣지 않고 _local/lge/tv/gallery 에만"
+  },
+  {
+   "sku": "75NU850BEW",
+   "full_code": "75NU850BEW.AKRG",
+   "model_name": "75NU850BENA",
+   "product_url": "https://www.lge.co.kr/tvs/75nu850bena-wall",
+   "spec_checked_at": "2026-12-03",
+   "user_manual_pdf": {
+    "date": "2026.01.26",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=ruOeMxkPfW2yrOH0G4Mvg"
+   },
+   "install_quick_guide_pdf": {
+    "date": "2026.01.26",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=km1N8PykCsH0JfRAriHQ"
+   },
+   "eguide_html": "http://kr.eguide.lgappstv.com/manual/w26_tv/w26_k14.html",
+   "gallery_dir": "https://www.lge.co.kr/kr/images/tvs/md10799850/gallery/",
+   "photos_used": {
+    "front": "75NU850BENA_large-m04.jpg",
+    "side": "75NU850BENA_large-m05.jpg",
+    "back": "75NU850BENA_large-m06.jpg",
+    "oblique": "75NU850BENA_large-m07.jpg"
+   },
+   "photo_note": "사진은 상세 페이지 갤러리(스탠드형 페이지 사진을 벽걸이형 SKU 에도 씀). 레포에는 넣지 않고 _local/lge/tv/gallery 에만"
+  },
+  {
+   "sku": "75QNED8MBEW",
+   "full_code": "75QNED8MBEW.AKRG",
+   "model_name": "75QNED8MBEA",
+   "product_url": "https://www.lge.co.kr/tvs/75qned8mbea-wall",
+   "spec_checked_at": "2026-12-03",
+   "user_manual_pdf": {
+    "date": "2026.08.13",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=qehAkEUI9PVyl1E5XYSGwQ"
+   },
+   "install_quick_guide_pdf": null,
+   "eguide_html": "http://kr.eguide.lgappstv.com/manual/w26_tv/w26_k17.html",
+   "gallery_dir": "https://www.lge.co.kr/kr/images/tvs/md10903836/gallery/",
+   "photos_used": {
+    "front": "75QNED8MBEA_large-m04.jpg",
+    "side": "75QNED8MBEA_large-m05.jpg",
+    "back": "75QNED8MBEA_large-m06.jpg",
+    "oblique": "75QNED8MBEA_large-m07.jpg"
+   },
+   "photo_note": "사진은 상세 페이지 갤러리(스탠드형 페이지 사진을 벽걸이형 SKU 에도 씀). 레포에는 넣지 않고 _local/lge/tv/gallery 에만"
+  },
+  {
+   "sku": "75QNED65BBW",
+   "full_code": "75QNED65BBW.AKRG",
+   "model_name": "75QNED65BBA",
+   "product_url": "https://www.lge.co.kr/tvs/75qned65bba-wall",
+   "spec_checked_at": "2026-12-03",
+   "user_manual_pdf": {
+    "date": "2026.02.05",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=CrnmZuLMqjPudJRsksuVQ"
+   },
+   "install_quick_guide_pdf": {
+    "date": "2026.04.01",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=UMihabPXY4GLeAXq1zbw"
+   },
+   "eguide_html": "http://kr.eguide.lgappstv.com/manual/w26_tv/w26_k12.html",
+   "gallery_dir": "https://www.lge.co.kr/kr/images/tvs/md10784844/gallery/",
+   "photos_used": {
+    "front": "75QNED65BBA_large-m04.jpg",
+    "side": "75QNED65BBA_large-m05.jpg",
+    "back": "75QNED65BBA_large-m06.jpg",
+    "oblique": "75QNED65BBA_large-m07.jpg"
+   },
+   "photo_note": "사진은 상세 페이지 갤러리(스탠드형 페이지 사진을 벽걸이형 SKU 에도 씀). 레포에는 넣지 않고 _local/lge/tv/gallery 에만"
+  }
+ ],
+ "local_only": "PDF·사진 원본은 _local/ (Git·ZIP 제외)"
+}

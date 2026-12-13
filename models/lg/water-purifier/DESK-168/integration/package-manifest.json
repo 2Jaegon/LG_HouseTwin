@@ -1,0 +1,385 @@
+{
+ "package": "HouseTwin-LG-WaterPurifier-DESK-168-web-v01.zip",
+ "version": "v01",
+ "created": "2026-12-05",
+ "family_id": "DESK-168",
+ "sku_count": 5,
+ "glb_count": 1,
+ "skus": [
+  "WD520VHT.AKOR",
+  "WD523VCT.AKOR",
+  "WD520AWB.AKOR",
+  "WD524VHMT.AKOR",
+  "WD323ACB.AKOR"
+ ],
+ "outputs": {
+  "DESK-168-desk": [
+   "WD520VHT.AKOR",
+   "WD523VCT.AKOR",
+   "WD520AWB.AKOR",
+   "WD524VHMT.AKOR",
+   "WD323ACB.AKOR"
+  ]
+ },
+ "supported": [
+  "SKU별 색·인쇄 variant (KHR_materials_variants, 이름=전체 SKU)",
+  "원점 = bbox 바닥 가운데, m 단위·Y 위·정면 +Z",
+  "공식 치수·설치 규칙 JSON (출처 포함)"
+ ],
+ "verified": {
+  "appearance_90": {
+   "WD520VHT": 91,
+   "WD523VCT": 91,
+   "WD520AWB": 91,
+   "WD524VHMT": 91,
+   "WD323ACB": 91
+  },
+  "dimension_max_dev_mm": 0.0,
+  "install_tests": "qa/installation-tests.json",
+  "web": "통과(로더 검사, 데스크형 첫 그룹) — 편집기 배치는 미실시"
+ },
+ "not_verified": [
+  "앱 편집기에서 카운터 위 배치·새로고침 유지",
+  "앱 surface.js·조명에서 광택 조작판이 사진처럼 보이는지 (Blender Cycles 렌더로만 비교)",
+  "index.json 등록(웹개발자 결정)"
+ ],
+ "files": [
+  {
+   "path": "web/DESK-168-desk.glb",
+   "bytes": 538784,
+   "sha256": "8e433037f7b4652f7b98a284a0631b97a54934650ca106b176a74c3a57c7f760"
+  },
+  {
+   "path": "metadata/family.json",
+   "bytes": 2723,
+   "sha256": "8e687d1f93e7f2d243e13e4eddb2cd75a680448a3e7f0e549dbef5d792f75adc"
+  },
+  {
+   "path": "metadata/WD520VHT.json",
+   "bytes": 1302,
+   "sha256": "7e90c8625475d0a43892f0b0efbad93b7d7f4671b1bd8f4da96e621457a0dc87"
+  },
+  {
+   "path": "metadata/WD523VCT.json",
+   "bytes": 1294,
+   "sha256": "cf9fd0fdad11e5726dcad1c5c75aaf148482309de1c5548e2ab6c7b55373261f"
+  },
+  {
+   "path": "metadata/WD520AWB.json",
+   "bytes": 1409,
+   "sha256": "444b4500caf0cd28bc1f12ce0b2f238fd63764d856adcd48d1c3413b5e85abae"
+  },
+  {
+   "path": "metadata/WD524VHMT.json",
+   "bytes": 1583,
+   "sha256": "0844f560e03179533e3f6eb4e62af7080a31ea1063468e63fccec6d64aac3c0f"
+  },
+  {
+   "path": "metadata/WD323ACB.json",
+   "bytes": 1392,
+   "sha256": "0e25abf5a3a20942e7a40a732794c3dbf08cfae99596d6f6adc86f6ad01d6684"
+  },
+  {
+   "path": "metadata/installation/WD520VHT.json",
+   "bytes": 3447,
+   "sha256": "efa79152f3eaa874e86029e1520381881e0b4b9071e56e0cf14a93cde3ca3c85"
+  },
+  {
+   "path": "metadata/installation/WD523VCT.json",
+   "bytes": 3447,
+   "sha256": "cd91b8e862c3b8944bb07e199eb9f82a67a11550f13128a4c270476b1159b917"
+  },
+  {
+   "path": "metadata/installation/WD520AWB.json",
+   "bytes": 3447,
+   "sha256": "2fee8c906b6db07d991a9606ffe1136d1e7adf0c8e40ce8d7a5b94dc70622b6f"
+  },
+  {
+   "path": "metadata/installation/WD524VHMT.json",
+   "bytes": 3453,
+   "sha256": "64f5a62c15289090f56ec8ecf0f99c23d64561eeaa45b096941bc892c75d51cd"
+  },
+  {
+   "path": "metadata/installation/WD323ACB.json",
+   "bytes": 3447,
+   "sha256": "c5e1f3388b0b60926f1eecdf5ffd2f8134c028bf6a4139e890d5ad140049bd34"
+  },
+  {
+   "path": "references/sources.json",
+   "bytes": 5104,
+   "sha256": "f568c6ca9c944a38e1f8a83b6150f3cddcf77aeae1380a3d8593898339cd597c"
+  },
+  {
+   "path": "integration/housetwin-index-entry.json",
+   "bytes": 1436,
+   "sha256": "3f1d7389a24231e0d69c37b7847097ab51e03cc428e969ae5be52f504446b5f7"
+  },
+  {
+   "path": "integration/README.md",
+   "bytes": 995,
+   "sha256": "19c1a46b39df8acb2eb8d4383714d5dc64df95bbc839b0ccdd15dc52ed667bfc"
+  },
+  {
+   "path": "integration/WEB-DEVELOPER-KO.md",
+   "bytes": 5804,
+   "sha256": "1e98e9949e4dde9ead8d6f4fd691eed24c1801462beff62fd9f4ac52abc6c1dd"
+  },
+  {
+   "path": "qa/appearance-score.json",
+   "bytes": 11870,
+   "sha256": "60b9db1d0deafedc62604fdab2e549ae0272e2427c6558849d38224899b421ac"
+  },
+  {
+   "path": "qa/dimension-check.json",
+   "bytes": 2380,
+   "sha256": "c0af3f2b0188fad5b783d60958e0f664501920befebad3a18e1f15c377347f65"
+  },
+  {
+   "path": "qa/installation-tests.json",
+   "bytes": 42483,
+   "sha256": "5fc807de7ad041e73c0b6c5e151b3d4c164b1bbf1b98b8f83f6f70af0babb8a2"
+  },
+  {
+   "path": "qa/glb-inspection.json",
+   "bytes": 15565,
+   "sha256": "9ad07f0a62b8cc5d7de13dfa13583b1e4815b69dd56677dd0e8186d9ea882968"
+  },
+  {
+   "path": "qa/web-check.json",
+   "bytes": 3684,
+   "sha256": "1db0bdae4d9256b74d5f07a0d4d81e687a2d28abab80788ec27251785c51b8d6"
+  },
+  {
+   "path": "qa/fusion-reopen.json",
+   "bytes": 3189,
+   "sha256": "1ff65e1678e00c504264abba54a0336b6855e35e1a3a8fc5334f25c29b915dc8"
+  },
+  {
+   "path": "qa/renders/WD520VHT-front.png",
+   "bytes": 300252,
+   "sha256": "5e3db507a8e8bf11697aa75484ebd23097165e11febaa3a79a2e487ba8e09dee"
+  },
+  {
+   "path": "qa/renders/WD520VHT-side.png",
+   "bytes": 382870,
+   "sha256": "91b2fb13973a2950c8335e76a5a4c9a4f399f7ae9b4f8ff54ac61c9745a900a1"
+  },
+  {
+   "path": "qa/renders/WD520VHT-top.png",
+   "bytes": 282539,
+   "sha256": "a02f5445b0aef20cbb7291ed08f597e1f8e9e7f14333660d69e583ce4cdcbcb0"
+  },
+  {
+   "path": "qa/renders/WD520VHT-oblique.png",
+   "bytes": 384387,
+   "sha256": "03105d2fcb3534b5c015c6d3336a38d9023a9a25f183b968aff30590021eb9cc"
+  },
+  {
+   "path": "qa/renders/WD523VCT-front.png",
+   "bytes": 305140,
+   "sha256": "e432b5f02f94e6d8968e5ad4a26aea538403816c45d41de711f30a33554b3e3a"
+  },
+  {
+   "path": "qa/renders/WD523VCT-side.png",
+   "bytes": 385578,
+   "sha256": "02e24762827bb32938f568ccb779d461a011c31050c583ca1848ad05a79fb950"
+  },
+  {
+   "path": "qa/renders/WD523VCT-top.png",
+   "bytes": 286768,
+   "sha256": "a822f7b2d78a27d9d4140b110673e70ebc9c60066eb321f809260a88ada5f6ca"
+  },
+  {
+   "path": "qa/renders/WD523VCT-oblique.png",
+   "bytes": 387079,
+   "sha256": "24ea7604bc262eb872247b48f227102c4800e91967f2d510401f8762f1cee2e0"
+  },
+  {
+   "path": "qa/renders/WD520AWB-front.png",
+   "bytes": 293547,
+   "sha256": "2d23c41c5934c9b8a954b40246ac9e62a8ae098ebd210cc52d3b2bfb111d437c"
+  },
+  {
+   "path": "qa/renders/WD520AWB-side.png",
+   "bytes": 366998,
+   "sha256": "543781ed6cfb5ceeb49dafc85908c75c5138de9d5fbb874c6c21247430fd96bd"
+  },
+  {
+   "path": "qa/renders/WD520AWB-top.png",
+   "bytes": 280319,
+   "sha256": "b8a971cbd72951149c18efe2490533bebc551bd46baebfff4fd07c81f76c9436"
+  },
+  {
+   "path": "qa/renders/WD520AWB-oblique.png",
+   "bytes": 362382,
+   "sha256": "9407239b8d89498b9dc3aba633cc8a6e38ffe75d462449b587543071852d48f1"
+  },
+  {
+   "path": "qa/renders/WD524VHMT-front.png",
+   "bytes": 305351,
+   "sha256": "b92ed0b18076c83f12b4e7e874156d40d2eb82a4164af96be207becbac945aa5"
+  },
+  {
+   "path": "qa/renders/WD524VHMT-side.png",
+   "bytes": 383514,
+   "sha256": "098074f1b3f701ed886c4b6036e5751dda4fc6aca26a175031c562f4a658438c"
+  },
+  {
+   "path": "qa/renders/WD524VHMT-top.png",
+   "bytes": 283278,
+   "sha256": "6554fb7da861da56fceefb9b787d9f3d1903197ce138de1694ce6ee7a9079753"
+  },
+  {
+   "path": "qa/renders/WD524VHMT-oblique.png",
+   "bytes": 385404,
+   "sha256": "23550dbfbe8673af2f04bab973fffd26e16047ed862db49abbfe1af486eb17db"
+  },
+  {
+   "path": "qa/renders/WD323ACB-front.png",
+   "bytes": 300638,
+   "sha256": "d3fe41007fbfa17a436b3c85221690cd9573fc735729ae8cfedb86db21943090"
+  },
+  {
+   "path": "qa/renders/WD323ACB-side.png",
+   "bytes": 367708,
+   "sha256": "d8ac94eb708d78ee101715ad88d3205c7d4a0a57e7d6eaf2bb6e24b0c087e31b"
+  },
+  {
+   "path": "qa/renders/WD323ACB-top.png",
+   "bytes": 286715,
+   "sha256": "75f7e8dd53b6db66575ea84017daf06beee6ff4bb985f4dc94cb1076254779b1"
+  },
+  {
+   "path": "qa/renders/WD323ACB-oblique.png",
+   "bytes": 387396,
+   "sha256": "8b58807fe33e3531ff51ed267651576a0fc50baa780fb63b5302b6922990735e"
+  },
+  {
+   "path": "qa/compare/WD323ACB-front-compare.jpg",
+   "bytes": 28077,
+   "sha256": "ab29cb8cfe3ae16c1b4f1b080ab5042c1da7da554dbb879c7603527294ec3610",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WD323ACB-oblique-compare.jpg",
+   "bytes": 34595,
+   "sha256": "92253e599c796c7f7174daf15f99ba57f3836c618d479fdf248c28b26a8d0fca",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WD323ACB-side-compare.jpg",
+   "bytes": 31176,
+   "sha256": "cc51390ab2b51cbfdd162ed9be91fbb3a581b576726675e0326a150f0a3ad5ae",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WD323ACB-top-compare.jpg",
+   "bytes": 22974,
+   "sha256": "277d6206dfd5e93183ca16266d71b36c473201db80eaed1847d37f3fa14317db",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WD520AWB-front-compare.jpg",
+   "bytes": 28688,
+   "sha256": "92250685f047fb76b0e48dde1c30f7ddec5be86c73f06dcbb2ef702431cac0ed",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WD520AWB-oblique-compare.jpg",
+   "bytes": 32899,
+   "sha256": "6a374a6623f561429f0a39cfe8be864277cf6c6504d6542d6d2b3c854bfa88be",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WD520AWB-side-compare.jpg",
+   "bytes": 29531,
+   "sha256": "bea6521cac5a14aa5669f83312e4ddb688ace2862a59a1008c632f91d15daa17",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WD520AWB-top-compare.jpg",
+   "bytes": 22837,
+   "sha256": "389969b396fd9de90f3aa194d917d82b8637317deacc7f063de6c42fadc00bdd",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WD520VHT-front-compare.jpg",
+   "bytes": 30195,
+   "sha256": "1c7e582cc3bbabe7233d864a45ceb2ee96bd766d2826974f252e63cadba6a2d2",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WD520VHT-oblique-compare.jpg",
+   "bytes": 33956,
+   "sha256": "f498f63237bcb3a6c4d7554606d40490ff9db0aa67ca7f9b13b4cf83ba3b9f62",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WD520VHT-side-compare.jpg",
+   "bytes": 29622,
+   "sha256": "c858bafa9a4d8c467b344e74f34cd5010e79474299f9dd4b0d83ca8d43a7cd7b",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WD520VHT-top-compare.jpg",
+   "bytes": 22929,
+   "sha256": "cf282d336dc3228f5c5ff7bc579282677436a38726fcfc38bcc58a38fc6ca3b7",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WD523VCT-front-compare.jpg",
+   "bytes": 29742,
+   "sha256": "f94fe7752f56b41a5c202a801bb514dd8e92775bfd1b7e8ec4537f7e122c993c",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WD523VCT-oblique-compare.jpg",
+   "bytes": 34638,
+   "sha256": "be8d26f78d0a9601d70cd238f2b48371b1ccd355fe092daa8cc0fe7af091a6c7",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WD523VCT-side-compare.jpg",
+   "bytes": 30875,
+   "sha256": "99c41bf52965158ed64d95b8a42a018b999ef9772a8bee8eba6d9405d1406198",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WD523VCT-top-compare.jpg",
+   "bytes": 23262,
+   "sha256": "49f866978612b1ec49b60e10ed315086513381f4f514b9671c770aa8eee6cfd8",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WD524VHMT-front-compare.jpg",
+   "bytes": 30980,
+   "sha256": "a298bcfad454339f26955bf0386fd86d57510589e9dbd51c15e9303be34b96d8",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WD524VHMT-oblique-compare.jpg",
+   "bytes": 33433,
+   "sha256": "d0924616ddb1d26ac41acda69660105891cc60505fd73650f89b7658c785f35b",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WD524VHMT-side-compare.jpg",
+   "bytes": 29919,
+   "sha256": "189a0ff03fd308a83cf143eb9cbf98bead0ad1878621e8cebbf946458ca9ede4",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WD524VHMT-top-compare.jpg",
+   "bytes": 23166,
+   "sha256": "3f15757c8ce8650f5072763bb3a7e370baf98458a1a09b0d4699b4e3bf0195a2",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "integration/install_check.py",
+   "bytes": 5424,
+   "sha256": "4a8ba32d7bb10a81b6ebb134a7f60a35b65176d12d63019ceaa9a931a8e267f6",
+   "note": "설치 판정 참고 구현 (Python)"
+  }
+ ],
+ "source_package": "HouseTwin-LG-WaterPurifier-DESK-168-source-v01.zip (편집 원본, 웹 등록에는 필요 없음)"
+}

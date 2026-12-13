@@ -1,0 +1,48 @@
+{
+ "family_id": "BEF3ASML-E",
+ "version": "v01",
+ "glb": "web/BEF3ASML-E.glb",
+ "glb_sha256": "7360011c5b8c1b00d44693be96cb17c972856d527ec8a361269e1e93d43703d8",
+ "shared_geometry": "검은 유리 한 장(575×515, 조작부 이음선·색 띠 없음, 모서리 R9.5 사진 추정)·하부 본체·인쇄. 형상·재질은 BEI3ASML-OE(매트라인)와 같고(모서리만 0.5 mm 큼) 화구 표시가 와이드존(경계선 3줄 + 전·후면 + 표시 + 우측 18 cm), 조작부에 WIDE 아이콘이 있다. 두 SKU 모두 매트라인 무광블랙이라 variant 2개가 같은 재질이다. 유리 제작사 마크(SCHOTT CERAN)는 BEI3ASML-OE 처럼 인쇄에서 뺐다",
+ "grouping_evidence": "같은 사용설명서 MFL71922910 규격표 BEF3AMB**·BEF3ASM***(BEF3AS**O*제외) 칸과 BEF3AS**O* 칸(외형 575×515×59·매입 550×470×55·타공 560×480×65·최대 3400 W 같음, WIDE 터보 유무만 다름), 설치 표 같은 칸(BEF3AMB**·BEF3ASM***·BEF3AB****: b 515·c 575, BEF3A*****: d 10·e 65), 케이스 HZ6085AA·HZ6150AA 같은 칸, 각 부 명칭 그림 black_flex_glass.svg 같은 칸, PDP 사양표 크기·타공·글라스(매트라인 글라스)·색상(무광블랙) 같음, 공식 사진 m01·사선·옆·정면이 두 SKU 에서 바이트 동일",
+ "product_mm": {
+  "w": 575,
+  "h": 59,
+  "d": 515,
+  "source": "M910 #topic_34, PDP 사양표"
+ },
+ "mount": {
+  "point": "조리대와 닿는 면(유리 아랫면 = 조리대 윗면)의 가운데. GLB 원점 (0,0,0)",
+  "glb_axes": "m 단위, Y 위, 정면(조작부 쪽) +Z. 배율 1. 추가 단위 변환·축 회전 금지",
+  "above_counter_mm": 4.05,
+  "below_counter_mm": 55,
+  "configs": {
+   "built_in": "원점을 조리대 윗면 높이(앱 base_m)에 둔다. 본체는 조리대 아래로 55 mm 들어간다",
+   "freestanding_case": "케이스(HZ6085AA 85 mm / HZ6150AA 150 mm, M910 #topic_11 'BEF3AMB**, BEF3ASM***, BEF3AB**** 모델에 한함') 윗면이 접촉면이다. 케이스 형상은 이 GLB에 없다 (화면 배치용 높이는 케이스 높이만큼 올리는 추정)"
+  },
+  "basis": "높이 59·매립 깊이 55 는 공식, 위 4.05 는 공식 4 + 인쇄 면 0.05"
+ },
+ "parts": {
+  "CeramicGlass": "BEF3ASMLE.AKOR__glass_finish",
+  "FrontClips": "clip_black",
+  "GlassPrint": "printed_grey",
+  "LowerBody": "case_metal",
+  "Screws": "edge_dark"
+ },
+ "variant_part": "CeramicGlass",
+ "variants": [
+  {
+   "index": 0,
+   "name": "BEF3ASMLE.AKOR",
+   "sku": "BEF3ASMLE",
+   "metadata": "metadata/BEF3ASMLE.json"
+  },
+  {
+   "index": 1,
+   "name": "BEF3ASMLOE.AKOR",
+   "sku": "BEF3ASMLOE",
+   "metadata": "metadata/BEF3ASMLOE.json"
+  }
+ ],
+ "loader_note": "HouseTwin viewer.js loadVariant 가 index.json 의 variant(=전체 SKU) 이름으로 KHR_materials_variants 를 고른다 (qa/web-check.json 에서 확인)"
+}

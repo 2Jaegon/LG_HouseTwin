@@ -1,0 +1,52 @@
+{
+ "models": {
+  "BEI3QEBLOE": {
+   "file": "BEI3QH-E.glb",
+   "variant": "BEI3QEBLOE.AKOR",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 575,
+    "h": 59,
+    "d": 515
+   }
+  },
+  "BEI3QMBLOE": {
+   "file": "BEI3QH-E.glb",
+   "variant": "BEI3QMBLOE.AKOR",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 575,
+    "h": 59,
+    "d": 515
+   }
+  },
+  "BEI3HRBLE": {
+   "file": "BEI3QH-E.glb",
+   "variant": "BEI3HRBLE.AKOR",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 575,
+    "h": 59,
+    "d": 515
+   }
+  },
+  "BEI3HSBLE": {
+   "file": "BEI3QH-E.glb",
+   "variant": "BEI3HSBLE.AKOR",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 575,
+    "h": 59,
+    "d": 515
+   }
+  }
+ },
+ "replaces": {
+  "BEI3QEBLOE": "BEI3QE-QM-b25-5d7e14.glb (기존 전달본) → BEI3QH-E.glb. 키·variant(BEI3QEBLOE.AKOR)·layout·bbox_mm 는 그대로. 기존 BEI3QE-QM-b25-5d7e14.glb 는 BEI3QEBLOE·BEI3QMBLOE 두 키만 쓴다(789b91e 기준)",
+  "BEI3QMBLOE": "BEI3QE-QM-b25-5d7e14.glb (기존 전달본) → BEI3QH-E.glb. 키·variant(BEI3QMBLOE.AKOR)·layout·bbox_mm 는 그대로. 기존 BEI3QE-QM-b25-5d7e14.glb 는 BEI3QEBLOE·BEI3QMBLOE 두 키만 쓴다(789b91e 기준)",
+  "BEI3HRBLE": "BEI3HR-batch08-7a2c05.glb (기존 전달본) → BEI3QH-E.glb. 키·layout·bbox_mm 는 그대로, variant BEI3HRBLE.AKOR 를 새로 넣는다(기존 항목에는 variant 가 없음). 기존 BEI3HR-batch08-7a2c05.glb 는 다른 키가 쓰지 않는다(789b91e 기준)",
+  "BEI3HSBLE": "BEI3HS-batch08-703eb6.glb (기존 전달본) → BEI3QH-E.glb. 키·layout·bbox_mm 는 그대로, variant BEI3HSBLE.AKOR 를 새로 넣는다(기존 항목에는 variant 가 없음). 기존 BEI3HS-batch08-703eb6.glb 는 다른 키가 쓰지 않는다(789b91e 기준)"
+ },
+ "target": "apps/web/models/products/index.json 의 models 안 네 항목만 바꾼다. index.json 전체를 바꾸지 않는다",
+ "glb_copy_to": "apps/web/models/products/BEI3QH-E.glb"
+}

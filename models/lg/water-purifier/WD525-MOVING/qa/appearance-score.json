@@ -1,0 +1,72 @@
+{
+ "rubric": {
+  "silhouette": 25,
+  "parts": 20,
+  "color": 20,
+  "print": 15,
+  "details": 10,
+  "shading": 10
+ },
+ "scorer": "Claude (AI) 눈 비교 + 같은 카메라 실루엣 차이(XOR). 사람이 한 번 더 봐 주는 것을 권함",
+ "meaning": "외관 비교 점수이며 실물 치수·설치 정확도가 아니다",
+ "render": "최종 GLB 를 Blender Cycles 로 다시 불러와 공식 사진마다 맞춘 핀홀 카메라(metadata/photo-cameras.json)로 렌더 (tools/modeling/water-purifier/blender_render_qa.py)",
+ "skus": {
+  "WD525ACB": {
+   "photos": {
+    "front": "WD525ACB_large-m02.jpg",
+    "side": "WD525ACB_large-m09.jpg",
+    "oblique": "WD525ACB_large-m04.jpg"
+   },
+   "renders": [
+    "qa/renders/WD525ACB-front.png",
+    "qa/renders/WD525ACB-side.png",
+    "qa/renders/WD525ACB-oblique.png"
+   ],
+   "compare_images": [
+    "qa/compare/WD525ACB-front-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/WD525ACB-side-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/WD525ACB-oblique-compare.jpg (전달 ZIP 에만, 공식 사진 포함)"
+   ],
+   "silhouette_xor_percent": {
+    "front": 3.1,
+    "side": 2.3,
+    "oblique": 3.2
+   },
+   "note": "무빙 출수탭·로테이션 트레이는 공식 사진 기본 위치",
+   "items": {
+    "silhouette": {
+     "score": 23,
+     "max": 25,
+     "reason": "XOR 정면 3.1%·옆 2.3%·사선 3.2% (사선은 m04. m07 은 같은 형상으로도 폭이 3% 넓게 찍혀 XOR 8.5% 라 m04 로 바꿈)"
+    },
+    "parts": {
+     "score": 18,
+     "max": 20,
+     "reason": "트랙 모양 몸체·검은 윗판(두께 40)·크롬 띠·무빙 띠·출수탭 기둥·기울어진 조작부(꼭대기 460)·노즐·받침·몸체 밑판·발 4개. 조작부가 사진보다 조금 각져 보임"
+    },
+    "color": {
+     "score": 18,
+     "max": 20,
+     "reason": "베이지 몸체 칸별 대부분 ±10 안(뒤 아래 통풍구 칸만 -21). 검은 광택 윗판은 흰 스튜디오 조명이 비쳐 사진(검정)보다 진회색"
+    },
+    "print": {
+     "score": 13,
+     "max": 15,
+     "reason": "조작부 온수·정수·냉수·용량·연속·안심살균 아이콘과 글자, 온도·용량 숫자, 파란 출수 버튼, 윗판 LG·살균 버튼 2개, 받침 홈 16줄·배수 구멍. 아이콘 단순화"
+    },
+    "details": {
+     "score": 9,
+     "max": 10,
+     "reason": "크롬 띠·무빙 띠·옆 이음선 2줄·뒤 아래 둥근 모서리·발. 뒤쪽 아래 통풍구(곡면)는 없음"
+    },
+    "shading": {
+     "score": 9,
+     "max": 10,
+     "reason": "흰 배경 조명과 비슷"
+    }
+   },
+   "total": 90,
+   "pass_90": true
+  }
+ }
+}

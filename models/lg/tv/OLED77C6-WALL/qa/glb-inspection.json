@@ -1,0 +1,307 @@
+{
+ "OLED77C6-wall": {
+  "file": "OLED77C6-wall.glb",
+  "bytes": 41936,
+  "sha256": "469befed369a3b52d770ec5baae5bfd51b4106808c50995f9b612a8681359fa2",
+  "extensionsUsed": [
+   "KHR_materials_clearcoat",
+   "KHR_materials_variants"
+  ],
+  "variants": [
+   "OLED77C6QW.AKRG"
+  ],
+  "materials": [
+   {
+    "name": "tv_chin",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.021219009533524513,
+     0.021219009533524513,
+     0.023153366521000862,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "tv_frame",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.011612244881689548,
+     0.011612244881689548,
+     0.012983032502233982,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "tv_back",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.012983032502233982,
+     0.012983032502233982,
+     0.014443843625485897,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "OLED77C6QW.AKRG__logo",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "tv_port",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.005181516520678997,
+     0.005181516520678997,
+     0.005605391692370176,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "tv_plate",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.011612244881689548,
+     0.011612244881689548,
+     0.012983032502233982,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "tv_screen",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.0030352699104696512,
+     0.0030352699104696512,
+     0.0033465358428657055,
+     1
+    ],
+    "textured": false
+   }
+  ],
+  "images": [
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   }
+  ],
+  "nodes": [
+   {
+    "name": "Chin",
+    "primitives": [
+     {
+      "material": "tv_chin",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -855.5,
+      6.0,
+      22.75
+     ],
+     "max": [
+      855.5,
+      9.0,
+      23.55
+     ]
+    }
+   },
+   {
+    "name": "FrontFrame",
+    "primitives": [
+     {
+      "material": "tv_frame",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -855.5,
+      6.0,
+      21.25
+     ],
+     "max": [
+      855.5,
+      982.0,
+      23.25
+     ]
+    }
+   },
+   {
+    "name": "Housing",
+    "primitives": [
+     {
+      "material": "tv_back",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -855.5,
+      6.0,
+      15.99
+     ],
+     "max": [
+      855.5,
+      982.0,
+      21.75
+     ]
+    }
+   },
+   {
+    "name": "Joystick",
+    "primitives": [
+     {
+      "material": "tv_frame",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -42.8,
+      0,
+      1.85
+     ],
+     "max": [
+      42.8,
+      6.5,
+      21.05
+     ]
+    }
+   },
+   {
+    "name": "Logo",
+    "primitives": [
+     {
+      "material": "OLED77C6QW.AKRG__logo",
+      "variant_mappings": [
+       {
+        "material": "OLED77C6QW.AKRG__logo",
+        "variants": [
+         "OLED77C6QW.AKRG"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -5.0,
+      6.5,
+      23.6
+     ],
+     "max": [
+      5.0,
+      8.5,
+      23.6
+     ]
+    }
+   },
+   {
+    "name": "PortPanel",
+    "primitives": [
+     {
+      "material": "tv_port",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -39.0,
+      126.0,
+      -11.95
+     ],
+     "max": [
+      37.0,
+      162.0,
+      -10.55
+     ]
+    }
+   },
+   {
+    "name": "RearPlate",
+    "primitives": [
+     {
+      "material": "tv_plate",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -571.5,
+      6.0,
+      -23.55
+     ],
+     "max": [
+      571.5,
+      629.7,
+      16.45
+     ]
+    }
+   },
+   {
+    "name": "Screen",
+    "primitives": [
+     {
+      "material": "tv_screen",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -854.0,
+      9.0,
+      21.25
+     ],
+     "max": [
+      854.0,
+      980.5,
+      23.25
+     ]
+    }
+   }
+  ],
+  "bbox_m": {
+   "min": [
+    -0.8555,
+    0,
+    -0.02355
+   ],
+   "max": [
+    0.8555,
+    0.982,
+    0.0236
+   ]
+  },
+  "size_mm": {
+   "x_w": 1711.0,
+   "y_h": 982.0,
+   "z_d": 47.15
+  },
+  "cameras": 0,
+  "lights": 0,
+  "warnings": [],
+  "variant_check": {
+   "expected": [
+    "OLED77C6QW.AKRG"
+   ],
+   "names_and_order_match": true,
+   "index_of": {
+    "OLED77C6QW.AKRG": 0
+   },
+   "every_variant_has_mapping": true,
+   "material_per_variant": {
+    "OLED77C6QW.AKRG": [
+     "OLED77C6QW.AKRG__logo"
+    ]
+   }
+  }
+ }
+}

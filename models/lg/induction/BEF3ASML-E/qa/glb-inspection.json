@@ -1,0 +1,242 @@
+{
+ "file": "BEF3ASML-E.glb",
+ "bytes": 118504,
+ "sha256": "7360011c5b8c1b00d44693be96cb17c972856d527ec8a361269e1e93d43703d8",
+ "extensionsUsed": [
+  "KHR_materials_variants"
+ ],
+ "variants": [
+  "BEF3ASMLE.AKOR",
+  "BEF3ASMLOE.AKOR"
+ ],
+ "materials": [
+  {
+   "name": "BEF3ASMLE.AKOR__glass_finish",
+   "alphaMode": "OPAQUE",
+   "baseColorFactor": [
+    0.006512090563774109,
+    0.006512090563774109,
+    0.006512090563774109,
+    1
+   ],
+   "textured": false
+  },
+  {
+   "name": "BEF3ASMLOE.AKOR__glass_finish",
+   "alphaMode": "OPAQUE",
+   "baseColorFactor": [
+    0.006512090563774109,
+    0.006512090563774109,
+    0.006512090563774109,
+    1
+   ],
+   "textured": false
+  },
+  {
+   "name": "clip_black",
+   "alphaMode": "OPAQUE",
+   "baseColorFactor": [
+    0.011612244881689548,
+    0.011612244881689548,
+    0.012983032502233982,
+    1
+   ],
+   "textured": false
+  },
+  {
+   "name": "printed_grey",
+   "alphaMode": "MASK",
+   "baseColorFactor": null,
+   "textured": true
+  },
+  {
+   "name": "case_metal",
+   "alphaMode": "OPAQUE",
+   "baseColorFactor": [
+    0.672443151473999,
+    0.6795424818992615,
+    0.6938717365264893,
+    1
+   ],
+   "textured": false
+  },
+  {
+   "name": "edge_dark",
+   "alphaMode": "OPAQUE",
+   "baseColorFactor": [
+    0.061246052384376526,
+    0.061246052384376526,
+    0.06480326503515244,
+    1
+   ],
+   "textured": false
+  }
+ ],
+ "images": [
+  {
+   "mimeType": "image/png",
+   "embedded": true,
+   "uri": null
+  }
+ ],
+ "nodes": [
+  {
+   "name": "CeramicGlass",
+   "primitives": [
+    {
+     "material": "BEF3ASMLE.AKOR__glass_finish",
+     "variant_mappings": [
+      {
+       "material": "BEF3ASMLE.AKOR__glass_finish",
+       "variants": [
+        "BEF3ASMLE.AKOR"
+       ]
+      },
+      {
+       "material": "BEF3ASMLOE.AKOR__glass_finish",
+       "variants": [
+        "BEF3ASMLOE.AKOR"
+       ]
+      }
+     ]
+    }
+   ],
+   "bbox_mm": {
+    "min": [
+     -287.5,
+     0,
+     -257.5
+    ],
+    "max": [
+     287.5,
+     4.0,
+     257.5
+    ]
+   }
+  },
+  {
+   "name": "FrontClips",
+   "primitives": [
+    {
+     "material": "clip_black",
+     "variant_mappings": []
+    }
+   ],
+   "bbox_mm": {
+    "min": [
+     -236.0,
+     -8.0,
+     235.0
+    ],
+    "max": [
+     236.0,
+     -2.0,
+     238.0
+    ]
+   }
+  },
+  {
+   "name": "GlassPrint",
+   "primitives": [
+    {
+     "material": "printed_grey",
+     "variant_mappings": []
+    }
+   ],
+   "bbox_mm": {
+    "min": [
+     -287.5,
+     4.05,
+     -257.5
+    ],
+    "max": [
+     287.5,
+     4.05,
+     257.5
+    ]
+   }
+  },
+  {
+   "name": "LowerBody",
+   "primitives": [
+    {
+     "material": "case_metal",
+     "variant_mappings": []
+    }
+   ],
+   "bbox_mm": {
+    "min": [
+     -275.0,
+     -55.0,
+     -235.0
+    ],
+    "max": [
+     275.0,
+     0,
+     235.0
+    ]
+   }
+  },
+  {
+   "name": "Screws",
+   "primitives": [
+    {
+     "material": "edge_dark",
+     "variant_mappings": []
+    }
+   ],
+   "bbox_mm": {
+    "min": [
+     -276.2,
+     -6.0,
+     -201.5
+    ],
+    "max": [
+     276.2,
+     -3.0,
+     236.2
+    ]
+   }
+  }
+ ],
+ "bbox_m": {
+  "min": [
+   -0.2875,
+   -0.055,
+   -0.2575
+  ],
+  "max": [
+   0.2875,
+   0.00405,
+   0.2575
+  ]
+ },
+ "size_mm": {
+  "x_w": 575.0,
+  "y_h": 59.05,
+  "z_d": 515.0
+ },
+ "cameras": 0,
+ "lights": 0,
+ "warnings": [],
+ "variant_check": {
+  "expected": [
+   "BEF3ASMLE.AKOR",
+   "BEF3ASMLOE.AKOR"
+  ],
+  "names_and_order_match": true,
+  "index_of": {
+   "BEF3ASMLE.AKOR": 0,
+   "BEF3ASMLOE.AKOR": 1
+  },
+  "every_variant_has_mapping": true,
+  "material_per_variant": {
+   "BEF3ASMLE.AKOR": [
+    "BEF3ASMLE.AKOR__glass_finish"
+   ],
+   "BEF3ASMLOE.AKOR": [
+    "BEF3ASMLOE.AKOR__glass_finish"
+   ]
+  }
+ }
+}

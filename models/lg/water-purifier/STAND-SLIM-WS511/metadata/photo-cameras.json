@@ -1,0 +1,41 @@
+{
+ "STAND-SLIM-WS511-stand|WS511SH_m01": {
+  "view": "front",
+  "photo": "WS511SH_large-m01.jpg",
+  "image_px": 1500,
+  "az_deg": -1.844,
+  "el_deg": -4.273,
+  "dist_mm": 7764.0,
+  "lens_mm": 197.779,
+  "shift_x": 0.00246,
+  "shift_y": 0.00853,
+  "max_err_px": 4.6,
+  "median_err_px": 0.3
+ },
+ "STAND-SLIM-WS511-stand|WS511SH_m03": {
+  "view": "oblique",
+  "photo": "WS511SH_large-m03.jpg",
+  "image_px": 1500,
+  "az_deg": 15.481,
+  "el_deg": 7.137,
+  "dist_mm": 7697.7,
+  "lens_mm": 190.639,
+  "shift_x": -0.00412,
+  "shift_y": -0.01191,
+  "max_err_px": 97.6,
+  "median_err_px": 3.1
+ },
+ "STAND-SLIM-WS511-stand|WS511SH_m04": {
+  "view": "oblique_l",
+  "photo": "WS511SH_large-m04.jpg",
+  "image_px": 1500,
+  "az_deg": -15.101,
+  "el_deg": 9.399,
+  "dist_mm": 4503.2,
+  "lens_mm": 111.637,
+  "shift_x": 0.00805,
+  "shift_y": -0.01149,
+  "max_err_px": 45.0,
+  "median_err_px": 3.2
+ }
+}

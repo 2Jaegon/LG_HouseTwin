@@ -1,0 +1,52 @@
+{
+ "family_id": "AERO-TOWER",
+ "category": "air-purifier",
+ "version": "v01",
+ "install": "floor",
+ "shared_geometry": "세이프 플레이트(베이지 낮은 원뿔 + 밝은 고리) 위 본체: 진회색 아래 고리, 세로 살 원뿔(아래), 베이지 원뿔(위)이 앞뒤로 뚫린 홈으로 두 날개로 갈라짐, 홈 아래 진한 베이지 조작부(파란 표시 링). 살·조작부 인쇄는 텍스처",
+ "grouping_evidence": "SKU 1개 그룹. 사양표 265 x 1,120 x 265·11.1 kg",
+ "outputs": [
+  {
+   "id": "AERO-TOWER-floor",
+   "install": "floor",
+   "install_ko": "바닥형(이동형)",
+   "glb": "web/AERO-TOWER-floor.glb",
+   "glb_sha256": "6f5273b33759e7245f5cb6b29e1eb7faaf19e7c826b402d3087196f4f13fd8ee",
+   "bytes": 768608,
+   "size_mm_glb": {
+    "x_w": 353.98,
+    "y_h": 1140.0,
+    "z_d": 353.99
+   },
+   "bbox_mm": {
+    "w": 354.0,
+    "h": 1140.0,
+    "d": 354.0
+   },
+   "bbox_basis": "세이프 플레이트를 끼운 설치 모습. 본체 265 x 1120 x 265 = 사양표·설명서, 폭·깊이 354 = 플레이트(추정), 높이 1140 = 본체 + 플레이트 위 20(추정)",
+   "parts": {
+    "BaseRing": "ap_base_dark",
+    "Lower": "FS065PSKA.AKOR__body_slat",
+    "Plate": "ap_plate",
+    "PlateRing": "ap_plate_ring",
+    "TopCap": "ap_trim",
+    "Upper": "FS065PSKA.AKOR__upper"
+   },
+   "variants": [
+    {
+     "index": 0,
+     "name": "FS065PSKA.AKOR",
+     "sku": "FS065PSKA",
+     "metadata": "metadata/FS065PSKA.json"
+    }
+   ]
+  }
+ ],
+ "color_roles": [
+  "body_slat",
+  "upper"
+ ],
+ "origin": "원점 = bbox 바닥 가운데 = 세이프 플레이트 밑면 가운데(y=0)",
+ "axes": "m, Y 위, 정면 +Z, 배율 1",
+ "loader_note": "HouseTwin viewer.js loadVariant 가 index.json 의 variant(=전체 SKU) 이름으로 KHR_materials_variants 를 고른다 (qa/web-check.json)"
+}

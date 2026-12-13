@@ -1,0 +1,19 @@
+{
+ "models": {
+  "BEI3AMB4E": {
+   "file": "BEI3AMB4-E.glb",
+   "variant": "BEI3AMB4E.AKOR",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 575,
+    "h": 59,
+    "d": 515
+   }
+  }
+ },
+ "replaces": {
+  "BEI3AMB4E": "BEI3A-framed-b19-5720fd.glb (기존 전달본) → BEI3AMB4-E.glb. 키·variant(BEI3AMB4E.AKOR)·layout·bbox_mm 는 그대로. 기존 BEI3A-framed-b19-5720fd.glb 는 BEI3ASB4E(이번 대상 밖)가 계속 쓰므로 지우지 않는다"
+ },
+ "target": "apps/web/models/products/index.json 의 models 안 한 항목만 바꾼다. index.json 전체를 바꾸지 않는다",
+ "glb_copy_to": "apps/web/models/products/BEI3AMB4-E.glb"
+}

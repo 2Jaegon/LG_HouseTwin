@@ -1,0 +1,60 @@
+{
+ "rubric": {
+  "silhouette": 30,
+  "burners": 25,
+  "controls_logo": 20,
+  "glass_frame_color": 15,
+  "side_lower": 10
+ },
+ "scorer": "Claude (AI) 눈 비교. 사람이 한 번 더 봐 주는 것을 권함. 90은 경계 통과",
+ "meaning": "외관 비교 점수이며 실물 치수·설치 정확도가 아니다",
+ "render": "최종 GLB를 Blender Cycles로 다시 불러와 렌더 (tools/modeling/induction/blender_render_qa.py)",
+ "skus": {
+  "BEI3AMBLOE": {
+   "photos": {
+    "top": "BEI3AMBLOE large-m01.jpg",
+    "oblique": "BEI3AMBLOE large-m03.jpg",
+    "side": "BEI3AMBLOE large-m04.jpg"
+   },
+   "renders": [
+    "qa/renders/BEI3AMBLOE-top.png",
+    "qa/renders/BEI3AMBLOE-oblique.png",
+    "qa/renders/BEI3AMBLOE-side.png"
+   ],
+   "compare_images": [
+    "qa/compare/BEI3AMBLOE-top-compare.jpg (전달 ZIP에만, 공식 사진 포함)",
+    "qa/compare/BEI3AMBLOE-oblique-compare.jpg (전달 ZIP에만, 공식 사진 포함)",
+    "qa/compare/BEI3AMBLOE-side-compare.jpg (전달 ZIP에만, 공식 사진 포함)"
+   ],
+   "items": {
+    "silhouette": {
+     "score": 28,
+     "max": 30,
+     "reason": "575×515 외곽·둥근 모서리(사진 추정 6.5 mm, 같은 방법으로 렌더·사진 7.2 / 7.1)·두께·하부 본체 비율이 위(m01)·옆(m04) 사진과 맞음. 본체 윗단 플랜지·앞 모서리 작은 부품 일부 생략(-2). 사선 사진 m03 은 렌더 카메라(BEI3AN-E m03 기준)보다 더 돌아간 구도라 사선 비교는 어림"
+    },
+    "burners": {
+     "score": 24,
+     "max": 25,
+     "reason": "화구 표시선 3개(좌후 15·좌전 18·우 21 cm)의 위치·길이와 가로선과 떨어진 위·아래 세로선 모양이 위 사진과 맞음(AMBLOE 사진은 인쇄 전체가 0.99배로 찍혀 맞춤 후 ±0.3 mm). 표시선이 사진보다 조금 굵음(-1)"
+    },
+    "controls_logo": {
+     "score": 17,
+     "max": 20,
+     "reason": "LG 로고·전원·선택 상자 3개·빨간 7세그먼트·끓음 알림 블록(제목·부제·가로선·표시등 3개·0.5L·1.0L·1.5L)·눈금 0~9·터보·타이머 10·자동 감지·일시 낮춤·*잠금·*Wi-Fi·ThinQ·경고 문구 위치와 크기가 사진과 같음. 인쇄 대비(렌더 선 63·68, 글자 65~80 / 사진 선 72·60, 글자 59~99) 맞음. 글자가 사진보다 조금 굵고 LG 심볼 단순화, 유리 제작사 마크(SCHOTT CERAN Miradur) 뺌(-3)"
+    },
+    "glass_frame_color": {
+     "score": 13,
+     "max": 15,
+     "reason": "검은 유리 한 장(이음선 없음). 렌더 유리 중앙값 위 [56,47,56](사진 [54,46,54]) 보랏빛 맞음, 사선 [59,52,59](사진 [71,64,72], 구도 다름). 옆 구도는 렌더 흰 배경이 비스듬히 반사돼 유리가 사진보다 밝고(112 / 64), 사진의 왼쪽 위 밝은 반사 그라데이션이 없음(-2) / 미라듀어 글라스 블랙(보랏빛 반사, PDP '디자인/글라스' 미라듀어): 렌더용 바탕색. 사진(m01) 유리 중앙값이 BEI3QMBLOE(미라듀어)와 비슷하나 보랏빛이 조금 약해(G 가 R·B 보다 약 9 낮음, QM 은 약 11), BEI3QH-E 의 QM 값 [41,17,38]에서 G 를 올림(build-config color_measure)"
+    },
+    "side_lower": {
+     "score": 8,
+     "max": 10,
+     "reason": "오른쪽 옆 환기구 2묶음(13·10)·앞 고정부품·나사 표현이 옆 사진(m04)과 같은 배치. 슬롯이 사진보다 옅고 짧아 보임, 왼쪽 환기구는 오른쪽과 같다고 가정(-2)"
+    }
+   },
+   "total": 90,
+   "pass_90": true
+  }
+ }
+}

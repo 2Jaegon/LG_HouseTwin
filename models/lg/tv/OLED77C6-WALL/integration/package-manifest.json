@@ -1,0 +1,163 @@
+{
+ "package": "HouseTwin-LG-TV-OLED77C6-WALL-web-v01.zip",
+ "version": "v01",
+ "created": "2026-12-04",
+ "family_id": "OLED77C6-WALL",
+ "sku_count": 1,
+ "glb_count": 1,
+ "skus": [
+  "OLED77C6QW.AKRG"
+ ],
+ "outputs": {
+  "OLED77C6-wall": [
+   "OLED77C6QW.AKRG"
+  ]
+ },
+ "supported": [
+  "SKU별 로고 variant (KHR_materials_variants, 이름=전체 SKU)",
+  "스탠드형: 바닥(다리 밑면) 원점, 벽걸이형: 본체 아래 원점·뒷면 = 벽",
+  "m 단위·Y 위·정면 +Z",
+  "공식 치수·설치 규칙 JSON (출처·쪽 번호 포함)"
+ ],
+ "verified": {
+  "appearance_90": {
+   "OLED77C6QW": 90
+  },
+  "dimension_max_dev_mm": 0.05,
+  "install_tests": "qa/installation-tests.json",
+  "web": "GLB 검사로 대신함(통과) — 브라우저 로더 검사는 그룹 1 LCD-STD-75 에서 스탠드형·벽걸이형 모두 통과, 편집기 배치는 미실시"
+ },
+ "not_verified": [
+  "편집기 배치(스탠드 가구 위·벽걸이 벽 부착)는 프로젝트가 있어야 하는데 프로젝트 생성(_new_project/_rebuild)이 worker.converter 에서 pxr(usd-core)을 import 한다. 로컬 Python 에 usd-core·python-multipart 가 없고, 설치는 다운로드라 사용자 승인이 필요해 멈춤",
+  "벽걸이 거치대 형상·벽 돌출 깊이 (공식 자료 없음)",
+  "index.json 키 규칙 (웹개발자 결정)"
+ ],
+ "files": [
+  {
+   "path": "web/OLED77C6-wall.glb",
+   "bytes": 41936,
+   "sha256": "469befed369a3b52d770ec5baae5bfd51b4106808c50995f9b612a8681359fa2"
+  },
+  {
+   "path": "metadata/family.json",
+   "bytes": 1791,
+   "sha256": "cabb29d5ae25a18cc6dac0338aca8f87cec6739da2fe6a88dcd5937077e81252"
+  },
+  {
+   "path": "metadata/OLED77C6QW.json",
+   "bytes": 1592,
+   "sha256": "974d66b9410cf6dbd24166e7c2e3d421e6dcabcb7af8db93857b8bb33d195764"
+  },
+  {
+   "path": "metadata/installation/OLED77C6QW.json",
+   "bytes": 3357,
+   "sha256": "43b920c12e6e383829ffce599278ae35ff1d9082b2b72e0d0eaadcde2d33d7ca"
+  },
+  {
+   "path": "references/sources.json",
+   "bytes": 1833,
+   "sha256": "356886717126b8bd8f68d4d61f594fe31ccecbb686c47d3aed7a63be97e9557c"
+  },
+  {
+   "path": "integration/housetwin-index-entry.json",
+   "bytes": 992,
+   "sha256": "a04f65e00ba956cd0281092e652525429c53c55ce576a2fbbe75866ada635b7c"
+  },
+  {
+   "path": "integration/README.md",
+   "bytes": 932,
+   "sha256": "5540e690566c55e05a02d6aec0cefd0e1f12cb81a2e4e6e7179121a7b0b9f8b9"
+  },
+  {
+   "path": "integration/WEB-DEVELOPER-KO.md",
+   "bytes": 4678,
+   "sha256": "b668049c88c32220f4ace1ea40edc7059cd6c6df7b313a2f0da49861556b9bf4"
+  },
+  {
+   "path": "qa/appearance-score.json",
+   "bytes": 3440,
+   "sha256": "897cd980be64b4e523cbbb720cd7757e19ae5aa41cf65767bb1d4b040f3b530b"
+  },
+  {
+   "path": "qa/dimension-check.json",
+   "bytes": 1947,
+   "sha256": "03e55596c3c7e812430f19bb43c15b803778f7d0b685d289a53407cc1774c226"
+  },
+  {
+   "path": "qa/installation-tests.json",
+   "bytes": 8468,
+   "sha256": "f8d6a2c9cdd07ae54d5f359d7f39143cffca3d50a846832a8897fd9819085ebc"
+  },
+  {
+   "path": "qa/glb-inspection.json",
+   "bytes": 4922,
+   "sha256": "493a5808a039d8480ec6d4b57ad6a19c17ad37b827d3fca8fd1dad2772e4dd90"
+  },
+  {
+   "path": "qa/web-check.json",
+   "bytes": 3157,
+   "sha256": "be53ad00516c43edbdcd957c7258b579f670a771e7f01b1f232ee8dd74e47362"
+  },
+  {
+   "path": "qa/fusion-reopen.json",
+   "bytes": 2149,
+   "sha256": "7baba64456c66f69b318d20130fc5ba35ba7d33b9ad73211e180e8bb9cd2c8cd"
+  },
+  {
+   "path": "qa/renders/OLED77C6QW-front.png",
+   "bytes": 286278,
+   "sha256": "1bd47e762ae2070e7529cb215c2235bb9b98f304fd35db70864037779acb3b90"
+  },
+  {
+   "path": "qa/renders/OLED77C6QW-side.png",
+   "bytes": 183041,
+   "sha256": "cca6b1fb02e13675b7635bc90ca3f1188ce422cf52e25c09a260052dd0a23f04"
+  },
+  {
+   "path": "qa/renders/OLED77C6QW-back.png",
+   "bytes": 280491,
+   "sha256": "40dc45d3c9eb0189507a4944ad981a21b22530064de95c4b9cf44265d00e4c8e"
+  },
+  {
+   "path": "qa/renders/OLED77C6QW-oblique.png",
+   "bytes": 335742,
+   "sha256": "5eac6fd9d3a655ee760908338c30b6de46201d3159a8422eb077a2e620dcfb18"
+  },
+  {
+   "path": "qa/renders/OLED77C6QW-logo.png",
+   "bytes": 109397,
+   "sha256": "a2855bfc57cb83620b0eb75275e8114b7bfb8be3161653d715bfc69d7e6a234f"
+  },
+  {
+   "path": "qa/compare/OLED77C6QW-back-compare.jpg",
+   "bytes": 40022,
+   "sha256": "1068fcbe5a1b09837477e52be52fb12f5b1e9fee3c5d7cd4687b18350ef3b300",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/OLED77C6QW-front-compare.jpg",
+   "bytes": 28578,
+   "sha256": "1f291d92fb29c1b4a51e19e6aafe6e2ae5703242d739bf8484d0400384ebf59b",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/OLED77C6QW-oblique-compare.jpg",
+   "bytes": 30413,
+   "sha256": "8485c2bb778a8a350ad4aec27ce9c157e4467a329d8e667b271e2c707a8ab13f",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/OLED77C6QW-side-compare.jpg",
+   "bytes": 21924,
+   "sha256": "25a6e6fd8008ee25ed13da89fb5aaaac8273e31623199fe3009250eccc4cb36a",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "integration/install_check.py",
+   "bytes": 5211,
+   "sha256": "23e3f281bf278dadc8a9bb0a232a730572d8991edf7573d5811388a397d79efd",
+   "note": "설치 판정 참고 구현 (Python)"
+  }
+ ],
+ "source_package": "HouseTwin-LG-TV-OLED77C6-WALL-source-v01.zip (편집 원본, 웹 등록에는 필요 없음)"
+}

@@ -1,0 +1,44 @@
+{
+ "family_id": "OLED77C6-WALL",
+ "checked_at": "2026-12-04",
+ "general": {
+  "PDP": "각 SKU product_url 의 사양표 \"크기/무게\"와 \"구성품\" (2026-12-03 조회)",
+  "manual_search": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=<model_name>&type=manual (판매 코드 ...ES/...EW 로는 결과 0건, model_name 으로 조회)",
+  "local_only": "내려받는 파일은 모두 _local/lge/tv/ (Git 제외)"
+ },
+ "manual_pages": {
+  "OLED77C6QNA": {
+   "edge": 2,
+   "stand": 3,
+   "wall": 4
+  },
+  "basis": "저장한 사용설명서 PDF 에서 '가장자리에 걸치지'·'스탠드로 설치하기'·'벽걸이로 설치하기' 가 있는 쪽 (2026-12-04)"
+ },
+ "skus": [
+  {
+   "sku": "OLED77C6QW",
+   "full_code": "OLED77C6QW.AKRG",
+   "model_name": "OLED77C6QNA",
+   "product_url": "https://www.lge.co.kr/tvs/oled77c6qna-wall",
+   "spec_checked_at": "2026-12-04",
+   "user_manual_pdf": {
+    "date": "2026.02.02",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=fcVMPCIBRhozqTt7XxxgoA"
+   },
+   "install_quick_guide_pdf": {
+    "date": "2026.02.02",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=rdn5EOubb9RfOkCgAQo1A"
+   },
+   "eguide_html": "http://kr.eguide.lgappstv.com/manual/w26_tv/w26_k05.html",
+   "gallery_dir": "https://www.lge.co.kr/kr/images/tvs/md10770860/gallery/",
+   "photos_used": {
+    "front": "OLED77C6QNA_large-m04.jpg",
+    "side": "OLED77C6QNA_large-m05.jpg",
+    "back": "OLED77C6QNA_large-m06.jpg",
+    "oblique": "OLED77C6QNA_large-m07.jpg"
+   },
+   "photo_note": "사진은 벽걸이형 상세 페이지 갤러리(다른 SKU 폴더 md10770860 사진). 레포에는 넣지 않고 _local/lge/tv/gallery 에만"
+  }
+ ],
+ "local_only": "PDF·사진 원본은 _local/ (Git·ZIP 제외)"
+}

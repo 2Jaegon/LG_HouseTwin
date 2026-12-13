@@ -1,0 +1,62 @@
+{
+ "family_id": "OBJET-M-2T",
+ "category": "air-purifier",
+ "version": "v01",
+ "install": "floor",
+ "shared_geometry": "두 SKU 같은 원통 2단 몸체(받침·아래 단·검은 링·위 단·이음·크림색 클린부스터 닫힌 자세·윗면 토출 그릴·검은 유리 표시부). 세로 살 무늬는 회색조 텍스처 × 살 색",
+ "grouping_evidence": "사양표 377 x 1,100 x 377·무게 20.6 kg 두 SKU 같음, 색상 둘 다 '카밍 베이지'. 갤러리 정면(MA m02·LL m03)·위(m06)·사선 사진 외형이 같음(M7/M5 차이는 필터·UV 살균 등 안쪽)",
+ "outputs": [
+  {
+   "id": "OBJET-M-2T-floor",
+   "install": "floor",
+   "install_ko": "바닥형(이동형)",
+   "glb": "web/OBJET-M-2T-floor.glb",
+   "glb_sha256": "d2ac72d26d714b76d252a09eb6d5919968903cb17314cadf2850cc7ea2bd484b",
+   "bytes": 1100596,
+   "size_mm_glb": {
+    "x_w": 377.0,
+    "y_h": 1100.0,
+    "z_d": 377.0
+   },
+   "bbox_mm": {
+    "w": 377.0,
+    "h": 1100.0,
+    "d": 377.0
+   },
+   "bbox_basis": "사양표·설명서 377 x 1,100 x 377 (클린 부스터 정지 시). 작동 시 높이 1,391 은 만들지 않음(정지 상태 하나)",
+   "parts": {
+    "Band": "ap_black",
+    "BandLed": "ap_print_led",
+    "Base": "ap_base",
+    "Booster": "AS356NSMA.AKOR__booster",
+    "BoosterGrille": "ap_grille_top",
+    "Display": "ap_display_dark",
+    "DisplayPrint": "ap_print_display",
+    "LowerBody": "AS356NSMA.AKOR__body_slat",
+    "Seam": "ap_black",
+    "UpperBody": "AS356NSMA.AKOR__body_slat"
+   },
+   "variants": [
+    {
+     "index": 0,
+     "name": "AS356NSMA.AKOR",
+     "sku": "AS356NSMA",
+     "metadata": "metadata/AS356NSMA.json"
+    },
+    {
+     "index": 1,
+     "name": "AS356NSLL.AKOR",
+     "sku": "AS356NSLL",
+     "metadata": "metadata/AS356NSLL.json"
+    }
+   ]
+  }
+ ],
+ "color_roles": [
+  "body_slat",
+  "booster"
+ ],
+ "origin": "원점 = bbox 바닥 가운데 = 원통 축 바닥(받침 밑면 y=0)",
+ "axes": "m, Y 위, 정면 +Z, 배율 1",
+ "loader_note": "HouseTwin viewer.js loadVariant 가 index.json 의 variant(=전체 SKU) 이름으로 KHR_materials_variants 를 고른다 (qa/web-check.json)"
+}

@@ -1,0 +1,135 @@
+{
+ "package": "HouseTwin-LG-AirPurifier-PLUS-1T-web-v01.zip",
+ "version": "v01",
+ "created": "2026-12-07",
+ "family_id": "PLUS-1T",
+ "sku_count": 1,
+ "glb_count": 1,
+ "skus": [
+  "AS195DWWA.AKOR"
+ ],
+ "outputs": {
+  "PLUS-1T-floor": [
+   "AS195DWWA.AKOR"
+  ]
+ },
+ "supported": [
+  "SKU별 색·인쇄 variant (KHR_materials_variants, 이름=전체 SKU)",
+  "원점 = bbox 바닥 가운데, m 단위·Y 위·정면 +Z",
+  "공식 치수·설치 규칙 JSON (출처 포함)"
+ ],
+ "verified": {
+  "appearance_90": {
+   "AS195DWWA": 90
+  },
+  "dimension_max_dev_mm": 0.04,
+  "install_tests": "qa/installation-tests.json",
+  "web": "GLB 검사로 대신함(통과) — 같은 설치 방식의 브라우저 로더 검사는 PLUS-2T 에서 통과, 편집기 배치는 미실시"
+ },
+ "not_verified": [
+  "앱 편집기 배치·새로고침 유지",
+  "웹 조명에서의 광택·색 (Blender Cycles 렌더로만 비교)",
+  "index.json 등록(웹개발자 결정)"
+ ],
+ "files": [
+  {
+   "path": "web/PLUS-1T-floor.glb",
+   "bytes": 931928,
+   "sha256": "7c10cc8652cce270f51a70b17e5bfac3a335f31af020d669da131ad4b4f8e37e"
+  },
+  {
+   "path": "metadata/family.json",
+   "bytes": 1829,
+   "sha256": "18f4fa35f2a36dbb9a173286434c606d236fe190e590daabebd9f58a12ce66e7"
+  },
+  {
+   "path": "metadata/AS195DWWA.json",
+   "bytes": 1408,
+   "sha256": "fdaf5d09ef065e74d8b88aea2169cc2648e551dc36f0d12bdf65b20e22735585"
+  },
+  {
+   "path": "metadata/installation/AS195DWWA.json",
+   "bytes": 2787,
+   "sha256": "2b7c4a73601859239fb85367a42e92eff998e81fde45043be68977ae034d6f19"
+  },
+  {
+   "path": "references/sources.json",
+   "bytes": 3935,
+   "sha256": "2e43078260e4c599a6b6d87398503cb9f0cc717596224c7ab5dd638e0a57912c"
+  },
+  {
+   "path": "integration/housetwin-index-entry.json",
+   "bytes": 1185,
+   "sha256": "05aa02a4c854416a3ad6404e068fd4822a865b9365bd4917052501d065ef3cea"
+  },
+  {
+   "path": "integration/README.md",
+   "bytes": 900,
+   "sha256": "787be49b9b009c6a3a215dd49fcedba1402174b5905518537c3d720c1c978386"
+  },
+  {
+   "path": "integration/WEB-DEVELOPER-KO.md",
+   "bytes": 4362,
+   "sha256": "d7c7f9c31997abdd676966aecaa357bb534fb6fbd96c776a3c121af6a8ffdb3e"
+  },
+  {
+   "path": "qa/appearance-score.json",
+   "bytes": 2504,
+   "sha256": "124af91a6652f84ad346131fe499c9c36acb230c2e8d11798fb65f24bd8631bc"
+  },
+  {
+   "path": "qa/dimension-check.json",
+   "bytes": 1126,
+   "sha256": "845065895f6f682cff2cd75a4a2f72cf37ce7c708d053ee98bf1007d3bf45c25"
+  },
+  {
+   "path": "qa/installation-tests.json",
+   "bytes": 4986,
+   "sha256": "f1db1b853add64c0ac137402b881c809d92d23c2d5b46c6cb645e0c995da1ae1"
+  },
+  {
+   "path": "qa/glb-inspection.json",
+   "bytes": 5995,
+   "sha256": "d67177eb5b5ff36a2309780491dda663f7c138633a16b793f0bc338d03e532ff"
+  },
+  {
+   "path": "qa/web-check.json",
+   "bytes": 2078,
+   "sha256": "db736de465ffc077952324e4f91693ef3d2998bf49e9168548c45d1112e3668c"
+  },
+  {
+   "path": "qa/fusion-reopen.json",
+   "bytes": 2105,
+   "sha256": "24bd92c0de14ee78f5237c2cb1f075c6d9125289be7441f862064853b3d0b90c"
+  },
+  {
+   "path": "qa/renders/AS195DWWA-front.png",
+   "bytes": 291872,
+   "sha256": "438c9f46d356b2ab391f9a6fe7853d7f28a90a9ee9f26b239fea597bd7800663"
+  },
+  {
+   "path": "qa/renders/AS195DWWA-top.png",
+   "bytes": 358010,
+   "sha256": "2ef9fedeb9d3e92b1f3e9afcb83e449ebdcf895264af59b659a50ce6b9e38a8f"
+  },
+  {
+   "path": "qa/compare/AS195DWWA-front-compare.jpg",
+   "bytes": 51975,
+   "sha256": "b901d56ff35f94b9b7fec61491779629ca63e980f00dcedcc9c157ace7fd1615",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/AS195DWWA-top-compare.jpg",
+   "bytes": 67539,
+   "sha256": "d20ef8d0ba9196d75db3246502f9e9c687ee1815ed4baf0dee7c1ddbe51a1998",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "integration/install_check.py",
+   "bytes": 3903,
+   "sha256": "d580f32d3d69624e8acc5927a2d6e4305ed4cf7eba006581c10a83e943c15646",
+   "note": "설치 판정 참고 구현 (Python)"
+  }
+ ],
+ "source_package": "HouseTwin-LG-AirPurifier-PLUS-1T-source-v01.zip (편집 원본, 웹 등록에는 필요 없음)"
+}

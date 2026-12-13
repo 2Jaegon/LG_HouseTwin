@@ -1,0 +1,124 @@
+{
+ "package": "HouseTwin-LG-AirPurifier-WALLFIT-L-web-v01.zip",
+ "version": "v01",
+ "created": "2026-12-07",
+ "family_id": "WALLFIT-L",
+ "sku_count": 1,
+ "glb_count": 1,
+ "skus": [
+  "AS356LSAA.AKOR"
+ ],
+ "outputs": {
+  "WALLFIT-L-stand": [
+   "AS356LSAA.AKOR"
+  ]
+ },
+ "supported": [
+  "SKU별 색·인쇄 variant (KHR_materials_variants, 이름=전체 SKU)",
+  "원점 = bbox 바닥 가운데, m 단위·Y 위·정면 +Z",
+  "공식 치수·설치 규칙 JSON (출처 포함)"
+ ],
+ "verified": {
+  "appearance_90": {
+   "AS356LSAA": 90
+  },
+  "dimension_max_dev_mm": 0.0,
+  "install_tests": "qa/installation-tests.json",
+  "web": "GLB 검사로 대신함(통과) — 같은 설치 방식의 브라우저 로더 검사는 WALLFIT-S 에서 통과, 편집기 배치는 미실시"
+ },
+ "not_verified": [
+  "앱 편집기 배치·새로고침 유지",
+  "웹 조명에서의 광택·색 (Blender Cycles 렌더로만 비교)",
+  "index.json 등록(웹개발자 결정)"
+ ],
+ "files": [
+  {
+   "path": "web/WALLFIT-L-stand.glb",
+   "bytes": 613580,
+   "sha256": "389d81ab4082ca99803e78aff961fbe864c271f54c21563757ac93ade65fa0a0"
+  },
+  {
+   "path": "metadata/family.json",
+   "bytes": 2052,
+   "sha256": "0224440b326e1b2358feefaeca76a86f1575ed4346a6e990705a40856b78b191"
+  },
+  {
+   "path": "metadata/AS356LSAA.json",
+   "bytes": 1369,
+   "sha256": "d245c7f24685d2c302b57dfd9664eec7286559f86fc44be02ae2336768d5729c"
+  },
+  {
+   "path": "metadata/installation/AS356LSAA.json",
+   "bytes": 3375,
+   "sha256": "7892b3bcce9baaa32f7b1f2370baee951c0e9c5cf3fd90fdaff4a03536b0e16d"
+  },
+  {
+   "path": "references/sources.json",
+   "bytes": 4218,
+   "sha256": "d27c44d8f1776acce067c3c803e80bcf90fb712152257c59dd592ed8b8f2e96e"
+  },
+  {
+   "path": "integration/housetwin-index-entry.json",
+   "bytes": 727,
+   "sha256": "ba9b11ba5a052fc48ce1de066c6267729025f954921fb1de6e186acd24ebec32"
+  },
+  {
+   "path": "integration/README.md",
+   "bytes": 990,
+   "sha256": "679a11985f53a96b5d309aee4dfbe2d65bb1d4727a27f15f81925e0b8ec8be71"
+  },
+  {
+   "path": "integration/WEB-DEVELOPER-KO.md",
+   "bytes": 4574,
+   "sha256": "d2cc8e1523e20c3640aad24c2f27e36089a1a66d388002e2ff1ad134a78fd738"
+  },
+  {
+   "path": "qa/appearance-score.json",
+   "bytes": 2181,
+   "sha256": "923a2b1c61a9a968831b03a4added32e4afd9a69a931e7d92119d3005c444be6"
+  },
+  {
+   "path": "qa/dimension-check.json",
+   "bytes": 1713,
+   "sha256": "56544db24dc60f1d912f3b89028ac6d7b4552c6b850e9925c10e602195fcc738"
+  },
+  {
+   "path": "qa/installation-tests.json",
+   "bytes": 5550,
+   "sha256": "72a64ee3a3bfe024dba98716ef3020f3eb074c72da7824f1029c376b05a0f828"
+  },
+  {
+   "path": "qa/glb-inspection.json",
+   "bytes": 6028,
+   "sha256": "caf5d94b29fa036b620296d36a5b52b56cbc2fa32d8f2c78964f11c7d1adb97a"
+  },
+  {
+   "path": "qa/web-check.json",
+   "bytes": 2051,
+   "sha256": "287339f8362d10f633c9ce84f57423e05682a34418afe52927fc8d8722f33637"
+  },
+  {
+   "path": "qa/fusion-reopen.json",
+   "bytes": 2047,
+   "sha256": "acaefdfb169930de56a0152133e6fcafae0af19e1ffe6b12de17fa7acdba3fa1"
+  },
+  {
+   "path": "qa/renders/AS356LSAA-front.png",
+   "bytes": 537037,
+   "sha256": "ea54e8e1918afe023cdafe067c9fd171ae90f09f77c45ce1558dc0e6e787100d"
+  },
+  {
+   "path": "qa/compare/AS356LSAA-front-compare.jpg",
+   "bytes": 112545,
+   "sha256": "50c8728bc3add5e86df599fd180bc77176b830a0222fb81fd5c63a71e6d38253",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "integration/install_check.py",
+   "bytes": 3903,
+   "sha256": "d580f32d3d69624e8acc5927a2d6e4305ed4cf7eba006581c10a83e943c15646",
+   "note": "설치 판정 참고 구현 (Python)"
+  }
+ ],
+ "source_package": "HouseTwin-LG-AirPurifier-WALLFIT-L-source-v01.zip (편집 원본, 웹 등록에는 필요 없음)"
+}

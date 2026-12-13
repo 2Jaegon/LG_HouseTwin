@@ -1,0 +1,88 @@
+{
+ "status": "제안 (웹개발자 결정 전). index.json 에 아직 반영하지 않음",
+ "key_policy": "키 = SKU 코드(전체 코드에서 접미 뺀 것) = data/catalog/products.json 의 sku 와 같음",
+ "models": {
+  "AS305DWWL": {
+   "file": "PLUS-2T-floor.glb",
+   "variant": "AS305DWWL.AKOR",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 376.0,
+    "h": 1073.0,
+    "d": 376.0
+   }
+  },
+  "AS305DWWA": {
+   "file": "PLUS-2T-floor.glb",
+   "variant": "AS305DWWA.AKOR",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 376.0,
+    "h": 1073.0,
+    "d": 376.0
+   }
+  },
+  "AS235DWSA": {
+   "file": "PLUS-2T-floor.glb",
+   "variant": "AS235DWSA.AKOR",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 376.0,
+    "h": 1073.0,
+    "d": 376.0
+   }
+  }
+ },
+ "replaces_existing_keys": {
+  "AS305DWWL": {
+   "existing_file": "AS305DWWL-reuse-r1-314f02.glb",
+   "existing_bbox_mm": {
+    "w": 376,
+    "h": 1073,
+    "d": 376
+   },
+   "existing_file_used_by": [
+    "AS305DWWL"
+   ],
+   "existing_file_shared_with_other_keys": []
+  },
+  "AS305DWWA": {
+   "existing_file": "AS305-A-b24-125b34.glb",
+   "existing_bbox_mm": {
+    "w": 376,
+    "h": 1073,
+    "d": 376
+   },
+   "existing_file_used_by": [
+    "AS305DWWA"
+   ],
+   "existing_file_shared_with_other_keys": []
+  },
+  "AS235DWSA": {
+   "existing_file": "AS235-285-b31-399545.glb",
+   "existing_bbox_mm": {
+    "w": 376,
+    "h": 1073,
+    "d": 376
+   },
+   "existing_file_used_by": [
+    "AS235DWSA",
+    "AS285DWWA",
+    "AS285DWWC",
+    "AS285DWWD"
+   ],
+   "existing_file_shared_with_other_keys": [
+    "AS285DWWA",
+    "AS285DWWC",
+    "AS285DWWD"
+   ]
+  }
+ },
+ "keep_existing": {
+  "AS285DWWA·AS285DWWC·AS285DWWD": "이번 범위 밖 SKU 가 기존 AS235-285-b31-399545.glb 를 같이 씀 → 그 파일과 세 키는 지우지 말 것(이 GLB 의 variant 에 없음)"
+ },
+ "target": "apps/web/models/products/index.json 의 models 에 위 키만 더하거나(새 키) 바꾼다(replaces_existing_keys). index.json 전체를 바꾸지 않는다",
+ "glb_copy_to": [
+  "apps/web/models/products/PLUS-2T-floor.glb"
+ ]
+}

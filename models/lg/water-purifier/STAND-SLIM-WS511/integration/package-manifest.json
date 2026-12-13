@@ -1,0 +1,146 @@
+{
+ "package": "HouseTwin-LG-WaterPurifier-STAND-SLIM-WS511-web-v01.zip",
+ "version": "v01",
+ "created": "2026-12-05",
+ "family_id": "STAND-SLIM-WS511",
+ "sku_count": 1,
+ "glb_count": 1,
+ "skus": [
+  "WS511SH.AKOR"
+ ],
+ "outputs": {
+  "STAND-SLIM-WS511-stand": [
+   "WS511SH.AKOR"
+  ]
+ },
+ "supported": [
+  "SKU별 색·인쇄 variant (KHR_materials_variants, 이름=전체 SKU)",
+  "원점 = bbox 바닥 가운데, m 단위·Y 위·정면 +Z",
+  "공식 치수·설치 규칙 JSON (출처 포함)"
+ ],
+ "verified": {
+  "appearance_90": {
+   "WS511SH": 90
+  },
+  "dimension_max_dev_mm": 0.0,
+  "install_tests": "qa/installation-tests.json",
+  "web": "통과(로더 검사, 스탠드형 첫 그룹) — 편집기 배치는 미실시"
+ },
+ "not_verified": [
+  "앱 편집기에서 바닥 배치·벽 간격 100~150 mm 스냅",
+  "웹 조명에서 베이지 골 뒤판이 사진처럼 보이는지",
+  "index.json 등록(웹개발자 결정)"
+ ],
+ "files": [
+  {
+   "path": "web/STAND-SLIM-WS511-stand.glb",
+   "bytes": 596888,
+   "sha256": "01bd98ce107a1b12e3d00b3385b4f284cddd565c90cbaea7e27cdd109a04d94e"
+  },
+  {
+   "path": "metadata/family.json",
+   "bytes": 2118,
+   "sha256": "4a677ce51c322dd6e9d78cfb1b8874235238c87f7741933113f44c440cbf69a1"
+  },
+  {
+   "path": "metadata/WS511SH.json",
+   "bytes": 1315,
+   "sha256": "de683cdf6995b862e44c47c505f15aa7f2699af5ec11e3dc9fc62bd83d31062a"
+  },
+  {
+   "path": "metadata/installation/WS511SH.json",
+   "bytes": 2820,
+   "sha256": "349e6120b87573e15f5c4b8fcf7c0a5903d169b144d86d9b7847d7376e84760c"
+  },
+  {
+   "path": "references/sources.json",
+   "bytes": 1935,
+   "sha256": "ef69004efdda4c0cd909840976a7c37f97cf7548d78de89f5fc9e66ed7d3675a"
+  },
+  {
+   "path": "integration/housetwin-index-entry.json",
+   "bytes": 731,
+   "sha256": "3d2387813731a4b7594c245fd9913b1df179e22bea27856bce1f5d8dd9d65d51"
+  },
+  {
+   "path": "integration/README.md",
+   "bytes": 851,
+   "sha256": "3425b284b91700b93753b2d582ee77baaa2e577271fa0746d6ace19aea6cf554"
+  },
+  {
+   "path": "integration/WEB-DEVELOPER-KO.md",
+   "bytes": 4106,
+   "sha256": "a8310b3a72be115d00589c38796859bf71446e3216a37c504a9b205720e1121f"
+  },
+  {
+   "path": "qa/appearance-score.json",
+   "bytes": 2387,
+   "sha256": "13a6c9ca7d6801d426b742c1f7d42a452b2f0c6e6d3e9ccaba1be55bb80bcf1e"
+  },
+  {
+   "path": "qa/dimension-check.json",
+   "bytes": 1079,
+   "sha256": "851aa027014383a0ace6631487c0301db042336317552409663a689528a8078e"
+  },
+  {
+   "path": "qa/installation-tests.json",
+   "bytes": 6624,
+   "sha256": "312328c3af1d0ee44ed4d5b580d06b122639410069d554222026d60f5a4023cc"
+  },
+  {
+   "path": "qa/glb-inspection.json",
+   "bytes": 5929,
+   "sha256": "29da5114fc24aedb061636fd74e89358258fd923dcbacf2e0b4c34dbadedcdc4"
+  },
+  {
+   "path": "qa/web-check.json",
+   "bytes": 2251,
+   "sha256": "c5a39586f24b7152dcff748cdf5d683aa9c136665ee5ab5e821976e069b6a2f1"
+  },
+  {
+   "path": "qa/fusion-reopen.json",
+   "bytes": 2118,
+   "sha256": "a33497c05243e199ee8d63da791d01b1fb599b043586388c867f93ad5536d95a"
+  },
+  {
+   "path": "qa/renders/WS511SH-front.png",
+   "bytes": 273070,
+   "sha256": "4cc74892a142632b790aecd8ba19f1a0e4fc0df43293426b033f43166bc83d00"
+  },
+  {
+   "path": "qa/renders/WS511SH-oblique.png",
+   "bytes": 284630,
+   "sha256": "37fdea4aa0f7fa76ca517e3c646043327e4f117296ebce6c55fe1f50e878866f"
+  },
+  {
+   "path": "qa/renders/WS511SH-oblique_l.png",
+   "bytes": 286553,
+   "sha256": "6673743f0711f7f3f9a0d338ab886f24e74fbf468a952ac66e48d5dd78d6c4c0"
+  },
+  {
+   "path": "qa/compare/WS511SH-front-compare.jpg",
+   "bytes": 25711,
+   "sha256": "84e5de22f219b9b7ea980bcd23a9de049d187a2f306e472a398c3e7ede3c4bbf",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WS511SH-oblique-compare.jpg",
+   "bytes": 28546,
+   "sha256": "98a7362157ea4b061fb72272f539d5d5b65c06d5ea3f9b61e068981148d2b3b7",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WS511SH-oblique_l-compare.jpg",
+   "bytes": 28431,
+   "sha256": "99e8b6e9839d2b236e470d4d0a25127ca38cb65854a516742141c3e404c3a27a",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "integration/install_check.py",
+   "bytes": 5424,
+   "sha256": "4a8ba32d7bb10a81b6ebb134a7f60a35b65176d12d63019ceaa9a931a8e267f6",
+   "note": "설치 판정 참고 구현 (Python)"
+  }
+ ],
+ "source_package": "HouseTwin-LG-WaterPurifier-STAND-SLIM-WS511-source-v01.zip (편집 원본, 웹 등록에는 필요 없음)"
+}

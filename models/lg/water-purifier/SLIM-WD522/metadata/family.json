@@ -1,0 +1,55 @@
+{
+ "family_id": "SLIM-WD522",
+ "category": "water-purifier",
+ "version": "v01",
+ "install": "desk",
+ "shared_geometry": "SKU 1개(WD522MH). L자 몸체(머리가 아래 몸체보다 91 mm 앞으로), 검은 유리 조작판·흰 띠, 출수판·노즐, 물받이, 발 4개, 옆 통풍구·앞면 세로 골은 데칼",
+ "grouping_evidence": "슬림맞춤 132×363×451 (LIGHTON-CH 와 폭·높이 같지만 모양이 달라 새로 측정). 같은 모양 색상 카드 WD522MC·WD522MN 은 이번 대상 밖",
+ "outputs": [
+  {
+   "id": "SLIM-WD522-desk",
+   "install": "desk",
+   "install_ko": "데스크형(카운터 위)",
+   "glb": "web/SLIM-WD522-desk.glb",
+   "glb_sha256": "1961b0bee98134875e0645b12bbe8e31e54fa57e708cccbfed1dbbba434677b6",
+   "bytes": 488692,
+   "size_mm_glb": {
+    "x_w": 132.0,
+    "y_h": 363.0,
+    "z_d": 451.0
+   },
+   "bbox_mm": {
+    "w": 132,
+    "h": 363,
+    "d": 451
+   },
+   "bbox_basis": "폭 132·높이 363·깊이 451 모두 사양표 (m11 옆 사진 비례 451.5 로 머리 포함 전체 깊이임을 확인)",
+   "parts": {
+    "Body": "wp_body_white",
+    "Feet": "wp_feet",
+    "Nozzle": "wp_nozzle",
+    "Outlet": "wp_chrome",
+    "Panel": "wp_panel_black",
+    "PanelPrint": "wp_print_panel",
+    "Ribs": "wp_print_ribs",
+    "StripIcon": "wp_print_strip_icon",
+    "Tray": "wp_tray",
+    "TrayHole": "wp_print_tray_hole",
+    "VentsL": "wp_print_vents",
+    "VentsR": "wp_print_vents"
+   },
+   "variants": [
+    {
+     "index": 0,
+     "name": "WD522MH.AKOR",
+     "sku": "WD522MH",
+     "metadata": "metadata/WD522MH.json"
+    }
+   ]
+  }
+ ],
+ "color_roles": [],
+ "origin": "원점 = bbox 바닥 가운데(발 밑면 y=0, x 가운데, 깊이 451 의 가운데 z=0). 몸체 뒷면 z = -225.5, 아래 몸체 앞면 z = +134.5, 조작판 앞면 z = +225.5 mm",
+ "axes": "m, Y 위, 정면 +Z, 배율 1",
+ "loader_note": "HouseTwin viewer.js loadVariant 가 index.json 의 variant(=전체 SKU) 이름으로 KHR_materials_variants 를 고른다 (qa/web-check.json)"
+}

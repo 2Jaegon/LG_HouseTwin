@@ -1,0 +1,48 @@
+{
+ "sku": "AS195DWWA",
+ "full_code": "AS195DWWA.AKOR",
+ "name": "LG 퓨리케어 AI 360˚ 공기청정기 플러스",
+ "color": "크리미스노우",
+ "category_sub": "360˚ 공기청정기",
+ "family_id": "PLUS-1T",
+ "install": "floor",
+ "output": "PLUS-1T-floor",
+ "glb": "web/PLUS-1T-floor.glb",
+ "variant_name": "AS195DWWA.AKOR",
+ "variant_index": 0,
+ "official_url": "https://www.lge.co.kr/product/air-purifier/as195dwwa",
+ "checked_at": "2026-12-07",
+ "official_spec": {
+  "body_mm": {
+   "w": 343.0,
+   "h": 587.0,
+   "d": 343.0
+  },
+  "weight_kg": 11.1,
+  "features": {
+   "청정 사용 면적 (㎡)": "61.2",
+   "색상": "크리미스노우",
+   "먼지 입자 크기 표시": "PM 1.0 / 2.5 / 10",
+   "필터 인식 센서": "O",
+   "공기청정 필터": "360˚ 탈취청정 V2 X 1EA"
+  },
+  "source": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)', '제품무게 (kg)' (2026-12-07 조회)"
+ },
+ "glb_bbox_mm": {
+  "w": 343.0,
+  "h": 587.0,
+  "d": 343.0
+ },
+ "installation": {
+  "file": "metadata/installation/AS195DWWA.json",
+  "policy": "결과는 '적합 후보'가 최고. 설치 승인 아님"
+ },
+ "qa": {
+  "appearance_total": 90,
+  "appearance_file": "qa/appearance-score.json",
+  "dimension_file": "qa/dimension-check.json",
+  "install_tests_file": "qa/installation-tests.json",
+  "web_file": "qa/web-check.json"
+ },
+ "notes": []
+}

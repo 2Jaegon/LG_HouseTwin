@@ -1,0 +1,296 @@
+{
+ "file": "BEI3QK-OE.glb",
+ "bytes": 106940,
+ "sha256": "d1c3099e081783acafce9373945f14865bbbb42df32b533ce94defc271e14cfe",
+ "extensionsUsed": [
+  "KHR_materials_clearcoat",
+  "KHR_materials_variants"
+ ],
+ "variants": [
+  "BEI3QKBLOE.AKOR",
+  "BEI3QKHLOE.AKOR"
+ ],
+ "materials": [
+  {
+   "name": "glass_white",
+   "alphaMode": "OPAQUE",
+   "baseColorFactor": [
+    0.9215818643569946,
+    0.9215818643569946,
+    0.9215818643569946,
+    1
+   ],
+   "textured": false
+  },
+  {
+   "name": "BEI3QKBLOE.AKOR__control_finish",
+   "alphaMode": "OPAQUE",
+   "baseColorFactor": [
+    0.8307698965072632,
+    0.7991027235984802,
+    0.7758222222328186,
+    1
+   ],
+   "textured": false
+  },
+  {
+   "name": "BEI3QKHLOE.AKOR__control_finish",
+   "alphaMode": "OPAQUE",
+   "baseColorFactor": [
+    0.8468732237815857,
+    0.8713670969009399,
+    0.8468732237815857,
+    1
+   ],
+   "textured": false
+  },
+  {
+   "name": "edge_dark",
+   "alphaMode": "OPAQUE",
+   "baseColorFactor": [
+    0.061246052384376526,
+    0.061246052384376526,
+    0.06480326503515244,
+    1
+   ],
+   "textured": false
+  },
+  {
+   "name": "clip_black",
+   "alphaMode": "OPAQUE",
+   "baseColorFactor": [
+    0.011612244881689548,
+    0.011612244881689548,
+    0.012983032502233982,
+    1
+   ],
+   "textured": false
+  },
+  {
+   "name": "printed_grey",
+   "alphaMode": "MASK",
+   "baseColorFactor": null,
+   "textured": true
+  },
+  {
+   "name": "case_metal",
+   "alphaMode": "OPAQUE",
+   "baseColorFactor": [
+    0.672443151473999,
+    0.6795424818992615,
+    0.6938717365264893,
+    1
+   ],
+   "textured": false
+  }
+ ],
+ "images": [
+  {
+   "mimeType": "image/png",
+   "embedded": true,
+   "uri": null
+  }
+ ],
+ "nodes": [
+  {
+   "name": "CeramicGlass",
+   "primitives": [
+    {
+     "material": "glass_white",
+     "variant_mappings": []
+    }
+   ],
+   "bbox_mm": {
+    "min": [
+     -290.0,
+     0,
+     -260.0
+    ],
+    "max": [
+     290.0,
+     4.0,
+     181.3
+    ]
+   }
+  },
+  {
+   "name": "ControlGlass",
+   "primitives": [
+    {
+     "material": "BEI3QKBLOE.AKOR__control_finish",
+     "variant_mappings": [
+      {
+       "material": "BEI3QKBLOE.AKOR__control_finish",
+       "variants": [
+        "BEI3QKBLOE.AKOR"
+       ]
+      },
+      {
+       "material": "BEI3QKHLOE.AKOR__control_finish",
+       "variants": [
+        "BEI3QKHLOE.AKOR"
+       ]
+      }
+     ]
+    }
+   ],
+   "bbox_mm": {
+    "min": [
+     -290.0,
+     0,
+     183.7
+    ],
+    "max": [
+     290.0,
+     4.0,
+     260.0
+    ]
+   }
+  },
+  {
+   "name": "ControlSeam",
+   "primitives": [
+    {
+     "material": "edge_dark",
+     "variant_mappings": []
+    }
+   ],
+   "bbox_mm": {
+    "min": [
+     -290.0,
+     0,
+     181.3
+    ],
+    "max": [
+     290.0,
+     4.0,
+     183.7
+    ]
+   }
+  },
+  {
+   "name": "FrontClips",
+   "primitives": [
+    {
+     "material": "clip_black",
+     "variant_mappings": []
+    }
+   ],
+   "bbox_mm": {
+    "min": [
+     -236.0,
+     -8.0,
+     235.0
+    ],
+    "max": [
+     236.0,
+     -2.0,
+     238.0
+    ]
+   }
+  },
+  {
+   "name": "GlassPrint",
+   "primitives": [
+    {
+     "material": "printed_grey",
+     "variant_mappings": []
+    }
+   ],
+   "bbox_mm": {
+    "min": [
+     -290.0,
+     4.05,
+     -260.0
+    ],
+    "max": [
+     290.0,
+     4.05,
+     260.0
+    ]
+   }
+  },
+  {
+   "name": "LowerBody",
+   "primitives": [
+    {
+     "material": "case_metal",
+     "variant_mappings": []
+    }
+   ],
+   "bbox_mm": {
+    "min": [
+     -275.0,
+     -55.0,
+     -235.0
+    ],
+    "max": [
+     275.0,
+     0,
+     235.0
+    ]
+   }
+  },
+  {
+   "name": "Screws",
+   "primitives": [
+    {
+     "material": "edge_dark",
+     "variant_mappings": []
+    }
+   ],
+   "bbox_mm": {
+    "min": [
+     -276.2,
+     -6.0,
+     -201.5
+    ],
+    "max": [
+     276.2,
+     -3.0,
+     236.2
+    ]
+   }
+  }
+ ],
+ "bbox_m": {
+  "min": [
+   -0.29,
+   -0.055,
+   -0.26
+  ],
+  "max": [
+   0.29,
+   0.00405,
+   0.26
+  ]
+ },
+ "size_mm": {
+  "x_w": 580.0,
+  "y_h": 59.05,
+  "z_d": 520.0
+ },
+ "cameras": 0,
+ "lights": 0,
+ "warnings": [],
+ "variant_check": {
+  "expected": [
+   "BEI3QKBLOE.AKOR",
+   "BEI3QKHLOE.AKOR"
+  ],
+  "names_and_order_match": true,
+  "index_of": {
+   "BEI3QKBLOE.AKOR": 0,
+   "BEI3QKHLOE.AKOR": 1
+  },
+  "every_variant_has_mapping": true,
+  "material_per_variant": {
+   "BEI3QKBLOE.AKOR": [
+    "BEI3QKBLOE.AKOR__control_finish"
+   ],
+   "BEI3QKHLOE.AKOR": [
+    "BEI3QKHLOE.AKOR__control_finish"
+   ]
+  }
+ }
+}

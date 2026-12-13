@@ -1,0 +1,62 @@
+{
+ "status": "제안 (웹개발자 결정 전). index.json 에 아직 반영하지 않음",
+ "key_policy": "키 = SKU 코드(전체 코드에서 접미 뺀 것) = data/catalog/products.json 의 sku 와 같음",
+ "models": {
+  "AS356NSMA": {
+   "file": "OBJET-M-2T-floor.glb",
+   "variant": "AS356NSMA.AKOR",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 377.0,
+    "h": 1100.0,
+    "d": 377.0
+   }
+  },
+  "AS356NSLL": {
+   "file": "OBJET-M-2T-floor.glb",
+   "variant": "AS356NSLL.AKOR",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 377.0,
+    "h": 1100.0,
+    "d": 377.0
+   }
+  }
+ },
+ "replaces_existing_keys": {
+  "AS356NSMA": {
+   "existing_file": "AS356NSMA-reuse-r1-ef1795.glb",
+   "existing_bbox_mm": {
+    "w": 377,
+    "h": 1100,
+    "d": 377
+   },
+   "existing_file_used_by": [
+    "AS356NSMA",
+    "AS356NGMA"
+   ],
+   "existing_file_shared_with_other_keys": [
+    "AS356NGMA"
+   ]
+  },
+  "AS356NSLL": {
+   "existing_file": "AS356-LL-b32-575ef6.glb",
+   "existing_bbox_mm": {
+    "w": 377,
+    "h": 1100,
+    "d": 377
+   },
+   "existing_file_used_by": [
+    "AS356NSLL"
+   ],
+   "existing_file_shared_with_other_keys": []
+  }
+ },
+ "keep_existing": {
+  "AS356NGMA": "이번 범위 밖 SKU 가 기존 AS356NSMA-reuse-r1-ef1795.glb 를 같이 씀 → 그 파일과 키는 지우지 말 것(이 GLB 의 variant 에 없음)"
+ },
+ "target": "apps/web/models/products/index.json 의 models 에 위 키만 더하거나(새 키) 바꾼다(replaces_existing_keys). index.json 전체를 바꾸지 않는다",
+ "glb_copy_to": [
+  "apps/web/models/products/OBJET-M-2T-floor.glb"
+ ]
+}

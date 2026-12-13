@@ -1,0 +1,98 @@
+{
+ "sku": "AS185LGAA",
+ "full_code": "AS185LGAA.AKOR",
+ "install": "stand",
+ "product_mm": {
+  "body": {
+   "w": 560.0,
+   "h": 540.0,
+   "d": 180.0
+  },
+  "source": {
+   "title": "lge.co.kr 상세 페이지 사양표",
+   "url": "https://www.lge.co.kr/product/air-purifier/as185lgaa",
+   "checked_at": "2026-12-07"
+  },
+  "glb_bbox": {
+   "w": 560.0,
+   "h": 624.0,
+   "d": 180.0
+  },
+  "glb_bbox_basis": "몸체 560 x 540 x 180 = 사양표·설명서, 높이 624 = 몸체 540 + 하단 스탠드 84(제품 페이지 갤러리 치수 그림 large-m02, 설명서 p8 스탠드 조립 필수)"
+ },
+ "weight_kg": {
+  "value": 10.5,
+  "status": "공식",
+  "source": {
+   "title": "lge.co.kr 상세 페이지 사양표",
+   "url": "https://www.lge.co.kr/product/air-purifier/as185lgaa",
+   "checked_at": "2026-12-07"
+  }
+ },
+ "footprint": {
+  "w": {
+   "value": 560.0,
+   "status": "공식",
+   "source": {
+    "title": "lge.co.kr 상세 페이지 사양표",
+    "url": "https://www.lge.co.kr/product/air-purifier/as185lgaa",
+    "checked_at": "2026-12-07"
+   }
+  },
+  "d": {
+   "value": 180.0,
+   "status": "공식",
+   "source": {
+    "title": "lge.co.kr 상세 페이지 사양표",
+    "url": "https://www.lge.co.kr/product/air-purifier/as185lgaa",
+    "checked_at": "2026-12-07"
+   }
+  }
+ },
+ "clearances": {
+  "top_min": {
+   "value": 624.0,
+   "status": "공식",
+   "text": "제품 높이(GLB bbox 높이)",
+   "basis": "몸체 560 x 540 x 180 = 사양표·설명서, 높이 624 = 몸체 540 + 하단 스탠드 84(제품 페이지 갤러리 치수 그림 large-m02, 설명서 p8 스탠드 조립 필수)"
+  },
+  "side_min": {
+   "value": 1000,
+   "status": "공식",
+   "text": "[스탠드형] 좌, 우로 1 m 이상 간격을 두고 설치",
+   "source": {
+    "title": "LG 제품 사용 설명서(OWM)",
+    "manual": "AS185LGAA_OWM_20251023.pdf p8·p18·p19",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=UZUH1kddb9UrKcyZ61DoDQ"
+   },
+   "rule": "좌우 각각. 미만이면 '확인 필요'(청정 능력 저하 가능)"
+  },
+  "back_wall_test": {
+   "value": 100,
+   "status": "공식(참고, 판정에 안 씀)",
+   "text": "성능 시험 조건: 스탠드형 벽에서 0.1 m (설치 규정이 아니라 참고값)",
+   "source": {
+    "title": "LG 제품 사용 설명서(OWM)",
+    "manual": "AS185LGAA_OWM_20251023.pdf p8·p18·p19",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=UZUH1kddb9UrKcyZ61DoDQ"
+   }
+  }
+ },
+ "install_type": "스탠드형(바닥, 하단 스탠드 조립)",
+ "floor": {
+  "text": "스탠드 제품은 바닥이 단단하고 수평인 장소, 턱이 없는 공간에 설치하고 반드시 하단 스탠드를 조립",
+  "status": "공식",
+  "rule": "바닥 직접(단단하고 수평, 턱 없는 곳). 아니면 부적합",
+  "source": {
+   "title": "LG 제품 사용 설명서(OWM)",
+   "manual": "AS185LGAA_OWM_20251023.pdf p8·p18·p19",
+   "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=UZUH1kddb9UrKcyZ61DoDQ"
+  }
+ },
+ "reference_surfaces": {
+  "floor": "GLB y=0 = 바닥(스탠드 다리 끝)",
+  "back": "GLB z = -90 mm (본체 뒷면)",
+  "sides": "GLB x = ±280 mm"
+ },
+ "policy": "결과는 '적합 후보'가 최고이며 설치 승인이 아니다"
+}

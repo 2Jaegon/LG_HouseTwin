@@ -1,0 +1,68 @@
+{
+ "rubric": {
+  "silhouette": 25,
+  "parts": 20,
+  "color": 20,
+  "print": 15,
+  "details": 10,
+  "shading": 10
+ },
+ "scorer": "Claude (AI) 눈 비교 + 같은 카메라 실루엣 차이(XOR). 사람이 한 번 더 봐 주는 것을 권함",
+ "meaning": "외관 비교 점수이며 실물 치수·설치 정확도가 아니다",
+ "render": "최종 GLB 를 Blender Cycles 로 다시 불러와 공식 사진마다 맞춘 핀홀 카메라(metadata/photo-cameras.json)로 렌더 (tools/modeling/air-purifier/blender_render_qa.py)",
+ "skus": {
+  "AS076MWHC": {
+   "photos": {
+    "front": "AS076MWHC_large-m01.jpg",
+    "top": "AS076MWHC_large-m08.jpg"
+   },
+   "renders": [
+    "qa/renders/AS076MWHC-front.png",
+    "qa/renders/AS076MWHC-top.png"
+   ],
+   "compare_images": [
+    "qa/compare/AS076MWHC-front-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/AS076MWHC-top-compare.jpg (전달 ZIP 에만, 공식 사진 포함)"
+   ],
+   "silhouette_xor_percent": {
+    "front": 3.9,
+    "top": 4.4
+   },
+   "note": null,
+   "items": {
+    "silhouette": {
+     "score": 23,
+     "max": 25,
+     "reason": "XOR 정면 3.9 %·위 4.4 %. 위가 좁은 원뿔대(250→215)·아래 둥근 부분·바닥 받침 비례 맞음. 사진 아래 모서리가 조금 더 각짐"
+    },
+    "parts": {
+     "score": 18,
+     "max": 20,
+     "reason": "바닥 받침·원뿔 몸체·윗면 테·흰 살 그릴(앞쪽 현으로 자름) 있음. 조립 액세서리(테이블·스트랩)는 범위 밖"
+    },
+    "color": {
+     "score": 18,
+     "max": 20,
+     "reason": "흰 몸체 밝기 사진과 비슷. 사진은 앞 가운데 구멍만 어둡게 보이고 렌더는 구멍 밝기가 고름"
+    },
+    "print": {
+     "score": 13,
+     "max": 15,
+     "reason": "흡입 구멍 격자(줄 안 13.7·줄 사이 3.7 mm)·이음선, 윗면 살 무늬, LG 로고, 버튼 인쇄·파란 표시등(단순화)"
+    },
+    "details": {
+     "score": 9,
+     "max": 10,
+     "reason": "윗면 테·바닥 받침 틈·아래 둥근 부분 있음. 그릴 살 높낮이는 텍스처"
+    },
+    "shading": {
+     "score": 9,
+     "max": 10,
+     "reason": "흰 배경 스튜디오 조명과 비슷"
+    }
+   },
+   "total": 90,
+   "pass_90": true
+  }
+ }
+}

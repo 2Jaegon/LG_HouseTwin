@@ -1,0 +1,223 @@
+{
+ "family_id": "BEF3ANHL-E",
+ "units": "mm",
+ "cad_axes": "Fusion: X 오른쪽, Y 뒤(+Y), Z 위. 정면(조작부 쪽) = -Y",
+ "origin": "조리대 접촉면(상판 윗면 높이)에서 유리 바깥 테두리의 가운데. z=0 이 조리대 윗면",
+ "front": "-Y (조작부 쪽)",
+ "basis_legend": {
+  "official": "LG 공식 수치",
+  "derived": "공식 수치끼리 계산",
+  "photo_estimate": "공식 사진에서 비율로 잰 추정값. 타공·설치 판정에 쓰지 않는다",
+  "assumption": "근거 없음. 화면용 가정"
+ },
+ "parts": {
+  "glass_outer": {
+   "w": 580,
+   "d": 520,
+   "basis": "official",
+   "src": "M910 #topic_34 BEF3AN****(BEF3ANHLO* 제외)·BEF3ANHLO* 칸 '제품: 580 (W) × 520 (D) × 59 (H)', #topic_9 표 b·c(BEF3AN**** 칸), PDP 사양표 580 x 59 x 520"
+  },
+  "glass_thickness_above_counter": {
+   "t": 4,
+   "basis": "derived",
+   "src": "높이 59 − 매립 깊이 55 (M910 #topic_9 'a 59 mm (제품 매립 깊이 : 55 mm)')"
+  },
+  "control_glass_depth": {
+   "d": 76.3,
+   "basis": "photo_estimate",
+   "src": "BEI3AN-E 값 재사용 (BEI3ANHLE large-m01, 유리 깊이 1097px = 520mm). BEF3ANHLE large-m01 같은 측정법에서 이음선이 뒤 끝 기준 442.3 mm(AN-E 사진 442.1 mm)로 같은 위치"
+  },
+  "control_seam_depth": {
+   "d": 2.4,
+   "basis": "photo_estimate",
+   "src": "BEI3AN-E 값 재사용 (BEI3ANHLE large-m01 어두운 경계선 폭). BEF3ANHLE large-m01 에서도 같은 위치·폭"
+  },
+  "lower_body": {
+   "w": 550,
+   "d": 470,
+   "h": 55,
+   "basis": "official",
+   "src": "M910 #topic_34 BEF3AN**** 칸 '제품 매입 치수: 550 (W) × 470 (D) × 55 (H)'"
+  },
+  "lower_body_offset": {
+   "x": 0,
+   "y": 0,
+   "basis": "assumption",
+   "src": "공식 위치 없음. BEI3AN-E 와 같게 가운데로 둠"
+  },
+  "front_clips": {
+   "x": [
+    -230,
+    230
+   ],
+   "w": 12,
+   "d": 3,
+   "h": 6,
+   "z_top": -2,
+   "basis": "photo_estimate",
+   "src": "BEI3AN-E 값 재사용 (BEI3ANHLE large-m05 정면 사진의 검은 고정 부품). BEF3ANHLE 정면 사진(m05) 미측정"
+  },
+  "burner_marks": {
+   "layout": "wide_zone",
+   "wide_zone_lines": {
+    "x0": -254.0,
+    "x1": -38.2,
+    "y_from_back": [
+     49.1,
+     229.5,
+     409.7
+    ],
+    "mark_len": 215.8,
+    "tick": null,
+    "note": "WIDE 구역 경계 가로선 3줄(가운데 세로선 없음). 선 간격 180.4·180.2 mm 와 길이 215.8 mm 가 공식 WIDE 버너 22 cm × 18 cm(가로 × 세로)와 맞음",
+    "raw_measured": {
+     "x": [
+      36.3,
+      252.1
+     ],
+     "y_from_back": [
+      50.05,
+      230.45,
+      410.7
+     ],
+     "coords": "유리 왼쪽 끝·뒤 끝 기준 mm(보정 전)"
+    }
+   },
+   "wide_rear": {
+    "x": -145.8,
+    "y_from_back": 137.4,
+    "cross_mm": 13.2,
+    "size_cm": "22 × 18 (가로 × 세로)",
+    "power_w": "BEF3ANHLE 1400 / 2200(터보), BEF3ANHLOE 1400",
+    "note": "구역 가운데 + 표시(가로·세로 각 13.2 mm). 사진 원값 x 144.5·y 138.4 (유리 왼쪽 끝·뒤 끝 기준)"
+   },
+   "wide_front": {
+    "x": -145.8,
+    "y_from_back": 321.9,
+    "cross_mm": 13.2,
+    "size_cm": "22 × 18 (가로 × 세로)",
+    "power_w": "BEF3ANHLE 1400 / 2200(터보), BEF3ANHLOE 1400",
+    "note": "사진 원값 x 144.5·y 322.85"
+   },
+   "wide_zone": {
+    "size_cm": "22 × 36 (가로 × 세로) = 전면 + 후면",
+    "power_w": "BEF3ANHLE 2800 / 3400(터보), BEF3ANHLOE 2800"
+   },
+   "right": {
+    "x": 145.8,
+    "y_from_back": 229.5,
+    "mark_len": 179.5,
+    "tick_mm": 13.2,
+    "diameter_cm": 18,
+    "power_w": "2000 / 3400(터보) (두 SKU 같음)",
+    "note": "가로선 + 가운데 세로선. 선 길이 179.5 mm 가 공식 직경 18 cm 와 맞음. 사진 원값 x 346.3~525.8·y 230.45, 세로선 224.4~237.1"
+   },
+   "basis": "photo_estimate",
+   "src": "공식 사진 BEF3ANHLE·BEF3ANHLOE large-m01(두 파일 바이트 동일) 에서 유리 외곽(흰 배경 대비 차 > 8 인 행·열 30% 이상)을 잡아 폭 580 mm 로 px/mm(2.1224), 앞 끝에서 520 mm 위를 뒤 끝으로 두고 회색 표시선 픽셀을 잼 (2026-12-02). 같은 측정법으로 BEI3ANHLE large-m01 을 재면 AN-E 값보다 x +0.25·y +1.05 mm 크게 나와(화구 표시선 3개 평균), BEF 측정값에서 x 0.3·y 1.0 mm 를 빼 AN-E 와 같은 기준에 맞춤(보정 후 잔차 0.4 mm 이하) / 화구 크기·화력은 공식: M910 #topic_17 각 부 명칭(BEF3AN**** 칸 b·c WIDE 후면·전면 22 cm × 18 cm, b + c WIDE ZONE 22 cm × 36 cm, d 우측 직경 18 cm), #topic_34 정격 소비 전력. 화구 위치는 공식 치수 없음",
+   "differs_from": "BEI3AN-E 원형 3구(15·18·21 cm) 표시선과 다름. AN-E 인쇄의 세로선은 5 mm 로 단순화돼 있으나 BEF 는 사진 값 13.2 mm 를 씀"
+  },
+  "warning_label": {
+   "x0": 200.3,
+   "x1": 277.2,
+   "y_from_back0": 10.0,
+   "y_from_back1": 18.0,
+   "basis": "photo_estimate",
+   "text": "잔열표시 경고 문구",
+   "src": "BEI3AN-E 값 재사용. BEF3ANHLE large-m01 에서 같은 위치(x 490.5 mm 시작)"
+  },
+  "side_vents": {
+   "sides": [
+    "right",
+    "left"
+   ],
+   "groups": [
+    {
+     "y_center": -85,
+     "slots": 13
+    },
+    {
+     "y_center": 105,
+     "slots": 10
+    }
+   ],
+   "slot_w": 5,
+   "slot_h": 14,
+   "pitch": 12.5,
+   "z_center": -30,
+   "depth": 20,
+   "basis": "photo_estimate",
+   "src": "BEI3AN-E 값 재사용 (BEI3ANHLE large-m03·m04). BEF 옆 사진(m04)과 대조는 contact sheet 에서 확인 / 오른쪽: large-m04 사선 사진에서 묶음 위치·슬롯 수·간격을 비율로 잼(원근 보정 어림). 왼쪽: large-m03에 슬롯이 보이나 위치를 잴 수 없어 오른쪽과 같게 둠(가정) / 깊이 20 은 사진처럼 슬롯 안이 어둡게 보이도록 둔 화면용 값"
+  },
+  "screws": {
+   "size": [
+    3,
+    1.2,
+    3
+   ],
+   "z_center": -4.5,
+   "front_x": [
+    -250,
+    0,
+    250
+   ],
+   "side_y": [
+    -200,
+    200
+   ],
+   "basis": "photo_estimate",
+   "src": "BEI3AN-E 값 재사용 (BEI3ANHLE large-m04·m05)"
+  },
+  "control_print": {
+   "layout": "BEI3AN-E 조작부 인쇄 배치 그대로(끓음 알림 블록 포함) + 맨 왼쪽 WIDE 선택 아이콘",
+   "wide_icon": {
+    "x_print": 187.0,
+    "y_print": 468.4,
+    "box_mm": 6,
+    "text": "WIDE",
+    "text_y_print": 475.0,
+    "note": "좌표는 인쇄 좌표(유리 왼쪽 끝·뒤 끝 기준 mm). 같은 사진에서 WIDE 상자 가운데가 첫 선택 상자보다 16.95 mm 왼쪽 → AN-E 인쇄 첫 선택 상자 x 204.0 − 17.0. 상자 안 왼쪽에 점 2개(위·아래), 아래 'WIDE' 글자, 위 표시등 점"
+   },
+   "check": "BEF3ANHLE large-m01 과 BEI3ANHLE large-m01 조작부 띠(뒤 끝 기준 448~500 mm, x 198~440 mm) 열 단면 상호상관 이동 0.1 mm → 나머지 인쇄는 AN-E 와 같은 위치",
+   "basis": "photo_estimate",
+   "src": "공식 사진 BEF3ANHLE·BEF3ANHLOE large-m01 조작부 띠 비교(2026-12-02). WIDE 버튼은 M910 #topic_23 'WIDE b 버튼'"
+  }
+ },
+ "check_bodies": {
+  "Check_Cutout": {
+   "w": 560,
+   "d": 480,
+   "z0": -65,
+   "z1": 0,
+   "basis": "official",
+   "src": "M910 #topic_34 BEF3AN**** 칸 '매입절취 : 560 (W) × 480 (D) × 65 (H)', #topic_9 e 65, PDP 사양표 560 x 65 x 480"
+  },
+  "Check_UnderClearance": {
+   "w": 550,
+   "d": 470,
+   "z0": -65,
+   "z1": -55,
+   "basis": "official",
+   "src": "M910 #topic_9 'd 10 mm' 제품 바닥~받침판 10 이상"
+  },
+  "Check_WallClearance": {
+   "w": 680,
+   "d": 620,
+   "z0": 0,
+   "z1": 0.5,
+   "basis": "official",
+   "src": "M910 #topic_9 앞·옆·뒤 벽에서 50 이상 (580+2x50, 520+2x50)"
+  },
+  "Check_HoodClearance": {
+   "w": 580,
+   "d": 520,
+   "z0": 4,
+   "z1": 604,
+   "basis": "official",
+   "src": "M910 #topic_8·#topic_11 제품 윗면~후드 600 이상"
+  }
+ },
+ "derived_from": {
+  "family": "BEI3AN-E",
+  "note": "치수·부품(유리·조작부 유리·이음선·하부 본체·고정 부품·환기구·나사)은 BEI3AN-E geometry-spec 수치 그대로(같은 공식 치수 M910 #topic_34, 같은 사진 비율). 다른 것은 화구 표시선(와이드존)과 조작부 WIDE 아이콘뿐이며 둘 다 인쇄(prints/BEF3ANHL-E.py)에만 들어간다. Fusion 형상은 바뀌지 않는다"
+ }
+}

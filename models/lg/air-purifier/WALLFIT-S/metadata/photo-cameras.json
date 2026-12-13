@@ -1,0 +1,28 @@
+{
+ "WALLFIT-S-perf-stand|AS186LSAA_AS185LGAA_f01_2g": {
+  "view": "front",
+  "photo": "AS186LSAA_AS185LGAA_f01_2g.jpg",
+  "image_px": 1200,
+  "az_deg": 0.147,
+  "el_deg": 4.562,
+  "dist_mm": 4435.8,
+  "lens_mm": 171.017,
+  "shift_x": -0.00165,
+  "shift_y": 0.00016,
+  "max_err_px": 9.1,
+  "median_err_px": 1.6
+ },
+ "WALLFIT-S-slat-stand|AS185LGAA_m01": {
+  "view": "front",
+  "photo": "AS185LGAA_large-m01.jpg",
+  "image_px": 1500,
+  "az_deg": 0.077,
+  "el_deg": 4.296,
+  "dist_mm": 4297.8,
+  "lens_mm": 166.228,
+  "shift_x": 0.00064,
+  "shift_y": -0.0013,
+  "max_err_px": 10.5,
+  "median_err_px": 1.1
+ }
+}
