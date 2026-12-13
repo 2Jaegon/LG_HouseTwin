@@ -2415,9 +2415,12 @@ button[aria-busy="true"]::after { content: ""; display: inline-block; width: .85
 .studio:not(.app) .lib[data-tab="lg"] .catalog-body .lib-side { display: flex; flex: 0 0 auto; min-height: auto; overflow: visible; margin-right: 0; padding-right: 0; }
 .catalog-body > #lib { flex: 0 0 auto; min-width: 0; max-height: none; overflow: visible; margin: 0; padding-right: 0; }
 .studio .lib[data-tab="all"] #lib { display: grid !important; }
+.studio .lib[data-tab="all"] #lib[hidden] { display: none !important; }
 .catalog-body [hidden] { display: none !important; }
 .catalog-section-title { grid-column: 1 / -1; list-style: none; }
 .catalog-section-title h3 { margin: 0 0 4px; font-size: 14px; }
+.hd-region-prompt { flex: 1 0 100%; padding: 10px; border-radius: 10px; background: var(--warm-grey); }
+.hd-region-prompt b { display: block; margin-bottom: 6px; }
 @media (max-width: 699px) {
   .studio.app.lib-open .lib { height: 78dvh; max-height: 78dvh; }
 }

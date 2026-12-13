@@ -16,7 +16,7 @@ test('평면도에서 배치하기를 누르면 카메라를 보존해 실제 3D
 test('러그는 가구 밑에 놓을 수 있지만 벽과 바닥 경계는 검사한다',()=>{
   const p=sku=>({sku,placement_id:'draft',center_xz:[2,2],yaw_rad:Math.PI/2,size_m:sku==='decor:rug'?[2,.012,1.4]:[1,.8,1]});
   const sofa={placement_id:'sofa',sku:'decor:sofa',center_xz:[2,2],yaw_rad:Math.PI/2,size_m:[1.8,.85,.9]};
-  const env={project:{scene_state:{placements:[sofa]}},room:{walls:[],objects:[],openings:[]},bodiesFrom,decorList:[],catalogBody:s=>body(p(s.sku)),fitsFloor:()=>true,floorsFrom:()=>[],penetration,decorOf:sku=>({flat:sku==='decor:rug'}),FLOOR_PROMPT:'바닥'};
+  const env={manualDesignZone:null,project:{scene_state:{placements:[sofa]}},room:{walls:[],objects:[],openings:[]},bodiesFrom,decorList:[],catalogBody:s=>body(p(s.sku)),fitsFloor:()=>true,floorsFrom:()=>[],penetration,decorOf:sku=>({flat:sku==='decor:rug'}),FLOOR_PROMPT:'바닥'};
   env.catalogObstacles=constant('catalogObstacles',env);
   const geometry=constant('catalogGeometry',env);
   assert.equal(geometry({sku:'decor:rug'}).okay,true);assert.equal(geometry({sku:'decor:chair'}).okay,false);

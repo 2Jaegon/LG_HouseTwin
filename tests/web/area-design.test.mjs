@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as draft from '../../apps/web/js/designdraft.js';
 import {newFlow,flowHtml,setScope,setWall,setWallRange} from '../../apps/web/js/planflow.js';
+import {loadRecommendations} from '../../apps/web/js/kitchenrecommendations.js';
 const kitchen={zone_id:'k',name:'주방',purpose:'kitchen',polygon_m:[[0,0],[5,0],[5,4],[0,4]]};
 const living={zone_id:'l',name:'거실',purpose:'living',polygon_m:[[5,0],[10,0],[10,4],[5,4]]};
 const beds=[1,2].map(i=>({zone_id:`b${i}`,name:'방',purpose:'bedroom',polygon_m:[[i*5,5],[i*5+4,5],[i*5+4,9],[i*5,9]]}));
@@ -59,4 +60,16 @@ test('옛 벽 한 면 초안은 벽 ID·구간 그대로 복원되고 영역 전
  const fs=newFlow();setScope(fs,'wall');setWall(fs,'w2');setWallRange(fs,[200,2600]);fs.skus=['D'];
  const saved=draft.draftOf(fs),restored=fresh();draft.restoreDraft(restored,saved,{zones});
  assert.equal(restored.scope,'wall');assert.equal(restored.wall_id,'w2');assert.deepEqual(restored.wall_range_mm,[200,2600]);assert.equal(restored.zone,undefined);
+});
+test('늦은 주방 추천은 거실로 바꾼 현재 초안을 덮지 않는다',async()=>{
+ const fs=fresh();draft.selectDesignZone(fs,kitchen);let resolve;
+ const pending=loadRecommendations(fs,()=>new Promise(r=>{resolve=r;}),'p');
+ draft.selectDesignZone(fs,living);resolve({recommendations:[{sku:'D'}]});await pending;
+ assert.deepEqual(fs.recommendations,[]);assert.equal(fs.recommendationsLoading,false);assert.equal(fs.zone.zone_id,'l');
+});
+test('필요할 때 고르는 기준 벽은 선택 영역과 실제 길이가 겹쳐야 한다',()=>{
+ assert.equal(typeof draft.designWallOverlaps,'function');
+ assert.equal(draft.designWallOverlaps(kitchen,{start:[-2,0],end:[7,0]}),true);
+ assert.equal(draft.designWallOverlaps(kitchen,{start:[5,4],end:[8,8]}),false);
+ assert.equal(draft.designWallOverlaps(kitchen,{start:[6,0],end:[8,0]}),false);
 });
