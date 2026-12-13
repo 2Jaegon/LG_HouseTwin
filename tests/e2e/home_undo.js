@@ -120,7 +120,9 @@ const clickAt = async (page, x, y) => { const [sx, sy] = await toScreen(page, x,
   await page.waitForTimeout(3000);
   if (!basinModel) fail("편집기 3D가 욕실 개수대를 세면대 모델(basin.glb)로 그려야 한다");
   await page.screenshot({ path: path.join(SHOTS, "undo_3b_editor_3d.png") });
-  await page.evaluate(() => document.getElementById("pinBtn").click());
+  await page.evaluate(() => document.getElementById("pinBtn").click()); // 3D 오른쪽 창 → 평면도에서 보기
+  await page.waitForSelector("#hpPlanView");
+  await page.click("#hpPlanView");
   await page.waitForSelector(".hp:not(.hp-first) [data-tab]", { timeout: 30000 });
   await page.click('[data-tab="water"]');
   await page.keyboard.press("Escape");
