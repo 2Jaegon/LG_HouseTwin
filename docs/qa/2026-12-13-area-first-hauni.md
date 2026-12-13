@@ -1,6 +1,6 @@
 # 영역 먼저 하우니 설계와 전체 카탈로그 순서
 
-2026-12-13 개발 환경 검수. 기준 `14b43643`, 작업 브랜치 `work/area-first-hauni`, [초안 PR #161](https://github.com/2Jaegon/LG_HouseTwin/pull/161). 운영 머지·배포는 하지 않았다. 원본 `work/LG_HouseTwin`의 미커밋 변경 10개와 환경 파일을 보존했고, 별도 배치 엔진 PR #159는 포함하지 않았다.
+2026-12-13 개발 환경 검수. 기준 `14b43643`, 작업 브랜치 `work/area-first-hauni`, [PR #161](https://github.com/2Jaegon/LG_HouseTwin/pull/161). 아래 검수 당시에는 운영 머지·배포를 하지 않았다. 이후 실제 `집도면.jpg`와 `2026_11_30_18_15_01/RoomPlan.usdz`로 로컬 집 `p_003`을 재생성하고 사용자가 머지를 승인했다. 원본 `work/LG_HouseTwin`의 미커밋 변경 10개와 환경 파일을 보존했고, 별도 배치 엔진 PR #159는 포함하지 않았다.
 
 ## 바뀐 동작
 
