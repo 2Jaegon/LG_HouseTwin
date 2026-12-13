@@ -90,3 +90,17 @@ def test_carried_child_limits_parent_translation_and_rotation_without_losing_ids
     assert r['placement']['center_xz'][0]==pytest.approx(2.7,abs=2e-5)
     assert get(s,p,child)['center_xz'][0]==pytest.approx(3.7,abs=2e-5)
     assert {x['placement_id'] for x in s.get_project(p)['scene_state']['placements']}=={host,child}
+
+
+def test_end_check_keeps_spot_reached_around_a_corner(home):
+    """화면이 'ㄱ'자 바닥을 돌아 끌고 온 자리는 그대로 저장한다. 처음 자리에서 직선으로 다시 재면 모서리 밖을 지나 되돌아간다."""
+    s,p,room=home
+    pts=[[0,0],[4,0],[4,2],[2,2],[2,4],[0,4]]
+    s._save_room(p,Room.model_validate({**room.model_dump(),'floor':pts}))
+    i=put(s,p,(1,3))
+    r=s.move_placement(p,i,[3,1],snap=False,slot=False,check='end')
+    assert r['placement']['center_xz']==pytest.approx([3,1])
+    assert not r.get('blocked')
+    # 도착 자리가 바닥 밖이면 여전히 경계에서 멈춘다
+    r=s.move_placement(p,i,[3,3],snap=False,slot=False,check='end')
+    assert r['blocked']['kind']=='boundary'
