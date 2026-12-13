@@ -193,11 +193,14 @@ def read_area_turn(text: str, draft: dict) -> dict:
     if draft.get("asked") in ("priority", "finish", "interests") and LATER.search(t):
         patch["skipped"] = [draft["asked"]]
     no_apps = re.search(r"가전\s*(없이|없어|안\s*넣|빼고)|가구\s*만|가구\s*(와|랑|·|및)?\s*마감\s*만", t)
+    keep_apps = purpose == "kitchen" and re.search(r"(기존|현재|놓인|지금\s*(?:쓰는|놓인))\s*가전[^,.!?]{0,18}?(유지|그대로)", t)
+    if keep_apps:
+        patch["keep_existing"] = True
     add_apps = re.search(r"추가|새로|새\s*(가전|모델)|추천|모델\s*(고르|선택)", t)
     appliance_request = purpose == "kitchen" and (patch.get("categories") or patch.get("skus") or re.search(r"가전|모델", t))
     if appliance_request and add_apps and (not no_apps or add_apps.start() > no_apps.end()):
         patch["no_appliances"] = False
-    elif no_apps:
+    elif no_apps or keep_apps:
         patch["no_appliances"] = True
     interests = {"sofa": "소파", "tv_storage": r"TV장|티비장|TV\s*수납|거실장", "storage": "수납", "lighting": "조명",
                  "finishes": "마감|벽지|바닥", "bed": "침대", "desk": "책상", "wardrobe": "옷장"}
@@ -239,6 +242,8 @@ def read_area_turn(text: str, draft: dict) -> dict:
                 ask = {"key": key, "question": q, "choices": [{"label": a, "say": b} for a, b in opts]}
                 break
     msg = f"{selected.get('name') or purpose} 영역에서 살펴볼게요. "
+    if keep_apps:
+        msg += "기존 가전은 그대로 유지할게요. "
     if kept:
         labels = {"sofa": "소파", "tv_storage": "TV장", "storage": "수납장", "lighting": "조명", "finishes": "마감", "bed": "침대", "desk": "책상", "wardrobe": "옷장"}
         msg += f"{'·'.join(labels[k] for k in kept)}은 그대로 유지할게요. "
