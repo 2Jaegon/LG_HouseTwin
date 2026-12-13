@@ -163,7 +163,13 @@ class AreaDesignMixin:
             out["notes"].append("이 공간의 레퍼런스 형상 자동 적용은 지원하지 않아요. 등록 가구와 선택 마감만 반영해요.")
         if not commit:
             return {**out, "scene_state": q["scene_state"]}
+        # Generic living runs have new ids, but they do not own the existing
+        # kitchen assembly. Renumber the new run without marking that kitchen
+        # applied or assigning it another assembly id.
+        kitchen_assembly = q["scene_state"].pop("kitchen_assembly", None)
         self._renumber(q)
+        if kitchen_assembly is not None:
+            q["scene_state"]["kitchen_assembly"] = kitchen_assembly
         self._asm_remember(p, q, finishes=True)
         p["scene_state"] = q["scene_state"]
         self._save_project(p)
