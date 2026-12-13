@@ -35,6 +35,23 @@
   --nx-r2: 16px;            /* 떠 있는 판 */
   --nx-dur: 140ms;
   --nx-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  /* 첫 화면 작업대 그림(아나토미)의 짙은 무대용 면·선 색 */
+  --nx-a-paper: #2f2b27;
+  --nx-a-face: #3a3631;
+  --nx-a-top: #4a4540;
+  --nx-a-shade-0: #24211e;
+  --nx-a-shade-1: #2b2825;
+  --nx-a-shade-2: #322e2a;
+  --nx-a-shade-3: #3a3631;
+  --nx-a-lit-top: #fbfaf8;
+  --nx-a-lit-shade: #d8d2c9;
+  --nx-a-hi: #f4f1ec;
+  --nx-a-mid: #b3aca2;
+  --nx-a-lo: #7d766d;
+  --nx-a-faint: #4a4540;
+  --nx-a-lit: #e0245e;
+  --nx-a-halo: #000;
+  --nx-a-dot: #d8d2c9;
   --nx-float: 0 2px 6px rgba(var(--nx-shadow), .28), 0 24px 48px -20px rgba(var(--nx-shadow), .55); /* 무대 위에 뜬 판 하나의 그림자 */
 }
 html[data-ui="next"] {
@@ -70,13 +87,16 @@ html[data-ui="next"] .ui-switch:focus-visible { outline: var(--nx-focus); outlin
 html[data-ui="next"] .ui-switch ~ .acct { margin-left: 0; }
 
 /* ===================== 편집기 · 넓은 화면 ===================== */
+/* 3D가 화면 전체를 쓰고, 공구함·도구·보기 판은 모두 그 위에 뜬다. --nx-lib는 왼쪽 공구함이 차지하는 폭 */
 html[data-ui="next"] .studio:not(.app) {
+  --nx-lib: 412px;
   height: calc(100dvh - var(--topbar));
-  grid-template-columns: 400px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr); grid-template-areas: "stage";
   background: var(--nx-stage);
 }
-html[data-ui="next"] .studio:not(.app).lib-folded { grid-template-columns: minmax(0, 1fr); }
-@media (max-width: 1279px) { html[data-ui="next"] .studio:not(.app) { grid-template-columns: 364px minmax(0, 1fr); } }
+html[data-ui="next"] .studio:not(.app).lib-folded { --nx-lib: 0px; grid-template-columns: minmax(0, 1fr); grid-template-areas: "stage"; }
+html[data-ui="next"] .studio.walking:not(.app) { --nx-lib: 0px; }
+@media (max-width: 1279px) { html[data-ui="next"] .studio:not(.app):not(.lib-folded) { --nx-lib: 376px; } }
 
 /* 제목·저장: 머리 줄 안 (브랜드 다음) */
 html[data-ui="next"] .studio:not(.app) .studio-head {
@@ -95,7 +115,8 @@ html[data-ui="next"] .studio .fbtn.primary:hover { background: var(--nx-red-deep
 html[data-ui="next"] .studio:not(.app) .lib {
   display: grid; grid-template-columns: 72px minmax(0, 1fr); grid-auto-rows: max-content;
   align-content: start; column-gap: 0; row-gap: 12px;
-  margin: 12px 0 12px 12px; padding: 0; border: 0; border-radius: var(--nx-r2);
+  grid-area: stage; justify-self: start; align-self: stretch; z-index: 7; width: calc(var(--nx-lib) - 24px); min-height: 0;
+  margin: 12px; padding: 0; border: 0; border-radius: var(--nx-r2);
   background: var(--nx-panel); box-shadow: var(--nx-float); color: var(--nx-ink);
 }
 html[data-ui="next"] .studio:not(.app) .lib > * { grid-column: 2; margin-left: 14px; margin-right: 14px; min-width: 0; }
@@ -164,7 +185,7 @@ html[data-ui="next"] .studio .lib .prod.armed .dot.tile { box-shadow: inset 0 0 
 html[data-ui="next"] .studio .lib .prod.armed .place-btn { background: var(--nx-red); border-color: var(--nx-red); color: var(--nx-panel); }
 
 /* 패널 접기 단추: 무대 위 작은 손잡이 */
-html[data-ui="next"] .studio:not(.app) .lib-fold { margin-left: 4px; border: 0; border-radius: 999px; background: var(--nx-stage-2); color: var(--nx-on-stage); box-shadow: none; }
+html[data-ui="next"] .studio:not(.app) .lib-fold { margin-left: max(12px, calc(var(--nx-lib) - 8px)); border: 0; border-radius: 999px; background: var(--nx-stage-2); color: var(--nx-on-stage); box-shadow: none; }
 
 /* ---- 3D 칸 ---- */
 html[data-ui="next"] .studio:not(.app) .stage,
@@ -172,8 +193,8 @@ html[data-ui="next"] .studio:not(.app) .canvas { background: var(--nx-stage); bo
 
 /* 도구: 아래 가운데 짙은 독 */
 html[data-ui="next"] .studio:not(.app) .stage .toolbar {
-  position: absolute; z-index: 8; top: auto; bottom: 16px; left: 16px; right: 96px; margin-inline: auto; width: fit-content; /* 오른쪽 96px은 하우니 단추 자리 */
-  max-width: calc(100% - 112px); min-height: 0; padding: 6px; gap: 2px; flex-wrap: wrap; justify-content: center;
+  position: absolute; z-index: 8; top: auto; bottom: 16px; left: calc(var(--nx-lib) + 16px); right: 96px; margin-inline: auto; width: fit-content; /* 오른쪽 96px은 하우니 단추 자리 */
+  max-width: calc(100% - var(--nx-lib) - 112px); min-height: 0; padding: 6px; gap: 2px; flex-wrap: wrap; justify-content: center;
   background: var(--nx-stage-2); border: 1px solid var(--nx-stage-line); border-radius: 18px; box-shadow: none; /* 짙은 무대 위 짙은 독은 그림자 대신 테두리 하나 */
 }
 html[data-ui="next"] .studio:not(.app) .stage .toolbar .spacer { flex: 0 0 1px; align-self: stretch; margin: 8px 4px; background: var(--nx-stage-line); }
@@ -203,7 +224,7 @@ html[data-ui="next"] .studio .act-bar { border-radius: var(--nx-r2); border: 0; 
 
 /* 채광·와이파이·동선: 왼쪽 위 짙은 칩 줄 */
 html[data-ui="next"] .studio .canvas > .sim-switches {
-  top: 16px; left: 16px; right: auto; padding: 4px; border-radius: 999px;
+  top: 16px; left: calc(var(--nx-lib, 0px) + 16px); right: auto; padding: 4px; border-radius: 999px;
   background: var(--nx-stage-2); border: 1px solid var(--nx-stage-line); box-shadow: none; color: var(--nx-on-stage);
 }
 html[data-ui="next"] .studio .sim-switches .simsw, html[data-ui="next"] .studio .sim-switches .simsw * { color: var(--nx-on-stage); }
@@ -220,11 +241,10 @@ html[data-ui="next"] .studio .view-stack .vbtn:focus-visible { outline: var(--nx
 
 /* 작은 도면: 무대 위 흰 판 */
 html[data-ui="next"] .studio .canvas .minimap { border-radius: var(--nx-r2); box-shadow: var(--nx-float); }
-html[data-ui="next"] .studio:not(.app) .canvas .minimap { left: 16px; bottom: 92px; } /* 아래 독 위로 */
+html[data-ui="next"] .studio:not(.app) .canvas .minimap { left: calc(var(--nx-lib) + 16px); bottom: 92px; } /* 아래 독 위로 */
 html[data-ui="next"] .studio .pd-modal, html[data-ui="next"] .studio .order-sheet { border-radius: var(--nx-r2); }
 
 /* 걸어 보기: 3D만 */
-html[data-ui="next"] .studio.walking:not(.app) { grid-template-columns: minmax(0, 1fr); }
 
 /* ===================== 편집기 · 폰 (.studio.app) ===================== */
 html[data-ui="next"] .studio.app {
@@ -286,53 +306,81 @@ html[data-ui="next"] .studio.app .lib .prod .price { font-size: 15px; font-weigh
 html[data-ui="next"] .studio.app .lib .prod .card-foot { flex-wrap: wrap; gap: 6px; }
 html[data-ui="next"] .studio.app .lib .prod .place-btn { height: 40px; }
 
-/* ===================== 첫 화면: 짙은 무대, 큰 글씨, 사진은 오른쪽 끝까지 ===================== */
+/* ===================== 첫 화면: 짙은 무대 위, 집을 만드는 작업대 그림이 주인공 ===================== */
 html[data-ui="next"] body[data-route="home"] { background: var(--nx-stage); color: var(--nx-on-stage); }
 html[data-ui="next"] .hero {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-areas: "copy photo" "up photo" "samples samples";
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-areas: "copy fig" "up fig" "samples samples";
   grid-template-rows: auto 1fr auto;
-  column-gap: 56px; row-gap: 32px; align-items: start;
-  min-height: calc(100dvh - 8px); max-width: none; margin: 0;
-  padding: calc(var(--topbar) + 56px) max(48px, calc((100vw - 1360px) / 2 + 48px)) 48px; background: none;
+  column-gap: 48px; row-gap: 32px; align-items: start;
+  min-height: 0; max-width: none; margin: 0;
+  padding: calc(var(--topbar) + 56px) max(48px, calc((100vw - 1440px) / 2 + 48px)) 48px; background: none;
 }
 html[data-ui="next"] .hero-inner, html[data-ui="next"] .hero .start { display: contents; }
 html[data-ui="next"] .hero::before, html[data-ui="next"] .hero::after { display: none; }
-html[data-ui="next"] .hero-copy { grid-area: copy; max-width: 620px; }
+/* 사진은 쉰다: 그림이 같은 자리를 맡는다 */
+html[data-ui="next"] .hero-bg { display: none; }
+html[data-ui="next"] .hero-copy { grid-area: copy; max-width: 600px; padding: 0; }
 html[data-ui="next"] .hero-copy h1 {
-  font-size: clamp(44px, 4.2vw + 8px, 76px); font-weight: 800; line-height: 1.08; letter-spacing: -.035em;
+  font-size: clamp(44px, 3.4vw + 12px, 68px); font-weight: 800; line-height: 1.06; letter-spacing: -.04em;
   color: var(--nx-on-stage); overflow-wrap: break-word; word-break: keep-all; min-width: 0; text-wrap: balance;
 }
 html[data-ui="next"] .hero-copy .lede { margin-top: 20px; color: var(--nx-on-stage-mute); font-size: 17px; line-height: 1.7; }
 html[data-ui="next"] .hero-copy .lede span { display: block; }
-/* 첫 화면은 열릴 때 한 번만: 글 → 올리기 → 사진 순으로 살짝 떠오른다 */
+
+/* 작업대 그림 (next.js가 붙인다): 무대 위 조명 하나 아래 */
+html[data-ui="next"] .nx-fig {
+  grid-area: fig; align-self: center; margin: 0; position: relative; min-width: 0;
+  background: radial-gradient(closest-side, var(--nx-stage-2), transparent 100%);
+}
+html[data-ui="next"] .nx-fig-stage { aspect-ratio: 640 / 420; opacity: var(--nx-fig-fade, 1); }
+html[data-ui="next"] .nx-fig-stage .iso-svg { width: 100%; height: 100%; }
+html[data-ui="next"] .nx-fig-stage .iso-face-text { font-family: var(--font); font-weight: 700; letter-spacing: .08em; fill: var(--anatomy-mid); }
+html[data-ui="next"] .nx-fig-stage .mk-laser { opacity: 0; }
+html[data-ui="next"] .nx-fig-stage .mk-fig.mk-scanning .mk-laser { opacity: 1; }
+html[data-ui="next"] .nx-fig-stage.iso {
+  --anatomy-page: transparent; --anatomy-card: transparent; --anatomy-paper: var(--nx-a-paper);
+  --anatomy-face: var(--nx-a-face); --anatomy-top: var(--nx-a-top);
+  --anatomy-shade-0: var(--nx-a-shade-0); --anatomy-shade-1: var(--nx-a-shade-1); --anatomy-shade-2: var(--nx-a-shade-2); --anatomy-shade-3: var(--nx-a-shade-3);
+  --anatomy-lit-top: var(--nx-a-lit-top); --anatomy-lit-shade: var(--nx-a-lit-shade);
+  --anatomy-hi: var(--nx-a-hi); --anatomy-mid: var(--nx-a-mid); --anatomy-lo: var(--nx-a-lo); --anatomy-faint: var(--nx-a-faint);
+  --anatomy-lit: var(--nx-a-lit); --anatomy-halo: var(--nx-a-halo); --anatomy-halo-opacity: .5; --anatomy-dot: var(--nx-a-dot);
+}
+/* 그림 아래 세 단계: 지금 그림이 하는 일만 밝게 */
+html[data-ui="next"] .nx-fig-steps {
+  list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+  counter-reset: nx-step;
+}
+html[data-ui="next"] .nx-fig-steps li {
+  counter-increment: nx-step; position: relative; padding-top: 14px; font-size: 14px; font-weight: 600; line-height: 1.45;
+  color: var(--nx-on-stage-mute); border-top: 2px solid var(--nx-stage-line); transition: color 240ms ease, border-color 240ms ease;
+}
+html[data-ui="next"] .nx-fig-steps li::before { content: counter(nx-step); display: block; font-size: 12px; font-variant-numeric: tabular-nums; margin-bottom: 2px; }
+html[data-ui="next"] .nx-fig-steps li.on { color: var(--nx-on-stage); border-top-color: var(--nx-red); }
+
+/* 첫 화면은 열릴 때 한 번만: 글 → 올리기 → 그림 순으로 살짝 떠오른다 */
 @keyframes nx-enter { from { opacity: 0; transform: translateY(12px); } }
 html[data-ui="next"] .hero-copy { animation: nx-enter 560ms var(--nx-ease-out) both; }
-html[data-ui="next"] .hero .start-box:first-of-type { animation: nx-enter 560ms 90ms var(--nx-ease-out) both; }
-html[data-ui="next"] .hero-bg { animation: nx-enter 720ms 160ms var(--nx-ease-out) both; }
-/* 사진: 오른쪽 화면 끝까지, 위아래는 화면 높이 */
-html[data-ui="next"] .hero-bg {
-  grid-area: photo; grid-row: 1 / span 2; position: relative; inset: auto; width: 100%; height: 100%; min-height: 560px;
-  border-radius: var(--nx-r2); overflow: clip; z-index: 0; opacity: 1;
-}
-html[data-ui="next"] .hero-bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; opacity: 1; filter: none; mask-image: none; -webkit-mask-image: none; }
+html[data-ui="next"] .hero .start-box[aria-labelledby="upH"] { animation: nx-enter 560ms 90ms var(--nx-ease-out) both; }
+html[data-ui="next"] .nx-fig { animation: nx-enter 720ms 160ms var(--nx-ease-out) both; }
+
 /* 내 집 올리기: 무대 위에 뜬 흰 판 */
 html[data-ui="next"] .hero .start-box {
   border-radius: var(--nx-r2); border: 0; box-shadow: var(--nx-float); background: var(--nx-panel); color: var(--nx-ink); padding: 24px;
 }
-html[data-ui="next"] .hero .start-box:first-of-type { grid-area: up; max-width: 620px; }
+html[data-ui="next"] .hero .start-box[aria-labelledby="upH"] { grid-area: up; max-width: 600px; }
 html[data-ui="next"] .hero .start-box h2 { font-size: 18px; font-weight: 800; color: var(--nx-ink); }
 html[data-ui="next"] .hero .slot { border-radius: var(--nx-r1); border: 1.5px dashed var(--nx-slot); background: var(--nx-panel-2); box-shadow: none; }
 html[data-ui="next"] .hero .slot:hover { border-color: var(--nx-ink); background: var(--nx-panel); }
 html[data-ui="next"] .hero .slot:focus-within { outline: var(--nx-focus); outline-offset: 2px; }
 html[data-ui="next"] .hero #go { border-radius: 999px; height: 48px; padding: 0 24px; font-weight: 700; }
 html[data-ui="next"] .hero #go:not(:disabled) { background: var(--nx-red); border-color: var(--nx-red); color: var(--nx-on-stage); }
-/* 샘플 집: 사진 아래 넓은 짙은 줄 */
-html[data-ui="next"] .hero .start-box + .start-box {
+/* 샘플 집: 아래 넓은 짙은 줄 */
+html[data-ui="next"] .hero .start-box[aria-labelledby="smH"] {
   grid-area: samples;
   background: transparent; box-shadow: none; border: 0; padding: 16px 0 0; color: var(--nx-on-stage);
 }
-html[data-ui="next"] .hero .start-box + .start-box h2 { color: var(--nx-on-stage); font-size: 22px; letter-spacing: -.02em; }
+html[data-ui="next"] .hero .start-box[aria-labelledby="smH"] h2 { color: var(--nx-on-stage); font-size: 22px; letter-spacing: -.02em; }
 html[data-ui="next"] .hero .samples { gap: 16px; }
 html[data-ui="next"] .hero .sample {
   border-radius: var(--nx-r2); border: 0; background: var(--nx-stage-2); color: var(--nx-on-stage); box-shadow: none; overflow: clip;
@@ -344,19 +392,21 @@ html[data-ui="next"] .hero .sample-img em { background: var(--nx-stage); color: 
 html[data-ui="next"] .hero .sample:hover { background: var(--nx-stage-3); transform: translateY(-2px); }
 html[data-ui="next"] .hero .sample:active { transform: translateY(0); }
 html[data-ui="next"] .hero .sample:focus-visible { outline: var(--nx-focus); outline-offset: 2px; }
-html[data-ui="next"] .recent { max-width: 1360px; margin: 0 auto; padding: 8px 48px 64px; color: var(--nx-on-stage); }
+html[data-ui="next"] .recent { max-width: 1440px; margin: 0 auto; padding: 8px 48px 64px; color: var(--nx-on-stage); }
 html[data-ui="next"] .recent h2 { color: var(--nx-on-stage); font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
 html[data-ui="next"] .recent li { color: var(--nx-on-stage); }
 
 @media (max-width: 900px) {
   html[data-ui="next"] .hero {
-    grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "up" "photo" "samples"; grid-template-rows: none;
-    min-height: 0; padding: calc(var(--topbar) + 28px) 16px 24px; column-gap: 0; row-gap: 20px;
+    grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "fig" "up" "samples"; grid-template-rows: none;
+    padding: calc(var(--topbar) + 24px) 16px 24px; column-gap: 0; row-gap: 20px;
   }
-  html[data-ui="next"] .hero-bg { grid-row: auto; margin: 0; min-height: 0; height: auto; aspect-ratio: 4 / 3; border-radius: var(--nx-r2); }
-  html[data-ui="next"] .hero-copy h1 { font-size: 38px; }
+  html[data-ui="next"] .hero-copy h1 { font-size: 40px; }
   html[data-ui="next"] .hero-copy .lede { font-size: 15px; }
-  html[data-ui="next"] .hero .start-box + .start-box { margin-right: 0; }
+  html[data-ui="next"] .hero-copy .lede span:nth-child(n+2) { display: none; } /* 폰은 한 줄만: 그림이 나머지를 보여 준다 */
+  html[data-ui="next"] .nx-fig { margin-top: -32px; }
+  html[data-ui="next"] .nx-fig-steps { gap: 8px; }
+  html[data-ui="next"] .nx-fig-steps li { font-size: 12.5px; }
   html[data-ui="next"] .recent { padding: 8px 16px 48px; }
 }
 
@@ -396,6 +446,6 @@ html[data-ui="next"] { caret-color: var(--nx-red); accent-color: var(--nx-red); 
 @media (prefers-reduced-motion: reduce) {
   html[data-ui="next"] * { transition-duration: 0ms !important; animation-duration: 0ms !important; }
   html[data-ui="next"] :active { transform: none !important; }
-  html[data-ui="next"] :is(.hero-copy, .hero .start-box, .hero-bg) { animation: none; }
+  html[data-ui="next"] :is(.hero-copy, .hero .start-box, .nx-fig) { animation: none; }
   html[data-ui="next"] .hero .sample:hover { transform: none; }
 }

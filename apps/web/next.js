@@ -53,3 +53,68 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
 })();
+
+// 첫 화면 주인공 그림: "3D로 만드는 중" 화면의 아나토미 작업대(js/makescene.js)를 첫 화면 가운데에 크게 놓고 계속 돌린다.
+// 도면이 들어오고 → 스캐너가 지나가며 벽이 서고 → 가전이 내려앉는다. 보여 주기용이고 판정·계산과는 상관없다.
+(function () {
+  var scene = null, box = null, frame = 0, t0 = 0, seen = true, io = null;
+  var RUN = 7.2, HOLD = 1.8, FADE = 0.5; // 초: 만들기 · 다 된 모습 · 사라졌다 다시 시작
+  var STEPS = [[0, "도면이나 스캔을 올리면"], [0.12, "스캐너가 지나가며 벽이 서고"], [0.8, "LG 가전을 놓아 볼 수 있어요"]];
+  var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function stop() {
+    cancelAnimationFrame(frame); frame = 0;
+    if (io) { io.disconnect(); io = null; }
+    if (scene) { scene.destroy(); scene = null; }
+    box = null;
+  }
+
+  function stepAt(p) { var n = 0; for (var i = 0; i < STEPS.length; i++) if (p >= STEPS[i][0]) n = i; return n; }
+
+  function tick(now) {
+    frame = requestAnimationFrame(tick);
+    if (!scene || !seen || document.hidden) { t0 += 16; return; } // 안 보이는 동안은 시계를 멈춘다
+    var t = ((now - t0) / 1000) % (RUN + HOLD + FADE);
+    var p = Math.min(1, t / RUN);
+    scene.set(p);
+    box.style.setProperty("--nx-fig-fade", t > RUN + HOLD ? String(1 - (t - RUN - HOLD) / FADE) : "1");
+    var n = stepAt(p);
+    var lis = box.querySelectorAll(".nx-fig-steps li");
+    for (var i = 0; i < lis.length; i++) lis[i].classList.toggle("on", i === n);
+  }
+
+  function mount(hero) {
+    box = document.createElement("figure");
+    box.className = "nx-fig";
+    box.setAttribute("aria-label", "도면을 스캐너가 지나가면 벽이 서고 가전이 놓이는 그림");
+    box.innerHTML = '<div class="nx-fig-stage iso"></div><ol class="nx-fig-steps">' +
+      STEPS.map(function (s) { return "<li>" + s[1] + "</li>"; }).join("") + "</ol>";
+    var bg = hero.querySelector(".hero-bg");
+    hero.insertBefore(box, bg || hero.firstChild);
+    var mine = box;
+    import("./js/makescene.js").then(function (m) {
+      if (box !== mine) return; // 그새 다른 화면으로 갔다
+      if (!document.querySelector("style[data-anatomy]")) {
+        var st = document.createElement("style"); st.dataset.anatomy = ""; st.textContent = m.ISO_CSS; document.head.prepend(st);
+      }
+      scene = m.createScene(box.querySelector(".nx-fig-stage"));
+      if (still) { scene.set(1); box.querySelectorAll(".nx-fig-steps li")[2].classList.add("on"); return; }
+      io = new IntersectionObserver(function (es) { seen = es[0].isIntersecting; });
+      io.observe(box);
+      t0 = performance.now();
+      frame = requestAnimationFrame(tick);
+    });
+  }
+
+  function check() {
+    var hero = document.querySelector("#app .hero");
+    if (!hero) { if (box) stop(); return; }
+    if (box && hero.contains(box)) return;
+    if (box) stop();
+    mount(hero);
+  }
+
+  function start() { check(); new MutationObserver(check).observe(document.getElementById("app"), { childList: true }); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
