@@ -50,8 +50,30 @@ def test_pushing_the_wall_to_the_sash_merges_the_balcony_into_the_room():
     ids = {w.wall_id for w in after.walls}
     assert ids == {"w1", "w2", "w4", "w7"}  # 옮긴 벽은 새시와 겹쳐 없어지고, 발코니 옆벽은 0이 되어 없어진다
     assert ends(after, "w2") == [(4, 0), (4, 4.5)] and ends(after, "w4") == [(0, 4.5), (0, 0)]
-    assert [o.opening_id for o in after.openings] == ["c1"]  # 발코니 문은 없어지고 새시 창은 남는다
+    assert [o.opening_id for o in after.openings] == ["c1"]  # 발코니 문은 없어지고 새시 창은 남는다 (창만 새시로 옮겨 간다)
     assert info["merged"] is True and set(info["removed"]) == {"w3", "w5", "w6"}
+
+
+def test_window_on_the_wall_pushed_to_the_sash_moves_onto_the_sash():
+    # 지예 (12-14): 안쪽 벽과 창을 바깥 발코니 벽까지 옮기면 벽이 합쳐지며 창까지 없어졌다. 창은 바깥 줄로 가야 한다.
+    # 그 자리의 새시 창은 옮겨 온 창이 차지하고(문·창 자리 대체 규칙), 안 겹치는 새시 창은 그대로
+    room = balcony(openings=[op("v1", "w3", 1.0, "window", 1.5, 1.2, 0.9), op("c1", "w7", 2.0, "window", 1.5, 2.0, 0.2),
+                             op("c2", "w7", 0.2, "window", 0.6, 2.0, 0.2)])
+    after, info = move_wall(room, "w3", 1.5)
+    assert info["merged"] and info["merged_into"] == "w7"
+    got = {o.opening_id: o for o in after.openings}
+    assert set(got) == {"v1", "c2"}
+    v = got["v1"]
+    assert v.wall_id == "w7" and v.offset_m == pytest.approx(1.5)  # w3의 1.0~2.5 m (x 3.0~1.5)는 w7의 1.5~3.0 m
+    assert (v.width_m, v.height_m, v.sill_m) == (1.5, 1.2, 0.9)
+
+
+def test_window_carried_out_with_the_sash_stays_on_it():
+    room = balcony(openings=[op("v1", "w3", 1.0, "window", 1.5, 1.2, 0.9)])
+    after, info = move_wall(room, "w3", 2.0)  # 새시와 합친 뒤 새시째 0.5 m 더
+    assert info["carried"] == "w7"
+    v = next(o for o in after.openings if o.opening_id == "v1")
+    assert v.wall_id == "w7" and v.offset_m == pytest.approx(1.5) and after.wall("w7").start[1] == 5.0
 
 
 def test_moving_inward_past_the_end_of_a_side_wall_is_refused():

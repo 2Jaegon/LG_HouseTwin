@@ -283,9 +283,9 @@ class WallMixin:
             back = self._inverse(frame)
             seg = lambda w: (back(w.start), back(w.end))  # noqa: E731
             before = {w.wall_id for w in room.walls}
-            changed = [w for w in [wall_id, *[leg["wall"] for leg in legs], *info["stretched"], *info["removed"]] if w in before]
+            changed = [w for w in [wall_id, *[leg["wall"] for leg in legs], *info["stretched"], *info["removed"], *filter(None, [info.get("merged_into")])] if w in before]
             now = {w.wall_id for w in fixed.walls}
-            redrawn = [w for w in dict.fromkeys([wall_id, *[leg["wall"] for leg in legs], *info["stretched"], *info["added"]]) if w in now]
+            redrawn = [w for w in dict.fromkeys([wall_id, *[leg["wall"] for leg in legs], *info["stretched"], *info["added"], *filter(None, [info.get("merged_into")])]) if w in now]
             put = [(*(back(q) for q in opening_span(fixed, o)), o.type) for o in fixed.openings if o.wall_id in redrawn]
             p["floorplan"]["wall_edits"] = log_edit(p["floorplan"].get("wall_edits"), [seg(room.wall(w)) for w in dict.fromkeys(changed)],
                                                     [seg(fixed.wall(w)) for w in redrawn], put=put)

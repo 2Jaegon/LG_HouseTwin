@@ -184,3 +184,28 @@ def test_our_home_3d_walls_grow_only_by_the_corner_square(name):
     more = {w.wall_id: round(boxes[w.wall_id] - math.dist(w.start, w.end), 4) for w in home.walls}
     limit = 0.0 if name == "house-scan" else 2 * half
     assert {i: d for i, d in more.items() if d > limit + 0.006} == {}
+
+
+def test_straight_line_with_two_numbers_splits_at_the_wall_running_through_the_doors():
+    """집도면 현관 옆 세로벽 그대로 (2026-12-14): 위 14,520 · 아래 14,700. 그림에서 현관문(244 ~ 274 px)과 침실3 문(281 ~ 302 px)은
+    한 끊긴 자리로 찾히고, 그 사이를 침실3 윗벽(277.6 px)이 가로질러 지난다. 그 벽 자리에서 나누고 끊긴 자리도 둘로 나눈다"""
+    wall = PxWall(False, 409.1, 62.5, 426.5, 6.2, [(244.0, 302.0, True)])
+    ax = _Axis([Knot(51.5, 0, "top", 19860), Knot(409.5, 14520, "top", 19860), Knot(409.5, 14700, "bottom", 19860),
+                Knot(538.5, 19860, "top", 19860)], 40.8)
+    through = PxWall(True, 277.6, 367, 538, 6.8, [(376.0, 401.0, True)])
+    one_side = PxWall(True, 223.5, 409.1, 428, 7)       # 현관 윗벽: 오른쪽에서만 와 닿는다
+    balcony = [PxWall(True, 388, 318, 409.1, 4), PxWall(True, 388, 409.1, 538, 4)]  # 아래쪽 네 칸 모서리 (문에서 멀다)
+    warn = []
+    out = _split_conflicts([wall, through, one_side, *balcony], ax, _Axis([], 40.8), warn)
+    pieces = [w for w in out if not w.horiz]
+    assert [(p.a, p.b) for p in pieces] == [(62.5, 277.6), (277.6, 426.5)]
+    assert pieces[0].gaps[0][:2] == (244.0, 277.6 - 3.4) and pieces[1].gaps[0][:2] == (277.6 + 3.4, 302.0)
+    assert "모서리에서 나눠" in warn[0]
+
+
+def test_straight_line_with_two_numbers_and_no_four_way_corner_stays_straight():
+    wall = PxWall(False, 409.1, 62.5, 426.5, 6.2, [(244.0, 274.0, True)])
+    ax = _Axis([Knot(51.5, 0, "top", 19860), Knot(409.5, 14520, "top", 19860), Knot(409.5, 14700, "bottom", 19860),
+                Knot(538.5, 19860, "top", 19860)], 40.8)
+    out = _split_conflicts([wall, PxWall(True, 223.5, 409.1, 428, 7)], ax, _Axis([], 40.8), [])
+    assert [w for w in out if not w.horiz] == [wall]

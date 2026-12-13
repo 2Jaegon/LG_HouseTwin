@@ -351,7 +351,7 @@ def _carry(room: Room, wall_id: str, sash_id: str, c: float, d: float, n) -> tup
         return first, {**a, "carried": sash_id, "legs": legs}
     fixed, b = move_wall(first, sash_id, rest)
     removed = [*a["removed"], *b["removed"]]
-    return fixed, {"moved": wall_id, "delta": a["delta"], "removed": removed, "merged": True, "carried": sash_id,
+    return fixed, {"moved": wall_id, "delta": a["delta"], "removed": removed, "merged": True, "merged_into": sash_id, "carried": sash_id,
                    "stretched": [x for x in dict.fromkeys([*a["stretched"], *b["stretched"]]) if x not in removed],
                    "added": [x for x in [*a["added"], *b["added"]] if x not in removed],
                    "legs": [*legs, *[{**leg} for leg in b.get("legs", [{"wall": sash_id, "delta": b["delta"], "old": first.wall(sash_id)}])]]}
@@ -438,21 +438,28 @@ def move_wall(room: Room, wall_id: str, distance_m: float) -> tuple[Room, dict]:
         walls[jog.wall_id] = jog
         added.append(jog.wall_id)
     new = walls[wall_id]
-    merged = any(_off(new.start, s.start, s.end)[1] <= MERGE_M and _off(new.end, s.start, s.end)[1] <= MERGE_M
-                 and _covered(new.start, new.end, (s.start, s.end)) for s in stays)
+    into = next((s for s in stays if _off(new.start, s.start, s.end)[1] <= MERGE_M and _off(new.end, s.start, s.end)[1] <= MERGE_M
+                 and _covered(new.start, new.end, (s.start, s.end))), None)
+    merged = into is not None
     if merged:
         gone.append(wall_id)
     # 문·창: 옮긴 벽은 offset 그대로, 늘고 준 벽은 집에서 제자리 (벽 start가 움직였으면 offset을 고친다)
-    openings = []
+    openings, came = [], []
     keep = [walls[x.wall_id] for x in room.walls if x.wall_id not in gone] + [walls[a] for a in added]
     for o in room.openings:
         if o.wall_id in gone:
-            # 줄어 없어진 옆벽의 문·창은 늘어나 그 자리를 덮은 벽으로 옮겨 간다 (옮긴 벽 자기 것은 합칠 때 없앤다)
+            # 줄어 없어진 옆벽의 문·창은 늘어나 그 자리를 덮은 벽으로 옮겨 간다. 합친 벽의 창은 새시로 간다
+            # (지예: 창까지 없어졌다. 발코니로 나가던 문은 확장하면 필요 없어 없앤다)
             a, b = opening_span(room, o)
-            host = None if o.wall_id == wall_id else next((x for x in keep if _covered(a, b, (x.start, x.end))), None)
+            if o.wall_id == wall_id:
+                a, b, host = shift(a), shift(b), into if o.type == "window" else None
+            else:
+                host = next((x for x in keep if _covered(a, b, (x.start, x.end))), None)
             if host is not None:
                 t = min(_off(a, host.start, host.end)[0], _off(b, host.start, host.end)[0])
                 openings.append(o.model_copy(update={"wall_id": host.wall_id, "offset_m": round(t, 3)}))
+                if o.wall_id == wall_id:
+                    came.append(openings[-1])
             continue
         if o.wall_id in stretched:
             old, cur = room.wall(o.wall_id), walls[o.wall_id]
@@ -461,11 +468,14 @@ def move_wall(room: Room, wall_id: str, distance_m: float) -> tuple[Room, dict]:
             same_dir = _unit(old)[0] * _unit(cur)[0] + _unit(old)[1] * _unit(cur)[1] > 0
             o = o.model_copy(update={"offset_m": round(t if same_dir else t - o.width_m, 3)})
         openings.append(o)
+    # 옮겨 온 창이 새시의 원래 문·창과 벽 따라 겹치면 옮겨 온 것이 그 자리를 차지한다 (edit_openings와 같은 규칙)
+    openings = [o for o in openings if any(o is n for n in came) or not any(n.wall_id == o.wall_id and min(n.offset_m + n.width_m, o.offset_m + o.width_m)
+                                                             - max(n.offset_m, o.offset_m) > REPLACE_M for n in came)]
     floor = moved_points(room.floor, w, delta) if room.floor else room.floor
     floors = [moved_points(r, w, delta) for r in room.floors] if room.floors else room.floors
     fixed = tidy_openings(room.model_copy(update={"walls": keep, "openings": openings, "floor": floor, "floors": floors}))
     return fixed, {"moved": wall_id, "delta": [round(delta[0], 3), round(delta[1], 3)], "stretched": stretched,
-                   "removed": gone, "added": added, "merged": merged}
+                   "removed": gone, "added": added, "merged": merged, "merged_into": into.wall_id if merged else None}
 
 
 def set_wall_height(room: Room, wall_id: str, height_m: float) -> tuple[Room, list[str]]:
