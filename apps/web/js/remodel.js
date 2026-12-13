@@ -10,7 +10,7 @@ import { doorPanelHtml, wireDoorPanel } from "./doorpanel.js";
 import { doorSupport } from "./rigs/parts.js";
 import { CAB_PREFIX, cabKindOf, cabPanelHtml, doorReport, islandPassage, kitchenLibHtml, wireCabPanel } from "./kitchen.js";
 import { capturePanelState, restorePanelState } from "./panelstate.js";
-import { libraryTabsHtml, catalogDesignEntryHtml, libraryLocation, BUILTIN_GROUPS, FURNITURE_GROUPS, isVerifiedBuiltin, decorLibraryGroup } from "./catalogsections.js";
+import { libraryTabsHtml, catalogDesignEntryHtml, arrangeCatalogSections, libraryLocation, BUILTIN_GROUPS, FURNITURE_GROUPS, isVerifiedBuiltin, decorLibraryGroup } from "./catalogsections.js";
 import { DECOR_PICKS, mountLighting } from "./pendant.js";
 import { mountCurtains } from "./curtain.js";
 import { mountLaundryPanel } from "./laundrypanel.js";
@@ -1770,23 +1770,27 @@ export async function customer(pid) {
       box.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(attr==='builtin')builtinGroup=b.dataset.builtinGroup;else furnitureGroup=b.dataset.furnitureGroup;saveUiState(pid,{builtinGroup,furnitureGroup});renderDecorLib();renderLib();});
     }
   }
+  const arrangeCatalog = () => arrangeCatalogSections(libTab,{body:document.getElementById('catalogBody'),side:libAside.querySelector('.lib-side'),products:document.getElementById('lib'),decor:document.getElementById('decorLib'),lighting:document.getElementById('lightingLib'),curtain:document.getElementById('curtainLib')},catalogViewReady);
   function renderDecorLib() {
     const box = document.getElementById("decorLib");
     renderLibraryGroups();
+    arrangeCatalog();
     document.getElementById('lightingLib').hidden=!['all','decor'].includes(libTab);
     document.getElementById('curtainLib').hidden=!['all','decor'].includes(libTab)||(libTab==='decor'&&!!decorPick&&decorPick!=='curtain'&&!curtains?.selected()); // 고른 커튼 편집 칸은 분류와 상관없이 보인다
     renderDesignEntry();
     if (libTab === "finish") { renderFinishes(); return; }
     syncLightView();
-    const groups = libTab === "all" ? SECTION : libTab === "furniture" ? SECTION.filter(([g])=>['furniture','storage'].includes(g)&&(furnitureGroup==='all'||furnitureGroup===g)) : SECTION.filter(([g]) => g === libTab && !(g === "decor" && decorPick && decorPick !== "items"));
+    const groups = libTab === "all" ? [...SECTION.filter(([g])=>['furniture','storage'].includes(g)),...SECTION.filter(([g])=>!['furniture','storage'].includes(g))] : libTab === "furniture" ? SECTION.filter(([g])=>['furniture','storage'].includes(g)&&(furnitureGroup==='all'||furnitureGroup===g)) : SECTION.filter(([g]) => g === libTab && !(g === "decor" && decorPick && decorPick !== "items"));
     const legacyBuiltins=decorList.filter(d=>decorLibraryGroup(d)==='builtin'&&d.listed!==false&&!d.v2).map(tileHtml).join('');
     const builtinFurniture=legacyBuiltins?`<section class="dsec"><h3>빌트인 가구 · 기본 모델</h3><div class="dgrid">${legacyBuiltins}</div></section>`:'';
     const kitchenHtml = libTab === "builtin" && builtinGroup !== 'appliances' ? kitchenLibHtml(cabInfo.kinds,builtinGroup)+(builtinGroup==='furniture'?builtinFurniture:'') : libTab === "all" ? kitchenLibHtml(cabInfo.kinds)+builtinFurniture : "";
-    box.innerHTML = libTab === "lg" ? "" : libTab === "builtin" ? kitchenHtml : (libTab === "all" ? `<button class="dsec-lg" data-go="lg">LG 가전 고르러 가기 <span aria-hidden="true">›</span></button>` : "") + groups.map(([g, title]) => {
+    box.innerHTML = libTab === "lg" ? "" : libTab === "builtin" ? kitchenHtml : (libTab === "all" ? kitchenHtml : "") + groups.map(([g, title]) => {
       const items = decorList.filter((d) => decorLibraryGroup(d) === g && d.listed !== false && !d.v2);
       const tiles = (g === "structure" ? [items.find((d) => d.sku === "decor:wall")].filter(Boolean).map(tileHtml).join("") + wallTile() + moveTile() + items.filter((d) => d.sku !== "decor:wall").map(tileHtml).join("") : items.map(tileHtml).join(""));
-      return `<section class="dsec"><h3>${esc(title)}</h3><div class="dgrid">${tiles}</div></section>` + (F2_TITLE[g] ? f2SectionHtml(g) : "");
-    }).join("") + (libTab === "all" ? kitchenHtml : "");
+      const design=F2_TITLE[g]?f2SectionHtml(g):'';
+      if(libTab==='all'&&!tiles&&!design)return '';
+      return (tiles||libTab!=='all'?`<section class="dsec"><h3>${esc(title)}</h3><div class="dgrid">${tiles}</div></section>`:'') + design;
+    }).join("");
     box.querySelectorAll("[data-f2-cat]").forEach((b) => (b.onclick = () => { f2Pick.cat[b.dataset.f2Group] = b.dataset.f2Cat; renderDecorLib(); }));
     box.querySelectorAll("[data-f2-size]").forEach((b) => (b.onclick = () => { f2Pick.size = b.dataset.f2Size; renderDecorLib(); }));
     box.querySelectorAll("[data-decor]").forEach((b) => {
@@ -2059,17 +2063,17 @@ export async function customer(pid) {
   renderLib = () => {
     const panel=capturePanelState(studio.querySelector(".lib"));
     renderDesignEntry();
-    const builtinView=libTab==='builtin'&&builtinGroup==='appliances';
-    if(libTab!=='lg'&&!builtinView)return;
+    const builtinView=libTab==='builtin'&&builtinGroup==='appliances',allView=libTab==='all';
+    if(libTab!=='lg'&&!builtinView&&!allView)return;
     const viewPick={...pick},variants=f=>builtinView?f.variants.filter(v=>isVerifiedBuiltin(prodOf(v.sku))):f.variants;
-    const q = (builtinView?document.getElementById('builtinQ'):qEl).value.trim();
+    const q = allView?'':(builtinView?document.getElementById('builtinQ'):qEl).value.trim();
     const fW = fWEl.value, fH = fHEl.value;
-    const scope = shop.filter((f) => builtinView?variants(f).length:inScope(f.category));
+    const scope = shop.filter((f) => builtinView?variants(f).length:allView||inScope(f.category));
     const all = scope.flatMap((f) => variants(f).map((v) => ({ ...v, fam: f.family_id }))); // 보기용 참조이며 원본 카탈로그·선택 목록을 수정하지 않는다.
     const found = (f) => matchesProductQuery(q, builtinView?{...f,variants:variants(f)}:f, CATEGORY[f.category]);
     // 종류를 아직 안 골랐으면 설치 방식(빌트인/일반)만, 골랐으면 그 종류의 옵션을 차례로
-    const narrowed = builtinView?{remaining:all}:optionSteps(all, sel, cat ? null : ["install"]);
-    if(!builtinView){
+    const narrowed = builtinView||allView?{remaining:all}:optionSteps(all, sel, cat ? null : ["install"]);
+    if(!builtinView&&!allView){
       sel = narrowed.sel;
       renderInstall(optionSteps(all, { ...sel, install: undefined }, cat ? null : ["install"]).remaining);
       renderSteps(narrowed.steps);
@@ -2079,10 +2083,10 @@ export async function customer(pid) {
       if (!left.has(viewPick[f.family_id] || variants(f)[0].sku)) { const v = variants(f).find((x) => left.has(x.sku)); if (v) viewPick[f.family_id] = v.sku; }
     });
     const pre = scope.filter((f) => variants(f).some((v) => left.has(v.sku)) && found(f)
-      && (builtinView||inRange(f.product_dims_mm?.w, fW) && inRange(f.product_dims_mm?.h, fH)));
-    if(!builtinView)setupBudget(pre);
-    const items = builtinView?pre:pre.filter(inBudget);
-    if (!builtinView&&budget) items.forEach((f) => { // 카드에 보이는 대표 모델도 고른 가격 범위 안의 것으로
+      && (builtinView||allView||inRange(f.product_dims_mm?.w, fW) && inRange(f.product_dims_mm?.h, fH)));
+    if(!builtinView&&!allView)setupBudget(pre);
+    const items = builtinView||allView?pre:pre.filter(inBudget);
+    if (!builtinView&&!allView&&budget) items.forEach((f) => { // 카드에 보이는 대표 모델도 고른 가격 범위 안의 것으로
       const ok = (v) => typeof v?.price_krw === "number" && (budget.atMin || v.price_krw >= budget.lo) && (budget.atMax || v.price_krw <= budget.hi);
       const cur = variants(f).find((v) => v.sku === viewPick[f.family_id]) || variants(f)[0];
       if (!ok(cur)) { const v = variants(f).find((x) => left.has(x.sku) && ok(x)); if (v) viewPick[f.family_id] = v.sku; }
@@ -2091,7 +2095,7 @@ export async function customer(pid) {
       const hit = matchingProductSku(q, variants(f).filter(v=>left.has(v.sku)), viewPick[f.family_id] || variants(f)[0].sku);
       if (hit) viewPick[f.family_id] = hit;
     });
-    if(!builtinView){suggPool = items.filter((f) => !f.demo_only && f.product_dims_mm?.w && f.product_dims_mm?.h && f.product_dims_mm?.d)
+    if(!builtinView&&!allView){suggPool = items.filter((f) => !f.demo_only && f.product_dims_mm?.w && f.product_dims_mm?.h && f.product_dims_mm?.d)
       .slice(0, SUGG_POOL).map((f) => viewPick[f.family_id] || variants(f)[0].sku);scheduleSuggest();}
     const sortBy = document.getElementById("sortBy").value;
     const priceOf = (f) => (variants(f).find((v) => v.sku === viewPick[f.family_id]) || variants(f)[0]).price_krw ?? Infinity;
@@ -2100,9 +2104,9 @@ export async function customer(pid) {
     items.sort((a, b) => a.demo_only - b.demo_only || (sortBy === "price" ? priceOf(a) - priceOf(b) : sortBy === "size" ? sizeOf(a) - sizeOf(b) : wants(prefs, b.category) - wants(prefs, a.category))
       || isRec(b) - isRec(a)); // 기본: 가입 때 고른 관심 가전, 그다음 이 집에 들어가는 제품을 위로
     items.splice(0,items.length,...rankedFamilies(items,designRecommendations,sortBy));
-    if(!builtinView)renderApplied();
+    if(!builtinView&&!allView)renderApplied();
     document.getElementById("libCount").innerHTML = `<b>${items.length.toLocaleString("ko-KR")}</b>개 모델`;
-    document.getElementById("lib").innerHTML = items.map((f) => {
+    document.getElementById("lib").innerHTML = (allView&&items.length?'<li class="catalog-section-title"><h3>LG 가전</h3></li>':'')+items.map((f) => {
       const d = f.product_dims_mm || {}, sized = d.w && d.h && d.d;
       const sku = viewPick[f.family_id] || variants(f)[0].sku, v = variants(f).find((x) => x.sku === sku);
       const dots = colorDots(builtinView?{...f,variants:variants(f)}:f), many = dots.length > 1;
@@ -2116,7 +2120,7 @@ export async function customer(pid) {
         <div class="card-foot">
           ${v.color ? `<div class="color-row"><span class="vk">색상</span>${many ? `<span class="variants" role="radiogroup" aria-label="색상 고르기">${dots.slice(0, MAX_DOTS).map((x) => { const on = x.color === v.color && x.hex === v.hex; return `<button class="vsw ${on ? "on" : ""}" data-fam="${esc(f.family_id)}" data-pick="${esc(on ? sku : x.sku)}" title="${esc(finishLabel(x))}" aria-label="${esc(finishLabel(x))}" role="radio" aria-checked="${on}"><i style="background:${esc(x.hex || "#fff")}"></i></button>`; }).join("")}${dots.length > MAX_DOTS ? `<span class="more-dots" title="상세에서 색상 ${dots.length}가지를 모두 볼 수 있어요">+${dots.length - MAX_DOTS}</span>` : ""}</span>` : `<span class="one-color">${esc(v.color)}</span>`}</div>` : `<span></span>`}
           ${inlineApplianceCardHtml({...prodOf(sku),sku,demo_only:f.demo_only},inlineAppliances.state(),designRecommendations)}${sized && !f.demo_only ? `<button class="small place-btn" data-place="${esc(sku)}" aria-label="${esc(f.name)} 공간에 배치하기" title="공간에 배치하기">배치하기</button>` : ""}</div></li>`;
-    }).join("") || `<li class="muted">해당 제품이 없습니다.</li>`;
+    }).join("") || (allView?'':`<li class="muted">해당 제품이 없습니다.</li>`);
     document.querySelectorAll('#lib [data-design-add]').forEach(button=>{button.onclick=e=>{e.stopPropagation();const sku=button.dataset.designAdd;rememberCatalogModel(sku);inlineAppliances.setQuantity(sku,inlineAppliances.state().skus.filter(s=>s===sku).length+1);};});
     document.querySelectorAll('#lib [data-design-qty]').forEach(input=>{input.onclick=e=>e.stopPropagation();input.oninput=e=>{e.stopPropagation();const sku=input.dataset.designQty,n=input.value.trim()===''?NaN:Number(input.value);if(n>0)rememberCatalogModel(sku);inlineAppliances.setQuantity(sku,n);};});
     document.querySelectorAll("#lib [data-pick]").forEach((b) => {
@@ -2145,6 +2149,7 @@ export async function customer(pid) {
     restorePanelState(studio.querySelector(".lib"),panel);
   };
   catalogViewReady=true;
+  arrangeCatalog();
   document.getElementById('builtinQ').oninput=renderLib;
   // ---- 제품 상세 창: 사진·모델명·크기·색상 ----
   // 카탈로그 spec_notes(근거)·필요 공간 같은 숫자는 판정에만 쓰고 화면에는 내지 않는다
