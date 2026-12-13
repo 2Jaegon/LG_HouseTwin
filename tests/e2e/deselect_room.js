@@ -58,7 +58,8 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
   // ---- 영역·설비 창: 도면에서 영역 누르기 (방 모양을 영역으로 보여 준다) ----
   const fake = rooms.map((r, i) => ({ zone_id: `z_t${i}`, purpose: i ? "bedroom" : "living", name: r.name, polygon_m: r.polygon }));
   await page.route(`**/api/projects/${PID}/zones`, (route) => (route.request().method() === "GET" ? route.fulfill({ json: fake }) : route.continue()));
-  await page.click("#pinBtn");
+  await page.click("#pinBtn"); // 3D 오른쪽 창 → 평면도에서 보기
+  await page.click("#hpPlanView");
   await page.waitForSelector(".hp #hpPlan polygon.zone");
   const hint = async () => (await page.locator(".hp .hp-detail").textContent()).trim();
   const zoneOn = async () => page.locator(".hp #hpPlan polygon.zone.sel").count();
@@ -93,7 +94,8 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
   await page.keyboard.press("Escape");
   await page.waitForTimeout(300);
   check("Esc를 한 번 더 누르면 창이 닫힌다", (await page.locator(".hp").count()) === 0);
-  await page.click("#pinBtn");
+  await page.click("#pinBtn"); // 3D 오른쪽 창 → 평면도에서 보기
+  await page.click("#hpPlanView");
   await page.waitForSelector(".hp #hpPlan polygon.zone");
   await page.click(`.hp [data-pick-zone="${zid}"]`);
   await page.click(`.hp [data-pick-zone="${zid}"]`);

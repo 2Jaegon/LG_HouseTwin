@@ -50,7 +50,8 @@ const fail = (m) => { throw new Error(m); };
     console.log("끈 뒤 영역:", JSON.stringify(moved));
     if (Math.hypot(moved[2][0] - 3.4, moved[2][1] - 3.2) > 0.2) fail("꼭짓점이 끈 자리로 옮겨지지 않았다");
     await page.screenshot({ path: path.join(SHOTS, "area3d_1_vertex.png") });
-    await page.click(".hp-dock #hpUndo");
+    await page.mouse.click(cx, cy); // 3D에 키보드 자리를 두고 Ctrl+Z (창이 되돌린다. 편집기 되돌리기는 같이 돌지 않는다)
+    await page.keyboard.press("Control+z");
     await page.waitForTimeout(1200);
     const back = (await req(`/api/projects/${PID}/zones`)).find((q) => q.zone_id === z.zone_id).polygon_m;
     if (JSON.stringify(back) !== JSON.stringify([[0.3, 0.3], [3, 0.3], [3, 2.5], [0.3, 2.5]])) fail("되돌리기로 원래 영역이 돌아와야 한다");

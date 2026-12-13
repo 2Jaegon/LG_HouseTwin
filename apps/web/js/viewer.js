@@ -385,7 +385,7 @@ export function makeViewer(el, handlers = {}) {
   const hoodCandG = new THREE.Group(); // 후드 후보 (미확정): 놓은 물건이 아니라 점선 상자와 이름표만
   scene.add(hoodCandG);
   const homeG = new THREE.Group(); // 우리 집 정보: 보유 가전(회색 상자·이름표)과 설비 핀. 3D에서는 보여 주기만 (찍고 옮기는 건 2D)
-  let lastHome = {}; // 모델이 늦게 오면 마지막 표시로 다시 그린다
+  let lastHome = {}, homeKey = null; // 모델이 늦게 오면 마지막 표시로 다시 그린다. homeKey = 지금 그린 것 (같으면 다시 안 그림)
   scene.add(homeG);
   // 회전 고리: 고른 물건 둘레 바닥에 고리와 손잡이. 손잡이(또는 고리)를 끌면 커서 쪽으로 돈다 (Planner 5D·Houzz처럼)
   const RING_HEX = 0x6b6f76, RING_ON_HEX = 0x2f3236; // 빨강은 "안 들어감"으로 읽혀서 쓰지 않는다
@@ -2191,8 +2191,11 @@ export function makeViewer(el, handlers = {}) {
       }
     },
     /** 보유 가전·설비 핀 표시. owned: [{center_xz, yaw_rad, size_m, label, keep}], pins: [{xz, height_m, kind, status, label}] */
-    setHomeMarks(marks = {}) {
+    setHomeMarks(marks = {}, force = false) {
       const { owned = [], pins = [] } = marks;
+      const key = JSON.stringify(marks);
+      if (!force && key === homeKey) return; // 3D 영역·설비 창은 끄는 동안 자주 부른다: 같은 것이면 다시 짓지 않는다
+      homeKey = key;
       lastHome = marks;
       for (const c of [...homeG.children]) {
         homeG.remove(c);
@@ -2207,7 +2210,7 @@ export function makeViewer(el, handlers = {}) {
           m.traverse((q) => { if (q.isMesh) { q.userData.shared = true; q.castShadow = true; q.receiveShadow = true; } });
           g.add(m);
         } else {
-          if (o.sku && !tmpl) loadModel(o.sku).then((ok) => { if (ok && alive && lastHome === marks) api.setHomeMarks(marks); }).catch(() => {});
+          if (o.sku && !tmpl) loadModel(o.sku).then((ok) => { if (ok && alive && lastHome === marks) api.setHomeMarks(marks, true); }).catch(() => {});
           const box = new THREE.BoxGeometry(w, h, d);
           const fill = new THREE.Mesh(box, new THREE.MeshStandardMaterial({ color: 0xb9b4ac, roughness: 0.8, transparent: true, opacity: o.keep ? 0.85 : 0.45 }));
           const edge = new THREE.LineSegments(new THREE.EdgesGeometry(box), new THREE.LineBasicMaterial({ color: 0x6b655d }));

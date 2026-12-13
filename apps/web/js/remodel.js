@@ -2993,6 +2993,7 @@ export async function customer(pid) {
     if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName) || document.activeElement?.isContentEditable) return; // 채팅·검색·치수 입력 중에는 단축키 없음
     if (viewer.walking()) return; // 둘러보기 중에는 걷기 키만 (뷰어가 받는다)
     const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (homeDock && (k === "Escape" || ((k === "z" || k === "y") && (e.ctrlKey || e.metaKey)))) return; // 영역·설비 창이 제 되돌리기·Esc를 한다 (편집기 되돌리기까지 같이 돌지 않게)
     const draftPlacement=catalogDraft?.state();
     if(draftPlacement){
       if(k==='Escape'){e.preventDefault();cancelCatalog();return;}
