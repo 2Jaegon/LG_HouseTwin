@@ -254,7 +254,7 @@ def test_duplicate_room_chat_choice_resolves_its_id_and_unrelated_words_do_not_s
     for x in (4, 6):
         svc.create_zone(pid, "bedroom", [[x, 1], [x + 1, 1], [x + 1, 3], [x, 3]], name="방")
     choices = draft(c, pid, "방 꾸미기")["ask"]["choices"]
-    target = next(x for x in choices if "방" in x["label"])
+    target = next(x for x in choices if x["label"].startswith("방 ·"))
     got = draft(c, pid, target["say"])
     assert got["patch"].get("zone_id") == target["zone_id"]
     assert "zone_id" not in draft(c, pid, "방향은 그대로", zone_id=living["zone_id"])["patch"]

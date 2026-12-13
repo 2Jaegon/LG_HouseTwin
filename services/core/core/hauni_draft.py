@@ -163,8 +163,8 @@ def read_area_turn(text: str, draft: dict) -> dict:
     zones = draft.get("zones") or []
     aliases = {"kitchen": r"주방|부엌|키친", "living": r"거실", "bedroom": r"침실|안방|아이\s*방|(?<!주)방(?!향|법|식)"}
     named_kinds = {k for k, pat in aliases.items() if re.search(pat, t)}
-    by_id = [z for z in zones if re.search(r"(?<![\w-])" + re.escape(z["zone_id"]) + r"(?![\w-])", t)]
-    by_name = [z for z in zones if z.get("name") and z["name"] in t]
+    by_id = [z for z in zones if re.search(r"(?<![\w-])" + re.escape(z["zone_id"]) + r"(?=$|[^\w-]|[을를이가은는](?:\s|$))", t)]
+    by_name = [z for z in zones if z.get("name") and (bool(re.search(r"(?<!주)방(?!향|법|식|금|문|송|전)", t)) if z["name"] == "방" else z["name"] in t)]
     matched = by_id or by_name or [z for z in zones if kind_of(z.get("purpose")) in named_kinds]
     # A phrase naming two spaces never silently chooses one of them.
     ambiguous = len(matched) > 1 or len(named_kinds) > 1
