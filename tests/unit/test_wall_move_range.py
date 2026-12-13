@@ -46,6 +46,10 @@ ROOMS = {
     "inner": [wall("w1", (0, 0), (8, 0)), wall("w2", (8, 0), (8, 6)), wall("w3", (8, 6), (0, 6)), wall("w4", (0, 6), (0, 0)),
               wall("p", (0, 4), (8, 4)), wall("q", (2, 2), (6, 2))],
     # 방 가운데로 들어온 칸막이(T자): 칸막이 끝이 벽 중간에 닿아 있다
+    # 발코니 옆 벽이 옆 발코니 벽(n1)이 닿는 자리에서 두 토막(w6a·w6b)으로 나뉘어 있다: 첫 토막 끝에서 멈추면 안 된다
+    "split": [wall("w1", (0, -6), (4, -6)), wall("w2", (4, -6), (4, 3)), wall("w3", (4, 3), (0, 3)), wall("w4", (0, 3), (0, -6)),
+              wall("w5", (0, 3), (0, 5)), wall("w6a", (4, 3), (4, 4)), wall("w6b", (4, 4), (4, 5)), wall("w7", (0, 5), (4, 5)),
+              wall("n1", (4, 4), (6, 4)), wall("n2", (6, 4), (6, 5)), wall("n3", (6, 5), (4, 5))],
     "partition": [wall("p1", (0, 0), (5, 0)), wall("p2", (5, 0), (5, 3)), wall("p3", (5, 3), (0, 3)), wall("p4", (0, 3), (0, 0)),
                   wall("p5", (2, 0), (2, 1.2), t=0.1)],
 }
@@ -110,3 +114,30 @@ def test_wall_passes_an_inner_parallel_wall_but_not_the_far_outer_wall():
     assert fixed.wall("p").start == (0, 1) and fixed.wall("q").start == (2, 2)
     with pytest.raises(ValueError, match="through"):
         move_wall(room, "p", -4.1)  # 안쪽으로 반대편 바깥벽 w1을 지나 집 밖으로는 못 간다
+
+
+FIXTURES = ROOT / "tests/web/fixtures"
+
+
+def test_side_wall_split_at_the_neighbour_balcony_does_not_stop_the_wall():
+    # 지예 (12-14, 여러 번 말함): 확장 모드에서 주방 쪽 발코니 창을 바깥으로 옮기면 양옆 발코니 줄에서 막힌다.
+    # 옆 벽이 옆 발코니 벽이 닿는 자리에서 두 토막이라, 첫 토막이 없어지는 곳을 끝으로 봤다. 벽 끝은 옆 벽 줄을 따라 계속 간다
+    room = Room(source="floorplan_image", walls=ROOMS["split"])
+    assert js_range(room, "w3")["max"] >= 2  # 적어도 새시(w7) 줄까지
+    fixed, info = move_wall(room, "w3", 1.5)
+    assert "w6a" in info["removed"]
+    assert sorted([fixed.wall("w6b").start[1], fixed.wall("w6b").end[1]]) == [4.5, 5]
+    assert max(fixed.wall("w2").start[1], fixed.wall("w2").end[1]) == 4.5
+
+
+@pytest.mark.parametrize("name,wid,cut", [("house-plan", "w3", "w53"), ("house-merged", "fw3", "fw53")])
+def test_kitchen_balcony_wall_of_our_home_moves_past_the_neighbour_balconies(name, wid, cut):
+    # 우리 집: 주방-발코니 벽(창 둘)이 옆 침실 발코니 줄(1,174 mm)에서 멈췄다. 바깥 새시 줄(2,174 mm)까지는 가야 한다
+    room = Room.model_validate(json.loads((FIXTURES / f"{name}.json").read_text(encoding="utf-8")))
+    assert js_range(room, wid)["max"] == pytest.approx(2.174, abs=0.002)
+    fixed, info = move_wall(room, wid, 1.5)
+    assert cut in info["removed"]
+    assert len([o for o in fixed.openings if o.wall_id == wid]) == 2  # 창은 옮긴 벽에 그대로
+    move_wall(room, wid, 2.174)  # 새시 줄까지 (새시가 벽을 다 덮지 않아 거기서 멈춘다)
+    with pytest.raises(ValueError, match="through"):
+        move_wall(room, wid, 2.234)
