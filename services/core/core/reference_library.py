@@ -10,13 +10,17 @@
 """
 from __future__ import annotations
 
+import csv
 import hashlib
+import io
 import json
 import re
 import sys
 import zipfile
 from collections import Counter
 from pathlib import Path
+
+from recommender.cabinet import KINDS, palette
 
 SCHEMA_VERSION = "2.0-internal"
 ROOMS = ("kitchen", "living")
@@ -26,6 +30,12 @@ MAX_JSON_BYTES = 20_000_000
 _ID = re.compile(r"[A-Za-z0-9_-]{1,64}")
 _PHOTO = re.compile(r"01_images/[a-z]+/(thumbs|details)/[A-Za-z0-9._-]+\.webp")
 _MANIFEST = "02_catalog/manifest.json"
+# 팀원이 채우는 작업표. 부위·상태 낱말은 묶음의 03_tags/component-vocabulary.json과 같다
+_ANNOTATIONS = re.compile(r"03_tags/component-annotations[^/]*\.csv")
+_BINDINGS = re.compile(r"04_model_material_mapping/reference-bindings[^/]*\.csv")
+PARTS = ("upper_cabinet", "base_cabinet", "tall_cabinet", "island_cabinet", "countertop", "backsplash", "cabinet_door", "handle", "plinth",
+         "living_storage", "tv_unit", "bookcase", "sofa", "coffee_table", "dining_table", "wall_finish", "floor_finish", "lighting")
+STATUSES = ("not_started", "candidate", "visually_reviewed", "needs_confirmation")
 
 
 def _invalid(msg: str):
@@ -78,6 +88,47 @@ def _tags(rows) -> list[dict]:
     return out
 
 
+def _sheet(pack: _Pack, pattern: re.Pattern):
+    """작업표 줄을 (줄 번호, 채운 칸만)으로. 빈 줄은 건너뛴다."""
+    for n in sorted(x for x in pack.sizes if pattern.fullmatch(x)):
+        try:
+            text = pack.read(n, MAX_JSON_BYTES).decode("utf-8-sig")
+        except UnicodeDecodeError:
+            raise _invalid(f"UTF-8이 아니에요 ({n}). 엑셀에서는 'CSV UTF-8'로 저장해 주세요") from None
+        reader = csv.DictReader(io.StringIO(text, newline=""))
+        for row in reader:
+            cells = {k: v.strip() for k, v in row.items() if k and isinstance(v, str) and v.strip()}
+            if cells:
+                yield f"{n.rsplit('/', 1)[-1]} {reader.line_num}번째 줄", cells
+
+
+def _apply_sheets(pack: _Pack, items: dict[str, dict]) -> None:
+    """작업표를 사진 기록에 붙인다. 아직 안 채운 줄은 건너뛰고, 모르는 사진·부위·상태·장·마감이 있으면 줄 번호와 함께 Invalid."""
+    materials = {f["id"] for g in ("panel", "top", "handle", "glass") for f in palette()[g]}
+
+    def target(where, row):
+        if row.get("reference_id") not in items:
+            raise _invalid(f"{where}: 묶음에 없는 사진이에요 ({row.get('reference_id')})")
+        if row.get("target_part") not in PARTS:
+            raise _invalid(f"{where}: 모르는 부위예요 ({row.get('target_part')})")
+        return items[row["reference_id"]]
+    for where, row in _sheet(pack, _ANNOTATIONS):
+        status = row.get("annotation_status", "not_started")
+        if status not in STATUSES:
+            raise _invalid(f"{where}: 모르는 상태예요 ({status})")
+        if status == "not_started":
+            continue
+        it = target(where, row)
+        it["component_annotations"] = [*(it.get("component_annotations") or []), {k: v for k, v in row.items() if k not in ("reference_id", "room")}]
+    for where, row in _sheet(pack, _BINDINGS):
+        it = target(where, row)
+        if row.get("model_asset_id") and row["model_asset_id"] not in KINDS:
+            raise _invalid(f"{where}: 우리에게 없는 장이에요 ({row['model_asset_id']})")
+        if row.get("material_preset_id") and row["material_preset_id"] not in materials:
+            raise _invalid(f"{where}: 우리에게 없는 마감이에요 ({row['material_preset_id']})")
+        it["asset_bindings"] = [*(it.get("asset_bindings") or []), {k: v for k, v in row.items() if k != "reference_id"}]
+
+
 def _record(it: dict) -> dict:
     """묶음의 사진 한 장 → 저장할 기록. public만 고객 쪽으로 나간다."""
     reviewed, candidates = _tags((it.get("tags") or {}).get("reviewed")), _tags((it.get("tags") or {}).get("candidates"))
@@ -111,7 +162,7 @@ def read_package(path) -> dict:
         for n in pack.sizes:
             if re.fullmatch(r"06_quality/[^/]*checksums?[^/]*\.json", n):
                 sums.update(pack.json(n))
-        records, photos = [], {}
+        items, photos = {}, {}
         for n in names:
             it = pack.json(n)
             if not isinstance(it, dict) or not isinstance(it.get("id"), str) or not _ID.fullmatch(it["id"]):
@@ -130,15 +181,16 @@ def read_package(path) -> dict:
                 if rel in sums and hashlib.sha256(data).hexdigest() != sums[rel]:
                     raise _invalid(f"체크섬이 달라요 ({rel})")
                 photos[(it["id"], size)] = data
-            records.append(_record(it))
-        return {"library_version": str(manifest.get("library_version") or ""), "records": records, "photos": photos}
+            items[it["id"]] = it
+        _apply_sheets(pack, items)
+        return {"library_version": str(manifest.get("library_version") or ""), "records": [_record(it) for it in items.values()], "photos": photos}
     finally:
         pack.close()
 
 
 def summary(records: list[dict], photos: dict, library_version: str) -> dict:
     return {"count": len(records), "rooms": dict(sorted(Counter(r["public"]["room"] for r in records).items())),
-            "photos": len(photos), "library_version": library_version}
+            "photos": len(photos), "annotated": sum(r["public"]["annotated"] for r in records), "library_version": library_version}
 
 
 if __name__ == "__main__":

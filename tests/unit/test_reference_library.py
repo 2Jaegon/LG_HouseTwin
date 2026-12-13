@@ -74,7 +74,7 @@ def pack(tmp_path):
 
 def test_import_puts_items_tags_and_photos_in_the_db(svc, pack):
     out = svc.import_reference_library(pack)
-    assert out == {"count": 2, "rooms": {"kitchen": 1, "living": 1}, "photos": 4, "library_version": "test-v1"}
+    assert out == {"count": 2, "rooms": {"kitchen": 1, "living": 1}, "photos": 4, "annotated": 0, "library_version": "test-v1"}
     lib = svc.reference_library()
     assert [i["id"] for i in lib["items"]] == ["fl_b", "nr_a"]
     a = lib["items"][1]
@@ -182,3 +182,54 @@ def test_a_folder_that_was_unzipped_works_like_the_zip(svc, pack, tmp_path):
     with zipfile.ZipFile(pack) as z:
         z.extractall(tmp_path / "unzipped")
     assert svc.import_reference_library(tmp_path / "unzipped" / TOP)["count"] == 2
+
+
+# ---- 팀원이 채우는 작업표 (CSV): 부위별 분석, 모델·마감 연결 ----
+
+ANN = "reference_id,room,target_part,color_family,surface_appearance,pattern_type,pattern_direction,pattern_scale_description,finish_appearance,door_profile,handle_profile,annotation_status,evidence_note"
+BIND = "reference_id,target_part,model_asset_id,material_preset_id,design_profile_id,binding_status,review_note"
+
+
+def sheets(ann=None, bind=None):
+    out = {}
+    if ann is not None:
+        out[f"{TOP}/03_tags/component-annotations-template.csv"] = "\ufeff" + "\r\n\r\n".join([ANN, *ann])  # 받은 양식처럼 빈 줄이 끼어 있다
+    if bind is not None:
+        out[f"{TOP}/04_model_material_mapping/reference-bindings-template.csv"] = "\ufeff" + "\n".join([BIND, *bind])
+    return out
+
+
+def test_filled_annotation_sheet_is_imported(svc, tmp_path):
+    out = svc.import_reference_library(make_zip(tmp_path / "a.zip", extra=sheets(ann=[
+        "nr_a,kitchen,base_cabinet,brown,wood_look,,,,matte,flat,handleless,visually_reviewed,하부장만 나무",
+        "nr_a,kitchen,upper_cabinet,white,,,,,,flat,,needs_confirmation,",
+        "fl_b,living,,,,,,,,,,not_started,"])))
+    assert out["annotated"] == 1
+    parts = svc.reference_library_parts("nr_a")["component_annotations"]
+    assert [p["target_part"] for p in parts] == ["base_cabinet", "upper_cabinet"]
+    assert parts[0]["surface_appearance"] == "wood_look" and "pattern_type" not in parts[0]  # 빈칸은 지어내지 않고 뺀다
+    assert {i["id"]: i["annotated"] for i in svc.reference_library()["items"]} == {"nr_a": True, "fl_b": False}
+
+
+def test_filled_binding_sheet_is_imported(svc, tmp_path):
+    svc.import_reference_library(make_zip(tmp_path / "b.zip", extra=sheets(bind=["nr_a,base_cabinet,base,walnut,,reviewed,"])))
+    assert svc.reference_library_parts("nr_a")["asset_bindings"] == [
+        {"target_part": "base_cabinet", "model_asset_id": "base", "material_preset_id": "walnut", "binding_status": "reviewed"}]
+
+
+def test_unfilled_sheets_change_nothing(svc, tmp_path):
+    out = svc.import_reference_library(make_zip(tmp_path / "c.zip", extra=sheets(ann=["nr_a,kitchen,,,,,,,,,,not_started,"], bind=[])))
+    assert out["annotated"] == 0 and svc.reference_library_parts("nr_a") == {"component_annotations": [], "asset_bindings": []}
+
+
+@pytest.mark.parametrize("why, kw", [
+    ("묶음에 없는 사진", {"ann": ["nr_zz,kitchen,base_cabinet,white,,,,,,,,visually_reviewed,"]}),
+    ("모르는 부위", {"ann": ["nr_a,kitchen,roof,white,,,,,,,,visually_reviewed,"]}),
+    ("모르는 상태", {"ann": ["nr_a,kitchen,base_cabinet,white,,,,,,,,done,"]}),
+    ("우리에게 없는 장", {"bind": ["nr_a,base_cabinet,made_up,walnut,,reviewed,"]}),
+    ("우리에게 없는 마감", {"bind": ["nr_a,base_cabinet,base,made_up,,reviewed,"]}),
+])
+def test_a_wrong_sheet_row_is_refused_with_its_line(svc, tmp_path, why, kw):
+    with pytest.raises(Invalid, match=r"\d+번째 줄"):
+        svc.import_reference_library(make_zip(tmp_path / "bad.zip", extra=sheets(**kw)))
+    assert svc.reference_library()["items"] == [], why

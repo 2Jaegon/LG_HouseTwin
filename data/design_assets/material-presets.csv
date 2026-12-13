@@ -1,0 +1,45 @@
+﻿material_preset_id,display_name,appearance_family,base_color,base_color_texture_asset,normal_texture_asset,roughness_texture_asset,roughness,metalness,pattern_scale_mm,grain_direction,applicable_slots,availability_status,review_note
+warmwhite_matte,웜화이트 무광,matte,#F3EFE7,,,,,,,,front|body|accent,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
+warmwhite_gloss,웜화이트 유광,gloss,#F4F0E9,,,,,,,,front|body|accent,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
+ivory_matte,아이보리 무광,matte,#EDE4D3,,,,,,,,front|body|accent,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
+beige_matte,베이지 무광,matte,#E3D5BF,,,,,,,,front|body|accent,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
+greige_matte,그레이지 무광,matte,#CFC6B8,,,,,,,,front|body|accent,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
+taupe_matte,토프 무광,matte,#A39383,,,,,,,,front|body|accent,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
+grey_matte,그레이 무광,matte,#B9BBBD,,,,,,,,front|body|accent,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
+charcoal_matte,차콜 무광,matte,#3F3E3C,,,,,,,,front|body|accent,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
+charcoal_gloss,차콜 유광,gloss,#3A3A39,,,,,,,,front|body|accent,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
+sage_matte,세이지 무광,matte,#A9B4A0,,,,,,,,front|body|accent,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
+navy_matte,네이비 무광,matte,#2F3D52,,,,,,,,front|body|accent,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
+lightoak,라이트오크,wood,#CDAE84,,,,,,,vertical,front|body|accent,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
+walnut,월넛,wood,#6E4C34,,,,,,,vertical,front|body|accent,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
+plaster_lightgreige,미장 라이트그레이지,plaster,#DDD8CF,,,,,,,,front|body|accent,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
+plaster_greige,미장 그레이지,plaster,#C9C0B2,,,,,,,,front|body|accent,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
+smoked_oak,스모크 오크,wood,#7B6F62,,,,,,,vertical,front|body|accent,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
+wenge_dark,웬지 다크 (가로 결),wood,#3B3027,,,,,,,horizontal,front|body|accent,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
+charcoal_oak,차콜 오크,wood,#35332F,,,,,,,vertical,front|body|accent,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
+marble_white_panel,결 대리석 도어,stone_veined,#E6E2DC,,,,,,,,front|body|accent,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
+cream_matte,크림 무광,matte,#E8DFCE,,,,,,,,front|body|accent,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
+oak_medium,미디엄 오크,wood,#A8845E,,,,,,,vertical,front|body|accent,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
+smoked_oak_dark,다크 스모크 오크,wood,#4B3B2D,,,,,,,vertical,front|body|accent,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
+taupe_greige_matte,토프 그레이지 무광,matte,#8A8074,,,,,,,,front|body|accent,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
+stone_white,화이트 스톤,stone,#EEEDE9,,,,,,,,top,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
+stone_warmbeige,웜베이지 스톤,stone,#DCCFBD,,,,,,,,top,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
+ceramic_dark,다크 세라믹,stone,#3B3936,,,,,,,,top,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
+marble_white,결 대리석 화이트,stone_veined,#ECE9E4,,,,,,,,top,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
+marble_darkvein,짙은 결 대리석,stone_veined,#DCD6D0,,,,,,,,top,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
+travertine_beige,트래버틴 베이지,travertine,#CFC4B2,,,,,,,,top,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
+stone_lightgreige,라이트그레이지 스톤,stone,#D5CFC5,,,,,,,,top,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
+steel_brushed,브러시드 스테인리스,metal,#B7B5B0,,,,,,,,top,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
+steel,스테인리스,metal,#B9BBBC,,,,,,,,handle,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
+black,블랙,metal,#262626,,,,,,,,handle,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
+brass,골드,metal,#B79A63,,,,,,,,handle,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
+push,손잡이 없음,none,,,,,,,,,handle,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
+groove_alu,홈 손잡이 알루미늄,metal,#A9AAA8,,,,,,,,handle,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
+groove_black,홈 손잡이 블랙,matte,#211D19,,,,,,,,handle,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
+groove_brass,홈 손잡이 골드,metal,#B8975E,,,,,,,,handle,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
+groove_bronze,홈 손잡이 다크 브론즈,metal,#5A5045,,,,,,,,handle,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
+groove_oak,홈 손잡이 오크,wood,#A8845E,,,,,,,vertical,handle,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
+clear,맑은 투명 유리,glass,#EAF2F1,,,,,,,,glass,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
+bronze,브론즈 유리,glass,#8C6A4A,,,,,,,,glass,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
+smoke,스모크 유리,glass,#4D5054,,,,,,,,glass,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
+ribbed,리브드 유리,glass_ribbed,#E3ECEA,,,,,,,,glass,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
