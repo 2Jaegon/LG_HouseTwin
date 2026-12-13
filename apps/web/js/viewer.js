@@ -1419,8 +1419,9 @@ export function makeViewer(el, handlers = {}) {
     if (!o) return null;
     if (o.userData.router) return { type: "router", id: "router" };
     const mat = hit.object.material?.name || null; // 누른 면의 재질: 색 고르기에서 그 부위를 바로 고른다
-    if (o.userData.placementId) return { type: "placement", id: o.userData.placementId, mat };
-    return { type: "object", id: o.name, mat };
+    const y = hit.point.y; // 누른 점 높이: 끌면 이 높이 평면을 따라가야 누른 점이 커서에 붙어 있다
+    if (o.userData.placementId) return { type: "placement", id: o.userData.placementId, mat, y };
+    return { type: "object", id: o.name, mat, y };
   };
   // 치우기에서 마우스가 올라간 스캔 가구·창. top = ✕를 띄울 자리(위쪽 가운데)
   const hoverHit = (e) => {
@@ -1783,7 +1784,10 @@ export function makeViewer(el, handlers = {}) {
       if (held) {
         held.byDrag = true;
         startEdgePan(e);
-        if (held.surface) held.grab = grabOffset(held.xz, planePoint({ clientX: down.x, clientY: down.y }, held.plane)); // 누른 자리 그대로 잡는다
+        // 누른 자리 그대로 잡는다. 바닥 물건도 바닥이 아니라 누른 점 높이의 평면을 따라간다
+        // (바닥 평면을 따라가면 냉장고 위쪽을 잡았을 때 원근 때문에 잡은 점이 커서에서 점점 멀어졌다)
+        if (!held.surface && g.hit.y > 0.01) held.plane = g.hit.y;
+        if (held.surface || held.plane) held.grab = grabOffset(held.xz, planePoint({ clientX: down.x, clientY: down.y }, held.plane));
       } else ctl.enabled = true;
     }
     if (held && !held.dropping && rotKey && held.surface !== "wall" && !held.group) { // E를 누른 채 마우스를 좌우로: 잡은 물건이 돈다 (Shift는 45°씩)
@@ -1810,7 +1814,7 @@ export function makeViewer(el, handlers = {}) {
       // 바닥에서 들고 책상 윗면을 가리키면 그 윗면으로 올라탄다 (전에는 바닥 평면만 따라가서 책상 뒤 바닥으로 갔다)
       const up = held.surface && held.surface !== "wall" ? surfaceHit(e, held.surface, held.id) : null;
       if (up && Math.abs(up.y - held.plane) > 0.01) { held.plane = up.y; held.grab = [0, 0]; }
-      const q = held.surface ? planePoint(e, held.plane) : floorPoint(e, 0.01);
+      const q = (held.surface || held.plane) && planePoint(e, held.plane) || floorPoint(e, 0.01);
       if (q) {
         held.xz = [q[0] + held.grab[0], q[1] + held.grab[1]];
         const want = held.xz; // 포인터가 정한 자리 (붙기 전). 벽 넘어가기는 이 자리로 잰다
@@ -2614,7 +2618,8 @@ export function makeViewer(el, handlers = {}) {
         nodes: [...nodes.map((n) => ({ node: n, baseY: n.position.y, orig: n.position.clone(), rot: n.rotation.y })), ...more],
         dropping: false, y: nodes[0].position.y,
         // 윗면에 올린 물건은 잡은 높이의 평면을 따라간다 (끌어서 잡으면 누른 자리 차이는 onMove에서 잰다)
-        plane: item.surface ? nodes[0].position.y : 0,
+        // 바닥 물건을 버튼으로 집으면(누른 점 없음) 물건 가운데 높이를 따라간다: 커서가 물건 한가운데에 붙는다
+        plane: item.surface ? nodes[0].position.y : grabPoint ? 0 : new THREE.Box3().setFromObject(nodes[0]).getCenter(new THREE.Vector3()).y,
         grab: item.surface ? [0, 0] : grabOffset(item.xz, grabPoint) };
       return true; // 50 cm 격자는 안 띄운다: 1 cm로 따라오는데 칸이 보이면 칸에 맞춰야 할 것 같고 방 밖까지 깔려 어지럽다
     },
