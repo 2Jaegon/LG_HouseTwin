@@ -34,6 +34,7 @@ PART_RANGE: dict[str, tuple] = {
     "niche_y": (0, 2000), "niche_h": (0, 1500),  # 키큰장 가운데 열린 칸·가전 칸 (밑면 높이, 높이)
     "niche_dividers": (0, 4),                  # 상부장 하단 니치의 얇은 세로 구획 수
     "display": (False, True), "internal_light": (False, True),
+    "door_profile": (ENUM, ("flat", "shaker")),  # 몰딩 도어: 외곽 두께는 그대로, 불투명 안쪽 판
     "frame_w": (8, 40),                       # 진열장 프레임 형상, 제조사 설치 규격 아님
     "hood_style": (ENUM, ("hidden", "chimney")),
     "leg_b": (300, 1500),                      # 코너장: 옆 벽을 따라 차지하는 길이
@@ -105,6 +106,12 @@ KINDS: dict[str, dict] = {
     "filler": {"label": "틈막이판", "stage": 1, "band": "base", "outer": (50, 850, 20), "parts": {}},
     "end_panel": {"label": "측면 마감판", "stage": 1, "band": "base", "outer": (20, 880, 620), "parts": {}},
 }
+# 웹·GLB 모두 네 테두리 도어를 지원하는 모듈. 특수 형상·서랍 전용은 제외한다.
+DOOR_PROFILE_KINDS = frozenset({"fridge", "appliance_tall", "sink", "base", "wall", "pantry", "tall",
+                                "glass_wall", "glass_tall", "low", "low_wall", "oven_tall", "hood_cab"})
+MOULDED_HANDLES = frozenset({"steel", "black", "brass"})
+NO_MOULDED_STYLES = frozenset({"drawer", "open", "pullout", "flap", "rail", "rail2"})
+
 # 가전을 넣는 장의 빈 공간 (부재 계산식이 다른 것)
 HOSTS = {k for k, v in KINDS.items() if v.get("host")}
 UPPER_BAYS = ("fridge", "appliance_tall")  # 바닥부터 열린 가전 칸 + 위 수납장(upper_h)
@@ -189,7 +196,7 @@ def normalize(cfg: dict) -> dict:
         outer[a] = _int_if(v)
     parts = dict(spec["parts"])
     for k, v in (cfg.get("parts") or {}).items():
-        if k not in spec["parts"] and k != "island":
+        if k not in spec["parts"] and k != "island" and not (k == "door_profile" and kind in DOOR_PROFILE_KINDS):
             raise ValueError(f"{spec['label']}에는 {k} 부재가 없어요")
         lo, hi = PART_RANGE[k]
         if lo == ENUM:
@@ -207,6 +214,8 @@ def normalize(cfg: dict) -> dict:
         if not lo <= v <= hi:
             raise ValueError(f"{k}는 {lo}~{hi} 사이여야 해요")
         parts[k] = int(v) if k in ("shelves", "drawers", "doors", "niche_dividers") else _int_if(v)
+    if parts.get("door_profile") == "shaker" and parts.get("style") in NO_MOULDED_STYLES:
+        raise ValueError("몰딩 도어는 여닫이 문이 있는 구성에만 쓸 수 있어요")
     if kind=="wall" and parts.get("style")=="niche":
         # 18mm 바닥판/구분판/천판 + 최소 120mm 닫힌 수납. 사진의 실측치가 아닌 프로젝트 설계 가정.
         if parts["niche_h"]<=0 or outer["h"]-parts["niche_h"]-54<120:
@@ -238,6 +247,8 @@ def normalize(cfg: dict) -> dict:
         if v not in _ids(FINISH_PARTS[k]):
             raise ValueError(f"{k}에 쓸 수 없는 마감: {v}")
         finish[k] = v
+    if parts.get("door_profile") == "shaker" and finish["handle"] not in MOULDED_HANDLES:
+        raise ValueError("몰딩 도어 손잡이는 steel, black, brass 중 하나예요")
     out["finish"] = finish
     if spec.get("glass"):
         g = cfg.get("glass", "clear")
@@ -396,4 +407,4 @@ def kinds_list() -> list[dict]:
     return [{"kind": k, "label": v["label"], "stage": v["stage"], "host": list(v.get("host", ())),
              "outer_mm": dict(zip("whd", v["outer"])), "parts": copy.deepcopy(v["parts"]), "glass": bool(v.get("glass")),
              "hang_mm": v.get("hang"), "base_mm": v.get("base"), "band": v.get("band"), "shape": v.get("shape"),
-             "styles": list(STYLES.get(k, ()))} for k, v in KINDS.items()]
+             "styles": list(STYLES.get(k, ())), "door_profiles": ["flat", "shaker"] if k in DOOR_PROFILE_KINDS else []} for k, v in KINDS.items()]
