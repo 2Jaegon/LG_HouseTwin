@@ -1,13 +1,37 @@
 // 영역 ID가 하우니 초안의 경계다. 배치·설치 판정과 적용은 서버가 계산한다.
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const copy=v=>JSON.parse(JSON.stringify(v));
-const fields=['scope','wall_id','wall_range_mm','walls','skus','existing','wanted','construction','priority','finish','skipped','budget_krw','pickMode','reference_id','style_label','clear','no_appliances','interests','selected_finishes','island_functions','island_seating','island_shapes','dining_mode','dining_seats','display_tall','hood_style','needs_wall'];
-const defaults={scope:null,wall_id:null,wall_range_mm:null,walls:null,skus:[],existing:{},wanted:[],construction:null,priority:null,finish:[],skipped:[],budget_krw:null,pickMode:null,reference_id:null,style_label:null,clear:[],no_appliances:false,interests:[],selected_finishes:{},island_functions:['storage','sink','cooktop','mixed'],island_seating:0,island_shapes:null,dining_mode:'separate',dining_seats:2,display_tall:'prefer',hood_style:'hidden',needs_wall:false};
+const fields=['scope','wall_id','wall_range_mm','walls','skus','existing','wanted','construction','priority','finish','skipped','budget_krw','pickMode','reference_id','style_label','clear','no_appliances','interests','selected_finishes','island_functions','island_seating','island_shapes','dining_mode','dining_seats','display_tall','hood_style','needs_wall','design_profile_id','design_profile_label'];
+const defaults={scope:null,wall_id:null,wall_range_mm:null,walls:null,skus:[],existing:{},wanted:[],construction:null,priority:null,finish:[],skipped:[],budget_krw:null,pickMode:null,reference_id:null,style_label:null,clear:[],no_appliances:false,interests:[],selected_finishes:{},island_functions:['storage','sink','cooktop','mixed'],island_seating:0,island_shapes:null,dining_mode:'separate',dining_seats:2,display_tall:'prefer',hood_style:'hidden',needs_wall:false,design_profile_id:null,design_profile_label:null};
 const snapshot=fs=>Object.fromEntries(fields.filter(k=>fs[k]!==undefined).map(k=>[k,copy(fs[k])]));
 export const validDesignZones=zones=>(zones||[]).filter(z=>z.zone_id&&z.polygon_m?.length>=3&&z.polygon_m.every(p=>p.length===2&&p.every(Number.isFinite)));
 export const designRegionToken=fs=>JSON.stringify([fs.zone?.zone_id||null,fs.zone?.polygon_m||null,fs.regionEpoch||0,fs.scope==='wall'?[fs.wall_id,fs.wall_range_mm]:null]);
 const reset=fs=>Object.assign(fs,{plans:null,previewId:null,error:null,busy:false,status:null,areaPreview:null,areaBusy:false,areaError:null,area:null,ka:null,detail:null,site:undefined,siteDirty:false,siteSaving:false,contextKey:null,planning_context:null,recommendation_key:null,recommendations:[],recommendationsLoading:false,pickingBaseWall:false,zonePickError:null,asked:null,recommendation_seq:(fs.recommendation_seq||0)+1,requestSeq:(fs.requestSeq||0)+1,
- siteLoading:false,contextLoading:false,referencesLoading:false,wallRangeLoading:false,zoneLoading:false,siteError:null,contextError:null,referenceError:null,wallRangeError:null,zoneError:null,recommendationError:null,wallOptions:[]});
+ siteLoading:false,contextLoading:false,referencesLoading:false,wallRangeLoading:false,zoneLoading:false,siteError:null,contextError:null,referenceError:null,wallRangeError:null,zoneError:null,recommendationError:null,wallOptions:[],designProfiles:[],designProfilesLoading:false,designProfilesError:null,designProfilesKey:null,designProfilesNotes:[],designProfilesScopeStatus:null,designProfileError:null,designProfileNote:null});
+// 영역과 낱말이 바뀐 요청은 이전 추천이나 미리보기를 이어받지 않는다.
+export function designProfileRequest(fs){
+ if(!fs.areaFirst||fs.scope!=='kitchen'||!fs.zone?.zone_id)return null;
+ const words=[...new Set((fs.finish||[]).filter(w=>typeof w==='string').map(w=>w.trim()).filter(Boolean))];
+ return words.length?{zone_id:fs.zone.zone_id,words}:null;
+}
+export const designProfileKey=fs=>{const req=designProfileRequest(fs);return req?JSON.stringify([designRegionToken(fs),req.words]):null;};
+export const designProfileForZone=(assembly,zoneId)=>{
+ if(!zoneId)return null;
+ const id=assembly?.design_profiles_by_zone?.[zoneId]||(assembly?.design_profile_zone_id===zoneId?assembly.design_profile_id:null);
+ return typeof id==='string'&&id?id:null;
+};
+export function changeDesignFinish(fs,words){
+ if(JSON.stringify(fs.finish||[])===JSON.stringify(words))return false;
+ fs.finish=[...words];fs.design_profile_id=null;fs.design_profile_label=null;
+ Object.assign(fs,{designProfiles:[],designProfilesKey:null,designProfilesLoading:false,designProfilesError:null,designProfilesNotes:[],designProfilesScopeStatus:null,designProfileError:null,designProfileNote:null,previewId:null,areaPreview:null,status:null,busy:false,requestSeq:(fs.requestSeq||0)+1});
+ return true;
+}
+export function chooseDesignProfile(fs,id){
+ const p=(fs.designProfiles||[]).find(p=>p.profile_id===id&&p.ready_for_preview!==false);
+ if(!p||!designProfileRequest(fs)||fs.design_profile_id===id)return false;
+ Object.assign(fs,{design_profile_id:id,design_profile_label:p.label||'선택한 마감',previewId:null,areaPreview:null,busy:false,requestSeq:(fs.requestSeq||0)+1,designProfileError:null,designProfileNote:null,status:'선택한 마감으로 배치안을 다시 미리 봐 주세요'});
+ return true;
+}
 export function selectDesignZone(fs,zone){
  if(!validDesignZones([zone]).length)return false;
  if(fs.zone?.zone_id===zone.zone_id&&JSON.stringify(fs.zone.polygon_m)===JSON.stringify(zone.polygon_m))return false;
@@ -78,6 +102,7 @@ export function candidateDesignSpec(fs,candidate){
  const spec={...candidate.spec};if(!fs.areaFirst||fs.scope!=='kitchen')return spec;
  if(!fs.zone?.zone_id||spec.zone_id!==fs.zone.zone_id)throw new Error('선택 영역이 미리보기와 달라요. 배치안을 다시 만들어 주세요');
  if(Object.keys(fs.selected_finishes||{}).length)spec.area_finishes=copy(fs.selected_finishes);
+ if(fs.design_profile_id)spec.design_profile_id=fs.design_profile_id;
  return spec;
 }
 export function areaChatQuestion(summary){

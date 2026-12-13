@@ -145,7 +145,7 @@ export function planRequest(fs) {
   if (fs.reference_id) req.reference_id = fs.reference_id;
   if (fs.construction) req.construction = fs.construction; // 공사 범위: 설비를 그대로 쓰면 공사가 필요한 안은 따로 (하우니와 설계하기)
   if (fs.priority) req.priority = fs.priority; // 먼저 볼 것: 동선 | 수납
-  Object.defineProperty(req, "_context", { value: JSON.stringify([fs.zone?.polygon_m, fs.site,fs.areaFirst?fs.selected_finishes:null]) });
+  Object.defineProperty(req, "_context", { value: JSON.stringify([fs.zone?.polygon_m, fs.site,fs.areaFirst?fs.selected_finishes:null,fs.areaFirst?fs.design_profile_id:null]) });
   return req;
 }
 export const runLabel = (scope) => (scope === "wall" ? "이 벽 배치안 보기" : "주방 전체 배치안 보기");
@@ -281,7 +281,7 @@ function flowBody(fs, h) {
   const scope = fs.areaFirst?areaChoiceHtml(fs):`<section class="pfl-step" data-panel-section="scope"><h4>1. 어디까지 설계할까요?</h4><div class="pfl-scopes">${SCOPES.map(([v,t,d]) => `<button class="pfl-scope${fs.scope === v ? " on" : ""}" data-pf-scope="${v}" aria-pressed="${fs.scope === v}"><b>${t}</b><small>${d}</small></button>`).join("")}</div></section>`;
   if(fs.areaFirst&&!fs.zone)return `<div class="pfl">${scope}</div>`;
   if(fs.areaFirst&&fs.scope==='space')return `<div class="pfl">${scope}${spaceFlowHtml(fs,h)}</div>`;
-  if(fs.areaFirst&&fs.no_appliances)return `<div class="pfl">${scope}${h.designApps?.()||''}</div>`;
+  if(fs.areaFirst&&fs.no_appliances)return `<div class="pfl">${scope}${h.designApps?.()||''}${h.designPrefs?.()||''}</div>`;
   const manual = `<p class="pfl-manual"><button class="link" data-pf-manual>배치안 없이 벽 하나를 직접 고칠래요</button></p>`;
   // 하우니와 설계하기: 공간을 정하기 전에도 가전·원하는 구성을 고를 수 있다 (먼저 말한 것은 공간을 고를 때까지 남는다)
   const hd = (sel = "") => `<div class="pfl">${scope}${sel}${h.designApps?.(fs.pickMode === "manual" ? manualPicker(fs, h) : "") || ""}${h.designPrefs?.() || ""}</div>`;

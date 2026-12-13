@@ -5,7 +5,7 @@
 import { addSku, invalidateFlow, locationReady, planSkus, reuseIds, setScope, setWall, setWallRange, setZone } from "./planflow.js";
 import { recommendationsHtml } from "./kitchenrecommendations.js";
 import { mergeApplianceSeeds } from "./applianceentry.js";
-import { areaDraftOf, restoreAreaDraft, selectDesignZone, clearDesignZone, designRegionToken, zoneMeasurements } from './areadesign.js';
+import { areaDraftOf, restoreAreaDraft, selectDesignZone, clearDesignZone, designRegionToken, zoneMeasurements, changeDesignFinish } from './areadesign.js';
 export { selectDesignZone, designRegionToken, designZoneAt, designWallOverlaps } from './areadesign.js';
 
 export { planSkus, reuseIds };
@@ -72,7 +72,7 @@ function resetDraft(fs) {
   setScope(fs, null);
   if(fs.hauni){fs.areaFirst=true;fs.legacyWall=false;}
   Object.assign(fs, { skus: [], existing: {}, wanted: [], construction: null, priority: null, finish: [], skipped: [], budget_krw: null,
-    detail: null, pickMode: null, asked: null, zone: undefined,areaDrafts:{},regionEpoch:(fs.regionEpoch||0)+1 });
+    detail: null, pickMode: null, asked: null, zone: undefined,areaDrafts:{},regionEpoch:(fs.regionEpoch||0)+1,design_profile_id:null,design_profile_label:null,designProfiles:[],designProfilesKey:null,designProfilesLoading:false,designProfilesError:null,designProfilesNotes:[],designProfilesScopeStatus:null,designProfileError:null,designProfileNote:null });
   invalidateFlow(fs);
 }
 
@@ -105,7 +105,7 @@ export function applyPatch(fs, patch = {}, sentRev = 0, h = {}) {
   }
   for (const f of ["construction", "priority", "budget_krw"]) if (patch[f] != null) set(f, patch[f]);
   if (fs.plans && changed.some((f) => f === "construction" || f === "priority")) invalidateFlow(fs); // 순서와 앞 3개가 달라지니 다시 만든다
-  if (patch.finish?.length) set("finish", [...patch.finish]);
+  if (patch.finish?.length) { if(stale('finish'))kept.push('finish');else if(changeDesignFinish(fs,patch.finish))changed.push('finish'); }
   if (patch.skipped?.length) fs.skipped = [...new Set([...(fs.skipped || []), ...patch.skipped])];
   if (patch.recommend) { fs.pickMode = "recommend"; actions.push("recommend"); }
   if (patch.manual) fs.pickMode = "manual";
@@ -176,7 +176,7 @@ export function designPanelHtml(fs, h) {
     ${kitchen?row("새로 살 가전", news.length ? `<ul>${news.map((s) => `<li>${esc(h.nameOf?.(s) || s)} ${fs.skus.filter((x) => x === s).length}대${Number.isFinite(h.price?.(s)) ? ` <small>${won(h.price(s))}</small>` : ""}</li>`).join("")}</ul><small>합계 ${won(price.total)}${price.unknown ? ` · 가격 확인 필요 ${price.unknown}대` : ""}</small>` : "없음"):''}
     ${kitchen?row("공사 범위", fs.construction ? CONSTRUCTION.find(([k]) => k === fs.construction)[1] : "정하지 않음"):''}
     ${row("먼저 볼 것", fs.priority ? PRIORITY.find(([k]) => k === fs.priority)[1] : "정하지 않음")}
-    ${row("색·마감", fs.finish?.length ? esc(fs.finish.join(" · ")) : Object.keys(fs.selected_finishes||{}).length?esc(Object.entries(fs.selected_finishes).map(([kind,v])=>`${kind==='wall'?'벽지':'바닥'} ${h.areaFinishes?.().find(f=>f.id===v.id)?.tones?.find(t=>t.hex===v.tone)?.name||v.tone}`).join(' · ')):"정하지 않음")}
+    ${row("색·마감", fs.design_profile_label?esc(fs.design_profile_label):fs.finish?.length ? esc(fs.finish.join(" · ")) : Object.keys(fs.selected_finishes||{}).length?esc(Object.entries(fs.selected_finishes).map(([kind,v])=>`${kind==='wall'?'벽지':'바닥'} ${h.areaFinishes?.().find(f=>f.id===v.id)?.tones?.find(t=>t.hex===v.tone)?.name||v.tone}`).join(' · ')):"정하지 않음")}
     ${fs.budget_krw ? row("예산", won(fs.budget_krw)) : ""}
   </dl>${cs.length ? `<div class="hd-check"><b>확인 필요</b><ul>${cs.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}</section>`;
   return mine + (fs.detail ? detailHtml(fs, h, fs.detail) : "");
@@ -236,8 +236,8 @@ export function designPrefsHtml(fs) {
   const chip = (attr, k, t, on) => `<button type="button" class="re-chip${on ? " on" : ""}" ${attr}="${esc(k)}" aria-pressed="${on}">${esc(t)}</button>`;
   const later = (k) => chip("data-hd-later", k, "나중에", (fs.skipped || []).includes(k));
   return `<section class="pfl-step" data-panel-section="wishes"><h4>원하는 구성</h4>
-    <p class="pfl-sub"><b>공사 범위</b> <small>설비는 옮긴다고 가정하지 않아요</small></p><div class="re-chips">${CONSTRUCTION.map(([k, t]) => chip("data-hd-construction", k, t, fs.construction === k)).join("")}${later("construction")}</div>
-    <p class="pfl-sub"><b>먼저 볼 것</b></p><div class="re-chips">${PRIORITY.map(([k, t]) => chip("data-hd-priority", k, t, fs.priority === k)).join("")}${later("priority")}</div>
+    ${fs.areaFirst&&fs.no_appliances?'':`<p class="pfl-sub"><b>공사 범위</b> <small>설비는 옮긴다고 가정하지 않아요</small></p><div class="re-chips">${CONSTRUCTION.map(([k, t]) => chip("data-hd-construction", k, t, fs.construction === k)).join("")}${later("construction")}</div>
+    <p class="pfl-sub"><b>먼저 볼 것</b></p><div class="re-chips">${PRIORITY.map(([k, t]) => chip("data-hd-priority", k, t, fs.priority === k)).join("")}${later("priority")}</div>`}
     <p class="pfl-sub"><b>색·마감</b></p><div class="re-chips">${FINISHES.map((t) => chip("data-hd-finish", t, t, (fs.finish || []).includes(t))).join("")}${later("finish")}</div>
     <p class="hint-sm">비교 순서는 설치 제약 → 동선·사용 편의 → 색·마감이에요. 모르는 것은 '확인 필요'로 남겨요.</p></section>`;
 }
