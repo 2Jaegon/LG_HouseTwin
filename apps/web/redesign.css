@@ -400,35 +400,43 @@
   .studio:not(.app):not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .canvas > .sim-switches::before {
     content: "살아 보기"; margin-right: 4px; font-size: 13px; color: var(--graphite); white-space: nowrap;
   }
+  /* 3D 위에 잠깐 뜨는 것(들어가요 판정·안내·조작키·도면·실측·실사)은 띠 아래에서 시작한다 */
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .canvas > :is(.fit-badge, .hint, .render-wait, .measure-card) { top: 64px; }
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .canvas > .need-banner { top: 64px; }
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .canvas > .fit-badge:not([hidden]) + .need-banner { top: 128px; }
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .canvas > :is(.keys-pop, .extra-pop) { top: 64px; max-height: calc(100% - 76px); }
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .canvas > .render-shot { top: 66px; }
   /* 오른쪽 칸이 열려 3D가 좁아지면 '살아 보기' 글은 빼고 스위치만 (띠가 한 줄을 넘지 않게) */
   .studio:not(.app):not(.hd-on):not(.run-on):not(.walking)[data-view="3d"]:has(#pdModal:not([hidden]), #orderSheet:not([hidden]), .bot.open) .canvas > .sim-switches::before { content: none; }
   /* 3D 위 도면 미니맵: 왼쪽 아래 모서리에 붙인다 */
   .studio:not(.app):not(.hd-on):not(.run-on):not(.walking) .canvas .minimap {
     left: 0; bottom: 0; border-radius: 0; box-shadow: none; border: 0; border-top: 1px solid var(--line); border-right: 1px solid var(--line);
   }
-  /* 구매·설치 띠: 3D 위가 아니라 왼쪽 목록 맨 아래에 붙는다 (목록은 그만큼 위에서 끝난다) */
-  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking):not(.lib-folded) .side {
+  /* 구매·설치 띠: 3D 위가 아니라 왼쪽 목록 맨 아래에 붙는다 (목록은 그만큼 위에서 끝난다).
+     3D에서 맞춤장·세탁·벽·대체 제품을 고른 동안은 .side가 정보 카드를 함께 띄우므로 예전 자리(3D 오른쪽 아래)에 둔다 */
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking):not(.lib-folded):not(.cab-sel):not(.laundry-sel):not(.wall-sel):not(.alt-sel) .side {
     grid-area: lib; align-self: end; justify-self: stretch; width: auto; margin: 0; z-index: 6;
   }
-  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking):not(.lib-folded) .side .order-bar {
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking):not(.lib-folded):not(.cab-sel):not(.laundry-sel):not(.wall-sel):not(.alt-sel) .side .order-bar {
     border: 0; border-top: 1px solid var(--line); border-right: 1px solid var(--line); border-radius: 0; box-shadow: none; padding: 8px 16px 12px;
   }
-  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking):not(.lib-folded) .side .order-bar.folded { padding: 0; }
-  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking):not(.lib-folded) .side .order-bar.folded .order-fold {
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking):not(.lib-folded):not(.cab-sel):not(.laundry-sel):not(.wall-sel):not(.alt-sel) .side .order-bar.folded { padding: 0; }
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking):not(.lib-folded):not(.cab-sel):not(.laundry-sel):not(.wall-sel):not(.alt-sel) .side .order-bar.folded .order-fold {
     width: 100%; min-height: 52px; padding: 0 16px; justify-content: space-between; border-radius: 0; box-shadow: none; background: var(--sheet);
   }
-  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking):not(.lib-folded) .side .order-bar.folded .order-fold:hover { background: var(--drafting); }
-  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking):not(.lib-folded) .side .order-bar:not(.folded) .order-fold { width: 36px; height: 36px; }
-  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking):not(.lib-folded) .side .order-bar .primary { min-height: 40px; padding: 8px 14px; border-radius: 999px; }
-  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking):not(.lib-folded) .lib { padding-bottom: var(--order-h, 53px); }
-  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking):not(.lib-folded):has(.order-bar:not(.folded)) { --order-h: 116px; }
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking):not(.lib-folded):not(.cab-sel):not(.laundry-sel):not(.wall-sel):not(.alt-sel) .side .order-bar.folded .order-fold:hover { background: var(--drafting); }
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking):not(.lib-folded):not(.cab-sel):not(.laundry-sel):not(.wall-sel):not(.alt-sel) .side .order-bar:not(.folded) .order-fold { width: 36px; height: 36px; }
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking):not(.lib-folded):not(.cab-sel):not(.laundry-sel):not(.wall-sel):not(.alt-sel) .side .order-bar .primary { min-height: 40px; padding: 8px 14px; border-radius: 999px; }
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking):not(.lib-folded):not(.cab-sel):not(.laundry-sel):not(.wall-sel):not(.alt-sel) .lib { padding-bottom: var(--order-h, 53px); }
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking):not(.lib-folded):not(.cab-sel):not(.laundry-sel):not(.wall-sel):not(.alt-sel):has(.order-bar:not(.folded)) { --order-h: 116px; }
   .studio:not(.app):not(.hd-on):not(.run-on):not(.walking):has(#pdModal:not([hidden]), #orderSheet:not([hidden]), .bot.open) .side.side { display: none; }
 }
 
 /* 대화 입력창 초점: 잉크 테두리 한 겹 (두 겹 테두리 없이) */
 .studio:not(.hd-on) .bot #botIn:focus-visible { outline: 2px solid var(--ink); outline-offset: 0; box-shadow: none; }
 
-/* 보기 단추·살아 보기 스위치: 칩 하나 모양 (고른 것은 잉크 테두리·굵은 글자·연한 바탕) */
+/* 보기 단추·살아 보기 스위치: 칩 하나 모양 (고른 것은 잉크 테두리·굵은 글자·연한 바탕). 띠가 있는 크기에서만 */
+@media (min-width: 901px), (max-width: 699px) {
 .studio:not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .view-stack .vbtn {
   flex-direction: row; width: auto; height: 36px; padding: 0 12px; gap: 6px; border: 1px solid var(--line); border-radius: 999px;
   background: var(--sheet); color: var(--ink); font-size: 13px; font-weight: 500;
@@ -441,7 +449,8 @@
 }
 .studio:not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .canvas > .sim-switches .simsw:hover { border-color: var(--ink); background: var(--drafting); }
 .studio:not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .canvas > .sim-switches .simsw.on { border-color: var(--ink); background: var(--drafting); font-weight: 700; }
-.sim-switches .simsw.on .sw-track { background: var(--ink); }
+}
+.sim-switches .simsw.on .sw-track { background: var(--ink); } /* 켠 스위치는 잉크 (빨강은 주 단추만) */
 
 /* ---- 휴대폰 ---- */
 @media (max-width: 699px) {
