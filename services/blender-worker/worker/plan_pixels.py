@@ -49,6 +49,7 @@ class PxWall:
     b: float            # 끝
     thick: float
     gaps: list[tuple[float, float, bool]] = field(default_factory=list)  # (시작, 끝, 창 선이 있는지)
+    apart: bool = False  # 곧게 그린 한 줄을 위·아래 치수가 달라 나눈 조각: 이어 그린 벽 줄에 맞추지 않고 제 치수대로 선다
 
     @property
     def length(self) -> float:
