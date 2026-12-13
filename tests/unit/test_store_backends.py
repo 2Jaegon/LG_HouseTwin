@@ -256,6 +256,23 @@ def test_postgres_store_is_opened_once_per_process(tmp_path, monkeypatch):
     assert len(made) == 1
 
 
+def test_db_schema_keeps_pc_and_server_apart(tmp_path, monkeypatch):
+    """같은 Supabase를 써도 PC는 DB_SCHEMA=lgb_pc로 운영(lgb)과 섞이지 않는다 (집 파일은 PC마다 따로라서)."""
+    import core.store_pg as store_pg
+    seen = {}
+
+    class Fake:
+        def __init__(self, url, schema="lgb"):
+            seen["schema"] = self.schema = schema
+
+    monkeypatch.setattr(store_pg, "PgStore", Fake)
+    monkeypatch.setattr("core.store._PG", {})
+    monkeypatch.setenv("DATABASE_URL", "postgresql://x:pw@h:5432/postgres")
+    monkeypatch.setenv("DB_SCHEMA", "lgb_pc")
+    open_store(tmp_path)
+    assert seen["schema"] == "lgb_pc"
+
+
 def test_tests_never_see_production_database_url():
     assert config.database_url() == ""
 
