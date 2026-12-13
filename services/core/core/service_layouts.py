@@ -569,7 +569,7 @@ class LayoutMixin:
         if spec.get("scope"):  # 범위를 같이 저장한다: 벽 한 면이면 '필수 싱크대'를 묻지 않는다
             q["scene_state"].setdefault("kitchen", {})["scope"] = "full" if spec["scope"] == "kitchen" else "wall"
         self._renumber(q)
-        self._asm_remember(p0, q)  # 조합 적용도 되돌릴 수 있게
+        self._asm_remember(p0, q, finishes=bool(spec.get("area_finishes")))  # 선택 영역 마감도 같은 되돌리기에 포함
         p0["scene_state"] = q["scene_state"]
         self._rejudge_all(room, p0)  # 판정 까닭이 미리 보기 이름(new…)이 아니라 실제 이름을 가리키게
         self._save_project(p0)
@@ -582,6 +582,8 @@ class LayoutMixin:
         돌려줌: (bad | None, 결과, 사본 프로젝트, 설치 검토, 실제로 쓴 spec). 하우니 설계안(service_design)도 같은 길."""
         spec = copy.deepcopy(spec)
         selected = self._selected_kitchen_zone(p0, spec.get("zone_id")) if spec.get("scope") == "kitchen" and spec.get("zone_id") else None
+        if spec.get("area_finishes") is not None and selected is None:
+            return [{"code": "out_of_area", "level": "no", "label": "영역 마감은 설계할 주방 영역 한 곳을 선택한 배치안에서만 적용할 수 있어요"}], None, None, None, spec
         if selected:
             from .service_area_design import zone_source_issues
             bad = zone_source_issues(room, p0, spec, selected["polygon_m"])
@@ -610,6 +612,8 @@ class LayoutMixin:
             return [{"code": "blocked", "level": "no", "label": x} for x in res["blocking"]], res, None, None, spec
         if selected:
             from .service_area_design import zone_scene_issues
+            if spec.get("area_finishes"):
+                self._area_design_finishes(q, selected, spec["area_finishes"])
             bad = zone_scene_issues(room, p0, q, selected["polygon_m"])
             if bad:
                 return bad, res, None, None, spec

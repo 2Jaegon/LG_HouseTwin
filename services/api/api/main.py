@@ -1441,6 +1441,7 @@ class CandSpecIn(BaseModel):
     # 주방 영역 (배치안 카드가 그대로 돌려보냄). 서버는 이 값을 믿지 않고 저장된 주방 영역으로 다시 계산한다
     area: Optional[list[list[list[float]]]] = Field(default=None, max_length=8)
     zone_id: Optional[str] = Field(None, max_length=40)
+    area_finishes: Optional[AreaFinishesIn] = None  # 선택한 영역에만 적용할 실제 벽지·바닥재
     requested_skus: list[str] = Field(default_factory=list, max_length=12)
     reuse_ids: Optional[list[str]] = Field(None, max_length=50)  # 장에 넣어도 되는 이미 놓은 가전 (assembly/plans가 넣는다)
     conditions_revision: Optional[str] = Field(None, max_length=64)
