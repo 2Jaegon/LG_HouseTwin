@@ -46,7 +46,7 @@ import { sunLevels } from "./sunlight.js";
 import { quietSkip } from "./framegate.js";
 import { createEdgePan, perspectiveWorldPerPixel } from "./edgepan.js";
 import { createVisibleFloorOrigin } from "./previeworigin.js";
-import { dressRoom, furnish, shadowShell, cutWalls, wallPieces, piecesGeometry, outlineGeometry, furnitureTemplate, fitFurniture, fitDoor, tintFurniture, glassLook, WIDE_DOOR_M, WIDE_WINDOW_M } from "./room3d.js";
+import { dressRoom, furnish, shadowShell, cutWalls, wallUnderRay, wallPieces, piecesGeometry, outlineGeometry, furnitureTemplate, fitFurniture, fitDoor, tintFurniture, glassLook, WIDE_DOOR_M, WIDE_WINDOW_M } from "./room3d.js";
 
 // 가구 모델·무늬를 받는 중인지 (3D를 다 그렸는지 알릴 때 쓴다)
 let assetsLoading = false;
@@ -1397,13 +1397,8 @@ export function makeViewer(el, handlers = {}) {
     // 스캔한 문·창도 눌러서 고른다 (폭 바꾸기). 원래 상자는 안 보이지만 고르는 데 쓴다
     if (model && !wallPick) model.traverse((o) => { if (o.isMesh && o.visible && !o.userData.shared && !o.userData.replaced && ['door','window','opening'].includes(o.userData?.kind)) targets.push(o); });
     if (wallPick && model) {
-      // 벽 철거 고르기: 벽만 맞힌다
-      // 큰 창·문이 달린 벽은 거의 구멍이라 벽 면을 맞히기 어렵다 → 문·창을 눌러도 그 벽 (handlers.openingWall)
-      const walls = [];
-      model.traverse((o) => { if (o.isMesh && o.visible && (o.userData?.kind === "wall" || (handlers.openingWall && !o.userData.shared && (o.userData?.kind === "door" || o.userData?.kind === "window")))) walls.push(o); });
-      const nameOf = (o) => (o.userData.kind === "wall" ? o.name : handlers.openingWall(o.name));
-      const wh = ray.intersectObjects(walls, false).find((h) => nameOf(h.object));
-      const name = wh && nameOf(wh.object);
+      // 벽 철거 고르기: 벽만 맞힌다. 문·창·트인 곳 구멍을 눌러도 그 벽, 문·창 상자는 handlers.openingWall로 그 벽 (room3d.wallUnderRay)
+      const name = wallUnderRay(model, ray.ray, handlers.openingWall)?.name;
       return name ? { type: "wall", id: wallChainMode ? wallChainInfo().byId.get(name)?.wall_id || name : name } : null;
     }
     // 면만 맞힌다: 고른 물건의 테두리 선은 1 m 밖에서도 맞은 것으로 쳐서, 옆 물건을 눌러도 고른 물건이 다시 잡혔다
@@ -1776,11 +1771,9 @@ export function makeViewer(el, handlers = {}) {
     }
     if (wallHoverMode && model && !e.buttons) {
       setNdc(e);
-      // 누를 때(pick)와 같이 문·창도 그 벽으로 본다: 새시처럼 거의 창인 벽도 가리키면 그 벽 (안 그러면 미리 보기와 누른 결과가 다르다)
-      const walls = [], nameOf = (o) => (o.userData.kind === "wall" ? o.name : handlers.openingWall?.(o.name));
-      model.traverse((o) => { if (o.isMesh && o.visible && (o.userData?.kind === "wall" || (handlers.openingWall && !o.userData.shared && (o.userData?.kind === "door" || o.userData?.kind === "window")))) walls.push(o); });
-      const h = ray.intersectObjects(walls, false).find((q) => nameOf(q.object)), name = h && nameOf(h.object);
-      hoverWall(h?.object.userData.kind === "wall" ? h.object : null);
+      // 누를 때(pick)와 같이 문·창 구멍도 그 벽으로 본다: 새시처럼 거의 창인 벽도 가리키면 그 벽 (안 그러면 미리 보기와 누른 결과가 다르다)
+      const w = wallUnderRay(model, ray.ray, handlers.openingWall), name = w?.name;
+      hoverWall(w);
       handlers.onWallHover?.(name ? (wallChainMode ? wallChainInfo().byId.get(name)?.wall_id || name : name) : null);
     }
     if (stretchDrag) { moveStretch(e); return; }
