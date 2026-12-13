@@ -32,7 +32,7 @@ export function newFlow(pre = {}) { // pre: 온보딩에서 고른 구매 예정
     dining_mode:'separate',...seatDefaults(pre.people,pre.people_count),dining_seats_edited:false,island_shapes:null,display_tall:'prefer',hood_style:'hidden',recommendations:[] };
 }
 
-export const invalidateFlow = (fs) => { fs.plans = null; fs.previewId = null; fs.error = null; fs.busy = false; fs.status = null; fs.requestSeq = (fs.requestSeq || 0) + 1; };
+export const invalidateFlow = (fs) => { fs.plans = null; fs.previewId = null; fs.error = null; fs.busy = false; fs.status = null;fs.areaBusy=false;fs.areaPreview=null;fs.areaError=null; fs.requestSeq = (fs.requestSeq || 0) + 1; };
 const reset = invalidateFlow;
 /** 이전 화면에서 확정한 모델/수량만 교체한다. 설계 영역·조건과 취향은 보존한다. */
 export function replaceAppliances(fs, skus) {
