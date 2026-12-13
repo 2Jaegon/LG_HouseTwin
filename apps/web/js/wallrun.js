@@ -880,7 +880,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     on("[data-hd-detail]", "click", (el) => { fs.detail = el.dataset.hdDetail; render(); mount.querySelector(".hd-detail")?.scrollIntoView?.({ block: "nearest" }); });
     on("[data-hd-detail-close]", "click", () => { fs.detail = null; render(); });
     on("[data-hd-pick]", "click", (el) => { flowOff(); touch(fs, "skus"); addSku(fs, el.dataset.hdPick); render(); });
-    on("[data-hd-pickmode]", "click", (el) => {flowOff();invalidateFlow(fs); fs.pickMode = el.dataset.hdPickmode;fs.no_appliances=fs.pickMode==='none';if(fs.no_appliances){fs.skus=[];touch(fs,'skus');} touch(fs, "pickMode"); render(); });
+    on("[data-hd-pickmode]", "click", (el) => {flowOff();invalidateFlow(fs); fs.pickMode = el.dataset.hdPickmode;fs.no_appliances=['none','keep'].includes(fs.pickMode);if(fs.no_appliances){fs.skus=[];touch(fs,'skus');}if(fs.pickMode==='keep'){for(const a of flowH.existingList().target)setExisting(fs,a,true,'keep');touch(fs,'existing');} touch(fs, "pickMode"); render(); });
     on("[data-hd-existing]", "change", (el) => { flowOff(); touch(fs, "existing"); setExisting(fs, { id: el.dataset.hdExisting, sku: el.dataset.sku }, el.checked); render(); });
     on("[data-hd-move]", "change", (el) => { flowOff(); touch(fs, "existing"); const e = fs.existing[el.dataset.hdMove]; if (e) setExisting(fs, { id: el.dataset.hdMove, sku: e.sku }, true, el.value); render(); });
     const pick = (field, value) => { touch(fs, field); fs[field] = fs[field] === value ? null : value; fs.skipped = (fs.skipped || []).filter((k) => k !== field); render(); };

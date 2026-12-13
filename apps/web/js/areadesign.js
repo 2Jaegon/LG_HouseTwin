@@ -69,8 +69,14 @@ export function areaFinishHtml(fs,h){
 export function areaResultHtml(fs){
  const p=fs.areaPreview;return `${fs.areaBusy?'<p role="status">선택 영역의 설치·배치를 확인하는 중…</p>':''}${fs.areaError?`<p class="pfl-err" role="alert">${esc(fs.areaError)}</p>`:''}${p?`<section class="pfl-step"><h4>미리보기</h4>${(p.notes||[]).map(n=>`<p>${esc(typeof n==='string'?n:n.label)}</p>`).join('')}<p>${p.installation_status==='fit'?'배치 조건 확인':'설치 확인 필요'}</p><button type="button" class="primary" data-hd-area-apply${fs.areaBusy?' disabled':''}>이 설계 적용</button><button type="button" class="ghost" data-hd-area-cancel>취소</button></section>`:''}`;
 }
+export function areaChatChoices(summary){
+ const p=summary?.zone_purpose;
+ if(p==='kitchen')return [{label:'기존 가전 유지',say:'기존 가전을 유지할게요'},{label:'새 가전 추가',say:'새 가전을 추천해 줘'},{label:'가전 없이 가구·마감만',say:'가전 없이 가구와 마감만 바꿀게요'}];
+ const items=p==='living'?[['TV장','TV장을 추가할게요'],['소파','소파를 보고 싶어요'],['수납','수납을 추가할게요'],['조명·마감','조명과 마감을 바꿀게요']]:['bedroom','room','study'].includes(p)?[['침대','침대를 보고 싶어요'],['책상','책상을 추가할게요'],['옷장·수납','옷장과 수납을 보고 싶어요'],['마감','마감을 바꿀게요']]:[['수납','수납을 보고 싶어요'],['조명','조명을 보고 싶어요'],['마감','마감을 바꿀게요']];
+ return items.map(([label,say])=>({label,say}));
+}
 export function spaceFlowHtml(fs,h){
- const living=fs.zone?.purpose==='living',items=living?[['sofa','소파'],['tv_storage','TV장'],['storage','수납'],['lighting','조명'],['finishes','마감']]:[['bed','침대'],['desk','책상'],['wardrobe','옷장'],['storage','수납'],['finishes','마감']];
+ const living=fs.zone?.purpose==='living',bedroom=['bedroom','room','study'].includes(fs.zone?.purpose),items=living?[['sofa','소파'],['tv_storage','TV장'],['storage','수납'],['lighting','조명'],['finishes','마감']]:bedroom?[['bed','침대'],['desk','책상'],['wardrobe','옷장'],['storage','수납'],['finishes','마감']]:[['storage','수납'],['lighting','조명'],['finishes','마감']];
  const existing=h.areaExisting?.()||[];
  return `<section class="pfl-step"><h4>2. 무엇을 바꾸고 싶으세요?</h4><div class="re-chips">${items.map(([id,label])=>`<button type="button" class="ghost small" data-hd-interest="${id}" aria-pressed="${(fs.interests||[]).includes(id)}">${label}</button>`).join('')}</div><p class="hint-sm">기존 가구는 기본 유지해요. 필요한 항목만 골라 주세요.</p>${existing.length?`<details><summary>유지할 가전·가구 ${existing.length}개</summary><ul>${existing.map(x=>`<li>${esc(x.name||x.sku||x.id)}</li>`).join('')}</ul></details>`:''}${living&&fs.interests?.includes('tv_storage')?'<button type="button" class="primary" data-hd-area-preview="tv_storage">TV장 배치 미리보기</button>':''}<p class="hint-sm">${living?'TV장 자동 배치를 비교하거나 나머지 가구를 직접 배치할 수 있어요.':'이 공간 전용 자동 배치는 아직 지원하지 않아요. 등록된 가구를 골라 수동 배치해 주세요.'}</p><button type="button" class="ghost" data-hd-browse="furniture">가구 고르기 · 수동 배치</button>${living?'<button type="button" class="ghost small" data-hd-browse="decor">조명·소품 고르기</button>':''}</section>${areaFinishHtml(fs,h)}${areaResultHtml(fs)}`;
 }

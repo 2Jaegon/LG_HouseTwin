@@ -20,7 +20,7 @@ import { applianceSelection, confirmedApplianceSelection, inlineApplianceEntryHt
 import { cartHtml, cartOf, needsCheck, payPref, priceTagHtml } from "./benefit.js";
 import { nearWalls, openRunEditor } from "./wallrun.js";
 import { APP_CATS } from "./planflow.js";
-import { designZoneAt, purposeLabel } from './areadesign.js';
+import { designZoneAt, purposeLabel, areaChatChoices } from './areadesign.js';
 import { rankedFamilies } from "./kitchenrecommendations.js";
 import { comparisonRequest, comparisonZone, openComparisonBrief } from "./comparisonbrief.js";
 import { gapNotes } from "./gapnote.js";
@@ -4904,13 +4904,15 @@ export async function customer(pid) {
   function syncHauniPrompt(){
     const summary=runEd?.designSummary?.(),root=document.getElementById('botLog');if(!root)return;
     const welcome=document.getElementById('botWelcome');if(welcome)welcome.hidden=!!summary?.area_first;
+    const quick=document.getElementById('botEx');if(quick)quick.hidden=!!summary?.area_first;
     let panel=document.getElementById('hdRegionPrompt');
     if(!summary?.area_first){panel?.remove();return;}
     if(!panel){panel=document.createElement('section');panel.id='hdRegionPrompt';panel.className='hd-region-prompt';root.prepend(panel);}
     const selected=!!summary.zone_id,question=selected?summary.zone_purpose==='kitchen'?'어떤 가전을 쓰실래요?':'무엇을 바꾸고 싶으세요?':'어느 공간을 꾸밀까요?';
-    const zs=summary.zones||[],counts=new Map();
-    panel.innerHTML=`<b>${selected?`${esc(summary.zone_name||purposeLabel(summary.zone_purpose))} · `:''}${question}</b>${selected?'<p class="hint-sm">왼쪽 내 설계와 같은 영역을 편집해요.</p>':`<div class="chips">${zs.map(z=>{const key=z.name||purposeLabel(z.purpose),n=(counts.get(key)||0)+1;counts.set(key,n);return `<button type="button" class="chip" data-chat-zone="${esc(z.zone_id)}">${esc(key)}${zs.filter(x=>(x.name||purposeLabel(x.purpose))===key).length>1?` ${n}`:''}</button>`;}).join('')||'<button type="button" class="chip" data-chat-mark-area>영역 표시하기</button>'}</div>`}`;
+    const zs=summary.zones||[],counts=new Map(),options=areaChatChoices(summary);
+    panel.innerHTML=`<b>${selected?`${esc(summary.zone_name||purposeLabel(summary.zone_purpose))} · `:''}${question}</b>${selected?`<p class="hint-sm">왼쪽 내 설계와 같은 영역을 편집해요.</p><div class="chips">${options.map((o,i)=>`<button type="button" class="chip" data-chat-intent="${i}">${esc(o.label)}</button>`).join('')}</div>`:`<div class="chips">${zs.map(z=>{const key=z.name||purposeLabel(z.purpose),n=(counts.get(key)||0)+1;counts.set(key,n);return `<button type="button" class="chip" data-chat-zone="${esc(z.zone_id)}">${esc(key)}${zs.filter(x=>(x.name||purposeLabel(x.purpose))===key).length>1?` ${n}`:''}</button>`;}).join('')||'<button type="button" class="chip" data-chat-mark-area>영역 표시하기</button>'}</div>`}`;
     panel.querySelectorAll('[data-chat-zone]').forEach(b=>b.onclick=()=>runEd?.selectZone?.(b.dataset.chatZone));
+    panel.querySelectorAll('[data-chat-intent]').forEach(b=>b.onclick=()=>ask(options[+b.dataset.chatIntent].say));
     panel.querySelector('[data-chat-mark-area]')?.addEventListener('click',()=>{runEd?.cancel();document.getElementById('pinBtn')?.click();});
     botIn.placeholder=!selected?'예) 주방을 꾸며 줘':summary.zone_purpose==='kitchen'?'예) 기존 가전 유지하고 가구와 마감만 바꿔 줘':summary.zone_purpose==='living'?'예) 소파는 유지하고 TV장을 추가하고 싶어':'예) 침대는 유지하고 책상을 고르고 싶어';
   }
