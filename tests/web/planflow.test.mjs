@@ -219,3 +219,82 @@ test("주방 영역을 못 읽으면 '없음'으로 보지 않고 다시 읽기�
   assert.match(html, /data-ka-retry/);
   assert.doesNotMatch(html, /data-ka-open/);
 });
+
+// ---- 배치안 엔진 개편 (docs/hauni-flow/LAYOUT_PLAN.md): 처음에 2~3개, 더 보기, 계산값·바뀌는 것, 부딪치는 조건 ----
+const facts = (walk) => ({ walk_m: { value: walk, text: `걷는 거리 합계 ${walk} m` }, prep_mm: { value: 900, text: "빈 작업대 길이 900 mm" }, storage_l: { value: 800, text: "수납 800 L" },
+  narrow: { value: 0, text: "폭 900 mm 미만 구간 없음" }, unreachable: { value: 0, text: "모든 작업 지점에 갈 수 있음" }, checks: { value: 2, text: "설치 전 확인할 것 2개" }, work: { value: [], text: "표시한 기존 설비를 그대로 써요" } });
+const picked = (id, role, role_ko, over = {}) => plan(id, { pick: { role, role_ko, why: [`${role_ko} 까닭`], verification: "conditional" }, facts: facts(10),
+  changes: { moved: [], new: ["냉장고 (F1)"], furniture: ["새 가구: 하부장 3개"], utilities: [], kept: [] }, advice: [], ...over });
+const ready = () => { const fs = newFlow(); addSku(fs, "F1"); addSku(fs, "D1"); addSku(fs, "C1"); chooseKitchen(fs); return fs; };
+const result = (cands, over = {}) => ({ scope: "kitchen", candidates: cands, top_count: Math.min(3, cands.length), partial: [], excluded: [], not_placed: [], walls_allowed: ["w1"], ...over });
+
+test("처음에는 앞 2~3개만 보이고 나머지는 '더 보기'를 눌러야 펼쳐진다", () => {
+  const fs = ready();
+  fs.plans = result([picked("a", "main", "주 추천"), picked("b", "keep", "설비 유지안"), picked("c", "better", "수납 우선안"), plan("d"), plan("e")]);
+  let html = flowHtml(fs, h);
+  assert.equal((html.match(/data-pf-card=/g) || []).length, 3);
+  assert.match(html, /data-pf-more[^>]*>다른 안 2개 더 보기/);
+  assert.match(html, /주 추천/); assert.match(html, /설비 유지안/); assert.match(html, /수납 우선안/);
+  assert.match(html, /배치안 5개 · 먼저 3개/);
+  fs.moreOpen = true;
+  html = flowHtml(fs, h);
+  assert.equal((html.match(/data-pf-card=/g) || []).length, 5);
+  assert.match(html, /data-pf-more[^>]*>다른 안 접기/);
+});
+
+test("미리 보는 안이 접힌 쪽에 있으면 펼쳐 둔다 · 3개 이하면 더 보기가 없다", () => {
+  const fs = ready();
+  fs.plans = result([picked("a", "main", "주 추천"), picked("b", "other", "다른 배치"), picked("c", "other", "다른 배치"), plan("d")]);
+  fs.previewId = "d";
+  assert.equal((flowHtml(fs, h).match(/data-pf-card=/g) || []).length, 4);
+  fs.previewId = null; fs.plans = result([picked("a", "main", "주 추천"), picked("b", "other", "다른 배치")]);
+  assert.doesNotMatch(flowHtml(fs, h), /data-pf-more/);
+  fs.plans = { ...result([plan("a"), plan("b"), plan("c"), plan("d")]), top_count: undefined }; // 예전 응답: 그대로 전부
+  assert.equal((flowHtml(fs, h).match(/data-pf-card=/g) || []).length, 4);
+});
+
+test("카드는 고른 까닭·계산값·바뀌는 것을 보여 주고 권장보다 좁은 곳은 안내만 한다", () => {
+  const fs = ready();
+  fs.plans = result([picked("a", "main", "주 추천", { advice: [{ code: "work_aisle_one_cook", origin: "proposal", label: "가장 좁은 통로 980 mm: 한 사람 작업 통로 권장 1,100 mm보다 좁아요" }],
+    changes: { moved: ["냉장고 (F1)"], new: ["식기세척기 (D1)"], furniture: ["새 가구: 하부장 3개"], utilities: ["싱크대 위치 변경"], kept: ["스캔한 싱크대"] } })]);
+  const html = flowHtml(fs, h);
+  assert.match(html, /주 추천 까닭/);
+  assert.match(html, /걷는 거리 합계 10 m/); assert.match(html, /수납 800 L/); assert.match(html, /폭 900 mm 미만 구간 없음/);
+  assert.match(html, /권장 1,100 mm보다 좁아요/);
+  assert.match(html, /옮기는 가전[\s\S]*냉장고 \(F1\)/); assert.match(html, /새로 놓는 가전[\s\S]*식기세척기 \(D1\)/);
+  assert.match(html, /가구[\s\S]*하부장 3개/); assert.match(html, /설비·공사[\s\S]*싱크대 위치 변경/); assert.match(html, /그대로 두는 것[\s\S]*스캔한 싱크대/);
+  assert.match(html, /조건부/); // 확인이 남은 안은 '확인 완료'로 보이지 않는다
+});
+
+test("배치안이 없으면 함께 만족할 수 없는 조건과 바꿀 수 있는 것을 알려 준다", () => {
+  const fs = ready();
+  fs.plans = result([], { note: "고른 가전을 한꺼번에 놓을 자리가 없어요", conflicts: { message: "고른 가전 3대 + 이 주방의 쓸 수 있는 구간은 함께 만족할 수 없어요. 아래 중 하나를 바꾸면 됩니다.",
+    conditions: ["고른 가전 3대 (F1, D1, C1)", "이 주방의 쓸 수 있는 구간: 300 mm가 더 필요해요"],
+    relax: [{ kind: "drop", verified: true, label: "D1을 빼면 놓을 수 있어요" }, { kind: "model", verified: false, label: "폭이 더 좁은 모델로 바꿔 보세요" }] } });
+  const html = flowHtml(fs, h);
+  assert.match(html, /함께 만족할 수 없어요/); assert.match(html, /300 mm가 더 필요해요/);
+  assert.match(html, /D1을 빼면 놓을 수 있어요[\s\S]*계산해 본 방법/); assert.match(html, /폭이 더 좁은 모델[\s\S]*아직 계산하지 않은 제안/);
+  assert.doesNotMatch(html, /pfl-msg">고른 가전을 한꺼번에/); // 같은 말을 두 번 하지 않는다
+});
+
+test("공사 범위와 먼저 볼 것을 요청에 넣고, 바꾸면 다시 계산할 요청이 된다", () => {
+  const fs = ready();
+  assert.equal("construction" in planRequest(fs), false); assert.equal("priority" in planRequest(fs), false);
+  const before = planRequest(fs);
+  fs.construction = "keep"; fs.priority = "storage";
+  assert.equal(planRequest(fs).construction, "keep"); assert.equal(planRequest(fs).priority, "storage");
+  assert.equal(samePlanRequest(fs, before), false);
+  fs.plans = result([picked("a", "main", "주 추천")], { conditions: { construction: "keep", priority: "storage" } });
+  assert.match(flowHtml(fs, h), /설치 → 통행 → 수납·작업대 → 동선/);
+  fs.plans.conditions = { construction: null, priority: null };
+  assert.match(flowHtml(fs, h), /설치 → 통행 → 동선 → 수납·작업대/);
+});
+
+test("고른 까닭에 이미 적은 계산값은 아래 줄에 다시 쓰지 않는다", () => {
+  const fs = ready();
+  fs.plans = result([picked("p1", "primary", "주 추천", { pick: { role: "primary", role_ko: "주 추천", verification: "checked",
+    why: ["동선을 먼저 비교한 순서에서 가장 앞이에요", "걷는 거리 합계 10 m", "수납 800 L · 빈 작업대 길이 900 mm"] } })]);
+  const html = flowHtml(fs, h);
+  for (const text of ["걷는 거리 합계 10 m", "수납 800 L", "빈 작업대 길이 900 mm"]) assert.equal(html.split(text).length - 1, 1, text);
+  assert.match(html, /폭 900 mm 미만 구간 없음/); // 까닭에 없는 값은 그대로 보인다
+});

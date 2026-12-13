@@ -17,7 +17,7 @@ from recommender.pose import Pose, can_sit, check_pose, needs_counter
 from recommender.runs import josa, ro
 
 from .ai_life import is_life_story, rule_life
-from .hauni_draft import read_design_turn
+from .ai_design import design_turn
 from .ai_products import CATEGORY_KO, categories_named, rule_based_products
 from .combos import (PLAN_KO, PURPOSE_CATS, PURPOSE_KO, Idea, ask_ideas, detect_purpose, label_of, parse_photo, room_brief,
                      rule_ideas, slot_sku)
@@ -313,7 +313,7 @@ class ComboMixin:
                 selected = next((z for z in design["zones"] if z["zone_id"] == design.get("zone_id")), None)
                 design["zone_name"] = selected["name"] if selected else None
                 design["zone_purpose"] = selected["purpose"] if selected else None
-            return {"type": "design_draft", **read_design_turn(prompt, design)}
+            return {"type": "design_draft", **design_turn(prompt, design)}
         if not categories:  # 주방·거실 꾸미기·모델 고르기·지금 것 고치기는 의도로 먼저 나눈다 (service_design)
             routed = self._hauni_route(pid, prompt, photo, kitchen_active)
             if routed is not None:

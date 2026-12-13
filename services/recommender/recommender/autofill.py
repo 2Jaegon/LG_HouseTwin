@@ -74,6 +74,7 @@ def _plan_side(c: dict, z: dict, a: float, b: float, side: str, ends: dict) -> d
     bs = c.get("base") or {}
     near, far = ("l", "r") if side == "l" else ("r", "l")
     # 키큰장 쪽 끝부터: [벽 틈막이판] 키큰장… [첫 작업대] 싱크 식기세척기 [손질 작업대] 조리기기 [나머지 수납] [벽 틈막이판]
+    # dw_first면 식기세척기를 싱크 앞(키큰장 쪽)에 둔다: 식세기 좌우를 둘 다 비교하려고 (service_plans)
     seq = []
     if ends[near] == "wall":
         seq.append(_mod(f"fl_base_{near}", "base", "filler", None, "filler", fw, talls[0]["h"] if talls else BASE_H, 20))
@@ -87,7 +88,7 @@ def _plan_side(c: dict, z: dict, a: float, b: float, side: str, ends: dict) -> d
                         recommended=bool(t.get("recommended")), align_d=not host and dmax > t["d"], align_h=not host and abs(h - t["h"]) > 0.5))
     core = [_mod(it["key"], "base", ROLE[it["kind"]], it["preset"], it["kind"], it["w"], it.get("h", BASE_H), it.get("d", 600),
                  sku=it.get("sku"), recommended=bool(it.get("recommended")))
-            for it in (bs.get("sink"), bs.get("dishwasher")) if it]
+            for it in ((bs.get("dishwasher"), bs.get("sink")) if c.get("dw_first") else (bs.get("sink"), bs.get("dishwasher"))) if it]
     ck = bs.get("cooktop")
     cook = _mod(ck["key"], "base", "cooktop", ck["preset"], ck["kind"], ck["w"], ck.get("h", BASE_H), ck.get("d", 600),
                 sku=ck.get("sku"), cutout_mm=ck.get("cutout_mm"), recommended=bool(ck.get("recommended"))) if ck else None

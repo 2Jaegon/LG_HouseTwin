@@ -128,6 +128,8 @@ export function layout(cab) {
   // 좌석용 돌출 상판은 본체 상판/타공과 별개다. 연속 상판이 본체 top을 숨겨도 유지한다.
   res.parts.push(...(cab.worktop_extension_parts || []).map(p=>({ ...p, role:"top", box:[...p.box], worktop_extension:true })));
   res.parts.push(...(cab.rear_finish?.parts || []).map(p=>({ ...p, box:[...p.box], rear_finish:true })));
+  // 추가 부품(개발용 데모): 서버가 장 좌표(mm)로 만든 부재를 그대로 붙인다. 늘이지 않는다. 검사 공간(reserved_volumes)은 부재가 아니다
+  res.parts.push(...(cab.addon_parts || []).map((p) => ({ ...p, box: [...p.box] })));
   return res;
 }
 
@@ -558,7 +560,7 @@ export function cabObstacles(pl, { host = false } = {}) {
       : p.name.startsWith("end") ? "측면 마감판" : p.role === "top" ? "상판" : "장";
     return p.role === "front" || p.role === "frame" || p.role === "glass" ? `옆 ${label} 문` : `옆 ${label}`;
   };
-  return layout(pl.cab).parts.map((p) => {
+  return layout(pl.cab).parts.filter((p) => p.role !== "addon").map((p) => { // 추가 부품(데모 치수)은 문 열림 판정에 넣지 않는다
     const [x0, y0, z0, x1, y1, z1] = p.box;
     const at = (a, b) => [cx + (u[0] * a + f[0] * b) / 1000, cz + (u[1] * a + f[1] * b) / 1000];
     return { id: pl.placement_id, part: p.name, label: name(p), poly: [at(x0, z0), at(x1, z0), at(x1, z1), at(x0, z1)],

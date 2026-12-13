@@ -4,7 +4,8 @@
 모델 찾기·배치·충돌·설치 판정·가격·할인은 기존 코드(배치안 엔진·카탈로그)가 한다.
 묻는 순서: 공간 → 가전 → 공사 범위 → 수납·동선 → 색·마감. 이미 아는 것과 '나중에'로 넘긴 것은 묻지 않는다.
 설비(전기·급배수)를 옮긴다고 가정하지 않는다. 고객이 '변경 검토'를 말해야 그렇게 적는다.
-규칙만 쓴다. 같은 말은 늘 같은 결과다.
+이 파일은 규칙만 쓴다. 같은 말은 늘 같은 결과다. 말을 LLM으로 읽을 때는 core/ai_design.py가 같은 patch를 만들어 reader로 넘긴다
+(읽기만 LLM이 하고, 묻는 순서·메시지는 여기 코드가 만든다).
 """
 from __future__ import annotations
 
@@ -24,6 +25,7 @@ PRIORITY_KO = {"storage": "수납", "flow": "동선"}
 WALL = re.compile(r"(벽\s*(한|하나|1)\s*(면|쪽|개)?|한\s*(쪽|면)\s*벽|이\s*벽|그\s*벽|벽\s*만|한쪽\s*벽)")
 KITCHEN = re.compile(r"(주방|부엌|키친)\s*(전체|전부|다|모두|통째)|전체\s*(주방|부엌)")
 UTILITIES = re.compile(r"(전기|급배수|배관|수도|콘센트|배수).{0,12}(옮|이동|변경|바꾸|바꿔|검토|공사)")
+NO_WORK = re.compile(r"싫|안\s*(하|할|해|옮|바꾸|바꿀)|않|없이|말고|못\s*(하|해)")  # 설비 말 바로 뒤의 '하기 싫다·안 한다' → 그대로 쓴다
 KEEP = re.compile(r"(기존\s*)?(설비|배관|급배수|수도|전기)\S*\s*(는|은)?\s*(그대로|유지)|공사\s*없이|그대로\s*쓸")
 FURNITURE = re.compile(r"가구\s*(변경|교체)?\s*만|장\s*만\s*(바꾸|바꿔|교체)")
 LATER = re.compile(r"나중에|건너뛰|넘어가|상관\s*없|아무거나|모르겠|몰라|패스|확인\s*필요")
@@ -72,7 +74,9 @@ def read_patch(text: str) -> dict:
     skus = SKU.findall(t.upper())
     if skus:
         patch["skus"] = skus
-    construction = "utilities" if UTILITIES.search(t) else _first(t, {"keep": KEEP, "furniture": FURNITURE})
+    util = UTILITIES.search(t)
+    construction = (("keep" if NO_WORK.search(t[util.end():util.end() + 14]) else "utilities") if util
+                    else _first(t, {"keep": KEEP, "furniture": FURNITURE}))
     if construction:
         patch["construction"] = construction
     priority = _first(t, {"storage": re.compile(r"수납"), "flow": re.compile(r"동선|움직임|작업\s*공간")})
@@ -128,15 +132,17 @@ def _said(patch: dict) -> str:
     return ". ".join(parts) + ("." if parts else "")
 
 
-def read_design_turn(text: str, draft: dict | None = None) -> dict:
+def read_design_turn(text: str, draft: dict | None = None, reader=None) -> dict:
     """draft: 지금 초안 요약 {scope, skus, existing(쓰기로 고른 기존 가전 수), categories, construction, priority, finish,
-    skipped, asked(바로 전에 물은 것)}. 돌려줌: {patch, ask, message}. 집은 바꾸지 않는다."""
+    skipped, asked(바로 전에 물은 것)}. 돌려줌: {patch, ask, message}. 집은 바꾸지 않는다.
+    reader(text, asked) → patch: 말을 읽는 방법 (없으면 규칙 read_patch). patch의 later는 '방금 질문은 나중에'라는 뜻이다."""
     if (draft or {}).get("area_first"):
-        return read_area_turn(text, draft)
+        return read_area_turn(text, draft, reader)
     d = dict(draft or {})
-    patch = read_patch(text)
     asked = d.get("asked")
-    if asked in QUESTIONS and LATER.search(text or "") and asked not in patch:
+    patch = dict(reader(text, asked)) if reader else read_patch(text)
+    later = patch.pop("later", False)
+    if asked in QUESTIONS and (later or LATER.search(text or "")) and asked not in patch:
         patch["skipped"] = [asked]
     if patch.get("reset"):
         merged = {}
@@ -156,7 +162,19 @@ def read_design_turn(text: str, draft: dict | None = None) -> dict:
     return {"patch": patch, "ask": ask, "message": message or "알겠어요."}
 
 
-def read_area_turn(text: str, draft: dict) -> dict:
+# 영역 흐름의 버튼. 뜻이 정해진 문구라 LLM에 보내지 않는다.
+AREA_CHOICES = {
+    "appliances": [("기존 가전 유지", "기존 가전을 유지할게요"), ("새 가전 추가", "새 가전을 추천해 줘"),
+                   ("가전 없이 가구·마감만", "가전 없이 가구와 마감만 바꿀게요")],
+    "living": [("TV장", "TV장을 추가할게요"), ("소파", "소파를 보고 싶어요"), ("수납", "수납을 보고 싶어요"), ("조명·마감", "조명과 마감을 바꿀게요")],
+    "bedroom": [("침대", "침대를 보고 싶어요"), ("책상", "책상을 보고 싶어요"), ("옷장·수납", "옷장과 수납을 보고 싶어요"), ("마감", "마감을 바꿀게요")],
+    "other": [("가구·수납", "가구와 수납을 직접 고를게요"), ("조명", "조명을 직접 고를게요"), ("마감", "마감을 바꿀게요")],
+}
+_AREA_SAYS = {say for opts in AREA_CHOICES.values() for _, say in opts} | {say for _, opts in QUESTIONS.values() for _, say in opts}
+_AREA_ZONE_SAY = re.compile(r"영역 \S+를 꾸밀게요")
+
+
+def read_area_turn(text: str, draft: dict, reader=None) -> dict:
     """등록된 영역을 한 곳만 고르는 설계 대화. 목록은 서비스가 검증해 준다."""
     t = (text or "").strip()
     zones = draft.get("zones") or []
@@ -173,8 +191,11 @@ def read_area_turn(text: str, draft: dict) -> dict:
     explicit = len(matched) == 1 and not ambiguous
     selected_id = matched[0]["zone_id"] if explicit else draft.get("zone_id") if not ambiguous and not matched else None
     selected = next((z for z in zones if z["zone_id"] == selected_id), None)
-    patch = read_patch(t)
+    typed = reader and t and t not in _AREA_SAYS and not _AREA_ZONE_SAY.fullmatch(t)
+    patch = dict(reader(t, draft.get("asked"))) if typed else read_patch(t)  # 말 읽기: LLM(core/ai_design.py) 또는 규칙
     patch.pop("scope", None)
+    if patch.pop("later", None) and draft.get("asked") in ("priority", "finish", "interests"):
+        patch["skipped"] = [draft["asked"]]
     if patch.get("reset"):
         selected = None
     if not selected:
@@ -228,17 +249,10 @@ def read_area_turn(text: str, draft: dict) -> dict:
     if explicit and selected["zone_id"] != draft.get("zone_id"):
         merged = {**patch, "zone_id": selected["zone_id"]}
     if purpose == "kitchen" and not (merged.get("no_appliances") or merged.get("skus") or merged.get("existing") or merged.get("categories")):
-        ask = {"key": "appliances", "question": "어떤 가전을 쓰실래요?", "choices": [
-            {"label": "기존 가전 유지", "say": "기존 가전을 유지할게요"},
-            {"label": "새 가전 추가", "say": "새 가전을 추천해 줘"},
-            {"label": "가전 없이 가구·마감만", "say": "가전 없이 가구와 마감만 바꿀게요"}]}
+        ask = {"key": "appliances", "question": "어떤 가전을 쓰실래요?",
+               "choices": [{"label": a, "say": b} for a, b in AREA_CHOICES["appliances"]]}
     elif purpose != "kitchen" and not _known(merged, "interests"):
-        if purpose == "living":
-            names = [("TV장", "TV장을 추가할게요"), ("소파", "소파를 보고 싶어요"), ("수납", "수납을 보고 싶어요"), ("조명·마감", "조명과 마감을 바꿀게요")]
-        elif purpose == "bedroom":
-            names = [("침대", "침대를 보고 싶어요"), ("책상", "책상을 보고 싶어요"), ("옷장·수납", "옷장과 수납을 보고 싶어요"), ("마감", "마감을 바꿀게요")]
-        else:
-            names = [("가구·수납", "가구와 수납을 직접 고를게요"), ("조명", "조명을 직접 고를게요"), ("마감", "마감을 바꿀게요")]
+        names = AREA_CHOICES.get(purpose, AREA_CHOICES["other"])
         ask = {"key": "interests", "question": "무엇을 바꾸고 싶으세요?", "choices": [{"label": a, "say": b} for a, b in names]}
     else:
         ask = None

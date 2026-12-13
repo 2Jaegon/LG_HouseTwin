@@ -4,7 +4,7 @@
 - 이미 아는 것은 다시 묻지 않고, 한 번에 하나만 묻는다 (공간 → 가전 → 공사 범위 → 수납·동선 → 색·마감).
 - '나중에'로 넘긴 것은 다시 묻지 않는다. 설비를 옮긴다고 가정하지 않는다.
 """
-from core.hauni_draft import read_design_turn, wants_design_mode
+from core.hauni_draft import read_design_turn, read_patch, wants_design_mode
 import pytest
 
 
@@ -91,6 +91,13 @@ def test_design_mode_phrases():
     assert not wants_design_mode("화이트 톤으로 주방 꾸며 줘")
 
 
+def test_not_wanting_utility_work_is_not_read_as_moving_utilities():
+    # LLM이 한도에 걸리면 규칙으로 읽는다. 공사를 하기 싫다는 말을 '설비 변경 검토'로 적으면 안 된다
+    for said in ("전기 공사는 하기 싫어요", "배관 공사는 안 할래요", "콘센트 옮기는 건 하지 않을게요"):
+        assert read_patch(said).get("construction") == "keep", said
+    assert read_patch("콘센트 위치 바꾸는 것도 검토해 주세요")["construction"] == "utilities"
+
+
 def area_draft(purpose, **kw):
     return {"area_first": True, "zone_id": "selected", "zone_purpose": purpose,
             "zones": [{"zone_id": "selected", "name": "선택 영역", "purpose": purpose}], **kw}
@@ -162,3 +169,37 @@ def test_area_dining_is_not_a_kitchen_alias_and_its_raw_purpose_is_preserved():
 def test_only_the_supported_room_purposes_get_room_manual_choices(purpose):
     out = read_design_turn("좋아", area_draft(purpose, scope="space"))
     assert out["ask"]["key"] == "interests" and "침대" in str(out["ask"])
+
+
+def _spy_reader(calls):
+    def reader(text, asked):
+        calls.append(text)
+        return read_patch(text)
+    return reader
+
+
+@pytest.mark.parametrize("purpose", ["kitchen", "living", "bedroom", "dining"])
+def test_area_buttons_do_not_call_the_sentence_reader(purpose):
+    # 영역 흐름의 버튼 문구는 뜻이 정해져 있다. 누를 때마다 LLM을 부르면 느리고 돈이 든다.
+    zone = {"zone_id": "z_001", "name": "선택 영역", "purpose": purpose}
+    first = read_design_turn("", {"area_first": True, "zones": [zone]})
+    says = [c["say"] for c in first["ask"]["choices"]]
+    draft = area_draft(purpose)
+    for _ in range(4):  # 영역 → 가전·관심 → 먼저 볼 것 → 색·마감
+        turn = read_design_turn("", draft)
+        if not turn["ask"]:
+            break
+        says += [c["say"] for c in turn["ask"]["choices"]]
+        draft = {**draft, **read_design_turn(turn["ask"]["choices"][0]["say"], {**draft, "asked": turn["ask"]["key"]})["patch"]}
+    assert len(says) >= 4
+    calls = []
+    for say in says:
+        read_design_turn(say, area_draft(purpose), reader=_spy_reader(calls))
+    assert calls == []
+
+
+def test_area_typed_sentence_goes_to_the_sentence_reader():
+    calls = []
+    out = read_design_turn("요리할 때 덜 움직였으면 해요", area_draft("kitchen", no_appliances=True), reader=_spy_reader(calls))
+    assert calls == ["요리할 때 덜 움직였으면 해요"]
+    assert out["patch"].get("zone_id") is None or out["patch"]["zone_id"] == "selected"

@@ -1,0 +1,2394 @@
+{
+ "_note": "팀원 키트 hauni-module-kit v0.1의 추가 부품 12종. 치수는 전부 검사용 데모(demo_not_installation_spec)라 설치·제작 기준으로 쓰지 않는다. 좌표는 키트 그대로: mm, X 오른쪽, Y 뒤(앞면 Y=0), Z 위. 장 좌표로 바꾸는 일은 recommender/cab_addons.py가 한 번만 한다. anchor(높이 기준)와 host_w_mm(표본 장 폭)은 연결할 때 정한 값이다.",
+ "source": {
+  "package": "hauni-module-kit",
+  "version": "0.1"
+ },
+ "dimension_status": "demo",
+ "addons": [
+  {
+   "id": "01_vent_grille",
+   "title": "통풍 그릴·연결 통로",
+   "hosts": [
+    "fridge",
+    "oven_tall",
+    "cooktop_base",
+    "hood_cab"
+   ],
+   "extension": "grille_and_airflow",
+   "host_w_mm": 600,
+   "anchor": {
+    "z": "floor",
+    "lift_mm": 0
+   },
+   "motion": null,
+   "needs": [
+    "제조사 요구 환기 면적·위치",
+    "그릴 유효 개구 면적",
+    "실제 장의 흡배기 연속 경로"
+   ],
+   "parts": [
+    {
+     "name": "frame_left",
+     "shape": "box",
+     "lo": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "hi": [
+      6.0,
+      20.0,
+      80.0
+     ],
+     "material": "steel",
+     "group": "fixed"
+    },
+    {
+     "name": "frame_right",
+     "shape": "box",
+     "lo": [
+      494.0,
+      0.0,
+      0.0
+     ],
+     "hi": [
+      500.0,
+      20.0,
+      80.0
+     ],
+     "material": "steel",
+     "group": "fixed"
+    },
+    {
+     "name": "frame_bottom",
+     "shape": "box",
+     "lo": [
+      6.0,
+      0.0,
+      0.0
+     ],
+     "hi": [
+      494.0,
+      20.0,
+      6.0
+     ],
+     "material": "steel",
+     "group": "fixed"
+    },
+    {
+     "name": "frame_top",
+     "shape": "box",
+     "lo": [
+      6.0,
+      0.0,
+      74.0
+     ],
+     "hi": [
+      494.0,
+      20.0,
+      80.0
+     ],
+     "material": "steel",
+     "group": "fixed"
+    },
+    {
+     "name": "slat_00",
+     "shape": "box",
+     "lo": [
+      6.0,
+      0.0,
+      13.143
+     ],
+     "hi": [
+      494.0,
+      20.0,
+      16.143
+     ],
+     "material": "steel",
+     "group": "fixed"
+    },
+    {
+     "name": "slat_01",
+     "shape": "box",
+     "lo": [
+      6.0,
+      0.0,
+      23.286
+     ],
+     "hi": [
+      494.0,
+      20.0,
+      26.286
+     ],
+     "material": "steel",
+     "group": "fixed"
+    },
+    {
+     "name": "slat_02",
+     "shape": "box",
+     "lo": [
+      6.0,
+      0.0,
+      33.429
+     ],
+     "hi": [
+      494.0,
+      20.0,
+      36.429
+     ],
+     "material": "steel",
+     "group": "fixed"
+    },
+    {
+     "name": "slat_03",
+     "shape": "box",
+     "lo": [
+      6.0,
+      0.0,
+      43.571
+     ],
+     "hi": [
+      494.0,
+      20.0,
+      46.571
+     ],
+     "material": "steel",
+     "group": "fixed"
+    },
+    {
+     "name": "slat_04",
+     "shape": "box",
+     "lo": [
+      6.0,
+      0.0,
+      53.714
+     ],
+     "hi": [
+      494.0,
+      20.0,
+      56.714
+     ],
+     "material": "steel",
+     "group": "fixed"
+    },
+    {
+     "name": "slat_05",
+     "shape": "box",
+     "lo": [
+      6.0,
+      0.0,
+      63.857
+     ],
+     "hi": [
+      494.0,
+      20.0,
+      66.857
+     ],
+     "material": "steel",
+     "group": "fixed"
+    }
+   ],
+   "volumes": [
+    {
+     "name": "intake",
+     "shape": "box",
+     "lo": [
+      20.0,
+      0.0,
+      0.0
+     ],
+     "hi": [
+      580.0,
+      600.0,
+      80.0
+     ],
+     "kind": "airflow",
+     "route": "rear_stack",
+     "port": "in"
+    },
+    {
+     "name": "rear_riser",
+     "shape": "box",
+     "lo": [
+      20.0,
+      560.0,
+      0.0
+     ],
+     "hi": [
+      580.0,
+      600.0,
+      2100.0
+     ],
+     "kind": "airflow",
+     "route": "rear_stack"
+    },
+    {
+     "name": "exhaust",
+     "shape": "box",
+     "lo": [
+      20.0,
+      0.0,
+      2020.0
+     ],
+     "hi": [
+      580.0,
+      600.0,
+      2100.0
+     ],
+     "kind": "airflow",
+     "route": "rear_stack",
+     "port": "out"
+    }
+   ]
+  },
+  {
+   "id": "02_sink_service",
+   "title": "트랩·밸브·필터 공간",
+   "hosts": [
+    "sink"
+   ],
+   "extension": "utility_and_service",
+   "host_w_mm": 600,
+   "anchor": {
+    "z": "interior",
+    "lift_mm": 0
+   },
+   "motion": null,
+   "needs": [
+    "트랩/필터 SKU 외형",
+    "배수구·밸브 위치",
+    "호스 최소 굽힘 반경",
+    "필터 탈착 방향·거리"
+   ],
+   "parts": [
+    {
+     "name": "drain_vertical",
+     "shape": "cylinder",
+     "a": [
+      280.0,
+      280.0,
+      300.0
+     ],
+     "b": [
+      280.0,
+      280.0,
+      520.0
+     ],
+     "radius": 20,
+     "inner_radius": 16,
+     "material": "steel",
+     "group": "fixed"
+    },
+    {
+     "name": "trap_drop",
+     "shape": "cylinder",
+     "a": [
+      280.0,
+      280.0,
+      190.0
+     ],
+     "b": [
+      280.0,
+      280.0,
+      300.0
+     ],
+     "radius": 25,
+     "inner_radius": 20,
+     "material": "steel",
+     "group": "fixed"
+    },
+    {
+     "name": "trap_low",
+     "shape": "cylinder",
+     "a": [
+      280.0,
+      280.0,
+      190.0
+     ],
+     "b": [
+      390.0,
+      280.0,
+      190.0
+     ],
+     "radius": 25,
+     "inner_radius": 20,
+     "material": "steel",
+     "group": "fixed"
+    },
+    {
+     "name": "trap_rise",
+     "shape": "cylinder",
+     "a": [
+      390.0,
+      280.0,
+      190.0
+     ],
+     "b": [
+      390.0,
+      280.0,
+      320.0
+     ],
+     "radius": 25,
+     "inner_radius": 20,
+     "material": "steel",
+     "group": "fixed"
+    },
+    {
+     "name": "waste_to_rear",
+     "shape": "cylinder",
+     "a": [
+      390.0,
+      280.0,
+      320.0
+     ],
+     "b": [
+      390.0,
+      520.0,
+      320.0
+     ],
+     "radius": 20,
+     "inner_radius": 16,
+     "material": "steel",
+     "group": "fixed"
+    },
+    {
+     "name": "valve_hot",
+     "shape": "box",
+     "lo": [
+      95.0,
+      490.0,
+      330.0
+     ],
+     "hi": [
+      125.0,
+      525.0,
+      370.0
+     ],
+     "material": "brass",
+     "group": "fixed"
+    },
+    {
+     "name": "valve_cold",
+     "shape": "box",
+     "lo": [
+      155.0,
+      490.0,
+      330.0
+     ],
+     "hi": [
+      185.0,
+      525.0,
+      370.0
+     ],
+     "material": "brass",
+     "group": "fixed"
+    },
+    {
+     "name": "filter_body",
+     "shape": "cylinder",
+     "a": [
+      80.0,
+      350.0,
+      60.0
+     ],
+     "b": [
+      80.0,
+      350.0,
+      260.0
+     ],
+     "radius": 40,
+     "inner_radius": 0,
+     "material": "white",
+     "group": "fixed"
+    },
+    {
+     "name": "filter_head",
+     "shape": "box",
+     "lo": [
+      35.0,
+      305.0,
+      260.0
+     ],
+     "hi": [
+      125.0,
+      395.0,
+      290.0
+     ],
+     "material": "white",
+     "group": "fixed"
+    }
+   ],
+   "volumes": [
+    {
+     "name": "trap_reserved",
+     "shape": "box",
+     "lo": [
+      240.0,
+      230.0,
+      140.0
+     ],
+     "hi": [
+      440.0,
+      550.0,
+      550.0
+     ],
+     "kind": "utility"
+    },
+    {
+     "name": "valve_access",
+     "shape": "box",
+     "lo": [
+      40.0,
+      300.0,
+      270.0
+     ],
+     "hi": [
+      240.0,
+      540.0,
+      450.0
+     ],
+     "kind": "service"
+    },
+    {
+     "name": "filter_replacement",
+     "shape": "box",
+     "lo": [
+      25.0,
+      230.0,
+      0.0
+     ],
+     "hi": [
+      140.0,
+      420.0,
+      300.0
+     ],
+     "kind": "service"
+    },
+    {
+     "name": "service_approach",
+     "shape": "box",
+     "lo": [
+      0.0,
+      -450.0,
+      0.0
+     ],
+     "hi": [
+      600.0,
+      0.0,
+      700.0
+     ],
+     "kind": "service"
+    }
+   ]
+  },
+  {
+   "id": "03_electrical_service",
+   "title": "배선 접속·탈착 점검판",
+   "hosts": [
+    "fridge",
+    "dishwasher",
+    "oven_tall",
+    "cooktop_base",
+    "tall"
+   ],
+   "extension": "utility_and_service",
+   "host_w_mm": 600,
+   "anchor": {
+    "z": "floor",
+    "lift_mm": 0
+   },
+   "motion": {
+    "group": "hatch",
+    "type": "translation",
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "travel_mm": 180
+   },
+   "needs": [
+    "실제 플러그/접속함 치수",
+    "케이블 반경",
+    "접근 방향",
+    "전기 설비 조건"
+   ],
+   "parts": [
+    {
+     "name": "socket_proxy",
+     "shape": "box",
+     "lo": [
+      225.0,
+      515.0,
+      250.0
+     ],
+     "hi": [
+      295.0,
+      540.0,
+      330.0
+     ],
+     "material": "white",
+     "group": "fixed"
+    },
+    {
+     "name": "plug_body",
+     "shape": "box",
+     "lo": [
+      240.0,
+      470.0,
+      270.0
+     ],
+     "hi": [
+      280.0,
+      515.0,
+      315.0
+     ],
+     "material": "black",
+     "group": "fixed"
+    },
+    {
+     "name": "cable_drop",
+     "shape": "cylinder",
+     "a": [
+      260.0,
+      475.0,
+      260.0
+     ],
+     "b": [
+      260.0,
+      475.0,
+      110.0
+     ],
+     "radius": 5,
+     "inner_radius": 0,
+     "material": "black",
+     "group": "fixed"
+    },
+    {
+     "name": "cable_rear_run",
+     "shape": "cylinder",
+     "a": [
+      260.0,
+      475.0,
+      110.0
+     ],
+     "b": [
+      260.0,
+      550.0,
+      110.0
+     ],
+     "radius": 5,
+     "inner_radius": 0,
+     "material": "black",
+     "group": "fixed"
+    },
+    {
+     "name": "hatch_left",
+     "shape": "box",
+     "lo": [
+      150.0,
+      555.0,
+      150.0
+     ],
+     "hi": [
+      165.0,
+      573.0,
+      400.0
+     ],
+     "material": "wood",
+     "group": "fixed"
+    },
+    {
+     "name": "hatch_right",
+     "shape": "box",
+     "lo": [
+      355.0,
+      555.0,
+      150.0
+     ],
+     "hi": [
+      370.0,
+      573.0,
+      400.0
+     ],
+     "material": "wood",
+     "group": "fixed"
+    },
+    {
+     "name": "hatch_top",
+     "shape": "box",
+     "lo": [
+      165.0,
+      555.0,
+      385.0
+     ],
+     "hi": [
+      355.0,
+      573.0,
+      400.0
+     ],
+     "material": "wood",
+     "group": "fixed"
+    },
+    {
+     "name": "hatch_bottom",
+     "shape": "box",
+     "lo": [
+      165.0,
+      555.0,
+      150.0
+     ],
+     "hi": [
+      355.0,
+      573.0,
+      165.0
+     ],
+     "material": "wood",
+     "group": "fixed"
+    },
+    {
+     "name": "removable_hatch",
+     "shape": "box",
+     "lo": [
+      165.0,
+      575.0,
+      165.0
+     ],
+     "hi": [
+      355.0,
+      581.0,
+      385.0
+     ],
+     "material": "wood",
+     "group": "hatch"
+    }
+   ],
+   "volumes": [
+    {
+     "name": "plug_and_bend",
+     "shape": "box",
+     "lo": [
+      220.0,
+      420.0,
+      70.0
+     ],
+     "hi": [
+      310.0,
+      550.0,
+      350.0
+     ],
+     "kind": "utility"
+    },
+    {
+     "name": "hatch_extract",
+     "shape": "box",
+     "lo": [
+      150.0,
+      350.0,
+      150.0
+     ],
+     "hi": [
+      370.0,
+      555.0,
+      400.0
+     ],
+     "kind": "service"
+    }
+   ]
+  },
+  {
+   "id": "04_drawer_box",
+   "title": "서랍 상자·레일",
+   "hosts": [
+    "drawer",
+    "base",
+    "island_storage"
+   ],
+   "extension": "mechanism",
+   "host_w_mm": 600,
+   "anchor": {
+    "z": "interior",
+    "lift_mm": 0
+   },
+   "motion": {
+    "group": "drawer",
+    "type": "translation",
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "travel_mm": 450
+   },
+   "needs": [
+    "레일 SKU",
+    "공식 내폭 공제·길이",
+    "하중",
+    "인출 길이·소프트클로즈 간섭"
+   ],
+   "parts": [
+    {
+     "name": "outer_rail_left",
+     "shape": "box",
+     "lo": [
+      18.0,
+      20.0,
+      36.0
+     ],
+     "hi": [
+      31.0,
+      520.0,
+      76.0
+     ],
+     "material": "steel",
+     "group": "fixed"
+    },
+    {
+     "name": "outer_rail_right",
+     "shape": "box",
+     "lo": [
+      569.0,
+      20.0,
+      36.0
+     ],
+     "hi": [
+      582.0,
+      520.0,
+      76.0
+     ],
+     "material": "steel",
+     "group": "fixed"
+    },
+    {
+     "name": "box_bottom",
+     "shape": "box",
+     "lo": [
+      31.0,
+      20.0,
+      10.0
+     ],
+     "hi": [
+      569.0,
+      520.0,
+      22.0
+     ],
+     "material": "wood",
+     "group": "drawer"
+    },
+    {
+     "name": "box_side_left",
+     "shape": "box",
+     "lo": [
+      31.0,
+      20.0,
+      22.0
+     ],
+     "hi": [
+      43.0,
+      520.0,
+      170.0
+     ],
+     "material": "wood",
+     "group": "drawer"
+    },
+    {
+     "name": "box_side_right",
+     "shape": "box",
+     "lo": [
+      557.0,
+      20.0,
+      22.0
+     ],
+     "hi": [
+      569.0,
+      520.0,
+      170.0
+     ],
+     "material": "wood",
+     "group": "drawer"
+    },
+    {
+     "name": "box_front_inside",
+     "shape": "box",
+     "lo": [
+      43.0,
+      20.0,
+      22.0
+     ],
+     "hi": [
+      557.0,
+      32.0,
+      170.0
+     ],
+     "material": "wood",
+     "group": "drawer"
+    },
+    {
+     "name": "box_back",
+     "shape": "box",
+     "lo": [
+      43.0,
+      508.0,
+      22.0
+     ],
+     "hi": [
+      557.0,
+      520.0,
+      170.0
+     ],
+     "material": "wood",
+     "group": "drawer"
+    },
+    {
+     "name": "inner_rail_left",
+     "shape": "box",
+     "lo": [
+      31.0,
+      20.0,
+      37.0
+     ],
+     "hi": [
+      35.0,
+      520.0,
+      65.0
+     ],
+     "material": "steel",
+     "group": "drawer"
+    },
+    {
+     "name": "inner_rail_right",
+     "shape": "box",
+     "lo": [
+      565.0,
+      20.0,
+      37.0
+     ],
+     "hi": [
+      569.0,
+      520.0,
+      65.0
+     ],
+     "material": "steel",
+     "group": "drawer"
+    }
+   ],
+   "volumes": [
+    {
+     "name": "drawer_swept",
+     "shape": "box",
+     "lo": [
+      31.0,
+      -430.0,
+      10.0
+     ],
+     "hi": [
+      569.0,
+      520.0,
+      170.0
+     ],
+     "kind": "operation"
+    },
+    {
+     "name": "hand_access",
+     "shape": "box",
+     "lo": [
+      0.0,
+      -750.0,
+      0.0
+     ],
+     "hi": [
+      600.0,
+      0.0,
+      700.0
+     ],
+     "kind": "service"
+    }
+   ]
+  },
+  {
+   "id": "05_panel_ready",
+   "title": "패널레디 결합 인터페이스",
+   "hosts": [
+    "fridge",
+    "appliance_tall"
+   ],
+   "extension": "sku_specific_mechanism",
+   "host_w_mm": 600,
+   "anchor": {
+    "z": "floor",
+    "lift_mm": 60
+   },
+   "motion": {
+    "group": "panel",
+    "type": "rotation",
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "pivot_mm": [
+     0,
+     0,
+     0
+    ],
+    "angle_deg": -110
+   },
+   "needs": [
+    "정확한 패널레디 SKU·좌우형",
+    "힌지 방식/축·궤적",
+    "패널 질량·허용 하중",
+    "체결 키트·환기 구조"
+   ],
+   "parts": [
+    {
+     "name": "panel_proxy",
+     "shape": "box",
+     "lo": [
+      0.0,
+      -18.0,
+      0.0
+     ],
+     "hi": [
+      600.0,
+      0.0,
+      1800.0
+     ],
+     "material": "wood",
+     "group": "panel"
+    },
+    {
+     "name": "lower_hinge_envelope",
+     "shape": "box",
+     "lo": [
+      0.0,
+      0.0,
+      120.0
+     ],
+     "hi": [
+      45.0,
+      55.0,
+      200.0
+     ],
+     "material": "steel",
+     "group": "fixed"
+    },
+    {
+     "name": "upper_hinge_envelope",
+     "shape": "box",
+     "lo": [
+      0.0,
+      0.0,
+      1570.0
+     ],
+     "hi": [
+      45.0,
+      55.0,
+      1650.0
+     ],
+     "material": "steel",
+     "group": "fixed"
+    },
+    {
+     "name": "base_support_left",
+     "shape": "box",
+     "lo": [
+      18.0,
+      40.0,
+      -60.0
+     ],
+     "hi": [
+      48.0,
+      550.0,
+      -42.0
+     ],
+     "material": "steel",
+     "group": "fixed"
+    },
+    {
+     "name": "base_support_right",
+     "shape": "box",
+     "lo": [
+      552.0,
+      40.0,
+      -60.0
+     ],
+     "hi": [
+      582.0,
+      550.0,
+      -42.0
+     ],
+     "material": "steel",
+     "group": "fixed"
+    }
+   ],
+   "volumes": [
+    {
+     "name": "hinge_reserved",
+     "shape": "box",
+     "lo": [
+      0.0,
+      -40.0,
+      80.0
+     ],
+     "hi": [
+      75.0,
+      80.0,
+      1680.0
+     ],
+     "kind": "mechanism"
+    },
+    {
+     "name": "base_air_reserved",
+     "shape": "box",
+     "lo": [
+      48.0,
+      0.0,
+      -100.0
+     ],
+     "hi": [
+      552.0,
+      600.0,
+      -60.0
+     ],
+     "kind": "airflow"
+    }
+   ]
+  },
+  {
+   "id": "06_dual_oven_bays",
+   "title": "오븐·전자레인지 독립 두 칸",
+   "hosts": [
+    "oven_tall"
+   ],
+   "extension": "multi_bay_partition",
+   "host_w_mm": 600,
+   "anchor": {
+    "z": "floor",
+    "lift_mm": 0
+   },
+   "motion": null,
+   "needs": [
+    "두 가전 SKU",
+    "각 개구·통풍",
+    "선반 하중·처짐·지지",
+    "전원 분리 조건"
+   ],
+   "parts": [
+    {
+     "name": "lower_bay_support",
+     "shape": "box",
+     "lo": [
+      18.0,
+      0.0,
+      450.0
+     ],
+     "hi": [
+      582.0,
+      580.0,
+      468.0
+     ],
+     "material": "wood",
+     "group": "fixed"
+    },
+    {
+     "name": "bay_separator",
+     "shape": "box",
+     "lo": [
+      18.0,
+      0.0,
+      1068.0
+     ],
+     "hi": [
+      582.0,
+      580.0,
+      1086.0
+     ],
+     "material": "wood",
+     "group": "fixed"
+    },
+    {
+     "name": "upper_bay_cap",
+     "shape": "box",
+     "lo": [
+      18.0,
+      0.0,
+      1486.0
+     ],
+     "hi": [
+      582.0,
+      580.0,
+      1504.0
+     ],
+     "material": "wood",
+     "group": "fixed"
+    },
+    {
+     "name": "lower_support_left",
+     "shape": "box",
+     "lo": [
+      18.0,
+      20.0,
+      400.0
+     ],
+     "hi": [
+      48.0,
+      580.0,
+      450.0
+     ],
+     "material": "steel",
+     "group": "fixed"
+    },
+    {
+     "name": "lower_support_right",
+     "shape": "box",
+     "lo": [
+      552.0,
+      20.0,
+      400.0
+     ],
+     "hi": [
+      582.0,
+      580.0,
+      450.0
+     ],
+     "material": "steel",
+     "group": "fixed"
+    }
+   ],
+   "volumes": [
+    {
+     "name": "oven_bay",
+     "shape": "box",
+     "lo": [
+      18.0,
+      0.0,
+      468.0
+     ],
+     "hi": [
+      582.0,
+      540.0,
+      1068.0
+     ],
+     "kind": "appliance_opening"
+    },
+    {
+     "name": "microwave_bay",
+     "shape": "box",
+     "lo": [
+      18.0,
+      0.0,
+      1086.0
+     ],
+     "hi": [
+      582.0,
+      540.0,
+      1486.0
+     ],
+     "kind": "appliance_opening"
+    },
+    {
+     "name": "rear_vent",
+     "shape": "box",
+     "lo": [
+      18.0,
+      540.0,
+      450.0
+     ],
+     "hi": [
+      582.0,
+      580.0,
+      1504.0
+     ],
+     "kind": "airflow"
+    },
+    {
+     "name": "lower_power",
+     "shape": "box",
+     "lo": [
+      18.0,
+      580.0,
+      450.0
+     ],
+     "hi": [
+      180.0,
+      650.0,
+      700.0
+     ],
+     "kind": "utility"
+    },
+    {
+     "name": "upper_power",
+     "shape": "box",
+     "lo": [
+      420.0,
+      580.0,
+      1100.0
+     ],
+     "hi": [
+      580.0,
+      650.0,
+      1400.0
+     ],
+     "kind": "utility"
+    }
+   ]
+  },
+  {
+   "id": "07_rice_cooker_tray",
+   "title": "밥솥 인출 선반",
+   "hosts": [
+    "tall"
+   ],
+   "extension": "mechanism",
+   "host_w_mm": 600,
+   "anchor": {
+    "z": "floor",
+    "lift_mm": 900
+   },
+   "motion": {
+    "group": "tray",
+    "type": "translation",
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "travel_mm": 420
+   },
+   "needs": [
+    "밥솥 SKU·뚜껑 궤적",
+    "증기 방향/이격",
+    "레일 하중·인출 잠금"
+   ],
+   "parts": [
+    {
+     "name": "fixed_rail_left",
+     "shape": "box",
+     "lo": [
+      0.0,
+      0.0,
+      20.0
+     ],
+     "hi": [
+      16.0,
+      450.0,
+      55.0
+     ],
+     "material": "steel",
+     "group": "fixed"
+    },
+    {
+     "name": "fixed_rail_right",
+     "shape": "box",
+     "lo": [
+      548.0,
+      0.0,
+      20.0
+     ],
+     "hi": [
+      564.0,
+      450.0,
+      55.0
+     ],
+     "material": "steel",
+     "group": "fixed"
+    },
+    {
+     "name": "pullout_tray",
+     "shape": "box",
+     "lo": [
+      16.0,
+      0.0,
+      20.0
+     ],
+     "hi": [
+      548.0,
+      450.0,
+      38.0
+     ],
+     "material": "wood",
+     "group": "tray"
+    },
+    {
+     "name": "tray_back_stop",
+     "shape": "box",
+     "lo": [
+      16.0,
+      438.0,
+      38.0
+     ],
+     "hi": [
+      548.0,
+      450.0,
+      65.0
+     ],
+     "material": "steel",
+     "group": "tray"
+    },
+    {
+     "name": "tray_left_lip",
+     "shape": "box",
+     "lo": [
+      16.0,
+      0.0,
+      38.0
+     ],
+     "hi": [
+      24.0,
+      438.0,
+      55.0
+     ],
+     "material": "steel",
+     "group": "tray"
+    },
+    {
+     "name": "tray_right_lip",
+     "shape": "box",
+     "lo": [
+      540.0,
+      0.0,
+      38.0
+     ],
+     "hi": [
+      548.0,
+      438.0,
+      55.0
+     ],
+     "material": "steel",
+     "group": "tray"
+    }
+   ],
+   "volumes": [
+    {
+     "name": "tray_swept",
+     "shape": "box",
+     "lo": [
+      16.0,
+      -420.0,
+      20.0
+     ],
+     "hi": [
+      548.0,
+      450.0,
+      65.0
+     ],
+     "kind": "operation"
+    },
+    {
+     "name": "lid_when_pulled",
+     "shape": "box",
+     "lo": [
+      100.0,
+      -370.0,
+      38.0
+     ],
+     "hi": [
+      464.0,
+      -20.0,
+      550.0
+     ],
+     "kind": "operation"
+    },
+    {
+     "name": "steam_when_pulled",
+     "shape": "box",
+     "lo": [
+      150.0,
+      -320.0,
+      500.0
+     ],
+     "hi": [
+      414.0,
+      -70.0,
+      900.0
+     ],
+     "kind": "heat_steam"
+    }
+   ]
+  },
+  {
+   "id": "08_corner_carousel",
+   "title": "코너장 회전선반 프록시",
+   "hosts": [
+    "corner"
+   ],
+   "extension": "optional_mechanism",
+   "host_w_mm": 760,
+   "anchor": {
+    "z": "floor",
+    "lift_mm": 160
+   },
+   "motion": {
+    "group": "carousel",
+    "type": "rotation",
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "pivot_mm": [
+     380,
+     380,
+     0
+    ],
+    "angle_deg": 180
+   },
+   "needs": [
+    "선택 하드웨어 SKU",
+    "문 개구/문짝 연동",
+    "정확한 회전·인출 궤적·하중"
+   ],
+   "parts": [
+    {
+     "name": "carousel_post",
+     "shape": "cylinder",
+     "a": [
+      380.0,
+      380.0,
+      0.0
+     ],
+     "b": [
+      380.0,
+      380.0,
+      650.0
+     ],
+     "radius": 18,
+     "inner_radius": 0,
+     "material": "steel",
+     "group": "fixed"
+    },
+    {
+     "name": "bottom_mount",
+     "shape": "cylinder",
+     "a": [
+      380.0,
+      380.0,
+      0.0
+     ],
+     "b": [
+      380.0,
+      380.0,
+      8.0
+     ],
+     "radius": 65,
+     "inner_radius": 0,
+     "material": "steel",
+     "group": "fixed"
+    },
+    {
+     "name": "top_mount",
+     "shape": "cylinder",
+     "a": [
+      380.0,
+      380.0,
+      642.0
+     ],
+     "b": [
+      380.0,
+      380.0,
+      650.0
+     ],
+     "radius": 65,
+     "inner_radius": 0,
+     "material": "steel",
+     "group": "fixed"
+    },
+    {
+     "name": "shelf_170",
+     "shape": "cylinder",
+     "a": [
+      380.0,
+      380.0,
+      170.0
+     ],
+     "b": [
+      380.0,
+      380.0,
+      182.0
+     ],
+     "radius": 330,
+     "inner_radius": 0,
+     "material": "wood",
+     "group": "carousel"
+    },
+    {
+     "name": "rim_170",
+     "shape": "cylinder",
+     "a": [
+      380.0,
+      380.0,
+      182.0
+     ],
+     "b": [
+      380.0,
+      380.0,
+      212.0
+     ],
+     "radius": 330,
+     "inner_radius": 325,
+     "material": "steel",
+     "group": "carousel"
+    },
+    {
+     "name": "shelf_450",
+     "shape": "cylinder",
+     "a": [
+      380.0,
+      380.0,
+      450.0
+     ],
+     "b": [
+      380.0,
+      380.0,
+      462.0
+     ],
+     "radius": 330,
+     "inner_radius": 0,
+     "material": "wood",
+     "group": "carousel"
+    },
+    {
+     "name": "rim_450",
+     "shape": "cylinder",
+     "a": [
+      380.0,
+      380.0,
+      462.0
+     ],
+     "b": [
+      380.0,
+      380.0,
+      492.0
+     ],
+     "radius": 330,
+     "inner_radius": 325,
+     "material": "steel",
+     "group": "carousel"
+    }
+   ],
+   "volumes": [
+    {
+     "name": "carousel_rotation",
+     "shape": "box",
+     "lo": [
+      50.0,
+      50.0,
+      160.0
+     ],
+     "hi": [
+      710.0,
+      710.0,
+      500.0
+     ],
+     "kind": "operation"
+    },
+    {
+     "name": "access",
+     "shape": "box",
+     "lo": [
+      0.0,
+      -400.0,
+      0.0
+     ],
+     "hi": [
+      760.0,
+      0.0,
+      700.0
+     ],
+     "kind": "service"
+    }
+   ]
+  },
+  {
+   "id": "09_worktop_support",
+   "title": "상판 지지·앵커 검사용",
+   "hosts": [
+    "counter",
+    "island_storage",
+    "base"
+   ],
+   "extension": "structure",
+   "host_w_mm": 600,
+   "anchor": {
+    "z": "top",
+    "lift_mm": -310
+   },
+   "motion": null,
+   "needs": [
+    "상판 재료·두께·돌출",
+    "지지대 SKU 또는 구조 설계",
+    "벽체/앵커",
+    "설계 하중"
+   ],
+   "parts": [
+    {
+     "name": "bracket_0_vertical",
+     "shape": "box",
+     "lo": [
+      30.0,
+      0.0,
+      0.0
+     ],
+     "hi": [
+      60.0,
+      6.0,
+      300.0
+     ],
+     "material": "steel",
+     "group": "fixed"
+    },
+    {
+     "name": "bracket_0_top",
+     "shape": "box",
+     "lo": [
+      30.0,
+      0.0,
+      294.0
+     ],
+     "hi": [
+      60.0,
+      400.0,
+      300.0
+     ],
+     "material": "steel",
+     "group": "fixed"
+    },
+    {
+     "name": "bracket_0_diagonal",
+     "shape": "cylinder",
+     "a": [
+      45.0,
+      8.0,
+      20.0
+     ],
+     "b": [
+      45.0,
+      370.0,
+      286.0
+     ],
+     "radius": 8,
+     "inner_radius": 0,
+     "material": "steel",
+     "group": "fixed"
+    },
+    {
+     "name": "anchor_0_top",
+     "shape": "cylinder",
+     "a": [
+      45.0,
+      -30.0,
+      250.0
+     ],
+     "b": [
+      45.0,
+      10.0,
+      250.0
+     ],
+     "radius": 5,
+     "inner_radius": 0,
+     "material": "steel",
+     "group": "fixed"
+    },
+    {
+     "name": "anchor_0_bottom",
+     "shape": "cylinder",
+     "a": [
+      45.0,
+      -30.0,
+      50.0
+     ],
+     "b": [
+      45.0,
+      10.0,
+      50.0
+     ],
+     "radius": 5,
+     "inner_radius": 0,
+     "material": "steel",
+     "group": "fixed"
+    },
+    {
+     "name": "bracket_1_vertical",
+     "shape": "box",
+     "lo": [
+      470.0,
+      0.0,
+      0.0
+     ],
+     "hi": [
+      500.0,
+      6.0,
+      300.0
+     ],
+     "material": "steel",
+     "group": "fixed"
+    },
+    {
+     "name": "bracket_1_top",
+     "shape": "box",
+     "lo": [
+      470.0,
+      0.0,
+      294.0
+     ],
+     "hi": [
+      500.0,
+      400.0,
+      300.0
+     ],
+     "material": "steel",
+     "group": "fixed"
+    },
+    {
+     "name": "bracket_1_diagonal",
+     "shape": "cylinder",
+     "a": [
+      485.0,
+      8.0,
+      20.0
+     ],
+     "b": [
+      485.0,
+      370.0,
+      286.0
+     ],
+     "radius": 8,
+     "inner_radius": 0,
+     "material": "steel",
+     "group": "fixed"
+    },
+    {
+     "name": "anchor_1_top",
+     "shape": "cylinder",
+     "a": [
+      485.0,
+      -30.0,
+      250.0
+     ],
+     "b": [
+      485.0,
+      10.0,
+      250.0
+     ],
+     "radius": 5,
+     "inner_radius": 0,
+     "material": "steel",
+     "group": "fixed"
+    },
+    {
+     "name": "anchor_1_bottom",
+     "shape": "cylinder",
+     "a": [
+      485.0,
+      -30.0,
+      50.0
+     ],
+     "b": [
+      485.0,
+      10.0,
+      50.0
+     ],
+     "radius": 5,
+     "inner_radius": 0,
+     "material": "steel",
+     "group": "fixed"
+    }
+   ],
+   "volumes": [
+    {
+     "name": "support_reserved",
+     "shape": "box",
+     "lo": [
+      25.0,
+      -35.0,
+      0.0
+     ],
+     "hi": [
+      505.0,
+      400.0,
+      305.0
+     ],
+     "kind": "structure"
+    },
+    {
+     "name": "fixing_tool_access",
+     "shape": "box",
+     "lo": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "hi": [
+      550.0,
+      200.0,
+      310.0
+     ],
+     "kind": "service"
+    }
+   ]
+  },
+  {
+   "id": "10_sink_mount",
+   "title": "싱크 플랜지·클립 공간",
+   "hosts": [
+    "sink",
+    "counter"
+   ],
+   "extension": "sku_specific_mount",
+   "host_w_mm": 600,
+   "anchor": {
+    "z": "top",
+    "lift_mm": 0
+   },
+   "motion": null,
+   "needs": [
+    "싱크볼 SKU·설치 방식",
+    "승인된 타공 도면과 반경",
+    "클립/접착/지지 방식",
+    "수전·상판 고정 조건"
+   ],
+   "parts": [
+    {
+     "name": "flange_front",
+     "shape": "box",
+     "lo": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "hi": [
+      520.0,
+      20.0,
+      4.0
+     ],
+     "material": "steel",
+     "group": "fixed"
+    },
+    {
+     "name": "flange_rear",
+     "shape": "box",
+     "lo": [
+      0.0,
+      400.0,
+      0.0
+     ],
+     "hi": [
+      520.0,
+      420.0,
+      4.0
+     ],
+     "material": "steel",
+     "group": "fixed"
+    },
+    {
+     "name": "flange_left",
+     "shape": "box",
+     "lo": [
+      0.0,
+      20.0,
+      0.0
+     ],
+     "hi": [
+      20.0,
+      400.0,
+      4.0
+     ],
+     "material": "steel",
+     "group": "fixed"
+    },
+    {
+     "name": "flange_right",
+     "shape": "box",
+     "lo": [
+      500.0,
+      20.0,
+      0.0
+     ],
+     "hi": [
+      520.0,
+      400.0,
+      4.0
+     ],
+     "material": "steel",
+     "group": "fixed"
+    },
+    {
+     "name": "clip_proxy_0",
+     "shape": "box",
+     "lo": [
+      60.0,
+      -20.0,
+      -35.0
+     ],
+     "hi": [
+      90.0,
+      0.0,
+      -5.0
+     ],
+     "material": "steel",
+     "group": "fixed"
+    },
+    {
+     "name": "clip_screw_0",
+     "shape": "cylinder",
+     "a": [
+      75.0,
+      -10.0,
+      -45.0
+     ],
+     "b": [
+      75.0,
+      -10.0,
+      -2.0
+     ],
+     "radius": 3,
+     "inner_radius": 0,
+     "material": "steel",
+     "group": "fixed"
+    },
+    {
+     "name": "clip_proxy_1",
+     "shape": "box",
+     "lo": [
+      420.0,
+      -20.0,
+      -35.0
+     ],
+     "hi": [
+      450.0,
+      0.0,
+      -5.0
+     ],
+     "material": "steel",
+     "group": "fixed"
+    },
+    {
+     "name": "clip_screw_1",
+     "shape": "cylinder",
+     "a": [
+      435.0,
+      -10.0,
+      -45.0
+     ],
+     "b": [
+      435.0,
+      -10.0,
+      -2.0
+     ],
+     "radius": 3,
+     "inner_radius": 0,
+     "material": "steel",
+     "group": "fixed"
+    },
+    {
+     "name": "clip_proxy_2",
+     "shape": "box",
+     "lo": [
+      60.0,
+      420.0,
+      -35.0
+     ],
+     "hi": [
+      90.0,
+      440.0,
+      -5.0
+     ],
+     "material": "steel",
+     "group": "fixed"
+    },
+    {
+     "name": "clip_screw_2",
+     "shape": "cylinder",
+     "a": [
+      75.0,
+      430.0,
+      -45.0
+     ],
+     "b": [
+      75.0,
+      430.0,
+      -2.0
+     ],
+     "radius": 3,
+     "inner_radius": 0,
+     "material": "steel",
+     "group": "fixed"
+    },
+    {
+     "name": "clip_proxy_3",
+     "shape": "box",
+     "lo": [
+      420.0,
+      420.0,
+      -35.0
+     ],
+     "hi": [
+      450.0,
+      440.0,
+      -5.0
+     ],
+     "material": "steel",
+     "group": "fixed"
+    },
+    {
+     "name": "clip_screw_3",
+     "shape": "cylinder",
+     "a": [
+      435.0,
+      430.0,
+      -45.0
+     ],
+     "b": [
+      435.0,
+      430.0,
+      -2.0
+     ],
+     "radius": 3,
+     "inner_radius": 0,
+     "material": "steel",
+     "group": "fixed"
+    }
+   ],
+   "volumes": [
+    {
+     "name": "generic_cutout",
+     "shape": "box",
+     "lo": [
+      20.0,
+      20.0,
+      -50.0
+     ],
+     "hi": [
+      500.0,
+      400.0,
+      10.0
+     ],
+     "kind": "cutout_template"
+    },
+    {
+     "name": "clip_tool_access",
+     "shape": "box",
+     "lo": [
+      20.0,
+      -60.0,
+      -100.0
+     ],
+     "hi": [
+      500.0,
+      480.0,
+      -5.0
+     ],
+     "kind": "service"
+    }
+   ]
+  },
+  {
+   "id": "11_undercounter_bays",
+   "title": "하부 오븐·워밍드로어 구획",
+   "hosts": [
+    "base",
+    "cooktop_base",
+    "oven_tall"
+   ],
+   "extension": "multi_bay_partition",
+   "host_w_mm": 600,
+   "anchor": {
+    "z": "floor",
+    "lift_mm": 0
+   },
+   "motion": null,
+   "needs": [
+    "쿡탑/오븐/워밍드로어 SKU",
+    "서로 허용된 조합",
+    "작업대 높이·이격·통풍",
+    "독립 전원·지지"
+   ],
+   "parts": [
+    {
+     "name": "oven_bottom_support",
+     "shape": "box",
+     "lo": [
+      18.0,
+      0.0,
+      100.0
+     ],
+     "hi": [
+      582.0,
+      540.0,
+      118.0
+     ],
+     "material": "wood",
+     "group": "fixed"
+    },
+    {
+     "name": "warmer_separator",
+     "shape": "box",
+     "lo": [
+      18.0,
+      0.0,
+      718.0
+     ],
+     "hi": [
+      582.0,
+      540.0,
+      736.0
+     ],
+     "material": "wood",
+     "group": "fixed"
+    },
+    {
+     "name": "support_left",
+     "shape": "box",
+     "lo": [
+      18.0,
+      20.0,
+      60.0
+     ],
+     "hi": [
+      48.0,
+      540.0,
+      100.0
+     ],
+     "material": "steel",
+     "group": "fixed"
+    },
+    {
+     "name": "support_right",
+     "shape": "box",
+     "lo": [
+      552.0,
+      20.0,
+      60.0
+     ],
+     "hi": [
+      582.0,
+      540.0,
+      100.0
+     ],
+     "material": "steel",
+     "group": "fixed"
+    }
+   ],
+   "volumes": [
+    {
+     "name": "oven_opening",
+     "shape": "box",
+     "lo": [
+      18.0,
+      0.0,
+      118.0
+     ],
+     "hi": [
+      582.0,
+      540.0,
+      718.0
+     ],
+     "kind": "appliance_opening"
+    },
+    {
+     "name": "optional_warmer",
+     "shape": "box",
+     "lo": [
+      18.0,
+      0.0,
+      736.0
+     ],
+     "hi": [
+      582.0,
+      540.0,
+      876.0
+     ],
+     "kind": "appliance_opening"
+    },
+    {
+     "name": "rear_route",
+     "shape": "box",
+     "lo": [
+      18.0,
+      540.0,
+      80.0
+     ],
+     "hi": [
+      582.0,
+      600.0,
+      900.0
+     ],
+     "kind": "airflow"
+    },
+    {
+     "name": "cooktop_underbody",
+     "shape": "box",
+     "lo": [
+      60.0,
+      60.0,
+      900.0
+     ],
+     "hi": [
+      540.0,
+      500.0,
+      970.0
+     ],
+     "kind": "appliance_opening"
+    },
+    {
+     "name": "power_reserved",
+     "shape": "box",
+     "lo": [
+      18.0,
+      580.0,
+      100.0
+     ],
+     "hi": [
+      180.0,
+      650.0,
+      400.0
+     ],
+     "kind": "utility"
+    }
+   ]
+  },
+  {
+   "id": "12_special_host",
+   "title": "정수기·셀러 호스트 인터페이스",
+   "hosts": [
+    "base",
+    "tall"
+   ],
+   "extension": "sku_specific_host",
+   "host_w_mm": 600,
+   "anchor": {
+    "z": "floor",
+    "lift_mm": 0
+   },
+   "motion": {
+    "group": "filter",
+    "type": "translation",
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "travel_mm": 350
+   },
+   "needs": [
+    "빌트인 허용 명시",
+    "정수기 급배수/필터 또는 셀러 환기",
+    "동작 온도",
+    "정비·인출 조건"
+   ],
+   "parts": [
+    {
+     "name": "host_lower_shelf",
+     "shape": "box",
+     "lo": [
+      18.0,
+      0.0,
+      100.0
+     ],
+     "hi": [
+      582.0,
+      550.0,
+      118.0
+     ],
+     "material": "wood",
+     "group": "fixed"
+    },
+    {
+     "name": "removable_filter_tray",
+     "shape": "box",
+     "lo": [
+      30.0,
+      50.0,
+      140.0
+     ],
+     "hi": [
+      300.0,
+      480.0,
+      158.0
+     ],
+     "material": "wood",
+     "group": "filter"
+    },
+    {
+     "name": "route_guard_left",
+     "shape": "box",
+     "lo": [
+      18.0,
+      480.0,
+      118.0
+     ],
+     "hi": [
+      30.0,
+      550.0,
+      680.0
+     ],
+     "material": "steel",
+     "group": "fixed"
+    }
+   ],
+   "volumes": [
+    {
+     "name": "appliance_opening",
+     "shape": "box",
+     "lo": [
+      18.0,
+      0.0,
+      118.0
+     ],
+     "hi": [
+      582.0,
+      550.0,
+      800.0
+     ],
+     "kind": "appliance_opening"
+    },
+    {
+     "name": "utility_route",
+     "shape": "box",
+     "lo": [
+      300.0,
+      480.0,
+      118.0
+     ],
+     "hi": [
+      582.0,
+      550.0,
+      680.0
+     ],
+     "kind": "utility"
+    },
+    {
+     "name": "front_vent",
+     "shape": "box",
+     "lo": [
+      18.0,
+      -30.0,
+      20.0
+     ],
+     "hi": [
+      582.0,
+      30.0,
+      100.0
+     ],
+     "kind": "airflow"
+    },
+    {
+     "name": "filter_service",
+     "shape": "box",
+     "lo": [
+      18.0,
+      -400.0,
+      118.0
+     ],
+     "hi": [
+      320.0,
+      480.0,
+      600.0
+     ],
+     "kind": "service"
+    }
+   ]
+  }
+ ]
+}

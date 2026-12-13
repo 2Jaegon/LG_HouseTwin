@@ -38,5 +38,6 @@ def _no_real_gemini(monkeypatch):
     """PC의 .env.ai에 Gemini 키가 있어도 테스트가 실제로 부르지 않게 한다. Gemini를 보는 테스트는 직접 넣는다."""
     import os
     import re
-    for k in [k for k in os.environ if re.fullmatch(r"GEMINI_API_KEYS?(_\d+)?", k)]:  # GEMINI_API_KEY, _KEYS, _KEY_1·_2·…
+    # OpenAI·Claude 키도 지운다. 하우니가 고객 문장을 LLM으로 읽기 때문에(core/ai_design.py) 남겨 두면 테스트가 실제로 부른다.
+    for k in [k for k in os.environ if re.fullmatch(r"(GEMINI_API_KEYS?(_\d+)?|OPENAI_API_KEY|ANTHROPIC_API_KEY)", k)]:
         monkeypatch.delenv(k, raising=False)

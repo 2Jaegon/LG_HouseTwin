@@ -25,6 +25,13 @@
     "island_d": {"value": 900, "basis": "수납형 아일랜드 기본 깊이 (island 프리셋)"},
     "peninsula_min_len": {"value": 1200, "basis": "반도형 작업대 최소 길이. 더 짧으면 만들지 않는다 (설계 기본값)"}
   },
+  "advice": {
+    "_note": "안내에만 쓰는 권장값. 후보를 떨어뜨리지 않는다 (recommender/plan_select.py). 출처: 팀 규칙집 hauni-kitchen-rules v0.2 parameters의 제안값 (검증 전)",
+    "walkway": 950,
+    "work_aisle_one_cook": 1100,
+    "work_aisle_multi_cook": 1250,
+    "island_aisle": 1200
+  },
   "score_weights": {
     "flow": {"value": 35, "basis": "작업 동선 (요청서 초기 가중치)"},
     "counter": {"value": 20, "basis": "작업대 활용성"},

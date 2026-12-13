@@ -169,7 +169,9 @@ def test_preview_matches_applied_geometry_and_rechecks_installation(kitchen):
 def test_wall_preparation_role_is_preserved_in_movement_review(kitchen):
     c,_service,pid=kitchen
     result=request(c,pid,scope="kitchen",wall_id="w1",skus=[FRIDGE,DW,COOK])
-    candidate=next(x for x in result["candidates"] if x["layout"] in ("straight","l","u","galley"))
+    # 앞 3개는 역할(주 추천·설비 유지안·수납 우선안)로 고르므로 순서가 아니라 손질 작업대가 있는 안을 직접 고른다
+    candidate=next(x for x in result["candidates"] if x["layout"] in ("straight","l","u","galley")
+                   and any(m["role"]=="prep" for w in x["walls"] for m in w["modules"]))
     assert any("prep" in r["label"] for r in candidate["assessment"]["movement"]["work_routes"])
 
 
@@ -294,7 +296,7 @@ def test_composition_survives_preview_and_apply_as_actual_glass_and_pantry(kitch
     c,_service,pid=kitchen
     zid=zone(c,pid,[[0,0],[6,0],[6,4.5],[0,4.5]])
     result=request(c,pid,scope="kitchen",zone_id=zid,skus=[FRIDGE,DW,COOK],walls=["w1"],island_functions=[])
-    candidate=next(x for x in result["candidates"] if x["layout"]=="straight")
+    candidate=next(x for x in result["candidates"] if x["layout"]=="straight" and any(f["kind"]=="glass_wall" for f in x["furniture"]))
     spec={**candidate["spec"],"composition":{"lower":"mixed","upper":"glass_mixed","pantry":"prefer"}}
     preview=c.post(f"/api/projects/{pid}/assembly/candidates/preview",json={"spec":spec,"apps":candidate["apps"]})
     assert preview.status_code==200,preview.text
