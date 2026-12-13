@@ -52,9 +52,10 @@ test('추천순은 서버가 계산한 SKU 순위가 관심·기존 배치 추�
   assert.deepEqual(rankedFamilies([a,b],{recommendations:[{sku:'BB',rank:1}]},'price'),[a,b]);
 });
 
-test('실제 목록 핸들러는 짧은 영역 흐름과 선택 영역 추천·설계 재사용을 연결한다',()=>{
+test('기존 비교 영역·추천 상태를 보존하고 카탈로그 상단 진입은 하우니 카드로 교체한다',()=>{
   const src=fs.readFileSync(new URL('../../apps/web/js/remodel.js',import.meta.url),'utf8');
-  assert.match(src,/openComparisonBrief\(/);assert.match(src,/comparisonSummaryHtml\(/);assert.match(src,/rankedFamilies\(/);
+  assert.match(src,/openComparisonBrief\(/);assert.match(src,/catalogDesignEntryHtml\(/);assert.match(src,/rankedFamilies\(/);
+  assert.doesNotMatch(src,/comparisonSummaryHtml\(/); // 카탈로그 상단은 공통 하우니 카드로 대체
   assert.match(src,/comparison_zone_id/);assert.match(src,/comparisonRequest\(/);
   assert.match(src,/initialZone:/);assert.match(src,/markKitchenArea:/);
 });

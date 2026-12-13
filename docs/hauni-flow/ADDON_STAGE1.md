@@ -75,7 +75,7 @@
 | `apps/web/js/cabaddons.js` (새로) | 움직임 계산, 원통 자세, 패널 글 (three.js 없이) |
 | `apps/web/js/cabinet.js` | `layout()`이 `addon_parts`를 뒤에 붙인다. 문 열림 판정(`cabObstacles`)에서는 뺀다 |
 | `apps/web/js/cabinet3d.js` | 부품 재질·원통 그리기, `setAddonView`(검사 공간·움직임) |
-| `apps/web/js/viewer.js`, `remodel.js`, `studio.css`, `sw.js` | 보기 상태 유지, 장 패널의 개발용 칸, 화면 외곽 치수에서 부품 제외, v294 |
+| `apps/web/js/viewer.js`, `remodel.js`, `studio.css`, `sw.js` | 보기 상태 유지, 장 패널의 개발용 칸, 화면 외곽 치수에서 부품 제외, v297 |
 
 다시 쓴 생성기: `normalize`, `layout`, `buildCabinet`. 새 3D 모델 파일이나 새 그리기 경로는 없다.
 

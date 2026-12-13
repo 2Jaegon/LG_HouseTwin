@@ -2379,8 +2379,8 @@ button[aria-busy="true"]::after { content: ""; display: inline-block; width: .85
 .catalog-groups { display: flex; flex-wrap: wrap; flex: 0 0 auto; gap: 5px; }
 .catalog-groups button { flex: 1 0 auto; min-height: 36px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--sheet); font-size: 12px; }
 .catalog-groups button.on { border-color: var(--lg); color: var(--lg); background: var(--lg-wash); }
-#builtinEntry, #builtinGroups, #builtinControls, #furnitureGroups { flex-shrink: 0; }
-#builtinEntry[hidden], #builtinGroups[hidden], #builtinControls[hidden], #furnitureGroups[hidden] { display: none !important; }
+#builtinGroups, #builtinControls, #furnitureGroups { flex-shrink: 0; }
+#applianceEditEntry[hidden], #builtinGroups[hidden], #builtinControls[hidden], #furnitureGroups[hidden] { display: none !important; }
 .studio .lib[data-tab="builtin"] { overflow: hidden; gap: 8px; }
 .studio .lib[data-tab="builtin"] .lib-side,
 .studio:not(.app) .lib[data-tab="builtin"] .lib-side { flex: 1 1 0; min-height: 0; overflow-y: auto; }
@@ -2391,9 +2391,6 @@ button[aria-busy="true"]::after { content: ""; display: inline-block; width: .85
 .studio .lib:not([data-tab="lg"]) #sugg { display: none !important; }
 #builtinControls h3 { margin: 0 0 6px; font-size: 14px; }
 #builtinQ { width: 100%; min-width: 0; }
-#builtinEntry .design-row { flex-wrap: wrap; align-items: flex-start; border: 0; padding: 0; }
-#builtinEntry .design-row > :first-child { flex: 1 1 130px; min-width: 0; }
-#builtinEntry [data-run-new] { min-height: 38px; flex-shrink: 0; }
 .design-picked ul { list-style: none; margin: 8px 0; padding: 0; max-height: 190px; overflow-y: auto; overscroll-behavior: contain; }
 .design-picked li { padding: 6px 0; border-bottom: 1px solid var(--line); }
 .design-picked li b, .design-picked li small { display: block; overflow-wrap: anywhere; }
@@ -2402,11 +2399,29 @@ button[aria-busy="true"]::after { content: ""; display: inline-block; width: .85
 .picked-controls select { grid-column: 1 / -1; min-width: 0; width: 100%; }
 .picked-controls label { display: flex; align-items: center; gap: 6px; }
 .picked-controls input { width: 66px; padding: 5px; }
-.studio.appliance-picking .lib > :is(#libTabs, #builtinEntry, #builtinGroups, #builtinControls, #furnitureGroups) { display: none !important; }
+.studio.appliance-picking .lib > :is(#libTabs, #catalogDesignEntry) { display: none !important; }
 @media (max-width: 700px) {
   .picked-controls input, .picked-controls select, #builtinQ { font-size: 16px; }
 }
 @media (max-width: 699px) {
   .studio.app.lib-open .lib[data-tab="builtin"] { height: 78dvh; overflow: hidden; }
-  #builtinEntry .design-picked[open] ul { max-height: min(190px, 18dvh); }
+}
+
+/* 모든 카테고리는 같은 진입 카드 아래의 목록만 스크롤한다. */
+.studio .lib,
+.studio:not(.app) .lib[data-tab="lg"],
+.studio.app.lib-open .lib,
+.studio.app:not(.lib-open) .lib { overflow: hidden; gap: 8px; }
+.studio .lib > #libTabs { position: static; top: auto; margin-top: 0; padding: 3px; box-shadow: none; }
+.catalog-design-entry { flex: 0 0 auto; min-width: 0; }
+.catalog-design-entry .run-cta { margin: 0; min-height: 78px; text-align: left; }
+.catalog-design-entry .run-cta span { min-width: 0; }
+.catalog-design-entry .run-cta small { line-height: 1.5; overflow-wrap: anywhere; }
+.catalog-body { display: flex; flex-direction: column; gap: 8px; flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.studio .lib .catalog-body .lib-side,
+.studio:not(.app) .lib:not([data-tab="lg"]) .catalog-body .lib-side,
+.studio:not(.app) .lib[data-tab="lg"] .catalog-body .lib-side { display: flex; flex: 0 0 auto; min-height: auto; overflow: visible; margin-right: 0; padding-right: 0; }
+.catalog-body > #lib { flex: 0 0 auto; min-width: 0; max-height: none; overflow: visible; margin: 0; padding-right: 0; }
+@media (max-width: 699px) {
+  .studio.app.lib-open .lib { height: 78dvh; max-height: 78dvh; }
 }
