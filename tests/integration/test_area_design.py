@@ -200,3 +200,50 @@ def test_kitchen_cannot_replace_a_run_in_another_area_and_legacy_wall_stays_avai
     assert bad and bad[0]["code"] == "out_of_area"
     bad, *_ = svc._candidate_scene(room, p, {"scope": "wall", "walls": []}, {})
     assert bad is None
+
+
+def test_space_summary_and_explicit_wall_request_share_the_selected_area(env):
+    svc, c, pid, kitchen, living = env
+    d = draft(c, pid, "좋아", scope="space", zone_id=living["zone_id"])
+    assert d["ask"]["key"] == "interests"
+    d = draft(c, pid, "이 벽에 냉장고장을 놓아줘", zone_id=kitchen["zone_id"])
+    assert d["patch"]["needs_wall"] is True
+    assert d["patch"].get("scope") != "wall"
+    assert "needs_wall" not in draft(c, pid, "화이트 벽지를 보고 싶어", zone_id=living["zone_id"])["patch"]
+    r = c.post(f"/api/projects/{pid}/assist", json={"prompt": "좋아", "design": {"scope": "space"}})
+    assert r.status_code == 422
+
+
+def test_area_questions_can_be_skipped_without_repeating_them(env):
+    svc, c, pid, kitchen, living = env
+    d = draft(c, pid, "나중에 확인할게요", zone_id=living["zone_id"], interests=["tv_storage"], asked="priority")
+    assert d["patch"]["skipped"] == ["priority"] and d["ask"]["key"] == "finish"
+    d = draft(c, pid, "나중에 확인할게요", zone_id=living["zone_id"], interests=["tv_storage"], skipped=["priority"], asked="finish")
+    assert d["ask"] is None
+
+
+def test_living_does_not_hide_a_blocking_existing_cabinet(env):
+    svc, c, pid, kitchen, living = env
+    from core.models import RoomObject
+    room = svc._load_room(pid).model_copy(deep=True)
+    room.objects.append(RoomObject(object_id="keep_storage", category="storage", bbox_m={"w": 4, "h": 2.4, "d": 4.5}, position=(6, 1.2, 2.25)))
+    svc._save_room(pid, room)
+    before = svc.get_project(pid)
+    got = preview(c, pid, living["zone_id"], "tv_storage")
+    assert got["ok"] is False and got["installation_status"] == "blocked"
+    assert got["issues"] and svc.get_project(pid) == before
+
+
+def test_living_never_changes_kitchen_objects_or_finishes(env):
+    svc, c, pid, kitchen, living = env
+    p = svc.get_project(pid)
+    p["scene_state"]["placements"].append({"placement_id": "kitchen_table", "sku": "decor:table", "center_xz": [2, 2],
+        "size_m": [1, .75, 1], "yaw_rad": 0, "zone_id": kitchen["zone_id"]})
+    p["scene_state"]["room_floors"] = {kitchen["zone_id"]: {"id": "keep", "tone": "#FFFFFF"}}
+    svc._save_project(p)
+    before = svc.get_project(pid)
+    got = preview(c, pid, living["zone_id"], "tv_storage", finishes=FIN)
+    assert got["ok"], got
+    assert next(x for x in got["scene_state"]["placements"] if x["placement_id"] == "kitchen_table")["center_xz"] == [2, 2]
+    assert got["scene_state"]["room_floors"][kitchen["zone_id"]] == before["scene_state"]["room_floors"][kitchen["zone_id"]]
+    assert got["installation_status"] == "check"
