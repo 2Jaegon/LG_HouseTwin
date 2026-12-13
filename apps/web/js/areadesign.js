@@ -54,6 +54,10 @@ export function designWallOverlaps(zone,wall){
  });
 }
 export const purposeLabel=p=>({kitchen:'주방',living:'거실',bedroom:'방',room:'방',utility:'다용도실',balcony:'발코니',bathroom:'욕실',study:'서재',dining:'영역'}[p]||'영역');
+export function designZoneLabel(zone,zones=[]){
+ const name=zone.name||purposeLabel(zone.purpose),same=zones.filter(z=>(z.name||purposeLabel(z.purpose))===name);
+ return same.length>1?`${name} ${same.findIndex(z=>z.zone_id===zone.zone_id)+1} · 도면 왼쪽 ${Math.min(...zone.polygon_m.map(p=>p[0])).toFixed(1)} m · 위쪽 ${Math.min(...zone.polygon_m.map(p=>p[1])).toFixed(1)} m`:name;
+}
 export function zoneMeasurements(z){
  const p=z?.polygon_m;if(!p?.length)return '';
  const xs=p.map(v=>v[0]),ys=p.map(v=>v[1]),area=Math.abs(p.reduce((s,a,i)=>{const b=p[(i+1)%p.length];return s+a[0]*b[1]-b[0]*a[1];},0))/2;

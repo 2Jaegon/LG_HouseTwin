@@ -20,7 +20,7 @@ import { applianceSelection, confirmedApplianceSelection, inlineApplianceEntryHt
 import { cartHtml, cartOf, needsCheck, payPref, priceTagHtml } from "./benefit.js";
 import { nearWalls, openRunEditor } from "./wallrun.js";
 import { APP_CATS } from "./planflow.js";
-import { designZoneAt, purposeLabel, areaChatChoices, areaChatQuestion } from './areadesign.js';
+import { designZoneAt, designZoneLabel, purposeLabel, areaChatChoices, areaChatQuestion } from './areadesign.js';
 import { rankedFamilies } from "./kitchenrecommendations.js";
 import { comparisonRequest, comparisonZone, openComparisonBrief } from "./comparisonbrief.js";
 import { gapNotes } from "./gapnote.js";
@@ -164,6 +164,7 @@ export async function customer(pid) {
           <section class="sugg" id="sugg" aria-label="이 집에 들어가는 제품" hidden></section>
           <div class="list-head lg-part"><span id="libCount"></span>
             <select id="sortBy" aria-label="정렬"><option value="">추천순</option><option value="price">낮은 가격순</option><option value="size">작은 크기순</option></select></div>
+          <section class="dsec" id="allFinishEntry" hidden><h3>벽지·바닥</h3><button type="button" class="ghost">벽지·바닥 고르기</button></section>
         </div>
         <ul class="list lg-part" id="lib" aria-label="LG 제품 목록" data-panel-scroll="catalog-products"></ul>
         </div>
@@ -1786,6 +1787,7 @@ export async function customer(pid) {
   const arrangeCatalog = () => arrangeCatalogSections(libTab,{body:document.getElementById('catalogBody'),side:libAside.querySelector('.lib-side'),products:document.getElementById('lib'),decor:document.getElementById('decorLib'),lighting:document.getElementById('lightingLib'),curtain:document.getElementById('curtainLib')},catalogViewReady);
   function renderDecorLib() {
     const box = document.getElementById("decorLib");
+    const finishEntry=document.getElementById('allFinishEntry');if(finishEntry){finishEntry.hidden=libTab!=='all';finishEntry.querySelector('button').onclick=()=>setLibTab('finish',{reveal:true});}
     renderLibraryGroups();
     arrangeCatalog();
     document.getElementById('lightingLib').hidden=!['all','decor'].includes(libTab);
@@ -4937,7 +4939,7 @@ export async function customer(pid) {
         target.asked(d.ask?.key);
         const KEPT = { scope: "공간", skus: "가전", construction: "공사 범위", priority: "먼저 볼 것", finish: "색·마감", budget_krw: "예산", reset: "처음부터 다시" };
         const kept = [...new Set(r.kept)].map((k) => KEPT[k]).filter(Boolean);
-        wait.innerHTML = `<p>${esc(d.message)}</p>${kept.length ? `<p class="bot-sub">다만 그 사이 왼쪽에서 바꾼 ${esc(kept.join("·"))}이(가) 먼저라 왼쪽 것을 그대로 뒀어요.</p>` : ""}${d.ask?.choices?.length ? `<div class="chips">${d.ask.choices.map((c, i) => `<button type="button" class="chip" data-hd-say="${i}">${esc(c.label)}</button>`).join("")}</div>` : ""}`;
+        wait.innerHTML = `<p>${esc(d.message)}</p>${kept.length ? `<p class="bot-sub">다만 그 사이 왼쪽에서 바꾼 ${esc(kept.join("·"))}이(가) 먼저라 왼쪽 것을 그대로 뒀어요.</p>` : ""}${d.ask?.choices?.length ? `<div class="chips">${d.ask.choices.map((c, i) => {const zone=(zones||[]).find(z=>z.zone_id===c.zone_id);return `<button type="button" class="chip" data-hd-say="${i}">${esc(zone?designZoneLabel(zone,zones):c.label)}</button>`;}).join("")}</div>` : ""}`;
         wait.querySelectorAll("[data-hd-say]").forEach((b) => (b.onclick = () => { wait.querySelector(".chips")?.remove(); ask(d.ask.choices[+b.dataset.hdSay].say); }));
       } else if (d.type === "message") {
         wait.innerHTML = `<p>${esc(d.message)}</p>`;

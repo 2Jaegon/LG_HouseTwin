@@ -2419,7 +2419,7 @@ button[aria-busy="true"]::after { content: ""; display: inline-block; width: .85
 .catalog-body [hidden] { display: none !important; }
 .catalog-section-title { grid-column: 1 / -1; list-style: none; }
 .catalog-section-title h3 { margin: 0 0 4px; font-size: 14px; }
-.hd-region-prompt { flex: 1 0 100%; padding: 10px; border-radius: 10px; background: var(--warm-grey); }
+.hd-region-prompt { flex: 0 0 auto; position: sticky; top: 0; z-index: 1; padding: 10px; border-radius: 10px; background: var(--warm-grey); }
 .hd-region-prompt b { display: block; margin-bottom: 6px; }
 .bot-ex[hidden], #botWelcome[hidden] { display: none !important; }
 @media (max-width: 699px) {
