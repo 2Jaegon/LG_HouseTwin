@@ -284,3 +284,24 @@ def test_area_apply_preserves_existing_kitchen_assembly_identity(env, action):
     r = apply(c, pid, living["zone_id"], got["fingerprint"], action, finishes=FIN)
     assert r.status_code == 200 and r.json()["ok"], r.text
     assert svc.get_project(pid)["scene_state"]["kitchen_assembly"] == before
+
+
+def test_living_apply_preserves_an_actual_installed_kitchen(env):
+    svc, c, pid, kitchen, living = env
+    plans = svc.assembly_plans(pid, "kitchen", None, ["G646MEE021"], zone_id=kitchen["zone_id"], reuse_ids=[])
+    assert plans["candidates"], plans
+    cand = plans["candidates"][0]
+    result = svc.assembly_apply_candidate(pid, cand["spec"], cand["apps"], True)
+    assert result.get("ok", True), result
+    before = copy.deepcopy(svc.get_project(pid)["scene_state"])
+    got = preview(c, pid, living["zone_id"], "tv_storage", finishes=FIN)
+    assert got["ok"], got
+    r = apply(c, pid, living["zone_id"], got["fingerprint"], "tv_storage", finishes=FIN)
+    assert r.status_code == 200 and r.json()["ok"], r.text
+    after = svc.get_project(pid)["scene_state"]
+    for key in ("kitchen", "kitchen_assembly", "materials"):
+        assert after.get(key) == before.get(key)
+    by = {x["placement_id"]: x for x in after["placements"]}
+    for old in before["placements"]:
+        for key in ("sku", "center_xz", "yaw_rad", "size_m", "cab", "in_cab"):
+            assert by[old["placement_id"]].get(key) == old.get(key)
