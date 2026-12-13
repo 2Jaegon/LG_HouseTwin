@@ -45,7 +45,7 @@ import { sunLevels } from "./sunlight.js";
 import { quietSkip } from "./framegate.js";
 import { createEdgePan, perspectiveWorldPerPixel } from "./edgepan.js";
 import { createVisibleFloorOrigin } from "./previeworigin.js";
-import { dressRoom, furnish, shadowShell, cutWalls, wallPieces, piecesGeometry, outlineGeometry, furnitureTemplate, fitFurniture, tintFurniture, glassLook, WIDE_DOOR_M, WIDE_WINDOW_M } from "./room3d.js";
+import { dressRoom, furnish, shadowShell, cutWalls, wallPieces, piecesGeometry, outlineGeometry, furnitureTemplate, fitFurniture, fitDoor, tintFurniture, glassLook, WIDE_DOOR_M, WIDE_WINDOW_M } from "./room3d.js";
 
 // 가구 모델·무늬를 받는 중인지 (3D를 다 그렸는지 알릴 때 쓴다)
 let assetsLoading = false;
@@ -1198,7 +1198,7 @@ export function makeViewer(el, handlers = {}) {
       g.add(m);
     } else if (tmpl) {
       // Blender로 만든 제품 모델 (models/products/<sku>.glb, 바닥 가운데 원점, 정면 +Z). 꾸미기 가구는 크기에 맞춰 늘린다
-      const m = tmpl.decor ? fitFurniture(tmpl.scene, tmpl.ref, new THREE.Vector3(w, h, d)) : tmpl.f2 ? f2Model(tmpl, w, h, d) : tmpl.clone(true);
+      const m = tmpl.decor ? (p.sku === DOOR_SKU ? fitDoor : fitFurniture)(tmpl.scene, tmpl.ref, new THREE.Vector3(w, h, d)) : tmpl.f2 ? f2Model(tmpl, w, h, d) : tmpl.clone(true);
       m.traverse((o) => {
         if (!o.isMesh) return;
         o.userData.shared = true;
