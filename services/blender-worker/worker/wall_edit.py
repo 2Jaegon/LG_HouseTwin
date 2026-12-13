@@ -296,6 +296,12 @@ def moved_points(points, w: Wall, delta) -> list[tuple[float, float]]:
     return out
 
 
+def _overlap(w: Wall, s: Wall) -> float:
+    """나란한 벽 s가 w와 길이 방향으로 겹친 길이 m (안 겹치면 0 이하)"""
+    ta, tb = _off(s.start, w.start, w.end)[0], _off(s.end, w.start, w.end)[0]
+    return min(math.dist(w.start, w.end), max(ta, tb)) - max(0.0, min(ta, tb))
+
+
 def _seg_wall(w: Wall, a, b, **extra) -> Wall:
     a, b = (round(a[0], 3), round(a[1], 3)), (round(b[0], 3), round(b[1], 3))
     m = w.measured
@@ -370,10 +376,8 @@ def move_wall(room: Room, wall_id: str, distance_m: float) -> tuple[Room, dict]:
     walls[wall_id] = _seg_wall(w, shift(w.start), shift(w.end), measured=w.measured)
     stays = [x for x in others if _parallel(x, w)]
     shift_to = lambda p, t: (p[0] + nx * t, p[1] + ny * t)  # noqa: E731
-    L = math.dist(w.start, w.end)
     for s in stays:  # 나란히 겹친 바깥벽(새시)은 그 줄까지만. 지나가면 집 밖으로 나간다. 집 안 벽은 지나간다 (웹 wallmove.moveRange와 같다)
-        ta, tb = _off(s.start, w.start, w.end)[0], _off(s.end, w.start, w.end)[0]
-        if min(L, max(ta, tb)) - max(0.0, min(ta, tb)) < MIN_OVERLAP_M:
+        if _overlap(w, s) < MIN_OVERLAP_M:
             continue
         mid = ((s.start[0] + s.end[0]) / 2, (s.start[1] + s.end[1]) / 2)
         c = (mid[0] - w.start[0]) * nx + (mid[1] - w.start[1]) * ny
@@ -384,6 +388,27 @@ def move_wall(room: Room, wall_id: str, distance_m: float) -> tuple[Room, dict]:
                 return _carry(room, wall_id, s.wall_id, c, d, (nx, ny))
             raise ValueError("through")
     stretched, gone = [], []
+
+    def onward(x: Wall, a, b, p) -> None:
+        """옆 벽 x(a는 벽 끝을 따라 p로 가고 b는 그대로)를 줄인다. p가 b를 지나가면 x는 없어지고, 같은 줄로 b에서 이어지는
+        벽이 있으면 그 벽을 이어서 줄인다 (지예: 옆 벽이 옆 발코니 벽이 닿는 자리에서 두 토막이라 양옆 발코니 줄에서 막혔다)."""
+        if math.dist(p, b) >= GONE_M and (b[0] - p[0]) * (b[0] - a[0]) + (b[1] - p[1]) * (b[1] - a[1]) > 0:
+            walls[x.wall_id] = _seg_wall(x, p, b) if x.start == a else _seg_wall(x, b, p)
+            stretched.append(x.wall_id)
+            return
+        gone.append(x.wall_id)
+        if math.dist(p, b) < GONE_M:
+            return
+        if d < 0 and any(_near(b, s) and _overlap(w, s) >= MIN_OVERLAP_M for s in stays):
+            raise ValueError("crossed")  # 안쪽으로 가다 이음매에 붙은 나란한 벽을 지나면 그 벽이 집 밖에 남는다 (바깥쪽이면 집 안에 남아 괜찮다)
+        nxt = next(((y, e, f) for y in others if y not in stays and y.wall_id not in gone and _parallel(y, x)
+                    for e, f in ((y.start, y.end), (y.end, y.start))
+                    if math.dist(e, b) <= SAME_LINE_M and (f[0] - b[0]) * (b[0] - a[0]) + (f[1] - b[1]) * (b[1] - a[1]) > 0
+                    and _off(p, y.start, y.end)[1] <= SAME_LINE_M), None)
+        if nxt is None:
+            raise ValueError("crossed")
+        onward(*nxt, p)
+
     for x in others:
         if x in stays:
             continue
@@ -392,13 +417,11 @@ def move_wall(room: Room, wall_id: str, distance_m: float) -> tuple[Room, dict]:
         na, nb = (shift(a) if follow(a) else a), (shift(b) if follow(b) else b)
         if (na, nb) == (a, b):
             continue
-        if (nb[0] - na[0]) * (b[0] - a[0]) + (nb[1] - na[1]) * (b[1] - a[1]) <= 0 and math.dist(na, nb) >= GONE_M:
-            raise ValueError("crossed")
-        if math.dist(na, nb) < GONE_M:
-            gone.append(x.wall_id)
+        if na != a and nb != b:  # 두 끝이 다 따라오면 통째로 옮긴다
+            walls[x.wall_id] = _seg_wall(x, na, nb)
+            stretched.append(x.wall_id)
             continue
-        walls[x.wall_id] = _seg_wall(x, na, nb)
-        stretched.append(x.wall_id)
+        onward(x, *((a, b, na) if na != a else (b, a, nb)))
     # 같은 줄로 이어지던 벽과 벌어진 틈을 막는다
     used = [int(m[1]) for x in room.walls if (m := re.fullmatch(r"w(\d+)", x.wall_id))]
     n = max(used, default=0)
