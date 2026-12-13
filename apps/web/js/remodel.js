@@ -3837,7 +3837,8 @@ export async function customer(pid) {
     const w = actBar.offsetWidth, h = actBar.offsetHeight;
     // 오른쪽에 맞춤장 패널이 떠 있으면 그 패널 밑으로 들어가지 않게 패널 왼쪽까지만
     const sideBody = studio.matches(".cab-sel, .alt-sel, .laundry-sel, .wall-sel") && studio.querySelector(".side .side-body");
-    const rightEdge = sideBody ? Math.min(r.width, sideBody.getBoundingClientRect().left - r.left) : r.width;
+    const sideLeft = sideBody ? sideBody.getBoundingClientRect().left - r.left : 0; // 판이 3D 왼쪽 칸에 붙어 있으면(넓은 화면 도구 판) 0 이하
+    const rightEdge = sideLeft > 0 ? Math.min(r.width, sideLeft) : r.width;
     const left = Math.min(Math.max(sx - r.left, w / 2 + 8), rightEdge - w / 2 - 8);
     // 위에 자리가 없으면(물건이 화면 위쪽에 있을 때) 물건을 덮지 않게 발밑으로 내린다
     // 회전 고리도 가리지 않게: 고리의 화면 위·아래 끝을 같이 본다
