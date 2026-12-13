@@ -347,3 +347,12 @@ def test_backup_sqlite_makes_a_readable_copy(tmp_path):
     assert out.parent == tmp_path and out.name.startswith("app.sqlite3.pre-postgres-")
     rows = sqlite3.connect(out).execute("SELECT body FROM docs ORDER BY rowid").fetchall()
     assert [json.loads(r[0]).get("name") for r in rows][:2] == ["둘", "하나"]
+
+
+def test_migrate_command_uses_server_settings_and_stops_without_them(tmp_path, monkeypatch, capsys):
+    from core.store_migrate import main
+    _sqlite_with_data(tmp_path / "app.sqlite3")
+    monkeypatch.setenv("DATABASE_URL", "")
+    assert main(["--sqlite", str(tmp_path / "app.sqlite3")]) == 2
+    assert "DATABASE_URL" in capsys.readouterr().out
+    assert sqlite3.connect(tmp_path / "app.sqlite3").execute("SELECT count(*) FROM docs").fetchone()[0] == 3
