@@ -47,5 +47,7 @@ test('가전 확정 뒤에는 조건을 요약하고 식사 방식만 먼저 보
   assert.match(html,/<summary>세부 취향 조정[^<]*<\/summary>/);
   assert.match(html,/식사는 어디서 하나요/);
   assert.ok(html.indexOf('식사는 어디서 하나요')<html.indexOf('<summary>세부 취향 조정'));
-  assert.doesNotMatch(html,/5\. 배치안/);assert.match(html,/4\. 배치안/);
+  assert.doesNotMatch(html,/\d\. 배치안/);assert.match(html,/<h4>배치안 보고 적용하기/);
+  // 단계 번호는 CSS 카운터(redesign.css)가 매긴다: 번호 붙는 단계 중 배치안은 네 번째
+  const steps=[...html.matchAll(/<section class="pfl-step([^"]*)" data-panel-section="([^"]+)"/g)].filter(m=>!/pfl-unnumbered|pfl-manual-pick/.test(m[1])).map(m=>m[2]);assert.equal(steps.indexOf("results")+1,4);
 });
