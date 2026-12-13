@@ -55,6 +55,7 @@ from .service_plans import PlanMixin
 from .service_area import AreaMixin
 from .service_asm_edit import AsmEditMixin
 from .service_reference import ReferenceMixin
+from .service_reflib import RefLibMixin
 from .service_cabinet import CabinetMixin
 from .service_catalog import CatalogPlacementMixin
 from .service_combos import ComboMixin
@@ -191,7 +192,7 @@ class Catalog:
 PLAN_SCALE_OK = (0.9, 1.1)  # 치수가 적힌 도면: 스캔을 이 배율 밖으로 키워야 겹치면 자리를 잘못 놓은 것
 
 
-class Service(AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin, CatalogPlacementMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin, GroupMixin, SelectionMixin, KitchenMixin,
+class Service(RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin, CatalogPlacementMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin, GroupMixin, SelectionMixin, KitchenMixin,
               AssemblyMixin, LayoutMixin, PlanMixin, AreaMixin, AsmEditMixin, ReferenceMixin, HomeMixin, WallMixin, VisitMixin,
               AlternativesMixin, SiteMixin):
     def __init__(self, storage: Path | None = None, catalog: Catalog | None = None, fit_cfg: FitConfig | None = None,
