@@ -395,7 +395,9 @@ class AsmEditMixin:
         members = {g: [] for g in kitchen_palette.CAB_GROUPS}
         if not asm:
             return members
-        by = {x["placement_id"]: x for x in p["scene_state"]["placements"] if x.get("cab")}
+        hidden = set(p["scene_state"].get("hidden_objects") or [])
+        by = {x["placement_id"]: x for x in p["scene_state"]["placements"]
+              if x.get("cab") and x["placement_id"] not in hidden}
         island = asm.get("island") or {}
         ids = set(island.get("placement_ids") or [island.get("placement_id")])
         def inside(i):

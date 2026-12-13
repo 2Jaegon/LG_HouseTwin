@@ -286,3 +286,14 @@ def test_actual_d07_sweep_limit_cannot_be_reduced_by_profile_handle(env, monkeyp
     assert r.status_code == 422, r.text[:300]
     assert "문 열림" in r.text
     assert svc.get_project(pid) == before
+
+
+def test_hidden_island_cannot_satisfy_visible_group_scope(env):
+    svc, c, pid, zid, _ = env
+    p = svc.get_project(pid)
+    island = p["scene_state"]["kitchen_assembly"]["island"]["placement_id"]
+    p["scene_state"]["hidden_objects"] = [island]
+    svc._save_project(p)
+    assert request(c, pid, zid).status_code == 422
+    rows = c.post(f"/api/projects/{pid}/design-profiles", json={"zone_id": zid, "words": ["세이지"]}).json()
+    assert rows["profiles"] == []
