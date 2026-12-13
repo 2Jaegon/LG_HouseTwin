@@ -405,3 +405,12 @@ def test_kitchen_candidate_cannot_claim_finishes_for_a_covered_large_area(env):
     r = c.post(f"/api/projects/{pid}/assembly/candidates/preview", json={"spec": cand["spec"], "apps": cand["apps"]})
     assert r.status_code == 422 and "하위 영역" in r.json()["detail"], r.text
     assert svc.get_project(pid) == before
+
+
+@pytest.mark.parametrize("finishes", [None, {}])
+def test_tv_without_finish_selection_does_not_require_paint_support(env, finishes):
+    svc, c, pid, kitchen, living = env
+    zone = svc.create_zone(pid, "living", [[0, 0], [8, 0], [8, 4.5], [0, 4.5]], name="큰 거실")
+    got = preview(c, pid, zone["zone_id"], "tv_storage", **({"finishes": finishes} if finishes is not None else {}))
+    assert got["ok"], got["issues"]
+    assert not got["scene_state"].get("room_finishes") and not got["scene_state"].get("room_floors")

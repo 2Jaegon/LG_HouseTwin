@@ -7,7 +7,7 @@ import json
 import math
 
 from recommender.runs import frame, preset_cfg, presets, to_s
-from .kitchen_area import check_zone, foot, polygon_inside
+from .kitchen_area import check_zone, foot, in_poly, poly_area, polygon_inside
 
 
 def inside_placement(placement, polygon):
@@ -17,6 +17,28 @@ def inside_placement(placement, polygon):
 def object_placement(obj):
     return {"center_xz": [obj.position[0], obj.position[2]], "size_m": [obj.bbox_m.w, obj.bbox_m.h, obj.bbox_m.d],
             "yaw_rad": obj.yaw_rad + math.pi / 2}
+
+
+def covered_for_paint(selected, zones):
+    """areas.js covered와 같은 20 cm 격자. 작은 영역이 절반을 덮으면 렌더 대상에서 빠진다."""
+    polygon = selected["polygon_m"]
+    area = poly_area(polygon)
+    others = [z["polygon_m"] for z in zones if z["zone_id"] != selected["zone_id"]
+              and len(z.get("polygon_m") or []) >= 3 and poly_area(z["polygon_m"]) < area]
+    if not others:
+        return False
+    xs, ys = [p[0] for p in polygon], [p[1] for p in polygon]
+    n = hit = 0
+    x = min(xs) + .1
+    while x < max(xs):
+        y = min(ys) + .1
+        while y < max(ys):
+            if in_poly((x, y), polygon):
+                n += 1
+                hit += any(in_poly((x, y), other) for other in others)
+            y += .2
+        x += .2
+    return bool(n and hit / n >= .5)
 
 
 def zone_source_issues(room, p, spec, polygon):
@@ -60,12 +82,23 @@ class AreaDesignMixin:
                 "presets": presets()["by_id"], "finishes": [f.model_dump(mode="json") for f in self.finishes]}
         return hashlib.sha256(json.dumps(data, ensure_ascii=False, sort_keys=True, default=str).encode()).hexdigest()
 
-    def _area_design_finishes(self, q, selected, finishes):
+    def _area_design_finishes(self, q, selected, finishes, room=None):
         from .service import Invalid
+        wanted = {kind: req for kind, req in (finishes or {}).items() if req is not None}
+        if not wanted:
+            return 0
+        zones = self.list_zones(q["project_id"])
+        if covered_for_paint(selected, zones):
+            raise Invalid("겹친 하위 영역 때문에 이 영역의 마감 적용은 지원하지 않아요. 마감할 영역을 명확히 선택하거나 표시해 주세요")
+        if wanted.get("wall"):
+            from worker.rooms import area_sides
+            standing = self._standing(room or self.get_room(q["project_id"]), q)
+            areas = [{"id": z["zone_id"], "polygon": z["polygon_m"]} for z in zones if len(z.get("polygon_m") or []) >= 3]
+            sides = area_sides(standing.walls, areas)
+            if not any(segment[2] == selected["zone_id"] for wall in sides.values() for segments in wall.values() for segment in segments):
+                raise Invalid("선택 영역 안에 마감을 적용할 실제 벽면이 없어요. 바닥 마감만 고르거나 벽에 닿는 영역을 선택해 주세요")
         count = 0
-        for kind, req in (finishes or {}).items():
-            if req is None:
-                continue
+        for kind, req in wanted.items():
             f = self.get_finish(req["id"])
             if f.kind != kind or kind not in ("wall", "floor"):
                 raise Invalid("선택한 마감재의 벽·바닥 용도가 달라요")
@@ -149,7 +182,7 @@ class AreaDesignMixin:
             q = copy.deepcopy(p)
         else:
             raise Invalid("지원하지 않는 영역 설계예요")
-        count = self._area_design_finishes(q, selected, request.get("finishes"))
+        count = self._area_design_finishes(q, selected, request.get("finishes"), room=room)
         if action == "finishes" and not count:
             raise Invalid("영역에 적용할 벽지·바닥 마감을 골라 주세요")
         bad = zone_scene_issues(room, p, q, selected["polygon_m"])
