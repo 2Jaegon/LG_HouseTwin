@@ -13,7 +13,7 @@ const check = (name, ok, info = "") => {
 };
 
 // 고정한 줄들. 이 안의 버튼 글을 늘려 본다
-const ROWS = ["#libTabs", ".stage .toolbar .tool-main", ".dgrid", ".catalog-groups", "#installSeg", ".sim-switches", ".prod .card-foot", ".file-bar"];
+const ROWS = ["#libTabs", ".stage .toolbar .tool-main", ".dgrid", ".catalog-groups", "#installSeg", ".sim-switches", ".prod .card-foot", ".file-bar", ".view-stack"];
 
 const probe = (rows) => {
   const vis = (e) => { const r = e.getBoundingClientRect(); return r.width > 2 && r.height > 2 && getComputedStyle(e).visibility !== "hidden"; };
@@ -59,8 +59,11 @@ const probe = (rows) => {
       check(`${vp.k} ${tab} 탭: 글이 길어져도 옆 버튼·영역 그대로`, !bad.length, bad.slice(0, 4).join(" / "));
     }
     if (vp.mobile) {
+      // 탭을 누르면 서랍(시트)이 열려 도구줄이 숨는다: 서랍을 닫고 잰다
+      await page.evaluate(() => { if (document.querySelector(".studio").classList.contains("lib-open")) document.getElementById("libMore")?.click(); });
+      await page.waitForTimeout(400);
       const tb = await page.evaluate(() => { const r = document.querySelector(".stage .toolbar").getBoundingClientRect(); return r.height; });
-      check("폰: 도구줄은 두 줄 (글 버튼 한 줄 + 아이콘 한 줄)", tb < 120, `높이 ${tb.toFixed(0)}px`);
+      check("폰: 도구줄은 두 줄 (글 버튼 한 줄 + 아이콘 한 줄)", tb > 60 && tb < 120, `높이 ${tb.toFixed(0)}px`);
     }
     await ctx.close();
   }
