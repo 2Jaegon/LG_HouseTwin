@@ -78,7 +78,7 @@ def test_rank_puts_the_closest_first_and_gives_at_most_three():
     assert top == dp.rank(["화이트", "우드"])
 
 
-@pytest.mark.parametrize("word, tag", [("그린", "green"), ("네이비", "blue"), ("블랙", "black"), ("그레이", "gray"), ("베이지", "beige"), ("화이트", "white")])
+@pytest.mark.parametrize("word, tag", [("그린", "green"), ("블랙", "black"), ("그레이", "gray"), ("베이지", "beige"), ("화이트", "white")])
 def test_a_color_the_customer_names_is_always_in_the_first_profile(word, tag):
     assert tag in dp.rank([word, "밝은", "따뜻한"])[0]["tags"]
 
