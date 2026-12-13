@@ -6,7 +6,6 @@ import hashlib
 import json
 import math
 
-from recommender.areas import kind_of
 from recommender.runs import frame, preset_cfg, presets, to_s
 from .kitchen_area import check_zone, foot, polygon_inside
 
@@ -139,7 +138,7 @@ class AreaDesignMixin:
         if commit and request.get("expected_fingerprint") != fingerprint:
             raise Conflict("영역·가구·설비 조건이나 선택이 바뀌었어요. 미리보기를 다시 만들어 주세요")
         action = request["action"]
-        if action == "tv_storage" and kind_of(selected["purpose"]) != "living":
+        if action == "tv_storage" and selected["purpose"] != "living":
             raise Invalid("TV장 자동 배치는 거실 영역에서만 지원해요. 이 공간은 가구를 골라 직접 배치해 주세요")
         issues, preset = [], None
         if action == "tv_storage":

@@ -158,14 +158,16 @@ def read_design_turn(text: str, draft: dict | None = None) -> dict:
 
 def read_area_turn(text: str, draft: dict) -> dict:
     """등록된 영역을 한 곳만 고르는 설계 대화. 목록은 서비스가 검증해 준다."""
-    from recommender.areas import kind_of
     t = (text or "").strip()
     zones = draft.get("zones") or []
+    def area_kind(z):
+        raw = z.get("purpose")
+        return raw if raw in ("kitchen", "living") else "bedroom" if raw in ("bedroom", "room", "study") else "other"
     aliases = {"kitchen": r"주방|부엌|키친", "living": r"거실", "bedroom": r"침실|안방|아이\s*방|(?<!주)방(?!향|법|식)"}
     named_kinds = {k for k, pat in aliases.items() if re.search(pat, t)}
     by_id = [z for z in zones if re.search(r"(?<![\w-])" + re.escape(z["zone_id"]) + r"(?=$|[^\w-]|[을를이가은는](?:\s|$))", t)]
     by_name = [z for z in zones if z.get("name") and (bool(re.search(r"(?<!주)방(?!향|법|식|금|문|송|전)", t)) if z["name"] == "방" else z["name"] in t)]
-    matched = by_id or by_name or [z for z in zones if kind_of(z.get("purpose")) in named_kinds]
+    matched = by_id or by_name or [z for z in zones if area_kind(z) in named_kinds]
     # A phrase naming two spaces never silently chooses one of them.
     ambiguous = len(matched) > 1 or len(named_kinds) > 1
     explicit = len(matched) == 1 and not ambiguous
@@ -182,9 +184,9 @@ def read_area_turn(text: str, draft: dict) -> dict:
             {"label": f"{z.get('name') or z['purpose']} · {z['zone_id']}", "say": f"영역 {z['zone_id']}를 꾸밀게요", "zone_id": z["zone_id"]} for z in zones]}
         msg = "영역 표시하기에서 꾸밀 공간을 먼저 표시해 주세요." if not zones else "도면에서 꾸밀 영역 한 곳을 선택해 주세요."
         return {"patch": patch, "ask": ask, "message": f"어느 공간을 꾸밀까요? {msg}", "ambiguous": ambiguous}
-    purpose = kind_of(selected.get("purpose"))
+    purpose = area_kind(selected)
     if explicit:
-        patch.update(zone_id=selected["zone_id"], zone_name=selected.get("name") or purpose, zone_purpose=purpose)
+        patch.update(zone_id=selected["zone_id"], zone_name=selected.get("name") or purpose, zone_purpose=selected.get("purpose"))
         if purpose == "kitchen":
             patch["scope"] = "kitchen"
     needs_wall = bool(re.search(r"(이|그|저)\s*벽|벽\s*(에|쪽|면)|냉장고장|붙박이|상부장", t))
@@ -231,8 +233,12 @@ def read_area_turn(text: str, draft: dict) -> dict:
             {"label": "새 가전 추가", "say": "새 가전을 추천해 줘"},
             {"label": "가전 없이 가구·마감만", "say": "가전 없이 가구와 마감만 바꿀게요"}]}
     elif purpose != "kitchen" and not _known(merged, "interests"):
-        names = [("TV장", "TV장을 추가할게요"), ("소파", "소파를 보고 싶어요"), ("수납", "수납을 보고 싶어요"), ("조명·마감", "조명과 마감을 바꿀게요")] if purpose == "living" else [
-            ("침대", "침대를 보고 싶어요"), ("책상", "책상을 보고 싶어요"), ("옷장·수납", "옷장과 수납을 보고 싶어요"), ("마감", "마감을 바꿀게요")]
+        if purpose == "living":
+            names = [("TV장", "TV장을 추가할게요"), ("소파", "소파를 보고 싶어요"), ("수납", "수납을 보고 싶어요"), ("조명·마감", "조명과 마감을 바꿀게요")]
+        elif purpose == "bedroom":
+            names = [("침대", "침대를 보고 싶어요"), ("책상", "책상을 보고 싶어요"), ("옷장·수납", "옷장과 수납을 보고 싶어요"), ("마감", "마감을 바꿀게요")]
+        else:
+            names = [("가구·수납", "가구와 수납을 직접 고를게요"), ("조명", "조명을 직접 고를게요"), ("마감", "마감을 바꿀게요")]
         ask = {"key": "interests", "question": "무엇을 바꾸고 싶으세요?", "choices": [{"label": a, "say": b} for a, b in names]}
     else:
         ask = None
