@@ -625,7 +625,6 @@ export async function customer(pid) {
     onWallDrag: (id, p, o) => moveWallHandlers.drag?.(p, o),
     onWallDrop: (id, p, o) => moveWallHandlers.drop?.(p, o),
     // 창·문: 누른 채 끌면 벽을 따라 미끄러지고(끄는 동안은 화면에서만), 놓으면 저장. 벽 고치기 중에는 벽이 먼저
-    openingWall: (id) => room?.openings.find((o) => o.opening_id === id)?.wall_id || null, // 벽 고르기 중 문·창을 누르면 그 벽
     openingDrag: (id) => {
       if (mode !== "move" || armed || furnPick || wallMove) return null;
       const op = room?.openings.find((o) => o.opening_id === id), w = op && room.walls.find((x) => x.wall_id === op.wall_id);

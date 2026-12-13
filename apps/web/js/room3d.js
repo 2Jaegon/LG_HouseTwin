@@ -438,6 +438,23 @@ export function cutWalls(model, extra = []) {
   });
 }
 
+/** 벽 고르기(철거·고치기)에서 광선이 처음 닿는 벽. 문·창·트인 곳 구멍도 그 벽으로 친다:
+ *  뚫기 전 벽 상자(userData.solid)로 맞혀서, 구멍으로 빠져나가 뒤쪽 먼 벽이 골라지지 않게 한다 */
+const wallRay = new THREE.Ray(), wallInv = new THREE.Matrix4(), wallHitP = new THREE.Vector3();
+export function wallUnderRay(model, ray) {
+  let best = null, bestD = Infinity;
+  model?.traverse((o) => {
+    if (!o.isMesh || !o.visible || o.userData?.kind !== "wall" || !o.name) return;
+    const g = o.userData.solid || o.geometry;
+    if (!g.boundingBox) g.computeBoundingBox();
+    wallRay.copy(ray).applyMatrix4(wallInv.copy(o.matrixWorld).invert());
+    if (!wallRay.intersectBox(g.boundingBox, wallHitP)) return;
+    const d = wallHitP.applyMatrix4(o.matrixWorld).distanceTo(ray.origin);
+    if (d < bestD) { bestD = d; best = o; }
+  });
+  return best;
+}
+
 export function shadowShell(model, extra = []) {
   const g = new THREE.Group();
   g.name = "shadowShell";
