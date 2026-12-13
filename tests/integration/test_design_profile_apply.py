@@ -1,6 +1,6 @@
 """Synthetic room only: profile choice is separate from layout and one atomic undo."""
 import copy
-import json
+import math
 
 import pytest
 from api import main
@@ -22,7 +22,7 @@ def env(tmp_path):
     room = svc.get_room(pid)
     zone = svc.create_zone(pid, "kitchen", [[0, 0], [6, 0], [6, 4], [0, 4]])
     result = svc.assembly_autofill(pid, {"wall_id": room.walls[0].wall_id,
-        "apps": {"fridges": [], "dishwasher": None, "cooktop": None}}, True)
+        "apps": {"fridges": [{"sku": "G646GBB031"}], "dishwasher": None, "cooktop": None}}, True)
     assert result["assembly_result"]["ok"]
     # An actual island is needed by the white/walnut profile, not a UI-only shape.
     island = svc.add_cabinet(pid, "island_storage", center_xz=[3, 2.2], yaw_rad=0,
@@ -65,7 +65,7 @@ def test_groups_only_profile_saved_and_one_undo(env):
     assert geometry(after) == geometry(before)
     assert next(x for x in after["scene_state"]["placements"] if x["placement_id"] == outside) == next(
         x for x in before["scene_state"]["placements"] if x["placement_id"] == outside)
-    assert Service(storage=svc.storage).get_project(pid)["scene_state"]["kitchen_assembly"]["design_profile_id"] == "dp_white_walnut"
+    assert Service(storage=svc.root).get_project(pid)["scene_state"]["kitchen_assembly"]["design_profile_id"] == "dp_white_walnut"
     restored = c.post(f"/api/projects/{pid}/assembly/undo").json()
     assert restored["scene_state"]["kitchen_assembly"].get("design_profile_id") is None
     assert {x["placement_id"]: x["cab"]["finish"] for x in restored["scene_state"]["placements"] if x.get("cab")} == {
@@ -145,3 +145,144 @@ def test_legacy_palette_contract(env):
     r = c.post(f"/api/projects/{pid}/assembly/palette", json={"palette_id": "pal_k01_marble_oak"})
     assert r.status_code == 200, r.text
     assert r.json()["scene_state"]["kitchen_assembly"]["palette_id"] == "pal_k01_marble_oak"
+
+
+def test_candidate_profile_preview_is_unsaved_and_apply_matches(env):
+    svc, c, pid, zid, _ = env
+    before = svc.get_project(pid)
+    wid = before["scene_state"]["kitchen_assembly"]["runs"][0]["wall_id"]
+    body = {"spec": {"layout": "straight", "scope": "kitchen", "zone_id": zid,
+        "walls": [{"wall_id": wid, "roles": ["tall", "sink"]}], "design_profile_id": "dp_white_lightoak",
+        "requested_skus": ["G646GBB031"]},
+        "apps": {"fridges": [{"sku": "G646GBB031"}], "dishwasher": None, "cooktop": None}}
+    r = c.post(f"/api/projects/{pid}/assembly/candidates/preview", json=body)
+    assert r.status_code == 200 and r.json()["ok"], r.text
+    preview = r.json()
+    assert svc.get_project(pid) == before
+    assert preview["scene_state"]["kitchen_assembly"]["design_profile_id"] == "dp_white_lightoak"
+    applied = c.post(f"/api/projects/{pid}/assembly/candidates/apply", json=body)
+    assert applied.status_code == 200 and applied.json()["assembly_result"]["ok"], applied.text
+    assert applied.json()["scene_state"]["kitchen_assembly"]["design_profile_id"] == "dp_white_lightoak"
+    def physical(rows):
+        return sorted((x["sku"], x["center_xz"], x["yaw_rad"], x["size_m"],
+            (x.get("cab") or {}).get("finish")) for x in rows)
+    assert physical(preview["scene_state"]["placements"]) == physical(applied.json()["scene_state"]["placements"])
+    assert preview["assessment"]["installation"]["status"] == "check"
+    restored = c.post(f"/api/projects/{pid}/assembly/undo").json()
+    assert geometry(restored) == geometry(before)
+
+
+def test_candidate_cannot_apply_profile_requiring_absent_group(env):
+    svc, c, pid, zid, _ = env
+    before = svc.get_project(pid)
+    wid = before["scene_state"]["kitchen_assembly"]["runs"][0]["wall_id"]
+    body = {"spec": {"layout": "straight", "scope": "kitchen", "zone_id": zid,
+        "walls": [{"wall_id": wid, "roles": ["sink"]}], "design_profile_id": "dp_sage_oak"},
+        "apps": {"fridges": [], "dishwasher": None, "cooktop": None}}
+    for action in ("preview", "apply"):
+        r = c.post(f"/api/projects/{pid}/assembly/candidates/{action}", json=body)
+        assert r.status_code == 200 and not r.json()["ok"], r.text
+        assert any(i["code"] == "design_profile_blocked" for i in r.json()["issues"])
+    assert svc.get_project(pid) == before
+
+
+def test_rank_filters_missing_scope_without_filling_and_unknown_words(env):
+    svc, c, pid, zid, _ = env
+    p = svc.get_project(pid)
+    p["scene_state"]["kitchen_assembly"].pop("island")
+    svc._save_project(p)
+    response = c.post(f"/api/projects/{pid}/design-profiles", json={"zone_id": zid, "words": ["세이지"]})
+    assert response.status_code == 200
+    assert response.json()["profiles"] == []
+    assert c.post(f"/api/projects/{pid}/design-profiles", json={"zone_id": zid, "words": ["모르는색"]}).json()["profiles"] == []
+
+
+def test_changed_zone_during_judgement_does_not_commit(env, monkeypatch):
+    svc, c, pid, zid, _ = env
+    before = svc.get_project(pid)
+    real = svc._profile_rejudge
+    def change_zone(*args):
+        result = real(*args)
+        zone = svc.get_zone(pid, zid)
+        zone["polygon_m"] = [[0, 0], [5, 0], [5, 4], [0, 4]]
+        svc.db.put("zone", zid, zone, parent=pid)
+        return result
+    monkeypatch.setattr(svc, "_profile_rejudge", change_zone)
+    r = request(c, pid, zid)
+    assert r.status_code == 422, r.text
+    assert svc.get_project(pid) == before
+
+
+def test_actual_handle_protrusion_cannot_hit_nearby_panel(env, monkeypatch):
+    svc, c, pid, zid, _ = env
+    ps = copy.deepcopy(design_profile.profiles())
+    profile = next(p for p in ps if p["profile_id"] == "dp_white_walnut")
+    profile["groups"]["lower"]["handle"] = "brass"
+    monkeypatch.setattr(design_profile, "_cache", ps)
+    p = svc.get_project(pid)
+    target = next(x for x in p["scene_state"]["placements"] if x.get("cab", {}).get("kind") == "base")
+    target["cab"]["finish"]["handle"] = "push"
+    target.pop("env_m", None)
+    yaw = target["yaw_rad"]
+    distance = target["size_m"][2] / 2 + .005 + .003
+    panel = {"placement_id": "synthetic_panel", "sku": "decor:cab_end_panel", "zone_id": None,
+        "center_xz": [target["center_xz"][0] + math.cos(yaw) * distance,
+                      target["center_xz"][1] + math.sin(yaw) * distance],
+        "yaw_rad": yaw, "base_m": 0., "size_m": [.3, .9, .01],
+        "cab": svc._cab_cfg({"kind": "end_panel", "outer_mm": {"w": 300, "h": 900, "d": 10}})}
+    # Check the obstacle first to expose stale envelope/order-dependent judgement.
+    p["scene_state"]["placements"].insert(0, panel)
+    svc._rejudge_all(svc.get_room(pid), p)
+    assert panel["verdict"] != "no_fit", panel
+    svc._save_project(p)
+    before = svc.get_project(pid)
+    r = request(c, pid, zid)
+    assert r.status_code == 422, r.text
+    assert "마감 적용 불가" in r.text
+    assert svc.get_project(pid) == before
+
+
+def test_refit_keeps_groups_only_profile_on_regenerated_cabinets(env):
+    svc, c, pid, zid, _ = env
+    assert request(c, pid, zid).status_code == 200
+    before = svc.get_project(pid)
+    preview = svc.assembly_refit(pid, commit=False)
+    assert svc.get_project(pid) == before
+    rebuilt = svc.assembly_refit(pid, commit=True)
+    assert rebuilt["scene_state"]["kitchen_assembly"]["design_profile_id"] == "dp_white_walnut"
+    for project in (preview, rebuilt):
+        members = svc._profile_members({"scene_state": project["scene_state"]}, svc.get_zone(pid, zid))
+        lower = set(members["lower"])
+        assert lower
+        assert all(x["cab"]["finish"]["handle"] == "groove_bronze"
+                   for x in project["scene_state"]["placements"] if x["placement_id"] in lower)
+
+
+def test_actual_d07_sweep_limit_cannot_be_reduced_by_profile_handle(env, monkeypatch):
+    from core.models import Room
+    svc, c, pid, zid, _ = env
+    p = svc.get_project(pid)
+    raw = svc.get_room(pid).model_dump(mode="json")
+    raw["walls"][0].update(start=[0., 0.], end=[6., 0.], thickness_m=.15)
+    raw["openings"] = [{"opening_id": "synthetic_doorway", "type": "door", "wall_id": raw["walls"][0]["wall_id"],
+        "offset_m": 2., "width_m": 1.24, "height_m": 2.3}]
+    (svc.root / p["scan"]["room_json"]).write_text(Room.model_validate(raw).model_dump_json(), encoding="utf-8")
+    cabinet = {"placement_id": "swing_cab", "sku": "decor:cab_base", "zone_id": None,
+        "center_xz": [2.45, .9], "yaw_rad": math.pi, "size_m": [.1, .9, .1], "base_m": 0.,
+        "cab": svc._cab_cfg({"kind": "base", "outer_mm": {"w": 100, "h": 900, "d": 100},
+            "finish": {"handle": "push"}})}
+    p["scene_state"]["placements"] = [cabinet]
+    p["scene_state"]["cab_runs"] = []
+    p["scene_state"]["kitchen_assembly"].update(runs=[], island={"placement_id": "swing_cab"})
+    svc._save_project(p)
+    svc.put_door(pid, "synthetic_doorway", "D07", "right", "swing", hinge="start")
+    before = svc.get_project(pid)
+    door = before["scene_state"]["doors"][0]
+    assert door["limit"]["value"] > 150
+    ps = copy.deepcopy(design_profile.profiles())
+    next(pr for pr in ps if pr["profile_id"] == "dp_white_walnut")["groups"]["island"]["handle"] = "brass"
+    monkeypatch.setattr(design_profile, "_cache", ps)
+    r = request(c, pid, zid)
+    assert r.status_code == 422, r.text[:300]
+    assert "문 열림" in r.text
+    assert svc.get_project(pid) == before
