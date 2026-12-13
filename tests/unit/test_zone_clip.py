@@ -53,3 +53,12 @@ def test_hole_is_cut_through_its_middle_not_into_a_thin_strip():
     for piece in rest:
         xs, ys = [p[0] for p in piece], [p[1] for p in piece]
         assert min(max(xs) - min(xs), max(ys) - min(ys)) > 0.9
+
+
+def test_dragged_slanted_corner_is_quick_and_stays_simple():
+    import time
+    t = time.time()
+    rest = leftover(box(0, 0, 5, 6), [(0.3, 0.3), (3, 0.3), (3.4, 3.2), (0.3, 2.5)])  # 꼭짓점 하나를 비스듬히 끈 주방
+    assert time.time() - t < 1.0
+    assert all(len(p) <= 30 for p in rest)
+    assert sum(map(poly_area, rest)) == pytest.approx(30 - poly_area([(0.3, 0.3), (3, 0.3), (3.4, 3.2), (0.3, 2.5)]), abs=0.15)
