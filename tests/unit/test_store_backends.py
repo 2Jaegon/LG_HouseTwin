@@ -190,6 +190,7 @@ def test_database_password_can_be_given_apart_from_url(pg_env, monkeypatch):
     ("FATAL:  (ECIRCUITBREAKER) too many authentication errors", "몇 분"),
     ('could not translate host name "aws-0-x.pooler.supabase.com" to address', "pooler.supabase.com"),
     ("connection timeout expired", "방화벽"),
+    ('connection to server at "1.2.3.4", port 5432 failed: FATAL:  (EAUTHQUERY) authentication query failed: connection to database not available', "Restore"),
 ])
 def test_connection_errors_become_checklists_without_the_address(raw, hint):
     from core.store_pg import explain
@@ -271,6 +272,15 @@ def test_db_schema_keeps_pc_and_server_apart(tmp_path, monkeypatch):
     monkeypatch.setenv("DB_SCHEMA", "lgb_pc")
     open_store(tmp_path)
     assert seen["schema"] == "lgb_pc"
+
+
+def test_store_pg_reads_env_file_on_import():
+    """alembic env.py는 store_pg만 불러 DB_SCHEMA를 먼저 읽는다. 그 전에 .env가 읽혀 있어야 한다."""
+    import subprocess
+    import sys
+    code = "import sys, core.store_pg; print('core.config' in sys.modules)"
+    out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, cwd=config.ROOT)
+    assert out.stdout.strip() == "True", out.stderr
 
 
 def test_tests_never_see_production_database_url():
