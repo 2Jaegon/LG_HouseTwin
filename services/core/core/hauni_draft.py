@@ -192,14 +192,31 @@ def read_area_turn(text: str, draft: dict) -> dict:
         patch["needs_wall"] = True
     if draft.get("asked") in ("priority", "finish", "interests") and LATER.search(t):
         patch["skipped"] = [draft["asked"]]
-    no_apps = bool(re.search(r"가전\s*(없이|없어|안\s*넣|빼고)|가구\s*만|가구\s*(와|랑|·|및)?\s*마감\s*만", t))
-    if no_apps:
+    no_apps = re.search(r"가전\s*(없이|없어|안\s*넣|빼고)|가구\s*만|가구\s*(와|랑|·|및)?\s*마감\s*만", t)
+    add_apps = re.search(r"추가|새로|새\s*(가전|모델)|추천|모델\s*(고르|선택)", t)
+    appliance_request = purpose == "kitchen" and (patch.get("categories") or patch.get("skus") or re.search(r"가전|모델", t))
+    if appliance_request and add_apps and (not no_apps or add_apps.start() > no_apps.end()):
+        patch["no_appliances"] = False
+    elif no_apps:
         patch["no_appliances"] = True
     interests = {"sofa": "소파", "tv_storage": r"TV장|티비장|TV\s*수납|거실장", "storage": "수납", "lighting": "조명",
                  "finishes": "마감|벽지|바닥", "bed": "침대", "desk": "책상", "wardrobe": "옷장"}
-    chosen = [k for k, word in interests.items() if re.search(word, t, re.I)]
-    if chosen:
-        patch["interests"] = chosen
+    # The first verb following each named item governs that item. This also
+    # covers shared clauses such as '소파와 TV장은 유지하고 조명만 추가'.
+    mentions = sorted((m.start(), m.end(), k) for k, word in interests.items() for m in re.finditer(word, t, re.I))
+    intents = {}
+    for start, end, key in mentions:
+        if any(a <= start and b >= end and (a, b) != (start, end) for a, b, _ in mentions):
+            continue  # 'TV 수납' is a TV unit, not another general storage unit.
+        tail = t[end:]
+        keep = re.search(r"유지|그대로|계속\s*(쓸|쓰)|바꾸지\s*(않|말)|교체하지\s*(않|말)|안\s*바꾸|안\s*바꿔", tail)
+        change = re.search(r"추가|교체|바꾸|바꿔|새로|넣|추천|보고|보여|고르", tail)
+        intents[key] = "keep" if keep and (not change or keep.start() <= change.start()) else "change"
+    kept = [k for k, action in intents.items() if action == "keep"]
+    chosen = [k for k, action in intents.items() if action == "change"]
+    if intents:
+        retained = [k for k in draft.get("interests") or [] if k not in kept] if kept else []
+        patch["interests"] = list(dict.fromkeys([*retained, *chosen]))
     merged = {**draft, **patch}
     merged["skipped"] = list(dict.fromkeys([*(draft.get("skipped") or []), *(patch.get("skipped") or [])]))
     # Moving areas must not count the old area's appliances/interests as answers.
@@ -222,6 +239,9 @@ def read_area_turn(text: str, draft: dict) -> dict:
                 ask = {"key": key, "question": q, "choices": [{"label": a, "say": b} for a, b in opts]}
                 break
     msg = f"{selected.get('name') or purpose} 영역에서 살펴볼게요. "
+    if kept:
+        labels = {"sofa": "소파", "tv_storage": "TV장", "storage": "수납장", "lighting": "조명", "finishes": "마감", "bed": "침대", "desk": "책상", "wardrobe": "옷장"}
+        msg += f"{'·'.join(labels[k] for k in kept)}은 그대로 유지할게요. "
     msg += ask["question"] if ask else "왼쪽에서 미리보기를 확인해 주세요. 적용을 눌러야 집이 바뀌어요."
     if needs_wall:
         msg += " 선택한 영역에 닿은 실제 벽을 왼쪽에서 골라 주세요."
