@@ -5,7 +5,7 @@
 import { addSku, invalidateFlow, locationReady, planSkus, reuseIds, setScope, setWall, setWallRange, setZone } from "./planflow.js";
 import { recommendationsHtml } from "./kitchenrecommendations.js";
 import { mergeApplianceSeeds } from "./applianceentry.js";
-import { areaDraftOf, restoreAreaDraft, selectDesignZone, designRegionToken, zoneMeasurements } from './areadesign.js';
+import { areaDraftOf, restoreAreaDraft, selectDesignZone, clearDesignZone, designRegionToken, zoneMeasurements } from './areadesign.js';
 export { selectDesignZone, designRegionToken, designZoneAt, designWallOverlaps } from './areadesign.js';
 
 export { planSkus, reuseIds };
@@ -86,7 +86,7 @@ export function applyPatch(fs, patch = {}, sentRev = 0, h = {}) {
     if (Object.values(fs.touched || {}).some((r) => r > sentRev)) kept.push("reset");
     else { resetDraft(fs); changed.push("reset"); }
   }
-  if(fs.areaFirst&&patch.zone_id){const zone=(h.zones?.()||fs.zones||[]).find(z=>z.zone_id===patch.zone_id);if(stale('zone'))kept.push('zone');else if(zone&&selectDesignZone(fs,zone))changed.push('zone');}
+  if(fs.areaFirst&&Object.hasOwn(patch,'zone_id')){const zone=(h.zones?.()||fs.zones||[]).find(z=>z.zone_id===patch.zone_id);if(stale('zone'))kept.push('zone');else if(patch.zone_id===null){clearDesignZone(fs);changed.push('zone');}else if(zone&&selectDesignZone(fs,zone))changed.push('zone');}
   if (patch.scope&&!fs.areaFirst) { if (stale("scope")) kept.push("scope"); else if (setScope(fs, patch.scope)) changed.push("scope"); }
   if(fs.areaFirst&&patch.no_appliances!==undefined){set('no_appliances',!!patch.no_appliances);if(patch.no_appliances&&!stale('skus')){fs.skus=[];fs.pickMode='none';changed.push('skus');}}
   if(fs.areaFirst&&patch.interests)set('interests',[...patch.interests]);
@@ -173,7 +173,7 @@ export function designPanelHtml(fs, h) {
     ${kitchen?row("새로 살 가전", news.length ? `<ul>${news.map((s) => `<li>${esc(h.nameOf?.(s) || s)} ${fs.skus.filter((x) => x === s).length}대${Number.isFinite(h.price?.(s)) ? ` <small>${won(h.price(s))}</small>` : ""}</li>`).join("")}</ul><small>합계 ${won(price.total)}${price.unknown ? ` · 가격 확인 필요 ${price.unknown}대` : ""}</small>` : "없음"):''}
     ${kitchen?row("공사 범위", fs.construction ? CONSTRUCTION.find(([k]) => k === fs.construction)[1] : "정하지 않음"):''}
     ${row("먼저 볼 것", fs.priority ? PRIORITY.find(([k]) => k === fs.priority)[1] : "정하지 않음")}
-    ${row("색·마감", fs.finish?.length ? esc(fs.finish.join(" · ")) : "정하지 않음")}
+    ${row("색·마감", fs.finish?.length ? esc(fs.finish.join(" · ")) : Object.keys(fs.selected_finishes||{}).length?esc(Object.entries(fs.selected_finishes).map(([kind,v])=>`${kind==='wall'?'벽지':'바닥'} ${h.areaFinishes?.().find(f=>f.id===v.id)?.tones?.find(t=>t.hex===v.tone)?.name||v.tone}`).join(' · ')):"정하지 않음")}
     ${fs.budget_krw ? row("예산", won(fs.budget_krw)) : ""}
   </dl>${cs.length ? `<div class="hd-check"><b>확인 필요</b><ul>${cs.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}</section>`;
   return mine + (fs.detail ? detailHtml(fs, h, fs.detail) : "");

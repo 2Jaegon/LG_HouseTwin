@@ -4902,10 +4902,11 @@ export async function customer(pid) {
     ask(prompt, image);
   };
   function syncHauniPrompt(){
-    const summary=runEd?.designSummary?.(),root=document.getElementById('botEx');if(!root)return;
+    const summary=runEd?.designSummary?.(),root=document.getElementById('botLog');if(!root)return;
+    const welcome=document.getElementById('botWelcome');if(welcome)welcome.hidden=!!summary?.area_first;
     let panel=document.getElementById('hdRegionPrompt');
     if(!summary?.area_first){panel?.remove();return;}
-    if(!panel){panel=document.createElement('section');panel.id='hdRegionPrompt';panel.className='hd-region-prompt';root.append(panel);}
+    if(!panel){panel=document.createElement('section');panel.id='hdRegionPrompt';panel.className='hd-region-prompt';root.prepend(panel);}
     const selected=!!summary.zone_id,question=selected?summary.zone_purpose==='kitchen'?'어떤 가전을 쓰실래요?':'무엇을 바꾸고 싶으세요?':'어느 공간을 꾸밀까요?';
     const zs=summary.zones||[],counts=new Map();
     panel.innerHTML=`<b>${selected?`${esc(summary.zone_name||purposeLabel(summary.zone_purpose))} · `:''}${question}</b>${selected?'<p class="hint-sm">왼쪽 내 설계와 같은 영역을 편집해요.</p>':`<div class="chips">${zs.map(z=>{const key=z.name||purposeLabel(z.purpose),n=(counts.get(key)||0)+1;counts.set(key,n);return `<button type="button" class="chip" data-chat-zone="${esc(z.zone_id)}">${esc(key)}${zs.filter(x=>(x.name||purposeLabel(x.purpose))===key).length>1?` ${n}`:''}</button>`;}).join('')||'<button type="button" class="chip" data-chat-mark-area>영역 표시하기</button>'}</div>`}`;
@@ -5806,7 +5807,7 @@ function botHtml() {
       <header class="bot-head">${BOT_SVG}<div><b>하우니</b><span>말로 꾸미기</span></div>
         <button class="bot-x" id="botClose" aria-label="닫기">×</button></header>
       <div class="bot-log" id="botLog" aria-live="polite">
-        <div class="msg hb"><p>어떻게 살고 싶은지 말해 주세요. 이 집에 맞는 배치 세 가지를 보여 드려요.<br>번호를 고르면 가구와 LG 가전, 벽지까지 한 번에 놓아요.<br>방 사진을 붙여도 돼요.</p></div>
+        <div class="msg hb" id="botWelcome"><p>어떻게 살고 싶은지 말해 주세요. 이 집에 맞는 배치 세 가지를 보여 드려요.<br>번호를 고르면 가구와 LG 가전, 벽지까지 한 번에 놓아요.<br>방 사진을 붙여도 돼요.</p></div>
       </div>
       <div class="chips bot-ex" id="botEx"></div>
       <div class="bot-photo-prev" id="botPhotoPrev" hidden></div>

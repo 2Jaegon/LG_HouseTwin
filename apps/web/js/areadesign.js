@@ -17,6 +17,11 @@ export function selectDesignZone(fs,zone){
  fs.regionEpoch=(fs.regionEpoch||0)+1;fs.draftRev=(fs.draftRev||0)+1;
  fs.touched={...(fs.touched||{}),zone:fs.draftRev,scope:fs.draftRev};reset(fs);return true;
 }
+export function clearDesignZone(fs){
+ const regions={...(fs.areaDrafts||{})};if(fs.zone?.zone_id)regions[fs.zone.zone_id]=snapshot(fs);
+ Object.assign(fs,copy(defaults),{zone:null,areaDrafts:regions,regionEpoch:(fs.regionEpoch||0)+1,draftRev:(fs.draftRev||0)+1});
+ fs.touched={...(fs.touched||{}),zone:fs.draftRev,scope:fs.draftRev};reset(fs);
+}
 export function areaDraftOf(fs){
  const regions=copy(fs.areaDrafts||{});if(fs.zone?.zone_id)regions[fs.zone.zone_id]=snapshot(fs);
  return {v:2,area_first:true,zone_id:fs.zone?.zone_id||null,regions};
