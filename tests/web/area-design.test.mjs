@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import * as draft from '../../apps/web/js/designdraft.js';
 import {newFlow,flowHtml,setScope,setWall,setWallRange} from '../../apps/web/js/planflow.js';
 import {loadRecommendations} from '../../apps/web/js/kitchenrecommendations.js';
+import * as area from '../../apps/web/js/areadesign.js';
 const kitchen={zone_id:'k',name:'주방',purpose:'kitchen',polygon_m:[[0,0],[5,0],[5,4],[0,4]]};
 const living={zone_id:'l',name:'거실',purpose:'living',polygon_m:[[5,0],[10,0],[10,4],[5,4]]};
 const beds=[1,2].map(i=>({zone_id:`b${i}`,name:'방',purpose:'bedroom',polygon_m:[[i*5,5],[i*5+4,5],[i*5+4,9],[i*5,9]]}));
@@ -83,4 +84,15 @@ test('가전 없이를 고른 뒤 새 가전을 채팅에서 추가하면 추천
  const fs=fresh();draft.selectDesignZone(fs,kitchen);fs.no_appliances=true;fs.pickMode='none';
  draft.applyPatch(fs,{no_appliances:false,categories:['dishwasher'],recommend:true},fs.draftRev,h);
  assert.equal(fs.no_appliances,false);assert.equal(fs.pickMode,'recommend');
+});
+test('채팅의 기존 가전 유지는 같은 영역의 실제 모델만 현재 자리 유지로 반영한다',()=>{
+ const fs=fresh();draft.selectDesignZone(fs,kitchen);
+ draft.applyPatch(fs,{keep_existing:true,no_appliances:true},fs.draftRev,{...h,existingList:()=>({target:[{id:'pl1',sku:'D'}],other:[{id:'out',sku:'F'}]})});
+ assert.deepEqual(fs.existing,{pl1:{sku:'D',mode:'keep'}});assert.equal(fs.pickMode,'keep');assert.equal(fs.no_appliances,true);
+});
+test('오른쪽 빠른 선택도 공간에 맞고 주방·거실을 별도 설계로 보내지 않는다',()=>{
+ assert.equal(typeof area.areaChatChoices,'function');
+ assert.match(area.areaChatChoices({zone_purpose:'kitchen'}).map(x=>x.label).join(' '),/기존 가전 유지/);
+ assert.doesNotMatch(area.areaChatChoices({zone_purpose:'living'}).map(x=>x.label).join(' '),/식기|인덕션|공사/);
+ assert.match(area.areaChatChoices({zone_purpose:'bedroom'}).map(x=>x.label).join(' '),/침대|책상/);
 });
