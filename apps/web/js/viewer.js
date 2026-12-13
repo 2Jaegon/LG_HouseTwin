@@ -207,7 +207,9 @@ export function makeViewer(el, handlers = {}) {
   el.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
   const ROOM_ENV_SKY = new THREE.Color("#f3efe8"); // 벽이 열린 쪽으로 비치는 바깥: 밝은 천장빛
-  const STAGE_BG = new THREE.Color("#ffe6c4"), STAGE_BG_SHOWN = new THREE.Color("#e1d8ca");
+  // 새 화면 시험본(?ui=next)은 짙은 무대: 앞 값은 톤 매핑 전 색, 뒤 값은 화면에 보이는 색
+  const NX_STAGE = document.documentElement.dataset.ui === "next";
+  const STAGE_BG = new THREE.Color(NX_STAGE ? "#3a3430" : "#ffe6c4"), STAGE_BG_SHOWN = new THREE.Color(NX_STAGE ? "#2b2825" : "#e1d8ca");
   scene.background = STAGE_BG.clone(); // 톤 매핑을 거치면 따뜻한 회색(#e1d8ca)으로 보인다
   // 실내 반사(유리·메탈 앞판이 살아 보이게) + 부드러운 하늘빛 + 그림자 내는 해
   const pmrem = new THREE.PMREMGenerator(renderer);
