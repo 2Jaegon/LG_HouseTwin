@@ -98,7 +98,7 @@ test('카탈로그 가족·혜택 요청을 기다리는 중에도 탭을 선택
   const init=source.match(/let renderLib\s*=\s*\(\)\s*=>\s*\{\s*\};/);
   assert.ok(init,'비동기 카탈로그 로딩 전에 안전한 목록 렌더러를 둔다');
   assert.ok(source.indexOf(init[0])<source.indexOf('const setLibTab = '));
-  assert.ok(source.includes('catalogViewReady?')||source.includes('catalogViewReady ?'),'선택 요약도 가족 데이터 준비 후 변형을 읽는다');
+  assert.ok(source.includes('catalogDesignEntryHtml()'),'공통 진입 카드는 가족 모델 데이터와 독립적으로 그린다');
   const begin=source.indexOf('const setLibTab = '),end=source.indexOf('\n  };',begin),calls=[];
   const env={libraryLocation:fn('libraryLocation'),libTab:'lg',furnitureGroup:'all',builtinGroup:'cabinets',libAside:{dataset:{}},selectedLightId:null,lightArm:null,lightRealState:null,curtainArm:null,curtains:null,document:{querySelectorAll:()=>[]},pid:'test',saveUiState(){},renderDecorLib(){},markPaintRoom(){},syncCatsMore(){},openLib(){}};
   vm.runInNewContext(init[0]+'\n'+source.slice(begin,end+5)+'\nsetLibTab("builtin");renderLib=()=>calls.push(libTab);renderLib();',{...env,calls});

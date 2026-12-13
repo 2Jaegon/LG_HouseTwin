@@ -192,9 +192,10 @@ def test_combo_panel_and_haeuni_use_server_combos():
     js = (WEB / "js" / "combos.js").read_text(encoding="utf-8")
     assert "/combos" in js and "/apply" in js and "comboPopHtml" not in js
     assert 'id="comboBtn"' not in REMODEL and "comboPopHtml()" not in REMODEL and "배치 추천</button>" not in REMODEL
-    assert "하우니에게 맡기기" in REMODEL and "직접 설계하기" in APPLIANCE_ENTRY
-    assert 'id="builtinEntry"' in REMODEL and "catalogSelection:true" in REMODEL
-    assert "하우니와 설계하기" in REMODEL and "직접 설계하기" not in REMODEL
+    assert "하우니에게 맡기기" in REMODEL and "하우니와 설계하기" in CATALOG_SECTIONS
+    assert 'id="catalogDesignEntry"' in REMODEL and "openHauniDesign()" in REMODEL
+    assert 'id="builtinEntry"' not in REMODEL and 'id="designEntry"' not in REMODEL
+    assert "직접 설계하기" not in REMODEL
     assert "/assist" in REMODEL and "/style/ai`, { prompt })" not in REMODEL.split("botForm.onsubmit", 1)[1]
     css = (WEB / "studio.css").read_text(encoding="utf-8")
     assert ".canvas > .sim-switches" in css

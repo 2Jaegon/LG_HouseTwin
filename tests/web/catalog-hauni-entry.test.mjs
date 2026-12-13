@@ -62,3 +62,13 @@ test('집을 아직 불러오지 못한 동안에는 같은 카드에서 진입�
   if(button.onclick)button.onclick();
   assert.deepEqual(calls,[]);
 });
+
+test('사용자가 어느 탭을 눌러도 같은 카탈로그 패널을 펼친다',()=>{
+  const reveals=[],scope={libraryLocation:catalog.libraryLocation,libTab:'lg',furnitureGroup:'all',builtinGroup:'cabinets',
+    libAside:{dataset:{}},selectedLightId:null,lightArm:null,lightRealState:null,curtainArm:null,curtains:null,
+    document:{querySelectorAll:()=>[]},pid:'qa',saveUiState(){},renderDecorLib(){},renderLib(){},markPaintRoom(){},syncCatsMore(){},openLib:on=>reveals.push(on)};
+  const begin=source.indexOf('const setLibTab = '),end=source.indexOf('\n  };',begin);
+  const set=vm.runInNewContext('('+source.slice(begin+'const setLibTab = '.length,end+4).trim().replace(/;$/,'')+')',scope);
+  for(const [tab] of catalog.LIBRARY_TABS)set(tab,{reveal:true});
+  assert.deepEqual(reveals,[true,true,true,true,true,true]);
+});
