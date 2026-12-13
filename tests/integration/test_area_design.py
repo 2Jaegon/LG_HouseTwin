@@ -318,3 +318,55 @@ def test_raw_dining_remains_generic_in_actual_assist_and_cannot_get_tv_auto(env)
     r = c.post(f"/api/projects/{pid}/design/area/preview", json={"zone_id": z["zone_id"], "action": "tv_storage"})
     assert r.status_code == 422
     assert svc.get_zone(pid, z["zone_id"]) == before
+
+
+def test_kitchen_candidate_finishes_share_its_preview_apply_and_undo(env):
+    svc, c, pid, kitchen, living = env
+    p = svc.get_project(pid)
+    p["scene_state"]["room_finishes"] = {living["zone_id"]: {"id": "w_lx_diamant_plaster", "tone": "#C08E73"}}
+    p["scene_state"]["room_floors"] = {living["zone_id"]: {"id": "f_dongwha_kang_linea", "tone": "#E2CDB0"}}
+    p["scene_state"]["materials"] = {"wall": "#ABCDEF", "floor": "#FEDCBA"}
+    svc._save_project(p)
+    plans = svc.assembly_plans(pid, "kitchen", None, ["G646MEE021"], zone_id=kitchen["zone_id"], reuse_ids=[])
+    assert plans["candidates"], plans
+    cand = copy.deepcopy(plans["candidates"][0])
+    cand["spec"]["area_finishes"] = FIN
+    before = copy.deepcopy(svc.get_project(pid)["scene_state"])
+    body = {"spec": cand["spec"], "apps": cand["apps"]}
+    r = c.post(f"/api/projects/{pid}/assembly/candidates/preview", json=body)
+    assert r.status_code == 200 and r.json()["ok"], r.text
+    shown = r.json()["scene_state"]
+    assert shown["room_finishes"][kitchen["zone_id"]] == {"id": "w_lx_diamant_plaster", "tone": "#C08E73"}
+    assert shown["room_floors"][kitchen["zone_id"]]["id"] == "f_dongwha_kang_linea"
+    for key in ("room_finishes", "room_floors"):
+        assert shown[key][living["zone_id"]] == before[key][living["zone_id"]]
+    assert svc.get_project(pid)["scene_state"] == before
+    r = c.post(f"/api/projects/{pid}/assembly/candidates/apply", json=body)
+    assert r.status_code == 200 and r.json().get("ok", True), r.text
+    after = svc.get_project(pid)["scene_state"]
+    for key in ("room_finishes", "room_floors"):
+        assert after[key] == shown[key]
+    assert after["materials"] == before["materials"]
+    svc.assembly_undo(pid)
+    undone = svc.get_project(pid)["scene_state"]
+    for key in ("placements", "room_finishes", "room_floors", "materials", "kitchen_assembly"):
+        assert undone.get(key) == before.get(key)
+
+
+@pytest.mark.parametrize("scope,has_zone", [("wall", False), ("wall", True), ("kitchen", False)])
+def test_candidate_finishes_without_a_selected_kitchen_are_rejected(env, monkeypatch, scope, has_zone):
+    svc, c, pid, kitchen, living = env
+    spec = {"scope": scope, "walls": [], "area_finishes": FIN}
+    if has_zone:
+        spec["zone_id"] = kitchen["zone_id"]
+    p = svc.get_project(pid)
+    monkeypatch.setattr(svc, "_try_spec", lambda *a: ({"ok": True, "blocking": [], "issues": []}, copy.deepcopy(p)))
+    monkeypatch.setattr(svc, "_kitchen_install_review", lambda *a, **kw: {"status": "ok"})
+    from core.service import Invalid
+    try:
+        bad, *_ = svc._candidate_scene(svc.get_room(pid), p, spec, {})
+    except Invalid:
+        pass
+    else:
+        assert bad and bad[0]["code"] == "out_of_area"
+    assert svc.get_project(pid) == p
