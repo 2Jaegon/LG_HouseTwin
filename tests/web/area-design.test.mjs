@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as draft from '../../apps/web/js/designdraft.js';
-import {newFlow,flowHtml,setScope,setWall,setWallRange} from '../../apps/web/js/planflow.js';
+import {newFlow,flowHtml,setScope,setWall,setWallRange,invalidateFlow} from '../../apps/web/js/planflow.js';
 import {loadRecommendations} from '../../apps/web/js/kitchenrecommendations.js';
 import * as area from '../../apps/web/js/areadesign.js';
 const kitchen={zone_id:'k',name:'주방',purpose:'kitchen',polygon_m:[[0,0],[5,0],[5,4],[0,4]]};
@@ -95,4 +95,16 @@ test('오른쪽 빠른 선택도 공간에 맞고 주방·거실을 별도 설�
  assert.match(area.areaChatChoices({zone_purpose:'kitchen'}).map(x=>x.label).join(' '),/기존 가전 유지/);
  assert.doesNotMatch(area.areaChatChoices({zone_purpose:'living'}).map(x=>x.label).join(' '),/식기|인덕션|공사/);
  assert.match(area.areaChatChoices({zone_purpose:'bedroom'}).map(x=>x.label).join(' '),/침대|책상/);
+});
+test('설비 문맥 요청 중 영역을 바꿔도 진행·오류 플래그를 다음 영역에 넘기지 않는다',()=>{
+ const fs=fresh();draft.selectDesignZone(fs,kitchen);
+ Object.assign(fs,{siteLoading:true,contextLoading:true,referencesLoading:true,wallRangeLoading:true,siteError:'old',contextError:'old',needs_wall:true});
+ const next={...fs};draft.selectDesignZone(next,living);
+ for(const key of ['siteLoading','contextLoading','referencesLoading','wallRangeLoading'])assert.equal(next[key],false,key);
+ assert.equal(next.siteError,null);assert.equal(next.contextError,null);assert.equal(next.needs_wall,false);
+ draft.selectDesignZone(next,kitchen);assert.equal(next.needs_wall,true);assert.equal(next.siteLoading,false);
+});
+test('관심 항목 변경·취소는 진행 중인 영역 미리보기의 확인중 상태도 종료한다',()=>{
+ const fs=fresh();fs.areaBusy=true;fs.areaError='old';fs.areaPreview={fingerprint:'old'};
+ invalidateFlow(fs);assert.equal(fs.areaBusy,false);assert.equal(fs.areaPreview,null);assert.equal(fs.areaError,null);
 });
