@@ -69,6 +69,20 @@ function handle(cab, out, name, x, y, z, vertical) {
     : [x - L / 2, y - T / 2, z, x + L / 2, y + T / 2, z + HANDLE_OUT]));
 }
 
+// 유리 도어의 네 테두리를 재사용. 몰딩의 50mm 테두리·6mm 중앙판은 시안 값이며 외곽 DOOR(18mm)는 유지한다.
+function framedLeaf(cab, out, name, a, b, y0, y1, za, zb, meta, glass) {
+  const shaker = cab.parts?.door_profile === "shaker";
+  if (!glass && !shaker) return false;
+  const R = shaker ? Math.min(50, (b - a) / 4, (y1 - y0) / 4) : cab.parts?.frame_w ?? 22;
+  const role = shaker ? "front" : "frame", half = shaker ? 3 : 2, mid = (za + zb) / 2;
+  out.push(bx(`${name}_frame_l`, role, [a, y0, za, a + R, y1, zb], meta));
+  out.push(bx(`${name}_frame_r`, role, [b - R, y0, za, b, y1, zb], meta));
+  out.push(bx(`${name}_frame_b`, role, [a + R, y0, za, b - R, y0 + R, zb], meta));
+  out.push(bx(`${name}_frame_t`, role, [a + R, y1 - R, za, b - R, y1, zb], meta));
+  out.push(bx(`${name}_${shaker ? "panel" : "glass"}`, shaker ? "front" : "glass", [a + R, y0 + R, mid - half, b - R, y1 - R, mid + half], meta));
+  return true;
+}
+
 // 문짝 n개를 [x0, x1] × [y0, y1]에 나란히. 상부장은 손잡이를 아래쪽에, 키큰장·하부장은 위쪽에
 function doors(cab, out, n, x0, x1, y0, y1, zf, { handleLow = false, glass = false } = {}) {
   if (n <= 0) return;
@@ -76,14 +90,7 @@ function doors(cab, out, n, x0, x1, y0, y1, zf, { handleLow = false, glass = fal
   for (let i = 0; i < n; i++) {
     const a = x0 + i * wEach + GAP / 2, b = x0 + (i + 1) * wEach - GAP / 2;
     const name = `door${i + 1}`;
-    if (glass) { // 유리문: 프레임 네 변 + 가운데 유리판 (유리만 비친다)
-      const R = cab.parts?.frame_w ?? 22;
-      out.push(bx(`${name}_frame_l`, "frame", [a, y0, zf - DOOR, a + R, y1, zf], { door: true }));
-      out.push(bx(`${name}_frame_r`, "frame", [b - R, y0, zf - DOOR, b, y1, zf], { door: true }));
-      out.push(bx(`${name}_frame_b`, "frame", [a + R, y0, zf - DOOR, b - R, y0 + R, zf], { door: true }));
-      out.push(bx(`${name}_frame_t`, "frame", [a + R, y1 - R, zf - DOOR, b - R, y1, zf], { door: true }));
-      out.push(bx(`${name}_glass`, "glass", [a + R, y0 + R, zf - DOOR / 2 - 2, b - R, y1 - R, zf - DOOR / 2 + 2], { door: true }));
-    } else {
+    if (!framedLeaf(cab, out, name, a, b, y0, y1, zf - DOOR, zf, { door: true }, glass)) {
       out.push(bx(name, "front", [a, y0, zf - DOOR, b, y1, zf], { door: true }));
     }
     // 손잡이는 여는 쪽 끝: 한 짝이면 오른쪽, 두 짝이면 가운데 쪽
@@ -341,14 +348,7 @@ function fronts(cab, out, style, x0, x1, y0, y1, zf, { pre = "", n = 1, drawers 
     // 한 짝: 경첩 쪽(hinge) 반대편에 손잡이. 두 짝 이상: 가운데 쪽
     const side = k === 1 ? (hinge === "l" ? "l" : "r") : i < k / 2 ? "l" : "r";
     const meta = { door: true, open: "door", hinge: side, dir };
-    if (glass) {
-      const R = cab.parts?.frame_w ?? 22;
-      out.push(bx(`${name}_frame_l`, "frame", [a, y0, zA, a + R, y1, zB], meta));
-      out.push(bx(`${name}_frame_r`, "frame", [b - R, y0, zA, b, y1, zB], meta));
-      out.push(bx(`${name}_frame_b`, "frame", [a + R, y0, zA, b - R, y0 + R, zB], meta));
-      out.push(bx(`${name}_frame_t`, "frame", [a + R, y1 - R, zA, b - R, y1, zB], meta));
-      out.push(bx(`${name}_glass`, "glass", [a + R, y0 + R, (zA + zB) / 2 - 2, b - R, y1 - R, (zA + zB) / 2 + 2], meta));
-    } else {
+    if (!framedLeaf(cab, out, name, a, b, y0, y1, zA, zB, meta, glass)) {
       out.push(bx(name, "front", [a, y0, zA, b, y1, zB], meta));
     }
     const hx = horizontalHandle ? (a + b) / 2 : side === "l" ? b - 40 : a + 40;

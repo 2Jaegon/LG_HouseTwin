@@ -82,6 +82,21 @@ def _shelves(out, n, x0, x1, y0, y1, zb, zf, pre=""):
         out.append(_bx(f"{pre}shelf{i}", "shelf", [x0, y - 9, zb, x1, y + 9, zf]))
 
 
+def _framed_leaf(cab, out, name, a, b, y0, y1, za, zb, meta, glass):
+    # 웹 framedLeaf와 같은 시안 값. 전체 문 두께 18mm 안에서 중앙판만 들어간다.
+    shaker = cab.get("parts", {}).get("door_profile") == "shaker"
+    if not glass and not shaker:
+        return False
+    rw = min(50, (b-a)/4, (y1-y0)/4) if shaker else cab.get("parts", {}).get("frame_w", 22)
+    role, half, mid = ("front" if shaker else "frame"), (3 if shaker else 2), (za+zb)/2
+    for suffix, box in (("l", [a,y0,za,a+rw,y1,zb]), ("r", [b-rw,y0,za,b,y1,zb]),
+                        ("b", [a+rw,y0,za,b-rw,y0+rw,zb]), ("t", [a+rw,y1-rw,za,b-rw,y1,zb])):
+        out.append(_bx(name+"_frame_"+suffix, role, box, **meta))
+    out.append(_bx(name+("_panel" if shaker else "_glass"), "front" if shaker else "glass",
+                   [a+rw,y0+rw,mid-half,b-rw,y1-rw,mid+half], **meta))
+    return True
+
+
 def _fronts(cab, out, style, x0, x1, y0, y1, zf, *, pre="", n=1, drawers=3,
             handle_low=False, glass=False, legacy=False, direction=1, horizontal_handle=False):
     za, zb, zh = (zf - DOOR, zf, zf) if direction > 0 else (zf, zf + DOOR, zf + DOOR)
@@ -111,15 +126,7 @@ def _fronts(cab, out, style, x0, x1, y0, y1, zf, *, pre="", n=1, drawers=3,
         name = f"{pre}door{i + 1}"
         side = ("l" if cab.get("parts", {}).get("hinge") == "l" else "r") if k == 1 else ("l" if i < k / 2 else "r")
         meta = {"door": True} if legacy else {"door": True, "open": "door", "hinge": side, "dir": direction}
-        if glass:
-            rw = cab.get("parts", {}).get("frame_w", 22)
-            for suffix, box in (("l", [a, y0, za, a + rw, y1, zb]), ("r", [b - rw, y0, za, b, y1, zb]),
-                                ("b", [a + rw, y0, za, b - rw, y0 + rw, zb]),
-                                ("t", [a + rw, y1 - rw, za, b - rw, y1, zb])):
-                out.append(_bx(name + "_frame_" + suffix, "frame", box, **meta))
-            out.append(_bx(name + "_glass", "glass", [a + rw, y0 + rw, (za + zb) / 2 - 2,
-                                                        b - rw, y1 - rw, (za + zb) / 2 + 2], **meta))
-        else:
+        if not _framed_leaf(cab, out, name, a, b, y0, y1, za, zb, meta, glass):
             out.append(_bx(name, "front", [a, y0, za, b, y1, zb], **meta))
         right = (k == 1 or i < k / 2) if legacy else side == "l"
         hx = (a + b) / 2 if horizontal_handle else b - 40 if right else a + 40
