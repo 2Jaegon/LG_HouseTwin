@@ -33,6 +33,18 @@ export function centroid(poly) {
   return [poly.reduce((a, p) => a + p[0], 0) / n, poly.reduce((a, p) => a + p[1], 0) / n];
 }
 
+/** 영역 이름표 자리. 가운데가 영역 밖(ㄷ·ㄱ자처럼 오목한 곳)이면 가운데 높이의 가로줄에서 영역 안 가장 긴 구간 가운데 */
+export function labelAt(poly) {
+  const c = centroid(poly);
+  if (inPoly(c, poly)) return c;
+  const xs = [];
+  poly.forEach(([ax, ay], i) => { const [bx, by] = poly[(i + 1) % poly.length]; if ((ay > c[1]) !== (by > c[1])) xs.push(ax + ((c[1] - ay) * (bx - ax)) / (by - ay)); });
+  xs.sort((a, b) => a - b);
+  let best = null;
+  for (let i = 0; i + 1 < xs.length; i += 2) if (!best || xs[i + 1] - xs[i] > best[1] - best[0]) best = [xs[i], xs[i + 1]];
+  return best ? [(best[0] + best[1]) / 2, c[1]] : c;
+}
+
 /** 점을 찍는 중인 영역: 첫 점 가까이(tol m)를 누르면 닫는다. 꼭짓점 3개 이상일 때만 */
 export const closesAt = (pts, at, tol = 0.3) => pts.length >= 3 && Math.hypot(at[0] - pts[0][0], at[1] - pts[0][1]) <= tol;
 

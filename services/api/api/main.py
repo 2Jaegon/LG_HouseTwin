@@ -470,6 +470,7 @@ class ZoneIn(BaseModel):
     polygon_m: list[tuple[float, float]] = Field(min_length=3, max_length=64)
     wall_ids: Optional[list[str]] = None
     name: Optional[str] = None
+    replace_overlap: bool = False  # 겹친 기존 영역에서 그 자리를 떼고 남은 곳은 '기타'로 (직접 그린 영역)
 
 
 class ZonePatch(BaseModel):
@@ -756,7 +757,7 @@ def list_zones(pid: str, s: Service = S):
 
 @app.post("/api/projects/{pid}/zones", status_code=201)
 def create_zone(pid: str, body: ZoneIn, s: Service = S):
-    return s.create_zone(pid, body.purpose, body.polygon_m, body.wall_ids, body.name)
+    return s.create_zone(pid, body.purpose, body.polygon_m, body.wall_ids, body.name, body.replace_overlap)
 
 
 @app.post("/api/projects/{pid}/zones/from-rooms")
@@ -772,6 +773,12 @@ def patch_zone(pid: str, zid: str, body: ZonePatch, s: Service = S):
 @app.delete("/api/projects/{pid}/zones/{zid}", status_code=204)
 def delete_zone(pid: str, zid: str, s: Service = S):
     s.delete_zone(pid, zid)
+
+
+@app.post("/api/projects/{pid}/zones/{zid}/undo-create")
+def undo_create_zone(pid: str, zid: str, s: Service = S):
+    s.undo_create_zone(pid, zid)
+    return {"ok": True}
 
 
 @app.post("/api/projects/{pid}/zones/{zid}/restore")
