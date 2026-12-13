@@ -56,6 +56,43 @@ export function fitFurniture(tmpl, ref, size) {
   return g;
 }
 
+/** 방문 모델(door.glb): fitFurniture로 맞춘 뒤 문짝 판(leaf)과 문짝에 단 부품(leaf_*)을 다시 맞춘다.
+ *  fitFurniture는 부품마다 모델 바깥 모서리를 따라가서, 깊이가 기준보다 크면 가운데보다 뒤에 있는 뒤 레버가 문틀 뒷면을 따라가
+ *  문짝에서 떨어지고(문을 열면 손잡이가 허공에 뜬다), 폭이 다르면 문짝이 문틀 턱에 파고든다.
+ *  문짝 판은 문틀과의 틈을 그대로 두고 늘리고, 문짝 부품은 모델 대신 문짝 판을 기준 상자로 rig를 적용한다 (판·손잡이·경첩이 한 덩어리) */
+export function fitDoor(tmpl, ref, size) {
+  const g = fitFurniture(tmpl, ref, size), src = new Map();
+  tmpl.traverse((o) => { if (o.isMesh) src.set(o.name, o); });
+  const slab = g.getObjectByName("leaf"), slab0 = src.get("leaf");
+  if (!slab?.isMesh || !slab0) return g;
+  const R = [ref.w, ref.h, ref.d], T = [size.x, size.y, size.z], AX = ["x", "y", "z"];
+  const span = (o) => { // 부모 안에서 본 가운데와 반 크기
+    o.geometry.computeBoundingBox();
+    const b = o.geometry.boundingBox, mid = b.getCenter(new THREE.Vector3());
+    return { mid, c: mid.clone().multiply(o.scale).add(o.position), h: b.getSize(new THREE.Vector3()).multiply(o.scale).multiplyScalar(0.5) };
+  };
+  const s0 = span(slab0), rig = slab0.userData.rig || "sss";
+  AX.forEach((ax, i) => {
+    if (rig[i] !== "s") return;
+    const lo = (L) => (i === 1 ? 0 : -L / 2), hi = (L) => (i === 1 ? L : L / 2);
+    const a = s0.c[ax] - s0.h[ax] + lo(T[i]) - lo(R[i]), b = s0.c[ax] + s0.h[ax] + hi(T[i]) - hi(R[i]);
+    slab.scale[ax] = slab0.scale[ax] * (b - a) / (2 * s0.h[ax]);
+    slab.position[ax] = (a + b) / 2 - s0.mid[ax] * slab.scale[ax];
+  });
+  const s1 = span(slab);
+  g.traverse((o) => {
+    if (!o.isMesh || !o.name.startsWith("leaf_") || !src.has(o.name)) return;
+    const t = src.get(o.name), p = span(t), r = t.userData.rig || "sss";
+    AX.forEach((ax, i) => {
+      const d = p.c[ax] - s0.c[ax], k = s1.h[ax] / s0.h[ax];
+      if (r[i] === "s") o.scale[ax] = t.scale[ax] * k;
+      const c = r[i] === "e" ? s1.c[ax] + (Math.sign(d) || 1) * (s1.h[ax] - (s0.h[ax] - Math.abs(d))) : s1.c[ax] + d * k;
+      o.position[ax] = c - p.mid[ax] * o.scale[ax];
+    });
+  });
+  return g;
+}
+
 // 폭 방향으로 같은 간격으로 늘어선 부품(파티션 살 slat0, slat1 …): 늘리면 간격은 그대로 두고 개수를 늘린다
 const ROW = /^(slat)\d+$/;
 function repeatRows(g, refW, w) {
@@ -592,7 +629,7 @@ const SLIDE_OPEN = 0.92; // 미닫이 문짝이 다 열렸을 때 제 폭의 이
  *  미닫이문(walk.js isSliding)은 반 폭 문짝 두 장을 앞뒤 레일에 가운데가 겹치게 세운다. 돌지 않고 벽 줄을 따라 제 끝 쪽으로 비켜난다 (slide = 비켜나는 길이. 옆 벽이 있는 만큼만: walk.js slideReach) */
 export function fittedOpening(o, t, roomMid, house, doors) {
   const s = o.scale, depth = Math.max(t.ref.d, s.z + 0.04), isDoor = o.userData.kind === "door";
-  const g = fitFurniture(t.scene, t.ref, new THREE.Vector3(s.x, s.y, depth));
+  const g = (isDoor ? fitDoor : fitFurniture)(t.scene, t.ref, new THREE.Vector3(s.x, s.y, depth));
   const q = o.quaternion.clone(), front = new THREE.Vector3(0, 0, 1).applyQuaternion(q);
   const along = new THREE.Vector3(1, 0, 0).applyQuaternion(o.quaternion); // 벽 start → end (glb.py yaw)
   // 경첩 끝과 열리는 쪽은 walk.js doorHang 하나로 정한다: 도면에서 읽은 값(glb.py extras의 hinge·swing)은 그대로,
@@ -661,7 +698,15 @@ export function fittedOpening(o, t, roomMid, house, doors) {
       k = Math.min(1, k + SLIDE_LAP_M / 2 / full);
       pivot.position.z += (i === 1 ? -1 : 1) * SLIDE_TRACK_M;
     }
-    meshes.forEach((m) => { m.scale.x = k; m.position.set(-box.min.x * k, 0, -box.max.z); pivot.add(m); });
+    meshes.forEach((m) => {
+      if (!slab.length || m.material.name === "door_leaf") m.scale.x = k, m.position.set(-box.min.x * k, 0, -box.max.z);
+      else { // 손잡이·경첩은 문짝 폭을 줄여도 찌그러뜨리지 않고, 가까운 문짝 끝에서 같은 거리에 둔다
+        m.geometry.computeBoundingBox();
+        const right = m.geometry.boundingBox.getCenter(new THREE.Vector3()).x > (box.min.x + box.max.x) / 2;
+        m.position.set(right ? k * (box.max.x - box.min.x) - box.max.x : -box.min.x, 0, -box.max.z);
+      }
+      pivot.add(m);
+    });
     let hold = pivot;
     if (i === 1) { hold = new THREE.Group(); hold.scale.x = -1; hold.add(pivot); }
     root.add(hold);
