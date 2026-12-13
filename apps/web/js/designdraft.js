@@ -5,6 +5,8 @@
 import { addSku, invalidateFlow, locationReady, planSkus, reuseIds, setScope, setWall, setWallRange, setZone } from "./planflow.js";
 import { recommendationsHtml } from "./kitchenrecommendations.js";
 import { mergeApplianceSeeds } from "./applianceentry.js";
+import { areaDraftOf, restoreAreaDraft, selectDesignZone, clearDesignZone, designRegionToken, zoneMeasurements } from './areadesign.js';
+export { selectDesignZone, designRegionToken, designZoneAt, designWallOverlaps } from './areadesign.js';
 
 export { planSkus, reuseIds };
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -62,14 +64,15 @@ export function priceSplit(fs, h) {
 
 /** 하우니에 보낼 지금 초안 요약 (아는 것은 다시 묻지 않게) */
 export function designSummary(fs) {
-  return { scope: fs.scope || null, skus: [...fs.skus], existing: Object.keys(fs.existing || {}).length, categories: [...(fs.wanted || [])],
-    construction: fs.construction || null, priority: fs.priority || null, finish: [...(fs.finish || [])], skipped: [...(fs.skipped || [])], asked: fs.asked || null };
+  return { ...(fs.areaFirst?{area_first:true,zone_id:fs.zone?.zone_id||null,zone_name:fs.zone?.name||null,zone_purpose:fs.zone?.purpose||null,zones:(fs.zones||[]).map(z=>({zone_id:z.zone_id,name:z.name||'',purpose:z.purpose})),no_appliances:!!fs.no_appliances,needs_wall:!!fs.needs_wall,interests:[...(fs.interests||[])]}:{}),scope: fs.scope || null, skus: [...fs.skus], existing: Object.keys(fs.existing || {}).length, categories: [...(fs.wanted || [])],
+    construction: fs.construction || null, priority: fs.priority || null, finish: fs.finish?.length?[...fs.finish]:Object.values(fs.selected_finishes||{}).map(v=>v.tone).filter(Boolean), skipped: [...(fs.skipped || [])], asked: fs.asked || null };
 }
 
 function resetDraft(fs) {
   setScope(fs, null);
+  if(fs.hauni){fs.areaFirst=true;fs.legacyWall=false;}
   Object.assign(fs, { skus: [], existing: {}, wanted: [], construction: null, priority: null, finish: [], skipped: [], budget_krw: null,
-    detail: null, pickMode: null, asked: null, zone: undefined });
+    detail: null, pickMode: null, asked: null, zone: undefined,areaDrafts:{},regionEpoch:(fs.regionEpoch||0)+1 });
   invalidateFlow(fs);
 }
 
@@ -77,13 +80,19 @@ function resetDraft(fs) {
  *  돌려줌 {changed:[항목], kept:[항목], actions:['preview'|'recommend']} */
 export function applyPatch(fs, patch = {}, sentRev = 0, h = {}) {
   const changed = [], kept = [], actions = [];
+  if(h.sentRegion!==undefined&&h.sentRegion!==designRegionToken(fs))return {changed,kept:['zone'],actions};
   const stale = (f) => (fs.touched?.[f] || 0) > sentRev;
   const set = (f, v) => { if (stale(f)) kept.push(f); else if (JSON.stringify(fs[f] ?? null) !== JSON.stringify(v)) { fs[f] = v; changed.push(f); } };
   if (patch.reset) {
     if (Object.values(fs.touched || {}).some((r) => r > sentRev)) kept.push("reset");
     else { resetDraft(fs); changed.push("reset"); }
   }
-  if (patch.scope) { if (stale("scope")) kept.push("scope"); else if (setScope(fs, patch.scope)) changed.push("scope"); }
+  if(fs.areaFirst&&Object.hasOwn(patch,'zone_id')){const zone=(h.zones?.()||fs.zones||[]).find(z=>z.zone_id===patch.zone_id);if(stale('zone'))kept.push('zone');else if(patch.zone_id===null){clearDesignZone(fs);changed.push('zone');}else if(zone&&selectDesignZone(fs,zone))changed.push('zone');}
+  if (patch.scope&&!fs.areaFirst) { if (stale("scope")) kept.push("scope"); else if (setScope(fs, patch.scope)) changed.push("scope"); }
+  if(fs.areaFirst&&patch.no_appliances!==undefined){set('no_appliances',!!patch.no_appliances);if(patch.no_appliances&&!stale('skus')){fs.skus=[];fs.pickMode='none';changed.push('skus');}else if(!patch.no_appliances&&fs.pickMode==='none')fs.pickMode='recommend';}
+  if(fs.areaFirst&&patch.keep_existing&&!stale('existing')){for(const a of h.existingList?.().target||[])setExisting(fs,a,true,'keep');if(fs.no_appliances)fs.pickMode='keep';changed.push('existing');}
+  if(fs.areaFirst&&patch.interests)set('interests',[...patch.interests]);
+  if(fs.areaFirst&&patch.needs_wall!==undefined)set('needs_wall',!!patch.needs_wall);
   if (patch.categories?.length) {
     fs.wanted = [...new Set([...(fs.wanted || []), ...patch.categories.filter((c) => CAT_KO[c])])];
     if (!stale("cat") && CAT_KO[patch.categories[0]]) fs.cat = patch.categories[0];
@@ -106,6 +115,7 @@ export function applyPatch(fs, patch = {}, sentRev = 0, h = {}) {
 
 /** 저장할 초안 (프로젝트마다 하나. 명시적으로 '처음부터'를 누를 때만 지운다) */
 export function draftOf(fs) {
+  if(fs.areaFirst)return areaDraftOf(fs);
   return { v: 1, scope: fs.scope || null, zone_id: fs.zone?.zone_id || null, wall_id: fs.wall_id || null, wall_range_mm: fs.wall_range_mm || null,
     skus: [...fs.skus], existing: { ...(fs.existing || {}) }, wanted: [...(fs.wanted || [])], construction: fs.construction || null,
     priority: fs.priority || null, finish: [...(fs.finish || [])], skipped: [...(fs.skipped || [])], budget_krw: fs.budget_krw || null, pickMode: fs.pickMode || null };
@@ -113,7 +123,9 @@ export function draftOf(fs) {
 
 /** 저장한 초안 되살리기. zones: 주방 영역들 (저장한 영역만 고른다, 추측하지 않는다). alive(id): 아직 놓여 있는 가전인지 */
 export function restoreDraft(fs, saved, { zones = [], alive = () => true } = {}) {
+  if(saved?.v===2){const ok=restoreAreaDraft(fs,saved,zones);fs.existing=Object.fromEntries(Object.entries(fs.existing||{}).filter(([id])=>alive(id)));return ok;}
   if (!saved || saved.v !== 1) return false;
+  if(saved.scope==='wall'){fs.areaFirst=false;fs.legacyWall=true;}
   if (["kitchen", "wall"].includes(saved.scope)) setScope(fs, saved.scope);
   if (saved.scope === "kitchen" && saved.zone_id) { const z = zones.find((x) => x.zone_id === saved.zone_id); if (z) setZone(fs, z); }
   if (saved.scope === "wall" && saved.wall_id) { setWall(fs, saved.wall_id); if (saved.wall_range_mm) setWallRange(fs, saved.wall_range_mm); }
@@ -128,6 +140,7 @@ export function restoreDraft(fs, saved, { zones = [], alive = () => true } = {})
 /** 아직 정하지 않았거나 현장에서 확인할 것 */
 function checks(fs) {
   const out = [];
+  if(fs.areaFirst){if(!fs.zone?.zone_id)out.push('설계할 영역을 골라 주세요');if(fs.construction==='utilities'&&fs.zone?.purpose==='kitchen')out.push('전기·급배수 변경은 현장 확인이 필요해요');return out;}
   if (!fs.scope) out.push("설계할 공간을 골라 주세요");
   else if (fs.scope === "kitchen" && !fs.zone?.zone_id) out.push("주방 영역을 골라 주세요");
   else if (fs.scope === "wall" && !fs.wall_id) out.push("꾸밀 벽을 3D에서 눌러 주세요");
@@ -139,6 +152,7 @@ function checks(fs) {
 }
 
 function placeText(fs, h) {
+  if(fs.areaFirst)return fs.zone?`${esc(fs.zone.name||fs.zone.purpose)} · ${esc(zoneMeasurements(fs.zone))}`:'아직 정하지 않았어요';
   if (!fs.scope) return "아직 정하지 않았어요";
   if (fs.scope === "kitchen") return `주방 전체${fs.zone?.zone_id ? ` · ${esc(fs.zone.name || "주방 영역")}` : ""}`;
   return `벽 한 면${fs.wall_id ? ` · 벽 ${h.wallNo?.(fs.wall_id) || "?"}` : ""}${fs.wall_range_mm ? ` · ${fs.wall_range_mm.map((n) => Math.round(n).toLocaleString("ko-KR")).join("–")} mm` : ""}`;
@@ -151,14 +165,17 @@ export function designPanelHtml(fs, h) {
   const news = [...new Set(fs.skus)];
   const row = (t, v) => `<div><dt>${t}</dt><dd>${v}</dd></div>`;
   const cs = checks(fs);
+  const kitchen=!fs.areaFirst||fs.zone?.purpose==='kitchen',furniture=h.areaExisting?.()||[];
   const mine = `<section class="hd-mine" aria-label="내 설계"><header><b>내 설계</b><button type="button" class="link" data-hd-reset>처음부터</button></header><dl>
     ${row("공간", placeText(fs, h))}
     ${fs.wanted?.length ? row("찾는 가전", esc(fs.wanted.map((c) => CAT_KO[c] || c).join(" · "))) : ""}
     ${ex.length ? row("기존 가전", `<ul>${ex.map(([, e]) => `<li>${esc(h.nameOf?.(e.sku) || e.sku)} <small>${MODE_KO[e.mode]}</small></li>`).join("")}</ul><small>이미 있는 가전이라 구매 금액에 넣지 않아요</small>`) : ""}
-    ${row("새로 살 가전", news.length ? `<ul>${news.map((s) => `<li>${esc(h.nameOf?.(s) || s)} ${fs.skus.filter((x) => x === s).length}대${Number.isFinite(h.price?.(s)) ? ` <small>${won(h.price(s))}</small>` : ""}</li>`).join("")}</ul><small>합계 ${won(price.total)}${price.unknown ? ` · 가격 확인 필요 ${price.unknown}대` : ""}</small>` : "없음")}
-    ${row("공사 범위", fs.construction ? CONSTRUCTION.find(([k]) => k === fs.construction)[1] : "정하지 않음")}
+    ${furniture.length?row('유지할 가전·가구',`${furniture.length}개 · 현재 자리 유지`):''}
+    ${fs.interests?.length?row('추가·변경할 항목',esc(fs.interests.map(k=>({sofa:'소파',tv_storage:'TV장',storage:'수납',lighting:'조명',finishes:'마감',bed:'침대',desk:'책상',wardrobe:'옷장'}[k]||k)).join(' · '))):''}
+    ${kitchen?row("새로 살 가전", news.length ? `<ul>${news.map((s) => `<li>${esc(h.nameOf?.(s) || s)} ${fs.skus.filter((x) => x === s).length}대${Number.isFinite(h.price?.(s)) ? ` <small>${won(h.price(s))}</small>` : ""}</li>`).join("")}</ul><small>합계 ${won(price.total)}${price.unknown ? ` · 가격 확인 필요 ${price.unknown}대` : ""}</small>` : "없음"):''}
+    ${kitchen?row("공사 범위", fs.construction ? CONSTRUCTION.find(([k]) => k === fs.construction)[1] : "정하지 않음"):''}
     ${row("먼저 볼 것", fs.priority ? PRIORITY.find(([k]) => k === fs.priority)[1] : "정하지 않음")}
-    ${row("색·마감", fs.finish?.length ? esc(fs.finish.join(" · ")) : "정하지 않음")}
+    ${row("색·마감", fs.finish?.length ? esc(fs.finish.join(" · ")) : Object.keys(fs.selected_finishes||{}).length?esc(Object.entries(fs.selected_finishes).map(([kind,v])=>`${kind==='wall'?'벽지':'바닥'} ${h.areaFinishes?.().find(f=>f.id===v.id)?.tones?.find(t=>t.hex===v.tone)?.name||v.tone}`).join(' · ')):"정하지 않음")}
     ${fs.budget_krw ? row("예산", won(fs.budget_krw)) : ""}
   </dl>${cs.length ? `<div class="hd-check"><b>확인 필요</b><ul>${cs.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}</section>`;
   return mine + (fs.detail ? detailHtml(fs, h, fs.detail) : "");
@@ -191,6 +208,7 @@ const recLine = (r) => (r.reasons || []).map((x) => (typeof x === "string" ? x :
 /** 가전 단계: 이미 놓은 가전 고르기(유지·이동) + 추천받기 / 직접 고르기 + 담은 가전. h.existingList() → existingAppliances 결과 */
 export function designAppsHtml(fs, h, manual = "") {
   const list = h.existingList?.() || { target: [], other: [], unverified: [] };
+  if(fs.areaFirst)list.other=[];
   const exItem = (a) => {
     const on = fs.existing?.[a.id];
     return `<li><label><input type="checkbox" data-hd-existing="${esc(a.id)}" data-sku="${esc(a.sku)}"${on ? " checked" : ""}> ${esc(h.nameOf?.(a.sku) || a.sku)} <small>${esc(a.sku)}${a.in_cab ? " · 장 안" : ""}</small></label>${on ? `<select data-hd-move="${esc(a.id)}" aria-label="${esc(a.sku)} 자리">${Object.entries(MODE_KO).map(([k, t]) => `<option value="${k}"${on.mode === k ? " selected" : ""}>${t}</option>`).join("")}</select>` : ""}</li>`;
@@ -199,7 +217,7 @@ export function designAppsHtml(fs, h, manual = "") {
     ${list.target.length ? `<ul>${list.target.map(exItem).join("")}</ul>` : '<p class="hint-sm">이 공간에 놓은 가전은 없어요</p>'}
     ${list.other.length ? `<details><summary>다른 공간의 가전 ${list.other.length}개</summary><ul>${list.other.map(exItem).join("")}</ul></details>` : ""}
     ${list.unverified.length ? `<p class="hint-sm">스캔에서 찾은 가전 ${list.unverified.length}개 (${esc([...new Set(list.unverified.map((u) => CAT_KO[u.category] || "가전"))].join("·"))})는 모델을 확인하지 못해 설계에 쓰지 않아요.</p>` : ""}</div>` : "";
-  const modes = `<div class="hd-modes" role="group" aria-label="가전 고르는 방법">${[["recommend", "우리 집에 맞는 가전 추천"], ["manual", "내가 직접 모델 고르기"]].map(([k, t]) => `<button type="button" class="${fs.pickMode === k ? "primary" : "ghost"} small" data-hd-pickmode="${k}" aria-pressed="${fs.pickMode === k}">${t}</button>`).join("")}</div>`;
+  const modes = `<div class="hd-modes" role="group" aria-label="가전 고르는 방법">${[...(fs.areaFirst?[["keep","기존 가전 유지"]]:[]),["recommend", "우리 집에 맞는 가전 추천"], ["manual", "내가 직접 모델 고르기"],...(fs.areaFirst?[["none","가전 없이 가구·마감만"]]:[])].map(([k, t]) => `<button type="button" class="${fs.pickMode === k ? "primary" : "ghost"} small" data-hd-pickmode="${k}" aria-pressed="${fs.pickMode === k}">${t}</button>`).join("")}</div>`;
   const cats = fs.wanted?.length ? fs.wanted : DESIGN_CATS.map(([c]) => c);
   const recs = fs.pickMode !== "recommend" ? "" : !locationReady(fs) ? '<p class="hint-sm">공간을 고르면 그 공간의 크기·설치 방식에 맞춰 추천해요.</p>'
     : `${recommendationsHtml(fs)}<p class="hint-sm">주방 크기·벽 치수·설치 방식을 먼저 보고, 가구원 수는 용량 참고로만 써요. 모르면 건너뛰어도 돼요.</p>${fs.recommendationsLoading ? "" : cats.map((c) => {

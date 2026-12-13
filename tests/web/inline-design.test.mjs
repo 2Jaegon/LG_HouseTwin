@@ -90,3 +90,9 @@ for(const hit of [null,{type:'placement',id:'win'},{type:'object',id:'scanned-ta
   fn({target:{closest:s=>hit?.type==='placement'&&s==='[data-pl]'?{dataset:{pl:hit.id}}:hit?.type==='object'&&s==='[data-obj]'?{dataset:{obj:hit.id}}:null}});
   assert.deepEqual(JSON.parse(JSON.stringify(picked)),[hit?.type==='placement'?hit:{}]);assert.equal(lights.length,0);assert.equal(scope.drag,null);
 });
+test('평면도에서 하우니 영역을 누르면 가구 드래그 대신 같은 영역 선택 창구를 호출한다',()=>{
+ const begin=source.indexOf('svg.onpointerdown = (e) => {'),end=source.indexOf('\n  svg.onpointermove',begin),picked=[];
+ const scope={pv:{toWorld:()=>[6,5]},curtainArm:null,lightArm:null,runEd:{picking:()=>false,pickZoneAt:p=>{picked.push(p);return true;}},svg:{},floorAction:()=>{throw Error('기존 편집까지 전달됨');}};
+ const fn=vm.runInNewContext('('+source.slice(begin+'svg.onpointerdown = '.length,end).trim().replace(/;$/,'')+')',scope);
+ fn({target:{closest:()=>null}});assert.deepEqual(JSON.parse(JSON.stringify(picked)),[[6,5]]);
+});

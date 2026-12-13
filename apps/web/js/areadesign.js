@@ -1,0 +1,104 @@
+// 영역 ID가 하우니 초안의 경계다. 배치·설치 판정과 적용은 서버가 계산한다.
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const copy=v=>JSON.parse(JSON.stringify(v));
+const fields=['scope','wall_id','wall_range_mm','walls','skus','existing','wanted','construction','priority','finish','skipped','budget_krw','pickMode','reference_id','style_label','clear','no_appliances','interests','selected_finishes','island_functions','island_seating','island_shapes','dining_mode','dining_seats','display_tall','hood_style','needs_wall'];
+const defaults={scope:null,wall_id:null,wall_range_mm:null,walls:null,skus:[],existing:{},wanted:[],construction:null,priority:null,finish:[],skipped:[],budget_krw:null,pickMode:null,reference_id:null,style_label:null,clear:[],no_appliances:false,interests:[],selected_finishes:{},island_functions:['storage','sink','cooktop','mixed'],island_seating:0,island_shapes:null,dining_mode:'separate',dining_seats:2,display_tall:'prefer',hood_style:'hidden',needs_wall:false};
+const snapshot=fs=>Object.fromEntries(fields.filter(k=>fs[k]!==undefined).map(k=>[k,copy(fs[k])]));
+export const validDesignZones=zones=>(zones||[]).filter(z=>z.zone_id&&z.polygon_m?.length>=3&&z.polygon_m.every(p=>p.length===2&&p.every(Number.isFinite)));
+export const designRegionToken=fs=>JSON.stringify([fs.zone?.zone_id||null,fs.zone?.polygon_m||null,fs.regionEpoch||0,fs.scope==='wall'?[fs.wall_id,fs.wall_range_mm]:null]);
+const reset=fs=>Object.assign(fs,{plans:null,previewId:null,error:null,busy:false,status:null,areaPreview:null,areaBusy:false,areaError:null,area:null,ka:null,detail:null,site:undefined,siteDirty:false,siteSaving:false,contextKey:null,planning_context:null,recommendation_key:null,recommendations:[],recommendationsLoading:false,pickingBaseWall:false,zonePickError:null,asked:null,recommendation_seq:(fs.recommendation_seq||0)+1,requestSeq:(fs.requestSeq||0)+1,
+ siteLoading:false,contextLoading:false,referencesLoading:false,wallRangeLoading:false,zoneLoading:false,siteError:null,contextError:null,referenceError:null,wallRangeError:null,zoneError:null,recommendationError:null,wallOptions:[]});
+export function selectDesignZone(fs,zone){
+ if(!validDesignZones([zone]).length)return false;
+ if(fs.zone?.zone_id===zone.zone_id&&JSON.stringify(fs.zone.polygon_m)===JSON.stringify(zone.polygon_m))return false;
+ const drafts={...(fs.areaDrafts||{})};if(fs.zone?.zone_id)drafts[fs.zone.zone_id]=snapshot(fs);
+ Object.assign(fs,copy(defaults),copy(drafts[zone.zone_id]||{}));
+ fs.areaDrafts=drafts;fs.areaFirst=true;fs.legacyWall=false;fs.zone=copy(zone);
+ fs.scope=zone.purpose==='kitchen'?'kitchen':'space';fs.wall_id=null;fs.wall_range_mm=null;
+ fs.regionEpoch=(fs.regionEpoch||0)+1;fs.draftRev=(fs.draftRev||0)+1;
+ fs.touched={...(fs.touched||{}),zone:fs.draftRev,scope:fs.draftRev};reset(fs);return true;
+}
+export function clearDesignZone(fs){
+ const regions={...(fs.areaDrafts||{})};if(fs.zone?.zone_id)regions[fs.zone.zone_id]=snapshot(fs);
+ Object.assign(fs,copy(defaults),{zone:null,areaDrafts:regions,regionEpoch:(fs.regionEpoch||0)+1,draftRev:(fs.draftRev||0)+1});
+ fs.touched={...(fs.touched||{}),zone:fs.draftRev,scope:fs.draftRev};reset(fs);
+}
+export function areaDraftOf(fs){
+ const regions=copy(fs.areaDrafts||{});if(fs.zone?.zone_id)regions[fs.zone.zone_id]=snapshot(fs);
+ return {v:2,area_first:true,zone_id:fs.zone?.zone_id||null,regions};
+}
+export function restoreAreaDraft(fs,saved,zones){
+ if(saved?.v!==2||saved.area_first!==true)return false;
+ const valid=validDesignZones(zones);fs.areaFirst=true;fs.areaDrafts=Object.fromEntries(valid.filter(z=>saved.regions?.[z.zone_id]).map(z=>[z.zone_id,Object.fromEntries(fields.filter(k=>saved.regions[z.zone_id][k]!==undefined).map(k=>[k,copy(saved.regions[z.zone_id][k])]))]));
+ const zone=valid.find(z=>z.zone_id===saved.zone_id);if(zone)selectDesignZone(fs,zone);
+ return true;
+}
+// 공유 경계·겹치는 영역은 유일하지 않으므로 클릭으로 임의 선택하지 않는다.
+const contains=(poly,[x,y])=>{let inside=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+ const [ax,ay]=poly[j],[bx,by]=poly[i],cross=(x-ax)*(by-ay)-(y-ay)*(bx-ax);
+ if(Math.abs(cross)<1e-7&&x>=Math.min(ax,bx)-1e-7&&x<=Math.max(ax,bx)+1e-7&&y>=Math.min(ay,by)-1e-7&&y<=Math.max(ay,by)+1e-7)return true;
+ if((ay>y)!==(by>y)&&x<(bx-ax)*(y-ay)/(by-ay)+ax)inside=!inside;
+ }return inside;};
+export function designZoneAt(zones,point){if(!Array.isArray(point))return null;const hits=validDesignZones(zones).filter(z=>contains(z.polygon_m,point));return hits.length===1?hits[0]:null;}
+export function designWallOverlaps(zone,wall){
+ if(!validDesignZones([zone]).length||!wall?.start||!wall?.end)return false;
+ const a=wall.start,u=wall.end.map((v,i)=>v-a[i]),length=Math.hypot(...u);if(length<.05)return false;
+ const cross=(v,w)=>v[0]*w[1]-v[1]*w[0],poly=zone.polygon_m;
+ return [0,(wall.thickness_m||0)/2,-(wall.thickness_m||0)/2].some(offset=>{
+  const origin=[a[0]-u[1]/length*offset,a[1]+u[0]/length*offset],ts=[0,1];
+  for(let i=0;i<poly.length;i++){const c=poly[i],d=poly[(i+1)%poly.length],v=d.map((x,j)=>x-c[j]),ca=c.map((x,j)=>x-origin[j]),den=cross(u,v);
+   if(Math.abs(den)>1e-10){const t=cross(ca,v)/den,s=cross(ca,u)/den;if(t>0&&t<1&&s>=0&&s<=1)ts.push(t);}
+   else if(Math.abs(cross(ca,u))<1e-8)for(const p of [c,d]){const t=((p[0]-origin[0])*u[0]+(p[1]-origin[1])*u[1])/(length*length);if(t>0&&t<1)ts.push(t);}
+  }
+  ts.sort((x,y)=>x-y);return ts.slice(1).some((t,i)=>(t-ts[i])*length>.05&&contains(poly,origin.map((x,j)=>x+u[j]*(t+ts[i])/2)));
+ });
+}
+export const purposeLabel=p=>({kitchen:'주방',living:'거실',bedroom:'방',room:'방',utility:'다용도실',balcony:'발코니',bathroom:'욕실',study:'서재',dining:'영역'}[p]||'영역');
+export function designZoneLabel(zone,zones=[]){
+ const name=zone.name||purposeLabel(zone.purpose),same=zones.filter(z=>(z.name||purposeLabel(z.purpose))===name);
+ return same.length>1?`${name} ${same.findIndex(z=>z.zone_id===zone.zone_id)+1} · 도면 왼쪽 ${Math.min(...zone.polygon_m.map(p=>p[0])).toFixed(1)} m · 위쪽 ${Math.min(...zone.polygon_m.map(p=>p[1])).toFixed(1)} m`:name;
+}
+export function zoneMeasurements(z){
+ const p=z?.polygon_m;if(!p?.length)return '';
+ const xs=p.map(v=>v[0]),ys=p.map(v=>v[1]),area=Math.abs(p.reduce((s,a,i)=>{const b=p[(i+1)%p.length];return s+a[0]*b[1]-b[0]*a[1];},0))/2;
+ return `${Math.round((Math.max(...xs)-Math.min(...xs))*1000).toLocaleString('ko-KR')} × ${Math.round((Math.max(...ys)-Math.min(...ys))*1000).toLocaleString('ko-KR')} mm · ${(area/3.305785).toFixed(2)}평`;
+}
+export function areaChoiceHtml(fs){
+ const zones=validDesignZones(fs.zones),same=z=>zones.filter(x=>(x.name||purposeLabel(x.purpose))===(z.name||purposeLabel(z.purpose))).length>1;
+ return `<section class="pfl-step" data-panel-section="location"><h4>1. 어느 공간을 꾸밀까요?</h4>${fs.zones===undefined?'<p class="hint-sm">등록 영역을 읽는 중…</p>':zones.length?`<div class="pfl-scopes">${zones.map(z=>`<button type="button" class="pfl-scope${fs.zone?.zone_id===z.zone_id?' on':''}" data-hd-zone="${esc(z.zone_id)}" aria-pressed="${fs.zone?.zone_id===z.zone_id}"><b>${esc(z.name||purposeLabel(z.purpose))}</b><small>${same(z)?`도면 왼쪽 ${Math.min(...z.polygon_m.map(p=>p[0])).toFixed(1)} m · 위쪽 ${Math.min(...z.polygon_m.map(p=>p[1])).toFixed(1)} m<br>`:''}${esc(zoneMeasurements(z))}</small></button>`).join('')}</div><p class="hint-sm">도면에서 영역을 눌러도 고를 수 있어요. 한 번에 한 영역만 설계해요.</p>`:'<p>먼저 꾸밀 영역을 표시해 주세요.</p>'}${fs.zonePickError?`<p role="alert">${esc(fs.zonePickError)}</p>`:''}${fs.zoneError?`<p role="alert">${esc(fs.zoneError)}</p><button data-ka-retry>다시 읽기</button>`:''}<button type="button" class="ghost small" data-hd-mark-area>영역 표시하기</button>${fs.zone?.purpose==='kitchen'?`<button type="button" class="ghost small" data-hd-wall-pick>${fs.pickingBaseWall?'도면에서 기준 벽을 눌러 주세요':fs.walls?.length?'기준 벽 변경 (선택)':'기준 벽 추가 선택 (필요할 때만)'}</button>${fs.needs_wall?'<p>요청한 벽 고정 가구의 기준 벽을 선택 영역 안에서 골라 주세요.</p>':''}`:''}</section>`;
+}
+export function areaFinishHtml(fs,h){
+ const finishes=h.areaFinishes?.()||[];
+ return `<details class="pfl-step" data-panel-section="area-finishes"><summary>이 영역 색·마감</summary>${['wall','floor'].map(kind=>`<p>${kind==='wall'?'벽지':'바닥'}</p><div class="re-chips">${finishes.filter(f=>f.kind===kind).flatMap(f=>(f.tones||[]).map(t=>`<button type="button" class="ghost small${fs.selected_finishes?.[kind]?.id===f.id&&fs.selected_finishes?.[kind]?.tone===t.hex?' on':''}" data-hd-area-finish="${esc(f.id)}" data-kind="${kind}" data-tone="${esc(t.hex)}" aria-pressed="${fs.selected_finishes?.[kind]?.id===f.id&&fs.selected_finishes?.[kind]?.tone===t.hex}">${esc(t.name||f.label||f.id)}</button>`)).join('')||'<span class="hint-sm">사용 가능한 마감을 읽는 중이에요.</span>'}</div>`).join('')}${Object.keys(fs.selected_finishes||{}).length?'<button type="button" class="ghost" data-hd-area-preview="finishes">영역 마감 미리보기</button>':''}<p class="hint-sm">선택한 영역에만 적용해요. 구분해 칠할 수 없는 면은 제한을 알려 드려요.</p></details>`;
+}
+export function areaResultHtml(fs){
+ const p=fs.areaPreview;return `${fs.areaBusy?'<p role="status">선택 영역의 설치·배치를 확인하는 중…</p>':''}${fs.areaError?`<p class="pfl-err" role="alert">${esc(fs.areaError)}</p>`:''}${p?`<section class="pfl-step"><h4>미리보기</h4>${(p.notes||[]).map(n=>`<p>${esc(typeof n==='string'?n:n.label)}</p>`).join('')}<p>${p.installation_status==='fit'?'배치 조건 확인':'설치 확인 필요'}</p><button type="button" class="primary" data-hd-area-apply${fs.areaBusy?' disabled':''}>이 설계 적용</button><button type="button" class="ghost" data-hd-area-cancel>취소</button></section>`:''}`;
+}
+export function candidateDesignSpec(fs,candidate){
+ const spec={...candidate.spec};if(!fs.areaFirst||fs.scope!=='kitchen')return spec;
+ if(!fs.zone?.zone_id||spec.zone_id!==fs.zone.zone_id)throw new Error('선택 영역이 미리보기와 달라요. 배치안을 다시 만들어 주세요');
+ if(Object.keys(fs.selected_finishes||{}).length)spec.area_finishes=copy(fs.selected_finishes);
+ return spec;
+}
+export function areaChatQuestion(summary){
+ if(!summary?.zone_id)return '어느 공간을 꾸밀까요?';
+ if(summary.asked==='priority'&&!summary.priority)return '수납과 동선 중 어느 쪽이 더 중요해요?';
+ if(summary.asked==='finish'&&!summary.finish?.length)return '이 영역의 색·마감은 어떻게 할까요?';
+ if(summary.zone_purpose==='kitchen')return summary.no_appliances||summary.skus?.length||summary.existing?'가구·마감은 어떻게 바꿀까요?':'어떤 가전을 쓰실래요?';
+ return summary.interests?.length?'더 바꾸고 싶은 항목이 있나요?':'무엇을 바꾸고 싶으세요?';
+}
+export function areaChatChoices(summary){
+ if(summary.asked==='priority'&&!summary.priority)return [{label:'수납',say:'수납이 더 중요해요'},{label:'동선',say:'동선이 더 중요해요'},{label:'나중에',say:'나중에 확인할게요'}];
+ if(summary.asked==='finish'&&!summary.finish?.length)return [{label:'왼쪽에서 마감 고르기',action:'finishes'},{label:'현재 마감 유지',say:'마감은 나중에 확인할게요'}];
+ const p=summary?.zone_purpose;
+ if(p==='kitchen'&&(summary.no_appliances||summary.existing)&&!summary.skus?.length)return [{label:'가구 고르기',action:'browse',tab:'builtin'},{label:'마감 선택',action:'finishes'}];
+ if(p==='kitchen'&&summary.skus?.length)return [{label:'배치안 보기',say:'미리보기 만들어줘'},{label:'마감 선택',action:'finishes'}];
+ if(p==='kitchen')return [{label:'기존 가전 유지',say:'기존 가전을 유지할게요'},{label:'새 가전 추가',say:'새 가전을 추천해 줘'},{label:'가전 없이 가구·마감만',say:'가전 없이 가구와 마감만 바꿀게요'}];
+ const items=p==='living'?[['TV장','TV장을 추가할게요'],['소파','소파를 보고 싶어요'],['수납','수납을 추가할게요'],['조명·마감','조명과 마감을 바꿀게요']]:['bedroom','room','study'].includes(p)?[['침대','침대를 보고 싶어요'],['책상','책상을 추가할게요'],['옷장·수납','옷장과 수납을 보고 싶어요'],['마감','마감을 바꿀게요']]:[['수납','수납을 보고 싶어요'],['조명','조명을 보고 싶어요'],['마감','마감을 바꿀게요']];
+ return items.map(([label,say])=>({label,say}));
+}
+export function spaceFlowHtml(fs,h){
+ const living=fs.zone?.purpose==='living',bedroom=['bedroom','room','study'].includes(fs.zone?.purpose),items=living?[['sofa','소파'],['tv_storage','TV장'],['storage','수납'],['lighting','조명'],['finishes','마감']]:bedroom?[['bed','침대'],['desk','책상'],['wardrobe','옷장'],['storage','수납'],['finishes','마감']]:[['storage','수납'],['lighting','조명'],['finishes','마감']];
+ const existing=h.areaExisting?.()||[];
+ return `<section class="pfl-step"><h4>2. 무엇을 바꾸고 싶으세요?</h4><div class="re-chips">${items.map(([id,label])=>`<button type="button" class="ghost small" data-hd-interest="${id}" aria-pressed="${(fs.interests||[]).includes(id)}">${label}</button>`).join('')}</div><p class="hint-sm">기존 가구는 기본 유지해요. 필요한 항목만 골라 주세요.</p>${existing.length?`<details><summary>유지할 가전·가구 ${existing.length}개</summary><ul>${existing.map(x=>`<li>${esc(x.name||x.sku||x.id)}</li>`).join('')}</ul></details>`:''}${living&&fs.interests?.includes('tv_storage')?'<button type="button" class="primary" data-hd-area-preview="tv_storage">TV장 배치 미리보기</button>':''}<p class="hint-sm">${living?'TV장 자동 배치를 비교하거나 나머지 가구를 직접 배치할 수 있어요.':'이 공간 전용 자동 배치는 아직 지원하지 않아요. 등록된 가구를 골라 수동 배치해 주세요.'}</p><button type="button" class="ghost" data-hd-browse="furniture">가구 고르기 · 수동 배치</button>${living?'<button type="button" class="ghost small" data-hd-browse="decor">조명·소품 고르기</button>':''}</section>${areaFinishHtml(fs,h)}${areaResultHtml(fs)}`;
+}

@@ -131,6 +131,8 @@ def _said(patch: dict) -> str:
 def read_design_turn(text: str, draft: dict | None = None) -> dict:
     """draft: 지금 초안 요약 {scope, skus, existing(쓰기로 고른 기존 가전 수), categories, construction, priority, finish,
     skipped, asked(바로 전에 물은 것)}. 돌려줌: {patch, ask, message}. 집은 바꾸지 않는다."""
+    if (draft or {}).get("area_first"):
+        return read_area_turn(text, draft)
     d = dict(draft or {})
     patch = read_patch(text)
     asked = d.get("asked")
@@ -152,3 +154,106 @@ def read_design_turn(text: str, draft: dict | None = None) -> dict:
     question = ask["question"] if ask else ("" if patch.get("preview") else done)
     message = " ".join(x for x in (said, question) if x)
     return {"patch": patch, "ask": ask, "message": message or "알겠어요."}
+
+
+def read_area_turn(text: str, draft: dict) -> dict:
+    """등록된 영역을 한 곳만 고르는 설계 대화. 목록은 서비스가 검증해 준다."""
+    t = (text or "").strip()
+    zones = draft.get("zones") or []
+    def area_kind(z):
+        raw = z.get("purpose")
+        return raw if raw in ("kitchen", "living") else "bedroom" if raw in ("bedroom", "room", "study") else "other"
+    aliases = {"kitchen": r"주방|부엌|키친", "living": r"거실", "bedroom": r"침실|안방|아이\s*방|(?<!주)방(?!향|법|식)"}
+    named_kinds = {k for k, pat in aliases.items() if re.search(pat, t)}
+    by_id = [z for z in zones if re.search(r"(?<![\w-])" + re.escape(z["zone_id"]) + r"(?=$|[^\w-]|[을를이가은는](?:\s|$))", t)]
+    by_name = [z for z in zones if z.get("name") and (bool(re.search(r"(?<!주)방(?!향|법|식|금|문|송|전)", t)) if z["name"] == "방" else z["name"] in t)]
+    matched = by_id or by_name or [z for z in zones if area_kind(z) in named_kinds]
+    # A phrase naming two spaces never silently chooses one of them.
+    ambiguous = len(matched) > 1 or len(named_kinds) > 1
+    explicit = len(matched) == 1 and not ambiguous
+    selected_id = matched[0]["zone_id"] if explicit else draft.get("zone_id") if not ambiguous and not matched else None
+    selected = next((z for z in zones if z["zone_id"] == selected_id), None)
+    patch = read_patch(t)
+    patch.pop("scope", None)
+    if patch.get("reset"):
+        selected = None
+    if not selected:
+        if ambiguous or draft.get("zone_id"):
+            patch["zone_id"] = None
+        ask = {"key": "zone", "question": "어느 공간을 꾸밀까요?", "choices": [
+            {"label": f"{z.get('name') or z['purpose']} · {z['zone_id']}", "say": f"영역 {z['zone_id']}를 꾸밀게요", "zone_id": z["zone_id"]} for z in zones]}
+        msg = "영역 표시하기에서 꾸밀 공간을 먼저 표시해 주세요." if not zones else "도면에서 꾸밀 영역 한 곳을 선택해 주세요."
+        return {"patch": patch, "ask": ask, "message": f"어느 공간을 꾸밀까요? {msg}", "ambiguous": ambiguous}
+    purpose = area_kind(selected)
+    if explicit:
+        patch.update(zone_id=selected["zone_id"], zone_name=selected.get("name") or purpose, zone_purpose=selected.get("purpose"))
+        if purpose == "kitchen":
+            patch["scope"] = "kitchen"
+    needs_wall = bool(re.search(r"(이|그|저)\s*벽|벽\s*(에|쪽|면)|냉장고장|붙박이|상부장", t))
+    if needs_wall:
+        patch["needs_wall"] = True
+    if draft.get("asked") in ("priority", "finish", "interests") and LATER.search(t):
+        patch["skipped"] = [draft["asked"]]
+    no_apps = re.search(r"가전\s*(없이|없어|안\s*넣|빼고)|가구\s*만|가구\s*(와|랑|·|및)?\s*마감\s*만", t)
+    keep_apps = purpose == "kitchen" and re.search(r"(기존|현재|놓인|지금\s*(?:쓰는|놓인))\s*가전[^,.!?]{0,18}?(유지|그대로)", t)
+    if keep_apps:
+        patch["keep_existing"] = True
+    add_apps = re.search(r"추가|새로|새\s*(가전|모델)|추천|모델\s*(고르|선택)", t)
+    appliance_request = purpose == "kitchen" and (patch.get("categories") or patch.get("skus") or re.search(r"가전|모델", t))
+    if appliance_request and add_apps and (not no_apps or add_apps.start() > no_apps.end()):
+        patch["no_appliances"] = False
+    elif no_apps or keep_apps:
+        patch["no_appliances"] = True
+    interests = {"sofa": "소파", "tv_storage": r"TV장|티비장|TV\s*수납|거실장", "storage": "수납", "lighting": "조명",
+                 "finishes": "마감|벽지|바닥", "bed": "침대", "desk": "책상", "wardrobe": "옷장"}
+    # The first verb following each named item governs that item. This also
+    # covers shared clauses such as '소파와 TV장은 유지하고 조명만 추가'.
+    mentions = sorted((m.start(), m.end(), k) for k, word in interests.items() for m in re.finditer(word, t, re.I))
+    intents = {}
+    for start, end, key in mentions:
+        if any(a <= start and b >= end and (a, b) != (start, end) for a, b, _ in mentions):
+            continue  # 'TV 수납' is a TV unit, not another general storage unit.
+        tail = t[end:]
+        keep = re.search(r"유지|그대로|계속\s*(쓸|쓰)|바꾸지\s*(않|말)|교체하지\s*(않|말)|안\s*바꾸|안\s*바꿔", tail)
+        change = re.search(r"추가|교체|바꾸|바꿔|새로|넣|추천|보고|보여|고르", tail)
+        intents[key] = "keep" if keep and (not change or keep.start() <= change.start()) else "change"
+    kept = [k for k, action in intents.items() if action == "keep"]
+    chosen = [k for k, action in intents.items() if action == "change"]
+    if intents:
+        retained = [k for k in draft.get("interests") or [] if k not in kept] if kept else []
+        patch["interests"] = list(dict.fromkeys([*retained, *chosen]))
+    merged = {**draft, **patch}
+    merged["skipped"] = list(dict.fromkeys([*(draft.get("skipped") or []), *(patch.get("skipped") or [])]))
+    # Moving areas must not count the old area's appliances/interests as answers.
+    if explicit and selected["zone_id"] != draft.get("zone_id"):
+        merged = {**patch, "zone_id": selected["zone_id"]}
+    if purpose == "kitchen" and not (merged.get("no_appliances") or merged.get("skus") or merged.get("existing") or merged.get("categories")):
+        ask = {"key": "appliances", "question": "어떤 가전을 쓰실래요?", "choices": [
+            {"label": "기존 가전 유지", "say": "기존 가전을 유지할게요"},
+            {"label": "새 가전 추가", "say": "새 가전을 추천해 줘"},
+            {"label": "가전 없이 가구·마감만", "say": "가전 없이 가구와 마감만 바꿀게요"}]}
+    elif purpose != "kitchen" and not _known(merged, "interests"):
+        if purpose == "living":
+            names = [("TV장", "TV장을 추가할게요"), ("소파", "소파를 보고 싶어요"), ("수납", "수납을 보고 싶어요"), ("조명·마감", "조명과 마감을 바꿀게요")]
+        elif purpose == "bedroom":
+            names = [("침대", "침대를 보고 싶어요"), ("책상", "책상을 보고 싶어요"), ("옷장·수납", "옷장과 수납을 보고 싶어요"), ("마감", "마감을 바꿀게요")]
+        else:
+            names = [("가구·수납", "가구와 수납을 직접 고를게요"), ("조명", "조명을 직접 고를게요"), ("마감", "마감을 바꿀게요")]
+        ask = {"key": "interests", "question": "무엇을 바꾸고 싶으세요?", "choices": [{"label": a, "say": b} for a, b in names]}
+    else:
+        ask = None
+        for key in ("priority", "finish"):
+            if not _known(merged, key):
+                q, opts = QUESTIONS[key]
+                ask = {"key": key, "question": q, "choices": [{"label": a, "say": b} for a, b in opts]}
+                break
+    msg = f"{selected.get('name') or purpose} 영역에서 살펴볼게요. "
+    if keep_apps:
+        msg += "기존 가전은 그대로 유지할게요. "
+    if kept:
+        labels = {"sofa": "소파", "tv_storage": "TV장", "storage": "수납장", "lighting": "조명", "finishes": "마감", "bed": "침대", "desk": "책상", "wardrobe": "옷장"}
+        msg += f"{'·'.join(labels[k] for k in kept)}은 그대로 유지할게요. "
+    msg += ask["question"] if ask else "왼쪽에서 미리보기를 확인해 주세요. 적용을 눌러야 집이 바뀌어요."
+    if needs_wall:
+        msg += " 선택한 영역에 닿은 실제 벽을 왼쪽에서 골라 주세요."
+    return {"patch": patch, "ask": ask, "message": msg, "ambiguous": False}
