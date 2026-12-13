@@ -1,0 +1,62 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as draft from '../../apps/web/js/designdraft.js';
+import {newFlow,flowHtml,setScope,setWall,setWallRange} from '../../apps/web/js/planflow.js';
+const kitchen={zone_id:'k',name:'주방',purpose:'kitchen',polygon_m:[[0,0],[5,0],[5,4],[0,4]]};
+const living={zone_id:'l',name:'거실',purpose:'living',polygon_m:[[5,0],[10,0],[10,4],[5,4]]};
+const beds=[1,2].map(i=>({zone_id:`b${i}`,name:'방',purpose:'bedroom',polygon_m:[[i*5,5],[i*5+4,5],[i*5+4,9],[i*5,9]]}));
+const zones=[kitchen,living,...beds];
+const fresh=()=>Object.assign(newFlow(),{hauni:true,areaFirst:true,zones,existing:{}});
+const h={product:s=>({sku:s,name:s}),nameOf:s=>s,price:()=>null,room:()=>({walls:[]}),wallNo:()=>1,products:()=>[],existing:()=>({target:[],other:[],unverified:[]}),areaFinishes:()=>[]};
+
+test('첫 질문은 등록 영역 ID를 고르며 기존 범위 버튼·가전 필수 질문은 없다',()=>{
+ const html=flowHtml(fresh(),h);
+ assert.match(html,/어느 공간을 꾸밀까요/);assert.match(html,/data-hd-zone="b1"/);assert.match(html,/data-hd-zone="b2"/);
+ assert.doesNotMatch(html,/주방 전체 꾸미기|벽 한 면 꾸미기|넣을 가전을 골라/);
+});
+test('선택 영역이 없으면 집 전체로 해석하지 않고 영역 표시하기로 연결한다',()=>{
+ const fs=fresh();fs.zones=[];const html=flowHtml(fs,h);
+ assert.match(html,/영역 표시하기/);assert.equal(fs.scope,null);assert.equal(fs.zone,undefined);
+});
+test('영역 전환은 가전·벽·추천·미리보기를 넘기지 않고 돌아오면 그 영역 초안을 복원한다',()=>{
+ assert.equal(typeof draft.selectDesignZone,'function');const fs=fresh();
+ draft.selectDesignZone(fs,kitchen);fs.skus=['D','D'];fs.finish=['화이트'];fs.wall_id='w1';fs.plans={};fs.previewId='p1';
+ const token=draft.designRegionToken(fs);
+ draft.selectDesignZone(fs,living);
+ assert.deepEqual(fs.skus,[]);assert.equal(fs.wall_id,null);assert.equal(fs.plans,null);assert.equal(fs.previewId,null);assert.deepEqual(fs.finish,[]);
+ assert.notEqual(draft.designRegionToken(fs),token);
+ draft.selectDesignZone(fs,kitchen);assert.deepEqual(fs.skus,['D','D']);assert.deepEqual(fs.finish,['화이트']);assert.equal(fs.previewId,null);
+});
+test('같은 이름의 방을 ID·도면 위치로 구별하고 경계에 겹친 클릭은 임의 선택하지 않는다',()=>{
+ assert.equal(typeof draft.designZoneAt,'function');
+ assert.equal(draft.designZoneAt(zones,[6,6]).zone_id,'b1');assert.equal(draft.designZoneAt(zones,[11,6]).zone_id,'b2');
+ assert.equal(draft.designZoneAt([kitchen,{...kitchen,zone_id:'other'}],[2,2]),null);
+ assert.equal(draft.designZoneAt(zones,[-1,-1]),null);
+});
+test('거실·방은 주방 질문·싱크대·배관·구매 가전 필수 없이 실제 연결된 항목만 안내한다',()=>{
+ assert.equal(typeof draft.selectDesignZone,'function');
+ for(const zone of [living,beds[0]]){
+  const fs=fresh();draft.selectDesignZone(fs,zone);
+  const html=flowHtml(fs,h)+draft.designPanelHtml(fs,h);
+  assert.match(html,/무엇을 바꾸고 싶으세요/);
+  assert.doesNotMatch(html,/공사 범위|급배수|싱크대|넣을 가전을 골라|주방 레퍼런스/);
+  if(zone.purpose==='bedroom'){assert.match(html,/수동 배치/);assert.doesNotMatch(html,/data-hd-area-preview="tv_storage"/);}
+ }
+});
+test('채팅에 보내는 요약과 저장 초안은 이름 대신 같은 영역 ID를 보존한다',()=>{
+ assert.equal(typeof draft.selectDesignZone,'function');const fs=fresh();draft.selectDesignZone(fs,beds[1]);fs.interests=['desk'];
+ const summary=draft.designSummary(fs);assert.equal(summary.zone_id,'b2');assert.equal(summary.zone_purpose,'bedroom');assert.equal(summary.area_first,true);
+ const restored=fresh();assert.ok(draft.restoreDraft(restored,draft.draftOf(fs),{zones}));
+ assert.equal(restored.zone.zone_id,'b2');assert.deepEqual(restored.interests,['desk']);
+});
+test('영역 전환 전 보낸 채팅 patch는 새 초안의 가전·색상·추천을 바꾸지 않는다',()=>{
+ assert.equal(typeof draft.selectDesignZone,'function');const fs=fresh();draft.selectDesignZone(fs,kitchen);
+ const token=draft.designRegionToken(fs),rev=fs.draftRev||0;draft.selectDesignZone(fs,living);
+ const r=draft.applyPatch(fs,{skus:['D'],finish:['블랙'],recommend:true},rev,{...h,sentRegion:token});
+ assert.deepEqual(fs.skus,[]);assert.deepEqual(fs.finish,[]);assert.deepEqual(r.actions,[]);
+});
+test('옛 벽 한 면 초안은 벽 ID·구간 그대로 복원되고 영역 전체로 확대되지 않는다',()=>{
+ const fs=newFlow();setScope(fs,'wall');setWall(fs,'w2');setWallRange(fs,[200,2600]);fs.skus=['D'];
+ const saved=draft.draftOf(fs),restored=fresh();draft.restoreDraft(restored,saved,{zones});
+ assert.equal(restored.scope,'wall');assert.equal(restored.wall_id,'w2');assert.deepEqual(restored.wall_range_mm,[200,2600]);assert.equal(restored.zone,undefined);
+});
