@@ -838,18 +838,33 @@ class LifeIn(BaseModel):
     pet: bool = False
 
 
+class DesignZoneIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    zone_id: str = Field(min_length=1, max_length=40)
+    name: Optional[str] = Field(None, max_length=100)
+    purpose: Optional[str] = Field(None, max_length=40)
+
+
 class DesignDraftIn(BaseModel):
     """하우니와 설계하기: 왼쪽 설계 패널의 지금 초안 요약 (하우니가 아는 것을 다시 묻지 않게). 저장하지 않는다."""
     model_config = {"extra": "forbid"}
-    scope: Optional[Literal["kitchen", "wall"]] = None
+    area_first: bool = False
+    zone_id: Optional[str] = Field(None, max_length=40)
+    zone_name: Optional[str] = Field(None, max_length=100)
+    zone_purpose: Optional[str] = Field(None, max_length=40)
+    zones: list[DesignZoneIn] = Field(default_factory=list, max_length=100)
+    no_appliances: bool = False
+    needs_wall: bool = False
+    interests: list[Annotated[str, Field(max_length=40)]] = Field(default_factory=list, max_length=20)
+    scope: Optional[Literal["kitchen", "wall", "space"]] = None
     skus: list[Annotated[str, Field(max_length=40)]] = Field(default_factory=list, max_length=12)
     existing: int = Field(0, ge=0, le=50)  # 설계에 쓰기로 고른 이미 놓은 가전 수
     categories: list[Literal["refrigerator", "kimchi_refrigerator", "dishwasher", "cooktop"]] = Field(default_factory=list, max_length=4)
     construction: Optional[Literal["keep", "furniture", "utilities"]] = None
     priority: Optional[Literal["storage", "flow"]] = None
     finish: list[Annotated[str, Field(max_length=20)]] = Field(default_factory=list, max_length=6)
-    skipped: list[Literal["scope", "appliances", "construction", "priority", "finish"]] = Field(default_factory=list, max_length=5)
-    asked: Optional[Literal["scope", "appliances", "construction", "priority", "finish"]] = None
+    skipped: list[Literal["scope", "zone", "interests", "appliances", "construction", "priority", "finish"]] = Field(default_factory=list, max_length=7)
+    asked: Optional[Literal["scope", "zone", "interests", "appliances", "construction", "priority", "finish"]] = None
 
 
 class AssistIn(BaseModel):
@@ -872,6 +887,41 @@ def assist(pid: str, body: AssistIn, s: Service = S):
 
 class DesignApplyIn(BaseModel):
     confirm: bool = False  # 직접 놓은 장을 바꾸게 되면 한 번 묻고, 고객이 '바꾸기'를 누르면 true
+
+
+class AreaFinishIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    id: str = Field(min_length=1, max_length=80)
+    tone: Optional[str] = Field(None, max_length=7)
+
+
+class AreaFinishesIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    wall: Optional[AreaFinishIn] = None
+    floor: Optional[AreaFinishIn] = None
+
+
+class AreaDesignIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    zone_id: str = Field(min_length=1, max_length=40)
+    action: Literal["tv_storage", "finishes"]
+    reference_id: Optional[str] = Field(None, max_length=64)
+    finishes: Optional[AreaFinishesIn] = None
+    expected_fingerprint: Optional[str] = Field(None, min_length=1, max_length=64)
+
+
+class AreaDesignApplyIn(AreaDesignIn):
+    expected_fingerprint: str = Field(min_length=1, max_length=64)
+
+
+@app.post("/api/projects/{pid}/design/area/preview")
+def area_design_preview(pid: str, body: AreaDesignIn, s: Service = S):
+    return s.area_design(pid, body.model_dump(exclude_none=True), commit=False)
+
+
+@app.post("/api/projects/{pid}/design/area/apply")
+def area_design_apply(pid: str, body: AreaDesignApplyIn, s: Service = S):
+    return s.area_design(pid, body.model_dump(exclude_none=True), commit=True)
 
 
 class DesignStyleIn(BaseModel):
@@ -1411,6 +1461,7 @@ class CandSpecIn(BaseModel):
     # 주방 영역 (배치안 카드가 그대로 돌려보냄). 서버는 이 값을 믿지 않고 저장된 주방 영역으로 다시 계산한다
     area: Optional[list[list[list[float]]]] = Field(default=None, max_length=8)
     zone_id: Optional[str] = Field(None, max_length=40)
+    area_finishes: Optional[AreaFinishesIn] = None  # 선택한 영역에만 적용할 실제 벽지·바닥재
     requested_skus: list[str] = Field(default_factory=list, max_length=12)
     reuse_ids: Optional[list[str]] = Field(None, max_length=50)  # 장에 넣어도 되는 이미 놓은 가전 (assembly/plans가 넣는다)
     conditions_revision: Optional[str] = Field(None, max_length=64)

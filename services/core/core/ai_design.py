@@ -118,4 +118,5 @@ def design_turn(text: str, draft: dict | None = None, *, client=None) -> dict:
         patch, engine = read_patch(said, asked, client=client)
         how.append(engine)
         return patch
-    return {**read_design_turn(text, draft, reader=reader), "engine": how[0]}
+    out = read_design_turn(text, draft, reader=reader)
+    return {**out, "engine": how[0] if how else "rules"}  # 영역 흐름의 버튼은 reader를 부르지 않는다
