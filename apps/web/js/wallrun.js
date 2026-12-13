@@ -1118,7 +1118,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     mount.onclick = null;
     const empty = rep && !rep.modules.length && !st.pending;
     const ceil = rep ? (rep.kitchen.ceiling.mm || rep.kitchen.ceiling.suggest_mm || 2400) : 2400;
-    mount.innerHTML = `<div class="re-head"><div><span class="cab-kicker">${st.flow?.hauni ? "빌트인 설계" : "벽면 맞춤가구"}</span><h2>${st.flow?.hauni ? "하우니와 설계하기" : st.flow ? "배치안 만들기" : st.wall_id ? `벽 ${wn}` : "벽 고르기"}${st.dirty ? ` <small class="re-dirty">저장 안 됨</small>` : ""}</h2></div>
+    mount.innerHTML = `<div class="re-head"><div><span class="cab-kicker">${st.flow?.areaFirst ? "공간 설계" : st.flow?.hauni ? "빌트인 설계" : "벽면 맞춤가구"}</span><h2>${st.flow?.hauni ? "하우니와 설계하기" : st.flow ? "배치안 만들기" : st.wall_id ? `벽 ${wn}` : "벽 고르기"}${st.dirty ? ` <small class="re-dirty">저장 안 됨</small>` : ""}</h2></div>
         <div class="re-headbtn"><button class="ghost re-fold" id="reFold" aria-expanded="true" aria-label="패널 접기" title="패널 접기 (3D를 넓게)">${FOLD_IC(true)}</button>${st.wall_id && !st.flow ? `<button class="ghost small" id="rePlans">배치안</button><button class="ghost small" id="reWall">다른 벽</button>` : ""}
         ${st.wall_id && rep && !st.flow ? `<button class="ghost small" id="reCeilEdit">${rep.kitchen.ceiling.ok ? `천장 ${n0(rep.kitchen.ceiling.mm)} mm` : "천장 높이"}</button>` : ""}
         <button class="ghost small" id="reCancel">닫기</button>
@@ -1434,7 +1434,7 @@ export function openRunEditor(mount, ctx, start = {}) {
       ${s.reason ? `<p class="hint-sm">${esc(s.reason)}</p>` : ""}</div>`;
   };
   const pickWall = (wid) => {
-    if (closed || selectionChange || !ctx.room.walls.some((w) => w.wall_id === wid) || st.busy) return;
+    if (closed || selectionChange || !ctx.room.walls.some((w) => w.wall_id === wid) || st.busy || st.writing) return;
     if (st.flow) { // 배치안 흐름: 벽만 정하고 표시한다. 장을 만들거나 옮기지 않는다
       if(st.flow.areaFirst){const fs=st.flow,wall=ctx.room.walls.find(w=>w.wall_id===wid);if(!fs.pickingBaseWall||!designWallOverlaps(fs.zone,wall)){ctx.toast('선택 영역과 겹치는 실제 벽만 고를 수 있어요');return;}flowOff();invalidateFlow(fs);fs.walls=[wid];fs.pickingBaseWall=false;fs.needs_wall=false;touch(fs,'walls');ctx.markWall?.(wid);render();return;}
       flowOff();
@@ -1523,17 +1523,18 @@ export function openRunEditor(mount, ctx, start = {}) {
     draftRev: () => st.flow?.draftRev || 0,
     regionToken:()=>st.flow?designRegionToken(st.flow):null,
     selectZone:chooseZone,
-    browseCatalog:tab=>{if(st.flow?.zone)ctx.browseArea?.(tab,st.flow.zone);},
+    browseCatalog:tab=>{if(!st.writing&&st.flow?.zone)ctx.browseArea?.(tab,st.flow.zone);},
     pickZoneAt:point=>{
       const fs=st.flow;if(!fs?.areaFirst||st.writing)return false;
       const zone=designZoneAt(fs.zones||kitchenZones(),point);
       if(zone){chooseZone(zone.zone_id);return true;}
       fs.zonePickError='이 위치의 영역이 명확하지 않아요. 왼쪽에서 영역을 고르거나 영역을 표시해 주세요';render();return true;
     },
-    asked: (key) => { if (st.flow?.hauni) {st.flow.asked = key || null;ctx.drafted?.();} },
+    asked: (key) => { if (st.flow?.hauni&&!st.writing) {st.flow.asked = key || null;ctx.drafted?.();} },
     applyPatch: (patch, sentRev, sentRegion) => {
       const fs = st.flow;
       if (!fs?.hauni || closed) return null;
+      if(st.writing)return {changed:[],kept:['saving'],actions:[],ready:false};
       flowOff();
       const r = applyPatch(fs, patch, sentRev, {...flowH,...(sentRegion===undefined?{}:{sentRegion})});
       if(r.changed.includes('zone'))st.flow={...fs};
@@ -1544,6 +1545,7 @@ export function openRunEditor(mount, ctx, start = {}) {
       return { ...r, ready: planReady(fs) };
     },
     planningRequest: () => st.flow ? planRequest(st.flow) : null,
+    writing:()=>!!st.writing,
     refreshPlanningContext:()=>{if(st.flow){flowOff();invalidateFlow(st.flow);st.flow.recommendation_key=null;if(st.flow.areaFirst){const zs=kitchenZones(),z=zs.find(x=>x.zone_id===st.flow.zone?.zone_id);st.flow.zones=zs;if(st.flow.zone&&!z){st.flow={...st.flow,zone:null,scope:null,zonePickError:'선택 영역이 변경되었어요. 영역을 다시 골라 주세요',regionEpoch:(st.flow.regionEpoch||0)+1};}else if(z&&JSON.stringify(z)!==JSON.stringify(st.flow.zone)){const next={...st.flow};selectDesignZone(next,z);st.flow=next;}}render();}},
     has: (pid) => !!modOf(pid) || !!fridgeOf(pid),
     cancel: () => {if(st.writing){ctx.toast('설계를 저장하고 있어요. 잠시만 기다려 주세요');return false;}close();return true;},
