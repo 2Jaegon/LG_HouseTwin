@@ -304,6 +304,13 @@ class ComboMixin:
             raise Invalid("원하는 것을 적거나 사진을 붙여 주세요")
         if design is not None and photo is None:  # 하우니와 설계하기: 말은 왼쪽 초안의 조건으로만 (core/hauni_draft.py)
             self.get_project(pid)
+            if design.get("area_first"):
+                design = dict(design)
+                design["zones"] = [{"zone_id": z["zone_id"], "name": z.get("name") or z["purpose"], "purpose": z["purpose"]}
+                                   for z in self.list_zones(pid)]
+                selected = next((z for z in design["zones"] if z["zone_id"] == design.get("zone_id")), None)
+                design["zone_name"] = selected["name"] if selected else None
+                design["zone_purpose"] = selected["purpose"] if selected else None
             return {"type": "design_draft", **read_design_turn(prompt, design)}
         if not categories:  # 주방·거실 꾸미기·모델 고르기·지금 것 고치기는 의도로 먼저 나눈다 (service_design)
             routed = self._hauni_route(pid, prompt, photo, kitchen_active)

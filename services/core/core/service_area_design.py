@@ -1,0 +1,171 @@
+"""하우니 한 영역 설계. 기존 장 배치·판정을 재사용하고 사본만 검토한다."""
+from __future__ import annotations
+
+import copy
+import hashlib
+import json
+import math
+
+from recommender.areas import kind_of
+from recommender.runs import frame, preset_cfg, presets, to_s
+from .kitchen_area import check_zone, foot, polygon_inside
+
+
+def inside_placement(placement, polygon):
+    return bool(placement.get("center_xz") and placement.get("size_m")) and polygon_inside(foot(placement), polygon, tol=.02)
+
+
+def object_placement(obj):
+    return {"center_xz": [obj.position[0], obj.position[2]], "size_m": [obj.bbox_m.w, obj.bbox_m.h, obj.bbox_m.d],
+            "yaw_rad": obj.yaw_rad + math.pi / 2}
+
+
+def zone_source_issues(room, p, spec, polygon):
+    """영역 밖 물건을 숨기거나 이동할 권한을 후보에 주지 않는다."""
+    by = {x["placement_id"]: x for x in p["scene_state"]["placements"]}
+    by.update({o.object_id: object_placement(o) for o in room.objects})
+    for key in ("clear_objects", "reuse_ids"):
+        for ident in spec.get(key) or []:
+            if ident not in by or not inside_placement(by[ident], polygon):
+                return [{"code": "out_of_area", "level": "no", "label": "선택 영역 밖 물건은 치우거나 설계 안으로 옮길 수 없어요", "id": ident}]
+    return []
+
+
+def zone_scene_issues(room, before, after, polygon):
+    """생성뿐 아니라 기존 run 교체·삭제·이동도 본체 전체를 기준으로 검사한다."""
+    b, a = before["scene_state"], after["scene_state"]
+    old = {x["placement_id"]: x for x in b["placements"]}
+    new = {x["placement_id"]: x for x in a["placements"]}
+    geometry = ("sku", "center_xz", "yaw_rad", "size_m", "base_m", "drop_m", "env_m", "cab", "in_cab")
+    for ident in old.keys() | new.keys():
+        x, y = old.get(ident), new.get(ident)
+        changed = x is None or y is None or any(x.get(k) != y.get(k) for k in geometry)
+        if changed and ((x is not None and not inside_placement(x, polygon)) or (y is not None and not inside_placement(y, polygon))):
+            return [{"code": "out_of_area", "level": "no", "label": "이 배치가 선택 영역 밖 가구를 바꿔요. 영역 안에서만 다시 설계해 주세요", "id": ident}]
+    by = {o.object_id: object_placement(o) for o in room.objects}
+    for ident in set(b.get("hidden_objects") or []) ^ set(a.get("hidden_objects") or []):
+        if ident not in by or not inside_placement(by[ident], polygon):
+            return [{"code": "out_of_area", "level": "no", "label": "선택 영역 밖 기존 가구는 그대로 유지해야 해요", "id": ident}]
+    for key in ("hidden_walls", "hidden_openings", "wall_poses", "wall_heights", "opening_sizes", "sites"):
+        if a.get(key) != b.get(key):
+            return [{"code": "out_of_area", "level": "no", "label": "영역 설계에서 기존 벽·개구부·설비를 바꿀 수 없어요"}]
+    return []
+
+
+class AreaDesignMixin:
+    def _area_design_fingerprint(self, room, p, selected, request):
+        from .service_plans import REVISION_SKIP
+        data = {"version": 1, "zone": selected, "room": room.model_dump(mode="json"),
+                "scene": {k: v for k, v in p["scene_state"].items() if k not in REVISION_SKIP},
+                "home": p.get("home"), "request": {k: v for k, v in request.items() if k != "expected_fingerprint"},
+                "presets": presets()["by_id"], "finishes": [f.model_dump(mode="json") for f in self.finishes]}
+        return hashlib.sha256(json.dumps(data, ensure_ascii=False, sort_keys=True, default=str).encode()).hexdigest()
+
+    def _area_design_finishes(self, q, selected, finishes):
+        from .service import Invalid
+        count = 0
+        for kind, req in (finishes or {}).items():
+            if req is None:
+                continue
+            f = self.get_finish(req["id"])
+            if f.kind != kind or kind not in ("wall", "floor"):
+                raise Invalid("선택한 마감재의 벽·바닥 용도가 달라요")
+            try:
+                tone = f.tone(req.get("tone"))
+            except ValueError as e:
+                raise Invalid(str(e)) from None
+            key = "room_finishes" if kind == "wall" else "room_floors"
+            q["scene_state"].setdefault(key, {})[selected["zone_id"]] = {"id": f.id, "tone": tone.hex}
+            count += 1
+        return count
+
+    def _area_living_scene(self, room, p, selected):
+        """등록 TV장만 실제 벽 구간에서 비교. 기존 가구를 자동으로 치우지 않는다."""
+        from .service_design import LIVING_PRESETS
+        from .service import Invalid
+        polygon = selected["polygon_m"]
+        existing = {x["placement_id"] for x in p["scene_state"]["placements"]}
+        choices, last = [], []
+        # Reuse TV/sofa preference only after restricting the objects and walls.
+        local_room = room.model_copy(update={"objects": [o for o in room.objects if inside_placement(object_placement(o), polygon)]})
+        preferred, _, at = self._tv_wall(local_room, p)
+        for option in self._planning_wall_options(room, p, selected):
+            wid = option["wall_id"]
+            info = self._wall_info(room, wid, p)
+            fr = frame(info)
+            for preset in LIVING_PRESETS:
+                width = preset_cfg(preset)["outer_mm"]["w"]
+                for lo, hi in option["ranges_mm"]:
+                    if hi - lo < width:
+                        continue
+                    positions = [lo, hi - width, (lo + hi - width) / 2]
+                    if at is not None and wid == preferred:
+                        positions.insert(0, max(lo, min(hi - width, to_s(fr, at)[0] - width / 2)))
+                    for start in dict.fromkeys(round(x, 1) for x in positions):
+                        q = copy.deepcopy(p)
+                        spec = {"wall_id": wid, "room": "living", "rows": {"base": [{"preset": preset}], "wall": []},
+                                "start_mm": {"base": start, "wall": start}}
+                        try:
+                            rep = self._run_apply(room, q, spec, commit=False)
+                        except Invalid:
+                            continue
+                        issues = [i for i in rep["issues"] if i["level"] == "no"]
+                        fresh = [x for x in q["scene_state"]["placements"] if x["placement_id"] not in existing]
+                        issues += zone_scene_issues(room, p, q, polygon)
+                        if not fresh or issues:
+                            last = issues or last
+                            continue
+                        # Hardware/TV model fixation is not verified by a visual preset.
+                        checks = [i for i in rep["issues"] if i["level"] == "check"]
+                        checks.append({"code": "fixing_check", "level": "check", "label": "TV·장 고정과 배선·실측 치수는 설치 확인이 필요해요"})
+                        # Feasible candidates first, then passage checks, then width/alignment.
+                        choices.append(((len(checks), wid != preferred, -width, wid, start, preset), q, checks, preset))
+        if not choices:
+            return None, last or [{"code": "no_space", "level": "no", "label": "선택 거실 영역 안에 기존 가구와 문·통로를 유지하며 놓을 TV장이 없어요. 직접 배치하거나 영역을 확인해 주세요"}], None
+        _, q, issues, preset = min(choices, key=lambda c: c[0])
+        if "hidden_objects" not in p["scene_state"] and not q["scene_state"].get("hidden_objects"):
+            q["scene_state"].pop("hidden_objects", None)
+        return q, issues, preset
+
+    def area_design(self, pid, request, commit=False):
+        from .service import Invalid
+        from .accounts import Conflict
+        room, p = self.get_room(pid), self.get_project(pid)
+        selected = self.get_zone(pid, request["zone_id"])
+        why = check_zone(room, selected["polygon_m"])
+        if why:
+            raise Invalid(why)
+        fingerprint = self._area_design_fingerprint(room, p, selected, request)
+        if commit and request.get("expected_fingerprint") != fingerprint:
+            raise Conflict("영역·가구·설비 조건이나 선택이 바뀌었어요. 미리보기를 다시 만들어 주세요")
+        action = request["action"]
+        if action == "tv_storage" and kind_of(selected["purpose"]) != "living":
+            raise Invalid("TV장 자동 배치는 거실 영역에서만 지원해요. 이 공간은 가구를 골라 직접 배치해 주세요")
+        issues, preset = [], None
+        if action == "tv_storage":
+            q, issues, preset = self._area_living_scene(room, p, selected)
+            if q is None:
+                return {"ok": False, "zone_id": selected["zone_id"], "fingerprint": fingerprint, "issues": issues, "installation_status": "blocked"}
+        elif action == "finishes":
+            q = copy.deepcopy(p)
+        else:
+            raise Invalid("지원하지 않는 영역 설계예요")
+        count = self._area_design_finishes(q, selected, request.get("finishes"))
+        if action == "finishes" and not count:
+            raise Invalid("영역에 적용할 벽지·바닥 마감을 골라 주세요")
+        bad = zone_scene_issues(room, p, q, selected["polygon_m"])
+        if bad:
+            return {"ok": False, "zone_id": selected["zone_id"], "fingerprint": fingerprint, "issues": bad, "installation_status": "blocked"}
+        out = {"ok": True, "preview": not commit, "zone_id": selected["zone_id"], "fingerprint": fingerprint,
+               "issues": issues, "installation_status": "check" if issues else "ok", "preset": preset,
+               "notes": ["기존 가구는 유지해요. 새 TV장만 영역 안에 추가해요."] if preset else []}
+        if request.get("reference_id"):
+            out["notes"].append("이 공간의 레퍼런스 형상 자동 적용은 지원하지 않아요. 등록 가구와 선택 마감만 반영해요.")
+        if not commit:
+            return {**out, "scene_state": q["scene_state"]}
+        self._renumber(q)
+        self._asm_remember(p, q, finishes=True)
+        p["scene_state"] = q["scene_state"]
+        self._save_project(p)
+        result = self._rebuild(pid)
+        return {**result, **out, "scene_state": p["scene_state"]}

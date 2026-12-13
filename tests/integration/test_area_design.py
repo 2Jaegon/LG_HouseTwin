@@ -144,7 +144,7 @@ def test_living_tv_storage_keeps_originals_and_is_inside_selected_area(env):
     assert r.status_code == 200 and r.json()["ok"], r.text
     after = svc.get_project(pid)["scene_state"]
     assert after.get("kitchen") == before["scene_state"].get("kitchen")
-    assert after.get("hidden_objects") == before["scene_state"].get("hidden_objects")
+    assert (after.get("hidden_objects") or []) == (before["scene_state"].get("hidden_objects") or [])
     assert after.get("materials") == before["scene_state"].get("materials")
     svc.assembly_undo(pid)
     assert svc.get_project(pid)["scene_state"]["placements"] == before["scene_state"]["placements"]

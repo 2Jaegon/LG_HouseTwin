@@ -581,6 +581,12 @@ class LayoutMixin:
         """조합 하나를 사본에 채운다 (저장 안 함). 조건이 바뀌었거나 막히면 bad에 까닭.
         돌려줌: (bad | None, 결과, 사본 프로젝트, 설치 검토, 실제로 쓴 spec). 하우니 설계안(service_design)도 같은 길."""
         spec = copy.deepcopy(spec)
+        selected = self._selected_kitchen_zone(p0, spec.get("zone_id")) if spec.get("scope") == "kitchen" and spec.get("zone_id") else None
+        if selected:
+            from .service_area_design import zone_source_issues
+            bad = zone_source_issues(room, p0, spec, selected["polygon_m"])
+            if bad:
+                return bad, None, None, None, spec
         if spec.get("conditions_revision"):
             from collections import Counter
             from .service import Invalid
@@ -602,6 +608,11 @@ class LayoutMixin:
             return res["issues"], res, None, None, spec
         if res["blocking"]:
             return [{"code": "blocked", "level": "no", "label": x} for x in res["blocking"]], res, None, None, spec
+        if selected:
+            from .service_area_design import zone_scene_issues
+            bad = zone_scene_issues(room, p0, q, selected["polygon_m"])
+            if bad:
+                return bad, res, None, None, spec
         latest_install=self._kitchen_install_review(room,q,spec,placements=self._candidate_placements(q,spec))
         if latest_install["status"]=="blocked":
             return [{"code":"installation_blocked","level":"no","label":x} for x in latest_install["blocked_reasons"]], res, None, latest_install, spec
@@ -625,7 +636,9 @@ class LayoutMixin:
             for t in TIERS:
                 for row in r["rows"][t]:
                     row["id"] = ren.get(row["id"], row["id"])
-        asm = ss["kitchen_assembly"]
+        asm = ss.get("kitchen_assembly")
+        if not asm:
+            return
         asm["assembly_id"] = self.db.next_id("asm")
         asm["status"] = "applied"
         if asm.get("island"):
