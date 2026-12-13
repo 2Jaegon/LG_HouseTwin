@@ -77,7 +77,9 @@
     var t = ((now - t0) / 1000) % (RUN + HOLD + FADE);
     var p = Math.min(1, t / RUN);
     scene.set(p);
-    box.style.setProperty("--nx-fig-fade", t > RUN + HOLD ? String(1 - (t - RUN - HOLD) / FADE) : "1");
+    // 다시 시작할 때 번쩍 바뀌지 않게: 끝에서 흐려졌다가 처음에 같은 길이로 다시 또렷해진다
+    var fade = t > RUN + HOLD ? 1 - (t - RUN - HOLD) / FADE : Math.min(1, t / FADE);
+    box.style.setProperty("--nx-fig-fade", fade.toFixed(3));
     var n = stepAt(p);
     var lis = box.querySelectorAll(".nx-fig-steps li");
     for (var i = 0; i < lis.length; i++) lis[i].classList.toggle("on", i === n);

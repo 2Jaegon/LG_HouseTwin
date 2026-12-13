@@ -286,10 +286,7 @@ html[data-ui="next"] .studio.app .view-stack .vbtn { flex-direction: row; gap: 4
 /* 제품 서랍: 위가 둥근 흰 판 + 손잡이 */
 html[data-ui="next"] .studio.app .lib {
   position: relative; border-radius: 20px 20px 0 0; border: 0; box-shadow: 0 -12px 32px -16px rgba(var(--nx-shadow), .6);
-  background: var(--nx-panel); color: var(--nx-ink); padding-top: 18px;
-}
-html[data-ui="next"] .studio.app .lib::before {
-  content: ""; position: absolute; top: 7px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 999px; background: var(--nx-line);
+  background: var(--nx-panel); color: var(--nx-ink); padding-top: 12px; /* 끌어 올리는 손잡이는 그리지 않는다: 이 서랍은 끌리지 않고 "전체 보기"로 연다 (Astryx BottomSheet) */
 }
 html[data-ui="next"] .studio.app .lib-tabs { position: sticky; top: 0; z-index: 3; background: var(--nx-panel); }
 html[data-ui="next"] .studio.app .lib > #libTabs.lib-tabs button { font-weight: 700; }
@@ -389,7 +386,8 @@ html[data-ui="next"] .hero .sample {
 html[data-ui="next"] .hero .sample > :not(.sample-img), html[data-ui="next"] .hero .sample > :not(.sample-img) * { color: inherit; }
 /* 사진 위 꼬리표(예시·실제 스캔)는 짙은 칩에 밝은 글자 */
 html[data-ui="next"] .hero .sample-img em { background: var(--nx-stage); color: var(--nx-on-stage); }
-html[data-ui="next"] .hero .sample:hover { background: var(--nx-stage-3); transform: translateY(-2px); }
+html[data-ui="next"] .hero .sample:hover { background: var(--nx-stage-3); }
+@media (hover: hover) and (pointer: fine) { html[data-ui="next"] .hero .sample:hover { transform: translateY(-2px); } } /* 손가락으로 누른 뒤 들린 채 남지 않게 */
 html[data-ui="next"] .hero .sample:active { transform: translateY(0); }
 html[data-ui="next"] .hero .sample:focus-visible { outline: var(--nx-focus); outline-offset: 2px; }
 html[data-ui="next"] .recent { max-width: 1440px; margin: 0 auto; padding: 8px 48px 64px; color: var(--nx-on-stage); }
