@@ -171,6 +171,7 @@ export async function customer(pid) {
         </div>
       </aside>
       <button class="lib-fold" id="libFold" aria-expanded="true" aria-label="제품 패널 접기" title="제품 패널 접기"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+      <button class="dock-fold" id="dockFold" type="button" aria-expanded="true" aria-label="판 접기" title="판 접기 (3D를 넓게)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg><span class="dock-name" aria-hidden="true"></span></button>
 
       <section class="stage" aria-label="우리 집">
         <section class="pd-modal" id="pdModal" role="dialog" aria-label="제품 상세" hidden></section>
@@ -324,6 +325,14 @@ export async function customer(pid) {
     simFold.textContent = on ? "정보 펼치기" : "정보 접기";
     simFold.setAttribute("aria-expanded", !on);
   };
+  // 도구 판(영역·설비·벽 고치기·고른 물건·여러 개 선택·조작키)을 접으면 48px 띠만 (docs/ui-rules.md 8). 도구줄을 다시 누르면 펼친 채로 연다
+  const dockFold = document.getElementById("dockFold");
+  const foldDock = (on) => {
+    studio.classList.toggle("dock-folded", on);
+    dockFold.setAttribute("aria-expanded", !on); dockFold.setAttribute("aria-label", on ? "판 펼치기" : "판 접기"); dockFold.title = on ? "판 펼치기" : "판 접기 (3D를 넓게)";
+  };
+  dockFold.onclick = () => foldDock(!studio.classList.contains("dock-folded"));
+  studio.querySelector(".stage > .toolbar").addEventListener("click", () => foldDock(false), true);
   // 걸어 보기의 큰 도면은 정보 칸 위까지만 (칸 높이는 켠 것마다 달라 재서 CSS로 넘긴다)
   new ResizeObserver(([e]) => studio.querySelector(".canvas").style.setProperty("--sheet-h", `${e.target.offsetHeight}px`)).observe(document.getElementById("simctl"));
   if (saved.libFolded) foldLib(true);
@@ -2907,14 +2916,14 @@ export async function customer(pid) {
     if (steps.length) remember({ kind: "multi", steps });
     for (const id of ids) if (plOf(id)) await api(`/api/projects/${pid}/placements/${id}`, { method: "DELETE" }).catch(() => null); // 장과 같이 빠진 것은 이미 없다
     selPl = null; selObj = null; multi = new Set();
-    toast(`${ids.length}개를 뺐어요 · 되돌리기로 한 번에 다시 놓을 수 있어요`);
+    toast(`${ids.length}개를 뺐어요`, false, { label: "되돌리기", run: () => undoBtn.click() });
     setHint();
     await refresh(true);
   });
   const removeSelected = guard(async () => {
     viewer.cancelHold();
-    if (selPl) { rememberRemoval(selPl); await api(`/api/projects/${pid}/placements/${selPl}`, { method: "DELETE" }); selPl = null; if (!pdModal.hidden) closeDetail(); toast("제품을 뺐어요"); } // 뺀 제품의 상세 창이 남지 않게
-    else if (selObj) { remember({ kind: "objShow", id: selObj }); await put(`/api/projects/${pid}/objects/${selObj}/hidden`, { hidden: true }); toast("가구를 치웠어요 (놓은 제품 탭에서 되돌리기)"); selObj = null; }
+    if (selPl) { rememberRemoval(selPl); await api(`/api/projects/${pid}/placements/${selPl}`, { method: "DELETE" }); selPl = null; if (!pdModal.hidden) closeDetail(); toast("제품을 뺐어요", false, { label: "되돌리기", run: () => undoBtn.click() }); } // 뺀 제품의 상세 창이 남지 않게
+    else if (selObj) { remember({ kind: "objShow", id: selObj }); await put(`/api/projects/${pid}/objects/${selObj}/hidden`, { hidden: true }); toast("가구를 치웠어요", false, { label: "되돌리기", run: () => undoBtn.click() }); selObj = null; }
     setHint();
     await refresh(true);
   });

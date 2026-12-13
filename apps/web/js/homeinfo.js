@@ -95,7 +95,7 @@ export function openOnboarding({ pid, home, catalog, onDone, save, later }) {
   const box = document.createElement("section");
   box.className = "onb";
   box.setAttribute("role", "dialog");
-  box.setAttribute("aria-modal", "true");
+  box.setAttribute("aria-modal", "false"); // 넓은 화면은 왼쪽 칸, 휴대폰은 아래 시트: 3D를 보며 답한다 (docs/ui-rules.md 8)
   box.setAttribute("aria-label", "우리 집 정보");
   document.body.append(box);
   const close = () => box.remove();

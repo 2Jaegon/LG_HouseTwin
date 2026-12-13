@@ -1102,7 +1102,7 @@ export function openRunEditor(mount, ctx, start = {}) {
   };
 
   // 접기 화살표는 판이 붙은 쪽을 가리킨다: 하우니와 설계하기는 왼쪽 판, 맞춤가구는 오른쪽 판
-  const FOLD_IC = (open) => { const toRight = open !== !!st.flow?.hauni; return `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${toRight ? "m9 6 6 6-6 6" : "m15 6-6 6 6 6"}"/></svg>`; };
+  const FOLD_IC = (open) => { const toRight = !open; /* 설계 판은 하우니든 아니든 왼쪽 칸: 접기 ‹, 펼치기 › (docs/ui-rules.md 2) */ return `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${toRight ? "m9 6 6 6-6 6" : "m15 6-6 6 6 6"}"/></svg>`; };
   const panelName = () => (st.flow?.hauni ? "하우니와 설계하기" : "벽면 맞춤가구");
   const selectedSummary = () => externalAppliances ? `<section class="re-app" aria-label="선택한 가전 요약"><b>선택한 가전 ${selectedSkus.length}대</b><ul>${[...new Set(selectedSkus)].map(s=>`<li>${esc(ctx.nameOf(s))} · ${esc(s)} · ${selectedSkus.filter(x=>x===s).length}대</li>`).join("")}</ul><button class="ghost small" data-pf-change-appliances>가전 선택 변경</button></section>` : "";
   const render = () => {
@@ -1126,11 +1126,10 @@ export function openRunEditor(mount, ctx, start = {}) {
     mount.onclick = null;
     const empty = rep && !rep.modules.length && !st.pending;
     const ceil = rep ? (rep.kitchen.ceiling.mm || rep.kitchen.ceiling.suggest_mm || 2400) : 2400;
-    mount.innerHTML = `<div class="re-head"><div>${st.flow?.hauni ? "" : `<span class="cab-kicker">${st.flow?.areaFirst ? "공간 설계" : "벽면 맞춤가구"}</span>`}<h2>${st.flow?.hauni ? "하우니와 설계하기" : st.flow ? "배치안 만들기" : st.wall_id ? `벽 ${wn}` : "벽 고르기"}${st.dirty ? ` <small class="re-dirty">저장 안 됨</small>` : ""}</h2></div>
-        <div class="re-headbtn"><button class="ghost re-fold" id="reFold" aria-expanded="true" aria-label="패널 접기" title="패널 접기 (3D를 넓게)">${FOLD_IC(true)}</button>${st.wall_id && !st.flow ? `<button class="ghost small" id="rePlans">배치안</button><button class="ghost small" id="reWall">다른 벽</button>` : ""}
-        ${st.wall_id && rep && !st.flow ? `<button class="ghost small" id="reCeilEdit">${rep.kitchen.ceiling.ok ? `천장 ${n0(rep.kitchen.ceiling.mm)} mm` : "천장 높이"}</button>` : ""}
-        <button class="ghost small" id="reCancel">닫기</button>
-        ${st.wall_id && !st.flow ? `<button class="primary small" id="reOk" ${!st.dirty || st.pending || st.busy || saveErrors().length ? "disabled" : ""}>변경 저장</button>` : ""}</div></div>
+    // 머리 한 줄은 판 이름 + 닫기·접기만. 이 벽에서 하는 일(배치안·다른 벽·천장·저장)은 그 아래 한 줄 (docs/ui-rules.md 3)
+    mount.innerHTML = `<div class="re-head"><div><h2>${st.flow?.hauni ? "하우니와 설계하기" : st.flow ? (st.flow?.areaFirst ? "공간 설계" : "배치안 만들기") : st.wall_id ? `벽면 맞춤가구 · 벽 ${wn}` : "벽면 맞춤가구"}${st.dirty ? ` <small class="re-dirty">저장 안 됨</small>` : ""}</h2></div>
+        <div class="re-headbtn"><button class="ghost small" id="reCancel">닫기</button><button class="ghost re-fold" id="reFold" aria-expanded="true" aria-label="패널 접기" title="패널 접기 (3D를 넓게)">${FOLD_IC(true)}</button></div></div>
+        ${st.wall_id && !st.flow ? `<div class="re-wallbar">${`<button class="ghost small" id="rePlans">배치안</button><button class="ghost small" id="reWall">다른 벽</button>`}${rep ? `<button class="ghost small" id="reCeilEdit">${rep.kitchen.ceiling.ok ? `천장 ${n0(rep.kitchen.ceiling.mm)} mm` : "천장 높이"}</button>` : ""}<button class="primary small" id="reOk" ${!st.dirty || st.pending || st.busy || saveErrors().length ? "disabled" : ""}>변경 저장</button></div>` : ""}
       ${leaveHtml()}
       ${!st.flow && st.wall_id ? setHtml() : ""}
       ${!st.flow ? selectedSummary() : ""}
