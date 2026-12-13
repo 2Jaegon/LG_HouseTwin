@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from recommender.cabinet import KINDS, STYLES, normalize, palette
+from recommender.cabinet import DOOR_PROFILE_KINDS, KINDS, STYLES, normalize, palette
 
 ROOT = Path(__file__).parents[2]
 _spec = importlib.util.spec_from_file_location("export_design_assets", ROOT / "scripts" / "export_design_assets.py")
@@ -45,16 +45,15 @@ def test_every_finish_is_listed_once():
 def test_open_shelf_is_listed_only_where_the_cabinet_really_supports_it():
     m = by_id(assets.model_rows(), "model_asset_id")
     for kind, r in m.items():
-        styles = r["door_profiles"].split("|")
+        styles = [x for x in r["door_profiles"].split("|") if x != "shaker"]
         assert ("open" in styles) == ("open" in STYLES.get(kind, ())), kind
         if "open" in styles:
             assert normalize({"kind": kind, "parts": {"style": "open"}})["parts"]["style"] == "open"
-    assert "open" in m["wall"]["door_profiles"] and m["glass_wall"]["door_profiles"] == "glass"
+    assert "open" in m["wall"]["door_profiles"] and m["glass_wall"]["door_profiles"].split("|")[0] == "glass"
 
 
-def test_moulded_door_is_not_claimed():
-    for r in assets.model_rows():
-        assert not {"shaker", "moulded"} & set(r["door_profiles"].split("|"))
+def test_moulded_door_is_listed_only_where_the_cabinet_supports_it():
+    assert {r["model_asset_id"] for r in assets.model_rows() if "shaker" in r["door_profiles"].split("|")} == set(DOOR_PROFILE_KINDS)
 
 
 @pytest.mark.parametrize("kind, has, lacks", [

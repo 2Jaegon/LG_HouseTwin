@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "services" / "recommender"))
 
-from recommender.cabinet import _NO_HANDLE, KINDS, OUTER_RANGE, PART_RANGE, STYLES, palette  # noqa: E402
+from recommender.cabinet import _NO_HANDLE, DOOR_PROFILE_KINDS, KINDS, OUTER_RANGE, PART_RANGE, STYLES, palette  # noqa: E402
 
 OUT_DIR = ROOT / "data" / "design_assets"
 MODEL_COLS = ["model_asset_id", "asset_path", "module_type", "supported_rooms", "material_slots", "dimension_parameters",
@@ -73,6 +73,9 @@ def model_rows() -> list[dict]:
             notes.append("가전 자리: " + ", ".join(spec["host"]))
         if "open" in doors:
             notes.append("open = 문 없는 선반장")
+        if kind in DOOR_PROFILE_KINDS:
+            doors = [*doors, "shaker"]
+            notes.append("shaker = 몰딩 도어(parts.door_profile). 여닫이 문에만, 손잡이는 steel·black·brass")
         rows.append(dict(zip(MODEL_COLS, [
             kind, "services/recommender/recommender/cabinet.py; apps/web/js/cabinet.js", _PART.get(kind, _PART_BY_BAND.get(spec.get("band"), "")),
             _LIVING.get(kind, "kitchen"), "|".join(slots),

@@ -220,3 +220,5 @@ uv run python -m core.reference_library <ZIP 또는 푼 폴더>
 
 팀원에게 보낸 글: [TEAM_REQUEST.txt](TEAM_REQUEST.txt)
 
+**그 뒤 받은 것**: 몰딩 도어(PR #164)와 주방 40장 부위 분석 묶음(`…_L2_40_20261213.zip`). 남은 작업은 팀원이 이어받는다: [HANDOFF.md](HANDOFF.md)
+
