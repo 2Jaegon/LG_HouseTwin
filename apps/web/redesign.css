@@ -472,3 +472,4 @@ body:has(.mk-asking) .onb:not(.comparison-brief) .onb-card { max-height: calc(10
   body[data-route="home"] .start-box { gap: 12px; padding: 16px 20px; }
   body[data-route="home"] .slots-note { margin-top: 0; }
 }
+.homes .sample-img .ic { width: 28px; height: 28px; margin: 0; color: #b9b1a5; }
