@@ -70,8 +70,25 @@ export function areaFinishHtml(fs,h){
 export function areaResultHtml(fs){
  const p=fs.areaPreview;return `${fs.areaBusy?'<p role="status">선택 영역의 설치·배치를 확인하는 중…</p>':''}${fs.areaError?`<p class="pfl-err" role="alert">${esc(fs.areaError)}</p>`:''}${p?`<section class="pfl-step"><h4>미리보기</h4>${(p.notes||[]).map(n=>`<p>${esc(typeof n==='string'?n:n.label)}</p>`).join('')}<p>${p.installation_status==='fit'?'배치 조건 확인':'설치 확인 필요'}</p><button type="button" class="primary" data-hd-area-apply${fs.areaBusy?' disabled':''}>이 설계 적용</button><button type="button" class="ghost" data-hd-area-cancel>취소</button></section>`:''}`;
 }
+export function candidateDesignSpec(fs,candidate){
+ const spec={...candidate.spec};if(!fs.areaFirst||fs.scope!=='kitchen')return spec;
+ if(!fs.zone?.zone_id||spec.zone_id!==fs.zone.zone_id)throw new Error('선택 영역이 미리보기와 달라요. 배치안을 다시 만들어 주세요');
+ if(Object.keys(fs.selected_finishes||{}).length)spec.area_finishes=copy(fs.selected_finishes);
+ return spec;
+}
+export function areaChatQuestion(summary){
+ if(!summary?.zone_id)return '어느 공간을 꾸밀까요?';
+ if(summary.asked==='priority'&&!summary.priority)return '수납과 동선 중 어느 쪽이 더 중요해요?';
+ if(summary.asked==='finish'&&!summary.finish?.length)return '이 영역의 색·마감은 어떻게 할까요?';
+ if(summary.zone_purpose==='kitchen')return summary.no_appliances||summary.skus?.length||summary.existing?'가구·마감은 어떻게 바꿀까요?':'어떤 가전을 쓰실래요?';
+ return summary.interests?.length?'더 바꾸고 싶은 항목이 있나요?':'무엇을 바꾸고 싶으세요?';
+}
 export function areaChatChoices(summary){
+ if(summary.asked==='priority'&&!summary.priority)return [{label:'수납',say:'수납이 더 중요해요'},{label:'동선',say:'동선이 더 중요해요'},{label:'나중에',say:'나중에 확인할게요'}];
+ if(summary.asked==='finish'&&!summary.finish?.length)return [{label:'왼쪽에서 마감 고르기',action:'finishes'},{label:'현재 마감 유지',say:'마감은 나중에 확인할게요'}];
  const p=summary?.zone_purpose;
+ if(p==='kitchen'&&(summary.no_appliances||summary.existing)&&!summary.skus?.length)return [{label:'가구 고르기',action:'browse',tab:'builtin'},{label:'마감 선택',action:'finishes'}];
+ if(p==='kitchen'&&summary.skus?.length)return [{label:'배치안 보기',say:'미리보기 만들어줘'},{label:'마감 선택',action:'finishes'}];
  if(p==='kitchen')return [{label:'기존 가전 유지',say:'기존 가전을 유지할게요'},{label:'새 가전 추가',say:'새 가전을 추천해 줘'},{label:'가전 없이 가구·마감만',say:'가전 없이 가구와 마감만 바꿀게요'}];
  const items=p==='living'?[['TV장','TV장을 추가할게요'],['소파','소파를 보고 싶어요'],['수납','수납을 추가할게요'],['조명·마감','조명과 마감을 바꿀게요']]:['bedroom','room','study'].includes(p)?[['침대','침대를 보고 싶어요'],['책상','책상을 추가할게요'],['옷장·수납','옷장과 수납을 보고 싶어요'],['마감','마감을 바꿀게요']]:[['수납','수납을 보고 싶어요'],['조명','조명을 보고 싶어요'],['마감','마감을 바꿀게요']];
  return items.map(([label,say])=>({label,say}));

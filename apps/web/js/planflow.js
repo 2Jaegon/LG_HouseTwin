@@ -143,7 +143,7 @@ export function planRequest(fs) {
   if (fs.scope === "kitchen" && fs.walls) req.walls = [...fs.walls];
   if (fs.scope === "kitchen" && fs.clear?.length) req.clear = [...fs.clear];
   if (fs.reference_id) req.reference_id = fs.reference_id;
-  Object.defineProperty(req, "_context", { value: JSON.stringify([fs.zone?.polygon_m, fs.site]) });
+  Object.defineProperty(req, "_context", { value: JSON.stringify([fs.zone?.polygon_m, fs.site,fs.areaFirst?fs.selected_finishes:null]) });
   return req;
 }
 export const runLabel = (scope) => (scope === "wall" ? "이 벽 배치안 보기" : "주방 전체 배치안 보기");

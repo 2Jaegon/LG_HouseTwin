@@ -9,7 +9,7 @@ import { capturePanelState, restorePanelState } from "./panelstate.js";
 import { mergeApplianceSeeds } from "./applianceentry.js";
 import { applyPatch, designAppsHtml, designPanelHtml, designPrefsHtml, designSummary, draftOf, existingAppliances, restoreDraft, setExisting, touch, selectDesignZone, designZoneAt, designRegionToken } from "./designdraft.js";
 import { loadRecommendations, recommendationKey } from "./kitchenrecommendations.js";
-import { designWallOverlaps } from './areadesign.js';
+import { designWallOverlaps, candidateDesignSpec } from './areadesign.js';
 import { wireReferenceGallery } from "./referencegallery.js";
 import { paletteCardsHtml, wirePalettePicker } from "./palettepicker.js";
 import { siteAnswer } from "./kitchensite.js";
@@ -620,7 +620,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     const seq = ++fs.requestSeq, req = planRequest(fs);
     flowOff();
     try {
-      const r = await ctx.api(`/api/projects/${ctx.pid}/assembly/candidates/preview`, { method: "POST", body: JSON.stringify({ spec: c.spec, apps: c.apps }) });
+      const r = await ctx.api(`/api/projects/${ctx.pid}/assembly/candidates/preview`, { method: "POST", body: JSON.stringify({ spec: candidateDesignSpec(fs,c), apps: c.apps }) });
       if (st.flow !== fs || fs.requestSeq !== seq || !samePlanRequest(fs, req)) return;
       if (!r.ok) { flowOff(); invalidateFlow(fs); fs.error = (r.issues || [])[0]?.label || "조건이 바뀌었어요. 배치안을 다시 만들어 주세요"; render(); return; }
       fs.previewId = id; showPreview(r.scene_state);
@@ -733,7 +733,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     const seq = fs.requestSeq, req = planRequest(fs);
     st.busy = true; st.writing = true; render();
     try {
-      const r = await ctx.api(`/api/projects/${ctx.pid}/assembly/candidates/apply`, { method: "POST", body: JSON.stringify({ spec: c.spec, apps: c.apps }) });
+      const r = await ctx.api(`/api/projects/${ctx.pid}/assembly/candidates/apply`, { method: "POST", body: JSON.stringify({ spec: candidateDesignSpec(fs,c), apps: c.apps }) });
       if (st.flow !== fs || fs.requestSeq !== seq || !samePlanRequest(fs,req)) { ctx.restore(); return; }
       if (r.ok === false) { flowOff(); invalidateFlow(fs); fs.error=(r.issues || [])[0]?.label || "조건이 바뀌었어요. 배치안을 다시 만들어 주세요"; return; }
       ctx.saved(r); st.savedAny = true; st.selectionNeedsRecheck=false;
@@ -1523,13 +1523,14 @@ export function openRunEditor(mount, ctx, start = {}) {
     draftRev: () => st.flow?.draftRev || 0,
     regionToken:()=>st.flow?designRegionToken(st.flow):null,
     selectZone:chooseZone,
+    browseCatalog:tab=>{if(st.flow?.zone)ctx.browseArea?.(tab,st.flow.zone);},
     pickZoneAt:point=>{
       const fs=st.flow;if(!fs?.areaFirst||st.writing)return false;
       const zone=designZoneAt(fs.zones||kitchenZones(),point);
       if(zone){chooseZone(zone.zone_id);return true;}
       fs.zonePickError='이 위치의 영역이 명확하지 않아요. 왼쪽에서 영역을 고르거나 영역을 표시해 주세요';render();return true;
     },
-    asked: (key) => { if (st.flow?.hauni) st.flow.asked = key || null; },
+    asked: (key) => { if (st.flow?.hauni) {st.flow.asked = key || null;ctx.drafted?.();} },
     applyPatch: (patch, sentRev, sentRegion) => {
       const fs = st.flow;
       if (!fs?.hauni || closed) return null;
@@ -1538,7 +1539,7 @@ export function openRunEditor(mount, ctx, start = {}) {
       if(r.changed.includes('zone'))st.flow={...fs};
       if (r.changed.includes("scope")) ctx.markWall?.(null);
       render();
-      if(r.actions.includes('preview')&&fs.areaFirst&&fs.scope==='space'){if(fs.zone?.purpose==='living'&&fs.interests?.includes('tv_storage'))previewArea('tv_storage');else ctx.toast('이 공간은 등록된 가구를 골라 직접 배치해 주세요');}
+      if(r.actions.includes('preview')&&fs.areaFirst&&(fs.scope==='space'||!planSkus(fs).length)){if(fs.zone?.purpose==='living'&&fs.interests?.includes('tv_storage'))previewArea('tv_storage');else if(Object.keys(fs.selected_finishes||{}).length)previewArea('finishes');else ctx.toast('이 공간은 등록된 가구를 골라 직접 배치해 주세요');}
       else if (r.actions.includes("preview") && planReady(fs)) flowRun();
       return { ...r, ready: planReady(fs) };
     },
