@@ -187,6 +187,11 @@ def read_area_turn(text: str, draft: dict) -> dict:
         patch.update(zone_id=selected["zone_id"], zone_name=selected.get("name") or purpose, zone_purpose=purpose)
         if purpose == "kitchen":
             patch["scope"] = "kitchen"
+    needs_wall = bool(re.search(r"(이|그|저)\s*벽|벽\s*(에|쪽|면)|냉장고장|붙박이|상부장", t))
+    if needs_wall:
+        patch["needs_wall"] = True
+    if draft.get("asked") in ("priority", "finish", "interests") and LATER.search(t):
+        patch["skipped"] = [draft["asked"]]
     no_apps = bool(re.search(r"가전\s*(없이|없어|안\s*넣|빼고)|가구\s*만|가구\s*(와|랑|·|및)?\s*마감\s*만", t))
     if no_apps:
         patch["no_appliances"] = True
@@ -196,6 +201,7 @@ def read_area_turn(text: str, draft: dict) -> dict:
     if chosen:
         patch["interests"] = chosen
     merged = {**draft, **patch}
+    merged["skipped"] = list(dict.fromkeys([*(draft.get("skipped") or []), *(patch.get("skipped") or [])]))
     # Moving areas must not count the old area's appliances/interests as answers.
     if explicit and selected["zone_id"] != draft.get("zone_id"):
         merged = {**patch, "zone_id": selected["zone_id"]}
@@ -204,7 +210,7 @@ def read_area_turn(text: str, draft: dict) -> dict:
             {"label": "기존 가전 유지", "say": "기존 가전을 유지할게요"},
             {"label": "새 가전 추가", "say": "새 가전을 추천해 줘"},
             {"label": "가전 없이 가구·마감만", "say": "가전 없이 가구와 마감만 바꿀게요"}]}
-    elif purpose != "kitchen" and not merged.get("interests"):
+    elif purpose != "kitchen" and not _known(merged, "interests"):
         names = [("TV장", "TV장을 추가할게요"), ("소파", "소파를 보고 싶어요"), ("수납", "수납을 보고 싶어요"), ("조명·마감", "조명과 마감을 바꿀게요")] if purpose == "living" else [
             ("침대", "침대를 보고 싶어요"), ("책상", "책상을 보고 싶어요"), ("옷장·수납", "옷장과 수납을 보고 싶어요"), ("마감", "마감을 바꿀게요")]
         ask = {"key": "interests", "question": "무엇을 바꾸고 싶으세요?", "choices": [{"label": a, "say": b} for a, b in names]}
@@ -217,4 +223,6 @@ def read_area_turn(text: str, draft: dict) -> dict:
                 break
     msg = f"{selected.get('name') or purpose} 영역에서 살펴볼게요. "
     msg += ask["question"] if ask else "왼쪽에서 미리보기를 확인해 주세요. 적용을 눌러야 집이 바뀌어요."
+    if needs_wall:
+        msg += " 선택한 영역에 닿은 실제 벽을 왼쪽에서 골라 주세요."
     return {"patch": patch, "ask": ask, "message": msg, "ambiguous": False}

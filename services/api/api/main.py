@@ -854,8 +854,9 @@ class DesignDraftIn(BaseModel):
     zone_purpose: Optional[str] = Field(None, max_length=40)
     zones: list[DesignZoneIn] = Field(default_factory=list, max_length=100)
     no_appliances: bool = False
+    needs_wall: bool = False
     interests: list[Annotated[str, Field(max_length=40)]] = Field(default_factory=list, max_length=20)
-    scope: Optional[Literal["kitchen", "wall"]] = None
+    scope: Optional[Literal["kitchen", "wall", "space"]] = None
     skus: list[Annotated[str, Field(max_length=40)]] = Field(default_factory=list, max_length=12)
     existing: int = Field(0, ge=0, le=50)  # 설계에 쓰기로 고른 이미 놓은 가전 수
     categories: list[Literal["refrigerator", "kimchi_refrigerator", "dishwasher", "cooktop"]] = Field(default_factory=list, max_length=4)

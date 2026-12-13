@@ -304,6 +304,8 @@ class ComboMixin:
             raise Invalid("원하는 것을 적거나 사진을 붙여 주세요")
         if design is not None and photo is None:  # 하우니와 설계하기: 말은 왼쪽 초안의 조건으로만 (core/hauni_draft.py)
             self.get_project(pid)
+            if design.get("scope") == "space" and not design.get("area_first"):
+                raise Invalid("일반 공간 설계는 영역을 먼저 선택해 주세요")
             if design.get("area_first"):
                 design = dict(design)
                 design["zones"] = [{"zone_id": z["zone_id"], "name": z.get("name") or z["purpose"], "purpose": z["purpose"]}
