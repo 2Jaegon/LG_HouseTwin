@@ -1,0 +1,405 @@
+{
+ "note": "panelPose(JS) = panel_pose(Python). 입력은 solve() 결과 패널, 값은 소수 3자리.",
+ "spec": "data/curtains/double_wave.json",
+ "cases": [
+  {
+   "name": "2m inner L f=0",
+   "layer": "inner",
+   "panel": {
+    "count": 10,
+    "fixed_mm": -1385,
+    "lead_closed_mm": 10,
+    "lead_open_mm": -985,
+    "stack_mm": 400
+   },
+   "f": 0,
+   "expect": {
+    "pitch_mm": 139.5,
+    "weight": 0.005,
+    "modules_x_mm": [
+     -129.5,
+     -269,
+     -408.5,
+     -548,
+     -687.5,
+     -827,
+     -966.5,
+     -1106,
+     -1245.5,
+     -1385
+    ]
+   }
+  },
+  {
+   "name": "2m inner L f=0.5",
+   "layer": "inner",
+   "panel": {
+    "count": 10,
+    "fixed_mm": -1385,
+    "lead_closed_mm": 10,
+    "lead_open_mm": -985,
+    "stack_mm": 400
+   },
+   "f": 0.5,
+   "expect": {
+    "pitch_mm": 89.75,
+    "weight": 0.502,
+    "modules_x_mm": [
+     -577.25,
+     -667,
+     -756.75,
+     -846.5,
+     -936.25,
+     -1026,
+     -1115.75,
+     -1205.5,
+     -1295.25,
+     -1385
+    ]
+   }
+  },
+  {
+   "name": "2m inner L f=1",
+   "layer": "inner",
+   "panel": {
+    "count": 10,
+    "fixed_mm": -1385,
+    "lead_closed_mm": 10,
+    "lead_open_mm": -985,
+    "stack_mm": 400
+   },
+   "f": 1,
+   "expect": {
+    "pitch_mm": 40,
+    "weight": 1,
+    "modules_x_mm": [
+     -1025,
+     -1065,
+     -1105,
+     -1145,
+     -1185,
+     -1225,
+     -1265,
+     -1305,
+     -1345,
+     -1385
+    ]
+   }
+  },
+  {
+   "name": "2m outer R f=0",
+   "layer": "outer",
+   "panel": {
+    "count": 10,
+    "fixed_mm": 1385,
+    "lead_closed_mm": -10,
+    "lead_open_mm": 985,
+    "stack_mm": 400
+   },
+   "f": 0,
+   "expect": {
+    "pitch_mm": 139.5,
+    "weight": 0.052,
+    "modules_x_mm": [
+     -10,
+     129.5,
+     269,
+     408.5,
+     548,
+     687.5,
+     827,
+     966.5,
+     1106,
+     1245.5
+    ]
+   }
+  },
+  {
+   "name": "2m outer R f=0.5",
+   "layer": "outer",
+   "panel": {
+    "count": 10,
+    "fixed_mm": 1385,
+    "lead_closed_mm": -10,
+    "lead_open_mm": 985,
+    "stack_mm": 400
+   },
+   "f": 0.5,
+   "expect": {
+    "pitch_mm": 89.75,
+    "weight": 0.526,
+    "modules_x_mm": [
+     487.5,
+     577.25,
+     667,
+     756.75,
+     846.5,
+     936.25,
+     1026,
+     1115.75,
+     1205.5,
+     1295.25
+    ]
+   }
+  },
+  {
+   "name": "2m outer R f=1",
+   "layer": "outer",
+   "panel": {
+    "count": 10,
+    "fixed_mm": 1385,
+    "lead_closed_mm": -10,
+    "lead_open_mm": 985,
+    "stack_mm": 400
+   },
+   "f": 1,
+   "expect": {
+    "pitch_mm": 40,
+    "weight": 1,
+    "modules_x_mm": [
+     985,
+     1025,
+     1065,
+     1105,
+     1145,
+     1185,
+     1225,
+     1265,
+     1305,
+     1345
+    ]
+   }
+  },
+  {
+   "name": "full_wall_limited inner L f=0",
+   "layer": "inner",
+   "panel": {
+    "count": 21,
+    "fixed_mm": -2885,
+    "lead_closed_mm": 10,
+    "lead_open_mm": -2045,
+    "stack_mm": 840
+   },
+   "f": 0,
+   "expect": {
+    "pitch_mm": 137.857,
+    "weight": 0.021,
+    "modules_x_mm": [
+     -127.857,
+     -265.714,
+     -403.571,
+     -541.429,
+     -679.286,
+     -817.143,
+     -955,
+     -1092.857,
+     -1230.714,
+     -1368.571,
+     -1506.429,
+     -1644.286,
+     -1782.143,
+     -1920,
+     -2057.857,
+     -2195.714,
+     -2333.571,
+     -2471.429,
+     -2609.286,
+     -2747.143,
+     -2885
+    ]
+   }
+  },
+  {
+   "name": "full_wall_limited inner L f=0.5",
+   "layer": "inner",
+   "panel": {
+    "count": 21,
+    "fixed_mm": -2885,
+    "lead_closed_mm": 10,
+    "lead_open_mm": -2045,
+    "stack_mm": 840
+   },
+   "f": 0.5,
+   "expect": {
+    "pitch_mm": 88.929,
+    "weight": 0.511,
+    "modules_x_mm": [
+     -1106.429,
+     -1195.357,
+     -1284.286,
+     -1373.214,
+     -1462.143,
+     -1551.071,
+     -1640,
+     -1728.929,
+     -1817.857,
+     -1906.786,
+     -1995.714,
+     -2084.643,
+     -2173.571,
+     -2262.5,
+     -2351.429,
+     -2440.357,
+     -2529.286,
+     -2618.214,
+     -2707.143,
+     -2796.071,
+     -2885
+    ]
+   }
+  },
+  {
+   "name": "full_wall_limited inner L f=1",
+   "layer": "inner",
+   "panel": {
+    "count": 21,
+    "fixed_mm": -2885,
+    "lead_closed_mm": 10,
+    "lead_open_mm": -2045,
+    "stack_mm": 840
+   },
+   "f": 1,
+   "expect": {
+    "pitch_mm": 40,
+    "weight": 1,
+    "modules_x_mm": [
+     -2085,
+     -2125,
+     -2165,
+     -2205,
+     -2245,
+     -2285,
+     -2325,
+     -2365,
+     -2405,
+     -2445,
+     -2485,
+     -2525,
+     -2565,
+     -2605,
+     -2645,
+     -2685,
+     -2725,
+     -2765,
+     -2805,
+     -2845,
+     -2885
+    ]
+   }
+  },
+  {
+   "name": "full_wall_limited outer R f=0",
+   "layer": "outer",
+   "panel": {
+    "count": 20,
+    "fixed_mm": 2885,
+    "lead_closed_mm": -10,
+    "lead_open_mm": 2085,
+    "stack_mm": 800
+   },
+   "f": 0,
+   "expect": {
+    "pitch_mm": 144.75,
+    "weight": 0.002,
+    "modules_x_mm": [
+     -10,
+     134.75,
+     279.5,
+     424.25,
+     569,
+     713.75,
+     858.5,
+     1003.25,
+     1148,
+     1292.75,
+     1437.5,
+     1582.25,
+     1727,
+     1871.75,
+     2016.5,
+     2161.25,
+     2306,
+     2450.75,
+     2595.5,
+     2740.25
+    ]
+   }
+  },
+  {
+   "name": "full_wall_limited outer R f=0.5",
+   "layer": "outer",
+   "panel": {
+    "count": 20,
+    "fixed_mm": 2885,
+    "lead_closed_mm": -10,
+    "lead_open_mm": 2085,
+    "stack_mm": 800
+   },
+   "f": 0.5,
+   "expect": {
+    "pitch_mm": 92.375,
+    "weight": 0.501,
+    "modules_x_mm": [
+     1037.5,
+     1129.875,
+     1222.25,
+     1314.625,
+     1407,
+     1499.375,
+     1591.75,
+     1684.125,
+     1776.5,
+     1868.875,
+     1961.25,
+     2053.625,
+     2146,
+     2238.375,
+     2330.75,
+     2423.125,
+     2515.5,
+     2607.875,
+     2700.25,
+     2792.625
+    ]
+   }
+  },
+  {
+   "name": "full_wall_limited outer R f=1",
+   "layer": "outer",
+   "panel": {
+    "count": 20,
+    "fixed_mm": 2885,
+    "lead_closed_mm": -10,
+    "lead_open_mm": 2085,
+    "stack_mm": 800
+   },
+   "f": 1,
+   "expect": {
+    "pitch_mm": 40,
+    "weight": 1,
+    "modules_x_mm": [
+     2085,
+     2125,
+     2165,
+     2205,
+     2245,
+     2285,
+     2325,
+     2365,
+     2405,
+     2445,
+     2485,
+     2525,
+     2565,
+     2605,
+     2645,
+     2685,
+     2725,
+     2765,
+     2805,
+     2845
+    ]
+   }
+  }
+ ]
+}

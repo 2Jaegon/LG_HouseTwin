@@ -1,0 +1,278 @@
+{
+ "meta": {
+  "date": "2026-12-08T23:25",
+  "commit": "cc272656",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "effort": "low",
+  "fallback_model": "gemini-3.5-flash-lite",
+  "timeout_s": 120.0,
+  "busy_wait_s": 3.0,
+  "images": [
+   "syn_b"
+  ],
+  "runs": 3
+ },
+ "groups": [
+  {
+   "image": "syn_b",
+   "mode": "pixels",
+   "runs": 3,
+   "ok_runs": 0,
+   "exact_runs": 0,
+   "within10": [],
+   "tick_err_mean": [],
+   "tick_err_max": [],
+   "W": [],
+   "H": [],
+   "W_true": null,
+   "H_true": null,
+   "walls": [],
+   "openings": [],
+   "spaces": [],
+   "notes": [],
+   "failures": [
+    {
+     "run": 0,
+     "error": "PlanReadError"
+    },
+    {
+     "run": 1,
+     "error": "PlanReadError"
+    },
+    {
+     "run": 2,
+     "error": "PlanReadError"
+    }
+   ],
+   "seconds": {
+    "n": 3,
+    "mean": 34.07,
+    "median": 31.25,
+    "p95": 40.18,
+    "max": 40.18
+   },
+   "calls_per_read": {
+    "n": 3,
+    "mean": 6,
+    "median": 6,
+    "p95": 6,
+    "max": 6
+   },
+   "call_errors": [
+    {
+     "error": "InternalServerError",
+     "status": 503,
+     "s": 5.1
+    },
+    {
+     "error": "InternalServerError",
+     "status": 503,
+     "s": 2.073
+    },
+    {
+     "error": "InternalServerError",
+     "status": 503,
+     "s": 1.75
+    },
+    {
+     "error": "InternalServerError",
+     "status": 503,
+     "s": 1.508
+    },
+    {
+     "error": "InternalServerError",
+     "status": 503,
+     "s": 2.601
+    },
+    {
+     "error": "InternalServerError",
+     "status": 503,
+     "s": 1.639
+    },
+    {
+     "error": "InternalServerError",
+     "status": 503,
+     "s": 4.296
+    },
+    {
+     "error": "InternalServerError",
+     "status": 503,
+     "s": 4.217
+    },
+    {
+     "error": "InternalServerError",
+     "status": 503,
+     "s": 1.615
+    },
+    {
+     "error": "InternalServerError",
+     "status": 503,
+     "s": 1.636
+    },
+    {
+     "error": "InternalServerError",
+     "status": 503,
+     "s": 2.007
+    },
+    {
+     "error": "InternalServerError",
+     "status": 503,
+     "s": 1.159
+    },
+    {
+     "error": "InternalServerError",
+     "status": 503,
+     "s": 9.754
+    },
+    {
+     "error": "InternalServerError",
+     "status": 503,
+     "s": 5.102
+    },
+    {
+     "error": "InternalServerError",
+     "status": 503,
+     "s": 4.709
+    },
+    {
+     "error": "InternalServerError",
+     "status": 503,
+     "s": 2.586
+    },
+    {
+     "error": "InternalServerError",
+     "status": 503,
+     "s": 1.145
+    },
+    {
+     "error": "InternalServerError",
+     "status": 503,
+     "s": 1.517
+    }
+   ],
+   "models_answered": [],
+   "tokens_total_per_read": {
+    "n": 3,
+    "mean": 0,
+    "median": 0,
+    "p95": 0,
+    "max": 0
+   },
+   "tokens_prompt_per_read": {
+    "n": 3,
+    "mean": 0,
+    "median": 0,
+    "p95": 0,
+    "max": 0
+   },
+   "tokens_completion_per_read": {
+    "n": 3,
+    "mean": 0,
+    "median": 0,
+    "p95": 0,
+    "max": 0
+   }
+  },
+  {
+   "image": "syn_b",
+   "mode": "old",
+   "runs": 3,
+   "ok_runs": 0,
+   "exact_runs": 0,
+   "within10": [],
+   "tick_err_mean": [],
+   "tick_err_max": [],
+   "W": [],
+   "H": [],
+   "W_true": null,
+   "H_true": null,
+   "walls": [],
+   "openings": [],
+   "spaces": [],
+   "notes": [],
+   "failures": [
+    {
+     "run": 0,
+     "error": "PlanReadError"
+    },
+    {
+     "run": 1,
+     "error": "PlanReadError"
+    },
+    {
+     "run": 2,
+     "error": "PlanReadError"
+    }
+   ],
+   "seconds": {
+    "n": 3,
+    "mean": 12.127,
+    "median": 7.73,
+    "p95": 22.16,
+    "max": 22.16
+   },
+   "calls_per_read": {
+    "n": 3,
+    "mean": 2,
+    "median": 2,
+    "p95": 2,
+    "max": 2
+   },
+   "call_errors": [
+    {
+     "error": "InternalServerError",
+     "status": 503,
+     "s": 2.086
+    },
+    {
+     "error": "InternalServerError",
+     "status": 503,
+     "s": 1.399
+    },
+    {
+     "error": "InternalServerError",
+     "status": 503,
+     "s": 3.129
+    },
+    {
+     "error": "InternalServerError",
+     "status": 503,
+     "s": 1.595
+    },
+    {
+     "error": "InternalServerError",
+     "status": 503,
+     "s": 13.389
+    },
+    {
+     "error": "InternalServerError",
+     "status": 503,
+     "s": 5.768
+    }
+   ],
+   "models_answered": [],
+   "tokens_total_per_read": {
+    "n": 3,
+    "mean": 0,
+    "median": 0,
+    "p95": 0,
+    "max": 0
+   },
+   "tokens_prompt_per_read": {
+    "n": 3,
+    "mean": 0,
+    "median": 0,
+    "p95": 0,
+    "max": 0
+   },
+   "tokens_completion_per_read": {
+    "n": 3,
+    "mean": 0,
+    "median": 0,
+    "p95": 0,
+    "max": 0
+   }
+  }
+ ]
+}

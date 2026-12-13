@@ -1,0 +1,8 @@
+﻿# graphify 그래프에서 뺄 것 (.gitignore에 있는 건 자동으로 빠짐)
+apps/web/vendor/
+apps/web/img/
+archive/
+storage/
+data/
+docs/00_source/
+.worktrees/

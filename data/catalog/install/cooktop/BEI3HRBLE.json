@@ -1,0 +1,345 @@
+{
+ "sku": "BEI3HRBLE",
+ "full_code": null,
+ "family_id": "BEI3H",
+ "checked_at": "2026-12-07",
+ "sources": [
+  "PDP",
+  "M2",
+  "PDP2"
+ ],
+ "notice": "공식 출처 값만 담았다. 화면 배치용 추정값은 이 파일에 넣지 않는다. 앱 판정 결과는 최종 설치 승인이 아니다. 출처: docs/builtin-layout/install-sources-2026-12-07.md",
+ "product_envelope": {
+  "width": {
+   "value": 575,
+   "unit": "mm",
+   "raw": "575 (W)",
+   "source": "PDP+M2",
+   "locator": "PDP 사양표 575 x 59 x 515; M2 topic_35, topic_9 그림 c",
+   "basis": "text",
+   "status": "공식"
+  },
+  "depth": {
+   "value": 515,
+   "unit": "mm",
+   "raw": "515 (D)",
+   "source": "PDP+M2",
+   "locator": "M2 topic_35; topic_9 그림 b",
+   "basis": "text",
+   "status": "공식"
+  },
+  "height": {
+   "value": 59,
+   "unit": "mm",
+   "raw": "59 (H)",
+   "source": "PDP+M2",
+   "locator": "M2 topic_9 'a 59 mm (제품 매립 깊이 : 55 mm)'",
+   "basis": "text",
+   "status": "공식",
+   "reference_surface": "유리 상판 윗면 ~ 본체 바닥"
+  },
+  "order_original": "사양표 W x H x D, 설명서 W × D × H",
+  "embedded_body": {
+   "width": {
+    "value": 550,
+    "unit": "mm",
+    "raw": null,
+    "source": "M2",
+    "locator": "topic_35 매입 치수 550 × 470 × 55",
+    "basis": "text",
+    "status": "공식"
+   },
+   "depth": {
+    "value": 470,
+    "unit": "mm",
+    "raw": null,
+    "source": "M2",
+    "locator": "topic_35",
+    "basis": "text",
+    "status": "공식"
+   },
+   "height": {
+    "value": 55,
+    "unit": "mm",
+    "raw": null,
+    "source": "M2",
+    "locator": "topic_9 'a 59 mm (제품 매립 깊이 : 55 mm)'",
+    "basis": "text",
+    "status": "공식"
+   }
+  },
+  "above_counter_height": {
+   "value": 4,
+   "unit": "mm",
+   "basis": "derived",
+   "status": "공식값 계산",
+   "formula": "height 59 − 매립 깊이 55",
+   "note": "배치 기준점 확인용. 설치 판정 규칙이 아니다."
+  }
+ },
+ "countertop_cutout": {
+  "config": "built_in",
+  "width": {
+   "value": 560,
+   "unit": "mm",
+   "raw": "560",
+   "source": "PDP+M2",
+   "locator": "PDP '싱크대 타공치수 560 x 65 x 480'; M2 topic_35",
+   "basis": "text",
+   "status": "공식"
+  },
+  "depth": {
+   "value": 480,
+   "unit": "mm",
+   "raw": "480",
+   "source": "PDP+M2",
+   "locator": "PDP; M2 topic_35",
+   "basis": "text",
+   "status": "공식"
+  },
+  "required_depth_below_top": {
+   "value": 65,
+   "unit": "mm",
+   "raw": "65 (H)",
+   "source": "PDP+M2",
+   "locator": "PDP '설치장 깊이 최소 65mm'; M2 topic_9 'e 65 mm'",
+   "basis": "text",
+   "status": "공식"
+  },
+  "tolerance": {
+   "value": null,
+   "status": "확인 필요",
+   "reason": "설명서(MFL71922911)·사양표에 타공 허용 범위가 없다"
+  },
+  "corner_radius": {
+   "value": null,
+   "status": "확인 필요",
+   "reason": "설명서(MFL71922911)·사양표에 타공 모서리 반경이 없다"
+  },
+  "countertop_thickness_min": {
+   "value": 25,
+   "unit": "mm",
+   "raw": "최소 25",
+   "source": "M2",
+   "locator": "topic_9 그림 installation2.svg 상판 단면 '최소 25' (글 없음)",
+   "basis": "text",
+   "status": "확인 필요"
+  },
+  "front_edge_min": {
+   "value": null,
+   "unit": "mm",
+   "raw": null,
+   "source": null,
+   "locator": null,
+   "basis": null,
+   "status": "확인 필요",
+   "reason": "이 모델 설명서에서 못 찾았다"
+  },
+  "countertop_material": {
+   "text": "내열 100 ℃ 이상, 열경화성 수지 화장판 또는 동등 이상",
+   "source": "M2",
+   "locator": "topic_9",
+   "status": "공식"
+  }
+ },
+ "under_space": {
+  "product_bottom_to_support_min": {
+   "value": 10,
+   "unit": "mm",
+   "raw": "d 10 mm",
+   "source": "M2",
+   "locator": "topic_9 'BEI3Q***** BEI3H**** d 10 mm'",
+   "basis": "text",
+   "status": "공식"
+  },
+  "support_board_thickness_min": {
+   "value": 5,
+   "unit": "mm",
+   "raw": "최소 5",
+   "source": "M2",
+   "locator": "topic_9 '최소 5 mm 이상인 받침판'",
+   "basis": "text",
+   "status": "공식"
+  },
+  "counter_underside_gap_min": {
+   "value": null,
+   "unit": "mm",
+   "raw": null,
+   "source": null,
+   "locator": null,
+   "basis": null,
+   "status": "확인 필요",
+   "reason": "이 모델 설명서에서 못 찾았다"
+  },
+  "body_must_not_touch_support": {
+   "text": "제품 몸통이 받침판에 닿으면 안 된다 (금지 그림)",
+   "source": "M1",
+   "locator": "그림 installation2.svg 확대 원",
+   "status": "공식"
+  },
+  "with_oven_below": {
+   "value": 10,
+   "unit": "mm",
+   "raw": "d",
+   "source": "M2",
+   "locator": "topic_9 아래 오븐 '최소 d mm 이상'",
+   "basis": "text",
+   "status": "공식"
+  },
+  "with_dishwasher_below": {
+   "value": 20,
+   "unit": "mm",
+   "raw": "d 20 mm 이상",
+   "source": "M2",
+   "locator": "topic_9 '식기세척기 상단에 제품 설치 시, 반드시 d 를 20 mm 이상'",
+   "basis": "text",
+   "status": "공식"
+  },
+  "with_other_appliance_below": {
+   "value": null,
+   "status": "확인 필요",
+   "reason": "오븐·식기세척기 말고 다른 제품은 언급이 없다"
+  },
+  "dishwasher_series_case_note": {
+   "text": "당사 식기세척기와 직렬로 설치 시 전기레인지 띄움자재(케이스) 시공이 필요할 수 있음. 전기레인지 밑부분부터 식기세척기와의 간격 75mm 확보 (기준면 확인 필요)",
+   "source": "PDP2",
+   "locator": "BEI3HRBLE 제품 페이지 설치 안내",
+   "status": "확인 필요"
+  }
+ },
+ "clearances": {
+  "front_side_back_from_wall_min": {
+   "value": 50,
+   "unit": "mm",
+   "raw": "50",
+   "source": "M2",
+   "locator": "topic_9 '전면, 측면, 후면의 각 벽으로부터 최소 50 mm'; topic_8",
+   "basis": "text",
+   "status": "공식"
+  },
+  "hood_above_min": {
+   "value": 600,
+   "unit": "mm",
+   "raw": "600",
+   "source": "M2",
+   "locator": "topic_8, topic_11 '후드를 설치할 경우 600 mm 이상'",
+   "basis": "text",
+   "status": "공식"
+  }
+ },
+ "ventilation": {
+  "text": "앞·옆·뒤 50 mm 이상 띄워 공기 순환",
+  "source": "M2",
+  "locator": "topic_9",
+  "opening_area": {
+   "value": null,
+   "unit": null,
+   "status": "확인 필요"
+  }
+ },
+ "power": {
+  "rated_voltage": {
+   "value": "220 V / 16 A",
+   "source": "PDP+M2",
+   "locator": "PDP 'AC 220 V / 16 A 콘센트용'; M2 topic_3",
+   "status": "공식"
+  },
+  "max_power_w": {
+   "value": 3400,
+   "source": "PDP+M2",
+   "locator": "M2 topic_35",
+   "status": "공식"
+  },
+  "connection": {
+   "value": "플러그",
+   "source": "M2",
+   "locator": "topic_9 '플러그 전원을 연결'",
+   "status": "공식"
+  },
+  "grounding": {
+   "value": "접지 전용 콘센트 (없으면 16 A·3,520 W 이상 접지 멀티 콘센트에 이 제품만)",
+   "source": "M2",
+   "locator": "topic_3",
+   "status": "공식"
+  },
+  "circuit_breaker": {
+   "value": null,
+   "status": "확인 필요",
+   "reason": "차단기 용량·전용 회로 조건 수치가 설명서에 없다"
+  },
+  "outlet_position": {
+   "value": null,
+   "status": "확인 필요",
+   "reason": "콘센트 위치 수치가 없다"
+  }
+ },
+ "fixing": {
+  "text": "설명서 그림대로 고정",
+  "source": "M2",
+  "locator": "topic_9",
+  "status": "확인 필요",
+  "clips_or_screws": {
+   "value": null,
+   "status": "확인 필요"
+  }
+ },
+ "case_configs": {
+  "built_in": {
+   "status": "공식",
+   "uses": [
+    "countertop_cutout",
+    "under_space",
+    "clearances"
+   ]
+  },
+  "built_in_case": {
+   "status": "확인 필요",
+   "rule_text": {
+    "text": "공간이 부족하면 빌트인 케이스로 확보. 제품~하단 d 이상, 케이스 윗면~설치장 하단 e 이상",
+    "source": "M2",
+    "locator": "topic_9"
+   },
+   "models": {
+    "HZ6020AA": {
+     "manual_raw": "57.9 X 51.9 X 2.35",
+     "manual_unit": null,
+     "source": "M2 topic_12"
+    },
+    "HZ6060AA": {
+     "manual_raw": "57.9 X 51.9 X 6.5",
+     "manual_unit": null,
+     "source": "M2 topic_12"
+    }
+   },
+   "conflicts": [
+    "설명서 케이스 치수에 단위가 없다 (가이드 mm 표기와 비교하면 cm로 보임)"
+   ]
+  },
+  "freestanding_case": {
+   "status": "공식",
+   "models": {
+    "HZ6085AA": {
+     "height_mm": 85
+    },
+    "HZ6150AA": {
+     "height_mm": 150
+    }
+   },
+   "source": "M2",
+   "locator": "topic_11",
+   "note": "프리스탠딩 케이스는 빌트인 설치에 쓰지 않는다"
+  }
+ },
+ "required_for_fit_verdict": [
+  "countertop_cutout.width",
+  "countertop_cutout.depth",
+  "countertop_cutout.required_depth_below_top",
+  "under_space.product_bottom_to_support_min",
+  "clearances.front_side_back_from_wall_min"
+ ],
+ "missing_for_fit_verdict": [
+  "countertop_cutout.tolerance",
+  "countertop_cutout.corner_radius"
+ ],
+ "verdict_policy": "필수값이 모두 공식이면 '적합 후보'까지만 표시한다. 허용 범위가 없으므로 타공 치수는 공식값과 같거나 크다/작다만 비교하고, 최종 승인은 현장 기사 확인으로 남긴다."
+}

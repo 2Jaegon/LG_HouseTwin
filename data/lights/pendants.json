@@ -1,0 +1,660 @@
+{
+  "version": 1,
+  "units": "치수는 mm. GLB는 m·Y-up, 원점 = 천장판 윗면 접촉 중심, 갓은 -Y로 내려온다",
+  "note": "사진을 보고 만든 시연용 모델. 치수·줄 조절 범위는 사진 기준 추정이며 실제 제품 규격이나 시공 기준이 아니다. 루멘·배광·전원 위치·천장 고정 하중은 정하지 않았고 현장 시공 확인이 필요하다.",
+  "defaults": {
+    "gap_mm": 800,
+    "gap_basis": "시연 기본값 (식탁 상판 → 조명 최하단). 설치 권장값이 아님",
+    "gap_min_mm": 100,
+    "gap_max_mm": 2500,
+    "free_cord_mm": 300,
+    "free_cord_basis": "식탁 없이 천장 자리만 고를 때 처음 내리는 줄 길이 (시연 기본값)"
+  },
+  "models": [
+    {
+      "key": "dome1",
+      "name": "돔 펜던트 1등",
+      "photo": "사진 1 (섬 주방 위 종 모양 펜던트)",
+      "glb": "models/lights/PendantDome1.glb",
+      "thumb": "img/lights/dome1.webp",
+      "lamps": 1,
+      "mount": "independent_canopies",
+      "mount_basis": "사진에서 줄마다 원형 천장판이 따로 보여 독립 천장판으로 만듦 (확인값 아님, 추정)",
+      "canopy_d_mm": 110,
+      "canopy_h_mm": 24,
+      "above_cord_mm": 38,
+      "below_cord_mm": 273,
+      "fixed_mm": 311,
+      "shade": {
+        "w_mm": 220,
+        "d_mm": 220,
+        "h_mm": 205,
+        "t_mm": 3
+      },
+      "shade_glow": 0.45,
+      "cord": {
+        "min_mm": 150,
+        "max_mm": 2000,
+        "ref_mm": 1000,
+        "d_mm": 3.5,
+        "basis": "시연용 조절 범위 (추정). 실제 제품의 줄 조절 한계가 아님"
+      },
+      "spacing": null,
+      "nodes": {
+        "root": "PendantDome1",
+        "anchor": "CeilingAnchor",
+        "canopy": "Canopy",
+        "cord": "Cord",
+        "shade_assembly": "ShadeAssembly",
+        "shade": "Shade",
+        "socket": "Socket",
+        "emitter": "Emitter",
+        "bottom": "ShadeBottom"
+      },
+      "lamp_nodes": [
+        {
+          "lamp": null,
+          "anchor": "CeilingAnchor",
+          "cord": "Cord",
+          "shade_assembly": "ShadeAssembly",
+          "emitter": "Emitter",
+          "bottom": "ShadeBottom"
+        }
+      ],
+      "dims_basis": {
+        "model": "3D 모델 치수 (Fusion 파라미터로 확정한 값)",
+        "photo": "사진 속 제품의 실제 치수는 알 수 없어 비율로 추정"
+      }
+    },
+    {
+      "key": "dome3",
+      "name": "돔 펜던트 3등 (일렬)",
+      "photo": "사진 1 (섬 주방 위 종 모양 펜던트 3개)",
+      "glb": "models/lights/PendantDome3.glb",
+      "thumb": "img/lights/dome3.webp",
+      "lamps": 3,
+      "mount": "independent_canopies",
+      "mount_basis": "사진에서 줄마다 원형 천장판이 따로 보여 독립 천장판 3개로 만듦 (공용 레일 아님, 추정)",
+      "canopy_d_mm": 110,
+      "canopy_h_mm": 24,
+      "above_cord_mm": 38,
+      "below_cord_mm": 273,
+      "fixed_mm": 311,
+      "shade": {
+        "w_mm": 220,
+        "d_mm": 220,
+        "h_mm": 205,
+        "t_mm": 3
+      },
+      "shade_glow": 0.45,
+      "cord": {
+        "min_mm": 150,
+        "max_mm": 2000,
+        "ref_mm": 1000,
+        "d_mm": 3.5,
+        "basis": "시연용 조절 범위 (추정). 실제 제품의 줄 조절 한계가 아님"
+      },
+      "spacing": {
+        "default_mm": 650,
+        "min_mm": 400,
+        "max_mm": 1000,
+        "basis": "사진 속 갓 폭 대비 간격 비율로 추정한 기본값과 시연 조절 범위"
+      },
+      "nodes": {
+        "root": "PendantDome3",
+        "group_center": "GroupCenter"
+      },
+      "lamp_nodes": [
+        {
+          "lamp": "Lamp_1",
+          "anchor": "CeilingAnchor_1",
+          "cord": "Cord_1",
+          "shade_assembly": "ShadeAssembly_1",
+          "emitter": "Emitter_1",
+          "bottom": "ShadeBottom_1"
+        },
+        {
+          "lamp": "Lamp_2",
+          "anchor": "CeilingAnchor_2",
+          "cord": "Cord_2",
+          "shade_assembly": "ShadeAssembly_2",
+          "emitter": "Emitter_2",
+          "bottom": "ShadeBottom_2"
+        },
+        {
+          "lamp": "Lamp_3",
+          "anchor": "CeilingAnchor_3",
+          "cord": "Cord_3",
+          "shade_assembly": "ShadeAssembly_3",
+          "emitter": "Emitter_3",
+          "bottom": "ShadeBottom_3"
+        }
+      ],
+      "dims_basis": {
+        "model": "3D 모델 치수 (Fusion 파라미터로 확정한 값)",
+        "photo": "사진 속 제품의 실제 치수·간격은 알 수 없어 비율로 추정"
+      }
+    },
+    {
+      "key": "wave1",
+      "name": "물결 펜던트 1등",
+      "photo": "사진 2 (흰 물결 겹판 펜던트, 가는 검은 줄)",
+      "glb": "models/lights/PendantWave1.glb",
+      "thumb": "img/lights/wave1.webp",
+      "lamps": 1,
+      "mount": "independent_canopies",
+      "mount_basis": "사진에 천장판이 보이지 않아 원형 천장판 1개로 가정함 (확인값 아님, 추정)",
+      "canopy_d_mm": 100,
+      "canopy_h_mm": 22,
+      "above_cord_mm": 34,
+      "below_cord_mm": 293,
+      "fixed_mm": 327,
+      "shade": {
+        "w_mm": 610,
+        "d_mm": 565,
+        "h_mm": 267,
+        "t_mm": 1.2,
+        "layers": 5,
+        "layer_gap_mm": 34,
+        "r_mm": 310,
+        "r_basis": "편집기 원 판정 반지름: 등 자리에서 갓의 가장 먼 점 309.9 mm (GLB 검사)"
+      },
+      "shade_glow": 0.5,
+      "material_basis": "사진만으로 소재를 확정하지 않음 (종이·패브릭·플라스틱 등으로 정하지 않음). 색·광택·결만 근사",
+      "cord": {
+        "min_mm": 150,
+        "max_mm": 2000,
+        "ref_mm": 1000,
+        "d_mm": 4,
+        "basis": "시연용 조절 범위 (추정). 실제 제품의 줄 조절 한계가 아님"
+      },
+      "spacing": null,
+      "nodes": {
+        "root": "PendantWave1",
+        "anchor": "CeilingAnchor",
+        "canopy": "Canopy",
+        "cord": "Cord",
+        "shade_assembly": "ShadeAssembly",
+        "shade": "Shade",
+        "diffuser": "Diffuser",
+        "socket": "Socket",
+        "emitter": "Emitter",
+        "bottom": "ShadeBottom"
+      },
+      "lamp_nodes": [
+        {
+          "lamp": null,
+          "anchor": "CeilingAnchor",
+          "cord": "Cord",
+          "shade_assembly": "ShadeAssembly",
+          "emitter": "Emitter",
+          "bottom": "ShadeBottom"
+        }
+      ],
+      "dims_basis": {
+        "model": "정형 부품은 Fusion 파라미터, 물결 갓은 Blender 생성 결과에서 잰 값",
+        "photo": "사진 속 제품의 실제 치수는 알 수 없어 비율로 추정"
+      }
+    },
+    {
+      "key": "bell2",
+      "name": "종 모양 펜던트 2등",
+      "photo": "참고 이미지 2.png (식탁 위 크림색 종 모양 갓 2등, 가는 검은 줄)",
+      "glb": "models/lights/PendantBell2.glb",
+      "thumb": "img/lights/bell2.webp",
+      "lamps": 2,
+      "mount": "independent_canopies",
+      "mount_basis": "사진에서 줄마다 작은 원형 천장판이 따로 보여 독립 천장판 2개로 만듦 (추정, 공용 레일 아님)",
+      "canopy_d_mm": 80.0,
+      "canopy_h_mm": 18,
+      "above_cord_mm": 28.0,
+      "below_cord_mm": 290.0,
+      "fixed_mm": 318.0,
+      "shade": {
+        "w_mm": 303.3,
+        "d_mm": 303.3,
+        "h_mm": 290.0,
+        "t_mm": 2.5
+      },
+      "shade_glow": 0.45,
+      "material_basis": "사진만으로 소재를 확정하지 않음 (종이·패브릭·플라스틱·유리·금속 등으로 정하지 않음). 색·광택·결만 근사",
+      "cord": {
+        "min_mm": 150,
+        "max_mm": 2000,
+        "ref_mm": 1000,
+        "basis": "시연용 조절 범위 (추정). 실제 제품의 줄 조절 한계가 아님",
+        "d_mm": 3
+      },
+      "spacing": {
+        "default_mm": 700,
+        "min_mm": 400,
+        "max_mm": 1200,
+        "basis": "사진 속 갓 폭 대비 간격 비율로 추정한 기본값과 시연 조절 범위 (제품 규격 아님)"
+      },
+      "nodes": {
+        "root": "PendantBell2",
+        "group_center": "GroupCenter"
+      },
+      "lamp_nodes": [
+        {
+          "lamp": "Lamp_1",
+          "anchor": "CeilingAnchor_1",
+          "cord": "Cord_1",
+          "shade_assembly": "ShadeAssembly_1",
+          "emitter": "Emitter_1",
+          "bottom": "ShadeBottom_1"
+        },
+        {
+          "lamp": "Lamp_2",
+          "anchor": "CeilingAnchor_2",
+          "cord": "Cord_2",
+          "shade_assembly": "ShadeAssembly_2",
+          "emitter": "Emitter_2",
+          "bottom": "ShadeBottom_2"
+        }
+      ],
+      "dims_basis": {
+        "model": "3D 모델 치수 (Fusion 파라미터와 Blender 빌드 실측)",
+        "photo": "사진 속 제품의 실제 치수는 알 수 없어 식탁·의자 등 주변 크기와의 비율로 추정"
+      },
+      "site_note": "루멘·배광·전원 위치·천장 고정 하중은 사진으로 정하지 않았음. 현장 시공 확인 필요"
+    },
+    {
+      "key": "saucer1",
+      "name": "원반 펜던트",
+      "photo": "참고 이미지 3.webp (붉은 천장 식당, 납작한 원반형 세로 살 갓)",
+      "glb": "models/lights/PendantSaucer1.glb",
+      "thumb": "img/lights/saucer1.webp",
+      "lamps": 1,
+      "mount": "independent_canopies",
+      "mount_basis": "천장판 1개·줄 1가닥으로 만듦 (사진 기준 추정)",
+      "canopy_d_mm": 110.0,
+      "canopy_h_mm": 25,
+      "above_cord_mm": 37.0,
+      "below_cord_mm": 322.0,
+      "fixed_mm": 359.0,
+      "shade": {
+        "w_mm": 700.0,
+        "d_mm": 700.0,
+        "h_mm": 322.0,
+        "t_mm": 1.5
+      },
+      "shade_glow": 0.45,
+      "material_basis": "사진만으로 소재를 확정하지 않음 (종이·패브릭·플라스틱·유리·금속 등으로 정하지 않음). 색·광택·결만 근사",
+      "cord": {
+        "min_mm": 150,
+        "max_mm": 2000,
+        "ref_mm": 1000,
+        "basis": "시연용 조절 범위 (추정). 실제 제품의 줄 조절 한계가 아님",
+        "d_mm": 4
+      },
+      "spacing": null,
+      "nodes": {
+        "root": "PendantSaucer1",
+        "anchor": "CeilingAnchor",
+        "canopy": "Canopy",
+        "cord": "Cord",
+        "shade_assembly": "ShadeAssembly",
+        "shade": "Shade",
+        "emitter": "Emitter",
+        "bottom": "ShadeBottom",
+        "socket": "Socket",
+        "hardware": "Hardware"
+      },
+      "lamp_nodes": [
+        {
+          "lamp": null,
+          "anchor": "CeilingAnchor",
+          "cord": "Cord",
+          "shade_assembly": "ShadeAssembly",
+          "emitter": "Emitter",
+          "bottom": "ShadeBottom"
+        }
+      ],
+      "dims_basis": {
+        "model": "3D 모델 치수 (Fusion 파라미터와 Blender 빌드 실측)",
+        "photo": "사진 속 제품의 실제 치수는 알 수 없어 식탁·의자 등 주변 크기와의 비율로 추정"
+      },
+      "site_note": "루멘·배광·전원 위치·천장 고정 하중은 사진으로 정하지 않았음. 현장 시공 확인 필요"
+    },
+    {
+      "key": "globe1",
+      "name": "구형 펜던트",
+      "photo": "참고 이미지 4.webp (원형 식탁 위 세로 결 구형 갓)",
+      "glb": "models/lights/PendantGlobe1.glb",
+      "thumb": "img/lights/globe1.webp",
+      "lamps": 1,
+      "mount": "independent_canopies",
+      "mount_basis": "천장판 1개·줄 1가닥으로 만듦 (사진 기준 추정)",
+      "canopy_d_mm": 110.0,
+      "canopy_h_mm": 22,
+      "above_cord_mm": 34.0,
+      "below_cord_mm": 424.5,
+      "fixed_mm": 458.5,
+      "shade": {
+        "w_mm": 500.0,
+        "d_mm": 500.0,
+        "h_mm": 424.5
+      },
+      "shade_glow": 0.5,
+      "material_basis": "사진만으로 소재를 확정하지 않음 (종이·패브릭·플라스틱·유리·금속 등으로 정하지 않음). 색·광택·결만 근사",
+      "cord": {
+        "min_mm": 150,
+        "max_mm": 2000,
+        "ref_mm": 1000,
+        "basis": "시연용 조절 범위 (추정). 실제 제품의 줄 조절 한계가 아님",
+        "d_mm": 5
+      },
+      "spacing": null,
+      "nodes": {
+        "root": "PendantGlobe1",
+        "anchor": "CeilingAnchor",
+        "canopy": "Canopy",
+        "cord": "Cord",
+        "shade_assembly": "ShadeAssembly",
+        "shade": "Shade",
+        "emitter": "Emitter",
+        "bottom": "ShadeBottom",
+        "socket": "Socket",
+        "hardware": "Hardware"
+      },
+      "lamp_nodes": [
+        {
+          "lamp": null,
+          "anchor": "CeilingAnchor",
+          "cord": "Cord",
+          "shade_assembly": "ShadeAssembly",
+          "emitter": "Emitter",
+          "bottom": "ShadeBottom"
+        }
+      ],
+      "dims_basis": {
+        "model": "3D 모델 치수 (Fusion 파라미터와 Blender 빌드 실측)",
+        "photo": "사진 속 제품의 실제 치수는 알 수 없어 식탁·의자 등 주변 크기와의 비율로 추정"
+      },
+      "site_note": "루멘·배광·전원 위치·천장 고정 하중은 사진으로 정하지 않았음. 현장 시공 확인 필요"
+    },
+    {
+      "key": "pebble6",
+      "name": "조약돌 펜던트 (갓 6개)",
+      "photo": "참고 이미지 5.webp (긴 식탁 위 흰 조약돌 갓 6개, 금색 막대)",
+      "glb": "models/lights/PendantPebble6.glb",
+      "thumb": "img/lights/pebble6.webp",
+      "lamps": 1,
+      "mount": "independent_canopies",
+      "mount_basis": "큰 원형 천장판 1개에 막대 6개가 달린 한 조명으로 만듦 (추정). 줄 길이를 바꾸면 6개 갓이 함께 오르내리고 갓끼리 높이 차는 그대로",
+      "canopy_d_mm": 620.0,
+      "canopy_h_mm": 18,
+      "above_cord_mm": 28.0,
+      "below_cord_mm": 562.0,
+      "fixed_mm": 590.0,
+      "shade": {
+        "w_mm": 816.8,
+        "d_mm": 599.7,
+        "h_mm": 562.0,
+        "center_mm": [
+          12.9,
+          4.2
+        ]
+      },
+      "shade_glow": 0.5,
+      "material_basis": "사진만으로 소재를 확정하지 않음 (종이·패브릭·플라스틱·유리·금속 등으로 정하지 않음). 색·광택·결만 근사",
+      "cord": {
+        "min_mm": 150,
+        "max_mm": 2000,
+        "ref_mm": 1000,
+        "basis": "시연용 조절 범위 (추정). 실제 제품의 줄 조절 한계가 아님",
+        "d_mm": 6
+      },
+      "spacing": null,
+      "nodes": {
+        "root": "PendantPebble6",
+        "anchor": "CeilingAnchor",
+        "canopy": "Canopy",
+        "cord": "Cord",
+        "shade_assembly": "ShadeAssembly",
+        "shade": "Shade",
+        "emitter": "Emitter",
+        "bottom": "ShadeBottom",
+        "hangers": "Hangers"
+      },
+      "lamp_nodes": [
+        {
+          "lamp": null,
+          "anchor": "CeilingAnchor",
+          "cord": "Cord",
+          "shade_assembly": "ShadeAssembly",
+          "emitter": "Emitter",
+          "bottom": "ShadeBottom"
+        }
+      ],
+      "dims_basis": {
+        "model": "3D 모델 치수 (Fusion 파라미터와 Blender 빌드 실측)",
+        "photo": "사진 속 제품의 실제 치수는 알 수 없어 식탁·의자 등 주변 크기와의 비율로 추정"
+      },
+      "site_note": "루멘·배광·전원 위치·천장 고정 하중은 사진으로 정하지 않았음. 현장 시공 확인 필요",
+      "footprint": "rect",
+      "footprint_basis": "갓 6개가 긴 식탁 방향으로 퍼져 있어 편집기 판정에서 갓 묶음 전체를 감싸는 사각형(길이 w × 폭 d)으로 본다"
+    },
+    {
+      "key": "ribbon2",
+      "name": "물결 리본 펜던트 (2장)",
+      "photo": "참고 이미지 6.webp (긴 식탁 위 물결 리본 2장, 긴 타원 천장판)",
+      "glb": "models/lights/PendantRibbon2.glb",
+      "thumb": "img/lights/ribbon2.webp",
+      "lamps": 1,
+      "mount": "independent_canopies",
+      "mount_basis": "긴 천장판 1개에서 케이블 4가닥으로 리본 2장을 거는 한 조명으로 만듦 (추정). 줄 길이를 바꾸면 2장이 함께 오르내리고 높이 차는 그대로",
+      "canopy_d_mm": 110,
+      "canopy_h_mm": 20,
+      "above_cord_mm": 28.0,
+      "below_cord_mm": 202.2,
+      "fixed_mm": 230.2,
+      "shade": {
+        "w_mm": 1500.5,
+        "d_mm": 269.2,
+        "h_mm": 281.2,
+        "t_mm": 1.2,
+        "center_mm": [
+          -10.0,
+          0.2
+        ]
+      },
+      "shade_glow": 0.45,
+      "material_basis": "사진만으로 소재를 확정하지 않음 (종이·패브릭·플라스틱·유리·금속 등으로 정하지 않음). 색·광택·결만 근사",
+      "cord": {
+        "min_mm": 150,
+        "max_mm": 2000,
+        "ref_mm": 1000,
+        "basis": "시연용 조절 범위 (추정). 실제 제품의 줄 조절 한계가 아님",
+        "d_mm": 1.5
+      },
+      "spacing": null,
+      "nodes": {
+        "root": "PendantRibbon2",
+        "anchor": "CeilingAnchor",
+        "canopy": "Canopy",
+        "cord": "Cord",
+        "shade_assembly": "ShadeAssembly",
+        "shade": "Shade",
+        "emitter": "Emitter",
+        "bottom": "ShadeBottom",
+        "hangers": "Hangers"
+      },
+      "lamp_nodes": [
+        {
+          "lamp": null,
+          "anchor": "CeilingAnchor",
+          "cord": "Cord",
+          "shade_assembly": "ShadeAssembly",
+          "emitter": "Emitter",
+          "bottom": "ShadeBottom"
+        }
+      ],
+      "dims_basis": {
+        "model": "3D 모델 치수 (Fusion 파라미터와 Blender 빌드 실측)",
+        "photo": "사진 속 제품의 실제 치수는 알 수 없어 식탁·의자 등 주변 크기와의 비율로 추정"
+      },
+      "site_note": "루멘·배광·전원 위치·천장 고정 하중은 사진으로 정하지 않았음. 현장 시공 확인 필요",
+      "footprint": "rect",
+      "footprint_basis": "길게 퍼진 갓이라 편집기 판정에서 갓 평면을 등줄 방향 길이 w × 폭 d 사각형으로 본다",
+      "canopies_mm": [
+        [
+          -225,
+          0
+        ],
+        [
+          -75,
+          0
+        ],
+        [
+          75,
+          0
+        ],
+        [
+          225,
+          0
+        ]
+      ],
+      "canopies_basis": "천장판은 560×110 mm 긴 판. 편집기 판정에서는 150 mm 간격 지름 110 mm 원 4개로 나눠 본다 (케이블 4가닥이 모두 이 원 안)"
+    },
+    {
+      "key": "loop1",
+      "name": "8자 고리 LED 펜던트",
+      "photo": "참고 이미지 7.webp (어두운 식당, 8자로 꼬인 LED 고리)",
+      "glb": "models/lights/PendantLoop1.glb",
+      "thumb": "img/lights/loop1.webp",
+      "lamps": 1,
+      "mount": "independent_canopies",
+      "mount_basis": "작은 천장판 2개에서 케이블 2가닥으로 거는 한 조명으로 만듦 (추정). 두 천장판은 같은 높이 천장에 닿아야 함",
+      "canopy_d_mm": 60.0,
+      "canopy_h_mm": 14,
+      "above_cord_mm": 22.0,
+      "below_cord_mm": 174.7,
+      "fixed_mm": 196.7,
+      "shade": {
+        "w_mm": 1314.0,
+        "d_mm": 473.6,
+        "h_mm": 174.7
+      },
+      "shade_glow": 0.6,
+      "material_basis": "사진만으로 소재를 확정하지 않음 (종이·패브릭·플라스틱·유리·금속 등으로 정하지 않음). 색·광택·결만 근사",
+      "cord": {
+        "min_mm": 150,
+        "max_mm": 2000,
+        "ref_mm": 1000,
+        "basis": "시연용 조절 범위 (추정). 실제 제품의 줄 조절 한계가 아님",
+        "d_mm": 1.5
+      },
+      "spacing": null,
+      "nodes": {
+        "root": "PendantLoop1",
+        "anchor": "CeilingAnchor",
+        "canopy": "Canopy",
+        "cord": "Cord",
+        "shade_assembly": "ShadeAssembly",
+        "shade": "Shade",
+        "emitter": "Emitter",
+        "bottom": "ShadeBottom",
+        "hangers": "Hangers"
+      },
+      "lamp_nodes": [
+        {
+          "lamp": null,
+          "anchor": "CeilingAnchor",
+          "cord": "Cord",
+          "shade_assembly": "ShadeAssembly",
+          "emitter": "Emitter",
+          "bottom": "ShadeBottom"
+        }
+      ],
+      "dims_basis": {
+        "model": "3D 모델 치수 (Fusion 파라미터와 Blender 빌드 실측)",
+        "photo": "사진 속 제품의 실제 치수는 알 수 없어 식탁·의자 등 주변 크기와의 비율로 추정"
+      },
+      "site_note": "루멘·배광·전원 위치·천장 고정 하중은 사진으로 정하지 않았음. 현장 시공 확인 필요",
+      "footprint": "rect",
+      "footprint_basis": "길게 퍼진 갓이라 편집기 판정에서 갓 평면을 등줄 방향 길이 w × 폭 d 사각형으로 본다",
+      "canopies_mm": [
+        [
+          260.0,
+          -200.3
+        ],
+        [
+          -260.0,
+          200.3
+        ]
+      ],
+      "canopies_basis": "한 조명의 천장판 자리 (u = 등줄 방향, v = GLB +Z). 모두 같은 높이 천장에 닿아야 한다"
+    },
+    {
+      "key": "linear1",
+      "name": "일자 LED 바 펜던트",
+      "photo": "참고 이미지 8.webp (창가 벤치 식탁 위 긴 LED 바)",
+      "glb": "models/lights/PendantLinear1.glb",
+      "thumb": "img/lights/linear1.webp",
+      "lamps": 1,
+      "mount": "independent_canopies",
+      "mount_basis": "바 양쪽 가까이 작은 천장판 2개·케이블 2가닥으로 만듦 (추정). 두 천장판은 같은 높이 천장에 닿아야 함",
+      "canopy_d_mm": 60.0,
+      "canopy_h_mm": 12,
+      "above_cord_mm": 18.0,
+      "below_cord_mm": 87.0,
+      "fixed_mm": 105.0,
+      "shade": {
+        "w_mm": 1300.0,
+        "d_mm": 36.0,
+        "h_mm": 87.0
+      },
+      "shade_glow": 0.5,
+      "material_basis": "사진만으로 소재를 확정하지 않음 (종이·패브릭·플라스틱·유리·금속 등으로 정하지 않음). 색·광택·결만 근사",
+      "cord": {
+        "min_mm": 150,
+        "max_mm": 2000,
+        "ref_mm": 1000,
+        "basis": "시연용 조절 범위 (추정). 실제 제품의 줄 조절 한계가 아님",
+        "d_mm": 1.2
+      },
+      "spacing": null,
+      "nodes": {
+        "root": "PendantLinear1",
+        "anchor": "CeilingAnchor",
+        "canopy": "Canopy",
+        "cord": "Cord",
+        "shade_assembly": "ShadeAssembly",
+        "shade": "Shade",
+        "emitter": "Emitter",
+        "bottom": "ShadeBottom",
+        "hangers": "Hangers"
+      },
+      "lamp_nodes": [
+        {
+          "lamp": null,
+          "anchor": "CeilingAnchor",
+          "cord": "Cord",
+          "shade_assembly": "ShadeAssembly",
+          "emitter": "Emitter",
+          "bottom": "ShadeBottom"
+        }
+      ],
+      "dims_basis": {
+        "model": "3D 모델 치수 (Fusion 파라미터와 Blender 빌드 실측)",
+        "photo": "사진 속 제품의 실제 치수는 알 수 없어 식탁·의자 등 주변 크기와의 비율로 추정"
+      },
+      "site_note": "루멘·배광·전원 위치·천장 고정 하중은 사진으로 정하지 않았음. 현장 시공 확인 필요",
+      "footprint": "rect",
+      "footprint_basis": "길게 퍼진 갓이라 편집기 판정에서 갓 평면을 등줄 방향 길이 w × 폭 d 사각형으로 본다",
+      "canopies_mm": [
+        [
+          520.0,
+          0.0
+        ],
+        [
+          -520.0,
+          0.0
+        ]
+      ],
+      "canopies_basis": "한 조명의 천장판 자리 (u = 등줄 방향, v = GLB +Z). 모두 같은 높이 천장에 닿아야 한다"
+    }
+  ]
+}

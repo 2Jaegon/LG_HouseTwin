@@ -1,0 +1,38 @@
+@startuml LG_HouseTwin_UseCase_Core
+left to right direction
+skinparam packageStyle rectangle
+
+actor "고객\n(P1·P2·P3)" as Customer
+actor "인증된 기사\n(시연용 구분)" as Tech
+actor "AI API\n(자연어 변환)" as AI
+actor "LG_benefits API\n(n8n 할인 수집)" as BenefitAPI
+
+rectangle "LG HouseTwin (MVP)" {
+  usecase "UC-01\n공간 및 기존·신규 가전 준비" as UC01
+  usecase "UC-02\n자연어 기반 제품 검색·\n배치 조건 변환" as UC02
+  usecase "UC-03\n3D 공간 조합·배치 비교" as UC03
+  usecase "UC-04\n공식 설치 조건 검토 및\n간섭 검사" as UC04
+  usecase "UC-05\n판정 근거·미검사 범위 및\n조정 대안 확인" as UC05
+  usecase "UC-06\n확정안·근거 저장 및\n상담·시공·설치 공유" as UC06
+  usecase "UC-07\n선택 가전 최대 할인 혜택\n조회 및 예상가 안내" as UC07
+}
+
+Customer --> UC01
+Customer --> UC02
+Customer --> UC03
+Customer --> UC04
+Customer --> UC05
+Customer --> UC06
+Customer --> UC07
+
+UC02 --> AI
+UC07 --> BenefitAPI
+Tech --> UC05
+Tech --> UC06
+
+UC03 ..> UC04 : <<include>>
+UC04 ..> UC05 : <<extend>>
+UC06 ..> UC04 : <<include>>
+UC06 ..> UC07 : <<extend>>
+
+@enduml

@@ -1,0 +1,24 @@
+{
+  "note": "레퍼런스 사진 → 하우니 스타일 태그(recommender/styles.py STYLES). 사진 제목·색을 보고 사람이 단 꼬리표다. space는 사진이 보여 주는 공간, tone은 주된 장 색.",
+  "references": {
+    "ref_k01_marble_island": {"styles": ["white", "hotel", "french_classic", "natural"], "tone": "warm_white", "finish": "matte", "space": "kitchen", "image": true},
+    "ref_k02_greige_wenge": {"styles": ["modern", "dark", "hotel"], "tone": "greige", "finish": "matte", "space": "kitchen", "image": true},
+    "ref_k03_charcoal_wood": {"styles": ["dark", "modern"], "tone": "charcoal", "finish": "wood", "space": "kitchen", "image": true},
+    "ref_k04_plaster_greige": {"styles": ["minimal", "mediterranean", "modern"], "tone": "greige", "finish": "plaster", "space": "kitchen", "image": true},
+    "ref_k05_smoked_oak_travertine": {"styles": ["natural", "mediterranean", "hotel"], "tone": "smoked_oak", "finish": "wood", "space": "kitchen", "image": true},
+    "ref_k06_white_smoked_oak": {"styles": ["white", "nordic", "natural"], "tone": "white", "finish": "matte", "space": "kitchen", "image": true},
+    "ref_k07_warmwhite_l": {"styles": ["white", "minimal", "nordic"], "tone": "warm_white", "finish": "matte", "space": "kitchen", "image": true},
+    "ref_k08_white_alu": {"styles": ["white", "modern", "minimal"], "tone": "white", "finish": "matte", "space": "kitchen", "image": true},
+    "ref_k09_cream_brass": {"styles": ["french_classic", "hotel", "vintage"], "tone": "cream", "finish": "matte", "space": "kitchen", "image": true},
+    "ref_k10_plaster_lightgreige": {"styles": ["mediterranean", "minimal", "natural"], "tone": "light_greige", "finish": "plaster", "space": "kitchen", "image": true},
+    "ref_softwhite_display": {"styles": ["white", "nordic", "minimal"], "tone": "soft_white", "finish": "matte", "space": "kitchen", "image": true},
+    "ref_warmivory_u": {"styles": ["french_classic", "natural", "white"], "tone": "warm_ivory", "finish": "matte", "space": "kitchen", "image": true},
+    "ref_white_integrated": {"styles": ["white", "minimal", "modern"], "tone": "white", "finish": "matte", "space": "kitchen", "image": true},
+    "ref_white_vertical": {"styles": ["white", "modern", "nordic"], "tone": "white", "finish": "matte", "space": "kitchen", "image": true},
+    "ref_1": {"styles": ["hotel", "dark"], "tone": "bronze", "finish": "mirror", "space": "kitchen", "image": false},
+    "ref_2": {"styles": ["natural", "vintage"], "tone": "wood", "finish": "wood", "space": "kitchen", "image": false},
+    "ref_3": {"styles": ["modern"], "tone": "taupe", "finish": "matte", "space": "kitchen", "image": false},
+    "ref_4": {"styles": ["vintage", "natural"], "tone": "walnut", "finish": "wood", "space": "kitchen", "image": false},
+    "ref_5": {"styles": ["modern", "minimal"], "tone": "grey", "finish": "matte", "space": "kitchen", "image": false}
+  }
+}

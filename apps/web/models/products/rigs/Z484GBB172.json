@@ -1,0 +1,74 @@
+{
+ "sku": "Z484GBB172.AKOR",
+ "package_id": "LG-fridges-and-kimchi-47-handoff-20261203",
+ "installation_type": "fit_max",
+ "nodes": {
+  "drawer_middle": {
+   "kind": "translation",
+   "axis": 1,
+   "sign": -1,
+   "anchor_mm": [
+    0,
+    0,
+    0
+   ],
+   "travel_mm": 363.05,
+   "official_travel_mm": null,
+   "software_limit_status": "temporary_visualization"
+  },
+  "drawer_lower": {
+   "kind": "translation",
+   "axis": 1,
+   "sign": -1,
+   "anchor_mm": [
+    0,
+    0,
+    0
+   ],
+   "travel_mm": 363.05,
+   "official_travel_mm": null,
+   "software_limit_status": "temporary_visualization"
+  },
+  "door_left": {
+   "kind": "rotation",
+   "axis": 2,
+   "sign": -1,
+   "anchor_mm": [
+    -400.5,
+    -295.5,
+    902.0000048709169
+   ],
+   "max_deg": 110,
+   "official_max_deg": 110,
+   "software_limit_status": "official_upper_angle_only",
+   "path_status": "photo_reconstructed_unverified",
+   "compound_visualization": true
+  },
+  "door_right": {
+   "kind": "rotation",
+   "axis": 2,
+   "sign": 1,
+   "anchor_mm": [
+    400.5,
+    -295.5,
+    902.0000048709169
+   ],
+   "max_deg": 110,
+   "official_max_deg": 110,
+   "software_limit_status": "official_upper_angle_only",
+   "path_status": "photo_reconstructed_unverified",
+   "compound_visualization": true
+  }
+ },
+ "hinges": {
+  "door_left": {
+   "min_deg": 0,
+   "max_deg": 110
+  },
+  "door_right": {
+   "min_deg": 0,
+   "max_deg": 110
+  }
+ },
+ "note": "문·뚜껑 최대각 중 공식 값은 official_max_deg, 서랍 이동량과 나머지는 전달본 시각화 임시값. 설치 판정에 쓰지 않는다"
+}

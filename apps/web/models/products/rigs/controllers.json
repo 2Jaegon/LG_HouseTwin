@@ -1,0 +1,95 @@
+[
+ {
+  "from": "g646-controller.mjs",
+  "file": "g646.js",
+  "skus": [
+   "G646GBB341"
+  ]
+ },
+ {
+  "from": "m876-controller.mjs",
+  "file": "m876.js",
+  "skus": [
+   "M876GBB582"
+  ]
+ },
+ {
+  "from": "p606-controller.mjs",
+  "file": "p606.js",
+  "skus": [
+   "P606GBB092"
+  ]
+ },
+ {
+  "from": "a202-controller.mjs",
+  "file": "a202.js",
+  "skus": [
+   "A202S",
+   "A202W"
+  ]
+ },
+ {
+  "from": "b053-controller.mjs",
+  "file": "b053.js",
+  "skus": [
+   "B053S14"
+  ]
+ },
+ {
+  "from": "b053-controller.mjs",
+  "file": "b053-b053w14.js",
+  "skus": [
+   "B053W14"
+  ]
+ },
+ {
+  "from": "b103-controller.mjs",
+  "file": "b103.js",
+  "skus": [
+   "B103S14"
+  ]
+ },
+ {
+  "from": "t876-controller.mjs",
+  "file": "t876.js",
+  "skus": [
+   "T876MEE1H1"
+  ]
+ },
+ {
+  "from": "d646-controller.mjs",
+  "file": "d646.js",
+  "skus": [
+   "D646GBB041"
+  ]
+ },
+ {
+  "from": "g031-controller.mjs",
+  "file": "g031.js",
+  "skus": [
+   "G646GBB031"
+  ]
+ },
+ {
+  "from": "selected-controller.mjs",
+  "file": "selected.js",
+  "skus": [
+   "G646GBB021",
+   "G646MEE021",
+   "D646MEE021",
+   "H876GBB111",
+   "Q405MEE131",
+   "S836MDS002",
+   "T876MEE012",
+   "T876MQQ1H1",
+   "H876GBB011",
+   "Q405MEE133",
+   "D646SLL041",
+   "S834MEE111",
+   "M876GBB231",
+   "S836MEE022",
+   "M616GBB0M1",
+   "T873MEE111"
+  ]
+ }
+]

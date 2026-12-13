@@ -1,0 +1,444 @@
+{
+ "meta": {
+  "date": "2026-12-08T23:15",
+  "commit": "cc272656",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "effort": "low",
+  "fallback_model": "gemini-3.5-flash-lite",
+  "timeout_s": 120.0,
+  "busy_wait_s": 3.0,
+  "images": [
+   "syn_a",
+   "syn_b"
+  ],
+  "runs": 3
+ },
+ "groups": [
+  {
+   "image": "syn_a",
+   "mode": "pixels",
+   "runs": 3,
+   "ok_runs": 3,
+   "exact_runs": 3,
+   "within10": [
+    "10/10",
+    "10/10",
+    "10/10"
+   ],
+   "tick_err_mean": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tick_err_max": [
+    0,
+    0,
+    0
+   ],
+   "W": [
+    11400,
+    11400,
+    11400
+   ],
+   "H": [
+    8400,
+    8400,
+    8400
+   ],
+   "W_true": 11400,
+   "H_true": 8400,
+   "walls": [
+    16,
+    16,
+    16
+   ],
+   "openings": [
+    4,
+    4,
+    4
+   ],
+   "spaces": [
+    4,
+    4,
+    4
+   ],
+   "notes": [],
+   "failures": [],
+   "seconds": {
+    "n": 3,
+    "mean": 19.027,
+    "median": 18.59,
+    "p95": 23.52,
+    "max": 23.52
+   },
+   "calls_per_read": {
+    "n": 3,
+    "mean": 2.333,
+    "median": 2,
+    "p95": 3,
+    "max": 3
+   },
+   "call_errors": [
+    {
+     "error": "InternalServerError",
+     "status": 503,
+     "s": 3.838
+    }
+   ],
+   "models_answered": [
+    "gemini-3.5-flash-lite"
+   ],
+   "tokens_total_per_read": {
+    "n": 3,
+    "mean": 13800,
+    "median": 13800,
+    "p95": 13800,
+    "max": 13800
+   },
+   "tokens_prompt_per_read": {
+    "n": 3,
+    "mean": 13408,
+    "median": 13408,
+    "p95": 13408,
+    "max": 13408
+   },
+   "tokens_completion_per_read": {
+    "n": 3,
+    "mean": 392,
+    "median": 392,
+    "p95": 392,
+    "max": 392
+   }
+  },
+  {
+   "image": "syn_a",
+   "mode": "old",
+   "runs": 3,
+   "ok_runs": 3,
+   "exact_runs": 0,
+   "within10": [
+    "8/10",
+    "7/10",
+    "7/10"
+   ],
+   "tick_err_mean": [
+    150.0,
+    240.0,
+    240.0
+   ],
+   "tick_err_max": [
+    1200,
+    1500,
+    1500
+   ],
+   "W": [
+    11400,
+    11400,
+    11400
+   ],
+   "H": [
+    8400,
+    8400,
+    8400
+   ],
+   "W_true": 11400,
+   "H_true": 8400,
+   "walls": [
+    17,
+    16,
+    16
+   ],
+   "openings": [
+    5,
+    5,
+    5
+   ],
+   "spaces": [
+    0,
+    0,
+    0
+   ],
+   "notes": [],
+   "failures": [],
+   "seconds": {
+    "n": 3,
+    "mean": 8.897,
+    "median": 8.69,
+    "p95": 14.26,
+    "max": 14.26
+   },
+   "calls_per_read": {
+    "n": 3,
+    "mean": 1.667,
+    "median": 2,
+    "p95": 2,
+    "max": 2
+   },
+   "call_errors": [
+    {
+     "error": "InternalServerError",
+     "status": 503,
+     "s": 4.981
+    },
+    {
+     "error": "InternalServerError",
+     "status": 503,
+     "s": 2.115
+    }
+   ],
+   "models_answered": [
+    "gemini-3.5-flash-lite"
+   ],
+   "tokens_total_per_read": {
+    "n": 3,
+    "mean": 2870,
+    "median": 2829,
+    "p95": 2953,
+    "max": 2953
+   },
+   "tokens_prompt_per_read": {
+    "n": 3,
+    "mean": 1736,
+    "median": 1736,
+    "p95": 1736,
+    "max": 1736
+   },
+   "tokens_completion_per_read": {
+    "n": 3,
+    "mean": 1134,
+    "median": 1093,
+    "p95": 1217,
+    "max": 1217
+   }
+  },
+  {
+   "image": "syn_b",
+   "mode": "pixels",
+   "runs": 3,
+   "ok_runs": 2,
+   "exact_runs": 2,
+   "within10": [
+    "11/11",
+    "11/11"
+   ],
+   "tick_err_mean": [
+    0.0,
+    0.0
+   ],
+   "tick_err_max": [
+    0,
+    0
+   ],
+   "W": [
+    12600,
+    12600
+   ],
+   "H": [
+    9900,
+    9900
+   ],
+   "W_true": 12600,
+   "H_true": 9900,
+   "walls": [
+    19,
+    19
+   ],
+   "openings": [
+    7,
+    7
+   ],
+   "spaces": [
+    5,
+    5
+   ],
+   "notes": [],
+   "failures": [
+    {
+     "run": 2,
+     "error": "PlanReadError"
+    }
+   ],
+   "seconds": {
+    "n": 3,
+    "mean": 92.81,
+    "median": 69.4,
+    "p95": 193.08,
+    "max": 193.08
+   },
+   "calls_per_read": {
+    "n": 3,
+    "mean": 4,
+    "median": 4,
+    "p95": 6,
+    "max": 6
+   },
+   "call_errors": [
+    {
+     "error": "InternalServerError",
+     "status": 503,
+     "s": 25.834
+    },
+    {
+     "error": "InternalServerError",
+     "status": 503,
+     "s": 24.865
+    },
+    {
+     "error": "InternalServerError",
+     "status": 503,
+     "s": 7.17
+    },
+    {
+     "error": "InternalServerError",
+     "status": 503,
+     "s": 7.182
+    },
+    {
+     "error": "InternalServerError",
+     "status": 503,
+     "s": 1.17
+    },
+    {
+     "error": "InternalServerError",
+     "status": 503,
+     "s": 7.264
+    },
+    {
+     "error": "InternalServerError",
+     "status": 503,
+     "s": 35.624
+    },
+    {
+     "error": "APITimeoutError",
+     "status": null,
+     "s": 120.011
+    }
+   ],
+   "models_answered": [
+    "gemini-3.5-flash-lite"
+   ],
+   "tokens_total_per_read": {
+    "n": 3,
+    "mean": 7371,
+    "median": 7396,
+    "p95": 14717,
+    "max": 14717
+   },
+   "tokens_prompt_per_read": {
+    "n": 3,
+    "mean": 7103.667,
+    "median": 7017,
+    "p95": 14294,
+    "max": 14294
+   },
+   "tokens_completion_per_read": {
+    "n": 3,
+    "mean": 267.333,
+    "median": 379,
+    "p95": 423,
+    "max": 423
+   }
+  },
+  {
+   "image": "syn_b",
+   "mode": "old",
+   "runs": 3,
+   "ok_runs": 0,
+   "exact_runs": 0,
+   "within10": [],
+   "tick_err_mean": [],
+   "tick_err_max": [],
+   "W": [],
+   "H": [],
+   "W_true": null,
+   "H_true": null,
+   "walls": [],
+   "openings": [],
+   "spaces": [],
+   "notes": [],
+   "failures": [
+    {
+     "run": 0,
+     "error": "PlanReadError"
+    },
+    {
+     "run": 1,
+     "error": "PlanReadError"
+    },
+    {
+     "run": 2,
+     "error": "PlanReadError"
+    }
+   ],
+   "seconds": {
+    "n": 3,
+    "mean": 6.533,
+    "median": 6.23,
+    "p95": 7.54,
+    "max": 7.54
+   },
+   "calls_per_read": {
+    "n": 3,
+    "mean": 2,
+    "median": 2,
+    "p95": 2,
+    "max": 2
+   },
+   "call_errors": [
+    {
+     "error": "InternalServerError",
+     "status": 503,
+     "s": 2.698
+    },
+    {
+     "error": "InternalServerError",
+     "status": 503,
+     "s": 1.838
+    },
+    {
+     "error": "InternalServerError",
+     "status": 503,
+     "s": 1.633
+    },
+    {
+     "error": "InternalServerError",
+     "status": 503,
+     "s": 1.197
+    },
+    {
+     "error": "InternalServerError",
+     "status": 503,
+     "s": 1.118
+    },
+    {
+     "error": "InternalServerError",
+     "status": 503,
+     "s": 2.114
+    }
+   ],
+   "models_answered": [],
+   "tokens_total_per_read": {
+    "n": 3,
+    "mean": 0,
+    "median": 0,
+    "p95": 0,
+    "max": 0
+   },
+   "tokens_prompt_per_read": {
+    "n": 3,
+    "mean": 0,
+    "median": 0,
+    "p95": 0,
+    "max": 0
+   },
+   "tokens_completion_per_read": {
+    "n": 3,
+    "mean": 0,
+    "median": 0,
+    "p95": 0,
+    "max": 0
+   }
+  }
+ ]
+}

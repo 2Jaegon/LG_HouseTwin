@@ -1,0 +1,11 @@
+#!/bin/sh
+# jaegon에는 직접 push하지 못하게 막는다 (docs/team.md).
+# jaegon은 머지하면 웹이 바로 배포되는 브랜치라 PR로만 바꾼다. 켜기: bash scripts/setup-pc.sh <내 브랜치>
+while read -r local_ref local_sha remote_ref remote_sha; do
+  if [ "$remote_ref" = "refs/heads/jaegon" ]; then
+    echo "jaegon에는 직접 push하지 않아요 (direct push to jaegon is blocked)." >&2
+    echo "내 브랜치에 push한 뒤 PR로 합쳐 주세요: gh pr create --base jaegon" >&2
+    exit 1
+  fi
+done
+exit 0

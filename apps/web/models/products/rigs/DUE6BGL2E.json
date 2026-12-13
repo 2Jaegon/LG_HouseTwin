@@ -1,0 +1,28 @@
+{
+ "sku": "DUE6BGL2E.AKOR",
+ "package_id": "LG-dishwashers-21-web-20261203",
+ "geometry_group": "DW-04",
+ "hinges": {
+  "DoorHinge": {
+   "min_deg": 0,
+   "max_deg": 90
+  }
+ },
+ "rack_unlock_deg": 85,
+ "auto_dry_deg": 10,
+ "drawers": {
+  "Rack_lower": {
+   "axis": "+Z",
+   "travel_m": 0.49
+  },
+  "Rack_upper": {
+   "axis": "+Z",
+   "travel_m": 0.43
+  },
+  "Rack_cutlery": {
+   "axis": "+Z",
+   "travel_m": 0.4
+  }
+ },
+ "evidence": "전달본 dishwasher_motion: 시각화 추정. 설치 판정에 쓰지 않는다"
+}

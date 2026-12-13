@@ -1,0 +1,467 @@
+"""도면 벽 확인: 고객이 잘못 읽힌 벽을 지우고 빠진 벽을 그린 대로 room.json을 고친다 (docs/specs/api.md '벽 확인').
+
+새 벽의 두께·높이는 옆 벽을 따른다. 이어 그린 벽은 그 벽과 똑같이, 가로로 새로 막는 벽은 닿는 벽 가운데
+가장 얇은 두께(칸막이)와 가장 높은 높이로 세운다.
+스캔 + 도면 집은 도면을 다시 맞추면 벽을 새로 만들기 때문에, 고친 것을 도면 좌표로 적어 두고(log_edit) 다시 적용한다(replay).
+"""
+from __future__ import annotations
+
+import math
+import re
+from statistics import median
+
+from core.models import Opening, Room, ScannedDims, Wall
+
+from .outline import floor_outline
+from .tidy import NoRoom, tidy_openings
+
+DEFAULT_T, DEFAULT_H = 0.1, 2.4
+SAME_LINE_M = 0.15   # 이만큼 안에서 같은 줄·같은 벽으로 본다
+TOUCH_M = 0.05       # 벽 면에서 이 안이면 그 벽에 닿은 것
+PARALLEL_SIN = 0.09  # 약 5°
+
+Seg = tuple[tuple[float, float], tuple[float, float]]
+
+
+def _off(p, a, b) -> tuple[float, float]:
+    """선분 a→b 기준 점 p의 (따라간 거리, 옆으로 벗어난 거리)"""
+    length = math.dist(a, b) or 1.0
+    ux, uy = (b[0] - a[0]) / length, (b[1] - a[1]) / length
+    dx, dy = p[0] - a[0], p[1] - a[1]
+    return dx * ux + dy * uy, abs(-dx * uy + dy * ux)
+
+
+def _near(p, w: Wall) -> bool:
+    length = math.dist(w.start, w.end)
+    t, d = _off(p, w.start, w.end)
+    reach = (w.thickness_m or DEFAULT_T) / 2 + TOUCH_M
+    return d <= reach and -reach <= t <= length + reach
+
+
+def _continues(w: Wall, a, b) -> bool:
+    """벽 w를 같은 줄에서 이어 그린 것인가"""
+    la, lb = math.dist(w.start, w.end), math.dist(a, b)
+    if la < 1e-6 or lb < 1e-6:
+        return False
+    cross = (w.end[0] - w.start[0]) * (b[1] - a[1]) - (w.end[1] - w.start[1]) * (b[0] - a[0])
+    if abs(cross) / (la * lb) > PARALLEL_SIN:
+        return False
+    return all(_off(p, w.start, w.end)[1] <= SAME_LINE_M for p in (a, b))
+
+
+def _dims(walls: list[Wall], a, b) -> tuple[float, float]:
+    touching = [w for w in walls if _near(a, w) or _near(b, w)]
+    same = next((w for w in touching if _continues(w, a, b)), None)
+    if same is not None:
+        return same.thickness_m or DEFAULT_T, same.scanned.height_m
+    if touching:
+        return min(w.thickness_m or DEFAULT_T for w in touching), max(w.scanned.height_m for w in touching)
+    if not walls:
+        return DEFAULT_T, DEFAULT_H
+    return median(w.thickness_m or DEFAULT_T for w in walls), median(w.scanned.height_m for w in walls)
+
+
+def edit_walls(room: Room, remove: set[str], add: list[Seg], unseen: bool = False) -> tuple[Room, list[str]]:
+    """벽을 지우고(그 벽의 문·창도) 새 벽을 세운다. (고친 집, 새 벽 id)를 돌려준다.
+
+    unseen: 스캔 + 도면 집. 새 벽은 스캔이 본 적이 없는 벽(seen_m = 0, 0)이다."""
+    used = [int(m[1]) for w in room.walls if (m := re.fullmatch(r"w(\d+)", w.wall_id))]
+    n = max(used, default=0)
+    keep = [w for w in room.walls if w.wall_id not in remove]
+    taken = {w.wall_id for w in room.walls}
+    new = []
+    for a, b in add:
+        a, b = (round(float(a[0]), 3), round(float(a[1]), 3)), (round(float(b[0]), 3), round(float(b[1]), 3))
+        n += 1
+        while f"w{n}" in taken:
+            n += 1
+        thick, height = _dims(keep + new, a, b)
+        new.append(Wall(wall_id=f"w{n}", start=a, end=b, thickness_m=thick, seen_m=(0.0, 0.0) if unseen else None,
+                        scanned=ScannedDims(length_m=round(math.dist(a, b), 3), height_m=height)))
+    openings = [o for o in room.openings if o.wall_id not in remove]
+    update = {"walls": keep + new, "openings": openings}
+    if remove and not room.floor and not room.floors:
+        # 바닥·천장은 벽이 닫는 모양을 따른다. 바깥벽을 지우면 그 방 바닥이 사라지니 지우기 전 모양을 바닥으로 남긴다.
+        # shortcut: 남긴 뒤 벽을 더 바깥에 새로 세워도 바닥은 늘지 않는다. 그런 요청이 오면 그때 넓힌다.
+        was, now = floor_outline(room.walls), floor_outline(keep + new)
+        if was and (now is None or _ring_area(now) < _ring_area(was) - 0.01):
+            update["floor"] = [(round(x, 3), round(y, 3)) for x, y in was]
+    return tidy_openings(room.model_copy(update=update)), [w.wall_id for w in new]
+
+
+def _ring_area(r) -> float:
+    return abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(r, list(r[1:]) + [r[0]]))) / 2
+
+
+DOOR_H, WINDOW_H, WINDOW_SILL = 2.1, 1.2, 0.9
+HEAD_GAP = 0.05  # 문·창 위로 남기는 벽 (천장에 닿지 않게)
+
+
+def _new_id(taken: set[str]) -> str:
+    n = 1
+    while f"c{n}" in taken:
+        n += 1
+    return f"c{n}"
+
+
+REPLACE_M = 0.05  # 새로 넣은 문·창과 벽 따라 이만큼 넘게 겹친 원래 문·창은 바꾼다 (웹 walk.js replacedOpenings와 같은 값)
+
+
+def edit_openings(room: Room, put: list[tuple] = (), take: set[str] = frozenset()) -> tuple[Room, list[str]]:
+    """고객이 벽 확인에서 넣은 문·창을 세우고(put), 잘못 읽힌 문·창을 뺀다(take). (고친 집, 새 문·창 id).
+
+    put: [(벽 id, "door" | "window", 벽 start에서 m, 폭 m)]. 벽 끝을 넘으면 안으로 들이고, 닿는 벽은 비켜
+    가까운 빈자리로 조금 옮긴다(tidy). 같은 벽에서 REPLACE_M 넘게 겹친 원래 문·창은 새 것으로 바꾼다.
+    들어갈 자리가 없으면 NoRoom, 없는 벽이면 KeyError."""
+    walls = {w.wall_id: w for w in room.walls}
+    openings = [o for o in room.openings if o.opening_id not in take]
+    taken = {o.opening_id for o in room.openings}
+    new = []
+    for wid, kind, offset, width in put:
+        if kind not in ("door", "window"):
+            raise ValueError(kind)
+        w = walls[wid]
+        L, width = math.dist(w.start, w.end), float(width)
+        if width > L:
+            raise NoRoom(wid)
+        top = ((w.measured.height_m if w.measured else None) or w.scanned.height_m or DEFAULT_H) - HEAD_GAP
+        if kind == "door":
+            sill, height = 0.0, min(DOOR_H, top)
+        else:
+            sill = min(WINDOW_SILL, max(0.0, top - WINDOW_H))
+            height = min(WINDOW_H, top - sill)
+        oid = _new_id(taken)
+        taken.add(oid)
+        new.append(Opening(opening_id=oid, type=kind, wall_id=wid, offset_m=round(min(max(float(offset), 0.0), L - width), 3),
+                           width_m=round(width, 3), height_m=round(height, 3), sill_m=round(sill, 3),
+                           hinge=None, swing=None))  # 여는 쪽은 모른다: 3D·평면도가 집 가운데 쪽으로 연다 (walk.js doorHang)
+    # 이미 문·창이 있던 자리에 넣으면 새로 넣은 것이 그 자리를 차지한다 (지예, 2026-12-09): 벽 따라 겹친 원래 것은 뺀다
+    openings = [o for o in openings if not any(n.wall_id == o.wall_id and min(n.offset_m + n.width_m, o.offset_m + o.width_m)
+                                                   - max(n.offset_m, o.offset_m) > REPLACE_M for n in new)]
+    fixed = tidy_openings(room.model_copy(update={"openings": openings + new}))
+    left = {o.opening_id for o in fixed.openings}
+    if any(o.opening_id not in left for o in new):
+        raise NoRoom(next(o.wall_id for o in new if o.opening_id not in left))
+    return fixed, [o.opening_id for o in new]
+
+
+def opening_span(room: Room, o: Opening) -> Seg:
+    """문·창이 벽 위에서 차지하는 두 끝 (집 좌표)"""
+    w = room.wall(o.wall_id)
+    L = math.dist(w.start, w.end) or 1.0
+    at = lambda t: (w.start[0] + (w.end[0] - w.start[0]) * t / L, w.start[1] + (w.end[1] - w.start[1]) * t / L)  # noqa: E731
+    return at(o.offset_m), at(o.offset_m + o.width_m)
+
+
+def _covered(a, b, seg) -> bool:
+    """선분 a-b가 seg 위에 놓이는가 (같은 벽을 나눠 다시 만든 조각도 포함)"""
+    length = math.dist(seg[0], seg[1])
+    return all(d <= SAME_LINE_M and -SAME_LINE_M <= t <= length + SAME_LINE_M
+               for t, d in (_off(p, seg[0], seg[1]) for p in (a, b)))
+
+
+def _mid(s) -> tuple[float, float]:
+    return (s[0][0] + s[1][0]) / 2, (s[0][1] + s[1][1]) / 2
+
+
+def log_edit(log: dict | None, removed: list[Seg], added: list[Seg], put: list = (), take: list[Seg] = ()) -> dict:
+    """지금까지 고객이 지운 벽과 그린 벽, 넣은 문·창(put: (끝, 끝, 종류))과 뺀 문·창(take).
+    직접 그린 벽·넣은 문을 다시 지우면 '그린 것'·'넣은 것'에서만 뺀다."""
+    def row(s):
+        return [[round(float(v), 3) for v in s[0]], [round(float(v), 3) for v in s[1]]]
+
+    log = log or {}
+    gone = list(log.get("removed") or [])
+    drawn = list(log.get("added") or [])
+    for s in removed:
+        left = [d for d in drawn if not _covered(d[0], d[1], s)]
+        if len(left) == len(drawn):
+            gone.append(row(s))
+        drawn = left
+    doors = list(log.get("doors") or [])
+    no_doors = list(log.get("no_doors") or [])
+    for s in take:
+        left = [d for d in doors if not _covered(_mid(d), _mid(d), s)]
+        if len(left) == len(doors):
+            no_doors.append(row(s))
+        doors = left
+    out = {"removed": gone, "added": drawn + [row(s) for s in added]}
+    doors += [[*row((a, b)), kind] for a, b, kind in put]
+    if doors or no_doors:
+        out.update(doors=doors, no_doors=no_doors)
+    if log.get("hangs"):
+        out["hangs"] = log["hangs"]
+    return out
+
+
+_HINGE_END = {"start": "a", "end": "b", "both": "both"}
+
+
+def log_hang(log: dict | None, span: Seg, hinge: str, swing: str) -> dict:
+    """고객이 정한 문 여는 쪽. span: 문 두 끝(벽 start 쪽이 먼저, 도면 좌표). 경첩은 그 끝(a·b)으로, 여는 쪽은 a→b 기준으로 적는다.
+    같은 문을 다시 정하면 앞의 것을 바꾼다."""
+    log = dict(log or {})
+    row = [[round(float(v), 3) for v in span[0]], [round(float(v), 3) for v in span[1]]]
+    hangs = [h for h in log.get("hangs") or [] if not _covered(_mid(h), _mid(h), span)]
+    log["hangs"] = hangs + [[*row, _HINGE_END[hinge], swing]]
+    return log
+
+
+def _apply_hangs(room: Room, hangs: list, at) -> Room:
+    """적어 둔 여는 쪽을 가운데가 그 자리에 오는 문에 다시 단다. 다시 만든 벽이 거꾸로 가면 뒤집어 단다."""
+    walls = {w.wall_id: w for w in room.walls}
+    ops = list(room.openings)
+    for a, b, end, swing in hangs:
+        a, b = at(a), at(b)
+        for i, o in enumerate(ops):
+            w = walls.get(o.wall_id)
+            if o.type != "door" or w is None or not _covered(_mid(opening_span(room, o)), _mid(opening_span(room, o)), (a, b)):
+                continue
+            same = _off(a, w.start, w.end)[0] <= _off(b, w.start, w.end)[0]
+            hinge = "both" if end == "both" else ("start" if (end == "a") == same else "end")
+            side = swing if same else {"left": "right", "right": "left"}[swing]
+            ops[i] = o.model_copy(update={"hinge": hinge, "swing": side})
+    return room.model_copy(update={"openings": ops})
+
+
+def replay(room: Room, log: dict, at) -> tuple[Room, list[str], list[str]]:
+    """다시 만든 벽에 고객이 고친 것을 다시 적용한다. at: 적어 둔 좌표 → 지금 집 좌표.
+
+    (고친 집, 지운 벽 id, 새 벽 id)를 돌려준다."""
+    gone = [(at(a), at(b)) for a, b in log.get("removed") or []]
+    remove = [w.wall_id for w in room.walls if any(_covered(w.start, w.end, s) for s in gone)]
+    room, added = edit_walls(room, set(remove), [(at(a), at(b)) for a, b in log.get("added") or []], unseen=True)
+    # 문·창: 뺀 것은 가운데가 적어 둔 자리에 오는 것, 넣은 것은 두 끝이 놓이는 벽에 다시 넣는다 (벽이 없으면 건너뛴다)
+    no = [(at(a), at(b)) for a, b in log.get("no_doors") or []]
+    ids = {w.wall_id for w in room.walls}
+    take = {o.opening_id for o in room.openings if o.wall_id in ids and
+            any(_covered(_mid(opening_span(room, o)), _mid(opening_span(room, o)), s) for s in no)}
+    if take:
+        room, _ = edit_openings(room, take=take)
+    for a, b, kind in log.get("doors") or []:
+        a, b = at(a), at(b)
+        w = next((w for w in room.walls if _covered(a, b, (w.start, w.end))), None)
+        if w is None:
+            continue
+        t0, t1 = sorted((_off(a, w.start, w.end)[0], _off(b, w.start, w.end)[0]))
+        try:
+            room, _ = edit_openings(room, put=[(w.wall_id, kind, round(t0, 3), round(t1 - t0, 3))])
+        except (NoRoom, ValueError):
+            continue
+    if log.get("hangs"):
+        room = _apply_hangs(room, log["hangs"], at)
+    return room, remove, added
+
+
+# ---- 발코니 확장: 벽 옮기기 · 벽 높이 (docs/superpowers/specs/2026-12-09-balcony-expand-design.md) ----
+MAX_MOVE_M = 6.0
+GONE_M = 0.05    # 줄어 이보다 짧아진 벽은 없앤다
+MERGE_M = 0.05   # 옮긴 벽이 나란한 벽에서 이 안이면 합친다
+MIN_OVERLAP_M = 0.1  # 나란한 벽과 길이가 이만큼 겹쳐야 그 벽을 지나가지 못한다 (웹 wallmove.js와 같다)
+FLOOR_REACH_M = 0.2  # 바닥 테두리·영역 꼭짓점이 벽 가운데 줄에서 이만큼(+두께 반) 안이면 그 벽 위에 있다
+MIN_WALL_H, MAX_WALL_H = 0.1, 5.0
+MIN_OPENING_H = 0.3
+
+
+def _unit(w: Wall) -> tuple[float, float]:
+    L = math.dist(w.start, w.end) or 1.0
+    return (w.end[0] - w.start[0]) / L, (w.end[1] - w.start[1]) / L
+
+
+def _parallel(a: Wall, b: Wall) -> bool:
+    (ax, ay), (bx, by) = _unit(a), _unit(b)
+    return abs(ax * by - ay * bx) <= PARALLEL_SIN
+
+
+def outward(room: Room, wall_id: str) -> tuple[float, float]:
+    """벽에 수직이고 집 가운데(모든 벽 끝점의 평균)에서 멀어지는 쪽. 웹(wallmove.js)과 같은 식"""
+    w = room.wall(wall_id)
+    ux, uy = _unit(w)
+    n = (-uy, ux)
+    pts = [q for x in room.walls for q in (x.start, x.end)]
+    cx, cy = sum(q[0] for q in pts) / len(pts), sum(q[1] for q in pts) / len(pts)
+    mx, my = (w.start[0] + w.end[0]) / 2, (w.start[1] + w.end[1]) / 2
+    return n if (mx - cx) * n[0] + (my - cy) * n[1] >= 0 else (-n[0], -n[1])
+
+
+def moved_points(points, w: Wall, delta) -> list[tuple[float, float]]:
+    """벽 w 위에 있던 점(바닥 테두리·영역 꼭짓점)만 delta만큼 옮긴다"""
+    L = math.dist(w.start, w.end)
+    reach = (w.thickness_m or DEFAULT_T) / 2 + FLOOR_REACH_M
+    out = []
+    for p in points:
+        t, d = _off(p, w.start, w.end)
+        on = d <= reach and -reach <= t <= L + reach
+        out.append((round(p[0] + delta[0], 3), round(p[1] + delta[1], 3)) if on else (p[0], p[1]))
+    return out
+
+
+def _seg_wall(w: Wall, a, b, **extra) -> Wall:
+    a, b = (round(a[0], 3), round(a[1], 3)), (round(b[0], 3), round(b[1], 3))
+    m = w.measured
+    if m is not None and m.length_m is not None:  # 길이가 바뀌면 줄자 길이는 더 맞지 않는다 (높이는 남긴다)
+        m = m.model_copy(update={"length_m": None}) if (m.height_m or m.depth_m) else None
+    return w.model_copy(update={"start": a, "end": b, "measured": m,
+                                "scanned": w.scanned.model_copy(update={"length_m": round(math.dist(a, b), 3)}), **extra})
+
+
+BEYOND_MIN_M, BEYOND_MAX_M = 0.3, 30.0  # 너머를 볼 때 몇 cm 어긋나 겹친 벽(스캔·도면)은 건너뛴다
+
+
+def _outer_wall(walls: list[Wall], w: Wall, s: Wall, c: float, n) -> bool:
+    """나란한 벽 s(w에서 바깥쪽 n으로 c m)를 지나면 집 밖인가: 겹친 구간 가운데에서 더 나아가 만나는 벽이 없으면 바깥벽(새시).
+    만나는 벽이 있으면 집 안 벽이라 지나갈 수 있다 (웹 wallmove.isOuterWall과 같다)."""
+    L = math.dist(w.start, w.end)
+    ux, uy = _unit(w)
+    ta, tb = _off(s.start, w.start, w.end)[0], _off(s.end, w.start, w.end)[0]
+    t = (max(0.0, min(ta, tb)) + min(L, max(ta, tb))) / 2
+    k = 1.0 if c > 0 else -1.0
+    px, py = w.start[0] + ux * t + n[0] * c, w.start[1] + uy * t + n[1] * c
+    dx, dy = n[0] * k, n[1] * k
+    for x in walls:
+        if x.wall_id in (w.wall_id, s.wall_id):
+            continue
+        ex, ey = x.end[0] - x.start[0], x.end[1] - x.start[1]
+        den = dx * ey - dy * ex
+        if abs(den) < 1e-9:
+            continue
+        qx, qy = x.start[0] - px, x.start[1] - py
+        r, v = (qx * ey - qy * ex) / den, (qx * dy - qy * dx) / den  # 반직선 위 거리, 벽 위 비율
+        if BEYOND_MIN_M < r <= BEYOND_MAX_M and 0 <= v <= 1:
+            return False
+    return True
+
+
+def _carry(room: Room, wall_id: str, sash_id: str, c: float, d: float, n) -> tuple[Room, dict]:
+    """새시(바깥쪽 나란한 벽, 벽을 다 덮는다)를 지나 더 민다: 새시 줄에서 합친 뒤 새시를 남은 만큼 바깥으로 (집이 열리지 않게).
+    지예: 끌 수 있는 길이가 딱 새시까지였다. → info에 carried(새시 id)와 legs([{wall, delta, old}] 차례대로)"""
+    first, a = move_wall(room, wall_id, c)
+    if not a["merged"]:
+        raise ValueError("through")
+    ns = outward(first, sash_id)
+    rest = (d - c) * (n[0] * ns[0] + n[1] * ns[1])
+    legs = [{"wall": wall_id, "delta": a["delta"], "old": room.wall(wall_id)}]
+    if abs(rest) < 0.001:
+        return first, {**a, "carried": sash_id, "legs": legs}
+    fixed, b = move_wall(first, sash_id, rest)
+    removed = [*a["removed"], *b["removed"]]
+    return fixed, {"moved": wall_id, "delta": a["delta"], "removed": removed, "merged": True, "carried": sash_id,
+                   "stretched": [x for x in dict.fromkeys([*a["stretched"], *b["stretched"]]) if x not in removed],
+                   "added": [x for x in [*a["added"], *b["added"]] if x not in removed],
+                   "legs": [*legs, *[{**leg} for leg in b.get("legs", [{"wall": sash_id, "delta": b["delta"], "old": first.wall(sash_id)}])]]}
+
+
+def move_wall(room: Room, wall_id: str, distance_m: float) -> tuple[Room, dict]:
+    """벽 하나를 수직으로 distance_m 옮긴다 (+ = 바깥쪽, outward). 벽 id는 그대로.
+
+    끝이 이 벽에 닿아 있던 나란하지 않은 벽은 그 끝이 따라와 늘고 준다 (나란한 다른 벽에도 닿아 있으면 그대로).
+    같은 줄로 이어지던 벽과는 짧은 벽을 세워 잇는다. 0이 된 벽은 없애고, 반대로 넘어가면 ValueError.
+    옮긴 벽이 나란한 벽 위에 겹치면(새시까지 민 것) 옮긴 벽과 그 문·창을 없앤다.
+    → (고친 집, {moved, stretched, removed, added, merged})"""
+    w = room.wall(wall_id)
+    d = float(distance_m)
+    if not 0.001 <= abs(d) <= MAX_MOVE_M:
+        raise ValueError("distance")
+    nx, ny = outward(room, wall_id)
+    delta = (nx * d, ny * d)
+    shift = lambda p: (p[0] + delta[0], p[1] + delta[1])  # noqa: E731
+    others = [x for x in room.walls if x.wall_id != wall_id]
+    walls: dict[str, Wall] = {x.wall_id: x for x in room.walls}
+    walls[wall_id] = _seg_wall(w, shift(w.start), shift(w.end), measured=w.measured)
+    stays = [x for x in others if _parallel(x, w)]
+    shift_to = lambda p, t: (p[0] + nx * t, p[1] + ny * t)  # noqa: E731
+    L = math.dist(w.start, w.end)
+    for s in stays:  # 나란히 겹친 바깥벽(새시)은 그 줄까지만. 지나가면 집 밖으로 나간다. 집 안 벽은 지나간다 (웹 wallmove.moveRange와 같다)
+        ta, tb = _off(s.start, w.start, w.end)[0], _off(s.end, w.start, w.end)[0]
+        if min(L, max(ta, tb)) - max(0.0, min(ta, tb)) < MIN_OVERLAP_M:
+            continue
+        mid = ((s.start[0] + s.end[0]) / 2, (s.start[1] + s.end[1]) / 2)
+        c = (mid[0] - w.start[0]) * nx + (mid[1] - w.start[1]) * ny
+        if abs(c) <= ((w.thickness_m or DEFAULT_T) + (s.thickness_m or DEFAULT_T)) / 2:
+            continue  # 몇 cm 어긋나 겹친 벽(스캔·도면)은 막지 않는다
+        if ((c > 0 and d > c + MERGE_M) or (c < 0 and d < c - MERGE_M)) and _outer_wall(room.walls, w, s, c, (nx, ny)):
+            if c > 0 and _covered(shift_to(w.start, c), shift_to(w.end, c), (s.start, s.end)):
+                return _carry(room, wall_id, s.wall_id, c, d, (nx, ny))
+            raise ValueError("through")
+    stretched, gone = [], []
+    for x in others:
+        if x in stays:
+            continue
+        a, b = x.start, x.end
+        follow = lambda p: _near(p, w) and not any(_near(p, s) for s in stays)  # noqa: E731
+        na, nb = (shift(a) if follow(a) else a), (shift(b) if follow(b) else b)
+        if (na, nb) == (a, b):
+            continue
+        if (nb[0] - na[0]) * (b[0] - a[0]) + (nb[1] - na[1]) * (b[1] - a[1]) <= 0 and math.dist(na, nb) >= GONE_M:
+            raise ValueError("crossed")
+        if math.dist(na, nb) < GONE_M:
+            gone.append(x.wall_id)
+            continue
+        walls[x.wall_id] = _seg_wall(x, na, nb)
+        stretched.append(x.wall_id)
+    # 같은 줄로 이어지던 벽과 벌어진 틈을 막는다
+    used = [int(m[1]) for x in room.walls if (m := re.fullmatch(r"w(\d+)", x.wall_id))]
+    n = max(used, default=0)
+    added = []
+    for e in (w.start, w.end):
+        if not any(_continues(s, w.start, w.end) and min(math.dist(e, s.start), math.dist(e, s.end)) <= SAME_LINE_M for s in stays):
+            continue
+        n += 1
+        while f"w{n}" in walls:
+            n += 1
+        jog = Wall(wall_id=f"w{n}", start=(round(e[0], 3), round(e[1], 3)), end=(round(shift(e)[0], 3), round(shift(e)[1], 3)),
+                   thickness_m=w.thickness_m, seen_m=(0.0, 0.0) if w.seen_m is not None else None,
+                   scanned=ScannedDims(length_m=round(abs(d), 3), height_m=w.scanned.height_m))
+        walls[jog.wall_id] = jog
+        added.append(jog.wall_id)
+    new = walls[wall_id]
+    merged = any(_off(new.start, s.start, s.end)[1] <= MERGE_M and _off(new.end, s.start, s.end)[1] <= MERGE_M
+                 and _covered(new.start, new.end, (s.start, s.end)) for s in stays)
+    if merged:
+        gone.append(wall_id)
+    # 문·창: 옮긴 벽은 offset 그대로, 늘고 준 벽은 집에서 제자리 (벽 start가 움직였으면 offset을 고친다)
+    openings = []
+    keep = [walls[x.wall_id] for x in room.walls if x.wall_id not in gone] + [walls[a] for a in added]
+    for o in room.openings:
+        if o.wall_id in gone:
+            # 줄어 없어진 옆벽의 문·창은 늘어나 그 자리를 덮은 벽으로 옮겨 간다 (옮긴 벽 자기 것은 합칠 때 없앤다)
+            a, b = opening_span(room, o)
+            host = None if o.wall_id == wall_id else next((x for x in keep if _covered(a, b, (x.start, x.end))), None)
+            if host is not None:
+                t = min(_off(a, host.start, host.end)[0], _off(b, host.start, host.end)[0])
+                openings.append(o.model_copy(update={"wall_id": host.wall_id, "offset_m": round(t, 3)}))
+            continue
+        if o.wall_id in stretched:
+            old, cur = room.wall(o.wall_id), walls[o.wall_id]
+            p = opening_span(room, o)[0]
+            t = _off(p, cur.start, cur.end)[0]
+            same_dir = _unit(old)[0] * _unit(cur)[0] + _unit(old)[1] * _unit(cur)[1] > 0
+            o = o.model_copy(update={"offset_m": round(t if same_dir else t - o.width_m, 3)})
+        openings.append(o)
+    floor = moved_points(room.floor, w, delta) if room.floor else room.floor
+    floors = [moved_points(r, w, delta) for r in room.floors] if room.floors else room.floors
+    fixed = tidy_openings(room.model_copy(update={"walls": keep, "openings": openings, "floor": floor, "floors": floors}))
+    return fixed, {"moved": wall_id, "delta": [round(delta[0], 3), round(delta[1], 3)], "stretched": stretched,
+                   "removed": gone, "added": added, "merged": merged}
+
+
+def set_wall_height(room: Room, wall_id: str, height_m: float) -> tuple[Room, list[str]]:
+    """벽 높이를 바꾼다 (허리벽·난간벽, 발코니를 막는 벽). 벽 위로 나가는 문·창은 줄이고, 30 cm도 안 남으면 뺀다.
+    → (고친 집, 뺀 문·창 id)"""
+    w = room.wall(wall_id)
+    h = round(float(height_m), 3)
+    if not MIN_WALL_H <= h <= MAX_WALL_H:
+        raise ValueError("height")
+    m = w.measured.model_copy(update={"height_m": None}) if w.measured and w.measured.height_m else w.measured
+    walls = [x.model_copy(update={"scanned": x.scanned.model_copy(update={"height_m": h}), "measured": m}) if x.wall_id == wall_id else x
+             for x in room.walls]
+    top = h - HEAD_GAP
+    openings, gone = [], []
+    for o in room.openings:
+        if o.wall_id == wall_id and o.sill_m + o.height_m > top:
+            if top - o.sill_m < MIN_OPENING_H:
+                gone.append(o.opening_id)
+                continue
+            o = o.model_copy(update={"height_m": round(top - o.sill_m, 3)})
+        openings.append(o)
+    return room.model_copy(update={"walls": walls, "openings": openings}), gone
