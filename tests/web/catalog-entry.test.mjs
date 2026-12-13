@@ -29,3 +29,8 @@ test('영역 설계에서 연 카탈로그 드래그도 바로 저장하지 않�
  const fn=vm.runInNewContext(source.slice(a,b+7)+';placeAt',env);await fn('decor:chair',[3,4]);
  assert.equal(seen[0][0],'preview');assert.deepEqual(JSON.parse(JSON.stringify(seen[1][1].center_xz)),[3,4]);
 });
+test('하우니 설계로 들어갈 때 미확정 카탈로그 모델을 남기지 않는다',async()=>{
+ let cancelled=0;
+ const e={catalogDraft:{state:()=>({sku:'decor:chair'})},cancelCatalog:()=>{cancelled++;return true;},manualDesignZone:{zone_id:'k'},runEd:{hauni:()=>true},studio:{classList:{add(){}}},document:{getElementById:()=>({})},openBot(){},syncHauniPrompt(){}};
+ await constant('openHauniDesign',e)();assert.equal(cancelled,1);assert.equal(e.manualDesignZone,null);
+});

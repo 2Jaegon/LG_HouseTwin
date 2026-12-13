@@ -29,3 +29,9 @@ test('서버가 바뀐 조건으로 적용을 거절하면 저장 완료·되돌
  const e=env();let restored=0;e.flowOff=()=>restored++;e.st.flow.areaRequest={zone_id:'k',action:'finishes'};e.st.flow.areaPreview={fingerprint:'FP'};e.ctx.api=async()=>({ok:false,issues:[{label:'영역이 바뀌었어요'}]});
  await actual('applyArea',e)();assert.equal(e.calls.length,0);assert.equal(restored,1);assert.match(e.st.flow.areaError,/영역/);
 });
+test('설계 적용을 저장 중이면 늦은 채팅 patch가 영역·초안을 바꾸지 않는다',()=>{
+ const e=env();e.st.writing=true;e.flowOff=()=>{throw Error('저장 중 초안 변경이 실행됨');};
+ const a=source.indexOf('    applyPatch: (patch, sentRev, sentRegion) => {'),b=source.indexOf('    planningRequest:',a);
+ const fn=vm.runInNewContext(`({${source.slice(a,b)}}).applyPatch`,e);
+ const r=fn({zone_id:'l'},0,designRegionToken(e.st.flow));assert.ok(r.kept.includes('saving'));assert.equal(e.st.flow.zone.zone_id,'k');
+});
