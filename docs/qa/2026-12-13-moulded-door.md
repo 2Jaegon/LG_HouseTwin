@@ -28,6 +28,8 @@
 
 전체 병렬 검사에서 Blender OIDN out-of-memory, numpy 22.3 MiB 할당 실패, 두 integration fixture의 MemoryError를 확인했다. 코드를 바꾸지 않고 해당 네 항목만 순차 실행해서 모두 통과했다. 전체 명령이 한 번에 무오류 종료했다고 보고하지 않는다.
 
+별도 로컬 Three.js 비교 페이지를 Ego Lite에서 열어 평면 도어와 몰딩 도어의 외곽·들어간 불투명 중앙판을 시각 확인했다. 원래 문짝 두께와 외곽이 같고 중앙판이 투명하지 않음을 확인했다. 임시 비교 화면은 git에 넣지 않았다.
+
 `node --check`, Python `py_compile`, `git diff --check` 통과. graphify code-only 생성·변경 후 update를 수행했다. ECC tdd-workflow, git-workflow, verification-loop를 적용했다.
 
 ## PR #163 자산 목록과의 관계
