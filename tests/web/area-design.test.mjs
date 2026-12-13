@@ -108,3 +108,8 @@ test('관심 항목 변경·취소는 진행 중인 영역 미리보기의 확�
  const fs=fresh();fs.areaBusy=true;fs.areaError='old';fs.areaPreview={fingerprint:'old'};
  invalidateFlow(fs);assert.equal(fs.areaBusy,false);assert.equal(fs.areaPreview,null);assert.equal(fs.areaError,null);
 });
+test('채팅의 동명 방 선택은 내부 ID 대신 도면 위치가 다른 이름으로 표시한다',()=>{
+ assert.equal(typeof area.designZoneLabel,'function');
+ const names=beds.map(z=>area.designZoneLabel(z,zones));assert.notEqual(names[0],names[1]);assert.ok(names.every(n=>n.includes('방')&&n.includes('도면')&&!n.includes('b1')&&!n.includes('b2')));
+ assert.equal(area.designZoneLabel(kitchen,zones),'주방');
+});
