@@ -511,7 +511,11 @@ export function openRunEditor(mount, ctx, start = {}) {
     const sw = (part) => `<div class="cab-sws" role="radiogroup" aria-label="${part === "front" ? "도어 색" : "몸통 색"}">${(ctx.finishes.panel || []).map((f) => `<button class="cab-sw k-${esc(f.kind)}${c.finish?.[part] === f.id ? " on" : ""}" data-sw="${part}" data-fin="${esc(f.id)}" title="${esc(f.label)}" aria-label="${esc(f.label)}" style="--sw:${esc(f.hex)}"><i></i></button>`).join("")}</div>`;
     const styles = k.styles?.length ? `<label class="re-sel"><span>문짝</span><select id="reStyle">${k.styles.map((s) => `<option value="${s}" ${c.parts.style === s ? "selected" : ""}>${STYLE_KO[s]}</option>`).join("")}</select></label>` : "";
     const hinge = "hinge" in c.parts && (c.parts.style || "door") === "door" && (c.parts.doors || 1) === 1 ? `<label class="re-sel"><span>여는 쪽</span><select id="reHinge"><option value="r" ${c.parts.hinge === "r" ? "selected" : ""}>오른쪽 경첩</option><option value="l" ${c.parts.hinge === "l" ? "selected" : ""}>왼쪽 경첩</option></select></label>` : "";
-    const glass = c.glass ? `<label class="re-sel"><span>유리</span><select id="reGlass">${(ctx.finishes.glass || []).map((g) => `<option value="${esc(g.id)}" ${c.glass === g.id ? "selected" : ""}>${esc(g.label)}</option>`).join("")}</select></label>` : "";
+    const canMould = k.door_profiles?.length && !["drawer", "open", "pullout", "flap", "rail", "rail2"].includes(c.parts.style);
+    const moulded = c.parts.door_profile === "shaker";
+    const profile = canMould ? `<label class="re-sel"><span>도어 형태</span><select id="reDoorProfile"><option value="flat" ${!moulded ? "selected" : ""}>${c.glass ? "유리" : "평면"}</option><option value="shaker" ${moulded ? "selected" : ""}>몰딩</option></select></label>` : "";
+    const mouldedHandles = canMould && moulded ? `<label class="re-sel"><span>몰딩 도어 손잡이</span><select id="reMouldHandle">${[["steel","스틸"],["black","블랙"],["brass","브라스"]].map(([id,label])=>`<option value="${id}" ${c.finish?.handle===id ? "selected" : ""}>${label}</option>`).join("")}</select></label>` : "";
+    const glass = c.glass && !moulded ? `<label class="re-sel"><span>유리</span><select id="reGlass">${(ctx.finishes.glass || []).map((g) => `<option value="${esc(g.id)}" ${c.glass === g.id ? "selected" : ""}>${esc(g.label)}</option>`).join("")}</select></label>` : "";
     const hung = q.t === "wall" || "base_mm" in c;
     const app = k.host?.length ? appPicker(m, c, k) + bayHtml(m, c) : "";
     const num = (id, v, lab) => `<label class="cab-num"><span>${lab}</span><input type="number" inputmode="numeric" min="0" step="10" id="${id}" value="${v ?? ""}"><i>mm</i></label>`;
@@ -528,7 +532,7 @@ export function openRunEditor(mount, ctx, start = {}) {
       <div class="re-row"><span>폭</span>${chips("w", opts.w, c.outer_mm.w)}${num("reW", c.outer_mm.w, "직접")}</div>
       <div class="re-grid">${num("reH", c.outer_mm.h, "높이")}${num("reD", c.outer_mm.d, "깊이")}${hung ? num("reBase", c.base_mm, "바닥에서 밑면") : ""}</div>
       ${fillable ? `<label class="re-tog"><input type="checkbox" id="reFill" ${m.fill !== false ? "checked" : ""}> 천장까지 마감 <small>${esc(fillNote)}</small></label>` : ""}
-      <div class="re-grid">${styles}${hinge}${glass}</div>
+      <div class="re-grid">${styles}${profile}${hinge}${glass}${mouldedHandles}</div>
       <div class="re-fin"><span>도어</span>${sw("front")}</div>
       <div class="re-fin"><span>몸통</span>${sw("body")}</div>
       <button class="ghost small" id="reFinAll">이 색을 이 벽 장 전체에</button>
@@ -1317,7 +1321,13 @@ export function openRunEditor(mount, ctx, start = {}) {
     bindNum("#reD", (v) => setOuter("d", v));
     bindNum("#reBase", (v) => patch(q.m.uid, (m) => { m.base_mm = v; }));
     $("#reFill")?.addEventListener("change", (e) => patch(q.m.uid, (m) => { m.fill = e.target.checked; }));
-    $("#reStyle")?.addEventListener("change", (e) => patch(q.m.uid, (m) => { m.parts = { ...(m.parts || {}), style: e.target.value }; }));
+    $("#reStyle")?.addEventListener("change", (e) => patch(q.m.uid, (m) => { m.parts = { ...(m.parts || {}), style: e.target.value };
+      if (["drawer", "open", "pullout", "flap", "rail", "rail2"].includes(e.target.value)) m.parts.door_profile = "flat"; }));
+    $("#reDoorProfile")?.addEventListener("change", (e) => patch(q.m.uid, (m) => {
+      m.parts = { ...(m.parts || {}), door_profile: e.target.value };
+      if (e.target.value === "shaker" && !["steel", "black", "brass"].includes((m.finish || c.finish)?.handle)) m.finish = { ...(c.finish || {}), ...(m.finish || {}), handle: "steel" };
+    }));
+    $("#reMouldHandle")?.addEventListener("change", (e) => patch(q.m.uid, (m) => { m.finish = { ...(c.finish || {}), ...(m.finish || {}), handle: e.target.value }; }));
     $("#reHinge")?.addEventListener("change", (e) => patch(q.m.uid, (m) => { m.parts = { ...(m.parts || {}), hinge: e.target.value }; }));
     $("#reGlass")?.addEventListener("change", (e) => patch(q.m.uid, (m) => { m.glass = e.target.value; }));
     mount.querySelectorAll("[data-bmode]").forEach((b) => b.addEventListener("click", () => {
