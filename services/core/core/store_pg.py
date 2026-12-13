@@ -107,6 +107,10 @@ def explain(e: Exception) -> DatabaseSetupError:
         return _fail("Supabase가 사용자/프로젝트를 찾지 못했습니다",
                      "사용자 이름이 postgres.<프로젝트ID> 모양인지 (Session pooler 주소 그대로)",
                      "주소의 지역(aws-0-ap-northeast-2 등)이 프로젝트와 같은지")
+    if "eauthquery" in m or "database not available" in m:
+        return _fail("Supabase 주소는 닿는데 그 뒤의 데이터베이스가 응답하지 않습니다",
+                     "Supabase 대시보드에서 프로젝트가 일시정지(Paused)면 Restore, 재시작 중이면 몇 분 뒤 한 번만 다시",
+                     "Supabase 상태 페이지(status.supabase.com)에 서울 지역 장애가 있는지")
     if "circuit" in m or "too many" in m:
         return _fail("잘못된 접속이 많아 Supabase가 잠시 막았습니다", "몇 분 기다린 뒤 한 번만 다시 시도")
     if "translate host" in m or "name or service" in m or "getaddrinfo" in m or "nodename" in m:
