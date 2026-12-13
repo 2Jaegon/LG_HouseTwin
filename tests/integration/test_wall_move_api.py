@@ -133,3 +133,36 @@ def test_pushing_past_the_sash_carries_it_out_in_one_undo(c, pid, svc):
     assert wall_of(c, pid, "w7")["start"][1] == pytest.approx(5.0)
     assert c.post(f"/api/projects/{pid}/walls/undo").status_code == 200
     assert room(c, pid)["walls"] == before["walls"]
+
+
+def test_window_merged_into_the_sash_is_kept_in_the_drawing_log(tmp_path, monkeypatch):
+    # 지예 (12-14): 창 달린 안쪽 벽을 새시까지 밀면 창이 없어졌다. 창은 새시로 가고, 도면을 다시 맞춰도 남게 기록한다
+    import sys
+    from pathlib import Path
+
+    from core.models import Opening, Room, ScannedDims, Wall
+    sys.path.insert(0, str(Path(__file__).parent))
+    from test_wall_check_api import _plan_home
+
+    monkeypatch.setenv("USE_BLENDER", "0")
+    svc = Service(storage=tmp_path)
+    main.app.dependency_overrides[main.get_service] = lambda: svc
+    from api import gate
+    gate.reset_plan_limits()
+    try:
+        client = TestClient(main.app)
+        pid = _plan_home(client)["project_id"]
+        W = lambda i, a, b: Wall(wall_id=i, start=a, end=b, thickness_m=0.2, scanned=ScannedDims(length_m=1.0, height_m=2.4))  # noqa: E731
+        svc._save_room(pid, Room(source="floorplan_image", walls=[
+            W("w1", (0, 0), (4, 0)), W("w2", (4, 0), (4, 3)), W("w3", (4, 3), (0, 3)), W("w4", (0, 3), (0, 0)),
+            W("w5", (0, 3), (0, 4.5)), W("w6", (4, 3), (4, 4.5)), W("w7", (0, 4.5), (4, 4.5))],
+            openings=[Opening(opening_id="v1", type="window", wall_id="w3", offset_m=1.0, width_m=1.5, height_m=1.2, sill_m=0.9)]))
+        r = client.post(f"/api/projects/{pid}/walls/w3/move", json={"distance_m": 1.5})
+        assert r.status_code == 200, r.text
+        assert r.json()["merged_into"] == "w7"
+        v = next(o for o in client.get(f"/api/projects/{pid}/room").json()["openings"] if o["opening_id"] == "v1")
+        assert v["wall_id"] == "w7"
+        log = client.get(f"/api/projects/{pid}").json()["floorplan"]["wall_edits"]
+        assert any(kind == "window" and abs(a[1] - 4.5) < 0.01 and abs(b[1] - 4.5) < 0.01 for a, b, kind in log["doors"])
+    finally:
+        main.app.dependency_overrides.clear()
