@@ -6,6 +6,7 @@ import { esc } from "./core.js";
 import { openEdit, editPolygon, wireEditor } from "./kitchenarea.js";
 import { addSku, applyHouseholdContext, dropSku, findPlan, flowHtml, invalidateFlow, locationReady, newFlow, planReady, planRequest, productStatus, replaceAppliances, samePlanRequest, setDining, setFurniturePreferences, setIsland, setIslandShapes, setReference, setScope, setSite, setWall, setWallRange, setZone, toggleClear, toggleWall } from "./planflow.js";
 import { capturePanelState, restorePanelState } from "./panelstate.js";
+import { mergeApplianceSeeds } from "./applianceentry.js";
 import { applyPatch, designAppsHtml, designPanelHtml, designPrefsHtml, designSummary, draftOf, existingAppliances, restoreDraft, setExisting, touch } from "./designdraft.js";
 import { loadRecommendations, recommendationKey } from "./kitchenrecommendations.js";
 import { wireReferenceGallery } from "./referencegallery.js";
@@ -846,7 +847,13 @@ export function openRunEditor(mount, ctx, start = {}) {
     on("[data-hd-priority]", "click", (el) => pick("priority", el.dataset.hdPriority));
     on("[data-hd-finish]", "click", (el) => { touch(fs, "finish"); const f = el.dataset.hdFinish, cur = fs.finish || []; fs.finish = cur.includes(f) ? cur.filter((x) => x !== f) : [...cur, f]; fs.skipped = (fs.skipped || []).filter((k) => k !== "finish"); render(); });
     on("[data-hd-later]", "click", (el) => { const k = el.dataset.hdLater, cur = fs.skipped || []; touch(fs, k); fs.skipped = cur.includes(k) ? cur.filter((x) => x !== k) : [...cur, k]; render(); });
-    on("[data-hd-prev]", "click", () => { flowOff(); touch(fs, "skus"); for (const s of hauni?.previous?.() || []) if (!fs.skus.includes(s)) addSku(fs, s); render(); });
+    on("[data-hd-prev]", "click", () => {
+      const previous=mergeApplianceSeeds(fs.skus,hauni?.previous?.()||[]);
+      if(previous.length>12){ctx.toast("이전 선택을 함께 담으려면 전체 가전을 12대 이내로 조정해 주세요",true);return;}
+      const missing=previous.slice(fs.skus.length);
+      if(!missing.length)return;
+      flowOff();touch(fs,"skus");for(const s of missing)addSku(fs,s);render();
+    });
     on("[data-hd-reset]", "click", () => { flowOff(); applyPatch(fs, { reset: true }, fs.draftRev || 0, flowH); touch(fs, "reset"); ctx.markWall?.(null); render(); hauni?.reset?.(); });
   };
   // 왼쪽에서 범위·영역·가전·카테고리를 바꾸면 그 항목을 touch로 적는다 (planflow의 기존 버튼들)

@@ -4,6 +4,7 @@
 // 여기는 상태 → HTML과 상태 바꾸기만 (순수 함수, node 테스트용). 서버 호출·3D는 wallrun.js·remodel.js가 한다.
 import { addSku, invalidateFlow, locationReady, planSkus, reuseIds, setScope, setWall, setWallRange, setZone } from "./planflow.js";
 import { recommendationsHtml } from "./kitchenrecommendations.js";
+import { mergeApplianceSeeds } from "./applianceentry.js";
 
 export { planSkus, reuseIds };
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -206,7 +207,7 @@ export function designAppsHtml(fs, h, manual = "") {
       return `<div class="hd-rec"><b>${CAT_KO[c] || c}</b>${rs.length ? `<ul>${rs.map((r) => `<li><span><button type="button" class="link" data-hd-detail="${esc(r.sku)}">${esc(h.nameOf?.(r.sku) || r.sku)}</button><small>${esc(recLine(r) || "공간 기준 추천")}${Number.isFinite(h.price?.(r.sku)) ? ` · ${won(h.price(r.sku))}` : ""}</small></span><button type="button" class="ghost small" data-pf-add="${esc(r.sku)}"${fs.skus.length >= 12 ? " disabled" : ""}>선택</button></li>`).join("")}</ul>` : '<p class="hint-sm">추천할 모델을 찾지 못했어요. 직접 고르기를 써 주세요.</p>'}</div>`;
     }).join("")}`;
   const picked = fs.skus.length ? `<div class="pfl-picked"><b>새로 살 가전 ${fs.skus.length}대</b><ul>${[...new Set(fs.skus)].map((s) => `<li><span><button type="button" class="link" data-hd-detail="${esc(s)}">${esc(h.nameOf?.(s) || s)}</button><small>${esc(s)} · ${fs.skus.filter((x) => x === s).length}대</small></span><button class="ghost small" data-pf-drop="${esc(s)}" aria-label="${esc(s)} 한 대 빼기">− 1대</button><button class="ghost small" data-pf-add="${esc(s)}"${fs.skus.length >= 12 ? " disabled" : ""}>+ 1대</button></li>`).join("")}</ul></div>` : "";
-  const prev = (h.previous?.() || []).filter((s) => !fs.skus.includes(s));
+  const prev = mergeApplianceSeeds(fs.skus, h.previous?.() || []).slice(fs.skus.length);
   const previous = prev.length ? `<p class="hint-sm hd-prev">이전 선택: ${esc([...new Set(prev)].map((s) => h.nameOf?.(s) || s).join(", "))} <small>(아직 놓은 가전이 아니에요)</small> <button type="button" class="link" data-hd-prev>설계에 담기</button></p>` : "";
   return `<section class="pfl-step" data-panel-section="appliances"><h4>3. 넣을 가전</h4>${existing}${modes}${recs}${manual}${picked}${previous}</section>`;
 }
