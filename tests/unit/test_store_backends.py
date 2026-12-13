@@ -190,6 +190,7 @@ def test_database_password_can_be_given_apart_from_url(pg_env, monkeypatch):
     ("FATAL:  (ECIRCUITBREAKER) too many authentication errors", "몇 분"),
     ('could not translate host name "aws-0-x.pooler.supabase.com" to address', "pooler.supabase.com"),
     ("connection timeout expired", "방화벽"),
+    ('connection to server at "1.2.3.4", port 5432 failed: FATAL:  (EAUTHQUERY) authentication query failed: connection to database not available', "Restore"),
 ])
 def test_connection_errors_become_checklists_without_the_address(raw, hint):
     from core.store_pg import explain
