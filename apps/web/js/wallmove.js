@@ -285,7 +285,11 @@ const mmText = (v) => Math.round(v).toLocaleString("ko-KR");
 export function moveNote(w, d, stop, walls) {
   if (Math.abs(d) < 0.001) return "";
   const head = `${d > 0 ? "바깥쪽" : "안쪽"}으로 ${mmText(Math.abs(d) * 1000)} mm`;
-  if (stop?.kind === "line") return `${head} · 나란한 벽과 겹쳐 하나로 합쳐요. 이 벽의 문·창은 없어져요`;
+  if (stop?.kind === "line") {
+    const x = walls.find((q) => q.wall_id === stop.wall_id);
+    if (x && !covers(w, x)) return `${head} · 나란한 벽 줄에 맞춰요. 그 벽이 이 벽을 다 덮지 않아 하나로 합치지는 않아요`; // 서버 move_wall merged와 같다
+    return `${head} · 나란한 벽과 겹쳐 하나로 합쳐요. 이 벽의 문·창은 없어져요`;
+  }
   if (stop?.kind === "face") return `${head} · 나란한 벽에 맞닿아요`;
   if (stop?.kind === "align") return `${head} · 누른 벽과 줄을 맞춰요`;
   const sash = passedSash(w, d, walls), carry = sash && `새시와 합친 뒤 새시째 바깥으로 ${mmText(Math.round((Math.abs(d) - Math.abs(sash.d)) * 1000))} mm 더 나가요`;
