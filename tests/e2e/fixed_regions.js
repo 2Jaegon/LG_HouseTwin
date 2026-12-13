@@ -13,7 +13,7 @@ const check = (name, ok, info = "") => {
 };
 
 // 고정한 줄들. 이 안의 버튼 글을 늘려 본다
-const ROWS = ["#libTabs", ".stage .toolbar .tool-main", ".dgrid", ".catalog-groups", "#installSeg", ".sim-switches", ".prod .card-foot", ".file-bar", ".view-stack"];
+const ROWS = ["#libTabs", ".stage .toolbar .tool-main", ".dgrid", ".catalog-groups", "#installSeg", ".sim-switches", ".prod .card-foot", ".file-bar", ".view-stack", ".re-wallbar"];
 
 const probe = (rows) => {
   const vis = (e) => { const r = e.getBoundingClientRect(); return r.width > 2 && r.height > 2 && getComputedStyle(e).visibility !== "hidden"; };
