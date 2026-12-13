@@ -124,8 +124,8 @@ class GroupMixin:
         delta = (to_xz[0] - x['center_xz'][0], to_xz[1] - x['center_xz'][1])
         obs = [] if floor_only else self._obstacles(room, p, [q['placement_id'] for q in members])
         floors=[] if x.get('sku') in self.FLOOR_STRUCTURES else floors_from(room)
-        boundary=sweep(movers,delta,[],floors=floors)
-        if end_only and not boundary['hit'] and fits(movers, delta, obs):
+        # 도착 자리만 바닥 안인지 본다. 처음 자리에서 직선으로 바닥 경계를 다시 재면 모서리를 돌아온 자리가 되돌아간다
+        if end_only and fits_floor(movers, delta, floors) and fits(movers, delta, obs):
             return tuple(to_xz), None
         r = sweep(movers, delta, obs, floors=floors)
         at = (x['center_xz'][0] + r["delta"][0], x['center_xz'][1] + r["delta"][1])
@@ -199,8 +199,8 @@ class GroupMixin:
         together=self._moving_members(p,ids)
         movers, obs, delta = [body(x) for x in together if x.get('sku') not in self.FLOOR_STRUCTURES], self._obstacles(room, p, [q['placement_id'] for q in together]), (float(delta_xz[0]), float(delta_xz[1]))
         floors=floors_from(room)
-        boundary=sweep(movers,delta,[],floors=floors)
-        if end_only and not boundary['hit'] and fits(movers, delta, obs):
+        # 도착 자리만 바닥 안인지 본다. 처음 자리에서 직선으로 바닥 경계를 다시 재면 모서리를 돌아온 자리가 되돌아간다
+        if end_only and fits_floor(movers, delta, floors) and fits(movers, delta, obs):
             r = {"delta": list(delta), "hit": None, "by": None}
         else:
             r = sweep(movers, delta, obs, floors=floors)
