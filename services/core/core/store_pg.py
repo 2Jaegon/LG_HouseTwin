@@ -21,6 +21,8 @@ from psycopg.conninfo import conninfo_to_dict, make_conninfo
 from psycopg.types.json import Json
 from psycopg_pool import ConnectionPool
 
+from core import config  # noqa: F401  DB_SCHEMA 등을 읽기 전에 .env부터 (alembic env.py는 이 모듈만 부른다)
+
 _NOW = """to_char(now() at time zone 'utc', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"')"""
 
 

@@ -274,6 +274,15 @@ def test_db_schema_keeps_pc_and_server_apart(tmp_path, monkeypatch):
     assert seen["schema"] == "lgb_pc"
 
 
+def test_store_pg_reads_env_file_on_import():
+    """alembic env.py는 store_pg만 불러 DB_SCHEMA를 먼저 읽는다. 그 전에 .env가 읽혀 있어야 한다."""
+    import subprocess
+    import sys
+    code = "import sys, core.store_pg; print('core.config' in sys.modules)"
+    out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, cwd=config.ROOT)
+    assert out.stdout.strip() == "True", out.stderr
+
+
 def test_tests_never_see_production_database_url():
     assert config.database_url() == ""
 
