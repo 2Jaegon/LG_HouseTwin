@@ -83,14 +83,15 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--sqlite", type=Path, default=config.storage_dir() / "app.sqlite3")
     ap.add_argument("--force", action="store_true", help="대상에 문서가 있어도 덮어쓴다 (전환 전에만)")
     a = ap.parse_args(argv)
-    url = config.database_url()
-    if not url:
-        print("DATABASE_URL이 비어 있습니다 (.env)")
-        return 2
     if not a.sqlite.exists():
         print(f"SQLite 파일이 없습니다: {a.sqlite}")
         return 2
-    dst = PgStore(url)
+    from core.store_pg import DatabaseSetupError, conninfo, schema_name
+    try:  # 서버와 같은 연결 정보(DATABASE_PASSWORD 포함)·스키마(DB_SCHEMA)
+        dst = PgStore(conninfo(), schema=schema_name())
+    except DatabaseSetupError as e:
+        print(e)
+        return 2
     try:
         r = migrate(a.sqlite, dst, force=a.force)
     except TargetNotEmpty as e:
