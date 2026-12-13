@@ -1,0 +1,219 @@
+{
+ "family_id": "BEI3QH-E",
+ "shape_class": "B1 검정 575×515 표준 3구 프레임리스 (targets.json shape_classes). BEI3A-LOE·BEF3ASML-E 가 이 형상을 다시 쓴다",
+ "units": "mm",
+ "cad_axes": "Fusion: X 오른쪽, Y 뒤(+Y), Z 위. 정면(조작부 쪽) = -Y",
+ "origin": "조리대 접촉면(상판 윗면 높이)에서 유리 바깥 테두리의 가운데. z=0 이 조리대 윗면",
+ "front": "-Y (조작부 쪽)",
+ "basis_legend": {
+  "official": "LG 공식 수치",
+  "derived": "공식 수치끼리 계산",
+  "photo_estimate": "공식 사진에서 비율로 잰 추정값. 타공·설치 판정에 쓰지 않는다",
+  "assumption": "근거 없음. 화면용 가정"
+ },
+ "glass_layout": "이음선 없는 검은 유리 한 장 (CeramicGlass 하나가 575×515 전체). control_glass_depth·control_seam_depth 를 두지 않아 fusion_build.py 가 ControlGlass·ControlSeam 을 만들지 않는다. 근거: M911 #topic_18 그림 black_glass_alarm_delete.svg(BEI3QEBL**·QMBL**·QRBL**·BEI3H**** 칸), 공식 사진 네 SKU m01 에 조작부 경계선·색 띠 없음",
+ "parts": {
+  "glass_outer": {
+   "w": 575,
+   "d": 515,
+   "basis": "official",
+   "src": "M911 #topic_35 BEI3QEBL**·BEI3QMBL**·BEI3QRBL** 칸과 BEI3H****(BEI3HK*** 제외) 칸 '제품: 575 (W) × 515 (D) × 59 (H)', M911 #topic_9 표 b 515 mm·c 575 mm(같은 칸), PDP 사양표 '제품 크기' 575 x 59 x 515, BEI3HRBLE·BEI3HSBLE 공식 사진 m02 치수 도면 515·575·59 mm",
+   "check": "공식 사진 m01 네 장에서 유리 외곽 px 비 폭/깊이 = 1.114~1.116 (575/515 = 1.117)"
+  },
+  "glass_thickness_above_counter": {
+   "t": 4,
+   "basis": "derived",
+   "src": "높이 59 − 매립 깊이 55 (M911 #topic_9 'a 59 mm (제품 매립 깊이 : 55 mm)')"
+  },
+  "glass_corner_radius": {
+   "r": 6.5,
+   "basis": "photo_estimate",
+   "src": "공식 사진 m01 네 장 네 모서리(유리 외곽 안쪽으로 들어간 픽셀 수에 원호 맞춤) 5.5~7.5 mm, 평균 약 6.5. 공식 치수 없음. fusion_build.py 가 유리 네 세로 모서리를 이 반경으로 둥글린다(외곽 575×515 는 그대로). BEI3AN-E 계열(흰 유리)은 재지 않아 직각"
+  },
+  "lower_body": {
+   "w": 550,
+   "d": 470,
+   "h": 55,
+   "basis": "official",
+   "src": "M911 #topic_35 같은 칸 '제품 매입 치수: 550 (W) × 470 (D) × 55 (H)' (BEI3AN-E 와 같은 값)"
+  },
+  "lower_body_offset": {
+   "x": 0,
+   "y": 0,
+   "basis": "assumption",
+   "src": "공식 위치 없음. BEI3AN-E 와 같게 가운데로 둠 (유리가 본체보다 사방 12.5·22.5 mm 큼)"
+  },
+  "front_clips": {
+   "x": [
+    -230,
+    230
+   ],
+   "w": 12,
+   "d": 3,
+   "h": 6,
+   "z_top": -2,
+   "basis": "photo_estimate",
+   "src": "BEI3AN-E 값 재사용 (BEI3ANHLE large-m05 정면 사진의 검은 고정 부품). BEI3QEBLOE m05·BEI3HSBLE m06 정면 사진에서 같은 위치에 보임(눈 비교, 따로 재지 않음)"
+  },
+  "burner_marks": {
+   "left_rear": {
+    "x": -162.5,
+    "y_from_back": 115.5,
+    "mark_len": 152.3,
+    "diameter_cm": 15,
+    "power_w": "BEI3Q*****: 1100 / 2200(터보), BEI3H****: 1100"
+   },
+   "left_front": {
+    "x": -162.7,
+    "y_from_back": 309.9,
+    "mark_len": 177.3,
+    "diameter_cm": 18,
+    "power_w": "BEI3Q*****: 1400 / 2200(터보), BEI3H****: 1400"
+   },
+   "right_large": {
+    "x": 145.9,
+    "y_from_back": 214.6,
+    "mark_len": 208.3,
+    "diameter_cm": 21,
+    "power_w": "2000 / 3400(터보) (네 SKU 같음)"
+   },
+   "tick": {
+    "half_len": 6.3,
+    "gap_half": 1.3,
+    "note": "가운데 세로선이 가로선과 붙지 않고 위·아래로 끊겨 있다 (가로선 ±1.3 mm 비움, 끝 ±6.3 mm). 선 굵기 약 0.6 mm"
+   },
+   "basis": "photo_estimate",
+   "src": "공식 사진 BEI3QEBLOE·QMBLOE·HRBLE·HSBLE large-m01 에서 유리 외곽(흰 배경 대비 차 > 24 인 행·열 30% 이상)을 잡아 폭 575·깊이 515 mm 로 px/mm(2.132~2.144)를 정하고, 밝은 표시선 픽셀 덩어리 중심·길이를 잼 (2026-12-02). 네 SKU 평균, SKU 사이 차이 x ±0.4·y ±0.9·길이 ±0.7 mm. 선 길이가 설명서 화구 직경(15·18·21 cm, M911 #topic_18)보다 약 2 mm 짧다. 보정 없음: 검은 유리는 외곽이 흰 배경과 뚜렷해 이음선 기준(흰 유리) 보정을 쓰지 않았다",
+   "check": "targets.json 사진 추정값(좌후 -163.4·114.5·152.5 / 좌전 -163.4·310.2·177.8 / 우 146.9·214.4·208.5)과 차이 1.0 mm 이하",
+   "print_coords": "인쇄 좌표(유리 왼쪽 끝 기준) = x + 287.5"
+  },
+  "warning_label": {
+   "x0": 190.1,
+   "x1": 267.9,
+   "y_from_back0": 20.1,
+   "y_from_back1": 28.5,
+   "basis": "photo_estimate",
+   "text": "잔열표시 경고 문구 2줄 + 경고 삼각형",
+   "src": "네 SKU m01 에서 삼각형 가운데 인쇄 좌표 x 480.7·y 24.4(폭 약 6.5), 글자 묶음 x 487.4~555.4·y 20.1~28.5. AN-E(뒤 끝 10~18 mm)보다 약 10 mm 앞쪽"
+  },
+  "maker_mark": {
+   "modeled": false,
+   "per_sku": {
+    "BEI3QEBLOE": "eurokera (인쇄 좌표 x 19~50·y 20~24)",
+    "BEI3QMBLOE": "SCHOTT CERAN® (두 줄, x 20~44·y 20~29)",
+    "BEI3HRBLE": "없음",
+    "BEI3HSBLE": "SCHOTT CERAN® (QM 과 같은 위치)"
+   },
+   "basis": "photo_estimate",
+   "src": "네 SKU m01 왼쪽 위 모서리 비교(2026-12-02). 공용 GLB 하나에 인쇄 하나라 유리 제작사 마크는 넣지 않았다(HR 은 원래 없음). 외관 감점 사유로 기록"
+  },
+  "control_print": {
+   "layout": "검은 유리 조작부: 왼쪽 LG 로고, 전원(빨간 표시등), 선택 상자 3개(화구 위치 점) + 빨간 7세그먼트 '0' 3개, 눈금 0~9·터보(위·아래 가로선), 타이머 '10', 자동 감지·일시 낮춤·*잠금·*Wi-Fi(각 빨간 표시등), * 3초간 누름, 오른쪽 ThinQ. 끓음 알림 블록 없음",
+   "positions_print_mm": {
+    "lg_symbol": [26.6, 488.0, "지름 약 14"],
+    "lg_text": [44.2, 488.1, "폭 약 15·높이 약 9"],
+    "power_text": [155.0, 472.3],
+    "power_led": [155.0, 464.6],
+    "select_boxes_x": [202.2, 230.8, 259.1],
+    "select_boxes_y": 452.8,
+    "select_box_mm": 7.0,
+    "select_box_dots": [[200.6, 451.3], [229.2, 454.4], [260.5, 453.0]],
+    "select_leds_y": 444.8,
+    "seg_digits_x": [214.0, 242.6, 271.3],
+    "seg_digits_y": 450.8,
+    "scale_lines_y": [466.5, 478.2],
+    "scale_lines_x": [178.9, 361.7],
+    "scale_digits": "0~9 가운데 x 184.8 부터 17.02 mm 간격, y 472.4. 터보 x 354.5",
+    "timer": "글자 x 374.8·y 472.5, 빨간 '10' x 373.1·379.1·y 450.8",
+    "auto_pause_x": 398.1,
+    "lock_wifi_x": 420.4,
+    "right_leds": "x 398.2·421.5, y 444.8·464.6",
+    "thinq": [547.6, 492.6]
+   },
+   "check": "네 SKU m01 같은 측정에서 차이 x ±0.9·y ±1.4 mm (HR·HS 가 약 1 mm 위) → 같은 배치",
+   "led_note": "7세그먼트·표시등은 공식 사진에서 켜진 빨강으로 보인다. 사진과 맞추려고 빨강으로 인쇄했다(실물은 꺼지면 보이지 않을 수 있음, 확인 안 함)",
+   "basis": "photo_estimate",
+   "src": "공식 사진 네 SKU large-m01 (2026-12-02). 인쇄 좌표 = 유리 왼쪽 끝·뒤 끝 기준 mm"
+  },
+  "side_vents": {
+   "sides": [
+    "right",
+    "left"
+   ],
+   "groups": [
+    {
+     "y_center": -85,
+     "slots": 13
+    },
+    {
+     "y_center": 105,
+     "slots": 10
+    }
+   ],
+   "slot_w": 5,
+   "slot_h": 14,
+   "pitch": 12.5,
+   "z_center": -30,
+   "depth": 20,
+   "basis": "photo_estimate",
+   "src": "BEI3AN-E 값 재사용 (BEI3ANHLE large-m04 사진에서 비율로 잰 값, 왼쪽은 오른쪽과 같다고 가정). BEI3QEBLOE m04·BEI3HSBLE m05 옆 사진을 BEI3ANHLE m04 와 같은 크기로 잘라 비교해 묶음 2개·슬롯 수(13·10)·위치가 같게 보임(눈 비교, 2026-12-02). 본체가 공식 550×470×55 로 같다"
+  },
+  "screws": {
+   "size": [
+    3,
+    1.2,
+    3
+   ],
+   "z_center": -4.5,
+   "front_x": [
+    -250,
+    0,
+    250
+   ],
+   "side_y": [
+    -200,
+    200
+   ],
+   "basis": "photo_estimate",
+   "src": "BEI3AN-E 값 재사용 (large-m04·m05 사진의 본체 윗단 나사 머리, 개수·위치 어림). 위 옆 사진 비교에서 같은 위치로 보임"
+  }
+ },
+ "check_bodies": {
+  "Check_Cutout": {
+   "w": 560,
+   "d": 480,
+   "z0": -65,
+   "z1": 0,
+   "basis": "official",
+   "src": "M911 #topic_35 '매입절취 : 560 (W) × 480 (D) × 65 (H)', #topic_9 e 65 mm"
+  },
+  "Check_UnderClearance": {
+   "w": 550,
+   "d": 470,
+   "z0": -65,
+   "z1": -55,
+   "basis": "official",
+   "src": "제품 바닥~받침판 10 이상 (M911 #topic_9 d 10 mm, BEI3Q*****·BEI3H**** 칸)"
+  },
+  "Check_WallClearance": {
+   "w": 675,
+   "d": 615,
+   "z0": 0,
+   "z1": 0.5,
+   "basis": "official",
+   "src": "앞·옆·뒤 벽에서 50 이상 (575+2x50, 515+2x50) (M911 #topic_9)"
+  },
+  "Check_HoodClearance": {
+   "w": 575,
+   "d": 515,
+   "z0": 4,
+   "z1": 604,
+   "basis": "official",
+   "src": "제품 윗면~후드 600 이상 (M911 #topic_11)"
+  }
+ },
+ "derived_from": {
+  "family": "BEI3AN-E (본체·고정 부품·환기구·나사·높이·타공 값). 유리 외형·한 장 유리·화구 표시선·인쇄 배치는 새로 잼",
+  "note": "BEI3A-LOE(order 5)·BEF3ASML-E(order 6)는 이 파일을 복사해 family_id·burner_marks·control_print(끓음 알림·WIDE)·warning_label 만 자기 사진으로 고친다. glass_outer·lower_body·check_bodies·한 장 유리는 그대로 쓴다(설명서 칸을 다시 확인할 것)"
+ }
+}

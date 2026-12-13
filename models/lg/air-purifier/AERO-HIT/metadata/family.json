@@ -1,0 +1,53 @@
+{
+ "family_id": "AERO-HIT",
+ "category": "air-purifier",
+ "version": "v01",
+ "install": "floor",
+ "shared_geometry": "곧은 원통 몸체(흰 받침판·흰 목·흰 몸체·윗면 검은 토출 그릴·가운데 흰 표시 원판). 흡입 구멍 무늬는 회색조 텍스처 × 몸체 색",
+ "grouping_evidence": "SKU 1개 그룹. 사양표 240 x 500 x 240·4.15 kg",
+ "outputs": [
+  {
+   "id": "AERO-HIT-floor",
+   "install": "floor",
+   "install_ko": "바닥형(이동형)",
+   "glb": "web/AERO-HIT-floor.glb",
+   "glb_sha256": "267351ac9bd1db8bd172c760de5b1e12cbfa1f910a87e16902ee3b4f46bc0ebf",
+   "bytes": 611376,
+   "size_mm_glb": {
+    "x_w": 239.98,
+    "y_h": 499.95,
+    "z_d": 240.04
+   },
+   "bbox_mm": {
+    "w": 240.0,
+    "h": 500.0,
+    "d": 240.0
+   },
+   "bbox_basis": "사양표·설명서 240 x 500 x 240 (움직이는 부스터 없음)",
+   "parts": {
+    "Body": "AS105GWJC.AKOR__body_grille",
+    "Display": "AS105GWJC.AKOR__body",
+    "DisplayPrint": "ap_print_display",
+    "Logo": "ap_print_lg_logo",
+    "Neck": "AS105GWJC.AKOR__body",
+    "Plate": "AS105GWJC.AKOR__body",
+    "TopGrille": "ap_grille_top"
+   },
+   "variants": [
+    {
+     "index": 0,
+     "name": "AS105GWJC.AKOR",
+     "sku": "AS105GWJC",
+     "metadata": "metadata/AS105GWJC.json"
+    }
+   ]
+  }
+ ],
+ "color_roles": [
+  "body",
+  "body_grille"
+ ],
+ "origin": "원점 = bbox 바닥 가운데 = 원통 축 바닥(흰 받침판 밑면 y=0)",
+ "axes": "m, Y 위, 정면 +Z, 배율 1",
+ "loader_note": "HouseTwin viewer.js loadVariant 가 index.json 의 variant(=전체 SKU) 이름으로 KHR_materials_variants 를 고른다 (qa/web-check.json)"
+}

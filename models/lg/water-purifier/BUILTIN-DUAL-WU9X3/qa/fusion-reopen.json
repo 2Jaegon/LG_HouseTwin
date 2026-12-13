@@ -1,0 +1,182 @@
+{
+ "BUILTIN-DUAL-WU9X3-body": {
+  "f3d": {
+   "bodies": {
+    "Plinth/Plinth": [
+     -77.0,
+     0.0,
+     -197.0,
+     77.0,
+     25.0,
+     197.0
+    ],
+    "Shell/Shell": [
+     -84.95,
+     25.0,
+     -204.95,
+     84.95,
+     392.0,
+     204.95
+    ],
+    "Cap/Cap": [
+     -85.0,
+     392.0,
+     -205.0,
+     85.0,
+     420.0,
+     205.0
+    ]
+   },
+   "parametric": true,
+   "timeline_count": 13,
+   "user_parameters": 6,
+   "attributes": {
+    "front": "-Y (front). GLB front +Z",
+    "origin": "output bbox bottom centre (x, z centred)",
+    "units": "mm",
+    "family_id": "BUILTIN-DUAL-WU9X3",
+    "output": "BUILTIN-DUAL-WU9X3-body",
+    "install": "builtin_body",
+    "skus": "WU923AS.AKOR,WU923ACB.AKOR,WU823AS.AKOR"
+   }
+  },
+  "step": {
+   "bodies": {
+    "Plinth/본체1": [
+     -77.0,
+     0.0,
+     -197.0,
+     77.0,
+     25.0,
+     197.0
+    ],
+    "Shell/본체1": [
+     -84.95,
+     25.0,
+     -204.95,
+     84.95,
+     392.0,
+     204.95
+    ],
+    "Cap/본체1": [
+     -85.0,
+     392.0,
+     -205.0,
+     85.0,
+     420.0,
+     205.0
+    ]
+   },
+   "parametric": true,
+   "timeline_count": 6,
+   "user_parameters": 0,
+   "attributes": {}
+  }
+ },
+ "BUILTIN-DUAL-WU9X3-faucet": {
+  "f3d": {
+   "bodies": {
+    "Column/Column": [
+     -24.0,
+     0.0,
+     -94.0,
+     24.0,
+     232.0,
+     -46.0
+    ],
+    "Head/Head": [
+     -24.0,
+     230.0,
+     -94.0,
+     24.0,
+     263.95,
+     94.0
+    ],
+    "Nozzle/Nozzle": [
+     -7.0,
+     215.0,
+     70.0,
+     7.0,
+     231.0,
+     84.0
+    ],
+    "SwingArm/SwingArm": [
+     -24.0,
+     166.0,
+     -94.0,
+     24.0,
+     192.95,
+     67.0
+    ],
+    "SwingNozzle/SwingNozzle": [
+     -7.0,
+     151.0,
+     46.0,
+     7.0,
+     167.0,
+     60.0
+    ]
+   },
+   "parametric": true,
+   "timeline_count": 22,
+   "user_parameters": 8,
+   "attributes": {
+    "front": "-Y (front). GLB front +Z",
+    "origin": "output bbox bottom centre (x, z centred)",
+    "units": "mm",
+    "family_id": "BUILTIN-DUAL-WU9X3",
+    "output": "BUILTIN-DUAL-WU9X3-faucet",
+    "install": "builtin_faucet",
+    "skus": "WU923AS.AKOR,WU923ACB.AKOR,WU823AS.AKOR"
+   }
+  },
+  "step": {
+   "bodies": {
+    "Column/본체1": [
+     -24.0,
+     0.0,
+     -94.0,
+     24.0,
+     232.0,
+     -46.0
+    ],
+    "Head/본체1": [
+     -24.0,
+     230.0,
+     -94.0,
+     24.0,
+     263.95,
+     94.0
+    ],
+    "Nozzle/본체1": [
+     -7.0,
+     215.0,
+     70.0,
+     7.0,
+     231.0,
+     84.0
+    ],
+    "SwingArm/본체1": [
+     -24.0,
+     166.0,
+     -94.0,
+     24.0,
+     192.95,
+     67.0
+    ],
+    "SwingNozzle/본체1": [
+     -7.0,
+     151.0,
+     46.0,
+     7.0,
+     167.0,
+     60.0
+    ]
+   },
+   "parametric": true,
+   "timeline_count": 10,
+   "user_parameters": 0,
+   "attributes": {}
+  }
+ }
+}

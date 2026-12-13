@@ -1,0 +1,55 @@
+{
+ "sku": "55NU850BES",
+ "full_code": "55NU850BES.AKRG",
+ "model_name": "55NU850BENA",
+ "family_id": "LCD-STD-55-65-85",
+ "output": "LCD-STD-55-65-85-55-stand",
+ "install_type": "스탠드형",
+ "size_in": 55,
+ "screen_cm": 138,
+ "display": "LED",
+ "glb": "web/LCD-STD-55-65-85-55-stand.glb",
+ "variant_name": "55NU850BES.AKRG",
+ "variant_index": 0,
+ "material_overrides": {
+  "Logo": "55NU850BES.AKRG__logo"
+ },
+ "logo": "lg_mark",
+ "official_url": "https://www.lge.co.kr/tvs/55nu850bena-stand",
+ "checked_at": "2026-12-04",
+ "product_dims_mm": {
+  "without_stand": {
+   "w": 1228,
+   "h": 715,
+   "d": 70.8
+  },
+  "with_stand": {
+   "w": 1228,
+   "h": 776,
+   "d": 230
+  },
+  "source": {
+   "title": "lge.co.kr 상세 페이지 사양표",
+   "url": "https://www.lge.co.kr/tvs/55nu850bena-stand",
+   "checked_at": "2026-12-03"
+  }
+ },
+ "glb_bbox_mm": {
+  "w": 1228,
+  "h": 776,
+  "d": 230
+ },
+ "included_part": "SB-85DO5550 (스탠드)",
+ "installation": {
+  "file": "metadata/installation/55NU850BES.json",
+  "policy": "결과는 '적합 후보'가 최고. 설치 승인 아님"
+ },
+ "qa": {
+  "appearance_total": 91,
+  "appearance_file": "qa/appearance-score.json",
+  "dimension_file": "qa/dimension-check.json",
+  "install_tests_file": "qa/installation-tests.json",
+  "web_file": "qa/web-check.json"
+ },
+ "notes": []
+}

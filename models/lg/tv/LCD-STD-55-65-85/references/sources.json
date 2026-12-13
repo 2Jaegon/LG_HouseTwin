@@ -1,0 +1,252 @@
+{
+ "family_id": "LCD-STD-55-65-85",
+ "checked_at": "2026-12-04",
+ "general": {
+  "PDP": "각 SKU product_url 의 사양표 \"크기/무게\"와 \"구성품\" (2026-12-03 조회)",
+  "manual_search": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=<model_name>&type=manual (판매 코드 ...ES/...EW 로는 결과 0건, model_name 으로 조회)",
+  "local_only": "내려받는 파일은 모두 _local/lge/tv/ (Git 제외)"
+ },
+ "manual_pages": {
+  "55NU850BENA": {
+   "edge": 2,
+   "stand": 3,
+   "wall": 4
+  },
+  "65NU850BENA": {
+   "edge": 2,
+   "stand": 3,
+   "wall": 4
+  },
+  "65QNED8MBEA": {
+   "edge": 2,
+   "stand": 3,
+   "wall": 4
+  },
+  "65QNED65BBA": {
+   "edge": 2,
+   "stand": 3,
+   "wall": 4
+  },
+  "85NU850BENA": {
+   "edge": 1,
+   "stand": 1,
+   "wall": 1
+  },
+  "85QNED8MBEA": {
+   "edge": 1,
+   "stand": 1,
+   "wall": 1
+  },
+  "basis": "저장한 사용설명서 PDF 에서 '가장자리에 걸치지'·'스탠드로 설치하기'·'벽걸이로 설치하기' 가 있는 쪽 (PyMuPDF 문자 검색, 2026-12-04). 문구는 75형 설명서와 같음(천장·좌우 10 cm, 스탠드 뒤 10 cm, 벽 재질 예시, 벽밀착 문장)"
+ },
+ "skus": [
+  {
+   "sku": "55NU850BES",
+   "full_code": "55NU850BES.AKRG",
+   "model_name": "55NU850BENA",
+   "product_url": "https://www.lge.co.kr/tvs/55nu850bena-stand",
+   "spec_checked_at": "2026-12-04",
+   "user_manual_pdf": {
+    "date": "2026.04.23",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=zP4eA1CRn4gvuHzbDCrnfg"
+   },
+   "install_quick_guide_pdf": {
+    "date": "2026.02.20",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=yYsOFZHJ80VWrO2LENPow"
+   },
+   "eguide_html": "http://kr.eguide.lgappstv.com/manual/w26_tv/w26_k14.html",
+   "gallery_dir": "https://www.lge.co.kr/kr/images/tvs/md10799853/gallery/",
+   "photos_used": {
+    "front": "55NU850BENA_large-m04.jpg",
+    "side": "55NU850BENA_large-m05.jpg",
+    "back": "55NU850BENA_large-m06.jpg",
+    "oblique": "55NU850BENA_large-m07.jpg"
+   },
+   "photo_note": "사진은 상세 페이지 갤러리. 벽걸이형 SKU 는 같은 model_name 의 스탠드형 페이지 사진을 몸체 비교에 씀. 65QNED65BBA·85QNED8MBEA 갤러리는 다른 모델·크기 사진이라 몸체 비교는 65NU850BENA·85NU850BENA(build-config photo_note). 레포에는 넣지 않고 _local/lge/tv/gallery 에만"
+  },
+  {
+   "sku": "65NU850BES",
+   "full_code": "65NU850BES.AKRG",
+   "model_name": "65NU850BENA",
+   "product_url": "https://www.lge.co.kr/tvs/65nu850bena-stand",
+   "spec_checked_at": "2026-12-04",
+   "user_manual_pdf": {
+    "date": "2026.02.20",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=PbXaXqYmJeirOZZT5zt7GQ"
+   },
+   "install_quick_guide_pdf": {
+    "date": "2026.02.20",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=S6XImg7Ncqb29V7xPFnA"
+   },
+   "eguide_html": "http://kr.eguide.lgappstv.com/manual/w26_tv/w26_k14.html",
+   "gallery_dir": "https://www.lge.co.kr/kr/images/tvs/md10799851/gallery/",
+   "photos_used": {
+    "front": "65NU850BENA_large-m04.jpg",
+    "side": "65NU850BENA_large-m05.jpg",
+    "back": "65NU850BENA_large-m06.jpg",
+    "oblique": "65NU850BENA_large-m07.jpg"
+   },
+   "photo_note": "사진은 상세 페이지 갤러리. 벽걸이형 SKU 는 같은 model_name 의 스탠드형 페이지 사진을 몸체 비교에 씀. 65QNED65BBA·85QNED8MBEA 갤러리는 다른 모델·크기 사진이라 몸체 비교는 65NU850BENA·85NU850BENA(build-config photo_note). 레포에는 넣지 않고 _local/lge/tv/gallery 에만"
+  },
+  {
+   "sku": "65QNED8MBES",
+   "full_code": "65QNED8MBES.AKRG",
+   "model_name": "65QNED8MBEA",
+   "product_url": "https://www.lge.co.kr/tvs/65qned8mbea-stand",
+   "spec_checked_at": "2026-12-04",
+   "user_manual_pdf": {
+    "date": "2026.08.12",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=RWQPOG9bQgXxB7LJchvWg"
+   },
+   "install_quick_guide_pdf": null,
+   "eguide_html": "http://kr.eguide.lgappstv.com/manual/w26_tv/w26_k17.html",
+   "gallery_dir": "https://www.lge.co.kr/kr/images/tvs/md10903837/gallery/",
+   "photos_used": {
+    "front": "65QNED8MBEA_large-m04.jpg",
+    "side": "65QNED8MBEA_large-m05.jpg",
+    "back": "65QNED8MBEA_large-m06.jpg",
+    "oblique": "65QNED8MBEA_large-m07.jpg"
+   },
+   "photo_note": "사진은 상세 페이지 갤러리. 벽걸이형 SKU 는 같은 model_name 의 스탠드형 페이지 사진을 몸체 비교에 씀. 65QNED65BBA·85QNED8MBEA 갤러리는 다른 모델·크기 사진이라 몸체 비교는 65NU850BENA·85NU850BENA(build-config photo_note). 레포에는 넣지 않고 _local/lge/tv/gallery 에만"
+  },
+  {
+   "sku": "65QNED65BBS",
+   "full_code": "65QNED65BBS.AKRG",
+   "model_name": "65QNED65BBA",
+   "product_url": "https://www.lge.co.kr/tvs/65qned65bba-stand",
+   "spec_checked_at": "2026-12-04",
+   "user_manual_pdf": {
+    "date": "2026.02.05",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=XuZhWUTVEf9UJ9msF2lg"
+   },
+   "install_quick_guide_pdf": {
+    "date": "2026.04.01",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=okpFOM2mIgfNdfDbf0AQyQ"
+   },
+   "eguide_html": "http://kr.eguide.lgappstv.com/manual/w26_tv/w26_k12.html",
+   "gallery_dir": "https://www.lge.co.kr/kr/images/tvs/md10784845/gallery/",
+   "photos_used": {
+    "front": "65NU850BENA_large-m04.jpg",
+    "side": "65NU850BENA_large-m05.jpg",
+    "back": "65NU850BENA_large-m06.jpg",
+    "oblique": "65NU850BENA_large-m07.jpg"
+   },
+   "logo_photo": "65QNED65BBA_large-m04.jpg",
+   "photo_note": "사진은 상세 페이지 갤러리. 벽걸이형 SKU 는 같은 model_name 의 스탠드형 페이지 사진을 몸체 비교에 씀. 65QNED65BBA·85QNED8MBEA 갤러리는 다른 모델·크기 사진이라 몸체 비교는 65NU850BENA·85NU850BENA(build-config photo_note). 레포에는 넣지 않고 _local/lge/tv/gallery 에만"
+  },
+  {
+   "sku": "65NU850BEW",
+   "full_code": "65NU850BEW.AKRG",
+   "model_name": "65NU850BENA",
+   "product_url": "https://www.lge.co.kr/tvs/65nu850bena-wall",
+   "spec_checked_at": "2026-12-04",
+   "user_manual_pdf": {
+    "date": "2026.02.20",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=PbXaXqYmJeirOZZT5zt7GQ"
+   },
+   "install_quick_guide_pdf": {
+    "date": "2026.02.20",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=S6XImg7Ncqb29V7xPFnA"
+   },
+   "eguide_html": "http://kr.eguide.lgappstv.com/manual/w26_tv/w26_k14.html",
+   "gallery_dir": "https://www.lge.co.kr/kr/images/tvs/md10799852/gallery/",
+   "photos_used": {
+    "front": "65NU850BENA_large-m04.jpg",
+    "side": "65NU850BENA_large-m05.jpg",
+    "back": "65NU850BENA_large-m06.jpg",
+    "oblique": "65NU850BENA_large-m07.jpg"
+   },
+   "photo_note": "사진은 상세 페이지 갤러리. 벽걸이형 SKU 는 같은 model_name 의 스탠드형 페이지 사진을 몸체 비교에 씀. 65QNED65BBA·85QNED8MBEA 갤러리는 다른 모델·크기 사진이라 몸체 비교는 65NU850BENA·85NU850BENA(build-config photo_note). 레포에는 넣지 않고 _local/lge/tv/gallery 에만"
+  },
+  {
+   "sku": "65QNED8MBEW",
+   "full_code": "65QNED8MBEW.AKRG",
+   "model_name": "65QNED8MBEA",
+   "product_url": "https://www.lge.co.kr/tvs/65qned8mbea-wall",
+   "spec_checked_at": "2026-12-04",
+   "user_manual_pdf": {
+    "date": "2026.08.12",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=RWQPOG9bQgXxB7LJchvWg"
+   },
+   "install_quick_guide_pdf": null,
+   "eguide_html": "http://kr.eguide.lgappstv.com/manual/w26_tv/w26_k17.html",
+   "gallery_dir": "https://www.lge.co.kr/kr/images/tvs/md10903838/gallery/",
+   "photos_used": {
+    "front": "65QNED8MBEA_large-m04.jpg",
+    "side": "65QNED8MBEA_large-m05.jpg",
+    "back": "65QNED8MBEA_large-m06.jpg",
+    "oblique": "65QNED8MBEA_large-m07.jpg"
+   },
+   "photo_note": "사진은 상세 페이지 갤러리. 벽걸이형 SKU 는 같은 model_name 의 스탠드형 페이지 사진을 몸체 비교에 씀. 65QNED65BBA·85QNED8MBEA 갤러리는 다른 모델·크기 사진이라 몸체 비교는 65NU850BENA·85NU850BENA(build-config photo_note). 레포에는 넣지 않고 _local/lge/tv/gallery 에만"
+  },
+  {
+   "sku": "85QNED8MBES",
+   "full_code": "85QNED8MBES.AKRG",
+   "model_name": "85QNED8MBEA",
+   "product_url": "https://www.lge.co.kr/tvs/85qned8mbea-stand",
+   "spec_checked_at": "2026-12-04",
+   "user_manual_pdf": {
+    "date": "2026.08.31",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=VCyeD8etLmLqnIfKOvxtSg"
+   },
+   "install_quick_guide_pdf": null,
+   "eguide_html": "http://kr.eguide.lgappstv.com/manual/w26_tv/w26_k17.html",
+   "gallery_dir": "https://www.lge.co.kr/kr/images/tvs/md10903833/gallery/",
+   "photos_used": {
+    "front": "85NU850BENA_large-m04.jpg",
+    "side": "85NU850BENA_large-m05.jpg",
+    "back": "85NU850BENA_large-m06.jpg",
+    "oblique": "85NU850BENA_large-m07.jpg"
+   },
+   "logo_photo": "65QNED8MBEA_large-m04.jpg",
+   "photo_note": "사진은 상세 페이지 갤러리. 벽걸이형 SKU 는 같은 model_name 의 스탠드형 페이지 사진을 몸체 비교에 씀. 65QNED65BBA·85QNED8MBEA 갤러리는 다른 모델·크기 사진이라 몸체 비교는 65NU850BENA·85NU850BENA(build-config photo_note). 레포에는 넣지 않고 _local/lge/tv/gallery 에만"
+  },
+  {
+   "sku": "85NU850BEW",
+   "full_code": "85NU850BEW.AKRG",
+   "model_name": "85NU850BENA",
+   "product_url": "https://www.lge.co.kr/tvs/85nu850bena-wall",
+   "spec_checked_at": "2026-12-04",
+   "user_manual_pdf": {
+    "date": "2026.01.26",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=UNAlUJ2rj565YqESj72w"
+   },
+   "install_quick_guide_pdf": {
+    "date": "2026.01.26",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=DFaqmDXj6qZNeHdhfOmLg"
+   },
+   "eguide_html": "http://kr.eguide.lgappstv.com/manual/w26_tv/w26_k14.html",
+   "gallery_dir": "https://www.lge.co.kr/kr/images/tvs/md10799848/gallery/",
+   "photos_used": {
+    "front": "85NU850BENA_large-m04.jpg",
+    "side": "85NU850BENA_large-m05.jpg",
+    "back": "85NU850BENA_large-m06.jpg",
+    "oblique": "85NU850BENA_large-m07.jpg"
+   },
+   "photo_note": "사진은 상세 페이지 갤러리. 벽걸이형 SKU 는 같은 model_name 의 스탠드형 페이지 사진을 몸체 비교에 씀. 65QNED65BBA·85QNED8MBEA 갤러리는 다른 모델·크기 사진이라 몸체 비교는 65NU850BENA·85NU850BENA(build-config photo_note). 레포에는 넣지 않고 _local/lge/tv/gallery 에만"
+  },
+  {
+   "sku": "85QNED8MBEW",
+   "full_code": "85QNED8MBEW.AKRG",
+   "model_name": "85QNED8MBEA",
+   "product_url": "https://www.lge.co.kr/tvs/85qned8mbea-wall",
+   "spec_checked_at": "2026-12-04",
+   "user_manual_pdf": {
+    "date": "2026.08.31",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=VCyeD8etLmLqnIfKOvxtSg"
+   },
+   "install_quick_guide_pdf": null,
+   "eguide_html": "http://kr.eguide.lgappstv.com/manual/w26_tv/w26_k17.html",
+   "gallery_dir": "https://www.lge.co.kr/kr/images/tvs/md10903834/gallery/",
+   "photos_used": {
+    "front": "85NU850BENA_large-m04.jpg",
+    "side": "85NU850BENA_large-m05.jpg",
+    "back": "85NU850BENA_large-m06.jpg",
+    "oblique": "85NU850BENA_large-m07.jpg"
+   },
+   "logo_photo": "65QNED8MBEA_large-m04.jpg",
+   "photo_note": "사진은 상세 페이지 갤러리. 벽걸이형 SKU 는 같은 model_name 의 스탠드형 페이지 사진을 몸체 비교에 씀. 65QNED65BBA·85QNED8MBEA 갤러리는 다른 모델·크기 사진이라 몸체 비교는 65NU850BENA·85NU850BENA(build-config photo_note). 레포에는 넣지 않고 _local/lge/tv/gallery 에만"
+  }
+ ],
+ "local_only": "PDF·사진 원본은 _local/ (Git·ZIP 제외)"
+}

@@ -1,0 +1,25 @@
+{
+ "HouseTwin-LG-AirPurifier-AERO-BOOSTER-web-v01.zip": {
+  "files": 18,
+  "bytes": 841831,
+  "absolute_path_hits": []
+ },
+ "HouseTwin-LG-AirPurifier-AERO-BOOSTER-source-v01.zip": {
+  "files": 26,
+  "bytes": 1228283,
+  "absolute_path_hits": []
+ },
+ "web_checks": {
+  "manifest_sha256_mismatch": [],
+  "glbs": {
+   "AERO-BOOSTER-floor": {
+    "external_uris": [],
+    "variants": [
+     "AS155GWDL.AKOR"
+    ]
+   }
+  },
+  "index_entry_files_exist": true,
+  "index_variants_in_glb": true
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "sku": "WU523ACB",
+ "full_code": "WU523ACB.AKOR",
+ "name": "LG 퓨리케어 오브제컬렉션 정수기 (빌트인, 냉온정)",
+ "color": "솔리드 베이지",
+ "function": "냉온정수기",
+ "family_id": "BUILTIN-WU523",
+ "install": "builtin_body",
+ "output": "BUILTIN-WU523-body",
+ "glb": "web/BUILTIN-WU523-body.glb",
+ "variant_name": "WU523ACB.AKOR",
+ "variant_index": 1,
+ "companion": {
+  "output": "BUILTIN-WU523-faucet",
+  "glb": "web/BUILTIN-WU523-faucet.glb",
+  "variant_name": "WU523ACB.AKOR",
+  "offset_m": [
+   0,
+   0.85,
+   -0.03
+  ]
+ },
+ "official_url": "https://www.lge.co.kr/product/water-purifiers/wu523acb",
+ "checked_at": "2026-12-05",
+ "official_spec": {
+  "body_mm": {
+   "w": 170.0,
+   "h": 420.0,
+   "d": 410.0
+  },
+  "faucet_mm": {
+   "dia": 48.0,
+   "h": 264.0,
+   "d": 188.0
+  },
+  "weight_kg": 11.8,
+  "features": {
+   "직수방식": "냉수(순간냉각), 온수(순간가열), 정수"
+  },
+  "source": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)', '파우셋 크기 (ØXHXD, mm)' (2026-12-05 조회)"
+ },
+ "glb_bbox_mm": {
+  "w": 170,
+  "h": 420,
+  "d": 410
+ },
+ "installation": {
+  "file": "metadata/installation/WU523ACB.json",
+  "policy": "결과는 '적합 후보'가 최고. 설치 승인 아님"
+ },
+ "qa": {
+  "appearance_total": 90,
+  "appearance_file": "qa/appearance-score.json",
+  "dimension_file": "qa/dimension-check.json",
+  "install_tests_file": "qa/installation-tests.json",
+  "web_file": "qa/web-check.json"
+ },
+ "notes": [
+  "냉온정(사양표 직수방식 냉수·온수·정수)"
+ ]
+}

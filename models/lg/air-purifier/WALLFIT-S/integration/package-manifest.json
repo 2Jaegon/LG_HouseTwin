@@ -1,0 +1,155 @@
+{
+ "package": "HouseTwin-LG-AirPurifier-WALLFIT-S-web-v01.zip",
+ "version": "v01",
+ "created": "2026-12-07",
+ "family_id": "WALLFIT-S",
+ "sku_count": 2,
+ "glb_count": 2,
+ "skus": [
+  "AS186LSAA.AKOR",
+  "AS185LGAA.AKOR"
+ ],
+ "outputs": {
+  "WALLFIT-S-perf-stand": [
+   "AS186LSAA.AKOR"
+  ],
+  "WALLFIT-S-slat-stand": [
+   "AS185LGAA.AKOR"
+  ]
+ },
+ "supported": [
+  "SKU별 색·인쇄 variant (KHR_materials_variants, 이름=전체 SKU)",
+  "원점 = bbox 바닥 가운데, m 단위·Y 위·정면 +Z",
+  "공식 치수·설치 규칙 JSON (출처 포함)"
+ ],
+ "verified": {
+  "appearance_90": {
+   "AS186LSAA": 90,
+   "AS185LGAA": 90
+  },
+  "dimension_max_dev_mm": 0.0,
+  "install_tests": "qa/installation-tests.json",
+  "web": "통과(로더 검사, 스탠드형 첫 그룹) — 편집기 배치는 미실시"
+ },
+ "not_verified": [
+  "앱 편집기에서 바닥 배치·새로고침 유지",
+  "앱 surface.js·조명에서 베이지 밝기·타공 물결무늬(Blender 렌더로만 사진과 비교)",
+  "index.json 등록(웹개발자 결정)"
+ ],
+ "files": [
+  {
+   "path": "web/WALLFIT-S-perf-stand.glb",
+   "bytes": 586724,
+   "sha256": "2303f086348258260aac13b07168f8b0da1de798b05fa5cbe6bfbaba2655db22"
+  },
+  {
+   "path": "web/WALLFIT-S-slat-stand.glb",
+   "bytes": 580780,
+   "sha256": "64616eb0d8fa8af8974704818e33376a6e9295e107363989a307a1abfdc12c7b"
+  },
+  {
+   "path": "metadata/family.json",
+   "bytes": 3320,
+   "sha256": "9d2702de58cd9706bdcc425f08214aee3ec3fbc6a5859154c689b02a91c4ff12"
+  },
+  {
+   "path": "metadata/AS186LSAA.json",
+   "bytes": 1542,
+   "sha256": "e4f637846b26d1ab1597b838544d981c62ce5e08b5cdf27d92009386fc3e3eba"
+  },
+  {
+   "path": "metadata/AS185LGAA.json",
+   "bytes": 1418,
+   "sha256": "c1c41cbafb0fd2cb640dbc39c28a744cd9edd848786e4a93dcb6001dda3e4178"
+  },
+  {
+   "path": "metadata/installation/AS186LSAA.json",
+   "bytes": 3341,
+   "sha256": "5abdfc66a7e3026c62fb14d105e0d1ef61bc52d11b9e467b5455168715340e51"
+  },
+  {
+   "path": "metadata/installation/AS185LGAA.json",
+   "bytes": 3341,
+   "sha256": "20f21b7852545a019e009051d6801fc88478be6f67ef3f8e051500e37ea08b8f"
+  },
+  {
+   "path": "references/sources.json",
+   "bytes": 6046,
+   "sha256": "5be2da9ffd45b64fbab3a27bc23e8791b9b3dcacd33543880b48eec85c9efdc7"
+  },
+  {
+   "path": "integration/housetwin-index-entry.json",
+   "bytes": 1495,
+   "sha256": "99b4b97456bd898e699d5c92c608b93d619f689bc188c54527332f58641ee4cf"
+  },
+  {
+   "path": "integration/README.md",
+   "bytes": 1255,
+   "sha256": "5dcffa14a48544c4cd4c851af8c752fb1de8911f559cbc1cb39d494d611ba3e1"
+  },
+  {
+   "path": "integration/WEB-DEVELOPER-KO.md",
+   "bytes": 5182,
+   "sha256": "6b211e5599d88c28c245218ffbbc853765ce5f183e07b3f99664332884c20da0"
+  },
+  {
+   "path": "qa/appearance-score.json",
+   "bytes": 4064,
+   "sha256": "f9971ae96b661969aa0a1ac78a82286db24bcbd8722e7b97b6e8a9ebcadf2fd8"
+  },
+  {
+   "path": "qa/dimension-check.json",
+   "bytes": 2940,
+   "sha256": "6ae42580c5cd72c23a91ab855d1ae38f6c86dadcd429f7a71ad455fab6bc0e46"
+  },
+  {
+   "path": "qa/installation-tests.json",
+   "bytes": 10749,
+   "sha256": "10560870c46180d94158556ff8ef2b4a9d87a7c63aa96683117c688a566033ce"
+  },
+  {
+   "path": "qa/glb-inspection.json",
+   "bytes": 12089,
+   "sha256": "34684b5173b4e7195d3dc33857b506877a83c662cc5bae2b8bb2b2141971f592"
+  },
+  {
+   "path": "qa/web-check.json",
+   "bytes": 3338,
+   "sha256": "661b7765df14b44d974ab8ec27b01c36b7a3c636aac7a8f277a17b87a30eaf62"
+  },
+  {
+   "path": "qa/fusion-reopen.json",
+   "bytes": 4111,
+   "sha256": "b5ff4471a404656781bb6e2b4dbd3a6a76f71ea34dbac0bbdd0e9f98aa75a984"
+  },
+  {
+   "path": "qa/renders/AS186LSAA-front.png",
+   "bytes": 551896,
+   "sha256": "7cf180ba34403e969e28707254a8546ac2a170c3193c3ffaeba98deebf1f0990"
+  },
+  {
+   "path": "qa/renders/AS185LGAA-front.png",
+   "bytes": 410903,
+   "sha256": "ae4a838a298b014a97827f6d58512deacbd9b02152151b1bc32d445636d8ef0f"
+  },
+  {
+   "path": "qa/compare/AS185LGAA-front-compare.jpg",
+   "bytes": 68008,
+   "sha256": "9b40db2de83aee350da140d72d8e691d6411e46ded5b99d64c160d4ab825d5f6",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/AS186LSAA-front-compare.jpg",
+   "bytes": 108987,
+   "sha256": "c5080fd0be382c9ff11ce3d824efedae0c33562f34ff347484b06b26db7d0925",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "integration/install_check.py",
+   "bytes": 3903,
+   "sha256": "d580f32d3d69624e8acc5927a2d6e4305ed4cf7eba006581c10a83e943c15646",
+   "note": "설치 판정 참고 구현 (Python)"
+  }
+ ],
+ "source_package": "HouseTwin-LG-AirPurifier-WALLFIT-S-source-v01.zip (편집 원본, 웹 등록에는 필요 없음)"
+}

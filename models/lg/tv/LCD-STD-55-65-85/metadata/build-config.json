@@ -1,0 +1,496 @@
+{
+ "family_id": "LCD-STD-55-65-85",
+ "note": "TV 공용 스크립트(tools/modeling/tv/*.py <FAMILY>)가 읽는 설정. 형상은 geometry-spec.json sizes.<size>, 설치 규칙은 installation/<SKU>.json",
+ "outputs": [
+  {
+   "id": "LCD-STD-55-65-85-55-stand",
+   "size": "55",
+   "install": "stand",
+   "skus": [
+    "55NU850BES"
+   ]
+  },
+  {
+   "id": "LCD-STD-55-65-85-65-stand",
+   "size": "65",
+   "install": "stand",
+   "skus": [
+    "65NU850BES",
+    "65QNED8MBES",
+    "65QNED65BBS"
+   ]
+  },
+  {
+   "id": "LCD-STD-55-65-85-65-wall",
+   "size": "65",
+   "install": "wall",
+   "skus": [
+    "65NU850BEW",
+    "65QNED8MBEW"
+   ]
+  },
+  {
+   "id": "LCD-STD-55-65-85-85-stand",
+   "size": "85",
+   "install": "stand",
+   "skus": [
+    "85QNED8MBES"
+   ]
+  },
+  {
+   "id": "LCD-STD-55-65-85-85-wall",
+   "size": "85",
+   "install": "wall",
+   "skus": [
+    "85NU850BEW",
+    "85QNED8MBEW"
+   ]
+  }
+ ],
+ "skus": [
+  {
+   "sku": "55NU850BES",
+   "full": "55NU850BES.AKRG",
+   "model_name": "55NU850BENA",
+   "install": "stand",
+   "logo": "lg_mark",
+   "photo_model": "55NU850BENA",
+   "url": "https://www.lge.co.kr/tvs/55nu850bena-stand"
+  },
+  {
+   "sku": "65NU850BES",
+   "full": "65NU850BES.AKRG",
+   "model_name": "65NU850BENA",
+   "install": "stand",
+   "logo": "lg_mark",
+   "photo_model": "65NU850BENA",
+   "url": "https://www.lge.co.kr/tvs/65nu850bena-stand"
+  },
+  {
+   "sku": "65QNED8MBES",
+   "full": "65QNED8MBES.AKRG",
+   "model_name": "65QNED8MBEA",
+   "install": "stand",
+   "logo": "lg_qned",
+   "photo_model": "65QNED8MBEA",
+   "url": "https://www.lge.co.kr/tvs/65qned8mbea-stand"
+  },
+  {
+   "sku": "65QNED65BBS",
+   "full": "65QNED65BBS.AKRG",
+   "model_name": "65QNED65BBA",
+   "install": "stand",
+   "logo": "lg_qned",
+   "photo_model": "65NU850BENA",
+   "url": "https://www.lge.co.kr/tvs/65qned65bba-stand",
+   "logo_photo_model": "65QNED65BBA"
+  },
+  {
+   "sku": "65NU850BEW",
+   "full": "65NU850BEW.AKRG",
+   "model_name": "65NU850BENA",
+   "install": "wall",
+   "logo": "lg_mark",
+   "photo_model": "65NU850BENA",
+   "url": "https://www.lge.co.kr/tvs/65nu850bena-wall"
+  },
+  {
+   "sku": "65QNED8MBEW",
+   "full": "65QNED8MBEW.AKRG",
+   "model_name": "65QNED8MBEA",
+   "install": "wall",
+   "logo": "lg_qned",
+   "photo_model": "65QNED8MBEA",
+   "url": "https://www.lge.co.kr/tvs/65qned8mbea-wall"
+  },
+  {
+   "sku": "85QNED8MBES",
+   "full": "85QNED8MBES.AKRG",
+   "model_name": "85QNED8MBEA",
+   "install": "stand",
+   "logo": "lg_qned",
+   "photo_model": "85NU850BENA",
+   "url": "https://www.lge.co.kr/tvs/85qned8mbea-stand",
+   "logo_photo_model": "65QNED8MBEA",
+   "logo_photo_size": "65"
+  },
+  {
+   "sku": "85NU850BEW",
+   "full": "85NU850BEW.AKRG",
+   "model_name": "85NU850BENA",
+   "install": "wall",
+   "logo": "lg_mark",
+   "photo_model": "85NU850BENA",
+   "url": "https://www.lge.co.kr/tvs/85nu850bena-wall"
+  },
+  {
+   "sku": "85QNED8MBEW",
+   "full": "85QNED8MBEW.AKRG",
+   "model_name": "85QNED8MBEA",
+   "install": "wall",
+   "logo": "lg_qned",
+   "photo_model": "85NU850BENA",
+   "url": "https://www.lge.co.kr/tvs/85qned8mbea-wall",
+   "logo_photo_model": "65QNED8MBEA",
+   "logo_photo_size": "65"
+  }
+ ],
+ "photo_note": "55NU850BENA·65NU850BENA·65QNED8MBEA 사진은 스탠드형 페이지(다리 있음) → 65형 벽걸이 SKU 는 몸체만 비교. 65QNED65BBA 갤러리는 다른 모델(65QNED70BK) 폴더 사진이라 몸체 비교는 65NU850BENA, 로고만 65QNED65BBA. 85QNED8MBEA 갤러리는 75형 렌더 재사용이라 몸체 비교는 85NU850BENA(벽걸이 페이지, 다리 없음), 로고는 같은 'LG QNED' 인 65QNED8MBEA(65형 구도로 자름)",
+ "logos": {
+  "lg_mark": {
+   "text": "LG",
+   "mark": true,
+   "basis": "75NU850BENA m04·m07: 턱 오른쪽 끝에 LG 얼굴 마크 + 'LG'"
+  },
+  "lg_qned": {
+   "text": "LG QNED",
+   "mark": false,
+   "basis": "75QNED8MBEA·75QNED65BBA m04: 턱 오른쪽 끝 'LG QNED'"
+  },
+  "rgb": [
+   150,
+   150,
+   152
+  ],
+  "px_per_mm": 20
+ },
+ "materials": {
+  "base": {
+   "tv_screen": {
+    "rgb": [
+     10,
+     10,
+     11
+    ],
+    "rough": 0.08,
+    "coat": 1.0
+   },
+   "tv_frame": {
+    "rgb": [
+     28,
+     28,
+     30
+    ],
+    "rough": 0.35
+   },
+   "tv_chin": {
+    "rgb": [
+     40,
+     40,
+     42
+    ],
+    "rough": 0.35,
+    "metal": 0.15
+   },
+   "tv_back": {
+    "rgb": [
+     44,
+     44,
+     47
+    ],
+    "rough": 0.55
+   },
+   "tv_plate": {
+    "rgb": [
+     42,
+     42,
+     45
+    ],
+    "rough": 0.65
+   },
+   "tv_port": {
+    "rgb": [
+     16,
+     16,
+     17
+    ],
+    "rough": 0.6
+   },
+   "stand_dark": {
+    "rgb": [
+     44,
+     44,
+     47
+    ],
+    "rough": 0.45,
+    "metal": 0.3
+   }
+  },
+  "parts": {
+   "Screen": "tv_screen",
+   "FrontFrame": "tv_frame",
+   "Chin": "tv_chin",
+   "Housing": "tv_back",
+   "Ribs": "tv_back",
+   "BottomBand": "tv_back",
+   "RearPlate": "tv_plate",
+   "PortPanel": "tv_port",
+   "Joystick": "tv_frame",
+   "Stand": "stand_dark"
+  },
+  "variant_part": "Logo",
+  "variant_suffix": "__logo",
+  "color_basis": "공식 사진 평균 밝기(sRGB): 화면 꺼짐 33~70(반사 기울기), 턱 46~49, 뒷면 68~79, 가운데 판 68. 렌더 조명으로 밝아지는 만큼 낮춘 렌더용 값이며 공식 색상값이 아니다"
+ },
+ "photos": {
+  "front": "m04",
+  "side": "m05",
+  "back": "m06",
+  "oblique": "m07",
+  "by_size": {
+   "55": {
+    "frame": {
+     "ortho_front_back_px_per_mm": 1.3673,
+     "ortho_side_px_per_mm": 1.8015,
+     "image_px": 2000,
+     "stand_center": {
+      "y": 387.6,
+      "y_side": 388.0,
+      "z": 0.1
+     },
+     "wall_center": {
+      "y": 326.6,
+      "y_side": 327.0,
+      "z": -2.7
+     },
+     "basis": "사진(스탠드형 페이지) 2000 px 의 가운데가 GLB 어디인지: 정면 m04 본체 윗선 기준 y, 옆 m05 본체 윗선 기준 y_side(옆 사진 배율이 따로라 1~4 mm 다름), 옆 m05 화면 앞선 px 로 z. 다른 설치형은 다리 높이 61 와 출력 원점(c) 차이만큼 옮김"
+    },
+    "oblique_cam": {
+     "az_deg": 34.74,
+     "dist": 4151.3,
+     "lens_mm": 122.46,
+     "shift_x": -0.0369,
+     "shift_y": -0.0298,
+     "basis": "m07 핀홀 맞춤(blender_render_qa 와 같은 식, 옆 끝은 덮개 앞 테두리 깊이까지): 몸체 왼쪽·오른쪽 끝 x 와 두 끝의 위아래 6개 px 에 오차 0 px. 같은 방법으로 75형 사진을 맞추면 az 35.0·렌즈 125.6 으로 그룹 1 값(34.6·126.6)과 거의 같음. 화면 앞면 가운데를 본다"
+    }
+   },
+   "65": {
+    "frame": {
+     "ortho_front_back_px_per_mm": 1.1603,
+     "ortho_side_px_per_mm": 1.5516,
+     "image_px": 2000,
+     "stand_center": {
+      "y": 452.0,
+      "y_side": 450.5,
+      "z": 0.5
+     },
+     "wall_center": {
+      "y": 389.0,
+      "y_side": 387.5,
+      "z": 1.7
+     },
+     "basis": "사진(스탠드형 페이지) 2000 px 의 가운데가 GLB 어디인지: 정면 m04 본체 윗선 기준 y, 옆 m05 본체 윗선 기준 y_side(옆 사진 배율이 따로라 1~4 mm 다름), 옆 m05 화면 앞선 px 로 z. 다른 설치형은 다리 높이 63 와 출력 원점(c) 차이만큼 옮김"
+    },
+    "oblique_cam": {
+     "az_deg": 34.99,
+     "dist": 4986.2,
+     "lens_mm": 125.5,
+     "shift_x": -0.0358,
+     "shift_y": -0.0255,
+     "basis": "m07 핀홀 맞춤(blender_render_qa 와 같은 식, 옆 끝은 덮개 앞 테두리 깊이까지): 몸체 왼쪽·오른쪽 끝 x 와 두 끝의 위아래 6개 px 에 오차 0 px. 같은 방법으로 75형 사진을 맞추면 az 35.0·렌즈 125.6 으로 그룹 1 값(34.6·126.6)과 거의 같음. 화면 앞면 가운데를 본다"
+    }
+   },
+   "85": {
+    "frame": {
+     "ortho_front_back_px_per_mm": 0.8884,
+     "ortho_side_px_per_mm": 1.2105,
+     "image_px": 2000,
+     "stand_center": {
+      "y": 575.1,
+      "y_side": 571.4,
+      "z": 1.8
+     },
+     "wall_center": {
+      "y": 515.1,
+      "y_side": 511.4,
+      "z": -2.5
+     },
+     "basis": "사진(벽걸이형 페이지) 2000 px 의 가운데가 GLB 어디인지: 정면 m04 본체 윗선 기준 y, 옆 m05 본체 윗선 기준 y_side(옆 사진 배율이 따로라 1~4 mm 다름), 옆 m05 화면 앞선 px 로 z. 다른 설치형은 다리 높이 60 와 출력 원점(c) 차이만큼 옮김"
+    },
+    "oblique_cam": {
+     "az_deg": 35.08,
+     "dist": 6576.7,
+     "lens_mm": 126.96,
+     "shift_x": -0.0354,
+     "shift_y": -0.02,
+     "basis": "m07 핀홀 맞춤(blender_render_qa 와 같은 식, 옆 끝은 덮개 앞 테두리 깊이까지): 몸체 왼쪽·오른쪽 끝 x 와 두 끝의 위아래 6개 px 에 오차 0 px. 같은 방법으로 75형 사진을 맞추면 az 35.0·렌즈 125.6 으로 그룹 1 값(34.6·126.6)과 거의 같음. 화면 앞면 가운데를 본다"
+    }
+   }
+  }
+ },
+ "texts": {
+  "shared_geometry": "같은 크기의 SKU 는 몸체(화면·앞 테두리·턱·뒷면 덮개·골·가운데 판·아래 띠·단자부·조이스틱)가 같다. 스탠드형 GLB 에만 양끝 다리. 로고 데칼 재질만 SKU 별 variant. 크기마다 GLB 가 따로이며 골 수·판 크기·VESA 가 다르다",
+  "grouping_evidence": "같은 크기끼리 라인(NU850·QNED8M·QNED65)이 달라도 사양표 값 동일(55: 1228×715×70.8 / 65: 1447×838×70.8 / 85: 1890×1088×72.4), 65NU850·65QNED8M 큰 사진 m04~m07 같음, 65QNED65 옆 단면 같음, 스탠드 SB-85DO 계열(5550·65·85). 그룹 1 75형과 같은 구성(가로 골, 가운데 판, 아래 띠, 양끝 ㅅ자 다리)",
+  "product_source": "lge.co.kr 상세 페이지 사양표 (2026-12-03 조회)",
+  "sources_photo_note": "사진은 상세 페이지 갤러리. 벽걸이형 SKU 는 같은 model_name 의 스탠드형 페이지 사진을 몸체 비교에 씀. 65QNED65BBA·85QNED8MBEA 갤러리는 다른 모델·크기 사진이라 몸체 비교는 65NU850BENA·85NU850BENA(build-config photo_note). 레포에는 넣지 않고 _local/lge/tv/gallery 에만",
+  "web_test_note": "이 그룹은 브라우저 검수 대신 GLB 검사로 대신했습니다(스탠드형·벽걸이형 로더 검사는 그룹 1 에서 통과, `qa/web-check.json`). 등록 뒤 위 1~3과 편집기 배치를 확인해 주세요."
+ },
+ "installation": {
+  "stand_test_base_by_size": {
+   "55": {
+    "furniture_w": 1100,
+    "furniture_d": 330,
+    "back_gap": 150,
+    "side_gap": 150,
+    "ceiling_gap": 600,
+    "furniture_load_kg": 40
+   },
+   "65": {
+    "furniture_w": 1300,
+    "furniture_d": 370,
+    "back_gap": 150,
+    "side_gap": 150,
+    "ceiling_gap": 600,
+    "furniture_load_kg": 40
+   },
+   "85": {
+    "furniture_w": 1700,
+    "furniture_d": 460,
+    "back_gap": 150,
+    "side_gap": 150,
+    "ceiling_gap": 600,
+    "furniture_load_kg": 40
+   }
+  },
+  "wall_test_base_by_size": {
+   "65": {
+    "wall_material": "concrete",
+    "bracket": "OLW480A",
+    "wall_w": 2400,
+    "wall_h": 2400,
+    "mount_bottom": 600,
+    "tv_x_from_left": 476
+   },
+   "85": {
+    "wall_material": "concrete",
+    "bracket": "WB24GCA",
+    "wall_w": 2400,
+    "wall_h": 2400,
+    "mount_bottom": 600,
+    "tv_x_from_left": 255
+   }
+  },
+  "test_base_note": "시험용 현장 값(공식·실측 아님). 가구는 스탠드 폭·깊이보다 크게, 벽은 TV 를 가운데에",
+  "manual_pages": {
+   "55NU850BENA": {
+    "edge": 2,
+    "stand": 3,
+    "wall": 4
+   },
+   "65NU850BENA": {
+    "edge": 2,
+    "stand": 3,
+    "wall": 4
+   },
+   "65QNED8MBEA": {
+    "edge": 2,
+    "stand": 3,
+    "wall": 4
+   },
+   "65QNED65BBA": {
+    "edge": 2,
+    "stand": 3,
+    "wall": 4
+   },
+   "85NU850BENA": {
+    "edge": 1,
+    "stand": 1,
+    "wall": 1
+   },
+   "85QNED8MBEA": {
+    "edge": 1,
+    "stand": 1,
+    "wall": 1
+   },
+   "basis": "저장한 사용설명서 PDF 에서 '가장자리에 걸치지'·'스탠드로 설치하기'·'벽걸이로 설치하기' 가 있는 쪽 (PyMuPDF 문자 검색, 2026-12-04). 문구는 75형 설명서와 같음(천장·좌우 10 cm, 스탠드 뒤 10 cm, 벽 재질 예시, 벽밀착 문장)"
+  }
+ },
+ "appearance": {
+  "rubric": {
+   "front": 25,
+   "side_section": 25,
+   "back": 20,
+   "stand_mount": 15,
+   "color_logo": 15
+  },
+  "common": {
+   "front": [
+    24,
+    "정면 bbox 가 크기별 사양표(55 1228×776(715) / 65 1447×901(838) / 85 1890×1148(1088))와 같고, 같은 배율 사진과 실루엣 차이 0.6~1.3%. 테두리 2 mm·턱 18.5~19.5 mm·조이스틱·다리 위치 일치. 턱 윗선 밝은 모서리 선은 없음 (-1)"
+   ],
+   "side_section": [
+    23,
+    "옆 단면: 위 끝 9.1~10.6→34.8~36.3 기울기, 사다리꼴 골, 가운데 판 계단, 판 69.3~70.9. 자기 사진과의 실루엣 차이 0.5~1.2%. 위 기울기가 사진은 볼록한 곡선인데 평면 근사, 밑 뒤 모서리 둥글기 없음 (-2)"
+   ],
+   "back": [
+    17,
+    "골 배치(크기별 위 4·6·8 + 아래 좌우 7·6·7), 둥근 가운데 판, VESA 구멍 4개, 단자 상자, 아래 띠, 다리 덮개 자리가 사진과 일치(뒤 실루엣 차이 0.6~1.3%). 라벨 스티커·단자 구멍 모양·판 표면 무늬 없음 (-3)"
+   ],
+   "stand_mount": [
+    14,
+    "스탠드형: 다리 ㅅ자 단면·폭·앞뒤 발끝이 크기별 사진 실루엣과 일치, 윗면 모따기 없음 (-1)"
+   ],
+   "color_logo": [
+    13,
+    "화면·턱·뒷면 밝기는 그룹 1 과 같은 재질값으로 사진과 비슷. 로고 글자·자리는 라인별로 맞지만 글꼴 근사·얼굴 마크 단순화, 사선 구도 화면 반사가 사진보다 어두움 (-2)"
+   ]
+  },
+  "by_output": {
+   "LCD-STD-55-65-85-65-wall": {
+    "stand_mount": [
+     14,
+     "벽걸이형: 거치대 OLW480A 는 공식 치수가 없어 넣지 않았고(벽밀착 여부도 설명서에서 확인 못 함), 비교 사진이 스탠드형 페이지 것이라 거치대 모습은 비교 못 함 (-1)"
+    ]
+   },
+   "LCD-STD-55-65-85-85-wall": {
+    "stand_mount": [
+     14,
+     "벽걸이형: 거치대 WB24GCA 는 공식 치수가 없어 넣지 않았고 85NU850BENA 벽걸이 사진(m05·m06)에도 거치대가 안 보임 (-1)"
+    ],
+    "back": [
+     17,
+     "골 배치(위 8 + 아래 좌우 7), 가운데 판(861.6 폭), VESA 400×400 구멍, 단자 상자, 아래 띠와 단자 옆 띠 홈(파인 자리), 다리 덮개 자리 일치(뒤 실루엣 차이 0.7%). 라벨 스티커·단자 구멍 모양·판 표면 무늬 없음 (-3)"
+    ]
+   },
+   "LCD-STD-55-65-85-85-stand": {
+    "stand_mount": [
+     13,
+     "85형 스탠드형 사진이 없음(85QNED8MBEA 갤러리는 75형 렌더를 그대로 씀 = LG 가 85형에도 같은 스탠드 디자인을 보여 줌). 겉모습을 정하는 스탠드 폭 1565·깊이 362·몸체 들림 60 은 사양표 공식값, 양끝 다리 위치(바깥 ±782.5)·앞뒤 발끝도 공식 깊이로 맞춤. 높이별 단면 모양은 75형 단면을 높이 60/63·깊이 362/361 로 맞춘 것이라 85형 사진으로 확인 못 함 (-1), 윗면 모따기 없음 (-1)"
+    ],
+    "back": [
+     17,
+     "골 배치(위 8 + 아래 좌우 7), 가운데 판(861.6 폭), VESA 400×400 구멍, 단자 상자, 아래 띠와 단자 옆 띠 홈(파인 자리), 다리 덮개 자리 일치(85NU850BENA 벽걸이 사진과 뒤 실루엣 차이 0.9%). 라벨 스티커·단자 구멍 모양·판 표면 무늬 없음 (-3)"
+    ]
+   }
+  },
+  "per_sku_note": {
+   "65NU850BEW": "벽걸이 SKU 인데 공식 사진은 스탠드형 페이지 것(같은 model_name). 몸체만 비교, 옆 구도 실루엣 차이 12.1% 는 사진의 다리 때문",
+   "65QNED8MBEW": "벽걸이 SKU 인데 공식 사진은 스탠드형 페이지 것. 몸체만 비교, 옆 구도 실루엣 차이 11.9% 는 사진의 다리 때문",
+   "65QNED65BBS": "65QNED65BBA 갤러리는 다른 모델(65QNED70BK) 폴더 사진이라 몸체는 65NU850BENA 사진과 비교(사양표 값 동일), 로고만 65QNED65BBA 사진과 비교",
+   "85QNED8MBES": "85QNED8MBEA 갤러리는 75형 렌더 재사용이라 몸체는 85NU850BENA 벽걸이 사진과 비교(옆 구도 실루엣 차이 11.3% 는 사진에 다리가 없기 때문), 로고는 'LG QNED' 가 같은 65QNED8MBEA 사진(65형 구도)과 비교. 다리 단면은 75형 기반 추정",
+   "85QNED8MBEW": "85QNED8MBEA 갤러리는 75형 렌더 재사용이라 몸체는 85NU850BENA 벽걸이 사진과 비교, 로고는 65QNED8MBEA 사진(65형 구도)과 비교"
+  }
+ },
+ "index_entry": {
+  "layout": "handoff",
+  "key_policy": "제안: 키 = SKU 코드(접미 .AKRG 뺀 것). 지금 index.json 키는 model_name(…NA/…EA)인데 스탠드형·벽걸이형 model_name 이 같아 한 키에 두 GLB 를 둘 수 없음. 웹개발자 결정 사항",
+  "existing_note_md": "- 기존 `65QNED65BBA` 항목(`65QNED65BBA-reuse-r1-ba5c1c.glb`, 1447×901×269, 스탠드형)은 **바꾸지 않았습니다**. 이번 `65QNED65BBS` 는 새 65형 스탠드 GLB 의 variant 로 제안만 합니다(교체 여부는 웹개발자 결정).",
+  "existing": {
+   "65QNED65BBA": {
+    "file": "65QNED65BBA-reuse-r1-ba5c1c.glb",
+    "bbox_mm": {
+     "w": 1447,
+     "h": 901,
+     "d": 269
+    },
+    "note": "기존 스탠드형 항목(origin/jiye a438eeb, 읽기만). 이번 대상 65QNED65BBS 와 같은 제품. 바꾸지 않는다"
+   }
+  }
+ },
+ "package": {
+  "version": "v01",
+  "created": "2026-12-04",
+  "web_zip": "HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01.zip",
+  "source_zip": "HouseTwin-LG-TV-LCD-STD-55-65-85-source-v01.zip"
+ }
+}

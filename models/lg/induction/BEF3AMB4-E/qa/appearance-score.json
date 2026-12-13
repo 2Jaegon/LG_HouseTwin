@@ -1,0 +1,60 @@
+{
+ "rubric": {
+  "silhouette": 30,
+  "burners": 25,
+  "controls_logo": 20,
+  "glass_frame_color": 15,
+  "side_lower": 10
+ },
+ "scorer": "Claude (AI) 눈 비교. 사람이 한 번 더 봐 주는 것을 권함. 90은 경계 통과",
+ "meaning": "외관 비교 점수이며 실물 치수·설치 정확도가 아니다",
+ "render": "최종 GLB를 Blender Cycles로 다시 불러와 렌더 (tools/modeling/induction/blender_render_qa.py)",
+ "skus": {
+  "BEF3AMB4E": {
+   "photos": {
+    "top": "BEF3AMB4E large-m01.jpg",
+    "oblique": "BEF3AMB4E large-m03.jpg",
+    "side": "BEF3AMB4E large-m04.jpg"
+   },
+   "renders": [
+    "qa/renders/BEF3AMB4E-top.png",
+    "qa/renders/BEF3AMB4E-oblique.png",
+    "qa/renders/BEF3AMB4E-side.png"
+   ],
+   "compare_images": [
+    "qa/compare/BEF3AMB4E-top-compare.jpg (전달 ZIP에만, 공식 사진 포함)",
+    "qa/compare/BEF3AMB4E-oblique-compare.jpg (전달 ZIP에만, 공식 사진 포함)",
+    "qa/compare/BEF3AMB4E-side-compare.jpg (전달 ZIP에만, 공식 사진 포함)"
+   ],
+   "items": {
+    "silhouette": {
+     "score": 28,
+     "max": 30,
+     "reason": "575×515 외곽(프레임 바깥)·프레임 폭·바깥 둥근 모서리·두께·하부 본체 비율이 위(m01)·옆(m04) 사진과 맞음. 같은 축척(1.06 px/mm)에서 같은 방법으로 프레임 폭 렌더 11.8~12.1 / 사진 11.4~12.2 mm, 바깥 모서리 렌더 8.6~9.5·10.1~10.4 / 사진 9.0~9.3·9.9~10.5 (임계 24·60). 본체 윗단 플랜지·앞 모서리 작은 부품 일부 생략, 프레임 단면(비탈 2 mm)은 사진 추정(-2)"
+    },
+    "burners": {
+     "score": 24,
+     "max": 25,
+     "reason": "와이드존 표시(WIDE 경계선 3줄·+ 표시 2개)와 우측 18 cm 표시선·끊긴 세로선의 위치·길이가 위 사진과 맞음(이 SKU 사진에 맞춘 인쇄, 사진 영역별 상호상관 잔차 0.53 mm 이하). 같은 축척 선 세기(대비×폭) 렌더 와이드 가운데 45·우측 45 / 사진 31·55. 사진은 왼쪽 위 반사 때문에 와이드 경계선이 약한데 렌더는 같은 세기, 렌더 선 폭이 사진보다 조금 넓음(-1)"
+    },
+    "controls_logo": {
+     "score": 18,
+     "max": 20,
+     "reason": "LG 로고·전원·WIDE 아이콘·선택 상자 3개·빨간 7세그먼트·끓음 알림 블록·눈금 0~9·터보·타이머 10·자동 감지·일시 낮춤·*잠금·*Wi-Fi·ThinQ·경고 문구와 유리 제작사 마크(SCHOTT CERAN® Miradur) 위치·크기가 사진과 같음(확대 대조). 같은 축척 글자 대비 렌더 54·57·57·78 / 사진 47·64·49·82, 제작사 마크 24 / 23. LG 심볼 단순화, 제작사 마크는 비슷한 글꼴로 그려 실제 로고 모양과 다름(-2)"
+    },
+    "glass_frame_color": {
+     "score": 12,
+     "max": 15,
+     "reason": "검은 유리 한 장 + 청동빛 금속 프레임. 렌더 유리 중앙값 위 [56,43,54](사진 [55,43,53]) 보랏빛 맞음, 프레임 띠 위 [88,74,69](사진 반사 강한 왼쪽을 뺀 세 면 선형 평균 약 [88,70,64]). 사진의 왼쪽 위 밝은 반사 그라데이션이 없고, 옆 구도는 렌더 흰 배경 반사로 유리가 사진보다 밝으며, 위 렌더는 흰 world 만 비춰 프레임 네 비탈이 같은 색(사진은 조명 때문에 왼쪽 은색·나머지 갈색)(-3) / 미라듀어 글라스 블랙(보랏빛 반사, PDP 사양 '글라스' 미라듀어 글라스): 렌더용 바탕색. 사진(m01) 유리 네 곳 중앙값이 BEI3AMB4E 와 RGB 1 이내로 같아(중앙 [55,43,53]) BEI3AMB4-E 값 [41,17,38](= BEI3QH-E QM)을 그대로 씀(build-config color_measure)"
+    },
+    "side_lower": {
+     "score": 8,
+     "max": 10,
+     "reason": "오른쪽 옆 환기구 2묶음·앞 고정부품·나사 표현이 옆 사진(m04)과 같은 배치. 슬롯이 사진보다 옅고 짧아 보임, 왼쪽 환기구는 오른쪽과 같다고 가정(-2)"
+    }
+   },
+   "total": 90,
+   "pass_90": true
+  }
+ }
+}

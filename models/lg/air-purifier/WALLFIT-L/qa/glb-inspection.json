@@ -1,0 +1,368 @@
+{
+ "WALLFIT-L-stand": {
+  "file": "WALLFIT-L-stand.glb",
+  "bytes": 613580,
+  "sha256": "389d81ab4082ca99803e78aff961fbe864c271f54c21563757ac93ade65fa0a0",
+  "extensionsUsed": [
+   "KHR_materials_variants"
+  ],
+  "variants": [
+   "AS356LSAA.AKOR"
+  ],
+  "materials": [
+   {
+    "name": "AS356LSAA.AKOR__body",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.7230551242828369,
+     0.68668532371521,
+     0.6444796919822693,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "AS356LSAA.AKOR__cover",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.7230551242828369,
+     0.68668532371521,
+     0.6444796919822693,
+     1
+    ],
+    "textured": true
+   },
+   {
+    "name": "AS356LSAA.AKOR__grille",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.8307698965072632,
+     0.8307698965072632,
+     0.8307698965072632,
+     1
+    ],
+    "textured": true
+   },
+   {
+    "name": "ap_leg",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.7011018991470337,
+     0.715693473815918,
+     0.7454041838645935,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "ap_print_lg_logo",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "ap_print_pill",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "AS356LSAA.AKOR__vane",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.7304607629776001,
+     0.68668532371521,
+     0.6307571530342102,
+     1
+    ],
+    "textured": false
+   }
+  ],
+  "images": [
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   },
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   },
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   },
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   }
+  ],
+  "nodes": [
+   {
+    "name": "Back",
+    "primitives": [
+     {
+      "material": "AS356LSAA.AKOR__body",
+      "variant_mappings": [
+       {
+        "material": "AS356LSAA.AKOR__body",
+        "variants": [
+         "AS356LSAA.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -504.9,
+      84.0,
+      -90.0
+     ],
+     "max": [
+      504.9,
+      576.0,
+      89.4
+     ]
+    }
+   },
+   {
+    "name": "Band",
+    "primitives": [
+     {
+      "material": "AS356LSAA.AKOR__body",
+      "variant_mappings": [
+       {
+        "material": "AS356LSAA.AKOR__body",
+        "variants": [
+         "AS356LSAA.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -505.4,
+      576.0,
+      -89.9
+     ],
+     "max": [
+      505.4,
+      624.0,
+      89.9
+     ]
+    }
+   },
+   {
+    "name": "Cover",
+    "primitives": [
+     {
+      "material": "AS356LSAA.AKOR__cover",
+      "variant_mappings": [
+       {
+        "material": "AS356LSAA.AKOR__cover",
+        "variants": [
+         "AS356LSAA.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -505.5,
+      84.0,
+      -3.0
+     ],
+     "max": [
+      505.5,
+      576.0,
+      90.0
+     ]
+    }
+   },
+   {
+    "name": "Grille",
+    "primitives": [
+     {
+      "material": "AS356LSAA.AKOR__grille",
+      "variant_mappings": [
+       {
+        "material": "AS356LSAA.AKOR__grille",
+        "variants": [
+         "AS356LSAA.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -494.2,
+      612.0,
+      -78.7
+     ],
+     "max": [
+      494.2,
+      616.0,
+      78.7
+     ]
+    }
+   },
+   {
+    "name": "LegL",
+    "primitives": [
+     {
+      "material": "ap_leg",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -458.0,
+      0,
+      -81.0
+     ],
+     "max": [
+      -440.0,
+      101.0,
+      81.0
+     ]
+    }
+   },
+   {
+    "name": "LegR",
+    "primitives": [
+     {
+      "material": "ap_leg",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      440.0,
+      0,
+      -81.0
+     ],
+     "max": [
+      458.0,
+      101.0,
+      81.0
+     ]
+    }
+   },
+   {
+    "name": "Logo",
+    "primitives": [
+     {
+      "material": "ap_print_lg_logo",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -409.0,
+      591.0,
+      89.95
+     ],
+     "max": [
+      -375.0,
+      603.0,
+      89.95
+     ]
+    }
+   },
+   {
+    "name": "PillPrint",
+    "primitives": [
+     {
+      "material": "ap_print_pill",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -89.0,
+      581.5,
+      89.95
+     ],
+     "max": [
+      89.0,
+      592.5,
+      89.95
+     ]
+    }
+   },
+   {
+    "name": "Vane",
+    "primitives": [
+     {
+      "material": "AS356LSAA.AKOR__vane",
+      "variant_mappings": [
+       {
+        "material": "AS356LSAA.AKOR__vane",
+        "variants": [
+         "AS356LSAA.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -491.67,
+      616.0,
+      -78.5
+     ],
+     "max": [
+      491.67,
+      623.0,
+      -19.0
+     ]
+    }
+   }
+  ],
+  "bbox_m": {
+   "min": [
+    -0.5055,
+    0,
+    -0.09
+   ],
+   "max": [
+    0.5055,
+    0.624,
+    0.09
+   ]
+  },
+  "size_mm": {
+   "x_w": 1011.0,
+   "y_h": 624.0,
+   "z_d": 180.0
+  },
+  "cameras": 0,
+  "lights": 0,
+  "warnings": [],
+  "variant_check": {
+   "expected": [
+    "AS356LSAA.AKOR"
+   ],
+   "names_and_order_match": true,
+   "index_of": {
+    "AS356LSAA.AKOR": 0
+   },
+   "every_variant_has_mapping": true,
+   "material_per_variant": {
+    "AS356LSAA.AKOR": [
+     "AS356LSAA.AKOR__body",
+     "AS356LSAA.AKOR__cover",
+     "AS356LSAA.AKOR__grille",
+     "AS356LSAA.AKOR__vane"
+    ]
+   }
+  }
+ }
+}

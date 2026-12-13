@@ -1,0 +1,57 @@
+{
+ "family_id": "WALLFIT-L",
+ "category": "air-purifier",
+ "version": "v01",
+ "install": "stand_or_wall",
+ "shared_geometry": "그룹 10 월핏과 같은 디자인의 2 Fan(폭 1011): 평면 트랙 모양 판형 몸체, 위 띠(LG 로고·상태표시부) + 네모 타공 앞 커버(앞면과 양끝을 감쌈) + 민무늬 뒤 몸체, 윗면 배출구(검은 그릴 + 닫힌 풍향 조절기), 은색 둥근 관 하단 스탠드 2개(뒤집은 U)",
+ "grouping_evidence": "SKU 1개 그룹. 사양표 1,011 x 540 x 180·16.7 kg",
+ "outputs": [
+  {
+   "id": "WALLFIT-L-stand",
+   "install": "stand",
+   "install_ko": "스탠드형(월핏, 바닥에 하단 스탠드)",
+   "glb": "web/WALLFIT-L-stand.glb",
+   "glb_sha256": "389d81ab4082ca99803e78aff961fbe864c271f54c21563757ac93ade65fa0a0",
+   "bytes": 613580,
+   "size_mm_glb": {
+    "x_w": 1011.0,
+    "y_h": 624.0,
+    "z_d": 180.0
+   },
+   "bbox_mm": {
+    "w": 1011.0,
+    "h": 624.0,
+    "d": 180.0
+   },
+   "bbox_basis": "몸체 1011 x 540 x 180 = 사양표·갤러리 치수 그림(설명서 폭 1010), 높이 624 = 몸체 540 + 하단 스탠드 84(갤러리 치수 그림, 설명서 p8 스탠드 조립 필수)",
+   "parts": {
+    "Back": "AS356LSAA.AKOR__body",
+    "Band": "AS356LSAA.AKOR__body",
+    "Cover": "AS356LSAA.AKOR__cover",
+    "Grille": "AS356LSAA.AKOR__grille",
+    "LegL": "ap_leg",
+    "LegR": "ap_leg",
+    "Logo": "ap_print_lg_logo",
+    "PillPrint": "ap_print_pill",
+    "Vane": "AS356LSAA.AKOR__vane"
+   },
+   "variants": [
+    {
+     "index": 0,
+     "name": "AS356LSAA.AKOR",
+     "sku": "AS356LSAA",
+     "metadata": "metadata/AS356LSAA.json"
+    }
+   ]
+  }
+ ],
+ "color_roles": [
+  "body",
+  "cover",
+  "grille",
+  "vane"
+ ],
+ "origin": "원점 = bbox 바닥 가운데 = 두 다리 바닥 사이 가운데(y=0)",
+ "axes": "m, Y 위, 정면 +Z, 배율 1",
+ "loader_note": "HouseTwin viewer.js loadVariant 가 index.json 의 variant(=전체 SKU) 이름으로 KHR_materials_variants 를 고른다 (qa/web-check.json)"
+}

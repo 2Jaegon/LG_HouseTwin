@@ -1,0 +1,60 @@
+{
+ "family_id": "WD525-MOVING",
+ "category": "water-purifier",
+ "version": "v01",
+ "install": "desk",
+ "shared_geometry": "SKU 1개(WD525ACB 카밍 베이지). 양끝 반원 트랙 모양 몸체, 검은 광택 윗판·크롬 띠, 앞으로 나온 무빙 출수탭(베이지 기둥 + 검은 기울어진 조작부 + 노즐), 무빙 띠, 앞으로 길게 나온 받침(로테이션 트레이)·몸체 밑판, 발 4개. 조작부 인쇄·윗판 LG·받침 홈은 데칼",
+ "grouping_evidence": "상하좌우 170×419×550 (targets 의 같은 모양 SKU WD325AHB·WD325AS·WD525AGB·WD525AHB·WD525AS 는 이번 대상 밖). 사용 설명서 제품 규격이 WD525A**·WD325A** 를 같은 크기 170×550×419 로 적음",
+ "outputs": [
+  {
+   "id": "WD525-MOVING-desk",
+   "install": "desk",
+   "install_ko": "데스크형(카운터 위)",
+   "glb": "web/WD525-MOVING-desk.glb",
+   "glb_sha256": "304efde32ad4511a88aa7d4326a4be85bd2cbf9c0bb5c12fcd2e466fd163ac04",
+   "bytes": 510656,
+   "size_mm_glb": {
+    "x_w": 170.0,
+    "y_h": 460.0,
+    "z_d": 550.0
+   },
+   "bbox_mm": {
+    "w": 170,
+    "h": 460,
+    "d": 550
+   },
+   "bbox_basis": "폭 170(사양표)·높이 460(설치가이드 그림, 조작부 꼭대기)·깊이 550(사양표, 받침 앞 끝~뒷면). 사양표 높이 419 는 몸체 윗면(검은 윗판) 높이",
+   "parts": {
+    "Band": "wp_body_beige",
+    "Base": "wp_tray_beige",
+    "Body": "wp_body_beige",
+    "Cap": "wp_cap_black",
+    "CapPrint": "wp_print_captop",
+    "Column": "wp_body_beige",
+    "DisplayPrint": "wp_print_display",
+    "Feet": "wp_feet",
+    "HeadPanel": "wp_cap_black",
+    "Nozzle": "wp_nozzle",
+    "SeamFL": "wp_print_seam",
+    "SeamFR": "wp_print_seam",
+    "SeamRL": "wp_print_seam",
+    "SeamRR": "wp_print_seam",
+    "Tray": "wp_tray_beige",
+    "TrayPrint": "wp_print_tray",
+    "Trim": "wp_chrome"
+   },
+   "variants": [
+    {
+     "index": 0,
+     "name": "WD525ACB.AKOR",
+     "sku": "WD525ACB",
+     "metadata": "metadata/WD525ACB.json"
+    }
+   ]
+  }
+ ],
+ "color_roles": [],
+ "origin": "원점 = bbox 바닥 가운데(발 밑면 y=0, x 가운데, 깊이 550 의 가운데 z=0). 뒷면(검은 윗판) z = -275, 몸체 앞면 z = +135, 출수탭 앞면 z = +212, 받침 앞 끝 z = +275 mm",
+ "axes": "m, Y 위, 정면 +Z, 배율 1",
+ "loader_note": "HouseTwin viewer.js loadVariant 가 index.json 의 variant(=전체 SKU) 이름으로 KHR_materials_variants 를 고른다 (qa/web-check.json)"
+}

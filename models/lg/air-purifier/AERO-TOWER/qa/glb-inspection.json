@@ -1,0 +1,271 @@
+{
+ "AERO-TOWER-floor": {
+  "file": "AERO-TOWER-floor.glb",
+  "bytes": 768608,
+  "sha256": "6f5273b33759e7245f5cb6b29e1eb7faaf19e7c826b402d3087196f4f13fd8ee",
+  "extensionsUsed": [
+   "KHR_materials_variants"
+  ],
+  "variants": [
+   "FS065PSKA.AKOR"
+  ],
+  "materials": [
+   {
+    "name": "ap_base_dark",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.027320891618728638,
+     0.024157632142305374,
+     0.022173885256052017,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "FS065PSKA.AKOR__body_slat",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.6038273572921753,
+     0.520995557308197,
+     0.42869049310684204,
+     1
+    ],
+    "textured": true
+   },
+   {
+    "name": "ap_plate",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.5520114302635193,
+     0.48514994978904724,
+     0.3915724754333496,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "ap_plate_ring",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.7454041838645935,
+     0.7379103899002075,
+     0.7083757519721985,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "ap_trim",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.43415364623069763,
+     0.37123769521713257,
+     0.2961382567882538,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "FS065PSKA.AKOR__upper",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.7912979125976562,
+     0.7304607629776001,
+     0.6514056324958801,
+     1
+    ],
+    "textured": true
+   }
+  ],
+  "images": [
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   },
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   }
+  ],
+  "nodes": [
+   {
+    "name": "BaseRing",
+    "primitives": [
+     {
+      "material": "ap_base_dark",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -120.98,
+      20.0,
+      -121.0
+     ],
+     "max": [
+      121.0,
+      34.0,
+      121.0
+     ]
+    }
+   },
+   {
+    "name": "Lower",
+    "primitives": [
+     {
+      "material": "FS065PSKA.AKOR__body_slat",
+      "variant_mappings": [
+       {
+        "material": "FS065PSKA.AKOR__body_slat",
+        "variants": [
+         "FS065PSKA.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -132.48,
+      32.0,
+      -132.5
+     ],
+     "max": [
+      132.5,
+      355.0,
+      132.5
+     ]
+    }
+   },
+   {
+    "name": "Plate",
+    "primitives": [
+     {
+      "material": "ap_plate",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -176.98,
+      0,
+      -177.0
+     ],
+     "max": [
+      177.0,
+      14.0,
+      177.0
+     ]
+    }
+   },
+   {
+    "name": "PlateRing",
+    "primitives": [
+     {
+      "material": "ap_plate_ring",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -137.0,
+      13.0,
+      -137.0
+     ],
+     "max": [
+      137.0,
+      19.5,
+      137.0
+     ]
+    }
+   },
+   {
+    "name": "TopCap",
+    "primitives": [
+     {
+      "material": "ap_trim",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -71.13,
+      1137.5,
+      -69.09
+     ],
+     "max": [
+      71.13,
+      1140.0,
+      69.09
+     ]
+    }
+   },
+   {
+    "name": "Upper",
+    "primitives": [
+     {
+      "material": "FS065PSKA.AKOR__upper",
+      "variant_mappings": [
+       {
+        "material": "FS065PSKA.AKOR__upper",
+        "variants": [
+         "FS065PSKA.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -114.83,
+      355.0,
+      -114.84
+     ],
+     "max": [
+      114.85,
+      1137.5,
+      114.84
+     ]
+    }
+   }
+  ],
+  "bbox_m": {
+   "min": [
+    -0.17698,
+    0,
+    -0.177
+   ],
+   "max": [
+    0.177,
+    1.14,
+    0.177
+   ]
+  },
+  "size_mm": {
+   "x_w": 353.98,
+   "y_h": 1140.0,
+   "z_d": 353.99
+  },
+  "cameras": 0,
+  "lights": 0,
+  "warnings": [],
+  "variant_check": {
+   "expected": [
+    "FS065PSKA.AKOR"
+   ],
+   "names_and_order_match": true,
+   "index_of": {
+    "FS065PSKA.AKOR": 0
+   },
+   "every_variant_has_mapping": true,
+   "material_per_variant": {
+    "FS065PSKA.AKOR": [
+     "FS065PSKA.AKOR__body_slat",
+     "FS065PSKA.AKOR__upper"
+    ]
+   }
+  }
+ }
+}

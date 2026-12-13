@@ -1,0 +1,50 @@
+{
+ "family_id": "BEF3ANHL-E",
+ "version": "v01",
+ "glb": "web/BEF3ANHL-E.glb",
+ "glb_sha256": "8cd0a288709a27d122ddb18a315f7a9da81da63720c1e5a22c6f2c680521e2f8",
+ "shared_geometry": "조리부 세라믹 유리·조작부 유리·경계선·하부 본체·인쇄를 두 SKU가 같이 쓴다. 두 SKU 조작부 색이 같아(공식 '미스트 에센스 화이트', 사진 측정값 같음) variant 두 개가 같은 색이다. 형상은 BEI3AN-E 와 같고 인쇄의 화구 표시선이 와이드존(WIDE 22×18 cm 두 개 + 우측 직경 18 cm)이며 조작부에 WIDE 아이콘이 있다",
+ "grouping_evidence": "같은 사용설명서 MFL71922910(BEF3AN**** 칸), 사양표 크기·타공 동일, 공식 사진 m01~m05 가 두 SKU 바이트 동일, 차이는 터보 유무(화력, M910 #topic_34 BEF3ANHLO* 칸)뿐",
+ "product_mm": {
+  "w": 580,
+  "h": 59,
+  "d": 520,
+  "source": "M910 #topic_34, PDP 사양표"
+ },
+ "mount": {
+  "point": "조리대와 닿는 면(유리 아랫면 = 조리대 윗면)의 가운데. GLB 원점 (0,0,0)",
+  "glb_axes": "m 단위, Y 위, 정면(조작부 쪽) +Z. 배율 1. 추가 단위 변환·축 회전 금지",
+  "above_counter_mm": 4.05,
+  "below_counter_mm": 55,
+  "configs": {
+   "built_in": "원점을 조리대 윗면 높이(앱 base_m)에 둔다. 본체는 조리대 아래로 55 mm 들어간다",
+   "freestanding_case": "케이스(HZ6085AD 85 mm / HZ6150AD 150 mm, M910 #topic_11 'BEF3AN**** 모델에 한함') 윗면이 접촉면이다. 케이스 형상은 이 GLB에 없다 (화면 배치용 높이는 케이스 높이만큼 올리는 추정)"
+  },
+  "basis": "높이 59·매립 깊이 55 는 공식, 위 4.05 는 공식 4 + 인쇄 면 0.05"
+ },
+ "parts": {
+  "CeramicGlass": "glass_white",
+  "ControlGlass": "BEF3ANHLE.AKOR__control_finish",
+  "ControlSeam": "edge_dark",
+  "FrontClips": "clip_black",
+  "GlassPrint": "printed_grey",
+  "LowerBody": "case_metal",
+  "Screws": "edge_dark"
+ },
+ "variant_part": "ControlGlass",
+ "variants": [
+  {
+   "index": 0,
+   "name": "BEF3ANHLE.AKOR",
+   "sku": "BEF3ANHLE",
+   "metadata": "metadata/BEF3ANHLE.json"
+  },
+  {
+   "index": 1,
+   "name": "BEF3ANHLOE.AKOR",
+   "sku": "BEF3ANHLOE",
+   "metadata": "metadata/BEF3ANHLOE.json"
+  }
+ ],
+ "loader_note": "HouseTwin viewer.js loadVariant 가 index.json 의 variant(=전체 SKU) 이름으로 KHR_materials_variants 를 고른다 (qa/web-check.json 에서 확인)"
+}

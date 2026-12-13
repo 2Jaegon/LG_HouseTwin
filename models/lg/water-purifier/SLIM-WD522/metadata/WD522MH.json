@@ -1,0 +1,50 @@
+{
+ "sku": "WD522MH",
+ "full_code": "WD522MH.AKOR",
+ "name": "LG 퓨리케어 오브제컬렉션 정수기(슬림맞춤, 냉온정)",
+ "color": "에센스 화이트",
+ "function": "냉온정수기",
+ "family_id": "SLIM-WD522",
+ "install": "desk",
+ "output": "SLIM-WD522-desk",
+ "glb": "web/SLIM-WD522-desk.glb",
+ "variant_name": "WD522MH.AKOR",
+ "variant_index": 0,
+ "official_url": "https://www.lge.co.kr/product/water-purifiers/wd522mh",
+ "checked_at": "2026-12-05",
+ "official_spec": {
+  "body_mm": {
+   "w": 132.0,
+   "h": 363.0,
+   "d": 451.0
+  },
+  "faucet_mm": null,
+  "weight_kg": 9.6,
+  "features": {
+   "직수방식": "냉수(순간냉각), 온수(순간가열), 정수",
+   "상하 무빙 출수구": "O",
+   "LCD 크기": "6.1 cm",
+   "음성 인식": "X"
+  },
+  "source": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)' (2026-12-05 조회)"
+ },
+ "glb_bbox_mm": {
+  "w": 132,
+  "h": 363,
+  "d": 451
+ },
+ "installation": {
+  "file": "metadata/installation/WD522MH.json",
+  "policy": "결과는 '적합 후보'가 최고. 설치 승인 아님"
+ },
+ "qa": {
+  "appearance_total": 90,
+  "appearance_file": "qa/appearance-score.json",
+  "dimension_file": "qa/dimension-check.json",
+  "install_tests_file": "qa/installation-tests.json",
+  "web_file": "qa/web-check.json"
+ },
+ "notes": [
+  "물받이 포함(공식 정면 사진 m01~m06 기준). m08 사선 사진은 출수구를 내린 모습이라 비교에서 뺌"
+ ]
+}

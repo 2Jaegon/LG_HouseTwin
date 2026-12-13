@@ -1,0 +1,474 @@
+{
+ "PLUS-2T-floor": {
+  "file": "PLUS-2T-floor.glb",
+  "bytes": 1073848,
+  "sha256": "d938e47b9c2656d5c8bef493a8efa3b30a73e9491189eb89bd0cb9e1b6448ea0",
+  "extensionsUsed": [
+   "KHR_materials_clearcoat",
+   "KHR_materials_variants"
+  ],
+  "variants": [
+   "AS305DWWL.AKOR",
+   "AS305DWWA.AKOR",
+   "AS235DWSA.AKOR"
+  ],
+  "materials": [
+   {
+    "name": "ap_black",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.009134058840572834,
+     0.009134058840572834,
+     0.01032982300966978,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "ap_base",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.012983032502233982,
+     0.012983032502233982,
+     0.014443843625485897,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "AS305DWWL.AKOR__body",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.7454041838645935,
+     0.7454041838645935,
+     0.7304607629776001,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "AS305DWWA.AKOR__body",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.7454041838645935,
+     0.7454041838645935,
+     0.7304607629776001,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "AS235DWSA.AKOR__body",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.7454041838645935,
+     0.7454041838645935,
+     0.7304607629776001,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "ap_grille_top",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.006995410192757845,
+     0.006995410192757845,
+     0.00802319310605526,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "ap_display",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.5520114302635193,
+     0.5711248517036438,
+     0.5972017645835876,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "ap_print_display",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "ap_print_lg_logo",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "AS305DWWL.AKOR__body_grille",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.7454041838645935,
+     0.7454041838645935,
+     0.7304607629776001,
+     1
+    ],
+    "textured": true
+   },
+   {
+    "name": "AS305DWWA.AKOR__body_grille",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.7454041838645935,
+     0.7454041838645935,
+     0.7304607629776001,
+     1
+    ],
+    "textured": true
+   },
+   {
+    "name": "AS235DWSA.AKOR__body_grille",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.7454041838645935,
+     0.7454041838645935,
+     0.7304607629776001,
+     1
+    ],
+    "textured": true
+   }
+  ],
+  "images": [
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   },
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   },
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   }
+  ],
+  "nodes": [
+   {
+    "name": "Band",
+    "primitives": [
+     {
+      "material": "ap_black",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -176.98,
+      480.0,
+      -177.0
+     ],
+     "max": [
+      177.0,
+      560.0,
+      177.0
+     ]
+    }
+   },
+   {
+    "name": "Base",
+    "primitives": [
+     {
+      "material": "ap_base",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -182.0,
+      0,
+      -182.0
+     ],
+     "max": [
+      182.0,
+      15.0,
+      182.0
+     ]
+    }
+   },
+   {
+    "name": "Booster",
+    "primitives": [
+     {
+      "material": "AS305DWWL.AKOR__body",
+      "variant_mappings": [
+       {
+        "material": "AS305DWWL.AKOR__body",
+        "variants": [
+         "AS305DWWL.AKOR"
+        ]
+       },
+       {
+        "material": "AS305DWWA.AKOR__body",
+        "variants": [
+         "AS305DWWA.AKOR"
+        ]
+       },
+       {
+        "material": "AS235DWSA.AKOR__body",
+        "variants": [
+         "AS235DWSA.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -161.0,
+      1010.0,
+      -161.0
+     ],
+     "max": [
+      161.0,
+      1073.0,
+      161.0
+     ]
+    }
+   },
+   {
+    "name": "BoosterGrille",
+    "primitives": [
+     {
+      "material": "ap_grille_top",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -155.98,
+      1064.0,
+      -156.0
+     ],
+     "max": [
+      156.0,
+      1072.4,
+      156.0
+     ]
+    }
+   },
+   {
+    "name": "Display",
+    "primitives": [
+     {
+      "material": "ap_display",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -86.0,
+      1064.0,
+      -85.98
+     ],
+     "max": [
+      86.0,
+      1072.9,
+      85.98
+     ]
+    }
+   },
+   {
+    "name": "DisplayPrint",
+    "primitives": [
+     {
+      "material": "ap_print_display",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -84.0,
+      1072.95,
+      -84.0
+     ],
+     "max": [
+      84.0,
+      1072.95,
+      84.0
+     ]
+    }
+   },
+   {
+    "name": "LogoUpper",
+    "primitives": [
+     {
+      "material": "ap_print_lg_logo",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -19.95,
+      899.0,
+      165.11
+     ],
+     "max": [
+      19.95,
+      911.0,
+      166.31
+     ]
+    }
+   },
+   {
+    "name": "LowerBody",
+    "primitives": [
+     {
+      "material": "AS305DWWL.AKOR__body_grille",
+      "variant_mappings": [
+       {
+        "material": "AS305DWWL.AKOR__body_grille",
+        "variants": [
+         "AS305DWWL.AKOR"
+        ]
+       },
+       {
+        "material": "AS305DWWA.AKOR__body_grille",
+        "variants": [
+         "AS305DWWA.AKOR"
+        ]
+       },
+       {
+        "material": "AS235DWSA.AKOR__body_grille",
+        "variants": [
+         "AS235DWSA.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -188.0,
+      15.0,
+      -188.0
+     ],
+     "max": [
+      188.0,
+      480.0,
+      188.0
+     ]
+    }
+   },
+   {
+    "name": "Seam",
+    "primitives": [
+     {
+      "material": "ap_black",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -159.98,
+      1000,
+      -160.0
+     ],
+     "max": [
+      160.0,
+      1010.0,
+      160.0
+     ]
+    }
+   },
+   {
+    "name": "UpperBody",
+    "primitives": [
+     {
+      "material": "AS305DWWL.AKOR__body_grille",
+      "variant_mappings": [
+       {
+        "material": "AS305DWWL.AKOR__body_grille",
+        "variants": [
+         "AS305DWWL.AKOR"
+        ]
+       },
+       {
+        "material": "AS305DWWA.AKOR__body_grille",
+        "variants": [
+         "AS305DWWA.AKOR"
+        ]
+       },
+       {
+        "material": "AS235DWSA.AKOR__body_grille",
+        "variants": [
+         "AS235DWSA.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -173.72,
+      560.0,
+      -173.72
+     ],
+     "max": [
+      173.72,
+      1000,
+      173.72
+     ]
+    }
+   }
+  ],
+  "bbox_m": {
+   "min": [
+    -0.188,
+    0,
+    -0.188
+   ],
+   "max": [
+    0.188,
+    1.073,
+    0.188
+   ]
+  },
+  "size_mm": {
+   "x_w": 376.0,
+   "y_h": 1073.0,
+   "z_d": 376.0
+  },
+  "cameras": 0,
+  "lights": 0,
+  "warnings": [],
+  "variant_check": {
+   "expected": [
+    "AS305DWWL.AKOR",
+    "AS305DWWA.AKOR",
+    "AS235DWSA.AKOR"
+   ],
+   "names_and_order_match": true,
+   "index_of": {
+    "AS305DWWL.AKOR": 0,
+    "AS305DWWA.AKOR": 1,
+    "AS235DWSA.AKOR": 2
+   },
+   "every_variant_has_mapping": true,
+   "material_per_variant": {
+    "AS305DWWL.AKOR": [
+     "AS305DWWL.AKOR__body",
+     "AS305DWWL.AKOR__body_grille"
+    ],
+    "AS305DWWA.AKOR": [
+     "AS305DWWA.AKOR__body",
+     "AS305DWWA.AKOR__body_grille"
+    ],
+    "AS235DWSA.AKOR": [
+     "AS235DWSA.AKOR__body",
+     "AS235DWSA.AKOR__body_grille"
+    ]
+   }
+  }
+ }
+}

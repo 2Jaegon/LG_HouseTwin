@@ -1,0 +1,106 @@
+{
+ "updated": "2026-12-04",
+ "branch": "taeboshim",
+ "target_scope": {
+  "set_at": "2026-12-03",
+  "by": "사용자 지정: \"최신순, 구매 높은순 벽걸이/스탠딩 tv 총 20종\"",
+  "sku_count": 20,
+  "groups_file": "docs/modeling/tv/targets.json"
+ },
+ "targets_json": {
+  "status": "done",
+  "completed_at": "2026-12-03",
+  "groups": [
+   "LCD-STD-75",
+   "LCD-STD-55-65-85",
+   "32LB650",
+   "86MRGB83",
+   "OLED77C6-WALL",
+   "115QNED90"
+  ],
+  "next": null,
+  "done_groups": [
+   "LCD-STD-75",
+   "LCD-STD-55-65-85",
+   "32LB650",
+   "86MRGB83",
+   "OLED77C6-WALL",
+   "115QNED90"
+  ]
+ },
+ "downloads": {
+  "status": "완료 (사용자 승인 2026-12-03)",
+  "saved_files": 91,
+  "bytes": 30782035,
+  "dir": "_local/lge/tv/",
+  "not_downloaded": "설치 퀵 가이드"
+ },
+ "pipeline": {
+  "status": "v1.1 (그룹 2 에서 여러 크기 지원 추가, 2026-12-04)",
+  "dir": "tools/modeling/tv/",
+  "run": "python tools/modeling/tv/run_family.py <FAM> [단계,...] [--only <출력 id>]",
+  "steps": [
+   "logo",
+   "fusion",
+   "reopen",
+   "blender",
+   "inspect",
+   "render",
+   "compare",
+   "qa",
+   "package"
+  ]
+ },
+ "canonical_layout": "models/lg/tv/<family_id>/{source,web,metadata,references,qa,integration}",
+ "local_only": "_local/ (내려받은 LG 원문·PDF·사진, 전달 ZIP). Git에 넣지 않는다.",
+ "groups_done": {
+  "LCD-STD-75": {
+   "version": "v01",
+   "zips": [
+    "_local/dist/HouseTwin-LG-TV-LCD-STD-75-web-v01.zip",
+    "_local/dist/HouseTwin-LG-TV-LCD-STD-75-source-v01.zip"
+   ],
+   "pushed": false
+  },
+  "LCD-STD-55-65-85": {
+   "version": "v01",
+   "zips": [
+    "_local/dist/HouseTwin-LG-TV-LCD-STD-55-65-85-web-v01.zip",
+    "_local/dist/HouseTwin-LG-TV-LCD-STD-55-65-85-source-v01.zip"
+   ],
+   "pushed": false
+  },
+  "32LB650": {
+   "version": "v01",
+   "zips": [
+    "_local/dist/HouseTwin-LG-TV-32LB650-web-v01.zip",
+    "_local/dist/HouseTwin-LG-TV-32LB650-source-v01.zip"
+   ],
+   "pushed": false
+  },
+  "86MRGB83": {
+   "version": "v01",
+   "zips": [
+    "_local/dist/HouseTwin-LG-TV-86MRGB83-web-v01.zip",
+    "_local/dist/HouseTwin-LG-TV-86MRGB83-source-v01.zip"
+   ],
+   "pushed": false
+  },
+  "OLED77C6-WALL": {
+   "version": "v01",
+   "zips": [
+    "_local/dist/HouseTwin-LG-TV-OLED77C6-WALL-web-v01.zip",
+    "_local/dist/HouseTwin-LG-TV-OLED77C6-WALL-source-v01.zip"
+   ],
+   "pushed": false
+  },
+  "115QNED90": {
+   "version": "v01",
+   "zips": [
+    "_local/dist/HouseTwin-LG-TV-115QNED90-web-v01.zip",
+    "_local/dist/HouseTwin-LG-TV-115QNED90-source-v01.zip"
+   ],
+   "pushed": false
+  }
+ }
+}

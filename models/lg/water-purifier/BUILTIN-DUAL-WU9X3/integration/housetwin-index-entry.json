@@ -1,0 +1,108 @@
+{
+ "status": "제안 (웹개발자 결정 전). index.json 에 아직 반영하지 않음",
+ "key_policy": "키 = SKU 코드(전체 코드에서 접미 뺀 것) = data/catalog/products.json 의 sku 와 같음",
+ "models": {
+  "WU923AS": {
+   "file": "BUILTIN-DUAL-WU9X3-body.glb",
+   "variant": "WU923AS.AKOR",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 170,
+    "h": 420,
+    "d": 410
+   }
+  },
+  "WU923ACB": {
+   "file": "BUILTIN-DUAL-WU9X3-body.glb",
+   "variant": "WU923ACB.AKOR",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 170,
+    "h": 420,
+    "d": 410
+   }
+  },
+  "WU823AS": {
+   "file": "BUILTIN-DUAL-WU9X3-body.glb",
+   "variant": "WU823AS.AKOR",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 170,
+    "h": 420,
+    "d": 410
+   }
+  }
+ },
+ "companions": {
+  "WU923AS": {
+   "file": "BUILTIN-DUAL-WU9X3-faucet.glb",
+   "variant": "WU923AS.AKOR",
+   "offset_m": [
+    0,
+    0.85,
+    -0.03
+   ]
+  },
+  "WU923ACB": {
+   "file": "BUILTIN-DUAL-WU9X3-faucet.glb",
+   "variant": "WU923ACB.AKOR",
+   "offset_m": [
+    0,
+    0.85,
+    -0.03
+   ]
+  },
+  "WU823AS": {
+   "file": "BUILTIN-DUAL-WU9X3-faucet.glb",
+   "variant": "WU823AS.AKOR",
+   "offset_m": [
+    0,
+    0.85,
+    -0.03
+   ]
+  }
+ },
+ "companions_target": "apps/web/models/products/companions.json 의 models 에 더한다",
+ "replaces_existing_keys": {
+  "WU923AS": {
+   "existing_file": "WU-dual-body-b66-facec5.glb",
+   "existing_bbox_mm": {
+    "w": 170,
+    "h": 420,
+    "d": 410
+   },
+   "existing_companion": "WU-dual-faucet-b66-part.glb"
+  },
+  "WU923ACB": {
+   "existing_file": "WU-dual-body-b66-facec5.glb",
+   "existing_bbox_mm": {
+    "w": 170,
+    "h": 420,
+    "d": 410
+   },
+   "existing_companion": "WU-dual-faucet-b66-part.glb"
+  },
+  "WU823AS": {
+   "existing_file": "WU-dual-body-b66-facec5.glb",
+   "existing_bbox_mm": {
+    "w": 170,
+    "h": 420,
+    "d": 410
+   },
+   "existing_companion": "WU-dual-faucet-b66-part.glb"
+  }
+ },
+ "keep_existing": {
+  "WU923AWB": {
+   "file": "WU-dual-body-b66-facec5.glb",
+   "companion": "WU-dual-faucet-b66-part.glb",
+   "variant": "WU923AWB.AKOR",
+   "reason": "이번 대상 20개 밖 SKU 지만 기존 듀얼 파일을 같이 씀. 새 GLB 에 WU923AWB variant 가 없으므로 기존 파일·키를 지우지 않는다"
+  }
+ },
+ "target": "apps/web/models/products/index.json 의 models 에 위 키만 더하거나(새 키) 바꾼다(replaces_existing_keys). index.json 전체를 바꾸지 않는다",
+ "glb_copy_to": [
+  "apps/web/models/products/BUILTIN-DUAL-WU9X3-body.glb",
+  "apps/web/models/products/BUILTIN-DUAL-WU9X3-faucet.glb"
+ ]
+}

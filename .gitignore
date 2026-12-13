@@ -16,3 +16,21 @@ refs/
 docs/00_source/*
 !docs/00_source/README.md
 graphify-out/
+# 로컬 전용: 내려받은 LG 공식 원문(HTML·PDF·사진), 전달 ZIP, 임시 작업
+_local/
+dist/
+tmp/
+
+# Blender 자동 백업
+*.blend1
+*.blend2
+
+# 비밀값
+.env
+.env.*
+
+# 캐시
+node_modules/
+
+# 로컬 개발 서버 설정 (이 PC 경로)
+.claude/launch.json

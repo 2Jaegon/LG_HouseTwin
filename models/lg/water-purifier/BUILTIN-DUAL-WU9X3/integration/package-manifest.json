@@ -1,0 +1,248 @@
+{
+ "package": "HouseTwin-LG-WaterPurifier-BUILTIN-DUAL-WU9X3-web-v01.zip",
+ "version": "v01",
+ "created": "2026-12-06",
+ "family_id": "BUILTIN-DUAL-WU9X3",
+ "sku_count": 3,
+ "glb_count": 2,
+ "skus": [
+  "WU923AS.AKOR",
+  "WU923ACB.AKOR",
+  "WU823AS.AKOR"
+ ],
+ "outputs": {
+  "BUILTIN-DUAL-WU9X3-body": [
+   "WU923AS.AKOR",
+   "WU923ACB.AKOR",
+   "WU823AS.AKOR"
+  ],
+  "BUILTIN-DUAL-WU9X3-faucet": [
+   "WU923AS.AKOR",
+   "WU923ACB.AKOR",
+   "WU823AS.AKOR"
+  ]
+ },
+ "supported": [
+  "SKU별 색·인쇄 variant (KHR_materials_variants, 이름=전체 SKU)",
+  "원점 = bbox 바닥 가운데, m 단위·Y 위·정면 +Z",
+  "공식 치수·설치 규칙 JSON (출처 포함)"
+ ],
+ "verified": {
+  "appearance_90": {
+   "WU923AS": 90,
+   "WU923ACB": 90,
+   "WU823AS": 90
+  },
+  "dimension_max_dev_mm": 0.0,
+  "install_tests": "qa/installation-tests.json",
+  "web": "GLB 검사로 대신함(통과) — 같은 설치 방식의 브라우저 로더 검사는 BUILTIN-WU523 에서 통과, 편집기 배치는 미실시"
+ },
+ "not_verified": [
+  "앱 편집기 배치·새로고침 유지",
+  "웹 조명에서의 광택·색 (Blender Cycles 렌더로만 비교)",
+  "index.json 등록(웹개발자 결정)"
+ ],
+ "files": [
+  {
+   "path": "web/BUILTIN-DUAL-WU9X3-body.glb",
+   "bytes": 144252,
+   "sha256": "04c4bf54cb86e2e8beaf3b95ac11be7f213e157bfae63de5ce944b5ebe8ccbba"
+  },
+  {
+   "path": "web/BUILTIN-DUAL-WU9X3-faucet.glb",
+   "bytes": 418396,
+   "sha256": "2387b694333ba289854717313ec790157c915df113e2d59d8cc5d0f7a5d5d505"
+  },
+  {
+   "path": "metadata/family.json",
+   "bytes": 3654,
+   "sha256": "f7ccb031bf61c1efae905d962dc19f4b3e822f44e9b2e0ce4eaf555f87a81528"
+  },
+  {
+   "path": "metadata/WU923AS.json",
+   "bytes": 1648,
+   "sha256": "c4c71da8e5b78972c9716f9f35d3426db2c83c379d4c8bc09d83f6257bdbb5b0"
+  },
+  {
+   "path": "metadata/WU923ACB.json",
+   "bytes": 1686,
+   "sha256": "da7283ab6d8d5d9df55ff35558265530eba1f41c1529612d18244ffd6ac9c555"
+  },
+  {
+   "path": "metadata/WU823AS.json",
+   "bytes": 1641,
+   "sha256": "da4f771acf42fb41e2efbc095f3659ba184ab9dff8198b8ee8ecd515f90d482e"
+  },
+  {
+   "path": "metadata/installation/WU923AS.json",
+   "bytes": 3018,
+   "sha256": "b5246b726fec842398c6db7199557cd648a87b4f447af23408e64b1bc4e64e7d"
+  },
+  {
+   "path": "metadata/installation/WU923ACB.json",
+   "bytes": 3025,
+   "sha256": "76ae2cccc84f001d54c92ef51e6af1d670ee87bb840298f253159594fe16088c"
+  },
+  {
+   "path": "metadata/installation/WU823AS.json",
+   "bytes": 3018,
+   "sha256": "513a9bf9dd3916a6225cd5836a5ffcd5b6b79956ac5066922b0cf1e8875a93bc"
+  },
+  {
+   "path": "references/sources.json",
+   "bytes": 3814,
+   "sha256": "ef16d0a7d28ef25578fdf9c2dbdddce633cbe2fa1d2c92f20c1f4bbb2f2a137b"
+  },
+  {
+   "path": "integration/housetwin-index-entry.json",
+   "bytes": 2690,
+   "sha256": "fb2af0aa8088ca0637518c648c7de275427e0c316c054ca9cd2723efc7ab9fe4"
+  },
+  {
+   "path": "integration/README.md",
+   "bytes": 1317,
+   "sha256": "6e7c5a087f65b884d13897dd651c67730c813177240b13336d8db44646a2bdcf"
+  },
+  {
+   "path": "integration/WEB-DEVELOPER-KO.md",
+   "bytes": 7052,
+   "sha256": "508804ea78b65346605be348d49bf1c12c3cb63527ff68d4ebbd52be35e99a46"
+  },
+  {
+   "path": "qa/appearance-score.json",
+   "bytes": 7758,
+   "sha256": "7910ffaa5497d806852e7a339fb4328e4723be7133328d1694ee52ff423e6ee7"
+  },
+  {
+   "path": "qa/dimension-check.json",
+   "bytes": 1762,
+   "sha256": "e899e40da838510d49b46c37d0ff17fafb49b7968cffe40c846f4f3e26568fb2"
+  },
+  {
+   "path": "qa/installation-tests.json",
+   "bytes": 18606,
+   "sha256": "1086a39c297a9690b83b3214ac6d534cc28e109f5879a4ae281c697b15ba48c9"
+  },
+  {
+   "path": "qa/glb-inspection.json",
+   "bytes": 12015,
+   "sha256": "209d3f3039a79c3453fb3ea909a54739f4390d251a46319c5178ceec7a888c20"
+  },
+  {
+   "path": "qa/web-check.json",
+   "bytes": 3174,
+   "sha256": "16e58adf81f0ba494667d1c7bb10639f6ec2afd8580496f4243b717b794e2015"
+  },
+  {
+   "path": "qa/fusion-reopen.json",
+   "bytes": 2943,
+   "sha256": "5dd54a99478a3f95025c74e6e81d142704ba29e4d5ef6d09d295fbd24832bf38"
+  },
+  {
+   "path": "qa/renders/WU923AS-body_fig.png",
+   "bytes": 328360,
+   "sha256": "020b0761a43ebd92536cde82469a4ed4a877df2fffb930deb462f42bced91118"
+  },
+  {
+   "path": "qa/renders/WU923AS-side.png",
+   "bytes": 260304,
+   "sha256": "20c9ec61c992a3a3c49d297e79a136084751d54f790be514f8c0ef7a9e96192f"
+  },
+  {
+   "path": "qa/renders/WU923AS-front.png",
+   "bytes": 230050,
+   "sha256": "1cb30a8d851b93cc8b196b9e899bdbe16e3a0e13956f8f92afe7fef56273f66c"
+  },
+  {
+   "path": "qa/renders/WU923ACB-body_fig.png",
+   "bytes": 328360,
+   "sha256": "ea62dde109d1957203385c2b76f303a02ff261db692035a60c6a48f3590ff767"
+  },
+  {
+   "path": "qa/renders/WU923ACB-side.png",
+   "bytes": 262432,
+   "sha256": "9e24b8c65776ed3cd6439349e20d2559447ee710f7306d4ad281c49c432036e9"
+  },
+  {
+   "path": "qa/renders/WU923ACB-front.png",
+   "bytes": 232904,
+   "sha256": "ac6e0d06b9f3e5abe353eda8b5da51c0974eda22d89eca62b40077b4ce3c6215"
+  },
+  {
+   "path": "qa/renders/WU823AS-body_fig.png",
+   "bytes": 328360,
+   "sha256": "9279991a9208be4b848905cf5a65f0dd7db06cfccaabf8ebe8f893ce29ce9b25"
+  },
+  {
+   "path": "qa/renders/WU823AS-side.png",
+   "bytes": 257805,
+   "sha256": "1f25c68023f2225019db0a81d7af27d1723d0e9d0b933f4a67935129ed6eba5f"
+  },
+  {
+   "path": "qa/renders/WU823AS-front.png",
+   "bytes": 230050,
+   "sha256": "30f33bb0af40d79343a694ee0e0cf944b5eea8c707217d38be41d41f9be13621"
+  },
+  {
+   "path": "qa/compare/WU823AS-body_fig-compare.jpg",
+   "bytes": 37602,
+   "sha256": "4a6f94a4ee503e85442f2e4d40f89c7e7b59fc27fd59cec5e68830b180444178",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WU823AS-front-compare.jpg",
+   "bytes": 27681,
+   "sha256": "1da669b3c8e260a0026417499d721c7119e94f92cc5b01026fea960430fa9092",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WU823AS-side-compare.jpg",
+   "bytes": 34861,
+   "sha256": "9ca265ad9b1dc60b7c051dd85af15023dc353c611493a180b93dff422a828f86",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WU923ACB-body_fig-compare.jpg",
+   "bytes": 37632,
+   "sha256": "7834fce4a404f9d2de5261fb8e07f74968bb50e3d75f5971e06845001fd1afaa",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WU923ACB-front-compare.jpg",
+   "bytes": 24902,
+   "sha256": "8e1082e877ab3bbc36385b341ea71f62a60fb32f2445ea2a901af2f8bf80d00e",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WU923ACB-side-compare.jpg",
+   "bytes": 30596,
+   "sha256": "362f64b1c79dd56a31c6502f7f7cb41546adff6aa3006444fa63fc637765ed13",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WU923AS-body_fig-compare.jpg",
+   "bytes": 37610,
+   "sha256": "d8f5d2225b2f9875e10b7e1da080483cd156f262fd1094df0bbd9cca7374fe5f",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WU923AS-front-compare.jpg",
+   "bytes": 27698,
+   "sha256": "1914bc7ca82e37cc1c04f1d08e7fda4d40fcbf35dd6ee2f773f6a7a35ad90b59",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WU923AS-side-compare.jpg",
+   "bytes": 34329,
+   "sha256": "a31cbe450e9fafc863ab9f085d1c13f0cb2cd4524a2a8d4cc3f0fb82edbed281",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "integration/install_check.py",
+   "bytes": 5424,
+   "sha256": "4a8ba32d7bb10a81b6ebb134a7f60a35b65176d12d63019ceaa9a931a8e267f6",
+   "note": "설치 판정 참고 구현 (Python)"
+  }
+ ],
+ "source_package": "HouseTwin-LG-WaterPurifier-BUILTIN-DUAL-WU9X3-source-v01.zip (편집 원본, 웹 등록에는 필요 없음)"
+}

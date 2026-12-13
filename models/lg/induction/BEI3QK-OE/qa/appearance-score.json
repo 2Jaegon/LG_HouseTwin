@@ -1,0 +1,106 @@
+{
+ "rubric": {
+  "silhouette": 30,
+  "burners": 25,
+  "controls_logo": 20,
+  "glass_frame_color": 15,
+  "side_lower": 10
+ },
+ "scorer": "Claude (AI) 눈 비교. 사람이 한 번 더 봐 주는 것을 권함. 90은 경계 통과",
+ "meaning": "외관 비교 점수이며 실물 치수·설치 정확도가 아니다",
+ "render": "최종 GLB를 Blender Cycles로 다시 불러와 렌더 (tools/modeling/induction/blender_render_qa.py)",
+ "skus": {
+  "BEI3QKBLOE": {
+   "photos": {
+    "top": "BEI3QKBLOE large-m01.jpg",
+    "oblique": "BEI3QKBLOE large-m03.jpg",
+    "side": "BEI3QKBLOE large-m04.jpg"
+   },
+   "renders": [
+    "qa/renders/BEI3QKBLOE-top.png",
+    "qa/renders/BEI3QKBLOE-oblique.png",
+    "qa/renders/BEI3QKBLOE-side.png"
+   ],
+   "compare_images": [
+    "qa/compare/BEI3QKBLOE-top-compare.jpg (전달 ZIP에만, 공식 사진 포함)",
+    "qa/compare/BEI3QKBLOE-oblique-compare.jpg (전달 ZIP에만, 공식 사진 포함)",
+    "qa/compare/BEI3QKBLOE-side-compare.jpg (전달 ZIP에만, 공식 사진 포함)"
+   ],
+   "items": {
+    "silhouette": {
+     "score": 28,
+     "max": 30,
+     "reason": "외곽·두께·하부 본체 비율이 세 구도(m01·m03·m04)에서 맞음. 본체 윗단 플랜지·앞 모서리 작은 부품 일부 생략(-2)"
+    },
+    "burners": {
+     "score": 23,
+     "max": 25,
+     "reason": "화구 3개 표시선 위치·길이가 위에서 본 사진(m01)과 맞음(AN-E 값 그대로). 표시선 명암이 사진과 조금 다름(-2)"
+    },
+    "controls_logo": {
+     "score": 17,
+     "max": 20,
+     "reason": "끓음 알림 블록 없는 조작부 배치(사진과 같음), 글자·눈금·선택 아이콘·숫자 표시·잠금/Wi-Fi·ThinQ 맞음. 아이콘 단순화, 작은 글자 선명도 낮음, LG 로고 테두리가 사진보다 굵음(-3)"
+    },
+    "glass_frame_color": {
+     "score": 14,
+     "max": 15,
+     "reason": "흰 세라믹 유리, 조작부 유리 색, 어두운 경계선 일치. 사진 유리가 조금 더 따뜻한 흰색이고 반사감 차이(-1) / 조작부 미스트 베이지: 사진과 같은 베이지 (BEI3ANBLE 측정값과 같음)"
+    },
+    "side_lower": {
+     "score": 8,
+     "max": 10,
+     "reason": "오른쪽 옆 환기구 2묶음·앞 고정부품·나사 표현(m04). 슬롯이 사진보다 옅고 짧아 보임, 왼쪽 환기구 위치는 오른쪽과 같다고 가정(-2)"
+    }
+   },
+   "total": 90,
+   "pass_90": true
+  },
+  "BEI3QKHLOE": {
+   "photos": {
+    "top": "BEI3QKHLOE large-m01.jpg",
+    "oblique": "BEI3QKHLOE large-m03.jpg",
+    "side": "BEI3QKHLOE large-m04.jpg"
+   },
+   "renders": [
+    "qa/renders/BEI3QKHLOE-top.png",
+    "qa/renders/BEI3QKHLOE-oblique.png",
+    "qa/renders/BEI3QKHLOE-side.png"
+   ],
+   "compare_images": [
+    "qa/compare/BEI3QKHLOE-top-compare.jpg (전달 ZIP에만, 공식 사진 포함)",
+    "qa/compare/BEI3QKHLOE-oblique-compare.jpg (전달 ZIP에만, 공식 사진 포함)",
+    "qa/compare/BEI3QKHLOE-side-compare.jpg (전달 ZIP에만, 공식 사진 포함)"
+   ],
+   "items": {
+    "silhouette": {
+     "score": 28,
+     "max": 30,
+     "reason": "외곽·두께·하부 본체 비율이 세 구도(m01·m03·m04)에서 맞음. 본체 윗단 플랜지·앞 모서리 작은 부품 일부 생략(-2)"
+    },
+    "burners": {
+     "score": 23,
+     "max": 25,
+     "reason": "화구 3개 표시선 위치·길이가 위에서 본 사진(m01)과 맞음(AN-E 값 그대로). 표시선 명암이 사진과 조금 다름(-2)"
+    },
+    "controls_logo": {
+     "score": 17,
+     "max": 20,
+     "reason": "끓음 알림 블록 없는 조작부 배치(사진과 같음), 글자·눈금·선택 아이콘·숫자 표시·잠금/Wi-Fi·ThinQ 맞음. 아이콘 단순화, 작은 글자 선명도 낮음, LG 로고 테두리가 사진보다 굵음(-3)"
+    },
+    "glass_frame_color": {
+     "score": 14,
+     "max": 15,
+     "reason": "흰 세라믹 유리, 조작부 유리 색, 어두운 경계선 일치. 사진 유리가 조금 더 따뜻한 흰색이고 반사감 차이(-1) / 조작부 미스트 에센스 화이트: 사진처럼 조리부보다 살짝 회녹색 흰색"
+    },
+    "side_lower": {
+     "score": 8,
+     "max": 10,
+     "reason": "오른쪽 옆 환기구 2묶음·앞 고정부품·나사 표현(m04). 슬롯이 사진보다 옅고 짧아 보임, 왼쪽 환기구 위치는 오른쪽과 같다고 가정(-2)"
+    }
+   },
+   "total": 90,
+   "pass_90": true
+  }
+ }
+}

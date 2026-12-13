@@ -1,0 +1,247 @@
+{
+ "AERO-MINI-floor": {
+  "file": "AERO-MINI-floor.glb",
+  "bytes": 542756,
+  "sha256": "0eafb2ea0a3b88cd8f67ddde1011b594f614d6bdda26c48854a4584a124ba3ed",
+  "extensionsUsed": [
+   "KHR_materials_variants"
+  ],
+  "variants": [
+   "AS076MWHC.AKOR"
+  ],
+  "materials": [
+   {
+    "name": "AS076MWHC.AKOR__body_grille",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.7835378050804138,
+     0.7758222222328186,
+     0.7681511640548706,
+     1
+    ],
+    "textured": true
+   },
+   {
+    "name": "ap_print_buttons",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "AS076MWHC.AKOR__body",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.7835378050804138,
+     0.7758222222328186,
+     0.7681511640548706,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "ap_print_lg_logo",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "AS076MWHC.AKOR__top_slats",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.7835378050804138,
+     0.7758222222328186,
+     0.7681511640548706,
+     1
+    ],
+    "textured": true
+   }
+  ],
+  "images": [
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   },
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   },
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   },
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   }
+  ],
+  "nodes": [
+   {
+    "name": "Body",
+    "primitives": [
+     {
+      "material": "AS076MWHC.AKOR__body_grille",
+      "variant_mappings": [
+       {
+        "material": "AS076MWHC.AKOR__body_grille",
+        "variants": [
+         "AS076MWHC.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -125.0,
+      3.0,
+      -125.0
+     ],
+     "max": [
+      125.0,
+      360.0,
+      125.0
+     ]
+    }
+   },
+   {
+    "name": "ButtonPrint",
+    "primitives": [
+     {
+      "material": "ap_print_buttons",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -40.0,
+      359.95,
+      78.5
+     ],
+     "max": [
+      40.0,
+      359.95,
+      104.5
+     ]
+    }
+   },
+   {
+    "name": "Foot",
+    "primitives": [
+     {
+      "material": "AS076MWHC.AKOR__body",
+      "variant_mappings": [
+       {
+        "material": "AS076MWHC.AKOR__body",
+        "variants": [
+         "AS076MWHC.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -86.0,
+      0,
+      -85.98
+     ],
+     "max": [
+      86.0,
+      3.5,
+      85.98
+     ]
+    }
+   },
+   {
+    "name": "Logo",
+    "primitives": [
+     {
+      "material": "ap_print_lg_logo",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -12.97,
+      276.5,
+      111.45
+     ],
+     "max": [
+      12.97,
+      285.5,
+      112.2
+     ]
+    }
+   },
+   {
+    "name": "TopGrille",
+    "primitives": [
+     {
+      "material": "AS076MWHC.AKOR__top_slats",
+      "variant_mappings": [
+       {
+        "material": "AS076MWHC.AKOR__top_slats",
+        "variants": [
+         "AS076MWHC.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -102.94,
+      357.9,
+      -103.0
+     ],
+     "max": [
+      102.94,
+      359.85,
+      78.0
+     ]
+    }
+   }
+  ],
+  "bbox_m": {
+   "min": [
+    -0.125,
+    0,
+    -0.125
+   ],
+   "max": [
+    0.125,
+    0.36,
+    0.125
+   ]
+  },
+  "size_mm": {
+   "x_w": 250.0,
+   "y_h": 360.0,
+   "z_d": 250.0
+  },
+  "cameras": 0,
+  "lights": 0,
+  "warnings": [],
+  "variant_check": {
+   "expected": [
+    "AS076MWHC.AKOR"
+   ],
+   "names_and_order_match": true,
+   "index_of": {
+    "AS076MWHC.AKOR": 0
+   },
+   "every_variant_has_mapping": true,
+   "material_per_variant": {
+    "AS076MWHC.AKOR": [
+     "AS076MWHC.AKOR__body",
+     "AS076MWHC.AKOR__body_grille",
+     "AS076MWHC.AKOR__top_slats"
+    ]
+   }
+  }
+ }
+}

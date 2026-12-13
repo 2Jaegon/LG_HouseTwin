@@ -1,0 +1,35 @@
+{
+ "status": "제안 (웹개발자 결정 전). index.json 에 아직 반영하지 않음",
+ "key_policy": "키 = SKU 코드(전체 코드에서 접미 뺀 것) = data/catalog/products.json 의 sku 와 같음",
+ "models": {
+  "AS105GWJC": {
+   "file": "AERO-HIT-floor.glb",
+   "variant": "AS105GWJC.AKOR",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 240.0,
+    "h": 500.0,
+    "d": 240.0
+   }
+  }
+ },
+ "replaces_existing_keys": {
+  "AS105GWJC": {
+   "existing_file": "AS105-b54-818b4a.glb",
+   "existing_bbox_mm": {
+    "w": 240,
+    "h": 500,
+    "d": 240
+   },
+   "existing_file_used_by": [
+    "AS105GWJC"
+   ],
+   "existing_file_shared_with_other_keys": []
+  }
+ },
+ "keep_existing": {},
+ "target": "apps/web/models/products/index.json 의 models 에 위 키만 더하거나(새 키) 바꾼다(replaces_existing_keys). index.json 전체를 바꾸지 않는다",
+ "glb_copy_to": [
+  "apps/web/models/products/AERO-HIT-floor.glb"
+ ]
+}

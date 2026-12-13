@@ -1,0 +1,32 @@
+{
+ "HouseTwin-LG-WaterPurifier-ICE-WD72X-web-v01.zip": {
+  "files": 39,
+  "bytes": 4011949,
+  "absolute_path_hits": []
+ },
+ "HouseTwin-LG-WaterPurifier-ICE-WD72X-source-v01.zip": {
+  "files": 34,
+  "bytes": 1417519,
+  "absolute_path_hits": []
+ },
+ "web_checks": {
+  "manifest_sha256_mismatch": [],
+  "glbs": {
+   "ICE-WD72X-nocover": {
+    "external_uris": [],
+    "variants": [
+     "WD723RH.AKOR"
+    ]
+   },
+   "ICE-WD72X-cover": {
+    "external_uris": [],
+    "variants": [
+     "WD724RE.AKOR",
+     "WD721RE.AKOR"
+    ]
+   }
+  },
+  "index_entry_files_exist": true,
+  "index_variants_in_glb": true
+ }
+}

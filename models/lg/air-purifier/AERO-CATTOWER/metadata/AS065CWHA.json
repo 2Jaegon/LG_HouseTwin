@@ -1,0 +1,47 @@
+{
+ "sku": "AS065CWHA",
+ "full_code": "AS065CWHA.AKOR",
+ "name": "LG 퓨리케어 AI 오브제컬렉션 에어로캣타워",
+ "color": "에센스 화이트",
+ "category_sub": "에어로시리즈",
+ "family_id": "AERO-CATTOWER",
+ "install": "floor",
+ "output": "AERO-CATTOWER-floor",
+ "glb": "web/AERO-CATTOWER-floor.glb",
+ "variant_name": "AS065CWHA.AKOR",
+ "variant_index": 0,
+ "official_url": "https://www.lge.co.kr/product/air-purifier/as065cwha",
+ "checked_at": "2026-12-07",
+ "official_spec": {
+  "body_mm": {
+   "w": 710.0,
+   "h": 800.0,
+   "d": 422.0
+  },
+  "weight_kg": 11.6,
+  "features": {
+   "청정 사용 면적 (㎡)": "19.8",
+   "색상": "에센스 화이트",
+   "필터 인식 센서": "O",
+   "공기청정 필터": "에어로 퓨리청정 V펫 필터 × 1개"
+  },
+  "source": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)', '제품무게 (kg)' (2026-12-07 조회)"
+ },
+ "glb_bbox_mm": {
+  "w": 422.0,
+  "h": 800.0,
+  "d": 710.0
+ },
+ "installation": {
+  "file": "metadata/installation/AS065CWHA.json",
+  "policy": "결과는 '적합 후보'가 최고. 설치 승인 아님"
+ },
+ "qa": {
+  "appearance_total": 90,
+  "appearance_file": "qa/appearance-score.json",
+  "dimension_file": "qa/dimension-check.json",
+  "install_tests_file": "qa/installation-tests.json",
+  "web_file": "qa/web-check.json"
+ },
+ "notes": []
+}

@@ -1,0 +1,64 @@
+{
+ "rubric": {
+  "silhouette": 25,
+  "parts": 20,
+  "color": 20,
+  "print": 15,
+  "details": 10,
+  "shading": 10
+ },
+ "scorer": "Claude (AI) 눈 비교 + 같은 카메라 실루엣 차이(XOR). 사람이 한 번 더 봐 주는 것을 권함",
+ "meaning": "외관 비교 점수이며 실물 치수·설치 정확도가 아니다",
+ "render": "최종 GLB 를 Blender Cycles 로 다시 불러와 공식 사진마다 맞춘 핀홀 카메라(metadata/photo-cameras.json)로 렌더 (tools/modeling/air-purifier/blender_render_qa.py)",
+ "skus": {
+  "FS065PSKA": {
+   "photos": {
+    "front": "FS065PSKA_large-m01.jpg"
+   },
+   "renders": [
+    "qa/renders/FS065PSKA-front.png"
+   ],
+   "compare_images": [
+    "qa/compare/FS065PSKA-front-compare.jpg (전달 ZIP 에만, 공식 사진 포함)"
+   ],
+   "silhouette_xor_percent": {
+    "front": 2.6
+   },
+   "note": null,
+   "items": {
+    "silhouette": {
+     "score": 23,
+     "max": 25,
+     "reason": "XOR 정면 2.6 %. 플레이트·곧은 원뿔 본체·앞뒤로 뚫린 홈(U 바닥)·날개 끝 비례 맞음. 정면 사진 한 장만 비교"
+    },
+    "parts": {
+     "score": 18,
+     "max": 20,
+     "reason": "세이프 플레이트·안쪽 고리·진회색 아래 고리·세로 살 몸체·베이지 위 몸체(두 날개)·날개 끝 테 있음. 세이프 가드(선택)는 없음"
+    },
+    "color": {
+     "score": 18,
+     "max": 20,
+     "reason": "베이지·세로 살·조작부 밝기를 사진에 맞춤(차이 3~13). 홈 안쪽 면이 사진은 진한 베이지, 렌더는 몸체색"
+    },
+    "print": {
+     "score": 13,
+     "max": 15,
+     "reason": "세로 살 줄무늬(둘레 111 개), 조작부 타원·파란 링·숫자·초록 점·LG 로고(단순화). 조작부 아래 이음선은 없음"
+    },
+    "details": {
+     "score": 9,
+     "max": 10,
+     "reason": "U 모양 홈 바닥·날개 끝 테·세로 살 아래 말림·플레이트 가장자리 있음"
+    },
+    "shading": {
+     "score": 9,
+     "max": 10,
+     "reason": "흰 배경 스튜디오 조명과 비슷"
+    }
+   },
+   "total": 90,
+   "pass_90": true
+  }
+ }
+}

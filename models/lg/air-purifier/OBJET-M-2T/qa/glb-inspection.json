@@ -1,0 +1,426 @@
+{
+ "OBJET-M-2T-floor": {
+  "file": "OBJET-M-2T-floor.glb",
+  "bytes": 1100596,
+  "sha256": "d2ac72d26d714b76d252a09eb6d5919968903cb17314cadf2850cc7ea2bd484b",
+  "extensionsUsed": [
+   "KHR_materials_variants"
+  ],
+  "variants": [
+   "AS356NSMA.AKOR",
+   "AS356NSLL.AKOR"
+  ],
+  "materials": [
+   {
+    "name": "ap_black",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.006995410192757845,
+     0.007499032188206911,
+     0.009134058840572834,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "ap_print_led",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "ap_base",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.02518685907125473,
+     0.022173885256052017,
+     0.022173885256052017,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "AS356NSMA.AKOR__booster",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.7605245113372803,
+     0.7304607629776001,
+     0.672443151473999,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "AS356NSLL.AKOR__booster",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.7605245113372803,
+     0.7304607629776001,
+     0.672443151473999,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "ap_grille_top",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.006995410192757845,
+     0.006995410192757845,
+     0.00802319310605526,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "ap_display_dark",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.012983032502233982,
+     0.014443843625485897,
+     0.019382361322641373,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "ap_print_display",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "AS356NSMA.AKOR__body_slat",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.2788942754268646,
+     0.25015828013420105,
+     0.2158605009317398,
+     1
+    ],
+    "textured": true
+   },
+   {
+    "name": "AS356NSLL.AKOR__body_slat",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.2788942754268646,
+     0.25015828013420105,
+     0.2158605009317398,
+     1
+    ],
+    "textured": true
+   }
+  ],
+  "images": [
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   },
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   },
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   }
+  ],
+  "nodes": [
+   {
+    "name": "Band",
+    "primitives": [
+     {
+      "material": "ap_black",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -181.0,
+      466.0,
+      -181.0
+     ],
+     "max": [
+      181.0,
+      513.0,
+      181.0
+     ]
+    }
+   },
+   {
+    "name": "BandLed",
+    "primitives": [
+     {
+      "material": "ap_print_led",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -3.5,
+      495.5,
+      181.12
+     ],
+     "max": [
+      3.5,
+      498.5,
+      181.15
+     ]
+    }
+   },
+   {
+    "name": "Base",
+    "primitives": [
+     {
+      "material": "ap_base",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -179.98,
+      0,
+      -180.0
+     ],
+     "max": [
+      180.0,
+      20.0,
+      180.0
+     ]
+    }
+   },
+   {
+    "name": "Booster",
+    "primitives": [
+     {
+      "material": "AS356NSMA.AKOR__booster",
+      "variant_mappings": [
+       {
+        "material": "AS356NSMA.AKOR__booster",
+        "variants": [
+         "AS356NSMA.AKOR"
+        ]
+       },
+       {
+        "material": "AS356NSLL.AKOR__booster",
+        "variants": [
+         "AS356NSLL.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -163.28,
+      1035.0,
+      -163.3
+     ],
+     "max": [
+      163.3,
+      1100.0,
+      163.3
+     ]
+    }
+   },
+   {
+    "name": "BoosterGrille",
+    "primitives": [
+     {
+      "material": "ap_grille_top",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -156.98,
+      1090.0,
+      -157.0
+     ],
+     "max": [
+      157.0,
+      1099.4,
+      157.0
+     ]
+    }
+   },
+   {
+    "name": "Display",
+    "primitives": [
+     {
+      "material": "ap_display_dark",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -120.98,
+      1090.0,
+      -121.0
+     ],
+     "max": [
+      121.0,
+      1099.9,
+      121.0
+     ]
+    }
+   },
+   {
+    "name": "DisplayPrint",
+    "primitives": [
+     {
+      "material": "ap_print_display",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -119.0,
+      1099.95,
+      -119.0
+     ],
+     "max": [
+      119.0,
+      1099.95,
+      119.0
+     ]
+    }
+   },
+   {
+    "name": "LowerBody",
+    "primitives": [
+     {
+      "material": "AS356NSMA.AKOR__body_slat",
+      "variant_mappings": [
+       {
+        "material": "AS356NSMA.AKOR__body_slat",
+        "variants": [
+         "AS356NSMA.AKOR"
+        ]
+       },
+       {
+        "material": "AS356NSLL.AKOR__body_slat",
+        "variants": [
+         "AS356NSLL.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -188.5,
+      20.0,
+      -188.5
+     ],
+     "max": [
+      188.5,
+      466.0,
+      188.5
+     ]
+    }
+   },
+   {
+    "name": "Seam",
+    "primitives": [
+     {
+      "material": "ap_black",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -160.5,
+      1019.0,
+      -160.5
+     ],
+     "max": [
+      160.5,
+      1035.0,
+      160.5
+     ]
+    }
+   },
+   {
+    "name": "UpperBody",
+    "primitives": [
+     {
+      "material": "AS356NSMA.AKOR__body_slat",
+      "variant_mappings": [
+       {
+        "material": "AS356NSMA.AKOR__body_slat",
+        "variants": [
+         "AS356NSMA.AKOR"
+        ]
+       },
+       {
+        "material": "AS356NSLL.AKOR__body_slat",
+        "variants": [
+         "AS356NSLL.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -178.0,
+      513.0,
+      -177.98
+     ],
+     "max": [
+      178.0,
+      1019.0,
+      177.98
+     ]
+    }
+   }
+  ],
+  "bbox_m": {
+   "min": [
+    -0.1885,
+    0,
+    -0.1885
+   ],
+   "max": [
+    0.1885,
+    1.1,
+    0.1885
+   ]
+  },
+  "size_mm": {
+   "x_w": 377.0,
+   "y_h": 1100.0,
+   "z_d": 377.0
+  },
+  "cameras": 0,
+  "lights": 0,
+  "warnings": [],
+  "variant_check": {
+   "expected": [
+    "AS356NSMA.AKOR",
+    "AS356NSLL.AKOR"
+   ],
+   "names_and_order_match": true,
+   "index_of": {
+    "AS356NSMA.AKOR": 0,
+    "AS356NSLL.AKOR": 1
+   },
+   "every_variant_has_mapping": true,
+   "material_per_variant": {
+    "AS356NSMA.AKOR": [
+     "AS356NSMA.AKOR__body_slat",
+     "AS356NSMA.AKOR__booster"
+    ],
+    "AS356NSLL.AKOR": [
+     "AS356NSLL.AKOR__body_slat",
+     "AS356NSLL.AKOR__booster"
+    ]
+   }
+  }
+ }
+}

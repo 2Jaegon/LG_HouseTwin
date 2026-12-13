@@ -1,0 +1,50 @@
+{
+ "sku": "AS356NSLL",
+ "full_code": "AS356NSLL.AKOR",
+ "name": "LG 퓨리케어 AI 오브제컬렉션 360˚ 공기청정기 M5",
+ "color": "카밍 베이지",
+ "category_sub": "360˚ 공기청정기",
+ "family_id": "OBJET-M-2T",
+ "install": "floor",
+ "output": "OBJET-M-2T-floor",
+ "glb": "web/OBJET-M-2T-floor.glb",
+ "variant_name": "AS356NSLL.AKOR",
+ "variant_index": 1,
+ "official_url": "https://www.lge.co.kr/product/air-purifier/as356nsll",
+ "checked_at": "2026-12-07",
+ "official_spec": {
+  "body_mm": {
+   "w": 377.0,
+   "h": 1100.0,
+   "d": 377.0
+  },
+  "weight_kg": 20.6,
+  "features": {
+   "청정 사용 면적 (㎡)": "114.0",
+   "색상": "카밍 베이지",
+   "먼지 입자 크기 표시": "PM 1.0 / 2.5 / 10",
+   "필터 인식 센서": "O",
+   "공기청정 필터": "360˚ 강력탈취청정 M5 X 2EA"
+  },
+  "source": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)', '제품무게 (kg)' (2026-12-07 조회)"
+ },
+ "glb_bbox_mm": {
+  "w": 377.0,
+  "h": 1100.0,
+  "d": 377.0
+ },
+ "installation": {
+  "file": "metadata/installation/AS356NSLL.json",
+  "policy": "결과는 '적합 후보'가 최고. 설치 승인 아님"
+ },
+ "qa": {
+  "appearance_total": 91,
+  "appearance_file": "qa/appearance-score.json",
+  "dimension_file": "qa/dimension-check.json",
+  "install_tests_file": "qa/installation-tests.json",
+  "web_file": "qa/web-check.json"
+ },
+ "notes": [
+  "정면 사진 m03(m02 는 치수선 그림), 위 m07"
+ ]
+}

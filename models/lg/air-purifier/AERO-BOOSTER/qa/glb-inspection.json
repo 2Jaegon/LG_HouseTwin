@@ -1,0 +1,403 @@
+{
+ "AERO-BOOSTER-floor": {
+  "file": "AERO-BOOSTER-floor.glb",
+  "bytes": 1083828,
+  "sha256": "b5f350633074868d0a915458d72994ffc408ea63eda714e9957e2abb81d0fd83",
+  "extensionsUsed": [
+   "KHR_materials_variants"
+  ],
+  "variants": [
+   "AS155GWDL.AKOR"
+  ],
+  "materials": [
+   {
+    "name": "AS155GWDL.AKOR__body_slat",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.7835378050804138,
+     0.7758222222328186,
+     0.7681511640548706,
+     1
+    ],
+    "textured": true
+   },
+   {
+    "name": "AS155GWDL.AKOR__body",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.7835378050804138,
+     0.7758222222328186,
+     0.7681511640548706,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "ap_grille_top",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.021219009533524513,
+     0.021219009533524513,
+     0.02518685907125473,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "ap_face",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.838798999786377,
+     0.838798999786377,
+     0.838798999786377,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "ap_print_display",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "ap_led",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.18782077729701996,
+     0.3049873113632202,
+     0.8307698965072632,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "ap_print_lg_logo",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   }
+  ],
+  "images": [
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   },
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   },
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   }
+  ],
+  "nodes": [
+   {
+    "name": "Body",
+    "primitives": [
+     {
+      "material": "AS155GWDL.AKOR__body_slat",
+      "variant_mappings": [
+       {
+        "material": "AS155GWDL.AKOR__body_slat",
+        "variants": [
+         "AS155GWDL.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -119.98,
+      57.0,
+      -120.0
+     ],
+     "max": [
+      120.0,
+      710.0,
+      120.0
+     ]
+    }
+   },
+   {
+    "name": "Collar",
+    "primitives": [
+     {
+      "material": "AS155GWDL.AKOR__body",
+      "variant_mappings": [
+       {
+        "material": "AS155GWDL.AKOR__body",
+        "variants": [
+         "AS155GWDL.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -119.98,
+      709.0,
+      -120.0
+     ],
+     "max": [
+      120.0,
+      801.0,
+      120.0
+     ]
+    }
+   },
+   {
+    "name": "CollarGrille",
+    "primitives": [
+     {
+      "material": "ap_grille_top",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -112.98,
+      795.0,
+      -113.0
+     ],
+     "max": [
+      113.0,
+      797.0,
+      113.0
+     ]
+    }
+   },
+   {
+    "name": "Face",
+    "primitives": [
+     {
+      "material": "ap_face",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -98.0,
+      838.71,
+      -67.64
+     ],
+     "max": [
+      98.0,
+      981.29,
+      70.18
+     ]
+    }
+   },
+   {
+    "name": "FacePrint",
+    "primitives": [
+     {
+      "material": "ap_print_display",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -95.0,
+      842.99,
+      -63.36
+     ],
+     "max": [
+      95.0,
+      979.66,
+      68.63
+     ]
+    }
+   },
+   {
+    "name": "Head",
+    "primitives": [
+     {
+      "material": "AS155GWDL.AKOR__body",
+      "variant_mappings": [
+       {
+        "material": "AS155GWDL.AKOR__body",
+        "variants": [
+         "AS155GWDL.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -119.84,
+      795.2,
+      -110.07
+     ],
+     "max": [
+      119.84,
+      997.0,
+      88.22
+     ]
+    }
+   },
+   {
+    "name": "LedRing",
+    "primitives": [
+     {
+      "material": "ap_led",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -112.8,
+      826.28,
+      -76.87
+     ],
+     "max": [
+      112.8,
+      988.96,
+      80.26
+     ]
+    }
+   },
+   {
+    "name": "Logo",
+    "primitives": [
+     {
+      "material": "ap_print_lg_logo",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -15.95,
+      757.0,
+      118.98
+     ],
+     "max": [
+      15.95,
+      769.0,
+      120.04
+     ]
+    }
+   },
+   {
+    "name": "Neck",
+    "primitives": [
+     {
+      "material": "AS155GWDL.AKOR__body",
+      "variant_mappings": [
+       {
+        "material": "AS155GWDL.AKOR__body",
+        "variants": [
+         "AS155GWDL.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -90.0,
+      15.0,
+      -89.98
+     ],
+     "max": [
+      90.0,
+      60.0,
+      89.98
+     ]
+    }
+   },
+   {
+    "name": "Plate",
+    "primitives": [
+     {
+      "material": "AS155GWDL.AKOR__body",
+      "variant_mappings": [
+       {
+        "material": "AS155GWDL.AKOR__body",
+        "variants": [
+         "AS155GWDL.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -133.0,
+      0,
+      -132.98
+     ],
+     "max": [
+      133.0,
+      16.0,
+      132.98
+     ]
+    }
+   },
+   {
+    "name": "Stem",
+    "primitives": [
+     {
+      "material": "ap_grille_top",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -60.0,
+      796.0,
+      -59.98
+     ],
+     "max": [
+      60.0,
+      845.0,
+      59.98
+     ]
+    }
+   }
+  ],
+  "bbox_m": {
+   "min": [
+    -0.133,
+    0,
+    -0.13298
+   ],
+   "max": [
+    0.133,
+    0.997,
+    0.13298
+   ]
+  },
+  "size_mm": {
+   "x_w": 266.0,
+   "y_h": 997.0,
+   "z_d": 265.96
+  },
+  "cameras": 0,
+  "lights": 0,
+  "warnings": [],
+  "variant_check": {
+   "expected": [
+    "AS155GWDL.AKOR"
+   ],
+   "names_and_order_match": true,
+   "index_of": {
+    "AS155GWDL.AKOR": 0
+   },
+   "every_variant_has_mapping": true,
+   "material_per_variant": {
+    "AS155GWDL.AKOR": [
+     "AS155GWDL.AKOR__body",
+     "AS155GWDL.AKOR__body_slat"
+    ]
+   }
+  }
+ }
+}

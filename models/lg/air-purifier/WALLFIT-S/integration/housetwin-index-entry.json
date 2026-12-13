@@ -1,0 +1,58 @@
+{
+ "status": "제안 (웹개발자 결정 전). index.json 에 아직 반영하지 않음",
+ "key_policy": "키 = SKU 코드(전체 코드에서 접미 뺀 것) = data/catalog/products.json 의 sku 와 같음",
+ "models": {
+  "AS186LSAA": {
+   "file": "WALLFIT-S-perf-stand.glb",
+   "variant": "AS186LSAA.AKOR",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 560.0,
+    "h": 624.0,
+    "d": 180.0
+   }
+  },
+  "AS185LGAA": {
+   "file": "WALLFIT-S-slat-stand.glb",
+   "variant": "AS185LGAA.AKOR",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 560.0,
+    "h": 624.0,
+    "d": 180.0
+   }
+  }
+ },
+ "replaces_existing_keys": {
+  "AS186LSAA": {
+   "existing_file": "WallFit-LS-b32-bdeb23.glb",
+   "existing_bbox_mm": {
+    "w": 560,
+    "h": 624,
+    "d": 180
+   },
+   "existing_file_used_by": [
+    "AS186LSAA"
+   ],
+   "existing_file_shared_with_other_keys": []
+  },
+  "AS185LGAA": {
+   "existing_file": "WallFit-LG-b32-9cc0a1.glb",
+   "existing_bbox_mm": {
+    "w": 560,
+    "h": 624,
+    "d": 180
+   },
+   "existing_file_used_by": [
+    "AS185LGAA"
+   ],
+   "existing_file_shared_with_other_keys": []
+  }
+ },
+ "keep_existing": {},
+ "target": "apps/web/models/products/index.json 의 models 에 위 키만 더하거나(새 키) 바꾼다(replaces_existing_keys). index.json 전체를 바꾸지 않는다",
+ "glb_copy_to": [
+  "apps/web/models/products/WALLFIT-S-perf-stand.glb",
+  "apps/web/models/products/WALLFIT-S-slat-stand.glb"
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "HouseTwin-LG-Induction-BEI3ASML-OE-web-v01.zip": {
+  "files": 22,
+  "bytes": 875438,
+  "absolute_path_hits": []
+ },
+ "HouseTwin-LG-Induction-BEI3ASML-OE-source-v01.zip": {
+  "files": 19,
+  "bytes": 574794,
+  "absolute_path_hits": []
+ },
+ "web_checks": {
+  "manifest_sha256_mismatch": [],
+  "glb_external_uris": [],
+  "variants": [
+   "BEI3ASMLOE.AKOR"
+  ],
+  "index_entry_files_exist": true
+ }
+}

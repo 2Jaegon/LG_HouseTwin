@@ -1,0 +1,151 @@
+{
+ "package": "HouseTwin-LG-Induction-BEI3AMBL-OE-web-v01.zip",
+ "version": "v01",
+ "created": "2026-12-02",
+ "sku_count": 1,
+ "unique_shape_count": 1,
+ "families": [
+  "BEI3AMBL-OE"
+ ],
+ "skus": [
+  "BEI3AMBLOE.AKOR"
+ ],
+ "supported": [
+  "SKU별 색상 variant (KHR_materials_variants, 이름=전체 SKU)",
+  "HouseTwin index.json 항목 교체 (키 유지)",
+  "조리대 접촉면 원점·정면 +Z·m 단위",
+  "공식 치수·설치 규칙 JSON (출처·위치 포함)"
+ ],
+ "verified": {
+  "appearance_90": {
+   "BEI3AMBLOE": 90
+  },
+  "dimension_max_dev_mm": 0.05,
+  "web": "브라우저 검수 생략: 설치 방식(빌트인 + 빌트인 케이스 별도 + 프리스탠딩 케이스 별도 구매, 같은 본체·타공·간격)과 설치 그림(M909 t_00139383_r12)이 BEI3AN-E(웹 등록 확인)와 같은 설명서·같은 그림이고, 원점·축·variant 이름 규칙·variant 부위(유리 전체 CeramicGlass)가 BEI3QH-E 와 같아 inspect 단계 GLB 검사(variant 이름·순서·매핑, 크기, 원점, 텍스처 내장)로 대신함 (qa/glb-inspection.json, qa/web-check.json)"
+ },
+ "not_verified": [
+  "웹 화면 로딩·색 전환 (브라우저 검수 생략, GLB 검사로 대신)",
+  "BEI3AMBLOE 항목에 variant 를 새로 넣은 뒤 앱 동작 (기존 항목에 variant 없음, 브라우저 검수 생략)",
+  "검은 유리(미라듀어) 반사가 웹 조명에서 사진처럼 보이는지 (Blender Cycles 렌더로만 비교)",
+  "저장본(saves) 저장·복원 (로그인 필요)",
+  "앱 안에서 설치 규칙 JSON 조회 (앱에 연결 코드 없음)",
+  "타공 허용 범위·코너 반경 (공식 자료에 없음)",
+  "빌트인 케이스 HZ6020AA·HZ6060AA 조건 (설명서 단위 없음)",
+  "운영 배포 (하지 않음)",
+  "유리 제작사 마크 (SKU마다 달라 공용 인쇄에 넣지 않음)",
+  "유리 모서리 반경 6.5 mm 는 사진 추정값 (공식 치수 없음)",
+  "인쇄 회색 120 은 렌더용 추정값 (공식 값 없음)"
+ ],
+ "files": [
+  {
+   "path": "web/BEI3AMBL-OE.glb",
+   "bytes": 117736,
+   "sha256": "07d83d20aa7190076df1f1563784117c659888835acf09f9e63d7f7244395ff2"
+  },
+  {
+   "path": "metadata/family.json",
+   "bytes": 3256,
+   "sha256": "5b9ad39082c078bff035a6b028b7df59ec8c95f7af9cf615c844d6e8d0786052"
+  },
+  {
+   "path": "metadata/BEI3AMBLOE.json",
+   "bytes": 2754,
+   "sha256": "b4c67700ead38f4366a354c721fd3f88994d20f9b4b23263d50ab3a071c9ca76"
+  },
+  {
+   "path": "metadata/installation/BEI3AMBLOE.json",
+   "bytes": 12586,
+   "sha256": "084e94b50f4a09d2f2549970a9ae98ab04ae32c80e4817249251a9d78be1862f"
+  },
+  {
+   "path": "references/sources.json",
+   "bytes": 3740,
+   "sha256": "b91f25138d903148f9e6913aaa89a7c8cec2455b64b041c9b59012b6626dc7b4"
+  },
+  {
+   "path": "integration/housetwin-index-entry.json",
+   "bytes": 705,
+   "sha256": "e22bcf7f2c7131c74f5ee7c342d99cad5548ac78bd67e512e9cabc1c2c4a07c9"
+  },
+  {
+   "path": "integration/README.md",
+   "bytes": 2666,
+   "sha256": "c790d9f0ed854f01ddfb54b090e8226d6007f0f81e985953273616938a5e8e99"
+  },
+  {
+   "path": "integration/WEB-DEVELOPER-KO.md",
+   "bytes": 6825,
+   "sha256": "9307ff14747340fbd3f737b34b83eb39e53f2aada09161d1067e92e7dd554b52"
+  },
+  {
+   "path": "qa/appearance-score.json",
+   "bytes": 3546,
+   "sha256": "96c8fef9f168bd1307976f8059fb959f59ab13b969e71362119ff7a198fa7d8e"
+  },
+  {
+   "path": "qa/dimension-check.json",
+   "bytes": 2556,
+   "sha256": "02a6e5374f7abda3c58187cf4db89f050bddb55aec263fbf74d06064e9774c64"
+  },
+  {
+   "path": "qa/installation-tests.json",
+   "bytes": 10558,
+   "sha256": "4b9b78fceeae88854f0d2cb923e3f5e231c84e856ab5b83c719c1281c270f4ab"
+  },
+  {
+   "path": "qa/glb-inspection.json",
+   "bytes": 3401,
+   "sha256": "281cbe26d72010f7befed56172e32ebd691c3c812163fc065abf85cfc50b7dd6"
+  },
+  {
+   "path": "qa/web-check.json",
+   "bytes": 4291,
+   "sha256": "2a02a3a580c6c44879cee1e13e8f9eef4abec913975f105fd26a8272971c1de8"
+  },
+  {
+   "path": "qa/fusion-reopen.json",
+   "bytes": 3741,
+   "sha256": "740fc94891c25cb0df1e1073bd9eced60861554f45563f2e278dc75dfc401e2b"
+  },
+  {
+   "path": "qa/renders/BEI3AMBLOE-top.png",
+   "bytes": 402933,
+   "sha256": "6d38b884d21f12e14d17ce64b381935705263dd4d45f2444aa182f5eafc90d64"
+  },
+  {
+   "path": "qa/renders/BEI3AMBLOE-oblique.png",
+   "bytes": 258792,
+   "sha256": "474e54bdde9f9009bbeaf1dd3bac4b4bf8c0b7697864d60ead66a99c1c89f726"
+  },
+  {
+   "path": "qa/renders/BEI3AMBLOE-side.png",
+   "bytes": 216959,
+   "sha256": "64c8d3e0a09645de2d44f719921f5121984e8191e8ed030e5a166c2338b78793"
+  },
+  {
+   "path": "qa/compare/BEI3AMBLOE-oblique-compare.jpg",
+   "bytes": 37364,
+   "sha256": "f66f2e283323065c70704dcbe8fa31c37dc7c54f363a0b18a789d4df0e5fb792",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/BEI3AMBLOE-side-compare.jpg",
+   "bytes": 32575,
+   "sha256": "cee25ea6a090e8bb753d5fdf9feb81dd7af0233456b9f07eddf28d7c7dfeea98",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/BEI3AMBLOE-top-compare.jpg",
+   "bytes": 37425,
+   "sha256": "b05e4e2a649c4f24337183a248bd99d99e0f4d88da1af3cc8788f30feafe7247",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "integration/install_check.py",
+   "bytes": 4471,
+   "sha256": "199a6aea83290808d2e9d2fe0ddbf5e063a7be875edf1eb1680b76c0dd1aa083",
+   "note": "설치 판정 참고 구현 (Python)"
+  }
+ ],
+ "source_package": "HouseTwin-LG-Induction-BEI3AMBL-OE-source-v01.zip (편집 원본, 웹 등록에는 필요 없음)"
+}

@@ -1,0 +1,25 @@
+{
+ "HouseTwin-LG-AirPurifier-AERO-TOWER-web-v01.zip": {
+  "files": 18,
+  "bytes": 638570,
+  "absolute_path_hits": []
+ },
+ "HouseTwin-LG-AirPurifier-AERO-TOWER-source-v01.zip": {
+  "files": 25,
+  "bytes": 892525,
+  "absolute_path_hits": []
+ },
+ "web_checks": {
+  "manifest_sha256_mismatch": [],
+  "glbs": {
+   "AERO-TOWER-floor": {
+    "external_uris": [],
+    "variants": [
+     "FS065PSKA.AKOR"
+    ]
+   }
+  },
+  "index_entry_files_exist": true,
+  "index_variants_in_glb": true
+ }
+}

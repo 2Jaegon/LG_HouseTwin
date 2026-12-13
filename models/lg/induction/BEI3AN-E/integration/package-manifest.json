@@ -1,0 +1,235 @@
+{
+ "package": "HouseTwin-LG-Induction-web-v01.zip",
+ "version": "v01",
+ "created": "2026-11-30",
+ "sku_count": 3,
+ "unique_shape_count": 1,
+ "families": [
+  "BEI3AN-E"
+ ],
+ "skus": [
+  "BEI3ANHLE.AKOR",
+  "BEI3ANBLE.AKOR",
+  "BEI3ANPLE.AKOR"
+ ],
+ "supported": [
+  "SKU별 색상 variant (KHR_materials_variants, 이름=전체 SKU)",
+  "HouseTwin index.json 항목 교체 (키 유지)",
+  "조리대 접촉면 원점·정면 +Z·m 단위",
+  "공식 치수·설치 규칙 JSON (출처·위치 포함)"
+ ],
+ "verified": {
+  "appearance_90": {
+   "BEI3ANHLE": 90,
+   "BEI3ANBLE": 90,
+   "BEI3ANPLE": 90
+  },
+  "dimension_max_dev_mm": 0.05,
+  "web": "로딩·크기·정면·장착 높이·SKU 색상·두 색 동시 배치·새로고침 유지 (qa/web-check.json)"
+ },
+ "not_verified": [
+  "저장본(saves) 저장·복원 (로그인 필요)",
+  "앱 안에서 설치 규칙 JSON 조회 (앱에 연결 코드 없음)",
+  "타공 허용 범위·코너 반경 (공식 자료에 없음)",
+  "빌트인 케이스 HZ6020AD·HZ6060AD 조건 (문서 간 단위·적용 범위 확인 필요)",
+  "운영 배포 (하지 않음)"
+ ],
+ "files": [
+  {
+   "path": "web/BEI3AN-E.glb",
+   "bytes": 108100,
+   "sha256": "6df267a65e38a464d7b96deea94cb385977abaf759105de882ba45fc04f420c5"
+  },
+  {
+   "path": "metadata/family.json",
+   "bytes": 2201,
+   "sha256": "c694da3da714aa9efafdba6e071cd4ed8716c8f994be3577c661f6438c1a9a87"
+  },
+  {
+   "path": "metadata/BEI3ANHLE.json",
+   "bytes": 2733,
+   "sha256": "c320724d60ffb1d731f4d418f4d7021d07df8db117cd34928712d6ee4727d64d"
+  },
+  {
+   "path": "metadata/BEI3ANBLE.json",
+   "bytes": 2723,
+   "sha256": "f0fa24cf3929e780085f4010a9865edc2ee3a8e5e5a106d1ceb9481a352b8c4e"
+  },
+  {
+   "path": "metadata/BEI3ANPLE.json",
+   "bytes": 2720,
+   "sha256": "b0305c3ca16f05eb0641a19a97e186baf0aa80ed46400555688459f163a59ae7"
+  },
+  {
+   "path": "metadata/installation/BEI3ANHLE.json",
+   "bytes": 11736,
+   "sha256": "255a7bd1531a0e472898917a31afc36a78ed1751c2d19b5b29c17c57eac897e7"
+  },
+  {
+   "path": "metadata/installation/BEI3ANBLE.json",
+   "bytes": 11736,
+   "sha256": "7044c571eae9cbb8fe211ae37884048aab101d8fd5a0ef279cc823594d06db0e"
+  },
+  {
+   "path": "metadata/installation/BEI3ANPLE.json",
+   "bytes": 11736,
+   "sha256": "b8031eb38524eaa24f7329482d46e339bebf836731b8d242b7632e4b42ca3941"
+  },
+  {
+   "path": "references/sources.json",
+   "bytes": 2997,
+   "sha256": "0c988b19d1e045e2fef693fa9d526e191e3270ae08d86ee87651cc4d3b4a4af2"
+  },
+  {
+   "path": "integration/housetwin-index-entry.json",
+   "bytes": 1113,
+   "sha256": "42b1cfd19527e516a9718c2c0e550f5584bb00a5ba483843e26177defce0d271"
+  },
+  {
+   "path": "integration/README.md",
+   "bytes": 1836,
+   "sha256": "ad9b59417bf978b461ba39014da3bca1f52d1881d6ff0fb8031aa92ec66869fd"
+  },
+  {
+   "path": "integration/WEB-DEVELOPER-KO.md",
+   "bytes": 4957,
+   "sha256": "be9532d0f4db9da8cab654fbb1cb7032b05407351b30a3c880b6f97bce746288"
+  },
+  {
+   "path": "qa/appearance-score.json",
+   "bytes": 5835,
+   "sha256": "7bf5c54fc6a9d8649164614af3a0134cb70767a33e99f6f93ed8f7cef3150ba8"
+  },
+  {
+   "path": "qa/dimension-check.json",
+   "bytes": 2535,
+   "sha256": "ed1bd3718bc29c2d20dbbdbd2f5dcfef949ad36f7a204ba1dc3429220363fae4"
+  },
+  {
+   "path": "qa/installation-tests.json",
+   "bytes": 31010,
+   "sha256": "34be99910f418b8790c4ddcb4a92893d2f65cad671dc1cc36a0c32272a818ef1"
+  },
+  {
+   "path": "qa/glb-inspection.json",
+   "bytes": 5144,
+   "sha256": "bf1561fd7a4f6a48112801fd99a57a4e5bef8f2c2d99027d6f69738d29239b7f"
+  },
+  {
+   "path": "qa/web-check.json",
+   "bytes": 3784,
+   "sha256": "a5d326801fbfc687bac49f6f58a4ae05dad89a4a5ece732c320d112d48dc76cb"
+  },
+  {
+   "path": "qa/fusion-reopen.json",
+   "bytes": 4202,
+   "sha256": "866238fd7f1252a3d05eed9363396ea8eb62958d4ef3e9e9360d683c72eff802"
+  },
+  {
+   "path": "qa/renders/BEI3ANHLE-top.png",
+   "bytes": 249969,
+   "sha256": "93f146bd38b4d8a0338cb527c2a5e0f8c591ec92b8e8c43b7b0b142bce5020cc"
+  },
+  {
+   "path": "qa/renders/BEI3ANHLE-oblique.png",
+   "bytes": 168804,
+   "sha256": "29c29c29f17e90c4482ecbe8aeabff67405846f834abc2e98639bb960b51490d"
+  },
+  {
+   "path": "qa/renders/BEI3ANHLE-side.png",
+   "bytes": 142261,
+   "sha256": "41b14d59ffb0500a67691fd031bfafdf26ecf66dcaa9f4e56097a24815157f54"
+  },
+  {
+   "path": "qa/renders/BEI3ANBLE-top.png",
+   "bytes": 253999,
+   "sha256": "4ea418c4294d414dc2f3c460a5a7cd4da15e77ee7dbdd242cc6c8148762c4752"
+  },
+  {
+   "path": "qa/renders/BEI3ANBLE-oblique.png",
+   "bytes": 169798,
+   "sha256": "01b28ba14a8e0d1b2bcb423f80b6f7d3aa8f6a8948c0b54625fe5d7998787a43"
+  },
+  {
+   "path": "qa/renders/BEI3ANBLE-side.png",
+   "bytes": 142477,
+   "sha256": "b2789c027008900245598d4abf07e084df26046b38fec36590d7717e6faace49"
+  },
+  {
+   "path": "qa/renders/BEI3ANPLE-top.png",
+   "bytes": 254840,
+   "sha256": "d432401a90d86c230d851d5d0bb4230ac46859d6e134bbe6cb5c826ccb4721d1"
+  },
+  {
+   "path": "qa/renders/BEI3ANPLE-oblique.png",
+   "bytes": 169715,
+   "sha256": "c744fe95e97c315c8b150e164ad0b587484dd3774ad5967e19ec5d1e15360ec7"
+  },
+  {
+   "path": "qa/renders/BEI3ANPLE-side.png",
+   "bytes": 143286,
+   "sha256": "022467a0844fbbd68f08ab3e7b9e1d64a24398d3c9410ecbdbee5a1dda969fc3"
+  },
+  {
+   "path": "qa/compare/BEI3ANBLE-oblique-compare.jpg",
+   "bytes": 33952,
+   "sha256": "5ac4f5debc402abe64e5275e22ea18b60433645b6ade2bf256953823737b2851",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/BEI3ANBLE-side-compare.jpg",
+   "bytes": 31700,
+   "sha256": "8a6b83a283a50005554cd8eb55cd2886c628fdc29d5a35be7bc0739b3ec19e0f",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/BEI3ANBLE-top-compare.jpg",
+   "bytes": 29349,
+   "sha256": "e32ce1bc22a77d8c8bf840e325e8224c5a6e292543b83b9b9765bd9979952a2c",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/BEI3ANHLE-oblique-compare.jpg",
+   "bytes": 34009,
+   "sha256": "020e84e2e5d37802978d0508e8ea338a23c87f4e02e07b7c20a009688c72dfcf",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/BEI3ANHLE-side-compare.jpg",
+   "bytes": 31564,
+   "sha256": "21606c775ec369705f48f0c0045a4aa8212f91a9634f18e90d9632185dade610",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/BEI3ANHLE-top-compare.jpg",
+   "bytes": 29097,
+   "sha256": "cda77056ded95b038a677d04c541982c6b36d17327c0dd64728b8c0add585188",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/BEI3ANPLE-oblique-compare.jpg",
+   "bytes": 34116,
+   "sha256": "e108f47c1e4c31b8e2d6d561bd465909306a15ccef06843c43889a0fb1f70744",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/BEI3ANPLE-side-compare.jpg",
+   "bytes": 31757,
+   "sha256": "5b2ee9f3623629effa05b02e75411c8f0cc96d285e388ab26a140b2cd8a37892",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/BEI3ANPLE-top-compare.jpg",
+   "bytes": 28808,
+   "sha256": "d8712bd62b9a70ffe292aaafc5892b5a1f7e939c50f8fe95cf3ee484211a4bf5",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "integration/install_check.py",
+   "bytes": 4471,
+   "sha256": "199a6aea83290808d2e9d2fe0ddbf5e063a7be875edf1eb1680b76c0dd1aa083",
+   "note": "설치 판정 참고 구현 (Python)"
+  }
+ ],
+ "source_package": "HouseTwin-LG-Induction-source-v01.zip (편집 원본, 웹 등록에는 필요 없음)"
+}

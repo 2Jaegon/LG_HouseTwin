@@ -1,0 +1,582 @@
+{
+ "family_id": "PLUS-2T",
+ "note": "공기청정기 공용 스크립트가 읽는 설정. 생성: tools/modeling/air-purifier/families/plus_2t.py",
+ "outputs": [
+  {
+   "id": "PLUS-2T-floor",
+   "install": "floor",
+   "skus": [
+    "AS305DWWL",
+    "AS305DWWA",
+    "AS235DWSA"
+   ]
+  }
+ ],
+ "skus": [
+  {
+   "sku": "AS305DWWL",
+   "full": "AS305DWWL.AKOR",
+   "color": "크리미스노우",
+   "photo_model": "AS305DWWL",
+   "photo_views": {
+    "front": "m02",
+    "top": "m06"
+   },
+   "url": "https://www.lge.co.kr/product/air-purifier/as305dwwl"
+  },
+  {
+   "sku": "AS305DWWA",
+   "full": "AS305DWWA.AKOR",
+   "color": "크리미스노우",
+   "photo_model": "AS305DWWA",
+   "photo_views": {
+    "front": "m02",
+    "top": "m06"
+   },
+   "url": "https://www.lge.co.kr/product/air-purifier/as305dwwa"
+  },
+  {
+   "sku": "AS235DWSA",
+   "full": "AS235DWSA.AKOR",
+   "color": "크리미스노우",
+   "photo_model": "AS235DWSA",
+   "photo_views": {
+    "front": "m02",
+    "top": "m06"
+   },
+   "url": "https://www.lge.co.kr/product/air-purifier/as235dwsa"
+  }
+ ],
+ "materials": {
+  "base": {
+   "ap_black": {
+    "rgb": [
+     24,
+     24,
+     26
+    ],
+    "rough": 0.35
+   },
+   "ap_base": {
+    "rgb": [
+     30,
+     30,
+     32
+    ],
+    "rough": 0.55
+   },
+   "ap_grille_top": {
+    "rgb": [
+     20,
+     20,
+     22
+    ],
+    "rough": 0.6
+   },
+   "ap_display": {
+    "rgb": [
+     196,
+     199,
+     203
+    ],
+    "rough": 0.18,
+    "coat": 0.6
+   }
+  },
+  "roles": {
+   "body": {
+    "AS305DWWL": {
+     "rgb": [
+      224,
+      224,
+      222
+     ],
+     "rough": 0.42
+    },
+    "AS305DWWA": {
+     "rgb": [
+      224,
+      224,
+      222
+     ],
+     "rough": 0.42
+    },
+    "AS235DWSA": {
+     "rgb": [
+      224,
+      224,
+      222
+     ],
+     "rough": 0.42
+    }
+   },
+   "body_grille": {
+    "AS305DWWL": {
+     "rgb": [
+      224,
+      224,
+      222
+     ],
+     "rough": 0.42,
+     "tex": "grille"
+    },
+    "AS305DWWA": {
+     "rgb": [
+      224,
+      224,
+      222
+     ],
+     "rough": 0.42,
+     "tex": "grille"
+    },
+    "AS235DWSA": {
+     "rgb": [
+      224,
+      224,
+      222
+     ],
+     "rough": 0.42,
+     "tex": "grille"
+    }
+   }
+  },
+  "parts": {
+   "Base": "ap_base",
+   "LowerBody": "@body_grille",
+   "Band": "ap_black",
+   "UpperBody": "@body_grille",
+   "Seam": "ap_black",
+   "Booster": "@body",
+   "BoosterGrille": "ap_grille_top",
+   "Display": "ap_display"
+  },
+  "uv": {
+   "LowerBody": {
+    "map": "cyl",
+    "tile_mm": [
+     24,
+     465.0
+    ],
+    "r": 183.0,
+    "y0": 15.0
+   },
+   "UpperBody": {
+    "map": "cyl",
+    "tile_mm": [
+     24,
+     440.0
+    ],
+    "r": 169.0,
+    "y0": 560.0
+   }
+  },
+  "color_basis": "세 SKU 모두 사양표 색상 '크리미스노우'. 사진 흰 몸체 밝기 약 228(sRGB, m02 위 민무늬 부분)에 렌더 밝기를 맞춘 값이며 공식 색상값이 아님"
+ },
+ "decal_kinds": {
+  "grille": {
+   "size_mm": [
+    24,
+    430
+   ],
+   "px_per_mm": 10,
+   "bg": [
+    255,
+    255,
+    255
+   ],
+   "basis": "m02 정면 사진 점 무늬: 각 단 위 30 % 는 민무늬, 아래로 갈수록 촘촘. 구멍 크기는 그림(추정)",
+   "elements": [
+    {
+     "t": "holes",
+     "x0": 0,
+     "y0": 128,
+     "x1": 24,
+     "y1": 168,
+     "pitch": [
+      6,
+      6
+     ],
+     "size": [
+      1.2,
+      1.2
+     ],
+     "stagger": true,
+     "rgb": [
+      100,
+      100,
+      104
+     ]
+    },
+    {
+     "t": "holes",
+     "x0": 0,
+     "y0": 168,
+     "x1": 24,
+     "y1": 210,
+     "pitch": [
+      4.8,
+      4.8
+     ],
+     "size": [
+      1.3,
+      1.3
+     ],
+     "stagger": true,
+     "rgb": [
+      90,
+      90,
+      94
+     ]
+    },
+    {
+     "t": "holes",
+     "x0": 0,
+     "y0": 210,
+     "x1": 24,
+     "y1": 250,
+     "pitch": [
+      3.4286,
+      3.4286
+     ],
+     "size": [
+      1.4,
+      1.4
+     ],
+     "stagger": true,
+     "rgb": [
+      80,
+      80,
+      84
+     ]
+    },
+    {
+     "t": "holes",
+     "x0": 0,
+     "y0": 250,
+     "x1": 24,
+     "y1": 424,
+     "pitch": [
+      3,
+      3
+     ],
+     "size": [
+      1.6,
+      1.6
+     ],
+     "stagger": true,
+     "rgb": [
+      72,
+      72,
+      76
+     ]
+    }
+   ]
+  },
+  "lg_logo": {
+   "size_mm": [
+    40,
+    12
+   ],
+   "px_per_mm": 20,
+   "elements": [
+    {
+     "t": "lg",
+     "x": 21,
+     "y": 6,
+     "h": 9,
+     "rgb": [
+      62,
+      62,
+      64
+     ]
+    }
+   ]
+  },
+  "display": {
+   "size_mm": [
+    192,
+    192
+   ],
+   "px_per_mm": 6,
+   "basis": "m06 위 사진 표시부: 파란 테 링, 가운데 숫자, 아래 버튼 아이콘 두 줄(단순화)",
+   "elements": [
+    {
+     "t": "ellipse",
+     "x0": 4,
+     "y0": 4,
+     "x1": 188,
+     "y1": 188,
+     "rgb": [
+      70,
+      140,
+      225
+     ],
+     "width": 1.6
+    },
+    {
+     "t": "digits",
+     "text": "18",
+     "x": 96,
+     "y": 62,
+     "h": 22,
+     "rgb": [
+      80,
+      150,
+      230
+     ]
+    },
+    {
+     "t": "text",
+     "text": "PM1.0  PM2.5  PM10",
+     "x": 96,
+     "y": 90,
+     "h": 7,
+     "rgb": [
+      110,
+      110,
+      115
+     ]
+    },
+    {
+     "t": "ellipse",
+     "x0": 40,
+     "y0": 100,
+     "x1": 50,
+     "y1": 110,
+     "rgb": [
+      60,
+      190,
+      90
+     ]
+    },
+    {
+     "t": "text",
+     "text": "●   ●   ●   ●   ●",
+     "x": 96,
+     "y": 125,
+     "h": 7,
+     "rgb": [
+      120,
+      120,
+      125
+     ]
+    },
+    {
+     "t": "text",
+     "text": "●   ●   ●   ●   ●",
+     "x": 96,
+     "y": 145,
+     "h": 7,
+     "rgb": [
+      120,
+      120,
+      125
+     ]
+    },
+    {
+     "t": "text",
+     "text": "ThinQ",
+     "x": 96,
+     "y": 170,
+     "h": 7,
+     "rgb": [
+      130,
+      130,
+      135
+     ],
+     "bold": true
+    }
+   ]
+  }
+ },
+ "decals": [
+  {
+   "name": "LogoUpper",
+   "kind": "lg_logo",
+   "facing": "cyl",
+   "c": [
+    0,
+    0
+   ],
+   "r": 166.3090909090909,
+   "center": [
+    0,
+    905.0,
+    166.3090909090909
+   ],
+   "size": [
+    40,
+    12
+   ]
+  },
+  {
+   "name": "DisplayPrint",
+   "kind": "display",
+   "facing": "+y",
+   "center": [
+    0,
+    1072.95,
+    0
+   ],
+   "size": [
+    168,
+    168
+   ]
+  }
+ ],
+ "photos": {
+  "init": {
+   "front": [
+    0,
+    8
+   ],
+   "top": [
+    0,
+    88
+   ]
+  },
+  "el_range": {
+   "top": [
+    70,
+    89.5
+   ],
+   "front": [
+    6,
+    12
+   ]
+  },
+  "az_range": {
+   "front": [
+    -15,
+    15
+   ]
+  },
+  "mask_threshold": 246,
+  "note": "정면 m02(부스터 닫힘), 위 m06. 다른 갤러리 사진은 클린부스터가 올라온 자세라 맞추기에 쓰지 않음"
+ },
+ "render": {
+  "world": 0.86,
+  "key": 22,
+  "fill": 15,
+  "back": 12,
+  "basis": "정수기 DESK-168 값에서 시작(흰 배경 촬영 사진 밝기에 맞춤)"
+ },
+ "qa": {
+  "dims": [
+   {
+    "output": "PLUS-2T-floor",
+    "item": "폭 W",
+    "official": 376,
+    "parts": "all",
+    "axis": "x",
+    "source": "사양표 376 x 1,073 x 376"
+   },
+   {
+    "output": "PLUS-2T-floor",
+    "item": "높이 H (부스터 정지)",
+    "official": 1073,
+    "parts": "all",
+    "axis": "y",
+    "source": "사양표·설명서 제품 규격(정지 시)"
+   },
+   {
+    "output": "PLUS-2T-floor",
+    "item": "깊이 D",
+    "official": 376,
+    "parts": "all",
+    "axis": "z",
+    "source": "사양표 376 x 1,073 x 376"
+   }
+  ],
+  "floor_parts": [
+   "Base"
+  ]
+ },
+ "installation": {
+  "test_base": {
+   "floor": {
+    "space_w": 1000,
+    "space_d": 1000,
+    "wall_gap": 1200,
+    "top_height": 2300
+   },
+   "stand": {
+    "on_floor": true,
+    "space_w": 1500,
+    "space_d": 500,
+    "side_gap": 1200,
+    "top_height": 2300,
+    "back_gap": 100
+   },
+   "note": "시험용으로 만든 값 (공식값·실측값 아님)"
+  }
+ },
+ "appearance": {
+  "rubric": {
+   "silhouette": 25,
+   "parts": 20,
+   "color": 20,
+   "print": 15,
+   "details": 10,
+   "shading": 10
+  },
+  "rubric_meaning": {
+   "silhouette": "같은 카메라 실루엣·비율 (XOR)",
+   "parts": "주요 부품(몸체·흡입부·토출부·조작부·받침) 형상과 위치",
+   "color": "SKU 색·재질",
+   "print": "조작부·로고 인쇄, 흡입 그릴 무늬",
+   "details": "이음선·링·받침 모서리",
+   "shading": "흰 배경 촬영과 같은 조명·음영"
+  },
+  "common": {
+   "silhouette": [
+    23,
+    "XOR 정면 7.2 %·위 1.2 %. 정면 XOR 대부분은 사진 흡입 구멍 점이 마스크에 구멍으로 남은 것(비교 그림 파란 점). 바깥 윤곽은 중앙 오차 2.2 px, 위로 갈수록 좁아지는 모양도 맞음"
+   ],
+   "parts": [
+    18,
+    "받침·아래 단·두 단 사이 검은 링·위 단·이음·클린부스터·윗면 토출 그릴·표시부 모두 있음. 사진의 '떠 있는' 링(위 단 밑 원판과 틈)은 검은 원통 띠 하나로 단순화"
+   ],
+   "color": [
+    18,
+    "흰 몸체 밝기 사진 228 / 렌더 약 230 대. 검은 링·받침 맞음"
+   ],
+   "print": [
+    13,
+    "흡입 구멍 무늬(위 30 % 민무늬, 아래로 촘촘) 텍스처, LG 로고, 윗면 표시부(숫자·버튼 단순화). 윗면 토출 그릴의 방사형 살은 그리지 않음"
+   ],
+   "details": [
+    9,
+    "이음선·받침 모서리·부스터 테두리 있음"
+   ],
+   "shading": [
+    9,
+    "흰 배경 스튜디오 조명과 비슷. 윗면 검은 그릴이 정면에서 사진보다 덜 보임"
+   ]
+  },
+  "by_sku": {},
+  "per_sku_note": {
+   "AS235DWSA": "사진 외형·색 AS305 와 같음(필터만 V)"
+  }
+ },
+ "package": {
+  "version": "v01",
+  "created": "2026-12-07"
+ },
+ "index_entry": {
+  "keep_existing": {
+   "AS285DWWA·AS285DWWC·AS285DWWD": "이번 범위 밖 SKU 가 기존 AS235-285-b31-399545.glb 를 같이 씀 → 그 파일과 세 키는 지우지 말 것(이 GLB 의 variant 에 없음)"
+  }
+ },
+ "texts": {
+  "shared_geometry": "세 SKU 같은 원통 2단 몸체(받침·아래 단·검은 링·위 단·이음·클린부스터 닫힌 자세·윗면 토출 그릴·표시부). 흡입 구멍 무늬는 회색조 텍스처 × 몸체 색",
+  "grouping_evidence": "사양표 376 x 1,073 x 376·무게 18.3 kg 세 SKU 같음. 갤러리 정면(m02)·위(m06)·사선 사진 외형이 같음(필터 V2/V 차이는 안쪽 부품)",
+  "origin": "원점 = bbox 바닥 가운데 = 원통 축 바닥(받침 밑면 y=0)",
+  "coord_note_md": "- 클린부스터는 **닫힌(정지) 자세**입니다. 작동 시 부스터가 올라와 높이 1310 mm(설명서)가 됩니다. 설치 규칙 `clearances.top_operating` 에 넣었습니다.\n",
+  "color_note": "세 SKU 모두 '크리미스노우'라 variant 재질 색이 같습니다(`<전체 SKU>__body`, `__body_grille`). 공통: ap_black(링·이음), ap_base(받침), ap_grille_top(부스터 윗면), ap_display(표시부)",
+  "install_note": "바닥형: 벽면에서 1 m 이상(설명서, 미만이면 '확인 필요' — 청정 능력 저하 가능 문구), 놓을 자리 376 × 376, 위 공간 1073(미만 부적합)·부스터 작동 1310(미만 확인 필요)",
+  "decide_md": "- 클린부스터 작동 높이 1310 mm 를 배치 높이로 쓸지(GLB 는 정지 1073).\n- AS285DWWA·AS285DWWC·AS285DWWD(범위 밖, 같은 크기)를 이 GLB 로 바꿀지 — 지금은 기존 파일 유지.\n- 벽 1 m 간격을 배치 경고로 쓸지(설명서 문구는 성능 권장).\n",
+  "test_md": "1. 샘플 집 거실 바닥에 AS305DWWL 을 놓고 크기 0.376×1.073×0.376 m, 받침만 바닥에 닿는지, LG 로고가 방 쪽(+Z)인지 봅니다.\n2. SKU 를 AS305DWWA·AS235DWSA 로 바꿔 variant 가 바뀌는지(같은 색) 확인합니다.\n3. 벽에서 1 m 안쪽으로 옮겨 경고(확인 필요)가 나오는지 봅니다(앱이 규칙을 쓰는 경우).\n",
+  "not_verified_md": "- 앱 편집기 배치·새로고침 유지 (편집기 배치는 추가 설치가 필요해 하지 않음)\n- 웹 조명에서의 흰색 밝기 (Blender 렌더로만 비교)\n- 클린부스터 작동 자세·부스터 회전(만들지 않음)\n- 뒷면 인쇄 라벨·전원선\n"
+ }
+}

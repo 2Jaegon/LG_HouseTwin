@@ -1,0 +1,71 @@
+{
+ "rubric": {
+  "front": 25,
+  "side_section": 25,
+  "back": 20,
+  "stand_mount": 15,
+  "color_logo": 15
+ },
+ "scorer": "Claude (AI) 눈 비교 + 같은 배율 실루엣 차이(XOR). 사람이 한 번 더 봐 주는 것을 권함",
+ "meaning": "외관 비교 점수이며 실물 치수·설치 정확도가 아니다",
+ "render": "최종 GLB 를 Blender Cycles 로 다시 불러와 사진과 같은 px/mm 정사영(정면·옆·뒤)과 맞춘 원근(사선)으로 렌더 (tools/modeling/tv/blender_render_qa.py)",
+ "silhouette_xor_percent": {
+  "32LB650BES-front": 0.1,
+  "32LB650BES-side": 3.3,
+  "32LB650BES-back": 0.1,
+  "32LB650BES-oblique": 1.8
+ },
+ "skus": {
+  "32LB650BES": {
+   "photos": {
+    "front": "32LB650BENA large-m04.jpg",
+    "side": "32LB650BENA large-m05.jpg",
+    "back": "32LB650BENA large-m06.jpg",
+    "oblique": "32LB650BENA large-m07.jpg"
+   },
+   "renders": [
+    "qa/renders/32LB650BES-front.png",
+    "qa/renders/32LB650BES-side.png",
+    "qa/renders/32LB650BES-back.png",
+    "qa/renders/32LB650BES-oblique.png",
+    "qa/renders/32LB650BES-logo.png"
+   ],
+   "compare_images": [
+    "qa/compare/32LB650BES-front-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/32LB650BES-side-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/32LB650BES-back-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/32LB650BES-oblique-compare.jpg (전달 ZIP 에만, 공식 사진 포함)"
+   ],
+   "note": "공식 상세 페이지가 다른 SKU 폴더(md10791858) 사진을 씀. 사양표·m02 치수 그림 값과 사진 bbox 가 맞음",
+   "items": {
+    "front": {
+     "score": 24,
+     "max": 25,
+     "reason": "정면 bbox 719×456(430) 사양표와 같고 같은 배율 사진과 실루엣 차이 0.1%. 테두리 1.7 mm·턱 17.8 mm·가운데 조이스틱·다리 x ±274~295 일치. 턱 윗선 밝은 모서리 선이 없고 화면 오른쪽이 사진보다 조금 밝아 턱과 화면 경계가 약함 (-1)"
+    },
+    "side_section": {
+     "score": 22,
+     "max": 25,
+     "reason": "옆 단면: 위 끝 8.0→39.1 기울기, 113.5 mm 사다리꼴 골, 52.5 mm 계단형 골, 176 mm 가운데 판 계단, 판 69.05, 다리 ㅅ자. 실루엣 차이 3.3%. 위 기울기가 사진은 볼록한 곡선인데 평면 근사(≤3.5 mm), 판 계단이 사진은 9 mm 경사인데 수직, 밑 뒤 모서리 둥글기 없음 (-3)"
+    },
+    "back": {
+     "score": 17,
+     "max": 20,
+     "reason": "골 배치(위 2 + 판 좌우 3), 둥근 가운데 판(208 폭), VESA 100×100 구멍 4개, 판 아래 가운데 단자 상자, 아래 띠, 다리 덮개 자리 일치(뒤 실루엣 차이 0.1%). 라벨 스티커·단자 구멍 모양·판 표면 무늬 없음, 위 기울기 면이 렌더에서 사진보다 밝은 띠로 보임 (-3)"
+    },
+    "stand_mount": {
+     "score": 14,
+     "max": 15,
+     "reason": "스탠드형: 다리 ㅅ자 단면(두 팔이 h 16.8 에서 만남)·폭 21.3·앞뒤 발끝 -62/118 이 사진 실루엣과 일치, 윗면 모따기 없음 (-1)"
+    },
+    "color_logo": {
+     "score": 13,
+     "max": 15,
+     "reason": "화면 꺼짐 밝기 왼쪽·가운데·오른쪽 57/44/37 (사진 64/43/33), 턱 42 (41~48). LG 얼굴 마크 + 'LG' 가 턱 가운데 같은 자리지만 글꼴 근사·마크 단순화, 사선 구도 화면 반사가 사진보다 어두움 (-2)"
+    }
+   },
+   "total": 90,
+   "pass_90": true
+  }
+ }
+}

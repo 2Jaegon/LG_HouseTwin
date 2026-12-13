@@ -1,0 +1,28 @@
+{
+ "AERO-HIT-floor|AS105GWJC_m01": {
+  "view": "front",
+  "photo": "AS105GWJC_large-m01.jpg",
+  "image_px": 1500,
+  "az_deg": 0.429,
+  "el_deg": 4.953,
+  "dist_mm": 2895.3,
+  "lens_mm": 169.174,
+  "shift_x": 0.00087,
+  "shift_y": -0.01556,
+  "max_err_px": 24.1,
+  "median_err_px": 3.4
+ },
+ "AERO-HIT-floor|AS105GWJC_m06": {
+  "view": "top",
+  "photo": "AS105GWJC_large-m06.jpg",
+  "image_px": 1500,
+  "az_deg": -94.214,
+  "el_deg": 85.649,
+  "dist_mm": 1577.4,
+  "lens_mm": 142.029,
+  "shift_x": -0.00023,
+  "shift_y": 0.05036,
+  "max_err_px": 8.0,
+  "median_err_px": 1.2
+ }
+}

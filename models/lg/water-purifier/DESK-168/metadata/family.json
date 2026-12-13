@@ -1,0 +1,82 @@
+{
+ "family_id": "DESK-168",
+ "category": "water-purifier",
+ "version": "v01",
+ "install": "desk",
+ "shared_geometry": "5개 SKU 같은 몸체(본체·옆판·아래 앞판·머리(출수부)·광택 조작판·크롬 출수 블록·노즐·밑판·발). 색 역할(body·side·fascia·panel)과 조작부 인쇄 데칼만 SKU variant",
+ "grouping_evidence": "사양표 168×398×400 다섯 SKU 같음. 설치가이드 그림 출수부 포함 높이 41.8·두께 48.5 cm. WD523VCT·WD524VHMT·WD323ACB 의 상하 무빙 출수구는 기본 위치 모습이 같아 GLB 하나",
+ "outputs": [
+  {
+   "id": "DESK-168-desk",
+   "install": "desk",
+   "install_ko": "데스크형(카운터 위)",
+   "glb": "web/DESK-168-desk.glb",
+   "glb_sha256": "8e433037f7b4652f7b98a284a0631b97a54934650ca106b176a74c3a57c7f760",
+   "bytes": 538784,
+   "size_mm_glb": {
+    "x_w": 168.0,
+    "y_h": 418.0,
+    "z_d": 485.0
+   },
+   "bbox_mm": {
+    "w": 168,
+    "h": 418,
+    "d": 485
+   },
+   "bbox_basis": "폭 168(사양표) × 높이 418(출수부 포함, 설치가이드) × 깊이 485(출수부 포함, 설치가이드). 사양표 높이 398·깊이 400 은 본체(출수부 제외)",
+   "parts": {
+    "Base": "WD520VHT.AKOR__body",
+    "Body": "WD520VHT.AKOR__body",
+    "Fascia": "WD520VHT.AKOR__fascia",
+    "Feet": "wp_feet",
+    "Head": "WD520VHT.AKOR__body",
+    "HeadPanel": "WD520VHT.AKOR__panel",
+    "Nozzle": "wp_nozzle",
+    "Outlet": "wp_chrome",
+    "PanelPrint": "wp_print_panel_vht",
+    "SidePanels": "WD520VHT.AKOR__side"
+   },
+   "variants": [
+    {
+     "index": 0,
+     "name": "WD520VHT.AKOR",
+     "sku": "WD520VHT",
+     "metadata": "metadata/WD520VHT.json"
+    },
+    {
+     "index": 1,
+     "name": "WD523VCT.AKOR",
+     "sku": "WD523VCT",
+     "metadata": "metadata/WD523VCT.json"
+    },
+    {
+     "index": 2,
+     "name": "WD520AWB.AKOR",
+     "sku": "WD520AWB",
+     "metadata": "metadata/WD520AWB.json"
+    },
+    {
+     "index": 3,
+     "name": "WD524VHMT.AKOR",
+     "sku": "WD524VHMT",
+     "metadata": "metadata/WD524VHMT.json"
+    },
+    {
+     "index": 4,
+     "name": "WD323ACB.AKOR",
+     "sku": "WD323ACB",
+     "metadata": "metadata/WD323ACB.json"
+    }
+   ]
+  }
+ ],
+ "color_roles": [
+  "body",
+  "fascia",
+  "panel",
+  "side"
+ ],
+ "origin": "원점 = bbox 바닥 가운데(발 밑면 y=0, x 가운데, 출수부 포함 깊이 485 의 가운데 z=0). 본체 뒷면 z = -242.5, 출수부 앞면 z = +242.5 mm",
+ "axes": "m, Y 위, 정면 +Z, 배율 1",
+ "loader_note": "HouseTwin viewer.js loadVariant 가 index.json 의 variant(=전체 SKU) 이름으로 KHR_materials_variants 를 고른다 (qa/web-check.json)"
+}

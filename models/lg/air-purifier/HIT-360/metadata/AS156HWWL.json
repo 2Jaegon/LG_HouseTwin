@@ -1,0 +1,46 @@
+{
+ "sku": "AS156HWWL",
+ "full_code": "AS156HWWL.AKOR",
+ "name": "LG 퓨리케어 360˚ 공기청정기 Hit",
+ "color": "화이트 (그릴 : 다크 그레이)",
+ "category_sub": "360˚ 공기청정기",
+ "family_id": "HIT-360",
+ "install": "floor",
+ "output": "HIT-360-floor",
+ "glb": "web/HIT-360-floor.glb",
+ "variant_name": "AS156HWWL.AKOR",
+ "variant_index": 3,
+ "official_url": "https://www.lge.co.kr/product/air-purifier/as156hwwl",
+ "checked_at": "2026-12-07",
+ "official_spec": {
+  "body_mm": {
+   "w": 315.0,
+   "h": 511.0,
+   "d": 315.0
+  },
+  "weight_kg": 6.7,
+  "features": {
+   "청정 사용 면적 (㎡)": "50",
+   "색상": "화이트 (그릴 : 다크 그레이)",
+   "공기청정 필터": "360˚ 탈취청정 V2 X 1EA"
+  },
+  "source": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)', '제품무게 (kg)' (2026-12-07 조회)"
+ },
+ "glb_bbox_mm": {
+  "w": 315.0,
+  "h": 511.0,
+  "d": 315.0
+ },
+ "installation": {
+  "file": "metadata/installation/AS156HWWL.json",
+  "policy": "결과는 '적합 후보'가 최고. 설치 승인 아님"
+ },
+ "qa": {
+  "appearance_total": 90,
+  "appearance_file": "qa/appearance-score.json",
+  "dimension_file": "qa/dimension-check.json",
+  "install_tests_file": "qa/installation-tests.json",
+  "web_file": "qa/web-check.json"
+ },
+ "notes": []
+}

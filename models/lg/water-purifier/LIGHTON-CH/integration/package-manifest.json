@@ -1,0 +1,157 @@
+{
+ "package": "HouseTwin-LG-WaterPurifier-LIGHTON-CH-web-v01.zip",
+ "version": "v01",
+ "created": "2026-12-05",
+ "family_id": "LIGHTON-CH",
+ "sku_count": 1,
+ "glb_count": 1,
+ "skus": [
+  "WD520MH.AKOR"
+ ],
+ "outputs": {
+  "LIGHTON-CH-desk": [
+   "WD520MH.AKOR"
+  ]
+ },
+ "supported": [
+  "SKU별 색·인쇄 variant (KHR_materials_variants, 이름=전체 SKU)",
+  "원점 = bbox 바닥 가운데, m 단위·Y 위·정면 +Z",
+  "공식 치수·설치 규칙 JSON (출처 포함)"
+ ],
+ "verified": {
+  "appearance_90": {
+   "WD520MH": 92
+  },
+  "dimension_max_dev_mm": 0.0,
+  "install_tests": "qa/installation-tests.json",
+  "web": "GLB 검사로 대신함(통과) — 같은 설치 방식의 브라우저 로더 검사는 DESK-168 에서 통과, 편집기 배치는 미실시"
+ },
+ "not_verified": [
+  "앱 편집기 배치·새로고침 유지",
+  "웹 조명에서의 광택·색 (Blender Cycles 렌더로만 비교)",
+  "index.json 등록(웹개발자 결정)"
+ ],
+ "files": [
+  {
+   "path": "web/LIGHTON-CH-desk.glb",
+   "bytes": 348080,
+   "sha256": "4227c870a7a674c8c94dd3feffd99088282be2050445e5e1322f2bced1796f13"
+  },
+  {
+   "path": "metadata/family.json",
+   "bytes": 1871,
+   "sha256": "587e8fda664ee0422ad999fd2a460fc052954c4b873f5a5ee40ad9d9601be934"
+  },
+  {
+   "path": "metadata/WD520MH.json",
+   "bytes": 1456,
+   "sha256": "8e38c72ca0dd13c5ef37d44d875e8b1b9fd648500093f07309982bb05d107946"
+  },
+  {
+   "path": "metadata/installation/WD520MH.json",
+   "bytes": 3218,
+   "sha256": "1d9f495ab5e1e2d6352cf459da5ec41d86e6371b4321d22e3933c7c17fb48e65"
+  },
+  {
+   "path": "references/sources.json",
+   "bytes": 1939,
+   "sha256": "73d0b907d03fdde3250f64410ba1d70977818c3efce455916af36198e4a47f6e"
+  },
+  {
+   "path": "integration/housetwin-index-entry.json",
+   "bytes": 716,
+   "sha256": "c6df62ed7e563e459f1ae607721a60e35624252c546b2f6d31da504b9c16a59f"
+  },
+  {
+   "path": "integration/README.md",
+   "bytes": 956,
+   "sha256": "34b8d84d83e67e1b033caa70699a588a8d0ad73e533124f50fef312cbfa56483"
+  },
+  {
+   "path": "integration/WEB-DEVELOPER-KO.md",
+   "bytes": 4153,
+   "sha256": "ce3248f13c25b00a4d9f38ce81d9ef1aefc3d52608ec3f550b23fa7f45480d58"
+  },
+  {
+   "path": "qa/appearance-score.json",
+   "bytes": 2716,
+   "sha256": "852624fbf9cfcecdaac1e23cc0fff7840e34728122f622dcc10aac6cd22b9926"
+  },
+  {
+   "path": "qa/dimension-check.json",
+   "bytes": 1437,
+   "sha256": "d7b874799e95927c9c5a520fc22f36e591e7b61c879edb8909a7d6f0fcf7ffdd"
+  },
+  {
+   "path": "qa/installation-tests.json",
+   "bytes": 9121,
+   "sha256": "6b6bb119e449a24f3b63eb2ee6dc0adca01d099280a940b1ddcfef04f6b57f98"
+  },
+  {
+   "path": "qa/glb-inspection.json",
+   "bytes": 4545,
+   "sha256": "e6242e53e8cd29a28a396c6cc5345cba4b748d71d5a6cbf4cde18141084a9abd"
+  },
+  {
+   "path": "qa/web-check.json",
+   "bytes": 2000,
+   "sha256": "8d9064db5db08d4164111d939620ca4852a56a8e0384d22b35e9b40219745900"
+  },
+  {
+   "path": "qa/fusion-reopen.json",
+   "bytes": 2233,
+   "sha256": "945a16591f0946d68ef9f0852ce0ac566d947eba6b6e82cd7e3891c0daac4e91"
+  },
+  {
+   "path": "qa/renders/WD520MH-front.png",
+   "bytes": 280478,
+   "sha256": "891ea8dfa52aab20cd82dee79f46a894b52d63ad09ac1271821ea875a78f25e5"
+  },
+  {
+   "path": "qa/renders/WD520MH-side.png",
+   "bytes": 362244,
+   "sha256": "151e209920180015ed515927d990e0ab79bcf399a725f5f0928af64ccb2c066e"
+  },
+  {
+   "path": "qa/renders/WD520MH-top.png",
+   "bytes": 281472,
+   "sha256": "49e89ae848a7780a7811d7e73e47766411cce9bea16beff968e83abcbd26b0d4"
+  },
+  {
+   "path": "qa/renders/WD520MH-oblique.png",
+   "bytes": 351225,
+   "sha256": "b0f1bf446d9f2d41d9749c9b5de66fdb66eaee35bb8f30b644f692170c5fea17"
+  },
+  {
+   "path": "qa/compare/WD520MH-front-compare.jpg",
+   "bytes": 25987,
+   "sha256": "afea63f7f73a7ebd858f20a86f268f45b6aff9250621fae59f2dbf3c97395068",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WD520MH-oblique-compare.jpg",
+   "bytes": 29965,
+   "sha256": "a804e89c06dc1197ff0d74a81ce8b960add77be9cebacac686ef06a30cae0d76",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WD520MH-side-compare.jpg",
+   "bytes": 28614,
+   "sha256": "11991ee1814593d6fe687794e758086bd0480c1c97fdbdd89a46edd19851b73d",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/WD520MH-top-compare.jpg",
+   "bytes": 26238,
+   "sha256": "d8dfca4b6eae830a28d252b21e2b0fc418b72547a58629a37b6ca04548405b94",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "integration/install_check.py",
+   "bytes": 5424,
+   "sha256": "4a8ba32d7bb10a81b6ebb134a7f60a35b65176d12d63019ceaa9a931a8e267f6",
+   "note": "설치 판정 참고 구현 (Python)"
+  }
+ ],
+ "source_package": "HouseTwin-LG-WaterPurifier-LIGHTON-CH-source-v01.zip (편집 원본, 웹 등록에는 필요 없음)"
+}

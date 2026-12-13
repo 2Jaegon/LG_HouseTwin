@@ -1,0 +1,15 @@
+{
+ "WALLFIT-L-stand|AS356LSAA_AS356LSAA_f01_2g": {
+  "view": "front",
+  "photo": "AS356LSAA_AS356LSAA_f01_2g.jpg",
+  "image_px": 2000,
+  "az_deg": 0.074,
+  "el_deg": 3.54,
+  "dist_mm": 7159.2,
+  "lens_mm": 213.766,
+  "shift_x": 0.00069,
+  "shift_y": 0.03227,
+  "max_err_px": 10.6,
+  "median_err_px": 0.6
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "sku": "WU923AS",
+ "full_code": "WU923AS.AKOR",
+ "name": "LG 퓨리케어 정수기(듀얼, 냉온정)",
+ "color": "실버",
+ "function": "냉온정수기+세척수",
+ "family_id": "BUILTIN-DUAL-WU9X3",
+ "install": "builtin_body",
+ "output": "BUILTIN-DUAL-WU9X3-body",
+ "glb": "web/BUILTIN-DUAL-WU9X3-body.glb",
+ "variant_name": "WU923AS.AKOR",
+ "variant_index": 0,
+ "companion": {
+  "output": "BUILTIN-DUAL-WU9X3-faucet",
+  "glb": "web/BUILTIN-DUAL-WU9X3-faucet.glb",
+  "variant_name": "WU923AS.AKOR",
+  "offset_m": [
+   0,
+   0.85,
+   -0.03
+  ]
+ },
+ "official_url": "https://www.lge.co.kr/product/water-purifiers/wu923as",
+ "checked_at": "2026-12-06",
+ "official_spec": {
+  "body_mm": {
+   "w": 170.0,
+   "h": 420.0,
+   "d": 410.0
+  },
+  "faucet_mm": {
+   "dia": 48.0,
+   "h": 264.0,
+   "d": 188.0
+  },
+  "weight_kg": 12.8,
+  "features": {
+   "직수방식": "냉수(순간냉각), 온수(순간가열), 정수",
+   "듀얼 스윙 출수구": "O",
+   "음성 인식": "X"
+  },
+  "source": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)', '파우셋 크기 (ØXHXD, mm)' (2026-12-05 조회)"
+ },
+ "glb_bbox_mm": {
+  "w": 170,
+  "h": 420,
+  "d": 410
+ },
+ "installation": {
+  "file": "metadata/installation/WU923AS.json",
+  "policy": "결과는 '적합 후보'가 최고. 설치 승인 아님"
+ },
+ "qa": {
+  "appearance_total": 90,
+  "appearance_file": "qa/appearance-score.json",
+  "dimension_file": "qa/dimension-check.json",
+  "install_tests_file": "qa/installation-tests.json",
+  "web_file": "qa/web-check.json"
+ },
+ "notes": [
+  "냉온정+세척수(듀얼 스윙)"
+ ]
+}

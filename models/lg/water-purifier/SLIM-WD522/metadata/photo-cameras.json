@@ -1,0 +1,41 @@
+{
+ "SLIM-WD522-desk|WD522MH_m01": {
+  "view": "front",
+  "photo": "WD522MH_large-m01.jpg",
+  "image_px": 1500,
+  "az_deg": 0.023,
+  "el_deg": 3.118,
+  "dist_mm": 9965.4,
+  "lens_mm": 807.845,
+  "shift_x": -0.0003,
+  "shift_y": 0.00132,
+  "max_err_px": 25.8,
+  "median_err_px": 3.1
+ },
+ "SLIM-WD522-desk|WD522MH_m11": {
+  "view": "side",
+  "photo": "WD522MH_large-m11.jpg",
+  "image_px": 1500,
+  "az_deg": 90.953,
+  "el_deg": 0.879,
+  "dist_mm": 1612.3,
+  "lens_mm": 104.707,
+  "shift_x": -0.00102,
+  "shift_y": -0.00137,
+  "max_err_px": 12.1,
+  "median_err_px": 1.2
+ },
+ "SLIM-WD522-desk|WD522MH_m07": {
+  "view": "oblique",
+  "photo": "WD522MH_large-m07.jpg",
+  "image_px": 1500,
+  "az_deg": -20.178,
+  "el_deg": 0.433,
+  "dist_mm": 1331.1,
+  "lens_mm": 97.028,
+  "shift_x": 0.04106,
+  "shift_y": 0.01762,
+  "max_err_px": 22.7,
+  "median_err_px": 1.1
+ }
+}

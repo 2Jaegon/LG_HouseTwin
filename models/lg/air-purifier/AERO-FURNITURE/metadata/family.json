@@ -1,0 +1,55 @@
+{
+ "family_id": "AERO-FURNITURE",
+ "category": "air-purifier",
+ "version": "v01",
+ "install": "floor",
+ "shared_geometry": "바닥 받침(265) 위 세로 살 원뿔대 몸체, 흰 위 몸체(LG 로고), 방사형 살 배출구 원뿔, 그 위 지름 410 상판(아랫면 원뿔, 윗면 평평, 무선 충전부 원). 살 무늬는 텍스처",
+ "grouping_evidence": "SKU 1개 그룹. 사양표 410 x 561 x 410·7.5 kg",
+ "outputs": [
+  {
+   "id": "AERO-FURNITURE-floor",
+   "install": "floor",
+   "install_ko": "바닥형(이동형)",
+   "glb": "web/AERO-FURNITURE-floor.glb",
+   "glb_sha256": "ad013b901f99de1a036c2eaa48f5b050f70e0987a406da4abc700b547a9606d6",
+   "bytes": 1070620,
+   "size_mm_glb": {
+    "x_w": 409.98,
+    "y_h": 561.0,
+    "z_d": 409.99
+   },
+   "bbox_mm": {
+    "w": 410.0,
+    "h": 561.0,
+    "d": 410.0
+   },
+   "bbox_basis": "사양표 410 x 561 x 410 (폭·깊이 = 상판 지름), 설명서 규격 265 x 265 x 561 (265 = 바닥 받침 지름)",
+   "parts": {
+    "Base": "AS065PWHA.AKOR__body",
+    "Body": "AS065PWHA.AKOR__body_slat",
+    "Grille": "AS065PWHA.AKOR__grille",
+    "Logo": "ap_print_lg_logo",
+    "Table": "AS065PWHA.AKOR__table",
+    "TablePrint": "ap_print_table_top",
+    "Upper": "AS065PWHA.AKOR__body"
+   },
+   "variants": [
+    {
+     "index": 0,
+     "name": "AS065PWHA.AKOR",
+     "sku": "AS065PWHA",
+     "metadata": "metadata/AS065PWHA.json"
+    }
+   ]
+  }
+ ],
+ "color_roles": [
+  "body",
+  "body_slat",
+  "grille",
+  "table"
+ ],
+ "origin": "원점 = bbox 바닥 가운데 = 원통 축 바닥(받침 밑면 y=0)",
+ "axes": "m, Y 위, 정면 +Z, 배율 1",
+ "loader_note": "HouseTwin viewer.js loadVariant 가 index.json 의 variant(=전체 SKU) 이름으로 KHR_materials_variants 를 고른다 (qa/web-check.json)"
+}

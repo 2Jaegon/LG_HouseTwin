@@ -1,0 +1,491 @@
+{
+ "family_id": "AERO-BOOSTER",
+ "note": "공기청정기 공용 스크립트가 읽는 설정. 생성: tools/modeling/air-purifier/families/aero_booster.py",
+ "outputs": [
+  {
+   "id": "AERO-BOOSTER-floor",
+   "install": "floor",
+   "skus": [
+    "AS155GWDL"
+   ]
+  }
+ ],
+ "skus": [
+  {
+   "sku": "AS155GWDL",
+   "full": "AS155GWDL.AKOR",
+   "color": "에센스 화이트",
+   "photo_model": "AS155GWDL",
+   "photo_views": {
+    "front": "m01"
+   },
+   "url": "https://www.lge.co.kr/product/air-purifier/as155gwdl"
+  }
+ ],
+ "materials": {
+  "base": {
+   "ap_grille_top": {
+    "rgb": [
+     40,
+     40,
+     44
+    ],
+    "rough": 0.6
+   },
+   "ap_led": {
+    "rgb": [
+     120,
+     150,
+     235
+    ],
+    "rough": 0.3
+   },
+   "ap_face": {
+    "rgb": [
+     236,
+     236,
+     236
+    ],
+    "rough": 0.25
+   }
+  },
+  "roles": {
+   "body": {
+    "AS155GWDL": {
+     "rgb": [
+      229,
+      228,
+      227
+     ],
+     "rough": 0.42
+    }
+   },
+   "body_slat": {
+    "AS155GWDL": {
+     "rgb": [
+      229,
+      228,
+      227
+     ],
+     "rough": 0.42,
+     "tex": "slats"
+    }
+   }
+  },
+  "parts": {
+   "Plate": "@body",
+   "Neck": "@body",
+   "Body": "@body_slat",
+   "Collar": "@body",
+   "CollarGrille": "ap_grille_top",
+   "Stem": "ap_grille_top",
+   "Head": "@body",
+   "LedRing": "ap_led",
+   "Face": "ap_face"
+  },
+  "uv": {
+   "Body": {
+    "map": "cyl",
+    "tile_mm": [
+     28.9993,
+     20
+    ],
+    "r": 120.0,
+    "y0": 57.0
+   }
+  },
+  "color_basis": "사양표 색상 '에센스 화이트'. 사진 흰 목테 밝기 약 237, 세로 살 몸체 평균 약 140(살 흰색 × 틈 진회색)에 렌더 밝기를 맞춘 값이며 공식 색상값이 아님. 파란 띠 = 사진 빛 띠 색"
+ },
+ "decal_kinds": {
+  "slats": {
+   "size_mm": [
+    28.8,
+    20
+   ],
+   "px_per_mm": 20,
+   "bg": [
+    255,
+    255,
+    255
+   ],
+   "basis": "m01 정면 세로 살: 흰 살·진회색 틈(약 25~50), 간격 7.2 mm·틈 약 3.8 mm(렌더 평균 밝기를 사진에 맞춤). 실제 간격은 UV 가로 반복(둘레에 살 정수 개)으로 조금 달라짐",
+   "elements": [
+    {
+     "t": "stripes",
+     "x0": 0,
+     "y0": 0,
+     "x1": 28.8,
+     "y1": 20,
+     "pitch": 7.2,
+     "w": 3.8,
+     "dir": "v",
+     "rgb": [
+      36,
+      36,
+      40
+     ]
+    }
+   ]
+  },
+  "lg_logo": {
+   "size_mm": [
+    32,
+    12
+   ],
+   "px_per_mm": 20,
+   "elements": [
+    {
+     "t": "lg",
+     "x": 16,
+     "y": 6,
+     "h": 8.5,
+     "rgb": [
+      138,
+      138,
+      142
+     ]
+    }
+   ]
+  },
+  "display": {
+   "size_mm": [
+    190,
+    190
+   ],
+   "px_per_mm": 5,
+   "basis": "m05 확대 얼굴 원판: 위 와이파이·UV·초록 점, 가운데 파란 나무·구름 아이콘, 버튼 아이콘 3개와 글자, 아래 전원(단순화)",
+   "elements": [
+    {
+     "t": "text",
+     "text": "UV",
+     "x": 106,
+     "y": 69,
+     "h": 4,
+     "rgb": [
+      170,
+      175,
+      185
+     ]
+    },
+    {
+     "t": "ellipse",
+     "x0": 114,
+     "y0": 67,
+     "x1": 118,
+     "y1": 71,
+     "rgb": [
+      60,
+      200,
+      90
+     ]
+    },
+    {
+     "t": "ellipse",
+     "x0": 89,
+     "y0": 66,
+     "x1": 95,
+     "y1": 72,
+     "rgb": [
+      170,
+      175,
+      185
+     ],
+     "width": 0.6
+    },
+    {
+     "t": "text",
+     "text": "▲",
+     "x": 94,
+     "y": 84,
+     "h": 11,
+     "rgb": [
+      70,
+      130,
+      230
+     ]
+    },
+    {
+     "t": "ellipse",
+     "x0": 99,
+     "y0": 82,
+     "x1": 105,
+     "y1": 88,
+     "rgb": [
+      70,
+      130,
+      230
+     ],
+     "width": 0.8
+    },
+    {
+     "t": "text",
+     "text": "미세먼지",
+     "x": 72,
+     "y": 84,
+     "h": 3.5,
+     "rgb": [
+      175,
+      180,
+      190
+     ]
+    },
+    {
+     "t": "text",
+     "text": "자동  ●",
+     "x": 92,
+     "y": 106,
+     "h": 3.5,
+     "rgb": [
+      175,
+      180,
+      190
+     ]
+    },
+    {
+     "t": "rect",
+     "x0": 70,
+     "y0": 112,
+     "x1": 76,
+     "y1": 118,
+     "rgb": [
+      185,
+      188,
+      195
+     ],
+     "r": 1
+    },
+    {
+     "t": "ellipse",
+     "x0": 92,
+     "y0": 112,
+     "x1": 99,
+     "y1": 119,
+     "rgb": [
+      185,
+      188,
+      195
+     ],
+     "width": 0.6
+    },
+    {
+     "t": "text",
+     "text": "⇔",
+     "x": 117,
+     "y": 115,
+     "h": 5,
+     "rgb": [
+      185,
+      188,
+      195
+     ]
+    },
+    {
+     "t": "text",
+     "text": "모드     청정세기     회전",
+     "x": 95,
+     "y": 124,
+     "h": 2.6,
+     "rgb": [
+      190,
+      192,
+      198
+     ]
+    },
+    {
+     "t": "ellipse",
+     "x0": 92,
+     "y0": 139,
+     "x1": 99,
+     "y1": 146,
+     "rgb": [
+      185,
+      188,
+      195
+     ],
+     "width": 0.6
+    }
+   ]
+  }
+ },
+ "decals": [
+  {
+   "name": "Logo",
+   "kind": "lg_logo",
+   "facing": "cyl",
+   "c": [
+    0,
+    0
+   ],
+   "r": 120.04,
+   "center": [
+    0,
+    763.0,
+    120.04
+   ],
+   "size": [
+    32,
+    12
+   ]
+  },
+  {
+   "name": "FacePrint",
+   "kind": "display",
+   "facing": "+y",
+   "tilt_deg": 46.0,
+   "center": [
+    0,
+    911.325,
+    2.635
+   ],
+   "size": [
+    190,
+    190
+   ]
+  }
+ ],
+ "photos": {
+  "init": {
+   "front": [
+    0,
+    8
+   ]
+  },
+  "el_range": {
+   "front": [
+    2,
+    14
+   ]
+  },
+  "az_range": {
+   "front": [
+    -10,
+    10
+   ]
+  },
+  "mask_threshold": 248,
+  "note": "정면 m01 만 씀: 다른 갤러리 사진(m02~m04)은 클린 부스터가 옆으로 돈 자세, m05 는 아래가 잘린 확대"
+ },
+ "render": {
+  "world": 0.86,
+  "key": 22,
+  "fill": 15,
+  "back": 12,
+  "basis": "정수기 DESK-168 값에서 시작(흰 배경 촬영 사진 밝기에 맞춤)"
+ },
+ "qa": {
+  "dims": [
+   {
+    "output": "AERO-BOOSTER-floor",
+    "item": "몸체 지름 W",
+    "official": 240,
+    "parts": [
+     "Body"
+    ],
+    "axis": "x",
+    "source": "사양표 240 x 997 x 240 (설명서 p40 그림: 몸체 지름)"
+   },
+   {
+    "output": "AERO-BOOSTER-floor",
+    "item": "높이 H",
+    "official": 997,
+    "parts": "all",
+    "axis": "y",
+    "source": "사양표·설명서 제품 규격"
+   },
+   {
+    "output": "AERO-BOOSTER-floor",
+    "item": "몸체 지름 D",
+    "official": 240,
+    "parts": [
+     "Body"
+    ],
+    "axis": "z",
+    "source": "사양표 240 x 997 x 240 (설명서 p40 그림: 몸체 지름)"
+   }
+  ],
+  "floor_parts": [
+   "Plate"
+  ]
+ },
+ "installation": {
+  "test_base": {
+   "floor": {
+    "space_w": 1000,
+    "space_d": 1000,
+    "wall_gap": 1200,
+    "top_height": 2300
+   },
+   "stand": {
+    "on_floor": true,
+    "space_w": 1500,
+    "space_d": 500,
+    "side_gap": 1200,
+    "top_height": 2300,
+    "back_gap": 100
+   },
+   "note": "시험용으로 만든 값 (공식값·실측값 아님)"
+  }
+ },
+ "appearance": {
+  "rubric": {
+   "silhouette": 25,
+   "parts": 20,
+   "color": 20,
+   "print": 15,
+   "details": 10,
+   "shading": 10
+  },
+  "rubric_meaning": {
+   "silhouette": "같은 카메라 실루엣·비율 (XOR)",
+   "parts": "주요 부품(몸체·흡입부·토출부·조작부·받침) 형상과 위치",
+   "color": "SKU 색·재질",
+   "print": "조작부·로고 인쇄, 흡입 그릴 무늬",
+   "details": "이음선·링·받침 모서리",
+   "shading": "흰 배경 촬영과 같은 조명·음영"
+  },
+  "common": {
+   "silhouette": [
+    23,
+    "XOR 정면 2.6 %. 받침판·목·세로 살 몸체·목테·기울어진 그릇 머리 비례 맞음. 머리 아래쪽 곡면은 회전 타원체 근사(사진보다 조금 둥긂), 정면 사진 한 장만 비교(다른 사진은 머리가 옆으로 돈 자세)"
+   ],
+   "parts": [
+    18,
+    "흰 받침판·목·세로 살 몸체·흰 목테·목테 안 검은 그릴 링·진회색 기둥·흰 그릇 머리·파란 빛 띠·흰 얼굴 원판 있음. 얼굴 아래 받침 고리는 없음"
+   ],
+   "color": [
+    18,
+    "흰색·세로 살 평균 밝기 사진과 비슷. 파란 띠가 옆쪽에서 사진보다 조금 두꺼움"
+   ],
+   "print": [
+    13,
+    "세로 살 줄무늬(텍스처), LG 로고, 얼굴 원판 아이콘·글자(단순화)"
+   ],
+   "details": [
+    9,
+    "목테 위 테·받침판 모서리·몸체 아래 말림·얼굴 원판 모서리 있음"
+   ],
+   "shading": [
+    9,
+    "흰 배경 스튜디오 조명과 비슷"
+   ]
+  },
+  "by_sku": {},
+  "per_sku_note": {}
+ },
+ "package": {
+  "version": "v01",
+  "created": "2026-12-07"
+ },
+ "index_entry": {},
+ "texts": {
+  "shared_geometry": "흰 받침판·목·세로 살 원통 몸체·흰 목테(LG 로고)·목테 안 검은 그릴 링·위에 기울어진 반구 머리(클린 부스터, 흰 얼굴 원판·파란 빛 띠). 세로 살은 회색조 텍스처 × 흰색",
+  "grouping_evidence": "SKU 1개 그룹. 사양표 240 x 997 x 240·9.3 kg",
+  "origin": "원점 = bbox 바닥 가운데 = 원통 축 바닥(흰 받침판 밑면 y=0)",
+  "coord_note_md": "- 클린 부스터는 좌우로만 돌고 높이는 997 그대로입니다(설명서 p20·p23). GLB 는 가운데(얼굴이 +Z) 자세입니다.\n- GLB 폭·깊이 266 은 받침판(사진 추정)입니다. 사양표 240 은 몸체 지름입니다.\n",
+  "color_note": "variant 재질 `AS155GWDL.AKOR__body`, `__body_slat`(에센스 화이트). 공통: ap_grille_top(목테 안 그릴), ap_led(파란 빛 띠), ap_face(얼굴 원판)",
+  "install_note": "바닥형: 벽면에서 1 m 이상(설명서 p18, 미만이면 '확인 필요' — 청정 능력 저하 가능 문구), 놓을 자리 266 × 266(받침판, 추정), 위 공간 997(미만 부적합)",
+  "decide_md": "- 지금 웹 bbox 는 240 x 997 x 240 입니다. 새 GLB 는 받침판 때문에 266 x 997 x 266 입니다(몸체는 240). 놓을 자리 계산에 받침판 폭을 쓸지 정해 주세요.\n- 벽 1 m 간격을 배치 경고로 쓸지(설명서 문구는 성능 권장).\n",
+  "test_md": "1. 샘플 집 바닥에 AS155GWDL 을 놓고 크기 0.266×0.997×0.266 m, 흰 받침판만 바닥에 닿는지, 얼굴·LG 로고가 방 쪽(+Z)인지 봅니다.\n2. 벽에서 1 m 안쪽으로 옮겨 경고(확인 필요)가 나오는지 봅니다(앱이 규칙을 쓰는 경우).\n",
+  "not_verified_md": "- 앱 편집기 배치·새로고침 유지 (편집기 배치는 추가 설치가 필요해 하지 않음)\n- 웹 조명에서의 흰색 밝기 (Blender 렌더로만 비교)\n- 클린 부스터 회전 자세(가운데 자세만 만듦), 얼굴 아래 받침 고리, 뒷면 손잡이·어댑터 단자\n"
+ }
+}

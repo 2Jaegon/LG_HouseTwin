@@ -1,0 +1,22 @@
+{
+ "HouseTwin-LG-Induction-BEI3HK-E-web-v01.zip": {
+  "files": 38,
+  "bytes": 2771239,
+  "absolute_path_hits": []
+ },
+ "HouseTwin-LG-Induction-BEI3HK-E-source-v01.zip": {
+  "files": 19,
+  "bytes": 572985,
+  "absolute_path_hits": []
+ },
+ "web_checks": {
+  "manifest_sha256_mismatch": [],
+  "glb_external_uris": [],
+  "variants": [
+   "BEI3HKHLE.AKOR",
+   "BEI3HKBLE.AKOR",
+   "BEI3HKSLE.AKOR"
+  ],
+  "index_entry_files_exist": true
+ }
+}

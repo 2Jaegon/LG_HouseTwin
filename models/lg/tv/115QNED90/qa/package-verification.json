@@ -1,0 +1,31 @@
+{
+ "HouseTwin-LG-TV-115QNED90-web-v01.zip": {
+  "files": 37,
+  "bytes": 2643374,
+  "absolute_path_hits": []
+ },
+ "HouseTwin-LG-TV-115QNED90-source-v01.zip": {
+  "files": 24,
+  "bytes": 914857,
+  "absolute_path_hits": []
+ },
+ "web_checks": {
+  "manifest_sha256_mismatch": [],
+  "glbs": {
+   "115QNED90-stand": {
+    "external_uris": [],
+    "variants": [
+     "115QNED90BS.AKRQ"
+    ]
+   },
+   "115QNED90-wall": {
+    "external_uris": [],
+    "variants": [
+     "115QNED90BW.AKRQ"
+    ]
+   }
+  },
+  "index_entry_files_exist": true,
+  "index_variants_in_glb": true
+ }
+}

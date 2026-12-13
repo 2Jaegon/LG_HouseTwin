@@ -1,0 +1,124 @@
+{
+ "package": "HouseTwin-LG-AirPurifier-AERO-BOOSTER-web-v01.zip",
+ "version": "v01",
+ "created": "2026-12-07",
+ "family_id": "AERO-BOOSTER",
+ "sku_count": 1,
+ "glb_count": 1,
+ "skus": [
+  "AS155GWDL.AKOR"
+ ],
+ "outputs": {
+  "AERO-BOOSTER-floor": [
+   "AS155GWDL.AKOR"
+  ]
+ },
+ "supported": [
+  "SKU별 색·인쇄 variant (KHR_materials_variants, 이름=전체 SKU)",
+  "원점 = bbox 바닥 가운데, m 단위·Y 위·정면 +Z",
+  "공식 치수·설치 규칙 JSON (출처 포함)"
+ ],
+ "verified": {
+  "appearance_90": {
+   "AS155GWDL": 90
+  },
+  "dimension_max_dev_mm": 0.02,
+  "install_tests": "qa/installation-tests.json",
+  "web": "GLB 검사로 대신함(통과) — 같은 설치 방식의 브라우저 로더 검사는 PLUS-2T 에서 통과, 편집기 배치는 미실시"
+ },
+ "not_verified": [
+  "앱 편집기 배치·새로고침 유지",
+  "웹 조명에서의 광택·색 (Blender Cycles 렌더로만 비교)",
+  "index.json 등록(웹개발자 결정)"
+ ],
+ "files": [
+  {
+   "path": "web/AERO-BOOSTER-floor.glb",
+   "bytes": 1083828,
+   "sha256": "b5f350633074868d0a915458d72994ffc408ea63eda714e9957e2abb81d0fd83"
+  },
+  {
+   "path": "metadata/family.json",
+   "bytes": 1959,
+   "sha256": "f3d4f751b6916d4285fe59ce131938e5b3bb197da1230bea2463bd73ea68d430"
+  },
+  {
+   "path": "metadata/AS155GWDL.json",
+   "bytes": 1380,
+   "sha256": "6d67ce8dc5511abbbcf74d8661177e6faaf41ef6a0a12a6cb9944df65c3ef5b6"
+  },
+  {
+   "path": "metadata/installation/AS155GWDL.json",
+   "bytes": 2373,
+   "sha256": "37a38c715ceae3896993b1e8983c36ca9df567386bf0b19da706ff2336388401"
+  },
+  {
+   "path": "references/sources.json",
+   "bytes": 3815,
+   "sha256": "25ae18d9ad1282cbcba13f3d91671e175d0776d9e5966847106b362fda02a178"
+  },
+  {
+   "path": "integration/housetwin-index-entry.json",
+   "bytes": 982,
+   "sha256": "e70851d9c70d74d781c845be8c76dc301cff6faff62009c14296e9acffbf5b06"
+  },
+  {
+   "path": "integration/README.md",
+   "bytes": 941,
+   "sha256": "3961323dd588fbdee230ee8ba5cb7a09bc742ff0cf0ea91464ecbc7a99da0295"
+  },
+  {
+   "path": "integration/WEB-DEVELOPER-KO.md",
+   "bytes": 4193,
+   "sha256": "bfd1c6f2e5eb836f5d6d98847c5d6fb6f72b0a1ee565c1fa90476bf36343603a"
+  },
+  {
+   "path": "qa/appearance-score.json",
+   "bytes": 2221,
+   "sha256": "bf7dfddd64a1b3ea815bc7df447ef1a32585cdfe5bba681cc57cf9554eb5e154"
+  },
+  {
+   "path": "qa/dimension-check.json",
+   "bytes": 1198,
+   "sha256": "67cd979d0cb7e655912daf0de50319d21a2fd63e05a7371e9d25eb5e6f97a454"
+  },
+  {
+   "path": "qa/installation-tests.json",
+   "bytes": 4467,
+   "sha256": "00133945c935dca0346c95945f731342e41a36ac687bdf417794be58787c50a7"
+  },
+  {
+   "path": "qa/glb-inspection.json",
+   "bytes": 6539,
+   "sha256": "dd6334d64c510fd955b98d38b314ed23b3afb0d67dd5f87658ca6146a1c28ac5"
+  },
+  {
+   "path": "qa/web-check.json",
+   "bytes": 2038,
+   "sha256": "ab3918277396b6a7d65cc5c74c198f4e0f69bdc4b1c678f32b261a4b760caa31"
+  },
+  {
+   "path": "qa/fusion-reopen.json",
+   "bytes": 2560,
+   "sha256": "336e8d5698cbcc21a5716ded30a17eb741f26b68adf30cc5a25e9529b990529e"
+  },
+  {
+   "path": "qa/renders/AS155GWDL-front.png",
+   "bytes": 315387,
+   "sha256": "db1df0b6e951ee35c2a3136b15abf3290caa615e3bc561f6dace21c2706db38a"
+  },
+  {
+   "path": "qa/compare/AS155GWDL-front-compare.jpg",
+   "bytes": 41111,
+   "sha256": "1729cff0553abad7066f18fd759fb3121a9a372163cc782f0f95c4dc74175aa8",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "integration/install_check.py",
+   "bytes": 3903,
+   "sha256": "d580f32d3d69624e8acc5927a2d6e4305ed4cf7eba006581c10a83e943c15646",
+   "note": "설치 판정 참고 구현 (Python)"
+  }
+ ],
+ "source_package": "HouseTwin-LG-AirPurifier-AERO-BOOSTER-source-v01.zip (편집 원본, 웹 등록에는 필요 없음)"
+}

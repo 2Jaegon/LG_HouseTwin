@@ -1,0 +1,240 @@
+{
+ "package": "HouseTwin-LG-AirPurifier-HIT-360-web-v01.zip",
+ "version": "v01",
+ "created": "2026-12-07",
+ "family_id": "HIT-360",
+ "sku_count": 4,
+ "glb_count": 1,
+ "skus": [
+  "AS156HWWC.AKOR",
+  "AS186HWWL.AKOR",
+  "AS186HWWA.AKOR",
+  "AS156HWWL.AKOR"
+ ],
+ "outputs": {
+  "HIT-360-floor": [
+   "AS156HWWC.AKOR",
+   "AS186HWWL.AKOR",
+   "AS186HWWA.AKOR",
+   "AS156HWWL.AKOR"
+  ]
+ },
+ "supported": [
+  "SKU별 색·인쇄 variant (KHR_materials_variants, 이름=전체 SKU)",
+  "원점 = bbox 바닥 가운데, m 단위·Y 위·정면 +Z",
+  "공식 치수·설치 규칙 JSON (출처 포함)"
+ ],
+ "verified": {
+  "appearance_90": {
+   "AS156HWWC": 90,
+   "AS186HWWL": 90,
+   "AS186HWWA": 90,
+   "AS156HWWL": 90
+  },
+  "dimension_max_dev_mm": 0.05,
+  "install_tests": "qa/installation-tests.json",
+  "web": "GLB 검사로 대신함(통과) — 같은 설치 방식의 브라우저 로더 검사는 PLUS-2T 에서 통과, 편집기 배치는 미실시"
+ },
+ "not_verified": [
+  "앱 편집기 배치·새로고침 유지",
+  "웹 조명에서의 광택·색 (Blender Cycles 렌더로만 비교)",
+  "index.json 등록(웹개발자 결정)"
+ ],
+ "files": [
+  {
+   "path": "web/HIT-360-floor.glb",
+   "bytes": 694560,
+   "sha256": "9c11614b4c4f342b575ead65914facb811a9a8ac0b85b8fa32260ae1f0624219"
+  },
+  {
+   "path": "metadata/family.json",
+   "bytes": 2290,
+   "sha256": "2f8f2f633cf44439139de4ad454a3d98fd2761a08fb26e1ba08ff65e5e0f1851"
+  },
+  {
+   "path": "metadata/AS156HWWC.json",
+   "bytes": 1345,
+   "sha256": "5cea37941f9b01521da650a7139abbfac098fbccb9008403876c540a4366f46e"
+  },
+  {
+   "path": "metadata/AS186HWWL.json",
+   "bytes": 1345,
+   "sha256": "cd6702cb34db5d1dd83863d50ad6bda3c27e84ddd573e9dda60628389969cf89"
+  },
+  {
+   "path": "metadata/AS186HWWA.json",
+   "bytes": 1345,
+   "sha256": "4ebc6d4db616396fbc4271f0f127475e662c20fb6990d62f8a38262da1c48fc3"
+  },
+  {
+   "path": "metadata/AS156HWWL.json",
+   "bytes": 1345,
+   "sha256": "78e7bfaaca09b3f7ea876047a3df9e39f49b91153a63bcb4b52da219105f7789"
+  },
+  {
+   "path": "metadata/installation/AS156HWWC.json",
+   "bytes": 2321,
+   "sha256": "f3baf0a034918371117348a73539762fa8e9bdd6fdb8785875294c4a5f6b608a"
+  },
+  {
+   "path": "metadata/installation/AS186HWWL.json",
+   "bytes": 2321,
+   "sha256": "6f14203d04f0fa7fe7b2c938860d717ff8d462242645e6d790e22cfe209b075b"
+  },
+  {
+   "path": "metadata/installation/AS186HWWA.json",
+   "bytes": 2321,
+   "sha256": "584d0e03bac261c96e18d1b0eb4533cc0ec589297a8d3f4604333c9821b16594"
+  },
+  {
+   "path": "metadata/installation/AS156HWWL.json",
+   "bytes": 2321,
+   "sha256": "988e996118f44b4d5d13b1c8d4a8b238d05b1f33e0940afa2911367d041a63fc"
+  },
+  {
+   "path": "references/sources.json",
+   "bytes": 9378,
+   "sha256": "e5e30111d31946e6364f2fa0fc3bfff38291f8ae1a3cc8c9052c54b4c8ca683a"
+  },
+  {
+   "path": "integration/housetwin-index-entry.json",
+   "bytes": 2327,
+   "sha256": "adf9dac2586753bdd7ffbed48e578a94d3f7618c26242684a2a33ed002dcadeb"
+  },
+  {
+   "path": "integration/README.md",
+   "bytes": 930,
+   "sha256": "62950d24a0be3f9cc48ff8bece90661d29ba05798145ff700cd6a60d4160b975"
+  },
+  {
+   "path": "integration/WEB-DEVELOPER-KO.md",
+   "bytes": 4931,
+   "sha256": "950b17042d1f35bca7a135a66e8dec1dbc0971a9496bb61ceab586991292e864"
+  },
+  {
+   "path": "qa/appearance-score.json",
+   "bytes": 7417,
+   "sha256": "9bff440a2c21ec99692118cd4319b36c8b9d5d833697c2adb18ad7cacc6d1fde"
+  },
+  {
+   "path": "qa/dimension-check.json",
+   "bytes": 1098,
+   "sha256": "eee4830ec73da7c41d5104f2892cd88b3ae083576930ff3f22cdce0f766ba6c8"
+  },
+  {
+   "path": "qa/installation-tests.json",
+   "bytes": 15486,
+   "sha256": "0e51c9daf350c67e4ac7f97f43907c8ad608a5ec4dba5f4289d2394967cceb50"
+  },
+  {
+   "path": "qa/glb-inspection.json",
+   "bytes": 7887,
+   "sha256": "87bef44d343f2196fd90c0f9648de5287587bf11a2d6db3282c479979a15fd0f"
+  },
+  {
+   "path": "qa/web-check.json",
+   "bytes": 2309,
+   "sha256": "570a29d934014403d42315ad4ff4b2e333d9c46f6bb5333357cfea3d3e7ff8f9"
+  },
+  {
+   "path": "qa/fusion-reopen.json",
+   "bytes": 1688,
+   "sha256": "f904f220712cc4ba095f477b10152563763041eea29769f445b6f8cb3080a401"
+  },
+  {
+   "path": "qa/renders/AS156HWWC-front.png",
+   "bytes": 448708,
+   "sha256": "c44dabd4741872af589a5a40de4a45de4dd1ea333785f64134f576c7d6199ff9"
+  },
+  {
+   "path": "qa/renders/AS156HWWC-top.png",
+   "bytes": 346704,
+   "sha256": "95c68ed309164e80918a5762839133a821f2d02dd7071a6b67174b82b561b673"
+  },
+  {
+   "path": "qa/renders/AS186HWWL-front.png",
+   "bytes": 450173,
+   "sha256": "5a0866732a102162dc9556c3b77102d955ece2b1ee02efffb3d7b96079d29b4d"
+  },
+  {
+   "path": "qa/renders/AS186HWWL-top.png",
+   "bytes": 346141,
+   "sha256": "d8f5e7bf1775781a7585265243e017f06d7ada8d84899d93dfc4a09b719128c0"
+  },
+  {
+   "path": "qa/renders/AS186HWWA-front.png",
+   "bytes": 448708,
+   "sha256": "1daba8eb7af3895fe489f49d426e7b1266d244a95ce3a66cb10c28abde52cff6"
+  },
+  {
+   "path": "qa/renders/AS186HWWA-top.png",
+   "bytes": 346704,
+   "sha256": "7e57c2159d1479e27a7d51d988f9e301634ba80ab8f45c3d2143fa69240ee553"
+  },
+  {
+   "path": "qa/renders/AS156HWWL-front.png",
+   "bytes": 450173,
+   "sha256": "d0cbd1c0825f75fd6175cad032b03a61388ee7e3cb2ef762c47a326773a2f9dc"
+  },
+  {
+   "path": "qa/renders/AS156HWWL-top.png",
+   "bytes": 346141,
+   "sha256": "78db0e575c3e40b23fb8560eeba223e3332d0ba840842d88a4b67fff5e2c9dd7"
+  },
+  {
+   "path": "qa/compare/AS156HWWC-front-compare.jpg",
+   "bytes": 81190,
+   "sha256": "0b4ef6323f9be970605c6317743d57c1a66bc6c821442d5e41f9697b9923f35f",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/AS156HWWC-top-compare.jpg",
+   "bytes": 54315,
+   "sha256": "649825b40f8bf5b2d92da6f84a8ad496c1518ddaffbf09f8ea07cb037acc4dca",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/AS156HWWL-front-compare.jpg",
+   "bytes": 81571,
+   "sha256": "640a679dc403c4757ec3ed4c7bf9b8d5942a628bb14783b3042abbec20b8c7b3",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/AS156HWWL-top-compare.jpg",
+   "bytes": 53535,
+   "sha256": "f9f460d948c09e2e9505fe6d85a828f0d03eeee973984dce91f8fe6d58d15c87",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/AS186HWWA-front-compare.jpg",
+   "bytes": 81223,
+   "sha256": "31458fdabb4a6d89827de01a1b02a720d291bc6e8e3e00cb74a2531cd3962b52",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/AS186HWWA-top-compare.jpg",
+   "bytes": 54332,
+   "sha256": "b0d0e47a52cab1f000aad3bd6ac089afa72a77c789a199b6930b5153b5d1b7af",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/AS186HWWL-front-compare.jpg",
+   "bytes": 81597,
+   "sha256": "9e8aa00e07303ea460fef04e85ebf096bafabe97068d2ad993232d7b456d0279",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/AS186HWWL-top-compare.jpg",
+   "bytes": 53497,
+   "sha256": "d4c1f5289f2f4950e07069cf82a4ee08281bbeb930335f0f8cef711c6a7d56ef",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "integration/install_check.py",
+   "bytes": 3903,
+   "sha256": "d580f32d3d69624e8acc5927a2d6e4305ed4cf7eba006581c10a83e943c15646",
+   "note": "설치 판정 참고 구현 (Python)"
+  }
+ ],
+ "source_package": "HouseTwin-LG-AirPurifier-HIT-360-source-v01.zip (편집 원본, 웹 등록에는 필요 없음)"
+}

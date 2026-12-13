@@ -1,0 +1,31 @@
+{
+ "HouseTwin-LG-TV-86MRGB83-web-v01.zip": {
+  "files": 37,
+  "bytes": 2647875,
+  "absolute_path_hits": []
+ },
+ "HouseTwin-LG-TV-86MRGB83-source-v01.zip": {
+  "files": 24,
+  "bytes": 961585,
+  "absolute_path_hits": []
+ },
+ "web_checks": {
+  "manifest_sha256_mismatch": [],
+  "glbs": {
+   "86MRGB83-stand": {
+    "external_uris": [],
+    "variants": [
+     "86MRGB83BES.AKRG"
+    ]
+   },
+   "86MRGB83-wall": {
+    "external_uris": [],
+    "variants": [
+     "86MRGB83BEW.AKRG"
+    ]
+   }
+  },
+  "index_entry_files_exist": true,
+  "index_variants_in_glb": true
+ }
+}

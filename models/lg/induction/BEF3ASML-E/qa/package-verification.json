@@ -1,0 +1,21 @@
+{
+ "HouseTwin-LG-Induction-BEF3ASML-E-web-v01.zip": {
+  "files": 30,
+  "bytes": 1720805,
+  "absolute_path_hits": []
+ },
+ "HouseTwin-LG-Induction-BEF3ASML-E-source-v01.zip": {
+  "files": 19,
+  "bytes": 577867,
+  "absolute_path_hits": []
+ },
+ "web_checks": {
+  "manifest_sha256_mismatch": [],
+  "glb_external_uris": [],
+  "variants": [
+   "BEF3ASMLE.AKOR",
+   "BEF3ASMLOE.AKOR"
+  ],
+  "index_entry_files_exist": true
+ }
+}

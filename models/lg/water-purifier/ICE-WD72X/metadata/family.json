@@ -1,0 +1,104 @@
+{
+ "family_id": "ICE-WD72X",
+ "category": "water-purifier",
+ "version": "v01",
+ "install": "desk",
+ "shared_geometry": "SKU 3개, GLB 2개. 같은 L자 몸체(머리가 아래 몸체보다 93.5 mm 앞으로), 오목부 뒤판, 출수 링·출수구, 받침, 발 4개, 옆 통풍구(데칼). ICE-WD72X-cover 에만 얼음 출수 가이드 판",
+ "grouping_evidence": "세 SKU 사양표 크기 같음 240 x 465 x 497, 설치가이드 냉동얼음정수기 그림(WD721RH)과 같음. 정면 사진에서 WD723RH 만 출수 가이드 판이 없어 GLB 를 나눔. 화면 크기·뒤판 골·색은 variant(재질·데칼)",
+ "outputs": [
+  {
+   "id": "ICE-WD72X-nocover",
+   "install": "desk",
+   "install_ko": "데스크형(카운터 위)",
+   "glb": "web/ICE-WD72X-nocover.glb",
+   "glb_sha256": "afeb578b6439181ccfdc7fa4f15563f58f12a341b81a4fed193f74be0811887d",
+   "bytes": 438404,
+   "size_mm_glb": {
+    "x_w": 240.0,
+    "y_h": 465.0,
+    "z_d": 497.0
+   },
+   "bbox_mm": {
+    "w": 240,
+    "h": 465,
+    "d": 497
+   },
+   "bbox_basis": "폭 240·높이 465·깊이 497 모두 사양표(설치가이드 그림과 같음). 깊이는 받침 앞 끝~뒷면",
+   "parts": {
+    "Body": "WD723RH.AKOR__body",
+    "Feet": "wp_feet",
+    "FrontPrint": "wp_print_front_small",
+    "PanelRibs": "wp_print_ribs_rose",
+    "RecessPanel": "WD723RH.AKOR__recess",
+    "Ring": "wp_ring",
+    "Spout": "wp_nozzle",
+    "Tray": "WD723RH.AKOR__body",
+    "TrayHole": "wp_print_tray_hole",
+    "VentsL": "wp_print_vents_l",
+    "VentsR": "wp_print_vents_r"
+   },
+   "variants": [
+    {
+     "index": 0,
+     "name": "WD723RH.AKOR",
+     "sku": "WD723RH",
+     "metadata": "metadata/WD723RH.json"
+    }
+   ]
+  },
+  {
+   "id": "ICE-WD72X-cover",
+   "install": "desk",
+   "install_ko": "데스크형(카운터 위)",
+   "glb": "web/ICE-WD72X-cover.glb",
+   "glb_sha256": "0d2bfec3a0bd0416698f95194c570253c9ad54c16a7f09887f0a12b0e34f0451",
+   "bytes": 502920,
+   "size_mm_glb": {
+    "x_w": 240.0,
+    "y_h": 465.0,
+    "z_d": 497.0
+   },
+   "bbox_mm": {
+    "w": 240,
+    "h": 465,
+    "d": 497
+   },
+   "bbox_basis": "폭 240·높이 465·깊이 497 모두 사양표(설치가이드 그림과 같음). 깊이는 받침 앞 끝~뒷면",
+   "parts": {
+    "Body": "WD724RE.AKOR__body",
+    "Cover": "wp_cover",
+    "Feet": "wp_feet",
+    "FrontPrint": "wp_print_front_wide",
+    "PanelRibs": "wp_print_ribs_grey",
+    "RecessPanel": "WD724RE.AKOR__recess",
+    "Ring": "wp_ring",
+    "Spout": "wp_nozzle",
+    "Tray": "WD724RE.AKOR__body",
+    "TrayHole": "wp_print_tray_hole",
+    "VentsL": "wp_print_vents_l",
+    "VentsR": "wp_print_vents_r"
+   },
+   "variants": [
+    {
+     "index": 0,
+     "name": "WD724RE.AKOR",
+     "sku": "WD724RE",
+     "metadata": "metadata/WD724RE.json"
+    },
+    {
+     "index": 1,
+     "name": "WD721RE.AKOR",
+     "sku": "WD721RE",
+     "metadata": "metadata/WD721RE.json"
+    }
+   ]
+  }
+ ],
+ "color_roles": [
+  "body",
+  "recess"
+ ],
+ "origin": "원점 = bbox 바닥 가운데(발 밑면 y=0, x 가운데, 깊이 497 의 가운데 z=0). 뒷면 z = -248.5, 오목부 뒤판 z = +155, 머리 앞면·받침 앞 끝 z = +248.5 mm",
+ "axes": "m, Y 위, 정면 +Z, 배율 1",
+ "loader_note": "HouseTwin viewer.js loadVariant 가 index.json 의 variant(=전체 SKU) 이름으로 KHR_materials_variants 를 고른다 (qa/web-check.json)"
+}

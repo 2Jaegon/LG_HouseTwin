@@ -1,0 +1,28 @@
+{
+ "AERO-CATTOWER-floor|AS065CWHA_m01": {
+  "view": "front",
+  "photo": "AS065CWHA_large-m01.jpg",
+  "image_px": 1500,
+  "az_deg": 0.302,
+  "el_deg": 12.124,
+  "dist_mm": 3637.1,
+  "lens_mm": 119.032,
+  "shift_x": 0.00482,
+  "shift_y": -0.0207,
+  "max_err_px": 40.5,
+  "median_err_px": 9.1
+ },
+ "AERO-CATTOWER-floor|AS065CWHA_m04": {
+  "view": "side",
+  "photo": "AS065CWHA_large-m04.jpg",
+  "image_px": 1500,
+  "az_deg": -88.26,
+  "el_deg": 3.581,
+  "dist_mm": 5916.9,
+  "lens_mm": 207.362,
+  "shift_x": 0.00168,
+  "shift_y": -0.00695,
+  "max_err_px": 165.4,
+  "median_err_px": 4.1
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "rubric": {
+  "silhouette": 25,
+  "parts": 20,
+  "color": 20,
+  "print": 15,
+  "details": 10,
+  "shading": 10
+ },
+ "scorer": "Claude (AI) 눈 비교 + 같은 카메라 실루엣 차이(XOR). 사람이 한 번 더 봐 주는 것을 권함",
+ "meaning": "외관 비교 점수이며 실물 치수·설치 정확도가 아니다",
+ "render": "최종 GLB 를 Blender Cycles 로 다시 불러와 공식 사진마다 맞춘 핀홀 카메라(metadata/photo-cameras.json)로 렌더 (tools/modeling/air-purifier/blender_render_qa.py)",
+ "skus": {
+  "AS356LSAA": {
+   "photos": {
+    "front": "AS356LSAA_AS356LSAA_f01_2g.jpg"
+   },
+   "renders": [
+    "qa/renders/AS356LSAA-front.png"
+   ],
+   "compare_images": [
+    "qa/compare/AS356LSAA-front-compare.jpg (전달 ZIP 에만, 공식 사진 포함)"
+   ],
+   "silhouette_xor_percent": {
+    "front": 0.6
+   },
+   "note": null,
+   "items": {
+    "silhouette": {
+     "score": 23,
+     "max": 25,
+     "reason": "XOR 정면 0.6 %. 넓은 트랙 모양 판형 몸체·위 띠·은색 다리 위치 맞음. 정면 사진 한 장만 비교(옆·뒤는 눈으로 대조)"
+    },
+    "parts": {
+     "score": 18,
+     "max": 20,
+     "reason": "위 띠·타공 앞 커버(양끝 감쌈)·민무늬 뒤 몸체·윗면 배출구(그릴·닫힌 풍향 조절기)·하단 스탠드 2개 있음. 뒷면 손잡이 홈·벽걸이 결합부 커버·전원선 수납함은 없음"
+    },
+    "color": {
+     "score": 18,
+     "max": 20,
+     "reason": "띠 233/228/222(사진 231/224/220), 커버 평균 174(사진 175), 다리 236(사진 236)"
+    },
+    "print": {
+     "score": 13,
+     "max": 15,
+     "reason": "네모 타공(둘레 155 칸), 띠 이음선, LG 로고·상태표시부 막대(꺼진 상태, 단순화)"
+    },
+    "details": {
+     "score": 9,
+     "max": 10,
+     "reason": "양끝 반원에서 구멍이 좁아짐, 몸체 밑 둥근 모서리, 다리 위 꺾임 있음. 구멍 깊이는 텍스처"
+    },
+    "shading": {
+     "score": 9,
+     "max": 10,
+     "reason": "흰 배경 스튜디오 조명과 비슷"
+    }
+   },
+   "total": 90,
+   "pass_90": true
+  }
+ }
+}

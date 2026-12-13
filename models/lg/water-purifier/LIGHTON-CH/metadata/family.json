@@ -1,0 +1,50 @@
+{
+ "family_id": "LIGHTON-CH",
+ "category": "water-purifier",
+ "version": "v01",
+ "install": "desk",
+ "shared_geometry": "SKU 1개(WD520MH). 흰 몸체·출수 큐브·크롬 노즐·밑 띠·발 4개, 윗면 LCD·버튼 인쇄, 앞면 LG",
+ "grouping_evidence": "라이트온 냉온정 132×363×425 (LIGHTON-S 보다 깊고 높아 새로 측정). 같은 모양 색상 카드 WD520MC·WD520MN 은 이번 대상 밖",
+ "outputs": [
+  {
+   "id": "LIGHTON-CH-desk",
+   "install": "desk",
+   "install_ko": "데스크형(카운터 위)",
+   "glb": "web/LIGHTON-CH-desk.glb",
+   "glb_sha256": "4227c870a7a674c8c94dd3feffd99088282be2050445e5e1322f2bced1796f13",
+   "bytes": 348080,
+   "size_mm_glb": {
+    "x_w": 132.0,
+    "y_h": 363.0,
+    "z_d": 425.0
+   },
+   "bbox_mm": {
+    "w": 132,
+    "h": 363,
+    "d": 425
+   },
+   "bbox_basis": "폭 132·높이 363·깊이 425 모두 사양표. 깊이 425 는 출수 큐브 포함으로 읽음(사진 비례, 해석 추정). 본체 깊이 363 = 425 - 큐브 돌출 62(사진 추정)",
+   "parts": {
+    "Body": "wp_body_white",
+    "Feet": "wp_feet",
+    "FrontLogo": "wp_print_front_logo",
+    "Nozzle": "wp_nozzle",
+    "Outlet": "wp_outlet_white",
+    "Plinth": "wp_plinth",
+    "TopPrint": "wp_print_top"
+   },
+   "variants": [
+    {
+     "index": 0,
+     "name": "WD520MH.AKOR",
+     "sku": "WD520MH",
+     "metadata": "metadata/WD520MH.json"
+    }
+   ]
+  }
+ ],
+ "color_roles": [],
+ "origin": "원점 = bbox 바닥 가운데(발 밑면 y=0, x 가운데, 깊이 425 의 가운데 z=0). 본체 뒷면 z = -212.5, 본체 앞면 z = +150.5, 출수 큐브 앞면 z = +212.5 mm",
+ "axes": "m, Y 위, 정면 +Z, 배율 1",
+ "loader_note": "HouseTwin viewer.js loadVariant 가 index.json 의 variant(=전체 SKU) 이름으로 KHR_materials_variants 를 고른다 (qa/web-check.json)"
+}

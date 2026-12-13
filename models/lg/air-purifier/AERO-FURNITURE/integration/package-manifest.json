@@ -1,0 +1,124 @@
+{
+ "package": "HouseTwin-LG-AirPurifier-AERO-FURNITURE-web-v01.zip",
+ "version": "v01",
+ "created": "2026-12-07",
+ "family_id": "AERO-FURNITURE",
+ "sku_count": 1,
+ "glb_count": 1,
+ "skus": [
+  "AS065PWHA.AKOR"
+ ],
+ "outputs": {
+  "AERO-FURNITURE-floor": [
+   "AS065PWHA.AKOR"
+  ]
+ },
+ "supported": [
+  "SKU별 색·인쇄 variant (KHR_materials_variants, 이름=전체 SKU)",
+  "원점 = bbox 바닥 가운데, m 단위·Y 위·정면 +Z",
+  "공식 치수·설치 규칙 JSON (출처 포함)"
+ ],
+ "verified": {
+  "appearance_90": {
+   "AS065PWHA": 90
+  },
+  "dimension_max_dev_mm": 0.02,
+  "install_tests": "qa/installation-tests.json",
+  "web": "GLB 검사로 대신함(통과) — 같은 설치 방식의 브라우저 로더 검사는 PLUS-2T 에서 통과, 편집기 배치는 미실시"
+ },
+ "not_verified": [
+  "앱 편집기 배치·새로고침 유지",
+  "웹 조명에서의 광택·색 (Blender Cycles 렌더로만 비교)",
+  "index.json 등록(웹개발자 결정)"
+ ],
+ "files": [
+  {
+   "path": "web/AERO-FURNITURE-floor.glb",
+   "bytes": 1070620,
+   "sha256": "ad013b901f99de1a036c2eaa48f5b050f70e0987a406da4abc700b547a9606d6"
+  },
+  {
+   "path": "metadata/family.json",
+   "bytes": 1822,
+   "sha256": "1b68b5405ae4dd77f81b54ed0c52251426d76b086fc0a1f10a3966a2287372e1"
+  },
+  {
+   "path": "metadata/AS065PWHA.json",
+   "bytes": 1527,
+   "sha256": "5c5472141192c6333c338c7267048b127a612e3e8670e0daf9514bda825c69db"
+  },
+  {
+   "path": "metadata/installation/AS065PWHA.json",
+   "bytes": 2324,
+   "sha256": "3782ac46f55433cf96e0c8071bc01513d7502040bc95a46581234ff304ec80ed"
+  },
+  {
+   "path": "references/sources.json",
+   "bytes": 4158,
+   "sha256": "98295ca6c720233ba2837871e0223ab88f99202a0931e8607e3df330ab8b8f95"
+  },
+  {
+   "path": "integration/housetwin-index-entry.json",
+   "bytes": 736,
+   "sha256": "6265d9506e526135bebc51e992f7d8a80355e21503171a499133a5936ab9c743"
+  },
+  {
+   "path": "integration/README.md",
+   "bytes": 913,
+   "sha256": "3da5919c5a8aa08e115026acb493e039d140dfb9a91a66838b80e92dd0b4587b"
+  },
+  {
+   "path": "integration/WEB-DEVELOPER-KO.md",
+   "bytes": 4163,
+   "sha256": "26b15128039a516b8f67312a10a418c7293727971c763bbd50a6a61e93d688d1"
+  },
+  {
+   "path": "qa/appearance-score.json",
+   "bytes": 2115,
+   "sha256": "95c886a87afd326a01e8bb8cbcdd15947146c36b54753c7c9baa7e9b6031dfbc"
+  },
+  {
+   "path": "qa/dimension-check.json",
+   "bytes": 1345,
+   "sha256": "776a8f27de12ecd428c8f56676cac69632a797927982df92fa518a1301d293fa"
+  },
+  {
+   "path": "qa/installation-tests.json",
+   "bytes": 4468,
+   "sha256": "568b67988078a401e314d1d364b8d56b9bad9d85053dc2da47f6010142d0cb1f"
+  },
+  {
+   "path": "qa/glb-inspection.json",
+   "bytes": 5315,
+   "sha256": "d95fc6b11291751d613b69a0584dc8e61e8253af1e009fd55948652459936079"
+  },
+  {
+   "path": "qa/web-check.json",
+   "bytes": 2050,
+   "sha256": "0e384f8f36b9c5fd07b3b43781b991011f54ce0685e270bed32fdf6f47bcc5b8"
+  },
+  {
+   "path": "qa/fusion-reopen.json",
+   "bytes": 1671,
+   "sha256": "003876af6a10d09bb5f5e8a5d55c4234b3612db735be4ec083e80a1e20ce0790"
+  },
+  {
+   "path": "qa/renders/AS065PWHA-front.png",
+   "bytes": 335476,
+   "sha256": "b813e614f4e092c56dac0b6c9e87e9d2cd746707f97dd6d0453bcfa8cc879254"
+  },
+  {
+   "path": "qa/compare/AS065PWHA-front-compare.jpg",
+   "bytes": 48931,
+   "sha256": "31dba7383af335366c1a0ea14ee0a943f1efe08e059befab0272d35f250e8282",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "integration/install_check.py",
+   "bytes": 3903,
+   "sha256": "d580f32d3d69624e8acc5927a2d6e4305ed4cf7eba006581c10a83e943c15646",
+   "note": "설치 판정 참고 구현 (Python)"
+  }
+ ],
+ "source_package": "HouseTwin-LG-AirPurifier-AERO-FURNITURE-source-v01.zip (편집 원본, 웹 등록에는 필요 없음)"
+}

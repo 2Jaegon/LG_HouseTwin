@@ -1,0 +1,689 @@
+{
+ "BUILTIN-DUAL-WU9X3-body": {
+  "file": "BUILTIN-DUAL-WU9X3-body.glb",
+  "bytes": 144252,
+  "sha256": "04c4bf54cb86e2e8beaf3b95ac11be7f213e157bfae63de5ce944b5ebe8ccbba",
+  "extensionsUsed": [
+   "KHR_materials_variants"
+  ],
+  "variants": [
+   "WU923AS.AKOR",
+   "WU923ACB.AKOR",
+   "WU823AS.AKOR"
+  ],
+  "materials": [
+   {
+    "name": "wp_print_body_lg",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "wp_cap_black",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.005181516520678997,
+     0.005181516520678997,
+     0.006048833020031452,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "wp_plinth_grey",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.6104955673217773,
+     0.6104955673217773,
+     0.6239603757858276,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "wp_shell_silver",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.37123769521713257,
+     0.38132601976394653,
+     0.4019777774810791,
+     1
+    ],
+    "textured": false
+   }
+  ],
+  "images": [
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   }
+  ],
+  "nodes": [
+   {
+    "name": "BodyLG",
+    "primitives": [
+     {
+      "material": "wp_print_body_lg",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -46.0,
+      357.0,
+      205.0
+     ],
+     "max": [
+      -22.0,
+      365.0,
+      205.0
+     ]
+    }
+   },
+   {
+    "name": "Cap",
+    "primitives": [
+     {
+      "material": "wp_cap_black",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -85.0,
+      392.0,
+      -205.0
+     ],
+     "max": [
+      85.0,
+      420.0,
+      205.0
+     ]
+    }
+   },
+   {
+    "name": "Plinth",
+    "primitives": [
+     {
+      "material": "wp_plinth_grey",
+      "variant_mappings": [
+       {
+        "material": "wp_plinth_grey",
+        "variants": [
+         "WU923AS.AKOR"
+        ]
+       },
+       {
+        "material": "wp_plinth_grey",
+        "variants": [
+         "WU923ACB.AKOR"
+        ]
+       },
+       {
+        "material": "wp_plinth_grey",
+        "variants": [
+         "WU823AS.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -77.0,
+      0,
+      -197.0
+     ],
+     "max": [
+      77.0,
+      25.0,
+      197.0
+     ]
+    }
+   },
+   {
+    "name": "Shell",
+    "primitives": [
+     {
+      "material": "wp_shell_silver",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -84.95,
+      25.0,
+      -204.95
+     ],
+     "max": [
+      84.95,
+      392.0,
+      204.95
+     ]
+    }
+   }
+  ],
+  "bbox_m": {
+   "min": [
+    -0.085,
+    0,
+    -0.205
+   ],
+   "max": [
+    0.085,
+    0.42,
+    0.205
+   ]
+  },
+  "size_mm": {
+   "x_w": 170.0,
+   "y_h": 420.0,
+   "z_d": 410.0
+  },
+  "cameras": 0,
+  "lights": 0,
+  "warnings": [],
+  "variant_check": {
+   "expected": [
+    "WU923AS.AKOR",
+    "WU923ACB.AKOR",
+    "WU823AS.AKOR"
+   ],
+   "names_and_order_match": true,
+   "index_of": {
+    "WU923AS.AKOR": 0,
+    "WU923ACB.AKOR": 1,
+    "WU823AS.AKOR": 2
+   },
+   "every_variant_has_mapping": true,
+   "material_per_variant": {
+    "WU923AS.AKOR": [
+     "wp_plinth_grey"
+    ],
+    "WU923ACB.AKOR": [
+     "wp_plinth_grey"
+    ],
+    "WU823AS.AKOR": [
+     "wp_plinth_grey"
+    ]
+   }
+  }
+ },
+ "BUILTIN-DUAL-WU9X3-faucet": {
+  "file": "BUILTIN-DUAL-WU9X3-faucet.glb",
+  "bytes": 418396,
+  "sha256": "2387b694333ba289854717313ec790157c915df113e2d59d8cc5d0f7a5d5d505",
+  "extensionsUsed": [
+   "KHR_materials_variants"
+  ],
+  "variants": [
+   "WU923AS.AKOR",
+   "WU923ACB.AKOR",
+   "WU823AS.AKOR"
+  ],
+  "materials": [
+   {
+    "name": "WU923AS.AKOR__faucet",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.5028864741325378,
+     0.5028864741325378,
+     0.4969329833984375,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "WU923ACB.AKOR__faucet",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.7454041838645935,
+     0.7230551242828369,
+     0.68668532371521,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "WU823AS.AKOR__faucet",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.5028864741325378,
+     0.5028864741325378,
+     0.4969329833984375,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "wp_nozzle",
+    "alphaMode": "OPAQUE",
+    "baseColorFactor": [
+     0.2622506618499756,
+     0.27049779891967773,
+     0.28744083642959595,
+     1
+    ],
+    "textured": false
+   },
+   {
+    "name": "wp_print_lower_sil",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "wp_print_lower_bei",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "wp_print_thinq_sil",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "wp_print_thinq_bei",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "wp_print_top_wu923as",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "wp_print_top_wu923acb",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   },
+   {
+    "name": "wp_print_top_wu823as",
+    "alphaMode": "MASK",
+    "baseColorFactor": null,
+    "textured": true
+   }
+  ],
+  "images": [
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   },
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   },
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   },
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   },
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   },
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   },
+   {
+    "mimeType": "image/png",
+    "embedded": true,
+    "uri": null
+   }
+  ],
+  "nodes": [
+   {
+    "name": "Column",
+    "primitives": [
+     {
+      "material": "WU923AS.AKOR__faucet",
+      "variant_mappings": [
+       {
+        "material": "WU923AS.AKOR__faucet",
+        "variants": [
+         "WU923AS.AKOR"
+        ]
+       },
+       {
+        "material": "WU923ACB.AKOR__faucet",
+        "variants": [
+         "WU923ACB.AKOR"
+        ]
+       },
+       {
+        "material": "WU823AS.AKOR__faucet",
+        "variants": [
+         "WU823AS.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -24.0,
+      0,
+      -94.0
+     ],
+     "max": [
+      23.99,
+      232.0,
+      -46.0
+     ]
+    }
+   },
+   {
+    "name": "Head",
+    "primitives": [
+     {
+      "material": "WU923AS.AKOR__faucet",
+      "variant_mappings": [
+       {
+        "material": "WU923AS.AKOR__faucet",
+        "variants": [
+         "WU923AS.AKOR"
+        ]
+       },
+       {
+        "material": "WU923ACB.AKOR__faucet",
+        "variants": [
+         "WU923ACB.AKOR"
+        ]
+       },
+       {
+        "material": "WU823AS.AKOR__faucet",
+        "variants": [
+         "WU823AS.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -24.0,
+      230.0,
+      -94.0
+     ],
+     "max": [
+      24.0,
+      263.95,
+      94.0
+     ]
+    }
+   },
+   {
+    "name": "Nozzle",
+    "primitives": [
+     {
+      "material": "wp_nozzle",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -7.0,
+      215.0,
+      70.0
+     ],
+     "max": [
+      7.0,
+      231.0,
+      84.0
+     ]
+    }
+   },
+   {
+    "name": "SwingArm",
+    "primitives": [
+     {
+      "material": "WU923AS.AKOR__faucet",
+      "variant_mappings": [
+       {
+        "material": "WU923AS.AKOR__faucet",
+        "variants": [
+         "WU923AS.AKOR"
+        ]
+       },
+       {
+        "material": "WU923ACB.AKOR__faucet",
+        "variants": [
+         "WU923ACB.AKOR"
+        ]
+       },
+       {
+        "material": "WU823AS.AKOR__faucet",
+        "variants": [
+         "WU823AS.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -24.0,
+      166.0,
+      -94.0
+     ],
+     "max": [
+      24.0,
+      192.95,
+      67.0
+     ]
+    }
+   },
+   {
+    "name": "SwingNozzle",
+    "primitives": [
+     {
+      "material": "wp_nozzle",
+      "variant_mappings": []
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -7.0,
+      151.0,
+      46.0
+     ],
+     "max": [
+      7.0,
+      167.0,
+      60.0
+     ]
+    }
+   },
+   {
+    "name": "SwingPrint",
+    "primitives": [
+     {
+      "material": "wp_print_lower_sil",
+      "variant_mappings": [
+       {
+        "material": "wp_print_lower_sil",
+        "variants": [
+         "WU923AS.AKOR"
+        ]
+       },
+       {
+        "material": "wp_print_lower_bei",
+        "variants": [
+         "WU923ACB.AKOR"
+        ]
+       },
+       {
+        "material": "wp_print_lower_sil",
+        "variants": [
+         "WU823AS.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -24.0,
+      193.0,
+      37.0
+     ],
+     "max": [
+      24.0,
+      193.0,
+      67.0
+     ]
+    }
+   },
+   {
+    "name": "ThinQPrint",
+    "primitives": [
+     {
+      "material": "wp_print_thinq_sil",
+      "variant_mappings": [
+       {
+        "material": "wp_print_thinq_sil",
+        "variants": [
+         "WU923AS.AKOR"
+        ]
+       },
+       {
+        "material": "wp_print_thinq_bei",
+        "variants": [
+         "WU923ACB.AKOR"
+        ]
+       },
+       {
+        "material": "wp_print_thinq_sil",
+        "variants": [
+         "WU823AS.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -7.0,
+      82.5,
+      -45.95
+     ],
+     "max": [
+      7.0,
+      87.5,
+      -45.95
+     ]
+    }
+   },
+   {
+    "name": "TopPrint",
+    "primitives": [
+     {
+      "material": "wp_print_top_wu923as",
+      "variant_mappings": [
+       {
+        "material": "wp_print_top_wu923as",
+        "variants": [
+         "WU923AS.AKOR"
+        ]
+       },
+       {
+        "material": "wp_print_top_wu923acb",
+        "variants": [
+         "WU923ACB.AKOR"
+        ]
+       },
+       {
+        "material": "wp_print_top_wu823as",
+        "variants": [
+         "WU823AS.AKOR"
+        ]
+       }
+      ]
+     }
+    ],
+    "bbox_mm": {
+     "min": [
+      -24.0,
+      264.0,
+      -94.0
+     ],
+     "max": [
+      24.0,
+      264.0,
+      94.0
+     ]
+    }
+   }
+  ],
+  "bbox_m": {
+   "min": [
+    -0.024,
+    0,
+    -0.094
+   ],
+   "max": [
+    0.024,
+    0.264,
+    0.094
+   ]
+  },
+  "size_mm": {
+   "x_w": 48.0,
+   "y_h": 264.0,
+   "z_d": 188.0
+  },
+  "cameras": 0,
+  "lights": 0,
+  "warnings": [],
+  "variant_check": {
+   "expected": [
+    "WU923AS.AKOR",
+    "WU923ACB.AKOR",
+    "WU823AS.AKOR"
+   ],
+   "names_and_order_match": true,
+   "index_of": {
+    "WU923AS.AKOR": 0,
+    "WU923ACB.AKOR": 1,
+    "WU823AS.AKOR": 2
+   },
+   "every_variant_has_mapping": true,
+   "material_per_variant": {
+    "WU923AS.AKOR": [
+     "WU923AS.AKOR__faucet",
+     "wp_print_lower_sil",
+     "wp_print_thinq_sil",
+     "wp_print_top_wu923as"
+    ],
+    "WU923ACB.AKOR": [
+     "WU923ACB.AKOR__faucet",
+     "wp_print_lower_bei",
+     "wp_print_thinq_bei",
+     "wp_print_top_wu923acb"
+    ],
+    "WU823AS.AKOR": [
+     "WU823AS.AKOR__faucet",
+     "wp_print_lower_sil",
+     "wp_print_thinq_sil",
+     "wp_print_top_wu823as"
+    ]
+   }
+  }
+ }
+}

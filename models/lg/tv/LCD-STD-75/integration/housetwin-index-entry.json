@@ -1,0 +1,85 @@
+{
+ "status": "제안 (웹개발자 결정 전). index.json 에 아직 반영하지 않음",
+ "key_policy": "제안: 키 = SKU 코드(접미 .AKRG 뺀 것). 지금 index.json 키는 model_name(…NA/…EA)인데 스탠드형·벽걸이형 model_name 이 같아 한 키에 두 GLB 를 둘 수 없음. 웹개발자 결정 사항",
+ "models": {
+  "75NU850BES": {
+   "file": "LCD-STD-75-stand.glb",
+   "variant": "75NU850BES.AKRG",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 1669,
+    "h": 1026,
+    "d": 361
+   }
+  },
+  "75QNED8MBES": {
+   "file": "LCD-STD-75-stand.glb",
+   "variant": "75QNED8MBES.AKRG",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 1669,
+    "h": 1026,
+    "d": 361
+   }
+  },
+  "75NU850BEW": {
+   "file": "LCD-STD-75-wall.glb",
+   "variant": "75NU850BEW.AKRG",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 1669,
+    "h": 963,
+    "d": 72.1
+   }
+  },
+  "75QNED8MBEW": {
+   "file": "LCD-STD-75-wall.glb",
+   "variant": "75QNED8MBEW.AKRG",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 1669,
+    "h": 963,
+    "d": 72.1
+   }
+  },
+  "75QNED65BBW": {
+   "file": "LCD-STD-75-wall.glb",
+   "variant": "75QNED65BBW.AKRG",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 1669,
+    "h": 963,
+    "d": 72.1
+   }
+  }
+ },
+ "model_name_key_clash": {
+  "75NU850BENA": {
+   "skus": [
+    "75NU850BES",
+    "75NU850BEW"
+   ],
+   "note": "같은 model_name 에 스탠드형·벽걸이형 GLB 가 둘 다 있어 model_name 키로는 하나만 둘 수 있다"
+  },
+  "75QNED8MBEA": {
+   "skus": [
+    "75QNED8MBES",
+    "75QNED8MBEW"
+   ],
+   "note": "같은 model_name 에 스탠드형·벽걸이형 GLB 가 둘 다 있어 model_name 키로는 하나만 둘 수 있다"
+  }
+ },
+ "if_model_name_keys_kept": "지금처럼 model_name 키를 쓰면 키당 GLB 하나: 스탠드형(…S)을 기본으로 두고 벽걸이형은 별도 키가 필요하다. 결정은 웹개발자",
+ "existing_untouched": {
+  "75QNED65BBA": {
+   "file": "QNED75-65B-b29-8fcc61.glb",
+   "variant": "75QNED65BBS.AKRG",
+   "note": "기존 스탠드형 항목. 75QNED65BNA 와 파일 공유라 지우지 않는다. 이번 대상은 벽걸이 75QNED65BBW 뿐이라 이 항목은 바꾸지 않는다"
+  }
+ },
+ "target": "apps/web/models/products/index.json 의 models 에 위 키만 더한다. index.json 전체를 바꾸지 않는다",
+ "glb_copy_to": [
+  "apps/web/models/products/LCD-STD-75-stand.glb",
+  "apps/web/models/products/LCD-STD-75-wall.glb"
+ ]
+}

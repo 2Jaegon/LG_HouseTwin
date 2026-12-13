@@ -1,0 +1,232 @@
+{
+ "package": "HouseTwin-LG-TV-86MRGB83-web-v01.zip",
+ "version": "v01",
+ "created": "2026-12-04",
+ "family_id": "86MRGB83",
+ "sku_count": 2,
+ "glb_count": 2,
+ "skus": [
+  "86MRGB83BES.AKRG",
+  "86MRGB83BEW.AKRG"
+ ],
+ "outputs": {
+  "86MRGB83-stand": [
+   "86MRGB83BES.AKRG"
+  ],
+  "86MRGB83-wall": [
+   "86MRGB83BEW.AKRG"
+  ]
+ },
+ "supported": [
+  "SKU별 로고 variant (KHR_materials_variants, 이름=전체 SKU)",
+  "스탠드형: 바닥(다리 밑면) 원점, 벽걸이형: 본체 아래 원점·뒷면 = 벽",
+  "m 단위·Y 위·정면 +Z",
+  "공식 치수·설치 규칙 JSON (출처·쪽 번호 포함)"
+ ],
+ "verified": {
+  "appearance_90": {
+   "86MRGB83BES": 91,
+   "86MRGB83BEW": 91
+  },
+  "dimension_max_dev_mm": 0.05,
+  "install_tests": "qa/installation-tests.json",
+  "web": "GLB 검사로 대신함(통과) — 브라우저 로더 검사는 그룹 1 LCD-STD-75 에서 스탠드형·벽걸이형 모두 통과, 편집기 배치는 미실시"
+ },
+ "not_verified": [
+  "편집기 배치(스탠드 가구 위·벽걸이 벽 부착)는 프로젝트가 있어야 하는데 프로젝트 생성(_new_project/_rebuild)이 worker.converter 에서 pxr(usd-core)을 import 한다. 로컬 Python 에 usd-core·python-multipart 가 없고, 설치는 다운로드라 사용자 승인이 필요해 멈춤",
+  "벽걸이 거치대 형상·벽 돌출 깊이 (공식 자료 없음)",
+  "index.json 키 규칙 (웹개발자 결정)"
+ ],
+ "files": [
+  {
+   "path": "web/86MRGB83-stand.glb",
+   "bytes": 86032,
+   "sha256": "b4f031d3a97b38aa6bbafd85b5aa8a87e4da507053f2eab679809ef87ccb79f7"
+  },
+  {
+   "path": "web/86MRGB83-wall.glb",
+   "bytes": 45324,
+   "sha256": "27d4e39d75e965ea9d4cb9d5819ab754a72ec178eba35db8f25211dc7c66e092"
+  },
+  {
+   "path": "metadata/family.json",
+   "bytes": 2829,
+   "sha256": "57b8c989134b1e6b312a1662f34f3174c7bed9c85cf82743820d398302335de8"
+  },
+  {
+   "path": "metadata/86MRGB83BES.json",
+   "bytes": 1358,
+   "sha256": "fdeebd4529fadc49a4bbb2f12fa1c699697a00b60b0f2a12f0906ff81952baeb"
+  },
+  {
+   "path": "metadata/86MRGB83BEW.json",
+   "bytes": 1508,
+   "sha256": "802dd06ffb6258967fd4f70ee06e1eb2a937a48cf77f4e77f07c6f822e363c64"
+  },
+  {
+   "path": "metadata/installation/86MRGB83BES.json",
+   "bytes": 2987,
+   "sha256": "5c603decc5e8a06738f5d35cbe06183d330b186c1ab818aa6751097bd606ee81"
+  },
+  {
+   "path": "metadata/installation/86MRGB83BEW.json",
+   "bytes": 3360,
+   "sha256": "70877410308be983cd4e92877a1ac651ef256be130ddf13c8201631f85e28bfa"
+  },
+  {
+   "path": "references/sources.json",
+   "bytes": 2651,
+   "sha256": "a277fa7edb4ce47550e8397a5d1c48a4cd5adafa54ad6705e4853dbc67bcf43a"
+  },
+  {
+   "path": "integration/housetwin-index-entry.json",
+   "bytes": 1454,
+   "sha256": "930e44ae685a41d9e6fe20cb9668509f1cf63f946ef3d9d888b40ddfc60b4bc6"
+  },
+  {
+   "path": "integration/README.md",
+   "bytes": 1043,
+   "sha256": "0ce693854c6da9bed61d8b8805d33c0107948b4d489889e926d4c32ca0c81d39"
+  },
+  {
+   "path": "integration/WEB-DEVELOPER-KO.md",
+   "bytes": 5800,
+   "sha256": "8c2e626b7704dc94f914bdf0b072843d332ba3fdda99826a30381cc2d086b834"
+  },
+  {
+   "path": "qa/appearance-score.json",
+   "bytes": 6036,
+   "sha256": "4a9694e66bf8ea95e0ffe9158f0061f7e9ac70aad25f4124a98169913012822b"
+  },
+  {
+   "path": "qa/dimension-check.json",
+   "bytes": 4298,
+   "sha256": "7622474d926f836d4ad38d17350070c832c70e2d8797f40f546491702989218b"
+  },
+  {
+   "path": "qa/installation-tests.json",
+   "bytes": 15500,
+   "sha256": "e927e0853c7169a7b2ea6d5a9f6cff15eca8f3e425c8892f77a2c640dd1aa552"
+  },
+  {
+   "path": "qa/glb-inspection.json",
+   "bytes": 10388,
+   "sha256": "6d39a22b0f31de6b13559b1f777d5d0a666950c888f46afad56a8890888153c0"
+  },
+  {
+   "path": "qa/web-check.json",
+   "bytes": 4765,
+   "sha256": "9e8b48db32a48896ef857aecfe9dbc60d25126a07da150cc2627ba31f4d7ad57"
+  },
+  {
+   "path": "qa/fusion-reopen.json",
+   "bytes": 4743,
+   "sha256": "df970ce7dd60136af14fce827cdeb8b13165cdd6195b8a12757039d56f06c2a6"
+  },
+  {
+   "path": "qa/renders/86MRGB83BES-front.png",
+   "bytes": 290848,
+   "sha256": "1cd22f28cced64f8436d0661bbfbcf93a3f6dc097e8c1226d6afea1848194fd9"
+  },
+  {
+   "path": "qa/renders/86MRGB83BES-side.png",
+   "bytes": 189109,
+   "sha256": "a509f34594999bdec28804798292295caf322b83aca10937785d59a5db190b4c"
+  },
+  {
+   "path": "qa/renders/86MRGB83BES-back.png",
+   "bytes": 294938,
+   "sha256": "f3f53677354cdb974148b52df9b390668ee6026965b439018fe0e92f2ac8e2ad"
+  },
+  {
+   "path": "qa/renders/86MRGB83BES-oblique.png",
+   "bytes": 343856,
+   "sha256": "ccd6247ac2058fd35e3aca55d2bd68b71535ea475b646384232e2fbbaa4013b6"
+  },
+  {
+   "path": "qa/renders/86MRGB83BES-logo.png",
+   "bytes": 117490,
+   "sha256": "1360a75dea9e467acbb473fb8cd7463fde56f6a9ed019a7883ff374a66937a17"
+  },
+  {
+   "path": "qa/renders/86MRGB83BEW-front.png",
+   "bytes": 287283,
+   "sha256": "4a2b0b160b9772e7aed7eec74af0c39a55e6f766acef7f022bb9260f182ce16e"
+  },
+  {
+   "path": "qa/renders/86MRGB83BEW-side.png",
+   "bytes": 184001,
+   "sha256": "1d928b18c61761342cd07e825c59b79dc1c7f9a3e6f82a02b30113ce6eb46c5c"
+  },
+  {
+   "path": "qa/renders/86MRGB83BEW-back.png",
+   "bytes": 291161,
+   "sha256": "a6d8ad78c3cf7800d218feba313926227cc1e73fc72410931b4837c289efcf9e"
+  },
+  {
+   "path": "qa/renders/86MRGB83BEW-oblique.png",
+   "bytes": 338626,
+   "sha256": "aca08e4f89f57ed74ff1de923371488f2164cfdf9840bd0825f52cc43c9e4285"
+  },
+  {
+   "path": "qa/renders/86MRGB83BEW-logo.png",
+   "bytes": 116982,
+   "sha256": "8f5be20c88e9dc1d3d0023ed4672e0580f4e6b584ede50126d03a24ba4a1d35f"
+  },
+  {
+   "path": "qa/compare/86MRGB83BES-back-compare.jpg",
+   "bytes": 30972,
+   "sha256": "10f69444a7304ba0a6b0f58e1bd363bd94f02aee64652ec756d1332305b99038",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/86MRGB83BES-front-compare.jpg",
+   "bytes": 29937,
+   "sha256": "7eabf690d2e15734b44d1ff851993225a4f81da0ede56287e1f66b3380aee7ea",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/86MRGB83BES-oblique-compare.jpg",
+   "bytes": 33341,
+   "sha256": "5a7c15c01e178f94ec3c2bf69244ab89866d09e5d055c902a36b62a5d8ddb0d7",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/86MRGB83BES-side-compare.jpg",
+   "bytes": 24457,
+   "sha256": "116446631280b0d1d2c1cfa58b5e3a5bf1a82bc98b114e1bac8eb1b653feb393",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/86MRGB83BEW-back-compare.jpg",
+   "bytes": 30627,
+   "sha256": "9e0525ec8aa2a448dd7811c3c90d02226ef22f4029b28b5dc1cb7f8d77828597",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/86MRGB83BEW-front-compare.jpg",
+   "bytes": 29698,
+   "sha256": "984463ced87dda368719456596af7407a96e7fec1754991bb427d8b4012b638b",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/86MRGB83BEW-oblique-compare.jpg",
+   "bytes": 32100,
+   "sha256": "8e62e2ab14bceceeb0036cb59ef899fc8b80dee1a7e451be48aeba1fa4770f37",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/86MRGB83BEW-side-compare.jpg",
+   "bytes": 23382,
+   "sha256": "79c693047ac0ab90b5ae01fd87be30dcfa545402ba091d4a675eac2886974de7",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "integration/install_check.py",
+   "bytes": 5211,
+   "sha256": "23e3f281bf278dadc8a9bb0a232a730572d8991edf7573d5811388a397d79efd",
+   "note": "설치 판정 참고 구현 (Python)"
+  }
+ ],
+ "source_package": "HouseTwin-LG-TV-86MRGB83-source-v01.zip (편집 원본, 웹 등록에는 필요 없음)"
+}

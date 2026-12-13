@@ -1,0 +1,50 @@
+{
+ "family_id": "AERO-FURNITURE",
+ "measured_from": [
+  "qa/fusion-reopen.json (F3D 다시 열기, 출력별)",
+  "qa/glb-inspection.json (최종 GLB accessor)"
+ ],
+ "outputs": {
+  "AERO-FURNITURE-floor": [
+   {
+    "item": "상판 지름 W",
+    "official_mm": 410,
+    "fusion_mm": 410.0,
+    "glb_mm": 409.98,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": -0.02,
+    "source": "사양표 410 x 561 x 410"
+   },
+   {
+    "item": "높이 H",
+    "official_mm": 561,
+    "fusion_mm": 561.0,
+    "glb_mm": 561.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표·설명서 제품 규격"
+   },
+   {
+    "item": "상판 지름 D",
+    "official_mm": 410,
+    "fusion_mm": 410.0,
+    "glb_mm": 410.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 410 x 561 x 410"
+   },
+   {
+    "item": "바닥 받침 지름",
+    "official_mm": 265,
+    "fusion_mm": 265.0,
+    "glb_mm": 264.98,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": -0.02,
+    "source": "설명서 p36 규격 a·b"
+   }
+  ]
+ },
+ "max_abs_dev_mm": 0.02,
+ "max_abs_dev_fusion_mm": 0.0,
+ "note": "외관 점수로 치수 편차를 상쇄하지 않는다. 'all' 은 GLB 전체(인쇄 데칼 판 포함). Fusion 에는 데칼이 없어 데칼이 바깥 면이면 Fusion 값이 0.05 mm 작다"
+}

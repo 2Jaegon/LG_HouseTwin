@@ -1,0 +1,30 @@
+{
+ "checked_at": "2026-11-30",
+ "environment": {
+  "app": "HouseTwin (jiye 브랜치 c76ec12) 를 임시 worktree로 받아 이 PC에서만 실행 (http://localhost:8000). jiye 브랜치에는 커밋하지 않았고 검수 뒤 지움",
+  "three_js": "앱에 포함된 vendor/three (r160) + GLTFLoader + MeshoptDecoder",
+  "changes_made_only_in_temp_copy": ["apps/web/models/products/BEI3AN-E.glb 추가", "apps/web/models/products/index.json 의 BEI3ANHLE·BEI3ANBLE·BEI3ANPLE 세 항목의 file 만 BEI3AN-E.glb 로 교체 (키·variant·layout·bbox_mm 유지)"],
+  "production": "운영 반영 없음"
+ },
+ "editor_checks": {
+  "catalog_select_and_place": {"result": "통과", "detail": "샘플 집(거실과 주방이 이어진 집)의 주방 수납장 위에 API(POST /api/projects/{pid}/placements)로 BEI3ANHLE·BEI3ANPLE 를 나란히 배치. 앱이 조리대 높이 base_m 0.9, size_m [0.58, 0.059, 0.52], yaw 90° 로 저장"},
+  "glb_loaded_by_editor": {"result": "통과", "detail": "새로고침 뒤 편집기가 /models/products/BEI3AN-E.glb 를 요청 (index.json 교체 항목 사용)"},
+  "persist_after_reload": {"result": "통과", "detail": "새로고침 뒤 pl_001 BEI3ANHLE, pl_003 BEI3ANPLE 가 같은 자리·크기·SKU 로 남음. 앱이 자동으로 후드(decor:hood) 2개를 위에 붙임"},
+  "snapshot_save_restore": {"result": "미검수", "detail": "저장본(saves) API는 로그인이 필요해 이번에는 시험하지 않음. 프로젝트 자동 저장·새로고침 복원만 확인"},
+  "visual_in_editor": {"result": "부분", "detail": "위에서 보기에서 앱이 자동으로 단 후드가 인덕션을 가려 화면 눈 확인은 못 함. 아래 같은 페이지 코드 검사로 대신 확인"},
+  "installation_rule_lookup_in_editor": {"result": "미연동", "detail": "앱은 자체 카탈로그(cutout_mm 등) 로 판정하며 metadata/installation/<SKU>.json 을 읽는 코드가 없음. 앱 판정 'conditional' 은 앱 자체 규칙 결과"}
+ },
+ "same_page_loader_check": {
+  "method": "편집기 페이지 안에서 앱의 three(r160)·GLTFLoader 로 viewer.js loadVariant 와 같은 코드를 실행",
+  "results": {
+   "BEI3ANHLE": {"control_material": "BEI3ANHLE.AKOR__control_finish", "control_color": "#ecedea", "size_mm": [580, 59.05, 520], "y_min_mm": -55, "y_max_mm": 4.05, "control_center_z_mm": 221.9},
+   "BEI3ANBLE": {"control_material": "BEI3ANBLE.AKOR__control_finish", "control_color": "#ebe7e4", "size_mm": [580, 59.05, 520], "y_min_mm": -55, "y_max_mm": 4.05, "control_center_z_mm": 221.9},
+   "BEI3ANPLE": {"control_material": "BEI3ANPLE.AKOR__control_finish", "control_color": "#f4e2e2", "size_mm": [580, 59.05, 520], "y_min_mm": -55, "y_max_mm": 4.05, "control_center_z_mm": 221.9}
+  },
+  "two_colors_same_shape": {"result": "통과", "detail": "HLE·PLE 복제본의 조작부 재질 객체가 서로 다름. 위에서 그린 픽셀: HLE 조작부 [211,212,209], PLE 조작부 [218,202,202], 조리부는 둘 다 [220,220,220] (색 번짐 없음)"},
+  "placement_transform": {"result": "통과", "detail": "앱 규칙(base_m 0.9 위 원점, rotation.y = -(yaw-90°)) 적용 시 본체 바닥 0.845 m, 유리 윗면 0.904 m. 정면(조작부) +Z"},
+  "surface_override": {"result": "해당 없음", "detail": "앱 surface.js 가 덮어쓰는 재질 이름(__case_finish, __door_finish, __trim_finish, __panel_)을 쓰지 않음"}
+ },
+ "hood_note": "앱이 자동으로 붙인 후드 밑면 1.659 m 와 유리 윗면 0.904 m 사이 0.755 m. 공식 최소 600 mm 보다 큼 (앱 기능 결과이며 설치 판정 아님)",
+ "verdict": "웹 로딩·크기·정면·장착 높이·SKU별 색상 적용 통과. 저장본 저장·복원(로그인 필요)과 앱 안 설치 규칙 조회는 미검수/미연동"
+}

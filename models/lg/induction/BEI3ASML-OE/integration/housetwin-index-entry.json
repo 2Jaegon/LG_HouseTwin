@@ -1,0 +1,19 @@
+{
+ "models": {
+  "BEI3ASMLOE": {
+   "file": "BEI3ASML-OE.glb",
+   "variant": "BEI3ASMLOE.AKOR",
+   "layout": "handoff",
+   "bbox_mm": {
+    "w": 575,
+    "h": 59,
+    "d": 515
+   }
+  }
+ },
+ "replaces": {
+  "BEI3ASMLOE": "BEI3ASML-O-b22-039a3c.glb (기존 전달본) → BEI3ASML-OE.glb. 키·layout·bbox_mm 는 그대로, variant BEI3ASMLOE.AKOR 를 새로 넣는다(기존 항목에는 variant 가 없음). 기존 BEI3ASML-O-b22-039a3c.glb 는 다른 키가 쓰지 않는다(789b91e 기준)"
+ },
+ "target": "apps/web/models/products/index.json 의 models 안 한 항목만 바꾼다. index.json 전체를 바꾸지 않는다",
+ "glb_copy_to": "apps/web/models/products/BEI3ASML-OE.glb"
+}

@@ -1,0 +1,3201 @@
+{
+ "summary": {
+  "checked_at": "2026-11-30",
+  "category_url": "https://www.lge.co.kr/category/electric-ranges",
+  "category_cards": 53,
+  "pages_read": 72,
+  "pure_induction_skus": 52,
+  "pure_induction_built_in_skus": 51,
+  "pure_induction_portable_skus": 1,
+  "by_status": {
+   "ACTIVE": 30,
+   "DISCONTINUED": 2,
+   "NOT_FOR_SALE": 4,
+   "READY_FOR_SALE": 1,
+   "SOLD_OUT": 15
+  },
+  "excluded_hybrid_skus": [
+   "BEY3GS2",
+   "BEY3GS2E",
+   "BEY3GSU1E",
+   "BEY3MS",
+   "BEY3MSE",
+   "BEY3SRBL",
+   "BEY3SRBLE"
+  ],
+  "bundles_not_counted": 13,
+  "unique_shapes": null,
+  "unique_shapes_note": "형상 그룹은 공식 사진·도면 대조 뒤 확정한다. 지금은 집계하지 않는다.",
+  "not_checked": [
+   "LG 공식 B2B·SKS 채널",
+   "케이스(프리스탠딩) 설치 구성",
+   "설치 설명서 기준 타공 허용 범위"
+  ]
+ },
+ "skus": [
+  {
+   "sku": "BEF3ABBLE",
+   "full_code": "BEF3ABBLE.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bef3abble?modelId=MD10729860&pdpType=PURCHASE",
+   "listed_in_category": false,
+   "status": "NOT_FOR_SALE",
+   "status_ko": "판매 전/미판매(페이지 등록)",
+   "title": "LG 디오스 오브제컬렉션 인덕션",
+   "burner_spec": "인덕션 3구",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "크리스탈 베이지",
+   "glass_spec": "모노라인 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "575 x 59 x 515",
+    "order": "W x H x D",
+    "values": [
+     575,
+     59,
+     515
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2026-01",
+   "color_options_on_page": [
+    "BEF3ABWLE",
+    "BEF3ABBLE"
+   ],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEF3AB",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEF3ABWLE",
+   "full_code": "BEF3ABWLE.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bef3abwle?modelId=MD10681834&pdpType=PURCHASE",
+   "listed_in_category": true,
+   "status": "NOT_FOR_SALE",
+   "status_ko": "판매 전/미판매(페이지 등록)",
+   "title": "LG 디오스 오브제컬렉션 인덕션",
+   "burner_spec": "인덕션 3구",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "웜 화이트",
+   "glass_spec": "모노라인 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "575 x 59 x 515",
+    "order": "W x H x D",
+    "values": [
+     575,
+     59,
+     515
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2026-01",
+   "color_options_on_page": [
+    "BEF3ABWLE",
+    "BEF3ABBLE"
+   ],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEF3AB",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEF3AMB4",
+   "full_code": "BEF3AMB4.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bef3amb4?modelId=MD10372836&pdpType=PURCHASE",
+   "listed_in_category": true,
+   "status": "SOLD_OUT",
+   "status_ko": "품절(페이지 유지)",
+   "title": "LG 디오스 인덕션",
+   "burner_spec": "인덕션 3구",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "블랙",
+   "glass_spec": "미라듀어 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "575 x 59 x 515",
+    "order": "W x H x D",
+    "values": [
+     575,
+     59,
+     515
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2024-11",
+   "color_options_on_page": [],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEF3AM",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEF3AMB4E",
+   "full_code": "BEF3AMB4E.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bef3amb4e?modelId=MD10630853&pdpType=PURCHASE",
+   "listed_in_category": true,
+   "status": "ACTIVE",
+   "status_ko": "현행 판매",
+   "title": "LG 디오스 인덕션",
+   "burner_spec": "인덕션 3구 (와이드존)",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "블랙",
+   "glass_spec": "미라듀어 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "575 x 59 x 515",
+    "order": "W x H x D",
+    "values": [
+     575,
+     59,
+     515
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2025-07",
+   "color_options_on_page": [],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEF3AM",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEF3ANBL",
+   "full_code": "BEF3ANBL.AKOR1",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bef3anbl?modelId=MD10517827&pdpType=PURCHASE",
+   "listed_in_category": false,
+   "status": "SOLD_OUT",
+   "status_ko": "품절(페이지 유지)",
+   "title": "LG 디오스 오브제컬렉션 인덕션",
+   "burner_spec": "인덕션 3구",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "화이트(조작부: 미스트 베이지)",
+   "glass_spec": "세라믹 글라스+강화 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "580 x 59 x 520",
+    "order": "W x H x D",
+    "values": [
+     580,
+     59,
+     520
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2024-12",
+   "color_options_on_page": [
+    "BEF3ANPL",
+    "BEF3ANHL",
+    "BEF3ANBL"
+   ],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEF3AN",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEF3ANBLE",
+   "full_code": "BEF3ANBLE.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bef3anble?modelId=MD10630847&pdpType=PURCHASE",
+   "listed_in_category": false,
+   "status": "ACTIVE",
+   "status_ko": "현행 판매",
+   "title": "LG 디오스 오브제컬렉션 인덕션",
+   "burner_spec": "인덕션 3구 (와이드존)",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "화이트(조작부: 미스트 베이지)",
+   "glass_spec": "세라믹 글라스+강화 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "580 x 59 x 520",
+    "order": "W x H x D",
+    "values": [
+     580,
+     59,
+     520
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2025-07",
+   "color_options_on_page": [
+    "BEF3ANHLE",
+    "BEF3ANBLE",
+    "BEF3ANPLE",
+    "BEF3ANSLE"
+   ],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEF3AN",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEF3ANHL",
+   "full_code": "BEF3ANHL.AKOR1",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bef3anhl?modelId=MD10517826&pdpType=PURCHASE",
+   "listed_in_category": false,
+   "status": "SOLD_OUT",
+   "status_ko": "품절(페이지 유지)",
+   "title": "LG 디오스 오브제컬렉션 인덕션",
+   "burner_spec": "인덕션 3구",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "화이트(조작부: 미스트 에센스 화이트)",
+   "glass_spec": "세라믹 글라스+강화 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "580 x 59 x 520",
+    "order": "W x H x D",
+    "values": [
+     580,
+     59,
+     520
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2024-12",
+   "color_options_on_page": [
+    "BEF3ANPL",
+    "BEF3ANHL",
+    "BEF3ANBL"
+   ],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEF3AN",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEF3ANHLE",
+   "full_code": "BEF3ANHLE.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bef3anhle?modelId=MD10630848&pdpType=PURCHASE",
+   "listed_in_category": true,
+   "status": "ACTIVE",
+   "status_ko": "현행 판매",
+   "title": "LG 디오스 오브제컬렉션 인덕션",
+   "burner_spec": "인덕션 3구 (와이드존)",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "화이트(조작부: 미스트 에센스 화이트)",
+   "glass_spec": "세라믹 글라스+강화 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "580 x 59 x 520",
+    "order": "W x H x D",
+    "values": [
+     580,
+     59,
+     520
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2025-07",
+   "color_options_on_page": [
+    "BEF3ANHLE",
+    "BEF3ANBLE",
+    "BEF3ANPLE",
+    "BEF3ANSLE"
+   ],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEF3AN",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEF3ANHLOE",
+   "full_code": "BEF3ANHLOE.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bef3anhloe?modelId=MD10630852&pdpType=PURCHASE",
+   "listed_in_category": true,
+   "status": "ACTIVE",
+   "status_ko": "현행 판매",
+   "title": "LG 디오스 오브제컬렉션 인덕션",
+   "burner_spec": "인덕션 3구 (와이드존)",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "화이트(조작부: 미스트 에센스 화이트)",
+   "glass_spec": "세라믹 글라스+강화 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "580 x 59 x 520",
+    "order": "W x H x D",
+    "values": [
+     580,
+     59,
+     520
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2025-07",
+   "color_options_on_page": [],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEF3AN",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEF3ANPL",
+   "full_code": "BEF3ANPL.AKOR1",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bef3anpl?modelId=MD10517828&pdpType=PURCHASE",
+   "listed_in_category": true,
+   "status": "SOLD_OUT",
+   "status_ko": "품절(페이지 유지)",
+   "title": "LG 디오스 오브제컬렉션 인덕션",
+   "burner_spec": "인덕션 3구",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "화이트(조작부: 미스트 핑크)",
+   "glass_spec": "세라믹 글라스+강화 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "580 x 59 x 520",
+    "order": "W x H x D",
+    "values": [
+     580,
+     59,
+     520
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2024-12",
+   "color_options_on_page": [
+    "BEF3ANPL",
+    "BEF3ANHL",
+    "BEF3ANBL"
+   ],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEF3AN",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEF3ANPLE",
+   "full_code": "BEF3ANPLE.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bef3anple?modelId=MD10630849&pdpType=PURCHASE",
+   "listed_in_category": false,
+   "status": "SOLD_OUT",
+   "status_ko": "품절(페이지 유지)",
+   "title": "LG 디오스 오브제컬렉션 인덕션",
+   "burner_spec": "인덕션 3구 (와이드존)",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "화이트(조작부: 미스트 핑크)",
+   "glass_spec": "세라믹 글라스+강화 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "580 x 59 x 520",
+    "order": "W x H x D",
+    "values": [
+     580,
+     59,
+     520
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2025-07",
+   "color_options_on_page": [
+    "BEF3ANHLE",
+    "BEF3ANBLE",
+    "BEF3ANPLE",
+    "BEF3ANSLE"
+   ],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEF3AN",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEF3ANSLE",
+   "full_code": "BEF3ANSLE.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bef3ansle?modelId=MD10630850&pdpType=PURCHASE",
+   "listed_in_category": false,
+   "status": "ACTIVE",
+   "status_ko": "현행 판매",
+   "title": "LG 디오스 오브제컬렉션 인덕션",
+   "burner_spec": "인덕션 3구 (와이드존)",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "화이트(조작부: 미스트 크림 스카이)",
+   "glass_spec": "세라믹 글라스+강화 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "580 x 59 x 520",
+    "order": "W x H x D",
+    "values": [
+     580,
+     59,
+     520
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2025-07",
+   "color_options_on_page": [
+    "BEF3ANHLE",
+    "BEF3ANBLE",
+    "BEF3ANPLE",
+    "BEF3ANSLE"
+   ],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEF3AN",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEF3ASMLE",
+   "full_code": "BEF3ASMLE.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bef3asmle?modelId=MD10630854&pdpType=PURCHASE",
+   "listed_in_category": true,
+   "status": "ACTIVE",
+   "status_ko": "현행 판매",
+   "title": "LG 디오스 인덕션",
+   "burner_spec": "인덕션 3구 (와이드존)",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "무광블랙",
+   "glass_spec": "매트라인 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "575 x 59 x 515",
+    "order": "W x H x D",
+    "values": [
+     575,
+     59,
+     515
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2025-05",
+   "color_options_on_page": [],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEF3AS",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEF3ASMLOE",
+   "full_code": "BEF3ASMLOE.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bef3asmloe?modelId=MD10885828&pdpType=PURCHASE",
+   "listed_in_category": true,
+   "status": "ACTIVE",
+   "status_ko": "현행 판매",
+   "title": "LG 디오스 인덕션",
+   "burner_spec": "인덕션 3구 (와이드존)",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "무광블랙",
+   "glass_spec": "매트라인 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "575 x 59 x 515",
+    "order": "W x H x D",
+    "values": [
+     575,
+     59,
+     515
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2026-08",
+   "color_options_on_page": [],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEF3AS",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEF3MQ1",
+   "full_code": "BEF3MQ1.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bef3mq1?modelId=MD10038827&pdpType=PURCHASE",
+   "listed_in_category": true,
+   "status": "SOLD_OUT",
+   "status_ko": "품절(페이지 유지)",
+   "title": "LG 디오스 인덕션",
+   "burner_spec": "인덕션 3구",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "블랙",
+   "glass_spec": "미라듀어 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "575 x 59 x 515",
+    "order": "W x H x D",
+    "values": [
+     575,
+     59,
+     515
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2023-06",
+   "color_options_on_page": [],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEF3MQ",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEF3WBQT",
+   "full_code": "BEF3WBQT.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bef3wbqt?modelId=MD09436826&pdpType=PURCHASE",
+   "listed_in_category": true,
+   "status": "SOLD_OUT",
+   "status_ko": "품절(페이지 유지)",
+   "title": "LG 디오스 오브제컬렉션 인덕션",
+   "burner_spec": "인덕션 3구",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "화이트(조작부: 미스트 베이지)",
+   "glass_spec": "세라믹 글라스+강화 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "580 x 59 x 520",
+    "order": "W x H x D",
+    "values": [
+     580,
+     59,
+     520
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 63 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     63,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": null,
+   "color_options_on_page": [],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEF3WB",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEI3ABBLE",
+   "full_code": "BEI3ABBLE.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bei3abble?modelId=MD10729856&pdpType=PURCHASE",
+   "listed_in_category": false,
+   "status": "NOT_FOR_SALE",
+   "status_ko": "판매 전/미판매(페이지 등록)",
+   "title": "LG 디오스 오브제컬렉션 인덕션",
+   "burner_spec": "인덕션 3구",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "크리스탈 베이지",
+   "glass_spec": "모노라인 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "575 x 59 x 515",
+    "order": "W x H x D",
+    "values": [
+     575,
+     59,
+     515
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2026-01",
+   "color_options_on_page": [
+    "BEI3ABWLE",
+    "BEI3ABBLE"
+   ],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEI3AB",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEI3ABWLE",
+   "full_code": "BEI3ABWLE.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bei3abwle?modelId=MD10681833&pdpType=PURCHASE",
+   "listed_in_category": true,
+   "status": "NOT_FOR_SALE",
+   "status_ko": "판매 전/미판매(페이지 등록)",
+   "title": "LG 디오스 오브제컬렉션 인덕션",
+   "burner_spec": "인덕션 3구",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "웜 화이트",
+   "glass_spec": "모노라인 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "575 x 59 x 515",
+    "order": "W x H x D",
+    "values": [
+     575,
+     59,
+     515
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2026-01",
+   "color_options_on_page": [
+    "BEI3ABWLE",
+    "BEI3ABBLE"
+   ],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEI3AB",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEI3AMB4",
+   "full_code": "BEI3AMB4.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bei3amb4?modelId=MD10372842&pdpType=PURCHASE",
+   "listed_in_category": true,
+   "status": "SOLD_OUT",
+   "status_ko": "품절(페이지 유지)",
+   "title": "LG 디오스 인덕션",
+   "burner_spec": "인덕션 3구",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "블랙",
+   "glass_spec": "미라듀어 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "575 x 59 x 515",
+    "order": "W x H x D",
+    "values": [
+     575,
+     59,
+     515
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2024-11",
+   "color_options_on_page": [],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEI3AM",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEI3AMB4E",
+   "full_code": "BEI3AMB4E.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bei3amb4e?modelId=MD10630836&pdpType=PURCHASE",
+   "listed_in_category": true,
+   "status": "ACTIVE",
+   "status_ko": "현행 판매",
+   "title": "LG 디오스 인덕션",
+   "burner_spec": "인덕션 3구",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "블랙",
+   "glass_spec": "미라듀어 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "575 x 59 x 515",
+    "order": "W x H x D",
+    "values": [
+     575,
+     59,
+     515
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2025-07",
+   "color_options_on_page": [],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEI3AM",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEI3AMBLOE",
+   "full_code": "BEI3AMBLOE.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bei3ambloe?modelId=MD10630839&pdpType=PURCHASE",
+   "listed_in_category": true,
+   "status": "ACTIVE",
+   "status_ko": "현행 판매",
+   "title": "LG 디오스 인덕션",
+   "burner_spec": "인덕션 3구",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "블랙",
+   "glass_spec": "미라듀어 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "575 x 59 x 515",
+    "order": "W x H x D",
+    "values": [
+     575,
+     59,
+     515
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2025-07",
+   "color_options_on_page": [],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEI3AM",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEI3ANBL",
+   "full_code": "BEI3ANBL.AKOR1",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bei3anbl?modelId=MD10511830&pdpType=PURCHASE",
+   "listed_in_category": true,
+   "status": "SOLD_OUT",
+   "status_ko": "품절(페이지 유지)",
+   "title": "LG 디오스 오브제컬렉션 인덕션",
+   "burner_spec": "인덕션 3구",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "화이트(조작부: 미스트 베이지)",
+   "glass_spec": "세라믹 글라스+강화 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "580 x 59 x 520",
+    "order": "W x H x D",
+    "values": [
+     580,
+     59,
+     520
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2024-12",
+   "color_options_on_page": [
+    "BEI3ANPL",
+    "BEI3ANBL",
+    "BEI3ANHL"
+   ],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEI3AN",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEI3ANBLE",
+   "full_code": "BEI3ANBLE.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bei3anble?modelId=MD10630828&pdpType=PURCHASE",
+   "listed_in_category": false,
+   "status": "ACTIVE",
+   "status_ko": "현행 판매",
+   "title": "LG 디오스 오브제컬렉션 인덕션",
+   "burner_spec": "인덕션 3구",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "화이트(조작부: 미스트 베이지)",
+   "glass_spec": "세라믹 글라스+강화 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "580 x 59 x 520",
+    "order": "W x H x D",
+    "values": [
+     580,
+     59,
+     520
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2025-07",
+   "color_options_on_page": [
+    "BEI3ANHLE",
+    "BEI3ANBLE",
+    "BEI3ANPLE"
+   ],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEI3AN",
+   "family_id": "BEI3AN-E",
+   "family_status": "대표 후보 — 사진 대조 전",
+   "modeling_status": "대표 후보 · 미착수"
+  },
+  {
+   "sku": "BEI3ANBLO",
+   "full_code": "BEI3ANBLO.AKOR1",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bei3anblo?modelId=MD10525832&pdpType=PURCHASE",
+   "listed_in_category": false,
+   "status": "DISCONTINUED",
+   "status_ko": "단종(페이지만 남음)",
+   "title": "LG 디오스 오브제컬렉션 인덕션",
+   "burner_spec": "인덕션 3구",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "화이트(조작부: 미스트 베이지)",
+   "glass_spec": "세라믹 글라스+강화 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "580 x 59 x 520",
+    "order": "W x H x D",
+    "values": [
+     580,
+     59,
+     520
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2024-12",
+   "color_options_on_page": [
+    "BEI3ANBLO",
+    "BEI3ANHLO"
+   ],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEI3AN",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEI3ANBLOE",
+   "full_code": "BEI3ANBLOE.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bei3anbloe?modelId=MD10630832&pdpType=PURCHASE",
+   "listed_in_category": false,
+   "status": "ACTIVE",
+   "status_ko": "현행 판매",
+   "title": "LG 디오스 오브제컬렉션 인덕션",
+   "burner_spec": "인덕션 3구",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "화이트(조작부: 미스트 베이지)",
+   "glass_spec": "세라믹 글라스+강화 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "580 x 59 x 520",
+    "order": "W x H x D",
+    "values": [
+     580,
+     59,
+     520
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2025-07",
+   "color_options_on_page": [
+    "BEI3ANBLOE",
+    "BEI3ANHLOE",
+    "BEI3ANPLOE",
+    "BEI3ANSLOE"
+   ],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEI3AN",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEI3ANHL",
+   "full_code": "BEI3ANHL.AKOR1",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bei3anhl?modelId=MD10511828&pdpType=PURCHASE",
+   "listed_in_category": false,
+   "status": "SOLD_OUT",
+   "status_ko": "품절(페이지 유지)",
+   "title": "LG 디오스 오브제컬렉션 인덕션",
+   "burner_spec": "인덕션 3구",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "화이트(조작부: 미스트 에센스 화이트)",
+   "glass_spec": "세라믹 글라스+강화 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "580 x 59 x 520",
+    "order": "W x H x D",
+    "values": [
+     580,
+     59,
+     520
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2024-12",
+   "color_options_on_page": [
+    "BEI3ANPL",
+    "BEI3ANBL",
+    "BEI3ANHL"
+   ],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEI3AN",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEI3ANHLE",
+   "full_code": "BEI3ANHLE.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bei3anhle?modelId=MD10630830&pdpType=PURCHASE",
+   "listed_in_category": true,
+   "status": "ACTIVE",
+   "status_ko": "현행 판매",
+   "title": "LG 디오스 오브제컬렉션 인덕션",
+   "burner_spec": "인덕션 3구",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "화이트(조작부: 미스트 에센스 화이트)",
+   "glass_spec": "세라믹 글라스+강화 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "580 x 59 x 520",
+    "order": "W x H x D",
+    "values": [
+     580,
+     59,
+     520
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2025-07",
+   "color_options_on_page": [
+    "BEI3ANHLE",
+    "BEI3ANBLE",
+    "BEI3ANPLE"
+   ],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEI3AN",
+   "family_id": "BEI3AN-E",
+   "family_status": "대표 후보 — 사진 대조 전",
+   "modeling_status": "대표 후보 · 미착수"
+  },
+  {
+   "sku": "BEI3ANHLO",
+   "full_code": "BEI3ANHLO.AKOR1",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bei3anhlo?modelId=MD10525831&pdpType=PURCHASE",
+   "listed_in_category": true,
+   "status": "SOLD_OUT",
+   "status_ko": "품절(페이지 유지)",
+   "title": "LG 디오스 오브제컬렉션 인덕션",
+   "burner_spec": "인덕션 3구",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "화이트(조작부: 미스트 에센스 화이트)",
+   "glass_spec": "세라믹 글라스+강화 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "580 x 59 x 520",
+    "order": "W x H x D",
+    "values": [
+     580,
+     59,
+     520
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2024-12",
+   "color_options_on_page": [
+    "BEI3ANBLO",
+    "BEI3ANHLO"
+   ],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEI3AN",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEI3ANHLOE",
+   "full_code": "BEI3ANHLOE.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bei3anhloe?modelId=MD10630833&pdpType=PURCHASE",
+   "listed_in_category": false,
+   "status": "ACTIVE",
+   "status_ko": "현행 판매",
+   "title": "LG 디오스 오브제컬렉션 인덕션",
+   "burner_spec": "인덕션 3구",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "화이트(조작부: 미스트 에센스 화이트)",
+   "glass_spec": "세라믹 글라스+강화 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "580 x 59 x 520",
+    "order": "W x H x D",
+    "values": [
+     580,
+     59,
+     520
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2025-07",
+   "color_options_on_page": [
+    "BEI3ANBLOE",
+    "BEI3ANHLOE",
+    "BEI3ANPLOE",
+    "BEI3ANSLOE"
+   ],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEI3AN",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEI3ANPL",
+   "full_code": "BEI3ANPL.AKOR1",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bei3anpl?modelId=MD10511829&pdpType=PURCHASE",
+   "listed_in_category": false,
+   "status": "DISCONTINUED",
+   "status_ko": "단종(페이지만 남음)",
+   "title": "LG 디오스 오브제컬렉션 인덕션",
+   "burner_spec": "인덕션 3구",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "화이트(조작부: 미스트 핑크)",
+   "glass_spec": "세라믹 글라스+강화 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "580 x 59 x 520",
+    "order": "W x H x D",
+    "values": [
+     580,
+     59,
+     520
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2024-12",
+   "color_options_on_page": [
+    "BEI3ANPL",
+    "BEI3ANBL",
+    "BEI3ANHL"
+   ],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEI3AN",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEI3ANPLE",
+   "full_code": "BEI3ANPLE.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bei3anple?modelId=MD10630831&pdpType=PURCHASE",
+   "listed_in_category": false,
+   "status": "ACTIVE",
+   "status_ko": "현행 판매",
+   "title": "LG 디오스 오브제컬렉션 인덕션",
+   "burner_spec": "인덕션 3구",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "화이트(조작부: 미스트 핑크)",
+   "glass_spec": "세라믹 글라스+강화 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "580 x 59 x 520",
+    "order": "W x H x D",
+    "values": [
+     580,
+     59,
+     520
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2025-07",
+   "color_options_on_page": [
+    "BEI3ANHLE",
+    "BEI3ANBLE",
+    "BEI3ANPLE"
+   ],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEI3AN",
+   "family_id": "BEI3AN-E",
+   "family_status": "대표 후보 — 사진 대조 전",
+   "modeling_status": "대표 후보 · 미착수"
+  },
+  {
+   "sku": "BEI3ANPLOE",
+   "full_code": "BEI3ANPLOE.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bei3anploe?modelId=MD10630834&pdpType=PURCHASE",
+   "listed_in_category": true,
+   "status": "SOLD_OUT",
+   "status_ko": "품절(페이지 유지)",
+   "title": "LG 디오스 오브제컬렉션 인덕션",
+   "burner_spec": "인덕션 3구",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "화이트(조작부: 미스트 핑크)",
+   "glass_spec": "세라믹 글라스+강화 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "580 x 59 x 520",
+    "order": "W x H x D",
+    "values": [
+     580,
+     59,
+     520
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2025-07",
+   "color_options_on_page": [
+    "BEI3ANBLOE",
+    "BEI3ANHLOE",
+    "BEI3ANPLOE",
+    "BEI3ANSLOE"
+   ],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEI3AN",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEI3ANSLOE",
+   "full_code": "BEI3ANSLOE.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bei3ansloe?modelId=MD10630835&pdpType=PURCHASE",
+   "listed_in_category": false,
+   "status": "SOLD_OUT",
+   "status_ko": "품절(페이지 유지)",
+   "title": "LG 디오스 오브제컬렉션 인덕션",
+   "burner_spec": "인덕션 3구",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "화이트(조작부: 미스트 크림 스카이)",
+   "glass_spec": "세라믹 글라스+강화 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "580 x 59 x 520",
+    "order": "W x H x D",
+    "values": [
+     580,
+     59,
+     520
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2025-07",
+   "color_options_on_page": [
+    "BEI3ANBLOE",
+    "BEI3ANHLOE",
+    "BEI3ANPLOE",
+    "BEI3ANSLOE"
+   ],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEI3AN",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEI3ASB2OE",
+   "full_code": "BEI3ASB2OE.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bei3asb2oe?modelId=MD10630840&pdpType=PURCHASE",
+   "listed_in_category": true,
+   "status": "ACTIVE",
+   "status_ko": "현행 판매",
+   "title": "LG 디오스 인덕션",
+   "burner_spec": "인덕션 3구",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "블랙",
+   "glass_spec": "세라믹 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "575 x 59 x 515",
+    "order": "W x H x D",
+    "values": [
+     575,
+     59,
+     515
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2025-07",
+   "color_options_on_page": [],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEI3AS",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEI3ASB4E",
+   "full_code": "BEI3ASB4E.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bei3asb4e?modelId=MD10630837&pdpType=PURCHASE",
+   "listed_in_category": true,
+   "status": "ACTIVE",
+   "status_ko": "현행 판매",
+   "title": "LG 디오스 인덕션",
+   "burner_spec": "인덕션 3구",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "블랙",
+   "glass_spec": "세라믹 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "575 x 59 x 515",
+    "order": "W x H x D",
+    "values": [
+     575,
+     59,
+     515
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2025-07",
+   "color_options_on_page": [],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEI3AS",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEI3ASML",
+   "full_code": "BEI3ASML.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bei3asml?modelId=MD10596844&pdpType=PURCHASE",
+   "listed_in_category": true,
+   "status": "SOLD_OUT",
+   "status_ko": "품절(페이지 유지)",
+   "title": "LG 디오스 인덕션",
+   "burner_spec": "인덕션 3구",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "무광블랙",
+   "glass_spec": "매트라인 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "575 x 59 x 515",
+    "order": "W x H x D",
+    "values": [
+     575,
+     59,
+     515
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2025-05",
+   "color_options_on_page": [],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEI3AS",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEI3ASMLE",
+   "full_code": "BEI3ASMLE.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bei3asmle?modelId=MD10630827&pdpType=PURCHASE",
+   "listed_in_category": true,
+   "status": "ACTIVE",
+   "status_ko": "현행 판매",
+   "title": "LG 디오스 인덕션",
+   "burner_spec": "인덕션 3구",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "무광블랙",
+   "glass_spec": "매트라인 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "575 x 59 x 515",
+    "order": "W x H x D",
+    "values": [
+     575,
+     59,
+     515
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2025-07",
+   "color_options_on_page": [],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEI3AS",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEI3ASMLOE",
+   "full_code": "BEI3ASMLOE.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bei3asmloe?modelId=MD10643837&pdpType=PURCHASE",
+   "listed_in_category": true,
+   "status": "ACTIVE",
+   "status_ko": "현행 판매",
+   "title": "LG 디오스 인덕션",
+   "burner_spec": "인덕션 3구",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "무광블랙",
+   "glass_spec": "매트라인 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "575 x 59 x 515",
+    "order": "W x H x D",
+    "values": [
+     575,
+     59,
+     515
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2025-07",
+   "color_options_on_page": [],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEI3AS",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEI3ASS4E",
+   "full_code": "BEI3ASS4E.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bei3ass4e?modelId=MD10630838&pdpType=PURCHASE",
+   "listed_in_category": true,
+   "status": "ACTIVE",
+   "status_ko": "현행 판매",
+   "title": "LG 디오스 인덕션",
+   "burner_spec": "인덕션 3구",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "크리스탈 코튼 실버",
+   "glass_spec": "클리어트랜스 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "575 x 59 x 515",
+    "order": "W x H x D",
+    "values": [
+     575,
+     59,
+     515
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2025-07",
+   "color_options_on_page": [],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEI3AS",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEI3CSQE",
+   "full_code": "BEI3CSQE.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bei3csqe?modelId=MD10630846&pdpType=PURCHASE",
+   "listed_in_category": true,
+   "status": "ACTIVE",
+   "status_ko": "현행 판매",
+   "title": "LG 디오스 인덕션",
+   "burner_spec": "인덕션 3구",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "크리스탈 코튼 실버",
+   "glass_spec": "클리어트랜스 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "575 x 59 x 515",
+    "order": "W x H x D",
+    "values": [
+     575,
+     59,
+     515
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2025-07",
+   "color_options_on_page": [],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEI3CS",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEI3GQK",
+   "full_code": "BEI3GQK.AKOR1",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bei3gqk?modelId=MD10546832&pdpType=PURCHASE",
+   "listed_in_category": false,
+   "status": "READY_FOR_SALE",
+   "status_ko": "판매 준비(페이지 등록)",
+   "title": "LG 디오스 인덕션 빌트인",
+   "burner_spec": "인덕션 3구",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "블랙",
+   "glass_spec": "세라믹 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "575 x 59 x 515",
+    "order": "W x H x D",
+    "values": [
+     575,
+     59,
+     515
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2025-02",
+   "color_options_on_page": [],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEI3GQ",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEI3HKBLE",
+   "full_code": "BEI3HKBLE.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bei3hkble?modelId=MD10844828&pdpType=PURCHASE",
+   "listed_in_category": false,
+   "status": "ACTIVE",
+   "status_ko": "현행 판매",
+   "title": "LG 디오스 오브제컬렉션 인덕션",
+   "burner_spec": "인덕션 3구",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "화이트(조작부: 미스트 베이지)",
+   "glass_spec": "세라믹 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "580 x 59 x 520",
+    "order": "W x H x D",
+    "values": [
+     580,
+     59,
+     520
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2026-05",
+   "color_options_on_page": [
+    "BEI3HKHLE",
+    "BEI3HKBLE",
+    "BEI3HKSLE"
+   ],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEI3HK",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEI3HKHLE",
+   "full_code": "BEI3HKHLE.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bei3hkhle?modelId=MD10807826&pdpType=PURCHASE",
+   "listed_in_category": true,
+   "status": "SOLD_OUT",
+   "status_ko": "품절(페이지 유지)",
+   "title": "LG 디오스 오브제컬렉션 인덕션",
+   "burner_spec": "인덕션 3구",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "화이트(조작부: 미스트 에센스 화이트)",
+   "glass_spec": "세라믹 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "580 x 59 x 520",
+    "order": "W x H x D",
+    "values": [
+     580,
+     59,
+     520
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2026-05",
+   "color_options_on_page": [
+    "BEI3HKHLE",
+    "BEI3HKBLE",
+    "BEI3HKSLE"
+   ],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEI3HK",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEI3HKSLE",
+   "full_code": "BEI3HKSLE.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bei3hksle?modelId=MD10844829&pdpType=PURCHASE",
+   "listed_in_category": false,
+   "status": "ACTIVE",
+   "status_ko": "현행 판매",
+   "title": "LG 디오스 오브제컬렉션 인덕션",
+   "burner_spec": "인덕션 3구",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "화이트(조작부: 미스트 크림 스카이)",
+   "glass_spec": "세라믹 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "580 x 59 x 520",
+    "order": "W x H x D",
+    "values": [
+     580,
+     59,
+     520
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2026-05",
+   "color_options_on_page": [
+    "BEI3HKHLE",
+    "BEI3HKBLE",
+    "BEI3HKSLE"
+   ],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEI3HK",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEI3HRBLE",
+   "full_code": "BEI3HRBLE.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bei3hrble?modelId=MD10666831&pdpType=PURCHASE",
+   "listed_in_category": true,
+   "status": "ACTIVE",
+   "status_ko": "현행 판매",
+   "title": "LG 디오스 인덕션",
+   "burner_spec": "인덕션 3구",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "블랙",
+   "glass_spec": "세라믹 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "575 x 59 x 515",
+    "order": "W x H x D",
+    "values": [
+     575,
+     59,
+     515
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2025-09",
+   "color_options_on_page": [],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEI3HR",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEI3HSBLE",
+   "full_code": "BEI3HSBLE.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bei3hsble?modelId=MD10666826&pdpType=PURCHASE",
+   "listed_in_category": true,
+   "status": "ACTIVE",
+   "status_ko": "현행 판매",
+   "title": "LG 디오스 인덕션",
+   "burner_spec": "인덕션 3구",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "블랙",
+   "glass_spec": "세라믹 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "575 x 59 x 515",
+    "order": "W x H x D",
+    "values": [
+     575,
+     59,
+     515
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2025-09",
+   "color_options_on_page": [],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEI3HS",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEI3QEBLOE",
+   "full_code": "BEI3QEBLOE.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bei3qebloe?modelId=MD10630843&pdpType=PURCHASE",
+   "listed_in_category": true,
+   "status": "ACTIVE",
+   "status_ko": "현행 판매",
+   "title": "LG 디오스 인덕션",
+   "burner_spec": "인덕션 3구",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "블랙",
+   "glass_spec": "세라믹 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "575 x 59 x 515",
+    "order": "W x H x D",
+    "values": [
+     575,
+     59,
+     515
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2025-07",
+   "color_options_on_page": [],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEI3QE",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEI3QKBLOE",
+   "full_code": "BEI3QKBLOE.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bei3qkbloe?modelId=MD10630841&pdpType=PURCHASE",
+   "listed_in_category": true,
+   "status": "ACTIVE",
+   "status_ko": "현행 판매",
+   "title": "LG 디오스 오브제컬렉션 인덕션",
+   "burner_spec": "인덕션 3구",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "화이트(조작부: 미스트 베이지)",
+   "glass_spec": "세라믹 글라스+강화 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "580 x 59 x 520",
+    "order": "W x H x D",
+    "values": [
+     580,
+     59,
+     520
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2025-07",
+   "color_options_on_page": [
+    "BEI3QKBLOE",
+    "BEI3QKHLOE"
+   ],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEI3QK",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEI3QKHLOE",
+   "full_code": "BEI3QKHLOE.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bei3qkhloe?modelId=MD10630842&pdpType=PURCHASE",
+   "listed_in_category": false,
+   "status": "ACTIVE",
+   "status_ko": "현행 판매",
+   "title": "LG 디오스 오브제컬렉션 인덕션",
+   "burner_spec": "인덕션 3구",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "화이트(조작부: 미스트 에센스 화이트)",
+   "glass_spec": "세라믹 글라스+강화 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "580 x 59 x 520",
+    "order": "W x H x D",
+    "values": [
+     580,
+     59,
+     520
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2025-07",
+   "color_options_on_page": [
+    "BEI3QKBLOE",
+    "BEI3QKHLOE"
+   ],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEI3QK",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEI3QMBLOE",
+   "full_code": "BEI3QMBLOE.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bei3qmbloe?modelId=MD10630844&pdpType=PURCHASE",
+   "listed_in_category": true,
+   "status": "ACTIVE",
+   "status_ko": "현행 판매",
+   "title": "LG 디오스 인덕션",
+   "burner_spec": "인덕션 3구",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "블랙",
+   "glass_spec": "미라듀어 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "575 x 59 x 515",
+    "order": "W x H x D",
+    "values": [
+     575,
+     59,
+     515
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2025-07",
+   "color_options_on_page": [],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEI3QM",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "BEI3QRBLE",
+   "full_code": "BEI3QRBLE.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bei3qrble?modelId=MD10630845&pdpType=PURCHASE",
+   "listed_in_category": true,
+   "status": "ACTIVE",
+   "status_ko": "현행 판매",
+   "title": "LG 디오스 인덕션",
+   "burner_spec": "인덕션 3구",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "블랙",
+   "glass_spec": "세라믹 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "575 x 59 x 515",
+    "order": "W x H x D",
+    "values": [
+     575,
+     59,
+     515
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2025-07",
+   "color_options_on_page": [],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEI3QR",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "미착수"
+  },
+  {
+   "sku": "HEI1V9E",
+   "full_code": "HEI1V9E.CKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/hei1v9e?modelId=MD10630861&pdpType=PURCHASE",
+   "listed_in_category": true,
+   "status": "ACTIVE",
+   "status_ko": "현행 판매",
+   "title": "LG 디오스 포터블 인덕션",
+   "burner_spec": "인덕션 1구",
+   "kind": "induction",
+   "include": true,
+   "exclude_reason": null,
+   "color_label_official": "블랙",
+   "glass_spec": "세라믹 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "300 x 410 x 40",
+    "order": "W x H x D",
+    "values": [
+     300,
+     410,
+     40
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": null,
+    "order": "W x H x D",
+    "values": null,
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2025-07",
+   "color_options_on_page": [],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": true
+   },
+   "series_tag": "HEI1V9E",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "보류 — 포터블(설치형 아님), 제작 여부 결정 필요"
+  },
+  {
+   "sku": "BEY3GS2",
+   "full_code": "BEY3GS2.AKOR1",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bey3gs2?modelId=MD10336830&pdpType=PURCHASE",
+   "listed_in_category": true,
+   "status": "SOLD_OUT",
+   "status_ko": "품절(페이지 유지)",
+   "title": "LG 디오스 하이브리드",
+   "burner_spec": "인덕션 2구 + 라디언트 1구",
+   "kind": "hybrid",
+   "include": false,
+   "exclude_reason": "하이브리드 제외 (화구 사양: 인덕션 2구 + 라디언트 1구)",
+   "color_label_official": "블랙",
+   "glass_spec": "세라믹 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "575 x 54 x 515",
+    "order": "W x H x D",
+    "values": [
+     575,
+     54,
+     515
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2024-07",
+   "color_options_on_page": [],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEY3GS2",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "제외"
+  },
+  {
+   "sku": "BEY3GS2E",
+   "full_code": "BEY3GS2E.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bey3gs2e?modelId=MD10630856&pdpType=PURCHASE",
+   "listed_in_category": true,
+   "status": "ACTIVE",
+   "status_ko": "현행 판매",
+   "title": "LG 디오스 하이브리드",
+   "burner_spec": "인덕션 2구 + 라디언트 1구",
+   "kind": "hybrid",
+   "include": false,
+   "exclude_reason": "하이브리드 제외 (화구 사양: 인덕션 2구 + 라디언트 1구)",
+   "color_label_official": "블랙",
+   "glass_spec": "세라믹 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "575 x 54 x 515",
+    "order": "W x H x D",
+    "values": [
+     575,
+     54,
+     515
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2025-07",
+   "color_options_on_page": [],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEY3GS2E",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "제외"
+  },
+  {
+   "sku": "BEY3GSU1E",
+   "full_code": "BEY3GSU1E.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bey3gsu1e?modelId=MD10630859&pdpType=PURCHASE",
+   "listed_in_category": true,
+   "status": "ACTIVE",
+   "status_ko": "현행 판매",
+   "title": "LG 디오스 하이브리드",
+   "burner_spec": "인덕션 2구 + 라디언트 1구",
+   "kind": "hybrid",
+   "include": false,
+   "exclude_reason": "하이브리드 제외 (화구 사양: 인덕션 2구 + 라디언트 1구)",
+   "color_label_official": "블랙",
+   "glass_spec": "세라믹 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "575 x 54 x 515",
+    "order": "W x H x D",
+    "values": [
+     575,
+     54,
+     515
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2025-07",
+   "color_options_on_page": [],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEY3GSU1E",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "제외"
+  },
+  {
+   "sku": "BEY3MS",
+   "full_code": "BEY3MS.AKOR1",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bey3ms?modelId=MD10336829&pdpType=PURCHASE",
+   "listed_in_category": true,
+   "status": "SOLD_OUT",
+   "status_ko": "품절(페이지 유지)",
+   "title": "LG 디오스 하이브리드",
+   "burner_spec": "인덕션 2구 + 라디언트 1구",
+   "kind": "hybrid",
+   "include": false,
+   "exclude_reason": "하이브리드 제외 (화구 사양: 인덕션 2구 + 라디언트 1구)",
+   "color_label_official": "블랙",
+   "glass_spec": "미라듀어 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "575 x 54 x 515",
+    "order": "W x H x D",
+    "values": [
+     575,
+     54,
+     515
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2023-02",
+   "color_options_on_page": [],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEY3MS",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "제외"
+  },
+  {
+   "sku": "BEY3MSE",
+   "full_code": "BEY3MSE.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bey3mse?modelId=MD10630857&pdpType=PURCHASE",
+   "listed_in_category": true,
+   "status": "ACTIVE",
+   "status_ko": "현행 판매",
+   "title": "LG 디오스 하이브리드",
+   "burner_spec": "인덕션 2구 + 라디언트 1구",
+   "kind": "hybrid",
+   "include": false,
+   "exclude_reason": "하이브리드 제외 (화구 사양: 인덕션 2구 + 라디언트 1구)",
+   "color_label_official": "블랙",
+   "glass_spec": "미라듀어 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "575 x 54 x 515",
+    "order": "W x H x D",
+    "values": [
+     575,
+     54,
+     515
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2025-07",
+   "color_options_on_page": [],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEY3MSE",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "제외"
+  },
+  {
+   "sku": "BEY3SRBL",
+   "full_code": "BEY3SRBL.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bey3srbl?modelId=MD10428829&pdpType=PURCHASE",
+   "listed_in_category": true,
+   "status": "SOLD_OUT",
+   "status_ko": "품절(페이지 유지)",
+   "title": "LG 디오스 하이브리드",
+   "burner_spec": "인덕션 2구 + 라디언트 1구",
+   "kind": "hybrid",
+   "include": false,
+   "exclude_reason": "하이브리드 제외 (화구 사양: 인덕션 2구 + 라디언트 1구)",
+   "color_label_official": "블랙",
+   "glass_spec": "세라믹 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "575 x 54 x 515",
+    "order": "W x H x D",
+    "values": [
+     575,
+     54,
+     515
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2024-08",
+   "color_options_on_page": [],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEY3SRBL",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "제외"
+  },
+  {
+   "sku": "BEY3SRBLE",
+   "full_code": "BEY3SRBLE.AKOR",
+   "channel": "LGE.COM 공식몰",
+   "checked_at": "2026-11-30",
+   "url": "https://www.lge.co.kr/product/electric-ranges/bey3srble?modelId=MD10630858&pdpType=PURCHASE",
+   "listed_in_category": true,
+   "status": "ACTIVE",
+   "status_ko": "현행 판매",
+   "title": "LG 디오스 하이브리드",
+   "burner_spec": "인덕션 2구 + 라디언트 1구",
+   "kind": "hybrid",
+   "include": false,
+   "exclude_reason": "하이브리드 제외 (화구 사양: 인덕션 2구 + 라디언트 1구)",
+   "color_label_official": "블랙",
+   "glass_spec": "세라믹 글라스",
+   "control_spec": "글라스터치",
+   "product_dims_mm_spec": {
+    "raw": "575 x 54 x 515",
+    "order": "W x H x D",
+    "values": [
+     575,
+     54,
+     515
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 제품 크기 (WXHXD,mm)'"
+   },
+   "cutout_mm_spec": {
+    "raw": "560 x 65 x 480",
+    "order": "W x H x D",
+    "values": [
+     560,
+     65,
+     480
+    ],
+    "source": "제품 상세 사양표 '크기/무게 > 싱크대 타공치수 (W X H X D)(mm)'",
+    "note": "사양표 값. 허용 범위·코너 반경·상판 두께·이격은 설치 설명서로 따로 확인"
+   },
+   "release": "2025-07",
+   "color_options_on_page": [],
+   "install_configs": {
+    "built_in": "사양표 타공치수 있음 — 설치 설명서 확인 전",
+    "case": "[확인 필요]",
+    "portable": false
+   },
+   "series_tag": "BEY3SRBLE",
+   "family_id": null,
+   "family_status": "미정 — 사진 대조 필요",
+   "modeling_status": "제외"
+  }
+ ],
+ "bundles": [
+  {
+   "bundle_code": "6EW2E-QKBOE.AKOR",
+   "title": "LG 디오스 AI 오브제컬렉션 식기세척기 + LG 디오스 오브제컬렉션 인덕션",
+   "induction_sku": "BEI3QKBLOE",
+   "install_type_spec": "빌트인전용",
+   "url": "https://www.lge.co.kr/product/electric-ranges/6ew2e-qkboe?modelId=MD10677828&pdpType=PURCHASE",
+   "listed_in_category": true
+  },
+  {
+   "bundle_code": "6EW3E-QKBOE.AKOR",
+   "title": "LG 디오스 AI 오브제컬렉션 식기세척기 + LG 디오스 오브제컬렉션 인덕션",
+   "induction_sku": "BEI3QKBLOE",
+   "install_type_spec": "빌트인전용",
+   "url": "https://www.lge.co.kr/product/electric-ranges/6ew3e-qkboe?modelId=MD10677829&pdpType=PURCHASE",
+   "listed_in_category": true
+  },
+  {
+   "bundle_code": "6EW2E-ANHOE.AKOR",
+   "title": "LG 디오스 AI 오브제컬렉션 식기세척기 + LG 디오스 오브제컬렉션 인덕션",
+   "induction_sku": "BEF3ANHLOE",
+   "install_type_spec": "빌트인전용",
+   "url": "https://www.lge.co.kr/product/electric-ranges/6ew2e-anhoe?modelId=MD10677833&pdpType=PURCHASE",
+   "listed_in_category": true
+  },
+  {
+   "bundle_code": "6EW2E-QKHOE.AKOR",
+   "title": "LG 디오스 AI 오브제컬렉션 식기세척기 + LG 디오스 오브제컬렉션 인덕션",
+   "induction_sku": "BEI3QKHLOE",
+   "install_type_spec": "빌트인전용",
+   "url": "https://www.lge.co.kr/product/electric-ranges/6ew2e-qkhoe?modelId=MD10677834&pdpType=PURCHASE",
+   "listed_in_category": true
+  },
+  {
+   "bundle_code": "1BGE-QKBOE.AKOR",
+   "title": "LG 디오스 오브제컬렉션 식기세척기 + LG 디오스 오브제컬렉션 인덕션",
+   "induction_sku": "BEI3QKBLOE",
+   "install_type_spec": "빌트인전용",
+   "url": "https://www.lge.co.kr/product/electric-ranges/1bge-qkboe?modelId=MD10677836&pdpType=PURCHASE",
+   "listed_in_category": true
+  },
+  {
+   "bundle_code": "6BG2E-AMBOE.AKOR",
+   "title": "LG 디오스 AI 오브제컬렉션 식기세척기 + LG 디오스 인덕션",
+   "induction_sku": "BEI3AMBLOE",
+   "install_type_spec": "빌트인전용",
+   "url": "https://www.lge.co.kr/product/electric-ranges/6bg2e-amboe?modelId=MD10677837&pdpType=PURCHASE",
+   "listed_in_category": true
+  },
+  {
+   "bundle_code": "4BGE-QKBOE.AKOR",
+   "title": "LG 디오스 오브제컬렉션 식기세척기 + LG 디오스 오브제컬렉션 인덕션",
+   "induction_sku": "BEI3QKBLOE",
+   "install_type_spec": "빌트인전용",
+   "url": "https://www.lge.co.kr/product/electric-ranges/4bge-qkboe?modelId=MD10677835&pdpType=PURCHASE",
+   "listed_in_category": true
+  },
+  {
+   "bundle_code": "6PF3E-ASMOE.AKOR",
+   "title": "LG 디오스 AI 오브제컬렉션 식기세척기 + LG 디오스 인덕션",
+   "induction_sku": "BEI3ASMLOE",
+   "install_type_spec": "빌트인전용",
+   "url": "https://www.lge.co.kr/product/electric-ranges/6pf3e-asmoe?modelId=MD10677831&pdpType=PURCHASE",
+   "listed_in_category": true
+  },
+  {
+   "bundle_code": "6PF3E-QEBOE.AKOR",
+   "title": "LG 디오스 AI 오브제컬렉션 식기세척기 + LG 디오스 인덕션",
+   "induction_sku": "BEI3QEBLOE",
+   "install_type_spec": "빌트인전용",
+   "url": "https://www.lge.co.kr/product/electric-ranges/6pf3e-qeboe?modelId=MD10677832&pdpType=PURCHASE",
+   "listed_in_category": true
+  },
+  {
+   "bundle_code": "5BG2-ANHLO.AKOR",
+   "title": "LG 디오스 오브제컬렉션 식기세척기 + LG 디오스 오브제컬렉션 인덕션",
+   "induction_sku": "BEI3ANHLOE",
+   "install_type_spec": "빌트인전용",
+   "url": "https://www.lge.co.kr/product/electric-ranges/5bg2-anhlo?modelId=MD10882827&pdpType=PURCHASE",
+   "listed_in_category": true
+  },
+  {
+   "bundle_code": "6BG3-ANHLOE.AKOR",
+   "title": "LG 디오스 오브제컬렉션 식기세척기 + LG 디오스 오브제컬렉션 인덕션",
+   "induction_sku": "BEI3ANHLOE",
+   "install_type_spec": "빌트인전용",
+   "url": "https://www.lge.co.kr/product/electric-ranges/6bg3-anhloe?modelId=MD10883827&pdpType=PURCHASE",
+   "listed_in_category": true
+  },
+  {
+   "bundle_code": "5BG2-QELO.AKOR",
+   "title": "LG 디오스 오브제컬렉션 식기세척기 + LG 디오스 인덕션",
+   "induction_sku": "BEI3QEBLOE",
+   "install_type_spec": "빌트인전용",
+   "url": "https://www.lge.co.kr/product/electric-ranges/5bg2-qelo?modelId=MD10883826&pdpType=PURCHASE",
+   "listed_in_category": true
+  },
+  {
+   "bundle_code": "6BG3-QELOE.AKOR",
+   "title": "LG 디오스 오브제컬렉션 식기세척기 + LG 디오스 인덕션",
+   "induction_sku": "BEI3QEBLOE",
+   "install_type_spec": "빌트인전용",
+   "url": "https://www.lge.co.kr/product/electric-ranges/6bg3-qeloe?modelId=MD10883828&pdpType=PURCHASE",
+   "listed_in_category": true
+  }
+ ]
+}

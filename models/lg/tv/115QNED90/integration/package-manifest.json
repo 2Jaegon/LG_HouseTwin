@@ -1,0 +1,232 @@
+{
+ "package": "HouseTwin-LG-TV-115QNED90-web-v01.zip",
+ "version": "v01",
+ "created": "2026-12-04",
+ "family_id": "115QNED90",
+ "sku_count": 2,
+ "glb_count": 2,
+ "skus": [
+  "115QNED90BS.AKRQ",
+  "115QNED90BW.AKRQ"
+ ],
+ "outputs": {
+  "115QNED90-stand": [
+   "115QNED90BS.AKRQ"
+  ],
+  "115QNED90-wall": [
+   "115QNED90BW.AKRQ"
+  ]
+ },
+ "supported": [
+  "SKU별 로고 variant (KHR_materials_variants, 이름=전체 SKU)",
+  "스탠드형: 바닥(다리 밑면) 원점, 벽걸이형: 본체 아래 원점·뒷면 = 벽",
+  "m 단위·Y 위·정면 +Z",
+  "공식 치수·설치 규칙 JSON (출처·쪽 번호 포함)"
+ ],
+ "verified": {
+  "appearance_90": {
+   "115QNED90BS": 90,
+   "115QNED90BW": 90
+  },
+  "dimension_max_dev_mm": 0.05,
+  "install_tests": "qa/installation-tests.json",
+  "web": "GLB 검사로 대신함(통과) — 브라우저 로더 검사는 그룹 1 LCD-STD-75 에서 스탠드형·벽걸이형 모두 통과, 편집기 배치는 미실시"
+ },
+ "not_verified": [
+  "편집기 배치(스탠드 가구 위·벽걸이 벽 부착)는 프로젝트가 있어야 하는데 프로젝트 생성(_new_project/_rebuild)이 worker.converter 에서 pxr(usd-core)을 import 한다. 로컬 Python 에 usd-core·python-multipart 가 없고, 설치는 다운로드라 사용자 승인이 필요해 멈춤",
+  "벽걸이 거치대 형상·벽 돌출 깊이 (공식 자료 없음)",
+  "index.json 키 규칙 (웹개발자 결정)"
+ ],
+ "files": [
+  {
+   "path": "web/115QNED90-stand.glb",
+   "bytes": 82496,
+   "sha256": "4dee4533e3c04213dec1e545e3228e53938f40eb6efea89a9e8b334125233ea6"
+  },
+  {
+   "path": "web/115QNED90-wall.glb",
+   "bytes": 60364,
+   "sha256": "d0bb9d2047ddb23f4795de3834e8fe749f275a1e2862dd644bf351de17362e5c"
+  },
+  {
+   "path": "metadata/family.json",
+   "bytes": 2924,
+   "sha256": "c9b11e43ce7c57803c53c33329e7703a6667ca98aa262ec5d8a64d6cdf51412e"
+  },
+  {
+   "path": "metadata/115QNED90BS.json",
+   "bytes": 2133,
+   "sha256": "e2bb5d2660dac116fb76ef9bd855266600a6503715ab94641562fa2de96bdf2d"
+  },
+  {
+   "path": "metadata/115QNED90BW.json",
+   "bytes": 2199,
+   "sha256": "fb7be8973e17720f164e1940f6a058b441765de4f46fdb0e1d83673038658df2"
+  },
+  {
+   "path": "metadata/installation/115QNED90BS.json",
+   "bytes": 3337,
+   "sha256": "b6477fe289c44cc56cd9bef7593df8deb630ec0c30e4eaa85b463223e6e657d1"
+  },
+  {
+   "path": "metadata/installation/115QNED90BW.json",
+   "bytes": 4655,
+   "sha256": "1b23637fa7b61b8c48079641e6ad418c11d8ef20a437e7fb27963634f78d65e4"
+  },
+  {
+   "path": "references/sources.json",
+   "bytes": 2894,
+   "sha256": "e18920ce15d822b652a6c6c0c2091051d9844a8b683b8a309d417afc1ccdf21c"
+  },
+  {
+   "path": "integration/housetwin-index-entry.json",
+   "bytes": 1458,
+   "sha256": "baf5b9a4c5fc002a1d9112901318e8771fc61cf3b42c3316d16b7ad9d1c35198"
+  },
+  {
+   "path": "integration/README.md",
+   "bytes": 1049,
+   "sha256": "02f24c6fa8e58e703b4c64f87b11f5f265914ad15f6bfd7217909fcf277721ec"
+  },
+  {
+   "path": "integration/WEB-DEVELOPER-KO.md",
+   "bytes": 5982,
+   "sha256": "78ce637b3b5a0e6f7ad4c024ac2558bbe0aaec9dfa3994c5e96eff69bdd1257d"
+  },
+  {
+   "path": "qa/appearance-score.json",
+   "bytes": 6288,
+   "sha256": "e1d35f0eded83f56db92a34cefd8e52748a287eb05854776020b472ef5ef14f5"
+  },
+  {
+   "path": "qa/dimension-check.json",
+   "bytes": 4797,
+   "sha256": "b47e6cc31f8028cc3d70c28c305b67bfd5f6f068cb2d216aa83c3528864bd8cb"
+  },
+  {
+   "path": "qa/installation-tests.json",
+   "bytes": 16584,
+   "sha256": "3aa04feb84d81e1348c1207970b00bd29f2e06c03772adfe1db509c44a8ba635"
+  },
+  {
+   "path": "qa/glb-inspection.json",
+   "bytes": 10424,
+   "sha256": "5a50bb8b380c7d676dec8876ec1d6b5660a51578193265851c433da2b0d488d1"
+  },
+  {
+   "path": "qa/web-check.json",
+   "bytes": 4769,
+   "sha256": "6165188aa9689a1681e2283402724cc6e808675e5a3da2aa9668f507d6b5e480"
+  },
+  {
+   "path": "qa/fusion-reopen.json",
+   "bytes": 5261,
+   "sha256": "6da994db74f31553a0386dce79a823904ecb9fc042bbe2736607d8a589aaa52d"
+  },
+  {
+   "path": "qa/renders/115QNED90BS-front.png",
+   "bytes": 294367,
+   "sha256": "8181a1f6ed6a4dad6f7b52cb4b5ff8a304479457452644e07850d8b4ae49368f"
+  },
+  {
+   "path": "qa/renders/115QNED90BS-side.png",
+   "bytes": 192919,
+   "sha256": "f7fce4268d49254b9de5d8d969950bab22124bfbcaf2d99bfe2a6a8254cfbaaf"
+  },
+  {
+   "path": "qa/renders/115QNED90BS-back.png",
+   "bytes": 289598,
+   "sha256": "58137ed080482bceee775bc7ad508242951f2862f066bec9d8363ba3790bb399"
+  },
+  {
+   "path": "qa/renders/115QNED90BS-oblique.png",
+   "bytes": 344183,
+   "sha256": "7e489440f9a24916af46c350483b4b77e2c6f36cb050cc5ab22f459ea382af42"
+  },
+  {
+   "path": "qa/renders/115QNED90BS-logo.png",
+   "bytes": 104756,
+   "sha256": "9e87048a0bc36350cb2536f921b6abe784c2f10e6ab895eb97bef13d4e82f983"
+  },
+  {
+   "path": "qa/renders/115QNED90BW-front.png",
+   "bytes": 292153,
+   "sha256": "8c4e54ab49fc64849cf137a583d274e0d524ef28cbd97bec27213b5363464f22"
+  },
+  {
+   "path": "qa/renders/115QNED90BW-side.png",
+   "bytes": 188695,
+   "sha256": "25dcc14392f0c55f4ce4413e9ada3ea98a5564a4fdeef434a12e36fd37ccff28"
+  },
+  {
+   "path": "qa/renders/115QNED90BW-back.png",
+   "bytes": 286428,
+   "sha256": "a3d9bd0bd1ca64859e90d4d1f8bb5fc5636115cdadc63c922a7bac47462923c1"
+  },
+  {
+   "path": "qa/renders/115QNED90BW-oblique.png",
+   "bytes": 339573,
+   "sha256": "3de91f15e712f20196eb28c8ecc672b0a265af88b793057200f0be9f818c9ba8"
+  },
+  {
+   "path": "qa/renders/115QNED90BW-logo.png",
+   "bytes": 105060,
+   "sha256": "8ad3e67e26b14baf2a64e49e31a695829ec952c19ed6133d01a20cc89b68c6d3"
+  },
+  {
+   "path": "qa/compare/115QNED90BS-back-compare.jpg",
+   "bytes": 33005,
+   "sha256": "545ad5c33fc212475a5726b57fd02bc6c7e2dc79c672b99a48657bed378b4a48",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/115QNED90BS-front-compare.jpg",
+   "bytes": 29254,
+   "sha256": "22e25d6104dd97ea8e06b674520818a22d64b7d3f4ded71f6b8946b20a59f090",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/115QNED90BS-oblique-compare.jpg",
+   "bytes": 33157,
+   "sha256": "9c0a4d32f17de089a439a7de52c4fd9e89f4edcee9df58da7a5152324482a68a",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/115QNED90BS-side-compare.jpg",
+   "bytes": 23936,
+   "sha256": "32b70d6d6b561834841e7bc8900b756bd52102f7b73330290fee04827c5c35a5",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/115QNED90BW-back-compare.jpg",
+   "bytes": 32549,
+   "sha256": "d069243fdeb502df61f31af6726272c19917ee7aa9504a448174a34da193f362",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/115QNED90BW-front-compare.jpg",
+   "bytes": 28927,
+   "sha256": "5ffc492a1da90a98e7cac373753f0e8b71f4456524b19d0d458093124827a29f",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/115QNED90BW-oblique-compare.jpg",
+   "bytes": 32394,
+   "sha256": "76508ec81d032849fb0090b5f4ba6e5326140bab569f6dbd6626298b21054c66",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "qa/compare/115QNED90BW-side-compare.jpg",
+   "bytes": 23055,
+   "sha256": "b5b9d6609b4f46982861c7f5bb898bd69edad878e4cfe54676259865746d2fda",
+   "note": "공식 사진 포함"
+  },
+  {
+   "path": "integration/install_check.py",
+   "bytes": 5211,
+   "sha256": "23e3f281bf278dadc8a9bb0a232a730572d8991edf7573d5811388a397d79efd",
+   "note": "설치 판정 참고 구현 (Python)"
+  }
+ ],
+ "source_package": "HouseTwin-LG-TV-115QNED90-source-v01.zip (편집 원본, 웹 등록에는 필요 없음)"
+}

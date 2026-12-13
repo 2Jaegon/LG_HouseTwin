@@ -1,0 +1,55 @@
+{
+ "family_id": "PLUS-1T",
+ "category": "air-purifier",
+ "version": "v01",
+ "install": "floor",
+ "shared_geometry": "원통 1단 몸체(진회색 금속 받침 원판·오목한 목·흰 몸체·이음·클린부스터 닫힌 자세·윗면 토출 그릴·표시부). 흡입 구멍 무늬는 회색조 텍스처 × 몸체 색",
+ "grouping_evidence": "SKU 1개 그룹. 사양표 343 x 587 x 343·11.1 kg",
+ "outputs": [
+  {
+   "id": "PLUS-1T-floor",
+   "install": "floor",
+   "install_ko": "바닥형(이동형)",
+   "glb": "web/PLUS-1T-floor.glb",
+   "glb_sha256": "7c10cc8652cce270f51a70b17e5bfac3a335f31af020d669da131ad4b4f8e37e",
+   "bytes": 931928,
+   "size_mm_glb": {
+    "x_w": 343.0,
+    "y_h": 587.0,
+    "z_d": 342.96
+   },
+   "bbox_mm": {
+    "w": 343.0,
+    "h": 587.0,
+    "d": 343.0
+   },
+   "bbox_basis": "사양표·설명서 343 x 587 x 343 (클린부스터 정지 시). 작동 시 높이 824 는 만들지 않음(정지 상태 하나)",
+   "parts": {
+    "Base": "ap_base_metal",
+    "Body": "AS195DWWA.AKOR__body_grille",
+    "Booster": "AS195DWWA.AKOR__body",
+    "BoosterGrille": "ap_grille_top",
+    "Display": "ap_display",
+    "DisplayPrint": "ap_print_display",
+    "LogoUpper": "ap_print_lg_logo",
+    "Neck": "ap_neck",
+    "Seam": "ap_black"
+   },
+   "variants": [
+    {
+     "index": 0,
+     "name": "AS195DWWA.AKOR",
+     "sku": "AS195DWWA",
+     "metadata": "metadata/AS195DWWA.json"
+    }
+   ]
+  }
+ ],
+ "color_roles": [
+  "body",
+  "body_grille"
+ ],
+ "origin": "원점 = bbox 바닥 가운데 = 원통 축 바닥(받침 원판 밑면 y=0)",
+ "axes": "m, Y 위, 정면 +Z, 배율 1",
+ "loader_note": "HouseTwin viewer.js loadVariant 가 index.json 의 variant(=전체 SKU) 이름으로 KHR_materials_variants 를 고른다 (qa/web-check.json)"
+}

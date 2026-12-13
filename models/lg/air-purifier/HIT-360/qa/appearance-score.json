@@ -1,0 +1,227 @@
+{
+ "rubric": {
+  "silhouette": 25,
+  "parts": 20,
+  "color": 20,
+  "print": 15,
+  "details": 10,
+  "shading": 10
+ },
+ "scorer": "Claude (AI) 눈 비교 + 같은 카메라 실루엣 차이(XOR). 사람이 한 번 더 봐 주는 것을 권함",
+ "meaning": "외관 비교 점수이며 실물 치수·설치 정확도가 아니다",
+ "render": "최종 GLB 를 Blender Cycles 로 다시 불러와 공식 사진마다 맞춘 핀홀 카메라(metadata/photo-cameras.json)로 렌더 (tools/modeling/air-purifier/blender_render_qa.py)",
+ "skus": {
+  "AS156HWWC": {
+   "photos": {
+    "front": "AS156HWWC_large-m01.jpg",
+    "top": "AS156HWWC_large-m07.jpg"
+   },
+   "renders": [
+    "qa/renders/AS156HWWC-front.png",
+    "qa/renders/AS156HWWC-top.png"
+   ],
+   "compare_images": [
+    "qa/compare/AS156HWWC-front-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/AS156HWWC-top-compare.jpg (전달 ZIP 에만, 공식 사진 포함)"
+   ],
+   "silhouette_xor_percent": {
+    "front": 4.2,
+    "top": 1.0
+   },
+   "note": null,
+   "items": {
+    "silhouette": {
+     "score": 23,
+     "max": 25,
+     "reason": "XOR 정면 4.2~4.3 %(대부분 구멍 점)·위 0.8~1.0 %. 곧은 원통·흰 받침판·목 비례 맞음. 몸체 아래 끝 양옆이 사진보다 조금 일찍 좁아짐"
+    },
+    "parts": {
+     "score": 18,
+     "max": 20,
+     "reason": "흰 받침판·진회색 목·흰 몸체·윗면 검은 그릴(낮게)·흰 표시 원판(가장 높게) 있음"
+    },
+    "color": {
+     "score": 18,
+     "max": 20,
+     "reason": "흰 몸체·목 밝기 사진과 비슷. 구멍 부분이 렌더 해상도에서 사진보다 옅게 보임"
+    },
+    "print": {
+     "score": 13,
+     "max": 15,
+     "reason": "흡입 구멍 무늬(위 25 % 민무늬, 아래로 촘촘), LG 로고, 표시 원판 아이콘(단순화). 윗면 그릴 방사형 살은 없음"
+    },
+    "details": {
+     "score": 9,
+     "max": 10,
+     "reason": "위 테·표시 원판 모서리·몸체 아래 끝·받침판 모서리 있음"
+    },
+    "shading": {
+     "score": 9,
+     "max": 10,
+     "reason": "흰 배경 스튜디오 조명과 비슷"
+    }
+   },
+   "total": 90,
+   "pass_90": true
+  },
+  "AS186HWWL": {
+   "photos": {
+    "front": "AS186HWWL_large-m01.jpg",
+    "top": "AS186HWWL_large-m07.jpg"
+   },
+   "renders": [
+    "qa/renders/AS186HWWL-front.png",
+    "qa/renders/AS186HWWL-top.png"
+   ],
+   "compare_images": [
+    "qa/compare/AS186HWWL-front-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/AS186HWWL-top-compare.jpg (전달 ZIP 에만, 공식 사진 포함)"
+   ],
+   "silhouette_xor_percent": {
+    "front": 4.2,
+    "top": 0.8
+   },
+   "note": null,
+   "items": {
+    "silhouette": {
+     "score": 23,
+     "max": 25,
+     "reason": "XOR 정면 4.2~4.3 %(대부분 구멍 점)·위 0.8~1.0 %. 곧은 원통·흰 받침판·목 비례 맞음. 몸체 아래 끝 양옆이 사진보다 조금 일찍 좁아짐"
+    },
+    "parts": {
+     "score": 18,
+     "max": 20,
+     "reason": "흰 받침판·진회색 목·흰 몸체·윗면 검은 그릴(낮게)·흰 표시 원판(가장 높게) 있음"
+    },
+    "color": {
+     "score": 18,
+     "max": 20,
+     "reason": "흰 몸체·목 밝기 사진과 비슷. 구멍 부분이 렌더 해상도에서 사진보다 옅게 보임"
+    },
+    "print": {
+     "score": 13,
+     "max": 15,
+     "reason": "흡입 구멍 무늬(위 25 % 민무늬, 아래로 촘촘), LG 로고, 표시 원판 아이콘(단순화). 윗면 그릴 방사형 살은 없음"
+    },
+    "details": {
+     "score": 9,
+     "max": 10,
+     "reason": "위 테·표시 원판 모서리·몸체 아래 끝·받침판 모서리 있음"
+    },
+    "shading": {
+     "score": 9,
+     "max": 10,
+     "reason": "흰 배경 스튜디오 조명과 비슷"
+    }
+   },
+   "total": 90,
+   "pass_90": true
+  },
+  "AS186HWWA": {
+   "photos": {
+    "front": "AS186HWWA_large-m01.jpg",
+    "top": "AS186HWWA_large-m07.jpg"
+   },
+   "renders": [
+    "qa/renders/AS186HWWA-front.png",
+    "qa/renders/AS186HWWA-top.png"
+   ],
+   "compare_images": [
+    "qa/compare/AS186HWWA-front-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/AS186HWWA-top-compare.jpg (전달 ZIP 에만, 공식 사진 포함)"
+   ],
+   "silhouette_xor_percent": {
+    "front": 4.2,
+    "top": 1.0
+   },
+   "note": null,
+   "items": {
+    "silhouette": {
+     "score": 23,
+     "max": 25,
+     "reason": "XOR 정면 4.2~4.3 %(대부분 구멍 점)·위 0.8~1.0 %. 곧은 원통·흰 받침판·목 비례 맞음. 몸체 아래 끝 양옆이 사진보다 조금 일찍 좁아짐"
+    },
+    "parts": {
+     "score": 18,
+     "max": 20,
+     "reason": "흰 받침판·진회색 목·흰 몸체·윗면 검은 그릴(낮게)·흰 표시 원판(가장 높게) 있음"
+    },
+    "color": {
+     "score": 18,
+     "max": 20,
+     "reason": "흰 몸체·목 밝기 사진과 비슷. 구멍 부분이 렌더 해상도에서 사진보다 옅게 보임"
+    },
+    "print": {
+     "score": 13,
+     "max": 15,
+     "reason": "흡입 구멍 무늬(위 25 % 민무늬, 아래로 촘촘), LG 로고, 표시 원판 아이콘(단순화). 윗면 그릴 방사형 살은 없음"
+    },
+    "details": {
+     "score": 9,
+     "max": 10,
+     "reason": "위 테·표시 원판 모서리·몸체 아래 끝·받침판 모서리 있음"
+    },
+    "shading": {
+     "score": 9,
+     "max": 10,
+     "reason": "흰 배경 스튜디오 조명과 비슷"
+    }
+   },
+   "total": 90,
+   "pass_90": true
+  },
+  "AS156HWWL": {
+   "photos": {
+    "front": "AS156HWWL_large-m01.jpg",
+    "top": "AS156HWWL_large-m07.jpg"
+   },
+   "renders": [
+    "qa/renders/AS156HWWL-front.png",
+    "qa/renders/AS156HWWL-top.png"
+   ],
+   "compare_images": [
+    "qa/compare/AS156HWWL-front-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/AS156HWWL-top-compare.jpg (전달 ZIP 에만, 공식 사진 포함)"
+   ],
+   "silhouette_xor_percent": {
+    "front": 4.2,
+    "top": 0.8
+   },
+   "note": null,
+   "items": {
+    "silhouette": {
+     "score": 23,
+     "max": 25,
+     "reason": "XOR 정면 4.2~4.3 %(대부분 구멍 점)·위 0.8~1.0 %. 곧은 원통·흰 받침판·목 비례 맞음. 몸체 아래 끝 양옆이 사진보다 조금 일찍 좁아짐"
+    },
+    "parts": {
+     "score": 18,
+     "max": 20,
+     "reason": "흰 받침판·진회색 목·흰 몸체·윗면 검은 그릴(낮게)·흰 표시 원판(가장 높게) 있음"
+    },
+    "color": {
+     "score": 18,
+     "max": 20,
+     "reason": "흰 몸체·목 밝기 사진과 비슷. 구멍 부분이 렌더 해상도에서 사진보다 옅게 보임"
+    },
+    "print": {
+     "score": 13,
+     "max": 15,
+     "reason": "흡입 구멍 무늬(위 25 % 민무늬, 아래로 촘촘), LG 로고, 표시 원판 아이콘(단순화). 윗면 그릴 방사형 살은 없음"
+    },
+    "details": {
+     "score": 9,
+     "max": 10,
+     "reason": "위 테·표시 원판 모서리·몸체 아래 끝·받침판 모서리 있음"
+    },
+    "shading": {
+     "score": 9,
+     "max": 10,
+     "reason": "흰 배경 스튜디오 조명과 비슷"
+    }
+   },
+   "total": 90,
+   "pass_90": true
+  }
+ }
+}

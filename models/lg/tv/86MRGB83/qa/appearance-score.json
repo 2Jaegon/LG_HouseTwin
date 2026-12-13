@@ -1,0 +1,126 @@
+{
+ "rubric": {
+  "front": 25,
+  "side_section": 25,
+  "back": 20,
+  "stand_mount": 15,
+  "color_logo": 15
+ },
+ "scorer": "Claude (AI) 눈 비교 + 같은 배율 실루엣 차이(XOR). 사람이 한 번 더 봐 주는 것을 권함",
+ "meaning": "외관 비교 점수이며 실물 치수·설치 정확도가 아니다",
+ "render": "최종 GLB 를 Blender Cycles 로 다시 불러와 사진과 같은 px/mm 정사영(정면·옆·뒤)과 맞춘 원근(사선)으로 렌더 (tools/modeling/tv/blender_render_qa.py)",
+ "silhouette_xor_percent": {
+  "86MRGB83BES-front": 1.2,
+  "86MRGB83BES-side": 1.2,
+  "86MRGB83BES-back": 0.9,
+  "86MRGB83BES-oblique": 0.8,
+  "86MRGB83BEW-front": 1.4,
+  "86MRGB83BEW-side": 20.9,
+  "86MRGB83BEW-back": 1.0,
+  "86MRGB83BEW-oblique": 1.4
+ },
+ "skus": {
+  "86MRGB83BES": {
+   "photos": {
+    "front": "86MRGB83BEA large-m04.jpg",
+    "side": "86MRGB83BEA large-m05.jpg",
+    "back": "86MRGB83BEA large-m06.jpg",
+    "oblique": "86MRGB83BEA large-m07.jpg"
+   },
+   "renders": [
+    "qa/renders/86MRGB83BES-front.png",
+    "qa/renders/86MRGB83BES-side.png",
+    "qa/renders/86MRGB83BES-back.png",
+    "qa/renders/86MRGB83BES-oblique.png",
+    "qa/renders/86MRGB83BES-logo.png"
+   ],
+   "compare_images": [
+    "qa/compare/86MRGB83BES-front-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/86MRGB83BES-side-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/86MRGB83BES-back-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/86MRGB83BES-oblique-compare.jpg (전달 ZIP 에만, 공식 사진 포함)"
+   ],
+   "note": null,
+   "items": {
+    "front": {
+     "score": 24,
+     "max": 25,
+     "reason": "정면 bbox 1929×1174(1108) 사양표·m02 치수 그림과 같고, 같은 배율 사진과 실루엣 차이 1.2~1.4%. 테두리 2 mm·턱 17 mm·조이스틱(왼쪽 아래)·다리 위치 일치. 턱과 화면의 밝기 차이가 사진보다 약함 (-1)"
+    },
+    "side_section": {
+     "score": 23,
+     "max": 25,
+     "reason": "옆 단면: 얇은 위쪽 몸체(앞뒤 38.5)와 아래 모듈 계단(51.6), 위 끝 기울기, 다리 세움대가 사진과 일치(스탠드형 실루엣 차이 1.2%). 모듈 옆 경사면(944~960)·뒤 모서리 둥글기를 평면 근사 (-2)"
+    },
+    "back": {
+     "score": 17,
+     "max": 20,
+     "reason": "위 얇은 몸체와 아래 모듈 경계(502.5), VESA 600×400 구멍 4개, 단자 자리, 다리 자리가 사진과 일치(뒤 실루엣 차이 0.9~1.0%). 단자부는 상자 근사(사진은 ㄱ자 덮개), 라벨 스티커·통풍 구멍 없음 (-3)"
+    },
+    "stand_mount": {
+     "score": 14,
+     "max": 15,
+     "reason": "스탠드형: 다리 세움대(높이 221)·발 ㅅ자·폭 1700·깊이 359 가 사진 실루엣과 일치, 윗면 모따기 없음 (-1)"
+    },
+    "color_logo": {
+     "score": 13,
+     "max": 15,
+     "reason": "뒤 위쪽이 아래 모듈보다 밝은 것(사진 70/53)과 화면·턱 밝기는 그룹 1 재질값으로 비슷. 로고 'LG 얼굴 마크 + LG' 자리 일치하지만 글꼴 근사·마크 단순화, 사선 구도 왼쪽 화면 반사 띠가 사진보다 어두움 (-2)"
+    }
+   },
+   "total": 91,
+   "pass_90": true
+  },
+  "86MRGB83BEW": {
+   "photos": {
+    "front": "86MRGB83BEA large-m04.jpg",
+    "side": "86MRGB83BEA large-m05.jpg",
+    "back": "86MRGB83BEA large-m06.jpg",
+    "oblique": "86MRGB83BEA large-m07.jpg"
+   },
+   "renders": [
+    "qa/renders/86MRGB83BEW-front.png",
+    "qa/renders/86MRGB83BEW-side.png",
+    "qa/renders/86MRGB83BEW-back.png",
+    "qa/renders/86MRGB83BEW-oblique.png",
+    "qa/renders/86MRGB83BEW-logo.png"
+   ],
+   "compare_images": [
+    "qa/compare/86MRGB83BEW-front-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/86MRGB83BEW-side-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/86MRGB83BEW-back-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/86MRGB83BEW-oblique-compare.jpg (전달 ZIP 에만, 공식 사진 포함)"
+   ],
+   "note": "벽걸이 SKU 인데 공식 사진은 스탠드형 페이지 것(같은 model_name 86MRGB83BEA). 몸체만 비교, 옆 구도 실루엣 차이 20.9% 는 사진의 다리 때문",
+   "items": {
+    "front": {
+     "score": 24,
+     "max": 25,
+     "reason": "정면 bbox 1929×1174(1108) 사양표·m02 치수 그림과 같고, 같은 배율 사진과 실루엣 차이 1.2~1.4%. 테두리 2 mm·턱 17 mm·조이스틱(왼쪽 아래)·다리 위치 일치. 턱과 화면의 밝기 차이가 사진보다 약함 (-1)"
+    },
+    "side_section": {
+     "score": 23,
+     "max": 25,
+     "reason": "옆 단면: 얇은 위쪽 몸체(앞뒤 38.5)와 아래 모듈 계단(51.6), 위 끝 기울기, 다리 세움대가 사진과 일치(스탠드형 실루엣 차이 1.2%). 모듈 옆 경사면(944~960)·뒤 모서리 둥글기를 평면 근사 (-2)"
+    },
+    "back": {
+     "score": 17,
+     "max": 20,
+     "reason": "위 얇은 몸체와 아래 모듈 경계(502.5), VESA 600×400 구멍 4개, 단자 자리, 다리 자리가 사진과 일치(뒤 실루엣 차이 0.9~1.0%). 단자부는 상자 근사(사진은 ㄱ자 덮개), 라벨 스티커·통풍 구멍 없음 (-3)"
+    },
+    "stand_mount": {
+     "score": 14,
+     "max": 15,
+     "reason": "벽걸이형: 거치대 WB24GDC 는 공식 치수가 없어 넣지 않았고(벽밀착 여부 확인 못 함), 비교 사진이 스탠드형 페이지 것이라 거치대 모습은 비교 못 함 (-1)"
+    },
+    "color_logo": {
+     "score": 13,
+     "max": 15,
+     "reason": "뒤 위쪽이 아래 모듈보다 밝은 것(사진 70/53)과 화면·턱 밝기는 그룹 1 재질값으로 비슷. 로고 'LG 얼굴 마크 + LG' 자리 일치하지만 글꼴 근사·마크 단순화, 사선 구도 왼쪽 화면 반사 띠가 사진보다 어두움 (-2)"
+    }
+   },
+   "total": 91,
+   "pass_90": true
+  }
+ }
+}

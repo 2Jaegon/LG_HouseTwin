@@ -1,0 +1,70 @@
+{
+ "sku": "FS065PSKA",
+ "full_code": "FS065PSKA.AKOR",
+ "install": "floor",
+ "product_mm": {
+  "body": {
+   "w": 265,
+   "h": 1120,
+   "d": 265
+  },
+  "source": {
+   "title": "lge.co.kr 상세 페이지 사양표",
+   "url": "https://www.lge.co.kr/product/air-purifier/fs065pska",
+   "checked_at": "2026-12-07"
+  },
+  "glb_bbox": {
+   "w": 354.0,
+   "h": 1140.0,
+   "d": 354.0
+  },
+  "glb_bbox_basis": "세이프 플레이트를 끼운 설치 모습. 본체 265 x 1120 x 265 = 사양표·설명서, 폭·깊이 354 = 플레이트(추정), 높이 1140 = 본체 + 플레이트 위 20(추정)"
+ },
+ "weight_kg": {
+  "value": 11.1,
+  "status": "공식",
+  "source": {
+   "title": "lge.co.kr 상세 페이지 사양표",
+   "url": "https://www.lge.co.kr/product/air-purifier/fs065pska",
+   "checked_at": "2026-12-07"
+  }
+ },
+ "footprint": {
+  "w": {
+   "value": 354.0,
+   "status": "추정",
+   "basis": "세이프 플레이트 지름 354 은 m01 사진 비 추정(공식 치수 없음). 공식 265 는 본체 지름"
+  },
+  "d": {
+   "value": 354.0,
+   "status": "추정",
+   "basis": "세이프 플레이트 지름 354 은 m01 사진 비 추정(공식 치수 없음). 공식 265 는 본체 지름"
+  }
+ },
+ "clearances": {
+  "top_min": {
+   "value": 1140.0,
+   "status": "추정",
+   "text": "제품 높이(GLB bbox 높이)",
+   "basis": "세이프 플레이트를 끼운 설치 모습. 본체 265 x 1120 x 265 = 사양표·설명서, 폭·깊이 354 = 플레이트(추정), 높이 1140 = 본체 + 플레이트 위 20(추정)"
+  },
+  "wall_min": {
+   "value": 1000,
+   "status": "공식",
+   "text": "벽면에서 1m 이상 간격을 유지하여 설치하세요 (온풍 겸용: 가연성 소재는 공기 배출구에서 최소 1m 이상, p6)",
+   "source": {
+    "title": "LG 제품 사용 설명서(OWM)",
+    "manual": "FS065PSKA_OWM_20250110.pdf p16·p17",
+    "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=OemmSh1Gkd53kglMrgsbw"
+   },
+   "rule": "미만이면 '확인 필요'(설명서: 확보되지 않으면 청정 능력이 떨어질 수 있음 — 설치 불가 문구 아님)"
+  }
+ },
+ "install_type": "바닥에 놓는 형(이동형)",
+ "reference_surfaces": {
+  "floor": "GLB y=0 = 바닥",
+  "centre": "GLB x=z=0 = 바닥 가운데(원통 축)",
+  "top": "GLB y = 1140 mm"
+ },
+ "policy": "결과는 '적합 후보'가 최고이며 설치 승인이 아니다"
+}

@@ -1,0 +1,54 @@
+{
+ "family_id": "OLED77C6-WALL",
+ "category": "tv",
+ "version": "v01",
+ "shared_geometry": "SKU 하나(OLED77C6QW), GLB 하나(벽걸이형): 화면·앞 테두리·턱·얇은 판·뒤 상자·단자 홈·아래 가운데 조각. 로고 데칼은 투명(앞면 로고 없음)",
+ "grouping_evidence": "OLED77C6QW 하나(사양표 제외 1711×982×47.1, VESA 300×200, 23.5 kg)",
+ "product_source": "lge.co.kr 상세 페이지 사양표 (2026-12-03 조회)",
+ "outputs": [
+  {
+   "id": "OLED77C6-wall",
+   "size_in": 77,
+   "install": "wall",
+   "install_ko": "벽걸이형",
+   "glb": "web/OLED77C6-wall.glb",
+   "glb_sha256": "469befed369a3b52d770ec5baae5bfd51b4106808c50995f9b612a8681359fa2",
+   "bytes": 41936,
+   "size_mm_glb": {
+    "x_w": 1711.0,
+    "y_h": 982.0,
+    "z_d": 47.15
+   },
+   "official_bbox_mm": {
+    "w": 1711,
+    "h": 982,
+    "d": 47.1
+   },
+   "parts": {
+    "Chin": "tv_chin",
+    "FrontFrame": "tv_frame",
+    "Housing": "tv_back",
+    "Joystick": "tv_frame",
+    "Logo": "OLED77C6QW.AKRG__logo",
+    "PortPanel": "tv_port",
+    "RearPlate": "tv_plate",
+    "Screen": "tv_screen"
+   },
+   "variants": [
+    {
+     "index": 0,
+     "name": "OLED77C6QW.AKRG",
+     "sku": "OLED77C6QW",
+     "metadata": "metadata/OLED77C6QW.json"
+    }
+   ]
+  }
+ ],
+ "variant_part": "Logo",
+ "origin": {
+  "stand": "바닥(다리 밑면)의 가운데, 다리 앞뒤 끝 사이 가운데가 z=0",
+  "wall": "본체 아래 끝의 가운데, 몸체 앞(턱)~뒤 가운데 판 사이 가운데가 z=0"
+ },
+ "axes": "m, Y 위, 정면(화면) +Z, 배율 1",
+ "loader_note": "HouseTwin viewer.js loadVariant 가 index.json 의 variant(=전체 SKU) 이름으로 KHR_materials_variants 를 고른다 (qa/web-check.json 로더 검사)"
+}

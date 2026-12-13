@@ -1,0 +1,25 @@
+{
+ "HouseTwin-LG-TV-32LB650-web-v01.zip": {
+  "files": 25,
+  "bytes": 1401775,
+  "absolute_path_hits": []
+ },
+ "HouseTwin-LG-TV-32LB650-source-v01.zip": {
+  "files": 21,
+  "bytes": 712209,
+  "absolute_path_hits": []
+ },
+ "web_checks": {
+  "manifest_sha256_mismatch": [],
+  "glbs": {
+   "32LB650-stand": {
+    "external_uris": [],
+    "variants": [
+     "32LB650BES.AKRG"
+    ]
+   }
+  },
+  "index_entry_files_exist": true,
+  "index_variants_in_glb": true
+ }
+}

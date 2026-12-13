@@ -1,0 +1,98 @@
+{
+ "checked_at": "2026-12-07",
+ "browser_check": {
+  "result": "통과(로더 검사, 바닥형 첫 그룹) — 편집기 배치는 미실시",
+  "environment": {
+   "web_source": "정수기 때와 같은 origin/jiye de54ff7b 의 apps/web/vendor (three r160, GLTFLoader, meshopt decoder) 복사본을 _local/webcheck/ap/ 에 두고 정적 서버(127.0.0.1:8772)로 실행. 웹 코드·저장소 수정 없음",
+   "page": "_local/webcheck/ap/check.html: viewer.js loadVariant 와 같은 순서(index.json → glb → KHR_materials_variants 선택)로 적재. companions.json 은 없음(404, 정상 — 파우셋 같은 딸린 부품 없음)",
+   "temp_only": "임시 index.json 에 이 그룹 3개 키(AS305DWWL, AS305DWWA, AS235DWSA → PLUS-2T-floor.glb)"
+  },
+  "loader_check": {
+   "three_revision": "160",
+   "results": [
+    {
+     "key": "AS305DWWL",
+     "glb": "PLUS-2T-floor.glb",
+     "variant": "AS305DWWL.AKOR",
+     "variant_index": 0,
+     "size_mm": [
+      376,
+      1073,
+      376
+     ],
+     "min_mm": [
+      -188,
+      0,
+      -188
+     ],
+     "materials": {
+      "body": "AS305DWWL.AKOR__body",
+      "grille": "AS305DWWL.AKOR__body_grille (흡입 구멍 텍스처 × 색)"
+     },
+     "bbox_match": true,
+     "origin_ok": true,
+     "pass": true
+    },
+    {
+     "key": "AS305DWWA",
+     "glb": "PLUS-2T-floor.glb",
+     "variant": "AS305DWWA.AKOR",
+     "variant_index": 1,
+     "size_mm": [
+      376,
+      1073,
+      376
+     ],
+     "min_mm": [
+      -188,
+      0,
+      -188
+     ],
+     "materials": {
+      "body": "AS305DWWA.AKOR__body",
+      "grille": "AS305DWWA.AKOR__body_grille (흡입 구멍 텍스처 × 색)"
+     },
+     "bbox_match": true,
+     "origin_ok": true,
+     "pass": true
+    },
+    {
+     "key": "AS235DWSA",
+     "glb": "PLUS-2T-floor.glb",
+     "variant": "AS235DWSA.AKOR",
+     "variant_index": 2,
+     "size_mm": [
+      376,
+      1073,
+      376
+     ],
+     "min_mm": [
+      -188,
+      0,
+      -188
+     ],
+     "materials": {
+      "body": "AS235DWSA.AKOR__body",
+      "grille": "AS235DWSA.AKOR__body_grille (흡입 구멍 텍스처 × 색)"
+     },
+     "bbox_match": true,
+     "origin_ok": true,
+     "pass": true
+    }
+   ],
+   "all_pass": true,
+   "view": "세 키 모두 같은 흰 원통 2단 + 검은 링으로 그려지고 흡입 구멍 텍스처(baseColorTexture × factor)가 보임"
+  },
+  "editor_placement": {
+   "result": "미실시",
+   "reason": "앱 편집기 배치는 프로젝트 생성에 usd-core 등 추가 설치(다운로드)가 필요해 정수기·TV 때와 같이 하지 않음",
+   "substitute": "qa/glb-inspection.json(원점·축·크기·variant) + qa/installation-tests.json(받침만 y=0 접지, bbox·원점)"
+  },
+  "not_verified": [
+   "앱 편집기에서 바닥 배치·새로고침 유지",
+   "앱 surface.js·조명에서 흰 몸체 밝기(Blender 렌더로만 사진과 비교)",
+   "index.json 등록(웹개발자 결정)"
+  ],
+  "web_registration": "하지 않음(웹 배포·병합 금지). 제안은 integration/housetwin-index-entry.json"
+ }
+}

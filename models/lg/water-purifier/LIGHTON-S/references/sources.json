@@ -1,0 +1,81 @@
+{
+ "family_id": "LIGHTON-S",
+ "checked_at": "2026-12-05",
+ "general": {
+  "PDP": "각 SKU product_url 의 사양표(2026-12-05 조회, 페이지 HTML 은 저장하지 않고 값만 옮김)",
+  "manual_search": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=<SKU>&type=manual",
+  "install_guide": "https://www.lge.co.kr/story/user-guide/lg-water-purifiers-install-guide",
+  "web_index": "git show origin/jiye:apps/web/models/products/index.json (de54ff7b, 읽기만)",
+  "local_only": "내려받는 파일은 모두 _local/lge/water-purifier/ (Git 제외)"
+ },
+ "install_guide": {
+  "url": "https://www.lge.co.kr/story/user-guide/lg-water-purifiers-install-guide",
+  "checked_at": "2026-12-05",
+  "figures_local": "_local/lge/water-purifier/install-guide/"
+ },
+ "skus": [
+  {
+   "sku": "WD121MCB",
+   "full_code": "WD121MCB.AKOR",
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd121mcb",
+   "spec_checked_at": "2026-12-05",
+   "manuals": [
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2026.06.30",
+     "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=GS4Lz8iTLh0sjGQsOQHXvw",
+     "bytes": null,
+     "head_status": "<HTTPError 403: 'Forbidden'>"
+    },
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.08.13",
+     "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=mHMAPmgV10l0IRUX8SnJQ",
+     "bytes": 1570778,
+     "head_status": "ok"
+    }
+   ],
+   "gallery_dir": "https://www.lge.co.kr/kr/images/water-purifiers/md10894829/gallery/",
+   "photos_used": {
+    "front": "WD121MCB_large-m01.jpg",
+    "side": "WD121MCB_large-m06.jpg",
+    "top": "WD121MCB_large-m07.jpg",
+    "oblique": "WD121MCB_large-m04.jpg"
+   }
+  },
+  {
+   "sku": "WD221MCB",
+   "full_code": "WD221MCB.AKOR",
+   "product_url": "https://www.lge.co.kr/product/water-purifiers/wd221mcb",
+   "spec_checked_at": "2026-12-05",
+   "manuals": [
+    {
+     "code": "OLM",
+     "type": "제품 사용 설명서(바로보기용)",
+     "date": "2026.08.25",
+     "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=ajKpxjLacpdSRwPBJydZQ",
+     "bytes": 14273843,
+     "head_status": "ok"
+    },
+    {
+     "code": "OWM",
+     "type": "제품 사용 설명서",
+     "date": "2026.08.13",
+     "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=2Y4sq8427xAX09Zk3CjQ",
+     "bytes": 1580342,
+     "head_status": "ok"
+    }
+   ],
+   "gallery_dir": "https://www.lge.co.kr/kr/images/water-purifiers/md10894832/gallery/",
+   "photos_used": {
+    "front": "WD221MCB_large-m01.jpg",
+    "side": "WD221MCB_large-m06.jpg",
+    "top": "WD221MCB_large-m07.jpg",
+    "oblique": "WD221MCB_large-m04.jpg"
+   }
+  }
+ ],
+ "local_only": "PDF·사진 원본은 _local/lge/water-purifier/ (Git 제외). 비교 이미지만 웹 ZIP qa/compare/ 에 들어감"
+}

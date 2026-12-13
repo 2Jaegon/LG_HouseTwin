@@ -1,0 +1,69 @@
+{
+ "family_id": "OLED77C6-WALL",
+ "measured_from": [
+  "qa/fusion-reopen.json (F3D 다시 열기, 출력별)",
+  "qa/glb-inspection.json (최종 GLB accessor)",
+  "_local/work/<FAMILY>/fusion-build.json (VESA 구멍 원통 면 중심)"
+ ],
+ "outputs": {
+  "OLED77C6-wall": [
+   {
+    "item": "폭 W (스탠드 제외)",
+    "official_mm": 1711,
+    "fusion_mm": 1711.0,
+    "glb_mm": 1711.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   },
+   {
+    "item": "높이 H (스탠드 제외)",
+    "official_mm": 982,
+    "fusion_mm": 982.0,
+    "glb_mm": 982.0,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   },
+   {
+    "item": "깊이 D (스탠드 제외, GLB 는 로고 데칼 0.05 포함)",
+    "official_mm": 47.1,
+    "fusion_mm": 47.1,
+    "glb_mm": 47.15,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.05,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   },
+   {
+    "item": "깊이 D (로고 데칼 뺀 몸체)",
+    "official_mm": 47.1,
+    "fusion_mm": 47.1,
+    "glb_mm": 47.1,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": 0.0,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   },
+   {
+    "item": "VESA 가로 간격",
+    "official_mm": 300,
+    "fusion_mm": 300.0,
+    "glb_mm": null,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": null,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   },
+   {
+    "item": "VESA 세로 간격",
+    "official_mm": 200,
+    "fusion_mm": 200.0,
+    "glb_mm": null,
+    "dev_fusion_mm": 0.0,
+    "dev_glb_mm": null,
+    "source": "사양표 (lge.co.kr, 2026-12-03)"
+   }
+  ]
+ },
+ "max_abs_dev_mm": 0.05,
+ "max_abs_dev_mm_without_logo_decal": 0.0,
+ "note": "외관 점수로 치수 편차를 상쇄하지 않는다. 벽걸이 GLB 깊이 +0.05 mm 는 턱 앞 로고 데칼 면(Logo). 스탠드형은 데칼이 bbox 안"
+}

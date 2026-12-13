@@ -1,0 +1,64 @@
+{
+ "family_id": "AERO-CATTOWER",
+ "category": "air-purifier",
+ "version": "v01",
+ "install": "floor",
+ "shared_geometry": "트랙 모양 디딤판 베이스(두께 25) 뒤쪽에 세로 살 원뿔대 몸체·흰 윗부분(LG 로고)·방사형 배출구, 그 위 구를 비스듬히 자른 캣 돔(안쪽 펠트·방석, 앞 아래 상태표시), 베이스 앞쪽에 스툴(디딤판 원반: 기둥 + 펠트 방석)",
+ "grouping_evidence": "SKU 1개 그룹. 사양표 710 x 800 x 422·11.6 kg",
+ "outputs": [
+  {
+   "id": "AERO-CATTOWER-floor",
+   "install": "floor",
+   "install_ko": "바닥형(이동형)",
+   "glb": "web/AERO-CATTOWER-floor.glb",
+   "glb_sha256": "691908043c3a166add7f8995671beb745bc28035a673998516780f35e0ba028b",
+   "bytes": 3053732,
+   "size_mm_glb": {
+    "x_w": 421.99,
+    "y_h": 799.99,
+    "z_d": 710.0
+   },
+   "bbox_mm": {
+    "w": 422.0,
+    "h": 800.0,
+    "d": 710.0
+   },
+   "bbox_basis": "사양표 710 x 800 x 422 (W x H x D). GLB x 422 = 캣 돔 지름(설명서 그림 ②), z 710 = 전체 깊이(그림 ① 방향, 앞 = LG 로고·스툴 쪽), y 800 = 그림 ③",
+   "parts": {
+    "Base": "AS065CWHA.AKOR__body",
+    "BaseRing": "ap_print_base_top",
+    "Body": "AS065CWHA.AKOR__body_slat",
+    "Cushion": "AS065CWHA.AKOR__cushion",
+    "Dome": "AS065CWHA.AKOR__body",
+    "Felt": "AS065CWHA.AKOR__felt",
+    "Grille": "AS065CWHA.AKOR__grille",
+    "Icons": "ap_print_dome_icons",
+    "Leds": "ap_print_dome_leds",
+    "Logo": "ap_print_lg_logo",
+    "SeatRing": "AS065CWHA.AKOR__body",
+    "StoolPole": "AS065CWHA.AKOR__pole",
+    "StoolTop": "AS065CWHA.AKOR__felt",
+    "Upper": "AS065CWHA.AKOR__body"
+   },
+   "variants": [
+    {
+     "index": 0,
+     "name": "AS065CWHA.AKOR",
+     "sku": "AS065CWHA",
+     "metadata": "metadata/AS065CWHA.json"
+    }
+   ]
+  }
+ ],
+ "color_roles": [
+  "body",
+  "body_slat",
+  "cushion",
+  "felt",
+  "grille",
+  "pole"
+ ],
+ "origin": "원점 = bbox 바닥 가운데(캣 돔 뒤 끝 ~ 스툴 앞 끝의 가운데, 몸체 축은 z -152, 스툴 축은 z 217.2)",
+ "axes": "m, Y 위, 정면 +Z, 배율 1",
+ "loader_note": "HouseTwin viewer.js loadVariant 가 index.json 의 variant(=전체 SKU) 이름으로 KHR_materials_variants 를 고른다 (qa/web-check.json)"
+}

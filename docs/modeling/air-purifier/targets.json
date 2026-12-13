@@ -1,0 +1,3330 @@
+{
+ "schema_version": 1,
+ "created": "2026-12-07",
+ "branch": "taeboshim",
+ "scope_note": "LG전자 한국 공식몰 공기청정기 추천안 20개 SKU(사용자 확정 2026-12-07, 커밋 da0188b4). 형상 그룹 13개(사진 대조 전). 색상·벽걸이형 옵션 SKU, 무빙휠·선반 Kit 번들은 범위 밖(나중 결정).",
+ "selection_rule": {
+  "see": "docs/modeling/air-purifier/candidates.md",
+  "rule": "구매 공기청정기 목록(CT50000143)의 판매 중 SKU 중, 형상(사양표 크기) 그룹 13개마다 판매량순 최상위 1개 + 남는 7개는 전체 판매량순 상위(무빙휠·선반 Kit 번들 SKU 제외)"
+ },
+ "grouping_rule": "사양표 크기(WxHxD)와 모델 이름(라인업)이 같으면 한 그룹(후보 문서 G1~G13). 같은 그룹 안에서 갤러리 앞·옆·뒤 사진의 외형이 다르면 그룹(또는 출력 GLB)을 나눈다. 색만 다른 SKU 는 같은 GLB variant.",
+ "order_rule": "가장 표준적인 원통 2단(G1, 구매 판매량 1위)으로 파이프라인을 만들고, 같은 계열 1단 → 오브제 M 계열 2단·1단 → Hit → 에어로 소형·슬림·미니·타워(원통 계열) → 월핏(새 설치 방식: 스탠드/벽) → 겸용 가구(테이블·캣타워) 순",
+ "glb_plan": "그룹마다 1개(외형이 다르면 2개). 예상 13~15개",
+ "sources": {
+  "PDP": "각 SKU product_url 사양표(2026-12-07 조회, 페이지 HTML 은 저장하지 않고 값만 옮김)",
+  "manual_search": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=<SKU>&type=manual",
+  "manual_online": "각 SKU manuals 의 OLM html(gscs-manual.lge.com, 바로보기용 웹 설명서)",
+  "web_index": "git show origin/jiye:apps/web/models/products/index.json (c37982ea, de54ff7b 와 이 파일 내용 같음, 읽기만)",
+  "local_only": "내려받는 원문은 모두 _local/lge/air-purifier/ (Git 제외)"
+ },
+ "install_guide": {
+  "status": "설명서(OWM) 설치 장소 항목에서 채움 (2026-12-07)",
+  "values": {
+   "floor": {
+    "wall_min_mm": 1000,
+    "text": "벽면에서 1 m 이상 간격을 유지하여 설치(공기 흡입 공간이 부족하면 청정 능력이 떨어질 수 있음)",
+    "applies_to": "원통형·에어로 계열 전 그룹(1~9, 12, 13)",
+    "source": "각 SKU OWM '설치 장소' (예: AS305DWWL OWM p16, AS356NSMA OWM p19)",
+    "install_test": "벽까지 1000 mm 이상 = 적합, 미만 = 확인 필요(설명서가 금지가 아니라 성능 저하를 말함). 천장·선반 아래는 높이 미만 = 부적합, 클린부스터 작동 높이 미만 = 확인 필요"
+   },
+   "stand": {
+    "side_min_mm": 1000,
+    "text": "좌, 우로 1 m 이상 간격(스탠드형·벽걸이형 공통)",
+    "floor_text": "스탠드 제품은 바닥이 단단하고 수평인 장소, 턱이 없는 공간에 설치하고 반드시 하단 스탠드를 조립",
+    "back_wall_test_mm": 100,
+    "back_wall_test_text": "성능 시험 조건: 스탠드형 벽에서 0.1 m (벽걸이형은 바닥에서 1.5 m) — 설치 규정이 아니라 참고값",
+    "applies_to": "월핏 그룹(10, 11)",
+    "source": "AS186LSAA·AS185LGAA·AS356LSAA OWM p8, p18, p19",
+    "install_test": "바닥 위 = 필수(아니면 부적합), 좌우 1000 mm 이상 = 적합, 미만 = 확인 필요"
+   }
+  }
+ },
+ "web_existing": {
+  "ref": "origin/jiye c37982ea (index.json 은 de54ff7b 와 같음)",
+  "layout": "handoff",
+  "keys": {
+   "AS305DWWL": {
+    "file": "AS305DWWL-reuse-r1-314f02.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "376x1073x376",
+    "file_used_by": [
+     "AS305DWWL"
+    ]
+   },
+   "AS305DWWA": {
+    "file": "AS305-A-b24-125b34.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "376x1073x376",
+    "file_used_by": [
+     "AS305DWWA"
+    ]
+   },
+   "AS235DWSA": {
+    "file": "AS235-285-b31-399545.glb",
+    "variant": "AS235DWSA.AKOR",
+    "bbox_wxhxd_mm": "376x1073x376",
+    "file_used_by": [
+     "AS235DWSA",
+     "AS285DWWA",
+     "AS285DWWC",
+     "AS285DWWD"
+    ]
+   },
+   "AS195DWWA": {
+    "file": "AS185-195-b30-3c55af.glb",
+    "variant": "AS195DWWA.AKOR",
+    "bbox_wxhxd_mm": "343x587x343",
+    "file_used_by": [
+     "AS185DWWD",
+     "AS195DWWA"
+    ]
+   },
+   "AS356NSMA": {
+    "file": "AS356NSMA-reuse-r1-ef1795.glb",
+    "variant": "AS356NSMA.AKOR",
+    "bbox_wxhxd_mm": "377x1100x377",
+    "file_used_by": [
+     "AS356NSMA",
+     "AS356NGMA"
+    ]
+   },
+   "AS356NSLL": {
+    "file": "AS356-LL-b32-575ef6.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "377x1100x377",
+    "file_used_by": [
+     "AS356NSLL"
+    ]
+   },
+   "AS206NSHA": {
+    "file": "AS206-b32-eec922.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "347x612x347",
+    "file_used_by": [
+     "AS206NSHA"
+    ]
+   },
+   "AS156HWWC": {
+    "file": "AS156-b25-50102c.glb",
+    "variant": "AS156HWWC.AKOR",
+    "bbox_wxhxd_mm": "315x511x315",
+    "file_used_by": [
+     "AS156HWWC",
+     "AS156HWWL"
+    ]
+   },
+   "AS186HWWL": {
+    "file": "AS186HWWL-reuse-r1-94408d.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "315x511x315",
+    "file_used_by": [
+     "AS186HWWL"
+    ]
+   },
+   "AS186HWWA": {
+    "file": "AS186-A-b24-c2ac48.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "315x511x315",
+    "file_used_by": [
+     "AS186HWWA"
+    ]
+   },
+   "AS156HWWL": {
+    "file": "AS156-b25-50102c.glb",
+    "variant": "AS156HWWL.AKOR",
+    "bbox_wxhxd_mm": "315x511x315",
+    "file_used_by": [
+     "AS156HWWC",
+     "AS156HWWL"
+    ]
+   },
+   "AS186LSAA": {
+    "file": "WallFit-LS-b32-bdeb23.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "560x624x180",
+    "file_used_by": [
+     "AS186LSAA"
+    ]
+   },
+   "AS185LGAA": {
+    "file": "WallFit-LG-b32-9cc0a1.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "560x624x180",
+    "file_used_by": [
+     "AS185LGAA"
+    ]
+   },
+   "AS105GWJC": {
+    "file": "AS105-b54-818b4a.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "240x500x240",
+    "file_used_by": [
+     "AS105GWJC"
+    ]
+   },
+   "AS155GWDL": {
+    "file": "AS155-b54-c494a2.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "240x997x240",
+    "file_used_by": [
+     "AS155GWDL"
+    ]
+   },
+   "AS076MWHC": {
+    "file": "AS076-b55-9b9f9d.glb",
+    "variant": null,
+    "bbox_wxhxd_mm": "250x360x250",
+    "file_used_by": [
+     "AS076MWHC"
+    ]
+   }
+  },
+  "note": "추천안 20개 중 16개 키가 있음. 파일을 대상 밖 키도 같이 쓰는 경우(AS356NGMA·AS185DWWD·AS285DWW*·AS356NSHH 등)는 file_used_by 에 있음 — 교체할 때 그 키는 지우지 않는다(keep_existing)"
+ },
+ "downloads": {
+  "status": "승인·저장 완료 (2026-12-07, A 설명서 14 + B 제품 사진 138 + C 생활 장면 20 = 172개, 59.8 MB)",
+  "list": "_local/lge/air-purifier/downloads.json",
+  "note": "사진 바이트는 모두 WebP(확장자는 원래 이름 그대로 jpg/png)"
+ },
+ "open_questions": [
+  "색상(네이처 그린)·월핏 벽걸이형 옵션 SKU 를 같은 GLB variant 로 등록할지(이번 범위 밖, 사용자 결정)",
+  "무빙휠 세트 번들 처리(범위 밖, 휠 형상 근거 없음)"
+ ],
+ "groups": [
+  {
+   "order": 1,
+   "family_id": "PLUS-2T",
+   "candidate_group": "G1",
+   "status": "v01 완료",
+   "install": "floor",
+   "shape": "원통 2단 타워(AI 360˚ 플러스): 위·아래 두 원통 흡입부(360˚ 그릴) + 윗면 토출(클린부스터) + 조작부",
+   "size_wxhxd_mm": "376 x 1073 x 376",
+   "basis": [
+    "3개 SKU 사양표 크기 모두 376 x 1,073 x 376 mm, 무게 18.3 kg",
+    "구매 판매량순 1위(AS305DWWL)가 있는 그룹 = 가장 표준적인 원통 2단 형상 → 파이프라인 기준 그룹"
+   ],
+   "differences": [
+    "AS305DWWL/AS305DWWA 는 V2 필터(탈취청정), AS235DWSA 는 V 필터(퓨리청정) — 겉모양 차이 여부는 사진 대조",
+    "L/A 접미사 차이(조작부·센서 표시 등)는 사진 대조"
+   ],
+   "check_first": [
+    "갤러리 앞·옆·뒤 사진으로 세 SKU 외형이 같은지 확인. 다르면 출력(GLB) 나눔",
+    "설명서 '제품 규격'·설치 여백(벽과 거리) 확인"
+   ],
+   "glb_plan": "원통 2단 GLB 1개 + SKU variant 3개(외형이 같으면)",
+   "all_skus_same_shape": [
+    "AS235DWSA",
+    "AS285DWWAM.AKOR2",
+    "AS305DWWA",
+    "AS305DWWL",
+    "AS285DWWA",
+    "AS285DWWC",
+    "AS285DWWD",
+    "AS305DWWLM.AKOR2",
+    "AS305DWWAM.AKOR2",
+    "AS305DWWLM"
+   ],
+   "skus": [
+    {
+     "sku": "AS305DWWL",
+     "full_code": "AS305DWWL.AKOR",
+     "model_id": "MD10526830",
+     "name": "LG 퓨리케어 AI 360˚ 공기청정기 플러스",
+     "color": "크리미스노우",
+     "category_sub": "360˚ 공기청정기",
+     "release_date": "2025-02-14",
+     "product_url": "https://www.lge.co.kr/product/air-purifier/as305dwwl",
+     "selected_by": "그룹 대표 · 판매량순 1위",
+     "rank": {
+      "newest_all": 25,
+      "sales_all": 1
+     },
+     "subscription": {
+      "newest": 15,
+      "sales": 16,
+      "status": "ACTIVE"
+     },
+     "area_grade": "100㎡^2등급",
+     "official_spec": {
+      "body_mm": {
+       "w": 376.0,
+       "h": 1073.0,
+       "d": 376.0
+      },
+      "weight_kg": 18.3,
+      "features": {
+       "청정 사용 면적 (㎡)": "100.0",
+       "색상": "크리미스노우",
+       "먼지 입자 크기 표시": "PM 1.0 / 2.5 / 10",
+       "필터 인식 센서": "O",
+       "공기청정 필터": "360˚ 탈취청정 V2 X 2EA"
+      },
+      "source": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)', '제품무게 (kg)' (2026-12-07 조회)"
+     },
+     "target_bbox_mm": {
+      "w": 376.0,
+      "h": 1073.0,
+      "d": 376.0
+     },
+     "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=AS305DWWL&type=manual",
+     "manuals": [
+      {
+       "code": "OLM",
+       "type": "제품 사용 설명서(바로보기용)",
+       "date": "2025.06.24",
+       "format": "ZIP",
+       "url": "https://gscs-b2c.lge.com/downloadFile?fileId=uL66hEJiEIeSIQthizDUrg",
+       "bytes": 16126090
+      },
+      {
+       "code": "OLM",
+       "type": "제품 사용 설명서(바로보기용)",
+       "date": "2025.06.24",
+       "format": "html",
+       "url": "http://gscs-manual.lge.com/DLZ/MFL05757001/ko-kr/main.html"
+      },
+      {
+       "code": "OWM",
+       "type": "제품 사용 설명서",
+       "date": "2025.02.07",
+       "format": "PDF",
+       "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=ky3CBBPfm5otPgg2TQ2g0g",
+       "bytes": 4004273,
+       "file_id": "ky3CBBPfm5otPgg2TQ2g0g"
+      }
+     ],
+     "gallery": {
+      "count": 7,
+      "non_interior": 6,
+      "bytes": 798828,
+      "items": [
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526830/gallery/25_AS305DWWA_gallery_interior_mo.jpg",
+        "bytes": 82888,
+        "interior": true,
+        "local": "_local/lge/air-purifier/gallery/AS305DWWL_25_AS305DWWA_gallery_interior_mo.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526828/gallery/large-m01.jpg",
+        "bytes": 120882,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS305DWWL_large-m01.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526830/gallery/large-m02.jpg",
+        "bytes": 112670,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS305DWWL_large-m02.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526830/gallery/large-m03.jpg",
+        "bytes": 124296,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS305DWWL_large-m03.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526830/gallery/large-m04.jpg",
+        "bytes": 120244,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS305DWWL_large-m04.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526830/gallery/large-m06.jpg",
+        "bytes": 116256,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS305DWWL_large-m06.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526830/gallery/large-m05.jpg",
+        "bytes": 121592,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS305DWWL_large-m05.jpg"
+       }
+      ]
+     },
+     "existing_web_key": "AS305DWWL",
+     "existing_web_file": "AS305DWWL-reuse-r1-314f02.glb",
+     "existing_web_variant": null,
+     "existing_web_bbox_mm": {
+      "w": 376,
+      "h": 1073,
+      "d": 376
+     },
+     "existing_web_file_shared_with": [],
+     "option_siblings": [],
+     "notes": [
+      "갤러리 사진 일부/전부가 다른 모델 폴더(md10526828, md10526830)에 있음. 제품 페이지가 그렇게 연결함"
+     ],
+     "local_files": {
+      "user_manual_owm": "_local/lge/air-purifier/manuals/AS305DWWL/AS305DWWL_OWM_20250207.pdf",
+      "gallery_count": 7
+     }
+    },
+    {
+     "sku": "AS305DWWA",
+     "full_code": "AS305DWWA.AKOR",
+     "model_id": "MD10526828",
+     "name": "LG 퓨리케어 AI 360˚ 공기청정기 플러스",
+     "color": "크리미스노우",
+     "category_sub": "360˚ 공기청정기",
+     "release_date": "2025-02-14",
+     "product_url": "https://www.lge.co.kr/product/air-purifier/as305dwwa",
+     "selected_by": "판매량순 상위(22위) 보충",
+     "rank": {
+      "newest_all": 23,
+      "sales_all": 22
+     },
+     "subscription": {
+      "newest": 13,
+      "sales": 20,
+      "status": "ACTIVE"
+     },
+     "area_grade": "100㎡^2등급",
+     "official_spec": {
+      "body_mm": {
+       "w": 376.0,
+       "h": 1073.0,
+       "d": 376.0
+      },
+      "weight_kg": 18.3,
+      "features": {
+       "청정 사용 면적 (㎡)": "100.0",
+       "색상": "크리미스노우",
+       "먼지 입자 크기 표시": "PM 1.0 / 2.5 / 10",
+       "필터 인식 센서": "O",
+       "공기청정 필터": "360˚ 탈취청정 V2 X 2EA"
+      },
+      "source": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)', '제품무게 (kg)' (2026-12-07 조회)"
+     },
+     "target_bbox_mm": {
+      "w": 376.0,
+      "h": 1073.0,
+      "d": 376.0
+     },
+     "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=AS305DWWA&type=manual",
+     "manuals": [
+      {
+       "code": "OWM",
+       "type": "제품 사용 설명서",
+       "date": "2025.02.07",
+       "format": "PDF",
+       "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=ky3CBBPfm5otPgg2TQ2g0g",
+       "bytes": 4004273,
+       "file_id": "ky3CBBPfm5otPgg2TQ2g0g"
+      },
+      {
+       "code": "OLM",
+       "type": "제품 사용 설명서(바로보기용)",
+       "date": "2025.06.24",
+       "format": "ZIP",
+       "url": "https://gscs-b2c.lge.com/downloadFile?fileId=uL66hEJiEIeSIQthizDUrg",
+       "bytes": 16126090
+      },
+      {
+       "code": "OLM",
+       "type": "제품 사용 설명서(바로보기용)",
+       "date": "2025.06.24",
+       "format": "html",
+       "url": "http://gscs-manual.lge.com/DLZ/MFL05757001/ko-kr/main.html"
+      }
+     ],
+     "gallery": {
+      "count": 7,
+      "non_interior": 6,
+      "bytes": 798828,
+      "items": [
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526828/gallery/25_AS305DWWA_gallery_interior_mo.jpg",
+        "bytes": 82888,
+        "interior": true,
+        "local": "_local/lge/air-purifier/gallery/AS305DWWA_25_AS305DWWA_gallery_interior_mo.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526828/gallery/large-m01.jpg",
+        "bytes": 120882,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS305DWWL_large-m01.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526828/gallery/large-m02.jpg",
+        "bytes": 112670,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS305DWWA_large-m02.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526828/gallery/large-m03.jpg",
+        "bytes": 124296,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS305DWWA_large-m03.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526828/gallery/large-m04.jpg",
+        "bytes": 120244,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS305DWWA_large-m04.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526828/gallery/large-m05.jpg",
+        "bytes": 121592,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS305DWWA_large-m05.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526828/gallery/large-m06.jpg",
+        "bytes": 116256,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS305DWWA_large-m06.jpg"
+       }
+      ]
+     },
+     "existing_web_key": "AS305DWWA",
+     "existing_web_file": "AS305-A-b24-125b34.glb",
+     "existing_web_variant": null,
+     "existing_web_bbox_mm": {
+      "w": 376,
+      "h": 1073,
+      "d": 376
+     },
+     "existing_web_file_shared_with": [],
+     "option_siblings": [],
+     "notes": [],
+     "local_files": {
+      "user_manual_owm": "_local/lge/air-purifier/manuals/AS305DWWL/AS305DWWL_OWM_20250207.pdf",
+      "gallery_count": 7
+     }
+    },
+    {
+     "sku": "AS235DWSA",
+     "full_code": "AS235DWSA.AKOR",
+     "model_id": "MD10612826",
+     "name": "LG 퓨리케어 AI 360˚ 공기청정기 플러스",
+     "color": "크리미스노우",
+     "category_sub": "360˚ 공기청정기",
+     "release_date": "2025-06-03",
+     "product_url": "https://www.lge.co.kr/product/air-purifier/as235dwsa",
+     "selected_by": "판매량순 상위(23위) 보충 · 2025-06 출시",
+     "rank": {
+      "newest_all": 18,
+      "sales_all": 23
+     },
+     "subscription": {
+      "newest": 8,
+      "sales": 14,
+      "status": "ACTIVE"
+     },
+     "area_grade": "74.7㎡^1등급",
+     "official_spec": {
+      "body_mm": {
+       "w": 376.0,
+       "h": 1073.0,
+       "d": 376.0
+      },
+      "weight_kg": 18.3,
+      "features": {
+       "청정 사용 면적 (㎡)": "74.7",
+       "색상": "크리미스노우",
+       "먼지 입자 크기 표시": "PM 1.0 / 2.5 / 10",
+       "공기청정 필터": "360˚ 퓨리청정 V 필터 × 2개"
+      },
+      "source": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)', '제품무게 (kg)' (2026-12-07 조회)"
+     },
+     "target_bbox_mm": {
+      "w": 376.0,
+      "h": 1073.0,
+      "d": 376.0
+     },
+     "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=AS235DWSA&type=manual",
+     "manuals": [
+      {
+       "code": "OWM",
+       "type": "제품 사용 설명서",
+       "date": "2024.12.02",
+       "format": "PDF",
+       "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=uduBWSqP2JqtHLgGDicw",
+       "bytes": 4314848,
+       "file_id": "uduBWSqP2JqtHLgGDicw"
+      },
+      {
+       "code": "OLM",
+       "type": "제품 사용 설명서(바로보기용)",
+       "date": "2025.06.24",
+       "format": "ZIP",
+       "url": "https://gscs-b2c.lge.com/downloadFile?fileId=72SXQJK4vBvl0aLdrElZw"
+      },
+      {
+       "code": "OLM",
+       "type": "제품 사용 설명서(바로보기용)",
+       "date": "2025.06.24",
+       "format": "html",
+       "url": "http://gscs-manual.lge.com/DLZ/MFL05757002/ko-kr/main.html"
+      }
+     ],
+     "gallery": {
+      "count": 7,
+      "non_interior": 6,
+      "bytes": 798400,
+      "items": [
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10612826/gallery/25_AS235DWSA_gallery_interior_mo.jpg",
+        "bytes": 82716,
+        "interior": true,
+        "local": "_local/lge/air-purifier/gallery/AS235DWSA_25_AS235DWSA_gallery_interior_mo.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10612826/gallery/large-m01.jpg",
+        "bytes": 120636,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS235DWSA_large-m01.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10612826/gallery/large-m02.jpg",
+        "bytes": 112710,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS235DWSA_large-m02.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10612826/gallery/large-m03.jpg",
+        "bytes": 124108,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS235DWSA_large-m03.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10612826/gallery/large-m04.jpg",
+        "bytes": 120112,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS235DWSA_large-m04.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10612826/gallery/large-m05.jpg",
+        "bytes": 121592,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS235DWSA_large-m05.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10612826/gallery/large-m06.jpg",
+        "bytes": 116526,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS235DWSA_large-m06.jpg"
+       }
+      ]
+     },
+     "existing_web_key": "AS235DWSA",
+     "existing_web_file": "AS235-285-b31-399545.glb",
+     "existing_web_variant": "AS235DWSA.AKOR",
+     "existing_web_bbox_mm": {
+      "w": 376,
+      "h": 1073,
+      "d": 376
+     },
+     "existing_web_file_shared_with": [
+      "AS285DWWA",
+      "AS285DWWC",
+      "AS285DWWD"
+     ],
+     "option_siblings": [],
+     "notes": [],
+     "local_files": {
+      "user_manual_owm": "_local/lge/air-purifier/manuals/AS235DWSA/AS235DWSA_OWM_20241202.pdf",
+      "gallery_count": 7
+     }
+    }
+   ]
+  },
+  {
+   "order": 2,
+   "family_id": "PLUS-1T",
+   "candidate_group": "G2",
+   "status": "v01 완료",
+   "install": "floor",
+   "shape": "원통 1단(AI 360˚ 플러스 소형): 원통 흡입부 1단 + 윗면 토출 + 조작부",
+   "size_wxhxd_mm": "343 x 587 x 343",
+   "basis": [
+    "사양표 343 x 587 x 343 mm, 11.1 kg",
+    "G1 과 같은 계열 1단"
+   ],
+   "differences": [
+    "G1 과 크기·단 수가 다름"
+   ],
+   "check_first": [
+    "G1 부품 규약 재사용, 사진 대조"
+   ],
+   "glb_plan": "GLB 1개",
+   "all_skus_same_shape": [
+    "AS195DWWAM.AKOR2",
+    "AS195DWWA",
+    "AS185DWWD"
+   ],
+   "skus": [
+    {
+     "sku": "AS195DWWA",
+     "full_code": "AS195DWWA.AKOR",
+     "model_id": "MD10526829",
+     "name": "LG 퓨리케어 AI 360˚ 공기청정기 플러스",
+     "color": "크리미스노우",
+     "category_sub": "360˚ 공기청정기",
+     "release_date": "2025-02-14",
+     "product_url": "https://www.lge.co.kr/product/air-purifier/as195dwwa",
+     "selected_by": "그룹 대표 · 판매량순 15위",
+     "rank": {
+      "newest_all": 24,
+      "sales_all": 15
+     },
+     "subscription": {
+      "newest": 14,
+      "sales": 11,
+      "status": "ACTIVE"
+     },
+     "area_grade": "61.2㎡^2등급",
+     "official_spec": {
+      "body_mm": {
+       "w": 343.0,
+       "h": 587.0,
+       "d": 343.0
+      },
+      "weight_kg": 11.1,
+      "features": {
+       "청정 사용 면적 (㎡)": "61.2",
+       "색상": "크리미스노우",
+       "먼지 입자 크기 표시": "PM 1.0 / 2.5 / 10",
+       "필터 인식 센서": "O",
+       "공기청정 필터": "360˚ 탈취청정 V2 X 1EA"
+      },
+      "source": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)', '제품무게 (kg)' (2026-12-07 조회)"
+     },
+     "target_bbox_mm": {
+      "w": 343.0,
+      "h": 587.0,
+      "d": 343.0
+     },
+     "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=AS195DWWA&type=manual",
+     "manuals": [
+      {
+       "code": "OLM",
+       "type": "제품 사용 설명서(바로보기용)",
+       "date": "2025.06.24",
+       "format": "ZIP",
+       "url": "https://gscs-b2c.lge.com/downloadFile?fileId=j8qGeSZ61pi7khmyVObQ",
+       "bytes": 15456400
+      },
+      {
+       "code": "OLM",
+       "type": "제품 사용 설명서(바로보기용)",
+       "date": "2025.06.24",
+       "format": "html",
+       "url": "http://gscs-manual.lge.com/DLZ/MFL71891975/ko-kr/main.html"
+      },
+      {
+       "code": "OWM",
+       "type": "제품 사용 설명서",
+       "date": "2025.02.07",
+       "format": "PDF",
+       "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=EXXtea6ZceH6JOR3ORkA",
+       "bytes": 3854299,
+       "file_id": "EXXtea6ZceH6JOR3ORkA"
+      }
+     ],
+     "gallery": {
+      "count": 7,
+      "non_interior": 6,
+      "bytes": 683696,
+      "items": [
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526829/gallery/25_AS195DWWA_gallery_interior_mo.jpg",
+        "bytes": 67974,
+        "interior": true,
+        "local": "_local/lge/air-purifier/gallery/AS195DWWA_25_AS195DWWA_gallery_interior_mo.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526829/gallery/large-m01.jpg",
+        "bytes": 102496,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS195DWWA_large-m01.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526829/gallery/large-m02.jpg",
+        "bytes": 87694,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS195DWWA_large-m02.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526829/gallery/large-m03.jpg",
+        "bytes": 105010,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS195DWWA_large-m03.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526829/gallery/large-m04.jpg",
+        "bytes": 105226,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS195DWWA_large-m04.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526829/gallery/large-m05.jpg",
+        "bytes": 102742,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS195DWWA_large-m05.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526829/gallery/large-m06.jpg",
+        "bytes": 112554,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS195DWWA_large-m06.jpg"
+       }
+      ]
+     },
+     "existing_web_key": "AS195DWWA",
+     "existing_web_file": "AS185-195-b30-3c55af.glb",
+     "existing_web_variant": "AS195DWWA.AKOR",
+     "existing_web_bbox_mm": {
+      "w": 343,
+      "h": 587,
+      "d": 343
+     },
+     "existing_web_file_shared_with": [
+      "AS185DWWD"
+     ],
+     "option_siblings": [],
+     "notes": [],
+     "local_files": {
+      "user_manual_owm": "_local/lge/air-purifier/manuals/AS195DWWA/AS195DWWA_OWM_20250207.pdf",
+      "gallery_count": 7
+     }
+    }
+   ]
+  },
+  {
+   "order": 3,
+   "family_id": "OBJET-M-2T",
+   "candidate_group": "G3",
+   "status": "v01 완료",
+   "install": "floor",
+   "shape": "원통 2단(AI 오브제컬렉션 360˚ M7/M5): 2단 흡입부 + 윗면 토출 + 오브제 패브릭/패널 마감",
+   "size_wxhxd_mm": "377 x 1100 x 377",
+   "basis": [
+    "사양표 두 SKU 모두 377 x 1,100 x 377 mm, 20.6 kg"
+   ],
+   "differences": [
+    "M7(AS356NSMA): M7 필터·UV 공기살균·펫 모드",
+    "M5(AS356NSLL): M5 필터",
+    "겉모양(색 띠·조작부) 차이는 갤러리 사진 대조"
+   ],
+   "check_first": [
+    "M7·M5 앞·옆·뒤 사진 대조. 형상 다르면 출력 2개"
+   ],
+   "glb_plan": "외형 같으면 GLB 1개 + variant 2개, 다르면 2개",
+   "all_skus_same_shape": [
+    "AS356NSLL",
+    "AS356NSLLM",
+    "AS356NSMA",
+    "AS356NSMAM",
+    "AS336NSLC",
+    "AS356NSHHM",
+    "AS336NSLCM"
+   ],
+   "skus": [
+    {
+     "sku": "AS356NSMA",
+     "full_code": "AS356NSMA.AKOR",
+     "model_id": "MD10736826",
+     "name": "LG 퓨리케어 AI 오브제컬렉션 360˚ 공기청정기 M7",
+     "color": "카밍 베이지",
+     "category_sub": "360˚ 공기청정기",
+     "release_date": "2026-01-27",
+     "product_url": "https://www.lge.co.kr/product/air-purifier/as356nsma",
+     "selected_by": "그룹 대표 · 판매량순 3위",
+     "rank": {
+      "newest_all": 14,
+      "sales_all": 3
+     },
+     "subscription": null,
+     "area_grade": "114.0㎡^2등급",
+     "official_spec": {
+      "body_mm": {
+       "w": 377.0,
+       "h": 1100.0,
+       "d": 377.0
+      },
+      "weight_kg": 20.6,
+      "features": {
+       "청정 사용 면적 (㎡)": "114.0",
+       "색상": "카밍 베이지",
+       "먼지 입자 크기 표시": "PM 1.0 / 2.5 / 10",
+       "필터 인식 센서": "O",
+       "공기청정 필터": "360˚ 강력탈취청정 M7 X 2EA"
+      },
+      "source": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)', '제품무게 (kg)' (2026-12-07 조회)"
+     },
+     "target_bbox_mm": {
+      "w": 377.0,
+      "h": 1100.0,
+      "d": 377.0
+     },
+     "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=AS356NSMA&type=manual",
+     "manuals": [
+      {
+       "code": "OLM",
+       "type": "제품 사용 설명서(바로보기용)",
+       "date": "2026.01.07",
+       "format": "ZIP",
+       "url": "https://gscs-b2c.lge.com/downloadFile?fileId=TJxsp2izvVRPwD4dMewZA"
+      },
+      {
+       "code": "OLM",
+       "type": "제품 사용 설명서(바로보기용)",
+       "date": "2026.01.07",
+       "format": "html",
+       "url": "http://gscs-manual.lge.com/DLZ/MFL05757007/ko-kr/main.html"
+      },
+      {
+       "code": "OWM",
+       "type": "제품 사용 설명서",
+       "date": "2026.01.07",
+       "format": "PDF",
+       "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=iGe2Q77ibhW33EypotYog",
+       "bytes": 2948734,
+       "file_id": "iGe2Q77ibhW33EypotYog"
+      }
+     ],
+     "gallery": {
+      "count": 7,
+      "non_interior": 6,
+      "bytes": 303354,
+      "items": [
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10736826/gallery/AS356NSMA_gallery_mo.jpg",
+        "bytes": 120358,
+        "interior": true,
+        "local": "_local/lge/air-purifier/gallery/AS356NSMA_AS356NSMA_gallery_mo.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10736826/gallery/large-m01.jpg",
+        "bytes": 27362,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS356NSMA_large-m01.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10736826/gallery/large-m03.jpg",
+        "bytes": 27990,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS356NSMA_large-m03.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10736826/gallery/large-m04.jpg",
+        "bytes": 28282,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS356NSMA_large-m04.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10736826/gallery/large-m05.jpg",
+        "bytes": 25184,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS356NSMA_large-m05.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10736826/gallery/large-m06.jpg",
+        "bytes": 52480,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS356NSMA_large-m06.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10736826/gallery/large-m02.jpg",
+        "bytes": 21698,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS356NSMA_large-m02.jpg"
+       }
+      ]
+     },
+     "existing_web_key": "AS356NSMA",
+     "existing_web_file": "AS356NSMA-reuse-r1-ef1795.glb",
+     "existing_web_variant": "AS356NSMA.AKOR",
+     "existing_web_bbox_mm": {
+      "w": 377,
+      "h": 1100,
+      "d": 377
+     },
+     "existing_web_file_shared_with": [
+      "AS356NGMA"
+     ],
+     "option_siblings": [
+      {
+       "sku": "AS356NGMA",
+       "option": "네이처 그린",
+       "page": "https://www.lge.co.kr/product/air-purifier/as356ngma",
+       "status": "ACTIVE",
+       "size_wxhxd_mm": "377x1100x377",
+       "web_existing": {
+        "file": "AS356NSMA-reuse-r1-ef1795.glb",
+        "variant": "AS356NGMA.AKOR",
+        "bbox_wxhxd_mm": "377x1100x377"
+       }
+      }
+     ],
+     "notes": [],
+     "local_files": {
+      "user_manual_owm": "_local/lge/air-purifier/manuals/AS356NSMA/AS356NSMA_OWM_20260107.pdf",
+      "gallery_count": 7
+     }
+    },
+    {
+     "sku": "AS356NSLL",
+     "full_code": "AS356NSLL.AKOR",
+     "model_id": "MD10752827",
+     "name": "LG 퓨리케어 AI 오브제컬렉션 360˚ 공기청정기 M5",
+     "color": "카밍 베이지",
+     "category_sub": "360˚ 공기청정기",
+     "release_date": "2026-01-27",
+     "product_url": "https://www.lge.co.kr/product/air-purifier/as356nsll",
+     "selected_by": "판매량순 상위(9위) 보충 · M5 2단",
+     "rank": {
+      "newest_all": 11,
+      "sales_all": 9
+     },
+     "subscription": {
+      "newest": 4,
+      "sales": 19,
+      "status": "ACTIVE"
+     },
+     "area_grade": "114.0㎡^2등급",
+     "official_spec": {
+      "body_mm": {
+       "w": 377.0,
+       "h": 1100.0,
+       "d": 377.0
+      },
+      "weight_kg": 20.6,
+      "features": {
+       "청정 사용 면적 (㎡)": "114.0",
+       "색상": "카밍 베이지",
+       "먼지 입자 크기 표시": "PM 1.0 / 2.5 / 10",
+       "필터 인식 센서": "O",
+       "공기청정 필터": "360˚ 강력탈취청정 M5 X 2EA"
+      },
+      "source": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)', '제품무게 (kg)' (2026-12-07 조회)"
+     },
+     "target_bbox_mm": {
+      "w": 377.0,
+      "h": 1100.0,
+      "d": 377.0
+     },
+     "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=AS356NSLL&type=manual",
+     "manuals": [
+      {
+       "code": "OLM",
+       "type": "제품 사용 설명서(바로보기용)",
+       "date": "2026.01.07",
+       "format": "ZIP",
+       "url": "https://gscs-b2c.lge.com/downloadFile?fileId=TJxsp2izvVRPwD4dMewZA",
+       "bytes": 24826970
+      },
+      {
+       "code": "OLM",
+       "type": "제품 사용 설명서(바로보기용)",
+       "date": "2026.01.07",
+       "format": "html",
+       "url": "http://gscs-manual.lge.com/DLZ/MFL05757007/ko-kr/main.html"
+      },
+      {
+       "code": "OWM",
+       "type": "제품 사용 설명서",
+       "date": "2026.01.07",
+       "format": "PDF",
+       "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=iGe2Q77ibhW33EypotYog",
+       "bytes": 2948734,
+       "file_id": "iGe2Q77ibhW33EypotYog"
+      }
+     ],
+     "gallery": {
+      "count": 8,
+      "non_interior": 7,
+      "bytes": 323770,
+      "items": [
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10752827/gallery/AS356NSLL_gallery_mo.jpg",
+        "bytes": 117260,
+        "interior": true,
+        "local": "_local/lge/air-purifier/gallery/AS356NSLL_AS356NSLL_gallery_mo.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10752827/gallery/large-m01.jpg",
+        "bytes": 27200,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS356NSLL_large-m01.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10752827/gallery/large-m02.jpg",
+        "bytes": 29254,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS356NSLL_large-m02.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10752827/gallery/large-m03.jpg",
+        "bytes": 21618,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS356NSLL_large-m03.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10752827/gallery/large-m05.jpg",
+        "bytes": 28074,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS356NSLL_large-m05.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10752827/gallery/large-m06.jpg",
+        "bytes": 25058,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS356NSLL_large-m06.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10752827/gallery/large-m07.jpg",
+        "bytes": 47470,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS356NSLL_large-m07.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10752827/gallery/large-m04.jpg",
+        "bytes": 27836,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS356NSLL_large-m04.jpg"
+       }
+      ]
+     },
+     "existing_web_key": "AS356NSLL",
+     "existing_web_file": "AS356-LL-b32-575ef6.glb",
+     "existing_web_variant": null,
+     "existing_web_bbox_mm": {
+      "w": 377,
+      "h": 1100,
+      "d": 377
+     },
+     "existing_web_file_shared_with": [],
+     "option_siblings": [],
+     "notes": [],
+     "local_files": {
+      "user_manual_owm": "_local/lge/air-purifier/manuals/AS356NSMA/AS356NSMA_OWM_20260107.pdf",
+      "gallery_count": 8
+     }
+    }
+   ]
+  },
+  {
+   "order": 4,
+   "family_id": "OBJET-M5-1T",
+   "candidate_group": "G4",
+   "status": "v01 완료",
+   "install": "floor",
+   "shape": "원통 1단(AI 오브제컬렉션 360˚ M5 1단)",
+   "size_wxhxd_mm": "347 x 612 x 347",
+   "basis": [
+    "사양표 347 x 612 x 347 mm, 12.6 kg"
+   ],
+   "differences": [
+    "G3 과 같은 계열 1단"
+   ],
+   "check_first": [
+    "G3 부품 규약 재사용"
+   ],
+   "glb_plan": "GLB 1개",
+   "all_skus_same_shape": [
+    "AS206NSHA",
+    "AS206NSHAM"
+   ],
+   "skus": [
+    {
+     "sku": "AS206NSHA",
+     "full_code": "AS206NSHA.AKOR",
+     "model_id": "MD10736828",
+     "name": "LG 퓨리케어 AI 오브제컬렉션 360˚ 공기청정기 M5",
+     "color": "카밍 베이지",
+     "category_sub": "360˚ 공기청정기",
+     "release_date": "2026-01-27",
+     "product_url": "https://www.lge.co.kr/product/air-purifier/as206nsha",
+     "selected_by": "그룹 대표 · 판매량순 8위",
+     "rank": {
+      "newest_all": 10,
+      "sales_all": 8
+     },
+     "subscription": null,
+     "area_grade": "66.0㎡^2등급",
+     "official_spec": {
+      "body_mm": {
+       "w": 347.0,
+       "h": 612.0,
+       "d": 347.0
+      },
+      "weight_kg": 12.6,
+      "features": {
+       "청정 사용 면적 (㎡)": "66.0",
+       "색상": "카밍 베이지",
+       "먼지 입자 크기 표시": "PM 1.0 / 2.5 / 10",
+       "필터 인식 센서": "O",
+       "공기청정 필터": "360˚ 강력탈취청정 M5 X 1EA"
+      },
+      "source": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)', '제품무게 (kg)' (2026-12-07 조회)"
+     },
+     "target_bbox_mm": {
+      "w": 347.0,
+      "h": 612.0,
+      "d": 347.0
+     },
+     "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=AS206NSHA&type=manual",
+     "manuals": [
+      {
+       "code": "OWM",
+       "type": "제품 사용 설명서",
+       "date": "2026.01.07",
+       "format": "PDF",
+       "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=iGe2Q77ibhW33EypotYog",
+       "bytes": 2948734,
+       "file_id": "iGe2Q77ibhW33EypotYog"
+      },
+      {
+       "code": "OLM",
+       "type": "제품 사용 설명서(바로보기용)",
+       "date": "2026.01.07",
+       "format": "ZIP",
+       "url": "https://gscs-b2c.lge.com/downloadFile?fileId=TJxsp2izvVRPwD4dMewZA",
+       "bytes": 24826970
+      },
+      {
+       "code": "OLM",
+       "type": "제품 사용 설명서(바로보기용)",
+       "date": "2026.01.07",
+       "format": "html",
+       "url": "http://gscs-manual.lge.com/DLZ/MFL05757007/ko-kr/main.html"
+      }
+     ],
+     "gallery": {
+      "count": 7,
+      "non_interior": 6,
+      "bytes": 356620,
+      "items": [
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10736828/gallery/AS206NSHA_gallery_mo.jpg",
+        "bytes": 115562,
+        "interior": true,
+        "local": "_local/lge/air-purifier/gallery/AS206NSHA_AS206NSHA_gallery_mo.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10736828/gallery/large-m01.jpg",
+        "bytes": 40052,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS206NSHA_large-m01.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10736828/gallery/large-m03.jpg",
+        "bytes": 40700,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS206NSHA_large-m03.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10736828/gallery/large-m04.jpg",
+        "bytes": 40416,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS206NSHA_large-m04.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10736828/gallery/large-m05.jpg",
+        "bytes": 37156,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS206NSHA_large-m05.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10736828/gallery/large-m06.jpg",
+        "bytes": 53324,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS206NSHA_large-m06.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10736828/gallery/large-m02.jpg",
+        "bytes": 29410,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS206NSHA_large-m02.jpg"
+       }
+      ]
+     },
+     "existing_web_key": "AS206NSHA",
+     "existing_web_file": "AS206-b32-eec922.glb",
+     "existing_web_variant": null,
+     "existing_web_bbox_mm": {
+      "w": 347,
+      "h": 612,
+      "d": 347
+     },
+     "existing_web_file_shared_with": [],
+     "option_siblings": [
+      {
+       "sku": "AS206NGHA",
+       "option": "네이처 그린",
+       "page": "https://www.lge.co.kr/product/air-purifier/as206ngha",
+       "status": "ACTIVE",
+       "size_wxhxd_mm": "347x612x347",
+       "web_existing": {
+        "file": "AS206-b32-ddd6fb.glb",
+        "variant": null,
+        "bbox_wxhxd_mm": "347x612x347"
+       }
+      }
+     ],
+     "notes": [],
+     "local_files": {
+      "user_manual_owm": "_local/lge/air-purifier/manuals/AS356NSMA/AS356NSMA_OWM_20260107.pdf",
+      "gallery_count": 7
+     }
+    }
+   ]
+  },
+  {
+   "order": 5,
+   "family_id": "HIT-360",
+   "candidate_group": "G5",
+   "status": "v01 완료",
+   "install": "floor",
+   "shape": "원통 1단(360˚ Hit): 흰 몸체 + 다크 그레이 그릴",
+   "size_wxhxd_mm": "315 x 511 x 315",
+   "basis": [
+    "사양표 4개 SKU 모두 315 x 511 x 315 mm, 6.7 kg, 색상 '화이트 (그릴 : 다크 그레이)'"
+   ],
+   "differences": [
+    "청정면적 50㎡(AS156…)/62㎡(AS186…), 접미사 C/L/A — 외형 차이는 사진 대조"
+   ],
+   "check_first": [
+    "4개 SKU 앞·옆·뒤 사진 대조(같은 크기 그룹)"
+   ],
+   "glb_plan": "외형 같으면 GLB 1개 + variant 4개",
+   "all_skus_same_shape": [
+    "AS186HWWA",
+    "AS156HWWC",
+    "AS186HWWL",
+    "AS156HWWL",
+    "AS183HWFS.AKOR1",
+    "AS153HWFS.AKOR1"
+   ],
+   "skus": [
+    {
+     "sku": "AS156HWWC",
+     "full_code": "AS156HWWC.AKOR",
+     "model_id": "MD10745832",
+     "name": "LG 퓨리케어 360˚ 공기청정기 Hit",
+     "color": "화이트 (그릴 : 다크 그레이)",
+     "category_sub": "360˚ 공기청정기",
+     "release_date": "2026-02-03",
+     "product_url": "https://www.lge.co.kr/product/air-purifier/as156hwwc",
+     "selected_by": "그룹 대표 · 판매량순 5위",
+     "rank": {
+      "newest_all": 5,
+      "sales_all": 5
+     },
+     "subscription": null,
+     "area_grade": "50㎡^2등급",
+     "official_spec": {
+      "body_mm": {
+       "w": 315.0,
+       "h": 511.0,
+       "d": 315.0
+      },
+      "weight_kg": 6.7,
+      "features": {
+       "청정 사용 면적 (㎡)": "50",
+       "색상": "화이트 (그릴 : 다크 그레이)",
+       "공기청정 필터": "360˚ 탈취청정 V2 X 1EA"
+      },
+      "source": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)', '제품무게 (kg)' (2026-12-07 조회)"
+     },
+     "target_bbox_mm": {
+      "w": 315.0,
+      "h": 511.0,
+      "d": 315.0
+     },
+     "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=AS156HWWC&type=manual",
+     "manuals": [
+      {
+       "code": "OWM",
+       "type": "제품 사용 설명서",
+       "date": "2026.01.09",
+       "format": "PDF",
+       "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=y0l2X72reYOxYL4gMJSn2w",
+       "bytes": 1806328,
+       "file_id": "y0l2X72reYOxYL4gMJSn2w"
+      },
+      {
+       "code": "OLM",
+       "type": "제품 사용 설명서(바로보기용)",
+       "date": "2026.08.12",
+       "format": "ZIP",
+       "url": "https://gscs-b2c.lge.com/downloadFile?fileId=spIyPErVwTXlwsyQvA065w",
+       "bytes": 8785026
+      },
+      {
+       "code": "OLM",
+       "type": "제품 사용 설명서(바로보기용)",
+       "date": "2026.08.12",
+       "format": "html",
+       "url": "http://gscs-manual.lge.com/DLZ/MFL72146463/ko-kr/main.html"
+      }
+     ],
+     "gallery": {
+      "count": 8,
+      "non_interior": 7,
+      "bytes": 786652,
+      "items": [
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745832/gallery/as156hwwc_gallery_mo.jpg",
+        "bytes": 109008,
+        "interior": true,
+        "local": "_local/lge/air-purifier/gallery/AS156HWWC_as156hwwc_gallery_mo.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745832/gallery/large-m01.jpg",
+        "bytes": 118216,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS156HWWC_large-m01.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745832/gallery/large-m03.jpg",
+        "bytes": 112616,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS156HWWC_large-m03.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745832/gallery/large-m04.jpg",
+        "bytes": 113320,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS156HWWC_large-m04.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745832/gallery/large-m05.jpg",
+        "bytes": 114450,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS156HWWC_large-m05.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745832/gallery/large-m06.jpg",
+        "bytes": 73488,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS156HWWC_large-m06.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745832/gallery/large-m07.jpg",
+        "bytes": 49058,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS156HWWC_large-m07.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745832/gallery/large-m02.jpg",
+        "bytes": 96496,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS156HWWC_large-m02.jpg"
+       }
+      ]
+     },
+     "existing_web_key": "AS156HWWC",
+     "existing_web_file": "AS156-b25-50102c.glb",
+     "existing_web_variant": "AS156HWWC.AKOR",
+     "existing_web_bbox_mm": {
+      "w": 315,
+      "h": 511,
+      "d": 315
+     },
+     "existing_web_file_shared_with": [
+      "AS156HWWL"
+     ],
+     "option_siblings": [],
+     "notes": [],
+     "local_files": {
+      "user_manual_owm": "_local/lge/air-purifier/manuals/AS156HWWC/AS156HWWC_OWM_20260109.pdf",
+      "gallery_count": 8
+     }
+    },
+    {
+     "sku": "AS186HWWL",
+     "full_code": "AS186HWWL.AKOR",
+     "model_id": "MD10745833",
+     "name": "LG 퓨리케어 360˚ 공기청정기 Hit",
+     "color": "화이트 (그릴 : 다크 그레이)",
+     "category_sub": "360˚ 공기청정기",
+     "release_date": "2026-02-03",
+     "product_url": "https://www.lge.co.kr/product/air-purifier/as186hwwl",
+     "selected_by": "판매량순 상위(6위) 보충",
+     "rank": {
+      "newest_all": 6,
+      "sales_all": 6
+     },
+     "subscription": null,
+     "area_grade": "62㎡^2등급",
+     "official_spec": {
+      "body_mm": {
+       "w": 315.0,
+       "h": 511.0,
+       "d": 315.0
+      },
+      "weight_kg": 6.7,
+      "features": {
+       "청정 사용 면적 (㎡)": "62",
+       "색상": "화이트 (그릴 : 다크 그레이)",
+       "공기청정 필터": "360˚ 탈취청정 V2 X 1EA"
+      },
+      "source": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)', '제품무게 (kg)' (2026-12-07 조회)"
+     },
+     "target_bbox_mm": {
+      "w": 315.0,
+      "h": 511.0,
+      "d": 315.0
+     },
+     "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=AS186HWWL&type=manual",
+     "manuals": [
+      {
+       "code": "OWM",
+       "type": "제품 사용 설명서",
+       "date": "2026.01.09",
+       "format": "PDF",
+       "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=y0l2X72reYOxYL4gMJSn2w",
+       "bytes": 1806328,
+       "file_id": "y0l2X72reYOxYL4gMJSn2w"
+      },
+      {
+       "code": "OLM",
+       "type": "제품 사용 설명서(바로보기용)",
+       "date": "2026.08.12",
+       "format": "ZIP",
+       "url": "https://gscs-b2c.lge.com/downloadFile?fileId=spIyPErVwTXlwsyQvA065w",
+       "bytes": 8785026
+      },
+      {
+       "code": "OLM",
+       "type": "제품 사용 설명서(바로보기용)",
+       "date": "2026.08.12",
+       "format": "html",
+       "url": "http://gscs-manual.lge.com/DLZ/MFL72146463/ko-kr/main.html"
+      }
+     ],
+     "gallery": {
+      "count": 8,
+      "non_interior": 7,
+      "bytes": 783424,
+      "items": [
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745833/gallery/as186hwwl_gallery_mo.jpg",
+        "bytes": 109320,
+        "interior": true,
+        "local": "_local/lge/air-purifier/gallery/AS186HWWL_as186hwwl_gallery_mo.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745833/gallery/large-m01.jpg",
+        "bytes": 118804,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS186HWWL_large-m01.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745833/gallery/large-m02.jpg",
+        "bytes": 97150,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS186HWWL_large-m02.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745833/gallery/large-m03.jpg",
+        "bytes": 109072,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS186HWWL_large-m03.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745833/gallery/large-m04.jpg",
+        "bytes": 108406,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS186HWWL_large-m04.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745833/gallery/large-m05.jpg",
+        "bytes": 109840,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS186HWWL_large-m05.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745833/gallery/large-m07.jpg",
+        "bytes": 50636,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS186HWWL_large-m07.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745833/gallery/large-m06.jpg",
+        "bytes": 80196,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS186HWWL_large-m06.jpg"
+       }
+      ]
+     },
+     "existing_web_key": "AS186HWWL",
+     "existing_web_file": "AS186HWWL-reuse-r1-94408d.glb",
+     "existing_web_variant": null,
+     "existing_web_bbox_mm": {
+      "w": 315,
+      "h": 511,
+      "d": 315
+     },
+     "existing_web_file_shared_with": [],
+     "option_siblings": [],
+     "notes": [],
+     "local_files": {
+      "user_manual_owm": "_local/lge/air-purifier/manuals/AS156HWWC/AS156HWWC_OWM_20260109.pdf",
+      "gallery_count": 8
+     }
+    },
+    {
+     "sku": "AS186HWWA",
+     "full_code": "AS186HWWA.AKOR",
+     "model_id": "MD10745831",
+     "name": "LG 퓨리케어 360˚ 공기청정기 Hit",
+     "color": "화이트 (그릴 : 다크 그레이)",
+     "category_sub": "360˚ 공기청정기",
+     "release_date": "2026-02-03",
+     "product_url": "https://www.lge.co.kr/product/air-purifier/as186hwwa",
+     "selected_by": "판매량순 상위(10위) 보충",
+     "rank": {
+      "newest_all": 4,
+      "sales_all": 10
+     },
+     "subscription": null,
+     "area_grade": "62㎡^2등급",
+     "official_spec": {
+      "body_mm": {
+       "w": 315.0,
+       "h": 511.0,
+       "d": 315.0
+      },
+      "weight_kg": 6.7,
+      "features": {
+       "청정 사용 면적 (㎡)": "62",
+       "색상": "화이트 (그릴 : 다크 그레이)",
+       "공기청정 필터": "360˚ 탈취청정 V2 X 1EA"
+      },
+      "source": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)', '제품무게 (kg)' (2026-12-07 조회)"
+     },
+     "target_bbox_mm": {
+      "w": 315.0,
+      "h": 511.0,
+      "d": 315.0
+     },
+     "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=AS186HWWA&type=manual",
+     "manuals": [
+      {
+       "code": "OLM",
+       "type": "제품 사용 설명서(바로보기용)",
+       "date": "2026.08.12",
+       "format": "ZIP",
+       "url": "https://gscs-b2c.lge.com/downloadFile?fileId=spIyPErVwTXlwsyQvA065w",
+       "bytes": 8785026
+      },
+      {
+       "code": "OLM",
+       "type": "제품 사용 설명서(바로보기용)",
+       "date": "2026.08.12",
+       "format": "html",
+       "url": "http://gscs-manual.lge.com/DLZ/MFL72146463/ko-kr/main.html"
+      },
+      {
+       "code": "OWM",
+       "type": "제품 사용 설명서",
+       "date": "2026.01.09",
+       "format": "PDF",
+       "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=y0l2X72reYOxYL4gMJSn2w",
+       "bytes": 1806328,
+       "file_id": "y0l2X72reYOxYL4gMJSn2w"
+      }
+     ],
+     "gallery": {
+      "count": 8,
+      "non_interior": 7,
+      "bytes": 786652,
+      "items": [
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745831/gallery/as186hwwa_gallery_mo.jpg",
+        "bytes": 109008,
+        "interior": true,
+        "local": "_local/lge/air-purifier/gallery/AS186HWWA_as186hwwa_gallery_mo.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745831/gallery/large-m01.jpg",
+        "bytes": 118216,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS186HWWA_large-m01.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745831/gallery/large-m03.jpg",
+        "bytes": 112616,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS186HWWA_large-m03.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745831/gallery/large-m04.jpg",
+        "bytes": 113320,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS186HWWA_large-m04.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745831/gallery/large-m05.jpg",
+        "bytes": 114450,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS186HWWA_large-m05.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745831/gallery/large-m06.jpg",
+        "bytes": 73488,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS186HWWA_large-m06.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745831/gallery/large-m07.jpg",
+        "bytes": 49058,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS186HWWA_large-m07.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745831/gallery/large-m02.jpg",
+        "bytes": 96496,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS186HWWA_large-m02.jpg"
+       }
+      ]
+     },
+     "existing_web_key": "AS186HWWA",
+     "existing_web_file": "AS186-A-b24-c2ac48.glb",
+     "existing_web_variant": null,
+     "existing_web_bbox_mm": {
+      "w": 315,
+      "h": 511,
+      "d": 315
+     },
+     "existing_web_file_shared_with": [],
+     "option_siblings": [],
+     "notes": [],
+     "local_files": {
+      "user_manual_owm": "_local/lge/air-purifier/manuals/AS156HWWC/AS156HWWC_OWM_20260109.pdf",
+      "gallery_count": 8
+     }
+    },
+    {
+     "sku": "AS156HWWL",
+     "full_code": "AS156HWWL.AKOR",
+     "model_id": "MD10745834",
+     "name": "LG 퓨리케어 360˚ 공기청정기 Hit",
+     "color": "화이트 (그릴 : 다크 그레이)",
+     "category_sub": "360˚ 공기청정기",
+     "release_date": "2026-02-03",
+     "product_url": "https://www.lge.co.kr/product/air-purifier/as156hwwl",
+     "selected_by": "판매량순 상위(19위) 보충",
+     "rank": {
+      "newest_all": 7,
+      "sales_all": 19
+     },
+     "subscription": null,
+     "area_grade": "50㎡^2등급",
+     "official_spec": {
+      "body_mm": {
+       "w": 315.0,
+       "h": 511.0,
+       "d": 315.0
+      },
+      "weight_kg": 6.7,
+      "features": {
+       "청정 사용 면적 (㎡)": "50",
+       "색상": "화이트 (그릴 : 다크 그레이)",
+       "공기청정 필터": "360˚ 탈취청정 V2 X 1EA"
+      },
+      "source": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)', '제품무게 (kg)' (2026-12-07 조회)"
+     },
+     "target_bbox_mm": {
+      "w": 315.0,
+      "h": 511.0,
+      "d": 315.0
+     },
+     "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=AS156HWWL&type=manual",
+     "manuals": [
+      {
+       "code": "OLM",
+       "type": "제품 사용 설명서(바로보기용)",
+       "date": "2026.08.12",
+       "format": "ZIP",
+       "url": "https://gscs-b2c.lge.com/downloadFile?fileId=spIyPErVwTXlwsyQvA065w",
+       "bytes": 8785026
+      },
+      {
+       "code": "OLM",
+       "type": "제품 사용 설명서(바로보기용)",
+       "date": "2026.08.12",
+       "format": "html",
+       "url": "http://gscs-manual.lge.com/DLZ/MFL72146463/ko-kr/main.html"
+      },
+      {
+       "code": "OWM",
+       "type": "제품 사용 설명서",
+       "date": "2026.01.09",
+       "format": "PDF",
+       "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=y0l2X72reYOxYL4gMJSn2w",
+       "bytes": 1806328,
+       "file_id": "y0l2X72reYOxYL4gMJSn2w"
+      }
+     ],
+     "gallery": {
+      "count": 8,
+      "non_interior": 7,
+      "bytes": 783424,
+      "items": [
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745834/gallery/large-m01.jpg",
+        "bytes": 118804,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS156HWWL_large-m01.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745834/gallery/large-m02.jpg",
+        "bytes": 97150,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS156HWWL_large-m02.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745834/gallery/large-m03.jpg",
+        "bytes": 109072,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS156HWWL_large-m03.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745834/gallery/large-m04.jpg",
+        "bytes": 108406,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS156HWWL_large-m04.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745834/gallery/large-m05.jpg",
+        "bytes": 109840,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS156HWWL_large-m05.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745834/gallery/large-m06.jpg",
+        "bytes": 80196,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS156HWWL_large-m06.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745834/gallery/as156hwwl_gallery_mo.jpg",
+        "bytes": 109320,
+        "interior": true,
+        "local": "_local/lge/air-purifier/gallery/AS156HWWL_as156hwwl_gallery_mo.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10745834/gallery/large-m07.jpg",
+        "bytes": 50636,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS156HWWL_large-m07.jpg"
+       }
+      ]
+     },
+     "existing_web_key": "AS156HWWL",
+     "existing_web_file": "AS156-b25-50102c.glb",
+     "existing_web_variant": "AS156HWWL.AKOR",
+     "existing_web_bbox_mm": {
+      "w": 315,
+      "h": 511,
+      "d": 315
+     },
+     "existing_web_file_shared_with": [
+      "AS156HWWC"
+     ],
+     "option_siblings": [],
+     "notes": [],
+     "local_files": {
+      "user_manual_owm": "_local/lge/air-purifier/manuals/AS156HWWC/AS156HWWC_OWM_20260109.pdf",
+      "gallery_count": 8
+     }
+    }
+   ]
+  },
+  {
+   "order": 6,
+   "family_id": "AERO-HIT",
+   "candidate_group": "G11",
+   "status": "v01 완료",
+   "install": "floor",
+   "shape": "소형 원통(에어로 Hit)",
+   "size_wxhxd_mm": "240 x 500 x 240",
+   "basis": [
+    "사양표 240 x 500 x 240 mm, 4.15 kg"
+   ],
+   "differences": [],
+   "check_first": [
+    "사진 대조"
+   ],
+   "glb_plan": "GLB 1개",
+   "all_skus_same_shape": [
+    "AS105GWJC"
+   ],
+   "skus": [
+    {
+     "sku": "AS105GWJC",
+     "full_code": "AS105GWJC.AKOR",
+     "model_id": "MD10675841",
+     "name": "LG 퓨리케어 에어로 Hit",
+     "color": "화이트",
+     "category_sub": "에어로시리즈",
+     "release_date": "2025-12-16",
+     "product_url": "https://www.lge.co.kr/product/air-purifier/as105gwjc",
+     "selected_by": "그룹 대표 · 판매량순 18위",
+     "rank": {
+      "newest_all": 16,
+      "sales_all": 18
+     },
+     "subscription": null,
+     "area_grade": "31.4㎡^3등급",
+     "official_spec": {
+      "body_mm": {
+       "w": 240.0,
+       "h": 500.0,
+       "d": 240.0
+      },
+      "weight_kg": 4.15,
+      "features": {
+       "청정 사용 면적 (㎡)": "31.4",
+       "색상": "화이트",
+       "필터 인식 센서": "O",
+       "공기청정 필터": "에어로 퓨리청정 H 필터 × 1개"
+      },
+      "source": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)', '제품무게 (kg)' (2026-12-07 조회)"
+     },
+     "target_bbox_mm": {
+      "w": 240.0,
+      "h": 500.0,
+      "d": 240.0
+     },
+     "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=AS105GWJC&type=manual",
+     "manuals": [
+      {
+       "code": "OWM",
+       "type": "제품 사용 설명서",
+       "date": "2025.12.04",
+       "format": "PDF",
+       "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=GmJwe3yu5VoUlr8XhSEAAw",
+       "bytes": 2230373,
+       "file_id": "GmJwe3yu5VoUlr8XhSEAAw"
+      },
+      {
+       "code": "OLM",
+       "type": "제품 사용 설명서(바로보기용)",
+       "date": "2025.11.26",
+       "format": "ZIP",
+       "url": "https://gscs-b2c.lge.com/downloadFile?fileId=RowNSXDuOs9lP763IpPxg",
+       "bytes": 9130399
+      },
+      {
+       "code": "OLM",
+       "type": "제품 사용 설명서(바로보기용)",
+       "date": "2025.11.26",
+       "format": "html",
+       "url": "http://gscs-manual.lge.com/DLZ/MFL72146444/ko-kr/main.html"
+      }
+     ],
+     "gallery": {
+      "count": 7,
+      "non_interior": 6,
+      "bytes": 665096,
+      "items": [
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10675841/gallery/AS105GWJC_gallery_m.png",
+        "bytes": 138198,
+        "interior": true,
+        "local": "_local/lge/air-purifier/gallery/AS105GWJC_AS105GWJC_gallery_m.png"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10675841/gallery/large-m02.jpg",
+        "bytes": 106064,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS105GWJC_large-m02.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10675841/gallery/large-m03.jpg",
+        "bytes": 102128,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS105GWJC_large-m03.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10675841/gallery/large-m04.jpg",
+        "bytes": 101000,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS105GWJC_large-m04.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10675841/gallery/large-m05.jpg",
+        "bytes": 61930,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS105GWJC_large-m05.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10675841/gallery/large-m06.jpg",
+        "bytes": 36016,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS105GWJC_large-m06.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10675841/gallery/large-m01.jpg",
+        "bytes": 119760,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS105GWJC_large-m01.jpg"
+       }
+      ]
+     },
+     "existing_web_key": "AS105GWJC",
+     "existing_web_file": "AS105-b54-818b4a.glb",
+     "existing_web_variant": null,
+     "existing_web_bbox_mm": {
+      "w": 240,
+      "h": 500,
+      "d": 240
+     },
+     "existing_web_file_shared_with": [],
+     "option_siblings": [],
+     "notes": [],
+     "local_files": {
+      "user_manual_owm": "_local/lge/air-purifier/manuals/AS105GWJC/AS105GWJC_OWM_20251204.pdf",
+      "gallery_count": 7
+     }
+    }
+   ]
+  },
+  {
+   "order": 7,
+   "family_id": "AERO-BOOSTER",
+   "candidate_group": "G12",
+   "status": "v01 완료",
+   "install": "floor",
+   "shape": "슬림 원통 타워(오브제컬렉션 에어로부스터)",
+   "size_wxhxd_mm": "240 x 997 x 240",
+   "basis": [
+    "사양표 240 x 997 x 240 mm, 9.3 kg"
+   ],
+   "differences": [],
+   "check_first": [
+    "사진 대조"
+   ],
+   "glb_plan": "GLB 1개",
+   "all_skus_same_shape": [
+    "AS155GWDL"
+   ],
+   "skus": [
+    {
+     "sku": "AS155GWDL",
+     "full_code": "AS155GWDL.AKOR",
+     "model_id": "MD10495853",
+     "name": "LG 퓨리케어 오브제컬렉션 에어로부스터",
+     "color": "에센스 화이트",
+     "category_sub": "에어로시리즈",
+     "release_date": "2025-01-03",
+     "product_url": "https://www.lge.co.kr/product/air-purifier/as155gwdl",
+     "selected_by": "그룹 대표 · 판매량순 25위 (그룹 유일)",
+     "rank": {
+      "newest_all": 31,
+      "sales_all": 25
+     },
+     "subscription": {
+      "newest": 18,
+      "sales": 15,
+      "status": "ACTIVE"
+     },
+     "area_grade": "48.2㎡^3등급",
+     "official_spec": {
+      "body_mm": {
+       "w": 240.0,
+       "h": 997.0,
+       "d": 240.0
+      },
+      "weight_kg": 9.3,
+      "features": {
+       "청정 사용 면적 (㎡)": "48.2",
+       "색상": "에센스 화이트",
+       "필터 인식 센서": "O",
+       "공기청정 필터": "에어로 퓨리청정 V 필터 × 2개"
+      },
+      "source": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)', '제품무게 (kg)' (2026-12-07 조회)"
+     },
+     "target_bbox_mm": {
+      "w": 240.0,
+      "h": 997.0,
+      "d": 240.0
+     },
+     "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=AS155GWDL&type=manual",
+     "manuals": [
+      {
+       "code": "OLM",
+       "type": "제품 사용 설명서(바로보기용)",
+       "date": "2026.05.08",
+       "format": "ZIP",
+       "url": "https://gscs-b2c.lge.com/downloadFile?fileId=JvWPl2oCTIxvgiQx0JbA",
+       "bytes": 10703985
+      },
+      {
+       "code": "OLM",
+       "type": "제품 사용 설명서(바로보기용)",
+       "date": "2026.05.08",
+       "format": "html",
+       "url": "http://gscs-manual.lge.com/DLZ/MFL71891993/ko-kr/main.html"
+      },
+      {
+       "code": "OWM",
+       "type": "제품 사용 설명서",
+       "date": "2025.03.19",
+       "format": "PDF",
+       "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=RWt50vQiU30poDsI7ihhmQ",
+       "bytes": 2764841,
+       "file_id": "RWt50vQiU30poDsI7ihhmQ"
+      }
+     ],
+     "gallery": {
+      "count": 6,
+      "non_interior": 5,
+      "bytes": 212548,
+      "items": [
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10495853/gallery/Interior_gallery_1000x1021_m.jpg",
+        "bytes": 59116,
+        "interior": true,
+        "local": "_local/lge/air-purifier/gallery/AS155GWDL_Interior_gallery_1000x1021_m.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10495853/gallery/large-m01.jpg",
+        "bytes": 24826,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS155GWDL_large-m01.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10495853/gallery/large-m02.jpg",
+        "bytes": 26576,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS155GWDL_large-m02.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10495853/gallery/large-m03.jpg",
+        "bytes": 27902,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS155GWDL_large-m03.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10495853/gallery/large-m04.jpg",
+        "bytes": 26994,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS155GWDL_large-m04.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10495853/gallery/large-m05.jpg",
+        "bytes": 47134,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS155GWDL_large-m05.jpg"
+       }
+      ]
+     },
+     "existing_web_key": "AS155GWDL",
+     "existing_web_file": "AS155-b54-c494a2.glb",
+     "existing_web_variant": null,
+     "existing_web_bbox_mm": {
+      "w": 240,
+      "h": 997,
+      "d": 240
+     },
+     "existing_web_file_shared_with": [],
+     "option_siblings": [],
+     "notes": [],
+     "local_files": {
+      "user_manual_owm": "_local/lge/air-purifier/manuals/AS155GWDL/AS155GWDL_OWM_20250319.pdf",
+      "gallery_count": 6
+     }
+    }
+   ]
+  },
+  {
+   "order": 8,
+   "family_id": "AERO-MINI",
+   "candidate_group": "G13",
+   "status": "v01 완료",
+   "install": "floor",
+   "shape": "소형 원통(에어로미니), 윗면 테이블 모양",
+   "size_wxhxd_mm": "250 x 360 x 250",
+   "basis": [
+    "사양표 250 x 360 x 250 mm, 2.8 kg"
+   ],
+   "differences": [],
+   "check_first": [
+    "사진 대조"
+   ],
+   "glb_plan": "GLB 1개",
+   "all_skus_same_shape": [
+    "AS076MWHC"
+   ],
+   "skus": [
+    {
+     "sku": "AS076MWHC",
+     "full_code": "AS076MWHC.AKOR",
+     "model_id": "MD10850829",
+     "name": "LG 퓨리케어 에어로미니",
+     "color": "화이트",
+     "category_sub": "에어로시리즈",
+     "release_date": "2026-08-11",
+     "product_url": "https://www.lge.co.kr/product/air-purifier/as076mwhc",
+     "selected_by": "그룹 대표 · 최신순 1위 · 판매량순 20위",
+     "rank": {
+      "newest_all": 1,
+      "sales_all": 20
+     },
+     "subscription": null,
+     "area_grade": "21.5㎡^2등급",
+     "official_spec": {
+      "body_mm": {
+       "w": 250.0,
+       "h": 360.0,
+       "d": 250.0
+      },
+      "weight_kg": 2.8,
+      "features": {
+       "청정 사용 면적 (㎡)": "21.5",
+       "색상": "화이트",
+       "먼지 입자 크기 표시": "PM 1.0 / 2.5 / 10",
+       "공기청정 필터": "에어로 퓨리청정 H 필터 × 1개"
+      },
+      "source": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)', '제품무게 (kg)' (2026-12-07 조회)"
+     },
+     "target_bbox_mm": {
+      "w": 250.0,
+      "h": 360.0,
+      "d": 250.0
+     },
+     "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=AS076MWHC&type=manual",
+     "manuals": [
+      {
+       "code": "OWM",
+       "type": "제품 사용 설명서",
+       "date": "2026.07.09",
+       "format": "PDF",
+       "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Riv5OwnfwGevt5KLhYBvg",
+       "bytes": 1837683,
+       "file_id": "Riv5OwnfwGevt5KLhYBvg"
+      },
+      {
+       "code": "OLM",
+       "type": "제품 사용 설명서(바로보기용)",
+       "date": "2026.06.29",
+       "format": "ZIP",
+       "url": "https://gscs-b2c.lge.com/downloadFile?fileId=QE140VEc0ElYHKXDcOA6Ig",
+       "bytes": 10429719
+      },
+      {
+       "code": "OLM",
+       "type": "제품 사용 설명서(바로보기용)",
+       "date": "2026.06.29",
+       "format": "html",
+       "url": "http://gscs-manual.lge.com/DLZ/MFL72146482/ko-kr/main.html"
+      }
+     ],
+     "gallery": {
+      "count": 9,
+      "non_interior": 8,
+      "bytes": 373600,
+      "items": [
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10850829/gallery/26_AeroMini_gallery_mo.jpg",
+        "bytes": 69004,
+        "interior": true,
+        "local": "_local/lge/air-purifier/gallery/AS076MWHC_26_AeroMini_gallery_mo.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10850829/gallery/large-m01.jpg",
+        "bytes": 43834,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS076MWHC_large-m01.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10850829/gallery/large-m02.jpg",
+        "bytes": 43182,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS076MWHC_large-m02.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10850829/gallery/large-m03.jpg",
+        "bytes": 28792,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS076MWHC_large-m03.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10850829/gallery/large-m04.jpg",
+        "bytes": 39006,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS076MWHC_large-m04.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10850829/gallery/large-m05.jpg",
+        "bytes": 43888,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS076MWHC_large-m05.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10850829/gallery/large-m06.jpg",
+        "bytes": 44666,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS076MWHC_large-m06.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10850829/gallery/large-m07.jpg",
+        "bytes": 34552,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS076MWHC_large-m07.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10850829/gallery/large-m08.jpg",
+        "bytes": 26676,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS076MWHC_large-m08.jpg"
+       }
+      ]
+     },
+     "existing_web_key": "AS076MWHC",
+     "existing_web_file": "AS076-b55-9b9f9d.glb",
+     "existing_web_variant": null,
+     "existing_web_bbox_mm": {
+      "w": 250,
+      "h": 360,
+      "d": 250
+     },
+     "existing_web_file_shared_with": [],
+     "option_siblings": [],
+     "notes": [],
+     "local_files": {
+      "user_manual_owm": "_local/lge/air-purifier/manuals/AS076MWHC/AS076MWHC_OWM_20260709.pdf",
+      "gallery_count": 9
+     }
+    }
+   ]
+  },
+  {
+   "order": 9,
+   "family_id": "AERO-TOWER",
+   "candidate_group": "G8",
+   "status": "v01 완료",
+   "install": "floor",
+   "shape": "원통 타워(오브제컬렉션 에어로타워 Hit, 공기청정 + 온풍 겸용)",
+   "size_wxhxd_mm": "265 x 1120 x 265",
+   "basis": [
+    "사양표 265 x 1,120 x 265 mm, 11.1 kg"
+   ],
+   "differences": [
+    "온풍·선풍 겸용(모델명 FS…)"
+   ],
+   "check_first": [
+    "사진 대조, 받침·토출부 형상"
+   ],
+   "glb_plan": "GLB 1개",
+   "all_skus_same_shape": [
+    "FS065PSKA"
+   ],
+   "skus": [
+    {
+     "sku": "FS065PSKA",
+     "full_code": "FS065PSKA.AKOR",
+     "model_id": "MD10526826",
+     "name": "LG 퓨리케어 오브제컬렉션 에어로타워 Hit (온풍 겸용)",
+     "color": "카밍 베이지",
+     "category_sub": "에어로시리즈",
+     "release_date": "2024-12-31",
+     "product_url": "https://www.lge.co.kr/product/air-purifier/fs065pska",
+     "selected_by": "그룹 대표 · 판매량순 13위 (온풍 겸용)",
+     "rank": {
+      "newest_all": 32,
+      "sales_all": 13
+     },
+     "subscription": {
+      "newest": 19,
+      "sales": 9,
+      "status": "ACTIVE"
+     },
+     "area_grade": "18.4㎡^3등급",
+     "official_spec": {
+      "body_mm": {
+       "w": 265.0,
+       "h": 1120.0,
+       "d": 265.0
+      },
+      "weight_kg": 11.1,
+      "features": {
+       "청정 사용 면적 (㎡)": "18.4",
+       "색상": "카밍 베이지",
+       "소음 (터보 / 10단계 / 취침모드) (dB)": "52 / 44 / 23",
+       "소음(선풍, 터보/10단계/1단계) (dB)": "52 / 44 / 25",
+       "소음 (온풍, 10단계/1단계) (dB)": "44 / 26",
+       "필터 인식 센서": "O",
+       "공기청정 필터": "에어로 퓨리청정 V 필터 × 1개"
+      },
+      "source": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)', '제품무게 (kg)' (2026-12-07 조회)"
+     },
+     "target_bbox_mm": {
+      "w": 265.0,
+      "h": 1120.0,
+      "d": 265.0
+     },
+     "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=FS065PSKA&type=manual",
+     "manuals": [
+      {
+       "code": "OLM",
+       "type": "제품 사용 설명서(바로보기용)",
+       "date": "2025.06.24",
+       "format": "ZIP",
+       "url": "https://gscs-b2c.lge.com/downloadFile?fileId=iyGzdj7Qh70jufuxLpna7Q"
+      },
+      {
+       "code": "OLM",
+       "type": "제품 사용 설명서(바로보기용)",
+       "date": "2025.06.24",
+       "format": "html",
+       "url": "http://gscs-manual.lge.com/DLZ/MFL71953016/ko-kr/main.html"
+      },
+      {
+       "code": "OWM",
+       "type": "제품 사용 설명서",
+       "date": "2025.01.10",
+       "format": "PDF",
+       "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=OemmSh1Gkd53kglMrgsbw",
+       "file_id": "OemmSh1Gkd53kglMrgsbw",
+       "bytes": 6095661,
+       "bytes_note": "HEAD 응답에 길이가 없어 Range 0-0 요청의 Content-Range 로 확인"
+      }
+     ],
+     "gallery": {
+      "count": 8,
+      "non_interior": 7,
+      "bytes": 424390,
+      "items": [
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526826/gallery/fs065psjc_gallery_interior_mo.jpg",
+        "bytes": 132346,
+        "interior": true,
+        "local": "_local/lge/air-purifier/gallery/FS065PSKA_fs065psjc_gallery_interior_mo.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526826/gallery/large-m02.jpg",
+        "bytes": 31382,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/FS065PSKA_large-m02.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526826/gallery/large-m03.jpg",
+        "bytes": 33008,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/FS065PSKA_large-m03.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526826/gallery/large-m04.jpg",
+        "bytes": 33000,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/FS065PSKA_large-m04.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526826/gallery/large-m05.jpg",
+        "bytes": 56342,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/FS065PSKA_large-m05.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526826/gallery/large-m06.jpg",
+        "bytes": 32038,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/FS065PSKA_large-m06.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526826/gallery/large-m07.jpg",
+        "bytes": 73876,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/FS065PSKA_large-m07.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10526826/gallery/large-m01.jpg",
+        "bytes": 32398,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/FS065PSKA_large-m01.jpg"
+       }
+      ]
+     },
+     "existing_web_key": null,
+     "existing_web_file": null,
+     "existing_web_variant": null,
+     "existing_web_bbox_mm": null,
+     "existing_web_file_shared_with": [],
+     "option_siblings": [],
+     "notes": [],
+     "local_files": {
+      "user_manual_owm": "_local/lge/air-purifier/manuals/FS065PSKA/FS065PSKA_OWM_20250110.pdf",
+      "gallery_count": 8
+     }
+    }
+   ]
+  },
+  {
+   "order": 10,
+   "family_id": "WALLFIT-S",
+   "candidate_group": "G6",
+   "status": "v01 완료",
+   "install": "stand_or_wall",
+   "shape": "얇은 판형(AI 오브제컬렉션 월핏 스탠드형): 앞 패널 + 얇은 몸체 + 스탠드 다리(포함 여부 확인)",
+   "size_wxhxd_mm": "560 x 540 x 180",
+   "basis": [
+    "사양표 두 SKU 모두 560 x 540 x 180 mm (무게 10.1 / 10.5 kg)",
+    "웹 기존 GLB 높이 624 vs 사양표 540 — 스탠드 다리 포함 여부를 설명서·사진으로 판단"
+   ],
+   "differences": [
+    "AS186LSAA(2026-02) / AS185LGAA(2025-10 설명서) 세대 차이, 무게 0.4 kg 차이 — 앞 패널·조작부 차이 사진 대조",
+    "AS186LSAA 갤러리는 md10698828 폴더(AS185LGAA_f0N_2g) 사진을 씀"
+   ],
+   "check_first": [
+    "새 설치 방식(스탠드/벽걸이) 첫 그룹: 브라우저 웹 검수 시도",
+    "설명서 스탠드·벽 거치 치수, 사양표 540 이 다리 포함인지"
+   ],
+   "glb_plan": "스탠드형 GLB 2개(타공 AS186LSAA / 슬랫 AS185LGAA), 둘 다 하단 스탠드 포함 높이 624 — 벽걸이형 옵션 SKU 는 이번 범위 밖",
+   "all_skus_same_shape": [
+    "AS186LSAA",
+    "AS185LGAA",
+    "AS185LGAAS",
+    "AS186LSAAS"
+   ],
+   "skus": [
+    {
+     "sku": "AS186LSAA",
+     "full_code": "AS186LSAA.AKOR",
+     "model_id": "MD10776835",
+     "name": "LG 퓨리케어 AI 오브제컬렉션 월핏 (스탠드)",
+     "color": "카밍 베이지",
+     "category_sub": "스탠드 공기청정기",
+     "release_date": "2026-02-05",
+     "product_url": "https://www.lge.co.kr/product/air-purifier/as186lsaa",
+     "selected_by": "그룹 대표 · 판매량순 7위",
+     "rank": {
+      "newest_all": 3,
+      "sales_all": 7
+     },
+     "subscription": {
+      "newest": 2,
+      "sales": 10,
+      "status": "ACTIVE"
+     },
+     "area_grade": "59.4㎡^2등급",
+     "official_spec": {
+      "body_mm": {
+       "w": 560.0,
+       "h": 540.0,
+       "d": 180.0
+      },
+      "weight_kg": 10.1,
+      "features": {
+       "청정 사용 면적 (㎡)": "59.4",
+       "색상": "카밍 베이지",
+       "필터 인식 센서": "O",
+       "공기청정 필터": "퓨리청정 V 필터 × 1개"
+      },
+      "source": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)', '제품무게 (kg)' (2026-12-07 조회)"
+     },
+     "target_bbox_mm": {
+      "w": 560.0,
+      "h": 540.0,
+      "d": 180.0
+     },
+     "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=AS186LSAA&type=manual",
+     "manuals": [
+      {
+       "code": "OWM",
+       "type": "제품 사용 설명서",
+       "date": "2026.03.07",
+       "format": "PDF",
+       "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=USzGIDLbTikeEaNush5lxw",
+       "bytes": 2693135,
+       "file_id": "USzGIDLbTikeEaNush5lxw"
+      },
+      {
+       "code": "OLM",
+       "type": "제품 사용 설명서(바로보기용)",
+       "date": "2026.01.26",
+       "format": "ZIP",
+       "url": "https://gscs-b2c.lge.com/downloadFile?fileId=laCLtD24GMX6M91p7K60AQ",
+       "bytes": 2942141
+      },
+      {
+       "code": "OLM",
+       "type": "제품 사용 설명서(바로보기용)",
+       "date": "2026.01.26",
+       "format": "html",
+       "url": "http://gscs-manual.lge.com/DLZ/MFL72146449/ko-kr/main.html"
+      }
+     ],
+     "gallery": {
+      "count": 9,
+      "non_interior": 8,
+      "bytes": 1207344,
+      "items": [
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10698828/gallery/AS185LGAA_f01_2g.jpg",
+        "bytes": 144416,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS186LSAA_AS185LGAA_f01_2g.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10698828/gallery/AS185LGAA_f02_2g.jpg",
+        "bytes": 317776,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS186LSAA_AS185LGAA_f02_2g.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10698828/gallery/AS185LGAA_f03_2g.jpg",
+        "bytes": 246410,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS186LSAA_AS185LGAA_f03_2g.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10698828/gallery/AS185LGAA_f04_2g.jpg",
+        "bytes": 248034,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS186LSAA_AS185LGAA_f04_2g.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10698828/gallery/AS185LGAA_f05_2g.jpg",
+        "bytes": 7678,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS186LSAA_AS185LGAA_f05_2g.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10698828/gallery/AS185LGAA_f07_2g.jpg",
+        "bytes": 74338,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS186LSAA_AS185LGAA_f07_2g.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10698828/gallery/AS185LGAA_f08_2g.jpg",
+        "bytes": 15390,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS186LSAA_AS185LGAA_f08_2g.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10698828/gallery/WallFit_interior_mo.jpg",
+        "bytes": 141738,
+        "interior": true,
+        "local": "_local/lge/air-purifier/gallery/AS186LSAA_WallFit_interior_mo.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10698828/gallery/AS185LGAA_f06_2g.jpg",
+        "bytes": 11564,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS186LSAA_AS185LGAA_f06_2g.jpg"
+       }
+      ]
+     },
+     "existing_web_key": "AS186LSAA",
+     "existing_web_file": "WallFit-LS-b32-bdeb23.glb",
+     "existing_web_variant": null,
+     "existing_web_bbox_mm": {
+      "w": 560,
+      "h": 624,
+      "d": 180
+     },
+     "existing_web_file_shared_with": [],
+     "option_siblings": [
+      {
+       "sku": "AS186LSAAW",
+       "option": "벽걸이형",
+       "page": "https://www.lge.co.kr/product/air-purifier/as186lsaaw",
+       "status": "ACTIVE",
+       "size_wxhxd_mm": "560x540x180",
+       "web_existing": null
+      }
+     ],
+     "notes": [
+      "갤러리 사진 일부/전부가 다른 모델 폴더(md10698828)에 있음. 제품 페이지가 그렇게 연결함"
+     ],
+     "local_files": {
+      "user_manual_owm": "_local/lge/air-purifier/manuals/AS186LSAA/AS186LSAA_OWM_20260307.pdf",
+      "gallery_count": 9
+     }
+    },
+    {
+     "sku": "AS185LGAA",
+     "full_code": "AS185LGAA.AKOR",
+     "model_id": "MD10689826",
+     "name": "LG 퓨리케어 AI 오브제컬렉션 월핏 (스탠드)",
+     "color": "카밍 베이지",
+     "category_sub": "스탠드 공기청정기",
+     "release_date": "2026-01-30",
+     "product_url": "https://www.lge.co.kr/product/air-purifier/as185lgaa",
+     "selected_by": "판매량순 상위(21위) 보충",
+     "rank": {
+      "newest_all": 8,
+      "sales_all": 21
+     },
+     "subscription": {
+      "newest": 3,
+      "sales": 8,
+      "status": "ACTIVE"
+     },
+     "area_grade": "59.4㎡^2등급",
+     "official_spec": {
+      "body_mm": {
+       "w": 560.0,
+       "h": 540.0,
+       "d": 180.0
+      },
+      "weight_kg": 10.5,
+      "features": {
+       "청정 사용 면적 (㎡)": "59.4",
+       "색상": "카밍 베이지",
+       "필터 인식 센서": "O",
+       "공기청정 필터": "퓨리청정 V 필터 × 1개"
+      },
+      "source": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)', '제품무게 (kg)' (2026-12-07 조회)"
+     },
+     "target_bbox_mm": {
+      "w": 560.0,
+      "h": 540.0,
+      "d": 180.0
+     },
+     "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=AS185LGAA&type=manual",
+     "manuals": [
+      {
+       "code": "OWM",
+       "type": "제품 사용 설명서",
+       "date": "2025.10.23",
+       "format": "PDF",
+       "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=UZUH1kddb9UrKcyZ61DoDQ",
+       "bytes": 2937029,
+       "file_id": "UZUH1kddb9UrKcyZ61DoDQ"
+      },
+      {
+       "code": "OLM",
+       "type": "제품 사용 설명서(바로보기용)",
+       "date": "2026.01.26",
+       "format": "ZIP",
+       "url": "https://gscs-b2c.lge.com/downloadFile?fileId=laCLtD24GMX6M91p7K60AQ",
+       "bytes": 2942141
+      },
+      {
+       "code": "OLM",
+       "type": "제품 사용 설명서(바로보기용)",
+       "date": "2026.01.26",
+       "format": "html",
+       "url": "http://gscs-manual.lge.com/DLZ/MFL72146449/ko-kr/main.html"
+      }
+     ],
+     "gallery": {
+      "count": 10,
+      "non_interior": 9,
+      "bytes": 408986,
+      "items": [
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10689826/gallery/AS185LGAA_gallery_mo.jpg",
+        "bytes": 75494,
+        "interior": true,
+        "local": "_local/lge/air-purifier/gallery/AS185LGAA_AS185LGAA_gallery_mo.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10689826/gallery/large-m01.jpg",
+        "bytes": 32254,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS185LGAA_large-m01.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10689826/gallery/large-m02.jpg",
+        "bytes": 51100,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS185LGAA_large-m02.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10689826/gallery/large-m03.jpg",
+        "bytes": 47736,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS185LGAA_large-m03.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10689826/gallery/large-m04.jpg",
+        "bytes": 46600,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS185LGAA_large-m04.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10689826/gallery/large-m05.jpg",
+        "bytes": 44044,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS185LGAA_large-m05.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10689826/gallery/large-m07.jpg",
+        "bytes": 14082,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS185LGAA_large-m07.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10689826/gallery/large-m08.jpg",
+        "bytes": 73512,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS185LGAA_large-m08.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10689826/gallery/large-m09.jpg",
+        "bytes": 14172,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS185LGAA_large-m09.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10689826/gallery/large-m06.jpg",
+        "bytes": 9992,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS185LGAA_large-m06.jpg"
+       }
+      ]
+     },
+     "existing_web_key": "AS185LGAA",
+     "existing_web_file": "WallFit-LG-b32-9cc0a1.glb",
+     "existing_web_variant": null,
+     "existing_web_bbox_mm": {
+      "w": 560,
+      "h": 624,
+      "d": 180
+     },
+     "existing_web_file_shared_with": [],
+     "option_siblings": [
+      {
+       "sku": "AS185LGAAW",
+       "option": "벽걸이형",
+       "page": "https://www.lge.co.kr/product/air-purifier/as185lgaaw",
+       "status": "ACTIVE",
+       "size_wxhxd_mm": "560x540x180",
+       "web_existing": null
+      }
+     ],
+     "notes": [],
+     "local_files": {
+      "user_manual_owm": "_local/lge/air-purifier/manuals/AS185LGAA/AS185LGAA_OWM_20251023.pdf",
+      "gallery_count": 10
+     }
+    }
+   ],
+   "photo_check": {
+    "date": "2026-12-07",
+    "result": "외형 2가지 → GLB 2개",
+    "detail": [
+     "AS186LSAA: 앞 패널 타공(점) 무늬 — 제품 페이지 갤러리 사진",
+     "AS185LGAA: 앞 패널 세로 슬랫(띠) 무늬 — 제품 페이지 갤러리 사진",
+     "몸체 크기 560 x 540 x 180 은 두 SKU 같음(사양표)"
+    ]
+   },
+   "height_decision": {
+    "glb_h_mm": 624,
+    "basis": [
+     "설명서 규격 그림 560 x 180 x 540 은 다리 없는 몸체",
+     "공식 갤러리 치수 그림(m02)에 하단 스탠드 84 → 합계 624",
+     "설명서 p8 '스탠드 제품은 반드시 하단 스탠드를 조립' → 스탠드형은 다리 포함이 설치 상태"
+    ]
+   }
+  },
+  {
+   "order": 11,
+   "family_id": "WALLFIT-L",
+   "candidate_group": "G7",
+   "status": "v01 완료",
+   "install": "stand_or_wall",
+   "shape": "얇은 판형 대형(월핏 115㎡)",
+   "size_wxhxd_mm": "1011 x 540 x 180",
+   "basis": [
+    "사양표 1,011 x 540 x 180 mm, 16.7 kg",
+    "갤러리에 AS356LSAA_spec.jpg(규격 그림) 있음"
+   ],
+   "differences": [
+    "G6 과 같은 계열, 폭이 다름(필터 2개)"
+   ],
+   "check_first": [
+    "규격 그림으로 다리·패널 치수 확인"
+   ],
+   "glb_plan": "GLB 1개",
+   "all_skus_same_shape": [
+    "AS356LSAA"
+   ],
+   "skus": [
+    {
+     "sku": "AS356LSAA",
+     "full_code": "AS356LSAA.AKOR",
+     "model_id": "MD10810830",
+     "name": "LG 퓨리케어 AI 오브제컬렉션 월핏 (스탠드)",
+     "color": "카밍 베이지",
+     "category_sub": "스탠드 공기청정기",
+     "release_date": "2026-04-22",
+     "product_url": "https://www.lge.co.kr/product/air-purifier/as356lsaa",
+     "selected_by": "그룹 대표 · 판매량순 16위 · 최신순 2위",
+     "rank": {
+      "newest_all": 2,
+      "sales_all": 16
+     },
+     "subscription": {
+      "newest": 1,
+      "sales": 18,
+      "status": "ACTIVE"
+     },
+     "area_grade": "115㎡^2등급",
+     "official_spec": {
+      "body_mm": {
+       "w": 1011.0,
+       "h": 540.0,
+       "d": 180.0
+      },
+      "weight_kg": 16.7,
+      "features": {
+       "청정 사용 면적 (㎡)": "115.0",
+       "색상": "카밍 베이지",
+       "필터 인식 센서": "O",
+       "공기청정 필터": "퓨리청정 V 필터 × 2개"
+      },
+      "source": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)', '제품무게 (kg)' (2026-12-07 조회)"
+     },
+     "target_bbox_mm": {
+      "w": 1011.0,
+      "h": 540.0,
+      "d": 180.0
+     },
+     "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=AS356LSAA&type=manual",
+     "manuals": [
+      {
+       "code": "OLM",
+       "type": "제품 사용 설명서(바로보기용)",
+       "date": "2026.01.26",
+       "format": "ZIP",
+       "url": "https://gscs-b2c.lge.com/downloadFile?fileId=laCLtD24GMX6M91p7K60AQ",
+       "bytes": 2942141
+      },
+      {
+       "code": "OLM",
+       "type": "제품 사용 설명서(바로보기용)",
+       "date": "2026.01.26",
+       "format": "html",
+       "url": "http://gscs-manual.lge.com/DLZ/MFL72146449/ko-kr/main.html"
+      },
+      {
+       "code": "OWM",
+       "type": "제품 사용 설명서",
+       "date": "2026.05.08",
+       "format": "PDF",
+       "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=qNxlYGIm10M77PRDynipMw",
+       "bytes": 2953100,
+       "file_id": "qNxlYGIm10M77PRDynipMw"
+      }
+     ],
+     "gallery": {
+      "count": 10,
+      "non_interior": 9,
+      "bytes": 2738932,
+      "items": [
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10810830/gallery/AS356LSAA_Interior_mo.jpg",
+        "bytes": 128362,
+        "interior": true,
+        "local": "_local/lge/air-purifier/gallery/AS356LSAA_AS356LSAA_Interior_mo.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10810830/gallery/AS356LSAA_f01_2g.jpg",
+        "bytes": 563760,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS356LSAA_AS356LSAA_f01_2g.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10810830/gallery/AS356LSAA_spec.jpg",
+        "bytes": 118256,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS356LSAA_AS356LSAA_spec.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10810830/gallery/AS356LSAA_f02_2g.jpg",
+        "bytes": 569910,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS356LSAA_AS356LSAA_f02_2g.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10810830/gallery/AS356LSAA_f03_2g.jpg",
+        "bytes": 463038,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS356LSAA_AS356LSAA_f03_2g.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10810830/gallery/AS356LSAA_f04_2g.jpg",
+        "bytes": 471940,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS356LSAA_AS356LSAA_f04_2g.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10810830/gallery/AS356LSAA_f05_2g.jpg",
+        "bytes": 21474,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS356LSAA_AS356LSAA_f05_2g.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10810830/gallery/AS356LSAA_f06_2g.jpg",
+        "bytes": 23918,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS356LSAA_AS356LSAA_f06_2g.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10810830/gallery/AS356LSAA_f08_2g.jpg",
+        "bytes": 23962,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS356LSAA_AS356LSAA_f08_2g.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10810830/gallery/AS356LSAA_f07_2g.jpg",
+        "bytes": 354312,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS356LSAA_AS356LSAA_f07_2g.jpg"
+       }
+      ]
+     },
+     "existing_web_key": null,
+     "existing_web_file": null,
+     "existing_web_variant": null,
+     "existing_web_bbox_mm": null,
+     "existing_web_file_shared_with": [],
+     "option_siblings": [],
+     "notes": [],
+     "local_files": {
+      "user_manual_owm": "_local/lge/air-purifier/manuals/AS356LSAA/AS356LSAA_OWM_20260508.pdf",
+      "gallery_count": 10
+     }
+    }
+   ]
+  },
+  {
+   "order": 12,
+   "family_id": "AERO-FURNITURE",
+   "candidate_group": "G9",
+   "status": "v01 완료",
+   "install": "floor",
+   "shape": "원통 몸체 + 원형 상판(에어로퍼니처, 테이블 겸용)",
+   "size_wxhxd_mm": "410 x 561 x 410",
+   "basis": [
+    "사양표 410 x 561 x 410 mm, 7.5 kg"
+   ],
+   "differences": [
+    "상판 지름 410 = bbox 폭으로 보임(사진 확인)",
+    "갤러리 사진은 md10326860 폴더(이전 모델)"
+   ],
+   "check_first": [
+    "상판·몸체 지름, 상판 두께 근거"
+   ],
+   "glb_plan": "GLB 1개",
+   "all_skus_same_shape": [
+    "AS065PWHA",
+    "AS064PCBAR",
+    "AS064PWBAS"
+   ],
+   "skus": [
+    {
+     "sku": "AS065PWHA",
+     "full_code": "AS065PWHA.AKOR",
+     "model_id": "MD10570829",
+     "name": "LG 퓨리케어 AI 오브제컬렉션 에어로퍼니처",
+     "color": "에센스 화이트",
+     "category_sub": "에어로시리즈",
+     "release_date": "2025-03-20",
+     "product_url": "https://www.lge.co.kr/product/air-purifier/as065pwha",
+     "selected_by": "그룹 대표 · 판매량순 14위 (테이블 겸용)",
+     "rank": {
+      "newest_all": 20,
+      "sales_all": 14
+     },
+     "subscription": {
+      "newest": 10,
+      "sales": 6,
+      "status": "ACTIVE"
+     },
+     "area_grade": "19.8㎡^3등급",
+     "official_spec": {
+      "body_mm": {
+       "w": 410.0,
+       "h": 561.0,
+       "d": 410.0
+      },
+      "weight_kg": 7.5,
+      "features": {
+       "청정 사용 면적 (㎡)": "19.8",
+       "색상": "에센스 화이트",
+       "필터 인식 센서": "O",
+       "공기청정 필터": "에어로 퓨리청정 V 필터 × 1개"
+      },
+      "source": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)', '제품무게 (kg)' (2026-12-07 조회)"
+     },
+     "target_bbox_mm": {
+      "w": 410.0,
+      "h": 561.0,
+      "d": 410.0
+     },
+     "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=AS065PWHA&type=manual",
+     "manuals": [
+      {
+       "code": "OLM",
+       "type": "제품 사용 설명서(바로보기용)",
+       "date": "2025.04.08",
+       "format": "ZIP",
+       "url": "https://gscs-b2c.lge.com/downloadFile?fileId=nQF9aPv7aW26sdO0Uq72Q",
+       "bytes": 8155019
+      },
+      {
+       "code": "OLM",
+       "type": "제품 사용 설명서(바로보기용)",
+       "date": "2025.04.08",
+       "format": "html",
+       "url": "http://gscs-manual.lge.com/DLZ/MFL71953018/ko-kr/main.html"
+      },
+      {
+       "code": "OWM",
+       "type": "제품 사용 설명서",
+       "date": "2025.03.07",
+       "format": "PDF",
+       "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=5vAXjXps0zWAF3gMhB2aSg",
+       "bytes": 4007474,
+       "file_id": "5vAXjXps0zWAF3gMhB2aSg"
+      }
+     ],
+     "gallery": {
+      "count": 10,
+      "non_interior": 9,
+      "bytes": 415328,
+      "items": [
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10570829/gallery/interior_thumnail_f0_2g_m.jpg",
+        "bytes": 130606,
+        "interior": true,
+        "local": "_local/lge/air-purifier/gallery/AS065PWHA_interior_thumnail_f0_2g_m.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10326860/gallery/large-m01.jpg",
+        "bytes": 39614,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS065PWHA_large-m01.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10326860/gallery/large-m02.jpg",
+        "bytes": 38150,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS065PWHA_large-m02.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10326860/gallery/large-m09.jpg",
+        "bytes": 24738,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS065PWHA_large-m09.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10326860/gallery/large-m05.jpg",
+        "bytes": 21076,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS065PWHA_large-m05.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10326860/gallery/large-m06.jpg",
+        "bytes": 17406,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS065PWHA_large-m06.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10326860/gallery/large-m03.jpg",
+        "bytes": 42268,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS065PWHA_large-m03.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10326860/gallery/large-m04.jpg",
+        "bytes": 41804,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS065PWHA_large-m04.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10326860/gallery/large-m08.jpg",
+        "bytes": 33122,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS065PWHA_large-m08.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10326860/gallery/large-m07.jpg",
+        "bytes": 26544,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS065PWHA_large-m07.jpg"
+       }
+      ]
+     },
+     "existing_web_key": null,
+     "existing_web_file": null,
+     "existing_web_variant": null,
+     "existing_web_bbox_mm": null,
+     "existing_web_file_shared_with": [],
+     "option_siblings": [],
+     "notes": [
+      "갤러리 사진 일부/전부가 다른 모델 폴더(md10326860, md10570829)에 있음. 제품 페이지가 그렇게 연결함"
+     ],
+     "local_files": {
+      "user_manual_owm": "_local/lge/air-purifier/manuals/AS065PWHA/AS065PWHA_OWM_20250307.pdf",
+      "gallery_count": 10
+     }
+    }
+   ]
+  },
+  {
+   "order": 13,
+   "family_id": "AERO-CATTOWER",
+   "candidate_group": "G10",
+   "status": "v01 완료",
+   "install": "floor",
+   "shape": "공기청정기 몸체 + 캣타워 구조(에어로캣타워, 펫 가구 겸용)",
+   "size_wxhxd_mm": "710 x 800 x 422",
+   "basis": [
+    "사양표 710 x 800 x 422 mm, 11.6 kg"
+   ],
+   "differences": [
+    "캣타워 발판·기둥 구조"
+   ],
+   "check_first": [
+    "설명서 조립 그림·사진으로 구조 치수"
+   ],
+   "glb_plan": "GLB 1개",
+   "all_skus_same_shape": [
+    "AS065CWHA"
+   ],
+   "skus": [
+    {
+     "sku": "AS065CWHA",
+     "full_code": "AS065CWHA.AKOR",
+     "model_id": "MD10570830",
+     "name": "LG 퓨리케어 AI 오브제컬렉션 에어로캣타워",
+     "color": "에센스 화이트",
+     "category_sub": "에어로시리즈",
+     "release_date": "2025-03-20",
+     "product_url": "https://www.lge.co.kr/product/air-purifier/as065cwha",
+     "selected_by": "그룹 대표 · 판매량순 17위 (캣타워 겸용)",
+     "rank": {
+      "newest_all": 19,
+      "sales_all": 17
+     },
+     "subscription": {
+      "newest": 9,
+      "sales": 5,
+      "status": "ACTIVE"
+     },
+     "area_grade": "19.8㎡^3등급",
+     "official_spec": {
+      "body_mm": {
+       "w": 710.0,
+       "h": 800.0,
+       "d": 422.0
+      },
+      "weight_kg": 11.6,
+      "features": {
+       "청정 사용 면적 (㎡)": "19.8",
+       "색상": "에센스 화이트",
+       "필터 인식 센서": "O",
+       "공기청정 필터": "에어로 퓨리청정 V펫 필터 × 1개"
+      },
+      "source": "제품 페이지 사양표 '제품 크기 (WxHxD, mm)', '제품무게 (kg)' (2026-12-07 조회)"
+     },
+     "target_bbox_mm": {
+      "w": 710.0,
+      "h": 800.0,
+      "d": 422.0
+     },
+     "manual_query_url": "https://www.lge.co.kr/support/manuals/searchManualDriverList.lgajax?modelCode=AS065CWHA&type=manual",
+     "manuals": [
+      {
+       "code": "OWM",
+       "type": "제품 사용 설명서",
+       "date": "2025.03.12",
+       "format": "PDF",
+       "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=Ki88qt5F8WEqPkZytgKZQA",
+       "bytes": 3481502,
+       "file_id": "Ki88qt5F8WEqPkZytgKZQA"
+      },
+      {
+       "code": "OLM",
+       "type": "제품 사용 설명서(바로보기용)",
+       "date": "2025.04.08",
+       "format": "ZIP",
+       "url": "https://gscs-b2c.lge.com/downloadFile?fileId=kYOmNpKkzsGY4cCwXIpeGg"
+      },
+      {
+       "code": "OLM",
+       "type": "제품 사용 설명서(바로보기용)",
+       "date": "2025.04.08",
+       "format": "html",
+       "url": "http://gscs-manual.lge.com/DLZ/MFL71953005/ko-kr/main.html"
+      }
+     ],
+     "gallery": {
+      "count": 8,
+      "non_interior": 7,
+      "bytes": 391706,
+      "items": [
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10570830/gallery/large-m01.jpg",
+        "bytes": 49744,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS065CWHA_large-m01.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10570830/gallery/large-m02.jpg",
+        "bytes": 50956,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS065CWHA_large-m02.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10570830/gallery/large-m03.jpg",
+        "bytes": 51286,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS065CWHA_large-m03.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10570830/gallery/large-m04.jpg",
+        "bytes": 45992,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS065CWHA_large-m04.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10570830/gallery/large-m05.jpg",
+        "bytes": 33286,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS065CWHA_large-m05.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10570830/gallery/large-m07.jpg",
+        "bytes": 45944,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS065CWHA_large-m07.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10570830/gallery/_gallery_interior_m.jpg",
+        "bytes": 105750,
+        "interior": true,
+        "local": "_local/lge/air-purifier/gallery/AS065CWHA__gallery_interior_m.jpg"
+       },
+       {
+        "large": "https://www.lge.co.kr/kr/images/air-purifier/md10570830/gallery/large-m08.jpg",
+        "bytes": 8748,
+        "interior": false,
+        "local": "_local/lge/air-purifier/gallery/AS065CWHA_large-m08.jpg"
+       }
+      ]
+     },
+     "existing_web_key": null,
+     "existing_web_file": null,
+     "existing_web_variant": null,
+     "existing_web_bbox_mm": null,
+     "existing_web_file_shared_with": [],
+     "option_siblings": [],
+     "notes": [],
+     "local_files": {
+      "user_manual_owm": "_local/lge/air-purifier/manuals/AS065CWHA/AS065CWHA_OWM_20250312.pdf",
+      "gallery_count": 8
+     }
+    }
+   ]
+  }
+ ],
+ "resolved_questions": [
+  "월핏 높이: 사양표 540 = 다리 없는 몸체, 스탠드 포함 624(갤러리 치수 그림 84) → GLB 624 (2026-12-07)"
+ ]
+}

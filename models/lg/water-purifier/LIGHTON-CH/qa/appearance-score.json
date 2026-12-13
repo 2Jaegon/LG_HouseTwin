@@ -1,0 +1,76 @@
+{
+ "rubric": {
+  "silhouette": 25,
+  "parts": 20,
+  "color": 20,
+  "print": 15,
+  "details": 10,
+  "shading": 10
+ },
+ "scorer": "Claude (AI) 눈 비교 + 같은 카메라 실루엣 차이(XOR). 사람이 한 번 더 봐 주는 것을 권함",
+ "meaning": "외관 비교 점수이며 실물 치수·설치 정확도가 아니다",
+ "render": "최종 GLB 를 Blender Cycles 로 다시 불러와 공식 사진마다 맞춘 핀홀 카메라(metadata/photo-cameras.json)로 렌더 (tools/modeling/water-purifier/blender_render_qa.py)",
+ "skus": {
+  "WD520MH": {
+   "photos": {
+    "front": "WD520MH_large-m01.jpg",
+    "side": "WD520MH_large-m06.jpg",
+    "top": "WD520MH_large-m07.jpg",
+    "oblique": "WD520MH_large-m04.jpg"
+   },
+   "renders": [
+    "qa/renders/WD520MH-front.png",
+    "qa/renders/WD520MH-side.png",
+    "qa/renders/WD520MH-top.png",
+    "qa/renders/WD520MH-oblique.png"
+   ],
+   "compare_images": [
+    "qa/compare/WD520MH-front-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/WD520MH-side-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/WD520MH-top-compare.jpg (전달 ZIP 에만, 공식 사진 포함)",
+    "qa/compare/WD520MH-oblique-compare.jpg (전달 ZIP 에만, 공식 사진 포함)"
+   ],
+   "silhouette_xor_percent": {
+    "front": 2.2,
+    "side": 1.3,
+    "top": 2.5,
+    "oblique": 1.5
+   },
+   "note": "사선 사진(m04)은 LED 조명이 켜진 모습이라 앞면 가운데 밝기 비교에서 뺌",
+   "items": {
+    "silhouette": {
+     "score": 23,
+     "max": 25,
+     "reason": "XOR 정면 2.2%·옆 1.3%·위 2.5%·사선 1.5% (카메라 맞추기 시작값 여럿으로 다시 맞춤, 옆 3.3→1.3%). 아래 모서리 둥글기 차이가 조금 남음"
+    },
+    "parts": {
+     "score": 18,
+     "max": 20,
+     "reason": "흰 몸체·출수 큐브·크롬 노즐·밑 띠·회색 발 4개 있음. 큐브 아래 LED 조명·뒷면 연결부는 없음"
+    },
+    "color": {
+     "score": 19,
+     "max": 20,
+     "reason": "에센스 화이트 1색, 칸별 밝기 ±5 안(사선 사진 가운데는 LED 켜진 빛이라 제외)"
+    },
+    "print": {
+     "score": 14,
+     "max": 15,
+     "reason": "윗면 검은 LCD 창(정수 120 mL)·버튼 6개 글자 배치, 앞면 옅은 LG. 아이콘 단순화"
+    },
+    "details": {
+     "score": 9,
+     "max": 10,
+     "reason": "발 4개·밑 띠·모서리 둥글기. 윗면 모서리 둥글기는 추정"
+    },
+    "shading": {
+     "score": 9,
+     "max": 10,
+     "reason": "흰 배경 조명과 비슷. 윗면이 사진보다 약 7 밝음"
+    }
+   },
+   "total": 92,
+   "pass_90": true
+  }
+ }
+}

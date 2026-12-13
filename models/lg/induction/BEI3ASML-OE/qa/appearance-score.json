@@ -1,0 +1,60 @@
+{
+ "rubric": {
+  "silhouette": 30,
+  "burners": 25,
+  "controls_logo": 20,
+  "glass_frame_color": 15,
+  "side_lower": 10
+ },
+ "scorer": "Claude (AI) 눈 비교. 사람이 한 번 더 봐 주는 것을 권함. 90은 경계 통과",
+ "meaning": "외관 비교 점수이며 실물 치수·설치 정확도가 아니다",
+ "render": "최종 GLB를 Blender Cycles로 다시 불러와 렌더 (tools/modeling/induction/blender_render_qa.py)",
+ "skus": {
+  "BEI3ASMLOE": {
+   "photos": {
+    "top": "BEI3ASMLOE large-m01.jpg",
+    "oblique": "BEI3ASMLOE large-m03.jpg",
+    "side": "BEI3ASMLOE large-m04.jpg"
+   },
+   "renders": [
+    "qa/renders/BEI3ASMLOE-top.png",
+    "qa/renders/BEI3ASMLOE-oblique.png",
+    "qa/renders/BEI3ASMLOE-side.png"
+   ],
+   "compare_images": [
+    "qa/compare/BEI3ASMLOE-top-compare.jpg (전달 ZIP에만, 공식 사진 포함)",
+    "qa/compare/BEI3ASMLOE-oblique-compare.jpg (전달 ZIP에만, 공식 사진 포함)",
+    "qa/compare/BEI3ASMLOE-side-compare.jpg (전달 ZIP에만, 공식 사진 포함)"
+   ],
+   "items": {
+    "silhouette": {
+     "score": 28,
+     "max": 30,
+     "reason": "575×515 외곽·둥근 모서리(사진 추정 9.0 mm, 같은 방법으로 렌더 9.8 / 사진 11.2 — 렌더로 보정한 사진 추정 8.2~11.4)·두께·하부 본체 비율이 위(m01)·옆(m04) 사진과 맞음. 본체 윗단 플랜지·앞 모서리 작은 부품 일부 생략(-2). 사선 사진 m03 은 렌더 카메라보다 더 돌아간 구도라 사선 비교는 어림"
+    },
+    "burners": {
+     "score": 24,
+     "max": 25,
+     "reason": "화구 표시선 3개의 위치·길이(사진과 ±1.0 mm)와 위·아래 세로선 모양이 위 사진과 맞음. 표시선이 사진보다 조금 굵고 밝음(렌더 대비 53 / 사진 46·30, 인쇄 재질 자체 반사 때문에 더 낮추지 못함)(-1)"
+    },
+    "controls_logo": {
+     "score": 17,
+     "max": 20,
+     "reason": "LG 로고·전원·선택 상자 3개·빨간 7세그먼트·끓음 알림 블록·눈금 0~9·터보·타이머 10·자동 감지·일시 낮춤·*잠금·*Wi-Fi·ThinQ·경고 문구 위치와 크기가 사진과 같음. 매트라인 사진처럼 회색 글자를 낮춤(인쇄 회색 60). 글자가 사진보다 조금 굵고 밝음(렌더 대비 57~72 / 사진 31~40), LG 심볼 단순화, 유리 제작사 마크(SCHOTT CERAN) 뺌(-3)"
+    },
+    "glass_frame_color": {
+     "score": 13,
+     "max": 15,
+     "reason": "검은 유리 한 장(이음선 없음). 렌더 유리 중앙값 위 43(사진 44)·사선 48(사진 55)·옆 77(사진 69, 거칠기 0.45 라 흰 배경 반사가 퍼져 광택 유리보다 사진에 가까움). 매트라인 표면의 알갱이 결과 사진의 왼쪽 위 밝은 반사 그라데이션이 없음(-2) / 매트라인 글라스(PDP 색상 '무광블랙'): 렌더용 바탕색. 사진(m01) 유리 중앙값 약 44 가 세라믹 블랙(BEI3QEBLOE 약 57)보다 어둡고 회색이라, metal 0.5 에서 위 렌더가 사진에 맞도록 바탕을 낮춤(build-config color_measure)"
+    },
+    "side_lower": {
+     "score": 8,
+     "max": 10,
+     "reason": "오른쪽 옆 환기구 2묶음(13·10)·앞 고정부품·나사 표현이 옆 사진(m04)과 같은 배치. 슬롯이 사진보다 옅고 짧아 보임, 왼쪽 환기구는 오른쪽과 같다고 가정(-2)"
+    }
+   },
+   "total": 90,
+   "pass_90": true
+  }
+ }
+}
