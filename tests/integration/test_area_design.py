@@ -269,3 +269,18 @@ def test_stale_tv_preview_is_rejected_after_a_neighbor_moves(env):
     svc._save_project(p)
     r = apply(c, pid, living["zone_id"], got["fingerprint"], "tv_storage")
     assert r.status_code == 409
+
+
+@pytest.mark.parametrize("action", ["finishes", "tv_storage"])
+def test_area_apply_preserves_existing_kitchen_assembly_identity(env, action):
+    svc, c, pid, kitchen, living = env
+    from recommender.assembly import new_assembly
+    p = svc.get_project(pid)
+    p["scene_state"]["kitchen_assembly"] = new_assembly("keep_kitchen_assembly")
+    svc._save_project(p)
+    before = copy.deepcopy(svc.get_project(pid)["scene_state"]["kitchen_assembly"])
+    got = preview(c, pid, living["zone_id"], action, finishes=FIN)
+    assert got["ok"]
+    r = apply(c, pid, living["zone_id"], got["fingerprint"], action, finishes=FIN)
+    assert r.status_code == 200 and r.json()["ok"], r.text
+    assert svc.get_project(pid)["scene_state"]["kitchen_assembly"] == before
