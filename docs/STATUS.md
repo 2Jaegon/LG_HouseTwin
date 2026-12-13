@@ -5,6 +5,9 @@
 
 ## 최근 끝낸 일
 
+### 2026-12-14
+- **영역·설비를 3D에서 바로 고치기** (웹 `lgb-shell-v302`): 편집기 '영역·설비'가 큰 평면도 창 대신 3D 오른쪽 창으로 열린다. 3D 바닥을 눌러 영역을 고르고 꼭짓점을 찍고, 고른 영역의 꼭짓점과 콘센트·급수·배수 핀, 보유 가전을 끌어서 옮긴다 (되돌리기 그대로). 큰 평면도 창은 그 창의 '평면도에서 보기'로 연다. 3D 벽 카드에 '문' 넣기 추가 (전에는 창만). 점검은 `tests/e2e/area_zones_3d.js`, 꼭짓점 계산은 `js/zonevertex.js`. 처음 만들 때의 흐름(벽 확인 → 영역·설비 → 설문)은 그대로.
+
 ### 2026-12-13
 - **레퍼런스 묶음 들여오기 (L0)** (`taeboshim-layout-engine`, 서버만 바뀜, 화면 변화 없음): 팀원이 모은 주방·거실 사진 342장과 태그를 DB에 넣고 읽는다(`uv run python -m core.reference_library <ZIP>`). 사진은 git·웹 폴더에 두지 않고, 고객에게 가는 목록에는 사진·출처가 없다. 사진을 내려 주는 API는 없다. 배포 서버 DB에는 아직 넣지 않았다. 부위별 분석과 몰딩 도어는 팀원이 맡는다(문 없는 선반장은 문짝 옵션 "오픈"으로 이미 있다). 기록: [hauni-flow/REFERENCE_PLAN.md](hauni-flow/REFERENCE_PLAN.md) 7·9장.
 - **우리 자산 목록(L1)·디자인 프로필(L3)·작업표 들여오기** (`taeboshim-layout-engine`, 화면 변화 없음): 장 22종·마감 44종을 팀원 양식 CSV로 뽑고(`data/design_assets/`), 색·분위기 낱말로 마감 조합을 3개까지 고르는 계산을 넣었다(`recommender/design_profile.py`). 팀원이 채운 CSV 작업표도 같은 들여오기 명령이 읽는다. 하우니 화면 연결(L4)은 아직이다. 팀원 요청: [hauni-flow/TEAM_REQUEST.txt](hauni-flow/TEAM_REQUEST.txt).
