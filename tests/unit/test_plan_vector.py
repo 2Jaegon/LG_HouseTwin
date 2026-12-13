@@ -196,3 +196,21 @@ def test_part_row_that_disagrees_with_the_total_is_anchored_where_most_of_it_fit
         knots = _axis([left, whole, parts], [])
         near = min(knots, key=lambda kn: abs(kn.px - px(4330)))
         assert abs(near.mm - 4330) <= 10, (wobble, near)
+
+
+def test_straight_line_with_two_numbers_splits_where_four_rooms_meet():
+    """지예(2026-12-14): "도면과 완전 일치하게 벽이 생성 안되는 문제". 집도면 현관 옆 세로벽은 그림에서 곧은 한 줄인데
+    위 치수는 14,520, 아래 치수는 14,700이다. 한 숫자로 끝까지 세우면 아래 치수 3,800 · 5,160이 3,620 · 5,340이 된다.
+    양쪽에서 벽이 와 닿는 자리(네 칸이 만나는 모서리)에서 나누면 두 숫자를 다 지키고, 어느 방에서 봐도 벽 면은 곧다
+    (2026-12-08 "벽이 틀어져 있는데": 문 자리에서 나눠 방 안에서 꺾여 보이던 것)"""
+    res, truth = build("e")
+    dx, dy = shifted(res.plan, truth)
+    line = [w for w in res.plan.walls if w.x1 == w.x2 and 14300 < w.x1 - dx < 14900]
+    upper = [w for w in line if min(w.y1, w.y2) - dy < 6000]
+    lower = [w for w in line if max(w.y1, w.y2) - dy > 10000]
+    assert upper and all(abs(w.x1 - dx - 14520) <= MM for w in upper), [(w.x1 - dx, w.y1 - dy, w.y2 - dy) for w in line]
+    assert lower and all(abs(w.x1 - dx - 14700) <= MM for w in lower), [(w.x1 - dx, w.y1 - dy, w.y2 - dy) for w in line]
+    # 나눈 자리는 8,980 가로벽 (현관문에 가장 가까운, 양쪽에서 벽이 와 닿는 자리). 현관문은 위 조각에 문으로 남는다
+    assert max(max(w.y1, w.y2) for w in line if abs(w.x1 - dx - 14520) <= MM) - dy == pytest.approx(8980, abs=60)
+    doors = [o for o in res.plan.openings if o.type == "door" and abs(res.plan.walls[o.wall].x1 - dx - 14520) <= MM]
+    assert len(doors) == 1 and doors[0].width_mm == pytest.approx(900, abs=60)
