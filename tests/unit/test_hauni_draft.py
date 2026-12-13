@@ -5,6 +5,7 @@
 - '나중에'로 넘긴 것은 다시 묻지 않는다. 설비를 옮긴다고 가정하지 않는다.
 """
 from core.hauni_draft import read_design_turn, wants_design_mode
+import pytest
 
 
 def test_space_words_set_the_scope():
@@ -88,3 +89,32 @@ def test_design_mode_phrases():
     assert wants_design_mode("부엌 설계 좀 해 줄래?")
     assert not wants_design_mode("냉장고 추천해 줘")
     assert not wants_design_mode("화이트 톤으로 주방 꾸며 줘")
+
+
+def area_draft(purpose, **kw):
+    return {"area_first": True, "zone_id": "selected", "zone_purpose": purpose,
+            "zones": [{"zone_id": "selected", "name": "선택 영역", "purpose": purpose}], **kw}
+
+
+@pytest.mark.parametrize("said", ["식기세척기를 새로 추가할게", "인덕션 모델 추천해 줘", "모델 추천해 줘"])
+def test_area_kitchen_explicit_appliance_addition_clears_furniture_only_choice(said):
+    d = area_draft("kitchen", scope="kitchen", no_appliances=True)
+    assert read_design_turn(said, d)["patch"]["no_appliances"] is False
+    # Asking about an existing model without a new selection is not an add.
+    assert "no_appliances" not in read_design_turn("기존 식기세척기는 유지할게", d)["patch"]
+
+
+@pytest.mark.parametrize("said,want", [
+    ("소파는 유지하고 TV장을 추가할래", ["tv_storage"]),
+    ("TV장은 유지하고 소파를 추가할래", ["sofa"]),
+    ("소파와 TV장은 그대로 유지할래", []),
+])
+def test_area_living_kept_furniture_is_not_an_add_or_replacement_interest(said, want):
+    out = read_design_turn(said, area_draft("living"))
+    assert out["patch"]["interests"] == want
+    assert "유지" in out["message"]
+
+
+def test_area_keep_only_removes_that_interest_and_retains_other_requested_changes():
+    out = read_design_turn("소파는 그대로 유지할게", area_draft("living", interests=["sofa", "tv_storage"]))
+    assert out["patch"]["interests"] == ["tv_storage"]
