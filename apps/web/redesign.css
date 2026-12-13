@@ -703,6 +703,7 @@ body:has(.mk-asking) .onb:not(.comparison-brief) .onb-card { max-height: calc(10
   .studio.app:not(.hd-on):not(.run-on):not(.walking) .lib .won-in { min-height: 44px; }
   .studio.app:not(.hd-on):not(.run-on):not(.walking) .lib .prod .card-foot :is([data-design-add], .place-btn) { height: 44px; min-height: 44px; }
   .studio.app:not(.hd-on):not(.run-on):not(.walking) .lib .prod .design-model > label input { height: 44px; }
+}
 /* ===================== 편집기 도구 판 (docs/ui-rules.md) =====================
    영역·설비 · 벽 고치기 · 고른 물건 · 여러 개 선택 · 조작키 · 살아 보기 정보를 3D 위에 띄우지 않고
    왼쪽 칸(제품 목록 자리)에 붙인다. 판이 열리면 제품 목록은 잠깐 비키고 3D는 그대로 넓다.
