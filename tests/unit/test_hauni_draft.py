@@ -118,3 +118,22 @@ def test_area_living_kept_furniture_is_not_an_add_or_replacement_interest(said, 
 def test_area_keep_only_removes_that_interest_and_retains_other_requested_changes():
     out = read_design_turn("소파는 그대로 유지할게", area_draft("living", interests=["sofa", "tv_storage"]))
     assert out["patch"]["interests"] == ["tv_storage"]
+
+
+@pytest.mark.parametrize("said", ["기존 가전을 유지할게요", "현재 가전은 그대로 쓸게요", "놓인 가전은 유지하고 가구만 바꿀래"])
+def test_area_existing_appliances_keep_is_a_completed_choice(said):
+    d = area_draft("kitchen", scope="kitchen", no_appliances=False, existing=0, asked="appliances")
+    out = read_design_turn(said, d)
+    assert out["patch"]["keep_existing"] is True
+    assert out["patch"]["no_appliances"] is True
+    assert out["ask"]["key"] not in ("appliances", "construction")
+
+
+def test_area_keeps_existing_appliances_and_can_add_a_new_one_in_the_same_sentence():
+    d = area_draft("kitchen", scope="kitchen", no_appliances=True)
+    out = read_design_turn("기존 가전은 유지하고 새 식기세척기를 추가할게", d)
+    assert out["patch"]["keep_existing"] is True
+    assert out["patch"]["no_appliances"] is False
+    assert out["patch"]["categories"] == ["dishwasher"]
+    legacy = read_design_turn("기존 가전을 유지할게요", {"scope": "kitchen"})
+    assert "keep_existing" not in legacy["patch"] and "no_appliances" not in legacy["patch"]
