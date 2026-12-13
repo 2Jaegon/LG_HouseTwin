@@ -1,0 +1,45 @@
+[레퍼런스 작업 요청] 2026-12-13
+
+레퍼런스 342장은 DB에 넣는 기능까지 끝났습니다. 아래 세 가지를 부탁드립니다.
+
+0. 먼저, 바뀐 것
+문 없는 선반장은 만들지 않으셔도 됩니다. 이미 있습니다.
+상부장·하부장·키큰장·낮은 장·벽걸이 하부장의 문짝 옵션에서 "오픈"을 고르면 문 없이 선반만 그려집니다.
+(코드로는 parts.style = "open". 지난번에 없다고 전달된 것은 잘못된 내용입니다.)
+
+1. 주방 사진 부위별 분석 (주방 168장, 가장 먼저 필요)
+- 채울 파일: 묶음의 03_tags/component-annotations-template.csv
+- 사진 한 장에 부위마다 한 줄. 부위가 여럿이면 같은 reference_id로 줄을 추가합니다.
+- 먼저 볼 부위: base_cabinet(하부장), upper_cabinet(상부장), tall_cabinet(키큰장), island_cabinet(아일랜드), countertop(상판), handle(손잡이)
+- annotation_status: 눈으로 확인했으면 visually_reviewed, 애매하면 needs_confirmation
+- 안 보이는 것은 빈칸으로 둡니다. 실제 자재명·치수는 추정하지 않습니다.
+- 168장을 다 안 하셔도 됩니다. 30~40장만 먼저 주셔도 바로 쓸 수 있습니다.
+- 같이 봐 주세요: nr_96e1440f5a6a는 평평한 문짝인데 "클래식·몰딩 도어" 태그가 붙어 있습니다.
+
+2. 사진 부위와 우리 장·마감 연결
+- 채울 파일: 묶음의 04_model_material_mapping/reference-bindings-template.csv
+- 쓸 수 있는 id는 저장소 data/design_assets/에 있습니다.
+  model-assets.csv = 장 22종, material-presets.csv = 마감 44종
+- 예: nr_078c87aa6552, base_cabinet, base, walnut
+- 목록에 없는 id를 적으면 들여올 때 몇 번째 줄이 틀렸는지 알려 주고 멈춥니다.
+- 딱 맞는 마감이 없으면 비워 두고 review_note에 적어 주세요.
+
+3. 몰딩 도어 (맞춤장 코드)
+- 유리 문짝이 이미 "테두리 4개 + 안쪽 판"으로 그려집니다. 그 방식을 그대로 쓰고 유리 대신 안쪽으로 들어간 판을 넣으면 됩니다.
+- 고칠 곳
+  services/recommender/recommender/cabinet.py : 옵션과 검사 (테스트 먼저)
+  apps/web/js/cabinet.js 의 fronts() : 웹 그리기
+  services/blender-worker/worker/cabinet_parts.py : 3D 내보내기 (웹과 같은 모양이어야 함)
+- 문 두께는 지금과 같게 해 주세요. 그러면 치수·통로 검사를 다시 하지 않아도 됩니다.
+- 손잡이는 튀어나온 종류(steel, black, brass)만 고를 수 있게 해 주세요.
+- 장 종류나 옵션을 바꾼 뒤에는 uv run python scripts/export_design_assets.py 로 목록을 다시 뽑아 같이 커밋해 주세요. 안 하면 테스트가 실패합니다.
+
+주시는 방법
+- 1, 2는 CSV를 묶음 안 같은 자리에 넣어 ZIP으로 다시 주세요. 엑셀이면 "CSV UTF-8"로 저장해 주세요.
+- 사진 파일은 git에 올리지 말아 주세요. 사용 허락을 확인하지 못한 사진이 256장 있습니다.
+- 3은 평소처럼 PR로 주세요.
+
+서버 관리하시는 분께
+- 배포 서버 DB에 묶음을 한 번 넣어야 합니다. ZIP을 서버에 올린 뒤:
+  cd ~/apps/lg-ax-builtin && uv run python -m core.reference_library <ZIP 경로>
+- OpenAI 계정 크레딧을 확인해 주세요. 개발 PC에 있는 키는 잔액이 없다고 나옵니다(429). 서버도 같은 키면 OpenAI를 쓰는 기능(실사로 보기 등)이 멈춥니다.

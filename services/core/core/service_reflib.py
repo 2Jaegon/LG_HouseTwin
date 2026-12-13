@@ -55,10 +55,18 @@ class RefLibMixin:
         doc = self.db.get("ref_photo", f"{ref_id}:{size}")
         return (base64.b64decode(doc["b64"]), doc["mime"]) if doc else None
 
-    def reference_library_source(self, ref_id: str) -> dict:
-        """내부 추적용 출처·권리."""
+    def _ref_item(self, ref_id: str) -> dict:
         from .service import NotFound
         doc = self.db.get("ref_item", ref_id)
         if not doc:
             raise NotFound("모르는 레퍼런스예요")
-        return doc["source"]
+        return doc
+
+    def reference_library_source(self, ref_id: str) -> dict:
+        """내부 추적용 출처·권리."""
+        return self._ref_item(ref_id)["source"]
+
+    def reference_library_parts(self, ref_id: str) -> dict:
+        """팀원이 채운 부위별 분석과 모델·마감 연결."""
+        doc = self._ref_item(ref_id)
+        return {"component_annotations": doc["component_annotations"], "asset_bindings": doc["asset_bindings"]}
