@@ -478,6 +478,7 @@ class ZonePatch(BaseModel):
     polygon_m: Optional[list[tuple[float, float]]] = None
     wall_ids: Optional[list[str]] = None
     name: Optional[str] = None
+    replace_overlap: bool = False  # 꼭짓점을 끌어 옆 영역을 덮으면 고친 영역이 그 자리를 차지
 
 
 class StyleIn(BaseModel):
@@ -758,6 +759,17 @@ def list_zones(pid: str, s: Service = S):
 @app.post("/api/projects/{pid}/zones", status_code=201)
 def create_zone(pid: str, body: ZoneIn, s: Service = S):
     return s.create_zone(pid, body.purpose, body.polygon_m, body.wall_ids, body.name, body.replace_overlap)
+
+
+@app.post("/api/projects/{pid}/zones/tidy")
+def tidy_zones(pid: str, s: Service = S):
+    return s.tidy_zone_overlaps(pid)
+
+
+@app.post("/api/projects/{pid}/zone-clips/{key}/undo")
+def undo_zone_clip(pid: str, key: str, s: Service = S):
+    s.undo_zone_clip(pid, key)
+    return {"ok": True}
 
 
 @app.post("/api/projects/{pid}/zones/from-rooms")

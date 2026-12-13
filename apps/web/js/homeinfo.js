@@ -193,7 +193,7 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
   el.setAttribute("aria-label", "영역·설비·기존 가전");
   if (!dock) document.body.append(el);
   let home = null, zones = [], tool = "select", newStatus = "existing", sel = null, placing = null, drag = null;
-  let draft = [], newPurpose = "kitchen", filled = false, tab = "zone"; // tab: 영역·배수·급수·콘센트·기존 가전 중 지금 보는 것
+  let draft = [], newPurpose = "kitchen", filled = false, tidied = false, tab = "zone"; // tab: 영역·배수·급수·콘센트·기존 가전 중 지금 보는 것
   const WHERE = dock ? "3D 바닥" : "도면"; // 안내 글: 3D에 붙인 창은 바닥을 누른다
   let hist = [], zv = null, press = null; // 이 창에서 한 일(되돌리기용), 확대한 평면 viewBox (다시 그려도 유지)
   let finish;
@@ -217,6 +217,11 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
       filled = true;
       const r = await post(`/api/projects/${pid}/zones/from-rooms`, {}).catch(() => null);
       if (r?.zones?.length) zones = r.zones;
+    }
+    if (!tidied && zones.length > 1) { // 예전에 겹친 채 저장된 영역: 창을 열 때 한 번, 나중에 그린 영역 기준으로 정리 (남은 곳은 기타)
+      tidied = true;
+      const r = await post(`/api/projects/${pid}/zones/tidy`, {}).catch(() => null);
+      if (r?.changed) { zones = r.zones; toast("겹쳐 있던 영역을 정리했어요. 나중에 그린 영역이 그 자리를 차지하고 남은 곳은 기타예요"); }
     }
   };
   const changed = async () => { await load(); render(); onChange?.(); };
@@ -507,6 +512,7 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
       if (sel?.id === t.id || !t.back) sel = { type: t.type, id };
     } else {
       await (t.back ? patch() : del()).catch(() => null);
+      if (t.clip) await post(`/api/projects/${pid}/zone-clips/${t.clip}/undo`, {}).catch(() => null); // 끌어서 덮었던 옆 영역도 원래대로
       if (!t.back && sel?.id === t.id) sel = null;
     }
     toast("되돌렸어요");
@@ -759,8 +765,8 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
     if (mark[0] !== "v") { await dropAt({ ...markSel(mark), at: m.at }); return; }
     const z = selZone();
     if (!m.ok || !z) { toast("영역 변이 서로 엇갈려서 옮기지 않았어요", true); draw3d(); return; }
-    await patchZone(z.zone_id, { polygon_m: m.poly });
-    hist.push({ type: "zone", id: z.zone_id, back: { polygon_m: z.polygon_m } });
+    const r = await patchZone(z.zone_id, { polygon_m: m.poly, replace_overlap: true }); // 옆 영역을 덮으면 고친 영역이 차지
+    hist.push({ type: "zone", id: z.zone_id, back: { polygon_m: z.polygon_m }, clip: r?.clip?.id });
     await changed();
   });
   /** 편집기 오른쪽 칸에 붙인다 (편집기가 칸을 다시 그릴 때마다 부른다) */
