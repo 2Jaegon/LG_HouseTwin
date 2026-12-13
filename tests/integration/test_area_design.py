@@ -247,3 +247,25 @@ def test_living_never_changes_kitchen_objects_or_finishes(env):
     assert next(x for x in got["scene_state"]["placements"] if x["placement_id"] == "kitchen_table")["center_xz"] == [2, 2]
     assert got["scene_state"]["room_floors"][kitchen["zone_id"]] == before["scene_state"]["room_floors"][kitchen["zone_id"]]
     assert got["installation_status"] == "check"
+
+
+def test_duplicate_room_chat_choice_resolves_its_id_and_unrelated_words_do_not_switch(env):
+    svc, c, pid, kitchen, living = env
+    for x in (4, 6):
+        svc.create_zone(pid, "bedroom", [[x, 1], [x + 1, 1], [x + 1, 3], [x, 3]], name="방")
+    choices = draft(c, pid, "방 꾸미기")["ask"]["choices"]
+    target = next(x for x in choices if "방" in x["label"])
+    got = draft(c, pid, target["say"])
+    assert got["patch"].get("zone_id") == target["zone_id"]
+    assert "zone_id" not in draft(c, pid, "방향은 그대로", zone_id=living["zone_id"])["patch"]
+
+
+def test_stale_tv_preview_is_rejected_after_a_neighbor_moves(env):
+    svc, c, pid, kitchen, living = env
+    got = preview(c, pid, living["zone_id"], "tv_storage")
+    assert got["ok"]
+    p = svc.get_project(pid)
+    p["scene_state"]["object_poses"] = {"neighbor": {"center_xz": [4, 2], "yaw_rad": 0}}
+    svc._save_project(p)
+    r = apply(c, pid, living["zone_id"], got["fingerprint"], "tv_storage")
+    assert r.status_code == 409
