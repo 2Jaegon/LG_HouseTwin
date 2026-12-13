@@ -200,7 +200,7 @@ function mount(pid, token, data, resolve, again) {
     d = fitMove(w, Math.round(d * 1000) / 1000, movable()).d; // 옮길 수 있는 범위 끝까지만
     if (Math.abs(d) < 0.001) { toast("옮길 거리를 mm로 적어 주세요", true); return; }
     const r = await serverDo(() => wallApi(`${w.wall_id}/move`, { distance_m: d }), { kind: "wall" });
-    if (r) toast(r.merged ? "벽을 나란한 벽까지 밀어 하나로 합쳤어요 (발코니 확장). 그 벽의 문·창은 없앴어요"
+    if (r) toast(r.merged ? "벽을 나란한 벽까지 밀어 하나로 합쳤어요 (발코니 확장). 그 벽의 창은 새시로 옮겼어요"
       : `벽을 ${d > 0 ? "바깥쪽" : "안쪽"}으로 ${mmN(Math.abs(d) * 1000)} mm 옮겼어요${r.removed?.length ? ` · 짧아져 없어진 벽 ${r.removed.length}개` : ""}`);
   };
   const setHeight = async (hmm) => {
