@@ -370,3 +370,38 @@ def test_candidate_finishes_without_a_selected_kitchen_are_rejected(env, monkeyp
     else:
         assert bad and bad[0]["code"] == "out_of_area"
     assert svc.get_project(pid) == p
+
+
+def test_floating_area_has_no_paintable_wall_but_its_floor_is_supported(env):
+    svc, c, pid, kitchen, living = env
+    zone = svc.create_zone(pid, "other", [[4.5, 1], [5.5, 1], [5.5, 2], [4.5, 2]], name="열린 공간")
+    before = copy.deepcopy(svc.get_project(pid))
+    r = c.post(f"/api/projects/{pid}/design/area/preview", json={"zone_id": zone["zone_id"], "action": "finishes", "finishes": {"wall": FIN["wall"]}})
+    assert r.status_code == 422 and "벽" in r.json()["detail"], r.text
+    assert svc.get_project(pid) == before
+    got = preview(c, pid, zone["zone_id"], finishes={"floor": FIN["floor"]})
+    assert got["ok"] and got["scene_state"]["room_floors"][zone["zone_id"]]["id"] == FIN["floor"]["id"]
+    assert svc.get_project(pid) == before
+
+
+@pytest.mark.parametrize("kind", ["wall", "floor"])
+def test_covered_large_area_finishes_are_explicitly_unsupported(env, kind):
+    svc, c, pid, kitchen, living = env
+    zone = svc.create_zone(pid, "other", [[0, 0], [8, 0], [8, 4.5], [0, 4.5]], name="큰 영역")
+    before = copy.deepcopy(svc.get_project(pid))
+    r = c.post(f"/api/projects/{pid}/design/area/preview", json={"zone_id": zone["zone_id"], "action": "finishes", "finishes": {kind: FIN[kind]}})
+    assert r.status_code == 422 and "하위 영역" in r.json()["detail"], r.text
+    assert svc.get_project(pid) == before
+
+
+def test_kitchen_candidate_cannot_claim_finishes_for_a_covered_large_area(env):
+    svc, c, pid, kitchen, living = env
+    zone = svc.create_zone(pid, "kitchen", [[0, 0], [8, 0], [8, 4.5], [0, 4.5]], name="큰 주방")
+    plans = svc.assembly_plans(pid, "kitchen", None, ["G646MEE021"], zone_id=zone["zone_id"], reuse_ids=[])
+    assert plans["candidates"], plans
+    cand = plans["candidates"][0]
+    cand["spec"]["area_finishes"] = {"floor": FIN["floor"]}
+    before = copy.deepcopy(svc.get_project(pid))
+    r = c.post(f"/api/projects/{pid}/assembly/candidates/preview", json={"spec": cand["spec"], "apps": cand["apps"]})
+    assert r.status_code == 422 and "하위 영역" in r.json()["detail"], r.text
+    assert svc.get_project(pid) == before
