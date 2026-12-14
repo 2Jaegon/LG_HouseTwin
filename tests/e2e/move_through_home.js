@@ -7,6 +7,7 @@
 // 3) 바깥벽 너머(집 밖)로 끌면 벽에 붙은 채로 있다
 // 4) 벽 앞 30 cm만 더 가리키면 넘어가지 않고 붙어 선다
 // 5) 메뉴의 '이동'으로 들고 옮겨도 벽 너머로 넘어간다
+// 6) 목록의 '배치하기'로 새로 놓는 미리보기도 벽 너머로 끌면 넘어간다
 let pw; try { pw = require("playwright"); } catch { pw = require("playwright-core"); } // playwright-core면 CHROME_PATH로 깔린 크롬을 쓴다
 const { chromium } = pw;
 const path = require("path");
@@ -48,9 +49,10 @@ const S = H.wall > H.b ? 1 : -1; // a 쪽이 벽보다 큰 x
   };
   const open = async (cam) => {
     await page.goto(`${BASE}/#/c/${PID}${TOKEN ? `?t=${TOKEN}` : ""}`, { waitUntil: "domcontentloaded", timeout: 90000 });
-    await page.waitForSelector("#lib .prod", { timeout: 90000 }); // 3D와 제품 목록이 다 뜰 때까지
+    await page.waitForSelector("#lib .prod", { state: "attached", timeout: 90000 }); // 3D와 제품 목록이 다 뜰 때까지 (목록 칸을 접어 두면 안 보인다)
     await page.waitForTimeout(5000);
     await page.click("#onbSkip", { timeout: 1500 }).catch(() => {}); // 우리 집 설문은 나중에
+    await page.click("#pfClose", { timeout: 1500 }).catch(() => {}); // 도면에 맞추기 창이 뜨면 닫는다
     await page.evaluate((c) => document.getElementById("viewer").viewer.setCamera(c), cam);
     await page.waitForTimeout(1200);
   };
@@ -125,6 +127,34 @@ const S = H.wall > H.b ? 1 : -1; // a 쪽이 벽보다 큰 x
     check("들고 옮겨도 벽 너머 a 쪽 방으로 넘어간다", S * (f.center_xz[0] - H.wall) > 0.45, `x ${f.center_xz[0].toFixed(3)}`);
   } else check("메뉴에 '이동' 버튼이 있다", false, await page.evaluate(() => document.getElementById("actBar").innerText));
   await shot("5-held.png");
+
+  // 6) 새로 놓을 때: 목록의 '배치하기'로 띄운 미리보기를 벽 너머로 끌어도 건너편 방에 놓인다
+  await clear();
+  await open(top(H.a, H.fy)); // 미리보기는 화면 가운데 바닥(a 쪽 방)에 뜬다
+  // 목록 칸이 접혀 있거나 다른 판이 덮어도 누를 수 있게 버튼을 바로 누른다
+  await page.waitForSelector(`#lib [data-place="${FRIDGE}"]`, { state: "attached", timeout: 30000 });
+  await page.evaluate((sku) => document.querySelector(`#lib [data-place="${sku}"]`).click(), FRIDGE);
+  await page.waitForTimeout(1500);
+  const pv = () => page.evaluate(() => document.getElementById("viewer").viewer.placementPreviewInfo()?.pose?.center_xz);
+  if (await pv()) {
+    // 미리보기를 a 쪽 방으로 먼저 옮긴 뒤 벽 너머 b 쪽 방으로 끈다
+    const dragPreview = async (to) => {
+      const from = await pv();
+      await page.mouse.move(...(await toScreen(from, 0.9)));
+      await page.mouse.down();
+      for (let k = 1; k <= 12; k++) await page.mouse.move(...(await toScreen([from[0] + ((to[0] - from[0]) * k) / 12, from[1] + ((to[1] - from[1]) * k) / 12], 0.9)), { steps: 2 });
+      await page.mouse.up();
+      await page.waitForTimeout(800);
+    };
+    await dragPreview([H.a, H.fy]);
+    const start = await pv();
+    check("새로 놓는 미리보기가 a 쪽 방에서 시작한다", S * (start[0] - H.wall) > 0.45, `x ${start[0].toFixed(3)}`);
+    await dragPreview([H.b, H.fy]);
+    const at = await pv();
+    check("새로 놓는 미리보기도 벽 너머로 끌면 건너편 방으로 넘어간다", S * (H.wall - at[0]) > 0.45, `x ${at[0].toFixed(3)}`);
+    await shot("6-new-through.png");
+    await page.click("#draftCancel").catch(() => {}); // 놓기 판정(문 열림 공간 등)은 이 점검 밖
+  } else check("목록의 '배치하기'로 미리보기가 뜬다", false);
   check("페이지 오류 없음", errors.length === 0, errors.join(" | "));
   await browser.close();
   process.exit(failed ? 1 : 0);
