@@ -3178,7 +3178,9 @@ export async function customer(pid) {
   const blockCatalog = (from,to,yaw,base_m) => {
     const s=catalogDraft?.state();if(!s)return to;
     const body=catalogBody({...s,pose:{center_xz:from,yaw_rad:yaw},base_m});
-    const result=sweep([body],[to[0]-from[0],to[1]-from[1]],catalogObstacles(s.sku),{floors:floorsFrom(room)});
+    // 놓인 제품 끌기와 같이 벽에 막힌 채 포인터가 벽 너머로 멀어지면 건너편으로 넘긴다 (벽에 거는 것은 가리킨 자리만)
+    const d=[to[0]-from[0],to[1]-from[1]],ss=project.scene_state;
+    const result=moveThrough([body],d,d,catalogObstacles(s.sku),wallLines(room.walls,ss.hidden_walls || [],ss.placements),{search:s.surface?.kind!=='wall',floors:floorsFrom(room)});
     return [from[0]+result.delta[0],from[1]+result.delta[1]];
   };
   const snapCatalog = (to,yaw) => {
