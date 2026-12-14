@@ -281,13 +281,19 @@ export function slideOpening(op, off, walls, openings) {
 
 const mmText = (v) => Math.round(v).toLocaleString("ko-KR");
 
+/** 벽 옮기기 응답(서버 move_wall)에서 합친 것 안내. 합치지 않았으면 null (편집기·벽 확인 화면 같이 씀) */
+export function mergedText(r) {
+  if (r?.absorbed?.length) return "벽을 나란한 벽 자리까지 옮겨 하나로 합쳤어요 (발코니 확장). 겹쳤던 벽의 문·창은 옮긴 벽에 남겼어요";
+  return r?.merged ? "벽을 나란한 벽까지 밀어 하나로 합쳤어요 (발코니 확장). 그 벽의 창은 새시로 옮겼어요" : null;
+}
+
 /** 옮기기 안내 한 줄 (편집기·벽 확인 화면 같이 씀). d m, + 바깥쪽. stop = snapMove가 붙인 자리 */
 export function moveNote(w, d, stop, walls) {
   if (Math.abs(d) < 0.001) return "";
   const head = `${d > 0 ? "바깥쪽" : "안쪽"}으로 ${mmText(Math.abs(d) * 1000)} mm`;
   if (stop?.kind === "line") {
     const x = walls.find((q) => q.wall_id === stop.wall_id);
-    if (x && !covers(w, x)) return `${head} · 나란한 벽 줄에 맞춰요. 그 벽이 이 벽을 다 덮지 않아 하나로 합치지는 않아요`; // 서버 move_wall merged와 같다
+    if (x && !covers(w, x)) return `${head} · 나란한 벽과 겹치는 자리는 이 벽 하나로 합쳐요. 그 벽의 문·창은 이 벽으로 오고, 겹친 자리의 이 벽 문은 없어져요`; // 서버 move_wall absorbed와 같다
     return `${head} · 나란한 벽과 겹쳐 하나로 합쳐요. 이 벽의 창은 새시로 옮겨 가고 문은 없어져요`;
   }
   if (stop?.kind === "face") return `${head} · 나란한 벽에 맞닿아요`;
