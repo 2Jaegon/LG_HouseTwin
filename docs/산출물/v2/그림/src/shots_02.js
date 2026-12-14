@@ -196,6 +196,7 @@ async function scrEditor(page) {
     [4, "#pdPlace", { at: "l", dx: -18 }], [5, "#pdCab", { at: "bl", dx: 14, dy: 12 }], [6, '[data-shot="pdLink"]', { at: "br", dx: -14, dy: 12 }], [7, "#pdClose", { at: "bl", dy: 6 }]]);
   await page.click("#pdPlace"); await page.waitForSelector("#draftConfirm", { timeout: 20000 }); await wait(page, 800);
   await page.click("#draftConfirm"); await wait(page, 3500);
+  await deselect(page); // 제품을 고른 동안은 왼쪽 라이브러리 자리에 '고른 제품' 판이 뜰 수 있다
   await page.fill("#q", ""); await wait(page, 800);
   let pl = (await project(page)).scene_state.placements.find((p) => p.sku === FRIDGE);
   let [sx, sy] = await toScreen(page, pl.center_xz, 0.9); // 고르고 → 이동 → 벽 앞 자리 → 벽에 붙이기
@@ -209,8 +210,8 @@ async function scrEditor(page) {
   await page.evaluate((id) => window.__lgbSelect(id), pl.placement_id); await wait(page, 1500);
   await tagText(page, "banner", /배치가 가능합니다|현장 확인이 필요|설치할 수 없/, "body"); await tagText(page, "orderCard", /LG 가전 \d+개/, "body");
   await shot(page, "02_SCR_EDIT_01", [[1, "#saveBtn", { at: "bl", dy: 6 }], [2, "#libTabs", { at: "tl", dx: 8, dy: 4 }], [3, "#boxSelBtn", { at: "tl" }], [4, '[data-shot="banner"]', { at: "l", dx: -20 }],
-    [5, "#actMove", { at: "tl", dx: -8, dy: -8 }], [6, '[data-sim="daylight"]', { at: "bl", dy: 14 }], [7, "#viewTop", { at: "l", dx: -18 }], [8, "#miniGrow", { at: "tr", dx: 4 }],
-    [9, '#orderBtn, [data-shot="orderCard"]', { at: "l", dx: -20 }]]);
+    [5, "#actMove", { at: "tl", dx: -8, dy: -8 }], [6, '[data-sim="daylight"]', { at: "bl", dy: 4 }], [7, "#viewTop", { at: "tl", dx: 2 }], [8, "#miniGrow", { at: "tr", dx: 4 }],
+    [9, '[data-shot="orderCard"]', { at: "tl", dx: 6, dy: -16 }], [10, "#botBtn", { at: "tl" }]]);
   // 자리 실측 칸은 화면 폭 1,100px 이하(앱 배치)에서 오른쪽 작업 정보에 보인다
   await page.setViewportSize({ width: 1100, height: 900 }); await wait(page, 1500);
   await page.evaluate((id) => window.__lgbSelect(id), pl.placement_id); await wait(page, 1500);
@@ -237,7 +238,7 @@ async function scrSim(page) {
   await deselect(page);
   await page.click('[data-sim="daylight"]'); await wait(page, 3500);
   await shot(page, "02_SCR_EDIT_08", [[1, '[data-sim="daylight"]', { at: "bl", dy: 14 }], [2, "#sunTime", { at: "l", dx: -16 }], [3, '[data-sim="wifi"]', { at: "bl", dy: 14 }], [4, '[data-sim="flow"]', { at: "bl", dy: 14 }],
-    [5, "#walk", { at: "l", dx: -16 }], [6, "#render", { at: "l", dx: -16 }]]);
+    [5, "#walk", { at: "bl", dx: 8, dy: 8 }], [6, "#render", { at: "bl", dx: 8, dy: 8 }]]);
   await page.click('[data-sim="daylight"]'); await wait(page, 800);
 }
 
@@ -248,13 +249,13 @@ async function scrHauni(page) {
   await page.waitForFunction(() => /넣어 보기/.test(document.querySelector("#bot")?.innerText || ""), null, { timeout: 60000 }).catch(() => log("  하우니 카드가 안 옴"));
   await wait(page, 1500);
   await tagText(page, "botCard", /^\s*넣어 보기\s*$/, "#bot"); await tagText(page, "botAns", /이 집에는/, "#bot"); await tagText(page, "botMe", /^\s*식기세척기 추천해 줘\s*$/, "#bot");
-  await shot(page, "02_SCR_EDIT_06", [[1, "#botBtn", { at: "l", dx: -16 }], [2, '[data-shot="botMe"]', { at: "l", dx: -18 }], [3, '[data-shot="botAns"]', { at: "tl", dx: -22, dy: 6 }],
+  await shot(page, "02_SCR_EDIT_06", [[1, "#botClose", { at: "l", dx: -20 }], [2, '[data-shot="botMe"]', { at: "l", dx: -18 }], [3, '[data-shot="botAns"]', { at: "tl", dx: -22, dy: 6 }],
     [4, '[data-shot="botCard"]', { at: "tr", dx: 4 }], [5, '#bot [data-act="design"]', { at: "tl", dx: -4 }], [6, "#botIn", { at: "bl", dx: -30, dy: 16 }]]);
   await page.click("#botClose"); await wait(page, 500);
 }
 
 async function scrOrder(page) {
-  await page.setViewportSize({ width: 1440, height: 1560 }); await wait(page, 1200); // 긴 창이라 화면을 키워 찍고 창만 자른다
+  await page.setViewportSize({ width: 1440, height: 1800 }); await wait(page, 1200); // 긴 창이라 화면을 키워 찍고 창만 자른다
   if (!(await page.isVisible("#orderBtn"))) { await page.click("#orderFold"); await wait(page, 500); }
   await page.click("#orderBtn"); await page.waitForSelector(".order-sheet"); await wait(page, 2500);
   await page.click("#irOpen"); await wait(page, 600);
@@ -267,7 +268,7 @@ async function scrOrder(page) {
   log("  신청 창 크기", r.map(Math.round).join(","));
   await shot(page, "02_SCR_EDIT_09", [[1, "#ucShow", { at: "r", dx: 18 }], [2, '[data-shot="ordBuy"]', { at: "l", dx: -18 }], [3, '[data-shot="ordSum"]', { at: "l", dx: -16 }], [4, "#benefitIssuer", { at: "bl", dx: 4, dy: 6 }],
     [5, ".order-sheet [name=name]", { at: "tr", dx: -4, dy: -12 }], [6, '[data-shot="ordSubmit"]', { at: "l", dx: -20 }]],
-    { clip: { x: Math.max(0, r[0] - 40), y: Math.max(0, r[1] - 20), width: Math.min(1440 - Math.max(0, r[0] - 40), r[2] + 60), height: Math.min(1560 - Math.max(0, r[1] - 20), r[3] + 40) } });
+    { clip: { x: Math.max(0, r[0] - 40), y: Math.max(0, r[1] - 20), width: Math.min(1440 - Math.max(0, r[0] - 40), r[2] + 60), height: Math.min(1800 - Math.max(0, r[1] - 20), r[3] + 40) } });
   await page.click("#orderClose").catch(() => {}); await wait(page, 500);
   await page.setViewportSize({ width: 1440, height: 900 }); await wait(page, 800);
 }
@@ -277,7 +278,7 @@ async function scrDesign(browser) {
   const page = await newPage(browser);
   await page.goto(`${BASE}/#/new`); await page.waitForSelector('[data-sample="0"]');
   await page.click('[data-sample="0"]'); await editorReady(page);
-  await page.click("#pinBtn"); await page.waitForSelector("#hpPlan"); await wait(page, 800);
+  await page.click("#pinBtn"); await page.click("#hpPlanView"); await page.waitForSelector("#hpPlan"); await wait(page, 800);
   await drawHome(page);
   await page.click("#hpClose"); await wait(page, 800);
   // 주방 벽에 있던 스캔 가구(장 4칸)는 새로 설계할 자리라 치운다
@@ -302,11 +303,19 @@ async function scrDesign(browser) {
   log("  ", await page.$eval(".pfl-count", (e) => e.textContent.trim()).catch(() => "배치안 없음"));
   await page.$eval(".pfl-cards .pfl-card", (c) => c.click()); // 첫 안 미리보기
   await page.waitForSelector("[data-pf-apply]", { timeout: 60000 }); await wait(page, 3500);
-  await page.$eval("[data-pf-apply]", (b) => b.scrollIntoView({ block: "center" })); await wait(page, 500);
   await tagText(page, "hdAsk", /어떻게 바꿀까요|어느 공간을 꾸밀까요/, "#bot");
+  // 판이 길어 두 장으로 찍는다: 07은 '내 설계'와 3D 미리보기, 07b는 배치안 카드와 색·마감
+  await page.$eval(".hd-mine", (b) => { for (let e = b.parentElement; e; e = e.parentElement) e.scrollTop = 0; }); await wait(page, 500);
   const kit = await toScreen(page, [2.0, 0.4], 1.3);
-  await shot(page, "02_SCR_EDIT_07", [[1, ".hd-mine", { at: "tl", dx: 4, dy: 4 }], [2, "[data-hd-reset]", { at: "tr" }], [3, "[data-pf-apply]", { at: "tl", dx: 330, dy: -170 }], [4, "[data-pf-off]", { at: "r", dx: 18 }],
-    [5, "[data-pf-more]", { at: "r", dx: 18 }], [6, kit], [7, '[data-shot="hdAsk"]', { at: "r", dx: 18 }]]);
+  await shot(page, "02_SCR_EDIT_07", [[1, ".hd-mine", { at: "tl", dx: 4, dy: 4 }], [2, "[data-hd-reset]", { at: "l", dx: -18 }], [3, kit], [4, '[data-shot="hdAsk"]', { at: "r", dx: 18 }]]);
+  await page.$eval("[data-pf-apply]", (b) => b.scrollIntoView({ block: "center" })); await wait(page, 500);
+  await page.setViewportSize({ width: 1440, height: 1100 }); await wait(page, 1000);
+  await page.$eval("[data-pf-apply]", (b) => b.scrollIntoView({ block: "center" })); await wait(page, 500);
+  log("  판 차례", await page.evaluate(() => [...document.querySelectorAll("#runEd [data-panel-section], #runEd h4, #runEd summary")].map((e) => e.dataset.panelSection || e.textContent.trim().slice(0, 18)).join(" | ")));
+  await tagText(page, "pfDetail", /^\s*설치 판정 상세/, "#runEd");
+  await shot(page, "02_SCR_EDIT_07b", [[5, '[data-shot="pfDetail"]', { at: "tr", dx: -6 }], [6, "[data-pf-apply]", { at: "tl", dx: 4 }], [7, "[data-pf-more]", { at: "r", dx: 18 }]],
+    { clip: { x: 0, y: 128, width: 390, height: 972 } });
+  await page.setViewportSize({ width: 1440, height: 900 }); await wait(page, 800);
 
   await page.$eval("[data-pf-apply]", (b) => b.click()); // 적용
   await page.waitForFunction(() => !document.querySelector(".pfl"), null, { timeout: 90000 }).catch(() => log("  설계 판이 안 닫힘"));

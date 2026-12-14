@@ -18,8 +18,8 @@ def uc(f, sid, x, y, name, w=UW, **kw):
     return f.add(sid, "usecase", x, y, w, UH, f"{name}\n{sid}", fs=12, **kw)
 
 
-def sysactor(f, sid, x, y, name):
-    return f.add(sid, "rect", x, y, 140, 46, f"«외부 시스템»\n{name}", fs=11, fill="#f4f4f4")
+def sysactor(f, sid, x, y, name, h=46, **kw):
+    return f.add(sid, "rect", x, y, 140, h, f"«외부 시스템»\n{name}", fs=11, fill="#f4f4f4", **kw)
 
 
 def making():
@@ -57,29 +57,26 @@ def editor():
     f.add("cust", "actor", 100, 320, 34, 62, "고객", fs=13, bold=True)
     f.add("tech", "actor", 100, 640, 34, 62, "기사", fs=13, bold=True)
     ys = {}
-    for i, (sid, name) in enumerate((("HT_008", "제품 찾기"), ("HT_012", "맞춤가구 설계"),
+    for i, (sid, name) in enumerate((("HT_008", "제품 찾기"), ("HT_012", "맞춤장 직접 만들기"),
                                      ("HT_009", "가전·가구 놓기·옮기기·없애기"), ("HT_013", "벽지·바닥 꾸미기"),
-                                     ("HT_016", "실사로 보기"), ("HT_014", "하우니에게 추천받기"),
+                                     ("HT_016", "실사로 보기"), ("HT_014", "하우니에게 제품 추천받기"),
                                      ("HT_017", "걸어 보기·살아 보기"), ("HT_018", "저장하기"),
                                      ("HT_019", "구매·설치 신청"))):
         ys[sid] = 45 + i * 68
         uc(f, sid, 250, ys[sid], name)
-    uc(f, "HT_021", 820, 40, "AI 비서로 집 다루기", w=190)
     uc(f, "HT_010", 580, 100, "설치 판정 보기")
     uc(f, "HT_011", 580, 200, "가전 자리 실측", dashed=True)
-    uc(f, "HT_015", 640, 440, "하우니와 맞춤 설계하기")
+    uc(f, "HT_015", 640, 440, "하우니와 공간 설계하기")
     uc(f, "HT_020", 720, ys["HT_019"], "할인 혜택 보기", w=180)
     sx = 1110
-    sysactor(f, "mcp", sx, 42, "AI 비서 (MCP)")
     sysactor(f, "ai", sx, 317, "AI 서비스")
     sysactor(f, "sheet", sx, ys["HT_019"] + 2, "할인 정보")
-    sysactor(f, "lge", sx, 690, "LGE.COM")
+    sysactor(f, "lge", sx, 684, "LGE.COM\n(추후 연결 예정)", h=60, dashed=True)
     for u in ys:
         f.edge("cust", u, pb=L)
     f.edge("tech", "HT_019", pb=(0.1, 0.8))
     f.edge("HT_012", "HT_010", "dashopen", "«include»", pa=R)
     f.edge("HT_009", "HT_010", "dashopen", "«include»", pa=R)
-    f.edge("HT_021", "HT_010", "dashopen", "«include»", pa=L, pb=(0.5, 0), pts=[(680, 65)], lpos=0.4)
     f.edge("HT_011", "HT_010", "dashopen", "«include»")
     f.edge("HT_015", "HT_010", "dashopen", "«include»", pa=R, pb=R, pts=[(880, 465), (880, 125)], lpos=0.6)
     f.edge("HT_011", "HT_009", "dashopen", "«extend»\n실측 대상일 때", pa=L, pb=R, lpos=0.45)
@@ -90,12 +87,11 @@ def editor():
            pts=[(500, y13), (500, y14 - 15)], lpos=0.365)
     f.edge("HT_015", "HT_014", "dashopen", "«extend»\n설계를 말할 때", pa=L, pb=RD, lpos=0.5)
     f.edge("HT_020", "HT_019", "dashopen", "«extend»\n할인이 있을 때", pa=L, pb=R, lpos=0.25)
-    f.edge("mcp", "HT_021", pa=L, pb=R)
-    for u in ("HT_013", "HT_016", "HT_014"):
+    for u in ("HT_016", "HT_014"):
         f.edge("ai", u, pa=L, pb=R)
     f.edge("ai", "HT_015", pa=L)
     f.edge("sheet", "HT_020", pa=L, pb=R)
-    f.edge("lge", "HT_019", pa=L, pb=RD)
+    f.edge("lge", "HT_019", "dashline", pa=L, pb=RD)
     f.text(420, 722, 600, 18, "점선 타원: 아직 만들지 않은 단계가 있는 유스케이스 (실측 알림과 신청 전 확인)", **NOTE)
     return f
 

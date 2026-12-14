@@ -1,4 +1,4 @@
-"""v2 DB 요구사항 분석서 그림: E-R 다이어그램 2장 (표준 기호).
+"""v2 DB 요구사항 분석서 그림: E-R 다이어그램 2장 (표준 기호)과 표 모양 간단 ERD 1장.
 
 개체 = 사각형, 관계 = 마름모, 속성 = 타원(기본키 밑줄), 선 끝의 1·N·M = 매핑 카디널리티,
 이중선 = 필수 참여, 점선 타원 = 아직 만들지 않은 속성 [예정].
@@ -158,6 +158,48 @@ def accounts():
     return f
 
 
+def table(f, sid, x, y, name, pk, rows):
+    """표 모양 개체: 이름 / 기본키와 예시 / 속성 | 자료형"""
+    w, left, rh = 250, 136, 24
+    f.add(sid, "rect", x, y, w, rh * (len(rows) + 2) + 4, "", sw=1.6)
+    f.add(f"{sid}_n", "rect", x, y, w, rh + 4, name, fs=14, bold=True, fill=ENT)
+    f.add(f"{sid}_k", "rect", x, y + rh + 4, w, rh, pk, fs=12)
+    for i, (col, typ) in enumerate(rows):
+        yy = y + 4 + rh * (i + 2)
+        f.add(f"{sid}_c{i}", "rect", x, yy, left, rh, col, fs=12, align="left")
+        f.add(f"{sid}_t{i}", "rect", x + left, yy, w - left, rh, typ, fs=12, align="left")
+
+
+def simple():
+    f = Fig("04_ERD_간단", 1010, 690)
+    f.text(255, 8, 500, 36, "ER Diagram", fs=22, bold=True)
+    c1, c2, c3 = 20, 380, 740
+    r1, r2, r3 = 60, 290, 520
+    table(f, "user", c1, r1, "회원 (USER)", "user_id (PK) : 예) u_001",
+          [("email", "String"), ("name", "String"), ("role", "String"), ("status", "String")])
+    table(f, "proj", c2, r1, "집 (PROJECT)", "project_id (PK) : 예) p_001",
+          [("owner_id", "String (FK)"), ("name", "String"), ("home", "Object"), ("version", "int")])
+    table(f, "zone", c3, r1, "영역 (ZONE)", "zone_id (PK) : 예) z_001",
+          [("project_id", "String (FK)"), ("purpose", "String"), ("polygon_m", "Array")])
+    table(f, "save", c1, r2, "저장본 (SAVE)", "save_id (PK) : 예) s_001",
+          [("project_id", "String (FK)"), ("kind", "String"), ("state", "Object"), ("saved_at", "String")])
+    table(f, "req", c2, r2, "설치 신청 (INSTALL_REQUEST)", "request_id (PK) : 예) r_001",
+          [("project_id", "String (FK)"), ("products", "Array (FK)"), ("preferred_at", "String"), ("status", "String")])
+    table(f, "pl", c3, r2, "배치 (PLACEMENT)", "placement_id (PK) : 예) pl_001",
+          [("sku", "String (FK)"), ("zone_id", "String (FK)"), ("center_xz", "Array"), ("verdict", "String")])
+    table(f, "prod", c3, r3, "제품 (PRODUCT)", "sku (PK) : 예) G646GBB031",
+          [("name", "String"), ("category", "String"), ("product_dims_mm", "Object"), ("price_krw", "int")])
+    f.edge("proj", "user", "arrow", "주인", pa=L, pb=R)
+    f.edge("zone", "proj", "arrow", "속한 집", pa=L, pb=(1, 62 / 148))
+    f.edge("save", "proj", "arrow", "저장한 집", pa=(0.8, 0), pb=(0.1, 1))
+    f.edge("req", "proj", "arrow", "신청한 집", pa=T, pb=B)
+    f.edge("pl", "proj", "arrow", "놓은 집", pa=(0.2, 0), pb=(0.9, 1))
+    f.edge("pl", "zone", "arrow", "놓은 영역", pa=(0.6, 0), pb=(0.6, 1))
+    f.edge("pl", "prod", "arrow", "놓은 제품", pa=B, pb=T)
+    f.edge("req", "prod", "arrow", "담은 제품", pa=(0.8, 1), pb=(0, 0.4))
+    return f
+
+
 if __name__ == "__main__":
-    for fn in (home, accounts):
+    for fn in (home, accounts, simple):
         print(fn().save(OUT))

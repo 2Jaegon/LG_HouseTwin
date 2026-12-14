@@ -1,6 +1,6 @@
 """v2 AI 기능 구현 명세서 그림: 도면 읽기 흐름, 하우니 흐름. 그리는 도구는 v1의 figlib을 그대로 쓴다.
 
-회색 상자가 AI를 부르는 단계이고 흰 상자는 코드다. 기준 코드 661d11b2의 core/plan_read.py, core/service_combos.py,
+회색 상자가 AI를 부르는 단계이고 흰 상자는 코드다. 기준 코드 628ef342의 core/plan_read.py, core/service_combos.py,
 core/service_design.py, core/hauni_intent.py를 읽고 그렸다.
 """
 import sys
