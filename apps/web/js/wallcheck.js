@@ -3,7 +3,7 @@
 // 확장(벽 옮기기·높이·이 벽에 창·창 종류)은 편집기와 같은 서버 API를 바로 부른다. 그 전에 고친 것을 먼저 저장한다.
 import { api, apiUrl, esc, toast } from "./core.js";
 import { snapPoint, createEdit, viewBox, zoomBox, hitWall, hitOpening, openingEnds } from "./walledit.js";
-import { pullDistance, snapMove, sashDistance, movedSeg, moveNote, fitMove, WIN_STYLES, WIN_PRESETS, wallTopMm, presetMm, presetTitle } from "./wallmove.js";
+import { pullDistance, snapMove, sashDistance, movedSeg, moveNote, mergedText, fitMove, WIN_STYLES, WIN_PRESETS, wallTopMm, presetMm, presetTitle } from "./wallmove.js";
 
 const TAP_PX = 8;    // 이보다 많이 움직이면 누르기가 아니라 끌기
 const REACH_PX = 16; // 손가락·마우스가 벽에 닿았다고 보는 거리 (화면 px)
@@ -200,8 +200,7 @@ function mount(pid, token, data, resolve, again) {
     d = fitMove(w, Math.round(d * 1000) / 1000, movable()).d; // 옮길 수 있는 범위 끝까지만
     if (Math.abs(d) < 0.001) { toast("옮길 거리를 mm로 적어 주세요", true); return; }
     const r = await serverDo(() => wallApi(`${w.wall_id}/move`, { distance_m: d }), { kind: "wall" });
-    if (r) toast(r.merged ? "벽을 나란한 벽까지 밀어 하나로 합쳤어요 (발코니 확장). 그 벽의 창은 새시로 옮겼어요"
-      : `벽을 ${d > 0 ? "바깥쪽" : "안쪽"}으로 ${mmN(Math.abs(d) * 1000)} mm 옮겼어요${r.removed?.length ? ` · 짧아져 없어진 벽 ${r.removed.length}개` : ""}`);
+    if (r) toast(mergedText(r) || `벽을 ${d > 0 ? "바깥쪽" : "안쪽"}으로 ${mmN(Math.abs(d) * 1000)} mm 옮겼어요${r.removed?.length ? ` · 짧아져 없어진 벽 ${r.removed.length}개` : ""}`);
   };
   const setHeight = async (hmm) => {
     const w = selWall();

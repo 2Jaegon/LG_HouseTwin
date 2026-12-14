@@ -251,6 +251,16 @@ class _Axis:
     def reach(self, thick: float) -> float:
         return max(TICK_TO_WALL_PX, TICK_TO_WALL * thick, TICK_TO_WALL_MM / self.scale)
 
+    def touches(self, px: float, w: PxWall) -> bool:
+        """눈금 px가 벽 w의 치수일 수 있는지: 가운데에서 reach 안이거나, 가까운 면에서 그린 사람이 비껴 긋는 만큼 안.
+        면으로만 닿는 두꺼운 벽은 그 벽에 더 가까운 눈금이 없을 때만 (집도면 오른쪽 800 눈금은 공용부 윗벽 면 2.5 px 위에 그었다.
+        다른 눈금이 바로 그 벽을 재고 있으면 몇 px 떨어진 눈금은 그 벽이 아니다)"""
+        off = abs(w.pos - px)
+        if off <= self.reach(w.thick):
+            return True
+        return (off - w.thick / 2 <= max(TICK_TO_WALL_PX, TICK_TO_WALL_MM / self.scale)
+                and all(abs(w.pos - k.px) >= off for k in self.knots))
+
     def hits(self, px: float, thick: float) -> list[Knot]:
         reach = self.reach(thick)
         return [k for k in self.knots if abs(k.px - px) <= reach]
@@ -275,7 +285,7 @@ def wall_lines(walls: list[PxWall], ax: _Axis, ay: _Axis, box) -> list[float]:
         bound: dict[int, list[Knot]] = {}
         at: dict[int, float] = {}
         for n, k in enumerate(axis.knots):
-            cands = [i for i in idx if abs(walls[i].pos - k.px) <= axis.reach(walls[i].thick)]
+            cands = [i for i in idx if axis.touches(k.px, walls[i])]
             if not cands:
                 continue
             lo = k.side in LO_SIDES
