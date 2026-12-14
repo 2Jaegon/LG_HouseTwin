@@ -36,7 +36,7 @@ import { loadFailInfo } from "./loadfail.js";
 import { floorplanBox, installRequestBox, installCheck } from "./pages.js";
 import { viewTurnDeg } from "./planmath.js";
 import { openPlanFit, resultSentence } from "./planfit.js";
-import { areaAt, paintPlaces, pickAgain, placedText, roomGroups } from "./areas.js";
+import { paintPlaces, pickAgain, placedText, roomGroups } from "./areas.js";
 import { homeMarks, openHomePanel, openOnboarding, utilityOrderHtml, utilitySideHtml, wireUtilityOrder } from "./homeinfo.js";
 import { MADE } from "./sceneready.js";
 import { readLength, fmtMm, cardSpot } from "./measure.js";
@@ -739,9 +739,6 @@ export async function customer(pid) {
       if (pickedOpening && ['door','opening'].includes(pickedOpening.type) && (openingDoors?.active() || openingDoors?.has(selOp))) openingDoors.open(selOp);
       else if (openingDoors?.active()) openingDoors.close();
       // 벽을 눌러도 벽 고치기로 들어가지 않는다. 벽은 위 '벽 고치기'를 켰을 때만 고른다 (지예 12-11)
-      // 빈 바닥: 누른 자리 영역(없으면 방) 범위와 이름을 보여 준다. 같은 곳을 다시 누르거나 영역 밖·다른 것을 누르면 지운다 (지예 2026-12-10)
-      const area = !hit && mode === "move" && !armed && !furnPick && !viewer.held() && !roomPicking() ? areaAt(viewer.roomPointAt(event), zones, ROOMS.rooms) : null;
-      if (area || floorArea) showFloorArea(area?.key === floorArea?.key ? null : area);
       draw(); renderInspector(); renderPlacements();
       // 누르면 고르기만 한다. 옮기기는 끌거나 아래 '이동' 버튼으로 (키보드 없이도 되게)
     },
@@ -1577,7 +1574,7 @@ export async function customer(pid) {
     keys:()=>viewer.openingDoorKeys?.() || [],
   };
   window.__lgbToScreen = (xz,y=0) => viewer.toScreen(xz,y);
-  window.__lgbFloorArea = () => floorArea?.name || null; // 점검용: 바닥 눌러 보여 주는 영역 이름
+  window.__lgbRoomMarked = () => viewer.roomMarked(); // 점검용: 3D 바닥에 영역·방 테두리가 떠 있나
   window.__lgbBounds = id => viewer.drawnBox(id);
   window.__lgbDoorNode = (id,part) => viewer.doorNode(id,part);
   window.__lgbLights = () => project?.scene_state.ceiling_lights || [];
@@ -1757,9 +1754,8 @@ export async function customer(pid) {
   const roomAt = (p) => (p ? PL().places.filter((r) => inPoly(p, r.polygon)).sort((a, b) => a.area_m2 - b.area_m2)[0] || null : null);
   const manyPlaces = () => { const { places, zoned } = PL(); return places.length > (zoned ? 0 : 1); }; // 영역은 하나만 그려도 '집 전체'와 나눠 칠한다
   const roomPicking = () => libTab === "finish" && manyPlaces();
-  let floorArea = null; // 바닥을 눌러 범위를 보여 주는 영역 { key, name, polygon }
-  const showFloorArea = (a) => { floorArea = a; viewer.markRoom(a?.polygon || null, a?.name); };
-  const markPaintRoom = () => (floorArea = null, viewer.markRoom(roomPicking() && paintRoom ? PL().places.find((r) => r.room_id === paintRoom)?.polygon : null)); // 탭이 바뀌면 바닥 누른 영역 범위도 지운다
+  // 영역은 평소 3D에 그리지 않는다. 영역·설비 창을 열었을 때만 그 창이 그린다 (지예 12-14. 빈 바닥을 누르면 영역을 띄우던 것은 뺐다)
+  const markPaintRoom = () => viewer.markRoom(roomPicking() && paintRoom ? PL().places.find((r) => r.room_id === paintRoom)?.polygon : null);
   const FIN_KIND = [["wall", "벽지"], ["floor", "바닥"]];
   const toneLabel = (f, t) => `${TEXTURE_KO[f.texture]} ${t.name.replace(/ 톤$/, "")}`;
   const finChip = (f, t) => {
@@ -3040,7 +3036,6 @@ export async function customer(pid) {
     if (k === "g" && (e.ctrlKey || e.metaKey) && !runEd) { e.preventDefault(); if (e.shiftKey) ungroupSel(); else makeGroup(); return; } // Ctrl+G 묶기 · Ctrl+Shift+G 풀기
     if (k === "Escape" && wallMatPick) { setWallMatPick(false); return; }
     if (k === "Escape" && paintRoom && roomPicking() && !multi.size && !armed && !armedStart && !armedRouter && !wallPicking && !measuring && !wallDraw && !wallMove && !viewer.held()) { pickPaintRoom(null); return; } // 다른 할 일이 없을 때만 고른 방을 푼다
-    if (k === "Escape" && floorArea && !multi.size && !armed && !viewer.held()) { showFloorArea(null); return; } // 바닥 누른 영역 범위만 지운다
     if (k === "Escape" && selAsk) { removeSelCancel(); return; } // 지우기 확인만 거둔다
     if (k === "Escape" && boxRun) { viewer.cancelHold(); viewer.cancelBoxSelection?.(); boxCancel(); return; } // 끄던 사각형만 거둔다
     if (k === "Escape" && (multi.size || selSkip.length || selBad)) { viewer.cancelHold(); selClear(); if (!(armed || armedStart || armedRouter || wallDraw || measuring)) return; } // 고르기만 풀고 물건은 그대로
