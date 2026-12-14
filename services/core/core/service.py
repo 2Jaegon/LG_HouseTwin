@@ -1360,8 +1360,9 @@ class Service(RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin
             return []
         if len(rooms) < 2:
             return []
+        from worker.rooms import reading_order
         out = []
-        for r in rooms:
+        for r in [rooms[i] for i in reading_order([r["polygon"] for r in rooms])]:  # 번호가 오른쪽 위부터 이어지게 그 차례로 만든다
             kinds = purposes_of_name(r["name"])
             if not kinds or len(r["polygon"]) < 3:
                 continue
@@ -1390,8 +1391,40 @@ class Service(RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin
             seen[pid] = key
             if self._tidy_auto_zones(pid, p, zones):
                 zones = self.db.list("zone", parent=pid)
-                seen[pid] = tuple((z["zone_id"], z.get("name"), len(z.get("polygon_m") or [])) for z in zones)
+            if self._number_zones(pid, zones):
+                zones = self.db.list("zone", parent=pid)
+            seen[pid] = tuple((z["zone_id"], z.get("name"), len(z.get("polygon_m") or [])) for z in zones)
         return zones
+
+    NUMBERED_PURPOSES = ("bedroom", "room", "bathroom")
+
+    def _number_zones(self, pid: str, zones: list[dict]) -> bool:
+        """침실·방·욕실이 둘 이상이면 이름 뒤에 번호 (침실 1, 침실 2 …). 차례는 만든 차례(영역 번호)라서
+        나중에 더한 것은 다음 번호, 앞 번호를 지우면 뒤 번호가 당겨진다. 사람이 붙인 이름(아이방 등)은 건드리지 않는다.
+        거실·주방처럼 집에 하나인 곳은 겹친 영역에 잘려 조각이 둘이 되어도 번호를 달지 않는다.
+        처음 도면으로 만든 영역은 zones_from_rooms가 오른쪽 위부터 만든다. 바꾼 게 있으면 True"""
+        from recommender.areas import PURPOSES
+        NUMBERED_PURPOSES = self.NUMBERED_PURPOSES
+
+        def auto(z):
+            label = PURPOSES.get(z.get("purpose"))
+            name = (z.get("name") or "").strip()
+            return z.get("purpose") in NUMBERED_PURPOSES and (
+                name in ("", z["purpose"]) or re.fullmatch(re.escape(label) + r"\s*\d*", name))
+
+        groups: dict[str, list[dict]] = {}
+        for z in sorted(zones, key=lambda z: int(re.sub(r"\D", "", z["zone_id"]) or 0)):
+            if auto(z):
+                groups.setdefault(z["purpose"], []).append(z)
+        changed = False
+        for purpose, zs in groups.items():
+            label = PURPOSES[purpose]
+            for n, z in enumerate(zs, 1):
+                want = f"{label} {n}" if len(zs) > 1 else label
+                if z.get("name") != want:
+                    self.db.put("zone", z["zone_id"], {**z, "name": want}, parent=pid)
+                    changed = True
+        return changed
 
     def _tidy_auto_zones(self, pid: str, p: dict, zones: list[dict]) -> bool:
         """도면 방 이름으로 미리 만든 예전 영역 바로잡기 (worker.rooms.auto_zone_fixes): 붙박이장·좁은 칸의 '방'은 지우고(되돌리기로 살림),
