@@ -220,11 +220,11 @@ test("벽 길이: 끝이 문·창을 지나 줄지 않는다, 한 끝에 수직 
   assert.equal(lengthEnds(w3, walls, []).a, null); // w3 끝 (4,3)에는 w2와 w6이 같이 붙어 있다
 });
 
-test("다 덮지 않는 새시 줄에서 멈추면 '하나로 합쳐요'라고 하지 않는다 (서버도 안 합친다)", async () => {
+test("다 덮지 않는 새시 줄에서 멈추면 겹친 자리만 이 벽 하나로 합친다고 한다 (서버 move_wall absorbed. 지예 12-14: 이전 벽이 남았다)", async () => {
   const { moveNote } = await import("../../apps/web/js/wallmove.js");
   const half = [W("w1", [0, 0], [4, 0]), W("w2", [4, 0], [4, 3]), W("w3", [4, 3], [0, 3]), W("w4", [0, 3], [0, 0]), W("w7", [2, 4.5], [4, 4.5])];
   const note = moveNote(half[2], 1.5, { d: 1.5, kind: "line", wall_id: "w7" }, half);
-  assert.doesNotMatch(note, /합쳐요/);
-  assert.match(note, /줄에 맞춰요/);
+  assert.match(note, /겹치는 자리는 이 벽 하나로 합쳐요/);
+  assert.match(note, /그 벽의 문·창은 이 벽으로/);
   assert.match(moveNote(w3, 1.5, { d: 1.5, kind: "line", wall_id: "w7" }, walls), /하나로 합쳐요/); // 다 덮으면 그대로
 });
