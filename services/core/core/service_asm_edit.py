@@ -11,7 +11,7 @@ from __future__ import annotations
 import copy
 from collections import Counter
 
-from recommender import kitchen_palette
+from recommender import design_profile, kitchen_palette
 from recommender.assembly import doors_for, rule
 from recommender.cabinet import KINDS
 from recommender.runs import TIERS, layout, presets
@@ -380,8 +380,181 @@ class AsmEditMixin:
         """마감 조합 목록 (사진에서 본 부위별 마감·관찰 상태·배색 해석). 배치 레퍼런스와 따로 고른다."""
         return {"palettes": copy.deepcopy(kitchen_palette.palettes())}
 
-    def assembly_palette(self, pid: str, palette_id: str) -> dict:
+    def _design_profile(self, profile_id):
+        profile = next((p for p in design_profile.profiles() if p["profile_id"] == profile_id), None)
+        if profile is None:
+            raise self._invalid("없는 디자인 프로필이에요")
+        if profile.get("ready_for_preview") is False:
+            raise self._invalid("근거 확인이 필요한 디자인 프로필이에요")
+        return profile
+
+    def _profile_members(self, p, zone):
+        """선택한 영역 안에 본체 전체가 있는 실제 설계안 장만. 열린 경계/다른 영역으로 확대하지 않는다."""
+        from .kitchen_area import foot_inside
+        asm = self._asm(p)
+        members = {g: [] for g in kitchen_palette.CAB_GROUPS}
+        if not asm:
+            return members
+        hidden = set(p["scene_state"].get("hidden_objects") or [])
+        by = {x["placement_id"]: x for x in p["scene_state"]["placements"]
+              if x.get("cab") and x["placement_id"] not in hidden}
+        island = asm.get("island") or {}
+        ids = set(island.get("placement_ids") or [island.get("placement_id")])
+        def inside(i):
+            return i in by and foot_inside(by[i], [zone["polygon_m"]])
+        members["island"] = [i for i in ids if inside(i)]
+        for run in asm.get("runs", []):
+            # An explicitly linked run from another draft must never leak into this area's finish.
+            linked = run.get("planning_zone_id") or (run.get("fill_spec") or {}).get("zone_id")
+            if linked and linked != zone["zone_id"]:
+                continue
+            for cb in run.get("cabinets", []):
+                i = cb.get("placement_id")
+                if i not in ids and inside(i):
+                    cab = by[i]["cab"]
+                    members[kitchen_palette.group_of(cab["kind"], cb.get("tier"), cab["outer_mm"]["h"])].append(i)
+        return members
+
+    @staticmethod
+    def _profile_scope(profile, members):
+        constraints = profile.get("scope_constraints") or {}
+        all_of = constraints.get("requires_visible_groups") or []
+        any_of = constraints.get("requires_any_visible_groups") or []
+        return all(members.get(g) for g in all_of) and (not any_of or any(members.get(g) for g in any_of))
+
+    def design_profiles(self, pid, zone_id, words):
+        p = self.get_project(pid)
+        zone = self._selected_kitchen_zone(p, zone_id)
+        if zone is None:
+            raise self._invalid("디자인 프로필을 적용할 주방 영역을 선택해 주세요")
+        members = self._profile_members(p, zone)
+        ranked = design_profile.rank(words, limit=3)
+        rows = []
+        for row in ranked:
+            profile = self._design_profile(row["profile_id"])
+            if any(members.values()) and not self._profile_scope(profile, members):
+                continue
+            # rank() is the public DTO; never add the raw profile/evidence/reference item.
+            rows.append(copy.deepcopy(row))
+        return {"zone_id": zone_id, "profiles": rows,
+                "scope_status": "checked" if any(members.values()) else "check",
+                "notes": [] if any(members.values()) else ["배치안을 고르면 실제 장 구성에 맞는 마감인지 다시 확인해요"]}
+
+    def _asm_apply_profile(self, p, profile_id, zone, placement_ids=None):
+        profile = self._design_profile(profile_id)
+        members = self._profile_members(p, zone)
+        if placement_ids is not None:
+            members = {g: [i for i in ids if i in placement_ids] for g, ids in members.items()}
+        ids = {i for values in members.values() for i in values}
+        if not ids:
+            raise self._invalid("선택한 영역 안에 마감을 적용할 빌트인 장이 없어요")
+        if not self._profile_scope(profile, members):
+            raise self._invalid("이 프로필에 필요한 아일랜드·키큰장 구성이 선택한 영역에 없어요")
+        pal = {"groups": copy.deepcopy(design_profile.groups(profile)), "palette_id": profile.get("palette_id")}
+        # Moulded fronts support only projecting hardware. Preserve that validated selection.
+        kept = {x["placement_id"]: x["cab"]["finish"].get("handle") for x in p["scene_state"]["placements"]
+                if x["placement_id"] in ids and (x.get("cab", {}).get("parts") or {}).get("door_profile") == "shaker"}
+        counts = self._asm_apply_palette(p, pal, placement_ids=ids, preserve_handles=kept)
+        asm = self._asm(p)
+        asm["design_profile_id"] = profile_id
+        asm["design_profile_zone_id"] = zone["zone_id"]
+        asm.setdefault("design_profiles_by_zone", {})[zone["zone_id"]] = profile_id
+        return counts, ids
+
+    @staticmethod
+    def _profile_geometry(p):
+        return {x["placement_id"]: {k: copy.deepcopy(x.get(k)) for k in
+                ("sku", "center_xz", "yaw_rad", "size_m", "in_cab", "base_m")} |
+                {"outer": copy.deepcopy((x.get("cab") or {}).get("outer_mm")),
+                 "parts": copy.deepcopy((x.get("cab") or {}).get("parts"))}
+                for x in p["scene_state"]["placements"]}
+
+    def _profile_assessment(self, room, p, zone):
+        members = self._profile_members(p, zone)
+        ids = {i for values in members.values() for i in values}
+        runs = [r for r in self._runs(p) if any(row["id"] in ids for t in TIERS for row in r["rows"][t])]
+        reports = [self._run_report(room, p, r, self._wall_info(room, r["wall_id"], p), []) for r in runs]
+        spec = {"walls": [{"wall_id": r["wall_id"]} for r in runs], "island": bool(members["island"]),
+                "zone_id": zone["zone_id"], "area": [zone["polygon_m"]], "scope": "kitchen"}
+        return self._candidate_assessment(room, p, spec, {"reports": reports, "blocking": []})
+
+    def _profile_rejudge(self, room, before, p, zone, ids):
+        """Recompute handle envelopes before the existing collision, door and walking-path checks."""
+        baseline = copy.deepcopy(before)
+        # _rejudge_all judges in placement order: every other object's envelope must already
+        # describe its new hardware, including an obstacle visited before the changed cabinet.
+        for scene in (baseline, p):
+            for x in scene["scene_state"]["placements"]:
+                envelope = self._env_m(x)
+                if envelope:
+                    x["env_m"] = envelope
+                else:
+                    x.pop("env_m", None)
+        self._rejudge_all(room, baseline)
+        was = self._profile_assessment(room, baseline, zone)
+        self._rejudge_all(room, p)
+        if self._profile_geometry(p) != self._profile_geometry(before):
+            raise self._invalid("장 위치·치수가 바뀌어 마감 적용을 보류했어요. 배치안을 다시 확인해 주세요")
+        from .kitchen_area import foot_inside
+        if any(not foot_inside(x, [zone["polygon_m"]]) for x in p["scene_state"]["placements"]
+               if x["placement_id"] in ids):
+            raise self._invalid("손잡이·마감 부재가 선택한 영역 밖으로 나가요")
+        now = self._profile_assessment(room, p, zone)
+        old_bad = set(was["installation"]["blocked_reasons"])
+        newly_blocked = [s for s in now["installation"]["blocked_reasons"] if s not in old_bad]
+        old = {x["placement_id"]: x for x in baseline["scene_state"]["placements"]}
+        for x in p["scene_state"]["placements"]:
+            if x.get("verdict") == "no_fit" and (old.get(x["placement_id"], {}).get("verdict") != "no_fit" or
+                    x.get("reasons") != old.get(x["placement_id"], {}).get("reasons")):
+                newly_blocked.extend(r.get("label", "설치 공간 충돌") for r in x.get("reasons", []))
+        for key in ("unreachable", "operation_unreachable", "narrow_count", "operation_narrow_count"):
+            if now["movement"].get(key, 0) > was["movement"].get(key, 0):
+                newly_blocked.append("손잡이 변경으로 통로·문 열림·작업 지점의 이동 공간이 줄어요")
+        # Installed doors use the continuous Leaf/handle sweep, separately from floor/aisle
+        # judgement. Check it before _save_project could silently clamp a saved open state.
+        self._sync_doors(baseline, room)
+        self._sync_doors(p, room)
+        old_doors = {d["install_id"]: d for d in baseline["scene_state"].get("doors") or []}
+        for door in p["scene_state"].get("doors") or []:
+            old_door = old_doors.get(door["install_id"], {})
+            old_limit, new_limit = old_door.get("limit") or {}, door.get("limit") or {}
+            if old_door.get("status") == "installed" and (door.get("status") != "installed" or
+                    new_limit.get("value", -1) < old_limit.get("value", 0) - .01):
+                newly_blocked.append("손잡이 변경으로 기존 문 열림 경로·유효 통과 폭이 줄어요")
+        if newly_blocked:
+            raise self._invalid("마감 적용 불가: " + "; ".join(dict.fromkeys(newly_blocked)))
+        # Rejudging may refresh unrelated assembly bookkeeping. It is not this edit's state.
+        unchanged = {x["placement_id"]: x for x in before["scene_state"]["placements"]}
+        for i, x in enumerate(p["scene_state"]["placements"]):
+            if x["placement_id"] not in ids and x.get("in_cab") not in ids:
+                p["scene_state"]["placements"][i] = copy.deepcopy(unchanged[x["placement_id"]])
+        return now
+
+    def assembly_palette(self, pid: str, palette_id: str | None = None, *, profile_id=None, zone_id=None, expected_version=None) -> dict:
         """마감 조합을 설계안에 한 번에 입힌다. 장 위치·치수·부재·판정은 그대로, 마감만 바뀐다 (되돌리기 가능)."""
+        if bool(palette_id) == bool(profile_id):
+            raise self._invalid("마감 조합 또는 디자인 프로필 하나만 선택해 주세요")
+        if profile_id:
+            if not zone_id:
+                raise self._invalid("마감을 바꿀 주방 영역을 선택해 주세요")
+            room, p0 = self.get_room(pid), self.get_project(pid)
+            if expected_version is not None and expected_version != p0.get("version"):
+                raise self._invalid("프로젝트 조건이 바뀌었어요. 새로 확인해 주세요")
+            zone = self._selected_kitchen_zone(p0, zone_id)
+            p = copy.deepcopy(p0)
+            counts, ids = self._asm_apply_profile(p, profile_id, zone)
+            assessment = self._profile_rejudge(room, p0, p, zone, ids)
+            latest = self.get_project(pid)
+            if (latest["version"] != p0["version"] or
+                    self._selected_kitchen_zone(latest, zone_id) != zone or self.get_room(pid) != room):
+                raise self._invalid("영역·집 조건이 바뀌었어요. 새로 확인해 주세요")
+            notes = ["선택한 영역의 장 마감을 바꿨어요"]
+            if assessment["installation"]["status"] == "check":
+                notes.append("설치 확인 필요 항목은 그대로 남아 있어요")
+            out = self._asm_commit(pid, room, p0, p, self._asm(p), True, notes)
+            out["assembly_result"].update(design_profile_id=profile_id, assessment=assessment)
+            out["palette_counts"] = counts
+            return out
         try:
             pal = kitchen_palette.get(palette_id)
         except ValueError as e:
@@ -393,7 +566,7 @@ class AsmEditMixin:
         out["palette_counts"] = counts
         return out
 
-    def _asm_apply_palette(self, p: dict, pal: dict, placement_ids=None) -> dict[str, int]:
+    def _asm_apply_palette(self, p: dict, pal: dict, placement_ids=None, preserve_handles=None) -> dict[str, int]:
         """그룹별로 마감을 입힌다: 상부·하부·키큰장은 설계안 줄의 장, 섬은 asm.island 장. 그룹에 장이 없으면 0으로 건너뛴다.
         counter는 하부장 상판, island_counter는 섬 상판으로 간다. 팔레트에 없는 accent는 지운다.
         placement_ids: 이 장들만 (레퍼런스가 벽 하나만 다시 만들 때). 돌려줌: 그룹별 바꾼 장 수."""
@@ -417,7 +590,10 @@ class AsmEditMixin:
         counts = {}
         for g in kitchen_palette.CAB_GROUPS:
             fin = {**(groups.get(g) or {}), **(tops.get(g) or {})}
-            counts[g] = self._asm_set_finish(p, fin, members[g], drop=("accent",)) if fin and members[g] else 0
+            counts[g] = 0
+            for i in members[g] if fin else []:
+                selected = {**fin, "handle": preserve_handles[i]} if preserve_handles and i in preserve_handles else fin
+                counts[g] += self._asm_set_finish(p, selected, [i], drop=("accent",))
         glass = (groups.get("glass") or {}).get("glass")
         counts["glass"] = 0
         if glass:
@@ -426,7 +602,14 @@ class AsmEditMixin:
                 if "glass" in by[i]["cab"]:
                     by[i]["cab"]["glass"] = glass
                     counts["glass"] += 1
-        asm["palette_id"] = pal["palette_id"]
+        if pal.get("palette_id"):
+            asm["palette_id"] = pal["palette_id"]
+        else:
+            asm.pop("palette_id", None)
+        asm.pop("design_profile_id", None)
+        asm.pop("design_profile_zone_id", None)
+        if preserve_handles is None:
+            asm.pop("design_profiles_by_zone", None)
         return counts
 
     def _cab_set_finish(self, p: dict, ids, finish: dict, drop: tuple = ()) -> int:

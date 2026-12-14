@@ -35,6 +35,8 @@ def validate(p: dict) -> dict:
         raise ValueError(f"디자인 프로필 {pid}: {msg}")
     if not pid or p.get("room") != "kitchen":
         fail("profile_id와 room(kitchen)이 필요해요")
+    if "ready_for_preview" in p and not isinstance(p["ready_for_preview"], bool):
+        fail("ready_for_preview는 참/거짓이어야 해요")
     if not p.get("tags") or (unknown := set(p["tags"]) - set(TAGS)):
         fail(f"모르는 꼬리표예요 {sorted(unknown) if p.get('tags') else '(없음)'}")
     if p.get("palette_id"):
@@ -90,9 +92,14 @@ def rank(words: list[str], limit: int = 3) -> list[dict]:
     """말과 맞는 프로필을 가까운 순으로 limit개까지. 맞는 것이 없으면 빈 목록 (짐작으로 내놓지 않는다).
     순서: 말한 색이 맞는 수 → 맞은 꼬리표 수 → 말하지 않은 색이 적은 것 → 목록 순서."""
     want = tags_for(words)
+    requested_colors = set(want) & set(COLORS)
     scored = []
     for n, p in enumerate(profiles()):
+        if p.get("ready_for_preview") is False:
+            continue
         matched = [t for t in want if t in p["tags"]]
+        if requested_colors and not requested_colors.intersection(matched):
+            continue  # 해당 색이 없으면 분위기만 맞는 다른 색으로 채우지 않는다
         if matched:
             color = sum(t in COLORS for t in matched)
             extra = sum(t in COLORS and t not in want for t in p["tags"])

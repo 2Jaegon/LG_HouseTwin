@@ -1631,13 +1631,16 @@ export async function customer(pid) {
       initialZone:()=>comparisonZone(homeInfo?.profile,zones), zones: () => zones,
       hauni: opts.hauni ? hauniDraft : null,
       applied: () => remember({ kind: "asmUndo" }), // 하우니와 설계하기 '이 안 적용': 되돌리기 한 번에 적용 전 주방으로 (서버 asm_history)
+      assemblyHistory:()=>({undo:undoStack.at(-1)?.kind==='asmUndo',redo:redoStack.at(-1)?.kind==='asmRedo'}),
+      assemblyTravel:redo=>travel(redo?redoStack:undoStack,redo?undoStack:redoStack,redo?'다시 적용했어요':'되돌렸어요',true)(),
       builtIn: (sku) => ["built_in", "built_in_look"].includes(prodOf(sku)?.install_type), // 빌트인·빌트인 핏만 맞춤장에 넣는다
       placed: () => (realState || project.scene_state).placements,
       currentScene:()=>project.scene_state,
+      version:()=>project.version,
       preview: (ss) => { project.scene_state = ss; draw(); },
       restore: (end) => { if (realState) project.scene_state = realState; draw(); if (end) endRun(); },
       // 모듈 하나를 놓거나 저장할 때마다: 저장된 장면을 원래 장면으로 삼는다 (취소해도 이미 놓은 것은 남는다)
-      saved: (resp) => { realState = resp.scene_state; project.scene_state = resp.scene_state; document.dispatchEvent(new Event("lgb:changed")); },
+      saved: (resp) => { realState = resp.scene_state; project.scene_state = resp.scene_state; if(Number.isInteger(resp.version))project.version=resp.version;document.dispatchEvent(new Event("lgb:changed")); },
       runs: () => (realState || project.scene_state).cab_runs || [],
       assembly: () => (realState || project.scene_state).kitchen_assembly || null,
       confirmed: async (_resp, msg) => {
@@ -2427,7 +2430,7 @@ export async function customer(pid) {
     }
     if (step.kind === "asmUndo" || step.kind === "asmRedo") { // 하우니 안 적용: 서버에 남긴 그 전 주방으로 한 번에 (치운 장까지)
       const redo = step.kind === "asmRedo";
-      const ok = await post(`/api/projects/${pid}/assembly/${redo ? "redo" : "undo"}`, {}).then(() => true, () => false);
+      const ok = await post(`/api/projects/${pid}/assembly/${redo ? "redo" : "undo"}`, {}).then(r=>{runEd?.assemblyRestored?.(r);return true;}, () => false);
       return ok ? { kind: redo ? "asmUndo" : "asmRedo" } : null;
     }
     const id = liveId(step.id);
@@ -2533,13 +2536,16 @@ export async function customer(pid) {
     const h = runEd?.hist?.(); // 벽면 맞춤가구 편집 중에는 편집기 안의 되돌리기를 쓴다
     undoBtn.disabled = h ? !h.undo : !undoStack.length; redoBtn.disabled = h ? !h.redo : !redoStack.length;
   };
-  const travel = (from, to, msg) => guard(async () => {
-    if (runEd) { if (from === undoStack) runEd.undo(); else runEd.redo(); return; }
-    const step = from.pop();
+  const travel = (from, to, msg, fromAssemblyEditor=false) => guard(async () => {
+    if (runEd&&!fromAssemblyEditor) { if (from === undoStack) runEd.undo(); else runEd.redo(); return; }
+    if(fromAssemblyEditor&&from.at(-1)?.kind!==(from===undoStack?'asmUndo':'asmRedo'))return;
+    const step = fromAssemblyEditor?from.at(-1):from.pop();
     syncUndo();
     if (!step) return;
     viewer.cancelHold(); selBad = null; selAsk = null; dropNudge();
     const back = await applyStep(step);
+    if(fromAssemblyEditor&&!back){toast('장 마감을 복원하지 못했어요. 다시 시도해 주세요',true);return false;}
+    if(fromAssemblyEditor)from.pop();
     if (back) { to.push(back); if (to.length > UNDO_MAX) to.shift(); }
     syncUndo();
     toast(msg);

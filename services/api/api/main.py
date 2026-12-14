@@ -1475,6 +1475,7 @@ class CandSpecIn(BaseModel):
     scope: Optional[Literal["kitchen", "wall"]] = None  # 범위 → 벽 → 가전 흐름: 쓰는 벽의 세트만 바꾸고 범위를 같이 저장
     reference: Optional[dict] = None
     reference_id: Optional[str] = Field(None, min_length=1, max_length=40)
+    design_profile_id: Optional[str] = Field(None, min_length=1, max_length=60)
     reference_revision: Optional[str] = Field(None, min_length=1, max_length=64)
     clear_objects: list[str] = Field(default_factory=list, max_length=100)  # 적용할 때 숨길 스캔 가구 (주방 영역 '치우기')
     # 주방 영역 (배치안 카드가 그대로 돌려보냄). 서버는 이 값을 믿지 않고 저장된 주방 영역으로 다시 계산한다
@@ -1622,7 +1623,16 @@ class AsmFinishIn(BaseModel):
 
 class AsmPaletteIn(BaseModel):
     model_config = {"extra": "forbid"}
-    palette_id: str = Field(max_length=60)
+    palette_id: Optional[str] = Field(None, min_length=1, max_length=60)
+    profile_id: Optional[str] = Field(None, min_length=1, max_length=60)
+    zone_id: Optional[str] = Field(None, min_length=1, max_length=40)
+    expected_version: Optional[int] = Field(None, ge=0)
+
+
+class DesignProfilesIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    zone_id: str = Field(min_length=1, max_length=40)
+    words: list[Annotated[str, Field(min_length=1, max_length=200)]] = Field(default_factory=list, max_length=20)
 
 
 class RefApplyIn(BaseModel):
@@ -1699,7 +1709,13 @@ def list_kitchen_palettes(s: Service = S):
 
 @app.post("/api/projects/{pid}/assembly/palette")
 def asm_palette(pid: str, body: AsmPaletteIn, s: Service = S):
-    return s.assembly_palette(pid, body.palette_id)
+    return s.assembly_palette(pid, body.palette_id, profile_id=body.profile_id,
+                              zone_id=body.zone_id, expected_version=body.expected_version)
+
+
+@app.post("/api/projects/{pid}/design-profiles")
+def project_design_profiles(pid: str, body: DesignProfilesIn, s: Service = S):
+    return s.design_profiles(pid, body.zone_id, body.words)
 
 
 @app.post("/api/projects/{pid}/assembly/undo")
