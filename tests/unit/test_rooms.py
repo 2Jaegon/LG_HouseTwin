@@ -158,6 +158,18 @@ def test_closet_strip_is_not_a_room():
     assert not is_nook({"polygon": [[0, 0], [1.2, 0], [1.2, 5], [0, 5]], "area_m2": 6.0})        # 복도
 
 
+def test_closet_cell_marked_on_plan_is_not_a_room_even_if_a_bit_wide():
+    """집도면 오른쪽 침실 옆 붙박이장 칸은 벽 사이 폭이 0.94 m라 좁은 칸 기준을 넘는다 (지예 2026-12-14: 붙박이장이 영역으로 잡힘).
+    도면 읽기가 붙박이장 칸에 '붙박이장' 이름을 붙여 두니, 그 이름이 있으면 폭과 상관없이 방이 아니다."""
+    from worker.rooms import is_nook
+    closet = {"polygon": [[18.92, 9.07], [19.86, 9.07], [19.86, 13.49], [18.92, 13.49]], "area_m2": 4.155}
+    assert not is_nook(closet)  # 폭만 보면 방
+    assert is_nook(closet, [W(text="붙박이장", at=(19.39, 11.28))])
+    assert not is_nook(closet, [W(text="붙박이장", at=(17, 11))])  # 다른 칸 이름
+    bedroom = {"polygon": [[14.7, 9.07], [18.92, 9.07], [18.92, 13.49], [14.7, 13.49]], "area_m2": 18.652}
+    assert not is_nook(bedroom, [W(text="침실", at=(16.8, 11.3))])
+
+
 def test_thin_strip_outside_balcony_is_not_a_room():
     from worker.rooms import is_nook
     assert is_nook({"polygon": [[0, 0], [6, 0], [6, 0.3], [0, 0.3]], "area_m2": 1.8})

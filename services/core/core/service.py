@@ -1396,7 +1396,7 @@ class Service(RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin
         try:
             room = self._standing(self.get_room(pid), p)
             cells, sides = find_rooms(room.walls)
-            fixes = auto_zone_fixes(zones, cells, room.labels, {c["room_id"] for c in cells if is_nook(c)},
+            fixes = auto_zone_fixes(zones, cells, room.labels, {c["room_id"] for c in cells if is_nook(c, room.labels)},
                                     balconies(cells, sides, room.walls, room.openings))
         except Exception:  # 벽이 열린 스캔 등은 칸을 못 나눈다
             return False
@@ -1552,7 +1552,7 @@ class Service(RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin
             if prod and x.get("center_xz"):
                 things.append((prod.category, tuple(x["center_xz"])))
         rooms, sides = find_rooms(room.walls)
-        rooms = [r for r in rooms if not is_nook(r)]
+        rooms = [r for r in rooms if not is_nook(r, room.labels)]
         keep = {r["room_id"] for r in rooms}
         sides = {w: {k: [g for g in segs if g[2] in keep] for k, segs in s.items()} for w, s in sides.items()}
         named = name_rooms(rooms, things, room.labels, balconies(rooms, sides, room.walls, room.openings))
@@ -1569,7 +1569,7 @@ class Service(RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin
         try:
             things = [(o.category, (o.position[0], o.position[2])) for o in room.objects]
             cells, sides = find_rooms(room.walls)
-            cells = [r for r in cells if not is_nook(r)]
+            cells = [r for r in cells if not is_nook(r, room.labels)]
             named = name_rooms(cells, things, room.labels, balconies(cells, sides, room.walls, room.openings))
             sinks = [(o.object_id, (o.position[0], o.position[2])) for o in room.objects if o.category == "sink"]
             return bath_sinks(sinks, named, self.list_zones(pid), things)
