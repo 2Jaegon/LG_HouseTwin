@@ -610,6 +610,23 @@ class LayoutMixin:
             return res["issues"], res, None, None, spec
         if res["blocking"]:
             return [{"code": "blocked", "level": "no", "label": x} for x in res["blocking"]], res, None, None, spec
+        if spec.get("design_profile_id"):
+            from .service import Invalid
+            if selected is None:
+                return [{"code": "design_profile_scope", "level": "no", "label": "프로필을 적용할 주방 영역을 선택해 주세요"}], res, None, None, spec
+            unpainted = copy.deepcopy(q)
+            try:
+                owned_ids = {x["placement_id"] for x in self._candidate_placements(q, spec) if x.get("cab")}
+                _, profile_ids = self._asm_apply_profile(q, spec["design_profile_id"], selected, owned_ids)
+                res["assessment"] = self._profile_rejudge(room, unpainted, q, selected, profile_ids)
+                res["design_profile_id"] = spec["design_profile_id"]
+                latest = self.get_project(p0["project_id"])
+                if (latest["version"] != p0["version"] or
+                        self._selected_kitchen_zone(latest, selected["zone_id"]) != selected or
+                        self.get_room(p0["project_id"]) != room):
+                    raise self._invalid("영역·집 조건이 바뀌었어요. 배치안을 다시 확인해 주세요")
+            except Invalid as e:
+                return [{"code": "design_profile_blocked", "level": "no", "label": str(e)}], res, None, None, spec
         if selected:
             from .service_area_design import zone_scene_issues
             if spec.get("area_finishes"):

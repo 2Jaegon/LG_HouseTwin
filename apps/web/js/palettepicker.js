@@ -13,10 +13,11 @@ function finishIndex(finishes) {
   return out;
 }
 
-function swatches(pal, index) {
+function swatches(pal, index, labels=false) {
   return Object.entries(GROUP_KO).map(([g, ko]) => {
     const fid = pal.groups?.[g]?.front || pal.groups?.[g]?.top, f = fid && index[fid];
-    return f?.hex ? `<span class="pal-sw k-${esc(f.kind)}" title="${esc(ko)} · ${esc(f.label)}" style="--sw:${esc(f.hex)}"><i></i></span>` : '';
+    const sw=f?.hex ? `<span class="pal-sw k-${esc(f.kind)}" title="${esc(ko)} · ${esc(f.label)}" style="--sw:${esc(f.hex)}"><i></i></span>` : '';
+    return sw&&labels?`<span class="dp-part">${sw}<small>${esc(ko)}</small></span>`:sw;
   }).join('');
 }
 
@@ -41,4 +42,15 @@ export function paletteCardsHtml(palettes, currentId, finishes) {
 
 export function wirePalettePicker(root, {apply} = {}) {
   root.querySelectorAll('[data-pal]').forEach(b => b.addEventListener('click', () => apply?.(b.dataset.pal)));
+}
+
+/** 고객 카드에는 자체 마감 견본만 쓴다. 레퍼런스 사진·출처·관찰 원문은 렌더하지 않는다. */
+export function profileCardsHtml(profiles,currentId,finishes){
+  const index=finishIndex(finishes);
+  const cards=list(profiles).filter(p=>p?.profile_id&&p.ready_for_preview!==false).map(p=>{
+    const on=p.profile_id===currentId;
+    const required=list(p.scope_constraints?.requires_any_visible_groups).map(g=>GROUP_KO[g]).filter(Boolean);
+    return `<div class="pal-card${on?' on':''}"><button type="button" class="pal-pick" data-design-profile="${esc(p.profile_id)}" aria-pressed="${on}"><span class="pal-sws dp-sws">${swatches(p,index,true)}</span><b>${esc(p.label)}</b></button>${required.length?`<p class="hint-sm">${esc(required.join(' 또는 '))}이 있는 배치에서 적용할 수 있어요.</p>`:''}</div>`;
+  }).join('');
+  return `<div class="pal-list" role="group" aria-label="색·마감 프로필">${cards}</div>${cards?'<p class="hint-sm">색은 자체 마감 견본의 근사예요. 적용할 때 설치·통로·문 열림을 다시 확인해요.</p>':''}`;
 }
