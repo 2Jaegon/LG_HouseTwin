@@ -13,7 +13,8 @@ export async function loadRecommendations(fs,api,pid,{profile,current=()=>true,c
   try {
     const r=await api(`/api/projects/${encodeURIComponent(pid)}/assembly/recommendations`,{method:'POST',body:JSON.stringify(recommendationRequest(fs))});
     if(seq!==fs.recommendation_seq||key!==recommendationKey(fs,profile)||!current())return;
-    fs.planning_context=r.planning_context||{};fs.recommendations=Array.isArray(r.recommendations)?r.recommendations:[];fs.recommendation_revision=r.revision;
+    const seen=new Set();
+    fs.planning_context=r.planning_context||{};fs.recommendations=(Array.isArray(r.recommendations)?r.recommendations:[]).filter(row=>typeof row?.sku==='string'&&!seen.has(row.sku)&&seen.add(row.sku));fs.recommendation_revision=r.revision;
     context?.(fs.planning_context);
   } catch(e) {if(seq===fs.recommendation_seq&&current())fs.recommendationError=e.message||'추천 정보를 읽지 못했어요';}
   finally {if(seq===fs.recommendation_seq){fs.recommendationsLoading=false;changed?.();}}

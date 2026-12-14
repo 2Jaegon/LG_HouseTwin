@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
 import * as draft from '../../apps/web/js/designdraft.js';
 import {newFlow} from '../../apps/web/js/planflow.js';
 import {areaChatQuestion,areaChatChoices,selectDesignZone} from '../../apps/web/js/areadesign.js';
@@ -36,4 +38,43 @@ test('같은 요청과 중복 추천 행은 선택 가전·추천 목록을 중�
 });
 test('이전 영역의 늦은 결과는 새 영역이나 기존 선택을 덮지 않는다',async()=>{
  const f=fresh();let done;const pending=loadRecommendations(f,()=>new Promise(r=>{done=r;}),'p');selectDesignZone(f,living);done({recommendations:[{sku:'D'}]});await pending;assert.equal(f.zone.zone_id,'l');assert.deepEqual(f.recommendations,[]);assert.deepEqual(f.skus,[]);
+});
+function actual(file,name,env){const s=fs.readFileSync(new URL(`../../apps/web/js/${file}.js`,import.meta.url),'utf8'),a=s.indexOf(`\n  const ${name} =`)+1,b=s.indexOf('\n  };',a);assert.ok(a>0&&b>a,`${name} entry point`);return vm.runInNewContext(`(()=>{${s.slice(a,b+5)};return ${name};})()`,env);}
+test('추천 열기는 같은 초안을 유지하고 왼쪽 상품 영역을 한 번에 연다',()=>{
+ const f=fresh();f.skus=['R'];f.no_appliances=true;f.pickMode='keep';let scrolls=0,renders=0;
+ const open=actual('wallrun','openAppliances',{st:{flow:f,writing:false},closed:false,locationReady:()=>true,chooseApplianceMode:draft.chooseApplianceMode,touch:draft.touch,flowOff(){},render(){renders++;},mount:{querySelector:()=>({scrollIntoView(){scrolls++;}})}});
+ assert.equal(open('recommend'),true);assert.equal(scrolls,1);assert.equal(renders,1);assert.equal(f.pickMode,'recommend');assert.equal(f.no_appliances,false);assert.deepEqual(f.skus,['R']);assert.deepEqual(f.existing,{old:{sku:'OLD',mode:'keep'}});
+});
+test('좁은 화면의 추천 열기와 채팅 복귀는 기존 보기 전환을 공유한다',()=>{
+ const views=[];const show=actual('remodel','showHauniAppliances',{runEd:{openAppliances:mode=>mode==='recommend'},setHauniView:view=>views.push(view)});
+ assert.equal(show('recommend'),true);assert.deepEqual(views,['mine']);assert.equal(show('manual'),false);assert.deepEqual(views,['mine']);
+ const buttons=['mine','chat'].map(v=>({dataset:{hdView:v},setAttribute(k,v){this[k]=v;}}));let chat=false,opened=0;
+ const change=actual('remodel','setHauniView',{studio:{classList:{toggle:(k,v)=>chat=v}},document:{querySelectorAll:()=>buttons},openBot(){opened++;}});
+ change('mine');assert.equal(chat,false);change('chat');assert.equal(chat,true);assert.equal(opened,1);assert.equal(buttons[1]['aria-pressed'],'true');assert.equal(buttons[0]['aria-pressed'],'false');
+});
+test('assist 요청 실패는 현재 선택을 보존하고 같은 영역에서만 재시도를 허용한다',async()=>{
+ const f=fresh();f.skus=['R'];const wait={innerHTML:'',insertAdjacentHTML(_where,s){this.innerHTML+=s;},querySelector:()=>({})};
+ const editor={hauni:()=>true,draftRev:()=>0,regionToken:()=>f.zone.zone_id,designSummary:()=>draft.designSummary(f)};
+ let calls=0;const e={pid:'p',botForm:{dataset:{}},bot:{classList:{add(){},remove(){}}},say:()=>wait,esc:String,DOTS:'...',document:{getElementById:()=>null},runEd:editor,syncHauniPrompt(){},kit:{active:()=>false},post:async()=>{calls++;throw Error('request failed');},botLog:{scrollTop:0,scrollHeight:0}};
+ await actual('remodel','ask',e)('새 가전을 추천해 줘');assert.equal(calls,1);assert.match(wait.innerHTML,/data-hd-retry/);assert.match(wait.innerHTML,/기존 선택/);assert.deepEqual(f.skus,['R']);assert.equal(f.zone.zone_id,'k');
+});
+test('상세는 알려진 설치 치수만 표시하고 미확인 조건을 적합으로 바꾸지 않는다',()=>{
+ const f=fresh();f.detail='D';f.recommendations=[{sku:'D',status:'check'}];const html=draft.designPanelHtml(f,{...h,info:s=>({...products[s],required_space_mm:{w:600,h:820,d:null},clearance_mm:{back:10}})});
+ assert.match(html,/식기세척기 D/);assert.match(html,/600 × 815 × 600 mm/);assert.match(html,/높이 820 mm/);assert.match(html,/뒤 10 mm/);assert.match(html,/설치 조건 확인 필요/);assert.doesNotMatch(html,/치수 기준 설치 가능/);assert.deepEqual(f.skus,[]);
+});
+test('늦은 추천 패치는 같은 영역에서 최근 고른 기존 유지·가전 없이 모드를 되돌리지 않는다',()=>{
+ for(const mode of ['keep','none']){const f=fresh(),rev=f.draftRev;f.pickMode=mode;f.no_appliances=true;draft.touch(f,'pickMode');
+  draft.applyPatch(f,{no_appliances:false,recommend:true},rev,h);assert.equal(f.no_appliances,true);assert.equal(f.pickMode,mode);
+ }
+});
+test('모바일 추천 구간은 내 설계가 표시된 프레임에서 스크롤한다',()=>{
+ const f=fresh();let frame,visible=false,scrolled=false;
+ const open=actual('wallrun','openAppliances',{st:{flow:f,writing:false},closed:false,locationReady:()=>true,chooseApplianceMode:draft.chooseApplianceMode,touch:draft.touch,flowOff(){},render(){},requestAnimationFrame:fn=>{frame=fn;},mount:{querySelector:()=>({scrollIntoView(){assert.equal(visible,true);scrolled=true;}})}});
+ open('recommend');visible=true;frame?.();assert.equal(scrolled,true);
+});
+test('이전 영역의 응답 버튼은 새 영역에 기존 가전 유지 요청을 보내지 않는다',async()=>{
+ const f=fresh(),button={dataset:{hdSay:'0'}};let calls=0;const wait={innerHTML:'',querySelectorAll:()=>[button],querySelector:()=>({remove(){}})};
+ const editor={hauni:()=>true,draftRev:()=>0,regionToken:()=>f.zone.zone_id,designSummary:()=>draft.designSummary(f),applyPatch:()=>({kept:[],actions:[]}),asked(){}};
+ const e={pid:'p',botForm:{dataset:{}},bot:{classList:{add(){},remove(){}}},say:()=>wait,esc:String,DOTS:'...',document:{getElementById:()=>null},runEd:editor,syncHauniPrompt(){},kit:{active:()=>false},post:async()=>{calls++;return {type:'design_draft',message:'선택',patch:{},ask:{key:'appliances',choices:[{label:'기존 가전 유지',say:'기존 가전을 유지할게요'}]}};},zones:[],botLog:{scrollTop:0,scrollHeight:0},toast(){}};
+ await actual('remodel','ask',e)('좋아');selectDesignZone(f,living);button.onclick();await new Promise(r=>setImmediate(r));assert.equal(calls,1);
 });

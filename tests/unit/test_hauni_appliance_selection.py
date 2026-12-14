@@ -53,3 +53,27 @@ def test_request_does_not_remove_existing_or_already_selected_appliances():
     assert first["ask"]["key"] == "appliance_selection"
     assert not first["patch"].get("skus") and not first["patch"].get("existing")
     assert draft == before
+
+
+@pytest.mark.parametrize("text", ["냉장고는 빼고 식기세척기 추천해 줘", "기존 냉장고는 유지하고 식기세척기 추천해 줘"])
+def test_keep_or_excluded_category_is_not_reintroduced(text):
+    for reader in (None, lambda *args: {"categories": ["dishwasher"], "recommend": True}):
+        got = read_design_turn(text, kitchen_draft(), reader=reader)
+        assert got["patch"]["categories"] == ["dishwasher"]
+        assert "냉장고부터" not in got["message"]
+
+
+def test_explicit_model_addition_does_not_restart_recommendation_selection():
+    got = read_design_turn("DEE6BGE 추가해 줘", kitchen_draft(), reader=lambda *args: {"skus": ["DEE6BGE"]})
+    assert got["patch"]["skus"] == ["DEE6BGE"]
+    assert got["patch"]["no_appliances"] is False
+    assert not got["patch"].get("recommend")
+    assert got["ask"]["key"] not in ("appliances", "appliance_selection")
+
+
+def test_keep_wine_fridge_does_not_cancel_regular_fridge_recommendation():
+    text = "냉장고는 새로 추천해 주고 와인냉장고는 그대로 둘게"
+    for reader in (None, lambda *args: {"categories": ["refrigerator"], "recommend": True}):
+        got = read_design_turn(text, kitchen_draft(), reader=reader)
+        assert got["patch"]["categories"] == ["refrigerator"]
+        assert got["ask"]["key"] == "appliance_selection"
