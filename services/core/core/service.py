@@ -1242,25 +1242,31 @@ class Service(RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin
     ZONE_CLIPS_N = 10  # 되돌리기로 겹침 정리를 풀 수 있는 최근 영역 수
 
     def _give_way(self, p: dict, room, new: dict, among: list[dict] | None = None) -> dict | None:
-        """새 영역이 겹친 기존 영역(among, 없으면 나머지 전부)에서 그 자리를 뗀다 (새로 그리거나 고친 것이 차지).
-        남은 곳은 '기타' 영역(조각이 여럿이면 여럿), 다 덮인 영역은 지우고 거기 놓인 제품은 새 영역으로 옮긴다.
+        """새 영역이 겹친 기존 영역(among, 없으면 나머지 전부)에서 겹친 자리만 뗀다 (새로 그리거나 고친 것이 차지).
+        남은 곳은 원래 이름 그대로인데, 같은 용도(거실 위에 거실)이거나 절반 넘게 덮였으면 '기타'가 된다 (조각이 여럿이면 여럿).
+        벽 두께·격자 오차처럼 얇게(30 cm 미만) 걸친 것은 늘 원래 이름 그대로. 다 덮인 영역은 지우고 거기 놓인 제품은 새 영역으로 옮긴다.
         p의 제품만 고치고 저장은 부른 쪽이 한다. 되돌리기 기록을 돌려준다 (바뀐 게 없으면 None)"""
         from recommender.fit import zone_walls
-        from .zone_clip import leftover
+        from .kitchen_area import poly_area
+        from .zone_clip import MIN_SIDE_M, clip
         pid, nid = p["project_id"], new["zone_id"]
         rec = {"changed": [], "removed": [], "added": [], "moved": {}}
 
-        def other(z, poly):
-            zz = Zone(zone_id=z["zone_id"], purpose="other", polygon_m=poly)
-            return {**z, "purpose": "other", "name": "기타", "polygon_m": zz.polygon_m, "wall_ids": [],
+        def piece(z, poly, keep):
+            purpose, name = (z["purpose"], z.get("name")) if keep else ("other", "기타")
+            zz = Zone(zone_id=z["zone_id"], purpose=purpose, polygon_m=poly)
+            return {**z, "purpose": purpose, "name": name, "polygon_m": zz.polygon_m, "wall_ids": [],
                     "auto_wall_ids": [w.wall_id for w in zone_walls(room, zz, self.fit_cfg)]}
 
         for z in self.db.list("zone", parent=pid) if among is None else among:
             if z["zone_id"] == nid or len(z.get("polygon_m") or []) < 3:
                 continue
-            rest = leftover(z["polygon_m"], new["polygon_m"])
-            if rest is None:
+            cut = clip(z["polygon_m"], new["polygon_m"])
+            if cut is None:
                 continue
+            rest = cut["pieces"]
+            keep = cut["thick"] < MIN_SIDE_M or (z.get("purpose") != new.get("purpose")
+                                                 and cut["area"] < 0.5 * poly_area(z["polygon_m"]))
             if not rest:
                 rec["removed"].append(z)
                 self.db.delete("zone", z["zone_id"])
@@ -1270,10 +1276,10 @@ class Service(RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin
                         x["zone_id"] = nid
                 continue
             rec["changed"].append(z)
-            self.db.put("zone", z["zone_id"], other(z, rest[0]), parent=pid)
+            self.db.put("zone", z["zone_id"], piece(z, rest[0], keep), parent=pid)
             for poly in rest[1:]:
                 aid = self.db.next_id("z")
-                self.db.put("zone", aid, other({**z, "zone_id": aid}, poly), parent=pid)
+                self.db.put("zone", aid, piece({**z, "zone_id": aid}, poly, keep), parent=pid)
                 rec["added"].append(aid)
         return rec if rec["changed"] or rec["removed"] else None
 
@@ -1354,8 +1360,9 @@ class Service(RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin
             return []
         if len(rooms) < 2:
             return []
+        from worker.rooms import reading_order
         out = []
-        for r in rooms:
+        for r in [rooms[i] for i in reading_order([r["polygon"] for r in rooms])]:  # 번호가 오른쪽 위부터 이어지게 그 차례로 만든다
             kinds = purposes_of_name(r["name"])
             if not kinds or len(r["polygon"]) < 3:
                 continue
@@ -1384,8 +1391,40 @@ class Service(RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin
             seen[pid] = key
             if self._tidy_auto_zones(pid, p, zones):
                 zones = self.db.list("zone", parent=pid)
-                seen[pid] = tuple((z["zone_id"], z.get("name"), len(z.get("polygon_m") or [])) for z in zones)
+            if self._number_zones(pid, zones):
+                zones = self.db.list("zone", parent=pid)
+            seen[pid] = tuple((z["zone_id"], z.get("name"), len(z.get("polygon_m") or [])) for z in zones)
         return zones
+
+    NUMBERED_PURPOSES = ("bedroom", "room", "bathroom")
+
+    def _number_zones(self, pid: str, zones: list[dict]) -> bool:
+        """침실·방·욕실이 둘 이상이면 이름 뒤에 번호 (침실 1, 침실 2 …). 차례는 만든 차례(영역 번호)라서
+        나중에 더한 것은 다음 번호, 앞 번호를 지우면 뒤 번호가 당겨진다. 사람이 붙인 이름(아이방 등)은 건드리지 않는다.
+        거실·주방처럼 집에 하나인 곳은 겹친 영역에 잘려 조각이 둘이 되어도 번호를 달지 않는다.
+        처음 도면으로 만든 영역은 zones_from_rooms가 오른쪽 위부터 만든다. 바꾼 게 있으면 True"""
+        from recommender.areas import PURPOSES
+        NUMBERED_PURPOSES = self.NUMBERED_PURPOSES
+
+        def auto(z):
+            label = PURPOSES.get(z.get("purpose"))
+            name = (z.get("name") or "").strip()
+            return z.get("purpose") in NUMBERED_PURPOSES and (
+                name in ("", z["purpose"]) or re.fullmatch(re.escape(label) + r"\s*\d*", name))
+
+        groups: dict[str, list[dict]] = {}
+        for z in sorted(zones, key=lambda z: int(re.sub(r"\D", "", z["zone_id"]) or 0)):
+            if auto(z):
+                groups.setdefault(z["purpose"], []).append(z)
+        changed = False
+        for purpose, zs in groups.items():
+            label = PURPOSES[purpose]
+            for n, z in enumerate(zs, 1):
+                want = f"{label} {n}" if len(zs) > 1 else label
+                if z.get("name") != want:
+                    self.db.put("zone", z["zone_id"], {**z, "name": want}, parent=pid)
+                    changed = True
+        return changed
 
     def _tidy_auto_zones(self, pid: str, p: dict, zones: list[dict]) -> bool:
         """도면 방 이름으로 미리 만든 예전 영역 바로잡기 (worker.rooms.auto_zone_fixes): 붙박이장·좁은 칸의 '방'은 지우고(되돌리기로 살림),
@@ -1396,7 +1435,7 @@ class Service(RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin
         try:
             room = self._standing(self.get_room(pid), p)
             cells, sides = find_rooms(room.walls)
-            fixes = auto_zone_fixes(zones, cells, room.labels, {c["room_id"] for c in cells if is_nook(c)},
+            fixes = auto_zone_fixes(zones, cells, room.labels, {c["room_id"] for c in cells if is_nook(c, room.labels)},
                                     balconies(cells, sides, room.walls, room.openings))
         except Exception:  # 벽이 열린 스캔 등은 칸을 못 나눈다
             return False
@@ -1552,7 +1591,7 @@ class Service(RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin
             if prod and x.get("center_xz"):
                 things.append((prod.category, tuple(x["center_xz"])))
         rooms, sides = find_rooms(room.walls)
-        rooms = [r for r in rooms if not is_nook(r)]
+        rooms = [r for r in rooms if not is_nook(r, room.labels)]
         keep = {r["room_id"] for r in rooms}
         sides = {w: {k: [g for g in segs if g[2] in keep] for k, segs in s.items()} for w, s in sides.items()}
         named = name_rooms(rooms, things, room.labels, balconies(rooms, sides, room.walls, room.openings))
@@ -1569,7 +1608,7 @@ class Service(RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin
         try:
             things = [(o.category, (o.position[0], o.position[2])) for o in room.objects]
             cells, sides = find_rooms(room.walls)
-            cells = [r for r in cells if not is_nook(r)]
+            cells = [r for r in cells if not is_nook(r, room.labels)]
             named = name_rooms(cells, things, room.labels, balconies(cells, sides, room.walls, room.openings))
             sinks = [(o.object_id, (o.position[0], o.position[2])) for o in room.objects if o.category == "sink"]
             return bath_sinks(sinks, named, self.list_zones(pid), things)

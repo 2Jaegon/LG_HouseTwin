@@ -263,3 +263,23 @@ def test_merged_walls_stand_at_the_tallest_scanned_wall_unless_it_is_an_outlier(
     _reader(client, _whole_plan())
     client.post(f"/api/projects/{pid}/floorplan", files={"file": ("도면.png", PNG_1PX, "image/png")})
     assert {w["scanned"]["height_m"] for w in _room(client, pid)["walls"]} == {ceiling}
+
+
+def test_closet_cell_on_a_plan_only_home_is_not_a_room(client):
+    """도면만으로 만든 집: 침실 옆 붙박이장 칸(벽 사이 0.95 m)은 방·영역 목록에 나오지 않는다 (지예 2026-12-14).
+    좁은 칸 기준(0.9 m)을 조금 넘어도 도면 읽기가 붙박이장으로 찾은 칸이면 수납장이다."""
+    from worker.plan_room import PlanRead, PlanSymbol, PlanWall
+    lines = [((0, 0), (5000, 0)), ((5000, 0), (5000, 4000)), ((5000, 4000), (0, 4000)), ((0, 4000), (0, 0)),
+             ((4000, 0), (4000, 4000))]
+    plan = PlanRead(readable=True, scale_from="dimensions",
+                    walls=[PlanWall(x1=a[0], y1=a[1], x2=b[0], y2=b[1], exterior=i < 4) for i, (a, b) in enumerate(lines)],
+                    symbols=[PlanSymbol(kind="closet", x1=4100, y1=100, x2=4900, y2=3900)])
+    _reader(client, plan)
+    r = client.post("/api/projects/from-plan", files={"file": ("우리집.png", PNG_1PX, "image/png")})
+    assert r.status_code == 201, r.text
+    pid = r.json()["project_id"]
+    room = _room(client, pid)
+    assert any(lb["text"] == "붙박이장" for lb in room["labels"])
+    rooms = client.get(f"/api/projects/{pid}/rooms").json()["rooms"]
+    assert [round(r["area_m2"]) for r in rooms] == [16]
+    assert all("붙박이장" not in r["name"] for r in rooms)

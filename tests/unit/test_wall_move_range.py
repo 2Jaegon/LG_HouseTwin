@@ -138,6 +138,9 @@ def test_kitchen_balcony_wall_of_our_home_moves_past_the_neighbour_balconies(nam
     fixed, info = move_wall(room, wid, 1.5)
     assert cut in info["removed"]
     assert len([o for o in fixed.openings if o.wall_id == wid]) == 2  # 창은 옮긴 벽에 그대로
-    move_wall(room, wid, 2.174)  # 새시 줄까지 (새시가 벽을 다 덮지 않아 거기서 멈춘다)
+    fixed, info = move_wall(room, wid, 2.174)  # 새시 줄까지 (새시가 벽을 다 덮지 않아 거기서 멈춘다)
+    # 지예 (12-14): 기존 벽 자리로 옮겼는데 이전 벽이 남았다. 덕트 칸만큼 짧은 새시는 옮긴 벽 하나로 합쳐진다
+    sash = "w15" if wid == "w3" else "fw15"
+    assert sash in info["removed"] and sash not in {w.wall_id for w in fixed.walls}
     with pytest.raises(ValueError, match="through"):
         move_wall(room, wid, 2.234)

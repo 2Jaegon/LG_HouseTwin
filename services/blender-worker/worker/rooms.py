@@ -159,11 +159,17 @@ NOOK_MAX_M2 = 6.0   # 이보다 작은 칸은 방이 아니다 (붙박이장·�
 NOOK_MIN_M2 = 1.2   # 이보다 작으면 모양과 상관없이 방이 아니다
 
 
-def is_nook(room) -> bool:
-    """붙박이장·벽장처럼 좁은 칸, 발코니 바깥 얇은 바닥 띠. 짧은 쪽 폭 ≈ 넓이 ÷ 가장 긴 변."""
+CLOSET_WORDS = ("붙박이장", "벽장")  # 도면 읽기가 붙박이장 칸에 붙이는 이름 (worker/plan_room.py CLOSET_NAME)
+
+
+def is_nook(room, labels=()) -> bool:
+    """붙박이장·벽장처럼 좁은 칸, 발코니 바깥 얇은 바닥 띠. 짧은 쪽 폭 ≈ 넓이 ÷ 가장 긴 변.
+    labels(도면 방 이름)에 붙박이장이라 적힌 칸은 폭과 상관없이 붙박이장이다 (벽 사이 폭이 0.9 m를 조금 넘는 장도 있다)."""
     poly, a = room["polygon"], room.get("area_m2") or _area([tuple(p) for p in room["polygon"]])
     longest = max((math.dist(p, q) for p, q in zip(poly, poly[1:] + poly[:1])), default=0) or 1
-    return a < NOOK_MIN_M2 or (a < NOOK_MAX_M2 and a / longest < NOOK_SHORT_M)
+    if a < NOOK_MIN_M2 or (a < NOOK_MAX_M2 and a / longest < NOOK_SHORT_M):
+        return True
+    return any(lb.text.strip() in CLOSET_WORDS and _inside(lb.at, poly) for lb in labels)
 
 
 def _width(room) -> float:
@@ -260,6 +266,21 @@ def _rank(name: str) -> int:
     return next((i for i, k in enumerate(ORDER) if k in name), len(ORDER))
 
 
+ROW_M = 1.0  # 가운데 높이가 이만큼 안에서 비슷한 방은 같은 줄로 본다
+
+
+def reading_order(polys) -> list[int]:
+    """방 번호 매길 차례 (지예 12-14): 오른쪽 위부터. 위쪽 줄 먼저, 같은 줄은 오른쪽 먼저 (평면 y가 작을수록 위)"""
+    mid = [(sum(p[0] for p in q) / len(q), sum(p[1] for p in q) / len(q)) for q in polys]
+    rows: list[list[int]] = []
+    for i in sorted(range(len(polys)), key=lambda i: mid[i][1]):
+        if rows and mid[i][1] - mid[rows[-1][0]][1] <= ROW_M:
+            rows[-1].append(i)
+        else:
+            rows.append([i])
+    return [i for row in rows for i in sorted(row, key=lambda i: -mid[i][0])]
+
+
 def name_rooms(rooms, things, labels=(), balcony_ids=()):
     """방 이름을 붙인다. labels = 도면에 적힌 방 이름(text, at). 글자가 있는 방은 그 글자를 쓰고(여럿이면 ORDER 차례로 앞선 하나),
     없으면 안에 있는 것(things = [(종류, (x, y))])으로 정한다. 단서가 없으면 가장 큰 방이 거실, 나머지는 방.
@@ -288,7 +309,7 @@ def name_rooms(rooms, things, labels=(), balcony_ids=()):
         count[n] = count.get(n, 0) + 1
     seen: dict[str, int] = {}
     out = []
-    for r in sorted(rooms, key=lambda r: (min(p[1] for p in r["polygon"]), min(p[0] for p in r["polygon"]))):
+    for r in [rooms[i] for i in reading_order([r["polygon"] for r in rooms])]:
         n = got[r["room_id"]]
         if count[n] > 1:
             seen[n] = seen.get(n, 0) + 1

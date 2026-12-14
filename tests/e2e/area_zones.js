@@ -39,7 +39,7 @@ const clickAt = async (page, x, y) => { const [sx, sy] = await toScreen(page, x,
   await page.screenshot({ path: path.join(SHOTS, "area_1_prefilled.png") });
 
   // 영역 하나 더: 거실 안 왼쪽 아래 구석을 드레스룸으로. 용도는 드롭다운이 아니라 늘 보이는 칩
-  // 새 영역이 그 자리를 차지하고, 남은 거실은 구멍 없는 '기타' 조각 둘이 된다 (영역이 겹쳐 남지 않는다)
+  // 새 영역이 그 자리를 차지하고, 거실은 겹친 곳만 내준다 (구멍은 못 두니 거실 조각 둘, 영역이 겹쳐 남지 않는다)
   if (await page.locator(".hp select").count()) fail("영역·설비 창에 드롭다운이 남아 있으면 안 된다");
   for (const k of ["bedroom", "room", "bathroom", "dressroom"]) if (!(await page.locator(`[data-purpose="${k}"]`).count())) fail(`영역 용도 칩에 ${k}가 없다`);
   await page.click('[data-purpose="dressroom"]');
@@ -60,7 +60,7 @@ const clickAt = async (page, x, y) => { const [sx, sy] = await toScreen(page, x,
   // 영역을 닫아도 그리기는 그대로: 같은 용도 칩이 눌린 채, 고르기·옮기기로 넘어가지 않는다
   if (!(await page.locator('[data-purpose="dressroom"][aria-pressed="true"]').count()) || (await page.locator('[data-tool="select"].on').count())) fail("영역 하나를 닫은 뒤에도 영역 그리기가 이어져야 한다");
   await page.screenshot({ path: path.join(SHOTS, "area_2b_keep_drawing.png") });
-  if (await page.locator(".hp-zone-btn", { hasText: "거실" }).count()) fail("거실 구석에 영역을 그리면 남은 거실은 기타가 되어야 한다");
+  if ((await page.locator(".hp-zone-btn", { hasText: "거실" }).count()) !== 2 || (await page.locator(".hp-zone-btn", { hasText: "기타" }).count())) fail("거실 구석에 다른 영역을 그리면 거실은 겹친 곳만 내주고 거실로 남아야 한다");
   // 잘못 정한 용도는 영역을 골라 칩으로 바꾼다: 드레스룸 → 욕실 → 기타
   await page.locator(".hp-zone-btn", { hasText: "드레스룸" }).click();
   if (await page.locator('[data-tool="select"]:not(.on)').count()) fail("목록에서 영역을 고르면 그리기를 끝내야 한다");
@@ -115,7 +115,7 @@ const clickAt = async (page, x, y) => { const [sx, sy] = await toScreen(page, x,
   const pid = await page.evaluate(() => location.hash.match(/#\/c\/([^?/]+)/)[1]);
   const zones = await page.evaluate(async (pid) => (await fetch(`/api/projects/${pid}/zones`)).json(), pid);
   console.log("저장된 영역:", zones.map((z) => `${z.name}(${z.purpose})`).join(", "));
-  if (zones.length !== 5) fail("영역이 5개여야 한다 (그린 것, 남은 거실 기타 둘, 주방, 발코니)");
+  if (zones.length !== 5) fail("영역이 5개여야 한다 (그린 것, 남은 거실 둘, 주방, 발코니)");
 
   // 편집기: 배치하기로 냉장고
   await page.waitForSelector("#lib .prod", { timeout: 60000 });
