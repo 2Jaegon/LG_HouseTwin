@@ -41,6 +41,12 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
     check(`${tab} 탭: 바닥을 눌러도 영역이 뜨지 않는다`, !(await marked()));
     if (tab === "lg") await shot("floor-area.png");
   }
+  check("평면도(미니맵)에도 영역이 안 보인다", (await page.locator("#plan polygon.zone").count()) === 0);
+  await page.click("#pinBtn");
+  await page.waitForTimeout(1500);
+  check("영역·설비 창을 열면 평면도에 영역이 보인다", (await page.locator("#plan polygon.zone").count()) > 0);
+  await page.click("#pinBtn");
+  await page.waitForTimeout(800);
   await page.click('#libTabs [data-tab="finish"]');
   await page.waitForTimeout(500);
   await clickFloor();
