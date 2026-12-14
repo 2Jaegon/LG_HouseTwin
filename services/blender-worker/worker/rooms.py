@@ -159,11 +159,17 @@ NOOK_MAX_M2 = 6.0   # 이보다 작은 칸은 방이 아니다 (붙박이장·�
 NOOK_MIN_M2 = 1.2   # 이보다 작으면 모양과 상관없이 방이 아니다
 
 
-def is_nook(room) -> bool:
-    """붙박이장·벽장처럼 좁은 칸, 발코니 바깥 얇은 바닥 띠. 짧은 쪽 폭 ≈ 넓이 ÷ 가장 긴 변."""
+CLOSET_WORDS = ("붙박이장", "벽장")  # 도면 읽기가 붙박이장 칸에 붙이는 이름 (worker/plan_room.py CLOSET_NAME)
+
+
+def is_nook(room, labels=()) -> bool:
+    """붙박이장·벽장처럼 좁은 칸, 발코니 바깥 얇은 바닥 띠. 짧은 쪽 폭 ≈ 넓이 ÷ 가장 긴 변.
+    labels(도면 방 이름)에 붙박이장이라 적힌 칸은 폭과 상관없이 붙박이장이다 (벽 사이 폭이 0.9 m를 조금 넘는 장도 있다)."""
     poly, a = room["polygon"], room.get("area_m2") or _area([tuple(p) for p in room["polygon"]])
     longest = max((math.dist(p, q) for p, q in zip(poly, poly[1:] + poly[:1])), default=0) or 1
-    return a < NOOK_MIN_M2 or (a < NOOK_MAX_M2 and a / longest < NOOK_SHORT_M)
+    if a < NOOK_MIN_M2 or (a < NOOK_MAX_M2 and a / longest < NOOK_SHORT_M):
+        return True
+    return any(lb.text.strip() in CLOSET_WORDS and _inside(lb.at, poly) for lb in labels)
 
 
 def _width(room) -> float:
