@@ -134,6 +134,12 @@ def _simplify(pts, tol: float):
 
 def leftover(old, new):
     """old에서 new가 덮은 자리를 뺀 조각들(큰 것부터, m). 거의 안 겹치면 None, 다 덮였으면 []"""
+    r = clip(old, new)
+    return None if r is None else r["pieces"]
+
+
+def clip(old, new):
+    """leftover와 같고, 겹친 넓이(area, m²)와 겹친 곳의 평균 두께(thick, m: 넓이 ÷ 긴 변)도 준다. 거의 안 겹치면 None"""
     t = _angle(old, new)
     a, b = _turn(old, -t), _turn(new, -t)
     lo_x, hi_x = min(p[0] for p in a), max(p[0] for p in a)
@@ -146,7 +152,7 @@ def leftover(old, new):
     xs = _ticks(0, (a, b, [(mx, my)]), slanted, lo_x, hi_x)
     ys = _ticks(1, (a, b, [(mx, my)]), slanted, lo_y, hi_y)
     cut = (sum(x < round(mx, 4) for x in xs), sum(y < round(my, 4) for y in ys))
-    keep, gone = set(), 0.0
+    keep, gone, cut_box = set(), 0.0, [math.inf, math.inf, -math.inf, -math.inf]
     for i, (x0, x1) in enumerate(zip(xs, xs[1:])):
         for j, (y0, y1) in enumerate(zip(ys, ys[1:])):
             mid = ((x0 + x1) / 2, (y0 + y1) / 2)
@@ -154,6 +160,7 @@ def leftover(old, new):
                 continue
             if in_poly(mid, b):
                 gone += (x1 - x0) * (y1 - y0)
+                cut_box = [min(cut_box[0], x0), min(cut_box[1], y0), max(cut_box[2], x1), max(cut_box[3], y1)]
             else:
                 keep.add((i, j))
     if gone < MIN_OVERLAP_M2:
@@ -168,4 +175,5 @@ def leftover(old, new):
             h = max(p[1] for p in piece) - min(p[1] for p in piece)
             if poly_area(piece) >= MIN_PIECE_M2 and min(w, h) >= MIN_SIDE_M:
                 out.append([(round(x, 4), round(y, 4)) for x, y in _turn(piece, t)])
-    return sorted(out, key=poly_area, reverse=True)
+    long_side = max(cut_box[2] - cut_box[0], cut_box[3] - cut_box[1])
+    return {"pieces": sorted(out, key=poly_area, reverse=True), "area": gone, "thick": gone / long_side}
