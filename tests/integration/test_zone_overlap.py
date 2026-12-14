@@ -54,14 +54,34 @@ def test_living_drawn_inside_old_living_takes_its_place_and_rest_becomes_other(e
     assert sum(area(z) for z in rest) == pytest.approx(8 * 4.5 - 3 * 2.5, abs=0.05)
 
 
-def test_partly_overlapped_zone_keeps_only_its_own_part_as_other(env):
+def test_mostly_covered_zone_keeps_only_its_own_part_as_other(env):
     svc, pid = env
     old = svc.create_zone(pid, "kitchen", box(0, 0, 4, 4.5), name="주방")
-    svc.create_zone(pid, "living", box(3, 0, 8, 4.5), name="거실", replace_overlap=True)
+    svc.create_zone(pid, "living", box(1, 0, 8, 4.5), name="거실", replace_overlap=True)  # 주방 3/4을 덮는다
     z = svc.get_zone(pid, old["zone_id"])
     assert z["purpose"] == "other" and z["name"] == "기타"
-    assert area(z) == pytest.approx(3 * 4.5, abs=0.02)
+    assert area(z) == pytest.approx(1 * 4.5, abs=0.02)
     no_overlap(svc.list_zones(pid))
+
+
+@pytest.mark.parametrize("edge", [4.1, 5])  # 격자·벽 두께만큼 조금 걸친 것, 일부를 덮은 것
+def test_room_next_door_gives_only_the_overlapped_part_and_stays_a_room(env, edge):
+    svc, pid = env
+    room = svc.create_zone(pid, "room", box(4, 0, 8, 4.5), name="방 1")
+    svc.create_zone(pid, "living", box(0, 0, edge, 4.5), name="거실", replace_overlap=True)
+    z = svc.get_zone(pid, room["zone_id"])
+    assert (z["purpose"], z["name"]) == ("room", "방 1")
+    assert area(z) == pytest.approx((8 - edge) * 4.5, abs=0.02)
+    no_overlap(svc.list_zones(pid))
+
+
+def test_tidy_leaves_a_room_next_door_a_room(env):
+    svc, pid = env
+    room = svc.create_zone(pid, "bedroom", box(4, 0, 8, 4.5), name="침실 1")
+    svc.create_zone(pid, "living", box(0, 0, 4.1, 4.5), name="거실")  # 예전에 조금 걸친 채 저장된 거실
+    svc.tidy_zone_overlaps(pid)
+    z = svc.get_zone(pid, room["zone_id"])
+    assert (z["purpose"], z["name"]) == ("bedroom", "침실 1")
 
 
 def test_neighbours_sharing_an_edge_are_left_alone(env):
@@ -126,7 +146,9 @@ def test_tidy_cleans_overlaps_saved_before_the_fix_newest_wins(env):
     zones = svc.list_zones(pid)
     no_overlap(zones)
     assert [z["zone_id"] for z in zones if z["purpose"] == "living"] == [mine["zone_id"]]
-    assert svc.get_zone(pid, old["zone_id"])["name"] == "기타" and svc.get_zone(pid, kitchen["zone_id"])["name"] == "기타"
+    assert svc.get_zone(pid, old["zone_id"])["name"] == "기타"  # 같은 거실은 남은 곳이 기타
+    assert svc.get_zone(pid, kitchen["zone_id"])["name"] == "주방"  # 조금 덮인 옆 주방은 겹친 곳만 내주고 주방 그대로
+    assert area(svc.get_zone(pid, kitchen["zone_id"])) == pytest.approx(3 * 4.5 - 1 * 2, abs=0.02)
     v = svc.get_project(pid)["version"]
     assert not svc.tidy_zone_overlaps(pid)["changed"]
     assert svc.get_project(pid)["version"] == v  # 정리할 게 없으면 집을 바꾸지 않는다
@@ -137,7 +159,7 @@ def test_dragging_a_corner_into_a_neighbour_takes_that_part_and_undo_gives_it_ba
     kitchen = svc.create_zone(pid, "kitchen", box(5, 0, 8, 4.5), name="주방")
     living = svc.create_zone(pid, "living", box(0, 0, 5, 4.5), name="거실")
     z = svc.update_zone(pid, living["zone_id"], polygon_m=box(0, 0, 6, 4.5), replace_overlap=True)
-    assert svc.get_zone(pid, kitchen["zone_id"])["name"] == "기타"
+    assert svc.get_zone(pid, kitchen["zone_id"])["name"] == "주방"
     assert area(svc.get_zone(pid, kitchen["zone_id"])) == pytest.approx(2 * 4.5, abs=0.02)
     no_overlap(svc.list_zones(pid))
     svc.update_zone(pid, living["zone_id"], polygon_m=box(0, 0, 5, 4.5))
