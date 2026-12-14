@@ -235,11 +235,13 @@ export function makeViewer(el, handlers = {}) {
   gtao.blendIntensity = 0.85;
   gtao.updateGtaoMaterial({ radius: 0.35, distanceExponent: 1.0, thickness: 1.0, distanceFallOff: 1.0, scale: 1.2, samples: 16 });
   gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 10, rings: 3, samples: 16 });
-  // 고르기용 투명 상자, 반투명(컷어웨이 벽·유리·미리 보기), 바닥 오버레이는 AO에서 뺀다
+  // 고르기용 투명 상자, 반투명(컷어웨이 벽·유리·미리 보기), 바닥 오버레이, 글자 판은 AO에서 뺀다
+  // (글자 판(Sprite)은 AO의 법선 그리기에서 화면을 안 보는 불투명 사각형이 돼서 이름 둘레에 검은 네모 그림자가 졌다)
   const baseHide = gtao.overrideVisibility.bind(gtao);
   gtao.overrideVisibility = () => {
     baseHide();
     scene.traverse((o) => {
+      if (o.isSprite && o.visible) { o.visible = false; return; }
       if (!o.isMesh || !o.visible) return;
       const m = [].concat(o.material)[0];
       if (!m || m.visible === false || m.colorWrite === false || (m.transparent && (m.opacity < 0.6 || m.depthWrite === false))) o.visible = false;
@@ -3055,6 +3057,7 @@ export function makeViewer(el, handlers = {}) {
     },
     /** 방 테두리 표시. poly = [[x, z], ...] (평면 좌표), 없으면 지운다 */
     markKitchenArea(poly) { if (kitchenAreaLayer.set(poly)) wakeAt = performance.now() + 200; },
+    roomMarked() { return roomMark.visible; },
     markRoom(poly, label) { // label: 가운데 바닥 위에 띄울 이름 (바닥 누른 영역)
       roomMark.children.forEach((c) => (c.isSprite ? c.material : c.geometry).dispose());
       roomMark.clear();

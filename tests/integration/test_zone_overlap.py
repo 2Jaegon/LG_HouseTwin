@@ -81,7 +81,7 @@ def test_tidy_leaves_a_room_next_door_a_room(env):
     svc.create_zone(pid, "living", box(0, 0, 4.1, 4.5), name="거실")  # 예전에 조금 걸친 채 저장된 거실
     svc.tidy_zone_overlaps(pid)
     z = svc.get_zone(pid, room["zone_id"])
-    assert (z["purpose"], z["name"]) == ("bedroom", "침실 1")
+    assert (z["purpose"], z["name"]) == ("bedroom", "침실")  # 침실이 하나뿐이라 번호 없이
 
 
 def test_neighbours_sharing_an_edge_are_left_alone(env):

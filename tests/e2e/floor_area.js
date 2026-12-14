@@ -1,5 +1,5 @@
-// 바닥 누르면 영역 범위 보기 점검: 편집기 3D에서 어느 탭이든 빈 바닥을 누르면 그 자리 영역(없으면 방)의 테두리와 이름이 뜬다.
-//   같은 곳을 다시 누르기·집 밖 빈 곳·Esc로 지운다. 집은 바꾸지 않는다.
+// 바닥 누르기 점검: 영역은 영역·설비 창을 열었을 때만 보인다. 평소 편집기 3D에서 빈 바닥을 눌러도 영역 테두리·이름이 뜨지 않는다 (지예 12-14).
+//   벽지·바닥 탭은 원래대로 누른 방을 칠할 방으로 고른다. 집은 바꾸지 않는다.
 //   uv run lgb-api            (다른 창)
 //   node tests/e2e/floor_area.js [http://localhost:8000] [pid] [스크린샷 폴더]
 //   pid는 방이 둘 이상인 집 (도면으로 만든 집 등)
@@ -31,31 +31,20 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
   check("방이 둘 이상", rooms.length > 1, rooms.map((r) => r.name).join(", "));
   const room = rooms.find((r) => r.name === "거실") || rooms[0];
   const c = room.polygon.reduce((a, p) => [a[0] + p[0] / room.polygon.length, a[1] + p[1] / room.polygon.length], [0, 0]);
-  const area = () => page.evaluate(() => window.__lgbFloorArea());
+  const marked = () => page.evaluate(() => window.__lgbRoomMarked()); // 3D 바닥에 영역·방 테두리가 떠 있나
   const clickFloor = async () => { const xy = await page.evaluate((c) => window.__lgbToScreen(c, 0), c); await page.mouse.click(xy[0], xy[1]); await page.waitForTimeout(700); };
 
   for (const tab of ["lg", "furniture"]) {
     await page.click(`#libTabs [data-tab="${tab}"]`);
     await page.waitForTimeout(500);
     await clickFloor();
-    check(`${tab} 탭: 바닥을 누르면 그 영역이 보인다`, (await area()) !== null, String(await area()));
+    check(`${tab} 탭: 바닥을 눌러도 영역이 뜨지 않는다`, !(await marked()));
     if (tab === "lg") await shot("floor-area.png");
-    await clickFloor();
-    check(`${tab} 탭: 같은 곳을 다시 누르면 지운다`, (await area()) === null, String(await area()));
   }
-  await clickFloor();
-  const box = await page.locator("#viewer").boundingBox();
-  await page.mouse.click(box.x + 12, box.y + box.height - 12); // 집 밖 빈 곳
-  await page.waitForTimeout(600);
-  check("집 밖 빈 곳을 누르면 지운다", (await area()) === null, String(await area()));
-  await clickFloor();
-  await page.keyboard.press("Escape");
-  await page.waitForTimeout(300);
-  check("Esc로 지운다", (await area()) === null, String(await area()));
   await page.click('#libTabs [data-tab="finish"]');
   await page.waitForTimeout(500);
   await clickFloor();
-  check("벽지·바닥 탭은 원래대로 칠할 방을 고른다", (await area()) === null && (await page.locator("#decorLib .room-pick .chip.on").textContent()).trim() === room.name);
+  check("벽지·바닥 탭은 원래대로 칠할 방을 고른다", (await page.locator("#decorLib .room-pick .chip.on").textContent()).trim() === room.name);
   check("페이지 오류 없음", errors.length === 0, errors[0]);
   await browser.close();
   process.exit(failed ? 1 : 0);
