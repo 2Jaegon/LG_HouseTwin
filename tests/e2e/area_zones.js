@@ -38,10 +38,11 @@ const clickAt = async (page, x, y) => { const [sx, sy] = await toScreen(page, x,
   if (!names.some((t) => t.includes("주방")) || !names.some((t) => t.includes("발코니"))) fail("도면 방 이름으로 영역이 채워지지 않았다");
   await page.screenshot({ path: path.join(SHOTS, "area_1_prefilled.png") });
 
-  // 영역 하나 더: 거실 안 왼쪽 아래 구석을 '기타'로. 용도는 드롭다운이 아니라 늘 보이는 칩
+  // 영역 하나 더: 거실 안 왼쪽 아래 구석을 드레스룸으로. 용도는 드롭다운이 아니라 늘 보이는 칩
+  // 새 영역이 그 자리를 차지하고, 남은 거실은 구멍 없는 '기타' 조각 둘이 된다 (영역이 겹쳐 남지 않는다)
   if (await page.locator(".hp select").count()) fail("영역·설비 창에 드롭다운이 남아 있으면 안 된다");
   for (const k of ["bedroom", "room", "bathroom", "dressroom"]) if (!(await page.locator(`[data-purpose="${k}"]`).count())) fail(`영역 용도 칩에 ${k}가 없다`);
-  await page.click('[data-purpose="other"]');
+  await page.click('[data-purpose="dressroom"]');
   // 조금씩 비뚤게 눌러도 10 cm 격자·앞 점과 수평·수직에 붙어 반듯한 사각형이 된다
   for (const [x, y] of [[0.53, 4.47], [2.04, 4.52], [1.97, 5.63], [0.48, 5.58]]) await clickAt(page, x, y);
   // 잘못 찍은 점은 Ctrl+Z로 하나 지운다
@@ -52,21 +53,22 @@ const clickAt = async (page, x, y) => { const [sx, sy] = await toScreen(page, x,
   if (!(await page.locator(".hp-snap .hp-guide").count())) fail("앞 점과 수평이면 안내선이 보여야 한다")
   await page.screenshot({ path: path.join(SHOTS, "area_2_drawing.png") });
   await clickAt(page, 0.52, 4.49); // 첫 점 = 닫기
-  await page.waitForFunction(() => document.querySelectorAll(".hp-zone-btn").length === 4, null, { timeout: 10000 });
+  await page.waitForFunction(() => document.querySelectorAll(".hp-zone-btn").length === 5, null, { timeout: 10000 });
   const polys = await page.evaluate(() => [...document.querySelectorAll("#hpPlan polygon.zone")].map((g) => g.getAttribute("points")));
   console.log("그린 영역:", polys.join(" | "));
   if (!polys.includes("0.5,4.5 2,4.5 2,5.6 0.5,5.6")) fail("비뚤게 누른 점이 격자·수평·수직에 붙어야 한다");
   // 영역을 닫아도 그리기는 그대로: 같은 용도 칩이 눌린 채, 고르기·옮기기로 넘어가지 않는다
-  if (!(await page.locator('[data-purpose="other"][aria-pressed="true"]').count()) || (await page.locator('[data-tool="select"].on').count())) fail("영역 하나를 닫은 뒤에도 영역 그리기가 이어져야 한다");
+  if (!(await page.locator('[data-purpose="dressroom"][aria-pressed="true"]').count()) || (await page.locator('[data-tool="select"].on').count())) fail("영역 하나를 닫은 뒤에도 영역 그리기가 이어져야 한다");
   await page.screenshot({ path: path.join(SHOTS, "area_2b_keep_drawing.png") });
-  // 잘못 정한 용도는 영역을 골라 칩으로 바꾼다: 기타 → 욕실 → 다시 기타
-  await page.locator(".hp-zone-btn", { hasText: "기타" }).click();
+  if (await page.locator(".hp-zone-btn", { hasText: "거실" }).count()) fail("거실 구석에 영역을 그리면 남은 거실은 기타가 되어야 한다");
+  // 잘못 정한 용도는 영역을 골라 칩으로 바꾼다: 드레스룸 → 욕실 → 기타
+  await page.locator(".hp-zone-btn", { hasText: "드레스룸" }).click();
   if (await page.locator('[data-tool="select"]:not(.on)').count()) fail("목록에서 영역을 고르면 그리기를 끝내야 한다");
   await page.click('[data-purpose="bathroom"]');
   await page.waitForFunction(() => [...document.querySelectorAll(".hp-zone-btn")].some((b) => b.textContent.includes("욕실")), null, { timeout: 10000 });
   await page.screenshot({ path: path.join(SHOTS, "area_2c_switched.png") });
   await page.click('[data-purpose="other"]');
-  await page.waitForFunction(() => [...document.querySelectorAll(".hp-zone-btn")].some((b) => b.textContent.includes("기타")), null, { timeout: 10000 });
+  await page.waitForFunction(() => ![...document.querySelectorAll(".hp-zone-btn")].some((b) => b.textContent.includes("욕실")), null, { timeout: 10000 });
   // 이름 바꾸기
   await page.fill("#hpZName", "창고");
   await page.locator("#hpZName").dispatchEvent("change");
@@ -113,7 +115,7 @@ const clickAt = async (page, x, y) => { const [sx, sy] = await toScreen(page, x,
   const pid = await page.evaluate(() => location.hash.match(/#\/c\/([^?/]+)/)[1]);
   const zones = await page.evaluate(async (pid) => (await fetch(`/api/projects/${pid}/zones`)).json(), pid);
   console.log("저장된 영역:", zones.map((z) => `${z.name}(${z.purpose})`).join(", "));
-  if (zones.length !== 4) fail("영역이 4개여야 한다");
+  if (zones.length !== 5) fail("영역이 5개여야 한다 (그린 것, 남은 거실 기타 둘, 주방, 발코니)");
 
   // 편집기: 배치하기로 냉장고
   await page.waitForSelector("#lib .prod", { timeout: 60000 });

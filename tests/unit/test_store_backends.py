@@ -190,6 +190,7 @@ def test_database_password_can_be_given_apart_from_url(pg_env, monkeypatch):
     ("FATAL:  (ECIRCUITBREAKER) too many authentication errors", "몇 분"),
     ('could not translate host name "aws-0-x.pooler.supabase.com" to address', "pooler.supabase.com"),
     ("connection timeout expired", "방화벽"),
+    ('connection to server at "1.2.3.4", port 5432 failed: FATAL:  (EAUTHQUERY) authentication query failed: connection to database not available', "Restore"),
 ])
 def test_connection_errors_become_checklists_without_the_address(raw, hint):
     from core.store_pg import explain
@@ -256,6 +257,32 @@ def test_postgres_store_is_opened_once_per_process(tmp_path, monkeypatch):
     assert len(made) == 1
 
 
+def test_db_schema_keeps_pc_and_server_apart(tmp_path, monkeypatch):
+    """같은 Supabase를 써도 PC는 DB_SCHEMA=lgb_pc로 운영(lgb)과 섞이지 않는다 (집 파일은 PC마다 따로라서)."""
+    import core.store_pg as store_pg
+    seen = {}
+
+    class Fake:
+        def __init__(self, url, schema="lgb"):
+            seen["schema"] = self.schema = schema
+
+    monkeypatch.setattr(store_pg, "PgStore", Fake)
+    monkeypatch.setattr("core.store._PG", {})
+    monkeypatch.setenv("DATABASE_URL", "postgresql://x:pw@h:5432/postgres")
+    monkeypatch.setenv("DB_SCHEMA", "lgb_pc")
+    open_store(tmp_path)
+    assert seen["schema"] == "lgb_pc"
+
+
+def test_store_pg_reads_env_file_on_import():
+    """alembic env.py는 store_pg만 불러 DB_SCHEMA를 먼저 읽는다. 그 전에 .env가 읽혀 있어야 한다."""
+    import subprocess
+    import sys
+    code = "import sys, core.store_pg; print('core.config' in sys.modules)"
+    out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, cwd=config.ROOT)
+    assert out.stdout.strip() == "True", out.stderr
+
+
 def test_tests_never_see_production_database_url():
     assert config.database_url() == ""
 
@@ -320,3 +347,12 @@ def test_backup_sqlite_makes_a_readable_copy(tmp_path):
     assert out.parent == tmp_path and out.name.startswith("app.sqlite3.pre-postgres-")
     rows = sqlite3.connect(out).execute("SELECT body FROM docs ORDER BY rowid").fetchall()
     assert [json.loads(r[0]).get("name") for r in rows][:2] == ["둘", "하나"]
+
+
+def test_migrate_command_uses_server_settings_and_stops_without_them(tmp_path, monkeypatch, capsys):
+    from core.store_migrate import main
+    _sqlite_with_data(tmp_path / "app.sqlite3")
+    monkeypatch.setenv("DATABASE_URL", "")
+    assert main(["--sqlite", str(tmp_path / "app.sqlite3")]) == 2
+    assert "DATABASE_URL" in capsys.readouterr().out
+    assert sqlite3.connect(tmp_path / "app.sqlite3").execute("SELECT count(*) FROM docs").fetchone()[0] == 3

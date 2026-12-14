@@ -141,3 +141,957 @@
 @media (min-width: 761px) and (max-width: 1100px) {
   body[data-route="home"] .hero { padding: calc(var(--topbar) + 28px) 24px 8px; grid-template-columns: 1fr 1fr; gap: 20px 24px; }
 }
+
+/* ---- 영역 고정 (2026-12-14) ----
+   한 칸의 글이 길어지면 옆 버튼까지 두꺼워지거나 좁아지던 것.
+   줄 안의 버튼은 한 줄로 두고(넘치면 말줄임), 같은 줄 버튼끼리 폭·높이를 나눠 갖지 않게 한다.
+   늘어나는 쪽이 있어야 하면 그 칸 안에서만 가로로 밀리게(스크롤) 하고 아래 영역은 그대로 둔다. */
+
+/* 줄 안 버튼은 줄바꿈하지 않는다 */
+.small, .chip, .furn-btn, .fbtn, .simsw, .seg2 button, .catalog-groups button,
+.hp-chip, .re-chip, .f2-chip, .card-foot .place-btn, .fact button, [role="tab"] { white-space: nowrap; }
+
+/* 머리: 저장 상태 글은 정해진 칸 안에서만 바뀐다 (저장 중 → 저장됨으로 바뀔 때 저장 버튼이 움직이지 않게) */
+.studio:not(.app) .file-bar .save-note:not(:empty) {
+  flex: 0 0 200px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right;
+}
+.studio:not(.app) .studio-title { min-width: 0; }
+.studio:not(.app) .studio-title h1 { overflow: hidden; text-overflow: ellipsis; }
+
+/* 왼쪽 목록 탭: 늘 한 줄. 좁으면 줄을 바꾸지 않고 옆으로 밀어 본다 */
+/* (studio.css의 '.studio .lib > #libTabs'가 wrap·flex:1이라 같은 id 선택자로 덮는다) */
+.studio .lib > #libTabs.lib-tabs { flex-wrap: nowrap; justify-content: space-between; }
+.studio .lib > #libTabs.lib-tabs button { flex: 0 0 auto; padding-left: 4px; padding-right: 4px; }
+
+/* 도구줄: 글 버튼 묶음과 아이콘 묶음을 따로. 글 버튼이 늘어도 아이콘 묶음과 3D는 안 움직인다 */
+.stage .toolbar .tool-main {
+  display: flex; align-items: center; gap: 6px; flex: 0 1 auto; min-width: 0;
+  overflow-x: auto; scrollbar-width: none;
+}
+.stage .toolbar .tool-main::-webkit-scrollbar { display: none; }
+.stage .toolbar .tool-main > button { flex: none; }
+.stage .toolbar .icon-row { flex: none; }
+.studio.app .toolbar .tool-main { gap: 2px; }
+@media (max-width: 560px) {
+  /* 폰: 글 버튼 한 줄(옆으로 밀기) + 아이콘 한 줄. 예전엔 글 버튼이 두 줄로 접혀 도구줄이 세 줄이 됐다 */
+  .studio.app .toolbar .tool-main { flex: 1 0 100%; }
+}
+
+/* 가구·소품·조명 타일: 이름 칸을 두 줄 높이로 고정. 이름 하나가 길어도 같은 줄 타일은 그대로 */
+.dgrid { align-items: start; }
+.dgrid > .dtile > span:not(.dimg), .dgrid > .dtile > small {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  line-height: 1.3; min-height: 2.6em; word-break: keep-all; text-align: center; padding: 0 4px;
+}
+
+/* 같은 칸을 나눠 쓰는 버튼 묶음: 칸 폭은 똑같이, 글은 말줄임 */
+.catalog-groups { flex-wrap: nowrap; }
+.catalog-groups > button { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.seg2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.seg2 button { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.hp-purposes > .hp-chip { overflow: hidden; }
+
+/* 필터 아래 '적용하기 (3)': 숫자가 붙어도 버튼 폭이 그대로 */
+#applyFilter { min-width: 120px; }
+
+/* 제품 카드: 색 이름이 길어도 배치하기 버튼은 같은 자리·같은 크기 */
+.card-foot .color-row { flex: 1 1 0; }
+.card-foot .place-btn { flex: none; }
+
+/* 영역·설비 창 머리: 제목은 한 줄 */
+.hp-head h2 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* 3D 위 살아 보기 스위치: 한 줄 */
+.sim-switches { flex-wrap: nowrap; }
+
+/* ===================== 하우니와 설계하기 (docs/ui-rules.md) =====================
+   왼쪽 설계 판 · 가운데 3D · 오른쪽 대화를 틈 없는 작업대 한 장으로. 판은 화면 끝까지 붙고,
+   머리 아래 전체가 한 번에 스크롤된다. 접으면 48px 띠만 남고 3D가 넓어진다. */
+.run-ed { counter-reset: restep; }
+.run-ed .pfl-step[data-panel-section]:not(.pfl-manual-pick, .pfl-unnumbered) > h4::before { counter-increment: restep; content: counter(restep) ". "; }
+.hd-open { margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: var(--graphite); word-break: keep-all; }
+
+@media (min-width: 901px) {
+  .studio.hd-on { --hd-w: clamp(340px, 27vw, 400px); }
+  .studio.hd-on .stage { grid-template-columns: auto minmax(0, 1fr) var(--hd-w); }
+  .studio.hd-on .stage > .toolbar { grid-column: 1 / 3; }
+  .studio.hd-on .run-ed {
+    width: var(--hd-w); margin: 0; padding: 0; gap: 0; border-radius: 0; box-shadow: none;
+    border-right: 1px solid var(--line); overflow-y: auto; overscroll-behavior: contain;
+  }
+  .studio.hd-on .run-ed > * { flex-shrink: 0; }
+  .studio.hd-on .run-ed.folded { width: 48px; padding: 8px 0; gap: 8px; }
+  .studio.hd-on .run-ed.folded .re-fold { width: 36px; height: 36px; }
+  /* 대화: 오른쪽 칸에 위(머리 아래)부터 끝까지 붙인다. 동그라미 버튼과 구매·설치 띠는 숨긴다 */
+  .studio.run-on.hd-on .bot { top: var(--topbar); right: 0; bottom: 0; width: var(--hd-w); gap: 0; }
+  .studio.hd-on .bot .bot-panel {
+    width: 100%; height: 100%; max-height: none; border-radius: 0; box-shadow: none; animation: none;
+    border-left: 1px solid var(--line);
+  }
+  .studio.hd-on .bot .bot-btn, .studio.hd-on .bot .bot-hint, .studio.hd-on .side { display: none !important; }
+  .studio.hd-on:not(.hd-chat) .bot:not(.open) { display: none !important; }
+}
+
+/* 판 머리: 이름 + 접기·닫기 한 줄, 판 맨 위에 붙어 있다 */
+.studio.hd-on .run-ed:not(.folded) > .re-head {
+  position: sticky; top: 0; z-index: 2; flex-wrap: nowrap; margin: 0;
+  padding: 12px 16px; background: var(--sheet); border-bottom: 1px solid var(--line);
+}
+.studio.hd-on .run-ed .re-head h2 { font-size: 16px; font-weight: 700; }
+.studio.hd-on .run-ed .re-headbtn { flex-wrap: nowrap; gap: 8px; }
+.studio.hd-on .run-ed .re-headbtn > button { height: 36px; min-height: 36px; }
+.studio.hd-on .run-ed .re-fold { width: 36px; height: 36px; }
+.studio.hd-on .run-ed:not(.folded) > :not(.re-head) { margin-left: 16px; margin-right: 16px; }
+.studio.hd-on .run-ed .pfl { overflow: visible; flex: none; min-height: auto; padding: 0 0 24px; }
+.studio.hd-on .run-ed .pfl-step { padding-top: 16px; }
+.studio.hd-on .run-ed .pfl-step + .pfl-step { border-top: 1px solid var(--line-soft); margin-top: 16px; }
+.studio.hd-on .run-ed .pfl-step h4 { margin: 0 0 8px; font-size: 15px; font-weight: 700; }
+.studio.hd-on .run-ed :is(p, li, dd, small, label, button) { word-break: keep-all; }
+
+/* 내 설계 요약: 연한 바탕 상자 하나, 정한 것만 줄로. '처음부터'는 작은 글자 단추 */
+.studio.hd-on .hd-mine { margin-top: 16px; margin-bottom: 0; padding: 12px 14px; border: 0; border-radius: 12px; background: var(--drafting); }
+.studio.hd-on .hd-mine header { margin-bottom: 4px; }
+.studio.hd-on .hd-mine header b { font-size: 14px; }
+.studio.hd-on .hd-mine dl > div { grid-template-columns: 104px minmax(0, 1fr); font-size: 13px; }
+.studio.hd-on .hd-mine dl:empty { display: none; }
+.studio.hd-on .hd-mine [data-hd-reset] {
+  min-height: 0; height: auto; padding: 4px 0; border: 0; border-radius: 0; background: none; box-shadow: none;
+  font-size: 13px; font-weight: 500; color: var(--graphite); text-decoration: underline; text-underline-offset: 3px;
+}
+.studio.hd-on .hd-mine [data-hd-reset]:hover { color: var(--ink); }
+.studio.hd-on .hd-check { margin-top: 8px; padding: 8px 0 0; border-radius: 0; background: none; border-top: 1px solid var(--line); }
+.studio.hd-on .hd-detail { margin-top: 16px; border-radius: 12px; }
+
+/* 고르는 단추는 칩 하나의 모양: 고른 것은 잉크 테두리·굵은 글자·연한 바탕 (빨강 아님) */
+.studio.hd-on .run-ed :is(.hd-modes, .re-chips) button,
+.studio.hd-on .run-ed .re-chip {
+  min-height: 36px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--sheet); color: var(--ink); font-size: 13px; font-weight: 500; box-shadow: none; white-space: nowrap;
+}
+.studio.hd-on .run-ed :is(.hd-modes, .re-chips) button:is([aria-pressed="true"], .on),
+.studio.hd-on .run-ed .re-chip.on {
+  border-color: var(--ink); background: var(--drafting); color: var(--ink); font-weight: 700;
+}
+.studio.hd-on .run-ed :is(.hd-modes, .re-chips) { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.studio.hd-on .run-ed .pfl-scope.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+/* 보조 단추는 글자 폭만큼 (판을 꽉 채우는 건 주 단추만) */
+.studio.hd-on .run-ed .pfl-step > button.ghost { width: auto; max-width: 100%; align-self: flex-start; min-height: 36px; margin: 8px 8px 0 0; }
+.studio.hd-on .run-ed .pfl-step button.primary { width: 100%; min-height: 40px; margin-top: 8px; }
+.studio.hd-on .run-ed button:disabled { opacity: .45; cursor: not-allowed; }
+.studio.hd-on .run-ed details > summary { min-height: 40px; display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.studio.hd-on .bot #botIn:focus-visible { outline: 2px solid var(--ink); outline-offset: 0; box-shadow: none; }
+
+/* 휴대폰: 판과 대화 모두 아래에서 올라오는 같은 높이 시트, 위에는 3D가 보인다 */
+@media (max-width: 900px) {
+  .studio.hd-on .stage > .toolbar, .studio.hd-on .live-bar, .studio.hd-on .sim-switches, .studio.hd-on .view-stack, .studio.hd-on .minimap { display: none !important; }
+  .studio.hd-on #extraBtn { display: none !important; }
+  .hd-toggle { left: 8px; transform: none; }
+  .studio.hd-on .run-ed:not(.folded) { max-height: 56dvh; height: 56dvh; padding: 0; gap: 0; overflow-y: auto; border-radius: 16px 16px 0 0; left: 0; right: 0; bottom: 0; }
+  .studio.hd-on .run-ed.folded { left: 0; right: 0; bottom: 0; height: 52px; border-radius: 16px 16px 0 0; padding: 0 12px; gap: 8px; }
+  .studio.hd-on.hd-chat .bot { top: auto; left: 0; right: 0; bottom: 0; height: 56dvh; }
+  .studio.hd-on.hd-chat .bot .bot-panel { border-radius: 16px 16px 0 0; }
+  .studio.hd-on .bot .bot-btn { display: none !important; }
+  .studio.hd-on .run-ed .re-headbtn > button, .studio.hd-on .run-ed .re-fold,
+  .studio.hd-on .run-ed :is(.hd-modes, .re-chips) button, .studio.hd-on .run-ed .pfl-step button { min-height: 44px; }
+  .studio.hd-on .run-ed .re-fold { width: 44px; height: 44px; }
+}
+@media (max-width: 900px) { .studio.hd-on .run-ed .re-fold .ic { transform: rotate(-90deg); } } /* 아래 시트: 접기는 아래, 펼치기는 위 */
+
+/* ===== 첫 화면·처음 만들기·방문 신청·내 집·로그인 (docs/ui-rules.md) =====
+   첫 화면은 사진 위 낮은 올리기 판 + 샘플 집 한 줄 띠로 첫 화면 안에 다 들어오게. 샘플·최근·내 집은 같은 가로 타일.
+   처음 만들기 세 단계(벽 확인 → 영역·설비 → 설문)는 같은 꽉 찬 흰 화면, 설문 중 게이지는 맨 위 띠.
+   고른 칩은 잉크(빨강 아님), 상자는 선 하나, 휴대폰 로그인·가입 설문은 아래 시트. */
+
+/* ---- 올리기 칸: 아이콘 왼쪽, 이름·설명 오른쪽의 낮은 칸 (모든 폭) ---- */
+body[data-route="home"] .slot {
+  display: grid; grid-template-columns: 28px minmax(0, 1fr); grid-template-rows: auto auto;
+  align-content: center; justify-items: start; gap: 2px 12px; min-height: 76px; padding: 12px 16px; text-align: left;
+}
+body[data-route="home"] .slot > .ic { grid-row: 1 / 3; width: 28px; height: 28px; align-self: center; }
+body[data-route="home"] .slot :is(.slot-hint, .slot-file) { grid-column: 2; }
+body[data-route="home"] .slot.has { border-color: var(--ink); }
+body[data-route="home"] .slot.has .ic { color: var(--ink); opacity: 1; }
+body[data-route="home"] .slot.over { border-color: var(--ink); }
+body[data-route="home"] .start-box { border: 1px solid var(--line); border-radius: 12px; box-shadow: none; }
+
+/* ---- 샘플 집·최근에 만든 집·내 집: 그림 왼쪽 + 이름 오른쪽 가로 타일 ---- */
+body[data-route="home"] .sample, .recent .proj > a, .homes a {
+  display: grid; grid-template-columns: 128px minmax(0, 1fr); align-items: center; gap: 4px 12px;
+}
+body[data-route="home"] .sample .sample-img, .recent .proj .sample-img, .homes .sample-img { aspect-ratio: 4 / 3; }
+.homes .sample-img { grid-row: 1 / 4; }
+body[data-route="home"] .sample b { padding: 0; font-size: 14px; word-break: keep-all; }
+.recent .list { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.recent .proj { border: 1px solid var(--line); border-radius: 12px; box-shadow: none; }
+.recent .proj:hover { box-shadow: none; border-color: var(--ink); }
+.recent .proj > a { padding: 8px; gap: 0 12px; }
+.recent .proj > a b { padding: 0 44px 0 0; }
+.recent .proj .sample-img .ic { width: 28px; height: 28px; }
+.recent .proj-del { top: 50%; right: 8px; transform: translateY(-50%); width: 36px; min-width: 36px; height: 36px; background: none; color: var(--graphite); }
+.recent .proj-del:hover { background: var(--drafting); color: var(--ink); transform: translateY(-50%); }
+.recent .proj-del.ask { width: auto; background: var(--lg); color: #fff; }
+/* 로그아웃: 안내 한 줄 */
+.recent .list li.muted { grid-column: 1 / -1; padding: 16px 20px; border: 1px dashed var(--line); border-radius: 12px; word-break: keep-all; }
+.recent .list li.muted .link { margin-left: 8px; }
+
+@media (min-width: 761px) {
+  /* 줄 이름은 class로 (설문 답에 따라 샘플 칸이 앞에 오면 :first-child가 바뀐다) */
+  body[data-route="home"] .start-box:has(.slots) { grid-area: up; align-self: start; }
+  body[data-route="home"] .start-box:has(.samples) {
+    grid-area: sm; display: grid; grid-template-columns: 148px minmax(0, 1fr); align-items: center; gap: 16px; padding: 16px 20px;
+  }
+  body[data-route="home"] .start-box:has(.samples) h2 { word-break: keep-all; }
+  body[data-route="home"] .samples { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  body[data-route="home"] .hero { gap: 24px 40px; padding-top: calc(var(--topbar) + 32px); }
+  body[data-route="home"] .recent { padding-top: 24px; }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  body[data-route="home"] .start-box:has(.samples) { grid-template-columns: minmax(0, 1fr); }
+  body[data-route="home"] .sample { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  /* 2+1로 하나가 홀로 남던 격자 → 한 줄에 하나 */
+  body[data-route="home"] .samples { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  body[data-route="home"] .sample, .recent .proj > a, .homes a { grid-template-columns: 112px minmax(0, 1fr); }
+  .recent .list { grid-template-columns: minmax(0, 1fr); }
+  .hauni-start, .recent .proj-del { min-height: 44px; height: 44px; }
+  .recent .proj-del { width: 44px; min-width: 44px; }
+  body[data-route="home"] .start-foot .primary { min-height: 44px; }
+}
+
+/* ---- 내 집 (#/me): 첫 화면과 같은 타일, 이름은 사람이 붙인 이름 ---- */
+.homes { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.homes a { padding: 8px; border: 1px solid var(--line); border-radius: 12px; box-shadow: none; color: var(--ink); }
+.homes a:hover { box-shadow: none; border-color: var(--ink); }
+.homes a b { font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.homes a span:not(.sample-img) { word-break: keep-all; }
+.homes a .go { margin-top: 0; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.homes .sample-img { border-radius: 8px; background: var(--drafting); }
+.gate { box-shadow: none; border: 1px solid var(--line); border-radius: 12px; }
+
+/* ---- 로그인·가입·가입 설문 ---- */
+dialog.auth input:focus-visible, dialog.survey input:focus-visible,
+.visit-page :is(input, textarea):focus-visible, .onb:not(.comparison-brief) input:focus-visible {
+  outline: 2px solid var(--ink); outline-offset: -1px; box-shadow: none; /* 테두리 + 바깥 고리 두 겹 대신 하나 */
+}
+@media (max-width: 720px) {
+  /* 휴대폰: 가운데 상자 대신 아래에서 올라오는 시트 */
+  dialog.auth, dialog.survey {
+    width: 100%; max-width: 100%; margin: auto 0 0; border-radius: 16px 16px 0 0; max-height: 92dvh;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  dialog.auth[open], dialog.survey[open] { animation: sheet-up .3s cubic-bezier(.32, .72, 0, 1); }
+  dialog.auth .auth-go, dialog.survey .primary { min-height: 48px; }
+}
+@keyframes sheet-up { from { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { dialog.auth[open], dialog.survey[open] { animation: dlg-in .18s ease; } }
+
+/* ---- 고르는 칩: 잉크 테두리·굵은 글자·연한 바탕 (설문·가입 설문) ---- */
+:is(.onb:not(.comparison-brief), dialog.survey) .onb-chip { transition: border-color .15s, background-color .15s, transform .12s; }
+:is(.onb:not(.comparison-brief), dialog.survey) .onb-chip:active { transform: scale(.97); }
+:is(.onb:not(.comparison-brief), dialog.survey) .onb-chip.on { border-color: var(--ink); background: var(--drafting); color: var(--ink); font-weight: 700; }
+.onb:not(.comparison-brief) .onb-dots li.on { background: var(--ink); }
+.onb-model:has([data-home-area]) { grid-template-columns: max-content minmax(0, 1fr); }
+html body .onb:not(.comparison-brief) .onb-card { border: 1px solid var(--line); border-radius: 12px; }
+@media (pointer: coarse) { .onb:not(.comparison-brief) .onb-chip, .onb:not(.comparison-brief) .onb-foot button, #onbSkip { min-height: 44px; } }
+
+/* ---- 처음 만들기: 영역·설비도 벽 확인과 같은 꽉 찬 흰 화면 ---- */
+.hp.hp-first { padding: 0; background: var(--sheet); place-items: stretch; }
+.hp.hp-first .hp-card { width: 100%; height: 100%; max-width: none; border-radius: 0; box-shadow: none; }
+.hp.hp-first .hp-head { align-items: center; padding: 16px 20px 12px; }
+.hp.hp-first .hp-head h2 { font-size: 20px; letter-spacing: -.02em; }
+.hp.hp-first .hp-head .sub { font-size: var(--t-md); word-break: keep-all; }
+.hp.hp-first .hp-head .row button { min-height: 44px; padding: 10px 22px; white-space: nowrap; }
+.hp.hp-first .hp-tools { padding: 0 20px; border-bottom: 1px solid var(--line); }
+.hp.hp-first .hp-main { border-top: 0; grid-template-columns: minmax(0, 1fr) 360px; }
+@media (max-width: 860px) { .hp.hp-first .hp-main { grid-template-columns: minmax(0, 1fr); grid-template-rows: 52% 48%; } }
+@media (max-width: 560px) {
+  /* 휴대폰: 제목 아래 단추 둘을 같은 폭 한 줄로 (세로로 쌓이던 것) */
+  .hp.hp-first .hp-head { flex-direction: column; align-items: stretch; gap: 12px; padding: 12px 14px 10px; }
+  .hp.hp-first .hp-head .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .hp.hp-first .hp-head .row button { padding: 10px 8px; }
+  .hp.hp-first .hp-tools { padding: 0 14px; }
+  .hp.hp-first :is(.hp-zone-btn, #hpUndo, .hp-chip) { min-height: 44px; }
+  .hp.hp-first .hp-tools .hp-hand { width: 44px; height: 44px; }
+}
+
+/* 설문을 묻는 동안: 게이지는 맨 위 띠, 설문은 바로 아래. 위·아래로 떨어져 가운데가 비거나 서로 덮지 않게 */
+.mk.mk-asking { place-items: start stretch; padding: 0; }
+.mk.mk-asking .mk-card {
+  width: 100%; height: 68px; justify-content: center; padding: 0 max(20px, calc((100% - 640px) / 2));
+  border: 0; border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none;
+}
+.mk.mk-asking .mk-gauge { margin: 0; }
+.mk.mk-asking .mk-gauge-top { font-size: 14px; }
+.mk.mk-asking .mk-gauge-top span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mk.mk-asking .mk-gauge-top b { font-size: 18px; }
+body:has(.mk-asking) .onb:not(.comparison-brief) { place-items: start center; padding: 92px 12px 16px; }
+body:has(.mk-asking) .onb:not(.comparison-brief) .onb-card { max-height: calc(100dvh - 108px); box-shadow: none; }
+/* 만드는 중 게이지·단계 점은 원래 LG 빨강 그대로 둔다 (진행 표시는 고른 상태가 아니다) */
+
+/* ---- 방문 신청 (#/r) ---- */
+.visit-form, .visit-guide, .visit-status { box-shadow: none; border: 1px solid var(--line); border-radius: 12px; }
+.visit-chip { background: var(--sheet); transition: border-color .15s, background-color .15s, transform .12s; }
+.visit-chip:active { transform: scale(.98); }
+.visit-chip.on, .visit-chip:has(:checked) { border-color: var(--ink); background: var(--drafting); box-shadow: inset 0 0 0 1px var(--ink); }
+.visit-chip.on :is(b, span), .visit-chip:has(:checked) :is(b, span) { color: var(--ink); font-weight: 700; }
+.visit-check input { accent-color: var(--ink); }
+@media (min-width: 901px) {
+  /* '신청한 뒤에는'은 신청서 위 가로 띠 하나(제목 | 세 단계 | 도면 안내), 아래는 신청서 | 내 신청.
+     긴 신청서를 내려도 '내 신청'은 옆에 남는다 */
+  .visit-grid { grid-template-areas: "guide guide" "form status"; }
+  .visit-side { display: contents; }
+  .visit-form { grid-area: form; }
+  .visit-status { grid-area: status; position: sticky; top: calc(var(--topbar) + 16px); }
+  .visit-guide {
+    grid-area: guide; display: grid; grid-template-columns: 112px minmax(0, 3fr) minmax(0, 1.3fr);
+    align-items: start; gap: 24px; padding: 16px 20px;
+  }
+  .visit-guide h2 { margin: 0; font-size: 15px; word-break: keep-all; }
+  .visit-guide .visit-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; }
+  .visit-guide .visit-steps span { word-break: keep-all; }
+  .visit-guide .visit-tip { margin: 0; padding: 0 0 0 24px; border-radius: 0; background: none; border-left: 1px solid var(--line); }
+}
+@media (max-width: 600px) {
+  .visit-page :is(input, textarea) { min-height: 44px; }
+  .visit-check { min-height: 44px; }
+  .visit-guide .btn, .visit-back { min-height: 44px; display: inline-flex; align-items: center; }
+}
+@media (max-width: 900px) {
+  .visit-guide .visit-tip { margin-top: 16px; padding: 12px 0 0; border-radius: 0; background: none; border-top: 1px solid var(--line); }
+}
+@media (min-width: 761px) and (max-height: 800px) {
+  /* 노트북(1280×720): 샘플 집 띠까지 첫 화면 안에 */
+  body[data-route="home"] .hero { gap: 16px 40px; padding-top: calc(var(--topbar) + 20px); }
+  body[data-route="home"] .hero h1 { font-size: clamp(34px, 2.6vw + 6px, 46px); margin-bottom: 10px; }
+  body[data-route="home"] .lede { margin-bottom: 0; line-height: 1.6; }
+  body[data-route="home"] .start-box { gap: 12px; padding: 16px 20px; }
+  body[data-route="home"] .slots-note { margin-top: 0; }
+}
+.homes .sample-img .ic { width: 28px; height: 28px; margin: 0; color: #b9b1a5; }
+/* ===== 편집기 기본 화면: 머리·제품 목록·도구줄·3D 위·구매·대화 (docs/ui-rules.md) =====
+   3D 위에 떠 있던 판(제품 상세·주문서·하우니 대화)은 오른쪽 칸에 붙이고 3D를 그만큼 줄인다.
+   보기 단추(위에서·걸어 보기·실사)와 살아 보기 스위치는 3D 위쪽에 붙은 띠 한 줄로 모은다.
+   구매·설치 띠는 3D에서 내려 왼쪽 목록 아래에 붙인다. 고른 것 표시는 빨강 대신 잉크.
+   휴대폰은 머리 한 줄, 3D는 화면 끝까지, 서랍·상세·대화는 아래에서 올라오는 56% 시트.
+   하우니와 설계하기(.hd-on)·맞춤가구(.run-on)·걸어 보기(.walking)는 건드리지 않는다. */
+
+/* ---- 왼쪽 목록 (넓은 화면·휴대폰 같이) ---- */
+/* 고른 탭·대분류·든 제품: 잉크 (빨강은 주 단추만) */
+.studio .lib .lib-tabs.lib-tabs button.on,
+.studio .lib .lib-tabs.lib-tabs [data-tab].on { border-bottom-color: var(--ink); }
+.grp-grid .grp.on, .grp-grid .grp.on:hover { background: var(--drafting); border: 1px solid var(--ink); box-shadow: none; }
+.grp-grid .grp.on b, .grp-grid .grp.on .ic { color: var(--ink); font-weight: 700; }
+.studio .lib .prod.armed { background: var(--drafting); box-shadow: inset 0 0 0 1.5px var(--ink); }
+/* 하우니와 설계하기 입구: 그러데이션 상자 대신 평평한 한 칸 */
+.catalog-design-entry .run-cta {
+  min-height: 0; margin: 0; padding: 12px; gap: 12px; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--sheet); box-shadow: none;
+}
+.catalog-design-entry .run-cta:hover:not(:disabled) { border-color: var(--ink); background: var(--drafting); }
+.catalog-design-entry .run-cta .ic { width: 24px; height: 24px; }
+.catalog-design-entry .run-cta small { word-break: keep-all; }
+/* 이 집에 들어가는 제품의 '배치'는 보조 단추 (빨강은 주 단추 하나) */
+.sugg-place { background: var(--sheet); color: var(--ink); border: 1px solid var(--line); font-weight: 600; }
+.sugg-place:hover { background: var(--drafting); border-color: var(--ink); }
+
+/* 제품 카드 아래: 색 한 줄(길면 줄바꿈) · 추천 이름과 설치 확인 한 줄(글자) · 단추 한 줄
+   (예전엔 색+배치하기 / 추천 알약 / 설치 확인 / 설계에 담기+수량 네 줄이었다) */
+.studio .lib .prod .card-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 0; padding-top: 8px; }
+.studio .lib .prod .card-foot > .color-row { order: 0; flex: 1 1 100%; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.studio .lib .prod .card-foot .one-color { white-space: normal; overflow: visible; text-overflow: clip; word-break: keep-all; font-size: 12px; line-height: 1.4; color: var(--graphite); }
+.studio .lib .prod .card-foot > .design-model { display: contents; }
+.studio .lib .prod .design-model > .kit-tag.rec {
+  order: 1; flex: none; padding: 0; border-radius: 0; background: none; color: var(--ink); font-size: 12px; font-weight: 600;
+}
+.studio .lib .prod .design-model > .design-install-status { order: 2; flex: 1 1 auto; font-size: 12px; color: var(--graphite); }
+/* 추천 이름·설치 확인 줄 뒤에서 줄을 바꿔 단추는 늘 맨 아래 한 줄 */
+.studio .lib .prod .design-model:has(> .kit-tag)::before { content: ""; order: 3; flex: 1 0 100%; height: 0; margin-top: -8px; }
+.studio .lib .prod .design-model > [data-design-add] { order: 3; flex: none; }
+.studio .lib .prod .design-model > label { order: 4; flex: none; margin: 0; display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--graphite); }
+.studio .lib .prod .design-model > label:has(> input[value="0"]) { display: none; } /* 담기 전 수량 0 칸은 숨긴다: 담으면 나타난다 */
+.studio .lib .prod .design-model > label input { width: 52px; height: 36px; padding: 0 8px; }
+.studio .lib .prod .card-foot > .place-btn { order: 5; margin-left: auto; }
+.studio .lib .prod .design-model > small:not(.design-install-status) { order: 6; flex: 1 1 100%; font-size: 12px; color: var(--graphite); }
+.studio .lib .prod .card-foot :is([data-design-add], .place-btn) { height: 36px; min-height: 36px; padding: 0 12px; font-size: 13px; }
+.studio .lib .prod .card-foot .place-btn { background: var(--sheet); color: var(--ink); border: 1px solid var(--line); }
+.studio .lib .prod .card-foot .place-btn:hover { border-color: var(--ink); background: var(--drafting); }
+
+/* 검색·정렬·필터 칸 높이: 넓은 화면 36px */
+.studio .lib #sortBy { height: 36px; padding: 0 28px 0 10px; }
+.studio .lib .won-in { min-height: 36px; align-items: center; }
+.studio .lib :is(#fW, #fH) { height: 36px; }
+.studio .lib #resetFilter, .studio .lib #applyFilter { min-height: 36px; }
+.studio .lib #moreFilter > summary { min-height: 36px; }
+
+/* ---- 넓은 화면 ---- */
+@media (min-width: 901px) {
+  .studio:not(.app) { --dock-w: clamp(340px, 27vw, 400px); --tb-h: 64px; }
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking) .stage > .toolbar { height: var(--tb-h); min-height: 0; flex-wrap: nowrap; }
+
+  /* 제품 상세·주문서·하우니 대화는 오른쪽 칸 (도구줄 아래부터 화면 끝까지). 3D가 그만큼 줄어든다 */
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking):has(#pdModal:not([hidden]), #orderSheet:not([hidden]), .bot.open) .stage {
+    display: grid; grid-template-columns: minmax(0, 1fr) var(--dock-w); grid-template-rows: auto auto auto minmax(0, 1fr);
+  }
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking) .stage > .toolbar { grid-column: 1 / -1; grid-row: 1; }
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking) .stage > .live-bar { grid-column: 1; grid-row: 2; }
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking) .stage > .diff-bar { grid-column: 1; grid-row: 3; }
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking) .stage > .canvas { grid-column: 1; grid-row: 4; }
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking) .stage > :is(.pd-modal, .order-sheet) {
+    grid-column: 2; grid-row: 2 / -1; position: relative; inset: auto; z-index: 7; width: auto; max-height: none; margin: 0;
+    padding: 16px; border: 0; border-left: 1px solid var(--line); border-radius: 0; box-shadow: none; animation: none; overflow-y: auto; overscroll-behavior: contain;
+  }
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking) .bot.open {
+    top: calc(var(--topbar) + var(--tb-h)); right: 0; bottom: 0; width: var(--dock-w); gap: 0; align-items: stretch;
+  }
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking) .bot.open .bot-panel {
+    width: 100%; height: 100%; max-height: none; border-radius: 0; box-shadow: none; animation: none; border-left: 1px solid var(--line);
+  }
+  /* 대화가 붙어 있으면 여는 동그라미는 숨긴다 (닫기는 대화 머리의 ×). 상세를 열면 대화는 잠시 숨는다 */
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking) .bot.open :is(.bot-btn, .bot-hint) { display: none !important; }
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking):has(#pdModal:not([hidden])) .bot { display: none; }
+
+  /* 상세 창 안: 보조 단추는 흰 바탕 테두리, 아래 단추 줄은 그러데이션 없이 선 하나 */
+  .studio:not(.app) .pd-modal .pd-actions { bottom: -16px; margin: 0 -16px -16px; padding: 12px 16px 16px; background: var(--sheet); border-top: 1px solid var(--line); }
+  .studio:not(.app) .pd-modal .pd-actions > :is(button, .btn) { min-height: 36px; padding: 8px 12px; border-radius: 999px; font-size: 13px; }
+  .studio:not(.app) .pd-modal .pd-actions > .primary { min-height: 40px; font-size: 14px; }
+  .studio:not(.app) .pd-modal .pd-actions > .ghost { background: var(--sheet); border: 1px solid var(--line); color: var(--ink); }
+  .studio:not(.app) .pd-modal .pd-actions > .ghost:hover { background: var(--drafting); border-color: var(--ink); }
+  .studio:not(.app) .pd-modal .pd-close { top: 8px; right: 8px; height: 36px; }
+  .studio:not(.app) .order-sheet :is(button, .btn, summary):not(.linklike):not(.link) { min-height: 36px; }
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking) .canvas .minimap :is(.mini-grow, .pip-swap) { height: 36px; min-height: 36px; padding: 0 12px; box-shadow: none; }
+
+  /* 3D 위쪽 띠: 왼쪽 보기 단추, 오른쪽 살아 보기 스위치. 떠 있던 카드 둘을 띠 하나로 */
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .view-stack {
+    top: 0; left: 0; right: 0; height: 52px; flex-direction: row; align-items: center; gap: 8px; padding: 0 12px;
+    border: 0; border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none; background: var(--sheet);
+  }
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .canvas > .sim-switches {
+    top: 8px; right: 12px; height: 36px; padding: 0; gap: 8px; border: 0; border-radius: 0; box-shadow: none; background: none;
+  }
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .canvas > .sim-switches::before {
+    content: "살아 보기"; margin-right: 4px; font-size: 13px; color: var(--graphite); white-space: nowrap;
+  }
+  /* 3D 위에 잠깐 뜨는 것(들어가요 판정·안내·조작키·도면·실측·실사)은 띠 아래에서 시작한다 */
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .canvas > :is(.fit-badge, .hint, .render-wait, .measure-card) { top: 64px; }
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .canvas > .need-banner { top: 64px; }
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .canvas > .fit-badge:not([hidden]) + .need-banner { top: 128px; }
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .canvas > :is(.keys-pop, .extra-pop) { top: 64px; max-height: calc(100% - 76px); }
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .canvas > .render-shot { top: 66px; }
+  /* 오른쪽 칸이 열려 3D가 좁아지면 '살아 보기' 글은 빼고 스위치만 (띠가 한 줄을 넘지 않게) */
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking)[data-view="3d"]:has(#pdModal:not([hidden]), #orderSheet:not([hidden]), .bot.open) .canvas > .sim-switches::before { content: none; }
+  /* 3D 위 도면 미니맵: 왼쪽 아래 모서리에 붙인다 */
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking) .canvas .minimap {
+    left: 0; bottom: 0; border-radius: 0; box-shadow: none; border: 0; border-top: 1px solid var(--line); border-right: 1px solid var(--line);
+  }
+  /* 구매·설치 띠: 3D 위가 아니라 왼쪽 목록 맨 아래에 붙는다 (목록은 그만큼 위에서 끝난다).
+     3D에서 맞춤장·세탁·벽·대체 제품을 고른 동안은 .side가 정보 카드를 함께 띄우므로 예전 자리(3D 오른쪽 아래)에 둔다 */
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking):not(.lib-folded):not(.cab-sel):not(.laundry-sel):not(.wall-sel):not(.alt-sel) .side {
+    grid-area: lib; align-self: end; justify-self: stretch; width: auto; margin: 0; z-index: 6;
+  }
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking):not(.lib-folded):not(.cab-sel):not(.laundry-sel):not(.wall-sel):not(.alt-sel) .side .order-bar {
+    border: 0; border-top: 1px solid var(--line); border-right: 1px solid var(--line); border-radius: 0; box-shadow: none; padding: 8px 16px 12px;
+  }
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking):not(.lib-folded):not(.cab-sel):not(.laundry-sel):not(.wall-sel):not(.alt-sel) .side .order-bar.folded { padding: 0; }
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking):not(.lib-folded):not(.cab-sel):not(.laundry-sel):not(.wall-sel):not(.alt-sel) .side .order-bar.folded .order-fold {
+    width: 100%; min-height: 52px; padding: 0 16px; justify-content: space-between; border-radius: 0; box-shadow: none; background: var(--sheet);
+  }
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking):not(.lib-folded):not(.cab-sel):not(.laundry-sel):not(.wall-sel):not(.alt-sel) .side .order-bar.folded .order-fold:hover { background: var(--drafting); }
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking):not(.lib-folded):not(.cab-sel):not(.laundry-sel):not(.wall-sel):not(.alt-sel) .side .order-bar:not(.folded) .order-fold { width: 36px; height: 36px; }
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking):not(.lib-folded):not(.cab-sel):not(.laundry-sel):not(.wall-sel):not(.alt-sel) .side .order-bar .primary { min-height: 40px; padding: 8px 14px; border-radius: 999px; }
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking):not(.lib-folded):not(.cab-sel):not(.laundry-sel):not(.wall-sel):not(.alt-sel) .lib { padding-bottom: var(--order-h, 53px); }
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking):not(.lib-folded):not(.cab-sel):not(.laundry-sel):not(.wall-sel):not(.alt-sel):has(.order-bar:not(.folded)) { --order-h: 116px; }
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking):not(.cab-sel):not(.laundry-sel):not(.wall-sel):not(.alt-sel):has(#pdModal:not([hidden]), #orderSheet:not([hidden]), .bot.open) .side.side { display: none; } /* 고른 동안 .side는 왼쪽 도구 판이라 오른쪽 칸이 열려도 남긴다 */
+}
+
+/* 대화 입력창 초점: 잉크 테두리 한 겹 (두 겹 테두리 없이) */
+.studio:not(.hd-on) .bot #botIn:focus-visible { outline: 2px solid var(--ink); outline-offset: 0; box-shadow: none; }
+
+/* 보기 단추·살아 보기 스위치: 칩 하나 모양 (고른 것은 잉크 테두리·굵은 글자·연한 바탕). 띠가 있는 크기에서만 */
+@media (min-width: 901px), (max-width: 699px) {
+.studio:not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .view-stack .vbtn {
+  flex-direction: row; width: auto; height: 36px; padding: 0 12px; gap: 6px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--sheet); color: var(--ink); font-size: 13px; font-weight: 500;
+}
+.studio:not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .view-stack .vbtn .ic { width: 16px; height: 16px; }
+.studio:not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .view-stack .vbtn:hover { background: var(--drafting); border-color: var(--ink); }
+.studio:not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .view-stack .vbtn.on { border-color: var(--ink); background: var(--drafting); color: var(--ink); font-weight: 700; }
+.studio:not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .canvas > .sim-switches .simsw {
+  height: 36px; padding: 0 12px 0 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--sheet); font-weight: 500;
+}
+.studio:not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .canvas > .sim-switches .simsw:hover { border-color: var(--ink); background: var(--drafting); }
+.studio:not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .canvas > .sim-switches .simsw.on { border-color: var(--ink); background: var(--drafting); font-weight: 700; }
+}
+.sim-switches .simsw.on .sw-track { background: var(--ink); } /* 켠 스위치는 잉크 (빨강은 주 단추만) */
+
+/* ---- 휴대폰 ---- */
+@media (max-width: 699px) {
+  /* 머리 한 줄: 도면·실측·⋯·저장을 맨 위 막대 안(로고 옆)으로. 3D는 화면 끝까지 붙인다 */
+  .studio.app:not(.hd-on):not(.run-on) {
+    padding: 0 0 env(safe-area-inset-bottom); gap: 0;
+    grid-template-rows: minmax(0, 1fr) auto; grid-template-areas: "stage" "dock";
+  }
+  .studio.app:not(.hd-on):not(.run-on) .studio-head {
+    position: fixed; top: 0; left: 56px; z-index: 21; height: var(--topbar); padding: env(safe-area-inset-top) 0 0; gap: 0;
+  }
+  .studio.app:not(.hd-on):not(.run-on) .studio-head .studio-title { display: none; }
+  .studio.app:not(.hd-on):not(.run-on) .file-bar { gap: 8px; }
+  .studio.app:not(.hd-on):not(.run-on) .file-bar .fbtn { height: 44px; min-height: 44px; }
+  .studio.app:not(.hd-on):not(.run-on) .file-bar .fbtn.icon-only { width: 44px; }
+  .studio.app:not(.hd-on):not(.run-on) .file-bar .fbtn.primary { padding: 0 16px; border-radius: 999px; }
+  .studio.app:not(.hd-on):not(.run-on) .file-menu { left: 0; right: auto; }
+  .studio.app:not(.hd-on):not(.run-on) .file-menu .fbtn { height: 44px; }
+  .studio.app:not(.hd-on):not(.run-on) :is(.stage, .lib, .side) { border-radius: 0; box-shadow: none; }
+  .studio.app:not(.hd-on):not(.run-on) :is(.lib, .side) { border-top: 1px solid var(--line); }
+
+  /* 3D 위쪽 띠 (보기 두 개 + 살아 보기 셋). 스위치는 칩 모양으로 줄여 한 줄에 */
+  .studio.app:not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .view-stack {
+    top: 0; left: 0; right: 0; height: 52px; flex-direction: row; align-items: center; gap: 8px; padding: 0 8px;
+    border: 0; border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none; background: var(--sheet);
+  }
+  .studio.app:not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .view-stack .vbtn { padding: 0 10px; }
+  .studio.app:not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .view-stack .vbtn .ic { display: none; }
+  .studio.app:not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .canvas > .sim-switches {
+    top: 4px; right: 8px; left: auto; height: 44px; padding: 0; gap: 4px; border: 0; border-radius: 0; box-shadow: none; background: none;
+  }
+  .studio.app:not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .canvas > .sim-switches .simsw { padding: 0 10px; gap: 0; }
+  .studio.app:not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .canvas > .sim-switches .sw-track { display: none; }
+  .studio.app:not(.hd-on):not(.run-on):not(.walking) .fit-badge { top: 60px; }
+  /* 하우니 동그라미: 띠 아래 오른쪽 (예전 자리는 띠와 겹친다) */
+  .studio.app:not(.hd-on):not(.run-on):not(.walking) .bot:not(.open) { top: calc(var(--topbar) + 110px + 52px + 8px); right: 8px; }
+  .studio.app.walking:not(.hd-on):not(.run-on) .bot:not(.open) { top: calc(var(--topbar) + 110px + 8px); right: 8px; }
+
+  /* 서랍·상세·대화: 아래에서 올라오는 56% 시트. 위에는 3D가 보이고, 3D 위 떠 있는 것은 숨긴다 */
+  .studio.app.lib-open:not(.hd-on):not(.run-on):not(.walking)::after { content: none; }
+  .studio.app.lib-open:not(.hd-on):not(.run-on):not(.walking) .lib.lib {
+    left: 0; right: 0; bottom: 0; height: 56dvh; max-height: 56dvh; border-radius: 16px 16px 0 0;
+    border: 0; border-top: 1px solid var(--line); box-shadow: 0 -8px 24px -16px rgba(18, 14, 12, .35);
+  }
+  .studio.app:not(.hd-on):not(.run-on):not(.walking):is(.lib-open, :has(#pdModal:not([hidden]), .bot.open)) :is(.stage > .toolbar, .view-stack, .canvas > .sim-switches, .fit-badge) { display: none !important; }
+  .studio.app:not(.hd-on):not(.run-on):not(.walking) .pd-modal {
+    left: 0; right: 0; bottom: 0; max-height: 56dvh; padding: 16px; border: 0; border-top: 1px solid var(--line);
+    border-radius: 16px 16px 0 0; box-shadow: 0 -8px 24px -16px rgba(18, 14, 12, .35); animation: none;
+  }
+  /* 상세 시트: 사진은 왼쪽 작게, 이름·가격은 오른쪽 (사진이 시트 절반을 먹지 않게) */
+  .studio.app:not(.hd-on):not(.run-on):not(.walking) .pd-modal .pd-top { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; align-items: start; }
+  .studio.app:not(.hd-on):not(.run-on):not(.walking) .pd-modal .pd-photo { height: 104px; padding: 4px; }
+  .studio.app:not(.hd-on):not(.run-on):not(.walking) .pd-modal .pd-photo span { display: none; }
+  .studio.app:not(.hd-on):not(.run-on):not(.walking) .pd-modal .pd-title h2 { padding-right: 64px; font-size: 16px; }
+  .studio.app:not(.hd-on):not(.run-on):not(.walking) .pd-modal .pd-close { top: 0; right: 0; height: 44px; min-height: 44px; }
+  .studio.app:not(.hd-on):not(.run-on):not(.walking) .pd-modal .pd-actions { bottom: -16px; margin: 0 -16px -16px; padding: 12px 16px 16px; background: var(--sheet); border-top: 1px solid var(--line); }
+  .studio.app:not(.hd-on):not(.run-on):not(.walking) .pd-modal .pd-actions > :is(button, .btn) { min-height: 44px; padding: 8px 12px; }
+  .studio.app:not(.hd-on):not(.run-on):not(.walking) .pd-modal .pd-actions > .ghost { background: var(--sheet); border: 1px solid var(--line); }
+  .studio.app:not(.hd-on):not(.run-on):not(.walking) .bot.open { top: auto; left: 0; right: 0; bottom: 0; height: 56dvh; align-items: stretch; }
+  .studio.app:not(.hd-on):not(.run-on):not(.walking) .bot.open .bot-panel {
+    width: 100%; height: 100%; max-height: none; border-radius: 16px 16px 0 0; border-top: 1px solid var(--line);
+    box-shadow: 0 -8px 24px -16px rgba(18, 14, 12, .35); animation: none;
+  }
+  .studio.app:not(.hd-on):not(.run-on):not(.walking) .bot.open :is(.bot-btn, .bot-hint) { display: none !important; }
+  /* 주문서는 맨 위 막대 아래 화면 전체 (신청서라 3D 대신 한 화면) */
+  .studio.app:not(.hd-on):not(.run-on):not(.walking) .order-sheet { top: var(--topbar); left: 0; right: 0; bottom: 0; inset: var(--topbar) 0 0 0; border: 0; border-radius: 0; box-shadow: none; padding: 16px; }
+  .studio.app:not(.hd-on):not(.run-on):not(.walking) .order-sheet :is(button, .btn, select):not(.linklike):not(.link) { min-height: 44px; }
+  /* 휴대폰 단추 44px (맨 위 막대·도구줄·3D 띠·목록·주문서) */
+  body:has(.studio.app:not(.hd-on):not(.run-on)) :is(#acctLogin, #install) { height: 44px; min-height: 44px; }
+  .studio.app:not(.hd-on):not(.run-on) .stage .toolbar :is(.furn-btn, .icon-btn) { height: 44px; min-height: 44px; }
+  .studio.app:not(.hd-on):not(.run-on):not(.walking) .order-sheet summary { min-height: 44px; }
+  .studio.app:not(.hd-on):not(.run-on):not(.walking) :is(.vbtn, .simsw) { height: 44px !important; }
+  .studio.app:not(.hd-on):not(.run-on):not(.walking) .lib :is(#libMore, #orderMini, .sugg-place, #askBot, #q, #sortBy, #fW, #fH, #resetFilter, #applyFilter, .grp) { min-height: 44px; }
+  .studio.app:not(.hd-on):not(.run-on):not(.walking) .lib .won-in { min-height: 44px; }
+  .studio.app:not(.hd-on):not(.run-on):not(.walking) .lib .prod .card-foot :is([data-design-add], .place-btn) { height: 44px; min-height: 44px; }
+  .studio.app:not(.hd-on):not(.run-on):not(.walking) .lib .prod .design-model > label input { height: 44px; }
+}
+/* ===================== 편집기 도구 판 (docs/ui-rules.md) =====================
+   영역·설비 · 벽 고치기 · 고른 물건 · 여러 개 선택 · 조작키 · 살아 보기 정보를 3D 위에 띄우지 않고
+   왼쪽 칸(제품 목록 자리)에 붙인다. 판이 열리면 제품 목록은 잠깐 비키고 3D는 그대로 넓다.
+   머리 한 줄 = 판 이름 + 오른쪽 끝 닫기·접기(‹). 접으면 48px 띠에 판 이름만 남고 3D가 넓어진다. */
+.dock-fold { display: none; }
+@media (min-width: 1101px) {
+  .studio:not(.app) { --dock-w: clamp(300px, 22vw, 380px); } /* 1280에서도 도구줄이 한 줄로 남는 폭 */
+  /* 판이 열린 상태: 오른쪽 아래 신청 칸(.side) 판 · 그 밖의 판(.canvas 안) */
+  .studio:not(.app, .walking, .run-on):is(.wall-sel, .alt-sel, .cab-sel, .laundry-sel, :has(#selList:not([hidden])), :has(#keysPop:not([hidden]))),
+  .studio:not(.app, .walking, .run-on, .wall-sel, .alt-sel, .cab-sel, .laundry-sel):not(:has(#selList:not([hidden]), #keysPop:not([hidden]))):has(#simctl:not(:empty)) {
+    grid-template-columns: var(--dock-w) minmax(0, 1fr); grid-template-areas: "lib stage";
+  }
+  .studio:not(.app, .walking, .run-on).dock-folded:is(.wall-sel, .alt-sel, .cab-sel, .laundry-sel, :has(#selList:not([hidden])), :has(#keysPop:not([hidden]))),
+  .studio:not(.app, .walking, .run-on, .wall-sel, .alt-sel, .cab-sel, .laundry-sel).sim-folded:not(:has(#selList:not([hidden]), #keysPop:not([hidden]))):has(#simctl:not(:empty)) {
+    grid-template-columns: 48px minmax(0, 1fr);
+  }
+  .studio:not(.app, .walking, .run-on):is(.wall-sel, .alt-sel, .cab-sel, .laundry-sel, :has(#selList:not([hidden]), #keysPop:not([hidden]), #simctl:not(:empty))) :is(.lib, .lib-fold) { display: none; }
+
+  /* 판 하나의 모양: 왼쪽 칸 꽉 채움, 오른쪽 1px 선, 둥근 모서리·그림자 없음, 머리 아래 한 번에 스크롤 */
+  .studio:not(.app, .walking, .run-on):is(.wall-sel, .alt-sel, .cab-sel, .laundry-sel) .side {
+    grid-area: lib; align-self: stretch; justify-self: stretch; width: auto; margin: 0; z-index: 4;
+    display: flex; flex-direction: column; min-height: 0; pointer-events: auto;
+    background: var(--sheet); border: 0; border-right: 1px solid var(--line); border-radius: 0; box-shadow: none;
+  }
+  .studio:not(.app, .walking, .run-on):is(.wall-sel, .alt-sel, .cab-sel, .laundry-sel) .side .side-body {
+    display: flex; flex-direction: column; flex: 1; width: auto; min-height: 0; max-height: none; margin: 0;
+    padding: 0 16px 24px; border-radius: 0; box-shadow: none; background: none; overflow-y: auto; overscroll-behavior: contain;
+  }
+  .studio:not(.app, .walking, .run-on):is(.wall-sel, .alt-sel, .cab-sel, .laundry-sel) .side :is(.order-bar, #mapSlot, #suggSlot, #plBox, #chkBox) { display: none !important; }
+  .studio:not(.app, .walking, .run-on) :is(#selList, #keysPop):not([hidden]),
+  .studio:not(.app, .walking, .run-on, .wall-sel, .alt-sel, .cab-sel, .laundry-sel):not(:has(#selList:not([hidden]), #keysPop:not([hidden]))) #simctl:not(:empty) {
+    position: fixed; top: var(--topbar); left: 0; bottom: 0; right: auto; z-index: 9; transform: none;
+    width: var(--dock-w); max-width: none; max-height: none; margin: 0; padding: 0 16px 24px;
+    background: var(--sheet); border: 0; border-right: 1px solid var(--line); border-radius: 0; box-shadow: none;
+    overflow-y: auto; overscroll-behavior: contain; font-size: 14px;
+  }
+  /* 다른 판이 열려 있으면 살아 보기 정보는 잠깐 숨긴다 (같은 칸) */
+  .studio:not(.app, .walking, .run-on):is(.wall-sel, .alt-sel, .cab-sel, .laundry-sel, :has(#selList:not([hidden]), #keysPop:not([hidden]))) :is(#simctl, #simFold) { display: none; }
+
+  /* 머리 한 줄: 판 이름 왼쪽, 닫기·접기 오른쪽 (접기 단추는 칸 오른쪽 위에 고정, 머리는 그만큼 비운다) */
+  .studio:not(.app, .walking, .run-on) :is(.side .hp-head, .side .wm-head, #keysPop .keys-head, #selList .sel-head) {
+    position: sticky; top: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    min-height: 60px; margin: 0 -16px 12px; padding: 12px 60px 12px 16px; background: var(--sheet); border-bottom: 1px solid var(--line);
+  }
+  .studio:not(.app, .walking, .run-on) :is(.side .hp-head, .side .wm-head) h2,
+  .studio:not(.app, .walking, .run-on) #keysPop .keys-head b,
+  .studio:not(.app, .walking, .run-on) #selList .sel-head b { margin: 0; font-size: 16px; font-weight: 700; white-space: nowrap; }
+  .studio:not(.app, .walking, .run-on) .side .hp-head > span,
+  .studio:not(.app, .walking, .run-on) .side .wm-head > span { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+  .studio:not(.app, .walking, .run-on) :is(.side .hp-head, .side .wm-head, #keysPop .keys-head, #selList .sel-head) button { height: 36px; min-height: 36px; white-space: nowrap; }
+  /* 닫기는 머리의 정사각 X 단추 (이름은 글자 그대로 남아 화면 읽기에 들린다) */
+  .studio:not(.app, .walking, .run-on) :is(#hpClose, #wmClose, #keysClose),
+  .studio:not(.app, .walking, .run-on) .side #insp .insp-close {
+    width: 36px; height: 36px; padding: 0; flex: none; font-size: 0; color: var(--ink); border: 1px solid var(--line); border-radius: 10px; background: var(--sheet);
+    display: inline-grid; place-items: center; box-shadow: none;
+  }
+  .studio:not(.app, .walking, .run-on) :is(#hpClose, #wmClose, #keysClose)::before,
+  .studio:not(.app, .walking, .run-on) .side #insp .insp-close::before {
+    content: ""; width: 16px; height: 16px; background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center / contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  /* 고른 제품의 닫기는 사진 위가 아니라 머리 줄(접기 왼쪽). studio.css의 사진 위 자리 규칙이 더 세서 !important */
+  .studio:not(.app, .walking, .run-on) .side #insp .insp-close { position: fixed !important; top: calc(var(--topbar) + 12px) !important; left: calc(var(--dock-w) - 96px) !important; right: auto !important; z-index: 5; }
+  .studio:not(.app, .walking, .run-on):is(.wall-sel, .alt-sel, .cab-sel, .laundry-sel) .side { margin: 0 !important; }
+  .studio:not(.app, .walking, .run-on) .side #insp:has(.insp-close) { padding-top: 60px; }
+  .studio:not(.app, .walking, .run-on) .side #insp:has(.insp-close)::before {
+    content: "고른 제품"; position: sticky; top: 0; z-index: 3; display: flex; align-items: center; height: 60px; margin: -60px -16px 12px; padding: 0 16px;
+    background: var(--sheet); border-bottom: 1px solid var(--line); font-size: 16px; font-weight: 700;
+  }
+
+  /* 접기 단추: 칸 오른쪽 위, 판이 붙은 왼쪽을 가리킨다(‹). 접으면 48px 띠 맨 위에서 펼치기(›) + 세로 판 이름 */
+  .studio:not(.app, .walking, .run-on):is(.wall-sel, .alt-sel, .cab-sel, .laundry-sel, :has(#selList:not([hidden]), #keysPop:not([hidden]))) .dock-fold {
+    position: fixed; top: calc(var(--topbar) + 12px); left: calc(var(--dock-w) - 52px); z-index: 12;
+    display: inline-flex; flex-direction: column; align-items: center; gap: 12px; width: 36px; height: 36px; padding: 0; justify-content: center;
+    border: 1px solid var(--line); border-radius: 10px; background: var(--sheet); color: var(--ink); box-shadow: none;
+  }
+  .dock-fold .ic { width: 18px; height: 18px; flex: none; }
+  .dock-fold .dock-name { display: none; }
+  .studio.dock-folded:not(.app, .walking, .run-on):is(.wall-sel, .alt-sel, .cab-sel, .laundry-sel, :has(#selList:not([hidden]), #keysPop:not([hidden]))) .dock-fold {
+    left: 0; top: var(--topbar); bottom: 0; width: 48px; height: auto; justify-content: flex-start; padding: 18px 0 0;
+    border: 0; border-right: 1px solid var(--line); border-radius: 0;
+  }
+  .studio.dock-folded .dock-fold .ic { transform: rotate(180deg); }
+  .studio.dock-folded .dock-fold .dock-name { display: block; writing-mode: vertical-rl; white-space: nowrap; font-size: 14px; font-weight: 700; color: var(--ink); }
+  .studio.dock-folded:not(.app, .walking, .run-on):is(.wall-sel, .alt-sel, .cab-sel, .laundry-sel) .side,
+  .studio.dock-folded:not(.app, .walking, .run-on) :is(#selList, #keysPop) { display: none !important; }
+  /* 띠의 이름 = 지금 연 판의 이름 */
+  .studio.wall-sel .dock-name::before { content: "벽 고치기"; }
+  .studio.wall-sel:has(#insp .hp-dock) .dock-name::before { content: "영역·설비"; }
+  .studio:is(.alt-sel, .laundry-sel) .dock-name::before { content: "고른 제품"; }
+  .studio.cab-sel .dock-name::before { content: "맞춤장"; }
+  .studio:has(#selList:not([hidden])) .dock-name::before { content: "여러 개 선택"; }
+  .studio:has(#keysPop:not([hidden])) .dock-name::before { content: "조작키"; }
+
+  /* 살아 보기 정보: 같은 왼쪽 칸. 접기는 원래 '정보 접기' 단추를 같은 자리 화살표로 */
+  .studio:not(.app, .walking, .run-on) #simctl:not(:empty)::before {
+    content: "살아 보기"; position: sticky; top: 0; z-index: 3; display: flex; align-items: center; height: 60px; margin: 0 -16px 4px; padding: 0 60px 0 16px;
+    background: var(--sheet); border-bottom: 1px solid var(--line); font-size: 16px; font-weight: 700; color: var(--ink);
+  }
+  .studio:not(.app, .walking, .run-on) #simctl:not(:empty) ~ #simFold {
+    position: fixed; top: calc(var(--topbar) + 12px); left: calc(var(--dock-w) - 52px); bottom: auto; z-index: 12;
+    width: 36px; height: 36px; padding: 0; font-size: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--sheet); color: var(--ink); box-shadow: none;
+    display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  }
+  .studio:not(.app, .walking, .run-on) #simctl:not(:empty) ~ #simFold::before {
+    content: ""; flex: none; width: 18px; height: 18px; background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m14 6-6 6 6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m14 6-6 6 6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  .studio.sim-folded:not(.app, .walking, .run-on) #simctl:not(:empty) ~ #simFold {
+    left: 0; top: var(--topbar); bottom: 0; width: 48px; height: auto; justify-content: flex-start; padding: 18px 0 0;
+    border: 0; border-right: 1px solid var(--line); border-radius: 0;
+  }
+  .studio.sim-folded:not(.app, .walking, .run-on) #simctl:not(:empty) ~ #simFold::before { transform: rotate(180deg); }
+  .studio.sim-folded:not(.app, .walking, .run-on) #simctl:not(:empty) ~ #simFold::after { content: "살아 보기"; writing-mode: vertical-rl; white-space: nowrap; font-size: 14px; font-weight: 700; }
+}
+@media (min-width: 1101px) {
+  /* 살아 보기 정보 안: 고른 칩은 잉크 테두리(빨강 아님), 줄이 넘치면 다음 줄로. 빨간 단추는 '공유기 놓기' 하나 */
+  .studio:not(.app) #simctl .sim-row:has(.seg3) { flex-wrap: wrap; }
+  .studio:not(.app) #simctl .sim-row .seg3 { flex: 1 1 100%; }
+  .studio:not(.app) #simctl .sim-row:has(.seg3) > button { flex: 1 1 auto; height: 36px; }
+  .studio:not(.app) #simctl .sim-sec h4 { display: block; margin: 12px 0 8px; font-size: 15px; font-weight: 700; color: var(--ink); }
+  .studio:not(.app) #simctl :is(p, span, label) { word-break: keep-all; }
+  .studio:not(.app, .walking, .run-on) .canvas:has(#simctl:not(:empty)) .minimap { display: block; }
+}
+.seg3.band button.on, .seg3.band button.on:hover { background: var(--sheet); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); font-weight: 700; }
+
+/* 평면도에서 보기(큰 창)·치수 재기: 가운데 뜬 창 대신 머리 아래 작업대 전체를 쓰는 화면 하나 */
+@media (min-width: 1101px) {
+  .hp:not(.hp-dock, .hp-first) { inset: var(--topbar) 0 0 0; padding: 0; place-items: stretch; background: var(--sheet); }
+  .hp:not(.hp-dock, .hp-first) .hp-card { width: 100%; height: 100%; border-radius: 0; box-shadow: none; }
+  .hp:not(.hp-dock, .hp-first) .hp-head { align-items: center; min-height: 60px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .hp:not(.hp-dock, .hp-first) .hp-head h2 { font-size: 16px; font-weight: 700; }
+  .hp:not(.hp-dock, .hp-first) .hp-tools { padding: 0 16px; border-bottom: 1px solid var(--line); }
+  .mv { top: var(--topbar); background: var(--sheet); }
+  .mv-head { min-height: 60px; padding: 12px 16px; }
+  .mv-stage { padding: 0; background: var(--drafting); }
+}
+
+/* 걸어 보기 (넓은 화면): 둥근 칸·베이지 틈 대신 틈 없는 한 장. 위 이름 줄 · 왼쪽 도면 | 오른쪽 장면 · 아래 들를 곳 줄을 1px 선으로 */
+@media (min-width: 1101px) {
+  .studio.walking:not(.app) .canvas { --wt-top: 60px; --wt-bottom: 76px; --wt-side: 0px; --wt-split: 40%; }
+  .studio.walking:not(.app) .canvas::before, .studio.walking:not(.app) .canvas::after { content: ""; position: absolute; left: 0; right: 0; height: 1px; background: var(--line); z-index: 3; pointer-events: none; }
+  .studio.walking:not(.app) .canvas::before { top: var(--wt-top); }
+  .studio.walking:not(.app) .canvas::after { bottom: var(--wt-bottom); }
+  .studio.walking:not(.app) .canvas .minimap { border: 0; border-right: 1px solid var(--line); border-radius: 0; width: var(--wt-split); background: var(--sheet); }
+  .studio.walking:not(.app)[data-view="3d"] .canvas .view-pane { border-radius: 0; }
+  .studio.walking:not(.app) .wt-head { left: 16px; top: 8px; }
+  .studio.walking:not(.app) .wt-head b { font-size: 22px; }
+  .studio.walking:not(.app) .wt-line { left: 24px; right: 104px; bottom: 18px; }
+  .studio.walking:not(.app) .canvas > .sim-switches { top: 10px; right: 16px; }
+  .studio.walking:not(.app) .view-stack { top: calc(var(--wt-top) + 12px); right: 12px; }
+  /* 정보 칸은 도면 칸 아래쪽을 같은 폭으로 채운다 (위에 1px 선) */
+  .studio.walking:not(.app) .canvas .sheet:not(:empty) { left: 0; width: var(--wt-split); bottom: var(--wt-bottom); border-radius: 0; box-shadow: none; border: 0; border-top: 1px solid var(--line); border-right: 1px solid var(--line); padding: 12px 16px; background: var(--sheet); }
+  .studio.walking:not(.app) .canvas .sheet-fold { left: auto; right: calc(100% - var(--wt-split) + 12px); bottom: calc(var(--wt-bottom) + 12px); box-shadow: none; border: 1px solid var(--line); }
+  .studio.walking:not(.app) .canvas:has(.sheet:not(:empty)) .minimap { bottom: calc(var(--wt-bottom) + var(--sheet-h, 0px)); }
+}
+
+/* 벽면 맞춤가구 편집기(하우니가 아닐 때)도 하우니 판과 같은 왼쪽 칸: 3D 위 떠 있는 카드 대신 화면 끝까지 붙은 판 */
+@media (min-width: 901px) {
+  .studio.run-on:not(.hd-on) { --re-w: clamp(360px, 28vw, 440px); }
+  .studio.run-on:not(.hd-on) .stage { grid-template-columns: auto minmax(0, 1fr); }
+  .studio.run-on:not(.hd-on) .stage > :is(.canvas, .live-bar) { grid-column: 2; }
+  .studio.run-on:not(.hd-on) .run-ed {
+    grid-column: 1; grid-row: 2 / 4; align-self: stretch; width: var(--re-w); margin: 0; padding: 0; gap: 0; border-radius: 0; box-shadow: none;
+    border-right: 1px solid var(--line); overflow-y: auto; overscroll-behavior: contain;
+  }
+  .studio.run-on:not(.hd-on) .run-ed > * { flex-shrink: 0; }
+  .studio.run-on:not(.hd-on) .run-ed.folded { width: 48px; padding: 8px 0; gap: 8px; }
+  .studio.run-on:not(.hd-on) .run-ed.folded .re-fold { width: 36px; height: 36px; }
+}
+.studio.run-on:not(.hd-on) .run-ed:not(.folded) > .re-head {
+  position: sticky; top: 0; z-index: 2; flex-wrap: nowrap; margin: 0; padding: 12px 16px; min-height: 60px;
+  background: var(--sheet); border-bottom: 1px solid var(--line);
+}
+.studio.run-on .run-ed .re-head h2 { font-size: 16px; font-weight: 700; word-break: keep-all; }
+.studio.run-on .run-ed .re-headbtn { flex-wrap: nowrap; gap: 8px; }
+.studio.run-on .run-ed .re-headbtn > button { height: 36px; min-height: 36px; }
+.studio.run-on .run-ed .re-fold { width: 36px; height: 36px; }
+.studio.run-on:not(.hd-on) .run-ed:not(.folded) > :not(.re-head) { margin-left: 16px; margin-right: 16px; }
+.studio.run-on:not(.hd-on) .run-ed:not(.folded) > :not(.re-head) + * { margin-top: 12px; }
+.studio.run-on:not(.hd-on) .run-ed:not(.folded) > :last-child { margin-bottom: 24px; }
+/* 이 벽에서 하는 일: 머리 아래 한 줄. 빨간 단추는 '변경 저장' 하나, 오른쪽 끝 */
+.run-ed .re-wallbar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--line-soft); }
+.run-ed .re-wallbar > button { height: 36px; min-height: 36px; white-space: nowrap; }
+.run-ed .re-wallbar > #reOk { margin-left: auto; }
+.studio.run-on:not(.hd-on) .run-ed:not(.folded) > .re-wallbar { margin-top: 0; }
+/* 판 안 상자 겹침 없애기: 안내는 연한 바탕 하나, 장 그림 칸은 선 하나 */
+.studio.run-on:not(.hd-on) .run-ed .re-note { border-radius: 8px; background: var(--drafting); font-size: 13px; padding: 8px 12px; }
+.studio.run-on:not(.hd-on) .run-ed .re-first { border: 0; padding: 0; background: none; border-radius: 0; }
+.studio.run-on:not(.hd-on) .run-ed :is(p, li, dd, small, label, button, h3, h4) { word-break: keep-all; }
+/* 빨강은 주 단추 하나만: 장 추가·자동 채우기는 흰 테두리 단추 */
+.studio.run-on:not(.hd-on) .run-ed :is(#reAddBtn, #reAddBig) { background: var(--sheet); color: var(--ink); border: 1px solid var(--line); box-shadow: none; }
+@media (max-width: 900px) {
+  .studio.run-on:not(.hd-on) .run-ed:not(.folded) { left: 0; right: 0; bottom: 0; height: 56dvh; max-height: 56dvh; padding: 0; gap: 0; overflow-y: auto; border-radius: 16px 16px 0 0; box-shadow: none; border-top: 1px solid var(--line); }
+  .studio.run-on:not(.hd-on) .run-ed.folded { left: 0; right: 0; bottom: 0; height: 52px; border-radius: 16px 16px 0 0; padding: 0 12px; gap: 8px; box-shadow: none; border-top: 1px solid var(--line); }
+  .studio.run-on .run-ed .re-fold .ic { transform: rotate(-90deg); }
+  .studio.run-on .run-ed .re-headbtn > button, .studio.run-on .run-ed .re-fold, .run-ed .re-wallbar > button { min-height: 44px; }
+  .studio.run-on .run-ed .re-fold { width: 44px; height: 44px; }
+  .studio.run-on:not(.hd-on) :is(.sim-switches, .view-stack, .minimap) { display: none !important; }
+}
+/* 판 안은 덩어리마다 위 1px 선으로만 나눈다 (상자 안 상자·분홍·점선 상자 없음). 도면 그림 칸만 연한 바탕 */
+.studio.run-on:not(.hd-on) .run-ed :is(.re-req, .re-ceil, .re-target, .re-props, .re-checks, .re-leave, .re-pend) {
+  padding: 12px 0 0; margin-bottom: 0; border: 0; border-top: 1px solid var(--line-soft); border-radius: 0; background: none; box-shadow: none;
+}
+.studio.run-on:not(.hd-on) .run-ed .re-ceil > :first-child, .studio.run-on:not(.hd-on) .run-ed .re-leave > :first-child { color: var(--ink); }
+.studio.run-on:not(.hd-on) .run-ed .re-el { border: 0; border-radius: 8px; background: var(--drafting); }
+.studio.run-on:not(.hd-on) .run-ed .re-app { border-radius: 8px; background: var(--drafting); }
+.studio.run-on:not(.hd-on) .run-ed .re-props { gap: 8px; }
+.studio.run-on:not(.hd-on) .run-ed .re-target b, .studio.run-on:not(.hd-on) .run-ed .re-step h3 { font-size: 15px; font-weight: 700; }
+.studio.run-on:not(.hd-on) .run-ed .re-body { gap: 12px; }
+
+/* 휴대폰: 도구 판은 아래에서 올라오는 시트 (화면의 56%, 위에는 3D). 시트가 있는 동안 3D 위 떠 있는 것은 숨긴다 */
+@media (max-width: 900px) {
+  .studio.app:is(.wall-sel, .alt-sel, .cab-sel, .laundry-sel) .side,
+  .studio.app:not(.run-on) #simctl:not(:empty), .studio.app:not(.walking, .run-on) #selList:not([hidden]) {
+    position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 26; display: flex; flex-direction: column;
+    width: auto; height: 56dvh; max-height: 56dvh; margin: 0; padding: 0; transform: none;
+    background: var(--sheet); border: 0; border-top: 1px solid var(--line); border-radius: 16px 16px 0 0; box-shadow: 0 -8px 24px -16px rgba(29, 28, 26, .25);
+    overflow-y: auto; overscroll-behavior: contain; font-size: 14px;
+  }
+  .studio.app:not(.run-on) #simctl:not(:empty), .studio.app:not(.walking, .run-on) #selList:not([hidden]) { display: block; padding: 0 16px 24px; }
+  .studio.app:is(.wall-sel, .alt-sel, .cab-sel, .laundry-sel) .side .side-body { display: block; flex: 1; max-height: none; overflow: visible; padding: 0 16px 24px; }
+  .studio.app:is(.wall-sel, .alt-sel, .cab-sel, .laundry-sel) .side :is(.order-bar, #mapSlot, #suggSlot, #plBox, #chkBox) { display: none !important; }
+  /* 다른 판이 있으면 살아 보기 정보는 잠깐 숨김 (같은 자리) */
+  .studio.app:is(.wall-sel, .alt-sel, .cab-sel, .laundry-sel, :has(#selList:not([hidden]))) :is(#simctl, #simFold) { display: none !important; }
+  /* 3D를 볼 자리를 먼저: 스위치·보기 단추·작은 도면·도구줄은 숨긴다 (여러 개 선택은 도구줄로 끄니 남긴다) */
+  .studio.app:not(.walking, .run-on):is(.wall-sel, .alt-sel, .cab-sel, .laundry-sel, :has(#simctl:not(:empty), #selList:not([hidden]))) :is(.view-stack, .minimap, .fit-badge) { display: none !important; }
+  .studio.app:not(.walking, .run-on):is(.wall-sel, .alt-sel, .cab-sel, .laundry-sel) .stage > .toolbar { display: none; }
+  .studio.app:not(.walking, .run-on):is(.wall-sel, .alt-sel, .cab-sel, .laundry-sel, :has(#selList:not([hidden]))) .sim-switches { display: none !important; }
+  /* 머리 한 줄 (시트 맨 위에 붙어 있다) */
+  .studio.app :is(.side .hp-head, .side .wm-head, #selList .sel-head) {
+    position: sticky; top: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    min-height: 60px; margin: 0 -16px 12px; padding: 8px 64px 8px 16px; background: var(--sheet); border-bottom: 1px solid var(--line);
+  }
+  .studio.app :is(.side .hp-head, .side .wm-head) h2, .studio.app #selList .sel-head b { margin: 0; font-size: 16px; font-weight: 700; white-space: nowrap; }
+  .studio.app .side :is(.hp-head, .wm-head) > span { display: flex; align-items: center; gap: 8px; }
+  .studio.app :is(.side .hp-head, .side .wm-head, #selList .sel-head) button { min-height: 44px; white-space: nowrap; }
+  .studio.app :is(#hpClose, #wmClose) { width: 44px; height: 44px; padding: 0; font-size: 0; display: inline-grid; place-items: center; border: 1px solid var(--line); border-radius: 12px; background: var(--sheet); color: var(--ink); }
+  .studio.app :is(#hpClose, #wmClose)::before {
+    content: ""; width: 18px; height: 18px; background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center / contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  .studio.app:not(.run-on) #simctl:not(:empty)::before {
+    content: "살아 보기"; position: sticky; top: 0; z-index: 3; display: flex; align-items: center; height: 60px; margin: 0 -16px 4px; padding: 0 64px 0 16px;
+    background: var(--sheet); border-bottom: 1px solid var(--line); font-size: 16px; font-weight: 700; color: var(--ink);
+  }
+  .studio.app #simctl .sim-sec h4 { display: block; margin: 12px 0 8px; font-size: 15px; font-weight: 700; color: var(--ink); }
+  .studio.app #simctl .sim-row:has(.seg3) { flex-wrap: wrap; }
+  .studio.app #simctl .sim-row .seg3 { flex: 1 1 100%; }
+  .studio.app #simctl .sim-row:has(.seg3) > button { flex: 1 1 auto; min-height: 44px; }
+  .studio.app #selList .sel-items button { min-height: 44px; }
+  .studio.app #selList .sel-caret { display: none; }
+  .studio.app #selList:not(.open) .sel-body { display: block; }
+  /* 접기: 시트 머리 오른쪽 끝, 아래를 가리킨다. 접으면 52px 띠 (이름 + 펼치기) */
+  .studio.app:not(.walking, .run-on):is(.wall-sel, .alt-sel, .cab-sel, .laundry-sel, :has(#selList:not([hidden]))) .dock-fold,
+  .studio.app:not(.run-on, .wall-sel, .alt-sel, .cab-sel, .laundry-sel) #simctl:not(:empty) ~ #simFold {
+    position: fixed; top: calc(44dvh + 8px); right: 12px; left: auto; bottom: auto; z-index: 28;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 44px; height: 44px; padding: 0; font-size: 0;
+    border: 1px solid var(--line); border-radius: 12px; background: var(--sheet); color: var(--ink); box-shadow: none;
+  }
+  .studio.app .dock-fold .ic { transform: rotate(-90deg); }
+  .studio.app:not(.run-on) #simctl:not(:empty) ~ #simFold::before {
+    content: ""; flex: none; width: 18px; height: 18px; background: currentColor; transform: rotate(-90deg);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m14 6-6 6 6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m14 6-6 6 6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  .studio.app.dock-folded:is(.wall-sel, .alt-sel, .cab-sel, .laundry-sel) .side,
+  .studio.app.dock-folded #selList { display: none !important; }
+  .studio.app.dock-folded:not(.walking, .run-on):is(.wall-sel, .alt-sel, .cab-sel, .laundry-sel, :has(#selList:not([hidden]))) .dock-fold,
+  .studio.app.sim-folded:not(.run-on, .wall-sel, .alt-sel, .cab-sel, .laundry-sel) #simctl:not(:empty) ~ #simFold {
+    top: auto; bottom: 0; left: 0; right: 0; width: auto; height: 52px; justify-content: space-between; flex-direction: row-reverse; padding: 0 16px;
+    border: 0; border-top: 1px solid var(--line); border-radius: 16px 16px 0 0; font-size: 0; font-weight: 700;
+  }
+  .studio.app.sim-folded #simctl { display: none !important; }
+  .studio.app.dock-folded .dock-fold .ic { transform: rotate(90deg); }
+  .studio.app.dock-folded .dock-fold .dock-name { display: block; font-size: 16px; font-weight: 700; }
+  .studio.app.sim-folded #simctl:not(:empty) ~ #simFold::before { transform: rotate(90deg); }
+  .studio.app.sim-folded:not(.run-on) #simctl:not(:empty) ~ #simFold::after { content: "살아 보기"; font-size: 16px; font-weight: 700; }
+}
+/* 띠 이름: 넓은 화면 규칙과 같은 글 (판 이름) */
+.studio.app.wall-sel .dock-name::before { content: "벽 고치기"; }
+.studio.app.wall-sel:has(#insp .hp-dock) .dock-name::before { content: "영역·설비"; }
+.studio.app:is(.alt-sel, .laundry-sel) .dock-name::before { content: "고른 제품"; }
+.studio.app.cab-sel .dock-name::before { content: "맞춤장"; }
+.studio.app:has(#selList:not([hidden])) .dock-name::before { content: "여러 개 선택"; }
+@media (max-width: 900px) { .studio.run-on:not(.hd-on) .stage > :is(.toolbar, .live-bar) { display: none !important; } }
+
+/* 우리 집 정보: 가운데 뜬 창(어두운 막) 대신 왼쪽 칸에 붙은 판. 3D(스캔한 우리 집)를 보면서 답한다 */
+@media (min-width: 1101px) {
+  body:has(> .onb:not(.comparison-brief)):not(:has(.mk)) .studio:not(.app, .walking, .run-on) { grid-template-columns: clamp(300px, 22vw, 380px) minmax(0, 1fr); grid-template-areas: "lib stage"; }
+  body:has(> .onb:not(.comparison-brief)):not(:has(.mk)) .studio:not(.app, .walking, .run-on) :is(.lib, .lib-fold) { visibility: hidden; }
+  body:has(.studio:not(.app)):not(:has(.mk)) > .onb:not(.comparison-brief) {
+    inset: var(--topbar) auto 0 0; width: clamp(300px, 22vw, 380px); padding: 0; display: flex; background: none; z-index: 30;
+  }
+  body:has(.studio:not(.app)):not(:has(.mk)) > .onb:not(.comparison-brief) .onb-card {
+    width: 100%; max-height: none; height: 100%; border: 0; border-right: 1px solid var(--line); border-radius: 0; box-shadow: none;
+  }
+  /* 머리 한 줄: 판 이름 + 오른쪽 '나중에 할게요'. 단계 점은 그 아래 */
+  body:has(.studio:not(.app)) > .onb .onb-top { flex-wrap: wrap; gap: 8px 12px; min-height: 60px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  body:has(.studio:not(.app)) > .onb .onb-top::before { content: "우리 집 정보"; order: -2; font-size: 16px; font-weight: 700; color: var(--ink); }
+  body:has(.studio:not(.app)) > .onb .onb-top #onbSkip { order: -1; margin-left: auto; min-height: 36px; }
+  body:has(.studio:not(.app)) > .onb .onb-dots { flex-basis: 100%; }
+  body:has(.studio:not(.app)) > .onb .onb-body { flex: 1; padding: 16px; }
+  body:has(.studio:not(.app)) > .onb .onb-body h2 { font-size: 15px; font-weight: 700; }
+  body:has(.studio:not(.app)) > .onb .onb-foot { padding: 12px 16px; }
+}
+/* 고른 칩은 잉크 테두리·굵은 글자·연한 바탕 (빨강은 주 단추만) */
+body:has(.studio) .onb .onb-chip.on { border-color: var(--ink); background: var(--drafting); color: var(--ink); font-weight: 700; }
+body:has(.studio) .onb :is(p, label, legend, .onb-chip) { word-break: keep-all; }
+@media (max-width: 900px) {
+  body:has(.studio.app):not(:has(.mk)) > .onb:not(.comparison-brief) { inset: auto 0 0 0; height: 56dvh; padding: 0; display: flex; background: none; }
+  body:has(.studio.app):not(:has(.mk)) > .onb:not(.comparison-brief) .onb-card { width: 100%; height: 100%; max-height: none; border: 0; border-top: 1px solid var(--line); border-radius: 16px 16px 0 0; box-shadow: 0 -8px 24px -16px rgba(29, 28, 26, .25); }
+  body:has(.studio.app) > .onb .onb-top { flex-wrap: wrap; gap: 8px 12px; min-height: 60px; padding: 8px 16px; border-bottom: 1px solid var(--line); }
+  body:has(.studio.app) > .onb .onb-top::before { content: "우리 집 정보"; order: -2; font-size: 16px; font-weight: 700; color: var(--ink); }
+  body:has(.studio.app) > .onb .onb-top #onbSkip { order: -1; margin-left: auto; min-height: 44px; }
+  body:has(.studio.app) > .onb .onb-dots { flex-basis: 100%; }
+  body:has(.studio.app) > .onb .onb-chip { min-height: 44px; }
+}
+@media (max-width: 900px) { body:has(> .onb:not(.comparison-brief)) .studio.app :is(.sim-switches, .view-stack) { display: none !important; } }
+
+/* 안내(토스트): 지운 뒤에는 '되돌리기' 단추가 같이 뜬다 */
+#toast.act { pointer-events: auto; display: flex; align-items: center; gap: 12px; padding: 6px 6px 6px 18px; }
+#toast.act button { min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .16); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+#toast.act button:hover { background: rgba(255, 255, 255, .26); }
+#toast.act button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (max-width: 900px) { #toast.act button { min-height: 44px; } }
+
+/* 실사 사진: 3D 칸을 그대로 채우는 보기 (떠 있는 카드·그림자 없음). 머리 한 줄 = 이름 + 저장·닫기 */
+.canvas .render-shot:not([hidden]) {
+  inset: 0; padding: 0 0 12px; gap: 0; align-items: stretch; border-radius: 0; box-shadow: none; background: var(--sheet); z-index: 12;
+}
+.canvas .render-shot .render-act {
+  order: -1; display: flex; align-items: center; justify-content: flex-end; gap: 8px; min-height: 60px; padding: 8px 12px 8px 16px; border-bottom: 1px solid var(--line);
+}
+.canvas .render-shot .render-act::before { content: "실사"; margin-right: auto; font-size: 16px; font-weight: 700; color: var(--ink); }
+.canvas .render-shot .render-act :is(a, button) { min-height: 40px; padding: 0 16px; }
+.canvas .render-shot img { border-radius: 0; background: var(--drafting); }
+.canvas .render-shot figcaption { padding: 8px 16px 0; }
+@media (max-width: 900px) { .canvas .render-shot .render-act :is(a, button) { min-height: 44px; } }
+
+@media (max-width: 900px) {
+  /* 걸어 보기에서도 살아 보기 정보는 아래 시트 */
+  .studio.app.walking:has(#simctl:not(:empty)):not(.sim-folded) :is(.view-stack, .minimap) { display: none !important; }
+  /* 실사: 머리 오른쪽은 하우니 단추 자리만큼 비운다 */
+  .canvas .render-shot .render-act { padding-right: 76px; }
+  /* 벽 재기 안내: 3D 위에 뜬 카드 대신 3D 칸 위쪽에 붙은 띠 (그림자·둥근 모서리 없음) */
+  .studio.app .measure-card:not([hidden]) { left: 0; right: 0; top: 0; max-width: none; transform: none; border-radius: 0; box-shadow: none; border-bottom: 1px solid var(--line); padding: 12px 120px 12px 16px; }
+  .studio.app .measure-card .mc-x { top: 8px; right: 68px; width: 44px; height: 44px; } /* 오른쪽 끝은 하우니 단추 자리 */
+  .studio.app:has(.measure-card:not([hidden])) .sim-switches { visibility: hidden; }
+}
+
+/* 맞춤가구: 미리보는 장이 있으면 '이 장 적용'이 다음 할 일. 그동안 '변경 저장'은 흰 단추 (빨강은 하나) */
+.studio.run-on:not(.hd-on) .run-ed:has(.re-pend) #reOk { background: var(--sheet); color: var(--ink); border: 1px solid var(--line); box-shadow: none; }
+/* 휴대폰 시트 안 누르는 것은 모두 44px 이상 (탭·칩·세 칸 고르기 포함) */
+@media (max-width: 900px) {
+  .studio.app :is(.side .side-body, #simctl, #selList) :is(button, select, input:not([type="checkbox"], [type="radio"], [type="range"])) { min-height: 44px; }
+  .studio.app :is(.side .side-body, #simctl) .hp-hand { min-width: 44px; }
+}
+
+/* 여러 개 선택의 삭제 확인: 분홍 상자 대신 위아래 선으로 나눈 한 덩어리. 빨강은 '삭제' 하나 */
+.sel-list .sel-ask { margin: 0 0 12px; padding: 12px 0; border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 0; background: none; }
+.sel-list .sel-ask > b { display: block; font-size: 15px; font-weight: 700; color: var(--ink); }
+.sel-list .sel-ask-btn { gap: 8px; margin-top: 12px; }
+@media (max-width: 900px) { .sel-list .sel-ask-btn button { min-height: 44px; } }
+
+/* 휴대폰: 고른 제품의 닫기도 시트 머리 오른쪽(접기 왼쪽)에 같은 모양으로 */
+@media (max-width: 900px) {
+  .studio.app:is(.alt-sel, .cab-sel, .laundry-sel) .side #insp .insp-close {
+    position: fixed !important; top: calc(44dvh + 8px) !important; right: 64px !important; left: auto !important; z-index: 28;
+    width: 44px; height: 44px; padding: 0; font-size: 0; display: inline-grid; place-items: center; border: 1px solid var(--line); border-radius: 12px; background: var(--sheet); color: var(--ink); box-shadow: none;
+  }
+  .studio.app:is(.alt-sel, .cab-sel, .laundry-sel) .side #insp .insp-close::before {
+    content: ""; width: 18px; height: 18px; background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center / contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  .studio.app:is(.alt-sel, .cab-sel, .laundry-sel) .side #insp:has(.insp-close)::before {
+    content: "고른 제품"; position: sticky; top: 0; z-index: 3; display: flex; align-items: center; height: 60px; margin: 0 -16px 12px; padding: 0 128px 0 16px;
+    background: var(--sheet); border-bottom: 1px solid var(--line); font-size: 16px; font-weight: 700; color: var(--ink);
+  }
+  .studio.app.dock-folded:is(.alt-sel, .cab-sel, .laundry-sel) .insp-close { display: none !important; }
+}
+/* 고른 LG 제품(간단 보기): 떠 있던 작은 카드의 폭·왼쪽 당김을 풀고 칸에 맞춘다 */
+@media (min-width: 1101px) {
+  .studio:not(.app, .walking, .run-on).alt-sel:not(.laundry-sel, .cab-sel) .side .side-body { width: auto !important; margin: 0 !important; max-height: none !important; flex: 1; }
+  .studio:not(.app, .walking, .run-on).alt-sel:not(.laundry-sel, .cab-sel) #insp .insp-name { font-size: 15px; font-weight: 700; }
+}
+/* 휴대폰: 고른 것의 조작 줄(이동·회전·삭제)은 시트에 가리지 않게 시트 바로 위에 */
+@media (max-width: 900px) {
+  .studio.app:is(.alt-sel, .cab-sel, .laundry-sel, .wall-sel) .act-bar:not([hidden]) { position: fixed; top: auto; bottom: calc(56dvh + 8px); z-index: 27; }
+  .studio.app.dock-folded:is(.alt-sel, .cab-sel, .laundry-sel, .wall-sel) .act-bar:not([hidden]) { bottom: 60px; }
+}

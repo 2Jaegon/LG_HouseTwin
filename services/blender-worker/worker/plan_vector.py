@@ -297,7 +297,8 @@ def wall_lines(walls: list[PxWall], ax: _Axis, ay: _Axis, box) -> list[float]:
             w = walls[i]
             joined = [j for j in idx if j != i and walls[j].b - walls[j].a > w.b - w.a
                       and abs(walls[j].pos - w.pos) <= SAME_LINE * max(walls[j].thick, w.thick)
-                      and min(abs(walls[j].b - w.a), abs(walls[j].a - w.b)) <= END_PX]
+                      and min(abs(walls[j].b - w.a), abs(walls[j].a - w.b)) <= END_PX
+                      and not (w.apart and walls[j].apart)]  # 곧게 그린 한 줄을 치수가 달라 나눈 두 조각은 제 숫자대로
             if joined:
                 pos[i] = pos[max(joined, key=lambda j: walls[j].b - walls[j].a)]
     return pos
@@ -352,21 +353,52 @@ def _split_conflicts(walls: list[PxWall], ax: _Axis, ay: _Axis, warn: list[str] 
         lo = [k for k in hits if k.side in ("top", "left")]
         hi = [k for k in hits if k.side in ("bottom", "right")]
         if w.gaps and lo and hi and min(abs(p.mm - q.mm) for p in lo for q in hi) > SAME_MM:
+            g = max(w.gaps, key=lambda g: g[1] - g[0])
+            cut, half = g[0], 0.0
             if min(abs(p.px - q.px) for p in lo for q in hi) <= ONE_LINE_PX:
-                # 두 눈금이 그림에서 같은 자리다: 그림은 곧은 한 벽이고 숫자만 서로 다르다. 숫자대로 나누면 없는 꺾임이 생긴다
+                # 두 눈금이 그림에서 같은 자리다: 그림은 곧은 한 벽이고 숫자만 서로 다르다. 문 자리에서 나누면 방 안에서 벽이
+                # 꺾여 보인다 (2026-12-08). 양쪽에서 벽이 와 닿는 자리(네 칸이 만나는 모서리)에서 나누면 두 숫자를 다 지키고
+                # 어느 방에서 봐도 벽 면은 곧다 (2026-12-14). 그런 자리가 없으면 곧은 한 벽으로 두고 알린다
+                cut, half = _crossing(w, walls, (g[0] + g[1]) / 2) or (None, 0.0)
                 if warn is not None:
                     p, q = min(((p, q) for p in lo for q in hi), key=lambda pq: abs(pq[0].px - pq[1].px))
                     start = "맨 위 치수선 시작에서" if w.horiz else "왼쪽 바깥선에서"
                     warn.append(f"{start} 같은 벽까지 거리를 {_side_ko(p.side)} 치수줄은 {_mm(p.mm)}, {_side_ko(q.side)} 치수줄은 {_mm(q.mm)}로 "
-                                "다르게 적었어요 (벽 길이가 아니라 그 벽이 선 자리예요). 그림에는 곧은 한 벽이라 가까운 쪽 치수 하나에 맞췄어요")
-                out.append(w)
-                continue
-            g = max(w.gaps, key=lambda g: g[1] - g[0])
-            out.append(PxWall(w.horiz, w.pos, w.a, g[0], w.thick, [x for x in w.gaps if x[1] <= g[0]]))
-            out.append(PxWall(w.horiz, w.pos, g[0], w.b, w.thick, [x for x in w.gaps if x[0] >= g[0]]))
+                                "다르게 적었어요 (벽 길이가 아니라 그 벽이 선 자리예요). "
+                                + ("그림에는 곧은 한 벽이라 가까운 쪽 치수 하나에 맞췄어요" if cut is None else
+                                   "그림에는 곧은 한 벽이라 벽 넷이 만나는 모서리에서 나눠 두 치수를 다 지켰어요 (방마다 벽 면은 곧아요)"))
+                if cut is None:
+                    out.append(w)
+                    continue
+            # 가로지르는 벽이 지나는 끊긴 자리(양쪽 문 둘이 한 자리로 찾힌 것)는 그 벽 두께를 빼고 둘로 나눈다
+            apart = half > 0  # 모서리에서 나눈 조각 (문 자리에서 나눈 것은 그림에서도 비껴 있어 원래대로)
+            out.append(PxWall(w.horiz, w.pos, w.a, cut, w.thick,
+                              [x if x[1] <= cut else (x[0], cut - half, *x[2:]) for x in w.gaps if x[0] < cut - half], apart))
+            out.append(PxWall(w.horiz, w.pos, cut, w.b, w.thick,
+                              [x if x[0] >= cut else (cut + half, *x[1:]) for x in w.gaps if x[1] > cut + half], apart))
         else:
             out.append(w)
     return out
+
+
+def _crossing(w: PxWall, walls: list[PxWall], near: float) -> tuple[float, float] | None:
+    """벽 w를 따라 양쪽에서 벽이 와 닿는 자리 중 near에 가장 가까운 곳: (자리 px, 그 벽 두께 반 px). 두 끝은 뺀다.
+    문·창 자리는 w를 꿰뚫고 지나는 벽만 (두 문 사이를 지나는 벽을 그림에서 한 끊긴 자리로 찾는다). 없으면 None"""
+    reach = w.thick / 2 + END_PX + 1
+    sides: tuple[list[PxWall], list[PxWall]] = ([], [])
+    for q in walls:
+        if q.horiz == w.horiz or not (w.a + w.thick < q.pos < w.b - w.thick) or not (q.a - reach <= w.pos <= q.b + reach):
+            continue
+        through = q.a < w.pos - reach and q.b > w.pos + reach
+        if not through and any(g0 < q.pos < g1 for g0, g1, *_ in w.gaps):  # 문·창 바로 옆 모서리는 된다
+            continue
+        if q.a < w.pos - reach:
+            sides[0].append(q)
+        if q.b > w.pos + reach:
+            sides[1].append(q)
+    cuts = [((p.pos + q.pos) / 2, max(p.thick, q.thick) / 2) for p in sides[0] for q in sides[1]
+            if abs(p.pos - q.pos) <= max(p.thick, q.thick) / 2 + 1]
+    return min(cuts, key=lambda c: abs(c[0] - near), default=None)
 
 
 def _exterior(walls: list[PxWall]) -> float:

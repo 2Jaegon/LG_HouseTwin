@@ -21,6 +21,8 @@ from psycopg.conninfo import conninfo_to_dict, make_conninfo
 from psycopg.types.json import Json
 from psycopg_pool import ConnectionPool
 
+from core import config  # noqa: F401  DB_SCHEMA 등을 읽기 전에 .env부터 (alembic env.py는 이 모듈만 부른다)
+
 _NOW = """to_char(now() at time zone 'utc', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"')"""
 
 
@@ -84,6 +86,11 @@ def conninfo() -> str:
     return make_conninfo(url, password=pw) if pw else url
 
 
+def schema_name() -> str:
+    """표를 둘 스키마. 비우면 lgb (운영). 같은 Supabase를 쓰는 PC는 lgb_pc처럼 따로 둔다."""
+    return os.getenv("DB_SCHEMA", "").strip() or "lgb"
+
+
 def describe(info: str) -> str:
     """로그용: 서버 주소·포트·사용자만 (비밀번호 없이)."""
     d = conninfo_to_dict(info)
@@ -102,6 +109,10 @@ def explain(e: Exception) -> DatabaseSetupError:
         return _fail("Supabase가 사용자/프로젝트를 찾지 못했습니다",
                      "사용자 이름이 postgres.<프로젝트ID> 모양인지 (Session pooler 주소 그대로)",
                      "주소의 지역(aws-0-ap-northeast-2 등)이 프로젝트와 같은지")
+    if "eauthquery" in m or "database not available" in m:
+        return _fail("Supabase 주소는 닿는데 그 뒤의 데이터베이스가 응답하지 않습니다",
+                     "Supabase 대시보드에서 프로젝트가 일시정지(Paused)면 Restore, 재시작 중이면 몇 분 뒤 한 번만 다시",
+                     "Supabase 상태 페이지(status.supabase.com)에 서울 지역 장애가 있는지")
     if "circuit" in m or "too many" in m:
         return _fail("잘못된 접속이 많아 Supabase가 잠시 막았습니다", "몇 분 기다린 뒤 한 번만 다시 시도")
     if "translate host" in m or "name or service" in m or "getaddrinfo" in m or "nodename" in m:

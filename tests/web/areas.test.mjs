@@ -1,7 +1,7 @@
 // 영역 화면 도움 함수 (apps/web/js/areas.js)
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { placedText, zoneName, closesAt, centroid, paintPlaces, roomGroups } from "../../apps/web/js/areas.js";
+import { placedText, zoneName, closesAt, centroid, labelAt, paintPlaces, roomGroups } from "../../apps/web/js/areas.js";
 
 test("배치하기 알림: 맞는 영역에 놓으면 그 영역 이름", () => {
   assert.match(placedText("냉장고를", { kind: "in", name: "주방" }), /^주방에 놓았어요/);
@@ -160,4 +160,12 @@ test("paintPlaces: 다른 영역이 대부분 덮은 큰 영역(도면 방 이�
   // 큰 영역 안 한 귀퉁이에만 영역을 그리면 큰 영역은 그대로 남는다
   const corner = { zone_id: "z_c", purpose: "other", polygon_m: [[0, 0], [1, 0], [1, 1], [0, 1]] };
   assert.deepEqual(paintPlaces({}, [big, corner]).places.map((p) => p.room_id), ["z_auto", "z_c"]);
+});
+
+test("labelAt: ㄷ자 영역 이름표는 비어 있는 오목한 곳이 아니라 영역 안에", () => {
+  assert.deepEqual(labelAt([[0, 0], [2, 0], [2, 2], [0, 2]]), [1, 1]);
+  // 겹친 새 영역에 자리를 내주고 남은 ㄷ자 (오른쪽 띠가 가장 넓다)
+  const c = [[5, 0], [8, 0], [8, 3], [5, 3], [5, 2.5], [7, 2.5], [7, 0.5], [5, 0.5]];
+  const [x, y] = labelAt(c);
+  assert.ok(x > 7 && x < 8 && y > 0.5 && y < 2.5, `${x},${y}`);
 });

@@ -1,0 +1,162 @@
+"""새로 그린 영역이 기존 영역과 겹치면 새 영역이 그 자리를 차지하고, 기존 영역에 남은 곳은 '기타'가 된다."""
+import importlib.util
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+from api import main
+from core.service import Service
+from core.kitchen_area import in_poly, poly_area
+
+_spec = importlib.util.spec_from_file_location("zone_overlap_fixture", Path(__file__).with_name("test_spaces_builtin.py"))
+_mod = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_mod)
+
+
+def box(x0, y0, x1, y1):
+    return [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]
+
+
+def area(z):
+    return poly_area(z["polygon_m"])
+
+
+@pytest.fixture
+def env(tmp_path):
+    svc = Service(storage=tmp_path / "st")
+    plan = _mod.rect(8000, 4500, [{"type": "door", "wall": 3, "offset_mm": 600, "width_mm": 900}])
+    pid = svc.create_project_from_plan(b"\x89PNG\r\n\x1a\n", "z.png", reader=lambda *a: plan)["project_id"]
+    for z in svc.list_zones(pid):
+        svc.delete_zone(pid, z["zone_id"])
+    return svc, pid
+
+
+def no_overlap(zones):
+    # 5 cm 간격 점마다 덮은 영역이 둘 이상이면 겹친 것
+    for i in range(1, 160):
+        for j in range(1, 90):
+            p = (i * 0.05 + 0.001, j * 0.05 + 0.001)
+            on = [z["name"] for z in zones if in_poly(p, z["polygon_m"])]
+            assert len(on) <= 1, (p, on)
+
+
+def test_living_drawn_inside_old_living_takes_its_place_and_rest_becomes_other(env):
+    svc, pid = env
+    old = svc.create_zone(pid, "living", box(0, 0, 8, 4.5), name="거실")
+    new = svc.create_zone(pid, "living", box(2, 1, 5, 3.5), name="거실", replace_overlap=True)
+    zones = svc.list_zones(pid)
+    no_overlap(zones)
+    livings = [z for z in zones if z["purpose"] == "living"]
+    assert [z["zone_id"] for z in livings] == [new["zone_id"]]
+    rest = [z for z in zones if z["zone_id"] != new["zone_id"]]
+    assert rest and all(z["purpose"] == "other" and z["name"] == "기타" for z in rest)
+    assert old["zone_id"] in {z["zone_id"] for z in rest}  # 가장 큰 조각은 원래 번호를 쓴다
+    assert sum(area(z) for z in rest) == pytest.approx(8 * 4.5 - 3 * 2.5, abs=0.05)
+
+
+def test_partly_overlapped_zone_keeps_only_its_own_part_as_other(env):
+    svc, pid = env
+    old = svc.create_zone(pid, "kitchen", box(0, 0, 4, 4.5), name="주방")
+    svc.create_zone(pid, "living", box(3, 0, 8, 4.5), name="거실", replace_overlap=True)
+    z = svc.get_zone(pid, old["zone_id"])
+    assert z["purpose"] == "other" and z["name"] == "기타"
+    assert area(z) == pytest.approx(3 * 4.5, abs=0.02)
+    no_overlap(svc.list_zones(pid))
+
+
+def test_neighbours_sharing_an_edge_are_left_alone(env):
+    svc, pid = env
+    old = svc.create_zone(pid, "kitchen", box(0, 0, 4, 4.5), name="주방")
+    svc.create_zone(pid, "living", box(4, 0, 8, 4.5), name="거실", replace_overlap=True)
+    assert svc.get_zone(pid, old["zone_id"]) == old
+
+
+def test_fully_covered_zone_goes_away_and_its_products_move_to_the_new_zone(env):
+    svc, pid = env
+    old = svc.create_zone(pid, "bedroom", box(1, 1, 3, 3), name="방")
+    p = svc.get_project(pid)
+    p["scene_state"]["placements"].append({"placement_id": "pl_test", "zone_id": old["zone_id"], "sku": "X"})
+    svc._save_project(p)
+    new = svc.create_zone(pid, "living", box(0, 0, 8, 4.5), name="거실", replace_overlap=True)
+    assert [z["zone_id"] for z in svc.list_zones(pid)] == [new["zone_id"]]
+    moved = [x for x in svc.get_project(pid)["scene_state"]["placements"] if x["placement_id"] == "pl_test"]
+    assert moved and moved[0]["zone_id"] == new["zone_id"]
+
+
+def test_undo_puts_every_old_zone_and_product_back(env):
+    svc, pid = env
+    a = svc.create_zone(pid, "living", box(0, 0, 8, 4.5), name="거실")
+    b = svc.create_zone(pid, "kitchen", box(5.5, 3.5, 7.5, 4.5), name="주방")
+    svc.place_product(pid, b["zone_id"], "G646MEE021")
+    pl_id = svc.get_project(pid)["scene_state"]["placements"][-1]["placement_id"]
+    before = sorted(svc.list_zones(pid), key=lambda z: z["zone_id"])
+    new = svc.create_zone(pid, "living", box(2, 1, 7.5, 4.5), name="거실", replace_overlap=True)
+    assert new["clip"]["changed"] or new["clip"]["removed"]
+    svc.undo_create_zone(pid, new["zone_id"])
+    assert sorted(svc.list_zones(pid), key=lambda z: z["zone_id"]) == before
+    pl = [x for x in svc.get_project(pid)["scene_state"]["placements"] if x["placement_id"] == pl_id]
+    assert pl and pl[0]["zone_id"] == b["zone_id"]
+    assert a["zone_id"] in {z["zone_id"] for z in svc.list_zones(pid)}
+
+
+def test_web_drawing_replaces_overlap_and_undo_route_restores(env):
+    svc, pid = env
+    main.app.dependency_overrides[main.get_service] = lambda: svc
+    try:
+        with TestClient(main.app) as c:
+            old = c.post(f"/api/projects/{pid}/zones", json={"purpose": "living", "polygon_m": box(0, 0, 8, 4.5), "name": "거실"}).json()
+            r = c.post(f"/api/projects/{pid}/zones", json={"purpose": "living", "polygon_m": box(2, 1, 5, 3.5), "replace_overlap": True})
+            assert r.status_code == 201, r.text
+            assert svc.get_zone(pid, old["zone_id"])["name"] == "기타"
+            u = c.post(f"/api/projects/{pid}/zones/{r.json()['zone_id']}/undo-create")
+            assert u.status_code == 200, u.text
+            assert [z["zone_id"] for z in svc.list_zones(pid)] == [old["zone_id"]]
+            assert svc.get_zone(pid, old["zone_id"])["name"] == "거실"
+    finally:
+        main.app.dependency_overrides.clear()
+
+
+def test_tidy_cleans_overlaps_saved_before_the_fix_newest_wins(env):
+    svc, pid = env
+    old = svc.create_zone(pid, "living", box(0, 0, 5, 4.5), name="거실")  # 도면 방 이름으로 미리 채운 거실
+    kitchen = svc.create_zone(pid, "kitchen", box(5, 0, 8, 4.5), name="주방")
+    mine = svc.create_zone(pid, "living", box(1, 1, 6, 3), name="거실")  # 예전에 겹친 채 저장된, 나중에 그린 거실
+    r = svc.tidy_zone_overlaps(pid)
+    assert r["changed"]
+    zones = svc.list_zones(pid)
+    no_overlap(zones)
+    assert [z["zone_id"] for z in zones if z["purpose"] == "living"] == [mine["zone_id"]]
+    assert svc.get_zone(pid, old["zone_id"])["name"] == "기타" and svc.get_zone(pid, kitchen["zone_id"])["name"] == "기타"
+    v = svc.get_project(pid)["version"]
+    assert not svc.tidy_zone_overlaps(pid)["changed"]
+    assert svc.get_project(pid)["version"] == v  # 정리할 게 없으면 집을 바꾸지 않는다
+
+
+def test_dragging_a_corner_into_a_neighbour_takes_that_part_and_undo_gives_it_back(env):
+    svc, pid = env
+    kitchen = svc.create_zone(pid, "kitchen", box(5, 0, 8, 4.5), name="주방")
+    living = svc.create_zone(pid, "living", box(0, 0, 5, 4.5), name="거실")
+    z = svc.update_zone(pid, living["zone_id"], polygon_m=box(0, 0, 6, 4.5), replace_overlap=True)
+    assert svc.get_zone(pid, kitchen["zone_id"])["name"] == "기타"
+    assert area(svc.get_zone(pid, kitchen["zone_id"])) == pytest.approx(2 * 4.5, abs=0.02)
+    no_overlap(svc.list_zones(pid))
+    svc.update_zone(pid, living["zone_id"], polygon_m=box(0, 0, 5, 4.5))
+    svc.undo_zone_clip(pid, z["clip"]["id"])
+    assert svc.get_zone(pid, kitchen["zone_id"]) == kitchen
+
+
+def test_tidy_and_undo_clip_routes(env):
+    svc, pid = env
+    main.app.dependency_overrides[main.get_service] = lambda: svc
+    try:
+        with TestClient(main.app) as c:
+            svc.create_zone(pid, "living", box(0, 0, 8, 4.5), name="거실")
+            svc.create_zone(pid, "living", box(2, 1, 5, 3.5), name="거실")
+            r = c.post(f"/api/projects/{pid}/zones/tidy")
+            assert r.status_code == 200 and r.json()["changed"], r.text
+            no_overlap(svc.list_zones(pid))
+            k = svc.create_zone(pid, "kitchen", box(6, 0, 8, 1), name="주방")
+            p = c.patch(f"/api/projects/{pid}/zones/{k['zone_id']}", json={"polygon_m": box(6, 0, 8, 1), "replace_overlap": True})
+            assert p.status_code == 200, p.text
+    finally:
+        main.app.dependency_overrides.clear()

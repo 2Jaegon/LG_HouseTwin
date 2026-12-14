@@ -100,12 +100,18 @@ export async function api(path, opt = {}) {
 export const post = (p, b) => api(p, { method: "POST", body: JSON.stringify(b) });
 export const put = (p, b) => api(p, { method: "PUT", body: JSON.stringify(b) });
 let toastT;
-export function toast(msg, err = false) {
+export function toast(msg, err = false, act = null) {
   const t = document.getElementById("toast");
   t.textContent = msg;
-  t.className = "on" + (err ? " err" : "");
+  t.className = "on" + (err ? " err" : "") + (act ? " act" : "");
+  if (act) { // 지운 뒤에는 그 자리에서 바로 되돌릴 수 있게 (안내 글만 보고 도구줄을 찾지 않게)
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = act.label;
+    b.onclick = () => { t.className = ""; act.run(); };
+    t.append(" ", b);
+  }
   clearTimeout(toastT);
-  toastT = setTimeout(() => (t.className = ""), 2800);
+  toastT = setTimeout(() => (t.className = ""), act ? 6000 : 2800);
 }
 // 서버를 기다리는 동안: 방금 누른 버튼은 '처리 중'(aria-busy)이고 또 눌러도 한 번 더 보내지 않는다, 화면 전체는 기다림 커서
 // (지예: 배치하기·수정하기가 잘 안 먹는다. 몇 초 동안 아무 표시가 없어 안 눌린 줄 알고, 또 누르면 두 번 놓였다)

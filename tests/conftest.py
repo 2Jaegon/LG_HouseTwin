@@ -12,6 +12,7 @@ os.environ.setdefault("SHARE_GATE", "0")
 os.environ["DATABASE_URL"] = ""
 os.environ["DATABASE_PASSWORD"] = ""
 os.environ["DB_BACKEND"] = ""
+os.environ["DB_SCHEMA"] = ""
 os.environ.setdefault("PLAN_AI_PER_HOUR", "100000")  # 도면 올리기 횟수 제한도 test_share_gate.py에서만 본다
 
 

@@ -1217,7 +1217,7 @@ class Service(RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin
 
     # ---- F5 영역 ----
     def create_zone(self, pid: str, purpose: str, polygon_m: list, wall_ids: list[str] | None = None,
-                    name: str | None = None) -> dict:
+                    name: str | None = None, replace_overlap: bool = False) -> dict:
         self.get_project(pid)
         if len(polygon_m) < 3:
             raise Invalid("영역 다각형은 꼭짓점 3개 이상")
@@ -1234,8 +1234,114 @@ class Service(RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin
             body["auto_wall_ids"] = [w.wall_id for w in zone_walls(room, z, self.fit_cfg)]
         self.db.put("zone", zid, body, parent=pid)
         self._apply_project_style_to_new_zone(pid, zid)
-        self._save_project(self.get_project(pid))
-        return self.get_zone(pid, zid)
+        p = self.get_project(pid)
+        clip = self._keep_clip(p, zid, self._give_way(p, room, body)) if replace_overlap else None
+        self._save_project(p)
+        return {**self.get_zone(pid, zid), **({"clip": clip} if clip else {})}
+
+    ZONE_CLIPS_N = 10  # 되돌리기로 겹침 정리를 풀 수 있는 최근 영역 수
+
+    def _give_way(self, p: dict, room, new: dict, among: list[dict] | None = None) -> dict | None:
+        """새 영역이 겹친 기존 영역(among, 없으면 나머지 전부)에서 그 자리를 뗀다 (새로 그리거나 고친 것이 차지).
+        남은 곳은 '기타' 영역(조각이 여럿이면 여럿), 다 덮인 영역은 지우고 거기 놓인 제품은 새 영역으로 옮긴다.
+        p의 제품만 고치고 저장은 부른 쪽이 한다. 되돌리기 기록을 돌려준다 (바뀐 게 없으면 None)"""
+        from recommender.fit import zone_walls
+        from .zone_clip import leftover
+        pid, nid = p["project_id"], new["zone_id"]
+        rec = {"changed": [], "removed": [], "added": [], "moved": {}}
+
+        def other(z, poly):
+            zz = Zone(zone_id=z["zone_id"], purpose="other", polygon_m=poly)
+            return {**z, "purpose": "other", "name": "기타", "polygon_m": zz.polygon_m, "wall_ids": [],
+                    "auto_wall_ids": [w.wall_id for w in zone_walls(room, zz, self.fit_cfg)]}
+
+        for z in self.db.list("zone", parent=pid) if among is None else among:
+            if z["zone_id"] == nid or len(z.get("polygon_m") or []) < 3:
+                continue
+            rest = leftover(z["polygon_m"], new["polygon_m"])
+            if rest is None:
+                continue
+            if not rest:
+                rec["removed"].append(z)
+                self.db.delete("zone", z["zone_id"])
+                for x in p["scene_state"]["placements"]:
+                    if x.get("zone_id") == z["zone_id"]:
+                        rec["moved"][x["placement_id"]] = z["zone_id"]
+                        x["zone_id"] = nid
+                continue
+            rec["changed"].append(z)
+            self.db.put("zone", z["zone_id"], other(z, rest[0]), parent=pid)
+            for poly in rest[1:]:
+                aid = self.db.next_id("z")
+                self.db.put("zone", aid, other({**z, "zone_id": aid}, poly), parent=pid)
+                rec["added"].append(aid)
+        return rec if rec["changed"] or rec["removed"] else None
+
+    def _keep_clip(self, p: dict, key: str, rec: dict | None) -> dict | None:
+        """겹침 정리 기록을 되돌리기용으로 p에 남기고(최근 것만) 화면에 줄 요약을 돌려준다"""
+        if not rec:
+            return None
+        clips = p["scene_state"].setdefault("zone_clips", {})
+        clips.pop(key, None)
+        clips[key] = rec
+        for k in list(clips)[:-self.ZONE_CLIPS_N]:
+            del clips[k]
+        return {"id": key, "changed": [z["zone_id"] for z in rec["changed"]],
+                "removed": [z["zone_id"] for z in rec["removed"]], "added": rec["added"]}
+
+    def _unclip(self, p: dict, key: str) -> bool:
+        rec = (p["scene_state"].get("zone_clips") or {}).pop(key, None)
+        if not rec:
+            return False
+        pid = p["project_id"]
+        for x in p["scene_state"]["placements"]:
+            if x["placement_id"] in rec["moved"]:
+                x["zone_id"] = rec["moved"][x["placement_id"]]
+        for aid in rec["added"]:
+            if self.db.get("zone", aid) is not None:
+                self.db.delete("zone", aid)
+        for z in rec["changed"] + rec["removed"]:
+            self.db.put("zone", z["zone_id"], z, parent=pid)
+        return True
+
+    def undo_zone_clip(self, pid: str, key: str) -> None:
+        """영역을 고쳐 겹친 영역에서 떼어 낸 것을 원래대로 (고친 영역 모양은 되돌리기가 따로 PATCH한다)."""
+        p = self.get_project(pid)
+        if not self._unclip(p, key):
+            raise NotFound(f"되돌릴 겹침 정리 없음: {key}")
+        self._save_project(p)
+
+    def undo_create_zone(self, pid: str, zid: str) -> None:
+        """새로 그린 영역을 지우고, 그 영역이 겹쳐서 줄이거나 지운 기존 영역과 옮긴 제품을 원래대로 (영역·설비 창 되돌리기)."""
+        self.get_zone(pid, zid)
+        p = self.get_project(pid)
+        if self._unclip(p, zid):
+            self._save_project(p)
+        self.delete_zone(pid, zid)
+
+    def tidy_zone_overlaps(self, pid: str) -> dict:
+        """예전에 겹친 채 저장된 영역 정리: 나중에 만든 영역이 이긴다 (먼저 만든 영역의 남은 곳은 '기타').
+        영역·설비 창을 열 때 부른다. 정리할 게 없으면 집을 바꾸지 않는다."""
+        p = self.get_project(pid)
+        num = lambda z: int(z["zone_id"].split("_")[-1]) if z["zone_id"].split("_")[-1].isdigit() else 0
+        order = [z["zone_id"] for z in sorted(self.db.list("zone", parent=pid), key=num)]
+        room, changed, k = None, False, 1
+        while k < len(order):
+            new = self.db.get("zone", order[k])
+            older = [z for z in (self.db.get("zone", i) for i in order[:k]) if z is not None]
+            if new is None or len(new.get("polygon_m") or []) < 3:
+                k += 1
+                continue
+            room = room or self.get_room(pid)
+            rec = self._give_way(p, room, new, among=older)
+            if rec:
+                changed = True
+                order[k:k] = rec["added"]  # 떼어 낸 조각은 먼저 만든 영역의 몫: 뒤 영역보다 먼저인 차례
+                k += len(rec["added"])
+            k += 1
+        if changed:
+            self._save_project(p)
+        return {"changed": changed, "zones": self.list_zones(pid)}
 
     def zones_from_rooms(self, pid: str) -> list[dict]:
         """영역이 하나도 없을 때 벽으로 닫힌 방 이름(도면 글자 등)으로 영역을 미리 만든다. 용도를 모르는 방·한 칸짜리 집은 건너뛴다."""
@@ -1320,7 +1426,7 @@ class Service(RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin
         if why:
             raise Invalid(why)
 
-    def update_zone(self, pid: str, zid: str, **fields) -> dict:
+    def update_zone(self, pid: str, zid: str, replace_overlap: bool = False, **fields) -> dict:
         z = dict(self.get_zone(pid, zid))
         for k in ("purpose", "polygon_m", "wall_ids", "name"):
             if fields.get(k) is not None:
@@ -1329,8 +1435,12 @@ class Service(RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin
             self._check_kitchen_zone(self.get_room(pid), z.get("purpose"), z.get("polygon_m") or [])
         Zone.model_validate({k: z[k] for k in Zone.model_fields if k in z})
         self.db.put("zone", zid, z, parent=pid)
-        self._save_project(self.get_project(pid))
-        return z
+        p = self.get_project(pid)
+        clip = None
+        if replace_overlap and fields.get("polygon_m") is not None:  # 꼭짓점을 끌어 옆 영역을 덮으면 고친 영역이 차지
+            clip = self._keep_clip(p, f"{zid}.{p.get('version', 0)}", self._give_way(p, self.get_room(pid), z))
+        self._save_project(p)
+        return {**z, **({"clip": clip} if clip else {})}
 
     ZONE_TRASH_N = 10  # 되돌리기로 살릴 수 있는 지운 영역 수 (가장 최근 것부터)
 

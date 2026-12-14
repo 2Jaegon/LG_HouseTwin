@@ -201,7 +201,8 @@ const j = async (p) => (await fetch(BASE + p)).json();
 
   // 영역 그리기: 도면에 표시 창에서 영역 도구로 네 점을 찍고 첫 점을 다시 눌러 닫는다
   const zonesBefore = (await j(`/api/projects/${pid}/zones`)).length;
-  await page.click("#pinBtn");
+  await page.click("#pinBtn"); // 3D 오른쪽 창으로 열린다. 큰 평면도는 그 창의 '평면도에서 보기'
+  await page.click("#hpPlanView");
   await page.waitForSelector("#hpPlan");
   await page.click('[data-tab="zone"]');
   await page.click('[data-purpose="kitchen"]');
