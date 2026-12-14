@@ -68,6 +68,49 @@ def test_window_on_the_wall_pushed_to_the_sash_moves_onto_the_sash():
     assert (v.width_m, v.height_m, v.sill_m) == (1.5, 1.2, 0.9)
 
 
+def test_wall_pushed_onto_a_sash_in_two_pieces_leaves_one_wall_and_keeps_their_windows():
+    # 지예 (12-14): 기존 벽이 있는 자리로 다른 벽을 옮겨 확장했는데 이전 벽이 남아 있다 (문이 있는 자리도 막혔다).
+    # 새시가 두 토막이면 어느 한 토막도 벽을 다 덮지 않아 합치지 않고 두 벽이 겹쳐 남았다. 겹친 자리는 옮긴 벽 하나만 남는다
+    walls = [wall("w1", (0, 0), (4, 0)), wall("w2", (4, 0), (4, 3)), wall("w3", (4, 3), (0, 3)), wall("w4", (0, 3), (0, 0)),
+             wall("w5", (0, 3), (0, 4.5)), wall("w6", (4, 3), (4, 4.5)), wall("w7a", (0, 4.5), (2, 4.5)), wall("w7b", (2, 4.5), (4, 4.5))]
+    room = Room(source="floorplan_image", walls=walls, openings=[
+        op("d1", "w3", 1.5), op("v1", "w3", 1.8, "window", 0.6, 1.2, 0.9),
+        op("c1", "w7a", 0.5, "door", 1.0), op("c2", "w7b", 0.3, "window", 1.2, 2.0, 0.2)])
+    after, info = move_wall(room, "w3", 1.5)
+    assert {w.wall_id for w in after.walls} == {"w1", "w2", "w3", "w4"}
+    assert info["merged"] and {"w7a", "w7b"} <= set(info["removed"])
+    got = {o.opening_id: o for o in after.openings}
+    assert set(got) == {"v1", "c1", "c2"}  # 옮긴 벽의 발코니 문(d1)만 없어진다
+    # w3은 x 4 → 0. 새시 문 c1(x 0.5~1.5)은 w3의 2.5 m, 창 c2(x 2.3~3.5)는 0.5 m. 크기는 그대로
+    assert (got["c1"].wall_id, got["c1"].offset_m, got["c1"].width_m) == ("w3", pytest.approx(2.5), 1.0)
+    assert (got["c2"].wall_id, got["c2"].offset_m, got["c2"].height_m) == ("w3", pytest.approx(0.5), 2.0)
+    assert got["v1"].wall_id == "w3" and got["v1"].offset_m == pytest.approx(1.8)
+
+
+def test_wall_pushed_onto_a_shorter_wall_with_a_door_takes_its_place_and_its_door():
+    # 옮긴 벽보다 짧은 나란한 벽(우리 집 주방 발코니 새시는 덕트 칸만큼 짧다): 겹친 벽은 없어지고 그 문은 옮긴 벽에 남는다
+    walls = [wall("w1", (0, 0), (4, 0)), wall("w2", (4, 0), (4, 3)), wall("w3", (4, 3), (0, 3)), wall("w4", (0, 3), (0, 0)),
+             wall("w5", (0, 3), (0, 4.5)), wall("w6", (4, 3), (4, 4.5)), wall("w7", (0, 4.5), (3, 4.5)), wall("w8", (3, 4.5), (3, 4.0))]
+    room = Room(source="floorplan_image", walls=walls, openings=[op("c1", "w7", 1.0)])
+    after, info = move_wall(room, "w3", 1.5)
+    assert "w7" not in {w.wall_id for w in after.walls} and "w7" in info["removed"]
+    c1 = next(o for o in after.openings if o.opening_id == "c1")
+    assert c1.wall_id == "w3" and c1.offset_m == pytest.approx(2.1)  # x 1.0~1.9 → w3(x 4 → 0)의 2.1 m
+
+
+def test_wall_running_past_the_moved_wall_keeps_only_the_part_beyond_it():
+    # 나란한 벽이 옮긴 벽 끝 너머로 이어지면 겹친 만큼만 줄이고, 너머의 문·창은 제자리
+    walls = [wall("w1", (0, 0), (4, 0)), wall("w2", (4, 0), (4, 3)), wall("w3", (4, 3), (0, 3)), wall("w4", (0, 3), (0, 0)),
+             wall("w5", (0, 3), (0, 4.5)), wall("w6", (4, 3), (4, 4.5)), wall("w7", (-2, 4.5), (2, 4.5))]
+    room = Room(source="floorplan_image", walls=walls, openings=[op("c1", "w7", 0.3, "window", 1.0, 1.2, 0.9),
+                                                                 op("c2", "w7", 2.6, "window", 1.0, 1.2, 0.9)])
+    after, info = move_wall(room, "w3", 1.5)
+    assert ends(after, "w7") == [(-2, 4.5), (0, 4.5)] and "w7" in info["stretched"]
+    got = {o.opening_id: o for o in after.openings}
+    assert (got["c1"].wall_id, got["c1"].offset_m) == ("w7", pytest.approx(0.3))
+    assert (got["c2"].wall_id, got["c2"].offset_m) == ("w3", pytest.approx(2.4))  # x 0.6~1.6 → w3의 2.4~3.4 m
+
+
 def test_window_carried_out_with_the_sash_stays_on_it():
     room = balcony(openings=[op("v1", "w3", 1.0, "window", 1.5, 1.2, 0.9)])
     after, info = move_wall(room, "w3", 2.0)  # 새시와 합친 뒤 새시째 0.5 m 더

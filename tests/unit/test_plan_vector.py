@@ -214,3 +214,15 @@ def test_straight_line_with_two_numbers_splits_where_four_rooms_meet():
     assert max(max(w.y1, w.y2) for w in line if abs(w.x1 - dx - 14520) <= MM) - dy == pytest.approx(8980, abs=60)
     doors = [o for o in res.plan.openings if o.type == "door" and abs(res.plan.walls[o.wall].x1 - dx - 14520) <= MM]
     assert len(doors) == 1 and doors[0].width_mm == pytest.approx(900, abs=60)
+
+
+@pytest.mark.parametrize("k", [0.025, 0.03])
+def test_side_tick_drawn_just_off_a_wall_from_that_side_measures_that_wall_not_a_far_duct(k):
+    """지예(2026-12-14): "아직도 도면의 벽대로 벽이 그대로 생성 안되는 문제". 집도면 오른쪽 800 눈금은 오른쪽에서 들어온
+    벽(공용부 윗벽) 바로 위에 그렸는데, 같은 높이에 집 가운데 작은 덕트 벽이 있어 눈금이 덕트 벽을 쟀다.
+    그 탓에 오른쪽 눈금 사이가 엉뚱하게 늘어 치수 없는 발코니 창 벽이 200 mm 안쪽에 섰다 (발코니 깊고 침실 얕게)"""
+    res, truth = build("f", k=k)
+    dx, dy = shifted(res.plan, truth)
+    ys = sorted({round(w.y1 - dy) for w in res.plan.walls if w.y1 == w.y2 and min(w.x1, w.x2) - dx > 5500})
+    assert any(abs(y - 1100) <= MM for y in ys), ys  # 오른쪽 눈금이 잰 벽은 숫자대로
+    assert any(abs(y - 2000) <= 60 for y in ys), ys  # 치수 없는 벽은 그 사이 그림 비율대로
