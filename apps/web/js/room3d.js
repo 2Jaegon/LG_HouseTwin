@@ -444,7 +444,7 @@ export function cutWalls(model, extra = []) {
  *  나란히 겹친 새시의 창을 누르면 안쪽 벽이 아니라 새시 */
 const wallRay = new THREE.Ray(), wallInv = new THREE.Matrix4(), wallHitP = new THREE.Vector3(), wallCaster = new THREE.Raycaster();
 const NEAR_HIT_M = 0.5;
-export function wallUnderRay(model, ray, openingWall = null) {
+export function wallUnderRay(model, ray, openingWall = null, out = null) { // out.opening: 문·창 상자를 눌렀으면 그 id
   let best = null, bestD = Infinity;
   const walls = [], boxes = [];
   model?.traverse((o) => {
@@ -460,11 +460,14 @@ export function wallUnderRay(model, ray, openingWall = null) {
     const d = wallHitP.applyMatrix4(o.matrixWorld).distanceTo(ray.origin);
     if (d < bestD) { bestD = d; best = o; }
   });
+  if (out) out.opening = null;
   if (!best) return null;
   wallCaster.ray.copy(ray);
   const wallOf = (o) => (o.userData.kind === "wall" ? o : walls.find((w) => w.name === openingWall(o.name)));
   const h = wallCaster.intersectObjects([...walls, ...boxes], false).find((q) => wallOf(q.object));
-  return h && h.distance <= bestD + NEAR_HIT_M ? wallOf(h.object) : best;
+  const near = h && h.distance <= bestD + NEAR_HIT_M;
+  if (out && near && h.object.userData.kind !== "wall") out.opening = h.object.name;
+  return near ? wallOf(h.object) : best;
 }
 
 export function shadowShell(model, extra = []) {

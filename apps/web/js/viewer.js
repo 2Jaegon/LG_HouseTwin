@@ -1408,8 +1408,9 @@ export function makeViewer(el, handlers = {}) {
     if (model && !wallPick) model.traverse((o) => { if (o.isMesh && o.visible && !o.userData.shared && !o.userData.replaced && ['door','window','opening'].includes(o.userData?.kind)) targets.push(o); });
     if (wallPick && model) {
       // 벽 철거 고르기: 벽만 맞힌다. 문·창·트인 곳 구멍을 눌러도 그 벽, 문·창 상자는 handlers.openingWall로 그 벽 (room3d.wallUnderRay)
-      const name = wallUnderRay(model, ray.ray, handlers.openingWall)?.name;
-      return name ? { type: "wall", id: wallChainMode ? wallChainInfo().byId.get(name)?.wall_id || name : name } : null;
+      const at = {}, name = wallUnderRay(model, ray.ray, handlers.openingWall, at)?.name;
+      if (at.opening && handlers.openingDrag?.(at.opening)) return { type: "opening", id: at.opening }; // 벽 고치기에서 고른 창·문은 잡아 끈다
+      return name ? { type: "wall", id: wallChainMode ? wallChainInfo().byId.get(name)?.wall_id || name : name, opening: at.opening } : null;
     }
     // 면만 맞힌다: 고른 물건의 테두리 선은 1 m 밖에서도 맞은 것으로 쳐서, 옆 물건을 눌러도 고른 물건이 다시 잡혔다
     const hit = ray.intersectObjects(targets, true).find((h) => {
