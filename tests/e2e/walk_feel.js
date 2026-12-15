@@ -53,8 +53,8 @@ const check = (name, ok, info = "") => {
   let p = await walkEast([2.6, DOOR_Y]);
   check("문이 없으면 방 사이 벽에 막힌다", p[0] < X, `x=${p[0]}`);
 
-  // 문을 단다
-  await page.click("#walk");
+  // 문을 단다 (1100은 PC 배치라 걷는 동안 마우스가 3D에 고정돼 있어 Playwright 클릭이 3D로 간다. 단추를 직접 누른다)
+  await page.evaluate(() => document.getElementById("walk").click());
   await post({ sku: "decor:door", center_xz: [X, DOOR_Y], yaw_rad: Math.PI, snap: false });
   await page.reload();
   await page.waitForSelector("#lib .prod");
