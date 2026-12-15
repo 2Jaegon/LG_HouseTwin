@@ -287,13 +287,15 @@ function wallSlide(F, fit, obs, room) {
 
 function pocketSlide(F, fit, obs, pocket) {
   const pk = fit.pocket;
-  if (!confirmedPocket(pocket)) return { hold: true, limit: 0, hit: null, warns: [] };
+  const known = confirmedPocket(pocket); // 확인하지 않았으면 길이·안쪽 폭은 안 보고 열어 보기만 (지예 12-15). 확인 필요는 안내로
   const lead = Math.max(...fit.moving.map((p) => p.x[1]));
   let limit = fit.travel, hit = null;
   const lim = (s, h) => { if (s < limit - 1e-9) { limit = Math.max(0, s); hit = h; } };
-  const len = Number(pocket.length_mm) * MM, dep = Number(pocket.depth_mm) * MM;
-  if (!(dep >= pk.slot - EPS)) lim(0, { part: "Leaf_Body", id: "pocket", kind: "pocket_depth", label: `포켓 안쪽 폭 ${Math.round(dep / MM)} mm가 문짝 길 ${Math.round(pk.slot / MM)} mm보다 좁음` });
-  lim(pk.edge + len - lead, { part: "Leaf_Body", id: "pocket", kind: "pocket_len", label: `포켓 길이 ${Math.round(len / MM)} mm (확인한 값)` });
+  if (known) {
+    const len = Number(pocket.length_mm) * MM, dep = Number(pocket.depth_mm) * MM;
+    if (!(dep >= pk.slot - EPS)) lim(0, { part: "Leaf_Body", id: "pocket", kind: "pocket_depth", label: `포켓 안쪽 폭 ${Math.round(dep / MM)} mm가 문짝 길 ${Math.round(pk.slot / MM)} mm보다 좁음` });
+    lim(pk.edge + len - lead, { part: "Leaf_Body", id: "pocket", kind: "pocket_len", label: `포켓 길이 ${Math.round(len / MM)} mm (확인한 값)` });
+  }
   const hostEnd = Math.max(toLocal(F, F.wall.start)[0], toLocal(F, F.wall.end)[0]);
   lim(hostEnd - lead, { part: "Leaf_Body", id: "wall_end", kind: "wall_end", label: "벽 끝 (포켓을 둘 벽 길이 모자람)" });
   const yl = [0, Math.max(...fit.moving.map((p) => p.y[1]))];
@@ -305,7 +307,7 @@ function pocketSlide(F, fit, obs, pocket) {
   for (const p of fit.moving) { // 문짝 두께 밖으로 나온 손잡이는 포켓에 못 들어간다
     if (p.z[0] < pk.leafZ[0] - 0.0005 || p.z[1] > pk.leafZ[1] + 0.0005) lim(pk.entry - p.x[1], { part: p.name, id: "pocket_entry", kind: "pocket_entry", label: "포켓 입구 (손잡이가 문짝 밖으로 나와 있음)" });
   }
-  return { limit, hit, warns: [] };
+  return { limit, hit, warns: [], unverified: !known };
 }
 
 // ---------- 여닫이 ----------
@@ -379,8 +381,7 @@ export function evaluate(model, install, room, scene = {}) {
   const toU = (v) => (deg ? Math.floor(v * 180 / Math.PI * 10 + 1e-6) / 10 : Math.floor(v / MM + 1e-6));
   const out = { ...base, F, fit, obstacles: obs, notes, warns: res.warns || [], hit: res.hit,
     limit: toU(res.limit), design: toU(res.design), railLen: res.railLen ? Math.round(res.railLen / MM) : null };
-  if (res.hold) return { ...out, status: "hold", limit: 0, reason: "포켓 공간 확인 필요 — 벽 속 빈 공간·길이·깊이·벽 내부 설비를 확인하기 전에는 설치하지 않아요" };
-  if (!model.operation_confirmed?.[install.operation] && !String(install.operation_evidence || '').trim()) return {...out,status:'hold',limit:0,reason:'작동 방식 확인 근거를 입력해 주세요. 사진만으로 방식을 확정하지 않아요'};
+  if (res.unverified) notes.push("포켓 공간 현장 확인 필요 — 벽 속 빈 공간·길이·깊이·벽 내부 설비를 확인하지 않고 열어 본 모양이에요");
   out.status = res.limit <= EPS ? "blocked" : res.limit >= res.design - 1e-6 ? "full" : "partial";
   out.clearAt = (v) => Math.floor((deg ? swingClear(fit, v * Math.PI / 180) : slideClear(fit, v * MM)) / MM + 1e-6);
   out.clear = out.clearAt(out.limit);

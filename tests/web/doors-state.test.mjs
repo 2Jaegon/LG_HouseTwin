@@ -13,11 +13,16 @@ test('mm 천장·보와 스캔 출처를 보존해서 문 검사에 전달한다
   assert.equal(doorCeiling({}, {walls:[]}).height_m,null);
 });
 
-test('미확정 방식은 모델 선택만으로 정해지지 않는다', () => {
+test('디자인을 바꿔도 같은 방식이면 그 방식과 열림 상태를 이어 간다 (지예 12-15)', () => {
   const d = modelDraft(unknown, saved);
-  assert.equal(d.operation, null);
+  assert.equal(d.operation, 'wall_slide');
+  assert.equal(d.state, 800); // 열림 한계는 판정 뒤 줄인다
   assert.equal(d.operation_evidence, '');
   assert.equal(modelDraft(known, saved).operation, 'wall_slide');
+  const swingSaved = {...saved, operation:'swing', hinge:'start', open_to:null, state:{value:60}};
+  const s = modelDraft(unknown, swingSaved);
+  assert.equal(s.operation, 'wall_slide'); // 여닫이 → 미닫이: 목록 첫 방식, 열림은 0부터 (단위가 다르다)
+  assert.equal(s.state, 0);
 });
 test('편집 사본의 개폐·포켓 변경은 저장된 문에 영향을 주지 않는다', () => {
   const original = {...saved,pocket:{length_mm:1000}};

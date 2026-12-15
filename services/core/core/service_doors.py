@@ -136,12 +136,10 @@ class DoorMixin:
         if result["status"] == "invalid":
             d.update(status="invalid", limit=None, hold_reason=result["reason"], state={"value": 0, "unit": result["unit"]})
             return d != old
-        needs_evidence = not (model.get("operation_confirmed") or {}).get(d["operation"])
-        if needs_evidence and not d.get("operation_evidence"):
-            d.update(status="hold", limit=None, hold_reason="포켓 공간 확인 필요" if d["operation"] == "pocket" else "작동 방식 확인 근거 필요",
-                     state={"value": 0, "unit": "mm" if d["operation"] != "swing" else "deg"})
-            return d != old
-        d["notes"], d["warnings"] = result.get("notes", []), result.get("warns", [])
+        d["notes"], d["warnings"] = list(result.get("notes", [])), result.get("warns", [])
+        # 형식을 확인하지 않은 모델도 열어 본다 (지예 12-15). 확인 근거가 없으면 안내로만
+        if not (model.get("operation_confirmed") or {}).get(d["operation"]) and not d.get("operation_evidence"):
+            d["notes"].append("형식 확인 필요 — 작동 방식은 사용자가 고른 값이에요. 시공 전에 현장 확인")
         if result["status"] in ("hold", "invalid"):
             d.update(status=result["status"], limit=None, hold_reason=result["reason"], state={"value": 0, "unit": result["unit"]})
         else:
@@ -202,8 +200,6 @@ class DoorMixin:
             raise _err("작동 방식 확인 근거를 글로 입력해 주세요")
         evidence = (operation_evidence or "").strip()[:800] or None
         confirmed = (model.get("operation_confirmed") or {}).get(operation)
-        if not confirmed and not evidence and operation != "pocket":
-            raise _err("이 모델의 작동 방식을 확인한 근거를 입력해 주세요")
         value = (state or {}).get("value", 0)
         if not _number(value) or value < 0:
             raise _err("열림 상태는 0 이상의 유한한 숫자여야 해요")
