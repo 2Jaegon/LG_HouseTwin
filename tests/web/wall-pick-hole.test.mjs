@@ -73,3 +73,17 @@ test("나란히 겹친 벽: 창을 누르면 그 창이 달린 벽 (안쪽 벽 �
   assert.equal(wallUnderRay(model, rayAt(0, 1.5), openingWall)?.name, "w2");
   assert.equal(wallUnderRay(model, rayAt(1.5, 1.5), openingWall)?.name, "w1", "창 밖 벽 면은 안쪽 벽");
 });
+
+// 지예 12-15: 벽 고치기에서 창·문을 누르면 그 벽과 함께 그 창·문도 고른다 (창·문 크기는 벽 고치기에서만 고친다)
+test("창 상자를 눌렀으면 어느 창인지도 알려 준다 (벽 조각을 눌렀으면 없음)", () => {
+  const model = house();
+  const op = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial());
+  op.name = "win1"; op.userData.kind = "window"; op.scale.set(1.2, 1.0, 0.15); op.position.set(0, 1.5, 0);
+  model.add(op); model.updateMatrixWorld(true);
+  cutWalls(model, []);
+  const on = {}, off = {};
+  assert.equal(wallUnderRay(model, rayAt(0, 1.5), () => "w1", on)?.name, "w1");
+  assert.equal(on.opening, "win1");
+  assert.equal(wallUnderRay(model, rayAt(-1.5, 1), () => "w1", off)?.name, "w1");
+  assert.equal(off.opening, null);
+});
