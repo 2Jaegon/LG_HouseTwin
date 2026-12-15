@@ -2,7 +2,8 @@
 //   uv run lgb-api            (다른 창)
 //   node tests/e2e/demo_flow.js [http://localhost:8000]
 // Playwright가 필요하다: npm i -g playwright && npx playwright install chromium
-const { chromium } = require("playwright");
+let pw; try { pw = require("playwright"); } catch { pw = require("playwright-core"); } // playwright-core면 CHROME_PATH로 깔린 크롬을 쓴다
+const { chromium } = pw;
 const path = require("path");
 
 const BASE = process.argv[2] || "http://localhost:8000";
@@ -15,12 +16,12 @@ const check = (name, ok, info = "") => {
 const j = async (p) => (await fetch(BASE + p)).json();
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined });
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   await ctx.addInitScript(() => { try { localStorage.setItem("lgb.tour.v1", "1"); } catch { /* 안내만 건너뛴다 */ } });
   const page = await ctx.newPage();
   const errors = [];
-  page.on("pageerror", (e) => errors.push(String(e)));
+  page.on("pageerror", (e) => { errors.push(String(e)); console.log("pageerror", e.stack); });
   page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
   const toScreen = (pt, y = 0) => page.evaluate(([t, h]) => document.getElementById("viewer").viewer.toScreen(t, h), [pt, y]);
   const wait = (ms) => page.waitForTimeout(ms);
@@ -30,7 +31,7 @@ const j = async (p) => (await fetch(BASE + p)).json();
   await page.goto(BASE + "/#/");
   check("첫 화면: 내 집 스캔", await page.isVisible('[data-slot="scan"]'));
   await page.setInputFiles("#fp", path.join(ROOT, "docs/specs/usdz-analysis-2026-11-18.png"));
-  await page.setInputFiles("#file", path.join(ROOT, "data/samples/ugscan_2026-11-18.usdz"));
+  await page.setInputFiles("#file", path.join(ROOT, "data/samples/apt_living_kitchen.usdz"));
   await page.click("#go");
   await require("./pass_making.js")(page);
   await page.evaluate(() => document.querySelectorAll(".onb #onbSkip").forEach((b) => b.click())).catch(() => {}); // 늦게 뜬 설문은 건너뛴다
@@ -50,17 +51,19 @@ const j = async (p) => (await fetch(BASE + p)).json();
   const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
 
   // S10 3D에서 놓기 → 끌기 → 돌리기
-  // 제품 카드를 누르면 상세 창(사진·치수·사양·색상) → "넣어 보기"는 알맞은 자리에 바로 놓고 고른 상태로 둔다
+  // 제품 카드를 누르면 상세 창(사진·치수·사양·색상) → "넣어 보기"로 미리 놓아 보고 배치 확정하면 고른 상태로 둔다
   await page.click("#lib .prod:not(.nosize) >> nth=0");
   check("제품 상세 창", await page.isVisible("#pdModal") && /폭/.test(await page.textContent("#pdModal")) && (await page.$$("#pdModal [data-pd-variant]")).length >= 1);
   await page.click("#pdPlace");
-  await wait(2500);
+  await require("./confirm_draft.js")(page); // 넣어 보기는 미리 놓아 보고 '배치 확정'으로 놓는다
   pj = await project(pid);
   const pl = pj.scene_state.placements[0];
-  check("넣어 보기로 알맞은 자리에 놓기", pj.scene_state.placements.length === 1 && !(await page.isVisible("#pdModal")) && (await page.isVisible("#actMove")), pl && `${pl.verdict}`);
+  check("넣어 보기 → 배치 확정으로 놓기", pj.scene_state.placements.length === 1 && !(await page.isVisible("#pdModal")) && (await page.isVisible("#actMove")), pl && `${pl.verdict}`);
   // 고른 제품은 끌면 따라온다 (방 가운데 쪽으로: 벽 쪽이면 벽에 막힌다)
   let [sx, sy] = await toScreen(pl.center_xz, 0.5);
-  const [tx, ty] = await toScreen([pl.center_xz[0] + (cx - pl.center_xz[0]) * 0.4, pl.center_xz[1] + (cy - pl.center_xz[1]) * 0.4], 0.5);
+  // 놓인 자리가 방 가운데와 가까울 수 있으니 거리 비율이 아니라 가운데 쪽으로 1 m를 끈다
+  const dd = Math.hypot(cx - pl.center_xz[0], cy - pl.center_xz[1]), ux = dd > 0.1 ? (cx - pl.center_xz[0]) / dd : 1, uy = dd > 0.1 ? (cy - pl.center_xz[1]) / dd : 0;
+  const [tx, ty] = await toScreen([pl.center_xz[0] + ux, pl.center_xz[1] + uy], 0.5);
   await page.mouse.move(sx, sy);
   await page.mouse.down();
   for (let i = 1; i <= 10; i++) { await page.mouse.move(sx + ((tx - sx) * i) / 10, sy + ((ty - sy) * i) / 10); await wait(30); }
@@ -68,7 +71,7 @@ const j = async (p) => (await fetch(BASE + p)).json();
   await wait(2000);
   pj = await project(pid);
   const moved = pj.scene_state.placements[0];
-  check("3D에서 끌어 옮기기", Math.hypot(moved.center_xz[0] - pl.center_xz[0], moved.center_xz[1] - pl.center_xz[1]) > 0.3);
+  check("3D에서 끌어 옮기기", Math.hypot(moved.center_xz[0] - pl.center_xz[0], moved.center_xz[1] - pl.center_xz[1]) > 0.3, `${pl.center_xz.map((v) => v.toFixed(2))} → ${moved.center_xz.map((v) => v.toFixed(2))} (방 가운데 ${cx.toFixed(2)},${cy.toFixed(2)}) 화면 ${Math.round(sx)},${Math.round(sy)}→${Math.round(tx)},${Math.round(ty)}`);
   await page.keyboard.press("r");
   await wait(1500);
   pj = await project(pid);
@@ -121,32 +124,25 @@ const j = async (p) => (await fetch(BASE + p)).json();
   check("제품 목록은 모델 단위", cardSkus.length > 0 && new Set(cardSkus.map((x) => famOf.get(x))).size === cardSkus.length && fams.length < skus.length,
     `카드 ${cardSkus.length}개 · ${skus.length}개 SKU → ${fams.length}개 모델`);
 
-  // 평면도 보기에서도 넣어 보기
+  // 평면도 보기에서도 넣어 보기 (고른 제품 판을 닫아야 왼쪽이 제품 목록이다)
+  if (await page.isVisible("#inspClose")) await page.click("#inspClose");
   await page.click('[data-swap="plan"]');
   await wait(700);
   await page.click("#lib .prod:not(.nosize) >> nth=1");
   await page.waitForSelector("#pdPlace", { state: "visible" });
   await page.click("#pdPlace");
-  await wait(2500);
+  await require("./confirm_draft.js")(page);
   pj = await project(pid);
-  check("평면도 보기에서 넣어 보기", pj.scene_state.placements.length === 2);
-  // 평면도에서 새로 놓은 제품을 눌러 고르고 Delete로 빼기 (평면도 보기에는 3D 아래 버튼 줄이 없다)
-  const np = pj.scene_state.placements[1].center_xz;
-  const [px, py] = await page.evaluate(([x, y]) => {
-    const svg = document.querySelector("#plan"), pt = svg.createSVGPoint();
-    pt.x = x; pt.y = y;
-    const s = pt.matrixTransform(svg.getScreenCTM());
-    return [s.x, s.y];
-  }, np);
-  await page.mouse.click(px, py);
-  await wait(600);
+  // 미리 놓아 보기는 3D에서 하니 평면도 보기였어도 3D로 바뀐다. 확정하면 그 제품이 골라진 채로 남는다
+  check("평면도 보기에서 넣어 보기 (3D로 바꿔 미리 놓기)", pj.scene_state.placements.length === 2 && (await page.getAttribute(".studio", "data-view")) === "3d");
+  // 골라진 제품을 Delete로 빼기
   await page.keyboard.press("Delete");
   await wait(1500);
   pj = await project(pid);
   check("선택한 제품 빼기", pj.scene_state.placements.length === 1);
 
   // S4 스캔 가구: 누르면 고르기만 하고, '이동'으로 집어 옮긴 뒤 R로 돌려 내려놓기
-  await page.click('[data-swap="3d"]');
+  if ((await page.getAttribute(".studio", "data-view")) !== "3d") await page.click('[data-swap="3d"]');
   await wait(900);
   const ob = room.objects.find((o) => o.category === "table") || room.objects[0];
   [sx, sy] = await toScreen([ob.position[0], ob.position[2]], ob.bbox_m.h);
@@ -296,10 +292,17 @@ const j = async (p) => (await fetch(BASE + p)).json();
   check("둘러보기 끝내면 원래 보기", (await page.evaluate(() => document.getElementById("viewer").viewer.walking())) === false);
 
   // 렌더 이미지
+  const shotRes = page.waitForResponse((r) => r.url().includes("/photoreal") && r.request().method() === "POST", { timeout: 300000 }).catch(() => null);
   await page.click("#render");
-  // Blender(Cycles) 렌더는 CPU에서 1분 가까이 걸린다. BLENDER_TIMEOUT_S(300초) 안에 끝나면 통과
-  await page.waitForSelector("#renderBox:not([hidden])", { timeout: 300000 }).catch(() => {});
-  check("렌더 이미지", await page.isVisible("#renderBox"));
+  // Blender(Cycles) 렌더는 CPU에서 1분 가까이 걸린다. BLENDER_TIMEOUT_S(300초) 안에 끝나면 통과.
+  // 서버에 Blender도 AI 키도 없으면 503으로 '지금은 못 그려요' 안내만 뜬다: 그때는 건너뛴다
+  const shotStatus = (await shotRes)?.status();
+  if (shotStatus === 503) {
+    console.log("SKIP  렌더 이미지  · 이 서버에는 Blender·AI 키가 없다 (503)");
+  } else {
+    await page.waitForSelector("#renderBox:not([hidden])", { timeout: 300000 }).catch(() => {});
+    check("렌더 이미지", await page.isVisible("#renderBox"), `응답 ${shotStatus}`);
+  }
   await page.click("#renderClose").catch(() => {});
 
   // 방문 신청 · 기사 화면 (희망 날짜는 첫날이 골라져 있다)
@@ -338,7 +341,8 @@ const j = async (p) => (await fetch(BASE + p)).json();
   await pp.waitForTimeout(2000);
   check("휴대폰 390px 가로 스크롤 없음", (await pp.evaluate(() => document.documentElement.scrollWidth - innerWidth)) <= 0);
 
-  check("화면 오류 없음", errors.length === 0, errors.slice(0, 3).join(" | "));
+  const errs = shotStatus === 503 ? errors.filter((e) => !/status of 503/.test(e)) : errors; // 건너뛴 렌더의 503은 빼고
+  check("화면 오류 없음", errs.length === 0, errs.slice(0, 3).join(" | "));
   await browser.close();
   const failed = results.filter((r) => !r.ok);
   console.log(`\n${results.length - failed.length}/${results.length} 통과`);
