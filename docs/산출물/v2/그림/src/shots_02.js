@@ -208,7 +208,7 @@ async function scrEditor(page) {
   log("  냉장고 판정:", pl.verdict, pl.wall_id || "");
   await page.evaluate((id) => window.__lgbSelect(id), pl.placement_id); await wait(page, 1500);
   await tagText(page, "banner", /배치가 가능합니다|현장 확인이 필요|설치할 수 없/, "body"); await tagText(page, "orderCard", /LG 가전 \d+개/, "body");
-  await shot(page, "02_SCR_EDIT_01", [[1, "#saveBtn", { at: "bl", dy: 6 }], [2, "#libTabs", { at: "tl", dx: 8, dy: 4 }], [3, "#boxSelBtn", { at: "tl" }], [4, '[data-shot="banner"]', { at: "l", dx: -20 }],
+  await shot(page, "02_SCR_EDIT_01", [[1, "#saveBtn", { at: "bl", dy: 6 }], [2, "#libTabs", { at: "tl", dx: 8, dy: 4 }], [3, "#rulerBtn", { at: "tl" }], [4, '[data-shot="banner"]', { at: "l", dx: -20 }],
     [5, "#actMove", { at: "tl", dx: -8, dy: -8 }], [6, '[data-sim="daylight"]', { at: "bl", dy: 14 }], [7, "#viewTop", { at: "l", dx: -18 }], [8, "#miniGrow", { at: "tr", dx: 4 }],
     [9, '#orderBtn, [data-shot="orderCard"]', { at: "l", dx: -20 }]]);
   // 자리 실측 칸은 화면 폭 1,100px 이하(앱 배치)에서 오른쪽 작업 정보에 보인다

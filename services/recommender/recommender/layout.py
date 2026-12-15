@@ -12,11 +12,12 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field
-from typing import Iterable, Literal, Optional
+from typing import Iterable, Literal, Optional, Sequence
 
 from core.models import Product, Room
 
 from . import geometry as g
+from .areas import Area, search_order, wanted
 from .fit import FitConfig, Verdict
 from .pose import Pose, _clear, _inward, _thick, check_pose, inside_room, overlaps, product_size, rect, wall_rect
 
@@ -59,6 +60,7 @@ class Placed:
     reasons: list[dict] = field(default_factory=list)
     free_side_m: float = 0.0   # 중심 가구 양옆에 남은 벽 길이 중 짧은 쪽
     base_m: float = 0.0        # 가구 위에 올린 가전이면 그 윗면 높이
+    missed: Optional[str] = None  # 맞는 영역(주방 등)에 자리가 없어 다른 곳에 놓았으면 그 영역 이름
 
     def as_placement(self, pid: str) -> dict:
         return {"placement_id": pid, "sku": self.item.sku, "center_xz": list(self.pose.center_xz),
@@ -87,6 +89,7 @@ class _Planner:
         self.placed: list[Placed] = []
         self.keepout: list[tuple[Optional[int], list[g.Pt]]] = [(None, z) for z in self._door_zones()]
         self.center = g.centroid([c for w in room.walls for c in (tuple(w.start), tuple(w.end))])
+        self.where = None  # 지금 찾는 영역 (areas.Region.ok). None = 어디든
 
     # ---- 바탕 ----
     def _door_zones(self) -> list[list[g.Pt]]:
@@ -130,6 +133,8 @@ class _Planner:
 
     def _ok(self, it: Item, pose: Pose, skip: Optional[int] = None):
         """판정이 불가면 None. 아니면 (PoseResult, 벌점). skip = 앞 공간에 들어가도 되는 가구 번호."""
+        if self.where is not None and not self.where(pose.center_xz):
+            return None
         r = self._judge(it, pose)
         if r.verdict == Verdict.NO_FIT or r.size_m is None:
             return None
@@ -313,14 +318,30 @@ _ORDER = {"anchor": 0, "pair": 1, "front": 2, "facing": 3, "appliance": 4, "wall
 
 
 def arrange(room: Room, items: list[Item], cfg: FitConfig | None = None, others: Iterable[dict] = (),
-            hidden: Iterable[str] = (), counters: Iterable[tuple[g.Pt, float]] = ()) -> list[Placed]:
+            hidden: Iterable[str] = (), counters: Iterable[tuple[g.Pt, float]] = (),
+            areas: Sequence[Area] = ()) -> list[Placed]:
     """역할 순서(중심 → 양옆 → 앞 → 마주 → 가전 → 벽 → 러그 → 구석)로 하나씩 가장 좋은 자리에 놓는다.
-    어디에도 안 들어가는 것은 억지로 넣지 않고 뺀다."""
+    어디에도 안 들어가는 것은 억지로 넣지 않고 뺀다.
+    areas(영역)가 있으면 벽을 따라 놓는 것은 auto_place와 같은 차례로 찾는다: 맞는 용도 영역 안 → 다른 용도 영역 피하기 → … → 어디든
+    (냉장고는 주방, 침대는 침실). 중심 가구 곁에 붙는 것(협탁·테이블·러그·의자)은 중심 가구를 따라간다."""
     pl = _Planner(room, cfg or FitConfig(), others, hidden, counters)
     anchor: Optional[Placed] = None
+
+    def in_areas(it: Item, put):
+        order = search_order(list(areas), wanted(it.product.category, it.product.zone_fit))
+        for region in order:
+            pl.where = None if region.kind == "any" else region.ok
+            got = put()
+            if got:
+                if order[0].kind == "in" and region.kind != "in":
+                    got.missed = order[0].name
+                break
+        pl.where = None
+        return got
+
     for it in sorted(items, key=lambda i: _ORDER.get(i.role, 9)):
         if it.role == "anchor":
-            got = pl.anchor(it, BEDSIDE_M if _kind(it) == "bed" else 0.3) if anchor is None else pl.along_wall(it)
+            got = in_areas(it, lambda: pl.anchor(it, BEDSIDE_M if _kind(it) == "bed" else 0.3) if anchor is None else pl.along_wall(it))
             anchor = anchor or got
         elif it.role == "pair":
             if anchor:
@@ -331,13 +352,13 @@ def arrange(room: Room, items: list[Item], cfg: FitConfig | None = None, others:
         elif it.role == "rug":
             pl.rug(it, anchor)
         elif it.role == "facing":
-            pl.facing(it, anchor)
+            in_areas(it, lambda: pl.facing(it, anchor))
         elif it.role == "corner":
-            pl.corner(it, anchor, near=_kind(it) == "lamp")
+            in_areas(it, lambda: pl.corner(it, anchor, near=_kind(it) == "lamp"))
         elif it.role == "desk_chair":
             pl.desk_chair(it)
         else:
-            pl.along_wall(it)
+            in_areas(it, lambda: pl.along_wall(it))
     return pl.placed
 
 

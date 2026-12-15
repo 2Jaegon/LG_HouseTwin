@@ -84,6 +84,23 @@ def test_kitchen_no_appliances_and_bedroom_are_not_forced_to_kitchen_questions(e
     assert "싱크" not in d["message"]
 
 
+@pytest.mark.parametrize("prompt", ["새 가전을 추천해 줘", "식기세척기 추천해 줘"])
+def test_assist_opens_recommendations_without_changing_project(env, prompt):
+    svc, c, pid, kitchen, living = env
+    before = copy.deepcopy(svc.get_project(pid))
+    got = draft(c, pid, prompt, zone_id=kitchen["zone_id"])
+    assert got["ask"]["key"] == "appliance_selection"
+    assert got["patch"]["recommend"] is True
+    assert svc.get_project(pid) == before
+    rec = c.post(f"/api/projects/{pid}/assembly/recommendations", json={"scope": "kitchen", "zone_id": kitchen["zone_id"]})
+    assert rec.status_code == 200, rec.text
+    assert rec.json()["revision"]
+    assert all(r["status"] == "check" for r in rec.json()["recommendations"])
+    follow = draft(c, pid, "좋아", zone_id=kitchen["zone_id"], appliance_mode="recommend", asked="appliance_selection")
+    assert follow["ask"]["key"] == "appliance_selection"
+    assert svc.get_project(pid) == before
+
+
 def test_preview_is_read_only_apply_only_selected_finishes_and_undo(env):
     svc, c, pid, kitchen, living = env
     p = svc.get_project(pid)

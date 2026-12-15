@@ -193,7 +193,8 @@ class ComboMixin:
                 items.append(self._lg_item(c, cands[0], tags))
         hidden = self._blocked_off(p)
         counters = [(tuple(t["center_xz"]), t["w"] / 2) for t in tops[True]]
-        placed = arrange(room, items, self.fit_cfg, others, hidden, counters)
+        areas = self._areas(room, p)  # 냉장고는 주방, 침대는 침실: auto_place와 같은 영역 규칙
+        placed = arrange(room, items, self.fit_cfg, others, hidden, counters, areas)
         got = {x.item.key for x in placed}
         spent = sum(x.item.product.price_krw or 0 for x in placed if x.item.role == "appliance")
         missing = []
@@ -206,8 +207,8 @@ class ComboMixin:
                     continue
                 it = self._lg_item(c, prod, tags)
                 now = others + [x.as_placement(f"pl-{i}") for i, x in enumerate(placed) if x.item.role != "rug"]
-                top = self._combo_on_top(room, it, placed, tops[needs_counter(prod)], now, hidden) if can_sit(prod) else None
-                more = [top] if top else [] if needs_counter(prod) else arrange(room, [it], self.fit_cfg, now, hidden, counters)
+                top = self._combo_on_top(room, it, placed, tops[needs_counter(prod)], now, hidden, areas) if can_sit(prod) else None
+                more = [top] if top else [] if needs_counter(prod) else arrange(room, [it], self.fit_cfg, now, hidden, counters, areas)
                 if more:
                     placed += more
                     spent += prod.price_krw
@@ -226,7 +227,10 @@ class ComboMixin:
         return {"combo_id": f"c{idx + 1}", "name": idea.name, "why": idea.why, "tips": idea.tips[:3],
                 "plan": idea.price_plan, "plan_label": PLAN_KO[idea.price_plan], "appliance_point": idea.appliance_point,
                 "palette": idea.palette, "finishes": finishes, "items": out_items, "lg_total": total,
-                "budget_diff": (total - budget) if budget else None, "missing": missing}
+                "budget_diff": (total - budget) if budget else None, "missing": missing,
+                # 맞는 영역에 자리가 없어 다른 곳에 놓은 가전 → 화면이 '주방에 자리가 없어 식기세척기는 다른 곳에 놓았어요'
+                "away": [{"name": CATEGORY_KO.get(x.item.product.category, x.item.product.name), "area": x.missed}
+                         for x in placed if x.missed and x.item.role == "appliance"]}
 
     @staticmethod
     def _tops_first(prod: Product) -> bool:
@@ -239,8 +243,10 @@ class ComboMixin:
                     color=opt.color if opt else None, hex=opt.hex_approx if opt else None,
                     hug=HUG.get(category, 0.0) if prod.install_type == "built_in" or category != "dishwasher" else 0.0)
 
-    def _combo_on_top(self, room, it: Item, placed: list, tops: list[dict], now: list[dict], hidden: list[str]):
-        """올려 두는 가전(인덕션·전자레인지·정수기)을 이 조합의 가구나 원래 있던 가구 윗면에 놓는다. 자리가 없으면 None."""
+    def _combo_on_top(self, room, it: Item, placed: list, tops: list[dict], now: list[dict], hidden: list[str], areas=()):
+        """올려 두는 가전(인덕션·전자레인지·정수기)을 이 조합의 가구나 원래 있던 가구 윗면에 놓는다. 자리가 없으면 None.
+        영역이 있으면 맞는 용도 영역 안의 가구부터 (침실 서랍장 위 정수기 말고 주방 하부장 위)."""
+        from recommender.areas import search_order, wanted
         from recommender.layout import Placed
 
         counter = needs_counter(it.product)
@@ -248,7 +254,10 @@ class ComboMixin:
         mine = [{"id": f"pl-{i}", "center_xz": tuple(x.pose.center_xz), "yaw_rad": x.pose.yaw_rad - math.pi / 2,
                  "w": x.size[0], "d": x.size[2], "top_m": x.size[1]}
                 for i, x in enumerate(placed) if x.item.sku in hosts and x.item.role != "rug"]
-        for s in sorted(mine + tops, key=lambda q: -q["w"] * q["d"]):
+        order = search_order(list(areas), wanted(it.product.category, it.product.zone_fit))
+        rank = lambda q: next(i for i, r in enumerate(order) if r.kind == "any" or r.ok(tuple(q["center_xz"])))
+        for s in sorted(mine + tops, key=lambda q: (rank(q), -q["w"] * q["d"])):
+            missed = order[0].name if order[0].kind == "in" and rank(s) > 0 else None
             ux, uz = math.cos(s["yaw_rad"]), math.sin(s["yaw_rad"])
             n = max(0, int(s["w"] / 2 / 0.1))
             for i in sorted(range(-n, n + 1), key=abs):
@@ -256,7 +265,7 @@ class ComboMixin:
                 for yaw in (s["yaw_rad"] + math.pi / 2, s["yaw_rad"] - math.pi / 2):
                     r = check_pose(room, it.product, Pose(c, yaw), self.fit_cfg, others=now, hidden=hidden, host=s)
                     if r.verdict.value != "no_fit" and r.size_m:
-                        return Placed(it, r.pose, r.size_m, r.verdict.value, r.reasons, base_m=round(r.base_m, 3))
+                        return Placed(it, r.pose, r.size_m, r.verdict.value, r.reasons, base_m=round(r.base_m, 3), missed=missed)
         return None
 
     def _combo_row(self, x, targets: dict, tags: StyleTags, plan: str) -> dict:
