@@ -37,6 +37,17 @@ const STATE_KO = { placed: "배치됨", checked: "설치 조건 확인됨", kept
 /** 필수 구성 상태 이름 */
 export const nextState = (s) => STATE_KO[s] || s;
 
+/** 장 안 가전만 옮기는 단추 이름: 식기세척기 장이면 '식기세척기만 옮기기' (kindName은 core.js CATEGORY 이름) */
+export const moveOutLabel = (kindName) => `${kindName || "안의 가전"}만 옮기기`;
+
+/** 넣을 가전 고르기 글: 후보끼리 같은 낱말은 빼고 '모델명 · 다른 점'만 (하나뿐이면 이름 그대로) */
+export function optionNames(cands) {
+  if (cands.length < 2) return cands.map((q) => `${q.name} · ${q.sku}`);
+  const words = cands.map((q) => String(q.name || "").split(/[\s()/·,]+/).filter(Boolean));
+  const common = words[0].filter((w) => words.every((ws) => ws.includes(w)));
+  return cands.map((q, i) => [q.sku, words[i].filter((w) => !common.includes(w)).join(" ")].filter(Boolean).join(" · "));
+}
+
 /** 받침에 맞는 조사: josa("팬트리", "을를") → "팬트리를" */
 export function josa(word, pair) {
   const ch = (word || "").trim().slice(-1), c = ch.charCodeAt(0);

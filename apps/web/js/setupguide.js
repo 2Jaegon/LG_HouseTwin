@@ -29,5 +29,5 @@ export function guideHtml(g) {
     <ol>${g.steps.map((x, i) => `<li class="${x.done ? "done" : x.key === g.next ? "now" : ""}">
       <button type="button" data-guide-step="${esc(x.key)}"${x.key === g.next ? ' aria-current="step"' : ""} aria-label="${i + 1}단계 ${esc(x.label)}${x.done ? ", 끝남" : ""}. ${esc(x.text)}">
         <span class="sg-mark" aria-hidden="true">${x.done ? "✓" : i + 1}</span>
-        <span><b>${esc(x.label)}</b><em>${esc(x.text)}</em></span></button></li>`).join("")}</ol>`;
+        <span><b>${esc(x.label)}</b></span></button></li>`).join("")}</ol>`;
 }

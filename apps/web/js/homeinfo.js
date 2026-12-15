@@ -114,7 +114,7 @@ export function openOnboarding({ pid, home, catalog, onDone, save, later }) {
   const utilQ = (s) => utilityQuestion(s, chosen(), home.utility_needs || {}, home.space_cats || {});
   const body = () => {
     const k = STEPS[step];
-    if (k === "people") return `<h2>몇 인 가구인가요?</h2><div class="onb-chips big">${PEOPLE_OPTIONS.map((v) => chip(st.people === v, `data-people="${v}"`, v)).join("")}</div><label class="onb-model"><span>집 전용면적 ㎡ (선택)</span><input type="number" min="0.1" step="0.1" data-home-area value="${esc(st.area_m2)}" placeholder="확인한 경우만 입력"></label><p class="sub">모르면 비워 두세요. 도면·스캔 바닥으로 어림해요.</p>`;
+    if (k === "people") return `<h2>몇 인 가구인가요?</h2><div class="onb-chips big">${PEOPLE_OPTIONS.map((v) => chip(st.people === v, `data-people="${v}"`, v)).join("")}</div><label class="onb-model"><span>집 전용면적 ㎡ (선택)</span><input type="number" min="0.1" step="0.1" data-home-area value="${esc(st.area_m2)}"></label>`;
     if (k === "owned") return `<h2>지금 쓰고 있는 가전을 골라 주세요</h2><p class="sub">종류만 골라도 돼요. 어디에 있는지는 편집기에서 표시해요.</p>${pickHtml("owned")}`;
     if (k === "planned") return `<h2>새로 살 계획인 가전이 있나요?</h2><p class="sub">고른 가전은 맞춤가구 배치안을 만들 때 미리 골라 둬요.</p>${pickHtml("planned")}`;
     if (k === "remodel") return `<h2>리모델링·인테리어 계획이 있나요?</h2><div class="onb-chips big">${[["none", "안 해요"], ["partial", "일부 공간만"], ["full", "집 전체"], ["unknown", "아직 모르겠어요"]]
@@ -348,14 +348,13 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
     const z = sel?.type === "zone" ? zones.find((q) => q.zone_id === sel.id) : null;
     const tip = z ? "다른 용도를 누르면 이 영역이 바로 그 용도로 바뀌어요"
       : tool === "zone" ? `${draft.length >= 3 ? "첫 점이나 마지막 점을 다시 누르면 영역이 닫혀요" : `${WHERE}에서 꼭짓점을 차례로 눌러 주세요`} · 벽·격자에 붙어요 (Alt: 자유롭게)`
-      : `용도를 누르고 ${WHERE}에 꼭짓점을 찍어 그려요`;
+      : "용도를 누르고 꼭짓점을 찍으세요";
     return `<h3>${z ? `${esc(panelZoneName(z))} 용도 바꾸기` : "그릴 영역 용도"}</h3><p class="hint-sm">${tip}</p>
     ${purposeChips(z ? z.purpose : tool === "zone" ? newPurpose : null)}
     ${z ? `<button type="button" class="small ghost hp-znew" id="hpZNew">새 영역 그리기</button>` : ""}
-    <h3>영역 <span class="count">${zones.length}</span></h3>
+    ${zones.length ? `<h3>영역 <span class="count">${zones.length}</span></h3>` : ""}
     ${zones.length ? `<ul class="hp-zones">${zones.map((z) => `<li><button type="button" class="hp-zone-btn${sel?.type === "zone" && sel.id === z.zone_id ? " on" : ""}" data-pick-zone="${esc(z.zone_id)}"><i class="zc ${esc(z.purpose)}"></i>${esc(panelZoneName(z))}${panelZoneName(z) === panelPurpose(z.purpose) ? "" : `<small>${esc(panelPurpose(z.purpose))}</small>`}</button></li>`).join("")}</ul>`
-      : `<p class="hint-sm">아직 영역이 없어요. 첫 점을 다시 누르면 영역이 닫혀요.</p>
-         ${first ? "" : `<button type="button" class="small ghost" id="hpFill">도면 방 이름으로 채우기</button>`}`}`;
+      : first ? "" : `<button type="button" class="small ghost" id="hpFill">도면 방 이름으로 채우기</button>`}`;
   };
   // 배수·급수·콘센트 탭: 새로 찍을 상태 칩, 그 종류 핀 목록
   const pinSide = (kind) => {
@@ -369,7 +368,7 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
       : `<p class="hint-sm">아직 찍은 ${PIN_KIND[kind]}가 없어요. 모르는 곳은 비워 둬도 돼요.</p>`}`;
   };
   const detail = () => {
-    if (!sel) return `<p class="hint-sm">${tab === "zone" ? "영역을 누르면 이름을 고치고 지워요." : tab === "owned" ? "가전을 누르면 유지·이동 여부와 위치를 고쳐요." : "핀을 누르면 높이·경로를 적고 옮기거나 지워요."}</p>`;
+    if (!sel) return tab === "zone" ? "" : `<p class="hint-sm">${tab === "owned" ? "가전을 누르면 유지·이동 여부와 위치를 고쳐요." : "핀을 누르면 높이·경로를 적고 옮기거나 지워요."}</p>`;
     if (sel.type === "zone") {
       const z = zones.find((q) => q.zone_id === sel.id);
       if (!z) return "";
@@ -426,7 +425,7 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
         ? `<div><h2>영역과 설비 표시</h2><p class="sub">주방·거실 영역과 콘센트·급수·배수를 찍어 두면 가전을 어울리는 곳에 놓아요.</p></div>
         <button type="button" class="primary" id="hpDone">다 했어요</button>`
         : dock ? `<h2 class="insp-name">영역·설비</h2><span><button type="button" class="ghost small" id="hpClose">닫기</button></span>`
-        : `<div><h2>영역·설비·기존 가전</h2><p class="sub">영역과 콘센트·급수·배수, 지금 쓰는 가전 자리를 표시해요. 모르는 곳은 비워 둬도 돼요.</p></div>
+        : `<div><h2>영역·설비·기존 가전</h2></div>
         <button type="button" class="ghost small" id="hpClose">닫기</button>`}</header>
       <div class="hp-tools">${hpTabs(tab, { owned: showOwned, counts })}
         <div class="hp-acts">

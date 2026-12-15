@@ -231,19 +231,13 @@ export function compactBenefitHtml(data) {
   const isWarn = data.health_status === "warn";
   const hasDiscount = Number.isFinite(data.max_discount_amount) && data.max_discount_amount > 0;
   const suggestions = data.bundle_suggestions || [];
-  if (isWarn) {
-    return `<div class="compact-benefit">
-      <div class="cb-row"><span class="benefit-badge cond">${esc(data.health_notice || "혜택 정보 확인 중")}</span></div>
-      <p class="hint-sm">최신 혜택 확인 중이라 할인 금액을 강조하지 않아요${data.base_total_price ? ` (기준가 ${esc(won(data.base_total_price))})` : ""}.</p>
-      <p class="benefit-notice">${esc(data.notice || DEFAULT_BENEFIT_NOTICE)}</p>
-    </div>`;
-  }
+  // 혜택을 아직 못 받았으면 상자를 그리지 않는다 (가격은 이미 위에 있다). 고지 문구는 구매 신청서에만
+  if (isWarn) return "";
   if (!hasDiscount && !suggestions.length) {
     const checks = data.needs_check_benefits || [];
     if (!checks.length) return "";
     return `<div class="compact-benefit">
       <p class="hint-sm">즉시 반영 할인 없음 · 조건부/구독 혜택 ${checks.length}건</p>
-      <p class="benefit-notice">${esc(data.notice || DEFAULT_BENEFIT_NOTICE)}</p>
     </div>`;
   }
   const applied = data.applied_benefits || [];
@@ -265,7 +259,6 @@ export function compactBenefitHtml(data) {
     ${mismatchHtml}
     ${tags ? `<div class="cb-tags">${tags}</div>` : ""}
     ${_suggestionHtml(suggestions, true)}
-    <p class="benefit-notice">${esc(data.notice || DEFAULT_BENEFIT_NOTICE)}</p>
   </div>`;
 }
 

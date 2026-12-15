@@ -88,3 +88,22 @@ test("setRows: 천장이 낮아 줄인 가전 칸 위 수납장(parts)도 그대
   const res = { rows: { base: [{ preset: "bay_laundry", outer_mm: { w: 800, h: 2240 }, parts: { upper_h: 290 }, s_mm: 0 }], wall: [] } };
   assert.deepEqual(setRows(res, () => "u").base[0], { uid: "u", preset: "bay_laundry", outer_mm: { w: 800, h: 2240 }, parts: { upper_h: 290 }, s_mm: 0, fill: true });
 });
+
+test("장 안 가전만 옮기는 단추는 그 가전 이름을 쓴다 (식기세척기 장에 '냉장고'가 뜨지 않게)", async () => {
+  const { moveOutLabel } = await import("../../apps/web/js/wallbuild.js");
+  assert.equal(moveOutLabel("식기세척기"), "식기세척기만 옮기기");
+  assert.equal(moveOutLabel("냉장고"), "냉장고만 옮기기");
+  assert.equal(moveOutLabel(undefined), "안의 가전만 옮기기");
+});
+
+test("넣을 가전 목록은 모델명과 다른 점만 보인다 (같은 이름 23줄 대신)", async () => {
+  const { optionNames } = await import("../../apps/web/js/wallbuild.js");
+  const list = [
+    { sku: "DUE6BGL", name: "LG 디오스 오브제컬렉션 식기세척기 (빌트인/14인용)" },
+    { sku: "DUE5BGE", name: "LG 디오스 오브제컬렉션 식기세척기 (빌트인/12인용)" },
+    { sku: "DUE6BGM", name: "LG 디오스 오브제컬렉션 식기세척기 (빌트인/14인용)" },
+  ];
+  assert.deepEqual(optionNames(list), ["DUE6BGL · 14인용", "DUE5BGE · 12인용", "DUE6BGM · 14인용"]);
+  // 하나뿐이면 이름을 줄이지 않는다
+  assert.deepEqual(optionNames(list.slice(0, 1)), ["LG 디오스 오브제컬렉션 식기세척기 (빌트인/14인용) · DUE6BGL"]);
+});

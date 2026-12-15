@@ -8,7 +8,7 @@ const niche = { niche: true, can: { w_mm: true, h_mm: true, d_mm: true }, before
 test("벽감은 폭·높이·깊이, 벽 구간은 깊이 칸이 없다", () => {
   assert.equal((siteHtml(niche).match(/data-site=/g) || []).length, 3);
   const span = siteHtml({ ...niche, niche: false, can: { w_mm: true, h_mm: true, d_mm: false } });
-  assert.ok(!span.includes('data-site="d_mm"') && span.includes("벽 구간"));
+  assert.ok(!span.includes('data-site="d_mm"') && span.includes('data-site="w_mm"')); // 설명 글 없이 입력 칸만
 });
 
 test("지금 값은 placeholder, 잰 값이 있으면 칸에 넣고 처음 값으로 버튼", () => {

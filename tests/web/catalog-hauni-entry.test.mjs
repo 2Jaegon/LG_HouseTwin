@@ -22,7 +22,7 @@ test('공통 카드는 예전 하우니 문구 하나로 가족·가전 요약�
   assert.equal(typeof catalog.catalogDesignEntryHtml,'function');
   const html=catalog.catalogDesignEntryHtml();
   assert.match(html,/하우니와 설계하기/);
-  assert.match(html,/공간·가전·원하는 구성을 고르거나 하우니에게 말해 주세요/);
+  assert.doesNotMatch(html,/<small>/); // 카드 이름만 (설명 글 없음)
   assert.match(html,/data-hd-open/);
   assert.doesNotMatch(html,/직접 설계하기|빌트인에서 보기|선택한 가전|가구원|data-run-new/);
 });
