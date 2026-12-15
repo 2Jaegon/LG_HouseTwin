@@ -52,7 +52,7 @@ class WallMixin:
                       for w in room.walls],
             "openings": [{"id": o.opening_id, "type": o.type, "wall_id": o.wall_id, "offset_m": o.offset_m, "width_m": o.width_m,
                           "height_m": o.height_m, "sill_m": o.sill_m, "style": o.style,
-                          "hinge": o.hinge, "swing": o.swing, "operation": o.operation} for o in room.openings],
+                          "hinge": o.hinge, "swing": o.swing, "operation": o.operation} for o in room.openings if not o.closet],
             "labels": [{"text": x.text, "at": list(x.at)} for x in room.labels],
             "image": self._underlay(p, room, frame),
         }
