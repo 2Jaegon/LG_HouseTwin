@@ -703,7 +703,10 @@ def get_version(pid: str, s: Service = S):
 
 @app.get("/api/projects/{pid}/room")
 def get_room(pid: str, s: Service = S):
-    return s.get_room(pid).model_dump()
+    room = s.get_room(pid).model_dump()
+    # 붙박이장 앞면은 문·트인 곳이 아니다: 웹은 이 목록으로 벽 고치기·문 달기·걸어 보기를 하니 뺀다 (3D 벽 구멍은 glb에 그대로)
+    room["openings"] = [o for o in room["openings"] if not o.get("closet")]
+    return room
 
 
 @app.put("/api/projects/{pid}/walls/{wid}/measured")

@@ -400,6 +400,8 @@ def evaluate(model, install, room, scene=None):
         return invalid("개구부를 찾을 수 없어요")
     if opening["type"] not in ("door", "opening"):
         return invalid("문은 문·트인 곳 자리에만 달 수 있어요")
+    if opening.get("closet"):
+        return invalid("붙박이장 자리에는 문을 달 수 없어요")
     wall = next((w for w in room["walls"] if w["wall_id"] == opening["wall_id"]), None)
     if not wall:
         return invalid("개구부가 걸린 벽을 찾을 수 없어요")
