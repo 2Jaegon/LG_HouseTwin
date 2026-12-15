@@ -105,6 +105,22 @@ def test_zones_are_prefilled_from_plan_room_names(c, pid):
     assert len(cl.get(f"/api/projects/{pid}/zones").json()) == 2
 
 
+def test_open_plan_room_with_kitchen_and_living_names_gets_both_zones(c, pid):
+    """벽 없이 이어진 주방·거실 (집도면의 '주방 및 식당' + '거실'): 한 칸이라도 이름마다 영역을 나눈다.
+    전에는 거실 하나만 만들어 하우니가 주방을 못 골랐다 (12-15)."""
+    cl, s = c
+    room = s.get_room(pid)
+    room.walls.append(Wall(wall_id="wsplit", start=(5.8, 0.0), end=(5.8, 4.6), thickness_m=0.1,
+                           scanned=ScannedDims(length_m=4.6, height_m=2.4)))
+    room.labels = [RoomLabel(text="발코니", at=(6.8, 2.3)), RoomLabel(text="주방 및 식당", at=(1.2, 2.3)),
+                   RoomLabel(text="거실", at=(4.4, 2.3))]
+    s._save_room(pid, room)
+    zs = {z["name"]: z for z in cl.post(f"/api/projects/{pid}/zones/from-rooms").json()["zones"]}
+    assert {n: z["purpose"] for n, z in zs.items()} == {"발코니": "veranda", "주방 및 식당": "kitchen", "거실": "living"}
+    assert _inside((1.0, 2.3), zs["주방 및 식당"]["polygon_m"]) and _inside((5.0, 2.3), zs["거실"]["polygon_m"])
+    assert not _inside((5.0, 2.3), zs["주방 및 식당"]["polygon_m"])
+
+
 def test_prefill_does_nothing_when_zones_exist(c, pid):
     cl, s = c
     split_house(s, pid)

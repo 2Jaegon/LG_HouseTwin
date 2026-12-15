@@ -194,7 +194,8 @@ def test_kitchen_expanded_to_the_sash_takes_the_balcony_name_and_zone_and_leaves
     r = c.post(f"/api/projects/{home}/walls/w3/move", json={"distance_m": 2.174})
     assert r.status_code == 200, r.text
     assert ("발코니", [6.119, 1.496]) not in [(x["text"], x["at"]) for x in room(c, home)["labels"]]
-    assert zone_at(svc, home, (6.0, 1.5)) == ["거실"]  # 확장한 자리는 안쪽 영역이 차지하고 발코니 영역은 없어진다
+    # 확장한 자리는 안쪽 영역이 차지하고 발코니 영역은 없어진다. 주방·거실이 한 칸이어도 영역은 따로라 주방이 차지한다
+    assert zone_at(svc, home, (6.0, 1.5)) == ["주방 및 식당"]
     assert not any(z["purpose"] == "veranda" and z["polygon_m"][0][1] < 2.6 and 5 <= z["polygon_m"][0][0] < 10.4
                    for z in svc.list_zones(home))
     after = {z["zone_id"]: z["polygon_m"] for z in svc.list_zones(home)}
