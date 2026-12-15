@@ -2520,8 +2520,9 @@ def delete_floorplan(pid: str, s: Service = S):
 
 
 @app.get("/api/projects/{pid}/files/floorplan")
-def floorplan_file(pid: str, s: Service = S):
-    hit = s.floorplan_path(pid)
+def floorplan_file(pid: str, fit: Optional[str] = None, s: Service = S):
+    """fit: 벽 확인 화면이 받은 값이면 만든 벽 자리에 맞춰 늘이고 줄인 그림 (값은 캐시를 새로 받게 하는 데만 쓴다)"""
+    hit = s.floorplan_fit_path(pid) if fit else s.floorplan_path(pid)
     if hit is None:
         raise HTTPException(404, "도면 없음")
     headers = {"Cache-Control": "no-store", "Content-Security-Policy": "sandbox"}

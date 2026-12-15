@@ -84,6 +84,20 @@ def test_plan_home_offers_the_walls_on_top_of_the_drawing(client):
     assert b == pytest.approx(0) and c == pytest.approx(0)
 
 
+def test_plan_home_lays_the_drawing_stretched_to_the_built_walls(client):
+    """지예(2026-12-15): 도면 그림은 칸마다 축척이 조금씩 다르다. 벽 확인 화면은 그림을 만든 벽 자리에 맞춰
+    칸마다 늘이고 줄인 그림을 깐다 (core/plan_underlay.fit_picture). 그림 주소는 벽이 바뀌면 함께 바뀐다"""
+    pid = _plan_home(client, _drawing())["project_id"]
+    img = _check(client, pid)["image"]
+    assert img["fit"]
+    r = client.get(f"/api/projects/{pid}/files/floorplan", params={"fit": img["fit"]})
+    assert r.status_code == 200 and r.headers["content-type"] == "image/png"
+    assert Image.open(io.BytesIO(r.content)).size == (img["w"], img["h"])
+    inner = _inner(_room(client, pid))
+    assert _save(client, pid, remove=[inner["wall_id"]]).status_code == 200
+    assert _check(client, pid)["image"]["fit"] != img["fit"]
+
+
 def test_scan_only_home_skips_the_check(client):
     with open(SAMPLE, "rb") as f:
         pid = client.post("/api/projects", files={"file": ("room.usdz", f)}).json()["project_id"]

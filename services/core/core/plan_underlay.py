@@ -71,3 +71,57 @@ def refit(px_walls, walls, k: float, ox: float, oy: float) -> tuple[tuple[float,
             new.append((float(kk), float(oo)))
         ks, os_ = [new[0][0], new[1][0]], [new[0][1], new[1][1]]
     return (ks[0], os_[0]), (ks[1], os_[1])
+
+
+MESH_PX = 4        # 그림을 늘이고 줄이는 칸 (출력 px)
+COVER_M = 0.2      # 만든 벽 끝에서 이만큼 밖까지는 그 벽 줄이 그 자리 그림을 끈다
+
+
+def _anchors(px_walls, walls, horiz: bool, fx, fy, tol: float) -> list[tuple[float, float, float, float]]:
+    """만든 벽 줄마다 그림에서 같은 벽: [(만든 자리 m, 그림 벽이 축 맞춤 자리에서 비낀 px, 덮는 시작 m, 끝 m)]"""
+    (kk, oo), (ka, oa) = (fy, fx) if horiz else (fx, fy)
+    out = []
+    for pos, a, b in _lines(walls, horiz):
+        at, lo, hi = oo + pos * kk, oa + a * ka, oa + b * ka
+        near = [p for p in px_walls if p.horiz == horiz and abs(p.pos - at) <= tol
+                and min(p.b, hi) - max(p.a, lo) >= OVERLAP * min(p.length, hi - lo)]
+        if near:
+            out.append((pos, min(near, key=lambda p: abs(p.pos - at)).pos - at, a - COVER_M, b + COVER_M))
+    return out
+
+
+def _shift(anchors, across: float, along: float) -> float:
+    """across(그 축 m) 자리의 그림 비낌 px: 이 자리(along m)를 덮는 벽 줄 중 바로 앞·뒤 둘 사이를 잇는다"""
+    rows = sorted((pos, d) for pos, d, a, b in anchors if a <= along <= b)
+    if not rows:
+        return 0.0
+    below = [r for r in rows if r[0] <= across]
+    above = [r for r in rows if r[0] >= across]
+    if not below or not above:
+        return (below or above)[-1 if below else 0][1]
+    (p0, d0), (p1, d1) = below[-1], above[0]
+    return d0 if p1 == p0 else d0 + (d1 - d0) * (across - p0) / (p1 - p0)
+
+
+def fit_picture(im: Image.Image, px_walls, walls, fx: tuple[float, float], fy: tuple[float, float],
+                tol: float = NEAR_PX[0]) -> Image.Image:
+    """그림을 만든 집에 맞춰 칸마다 늘이고 줄인다. fx·fy = 축마다 (px/m, 원점 px) (refit). 결과 그림에서는 집 좌표 m가
+    px = o + m·k (축마다 그 비율) 자리에 꼭 선다.
+    도면은 칸마다 축척이 조금씩 다르게 그려져 있어(집도면 왼쪽 4,500 칸이 5% 짧다) 한 비율로 깔면 적힌 치수대로 선 벽과
+    그림 벽이 몇 px 어긋난다. 벽 줄마다 그림 벽이 비낀 만큼을 재고, 벽 줄 사이는 그 둘을 이어 옮긴다.
+    가로벽은 그 벽이 덮는 x 구간에서만 끌어서 왼쪽·오른쪽 날개가 서로 다르게 틀려도 각자 맞는다"""
+    hx = _anchors(px_walls, walls, False, fx, fy, tol)
+    hy = _anchors(px_walls, walls, True, fx, fy, tol)
+
+    def src(u: float, v: float) -> tuple[float, float]:
+        mx, my = (u - fx[1]) / fx[0], (v - fy[1]) / fy[0]
+        return u + _shift(hx, mx, my), v + _shift(hy, my, mx)
+
+    w, h = im.size
+    mesh = []
+    for y0 in range(0, h, MESH_PX):
+        for x0 in range(0, w, MESH_PX):
+            x1, y1 = min(x0 + MESH_PX, w), min(y0 + MESH_PX, h)
+            quad = (*src(x0, y0), *src(x0, y1), *src(x1, y1), *src(x1, y0))
+            mesh.append(((x0, y0, x1, y1), quad))
+    return im.convert("RGB").transform(im.size, Image.MESH, mesh, Image.BILINEAR, fillcolor="white")
