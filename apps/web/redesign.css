@@ -546,27 +546,27 @@ html body .onb:not(.comparison-brief) .onb-card { border: 1px solid var(--line);
   .studio:not(.app) .pd-modal .pd-actions > .ghost:hover { background: var(--drafting); border-color: var(--ink); }
   .studio:not(.app) .pd-modal .pd-close { top: 8px; right: 8px; height: 36px; }
   .studio:not(.app) .order-sheet :is(button, .btn, summary):not(.linklike):not(.link) { min-height: 36px; }
-  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking) .canvas .minimap :is(.mini-grow, .pip-swap) { height: 36px; min-height: 36px; padding: 0 12px; box-shadow: none; }
+  .studio:not(.app):not(.walking) .canvas .minimap :is(.mini-grow, .pip-swap) { height: 36px; min-height: 36px; padding: 0 12px; box-shadow: none; }
 
   /* 3D 위쪽 띠: 왼쪽 보기 단추, 오른쪽 살아 보기 스위치. 떠 있던 카드 둘을 띠 하나로 */
-  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .view-stack {
+  .studio:not(.app):not(.walking)[data-view="3d"] .view-stack {
     top: 0; left: 0; right: 0; height: 52px; flex-direction: row; align-items: center; gap: 8px; padding: 0 12px;
     border: 0; border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none; background: var(--sheet);
   }
-  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .canvas > .sim-switches {
+  .studio:not(.app):not(.walking)[data-view="3d"] .canvas > .sim-switches {
     top: 8px; right: 12px; height: 36px; padding: 0; gap: 8px; border: 0; border-radius: 0; box-shadow: none; background: none;
   }
-  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .canvas > .sim-switches::before {
+  .studio:not(.app):not(.walking)[data-view="3d"] .canvas > .sim-switches::before {
     content: "살아 보기"; margin-right: 4px; font-size: 13px; color: var(--graphite); white-space: nowrap;
   }
   /* 3D 위에 잠깐 뜨는 것(들어가요 판정·안내·조작키·도면·실측·실사)은 띠 아래에서 시작한다 */
-  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .canvas > :is(.fit-badge, .hint, .render-wait, .measure-card) { top: 64px; }
-  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .canvas > .need-banner { top: 64px; }
-  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .canvas > .fit-badge:not([hidden]) + .need-banner { top: 128px; }
-  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .canvas > :is(.keys-pop, .extra-pop) { top: 64px; max-height: calc(100% - 76px); }
-  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .canvas > .render-shot { top: 66px; }
+  .studio:not(.app):not(.walking)[data-view="3d"] .canvas > :is(.fit-badge, .hint, .render-wait, .measure-card) { top: 64px; }
+  .studio:not(.app):not(.walking)[data-view="3d"] .canvas > .need-banner { top: 64px; }
+  .studio:not(.app):not(.walking)[data-view="3d"] .canvas > .fit-badge:not([hidden]) + .need-banner { top: 128px; }
+  .studio:not(.app):not(.walking)[data-view="3d"] .canvas > :is(.keys-pop, .extra-pop) { top: 64px; max-height: calc(100% - 76px); }
+  .studio:not(.app):not(.walking)[data-view="3d"] .canvas > .render-shot { top: 66px; }
   /* 오른쪽 칸이 열려 3D가 좁아지면 '살아 보기' 글은 빼고 스위치만 (띠가 한 줄을 넘지 않게) */
-  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking)[data-view="3d"]:has(#pdModal:not([hidden]), #orderSheet:not([hidden]), .bot.open) .canvas > .sim-switches::before { content: none; }
+  .studio:not(.app):not(.walking)[data-view="3d"]:has(#pdModal:not([hidden]), #orderSheet:not([hidden]), .bot.open) .canvas > .sim-switches::before { content: none; }
   /* 3D 위 도면 미니맵: 왼쪽 아래 모서리에 붙인다 */
   .studio:not(.app):not(.hd-on):not(.run-on):not(.walking) .canvas .minimap {
     left: 0; bottom: 0; border-radius: 0; box-shadow: none; border: 0; border-top: 1px solid var(--line); border-right: 1px solid var(--line);
@@ -596,18 +596,18 @@ html body .onb:not(.comparison-brief) .onb-card { border: 1px solid var(--line);
 
 /* 보기 단추·살아 보기 스위치: 칩 하나 모양 (고른 것은 잉크 테두리·굵은 글자·연한 바탕). 띠가 있는 크기에서만 */
 @media (min-width: 901px), (max-width: 699px) {
-.studio:not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .view-stack .vbtn {
+.studio:not(.walking)[data-view="3d"] .view-stack .vbtn {
   flex-direction: row; width: auto; height: 36px; padding: 0 12px; gap: 6px; border: 1px solid var(--line); border-radius: 999px;
   background: var(--sheet); color: var(--ink); font-size: 13px; font-weight: 500;
 }
-.studio:not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .view-stack .vbtn .ic { width: 16px; height: 16px; }
-.studio:not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .view-stack .vbtn:hover { background: var(--drafting); border-color: var(--ink); }
-.studio:not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .view-stack .vbtn.on { border-color: var(--ink); background: var(--drafting); color: var(--ink); font-weight: 700; }
-.studio:not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .canvas > .sim-switches .simsw {
+.studio:not(.walking)[data-view="3d"] .view-stack .vbtn .ic { width: 16px; height: 16px; }
+.studio:not(.walking)[data-view="3d"] .view-stack .vbtn:hover { background: var(--drafting); border-color: var(--ink); }
+.studio:not(.walking)[data-view="3d"] .view-stack .vbtn.on { border-color: var(--ink); background: var(--drafting); color: var(--ink); font-weight: 700; }
+.studio:not(.walking)[data-view="3d"] .canvas > .sim-switches .simsw {
   height: 36px; padding: 0 12px 0 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--sheet); font-weight: 500;
 }
-.studio:not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .canvas > .sim-switches .simsw:hover { border-color: var(--ink); background: var(--drafting); }
-.studio:not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .canvas > .sim-switches .simsw.on { border-color: var(--ink); background: var(--drafting); font-weight: 700; }
+.studio:not(.walking)[data-view="3d"] .canvas > .sim-switches .simsw:hover { border-color: var(--ink); background: var(--drafting); }
+.studio:not(.walking)[data-view="3d"] .canvas > .sim-switches .simsw.on { border-color: var(--ink); background: var(--drafting); font-weight: 700; }
 }
 .sim-switches .simsw.on .sw-track { background: var(--ink); } /* 켠 스위치는 잉크 (빨강은 주 단추만) */
 
@@ -1112,12 +1112,12 @@ body:has(.studio) .onb :is(p, label, legend, .onb-chip) { word-break: keep-all; 
   /* 글 단추 줄이 넘치면 옆으로 밀어 본다: 오른쪽 끝을 흐리게 해 더 있다는 걸 보인다 */
   .studio:not(.app) .toolbar .tool-main { scrollbar-width: none; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent); padding-right: 24px; }
   .studio:not(.app) .toolbar .tool-main::-webkit-scrollbar { display: none; }
-  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking)[data-view="3d"]:has(#pdModal:not([hidden]), #orderSheet:not([hidden]), .bot.open) .view-stack .vbtn { width: 36px; padding: 0; justify-content: center; }
-  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking)[data-view="3d"]:has(#pdModal:not([hidden]), #orderSheet:not([hidden]), .bot.open) .view-stack .vbtn span {
+  .studio:not(.app):not(.walking)[data-view="3d"]:has(#pdModal:not([hidden]), #orderSheet:not([hidden]), .bot.open) .view-stack .vbtn { width: 36px; padding: 0; justify-content: center; }
+  .studio:not(.app):not(.walking)[data-view="3d"]:has(#pdModal:not([hidden]), #orderSheet:not([hidden]), .bot.open) .view-stack .vbtn span {
     position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
   }
-  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking)[data-view="3d"]:has(#pdModal:not([hidden]), #orderSheet:not([hidden]), .bot.open) .canvas > .sim-switches .simsw { padding: 0 10px; gap: 0; }
-  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking)[data-view="3d"]:has(#pdModal:not([hidden]), #orderSheet:not([hidden]), .bot.open) .canvas > .sim-switches .sw-track { display: none; }
+  .studio:not(.app):not(.walking)[data-view="3d"]:has(#pdModal:not([hidden]), #orderSheet:not([hidden]), .bot.open) .canvas > .sim-switches .simsw { padding: 0 10px; gap: 0; }
+  .studio:not(.app):not(.walking)[data-view="3d"]:has(#pdModal:not([hidden]), #orderSheet:not([hidden]), .bot.open) .canvas > .sim-switches .sw-track { display: none; }
 }
 
 /* ===== 휴대폰 하우니와 설계하기·벽면 맞춤가구: 머리 한 줄 (편집기 기본 화면과 같은 머리) =====
@@ -1182,4 +1182,6 @@ body:has(.studio) .onb :is(p, label, legend, .onb-chip) { word-break: keep-all; 
   .icon-btn.sm, .bot-x, .bot-hint .bot-x { min-width: 44px; min-height: 44px; }
   .time-bar input[type="range"] { min-height: 44px; }
   .studio .re-headbtn #reCancel, .studio #hpClose { width: 44px; height: 44px; min-height: 44px; }
+  /* 우리 집 맞추기 카드가 떠 있는 동안 하우니 동그라미가 '나중에'를 가리지 않게 숨긴다 */
+  body:has(.setup-guide) .bot:not(.open) { display: none; }
 }
