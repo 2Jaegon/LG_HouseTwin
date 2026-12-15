@@ -108,7 +108,8 @@ export function mountDoors(ctx) {
     if (draft && openId) {
       const m = modelOf(draft.door_id), res = judge(draft);
       last.set(openId, res);
-      if (m && res && res.status !== "invalid" && res.status !== "hold") {
+      // 창을 열기만 했으면(자동으로 고른 첫 모델) 3D는 원래 문 그대로. 모델·방향을 직접 고르면 그때 바꿔 보여 준다 (지예 12-15)
+      if (!draft.auto && m && res && res.status !== "invalid" && res.status !== "hold") {
         entries.push({ key: `draft:${openId}`, url: m.glb, opening_id: openId, res, pose: pose(res, stateIn(res, draft.state)), pocket: draft.pocket });
       }
     }
@@ -123,12 +124,12 @@ export function mountDoors(ctx) {
     const shapes = (res, v) => res.fit.moving.filter((p) => p.name === "Leaf_Body").map((p) => (res.operation === "swing" ? swingPoly(res.fit, p, v * Math.PI / 180)
       : [[p.x[0] + v * MM, p.z[0]], [p.x[1] + v * MM, p.z[0]], [p.x[1] + v * MM, p.z[1]], [p.x[0] + v * MM, p.z[1]]]).map((q) => toWorld(res.F, q)));
     for (const s of installs()) {
-      if (s.status !== "installed" || (s.opening_id === openId && draft)) continue;
+      if (s.status !== "installed" || (s.opening_id === openId && draft && !draft.auto)) continue;
       const res = last.get(s.opening_id);
       if (!res?.fit || res.status === "invalid" || res.status === "hold") continue;
       shapes(res, stateIn(res, s.state?.value)).forEach((p) => { html += poly(p, "dr-leaf"); });
     }
-    const res = openId && draft ? last.get(openId) : null;
+    const res = openId && draft && !draft.auto ? last.get(openId) : null;
     if (res?.fit && res.status !== "invalid" && res.status !== "hold") {
       shapes(res, stateIn(res, draft.state)).forEach((p) => { html += poly(p, "dr-leaf sel"); });
       if (res.limit > 0) shapes(res, res.limit).forEach((p) => { html += poly(p, "dr-leaf max"); });
