@@ -27,7 +27,7 @@ export function guideHtml(g) {
   const all = !g.next;
   return `<header><b>${all ? "우리 집을 다 맞췄어요" : "우리 집 맞추기"}</b><button type="button" class="ghost small" data-guide-close>${all ? "닫기" : "나중에"}</button></header>
     <ol>${g.steps.map((x, i) => `<li class="${x.done ? "done" : x.key === g.next ? "now" : ""}">
-      <button type="button" data-guide-step="${esc(x.key)}"${x.key === g.next ? ' aria-current="step"' : ""}>
+      <button type="button" data-guide-step="${esc(x.key)}"${x.key === g.next ? ' aria-current="step"' : ""} aria-label="${i + 1}단계 ${esc(x.label)}${x.done ? ", 끝남" : ""}. ${esc(x.text)}">
         <span class="sg-mark" aria-hidden="true">${x.done ? "✓" : i + 1}</span>
         <span><b>${esc(x.label)}</b><em>${esc(x.text)}</em></span></button></li>`).join("")}</ol>`;
 }

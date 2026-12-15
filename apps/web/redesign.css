@@ -1091,7 +1091,7 @@ body:has(.studio) .onb :is(p, label, legend, .onb-chip) { word-break: keep-all; 
 .setup-guide header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 4px 6px; }
 .setup-guide header b { font-size: 15px; letter-spacing: -.01em; }
 .setup-guide ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-.setup-guide li button { width: 100%; display: flex; align-items: flex-start; justify-content: flex-start; gap: 10px; min-height: 0; padding: 8px; border: 0; border-radius: 10px;
+.setup-guide li button { width: 100%; display: flex; align-items: flex-start; justify-content: flex-start; gap: 10px; min-height: 44px; padding: 8px; border: 0; border-radius: 10px;
   background: none; color: var(--ink); text-align: left; cursor: pointer; }
 .setup-guide li button:hover { background: var(--line-soft); }
 .setup-guide li button:focus-visible { outline: 2px solid var(--lg); outline-offset: 1px; }

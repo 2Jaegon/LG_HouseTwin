@@ -144,11 +144,13 @@ const clickAt = async (page, x, y) => { const [sx, sy] = await toScreen(page, x,
   await page.waitForSelector(".hp:not(.hp-dock) #hpPlan", { timeout: 10000 });
   if (await page.locator(".hp-dock").count()) fail("영역·설비가 3D 오른쪽 창으로 열렸다");
   await page.click('[data-purpose="room"]');
+  const dots = () => page.evaluate(() => document.querySelectorAll("#hpPlan circle").length);
+  const dots0 = await dots();
   for (const [x, y] of [[5.0, 3.2], [8.0, 3.2], [8.0, 5.8]]) await clickAt(page, x, y); // 안쪽 벽·바깥벽 위를 눌러도 점
-  const drawn = await page.evaluate(() => document.querySelectorAll("#hpPlan circle").length);
+  const drawn = (await dots()) - dots0;
   const wallPicked = await page.evaluate(() => document.querySelector(".studio").classList.contains("wall-sel") || !!document.querySelector("#wmPlan:not([hidden])"));
   console.log("벽 위를 누른 뒤 점:", drawn, "벽 고름:", wallPicked);
-  if (drawn < 3) fail("평면도 창에서 벽 위를 눌러도 영역 점이 찍혀야 한다");
+  if (drawn < 3) fail(`평면도 창에서 벽 위를 누른 세 번 모두 영역 점이 찍혀야 한다 (늘어난 점 ${drawn})`);
   if (wallPicked) fail("영역을 찍는 동안 벽이 골라졌다");
   await page.screenshot({ path: path.join(SHOTS, "area_4b_pin_plan.png") });
   await page.keyboard.press("Escape"); // 그리던 점 버리기
@@ -168,6 +170,23 @@ const clickAt = async (page, x, y) => { const [sx, sy] = await toScreen(page, x,
   await page.click('.setup-guide [data-guide-step="wall"]');
   await page.waitForSelector('.mv [data-tab="wall"]', { timeout: 10000 }); // 평면도 치수 재기 창, 벽 길이 탭부터
   if (await page.locator(".wc").count()) fail("스캔 집에서 평면도 벽 확인이 열렸다");
+  // 줄자로 잰 길이를 넣으면 그 값으로 집 전체 크기를 맞춘다
+  const spid = await page.evaluate(() => location.hash.match(/#\/c\/([^?/]+)/)[1]);
+  const wid = await page.locator("[data-pick-wall]").first().getAttribute("data-pick-wall");
+  const before = (await page.evaluate(async (pid) => (await fetch(`/api/projects/${pid}/room`)).json(), spid)).walls.find((w) => w.wall_id === wid);
+  const len0 = Math.hypot(before.end[0] - before.start[0], before.end[1] - before.start[1]);
+  await page.click(`[data-pick-wall="${wid}"]`);
+  const want = Math.round(len0 * 1000 * 1.02);
+  await page.fill("#mvMm", String(want));
+  for (let i = 0; i < 2; i++) { // 많이 다르면 한 번 더 묻는다
+    const [r] = await Promise.all([page.waitForResponse((r) => r.request().method() === "PUT" && r.url().includes(`/walls/${wid}/measured`)), page.click("#mvTape button[type=submit]")]);
+    if (r.ok()) break;
+  }
+  await page.waitForTimeout(1500);
+  const after = await page.evaluate(async (pid) => [(await (await fetch(`/api/projects/${pid}`)).json()).scene_state.house_scale, (await (await fetch(`/api/projects/${pid}/room`)).json()).walls], spid);
+  const taped = after[1].find((w) => w.wall_id === wid);
+  console.log("스캔 집 잰 벽:", wid, Math.round(len0 * 1000), "→", want, "mm · 집 배율", after[0], "· 잰 값", taped?.measured?.length_m);
+  if (!taped?.measured || Math.abs(taped.measured.length_m * 1000 - want) > 1) fail("잰 벽 길이가 저장되지 않았다");
   await page.screenshot({ path: path.join(SHOTS, "area_6_scan_measure.png") });
   await page.click("#mvClose");
   await page.waitForSelector('.setup-guide li.done [data-guide-step="wall"]', { timeout: 10000 });
