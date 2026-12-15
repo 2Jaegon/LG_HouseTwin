@@ -194,6 +194,37 @@ def test_wall_stopped_short_of_the_sash_face_leaves_the_balcony():
     assert "w7" in {w.wall_id for w in after.walls} and not info["absorbed"]
 
 
+def _height(w):
+    return (w.measured.height_m if w.measured and w.measured.height_m else None) or w.scanned.height_m
+
+
+def test_wall_pushed_onto_a_waist_high_sash_keeps_its_full_height():
+    # 지예 (12-15): 창 있는 벽을 발코니로 옮기니 허리 높이 발코니 벽(새시 아래벽)에 창만 들어갔다.
+    # 합친 자리는 옮긴 벽 높이(천장까지)로 선다
+    room = balcony(openings=[op("v1", "w3", 1.0, "window", 1.5, 2.1, 0.0)])
+    room = room.model_copy(update={"walls": [wall("w7", (0, 4.5), (4, 4.5), h=1.2) if w.wall_id == "w7" else w for w in room.walls]})
+    after, info = move_wall(room, "w3", 1.5)
+    line = [w for w in after.walls if abs(w.start[1] - 4.5) < 1e-6 and abs(w.end[1] - 4.5) < 1e-6]
+    assert [w.wall_id for w in line] == ["w7"] and _height(line[0]) == 2.4
+    assert [(o.opening_id, o.wall_id) for o in after.openings] == [("v1", "w7")]
+
+
+def test_longer_waist_high_sash_is_raised_only_where_the_wall_came():
+    # 새시가 옮긴 벽보다 길면 벽이 온 자리만 높이고, 벽 너머 새시는 허리 높이 그대로 (그 자리 새시 창도 그대로)
+    walls = [wall("w1", (0, 0), (4, 0)), wall("w2", (4, 0), (4, 3)), wall("w3", (4, 3), (0, 3)), wall("w4", (0, 3), (0, 0)),
+             wall("w5", (0, 3), (0, 4.5)), wall("w6", (4, 3), (4, 4.5)), wall("w7", (-2, 4.5), (6, 4.5), h=1.2)]
+    room = Room(source="floorplan_image", walls=walls, openings=[op("c1", "w7", 0.5, "window", 1.0, 1.0, 0.1), op("c2", "w7", 6.5, "window", 1.0, 1.0, 0.1)])
+    after, info = move_wall(room, "w3", 1.5)
+    line = sorted((w for w in after.walls if abs(w.start[1] - 4.5) < 1e-6 and abs(w.end[1] - 4.5) < 1e-6), key=lambda w: min(w.start[0], w.end[0]))
+    assert [(sorted([w.start[0], w.end[0]]), _height(w)) for w in line] == [([-2, 0], 1.2), ([0, 4], 2.4), ([4, 6], 1.2)]
+    host = {o.opening_id: after.wall(o.wall_id) for o in after.openings}
+    assert sorted([host["c1"].start[0], host["c1"].end[0]]) == [-2, 0] and sorted([host["c2"].start[0], host["c2"].end[0]]) == [4, 6]
+    for o in after.openings:  # 창은 집에서 제자리
+        w = after.wall(o.wall_id)
+        ux = 1 if w.end[0] > w.start[0] else -1
+        assert w.start[0] + ux * o.offset_m == pytest.approx({"c1": -1.5, "c2": 4.5}[o.opening_id] if ux > 0 else {"c1": -0.5, "c2": 5.5}[o.opening_id])
+
+
 def test_unknown_wall_and_too_far_are_refused():
     with pytest.raises(KeyError):
         move_wall(balcony(), "w99", 1.0)
