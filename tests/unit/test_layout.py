@@ -116,3 +116,38 @@ def test_study_chair_sits_in_front_of_the_desk_facing_it():
     d, c = out["desk"], out["chair"]
     assert abs(math.cos(d.pose.yaw_rad - c.pose.yaw_rad) + 1) < 1e-6
     assert math.dist(d.pose.center_xz, c.pose.center_xz) < d.size[2] / 2 + c.size[2] / 2 + 0.1
+
+
+# ---- 영역: 가전·가구는 맞는 용도 영역 안에 (docs/specs/areas.md, auto_place와 같은 규칙) ----
+def fridge(key="fridge", category="refrigerator", w=0.9, h=1.8, d=0.7):
+    from core.models import Dims, Product
+    prod = Product(sku=key, name=key, category=category, zone_fit=["kitchen"], install_type="freestanding",
+                   product_dims_mm=Dims(w=w * 1000, h=h * 1000, d=d * 1000), source_url=None, source_checked_at=None)
+    return Item(key=key, sku=key, product=prod, role="appliance")
+
+
+def split_areas(cut=2.0, W=6.0, D=3.6):
+    """왼쪽 좁은 주방, 오른쪽 넓은 침실. 방 가운데(x=3)는 침실 쪽이라 영역을 안 보면 침실로 간다."""
+    from recommender.areas import Area
+    return [Area("z1", "주방", {"kitchen"}, [(0, 0), (cut, 0), (cut, D), (0, D)]),
+            Area("z2", "침실", {"bedroom"}, [(cut, 0), (W, 0), (W, D), (cut, D)])]
+
+
+def test_fridge_and_dishwasher_go_in_the_kitchen_area_not_the_bedroom():
+    items = [fridge(), fridge("dw", "dishwasher", 0.6, 0.85, 0.6), item("bed", "anchor")]
+    out = by_key(arrange(room(W=6.0), items, CFG, areas=split_areas()))
+    assert out["fridge"].pose.center_xz[0] < 2.0
+    assert out["dw"].pose.center_xz[0] < 2.0
+    assert out["bed"].pose.center_xz[0] > 2.0  # 침대는 침실에
+
+
+def test_fridge_still_placed_when_the_kitchen_area_has_no_room():
+    out = by_key(arrange(room(W=6.0), [fridge()], CFG, areas=split_areas(cut=0.5)))
+    assert "fridge" in out  # 주방이 좁으면 다른 곳에라도 (빼지 않는다)
+
+
+def test_without_areas_layout_is_unchanged():
+    items = [fridge(), item("bed", "anchor")]
+    a = [(p.item.key, p.pose.center_xz) for p in arrange(room(W=6.0), items, CFG)]
+    b = [(p.item.key, p.pose.center_xz) for p in arrange(room(W=6.0), items, CFG, areas=[])]
+    assert a == b

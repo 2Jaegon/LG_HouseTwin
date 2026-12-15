@@ -68,3 +68,11 @@ test("벽 길이 손잡이를 제자리 가까이(1 cm 안) 돌려놓고 놓으�
 test("평소에 벽을 눌러도 벽 고치기로 들어가지 않는다 (위 '벽 고치기'를 켰을 때만, 지예 12-11)", () => {
   assert.doesNotMatch(src, /if \(wallHit && wallById\(wallHit\)\) \{ moveWallHandlers\.set\(true\)/);
 });
+
+// 지예 (12-15): 본 화면 벽 고치기에 벽 제거가 없다. 고른 벽 카드에서 바로 철거한다 (철거 타일과 같은 removeWall: 숨기기 + 되돌리기)
+test("벽 카드에 '이 벽 철거하기'가 있고 removeWall로 그 벽을 숨긴다", () => {
+  assert.match(src, /id="wmRemove"[^>]*>이 벽 철거하기</);
+  const h = src.slice(src.indexOf('$("wmRemove").onclick'), src.indexOf('$("wmRemove").onclick') + 500);
+  assert.match(h, /removeWall\(/);
+  assert.match(h, /setWallPick\(true, "one"\)/); // 철거 뒤에도 벽 고치기로 다음 벽을 고른다
+});

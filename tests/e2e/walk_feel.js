@@ -70,7 +70,13 @@ const check = (name, ok, info = "") => {
   p = await walkEast([p[0], p[2]], 2200);
   check("문을 지나 옆방으로 걸어 들어간다", p[0] > X + 0.8 && !(await info()).blocked, `x=${p[0]}`);
   await shot("walk-door-after");
-  p = await walkEast([2.6, DOOR_Y + 0.3], 3200);
+  // 문 가운데에서 0.3 m 비껴 선다. 몸 가장자리가 문틀 모서리에 걸리는 자리다.
+  // 문 위쪽(DOOR_Y + 0.3)은 샘플 집 식탁 의자에 걸쳐 시작부터 막힌 자리라, 비어 있는 아래쪽에서 시작한다
+  const SIDE = [2.6, DOOR_Y - 0.3];
+  await viewer("walkPlace", SIDE, -Math.PI / 2, 0);
+  await wait(200);
+  check("비껴 선 시작 자리는 비어 있다", !(await info()).blocked, `${SIDE.map((n) => n.toFixed(2))}`);
+  p = await walkEast(SIDE, 3200);
   check("문에 조금 비껴 걸어도 문틀에 걸리지 않고 지나간다", p[0] > X + 0.5, `x=${p[0]}`);
 
   // 걷기 시작·멈춤이 부드럽다: 누르자마자 최고 빠르기가 아니고, 떼고도 아주 조금 더 간다
@@ -80,14 +86,16 @@ const check = (name, ok, info = "") => {
     const v = document.getElementById("viewer").viewer, x = () => v.walkInfo().pos[0];
     const key = (type) => document.dispatchEvent(new KeyboardEvent(type, { code: "KeyW", key: "w", bubbles: true }));
     const frames = (n) => new Promise((done) => { const out = []; const f = () => { out.push([performance.now(), x()]); if (out.length < n) requestAnimationFrame(f); else done(out); }; requestAnimationFrame(f); });
+    const during = (ms) => new Promise((done) => { const out = [], t = performance.now(); const f = () => { out.push([performance.now(), x()]); if (performance.now() - t < ms) requestAnimationFrame(f); else done(out); }; requestAnimationFrame(f); });
     const t0 = performance.now(), xs = x();
     key("keydown");
-    const go = await frames(14);
+    // 장 수가 아니라 시간으로 잰다: 화면이 빠르면 14장(0.2초 남짓)으로는 아직 빨라지는 중이다
+    const go = await during(700), end = go[go.length - 1], from = go.find((s) => s[0] >= end[0] - 250);
     const x0 = x();
     key("keyup");
     const stop = await frames(10);
     const speed = (a, b) => (b[1] - a[1]) / ((b[0] - a[0]) / 1000);
-    return { first: speed([t0, xs], go[1]), top: speed(go[10], go[13]), coast: stop[stop.length - 1][1] - x0, after: stop[stop.length - 1][1] - stop[stop.length - 3][1] };
+    return { first: speed([t0, xs], go[1]), top: speed(from, end), coast: stop[stop.length - 1][1] - x0, after: stop[stop.length - 1][1] - stop[stop.length - 3][1] };
   });
   // 처음 빨라지는 모양은 화면이 느린 점검 환경에서는 잴 수 없다 (tests/web/walk.test.mjs의 easeVel 테스트가 본다)
   check("그 뒤에는 제 빠르기로 걷는다 (1.4 m/s)", Math.abs(run.top - 1.4) < 0.2, `${run.top.toFixed(2)} m/s`);

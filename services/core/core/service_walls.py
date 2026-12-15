@@ -51,7 +51,8 @@ class WallMixin:
                        "height_m": (w.measured.height_m if w.measured and w.measured.height_m else None) or w.scanned.height_m}
                       for w in room.walls],
             "openings": [{"id": o.opening_id, "type": o.type, "wall_id": o.wall_id, "offset_m": o.offset_m, "width_m": o.width_m,
-                          "height_m": o.height_m, "sill_m": o.sill_m, "style": o.style} for o in room.openings],
+                          "height_m": o.height_m, "sill_m": o.sill_m, "style": o.style,
+                          "hinge": o.hinge, "swing": o.swing, "operation": o.operation} for o in room.openings],
             "labels": [{"text": x.text, "at": list(x.at)} for x in room.labels],
             "image": self._underlay(p, room, frame),
         }
