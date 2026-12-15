@@ -13,7 +13,7 @@ import re
 
 from recommender.styles import style_words
 
-from .ai_products import categories_named
+from .ai_products import CATEGORY_WORDS, categories_named
 from .hauni_intent import SKU, _budget
 
 KITCHEN_CATS = ("refrigerator", "kimchi_refrigerator", "dishwasher", "cooktop")  # 빌트인 설계에 넣는 가전 (planflow APP_CATS)
@@ -174,6 +174,35 @@ _AREA_SAYS = {say for opts in AREA_CHOICES.values() for _, say in opts} | {say f
 _AREA_ZONE_SAY = re.compile(r"영역 \S+를 꾸밀게요")
 
 
+def area_label(zone: dict) -> str:
+    name, purpose = (zone.get("name") or "").strip(), zone.get("purpose")
+    labels = {"kitchen": "주방", "living": "거실", "bedroom": "방", "room": "방", "study": "서재",
+              "utility": "다용도실", "balcony": "발코니", "bathroom": "욕실", "entrance": "현관"}
+    return name if name and name != purpose else labels.get(purpose, "영역")
+
+
+def requested_appliance_categories(text: str) -> list[str]:
+    """품목별 유지·제외는 새 추천 품목으로 되돌리지 않는다."""
+    remaining, mentions = text, []
+    words = sorted(((word, cat) for cat, _, aliases in CATEGORY_WORDS
+                    for word in aliases), key=lambda row: -len(row[0]))
+    for word, cat in words:
+        start = remaining.find(word)
+        while start >= 0:
+            end = start + len(word)
+            if cat in KITCHEN_CATS:
+                mentions.append((start, end, cat))
+            remaining = remaining[:start] + "\0" * len(word) + remaining[end:]
+            start = remaining.find(word)
+    intents = {}
+    for _, end, cat in sorted(mentions):
+        tail = text[end:]
+        keep = re.search(r"유지|그대로|빼|제외|말고|안\s*(?:쓸|살|넣)|필요\s*없", tail)
+        change = re.search(r"추천|추가|교체|바꾸|바꿔|고르|골라|넣", tail)
+        intents[cat] = not (keep and (not change or keep.start() <= change.start()))
+    return [cat for cat in categories_named(text) if intents.get(cat)]
+
+
 def read_area_turn(text: str, draft: dict, reader=None) -> dict:
     """등록된 영역을 한 곳만 고르는 설계 대화. 목록은 서비스가 검증해 준다."""
     t = (text or "").strip()
@@ -202,12 +231,12 @@ def read_area_turn(text: str, draft: dict, reader=None) -> dict:
         if ambiguous or draft.get("zone_id"):
             patch["zone_id"] = None
         ask = {"key": "zone", "question": "어느 공간을 꾸밀까요?", "choices": [
-            {"label": f"{z.get('name') or z['purpose']} · {z['zone_id']}", "say": f"영역 {z['zone_id']}를 꾸밀게요", "zone_id": z["zone_id"]} for z in zones]}
+            {"label": f"{area_label(z)} · {z['zone_id']}", "say": f"영역 {z['zone_id']}를 꾸밀게요", "zone_id": z["zone_id"]} for z in zones]}
         msg = "영역 표시하기에서 꾸밀 공간을 먼저 표시해 주세요." if not zones else "도면에서 꾸밀 영역 한 곳을 선택해 주세요."
         return {"patch": patch, "ask": ask, "message": f"어느 공간을 꾸밀까요? {msg}", "ambiguous": ambiguous}
     purpose = area_kind(selected)
     if explicit:
-        patch.update(zone_id=selected["zone_id"], zone_name=selected.get("name") or purpose, zone_purpose=selected.get("purpose"))
+        patch.update(zone_id=selected["zone_id"], zone_name=area_label(selected), zone_purpose=selected.get("purpose"))
         if purpose == "kitchen":
             patch["scope"] = "kitchen"
     needs_wall = bool(re.search(r"(이|그|저)\s*벽|벽\s*(에|쪽|면)|냉장고장|붙박이|상부장", t))
@@ -220,9 +249,20 @@ def read_area_turn(text: str, draft: dict, reader=None) -> dict:
     if keep_apps:
         patch["keep_existing"] = True
     add_apps = re.search(r"추가|새로|새\s*(가전|모델)|추천|모델\s*(고르|선택)", t)
-    appliance_request = purpose == "kitchen" and (patch.get("categories") or patch.get("skus") or re.search(r"가전|모델", t))
-    if appliance_request and add_apps and (not no_apps or add_apps.start() > no_apps.end()):
+    mentioned_cats = [c for c in categories_named(t) if c in KITCHEN_CATS]
+    named_cats = requested_appliance_categories(t)
+    if purpose == "kitchen" and (mentioned_cats or patch.get("categories")):
+        excluded = set(mentioned_cats) - set(named_cats)
+        patch["categories"] = [c for c in patch.get("categories", named_cats) if c in KITCHEN_CATS and c not in excluded]
+        named_cats = patch["categories"]
+    appliance_request = purpose == "kitchen" and (named_cats or patch.get("categories") or patch.get("skus") or re.search(r"가전|모델", t))
+    new_apps = bool(appliance_request and add_apps and (not no_apps or add_apps.start() > no_apps.end()))
+    manual_apps = purpose == "kitchen" and patch.get("manual") and (appliance_request or draft.get("asked") in ("appliances", "appliance_selection"))
+    model_add = bool(patch.get("skus"))
+    if new_apps or manual_apps:
         patch["no_appliances"] = False
+        if not model_add:
+            patch["manual" if manual_apps else "recommend"] = True
     elif no_apps or keep_apps:
         patch["no_appliances"] = True
     interests = {"sofa": "소파", "tv_storage": r"TV장|티비장|TV\s*수납|거실장", "storage": "수납", "lighting": "조명",
@@ -248,7 +288,13 @@ def read_area_turn(text: str, draft: dict, reader=None) -> dict:
     # Moving areas must not count the old area's appliances/interests as answers.
     if explicit and selected["zone_id"] != draft.get("zone_id"):
         merged = {**patch, "zone_id": selected["zone_id"]}
-    if purpose == "kitchen" and not (merged.get("no_appliances") or merged.get("skus") or merged.get("existing") or merged.get("categories")):
+    choosing_apps = purpose == "kitchen" and not merged.get("no_appliances") and (
+        (new_apps or manual_apps) and not model_add or merged.get("appliance_mode") in ("recommend", "manual") and not merged.get("skus"))
+    if choosing_apps:
+        ask = {"key": "appliance_selection", "question": "가전 상세를 보고 이번 설계에 추가해 주세요.", "choices": [
+            {"label": "추천·선택 열기", "action": "appliances", "mode": "recommend"},
+            {"label": "카탈로그에서 직접 고르기", "action": "appliances", "mode": "manual"}]}
+    elif purpose == "kitchen" and not (merged.get("no_appliances") or merged.get("skus") or merged.get("existing") or merged.get("categories")):
         ask = {"key": "appliances", "question": "어떤 가전을 쓰실래요?",
                "choices": [{"label": a, "say": b} for a, b in AREA_CHOICES["appliances"]]}
     elif purpose != "kitchen" and not _known(merged, "interests"):
@@ -261,7 +307,10 @@ def read_area_turn(text: str, draft: dict, reader=None) -> dict:
                 q, opts = QUESTIONS[key]
                 ask = {"key": key, "question": q, "choices": [{"label": a, "say": b} for a, b in opts]}
                 break
-    msg = f"{selected.get('name') or purpose} 영역에서 살펴볼게요. "
+    msg = (f"{area_label(selected)}의 가전 추천·선택을 열게요. " if choosing_apps
+           else f"{area_label(selected)} 영역에서 살펴볼게요. ")
+    if choosing_apps and named_cats:
+        msg += f"{'·'.join(CAT_KO[c] for c in named_cats)}부터 비교해 보세요. "
     if keep_apps:
         msg += "기존 가전은 그대로 유지할게요. "
     if kept:
