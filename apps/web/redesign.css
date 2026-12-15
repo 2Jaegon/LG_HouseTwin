@@ -1112,3 +1112,32 @@ body:has(.studio) .onb :is(p, label, legend, .onb-chip) { word-break: keep-all; 
   .studio:not(.app):not(.hd-on):not(.run-on):not(.walking)[data-view="3d"]:has(#pdModal:not([hidden]), #orderSheet:not([hidden]), .bot.open) .canvas > .sim-switches .simsw { padding: 0 10px; gap: 0; }
   .studio:not(.app):not(.hd-on):not(.run-on):not(.walking)[data-view="3d"]:has(#pdModal:not([hidden]), #orderSheet:not([hidden]), .bot.open) .canvas > .sim-switches .sw-track { display: none; }
 }
+
+/* ===== 휴대폰 하우니와 설계하기·벽면 맞춤가구: 머리 한 줄 (편집기 기본 화면과 같은 머리) =====
+   도면·실측·⋯·저장은 맨 위 막대(로고 옆), 내 설계·하우니 전환은 3D 위 왼쪽에 뜬다. 3D는 화면 끝까지. */
+@media (max-width: 699px) {
+  .studio.app.run-on { padding: 0 0 env(safe-area-inset-bottom); gap: 0; grid-template-rows: minmax(0, 1fr); grid-template-areas: "stage"; }
+  .studio.app.run-on .studio-head { position: fixed; top: 0; left: 56px; z-index: 21; height: var(--topbar); padding: env(safe-area-inset-top) 0 0; gap: 0; }
+  .studio.app.run-on .studio-head .studio-title { display: none; }
+  .studio.app.run-on .file-bar { gap: 8px; }
+  .studio.app.run-on .file-bar .fbtn { height: 44px; min-height: 44px; }
+  .studio.app.run-on .file-bar .fbtn.icon-only { width: 44px; }
+  .studio.app.run-on .file-bar .fbtn.primary { padding: 0 16px; border-radius: 999px; }
+  .studio.app.run-on .file-menu { left: 0; right: auto; }
+  .studio.app.run-on .stage { grid-area: stage; margin: 0; border: 0; border-radius: 0; box-shadow: none; }
+  .studio.app.run-on .canvas { border-radius: 0; }
+  .studio.app.hd-on .hd-toggle { top: calc(var(--topbar) + 8px); left: 8px; }
+}
+
+/* 휴대폰: 살아 보기 시트를 켠 채 대화를 열면 시트 두 장이 겹친다. 대화가 열린 동안 살아 보기 시트는 쉬고, 닫으면 돌아온다 */
+@media (max-width: 900px) {
+  .studio.app:has(.bot.open) :is(#simctl, #simFold) { display: none !important; }
+}
+
+/* PC: 고른 제품 판은 이제 왼쪽 칸 하나를 다 쓰니, 예전 작은 떠 있는 카드에서 숨겼던 가격·판정·치수·문 열어 보기·링크를 다시 보인다 */
+@media (min-width: 901px) {
+  .studio:not(.app, .walking, .run-on).alt-sel:not(.laundry-sel):not(.cab-sel) #insp > :is(.insp-price, .dims-basis, .door-panel, div) { display: block; }
+  .studio:not(.app, .walking, .run-on).alt-sel:not(.laundry-sel):not(.cab-sel) #insp > .fit-card { display: block; }
+  .studio:not(.app, .walking, .run-on).alt-sel:not(.laundry-sel):not(.cab-sel) #insp > .insp-links { display: flex; }
+  .studio:not(.app, .walking, .run-on).alt-sel:not(.laundry-sel):not(.cab-sel) #insp > [hidden] { display: none; }
+}
