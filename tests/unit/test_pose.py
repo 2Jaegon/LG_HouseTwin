@@ -361,3 +361,46 @@ def test_photo_render_cuts_the_wall_for_a_door_set_into_a_window():
     assert cut["kind"] == "cut" and cut["center"] == [4.0, 1.05, 1.6] and cut["size"][:2] == [0.9, 2.1]
     # 문을 안 달면 창은 그대로
     assert next(b for b in swap_cut_boxes(boxes_for_room(home), home, {}) if b["name"] == "win1")["kind"] == "window"
+
+
+# ---------- 빠르기: 자리 찾기는 제품마다 수천 번 check_pose를 부른다 (편집기 추천 30개 → 서버 30~40초) ----------
+def test_check_pose_finds_the_room_centre_once_not_per_opening(monkeypatch):
+    from recommender import pose as P
+
+    ops = [Opening(opening_id=f"o{i}", type="window", wall_id="w3", offset_m=0.2 + i * 0.5, width_m=0.4, height_m=1.0, sill_m=0.9)
+           for i in range(6)]
+    calls = []
+    real = P.room_center
+    monkeypatch.setattr(P, "room_center", lambda r: calls.append(1) or real(r))
+    check_pose(room(openings=ops), free(), Pose((2.0, 1.5), 0.0), CFG)
+    assert len(calls) <= 1
+
+
+def _sat(a, b, eps=1e-6):  # 예전 그대로의 볼록 다각형 SAT (상자 먼저 보기 전)
+    for poly in (a, b):
+        for i in range(len(poly)):
+            p, q = poly[i], poly[(i + 1) % len(poly)]
+            n = (q[1] - p[1], p[0] - q[0])
+            L = math.hypot(*n) or 1.0
+            n = (n[0] / L, n[1] / L)
+            pa = [n[0] * x[0] + n[1] * x[1] for x in a]
+            pb = [n[0] * x[0] + n[1] * x[1] for x in b]
+            if max(pa) <= min(pb) + eps or max(pb) <= min(pa) + eps:
+                return False
+    return True
+
+
+def test_overlaps_answers_the_same_as_plain_sat():
+    import random
+
+    from recommender.pose import EPS, overlaps, rect
+
+    rnd = random.Random(7)
+    for _ in range(4000):
+        a = rect((rnd.uniform(-2, 2), rnd.uniform(-2, 2)), rnd.choice([0.0, math.pi / 2, rnd.uniform(0, 3.2)]),
+                 rnd.uniform(0.1, 2), rnd.uniform(0.1, 2))
+        b = rect((rnd.uniform(-2, 2), rnd.uniform(-2, 2)), rnd.choice([0.0, math.pi / 2, rnd.uniform(0, 3.2)]),
+                 rnd.uniform(0.1, 2), rnd.uniform(0.1, 2))
+        assert overlaps(a, b) == _sat(a, b, EPS)
+    # 맞닿기만 한 것은 겹침이 아니다
+    assert not overlaps(rect((0, 0), 0.0, 1, 1), rect((1, 0), 0.0, 1, 1))

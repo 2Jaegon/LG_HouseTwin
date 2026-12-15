@@ -98,6 +98,10 @@ def rect(center: g.Pt, yaw: float, w: float, d: float, left=0.0, right=0.0, back
 
 def overlaps(a: Sequence[g.Pt], b: Sequence[g.Pt]) -> bool:
     """볼록 다각형 SAT. 맞닿기만 한 경우는 겹침이 아니다."""
+    # 둘러싼 상자가 떨어져 있으면 볼록 다각형도 떨어져 있다 (자리 찾기에서 대부분이 먼 벽·가구라 SAT까지 가지 않는다)
+    if (max(p[0] for p in a) < min(p[0] for p in b) or max(p[0] for p in b) < min(p[0] for p in a)
+            or max(p[1] for p in a) < min(p[1] for p in b) or max(p[1] for p in b) < min(p[1] for p in a)):
+        return False
     for poly in (a, b):
         for i in range(len(poly)):
             p, q = poly[i], poly[(i + 1) % len(poly)]
@@ -491,7 +495,14 @@ def check_pose(room: Room, product: Product, pose: Pose, cfg: FitConfig | None =
 
     hit_code = {"wall": "hits_wall", "object": "overlaps_object", "placement": "overlaps_placement"}
     on_wall = False
+    # 아래 다섯 사각형을 다 둘러싼 상자 밖의 장애물은 어느 것과도 겹칠 수 없다 (집 벽·가구 대부분은 멀다)
+    zone = [*F, *R, *M, *(D or ()), *(P or ())]
+    zx0, zx1 = min(q[0] for q in zone), max(q[0] for q in zone)
+    zy0, zy1 = min(q[1] for q in zone), max(q[1] for q in zone)
     for okind, ref, poly, _lo, _hi in obstacles:
+        if (max(q[0] for q in poly) < zx0 or min(q[0] for q in poly) > zx1
+                or max(q[1] for q in poly) < zy0 or min(q[1] for q in poly) > zy1):
+            continue
         if mounted and okind == "wall" and overlaps(F, poly):
             on_wall = True
             if window_walls is not None and product.category in GLAZED and ref in scan_walls and ref not in window_walls:
@@ -529,7 +540,8 @@ def check_pose(room: Room, product: Product, pose: Pose, cfg: FitConfig | None =
         elif slack < margin - EPS:
             add("ceiling_tight", Verdict.CONDITIONAL, wall.wall_id)
 
-    # 문·창
+    # 문·창 (방 가운데는 한 번만 잰다: 자리 찾기가 이 함수를 제품마다 수천 번 부른다)
+    ctr = room_center(room) if room.openings else None
     for op in room.openings:
         if not op.wall_id:
             continue
@@ -537,7 +549,7 @@ def check_pose(room: Room, product: Product, pose: Pose, cfg: FitConfig | None =
             wall = room.wall(op.wall_id)
         except KeyError:
             continue
-        f = _inward(room, wall)
+        f = g.WallFrame(tuple(wall.start), tuple(wall.end), ctr)
         t = _thick(wall) / 2
         a, b = op.offset_m, op.offset_m + op.width_m
         if op.type == "door":
