@@ -24,6 +24,16 @@ export function placedText(what, area) {
   return `${what} 공간에 놓았어요. ${tail}`;
 }
 
+/** 배치하기 미리 보기 한 줄: 어디에 어떻게 놓일지. area = auto-spot 응답의 {kind, name, missed}, how = 응답의 how */
+const HOW = { hang: "벽에 걸게요", top: "상판 위에 놓을게요", bay: "장 줄 안에 넣을게요", wall: "벽 쪽에 놓을게요", free: "빈 곳에 놓을게요" };
+export function spotText(area, how) {
+  const what = HOW[how];
+  if (!what) return "놓을 자리를 찾았어요";
+  if (area?.kind === "in" && area.name) return `${area.name} ${what}`;
+  if (area?.missed) return `${area.missed} 영역에 자리가 없어 다른 ${what}`;
+  return what;
+}
+
 /** 방·영역을 눌렀을 때 고를 것. 다른 것은 그것, 이미 고른 것이나 빈 곳(id 없음)은 풀기(null) */
 export const pickAgain = (cur, id) => (id && id !== cur ? id : null);
 
@@ -45,8 +55,12 @@ export function labelAt(poly) {
   return best ? [(best[0] + best[1]) / 2, c[1]] : c;
 }
 
-/** 점을 찍는 중인 영역: 첫 점 가까이(tol m)를 누르면 닫는다. 꼭짓점 3개 이상일 때만 */
-export const closesAt = (pts, at, tol = 0.3) => pts.length >= 3 && Math.hypot(at[0] - pts[0][0], at[1] - pts[0][1]) <= tol;
+/** 점을 찍는 중인 영역: 첫 점 가까이(tol m)나 마지막 점 바로 위(lastTol m)를 다시 누르면 닫는다. 꼭짓점 3개 이상일 때만 */
+export const closesAt = (pts, at, tol = 0.3, lastTol = 0) => {
+  if (pts.length < 3) return false;
+  const near = (p, t) => Math.hypot(at[0] - p[0], at[1] - p[1]) <= t;
+  return near(pts[0], tol) || near(pts[pts.length - 1], lastTol);
+};
 
 /** 영역 꼭짓점 찍기 도움. p = 누른 자리 [x, y] m. 먼저 맞는 것 하나:
  *  벽 끝·다른 영역 꼭짓점(end) > 앞 점·첫 점과 수평·수직(align, 안내선 guides) > 벽 위(line) > 10 cm 격자(grid).

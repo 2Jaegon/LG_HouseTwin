@@ -402,15 +402,14 @@ html body .onb:not(.comparison-brief) .onb-card { border: 1px solid var(--line);
 .hp.hp-first .hp-head { align-items: center; padding: 16px 20px 12px; }
 .hp.hp-first .hp-head h2 { font-size: 20px; letter-spacing: -.02em; }
 .hp.hp-first .hp-head .sub { font-size: var(--t-md); word-break: keep-all; }
-.hp.hp-first .hp-head .row button { min-height: 44px; padding: 10px 22px; white-space: nowrap; }
+.hp.hp-first .hp-head #hpDone { flex: none; min-height: 44px; padding: 10px 22px; white-space: nowrap; }
 .hp.hp-first .hp-tools { padding: 0 20px; border-bottom: 1px solid var(--line); }
 .hp.hp-first .hp-main { border-top: 0; grid-template-columns: minmax(0, 1fr) 360px; }
 @media (max-width: 860px) { .hp.hp-first .hp-main { grid-template-columns: minmax(0, 1fr); grid-template-rows: 52% 48%; } }
 @media (max-width: 560px) {
-  /* 휴대폰: 제목 아래 단추 둘을 같은 폭 한 줄로 (세로로 쌓이던 것) */
+  /* 휴대폰: 제목 아래 '다 했어요'를 한 줄 꽉 차게 */
   .hp.hp-first .hp-head { flex-direction: column; align-items: stretch; gap: 12px; padding: 12px 14px 10px; }
-  .hp.hp-first .hp-head .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .hp.hp-first .hp-head .row button { padding: 10px 8px; }
+  .hp.hp-first .hp-head #hpDone { padding: 10px 8px; }
   .hp.hp-first .hp-tools { padding: 0 14px; }
   .hp.hp-first :is(.hp-zone-btn, #hpUndo, .hp-chip) { min-height: 44px; }
   .hp.hp-first .hp-tools .hp-hand { width: 44px; height: 44px; }

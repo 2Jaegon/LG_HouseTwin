@@ -101,6 +101,17 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
   await page.keyboard.press("Control+z"); await page.waitForTimeout(2500);
   check("평면도: Ctrl+Z로 창이 돌아온다", !(await hiddenOps()).includes(win.opening_id));
 
+  // ---- 잘못 읽은 문 없애기 · 되돌리기 ----
+  const door = (await getRoom()).openings.find((o) => o.type === "door");
+  const dw = (await getRoom()).walls.find((w) => w.wall_id === door.wall_id), dL = Math.hypot(dw.end[0] - dw.start[0], dw.end[1] - dw.start[1]), dk = (door.offset_m + door.width_m / 2) / dL;
+  await page.mouse.click(...(await at2([dw.start[0] + (dw.end[0] - dw.start[0]) * dk, dw.start[1] + (dw.end[1] - dw.start[1]) * dk]))); await page.waitForTimeout(600);
+  check("평면도: 고른 문에 '이 문 없애기'가 나온다", ((await page.locator("#opGone").textContent({ timeout: 2000 }).catch(() => "")) || "").includes("이 문 없애기"));
+  await page.click("#opGone", { timeout: 2000 }).catch((e) => console.log(String(e).slice(0, 900))); await page.waitForTimeout(2500);
+  check("평면도: 고른 문을 없앤다", (await hiddenOps()).includes(door.opening_id));
+  check("평면도: 없앤 문은 평면도에서 빠진다", !(await page.locator(`#plan [data-op="${door.opening_id}"]`).count()));
+  await page.keyboard.press("Control+z"); await page.waitForTimeout(2500);
+  check("평면도: Ctrl+Z로 문이 돌아온다", !(await hiddenOps()).includes(door.opening_id));
+
   // ---- 스캔한 집: 평면도에서 스캔 가구 끌기 ----
   const fd2 = new FormData();
   fd2.append("file", new Blob([fs.readFileSync(path.join(__dirname, "../../data/samples/apt_living_kitchen.usdz"))]), "home.usdz"); fd2.append("scanned_by", "customer");

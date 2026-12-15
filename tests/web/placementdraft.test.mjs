@@ -66,3 +66,23 @@ test('확정 쓰기가 시작된 뒤에는 모델 교체·취소로 중복 객�
   d.begin(item);const saved=d.confirm();await ready;assert.equal(d.cancel(),false);assert.throws(()=>d.begin(item),/저장/);
   d.update({center_xz:[8,8]});assert.deepEqual(d.state().pose.center_xz,item.origin.xz);finish({id:'one'});await saved;assert.equal(d.state(),null);
 });
+
+const spot={found:true,pose:{center_xz:[1,.4],yaw_rad:0,wall_id:'w1'},base_m:.7,size_m:item.size_m,verdict:'conditional',
+  reasons:[{code:'x',label:'설치 확인',verdict:'conditional'}],area:{kind:'in',name:'주방'},surface:{kind:'wall',id:'w1'}};
+test('찾은 자리가 오면 안 옮긴 미리보기를 그 자리·높이·설치면으로 옮기고 그 판정을 쓴다',()=>{
+  const {d}=setup();d.begin(item);assert.equal(d.suggest(spot),true);const s=d.state();
+  assert.deepEqual(s.pose.center_xz,[1,.4]);assert.equal(s.pose.yaw_rad,0);assert.equal(s.base_m,.7);
+  assert.deepEqual(s.surface,{kind:'wall',id:'w1'});assert.equal(s.moved,false);assert.equal(s.checked.verdict,'conditional');
+  assert.equal(s.auto.area.name,'주방');assert.equal(s.error,null);
+});
+test('이미 옮겼거나 다른 모델을 고른 뒤 도착한 자리는 버린다',()=>{
+  const {d}=setup();d.begin(item);d.update({center_xz:[5,5]});assert.equal(d.suggest(spot),false);assert.deepEqual(d.state().pose.center_xz,[5,5]);
+  const g=d.begin(item).token;d.begin({...item,sku:'decor:table'});assert.equal(d.suggest(spot,g),false);assert.equal(d.state().auto,undefined);
+});
+test('안 옮긴 자동 자리는 검사 없이 자동 배치로 확정하고, 옮기면 예전처럼 엄격 확정',async()=>{
+  const autos=[],checks=[];const {d,writes}=setup({check:async s=>{checks.push(s);return {verdict:'fit'};},commitAuto:async s=>{autos.push(s.sku);return {placement:{placement_id:'a'}};}});
+  d.begin(item);d.suggest(spot);assert.equal(await d.validate(),null);await d.confirm();
+  assert.deepEqual(autos,['DEE6BGE']);assert.equal(checks.length,0);assert.equal(writes.length,0);assert.equal(d.state(),null);
+  d.begin(item);d.suggest(spot);d.update({center_xz:[2,2]});assert.equal(d.state().auto,null);await d.confirm();
+  assert.equal(writes.length,1);assert.equal(checks.length,1);assert.equal(autos.length,1);
+});
