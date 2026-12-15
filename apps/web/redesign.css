@@ -876,7 +876,6 @@ html body .onb:not(.comparison-brief) .onb-card { border: 1px solid var(--line);
 .run-ed .re-wallbar > #reOk { margin-left: auto; }
 .studio.run-on:not(.hd-on) .run-ed:not(.folded) > .re-wallbar { margin-top: 0; }
 /* 판 안 상자 겹침 없애기: 안내는 연한 바탕 하나, 장 그림 칸은 선 하나 */
-.studio.run-on:not(.hd-on) .run-ed .re-note { border-radius: 8px; background: var(--drafting); font-size: 13px; padding: 8px 12px; }
 .studio.run-on:not(.hd-on) .run-ed .re-first { border: 0; padding: 0; background: none; border-radius: 0; }
 .studio.run-on:not(.hd-on) .run-ed :is(p, li, dd, small, label, button, h3, h4) { word-break: keep-all; }
 /* 빨강은 주 단추 하나만: 장 추가·자동 채우기는 흰 테두리 단추 */
@@ -1165,9 +1164,13 @@ body:has(.studio) .onb :is(p, label, legend, .onb-chip) { word-break: keep-all; 
 .pfl-manual .link, .insp-links :is(a, .linklike) { min-height: 36px; display: inline-flex; align-items: center; }
 .bot-x, .bot-hint .bot-x { min-width: 36px; min-height: 36px; }
 .time-bar input[type="range"] { min-height: 36px; }
+/* 맞춤장 정면도 아래 결과 한 줄 (벽 길이·쓴 폭), 머리 닫기는 정사각형 ✕ */
+.re-el > .re-usage { margin: 0; padding: 8px 12px; font-size: 13px; color: var(--graphite); }
+.re-headbtn .re-x { width: 36px; min-width: 36px; height: 36px; padding: 0; display: inline-grid; place-items: center; font-size: 16px; }
 :is(.seg2, .seg3).band button { min-height: 36px; }
 @media (max-width: 900px) {
-  .small, .re-add-s, .pfl-manual .link, .insp-links :is(a, .linklike), :is(.seg2, .seg3).band button { min-height: 44px; }
+  .re-sel select, .re-app select, .small, .re-add-s, .pfl-manual .link, .insp-links :is(a, .linklike), :is(.seg2, .seg3).band button { min-height: 44px; }
   .icon-btn.sm, .bot-x, .bot-hint .bot-x { min-width: 44px; min-height: 44px; }
   .time-bar input[type="range"] { min-height: 44px; }
+  .re-headbtn .re-x { width: 44px; min-width: 44px; height: 44px; }
 }
