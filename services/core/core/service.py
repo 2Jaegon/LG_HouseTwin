@@ -2484,7 +2484,7 @@ class Service(RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin
 
     def _areas(self, room: Room, p: dict) -> list:
         """자리 찾기에 쓰는 영역: 그려 둔 영역이 있으면 그것, 없으면 벽으로 닫힌 방을 이름(도면 글자 등)으로 (recommender.areas)."""
-        from recommender.areas import PURPOSES, Area, purposes_of_name
+        from recommender.areas import PURPOSES, Area, OpenArea, purposes_of_name
         pid = p["project_id"]
         zones = self.db.list("zone", parent=pid)
         if zones:
@@ -2495,11 +2495,37 @@ class Service(RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin
                          {z["purpose"], *purposes_of_name(z.get("name"))}, z.get("polygon_m") or []) for z in zones]
         try:
             rooms = self.rooms(pid)["rooms"]
-        except Exception:  # 방을 못 나누는 집(벽이 열린 스캔 등)은 영역 없이
+        except Exception:  # 방을 못 나누는 집(벽이 열린 스캔 등)은 이름 자리로만
+            rooms = []
+        named = [r for r in rooms if purposes_of_name(r["name"])]
+        if len(rooms) >= 2 and named:
+            return [Area(None, r["name"], set(purposes_of_name(r["name"])), r["polygon"]) for r in named]
+        # 방이 하나로만 잡혀도(벽이 다 닫히지 않은 스캔) 주방·거실처럼 용도가 다른 이름이 있으면 이름 자리마다 가른다.
+        # 안 그러면 영역이 없어 냉장고가 거실에, 벽걸이 TV가 주방 벽에 간다 (12-15). 닫힌 칸은 그 칸 안에서만,
+        # 닫힌 칸 밖 이름은 집 전체 상자에서 닫힌 칸을 뺀 곳을 나눈다 (가운데 선이 벽을 넘어 거실 쪽을 주방으로 치지 않게)
+        if not room.walls:
             return []
-        if len(rooms) < 2:  # 방이 하나뿐이면 가를 것이 없다
-            return []
-        return [Area(None, r["name"], set(purposes_of_name(r["name"])), r["polygon"]) for r in rooms if purposes_of_name(r["name"])]
+        from worker.rooms import split_by_spots
+
+        from .kitchen_area import in_poly
+        spots = [(lb.text, purposes_of_name(lb.text), tuple(lb.at)) for lb in room.labels if purposes_of_name(lb.text)]
+        closed = [r["polygon"] for r in rooms if len(r["polygon"]) >= 3]
+        out = []
+        for r in rooms:
+            mine = [x for x in spots if in_poly(x[2], r["polygon"])]
+            if len({k[0] for _, k, _ in mine}) >= 2:
+                out += [Area(None, n, set(k), [list(q) for q in poly])
+                        for (n, k, _), poly in zip(mine, split_by_spots(r["polygon"], [x[2] for x in mine])) if len(poly) >= 3]
+            elif purposes_of_name(r["name"]):
+                out.append(Area(None, r["name"], set(purposes_of_name(r["name"])), r["polygon"]))
+        loose = [x for x in spots if not any(in_poly(x[2], c) for c in closed)]
+        if loose:
+            xs = [v for w in room.walls for v in (w.start[0], w.end[0])]
+            ys = [v for w in room.walls for v in (w.start[1], w.end[1])]
+            box = [(min(xs), min(ys)), (max(xs), min(ys)), (max(xs), max(ys)), (min(xs), max(ys))]
+            out += [OpenArea(None, n, set(k), [list(q) for q in poly], holes=closed)
+                    for (n, k, _), poly in zip(loose, split_by_spots(box, [x[2] for x in loose])) if len(poly) >= 3]
+        return out if len({a.name for a in out}) >= 2 else []
 
     def _auto_spot_in(self, room: Room, p: dict, prod: Product):
         """(판정 결과, 찾은 범위, 처음 찾아본 범위). 맞는 영역 → 다른 용도 영역 피하기 → 베란다·현관만 피하기 → 어디든 차례로 찾는다."""

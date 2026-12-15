@@ -178,3 +178,35 @@ def test_old_auto_zones_are_fixed_once_when_listed(c, pid):
     v = s.get_project(pid)["version"]
     cl.get(f"/api/projects/{pid}/zones")
     assert s.get_project(pid)["version"] == v  # 고칠 게 없으면 읽기만 한다
+
+
+def test_open_scan_with_kitchen_and_living_names_places_by_name(c, pid):
+    """벽이 다 닫히지 않은 스캔(방이 하나로만 잡힘)에도 주방·거실 이름이 있으면 이름 자리 쪽으로 나눠 찾는다.
+    12-15 실제 사이트: 영역이 없어 냉장고가 거실에, 벽걸이 TV가 주방 벽에 놓였다."""
+    cl, s = c
+    room = s.get_room(pid)
+    room.labels = [RoomLabel(text="주방", at=(1.0, 2.3)), RoomLabel(text="거실", at=(6.5, 2.3))]
+    s._save_room(pid, room)
+    fridge = place(cl, pid, "DEMO-RF-01")
+    assert fridge["placement"]["center_xz"][0] < 3.75
+    assert fridge["area"]["kind"] == "in" and fridge["area"]["name"] == "주방"
+    tv = place(cl, pid, "OLED65C5ENA")
+    assert tv["placement"]["center_xz"][0] > 3.75
+    assert tv["area"]["kind"] == "in" and tv["area"]["name"] == "거실"
+
+
+def test_open_living_beside_a_closed_kitchen_keeps_the_fridge_behind_the_kitchen_wall(c, pid):
+    """주방만 벽으로 닫히고 거실은 한쪽이 트인 스캔: 이름 사이 가운데 선이 주방 벽을 넘어 거실 쪽을 주방으로 치지 않는다."""
+    cl, s = c
+    from core.models import Room
+    W = lambda i, a, b: Wall(wall_id=i, start=a, end=b, thickness_m=0.1, scanned=ScannedDims(length_m=1.0, height_m=2.4))  # noqa: E731
+    s._save_room(pid, Room(source="roomplan_usdz", walls=[
+        W("k1", (0, 0), (3, 0)), W("k2", (3, 0), (3, 4.6)), W("k3", (3, 4.6), (0, 4.6)), W("k4", (0, 4.6), (0, 0)),
+        W("l1", (3, 0), (8, 0)), W("l2", (8, 0), (8, 4.6))], floor=[(0, 0), (8, 0), (8, 4.6), (0, 4.6)],
+        labels=[RoomLabel(text="주방", at=(1.5, 2.3)), RoomLabel(text="거실", at=(6.0, 2.3))]))
+    living = [a for a in s._areas(s.get_room(pid), s.get_project(pid)) if "living" in a.purposes]
+    assert living and not any(a.has((1.5, 2.3)) for a in living)  # 닫힌 주방 칸은 거실이 아니다
+    fridge = place(cl, pid, "DEMO-RF-01")
+    assert fridge["placement"]["center_xz"][0] < 3.0
+    tv = place(cl, pid, "OLED65C5ENA")
+    assert tv["placement"]["center_xz"][0] > 3.0

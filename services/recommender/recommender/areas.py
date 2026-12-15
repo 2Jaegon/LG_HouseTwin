@@ -91,6 +91,15 @@ class Area:
 
 
 @dataclass
+class OpenArea(Area):
+    """벽으로 닫히지 않은 곳: 이름 자리로 가른 조각에서 닫힌 방(holes)은 뺀다."""
+    holes: list = field(default_factory=list)
+
+    def has(self, p) -> bool:
+        return _inside(p, self.polygon) and not any(_inside(p, h) for h in self.holes)
+
+
+@dataclass
 class Region:
     kind: str  # in(맞는 영역 안) · avoid(다른 영역을 피함) · side(베란다·현관만 피함) · any(어디든)
     ok: Callable[[tuple], bool]
