@@ -2549,13 +2549,10 @@ class Service(RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin
         return self._rebuild(pid)
 
     def set_opening_hidden(self, pid: str, opening_id: str, hidden: bool = True) -> dict:
-        """스캔한 창을 없앤다(벽으로 메운다). 되돌리면 다시 생긴다. 문은 드나드는 길이라 없애지 않는다."""
+        """스캔·도면에서 읽은 문·창을 없앤다(벽으로 메운다). 잘못 읽은 문도 지울 수 있다. 되돌리면 다시 생긴다."""
         room, p = self.get_room(pid), self.get_project(pid)
-        op = next((o for o in room.openings if o.opening_id == opening_id), None)
-        if op is None:
-            raise NotFound(f"창 없음: {opening_id}")
-        if op.type != "window":
-            raise Invalid("창문만 없앨 수 있어요")
+        if not any(o.opening_id == opening_id for o in room.openings):
+            raise NotFound(f"문·창 없음: {opening_id}")
         hs = p["scene_state"].setdefault("hidden_openings", [])
         if hidden and opening_id not in hs:
             hs.append(opening_id)

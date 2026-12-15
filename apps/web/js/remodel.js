@@ -4046,7 +4046,7 @@ export async function customer(pid) {
         <span class="sz-unit">mm</span></div>${swings ? `<div class="sz-presets"><button class="chip" data-flip="swing">안팎 바꾸기</button>${op.hinge === "both" ? "" : `<button class="chip" data-flip="hinge">경첩 바꾸기</button>`}</div>` : ""}
       ${win ? `<div class="sz-presets" role="group" aria-label="창 종류">${WIN_STYLES.map(([k, t]) => `<button class="chip${k === style ? " on" : ""}" data-style="${k}" aria-pressed="${k === style}">${t}</button>`).join("")}</div>
       <div class="sz-presets" role="group" aria-label="추천 창">${WIN_PRESETS.map((x, i) => `<button class="chip" data-wpreset="${i}" title="${esc(presetTitle(x, top))}">${x.label}</button>`).join("")}</div>` : ""}
-      ${w0 ? `<div class="sz-presets"><button class="chip" id="szWall" title="이 문·창이 달린 벽을 옮기거나(발코니 확장) 높이를 바꿔요">이 벽 옮기기·높이</button>${win ? `<button class="chip" id="opGone" title="이 창을 벽으로 메워요. 되돌리기로 다시 나와요">이 창 없애기</button>` : ""}</div>
+      ${w0 ? `<div class="sz-presets"><button class="chip" id="szWall" title="이 문·창이 달린 벽을 옮기거나(발코니 확장) 높이를 바꿔요">이 벽 옮기기·높이</button><button class="chip" id="opGone" title="이 ${win ? "창" : "문"}을 벽으로 메워요. 잘못 읽은 것도 지워요. 되돌리기로 다시 나와요">이 ${win ? "창" : "문"} 없애기</button></div>
       <p class="hint-sm">3D나 평면도에서 누른 채 끌거나 방향키로 벽을 따라 옮겨요 (Shift 1 cm)</p>` : ""}`;
     if (!win) actBar.insertAdjacentHTML('beforeend', `<button class="chip" id="opDoor">문 ${openingDoors?.has(op.opening_id) ? '바꾸기' : '달기'}</button>`);
     actBar.querySelector('#opDoor')?.addEventListener('click', () => openingDoors?.open(op.opening_id));
@@ -4082,7 +4082,7 @@ export async function customer(pid) {
       remember({ kind: "winShow", id: op.opening_id });
       selOp = null;
       await refresh(true); renderAct();
-      toast("창을 없앴어요", false, { label: "되돌리기", run: () => undoBtn.click() });
+      toast(`${win ? "창" : "문"}을 없앴어요`, false, { label: "되돌리기", run: () => undoBtn.click() });
     });
     if (toWall) toWall.onclick = () => { moveWallHandlers.set(true); moveWallHandlers.pick(op.wall_id); };
   };
