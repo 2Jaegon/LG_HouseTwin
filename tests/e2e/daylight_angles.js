@@ -41,7 +41,7 @@ const j = async (p) => (await fetch(BASE + p)).json();
   if (await page.locator("#liveBtn").isVisible()) await page.click("#liveBtn");
   await page.click('[data-sim="daylight"]');
   await page.waitForSelector(".sim-res .facing", { timeout: 20000 });
-  check("주소를 안 넣어도 볕이 든다 (큰 창을 남쪽으로 보고)", (await v3("sunInfo")).real && /큰 창이 남쪽/.test(await page.innerText("#simctl")));
+  check("주소를 안 넣어도 볕이 든다 (큰 창을 남쪽으로 보고)", (await v3("sunInfo")).real && /큰 창을 남쪽/.test(await page.innerText("#simctl")));
   // 안내 패널이 바닥을 가리지 않게 접고, 바로 위에서 내려다본다 (가구에 덜 가린다)
   await page.evaluate(() => { document.querySelectorAll("#simctl, .order-card, #bot, .view-stack, .sim-switches").forEach((e) => { e.style.visibility = "hidden"; }); });
   const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, far = Math.max(x1 - x0, y1 - y0) * 1.5;

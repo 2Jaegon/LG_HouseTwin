@@ -170,8 +170,7 @@ test("warn·fallback_used·기준가 불일치 시 안전하게 안내하고 할
   };
   const cWarn = compactBenefitHtml(warnData);
   const sWarn = orderBenefitsHtml(warnData);
-  assert.match(cWarn, /혜택 정보 확인 중/);
-  assert.doesNotMatch(cWarn, /최대 혜택 예상가/);
+  assert.equal(cWarn, ""); // 혜택을 못 받았으면 상세에 상자를 그리지 않는다 (신청서에는 배너가 남는다)
   assert.doesNotMatch(sWarn, /class="bp-disc"/);
 
   const staleData = {

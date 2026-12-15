@@ -164,7 +164,7 @@ export function restoreDraft(fs, saved, { zones = [], alive = () => true } = {})
 /** 아직 정하지 않았거나 현장에서 확인할 것 */
 function checks(fs) {
   const out = [];
-  if(fs.areaFirst){if(!fs.zone?.zone_id)out.push('설계할 영역을 골라 주세요');if(fs.construction==='utilities'&&fs.zone?.purpose==='kitchen')out.push('전기·급배수 변경은 현장 확인이 필요해요');return out;}
+  if(fs.areaFirst){if(fs.construction==='utilities'&&fs.zone?.purpose==='kitchen')out.push('전기·급배수 변경은 현장 확인이 필요해요');return out;}
   if (!fs.scope) out.push("설계할 공간을 골라 주세요");
   else if (fs.scope === "kitchen" && !fs.zone?.zone_id) out.push("주방 영역을 골라 주세요");
   else if (fs.scope === "wall" && !fs.wall_id) out.push("꾸밀 벽을 3D에서 눌러 주세요");
@@ -203,7 +203,7 @@ export function designPanelHtml(fs, h) {
     ${row("먼저 볼 것", fs.priority ? PRIORITY.find(([k]) => k === fs.priority)[1] : "정하지 않음")}
     ${row("색·마감", fs.design_profile_label?esc(fs.design_profile_label):fs.finish?.length ? esc(fs.finish.join(" · ")) : Object.keys(fs.selected_finishes||{}).length?esc(Object.entries(fs.selected_finishes).map(([kind,v])=>`${kind==='wall'?'벽지':'바닥'} ${h.areaFinishes?.().find(f=>f.id===v.id)?.tones?.find(t=>t.hex===v.tone)?.name||v.tone}`).join(' · ')):"정하지 않음")}
     ${fs.budget_krw ? row("예산", won(fs.budget_krw)) : ""}
-  </dl>${open.length ? `<p class="hd-open">아직 안 정함: ${open.join(" · ")}</p>` : ""}${cs.length ? `<div class="hd-check"><b>확인 필요</b><ul>${cs.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}</section>`;
+  </dl>${open.length && fs.zone?.zone_id ? `<p class="hd-open">아직 안 정함: ${open.join(" · ")}</p>` : ""}${cs.length ? `<div class="hd-check"><b>확인 필요</b><ul>${cs.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}</section>`;
   return mine + (fs.detail ? detailHtml(fs, h, fs.detail) : "");
 }
 

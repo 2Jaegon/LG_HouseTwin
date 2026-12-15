@@ -5,7 +5,7 @@ export const FURNITURE_GROUPS=[['all','전체 가구'],['furniture','일반 가�
 export const libraryTabsHtml=()=>LIBRARY_TABS.map(([id,label])=>`<button role="tab" data-tab="${id}">${label}</button>`).join('');
 
 // 카테고리와 가전 선택 수량에 관계없이 같은 하우니 초안으로 들어간다.
-export const catalogDesignEntryHtml=()=>`<button type="button" class="run-cta" data-hd-open disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M4 20V11h7v9M13 20V4h7v16M4 15h7M16 9v2M7 13v1"/></svg><span><b>하우니와 설계하기</b><small>공간·가전·원하는 구성을 고르거나 하우니에게 말해 주세요</small></span></button>`;
+export const catalogDesignEntryHtml=()=>`<button type="button" class="run-cta" data-hd-open disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M4 20V11h7v9M13 20V4h7v16M4 15h7M16 9v2M7 13v1"/></svg><span><b>하우니와 설계하기</b></span></button>`;
 
 // 같은 노드를 옮겨 카드의 이벤트·선택을 보존한다. 로딩 순서는 표시 순서가 아니다.
 export function arrangeCatalogSections(tab,{body,side,products,decor,lighting,curtain},ready=true){
