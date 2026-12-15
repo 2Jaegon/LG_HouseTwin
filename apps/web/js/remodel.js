@@ -78,7 +78,7 @@ import { CAUSES as WIFI_CAUSES, MODES as WIFI_MODES, RANGES as WIFI_RANGES, labe
   summaryHtml as wifiSumHtml, probeHtml as wifiProbeHtml, probeBadges as wifiBadges, mbpsValue } from "./wifi/ui.js";
 
 // 이 폭 이하(폰·태블릿·작은 앱 창)는 앱 배치: 3D 꽉 차게, 제품은 아래 서랍
-const APP_MAX_W = 1100;
+const APP_MAX_W = 900;
 const MAX_DOTS = 5; // 카드에 보이는 색 동그라미 수 (나머지는 상세 창에서)
 const WALL_SKUS = new Set(["decor:window", "decor:glassdoor"]); // 벽에 끼우는 창·유리문은 벽 방향 그대로라 회전 고리를 안 띄운다
 const DOOR_SKU = "decor:door"; // 벽에 다는 문: 앞이 비어야 열린다 (서버 판정 front_blocked)
@@ -1283,6 +1283,27 @@ export async function customer(pid) {
     toast(`${multi.size}개를 같이 옮겼어요${r.warnings?.length ? ` · 현장 확인할 것 ${r.warnings.length}개 (옮기기는 됐어요)` : ""}`);
     await refresh(true); renderSelList();
   });
+  { // 휴대폰: 아래 시트(설계 판·대화·서랍·살아 보기)가 3D를 덮는 높이를 알려, 장면 가운데가 시트 위 보이는 칸에 오게
+    let raf = 0, shown = 0;
+    const put = (px) => { if (px !== shown) { shown = px; viewer.setBottomInset?.(px); } }; // 바뀔 때만: viewer API를 부르면 쉬던 3D가 깨어난다
+    const sync = () => {
+      raf = 0;
+      if (!studio.classList.contains("app")) return put(0);
+      const c = document.getElementById("viewer").getBoundingClientRect();
+      let cover = 0;
+      for (const e of studio.querySelectorAll(".run-ed, .lib, .bot.open, #simctl, .pd-modal")) {
+        const r = e.getBoundingClientRect(), cs = getComputedStyle(e);
+        if (cs.display === "none" || cs.visibility === "hidden" || e.hidden || r.height < 2 || r.top <= c.top + 40) continue;
+        if (r.bottom >= c.bottom - 2 && r.left <= c.left + 8 && r.right >= c.right - 8) cover = Math.max(cover, c.bottom - r.top);
+      }
+      put(Math.round(cover));
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(sync); };
+    new MutationObserver(kick).observe(studio, { attributes: true, attributeFilter: ["class", "hidden"], subtree: true, childList: true });
+    studio.addEventListener("transitionend", kick);
+    addEventListener("resize", kick);
+    kick();
+  }
   const turnSel = guard(async (deg) => {
     const t = selTemp();
     if (!t) return;
