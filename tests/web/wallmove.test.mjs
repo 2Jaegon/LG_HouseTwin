@@ -20,10 +20,24 @@ test("끈 자리까지 바깥쪽 거리 (+ 바깥, - 안쪽)", () => {
   assert.ok(near(pullDistance(w3, [1, 2.5], walls), -0.5));
 });
 
-test("나란한 벽(새시)의 가운데 줄과 맞닿는 면이 멈출 곳", () => {
+test("나란한 바깥벽(새시)은 가운데 줄에서만 멈춘다 (면에 붙으면 합치지 못하고 새시가 남았다)", () => {
   const s = moveStops(w3, walls);
   assert.deepEqual(s.map((x) => [Math.round(x.d * 1000), x.kind, x.wall_id]).sort((a, b) => a[0] - b[0]),
-    [[-3000, "line", "w1"], [-2800, "face", "w1"], [1300, "face", "w7"], [1500, "line", "w7"]]);
+    [[-3000, "line", "w1"], [1500, "line", "w7"]]);
+});
+
+test("새시 줄에 이어진 덕트 벽(집 안 벽)도 면에서 멈추지 않는다 (서버가 새시 줄로 합쳐 미리보기와 달랐다)", () => {
+  // 우리 집 주방: 새시 w7a(x 0~3.4)와 덕트 칸 벽 w7b(x 3.4~4, 너머에 덕트 바깥벽 w9)가 한 줄
+  const duct = [...walls.filter((x) => x.wall_id !== "w7"), W("w7a", [0, 4.5], [3.4, 4.5]), W("w7b", [3.4, 4.5], [4, 4.5]),
+    W("w9", [3.4, 5], [4, 5]), W("w10", [3.4, 4.5], [3.4, 5]), W("w11", [4, 4.5], [4, 5])];
+  const s = moveStops(w3, duct).filter((x) => Math.abs(x.d) < 1.6); // 이 집은 가운데가 달라 바깥쪽 부호가 바뀔 수 있다
+  assert.deepEqual(s.map((x) => [Math.round(Math.abs(x.d) * 1000), x.kind, x.wall_id]), [[1500, "line", "w7a"], [1500, "line", "w7b"]]);
+});
+
+test("집 안 나란한 벽은 맞닿는 면에서도 멈춘다", () => {
+  const inner = [...walls, W("w8", [0, 1.5], [4, 1.5])];
+  const s = moveStops(w3, inner).filter((x) => x.wall_id === "w8");
+  assert.deepEqual(s.map((x) => [Math.round(x.d * 1000), x.kind]), [[-1500, "line"], [-1300, "face"]]);
 });
 
 test("멈출 곳 가까이(10 cm)면 붙고, 아니면 10 mm 단위", () => {
@@ -31,6 +45,11 @@ test("멈출 곳 가까이(10 cm)면 붙고, 아니면 10 mm 단위", () => {
   const free = snapMove(w3, 0.734, walls);
   assert.ok(near(free.d, 0.73) && free.stop === null);
   assert.ok(near(snapMove(w3, 0.734, walls, { free: true }).d, 0.734)); // Alt: 붙지 않고 1 mm
+});
+
+test("바깥벽(새시) 면 앞까지 끌면 새시 줄로 붙는다 (서버가 그 줄로 합치는 것과 같다)", () => {
+  assert.deepEqual(snapMove(w3, 1.3, walls), { d: 1.5, stop: { d: 1.5, kind: "line", wall_id: "w7" } });
+  assert.ok(near(snapMove(w3, 1.2, walls).d, 1.2)); // 면보다 10 cm 더 앞은 그대로 (좁은 발코니가 남는다)
 });
 
 test("새시까지: 바깥쪽으로 가장 가까운 나란한 벽 가운데 줄. 없으면 null", () => {

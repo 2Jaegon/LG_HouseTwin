@@ -204,7 +204,7 @@
 /* 3D 위 살아 보기 스위치: 한 줄 */
 .sim-switches { flex-wrap: nowrap; }
 
-/* ===================== 하우니와 설계하기 (docs/ui-rules.md) =====================
+/* ===================== 하우니와 설계하기 (docs/ui-rules.md) ==============
    왼쪽 설계 판 · 가운데 3D · 오른쪽 대화를 틈 없는 작업대 한 장으로. 판은 화면 끝까지 붙고,
    머리 아래 전체가 한 번에 스크롤된다. 접으면 48px 띠만 남고 3D가 넓어진다. */
 .run-ed { counter-reset: restep; }
@@ -415,18 +415,6 @@ html body .onb:not(.comparison-brief) .onb-card { border: 1px solid var(--line);
   .hp.hp-first .hp-tools .hp-hand { width: 44px; height: 44px; }
 }
 
-/* 설문을 묻는 동안: 게이지는 맨 위 띠, 설문은 바로 아래. 위·아래로 떨어져 가운데가 비거나 서로 덮지 않게 */
-.mk.mk-asking { place-items: start stretch; padding: 0; }
-.mk.mk-asking .mk-card {
-  width: 100%; height: 68px; justify-content: center; padding: 0 max(20px, calc((100% - 640px) / 2));
-  border: 0; border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none;
-}
-.mk.mk-asking .mk-gauge { margin: 0; }
-.mk.mk-asking .mk-gauge-top { font-size: 14px; }
-.mk.mk-asking .mk-gauge-top span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.mk.mk-asking .mk-gauge-top b { font-size: 18px; }
-body:has(.mk-asking) .onb:not(.comparison-brief) { place-items: start center; padding: 92px 12px 16px; }
-body:has(.mk-asking) .onb:not(.comparison-brief) .onb-card { max-height: calc(100dvh - 108px); box-shadow: none; }
 /* 만드는 중 게이지·단계 점은 원래 LG 빨강 그대로 둔다 (진행 표시는 고른 상태가 아니다) */
 
 /* ---- 방문 신청 (#/r) ---- */
@@ -705,7 +693,7 @@ body:has(.mk-asking) .onb:not(.comparison-brief) .onb-card { max-height: calc(10
    왼쪽 칸(제품 목록 자리)에 붙인다. 판이 열리면 제품 목록은 잠깐 비키고 3D는 그대로 넓다.
    머리 한 줄 = 판 이름 + 오른쪽 끝 닫기·접기(‹). 접으면 48px 띠에 판 이름만 남고 3D가 넓어진다. */
 .dock-fold { display: none; }
-@media (min-width: 1101px) {
+@media (min-width: 901px) {
   .studio:not(.app) { --dock-w: clamp(300px, 22vw, 380px); } /* 1280에서도 도구줄이 한 줄로 남는 폭 */
   /* 판이 열린 상태: 오른쪽 아래 신청 칸(.side) 판 · 그 밖의 판(.canvas 안) */
   .studio:not(.app, .walking, .run-on):is(.wall-sel, .alt-sel, .cab-sel, .laundry-sel, :has(#selList:not([hidden])), :has(#keysPop:not([hidden]))),
@@ -792,7 +780,7 @@ body:has(.mk-asking) .onb:not(.comparison-brief) .onb-card { max-height: calc(10
   .studio.wall-sel:has(#insp .hp-dock) .dock-name::before { content: "영역·설비"; }
   .studio:is(.alt-sel, .laundry-sel) .dock-name::before { content: "고른 제품"; }
   .studio.cab-sel .dock-name::before { content: "맞춤장"; }
-  .studio:has(#selList:not([hidden])) .dock-name::before { content: "여러 개 선택"; }
+  .studio:has(#selList:not([hidden])) .dock-name::before { content: "고른 물건 여러 개"; }
   .studio:has(#keysPop:not([hidden])) .dock-name::before { content: "조작키"; }
 
   /* 살아 보기 정보: 같은 왼쪽 칸. 접기는 원래 '정보 접기' 단추를 같은 자리 화살표로 */
@@ -817,7 +805,7 @@ body:has(.mk-asking) .onb:not(.comparison-brief) .onb-card { max-height: calc(10
   .studio.sim-folded:not(.app, .walking, .run-on) #simctl:not(:empty) ~ #simFold::before { transform: rotate(180deg); }
   .studio.sim-folded:not(.app, .walking, .run-on) #simctl:not(:empty) ~ #simFold::after { content: "살아 보기"; writing-mode: vertical-rl; white-space: nowrap; font-size: 14px; font-weight: 700; }
 }
-@media (min-width: 1101px) {
+@media (min-width: 901px) {
   /* 살아 보기 정보 안: 고른 칩은 잉크 테두리(빨강 아님), 줄이 넘치면 다음 줄로. 빨간 단추는 '공유기 놓기' 하나 */
   .studio:not(.app) #simctl .sim-row:has(.seg3) { flex-wrap: wrap; }
   .studio:not(.app) #simctl .sim-row .seg3 { flex: 1 1 100%; }
@@ -829,7 +817,7 @@ body:has(.mk-asking) .onb:not(.comparison-brief) .onb-card { max-height: calc(10
 .seg3.band button.on, .seg3.band button.on:hover { background: var(--sheet); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); font-weight: 700; }
 
 /* 평면도에서 보기(큰 창)·치수 재기: 가운데 뜬 창 대신 머리 아래 작업대 전체를 쓰는 화면 하나 */
-@media (min-width: 1101px) {
+@media (min-width: 901px) {
   .hp:not(.hp-dock, .hp-first) { inset: var(--topbar) 0 0 0; padding: 0; place-items: stretch; background: var(--sheet); }
   .hp:not(.hp-dock, .hp-first) .hp-card { width: 100%; height: 100%; border-radius: 0; box-shadow: none; }
   .hp:not(.hp-dock, .hp-first) .hp-head { align-items: center; min-height: 60px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
@@ -841,7 +829,7 @@ body:has(.mk-asking) .onb:not(.comparison-brief) .onb-card { max-height: calc(10
 }
 
 /* 걸어 보기 (넓은 화면): 둥근 칸·베이지 틈 대신 틈 없는 한 장. 위 이름 줄 · 왼쪽 도면 | 오른쪽 장면 · 아래 들를 곳 줄을 1px 선으로 */
-@media (min-width: 1101px) {
+@media (min-width: 901px) {
   .studio.walking:not(.app) .canvas { --wt-top: 60px; --wt-bottom: 76px; --wt-side: 0px; --wt-split: 40%; }
   .studio.walking:not(.app) .canvas::before, .studio.walking:not(.app) .canvas::after { content: ""; position: absolute; left: 0; right: 0; height: 1px; background: var(--line); z-index: 3; pointer-events: none; }
   .studio.walking:not(.app) .canvas::before { top: var(--wt-top); }
@@ -927,7 +915,7 @@ body:has(.mk-asking) .onb:not(.comparison-brief) .onb-card { max-height: calc(10
   .studio.app:is(.wall-sel, .alt-sel, .cab-sel, .laundry-sel) .side :is(.order-bar, #mapSlot, #suggSlot, #plBox, #chkBox) { display: none !important; }
   /* 다른 판이 있으면 살아 보기 정보는 잠깐 숨김 (같은 자리) */
   .studio.app:is(.wall-sel, .alt-sel, .cab-sel, .laundry-sel, :has(#selList:not([hidden]))) :is(#simctl, #simFold) { display: none !important; }
-  /* 3D를 볼 자리를 먼저: 스위치·보기 단추·작은 도면·도구줄은 숨긴다 (여러 개 선택은 도구줄로 끄니 남긴다) */
+  /* 3D를 볼 자리를 먼저: 스위치·보기 단추·작은 도면·도구줄은 숨긴다 (고른 것 목록은 남긴다) */
   .studio.app:not(.walking, .run-on):is(.wall-sel, .alt-sel, .cab-sel, .laundry-sel, :has(#simctl:not(:empty), #selList:not([hidden]))) :is(.view-stack, .minimap, .fit-badge) { display: none !important; }
   .studio.app:not(.walking, .run-on):is(.wall-sel, .alt-sel, .cab-sel, .laundry-sel) .stage > .toolbar { display: none; }
   .studio.app:not(.walking, .run-on):is(.wall-sel, .alt-sel, .cab-sel, .laundry-sel, :has(#selList:not([hidden]))) .sim-switches { display: none !important; }
@@ -987,11 +975,11 @@ body:has(.mk-asking) .onb:not(.comparison-brief) .onb-card { max-height: calc(10
 .studio.app.wall-sel:has(#insp .hp-dock) .dock-name::before { content: "영역·설비"; }
 .studio.app:is(.alt-sel, .laundry-sel) .dock-name::before { content: "고른 제품"; }
 .studio.app.cab-sel .dock-name::before { content: "맞춤장"; }
-.studio.app:has(#selList:not([hidden])) .dock-name::before { content: "여러 개 선택"; }
+.studio.app:has(#selList:not([hidden])) .dock-name::before { content: "고른 물건 여러 개"; }
 @media (max-width: 900px) { .studio.run-on:not(.hd-on) .stage > :is(.toolbar, .live-bar) { display: none !important; } }
 
 /* 우리 집 정보: 가운데 뜬 창(어두운 막) 대신 왼쪽 칸에 붙은 판. 3D(스캔한 우리 집)를 보면서 답한다 */
-@media (min-width: 1101px) {
+@media (min-width: 901px) {
   body:has(> .onb:not(.comparison-brief)):not(:has(.mk)) .studio:not(.app, .walking, .run-on) { grid-template-columns: clamp(300px, 22vw, 380px) minmax(0, 1fr); grid-template-areas: "lib stage"; }
   body:has(> .onb:not(.comparison-brief)):not(:has(.mk)) .studio:not(.app, .walking, .run-on) :is(.lib, .lib-fold) { visibility: hidden; }
   body:has(.studio:not(.app)):not(:has(.mk)) > .onb:not(.comparison-brief) {
@@ -1086,7 +1074,7 @@ body:has(.studio) .onb :is(p, label, legend, .onb-chip) { word-break: keep-all; 
   .studio.app.dock-folded:is(.alt-sel, .cab-sel, .laundry-sel) .insp-close { display: none !important; }
 }
 /* 고른 LG 제품(간단 보기): 떠 있던 작은 카드의 폭·왼쪽 당김을 풀고 칸에 맞춘다 */
-@media (min-width: 1101px) {
+@media (min-width: 901px) {
   .studio:not(.app, .walking, .run-on).alt-sel:not(.laundry-sel, .cab-sel) .side .side-body { width: auto !important; margin: 0 !important; max-height: none !important; flex: 1; }
   .studio:not(.app, .walking, .run-on).alt-sel:not(.laundry-sel, .cab-sel) #insp .insp-name { font-size: 15px; font-weight: 700; }
 }
@@ -1094,4 +1082,72 @@ body:has(.studio) .onb :is(p, label, legend, .onb-chip) { word-break: keep-all; 
 @media (max-width: 900px) {
   .studio.app:is(.alt-sel, .cab-sel, .laundry-sel, .wall-sel) .act-bar:not([hidden]) { position: fixed; top: auto; bottom: calc(56dvh + 8px); z-index: 27; }
   .studio.app.dock-folded:is(.alt-sel, .cab-sel, .laundry-sel, .wall-sel) .act-bar:not([hidden]) { bottom: 60px; }
+}
+
+/* 막 만든 집 첫 맞추기 안내 (js/setupguide.js): 3D 오른쪽 아래, 하우니 버튼 위. 지금 할 단계만 LG 빨강 */
+.setup-guide { position: absolute; right: 16px; bottom: 104px; z-index: 6; width: min(300px, calc(100% - 24px));
+  padding: 12px 12px 8px; background: var(--sheet); border: 1px solid var(--line); border-radius: var(--r-card, 14px);
+  box-shadow: 0 8px 24px rgba(29, 28, 26, .12); }
+.setup-guide header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 4px 6px; }
+.setup-guide header b { font-size: 15px; letter-spacing: -.01em; }
+.setup-guide ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.setup-guide li button { width: 100%; display: flex; align-items: flex-start; justify-content: flex-start; gap: 10px; min-height: 44px; padding: 8px; border: 0; border-radius: 10px;
+  background: none; color: var(--ink); text-align: left; cursor: pointer; }
+.setup-guide li button:hover { background: var(--line-soft); }
+.setup-guide li button:focus-visible { outline: 2px solid var(--lg); outline-offset: 1px; }
+.setup-guide .sg-mark { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+  border: 1.5px solid var(--line); font-size: 12px; font-weight: 700; }
+.setup-guide li span:last-child { display: grid; gap: 1px; min-width: 0; }
+.setup-guide li b { font-size: var(--t-md); }
+.setup-guide li em { font-style: normal; font-size: 12.5px; line-height: 1.4; color: var(--graphite, #6b675f); word-break: keep-all; }
+.setup-guide li.now .sg-mark { background: var(--lg); border-color: var(--lg); color: #fff; }
+.setup-guide li.now button { background: var(--lg-soft); }
+.setup-guide li.done .sg-mark { border-color: transparent; background: var(--line-soft); color: var(--graphite, #6b675f); }
+.setup-guide li.done b { color: var(--graphite, #6b675f); font-weight: 600; }
+@media (max-width: 900px) { .setup-guide { right: 12px; bottom: 12px; } .setup-guide li em { display: none; } }
+=======
+/* ===== 좁은 PC 창(901~1279px) (docs/ui-rules.md 11장) =====
+   901~1100도 PC 배치(왼쪽 목록·3D·오른쪽 칸)를 쓴다. 자리가 모자라면 글을 먼저 접는다:
+   도구줄 아이콘 줄은 그림만(이름은 aria-label·title), 오른쪽 칸이 열리면 3D 위 띠는 보기 단추 그림만·스위치는 칩만. */
+@media (min-width: 901px) and (max-width: 1279px) {
+  .studio:not(.app) .toolbar .icon-btn[data-l] { min-width: 38px; width: 38px; height: 40px; padding: 0; }
+  .studio:not(.app) .toolbar .icon-btn[data-l]::after { display: none; }
+  /* 글 단추 줄이 넘치면 옆으로 밀어 본다: 오른쪽 끝을 흐리게 해 더 있다는 걸 보인다 */
+  .studio:not(.app) .toolbar .tool-main { scrollbar-width: none; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent); padding-right: 24px; }
+  .studio:not(.app) .toolbar .tool-main::-webkit-scrollbar { display: none; }
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking)[data-view="3d"]:has(#pdModal:not([hidden]), #orderSheet:not([hidden]), .bot.open) .view-stack .vbtn { width: 36px; padding: 0; justify-content: center; }
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking)[data-view="3d"]:has(#pdModal:not([hidden]), #orderSheet:not([hidden]), .bot.open) .view-stack .vbtn span {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking)[data-view="3d"]:has(#pdModal:not([hidden]), #orderSheet:not([hidden]), .bot.open) .canvas > .sim-switches .simsw { padding: 0 10px; gap: 0; }
+  .studio:not(.app):not(.hd-on):not(.run-on):not(.walking)[data-view="3d"]:has(#pdModal:not([hidden]), #orderSheet:not([hidden]), .bot.open) .canvas > .sim-switches .sw-track { display: none; }
+}
+
+/* ===== 휴대폰 하우니와 설계하기·벽면 맞춤가구: 머리 한 줄 (편집기 기본 화면과 같은 머리) =====
+   도면·실측·⋯·저장은 맨 위 막대(로고 옆), 내 설계·하우니 전환은 3D 위 왼쪽에 뜬다. 3D는 화면 끝까지. */
+@media (max-width: 699px) {
+  .studio.app.run-on { padding: 0 0 env(safe-area-inset-bottom); gap: 0; grid-template-rows: minmax(0, 1fr); grid-template-areas: "stage"; }
+  .studio.app.run-on .studio-head { position: fixed; top: 0; left: 56px; z-index: 21; height: var(--topbar); padding: env(safe-area-inset-top) 0 0; gap: 0; }
+  .studio.app.run-on .studio-head .studio-title { display: none; }
+  .studio.app.run-on .file-bar { gap: 8px; }
+  .studio.app.run-on .file-bar .fbtn { height: 44px; min-height: 44px; }
+  .studio.app.run-on .file-bar .fbtn.icon-only { width: 44px; }
+  .studio.app.run-on .file-bar .fbtn.primary { padding: 0 16px; border-radius: 999px; }
+  .studio.app.run-on .file-menu { left: 0; right: auto; }
+  .studio.app.run-on .stage { grid-area: stage; margin: 0; border: 0; border-radius: 0; box-shadow: none; }
+  .studio.app.run-on .canvas { border-radius: 0; }
+  .studio.app.hd-on .hd-toggle { top: calc(var(--topbar) + 8px); left: 8px; }
+}
+
+/* 휴대폰: 살아 보기 시트를 켠 채 대화를 열면 시트 두 장이 겹친다. 대화가 열린 동안 살아 보기 시트는 쉬고, 닫으면 돌아온다 */
+@media (max-width: 900px) {
+  .studio.app:has(.bot.open) :is(#simctl, #simFold) { display: none !important; }
+}
+
+/* PC: 고른 제품 판은 이제 왼쪽 칸 하나를 다 쓰니, 예전 작은 떠 있는 카드에서 숨겼던 가격·판정·치수·문 열어 보기·링크를 다시 보인다 */
+@media (min-width: 901px) {
+  .studio:not(.app, .walking, .run-on).alt-sel:not(.laundry-sel):not(.cab-sel) #insp > :is(.insp-price, .dims-basis, .door-panel, #siteBox) { display: block; }
+  .studio:not(.app, .walking, .run-on).alt-sel:not(.laundry-sel):not(.cab-sel) #insp > .fit-card { display: block; }
+  .studio:not(.app, .walking, .run-on).alt-sel:not(.laundry-sel):not(.cab-sel) #insp > .insp-links { display: flex; }
+  .studio:not(.app, .walking, .run-on).alt-sel:not(.laundry-sel):not(.cab-sel) #insp > [hidden] { display: none; }
 }

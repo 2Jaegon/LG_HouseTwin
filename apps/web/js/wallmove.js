@@ -35,7 +35,7 @@ export function pullDistance(w, p, walls) {
 /** 끌다가 멈출 곳: 나란하고 길이가 겹치는 다른 벽의 가운데 줄(합치기)과 맞닿는 면. [{d, kind: "line" | "face", wall_id}] */
 export function moveStops(w, walls) {
   const [ux, uz] = unit(w), n = outward(w, walls);
-  const out = [];
+  const out = [], outer = [];
   for (const x of walls) {
     if (x.wall_id === w.wall_id) continue;
     const [vx, vz] = unit(x);
@@ -44,16 +44,21 @@ export function moveStops(w, walls) {
     const mid = [(x.start[0] + x.end[0]) / 2, (x.start[1] + x.end[1]) / 2];
     const d = (mid[0] - w.start[0]) * n[0] + (mid[1] - w.start[1]) * n[1];
     const gap = ((w.thickness_m || 0.1) + (x.thickness_m || 0.1)) / 2;
-    out.push({ d, kind: "line", wall_id: x.wall_id }, { d: d - Math.sign(d) * gap, kind: "face", wall_id: x.wall_id });
+    out.push({ d, kind: "line", wall_id: x.wall_id });
+    if (!isOuterWall(w, x, d, walls)) out.push({ d: d - Math.sign(d) * gap, kind: "face", wall_id: x.wall_id });
+    else if (Math.abs(d) > gap) { outer.push({ d, gap }); Object.defineProperty(out[out.length - 1], "reach", { value: gap + MERGE_M }); } // 바깥벽은 줄에서만 멈추고, 면 앞까지면 줄로 붙는다
   }
-  return out;
+  // 바깥벽(새시) 면 앞(두께 반 + 5 cm 안)은 서버 move_wall이 그 줄로 합친다. 그 앞에서 멈추는 면은 빼서 미리보기와 맞춘다
+  // (지예 12-15: 새시 면·새시 줄에 이어진 덕트 벽 면에 붙어 창만 따라가고 새시가 남았다)
+  return out.filter((s) => s.kind !== "face" || !outer.some((o) => s.d * o.d > 0 && Math.abs(o.d) - Math.abs(s.d) > 0 && Math.abs(o.d) - Math.abs(s.d) <= o.gap + MERGE_M));
 }
 
 /** 끈 거리 d를 붙일 자리. free(Alt)면 붙지 않고 1 mm 단위 → {d, stop} */
 export function snapMove(w, d, walls, { free = false, tol = SNAP_M } = {}) {
   if (free) return { d: Math.round(d * 1000) / 1000, stop: null };
   let stop = null;
-  for (const s of moveStops(w, walls)) if (Math.abs(s.d - d) <= tol && (!stop || Math.abs(s.d - d) < Math.abs(stop.d - d))) stop = s;
+  const pulls = (s) => s.reach && s.d * d > 0 && Math.abs(s.d) >= Math.abs(d) && Math.abs(s.d) - Math.abs(d) <= s.reach; // 서버 move_wall과 같다
+  for (const s of moveStops(w, walls)) if ((Math.abs(s.d - d) <= tol || pulls(s)) && (!stop || Math.abs(s.d - d) < Math.abs(stop.d - d))) stop = s;
   return stop ? { d: Math.round(stop.d * 1000) / 1000, stop: { ...stop, d: Math.round(stop.d * 1000) / 1000 } } : { d: Math.round(d / GRID_M) * GRID_M, stop: null };
 }
 
@@ -70,7 +75,7 @@ export function movedSeg(w, d, walls) {
 }
 
 // 서버 wall_edit.move_wall과 같은 값: 닿았다고 보는 거리, 없어지는 길이, 한 번에 옮길 수 있는 거리
-const TOUCH_M = 0.05, GONE_M = 0.05, MAX_MOVE_M = 6, DEFAULT_T = 0.1;
+const TOUCH_M = 0.05, GONE_M = 0.05, MAX_MOVE_M = 6, DEFAULT_T = 0.1, MERGE_M = 0.05;
 const parallel = (a, b) => { const [ax, az] = unit(a), [bx, bz] = unit(b); return Math.abs(ax * bz - az * bx) <= PARALLEL_SIN; };
 const near = (p, w) => { // 서버 _near: 점이 벽 면(두께 반 + 5 cm) 안에 있나
   const L = Math.hypot(w.end[0] - w.start[0], w.end[1] - w.start[1]), [ux, uz] = unit(w);

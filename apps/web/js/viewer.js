@@ -537,7 +537,13 @@ export function makeViewer(el, handlers = {}) {
     renderer.setSize(w, h);
     composer.setSize(w, h);
     cam.aspect = w / h;
-    cam.updateProjectionMatrix();
+    applyInset();
+  };
+  // 휴대폰에서 아래 시트가 3D를 덮으면 그 높이의 반만큼 장면 가운데를 위로 올려, 고른 벽·영역이 시트 위 보이는 칸 가운데에 온다
+  let insetB = 0;
+  const applyInset = () => {
+    const h = el.clientHeight;
+    if (insetB > 0 && h) cam.setViewOffset(1, 1, 0, Math.min(insetB, h * 0.8) / 2 / h, 1, 1); else cam.clearViewOffset();
   };
   const ro = new ResizeObserver(resize);
   ro.observe(el);
@@ -727,7 +733,7 @@ export function makeViewer(el, handlers = {}) {
   let wallDrag = null; // 발코니 확장: 고른 벽을 바닥을 따라 수직으로 끌기 ({id, moved})
   let opDrag = null; // 고른 창·문을 벽 따라 끌기 ({id, seg: 그 벽 {start, end}, t0: 누른 자리, moved})
   let grabbing = null, rotKey = false; // 누른 채 끌어 잡기, E를 누른 채 돌리기
-  let boxDrag = null; // 선택 모드에서 빈 곳부터 끌어 사각형으로 고르기 ({id, x, y}). 화면(handlers.boxMode)이 켰을 때만
+  let boxDrag = null; // Shift를 누른 채 빈 곳부터 끌어 사각형으로 고르기 ({id, x, y}). 화면(handlers.boxMode)이 허락할 때만
   const GRAB_PX = 6, SPIN_RAD_PER_PX = 0.012, SNAP_RAD = Math.PI / 4, WHEEL_RAD = Math.PI / 12;
   const edgePan = createEdgePan();
   const visibleFloorOrigin = createVisibleFloorOrigin(THREE);
@@ -1674,8 +1680,8 @@ export function makeViewer(el, handlers = {}) {
     if (end) { e.preventDefault(); startStretch(e, end); return; }
     if (ringAt(e)) { e.preventDefault(); startRing(e); return; }
     const hit = pick(e);
-    // 선택 모드: 물건이 아닌 곳(바닥·벽·빈 곳)부터 끌면 사각형으로 고른다. 물건 위는 원래대로(고른 것은 잡아 옮기고, 누르면 넣고 빼기)
-    if (handlers.boxMode?.() && hit?.type !== "placement" && hit?.type !== "object" && !held) {
+    // Shift+끌기: 물건이 아닌 곳(바닥·벽·빈 곳)부터 끌면 사각형으로 고른다. 물건 위는 원래대로(고른 것은 잡아 옮기고, 누르면 넣고 빼기)
+    if (handlers.boxMode?.(e) && hit?.type !== "placement" && hit?.type !== "object" && !held) {
       e.preventDefault();
       ctl.enabled = false;
       boxDrag = { id: e.pointerId, x: e.clientX, y: e.clientY };
@@ -2005,6 +2011,7 @@ export function makeViewer(el, handlers = {}) {
   let sceneLoadGeneration = 0;
   let finishSet = {};
   const api = {
+    setBottomInset(px) { const v = Math.max(0, Math.round(px || 0)); if (v === insetB) return; insetB = v; applyInset(); },
     load(url) {
       const generation = ++sceneLoadGeneration;
       loader.load(url + (url.includes("?") ? "&" : "?") + "v=" + Date.now(), (g) => {
@@ -2767,6 +2774,7 @@ export function makeViewer(el, handlers = {}) {
      *  화면에 보이는 LG 제품마다 자리(0~1 상자)도 같이 준다: 서버가 그 제품의 LGE.COM 사진을 이미지 AI에 참고로 보낸다 */
     snapshot(W = 1536, H = 1024) {
       const size = renderer.getSize(new THREE.Vector2()), pr = renderer.getPixelRatio(), aspect = cam.aspect;
+      if (cam.view) cam.view.enabled = false; // 사진은 시트와 상관없이 가운데로
       const hidden = [];
       const hide = (o) => { if (o?.visible) { o.visible = false; hidden.push(o); } };
       [overlay, kitchenAreaLayer.group, homeEdit.group, diningHintLayer.group, wifiLayer.group, ghost, need, walkersG, starter, grid, rotRing, stretchG, carveG, hoodCandG].forEach(hide); // 채광·와이파이·동선 표시와 고르기 손잡이는 빼고
@@ -2820,7 +2828,7 @@ export function makeViewer(el, handlers = {}) {
         black?.dispose(); white?.dispose();
         hidden.forEach((o) => (o.visible = true));
         renderer.setPixelRatio(pr); composer.setPixelRatio(pr);
-        cam.aspect = aspect; cam.updateProjectionMatrix();
+        cam.aspect = aspect; applyInset();
         renderer.setSize(size.x, size.y); composer.setSize(size.x, size.y);
       }
       const frame = [ox / W, oy / H, (ox + cw) / W, (oy + ch) / H].map((n) => Math.round(n * 1e4) / 1e4);
@@ -2829,6 +2837,7 @@ export function makeViewer(el, handlers = {}) {
     /** 첫 화면 카드에 쓰는 작은 미리보기 (지금 시점, JPEG). 표시용 선·사람은 빼고 찍는다 */
     thumb(W = 480, H = 320) {
       const size = renderer.getSize(new THREE.Vector2()), pr = renderer.getPixelRatio(), aspect = cam.aspect;
+      if (cam.view) cam.view.enabled = false; // 사진은 시트와 상관없이 가운데로
       const hidden = [];
       [overlay, kitchenAreaLayer.group, homeEdit.group, diningHintLayer.group, wifiLayer.group, ghost, need, walkersG, starter, grid].forEach((o) => { if (o?.visible) { o.visible = false; hidden.push(o); } });
       renderer.setPixelRatio(1); composer.setPixelRatio(1);
@@ -2840,7 +2849,7 @@ export function makeViewer(el, handlers = {}) {
       } finally {
         hidden.forEach((o) => (o.visible = true));
         renderer.setPixelRatio(pr); composer.setPixelRatio(pr);
-        cam.aspect = aspect; cam.updateProjectionMatrix();
+        cam.aspect = aspect; applyInset();
         renderer.setSize(size.x, size.y); composer.setSize(size.x, size.y);
       }
     },
@@ -2853,6 +2862,7 @@ export function makeViewer(el, handlers = {}) {
       await Promise.all(skus.map((k) => loadModel(k).catch(() => false)));
       if (!alive || !model) return null;
       const size = renderer.getSize(new THREE.Vector2()), pr = renderer.getPixelRatio(), aspect = cam.aspect;
+      if (cam.view) cam.view.enabled = false; // 사진은 시트와 상관없이 가운데로
       const pos0 = cam.position.clone(), quat0 = cam.quaternion.clone();
       const mine = [...products.children], temp = [], hidden = [], tinted = [];
       mine.forEach((c) => products.remove(c));
@@ -2893,7 +2903,7 @@ export function makeViewer(el, handlers = {}) {
         mine.forEach((c) => products.add(c));
         cam.position.copy(pos0); cam.quaternion.copy(quat0);
         renderer.setPixelRatio(pr); composer.setPixelRatio(pr);
-        cam.aspect = aspect; cam.updateProjectionMatrix();
+        cam.aspect = aspect; applyInset();
         renderer.setSize(size.x, size.y); composer.setSize(size.x, size.y);
         cutaway();
         renderer.shadowMap.needsUpdate = true;

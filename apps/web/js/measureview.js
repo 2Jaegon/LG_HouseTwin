@@ -118,8 +118,8 @@ export function savedText(project) {
 
 const TABS = [["points", "두 점 재기"], ["wall", "벽 길이"], ["compare", "도면과 비교"]];
 
-/** 치수 재기 창을 연다. onChange(): 줄자 값을 저장하거나 지운 뒤 */
-export async function openMeasureView(pid, onChange) {
+/** 치수 재기 창을 연다. onChange(): 줄자 값을 저장하거나 지운 뒤. start = 처음 볼 탭. done은 창이 닫히면 풀린다 */
+export async function openMeasureView(pid, onChange, { start = "points" } = {}) {
   if (document.querySelector(".mv")) return null;
   const load = () => Promise.all([api(`/api/projects/${pid}`), api(`/api/projects/${pid}/room`), api(`/api/projects/${pid}/floorplan/compare`)]);
   let [project, room, out] = await load();
@@ -136,7 +136,7 @@ export async function openMeasureView(pid, onChange) {
       <aside class="mv-side-panel" id="mvSide" role="tabpanel"></aside></div>`;
   document.body.appendChild(root);
   const svg = root.querySelector("#mvPlan"), side = root.querySelector("#mvSide");
-  let tab = "points", points = [], hover = null, wall = null, picked = null, asked = null;
+  let tab = start, points = [], hover = null, wall = null, picked = null, asked = null;
   let deg, names, geo, pv;
   const read = () => { deg = viewTurnDeg(project, room); names = wallNames(room, deg); geo = snapGeometry(room.walls); };
 
@@ -278,7 +278,9 @@ export async function openMeasureView(pid, onChange) {
   });
 
   const ro = new ResizeObserver(() => draw());
-  const close = () => { ro.disconnect(); window.removeEventListener("hashchange", close); root.remove(); };
+  let closed;
+  const done = new Promise((r) => (closed = r));
+  const close = () => { ro.disconnect(); window.removeEventListener("hashchange", close); root.remove(); closed(); };
   root.addEventListener("keydown", (e) => {
     e.stopPropagation(); // 뒤 3D 화면의 단축키(지우기·되돌리기)가 먹지 않게
     if (e.key !== "Escape") return;
@@ -292,5 +294,5 @@ export async function openMeasureView(pid, onChange) {
   show(tab);
   ro.observe(root.querySelector(".mv-stage"));
   root.querySelector("[data-tab]").focus();
-  return { close };
+  return { close, done };
 }

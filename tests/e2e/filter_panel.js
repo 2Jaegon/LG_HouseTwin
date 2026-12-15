@@ -1,7 +1,9 @@
 // 왼쪽 필터와 화면 배치 점검. 서버를 켠 뒤 실행:
 //   uv run lgb-api            (다른 창)
 //   node tests/e2e/filter_panel.js [http://localhost:8000]
-const { chromium } = require("playwright");
+let pw;
+try { pw = require("playwright"); } catch { pw = require("playwright-core"); }
+const { chromium } = pw;
 const path = require("path");
 
 const BASE = process.argv[2] || "http://localhost:8000";
@@ -13,7 +15,7 @@ const check = (name, ok, info = "") => {
 };
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined });
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   await ctx.addInitScript(() => { try { localStorage.setItem("lgb.tour.v1", "1"); } catch { /* 안내만 건너뛴다 */ } });
   const page = await ctx.newPage();
@@ -28,10 +30,8 @@ const check = (name, ok, info = "") => {
   await page.goto(BASE + "/#/");
   await page.setInputFiles("#file", path.join(ROOT, "data/samples/ugscan_2026-11-18.usdz"));
   await page.click("#go");
-  await page.waitForSelector(".hp-first", { timeout: 90000 }); // 만드는 중 영역·설비 찍기와 설문은 건너뛴다 (area_zones.js와 같게)
-  await page.click("#hpSkip");
-  await page.waitForSelector(".onb", { timeout: 30000 });
-  await page.click("#onbSkip");
+  await page.waitForSelector(".setup-guide", { timeout: 120000 }); // 만든 뒤 본 화면 안내는 닫는다 (12-15)
+  await page.click(".setup-guide [data-guide-close]");
   await page.waitForFunction(() => location.hash.startsWith("#/c/"), null, { timeout: 60000 });
   const pid = page.url().split("#/c/")[1].split("?")[0];
   await page.waitForSelector("#libTabs");
