@@ -739,7 +739,8 @@ export async function customer(pid) {
       else if (hit?.type === "object") { selObj = hit.id; selPl = null; setTab("sel"); }
       else { selPl = null; selObj = null; if (hit?.type === "opening" && mode === "move" && !armed && !furnPick) selOp = hit.id; }
       const pickedOpening = selOp && room.openings.find(o => o.opening_id === selOp);
-      if (pickedOpening && ['door','opening'].includes(pickedOpening.type) && (openingDoors?.active() || openingDoors?.has(selOp))) openingDoors.open(selOp);
+      // 문은 누르면 늘 문 고르기 창을 연다 (전에는 문을 단 적이 있을 때만 열려서 크기 창만 뜨는 때가 있었다)
+      if (pickedOpening && (pickedOpening.type === 'door' || (pickedOpening.type === 'opening' && (openingDoors?.active() || openingDoors?.has(selOp))))) openingDoors.open(selOp);
       else if (openingDoors?.active()) openingDoors.close();
       // 벽을 눌러도 벽 고치기로 들어가지 않는다. 벽은 위 '벽 고치기'를 켰을 때만 고른다 (지예 12-11)
       draw(); renderInspector(); renderPlacements();
@@ -2743,7 +2744,7 @@ export async function customer(pid) {
       if (opHit && !hitId && !e.shiftKey && !armed && !furnPick) { // 문·창: 누르면 고르고, 누른 채 끌면 벽을 따라 옮긴다 (3D와 같게)
         const w = room.walls.find((x) => x.wall_id === opHit.wall_id), len = w && (Math.hypot(w.end[0] - w.start[0], w.end[1] - w.start[1]) || 1);
         selOp = opHit.opening_id; selPl = null; selObj = null; multi = new Set(); selBad = null;
-        if (openingDoors?.active()) openingDoors.close();
+        if (opHit.type === "door") openingDoors?.open(opHit.opening_id); else if (openingDoors?.active()) openingDoors.close();
         if (w) { drag = { op: opHit, dir: [(w.end[0] - w.start[0]) / len, (w.end[1] - w.start[1]) / len], start: pv.toWorld(e, 0.001), x: e.clientX, y: e.clientY, moved: false }; svg.setPointerCapture(e.pointerId); }
         draw(); renderInspector(); renderAct();
         return;

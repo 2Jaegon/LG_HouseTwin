@@ -19,7 +19,8 @@ const CSS = `.dr-panel{display:grid;gap:10px}.dr-panel h2{margin:0;font-size:17p
 .dr-slider{display:grid;gap:4px}.dr-slider input[type=range]{width:100%}.dr-val{font-variant-numeric:tabular-nums;font-size:13px}
 .dr-sec{border-top:1px solid #e6e2dc;padding-top:8px;display:grid;gap:4px}.dr-sec h3{margin:0;font-size:13.5px}.dr-sec p,.dr-sec li{margin:0;font-size:12.5px;line-height:1.45}.dr-sec ul{margin:0;padding-left:16px}
 .dr-issue{margin:0;padding:6px 8px;border-radius:6px;font-size:12.5px;line-height:1.45}.dr-issue.no{background:#fbe9e7;color:#8c1d18}.dr-issue.warn{background:#fff4d6;color:#6b4e00}.dr-issue.ok{background:#e7f4ea;color:#1d5b2c}
-.dr-pocket{display:grid;gap:4px;font-size:12.5px}.dr-pocket input[type=number]{width:84px}.dr-actions{display:flex;gap:6px;flex-wrap:wrap}.dr-note{margin:0;font-size:11.5px;color:#6b6f76;line-height:1.45}`;
+.dr-pocket{display:grid;gap:4px;font-size:12.5px}.dr-pocket input[type=number]{width:84px}.dr-actions{display:flex;gap:6px;flex-wrap:wrap}.dr-note{margin:0;font-size:12px;color:#6b6f76;line-height:1.45}
+.dr-more summary{cursor:pointer;font-size:12.5px;color:#555;min-height:32px;display:flex;align-items:center}.dr-more[open] summary{margin-bottom:4px}`;
 
 export function mountDoors(ctx) {
   // ctx: pid, viewer, project(), room(), refresh(force), renderInspector(), draw(), labelOf(x), closed()
@@ -188,7 +189,7 @@ export function mountDoors(ctx) {
         return r && r.status !== "invalid";
       });
       return `<button type="button" data-model="${esc(x.id)}" class="${x.id === draft.door_id ? "on" : ""}" ${ok ? "" : "disabled"} title="${esc(x.name)}${ok ? "" : " — 이 개구부 크기에 맞출 수 없어요"}">
-        <img src="${esc(x.thumb)}" alt="" loading="lazy" onerror="this.remove()"><span>${esc(x.id)} ${esc(x.name.replace(/\s*\(.*\)$/, ""))}</span></button>`;
+        <img src="${esc(x.thumb)}" alt="" loading="lazy" onerror="this.remove()"><span>${esc(x.name.replace(/\s*\(.*\)$/, ""))}</span></button>`;
     }).join("");
     const opSeg = seg("op", draft.operation, m.operations.map((o) => [o, OP_KO[o]]));
     const needsEvidence = !m.operation_confirmed?.[draft.operation];
@@ -223,22 +224,21 @@ export function mountDoors(ctx) {
       "벽 속 배관·전선 위치"].filter((x, i, a) => a.indexOf(x) === i);
     box.innerHTML = `<fieldset class="dr-panel" style="border:0;padding:0;min-width:0" ${busy ? 'disabled' : ''} data-door-panel="${esc(openId)}">
       <div class="dr-row" style="justify-content:space-between"><h2>문 ${saved ? "바꾸기" : "달기"}</h2><button class="ghost small" id="drClose" aria-label="문 패널 닫기">닫기</button></div>
-      <p class="dr-sub">개구부 ${esc(openId)} · ${op.type === "opening" ? "트인 곳" : "문"} · 폭 ${Math.round(op.width_m * 1000)} × 높이 ${Math.round(op.height_m * 1000)} mm · 벽·개구부는 그대로 둬요</p>
+      <p class="dr-sub">${op.type === "opening" ? "트인 곳" : "문"} ${Math.round(op.width_m * 1000)} × ${Math.round(op.height_m * 1000)} mm</p>
       <div class="dr-models">${tiles}</div>
       <div class="dr-row"><span class="lab">작동</span>${opSeg}</div>
       ${needsEvidence ? `<label class="dr-note">방식 확인 근거 <input type="text" id="drEvidence" maxlength="500" value="${esc(draft.operation_evidence || '')}" placeholder="시공사 확인·설치 자료 등"></label>` : ''}
-      <div class="dr-row"><span class="lab">설치 면</span>${faceSeg}<span class="dr-note">벽 시작→끝을 따라 서서</span></div>
+      <div class="dr-row"><span class="lab">설치 면</span>${faceSeg}</div>
       <div class="dr-row"><span class="lab">${draft.operation === "swing" ? "힌지" : "열리는 쪽"}</span>${dirSeg}</div>
-      ${draft.auto ? `<p class="dr-note">처음 값은 이 자리에서 가장 넓게 열리는 면·방향이에요. 실제 설치 면·방향은 골라 주세요.</p>` : ""}
       ${viewer.planOnly ? '<p class="dr-issue warn">현재 2D 화면에서는 문 개폐 미리 보기를 지원하지 않아요. 저장된 위치·상태는 유지됩니다.</p>' : ''}
       ${pocketHtml}${viewer.planOnly ? '' : sliderHtml}
-      <section class="dr-sec"><h3>모델링된 작동</h3><ul>${modeled.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></section>
-      <section class="dr-sec"><h3>지금 공간에서 가능한 범위</h3>${space}</section>
-      <section class="dr-sec"><h3>현장 확인 사항</h3><ul>${site.map((x) => `<li>${esc(x)} — 확인 필요</li>`).join("")}</ul></section>
+      <section class="dr-sec">${space}</section>
+      <details class="dr-sec dr-more"><summary>자세히 · 현장 확인할 것</summary><ul>${modeled.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+        <h3>현장 확인</h3><ul>${site.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>
       ${saved?.adjustment_reason ? `<p class="dr-issue warn">${esc(saved.adjustment_reason)}</p>` : ''}
       <div class="dr-actions"><button class="primary small" id="drApply" ${!res || res.status === 'invalid' || (res.status === 'hold' && (draft.operation !== 'pocket' || confirmedPocket(draft.pocket))) ? 'disabled' : ''}>${busy ? '처리 중…' : res?.status === 'hold' ? '설치 보류로 저장' : dirty ? '이대로 달기' : '열림 상태 적용'}</button>
         <button class="ghost small" id="drCancel">취소</button>${saved ? `<button class="ghost small" id="drDel">문 빼기</button>` : ""}</div>
-      <p class="dr-note">사진 비례·기획 추정 모델 · 미리 보기 중이에요. 적용해야 저장됩니다.</p></fieldset>`;
+      <p class="dr-note">미리 보기예요. 적용해야 저장돼요.</p></fieldset>`;
     wire(box, res);
     if (scroller) scroller.scrollTop = keep;
   };

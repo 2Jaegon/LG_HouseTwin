@@ -1073,10 +1073,16 @@ class CabParts(BaseModel):
     doors: Optional[int] = Field(None, ge=0, le=4)
     kick_across: Optional[bool] = None
     bowl: Optional[bool] = None
-    style: Optional[Literal["door", "drawer", "open", "pullout", "flap", "homecafe"]] = None
+    style: Optional[Literal["door", "drawer", "open", "pullout", "flap", "homecafe", "niche", "hanger", "hanger2", "shoe", "rail", "rail2"]] = None
     hinge: Optional[Literal["l", "r"]] = None
     niche_y: Optional[Mm] = None
     niche_h: Optional[Mm] = None
+    niche_dividers: Optional[int] = Field(None, ge=0, le=4)
+    display: Optional[bool] = None
+    internal_light: Optional[bool] = None
+    door_profile: Optional[Literal["flat", "shaker"]] = None
+    frame_w: Optional[Mm] = None
+    hood_style: Optional[Literal["hidden", "chimney"]] = None
     leg_b: Optional[Mm] = None
     corner: Optional[Literal["l", "r"]] = None
     door_leg: Optional[Literal["a", "b"]] = None

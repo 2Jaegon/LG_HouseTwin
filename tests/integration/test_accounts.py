@@ -275,3 +275,17 @@ def test_customer_visit_request_links_to_technician_scan_in_me_requests(client):
     assert mine["scope"] == "kitchen" and mine["note"] == "공동현관 1234"
     assert [x["project_id"] for x in c.get("/api/me/projects", headers=bearer(cust["token"])).json()] == [p["project_id"]]
     assert c.get("/api/me/requests", headers=bearer(other["token"])).json() == []
+
+
+def test_my_homes_show_save_names_so_save_as_copies_are_told_apart(client):
+    """다른 이름으로 저장한 '주방 2안'이 내 집 목록에서 집 이름에 묻혀 안 보이던 문제."""
+    c = client
+    a = signup(c, "a@example.com")
+    h = bearer(a["token"])
+    pid = upload(c, h)["project_id"]
+    c.post(f"/api/projects/{pid}/saves", json={"kind": "manual", "label": "화이트 주방"}, headers=h)
+    c.post(f"/api/projects/{pid}/saves", json={"kind": "auto"}, headers=h)
+    c.post(f"/api/projects/{pid}/saves", json={"kind": "manual", "label": "주방 2안"}, headers=h)
+    home = c.get("/api/me/projects", headers=h).json()[0]
+    assert [s["label"] for s in home["saves"]] == ["주방 2안", "화이트 주방"]  # 최근 것부터, 자동 저장은 빼고
+    assert all(set(s) == {"save_id", "label", "saved_at"} for s in home["saves"])
