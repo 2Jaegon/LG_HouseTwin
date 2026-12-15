@@ -107,13 +107,14 @@ function ruler(pv, deg, a, b, label, toward = null) {
   return line(a, b, "mv-line", pv.sw(1.8)) + tick(a) + tick(b) + text;
 }
 
-/** 줄자 값을 넣으면 일어나는 일 (core.service: 도면 벽으로 바꾼 스캔 집은 값만 적고, 나머지는 잰 비율로 집 전체를 고친다) */
+/** 줄자 값을 넣으면 일어나는 일 (core.service: 도면 벽으로 바꾼 스캔 집은 값만 적고, 나머지는 잰 오차율로 다른 벽도 고친다) */
 export const tapeHint = (project) => (project.floorplan?.applied?.by === "plan" ? "도면 치수로 만든 집이라 잰 값은 이 벽에만 적어요."
-  : "벽 하나를 재면 그 비율로 집 전체 치수를 바로잡아요. 더 재면 평균을 써요.");
+  : "벽 하나를 재면 스캔과의 오차율로 다른 벽도 모두 바로잡아요. 더 재면 평균 오차율을 쓰고, 잰 벽은 잰 값에 맞춰요.");
 
+/** 저장한 뒤 한 줄: 측정 오차율 = |잰 길이 ÷ 스캔 길이 − 1| (잰 벽이 여럿이면 길이로 무게를 둔 평균, core reference.estimate) */
 export function savedText(project) {
   const k = project.scene_state.house_scale || 1;
-  return Math.abs(k - 1) < 0.0005 ? "잰 길이를 저장했어요" : `잰 벽에 맞춰 집 전체를 ${Math.abs(Math.round((k - 1) * 1000) / 10)}% ${k > 1 ? "늘렸어요" : "줄였어요"}`;
+  return Math.abs(k - 1) < 0.0005 ? "잰 길이를 저장했어요" : `측정 오차 ${(Math.abs(k - 1) * 100).toFixed(1)}%를 다른 벽에도 반영했어요`;
 }
 
 const TABS = [["points", "두 점 재기"], ["wall", "벽 길이"], ["compare", "도면과 비교"]];

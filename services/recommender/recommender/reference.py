@@ -2,6 +2,8 @@
 
 폰 라이다는 집 전체를 같은 비율로 크게·작게 잡는 일이 많다. 벽 하나를 재면 잰 길이 ÷ 스캔 길이를
 집 전체 배율로 쓴다(스캔 1 m → 실제 1.7 m면 1.7배). 여러 벽을 재면 길이로 무게를 둔 평균.
+다른 벽은 모두 같은 오차율로 고친다 (집을 통째로 늘리고 줄여서 닫힌 모양·각도·평행이 그대로).
+잰 벽이 여럿이면 평균 배율로는 각 벽이 잰 값과 조금씩 다르다. fit_taped가 그 벽 끝에 닿은 벽을 옮겨 딱 맞춘다.
 규칙은 docs/specs/fit-rules.md '기준 벽'과 같아야 한다.
 """
 from __future__ import annotations
@@ -10,8 +12,6 @@ import math
 from dataclasses import dataclass, field
 
 
-TWIN_M = 0.03          # 스캔 길이가 이 안쪽으로 같고 마주 보면 같은 길이의 맞은편 벽
-TWIN_DEG = 3.0
 MEASURED_BY = ("technician", "customer")
 ESTIMATED_BY = "reference"
 
@@ -27,21 +27,6 @@ class Estimate:
 def is_measured(wall) -> bool:
     m = wall.measured
     return m is not None and m.length_m is not None and m.by in MEASURED_BY
-
-
-def _facing(a, b) -> bool:
-    """나란하고, 떨어져 있고, 서로 마주 보는 구간이 있다"""
-    ax, ay = a.end[0] - a.start[0], a.end[1] - a.start[1]
-    bx, by = b.end[0] - b.start[0], b.end[1] - b.start[1]
-    la, lb = math.hypot(ax, ay), math.hypot(bx, by)
-    if la < 1e-6 or lb < 1e-6:
-        return False
-    if abs(ax * by - ay * bx) / (la * lb) > math.sin(math.radians(TWIN_DEG)):
-        return False
-    ux, uy = ax / la, ay / la
-    ts = sorted(((p[0] - a.start[0]) * ux + (p[1] - a.start[1]) * uy) for p in (b.start, b.end))
-    apart = abs((b.start[0] - a.start[0]) * uy - (b.start[1] - a.start[1]) * ux)
-    return apart > 0.05 and min(ts[1], la) - max(ts[0], 0.0) > 0.5 * min(la, lb)
 
 
 CONFIRM_RATIO = 0.30   # 스캔과 이만큼 넘게 다르면 벽을 제대로 골랐는지 한 번 묻는다
@@ -84,7 +69,60 @@ def estimate(walls, plan: bool = False) -> Estimate:
         m = w.measured
         if m is not None and m.length_m is not None and m.by != ESTIMATED_BY:
             continue  # 잰 벽, 도면으로 맞춘 벽은 그대로
-        L = w.scanned.length_m
-        twin = next((r for r in refs if abs(r.scanned.length_m - L) <= TWIN_M and _facing(r, w)), None)
-        out.lengths[w.wall_id] = round(twin.measured.length_m if twin else L * out.scale, 3)
+        # 맞은편 벽도 잰 값을 베끼지 않는다: 3D는 배율대로 늘리니 글자도 같은 배율이어야 어긋나지 않는다
+        out.lengths[w.wall_id] = round(w.scanned.length_m * out.scale, 3)
     return out
+
+
+FIT_MAX_M, FIT_MAX_RATIO = 0.3, 0.15  # 배율로 늘린 길이와 이보다 크게 다르면 끝 벽을 옮겨 맞추지 않는다
+
+
+def fit_taped(room):
+    """배율대로 늘린 집에서 잰 벽마다 남은 차이(잰 값 − 스캔 × 배율)를 그 벽 끝에 닿은 벽을 옮겨 없앤다.
+
+    옮긴 벽에 닿은 벽 끝은 제 줄을 따라 늘거나 줄어서(recommender.site._move) 모서리가 붙어 있고 각도·평행이 그대로다.
+    다른 잰 벽 길이까지 바뀌는 옮기기는 하지 않는다 (네모 방 맞은편 두 벽을 다르게 잰 것처럼 맞출 수 없는 값은 배율대로 둔다).
+    길이 글자(measured)는 옮긴 만큼 같이 고치고, 스캔 값(scanned)은 처음 그대로 둔다. room은 바꾸지 않고 새 Room을 준다."""
+    from worker.tidy import tidy_openings
+
+    from .site import SiteError, _move, _seg_dist, _t, _unit
+
+    est = estimate(room.walls)
+    taped = [w for w in room.walls if is_measured(w)]
+    if len(taped) < 2:  # 잰 벽 하나는 배율이 곧 그 벽 비율이라 남은 차이가 없다
+        return room
+    walls = {w.wall_id: w for w in room.walls}
+    openings = list(room.openings)
+    glen = lambda ws, wid: math.dist(ws[wid].start, ws[wid].end)  # noqa: E731
+    for w in taped:
+        r = w.measured.length_m - w.scanned.length_m * est.scale
+        if abs(r) < 1e-4 or abs(r) > max(FIT_MAX_M, FIT_MAX_RATIO * w.measured.length_m):
+            continue
+        u, _ = _unit(walls[w.wall_id])
+        for end, sign in (("end", 1.0), ("start", -1.0)):
+            p = getattr(walls[w.wall_id], end)
+            nbr = next((x for x in walls.values() if x.wall_id != w.wall_id
+                        and _seg_dist(p, x.start, x.end) <= _t(x) / 2 + 0.05
+                        and abs(_unit(x)[0][0] * u[0] + _unit(x)[0][1] * u[1]) < 0.5), None)
+            if nbr is None:
+                continue
+            trial = dict(walls), list(openings)
+            before = {t.wall_id: glen(walls, t.wall_id) for t in taped}
+            try:
+                _move(trial[0], trial[1], nbr.wall_id, (u[0] * r * sign, u[1] * r * sign))
+            except SiteError:
+                continue
+            if abs(glen(trial[0], w.wall_id) - before[w.wall_id] - r) > 1e-4:
+                continue  # 옮긴 벽이 이 벽 끝을 제대로 밀지 못했다
+            if any(abs(glen(trial[0], t.wall_id) - before[t.wall_id]) > 1e-6 for t in taped if t.wall_id != w.wall_id):
+                continue
+            walls, openings = trial
+            break
+    out = []
+    for w in room.walls:
+        x = walls[w.wall_id]
+        m = w.measured
+        if m is not None and m.length_m is not None and not is_measured(w):  # 늘거나 준 만큼 글자도
+            m = m.model_copy(update={"length_m": round(m.length_m + glen(walls, w.wall_id) - math.dist(w.start, w.end), 4)})
+        out.append(x.model_copy(update={"scanned": w.scanned, "measured": m}))
+    return tidy_openings(room.model_copy(update={"walls": out, "openings": openings}))

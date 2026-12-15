@@ -73,13 +73,14 @@ test("두 점 끝이 어디에 붙었는지 말로", () => {
 
 test("줄자 값을 넣기 전에 집이 어떻게 바뀌는지 알린다 (서버 규칙: 도면에 맞춘 스캔 집만 늘리지 않는다)", () => {
   assert.match(tapeHint({ floorplan: { applied: { by: "plan" } } }), /이 벽에만 적어요/);
-  assert.match(tapeHint({ floorplan: {} }), /집 전체 치수를 바로잡아요/);
-  assert.match(tapeHint({}), /집 전체 치수를 바로잡아요/);
+  assert.match(tapeHint({ floorplan: {} }), /오차율로 다른 벽도/);
+  assert.match(tapeHint({}), /오차율로 다른 벽도/);
 });
 
-test("저장한 뒤에는 집 전체를 얼마나 고쳤는지 말한다", () => {
-  assert.equal(savedText({ scene_state: { house_scale: 0.996 } }), "잰 벽에 맞춰 집 전체를 0.4% 줄였어요");
-  assert.equal(savedText({ scene_state: { house_scale: 1.05 } }), "잰 벽에 맞춰 집 전체를 5% 늘렸어요");
+test("저장한 뒤에는 스캔 측정 오차율을 한 줄로 말한다 (지예 12-15)", () => {
+  assert.equal(savedText({ scene_state: { house_scale: 0.996 } }), "측정 오차 0.4%를 다른 벽에도 반영했어요");
+  assert.equal(savedText({ scene_state: { house_scale: 1.02 } }), "측정 오차 2.0%를 다른 벽에도 반영했어요");
+  assert.equal(savedText({ scene_state: { house_scale: 1.05 } }), "측정 오차 5.0%를 다른 벽에도 반영했어요");
   assert.equal(savedText({ scene_state: {} }), "잰 길이를 저장했어요");
 });
 
