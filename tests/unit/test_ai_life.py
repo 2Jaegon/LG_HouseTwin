@@ -4,6 +4,15 @@ from types import SimpleNamespace as NS
 from core.ai_life import LifeFacts, is_life_story, read_life, rule_life
 
 
+def test_screen_sizes_and_appliance_names_are_not_household_details():
+    for text in ("65인치 TV 추천해 줘", "14인용 식기세척기", "깊이 70cm 안에 들어가는 김치냉장고", "김치 냉장고"):
+        assert not is_life_story(text), text
+    assert is_life_story("4인 가족인데 김장을 자주 해요")
+    assert is_life_story("김치를 많이 먹는데 맞는 가전을 추천해 줘")
+    assert rule_life("1인용 식기세척기").people is None
+    assert rule_life("김치냉장고").kimchi is None
+
+
 def test_rules_read_family_size_baby_and_habits():
     f = rule_life("맞벌이 4인 가족, 장은 주말에 몰아서 보고 아기가 있어요")
     assert f.people == 4 and f.baby and f.lots_of_food and f.dual_income

@@ -1040,6 +1040,20 @@ def auto_spot(pid: str, body: AutoPlaceIn, s: Service = S):
     return s.auto_spot(pid, body.sku, body.size_m)
 
 
+class AlignSpotIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    sku: str
+    center_xz: list[float] = Field(min_length=2, max_length=2)
+    yaw_rad: float
+    size_m: Optional[list[float]] = Field(None, min_length=3, max_length=3, description="꾸미기 가구 크기 (m, 폭·높이·깊이)")
+
+
+@app.post("/api/projects/{pid}/align-spot")
+def align_spot(pid: str, body: AlignSpotIn, s: Service = S):
+    """배치 미리보기의 '벽에 붙이기': 놓인 제품의 벽에 붙이기와 같은 자리를 저장 없이."""
+    return s.align_spot(pid, body.sku, body.center_xz, body.yaw_rad, body.size_m)
+
+
 @app.post("/api/projects/{pid}/placements/{plid}/copy")
 def copy_placement(pid: str, plid: str, s: Service = S):
     return s.copy_placement(pid, plid)

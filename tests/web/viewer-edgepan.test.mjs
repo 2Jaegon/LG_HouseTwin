@@ -58,6 +58,18 @@ test('새 모델 미리보기는 선택만으로 움직이지 않고 실제 드�
   e.api.edgeDrag(false);const last=[...e.catalogPreview.pose.center_xz];e.edgePanTick(1/60);assert.deepEqual([...e.catalogPreview.pose.center_xz],last);
 });
 
+test('미리보기를 벽 가까이 끌면 붙는 자리의 방향(등이 벽)으로 돈다',()=>{
+  const e=setup(),original={sku:'DEE6BGE',size_m:[.6,.8,.6],pose:{center_xz:[2,3],yaw_rad:0},base_m:0};
+  e.catalogPreview=structuredClone(original);
+  e.catalogDrag={pointerId:1,original:structuredClone(original),grab:[0,0],moved:false};e.down={x:400,y:200};
+  let blockedYaw=null;
+  e.handlers.previewSnap=(to)=>({xz:[to[0],.4],yaw:Math.PI/2});
+  e.handlers.previewBlock=(from,to,yaw)=>{blockedYaw=yaw;return to;};
+  e.handlers.onPreviewMove=p=>{e.catalogPreview={...e.catalogPreview,pose:{center_xz:p.center_xz,yaw_rad:p.yaw_rad}};};
+  e.onMove(pointer(420,200));
+  assert.equal(e.catalogPreview.pose.yaw_rad,Math.PI/2);assert.equal(e.catalogPreview.pose.center_xz[1],.4);assert.equal(blockedYaw,Math.PI/2);
+});
+
 test('실제 드래그가 없는 hover·선택·클릭해서 들기에서는 가장자리에서도 카메라가 고정된다', () => {
   const e = setup(), before = e.cam.position.clone(); e.onMove(pointer()); e.edgePanTick(.016); assert.deepEqual(e.cam.position.toArray(), before.toArray());
   e.held = { ...heldGroup(), byDrag: false }; e.onMove(pointer()); e.edgePanTick(.016); assert.deepEqual(e.cam.position.toArray(), before.toArray());
