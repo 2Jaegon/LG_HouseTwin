@@ -1,7 +1,7 @@
 // 3D에서 영역·설비를 고칠 때 바닥에 그리는 것: 영역 테두리, 고른 영역의 꼭짓점 손잡이, 그리는 중인 점과 선,
 // 붙을 자리 표시. 핀·보유 가전에는 누를 자리(보이지 않는 공)만 둔다 (모양은 viewer.setHomeMarks가 그린다).
 // 손잡이는 userData.mark = "v:<번호>" · "p:<핀 id>" · "o:<보유 가전 id>"로 viewer가 찾아 끌게 한다.
-import { labelAt } from "./areas.js";
+import { labelAt, zoneName } from "./areas.js";
 
 const RED = "#a50034", GRAY = "#6b655d";
 
@@ -55,7 +55,7 @@ export function makeHomeEditLayer(THREE, { label } = {}) {
       });
       if (label && z.name) {
         const c = labelAt(poly);
-        const t = label(z.name, { h: z.sel ? 0.4 : 0.3, bold: !!z.sel });
+        const t = label(zoneName(z), { h: z.sel ? 0.4 : 0.3, bold: !!z.sel });
         t.material.depthTest = false; t.renderOrder = 60; t.raycast = () => {};
         t.position.set(c[0], 0.12, c[1]);
         group.add(t);
