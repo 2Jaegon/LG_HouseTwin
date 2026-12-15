@@ -7,7 +7,7 @@ import pytest
 import math
 
 from core.models import MeasuredDims, Opening, Room, ScannedDims, Wall
-from recommender.reference import estimate, fit_taped, needs_confirm, refused
+from recommender.reference import estimate, fit_taped, needs_confirm, refused, taped_gaps
 
 
 def wall(wid, start, end, measured=None, by="customer", scan=None):
@@ -80,6 +80,11 @@ def scaled_room(pts, **tape):
     return Room(walls=out), est.scale
 
 
+def fit(room):
+    out, done, grow = fit_taped(room, taped_gaps(room.walls), keep=[w.wall_id for w in room.walls if w.measured.by == "customer"])
+    return out
+
+
 def geo(room, wid):
     w = room.wall(wid)
     return math.dist(w.start, w.end)
@@ -98,38 +103,47 @@ ELL = {"a": ((0, 0), (6, 0)), "b": ((6, 0), (6, 3)), "c": ((6, 3), (3, 3)),
 
 def test_one_taped_wall_needs_nothing_more():
     room, _ = scaled_room(RECT, w1=5.05)
-    out = fit_taped(room)
+    out = fit(room)
     for w in room.walls:
         assert out.wall(w.wall_id).start == pytest.approx(w.start) and out.wall(w.wall_id).end == pytest.approx(w.end)
 
 
 def test_two_taped_walls_both_match_and_the_room_stays_a_closed_rectangle():
     room, _ = scaled_room(RECT, w1=5.05, w2=4.08)
-    out = fit_taped(room)
+    out = fit(room)
     assert geo(out, "w1") == pytest.approx(5.05, abs=1e-4) and geo(out, "w2") == pytest.approx(4.08, abs=1e-4)
     assert geo(out, "w3") == pytest.approx(5.05, abs=1e-4) and geo(out, "w4") == pytest.approx(4.08, abs=1e-4)
     joints_meet(out, [("w1", "w2"), ("w2", "w3"), ("w3", "w4"), ("w4", "w1")])
-    for w in out.walls:  # 길이 글자 = 3D 길이 (스캔 길이 = 가운데 줄 길이인 집)
-        assert w.measured.length_m == pytest.approx(geo(out, w.wall_id), abs=1e-3), w.wall_id
-        assert w.scanned.length_m == room.wall(w.wall_id).scanned.length_m  # 스캔 값은 처음 그대로
+    for w in out.walls:  # 스캔 값·길이 글자는 건드리지 않는다 (서비스가 늘거나 준 만큼 고친다)
+        assert w.scanned == room.wall(w.wall_id).scanned and w.measured == room.wall(w.wall_id).measured
+
+
+def test_moves_can_be_undone_exactly():
+    room, _ = scaled_room(RECT, w1=5.05, w2=4.08)
+    taped = ["w1", "w2"]
+    out, done, grow = fit_taped(room, taped_gaps(room.walls), keep=taped)
+    assert set(done) == {"w1", "w2"} and grow["w3"] == pytest.approx(done["w1"]) and grow["w4"] == pytest.approx(done["w2"])
+    back, undone, _ = fit_taped(out, {k: -v for k, v in done.items()}, keep=taped)
+    assert undone == {k: -v for k, v in done.items()}
+    for w in room.walls:
+        assert back.wall(w.wall_id).start == pytest.approx(w.start) and back.wall(w.wall_id).end == pytest.approx(w.end)
 
 
 def test_l_shaped_home_keeps_its_chain_sums_and_right_angles():
     room, _ = scaled_room(ELL, a=6.12, f=5.05)
-    out = fit_taped(room)
+    out = fit(room)
     assert geo(out, "a") == pytest.approx(6.12, abs=1e-4) and geo(out, "f") == pytest.approx(5.05, abs=1e-4)
     assert geo(out, "a") == pytest.approx(geo(out, "c") + geo(out, "e"), abs=1e-4)
     assert geo(out, "f") == pytest.approx(geo(out, "b") + geo(out, "d"), abs=1e-4)
     joints_meet(out, [("a", "b"), ("b", "c"), ("c", "d"), ("d", "e"), ("e", "f"), ("f", "a")])
     for w in out.walls:  # 가로 벽은 가로로, 세로 벽은 세로로 (각도 그대로)
         assert min(abs(w.end[0] - w.start[0]), abs(w.end[1] - w.start[1])) < 1e-9
-        assert w.measured.length_m == pytest.approx(geo(out, w.wall_id), abs=1e-3), w.wall_id
 
 
 def test_opposite_walls_taped_differently_are_left_as_scaled():
     # 네모 방에서 마주 본 두 벽이 다르면 닫힌 네모가 될 수 없다: 어느 쪽도 억지로 맞추지 않는다
     room, _ = scaled_room(RECT, w1=5.05, w3=5.10)
-    out = fit_taped(room)
+    out = fit(room)
     for w in room.walls:
         assert out.wall(w.wall_id).start == pytest.approx(w.start) and out.wall(w.wall_id).end == pytest.approx(w.end)
 
@@ -139,7 +153,7 @@ def test_door_on_a_stretched_wall_stays_where_it_was_and_door_on_a_moved_wall_mo
     room = room.model_copy(update={"openings": [
         Opening(opening_id="d1", type="door", wall_id="w3", offset_m=1.0, width_m=0.9, height_m=2.1),
         Opening(opening_id="d2", type="door", wall_id="w2", offset_m=1.0, width_m=0.9, height_m=2.1)]})
-    out = fit_taped(room)
+    out = fit(room)
 
     def at(r, oid):
         o = next(x for x in r.openings if x.opening_id == oid)

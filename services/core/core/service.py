@@ -609,9 +609,46 @@ class Service(RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin
         ss = p["scene_state"]
         k_old = ss.get("house_scale") or 1.0
         k_new = k_target if k_target is not None else reference.estimate(room.walls, plan=room.source == "floorplan_image").scale
-        if abs(k_new - k_old) < 1e-6:
-            return False
+        scaled = abs(k_new - k_old) >= 1e-6
+        if scaled:
+            self._scale_house(p, room, k_old, k_new)
+        return self._refit_taped(p, room, k_new, undo=k_target is not None) or scaled
+
+    def _refit_taped(self, p: dict, room: Room, k: float, undo: bool = False) -> bool:
+        """잰 벽이 여럿이면 배율로 늘린 집을 각 잰 값에 맞춘다 (reference.fit_taped). 바뀌었으면 True.
+
+        옮긴 양은 scene_state.taped_fit에 둔다: fit = {잰 벽: 그 벽을 늘이거나 줄인 m}, grow = {벽: 늘거나 준 m}.
+        다음에 잴 때는 새로 맞출 양에서 지난번 양을 빼서 그만큼만 더 옮기고, undo(도면 맞추기 전 스캔 크기로)는 다 되돌린다.
+        room.json에 바로 써서 문·벽 고치기가 맞춘 모양 위에서 그대로 저장된다. 길이 글자 = 스캔 × 배율 + grow."""
+        ss = p["scene_state"]
+        state = ss.get("taped_fit") or {"fit": {}, "grow": {}}
+        want = {} if undo else reference.taped_gaps(room.walls)
+        need = {w: want.get(w, 0.0) - state["fit"].get(w, 0.0) for w in {*want, *state["fit"]}}
+        taped = [w.wall_id for w in room.walls if reference.is_measured(w)]
+        fitted, done, grow = reference.fit_taped(room, need, keep=taped)
+        room.walls[:], room.openings[:] = fitted.walls, fitted.openings
+        fit, total = dict(state["fit"]), dict(state["grow"])
+        for w, d in done.items():
+            fit[w] = fit.get(w, 0.0) + d
+        for w, g in grow.items():
+            total[w] = total.get(w, 0.0) + g
+        fit = {w: round(d, 6) for w, d in fit.items() if abs(d) > 1e-6}
+        total = {w: round(g, 6) for w, g in total.items() if abs(g) > 1e-6}
+        for w in room.walls:
+            m = w.measured
+            if m is not None and m.by == reference.ESTIMATED_BY and m.length_m is not None and not undo:
+                w.measured = m.model_copy(update={"length_m": round(w.scanned.length_m * k + total.get(w.wall_id, 0.0), 3)})
+        if fit or total:
+            ss["taped_fit"] = {"fit": fit, "grow": total}
+        else:
+            ss.pop("taped_fit", None)
+        return bool(done)
+
+    def _scale_house(self, p: dict, room: Room, k_old: float, k_new: float) -> None:
+        ss = p["scene_state"]
         f = k_new / k_old
+        if ss.get("taped_fit"):  # 맞추느라 옮긴 양도 집과 같이 늘고 준다
+            ss["taped_fit"] = {key: {w: round(d * f, 6) for w, d in v.items()} for key, v in ss["taped_fit"].items()}
         if not ss.get("house_scale_origin"):  # 집 가운데를 기준으로 늘리고 줄인다
             xs = [q[0] for w in room.walls for q in (w.start, w.end)] or [0.0]
             zs = [q[1] for w in room.walls for q in (w.start, w.end)] or [0.0]
@@ -641,7 +678,6 @@ class Service(RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin
             ss.pop("house_scale_origin", None)
         else:
             ss["house_scale"] = k_new
-        return True
 
     @staticmethod
     def _plan_built(p: dict) -> bool:
@@ -650,7 +686,7 @@ class Service(RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin
 
     def _unscale_for_plan(self, pid: str, p: dict) -> None:
         """도면을 맞추기 전에, 잰 비율로 늘렸던 집을 스캔 크기로 되돌린다 (잰 값은 남긴다)"""
-        if (p["scene_state"].get("house_scale") or 1.0) == 1.0:
+        if (p["scene_state"].get("house_scale") or 1.0) == 1.0 and not p["scene_state"].get("taped_fit"):
             return
         room = self._load_room(pid)
         self._rescale_house(p, room, 1.0)

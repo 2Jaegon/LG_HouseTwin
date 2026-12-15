@@ -18,14 +18,7 @@ class SiteMixin:
     def _site_entries(p: dict) -> list[dict]:
         return list(p["scene_state"].get("site_measures") or [])
 
-    def _fit_taped(self, room, p: dict):
-        """잰 벽이 여럿이면 배율로 늘린 집을 각 잰 값에 딱 맞춘다 (recommender.reference.fit_taped). 도면 기준 집은 그대로"""
-        from recommender.reference import fit_taped
-
-        return room if self._plan_built(p) else fit_taped(room)
-
     def _with_sites(self, room, p: dict):
-        room = self._fit_taped(room, p)
         entries = self._site_entries(p)
         return apply_sites(room, entries)[0] if entries else room
 
@@ -46,7 +39,7 @@ class SiteMixin:
             raise Invalid("잴 자리의 가전이나 벽을 골라 주세요")
         at = (float(at[0]), float(at[1]))
         entries = self._site_entries(p)
-        base = self._fit_taped(self._load_room(pid), p)
+        base = self._load_room(pid)
         cur = apply_sites(base, entries)[0]
         if wall_id and cur.wall(wall_id) is None:
             raise NotFound(f"벽 없음: {wall_id}")

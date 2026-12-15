@@ -77,52 +77,56 @@ def estimate(walls, plan: bool = False) -> Estimate:
 FIT_MAX_M, FIT_MAX_RATIO = 0.3, 0.15  # 배율로 늘린 길이와 이보다 크게 다르면 끝 벽을 옮겨 맞추지 않는다
 
 
-def fit_taped(room):
-    """배율대로 늘린 집에서 잰 벽마다 남은 차이(잰 값 − 스캔 × 배율)를 그 벽 끝에 닿은 벽을 옮겨 없앤다.
+def taped_gaps(walls) -> dict[str, float]:
+    """잰 벽이 둘 이상이면 잰 벽마다 평균 배율로 늘린 길이와 남은 차이 {wall_id: 잰 값 − 스캔 × 배율 (m)}.
+    잰 벽이 하나면 배율이 곧 그 벽 비율이라 남은 차이가 없다."""
+    taped = [w for w in walls if is_measured(w)]
+    if len(taped) < 2:
+        return {}
+    k = estimate(walls).scale
+    return {w.wall_id: w.measured.length_m - w.scanned.length_m * k for w in taped}
 
-    옮긴 벽에 닿은 벽 끝은 제 줄을 따라 늘거나 줄어서(recommender.site._move) 모서리가 붙어 있고 각도·평행이 그대로다.
-    다른 잰 벽 길이까지 바뀌는 옮기기는 하지 않는다 (네모 방 맞은편 두 벽을 다르게 잰 것처럼 맞출 수 없는 값은 배율대로 둔다).
-    길이 글자(measured)는 옮긴 만큼 같이 고치고, 스캔 값(scanned)은 처음 그대로 둔다. room은 바꾸지 않고 새 Room을 준다."""
+
+def fit_taped(room, need: dict[str, float], keep=()):
+    """need {wall_id: 늘이거나 줄일 3D 길이 m}만큼, 그 벽 끝에 닿은 벽을 벽 방향으로 옮겨 맞춘다.
+
+    옮긴 벽에 닿은 벽 끝은 제 줄을 따라 늘거나 줄어서(recommender.site._move) 모서리가 붙어 있고 각도·평행·두께가 그대로다.
+    keep(다른 잰 벽) 길이까지 바뀌는 옮기기는 하지 않는다: 네모 방 맞은편 두 벽을 다르게 잰 것처럼 닫힌 모양으로
+    맞출 수 없는 값은 그대로 둔다. 스캔 값·길이 글자는 건드리지 않는다 (서비스가 grow로 고친다).
+    → (새 Room, 실제로 바꾼 {wall_id: m}, 이번에 늘거나 준 모든 벽 길이 {wall_id: m})"""
     from worker.tidy import tidy_openings
 
     from .site import SiteError, _move, _seg_dist, _t, _unit
 
-    est = estimate(room.walls)
-    taped = [w for w in room.walls if is_measured(w)]
-    if len(taped) < 2:  # 잰 벽 하나는 배율이 곧 그 벽 비율이라 남은 차이가 없다
-        return room
     walls = {w.wall_id: w for w in room.walls}
     openings = list(room.openings)
     glen = lambda ws, wid: math.dist(ws[wid].start, ws[wid].end)  # noqa: E731
-    for w in taped:
-        r = w.measured.length_m - w.scanned.length_m * est.scale
-        if abs(r) < 1e-4 or abs(r) > max(FIT_MAX_M, FIT_MAX_RATIO * w.measured.length_m):
+    keep = set(keep)
+    done: dict[str, float] = {}
+    for wid, d in need.items():
+        if wid not in walls or abs(d) < 1e-4 or abs(d) > max(FIT_MAX_M, FIT_MAX_RATIO * glen(walls, wid)):
             continue
-        u, _ = _unit(walls[w.wall_id])
+        u, _ = _unit(walls[wid])
         for end, sign in (("end", 1.0), ("start", -1.0)):
-            p = getattr(walls[w.wall_id], end)
-            nbr = next((x for x in walls.values() if x.wall_id != w.wall_id
+            p = getattr(walls[wid], end)
+            nbr = next((x for x in walls.values() if x.wall_id != wid
                         and _seg_dist(p, x.start, x.end) <= _t(x) / 2 + 0.05
                         and abs(_unit(x)[0][0] * u[0] + _unit(x)[0][1] * u[1]) < 0.5), None)
             if nbr is None:
                 continue
             trial = dict(walls), list(openings)
-            before = {t.wall_id: glen(walls, t.wall_id) for t in taped}
             try:
-                _move(trial[0], trial[1], nbr.wall_id, (u[0] * r * sign, u[1] * r * sign))
+                _move(trial[0], trial[1], nbr.wall_id, (u[0] * d * sign, u[1] * d * sign))
             except SiteError:
                 continue
-            if abs(glen(trial[0], w.wall_id) - before[w.wall_id] - r) > 1e-4:
+            if abs(glen(trial[0], wid) - glen(walls, wid) - d) > 1e-4:
                 continue  # 옮긴 벽이 이 벽 끝을 제대로 밀지 못했다
-            if any(abs(glen(trial[0], t.wall_id) - before[t.wall_id]) > 1e-6 for t in taped if t.wall_id != w.wall_id):
+            if any(abs(glen(trial[0], t) - glen(walls, t)) > 1e-6 for t in keep - {wid} if t in walls):
                 continue
             walls, openings = trial
+            done[wid] = d
             break
-    out = []
-    for w in room.walls:
-        x = walls[w.wall_id]
-        m = w.measured
-        if m is not None and m.length_m is not None and not is_measured(w):  # 늘거나 준 만큼 글자도
-            m = m.model_copy(update={"length_m": round(m.length_m + glen(walls, w.wall_id) - math.dist(w.start, w.end), 4)})
-        out.append(x.model_copy(update={"scanned": w.scanned, "measured": m}))
-    return tidy_openings(room.model_copy(update={"walls": out, "openings": openings}))
+    grow = {w.wall_id: glen(walls, w.wall_id) - math.dist(w.start, w.end) for w in room.walls}
+    out = [walls[w.wall_id].model_copy(update={"scanned": w.scanned, "measured": w.measured}) for w in room.walls]
+    return (tidy_openings(room.model_copy(update={"walls": out, "openings": openings})), done,
+            {k: v for k, v in grow.items() if abs(v) > 1e-7})
