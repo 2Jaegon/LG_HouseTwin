@@ -47,7 +47,7 @@ N25의 세 제품은 카탈로그의 필요 설치 깊이 필드가 700mm이고 
 - 전달 패치의 느린 항목 포함 전체 Python `pytest --all -n2`: **6227 통과, 12 skip, 3 xfail, 실패 0**(20분 25초).
 - 독립 리뷰에서 가격 부정문 반전, TV 비교형의 정확 규격 오해, 현재 설계 색 편집 분기 회귀를 찾았다. 추가 테스트 **9 실패 / 33 통과**를 먼저 확인하고 보완했다. 보완 후 해당 50문장과 조건/의도 검사 **111 통과**, 실제 HTTP 50문장과 28제품 대조도 다시 통과했다. 전체 실행과 리뷰 보완 후 관련 검사의 기준을 구분한다.
 - ‘65인치보다 큰/작은’ 같은 비교형을 정확히 65형으로 확정하지 않는다. 인치 범위 필터를 새로 구현한 것으로 표시하지 않는다.
-- `GRAPHIFY_BACKEND=none graphify update .` 갱신. 원격 머지·운영 배포는 하지 않았다.
+- `GRAPHIFY_BACKEND=none graphify update .` 갱신. 최초 개발 검수는 원격 머지·운영 배포 없이 수행했으며, 이후 사용자 머지 승인을 아래에 기록한다.
 
 ## 사용자 머지 승인 후 최종 통합
 
@@ -57,6 +57,8 @@ N25의 세 제품은 카탈로그의 필요 설치 깊이 필드가 700mm이고 
 - Ego Lite의 개발 `#/r`에서 남은 소개 문장에 앞 공백·줄바꿈이 없고, 제목·안내 카드·입력 정의·신청 버튼이 수정 전과 같음을 확인했다. 신청 POST는 0건이다.
 - `e1fd7820` 통합 기준 전체 Python: **6240 통과, 12 skip, 3 xfail, 실패 0**(31분). 같은 기준 전체 웹: **1558 통과, 4 skip, 실패 0**.
 - 최종 로그: `python-premerge-current.log`, `web-premerge-current.log`, `http-responses-premerge.json`. 방문 화면 증거는 별도 로컬 `visit-intro-copy-qa-20261215/merge-check.json`에 있다. 운영 API에 실험용 신청이나 대화는 제출하지 않았다.
+- 전체 검사 중 추가된 최신 `ebc7b276`(PR #223·#224·#225)도 보존해 합쳤다. 그 변경과 검색 관련 Python **164 통과**, 최종 전체 웹 **1570 통과 / 4 skip / 실패 0**. 전체 Python 실행의 기준(e1fd7820)과 이후 추가 검사의 기준을 구분한다. 최종 캐시 버전은 v350이다.
+- 최종 API에서도 HTTP 50/50과 28제품 대조가 동일하고 주요 8파일 지문이 일치한다. 추가 로그는 `python-premerge-latest-delta.log`, `web-premerge-latest.log`, `http-responses-merge-latest.json`이다. 머지·자동 배포 결과는 PR #219에서 확인한다.
 
 로컬 원시 로그와 검수 실행 파일은 `C:/Users/aicam/Documents/Codex/2026-12-07/https-github-com-2jaegon-lg-housetwin-2/work/hauni-product-search-qa-20261215/`에 있다. `server.py`는 로컬 전용 감사 기록을 붙인 격리 서버, `replay.py`는 실제 HTTP 재생, `validate.py`는 카탈로그와 이전 CSV 대조다. 원본 응답·개발 DB·프로젝트 토큰은 git에 넣지 않았다.
 

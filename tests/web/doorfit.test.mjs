@@ -138,11 +138,13 @@ test("다른 출입구를 가리면 문선 바깥에서 멈춘다", () => {
   assert.equal(r.limit, Math.floor((3.95 - 2.465 - 0.515) * 1000 + 1e-6));
 });
 
-test("③ 포켓 공간을 확인하지 않으면 설치 보류 (자동 설치 안 함)", () => {
+// 지예 12-15: 미닫이는 형식·포켓을 확인하지 않았어도 3D에서 열어 본다. 확인이 필요하다는 것은 안내로만
+test("③ 포켓 공간을 확인하지 않아도 열어 보고, '포켓 공간 현장 확인 필요'를 단다", () => {
   const R = room([wall("W1", [0, 0], [6, 0])], [door("O1", 2.0, 0.95, 2.28)]);
   const r = evaluate(M("D02"), { door_id: "D02", opening_id: "O1", face: "right", operation: "pocket", open_to: "end" }, R);
-  assert.equal(r.status, "hold");
-  assert.match(r.reason, /포켓 공간 확인 필요/);
+  assert.equal(r.status, "full");
+  assert.ok(r.limit > 0);
+  assert.ok(r.notes.some((n) => n.includes("포켓 공간 현장 확인 필요")));
   assert.ok(r.notes.some((n) => n.includes("형식 확인 필요")));
 });
 
@@ -171,7 +173,7 @@ test("형식 미확정(D03)은 벽면형·포켓형 둘 다 고를 수 있고 '�
   assert.equal(ws.status, "full");
   assert.ok(ws.notes[0].includes("형식 확인 필요"));
   const pk = evaluate(M("D03"), { door_id: "D03", opening_id: "O1", face: "right", operation: "pocket", open_to: "end" }, R);
-  assert.equal(pk.status, "hold");
+  assert.equal(pk.status, "full");
 });
 
 test("숨긴 개구부와 벽에는 렌더·설치 판정을 하지 않는다", () => {
@@ -179,16 +181,18 @@ test("숨긴 개구부와 벽에는 렌더·설치 판정을 하지 않는다", 
   assert.equal(evaluate(M('D01'), slide('O1'), R1, {hidden:['W1']}).status,'invalid');
 });
 
-test("포켓 confirmed 플래그만으로 확인값을 대신하지 않는다", () => {
+test("포켓 confirmed 플래그만으로 확인값을 대신하지 않는다 (열어 보기는 되고 확인 필요 안내)", () => {
   const ins={door_id:'D02',opening_id:'O1',face:'right',operation:'pocket',open_to:'end',pocket:{confirmed:true,length_mm:1200,depth_mm:70}};
-  assert.equal(evaluate(M('D02'),ins,R1).status,'hold');
+  assert.ok(evaluate(M('D02'),ins,R1).notes.some((n) => n.includes("포켓 공간 현장 확인 필요")));
 });
 
-test("D03·D04는 방식과 확인 근거를 고르기 전에는 그리지 않는다", () => {
+test("D03·D04는 방식이 없으면 그리지 않고, 벽면형은 확인 근거 없이도 열어 본다 ('형식 확인 필요')", () => {
   for(const id of ['D03','D04']) {
     const m=M(id), R=room(R1.walls,[door('O1',2,m.nominal.op_w/1000,m.nominal.op_h/1000)]);
     assert.equal(evaluate(m,{...slide('O1'),door_id:id,operation:null},R).status,'invalid');
-    assert.equal(evaluate(m,{...slide('O1'),door_id:id},R).status,'hold');
+    const r=evaluate(m,{...slide('O1'),door_id:id},R);
+    assert.ok(r.limit > 0, r.reason);
+    assert.ok(r.notes.some((n) => n.includes("형식 확인 필요")));
   }
 });
 

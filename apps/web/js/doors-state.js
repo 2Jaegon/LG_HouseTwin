@@ -41,9 +41,11 @@ export async function commitDoorDraft({openingId,draft,current,prepare,save}) {
 export function editDraft(saved) {
   return {...saved, pocket:pocketBody(saved.pocket),state:Number(saved.state?.value ?? saved.state ?? 0),auto:false};
 }
+// 디자인을 바꿔도 같은 방식이면 그 방식과 열림 상태를 이어 간다. 아니면 확인된 방식, 없으면 목록 첫 방식 (미확정도 열어 본다, 지예 12-15)
 export function modelDraft(model, previous={}) {
-  const operation=model.operations.find(op => model.operation_confirmed?.[op]) || null;
-  return {...previous,door_id:model.id,operation,operation_evidence:'',pocket:null,state:0,auto:false,
+  const operation=model.operations.includes(previous.operation) ? previous.operation : model.operations.find(op => model.operation_confirmed?.[op]) || model.operations[0] || null;
+  const state=operation===previous.operation ? Number(previous.state?.value ?? previous.state ?? 0) || 0 : 0;
+  return {...previous,door_id:model.id,operation,operation_evidence:'',pocket:null,state,auto:false,
     hinge:operation==='swing' ? previous.hinge || 'start' : null,open_to:operation==='swing' ? null : previous.open_to || 'end'};
 }
 export function previewEntries(installs,room,scene) {

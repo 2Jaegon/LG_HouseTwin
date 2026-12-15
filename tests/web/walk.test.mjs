@@ -410,3 +410,57 @@ test("안내 글: 고정 전에는 누르면 고정, 고정 중에는 Esc로 풀
   assert.match(touch, /끌어서/);
   assert.doesNotMatch(touch, /Esc|W A S D/);
 });
+
+// 2026-12-15 지예: 걸어 보기에서 문은 가까이 간다고 열리지 않고, 눌러야 열린다 (다시 누르면 닫힘).
+// 그래서 닫힌 문은 지나갈 수 없고, 연 문은 문짝이 열린 자리에서 부딪힌다. 길 찾기용 세계(setDoors 전)는 예전처럼 다 열린 셈이다.
+test("닫힌 문은 막히고, 누른 문만 지나간다", async () => {
+  const { setDoors } = await import("../../apps/web/js/walk.js");
+  const w = buildWorld(TWO, [], []);
+  assert.ok(inRight(walkTo([1.5, 1.45], [4.5, 1.45], w)), "setDoors 전(길 찾기)은 열린 셈");
+  setDoors(w, new Set());
+  assert.equal(isBlocked([3, 1.45], w), true, "닫힌 문 자리에 설 수 없다");
+  assert.ok(!inRight(walkTo([1.5, 1.45], [4.5, 1.45], w)), "닫힌 문은 못 지나간다");
+  assert.ok(!w.walls.some((x) => x.leaf && !x.off), "닫힌 문은 열린 문짝 자리에 부딪히지 않는다");
+  setDoors(w, new Set(["d1"]));
+  assert.equal(isBlocked([3, 1.45], w), false, "연 문 자리");
+  assert.ok(inRight(walkTo([1.5, 1.45], [4.5, 1.45], w)), "연 문은 지나간다");
+  assert.ok(w.walls.some((x) => x.leaf === "d1" && !x.off), "연 문짝은 부딪힌다");
+});
+
+test("닫힌 미닫이문도 막히고, 열면 문 폭 그대로 지나간다", async () => {
+  const { setDoors } = await import("../../apps/web/js/walk.js");
+  const w = buildWorld({ ...TWO, openings: [{ ...TWO.openings[0], operation: "sliding" }] }, [], []);
+  setDoors(w, new Set());
+  assert.equal(isBlocked([3, 1.45], w), true);
+  setDoors(w, new Set(["d1"]));
+  assert.equal(isBlocked([3, 1.45], w), false);
+});
+
+test("문짝 없이 뚫린 곳은 누르지 않아도 지나간다", async () => {
+  const { setDoors } = await import("../../apps/web/js/walk.js");
+  const w = buildWorld({ ...TWO, openings: [{ ...TWO.openings[0], type: "opening" }] }, [], []);
+  setDoors(w, new Set());
+  assert.equal(isBlocked([3, 1.45], w), false);
+});
+
+test("걸어 보기 안내에 문을 눌러 연다는 말이 있다", async () => {
+  const { walkHint } = await import("../../apps/web/js/walk.js");
+  for (const o of [{ touch: true }, { locked: true }, {}]) assert.match(walkHint(o), /문/, JSON.stringify(o));
+});
+
+test("3D 문은 가까이 간다고 저절로 열리지 않는다 (데려다주기만 지나는 문을 연다)", async () => {
+  const { readFileSync } = await import("node:fs");
+  const src = readFileSync(new URL("../../apps/web/js/viewer.js", import.meta.url), "utf8");
+  const swing = src.slice(src.indexOf("const swingDoors"), src.indexOf("const walkTick"));
+  assert.match(swing, /walk\.open/, "문 열림은 누른 문 목록을 따른다");
+  assert.match(swing, /glide/, "데려다주기 중에만 가까운 문을 연다");
+});
+
+test("문 자리에 선 채 문을 닫으면 문 밖으로 비켜 선다", async () => {
+  const { setDoors, freeSpot } = await import("../../apps/web/js/walk.js");
+  const w = setDoors(buildWorld(TWO, [], []), new Set());
+  const p = freeSpot([3.05, 1.45], w);
+  assert.ok(p && !isBlocked(p, w), `비켜 섬: ${p}`);
+  assert.ok(Math.abs(p[1] - 1.45) < 0.05 && p[0] > 3, "선 쪽(오른쪽)으로 비킨다");
+  assert.deepEqual(freeSpot([1.5, 1.45], w), [1.5, 1.45], "막히지 않으면 그대로");
+});
