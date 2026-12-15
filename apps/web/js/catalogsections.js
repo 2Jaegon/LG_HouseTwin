@@ -1,5 +1,5 @@
 // 보기만 분류한다. 상품·설계 선택·실제 배치 데이터는 이곳에서 바꾸지 않는다.
-export const LIBRARY_TABS=[['all','전체'],['lg','LG 가전'],['furniture','가구'],['builtin','빌트인'],['decor','소품'],['finish','벽지·바닥']];
+export const LIBRARY_TABS=[['cart','담은 것'],['all','전체'],['lg','LG 가전'],['furniture','가구'],['builtin','빌트인'],['decor','소품'],['finish','벽지·바닥']];
 export const BUILTIN_GROUPS=[['cabinets','가전 맞춤장'],['furniture','빌트인 가구'],['appliances','빌트인 가전']];
 export const FURNITURE_GROUPS=[['all','전체 가구'],['furniture','일반 가구'],['storage','수납·선반']];
 export const libraryTabsHtml=()=>LIBRARY_TABS.map(([id,label])=>`<button role="tab" data-tab="${id}">${label}</button>`).join('');
