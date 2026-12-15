@@ -4,7 +4,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "../vendor/meshopt/meshopt_decoder.module.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { clickLocks, lookRadPerPx, walkHint } from "./walk.js";
+import { clickLocks, freeSpot, isClick, lookRadPerPx, setDoors, walkHint } from "./walk.js";
 import { wantVelocity, ease, isMoving } from "./camkeys.js";
 import { PointerLockControls } from "three/addons/controls/PointerLockControls.js";
 import { EYE_H, RUN, WALK, easeVel, isBlocked, moveVector, spawnPoint, step } from "./walk.js";
@@ -638,22 +638,61 @@ export function makeViewer(el, handlers = {}) {
     if (g.s >= g.len && Math.abs(off) < 0.03 && Math.abs(g.pitch - euler.x) < 0.03) { walk.glide = null; g.done?.(); }
   };
   const LOOK_TAU = 0.045; // 끌어서 둘러볼 때 화면이 따라오는 시간(초)
-  // 걸어 보기에서 방문 가까이 가면 문이 스르르 열리고, 멀어지면 닫힌다 (문짝 자리는 walk.js doorLeaves와 같다)
-  const DOOR_NEAR_M = 1.8, DOOR_FAR_M = 2.6, DOOR_SWING_S = 0.25;
+  // 걸어 보기에서 방문은 눌러야 열리고 다시 누르면 닫힌다 (지예 2026-12-15). 문짝 자리는 walk.js doorLeaves와 같다.
+  // 데려다주기(들를 곳·작은 도면)만 지나는 길의 문을 가까이 가면 열어 둔다: 길 찾기는 문을 열고 지나가는 길로 본다
+  const DOOR_NEAR_M = 1.2, DOOR_SWING_S = 0.25, DOOR_REACH_M = 4;
   let doorsBusy = false; // 문짝이 움직이는 중: 그림자도 같이 다시 그린다
+  const doorId = (d) => d.opening?.name;
+  /** 문 하나를 열거나 닫는다. 닫힌 문이 몸에 걸리면 비켜 서고, 비킬 수 없으면 그대로 둔다. 바꿨으면 true */
+  const setDoorOpen = (id, open) => {
+    if (!walk || !id || walk.open.has(id) === open) return false;
+    walk.open[open ? "add" : "delete"](id);
+    setDoors(walk.world, walk.open);
+    if (walk.glide) { wake(); return true; } // 데려다주는 길은 부딪힘 없이 간다
+    const p = freeSpot([cam.position.x, cam.position.z], walk.world);
+    if (!p) { walk.open[open ? "delete" : "add"](id); setDoors(walk.world, walk.open); return false; }
+    cam.position.set(p[0], EYE_H, p[1]);
+    wake();
+    return true;
+  };
   const swingDoors = (dt, on) => {
     doorsBusy = false;
     for (const d of model?.userData.doors || []) {
       if (d.opening?.userData.replaced) continue; // 새로 단 문으로 바뀐 원래 문: 안 그리니 열지도 않는다
-      const far = Math.hypot(cam.position.x - d.mid[0], cam.position.z - d.mid[1]);
-      d.want = !on ? 0 : far < DOOR_NEAR_M ? 1 : far > DOOR_FAR_M ? 0 : d.want ?? 0;
+      const id = doorId(d);
+      if (on && walk.glide && !walk.open.has(id) && Math.hypot(cam.position.x - d.mid[0], cam.position.z - d.mid[1]) < DOOR_NEAR_M) setDoorOpen(id, true);
+      d.want = on && walk.open.has(id) ? 1 : 0;
       if (dt != null && Math.abs(d.want - d.open) < 1e-3) { if (d.open === d.want) continue; d.open = d.want; }
       else d.open += (d.want - d.open) * (dt == null ? 1 : Math.min(1, dt / DOOR_SWING_S));
       if (d.slide) d.pivot.position.x = d.x0 - d.slide * d.open; // 미닫이: 돌지 않고 벽 줄을 따라 제 끝 쪽으로
       else d.pivot.rotation.y = (-Math.PI / 2) * d.open;
+      openingDoors.walkOpen(id, d.open); // 문 디자인으로 단 문도 같이 연다
       doorsBusy = true;
     }
   };
+  const doorRay = new THREE.Raycaster(), doorHits = [];
+  /** 화면 (x, y)(없으면 가운데 십자)에 보이는 가장 가까운 문의 opening_id. 손 닿는 거리(DOOR_REACH_M) 안, 벽·가구 뒤는 안 된다 */
+  const doorAt = (x, y) => {
+    if (!walk || !model) return null;
+    const r = renderer.domElement.getBoundingClientRect();
+    doorRay.setFromCamera(new THREE.Vector2(x == null ? 0 : ((x - r.left) / r.width) * 2 - 1, y == null ? 0 : -((y - r.top) / r.height) * 2 + 1), cam);
+    doorRay.far = DOOR_REACH_M;
+    const shown = (o) => { for (let n = o; n; n = n.parent) if (!n.visible) return false; return true; };
+    const hits = doorRay.intersectObjects([model, products, openingDoors.group], true).filter((h) => h.object.isMesh && shown(h.object)
+      && ([].concat(h.object.material).some((m) => m?.visible !== false) || h.object.userData?.kind === "door"));
+    doorHits.length = 0; // 문짝은 고르기에서 빠져 있어(raycast 끔) 여기서만 직접 맞혀 본다
+    for (const d of model.userData.doors) if (shown(d.pivot)) d.pivot.traverse((m) => {
+      if (!m.isMesh) return;
+      const n = doorHits.length;
+      THREE.Mesh.prototype.raycast.call(m, doorRay, doorHits);
+      for (let i = n; i < doorHits.length; i++) doorHits[i].door = doorId(d);
+    });
+    const h = [...hits, ...doorHits].sort((a, b) => a.distance - b.distance)[0];
+    if (!h) return null;
+    const id = h.door || openingDoors.openingOf(h.object) || (h.object.userData?.kind === "door" ? h.object.name : null);
+    return id && walk.world.walls.some((w) => w.shut === id) ? id : null; // 닫을 수 있는 문만 (트인 곳·꾸미기로 단 문은 늘 열려 있다)
+  };
+  const toggleDoorAt = (x, y) => { const id = doorAt(x, y); return !!id && setDoorOpen(id, !walk.open.has(id)); };
   const walkTick = (dt) => {
     swingDoors(dt, true);
     if (walk.glide) { walk.vel = [0, 0]; walk.lookPend = [0, 0]; glideTick(dt); return; }
@@ -1755,7 +1794,7 @@ export function makeViewer(el, handlers = {}) {
     if (walk) {
       e.stopPropagation(); // 둘러보기에서는 고르기·집어 들기·배치 없음
       stopGlide();
-      if (plc.isLocked) return; // 고정 중에는 마우스를 움직이기만 하면 돈다
+      if (plc.isLocked) { if (e.button === 0) toggleDoorAt(); return; } // 고정 중에는 마우스를 움직이기만 하면 돈다. 누르면 십자가 가리킨 문을 열고 닫는다
       walkHud.hidden = true;
       // 누른 채 끄는 동안 마우스가 가는 쪽으로 천천히 돈다. 끌지 않고 떼면 마우스를 고정한다 (onUp)
       look = lookFrom = { x: e.clientX, y: e.clientY };
@@ -1989,9 +2028,11 @@ export function makeViewer(el, handlers = {}) {
       return;
     }
     if (walk) {
-      const click = !!look && clickLocks(lookFrom, { x: e.clientX, y: e.clientY }, e.pointerType);
+      const up = { x: e.clientX, y: e.clientY }, tap = !!look && isClick(lookFrom, up);
+      const click = !!look && clickLocks(lookFrom, up, e.pointerType);
       look = lookFrom = null;
       renderer.domElement.style.cursor = "grab";
+      if (tap && toggleDoorAt(e.clientX, e.clientY)) return; // 문을 눌렀으면 문만 열고 닫는다
       if (click) { renderer.domElement.releasePointerCapture?.(e.pointerId); lockPointer(); }
       return;
     }
@@ -3246,7 +3287,8 @@ export function makeViewer(el, handlers = {}) {
       stopEdgePan();
       if (world && !walk) {
         if (held) api.cancelHold();
-        walk = { world, keys: {}, vel: [0, 0], lookPend: [0, 0], saved: { pos: cam.position.clone(), target: ctl.target.clone(), fov: cam.fov } };
+        walk = { world: setDoors(world, new Set()), open: new Set(), keys: {}, vel: [0, 0], lookPend: [0, 0], saved: { pos: cam.position.clone(), target: ctl.target.clone(), fov: cam.fov } };
+        openingDoors.walkMode(true); // 문은 닫고 시작한다
         ctl.enabled = false;
         if (grid) grid.visible = false;
         solidWalls();
@@ -3271,7 +3313,7 @@ export function makeViewer(el, handlers = {}) {
         warmNeeded = true;
         lockPointer(); // 걸어 보기 단추를 누른 그 손짓으로 바로 고정한다 (브라우저가 거절하면 화면을 한 번 누르면 된다)
       } else if (world && walk) {
-        walk.world = world; // 제품을 옮기거나 가구를 치웠을 때
+        walk.world = setDoors(world, walk.open); // 제품을 옮기거나 가구를 치웠을 때 (연 문은 연 채로)
         if (isBlocked([cam.position.x, cam.position.z], world)) {
           const s = spawnPoint(world);
           cam.position.set(s[0], EYE_H, s[1]);
@@ -3280,6 +3322,7 @@ export function makeViewer(el, handlers = {}) {
         const sv = walk.saved;
         walk = null;
         swingDoors(null, false); // 나오면 문은 다시 닫아 둔다 (위에서 보기·실사는 닫힌 문)
+        openingDoors.walkMode(false); // 문 디자인으로 단 문은 저장한 열림으로
         doorsBusy = false;
         renderer.shadowMap.needsUpdate = true;
         look = lookFrom = null;
@@ -3355,7 +3398,7 @@ export function makeViewer(el, handlers = {}) {
       if (!walk) return null;
       euler.setFromQuaternion(cam.quaternion);
       return { pos: cam.position.toArray().map((v) => +v.toFixed(3)), yaw: +euler.y.toFixed(3), locked: plc.isLocked, gliding: !!walk.glide,
-        blocked: isBlocked([cam.position.x, cam.position.z], walk.world) };
+        blocked: isBlocked([cam.position.x, cam.position.z], walk.world), open: [...walk.open] };
     },
     /** 실제 해로 비춘다 (채광 API의 sun). null이면 기본 해. */
     /** 해 바꾸기. 기본은 부드럽게 이어서, instant면 바로 */
