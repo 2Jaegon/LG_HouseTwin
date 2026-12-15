@@ -50,6 +50,14 @@ ROOMS = {
     "split": [wall("w1", (0, -6), (4, -6)), wall("w2", (4, -6), (4, 3)), wall("w3", (4, 3), (0, 3)), wall("w4", (0, 3), (0, -6)),
               wall("w5", (0, 3), (0, 5)), wall("w6a", (4, 3), (4, 4)), wall("w6b", (4, 4), (4, 5)), wall("w7", (0, 5), (4, 5)),
               wall("n1", (4, 4), (6, 4)), wall("n2", (6, 4), (6, 5)), wall("n3", (6, 5), (4, 5))],
+    # 지예 (12-15): 벽 끝을 안 넘었는데 '옆 벽 끝을 넘어가요'로 막혔다. 도면 집에 옆 벽 첫 토막(w6a)이 거꾸로 한 번 더(w6d) 그려져 있어
+    # 앞 토막이 이어 줄인 다음 토막(w6b)을 뒤 토막이 못 찾았다. 집 안 나란한 벽(w7)을 지나 바깥벽(w8)까지 간다
+    "dupside": [wall("w1", (0, -6), (4, -6)), wall("w2", (4, -6), (4, 3)), wall("w3", (4, 3), (0, 3)), wall("w4", (0, 3), (0, -6)),
+                wall("w5a", (0, 3), (0, 4.5)), wall("w5b", (0, 4.5), (0, 5.5)), wall("w6a", (4, 3), (4, 4.5)), wall("w6d", (4, 4.5), (4, 3)),
+                wall("w6b", (4, 4.5), (4, 5.5)), wall("w7", (0, 4.5), (4, 4.5)), wall("w8", (0, 5.5), (4, 5.5))],
+    # 새시(s1, 벽 반만 덮음) 바로 너머 8 cm에 스캔 벽(s2)이 하나 더: 새시 줄까지 민 것을 먼 s2 줄로 붙여 '집 밖으로 나가요'로 막혔다
+    "twosash": [wall("w1", (0, -6), (4, -6)), wall("w2", (4, -6), (4, 3)), wall("w3", (4, 3), (0, 3)), wall("w4", (0, 3), (0, -6)),
+                wall("w5", (0, 3), (0, 4.6)), wall("w6", (4, 3), (4, 4.6)), wall("s1", (1, 4.5), (4, 4.5)), wall("s2", (0, 4.58), (4, 4.58), t=0.1)],
     "partition": [wall("p1", (0, 0), (5, 0)), wall("p2", (5, 0), (5, 3)), wall("p3", (5, 3), (0, 3)), wall("p4", (0, 3), (0, 0)),
                   wall("p5", (2, 0), (2, 1.2), t=0.1)],
 }
@@ -144,3 +152,17 @@ def test_kitchen_balcony_wall_of_our_home_moves_past_the_neighbour_balconies(nam
     assert sash in info["removed"] and sash not in {w.wall_id for w in fixed.walls}
     with pytest.raises(ValueError, match="through"):
         move_wall(room, wid, 2.234)
+
+
+def test_duplicated_side_wall_does_not_block_the_move():
+    # 지예 (12-15): 우리 집 주방 벽(w3)을 새시 줄까지 밀면 겹쳐 그려진 옆 벽(w108) 때문에 '옆 벽 끝을 넘어가요'로 막혔다
+    room = Room(source="floorplan_image", walls=ROOMS["dupside"])
+    fixed, info = move_wall(room, "w3", 2.5)  # 집 안 벽(w7)을 지나 바깥벽(w8) 줄까지 밀어 합친다
+    assert info["merged_into"] == "w8" and {"w6a", "w6d", "w6b"} <= set(info["removed"])
+    assert len(info["removed"]) == len(set(info["removed"]))
+
+
+def test_wall_pushed_to_the_sash_line_stays_on_that_line():
+    room = Room(source="floorplan_image", walls=ROOMS["twosash"])
+    fixed, info = move_wall(room, "w3", 1.5)  # 새시 줄에서 멈춘다 (너머 8 cm 스캔 벽 줄로 붙지 않는다)
+    assert fixed.wall("w3").start[1] == 4.5

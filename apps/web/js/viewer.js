@@ -733,7 +733,7 @@ export function makeViewer(el, handlers = {}) {
   let wallDrag = null; // 발코니 확장: 고른 벽을 바닥을 따라 수직으로 끌기 ({id, moved})
   let opDrag = null; // 고른 창·문을 벽 따라 끌기 ({id, seg: 그 벽 {start, end}, t0: 누른 자리, moved})
   let grabbing = null, rotKey = false; // 누른 채 끌어 잡기, E를 누른 채 돌리기
-  let boxDrag = null; // 선택 모드에서 빈 곳부터 끌어 사각형으로 고르기 ({id, x, y}). 화면(handlers.boxMode)이 켰을 때만
+  let boxDrag = null; // Shift를 누른 채 빈 곳부터 끌어 사각형으로 고르기 ({id, x, y}). 화면(handlers.boxMode)이 허락할 때만
   const GRAB_PX = 6, SPIN_RAD_PER_PX = 0.012, SNAP_RAD = Math.PI / 4, WHEEL_RAD = Math.PI / 12;
   const edgePan = createEdgePan();
   const visibleFloorOrigin = createVisibleFloorOrigin(THREE);
@@ -1680,8 +1680,8 @@ export function makeViewer(el, handlers = {}) {
     if (end) { e.preventDefault(); startStretch(e, end); return; }
     if (ringAt(e)) { e.preventDefault(); startRing(e); return; }
     const hit = pick(e);
-    // 선택 모드: 물건이 아닌 곳(바닥·벽·빈 곳)부터 끌면 사각형으로 고른다. 물건 위는 원래대로(고른 것은 잡아 옮기고, 누르면 넣고 빼기)
-    if (handlers.boxMode?.() && hit?.type !== "placement" && hit?.type !== "object" && !held) {
+    // Shift+끌기: 물건이 아닌 곳(바닥·벽·빈 곳)부터 끌면 사각형으로 고른다. 물건 위는 원래대로(고른 것은 잡아 옮기고, 누르면 넣고 빼기)
+    if (handlers.boxMode?.(e) && hit?.type !== "placement" && hit?.type !== "object" && !held) {
       e.preventDefault();
       ctl.enabled = false;
       boxDrag = { id: e.pointerId, x: e.clientX, y: e.clientY };

@@ -1,6 +1,7 @@
 // 도면 벽 확인 화면의 계산 (화면은 wallcheck.js). 좌표는 room.json과 같은 [x, z] m.
 // 스냅: 벽 끝·모서리가 먼저, 그다음 벽 위. 둘째 점은 기존 벽과 나란하거나 직각으로 반듯하게(wallsnap.js).
 import { straighten, snapStart } from "./wallsnap.js";
+import { doorHang, isSliding } from "./walk.js";
 
 export const MIN_WALL_M = 0.2; // 서버(service_walls.py)와 같다
 const SAME_M = 0.05;
@@ -66,6 +67,20 @@ const REPLACE_M = 0.05; // 새로 넣은 문·창과 이만큼 넘게 겹친 원
 export function openingEnds(o, w) {
   const L = wallLen(w) || 1, at = (t) => [w.start[0] + ((w.end[0] - w.start[0]) * t) / L, w.start[1] + ((w.end[1] - w.start[1]) * t) / L];
   return [at(o.offset_m), at(o.offset_m + o.width_m)];
+}
+
+/** 벽 확인 화면에 문·창을 알아보게 더 그릴 것 (SVG): 여닫이문은 문짝과 열리는 호, 창은 가운데 유리 선. 트인 곳·미닫이는 없음.
+ *  경첩·여는 쪽은 편집기 평면도(plan.js)와 같은 walk.doorHang (모르면 문 시작 쪽 경첩, 집 가운데 centre 쪽으로) */
+export function openingSymbol(o, w, centre) {
+  const [p1, p2] = openingEnds(o, w);
+  if (o.type === "window") return `<line class="wc-glass" x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}"/>`;
+  if (o.type !== "door" || isSliding(o)) return "";
+  const { ends, n } = doorHang(o, p1, p2, centre), r = o.width_m / ends.length, dx = p2[0] - p1[0], dy = p2[1] - p1[1];
+  const sweep = n[0] * dy - n[1] * dx > 0 ? 1 : 0, mid = [(p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2];
+  return ends.map((e) => {
+    const h = e === "end" ? p2 : p1, to = ends.length === 2 ? mid : e === "end" ? p1 : p2, tip = [h[0] + n[0] * r, h[1] + n[1] * r];
+    return `<path class="wc-swing" d="M ${h[0]} ${h[1]} L ${tip[0]} ${tip[1]} A ${r} ${r} 0 0 ${e === "end" ? 1 - sweep : sweep} ${to[0]} ${to[1]}"/>`;
+  }).join("");
 }
 
 /** 누른 자리에서 tol(m) 안에 있는 가장 가까운 문·창. ops: {wall(벽 id), offset_m, width_m} */

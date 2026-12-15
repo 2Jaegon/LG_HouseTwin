@@ -2,7 +2,7 @@
 // 밑에 올린 도면을 깔아 견줘 본다. 계산(고르기·스냅·되돌리기)은 walledit.js, 저장은 PUT /api/projects/{pid}/walls.
 // 확장(벽 옮기기·높이·이 벽에 창·창 종류)은 편집기와 같은 서버 API를 바로 부른다. 그 전에 고친 것을 먼저 저장한다.
 import { api, apiUrl, esc, toast } from "./core.js";
-import { snapPoint, createEdit, viewBox, zoomBox, hitWall, hitOpening, openingEnds } from "./walledit.js";
+import { snapPoint, createEdit, viewBox, zoomBox, hitWall, hitOpening, openingEnds, openingSymbol } from "./walledit.js";
 import { pullDistance, snapMove, sashDistance, movedSeg, moveNote, mergedText, fitMove, WIN_STYLES, WIN_PRESETS, wallTopMm, presetMm, presetTitle } from "./wallmove.js";
 
 const TAP_PX = 8;    // 이보다 많이 움직이면 누르기가 아니라 끌기
@@ -115,8 +115,12 @@ function mount(pid, token, data, resolve, again) {
       const [a, b] = openingEnds(o, w), name = o.type === "window" ? "창" : "문";
       const label = `${name} ${Math.round(o.width_m * 1000).toLocaleString("ko-KR")} mm`;
       const on = sel?.kind === "opening" && sel.id === o.id ? " sel" : "";
-      return line(a, b, `wc-op ${o.type}${cls}${on}`, (w.thickness_m || 0.1) * 0.7, ` role="img" aria-label="${esc(label)}"`);
+      // 문은 문짝·호, 창은 유리 선도 (지예 12-15: 벽을 비운 빈칸뿐이라 문·창이 안 보였다). 뺀 것은 빈칸만
+      return line(a, b, `wc-op ${o.type}${cls}${on}`, (w.thickness_m || 0.1) * 0.7, ` role="img" aria-label="${esc(label)}"`)
+        + (cls.includes("gone") ? "" : openingSymbol(o, w, centre));
     };
+    const xs = all.flatMap((w) => [w.start[0], w.end[0]]), ys = all.flatMap((w) => [w.start[1], w.end[1]]);
+    const centre = [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2];
     $("wcOpenings").innerHTML = [...read.map((o) => mark(o, edit.gone.has(o.id) ? " gone" : "")),
       ...edit.openings().map((o) => mark(o, " new"))].join("");
   };
