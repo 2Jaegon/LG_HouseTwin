@@ -69,3 +69,11 @@ test("스캔 집 '벽 치수 입력'은 평면도 치수 재기 창을 연다", 
   assert.ok(at > 0);
   assert.match(src.slice(at, at + 400), /openMeasureView\(/);
 });
+
+// 지예(12-15): 영역·설비 창에 '건너뛰기' 버튼은 두지 않는다 (안 하고 싶으면 안내 카드의 '나중에', 창은 '다 했어요'로 닫는다)
+test("영역·설비 창에 건너뛰기 버튼이 없다", () => {
+  const src = read("homeinfo.js");
+  assert.doesNotMatch(src, /id="hpSkip"/);
+  assert.doesNotMatch(src, />건너뛰기</);
+  assert.match(src, /id="hpDone"/);
+});
