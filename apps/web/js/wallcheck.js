@@ -79,7 +79,7 @@ function mount(pid, token, data, resolve, again) {
     </div>
     <div class="wc-stage"><svg id="wcSvg" preserveAspectRatio="xMidYMid meet" aria-label="우리 집 평면">
       <g id="wcPlan" transform="rotate(${deg})">
-        ${data.image ? `<image id="wcImage" href="${esc(apiUrl(`/api/projects/${pid}/files/floorplan`))}" width="${data.image.w}" height="${data.image.h}" transform="matrix(${data.image.matrix.join(" ")})" preserveAspectRatio="none"/>` : ""}
+        ${data.image ? `<image id="wcImage" href="${esc(apiUrl(`/api/projects/${pid}/files/floorplan${data.image.fit ? `?fit=${data.image.fit}` : ""}`))}" width="${data.image.w}" height="${data.image.h}" transform="matrix(${data.image.matrix.join(" ")})" preserveAspectRatio="none"/>` : ""}
         <g id="wcWalls"></g><g id="wcOpenings"></g><g id="wcLabels"></g><g id="wcDraft"></g>
       </g></svg>
       <div class="wc-zoom" role="group" aria-label="크게·작게">

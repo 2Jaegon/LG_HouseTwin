@@ -69,7 +69,45 @@ class WallMixin:
             ((img["px_per_m"], img["ox"]), (img["px_per_m"], img["oy"]))
         at = lambda px, py: frame(((px - ox) / kx, (py - oy) / ky))  # noqa: E731
         o, x, y = at(0, 0), at(1, 0), at(0, 1)
-        return {"w": img["w"], "h": img["h"], "matrix": [x[0] - o[0], x[1] - o[1], y[0] - o[0], y[1] - o[1], o[0], o[1]]}
+        out = {"w": img["w"], "h": img["h"], "matrix": [x[0] - o[0], x[1] - o[1], y[0] - o[0], y[1] - o[1], o[0], o[1]]}
+        if not fp.get("image") and img.get("x"):  # 도면만 올린 집: 그림을 만든 벽 자리에 맞춰 늘이고 줄인 것을 깐다
+            out["fit"] = self._fit_key(fp, room, img)
+        return out
+
+    @staticmethod
+    def _fit_key(fp: dict, room, img: dict) -> str:
+        """늘이고 줄인 그림이 무엇으로 만들어졌는지: 도면 파일·벽 자리·축 맞춤이 같으면 같은 그림"""
+        import hashlib
+
+        walls = [(w.start, w.end) for w in room.walls]
+        raw = json.dumps([fp["file"], fp.get("uploaded_at"), walls, img["x"], img["y"]], default=str)
+        return hashlib.sha1(raw.encode()).hexdigest()[:12]
+
+    def floorplan_fit_path(self, pid: str) -> tuple:
+        """벽 확인 화면 밑에 까는 그림: 도면 그림을 만든 벽 자리에 맞춰 칸마다 늘이고 줄인 것 (plan/floorplan_fit.png).
+        도면은 칸마다 축척이 조금씩 다르게 그려져 있어 한 비율로 깔면 적힌 치수대로 선 벽과 그림 벽이 몇 px 어긋난다.
+        도면만 올린 집이 아니면 원래 그림 그대로"""
+        from PIL import Image
+
+        from .plan_underlay import drawn_walls, fit_picture
+
+        hit = self.floorplan_path(pid)
+        p = self.get_project(pid)
+        fp = p.get("floorplan") or {}
+        if hit is None or fp.get("image") or p["scan"].get("source") != "floorplan_image":
+            return hit
+        room = self._load_room(pid)
+        img = self._plan_image(fp, room)
+        if not img or not img.get("x"):
+            return hit
+        key = self._fit_key(fp, room, img)
+        out = self.pdir(pid) / "plan" / f"floorplan_fit_{key}.png"
+        if not out.exists():
+            for old in out.parent.glob("floorplan_fit_*.png"):
+                old.unlink(missing_ok=True)
+            with Image.open(hit[0]) as im:
+                fit_picture(im, drawn_walls(hit[0]), room.walls, tuple(img["x"]), tuple(img["y"])).save(out)
+        return out, "image/png"
 
     def edit_walls(self, pid: str, remove: list[str], add: list[tuple], put: list[tuple] = (), take: list[str] = ()) -> dict:
         """벽 확인 결과를 한 번에 저장한다. add: [(시작, 끝)] 집 좌표 m. 두께·높이는 옆 벽을 따른다.
