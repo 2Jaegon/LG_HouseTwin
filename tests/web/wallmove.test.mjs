@@ -20,10 +20,16 @@ test("끈 자리까지 바깥쪽 거리 (+ 바깥, - 안쪽)", () => {
   assert.ok(near(pullDistance(w3, [1, 2.5], walls), -0.5));
 });
 
-test("나란한 벽(새시)의 가운데 줄과 맞닿는 면이 멈출 곳", () => {
+test("나란한 바깥벽(새시)은 가운데 줄에서만 멈춘다 (면에 붙으면 합치지 못하고 새시가 남았다)", () => {
   const s = moveStops(w3, walls);
   assert.deepEqual(s.map((x) => [Math.round(x.d * 1000), x.kind, x.wall_id]).sort((a, b) => a[0] - b[0]),
-    [[-3000, "line", "w1"], [-2800, "face", "w1"], [1300, "face", "w7"], [1500, "line", "w7"]]);
+    [[-3000, "line", "w1"], [1500, "line", "w7"]]);
+});
+
+test("집 안 나란한 벽은 맞닿는 면에서도 멈춘다", () => {
+  const inner = [...walls, W("w8", [0, 1.5], [4, 1.5])];
+  const s = moveStops(w3, inner).filter((x) => x.wall_id === "w8");
+  assert.deepEqual(s.map((x) => [Math.round(x.d * 1000), x.kind]), [[-1500, "line"], [-1300, "face"]]);
 });
 
 test("멈출 곳 가까이(10 cm)면 붙고, 아니면 10 mm 단위", () => {

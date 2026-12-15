@@ -166,3 +166,40 @@ def test_window_merged_into_the_sash_is_kept_in_the_drawing_log(tmp_path, monkey
         assert any(kind == "window" and abs(a[1] - 4.5) < 0.01 and abs(b[1] - 4.5) < 0.01 for a, b, kind in log["doors"])
     finally:
         main.app.dependency_overrides.clear()
+
+
+@pytest.fixture
+def home(svc, pid):
+    """우리 집 도면(tests/web/fixtures/house-plan.json)과 도면 방 이름으로 미리 만든 영역"""
+    import json
+    from core.models import Room
+    fx = main.config.ROOT / "tests" / "web" / "fixtures" / "house-plan.json"
+    svc._save_room(pid, Room.model_validate(json.loads(fx.read_text(encoding="utf-8"))))
+    for z in svc.list_zones(pid):
+        svc.delete_zone(pid, z["zone_id"])
+    svc.zones_from_rooms(pid)
+    return pid
+
+
+def zone_at(svc, pid, pt):
+    from core.kitchen_area import in_poly
+    return [z["name"] for z in svc.list_zones(pid) if in_poly(pt, z["polygon_m"])]
+
+
+def test_kitchen_expanded_to_the_sash_takes_the_balcony_name_and_zone_and_leaves_neighbours_alone(c, svc, home):
+    # 지예 (12-15): 주방을 확장해 발코니를 없앴는데 발코니 이름이 남고, 옆 영역이 집 밖까지 사다리꼴로 늘어났다
+    before = {z["zone_id"]: z["polygon_m"] for z in svc.list_zones(home)}
+    labels = [(x["text"], x["at"]) for x in room(c, home)["labels"]]
+    assert zone_at(svc, home, (6.0, 1.5)) == ["발코니 2"]
+    r = c.post(f"/api/projects/{home}/walls/w3/move", json={"distance_m": 2.174})
+    assert r.status_code == 200, r.text
+    assert ("발코니", [6.119, 1.496]) not in [(x["text"], x["at"]) for x in room(c, home)["labels"]]
+    assert zone_at(svc, home, (6.0, 1.5)) == ["거실"]  # 확장한 자리는 안쪽 영역이 차지하고 발코니 영역은 없어진다
+    assert not any(z["purpose"] == "veranda" and z["polygon_m"][0][1] < 2.6 and 5 <= z["polygon_m"][0][0] < 10.4
+                   for z in svc.list_zones(home))
+    after = {z["zone_id"]: z["polygon_m"] for z in svc.list_zones(home)}
+    for zid in ("z_004", "z_006", "z_005", "z_001"):  # 벽 끝에 모서리만 닿은 옆 침실·발코니는 그대로
+        assert after[zid] == before[zid], zid
+    assert c.post(f"/api/projects/{home}/walls/undo").status_code == 200
+    assert {z["zone_id"]: z["polygon_m"] for z in svc.list_zones(home)} == before
+    assert [(x["text"], x["at"]) for x in room(c, home)["labels"]] == labels
