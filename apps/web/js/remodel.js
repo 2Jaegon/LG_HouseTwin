@@ -1613,9 +1613,9 @@ export async function customer(pid) {
   window.__lgbCam = (c) => viewer.setCamera(c);
   window.__lgbRoomDoors = () => viewer.roomDoors();
   window.__lgbSelect = (id) => { if (!project) return; selPl = id; selObj = null; draw(); renderInspector(); };
-  const endRun = () => { const hd = studio.classList.contains("hd-on"); runEd = null; realState = null; viewer.markWall(null); studio.classList.remove("run-on", "hd-on", "hd-chat");
+  const endRun = () => { const hd = studio.classList.contains("hd-on"); runEd = null; realState = null; studio.classList.remove("run-on", "hd-on", "hd-chat"); document.getElementById("hdToggle")?.remove();
     if (hd && document.getElementById("bot")?.classList.contains("open")) document.getElementById("botClose")?.click(); /* 설계 판이 같이 연 대화창도 같이 닫는다 (닫은 뒤 화면은 열기 전과 같게) */
-    document.getElementById("hdToggle")?.remove(); syncHauniPrompt();setHint(); syncUndo(); };
+    viewer.markWall(null); syncHauniPrompt();setHint(); syncUndo(); }; // 모드 표시를 먼저 푼다: 3D 정리가 실패해도 반쪽만 닫히지 않게
   // 하우니와 설계하기: 설계 초안은 프로젝트마다 하나 (닫았다 열어도 이어 간다. 지우는 건 '처음부터'만)
   const DRAFT_KEY = `lgb-design-draft:${pid}`;
   const hauniDraft = {
@@ -1661,7 +1661,7 @@ export async function customer(pid) {
       currentScene:()=>project.scene_state,
       version:()=>project.version,
       preview: (ss) => { project.scene_state = ss; draw(); },
-      restore: (end) => { if (realState) project.scene_state = realState; draw(); if (end) endRun(); },
+      restore: (end) => { try { if (realState) project.scene_state = realState; draw(); } finally { if (end) endRun(); } },
       // 모듈 하나를 놓거나 저장할 때마다: 저장된 장면을 원래 장면으로 삼는다 (취소해도 이미 놓은 것은 남는다)
       saved: (resp) => { realState = resp.scene_state; project.scene_state = resp.scene_state; if(Number.isInteger(resp.version))project.version=resp.version;document.dispatchEvent(new Event("lgb:changed")); },
       runs: () => (realState || project.scene_state).cab_runs || [],
@@ -5038,8 +5038,10 @@ export async function customer(pid) {
     else botClosed?.();
   };
   botBtn.onclick = () => openBot(!bot.classList.contains("open"));
-  document.getElementById("botClose").onclick = () => { openBot(false); botBtn.focus(); };
-  bot.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.stopPropagation(); openBot(false); botBtn.focus(); } });
+  // 하우니와 설계하기 중에는 대화창 X·Esc도 모드 전체를 닫는다 (대화창만 닫으면 오른쪽 칸이 빈 채로 남는다)
+  const closeBot = () => { if (studio.classList.contains("hd-on") && runEd?.requestClose) { runEd.requestClose(); return; } openBot(false); botBtn.focus(); };
+  document.getElementById("botClose").onclick = closeBot;
+  bot.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.stopPropagation(); closeBot(); } });
   // 하우니가 해 주는 것을 바로 누를 수 있게: 주방·거실 꾸미기 · 주방 만들기 · 내게 맞는 가전 · 더하면 좋은 것
   document.getElementById("botEx").innerHTML = `<button class="chip" data-act="design">공간 골라 꾸미기</button>
     <button class="chip" data-act="persona">내게 맞는 가전</button><button class="chip" data-act="addons">뭘 더할까?</button>`;
