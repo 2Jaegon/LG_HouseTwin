@@ -240,6 +240,28 @@ def test_spent_key_hands_over_to_the_next_one():
     assert spent.calls == 1  # 쉬는 키는 다음 요청에서 건너뛴다
 
 
+class NoCreditChat(SpentChat):
+    """선불 크레딧이 바닥난 키. Gemini는 402를 낸다 (2026-12-15 운영 실측: 4번 키)."""
+
+    def _parse(self, **kw):
+        import httpx
+        import openai
+        self.calls += 1
+        req = httpx.Request("POST", GEMINI_URL + "chat/completions")
+        raise openai.APIStatusError("Error code: 402 prepayment credits are depleted",
+                                    response=httpx.Response(402, request=req), body=None)
+
+
+def test_key_without_credit_hands_over_to_the_next_one():
+    """402에서 바로 멈춰 5번 키·가벼운 모델을 못 써 보고 도면 읽기가 422로 끝났다 (2026-12-15)."""
+    from core.ai_style import GeminiChat
+    want = StyleIntent(palette=["#FFFFFF"], materials=["white"], summary="화이트")
+    broke, good = NoCreditChat(), FakeChat(want)
+    got = GeminiChat([("t6-one", broke), ("t6-two", good)]).chat.completions.parse(
+        model="gemini-big", messages=[], response_format=StyleIntent)
+    assert got.choices[0].message.parsed == want
+
+
 def test_rested_key_comes_back(monkeypatch):
     import core.ai_style as m
     monkeypatch.setattr(m, "GEMINI_KEY_REST_S", 0.0)
