@@ -117,8 +117,12 @@ test("번들 적용 및 API 장애 폴백 시 안전하게 기본가와 안내�
   assert.equal(benefitsBarHtml(downData), "");
   assert.equal(compactBenefitHtml(downData), "");
   const dHtml = orderBenefitsHtml(downData);
-  assert.match(dHtml, /연결 시간 초과/);
+  assert.match(dHtml, /할인 정보를 불러오지 못했어요/);
+  assert.doesNotMatch(dHtml, /연결 시간 초과/);
   assert.match(dHtml, /2,000,000원/);
+  // 설정이 비어 있을 때 서버가 남기는 개발용 문구(키 이름)는 고객 화면에 나오지 않는다
+  const keyless = orderBenefitsHtml({ ...downData, error_note: "LG_benefits API 연동 설정(LGB_API_KEY)이 필요합니다." });
+  assert.doesNotMatch(keyless, /LGB_API_KEY|API|연동 설정/);
 });
 
 test("safeHref로 비-HTTP 스킴 URL을 차단하고 확장된 카드사 목록을 제공한다", () => {
@@ -187,7 +191,8 @@ test("warn·fallback_used·기준가 불일치 시 안전하게 안내하고 할
     needs_check_benefits: [],
   };
   const sStale = orderBenefitsHtml(staleData);
-  assert.match(sStale, /연결 시간 초과/);
+  assert.doesNotMatch(sStale, /연결 시간 초과/);
+  assert.match(sStale, /최근에 확인한 할인 정보/);
   assert.match(sStale, /2026-11-30/);
 
   const mismatchData = {

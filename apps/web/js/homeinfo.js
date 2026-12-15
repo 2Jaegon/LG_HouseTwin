@@ -347,7 +347,7 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
   const zoneSide = () => {
     const z = sel?.type === "zone" ? zones.find((q) => q.zone_id === sel.id) : null;
     const tip = z ? "다른 용도를 누르면 이 영역이 바로 그 용도로 바뀌어요"
-      : tool === "zone" ? `${draft.length >= 3 ? "첫 점을 누르면 영역이 닫혀요" : `${WHERE}에서 꼭짓점을 차례로 눌러 주세요`} · 벽·격자에 붙어요 (Alt: 자유롭게)`
+      : tool === "zone" ? `${draft.length >= 3 ? "첫 점이나 마지막 점을 다시 누르면 영역이 닫혀요" : `${WHERE}에서 꼭짓점을 차례로 눌러 주세요`} · 벽·격자에 붙어요 (Alt: 자유롭게)`
       : "용도를 누르고 꼭짓점을 찍으세요";
     return `<h3>${z ? `${esc(panelZoneName(z))} 용도 바꾸기` : "그릴 영역 용도"}</h3><p class="hint-sm">${tip}</p>
     ${purposeChips(z ? z.purpose : tool === "zone" ? newPurpose : null)}
@@ -624,7 +624,7 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
     const snapG = svg.querySelector(".hp-snap");
     const snapAt = (e) => {
       const m = pv.layer.getScreenCTM(), q = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse()), raw = [q.x, q.y];
-      if (closesAt(draft, raw, Math.max(0.25, pv.sw(14)))) return { point: draft[0], kind: "end", guides: [], close: true };
+      if (closesAt(draft, raw, Math.max(0.25, pv.sw(14)), pv.sw(14))) return { point: draft[0], kind: "end", guides: [], close: true }; // 마지막 점을 다시 눌러도 닫힌다
       return snapZonePoint(raw, { walls: room.walls, zones, draft, tol: Math.max(0.05, 12 / Math.hypot(m.a, m.b)), free: e.altKey });
     };
     const showSnap = (s) => {
