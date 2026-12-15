@@ -1246,7 +1246,7 @@ body:has(.studio) .onb :is(p, label, legend, .onb-chip) { word-break: keep-all; 
 /* 맞춤장·하우니 판, 영역·설비 판 닫기도 다른 판처럼 정사각 X (글자는 화면 읽기용으로 남는다) */
 .studio .re-headbtn #reCancel, .studio #hpClose {
   width: 36px; height: 36px; min-height: 36px; padding: 0; flex: none; font-size: 0; color: var(--ink); border: 1px solid var(--line); border-radius: 10px; background: var(--sheet);
-  display: inline-grid; place-items: center; box-shadow: none;
+  display: inline-flex; align-items: center; justify-content: center; box-shadow: none; /* grid면 숨긴 글자가 둘째 줄이 돼 X가 위로 뜬다 */
 }
 .studio .re-headbtn #reCancel::before, .studio #hpClose::before {
   content: ""; width: 16px; height: 16px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center / contain no-repeat;
@@ -1341,3 +1341,5 @@ body:has(.studio) .onb :is(p, label, legend, .onb-chip) { word-break: keep-all; 
 .run-ed .re-bay > [data-selfr] { margin-top: 8px; }
 #insp .site-form .cab-num { margin: 0; }
 #insp .site-form .cab-num input { display: block; }
+/* 하우니와 설계하기: 닫기는 왼쪽 판 머리 X 하나 (대화창 X는 휴대폰 '하우니' 보기에서만, 눌러도 모드 전체가 닫힌다) */
+.studio.hd-on:not(.hd-chat) #botClose { display: none; }
