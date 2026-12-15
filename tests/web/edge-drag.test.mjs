@@ -35,8 +35,12 @@ test("벽 고치기를 끄면 테두리 손잡이도 없앤다", () => {
   assert.match(set, /viewer\.setEdgeFrame\?\.\(null\)/);
 });
 
-test("3D 벽 고치기 카드는 슬라이더를 숨기고 mm 칸만 (평면도에서는 슬라이더 그대로)", () => {
+test("벽 고치기·창·문 카드에 슬라이더가 안 보인다 (옮기기 막대까지, mm 칸만)", () => {
   const css = fs.readFileSync(new URL("../../apps/web/studio.css", import.meta.url), "utf8");
-  assert.match(css, /\.wm\.edge3d \.ws-ends, \.wm\.edge3d \.ws-row input\[type="range"\] \{ display: none; \}/);
-  assert.match(src, /const in3d = studio\.dataset\.view !== "plan"/);
+  assert.match(css, /\.wm\.edge3d \.ws-ends, \.wm\.edge3d \.ws-row input\[type="range"\], \.wm\.edge3d \.wm-range \{ display: none; \}/);
+  assert.match(src, /box\.innerHTML = `<div class="wm edge3d \$\{opk \? "opk" : "wallk"\}">/);
+});
+
+test("창·문 모드는 고른 창·문에만 테두리 손잡이, 벽 고치기는 벽 테두리", () => {
+  assert.match(src, /if \(!opk \|\| wsSel\) viewer\.setEdgeFrame\?\.\(wsSel \? \{/);
 });

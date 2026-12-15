@@ -45,8 +45,8 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
 
   // ---- 평면도에서 문·창·벽 ----
   const opOf = async (id) => (await getRoom()).openings.find((o) => o.opening_id === id);
-  const wallFix = () => page.getAttribute("#wallFixBtn", "aria-pressed");
-  // 창·문은 벽 고치기에서만 고친다 (지예 12-15). 평소에는 눌러도 끌어도 그대로
+  const wallFix = () => page.getAttribute("#wallFixBtn", "aria-pressed"), opFix = () => page.getAttribute("#opFixBtn", "aria-pressed");
+  // 벽은 '벽 고치기', 창·문은 '창·문' 모드에서만 고친다 (지예 12-15). 평소에는 눌러도 끌어도 그대로
   await page.mouse.click(...(await at2(c))); await page.waitForTimeout(600);
   check("평면도: 평소에 창을 눌러도 고르지 않는다", !(await page.locator(`#plan [data-op].sel`).count()) && !(await page.locator("#wmGo").count()));
   await drag(await at2(c), await at2([c[0] + 0.5 * (wall.end[0] - wall.start[0]) / L, c[1] + 0.5 * (wall.end[1] - wall.start[1]) / L])); await page.waitForTimeout(3000);
@@ -59,9 +59,13 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
   check("벽 고치기: 평면도로 바꿔도 벽 고치기가 켜져 있다", (await wallFix()) === "true");
   await page.mouse.click(...(await at2(c))); await page.waitForTimeout(600);
   check("벽 고치기: 평면도에서 창을 누르면 그 창이 달린 벽이 골라진다", (await page.locator("#wmGo").count()) === 1 && (await page.locator(`#plan .wall.sel[data-wall="${wall.wall_id}"]`).count()) === 1);
-  check("벽 고치기: 누른 창도 같이 골라진다", (await page.locator(`#plan [data-op="${win.opening_id}"].sel`).count()) === 1 && (await page.locator("#wmOpGone").count()) === 1);
+  check("벽 고치기: 창을 눌러도 창은 고르지 않는다 (창·문은 '창·문' 모드)", !(await page.locator(`#plan [data-op].sel`).count()) && !(await page.locator("#wmOpGone").count()));
+  await page.click("#opFixBtn"); await page.waitForTimeout(600);
+  check("창·문: 벽 고치기에서 바로 바뀐다", (await opFix()) === "true" && (await wallFix()) === "false");
+  await page.mouse.click(...(await at2(c))); await page.waitForTimeout(600);
+  check("창·문: 평면도에서 창을 누르면 그 창이 골라진다", (await page.locator(`#plan [data-op="${win.opening_id}"].sel`).count()) === 1 && (await page.locator("#wmOpGone").count()) === 1 && !(await page.locator("#wmGo").isVisible()));
   await drag(await at2(c), await at2([c[0] + 0.5 * (wall.end[0] - wall.start[0]) / L, c[1] + 0.5 * (wall.end[1] - wall.start[1]) / L])); await page.waitForTimeout(9000);
-  check("벽 고치기: 평면도에서 창을 끌면 벽을 따라 옮겨진다", Math.abs((await opOf(win.opening_id)).offset_m - win.offset_m - 0.5) < 0.03, `${win.offset_m} → ${(await opOf(win.opening_id)).offset_m}`);
+  check("창·문: 평면도에서 창을 끌면 벽을 따라 옮겨진다", Math.abs((await opOf(win.opening_id)).offset_m - win.offset_m - 0.5) < 0.03, `${win.offset_m} → ${(await opOf(win.opening_id)).offset_m}`);
   const c2 = await opOf(win.opening_id).then((o) => { const k = (o.offset_m + o.width_m / 2) / L; return [wall.start[0] + (wall.end[0] - wall.start[0]) * k, wall.start[1] + (wall.end[1] - wall.start[1]) * k]; });
   await shot("6-plan-wall");
   await page.keyboard.press("Escape"); await page.waitForTimeout(500);
@@ -96,7 +100,7 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
 
   // ---- 창 없애기 · 되돌리기 ----
   const hiddenOps = async () => (await req(`/api/projects/${pid}`)).scene_state.hidden_openings || [];
-  if ((await wallFix()) !== "true") await page.click("#wallFixBtn");
+  if ((await opFix()) !== "true") await page.click("#opFixBtn");
   await page.mouse.click(...(await at2(c2))); await page.waitForTimeout(500);
   await page.click("#wmOpGone", { timeout: 2000 }).catch((e) => console.log(String(e).slice(0, 900))); await page.waitForTimeout(2500);
   check("평면도: 고른 창을 없앤다", (await hiddenOps()).includes(win.opening_id));
