@@ -44,7 +44,9 @@ export function moveStops(w, walls) {
     const mid = [(x.start[0] + x.end[0]) / 2, (x.start[1] + x.end[1]) / 2];
     const d = (mid[0] - w.start[0]) * n[0] + (mid[1] - w.start[1]) * n[1];
     const gap = ((w.thickness_m || 0.1) + (x.thickness_m || 0.1)) / 2;
-    out.push({ d, kind: "line", wall_id: x.wall_id }, { d: d - Math.sign(d) * gap, kind: "face", wall_id: x.wall_id });
+    out.push({ d, kind: "line", wall_id: x.wall_id });
+    // 바깥벽(새시) 면에 붙으면 합치지 못해 새시가 그대로 남았다 (지예 12-15). 바깥벽은 줄에서만 멈춘다 (서버 move_wall도 면 앞이면 줄로)
+    if (!isOuterWall(w, x, d, walls)) out.push({ d: d - Math.sign(d) * gap, kind: "face", wall_id: x.wall_id });
   }
   return out;
 }
