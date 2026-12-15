@@ -803,7 +803,7 @@ export async function customer(pid) {
     snap: (h, xz, yaw) => {
       if (h.kind !== "placement") return null;
       const x = project?.scene_state.placements.find((q) => q.placement_id === h.id);
-      return x ? snapAt(x.sku, x.size_m, xz, yaw ?? x.yaw_rad, x.placement_id, !!h.turned || turnedIds.has(x.placement_id)) : null;
+      return x ? snapAt(x.sku, x.size_m, xz, yaw ?? x.yaw_rad, x.placement_id) : null;
     },
     onHoldClick: () => putDown(),
     onDragMove: (id, c, yaw) => {
@@ -850,7 +850,7 @@ export async function customer(pid) {
       viewer.setPlacements(project.scene_state.placements, selPl);
     },
     onStretchEnd: (base, r, axis = "w") => stretchSave(base, r, axis),
-    onRingEnd: (it) => { drag3d = null; markTurned(it); savePose(it); },
+    onRingEnd: (it) => { drag3d = null; savePose(it); },
   }, { viewTurn: () => project && room ? viewTurnDeg(project, room) : 0 });
   if (viewer.planOnly) {
     studio.dataset.renderer = "plan";
@@ -985,10 +985,8 @@ export async function customer(pid) {
     const sl = slotAt(sku, size, xz, skipId);
     return { slot: !!sl && Math.hypot(sl.xz[0] - xz[0], sl.xz[1] - xz[1]) < 2e-3 && Math.abs(Math.atan2(Math.sin(sl.yaw - yaw), Math.cos(sl.yaw - yaw))) < 1e-3 };
   };
-  // 직접 돌린 제품·가구: 벽에 붙을 때 방향을 다시 돌려놓지 않는다 (팀원 의견: 붙일 때 멋대로 가로로 돌아가서 불편)
-  const turnedIds = new Set(Array.isArray(saved.turned) ? saved.turned : []);
-  const markTurned = (it) => { if (it?.kind !== "placement" || turnedIds.has(it.id)) return; turnedIds.add(it.id); saveUiState(pid, { turned: [...turnedIds].slice(-200) }); };
-  const snapAt = (sku, size, xz, yaw, skipId = null, keepYaw = false) => {
+  // 벽에 붙으면 어떻게 돌려 두었든 등이 벽에 닿는다 (12-15 지예). 다른 방향은 붙인 뒤 회전으로
+  const snapAt = (sku, size, xz, yaw, skipId = null) => {
     if (!size || !room || !project || !snappable(sku)) return null;
     const sl = slotAt(sku, size, xz, skipId);
     if (sl) return { xz: sl.xz, yaw: sl.yaw, wall: true, slot: true, carve: sl.carve };
@@ -999,7 +997,7 @@ export async function customer(pid) {
       .map((q) => ({ xz: q.center_xz, yaw: q.yaw_rad, w: q.size_m[0], d: q.size_m[2], side: sideNeed(q.sku) }));
     const mid = walls.reduce((a, w) => [a[0] + (w.start[0] + w.end[0]) / 2 / walls.length, a[1] + (w.start[1] + w.end[1]) / 2 / walls.length], [0, 0]);
     const back = isDecor(sku) ? 0 : (prodOf(sku)?.clearance_mm?.back || 0) / 1000 + SNAP_MARGIN_M;
-    const r = snapPose({ xz, yaw, w: size[0], d: size[2], side: sideNeed(sku), backOff: back, keepYaw, ...(mountOf(sku) ? { reach: MOUNT_REACH_M, mustBack: true } : {}) }, walls, others, mid);
+    const r = snapPose({ xz, yaw, w: size[0], d: size[2], side: sideNeed(sku), backOff: back, ...(mountOf(sku) ? { reach: MOUNT_REACH_M } : {}) }, walls, others, mid);
     const sl2 = r.wall ? slotAt(sku, size, r.xz, skipId) : null; // 벽에 붙고 보니 장 줄 안이면 줄에 맞춘다
     if (sl2) return { xz: sl2.xz, yaw: sl2.yaw, wall: true, slot: true, carve: sl2.carve };
     return r.wall || r.side || r.yaw !== yaw ? r : null;
@@ -2334,7 +2332,7 @@ export async function customer(pid) {
   };
   // ---- 손에 든 물건이 마우스를 따라온다 (심즈 건축 모드처럼) ----
   // 자리는 서버를 기다리지 않고 바로 옮기고, 들어가는지 색만 서버 판정이 오면 바꾼다. 누르면 그 자리에 놓인다
-  let armedYaw = Math.PI / 2, armedVerdict = "unknown", lastHover = null, armedTurned = false;
+  let armedYaw = Math.PI / 2, armedVerdict = "unknown", lastHover = null;
   const armedSize = (sku) => {
     const d = isDecor(sku) ? decorOf(sku)?.size_mm : prodOf(sku)?.product_dims_mm;
     return d?.w && d?.h && d?.d ? [d.w / 1000, d.h / 1000, d.d / 1000] : null;
@@ -2382,7 +2380,7 @@ export async function customer(pid) {
       return;
     }
     const at = () => { // 벽·가전 옆에 가까우면 붙은 자리, 아니면 마우스 그대로
-      const sn = lastHover && snapAt(armed, size, lastHover, armedYaw, null, armedTurned);
+      const sn = lastHover && snapAt(armed, size, lastHover, armedYaw);
       return sn ? { xz: sn.xz, yaw: sn.yaw, snap: false, carve: sn.carve } : { xz: lastHover, yaw: armedYaw };
     };
     const a = at();
@@ -2398,7 +2396,7 @@ export async function customer(pid) {
   const arm = (sku) => {
     if (wallPicking) setWallPick(false);
     if (wallDraw) setWallDraw(false);
-    armed = sku; armedYaw = Math.PI / 2; armedVerdict = "unknown"; armedTurned = false; mode = "move";
+    armed = sku; armedYaw = Math.PI / 2; armedVerdict = "unknown"; mode = "move";
     selPl = null; selObj = null;
     syncMode(); setHint(); renderLib(); renderDecorLib(); renderInspector();
     if (lastHover && hovering) follow(lastHover);
@@ -2613,7 +2611,7 @@ export async function customer(pid) {
         const h = lastHang && lastHang.xz === p ? lastHang : hangPose(sku, armedSize(sku), null, null, p, null);
         await placeCab(sku, h ? { xz: h.xz, yaw: h.yaw } : { xz: p, yaw: yaw0 });
       } else {
-        const sn = snapAt(sku, armedSize(sku), p, yaw0, null, armed === sku && armedTurned);
+        const sn = snapAt(sku, armedSize(sku), p, yaw0);
         await placeCab(sku, sn ? { xz: sn.xz, yaw: sn.yaw } : { xz: p, yaw: yaw0 });
       }
       return;
@@ -2629,7 +2627,7 @@ export async function customer(pid) {
       await refresh(true);
       return;
     }
-    const sn = snapAt(sku, armedSize(sku), p, yaw0, null, armed === sku && armedTurned); // 미리 보기에서 붙어 있던 그 자리에 놓는다
+    const sn = snapAt(sku, armedSize(sku), p, yaw0); // 미리 보기에서 붙어 있던 그 자리에 놓는다
     showGaps(null);
     // 붙은 자리든 아니든 미리 보기에 보이던 자리 그대로 놓는다 (서버가 다시 벽에 붙이면 본 자리와 달라진다)
     const r = await post(`/api/projects/${pid}/placements`, sn ? { sku, center_xz: sn.xz, yaw_rad: sn.yaw, snap: false, slot: !!sn.slot } : { sku, center_xz: p, yaw_rad: yaw0, snap: false });
@@ -2640,7 +2638,6 @@ export async function customer(pid) {
       return;
     }
     remember(withSlot({ kind: "remove", id: r.placement.placement_id }, r));
-    if (armed === sku && armedTurned) markTurned({ kind: "placement", id: r.placement.placement_id }); // 돌려서 놓은 것도 그 방향을 지킨다
     selPl = r.placement.placement_id; selObj = null; armed = null; ghost(null); setTab("sel");
     toast(`${nameOf(sku)}: ${LABEL[r.placement.verdict]}`);
     setHint(); renderLib();
@@ -3002,7 +2999,6 @@ export async function customer(pid) {
     const it = viewer.dropHold(); setHint(); lastBlock = null;
     const set = it?.group && moveSet(it.id);
     if (set) { saveGroupMove(set, [it.xz[0] - it.start[0], it.xz[1] - it.start[1]]); return; }
-    if (it?.turned) markTurned(it);
     const mate = it?.kind === "placement" && pairOf(it.id);
     if (mate) { // 같이 든 하부장(또는 정수기)도 저장 응답 전에 그 자리로 (서버도 같은 만큼 옮긴다)
       const a = plOf(it.id), b = plOf(mate);
@@ -3087,7 +3083,6 @@ export async function customer(pid) {
       if(!poseFitsFloor(next)){blockNote('__floor__',null);return;}
       pendingKey = next;
     }
-    if (dyaw) markTurned(it);
     // 저장은 손을 뗀 뒤 한 번에, 3D는 누를 때마다 바로 (전에는 0.35초 + 저장이 끝나야 움직였다)
     const k = pendingKey;
     if (k.kind === "placement") viewer.setPlacements(project.scene_state.placements.map((q) => (q.placement_id === k.id ? { ...q, center_xz: [...k.xz], yaw_rad: k.yaw, ...(k.baseY !== undefined ? { base_m: Math.max(0, k.baseY) } : {}) } : q)), selPl);
@@ -3151,7 +3146,6 @@ export async function customer(pid) {
     if (armed && hangs(armed) && (k === "r" || k === "." || k === ",")) { e.preventDefault(); return; } // 벽걸이는 벽 방향 그대로
     if (armed && (k === "r" || k === "." || k === ",")) { // 들고 있는 물건 돌리기
       armedYaw += (k === "," || e.shiftKey ? -1 : 1) * (e.altKey ? ROT_FINE : ROT_STEP);
-      armedTurned = true; // 직접 돌린 방향은 벽이 다시 돌려놓지 않는다
       if (lastHover && hovering) follow(lastHover);
       e.preventDefault(); return;
     }
@@ -3288,13 +3282,13 @@ export async function customer(pid) {
     const result=moveThrough([body],d,d,catalogObstacles(s.sku),wallLines(room.walls,ss.hidden_walls || [],ss.placements),{search:s.surface?.kind!=='wall',floors:floorsFrom(room)});
     return [from[0]+result.delta[0],from[1]+result.delta[1]];
   };
-  const snapCatalog = (to,yaw) => {
-    const s=catalogDraft?.state();if(!s || s.surface)return to;
+  const snapCatalog = (to,yaw) => { // 붙는 자리 {xz, yaw} (벽이면 등이 벽을 보게 돈다). 없으면 null
+    const s=catalogDraft?.state();if(!s || s.surface)return null;
     const walls=standingWalls().map(w=>({start:w.start,end:w.end,t:w.thickness_m || .1}));
     const others=project.scene_state.placements.filter(p=>p.size_m).map(p=>({xz:p.center_xz,yaw:p.yaw_rad,w:p.size_m[0],d:p.size_m[2]}));
     const reach=mountOf(s.sku)?MOUNT_REACH_M:.06; // 벽에 붙여 설치하는 제품은 놓인 제품 끌기처럼 멀리서도 벽으로
-    const r=snapPose({xz:to,yaw,w:s.size_m[0],d:s.size_m[2],reach,keepYaw:true,...(mountOf(s.sku)?{mustBack:true}:{})},walls,others,to);
-    return Math.abs(r.yaw-yaw)<1e-6 && Math.hypot(r.xz[0]-to[0],r.xz[1]-to[1])<=reach+.02 ? r.xz : to;
+    const r=snapPose({xz:to,yaw,w:s.size_m[0],d:s.size_m[2],reach},walls,others,to);
+    return r.wall || (Math.abs(r.yaw-yaw)<1e-6 && Math.hypot(r.xz[0]-to[0],r.xz[1]-to[1])<=reach+.02) ? {xz:r.xz,yaw:r.yaw} : null;
   };
   let catalogStart=0;
   const beginCatalogPlacement = async (sku,size_override=null) => {
@@ -3332,7 +3326,8 @@ export async function customer(pid) {
     const checked=s.checked,reasons=checked?.reasons || [],reason=s.moved?(reasons.find(r=>r.verdict==='no_fit') || reasons.find(r=>r.verdict==='conditional' || r.verdict==='unknown'))?.label:null;
     const status=s.error || (s.auto?spotText(s.auto.area,s.auto.how):null) || geometry.label || (needs?`${label} 설치면을 선택해 주세요`:checked?.verdict==='no_fit'?'이 위치에는 배치할 수 없어요':checked&&checked.verdict!=='fit'?'설치 확인 필요':s.moved?'위치를 정한 뒤 설치 조건을 함께 확인해요':'원하는 위치로 옮겨 주세요');
     actBar.hidden=false;actBar.classList.remove('sizing','colouring','dooring');
-    actBar.innerHTML=`<span class="act-tag">${esc(nameOf(s.sku))} 미리보기</span><span style="font-size:12px">${esc(status)}${reason?' · '+esc(reason):''}</span>
+    // 어디에 어떻게 놓을지가 먼저 읽히게: 위 줄은 자리 한 줄(굵게), 아래는 제품 이름
+    actBar.innerHTML=`<span class="draft-info"><b class="draft-status">${esc(status)}${reason?' · '+esc(reason):''}</b><span class="draft-name">${esc(nameOf(s.sku))}</span></span>
       <button class="ghost small" id="draftRotate" ${s.saving?'disabled':''}>회전</button>
       ${s.requiredSurface && s.requiredSurface!=='wall'?`<button class="ghost small" id="draftSurface" ${s.saving?'disabled':''}>${esc(label)} 선택</button>`:''}
       <button class="ghost small" id="draftAlign" ${s.saving?'disabled':''}>벽에 붙이기</button>
@@ -3347,8 +3342,11 @@ export async function customer(pid) {
         const h=hangPose(s.sku,s.size_m,null,null,s.pose.center_xz,s.surface?s.base_m:null);
         if(h)updateCatalog({center_xz:h.xz,yaw_rad:h.yaw,base_m:h.base,surface:{kind:'wall',id:h.wall}});else toast('이 제품을 걸 수 있는 벽이 없어요');return;
       }
-      const sn=snapAt(s.sku,s.size_m,s.pose.center_xz,s.pose.yaw_rad,null,false);
-      if(sn?.wall)updateCatalog({center_xz:sn.xz,yaw_rad:sn.yaw});else toast('가까운 벽으로 옮긴 뒤 벽에 붙이기를 눌러 주세요');
+      // 놓인 제품의 '벽에 붙이기'와 같은 자리로 (서버가 가까운 벽을 찾는다. 화면의 끌기 붙임은 20 cm 안만 봐서 '옮긴 뒤 누르라'고만 했다)
+      const at=s.token;
+      post(`/api/projects/${pid}/align-spot`,{sku:s.sku,center_xz:s.pose.center_xz,yaw_rad:s.pose.yaw_rad,...(s.size_override?{size_m:s.size_override}:{})})
+        .then(r=>{if(catalogDraft.state()?.token!==at)return;if(r?.found)updateCatalog({center_xz:r.pose.center_xz,yaw_rad:r.pose.yaw_rad});else toast('이 집에서 붙일 벽 자리를 못 찾았어요',true);})
+        .catch(e=>toast(e.message,true));
     };
     document.getElementById('draftConfirm').onclick=()=>catalogDraft.confirm().catch(e=>toast(e.message,true));
     fitBadge.hidden=true;showRing(null);

@@ -2690,16 +2690,42 @@ class Service(RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin
         room, p = self.get_room(pid), self.get_project(pid)
         x = self._find_placement(p, placement_id)
         prod = self._item(x["sku"], x.get("size_m"))
-        snapped = self._pose(room, prod, x["center_xz"], x["yaw_rad"], True, p)
-        if snapped.wall_id and self._judge(room, p, prod, snapped, placement_id).verdict.value != "no_fit":
-            return self.move_placement(pid, placement_id, list(snapped.center_xz), snapped.yaw_rad, snap=True)
-        near = self._near_wall_spot(room, p, prod, tuple(x["center_xz"]), placement_id)
-        if near:  # 멀리 떨어져 있어도 가장 가까운 벽으로 곧장 간다 (집 반대편의 '좋은 자리'로 보내지 않는다)
-            return self.move_placement(pid, placement_id, list(near.center_xz), near.yaw_rad, snap=True)
-        r = self._spot(room, p, prod, placement_id)
-        if r is None:
+        to = self._align_target(room, p, prod, x["center_xz"], x["yaw_rad"], placement_id)
+        if to is None:
             raise Invalid("이 집에서 들어가는 자리를 못 찾았어요. 가구를 치우거나 다른 크기를 골라 보세요")
-        return self.move_placement(pid, placement_id, list(r.pose.center_xz), r.pose.yaw_rad, snap=True)
+        return self.move_placement(pid, placement_id, list(to.center_xz), to.yaw_rad, snap=True)
+
+    def _align_target(self, room: Room, p: dict, prod: Product, at, yaw: float, exclude: str) -> Pose | None:
+        """벽에 붙이기로 갈 자리: 붙는 벽이 있으면 그 벽, 아니면 가장 가까운 벽, 그것도 안 되면 가장 잘 들어가는 자리."""
+        snapped = self._pose(room, prod, at, yaw, True, p)
+        if snapped.wall_id and self._judge(room, p, prod, snapped, exclude).verdict.value != "no_fit":
+            return snapped
+        near = self._near_wall_spot(room, p, prod, tuple(at), exclude)
+        if near:  # 멀리 떨어져 있어도 가장 가까운 벽으로 곧장 간다 (집 반대편의 '좋은 자리'로 보내지 않는다)
+            return near
+        r = self._spot(room, p, prod, exclude)
+        return r.pose if r else None
+
+    def align_spot(self, pid: str, sku: str, center_xz, yaw_rad: float, size_m=None) -> dict:
+        """배치 미리보기의 '벽에 붙이기': 놓인 제품의 auto_align이 옮길 자리를 저장 없이 (move_placement와 같은 순서로 다듬는다)."""
+        prod, room, p = self._item(sku, size_m), self.get_room(pid), self.get_project(pid)
+        d = prod.product_dims_mm
+        q = self._scratch(p)
+        x = {"placement_id": "preview", "sku": sku, "center_xz": list(center_xz), "yaw_rad": float(yaw_rad),
+             "size_m": [d.w / 1000, d.h / 1000, d.d / 1000]}
+        q["scene_state"]["placements"].append(x)
+        to = self._align_target(room, q, prod, x["center_xz"], x["yaw_rad"], "preview")
+        if to is None:
+            return {"found": False}
+        pose = self._settle(room, q, prod, self._pose(room, prod, to.center_xz, to.yaw_rad, True, q), "preview")
+        at, blocked = self._sweep_move(room, q, x, pose.center_xz, pose.yaw_rad, end_only=False, floor_only=can_sit(prod))
+        if blocked:
+            pose = Pose(at, pose.yaw_rad, None)
+        if bay := self._slot(room, q, prod, pose, "preview"):
+            pose = bay.pose
+        j = self._judge(room, q, prod, pose, "preview")
+        return {"found": True, "pose": {"center_xz": list(pose.center_xz), "yaw_rad": pose.yaw_rad, "wall_id": pose.wall_id},
+                "verdict": j.verdict.value, "reasons": j.reasons}
 
     ALIGN_SLIDE_M = 1.5  # 곧장 간 자리가 막혔으면 그 벽을 따라 이만큼까지 옆으로 비켜 본다
 
