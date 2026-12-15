@@ -1155,7 +1155,9 @@ body:has(.studio) .onb :is(p, label, legend, .onb-chip) { word-break: keep-all; 
    판마다 따로 맞추지 않고 여기 한 곳에서 잡는다. */
 .small { min-height: 36px; }
 .act-bar.near:not(.sizing) .act, .vbtn, .time-bar .tb-end,
-:is(.benefit-badge, .benefit-chip) { font-size: 12px; }
+:is(.benefit-badge, .benefit-chip), .bn-tag, .bn-card, .bn-check,
+.bn-total :is(.bn-row small, .bn-note, .bn-multi > small, li small, li a, .bn-multi .bn-warn) { font-size: 12px; }
+.cab-num, .cab-num i, .re-sel, .re-badge, .re-app small, .re-issues li :is(b, small), .re-results li small { font-size: 12px; }
 .studio .canvas .minimap :is(.mini-grow, .pip-swap) { min-height: 36px; padding: 0 12px; font-size: 12px; }
 /* 색 동그라미는 보이는 크기 그대로, 누르는 칸만 넓게 (마우스도) */
 .lib .vsw { position: relative; }
@@ -1184,6 +1186,7 @@ body:has(.studio) .onb :is(p, label, legend, .onb-chip) { word-break: keep-all; 
   .icon-btn.sm, .bot-x, .bot-hint .bot-x { min-width: 44px; min-height: 44px; }
   .time-bar input[type="range"] { min-height: 44px; }
   .studio .re-headbtn #reCancel, .studio #hpClose { width: 44px; height: 44px; min-height: 44px; }
+  .studio.hd-on .run-ed .pfl-step > button.ghost { min-height: 44px; }
   /* 우리 집 맞추기 카드가 떠 있는 동안 하우니 동그라미가 '나중에'를 가리지 않게 숨긴다 */
   body:has(.setup-guide) .bot:not(.open) { display: none; }
 }
