@@ -677,6 +677,8 @@ html body .onb:not(.comparison-brief) .onb-card { border: 1px solid var(--line);
     box-shadow: 0 -8px 24px -16px rgba(18, 14, 12, .35); animation: none;
   }
   .studio.app:not(.hd-on):not(.run-on):not(.walking) .bot.open :is(.bot-btn, .bot-hint) { display: none !important; }
+/* 휴대폰: 고른 것의 도구 막대가 열려 있으면 하우니 팁을 숨긴다 (막대 단추 이름을 가림) */
+.studio.app:has(#actBar:not([hidden])) .bot-hint { display: none !important; }
   /* 주문서는 맨 위 막대 아래 화면 전체 (신청서라 3D 대신 한 화면) */
   .studio.app:not(.hd-on):not(.run-on):not(.walking) .order-sheet { top: var(--topbar); left: 0; right: 0; bottom: 0; inset: var(--topbar) 0 0 0; border: 0; border-radius: 0; box-shadow: none; padding: 16px; }
   .studio.app:not(.hd-on):not(.run-on):not(.walking) .order-sheet :is(button, .btn, select):not(.linklike):not(.link) { min-height: 44px; }
