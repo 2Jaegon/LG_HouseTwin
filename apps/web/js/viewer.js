@@ -1761,8 +1761,9 @@ export function makeViewer(el, handlers = {}) {
       if(catalogDrag.moved){
         const base=catalogPreview.base_m || 0,p=planePoint(e,base);
         if(p){
-          const wanted=[p[0]+catalogDrag.grab[0],p[1]+catalogDrag.grab[1]],yaw=catalogPreview.pose.yaw_rad;
-          const target=e.altKey?wanted:handlers.previewSnap?.(wanted,yaw) || wanted;
+          const wanted=[p[0]+catalogDrag.grab[0],p[1]+catalogDrag.grab[1]];
+          const sn=e.altKey?null:handlers.previewSnap?.(wanted,catalogPreview.pose.yaw_rad); // 벽에 붙는 자리는 방향도 준다 (등이 벽)
+          const target=sn?.xz || wanted,yaw=sn?.yaw ?? catalogPreview.pose.yaw_rad;
           const at=handlers.previewBlock?.(catalogPreview.pose.center_xz,target,yaw,base) || target;
           handlers.onPreviewMove?.({center_xz:at,yaw_rad:yaw,base_m:base},wanted);
         }
