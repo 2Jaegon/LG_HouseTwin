@@ -45,8 +45,12 @@ export function labelAt(poly) {
   return best ? [(best[0] + best[1]) / 2, c[1]] : c;
 }
 
-/** 점을 찍는 중인 영역: 첫 점 가까이(tol m)를 누르면 닫는다. 꼭짓점 3개 이상일 때만 */
-export const closesAt = (pts, at, tol = 0.3) => pts.length >= 3 && Math.hypot(at[0] - pts[0][0], at[1] - pts[0][1]) <= tol;
+/** 점을 찍는 중인 영역: 첫 점 가까이(tol m)나 마지막 점 바로 위(lastTol m)를 다시 누르면 닫는다. 꼭짓점 3개 이상일 때만 */
+export const closesAt = (pts, at, tol = 0.3, lastTol = 0) => {
+  if (pts.length < 3) return false;
+  const near = (p, t) => Math.hypot(at[0] - p[0], at[1] - p[1]) <= t;
+  return near(pts[0], tol) || near(pts[pts.length - 1], lastTol);
+};
 
 /** 영역 꼭짓점 찍기 도움. p = 누른 자리 [x, y] m. 먼저 맞는 것 하나:
  *  벽 끝·다른 영역 꼭짓점(end) > 앞 점·첫 점과 수평·수직(align, 안내선 guides) > 벽 위(line) > 10 cm 격자(grid).
