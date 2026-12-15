@@ -107,22 +107,26 @@ export function candidateDesignSpec(fs,candidate){
  if(fs.design_profile_id)spec.design_profile_id=fs.design_profile_id;
  return spec;
 }
+export function applianceChoiceMode(choice){
+ if(choice?.action==='appliances')return choice.mode==='manual'?'manual':'recommend';
+ return choice?.say==='새 가전을 추천해 줘'?'recommend':null;
+}
 export function areaChatQuestion(summary){
  if(!summary?.zone_id)return '어느 공간을 꾸밀까요?';
- if(summary.zone_purpose==='kitchen'&&!summary.no_appliances&&['recommend','manual'].includes(summary.appliance_mode))return summary.skus?.length?`선택한 가전 ${summary.skus.length}대 · 더 추가하거나 배치안을 볼까요?`:'추천·선택에서 가전을 골라 주세요.';
+ if(summary.zone_purpose==='kitchen'&&!summary.no_appliances&&['recommend','manual'].includes(summary.appliance_mode))return `${zoneName({name:summary.zone_name,purpose:summary.zone_purpose})}에 놓을 가전을 골라보세요`;
  if(summary.asked==='priority'&&!summary.priority)return '수납과 동선 중 어느 쪽이 더 중요해요?';
  if(summary.asked==='finish'&&!summary.finish?.length)return '이 영역의 색·마감은 어떻게 할까요?';
  if(summary.zone_purpose==='kitchen')return summary.no_appliances||summary.skus?.length||summary.existing?'가구·마감은 어떻게 바꿀까요?':'어떤 가전을 쓰실래요?';
  return summary.interests?.length?'더 바꾸고 싶은 항목이 있나요?':'무엇을 바꾸고 싶으세요?';
 }
 export function areaChatChoices(summary){
- if(summary?.zone_purpose==='kitchen'&&!summary.no_appliances&&['recommend','manual'].includes(summary.appliance_mode))return [{label:'추천·선택 열기',action:'appliances',mode:'recommend'},{label:'카탈로그에서 직접 고르기',action:'appliances',mode:'manual'},...(summary.skus?.length?[{label:'배치안 보기',say:'미리보기 만들어줘'}]:[])];
+ if(summary?.zone_purpose==='kitchen'&&!summary.no_appliances&&['recommend','manual'].includes(summary.appliance_mode))return [{label:'추천 목록 보기',action:'appliances',mode:'recommend'},{label:'직접 모델 고르기',action:'appliances',mode:'manual'},...(summary.skus?.length?[{label:'배치안 보기',say:'미리보기 만들어줘'}]:[])];
  if(summary.asked==='priority'&&!summary.priority)return [{label:'수납',say:'수납이 더 중요해요'},{label:'동선',say:'동선이 더 중요해요'},{label:'나중에',say:'나중에 확인할게요'}];
  if(summary.asked==='finish'&&!summary.finish?.length)return [{label:'왼쪽에서 마감 고르기',action:'finishes'},{label:'현재 마감 유지',say:'마감은 나중에 확인할게요'}];
  const p=summary?.zone_purpose;
  if(p==='kitchen'&&(summary.no_appliances||summary.existing)&&!summary.skus?.length)return [{label:'가구 고르기',action:'browse',tab:'builtin'},{label:'마감 선택',action:'finishes'}];
- if(p==='kitchen'&&summary.skus?.length)return [{label:'가전 더 추가',say:'새 가전을 추천해 줘'},{label:'배치안 보기',say:'미리보기 만들어줘'},{label:'마감 선택',action:'finishes'}];
- if(p==='kitchen')return [{label:'기존 가전 유지',say:'기존 가전을 유지할게요'},{label:'새 가전 추가',say:'새 가전을 추천해 줘'},{label:'가전 없이 가구·마감만',say:'가전 없이 가구와 마감만 바꿀게요'}];
+ if(p==='kitchen'&&summary.skus?.length)return [{label:'가전 더 추가',action:'appliances',mode:'recommend'},{label:'배치안 보기',say:'미리보기 만들어줘'},{label:'마감 선택',action:'finishes'}];
+ if(p==='kitchen')return [{label:'기존 가전 유지',say:'기존 가전을 유지할게요'},{label:'새 가전 추가',action:'appliances',mode:'recommend'},{label:'가전 없이 가구·마감만',say:'가전 없이 가구와 마감만 바꿀게요'}];
  const items=p==='living'?[['TV장','TV장을 추가할게요'],['소파','소파를 보고 싶어요'],['수납','수납을 추가할게요'],['조명·마감','조명과 마감을 바꿀게요']]:['bedroom','room','study'].includes(p)?[['침대','침대를 보고 싶어요'],['책상','책상을 추가할게요'],['옷장·수납','옷장과 수납을 보고 싶어요'],['마감','마감을 바꿀게요']]:[['수납','수납을 보고 싶어요'],['조명','조명을 보고 싶어요'],['마감','마감을 바꿀게요']];
  return items.map(([label,say])=>({label,say}));
 }

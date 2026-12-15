@@ -29,8 +29,8 @@ test('식기세척기를 요청하면 이전에 본 냉장고보다 먼저 표�
 });
 test('요청 실패·빈 추천·로딩은 구분하고 선택을 지우지 않는다',async()=>{
  const f=fresh();f.pickMode='recommend';f.skus=['R'];await loadRecommendations(f,async()=>{throw Error('연결 실패');},'p');
- const error=draft.designAppsHtml(f,h);assert.match(error,/연결 실패/);assert.match(error,/data-pf-recommendations-retry/);assert.doesNotMatch(error,/추천할 모델을 찾지 못/);assert.match(error,/카탈로그에서 직접 고르기/);assert.deepEqual(f.skus,['R']);
- await loadRecommendations(f,async()=>({recommendations:[],planning_context:{}}),'p',{force:true});const empty=draft.designAppsHtml(f,h);assert.match(empty,/추천할 모델을 찾지 못/);assert.doesNotMatch(empty,/연결 실패/);assert.match(empty,/카탈로그에서 직접 고르기/);
+ const error=draft.designAppsHtml(f,h);assert.match(error,/연결 실패/);assert.match(error,/data-pf-recommendations-retry/);assert.doesNotMatch(error,/추천할 모델을 찾지 못/);assert.match(error,/직접 모델 고르기/);assert.deepEqual(f.skus,['R']);
+ await loadRecommendations(f,async()=>({recommendations:[],planning_context:{}}),'p',{force:true});const empty=draft.designAppsHtml(f,h);assert.match(empty,/추천할 모델을 찾지 못/);assert.doesNotMatch(empty,/연결 실패/);assert.match(empty,/직접 모델 고르기/);
  f.recommendationsLoading=true;assert.doesNotMatch(draft.designAppsHtml(f,h),/추천할 모델을 찾지 못/);
 });
 test('같은 요청과 중복 추천 행은 선택 가전·추천 목록을 중복시키지 않는다',async()=>{
@@ -94,7 +94,6 @@ test('과거 안내의 새 가전 추가도 AI 재전송 없이 목록만 열고
  const f=fresh(),button={dataset:{hdSay:'0'}};let calls=0,opened=0,removed=0,messages=0;
  const wait={innerHTML:'',querySelectorAll:()=>[button],querySelector:()=>({remove(){removed++;}})};
  const editor={hauni:()=>true,draftRev:()=>0,regionToken:()=>f.zone.zone_id,designSummary:()=>draft.designSummary(f),applyPatch:()=>({kept:[],actions:[]}),asked(){}};
- const mode=choice=>choice.action==='appliances'?choice.mode:choice.say==='새 가전을 추천해 줘'?'recommend':null;
  const e={pid:'p',botForm:{dataset:{}},bot:{classList:{add(){},remove(){}}},say:()=>{messages++;return wait;},esc:String,DOTS:'...',document:{getElementById:()=>null},runEd:editor,syncHauniPrompt(){},kit:{active:()=>false},post:async()=>{calls++;return {type:'design_draft',message:'이전 안내',patch:{},ask:{key:'appliances',choices:[{label:'새 가전 추가',say:'새 가전을 추천해 줘'}]}};},zones:[],botLog:{scrollTop:0,scrollHeight:0},toast(){},applianceChoiceMode:areas.applianceChoiceMode,showHauniAppliances(){opened++;}};
  await actual('remodel','ask',e)('좋아');const history=wait.innerHTML;const count=messages;
  button.onclick();button.onclick();await new Promise(r=>setImmediate(r));assert.equal(calls,1);assert.equal(opened,2);assert.equal(removed,0);assert.equal(messages,count);assert.equal(wait.innerHTML,history);
