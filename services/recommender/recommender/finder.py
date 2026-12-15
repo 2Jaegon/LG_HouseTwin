@@ -9,6 +9,7 @@
 """
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from typing import Callable, Optional
 
@@ -81,6 +82,7 @@ class Conditions:
     fits_only: bool = False
     sort: str = "recommended"         # recommended | size | price
     limit: Optional[int] = None
+    screen_inches: Optional[int] = None  # TV의 판매 규격(예: 65형), 본체나 설치 공간의 폭이 아니다
 
 
 def space_fit(p: Product, space: dict, cfg: FitConfig) -> Optional[dict]:
@@ -122,6 +124,8 @@ def _capacity(p: Product) -> Optional[float]:
 
 
 def _matches(p: Product, c: Conditions) -> bool:
+    if c.screen_inches is not None and _screen_class(p) != c.screen_inches:
+        return False
     if c.capacity_min is not None or c.capacity_max is not None:
         cap = _capacity(p)
         if cap is None or (c.capacity_min is not None and cap < c.capacity_min) or (c.capacity_max is not None and cap > c.capacity_max):
@@ -133,6 +137,23 @@ def _matches(p: Product, c: Conditions) -> bool:
                 or (c.price_max is not None and p.price_krw > c.price_max):
             return False
     return True
+
+
+def _screen_class(p: Product) -> Optional[int]:
+    """LG TV의 판매 규격. 예를 들어 65형은 카탈로그의 실제 화면 대각선이 163 cm이다."""
+    if p.category not in ("tv", "portable_tv"):
+        return None
+    named = re.search(r"(\d{2,3})\s*(?:형|인치)", p.name)
+    if named:
+        return int(named[1])
+    # 화면 크기가 이름에서 생략된 LG TV는 공식 모델 코드의 첫 숫자가 규격이다.
+    # 화면 cm 값과도 대조해, 크기 규칙이 다른 SKU에는 숫자만 보고 적용하지 않는다.
+    code = str(p.options.get("model_code") or p.sku)
+    model = re.match(r"(?:OLED)?(\d{2,3})(?=[A-Z])", code)
+    cm = p.options.get("screen_cm")
+    if model and isinstance(cm, (int, float)) and abs(cm - int(model[1]) * 2.54) <= 3:
+        return int(model[1])
+    return None
 
 
 def _buckets(values: list, buckets: list) -> list[dict]:
