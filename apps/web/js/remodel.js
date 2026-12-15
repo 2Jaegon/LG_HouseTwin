@@ -894,6 +894,8 @@ export async function customer(pid) {
     if (renderGuide()) return; // 첫 맞추기 안내가 떠 있으면 둘러보기 안내는 그 카드를 닫은 뒤에
     if (tourLater) { const t = tourLater; tourLater = null; setTimeout(t, 400); }
   };
+  // 다시 읽기는 한 번에 하나씩 차례로: 겹치면 늦게 끝난 옛 응답이 새 상태를 덮는다. MADE가 먼저 와도 쓸 수 있게 onMade보다 먼저 선언
+  let chain = Promise.resolve();
   // 만드는 중 화면이 닫히면 다시 읽어, 미뤄 둔 창(도면 맞추기 → 우리 집 질문 → 둘러보기)을 차례대로 연다
   const onMade = async () => {
     const fit = fitPending();
@@ -5842,9 +5844,7 @@ export async function customer(pid) {
   });
   document.querySelectorAll("[data-sim]").forEach((b) => (b.onclick = () => { const k = b.dataset.sim; if (simOn(k)) sims.delete(k); else sims.add(k); saveSims(); showSim(); }));
   let lastSceneKey = null;
-  // 다시 읽기는 한 번에 하나씩 차례로: 겹치면 늦게 끝난 옛 응답이 새 상태를 덮는다
-  let chain = Promise.resolve();
-  const refresh = (force = false) => {
+  const refresh = (force = false) => { // 차례(chain)는 위 onMade 앞에서 선언. 한 번에 하나씩 다시 읽는다
     if (force) document.dispatchEvent(new Event("lgb:changed")); // 저장 표시: 다음 자동 저장 전까지 '저장 안 된 변경'
     return (chain = chain.catch((e) => console.error("다시 읽기 실패", e)).then(() => load(force)));
   };
