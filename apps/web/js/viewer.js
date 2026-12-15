@@ -3302,7 +3302,7 @@ export function makeViewer(el, handlers = {}) {
       if (!walk) return null;
       euler.setFromQuaternion(cam.quaternion);
       return { pos: cam.position.toArray().map((v) => +v.toFixed(3)), yaw: +euler.y.toFixed(3), locked: plc.isLocked, gliding: !!walk.glide,
-        blocked: isBlocked([cam.position.x, cam.position.z], walk.world) };
+        blocked: isBlocked([cam.position.x, cam.position.z], walk.world), open: [...walk.open] };
     },
     /** 실제 해로 비춘다 (채광 API의 sun). null이면 기본 해. */
     /** 해 바꾸기. 기본은 부드럽게 이어서, instant면 바로 */

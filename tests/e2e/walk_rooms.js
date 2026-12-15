@@ -44,6 +44,8 @@ const check = (name, ok, info = "") => {
   check("가까이 가도 문은 닫혀 있고 못 지나간다", (await info()).pos[0] < 5, JSON.stringify((await info()).pos));
   await place(3.6, 1.45, -Math.PI / 2);
   await tapCentre();
+  await place(3.6, 1.45, -Math.PI / 2); // 마우스가 고정돼 있으면 누르러 옮긴 만큼 돌아가 있다
+  await wait(400);
   await shot("1b-door-open-tapped");
   await hold("KeyW", 2600);
   let p = (await info()).pos;
@@ -69,6 +71,7 @@ const check = (name, ok, info = "") => {
   await place(3.4, 4.65, -Math.PI / 2);
   await wait(300);
   await tapCentre();
+  await place(3.4, 4.65, -Math.PI / 2);
   await hold("KeyW", 900);
   await wait(900);
   await shot("4-lower-door");
