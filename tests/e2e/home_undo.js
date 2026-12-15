@@ -71,9 +71,7 @@ const clickAt = async (page, x, y) => { const [sx, sy] = await toScreen(page, x,
   await page.keyboard.press("Escape");
   await page.waitForSelector("#hpH", { timeout: 5000 });
   await page.fill("#hpH", "0.9");
-  await Promise.all([page.waitForResponse((r) => r.request().method() === "PATCH" && r.url().includes("/pins/")), page.locator("#hpH").blur()]); // 사람처럼 칸을 벗어나면 저장된다
-  await page.waitForFunction(() => document.querySelector("#hpH")?.value === "0.9", null, { timeout: 10000 });
-  await page.click("#hpDel");
+  await page.click("#hpDel"); // 높이를 넣고 바로 지우기: 칸을 벗어나며 저장하는 중에 지워도 되돌리면 높이가 남아야 한다
   await waitCount(page, "#hpPlan .hp-pin", 0);
   await undo(page); // 지운 핀이 다시 생긴다 (높이도 그대로)
   await waitCount(page, "#hpPlan .hp-pin", 1);
@@ -96,7 +94,7 @@ const clickAt = async (page, x, y) => { const [sx, sy] = await toScreen(page, x,
   await page.keyboard.press("Escape");
   await page.evaluate(() => document.querySelector("[data-sugg-pin]").click());
   await waitCount(page, "#hpPlan .hp-pin", 1);
-  { const b = await page.locator(".hp-pin").first().boundingBox(); await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2); }
+  { const b = await page.locator("#hpPlan .hp-pin").first().boundingBox(); await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2); }
   await page.waitForSelector("#hpConfirm", { timeout: 5000 });
   await page.click("#hpConfirm");
   await page.waitForFunction(() => !document.querySelector("#hpConfirm"), null, { timeout: 10000 });

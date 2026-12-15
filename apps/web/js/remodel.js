@@ -5821,6 +5821,7 @@ export async function customer(pid) {
       return;
     }
   }
+  if (!studio.isConnected) return; // 집을 불러오는 동안 다른 화면으로 갔다: 사라진 편집기에 단추·2초 새로 읽기를 달지 않는다
   if (project) {
     lighting=mountLighting(document.getElementById('lightingLib'),{
       pid,api,toast,getScene:()=>project.scene_state,
