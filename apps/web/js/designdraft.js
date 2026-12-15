@@ -178,7 +178,7 @@ function checks(fs) {
 function placeText(fs, h) {
   if(fs.areaFirst)return fs.zone?`${esc(zoneName(fs.zone))} · ${esc(zoneMeasurements(fs.zone))}`:'아직 정하지 않았어요';
   if (!fs.scope) return "아직 정하지 않았어요";
-  if (fs.scope === "kitchen") return `주방 전체${fs.zone?.zone_id ? ` · ${esc(fs.zone.name || "주방 영역")}` : ""}`;
+  if (fs.scope === "kitchen") return `주방 전체${fs.zone?.zone_id ? ` · ${esc(zoneName(fs.zone))}` : ""}`;
   return `벽 한 면${fs.wall_id ? ` · 벽 ${h.wallNo?.(fs.wall_id) || "?"}` : ""}${fs.wall_range_mm ? ` · ${fs.wall_range_mm.map((n) => Math.round(n).toLocaleString("ko-KR")).join("–")} mm` : ""}`;
 }
 
