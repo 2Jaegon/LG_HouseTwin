@@ -3641,10 +3641,21 @@ export async function customer(pid) {
         <section class="wm-sec" aria-labelledby="wmWT"><h3 id="wmWT">이 벽에 창·문 넣기</h3>
           <div class="sz-presets">${WIN_PRESETS.map((x, i) => `<button class="chip" data-wm-win="${i}" title="${esc(presetTitle(x, wallTopMm(w)))}">${x.label}</button>`).join("")}<button class="chip" id="wmDoor" title="폭 900 mm 문을 벽 가운데에 넣어요">문</button></div>
           <p class="hint-sm">넣은 창·문을 누르면 폭·높이·자리를 바꿀 수 있어요.</p></section>
+        <section class="wm-sec" aria-labelledby="wmRmT"><h3 id="wmRmT">벽 제거</h3>
+          <p class="hint-sm">이 벽을 3D에서 없애 봐요. Ctrl+Z로 다시 세워요.</p>
+          <button class="ghost small" id="wmRemove">이 벽 철거하기</button></section>
         <p class="wm-warn">실제 공사 전에 꼭 확인하세요. 내력벽은 옮기거나 없앨 수 없고, 발코니 확장은 관리주체 동의와 행위 신고가 필요할 수 있어요.</p></div>`;
       const $ = (id) => box.querySelector(`#${id}`);
       $("wmClose").onclick = () => moveWallHandlers.set(false);
       if ($("wmPlan")) $("wmPlan").onclick = openPlanEdit;
+      // 벽 제거 (지예 12-15: 본 화면 벽 고치기에 없었다). 철거 타일과 같은 removeWall: 숨기기 + 되돌리기. 벽 고치기는 켠 채로 다음 벽을 고른다
+      $("wmRemove").onclick = async () => {
+        const id = w.wall_id;
+        Object.assign(wallMove, { id: null, d: 0, stop: null, op: null });
+        viewer.markWall(null); viewer.setWallPreview?.(null); viewer.setTape(null);
+        await removeWall(id);
+        if (wallMove) { viewer.setWallPick(true, "one"); setHint(MOVE_HINT); renderInspector(); }
+      };
       const dIn = $("wmD");
       dIn.oninput = () => { Object.assign(wallMove, fitMove(w, (+dIn.value || 0) / 1000)); showMove(); };
       dIn.onchange = () => { dIn.value = Math.round(wallMove.d * 1000); }; // 범위 밖으로 적었으면 끝 값으로 고쳐 보인다
