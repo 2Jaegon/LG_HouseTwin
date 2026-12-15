@@ -151,3 +151,11 @@ def test_without_areas_layout_is_unchanged():
     a = [(p.item.key, p.pose.center_xz) for p in arrange(room(W=6.0), items, CFG)]
     b = [(p.item.key, p.pose.center_xz) for p in arrange(room(W=6.0), items, CFG, areas=[])]
     assert a == b
+
+
+def test_placed_outside_its_area_remembers_which_area_had_no_room():
+    """주방이 좁아 다른 곳에 놓았으면 화면이 '주방 영역에 자리가 없어…'를 띄우게 그 영역 이름을 남긴다."""
+    out = by_key(arrange(room(W=6.0), [fridge()], CFG, areas=split_areas(cut=0.3)))
+    assert out["fridge"].pose.center_xz[0] > 0.3 and out["fridge"].missed == "주방"
+    out = by_key(arrange(room(W=6.0), [fridge()], CFG, areas=split_areas()))
+    assert out["fridge"].missed is None

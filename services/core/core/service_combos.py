@@ -227,7 +227,10 @@ class ComboMixin:
         return {"combo_id": f"c{idx + 1}", "name": idea.name, "why": idea.why, "tips": idea.tips[:3],
                 "plan": idea.price_plan, "plan_label": PLAN_KO[idea.price_plan], "appliance_point": idea.appliance_point,
                 "palette": idea.palette, "finishes": finishes, "items": out_items, "lg_total": total,
-                "budget_diff": (total - budget) if budget else None, "missing": missing}
+                "budget_diff": (total - budget) if budget else None, "missing": missing,
+                # 맞는 영역에 자리가 없어 다른 곳에 놓은 가전 → 화면이 '주방에 자리가 없어 식기세척기는 다른 곳에 놓았어요'
+                "away": [{"name": CATEGORY_KO.get(x.item.product.category, x.item.product.name), "area": x.missed}
+                         for x in placed if x.missed and x.item.role == "appliance"]}
 
     @staticmethod
     def _tops_first(prod: Product) -> bool:
@@ -254,6 +257,7 @@ class ComboMixin:
         order = search_order(list(areas), wanted(it.product.category, it.product.zone_fit))
         rank = lambda q: next(i for i, r in enumerate(order) if r.kind == "any" or r.ok(tuple(q["center_xz"])))
         for s in sorted(mine + tops, key=lambda q: (rank(q), -q["w"] * q["d"])):
+            missed = order[0].name if order[0].kind == "in" and rank(s) > 0 else None
             ux, uz = math.cos(s["yaw_rad"]), math.sin(s["yaw_rad"])
             n = max(0, int(s["w"] / 2 / 0.1))
             for i in sorted(range(-n, n + 1), key=abs):
@@ -261,7 +265,7 @@ class ComboMixin:
                 for yaw in (s["yaw_rad"] + math.pi / 2, s["yaw_rad"] - math.pi / 2):
                     r = check_pose(room, it.product, Pose(c, yaw), self.fit_cfg, others=now, hidden=hidden, host=s)
                     if r.verdict.value != "no_fit" and r.size_m:
-                        return Placed(it, r.pose, r.size_m, r.verdict.value, r.reasons, base_m=round(r.base_m, 3))
+                        return Placed(it, r.pose, r.size_m, r.verdict.value, r.reasons, base_m=round(r.base_m, 3), missed=missed)
         return None
 
     def _combo_row(self, x, targets: dict, tags: StyleTags, plan: str) -> dict:
