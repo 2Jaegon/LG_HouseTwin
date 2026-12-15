@@ -840,8 +840,8 @@ export function openRunEditor(mount, ctx, start = {}) {
   };
   const flowWire = () => {
     const fs = st.flow;
+    mount.querySelector("#reCancel")?.addEventListener("click",askClose); // 만드는 중에도 닫을 수 있게
     if (st.busy) return;
-    mount.querySelector("#reCancel")?.addEventListener("click",close);
     mount.querySelector("#reFold")?.addEventListener("click",e=>{e.stopPropagation();st.folded=true;render();ctx.resized?.();});
     if ((fs.areaFirst||fs.scope === "kitchen") && !fs.zoneError) zoneLoad(fs);
     if ((fs.scope==='kitchen'||fs.scope==='wall') && !fs.no_appliances && !fs.siteError) siteLoad(fs);
@@ -1193,7 +1193,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     const ceil = rep ? (rep.kitchen.ceiling.mm || rep.kitchen.ceiling.suggest_mm || 2400) : 2400;
     // 머리 한 줄은 판 이름 + 닫기·접기만. 이 벽에서 하는 일(배치안·다른 벽·천장·저장)은 그 아래 한 줄 (docs/ui-rules.md 3)
     mount.innerHTML = `<div class="re-head"><div><h2>${st.flow?.hauni ? "하우니와 설계하기" : st.flow ? (st.flow?.areaFirst ? "공간 설계" : "배치안 만들기") : st.wall_id ? `벽면 맞춤가구 · 벽 ${wn}` : "벽면 맞춤가구"}${st.dirty ? ` <small class="re-dirty">저장 안 됨</small>` : ""}</h2></div>
-        <div class="re-headbtn"><button class="ghost small" id="reCancel" title="닫기">닫기</button><button class="ghost re-fold" id="reFold" aria-expanded="true" aria-label="패널 접기" title="패널 접기 (3D를 넓게)">${FOLD_IC(true)}</button></div></div>
+        <div class="re-headbtn"><button class="ghost re-fold" id="reFold" aria-expanded="true" aria-label="패널 접기" title="패널 접기 (3D를 넓게)">${FOLD_IC(true)}</button><button class="ghost small" id="reCancel" aria-label="${panelName()} 닫기" title="닫기">닫기</button></div></div>
         ${st.wall_id && !st.flow ? `<div class="re-wallbar">${`<button class="ghost small" id="rePlans">배치안</button><button class="ghost small" id="reWall">다른 벽</button>`}${rep ? `<button class="ghost small" id="reCeilEdit">${rep.kitchen.ceiling.ok ? `천장 ${n0(rep.kitchen.ceiling.mm)} mm` : "천장 높이"}</button>` : ""}<button class="${st.pending ? "ghost" : "primary"} small" id="reOk" ${!st.dirty || st.pending || st.busy || saveErrors().length ? "disabled" : ""}>변경 저장</button></div>` : ""}
       ${leaveHtml()}
       ${!st.flow && st.wall_id ? setHtml() : ""}
@@ -1266,7 +1266,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     $("#reRefitCancel")?.addEventListener("click", refitCancel);
     $("#reAsmRedo")?.addEventListener("click", () => asmPost("redo", {}, "다시 했어요"));
     $("#reFold")?.addEventListener("click", (e) => { e.stopPropagation(); st.folded = true; render(); ctx.resized?.(); });
-    $("#reCancel")?.addEventListener("click", () => (onlyProposal() ? close() : st.dirty || st.pending ? (st.pending && !st.dirty ? (dropPending(false), close()) : (st.leaving = true, render())) : close()));
+    $("#reCancel")?.addEventListener("click", askClose);
     $("#reLeaveSave")?.addEventListener("click", async () => { if (st.pending) dropPending(false); if (await save()) close(); });
     $("#reLeaveDrop")?.addEventListener("click", () => close());
     $("#reLeaveBack")?.addEventListener("click", () => { st.leaving = false; render(); });
@@ -1570,17 +1570,28 @@ export function openRunEditor(mount, ctx, start = {}) {
   const close = () => {
     if (closed) return;
     closed = true;
-    ++previewEpoch;selectionChange=null;
-    if (st.flow) { invalidateFlow(st.flow); st.flow = null; }
-    ctx.markKitchenArea?.(null);
-    clearTimeout(timer);
-    st.seq++;
-    ctx.wallPick(false);
-    mount.hidden = true;
-    mount.innerHTML = "";
-    const miss = st.rep ? required(st.rep).missing : [];
-    if (st.savedAny) ctx.confirmed(null, miss.length ? `저장했어요. 아직 없는 필수 구성: ${miss.map((i) => i.label).join(", ")}` : "맞춤가구를 저장했어요");
-    else ctx.restore(true);
+    try {
+      ++previewEpoch;selectionChange=null;
+      if (st.flow) { invalidateFlow(st.flow); st.flow = null; }
+      ctx.markKitchenArea?.(null);
+      clearTimeout(timer);
+      st.seq++;
+      ctx.wallPick(false);
+    } finally { // 정리 중 하나가 실패해도 판을 닫고 모드를 끝낸다 (반쪽만 닫히지 않게)
+      mount.hidden = true;
+      mount.innerHTML = "";
+      let miss = [];
+      try { miss = st.rep ? required(st.rep).missing : []; } catch { /* 빠진 구성 안내만 못 한다 */ }
+      if (st.savedAny) ctx.confirmed(null, miss.length ? `저장했어요. 아직 없는 필수 구성: ${miss.map((i) => i.label).join(", ")}` : "맞춤가구를 저장했어요");
+      else ctx.restore(true);
+    }
+  };
+  // 닫기 X (판 머리·하우니 대화창 X·Esc 공통): 저장 안 한 변경이 있으면 먼저 묻는다
+  const askClose = () => {
+    if (closed) return;
+    if (onlyProposal() || !(st.dirty || st.pending)) return close();
+    if (st.pending && !st.dirty) { dropPending(false); return close(); }
+    st.folded = false; st.leaving = true; render();
   };
 
   const wid0 = start.wall_id || start.run?.wall_id;
@@ -1588,7 +1599,7 @@ export function openRunEditor(mount, ctx, start = {}) {
   if (wid0) loadWall(wid0);
   return {
     changeAppliances,beginApplianceChange,finishApplianceChange,
-    pickWall,
+    pickWall,requestClose: askClose,
     select: (pid) => {
       if(closed || selectionChange)return;
       const q = modOf(pid);

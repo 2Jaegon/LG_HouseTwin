@@ -1,0 +1,65 @@
+// 하우니와 설계하기 닫기: 어느 X로 닫든 모드 전체(왼쪽 설계 판 + 오른쪽 하우니 칸)가 같이 끝나야 한다
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+
+const read = (p) => fs.readFileSync(new URL(p, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+const remodel = read('../../apps/web/js/remodel.js');
+const wallrun = read('../../apps/web/js/wallrun.js');
+const lineOf = (src, start) => { const i = src.indexOf(start); assert.ok(i >= 0, start); return src.slice(i, src.indexOf('\n', src.indexOf('};', i))); };
+
+function classes(init) {
+  const s = new Set(init);
+  return { contains: (c) => s.has(c), add: (...c) => c.forEach((x) => s.add(x)), remove: (...c) => c.forEach((x) => s.delete(x)), toggle: (c, on) => (on ? s.add(c) : s.delete(c)), has: (c) => s.has(c) };
+}
+
+function runEndRun({ markWallThrows = false } = {}) {
+  const studio = { classList: classes(['studio', 'run-on', 'hd-on', 'hd-chat']) };
+  const removed = [];
+  const botOpen = { classList: classes(['bot', 'open']) };
+  const scope = {
+    studio, runEd: {}, realState: {},
+    viewer: { markWall: () => { if (markWallThrows) throw new TypeError("Cannot read properties of undefined (reading 'update')"); } },
+    document: { getElementById: (id) => (id === 'bot' ? botOpen : id === 'hdToggle' ? { remove: () => removed.push(id) } : id === 'botClose' ? { click: () => botOpen.classList.remove('open') } : null) },
+    syncHauniPrompt: () => {}, setHint: () => {}, syncUndo: () => {},
+  };
+  const src = lineOf(remodel, 'const endRun = () =>').replace('const endRun', 'endRun');
+  try { vm.runInNewContext(`var endRun;${src}\nendRun();`, scope); } catch { /* 3D 쪽 오류가 나도 */ }
+  return { studio, removed, botOpen, scope };
+}
+
+test('설계 판을 닫으면 3D 표시 정리가 실패해도 하우니 모드 표시는 모두 풀린다', () => {
+  const { studio, removed, botOpen, scope } = runEndRun({ markWallThrows: true });
+  for (const c of ['run-on', 'hd-on', 'hd-chat']) assert.equal(studio.classList.has(c), false, c);
+  assert.deepEqual(removed, ['hdToggle']);
+  assert.equal(botOpen.classList.has('open'), false, '같이 연 대화창도 닫힌다');
+  assert.equal(scope.runEd, null);
+});
+
+test('설계 판 restore는 다시 그리기가 실패해도 모드를 끝낸다', () => {
+  const src = lineOf(remodel, 'restore: (end) =>');
+  assert.match(src, /finally\s*\{\s*if \(end\) endRun\(\)/);
+});
+
+test('하우니 모드에서 오른쪽 대화창 X·Esc는 대화창만이 아니라 모드 전체를 닫는다', () => {
+  const calls = [];
+  const studio = { classList: classes(['studio', 'run-on', 'hd-on']) };
+  const scope = { studio, runEd: { requestClose: () => calls.push('requestClose') }, openBot: (o) => calls.push(['openBot', o]), botBtn: { focus: () => {} } };
+  const src = lineOf(remodel, 'const closeBot = () =>');
+  vm.runInNewContext(`${src}\ncloseBot();`, scope);
+  assert.deepEqual(calls, ['requestClose']);
+  studio.classList.remove('hd-on');
+  calls.length = 0;
+  vm.runInNewContext(`${src}\ncloseBot();`, { ...scope });
+  assert.deepEqual(calls, [['openBot', false]], '평소에는 대화창만 닫는다');
+  assert.match(remodel, /getElementById\("botClose"\)\.onclick = closeBot/);
+  assert.match(remodel, /e\.key === "Escape"\) \{ e\.stopPropagation\(\); closeBot\(\)/);
+});
+
+test('설계 판 머리: 접기 다음 맨 끝에 닫기 X 하나, 화면 읽기 이름이 있다', () => {
+  const head = wallrun.slice(wallrun.indexOf('<div class="re-headbtn">'), wallrun.indexOf('</div></div>', wallrun.indexOf('<div class="re-headbtn">')));
+  assert.ok(head.indexOf('id="reFold"') < head.indexOf('id="reCancel"'), 'X가 맨 끝');
+  assert.match(head, /id="reCancel"[^>]*aria-label="[^"]*닫기"/);
+  assert.match(wallrun, /requestClose: askClose/, '바깥 X도 같은 닫기 확인을 쓴다');
+});
