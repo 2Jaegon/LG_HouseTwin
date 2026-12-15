@@ -8,6 +8,12 @@ const r1 = (v) => Math.round(v * 10) / 10;
 
 export const wallHeightLimits = () => [...WALL_H];
 
+/** 3D 한 점 [x, y, z](m)을 벽 시작에서 벽을 따라 잰 u, 바닥에서 높이 y (mm). 벽 앞뒤로 떨어진 거리는 안 본다 */
+export function alongWallMm(w, [x, y, z]) {
+  const L = Math.hypot(w.end[0] - w.start[0], w.end[1] - w.start[1]) || 1;
+  return { u: Math.round((((x - w.start[0]) * (w.end[0] - w.start[0]) + (z - w.start[1]) * (w.end[1] - w.start[1])) / L) * 1000), y: Math.round(y * 1000) };
+}
+
 /** 문·창 슬라이더 범위 [min, max] mm. 문은 창 아래 높이(sill)가 없다 */
 export function opLimits(op, wallHmm, lengthMm) {
   const w = Math.round(op.width_m * 1000), h = Math.round(op.height_m * 1000), sill = Math.round((op.sill_m || 0) * 1000);
