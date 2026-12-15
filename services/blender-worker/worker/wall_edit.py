@@ -388,14 +388,16 @@ def move_wall(room: Room, wall_id: str, distance_m: float) -> tuple[Room, dict]:
     if not 0.001 <= abs(d) <= MAX_MOVE_M:
         raise ValueError("distance")
     nx, ny = outward(room, wall_id)
-    for s in room.walls:  # 바깥벽(새시) 면 앞까지 밀었으면 그 줄로 합친다 (지예 12-15: 면에 붙어 새시가 그대로 남고 창만 따라갔다)
+    snap = []  # 바깥벽(새시) 면 앞까지 밀었으면 그 줄로 합친다 (지예 12-15: 면에 붙어 새시가 그대로 남고 창만 따라갔다)
+    for s in room.walls:
         if s.wall_id == wall_id or not _parallel(s, w) or _overlap(w, s) < MIN_OVERLAP_M:
             continue
         mid = ((s.start[0] + s.end[0]) / 2, (s.start[1] + s.end[1]) / 2)
         c, gap = (mid[0] - w.start[0]) * nx + (mid[1] - w.start[1]) * ny, ((w.thickness_m or DEFAULT_T) + (s.thickness_m or DEFAULT_T)) / 2
-        if abs(c) > gap and c * d > 0 and 0 < abs(c) - abs(d) <= gap + MERGE_M and _outer_wall(room.walls, w, s, c, (nx, ny)):
-            d = c
-            break
+        if abs(c) > gap and c * d > 0 and 0 <= abs(c) - abs(d) <= gap + MERGE_M and _outer_wall(room.walls, w, s, c, (nx, ny)):
+            snap.append(c)
+    if snap:  # 가장 가까운 줄로 (새시 너머 몇 cm에 겹친 스캔 벽 줄로 붙으면 새시를 지나 집 밖으로 나간다)
+        d = min(snap, key=abs)
     delta = (nx * d, ny * d)
     shift = lambda p: (p[0] + delta[0], p[1] + delta[1])  # noqa: E731
     others = [x for x in room.walls if x.wall_id != wall_id]
@@ -416,25 +418,29 @@ def move_wall(room: Room, wall_id: str, distance_m: float) -> tuple[Room, dict]:
             raise ValueError("through")
     stretched, gone = [], []
 
-    def onward(x: Wall, a, b, p) -> None:
+    def onward(x: Wall, a, b, p, seen: list[str] | None = None) -> None:
         """옆 벽 x(a는 벽 끝을 따라 p로 가고 b는 그대로)를 줄인다. p가 b를 지나가면 x는 없어지고, 같은 줄로 b에서 이어지는
-        벽이 있으면 그 벽을 이어서 줄인다 (지예: 옆 벽이 옆 발코니 벽이 닿는 자리에서 두 토막이라 양옆 발코니 줄에서 막혔다)."""
+        벽이 있으면 그 벽을 이어서 줄인다 (지예: 옆 벽이 옆 발코니 벽이 닿는 자리에서 두 토막이라 양옆 발코니 줄에서 막혔다).
+        이어 갈 벽은 이 줄에서 지나온 벽(seen)만 빼고 찾는다: 같은 자리에 겹쳐 그려진 옆 벽은 앞 벽이 이미 줄인 다음 토막을 또 따라간다
+        (지예 12-15: 웹 wallmove.moveRange처럼. 전에는 없어진 벽을 다 빼서 '옆 벽 끝을 넘어가요'로 막혔다)."""
+        seen = seen if seen is not None else []
         if math.dist(p, b) >= GONE_M and (b[0] - p[0]) * (b[0] - a[0]) + (b[1] - p[1]) * (b[1] - a[1]) > 0:
             walls[x.wall_id] = _seg_wall(x, p, b) if x.start == a else _seg_wall(x, b, p)
             stretched.append(x.wall_id)
             return
         gone.append(x.wall_id)
+        seen.append(x.wall_id)
         if math.dist(p, b) < GONE_M:
             return
         if d < 0 and any(_near(b, s) and _overlap(w, s) >= MIN_OVERLAP_M for s in stays):
             raise ValueError("crossed")  # 안쪽으로 가다 이음매에 붙은 나란한 벽을 지나면 그 벽이 집 밖에 남는다 (바깥쪽이면 집 안에 남아 괜찮다)
-        nxt = next(((y, e, f) for y in others if y not in stays and y.wall_id not in gone and _parallel(y, x)
+        nxt = next(((y, e, f) for y in others if y not in stays and y.wall_id not in seen and _parallel(y, x)
                     for e, f in ((y.start, y.end), (y.end, y.start))
                     if math.dist(e, b) <= SAME_LINE_M and (f[0] - b[0]) * (b[0] - a[0]) + (f[1] - b[1]) * (b[1] - a[1]) > 0
                     and _off(p, y.start, y.end)[1] <= SAME_LINE_M), None)
         if nxt is None:
             raise ValueError("crossed")
-        onward(*nxt, p)
+        onward(*nxt, p, seen)
 
     for x in others:
         if x in stays:
@@ -536,7 +542,7 @@ def move_wall(room: Room, wall_id: str, distance_m: float) -> tuple[Room, dict]:
     floors = [moved_ring(r, w, delta) for r in room.floors] if room.floors else room.floors
     fixed = tidy_openings(room.model_copy(update={"walls": keep, "openings": openings, "floor": floor, "floors": floors}))
     return fixed, {"moved": wall_id, "delta": [round(delta[0], 3), round(delta[1], 3)], "stretched": stretched,
-                   "removed": gone, "added": added, "merged": merged, "merged_into": into.wall_id if into is not None else None,
+                   "removed": list(dict.fromkeys(gone)), "added": added, "merged": merged, "merged_into": into.wall_id if into is not None else None,
                    "absorbed": sorted(lapped)}
 
 
