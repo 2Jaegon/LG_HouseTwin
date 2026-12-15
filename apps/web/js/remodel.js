@@ -1288,18 +1288,19 @@ export async function customer(pid) {
     await refresh(true); renderSelList();
   });
   { // 휴대폰: 아래 시트(설계 판·대화·서랍·살아 보기)가 3D를 덮는 높이를 알려, 장면 가운데가 시트 위 보이는 칸에 오게
-    let raf = 0;
+    let raf = 0, shown = 0;
+    const put = (px) => { if (px !== shown) { shown = px; viewer.setBottomInset?.(px); } }; // 바뀔 때만: viewer API를 부르면 쉬던 3D가 깨어난다
     const sync = () => {
       raf = 0;
-      if (!studio.classList.contains("app")) return viewer.setBottomInset?.(0);
+      if (!studio.classList.contains("app")) return put(0);
       const c = document.getElementById("viewer").getBoundingClientRect();
       let cover = 0;
-      for (const e of studio.querySelectorAll(".run-ed, .lib, .bot.open .bot-panel, #simctl, .pd-modal")) {
+      for (const e of studio.querySelectorAll(".run-ed, .lib, .bot.open, #simctl, .pd-modal")) {
         const r = e.getBoundingClientRect(), cs = getComputedStyle(e);
         if (cs.display === "none" || cs.visibility === "hidden" || e.hidden || r.height < 2 || r.top <= c.top + 40) continue;
         if (r.bottom >= c.bottom - 2 && r.left <= c.left + 8 && r.right >= c.right - 8) cover = Math.max(cover, c.bottom - r.top);
       }
-      viewer.setBottomInset?.(cover);
+      put(Math.round(cover));
     };
     const kick = () => { if (!raf) raf = requestAnimationFrame(sync); };
     new MutationObserver(kick).observe(studio, { attributes: true, attributeFilter: ["class", "hidden"], subtree: true, childList: true });

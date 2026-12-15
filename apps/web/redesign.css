@@ -1136,7 +1136,7 @@ body:has(.studio) .onb :is(p, label, legend, .onb-chip) { word-break: keep-all; 
 
 /* PC: 고른 제품 판은 이제 왼쪽 칸 하나를 다 쓰니, 예전 작은 떠 있는 카드에서 숨겼던 가격·판정·치수·문 열어 보기·링크를 다시 보인다 */
 @media (min-width: 901px) {
-  .studio:not(.app, .walking, .run-on).alt-sel:not(.laundry-sel):not(.cab-sel) #insp > :is(.insp-price, .dims-basis, .door-panel, div) { display: block; }
+  .studio:not(.app, .walking, .run-on).alt-sel:not(.laundry-sel):not(.cab-sel) #insp > :is(.insp-price, .dims-basis, .door-panel, #siteBox) { display: block; }
   .studio:not(.app, .walking, .run-on).alt-sel:not(.laundry-sel):not(.cab-sel) #insp > .fit-card { display: block; }
   .studio:not(.app, .walking, .run-on).alt-sel:not(.laundry-sel):not(.cab-sel) #insp > .insp-links { display: flex; }
   .studio:not(.app, .walking, .run-on).alt-sel:not(.laundry-sel):not(.cab-sel) #insp > [hidden] { display: none; }
