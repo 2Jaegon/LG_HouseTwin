@@ -15,8 +15,8 @@ JS = ROOT / "apps/web/js/wallmove.js"
 pytestmark = pytest.mark.skipif(shutil.which("node") is None, reason="node 없음")
 
 
-def wall(wid, a, b, t=0.2):
-    return Wall(wall_id=wid, start=a, end=b, thickness_m=t, scanned=ScannedDims(length_m=1.0, height_m=2.4))
+def wall(wid, a, b, t=0.2, h=2.4):
+    return Wall(wall_id=wid, start=a, end=b, thickness_m=t, scanned=ScannedDims(length_m=1.0, height_m=h))
 
 
 def js_range(room: Room, wid: str) -> dict:
@@ -45,6 +45,11 @@ ROOMS = {
     # 칸막이 p 안쪽에 짧은 나란한 벽 q: q는 집 안 벽이라 지나가고, 바깥벽(w1·w3) 줄에서 멈춘다
     "inner": [wall("w1", (0, 0), (8, 0)), wall("w2", (8, 0), (8, 6)), wall("w3", (8, 6), (0, 6)), wall("w4", (0, 6), (0, 0)),
               wall("p", (0, 4), (8, 4)), wall("q", (2, 2), (6, 2))],
+    # 새시 자리가 낮은 난간(w7): 옮긴 벽이 남아 혼자 더 간다. railLong은 난간이 양옆 발코니까지 한 줄
+    "rail": [wall("w1", (0, 0), (4, 0)), wall("w2", (4, 0), (4, 3)), wall("w3", (4, 3), (0, 3)), wall("w4", (0, 3), (0, 0)),
+             wall("w5", (0, 3), (0, 4.5)), wall("w6", (4, 3), (4, 4.5)), wall("w7", (0, 4.5), (4, 4.5), h=1.2)],
+    "railLong": [wall("w1", (0, 0), (4, 0)), wall("w2", (4, 0), (4, 3)), wall("w3", (4, 3), (0, 3)), wall("w4", (0, 3), (0, 0)),
+                 wall("w5", (0, 3), (0, 4.5)), wall("w6", (4, 3), (4, 4.5)), wall("w7", (-2, 4.5), (7, 4.5), h=1.2)],
     # 방 가운데로 들어온 칸막이(T자): 칸막이 끝이 벽 중간에 닿아 있다
     # 발코니 옆 벽이 옆 발코니 벽(n1)이 닿는 자리에서 두 토막(w6a·w6b)으로 나뉘어 있다: 첫 토막 끝에서 멈추면 안 된다
     "split": [wall("w1", (0, -6), (4, -6)), wall("w2", (4, -6), (4, 3)), wall("w3", (4, 3), (0, 3)), wall("w4", (0, 3), (0, -6)),

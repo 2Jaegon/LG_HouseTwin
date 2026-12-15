@@ -114,6 +114,13 @@ function covers(w, x) {
   return Math.min(a, b) <= SAME_LINE_M && Math.max(a, b) >= L - SAME_LINE_M;
 }
 
+const RAIL_GAP_M = 0.3, heightOf = (w) => w.measured?.height_m || w.scanned?.height_m || null;
+/** 나란한 벽 s가 옮기는 벽 w보다 확실히 낮은 난간·턱인가: 합칠 때 s가 아니라 w가 남는다 (서버 _is_rail과 같다. 높이를 모르면 아니다) */
+export function isRail(s, w) {
+  const a = heightOf(s), b = heightOf(w);
+  return a != null && b != null && b - a > RAIL_GAP_M;
+}
+
 /** 옮길 수 있는 범위 m (+ 바깥쪽). 닿은 옆 벽이 0이 되는 곳까지, 비스듬해 0이 안 되면 끝을 넘기 1 mm 전까지.
  *  집 안의 나란한 벽은 지나간다 (가까우면 snapMove가 붙여 준다).
  *  나란히 겹친 바깥벽(새시)은: 벽을 다 덮으면 그 줄에서 합친 뒤 새시째 더 바깥으로 (지예: 끌 수 있는 길이가 딱 새시까지였다.
@@ -293,12 +300,14 @@ export function moveNote(w, d, stop, walls) {
   const head = `${d > 0 ? "바깥쪽" : "안쪽"}으로 ${mmText(Math.abs(d) * 1000)} mm`;
   if (stop?.kind === "line") {
     const x = walls.find((q) => q.wall_id === stop.wall_id);
+    if (x && isRail(x, w)) return `${head} · 난간 자리에 이 벽이 서요. 겹친 난간은 없어지고, 그 자리의 이 벽 문도 없어져요`;
     if (x && !covers(w, x)) return `${head} · 나란한 벽과 겹치는 자리는 이 벽 하나로 합쳐요. 그 벽의 문·창은 이 벽으로 오고, 겹친 자리의 이 벽 문은 없어져요`; // 서버 move_wall absorbed와 같다
     return `${head} · 나란한 벽과 겹쳐 하나로 합쳐요. 이 벽의 창은 새시로 옮겨 가고 문은 없어져요`;
   }
   if (stop?.kind === "face") return `${head} · 나란한 벽에 맞닿아요`;
   if (stop?.kind === "align") return `${head} · 누른 벽과 줄을 맞춰요`;
-  const sash = passedSash(w, d, walls), carry = sash && `새시와 합친 뒤 새시째 바깥으로 ${mmText(Math.round((Math.abs(d) - Math.abs(sash.d)) * 1000))} mm 더 나가요`;
+  const sash = passedSash(w, d, walls), rail = sash && isRail(walls.find((q) => q.wall_id === sash.wall_id), w);
+  const carry = sash && `${rail ? "난간을 없애고" : "새시와 합친 뒤 새시째"} 바깥으로 ${mmText(Math.round((Math.abs(d) - Math.abs(sash.d)) * 1000))} mm 더 나가요`;
   if (stop?.kind === "limit") return `${head}${carry ? ` · ${carry}` : ""} · 여기가 끝이에요 (더 옮기면 옆 벽 끝을 넘어가요)`;
   if (carry) return `${head} · ${carry}`;
   if (d > 0 && sashDistance(w, walls) == null) return `${head} · 바깥벽을 집 밖으로 내미는 것은 실제로는 할 수 없어요. 미리 보기로 보세요`;
