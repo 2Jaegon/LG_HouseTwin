@@ -239,3 +239,16 @@ def test_run_rejects_bad_front_side_point(c, pid, bad):
     r = c.post(f"/api/projects/{pid}/runs/preview", content='{"wall_id": "%s", "room": "bedroom", "inward_xz": [%s, %s]}' % (w["wall_id"], "NaN" if bad[0] != bad[0] else bad[0], bad[1]),
                headers={"Content-Type": "application/json"})
     assert r.status_code >= 400  # NaN은 FastAPI가 오류 응답을 만들다 500이 되지만, 어느 쪽이든 받지 않는다
+
+
+def test_api_accepts_every_cabinet_part_the_designer_knows(c, pid):
+    """몰딩 도어를 골라도 평면으로 돌아가던 문제: API 입력 칸이 door_profile을 몰라 422로 거절했다."""
+    from api.main import CabParts
+    from recommender.cabinet import PART_RANGE, STYLES
+    assert set(PART_RANGE) - {"island"} <= set(CabParts.model_fields)
+    assert set(PART_RANGE["style"][1]) <= set(CabParts.model_fields["style"].annotation.__args__[0].__args__)
+    w, _ = long_wall(c, pid)
+    rows = {"base": [{"preset": "sink_800", "parts": {"door_profile": "shaker"}, "finish": {"handle": "steel"}}], "wall": []}
+    r = c.post(f"/api/projects/{pid}/runs/preview", json={"wall_id": w["wall_id"], "room": "kitchen", "rows": rows})
+    assert r.status_code == 200, r.text
+    assert [x["cab"]["parts"]["door_profile"] for x in r.json()["scene_state"]["placements"] if x.get("cab")] == ["shaker"]

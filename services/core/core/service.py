@@ -415,7 +415,13 @@ class Service(RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin
     # ---- 내 집 · 저장 ----
     def my_projects(self, user: dict) -> list[dict]:
         uid = user["user_id"]
-        return [p for p in self.db.list("project") if uid in (p.get("owner_id"), p.get("technician_id"))]
+        mine = [p for p in self.db.list("project") if uid in (p.get("owner_id"), p.get("technician_id"))]
+        # 다른 이름으로 저장한 저장본은 같은 집 안에 쌓인다. 목록에서 '주방 2안' 같은 이름으로 구분되게 붙여 준다
+        for p in mine:
+            manual = [x for x in self.db.list("save", parent=p["project_id"]) if x["kind"] == "manual"]
+            manual.sort(key=lambda x: (x["saved_at"], x["save_id"]), reverse=True)
+            p["saves"] = [{"save_id": x["save_id"], "label": x["label"], "saved_at": x["saved_at"]} for x in manual]
+        return mine
 
     def claim_project(self, pid: str, user: dict, share_token: str) -> dict:
         """로그인 전에 꾸미던 집을 내 계정으로 가져온다. 고객 링크의 토큰이 있어야 한다."""

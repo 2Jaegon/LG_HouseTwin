@@ -97,3 +97,12 @@ test("영역 요약: 저장 전에는 그리기, 저장 뒤에는 크기와 고�
   assert.match(s, /영역 고치기/);
   assert.match(s, /data-ka-open/);
 });
+
+test("이름 없이 만든 영역은 영어 용도 키(kitchen) 대신 한국어 이름으로 보인다", async () => {
+  const { zonePickerHtml } = await import("../../apps/web/js/kitchenarea.js");
+  const poly = [[0, 0], [3, 0], [3, 2], [0, 2]];
+  const html = zonePickerHtml([{ zone_id: "z1", purpose: "kitchen", name: "kitchen", polygon_m: poly }, { zone_id: "z2", purpose: "kitchen", name: "아일랜드 쪽", polygon_m: poly }], null, false);
+  assert.doesNotMatch(html, />kitchen/);
+  assert.match(html, />주방 ·/);
+  assert.match(html, />아일랜드 쪽 ·/);
+});

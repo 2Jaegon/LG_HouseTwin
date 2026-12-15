@@ -1,6 +1,7 @@
 // 주방 영역 편집기: 평면 위 반투명 사각형을 끌어 옮기고, 모서리로 크기를 바꾸고, 숫자로도 맞춘다.
 // 영역은 통로까지 포함한 설계 범위다. 서버가 다시 검사하고(방 밖·너무 좁음 거절) 배치 계산에 쓴다.
 // 좌표는 평면 m (x, y = 3D x, z). 숫자 칸은 mm, 위치는 방 왼쪽·위쪽 끝에서 잰다.
+import { zoneName } from "./areas.js";
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
 export const MIN_M = 0.5;       // 서버 MIN_AREA_M2(0.25 m²)와 맞춘 한 변 최소 길이
@@ -104,7 +105,7 @@ function polygonSvg(ed, box) {
 }
 export function zonePickerHtml(zones, selected, busy) {
   const valid = (zones || []).filter(z=>z.purpose === "kitchen" && z.polygon_m?.length>=3);
-  return `<p class="hint-sm">한 영역을 골라 주세요. 선택한 경계 안에서만 설계해요.</p><div class="re-chips">${valid.map(z=>{const r=rectOfPoly(z.polygon_m);return `<button class="re-chip${selected?.zone_id===z.zone_id ? " on" : ""}" data-pf-zone="${esc(z.zone_id)}" aria-pressed="${selected?.zone_id===z.zone_id}"${busy ? " disabled" : ""}>${esc(z.name || "주방 영역")} · ${mm(r.w)} × ${mm(r.d)} mm</button>`;}).join("")}</div><button class="ghost small" data-ka-new${busy ? " disabled" : ""}>새 주방 영역 그리기</button>`;
+  return `<p class="hint-sm">한 영역을 골라 주세요. 선택한 경계 안에서만 설계해요.</p><div class="re-chips">${valid.map(z=>{const r=rectOfPoly(z.polygon_m);return `<button class="re-chip${selected?.zone_id===z.zone_id ? " on" : ""}" data-pf-zone="${esc(z.zone_id)}" aria-pressed="${selected?.zone_id===z.zone_id}"${busy ? " disabled" : ""}>${esc(zoneName(z))} · ${mm(r.w)} × ${mm(r.d)} mm</button>`;}).join("")}</div><button class="ghost small" data-ka-new${busy ? " disabled" : ""}>새 주방 영역 그리기</button>`;
 }
 
 /** 사각형·손잡이·치수 (끄는 동안 이 부분만 다시 그린다) */
@@ -147,7 +148,7 @@ export function zoneSummaryHtml(zone, busy, room) {
   const r = rectOfPoly(zone.polygon_m);
   const box = room && roomBox(room), pad = box ? Math.max(box.x1-box.x0,box.y1-box.y0)*0.05 : 0;
   const plan = !room ? "" : `<svg class="ka-plan" viewBox="${[box.x0-pad,box.y0-pad,box.x1-box.x0+2*pad,box.y1-box.y0+2*pad].map(u).join(" ")}" aria-label="선택한 주방 영역과 실제 벽"><polygon class="ka-rect" points="${zone.polygon_m.map(p=>p.map(u).join(",")).join(" ")}"/>${room.walls.map(w=>`<line class="ka-wall" x1="${u(w.start[0])}" y1="${u(w.start[1])}" x2="${u(w.end[0])}" y2="${u(w.end[1])}"/>`).join("")}</svg>`;
-  return `<div class="ka-sum"><p class="pfl-sub"><b>${esc(zone.name || "주방 영역")} ${mm(r.w)} × ${mm(r.d)} mm</b> <small>이 영역 안에서만 배치안을 만들어요. 치수는 경계의 최대 가로·세로예요</small></p>${plan}
+  return `<div class="ka-sum"><p class="pfl-sub"><b>${esc(zoneName(zone))} ${mm(r.w)} × ${mm(r.d)} mm</b> <small>이 영역 안에서만 배치안을 만들어요. 치수는 경계의 최대 가로·세로예요</small></p>${plan}
     <button class="ghost small" data-ka-open${off}>영역 고치기</button></div>`;
 }
 

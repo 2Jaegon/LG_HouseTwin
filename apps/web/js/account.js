@@ -284,6 +284,7 @@ export async function myHomes() {
       <span class="sample-img">${homeThumb(p.project_id) ? `<img src="${homeThumb(p.project_id)}" alt="" draggable="false">` : ICON_SCAN}</span>
       <b>${esc(p.name || "우리 집")}</b>
       <span>${p.scan.source === "floorplan_image" ? "도면으로 만든 집" : p.scan.scanned_by === "customer" ? "셀프 스캔" : "기사 방문 스캔"}, 제품 ${p.scene_state.placements.length}개${p.updated_at ? `, ${timeKo(p.updated_at)} 수정` : ""}</span>
+      ${p.saves?.length ? `<span class="home-saves">저장본 ${p.saves.slice(0, 3).map((s) => `<em>${esc(s.label)}</em>`).join(" ")}${p.saves.length > 3 ? ` 외 ${p.saves.length - 3}개` : ""}</span>` : ""}
       <span class="go">이어서 꾸미기</span></a></li>`).join("")
     : `<li class="empty">아직 저장한 집이 없어요. 스캔을 올리거나, 꾸미던 집 화면에서 저장을 누르면 여기에 모여요.</li>`;
 }
