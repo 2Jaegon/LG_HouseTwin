@@ -320,7 +320,7 @@ function manualPicker(fs, h) {
   const list = rankedProducts(h.products(fs.cat),fs).filter(p=>!fs.q || `${p.name} ${p.sku}`.toLowerCase().includes(fs.q.toLowerCase()));
   return `<section class="pfl-step pfl-manual-pick" data-panel-section="model-picker"><h4>모델 직접 고르기</h4><div class="re-chips" role="tablist">${APP_CATS.map(([c,t])=>`<button class="re-chip${fs.cat === c ? " on" : ""}" data-pf-cat="${c}" role="tab" aria-selected="${fs.cat === c}">${t}</button>`).join("")}</div>
     <input type="search" class="pfl-q" id="pfQ" placeholder="모델명·모델 번호 검색" value="${esc(fs.q)}" aria-label="가전 모델 검색">
-    <ul class="pfl-list" data-panel-scroll="model-picker">${list.slice(0,30).map(p=>`<li><span><button type="button" class="link" data-hd-detail="${esc(p.sku)}">${esc(p.name)}</button><small>${esc(p.sku)}${p.color ? ` · ${esc(p.color)}` : ""}</small></span><button class="primary small" data-pf-add="${esc(p.sku)}"${fs.skus.length >= 12 ? " disabled" : ""}>선택</button></li>`).join("") || '<li class="pfl-empty">맞는 모델이 없어요</li>'}</ul></section>`;
+    <ul class="pfl-list" data-panel-scroll="model-picker">${list.slice(0,30).map(p=>`<li><span><button type="button" class="link" data-hd-detail="${esc(p.sku)}">${esc(p.name)}</button><small>${esc(p.sku)}${p.color ? ` · ${esc(p.color)}` : ""}</small></span><button class="primary small" data-pf-add="${esc(p.sku)}"${fs.skus.length >= 12 ? " disabled" : ""}>${fs.hauni?"이번 설계에 추가":"선택"}</button></li>`).join("") || '<li class="pfl-empty">맞는 모델이 없어요</li>'}</ul></section>`;
 }
 
 /** 주방 전체: 쓸 벽 칩 + 벽 앞 스캔 가구 유지/치우기. 배치안을 한 번 계산한 뒤부터 보인다 */

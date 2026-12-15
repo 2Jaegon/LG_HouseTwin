@@ -1,0 +1,79 @@
+"""영역을 정한 뒤 추천을 요청하면 질문 반복 없이 가전 선택 단계로 간다."""
+import copy
+
+import pytest
+
+from core.hauni_draft import read_design_turn
+
+
+def kitchen_draft(**extra):
+    return {"area_first": True, "zone_id": "k", "scope": "kitchen", "skus": [], "existing": 0,
+            "zones": [{"zone_id": "k", "name": "kitchen", "purpose": "kitchen"}], **extra}
+
+
+@pytest.mark.parametrize("prompt", ["새 가전을 추천해 줘", "새 가전 추가", "식기세척기 추천해 줘"])
+def test_add_and_recommend_enter_product_selection_without_reasking(prompt):
+    draft = kitchen_draft()
+    before = copy.deepcopy(draft)
+    got = read_design_turn(prompt, draft)
+    assert got["patch"].get("recommend") is True
+    assert got["patch"]["no_appliances"] is False
+    assert got["ask"]["key"] == "appliance_selection"
+    assert any(c.get("action") == "appliances" for c in got["ask"]["choices"])
+    assert "어떤 가전을 쓰실래요" not in got["message"]
+    assert "주방" in got["message"] and "kitchen" not in got["message"]
+    assert not got["patch"].get("skus") and not got["patch"].get("zone_id")
+    assert draft == before
+
+
+def test_named_category_survives_reader_that_only_understood_recommend():
+    got = read_design_turn("식기세척기 추천해 줘", kitchen_draft(), reader=lambda *args: {"recommend": True})
+    assert got["patch"]["categories"] == ["dishwasher"]
+    assert got["ask"]["key"] == "appliance_selection"
+
+
+def test_selection_mode_is_an_answer_without_forcing_skus_or_household():
+    got = read_design_turn("좋아", kitchen_draft(appliance_mode="recommend"))
+    assert got["ask"]["key"] == "appliance_selection"
+    assert not got["patch"].get("skus")
+
+
+def test_keep_and_no_appliance_paths_still_skip_appliance_selection():
+    for text in ("기존 가전을 유지할게요", "가전 없이 가구와 마감만 바꿀게요"):
+        got = read_design_turn(text, kitchen_draft(appliance_mode="recommend"))
+        assert got["patch"]["no_appliances"] is True
+        assert got["ask"]["key"] not in ("appliances", "appliance_selection")
+
+
+def test_request_does_not_remove_existing_or_already_selected_appliances():
+    draft = kitchen_draft(existing=2, skus=["R", "R"], appliance_mode="keep")
+    before = copy.deepcopy(draft)
+    first = read_design_turn("새 가전을 추천해 줘", draft)
+    assert first == read_design_turn("새 가전을 추천해 줘", draft)
+    assert first["ask"]["key"] == "appliance_selection"
+    assert not first["patch"].get("skus") and not first["patch"].get("existing")
+    assert draft == before
+
+
+@pytest.mark.parametrize("text", ["냉장고는 빼고 식기세척기 추천해 줘", "기존 냉장고는 유지하고 식기세척기 추천해 줘"])
+def test_keep_or_excluded_category_is_not_reintroduced(text):
+    for reader in (None, lambda *args: {"categories": ["dishwasher"], "recommend": True}):
+        got = read_design_turn(text, kitchen_draft(), reader=reader)
+        assert got["patch"]["categories"] == ["dishwasher"]
+        assert "냉장고부터" not in got["message"]
+
+
+def test_explicit_model_addition_does_not_restart_recommendation_selection():
+    got = read_design_turn("DEE6BGE 추가해 줘", kitchen_draft(), reader=lambda *args: {"skus": ["DEE6BGE"]})
+    assert got["patch"]["skus"] == ["DEE6BGE"]
+    assert got["patch"]["no_appliances"] is False
+    assert not got["patch"].get("recommend")
+    assert got["ask"]["key"] not in ("appliances", "appliance_selection")
+
+
+def test_keep_wine_fridge_does_not_cancel_regular_fridge_recommendation():
+    text = "냉장고는 새로 추천해 주고 와인냉장고는 그대로 둘게"
+    for reader in (None, lambda *args: {"categories": ["refrigerator"], "recommend": True}):
+        got = read_design_turn(text, kitchen_draft(), reader=reader)
+        assert got["patch"]["categories"] == ["refrigerator"]
+        assert got["ask"]["key"] == "appliance_selection"

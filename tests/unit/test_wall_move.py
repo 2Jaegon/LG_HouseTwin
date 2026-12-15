@@ -224,3 +224,27 @@ def test_door_on_a_side_wall_that_shrinks_away_moves_onto_the_wall_that_now_runs
     after, info = move_wall(room, "w3", 1.5)
     [d] = after.openings
     assert d.wall_id == "w4" and d.offset_m == pytest.approx(3.3)
+
+
+def test_moved_wall_does_not_add_a_joining_wall_where_a_wall_already_stands():
+    # 지예 (12-15): 주방 벽을 새시 쪽으로 옮기면 같은 줄 옆 벽(a)과 벌어진 틈을 막는 벽을 새로 세웠는데, 그 자리에 옆 방 벽(s)이 이미 있었다.
+    # 같은 자리에 벽이 두 개 생겨 다음에 옮길 때 '옆 벽 끝을 넘어가요'로 막혔다. 이미 벽이 서 있으면 새로 세우지 않는다
+    def w(i, a, b):
+        return Wall(wall_id=i, start=a, end=b, thickness_m=0.2, scanned=ScannedDims(length_m=1.0, height_m=2.4))
+    room = Room(source="floorplan_image", walls=[
+        w("a", (0, 3), (4, 3)), w("m", (4, 3), (8, 3)), w("r", (8, 3), (8, 9)), w("t", (8, 9), (0, 9)), w("l", (0, 9), (0, 3)),
+        w("s", (4, 3), (4, 1)), w("r2", (8, 3), (8, 1)), w("b", (4, 1), (8, 1)), w("l2", (0, 3), (0, 1)), w("b2", (0, 1), (4, 1))])
+    fixed, info = move_wall(room, "m", 1.0)
+    assert info["added"] == []
+    assert fixed.wall("s").start == (4, 3) and fixed.wall("s").end == (4, 1)
+
+
+def test_short_move_still_closes_the_gap_next_to_a_same_line_wall():
+    # 틈이 짧아도(10 cm) 옆에 수직으로 지나는 벽을 '이미 선 벽'으로 보지 않는다: 틈은 막는다
+    def w(i, a, b):
+        return Wall(wall_id=i, start=a, end=b, thickness_m=0.2, scanned=ScannedDims(length_m=1.0, height_m=2.4))
+    room = Room(source="floorplan_image", walls=[
+        w("a", (0, 3), (4, 3)), w("m", (4, 3), (8, 3)), w("r", (8, 3), (8, 9)), w("t", (8, 9), (0, 9)), w("l", (0, 9), (0, 3)),
+        w("r2", (8, 3), (8, 1)), w("b", (4, 1), (8, 1)), w("l2", (0, 3), (0, 1)), w("b2", (0, 1), (4, 1))])
+    fixed, info = move_wall(room, "m", 0.1)
+    assert len(info["added"]) == 1

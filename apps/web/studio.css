@@ -2298,6 +2298,10 @@ button[aria-busy="true"]::after { content: ""; display: inline-block; width: .85
 /* Shift+끌기로 여러 개 고르기 (remodel.js boxStart): 끄는 사각형, 고른 것 목록, 도면 윤곽 */
 .box-rect { position: fixed; z-index: 60; pointer-events: none; border: 1.5px dashed #1f5fb8; background: rgba(47, 127, 216, .12); border-radius: 2px; }
 .box-rect[hidden] { display: none; }
+/* 휴대폰에서 길게 눌러 사각형 고르기를 시작한 자리: 손가락 둘레 고리 (끌기 시작하면 사각형으로 바뀐다) */
+.box-rect.press { width: 44px !important; height: 44px !important; margin: -22px 0 0 -22px; border: 2px solid #1f5fb8; border-radius: 50%; animation: box-press .18s ease-out; }
+@keyframes box-press { from { transform: scale(.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .box-rect.press { animation: none; } }
 .sel-list { position: absolute; top: 60px; left: 12px; z-index: 6; width: min(280px, calc(100% - 24px)); max-height: min(420px, 55vh); overflow-y: auto;
   padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, .97); box-shadow: var(--shadow-float); font-size: 13px; color: var(--ink); }
 .sel-list[hidden] { display: none; }

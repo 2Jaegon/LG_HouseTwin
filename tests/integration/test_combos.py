@@ -253,3 +253,14 @@ def test_fridge_goes_in_the_drawn_kitchen_not_the_bedroom(svc, c, pid):
     assert lg
     for i in lg:
         assert _inside(i["center_xz"], kitchen), (i["category"], i["center_xz"])
+
+
+def test_combo_says_which_appliance_went_elsewhere_when_the_kitchen_is_full(svc, c, pid):
+    """주방 영역이 너무 좁으면 다른 곳에 놓고, 조합에 '주방에 자리가 없어 다른 곳에 놓은 가전'을 적는다."""
+    # 벽에 안 닿는 바닥 가운데 작은 주방 → 벽을 따라 서는 냉장고는 그 안에 못 선다
+    svc.create_zone(pid, "kitchen", [[-2.6, -1.1], [-1.8, -1.1], [-1.8, -0.3], [-2.6, -0.3]], None, "주방")
+    r = c.post(f"/api/projects/{pid}/assist", json={"prompt": "맞벌이 2인 가족", "categories": ["refrigerator"]})
+    assert r.status_code == 200, r.text
+    for cb in r.json()["combos"]:
+        if any(i["kind"] == "lg" for i in cb["items"]):
+            assert {"name": "냉장고", "area": "주방"} in cb["away"]

@@ -7,7 +7,7 @@ import { openEdit, editPolygon, wireEditor } from "./kitchenarea.js";
 import { addSku, applyHouseholdContext, dropSku, findPlan, flowHtml, invalidateFlow, locationReady, newFlow, planReady, planRequest, productStatus, replaceAppliances, samePlanRequest, setDining, setFurniturePreferences, setIsland, setIslandShapes, setReference, setScope, setSite, setWall, setWallRange, setZone, toggleClear, toggleWall } from "./planflow.js";
 import { capturePanelState, restorePanelState } from "./panelstate.js";
 import { mergeApplianceSeeds } from "./applianceentry.js";
-import { applyPatch, designAppsHtml, designPanelHtml, designPrefsHtml, designSummary, draftOf, existingAppliances, restoreDraft, setExisting, touch, selectDesignZone, designZoneAt, designRegionToken } from "./designdraft.js";
+import { applyPatch, designAppsHtml, designPanelHtml, designPrefsHtml, designSummary, draftOf, existingAppliances, restoreDraft, setExisting, touch, selectDesignZone, designZoneAt, designRegionToken, chooseApplianceMode, addDesignSku } from "./designdraft.js";
 import { loadRecommendations, recommendationKey } from "./kitchenrecommendations.js";
 import { designWallOverlaps, candidateDesignSpec, designProfileRequest, designProfileKey, changeDesignFinish, chooseDesignProfile, designProfileForZone } from './areadesign.js';
 import { wireReferenceGallery } from "./referencegallery.js";
@@ -755,6 +755,14 @@ export function openRunEditor(mount, ctx, start = {}) {
     const zone=(fs.zones||kitchenZones()).find(z=>z.zone_id===id);if(!zone)return false;
     const next={...fs};flowOff();if(!selectDesignZone(next,zone))return false;st.flow=next;ctx.markWall?.(null);markArea();render();return true;
   };
+  const openAppliances = (mode='recommend') => {
+    const fs=st.flow;
+    if(!fs?.hauni||closed||st.writing||!locationReady(fs)||!['recommend','manual'].includes(mode))return false;
+    flowOff();chooseApplianceMode(fs,mode);fs.detail=null;touch(fs,'pickMode');touch(fs,'no_appliances');
+    if(mode==='recommend'&&fs.recommendationError)fs.recommendation_key=null;
+    render();const focus=()=>{if(st.flow===fs&&!closed)mount.querySelector('[data-panel-section="appliances"]')?.scrollIntoView?.({block:'start'});};
+    if(globalThis.requestAnimationFrame)requestAnimationFrame(focus);else focus();return true;
+  };
   const areaRequest=fs=>({zone_id:fs.zone?.zone_id,action:fs.areaAction||'finishes',...(fs.reference_id?{reference_id:fs.reference_id}:{}),...(Object.keys(fs.selected_finishes||{}).length?{finishes:fs.selected_finishes}:{})});
   const previewArea=async action=>{
     const fs=st.flow;if(!fs?.areaFirst||!fs.zone||st.writing)return;
@@ -913,7 +921,7 @@ export function openRunEditor(mount, ctx, start = {}) {
       render();
       const el = mount.querySelector("#pfQ"); el?.focus(); el?.setSelectionRange(pos, pos);
     });
-    mount.querySelectorAll("[data-pf-add]").forEach((b) => b.addEventListener("click", () => { flowOff(); if (addSku(fs, b.dataset.pfAdd)) { ctx.picked?.(fs.skus); render(); } }));
+    mount.querySelectorAll("[data-pf-add]").forEach((b) => b.addEventListener("click", () => { flowOff(); if ((fs.hauni?addDesignSku:addSku)(fs, b.dataset.pfAdd)) { ctx.picked?.(fs.skus); render(); } }));
     mount.querySelectorAll("[data-pf-drop]").forEach((b) => b.addEventListener("click", () => { flowOff(); if (dropSku(fs, b.dataset.pfDrop)) { ctx.picked?.(fs.skus); render(); } }));
     mount.querySelectorAll("[data-pf-change-appliances]").forEach(b=>b.addEventListener("click",changeAppliances));
     mount.querySelector("[data-pf-run]")?.addEventListener("click", flowRun);
@@ -935,8 +943,9 @@ export function openRunEditor(mount, ctx, start = {}) {
     const on = (sel, ev, fn) => mount.querySelectorAll(sel).forEach((el) => el.addEventListener(ev, (e) => fn(el, e)));
     on("[data-hd-detail]", "click", (el) => { fs.detail = el.dataset.hdDetail; render(); mount.querySelector(".hd-detail")?.scrollIntoView?.({ block: "nearest" }); });
     on("[data-hd-detail-close]", "click", () => { fs.detail = null; render(); });
-    on("[data-hd-pick]", "click", (el) => { flowOff(); touch(fs, "skus"); addSku(fs, el.dataset.hdPick); render(); });
-    on("[data-hd-pickmode]", "click", (el) => {flowOff();invalidateFlow(fs); fs.pickMode = el.dataset.hdPickmode;fs.no_appliances=['none','keep'].includes(fs.pickMode);if(fs.no_appliances){fs.skus=[];touch(fs,'skus');}if(fs.pickMode==='keep'){for(const a of flowH.existingList().target)setExisting(fs,a,true,'keep');touch(fs,'existing');} touch(fs, "pickMode"); render(); });
+    on("[data-hd-pick]", "click", (el) => { flowOff(); if(addDesignSku(fs,el.dataset.hdPick))render(); });
+    on("[data-hd-pickmode]", "click", (el) => {if(['recommend','manual'].includes(el.dataset.hdPickmode)){openAppliances(el.dataset.hdPickmode);return;}flowOff();invalidateFlow(fs); fs.pickMode = el.dataset.hdPickmode;fs.no_appliances=['none','keep'].includes(fs.pickMode);touch(fs,'no_appliances');if(fs.no_appliances){fs.skus=[];touch(fs,'skus');}if(fs.pickMode==='keep'){for(const a of flowH.existingList().target)setExisting(fs,a,true,'keep');touch(fs,'existing');} touch(fs, "pickMode"); render(); });
+    on('[data-hd-category]','click',el=>{fs.cat=el.dataset.hdCategory;touch(fs,'cat');render();mount.querySelector(`[data-hd-rec-category="${fs.cat}"]`)?.scrollIntoView?.({block:'nearest'});});
     on("[data-hd-existing]", "change", (el) => { flowOff(); touch(fs, "existing"); setExisting(fs, { id: el.dataset.hdExisting, sku: el.dataset.sku }, el.checked); render(); });
     on("[data-hd-move]", "change", (el) => { flowOff(); touch(fs, "existing"); const e = fs.existing[el.dataset.hdMove]; if (e) setExisting(fs, { id: el.dataset.hdMove, sku: e.sku }, true, el.value); render(); });
     // 공사 범위·먼저 볼 것은 배치안 순서와 앞 3개를 바꾼다: 이미 만든 미리보기는 지우고 다시 만들게 한다
@@ -955,7 +964,7 @@ export function openRunEditor(mount, ctx, start = {}) {
       if(previous.length>12){ctx.toast("이전 선택을 함께 담으려면 전체 가전을 12대 이내로 조정해 주세요",true);return;}
       const missing=previous.slice(fs.skus.length);
       if(!missing.length)return;
-      flowOff();touch(fs,"skus");for(const s of missing)addSku(fs,s);render();
+      flowOff();touch(fs,"skus");for(const s of missing)addDesignSku(fs,s);render();
     });
     on("[data-hd-reset]", "click", () => { flowOff(); applyPatch(fs, { reset: true }, fs.draftRev || 0, flowH); touch(fs, "reset"); ctx.markWall?.(null); render(); hauni?.reset?.(); });
   };
@@ -1593,6 +1602,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     draftRev: () => st.flow?.draftRev || 0,
     regionToken:()=>st.flow?designRegionToken(st.flow):null,
     selectZone:chooseZone,
+    openAppliances,
     browseCatalog:tab=>{if(!st.writing&&st.flow?.zone)ctx.browseArea?.(tab,st.flow.zone);},
     pickZoneAt:point=>{
       const fs=st.flow;if(!fs?.areaFirst||st.writing)return false;

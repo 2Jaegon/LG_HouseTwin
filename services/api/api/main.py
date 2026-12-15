@@ -873,6 +873,7 @@ class DesignDraftIn(BaseModel):
     zone_purpose: Optional[str] = Field(None, max_length=40)
     zones: list[DesignZoneIn] = Field(default_factory=list, max_length=100)
     no_appliances: bool = False
+    appliance_mode: Optional[Literal["recommend", "manual", "keep", "none"]] = None
     needs_wall: bool = False
     interests: list[Annotated[str, Field(max_length=40)]] = Field(default_factory=list, max_length=20)
     scope: Optional[Literal["kitchen", "wall", "space"]] = None
@@ -883,7 +884,7 @@ class DesignDraftIn(BaseModel):
     priority: Optional[Literal["storage", "flow"]] = None
     finish: list[Annotated[str, Field(max_length=20)]] = Field(default_factory=list, max_length=6)
     skipped: list[Literal["scope", "zone", "interests", "appliances", "construction", "priority", "finish"]] = Field(default_factory=list, max_length=7)
-    asked: Optional[Literal["scope", "zone", "interests", "appliances", "construction", "priority", "finish"]] = None
+    asked: Optional[Literal["scope", "zone", "interests", "appliances", "appliance_selection", "construction", "priority", "finish"]] = None
 
 
 class AssistIn(BaseModel):
