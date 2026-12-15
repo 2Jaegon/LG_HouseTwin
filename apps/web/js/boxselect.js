@@ -88,3 +88,15 @@ export const turnFootprint = (pts, pivot, ang) => {
   const c = Math.cos(ang), s = Math.sin(ang);
   return pts.map(([x, y]) => { const dx = x - pivot[0], dy = y - pivot[1]; return [pivot[0] + dx * c - dy * s, pivot[1] + dx * s + dy * c]; });
 };
+
+// 휴대폰은 Shift가 없으니 빈 곳을 길게 누른 뒤 끌면 사각형으로 고른다.
+// 누른 채 거의 안 움직이고 LONG_PRESS_MS가 지나면 go(누른 자리). 그 전에 끌면 화면 돌리기로 보고 취소한다.
+export const LONG_PRESS_MS = 450;
+export const LONG_PRESS_SLOP_PX = 10;
+export function longPress(e, go, { ms = LONG_PRESS_MS, slop = LONG_PRESS_SLOP_PX, timer = setTimeout, clear = clearTimeout } = {}) {
+  const from = { clientX: e.clientX, clientY: e.clientY, pointerId: e.pointerId, pointerType: e.pointerType, longPress: true };
+  let t = timer(() => { t = null; go(from); }, ms);
+  const cancel = () => { if (t != null) clear(t); t = null; };
+  const move = (m) => { if (t != null && m.pointerId === from.pointerId && Math.hypot(m.clientX - from.clientX, m.clientY - from.clientY) > slop) cancel(); };
+  return { move, cancel, pending: () => t != null };
+}
