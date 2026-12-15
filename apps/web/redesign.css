@@ -1149,3 +1149,25 @@ body:has(.studio) .onb :is(p, label, legend, .onb-chip) { word-break: keep-all; 
   .studio:not(.app, .walking, .run-on).alt-sel:not(.laundry-sel):not(.cab-sel) #insp > .insp-links { display: flex; }
   .studio:not(.app, .walking, .run-on).alt-sel:not(.laundry-sel):not(.cab-sel) #insp > [hidden] { display: none; }
 }
+
+/* ===== 조작부 크기 (12-15 화면 점검): 누르는 것은 PC 36px·휴대폰 44px, 글자는 12px 아래로 쓰지 않는다 =====
+   판마다 따로 맞추지 않고 여기 한 곳에서 잡는다. */
+.small { min-height: 36px; }
+.act-bar.near:not(.sizing) .act, .vbtn, .time-bar .tb-end,
+:is(.benefit-badge, .benefit-chip) { font-size: 12px; }
+.studio .canvas .minimap :is(.mini-grow, .pip-swap) { min-height: 36px; padding: 0 12px; font-size: 12px; }
+/* 색 동그라미는 보이는 크기 그대로, 누르는 칸만 넓게 (마우스도) */
+.lib .vsw { position: relative; }
+.lib .vsw::after { content: ""; position: absolute; inset: -7px; }
+.lib-fold { width: 36px; }
+.re-add-s { min-height: 36px; padding: 0 12px; }
+.icon-btn.sm { min-width: 36px; min-height: 36px; }
+.pfl-manual .link, .insp-links :is(a, .linklike) { min-height: 36px; display: inline-flex; align-items: center; }
+.bot-x, .bot-hint .bot-x { min-width: 36px; min-height: 36px; }
+.time-bar input[type="range"] { min-height: 36px; }
+:is(.seg2, .seg3).band button { min-height: 36px; }
+@media (max-width: 900px) {
+  .small, .re-add-s, .pfl-manual .link, .insp-links :is(a, .linklike), :is(.seg2, .seg3).band button { min-height: 44px; }
+  .icon-btn.sm, .bot-x, .bot-hint .bot-x { min-width: 44px; min-height: 44px; }
+  .time-bar input[type="range"] { min-height: 44px; }
+}
