@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import * as draft from '../../apps/web/js/designdraft.js';
 import {newFlow} from '../../apps/web/js/planflow.js';
+import * as areas from '../../apps/web/js/areadesign.js';
 import {areaChatQuestion,areaChatChoices,selectDesignZone} from '../../apps/web/js/areadesign.js';
 import {loadRecommendations} from '../../apps/web/js/kitchenrecommendations.js';
 const kitchen={zone_id:'k',purpose:'kitchen',name:'kitchen',polygon_m:[[0,0],[5,0],[5,4],[0,4]]};
@@ -77,4 +78,31 @@ test('이전 영역의 응답 버튼은 새 영역에 기존 가전 유지 요�
  const editor={hauni:()=>true,draftRev:()=>0,regionToken:()=>f.zone.zone_id,designSummary:()=>draft.designSummary(f),applyPatch:()=>({kept:[],actions:[]}),asked(){}};
  const e={pid:'p',botForm:{dataset:{}},bot:{classList:{add(){},remove(){}}},say:()=>wait,esc:String,DOTS:'...',document:{getElementById:()=>null},runEd:editor,syncHauniPrompt(){},kit:{active:()=>false},post:async()=>{calls++;return {type:'design_draft',message:'선택',patch:{},ask:{key:'appliances',choices:[{label:'기존 가전 유지',say:'기존 가전을 유지할게요'}]}};},zones:[],botLog:{scrollTop:0,scrollHeight:0},toast(){}};
  await actual('remodel','ask',e)('좋아');selectDesignZone(f,living);button.onclick();await new Promise(r=>setImmediate(r));assert.equal(calls,1);
+});
+
+test('상단 새 가전 추가는 AI 문장 대신 같은 추천 열기 동작을 고른다',()=>{
+ const s={area_first:true,zone_id:'k',zone_name:'주방',zone_purpose:'kitchen',skus:[],existing:0,no_appliances:false};
+ const c=areaChatChoices(s).find(c=>c.label==='새 가전 추가');assert.equal(c?.action,'appliances');assert.equal(c.mode,'recommend');assert.equal(c.say,undefined);
+});
+
+test('추천 단계의 현재 질문과 목록 보기 버튼은 실제 영역명과 일치한다',()=>{
+ for(const skus of [[],['D']]){const s={zone_id:'k',zone_name:'우리 주방',zone_purpose:'kitchen',skus,appliance_mode:'recommend'};
+ assert.equal(areaChatQuestion(s),'우리 주방에 놓을 가전을 골라보세요');assert.ok(areaChatChoices(s).some(c=>c.label==='추천 목록 보기'&&c.action==='appliances'));}
+});
+
+test('과거 안내의 새 가전 추가도 AI 재전송 없이 목록만 열고 대화는 보존한다',async()=>{
+ const f=fresh(),button={dataset:{hdSay:'0'}};let calls=0,opened=0,removed=0,messages=0;
+ const wait={innerHTML:'',querySelectorAll:()=>[button],querySelector:()=>({remove(){removed++;}})};
+ const editor={hauni:()=>true,draftRev:()=>0,regionToken:()=>f.zone.zone_id,designSummary:()=>draft.designSummary(f),applyPatch:()=>({kept:[],actions:[]}),asked(){}};
+ const mode=choice=>choice.action==='appliances'?choice.mode:choice.say==='새 가전을 추천해 줘'?'recommend':null;
+ const e={pid:'p',botForm:{dataset:{}},bot:{classList:{add(){},remove(){}}},say:()=>{messages++;return wait;},esc:String,DOTS:'...',document:{getElementById:()=>null},runEd:editor,syncHauniPrompt(){},kit:{active:()=>false},post:async()=>{calls++;return {type:'design_draft',message:'이전 안내',patch:{},ask:{key:'appliances',choices:[{label:'새 가전 추가',say:'새 가전을 추천해 줘'}]}};},zones:[],botLog:{scrollTop:0,scrollHeight:0},toast(){},applianceChoiceMode:areas.applianceChoiceMode,showHauniAppliances(){opened++;}};
+ await actual('remodel','ask',e)('좋아');const history=wait.innerHTML;const count=messages;
+ button.onclick();button.onclick();await new Promise(r=>setImmediate(r));assert.equal(calls,1);assert.equal(opened,2);assert.equal(removed,0);assert.equal(messages,count);assert.equal(wait.innerHTML,history);
+});
+
+test('누락·잘못된 추천 응답은 빈 결과가 아니라 실패·다시 시도로 구분한다',async()=>{
+ for(const response of [{},null, {recommendations:{}},{recommendations:[null]},{recommendations:[{sku:''}]},{recommendations:[{sku:'D'}, {sku:12}]}]){
+ const f=fresh();f.pickMode='recommend';f.skus=['R'];await loadRecommendations(f,async()=>response,'p');
+ assert.ok(f.recommendationError,'malformed response is an error');const html=draft.designAppsHtml(f,h);assert.match(html,/다시 시도/);assert.doesNotMatch(html,/추천할 모델을 찾지 못/);assert.deepEqual(f.skus,['R']);}
+ const f=fresh();f.pickMode='recommend';await loadRecommendations(f,async()=>({recommendations:[]}), 'p');assert.equal(f.recommendationError,null);assert.match(draft.designAppsHtml(f,h),/직접 모델 고르기/);
 });
