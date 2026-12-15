@@ -29,6 +29,15 @@ test("영역 그리기: 점 3개 이상에서 첫 점 가까이 누르면 닫힌
   assert.deepEqual(centroid([[0, 0], [2, 0], [2, 2], [0, 2]]), [1, 1]);
 });
 
+// 지예(12-15): 점을 다 찍고 마지막 점을 다시 눌러도 닫힌다. 마지막 점 쪽은 화면 몇 px 안(lastTol)만이라 짧은 변은 그대로 찍힌다
+test("영역 그리기: 점 3개 이상에서 마지막 점을 다시 눌러도 닫힌다", () => {
+  const pts = [[0, 0], [2, 0], [2, 2]];
+  assert.equal(closesAt(pts, [2.02, 1.99], 0.3, 0.1), true);
+  assert.equal(closesAt(pts.slice(0, 2), [2, 0], 0.3, 0.1), false);
+  assert.equal(closesAt(pts, [2, 2.2], 0.3, 0.1), false); // 마지막 점에서 20 cm 떨어진 곳은 새 꼭짓점
+  assert.equal(closesAt(pts, [2.02, 1.99]), false); // lastTol을 안 주면 예전처럼 첫 점만
+});
+
 // 영역 점 찍기 도움: 벽 끝·다른 영역 꼭짓점 > 앞 점과 수평·수직 > 벽 위 > 10 cm 격자. Alt(free)면 그대로
 test("snapZonePoint: 벽 끝·영역 꼭짓점 가까이면 그 점에", async () => {
   const { snapZonePoint } = await import("../../apps/web/js/areas.js");
