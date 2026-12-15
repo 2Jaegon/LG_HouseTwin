@@ -296,6 +296,19 @@ def moved_points(points, w: Wall, delta) -> list[tuple[float, float]]:
     return out
 
 
+def moved_ring(ring, w: Wall, delta) -> list[tuple[float, float]]:
+    """바닥 테두리·영역 다각형: 벽 w를 따라 놓인 변(벽 길이 안에서 겹친 변)의 꼭짓점만 delta만큼 옮긴다.
+    벽 끝에 모서리만 닿은 옆 방은 그대로 둔다 (지예 12-15: 그 모서리만 끌려가 집 밖까지 사다리꼴이 됐다)"""
+    L = math.dist(w.start, w.end)
+    reach = (w.thickness_m or DEFAULT_T) / 2 + FLOOR_REACH_M
+    offs = [_off(p, w.start, w.end) for p in ring]
+    along = [offs[i][1] <= reach and offs[i - 1][1] <= reach
+             and min(L, max(offs[i][0], offs[i - 1][0])) - max(0.0, min(offs[i][0], offs[i - 1][0])) >= MIN_OVERLAP_M
+             for i in range(len(ring))]  # 변 (i-1, i)
+    return [(round(p[0] + delta[0], 3), round(p[1] + delta[1], 3)) if along[i] or along[(i + 1) % len(ring)] else (p[0], p[1])
+            for i, p in enumerate(ring)]
+
+
 def _overlap(w: Wall, s: Wall) -> float:
     """나란한 벽 s가 w와 길이 방향으로 겹친 길이 m (안 겹치면 0 이하)"""
     ta, tb = _off(s.start, w.start, w.end)[0], _off(s.end, w.start, w.end)[0]
@@ -375,6 +388,14 @@ def move_wall(room: Room, wall_id: str, distance_m: float) -> tuple[Room, dict]:
     if not 0.001 <= abs(d) <= MAX_MOVE_M:
         raise ValueError("distance")
     nx, ny = outward(room, wall_id)
+    for s in room.walls:  # 바깥벽(새시) 면 앞까지 밀었으면 그 줄로 합친다 (지예 12-15: 면에 붙어 새시가 그대로 남고 창만 따라갔다)
+        if s.wall_id == wall_id or not _parallel(s, w) or _overlap(w, s) < MIN_OVERLAP_M:
+            continue
+        mid = ((s.start[0] + s.end[0]) / 2, (s.start[1] + s.end[1]) / 2)
+        c, gap = (mid[0] - w.start[0]) * nx + (mid[1] - w.start[1]) * ny, ((w.thickness_m or DEFAULT_T) + (s.thickness_m or DEFAULT_T)) / 2
+        if abs(c) > gap and c * d > 0 and 0 < abs(c) - abs(d) <= gap + MERGE_M and _outer_wall(room.walls, w, s, c, (nx, ny)):
+            d = c
+            break
     delta = (nx * d, ny * d)
     shift = lambda p: (p[0] + delta[0], p[1] + delta[1])  # noqa: E731
     others = [x for x in room.walls if x.wall_id != wall_id]
@@ -511,8 +532,8 @@ def move_wall(room: Room, wall_id: str, distance_m: float) -> tuple[Room, dict]:
     openings = [o for o in openings if not any(o is j for j in joined) or not any(
         min(n.offset_m + n.width_m, o.offset_m + o.width_m) - max(n.offset_m, o.offset_m) > REPLACE_M for n in own)]
     merged = merged or bool(laps)
-    floor =moved_points(room.floor, w, delta) if room.floor else room.floor
-    floors = [moved_points(r, w, delta) for r in room.floors] if room.floors else room.floors
+    floor = moved_ring(room.floor, w, delta) if room.floor else room.floor
+    floors = [moved_ring(r, w, delta) for r in room.floors] if room.floors else room.floors
     fixed = tidy_openings(room.model_copy(update={"walls": keep, "openings": openings, "floor": floor, "floors": floors}))
     return fixed, {"moved": wall_id, "delta": [round(delta[0], 3), round(delta[1], 3)], "stretched": stretched,
                    "removed": gone, "added": added, "merged": merged, "merged_into": into.wall_id if into is not None else None,
