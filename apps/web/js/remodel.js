@@ -606,7 +606,11 @@ export async function customer(pid) {
     editorViewport: full => editorViewport(full),
     previewBlock:(from,to,yaw,base)=>blockCatalog(from,to,yaw,base),
     previewSnap:(to,yaw)=>snapCatalog(to,yaw),
-    onPreviewMove:pose=>updateCatalog(pose),
+    onPreviewMove:(pose,wanted)=>{ // 벽에 거는 제품: 가리킨 자리에서 가장 가까운 벽에 걸려 미끄러진다 (고른 벽도 같이 바뀐다)
+      const s=catalogDraft?.state();
+      if(s?.requiredSurface==='wall' && wanted){const h=hangPose(s.sku,s.size_m,null,null,wanted,s.surface?s.base_m:null);if(h){updateCatalog({center_xz:h.xz,yaw_rad:h.yaw,base_m:h.base,surface:{kind:'wall',id:h.wall}});return;}}
+      updateCatalog(pose);
+    },
     onPreviewCancel:pose=>updateCatalog(pose),
     onWalkStop: () => setTouring(false), // 직접 걷거나 화면을 누르면 이어 보기를 멈춘다
     canDrag: (id) => !curtainArm && !lightArm && !lightRealState && !laundryRealState && !runEd && !kitReal && mode === "move" && !armed && !armedRouter && !armedStart && id === selPl && !isLocked(id) && !hungId(id),
@@ -3274,8 +3278,9 @@ export async function customer(pid) {
     const s=catalogDraft?.state();if(!s || s.surface)return to;
     const walls=standingWalls().map(w=>({start:w.start,end:w.end,t:w.thickness_m || .1}));
     const others=project.scene_state.placements.filter(p=>p.size_m).map(p=>({xz:p.center_xz,yaw:p.yaw_rad,w:p.size_m[0],d:p.size_m[2]}));
-    const r=snapPose({xz:to,yaw,w:s.size_m[0],d:s.size_m[2],reach:.06,keepYaw:true},walls,others,to);
-    return Math.abs(r.yaw-yaw)<1e-6 && Math.hypot(r.xz[0]-to[0],r.xz[1]-to[1])<=.08 ? r.xz : to;
+    const reach=mountOf(s.sku)?MOUNT_REACH_M:.06; // 벽에 붙여 설치하는 제품은 놓인 제품 끌기처럼 멀리서도 벽으로
+    const r=snapPose({xz:to,yaw,w:s.size_m[0],d:s.size_m[2],reach,keepYaw:true,...(mountOf(s.sku)?{mustBack:true}:{})},walls,others,to);
+    return Math.abs(r.yaw-yaw)<1e-6 && Math.hypot(r.xz[0]-to[0],r.xz[1]-to[1])<=reach+.02 ? r.xz : to;
   };
   let catalogStart=0;
   const beginCatalogPlacement = async (sku,size_override=null) => {
@@ -3315,7 +3320,7 @@ export async function customer(pid) {
     actBar.hidden=false;actBar.classList.remove('sizing','colouring','dooring');
     actBar.innerHTML=`<span class="act-tag">${esc(nameOf(s.sku))} 미리보기</span><span style="font-size:12px">${esc(status)}${reason?' · '+esc(reason):''}</span>
       <button class="ghost small" id="draftRotate" ${s.saving?'disabled':''}>회전</button>
-      ${s.requiredSurface?`<button class="ghost small" id="draftSurface" ${s.saving?'disabled':''}>${esc(label)} 선택</button>`:''}
+      ${s.requiredSurface && s.requiredSurface!=='wall'?`<button class="ghost small" id="draftSurface" ${s.saving?'disabled':''}>${esc(label)} 선택</button>`:''}
       <button class="ghost small" id="draftAlign" ${s.saving?'disabled':''}>벽에 붙이기</button>
       <button class="primary small" id="draftConfirm" ${s.saving||!s.pose||!geometry.okay||needs||checked?.verdict==='no_fit'||checked?.can_place===false?'disabled':''}>${s.saving?'확인 중…':'배치 확정'}</button>
       <button class="ghost small" id="draftCancel" ${s.committing?'disabled':''}>취소</button>`;
@@ -3323,8 +3328,11 @@ export async function customer(pid) {
     document.getElementById('draftRotate').onclick=()=>s.pose&&rotateCatalog(ROT_STEP);
     document.getElementById('draftSurface')?.addEventListener('click',()=>{catalogSurfacePick=s.requiredSurface;setHint(`${label} 설치면을 3D에서 선택해 주세요`);});
     document.getElementById('draftAlign').onclick=()=>{
-      if(s.requiredSurface==='wall'){catalogSurfacePick='wall';setHint('설치할 실제 벽을 선택해 주세요');return;}
       if(!s.pose)return;
+      if(s.requiredSurface==='wall'){ // 가장 가까운 벽에 바로 건다 (다른 벽은 끌어서)
+        const h=hangPose(s.sku,s.size_m,null,null,s.pose.center_xz,s.surface?s.base_m:null);
+        if(h)updateCatalog({center_xz:h.xz,yaw_rad:h.yaw,base_m:h.base,surface:{kind:'wall',id:h.wall}});else toast('이 제품을 걸 수 있는 벽이 없어요');return;
+      }
       const sn=snapAt(s.sku,s.size_m,s.pose.center_xz,s.pose.yaw_rad,null,false);
       if(sn?.wall)updateCatalog({center_xz:sn.xz,yaw_rad:sn.yaw});else toast('가까운 벽으로 옮긴 뒤 벽에 붙이기를 눌러 주세요');
     };
