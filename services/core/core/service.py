@@ -386,6 +386,10 @@ class Service(RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin
         (d / "plan" / "read.json").write_text(plan.model_dump_json(), encoding="utf-8")  # 도면 치수 대조에 쓴다
         stage("scene")
         self._rebuild(pid)
+        try:  # 벽 수정 창 밑그림(벽 줄 찾기·늘인 그림)을 만드는 화면에서 미리 해 둔다. 처음 열 때 4~5초 걸렸다
+            self.floorplan_fit_path(pid)
+        except Exception:  # 밑그림을 못 만들어도 집은 만든다 (창을 열 때 다시 해 본다)
+            pass
         return self.get_project(pid)
 
     def list_projects(self) -> list[dict]:
