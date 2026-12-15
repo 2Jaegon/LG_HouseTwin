@@ -1,7 +1,7 @@
 // 영역 화면 도움 함수 (apps/web/js/areas.js)
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { placedText, zoneName, closesAt, centroid, labelAt, paintPlaces, roomGroups } from "../../apps/web/js/areas.js";
+import { spotText, placedText, zoneName, closesAt, centroid, labelAt, paintPlaces, roomGroups } from "../../apps/web/js/areas.js";
 
 test("배치하기 알림: 맞는 영역에 놓으면 그 영역 이름", () => {
   assert.match(placedText("냉장고를", { kind: "in", name: "주방" }), /^주방에 놓았어요/);
@@ -177,4 +177,15 @@ test("labelAt: ㄷ자 영역 이름표는 비어 있는 오목한 곳이 아니�
   const c = [[5, 0], [8, 0], [8, 3], [5, 3], [5, 2.5], [7, 2.5], [7, 0.5], [5, 0.5]];
   const [x, y] = labelAt(c);
   assert.ok(x > 7 && x < 8 && y > 0.5 && y < 2.5, `${x},${y}`);
+});
+
+test('배치하기 미리 보기 한 줄: 어느 영역 어디에 놓일지', () => {
+  assert.equal(spotText({ kind: 'in', name: '주방' }, 'wall'), '주방 벽 쪽에 놓을게요');
+  assert.equal(spotText({ kind: 'in', name: '거실' }, 'hang'), '거실 벽에 걸게요');
+  assert.equal(spotText({ kind: 'in', name: '주방' }, 'top'), '주방 상판 위에 놓을게요');
+  assert.equal(spotText({ kind: 'in', name: '주방' }, 'bay'), '주방 장 줄 안에 넣을게요');
+  assert.equal(spotText({ kind: 'in', name: '거실' }, 'free'), '거실 빈 곳에 놓을게요');
+  assert.equal(spotText({ kind: 'any', name: null, missed: '주방' }, 'wall'), '주방 영역에 자리가 없어 다른 벽 쪽에 놓을게요');
+  assert.equal(spotText({ kind: 'any', name: null }, 'hang'), '벽에 걸게요');
+  assert.equal(spotText(null), '놓을 자리를 찾았어요');
 });

@@ -1031,6 +1031,12 @@ def auto_place(pid: str, body: AutoPlaceIn, s: Service = S):
     return s.auto_place(pid, body.sku, body.color, body.size_m)
 
 
+@app.post("/api/projects/{pid}/auto-spot")
+def auto_spot(pid: str, body: AutoPlaceIn, s: Service = S):
+    """배치하기 미리 보기 자리: auto-place가 놓을 자리를 저장 없이."""
+    return s.auto_spot(pid, body.sku, body.size_m)
+
+
 @app.post("/api/projects/{pid}/placements/{plid}/copy")
 def copy_placement(pid: str, plid: str, s: Service = S):
     return s.copy_placement(pid, plid)

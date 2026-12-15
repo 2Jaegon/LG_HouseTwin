@@ -24,6 +24,16 @@ export function placedText(what, area) {
   return `${what} 공간에 놓았어요. ${tail}`;
 }
 
+/** 배치하기 미리 보기 한 줄: 어디에 어떻게 놓일지. area = auto-spot 응답의 {kind, name, missed}, how = 응답의 how */
+const HOW = { hang: "벽에 걸게요", top: "상판 위에 놓을게요", bay: "장 줄 안에 넣을게요", wall: "벽 쪽에 놓을게요", free: "빈 곳에 놓을게요" };
+export function spotText(area, how) {
+  const what = HOW[how];
+  if (!what) return "놓을 자리를 찾았어요";
+  if (area?.kind === "in" && area.name) return `${area.name} ${what}`;
+  if (area?.missed) return `${area.missed} 영역에 자리가 없어 다른 ${what}`;
+  return what;
+}
+
 /** 방·영역을 눌렀을 때 고를 것. 다른 것은 그것, 이미 고른 것이나 빈 곳(id 없음)은 풀기(null) */
 export const pickAgain = (cur, id) => (id && id !== cur ? id : null);
 
