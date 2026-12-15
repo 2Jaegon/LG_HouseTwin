@@ -181,13 +181,40 @@ export function homeMarks(home) {
   return { owned, pins };
 }
 
+/** 본 화면 평면도에 그리는 영역·설비 고치기 (3D의 homeedit3d.js와 같은 상태 s = {edit, marks}).
+ *  손잡이는 data-mark = "v:<번호>" · "p:<핀 id>" · "o:<보유 가전 id>"로 3D와 같은 이름을 쓴다 */
+export function homeEditSvg(s, sw) {
+  if (!s?.edit) return "";
+  const { zones = [], draft = [], snap, marks = [] } = s.edit, on = new Set(marks.filter((m) => m.sel).map((m) => m.mark));
+  let h = "";
+  const z = zones.find((q) => q.sel);
+  if (z) {
+    h += `<polygon class="he-zone" points="${z.polygon.map((p) => p.join(",")).join(" ")}" style="stroke-width:${sw(2.5)}px"/>`;
+    h += z.polygon.map(([x, y], i) => `<g data-mark="v:${i}"><circle class="he-grip" cx="${x}" cy="${y}" r="${sw(13)}"/><circle class="he-dot" cx="${x}" cy="${y}" r="${sw(5.5)}" style="stroke-width:${sw(2)}px"/></g>`).join("");
+  }
+  for (const o of s.marks?.owned || []) {
+    const [w, , d] = o.size_m, [x, y] = o.center_xz, deg = ((o.yaw_rad - Math.PI / 2) * 180) / Math.PI;
+    h += `<g class="hp-own${o.keep ? " keep" : ""}${on.has(`o:${o.id}`) ? " sel" : ""}" data-mark="o:${esc(o.id)}"><rect transform="rotate(${deg} ${x} ${y})" x="${x - w / 2}" y="${y - d / 2}" width="${w}" height="${d}" style="stroke-width:${sw(on.has(`o:${o.id}`) ? 2.5 : 1.5)}px"/></g>`;
+  }
+  for (const p of s.marks?.pins || []) {
+    const [x, y] = p.xz;
+    h += `<g class="hp-pin k-${esc(p.kind)} s-${esc(p.status)}${on.has(`p:${p.pin_id}`) ? " sel" : ""}" data-pin="${esc(p.pin_id)}" data-mark="p:${esc(p.pin_id)}"><circle cx="${x}" cy="${y}" r="${sw(9)}" style="stroke-width:${sw(on.has(`p:${p.pin_id}`) ? 3 : 1.5)}px"/></g>`;
+  }
+  const last = draft[draft.length - 1], dash = `stroke-width:${sw(2)}px;stroke-dasharray:${sw(6)} ${sw(4)}`;
+  if (draft.length > 1) h += `<polyline class="hp-draft" points="${draft.map((p) => p.join(",")).join(" ")}" style="${dash}"/>`;
+  if (last && snap) h += `<line class="hp-draft" x1="${last[0]}" y1="${last[1]}" x2="${snap.point[0]}" y2="${snap.point[1]}" style="${dash}"/>`;
+  h += draft.map((p, i) => `<circle class="hp-draft-pt${i === 0 && draft.length >= 3 ? " close" : ""}" cx="${p[0]}" cy="${p[1]}" r="${sw(i === 0 ? 7 : 5)}"/>`).join("");
+  if (snap) h += `<circle class="he-snap" cx="${snap.point[0]}" cy="${snap.point[1]}" r="${sw(snap.close ? 9 : 5)}" style="stroke-width:${sw(2)}px"/>`;
+  return h;
+}
+
 // ---------------- 2D: 보유 가전·설비 위치 표시 ----------------
 /** 큰 평면도 창. 영역(주방·거실…)을 점으로 그리고, 콘센트·급수·배수 핀을 찍고 옮기고 지운다. 보유 가전을 벽에 놓고 옮기고 돌린다.
  *  3D는 onChange로 다시 그린다. first = 처음 집을 만들 때(건너뛰기·다 했어요, 영역을 도면 방 이름으로 미리 채움).
  *  token = 막 만든 집이라 브라우저가 아직 모르는 집 링크 토큰. done은 창이 닫히면 "done"·"skip"으로 풀린다
- *  dock = 편집기 3D 오른쪽에 붙이는 창 (평면도 없이 오른쪽 칸만). 바닥은 3D가 맡는다: 누르기 tap, 끌기 drag·drop, 그림은 onDraw로
- *  넘긴다 ({edit: viewer.setHomeEdit, marks: viewer.setHomeMarks}). onPlan = '평면도에서 보기' (평면도 창으로 바꿔 열기) */
-export function openHomePanel({ pid, room, placements, onChange, first = false, token = null, dock = false, onDraw = null, onPlan = null }) {
+ *  dock = 편집기 옆 칸에 붙이는 판 (평면도 없이 칸만). 바닥은 본 화면 3D·평면도가 맡는다: 누르기 tap, 끌기 drag·drop, 그림은 onDraw로
+ *  넘긴다 ({edit: viewer.setHomeEdit·homeEditSvg, marks: viewer.setHomeMarks}) */
+export function openHomePanel({ pid, room, placements, onChange, first = false, token = null, dock = false, onDraw = null }) {
   const el = document.createElement("section");
   el.className = first ? "hp hp-first" : dock ? "hp hp-dock" : "hp";
   el.setAttribute("role", dock ? "region" : "dialog");
@@ -195,7 +222,7 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
   if (!dock) document.body.append(el);
   let pinSaving = null, home = null, zones = [], tool = "select", newStatus = "existing", sel = null, placing = null, drag = null;
   let draft = [], newPurpose = "kitchen", filled = false, tidied = false, tab = "zone"; // tab: 영역·배수·급수·콘센트·기존 가전 중 지금 보는 것
-  const WHERE = dock ? "3D 바닥" : "도면"; // 안내 글: 3D에 붙인 창은 바닥을 누른다
+  const WHERE = dock ? "바닥" : "도면"; // 안내 글: 본 화면에 붙인 판은 3D든 평면도든 바닥을 누른다
   let hist = [], zv = null, press = null; // 이 창에서 한 일(되돌리기용), 확대한 평면 viewBox (다시 그려도 유지)
   let finish;
   const done = new Promise((r) => (finish = r));
@@ -398,7 +425,7 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
       <header class="hp-head">${first
         ? `<div><h2>영역과 설비 표시</h2><p class="sub">주방·거실 영역과 콘센트·급수·배수를 찍어 두면 가전을 어울리는 곳에 놓아요.</p></div>
         <div class="row"><button type="button" class="ghost" id="hpSkip">건너뛰기</button><button type="button" class="primary" id="hpDone">다 했어요</button></div>`
-        : dock ? `<h2 class="insp-name">영역·설비</h2><span>${onPlan ? `<button type="button" class="ghost small" id="hpPlanView" title="큰 평면도 창에서 고쳐요">평면도에서 보기</button>` : ""}<button type="button" class="ghost small" id="hpClose">닫기</button></span>`
+        : dock ? `<h2 class="insp-name">영역·설비</h2><span><button type="button" class="ghost small" id="hpClose">닫기</button></span>`
         : `<div><h2>영역·설비·기존 가전</h2><p class="sub">영역과 콘센트·급수·배수, 지금 쓰는 가전 자리를 표시해요. 모르는 곳은 비워 둬도 돼요.</p></div>
         <button type="button" class="ghost small" id="hpClose">닫기</button>`}</header>
       <div class="hp-tools">${hpTabs(tab, { owned: showOwned, counts })}
@@ -429,7 +456,6 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
       if (sel?.type === "zone") svg.querySelector(`[data-zone="${CSS.escape(sel.id)}"]`)?.classList.add("sel");
       svg.classList.toggle("placing", !!placing || tool !== "select");
     } else draw3d();
-    el.querySelector("#hpPlanView")?.addEventListener("click", () => onPlan());
     el.querySelector("#hpClose")?.addEventListener("click", () => close("done"));
     el.querySelector("#hpSkip")?.addEventListener("click", () => close("skip"));
     el.querySelector("#hpDone")?.addEventListener("click", () => close("done"));
@@ -714,7 +740,7 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
   };
 
   // ---- 3D (dock): 바닥 그림은 onDraw로, 누르기·끌기는 편집기가 tap·drag·drop으로 넘긴다 ----
-  let hoverAt = null, moving = null; // 붙을 자리 미리 보기, 끄는 중인 것 {mark, at, poly}
+  let hoverAt = null, hoverFree = false, moving = null; // 붙을 자리 미리 보기, 끄는 중인 것 {mark, at, poly}
   const SNAP_M = 0.12, CLOSE_M = 0.25; // 3D는 화면 px 대신 바닥 m로 붙인다
   const selZone = () => (sel?.type === "zone" ? zones.find((q) => q.zone_id === sel.id) : null);
   const snap3d = (raw, free = false) => closesAt(draft, raw, CLOSE_M) ? { point: draft[0], kind: "end", guides: [], close: true }
@@ -731,8 +757,8 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
     const view = moving && moving.mark[0] !== "v" ? { ...home,
       pins: home.pins.map((p) => (`p:${p.pin_id}` === moving.mark ? { ...p, xz: moving.at } : p)),
       owned: home.owned.map((o) => (`o:${o.id}` === moving.mark ? { ...o, place: { ...o.place, center_xz: moving.at } } : o)) } : home;
-    const snap = tool === "zone" && hoverAt ? snap3d(hoverAt) : null;
-    onDraw?.({ edit: { zones: zs, draft, snap: snap && { point: snap.point, close: !!snap.close }, marks: markList() }, marks: homeMarks(view) });
+    const snap = tool === "zone" && hoverAt ? snap3d(hoverAt, hoverFree) : null;
+    onDraw?.({ edit: { zones: zs, draft, snap: snap && { point: snap.point, close: !!snap.close }, marks: markList(), placing: !!placing || tool !== "select", saved: zones }, marks: homeMarks(view) });
   };
   const markSel = (m) => (m[0] === "p" ? { type: "pin", id: m.slice(2) } : m[0] === "o" ? { type: "owned", id: m.slice(2) } : null);
   /** 3D 바닥을 눌렀다. mark = 누른 손잡이(없으면 null). 고르기 도구면 핀·가전·영역을 고르고, 아니면 찍는다 */
@@ -747,7 +773,7 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
     }
     await tapAt(at, () => snap3d(at, !!e.altKey));
   });
-  const hover = (at) => { if (tool !== "zone") return; hoverAt = at; draw3d(); };
+  const hover = (at, free = false) => { if (tool !== "zone") return; hoverAt = at; hoverFree = free; draw3d(); };
   /** 손잡이를 끌 수 있나: 고른 영역의 꼭짓점, 고르기 도구일 때 핀·보유 가전 */
   const canDrag = (mark) => tool === "select" && !placing && (mark[0] === "v" ? !!selZone() : true);
   const dragMark = (mark, at, o = {}) => {

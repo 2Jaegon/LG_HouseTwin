@@ -12,10 +12,13 @@ test("위 '벽 고치기'는 3D 벽 고치기를 켜고 끈다 (평면도 편집
   assert.doesNotMatch(click, /openWallCheck/);
 });
 
-test("벽 카드에 '평면도에서 고치기'가 있고 그게 평면도 편집을 연다", () => {
-  assert.match(src, /id="wmPlan"[^>]*>평면도에서 고치기</);
-  const open = src.slice(src.indexOf('const openPlanEdit = '), src.indexOf('const openPlanEdit = ') + 300);
-  assert.match(open, /openWallCheck\(/);
+test("벽 카드의 '평면도에서 고치기'는 벽 고치기를 켠 채 본 화면만 바꾼다 (처음 만들 때 나오는 벽 확인 창을 열지 않는다)", () => {
+  assert.match(line('id="wmPlan"'), /"3D에서 고치기" : "평면도에서 고치기"/);
+  assert.match(line('const swapEditView = '), /setView\(studio\.dataset\.view === "plan" \? "3d" : "plan"\)/);
+  assert.match(line('$("wmPlan").onclick'), /swapEditView/);
+  // 벽 확인 창은 막 만든 집 첫 안내의 '벽 수정'(openPlanEdit)에서만 연다 (#201)
+  assert.equal(src.match(/openWallCheck\(/g).length, 1);
+  assert.match(line('openWallCheck({'), /again: true/);
 });
 
 test("'벽 고치기' 버튼은 스캔 집에서도 보인다 (3D 옮기기·높이는 스캔 벽도 된다)", () => {
@@ -31,7 +34,7 @@ test("벽 고치기 중 바닥을 누르면 고른 벽을 그 자리로 옮긴�
 
 test("옮길 자리에 마우스를 올리면 미리 보여 준다 (벽·바닥 둘 다)", () => {
   assert.match(line('onWallHover:'), /hoverWallId = id/);
-  assert.match(line('onHover: (p) =>'), /moveWallHandlers\.hover/);
+  assert.match(line('onHover: (p'), /moveWallHandlers\.hover/);
   assert.match(src, /moveTarget\(/);
 });
 

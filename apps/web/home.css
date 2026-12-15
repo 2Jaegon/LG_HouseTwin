@@ -142,6 +142,13 @@
 .hp-draft-pt { fill: var(--sheet); stroke: var(--ink); stroke-width: .02; }
 .hp-draft-pt.close { fill: var(--lg); }
 .hp-plan .zone { cursor: pointer; }
+/* 본 화면 평면도에서 영역·설비 고치기 (remodel.js drawDock) */
+.plan.placing, .plan.placing * { cursor: crosshair !important; }
+.he-zone { fill: var(--lg); fill-opacity: .14; stroke: var(--lg); pointer-events: none; }
+.he-grip { fill: transparent; cursor: grab; }
+.he-dot { fill: #fff; stroke: var(--lg); pointer-events: none; }
+.he-snap { fill: none; stroke: var(--lg); pointer-events: none; }
+#homeEdit .hp-draft, #homeEdit .hp-draft-pt { pointer-events: none; }
 .hp-plan .zone.sel { fill-opacity: .3; }
 .hp-zones { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-direction: column; gap: 2px; }
 .hp-zone-btn { display: flex; align-items: center; justify-content: flex-start; gap: 8px; width: 100%; padding: 6px 4px; border: 0; border-radius: 6px; background: none; font: inherit; text-align: left; cursor: pointer; }
