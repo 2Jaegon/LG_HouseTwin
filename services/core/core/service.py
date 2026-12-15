@@ -2707,6 +2707,8 @@ class Service(RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin
             if r is None:
                 continue
             found.append((rank.get(r.verdict.value, 3), i, {"sku": sku, "verdict": r.verdict.value, "wall_id": r.pose.wall_id}))
+            if sum(t[0] == 0 for t in found) >= limit:
+                break  # 적합이 limit개 모이면 뒤 제품은 순서상 앞설 수 없다. 자리 찾기가 제품마다 1초 넘게 서버를 붙잡는다
         found.sort(key=lambda t: t[:2])
         return {"items": [t[2] for t in found[:limit]]}
 

@@ -95,5 +95,8 @@ export function foldPage({ sources, target, cover, reveal = () => {} }) {
     if (stop) return;
     await play(layer, [{ opacity: 1 }, { opacity: 0 }], 160, "linear");
   })().finally(() => layer.remove());
-  return { done, cancel: () => { stop = true; layer.getAnimations({ subtree: true }).forEach((a) => a.finish()); layer.remove(); } };
+  return { done, cancel: () => { stop = true; stopAnimations(layer.getAnimations({ subtree: true })); layer.remove(); } };
 }
+
+/** 접는 화면을 치울 때 돌던 애니메이션을 멈춘다. finish()는 복사한 화면의 끝없는 CSS 애니메이션(하우니 얼굴)에서 오류가 나 cancel()을 쓴다 */
+export const stopAnimations = (list) => list.forEach((a) => a.cancel());
