@@ -1372,11 +1372,13 @@ class Service(RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin
         영역·설비 창을 열 때 부른다. 정리할 게 없으면 집을 바꾸지 않는다."""
         p = self.get_project(pid)
         num = lambda z: int(z["zone_id"].split("_")[-1]) if z["zone_id"].split("_")[-1].isdigit() else 0
-        order = [z["zone_id"] for z in sorted(self.db.list("zone", parent=pid), key=num)]
+        # 영역은 한 번에 읽고 바꾼 뒤에만 다시 읽는다 (쌍마다 하나씩 읽으면 운영 DB에서 몇 초씩 걸린다)
+        zs = {z["zone_id"]: z for z in self.db.list("zone", parent=pid)}
+        order = [z["zone_id"] for z in sorted(zs.values(), key=num)]
         room, changed, k = None, False, 1
         while k < len(order):
-            new = self.db.get("zone", order[k])
-            older = [z for z in (self.db.get("zone", i) for i in order[:k]) if z is not None]
+            new = zs.get(order[k])
+            older = [zs[i] for i in order[:k] if i in zs]
             if new is None or len(new.get("polygon_m") or []) < 3:
                 k += 1
                 continue
@@ -1386,6 +1388,7 @@ class Service(RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin
                 changed = True
                 order[k:k] = rec["added"]  # 떼어 낸 조각은 먼저 만든 영역의 몫: 뒤 영역보다 먼저인 차례
                 k += len(rec["added"])
+                zs = {z["zone_id"]: z for z in self.db.list("zone", parent=pid)}
             k += 1
         if changed:
             self._save_project(p)
