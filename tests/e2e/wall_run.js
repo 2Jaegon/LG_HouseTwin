@@ -113,7 +113,7 @@ const check = (name, ok, info = "") => {
   m = await mods();
   check("+ 추가는 바로 놓지 않고 미리보기만 (저장 0개)", m.length === 1 && m[0].pend && (await savedCabs(pid)).length === 0, m.map((x) => x.label).join(","));
   const chip = await page.$eval(".re-req", (e) => e.textContent);
-  check("미리보기 중에는 싱크대가 필수 목록에 '미리보는 중'으로 남는다", chip.includes("싱크대") && chip.includes("미리보는 중"));
+  check("미리보기 중인 싱크대는 필수 목록에서 빠진다 (3D에 미리보기가 보인다)", !chip.includes("싱크대") && !(await page.$('[data-need="sink_800"]')));
   await shot("run_sink_preview.png");
   await click("#rePlace");
   let cabs = await savedCabs(pid);

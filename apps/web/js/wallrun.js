@@ -2,7 +2,7 @@
 // 고칠 때마다 서버 미리보기(/runs/preview)를 받아 3D에 그대로 보여 준다. 장을 놓거나 '저장'을 눌러야 저장된다.
 // 자리·사용 폭·문제·판정·필수 구성은 서버가 계산한다. 여기서는 그리고, 고친 값을 모아 보낸다.
 import { bayCardHtml } from "./baycard.js";
-import { esc } from "./core.js";
+import { CATEGORY, esc } from "./core.js";
 import { openEdit, editPolygon, wireEditor } from "./kitchenarea.js";
 import { addSku, applyHouseholdContext, dropSku, findPlan, flowHtml, invalidateFlow, locationReady, newFlow, planReady, planRequest, productStatus, replaceAppliances, samePlanRequest, setDining, setFurniturePreferences, setIsland, setIslandShapes, setReference, setScope, setSite, setWall, setWallRange, setZone, toggleClear, toggleWall } from "./planflow.js";
 import { capturePanelState, restorePanelState } from "./panelstate.js";
@@ -14,7 +14,7 @@ import { wireReferenceGallery } from "./referencegallery.js";
 import { paletteCardsHtml, wirePalettePicker, profileCardsHtml } from "./palettepicker.js";
 import { siteAnswer } from "./kitchensite.js";
 import { requestPlans } from "./planclient.js";
-import { josa, nextState, placeable, placementErrors, setRows, snapS, swapKinds } from "./wallbuild.js";
+import { josa, moveOutLabel, nextState, optionNames, placeable, placementErrors, setRows, snapS, swapKinds } from "./wallbuild.js";
 
 const TIERS = ["base", "wall"];
 const TIER_KO = { base: "하부·키큰장", wall: "상부장" };
@@ -112,7 +112,7 @@ function elevationSvg(rep, st, cabs, palette, H, ceil) {
   // 놓을 수 있는 구간: 빈 벽이거나 장을 고르는 중일 때만 (바닥 띠 = 하부·키큰장, 위 띠 = 상부장)
   const showFree = !rep.modules.length || st.adding || st.pending;
   const free = showFree ? [["base", -40], ["wall", -1500]].flatMap(([b, y]) => placeable(rep, b).map(([a, c]) =>
-    `<g class="el-free"><path d="M${a + 12} ${y}H${c - 12}"/>${c - a > 900 ? `<text x="${(a + c) / 2}" y="${y - 30}">${b === "base" ? "하부·키큰장" : "상부장"} 놓을 수 있어요</text>` : ""}</g>`)).join("") : "";
+    `<g class="el-free"><path d="M${a + 12} ${y}H${c - 12}"/></g>`)).join("") : "";
   const others = (rep.others || []).filter((x) => x.kind !== "fridge").map((x) => `<g class="el-other"><rect x="${x.s0}" y="${-x.y1}" width="${x.s1 - x.s0}" height="${x.y1 - x.y0}" rx="6"/>${x.s1 - x.s0 > 6 * fs ? `<text x="${(x.s0 + x.s1) / 2}" y="${-x.y1 + Math.min(260, (x.y1 - x.y0) / 2)}">${esc(x.label)}</text>` : ""}</g>`).join("");
   const mods = rep.modules.map((m) => {
     const c = cabs[m.id];
@@ -138,13 +138,13 @@ function elevationSvg(rep, st, cabs, palette, H, ceil) {
       <rect x="${f.s0}" y="${-f.h}" width="${f.s1 - f.s0}" height="${f.h}" rx="10"/><path d="M${(f.s0 + f.s1) / 2} ${-f.h + 40}V-60"/>
       ${f.s1 - f.s0 > 5 * fs ? `<text x="${(f.s0 + f.s1) / 2}" y="${-f.h / 2}">냉장고</text>` : ""}</g>`;
   }).join("");
-  const ceilLine = `<g class="el-ceil${st.ceilOk ? "" : " unsure"}"><path d="M${-pad} ${-ceil}H${L + pad}"/><text x="${L + pad - 10}" y="${-ceil - 0.45 * fs}">${st.ceilOk ? `천장 ${n0(ceil)}` : "천장 확인 전"}</text></g>`;
+  const ceilLine = `<g class="el-ceil${st.ceilOk ? "" : " unsure"}"><path d="M${-pad} ${-ceil}H${L + pad}"/></g>`;
   return `<svg class="el-svg" id="elSvg" viewBox="${-pad} ${-ceil - pad - fs} ${L + 2 * pad} ${ceil + 2 * pad + 2.4 * fs + fs}" preserveAspectRatio="xMidYMid meet" aria-label="벽 정면도" style="font-size:${fs}px">
     <defs><pattern id="elHatch" width="60" height="60" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V60" class="el-hatch"/></pattern></defs>
     <rect class="el-wall" x="0" y="${-ceil}" width="${L}" height="${ceil}"/>
     ${ops}${free}${others}${fridges}${mods}${ceilLine}
     <path class="el-floor" d="M${-pad} 0H${L + pad}"/>
-    <g class="el-dim"><path d="M0 ${0.6 * fs}v${0.8 * fs}M${L} ${0.6 * fs}v${0.8 * fs}M0 ${fs}H${L}"/><text x="${L / 2}" y="${2.1 * fs}">벽 ${n0(L)} mm</text></g>
+    <g class="el-dim"><path d="M0 ${0.6 * fs}v${0.8 * fs}M${L} ${0.6 * fs}v${0.8 * fs}M0 ${fs}H${L}"/></g>
   </svg>`;
 }
 
@@ -416,9 +416,10 @@ export function openRunEditor(mount, ctx, start = {}) {
     const seg = `<span class="re-scope-t">${esc(k.scope_ko || "")}</span>`;
     const sinkKeep = scope === "edit" && (req.missing.some((i) => i.id === "sink") || keep)
       ? `<label class="re-keep"><input type="checkbox" id="reKeepSink" ${keep ? "checked" : ""}> 다른 벽이나 아일랜드의 기존 싱크대를 그대로 써요</label>` : "";
-    const chips = req.missing.map((i) => `<span class="re-need"><i class="re-badge ${i.need}">${NEED_KO[i.need]}</i><b>${esc(i.label)}</b>${i.why ? `<small>${esc(i.why)}</small>` : ""}${i.pending ? `<small class="re-pending">미리보는 중</small>` : `<button class="re-add-s" data-need="${esc(i.preset)}">+ 추가</button>`}</span>`).join("");
+    const miss = req.missing.filter((i) => !i.pending); // 지금 미리보는 장은 3D에 보이니 빼고 센다
+    const chips = miss.map((i) => `<span class="re-need"><i class="re-badge ${i.need}">${NEED_KO[i.need]}</i><b>${esc(i.label)}</b><button class="re-add-s" data-need="${esc(i.preset)}">+ 추가</button></span>`).join("");
     return `<div class="re-req" role="region" aria-label="아직 배치하지 않은 필수 구성">
-      <div class="re-req-l"><span class="re-req-t">${req.missing.length ? "아직 배치하지 않은 필수 구성" : "빠진 필수 구성이 없어요"}</span>${chips}${sinkKeep}</div>${seg}</div>`;
+      <div class="re-req-l"><span class="re-req-t">${miss.length ? "아직 배치하지 않은 필수 구성" : "빠진 필수 구성이 없어요"}</span>${chips}${sinkKeep}</div>${seg}</div>`;
   };
   const ceilHtml = (rep) => {
     const c = rep.kitchen.ceiling;
@@ -436,7 +437,7 @@ export function openRunEditor(mount, ctx, start = {}) {
   };
   const resultHtml = (rep) => {
     const frs = (rep.fridges || []).map((f) => `<li class="v-${f.check.verdict}" data-gofr="${esc(f.id)}"><span>${esc(f.label)} 자리<small>${esc(f.check.summary)}</small></span><b>${VERDICT_KO[f.check.verdict] || f.check.verdict_ko}</b></li>`);
-    const fit = [...rep.fit.map((f) => `<li class="v-${f.verdict}"><span>${esc(f.label)}<small>${esc(f.summary)}</small></span><b>${VERDICT_KO[f.verdict] || f.verdict_ko}</b></li>`), ...frs].join("")
+    const fit = [...rep.fit.map((f) => `<li class="v-${f.verdict}"${f.verdict === "unknown" ? ` title="${esc(f.summary)}"` : ""}><span>${esc(f.label)}${f.verdict === "unknown" ? "" : `<small>${esc(f.summary)}</small>`}</span><b>${VERDICT_KO[f.verdict] || f.verdict_ko}</b></li>`), ...frs].join("")
       || `<li class="v-none"><span>가전을 넣는 장이 없어요</span></li>`;
     const doors = st.doors?.length ? st.doors.map((d) => `<li class="${d.clear ? "v-fit" : "v-no_fit"}"><span>${esc(d.label)}<small>${d.clear ? "끝까지 열어도 걸리는 것이 없어요" : esc(d.hits.map((h) => `${h.label} (${h.fromDeg}°부터)`).join(", "))}</small></span><b>${d.clear ? "열려요" : "걸려요"}</b></li>`).join("")
       : `<li class="v-none"><span>열어 볼 가전 문이 없어요</span></li>`;
@@ -463,7 +464,6 @@ export function openRunEditor(mount, ctx, start = {}) {
     const q = st.pending && find(st.pending);
     if (!q) return "";
     return `<div class="re-pend" role="group" aria-label="놓을 자리 미리보기">
-      <span><b>${esc(labelOf(q.m))}</b> 놓을 자리를 미리 보고 있어요</span>
       ${posHtml(q.m.s_mm, "rePos")}
       <button class="primary small" id="rePlace" ${st.busy || q.m.s_mm == null || saveErrors().length ? "disabled" : ""}>${st.checking ? "치수 확인 중…" : "이 장 적용"}</button>
       <button class="ghost small" id="rePendCancel">취소</button>
@@ -508,6 +508,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     const opts = pr?.options || {};
     const mod = st.rep?.modules.find((x) => x.id === m._pid);
     const chips = (name, list, cur, unit = "") => list?.length ? `<div class="re-chips" role="group" aria-label="${name}">${list.map((v) => `<button data-${name}="${v}" class="${Math.round(cur) === v ? "on" : ""}">${n0(v)}${unit}</button>`).join("")}</div>` : "";
+    const finPart = st.finPart || "front";
     const sw = (part) => `<div class="cab-sws" role="radiogroup" aria-label="${part === "front" ? "도어 색" : "몸통 색"}">${(ctx.finishes.panel || []).map((f) => `<button class="cab-sw k-${esc(f.kind)}${c.finish?.[part] === f.id ? " on" : ""}" data-sw="${part}" data-fin="${esc(f.id)}" title="${esc(f.label)}" aria-label="${esc(f.label)}" style="--sw:${esc(f.hex)}"><i></i></button>`).join("")}</div>`;
     const styles = k.styles?.length ? `<label class="re-sel"><span>문짝</span><select id="reStyle">${k.styles.map((s) => `<option value="${s}" ${c.parts.style === s ? "selected" : ""}>${STYLE_KO[s]}</option>`).join("")}</select></label>` : "";
     const hinge = "hinge" in c.parts && (c.parts.style || "door") === "door" && (c.parts.doors || 1) === 1 ? `<label class="re-sel"><span>여는 쪽</span><select id="reHinge"><option value="r" ${c.parts.hinge === "r" ? "selected" : ""}>오른쪽 경첩</option><option value="l" ${c.parts.hinge === "l" ? "selected" : ""}>왼쪽 경첩</option></select></label>` : "";
@@ -525,7 +526,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     const isNew = st.pending === m.uid;
     return `<div class="re-props">
       <div class="re-ph"><div><span class="cab-kicker">${esc(TIER_KO[q.t])}${isNew ? " · 미리보기" : ""}</span><h3>${esc(label)}</h3>
-        <small>${pr ? esc(P.sources[pr.source]?.label || "") : "직접 만든 장"}</small></div>
+        <small>${pr ? (P.sources[pr.source]?.url ? esc(P.sources[pr.source].label || "") : "") : "직접 만든 장"}</small></div>
         ${isNew ? "" : `<div class="re-acts" role="group" aria-label="장 다루기"><button class="ghost small" data-act="snapl">왼쪽에 붙이기</button><button class="ghost small" data-act="snapr">오른쪽에 붙이기</button><button class="ghost small" data-act="front">옆 장과 앞면 맞추기</button><button class="ghost small danger" data-act="del">삭제</button></div>`}</div>
       ${isNew ? "" : `<div class="re-row"><span>위치</span>${posHtml(m.s_mm, "rePosSel")}</div>`}
       ${app}
@@ -533,9 +534,9 @@ export function openRunEditor(mount, ctx, start = {}) {
       <div class="re-grid">${num("reH", c.outer_mm.h, "높이")}${num("reD", c.outer_mm.d, "깊이")}${hung ? num("reBase", c.base_mm, "바닥에서 밑면") : ""}</div>
       ${fillable ? `<label class="re-tog"><input type="checkbox" id="reFill" ${m.fill !== false ? "checked" : ""}> 천장까지 마감 <small>${esc(fillNote)}</small></label>` : ""}
       <div class="re-grid">${styles}${profile}${hinge}${glass}${mouldedHandles}</div>
-      <div class="re-fin"><span>도어</span>${sw("front")}</div>
-      <div class="re-fin"><span>몸통</span>${sw("body")}</div>
-      <button class="ghost small" id="reFinAll">이 색을 이 벽 장 전체에</button>
+      <div class="re-fin"><div class="seg2 re-finpart" role="group" aria-label="색 입힐 곳">${[["front", "도어"], ["body", "몸통"]].map(([k, v]) => `<button data-finpart="${k}" class="${finPart === k ? "on" : ""}" aria-pressed="${finPart === k}">${v}</button>`).join("")}</div>
+        ${sw(finPart)}
+        <div class="re-finnow"><span>${esc((ctx.finishes.panel || []).find((f) => f.id === c.finish?.[finPart])?.label || "")}</span><button class="ghost small" id="reFinAll">이 색을 이 벽 장 전체에</button></div></div>
     </div>`;
   };
   // 가전 기준 맞춤장: 새 장 설계 / 기존 장에 맞추기 + 검토 카드 (규칙이 있는 모델만)
@@ -544,14 +545,13 @@ export function openRunEditor(mount, ctx, start = {}) {
     if (!mod?.app) return "";
     const ex = c.mode === "existing", ms = c.measured_mm || {};
     const inp = (a, lab) => `<label class="cab-num"><span>${lab}</span><input type="number" inputmode="numeric" min="0" step="1" data-bm="${a}" value="${ms[a] ?? ""}" placeholder="?"><i>mm</i></label>`;
-    const role = { proposal: "공식 조건으로 잡은 제안 치수예요 (배치 검토용)", start: "공식 설치 기준을 확인하지 않은 모델이라 시작값일 뿐이에요. 제작 치수로 쓰지 마세요",
-      measured: "줄자로 잰 기존 장 값을 그대로 써요. 가전을 바꿔도 바꾸지 않아요", user: "직접 넣은 치수예요" }[mod.dims_role] || "";
+    const role = { proposal: "공식 조건으로 잡은 제안 치수예요 (배치 검토용)", measured: "줄자로 잰 기존 장 값을 그대로 써요. 가전을 바꿔도 바꾸지 않아요", user: "직접 넣은 치수예요" }[mod.dims_role] || "";
     return `<div class="re-bay">
       <div class="seg2 cab-mode" role="group" aria-label="장 만드는 방법"><button data-bmode="new" class="${ex ? "" : "on"}" aria-pressed="${!ex}">새 장 설계</button><button data-bmode="existing" class="${ex ? "on" : ""}" aria-pressed="${ex}">기존 장에 맞추기</button></div>
       ${role ? `<p class="hint-sm">${esc(role)}</p>` : ""}
       ${ex ? `<p class="cab-sub">기존 장 안쪽 실측 <span class="muted">비워 두면 판정 불가 (0으로 채우지 않아요)</span></p><div class="re-grid">${inp("w", "안쪽 폭")}${inp("h", "안쪽 높이")}${inp("d", "안쪽 깊이")}</div>` : ""}
       ${mod.bay ? bayCardHtml(mod.bay, c.kind, { align: true }) : ""}
-      <button class="ghost small" data-selfr="${esc(mod.app.id)}">안의 냉장고만 옮기기</button></div>`;
+      <button class="ghost small" data-selfr="${esc(mod.app.id)}">${moveOutLabel(CATEGORY[ctx.category(mod.app.sku)])}</button></div>`;
   };
   const appPicker = (m, c, k) => {
     if (externalAppliances) return `<div class="re-app"><span>선택한 가전</span><b>${esc(st.rep?.modules.find(q=>q.id===m._pid)?.app?.sku ? ctx.nameOf(st.rep.modules.find(q=>q.id===m._pid).app.sku) : "아직 배정되지 않은 가전장")}</b><small>모델·수량은 외부 가전 선택 화면에서 변경해요</small><button class="ghost small" data-pf-change-appliances>선택 변경</button></div>`;
@@ -564,12 +564,12 @@ export function openRunEditor(mount, ctx, start = {}) {
       ${label ? `<b>${esc(label)}</b><small>${inCab.cab_made === false ? "이미 놓은 가전을 연결했어요" : "이 장과 같이 놓아요"}</small>` : `<small>가전을 고르지 않으면 빈 공간 치수로만 보고, 설치 기준은 확인 필요로 나와요</small>`}
       <select id="reApp" aria-label="넣을 가전 고르기"><option value="">${label ? "다른 가전으로 바꾸기" : "가전 고르기"}</option>
         ${placed.length ? `<optgroup label="이미 놓은 가전 연결">${placed.map((x) => `<option value="id:${esc(x.placement_id)}" ${curId === x.placement_id ? "selected" : ""}>${esc(ctx.nameOf(x.sku))}</option>`).join("")}</optgroup>` : ""}
-        <optgroup label="LG 공식 설치 기준 있음">${cand.filter((q) => q.rule).map((q) => `<option value="sku:${esc(q.sku)}" ${curSku === q.sku ? "selected" : ""}>${esc(q.name)} · ${esc(q.sku)}</option>`).join("")}</optgroup>
-        <optgroup label="공식 기준 없음 · 판정 불가">${cand.filter((q) => !q.rule).map((q) => `<option value="sku:${esc(q.sku)}" ${curSku === q.sku ? "selected" : ""}>${esc(q.name)} · ${esc(q.sku)}</option>`).join("")}</optgroup>
+        ${[["LG 공식 설치 기준 있음", cand.filter((q) => q.rule)], ["공식 기준 없음 · 판정 불가", cand.filter((q) => !q.rule)]].map(([g, list]) => { const nm = optionNames(list);
+          return `<optgroup label="${g}">${list.map((q, i) => `<option value="sku:${esc(q.sku)}" title="${esc(q.name)}" ${curSku === q.sku ? "selected" : ""}>${esc(nm[i])}</option>`).join("")}</optgroup>`; }).join("")}
         ${label ? `<option value="none">가전 빼기</option>` : ""}</select></div>`;
   };
   // 벽은 3D에서 누른다 (커서를 올린 벽이 옅게 물든다). 영역이 있는 빈 벽은 방 세트를 미리 놓는다 (저장 전까지 저장 안 됨)
-  const wallStep = () => `<div class="re-step"><h3>어느 벽을 직접 고칠까요?</h3><p>3D에서 벽을 누르면 그 벽을 편집해요. 침실·현관·세탁실·거실 영역의 빈 벽에는 그 방 세트를 먼저 놓아 보고, 저장하기 전까지는 바뀌지 않아요.</p>
+  const wallStep = () => `<div class="re-step"><h3>어느 벽을 직접 고칠까요?</h3><p>3D에서 벽을 누르세요</p>
     <p class="pfl-manual"><button class="link" id="reToPlans">가전을 골라 배치안부터 볼래요</button></p></div>`;
   // ---------- 범위 → 벽 → 가전 → 배치안 (planflow.js) ----------
   const flowH = {
@@ -1193,12 +1193,11 @@ export function openRunEditor(mount, ctx, start = {}) {
     const ceil = rep ? (rep.kitchen.ceiling.mm || rep.kitchen.ceiling.suggest_mm || 2400) : 2400;
     // 머리 한 줄은 판 이름 + 닫기·접기만. 이 벽에서 하는 일(배치안·다른 벽·천장·저장)은 그 아래 한 줄 (docs/ui-rules.md 3)
     mount.innerHTML = `<div class="re-head"><div><h2>${st.flow?.hauni ? "하우니와 설계하기" : st.flow ? (st.flow?.areaFirst ? "공간 설계" : "배치안 만들기") : st.wall_id ? `벽면 맞춤가구 · 벽 ${wn}` : "벽면 맞춤가구"}${st.dirty ? ` <small class="re-dirty">저장 안 됨</small>` : ""}</h2></div>
-        <div class="re-headbtn"><button class="ghost small" id="reCancel">닫기</button><button class="ghost re-fold" id="reFold" aria-expanded="true" aria-label="패널 접기" title="패널 접기 (3D를 넓게)">${FOLD_IC(true)}</button></div></div>
-        ${st.wall_id && !st.flow ? `<div class="re-wallbar">${`<button class="ghost small" id="rePlans">배치안</button><button class="ghost small" id="reWall">다른 벽</button>`}${rep ? `<button class="ghost small" id="reCeilEdit">${rep.kitchen.ceiling.ok ? `천장 ${n0(rep.kitchen.ceiling.mm)} mm` : "천장 높이"}</button>` : ""}<button class="primary small" id="reOk" ${!st.dirty || st.pending || st.busy || saveErrors().length ? "disabled" : ""}>변경 저장</button></div>` : ""}
+        <div class="re-headbtn"><button class="ghost small" id="reCancel" title="닫기">닫기</button><button class="ghost re-fold" id="reFold" aria-expanded="true" aria-label="패널 접기" title="패널 접기 (3D를 넓게)">${FOLD_IC(true)}</button></div></div>
+        ${st.wall_id && !st.flow ? `<div class="re-wallbar">${`<button class="ghost small" id="rePlans">배치안</button><button class="ghost small" id="reWall">다른 벽</button>`}${rep ? `<button class="ghost small" id="reCeilEdit">${rep.kitchen.ceiling.ok ? `천장 ${n0(rep.kitchen.ceiling.mm)} mm` : "천장 높이"}</button>` : ""}<button class="${st.pending ? "ghost" : "primary"} small" id="reOk" ${!st.dirty || st.pending || st.busy || saveErrors().length ? "disabled" : ""}>변경 저장</button></div>` : ""}
       ${leaveHtml()}
       ${!st.flow && st.wall_id ? setHtml() : ""}
       ${!st.flow ? selectedSummary() : ""}
-      ${st.note && !rep?.modules.length ? `<p class="re-note">${esc(st.note)}</p>` : ""}
       ${st.flow?.hauni ? designPanelHtml(st.flow, flowH) : ""}
       ${st.flow ? flowHtml(st.flow, flowH) : !st.wall_id ? wallStep() : `
       ${rep ? (roomWall() ? "" : reqHtml(rep)) + ceilHtml(rep) : ""}
@@ -1206,9 +1205,9 @@ export function openRunEditor(mount, ctx, start = {}) {
         ${rep ? targetHtml(rep) : ""}
         <div class="re-main">
           ${st.auto ? autoHtml() : asmHtml()}
-          <div class="re-tools">${rep ? `<p class="re-usage">${usageText(rep)}</p>` : ""}${st.auto || st.swap || roomWall() ? "" : `<button class="${empty ? "primary" : "ghost"} small" id="reAuto" ${st.busy ? "disabled" : ""}>이 벽 자동 채우기</button>`}<button class="${empty ? "primary" : "ghost"} small" id="reAddBtn" aria-expanded="${st.adding}">+ 가구 추가</button></div>
+          <div class="re-tools">${st.auto || st.swap || roomWall() ? "" : `<button class="${empty ? "primary" : "ghost"} small" id="reAuto" ${st.busy ? "disabled" : ""}>이 벽 자동 채우기</button>`}<button class="${empty ? "primary" : "ghost"} small" id="reAddBtn" aria-expanded="${st.adding}">+ 가구 추가</button></div>
           ${pendHtml()}
-          <div class="re-el">${rep ? elevationSvg(rep, st, st.cabs, ctx.finishes, H(), ceil) : `<p class="re-wait">불러오는 중…</p>`}
+          <div class="re-el">${rep ? elevationSvg(rep, st, st.cabs, ctx.finishes, H(), ceil) + `<p class="re-usage">${usageText(rep)}</p>` : `<p class="re-wait">불러오는 중…</p>`}
             ${empty && !st.adding && !rep.fridges?.length ? `<div class="re-empty"><p>넣을 장을 하나씩 골라요</p><button class="primary" id="reAddBig">+ 가구 추가</button></div>` : ""}</div>
         </div>
         <div class="re-side" data-panel-scroll="manual-properties">
@@ -1411,6 +1410,7 @@ export function openRunEditor(mount, ctx, start = {}) {
       patch(q.m.uid, (m) => { m.measured_mm = { ...(m.measured_mm || {}), [el.dataset.bm]: v }; });
     }));
     $("#bayAlign")?.addEventListener("click", alignFront);
+    mount.querySelectorAll("[data-finpart]").forEach((b) => b.addEventListener("click", () => { st.finPart = b.dataset.finpart; render(); }));
     mount.querySelectorAll("[data-sw]").forEach((b) => b.addEventListener("click", () => patch(q.m.uid, (m) => { m.finish = { ...(m.finish || {}), [b.dataset.sw]: b.dataset.fin }; })));
     $("#reFinAll")?.addEventListener("click", () => change(() => {
       const fin = { front: c.finish.front, body: c.finish.body };

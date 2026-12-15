@@ -4,7 +4,8 @@ const PAIRS = { 을: ["을", "를"], 은: ["은", "는"], 이: ["이", "가"], �
 const DIGIT_FINAL = { 0: 21, 1: 8, 2: 0, 3: 16, 4: 0, 5: 0, 6: 1, 7: 8, 8: 8, 9: 0 }; // 영 일 이 삼 사 오 육 칠 팔 구 (8 = ㄹ)
 
 function finalOf(word) {
-  const ch = String(word).trim().slice(-1);
+  // '식기세척기 (빌트인/14인용)'처럼 괄호로 끝나면 괄호 앞 글자로 읽는다
+  const ch = String(word).trim().replace(/\s*\([^()]*\)$/, "").slice(-1);
   if (ch in DIGIT_FINAL) return DIGIT_FINAL[ch];
   const c = ch.charCodeAt(0) - 0xac00;
   return c >= 0 && c <= 11171 ? c % 28 : null;

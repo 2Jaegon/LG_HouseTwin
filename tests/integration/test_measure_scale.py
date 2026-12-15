@@ -90,17 +90,67 @@ def test_clearing_the_measurement_puts_the_house_back(c, pid):
     assert all(x["measured"] is None for x in r2["walls"])
 
 
-def test_measuring_a_second_wall_averages(c, pid):
+def test_measuring_a_second_wall_averages_then_each_taped_wall_matches(c, pid):
+    # 지예(12-15): 오차율(평균 배율)로 집 전체를 고친 뒤, 잰 벽은 잰 값에 딱 맞고 집은 닫힌 네모 그대로여야 한다
     r0 = room(c, pid)
-    a, b = r0["walls"][0], r0["walls"][1]
-    measure(c, pid, a["wall_id"], round(a["scanned"]["length_m"] * 1.02, 3))
-    measure(c, pid, b["wall_id"], round(b["scanned"]["length_m"] * 1.04, 3))
-    k = (round(a["scanned"]["length_m"] * 1.02, 3) + round(b["scanned"]["length_m"] * 1.04, 3)) / (a["scanned"]["length_m"] + b["scanned"]["length_m"])
-    r1 = room(c, pid)
-    w3 = r1["walls"][2]
-    assert math.dist(w3["start"], w3["end"]) == pytest.approx(math.dist(r0["walls"][2]["start"], r0["walls"][2]["end"]) * k, rel=2e-3)
+    a, b = r0["walls"][0], r0["walls"][1]  # 합성 방: w1 아래 5.2 m, w2 오른쪽 3.6 m, w3 위, w4 왼쪽
+    ta, tb = round(a["scanned"]["length_m"] * 1.02, 3), round(b["scanned"]["length_m"] * 1.04, 3)
+    measure(c, pid, a["wall_id"], ta)
+    measure(c, pid, b["wall_id"], tb)
+    k = c.get(f"/api/projects/{pid}").json()["scene_state"]["house_scale"]
+    assert k == pytest.approx((ta + tb) / (a["scanned"]["length_m"] + b["scanned"]["length_m"]), abs=1e-4)
+    w = {x["wall_id"]: x for x in room(c, pid)["walls"]}
+    L = lambda wid: math.dist(w[wid]["start"], w[wid]["end"])  # noqa: E731
+    assert L("w1") == pytest.approx(ta, abs=1e-3) and L("w3") == pytest.approx(ta, abs=1e-3)  # 맞은편 벽도 같은 길이
+    assert L("w2") == pytest.approx(tb, abs=1e-3) and L("w4") == pytest.approx(tb, abs=1e-3)
+    for p, q in ((w["w1"]["start"], w["w4"]["start"]), (w["w1"]["end"], w["w2"]["start"]),
+                 (w["w3"]["end"], w["w2"]["end"]), (w["w3"]["start"], w["w4"]["end"])):
+        assert p == pytest.approx(q, abs=1e-6)  # 모서리는 붙어 있다
+    for x in w.values():
+        assert x["measured"]["length_m"] == pytest.approx(L(x["wall_id"]), abs=1e-3)  # 길이 글자 = 3D 길이
 
 
 def test_three_times_off_is_refused(c, pid):
     w = room(c, pid)["walls"][0]
     assert measure(c, pid, w["wall_id"], round(w["scanned"]["length_m"] * 3.5, 3), confirm=True).status_code == 422
+
+
+def _center(r, oid):
+    o = next(x for x in r["openings"] if x["opening_id"] == oid)
+    w = next(x for x in r["walls"] if x["wall_id"] == o["wall_id"])
+    L = math.dist(w["start"], w["end"])
+    t = (o["offset_m"] + o["width_m"] / 2) / L
+    return [w["start"][i] + (w["end"][i] - w["start"][i]) * t for i in (0, 1)]
+
+
+def test_door_moved_after_two_taped_walls_stays_where_it_was_put(c, pid):
+    # 맞춘 모양을 보고 고친 문 자리가 다시 읽을 때 또 옮겨지면 안 된다 (맞추기는 한 번만 들어간다)
+    r0 = room(c, pid)
+    a, b = r0["walls"][0], r0["walls"][1]
+    measure(c, pid, a["wall_id"], round(a["scanned"]["length_m"] * 1.02, 3))
+    measure(c, pid, b["wall_id"], round(b["scanned"]["length_m"] * 1.04, 3))
+    r1 = room(c, pid)
+    d1 = next(x for x in r1["openings"] if x["opening_id"] == "d1")
+    assert c.put(f"/api/projects/{pid}/openings/d1/size", json={"offset_m": d1["offset_m"] + 0.3}).status_code == 200
+    r2 = room(c, pid)
+    w3 = next(x for x in r1["walls"] if x["wall_id"] == d1["wall_id"])
+    u = [(w3["end"][i] - w3["start"][i]) / math.dist(w3["start"], w3["end"]) for i in (0, 1)]
+    want = [_center(r1, "d1")[i] + u[i] * 0.3 for i in (0, 1)]
+    assert _center(r2, "d1") == pytest.approx(want, abs=1e-3)
+    for x, y in zip(r1["walls"], r2["walls"]):  # 벽도 다시 옮겨지지 않는다
+        assert y["start"] == pytest.approx(x["start"], abs=1e-6) and y["end"] == pytest.approx(x["end"], abs=1e-6)
+
+
+def test_clearing_one_of_two_taped_walls_undoes_its_fit(c, pid):
+    r0 = room(c, pid)
+    a, b = r0["walls"][0], r0["walls"][1]
+    measure(c, pid, a["wall_id"], round(a["scanned"]["length_m"] * 1.02, 3))
+    measure(c, pid, b["wall_id"], round(b["scanned"]["length_m"] * 1.04, 3))
+    assert c.delete(f"/api/projects/{pid}/walls/{b['wall_id']}/measured").status_code == 200
+    r = room(c, pid)
+    for w0, w1 in zip(r0["walls"], r["walls"]):  # 남은 잰 벽 하나 비율로 통째로 (옮겼던 끝 벽은 제자리)
+        assert math.dist(w1["start"], w1["end"]) == pytest.approx(math.dist(w0["start"], w0["end"]) * 1.02, abs=1e-3)
+        assert w1["measured"]["length_m"] == pytest.approx(w0["scanned"]["length_m"] * 1.02, abs=1e-3)
+    assert c.delete(f"/api/projects/{pid}/walls/{a['wall_id']}/measured").status_code == 200
+    for w0, w1 in zip(r0["walls"], room(c, pid)["walls"]):
+        assert w1["start"] == pytest.approx(w0["start"], abs=1e-4) and w1["end"] == pytest.approx(w0["end"], abs=1e-4)

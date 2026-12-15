@@ -33,7 +33,7 @@ export function siteHtml(s) {
   const done = !!s.measured;
   const title = s.wall_id ? "이 벽 앞 자리 실측" : "자리 실측";
   return `<section class="site-measure" aria-label="${title}">
-    <p class="site-head"><b>${title}</b> <span class="muted">${done ? `${kind}을 잰 값으로 바꿨어요` : `${kind}, 줄자로 잰 값을 넣으면 이 자리 벽만 옮겨요`}</span></p>
+    <p class="site-head"><b>${title}</b> ${done ? `<span class="muted">${kind}을 잰 값으로 바꿨어요</span>` : ""}</p>
     <form class="site-form" novalidate><div class="cab-grid">${cells}</div>
       <p class="site-err" id="siteErr" role="alert"></p>
       <div class="site-act"><button type="submit" class="small">맞추기</button>${done ? `<button type="button" class="ghost small" data-site-undo>처음 값으로</button>` : ""}</div></form>
