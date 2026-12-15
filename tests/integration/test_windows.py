@@ -43,8 +43,20 @@ def test_removed_window_is_left_out_of_the_3d_room(c, pid):
     assert "win1" not in names and "win2" in names and "d1" in names
 
 
-def test_only_windows_can_be_removed(c, pid):
-    assert c.put(f"/api/projects/{pid}/openings/d1/hidden", json={"hidden": True}).status_code in (400, 422)
+def test_misread_door_can_be_removed_and_put_back(c, pid):
+    """도면·스캔이 잘못 읽은 문도 벽으로 메우고, 되돌리면 다시 생긴다."""
+    from worker.glb import boxes_for_room
+    svc = main.app.dependency_overrides[main.get_service]()
+    r = c.put(f"/api/projects/{pid}/openings/d1/hidden", json={"hidden": True})
+    assert r.status_code == 200, r.text
+    assert state(c, pid)["hidden_openings"] == ["d1"]
+    room = svc._standing(svc.get_room(pid), svc.get_project(pid))
+    assert "d1" not in [b["name"] for b in boxes_for_room(room)]
+    c.put(f"/api/projects/{pid}/openings/d1/hidden", json={"hidden": False})
+    assert state(c, pid)["hidden_openings"] == []
+
+
+def test_unknown_opening_cannot_be_removed(c, pid):
     assert c.put(f"/api/projects/{pid}/openings/nope/hidden", json={"hidden": True}).status_code == 404
 
 
