@@ -16,18 +16,18 @@ test('미확정 카탈로그 모델을 사각 선택 드래그가 가로채지 �
   const fn=vm.runInNewContext('('+src.match(/const boxReady = (.*);/)[1]+')',env);
   assert.equal(fn(),false);
 });
-function modeEnv(cancel){
-  const calls=[],env={calls,cancelCatalog:()=>{calls.push('cancel');return cancel;},boxSel:false,boxRun:{},boxRect:{hidden:false},mode:'move',wallMove:false,measuring:false,wallPicking:false,wallDraw:false,
-    viewer:{cancelHold(){},cancelBoxSelection:()=>calls.push('stopBox')},ghost(){},document:{getElementById:()=>null},studio:{classList:{toggle(){}}},setHint(){},renderSelList(){}};
-  return env;
-}
-test('확정 요청 중에는 다중 선택으로 전환하지 않는다',()=>{
-  const env=modeEnv(false);actual('setBoxSel',env)(true);
-  assert.equal(env.boxSel,false);assert.deepEqual(env.calls,['cancel']);
+const viewerSrc=fs.readFileSync(new URL('../../apps/web/js/viewer.js',import.meta.url),'utf8');
+test('3D에서 Shift를 누른 채 빈 곳을 끌 때만 사각형으로 고른다 (버튼 없이)',()=>{
+  const fn=vm.runInNewContext('('+src.match(/boxMode: (.*),\n/)[1]+')',{boxReady:()=>true});
+  assert.equal(fn({shiftKey:false}),false);assert.equal(fn({shiftKey:true}),true);
+  assert.equal(vm.runInNewContext('('+src.match(/boxMode: (.*),\n/)[1]+')',{boxReady:()=>false})({shiftKey:true}),false,'다른 편집 중에는 켜지 않는다');
+  assert.match(viewerSrc,/handlers\.boxMode\?\.\(e\)/,'viewer가 누른 이벤트를 넘겨야 Shift를 안다');
 });
-test('다중 선택 종료는 renderer의 진행 중인 사각 드래그도 끝낸다',()=>{
-  const env=modeEnv(true);env.boxSel=true;actual('setBoxSel',env)(false);
-  assert.equal(env.boxSel,false);assert.equal(env.boxRect.hidden,true);assert.ok(env.calls.includes('stopBox'));
+test('2D 평면도도 Shift를 누른 채 빈 곳을 끌면 사각형으로 고른다',()=>{
+  assert.match(src,/if \(!hitId && e\.shiftKey && boxReady\(\)\)/);
+});
+test("'여러 개 선택' 버튼과 켜고 끄는 모드는 없다",()=>{
+  assert.ok(!src.includes('boxSelBtn'));assert.ok(!/\bboxSel\b/.test(src));
 });
 test('카탈로그 모델 회전은 기존 다중 선택을 회전시키지 않는다',()=>{
   const calls=[],env={viewer:{held:()=>false},catalogDraft:{state:()=>({pose:{}})},selTemp:()=>true,turnSel:()=>calls.push('group'),rotateCatalog:()=>calls.push('draft'),nudgeSelected:()=>calls.push('old')};
