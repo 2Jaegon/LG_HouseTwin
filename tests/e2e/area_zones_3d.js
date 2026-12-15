@@ -1,5 +1,5 @@
 // 3D에서 영역·설비 고치기 점검: 편집기 '영역·설비'를 누르면 3D 오른쪽에 창이 붙고, 3D 바닥을 눌러 영역을 고르고
-// 꼭짓점을 끌어 고치고(되돌리기까지), 콘센트를 찍는다. '평면도에서 보기'는 큰 평면도 창으로 바꿔 연다.
+// 꼭짓점을 끌어 고치고(되돌리기까지), 콘센트를 찍는다. 평면도로 바꿔도 판이 그대로다 (평면도에서 고치기는 edit_in_place.js).
 //   STORAGE_DIR=<빈 폴더> uv run python -c "from core.service import Service; print(Service().create_project_from_usdz(open('data/samples/apt_living_kitchen.usdz','rb').read())['share_token'])"
 //   STORAGE_DIR=<같은 폴더> SHARE_GATE=0 API_PORT=8062 uv run lgb-api   (다른 창)
 //   node tests/e2e/area_zones_3d.js http://127.0.0.1:8062 p_001 [스크린샷 폴더]
@@ -67,13 +67,11 @@ const fail = (m) => { throw new Error(m); };
     await page.screenshot({ path: path.join(SHOTS, "area3d_2_pin.png") });
     await req(`/api/projects/${PID}/pins/${pins1[pins1.length - 1].pin_id}`, { method: "DELETE" });
 
-    // 평면도에서 보기 → 큰 평면도 창, 닫으면 끝. Esc로 3D 창도 닫힌다
-    await page.click("#hpPlanView");
-    await page.waitForSelector(".hp:not(.hp-dock) #hpPlan", { timeout: 5000 });
-    await page.click("#hpClose");
-    await page.click("#pinBtn");
-    await page.waitForSelector(".hp-dock");
-    await page.keyboard.press("Escape");
+    // 평면도로 바꿔도 판은 그대로고 따로 창이 뜨지 않는다. Esc로 찍기를 끝내고 한 번 더 누르면 닫힌다
+    await page.click('[data-swap="plan"]');
+    await page.waitForTimeout(800);
+    if (!(await page.locator(".hp-dock").count()) || (await page.locator(".hp:not(.hp-dock)").count())) fail("평면도로 바꿔도 영역·설비 판이 그대로여야 한다");
+    for (let i = 0; i < 3 && (await page.locator(".hp-dock").count()); i++) { await page.keyboard.press("Escape"); await page.waitForTimeout(300); }
     await page.waitForSelector(".hp-dock", { state: "detached", timeout: 5000 });
     console.log("OK");
   } finally {

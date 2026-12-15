@@ -199,18 +199,19 @@ const j = async (p) => (await fetch(BASE + p)).json();
   await page.click('#libTabs [data-tab="lg"]', { timeout: 4000 }).catch(() => {});
   check("가구 탭에서 가전 탭으로 돌아가기", tabsH > 30 && (await page.$eval(".lib", (l) => l.dataset.tab)) === "lg", `탭 줄 높이 ${Math.round(tabsH)}px`);
 
-  // 영역 그리기: 도면에 표시 창에서 영역 도구로 네 점을 찍고 첫 점을 다시 눌러 닫는다
+  // 영역 그리기: 영역·설비를 켜고 본 화면 평면도에서 네 점을 찍고 첫 점을 다시 눌러 닫는다
   const zonesBefore = (await j(`/api/projects/${pid}/zones`)).length;
-  await page.click("#pinBtn"); // 3D 오른쪽 창으로 열린다. 큰 평면도는 그 창의 '평면도에서 보기'
-  await page.click("#hpPlanView");
-  await page.waitForSelector("#hpPlan");
+  await page.click("#pinBtn");
+  await page.click('[data-swap="plan"]');
+  await page.waitForSelector(".hp-dock [data-purpose]");
+  await wait(800);
   await page.click('[data-tab="zone"]');
   await page.click('[data-purpose="kitchen"]');
   const hpAt = async (x, y) => {
     const [hx, hy] = await page.evaluate(([x, y]) => {
-      const svg = document.querySelector("#hpPlan"), pt = svg.createSVGPoint();
+      const svg = document.querySelector("#plan"), pt = svg.createSVGPoint();
       pt.x = x; pt.y = y;
-      const s = pt.matrixTransform(svg.getScreenCTM());
+      const s = pt.matrixTransform(svg.querySelector("[data-wall]").getScreenCTM());
       return [s.x, s.y];
     }, [x, y]);
     await page.mouse.click(hx, hy);
@@ -221,6 +222,7 @@ const j = async (p) => (await fetch(BASE + p)).json();
   await hpAt(...zq[0]);
   await wait(800);
   await page.click("#hpClose");
+  await page.click('[data-swap="3d"]');
   await wait(2000);
   const zones = await j(`/api/projects/${pid}/zones`);
   check("도면에 영역 그리기", zones.length === zonesBefore + 1, `${zonesBefore} → ${zones.length}`);

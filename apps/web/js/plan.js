@@ -112,6 +112,7 @@ export function planView(svg, room, opts = {}) {
     const dx = w.end[0] - w.start[0], dy = w.end[1] - w.start[1], L = Math.hypot(dx, dy) || 1;
     const a = o.offset_m / L, b = (o.offset_m + o.width_m) / L;
     if ((opts.hiddenOpenings || []).includes(o.opening_id) || swapped.has(o.opening_id)) continue;
+    doors += doors ? `</g><g data-op="${esc(o.opening_id)}">` : `<g data-op="${esc(o.opening_id)}">`; // 문·창 하나 = 한 묶음: 눌러 고르고 끌어 옮긴다
     const p1 = [w.start[0] + dx * a, w.start[1] + dy * a], p2 = [w.start[0] + dx * b, w.start[1] + dy * b];
     const thick = Math.max(w.thickness_m || 0.1, sw(WALL_MIN_PX)) + sw(1);
     doors += `<line class="${o.type === "window" ? "window" : o.type === "opening" ? "door opening" : "door"}" x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}" style="stroke-width:${thick}px"/>`;
@@ -131,6 +132,7 @@ export function planView(svg, room, opts = {}) {
       }
     }
   }
+  if (doors) doors += `</g>`;
   html += wallLabels(room.walls, { sw, V, W, deg, view, lines, busy, names }) + doors + roomText; // 방 이름은 선 위에 (흰 테두리)
   for (const p of opts.placements || []) html += placedSvg(p, sw, opts.selectedPl === p.placement_id || (opts.selectedMany || []).includes(p.placement_id));
   for (const c of opts.hoodCandidates || []) {  // 후드 후보 (미확정): 점선 테두리와 이름표만. 인덕션을 가리지 않게 속은 비운다
@@ -165,11 +167,11 @@ export function planView(svg, room, opts = {}) {
     : floor + grid + html + corner + tail;
   const layer = (deg && svg.querySelector?.("#planLayer")) || svg;
   wireWallTip(svg, tip, opts.selectedWall);
-  const toWorld = (ev) => {
+  const toWorld = (ev, step = 0.05) => {
     const pt = svg.createSVGPoint();
     pt.x = ev.clientX; pt.y = ev.clientY;
     const p = pt.matrixTransform(layer.getScreenCTM().inverse());
-    const snap = (v) => Math.round(v / 0.05) * 0.05;
+    const snap = (v) => Math.round(v / step) * step;
     return [snap(p.x), snap(p.y)];
   };
   // 집 좌표 → 화면 좌표(clientX/Y). 돌려 그린 평면도도 화면에 보이는 그대로 (드래그 사각형 고르기가 쓴다)

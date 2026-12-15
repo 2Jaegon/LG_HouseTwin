@@ -1877,7 +1877,7 @@ export function makeViewer(el, handlers = {}) {
       return;
     }
     if (!down) renderer.domElement.style.cursor = Math.abs(stretchAt(e)) === 2 ? "ns-resize" : stretchAt(e) ? "ew-resize" : ringAt(e) ? "grab" : "";
-    handlers.onHover?.(pointFor(e) || p);
+    handlers.onHover?.(pointFor(e) || p, e);
     if (handlers.wantHoverHit?.()) handlers.onHoverHit?.(hoverHit(e));
   };
   const onUp = (e) => {
@@ -3080,15 +3080,17 @@ export function makeViewer(el, handlers = {}) {
         roomMark.add(tag);
       }
     },
-    /** 누른 자리가 어느 방인지 볼 평면 점 [x, z]. 벽 면을 눌렀으면 그 면 앞(면이 보는 방), 아니면 바닥 */
-    roomPointAt(e) {
+    /** 누른 자리가 어느 방인지 볼 평면 점 [x, z]. 벽 면을 눌렀으면 그 면 앞(면이 보는 방), 아니면 바닥.
+     *  exact = 영역·설비를 찍을 자리: 비치는 벽(카메라 쪽)은 그 너머 바닥, 벽 면은 앞으로 띄우지 않고 그 면 */
+    roomPointAt(e, exact = false) {
       setNdc(e);
       const ws = [];
-      model?.traverse((o) => { if (o.isMesh && o.userData?.kind === "wall" && o.visible && ([].concat(o.material)[0].opacity ?? 1) > 0.5) ws.push(o); });
+      model?.traverse((o) => { if (o.isMesh && o.userData?.kind === "wall" && o.visible && ([].concat(o.material)[0].opacity ?? 1) > (exact ? 0.99 : 0.5)) ws.push(o); });
       const h = ray.intersectObjects(ws, false)[0], f = ray.ray.intersectPlane(floor, new THREE.Vector3());
       if (h?.face && (!f || h.distance < ray.ray.origin.distanceTo(f))) {
         const n = h.face.normal.clone().transformDirection(h.object.matrixWorld);
-        return [h.point.x + n.x * 0.25, h.point.z + n.z * 0.25];
+        const off = exact ? 0 : 0.25;
+        return [h.point.x + n.x * off, h.point.z + n.z * off];
       }
       return f ? [f.x, f.z] : null;
     },

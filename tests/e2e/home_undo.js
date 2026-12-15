@@ -46,7 +46,7 @@ const clickAt = async (page, x, y) => { const [sx, sy] = await toScreen(page, x,
   if (!labels.length || !labels.every((t) => t.includes("욕실 세면대 근처")) || labels.some((t) => t.includes("싱크대"))) fail("욕실 개수대가 세면대로 나와야 한다");
 
   // 2) '추정' 눌러도 오른쪽 목록은 보던 자리 그대로
-  const side = () => page.evaluate(() => { const s = document.querySelector(".hp-side"); return { top: s.scrollTop, max: s.scrollHeight - s.clientHeight }; });
+  const side = () => page.evaluate(() => { const s = document.querySelector(".hp-dock") ? document.querySelector(".side-body") : document.querySelector(".hp-side"); return { top: s.scrollTop, max: s.scrollHeight - s.clientHeight }; });
   await page.evaluate(() => document.querySelector("[data-sugg-pin]").scrollIntoView({ block: "center" }));
   const s0 = await side();
   console.log("목록 스크롤 전:", s0);
@@ -120,9 +120,7 @@ const clickAt = async (page, x, y) => { const [sx, sy] = await toScreen(page, x,
   await page.waitForTimeout(3000);
   if (!basinModel) fail("편집기 3D가 욕실 개수대를 세면대 모델(basin.glb)로 그려야 한다");
   await page.screenshot({ path: path.join(SHOTS, "undo_3b_editor_3d.png") });
-  await page.evaluate(() => document.getElementById("pinBtn").click()); // 3D 오른쪽 창 → 평면도에서 보기
-  await page.waitForSelector("#hpPlanView");
-  await page.click("#hpPlanView");
+  await page.evaluate(() => document.getElementById("pinBtn").click()); // 옆 판 (본 화면 3D·평면도에서 바로 고친다)
   await page.waitForSelector(".hp:not(.hp-first) [data-tab]", { timeout: 30000 });
   await page.click('[data-tab="water"]');
   await page.keyboard.press("Escape");
@@ -132,13 +130,13 @@ const clickAt = async (page, x, y) => { const [sx, sy] = await toScreen(page, x,
   console.log("편집기 목록 스크롤 전:", e0);
   if (!(e0.top > 0)) fail("편집기 창에서도 오른쪽 목록이 스크롤돼 있어야 한다");
   await page.evaluate(() => document.querySelector("[data-sugg-pin]").click());
-  await waitCount(page, ".hp-pin", 1);
+  await waitCount(page, "#plan .hp-pin", 1);
   await page.waitForTimeout(2500); // 편집기 다시 읽기(2초)가 지나도 그대로인지
   const e1 = await side();
   console.log("편집기 목록 스크롤 뒤:", e1);
   if (e1.top < Math.min(e0.top, e1.max) - 2) fail(`편집기에서 추정을 누르면 목록이 위로 올라갔다 (${e0.top} → ${e1.top})`);
   await undo(page);
-  await waitCount(page, ".hp-pin", 0);
+  await waitCount(page, "#plan .hp-pin", 0);
   await page.screenshot({ path: path.join(SHOTS, "undo_4_editor.png") });
   await browser.close();
   console.log("OK");

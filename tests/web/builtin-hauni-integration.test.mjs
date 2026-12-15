@@ -12,7 +12,7 @@ function openActual(opts={}) {
     pid:'qa',cabInfo:{finishes:[],kinds:[]},palInfo:{},api(){},toast(){},nameOf:s=>s,cabCandidates(){},
     plannedForFlow:()=>({skus:selected}),currentAppliances:()=>({skus:[...selected]}),chooseDesignAppliances:()=>selected,
     hauniDraft:{load:()=>({scope:'wall',wall_id:'w1',skus:['DRAFT'],existing:{keep:{sku:'F',mode:'keep'}}})},
-    openRunEditor:(_mount,c)=>{ctx=c;return {};},syncUndo(){}};
+    closeDock(){},openRunEditor:(_mount,c)=>{ctx=c;return {};},syncUndo(){}};
   const start=source.indexOf('const openSelectedRun = '),end=source.indexOf('\n  };',start);
   assert.ok(start>=0&&end>start);
   const open=vm.runInNewContext('('+source.slice(start+'const openSelectedRun = '.length,end+4).trim().replace(/;$/,'')+')',scope);
