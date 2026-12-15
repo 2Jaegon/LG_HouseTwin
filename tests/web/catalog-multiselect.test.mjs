@@ -21,10 +21,13 @@ test('3D에서 Shift를 누른 채 빈 곳을 끌 때만 사각형으로 고른�
   const fn=vm.runInNewContext('('+src.match(/boxMode: (.*),\n/)[1]+')',{boxReady:()=>true});
   assert.equal(fn({shiftKey:false}),false);assert.equal(fn({shiftKey:true}),true);
   assert.equal(vm.runInNewContext('('+src.match(/boxMode: (.*),\n/)[1]+')',{boxReady:()=>false})({shiftKey:true}),false,'다른 편집 중에는 켜지 않는다');
+  assert.equal(fn({longPress:true}),true,'휴대폰은 길게 누르기로');
+  assert.match(viewerSrc,/el\.addEventListener\("pointerdown", armLongBox\)/,'3D 터치는 길게 누르면 사각형');
   assert.match(viewerSrc,/handlers\.boxMode\?\.\(e\)/,'viewer가 누른 이벤트를 넘겨야 Shift를 안다');
 });
 test('2D 평면도도 Shift를 누른 채 빈 곳을 끌면 사각형으로 고른다',()=>{
   assert.match(src,/if \(!hitId && e\.shiftKey && boxReady\(\)\)/);
+  assert.match(src,/e\.pointerType !== "touch" \|\| boxRun \|\| drag \|\| e\.target\.closest\("\[data-pl\],\[data-obj\]"\) \|\| !boxReady\(\)\) return;\n    planLong = longPress\(e,/,'평면도 터치는 길게 누르면 사각형');
 });
 test("'여러 개 선택' 버튼과 켜고 끄는 모드는 없다",()=>{
   assert.ok(!src.includes('boxSelBtn'));assert.ok(!/\bboxSel\b/.test(src));

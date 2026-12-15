@@ -46,6 +46,7 @@ import { sunLevels } from "./sunlight.js";
 import { quietSkip } from "./framegate.js";
 import { createEdgePan, perspectiveWorldPerPixel } from "./edgepan.js";
 import { createVisibleFloorOrigin } from "./previeworigin.js";
+import { longPress } from "./boxselect.js";
 import { dressRoom, furnish, shadowShell, cutWalls, wallUnderRay, wallPieces, piecesGeometry, outlineGeometry, furnitureTemplate, fitFurniture, fitDoor, tintFurniture, glassLook, WIDE_DOOR_M, WIDE_WINDOW_M } from "./room3d.js";
 
 // 가구 모델·무늬를 받는 중인지 (3D를 다 그렸는지 알릴 때 쓴다)
@@ -733,6 +734,7 @@ export function makeViewer(el, handlers = {}) {
   let wallDrag = null; // 발코니 확장: 고른 벽을 바닥을 따라 수직으로 끌기 ({id, moved})
   let opDrag = null; // 고른 창·문을 벽 따라 끌기 ({id, seg: 그 벽 {start, end}, t0: 누른 자리, moved})
   let grabbing = null, rotKey = false; // 누른 채 끌어 잡기, E를 누른 채 돌리기
+  let longBox = null; // 휴대폰: 빈 곳을 길게 누르는 중 (boxselect longPress). 다 차면 boxDrag로
   let boxDrag = null; // Shift를 누른 채 빈 곳부터 끌어 사각형으로 고르기 ({id, x, y}). 화면(handlers.boxMode)이 허락할 때만
   const GRAB_PX = 6, SPIN_RAD_PER_PX = 0.012, SNAP_RAD = Math.PI / 4, WHEEL_RAD = Math.PI / 12;
   const edgePan = createEdgePan();
@@ -1958,6 +1960,25 @@ export function makeViewer(el, handlers = {}) {
   document.addEventListener("keydown", stopEdgeKey, true);
   dom.addEventListener("pointerleave", () => handlers.onLeave?.());
   dom.addEventListener("pointercancel", cancelBox);
+  // 휴대폰: 빈 곳을 길게 누르면 사각형 고르기 (그 전에 끌면 그대로 화면 돌리기). onDown이 아무것도 잡지 않은 누르기에만
+  const armLongBox = (e) => {
+    longBox?.cancel(); longBox = null; // 두 번째 손가락이 오면 그만 (집기·확대)
+    if (e.pointerType !== "touch" || e.button !== 0 || walk || held || boxDrag || grabbing || dragging || opDrag || wallDrag || lightDrag || markDrag || catalogDrag) return;
+    if (!down || down.held || down.x !== e.clientX || down.y !== e.clientY || ["placement", "object"].includes(down.hit?.type) || !handlers.boxMode?.({ longPress: true })) return;
+    longBox = longPress(e, (from) => {
+      longBox = null;
+      if (!handlers.boxMode?.(from) || boxDrag) return;
+      ctl.enabled = false;
+      boxDrag = { id: from.pointerId, x: from.clientX, y: from.clientY };
+      navigator.vibrate?.(12);
+      handlers.onBoxStart?.(from);
+    });
+  };
+  const endLongBox = () => { longBox?.cancel(); longBox = null; };
+  el.addEventListener("pointerdown", armLongBox);
+  dom.addEventListener("pointermove", (e) => longBox?.move(e));
+  dom.addEventListener("pointerup", endLongBox);
+  dom.addEventListener("pointercancel", endLongBox);
   // 잡고 있는 동안 휠을 굴리면 15°씩 돈다 (화면 확대는 잠시 쉰다)
   el.addEventListener("wheel", (e) => {
     if (!held || held.dropping) return;

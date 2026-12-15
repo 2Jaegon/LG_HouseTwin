@@ -57,7 +57,7 @@ import { SIZE_W, SIZE_H, appliedFilters, clearFilter, detailCount, groupOf as ca
 import { startTour, tourSeen } from "./tour.js";
 import { snapPose } from "./snap.js";
 import { bodiesFrom, body as colBody, moveThrough, wallLines, sweep, floorsFrom, fitsFloor, tucks, penetration } from "./collide.js";
-import { normRect, boxPick, footprint, bodyOf, cornersOf, refuseReason, unitIds, toggle, pivotOf, moveBlocked, turnFootprint } from "./boxselect.js";
+import { normRect, boxPick, footprint, bodyOf, cornersOf, refuseReason, unitIds, toggle, pivotOf, moveBlocked, turnFootprint, longPress } from "./boxselect.js";
 import { slotPose, DOOR_BACK_M } from "./slot.js";
 import { stretchTo, handlesFor, objectHandles, objectItem } from "./stretch.js";
 import { hangAtRay, hangNear, defaultBase, clampBase } from "./wallmount.js";
@@ -767,8 +767,8 @@ export async function customer(pid) {
       return r.xz;
     },
     canPose: it => poseFitsFloor(it),
-    // Shift를 누른 채 빈 곳(바닥·벽)부터 끌면 사각형으로 고른다. 다른 편집 중에는 켜지 않는다
-    boxMode: (e) => !!e?.shiftKey && boxReady(),
+    // Shift를 누른 채(휴대폰은 길게 누른 뒤) 빈 곳(바닥·벽)부터 끌면 사각형으로 고른다. 다른 편집 중에는 켜지 않는다
+    boxMode: (e) => !!(e?.shiftKey || e?.longPress) && boxReady(),
     onBoxStart: (e) => boxStart(e, viewer.screenItems(), "3d"),
     onBoxMove: (e) => boxMove(e),
     onBoxEnd: (e) => boxEnd(e),
@@ -1001,7 +1001,7 @@ export async function customer(pid) {
   const sizeArgs = (x) => (isDecor(x?.sku) && x.size_m ? { size_m: [...x.size_m] } : {});
   const lgOnly = (pls) => pls.filter((x) => !isDecor(x.sku));
   const HINT = {
-    move: "제품이나 가구를 누르면 고를 수 있어요. Shift를 누른 채 빈 곳부터 끌면 여러 개를 한 번에 골라요",
+    move: "제품이나 가구를 누르면 고를 수 있어요. Shift를 누른 채(휴대폰은 빈 곳을 길게 누른 뒤) 끌면 여러 개를 한 번에 골라요",
     rect: "평면도에서 드래그해 영역을 그리세요 (5cm 단위).",
     poly: "꼭짓점을 차례로 누르고, 첫 점을 다시 누르거나 더블클릭하면 완성됩니다.",
   };
@@ -1148,7 +1148,7 @@ export async function customer(pid) {
     if (bad) selOpen = true;
     selList.classList.toggle("open", selOpen);
     selList.innerHTML = (ask || "") + `<div class="sel-head"><button type="button" class="sel-fold" data-selfold aria-expanded="${selOpen}"><b>선택 ${n}개</b><span class="sel-caret" aria-hidden="true">▾</span></button><button type="button" class="ghost small" data-selclear>선택 해제</button></div>
-      <div class="sel-body">${n ? `<ul class="sel-items">${rows}</ul>` : `<p class="hint-sm">Shift를 누른 채 빈 곳부터 끌면 사각형 안에 다 들어온 가구·가전을 골라요. Shift+누르기로 넣고 빼요.</p>`}${skip}${bad}${warn}</div>`;
+      <div class="sel-body">${n ? `<ul class="sel-items">${rows}</ul>` : `<p class="hint-sm">Shift를 누른 채(휴대폰은 빈 곳을 길게 누른 뒤) 끌면 사각형 안에 다 들어온 가구·가전을 골라요.</p>`}${skip}${bad}${warn}</div>`;
     selList.querySelector("[data-selfold]").onclick = () => { selOpen = !selOpen; renderSelList(); };
     selList.querySelectorAll("[data-unsel]").forEach((b) => { b.onclick = () => selToggle(plOf(b.dataset.unsel) ? "placement" : "object", b.dataset.unsel); });
     selList.querySelector("[data-selclear]").onclick = () => selClear();
@@ -1186,6 +1186,7 @@ export async function customer(pid) {
   cleanup.push(() => boxRect.remove());
   const boxStart = (e, items, where) => {
     boxRun = { from: [e.clientX, e.clientY], items, add: e.shiftKey || e.ctrlKey || e.metaKey, cand: [], where };
+    boxRect.classList.toggle("press", !!e.longPress); // 길게 눌러 시작하면 누른 자리에 고리를 띄운다 (손가락에 가려도 시작한 걸 알게)
     boxMove(e);
   };
   const boxCands = (rect) => {
@@ -1200,14 +1201,16 @@ export async function customer(pid) {
     if (!boxRun) return;
     const r = normRect(boxRun.from, [e.clientX, e.clientY]);
     Object.assign(boxRect.style, { left: `${r.x0}px`, top: `${r.y0}px`, width: `${r.x1 - r.x0}px`, height: `${r.y1 - r.y0}px` });
-    boxRect.hidden = r.x1 - r.x0 < 4 && r.y1 - r.y0 < 4;
+    const small = r.x1 - r.x0 < 4 && r.y1 - r.y0 < 4;
+    if (!small) boxRect.classList.remove("press");
+    boxRect.hidden = small && !boxRect.classList.contains("press");
     boxRun.cand = boxCands(r);
     syncOutlines(); drawSelMarks();
   };
   const boxEnd = (e) => {
     if (!boxRun) return;
     const run = boxRun, r = normRect(run.from, [e.clientX, e.clientY]);
-    boxRun = null; boxRect.hidden = true;
+    boxRun = null; boxRect.hidden = true; boxRect.classList.remove("press");
     if (r.x1 - r.x0 < 6 && r.y1 - r.y0 < 6) { if (!run.add) selClear(); return; } // 빈 곳을 누르기만: 고르기 풀기
     const next = new Set(!run.add ? [] : multi.size ? multi : pickUnit(selPl ? "placement" : "object", selPl || selObj)?.ids || []);
     selSkip = [];
@@ -1221,7 +1224,7 @@ export async function customer(pid) {
     selChanged();
     toast(multi.size || selPl || selObj ? `${(multi.size || 1)}개를 골랐어요${selSkip.length ? ` · ${selSkip.length}개는 빠졌어요 (목록에 이유)` : ""}` : selSkip.length ? `고를 수 있는 것이 없어요 · ${selSkip[0].label}: ${selSkip[0].reason}` : "사각형 안에 다 들어온 가구·가전이 없어요");
   };
-  const boxCancel = () => { boxRun = null; boxRect.hidden = true; syncOutlines(); drawSelMarks(); };
+  const boxCancel = () => { boxRun = null; boxRect.hidden = true; boxRect.classList.remove("press"); syncOutlines(); drawSelMarks(); };
   // 2D 평면도의 바닥 윤곽 → 화면 좌표 (보이는 것만: 치운 스캔 가구는 안 그린다)
   const planItems = () => {
     if (!pv?.toScreen) return [];
@@ -2669,6 +2672,23 @@ export async function customer(pid) {
     if (armed) { placeAt(armed, p); return true; }
     return false;
   };
+  // 휴대폰: 평면도 빈 곳을 길게 누르면 사각형 고르기 (onpointerdown 다음에 돈다)
+  let planLong = null;
+  const endPlanLong = () => { planLong?.cancel(); planLong = null; };
+  svg.addEventListener("pointerdown", (e) => {
+    endPlanLong();
+    if (!pv || e.pointerType !== "touch" || boxRun || drag || e.target.closest("[data-pl],[data-obj]") || !boxReady()) return;
+    planLong = longPress(e, (from) => {
+      planLong = null;
+      if (boxRun || !boxReady()) return;
+      boxStart(from, planItems(), "plan");
+      try { svg.setPointerCapture(from.pointerId); } catch {}
+      navigator.vibrate?.(12);
+    });
+  });
+  svg.addEventListener("pointermove", (e) => planLong?.move(e));
+  svg.addEventListener("pointerup", endPlanLong);
+  svg.addEventListener("pointercancel", () => { endPlanLong(); if (boxRun) boxCancel(); });
   svg.onpointerdown = (e) => {
     if (!pv) return;
     const p = pv.toWorld(e);

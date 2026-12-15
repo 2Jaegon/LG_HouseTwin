@@ -82,3 +82,37 @@ test("돌린 모습 윤곽은 기준점 둘레로 돈다", () => {
   const f = turnFootprint([[1, 0], [2, 0]], [0, 0], UP);
   near(f[0][0], 0); near(f[0][1], 1); near(f[1][0], 0); near(f[1][1], 2);
 });
+
+// 휴대폰: 빈 곳을 길게 누른 뒤 끌면 사각형 고르기 (Shift 대신)
+import { longPress, LONG_PRESS_MS } from "../../apps/web/js/boxselect.js";
+const fakeTimer = () => { const q = []; return { q, timer: (f, ms) => (q.push({ f, ms }), q.length), clear: (id) => { q[id - 1] = null; }, fire: () => q.forEach((x) => x?.f()) }; };
+const touch = (x, y, pointerId = 1) => ({ clientX: x, clientY: y, pointerId, pointerType: "touch" });
+
+test("길게 누르면(손가락을 거의 안 움직이고) 누른 자리에서 사각형을 시작한다", () => {
+  const t = fakeTimer(), got = [];
+  const lp = longPress(touch(100, 200), (from) => got.push(from), t);
+  lp.move(touch(104, 203)); // 손 떨림 정도는 괜찮다
+  t.fire();
+  assert.equal(t.q[0].ms, LONG_PRESS_MS);
+  assert.equal(got.length, 1);
+  assert.deepEqual([got[0].clientX, got[0].clientY, got[0].pointerId, got[0].longPress], [100, 200, 1, true]);
+  assert.equal(lp.pending(), false);
+});
+
+test("길게 누르기 전에 끌면 화면 돌리기라 사각형을 시작하지 않는다", () => {
+  const t = fakeTimer(), got = [];
+  const lp = longPress(touch(100, 200), (from) => got.push(from), t);
+  lp.move(touch(130, 200));
+  t.fire();
+  assert.equal(got.length, 0);
+});
+
+test("떼거나 다른 손가락이 오면 취소, 다른 손가락의 움직임은 상관없다", () => {
+  const t = fakeTimer(), got = [];
+  const a = longPress(touch(100, 200), (from) => got.push(from), t);
+  a.move(touch(300, 300, 2));
+  assert.equal(a.pending(), true);
+  a.cancel();
+  t.fire();
+  assert.equal(got.length, 0);
+});
