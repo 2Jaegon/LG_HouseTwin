@@ -34,8 +34,10 @@ const clickAt = async (page, x, y) => { const [sx, sy] = await toScreen(page, x,
   await page.goto(BASE + "/#/new", { waitUntil: "domcontentloaded" });
   await page.setInputFiles('[data-slot="plan"] input', PLAN);
   await page.click("#go");
-  await page.waitForSelector(".wc, .hp-first", { timeout: 90000 });
-  if (await page.locator(".wc").count()) await page.click("#wcDone");
+  // 12-15부터 만들 때 창 없이 본 화면 → '우리 집 맞추기' 안내에서 영역·설비(2D 평면도 창)를 연다
+  await page.waitForSelector(".setup-guide", { timeout: 120000 });
+  await page.waitForSelector(".mk", { state: "detached", timeout: 60000 });
+  await page.click('.setup-guide [data-guide-step="zone"]');
   await page.waitForSelector(".hp-first .hp-zone-btn", { timeout: 60000 });
 
   // 1) 욕실 개수대 후보는 '욕실 세면대 근처' (급수 탭에 나온다)
@@ -53,33 +55,33 @@ const clickAt = async (page, x, y) => { const [sx, sy] = await toScreen(page, x,
   if (!(s0.top > 0)) fail("점검하려면 오른쪽 목록이 스크롤돼 있어야 한다 (창을 더 낮게)");
   await page.screenshot({ path: path.join(SHOTS, "undo_1_before.png") });
   await page.evaluate(() => document.querySelector("[data-sugg-pin]").click());
-  await waitCount(page, ".hp-pin", 1);
+  await waitCount(page, "#hpPlan .hp-pin", 1);
   await page.waitForTimeout(300);
   const s1 = await side();
   console.log("목록 스크롤 뒤:", s1);
   if (s1.top < Math.min(s0.top, s1.max) - 2) fail(`추정을 누르면 목록이 위로 올라갔다 (${s0.top} → ${s1.top})`);
   await page.screenshot({ path: path.join(SHOTS, "undo_2_after_estimate.png") });
   await undo(page);
-  await waitCount(page, ".hp-pin", 0);
+  await waitCount(page, "#hpPlan .hp-pin", 0);
 
   // 3) 핀 찍기 → 높이 고치기 → 지우기, 거꾸로 하나씩 되돌린다
   await page.click('[data-tab="water"]');
   await clickAt(page, 6.0, 0.12);
-  await waitCount(page, ".hp-pin", 1);
+  await waitCount(page, "#hpPlan .hp-pin", 1);
   await page.keyboard.press("Escape");
   await page.waitForSelector("#hpH", { timeout: 5000 });
   await page.fill("#hpH", "0.9");
   await Promise.all([page.waitForResponse((r) => r.request().method() === "PATCH" && r.url().includes("/pins/")), page.locator("#hpH").blur()]); // 사람처럼 칸을 벗어나면 저장된다
   await page.waitForFunction(() => document.querySelector("#hpH")?.value === "0.9", null, { timeout: 10000 });
   await page.click("#hpDel");
-  await waitCount(page, ".hp-pin", 0);
+  await waitCount(page, "#hpPlan .hp-pin", 0);
   await undo(page); // 지운 핀이 다시 생긴다 (높이도 그대로)
-  await waitCount(page, ".hp-pin", 1);
+  await waitCount(page, "#hpPlan .hp-pin", 1);
   await page.waitForFunction(() => document.querySelector("#hpH")?.value === "0.9", null, { timeout: 10000 });
   await undo(page); // 높이 고친 것
   await page.waitForFunction(() => document.querySelector("#hpH")?.value === "", null, { timeout: 10000 });
   await undo(page); // 찍은 것
-  await waitCount(page, ".hp-pin", 0);
+  await waitCount(page, "#hpPlan .hp-pin", 0);
 
   // 4) 영역 지우기 되돌리기
   await page.click('[data-tab="zone"]');
@@ -93,7 +95,7 @@ const clickAt = async (page, x, y) => { const [sx, sy] = await toScreen(page, x,
   await page.click('[data-tab="water"]');
   await page.keyboard.press("Escape");
   await page.evaluate(() => document.querySelector("[data-sugg-pin]").click());
-  await waitCount(page, ".hp-pin", 1);
+  await waitCount(page, "#hpPlan .hp-pin", 1);
   { const b = await page.locator(".hp-pin").first().boundingBox(); await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2); }
   await page.waitForSelector("#hpConfirm", { timeout: 5000 });
   await page.click("#hpConfirm");
@@ -105,24 +107,20 @@ const clickAt = async (page, x, y) => { const [sx, sy] = await toScreen(page, x,
   console.log("확인 되돌린 핀:", back.map((p) => `${p.kind}/${p.status}/${p.source}`).join(", "));
   if (back.length !== 1 || back[0].status !== "estimated" || back[0].source !== "scan") fail("확인을 되돌리면 추정·스캔 출처 핀 하나로 돌아와야 한다");
   await undo(page); // 후보 누른 것
-  await waitCount(page, ".hp-pin", 0);
+  await waitCount(page, "#hpPlan .hp-pin", 0);
   await page.screenshot({ path: path.join(SHOTS, "undo_3_done.png") });
   if (await page.locator("#hpUndo:not([disabled])").count()) fail("다 되돌리면 되돌리기 버튼이 꺼져야 한다");
 
   // 6) 편집기에서 연 같은 창: '추정' 스크롤 그대로, Ctrl+Z
   await page.click("#hpDone");
-  await page.waitForSelector(".onb", { timeout: 30000 });
-  await page.click("#onbSkip");
-  await page.waitForSelector(".mk", { state: "detached", timeout: 60000 });
+  await page.click(".setup-guide [data-guide-close]");
   await page.waitForSelector("#lib .prod", { timeout: 60000 });
   await page.waitForTimeout(3000);
   for (let i = 0; i < 3 && (await page.locator(".tour").count()); i++) { await page.locator(".tour button", { hasText: "건너뛰기" }).first().click().catch(() => {}); await page.waitForTimeout(500); }
   await page.waitForTimeout(3000);
   if (!basinModel) fail("편집기 3D가 욕실 개수대를 세면대 모델(basin.glb)로 그려야 한다");
   await page.screenshot({ path: path.join(SHOTS, "undo_3b_editor_3d.png") });
-  await page.evaluate(() => document.getElementById("pinBtn").click()); // 3D 오른쪽 창 → 평면도에서 보기
-  await page.waitForSelector("#hpPlanView");
-  await page.click("#hpPlanView");
+  await page.evaluate(() => document.getElementById("pinBtn").click()); // 2D 평면도 창으로 열린다
   await page.waitForSelector(".hp:not(.hp-first) [data-tab]", { timeout: 30000 });
   await page.click('[data-tab="water"]');
   await page.keyboard.press("Escape");
@@ -132,13 +130,13 @@ const clickAt = async (page, x, y) => { const [sx, sy] = await toScreen(page, x,
   console.log("편집기 목록 스크롤 전:", e0);
   if (!(e0.top > 0)) fail("편집기 창에서도 오른쪽 목록이 스크롤돼 있어야 한다");
   await page.evaluate(() => document.querySelector("[data-sugg-pin]").click());
-  await waitCount(page, ".hp-pin", 1);
+  await waitCount(page, "#hpPlan .hp-pin", 1);
   await page.waitForTimeout(2500); // 편집기 다시 읽기(2초)가 지나도 그대로인지
   const e1 = await side();
   console.log("편집기 목록 스크롤 뒤:", e1);
   if (e1.top < Math.min(e0.top, e1.max) - 2) fail(`편집기에서 추정을 누르면 목록이 위로 올라갔다 (${e0.top} → ${e1.top})`);
   await undo(page);
-  await waitCount(page, ".hp-pin", 0);
+  await waitCount(page, "#hpPlan .hp-pin", 0);
   await page.screenshot({ path: path.join(SHOTS, "undo_4_editor.png") });
   await browser.close();
   console.log("OK");
