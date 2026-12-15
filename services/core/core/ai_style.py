@@ -45,8 +45,8 @@ def _gemini_busy(e: Exception) -> bool:
     return isinstance(e, (openai.InternalServerError, openai.RateLimitError, openai.APITimeoutError, openai.APIConnectionError))
 
 
-# 한도(429)·크레딧 바닥(402)·잘못된 키(401·403·400 "API key")에 걸린 키는 이만큼 쉬게 하고 다음 키로 넘긴다
-GEMINI_KEY_REST_S = float(os.getenv("GEMINI_KEY_REST_S", "60"))
+# 한도(429)·크레딧 바닥(402)·잘못된 키(401·403·400 "API key")·시간 초과에 걸린 키는 이만큼 쉬게 하고 다음 키로 넘긴다
+GEMINI_KEY_REST_S = float(os.getenv("GEMINI_KEY_REST_S", "300"))  # 도면 하나 읽는 동안(몇 분)은 쉬게 둔다
 _RESTING: dict[tuple[str, str], float] = {}  # (키, 모델) → 다시 써 볼 시각. 한도는 모델마다 따로라 모델까지 묶는다
 
 
@@ -103,6 +103,9 @@ class GeminiChat:
                         continue
                     if isinstance(e, openai.InternalServerError):
                         continue  # 503 혼잡은 키마다 달랐다 (2026-12-11 실측). 다음 키로, 쉬게 하지는 않는다
+                    if isinstance(e, openai.APITimeoutError):
+                        # 시간 초과는 오래 기다린 뒤라 다음 부름에서는 그 키·모델을 건너뛴다 (2026-12-15 5번 키 hydrogen 120초씩)
+                        _RESTING[(key, m)] = time.monotonic() + GEMINI_KEY_REST_S
                     if not _gemini_busy(e):
                         raise
                     break
