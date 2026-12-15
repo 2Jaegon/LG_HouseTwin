@@ -1261,5 +1261,85 @@ body:has(.studio) .onb :is(p, label, legend, .onb-chip) { word-break: keep-all; 
   /* 우리 집 맞추기 카드가 떠 있는 동안 하우니 동그라미가 '나중에'를 가리지 않게 숨긴다 */
   body:has(.setup-guide) .bot:not(.open) { display: none; }
 }
+
+/* ===== 줄 맞춤 (12-15 두 번째 점검): 한 줄에 놓인 단추는 높이·가운데를 같게, 판 머리 제목과 단추는 같은 가운데 ===== */
+/* 배치 미리보기 띠: 위 줄은 어디에 어떻게 놓을지(굵게), 아래 줄은 제품 이름. 단추는 오른쪽에 같은 높이로 */
+.act-bar:has(.draft-info) { gap: 8px; padding: 8px 8px 8px 16px; }
+.act-bar .draft-info { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; max-width: 300px; margin-right: 4px; }
+.act-bar .draft-status { font-size: 14px; font-weight: 700; line-height: 1.35; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.act-bar .draft-name { font-size: 12px; line-height: 1.35; color: var(--graphite); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.act-bar:has(.draft-info) > button { flex: none; height: 36px; min-height: 36px; }
+@media (max-width: 900px) {
+  /* 휴대폰: 글은 한 줄 전체, 단추는 그 아래 한 줄에 고르게 */
+  .act-bar:has(.draft-info) { flex-wrap: wrap; justify-content: stretch; padding: 10px; }
+  .act-bar .draft-info { flex: 1 0 100%; max-width: none; margin: 0 0 2px; padding: 0 4px; }
+  .act-bar:has(.draft-info) > button { flex: 1 1 0; height: 44px; min-height: 44px; padding: 0 8px; }
+}
+
+/* 고른 제품 머리: '고른 제품' 글줄을 맨 위(머리 띠)에 붙여 닫기·접기 단추와 같은 가운데에 둔다 */
+/* 붙어 있는 머리(sticky)는 판의 안쪽 여백(14px) 아래에 멈춰서 닫기·접기보다 14px 내려갔다. 위 여백만큼 올려 붙인다 */
+.studio:not(.app, .walking, .run-on) .side #insp:has(.insp-close)::before { margin-top: -74px; top: -14px; }
+/* 사진이 숨는 고른 제품(가구 등)에서 빈 사진 칸이 머리 아래 두 번째 선으로 보이던 것 */
+.studio:not(.app).alt-sel:not(.laundry-sel):not(.cab-sel) #insp .insp-photo { border: 0; margin: 0; height: 0; }
+
+/* 자리 실측: 폭·높이 칸은 반씩, '맞추기'는 같은 줄 오른쪽 끝에 칸 높이로 */
+#insp .site-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "f a" "e e"; gap: 8px; align-items: end; }
+#insp .site-form > .cab-grid { grid-area: f; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+#insp .site-form > .site-err { grid-area: e; margin: 0; }
+#insp .site-form > .site-err:empty { display: none; }
+#insp .site-form > .site-act { grid-area: a; margin: 0; }
+#insp .site-form :is(.cab-num input, .site-act button) { height: 36px; min-height: 36px; box-sizing: border-box; }
+
+/* 제품 카드: '설계에 담기'와 '배치하기'는 맨 아래 한 줄에 같은 너비 */
+.studio .lib .prod .card-foot :is([data-design-add], .place-btn) { flex: 1 1 0; min-width: 0; justify-content: center; }
+.studio .lib .prod .card-foot > .place-btn { margin-left: 0; }
+
+/* 필터 아래 줄: '필터 초기화'도 '적용하기'와 같은 높이 */
+.lib .fact :is(.linklike, .primary) { height: 36px; min-height: 36px; padding-top: 0; padding-bottom: 0; display: inline-flex; align-items: center; }
+
+/* 영역·설비 판: 손 단추와 되돌리기 같은 높이, 용도 칩은 세 칸 격자(마지막 줄도 같은 너비) */
+.hp-acts > button { height: 36px; min-height: 36px; box-sizing: border-box; }
+.hp-chips.hp-purposes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.hp-purposes > .hp-chip { flex: none; width: auto; }
+
+/* 맞춤장 판 */
+/* 벽 줄 아래 선과 필수 구성 위 선이 겹쳐 두 줄로 보이던 것: 벽 줄은 선 없이 */
+.run-ed .re-wallbar { border-bottom: 0; padding-bottom: 0; }
+/* 필수 구성: 알약 상자 없이 '필수 싱크대 + 추가' 한 줄 */
+.studio.run-on:not(.hd-on) .run-ed .re-need { padding: 0; border: 0; background: none; gap: 8px; }
+/* 놓을 자리: 첫 줄 ‹ [왼쪽 벽에서 ___ mm] › 가 판 너비를 채우고, 다음 줄에 '이 장 적용'·'취소'를 반씩 */
+.studio.run-on .run-ed .re-pend { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: center; }
+.studio.run-on .run-ed .re-pend > .re-pos { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; }
+.studio.run-on .run-ed .re-pend > .re-pos .cab-num { margin: 0; flex: 1 1 auto; display: flex; flex-direction: row; align-items: center; gap: 8px; min-width: 0; }
+.studio.run-on .run-ed .re-pend > .re-pos .cab-num > span { flex: none; font-size: 13px; color: var(--graphite); }
+.studio.run-on .run-ed .re-pend > .re-pos .cab-num input { flex: 1 1 auto; width: auto; min-width: 0; height: 36px; min-height: 36px; box-sizing: border-box; }
+.studio.run-on .run-ed .re-pend > .re-pos .cab-num i { bottom: auto; top: 50%; transform: translateY(-50%); }
+.studio.run-on .run-ed .re-pend > .re-pos .icon-btn { flex: none; width: 36px; height: 36px; }
+.studio.run-on .run-ed .re-pend > :is(#rePlace, #rePendCancel) { width: 100%; height: 36px; min-height: 36px; justify-content: center; }
+.studio.run-on .run-ed .re-pend > :not(.re-pos, #rePlace, #rePendCancel) { grid-column: 1 / -1; margin: 0; }
+@media (max-width: 900px) {
+  .studio.run-on .run-ed .re-pend > .re-pos :is(.icon-btn, .cab-num input) { width: 44px; height: 44px; min-height: 44px; }
+  .studio.run-on .run-ed .re-pend > .re-pos .cab-num input { width: auto; }
+  .studio.run-on .run-ed .re-pend > :is(#rePlace, #rePendCancel) { height: 44px; min-height: 44px; }
+  .hp-acts > button { height: 44px; min-height: 44px; }
+  .lib .fact :is(.linklike, .primary) { height: 44px; min-height: 44px; }
+}
+/* 영역 판 머리: 부제가 없으면 제목과 닫기를 가운데로 (휴대폰 44px 닫기와 제목이 10px 어긋났다) */
+.hp-head:not(:has(.sub)) { align-items: center; }
+/* 맞춤장 속성: 고를 폭이 없으면 폭·높이·깊이를 한 줄 세 칸으로 (넷이면 두 칸씩) */
+.run-ed .re-dims:not(:has(> :nth-child(4))) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.run-ed .re-tools > button { flex: 1 1 0; margin: 0 !important; justify-content: center; }
+.run-ed .re-fin .re-finpart { justify-self: stretch; }
+/* 색 동그라미는 판 폭을 고르게 채운다 (줄 끝에 빈 자리가 남지 않게) */
+.cab-sws { display: grid; grid-template-columns: repeat(auto-fill, minmax(36px, 1fr)); justify-items: center; gap: 8px 4px; }
+/* 접힌 안내는 모두 같은 모양으로 */
+.run-ed details > summary { min-height: 36px; display: flex; align-items: center; gap: 6px; padding: 0 2px; font-size: 13px; font-weight: 600; color: var(--ink); cursor: pointer; }
+.run-ed details > summary { list-style: none; }
+.run-ed details > summary::-webkit-details-marker { display: none; }
+.run-ed details > summary::before { content: ""; flex: none; width: 6px; height: 6px; margin: 0 4px 0 2px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform .15s; }
+.run-ed details[open] > summary::before { transform: rotate(45deg); }
+.run-ed .re-bay > [data-selfr] { margin-top: 8px; }
+#insp .site-form .cab-num { margin: 0; }
+#insp .site-form .cab-num input { display: block; }
 /* 하우니와 설계하기: 닫기는 왼쪽 판 머리 X 하나 (대화창 X는 휴대폰 '하우니' 보기에서만, 눌러도 모드 전체가 닫힌다) */
 .studio.hd-on:not(.hd-chat) #botClose { display: none; }
