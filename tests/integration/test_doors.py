@@ -149,7 +149,7 @@ def test_invalid_hosts_and_unknown_inputs_are_rejected(env):
     assert put(env).status_code == 422 and saved(env) == []
 
 
-def test_pocket_unknown_holds_until_all_records_exist(env):
+def test_pocket_unknown_opens_and_uses_records_once_they_exist(env):
     _, svc, pid, _ = env
     room = svc._load_room(pid)
     room.openings[0].width_m = .95
@@ -159,17 +159,17 @@ def test_pocket_unknown_holds_until_all_records_exist(env):
     r = put(env, payload)
     assert r.status_code == 200, r.text
     d = r.json()["door"]
-    assert d["status"] == "hold" and d["limit"] is None and "포켓" in d["hold_reason"]
+    assert d["status"] == "installed" and any("포켓 공간 현장 확인 필요" in n for n in d["notes"])  # 지예 12-15: 확인 전에도 열어 본다
     pk = {"length_mm": 1200, "depth_mm": 60, "structure_ok": True, "services_ok": True, "by": "technician"}
     r2 = put(env, {**payload, "operation_evidence": "시공자 포켓 도면 확인", "pocket": pk})
-    assert r2.json()["door"]["status"] == "hold"  # numeric dimensions alone are not an inspection record
+    assert not r2.json()["door"]["pocket"]["confirmed"]  # numeric dimensions alone are not an inspection record
     r3 = put(env, {**payload, "operation_evidence": "시공자 포켓 도면 확인", "pocket": {**pk, "evidence": "2026-12-11 현장 내부 구조·배선 및 배관 검사"}})
     assert r3.status_code == 200, r3.text
     assert r3.json()["door"]["status"] == "installed" and r3.json()["door"]["pocket"]["confirmed"]
 
 
 @pytest.mark.parametrize("did", ["D03", "D04"])
-def test_undecided_operation_requires_explicit_choice_and_evidence(env, did):
+def test_undecided_operation_requires_explicit_choice_not_evidence(env, did):
     c, svc, pid, _ = env
     model = next(m for m in c.get("/api/doors/models").json()["models"] if m["id"] == did)
     room = svc._load_room(pid)
@@ -177,7 +177,9 @@ def test_undecided_operation_requires_explicit_choice_and_evidence(env, did):
     room.openings[0].height_m = model["nominal"]["op_h"] / 1000
     svc._save_room(pid, room)
     assert put(env, {"door_id": did, "face": "right", "open_to": "end"}).status_code == 422
-    assert put(env, body(door_id=did)).status_code == 422
+    r0 = put(env, body(door_id=did))  # 지예 12-15: 근거 없이도 열어 보고, 형식 확인 필요는 안내로
+    assert r0.status_code == 200, r0.text
+    assert r0.json()["door"]["status"] == "installed" and any("형식" in n for n in r0.json()["door"]["notes"])
     r = put(env, body(door_id=did, operation_evidence="실제 벽면 노출 레일을 사용자 확인"))
     assert r.status_code == 200, r.text
     assert r.json()["door"]["operation_source"] == "user_selected"
@@ -228,14 +230,14 @@ def test_group_move_route_and_object_pose_save_recompute_door_limits(env):
     assert saved(env)[0]["limit"]["value"] == 120 and saved(env)[0]["limit"]["hit"]["id"] == "scan"
 
 
-def test_pocket_hold_cannot_open_and_missing_door_delete_fails(env):
+def test_unchecked_pocket_can_open_and_missing_door_delete_fails(env):
     c, svc, pid, _ = env
     room = svc._load_room(pid)
     room.openings[0].width_m, room.openings[0].height_m = .95, 2.28
     svc._save_room(pid, room)
     d = put(env, body(door_id="D02", operation="pocket")).json()["door"]
     r = c.patch(f"/api/projects/{pid}/doors/{d['install_id']}/state", json={"value": 10})
-    assert r.status_code == 422
+    assert r.status_code == 200, r.text
     assert c.delete(f"/api/projects/{pid}/doors/absent").status_code == 404
 
 

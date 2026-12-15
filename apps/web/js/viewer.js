@@ -14,6 +14,7 @@ import { wallFade } from "./cutaway.js";
 import { selectableWallChains } from "./wallspan.js";
 import { pointerAngle, turnTo, snapTurn, degLabel } from "./rotring.js";
 import { reachOf, HANDLE_OUT_M } from "./stretch.js";
+import { alongWallMm } from "./wallsection.js";
 import { DOOR_BACK_M } from "./slot.js";
 import { onPlane, grabOffset } from "./surfmove.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
@@ -761,7 +762,7 @@ export function makeViewer(el, handlers = {}) {
   const edgePanTick = (dt) => {
     if (!edgePan.active()) return false;
     const moving = (held?.byDrag && !held.dropping) || dragging?.moved || externalEdgeDrag;
-    if (!alive || walk || !moving || rotKey || ringDrag || stretchDrag || lightDrag || wallDrag || markDrag || opDrag) { stopEdgePan(); return false; }
+    if (!alive || walk || !moving || rotKey || ringDrag || stretchDrag || edgeDrag || lightDrag || wallDrag || markDrag || opDrag) { stopEdgePan(); return false; }
     if (!edgePointer) return false;
     const full = renderer.domElement.getBoundingClientRect(), viewport = handlers.editorViewport?.(full) || {};
     const usable = viewport.rect || viewport.usableRect || (viewport.left != null ? viewport : full);
@@ -1619,6 +1620,91 @@ export function makeViewer(el, handlers = {}) {
     knobRimMat.color.setHex(RING_HEX);
     if (g.moved && g.now) handlers.onStretchEnd?.(g.base, g.now, g.axis);
   };
+  // ---- 벽 고치기 테두리 손잡이: 고른 창·문·벽의 테두리를 잡고 끌어 크기를 바꾼다 (지예 12-15: 슬라이더 말고) ----
+  // f: {key, start:[x,z], end:[x,z], thick, rect:{l,r,b,t} mm (벽 시작에서 벽 따라, 바닥에서), edges:["l","r","b","t"] 중 끌 수 있는 변}
+  const edgeG = new THREE.Group();
+  edgeG.visible = false;
+  scene.add(edgeG);
+  const edgeLineMat = new THREE.LineBasicMaterial({ color: RING_ON_HEX, depthTest: false, depthWrite: false, transparent: true });
+  const edgeGripMat = new THREE.MeshBasicMaterial({ visible: false });
+  const edgePlane = new THREE.Plane();
+  let edgeInfo = null, edgeDrag = null;
+  const edgeAxes = (f) => {
+    const L = Math.hypot(f.end[0] - f.start[0], f.end[1] - f.start[1]) || 1, d = [(f.end[0] - f.start[0]) / L, (f.end[1] - f.start[1]) / L];
+    let n = [-d[1], d[0]];
+    if ((cam.position.x - f.start[0]) * n[0] + (cam.position.z - f.start[1]) * n[1] < 0) n = [-n[0], -n[1]]; // 카메라 쪽 벽면에 그린다
+    return { d, n };
+  };
+  const placeEdge = () => {
+    for (const c of [...edgeG.children]) { edgeG.remove(c); c.traverse((o) => o.geometry?.dispose()); }
+    const f = edgeInfo;
+    edgeG.visible = !!f && !walk;
+    if (!f) return;
+    const { d, n } = edgeAxes(f), off = (f.thick || 0.1) / 2 + 0.01;
+    const P = (u, y) => new THREE.Vector3(f.start[0] + (d[0] * u) / 1000 + n[0] * off, y / 1000, f.start[1] + (d[1] * u) / 1000 + n[1] * off);
+    const { l, r, b, t } = f.rect;
+    const line = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints([P(l, b), P(r, b), P(r, t), P(l, t)]), edgeLineMat);
+    line.renderOrder = 7;
+    edgeG.add(line);
+    const mid = { l: [l, (b + t) / 2], r: [r, (b + t) / 2], b: [(l + r) / 2, b], t: [(l + r) / 2, t] };
+    for (const k of f.edges) {
+      const h = new THREE.Group();
+      h.position.copy(P(...mid[k]));
+      h.lookAt(h.position.x + n[0], h.position.y, h.position.z + n[1]);
+      h.scale.setScalar(Math.max(1, cam.position.distanceTo(h.position) / 5)); // 멀리서 봐도 잡을 만한 크기
+      const rim = new THREE.Mesh(new THREE.CircleGeometry(0.075, 24), knobRimMat), dot = new THREE.Mesh(new THREE.CircleGeometry(0.058, 24), knobMat);
+      const grip = new THREE.Mesh(new THREE.CircleGeometry(0.16, 16), edgeGripMat);
+      rim.renderOrder = 8; dot.renderOrder = 9; dot.position.z = 0.001;
+      grip.userData.edge = k;
+      h.add(rim, dot, grip);
+      edgeG.add(h);
+    }
+  };
+  const edgeAt = (e) => {
+    if (!edgeG.visible || !edgeInfo || walk) return null;
+    setNdc(e);
+    return ray.intersectObjects(edgeG.children, true).find((x) => x.object.userData.edge)?.object.userData.edge || null;
+  };
+  const edgePoint = (e) => { // 벽 줄을 지나는 세로 면 위 (벽 시작에서 mm)
+    const f = edgeInfo, { n } = edgeAxes(f);
+    setNdc(e);
+    edgePlane.setFromNormalAndCoplanarPoint(new THREE.Vector3(n[0], 0, n[1]), new THREE.Vector3(f.start[0], 0, f.start[1]));
+    const v = ray.ray.intersectPlane(edgePlane, new THREE.Vector3());
+    return v && alongWallMm(f, [v.x, v.y, v.z]);
+  };
+  const startEdge = (e, k) => {
+    const p = edgePoint(e);
+    if (!p) return;
+    const across = k === "l" || k === "r";
+    edgeDrag = { k, grab: (across ? p.u : p.y) - edgeInfo.rect[k], moved: false };
+    ctl.enabled = false;
+    renderer.domElement.setPointerCapture?.(e.pointerId);
+    renderer.domElement.style.cursor = across ? "ew-resize" : "ns-resize";
+    knobRimMat.color.setHex(RING_ON_HEX);
+  };
+  const moveEdge = (e) => {
+    const g = edgeDrag, p = edgePoint(e);
+    if (!p) return;
+    const rect = handlers.edgeDrag?.(edgeInfo.key, g.k, (g.k === "l" || g.k === "r" ? p.u : p.y) - g.grab, e.shiftKey);
+    if (!rect) return;
+    g.moved = true;
+    edgeInfo = { ...edgeInfo, rect };
+    placeEdge();
+    const box = el.getBoundingClientRect();
+    ringChip.textContent = `${Math.round(rect.r - rect.l).toLocaleString("ko-KR")} × ${Math.round(rect.t - rect.b).toLocaleString("ko-KR")} mm`;
+    ringChip.style.left = `${e.clientX - box.left + 16}px`;
+    ringChip.style.top = `${e.clientY - box.top - 34}px`;
+    ringChip.hidden = false;
+  };
+  const endEdge = () => {
+    const g = edgeDrag;
+    edgeDrag = null;
+    ctl.enabled = true;
+    ringChip.hidden = true;
+    renderer.domElement.style.cursor = "";
+    knobRimMat.color.setHex(RING_HEX);
+    if (g.moved) handlers.onEdgeDrop?.(edgeInfo.key, g.k);
+  };
   let wallPick = false; // 벽 철거: 벽을 눌러 고르는 중
   let wallHoverMode = false, wallChainMode = false, hovered = []; // 커서가 올라간 벽을 옅게. wallChainMode: 맞춤가구처럼 이어진 벽면 전체를 한 번에 고른다
   let chainCache = null;
@@ -1679,6 +1765,8 @@ export function makeViewer(el, handlers = {}) {
     }
     if (e.button !== undefined && e.button !== 0) return;
     if (held) { down = { x: e.clientX, y: e.clientY, hit: null, p: null, held: true }; return; }
+    const edge = edgeAt(e);
+    if (edge) { e.preventDefault(); startEdge(e, edge); return; }
     const end = stretchAt(e);
     if (end) { e.preventDefault(); startStretch(e, end); return; }
     if (ringAt(e)) { e.preventDefault(); startRing(e); return; }
@@ -1787,6 +1875,7 @@ export function makeViewer(el, handlers = {}) {
       hoverWall(w);
       handlers.onWallHover?.(name ? (wallChainMode ? wallChainInfo().byId.get(name)?.wall_id || name : name) : null);
     }
+    if (edgeDrag) { moveEdge(e); return; }
     if (stretchDrag) { moveStretch(e); return; }
     if (ringDrag) { moveRing(e); return; }
     if (lightDrag) {
@@ -1906,6 +1995,7 @@ export function makeViewer(el, handlers = {}) {
       if (click) { renderer.domElement.releasePointerCapture?.(e.pointerId); lockPointer(); }
       return;
     }
+    if (edgeDrag) { down = null; endEdge(); return; }
     if (stretchDrag) { down = null; endStretch(); return; }
     if (ringDrag) { down = null; endRing(); return; }
     if (opDrag) {
@@ -2716,6 +2806,12 @@ export function makeViewer(el, handlers = {}) {
       placeStretch();
     },
     stretching: () => !!stretchDrag,
+    /** 벽 고치기 테두리 손잡이 (위 edgeInfo 모양). null이면 없앤다. 끄는 중에는 그대로 */
+    setEdgeFrame(f) {
+      if (edgeDrag) return;
+      edgeInfo = f || null;
+      placeEdge();
+    },
     held: () => held && { kind: held.kind, id: held.id, xz: [...held.xz], start: [...held.start], group: held.group, yaw: held.yaw, surface: held.surface, y: held.nodes[0]?.node.position.y ?? 0 },
     /** E를 누르고 있는지 (잡은 물건을 마우스로 돌리는 중) */
     spinKey(on) { rotKey = !!on && !!held; },
