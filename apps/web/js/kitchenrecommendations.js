@@ -1,6 +1,11 @@
 // 추천 순서·근거는 서버 결과를 표시한다. 고른 모델이나 대수는 변경하지 않는다.
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const number=(n,unit)=>Number.isFinite(n)?`${n.toLocaleString('ko-KR',{maximumFractionDigits:2})}${unit}`:'';
+const validRecommendation=row=>row&&typeof row.sku==='string'&&!!row.sku.trim()
+  &&['category','label'].every(k=>row[k]==null||typeof row[k]==='string')
+  &&(row.rank==null||Number.isFinite(row.rank))
+  &&(row.reasons==null||Array.isArray(row.reasons)&&row.reasons.every(reason=>typeof reason==='string'
+    ||reason&&typeof reason==='object'&&!Array.isArray(reason)&&['label','reason'].every(k=>reason[k]==null||typeof reason[k]==='string')));
 export function recommendationRequest(fs) {
   return fs.scope==='kitchen'?{scope:'kitchen',zone_id:fs.zone?.zone_id}:{scope:'wall',wall_id:fs.wall_id,wall_range_mm:fs.wall_range_mm};
 }
@@ -13,7 +18,7 @@ export async function loadRecommendations(fs,api,pid,{profile,current=()=>true,c
   try {
     const r=await api(`/api/projects/${encodeURIComponent(pid)}/assembly/recommendations`,{method:'POST',body:JSON.stringify(recommendationRequest(fs))});
     if(seq!==fs.recommendation_seq||key!==recommendationKey(fs,profile)||!current())return;
-    if(!r||!Array.isArray(r.recommendations)||r.recommendations.some(row=>typeof row?.sku!=='string'||!row.sku.trim()))throw new Error('추천 응답을 확인하지 못했어요. 다시 시도해 주세요.');
+    if(!r||!Array.isArray(r.recommendations)||r.recommendations.some(row=>!validRecommendation(row)))throw new Error('추천 응답을 확인하지 못했어요. 다시 시도해 주세요.');
     const seen=new Set();
     fs.planning_context=r.planning_context||{};fs.recommendations=(Array.isArray(r.recommendations)?r.recommendations:[]).filter(row=>typeof row?.sku==='string'&&!seen.has(row.sku)&&seen.add(row.sku));fs.recommendation_revision=r.revision;
     context?.(fs.planning_context);
