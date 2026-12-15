@@ -14,9 +14,9 @@ const products={A:product('A',100,'베이지'),BLUE:product('BLUE',150,'블루')
 const options={productOf:s=>products[s],variantsOf:s=>s==='A'||s==='BLUE'?[products.A,products.BLUE]:[products[s]]};
 const model=()=>entry.createInlineApplianceSelection({initial:{skus:['A','A','B','C'],confirmed:true},productOf:options.productOf,save:async skus=>({skus,confirmed:!!skus.length})});
 
-test('상단 탭(담은 것 + 여섯 개)의 순서와 이름이 맞고 기존 주방·수납 진입은 노출하지 않는다',()=>{
+test('상단 탭 여섯 개의 순서와 이름이 맞고 기존 주방·수납 진입은 노출하지 않는다',()=>{
   const html=fn('libraryTabsHtml')(),tabs=[...html.matchAll(/data-tab="([^"]+)"[^>]*>([^<]+)<\/button>/g)].map(m=>[m[1],m[2]]);
-  assert.deepEqual(tabs,[['cart','담은 것'],['all','전체'],['lg','LG 가전'],['furniture','가구'],['builtin','빌트인'],['decor','소품'],['finish','벽지·바닥']]);
+  assert.deepEqual(tabs,[['all','전체'],['lg','LG 가전'],['furniture','가구'],['builtin','빌트인'],['decor','소품'],['finish','벽지·바닥']]);
   const nav=source.match(/<nav[^>]+id="libTabs"[\s\S]*?<\/nav>/)?.[0];
   assert.match(nav,/libraryTabsHtml\(\)/);assert.doesNotMatch(nav,/data-tab="(?:storage|kitchen)"/);
 });

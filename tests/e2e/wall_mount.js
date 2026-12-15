@@ -97,12 +97,14 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
   }
   await shot("1125-wall-tv-ac.png");
 
+  if (await page.isVisible("#inspClose")) await page.click("#inspClose"); // 고른 제품 판이 목록·탭을 덮는다
   await page.click('[data-tab="lg"]');
   await page.fill("#q", AC);
   // 5) 목록에서 벽걸이 에어컨의 '배치하기'를 누르면 빈 벽을 찾아 천장 아래에 걸린다
   // (목록에 내놓지 않는 모델이면 같은 '알맞은 자리에 놓기'를 바로 부른다)
   const listed = await page.waitForFunction((sku) => !!document.querySelector(`#lib [data-place="${sku}"]`), AC, { timeout: 10000 }).then(() => true, () => false);
-  if (listed) await page.evaluate((sku) => document.querySelector(`#lib [data-place="${sku}"]`).click(), AC);
+  // PC의 배치하기는 손에 들기라, 손에 든 채 아래 '알맞은 자리에 놓기'로 빈 벽을 찾게 한다
+  if (listed) { await page.evaluate((sku) => document.querySelector(`#lib [data-place="${sku}"]`).click(), AC); await page.click("#actAuto"); }
   else await api(`/api/projects/${pid}/auto-place`, { sku: AC });
   await page.waitForTimeout(2500);
   const ac = (await api(`/api/projects/${pid}`, null, "GET")).scene_state.placements.find((q) => q.sku === AC && q.placement_id !== ac2?.placement_id);

@@ -101,7 +101,8 @@ async function run(name, opts) {
   await wait(800);
   await state(page, `${name} 편집기`);
   // 배치 미리보기 → 확정 → 고른 제품
-  await page.evaluate(() => document.querySelector("#lib .prod .place-btn")?.click()); await wait(4500);
+  // 배치 미리보기를 바로 연다 (PC 목록의 배치하기는 손에 들기라 미리보기가 안 뜬다)
+  await page.evaluate(() => window.__lgbOpenPreview(document.querySelector("#lib .prod .place-btn")?.dataset.place)); await wait(4500);
   await state(page, `${name} 배치 미리보기`);
   const bar = await page.evaluate(() => { const s = document.querySelector("#actBar .draft-status"); return s ? { h: s.getBoundingClientRect().height, lh: parseFloat(getComputedStyle(s).lineHeight) } : null; });
   check(`${name} 배치 미리보기: 어디에 놓을지 한 줄로 보임`, !!bar && bar.h <= bar.lh * 1.5, JSON.stringify(bar));

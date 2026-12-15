@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import {cartRows} from '../../apps/web/js/cart.js';
-import {LIBRARY_TABS,libraryLocation} from '../../apps/web/js/catalogsections.js';
+import {LIBRARY_TABS,libraryLocation,libraryTabsHtml,catalogDesignEntryHtml} from '../../apps/web/js/catalogsections.js';
 const source=fs.readFileSync(new URL('../../apps/web/js/remodel.js',import.meta.url),'utf8');
 function constant(name,env){const a=source.indexOf(`  const ${name} =`),b=source.indexOf('\n  };',a);assert.ok(a>0,`${name} 없음`);return vm.runInNewContext(source.slice(a,b+5)+`;${name}`,env);}
 const placeEnv=(hover,surface=null,extra={})=>{
@@ -81,8 +81,10 @@ test('담은 것: 담은 가전마다 몇 대 담았고 몇 대 놓았는지',()
   assert.deepEqual(rows,[{sku:'A',want:2,placed:1},{sku:'B',want:1,placed:0}]);
   assert.deepEqual(cartRows([],[{sku:'A'}]),[]);
 });
-test('담은 것 탭은 맨 앞에 있고, 다시 열면 그 탭으로 돌아온다',()=>{
+test('담은 것은 탭 줄이 아니라 하우니 입구 옆 단추이고, 다시 열면 그 판으로 돌아온다',()=>{
   assert.deepEqual(LIBRARY_TABS[0],['cart','담은 것']);
+  assert.doesNotMatch(libraryTabsHtml(),/data-tab="cart"/);assert.match(catalogDesignEntryHtml(),/data-tab="cart"/);
+  assert.match(source,/#libTabs \[data-tab\], #catalogDesignEntry \[data-tab\]"\)\.forEach\(\(b\) => \(b\.onclick/);
   assert.equal(libraryLocation({libTab:'cart'}).tab,'cart');
   assert.equal(libraryLocation({}).tab,'lg');
 });

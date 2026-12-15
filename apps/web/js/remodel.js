@@ -1596,6 +1596,7 @@ export async function customer(pid) {
     keys:()=>viewer.openingDoorKeys?.() || [],
   };
   window.__lgbToScreen = (xz,y=0) => viewer.toScreen(xz,y);
+  window.__lgbOpenPreview = (sku) => beginCatalogPlacement(sku); // 점검용: 배치 미리보기 바로 열기 (PC 목록의 배치하기는 손에 들기라)
   window.__lgbRoomMarked = () => viewer.roomMarked(); // 점검용: 3D 바닥에 영역·방 테두리가 떠 있나
   window.__lgbBounds = id => viewer.drawnBox(id);
   window.__lgbDoorNode = (id,part) => viewer.doorNode(id,part);
@@ -1852,7 +1853,7 @@ export async function customer(pid) {
     }));
     box.querySelector('[data-cart-go]')?.addEventListener('click',()=>setLibTab('lg',{reveal:true}));
   };
-  const syncCartTab = () => { const b=document.querySelector('#libTabs [data-tab="cart"]'),n=inlineAppliances?.state().skus.length || 0; if(b)b.textContent=n?`담은 것 ${n}`:'담은 것'; };
+  const syncCartTab = () => { const b=document.querySelector('#catalogDesignEntry [data-tab="cart"]'),n=inlineAppliances?.state().skus.length || 0; if(b)b.textContent=n?`담은 것 ${n}`:'담은 것'; };
   function renderDecorLib() {
     const box = document.getElementById("decorLib");
     syncCartTab();
@@ -1904,7 +1905,7 @@ export async function customer(pid) {
     if(!['all','decor'].includes(t)&&(curtains?.selected()||curtainArm))curtains?.select(null);
     libTab = t;
     libAside.dataset.tab = t;
-    document.querySelectorAll("#libTabs [data-tab]").forEach((b) => { const on = b.dataset.tab === t; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
+    document.querySelectorAll("#libTabs [data-tab], #catalogDesignEntry [data-tab]").forEach((b) => { const on = b.dataset.tab === t; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
     saveUiState(pid, { libTab: t, furnitureGroup, builtinGroup });
     renderDecorLib();
     renderLib();
@@ -1913,7 +1914,7 @@ export async function customer(pid) {
     markPaintRoom(); // 벽지 탭을 떠나면 방 테두리를 지운다
     if (t === "lg") syncCatsMore(); // 탭이 가려져 있을 때는 칩 높이를 잴 수 없다
   };
-  document.querySelectorAll("#libTabs [data-tab]").forEach((b) => (b.onclick = () => setLibTab(b.dataset.tab,{reveal:true})));
+  document.querySelectorAll("#libTabs [data-tab], #catalogDesignEntry [data-tab]").forEach((b) => (b.onclick = () => setLibTab(b.dataset.tab,{reveal:true})));
   // 고른 꾸미기 가구: 위치·회전·크기 조절·주변 간격만 (가격·출처 같은 제품 정보는 없다)
   const LONG = new Set(["decor:wall", "decor:partition"]); // 길이만 바꾸는 것
   // 먼저 이 공간을 어떤 용도로 쓸지 묻고, 그 용도에 맞는 가전 종류부터 보여 준다 (카탈로그 zone_fit 기준)
