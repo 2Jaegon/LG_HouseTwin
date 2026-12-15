@@ -537,7 +537,13 @@ export function makeViewer(el, handlers = {}) {
     renderer.setSize(w, h);
     composer.setSize(w, h);
     cam.aspect = w / h;
-    cam.updateProjectionMatrix();
+    applyInset();
+  };
+  // 휴대폰에서 아래 시트가 3D를 덮으면 그 높이의 반만큼 장면 가운데를 위로 올려, 고른 벽·영역이 시트 위 보이는 칸 가운데에 온다
+  let insetB = 0;
+  const applyInset = () => {
+    const h = el.clientHeight;
+    if (insetB > 0 && h) cam.setViewOffset(1, 1, 0, Math.min(insetB, h * 0.8) / 2 / h, 1, 1); else cam.clearViewOffset();
   };
   const ro = new ResizeObserver(resize);
   ro.observe(el);
@@ -2005,6 +2011,7 @@ export function makeViewer(el, handlers = {}) {
   let sceneLoadGeneration = 0;
   let finishSet = {};
   const api = {
+    setBottomInset(px) { const v = Math.max(0, Math.round(px || 0)); if (v === insetB) return; insetB = v; applyInset(); },
     load(url) {
       const generation = ++sceneLoadGeneration;
       loader.load(url + (url.includes("?") ? "&" : "?") + "v=" + Date.now(), (g) => {
@@ -2767,6 +2774,7 @@ export function makeViewer(el, handlers = {}) {
      *  화면에 보이는 LG 제품마다 자리(0~1 상자)도 같이 준다: 서버가 그 제품의 LGE.COM 사진을 이미지 AI에 참고로 보낸다 */
     snapshot(W = 1536, H = 1024) {
       const size = renderer.getSize(new THREE.Vector2()), pr = renderer.getPixelRatio(), aspect = cam.aspect;
+      if (cam.view) cam.view.enabled = false; // 사진은 시트와 상관없이 가운데로
       const hidden = [];
       const hide = (o) => { if (o?.visible) { o.visible = false; hidden.push(o); } };
       [overlay, kitchenAreaLayer.group, homeEdit.group, diningHintLayer.group, wifiLayer.group, ghost, need, walkersG, starter, grid, rotRing, stretchG, carveG, hoodCandG].forEach(hide); // 채광·와이파이·동선 표시와 고르기 손잡이는 빼고
@@ -2820,7 +2828,7 @@ export function makeViewer(el, handlers = {}) {
         black?.dispose(); white?.dispose();
         hidden.forEach((o) => (o.visible = true));
         renderer.setPixelRatio(pr); composer.setPixelRatio(pr);
-        cam.aspect = aspect; cam.updateProjectionMatrix();
+        cam.aspect = aspect; applyInset();
         renderer.setSize(size.x, size.y); composer.setSize(size.x, size.y);
       }
       const frame = [ox / W, oy / H, (ox + cw) / W, (oy + ch) / H].map((n) => Math.round(n * 1e4) / 1e4);
@@ -2829,6 +2837,7 @@ export function makeViewer(el, handlers = {}) {
     /** 첫 화면 카드에 쓰는 작은 미리보기 (지금 시점, JPEG). 표시용 선·사람은 빼고 찍는다 */
     thumb(W = 480, H = 320) {
       const size = renderer.getSize(new THREE.Vector2()), pr = renderer.getPixelRatio(), aspect = cam.aspect;
+      if (cam.view) cam.view.enabled = false; // 사진은 시트와 상관없이 가운데로
       const hidden = [];
       [overlay, kitchenAreaLayer.group, homeEdit.group, diningHintLayer.group, wifiLayer.group, ghost, need, walkersG, starter, grid].forEach((o) => { if (o?.visible) { o.visible = false; hidden.push(o); } });
       renderer.setPixelRatio(1); composer.setPixelRatio(1);
@@ -2840,7 +2849,7 @@ export function makeViewer(el, handlers = {}) {
       } finally {
         hidden.forEach((o) => (o.visible = true));
         renderer.setPixelRatio(pr); composer.setPixelRatio(pr);
-        cam.aspect = aspect; cam.updateProjectionMatrix();
+        cam.aspect = aspect; applyInset();
         renderer.setSize(size.x, size.y); composer.setSize(size.x, size.y);
       }
     },
@@ -2853,6 +2862,7 @@ export function makeViewer(el, handlers = {}) {
       await Promise.all(skus.map((k) => loadModel(k).catch(() => false)));
       if (!alive || !model) return null;
       const size = renderer.getSize(new THREE.Vector2()), pr = renderer.getPixelRatio(), aspect = cam.aspect;
+      if (cam.view) cam.view.enabled = false; // 사진은 시트와 상관없이 가운데로
       const pos0 = cam.position.clone(), quat0 = cam.quaternion.clone();
       const mine = [...products.children], temp = [], hidden = [], tinted = [];
       mine.forEach((c) => products.remove(c));
@@ -2893,7 +2903,7 @@ export function makeViewer(el, handlers = {}) {
         mine.forEach((c) => products.add(c));
         cam.position.copy(pos0); cam.quaternion.copy(quat0);
         renderer.setPixelRatio(pr); composer.setPixelRatio(pr);
-        cam.aspect = aspect; cam.updateProjectionMatrix();
+        cam.aspect = aspect; applyInset();
         renderer.setSize(size.x, size.y); composer.setSize(size.x, size.y);
         cutaway();
         renderer.shadowMap.needsUpdate = true;
