@@ -4055,7 +4055,7 @@ export async function customer(pid) {
       <div class="sz-presets" role="group" aria-label="추천 창">${WIN_PRESETS.map((x, i) => `<button class="chip" data-wpreset="${i}" title="${esc(presetTitle(x, top))}">${x.label}</button>`).join("")}</div>` : ""}
       ${w0 ? `<div class="sz-presets"><button class="chip" id="szWall" title="이 문·창이 달린 벽을 옮기거나(발코니 확장) 높이를 바꿔요">이 벽 옮기기·높이</button><button class="chip" id="opGone" title="이 ${win ? "창" : "문"}을 벽으로 메워요. 잘못 읽은 것도 지워요. 되돌리기로 다시 나와요">이 ${win ? "창" : "문"} 없애기</button></div>
       <p class="hint-sm">3D나 평면도에서 누른 채 끌거나 방향키로 벽을 따라 옮겨요 (Shift 1 cm)</p>` : ""}`;
-    if (!win) actBar.insertAdjacentHTML('beforeend', `<button class="chip" id="opDoor">문 ${openingDoors?.has(op.opening_id) ? '바꾸기' : '달기'}</button>`);
+    if (!win && openingDoors?.active() !== op.opening_id) actBar.insertAdjacentHTML('beforeend', `<button class="chip" id="opDoor">문 ${openingDoors?.has(op.opening_id) ? '바꾸기' : '달기'}</button>`);
     actBar.querySelector('#opDoor')?.addEventListener('click', () => openingDoors?.open(op.opening_id));
     actBar.querySelectorAll("[data-flip]").forEach((b) => (b.onclick = () => turnDoor(op, b.dataset.flip)));
     actBar.querySelectorAll("[data-style]").forEach((b) => (b.onclick = () => b.dataset.style !== style && resizeOpening(op, { w: cur.w, h: cur.h, style: b.dataset.style })));

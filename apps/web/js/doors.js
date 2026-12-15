@@ -223,7 +223,7 @@ export function mountDoors(ctx) {
       ...(draft.operation === "pocket" ? ["포켓 공간 실측(길이·안쪽 폭)·벽 속 설비"] : []), ...(draft.operation === "swing" ? ["힌지 좌우·열리는 방향은 사용자가 고른 값"] : []),
       "벽 속 배관·전선 위치"].filter((x, i, a) => a.indexOf(x) === i);
     box.innerHTML = `<fieldset class="dr-panel" style="border:0;padding:0;min-width:0" ${busy ? 'disabled' : ''} data-door-panel="${esc(openId)}">
-      <div class="dr-row" style="justify-content:space-between"><h2>문 ${saved ? "바꾸기" : "달기"}</h2><button class="ghost small" id="drClose" aria-label="문 패널 닫기">닫기</button></div>
+      <div class="dr-row" style="justify-content:space-between;padding-right:44px"><h2>문 ${saved ? "바꾸기" : "달기"}</h2><button class="ghost small" id="drClose" aria-label="문 패널 닫기">닫기</button></div>
       <p class="dr-sub">${op.type === "opening" ? "트인 곳" : "문"} ${Math.round(op.width_m * 1000)} × ${Math.round(op.height_m * 1000)} mm</p>
       <div class="dr-models">${tiles}</div>
       <div class="dr-row"><span class="lab">작동</span>${opSeg}</div>
