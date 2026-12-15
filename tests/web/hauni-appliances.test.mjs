@@ -112,3 +112,8 @@ test('현재 질문에 들어가는 사용자 영역 이름은 HTML로 해석하
  const code=fs.readFileSync(new URL('../../apps/web/js/remodel.js',import.meta.url),'utf8');const a=code.indexOf('  function syncHauniPrompt(){'),b=code.indexOf('\n  const ask =',a);
  const sync=vm.runInNewContext(`(()=>{${code.slice(a,b)};return syncHauniPrompt;})()`,env);sync();assert.match(panel.innerHTML,/&lt;img src=x&gt;&amp; prep/);assert.doesNotMatch(panel.innerHTML,/<img src=x>/);
 });
+test('추천 사유·분류·순위가 잘못된 행은 렌더 예외 대신 재시도로 보낸다',async()=>{
+ for(const row of [{sku:'D',reasons:'bad'},{sku:'D',reasons:[null]},{sku:'D',reasons:[{label:{bad:true}}]},{sku:'D',category:12},{sku:'D',rank:'first'}]){
+ const f=fresh();f.pickMode='recommend';f.skus=['R'];await loadRecommendations(f,async()=>({recommendations:[row]}),'p');assert.ok(f.recommendationError);assert.doesNotThrow(()=>draft.designAppsHtml(f,h));assert.match(draft.designAppsHtml(f,h),/다시 시도/);assert.deepEqual(f.skus,['R']);}
+ const f=fresh();await loadRecommendations(f,async()=>({recommendations:[{sku:'D',rank:1,category:'dishwasher',reasons:['근거',{label:'설치 확인 필요'},{reason:'공간 비교'}]}]}),'p');assert.equal(f.recommendationError,null);assert.equal(f.recommendations[0].sku,'D');
+});
