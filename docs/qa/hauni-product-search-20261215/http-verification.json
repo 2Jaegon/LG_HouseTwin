@@ -14,7 +14,10 @@
     "services/core/core/ai_products.py": "ba97607d1eb5db0f558e61e56bc83dbb5e84bce35c1f5ff4e1f4b62333db1ef0",
     "services/core/core/hauni_intent.py": "d6aaec9eb67d0aa46f126f061a8984bc9252d2fffe5ac8dd745df76ecd5563e8",
     "services/core/core/service_combos.py": "74fc7f82c1cdeb1a357c6d315a48b3542eb13a78b5aca972f02bc073956648df",
-    "services/recommender/recommender/finder.py": "0411ecf20fb2e6b802f3a238a58ca9dadb66ac7fea8847256a8269cd79de1446"
+    "services/recommender/recommender/finder.py": "0411ecf20fb2e6b802f3a238a58ca9dadb66ac7fea8847256a8269cd79de1446",
+    "services/api/api/main.py": "8db2c109c4674a3830a29232d68180cbb2194d2f65fe757af99e78e1e7e68f20",
+    "services/core/core/service.py": "28ff17ab5c0311a00ad2363a4db41d84aa8f0c6e42697ffd5e82a2d786619e39",
+    "services/recommender/recommender/pose.py": "55441639ee1407c5c157e5913afaa1a8932fc5c41cf29a01333e9c779690113a"
   },
   "cases": [
     {
