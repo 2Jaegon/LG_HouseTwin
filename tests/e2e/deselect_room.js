@@ -36,7 +36,8 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
   const room = rooms.find((r) => r.name === "거실") || rooms[0];
   const c = room.polygon.reduce((a, p) => [a[0] + p[0] / room.polygon.length, a[1] + p[1] / room.polygon.length], [0, 0]);
   const at = async () => page.evaluate((c) => document.getElementById("viewer").viewer.toScreen(c, 0), c);
-  const picked = async () => (await page.locator("#decorLib .room-pick .chip.on").textContent()).trim();
+  // 고른 칸은 aria-checked. 같은 종류가 여럿이면 묶음 안 짧은 단추(room-seg-b)라 이름은 title에 있다
+  const picked = async () => page.$eval('#decorLib .room-pick [role="radio"][aria-checked="true"]', (b) => b.title || b.textContent.trim());
   const clickRoom = async () => { const xy = await at(); await page.mouse.click(xy[0], xy[1]); await page.waitForTimeout(900); };
   await clickRoom();
   check("3D에서 누른 방이 골라진다", (await picked()) === room.name, await picked());
@@ -45,8 +46,10 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
   await clickRoom(); // 같은 방 다시
   check("같은 방을 다시 누르면 풀린다", (await picked()) === "집 전체", await picked());
   await clickRoom();
-  const box = await page.locator("#viewer").boundingBox();
-  await page.mouse.click(box.x + 12, box.y + box.height - 12); // 집 밖 빈 곳
+  // 집 밖 빈 곳: 모든 방보다 1.5 m 바깥 바닥 (왼쪽 아래 구석은 작은 평면도가 덮는다)
+  const xs = rooms.flatMap((r) => r.polygon.map((q) => q[0])), zs = rooms.flatMap((r) => r.polygon.map((q) => q[1]));
+  const out = await page.evaluate((p) => document.getElementById("viewer").viewer.toScreen(p, 0), [Math.max(...xs) + 1.5, (Math.min(...zs) + Math.max(...zs)) / 2]);
+  await page.mouse.click(out[0], out[1]);
   await page.waitForTimeout(600);
   check("집 밖 빈 곳을 누르면 풀린다", (await picked()) === "집 전체", await picked());
   await clickRoom();
@@ -60,6 +63,7 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
   await page.route(`**/api/projects/${PID}/zones`, (route) => (route.request().method() === "GET" ? route.fulfill({ json: fake }) : route.continue()));
   await page.click("#pinBtn"); // 2D 평면도 창으로 열린다 (12-15)
   await page.waitForSelector(".hp #hpPlan polygon.zone");
+  const idle = /영역을 누르면/; // 아무것도 안 골랐을 때 오른쪽 안내
   const hint = async () => (await page.locator(".hp .hp-detail").textContent()).trim();
   const zoneOn = async () => page.locator(".hp #hpPlan polygon.zone.sel").count();
   const zid = fake[0].zone_id;
@@ -76,12 +80,12 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
   check("영역을 누르면 골라지고 도면에서 진해진다", /^영역/.test(await hint()) && (await zoneOn()) === 1, await hint());
   await shot("3-zone-picked.png");
   await clickZone();
-  check("같은 영역을 다시 누르면 풀린다", /누르면 여기서 고쳐요/.test(await hint()) && (await zoneOn()) === 0, await hint());
+  check("같은 영역을 다시 누르면 풀린다", idle.test(await hint()) && (await zoneOn()) === 0, await hint());
   await clickZone();
   const pb = await page.locator(".hp #hpPlan").boundingBox();
   await page.mouse.click(pb.x + 6, pb.y + 6); // 도면 구석 빈 곳
   await page.waitForTimeout(400);
-  check("빈 곳을 누르면 풀린다", /누르면 여기서 고쳐요/.test(await hint()), await hint());
+  check("빈 곳을 누르면 풀린다", idle.test(await hint()), await hint());
   await clickZone();
   const [x, y] = await zxy();
   await page.mouse.move(x, y); await page.mouse.down(); await page.mouse.move(x + 60, y + 30, { steps: 6 }); await page.mouse.up();
@@ -89,7 +93,7 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
   check("영역 위에서 끌어 옮겨 보면 고른 것이 그대로", /^영역/.test(await hint()), await hint());
   await page.keyboard.press("Escape");
   await page.waitForTimeout(300);
-  check("Esc 한 번은 고른 것만 푼다 (창은 그대로)", (await page.locator(".hp").count()) === 1 && /누르면 여기서 고쳐요/.test(await hint()));
+  check("Esc 한 번은 고른 것만 푼다 (창은 그대로)", (await page.locator(".hp").count()) === 1 && idle.test(await hint()));
   await page.keyboard.press("Escape");
   await page.waitForTimeout(300);
   check("Esc를 한 번 더 누르면 창이 닫힌다", (await page.locator(".hp").count()) === 0);
@@ -97,7 +101,7 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
   await page.waitForSelector(".hp #hpPlan polygon.zone");
   await page.click(`.hp [data-pick-zone="${zid}"]`);
   await page.click(`.hp [data-pick-zone="${zid}"]`);
-  check("목록에서 같은 영역을 다시 누르면 풀린다", /누르면 여기서 고쳐요/.test(await hint()));
+  check("목록에서 같은 영역을 다시 누르면 풀린다", idle.test(await hint()));
   check("페이지 오류 없음", errors.length === 0, errors.slice(0, 2).join(" / "));
   await browser.close();
   process.exit(failed ? 1 : 0);

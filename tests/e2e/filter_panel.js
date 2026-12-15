@@ -28,7 +28,7 @@ const check = (name, ok, info = "") => {
   const width = (sel) => page.$eval(sel, (el) => el.getBoundingClientRect().width);
 
   await page.goto(BASE + "/#/");
-  await page.setInputFiles("#file", path.join(ROOT, "data/samples/ugscan_2026-11-18.usdz"));
+  await page.setInputFiles("#file", path.join(ROOT, "data/samples/apt_living_kitchen.usdz"));
   await page.click("#go");
   await page.waitForSelector(".setup-guide", { timeout: 120000 }); // 만든 뒤 본 화면 안내는 닫는다 (12-15)
   await page.click(".setup-guide [data-guide-close]");
@@ -44,14 +44,14 @@ const check = (name, ok, info = "") => {
   const share = stage / (lib + stage);
   check("3D가 화면의 4분의 3 이상", share >= 0.75 && share <= 0.83, `${Math.round(share * 100)}%`);
 
-  // LG 가전 탭은 패널 전체가 스크롤된다: 목록을 내려도 탭 줄(전체·LG 가전·가구…)은 상단 바 아래 남아 누를 수 있다
-  await page.$eval(".lib", (el) => { el.scrollTop = 1500; });
+  // 목록은 탭 줄 아래 칸(#catalogBody)만 스크롤된다: 목록을 내려도 탭 줄(전체·LG 가전·가구…)은 상단 바 아래 남아 누를 수 있다
+  await page.$eval("#catalogBody", (el) => { el.scrollTop = 1500; });
   await wait(200);
   const tabs = await page.evaluate(() => {
     const t = document.getElementById("libTabs").getBoundingClientRect();
     const head = document.querySelector("header.top").getBoundingClientRect().bottom;
     const hit = document.elementFromPoint(t.left + 40, t.top + t.height / 2);
-    return { scrolled: document.querySelector(".lib").scrollTop, top: Math.round(t.top), head: Math.round(head), h: Math.round(t.height), mine: !!hit?.closest("#libTabs") };
+    return { scrolled: document.getElementById("catalogBody").scrollTop, top: Math.round(t.top), head: Math.round(head), h: Math.round(t.height), mine: !!hit?.closest("#libTabs") };
   });
   check("LG 가전 목록을 내려도 탭 줄이 상단 바 아래 보인다", tabs.scrolled > 0 && tabs.top >= tabs.head && tabs.h >= 30 && tabs.mine, JSON.stringify(tabs));
   await page.$eval(".lib", (el) => { el.scrollTop = 0; });
@@ -134,17 +134,16 @@ const check = (name, ok, info = "") => {
   const card = await page.$eval("#lib .prod", (li) => ({ img: !!li.querySelector("img"), name: !!li.querySelector(".name")?.textContent, model: !!li.querySelector(".model")?.textContent, price: !!li.querySelector(".price"), place: !!li.querySelector(".place-btn") }));
   check("카드에 사진·이름·모델명·가격·배치 버튼", Object.values(card).every(Boolean), JSON.stringify(card));
 
-  // 배치하기를 연달아 눌러도 놓인다
+  // 배치하기 → 미리 놓아 본 자리에서 '배치 확정'. 두 제품을 차례로 놓는다 (두 번째는 첫 제품과 겹치지 않게 벽에 붙인다)
   const placed = async () => (await (await fetch(`${BASE}/api/projects/${pid}`)).json()).scene_state.placements.length;
   const before = await placed();
-  await page.click("#lib .prod .place-btn >> nth=0");
-  await wait(2500);
-  await page.keyboard.press("Escape");
-  await page.click("#lib .prod .place-btn >> nth=1");
-  await wait(2500);
-  await page.keyboard.press("Escape");
-  check("배치하기로 3D에 놓기 (두 번 연달아)", (await placed()) === before + 2, `${before} → ${await placed()}`);
+  for (const n of [0, 1]) {
+    await page.click(`#lib .prod .place-btn >> nth=${n}`);
+    if (!(await require("./confirm_draft.js")(page))) break;
+  }
+  check("배치하기 → 배치 확정으로 3D에 놓기 (두 제품 차례로)", (await placed()) === before + 2, `${before} → ${await placed()}`);
 
+  if (await page.isVisible("#inspClose")) await page.click("#inspClose"); // 놓으면 그 제품이 골라져 왼쪽이 '고른 제품' 판이 된다: 닫으면 목록으로
   // 필터 초기화
   await page.click("#filterBox > summary");
   await page.click("#resetFilter");

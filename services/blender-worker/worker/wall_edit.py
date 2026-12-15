@@ -380,6 +380,42 @@ def _carry(room: Room, wall_id: str, sash_id: str, c: float, d: float, n) -> tup
                    "legs": [*legs, *[{**leg} for leg in b.get("legs", [{"wall": sash_id, "delta": b["delta"], "old": first.wall(sash_id)}])]]}
 
 
+def _height(w: Wall) -> float:
+    return (w.measured.height_m if w.measured is not None and w.measured.height_m else None) or w.scanned.height_m
+
+
+def _raise_on(keep: list[Wall], openings: list[Opening], s_id: str, new: Wall, w: Wall, taken: set[str]):
+    """옮긴 벽 w가 합쳐진 새시 s에서 그 벽이 온 자리(new)만 w 높이로 세운다. 벽 너머 새시는 원래 높이로 따로 남기고
+    그 자리 문·창도 그 토막으로 (지예 12-15: 창 있는 벽을 발코니로 옮기니 허리 높이 새시 벽에 창만 들어갔다)
+    → (벽들, 문·창, 새로 생긴 토막 id)"""
+    s = next(x for x in keep if x.wall_id == s_id)
+    h = _height(w)
+    if h <= _height(s) + 1e-6:
+        return keep, openings, []
+    L, (ux, uy) = math.dist(s.start, s.end), _unit(s)
+    at = lambda t: (s.start[0] + ux * t, s.start[1] + uy * t)  # noqa: E731
+    ts = sorted(_off(p, s.start, s.end)[0] for p in (new.start, new.end))
+    lo, hi = max(0.0, ts[0]), min(L, ts[1])
+    mid = _seg_wall(s, at(lo), at(hi))
+    mid = mid.model_copy(update={"scanned": mid.scanned.model_copy(update={"height_m": h}),
+                                 "measured": mid.measured.model_copy(update={"height_m": h}) if mid.measured is not None and mid.measured.height_m else mid.measured})
+    pieces, n = [(lo, hi, mid)], max([int(m[1]) for x in taken if (m := re.fullmatch(r"w(\d+)", x))], default=0)
+    for a, b in ((0.0, lo), (hi, L)):
+        if b - a >= GONE_M:
+            n += 1
+            while f"w{n}" in taken:
+                n += 1
+            pieces.append((a, b, _seg_wall(s, at(a), at(b), wall_id=f"w{n}")))
+    out = []
+    for o in openings:
+        if o.wall_id == s_id:
+            a, _, x = next((p for p in pieces if p[0] <= o.offset_m + o.width_m / 2 <= p[1]), pieces[0])
+            o = o.model_copy(update={"wall_id": x.wall_id, "offset_m": round(o.offset_m - a, 3)})
+        out.append(o)
+    i = next(k for k, x in enumerate(keep) if x.wall_id == s_id)
+    return keep[:i] + [p[2] for p in pieces] + keep[i + 1:], out, [p[2].wall_id for p in pieces[1:]]
+
+
 def move_wall(room: Room, wall_id: str, distance_m: float) -> tuple[Room, dict]:
     """벽 하나를 수직으로 distance_m 옮긴다 (+ = 바깥쪽, outward). 벽 id는 그대로.
 
@@ -548,6 +584,9 @@ def move_wall(room: Room, wall_id: str, distance_m: float) -> tuple[Room, dict]:
     merged = merged or bool(laps)
     floor = moved_ring(room.floor, w, delta) if room.floor else room.floor
     floors = [moved_ring(r, w, delta) for r in room.floors] if room.floors else room.floors
+    if into is not None:
+        keep, openings, more = _raise_on(keep, openings, into.wall_id, new, w, {x.wall_id for x in keep})
+        added += more
     fixed = tidy_openings(room.model_copy(update={"walls": keep, "openings": openings, "floor": floor, "floors": floors}))
     return fixed, {"moved": wall_id, "delta": [round(delta[0], 3), round(delta[1], 3)], "stretched": stretched,
                    "removed": list(dict.fromkeys(gone)), "added": added, "merged": merged, "merged_into": into.wall_id if into is not None else None,
