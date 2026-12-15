@@ -10,11 +10,12 @@ import json
 import math
 
 from worker.tidy import NoRoom, resize_opening
-from worker.wall_edit import edit_openings, edit_walls, log_edit, log_hang, move_wall, moved_points, opening_span, set_wall_height
+from worker.wall_edit import edit_openings, edit_walls, log_edit, log_hang, move_wall, moved_points, moved_ring, opening_span, set_wall_height
 
 MIN_NEW_WALL_M = 0.2
 OUTSIDE_M = 3.0  # 새 벽 끝은 지금 집 테두리에서 이만큼 안
 MIN_WALLS = 3
+MIN_ZONE_M2 = 0.5  # 벽을 옮겨 영역이 이보다 작게 남으면 없앤다 (발코니를 확장하고 남은 덕트 칸 같은 조각)
 UNDO_N = 20  # 벽 옮기기·높이·창 넣기를 되돌릴 수 있는 수 (가장 최근 것부터)
 SS_WALL_KEYS = ("hidden_walls", "hidden_openings", "wall_colors", "wall_materials")
 
@@ -68,7 +69,45 @@ class WallMixin:
             ((img["px_per_m"], img["ox"]), (img["px_per_m"], img["oy"]))
         at = lambda px, py: frame(((px - ox) / kx, (py - oy) / ky))  # noqa: E731
         o, x, y = at(0, 0), at(1, 0), at(0, 1)
-        return {"w": img["w"], "h": img["h"], "matrix": [x[0] - o[0], x[1] - o[1], y[0] - o[0], y[1] - o[1], o[0], o[1]]}
+        out = {"w": img["w"], "h": img["h"], "matrix": [x[0] - o[0], x[1] - o[1], y[0] - o[0], y[1] - o[1], o[0], o[1]]}
+        if not fp.get("image") and img.get("x"):  # 도면만 올린 집: 그림을 만든 벽 자리에 맞춰 늘이고 줄인 것을 깐다
+            out["fit"] = self._fit_key(fp, room, img)
+        return out
+
+    @staticmethod
+    def _fit_key(fp: dict, room, img: dict) -> str:
+        """늘이고 줄인 그림이 무엇으로 만들어졌는지: 도면 파일·벽 자리·축 맞춤이 같으면 같은 그림"""
+        import hashlib
+
+        walls = [(w.start, w.end) for w in room.walls]
+        raw = json.dumps([fp["file"], fp.get("uploaded_at"), walls, img["x"], img["y"]], default=str)
+        return hashlib.sha1(raw.encode()).hexdigest()[:12]
+
+    def floorplan_fit_path(self, pid: str) -> tuple:
+        """벽 확인 화면 밑에 까는 그림: 도면 그림을 만든 벽 자리에 맞춰 칸마다 늘이고 줄인 것 (plan/floorplan_fit.png).
+        도면은 칸마다 축척이 조금씩 다르게 그려져 있어 한 비율로 깔면 적힌 치수대로 선 벽과 그림 벽이 몇 px 어긋난다.
+        도면만 올린 집이 아니면 원래 그림 그대로"""
+        from PIL import Image
+
+        from .plan_underlay import drawn_walls, fit_picture
+
+        hit = self.floorplan_path(pid)
+        p = self.get_project(pid)
+        fp = p.get("floorplan") or {}
+        if hit is None or fp.get("image") or p["scan"].get("source") != "floorplan_image":
+            return hit
+        room = self._load_room(pid)
+        img = self._plan_image(fp, room)
+        if not img or not img.get("x"):
+            return hit
+        key = self._fit_key(fp, room, img)
+        out = self.pdir(pid) / "plan" / f"floorplan_fit_{key}.png"
+        if not out.exists():
+            for old in out.parent.glob("floorplan_fit_*.png"):
+                old.unlink(missing_ok=True)
+            with Image.open(hit[0]) as im:
+                fit_picture(im, drawn_walls(hit[0]), room.walls, tuple(img["x"]), tuple(img["y"])).save(out)
+        return out, "image/png"
 
     def edit_walls(self, pid: str, remove: list[str], add: list[tuple], put: list[tuple] = (), take: list[str] = ()) -> dict:
         """벽 확인 결과를 한 번에 저장한다. add: [(시작, 끝)] 집 좌표 m. 두께·높이는 옆 벽을 따른다.
@@ -195,9 +234,10 @@ class WallMixin:
     def _push_wall_undo(self, pid: str, p: dict, room) -> None:
         """바꾸기 전 집 (벽·문·창·바닥, 영역 모양, 제품 자리, 벽을 가리키던 장면 값, 도면 고친 기록)"""
         ss = p["scene_state"]
-        snap = {"room": json.loads(room.model_dump_json(include={"walls", "openings", "floor", "floors"})),
-                "zones": {z["zone_id"]: {"polygon_m": z["polygon_m"], "wall_ids": z.get("wall_ids") or []} for z in self.list_zones(pid)},
-                "placements": {x["placement_id"]: {"center_xz": x["center_xz"], "wall_id": x.get("wall_id")} for x in ss.get("placements") or []},
+        snap = {"room": json.loads(room.model_dump_json(include={"walls", "openings", "floor", "floors", "labels"})),
+                "zones": {z["zone_id"]: z for z in self.list_zones(pid)},  # 벽을 옮기다 없어진 영역도 되살리게 통째로
+                "placements": {x["placement_id"]: {"center_xz": x["center_xz"], "wall_id": x.get("wall_id"), "zone_id": x.get("zone_id")}
+                               for x in ss.get("placements") or []},
                 "ss": {k: ss[k] for k in SS_WALL_KEYS if k in ss},
                 "wall_edits": (p.get("floorplan") or {}).get("wall_edits")}
         f = self._undo_file(pid)
@@ -226,9 +266,10 @@ class WallMixin:
         for x in ss.get("placements") or []:
             if x["placement_id"] in snap["placements"]:
                 x.update(snap["placements"][x["placement_id"]])
-        for z in self.list_zones(pid):
-            if z["zone_id"] in snap["zones"]:
-                self.db.put("zone", z["zone_id"], {**z, **snap["zones"][z["zone_id"]]}, parent=pid)
+        now = {z["zone_id"]: z for z in self.list_zones(pid)}
+        for zid, v in snap["zones"].items():
+            if zid in now or "purpose" in v:  # 예전 기록은 모양만 있다
+                self.db.put("zone", zid, {**now.get(zid, {}), **v}, parent=pid)
         if p.get("floorplan") is not None:
             if snap["wall_edits"] is None:
                 p["floorplan"].pop("wall_edits", None)
@@ -274,10 +315,7 @@ class WallMixin:
             for x in p["scene_state"].get("placements") or []:  # 그 벽에 붙여 놓은 제품은 벽과 같이 간다
                 if x.get("wall_id") == leg["wall"] or moved_points([x["center_xz"]], lw, (1.0, 0.0)) != [tuple(x["center_xz"])]:  # 벽에 단 창·문은 벽 위에 있다
                     x["center_xz"] = [round(x["center_xz"][0] + delta[0], 4), round(x["center_xz"][1] + delta[1], 4)]
-            for z in self.list_zones(pid):
-                poly = [list(q) for q in moved_points(z["polygon_m"], lw, delta)]
-                if poly != [list(q) for q in z["polygon_m"]]:
-                    self.db.put("zone", z["zone_id"], {**z, "polygon_m": poly}, parent=pid)
+            fixed = self._sweep_zones(pid, p, fixed, lw, delta)
         frame = self._drawing_frame(pid, p)
         if p.get("floorplan") and frame is not None:  # 도면을 다시 맞춰도 남게: 바뀐 벽은 지우고 새로 그린 것으로, 그 벽의 문·창도
             back = self._inverse(frame)
@@ -291,6 +329,41 @@ class WallMixin:
                                                     [seg(fixed.wall(w)) for w in redrawn], put=put)
         self._forget_walls(p, set(info["removed"]), fixed)
         return self._wall_saved(pid, p, fixed, info)
+
+    def _sweep_zones(self, pid: str, p: dict, fixed, lw, delta):
+        """벽 lw가 delta만큼 옮겨 간 자리: 뒤쪽 영역은 그 벽을 따라 놓인 변이 같이 가고(벽 끝에 모서리만 닿은 영역은 그대로),
+        앞쪽 영역은 쓸린 자리만큼 줄고 조금만 남으면 없어진다. 쓸린 자리의 방 이름(도면 글자)도 지운다.
+        지예 (12-15): 주방을 확장해 발코니를 없앴는데 발코니 이름·영역이 남고, 옆 영역은 집 밖까지 사다리꼴로 늘었다."""
+        from .kitchen_area import in_poly
+        from .zone_clip import leftover
+        from worker.wall_edit import _ring_area
+
+        swept = [lw.start, lw.end, (lw.end[0] + delta[0], lw.end[1] + delta[1]), (lw.start[0] + delta[0], lw.start[1] + delta[1])]
+        grown, gone = [], []
+        for z in self.list_zones(pid):
+            poly = [tuple(q) for q in z["polygon_m"]]
+            moved = moved_ring(poly, lw, delta)
+            if moved == poly:
+                continue
+            cx, cy = sum(q[0] for q in poly) / len(poly), sum(q[1] for q in poly) / len(poly)
+            if (cx - lw.start[0]) * delta[0] + (cy - lw.start[1]) * delta[1] <= 0:  # 벽 뒤 (벽이 멀어지는 쪽): 넓어진다
+                self.db.put("zone", z["zone_id"], {**z, "polygon_m": [list(q) for q in moved]}, parent=pid)
+                grown.append(z["zone_id"])
+                continue
+            pieces = leftover(poly, swept)
+            if pieces is None:
+                continue
+            pieces = [q for q in pieces if _ring_area(q) >= MIN_ZONE_M2]
+            if pieces:
+                self.db.put("zone", z["zone_id"], {**z, "polygon_m": [list(q) for q in pieces[0]]}, parent=pid)
+            else:
+                self.db.delete("zone", z["zone_id"])
+                gone.append(z["zone_id"])
+        for x in p["scene_state"].get("placements") or []:  # 없어진 영역에 놓은 제품은 넓어진 영역으로
+            if x.get("zone_id") in gone:
+                x["zone_id"] = grown[0] if grown else None
+        labels = [x for x in fixed.labels if not in_poly(x.at, swept)]
+        return fixed if len(labels) == len(fixed.labels) else fixed.model_copy(update={"labels": labels})
 
     def set_wall_height(self, pid: str, wall_id: str, height_m: float) -> dict:
         """벽 높이를 바꾼다 (허리벽·난간벽, 발코니를 막는 벽). 벽 위로 나가는 문·창은 줄이고, 안 남으면 뺀다."""

@@ -2,7 +2,7 @@
 import pytest
 
 from core.models import MeasuredDims, Opening, Room, ScannedDims, Wall
-from worker.wall_edit import move_wall, moved_points, outward, set_wall_height
+from worker.wall_edit import move_wall, moved_points, moved_ring, outward, set_wall_height
 
 
 def wall(wid, a, b, t=0.2, h=2.4):
@@ -167,6 +167,31 @@ def test_floor_outline_on_the_moved_wall_moves_with_it():
 def test_moved_points_leaves_points_off_the_wall_alone():
     w = wall("w3", (4, 3), (0, 3))
     assert moved_points([(0, 0), (2, 3.05), (6, 3)], w, (0, 1)) == [(0, 0), (2, 4.05), (6, 3)]
+
+
+def test_ring_of_a_room_touching_only_the_end_of_the_wall_keeps_its_shape():
+    # 지예 (12-15): 벽을 옮기니 영역이 바닥이 아니라 집 밖 이상한 곳을 사다리꼴로 잡았다.
+    # 옮긴 벽 끝에 모서리만 닿은 옆 방은 그 모서리만 끌려가 사다리꼴이 됐다. 벽을 따라 놓인 변이 있는 방만 같이 옮긴다
+    w = wall("w3", (4, 3), (0, 3))
+    beside = [(-3, 3), (0, 3), (0, 6), (-3, 6)]  # 왼쪽 옆 방: (0, 3) 모서리만 벽 끝에 닿는다
+    assert moved_ring(beside, w, (0, 1)) == [(-3, 3), (0, 3), (0, 6), (-3, 6)]
+    room = [(0, 0), (4, 0), (4, 3), (0, 3)]  # 벽을 따라 놓인 방은 그 변이 같이 간다
+    assert moved_ring(room, w, (0, 1)) == [(0, 0), (4, 0), (4, 4), (0, 4)]
+
+
+def test_wall_stopped_at_the_face_of_the_sash_still_merges_with_it():
+    # 지예 (12-15): 창 있는 벽을 발코니 쪽으로 옮기니 창만 따라가고 발코니 벽(새시)은 그대로 남았다.
+    # 끌어 놓으면 새시 면(가운데 줄에서 두 벽 두께 반씩 앞)에 붙어, 합치는 줄(5 cm)에 못 미쳤다. 바깥벽 앞에 붙으면 그 줄로 합친다
+    room = balcony(openings=[op("v1", "w3", 1.0, "window", 1.5, 1.2, 0.9)])
+    after, info = move_wall(room, "w3", 1.3)
+    assert info["merged"] and info["merged_into"] == "w7" and {w.wall_id for w in after.walls} == {"w1", "w2", "w4", "w7"}
+    assert [o.opening_id for o in after.openings if o.wall_id == "w7"] == ["v1"]  # 창은 새시 줄로
+
+
+def test_wall_stopped_short_of_the_sash_face_leaves_the_balcony():
+    room = balcony()
+    after, info = move_wall(room, "w3", 1.2)  # 새시 면보다 10 cm 앞: 좁은 발코니가 남는다
+    assert "w7" in {w.wall_id for w in after.walls} and not info["absorbed"]
 
 
 def test_unknown_wall_and_too_far_are_refused():

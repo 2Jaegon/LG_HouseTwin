@@ -56,3 +56,43 @@ def test_plan_image_sits_every_wall_on_its_drawn_line(tmp_path):
     assert got["px_per_m"] == pytest.approx((KX + KY) / 2, rel=0.004)
     assert got["ox"] + XS[-1] / 2 * got["px_per_m"] == pytest.approx(OX + XS[-1] / 2 * KX, abs=1.0)
     assert got["oy"] + YS[-1] / 2 * got["px_per_m"] == pytest.approx(OY + YS[-1] / 2 * KY, abs=1.0)
+
+
+# 지예(2026-12-15): "도면과 생성된 벽이 일치하지 않는 문제" (드레스룸 위·아래 벽이 그림보다 벽 두께만큼 아래).
+# 벽은 적힌 치수대로 섰고, 그림은 칸마다 축척이 조금씩 다르게 그려졌다 (집도면 왼쪽 4,500 칸이 5% 짧다).
+# 한 비율로 깔면 안 맞으니 그림을 만든 벽 자리에 맞춰 칸마다 늘이고 줄인다. 왼쪽·오른쪽 날개가 서로 다르게 틀려도 각자 맞는다
+K, O = 25.0, 40.0
+LEFT, RIGHT = [(4.0, +4.0), (8.5, -3.0)], [(3.0, -4.0), (7.0, +3.0)]  # (만든 벽 y m, 그림에서 비껴 그린 px)
+
+
+def _wings():
+    full = [((0.0, 0.0), (10.0, 0.0)), ((0.0, 12.0), (10.0, 12.0)), ((0.0, 0.0), (0.0, 12.0)), ((5.0, 0.0), (5.0, 12.0)), ((10.0, 0.0), (10.0, 12.0))]
+    inner = [((0.0, y), (5.0, y)) for y, _ in LEFT] + [((5.0, y), (10.0, y)) for y, _ in RIGHT]
+    return [types.SimpleNamespace(start=a, end=b, thickness_m=0.2) for a, b in full + inner]
+
+
+def _drawn_off(w):
+    (x1, y1), (x2, y2) = w.start, w.end
+    if y1 != y2:
+        return 0.0
+    return dict(LEFT if x2 <= 5.0 else RIGHT if x1 >= 5.0 else []).get(y1, 0.0)
+
+
+def test_picture_drawn_off_scale_is_stretched_so_every_drawn_wall_sits_on_its_built_wall():
+    from core.plan_underlay import fit_picture
+    from worker.plan_pixels import find_walls
+
+    im = Image.new("RGB", (340, 400), "white")
+    d = ImageDraw.Draw(im)
+    for w in _wings():
+        (x1, y1), (x2, y2), off = w.start, w.end, _drawn_off(w)
+        d.rectangle([O + x1 * K - 3, O + y1 * K - 3 + off, O + x2 * K + 3, O + y2 * K + 3 + off], fill="black")
+    drawn = find_walls(im)
+    out = fit_picture(im, drawn, _wings(), (K, O), (K, O))
+    got = find_walls(out)
+    for w in _wings():
+        (x1, y1), (x2, y2) = w.start, w.end
+        horiz = y1 == y2
+        want, a, b = (O + y1 * K, O + min(x1, x2) * K, O + max(x1, x2) * K) if horiz else (O + x1 * K, O + min(y1, y2) * K, O + max(y1, y2) * K)
+        hit = [g for g in got if g.horiz == horiz and min(g.b, b) - max(g.a, a) > 0.5 * (b - a)]
+        assert hit and min(abs(g.pos - want) for g in hit) <= 1.0, (w.start, w.end, [round(g.pos, 1) for g in hit])
