@@ -239,3 +239,17 @@ def test_plan_words_the_ai_adds_to_names_are_removed():
     assert len(Ideas(purpose="living", ideas=[], seen="가" * 120).seen) <= 40
     long = "밝고 화사한 베이지 톤의 미니멀한 주방 공간, 큰 창으로 채광이 풍부하고 우측에 빌트인 냉장고"
     assert Ideas(purpose="kitchen", ideas=[], seen=long).seen == "밝고 화사한 베이지 톤의 미니멀한 주방 공간"
+
+
+def test_fridge_goes_in_the_drawn_kitchen_not_the_bedroom(svc, c, pid):
+    """지예 보고: 배치 추천에서 냉장고가 주방이 아닌 침실·방에 놓였다. 조합 배치도 영역 용도를 따른다."""
+    from recommender.areas import _inside
+    kitchen = [[-5.6, -6.7], [-3.0, -6.7], [-3.0, 4.0], [-5.6, 4.0]]
+    svc.create_zone(pid, "kitchen", kitchen, None, "주방")
+    svc.create_zone(pid, "bedroom", [[-3.0, -6.7], [1.0, -6.7], [1.0, 4.0], [-3.0, 4.0]], None, "침실")
+    r = c.post(f"/api/projects/{pid}/assist", json={"prompt": "맞벌이 2인 가족", "categories": ["refrigerator", "dishwasher"]})
+    assert r.status_code == 200, r.text
+    lg = [i for cb in r.json()["combos"] for i in cb["items"] if i["kind"] == "lg"]
+    assert lg
+    for i in lg:
+        assert _inside(i["center_xz"], kitchen), (i["category"], i["center_xz"])

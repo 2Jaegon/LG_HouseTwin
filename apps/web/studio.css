@@ -2295,10 +2295,9 @@ button[aria-busy="true"]::after { content: ""; display: inline-block; width: .85
 .act-bar .sz-row:first-child { align-items: center; }
 .act-bar .sz-row:first-child .act-tag { padding-bottom: 0; }
 
-/* 여러 개 선택 모드 (remodel.js boxSel): 끄는 사각형, 고른 것 목록, 도면 윤곽 */
+/* Shift+끌기로 여러 개 고르기 (remodel.js boxStart): 끄는 사각형, 고른 것 목록, 도면 윤곽 */
 .box-rect { position: fixed; z-index: 60; pointer-events: none; border: 1.5px dashed #1f5fb8; background: rgba(47, 127, 216, .12); border-radius: 2px; }
 .box-rect[hidden] { display: none; }
-.studio.box-sel .canvas, .studio.box-sel #plan { cursor: crosshair; }
 .sel-list { position: absolute; top: 60px; left: 12px; z-index: 6; width: min(280px, calc(100% - 24px)); max-height: min(420px, 55vh); overflow-y: auto;
   padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, .97); box-shadow: var(--shadow-float); font-size: 13px; color: var(--ink); }
 .sel-list[hidden] { display: none; }

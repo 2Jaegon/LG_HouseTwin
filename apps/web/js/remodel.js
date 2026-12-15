@@ -182,7 +182,6 @@ export async function customer(pid) {
           <div class="tool-main">
           <button class="furn-btn live-btn" id="liveBtn" aria-pressed="false" title="실제로 살아 보듯 둘러보고, 볕·와이파이·동선을 봐요"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg>살아 보기</button>
           <button class="furn-btn" id="extraBtn" aria-expanded="false" aria-controls="extraPop" title="도면을 올리거나 줄자로 잰 벽 길이를 넣어요">도면·실측</button>
-          <button class="furn-btn" id="boxSelBtn" aria-pressed="false" title="빈 곳부터 끌어 사각형 안에 다 들어온 가구·가전을 한 번에 골라 같이 옮기고 돌리고 지워요">여러 개 선택</button>
           <button class="furn-btn" id="rulerBtn" title="평면도에서 두 점·벽 길이를 재고 도면 치수와 비교해요">치수 재기</button>
           <button class="furn-btn" id="wallFixBtn" title="3D에서 벽을 눌러 옮기고 높이·창을 바꿔요. 평면도에서 고치기로 바꿀 수 있어요">벽 고치기</button>
           <button class="furn-btn" id="pinBtn" title="도면에 영역(주방·거실…)과 콘센트·급수·배수, 지금 쓰는 가전 자리를 표시해요"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>영역·설비</button>
@@ -224,7 +223,7 @@ export async function customer(pid) {
             <h4>제품</h4>
             <p class="hint-sm">제품이나 가구를 한 번 눌러 고르면 위에 메뉴가 떠요. 고른 것만 끌어서 옮길 수 있어요. 다 꾸몄으면 메뉴의 고정을 눌러 두세요.</p>
             <ul class="keys"><li>고른 물건을 <kbd>누른 채 끌기</kbd> 잡아서 옮기기 · 놓으면 내려놓기</li><li>고른 물건 둘레 <kbd>고리</kbd>를 끌어 돌리기 (45°에 착 붙어요, <kbd>Shift</kbd> 15°씩, <kbd>Alt</kbd> 안 붙게)</li><li>잡은 채 <kbd>휠</kbd> 또는 <kbd>E</kbd> 누르고 마우스 돌리기 (<kbd>Shift</kbd> 45°)</li><li><kbd>R</kbd> 45° 돌리기 (<kbd>Shift</kbd> 반대, <kbd>Alt</kbd> 15°)</li>
-              <li><kbd>←↑↓→</kbd> 10 cm 옮기기 (<kbd>Shift</kbd> 1 cm)</li><li><kbd>Delete</kbd> 지우기 · <kbd>Ctrl</kbd><kbd>D</kbd> 하나 더 (<kbd>Ctrl</kbd><kbd>C</kbd>·<kbd>V</kbd>)</li><li>창·문은 <kbd>누른 채 끌기</kbd>나 <kbd>←→</kbd>로 벽을 따라 옮기기</li><li><kbd>Ctrl</kbd><kbd>Z</kbd> 되돌리기 · <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>Z</kbd> 다시 실행</li><li><kbd>Esc</kbd> 취소</li></ul>
+              <li><kbd>Shift</kbd> 누른 채 빈 곳부터 끌기: 사각형 안의 가구·가전을 여러 개 고르기 · <kbd>Shift</kbd>·<kbd>Ctrl</kbd>+누르기로 넣고 빼기</li><li><kbd>←↑↓→</kbd> 10 cm 옮기기 (<kbd>Shift</kbd> 1 cm)</li><li><kbd>Delete</kbd> 지우기 · <kbd>Ctrl</kbd><kbd>D</kbd> 하나 더 (<kbd>Ctrl</kbd><kbd>C</kbd>·<kbd>V</kbd>)</li><li>창·문은 <kbd>누른 채 끌기</kbd>나 <kbd>←→</kbd>로 벽을 따라 옮기기</li><li><kbd>Ctrl</kbd><kbd>Z</kbd> 되돌리기 · <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>Z</kbd> 다시 실행</li><li><kbd>Esc</kbd> 취소</li></ul>
             <h4>화면</h4>
             <ul class="keys"><li><kbd>빈 곳 끌기</kbd> 시점 돌리기</li><li><kbd>휠</kbd> 커서 쪽으로 확대·축소</li><li><kbd>오른쪽 끌기</kbd> 또는 <kbd>휠 누르고 끌기</kbd> 화면 옮기기</li><li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 카메라 이동 · <kbd>Q</kbd><kbd>E</kbd> 돌기</li></ul>
             <h4>둘러보기</h4>
@@ -326,7 +325,7 @@ export async function customer(pid) {
     simFold.textContent = on ? "정보 펼치기" : "정보 접기";
     simFold.setAttribute("aria-expanded", !on);
   };
-  // 도구 판(영역·설비·벽 고치기·고른 물건·여러 개 선택·조작키)을 접으면 48px 띠만 (docs/ui-rules.md 8). 도구줄을 다시 누르면 펼친 채로 연다
+  // 도구 판(영역·설비·벽 고치기·고른 물건·고른 것 목록·조작키)을 접으면 48px 띠만 (docs/ui-rules.md 8). 도구줄을 다시 누르면 펼친 채로 연다
   const dockFold = document.getElementById("dockFold");
   const foldDock = (on) => {
     studio.classList.toggle("dock-folded", on);
@@ -721,8 +720,8 @@ export async function customer(pid) {
         if (key || !same) colourPart = key;
       }
       selOp = null;
-      if ((boxSel || event?.ctrlKey || event?.metaKey || event?.shiftKey) && (hit?.type === "placement" || hit?.type === "object") && mode === "move" && !armed) {
-        // Ctrl(⌘)·Shift+클릭, 여러 개 선택 모드에서는 그냥 누르기: 고르기에 더하기·빼기. 고른 것은 끌거나 방향키로 같이 움직이고, Ctrl+G로 묶을 수 있다
+      if ((event?.ctrlKey || event?.metaKey || event?.shiftKey) && (hit?.type === "placement" || hit?.type === "object") && mode === "move" && !armed) {
+        // Ctrl(⌘)·Shift+클릭: 고르기에 더하기·빼기. 고른 것은 끌거나 방향키로 같이 움직이고, Ctrl+G로 묶을 수 있다
         selToggle(hit.type, hit.id);
         return;
       }
@@ -768,8 +767,8 @@ export async function customer(pid) {
       return r.xz;
     },
     canPose: it => poseFitsFloor(it),
-    // 여러 개 선택 모드: 빈 곳(바닥·벽)부터 끌면 사각형으로 고른다. 다른 편집 중에는 켜지 않는다
-    boxMode: () => boxSel && boxReady(),
+    // Shift를 누른 채 빈 곳(바닥·벽)부터 끌면 사각형으로 고른다. 다른 편집 중에는 켜지 않는다
+    boxMode: (e) => !!e?.shiftKey && boxReady(),
     onBoxStart: (e) => boxStart(e, viewer.screenItems(), "3d"),
     onBoxMove: (e) => boxMove(e),
     onBoxEnd: (e) => boxEnd(e),
@@ -1002,7 +1001,7 @@ export async function customer(pid) {
   const sizeArgs = (x) => (isDecor(x?.sku) && x.size_m ? { size_m: [...x.size_m] } : {});
   const lgOnly = (pls) => pls.filter((x) => !isDecor(x.sku));
   const HINT = {
-    move: "제품이나 가구를 누르면 고를 수 있어요. 제품 위에 뜨는 메뉴로 옮기고 돌려 보세요",
+    move: "제품이나 가구를 누르면 고를 수 있어요. Shift를 누른 채 빈 곳부터 끌면 여러 개를 한 번에 골라요",
     rect: "평면도에서 드래그해 영역을 그리세요 (5cm 단위).",
     poly: "꼭짓점을 차례로 누르고, 첫 점을 다시 누르거나 더블클릭하면 완성됩니다.",
   };
@@ -1036,11 +1035,9 @@ export async function customer(pid) {
     return groupOf(id);
   };
   const plOf = (id) => project?.scene_state.placements.find((q) => q.placement_id === id);
-  // ---- 여러 개 선택 모드: 빈 곳부터 끌어 사각형으로 고르기 (docs/specs/collide.md '선택 묶음 편집') ----
+  // ---- Shift+끌기: 빈 곳부터 끌어 사각형으로 고르기 (docs/specs/collide.md '선택 묶음 편집') ----
   // 따로 고르기 상태를 두지 않는다: 사각형으로 고른 것도 Ctrl+클릭과 같은 multi에 들어간다 (스캔 가구 object_id도 같이).
   // 고른 것(임시 묶음)은 같이 옮기고 돌리고 지우며, 하나라도 막히면 아무것도 바꾸지 않는다 (서버 /selection이 다시 본다).
-  const BOX_HINT = "<b>여러 개 선택</b>: 빈 곳부터 끌어 사각형 안에 다 들어온 가구·가전을 골라요 · 고른 것을 누르면 빼고, 다른 것을 누르면 더해요 · 고른 것 하나를 끌면 같이 옮겨요 · Esc 해제";
-  let boxSel = false;  // 툴바 '여러 개 선택'을 켰을 때만 빈 곳 끌기가 사각형이 된다 (기본 모드의 화면 돌리기와 겹치지 않게)
   let boxRun = null;   // 끄는 중: {from: [clientX, clientY], items: 화면 외곽, add: Shift·Ctrl로 더하기, cand: 지금 후보 id}
   let selSkip = [];    // 마지막 사각형에서 못 고른 것과 이유 [{id, label, reason}]
   let selOpen = false; // 좁은 화면에서 목록을 편 상태
@@ -1135,10 +1132,9 @@ export async function customer(pid) {
   selList.className = "sel-list"; selList.id = "selList"; selList.hidden = true;
   selList.setAttribute("aria-label", "고른 물건");
   document.getElementById("actBar")?.after(selList);
-  document.getElementById("boxSelBtn").onclick = () => setBoxSel(!boxSel);
   const renderSelList = () => {
     const t = selTemp(), n = multi.size;
-    selList.hidden = !(boxSel || t); // 선택 모드를 켜면 빈 목록이라도 쓰는 법을 보여 준다 (넓은 화면은 아래 안내 줄이 숨어 있다)
+    selList.hidden = !t;
     if (selList.hidden) { selList.innerHTML = ""; return; }
     const rows = [...multi].map((id) => `<li><span>${esc(selLabel(id))}${plOf(id) ? "" : ' <small class="muted">스캔</small>'}</span><button type="button" class="ghost small" data-unsel="${esc(id)}" aria-label="${esc(selLabel(id))} 선택에서 빼기">빼기</button></li>`).join("");
     const skip = selSkip.length ? `<p class="sel-sub">빠진 것 ${selSkip.length}개</p><ul class="sel-why">${selSkip.map((s) => `<li><b>${esc(s.label)}</b> ${esc(s.reason)}</li>`).join("")}</ul>` : "";
@@ -1152,7 +1148,7 @@ export async function customer(pid) {
     if (bad) selOpen = true;
     selList.classList.toggle("open", selOpen);
     selList.innerHTML = (ask || "") + `<div class="sel-head"><button type="button" class="sel-fold" data-selfold aria-expanded="${selOpen}"><b>선택 ${n}개</b><span class="sel-caret" aria-hidden="true">▾</span></button><button type="button" class="ghost small" data-selclear>선택 해제</button></div>
-      <div class="sel-body">${n ? `<ul class="sel-items">${rows}</ul>` : `<p class="hint-sm">빈 곳부터 끌어 사각형 안에 다 들어온 가구·가전을 골라요. 누르면 넣고 빼요.</p>`}${skip}${bad}${warn}</div>`;
+      <div class="sel-body">${n ? `<ul class="sel-items">${rows}</ul>` : `<p class="hint-sm">Shift를 누른 채 빈 곳부터 끌면 사각형 안에 다 들어온 가구·가전을 골라요. Shift+누르기로 넣고 빼요.</p>`}${skip}${bad}${warn}</div>`;
     selList.querySelector("[data-selfold]").onclick = () => { selOpen = !selOpen; renderSelList(); };
     selList.querySelectorAll("[data-unsel]").forEach((b) => { b.onclick = () => selToggle(plOf(b.dataset.unsel) ? "placement" : "object", b.dataset.unsel); });
     selList.querySelector("[data-selclear]").onclick = () => selClear();
@@ -1169,7 +1165,7 @@ export async function customer(pid) {
     draw(); renderInspector(); renderPlacements(); renderAct(); renderSelList();
   };
   const selClear = () => { dropNudge(); multi = new Set(); selSkip = []; selBad = null; selAsk = null; selPl = null; selObj = null; draw(); renderInspector(); renderAct(); renderSelList(); };
-  // 하나 넣기·빼기 (선택 모드에서 누르기, Ctrl·Shift+누르기, 목록의 빼기)
+  // 하나 넣기·빼기 (Ctrl·Shift+누르기, 목록의 빼기)
   const selToggle = (kind, id) => {
     if (!multi.size && (selPl || selObj)) { const u = pickUnit(selPl ? "placement" : "object", selPl || selObj); u?.ids?.forEach((i) => multi.add(i)); } // 하나 고른 데서 시작하면 그것도 넣는다
     const unit = unitOf(id);
@@ -1182,25 +1178,7 @@ export async function customer(pid) {
     }
     selChanged();
   };
-  const setBoxSel = (on) => {
-    if (on && !cancelCatalog()) return;
-    viewer.cancelBoxSelection?.();
-    if (on) { // 벽 고치기·벽 길이 재기·벽 세우기·놓을 제품 고르기와 겹치지 않게 끈다
-      if (wallMove) moveWallHandlers.set(false);
-      if (measuring) setMeasuring(false);
-      if (wallPicking) setWallPick(false);
-      if (wallDraw) setWallDraw(false);
-      if (mode !== "move") { mode = "move"; draft = []; dragging = null; syncMode?.(); drawDraft(); }
-      armed = null; ghost(null); viewer.cancelHold();
-    }
-    boxSel = on;
-    const b = document.getElementById("boxSelBtn");
-    b?.classList.toggle("on", on); b?.setAttribute("aria-pressed", on);
-    studio.classList.toggle("box-sel", on);
-    if (!on) { boxRun = null; boxRect.hidden = true; }
-    setHint();
-    renderSelList();
-  };
+
   // 끄는 사각형 (화면 좌표로 그린다: 3D·도면 둘 다)
   const boxRect = document.createElement("div");
   boxRect.className = "box-rect"; boxRect.hidden = true;
@@ -1436,7 +1414,7 @@ export async function customer(pid) {
     if (msg) { document.getElementById("hint").textContent = msg; return; }
     document.getElementById("hint").innerHTML = armed ? (hangs(armed) ? `<b>벽</b>을 가리키면 그 자리에 걸려요. 위아래로 움직여 높이를 맞추고 누르세요` : tabletop(armed)
       ? `바닥이나 <b>식탁·아일랜드·하부장 위</b>를 누르면 그 자리에 놓여요. 아래 <b>알맞은 자리에 놓기</b>도 돼요`
-      : `3D 바닥에서 놓을 자리를 누르거나, 아래 <b>알맞은 자리에 놓기</b>를 눌러 보세요`) : boxSel ? BOX_HINT : HINT[mode];
+      : `3D 바닥에서 놓을 자리를 누르거나, 아래 <b>알맞은 자리에 놓기</b>를 눌러 보세요`) : HINT[mode];
     const u = document.getElementById("unarm");
     if (u) u.onclick = (e) => { e.preventDefault(); armed = null; ghost(null); setHint(); renderLib(); };
   };
@@ -2651,7 +2629,6 @@ export async function customer(pid) {
   document.querySelectorAll("[data-mode]").forEach((b) => (b.onclick = () => {
     if(catalogDraft?.state())cancelCatalog();
     mode = b.dataset.mode; draft = []; armed = null; ghost(null);
-    if (mode !== "move" && boxSel) setBoxSel(false); // 영역 그리기와 사각형 고르기가 겹치지 않게
     if (mode !== "move") setView("plan"); // 영역 그리기는 평면에서
     syncMode(); setHint(); renderLib(); drawDraft();
   }));
@@ -2715,11 +2692,11 @@ export async function customer(pid) {
         svg.setPointerCapture(e.pointerId);
         return;
       }
-      if (hitId && (boxSel || e.ctrlKey || e.metaKey || e.shiftKey) && !armed) { // 도면에서도 Ctrl·Shift+클릭(선택 모드는 그냥 누르기)으로 넣고 빼기
+      if (hitId && (e.ctrlKey || e.metaKey || e.shiftKey) && !armed) { // 도면에서도 Ctrl·Shift+클릭으로 넣고 빼기
         selToggle(hitKind, hitId);
         return;
       }
-      if (!hitId && boxSel && boxReady()) { // 선택 모드: 빈 곳부터 끌면 사각형
+      if (!hitId && e.shiftKey && boxReady()) { // Shift를 누른 채 빈 곳부터 끌면 사각형
         boxStart(e, planItems(), "plan");
         svg.setPointerCapture(e.pointerId);
         return;
@@ -2780,8 +2757,8 @@ export async function customer(pid) {
     if (boxRun) { boxEnd(e); return; }
     if (drag?.temp) {
       const d0 = drag; drag = null;
-      if (!d0.moved) { // 누르기만: 선택 모드면 그것만 빼고, 아니면 (예전처럼) 그것 하나만 고른다
-        if (boxSel) selToggle(d0.kind, d0.id); else { multi = new Set([d0.id]); selSkip = []; selChanged(); }
+      if (!d0.moved) { // 누르기만: 그것 하나만 고른다
+        multi = new Set([d0.id]); selSkip = []; selChanged();
         return;
       }
       const p = pv.toWorld(e);
@@ -3213,7 +3190,6 @@ export async function customer(pid) {
     const size=size_override || armedSize(sku);
     if(!size){toast('치수가 없어 미리 볼 수 없어요',true);return;}
     if(!cancelCatalog())return;
-    if(boxSel)setBoxSel(false);
     lighting?.select(null);curtains?.select(null);
     openingDoors?.close();selOp=null;viewer.cancelHold();armed=null;selPl=null;selObj=null;multi=new Set();
     if(wallPicking)setWallPick(false);if(wallMove)moveWallHandlers.set?.(false);if(wallDraw)setWallDraw(false);
@@ -3361,7 +3337,6 @@ export async function customer(pid) {
   const tapedBy = (w) => w.measured?.length_m != null && (w.measured.by === "customer" || w.measured.by === "technician");
   const measureBtn = document.getElementById("measureBtn");
   const setMeasuring = (on) => {
-    if (on && boxSel) setBoxSel(false);
     measuring = on ? { wall: null } : null;
     viewer.setWallPick(false); // 철거 고르기에서 넘어왔으면 붉은 물부터 뺀다
     viewer.setWallPick(!!on, false);
@@ -3551,7 +3526,6 @@ export async function customer(pid) {
   moveWallHandlers = {
     set: (on) => {
       if (on) {
-        if (boxSel) setBoxSel(false);
         if (wallPicking) setWallPick(false);
         if (wallDraw) setWallDraw(false);
         if (measuring) setMeasuring(false);
@@ -4603,7 +4577,6 @@ export async function customer(pid) {
   const openPlanPanel = (first = false) => {
     if (!room) return Promise.resolve();
     if (wallMove) moveWallHandlers.set(false);
-    if (boxSel) setBoxSel(false);
     if (measuring) setMeasuring(false);
     selPl = null; selObj = null; selOp = null; armed = null; ghost(null); multi = new Set();
     setPinOn(true); renderInspector(); draw();
