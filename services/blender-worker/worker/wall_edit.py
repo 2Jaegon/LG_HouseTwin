@@ -160,6 +160,10 @@ def _covered(a, b, seg) -> bool:
                for t, d in (_off(p, seg[0], seg[1]) for p in (a, b)))
 
 
+def _lerp(a, b, t: float) -> tuple[float, float]:
+    return a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t
+
+
 def _mid(s) -> tuple[float, float]:
     return (s[0][0] + s[1][0]) / 2, (s[0][1] + s[1][1]) / 2
 
@@ -461,6 +465,10 @@ def move_wall(room: Room, wall_id: str, distance_m: float) -> tuple[Room, dict]:
     added = []
     for e in (w.start, w.end):
         if not any(_continues(s, w.start, w.end) and min(math.dist(e, s.start), math.dist(e, s.end)) <= SAME_LINE_M for s in stays):
+            continue
+        # 그 틈에 벽이 이미 서 있으면(옆 방 벽) 세우지 않는다 (지예 12-15: 같은 자리 벽 둘이 다음 옮기기를 막았다)
+        stand = [x for k, x in walls.items() if k != wall_id and k not in gone and abs(_unit(x)[0] * ny - _unit(x)[1] * nx) <= PARALLEL_SIN]  # 틈과 나란한 벽만
+        if all(any(_covered(q, q, (x.start, x.end)) for x in stand) for q in (_lerp(e, shift(e), t / 10) for t in range(11))):
             continue
         n += 1
         while f"w{n}" in walls:
