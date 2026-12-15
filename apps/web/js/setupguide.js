@@ -4,7 +4,7 @@
 // 기록은 이 브라우저의 집별 화면 상태(uiState(pid).setup = {open, wall, zone, closed}). 설문은 집 정보(pending)로 본다.
 import { esc } from "./core.js";
 
-const SCAN_WALL = { key: "wall", label: "벽 치수 입력", text: "줄자로 잰 벽 길이를 넣으면 집 전체 크기를 맞춰요" };
+const SCAN_WALL = { key: "wall", label: "벽 치수 입력", text: "줄자로 잰 벽 길이로 스캔 오차를 구해 다른 벽도 맞춰요" };
 const STEPS = [
   { key: "wall", label: "벽 수정", text: "잘못 읽힌 벽·문·창을 고쳐요" },
   { key: "zone", label: "영역·설비", text: "평면도에 주방·거실과 콘센트·급수·배수를 찍어요" },
