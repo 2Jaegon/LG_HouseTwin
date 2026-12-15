@@ -32,8 +32,8 @@ CATEGORY_WORDS = [
     ("dryer", "건조기", ("건조기",)),
     ("styler", "스타일러", ("스타일러",)),
     ("shoe_care", "슈케어", ("슈케어", "슈케이스", "신발관리기")),
-    ("microwave", "전자레인지", ("전자레인지", "광파오븐", "광파 오븐")),
-    ("oven", "오븐", ("오븐",)),
+    ("microwave", "전자레인지", ("전자레인지",)),
+    ("oven", "오븐", ("광파오븐", "광파 오븐", "오븐")),
     ("cooktop", "인덕션·전기레인지", ("인덕션", "쿡탑", "전기레인지", "하이라이트")),
     ("water_purifier", "정수기", ("정수기",)),
     ("air_purifier", "공기청정기", ("공기청정기", "공청기")),
@@ -47,27 +47,32 @@ CATEGORY_WORDS = [
     ("plant_grower", "식물재배기", ("식물재배기", "틔운")),
 ]
 CATEGORY_KO = {c: ko for c, ko, _ in CATEGORY_WORDS}
+_ALIASES = {word: category for category, _, aliases in CATEGORY_WORDS for word in aliases}
+_APPLIANCE = re.compile("|".join(re.escape(w) for w in sorted(_ALIASES, key=len, reverse=True)))
+_EXCLUDE = re.compile(r"\s*(?:[은는을를]\s*)?(?:말고|제외|빼고|빼\s*줘)")
+_SKIPPED_APPLIANCE = re.compile(f"(?:{_APPLIANCE.pattern}){_EXCLUDE.pattern}")
 
 
 def categories_named(text: str) -> list[str]:
     """말에 나온 가전 종류 전부, 말한 순서대로. 긴 이름부터 지워 가며 찾는다 ('김치냉장고'를 냉장고로 세지 않게)."""
-    t, found = text or "", []
-    words = sorted(((w, c) for c, _, ws in CATEGORY_WORDS for w in ws), key=lambda x: -len(x[0]))
-    for w, c in words:
-        i = t.find(w)
-        while i >= 0:
-            found.append((i, c))
-            t = t[:i] + "\0" * len(w) + t[i + len(w):]
-            i = t.find(w)
-    return list(dict.fromkeys(c for _, c in sorted(found)))
+    return list(dict.fromkeys(_ALIASES[m[0]] for m in _APPLIANCE.finditer(text or "")))
+
+
+def categories_requested(text: str) -> list[str]:
+    """제품 찾기에서 '김치냉장고 말고 냉장고'처럼 제외한 품목을 빼고 센다."""
+    text = text or ""
+    return list(dict.fromkeys(_ALIASES[m[0]] for m in _APPLIANCE.finditer(text)
+                              if not _EXCLUDE.match(text, m.end())))
+
 Category = Literal["refrigerator", "kimchi_refrigerator", "freezer", "wine_cellar", "dishwasher", "oven", "cooktop", "microwave",
                    "water_purifier", "washer", "dryer", "wash_tower", "washer_dryer", "styler", "shoe_care", "air_conditioner",
                    "air_purifier", "dehumidifier", "humidifier", "tv", "portable_tv", "vacuum", "massage_chair", "plant_grower"]
 ColorGroup = Literal["화이트", "베이지", "실버·그레이", "블랙", "그린"]
 _LIMITS = {"capacity_min": (1, 2000), "capacity_max": (1, 2000), "price_min": (10_000, 100_000_000),
-           "price_max": (10_000, 100_000_000), "space_w": (50, 20000), "space_h": (50, 20000), "space_d": (50, 20000)}
+           "price_max": (10_000, 100_000_000), "space_w": (50, 20000), "space_h": (50, 20000), "space_d": (50, 20000),
+           "screen_inches": (1, 200)}
 CONDITION_KEYS = ("category", "install", "capacity_min", "capacity_max", "color", "price_min", "price_max",
-                  "space_w", "space_h", "space_d")
+                  "space_w", "space_h", "space_d", "screen_inches")
 
 
 class ProductIntent(BaseModel):
@@ -84,6 +89,7 @@ class ProductIntent(BaseModel):
     space_w: Optional[float] = Field(default=None, description="제품을 놓을 자리의 폭(mm). 95cm면 950")
     space_h: Optional[float] = Field(default=None, description="놓을 자리의 높이(mm)")
     space_d: Optional[float] = Field(default=None, description="놓을 자리의 깊이(mm)")
+    screen_inches: Optional[int] = Field(default=None, description="TV의 정확한 화면 인치 등급. 65형 TV면 65. 설치 공간 치수와 구분")
     sort: Literal["recommended", "size", "price"] = Field(default="recommended", description="싼 순이면 price, 작은 순이면 size, 그 밖에는 recommended")
     _engine: str = PrivateAttr(default="claude")
 
@@ -139,8 +145,7 @@ def interpret_products(prompt: str, client=None) -> ProductIntent:
         if r.stop_reason == "refusal" or out is None:
             log.warning("제품 조건 해석 거절/빈 응답 → 규칙 기반 (stop_reason=%s)", r.stop_reason)
             return rule_based_products(prompt)
-        out.engine = "claude"
-        return out
+        return _confirm_explicit(prompt, out, "claude")
     except Exception as e:
         log.warning("제품 조건 해석 실패 → 규칙 기반: %s", e)
         return rule_based_products(prompt)
@@ -162,8 +167,7 @@ def interpret_products_with_openai(prompt: str, client=None, provider: str = "op
             log.warning("제품 조건 해석(%s) 거절/빈 응답 → 규칙 기반", provider)
             return rule_based_products(prompt)
         out = msg.parsed
-        out.engine = provider
-        return out
+        return _confirm_explicit(prompt, out, provider)
     except Exception as e:
         log.warning("제품 조건 해석(%s) 실패 → 규칙 기반: %s", provider, e)
         return rule_based_products(prompt)
@@ -173,7 +177,10 @@ def interpret_products_with_openai(prompt: str, client=None, provider: str = "op
 _NUM = r"(\d+(?:,\d{3})*(?:\.\d+)?)"
 _MORE, _LESS = ("이상", "넘", "초과", "부터"), ("이하", "미만", "까지", "안", "밑", "아래", "이내")
 _CAP = re.compile(_NUM + r"\s*(?:L|l|ℓ|리터)(?![a-zA-Z])\s*(\S{0,3})")
-_PRICE = re.compile(_NUM + r"\s*(천만|백만|만)\s*원?\s*(대)?\s*(\S{0,3})")
+_CAP_RANGE = re.compile(_NUM + r"\s*(?:[Llℓ]|리터)?\s*(?:에서|부터|[~～])\s*" + _NUM + r"\s*(?:[Llℓ]|리터)(?![a-zA-Z])")
+_NOT_ABOVE = r"(?:넘지|초과하지)\s*않(?:는|게)?"
+_PRICE = re.compile(r"(?<![-\d,])" + _NUM + r"\s*(천만|백만|만)\s*원?\s*(대)?\s*(" + _NOT_ABOVE + r"|이상|넘|초과|부터|이하|미만|까지|안|밑|아래|이내)?")
+_SCREEN = re.compile(r"(?<![\d.])(\d{1,3})\s*(?:인치|형)(?!\s*(?:이상|이하|부터|미만|초과|~|보다|넘))")
 _DIM_WORDS = {"폭": "space_w", "너비": "space_w", "가로": "space_w", "높이": "space_h", "깊이": "space_d"}
 _UNIT = r"(mm|cm|m|밀리|센티|미터)?"
 _DIM_A = re.compile(r"(폭|너비|가로|높이|깊이)\s*(?:은|는|이|가)?\s*" + _NUM + r"\s*" + _UNIT + r"(?![a-zA-Z])")
@@ -201,7 +208,10 @@ def _to_mm(v: float, unit: Optional[str]) -> float:
 def rule_based_products(prompt: str) -> ProductIntent:
     text = prompt or ""
     f: dict = {}
-    f["category"] = next((c for c, _, words in CATEGORY_WORDS if any(w in text for w in words)), None)
+    cats = categories_requested(text)
+    f["category"] = cats[0] if cats else None
+    if f["category"] in ("tv", "portable_tv") and (m := _SCREEN.search(text)):
+        f["screen_inches"] = int(m[1])
     for num, tail in _CAP.findall(text):
         v = _n(num)
         if any(tail.startswith(w) for w in _MORE):
@@ -210,12 +220,20 @@ def rule_based_products(prompt: str) -> ProductIntent:
             f["capacity_max"] = v
         else:   # "800L 냉장고"는 그쯤 되는 크기
             f["capacity_min"], f["capacity_max"] = round(v * 0.9), round(v * 1.1)
+    if bounds := _CAP_RANGE.search(text):
+        f["capacity_min"], f["capacity_max"] = map(_n, bounds.groups())
     for num, unit, dae, tail in _PRICE.findall(text):
         won = int(_n(num) * {"만": 10_000, "백만": 1_000_000, "천만": 10_000_000}[unit])
         if dae:   # 200만원대 = 200만 ~ 300만, 250만원대 = 250만 ~ 260만
             step = 1_000_000 if won % 1_000_000 == 0 else 100_000
-            f["price_min"], f["price_max"] = won, won + step
-        elif any(tail.startswith(w) for w in _MORE):
+            f["price_min"], f["price_max"] = won, won + step - 1
+        elif re.match(_NOT_ABOVE, tail):
+            f["price_max"] = won
+        elif tail == "초과" or tail == "넘":
+            f["price_min"] = won + 1
+        elif tail == "미만":
+            f["price_max"] = won - 1
+        elif tail in _MORE:
             f["price_min"] = won
         else:     # 금액만 말하면 예산 상한
             f["price_max"] = won
@@ -239,6 +257,53 @@ def rule_based_products(prompt: str) -> ProductIntent:
     return out
 
 
+def _confirm_explicit(text: str, out: ProductIntent, engine: str) -> ProductIntent:
+    """명시한 단일 품목·수치와 모델 해석이 어긋나면 실제 입력을 우선한다."""
+    out.engine = engine
+    requested = categories_requested(text)
+    if not requested and categories_named(text):
+        out.category = None
+        out.wants_products = False
+        return out
+    if len(requested) != 1:
+        return out
+    out.category = requested[0]
+    rules = rule_based_products(text)
+    positive = _SKIPPED_APPLIANCE.sub("", text)
+    if rules.also_style or re.search(r"말고|아닌|대신|제외|빼고|또는|거나", positive):
+        return out
+    if _CAP_RANGE.search(positive):
+        out.capacity_min, out.capacity_max = rules.capacity_min, rules.capacity_max
+        out.wants_products = True
+    # 금액 등이 '100~200만 원'처럼 연결된 표현은 모델이 읽은 양 끝을 보존한다.
+    if re.search(r"에서|사이|[~～]", positive):
+        return out
+    facts = rules.conditions()
+    # 비교 범위의 한쪽만 명시했으면 모델이 반대쪽에 덧붙인 제한도 걷어 낸다.
+    if any(tail.startswith(_MORE + _LESS) for _, tail in _CAP.findall(text)):
+        out.capacity_min, out.capacity_max = rules.capacity_min, rules.capacity_max
+    else:
+        facts.pop("capacity_min", None)
+        facts.pop("capacity_max", None)
+    prices = _PRICE.findall(text)
+    if prices and all(band or comparator for _, _, band, comparator in prices):
+        out.price_min, out.price_max = rules.price_min, rules.price_max
+    else:
+        facts.pop("price_min", None)
+        facts.pop("price_max", None)
+    if not out.wants_products and (len(facts) > 1 or categories_named(text) != requested
+                                   or re.search(r"보여|찾아|추천|골라|있어", text)):
+        out.wants_products = True
+    for key, value in facts.items():
+        setattr(out, key, value)
+    if requested[0] in ("tv", "portable_tv") and re.search(r"\d\s*(?:인치|형)", text):
+        out.screen_inches = rules.screen_inches
+        for key in ("space_w", "space_h", "space_d"):
+            if key not in facts and not re.search(r"폭|너비|가로|높이|깊이", text):
+                setattr(out, key, None)
+    return out
+
+
 # ---------------- 대화에 보여 줄 말 (코드가 만든다) ----------------
 def _won(v: int) -> str:
     return f"{v // 10_000:,}만 원" if v % 10_000 == 0 else f"{v:,}원"
@@ -256,6 +321,8 @@ def condition_labels(c: dict) -> list[str]:
     out = [_range(c.get("capacity_min"), c.get("capacity_max"), lambda v: f"{v:g}L"), c.get("color"),
            {"built_in": "빌트인", "freestanding": "일반형"}.get(c.get("install"))]
     out += [f"{ko} {c[k]:g}mm 안" for k, ko in (("space_w", "폭"), ("space_h", "높이"), ("space_d", "깊이")) if k in c]
+    if c.get("screen_inches"):
+        out.append(f"{c['screen_inches']}인치")
     out.append(_range(c.get("price_min"), c.get("price_max"), _won))
     return [x for x in out if x]
 

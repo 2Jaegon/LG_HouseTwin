@@ -18,7 +18,7 @@ from recommender.runs import josa, ro
 
 from .ai_life import is_life_story, rule_life
 from .ai_design import design_turn
-from .ai_products import CATEGORY_KO, categories_named, rule_based_products
+from .ai_products import CATEGORY_KO, categories_named, categories_requested, rule_based_products
 from .combos import (PLAN_KO, PURPOSE_CATS, PURPOSE_KO, Idea, ask_ideas, detect_purpose, label_of, parse_photo, room_brief,
                      rule_ideas, slot_sku)
 from .decor import decor_product, is_decor
@@ -335,11 +335,13 @@ class ComboMixin:
             msg = (f"고른 가전으로 {n}가지 배치를 만들어 봤어요. 마음에 드는 조합을 누르면 가구·가전·벽지까지 한 번에 들어가요." if n
                    else "이 집 구조로는 조합을 못 만들었어요. 가구를 치우거나 다른 분위기로 말해 주세요.")
             return {"type": "combos", "message": msg, **out}
-        named = categories_named(prompt)
+        named = categories_requested(prompt)
         if not photo and len(named) >= 2:  # "냉장고랑 식기세척기, 예산 600" → 말한 가전 그대로, 예산 안에서 조합
             return self._named_combos(pid, prompt, named[:MAX_CATEGORIES])
-        if not photo and is_life_story(prompt):  # "맞벌이 4인 가족, 장은 몰아서" → 가전마다 맞는 용량으로 하나씩
-            return self.life_pick(pid, prompt, budget)
+        if not photo and is_life_story(prompt):
+            # 생활 이유 뒤에 '김치냉장고 말고 냉장고'처럼 구매할 품목을 지정했으면 그 품목을 찾는다.
+            if not named or named == categories_named(prompt):
+                return self.life_pick(pid, prompt, budget)
         want = self.product_reader(prompt) if prompt else None
         decor = photo is not None or any(w in prompt for w in self.DECOR_WORDS)
         if want and want.wants_products and want.category and not decor:

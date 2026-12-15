@@ -20,6 +20,8 @@ from .ai_products import categories_named
 SPACES = (("kitchen", ("주방", "부엌", "키친")), ("living", ("거실", "리빙")))
 DESIGN_WORDS = ("꾸며", "꾸미", "꾸밀", "인테리어", "분위기", "느낌", "스타일", "디자인", "톤", "컨셉", "콘셉", "리모델링",
                 "설계", "마감", "무드", "풍으로")
+ROOM_WORK = re.compile(r"배치|벽지|바닥|문짝|상판|손잡이|공사")
+SEARCH_WORDS = ("보여", "찾아", "추천", "있어", "검색", "골라")
 EDIT_WORDS = ("지금", "현재", "내가 만든", "만든 거", "만든 것", "만든거", "만들어 둔", "만들어둔", "놓은 거", "놓은 것", "여기서",
               "이대로", "그대로", "유지", "두고")
 ONLY = re.compile(r"(디자인|마감|색|색깔|컬러|바닥|벽|벽지|도어|문짝|상판|손잡이|조명|톤|분위기)\s*만")
@@ -72,8 +74,8 @@ def _people(t: str) -> int | None:
         tail = t[m.end():m.end() + 1]
         if not 1 <= n <= 8:
             continue
-        if m.group(3) is None and tail == "용":
-            continue   # '14인용 식기세척기'·'6인용'은 인원이 아니라 식기 수
+        if m.group(3) is None and tail in ("용", "치"):
+            continue   # '6인용'의 식기 수, '8인치'의 화면 크기
         return n
     if "혼자" in t or "자취" in t:
         return 1
@@ -88,7 +90,13 @@ def read_request(text: str, *, kitchen_active: bool = False, has_design: bool = 
     spaces, budget, cats = _spaces(t), _budget(t), categories_named(t)
     words, people = style_words(t), _people(t)
     skus = [w for w in SKU.findall(t.upper())]
-    design = bool(spaces or words or budget or any(w in t for w in DESIGN_WORDS))
+    room_text = t.replace("스타일러", "")
+    if cats and not spaces:
+        room_text = re.sub(r"(화이트|베이지|블랙|그레이|실버|그린|아이보리)\s*톤", r"\1", room_text)
+    room_request = ROOM_WORK.search(room_text) or any(w in room_text for w in DESIGN_WORDS)
+    # 제품 이름에 붙은 가격·색과 검색 동사는 제품 조건이다. '냉장고를 넣어 주방을 꾸며 줘'는 설계로 남긴다.
+    lookup = bool(cats and not room_request and (budget or words or any(w in t for w in SEARCH_WORDS)))
+    design = bool(room_request or ((spaces or words or budget) and not lookup))
     edit_mark = any(w in t for w in EDIT_WORDS) or bool(ONLY.search(t))
     change = any(w in t for w in CHANGE_WORDS)
 
@@ -102,6 +110,8 @@ def read_request(text: str, *, kitchen_active: bool = False, has_design: bool = 
         if change and not spaces:
             return out("clarify")
     if kitchen_active and not design:
+        if lookup and (budget or words):
+            return out("other")
         kitchen = any(c in KITCHEN_SLOT_CATS for c in cats)
         if kitchen or skus or QTY.search(t) or any(w in t for w in PICK_WORDS):
             return out("pick_model")
