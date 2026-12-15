@@ -311,7 +311,7 @@ export async function home() {
           ${last ? `<a class="visit-back alt" href="${esc(homeHref(last))}">꾸미던 집으로 돌아가기</a>` : ""}
         </div>
         <h1>기사 방문 스캔 신청</h1>
-        <p class="sub">스캔이 어렵다면 서비스센터 기사가 찾아가 스캔과 줄자 실측을 해 드려요. 끝나면 같은 3D 집 링크로 이어서 꾸밀 수 있어요.</p>
+        <p class="sub">끝나면 같은 3D 집 링크로 이어서 꾸밀 수 있어요.</p>
       </div>
 
       <div class="visit-grid">
