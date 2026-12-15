@@ -6,7 +6,8 @@
    맨 마지막에 읽혀 앞의 css를 덮는다. 마크업·기능은 건드리지 않는다. */
 
 /* ===================== 편집기 (넓은 화면) ===================== */
-/* 제목·저장 줄을 맨 위 머리 안으로 올린다 */
+/* 편집기의 제목·저장 줄은 editorheader.js가 공용 머리의 실제 슬롯에 놓는다.
+   아래 기존 위치 규칙은 공용 머리가 없는 독립 임베드의 fallback이다. */
 .studio:not(.app) {
   padding: 0; gap: 0;
   grid-template-rows: minmax(0, 1fr);
@@ -1149,4 +1150,74 @@ body:has(.studio) .onb :is(p, label, legend, .onb-chip) { word-break: keep-all; 
   .studio:not(.app, .walking, .run-on).alt-sel:not(.laundry-sel):not(.cab-sel) #insp > .fit-card { display: block; }
   .studio:not(.app, .walking, .run-on).alt-sel:not(.laundry-sel):not(.cab-sel) #insp > .insp-links { display: flex; }
   .studio:not(.app, .walking, .run-on).alt-sel:not(.laundry-sel):not(.cab-sel) #insp > [hidden] { display: none; }
+}
+
+/* 편집기 헤더만: 파일·계정·설치는 같은 grid에서 각자 실제 너비를 쓴다.
+   220px 고정 여백으로 계정 자리를 추측하지 않고, 상태 글부터 줄인다. */
+.top.editor-top {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto;
+  column-gap: 12px; row-gap: 0;
+}
+.top.editor-top > .brand { grid-column: 1; grid-row: 1; }
+.top.editor-top > .studio-head {
+  grid-column: 2; grid-row: 1; position: static; min-width: 0; height: 100%;
+  display: flex; align-items: center; gap: 12px; padding: 0 0 0 20px;
+  border-left: 1px solid var(--line);
+}
+.editor-top .studio-title { flex: none; min-width: 0; }
+.editor-top .studio-title h1 { font-size: 16px; font-weight: 700; white-space: nowrap; }
+.editor-top .studio-title .sub { display: none; }
+.editor-top .file-bar { flex: 0 1 auto; min-width: 0; margin-left: auto; gap: 6px; }
+.editor-top .file-bar > .save-note {
+  flex: 0 1 200px; min-width: 0; max-width: 200px;
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+.editor-top .save-state {
+  display: block; min-width: 0; max-width: 100%; margin-right: 0;
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: right;
+}
+.editor-top .save-state i { display: inline-block; vertical-align: middle; margin-right: 6px; }
+.editor-top .save-name { display: inline-block; max-width: 80px; vertical-align: middle; }
+.editor-top .file-more, .editor-top .file-bar > button { flex: none; }
+.editor-top .file-bar .fbtn { min-height: 44px; }
+.editor-top .file-bar .fbtn.icon-only { width: 44px; height: 44px; }
+.editor-top .file-bar > .fbtn.primary { height: 44px; padding: 0 18px; }
+.top.editor-top > .acct { grid-column: 3; grid-row: 1; margin-left: 0; min-width: 0; }
+.editor-top .acct-btn { min-height: 44px; }
+.editor-top .acct-ava { flex: none; }
+.editor-top .acct-name { max-width: 160px; overflow: hidden; text-overflow: ellipsis; }
+.top.editor-top > .install-wrap { grid-column: 4; grid-row: 1; }
+.editor-top .install { min-height: 44px; white-space: nowrap; }
+
+@media (max-width: 1100px) {
+  /* 긴 저장본 이름보다 저장 중·완료 상태를 먼저 읽을 수 있게 한다. */
+  .editor-top .save-name { display: none; }
+}
+
+@media (max-width: 900px) {
+  .editor-top .studio-title { display: none; }
+  .editor-top .app-only:not([hidden]) { display: inline-flex; }
+  /* 시각적으로는 아바타만, 계정 버튼 이름은 보조 기술에 남긴다. */
+  .editor-top :is(.acct-name, .acct-role) {
+    display: block; position: absolute; width: 1px; height: 1px;
+    padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .editor-top .acct-btn.on { min-width: 44px; width: 44px; height: 44px; padding: 4px; }
+}
+@media (max-width: 699px) {
+  body[data-route="c"]:has(> .editor-top) { --topbar: 112px; }
+  .top.editor-top {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-rows: 56px 56px; column-gap: 12px;
+    height: var(--topbar); padding: env(safe-area-inset-top) 12px 0;
+  }
+  .top.editor-top > .brand { grid-column: 1; grid-row: 1; }
+  .top.editor-top > .acct { grid-column: 2; grid-row: 1; }
+  .top.editor-top > .install-wrap { grid-column: 3; grid-row: 1; }
+  .top.editor-top > .studio-head {
+    grid-column: 1 / -1; grid-row: 2; padding: 0; border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .editor-top .file-bar { flex: 1; justify-content: flex-end; }
+  .editor-top .file-menu { left: auto; right: 0; }
 }

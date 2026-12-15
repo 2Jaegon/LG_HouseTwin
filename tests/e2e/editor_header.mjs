@@ -14,9 +14,13 @@ export async function inspectEditorHeader(page) {
       const el = document.querySelector(selector), r = el?.getBoundingClientRect();
       return r ? document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('button')?.id : null;
     };
-    const shown = selector => !!document.querySelector(selector)?.getClientRects().length;
+    const shown = selector => {
+      const r=document.querySelector(selector)?.getBoundingClientRect();
+      return !!r && r.width>2 && r.height>2;
+    };
     return {
       width:innerWidth, height:innerHeight, dpr:devicePixelRatio,
+      header:rect('body > .top'),
       save:rect('#saveBtn'), account:rect('#acctBtn'), avatar:rect('#acctBtn .acct-ava'),
       install:rect('#install'), files:rect('.file-bar'), status:rect('#savebar'),
       saveHit:hit('#saveBtn'), accountHit:hit('#acctBtn'),
@@ -34,6 +38,7 @@ export function assertEditorHeader(result) {
   assert.ok(separation(save,avatar)>=8,'Avatar must not extend into the save target or focus clearance');
   for(const [name,r] of Object.entries({save,account,avatar})){
     assert.ok(r.left>=4 && r.right<=result.width-4 && r.top>=4 && r.bottom<=result.height-4,`${name} and its focus ring must fit the viewport`);
+    assert.ok(r.top>=result.header.top+4 && r.bottom<=result.header.bottom-4,`${name} must fit inside its header with focus clearance`);
   }
   assert.ok(save.height>=38 && account.height>=40,'Existing clickable target sizes must not shrink');
   assert.equal(result.saveHit,'saveBtn','Save center must hit save');
