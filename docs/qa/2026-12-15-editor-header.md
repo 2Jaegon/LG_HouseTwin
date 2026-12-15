@@ -66,7 +66,7 @@ Ego Lite, 격리된 SQLite와 개발 서버 `http://127.0.0.1:8067`을 사용했
 - `apps/web/js/editorheader.js`: 기존 헤더 노드 이동·정리.
 - `apps/web/js/remodel.js`: 편집기 진입/이탈 연결, 중첩 header를 피하는 컨테이너.
 - `apps/web/redesign.css`: 편집기 전용 grid·반응형·클릭/포커스 공간.
-- `apps/web/sw.js`: 최초 shell v336, 최신 jaegon 통합 후 v343. 새 모듈 캐시 목록 유지.
+- `apps/web/sw.js`: 최초 shell v336, 최종 jaegon 통합 후 v345. 새 모듈 캐시 목록 유지.
 - `tests/e2e/editor_header.mjs`, `tests/unit/test_web_guide.py`: 기하 회귀 검사 및 기존 헤더 검사 유지.
 - 이 문서와 `editor-header-20261215/`의 수정 전후 화면.
 
@@ -82,3 +82,4 @@ Ego Lite, 격리된 SQLite와 개발 서버 `http://127.0.0.1:8067`을 사용했
 - Ego Lite에서 통합 후 320–1440px 9개 너비, 계정 메뉴·Tab 순서, 실제 125% 확대의 넓은/좁은 창과 하우니 열기/닫기를 다시 확인했다. 확대 설정은 100%로 복원했다.
 - 추가된 PR #218의 계정·맞춤장 API와 저장 헤더·배포 관련 Python 검사는 **83 통과, 실패 0**. 전체 Python 실행 이후의 변경은 이 추가 검사와 최신 전체 웹으로 확인했으며, 두 실행의 기준을 구분해 기록한다.
 - 원시 로그: `python-merge-all.log`, `python-latest-delta-final.log`, `web-latest.log`, `merge-header-smoke.json`, `merge-125-smoke.json`.
+- 이후 추가된 `a253a15f`(PR #217·#220)의 벽 실측·화면 정리도 보존했다. CSS 끝에 추가된 두 블록은 각각의 미디어 규칙을 닫아 모두 유지했고, 서비스워커는 v345로 정리했다. 관련 Python **137 통과**, 최종 웹 **1546 통과 / 4 skip / 실패 0**. 최종 Ego 9개 너비·계정 메뉴·Tab과 실제 125%(757/1440px, 하우니 개폐)도 통과했다. 로그는 `python-final-delta-345.log`, `web-final-345.log`에 남겼다.

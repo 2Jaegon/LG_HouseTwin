@@ -3,6 +3,7 @@ import { ringRadius } from "./rotring.js";
 import { $app, cleanup, LABEL, SOFT_FIT_NOTES, shownVerdict, CLEARANCE_OPEN, clearanceOpen, PURPOSE, USE, CATEGORY, CATEGORY_GROUP, DIM, OBJ, NOTE, esc, safeHex, safeHref, mm, api, apiUrl, post, put, toast, guard,
   rememberHome, forgetHome, uiState, saveUiState, saveHomeThumb, currentUser } from "./core.js";
 import { wants } from "./prefs.js";
+import { josa } from "./josa.js";
 import { makeViewer, modelReady, setProductSurfaces } from "./viewer.js";
 import { startEditorViewer, planFallbackHtml } from "./viewerstart.js";
 import { setCabinetKinds } from "./cabinet3d.js";
@@ -44,7 +45,7 @@ import { MADE } from "./sceneready.js";
 import { guideHtml, guideState } from "./setupguide.js";
 import { readLength, fmtMm, cardSpot } from "./measure.js";
 import { mountSiteMeasure, siteBody, wallSpot } from "./sitemeasure.js";
-import { DIM_EDGE_PX, dimChainSvg, openMeasureView } from "./measureview.js";
+import { DIM_EDGE_PX, dimChainSvg, openMeasureView, savedText } from "./measureview.js";
 import { moveTarget, pullDistance, snapMove, sashDistance, movedSeg, moveRange, movedWalls, outward, fitMove as fitMoveTo, slideOpening, openingSpan, lengthEnds, lengthMove, moveNote as sharedMoveNote, mergedText, WIN_STYLES, WIN_PRESETS, wallTopMm, presetMm, presetTitle } from "./wallmove.js";
 import { sectionSvg, sectionInset, wallHeightLimits, opEnds, endsHtml, endsBand, wireEnds, opFromEnds } from "./wallsection.js";
 import { swatchUrl, TEXTURE_KO } from "./finishes.js";
@@ -160,7 +161,6 @@ export async function customer(pid) {
                   <select id="fH" aria-label="높이"><option value="">높이 전체</option>${SIZE_H.map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select>
                 </div></div>
               <ol class="opt-steps" id="steps" aria-label="옵션을 차례로 골라 좁히기"></ol>
-              <p class="hint-sm steps-hint" id="stepsHint" hidden>품목을 고르면 색상·용량·도어 같은 조건을 더 고를 수 있어요.</p>
             </details>
             <div class="fact"><button class="linklike" id="resetFilter">필터 초기화</button><button class="primary" id="applyFilter">적용하기</button></div>
           </details>
@@ -243,12 +243,12 @@ export async function customer(pid) {
             <p class="hint-sm">스캔만으로도 판정해요. 도면이나 잰 값이 있으면 더 정확해져요.</p>
             <h3>도면</h3><div id="fpBox"></div>
             <h3 class="gap">벽 길이 재기</h3>
-            <p class="hint-sm">벽 하나만 바닥 쪽을 줄자로 재서 넣으면, 그 값에 맞춰 집 전체 치수를 바로잡아요.</p>
+            <p class="hint-sm">벽 하나만 바닥 쪽을 줄자로 재서 넣으면, 스캔과의 오차율로 다른 벽도 모두 바로잡아요.</p>
             <button class="small" id="measureGo">잴 벽 고르기</button>
             <ul class="measured-list" id="measuredList"></ul>
           </section>
           <form class="measure-card" id="measureCard" aria-label="벽 길이 재기" hidden>
-            <p class="mc-ask" id="measureAsk">줄자로 잴 벽을 눌러 주세요. 벽 하나만 재도 그 비율로 집 전체를 고쳐요.</p>
+            <p class="mc-ask" id="measureAsk">줄자로 잴 벽을 눌러 주세요. 벽 하나만 재도 그 오차율로 다른 벽도 고쳐요.</p>
             <label for="measureMm">이 벽 바닥 쪽 길이</label>
             <div class="mc-row"><span class="mc-in"><input id="measureMm" inputmode="decimal" autocomplete="off"><i>mm</i></span>
               <button class="primary small" type="submit">맞추기</button>
@@ -596,6 +596,7 @@ export async function customer(pid) {
   let hideProbe = () => {}, probeWifi = () => {}; // 와이파이 커서 탐침 (아래에서 채운다)
   let runEd = null, realState = null; // 배치·벽 편집 세션 상태 (포인터 핸들러 TDZ 방지)
   let ghost = () => {}, follow = () => {}; // 카탈로그 미리보기 고스트 (아래에서 채운다)
+  let routerHint = false; // 공유기 놓기 안내를 3D 위 알약에 띄웠는지
   let armedRouter = false, band = "5", wallMatPick = false, wifiSpots = [], probeAt = null, probeRaf = 0; // 와이파이 도구 상태
   let armedStart = false, flowBlocked = []; // 동선 시뮬레이터 상태
   // 맞춤장 안에 넣은 가전을 누르면 장을 고른다 (장과 가전은 같이 움직인다)
@@ -931,8 +932,8 @@ export async function customer(pid) {
   const decorOf = (sku) => decorList.find((d) => d.sku === sku);
   const nameOf = (sku) => prodOf(sku)?.name || decorOf(sku)?.name || sku;
   // 받침 있으면 "을", 없으면 "를" (한글이 아니면 "을(를)")
-  const eul = (w) => { const c = w.charCodeAt(w.length - 1) - 0xac00; return c < 0 || c > 11171 ? "을(를)" : c % 28 ? "을" : "를"; };
-  const gwa = (w) => { const c = w.charCodeAt(w.length - 1) - 0xac00; return c < 0 || c > 11171 ? "와(과)" : c % 28 ? "과" : "와"; };
+  const eul = (w) => josa(w, "을");
+  const gwa = (w) => josa(w, "과");
   // ---- 벽·가전 옆에 착 붙기 (js/snap.js). 장·소파·침대·책상과 바닥에 세우는 LG 가전만 붙는다 ----
   const SNAP_MORE = new Set(["decor:sofa", "decor:bed", "decor:desk"]);
   const HOOD_SKUS = new Set(["decor:hood", "decor:islandhood"]); // 인덕션 위에 다는 것: 바닥 가구처럼 벽·옆에 붙이지 않는다
@@ -1976,7 +1977,6 @@ export async function customer(pid) {
   const renderSteps = (steps) => {
     const rest = steps.filter((st) => st.key !== "install");
     document.getElementById("steps").innerHTML = stepsHtml(rest);
-    document.getElementById("stepsHint").hidden = !!cat || rest.length > 0;
     document.querySelectorAll("#steps [data-step]").forEach((b) => (b.onclick = () => pickStep(b.dataset.step, b.dataset.val)));
   };
   // 이 집에 들어가는 제품: 지금 목록 앞쪽 후보를 서버가 벽을 따라 놓아 보고(find_spot) 들어가는 것만 3개
@@ -2253,7 +2253,7 @@ export async function customer(pid) {
     // 살지 말지 정하려면 가격과 용량은 있어야 한다. 그 밖의 표는 넣지 않는다
     const rows = [
       ["용량", cap ? esc(String(cap)) : ""],
-      ["크기", sized ? `${mm(d.w)} × ${mm(d.h)} × ${mm(d.d)} mm <span class="muted">(폭 × 높이 × 깊이)</span>` : ""],
+      ["크기", sized ? `<span title="폭 × 높이 × 깊이">${mm(d.w)} × ${mm(d.h)} × ${mm(d.d)} mm</span>` : ""],
       ["색상", esc(v.color || "")],
       ["재질", esc(materialLabel(p))],
       ["에너지 효율", energyBadge(p.energy_grade, p.energy_parts)],
@@ -3450,7 +3450,7 @@ export async function customer(pid) {
     const fp = project.floorplan;
     if (fp?.applied?.by === "plan") return "도면 치수로 집을 만들었어요. 줄자로 잰 값은 이 벽에 적어 두고, 도면을 빼면 그 비율로 집 전체를 고쳐요.";
     if (fp?.place && !fp.place.found && project.scan?.source !== "floorplan_image") return "도면에서 이 집 자리를 아직 못 찾았어요. 벽 하나를 줄자로 재면 그 비율로 집 전체를 고쳐요.";
-    return "줄자로 잴 벽을 눌러 주세요. 벽 하나만 재도 그 비율로 집 전체를 고쳐요. 더 재면 평균을 써요.";
+    return "줄자로 잴 벽을 눌러 주세요. 벽 하나만 재도 그 오차율로 다른 벽도 고쳐요. 더 재면 평균을 써요.";
   };
   const tapedBy = (w) => w.measured?.length_m != null && (w.measured.by === "customer" || w.measured.by === "technician");
   const measureBtn = document.getElementById("measureBtn");
@@ -3523,7 +3523,7 @@ export async function customer(pid) {
     setMeasuring(false);
     await refresh(true);
     const k = project.scene_state.house_scale || 1;
-    toast(Math.abs(k - 1) >= 0.0005 ? `잰 벽에 맞춰 집 전체를 ${Math.abs(Math.round((k - 1) * 1000) / 10)}% ${k > 1 ? "늘렸어요" : "줄였어요"}`
+    toast(Math.abs(k - 1) >= 0.0005 ? savedText(project)
       : room.walls.some((q) => q.measured?.by === "reference") ? "잰 벽에 맞춰 집 전체 치수를 바로잡았어요"
       : "이 벽 길이만 고쳤어요. 다른 잰 벽들과 차이가 커서 집 전체 비율에는 쓰지 않았어요");
   });
@@ -3594,7 +3594,7 @@ export async function customer(pid) {
   });
   // 확장 (발코니 확장): 벽을 골라 수직으로 끌거나 mm로 옮긴다. 닿은 벽이 늘고 주는 것·새시와 합치기는 서버가 한다
   // (worker/wall_edit.move_wall). 같은 카드에서 벽 높이를 바꾸고 이 벽에 창을 낸다. 되돌리기는 서버에 남긴 그 전 집으로
-  const MOVE_HINT = "옮기거나 높이를 바꿀 벽을 3D나 평면에서 누르세요 · Esc 그만";
+  const MOVE_HINT = "고칠 벽을 누르세요";
   const wallById = (id) => room.walls.find((w) => w.wall_id === id);
   const moveSeg = (w, d) => movedSeg(w, d, room.walls);
   const wallOp = async (path, body, method = "POST") => { // path: '{벽 id}/move' 같은 벽 주소 뒤쪽
@@ -3703,7 +3703,7 @@ export async function customer(pid) {
       if (!w) { // 아직 벽을 안 골랐다: 3D에서 누르라고 하고, 평면도로 바꿔 고칠 수도 있게 (지예: 3D 그대로 고치거나 평면도로 바꿔 고치기)
         wallMove.id = null;
         box.innerHTML = `<div class="wm"><div class="wm-head"><h2 class="insp-name">벽 고치기</h2><button class="ghost small" id="wmClose" aria-label="벽 고치기 그만">닫기</button></div>
-          <p class="wm-meta">3D나 평면도에서 고칠 벽을 누르세요. 옮기기·높이·창 넣기를 여기서 바로 해요.</p><div class="sz-presets">${planBtn}<button class="ghost small" id="wmDraw" title="바닥에서 시작점과 끝점을 눌러 벽을 세워요">새 벽 그리기</button></div></div>`;
+          <div class="sz-presets">${planBtn}<button class="ghost small" id="wmDraw" title="바닥에서 시작점과 끝점을 눌러 벽을 세워요">새 벽 그리기</button></div></div>`;
         box.querySelector("#wmClose").onclick = () => moveWallHandlers.set(false);
         const pb = box.querySelector("#wmPlan"); if (pb) pb.onclick = swapEditView;
         box.querySelector("#wmDraw").onclick = () => setWallDraw(true);
@@ -4206,17 +4206,17 @@ export async function customer(pid) {
       const blocksDoor = r?.code === "door_blocked";
       const head = x.sku === DOOR_SKU && !r ? "문이 잘 열려요" : doorShut ? "문이 안 열려요" : blocksDoor ? DOOR_SHUT : BADGE[sv] || BADGE.unknown;
       const why = doorShut ? "앞에 문짝만큼 비워 주세요. R로 돌리면 반대쪽으로 열려요" : blocksDoor ? FIX.door_blocked : r ? `${r.label} · ${FIX[r.code] || "다른 자리로 옮겨 보세요"}` : "";
-      fitBadge.innerHTML = `<b>${esc(head)}</b>${why ? `<span>${esc(why)}</span>` : ""}`;
+      fitBadge.innerHTML = `<b>${esc(head)}</b>`; fitBadge.title = why;
       const open = sv === "fit" && x.sku !== DOOR_SKU ? clearanceOpen(x.reasons) : null; // 이격 자료 없음: 초록 '가능' 대신 확인 필요
       if (open) {
         fitBadge.className = "fit-badge v-conditional";
-        fitBadge.innerHTML = `<b>${esc(CLEARANCE_OPEN.head)}</b><span>${esc(CLEARANCE_OPEN.why)} · ${esc(open.label)}</span>`;
+        fitBadge.innerHTML = `<b>${esc(CLEARANCE_OPEN.head)}</b>`; fitBadge.title = `${CLEARANCE_OPEN.why} · ${open.label}`;
       }
       // 인덕션은 자리가 맞아도 설치 조건이 남아 있으면 초록으로 말하지 않는다
       const cook = x.verdict !== "no_fit" && project.scene_state.cooktops?.[x.placement_id]?.review;
       if (cook && cook.verdict !== "candidate") {
         fitBadge.className = `fit-badge v-${cook.verdict === "fail" ? "no_fit" : "unknown"}`;
-        fitBadge.innerHTML = `<b>놓을 자리는 괜찮아요</b><span>설치 조건은 ${esc(cook.verdict_ko)} · 오른쪽 카드를 봐 주세요</span>`;
+        fitBadge.innerHTML = `<b>놓을 자리는 괜찮아요</b>`; fitBadge.title = `설치 조건은 ${cook.verdict_ko}`;
       }
     }
     actBar.classList.remove("sizing", "colouring", "dooring");
@@ -5130,7 +5130,8 @@ export async function customer(pid) {
     const designWelcome=document.getElementById('botDesignWelcome');if(designWelcome)designWelcome.hidden=!summary;
     const quick=document.getElementById('botEx');if(quick)quick.hidden=!!summary?.area_first;
     let panel=document.getElementById('hdRegionPrompt');
-    if(!summary?.area_first){panel?.remove();return;}
+    // 영역을 고르기 전에는 판의 1단계가 같은 것을 묻는다: 대화에 같은 질문 카드를 또 띄우지 않는다
+    if(!summary?.area_first||!summary.zone_id){panel?.remove();if(summary?.area_first)botIn.placeholder='예) 주방은 밝게, 냉장고는 지금 자리에';return;}
     if(!panel){panel=document.createElement('section');panel.id='hdRegionPrompt';panel.className='hd-region-prompt';if(designWelcome)designWelcome.after(panel);else root.prepend(panel);}
     const selected=!!summary.zone_id,question=areaChatQuestion(summary),selection=summary.zone_purpose==='kitchen'&&!summary.no_appliances&&['recommend','manual'].includes(summary.appliance_mode);
     const zs=summary.zones||[],counts=new Map(),options=areaChatChoices(summary);
@@ -5394,7 +5395,7 @@ export async function customer(pid) {
     const near = project.site?.approx ? `<p class="sim-line">${esc(project.site.area || String(project.site.address || "").split(",")[0])} 근처 기준이에요</p>` : "";
     // 향 한 줄 아래에 시간 바: 끌면 그 시각의 볕으로 바로 바뀐다
     box.innerHTML = (!main ? "" : project.site?.address ? `<p class="facing"><b>${esc(main.label)}</b> 집이에요</p>`
-      : `<p class="facing guess">주소를 넣으면 실제 방향으로 맞춰요. 지금은 큰 창이 남쪽이라고 봤어요.</p>`) + near + `
+      : `<p class="facing guess">지금은 큰 창을 남쪽으로 봤어요</p>`) + near + `
       <div class="time-bar"><span class="tb-end">${timeKo(lo)}</span>
         <input type="range" id="sunTime" min="${lo}" max="${hi}" step="10" value="${Math.round(simMin / 10) * 10}" aria-label="시각" aria-valuetext="${timeKo(simMin)}">
         <span class="tb-end">${timeKo(hi)}</span><b class="tb-now" id="sunNow">${timeKo(simMin)}</b></div>`;
@@ -5416,7 +5417,7 @@ export async function customer(pid) {
     if (!ctl) return;
     ctl.innerHTML = `
       <div class="sim-row">
-        <input type="search" id="addr" placeholder="우리 집 주소 (예: 서울 중구 세종대로 110)" value="${esc(addrTyped ?? site.address ?? "")}" maxlength="200" autocomplete="street-address" aria-label="우리 집 주소">
+        <input type="search" id="addr" placeholder="우리 집 주소 (넣으면 실제 방향으로 맞춰요)" value="${esc(addrTyped ?? site.address ?? "")}" maxlength="200" autocomplete="street-address" aria-label="우리 집 주소">
         <button class="small primary" id="addrGo">찾기</button>
       </div>`;
     // 주소 → 위도·경도 (서버가 찾는다). 건물 방향을 알면 북쪽도 같이 잡힌다
@@ -5624,8 +5625,9 @@ export async function customer(pid) {
     ctl.innerHTML = `
       <div class="sim-row">
         <div class="seg3 band" role="group" aria-label="공유기 주파수">${BANDS.map(([k, t]) => `<button data-band="${k}" class="${band === k ? "on" : ""}" aria-pressed="${band === k}">${k} GHz <span class="n">${t}</span></button>`).join("")}</div>
-        <button class="small ${armedRouter ? "primary" : "ghost"}" id="putRouter" aria-pressed="${armedRouter}">${armedRouter ? "놓을 자리를 눌러 주세요" : project.scene_state.router ? "공유기 옮기기" : "공유기 놓기"}</button>
+        <button class="small ghost${armedRouter ? " on" : ""}" id="putRouter" aria-pressed="${armedRouter}">${project.scene_state.router ? "공유기 옮기기" : "공유기 놓기"}</button>
       </div>`;
+    if (armedRouter !== routerHint) { routerHint = armedRouter; setHint(armedRouter ? "놓을 자리를 눌러 주세요" : undefined); }
     document.querySelectorAll("[data-band]").forEach((b) => (b.onclick = guard(async () => {
       band = b.dataset.band;
       const rt = project.scene_state.router;
@@ -5829,7 +5831,7 @@ export async function customer(pid) {
   const showSim = guard(async () => {
     document.querySelectorAll("[data-sim]").forEach((x) => { const on = simOn(x.dataset.sim); x.classList.toggle("on", on); x.setAttribute("aria-checked", on); });
     if (!simOn("daylight")) viewer.setSun(null); // 채광이 아니면 보기 좋은 기본 해
-    if (!simOn("wifi")) { viewer.setRouter(null); viewer.setWifiHeat(null); hideProbe(); wifiSpots = []; if (wallMatPick) setWallMatPick(false); setOverlay("wifi", ""); if (armedRouter) { armedRouter = false; viewer.routerFollow(null); } }
+    if (!simOn("wifi")) { viewer.setRouter(null); viewer.setWifiHeat(null); hideProbe(); wifiSpots = []; if (wallMatPick) setWallMatPick(false); setOverlay("wifi", ""); if (armedRouter) { armedRouter = false; viewer.routerFollow(null); } if (routerHint) { routerHint = false; setHint(); } }
     if (!simOn("flow")) { viewer.setWalkers([]); viewer.personFollow(null); armedStart = false; clearFlowX(); setOverlay("flow", ""); }
     // 켠 것마다 한 칸씩, 늘 같은 순서로 쌓는다. 이미 있는 칸은 그대로 둔다 (적던 주소가 지워지지 않게)
     const box = document.getElementById("simctl");
@@ -6044,7 +6046,7 @@ function botHtml() {
       <header class="bot-head">${BOT_SVG}<div><b>하우니</b><span>말로 꾸미기</span></div>
         <button class="bot-x" id="botClose" aria-label="닫기">×</button></header>
       <div class="bot-log" id="botLog" aria-live="polite">
-        <div class="msg hb" id="botDesignWelcome" hidden><p>어느 공간부터 꾸며볼까요?</p><p>‘주방은 밝게, 냉장고는 지금 자리에’처럼 편하게 말해 주세요. 참고할 사진이 있으면 같이 올려도 돼요.</p><p>배치안을 보고 마음에 드는 번호를 고르면 가구, LG 가전, 벽지까지 한 번에 적용할 수 있어요.</p></div>
+        <div class="msg hb" id="botDesignWelcome" hidden><p>어느 공간부터 꾸며 볼까요?</p></div>
         <div class="msg hb" id="botWelcome"><p>어떻게 살고 싶은지 말해 주세요. 이 집에 맞는 배치 세 가지를 보여 드려요.<br>번호를 고르면 가구와 LG 가전, 벽지까지 한 번에 놓아요.<br>방 사진을 붙여도 돼요.</p></div>
       </div>
       <div class="chips bot-ex" id="botEx"></div>
