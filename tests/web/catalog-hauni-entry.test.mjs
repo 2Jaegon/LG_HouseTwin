@@ -70,5 +70,5 @@ test('사용자가 어느 탭을 눌러도 같은 카탈로그 패널을 펼친�
   const begin=source.indexOf('const setLibTab = '),end=source.indexOf('\n  };',begin);
   const set=vm.runInNewContext('('+source.slice(begin+'const setLibTab = '.length,end+4).trim().replace(/;$/,'')+')',scope);
   for(const [tab] of catalog.LIBRARY_TABS)set(tab,{reveal:true});
-  assert.deepEqual(reveals,[true,true,true,true,true,true]);
+  assert.deepEqual(reveals,catalog.LIBRARY_TABS.map(()=>true));
 });

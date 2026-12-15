@@ -18,12 +18,13 @@ if (!house) { console.error("집 주소(pid?t=토큰)를 넣어 주세요"); pro
     for (const el of document.querySelectorAll(".toast, #toast")) if (el.textContent.trim()) window.__seenToast(el.textContent.trim());
   }).observe(document, { subtree: true, childList: true, characterData: true }));
   await page.goto(`${base}/#/c/${house}`);
-  await page.waitForSelector(".lib .prod .place-btn", { timeout: 30000 });
+  await page.waitForSelector(".lib .prod", { timeout: 30000 });
   await page.waitForTimeout(1500);
   for (const b of await page.$$("button:has-text('나중에')")) await b.click().catch(() => {});
   await page.fill("#q", query);
   await page.waitForTimeout(1500);
-  await page.click(".lib .prod .place-btn");
+  // PC의 목록 '배치하기'는 제품을 손에 든다(마우스 따라오기). 이 점검은 배치 미리보기의 '벽에 붙이기'라 미리보기를 바로 연다
+  await page.evaluate(() => window.__lgbOpenPreview(document.querySelector(".lib .prod .place-btn").dataset.place));
   await page.waitForSelector("#draftAlign", { timeout: 15000 });
   await page.waitForTimeout(3000);
   const st = () => page.evaluate(() => window.__lgbCatalogPreview().state);

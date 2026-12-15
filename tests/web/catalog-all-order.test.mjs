@@ -9,7 +9,7 @@ function renderer(tab='all',items=[]){
  const box={innerHTML:'',querySelectorAll:()=>[],querySelector:()=>null};
  const nodes={decorLib:box,lightingLib:{},curtainLib:{}};
  const env={libTab:tab,decorPick:'',furnitureGroup:'all',builtinGroup:'cabinets',decorList:items,
-  document:{getElementById:id=>nodes[id]||null},arrangeCatalog(){},renderLibraryGroups(){},renderDesignEntry(){},renderFinishes(){},syncLightView(){},
+  document:{getElementById:id=>nodes[id]||null},arrangeCatalog(){},syncCartTab(){},renderLibraryGroups(){},renderDesignEntry(){},renderFinishes(){},syncLightView(){},
   SECTION:[['structure','구조'],['furniture','일반 가구'],['storage','수납'],['decor','소품']],
   decorLibraryGroup:sections.decorLibraryGroup,tileHtml:d=>`<button data-decor="${d.sku}">${d.sku}</button>`,
   cabInfo:{kinds:[{}]},kitchenLibHtml:()=>'<section data-test="builtin"><h3>빌트인 가구</h3><button data-k-kind="base">싱크 하부장</button></section>',
