@@ -84,6 +84,7 @@ MATERIAL_TARGETS = ("wall", "floor", "door", "window", "object")
 
 
 HOME_NAME_MAX = 40
+MIN_SPLIT_M2 = 1.0  # 이어진 칸을 이름마다 나눌 때 이보다 작은 조각은 영역으로 만들지 않는다
 SCAN_NO_WALLS = ("이 스캔 파일에는 벽이 없어요. 사진처럼 찍은 3D 메시로 내보낸 파일로 보여요. "
                  "스캔 앱에서 방 구조(RoomPlan)로 내보낸 USDZ를 올려 주세요")
 
@@ -1409,16 +1410,34 @@ class Service(RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin
             return []
         if len(rooms) < 2:
             return []
-        from worker.rooms import reading_order
+        from worker.rooms import reading_order, split_by_spots
+
+        from .kitchen_area import in_poly, poly_area
+        labels = self.get_room(pid).labels
         out = []
         for r in [rooms[i] for i in reading_order([r["polygon"] for r in rooms])]:  # 번호가 오른쪽 위부터 이어지게 그 차례로 만든다
-            kinds = purposes_of_name(r["name"])
-            if not kinds or len(r["polygon"]) < 3:
+            if len(r["polygon"]) < 3:
                 continue
-            try:
-                out.append(self.create_zone(pid, kinds[0], r["polygon"], name=r["name"]))
-            except Invalid:  # 주방 검사에 걸린 칸은 직접 그리게 둔다
-                continue
+            # 벽 없이 이어진 칸에 용도가 다른 이름이 여럿이면 (집도면 '주방 및 식당'·'거실') 이름 자리마다 나눈다.
+            # 하나로 두면 주방 영역이 없어 하우니가 주방을 못 고른다 (12-15)
+            named, seen = [], set()
+            for lb in labels:
+                k = purposes_of_name(lb.text)
+                if k and k[0] not in seen and in_poly(tuple(lb.at), r["polygon"]):
+                    seen.add(k[0])
+                    named.append((lb.text, k[0], tuple(lb.at)))
+            parts = [(r["name"], (purposes_of_name(r["name"]) or [None])[0], r["polygon"])]
+            if len(named) >= 2:
+                cut = split_by_spots(r["polygon"], [x[2] for x in named])
+                parts = [(n, k, [list(q) for q in poly]) for (n, k, _), poly in zip(named, cut)
+                         if len(poly) >= 3 and poly_area(poly) >= MIN_SPLIT_M2]
+            for name, kind, poly in parts:
+                if not kind:
+                    continue
+                try:
+                    out.append(self.create_zone(pid, kind, poly, name=name))
+                except Invalid:  # 주방 검사에 걸린 칸은 직접 그리게 둔다
+                    continue
         return out
 
     def _apply_project_style_to_new_zone(self, pid: str, zid: str) -> None:

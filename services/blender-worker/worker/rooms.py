@@ -259,6 +259,33 @@ def area_sides(walls, areas):
     return out
 
 
+def split_by_spots(poly, spots) -> list[list]:
+    """벽 없이 이어진 한 칸(주방·거실)을 이름 자리마다 가장 가까운 곳끼리 나눈다. spots[i] 몫이 i번째 조각.
+    두 자리의 수직 이등분선으로 자른다 (오목한 칸도 반평면 자르기는 된다)."""
+    def half(pts, p, q):  # p 쪽만 남긴다
+        n, m = (q[0] - p[0], q[1] - p[1]), ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2)
+        side = lambda a: (a[0] - m[0]) * n[0] + (a[1] - m[1]) * n[1]  # noqa: E731
+        out = []
+        for k, a in enumerate(pts):
+            b = pts[(k + 1) % len(pts)]
+            sa, sb = side(a), side(b)
+            if sa <= 0:
+                out.append(tuple(a))
+            if sa < 0 < sb or sb < 0 < sa:
+                t = sa / (sa - sb)
+                out.append((a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t))
+        return out
+
+    pieces = []
+    for i, p in enumerate(spots):
+        piece = [tuple(x) for x in poly]
+        for j, q in enumerate(spots):
+            if i != j and len(piece) >= 3:
+                piece = half(piece, p, q)
+        pieces.append(piece)
+    return pieces
+
+
 ORDER = ["거실", "주방", "침실", "욕실", "방"]  # 방 고르는 목록에서 보기 좋은 차례 (이 말이 들어간 이름끼리)
 
 
