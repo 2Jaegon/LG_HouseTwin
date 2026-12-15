@@ -45,7 +45,7 @@ def _gemini_busy(e: Exception) -> bool:
     return isinstance(e, (openai.InternalServerError, openai.RateLimitError, openai.APITimeoutError, openai.APIConnectionError))
 
 
-# 한도(429)·잘못된 키(401·403·400 "API key")에 걸린 키는 이만큼 쉬게 하고 다음 키로 넘긴다
+# 한도(429)·크레딧 바닥(402)·잘못된 키(401·403·400 "API key")에 걸린 키는 이만큼 쉬게 하고 다음 키로 넘긴다
 GEMINI_KEY_REST_S = float(os.getenv("GEMINI_KEY_REST_S", "60"))
 _RESTING: dict[tuple[str, str], float] = {}  # (키, 모델) → 다시 써 볼 시각. 한도는 모델마다 따로라 모델까지 묶는다
 
@@ -53,6 +53,8 @@ _RESTING: dict[tuple[str, str], float] = {}  # (키, 모델) → 다시 써 볼 
 def _key_spent(e: Exception) -> bool:
     import openai
     if isinstance(e, (openai.RateLimitError, openai.AuthenticationError, openai.PermissionDeniedError)):
+        return True
+    if getattr(e, "status_code", None) == 402:  # 선불 크레딧 바닥 (2026-12-15 운영 4번 키). 다음 키로
         return True
     return isinstance(e, openai.BadRequestError) and "api key" in str(e).lower()
 
