@@ -50,6 +50,7 @@ import { moveTarget, pullDistance, snapMove, sashDistance, movedSeg, moveRange, 
 import { sectionSvg, sectionInset, wallHeightLimits, opEnds, endsHtml, endsBand, wireEnds, opFromEnds } from "./wallsection.js";
 import { swatchUrl, TEXTURE_KO } from "./finishes.js";
 import { mountSaveBar } from "./account.js";
+import { mountEditorHeader } from "./editorheader.js";
 import { fitCardHtml, VERDICT_LABEL } from "./guide.js";
 import { altButtonHtml, altPanelHtml, wantsAlternatives } from "./alternatives.js";
 import { cabExtras, dimsBasis, dimsHtml } from "./dimsbasis.js";
@@ -104,7 +105,7 @@ export async function customer(pid) {
   let leaveProbe = () => {}; // 화면이 다 준비되기 전에 마우스가 3D 밖으로 나가도 오류가 나지 않게 (준비가 끝나면 아래에서 바꾼다)
   $app.innerHTML = `
     <div class="studio" data-view="3d">
-      <header class="studio-head">
+      <div class="studio-head">
         <div class="studio-title"><h1>우리 집 가상 리모델링</h1><p class="sub" id="sub">불러오는 중…</p></div>
         <div class="file-bar" role="toolbar" aria-label="파일">
           <span class="save-note" id="savebar" aria-live="polite"></span>
@@ -119,7 +120,7 @@ export async function customer(pid) {
           </div>
           <button class="fbtn primary" id="saveBtn" title="지금 열린 집에 덮어써요 (Ctrl+S)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v6h8V3M7 21v-7h10v7"/></svg>저장</button>
         </div>
-      </header>
+      </div>
 
       <aside class="lib" data-panel="lib" aria-label="공간 꾸미기 라이브러리">
         <nav class="lib-tabs" id="libTabs" role="tablist" aria-label="카테고리">${libraryTabsHtml()}</nav>
@@ -298,6 +299,7 @@ export async function customer(pid) {
       ${botHtml()}
     </div>`;
   const studio = $app.querySelector(".studio");
+  cleanup.push(mountEditorHeader(studio));
   // 앱(폰·작은 창): 3D를 꽉 채우고, 제품은 아래 서랍, 고른 제품은 아래 카드로. 덜 쓰는 버튼은 숨긴다
   const appMq = matchMedia(`(max-width: ${APP_MAX_W}px)`);
   const libMore = document.getElementById("libMore");

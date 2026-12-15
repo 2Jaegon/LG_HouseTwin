@@ -19,7 +19,7 @@ APPLIANCE_ENTRY = (WEB / "js" / "applianceentry.js").read_text(encoding="utf-8")
 def test_no_step_indicator_and_familiar_file_buttons():
     """지예: 단계를 굳이 나눌 필요 없다 → 진행 단계 표시는 없고, 머리에는 새로 만들기 · 불러오기 · 저장만."""
     assert "stepState" not in GUIDE and 'id="progress"' not in REMODEL and "stepCard" not in REMODEL
-    head = REMODEL.split('<header class="studio-head">', 1)[1].split("</header>", 1)[0]
+    head = REMODEL.split('<div class="studio-head">', 1)[1].split('<aside class="lib"', 1)[0]
     assert head.index("새로 만들기") < head.index("불러오기") < head.index(">저장<")
     for el in ('id="newBtn"', 'id="loadBtn"', 'id="saveBtn"', 'href="#/new"'):
         assert el in head, el
@@ -32,7 +32,7 @@ def test_no_step_indicator_and_familiar_file_buttons():
 
 def test_save_overwrites_and_save_as_is_separate():
     """지예: 저장은 기존 것에 덮어쓰고, 다른 이름으로 저장은 새로. '정말 ~' 같은 확인 문구는 빼기."""
-    head = REMODEL.split('<header class="studio-head">', 1)[1].split("</header>", 1)[0]
+    head = REMODEL.split('<div class="studio-head">', 1)[1].split('<aside class="lib"', 1)[0]
     assert 'id="saveAsBtn"' in head and "다른 이름으로 저장" in head
     assert head.index('id="saveAsBtn"') < head.index('id="saveBtn"')
     account = (WEB / "js" / "account.js").read_text(encoding="utf-8")
@@ -376,7 +376,7 @@ def test_haeuni_shows_numbered_layouts_with_a_picture_and_speaks_first():
 
 def test_file_buttons_fold_except_save():
     """지예 12-09: 머리에는 저장만 보이고, 새로 만들기·불러오기·다른 이름으로 저장은 펼쳐서."""
-    head = REMODEL.split('<header class="studio-head">', 1)[1].split("</header>", 1)[0]
+    head = REMODEL.split('<div class="studio-head">', 1)[1].split('<aside class="lib"', 1)[0]
     menu = head.split('id="fileMenu"', 1)[1].split("</div>", 1)[0]
     for el in ('id="newBtn"', 'id="loadBtn"', 'id="saveAsBtn"'):
         assert el in menu, el
@@ -395,7 +395,7 @@ def test_order_card_folds_and_remembers():
 
 def test_file_menu_is_a_disclosure_not_an_aria_menu():
     """ui-ux-pro-max 검토: role=menu는 화살표 키 이동을 약속하는데 없다 → 펼침 버튼(disclosure)으로. 포커스가 메뉴 밖으로 나가면 닫는다."""
-    head = REMODEL.split('<header class="studio-head">', 1)[1].split("</header>", 1)[0]
+    head = REMODEL.split('<div class="studio-head">', 1)[1].split('<aside class="lib"', 1)[0]
     assert 'role="menu"' not in head and 'role="menuitem"' not in head and "aria-haspopup" not in head
     assert '"focusout"' in REMODEL.split('const fileMore = ', 1)[1].split("cleanup.push", 1)[0]
 
