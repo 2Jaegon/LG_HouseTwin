@@ -228,3 +228,20 @@ test("다 덮지 않는 새시 줄에서 멈추면 겹친 자리만 이 벽 하�
   assert.match(note, /그 벽의 문·창은 이 벽으로/);
   assert.match(moveNote(w3, 1.5, { d: 1.5, kind: "line", wall_id: "w7" }, walls), /하나로 합쳐요/); // 다 덮으면 그대로
 });
+
+test("낮은 난간 줄로 밀면 이 벽이 남는다고 하고, 지나가면 새시가 아니라 이 벽이 더 나간다고 한다 (서버 _is_rail. 12-14: 창만 옮겨 가고 난간이 남았다)", async () => {
+  const { moveNote, mergedText, isRail } = await import("../../apps/web/js/wallmove.js");
+  const tall = (w, h) => ({ ...w, scanned: { height_m: h } });
+  const home = walls.map((w) => tall(w, w.wall_id === "w7" ? 1.2 : 2.4)), w = home[2];
+  assert.equal(isRail(home[6], w), true);
+  assert.equal(isRail(tall(walls[6], 2.2), w), false);                                  // 스캔 오차만큼 낮은 벽은 난간이 아니다
+  assert.equal(isRail({ ...walls[6], measured: { height_m: 1.1 }, scanned: { height_m: 2.4 } }, w), true); // 줄자 높이가 먼저
+  assert.equal(isRail(walls[6], w3), false);                                            // 높이를 모르면 아니다
+  const note = moveNote(w, 1.5, { d: 1.5, kind: "line", wall_id: "w7" }, home);
+  assert.match(note, /난간 자리에 이 벽이 서요/);
+  assert.doesNotMatch(note, /새시/);
+  const past = moveNote(w, 2, null, home);
+  assert.match(past, /난간을 없애고 바깥으로 500 mm 더/);
+  assert.doesNotMatch(past, /새시/);
+  assert.match(mergedText({ merged: true, absorbed: ["w7"] }), /옮긴 벽에 남겼어요/);
+});

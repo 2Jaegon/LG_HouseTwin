@@ -259,6 +259,7 @@ GONE_M = 0.05    # 줄어 이보다 짧아진 벽은 없앤다
 MERGE_M = 0.05   # 옮긴 벽이 나란한 벽에서 이 안이면 합친다
 MIN_OVERLAP_M = 0.1  # 나란한 벽과 길이가 이만큼 겹쳐야 그 벽을 지나가지 못한다 (웹 wallmove.js와 같다)
 FLOOR_REACH_M = 0.2  # 바닥 테두리·영역 꼭짓점이 벽 가운데 줄에서 이만큼(+두께 반) 안이면 그 벽 위에 있다
+RAIL_GAP_M = 0.3  # 옮긴 벽보다 이만큼 넘게 낮은 나란한 벽은 난간·턱이다: 합칠 때 옮긴 벽이 남는다 (웹 wallmove.js isRail과 같다)
 MIN_WALL_H, MAX_WALL_H = 0.1, 5.0
 MIN_OPENING_H = 0.3
 
@@ -300,6 +301,16 @@ def _overlap(w: Wall, s: Wall) -> float:
     """나란한 벽 s가 w와 길이 방향으로 겹친 길이 m (안 겹치면 0 이하)"""
     ta, tb = _off(s.start, w.start, w.end)[0], _off(s.end, w.start, w.end)[0]
     return min(math.dist(w.start, w.end), max(ta, tb)) - max(0.0, min(ta, tb))
+
+
+def _height(w: Wall) -> float | None:
+    return (w.measured.height_m if w.measured else None) or w.scanned.height_m
+
+
+def _is_rail(s: Wall, w: Wall) -> bool:
+    """나란한 벽 s가 옮긴 벽 w에 견줘 난간·턱인가 (높이를 모르면 아니다)"""
+    hs, hw = _height(s), _height(w)
+    return hs is not None and hw is not None and hw - hs > RAIL_GAP_M
 
 
 def _point_on(w: Wall, p) -> tuple[float, float]:
@@ -346,21 +357,24 @@ def _outer_wall(walls: list[Wall], w: Wall, s: Wall, c: float, n) -> bool:
 
 def _carry(room: Room, wall_id: str, sash_id: str, c: float, d: float, n) -> tuple[Room, dict]:
     """새시(바깥쪽 나란한 벽, 벽을 다 덮는다)를 지나 더 민다: 새시 줄에서 합친 뒤 새시를 남은 만큼 바깥으로 (집이 열리지 않게).
+    새시 자리가 난간이면 옮긴 벽이 남으니 그 벽이 혼자 더 간다.
     지예: 끌 수 있는 길이가 딱 새시까지였다. → info에 carried(새시 id)와 legs([{wall, delta, old}] 차례대로)"""
     first, a = move_wall(room, wall_id, c)
     if not a["merged"]:
         raise ValueError("through")
-    ns = outward(first, sash_id)
+    on = a["merged_into"] or wall_id  # 합친 뒤 남은 벽
+    ns = outward(first, on)
     rest = (d - c) * (n[0] * ns[0] + n[1] * ns[1])
     legs = [{"wall": wall_id, "delta": a["delta"], "old": room.wall(wall_id)}]
     if abs(rest) < 0.001:
         return first, {**a, "carried": sash_id, "legs": legs}
-    fixed, b = move_wall(first, sash_id, rest)
+    fixed, b = move_wall(first, on, rest)
     removed = [*a["removed"], *b["removed"]]
-    return fixed, {"moved": wall_id, "delta": a["delta"], "removed": removed, "merged": True, "merged_into": sash_id, "carried": sash_id,
+    return fixed, {"moved": wall_id, "delta": a["delta"], "removed": removed, "merged": True, "merged_into": a["merged_into"], "carried": sash_id,
+                   "absorbed": sorted({*a["absorbed"], *b["absorbed"]}),
                    "stretched": [x for x in dict.fromkeys([*a["stretched"], *b["stretched"]]) if x not in removed],
                    "added": [x for x in [*a["added"], *b["added"]] if x not in removed],
-                   "legs": [*legs, *[{**leg} for leg in b.get("legs", [{"wall": sash_id, "delta": b["delta"], "old": first.wall(sash_id)}])]]}
+                   "legs": [*legs, *[{**leg} for leg in b.get("legs", [{"wall": on, "delta": b["delta"], "old": first.wall(on)}])]]}
 
 
 def move_wall(room: Room, wall_id: str, distance_m: float) -> tuple[Room, dict]:
@@ -368,7 +382,8 @@ def move_wall(room: Room, wall_id: str, distance_m: float) -> tuple[Room, dict]:
 
     끝이 이 벽에 닿아 있던 나란하지 않은 벽은 그 끝이 따라와 늘고 준다 (나란한 다른 벽에도 닿아 있으면 그대로).
     같은 줄로 이어지던 벽과는 짧은 벽을 세워 잇는다. 0이 된 벽은 없애고, 반대로 넘어가면 ValueError.
-    옮긴 벽이 나란한 벽 위에 겹치면(새시까지 민 것) 옮긴 벽과 그 문·창을 없앤다.
+    옮긴 벽이 나란한 벽 위에 겹치면(새시까지 민 것) 옮긴 벽을 없애고 창은 새시로 옮긴다.
+    그 나란한 벽이 난간·턱처럼 낮으면 거꾸로 옮긴 벽이 남고, 겹친 난간을 없앤다.
     → (고친 집, {moved, stretched, removed, added, merged})"""
     w = room.wall(wall_id)
     d = float(distance_m)
@@ -445,13 +460,14 @@ def move_wall(room: Room, wall_id: str, distance_m: float) -> tuple[Room, dict]:
         added.append(jog.wall_id)
     new = walls[wall_id]
     into = next((s for s in stays if _off(new.start, s.start, s.end)[1] <= MERGE_M and _off(new.end, s.start, s.end)[1] <= MERGE_M
-                 and _covered(new.start, new.end, (s.start, s.end))), None)
+                 and _covered(new.start, new.end, (s.start, s.end)) and not _is_rail(s, w)), None)
     merged = into is not None
     if merged:
         gone.append(wall_id)
     # 한 벽이 다 덮지 못해도(새시가 두 토막, 덕트 칸만큼 짧은 새시) 같은 줄에 겹친 나란한 벽은 겹친 만큼 옮긴 벽 하나로 남긴다.
     # 지예 (12-14): 기존 벽 자리로 벽을 옮겨 확장했는데 이전 벽이 남았다 (그 벽의 문 자리도 막혔다). 그 벽의 문·창은 옮긴 벽으로 온다
-    L, laps, lapped = math.dist(new.start, new.end), [], set()
+    # 12-14: 벽을 발코니 난간까지 밀면 난간(1.2 m)이 남고 창만 옮겨 갔다. 난간은 벽을 다 덮어도 여기서 옮긴 벽으로 바꾼다
+    L, laps, lapped, split = math.dist(new.start, new.end), [], set(), {}  # split: 양쪽으로 나간 벽 → 끝 너머 쪽 새 벽 id
     for s in ([] if merged else stays):
         if max(_off(s.start, new.start, new.end)[1], _off(s.end, new.start, new.end)[1]) > MERGE_M:
             continue
@@ -465,6 +481,14 @@ def move_wall(room: Room, wall_id: str, distance_m: float) -> tuple[Room, dict]:
         if out_t is None:  # 옮긴 벽 안에 든다
             gone.append(s.wall_id)
             continue
+        if out_t < 0 and max(ta, tb) > L + GONE_M:  # 양옆 발코니로 다 이어진 난간: 끝 너머 쪽은 새 벽으로 나눈다
+            n += 1
+            while f"w{n}" in walls:
+                n += 1
+            far = _point_on(s, new.end)
+            walls[f"w{n}"] = _seg_wall(s, far, s.end, wall_id=f"w{n}") if tb > ta else _seg_wall(s, s.start, far, wall_id=f"w{n}")
+            added.append(f"w{n}")
+            split[s.wall_id] = f"w{n}"
         cut = _point_on(s, new.start if out_t < 0 else new.end)  # 옮긴 벽 끝 너머로 나간 쪽만 남긴다 (방향 그대로)
         walls[s.wall_id] = _seg_wall(s, s.start, cut) if (ta == out_t) else _seg_wall(s, cut, s.end)
         stretched.append(s.wall_id)
@@ -497,8 +521,10 @@ def move_wall(room: Room, wall_id: str, distance_m: float) -> tuple[Room, dict]:
                     came.append(openings[-1])
             continue
         if o.wall_id in stretched:
-            old, cur = room.wall(o.wall_id), walls[o.wall_id]
-            p = opening_span(room, o)[0]
+            old, p = room.wall(o.wall_id), opening_span(room, o)[0]
+            if o.wall_id in split and _off(_mid(opening_span(room, o)), new.start, new.end)[0] > L:
+                o = o.model_copy(update={"wall_id": split[o.wall_id]})
+            cur = walls[o.wall_id]
             t = _off(p, cur.start, cur.end)[0]
             same_dir = _unit(old)[0] * _unit(cur)[0] + _unit(old)[1] * _unit(cur)[1] > 0
             o = o.model_copy(update={"offset_m": round(t if same_dir else t - o.width_m, 3)})

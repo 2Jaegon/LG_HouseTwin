@@ -119,6 +119,59 @@ def test_window_carried_out_with_the_sash_stays_on_it():
     assert v.wall_id == "w7" and v.offset_m == pytest.approx(1.5) and after.wall("w7").start[1] == 5.0
 
 
+def rail_balcony(openings=(), rail=((0, 4.5), (4, 4.5)), h=1.2):
+    """balcony()의 새시 자리가 천장까지 안 닿는 난간벽(도면 발코니 난간 1.2 m · 창 밖 턱 0.3 m)"""
+    return Room(source="floorplan_image", openings=list(openings), walls=[
+        wall("w7", *rail, t=0.15, h=h) if w.wall_id == "w7" else w for w in balcony().walls])
+
+
+@pytest.mark.parametrize("h", [1.2, 0.3])
+def test_wall_pushed_onto_a_low_rail_stands_there_instead_of_the_rail(h):
+    # 12-14: 벽을 발코니까지 확장했는데 창만 옮겨 가고 벽은 낮은 발코니 난간 그대로였다. 옮긴 벽이 남고 난간이 없어진다
+    room = rail_balcony([op("d1", "w3", 0.1), op("v1", "w3", 1.0, "window", 2.4)], h=h)
+    after, info = move_wall(room, "w3", 1.5)
+    assert {w.wall_id for w in after.walls} == {"w1", "w2", "w3", "w4"}
+    w3 = after.wall("w3")
+    assert ends(after, "w3") == [(4, 4.5), (0, 4.5)] and (w3.scanned.height_m, w3.thickness_m) == (2.4, 0.2)
+    assert [(o.opening_id, o.wall_id, o.offset_m) for o in after.openings] == [("v1", "w3", 1.0)]  # 발코니로 나가던 문은 없어진다
+    assert info["merged"] and info["merged_into"] is None and info["absorbed"] == ["w7"] and "w7" in info["removed"]
+
+
+def test_rail_shared_with_the_next_balconies_stays_low_there():
+    # 난간이 양옆 발코니까지 한 줄이면 겹친 자리만 없어지고 양옆은 낮은 난간 그대로, 그 위 창도 제자리
+    room = rail_balcony([op("c1", "w7", 0.5, "window", 1.0, 0.5, 0.3), op("c2", "w7", 6.5, "window", 1.0, 0.5, 0.3)], rail=((-2, 4.5), (7, 4.5)))
+    after, info = move_wall(room, "w3", 1.5)
+    [new] = info["added"]
+    rails = {tuple(ends(after, i)): (i, after.wall(i).scanned.height_m, after.wall(i).scanned.length_m) for i in ("w7", new)}
+    left, right = ((-2, 4.5), (0, 4.5)), ((4, 4.5), (7, 4.5))
+    assert {k: v[1:] for k, v in rails.items()} == {left: (1.2, 2.0), right: (1.2, 3.0)}
+    assert after.wall("w3").scanned.height_m == 2.4
+    got = {o.opening_id: (o.wall_id, o.offset_m) for o in after.openings}
+    assert got == {"c1": (rails[left][0], pytest.approx(0.5)), "c2": (rails[right][0], pytest.approx(0.5))}  # 집에서 제자리
+
+
+def test_rail_taped_lower_than_the_wall_counts_as_low():
+    room = balcony()
+    room = room.model_copy(update={"walls": [w.model_copy(update={"measured": MeasuredDims(height_m=1.1)}) if w.wall_id == "w7" else w for w in room.walls]})
+    assert move_wall(room, "w3", 1.5)[1]["absorbed"] == ["w7"]
+
+
+def test_wall_pushed_past_a_low_rail_goes_on_by_itself():
+    room = rail_balcony([op("v1", "w3", 1.0, "window", 2.4)])
+    after, info = move_wall(room, "w3", 2.0)
+    assert ends(after, "w3") == [(4, 5), (0, 5)] and after.wall("w3").scanned.height_m == 2.4
+    assert {w.wall_id for w in after.walls} == {"w1", "w2", "w3", "w4"} and info["carried"] == "w7"
+    assert ends(after, "w2") == [(4, 0), (4, 5)]
+    assert [(o.opening_id, o.wall_id) for o in after.openings] == [("v1", "w3")]
+
+
+def test_low_wall_pushed_to_a_full_sash_still_merges_into_the_sash():
+    room = balcony()
+    room = room.model_copy(update={"walls": [wall("w3", (4, 3), (0, 3), h=1.2) if w.wall_id == "w3" else w for w in room.walls]})
+    after, info = move_wall(room, "w3", 1.5)
+    assert info["merged_into"] == "w7" and after.wall("w7").scanned.height_m == 2.4
+
+
 def test_moving_inward_past_the_end_of_a_side_wall_is_refused():
     with pytest.raises(ValueError):
         move_wall(balcony(), "w3", -3.5)
