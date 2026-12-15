@@ -1,6 +1,6 @@
 // 가전 비교에 필요한 인원·단일 공간·단일 영역만 받는다. 가전 선택은 이 흐름에서 바꾸지 않는다.
 import { openEdit, editPolygon, editorHtml, wireEditor } from './kitchenarea.js';
-import { kindOf } from './areas.js';
+import { kindOf, zoneName } from './areas.js';
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const COMPARISON_SPACES={kitchen:'주방',living:'거실',bedroom:'침실',utility:'다용도실',other:'기타 공간'};
@@ -47,7 +47,7 @@ export function comparisonBodyHtml(st,room,zones=[]){
   if(st.step===1)return `<h2>어디를 리모델링하나요?</h2><div class="onb-chips big">${Object.entries(COMPARISON_SPACES).map(([id,label])=>`<button type="button" class="onb-chip${st.space===id?' on':''}" data-comparison-space="${id}" aria-pressed="${st.space===id}">${label}</button>`).join('')}</div>`;
   const choices=zones.filter(z=>usableZone(z)&&kindOf(z.purpose)===st.space);
   const editor=st.editor?editorHtml({...st.editor,saving:st.busy},room).replaceAll('주방 영역',`${COMPARISON_SPACES[st.space]} 영역`).replace(/<p class="hint-sm">영역에 닿은 실제 벽에만[\s\S]*?<\/p>/,''):'';
-  return `<h2>${COMPARISON_SPACES[st.space]} 영역을 지정해 주세요</h2><div class="onb-chips">${choices.map(z=>`<button type="button" class="onb-chip${st.zone_id===z.zone_id?' on':''}" data-comparison-zone="${esc(z.zone_id)}" aria-pressed="${st.zone_id===z.zone_id}">${esc(z.name||COMPARISON_SPACES[st.space])} · ${(polygonArea(z.polygon_m)/3.305785).toFixed(2)}평</button>`).join('')}<button type="button" class="ghost small" data-comparison-new>새 영역 그리기</button></div>${editor}`;
+  return `<h2>${COMPARISON_SPACES[st.space]} 영역을 지정해 주세요</h2><div class="onb-chips">${choices.map(z=>`<button type="button" class="onb-chip${st.zone_id===z.zone_id?' on':''}" data-comparison-zone="${esc(z.zone_id)}" aria-pressed="${st.zone_id===z.zone_id}">${esc(z.name&&z.name!==z.purpose?z.name:COMPARISON_SPACES[st.space]||zoneName(z))} · ${(polygonArea(z.polygon_m)/3.305785).toFixed(2)}평</button>`).join('')}<button type="button" class="ghost small" data-comparison-new>새 영역 그리기</button></div>${editor}`;
 }
 
 export function openComparisonBrief({profile,zones,room,save,onDone=()=>{},onClose=()=>{},markKitchenArea=()=>{},document:doc=globalThis.document}){

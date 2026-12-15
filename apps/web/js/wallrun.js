@@ -1508,7 +1508,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     const s = st.set;
     if (!s || st.run_id) return "";
     const chip = (id, label) => `<button class="re-chip${(s.id || "") === id ? " on" : ""}" data-set="${esc(id)}" aria-pressed="${(s.id || "") === id}">${esc(label)}</button>`;
-    return `<div class="re-set" role="group" aria-label="방 세트"><span class="re-set-h">${esc(s.zone?.name || ROOM_KO[s.room])} 세트</span>
+    return `<div class="re-set" role="group" aria-label="방 세트"><span class="re-set-h">${esc(s.zone?.name && s.zone.name !== s.zone.purpose ? s.zone.name : ROOM_KO[s.room] || s.zone?.name || '')} 세트</span>
       <div class="re-set-c">${s.sets.map((x) => chip(x.id, x.label)).join("")}${chip("", "빈 벽")}</div>
       ${s.reason ? `<p class="hint-sm">${esc(s.reason)}</p>` : ""}</div>`;
   };

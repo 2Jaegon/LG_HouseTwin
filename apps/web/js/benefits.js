@@ -289,10 +289,11 @@ export function orderBenefitsHtml(data, selectedIssuer = "", includeAffiliate = 
       <p class="benefit-notice">${notice}</p>`;
   }
 
+  // 서버 error_note는 설정·키 이름이 든 운영용 문구라 고객 화면에는 쓰지 않는다
   if (!data.available) {
     return `
       <div class="benefit-head"><h3>예상 할인 혜택</h3>${controlsHtml}</div>
-      <p class="hint-sm">${esc(data.error_note || "할인 혜택 정보를 일시적으로 불러올 수 없습니다.")}</p>
+      <p class="hint-sm">할인 정보를 불러오지 못했어요. 잠시 뒤 다시 불러와 주세요.</p>
       ${data.base_total_price ? `<p class="benefit-prices"><span>기본가 합계</span><b>${esc(won(data.base_total_price))}</b></p>` : ""}
       <p><button type="button" class="ghost small" id="benefitRetry">다시 불러오기</button></p>
       <p class="benefit-notice">${notice}</p>`;
@@ -304,7 +305,7 @@ export function orderBenefitsHtml(data, selectedIssuer = "", includeAffiliate = 
     ? `<p class="benefit-warn" role="status">${esc(data.health_notice || "혜택 정보 확인 중")} · 최신 확인이 지연되어 할인 금액을 확정 표시하지 않습니다.</p>`
     : "";
   const staleHtml = data.fallback_used
-    ? `<p class="benefit-stale" role="status">${esc(data.error_note || "이전 조회 캐시 사용 중")}${data.checked_at ? ` · 기준 ${esc(data.checked_at)}` : ""}</p>`
+    ? `<p class="benefit-stale" role="status">최근에 확인한 할인 정보예요${data.checked_at ? ` · 기준 ${esc(data.checked_at)}` : ""}</p>`
     : "";
   const mismatchHtml = _priceMismatchNote(data);
 

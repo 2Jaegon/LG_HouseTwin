@@ -66,10 +66,19 @@ Ego Lite, 격리된 SQLite와 개발 서버 `http://127.0.0.1:8067`을 사용했
 - `apps/web/js/editorheader.js`: 기존 헤더 노드 이동·정리.
 - `apps/web/js/remodel.js`: 편집기 진입/이탈 연결, 중첩 header를 피하는 컨테이너.
 - `apps/web/redesign.css`: 편집기 전용 grid·반응형·클릭/포커스 공간.
-- `apps/web/sw.js`: shell v336, 새 모듈 캐시 목록.
+- `apps/web/sw.js`: 최초 shell v336, 최신 jaegon 통합 후 v343. 새 모듈 캐시 목록 유지.
 - `tests/e2e/editor_header.mjs`, `tests/unit/test_web_guide.py`: 기하 회귀 검사 및 기존 헤더 검사 유지.
 - 이 문서와 `editor-header-20261215/`의 수정 전후 화면.
 
 원시 기하·입력·상태 전환·실제 125% 증거와 실행 로그는 로컬 `C:/Users/aicam/Documents/Codex/2026-12-07/https-github-com-2jaegon-lg-housetwin-2/work/editor-header-qa-20261215/`에 남겼다. 인증 세션과 개발 DB는 git에 넣지 않았다.
 
 사용 스킬: ECC `tdd-workflow`, `verification-loop`, `git-workflow`, `ego-browser`. 운영 머지·배포는 실행하지 않았다.
+
+## 머지 요청 후 재검증
+
+- 사용자 머지 승인 후 `650fc115`와 통합하고 전체 Python `--all -n2`를 다시 실행했다. **6143 통과, 12 skip, 3 xfail, 실패 0**(24분 37초). 이번 실행은 처음부터 Git Bash 경로를 적용했다.
+- 실행 중 추가된 `68817c2f`(PR #218)도 보존해 통합했다. 헤더 자체의 변경은 없고 계정 저장본 목록, 맞춤장 API 입력, 문 패널 등 기존 변경을 유지한다. 서비스워커 버전 충돌만 v343으로 정리했다.
+- 최신 전체 웹: **1543 통과, 4 skip, 실패 0**.
+- Ego Lite에서 통합 후 320–1440px 9개 너비, 계정 메뉴·Tab 순서, 실제 125% 확대의 넓은/좁은 창과 하우니 열기/닫기를 다시 확인했다. 확대 설정은 100%로 복원했다.
+- 추가된 PR #218의 계정·맞춤장 API와 저장 헤더·배포 관련 Python 검사는 **83 통과, 실패 0**. 전체 Python 실행 이후의 변경은 이 추가 검사와 최신 전체 웹으로 확인했으며, 두 실행의 기준을 구분해 기록한다.
+- 원시 로그: `python-merge-all.log`, `python-latest-delta-final.log`, `web-latest.log`, `merge-header-smoke.json`, `merge-125-smoke.json`.

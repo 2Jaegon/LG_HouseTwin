@@ -320,7 +320,9 @@ body[data-route="home"] .sample, .recent .proj > a, .homes a {
   display: grid; grid-template-columns: 128px minmax(0, 1fr); align-items: center; gap: 4px 12px;
 }
 body[data-route="home"] .sample .sample-img, .recent .proj .sample-img, .homes .sample-img { aspect-ratio: 4 / 3; }
-.homes .sample-img { grid-row: 1 / 4; }
+.homes .sample-img { grid-row: 1 / span 4; }
+.homes .home-saves { font-size: 13px; color: var(--graphite); }
+.homes .home-saves em { font-style: normal; color: var(--ink); padding: 1px 6px; margin-left: 2px; border: 1px solid var(--line); border-radius: 999px; white-space: nowrap; }
 body[data-route="home"] .sample b { padding: 0; font-size: 14px; word-break: keep-all; }
 .recent .list { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
 .recent .proj { border: 1px solid var(--line); border-radius: 12px; box-shadow: none; }
