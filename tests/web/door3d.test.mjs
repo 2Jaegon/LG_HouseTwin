@@ -204,3 +204,22 @@ test('기본 문 모델이 늦게 도착한 뒤 문을 빼면 최신 기본 모�
   assert.equal(drawn.visible, false, '폐기한 임시 문선은 다시 보이면 안 된다');
   assert.equal(fitted.visible, true, '늦게 온 기본 문 모델이 복원되어야 한다');
 });
+
+// 2026-12-15 지예: 걸어 보기에서 문은 눌러야 열린다. 들어가면 단 문도 닫고, 누르면 공간이 허락하는 만큼 열고, 나오면 저장한 열림으로.
+test('걸어 보기에서 단 문은 닫고 시작해 누른 만큼 열리고, 나오면 저장한 열림으로 돌아간다', async () => {
+  const slideFit = (type) => { const e = entry({ pose: { root: { x: 1, y: 0, z: 2, yaw: 0, mirror: false }, leaf: [.8, 0, .08], rotY: 0, leafScale: [1.1, 1.2, 1] } });
+    e.res.limit = 600; e.res.fit = { ...e.res.fit, operation: 'wall_slide', leafPos: [.5, 0, .08], leafScale: [1.1, 1.2, 1] }; e.res.F.opening.type = type; return e; };
+  for (const [type, moves] of [['door', true], ['opening', false]]) {
+    const { model } = room(), layer = make({ load: async () => asset() }); layer.attach(model);
+    layer.set([slideFit(type)]); await flush();
+    assert.equal(layer.info('custom1').leafLocalX_mm, 800, '저장한 열림');
+    layer.walkMode(true);
+    assert.equal(layer.info('custom1').leafLocalX_mm, moves ? 500 : 800, `${type}: 들어가면 닫힘`);
+    layer.walkOpen('d1', 1);
+    assert.equal(layer.info('custom1').leafLocalX_mm, moves ? 1100 : 800, `${type}: 누르면 600 mm 열림`);
+    layer.set([slideFit(type)]);
+    assert.equal(layer.info('custom1').leafLocalX_mm, moves ? 1100 : 800, `${type}: 다시 읽어도 연 채로`);
+    layer.walkMode(false);
+    assert.equal(layer.info('custom1').leafLocalX_mm, 800, '나오면 저장한 열림');
+  }
+});

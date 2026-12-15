@@ -2,6 +2,7 @@
 // LeafGeom만 크기를 맞추고 Leaf만 움직인다. 기본 문 숨김과 포켓 벽 표현은 로딩 성공 뒤에만 한다.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { pose as doorPose } from './doorfit.js';
 
 const MM = .001;
 const descendants = (node, parent) => { for (let p = node?.parent; p; p = p.parent) if (p === parent) return true; return false; };
@@ -59,6 +60,13 @@ export function makeDoorLayer({ load = (url) => new GLTFLoader().loadAsync(url),
   const group = new THREE.Group(); group.name = 'opening-doors';
   const live = new Map(), templates = new Map(), hidden = new Map();
   let model = null, wallMatOf = null, alive = true, visibility = { openings: new Set(), walls: new Set() };
+  let walking = null; // 걸어 보기 중: opening_id → 연 정도(0 닫힘 … 1 공간이 허락하는 만큼, 여닫이는 90°까지). null이면 저장한 열림
+  /** 걸어 보기에서 Leaf를 t만큼 연 자리 (판정이 막힌 문은 안 열린다) */
+  const walkLeaf = (root, e, t) => {
+    if (e.res.F?.opening?.type !== 'door') return; // 트인 곳에 단 문은 걸어 보기가 지나가는 길로 보니 저장한 열림 그대로
+    const r = e.res, top = r.fit.operation === 'swing' ? Math.min(r.limit || 0, 90) : r.limit || 0, q = doorPose(r, t * top);
+    const leaf = root.getObjectByName('Leaf'); leaf.position.set(...q.leaf); leaf.rotation.set(0, q.rotY, 0);
+  };
   const invisible = (e) => visibility.openings.has(e.opening_id) || visibility.walls.has(e.res.F.wall.wall_id);
   const renderable = (e) => e?.key && e.url && e.opening_id && e.res?.fit && !['hold', 'invalid'].includes(e.res.status)
     && ['door', 'opening'].includes(e.res.F?.opening?.type) && (e.res.operation !== 'pocket' || pocketConfirmed(e.pocket));
@@ -123,6 +131,7 @@ export function makeDoorLayer({ load = (url) => new GLTFLoader().loadAsync(url),
     removeSkins(root);
     if (operation === 'pocket') addPocketSkins(root, e, wallMatOf?.(e.res.F.wall.wall_id));
     root.visible = !invisible(e);
+    if (walking) walkLeaf(root, e, walking.get(e.opening_id) || 0);
   };
   const fail = (slot, error) => {
     if (!alive || live.get(slot.entry.key) !== slot) return;
@@ -207,6 +216,17 @@ export function makeDoorLayer({ load = (url) => new GLTFLoader().loadAsync(url),
     },
     openingOf(o) { while (o) { if (o.userData?.doorKey) return live.get(o.userData.doorKey)?.entry.opening_id || null; o = o.parent; } return null; },
     keys: () => [...live.keys()],
+    /** 걸어 보기 들어갈 때 문을 다 닫고, 나올 때 저장한 열림으로 되돌린다 */
+    walkMode(on) {
+      walking = on ? new Map() : null;
+      for (const slot of live.values()) if (slot.root) { try { place(slot.root, slot.entry); } catch (error) { fail(slot, error); } }
+    },
+    /** 걸어 보기에서 그 출입구에 단 문을 t(0 … 1)만큼 연다 */
+    walkOpen(openingId, t) {
+      if (!walking || walking.get(openingId) === t) return;
+      walking.set(openingId, t);
+      for (const slot of live.values()) if (slot.root && slot.entry.opening_id === openingId) walkLeaf(slot.root, slot.entry, t);
+    },
     dispose() {
       if (!alive) return;
       alive = false; restore(); if (model) model.userData.replacedOpenings = new Set(); model = null;

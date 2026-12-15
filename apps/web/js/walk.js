@@ -193,14 +193,32 @@ export function buildWorld(room, placements = [], hidden = [], ss = {}) {
     boxes.push({ id: o.object_id, h: o.bbox_m.h, ...obb(c, o.bbox_m.w, o.bbox_m.d, yaw) });
   }
   const walls = allWalls.flatMap((w) => cutWall(w.start, w.end, w.thickness_m || 0.1, holes.get(w.wall_id)));
-  // 걸어 가면 문이 열린다: 열린 문짝도 얇은 벽처럼 부딪힌다 (문 뒤로는 못 지나간다)
+  // 연 문짝은 얇은 벽처럼 부딪히고(문 뒤로는 못 지나간다), 닫힌 문짝은 문 자리를 막는다. 어느 쪽이 켜질지는 setDoors가 정한다.
+  // setDoors 전에는 다 열린 셈: 길 찾기·들를 곳은 문을 열고 지나가는 길로 본다
   for (const d of doorLeaves(room, [...(ss.hidden_openings || []), ...swapped], ss.hidden_walls)) walls.push({ a: d.hinge, b: d.tip, t: LEAF_T_M, leaf: d.id });
+  const byId = new Map(standing.map((w) => [w.wall_id, w]));
+  for (const o of room.openings || []) {
+    const w = byId.get(o.wall_id);
+    if (!w || o.type !== "door" || shut.has(o.opening_id) || swapped.has(o.opening_id)) continue;
+    const dx = w.end[0] - w.start[0], dy = w.end[1] - w.start[1], L = Math.hypot(dx, dy) || 1;
+    const at = (m) => [w.start[0] + (dx * m) / L, w.start[1] + (dy * m) / L];
+    walls.push({ a: at(o.offset_m), b: at(o.offset_m + o.width_m), t: LEAF_T_M, shut: o.opening_id, off: true });
+  }
   const xs = standing.flatMap((w) => [w.start[0], w.end[0]]), ys = standing.flatMap((w) => [w.start[1], w.end[1]]);
   const bounds = xs.length ? [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] : [-5, -5, 5, 5];
   // 방이 여러 개여도 바깥벽을 한 바퀴 돈 외곽으로 집 밖에 나가지 않게 한다 (평면도·와이파이와 같은 규칙)
   // 스캔 바닥이 깔린 곳도 집 안이다: 벽을 다 못 찍어 테두리가 닫히지 않은 방(트인 통로 너머 거실)도 걸어 들어간다
   const floors = (room.floors?.length ? room.floors : room.floor ? [room.floor] : []).filter((r) => r?.length >= 3);
   return { walls, boxes, bounds, poly: roomOutline(standing), floors };
+}
+
+/** 걸어 보기에서 연 문(opening_id 모음)만 열고 나머지 문은 닫는다: 닫힌 문은 문 자리를 막고, 연 문은 문짝이 열린 자리에서 부딪힌다 */
+export function setDoors(world, open) {
+  for (const w of world.walls) {
+    if (w.leaf) w.off = !open.has(w.leaf);
+    else if (w.shut) w.off = open.has(w.shut);
+  }
+  return world;
 }
 
 function insidePoly([x, y], poly) {
@@ -234,7 +252,7 @@ export function isBlocked(p, world, r = RADIUS, minH = 0) {
   const [x0, y0, x1, y1] = world.bounds;
   if (p[0] < x0 || p[0] > x1 || p[1] < y0 || p[1] > y1) return true;
   if (world.poly && !insidePoly(p, world.poly) && !(world.floors || []).some((r) => insidePoly(p, r))) return true;
-  for (const w of world.walls) { const [past, side] = wallGap(p, w); if (Math.hypot(past, side) < r) return true; }
+  for (const w of world.walls) { if (w.off) continue; const [past, side] = wallGap(p, w); if (Math.hypot(past, side) < r) return true; }
   for (const b of world.boxes) if ((b.h ?? Infinity) >= minH && boxDist(p, b) < r) return true;
   return false;
 }
@@ -257,6 +275,7 @@ function pushOut(p, world) {
   for (let k = 0; k < 4; k++) {
     let moved = false;
     for (const w of world.walls) {
+      if (w.off) continue;
       const [past, side, v, [ux, uy]] = wallGap([x, y], w), sv = Math.sign(v);
       let nx, ny, dist, need;
       if (past) { // 벽 끝(문틀) 너머: 끝 면·모서리에서 몸 반지름
@@ -281,6 +300,9 @@ function pushOut(p, world) {
   }
   return isBlocked([x, y], world) ? null : [x, y];
 }
+
+/** p에 서 있을 수 있으면 그대로, 막혔으면(닫은 문이 몸에 걸림 등) 가장 가까이 비켜 선 자리. 비킬 수 없으면 null */
+export const freeSpot = (p, world) => (isBlocked(p, world) ? pushOut(p, world) : p);
 
 /** p에서 d만큼 걷는다. 벽·가구에 닿으면 멈춰 서지 않고 그 면을 따라 미끄러진다 (비스듬한 벽, 문틀 모서리도). 길면 잘게 나눈다. */
 export function step(p, d, world) {
@@ -344,6 +366,6 @@ export const clickLocks = (down, up, pointerType) => pointerType === "mouse" && 
 
 /** 걸어 보기 위쪽 안내 글 (짧게). locked = 마우스가 화면에 고정돼 움직이는 대로 둘러보는 중 */
 export function walkHint({ touch = false, locked = false } = {}) {
-  if (touch) return "화면을 끌어서 둘러봐요";
-  return locked ? "<b>W A S D</b> 걷기 · <b>Esc</b> 마우스 풀기" : "<b>화면 누르기</b> 마우스로 둘러보기 · <b>W A S D</b> 걷기";
+  if (touch) return "화면을 끌어서 둘러봐요 · 문을 누르면 열려요";
+  return locked ? "<b>W A S D</b> 걷기 · <b>클릭</b> 문 열고 닫기 · <b>Esc</b> 마우스 풀기" : "<b>화면 누르기</b> 마우스로 둘러보기 · <b>W A S D</b> 걷기 · 문을 누르면 열려요";
 }
