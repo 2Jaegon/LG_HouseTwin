@@ -780,7 +780,7 @@ html body .onb:not(.comparison-brief) .onb-card { border: 1px solid var(--line);
   .studio.wall-sel:has(#insp .hp-dock) .dock-name::before { content: "영역·설비"; }
   .studio:is(.alt-sel, .laundry-sel) .dock-name::before { content: "고른 제품"; }
   .studio.cab-sel .dock-name::before { content: "맞춤장"; }
-  .studio:has(#selList:not([hidden])) .dock-name::before { content: "여러 개 선택"; }
+  .studio:has(#selList:not([hidden])) .dock-name::before { content: "고른 물건 여러 개"; }
   .studio:has(#keysPop:not([hidden])) .dock-name::before { content: "조작키"; }
 
   /* 살아 보기 정보: 같은 왼쪽 칸. 접기는 원래 '정보 접기' 단추를 같은 자리 화살표로 */
@@ -915,7 +915,7 @@ html body .onb:not(.comparison-brief) .onb-card { border: 1px solid var(--line);
   .studio.app:is(.wall-sel, .alt-sel, .cab-sel, .laundry-sel) .side :is(.order-bar, #mapSlot, #suggSlot, #plBox, #chkBox) { display: none !important; }
   /* 다른 판이 있으면 살아 보기 정보는 잠깐 숨김 (같은 자리) */
   .studio.app:is(.wall-sel, .alt-sel, .cab-sel, .laundry-sel, :has(#selList:not([hidden]))) :is(#simctl, #simFold) { display: none !important; }
-  /* 3D를 볼 자리를 먼저: 스위치·보기 단추·작은 도면·도구줄은 숨긴다 (여러 개 선택은 도구줄로 끄니 남긴다) */
+  /* 3D를 볼 자리를 먼저: 스위치·보기 단추·작은 도면·도구줄은 숨긴다 (고른 것 목록은 남긴다) */
   .studio.app:not(.walking, .run-on):is(.wall-sel, .alt-sel, .cab-sel, .laundry-sel, :has(#simctl:not(:empty), #selList:not([hidden]))) :is(.view-stack, .minimap, .fit-badge) { display: none !important; }
   .studio.app:not(.walking, .run-on):is(.wall-sel, .alt-sel, .cab-sel, .laundry-sel) .stage > .toolbar { display: none; }
   .studio.app:not(.walking, .run-on):is(.wall-sel, .alt-sel, .cab-sel, .laundry-sel, :has(#selList:not([hidden]))) .sim-switches { display: none !important; }
@@ -975,7 +975,7 @@ html body .onb:not(.comparison-brief) .onb-card { border: 1px solid var(--line);
 .studio.app.wall-sel:has(#insp .hp-dock) .dock-name::before { content: "영역·설비"; }
 .studio.app:is(.alt-sel, .laundry-sel) .dock-name::before { content: "고른 제품"; }
 .studio.app.cab-sel .dock-name::before { content: "맞춤장"; }
-.studio.app:has(#selList:not([hidden])) .dock-name::before { content: "여러 개 선택"; }
+.studio.app:has(#selList:not([hidden])) .dock-name::before { content: "고른 물건 여러 개"; }
 @media (max-width: 900px) { .studio.run-on:not(.hd-on) .stage > :is(.toolbar, .live-bar) { display: none !important; } }
 
 /* 우리 집 정보: 가운데 뜬 창(어두운 막) 대신 왼쪽 칸에 붙은 판. 3D(스캔한 우리 집)를 보면서 답한다 */
