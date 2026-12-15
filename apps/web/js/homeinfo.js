@@ -193,7 +193,7 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
   el.setAttribute("role", dock ? "region" : "dialog");
   el.setAttribute("aria-label", "영역·설비·기존 가전");
   if (!dock) document.body.append(el);
-  let home = null, zones = [], tool = "select", newStatus = "existing", sel = null, placing = null, drag = null;
+  let pinSaving = null, home = null, zones = [], tool = "select", newStatus = "existing", sel = null, placing = null, drag = null;
   let draft = [], newPurpose = "kitchen", filled = false, tidied = false, tab = "zone"; // tab: 영역·배수·급수·콘센트·기존 가전 중 지금 보는 것
   const WHERE = dock ? "3D 바닥" : "도면"; // 안내 글: 3D에 붙인 창은 바닥을 누른다
   let hist = [], zv = null, press = null; // 이 창에서 한 일(되돌리기용), 확대한 평면 viewBox (다시 그려도 유지)
@@ -568,14 +568,20 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
       await changed();
     }));
     const num = (v) => (v === "" ? null : parseFloat(v));
+    // 칸 저장은 칸을 벗어날 때 돈다. 높이를 넣고 바로 '지우기'를 누르면 저장 중에 지우게 되니, 지우기는 저장이 끝난 뒤 새 값으로 한다
+    const save = (body) => guard(async () => { const job = editPin(p, body()).then(changed); pinSaving = job.catch(() => {}); await job; });
     const h = q("#hpH");
-    if (h) h.onchange = guard(async () => { await editPin(p, { height_m: num(h.value) }); await changed(); });
+    if (h) h.onchange = save(() => ({ height_m: num(h.value) }));
     const r = q("#hpRoute");
-    if (r) r.onchange = guard(async () => { const v = num(r.value); await editPin(p, { route: v ? { length_m: v } : null }); await changed(); });
+    if (r) r.onchange = save(() => { const v = num(r.value); return { route: v ? { length_m: v } : null }; });
     const c = q("#hpConn");
-    if (c) c.onchange = guard(async () => { await editPin(p, { conn_checked: c.checked }); await changed(); });
+    if (c) c.onchange = save(() => ({ conn_checked: c.checked }));
     q("#hpRelocate")?.addEventListener("click", () => { tool = p.kind; newStatus = "candidate"; sel = { type: "relocate", from: p.pin_id, id: p.pin_id }; render(); toast(`옮길 자리를 ${WHERE}에서 눌러 주세요. 원래 자리는 그대로 남아요`); });
-    q("#hpDel")?.addEventListener("click", guard(async () => { await api(`/api/projects/${pid}/pins/${p.pin_id}`, withTok({ method: "DELETE" })); hist.push({ type: "pin", id: p.pin_id, make: pinBody(p) }); sel = null; await changed(); }));
+    q("#hpDel")?.addEventListener("click", guard(async () => {
+      await pinSaving;
+      const cur = home.pins.find((x) => x.pin_id === p.pin_id) || p;
+      await api(`/api/projects/${pid}/pins/${cur.pin_id}`, withTok({ method: "DELETE" })); hist.push({ type: "pin", id: cur.pin_id, make: pinBody(cur) }); sel = null; await changed();
+    }));
   };
 
   const wirePlan = (svg, pv) => {
