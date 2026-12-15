@@ -28,10 +28,8 @@ const check = (name, ok, info = "") => {
   await page.goto(BASE + "/#/");
   await page.setInputFiles("#file", path.join(ROOT, "data/samples/ugscan_2026-11-18.usdz"));
   await page.click("#go");
-  await page.waitForSelector(".hp-first", { timeout: 90000 }); // 만드는 중 영역·설비 찍기와 설문은 건너뛴다 (area_zones.js와 같게)
-  await page.click("#hpSkip");
-  await page.waitForSelector(".onb", { timeout: 30000 });
-  await page.click("#onbSkip");
+  await page.waitForSelector(".setup-guide", { timeout: 120000 }); // 만든 뒤 본 화면 안내는 닫는다 (12-15)
+  await page.click(".setup-guide [data-guide-close]");
   await page.waitForFunction(() => location.hash.startsWith("#/c/"), null, { timeout: 60000 });
   const pid = page.url().split("#/c/")[1].split("?")[0];
   await page.waitForSelector("#libTabs");

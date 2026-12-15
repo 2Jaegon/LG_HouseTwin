@@ -1,6 +1,6 @@
 // 겹친 영역 점검: 도면 방 이름으로 미리 채운 거실·주방 위에 거실을 새로 그리면, 새 거실이 그 자리를 차지하고
 // 기존 거실에 남은 곳은 '기타', 옆 주방은 겹친 곳만 내주고 주방 그대로 (영역이 겹쳐 남지 않는다). Ctrl+Z 한 번이면 원래 거실·주방으로 돌아온다.
-// 편집기 3D 오른쪽 '영역·설비' 창: 예전처럼 겹친 채 저장된 거실이 있으면 창을 열 때 나중에 그린 거실 기준으로 정리된다.
+// 편집기 위 '영역·설비'(2D 평면도 창): 예전처럼 겹친 채 저장된 거실이 있으면 창을 열 때 나중에 그린 거실 기준으로 정리된다.
 //   STORAGE_DIR=<빈 폴더> CATALOG_INCLUDE_DEMO=1 SHARE_GATE=0 DATABASE_URL= uv run python tests/e2e/area_zones_server.py 8097   (다른 창)
 //   node tests/e2e/zone_overlap.js http://127.0.0.1:8097 [스크린샷 폴더]
 // playwright가 없으면 playwright-core + CHROME_PATH(설치된 크롬)로 돈다.
@@ -57,8 +57,9 @@ async function check(req, pid, label, drawn, kitchen, others) {
     await page.goto(BASE + "/#/new", { waitUntil: "domcontentloaded" });
     await page.setInputFiles('[data-slot="plan"] input', PLAN);
     await page.click("#go");
-    await page.waitForSelector(".wc, .hp-first", { timeout: 90000 });
-    if (await page.locator(".wc").count()) await page.click("#wcDone");
+    await page.waitForSelector(".setup-guide", { timeout: 120000 }); // 만든 뒤 본 화면 안내에서 영역·설비를 연다 (12-15)
+    await page.waitForSelector(".mk", { state: "detached", timeout: 60000 });
+    await page.click('.setup-guide [data-guide-step="zone"]');
     await page.waitForSelector(".hp-first .hp-zone-btn", { timeout: 60000 });
     if (!pid) fail("집 번호를 못 찾았다");
     const before = await req(`/api/projects/${pid}/zones`);
@@ -80,7 +81,7 @@ async function check(req, pid, label, drawn, kitchen, others) {
     if (!same) fail("되돌리기로 원래 영역이 돌아와야 한다: " + undone.map((z) => z.name).join(", "));
     console.log("되돌린 뒤:", undone.map((z) => z.name).join(", "));
 
-    // 3D 편집기 오른쪽 창에서 같은 일
+    // 편집기 위 '영역·설비'(2D 평면도 창)를 열 때도 같은 정리
     await page.click("#hpDone").catch(() => {});
     await page.goto(`${BASE}/#/c/${pid}`, { waitUntil: "domcontentloaded" });
     await req(`/api/projects/${pid}/home/skip`, { method: "POST", body: "{}" });
@@ -92,10 +93,10 @@ async function check(req, pid, label, drawn, kitchen, others) {
     await req(`/api/projects/${pid}/zones`, { method: "POST", body: JSON.stringify({ purpose: "living", polygon_m: NEW_3D, name: "거실" }) });
     if (!overlaps(await req(`/api/projects/${pid}/zones`))) fail("시험 준비: 겹친 거실이 있어야 한다");
     await page.click("#pinBtn");
-    await page.waitForSelector(".hp-dock .hp-zone-btn", { timeout: 10000 });
-    await page.waitForFunction(() => [...document.querySelectorAll(".hp-dock .hp-zone-btn")].filter((b) => b.textContent.includes("기타")).length >= 2, null, { timeout: 10000 });
+    await page.waitForSelector(".hp .hp-zone-btn", { timeout: 10000 });
+    await page.waitForFunction(() => [...document.querySelectorAll(".hp .hp-zone-btn")].filter((b) => b.textContent.includes("기타")).length >= 2, null, { timeout: 10000 });
     await page.screenshot({ path: path.join(SHOTS, "overlap_2_3d.png") });
-    await check(req, pid, "3D 창을 열어 정리한 뒤", NEW_3D, 9, 2);
+    await check(req, pid, "편집기에서 창을 열어 정리한 뒤", NEW_3D, 9, 2);
     console.log("ok");
   } catch (e) {
     await page.screenshot({ path: path.join(SHOTS, "overlap_fail.png") }).catch(() => {});
