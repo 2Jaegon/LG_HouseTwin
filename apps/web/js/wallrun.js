@@ -530,8 +530,8 @@ export function openRunEditor(mount, ctx, start = {}) {
         ${isNew ? "" : `<div class="re-acts" role="group" aria-label="장 다루기"><button class="ghost small" data-act="snapl">왼쪽에 붙이기</button><button class="ghost small" data-act="snapr">오른쪽에 붙이기</button><button class="ghost small" data-act="front">옆 장과 앞면 맞추기</button><button class="ghost small danger" data-act="del">삭제</button></div>`}</div>
       ${isNew ? "" : `<div class="re-row"><span>위치</span>${posHtml(m.s_mm, "rePosSel")}</div>`}
       ${app}
-      <div class="re-row"><span>폭</span>${chips("w", opts.w, c.outer_mm.w)}${num("reW", c.outer_mm.w, "직접")}</div>
-      <div class="re-grid">${num("reH", c.outer_mm.h, "높이")}${num("reD", c.outer_mm.d, "깊이")}${hung ? num("reBase", c.base_mm, "바닥에서 밑면") : ""}</div>
+      ${opts.w?.length ? `<div class="re-row"><span>폭</span>${chips("w", opts.w, c.outer_mm.w)}${num("reW", c.outer_mm.w, "직접")}</div>` : ""}
+      <div class="re-grid re-dims">${opts.w?.length ? "" : num("reW", c.outer_mm.w, "폭")}${num("reH", c.outer_mm.h, "높이")}${num("reD", c.outer_mm.d, "깊이")}${hung ? num("reBase", c.base_mm, "바닥에서 밑면") : ""}</div>
       ${fillable ? `<label class="re-tog"><input type="checkbox" id="reFill" ${m.fill !== false ? "checked" : ""}> 천장까지 마감 <small>${esc(fillNote)}</small></label>` : ""}
       <div class="re-grid">${styles}${profile}${hinge}${glass}${mouldedHandles}</div>
       <div class="re-fin"><div class="seg2 re-finpart" role="group" aria-label="색 입힐 곳">${[["front", "도어"], ["body", "몸통"]].map(([k, v]) => `<button data-finpart="${k}" class="${finPart === k ? "on" : ""}" aria-pressed="${finPart === k}">${v}</button>`).join("")}</div>

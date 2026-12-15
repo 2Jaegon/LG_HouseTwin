@@ -206,7 +206,7 @@ export function mountDoors(ctx) {
       <label><input type="checkbox" data-pk="services_ok" ${pk.services_ok ? "checked" : ""}> 벽 속 배관·전선이 없음을 확인했어요</label>
       <label>확인한 사람 <select data-pk="by"><option value="">고르기</option>${Object.entries(BY_KO).map(([k, t]) => `<option value="${k}" ${pk.by === k ? "selected" : ""}>${t}</option>`).join("")}</select></label>
       <label>확인 근거 <input type="text" data-pk="evidence" maxlength="500" placeholder="실측 기록·확인한 날짜 등" value="${esc(pk.evidence || '')}"></label>
-      <p class="dr-note">스캔한 벽 두께로 벽 속 공간을 짐작하지 않아요. 다 채우기 전에는 '설치 보류'예요.</p></div>` : "";
+      <p class="dr-note">스캔한 벽 두께로 벽 속 공간을 짐작하지 않아요. 다 채우기 전에는 길이·폭은 안 보고 열어 보기만 해요.</p></div>` : "";
     const sliderHtml = lim > 0 ? `<div class="dr-slider"><div class="dr-row"><span class="lab">열림</span>${seg("stop", "", [["0", "닫힘"], ["mid", "중간"], ["max", `최대 ${lim} ${unit}`]])}</div>
       <input type="range" id="drState" min="0" max="${lim}" step="${unit === "°" ? 0.1 : 1}" value="${v}" aria-label="열림 상태">
       <span class="dr-val" id="drVal">${valText(res, v)}</span></div>` : "";
@@ -254,7 +254,7 @@ export function mountDoors(ctx) {
       if (k === "op") set({ operation: v, hinge: v === "swing" ? draft.hinge || "start" : null, open_to: v === "swing" ? null : draft.open_to || "end", state: 0 });
       else if (k === "stop") {
         const L = res.limit, to = v === "0" ? 0 : v === "max" ? L : res.unit === "deg" ? Math.floor(L * 5) / 10 : Math.floor(L / 2);
-        draft = { ...draft, state: to };
+        draft = { ...draft, state: to, auto: false };
         ctx.draw(); ctx.renderInspector();
       } else set({ [k]: v, state: 0 });
     })));
@@ -266,7 +266,7 @@ export function mountDoors(ctx) {
     if (evidence) { evidence.onchange=()=>set({operation_evidence:evidence.value.trim()}); evidence.onkeydown=e=>e.stopPropagation(); }
     const sl = box.querySelector("#drState");
     if (sl) {
-      sl.oninput = () => { draft = { ...draft, state: Number(sl.value) }; box.querySelector("#drVal").textContent = valText(res, Number(sl.value)); sync(); };
+      sl.oninput = () => { draft = { ...draft, state: Number(sl.value), auto: false }; box.querySelector("#drVal").textContent = valText(res, Number(sl.value)); sync(); };
       sl.onchange = () => { ctx.draw(); };
       sl.onkeydown = (e) => e.stopPropagation();
     }

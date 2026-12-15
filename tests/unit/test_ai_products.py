@@ -29,8 +29,8 @@ def test_rules_units_cm_and_m_become_mm():
 
 def test_rules_price_forms():
     assert rule_based_products("200만원대 세탁기").price_min == 2_000_000
-    assert rule_based_products("200만원대 세탁기").price_max == 3_000_000
-    assert rule_based_products("150만 원 넘는 건조기").price_min == 1_500_000
+    assert rule_based_products("200만원대 세탁기").price_max == 2_999_999
+    assert rule_based_products("150만 원 넘는 건조기").price_min == 1_500_001
     assert rule_based_products("냉장고 예산 250만원").price_max == 2_500_000
 
 

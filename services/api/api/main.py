@@ -703,7 +703,10 @@ def get_version(pid: str, s: Service = S):
 
 @app.get("/api/projects/{pid}/room")
 def get_room(pid: str, s: Service = S):
-    return s.get_room(pid).model_dump()
+    room = s.get_room(pid).model_dump()
+    # 붙박이장 앞면은 문·트인 곳이 아니다: 웹은 이 목록으로 벽 고치기·문 달기·걸어 보기를 하니 뺀다 (3D 벽 구멍은 glb에 그대로)
+    room["openings"] = [o for o in room["openings"] if not o.get("closet")]
+    return room
 
 
 @app.put("/api/projects/{pid}/walls/{wid}/measured")
@@ -1035,6 +1038,20 @@ def auto_place(pid: str, body: AutoPlaceIn, s: Service = S):
 def auto_spot(pid: str, body: AutoPlaceIn, s: Service = S):
     """배치하기 미리 보기 자리: auto-place가 놓을 자리를 저장 없이."""
     return s.auto_spot(pid, body.sku, body.size_m)
+
+
+class AlignSpotIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    sku: str
+    center_xz: list[float] = Field(min_length=2, max_length=2)
+    yaw_rad: float
+    size_m: Optional[list[float]] = Field(None, min_length=3, max_length=3, description="꾸미기 가구 크기 (m, 폭·높이·깊이)")
+
+
+@app.post("/api/projects/{pid}/align-spot")
+def align_spot(pid: str, body: AlignSpotIn, s: Service = S):
+    """배치 미리보기의 '벽에 붙이기': 놓인 제품의 벽에 붙이기와 같은 자리를 저장 없이."""
+    return s.align_spot(pid, body.sku, body.center_xz, body.yaw_rad, body.size_m)
 
 
 @app.post("/api/projects/{pid}/placements/{plid}/copy")

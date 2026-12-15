@@ -7,7 +7,7 @@ import * as THREE from '../../apps/web/vendor/three/three.module.min.js';
 // 벽 고치기에서 벽 하나를 누르면 그 벽만 잡혀야 한다 (지예: 다른 벽까지 같이 잡힌다).
 // 같은 줄로 이어진 벽 전체를 잡는 것은 맞춤가구 벽 고르기("hover")에서만.
 const source=await readFile(new URL('../../apps/web/js/viewer.js',import.meta.url),'utf8');
-const remodel=await readFile(new URL('../../apps/web/js/remodel.js',import.meta.url),'utf8');
+const remodel=(await readFile(new URL('../../apps/web/js/remodel.js',import.meta.url),'utf8')).replace(/\r\n/g,'\n'); // Windows 작업 폴더의 CRLF로 글자 수가 달라지지 않게
 function method(name,env){
   const start=source.indexOf(`    ${name}(`);assert.ok(start>=0,name+' method');
   const end=source.indexOf('\n    },',start);assert.ok(end>=0);
@@ -44,5 +44,6 @@ test('벽 고치기("one")의 고른 벽 표시는 그 벽 길이만큼',()=>{
 });
 test('벽 고치기는 이어진 벽 전체가 아니라 벽 하나로 고른다',()=>{
   const i=remodel.indexOf('  moveWallHandlers = {');assert.ok(i>=0);
-  assert.match(remodel.slice(i,i+800),/viewer\.setWallPick\(!!on, "one"\)/);
+  const j=remodel.indexOf('    pick: (id, opId) =>',i);assert.ok(j>i); // set 안에서 (글자 수 대신 다음 처리기 앞까지)
+  assert.match(remodel.slice(i,j),/viewer\.setWallPick\(!!on, "one"\)/);
 });

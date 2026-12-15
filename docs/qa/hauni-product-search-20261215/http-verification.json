@@ -1,0 +1,302 @@
+{
+  "sentences": 50,
+  "http_200": 50,
+  "reader_engines": [
+    "rules"
+  ],
+  "reader_calls": 47,
+  "target_cases": 10,
+  "returned_products": 28,
+  "unique_skus": 22,
+  "all_match_previous": true,
+  "code_hashes": {
+    "services/core/core/ai_life.py": "a2b6b173d3fae6fd2c0ca16b5b5a7ce20b402e60a5301a6a0a69d9c3ca91f92f",
+    "services/core/core/ai_products.py": "ba97607d1eb5db0f558e61e56bc83dbb5e84bce35c1f5ff4e1f4b62333db1ef0",
+    "services/core/core/hauni_intent.py": "d6aaec9eb67d0aa46f126f061a8984bc9252d2fffe5ac8dd745df76ecd5563e8",
+    "services/core/core/service_combos.py": "74fc7f82c1cdeb1a357c6d315a48b3542eb13a78b5aca972f02bc073956648df",
+    "services/recommender/recommender/finder.py": "0411ecf20fb2e6b802f3a238a58ca9dadb66ac7fea8847256a8269cd79de1446",
+    "services/api/api/main.py": "8db2c109c4674a3830a29232d68180cbb2194d2f65fe757af99e78e1e7e68f20",
+    "services/core/core/service.py": "327cd8191c8b7460c6db718fb0996058514defe4426ac8b89fb4d1043e510063",
+    "services/recommender/recommender/pose.py": "55441639ee1407c5c157e5913afaa1a8932fc5c41cf29a01333e9c779690113a"
+  },
+  "cases": [
+    {
+      "id": "N02",
+      "text": "300만 원 이하 냉장고 보여 줘",
+      "eligible_skus": 75,
+      "returned_skus": [
+        "M616GBB0M1",
+        "X323MEF",
+        "X324GB7"
+      ],
+      "same_as_previous": true,
+      "conditions": {
+        "category": "refrigerator",
+        "zone": null,
+        "install": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "color": null,
+        "price_min": null,
+        "price_max": 3000000,
+        "space_w": null,
+        "space_h": null,
+        "space_d": null,
+        "fits_only": false,
+        "sort": "recommended",
+        "limit": 5,
+        "screen_inches": null
+      }
+    },
+    {
+      "id": "N03",
+      "text": "베이지색 김치냉장고 있어?",
+      "eligible_skus": 24,
+      "returned_skus": [
+        "Z386GBB281",
+        "Z386MEE221",
+        "Z484GBB172"
+      ],
+      "same_as_previous": true,
+      "conditions": {
+        "category": "kimchi_refrigerator",
+        "zone": null,
+        "install": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "color": "베이지",
+        "price_min": null,
+        "price_max": null,
+        "space_w": null,
+        "space_h": null,
+        "space_d": null,
+        "fits_only": false,
+        "sort": "recommended",
+        "limit": 5,
+        "screen_inches": null
+      }
+    },
+    {
+      "id": "N20",
+      "text": "65인치 TV 추천해 줘",
+      "eligible_skus": 10,
+      "returned_skus": [
+        "OLED65C5ENA",
+        "65QNED65BBA",
+        "65QNED65BNA"
+      ],
+      "same_as_previous": true,
+      "conditions": {
+        "category": "tv",
+        "zone": null,
+        "install": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "color": null,
+        "price_min": null,
+        "price_max": null,
+        "space_w": null,
+        "space_h": null,
+        "space_d": null,
+        "fits_only": false,
+        "sort": "recommended",
+        "limit": 5,
+        "screen_inches": 65
+      }
+    },
+    {
+      "id": "N25",
+      "text": "깊이 70cm 안에 들어가는 김치냉장고",
+      "eligible_skus": 36,
+      "returned_skus": [
+        "Z386GBB281",
+        "Z386MEE221",
+        "Z386SLL281"
+      ],
+      "same_as_previous": true,
+      "conditions": {
+        "category": "kimchi_refrigerator",
+        "zone": null,
+        "install": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "color": null,
+        "price_min": null,
+        "price_max": null,
+        "space_w": null,
+        "space_h": null,
+        "space_d": 700,
+        "fits_only": true,
+        "sort": "recommended",
+        "limit": 5,
+        "screen_inches": null
+      }
+    },
+    {
+      "id": "N29",
+      "text": "일반형 냉장고 400만 원 이하",
+      "eligible_skus": 49,
+      "returned_skus": [
+        "S834MEE111",
+        "T873MEE111",
+        "S836MEE022"
+      ],
+      "same_as_previous": true,
+      "conditions": {
+        "category": "refrigerator",
+        "zone": null,
+        "install": "freestanding",
+        "capacity_min": null,
+        "capacity_max": null,
+        "color": null,
+        "price_min": null,
+        "price_max": 4000000,
+        "space_w": null,
+        "space_h": null,
+        "space_d": null,
+        "fits_only": false,
+        "sort": "recommended",
+        "limit": 5,
+        "screen_inches": null
+      }
+    },
+    {
+      "id": "N32",
+      "text": "800L 이상 화이트 냉장고",
+      "eligible_skus": 1,
+      "returned_skus": [
+        "T876MQQ1H1"
+      ],
+      "same_as_previous": true,
+      "conditions": {
+        "category": "refrigerator",
+        "zone": null,
+        "install": null,
+        "capacity_min": 800,
+        "capacity_max": null,
+        "color": "화이트",
+        "price_min": null,
+        "price_max": null,
+        "space_w": null,
+        "space_h": null,
+        "space_d": null,
+        "fits_only": false,
+        "sort": "recommended",
+        "limit": 5,
+        "screen_inches": null
+      }
+    },
+    {
+      "id": "N35",
+      "text": "150만 원부터 250만 원까지 식기세척기",
+      "eligible_skus": 12,
+      "returned_skus": [
+        "DUE6BGE",
+        "DUE6BGL1E",
+        "DUE5BGE"
+      ],
+      "same_as_previous": true,
+      "conditions": {
+        "category": "dishwasher",
+        "zone": null,
+        "install": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "color": null,
+        "price_min": 1500000,
+        "price_max": 2500000,
+        "space_w": null,
+        "space_h": null,
+        "space_d": null,
+        "fits_only": false,
+        "sort": "recommended",
+        "limit": 5,
+        "screen_inches": null
+      }
+    },
+    {
+      "id": "E02",
+      "text": "200만원대 식기세척기",
+      "eligible_skus": 6,
+      "returned_skus": [
+        "DUE6BGE",
+        "DEE6BGE",
+        "DUE6BG"
+      ],
+      "same_as_previous": true,
+      "conditions": {
+        "category": "dishwasher",
+        "zone": null,
+        "install": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "color": null,
+        "price_min": 2000000,
+        "price_max": 2999999,
+        "space_w": null,
+        "space_h": null,
+        "space_d": null,
+        "fits_only": false,
+        "sort": "recommended",
+        "limit": 5,
+        "screen_inches": null
+      }
+    },
+    {
+      "id": "E04",
+      "text": "김치는 안 먹어서 김치냉장고 말고 그냥 냉장고",
+      "eligible_skus": 101,
+      "returned_skus": [
+        "G646GBB031",
+        "G646MEE021",
+        "G646SVV031"
+      ],
+      "same_as_previous": true,
+      "conditions": {
+        "category": "refrigerator",
+        "zone": null,
+        "install": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "color": null,
+        "price_min": null,
+        "price_max": null,
+        "space_w": null,
+        "space_h": null,
+        "space_d": null,
+        "fits_only": false,
+        "sort": "recommended",
+        "limit": 5,
+        "screen_inches": null
+      }
+    },
+    {
+      "id": "E06",
+      "text": "김냉 베이지로",
+      "eligible_skus": 24,
+      "returned_skus": [
+        "Z386GBB281",
+        "Z386MEE221",
+        "Z484GBB172"
+      ],
+      "same_as_previous": true,
+      "conditions": {
+        "category": "kimchi_refrigerator",
+        "zone": null,
+        "install": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "color": "베이지",
+        "price_min": null,
+        "price_max": null,
+        "space_w": null,
+        "space_h": null,
+        "space_d": null,
+        "fits_only": false,
+        "sort": "recommended",
+        "limit": 5,
+        "screen_inches": null
+      }
+    }
+  ]
+}

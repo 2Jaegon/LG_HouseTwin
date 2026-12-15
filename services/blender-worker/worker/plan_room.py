@@ -253,7 +253,7 @@ def room_from_plan(plan: PlanRead) -> Room:
         elif kind == "window" and (o.leaves or 0) >= 2:
             two_leaf.add(oid)
         openings.append(Opening(opening_id=oid, type=kind, wall_id=wall_id,
-                                offset_m=round(offset, 3), width_m=round(width, 3), **dims, **swing))
+                                offset_m=round(offset, 3), width_m=round(width, 3), closet=o.closet, **dims, **swing))
     boxes = {k: [(m(min(s.x1, s.x2), x0), m(min(s.y1, s.y2), y0), m(max(s.x1, s.x2), x0), m(max(s.y1, s.y2), y0))
                  for s in plan.symbols if s.kind == k] for k in ("bathtub", "bowl", "closet", "counter", "stove", "sink")}
     fronts = [out[[w.wall_id for w in out].index(o.wall_id)] for o in openings if o.type == "opening"]

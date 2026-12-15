@@ -61,6 +61,9 @@ class Opening(_Strict):
     operation: Literal["swing", "sliding"] = "swing"
     # 창 종류 (편집기에서 고른 것): fixed 고정창·통창, sliding2 미닫이 2짝, sliding4 미닫이 4짝. None이면 크기로 고른다 (room3d.js openingLook)
     style: Optional[Literal["fixed", "sliding2", "sliding4"]] = None
+    # 붙박이장 앞면 (type="opening"): 벽만 뚫어 뒤 수납장이 보이게 한다. 문·트인 곳이 아니라 가구 자리라
+    # 화면에 주는 문·창 목록에서 빼고(api get_room·wall_check), 문을 달지 않는다 (지예 2026-12-15)
+    closet: bool = False
 
 
 class Beam(_Strict):

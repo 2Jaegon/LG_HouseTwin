@@ -1444,8 +1444,8 @@ export function makeViewer(el, handlers = {}) {
     const targets = [...products.children,lightingLayer.group,curtainLayer.group,openingDoors.group,...(catalogPreview?[ghost]:[])];
     if (routerG.visible) targets.push(routerG);
     if (model) model.traverse((o) => { if (o.isMesh && o.userData?.kind === "object" && o.visible) targets.push(o); });
-    // 스캔한 문·창도 눌러서 고른다 (폭 바꾸기). 원래 상자는 안 보이지만 고르는 데 쓴다
-    if (model && !wallPick) model.traverse((o) => { if (o.isMesh && o.visible && !o.userData.shared && !o.userData.replaced && ['door','window','opening'].includes(o.userData?.kind)) targets.push(o); });
+    // 스캔한 문·창도 눌러서 고른다 (폭 바꾸기). 원래 상자는 안 보이지만 고르는 데 쓴다. 붙박이장 앞면은 문이 아니라 뒤 수납장이 잡히게 뺀다
+    if (model && !wallPick) model.traverse((o) => { if (o.isMesh && o.visible && !o.userData.shared && !o.userData.replaced && !o.userData.closet && ['door','window','opening'].includes(o.userData?.kind)) targets.push(o); });
     if (wallPick && model) {
       // 벽 철거 고르기: 벽만 맞힌다. 문·창·트인 곳 구멍을 눌러도 그 벽, 문·창 상자는 handlers.openingWall로 그 벽 (room3d.wallUnderRay)
       const at = {}, name = wallUnderRay(model, ray.ray, handlers.openingWall, at)?.name;
@@ -1889,8 +1889,9 @@ export function makeViewer(el, handlers = {}) {
       if(catalogDrag.moved){
         const base=catalogPreview.base_m || 0,p=planePoint(e,base);
         if(p){
-          const wanted=[p[0]+catalogDrag.grab[0],p[1]+catalogDrag.grab[1]],yaw=catalogPreview.pose.yaw_rad;
-          const target=e.altKey?wanted:handlers.previewSnap?.(wanted,yaw) || wanted;
+          const wanted=[p[0]+catalogDrag.grab[0],p[1]+catalogDrag.grab[1]];
+          const sn=e.altKey?null:handlers.previewSnap?.(wanted,catalogPreview.pose.yaw_rad); // 벽에 붙는 자리는 방향도 준다 (등이 벽)
+          const target=sn?.xz || wanted,yaw=sn?.yaw ?? catalogPreview.pose.yaw_rad;
           const at=handlers.previewBlock?.(catalogPreview.pose.center_xz,target,yaw,base) || target;
           handlers.onPreviewMove?.({center_xz:at,yaw_rad:yaw,base_m:base},wanted);
         }
