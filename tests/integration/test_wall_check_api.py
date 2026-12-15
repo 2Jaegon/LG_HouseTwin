@@ -373,3 +373,10 @@ def test_check_gives_heights_and_window_kinds_for_the_expand_tool(client):
     assert w["height_m"] == pytest.approx(1.2)
     o = next(x for x in data["openings"] if x["id"] == win.json()["opening_id"])
     assert (o["height_m"], o["sill_m"], o["style"]) == (pytest.approx(0.6), pytest.approx(0.3), "fixed")
+
+
+def test_making_a_plan_home_readies_the_wall_check_picture(client, tmp_path):
+    # 새 집에서 '벽 수정'을 처음 열면 도면 그림의 벽 줄 찾기·늘인 그림 만들기를 그때 해서 운영 서버에서 4~5초 걸렸다.
+    # 3D를 만드는 동안(어차피 기다리는 화면) 미리 만들어 둔다
+    pid = _plan_home(client, _drawing())["project_id"]
+    assert list((tmp_path / "projects" / pid / "plan").glob("floorplan_fit_*.png"))
