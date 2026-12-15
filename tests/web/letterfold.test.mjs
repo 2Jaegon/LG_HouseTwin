@@ -2,7 +2,7 @@
 // (apps/web/js/letterfold.js, apps/web/js/makescene.js) 실행: node --test tests/web/*.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
-import { planeMatrix, landingMatrix, apply } from "../../apps/web/js/letterfold.js";
+import { planeMatrix, landingMatrix, apply, stopAnimations } from "../../apps/web/js/letterfold.js";
 import { UNFOLD_SEC, unfoldAt, letterCorners, sceneProgress } from "../../apps/web/js/makescene.js";
 
 const near = (a, b, msg) => assert.ok(Math.abs(a - b) < 1e-6, `${msg}: ${a} != ${b}`);
@@ -79,4 +79,14 @@ test("편지 겉면 로고는 내려앉는 순간 작업대 그림 속 로고와
     nearPt(apply(m, [x0 + COVER.w * W, y0]), toScreen(iso.tr), `${W} 오른쪽 위`);
     nearPt(apply(m, [x0, y0 + COVER.h * third]), toScreen(iso.bl), `${W} 왼쪽 아래`);
   }
+});
+
+test("접는 화면을 치울 때 끝없이 도는 CSS 애니메이션이 있어도 멈추지 않는다", () => {
+  // 탭이 뒤에 있으면 접기가 안 끝난 채로 치우게 된다. 그때 복사해 둔 화면의 하우니 얼굴(끝없는 애니메이션)에
+  // finish()를 부르면 오류가 나서 만드는 중 화면이 영영 안 닫혔다
+  const done = [];
+  const endless = { finish() { throw new Error("Cannot finish Animation with an infinite target effect end."); }, cancel() { done.push("endless"); } };
+  const fold = { finish() { done.push("fold"); }, cancel() { done.push("fold"); } };
+  assert.doesNotThrow(() => stopAnimations([fold, endless]));
+  assert.deepEqual(done.sort(), ["endless", "fold"]);
 });

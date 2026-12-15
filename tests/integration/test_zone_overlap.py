@@ -182,3 +182,14 @@ def test_tidy_and_undo_clip_routes(env):
             assert p.status_code == 200, p.text
     finally:
         main.app.dependency_overrides.clear()
+
+
+def test_tidy_reads_the_zones_once_not_once_per_pair(env):
+    # 영역·설비 창을 열 때마다 부른다. 영역마다 앞 영역을 다시 하나씩 읽어 운영 DB(원격)에서 2초씩 걸렸다
+    svc, pid = env
+    for i in range(8):
+        svc.create_zone(pid, "room", box(i, 0, i + 1, 1), name=f"방 {i}")
+    real, n = svc.db.get, []
+    svc.db.get = lambda kind, *a, **k: (n.append(kind) if kind == "zone" else None) or real(kind, *a, **k)
+    svc.tidy_zone_overlaps(pid)
+    assert n.count("zone") <= 2

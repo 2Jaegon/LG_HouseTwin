@@ -268,6 +268,27 @@ def test_suggest_returns_products_that_fit_this_home(c, pid):
     assert c.post(f"/api/projects/{pid}/suggest", json={"skus": ["x"] * 61}).status_code == 422
 
 
+def test_suggest_stops_once_enough_products_fit(c, pid, monkeypatch):
+    # 자리 찾기는 제품마다 몇 초씩 걸려 서버를 붙잡는다 (편집기를 열 때마다 30개 → 30~40초, 그동안 다른 요청이 다 밀림).
+    # 적합이 limit개 모이면 뒤 제품은 더 좋을 수 없으니 그만 본다
+    from types import SimpleNamespace
+
+    from core import service as svc_mod
+    from recommender.fit import Verdict
+
+    calls = []
+
+    def fake(room, prod, *a, **k):
+        calls.append(prod.sku)
+        return SimpleNamespace(verdict=Verdict.FIT, pose=SimpleNamespace(wall_id="w1"))
+
+    monkeypatch.setattr(svc_mod, "find_spot", fake)
+    skus = ["G646GBB031", "G646SVV031", "G646MEE021", "M616GBB0M1", "D646GBB041"]
+    items = c.post(f"/api/projects/{pid}/suggest", json={"skus": skus, "limit": 2}).json()["items"]
+    assert [x["sku"] for x in items] == skus[:2]
+    assert calls == skus[:2]
+
+
 def test_auto_align_goes_to_the_nearest_wall_not_a_far_one(c, pid):
     import math
     c.put(f"/api/projects/{pid}/objects/hidden", json={"hidden": True})

@@ -4,7 +4,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "../vendor/meshopt/meshopt_decoder.module.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { clickLocks, lookRadPerPx, walkHint } from "./walk.js";
+import { clickLocks, freeSpot, isClick, lookRadPerPx, setDoors, walkHint } from "./walk.js";
 import { wantVelocity, ease, isMoving } from "./camkeys.js";
 import { PointerLockControls } from "three/addons/controls/PointerLockControls.js";
 import { EYE_H, RUN, WALK, easeVel, isBlocked, moveVector, spawnPoint, step } from "./walk.js";
@@ -14,6 +14,7 @@ import { wallFade } from "./cutaway.js";
 import { selectableWallChains } from "./wallspan.js";
 import { pointerAngle, turnTo, snapTurn, degLabel } from "./rotring.js";
 import { reachOf, HANDLE_OUT_M } from "./stretch.js";
+import { alongWallMm } from "./wallsection.js";
 import { DOOR_BACK_M } from "./slot.js";
 import { onPlane, grabOffset } from "./surfmove.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
@@ -637,22 +638,61 @@ export function makeViewer(el, handlers = {}) {
     if (g.s >= g.len && Math.abs(off) < 0.03 && Math.abs(g.pitch - euler.x) < 0.03) { walk.glide = null; g.done?.(); }
   };
   const LOOK_TAU = 0.045; // 끌어서 둘러볼 때 화면이 따라오는 시간(초)
-  // 걸어 보기에서 방문 가까이 가면 문이 스르르 열리고, 멀어지면 닫힌다 (문짝 자리는 walk.js doorLeaves와 같다)
-  const DOOR_NEAR_M = 1.8, DOOR_FAR_M = 2.6, DOOR_SWING_S = 0.25;
+  // 걸어 보기에서 방문은 눌러야 열리고 다시 누르면 닫힌다 (지예 2026-12-15). 문짝 자리는 walk.js doorLeaves와 같다.
+  // 데려다주기(들를 곳·작은 도면)만 지나는 길의 문을 가까이 가면 열어 둔다: 길 찾기는 문을 열고 지나가는 길로 본다
+  const DOOR_NEAR_M = 1.2, DOOR_SWING_S = 0.25, DOOR_REACH_M = 4;
   let doorsBusy = false; // 문짝이 움직이는 중: 그림자도 같이 다시 그린다
+  const doorId = (d) => d.opening?.name;
+  /** 문 하나를 열거나 닫는다. 닫힌 문이 몸에 걸리면 비켜 서고, 비킬 수 없으면 그대로 둔다. 바꿨으면 true */
+  const setDoorOpen = (id, open) => {
+    if (!walk || !id || walk.open.has(id) === open) return false;
+    walk.open[open ? "add" : "delete"](id);
+    setDoors(walk.world, walk.open);
+    if (walk.glide) { wake(); return true; } // 데려다주는 길은 부딪힘 없이 간다
+    const p = freeSpot([cam.position.x, cam.position.z], walk.world);
+    if (!p) { walk.open[open ? "delete" : "add"](id); setDoors(walk.world, walk.open); return false; }
+    cam.position.set(p[0], EYE_H, p[1]);
+    wake();
+    return true;
+  };
   const swingDoors = (dt, on) => {
     doorsBusy = false;
     for (const d of model?.userData.doors || []) {
       if (d.opening?.userData.replaced) continue; // 새로 단 문으로 바뀐 원래 문: 안 그리니 열지도 않는다
-      const far = Math.hypot(cam.position.x - d.mid[0], cam.position.z - d.mid[1]);
-      d.want = !on ? 0 : far < DOOR_NEAR_M ? 1 : far > DOOR_FAR_M ? 0 : d.want ?? 0;
+      const id = doorId(d);
+      if (on && walk.glide && !walk.open.has(id) && Math.hypot(cam.position.x - d.mid[0], cam.position.z - d.mid[1]) < DOOR_NEAR_M) setDoorOpen(id, true);
+      d.want = on && walk.open.has(id) ? 1 : 0;
       if (dt != null && Math.abs(d.want - d.open) < 1e-3) { if (d.open === d.want) continue; d.open = d.want; }
       else d.open += (d.want - d.open) * (dt == null ? 1 : Math.min(1, dt / DOOR_SWING_S));
       if (d.slide) d.pivot.position.x = d.x0 - d.slide * d.open; // 미닫이: 돌지 않고 벽 줄을 따라 제 끝 쪽으로
       else d.pivot.rotation.y = (-Math.PI / 2) * d.open;
+      openingDoors.walkOpen(id, d.open); // 문 디자인으로 단 문도 같이 연다
       doorsBusy = true;
     }
   };
+  const doorRay = new THREE.Raycaster(), doorHits = [];
+  /** 화면 (x, y)(없으면 가운데 십자)에 보이는 가장 가까운 문의 opening_id. 손 닿는 거리(DOOR_REACH_M) 안, 벽·가구 뒤는 안 된다 */
+  const doorAt = (x, y) => {
+    if (!walk || !model) return null;
+    const r = renderer.domElement.getBoundingClientRect();
+    doorRay.setFromCamera(new THREE.Vector2(x == null ? 0 : ((x - r.left) / r.width) * 2 - 1, y == null ? 0 : -((y - r.top) / r.height) * 2 + 1), cam);
+    doorRay.far = DOOR_REACH_M;
+    const shown = (o) => { for (let n = o; n; n = n.parent) if (!n.visible) return false; return true; };
+    const hits = doorRay.intersectObjects([model, products, openingDoors.group], true).filter((h) => h.object.isMesh && shown(h.object)
+      && ([].concat(h.object.material).some((m) => m?.visible !== false) || h.object.userData?.kind === "door"));
+    doorHits.length = 0; // 문짝은 고르기에서 빠져 있어(raycast 끔) 여기서만 직접 맞혀 본다
+    for (const d of model.userData.doors) if (shown(d.pivot)) d.pivot.traverse((m) => {
+      if (!m.isMesh) return;
+      const n = doorHits.length;
+      THREE.Mesh.prototype.raycast.call(m, doorRay, doorHits);
+      for (let i = n; i < doorHits.length; i++) doorHits[i].door = doorId(d);
+    });
+    const h = [...hits, ...doorHits].sort((a, b) => a.distance - b.distance)[0];
+    if (!h) return null;
+    const id = h.door || openingDoors.openingOf(h.object) || (h.object.userData?.kind === "door" ? h.object.name : null);
+    return id && walk.world.walls.some((w) => w.shut === id) ? id : null; // 닫을 수 있는 문만 (트인 곳·꾸미기로 단 문은 늘 열려 있다)
+  };
+  const toggleDoorAt = (x, y) => { const id = doorAt(x, y); return !!id && setDoorOpen(id, !walk.open.has(id)); };
   const walkTick = (dt) => {
     swingDoors(dt, true);
     if (walk.glide) { walk.vel = [0, 0]; walk.lookPend = [0, 0]; glideTick(dt); return; }
@@ -761,7 +801,7 @@ export function makeViewer(el, handlers = {}) {
   const edgePanTick = (dt) => {
     if (!edgePan.active()) return false;
     const moving = (held?.byDrag && !held.dropping) || dragging?.moved || externalEdgeDrag;
-    if (!alive || walk || !moving || rotKey || ringDrag || stretchDrag || lightDrag || wallDrag || markDrag || opDrag) { stopEdgePan(); return false; }
+    if (!alive || walk || !moving || rotKey || ringDrag || stretchDrag || edgeDrag || lightDrag || wallDrag || markDrag || opDrag) { stopEdgePan(); return false; }
     if (!edgePointer) return false;
     const full = renderer.domElement.getBoundingClientRect(), viewport = handlers.editorViewport?.(full) || {};
     const usable = viewport.rect || viewport.usableRect || (viewport.left != null ? viewport : full);
@@ -1408,8 +1448,9 @@ export function makeViewer(el, handlers = {}) {
     if (model && !wallPick) model.traverse((o) => { if (o.isMesh && o.visible && !o.userData.shared && !o.userData.replaced && ['door','window','opening'].includes(o.userData?.kind)) targets.push(o); });
     if (wallPick && model) {
       // 벽 철거 고르기: 벽만 맞힌다. 문·창·트인 곳 구멍을 눌러도 그 벽, 문·창 상자는 handlers.openingWall로 그 벽 (room3d.wallUnderRay)
-      const name = wallUnderRay(model, ray.ray, handlers.openingWall)?.name;
-      return name ? { type: "wall", id: wallChainMode ? wallChainInfo().byId.get(name)?.wall_id || name : name } : null;
+      const at = {}, name = wallUnderRay(model, ray.ray, handlers.openingWall, at)?.name;
+      if (at.opening && handlers.openingDrag?.(at.opening)) return { type: "opening", id: at.opening }; // 벽 고치기에서 고른 창·문은 잡아 끈다
+      return name ? { type: "wall", id: wallChainMode ? wallChainInfo().byId.get(name)?.wall_id || name : name, opening: at.opening } : null;
     }
     // 면만 맞힌다: 고른 물건의 테두리 선은 1 m 밖에서도 맞은 것으로 쳐서, 옆 물건을 눌러도 고른 물건이 다시 잡혔다
     const hit = ray.intersectObjects(targets, true).find((h) => {
@@ -1618,6 +1659,91 @@ export function makeViewer(el, handlers = {}) {
     knobRimMat.color.setHex(RING_HEX);
     if (g.moved && g.now) handlers.onStretchEnd?.(g.base, g.now, g.axis);
   };
+  // ---- 벽 고치기 테두리 손잡이: 고른 창·문·벽의 테두리를 잡고 끌어 크기를 바꾼다 (지예 12-15: 슬라이더 말고) ----
+  // f: {key, start:[x,z], end:[x,z], thick, rect:{l,r,b,t} mm (벽 시작에서 벽 따라, 바닥에서), edges:["l","r","b","t"] 중 끌 수 있는 변}
+  const edgeG = new THREE.Group();
+  edgeG.visible = false;
+  scene.add(edgeG);
+  const edgeLineMat = new THREE.LineBasicMaterial({ color: RING_ON_HEX, depthTest: false, depthWrite: false, transparent: true });
+  const edgeGripMat = new THREE.MeshBasicMaterial({ visible: false });
+  const edgePlane = new THREE.Plane();
+  let edgeInfo = null, edgeDrag = null;
+  const edgeAxes = (f) => {
+    const L = Math.hypot(f.end[0] - f.start[0], f.end[1] - f.start[1]) || 1, d = [(f.end[0] - f.start[0]) / L, (f.end[1] - f.start[1]) / L];
+    let n = [-d[1], d[0]];
+    if ((cam.position.x - f.start[0]) * n[0] + (cam.position.z - f.start[1]) * n[1] < 0) n = [-n[0], -n[1]]; // 카메라 쪽 벽면에 그린다
+    return { d, n };
+  };
+  const placeEdge = () => {
+    for (const c of [...edgeG.children]) { edgeG.remove(c); c.traverse((o) => o.geometry?.dispose()); }
+    const f = edgeInfo;
+    edgeG.visible = !!f && !walk;
+    if (!f) return;
+    const { d, n } = edgeAxes(f), off = (f.thick || 0.1) / 2 + 0.01;
+    const P = (u, y) => new THREE.Vector3(f.start[0] + (d[0] * u) / 1000 + n[0] * off, y / 1000, f.start[1] + (d[1] * u) / 1000 + n[1] * off);
+    const { l, r, b, t } = f.rect;
+    const line = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints([P(l, b), P(r, b), P(r, t), P(l, t)]), edgeLineMat);
+    line.renderOrder = 7;
+    edgeG.add(line);
+    const mid = { l: [l, (b + t) / 2], r: [r, (b + t) / 2], b: [(l + r) / 2, b], t: [(l + r) / 2, t] };
+    for (const k of f.edges) {
+      const h = new THREE.Group();
+      h.position.copy(P(...mid[k]));
+      h.lookAt(h.position.x + n[0], h.position.y, h.position.z + n[1]);
+      h.scale.setScalar(Math.max(1, cam.position.distanceTo(h.position) / 5)); // 멀리서 봐도 잡을 만한 크기
+      const rim = new THREE.Mesh(new THREE.CircleGeometry(0.075, 24), knobRimMat), dot = new THREE.Mesh(new THREE.CircleGeometry(0.058, 24), knobMat);
+      const grip = new THREE.Mesh(new THREE.CircleGeometry(0.16, 16), edgeGripMat);
+      rim.renderOrder = 8; dot.renderOrder = 9; dot.position.z = 0.001;
+      grip.userData.edge = k;
+      h.add(rim, dot, grip);
+      edgeG.add(h);
+    }
+  };
+  const edgeAt = (e) => {
+    if (!edgeG.visible || !edgeInfo || walk) return null;
+    setNdc(e);
+    return ray.intersectObjects(edgeG.children, true).find((x) => x.object.userData.edge)?.object.userData.edge || null;
+  };
+  const edgePoint = (e) => { // 벽 줄을 지나는 세로 면 위 (벽 시작에서 mm)
+    const f = edgeInfo, { n } = edgeAxes(f);
+    setNdc(e);
+    edgePlane.setFromNormalAndCoplanarPoint(new THREE.Vector3(n[0], 0, n[1]), new THREE.Vector3(f.start[0], 0, f.start[1]));
+    const v = ray.ray.intersectPlane(edgePlane, new THREE.Vector3());
+    return v && alongWallMm(f, [v.x, v.y, v.z]);
+  };
+  const startEdge = (e, k) => {
+    const p = edgePoint(e);
+    if (!p) return;
+    const across = k === "l" || k === "r";
+    edgeDrag = { k, grab: (across ? p.u : p.y) - edgeInfo.rect[k], moved: false };
+    ctl.enabled = false;
+    renderer.domElement.setPointerCapture?.(e.pointerId);
+    renderer.domElement.style.cursor = across ? "ew-resize" : "ns-resize";
+    knobRimMat.color.setHex(RING_ON_HEX);
+  };
+  const moveEdge = (e) => {
+    const g = edgeDrag, p = edgePoint(e);
+    if (!p) return;
+    const rect = handlers.edgeDrag?.(edgeInfo.key, g.k, (g.k === "l" || g.k === "r" ? p.u : p.y) - g.grab, e.shiftKey);
+    if (!rect) return;
+    g.moved = true;
+    edgeInfo = { ...edgeInfo, rect };
+    placeEdge();
+    const box = el.getBoundingClientRect();
+    ringChip.textContent = `${Math.round(rect.r - rect.l).toLocaleString("ko-KR")} × ${Math.round(rect.t - rect.b).toLocaleString("ko-KR")} mm`;
+    ringChip.style.left = `${e.clientX - box.left + 16}px`;
+    ringChip.style.top = `${e.clientY - box.top - 34}px`;
+    ringChip.hidden = false;
+  };
+  const endEdge = () => {
+    const g = edgeDrag;
+    edgeDrag = null;
+    ctl.enabled = true;
+    ringChip.hidden = true;
+    renderer.domElement.style.cursor = "";
+    knobRimMat.color.setHex(RING_HEX);
+    if (g.moved) handlers.onEdgeDrop?.(edgeInfo.key, g.k);
+  };
   let wallPick = false; // 벽 철거: 벽을 눌러 고르는 중
   let wallHoverMode = false, wallChainMode = false, hovered = []; // 커서가 올라간 벽을 옅게. wallChainMode: 맞춤가구처럼 이어진 벽면 전체를 한 번에 고른다
   let chainCache = null;
@@ -1668,7 +1794,7 @@ export function makeViewer(el, handlers = {}) {
     if (walk) {
       e.stopPropagation(); // 둘러보기에서는 고르기·집어 들기·배치 없음
       stopGlide();
-      if (plc.isLocked) return; // 고정 중에는 마우스를 움직이기만 하면 돈다
+      if (plc.isLocked) { if (e.button === 0) toggleDoorAt(); return; } // 고정 중에는 마우스를 움직이기만 하면 돈다. 누르면 십자가 가리킨 문을 열고 닫는다
       walkHud.hidden = true;
       // 누른 채 끄는 동안 마우스가 가는 쪽으로 천천히 돈다. 끌지 않고 떼면 마우스를 고정한다 (onUp)
       look = lookFrom = { x: e.clientX, y: e.clientY };
@@ -1678,6 +1804,8 @@ export function makeViewer(el, handlers = {}) {
     }
     if (e.button !== undefined && e.button !== 0) return;
     if (held) { down = { x: e.clientX, y: e.clientY, hit: null, p: null, held: true }; return; }
+    const edge = edgeAt(e);
+    if (edge) { e.preventDefault(); startEdge(e, edge); return; }
     const end = stretchAt(e);
     if (end) { e.preventDefault(); startStretch(e, end); return; }
     if (ringAt(e)) { e.preventDefault(); startRing(e); return; }
@@ -1787,6 +1915,7 @@ export function makeViewer(el, handlers = {}) {
       hoverWall(w);
       handlers.onWallHover?.(name ? (wallChainMode ? wallChainInfo().byId.get(name)?.wall_id || name : name) : null);
     }
+    if (edgeDrag) { moveEdge(e); return; }
     if (stretchDrag) { moveStretch(e); return; }
     if (ringDrag) { moveRing(e); return; }
     if (lightDrag) {
@@ -1900,12 +2029,15 @@ export function makeViewer(el, handlers = {}) {
       return;
     }
     if (walk) {
-      const click = !!look && clickLocks(lookFrom, { x: e.clientX, y: e.clientY }, e.pointerType);
+      const up = { x: e.clientX, y: e.clientY }, tap = !!look && isClick(lookFrom, up);
+      const click = !!look && clickLocks(lookFrom, up, e.pointerType);
       look = lookFrom = null;
       renderer.domElement.style.cursor = "grab";
+      if (tap && toggleDoorAt(e.clientX, e.clientY)) return; // 문을 눌렀으면 문만 열고 닫는다
       if (click) { renderer.domElement.releasePointerCapture?.(e.pointerId); lockPointer(); }
       return;
     }
+    if (edgeDrag) { down = null; endEdge(); return; }
     if (stretchDrag) { down = null; endStretch(); return; }
     if (ringDrag) { down = null; endRing(); return; }
     if (opDrag) {
@@ -2716,6 +2848,12 @@ export function makeViewer(el, handlers = {}) {
       placeStretch();
     },
     stretching: () => !!stretchDrag,
+    /** 벽 고치기 테두리 손잡이 (위 edgeInfo 모양). null이면 없앤다. 끄는 중에는 그대로 */
+    setEdgeFrame(f) {
+      if (edgeDrag) return;
+      edgeInfo = f || null;
+      placeEdge();
+    },
     held: () => held && { kind: held.kind, id: held.id, xz: [...held.xz], start: [...held.start], group: held.group, yaw: held.yaw, surface: held.surface, y: held.nodes[0]?.node.position.y ?? 0 },
     /** E를 누르고 있는지 (잡은 물건을 마우스로 돌리는 중) */
     spinKey(on) { rotKey = !!on && !!held; },
@@ -3150,7 +3288,8 @@ export function makeViewer(el, handlers = {}) {
       stopEdgePan();
       if (world && !walk) {
         if (held) api.cancelHold();
-        walk = { world, keys: {}, vel: [0, 0], lookPend: [0, 0], saved: { pos: cam.position.clone(), target: ctl.target.clone(), fov: cam.fov } };
+        walk = { world: setDoors(world, new Set()), open: new Set(), keys: {}, vel: [0, 0], lookPend: [0, 0], saved: { pos: cam.position.clone(), target: ctl.target.clone(), fov: cam.fov } };
+        openingDoors.walkMode(true); // 문은 닫고 시작한다
         ctl.enabled = false;
         if (grid) grid.visible = false;
         solidWalls();
@@ -3175,7 +3314,7 @@ export function makeViewer(el, handlers = {}) {
         warmNeeded = true;
         lockPointer(); // 걸어 보기 단추를 누른 그 손짓으로 바로 고정한다 (브라우저가 거절하면 화면을 한 번 누르면 된다)
       } else if (world && walk) {
-        walk.world = world; // 제품을 옮기거나 가구를 치웠을 때
+        walk.world = setDoors(world, walk.open); // 제품을 옮기거나 가구를 치웠을 때 (연 문은 연 채로)
         if (isBlocked([cam.position.x, cam.position.z], world)) {
           const s = spawnPoint(world);
           cam.position.set(s[0], EYE_H, s[1]);
@@ -3184,6 +3323,7 @@ export function makeViewer(el, handlers = {}) {
         const sv = walk.saved;
         walk = null;
         swingDoors(null, false); // 나오면 문은 다시 닫아 둔다 (위에서 보기·실사는 닫힌 문)
+        openingDoors.walkMode(false); // 문 디자인으로 단 문은 저장한 열림으로
         doorsBusy = false;
         renderer.shadowMap.needsUpdate = true;
         look = lookFrom = null;
@@ -3259,7 +3399,7 @@ export function makeViewer(el, handlers = {}) {
       if (!walk) return null;
       euler.setFromQuaternion(cam.quaternion);
       return { pos: cam.position.toArray().map((v) => +v.toFixed(3)), yaw: +euler.y.toFixed(3), locked: plc.isLocked, gliding: !!walk.glide,
-        blocked: isBlocked([cam.position.x, cam.position.z], walk.world) };
+        blocked: isBlocked([cam.position.x, cam.position.z], walk.world), open: [...walk.open] };
     },
     /** 실제 해로 비춘다 (채광 API의 sun). null이면 기본 해. */
     /** 해 바꾸기. 기본은 부드럽게 이어서, instant면 바로 */
