@@ -59,7 +59,7 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
   await page.keyboard.press("Enter");
   await page.waitForFunction(() => window.__said.length > 0, null, { timeout: 60000, polling: 100 }).catch(() => {});
   const said = await page.evaluate(() => window.__said);
-  const told = said.some((t) => t.includes("집 전체"));
+  const told = said.some((t) => t.includes("측정 오차"));
   await shot("3-done.png");
   const walls = (await get(`/api/projects/${pid}/room`)).walls;
   const taped = walls.filter((w) => w.measured?.by === "customer");
