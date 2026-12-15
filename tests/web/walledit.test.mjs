@@ -220,3 +220,17 @@ test("미닫이 문 자리에 문을 넣으면 미닫이가 빠지고 새 문이
   assert.deepEqual(e.openings().map((o) => [o.id, o.type]), [[id, "door"]]);
   assert.deepEqual(e.payload().remove_openings, ["d14"]);
 });
+
+// 지예 (12-15): 본 화면 '벽 수정'(평면도에서 고치기)에서 창문·문이 안 보였다. 문은 벽을 비운 빈칸뿐이라 표가 안 났다.
+// 문은 문짝과 열리는 호를, 창은 가운데 유리 선을 같이 그린다 (편집기 평면도 plan.js와 같은 모양)
+import { openingSymbol } from "../../apps/web/js/walledit.js";
+
+test("문은 경첩에서 문짝과 열리는 호를, 창은 유리 선을, 트인 곳은 아무것도 더 그리지 않는다", () => {
+  const w = { id: "w1", start: [0, 0], end: [4, 0], thickness_m: 0.2 };
+  const door = openingSymbol({ type: "door", wall: "w1", offset_m: 1, width_m: 0.9, hinge: "start", swing: "left" }, w, [2, 2]);
+  assert.match(door, /class="wc-swing"/);
+  assert.match(door, /d="M 1 0 L 1 0\.9 A 0\.9 0\.9/); // 시작 쪽 경첩, 집 가운데(+y) 쪽으로 문짝
+  const win = openingSymbol({ type: "window", wall: "w1", offset_m: 1, width_m: 1.2 }, w, [2, 2]);
+  assert.match(win, /class="wc-glass"/);
+  assert.equal(openingSymbol({ type: "opening", wall: "w1", offset_m: 1, width_m: 1 }, w, [2, 2]), "");
+});
