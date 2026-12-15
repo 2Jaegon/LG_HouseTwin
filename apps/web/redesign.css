@@ -1105,7 +1105,6 @@ body:has(.studio) .onb :is(p, label, legend, .onb-chip) { word-break: keep-all; 
 .setup-guide li.done .sg-mark { border-color: transparent; background: var(--line-soft); color: var(--graphite, #6b675f); }
 .setup-guide li.done b { color: var(--graphite, #6b675f); font-weight: 600; }
 @media (max-width: 900px) { .setup-guide { right: 12px; bottom: 12px; } .setup-guide li em { display: none; } }
-=======
 /* ===== 좁은 PC 창(901~1279px) (docs/ui-rules.md 11장) =====
    901~1100도 PC 배치(왼쪽 목록·3D·오른쪽 칸)를 쓴다. 자리가 모자라면 글을 먼저 접는다:
    도구줄 아이콘 줄은 그림만(이름은 aria-label·title), 오른쪽 칸이 열리면 3D 위 띠는 보기 단추 그림만·스위치는 칩만. */
