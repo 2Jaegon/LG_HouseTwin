@@ -102,6 +102,9 @@ body:has(.mk, .wc) { overflow: hidden; }
 .wc-wall:focus-visible { stroke: var(--ink); stroke-opacity: 1; }
 .wc-op { stroke: var(--sheet); pointer-events: none; }
 .wc-op.window { stroke: var(--wc-window); }
+/* 문짝·여는 호와 창 유리 선 (편집기 평면도와 같은 모양). 선 굵기는 도면 좌표(m) */
+.wc-swing, .wc-glass { fill: none; stroke: var(--ink); stroke-width: .03; pointer-events: none; }
+.wc-glass { stroke-width: .025; }
 /* 넣은 문·창은 점선(문은 그린 벽처럼 빨강), 뺀 것은 지운 벽처럼 */
 .wc-op.new { stroke-dasharray: .12 .06; }
 .wc-op.door.new { stroke: var(--lg); }
