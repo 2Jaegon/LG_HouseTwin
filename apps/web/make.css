@@ -59,12 +59,6 @@
 @keyframes mk-dot { 50% { box-shadow: 0 0 0 4px var(--lg-soft); } }
 .mk-finish .mk-gauge-top b { color: var(--lg); }
 
-/* 설문을 묻는 동안: 게이지만 아래에 남겨 3D가 만들어지는 중인 게 보이게, 설문은 그 위에 */
-.mk.mk-asking { place-items: end center; }
-.mk.mk-asking .mk-card { width: min(640px, 100%); padding: 12px 20px 16px; border-radius: 14px; }
-.mk.mk-asking :is(.mk-title, .mk-stage, .mk-steps) { display: none; }
-body:has(.mk-asking) .onb { place-items: start center; padding-bottom: 116px; background: transparent; }
-body:has(.mk-asking) .onb-card { max-height: min(720px, calc(100dvh - 132px)); }
 body:has(.mk, .wc) #toast { z-index: 95; }
 body:has(.mk, .wc) { overflow: hidden; }
 
