@@ -1764,7 +1764,7 @@ export function makeViewer(el, handlers = {}) {
           const wanted=[p[0]+catalogDrag.grab[0],p[1]+catalogDrag.grab[1]],yaw=catalogPreview.pose.yaw_rad;
           const target=e.altKey?wanted:handlers.previewSnap?.(wanted,yaw) || wanted;
           const at=handlers.previewBlock?.(catalogPreview.pose.center_xz,target,yaw,base) || target;
-          handlers.onPreviewMove?.({center_xz:at,yaw_rad:yaw,base_m:base});
+          handlers.onPreviewMove?.({center_xz:at,yaw_rad:yaw,base_m:base},wanted);
         }
       }
       return;

@@ -2472,9 +2472,39 @@ class Service(RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin
             raise Invalid("이 집에서 들어가는 자리를 못 찾았어요. 가구를 치우거나 다른 크기를 골라 보세요")
         out = self.place_at(pid, sku, list(r.pose.center_xz), r.pose.yaw_rad, snap=False, color=color,
                             wall_id=r.pose.wall_id, size_m=size_m)
-        missed = first.name if first.kind == "in" and region.kind != "in" else None  # 맞는 영역은 있었는데 자리가 없었다
-        out["area"] = {"kind": region.kind, "name": region.name, "missed": missed}  # 화면이 'OO에 놓았어요'·'OO 영역에 자리가 없어…'를 고른다
+        out["area"] = self._area_note(region, first)  # 화면이 'OO에 놓았어요'·'OO 영역에 자리가 없어…'를 고른다
         return out
+
+    @staticmethod
+    def _area_note(region, first) -> dict:
+        missed = first.name if first.kind == "in" and region.kind != "in" else None  # 맞는 영역은 있었는데 자리가 없었다
+        return {"kind": region.kind, "name": region.name, "missed": missed}
+
+    def auto_spot(self, pid: str, sku: str, size_m=None) -> dict:
+        """'배치하기' 미리 보기를 띄울 자리: auto_place가 놓을 자리·판정을 저장 없이 (place_at과 같은 순서로 다듬는다).
+        direct=True면 고를 자리가 없는 제품(후드 없는 인덕션 위 후드)이라 화면이 곧장 auto-place를 부른다."""
+        prod, room, p = self._item(sku, size_m), self.get_room(pid), self.get_project(pid)
+        if is_hood(prod) and self._hoodless(p) is not None:
+            return {"found": False, "direct": True}
+        r, region, first = self._auto_spot_in(room, p, prod)
+        if r is None:
+            return {"found": False, "direct": False}
+        q = self._scratch(p)
+        pose = self._settle(room, q, prod, Pose(tuple(r.pose.center_xz), r.pose.yaw_rad))
+        if r.pose.wall_id and not pose.wall_id:
+            pose = Pose(pose.center_xz, pose.yaw_rad, r.pose.wall_id)
+        if bay := self._slot(room, q, prod, pose):
+            pose = bay.pose
+            self._apply_slot(room, q, bay, new_id=lambda: "preview")
+        j = self._judge(room, q, prod, pose)
+        if j.size_m is None:
+            return {"found": False, "direct": False}
+        hung = self._catalog_surface_kind(prod) == "wall"
+        surface = {"kind": "wall", "id": j.pose.wall_id} if hung and j.pose.wall_id else {"kind": "countertop", "id": j.on} if j.on else None
+        how = "hang" if hung else "top" if j.on else "bay" if bay else "wall" if j.pose.wall_id else "free"  # 화면 한 줄 안내 (areas.js spotText)
+        return {"found": True, "direct": False, "how": how, "pose": {"center_xz": list(j.pose.center_xz), "yaw_rad": j.pose.yaw_rad, "wall_id": j.pose.wall_id},
+                "base_m": round(j.base_m, 3), "size_m": list(j.size_m), "verdict": j.verdict.value, "reasons": j.reasons,
+                "area": self._area_note(region, first), "surface": surface}
 
     def copy_placement(self, pid: str, placement_id: str) -> dict:
         """복사: 같은 것(크기·색 그대로)을 옆 빈자리에 하나 더 놓는다."""
