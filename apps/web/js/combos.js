@@ -2,6 +2,7 @@
 // 제품·자리·가격은 서버 코드가 계산한다. 여기서는 보여 주고 고르게만 한다.
 import { esc, post, guard, toast } from "./core.js";
 import { josa } from "./josa.js";
+import { awayHtml } from "./comboaway.js";
 
 const man = (v) => `${Math.round(v / 1e4).toLocaleString("ko-KR")}만 원`;
 
@@ -25,6 +26,7 @@ export function comboCardsHtml(d) {
       ${lg.length ? `<ul class="combo-lg">${lg.map((i) => `<li><b>${esc(i.name)}</b><span class="price">${i.price ? man(i.price) : ""}</span>
         ${i.why?.length ? `<small>${esc(i.why.join(" · "))}</small>` : ""}</li>`).join("")}</ul>` : ""}
       ${cb.missing?.length ? `<p class="hint-sm">${esc(cb.missing.join(", "))}${josa(cb.missing.join(", "), "은")} 이 조합에는 자리가 없어 넣지 못했어요.</p>` : ""}
+      ${awayHtml(cb.away)}
       <p class="combo-decor">${esc(names.join(" · "))}${cb.finishes?.wall ? ` · 벽 ${esc(cb.finishes.wall.name)}` : ""}${cb.finishes?.floor ? ` · 바닥 ${esc(cb.finishes.floor.name)}` : ""}</p>
       <details class="combo-tips"><summary>이렇게 살리면 좋아요</summary><ul>${cb.tips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></details>
       <footer>${lg.length ? `<span class="total">${man(cb.lg_total)}</span><span class="muted">${esc(diffText(cb))}</span>` : ""}

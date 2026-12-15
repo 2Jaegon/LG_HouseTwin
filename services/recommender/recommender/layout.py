@@ -60,6 +60,7 @@ class Placed:
     reasons: list[dict] = field(default_factory=list)
     free_side_m: float = 0.0   # 중심 가구 양옆에 남은 벽 길이 중 짧은 쪽
     base_m: float = 0.0        # 가구 위에 올린 가전이면 그 윗면 높이
+    missed: Optional[str] = None  # 맞는 영역(주방 등)에 자리가 없어 다른 곳에 놓았으면 그 영역 이름
 
     def as_placement(self, pid: str) -> dict:
         return {"placement_id": pid, "sku": self.item.sku, "center_xz": list(self.pose.center_xz),
@@ -327,10 +328,13 @@ def arrange(room: Room, items: list[Item], cfg: FitConfig | None = None, others:
     anchor: Optional[Placed] = None
 
     def in_areas(it: Item, put):
-        for region in search_order(list(areas), wanted(it.product.category, it.product.zone_fit)):
+        order = search_order(list(areas), wanted(it.product.category, it.product.zone_fit))
+        for region in order:
             pl.where = None if region.kind == "any" else region.ok
             got = put()
             if got:
+                if order[0].kind == "in" and region.kind != "in":
+                    got.missed = order[0].name
                 break
         pl.where = None
         return got
