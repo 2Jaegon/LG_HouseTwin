@@ -23,6 +23,8 @@ const check = (name, ok, info = "") => {
   const info = () => page.evaluate(`${V}.walkInfo()`);
   const place = (x, z, yaw) => page.evaluate(`${V}.walkPlace([${x}, ${z}], ${yaw}, -0.05)`);
   const hold = async (key, ms) => { await page.keyboard.down(key); await wait(ms); await page.keyboard.up(key); await wait(200); };
+  // 문은 눌러야 열린다 (2026-12-15): 화면 가운데(보는 쪽)를 한 번 누른다
+  const tapCentre = async () => { const b = await page.locator("#viewer canvas").first().boundingBox(); await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2); await wait(600); };
   const shot = async (name) => { if (SHOTS) await page.screenshot({ path: `${SHOTS}/${name}.png` }); };
 
   await page.goto(`${BASE}/#/c/${PID}?t=${TOKEN}`);
@@ -37,7 +39,12 @@ const check = (name, ok, info = "") => {
   await shot("0-door-shut-far");
   await place(3.6, 1.45, -Math.PI / 2);
   await wait(1200);
-  await shot("1-door-open-near");
+  await shot("1-door-shut-near");
+  await hold("KeyW", 1500);
+  check("가까이 가도 문은 닫혀 있고 못 지나간다", (await info()).pos[0] < 5, JSON.stringify((await info()).pos));
+  await place(3.6, 1.45, -Math.PI / 2);
+  await tapCentre();
+  await shot("1b-door-open-tapped");
   await hold("KeyW", 2600);
   let p = (await info()).pos;
   check("W로 문을 지나 위쪽 방에 들어간다", p[0] > 5.4 && p[2] < 3, JSON.stringify(p));
@@ -61,6 +68,7 @@ const check = (name, ok, info = "") => {
   // 아래쪽 방 문 (z 4.2~5.1)도 같은 규칙으로 열리고 지나간다
   await place(3.4, 4.65, -Math.PI / 2);
   await wait(300);
+  await tapCentre();
   await hold("KeyW", 900);
   await wait(900);
   await shot("4-lower-door");
