@@ -210,7 +210,7 @@ export function homeEditSvg(s, sw) {
 
 // ---------------- 2D: 보유 가전·설비 위치 표시 ----------------
 /** 큰 평면도 창. 영역(주방·거실…)을 점으로 그리고, 콘센트·급수·배수 핀을 찍고 옮기고 지운다. 보유 가전을 벽에 놓고 옮기고 돌린다.
- *  3D는 onChange로 다시 그린다. first = 처음 집을 만들 때(건너뛰기·다 했어요, 영역을 도면 방 이름으로 미리 채움).
+ *  3D는 onChange로 다시 그린다. first = 처음 집을 만들 때(다 했어요로 닫기, 영역을 도면 방 이름으로 미리 채움. 건너뛰기 버튼은 두지 않는다).
  *  token = 막 만든 집이라 브라우저가 아직 모르는 집 링크 토큰. done은 창이 닫히면 "done"·"skip"으로 풀린다
  *  dock = 편집기 옆 칸에 붙이는 판 (평면도 없이 칸만). 바닥은 본 화면 3D·평면도가 맡는다: 누르기 tap, 끌기 drag·drop, 그림은 onDraw로
  *  넘긴다 ({edit: viewer.setHomeEdit·homeEditSvg, marks: viewer.setHomeMarks}) */
@@ -424,7 +424,7 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
     el.innerHTML = `<div class="hp-card">
       <header class="hp-head">${first
         ? `<div><h2>영역과 설비 표시</h2><p class="sub">주방·거실 영역과 콘센트·급수·배수를 찍어 두면 가전을 어울리는 곳에 놓아요.</p></div>
-        <div class="row"><button type="button" class="ghost" id="hpSkip">건너뛰기</button><button type="button" class="primary" id="hpDone">다 했어요</button></div>`
+        <button type="button" class="primary" id="hpDone">다 했어요</button>`
         : dock ? `<h2 class="insp-name">영역·설비</h2><span><button type="button" class="ghost small" id="hpClose">닫기</button></span>`
         : `<div><h2>영역·설비·기존 가전</h2><p class="sub">영역과 콘센트·급수·배수, 지금 쓰는 가전 자리를 표시해요. 모르는 곳은 비워 둬도 돼요.</p></div>
         <button type="button" class="ghost small" id="hpClose">닫기</button>`}</header>
@@ -457,7 +457,6 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
       svg.classList.toggle("placing", !!placing || tool !== "select");
     } else draw3d();
     el.querySelector("#hpClose")?.addEventListener("click", () => close("done"));
-    el.querySelector("#hpSkip")?.addEventListener("click", () => close("skip"));
     el.querySelector("#hpDone")?.addEventListener("click", () => close("done"));
     el.querySelectorAll("[data-tool]").forEach((b) => (b.onclick = () => { tool = b.dataset.tool; placing = null; draft = []; if (sel?.type === "relocate") sel = null; render(); }));
     // 탭: 핀 탭은 누르면 바로 그 핀 찍기, 영역·기존 가전 탭은 고르기. 다른 탭의 고른 것은 푼다
