@@ -310,16 +310,17 @@ def _wall_slide(frame, fit, obs, room, hidden):
 
 
 def _pocket_slide(frame, fit, obs, pocket):
-    if not pocket or not pocket.get("confirmed"):
-        return {"hold": True, "limit": 0, "hit": None}
+    # 확인하지 않은 포켓은 길이·안쪽 폭을 안 보고 열어 본다 (지예 12-15). 확인 필요는 안내로 (웹 doorfit.js pocketSlide와 같게)
+    known = bool(pocket and pocket.get("confirmed"))
     pk, lead = fit["pocket"], max(p["x"][1] for p in fit["moving"])
-    result = {"limit": fit["travel"], "hit": None}
+    result = {"limit": fit["travel"], "hit": None, "unverified": not known}
     def limit(value, key, kind, label, part="Leaf_Body"):
         if value < result["limit"] - 1e-9:
             result.update(limit=max(0, value), hit={"part": part, "id": key, "kind": kind, "label": label})
-    if pocket["depth_mm"] * MM < pk["slot"] - EPS:
-        limit(0, "pocket", "pocket_depth", "포켓 안쪽 폭이 문짝 길보다 좁음")
-    limit(pk["edge"] + pocket["length_mm"] * MM - lead, "pocket", "pocket_len", "확인한 포켓 길이")
+    if known:
+        if pocket["depth_mm"] * MM < pk["slot"] - EPS:
+            limit(0, "pocket", "pocket_depth", "포켓 안쪽 폭이 문짝 길보다 좁음")
+        limit(pk["edge"] + pocket["length_mm"] * MM - lead, "pocket", "pocket_len", "확인한 포켓 길이")
     host_end = max(to_local(frame, frame["wall"]["start"])[0], to_local(frame, frame["wall"]["end"])[0])
     limit(host_end - lead, "wall_end", "wall_end", "벽 끝 (포켓을 둘 벽 길이 모자람)")
     ys = [0, max(p["y"][1] for p in fit["moving"])]
@@ -420,8 +421,8 @@ def evaluate(model, install, room, scene=None):
     out = {**base, "limit": value, "design": design, "hit": result["hit"], "leaf_mm": fit["leaf_mm"], "fit": fit,
            "frame": frame, "railLen": round(result["railLen"] / MM) if result.get("railLen") else None,
            "notes": ["공간상 작동 범위예요. 실제 하드웨어 최대값·고정·하중은 현장 확인이 필요해요."], "warns": []}
-    if result.get("hold"):
-        return {**out, "status": "hold", "reason": "포켓 공간 확인 필요"}
+    if result.get("unverified"):
+        out["notes"].append("포켓 공간 현장 확인 필요 — 벽 속 빈 공간·길이·깊이·벽 내부 설비를 확인하지 않고 열어 본 모양이에요")
     out["status"] = "blocked" if result["limit"] <= EPS else "full" if result["limit"] >= fit["travel"] - 1e-6 else "partial"
     out["clear"] = clear_at(fit, value)
     configuration = {k: install.get(k) for k in ("operation", "face", "open_to", "hinge", "pocket")}

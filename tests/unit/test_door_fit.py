@@ -48,9 +48,11 @@ def test_fixed_rail_and_upper_geometry_are_checked():
     assert solve(scene={"ceiling": {"height_m": 2.27}})["status"] == "blocked"
 
 
-def test_checked_pocket_does_not_infer_void_from_wall_thickness():
+def test_unchecked_pocket_still_opens_with_a_site_check_note():
+    # 지예 12-15: 포켓을 확인하지 않았어도 열어 본다. 벽 두께로 빈 공간을 추정하지 않고 확인 필요를 안내로 단다
     r = solve(did="D02", install={"operation": "pocket"})
-    assert r["status"] == "hold"
+    assert r["status"] == "full" and r["limit"] > 0
+    assert any("포켓 공간 현장 확인 필요" in n for n in r["notes"])
 
 
 def test_swing_detects_intermediate_collision_including_handle():
