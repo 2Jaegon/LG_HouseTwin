@@ -431,3 +431,19 @@ def test_tv_without_finish_selection_does_not_require_paint_support(env, finishe
     got = preview(c, pid, zone["zone_id"], "tv_storage", **({"finishes": finishes} if finishes is not None else {}))
     assert got["ok"], got["issues"]
     assert not got["scene_state"].get("room_finishes") and not got["scene_state"].get("room_floors")
+
+
+def test_kitchen_plans_read_zones_once_per_request(env, monkeypatch):
+    """미리보기 만들기 한 번에 배치안을 백 번 넘게 따져 보는데, 그때마다 영역을 DB에서 다시 읽어
+    운영(원격 DB)에서 5~11초 걸렸다. 한 요청 안에서는 영역을 한 번만 읽고 결과는 그대로여야 한다."""
+    svc, c, pid, kitchen, living = env
+    before = svc.assembly_plans(pid, "kitchen", None, ["G646MEE021"], zone_id=kitchen["zone_id"], reuse_ids=[])
+    calls = []
+    real = svc.list_zones
+    monkeypatch.setattr(svc, "list_zones", lambda p: calls.append(p) or real(p))
+    after = svc.assembly_plans(pid, "kitchen", None, ["G646MEE021"], zone_id=kitchen["zone_id"], reuse_ids=[])
+    assert len(calls) <= 2, len(calls)
+    assert after == before
+    # 요청이 끝나면 다시 최신 영역을 읽는다 (영역을 고친 뒤 미리보기가 옛 영역을 쓰면 안 된다)
+    svc.assembly_plans(pid, "kitchen", None, ["G646MEE021"], zone_id=kitchen["zone_id"], reuse_ids=[])
+    assert len(calls) >= 2

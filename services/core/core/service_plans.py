@@ -10,6 +10,7 @@
 """
 from __future__ import annotations
 
+import contextvars
 import copy
 import hashlib
 import itertools
@@ -23,6 +24,9 @@ from recommender.kitchen_composition import COMPOSITION_PROFILES
 
 from .service_groups import OBJECT_KO
 from .service_layouts import LAYOUT_KO
+
+# 미리보기 만들기 한 요청 안에서 읽은 영역 (pid → list_zones). 배치안을 백 번 넘게 따져 볼 때마다 DB를 다시 읽지 않게
+_ZONES_MEMO: contextvars.ContextVar[dict | None] = contextvars.ContextVar("plan_zones_memo", default=None)
 
 REVISION_SKIP = frozenset({"hauni_kitchen", "hauni_design"})  # 하우니 대화 상태는 배치 조건이 아니다
 
@@ -64,7 +68,14 @@ def _touches(wall, poly) -> bool:
 class PlanMixin:
     def _selected_kitchen_zone(self, p, zone_id=None):
         from .service import Invalid
-        zones = [z for z in self.list_zones(p["project_id"]) if z.get("purpose") == "kitchen"]
+        memo, key = _ZONES_MEMO.get(), p["project_id"]
+        if memo is None:
+            listed = self.list_zones(key)
+        else:
+            if key not in memo:
+                memo[key] = self.list_zones(key)
+            listed = copy.deepcopy(memo[key])
+        zones = [z for z in listed if z.get("purpose") == "kitchen"]
         if zone_id:
             selected = next((z for z in zones if z["zone_id"] == zone_id), None)
             if selected is None:
@@ -501,7 +512,14 @@ class PlanMixin:
                 return out
         return []
 
-    def assembly_plans(self, pid: str, scope: str, wall_id: str | None, skus: list[str],
+    def assembly_plans(self, *args, **kwargs) -> dict:
+        token = _ZONES_MEMO.set({})  # 이 요청이 끝날 때까지만 영역을 한 번 읽어 쓴다
+        try:
+            return self._assembly_plans(*args, **kwargs)
+        finally:
+            _ZONES_MEMO.reset(token)
+
+    def _assembly_plans(self, pid: str, scope: str, wall_id: str | None, skus: list[str],
                        walls_pick: list[str] | None = None, clear: list[str] | None = None, *,
                        zone_id=None, wall_range_mm=None, island_functions=None, island_seating=0,
                        reference_id=None,reference_analysis=None,island_shapes=None,dining_mode=None,dining_seats=None,
