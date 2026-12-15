@@ -2495,7 +2495,8 @@ class Service(RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin
             return {"found": False, "direct": False}
         hung = self._catalog_surface_kind(prod) == "wall"
         surface = {"kind": "wall", "id": j.pose.wall_id} if hung and j.pose.wall_id else {"kind": "countertop", "id": j.on} if j.on else None
-        return {"found": True, "direct": False, "pose": {"center_xz": list(j.pose.center_xz), "yaw_rad": j.pose.yaw_rad, "wall_id": j.pose.wall_id},
+        how = "hang" if hung else "top" if j.on else "bay" if bay else "wall" if j.pose.wall_id else "free"  # 화면 한 줄 안내 (areas.js spotText)
+        return {"found": True, "direct": False, "how": how, "pose": {"center_xz": list(j.pose.center_xz), "yaw_rad": j.pose.yaw_rad, "wall_id": j.pose.wall_id},
                 "base_m": round(j.base_m, 3), "size_m": list(j.size_m), "verdict": j.verdict.value, "reasons": j.reasons,
                 "area": self._area_note(region, first), "surface": surface}
 

@@ -49,13 +49,14 @@ def test_wall_tv_spot_hangs_on_a_wall_at_eye_height(c, pid):
     s = spot(cl, pid, "OLED65C5ENA")  # 벽걸이형
     assert s["found"]
     assert s["surface"] == {"kind": "wall", "id": s["pose"]["wall_id"]}
-    assert s["base_m"] > 0.5
+    assert s["base_m"] > 0.5 and s["how"] == "hang"
 
 
 def test_floor_product_has_no_surface(c, pid):
     cl, _ = c
     s = spot(cl, pid, "DEE6BGE")
     assert s["found"] and s["surface"] is None and s["base_m"] == 0
+    assert s["how"] in ("wall", "bay")
 
 
 def test_spot_names_the_matching_area(c, pid):

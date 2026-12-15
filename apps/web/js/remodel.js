@@ -38,7 +38,7 @@ import { loadFailInfo } from "./loadfail.js";
 import { floorplanBox, installRequestBox, installCheck } from "./pages.js";
 import { viewTurnDeg } from "./planmath.js";
 import { openPlanFit, resultSentence } from "./planfit.js";
-import { paintPlaces, pickAgain, placedText, roomGroups } from "./areas.js";
+import { paintPlaces, pickAgain, placedText, roomGroups, spotText } from "./areas.js";
 import { homeMarks, openHomePanel, openOnboarding, utilityOrderHtml, utilitySideHtml, wireUtilityOrder } from "./homeinfo.js";
 import { MADE } from "./sceneready.js";
 import { guideHtml, guideState } from "./setupguide.js";
@@ -3225,6 +3225,7 @@ export async function customer(pid) {
       hidden:[...(ss.hidden_objects || []),...(ss.hidden_walls || [])],openings:room.openings.filter(o=>!(ss.hidden_openings || []).includes(o.opening_id))});
   };
   const catalogGeometry = s => {
+    if(s?.auto)return {okay:true,label:null}; // 서버가 찾은 자리: 장 칸·상판 위는 원래 겹친다 (확정은 auto-place가 장을 잘라 낸다)
     const body=catalogBody(s);if(!body)return {okay:false,label:FLOOR_PROMPT};
     if(!fitsFloor([body],[0,0],floorsFrom(room)))return {okay:false,label:'가구 전체가 도면 안에 들어오도록 옮겨 주세요'};
     if(manualDesignZone&&!fitsFloor([body],[0,0],[manualDesignZone.polygon_m]))return {okay:false,label:'가구 전체가 선택한 설계 영역 안에 들어오도록 옮겨 주세요'};
@@ -3294,15 +3295,23 @@ export async function customer(pid) {
     }
     const origin=viewer.previewOrigin?.() || null;
     const variant=familyOf(sku)?.variants.find(v=>v.sku===sku);
-    catalogDraft.begin({sku,size_m:size,origin,size_override,hex:variant?.hex || null,requiredSurface:catalogRequiredSurface(sku)});
-    if(!origin)toast(FLOOR_PROMPT);
+    const required=catalogRequiredSurface(sku),token=catalogDraft.begin({sku,size_m:size,origin,size_override,hex:variant?.hex || null,requiredSurface:required}).token;
     renderInspector();
+    // 맞는 자리(영역·벽·상판·장 칸)를 서버에서 찾아 그 자리로 옮긴다. 기다리지 않고 화면 가운데에서 먼저 보여 준다
+    const spot=manualDesignZone || ['opening','ceiling'].includes(required) ? null
+      : await post(`/api/projects/${pid}/auto-spot`,{sku,...(size_override?{size_m:size_override}:{})}).catch(()=>null);
+    if(mine!==catalogStart || catalogDraft.state()?.token!==token)return;
+    if(spot?.direct){cancelCatalog();autoPlace(sku,size_override);return;}
+    if(spot?.found && cabKindOf(sku)){ // 맞춤장은 엄격 확정으로 (장 부재 설정을 같이 저장)
+      if(!catalogDraft.state().moved)updateCatalog({center_xz:spot.pose.center_xz,yaw_rad:spot.pose.yaw_rad,base_m:spot.base_m || 0,...(spot.surface?{surface:spot.surface}:{})});
+    }else if(spot?.found && catalogDraft.suggest(spot,token))viewer.lookAt?.(spot.pose.center_xz);
+    else if(!origin)toast(FLOOR_PROMPT);
   };
   const renderCatalogActions = s => {
     const geometry=catalogGeometry(s),needs=s.requiredSurface&&!s.surface;
     const label={countertop:'상판',wall:'벽',ceiling:'천장',opening:'기존 개구부'}[s.requiredSurface];
     const checked=s.checked,reasons=checked?.reasons || [],reason=s.moved?(reasons.find(r=>r.verdict==='no_fit') || reasons.find(r=>r.verdict==='conditional' || r.verdict==='unknown'))?.label:null;
-    const status=s.error || geometry.label || (needs?`${label} 설치면을 선택해 주세요`:checked?.verdict==='no_fit'?'이 위치에는 배치할 수 없어요':checked&&checked.verdict!=='fit'?'설치 확인 필요':s.moved?'위치를 정한 뒤 설치 조건을 함께 확인해요':'원하는 위치로 옮겨 주세요');
+    const status=s.error || (s.auto?spotText(s.auto.area,s.auto.how):null) || geometry.label || (needs?`${label} 설치면을 선택해 주세요`:checked?.verdict==='no_fit'?'이 위치에는 배치할 수 없어요':checked&&checked.verdict!=='fit'?'설치 확인 필요':s.moved?'위치를 정한 뒤 설치 조건을 함께 확인해요':'원하는 위치로 옮겨 주세요');
     actBar.hidden=false;actBar.classList.remove('sizing','colouring','dooring');
     actBar.innerHTML=`<span class="act-tag">${esc(nameOf(s.sku))} 미리보기</span><span style="font-size:12px">${esc(status)}${reason?' · '+esc(reason):''}</span>
       <button class="ghost small" id="draftRotate" ${s.saving?'disabled':''}>회전</button>
@@ -3323,6 +3332,12 @@ export async function customer(pid) {
     fitBadge.hidden=true;showRing(null);
   };
   catalogDraft=createPlacementDraft({
+    commitAuto:async s=>{ // 안 옮긴 자동 자리: 배치하기와 같이 auto-place로 (장 칸 내기·인덕션 하부장·영역 안내 그대로)
+      const r=await post(`/api/projects/${pid}/auto-place`,{sku:s.sku,...(s.size_override?{size_m:s.size_override}:{}),...(s.color?{color:s.color}:{})});
+      remember(withSlot({kind:'remove',id:r.placement.placement_id},r));
+      toast(placedText(`${nameOf(s.sku)}${eul(nameOf(s.sku))}`,r.area));
+      selPl=r.placement.placement_id;selObj=null;setTab('sel');refresh(true).then(()=>renderInspector()).catch(e=>toast(e.message,true));return r;
+    },
     check:async s=>{
       const geo=catalogGeometry(s);if(!geo.okay)return {verdict:'no_fit',reason:geo.label};
       return post(`/api/projects/${pid}/pose-check`,catalogArgs(s));
