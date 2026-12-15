@@ -12,7 +12,8 @@ WEB = Path(__file__).resolve().parents[2] / "apps" / "web"
 GUIDE = (WEB / "js" / "guide.js").read_text(encoding="utf-8")
 REMODEL = (WEB / "js" / "remodel.js").read_text(encoding="utf-8")
 CATALOG_SECTIONS = (WEB / "js" / "catalogsections.js").read_text(encoding="utf-8")
-LIBRARY_TABS = re.findall(r"\['([^']+)','([^']+)'\]", CATALOG_SECTIONS.split("LIBRARY_TABS=", 1)[1].split(";", 1)[0])
+# 탭 줄에 보이는 탭만 ('담은 것'은 탭 줄이 아니라 하우니 입구 옆 단추)
+LIBRARY_TABS = [t for t in re.findall(r"\['([^']+)','([^']+)'\]", CATALOG_SECTIONS.split("LIBRARY_TABS=", 1)[1].split(";", 1)[0]) if t[0] != "cart"]
 APPLIANCE_ENTRY = (WEB / "js" / "applianceentry.js").read_text(encoding="utf-8")
 
 
@@ -183,7 +184,7 @@ def test_toolbar_switches_and_one_button_toggles():
     assert "가구 모두 지우기" not in REMODEL and "처음과 비교" not in REMODEL
     assert "#liveBtn, #liveBar, .studio #extraBtn { display: none !important; }" in css
     # 카탈로그 가구는 중앙 미리보기 후 명시 확정. 가벽·공유기 등 기존 도구는 유지한다.
-    assert "beginCatalogPlacement(b.dataset.decor)" in REMODEL and 'id="draftConfirm"' in REMODEL
+    assert "startPlace(b.dataset.decor)" in REMODEL and 'id="draftConfirm"' in REMODEL
     assert "follow = (p) =>" in REMODEL and "viewer.routerFollow(p)" in REMODEL
 
 

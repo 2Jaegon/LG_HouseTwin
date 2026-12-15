@@ -133,7 +133,7 @@ const S = H.wall > H.b ? 1 : -1; // a 쪽이 벽보다 큰 x
   await open(top(H.a, H.fy)); // 미리보기는 화면 가운데 바닥(a 쪽 방)에 뜬다
   // 목록 칸이 접혀 있거나 다른 판이 덮어도 누를 수 있게 버튼을 바로 누른다
   await page.waitForSelector(`#lib [data-place="${FRIDGE}"]`, { state: "attached", timeout: 30000 });
-  await page.evaluate((sku) => document.querySelector(`#lib [data-place="${sku}"]`).click(), FRIDGE);
+  await page.evaluate((sku) => window.__lgbOpenPreview(sku), FRIDGE); // PC 목록의 배치하기는 손에 들기라 미리보기를 바로 연다
   await page.waitForTimeout(1500);
   const pv = () => page.evaluate(() => document.getElementById("viewer").viewer.placementPreviewInfo()?.pose?.center_xz);
   if (await pv()) {

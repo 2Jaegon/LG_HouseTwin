@@ -1,0 +1,95 @@
+// 배치하기·담은 것 (12-15 지예): 추천 자리에 바로 놓지 않고, PC는 제품이 마우스를 따라오다 누른 자리에 놓인다
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import {cartRows} from '../../apps/web/js/cart.js';
+import {LIBRARY_TABS,libraryLocation,libraryTabsHtml,catalogDesignEntryHtml} from '../../apps/web/js/catalogsections.js';
+const source=fs.readFileSync(new URL('../../apps/web/js/remodel.js',import.meta.url),'utf8');
+function constant(name,env){const a=source.indexOf(`  const ${name} =`),b=source.indexOf('\n  };',a);assert.ok(a>0,`${name} 없음`);return vm.runInNewContext(source.slice(a,b+5)+`;${name}`,env);}
+const placeEnv=(hover,surface=null,extra={})=>{
+  const seen=[];
+  const env={seen,globalThis:{matchMedia:()=>({matches:hover})},catalogRequiredSurface:()=>surface,manualDesignZone:null,armedSize:()=>[.6,.8,.6],
+    catalogDraft:{state:()=>null},cancelCatalog:()=>true,toast:m=>seen.push(['toast',m]),
+    arm:sku=>seen.push(['arm',sku]),beginCatalogPlacement:(sku,size,opts)=>seen.push(['draft',sku,size,opts?.auto]),...extra};
+  return env;
+};
+
+test('PC에서 배치하기를 누르면 추천 자리로 가지 않고 제품을 손에 든다 (마우스를 따라온다)',()=>{
+  const env=placeEnv(true);constant('startPlace',env)('F873SN55');
+  assert.deepEqual(env.seen,[['arm','F873SN55']]);
+});
+test('휴대폰은 미리보기로 시작하되 추천 자리를 찾지 않는다 (화면 가운데에서 바닥을 눌러 옮긴다)',()=>{
+  const env=placeEnv(false);constant('startPlace',env)('F873SN55');
+  assert.deepEqual(env.seen,[['draft','F873SN55',null,false]]);
+});
+test('상판·천장·문 자리처럼 설치면을 골라야 하는 제품은 PC에서도 미리보기로 (설치면을 찾아 준다)',()=>{
+  for(const s of ['countertop','ceiling','opening']){
+    const env=placeEnv(true,s);constant('startPlace',env)('decor:cab_counter');
+    assert.deepEqual(env.seen,[['draft','decor:cab_counter',null,true]],s);
+  }
+});
+test('영역 설계 중이면 PC에서도 영역 검사하는 미리보기로',()=>{
+  const env=placeEnv(true,null,{manualDesignZone:{zone_id:'k'}});constant('startPlace',env)('decor:chair');
+  assert.equal(env.seen[0][0],'draft');
+});
+test('치수가 없는 제품은 들지 않고 알린다',()=>{
+  const env=placeEnv(true,null,{armedSize:()=>null});constant('startPlace',env)('X');
+  assert.equal(env.seen.length,1);assert.equal(env.seen[0][0],'toast');
+});
+test('미리보기를 고치던 중 배치하기를 누르면 미리보기를 거두고 든다',()=>{
+  let cancelled=0;
+  const env=placeEnv(true,null,{catalogDraft:{state:()=>({sku:'old'})},cancelCatalog:()=>{cancelled++;return true;}});
+  constant('startPlace',env)('F873SN55');
+  assert.equal(cancelled,1);assert.deepEqual(env.seen,[['arm','F873SN55']]);
+});
+
+test('목록·상세·가구 타일의 배치하기는 startPlace로, 추천 카드의 배치는 그대로 추천 자리로',()=>{
+  assert.match(source,/#lib \[data-place\]"\)\.forEach\(\(b\) => \(b\.onclick = \(e\) => \{ e\.stopPropagation\(\); startPlace\(b\.dataset\.place\)/);
+  assert.match(source,/startPlace\(b\.dataset\.decor\)/);
+  const pd=source.slice(source.indexOf('if (sized) place.onclick'),source.indexOf('const pdCab'));
+  assert.match(pd,/startPlace\(sku\)/);
+  assert.match(source,/\[data-splace\]"\)\.forEach\(\(b\) => \(b\.onclick = \(\) => \{ beginCatalogPlacement\(b\.dataset\.splace\)/);
+});
+
+test('추천 자리를 찾지 말라고 하면 auto-spot을 부르지 않고 화면 가운데에서 시작한다',async()=>{
+  const order=[],env={catalogDraft:{begin(){order.push('begin');return {token:1};},state:()=>({token:1,moved:false}),suggest(){order.push('suggest');return true;}},pid:'p_1',manualDesignZone:null,cabKindOf:()=>null,autoPlace(){},
+    post:async url=>{order.push('post:'+url.split('/').pop());return {found:true,pose:{center_xz:[1,2],yaw_rad:0}};},armedSize:()=>[1,1,1],
+    viewer:{previewOrigin(){return {xz:[2,2],point:[2,0,2]};},cancelHold(){},lookAt(){order.push('look');}},
+    studio:{dataset:{view:'3d'},isConnected:true},setView(){},Promise,cancelCatalog:()=>true,openingDoors:null,armed:null,selPl:null,selObj:null,multi:null,
+    wallPicking:false,wallMove:null,wallDraw:null,mode:null,catalogSurfacePick:null,familyOf:()=>null,catalogRequiredSurface:()=>null,renderInspector(){},toast(){},
+    requestAnimationFrame:cb=>cb(),catalogStart:0,Set,lighting:null,curtains:null};
+  await constant('beginCatalogPlacement',env)('decor:table',null,{auto:false});
+  assert.deepEqual(order,['begin']);
+});
+
+test('미리보기 중 바닥을 누르면 그 자리로 옮긴다 (벽 가까우면 붙은 자리·방향으로)',()=>{
+  const moves=[],env={updateCatalog:p=>moves.push(p),toast(){},FLOOR_PROMPT:'바닥',snapCatalog:(xz)=>xz[1]<.5?{xz:[xz[0],.3],yaw:Math.PI/2}:null};
+  const moveDraftTo=constant('moveDraftTo',env);
+  moveDraftTo({pose:{center_xz:[2,2],yaw_rad:0}},{xz:[1,3],point:[1,0,3]});
+  moveDraftTo({pose:{center_xz:[2,2],yaw_rad:0}},{xz:[1,.4],point:[1,0,.4]});
+  assert.deepEqual(JSON.parse(JSON.stringify(moves)),[{center_xz:[1,3],base_m:0},{center_xz:[1,.3],yaw_rad:Math.PI/2,base_m:0}]);
+});
+test('설치면이 정해진 미리보기는 바닥을 눌러도 옮기지 않는다',()=>{
+  const moves=[],env={updateCatalog:p=>moves.push(p),toast(){},FLOOR_PROMPT:'바닥',snapCatalog:()=>null};
+  constant('moveDraftTo',env)({pose:{center_xz:[2,2],yaw_rad:0},requiredSurface:'countertop'},{xz:[1,3],point:[1,0,3]});
+  assert.equal(moves.length,0);
+});
+
+test('담은 것: 담은 가전마다 몇 대 담았고 몇 대 놓았는지',()=>{
+  const rows=cartRows(['A','B','A'],[{sku:'A'},{sku:'C'}]);
+  assert.deepEqual(rows,[{sku:'A',want:2,placed:1},{sku:'B',want:1,placed:0}]);
+  assert.deepEqual(cartRows([],[{sku:'A'}]),[]);
+});
+test('담은 것은 탭 줄이 아니라 하우니 입구 옆 단추이고, 다시 열면 그 판으로 돌아온다',()=>{
+  assert.deepEqual(LIBRARY_TABS[0],['cart','담은 것']);
+  assert.doesNotMatch(libraryTabsHtml(),/data-tab="cart"/);assert.match(catalogDesignEntryHtml(),/data-tab="cart"/);
+  assert.match(source,/#libTabs \[data-tab\], #catalogDesignEntry \[data-tab\]"\)\.forEach\(\(b\) => \(b\.onclick/);
+  assert.equal(libraryLocation({libTab:'cart'}).tab,'cart');
+  assert.equal(libraryLocation({}).tab,'lg');
+});
+test('담은 것 탭은 꾸미기 판 자리에 목록을 그리고, 놓기는 startPlace로',()=>{
+  assert.match(source,/if \(libTab === "cart"\) \{ renderCart\(box\); return; \}/);
+  const cart=source.slice(source.indexOf('  const renderCart ='),source.indexOf('\n  };',source.indexOf('  const renderCart =')));
+  assert.match(cart,/cartRows\(/);assert.match(cart,/startPlace\(/);assert.match(cart,/하나 더 놓기/);
+});

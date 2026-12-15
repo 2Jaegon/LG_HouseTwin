@@ -138,7 +138,7 @@ const check = (name, ok, info = "") => {
   const placed = async () => (await (await fetch(`${BASE}/api/projects/${pid}`)).json()).scene_state.placements.length;
   const before = await placed();
   for (const n of [0, 1]) {
-    await page.click(`#lib .prod .place-btn >> nth=${n}`);
+    await page.evaluate((n) => window.__lgbOpenPreview(document.querySelectorAll("#lib .prod .place-btn")[n].dataset.place), n); // PC 목록의 배치하기는 손에 들기라 미리보기를 바로 연다
     if (!(await require("./confirm_draft.js")(page))) break;
   }
   check("배치하기 → 배치 확정으로 3D에 놓기 (두 제품 차례로)", (await placed()) === before + 2, `${before} → ${await placed()}`);

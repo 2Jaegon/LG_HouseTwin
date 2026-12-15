@@ -262,6 +262,29 @@ def test_key_without_credit_hands_over_to_the_next_one():
     assert got.choices[0].message.parsed == want
 
 
+class SlowChat(FlakyChat):
+    """큰 모델만 시간 초과(120초)로 끝나는 키 (2026-12-15 운영 5번 키 gemini-4-hydrogen)."""
+
+    def _parse(self, **kw):
+        import httpx
+        import openai
+        self.models.append(kw["model"])
+        if kw["model"] == self._busy:
+            raise openai.APITimeoutError(request=httpx.Request("POST", GEMINI_URL + "chat/completions"))
+        return FakeChat._parse(self, **kw)
+
+
+def test_timed_out_key_is_skipped_on_the_next_call():
+    """도면 하나 읽는 데 AI를 여러 번 부른다. 부를 때마다 같은 키에서 120초씩 기다려 10분 가까이 걸렸다 (2026-12-15)."""
+    from core.ai_style import GeminiChat
+    want = StyleIntent(palette=["#FFFFFF"], materials=["white"], summary="화이트")
+    slow, good = SlowChat(want, busy_model="gemini-big"), FakeChat(want)
+    chat = GeminiChat([("t7-one", slow), ("t7-two", good)])
+    for _ in range(2):
+        chat.chat.completions.parse(model="gemini-big", messages=[], response_format=StyleIntent)
+    assert slow.models.count("gemini-big") == 1
+
+
 def test_rested_key_comes_back(monkeypatch):
     import core.ai_style as m
     monkeypatch.setattr(m, "GEMINI_KEY_REST_S", 0.0)
