@@ -73,6 +73,13 @@ def test_product_attributes_do_not_start_a_room_design():
     assert read_request("거실과 주방을 300만 원 안으로 꾸며 줘").intent == "design_request"
 
 
+def test_explicit_current_color_edit_stays_in_existing_design():
+    for prompt in ("현재 냉장고 색만 화이트로", "냉장고 색만 화이트로"):
+        assert read_request(prompt, has_design=True).intent == "edit_current", prompt
+    for prompt in ("베이지 냉장고 추천해 줘", "300만 원 이하 냉장고 보여 줘"):
+        assert read_request(prompt, has_design=True).intent == "other", prompt
+
+
 def test_people_and_budget_forms():
     assert read_request("4인 가족 주방, 300만원").people_count == 4
     assert read_request("4인 가족 주방, 300만원").budget_krw == 3_000_000
