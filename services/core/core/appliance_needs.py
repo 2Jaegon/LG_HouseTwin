@@ -13,7 +13,7 @@ from .ai_products import CATEGORY_WORDS
 from .hauni_intent import _budget
 
 # 품목 이름과 별칭은 전체 카탈로그가 쓰는 공통 사전에서 읽는다.
-from .catalog_query import category_mentions, model_matches_in_text
+from .catalog_query import category_mentions, model_matches_in_text, normalize_query
 
 _END = re.compile(r"[.?!\n]")
 # 품목 뒤 첫 동사. 이미 있음·계속 씀·빼기 = owned, 사기·보기·추천 = buy
@@ -120,6 +120,37 @@ def _items(t: str, products=()) -> tuple[list[str], list[str], str | None]:
     return buy, drop, focus
 
 
+def exact_models_in_text(text, products):
+    """등록된 정확 SKU만 찾는다. 조회용 공유 모델코드 후보를 명시 선택으로 오인하지 않는다."""
+    found = []
+    normalized = normalize_query(text)
+    for p in products:
+        if normalize_query(p.sku) not in normalized:
+            continue
+        pattern = r"(?<![A-Za-z0-9])" + r"\s*".join(re.escape(c) for c in p.sku) + r"(?![A-Za-z0-9])"
+        if match := re.search(pattern, text, re.I):
+            found.append((match.start(), p))
+    return [p for _, p in sorted(found, key=lambda x: x[0])]
+
+
+def model_quantities(text, models):
+    """실제 언급한 SKU 뒤의 수량. 제품 숫자·모델코드 숫자는 수량으로 읽지 않는다."""
+    spans = []
+    for p in models:
+        pattern = r"(?<![A-Za-z0-9])" + r"\s*".join(re.escape(c) for c in p.sku) + r"(?![A-Za-z0-9])"
+        if m := re.search(pattern, text, re.I):
+            spans.append((m.start(), m.end(), p.sku))
+    spans.sort()
+    out = {}
+    for i, (_, end, sku) in enumerate(spans):
+        stop = spans[i + 1][0] if i + 1 < len(spans) else len(text)
+        if (m := _QTY.search(text[end:stop])) and (n := _n(m[1])) and 1 <= n <= 50:
+            out[sku] = n
+    if not spans and len(models) == 1 and (m := _QTY.search(text)) and (n := _n(m[1])):
+        out[models[0].sku] = n
+    return out
+
+
 def read_needs(text: str, products=()) -> dict:
     """한 발화의 변경분. 상품 선택이나 저장은 하지 않으며 실제 카탈로그의 별칭도 사용한다."""
     t = (text or "").strip()
@@ -211,12 +242,19 @@ def read_needs(text: str, products=()) -> dict:
             strict.append("color")
     if strict:
         prefs["strict"] = strict
-    models = model_matches_in_text(t, products) if products else []
+    models = (exact_models_in_text(t, products) or model_matches_in_text(t, products)) if products else []
     raw_models = _MODEL.findall(t)
     if models or raw_models:
         out["query"] = models[0].sku if len(models) == 1 else " ".join(p.sku for p in models) if models else " ".join(s.upper() for s in raw_models)
         if models:
             out["buy"] = list(dict.fromkeys(p.category for p in models))
+            model_qty = model_quantities(t, models)
+            if model_qty:
+                totals = {}
+                for p in models:
+                    if p.sku in model_qty:
+                        totals[p.category] = totals.get(p.category, 0) + model_qty[p.sku]
+                out["quantities"] = {**out.get("quantities", {}), **totals}
     return out
 
 
@@ -231,7 +269,7 @@ def conversation_intent(text: str, read: dict) -> str:
         return "compare"
     if read.get("query"):
         return "lookup"
-    changing = any(read.get(k) for k in ("replace", "drop", "focus", "add", "clear_budget", "budget_krw", "caps", "unit_caps", "quantities", "dimensions", "prefs", "sort"))
+    changing = any(read.get(k) for k in ("people_count", "replace", "drop", "focus", "add", "clear_budget", "budget_krw", "caps", "unit_caps", "quantities", "dimensions", "prefs", "sort"))
     if not changing and re.search(r"보여|보고|조회|검색|찾아", t) and not re.search(r"살|사고|구매|교체|바꾸|새로", t):
         return "lookup"
     return "update"

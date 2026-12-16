@@ -14,7 +14,7 @@ import re
 from recommender.styles import style_words
 
 from .ai_products import CATEGORY_WORDS, CATEGORY_KO, categories_named
-from .appliance_needs import conversation_intent, merge_needs, read_needs
+from .appliance_needs import conversation_intent, exact_models_in_text, model_quantities, merge_needs, read_needs
 from .catalog_query import category_metadata, model_matches_in_text
 from .hauni_intent import SKU, _budget
 
@@ -166,7 +166,7 @@ def read_design_turn(text: str, draft: dict | None = None, reader=None, *, produ
             candidate["budget_scope"] = said.get("budget_scope") or (d.get("needs") or {}).get("budget_scope")
         current = next((z for z in d.get("zones") or [] if z["zone_id"] == d.get("zone_id")), None)
         lead = "현재 설계는 유지하고 비교할 후보를 볼게요." if intent != "lookup" else "요청한 제품을 왼쪽에서 살펴보세요."
-        return {"patch": {}, "intent": intent, "candidate_needs": candidate,
+        return {"patch": {}, "intent": intent, "candidate_needs": candidate, "candidate_people_count": said.get("people_count"),
                 "ask": {"key": "appliance_selection", "question": f"{area_label(current)}에 놓을 가전을 골라보세요." if current else "가전을 골라보세요.",
                     "choices": [{"label": "추천 목록 보기", "action": "appliances", "mode": "recommend"}]},
                 "message": lead}
@@ -179,11 +179,22 @@ def read_design_turn(text: str, draft: dict | None = None, reader=None, *, produ
             out["patch"]["categories"] = out["patch"]["needs"]["wanted"]
     if is_catalog:
         out["intent"] = intent
+        if not re.search(r"배치안|배치\s*미리|설계안|주방\s*미리|배치해|배치\s*해", text or ""):
+            out["patch"].pop("preview", None)
     if intent != "select":
         out["patch"].pop("skus", None)
     elif said.get("query"):
-        models = model_matches_in_text(said["query"], products) if products else []
+        exact = exact_models_in_text(text, products) if products else []
+        models = exact or (model_matches_in_text(said["query"], products) if products else [])
+        if len(models) > 1 and not exact:
+            return {"patch": {}, "intent": "lookup", "ask": None, "reference_candidates": [p.sku for p in models],
+                    "message": "같은 모델코드에 색상·사양이 다른 제품이 있어요. 추가할 모델번호를 하나 골라 주세요."}
         out["patch"]["skus"] = [p.sku for p in models] if products else [said["query"]]
+        quantities = model_quantities(text, models)
+        if quantities:
+            if re.search(r"대\s*(?:를)?\s*더|추가로", text):
+                quantities = {sku: count + (d.get("skus") or []).count(sku) for sku, count in quantities.items()}
+            out["patch"]["sku_quantities"] = quantities
     return out
 
 
