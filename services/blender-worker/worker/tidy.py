@@ -75,7 +75,8 @@ def _fit(o: Opening, free: list[tuple[float, float]]) -> float | None:
     return best
 
 
-def tidy_openings(room: Room) -> Room:
+def tidy_openings(room: Room, max_shift: float = MAX_SHIFT_M) -> Room:
+    """max_shift: 이보다 멀리 비켜야 하는 문은 뺀다 (읽은 자리가 틀린 것). 벽을 옮긴 뒤에는 멀어도 비킨다"""
     walls = {w.wall_id: w for w in room.walls}
     placed: dict[str, list[Opening]] = {}
     result: dict[str, Opening | None] = {}
@@ -103,16 +104,16 @@ def tidy_openings(room: Room) -> Room:
             continue
         others = [(q.offset_m - GAP_M, q.offset_m + q.width_m + GAP_M) for q in mine]
         off = _fit(o, _free(L, blocked + others))
-        if off is None or abs(off - o.offset_m) > MAX_SHIFT_M:
+        if off is None or abs(off - o.offset_m) > max_shift:
             # 닿는 벽 면에서 면까지 꽉 채워 그린 문·창: 틈은 못 남겨도 면 사이에는 둔다. 틈만큼까지 넓으면 면에 맞춰 줄인다
             tight = _free(L, faces + others)
             off = _fit(o, tight)
-            if off is None or abs(off - o.offset_m) > MAX_SHIFT_M:
+            if off is None or abs(off - o.offset_m) > max_shift:
                 a, b = max(tight, key=lambda f: min(f[1], o.offset_m + o.width_m) - max(f[0], o.offset_m), default=(0.0, 0.0))
                 if 0 < o.width_m - (b - a) <= 2 * GAP_M and a - GAP_M <= o.offset_m and o.offset_m + o.width_m <= b + GAP_M:
                     o = o.model_copy(update={"offset_m": round(a, 3), "width_m": round(b - a, 3)})
                     off = o.offset_m
-        if off is not None and abs(off - o.offset_m) <= MAX_SHIFT_M:
+        if off is not None and abs(off - o.offset_m) <= max_shift:
             if abs(off - o.offset_m) > 1e-6:
                 o = o.model_copy(update={"offset_m": round(off, 3)})
         elif o.type != "window":

@@ -263,6 +263,8 @@ GONE_M = 0.05    # 줄어 이보다 짧아진 벽은 없앤다
 MERGE_M = 0.05   # 옮긴 벽이 나란한 벽에서 이 안이면 합친다
 MIN_OVERLAP_M = 0.1  # 나란한 벽과 길이가 이만큼 겹쳐야 그 벽을 지나가지 못한다 (웹 wallmove.js와 같다)
 FLOOR_REACH_M = 0.2  # 바닥 테두리·영역 꼭짓점이 벽 가운데 줄에서 이만큼(+두께 반) 안이면 그 벽 위에 있다
+OUTLINE_EDGE_M = 0.05  # 벽에서 이만큼 나간 점이 집 테두리 밖이면 그쪽으로는 못 간다 (테두리 위에 놓인 바깥벽)
+OUTLINE_STEP_M = 0.25  # 벽을 따라 이 간격으로 테두리까지 거리를 잰다
 MIN_WALL_H, MAX_WALL_H = 0.1, 5.0
 MIN_OPENING_H = 0.3
 
@@ -361,25 +363,6 @@ def _outer_wall(walls: list[Wall], w: Wall, s: Wall, c: float, n) -> bool:
     return True
 
 
-def _carry(room: Room, wall_id: str, sash_id: str, c: float, d: float, n) -> tuple[Room, dict]:
-    """새시(바깥쪽 나란한 벽, 벽을 다 덮는다)를 지나 더 민다: 새시 줄에서 합친 뒤 새시를 남은 만큼 바깥으로 (집이 열리지 않게).
-    지예: 끌 수 있는 길이가 딱 새시까지였다. → info에 carried(새시 id)와 legs([{wall, delta, old}] 차례대로)"""
-    first, a = move_wall(room, wall_id, c)
-    if not a["merged"]:
-        raise ValueError("through")
-    ns = outward(first, sash_id)
-    rest = (d - c) * (n[0] * ns[0] + n[1] * ns[1])
-    legs = [{"wall": wall_id, "delta": a["delta"], "old": room.wall(wall_id)}]
-    if abs(rest) < 0.001:
-        return first, {**a, "carried": sash_id, "legs": legs}
-    fixed, b = move_wall(first, sash_id, rest)
-    removed = [*a["removed"], *b["removed"]]
-    return fixed, {"moved": wall_id, "delta": a["delta"], "removed": removed, "merged": True, "merged_into": sash_id, "carried": sash_id,
-                   "stretched": [x for x in dict.fromkeys([*a["stretched"], *b["stretched"]]) if x not in removed],
-                   "added": [x for x in [*a["added"], *b["added"]] if x not in removed],
-                   "legs": [*legs, *[{**leg} for leg in b.get("legs", [{"wall": sash_id, "delta": b["delta"], "old": first.wall(sash_id)}])]]}
-
-
 def _height(w: Wall) -> float:
     return (w.measured.height_m if w.measured is not None and w.measured.height_m else None) or w.scanned.height_m
 
@@ -416,18 +399,59 @@ def _raise_on(keep: list[Wall], openings: list[Opening], s_id: str, new: Wall, w
     return keep[:i] + [p[2] for p in pieces] + keep[i + 1:], out, [p[2].wall_id for p in pieces[1:]]
 
 
-def move_wall(room: Room, wall_id: str, distance_m: float) -> tuple[Room, dict]:
+def _inside(ring, p) -> bool:
+    out = False
+    for a, b in zip(ring, list(ring[1:]) + [ring[0]]):
+        if (a[1] > p[1]) != (b[1] > p[1]) and p[0] < a[0] + (p[1] - a[1]) * (b[0] - a[0]) / (b[1] - a[1]):
+            out = not out
+    return out
+
+
+def outline_reach(ring, w: Wall, n) -> float:
+    """벽 w를 n 쪽으로 옮길 때 집 테두리 ring(벽 가운데 줄)을 넘지 않는 거리 m. 벽을 따라 여러 점에서 n 쪽으로 테두리까지 재어 가장 짧은 것.
+    한 점이라도 테두리 위에서 바로 앞이 밖이면(바깥벽) 0. 벽이 테두리 밖으로 삐져나온 곳(스캔 벽 끝)의 점은 보지 않는다.
+    웹 wallmove.outlineReach와 같다"""
+    L, (ux, uy) = math.dist(w.start, w.end), _unit(w)
+    inset = min(0.2, L / 4)
+    k = max(2, math.ceil((L - 2 * inset) / OUTLINE_STEP_M) + 1)
+    best = math.inf
+    for i in range(k):
+        t = inset + (L - 2 * inset) * i / (k - 1)
+        px, py = w.start[0] + ux * t, w.start[1] + uy * t
+        if not _inside(ring, (px + n[0] * OUTLINE_EDGE_M, py + n[1] * OUTLINE_EDGE_M)):
+            if _inside(ring, (px - n[0] * OUTLINE_EDGE_M, py - n[1] * OUTLINE_EDGE_M)):
+                return 0.0
+            continue
+        for a, b in zip(ring, list(ring[1:]) + [ring[0]]):
+            ex, ey = b[0] - a[0], b[1] - a[1]
+            den = n[0] * ey - n[1] * ex
+            if abs(den) < 1e-12:
+                continue
+            qx, qy = a[0] - px, a[1] - py
+            r, v = (qx * ey - qy * ex) / den, (qx * n[1] - qy * n[0]) / den
+            if r > OUTLINE_EDGE_M and 0 <= v <= 1:
+                best = min(best, r)
+    return best
+
+
+def move_wall(room: Room, wall_id: str, distance_m: float, outline=None) -> tuple[Room, dict]:
     """벽 하나를 수직으로 distance_m 옮긴다 (+ = 바깥쪽, outward). 벽 id는 그대로.
 
     끝이 이 벽에 닿아 있던 나란하지 않은 벽은 그 끝이 따라와 늘고 준다 (나란한 다른 벽에도 닿아 있으면 그대로).
     같은 줄로 이어지던 벽과는 짧은 벽을 세워 잇는다. 0이 된 벽은 없애고, 반대로 넘어가면 ValueError.
-    옮긴 벽이 나란한 벽 위에 겹치면(새시까지 민 것) 옮긴 벽과 그 문·창을 없앤다.
+    옮긴 벽이 나란한 벽 위에 겹치면(새시까지 민 것) 옮긴 벽은 없어지고 그 문·창은 그 벽으로 간다.
+    outline: 집의 처음 바깥 테두리(벽 가운데 줄). 없으면 지금 벽으로 찾는다. 그 너머로 옮기면 ValueError("outside")
+    (지예 12-16: 확장은 원래 바깥 벽 이상으로 넘어가지 않게).
     → (고친 집, {moved, stretched, removed, added, merged})"""
     w = room.wall(wall_id)
     d = float(distance_m)
     if not 0.001 <= abs(d) <= MAX_MOVE_M:
         raise ValueError("distance")
     nx, ny = outward(room, wall_id)
+    ring = outline if outline is not None else floor_outline(room.walls)
+    k = 1.0 if d > 0 else -1.0
+    if ring and abs(d) > outline_reach(ring, w, (nx * k, ny * k)) + MERGE_M:
+        raise ValueError("outside")
     snap = []  # 바깥벽(새시) 면 앞까지 밀었으면 그 줄로 합친다 (지예 12-15: 면에 붙어 새시가 그대로 남고 창만 따라갔다)
     for s in room.walls:
         if s.wall_id == wall_id or not _parallel(s, w) or _overlap(w, s) < MIN_OVERLAP_M:
@@ -444,7 +468,6 @@ def move_wall(room: Room, wall_id: str, distance_m: float) -> tuple[Room, dict]:
     walls: dict[str, Wall] = {x.wall_id: x for x in room.walls}
     walls[wall_id] = _seg_wall(w, shift(w.start), shift(w.end), measured=w.measured)
     stays = [x for x in others if _parallel(x, w)]
-    shift_to = lambda p, t: (p[0] + nx * t, p[1] + ny * t)  # noqa: E731
     for s in stays:  # 나란히 겹친 바깥벽(새시)은 그 줄까지만. 지나가면 집 밖으로 나간다. 집 안 벽은 지나간다 (웹 wallmove.moveRange와 같다)
         if _overlap(w, s) < MIN_OVERLAP_M:
             continue
@@ -453,8 +476,6 @@ def move_wall(room: Room, wall_id: str, distance_m: float) -> tuple[Room, dict]:
         if abs(c) <= ((w.thickness_m or DEFAULT_T) + (s.thickness_m or DEFAULT_T)) / 2:
             continue  # 몇 cm 어긋나 겹친 벽(스캔·도면)은 막지 않는다
         if ((c > 0 and d > c + MERGE_M) or (c < 0 and d < c - MERGE_M)) and _outer_wall(room.walls, w, s, c, (nx, ny)):
-            if c > 0 and _covered(shift_to(w.start, c), shift_to(w.end, c), (s.start, s.end)):
-                return _carry(room, wall_id, s.wall_id, c, d, (nx, ny))
             raise ValueError("through")
     stretched, gone = [], []
 
@@ -545,8 +566,6 @@ def move_wall(room: Room, wall_id: str, distance_m: float) -> tuple[Room, dict]:
     openings, came, joined = [], [], []
     keep = [walls[x.wall_id] for x in room.walls if x.wall_id not in gone] + [walls[a] for a in added]
     for o in room.openings:
-        if laps and o.wall_id == wall_id and o.type == "door" and any(min(hi, o.offset_m + o.width_m) - max(lo, o.offset_m) > REPLACE_M for lo, hi in laps):
-            continue  # 합친 자리의 옮긴 벽 문은 발코니로 나가던 문이라 없앤다 (새시에 합칠 때와 같다)
         if o.wall_id in lapped and on_new(o):
             a, b = opening_span(room, o)
             t = min(_off(a, new.start, new.end)[0], _off(b, new.start, new.end)[0])
@@ -554,11 +573,11 @@ def move_wall(room: Room, wall_id: str, distance_m: float) -> tuple[Room, dict]:
             joined.append(openings[-1])
             continue
         if o.wall_id in gone:
-            # 줄어 없어진 옆벽의 문·창은 늘어나 그 자리를 덮은 벽으로 옮겨 간다. 합친 벽의 창은 새시로 간다
-            # (지예: 창까지 없어졌다. 발코니로 나가던 문은 확장하면 필요 없어 없앤다)
+            # 줄어 없어진 옆벽의 문·창은 늘어나 그 자리를 덮은 벽으로 옮겨 간다. 합친 벽의 문·창은 새시로 간다
+            # (지예: 창까지 없어졌다. 12-16: 문도 사라졌다. 전에는 발코니로 나가던 문이라 없앴다)
             a, b = opening_span(room, o)
             if o.wall_id == wall_id:
-                a, b, host = shift(a), shift(b), into if o.type == "window" else None
+                a, b, host = shift(a), shift(b), into
             else:
                 host = next((x for x in keep if _covered(a, b, (x.start, x.end))), None)
             if host is not None:
@@ -574,20 +593,30 @@ def move_wall(room: Room, wall_id: str, distance_m: float) -> tuple[Room, dict]:
             same_dir = _unit(old)[0] * _unit(cur)[0] + _unit(old)[1] * _unit(cur)[1] > 0
             o = o.model_copy(update={"offset_m": round(t if same_dir else t - o.width_m, 3)})
         openings.append(o)
-    # 옮겨 온 창이 새시의 원래 문·창과 벽 따라 겹치면 옮겨 온 것이 그 자리를 차지한다 (edit_openings와 같은 규칙)
-    openings = [o for o in openings if any(o is n for n in came) or not any(n.wall_id == o.wall_id and min(n.offset_m + n.width_m, o.offset_m + o.width_m)
-                                                             - max(n.offset_m, o.offset_m) > REPLACE_M for n in came)]
-    # 겹친 벽에서 온 문·창이 옮긴 벽의 창과 겹치면 옮긴 벽 것이 그 자리를 차지한다
-    own = [o for o in openings if o.wall_id == wall_id and not any(o is j for j in joined)]
-    openings = [o for o in openings if not any(o is j for j in joined) or not any(
-        min(n.offset_m + n.width_m, o.offset_m + o.width_m) - max(n.offset_m, o.offset_m) > REPLACE_M for n in own)]
+    def lap(a: Opening, b: Opening) -> bool:  # 같은 벽에서 벽 따라 겹친다
+        return a.wall_id == b.wall_id and min(a.offset_m + a.width_m, b.offset_m + b.width_m) - max(a.offset_m, b.offset_m) > REPLACE_M
+
+    def has(xs, o) -> bool:
+        return any(o is x for x in xs)
+
+    # 새시로 옮겨 온 창이 새시의 원래 문·창과 겹치면 옮겨 온 창이 그 자리를 차지한다 (edit_openings와 같은 규칙).
+    # 옮겨 온 문은 그 자리의 원래 문·창에 자리를 내준다 (바깥 창을 문으로 지우지 않는다)
+    stay = [o for o in openings if not has(came, o)]
+    won = [n for n in came if n.type == "window" or not any(lap(n, o) for o in stay)]
+    openings = [o for o in openings if has(won, o) or (has(stay, o) and not any(lap(n, o) for n in won))]
+    # 겹친 벽에서 온 문·창과 옮긴 벽 것이 겹치면: 옮긴 벽의 창이 그 자리를 차지하고, 옮긴 벽의 문은 자리를 내준다
+    own = [o for o in openings if o.wall_id == wall_id and not has(joined, o)]
+    yield_ = [o for o in own if o.type != "window" and any(lap(o, j) for j in joined)]
+    own = [o for o in own if not has(yield_, o)]
+    openings = [o for o in openings if not has(yield_, o) and (not has(joined, o) or not any(lap(n, o) for n in own))]
     merged = merged or bool(laps)
     floor = moved_ring(room.floor, w, delta) if room.floor else room.floor
     floors = [moved_ring(r, w, delta) for r in room.floors] if room.floors else room.floors
     if into is not None:
         keep, openings, more = _raise_on(keep, openings, into.wall_id, new, w, {x.wall_id for x in keep})
         added += more
-    fixed = tidy_openings(room.model_copy(update={"walls": keep, "openings": openings, "floor": floor, "floors": floors}))
+    # 옮긴 벽 끝이 옆 벽의 문 자리에 닿으면 그 벽 빈자리로 비킨다: 멀어도 지우지 않는다 (지예 12-16: 확장하면 문이 사라졌다)
+    fixed = tidy_openings(room.model_copy(update={"walls": keep, "openings": openings, "floor": floor, "floors": floors}), max_shift=math.inf)
     return fixed, {"moved": wall_id, "delta": [round(delta[0], 3), round(delta[1], 3)], "stretched": stretched,
                    "removed": list(dict.fromkeys(gone)), "added": added, "merged": merged, "merged_into": into.wall_id if into is not None else None,
                    "absorbed": sorted(lapped)}
