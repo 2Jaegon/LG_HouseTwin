@@ -1,11 +1,9 @@
 """Exact owner SKU site requirements; physical motion never inferred from previews."""
 import importlib
-import math
 
 import pytest
 
-OVENS = ("ML39BW MLJ32ERS MLJ32EWSO MLJ32HRS MLJ32HWS MLJ32MRS MLJ32PWSO "
-         "MLJ39ER MLJ39EW MLJ39EWO MLJ39HW MLJ39KR MLJ39PR MLJ39WW").split()
+OVENS = ["ML39BW", "MLJ32ERS", "MLJ32EWSO", "MLJ32HRS", "MLJ32HWS", "MLJ32MRS", "MLJ32PWSO", "MLJ39ER", "MLJ39EW", "MLJ39EWO", "MLJ39HW", "MLJ39KR", "MLJ39PR", "MLJ39WW"]
 GAPS = {"left": 100, "right": 100, "back": 100, "top": 200}
 
 
