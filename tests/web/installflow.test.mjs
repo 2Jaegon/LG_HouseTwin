@@ -44,3 +44,11 @@ test("하우니 말은 받침에 맞춘 조사", () => {
   assert.match(hauniMeasureText("냉장고", M("measure", "built_in")), /^냉장고는 빌트인/);
   assert.match(hauniMeasureText("식기세척기 오븐", M("measure", "in_cab")), /^식기세척기 오븐은 가구장/);
 });
+
+test("3D 글자가 화면에서 겹치면 아래로 비켜 놓는다", async () => {
+  const { spreadTags } = await import("../../apps/web/js/installflow.js");
+  const out = spreadTags([{ x: 774, y: 461, w: 80 }, { x: 788, y: 460, w: 90 }, { x: 300, y: 100, w: 80 }]);
+  assert.equal(out[0], 461);
+  assert.ok(Math.abs(out[1] - out[0]) >= 26, String(out));
+  assert.equal(out[2], 100); // 떨어진 글자는 그대로
+});
