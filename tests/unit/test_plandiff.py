@@ -114,3 +114,12 @@ def test_door_in_a_partly_opened_stretch_stays_open_over_its_whole_width():
     [o] = run(scan_room(y1=1.5), plan=plan, openings=[door]).openings   # 스캔 바닥은 문 폭 중간(1.5)에서 끝난다
     assert o.type == "opening" and o.offset_m == pytest.approx(0.18, abs=0.04)
     assert o.offset_m + o.width_m == pytest.approx(1.9)   # 문이 열려 있던 1.9까지는 벽으로 막지 않는다
+
+
+def test_plan_wall_with_the_scan_wall_just_beyond_it_is_not_opened():
+    """우리 집 부엌 옆 벽(fw56, 2026-12-16): 스캔 방 벽이 도면 벽보다 37 cm 바깥에 찍혀 그 사이로 스캔 바닥이 지나갔다.
+    스캔 벽이 길어 이 도면 벽과 같은 벽으로 짝지어지지 않으니, 도면 벽이 스캔 바닥 안에 있다고 1.9 m를 뚫었다.
+    나란한 스캔 벽이 같은 벽으로 볼 거리(MATCH_M) 안에 있으면 그 벽이 조금 비켜 찍힌 것이다."""
+    plan = plan_house(extra=[wall("f6", (0, 2), (2, 2), 0.1)])
+    r = run(scan_room(y1=2.37), plan=plan)       # 스캔 윗벽(길이 4.8)이 도면 벽 f6(길이 2)보다 37 cm 위
+    assert same_walls(r, plan) and r.openings == []

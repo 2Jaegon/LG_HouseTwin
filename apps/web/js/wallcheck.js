@@ -4,7 +4,7 @@
 import { api, apiUrl, esc, toast } from "./core.js";
 import { snapPoint, createEdit, viewBox, zoomBox, hitWall, pickWall, pickOpening, openingEnds, openingSymbol } from "./walledit.js";
 import { askRemove } from "./rmchoice.js";
-import { pullDistance, snapMove, sashDistance, movedSeg, moveNote, mergedText, fitMove, WIN_STYLES, WIN_PRESETS, wallTopMm, presetMm, presetTitle } from "./wallmove.js";
+import { pullDistance, snapMove, sashDistance, movedSeg, moveNote, mergedText, fitMove, setOutline, WIN_STYLES, WIN_PRESETS, wallTopMm, presetMm, presetTitle } from "./wallmove.js";
 
 const TAP_PX = 8;    // 이보다 많이 움직이면 누르기가 아니라 끌기
 const REACH_PX = 16; // 손가락·마우스가 벽에 닿았다고 보는 거리 (화면 px)
@@ -45,6 +45,7 @@ export async function openWallCheck({ pid, token, again = false }) {
 }
 
 function mount(pid, token, data, resolve, again) {
+  setOutline(data.outline); // 확장은 집의 처음 바깥 테두리까지만 (서버 move_wall과 같다)
   let edit = createEdit(data.walls);
   // 읽힌 문·창 (id가 없는 예전 서버는 빼기만 못 한다)
   let read = data.openings.map((o) => ({ ...o, wall: o.wall_id }));
@@ -181,6 +182,7 @@ function mount(pid, token, data, resolve, again) {
   const selOpening = () => (sel?.kind === "opening" ? read.find((o) => o.id === sel.id) : null);
   const reload = async () => {
     data = await api(`/api/projects/${pid}/walls/check`);
+    setOutline(data.outline);
     edit = createEdit(data.walls);
     read = data.openings.map((o) => ({ ...o, wall: o.wall_id }));
     if (sel?.kind === "wall" && !data.walls.some((w) => w.id === sel.id)) sel = null;

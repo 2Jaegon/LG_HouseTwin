@@ -47,7 +47,7 @@ import { guideHtml, guideState } from "./setupguide.js";
 import { readLength, fmtMm, cardSpot } from "./measure.js";
 import { mountSiteMeasure, siteBody, wallSpot } from "./sitemeasure.js";
 import { DIM_EDGE_PX, dimChainSvg, openMeasureView, savedText } from "./measureview.js";
-import { pullDistance, snapMove, sashDistance, movedSeg, moveRange, movedWalls, outward, fitMove as fitMoveTo, slideOpening, newOpeningAt, openingSpan, lengthEnds, lengthMove, moveNote as sharedMoveNote, mergedText, WIN_STYLES, WIN_PRESETS, wallTopMm, presetMm, presetTitle } from "./wallmove.js";
+import { pullDistance, snapMove, sashDistance, movedSeg, moveRange, movedWalls, outward, setOutline, fitMove as fitMoveTo, slideOpening, newOpeningAt, openingSpan, lengthEnds, lengthMove, moveNote as sharedMoveNote, mergedText, WIN_STYLES, WIN_PRESETS, wallTopMm, presetMm, presetTitle } from "./wallmove.js";
 import { sectionSvg, wallHeightLimits, opEnds, endsHtml, endsBand, wireEnds, opFromEnds, opFigure } from "./wallsection.js";
 import { swatchUrl, TEXTURE_KO } from "./finishes.js";
 import { askRemove, opAtScreen } from "./rmchoice.js";
@@ -3762,8 +3762,7 @@ export async function customer(pid) {
     const r = await wallOp(`${w.wall_id}/move`, { distance_m: d });
     wallMove.d = 0; wallMove.stop = null; peekKey = "";
     if (r.removed?.includes(w.wall_id)) { wallMove.id = null; viewer.markWall(null); } // 합쳐 없어진 벽의 바닥 표시가 남지 않게
-    toast(r.carried ? `벽을 새시와 합친 뒤 새시째 바깥으로 옮겼어요 (발코니 확장). 그 벽의 창은 새시로 옮겼어요`
-      : mergedText(r) || `벽을 ${d > 0 ? "바깥쪽" : "안쪽"}으로 ${mm(Math.abs(d) * 1000)} mm 옮겼어요${r.removed?.length ? ` · 짧아져 없어진 벽 ${r.removed.length}개` : ""}`);
+    toast(mergedText(r) || `벽을 ${d > 0 ? "바깥쪽" : "안쪽"}으로 ${mm(Math.abs(d) * 1000)} mm 옮겼어요${r.removed?.length ? ` · 짧아져 없어진 벽 ${r.removed.length}개` : ""}`);
     await refresh(true);
     viewer.setWallPreview?.(null);
     if (wallMove) { viewer.setTape(null); renderInspector(); if (!wallMove.id) setHint(wallMove.kind === "op" ? OP_HINT : MOVE_HINT); }
@@ -6061,6 +6060,7 @@ export async function customer(pid) {
     if (!studio.isConnected) return; // 화면을 떠난 뒤 늦게 온 응답은 그리지 않는다
     version = v;
     [project, room, zones, ROOMS, homeInfo, dims] = got;
+    setOutline(room.outline); // 벽 옮기기는 집의 처음 바깥 테두리까지만
     refreshDesignRecommendations();
     inlineAppliances?.sync(applianceSelection(homeInfo?.profile,project.scene_state?.kitchen_assembly));
     lighting?.refreshContext();
