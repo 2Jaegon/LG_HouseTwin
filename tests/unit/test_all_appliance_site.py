@@ -98,3 +98,25 @@ def test_verified_wine_cellars_reject_low_upper_shelf(sku):
     result = evaluate_appliance_site(sku, clearance_mm={"left": 100, "right": 100, "back": 100, "top": 99})
     assert check(result, "ventilation_top")["required"] == 100
     assert result["status"] == "no_fit"
+
+
+@pytest.mark.parametrize("sku", ["HW500DAS", "HW300BBB", "HW300DBL"])
+@pytest.mark.parametrize("distance,status", [(999, "no_fit"), (1000, "fit"), (None, "pending")])
+def test_humidifier_manufacturer_wall_caution_is_not_performance_guidance(sku, distance, status):
+    result = evaluate_appliance_site(sku, base_m=0, facts={"wall_distance_mm": distance, "wall_distance_complete": True})
+    wall = check(result, "wall_distance")
+    assert wall["status"] == status
+    assert wall["required"] == 1000
+    assert "권장" not in wall["note"]
+
+
+def test_incomplete_wall_geometry_does_not_approve_or_hide_known_failure():
+    for distance, status in [(900, "no_fit"), (1500, "pending")]:
+        result = evaluate_appliance_site("HW500DAS", facts={"wall_distance_mm": distance, "wall_distance_complete": False})
+        assert check(result, "wall_distance")["status"] == status
+
+
+def test_wall_geometry_takes_priority_over_stored_humidifier_confirmation():
+    result = evaluate_appliance_site("HW500DAS", facts={"wall_distance_mm": 10, "wall_distance_complete": True},
+        answers={"wall_distance": {"value": 2000, "verified_by": "technician"}})
+    assert check(result, "wall_distance")["status"] == "no_fit"

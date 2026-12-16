@@ -31,3 +31,17 @@ def test_microwave_support_matches_saved_pose_and_install_check(env, height, exp
         assert pl["verdict"] == "no_fit"
         assert item["feasibility"]["verdict"] == "부적격"
     assert svc.get_project(pid)["scene_state"]["placements"][-1]["base_m"] == pytest.approx(height)
+
+
+@pytest.mark.parametrize("position,expected", [([.5, 3], "no_fit"), ([3, 3], "fit")])
+def test_humidifier_real_wall_distance_reaches_saved_install_review(env, position, expected):
+    c, svc, pid = env
+    body = {"sku": "HW500DAS", "center_xz": position, "yaw_rad": .3, "snap": False, "slot": False}
+    placed = c.post(f"/api/projects/{pid}/placements", json=body)
+    assert placed.status_code == 200, placed.text
+    ident = placed.json()["placement"]["placement_id"]
+    report = c.get(f"/api/projects/{pid}/install-check").json()
+    item = next(x for x in report["items"] if x["placement_id"] == ident)
+    wall = next(x for x in item["feasibility"]["checks"] if x["type"] == "wall_distance")
+    assert wall["status"] == expected
+    assert wall["method"] == "derived_geometry"
