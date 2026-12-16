@@ -283,3 +283,35 @@ def test_closet_cell_on_a_plan_only_home_is_not_a_room(client):
     rooms = client.get(f"/api/projects/{pid}/rooms").json()["rooms"]
     assert [round(r["area_m2"]) for r in rooms] == [16]
     assert all("붙박이장" not in r["name"] for r in rooms)
+
+
+def test_gap_cut_by_the_old_rule_is_closed_when_the_house_is_opened(client):
+    """예전 규칙(나란한 스캔 벽에서 30 cm)으로 도면 벽에 낸 트인 곳은 집을 열 때 한 번 다시 보고 메운다 (2026-12-16).
+    지금 규칙으로도 트일 곳(스캔에서 정말 뚫린 칸막이)과 고객이 단 창은 그대로 두고, 바꾸기 전 집은 따로 남겨 되돌릴 수 있다."""
+    from worker.plan_room import PlanWall
+    pid = _project(client)
+    f = lambda x, y: (round((10 - y) * 1000), round(x * 1000))
+    a, b = f(2.5, -0.05), f(2.5, 3.65)
+    plan = _whole_plan()
+    plan = plan.model_copy(update={"walls": plan.walls + [PlanWall(x1=a[0], y1=a[1], x2=b[0], y2=b[1], exterior=False)]})
+    _reader(client, plan)
+    assert client.post(f"/api/projects/{pid}/floorplan", files={"file": ("도면.png", PNG_1PX, "image/png")}).json()["floorplan"]["place"]["found"]
+    svc = main.app.dependency_overrides[main.get_service]()
+    room = svc.get_room(pid)
+    cross = next(w for w in room.walls if abs(w.start[0] - 2.5) < 0.05 and abs(w.end[0] - 2.5) < 0.05)
+    real = next(o for o in room.openings if o.wall_id == cross.wall_id)
+    seen = next(w for w in room.walls if w.seen_m and w.seen_m[1] - w.seen_m[0] > 2 and w.wall_id != cross.wall_id)
+    stale = real.model_copy(update={"opening_id": f"so{seen.wall_id}_0", "wall_id": seen.wall_id, "offset_m": 0.5, "width_m": 1.2})
+    mine = real.model_copy(update={"opening_id": "u1", "type": "window", "wall_id": seen.wall_id, "offset_m": 2.0, "width_m": 0.8,
+                                   "height_m": 1.0, "sill_m": 0.9})
+    old = room.model_copy(update={"openings": room.openings + [stale, mine]})
+    svc._save_room(pid, old)                       # 예전 규칙으로 만들어 둔 집
+    p = svc.get_project(pid)
+    p["floorplan"].pop("gaps", None)
+    svc._save_project(p)
+
+    ids = {o["opening_id"] for o in _room(client, pid)["openings"]}
+    assert stale.opening_id not in ids and {real.opening_id, "u1"} <= ids
+    backup = svc.pdir(pid) / "plan" / "room_before_gaps.json"
+    assert stale.opening_id in backup.read_text(encoding="utf-8")
+    assert svc.get_project(pid)["floorplan"]["gaps"] == 2

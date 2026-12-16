@@ -174,3 +174,36 @@ def test_settle_keeps_a_wall_span_appliance_where_it_is_unless_a_side_wall_cuts_
     assert out.wall("b").start[1] == pytest.approx(0.25)  # 붙은 벽이 적은 아래 옆벽이 올라왔다
     x, y = settle(out, e, (3.6, 0.4), half_w=0.45)  # 올라온 옆벽에 걸친 가전
     assert (x, y) == (pytest.approx(3.6), pytest.approx(y0 + s.u0 + 0.45))  # 옆벽 안으로 딱 그만큼만 민다
+
+
+def test_guide_marks_where_to_measure_inside_the_niche():
+    from recommender.site import guide
+    room = niche_room()
+    g = guide(room, find_site(room, FRIDGE), FRIDGE)
+    assert [x["key"] for x in g] == ["w_mm", "h_mm", "d_mm"]
+    w, h, d = g
+    assert w["xz"][0] == pytest.approx(1.5) and -0.7 < w["xz"][1] < 0  # 옆벽 사이 가운데, 벽감 안
+    assert h["y"] > w["y"]  # 높이는 위쪽에
+    assert abs(h["xz"][0] - w["xz"][0]) >= 0.3  # 위에서 봐도 폭 글자와 겹치지 않게 옆으로
+    assert d["xz"][0] < 1.2 and -0.7 < d["xz"][1] < 0  # 깊이는 옆벽 따라
+
+
+def test_guide_on_open_wall_has_only_height():
+    from recommender.site import guide
+    room = niche_room()
+    at = (3.0, 0.4)
+    s = find_site(room, at, yaw=math.pi / 2)
+    keys = [x["key"] for x in guide(room, s, at)]
+    assert "d_mm" not in keys and "h_mm" in keys
+
+
+def test_measuring_the_shown_width_keeps_the_walls():
+    # 화면에는 mm로 반올림해 보인다. 고객이 같은 값을 재 넣으면 벽을 옮기지 않는다 (옮길 수 없는 벽이어도 저장돼야 최종 판정이 된다)
+    room = niche_room()
+    walls = {w.wall_id: w for w in room.walls}
+    walls["nr"] = W("nr", (2.0004, -0.7), (2.0004, 0))
+    walls["nb"] = W("nb", (1, -0.7), (2.0004, -0.7))
+    walls["b"] = W("b", (2.0004, 0), (4, 0))
+    room = room.model_copy(update={"walls": list(walls.values())})
+    after = apply_site(room, entry(room, w_mm=900))  # 안쪽 폭 900.4 mm
+    assert same(after.wall("nr"), room.wall("nr")) and same(after.wall("nl"), room.wall("nl"))

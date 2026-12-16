@@ -40,7 +40,7 @@ export function siteHtml(s) {
   </section>`;
 }
 
-/** box 안에 자리 실측 칸을 그린다. on: {api, pid, plid 또는 wall+at, toast, changed(), remember(step)} */
+/** box 안에 자리 실측 칸을 그린다. on: {api, pid, plid 또는 wall+at, toast, changed(), remember(step), guide(site)} */
 export async function mountSiteMeasure(box, on) {
   const q = on.at ? `?x=${on.at[0]}&y=${on.at[1]}` : "";
   const call = (opt) => (on.plid ? on.api(`/api/projects/${on.pid}/placements/${on.plid}/site`, opt)
@@ -48,6 +48,7 @@ export async function mountSiteMeasure(box, on) {
   let s;
   try { s = await call(); } catch { box.innerHTML = ""; return; }
   if (!box.isConnected) return;
+  on.guide?.(s.available ? s : null); // 실측 대상이면 3D에 잴 곳 글자 (installflow.js)
   if (!s.available) { box.innerHTML = ""; return; } // 뒤에 벽이 없는 자리는 잴 것이 없다
   box.innerHTML = siteHtml(s);
   const err = box.querySelector(".site-err"), go = box.querySelector("button[type=submit]");

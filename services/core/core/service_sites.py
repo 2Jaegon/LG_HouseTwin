@@ -6,7 +6,9 @@ room.json(스캔·도면 원본)과 벽 실측(Wall.measured, 집 전체 배율)
 """
 from __future__ import annotations
 
-from recommender.site import SiteError, apply_site, apply_sites, find_site, settle, site_at
+from recommender.install_flow import BUILT_IN, measure_reason, stage
+from recommender.pose import Pose
+from recommender.site import REACH_M, SiteError, _seg_dist, apply_site, apply_sites, find_site, guide, settle, site_at
 
 from .decor import is_decor
 
@@ -66,7 +68,40 @@ class SiteMixin:
         spot = {"placement_id": placement_id} if placement_id else {"wall_id": wall_id, "at": [round(at[0], 4), round(at[1], 4)]}
         return {**spot, "available": True, "niche": s0.niche, "before": s0.to_dict(), "now": now.to_dict(),
                 "can": {"w_mm": s0.w_m is not None, "h_mm": True, "d_mm": s0.niche},
-                "measured": {k: mine.get(k) for k in AXES} if mine else None}
+                "measured": {k: mine.get(k) for k in AXES} if mine else None,
+                "guide": guide(before, s0, at)}
+
+    # 지예 12-16: 가구장에 넣거나 주변에 영향을 받는 제품은 주변 공간을 재야 '최종 판정'이 된다
+    NO_FLOW = ("zone_id", "stack_on", "on", "hung", "float", "cab")
+
+    def _catalog_or_none(self, sku: str):
+        from .service import NotFound
+
+        try:
+            return self.catalog.get(sku)
+        except NotFound:
+            return None
+
+    def _measure_sync(self, room, p: dict) -> None:
+        """놓은 LG 가전마다 measure = {need 실측 대상 까닭, done 잰 적 있음, stage 흐름 단계} (recommender/install_flow.py)."""
+        entries = self._site_entries(p)
+        for x in p["scene_state"]["placements"]:
+            prod = None if is_decor(x["sku"]) or any(x.get(k) for k in self.NO_FLOW) else self._catalog_or_none(x["sku"])
+            if prod is None:
+                x.pop("measure", None)
+                continue
+            at = tuple(x["center_xz"])
+            s = find_site(room, at, yaw=x.get("yaw_rad"))
+            back = s and room.wall(s.back)
+            if s and not s.niche and _seg_dist(at, back.start, back.end) > REACH_M:
+                s = None  # 벽에서 떨어져 선 가전: 잴 자리가 없다
+            need, done = None, False
+            if s is not None:
+                built = bool(x.get("in_cab")) or prod.install_type in BUILT_IN or s.niche
+                gaps = {} if built else self._gaps(room, p, prod, Pose(at, x.get("yaw_rad") or 0.0), x["placement_id"], x.get("base_m") or 0.0)
+                need = measure_reason(prod.install_type, bool(x.get("in_cab")), s.niche, gaps)
+                done = any(self._same_site(e, s) for e in entries)
+            x["measure"] = {"need": need, "done": done, "stage": stage(x.get("verdict"), need, done)}
 
     def set_site_measure(self, pid: str, placement_id: str | None = None, w_mm=None, h_mm=None, d_mm=None,
                          wall_id: str | None = None, at=None) -> dict:

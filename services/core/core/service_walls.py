@@ -54,6 +54,7 @@ class WallMixin:
                           "height_m": o.height_m, "sill_m": o.sill_m, "style": o.style,
                           "hinge": o.hinge, "swing": o.swing, "operation": o.operation} for o in room.openings if not o.closet],
             "labels": [{"text": x.text, "at": list(x.at)} for x in room.labels],
+            "outline": self.wall_outline(room),
             "image": self._underlay(p, room, frame),
         }
 
@@ -301,6 +302,13 @@ class WallMixin:
         except KeyError:
             raise NotFound(f"벽 없음: {wall_id}")
 
+    @staticmethod
+    def wall_outline(room) -> list | None:
+        """벽 옮기기가 넘지 못하는 집 테두리: 처음 옮기기 전에 적어 둔 것, 없으면 지금 벽의 바깥 테두리"""
+        from worker.outline import floor_outline
+        ring = room.outline or floor_outline(room.walls)
+        return [[round(x, 3), round(y, 3)] for x, y in ring] if ring else None
+
     def move_wall(self, pid: str, wall_id: str, distance_m: float) -> dict:
         """벽 하나를 수직으로 옮긴다 (+ = 집 바깥쪽). 닿은 벽은 늘고 줄고, 새시까지 밀면 합친다 (worker/wall_edit.move_wall).
         그 벽에 붙여 놓은 제품과 그 벽 위에 있던 영역 꼭짓점은 같이 옮긴다. 판정은 모두 다시 계산한다."""
@@ -309,13 +317,16 @@ class WallMixin:
         room = self._load_room(pid)
         p = self.get_project(pid)
         old = self._wall_or_404(room, wall_id)
+        ring = self.wall_outline(room)
         try:
-            fixed, info = move_wall(room, wall_id, distance_m)
+            fixed, info = move_wall(room, wall_id, distance_m, outline=[tuple(q) for q in ring] if ring else None)
         except ValueError as e:
             raise Invalid({"crossed": "그만큼 옮기면 옆 벽 끝을 넘어가요. 덜 옮겨 주세요",
+                           "outside": "집의 원래 바깥 벽 너머로는 옮길 수 없어요. 그 벽까지만 옮길 수 있어요",
                            "through": "벽을 다 덮지 않는 바깥벽(새시)을 지나 집 밖으로 나가요. 그 벽까지만 옮길 수 있어요"}.get(str(e), "옮길 거리는 1 mm ~ 6 m로 적어 주세요"))
         if len(fixed.walls) < MIN_WALLS:
             raise Invalid("벽을 이만큼 옮기면 집이 남지 않아요")
+        fixed = fixed.model_copy(update={"outline": [tuple(q) for q in ring] if ring else None})  # 다음 옮기기도 처음 테두리 안에서
         self._push_wall_undo(pid, p, room)
         # 새시를 지나 민 것은 두 번 옮겼다 (벽 → 새시 줄, 새시 → 바깥). 차례대로 그 벽의 제품·영역 꼭짓점도 같이
         legs = info.pop("legs", None) or [{"wall": wall_id, "delta": info["delta"], "old": old}]
