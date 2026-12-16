@@ -1409,6 +1409,13 @@ export function makeViewer(el, handlers = {}) {
     const hit = Math.abs(ray.ray.direction.dot(_wn)) > 0.15 ? ray.ray.intersectPlane(_wp, _wh) : ray.ray.intersectPlane(floor, _wh);
     return hit ? ((hit.x - ax) * dx + (hit.z - az) * dz) / L : null;
   };
+  // 창·문을 끄는 동안 커서 밑 벽: 다른 벽이면 그 벽으로 옮겨 놓는다 (지예 12-16). 고르는 것과 같은 벽 찾기(문·창 구멍도 그 벽)
+  const opHop = (e) => {
+    if (!model) return {};
+    setNdc(e);
+    const w = wallUnderRay(model, ray.ray, handlers.openingWall, null, wallSeen()); // 흐린 벽 너머도 보이는 대로
+    return w?.name ? { wall: w.name, o: ray.ray.origin.toArray(), d: ray.ray.direction.toArray() } : {};
+  };
   // 가구 윗면(책상·선반·식탁)을 가리키면 그 윗면 자리. 공유기·작은 가전처럼 위에 올려놓는 물건을 놓거나 옮길 때 쓴다
   // surface: "router"(선반 꼭대기까지) | "product"(식탁·아일랜드·하부장 높이까지), skipId: 지금 들고 있는 것(자기 자신은 받침이 아니다)
   const surfaceHit = (e, surface, skipId) => {
@@ -1707,9 +1714,9 @@ export function makeViewer(el, handlers = {}) {
       const h = new THREE.Group();
       h.position.copy(P(...mid[k]));
       h.lookAt(h.position.x + n[0], h.position.y, h.position.z + n[1]);
-      h.scale.setScalar(Math.max(1, cam.position.distanceTo(h.position) / 5)); // 멀리서 봐도 잡을 만한 크기
-      const rim = new THREE.Mesh(new THREE.CircleGeometry(0.075, 24), knobRimMat), dot = new THREE.Mesh(new THREE.CircleGeometry(0.058, 24), knobMat);
-      const grip = new THREE.Mesh(new THREE.CircleGeometry(0.16, 16), edgeGripMat);
+      h.scale.setScalar(Math.max(1, cam.position.distanceTo(h.position) / 8)); // 멀리서 봐도 보일 만큼만 (지예 12-16: 점이 너무 컸다)
+      const rim = new THREE.Mesh(new THREE.CircleGeometry(0.04, 24), knobRimMat), dot = new THREE.Mesh(new THREE.CircleGeometry(0.03, 24), knobMat);
+      const grip = new THREE.Mesh(new THREE.CircleGeometry(0.13, 16), edgeGripMat); // 보이는 점보다 넓게 잡힌다 (휴대폰 손가락)
       rim.renderOrder = 8; dot.renderOrder = 9; dot.position.z = 0.001;
       grip.userData.edge = k;
       h.add(rim, dot, grip);
@@ -2000,7 +2007,7 @@ export function makeViewer(el, handlers = {}) {
     if (opDrag) {
       if (!opDrag.moved && Math.hypot(e.clientX - down.x, e.clientY - down.y) > CLICK_PX) opDrag.moved = true;
       const t = opDrag.moved && alongWall(e, opDrag.seg);
-      if (t != null && t !== false) handlers.onOpeningDrag?.(opDrag.id, t - opDrag.t0, { fine: e.shiftKey });
+      if (opDrag.moved) handlers.onOpeningDrag?.(opDrag.id, t == null || t === false ? null : t - opDrag.t0, { fine: e.shiftKey, ...opHop(e) });
       return;
     }
     if (markDrag) {
@@ -2064,7 +2071,7 @@ export function makeViewer(el, handlers = {}) {
       const g = opDrag;
       opDrag = null;
       ctl.enabled = true;
-      if (g.moved) { down = null; const t = alongWall(e, g.seg); handlers.onOpeningDrop?.(g.id, t == null ? null : t - g.t0, { fine: e.shiftKey }); return; }
+      if (g.moved) { down = null; const t = alongWall(e, g.seg); handlers.onOpeningDrop?.(g.id, t == null ? null : t - g.t0, { fine: e.shiftKey, ...opHop(e) }); return; }
     }
     if (markDrag) {
       const g = markDrag;

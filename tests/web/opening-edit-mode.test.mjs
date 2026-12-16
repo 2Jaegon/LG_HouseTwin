@@ -69,8 +69,9 @@ test("창·문 크기 막대(opBar)는 없어졌다. 고치는 곳은 창·문 �
 
 test("창·문 끌기는 창·문 모드에서 고른 창·문만", () => {
   assert.match(src, /openingDrag: \(id\) => \{[^\n]*\n\s*if \(!wallMove \|\| wallMove\.op !== id\) return null;/);
-  assert.match(line("onOpeningDrag:"), /slideShow\(/);
-  assert.doesNotMatch(line("onOpeningDrag:"), /selOp/);
+  const drag = src.slice(src.indexOf("    onOpeningDrag: (id, dt, o) => {"), src.indexOf("    edgeDrag: (key, k, mmv, fine) =>"));
+  assert.match(drag, /slideShow\(/);
+  assert.doesNotMatch(drag, /selOp/);
 });
 
 test("창·문 모드에서 창·문을 누르면 그 창·문, 든 것이 있으면 누른 벽에 넣기, 벽 고치기에서는 벽만 (3D·평면도)", () => {
@@ -87,11 +88,31 @@ test("방향키로 창·문 옮기기는 창·문 모드에서 고른 창·문",
   assert.match(line("const opDir ="), /wallMove\?\.op/);
 });
 
-test("창·문 카드에 고른 창·문의 종류·안팎·경첩·없애기·문 디자인이 있다", () => {
-  for (const id of ["wmOpGone", "wmOpDoor"]) assert.match(src, new RegExp(`id="${id}"`));
-  assert.match(src, /data-wm-flip=/);
-  assert.match(src, /data-wm-style=/);
-  assert.match(line('#wmOpDoor'), /openingDoors\?\.open\(sel\.opening_id\)/);
+test("고른 창·문은 한 카드 안에서 '위치 조정'·'디자인' 탭으로 오가고, 맨 아래 삭제 버튼 (지예 12-16)", () => {
+  const op = src.slice(src.indexOf("  const opCard = (box) => {"), src.indexOf("  moveWallHandlers = {"));
+  assert.match(op, /role="tablist"/);
+  assert.match(op, /\["pos", "위치 조정"\], \["design", "디자인"\]/);
+  assert.match(op, /wallMove\.tab/);
+  assert.match(op, /<button class="danger[^"]*" id="wmOpGone">삭제<\/button>/);
+  assert.doesNotMatch(op, /없애기<\/button>/);
+  assert.doesNotMatch(src, /id="wmOpDoor"/); // 문 디자인은 따로 창을 띄우지 않고 디자인 탭 안에
+  assert.match(op, /data-wm-flip=/); // 안팎·경첩은 위치 조정 탭
+  assert.match(op, /data-wm-style=/); // 창 종류는 디자인 탭
+});
+
+test("위치 조정 탭: 문·창 그림 위에 폭, 옆에 높이 칸. 3D에서 끌면 숫자도 같이 바뀐다 (슬라이더 없이)", () => {
+  const op = src.slice(src.indexOf("  const opCard = (box) => {"), src.indexOf("  moveWallHandlers = {"));
+  assert.match(op, /class="op-fig"/);
+  assert.match(op, /cell\("w", "폭"\)[\s\S]*class="op-shape[\s\S]*cell\("h", "높이"\)/);
+  assert.match(op, /onInput: \(e\) => \{ cur = e; shape\(e\); \}/);
+});
+
+test("문 디자인은 같은 카드의 디자인 탭 안에 그린다 (오른쪽 판 전체를 문 패널로 바꾸지 않는다)", () => {
+  const op = src.slice(src.indexOf("  const opCard = (box) => {"), src.indexOf("  moveWallHandlers = {"));
+  assert.match(op, /openingDoors\.panel\(box\.querySelector\("#opDesign"\), \{ embed: true \}\)/);
+  assert.match(src, /if \(openingDoors\?\.active\(\) && wallMove\?\.kind !== "op"\) \{/);
+  assert.match(doors, /panel = \(box, \{ embed = false \} = \{\}\) =>/);
+  assert.match(doors, /embed \? "" : `<div class="dr-row"/);
 });
 
 test("새로 넣은 창·문은 바로 골라진다 (테두리로 크기, 가운데를 끌어 자리)", () => {
@@ -116,4 +137,12 @@ test("문 디자인 창에서 열림을 움직이면 그때부터 3D에 그 문�
 
 test("포켓 안내 글이 새 규칙과 맞다 (확인 전에도 열어 본다)", () => {
   assert.doesNotMatch(doors, /다 채우기 전에는 '설치 보류'예요/);
+});
+
+test("창·문을 끌다가 다른 벽 위에 놓으면 그 벽으로 옮긴다 (지예 12-16: 옆벽 문이 앞뒤로만 움직였다)", () => {
+  const viewer = read("viewer.js");
+  assert.match(viewer, /const opHop = \(e\) =>/);
+  assert.match(viewer, /handlers\.onOpeningDrag\?\.\(opDrag\.id, t == null \|\| t === false \? null : t - opDrag\.t0, \{ fine: e\.shiftKey, \.\.\.opHop\(e\) \}\)/);
+  assert.match(src, /const hopShow = /);
+  assert.match(src, /wall_id: hop\.wall/);
 });

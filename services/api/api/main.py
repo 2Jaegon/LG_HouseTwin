@@ -1839,11 +1839,12 @@ class OpeningSizeIn(BaseModel):
     sill_m: Optional[float] = Field(None, ge=0, le=4, description="바닥에서 창 아래까지 (m)")
     style: Optional[WindowStyle] = Field(None, description="창 종류: auto(크기로) · fixed 고정창 · sliding2·sliding4 미닫이")
     offset_m: Optional[float] = Field(None, ge=0, le=60, description="벽을 따라 옮길 자리: 벽 시작에서 문·창 시작까지 (m)")
+    wall_id: Optional[str] = Field(None, max_length=64, description="다른 벽으로 옮길 때 그 벽 (offset_m과 같이)")
 
 
 @app.put("/api/projects/{pid}/openings/{oid}/size")
 def size_opening(pid: str, oid: str, body: OpeningSizeIn, s: Service = S):
-    return s.set_opening_size(pid, oid, body.width_m, body.height_m, body.sill_m, body.style, body.offset_m)
+    return s.set_opening_size(pid, oid, body.width_m, body.height_m, body.sill_m, body.style, body.offset_m, body.wall_id)
 
 
 class WallMoveIn(BaseModel):

@@ -76,7 +76,11 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
   check("보여 준 자리에 들어간다 (1 cm 안)", !!nw && !!ghost && Math.abs(nw.offset_m * 1000 - ghost.rect.l) <= 10, `${nw?.offset_m} vs ${ghost?.rect.l}`);
   const f1 = await frame();
   check("넣은 창이 바로 골라져 네 변 테두리 손잡이가 나온다", !!nw && f1?.key === nw.opening_id && f1.edges.length === 4, JSON.stringify(f1));
-  check("고른 창 칸에 없애기·창 종류가 있다", (await page.locator("#wmOpGone").count()) === 1 && (await page.locator("[data-wm-style]").count()) === 4);
+  check("고른 창 칸: 위치 조정·디자인 탭과 맨 아래 삭제 (지예 12-16)", (await page.locator("[data-op-tab]").count()) === 2 && ((await page.textContent("#wmOpGone")) || "").trim() === "삭제");
+  check("위치 조정 탭: 그림 위 폭·옆 높이·창 아래 칸에 지금 크기", (await page.inputValue('.op-fig [data-endmm="w"]')) === String(Math.round(nw?.width_m * 1000)) && (await page.inputValue('.op-fig [data-endmm="h"]')) === String(Math.round(nw?.height_m * 1000)));
+  await page.click('[data-op-tab="design"]'); await page.waitForTimeout(400);
+  check("디자인 탭: 창 종류 4가지", (await page.locator("[data-wm-style]").count()) === 4 && (await page.locator("#wmOpGone").count()) === 1);
+  await page.click('[data-op-tab="pos"]'); await page.waitForTimeout(400);
   check("넣은 뒤에는 든 창이 없다", (await page.locator('[data-op-arm][aria-pressed="true"]').count()) === 0);
   await shot("op-placed");
 
@@ -92,6 +96,22 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
     await page.mouse.up(); await page.waitForTimeout(2500);
     const after = (await getRoom()).openings.find((o) => o.opening_id === nw.opening_id);
     check("가운데를 잡고 끌면 벽을 따라 옮겨진다", Math.abs(after.offset_m - nw.offset_m - dir * 0.5) < 0.08, `${nw.offset_m} → ${after.offset_m}`);
+    // 다른 벽 위로 끌어 놓으면 그 벽으로 (지예 12-16: 옆벽 문이 앞뒤로만 움직였다)
+    const busy = new Set((await getRoom()).openings.map((o) => o.wall_id));
+    let moved = null;
+    for (const v of room1.walls.filter((x) => x.wall_id !== nw.wall_id && !busy.has(x.wall_id) && Math.hypot(x.end[0] - x.start[0], x.end[1] - x.start[1]) > 2.5)) {
+      const c = await toScreen([(v.start[0] + v.end[0]) / 2, (v.start[1] + v.end[1]) / 2], 1.4);
+      if (!c || c[0] < 380 || c[0] > 1400 || c[1] < 100 || c[1] > 860) continue;
+      const a2 = await toScreen(at(after.offset_m + nw.width_m / 2), nw.sill_m + nw.height_m / 2);
+      await page.mouse.move(...a2); await page.mouse.down();
+      for (let i = 1; i <= 12; i++) await page.mouse.move(a2[0] + ((c[0] - a2[0]) * i) / 12, a2[1] + ((c[1] - a2[1]) * i) / 12);
+      await page.mouse.up(); await page.waitForTimeout(2500);
+      moved = (await getRoom()).openings.find((o) => o.opening_id === nw.opening_id);
+      if (moved.wall_id !== nw.wall_id) { check("다른 벽 위로 끌어 놓으면 그 벽으로 옮겨진다", moved.wall_id === v.wall_id, `${nw.wall_id} → ${moved.wall_id}`); break; }
+    }
+    if (!moved || moved.wall_id === nw.wall_id) check("다른 벽 위로 끌어 놓으면 그 벽으로 옮겨진다", false, "화면에 맞는 빈 벽이 없거나 안 옮겨짐");
+    await page.keyboard.press("Control+z"); await page.waitForTimeout(2500);
+    check("되돌리면 원래 벽으로", (await getRoom()).openings.find((o) => o.opening_id === nw.opening_id)?.wall_id === nw.wall_id);
   }
 
   // ---- Esc: 든 것만 내려놓고 모드는 그대로 ----

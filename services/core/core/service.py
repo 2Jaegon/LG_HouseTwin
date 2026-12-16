@@ -2693,9 +2693,10 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         return self._rebuild(pid)
 
     def set_opening_size(self, pid: str, opening_id: str, width_m: float | None = None, height_m: float | None = None,
-                         sill_m: float | None = None, style: str | None = None, offset_m: float | None = None) -> dict:
+                         sill_m: float | None = None, style: str | None = None, offset_m: float | None = None,
+                         wall_id: str | None = None) -> dict:
         """스캔·도면에서 읽은 문·창의 폭(과 높이, 창 아래 높이, 창 종류)을 바꾼다. 가운데는 그대로, 옆 문·창이나 벽 끝에 걸리면 조금 비켜난다.
-        offset_m을 주면 벽을 따라 그 자리로 옮긴다 (3D에서 끌어 놓은 자리)."""
+        offset_m을 주면 벽을 따라 그 자리로 옮긴다 (3D에서 끌어 놓은 자리). wall_id도 주면 그 벽의 그 자리로."""
         from worker.tidy import MAX_W_M, MIN_W_M, NoRoom, resize_opening
 
         p = self.get_project(pid)
@@ -2705,12 +2706,16 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             raise NotFound(f"문·창 없음: {opening_id}")
         name = "창" if op.type == "window" else "문"
         try:
-            fixed = resize_opening(room, opening_id, width_m, height_m, sill_m, style, offset_m)
+            fixed = resize_opening(room, opening_id, width_m, height_m, sill_m, style, offset_m, wall_id)
+        except KeyError:
+            raise NotFound(f"벽 없음: {wall_id}")
         except NoRoom:
             raise Invalid(f"그 폭으로는 벽에 자리가 모자라요. 옆 {'문·창' if len(room.openings) > 1 else '벽'}에 닿지 않게 줄여 주세요")
         except ValueError as e:
             if str(e) == "height":
                 raise Invalid(f"{name} 높이는 천장보다 낮게 적어 주세요")
+            if str(e) == "offset":
+                raise Invalid(f"다른 벽으로 옮길 때는 {name}을 놓을 자리도 같이 보내 주세요")
             raise Invalid(f"{name} 폭은 {MIN_W_M * 1000:.0f} ~ {MAX_W_M * 1000:.0f} mm 사이로 적어 주세요")
         self._save_room(pid, fixed)
         self._rejudge_all(self.get_room(pid), p)
