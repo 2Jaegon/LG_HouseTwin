@@ -158,3 +158,26 @@ def test_neighbor_rendered_overhang_is_part_of_top_obstacle():
     top = measure(room(), product(side_total=None), Pose((2, 1.5), UP), CFG, others=[upper])["top"]
     assert top["ref"] == "upper-overhang"
     assert top["mm"] == pytest.approx(10)
+
+@pytest.mark.parametrize("left,right,expected", [(200, 0, Verdict.FIT), (99, 100, Verdict.NO_FIT)])
+def test_larger_total_width_is_checked_without_forcing_symmetric_gaps(left, right, expected):
+    p = product()
+    p.required_space_mm = Dims(w=800)
+    result = check_pose(room(), p, Pose((2, 1.5), UP), CFG, others=flank(left, right))
+    assert result.verdict == expected
+
+
+@pytest.mark.parametrize("left,right", [(99.9, 99.9), (99.6, 20)])
+def test_one_side_below_official_minimum_does_not_gain_display_tolerance(left, right):
+    result = check_pose(room(), product(), Pose((2, 1.5), UP), CFG, others=flank(left, right))
+    assert result.verdict == Verdict.NO_FIT
+    assert "side_clearance_blocked" in reasons(result)
+
+
+def test_missing_side_boundaries_remain_unconfirmed():
+    r = Room(walls=[], openings=[], objects=[], floor=[(0, 0), (4, 0), (4, 3), (0, 3)])
+    gaps = measure(r, product(), Pose((2, 1.5), UP), CFG)
+    assert gaps["side_any"]["mm"] is None and gaps["side_any"]["ok"] is None
+    result = check_pose(r, product(), Pose((2, 1.5), UP), CFG)
+    assert result.verdict == Verdict.CONDITIONAL
+    assert "side_clearance_unknown" in reasons(result)
