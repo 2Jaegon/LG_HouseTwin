@@ -233,6 +233,7 @@ export function designPanelHtml(fs, h) {
   const ex = Object.entries(fs.existing || {});
   const price = priceSplit(fs, h);
   const news = [...new Set(fs.skus)];
+  const totalText=price.unknown?`${price.total>0?`확인된 금액 소계 ${won(price.total)} · `:""}전체 합계 확인 필요 · 가격 확인 필요 ${price.unknown}대`:`합계 ${won(price.total)}`;
   // 정한 것만 줄로 보이고, 아직 안 정한 것은 맨 아래 한 줄로 모은다 (docs/ui-rules.md 3장)
   const open = [];
   const row = (t, v) => { if (v === "정하지 않음" || v === "없음" || v === "아직 정하지 않았어요") { open.push(t); return ""; } return `<div><dt>${t}</dt><dd>${v}</dd></div>`; };
@@ -244,7 +245,7 @@ export function designPanelHtml(fs, h) {
     ${ex.length ? row("기존 가전", `<ul>${ex.map(([, e]) => `<li>${esc(h.nameOf?.(e.sku) || e.sku)} <small>${MODE_KO[e.mode]}</small></li>`).join("")}</ul><small>이미 있는 가전이라 구매 금액에 넣지 않아요</small>`) : ""}
     ${furniture.length?row('유지할 가전·가구',`${furniture.length}개 · 현재 자리 유지`):''}
     ${fs.interests?.length?row('추가·변경할 항목',esc(fs.interests.map(k=>({sofa:'소파',tv_storage:'TV장',storage:'수납',lighting:'조명',finishes:'마감',bed:'침대',desk:'책상',wardrobe:'옷장'}[k]||k)).join(' · '))):''}
-    ${row("새로 살 가전", news.length ? `<ul>${news.map((s) => `<li>${esc(h.nameOf?.(s) || s)} <small>${esc(s)}${productColor(h.info?.(s)||h.product?.(s))?` · ${esc(productColor(h.info?.(s)||h.product?.(s)))}`:""}</small> ${fs.skus.filter((x) => x === s).length}대${Number.isFinite(h.price?.(s)) ? ` <small>${won(h.price(s))}</small>` : ""}</li>`).join("")}</ul><small>합계 ${won(price.total)}${price.unknown ? ` · 가격 확인 필요 ${price.unknown}대` : ""}</small>` : "없음")}
+    ${row("새로 살 가전", news.length ? `<ul>${news.map((s) => `<li>${esc(h.nameOf?.(s) || s)} <small>${esc(s)}${productColor(h.info?.(s)||h.product?.(s))?` · ${esc(productColor(h.info?.(s)||h.product?.(s)))}`:""}</small> ${fs.skus.filter((x) => x === s).length}대${Number.isFinite(h.price?.(s)) && h.price(s)>0 ? ` <small>${won(h.price(s))}</small>` : " <small>가격 확인 필요</small>"}</li>`).join("")}</ul><small>${totalText}</small>` : "없음")}
     ${kitchen?row("공사 범위", fs.construction ? CONSTRUCTION.find(([k]) => k === fs.construction)[1] : "정하지 않음"):''}
     ${row("먼저 볼 것", fs.priority ? PRIORITY.find(([k]) => k === fs.priority)[1] : "정하지 않음")}
     ${row("색·마감", fs.design_profile_label?esc(fs.design_profile_label):fs.finish?.length ? esc(fs.finish.join(" · ")) : Object.keys(fs.selected_finishes||{}).length?esc(Object.entries(fs.selected_finishes).map(([kind,v])=>`${kind==='wall'?'벽지':'바닥'} ${h.areaFinishes?.().find(f=>f.id===v.id)?.tones?.find(t=>t.hex===v.tone)?.name||v.tone}`).join(' · ')):"정하지 않음")}
@@ -269,7 +270,7 @@ function detailHtml(fs, h, sku) {
     <h3>${esc(p.name)}</h3><p class="hint-sm">${esc(sku)}${color ? ` · ${esc(color)}` : ""}</p>
     <dl><div><dt>치수</dt><dd>${productSize(p)}</dd></div>
       <div><dt>설치 방식</dt><dd>${install}</dd></div>
-      <div><dt>가격</dt><dd>${Number.isFinite(p.price_krw) ? won(p.price_krw) : "공개 정보 없음"}</dd></div>
+      <div><dt>가격</dt><dd>${Number.isFinite(p.price_krw) && p.price_krw>0 ? won(p.price_krw) : "가격 확인 필요"}</dd></div>
       ${reason ? `<div><dt>추천 이유</dt><dd>${esc(reason)}</dd></div>` : ""}
       <div><dt>설치 조건</dt><dd>${statusText}</dd></div>${installationFacts(p)}</dl>
     <button type="button" class="primary" data-hd-pick="${esc(sku)}"${fs.skus.length >= 12 || p.purchase_eligible===false || p.listed===false ? " disabled" : ""}>${n ? `선택됨 ${n}대 · 1대 더` : "이번 설계에 추가"}</button></section>`;
