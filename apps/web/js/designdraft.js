@@ -263,7 +263,7 @@ function detailHtml(fs, h, sku) {
       <div><dt>가격</dt><dd>${Number.isFinite(p.price_krw) ? won(p.price_krw) : "공개 정보 없음"}</dd></div>
       ${reason ? `<div><dt>추천 이유</dt><dd>${esc(reason)}</dd></div>` : ""}
       <div><dt>설치 조건</dt><dd>${statusText}</dd></div>${installationFacts(p)}</dl>
-    <button type="button" class="primary" data-hd-pick="${esc(sku)}"${fs.skus.length >= 12 ? " disabled" : ""}>${n ? `선택됨 ${n}대 · 1대 더` : "이번 설계에 추가"}</button></section>`;
+    <button type="button" class="primary" data-hd-pick="${esc(sku)}"${fs.skus.length >= 12 || p.purchase_eligible===false || p.listed===false ? " disabled" : ""}>${n ? `선택됨 ${n}대 · 1대 더` : "이번 설계에 추가"}</button></section>`;
 }
 
 const recLine = (r) => (r.reasons || []).map((x) => (typeof x === "string" ? x : x.label || x.reason || "")).find(Boolean) || r.label || "";

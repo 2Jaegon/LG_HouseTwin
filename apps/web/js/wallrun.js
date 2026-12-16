@@ -1654,10 +1654,12 @@ export function openRunEditor(mount, ctx, start = {}) {
     },
     applyResponse:(out,sentRev,sentRegion)=>{
       const fs=st.flow;if(!fs?.hauni||closed||st.writing)return {changed:[],kept:['saving'],actions:[]};
+      if(!['lookup','compare','hypothetical'].includes(out.intent)&&Object.keys(out.patch||{}).length)flowOff();
       const r=applyCatalogResponse(fs,out,sentRev,{...flowH,...(sentRegion===undefined?{}:{sentRegion})});
       if(out.catalog_result&&!r.kept.includes('needs')&&!r.kept.includes('zone'))fs.recommendation_key=recommendationKey(fs,ctx.homeProfile?.());
       if(r.changed.includes('zone'))st.flow={...fs};render();
-      if(r.actions.includes('preview')&&planReady(fs))flowRun();
+      if(r.actions.includes('preview')&&fs.areaFirst&&(fs.scope==='space'||!planSkus(fs).length)){if(fs.zone?.purpose==='living'&&fs.interests?.includes('tv_storage'))previewArea('tv_storage');else if(Object.keys(fs.selected_finishes||{}).length)previewArea('finishes');else ctx.toast('이 공간은 등록된 가구를 골라 직접 배치해 주세요');}
+      else if(r.actions.includes('preview')&&planReady(fs))flowRun();
       if(r.actions.includes('catalog'))mount.querySelector('[data-panel-section="appliances"]')?.scrollIntoView?.({block:'start'});
       return {...r,ready:planReady(fs)};
     },

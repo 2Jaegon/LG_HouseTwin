@@ -280,7 +280,7 @@ function flowBody(fs, h) {
   const applianceSummary=fs.externalAppliances?`<section class="pfl-step pfl-unnumbered" data-panel-section="appliances"><h4>선택한 가전 ${fs.skus.length}개</h4>${fs.skus.length?`<ul class="pfl-picked">${[...new Set(fs.skus)].map(s=>`<li><span>${esc(h.product(s)?.name||h.nameOf(s))}<small>${esc(s)} · ${fs.skus.filter(x=>x===s).length}대</small></span></li>`).join('')}</ul><p class="hint-sm">이 모델과 수량으로 배치와 맞춤가구를 설계해요.</p>`:'<p class="hint-sm">이전 화면에서 가전을 먼저 골라 주세요.</p>'}<button class="ghost small" data-pf-change-appliances>${fs.skus.length?'가전 변경':'가전 먼저 선택'}</button></section>`:'';
   if(fs.externalAppliances&&!fs.skus.length)return `<div class="pfl">${applianceSummary}</div>`;
   const scope = fs.areaFirst?areaChoiceHtml(fs):`<section class="pfl-step" data-panel-section="scope"><h4>어디까지 설계할까요?</h4><div class="pfl-scopes">${SCOPES.map(([v,t,d]) => `<button class="pfl-scope${fs.scope === v ? " on" : ""}" data-pf-scope="${v}" aria-pressed="${fs.scope === v}"><b>${t}</b><small>${d}</small></button>`).join("")}</div></section>`;
-  if(fs.areaFirst&&!fs.zone)return `<div class="pfl">${scope}</div>`;
+  if(fs.areaFirst&&!fs.zone)return `<div class="pfl">${scope}${fs.catalogComparison?h.designApps?.()||"":""}</div>`;
   if(fs.areaFirst&&fs.scope==='space')return `<div class="pfl">${scope}${fs.pickMode||fs.catalogComparison?h.designApps?.(fs.pickMode==="manual"?manualPicker(fs,h):"")||"":""}${spaceFlowHtml(fs,h)}</div>`;
   if(fs.areaFirst&&fs.no_appliances)return `<div class="pfl">${scope}${h.designApps?.()||''}${h.designPrefs?.()||''}</div>`;
   const manual = `<p class="pfl-manual"><button class="link" data-pf-manual>배치안 없이 벽 하나를 직접 고칠래요</button></p>`;
