@@ -134,3 +134,30 @@ def test_unknown_wall_does_not_hide_a_known_open_envelope_obstacle():
     result=check_pose(r,small_fridge(),Pose((2,2),math.pi/2),others=[ob])
     assert result.verdict.value=='no_fit'
     assert any(x['code']=='open_envelope' for x in result.reasons)
+
+
+def test_cabinet_sync_cannot_erase_known_open_envelope_violation(tmp_path):
+    from core.service import Service
+    svc=Service(storage=tmp_path)
+    cfg=cabinet(w=1000,h=1500,d=800)
+    host={'placement_id':'host','sku':'decor:cab_fridge','center_xz':[2,2],'yaw_rad':math.pi/2,
+          'size_m':[cfg['outer_mm'][a]/1000 for a in 'whd'],'base_m':0,'cab':cfg}
+    at,yaw=svc._cab_slot(host,[.443,.501,.450],'B053S14')
+    app={'placement_id':'rf','sku':'B053S14','center_xz':at,'yaw_rad':yaw,'size_m':[.443,.501,.450],
+         'base_m':0,'in_cab':'host','verdict':'no_fit','reasons':[{'code':'open_envelope','verdict':'no_fit','label':'확보 공간 부족'}]}
+    ob={'placement_id':'side','sku':'decor:table','center_xz':[at[0]+.58,at[1]+.5],
+        'yaw_rad':math.pi/2,'size_m':[.1,.5,.1]}
+    project={'scene_state':{'placements':[host,app,ob]}}
+    svc._cabinets_sync(project,room())
+    assert app['verdict']=='no_fit'
+    assert any(c['code']=='open_envelope' and c['status']=='blocked' for c in host['cab_check']['checks'])
+
+
+@pytest.mark.parametrize('gap',[19.5,19.6,19.9])
+def test_reported_top_gap_cannot_approve_less_than_official20mm(gap):
+    from recommender.gaps import measure
+    p=product()
+    upper=shelf((p.product_dims_mm.h+gap)/1000)
+    result=measure(room(),p,Pose((2,1),math.pi/2),others=[upper])
+    assert result['top']['mm']==pytest.approx(gap,abs=.01)
+    assert result['top']['ok'] is False
