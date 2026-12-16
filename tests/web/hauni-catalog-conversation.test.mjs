@@ -1,0 +1,19 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {newFlow,flowHtml} from '../../apps/web/js/planflow.js';
+import {applyPatch,draftOf,restoreDraft,designSummary,designAppsHtml,designPanelHtml} from '../../apps/web/js/designdraft.js';
+import {recommendationRequest} from '../../apps/web/js/kitchenrecommendations.js';
+const W={sku:'WU923ACB',name:'LG 정수기',category:'water_purifier',category_label:'정수기',price_krw:790000,color:'베이지',product_dims_mm:{w:180,h:340,d:400}};
+const R={sku:'RDX',name:'LG 건조기',category:'dryer',category_label:'건조기',price_krw:990000,color:'화이트'};
+const D={sku:'DISH',name:'LG 식기세척기',category:'dishwasher',category_label:'식기세척기'};
+const products=[D,W,R];
+const h={products:c=>products.filter(p=>!c||p.category===c),allProducts:()=>products,product:s=>products.find(p=>p.sku===s),info:s=>products.find(p=>p.sku===s),nameOf:s=>products.find(p=>p.sku===s)?.name||s,price:s=>products.find(p=>p.sku===s)?.price_krw,thumb:s=>s==='WU923ACB'?'/img/WU923ACB.webp':null,category:s=>products.find(p=>p.sku===s)?.category,existingList:()=>({target:[],other:[],unverified:[]}),wallNo:()=>1};
+const fresh=()=>Object.assign(newFlow(),{hauni:true,scope:'wall',wall_id:'w',wall_range_mm:[0,4000],pickMode:'manual',cat:'dishwasher'});
+const needs={wanted:['water_purifier','dryer'],owned:['refrigerator'],excluded:['dishwasher'],budget_krw:2000000,budget_scope:'total',quantities:{dryer:2},unit_caps:{dryer:900000},dimensions:{water_purifier:[{kind:'body',axis:'w',max_mm:350}]},prefs:{color:'베이지'},caps:{water_purifier:800000}};
+test('full catalog conditions survive patch, request and summary without kitchen category pruning',()=>{const f=fresh();applyPatch(f,{needs},0,h);assert.deepEqual(f.needs,needs);assert.deepEqual(recommendationRequest(f).needs,needs);assert.deepEqual(designSummary(f).needs,needs);});
+test('owned/prefs-only needs still reach the recommendation service',()=>{const f=fresh();f.needs={owned:['refrigerator'],prefs:{color:'베이지'}};assert.deepEqual(recommendationRequest(f).needs?.owned,['refrigerator']);});
+test('hypothetical patch cannot overwrite saved budget or selected models',()=>{const f=fresh();f.needs={...needs,budget_krw:800000};f.skus=['DISH'];const before=structuredClone(f);applyPatch(f,{needs:{...needs,budget_krw:3000000}},0,{...h,intent:'hypothetical'});assert.deepEqual(f,before);});
+test('legacy wall draft restores needs while preserving wall and exact segment',()=>{const f=fresh();f.needs=needs;const saved=draftOf(f),g=fresh();restoreDraft(g,saved);assert.deepEqual(g.needs,needs);assert.deepEqual(g.wall_range_mm,[0,4000]);assert.equal(g.wall_id,'w');});
+test('exact model search ignores active category and shows photo, specification, SKU and price',()=>{const f=fresh();f.q='wu 923acb';const html=flowHtml(f,{...h,designApps:m=>m,designPrefs:()=>''});assert.match(html,/WU923ACB/);assert.match(html,/790,000/);assert.match(html,/180 × 340 × 400/);assert.match(html,/<img[^>]*WU923ACB.webp/);assert.doesNotMatch(html,/data-pf-add="DISH"/);});
+test('requested non-kitchen categories render actual cards and retained selected SKU identity',()=>{const f=fresh();f.pickMode='recommend';f.needs=needs;f.skus=['WU923ACB','WU923ACB'];f.recommendations=[{sku:'WU923ACB',category:'water_purifier',reasons:['폭 180 mm']},{sku:'RDX',category:'dryer',reasons:['가격 990,000원']}];f.recommendation_groups=[{category:'water_purifier',label:'정수기',requested:true,skus:['WU923ACB']},{category:'dryer',label:'건조기',requested:true,skus:['RDX']}];const html=designAppsHtml(f,h);assert.match(html,/data-hd-rec-category="water_purifier"/);assert.ok(html.indexOf('data-hd-detail="WU923ACB"')<html.indexOf('data-hd-detail="RDX"'));assert.match(html,/이미지 준비 중/);assert.match(designPanelHtml(f,h),/WU923ACB/);assert.match(designPanelHtml(f,h),/1,580,000/);});
+
