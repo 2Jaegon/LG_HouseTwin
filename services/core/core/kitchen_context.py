@@ -5,6 +5,7 @@ import math
 import re
 
 from recommender.areas import kind_of
+from recommender.fit import required_space
 from .kitchen_area import poly_area, polygon_inside
 
 M2_PER_PYEONG = 3.305785124
@@ -131,9 +132,10 @@ def _comparison_fits(product, polygon):
     """Compare catalog envelopes to one polygon; this is not an installation approval."""
     if len(polygon) < 3:
         return False
-    d, need, clear = product.product_dims_mm, product.required_space_mm, product.clearance_mm
-    w = max(d.w, need.w or 0, d.w + 2*(clear.side or 0) + (clear.side_total or 0))/1000
-    depth = (max(d.d, need.d or 0) + (clear.back or 0))/1000
+    envelope, _ = required_space(product)
+    if not all(_positive(envelope[k]) for k in ("width", "depth")):
+        return False
+    w, depth = envelope["width"]/1000, envelope["depth"]/1000
     x0, x1 = min(p[0] for p in polygon), max(p[0] for p in polygon)
     z0, z1 = min(p[1] for p in polygon), max(p[1] for p in polygon)
     for a,b in ((w,depth),(depth,w)):
