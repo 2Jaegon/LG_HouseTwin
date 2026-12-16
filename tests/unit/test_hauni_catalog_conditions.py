@@ -148,3 +148,83 @@ def test_size_sort_uses_real_body_volume():
     out=rank_appliances([product('LARGE','air_purifier',w=600),product('SMALL','air_purifier',w=200)],{},[],
         {'wanted':['air_purifier'],'sort':'size_asc'})
     assert out['groups'][0]['skus']==['SMALL','LARGE']
+
+
+def test_exact_short_sku_beats_longer_prefix_even_when_more_expensive():
+    out=rank_appliances([product('MODEL123X','water_purifier',100_000),product('MODEL123','water_purifier',900_000)],{},[],
+        {'wanted':['dishwasher'],'query':'model 123'})
+    assert out['groups'][0]['category']=='water_purifier'
+    assert out['groups'][0]['skus'][0]=='MODEL123'
+
+
+def test_two_exact_models_return_both_for_comparison():
+    out=rank_appliances([product('MODEL123','water_purifier'),product('DRY456','dryer')],{},[],
+        {'query':'MODEL123 DRY456'})
+    assert {sku for g in out['groups'] for sku in g['skus']}=={'MODEL123','DRY456'}
+
+
+def test_unregistered_query_has_distinct_reason_not_installation_failure():
+    out=rank_appliances([product('DRY456','dryer')],{},[],{'query':'NOTREGISTERED999'})
+    assert out['query_status']=='unregistered' and not out['rows']
+
+
+def test_strict_dishwasher_capacity_does_not_filter_other_categories():
+    out=rank_appliances([product('R1','refrigerator'),product('D1','dishwasher',name='식기세척기 14인용')],{},[],
+        {'wanted':['refrigerator','dishwasher'],'prefs':{'place_settings':14,'strict':['place_settings']}})
+    assert out['groups'][0]['skus']==['R1']
+
+
+def test_reference_resolves_visible_order_or_asks_when_earlier_color_is_ambiguous():
+    products=[product('A123','water_purifier',name='베이지 정수기'),product('B456','water_purifier',name='화이트 정수기')]
+    d={**draft(), 'displayed_skus':['B456','A123'],'viewed_skus':['A123','B456']}
+    out=read_design_turn('두 번째 것 보여줘',d,products=products)
+    assert out['candidate_needs']['query']=='A123' and out['patch']=={}
+    out=read_design_turn('두 번째 것 말고 아까 본 베이지로',d,products=products)
+    assert out['candidate_needs']['query']=='A123'
+    d['viewed_skus']=['A123','B456','C789']
+    products.append(product('C789','water_purifier',name='베이지 정수기'))
+    out=read_design_turn('아까 베이지 보여줘',d,products=products)
+    assert out['patch']=={} and set(out['reference_candidates'])=={'A123','C789'}
+
+
+def test_new_catalog_category_aliases_are_read_without_code_changes():
+    p=product('NEW123','new_appliance',category_label='새가전',category_aliases='신형기기|신기')
+    got=read_needs('신형기기만 새로 살래',products=[p])
+    assert got['buy']==['new_appliance']
+    out=read_design_turn('신형기기만 새로 살래',draft(),products=[p])
+    assert out['patch']['needs']['wanted']==['new_appliance']
+
+
+def test_conditional_price_stays_labeled_and_unknown_total_stays_unknown():
+    products=[product('COND1','dryer',400_000,price_kind='card',price_condition='해당 카드로 결제'),product('UNKNOWN','washer',None)]
+    out=rank_appliances(products,{},[],{'wanted':['dryer','washer']})
+    assert out['rows']['COND1']['price_condition']=='해당 카드로 결제'
+    assert out['combination']['total_krw'] is None
+    assert out['combination']['items'][0]['price_kind']=='card'
+
+
+@pytest.mark.parametrize('text,wanted',[
+    ('제습기도 보고 싶어',['water_purifier','dehumidifier']),
+    ('제습기만 살래',['dehumidifier']),
+    ('정수기는 제외하고 제습기 추천',['dehumidifier']),
+])
+def test_heldout_followups_preserve_intent_difference(text,wanted):
+    assert merge_needs({'wanted':['water_purifier']},read_needs(text))['wanted']==wanted
+
+
+def test_unit_quantity_before_category_is_not_household():
+    got=read_needs('두 대의 건조기를 대당 75만 원 아래로')
+    assert got['quantities']=={'dryer':2}
+    assert got['unit_caps']=={'dryer':750_000} and not got.get('people_count')
+
+
+def test_existing_style_tag_suffix_does_not_match_unrelated_european_style():
+    out=read_design_turn('북유럽풍인데 블랙 상판은 그대로 유지하고 정수기를 살래',draft())
+    assert out['patch']['finish']==['북유럽']
+    assert out['patch']['preserve_finishes']==['countertop']
+
+
+def test_explicit_price_order_precedes_soft_household_preferences():
+    out=rank_appliances([product('BIG','refrigerator',900_000,name='냉장고 650L'),product('SMALL','refrigerator',300_000,name='냉장고 350L')],
+        {'household':{'minimum_people':4}},[],{'wanted':['refrigerator'],'sort':'price_asc'})
+    assert out['groups'][0]['skus']==['SMALL','BIG']
