@@ -2794,9 +2794,9 @@ export async function customer(pid) {
     const p = pv.toWorld(e);
     if(curtainArm){const placed=e.target.closest('[data-pl]');curtainArm(placed?{type:'placement',id:placed.dataset.pl}:{});return;} // 평면도에서는 직접 넣은 창만 (스캔 창은 패널 목록·3D에서)
     if(lightArm){const placed=e.target.closest('[data-pl]'),object=e.target.closest('[data-obj]');lightArm(p,placed?{type:'placement',id:placed.dataset.pl}:object?{type:'object',id:object.dataset.obj}:{});return;}
-    if(runEd){const wall=e.target.closest('[data-wall]');if(wall&&runEd.picking())runEd.pickWall(wall.dataset.wall);else if(runEd.pickZoneAt?.(p))return;return;}
     const onOp = e.target.closest("[data-op]"), opHit = onOp && room.openings.find((o) => o.opening_id === onOp.dataset.op);
-    const wallHit = opHit ? opHit.wall_id : e.target.closest("[data-wall]")?.dataset.wall; // 문·창을 눌러도 그 벽 (3D와 같게)
+    const wallHit = opHit ? opHit.wall_id : e.target.closest("[data-wall]")?.dataset.wall; // 문·창을 눌러도 그 벽 (3D와 같게, 벽 고르는 모든 곳)
+    if(runEd){if(wallHit&&runEd.picking())runEd.pickWall(wallHit);else if(runEd.pickZoneAt?.(p))return;return;}
     if (wallPicking) { if (wallHit) removeWall(wallHit); return; } // 벽 철거: 평면도에서도 고른다
     if (wallMove) { // 확장: 평면에서도 벽을 눌러 고르고, 누른 채 끌어 옮긴다
       if (!wallHit) return;
