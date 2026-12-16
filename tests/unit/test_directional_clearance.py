@@ -91,3 +91,24 @@ def test_space_recommendations_reject_a_narrow_asymmetric_envelope():
     assert _fits(prod, 650, 2100) is False
     assert _comparison_fits(prod, [[0, 0], [.67, 0], [.67, 2.1], [0, 2.1]])
     assert _fits(prod, 670, 2100) is True
+
+
+@pytest.mark.parametrize("yaw", [0, math.pi/4, math.pi/2])
+def test_nearest_wall_distance_counts_rotated_body_not_center(yaw):
+    from recommender.gaps import nearest_wall_distance
+    projected = .3*(abs(math.cos(yaw))+abs(math.sin(yaw)))
+    result = nearest_wall_distance(room(), [2, 2], yaw, [.6, 1, .6])
+    assert result == {"mm": pytest.approx((1.95-projected)*1000), "complete": True}
+
+
+def test_wall_distance_uses_opening_jambs_and_preserves_unknown_geometry():
+    from recommender.gaps import nearest_wall_distance
+    from core.models import Opening
+    target = room()
+    target.openings = [Opening(opening_id="open", wall_id="w0", type="opening", offset_m=1,
+                              width_m=2, height_m=2.2)]
+    # Through an opening the nearest solid is a diagonal jamb, not a fake closed wall.
+    distance = nearest_wall_distance(target, [2, .5], math.pi/2, [.6, 1, .6])
+    assert distance["mm"] == pytest.approx(math.hypot(.7, .15)*1000)
+    assert distance["complete"] is True
+    assert nearest_wall_distance(target, [2, 2], 0, [.6, 1, .6], hidden_walls=["w0", "w1", "w2", "w3"])["complete"] is False

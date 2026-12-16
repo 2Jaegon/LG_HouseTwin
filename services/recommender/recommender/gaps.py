@@ -20,6 +20,25 @@ BAND_TRIM_M = 0.002   # 띠를 이만큼 줄여서 모서리만 스치는 것(�
 OK_TOL_MM = EPS * 1000  # 부동소수 오차만 허용; 표시 반올림을 제조사 설치 여유로 더하지 않는다
 
 
+def nearest_wall_distance(room, center_xz, yaw_rad, size_m, base_m=0, *, hidden_walls=(), hidden_openings=()):
+    """제품 외곽과 실제 벽 solid 사이 최단 3D 거리. 가구 틈을 벽 거리로 쓰지 않는다."""
+    from .door_clearance import wall_solid_obstacles
+    width, height, depth = size_m
+    body = rect(tuple(center_xz), yaw_rad-math.pi/2, width, depth)
+    distances, complete = [], True
+    solids = wall_solid_obstacles(room, hidden_walls, hidden_openings)
+    for wall in solids:
+        poly = wall.get("poly")
+        if not poly:
+            complete = False
+            continue
+        planar = 0 if overlaps(body, poly) else min(
+            g.distance_to_boundary(p, other) for shape, other in ((body, poly), (poly, body)) for p in shape)
+        vertical = max(wall["y0"]-(base_m+height), base_m-wall["y1"], 0)
+        distances.append(math.hypot(planar, vertical)*1000)
+    return {"mm": min(distances) if distances else None, "complete": complete and bool(distances)}
+
+
 def _clip(poly: Sequence[g.Pt], axis: int, lo: float, hi: float) -> list[g.Pt]:
     """볼록 다각형을 한 축의 [lo, hi] 띠로 자른다 (Sutherland–Hodgman)."""
     for bound, keep in ((lo, lambda v, b: v >= b), (hi, lambda v, b: v <= b)):

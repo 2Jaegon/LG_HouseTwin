@@ -124,9 +124,18 @@ def evaluate_appliance_site(sku: str, *, base_m=None, clearance_mm: dict | None 
         guidance = profile.get("guidance", {})
         wall_distance = guidance.get("wall_distance_mm", guidance.get("wall_furniture_distance_mm"))
         if _number(wall_distance):
-            # 성능 권장거리는 충돌·제조사 필수 이격과 별개이며, 장과 벽의 구분도 보존한다.
-            emit("recommended_wall_distance", "pending", None, wall_distance,
-                 f"공기 흐름을 위한 벽 이격 {wall_distance:g} mm 권장 · 실제 흡입·토출 방향 확인", src=src, unit="mm", method="official_review", input_type=None)
+            if src.get("basis") == "manufacturer_caution":
+                actual = facts.get("wall_distance_mm")
+                known = _number(actual) and actual >= 0
+                minimum("wall_distance", wall_distance, "변형·변색·고장 방지를 위한 제품과 벽의 최단 거리",
+                        actual=actual, geometry=known, src=src)
+                if known and facts.get("wall_distance_complete") is not True and checks[-1]["status"] == "fit":
+                    checks[-1]["status"] = "pending"
+                    checks[-1]["note"] += " · 치수가 없는 벽 확인 필요"
+            else:
+                # 성능 권장거리는 충돌·제조사 필수 이격과 별개다.
+                emit("recommended_wall_distance", "pending", None, wall_distance,
+                     f"공기 흐름을 위한 벽 이격 {wall_distance:g} mm 권장 · 실제 흡입·토출 방향 확인", src=src, unit="mm", method="official_review", input_type=None)
         if _number(guidance.get("side_distance_mm")):
             emit("recommended_side_distance", "pending", None, guidance["side_distance_mm"],
                  f"공기 흐름을 위한 좌우 {guidance['side_distance_mm']:g} mm 권장 · 뒤쪽 거리와 별개", src=src, unit="mm", method="official_review", input_type=None)

@@ -60,6 +60,14 @@ class ApplianceInstallMixin:
         prod = self.catalog.get(placement['sku'])
         gaps = self._gaps(room, p, prod, Pose(tuple(placement['center_xz']), placement.get('yaw_rad', 0)), ident,
                           placement.get('base_m') or 0)
+        profile = load_site_conditions()['models'][prod.sku]
+        if profile.get('guidance', {}).get('wall_distance_mm') is not None:
+            from recommender.gaps import nearest_wall_distance
+            scene = p.get('scene_state') or {}
+            distance = nearest_wall_distance(room, placement['center_xz'], placement.get('yaw_rad', 0),
+                placement['size_m'], placement.get('base_m') or 0,
+                hidden_walls=scene.get('hidden_walls') or [], hidden_openings=scene.get('hidden_openings') or [])
+            facts.update(wall_distance_mm=distance['mm'], wall_distance_complete=distance['complete'])
         result = evaluate_appliance_site(prod.sku, base_m=placement.get('base_m'),
                     clearance_mm={k: v.get('mm') for k, v in gaps.items()}, answers=answers, facts=facts)
         return {**result, 'answers_current': all(k in answers for k in stored),
