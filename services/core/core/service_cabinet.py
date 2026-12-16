@@ -228,7 +228,9 @@ class CabinetMixin:
         if room is not None and prod.install_type == "freestanding" and c["kind"] == "fridge":
             from recommender.motion_space import check_motion_space
             from recommender.pose import Pose
-            extra = check_motion_space(room, prod, Pose(tuple(app["center_xz"]), app["yaw_rad"]),
+            shut = set(p["scene_state"].get("hidden_openings") or [])
+            check_room = room.model_copy(update={"openings": [o for o in room.openings if o.opening_id not in shut]}) if shut else room
+            extra = check_motion_space(check_room, prod, Pose(tuple(app["center_xz"]), app["yaw_rad"]),
                                        others=self._others(p, app["placement_id"])+self._cab_gap_parts(p, app["placement_id"]),
                                        hidden=self._blocked_off(p), base=app.get("base_m") or 0)
             for item in extra:
