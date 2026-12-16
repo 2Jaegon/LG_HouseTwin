@@ -101,3 +101,6 @@ test('현재 장이 없는 추천도 확인 필요 안내를 보여 주되 프�
 test('API가 기존 scene_state와 함께 내부 적용 실패를 돌려줘도 저장·undo를 기록하지 않는다',async()=>{
  const e=env();e.st.flow.design_profile_id=profile.profile_id;e.ctx.api=async()=>({scene_state:{old:true},assembly_result:{ok:false,notes:['장과 통로를 다시 확인해 주세요']}});await actual('applyDesignProfile',e)();assert.equal(e.calls.length,0);assert.match(e.st.flow.designProfileError,/통로/);assert.equal(e.st.flow.design_profile_id,profile.profile_id);
 });
+
+
+test('selecting a profile can render and save the active appliance flow without treating guidance as SKU statuses',()=>{const e=env();e.st.flow.designProfiles=[profile];e.touch=touch;e.esc=s=>String(s);e.profileCardsHtml=picker.profileCardsHtml;let rendered='',saved;e.render=()=>{rendered=flowHtml(e.st.flow,{nameOf:s=>s,products:()=>[],designApps:()=>'',designPrefs:()=>actual('designProfilesHtml',e)(e.st.flow)});saved=draftOf(e.st.flow);};assert.doesNotThrow(()=>actual('selectDesignProfile',e)(profile.profile_id));assert.match(rendered,/data-design-profile="dp_white_wood" aria-pressed="true"/);assert.equal(saved.regions.k.design_profile_id,profile.profile_id);assert.equal(e.st.flow.status,null);assert.match(e.st.flow.designProfileNote,/다시|미리/);});
