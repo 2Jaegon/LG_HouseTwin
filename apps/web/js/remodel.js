@@ -2033,7 +2033,7 @@ export async function customer(pid) {
         <div class="chips">${nextCats.map((c) => `<button class="chip" data-scat="${esc(c)}">${esc(CATEGORY[c] || c)} 추천 보기</button>`).join("")}
           <button class="chip" id="askBot">하우니에게 묻기</button></div>`;
     box.querySelectorAll("[data-sugg]").forEach((b) => (b.onclick = () => openDetail(b.dataset.sugg)));
-    box.querySelectorAll("[data-splace]").forEach((b) => (b.onclick = () => { beginCatalogPlacement(b.dataset.splace); openLib(false); }));
+    box.querySelectorAll("[data-splace]").forEach((b) => (b.onclick = () => { startPlace(b.dataset.splace); openLib(false); }));
     box.querySelectorAll("[data-scat]").forEach((b) => (b.onclick = () => setScope({ cat: b.dataset.scat })));
     box.querySelector("#askBot")?.addEventListener("click", () => openBot(true));
   };
@@ -3351,6 +3351,7 @@ export async function customer(pid) {
     const variant=familyOf(sku)?.variants.find(v=>v.sku===sku);
     const required=catalogRequiredSurface(sku),token=catalogDraft.begin({sku,size_m:size,origin,size_override,hex:variant?.hex || null,requiredSurface:required}).token;
     renderInspector();
+    if(!auto && required){catalogSurfacePick=required;setHint('놓을 설치면을 3D에서 눌러 주세요');} // 추천 자리 대신 누른 설치면에 놓는다
     // 맞는 자리(영역·벽·상판·장 칸)를 서버에서 찾아 그 자리로 옮긴다. 기다리지 않고 화면 가운데에서 먼저 보여 준다
     const spot=!auto || manualDesignZone || ['opening','ceiling'].includes(required) ? null
       : await post(`/api/projects/${pid}/auto-spot`,{sku,...(size_override?{size_m:size_override}:{})}).catch(()=>null);
@@ -3366,11 +3367,11 @@ export async function customer(pid) {
   const startPlace = (sku) => {
     if(!armedSize(sku)){toast('치수가 없어 놓을 수 없어요',true);return;}
     const hover=globalThis.matchMedia?.('(hover: hover)').matches ?? true,surface=catalogRequiredSurface(sku);
-    if(hover && !manualDesignZone && !['opening','ceiling','countertop'].includes(surface)){
+    if(hover && !['opening','ceiling','countertop'].includes(surface)){
       if(catalogDraft?.state() && !cancelCatalog())return;
       arm(sku);return;
     }
-    beginCatalogPlacement(sku,null,{auto:hover || !!surface});
+    beginCatalogPlacement(sku,null,{auto:false});
   };
   const renderCatalogActions = s => {
     const geometry=catalogGeometry(s),needs=s.requiredSurface&&!s.surface;
@@ -5290,7 +5291,7 @@ export async function customer(pid) {
           if (!prodOf(sku)) return;
           openBot(false);
           if (walking) setWalking(false);
-          arm(sku);
+          startPlace(sku);
         }));
         const more = wait.querySelector("[data-life-combo]");
         if (more) more.onclick = async () => {
@@ -5314,7 +5315,7 @@ export async function customer(pid) {
           if (!prodOf(sku)) return;
           openBot(false);
           if (walking) setWalking(false);
-          arm(sku);
+          startPlace(sku);
         }));
       }
     } catch (err) {
@@ -6075,8 +6076,7 @@ export async function customer(pid) {
     const pool = suggItems.length ? suggItems.map((x) => x.sku) : suggPool;
     const sku = pool[0];
     if (!sku) { toast("왼쪽 목록에서 제품을 하나 골라 3D 바닥을 눌러 보세요"); return; }
-    await autoPlace(sku);
-    setHint("놓은 제품 위 메뉴로 이동·회전·벽에 붙이기·삭제를 해 보세요. 오른쪽에서 설치 가능한지 바로 보여요");
+    startPlace(sku);
   });
   const runTour = () => {
     if (popupOpen() || fitPending()) { tourLater = runTour; return; } // 다른 창이 떠 있거나 뜰 차례면 닫힌 뒤에
