@@ -278,5 +278,17 @@ def test_shared_model_code_selection_asks_for_variant_instead_of_adding_all():
 def test_model_only_explicit_quantity_preserved_in_selection():
     products=[product('DISH77','dishwasher')]
     out=read_design_turn('DISH77 두 대 설계에 담아 줘',draft(),products=products)
-    assert out['patch']['skus']==['DISH77','DISH77']
+    assert out['patch']['skus']==['DISH77']
+    assert out['patch']['sku_quantities']=={'DISH77':2}
     assert out['patch']['needs']['quantities']=={'dishwasher':2}
+
+
+def test_catalog_request_with_family_does_not_trigger_layout_preview():
+    out=read_design_turn('넷이 살아요. 식기세척기 보여줘',draft())
+    assert out['patch']['people_count']==4
+    assert not out['patch'].get('preview')
+
+
+def test_hypothetical_household_is_explicit_candidate_context_only():
+    out=read_design_turn('만약 여섯 명이면 어떤 식기세척기가 좋아? 비교만 해줘',draft())
+    assert out['patch']=={} and out['candidate_people_count']==6
