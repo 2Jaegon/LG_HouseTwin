@@ -679,6 +679,8 @@ html body .onb:not(.comparison-brief) .onb-card { border: 1px solid var(--line);
   .studio.app:not(.hd-on):not(.run-on):not(.walking) .bot.open :is(.bot-btn, .bot-hint) { display: none !important; }
 /* 휴대폰: 고른 것의 도구 막대가 열려 있으면 하우니 팁을 숨긴다 (막대 단추 이름을 가림) */
 .studio.app:has(#actBar:not([hidden])) .bot-hint { display: none !important; }
+/* 휴대폰은 고른 것 도구 막대가 하우니 단추 줄까지 올라와 '복사'를 가렸다: 막대가 떠 있는 동안 단추를 숨긴다 */
+.studio.app:has(#actBar:not([hidden])) .bot:not(.open) { display: none; }
   /* 주문서는 맨 위 막대 아래 화면 전체 (신청서라 3D 대신 한 화면) */
   .studio.app:not(.hd-on):not(.run-on):not(.walking) .order-sheet { top: var(--topbar); left: 0; right: 0; bottom: 0; inset: var(--topbar) 0 0 0; border: 0; border-radius: 0; box-shadow: none; padding: 16px; }
   .studio.app:not(.hd-on):not(.run-on):not(.walking) .order-sheet :is(button, .btn, select):not(.linklike):not(.link) { min-height: 44px; }
@@ -692,6 +694,8 @@ html body .onb:not(.comparison-brief) .onb-card { border: 1px solid var(--line);
   .studio.app:not(.hd-on):not(.run-on):not(.walking) .lib .prod .card-foot :is([data-design-add], .place-btn) { height: 44px; min-height: 44px; }
   .studio.app:not(.hd-on):not(.run-on):not(.walking) .lib .prod .design-model > label input { height: 44px; }
 }
+/* 좁은 화면(앱 배치) 하우니는 3D 위쪽이라 왼쪽 위로 뜨는 말풍선이 채광·와이파이 줄을 덮었다: 단추 아래로 */
+.studio.app .bot-hint { top: calc(100% + 8px); bottom: auto; right: 0; border-radius: 16px 4px 16px 16px; }
 /* ===================== 편집기 도구 판 (docs/ui-rules.md) =====================
    영역·설비 · 벽 고치기 · 고른 물건 · 여러 개 선택 · 조작키 · 살아 보기 정보를 3D 위에 띄우지 않고
    왼쪽 칸(제품 목록 자리)에 붙인다. 판이 열리면 제품 목록은 잠깐 비키고 3D는 그대로 넓다.
@@ -1107,6 +1111,8 @@ body:has(.studio) .onb :is(p, label, legend, .onb-chip) { word-break: keep-all; 
 .setup-guide li.now button { background: var(--lg-soft); }
 .setup-guide li.done .sg-mark { border-color: transparent; background: var(--line-soft); color: var(--graphite, #6b675f); }
 .setup-guide li.done b { color: var(--graphite, #6b675f); font-weight: 600; }
+/* 사이드바를 접으면 구매·설치 카드도 3D 오른쪽 아래(하우니 위)에 뜬다: 그 위로 올린다 (--order-card-h는 remodel.js가 잰다) */
+.studio.lib-folded:not(.app) .setup-guide { bottom: calc(104px + var(--order-card-h, 0px) + 12px); }
 @media (max-width: 900px) { .setup-guide { right: 12px; bottom: 12px; } .setup-guide li em { display: none; } }
 /* ===== 좁은 PC 창(901~1279px) (docs/ui-rules.md 11장) =====
    901~1100도 PC 배치(왼쪽 목록·3D·오른쪽 칸)를 쓴다. 자리가 모자라면 글을 먼저 접는다:
