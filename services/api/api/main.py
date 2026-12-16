@@ -867,6 +867,30 @@ class DesignZoneIn(BaseModel):
     purpose: Optional[str] = Field(None, max_length=40)
 
 
+class NeedPrefsIn(BaseModel):
+    model_config = {"extra":"forbid"}
+    burners_min: Optional[int] = Field(None,ge=1,le=8)
+    burners: Optional[int] = Field(None,ge=1,le=8)
+    place_settings: Optional[int] = Field(None,ge=1,le=20)
+    capacity: Optional[Literal["large","small"]] = None
+    color: Optional[str] = Field(None,max_length=10)
+
+
+KitchenCat = Literal["refrigerator","kimchi_refrigerator","dishwasher","cooktop"]
+
+
+class NeedsIn(BaseModel):
+    """하우니 대화·왼쪽 패널이 같이 쓰는 가전 조건 (core/appliance_needs.py merge_needs와 같은 모양)."""
+    model_config = {"extra":"forbid"}
+    wanted: list[KitchenCat] = Field(default_factory=list,max_length=4)
+    owned: list[KitchenCat] = Field(default_factory=list,max_length=4)
+    budget_krw: Optional[int] = Field(None,ge=1,le=1_000_000_000)
+    budget_scope: Optional[Literal["each","total"]] = None
+    sort: Optional[Literal["price_asc","price_desc"]] = None
+    prefs: NeedPrefsIn = Field(default_factory=NeedPrefsIn)
+    caps: dict[KitchenCat, Annotated[int, Field(ge=1, le=1_000_000_000)]] = Field(default_factory=dict, max_length=4)  # 품목 하나에 건 예산
+
+
 class DesignDraftIn(BaseModel):
     """하우니와 설계하기: 왼쪽 설계 패널의 지금 초안 요약 (하우니가 아는 것을 다시 묻지 않게). 저장하지 않는다."""
     model_config = {"extra": "forbid"}
@@ -887,7 +911,9 @@ class DesignDraftIn(BaseModel):
     priority: Optional[Literal["storage", "flow"]] = None
     finish: list[Annotated[str, Field(max_length=20)]] = Field(default_factory=list, max_length=6)
     skipped: list[Literal["scope", "zone", "interests", "appliances", "construction", "priority", "finish"]] = Field(default_factory=list, max_length=7)
-    asked: Optional[Literal["scope", "zone", "interests", "appliances", "appliance_selection", "construction", "priority", "finish"]] = None
+    asked: Optional[Literal["scope", "zone", "interests", "appliances", "appliance_selection", "budget_scope", "construction", "priority",
+                            "finish"]] = None
+    needs: Optional[NeedsIn] = None  # 대화로 모은 가전 조건 (추천 패널과 같은 것)
 
 
 class AssistIn(BaseModel):
@@ -1568,6 +1594,7 @@ class PlansIn(BaseModel):
 
 class RecommendationsIn(BaseModel):
     model_config = {"extra":"forbid"}
+    needs: Optional[NeedsIn] = None
     before_area: bool = Field(False,strict=True)
     scope: Literal["kitchen","wall","space"] = "kitchen"
     space: Optional[Literal["kitchen","living","bedroom","utility","other"]] = None
@@ -1578,7 +1605,10 @@ class RecommendationsIn(BaseModel):
 
 @app.post("/api/projects/{pid}/assembly/recommendations")
 def assembly_recommendations(pid: str, body: RecommendationsIn, s: Service = S):
-    return s.assembly_recommendations(pid,**body.model_dump())
+    data = body.model_dump()
+    if data["needs"]:
+        data["needs"]["prefs"] = {k: v for k, v in data["needs"]["prefs"].items() if v is not None}
+    return s.assembly_recommendations(pid,**data)
 
 
 @app.post("/api/projects/{pid}/assembly/plans")

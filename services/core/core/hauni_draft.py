@@ -14,6 +14,7 @@ import re
 from recommender.styles import style_words
 
 from .ai_products import CATEGORY_WORDS, categories_named
+from .appliance_needs import merge_needs, read_needs
 from .hauni_intent import SKU, _budget
 
 KITCHEN_CATS = ("refrigerator", "kimchi_refrigerator", "dishwasher", "cooktop")  # 빌트인 설계에 넣는 가전 (planflow APP_CATS)
@@ -251,12 +252,27 @@ def read_area_turn(text: str, draft: dict, reader=None) -> dict:
     add_apps = re.search(r"추가|새로|새\s*(가전|모델)|추천|모델\s*(고르|선택)", t)
     mentioned_cats = [c for c in categories_named(t) if c in KITCHEN_CATS]
     named_cats = requested_appliance_categories(t)
-    if purpose == "kitchen" and (mentioned_cats or patch.get("categories")):
+    # 가구원 수·살 품목·이미 있는 품목·예산·정렬은 규칙이 말의 구조로 읽는다 (core/appliance_needs.py). LLM 값은 규칙이 못 읽은 빈칸만 채운다
+    said = read_needs(t)
+    reader_people = patch.pop("people_count", None)
+    people = said.get("people_count") or (reader_people if type(reader_people) is int and 1 <= reader_people <= 12 else None)
+    if people:
+        patch["people_count"] = people
+    if purpose == "kitchen" and not (said["buy"] or said["drop"]) and patch.get("categories"):
+        said["buy"] = [c for c in patch["categories"] if c in KITCHEN_CATS]
+    about_apps = purpose == "kitchen" and bool(said["buy"] or said["drop"] or said.get("focus") or said.get("budget_krw")
+                                               or said.get("budget_scope") or said.get("sort") or said["prefs"])
+    if about_apps:
+        needs = merge_needs(draft.get("needs"), said)
+        patch["needs"] = needs
+        patch["categories"] = named_cats = needs["wanted"]
+    elif purpose == "kitchen" and (mentioned_cats or patch.get("categories")):
         excluded = set(mentioned_cats) - set(named_cats)
         patch["categories"] = [c for c in patch.get("categories", named_cats) if c in KITCHEN_CATS and c not in excluded]
         named_cats = patch["categories"]
     appliance_request = purpose == "kitchen" and (named_cats or patch.get("categories") or patch.get("skus") or re.search(r"가전|모델", t))
-    new_apps = bool(appliance_request and add_apps and (not no_apps or add_apps.start() > no_apps.end()))
+    wants_more = bool(said["buy"] or said.get("focus"))
+    new_apps = bool(appliance_request and (add_apps or wants_more) and (not no_apps or (add_apps or no_apps).start() > no_apps.end()))
     manual_apps = purpose == "kitchen" and patch.get("manual") and (appliance_request or draft.get("asked") in ("appliances", "appliance_selection"))
     model_add = bool(patch.get("skus"))
     if new_apps or manual_apps:
@@ -309,6 +325,8 @@ def read_area_turn(text: str, draft: dict, reader=None) -> dict:
                 break
     msg = (f"{area_label(selected)}의 가전 추천·선택을 열게요. " if choosing_apps
            else f"{area_label(selected)} 영역에서 살펴볼게요. ")
+    if people:
+        msg += f"가구원 {people}명으로 추천 기준에 반영할게요. "
     if choosing_apps and named_cats:
         msg += f"{'·'.join(CAT_KO[c] for c in named_cats)}부터 비교해 보세요. "
     if keep_apps:

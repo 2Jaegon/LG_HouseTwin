@@ -121,9 +121,17 @@ class PlanMixin:
         return {**copy.deepcopy(p["scene_state"].get("kitchen",{}).get("planning_site") or {}),
                 "wall_options":self._planning_wall_options(room,p)}
 
-    def assembly_recommendations(self,pid,scope="kitchen",zone_id=None,wall_id=None,wall_range_mm=None,before_area=False,space=None):
+    def _ranked_rows(self,context,walls,needs):
+        """요청 품목 순서 → 품목 안 적합도 순 (core/appliance_rank.py). 행은 그룹 순서대로 펼친다."""
+        from .appliance_rank import rank_appliances
+        out=rank_appliances(self.catalog.products,context,walls,needs)
+        label="인원수 기반 추천" if context["household"].get("minimum_people") else "공간 기준 추천"
+        rows=[{**out["rows"][sku],"label":label,"status":"check"} for g in out["groups"] for sku in g["skus"]]
+        return rows,{"groups":out["groups"],"budget_question":out["budget_question"]}
+
+    def assembly_recommendations(self,pid,scope="kitchen",zone_id=None,wall_id=None,wall_range_mm=None,before_area=False,space=None,needs=None):
         from .service import Invalid
-        from .kitchen_context import planning_context,recommend_appliances,recommend_space_appliances
+        from .kitchen_context import planning_context,recommend_space_appliances
         p,room=self.get_project(pid),self.get_room(pid)
         if scope == "space":
             from .kitchen_area import check_zone
@@ -153,7 +161,7 @@ class PlanMixin:
             context["kitchen"].update(source="unselected",confirmed=False,note=note)
             context["warnings"].append(note)
             # 미선택 주방에는 실제 벽을 골라 적용하거나 설치 가능 폭을 가정하지 않는다.
-            rows=[r for r in recommend_appliances(self.catalog.products,context,[]) if r["rank"]<=6]
+            rows,extra=self._ranked_rows(context,[],needs)
             for row in rows:
                 row["reasons"].append(note)
                 if not context["household"]["minimum_people"]:
@@ -162,7 +170,7 @@ class PlanMixin:
             data={"stage":"before_area","context":context,
                   "products":[self.catalog.get(row["sku"]).model_dump(mode="json") for row in rows]}
             revision=hashlib.sha256(json.dumps(data,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
-            return {"planning_context":context,"recommendations":rows,"revision":revision}
+            return {"planning_context":context,"recommendations":rows,"revision":revision,**extra}
         selected=self._selected_kitchen_zone(p,zone_id) if scope=="kitchen" else None
         context=planning_context(room,p,selected)
         walls=self._planning_wall_options(room,p,selected)
@@ -175,9 +183,8 @@ class PlanMixin:
                 if not walls or not all(math.isfinite(x) for x in wall_range_mm) or not 0<=wall_range_mm[0]<wall_range_mm[1]<=walls[0]["length_mm"]+.1:
                     raise Invalid("사용할 벽 구간을 실제 벽 길이 안에서 선택해 주세요")
                 walls=[{**walls[0],"ranges_mm":[wall_range_mm]}]
-        rows=recommend_appliances(self.catalog.products,context,walls) if walls else []
-        rows=[r for r in rows if r["rank"]<=6]
-        return {"planning_context":context,"recommendations":rows,
+        rows,extra=self._ranked_rows(context,walls,needs) if walls else ([],{"groups":[],"budget_question":None})
+        return {"planning_context":context,"recommendations":rows,**extra,
                 "revision":self._planning_revision(room,p,zone_id,[x["sku"] for x in rows],scope=scope)}
 
     def update_kitchen_planning_context(self, pid, data):
