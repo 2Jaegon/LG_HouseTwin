@@ -573,12 +573,37 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         path = self.root / p["scan"]["room_json"]
         room = Room.model_validate_json(path.read_text(encoding="utf-8"))
         fixed = seat_sinks(mark_closet_fronts(tidy_openings(room)), bath=lambda: self._raw_bath_sinks(pid, room))
+        fixed = self._close_stale_gaps(p, fixed)
         if fixed is not room:
             # 예전에 만든 집: 벽이 가로지르는 문, 겹친 문, 하부장 안에 묻힌 개수대, 표시 없는 붙박이장 앞면을 바로잡아 다시 써 두고 3D도 새로 만든다
             path.write_text(fixed.model_dump_json(indent=2), encoding="utf-8")
             if p.get("scene"):
                 self._rebuild(pid)
         return fixed
+
+    def _close_stale_gaps(self, p: dict, room: Room) -> Room:
+        """도면+스캔 집: 예전 트인 곳 규칙으로 도면 벽에 낸 구멍 가운데 지금 규칙으로는 안 낼 것을 집을 열 때 한 번 메운다.
+        고치기 전 집은 plan/room_before_gaps.json에 한 번만 남겨 되돌릴 수 있다. 판(GAPS_RULE)을 적어 다음부터는 안 본다"""
+        from recommender.plandiff import GAPS_RULE, stale_gaps
+        from worker.outline import floor_outline
+        from worker.plan_place import scan_faces
+
+        fp = p.get("floorplan") or {}
+        base = self.pdir(p["project_id"]) / "plan" / "scan_room.json"
+        if not (fp.get("place") or {}).get("found") or fp.get("gaps") == GAPS_RULE or not base.exists():
+            return room
+        if any(o.opening_id.startswith("so") for o in room.openings):
+            scan = Room.model_validate_json(base.read_text(encoding="utf-8"))
+            floors = scan.floors or ([scan.floor] if scan.floor else [o for o in [floor_outline(scan.walls)] if o])
+            gone = stale_gaps(scan_faces(scan).walls, room.walls, room.openings, floors)
+            if gone:
+                keep = base.parent / "room_before_gaps.json"
+                if not keep.exists():
+                    keep.write_text(room.model_dump_json(indent=2), encoding="utf-8")
+                room = room.model_copy(update={"openings": [o for o in room.openings if o.opening_id not in gone]})
+        p["floorplan"] = {**fp, "gaps": GAPS_RULE}
+        self._save_project(p)
+        return room
 
     def get_room(self, pid: str) -> Room:
         """지금 집 모습: 스캔 + 잰 가전 자리(scene_state.site_measures) + 옮기거나 크기를 바꾼 가구(scene_state.object_poses)."""
@@ -978,7 +1003,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         스캔 그대로의 집(plan/scan_room.json)에서 매번 다시 맞추므로 몇 번을 맞춰도 쌓이지 않는다.
         자리를 못 찾았거나 어림한 도면이면 3D는 스캔 그대로 두고, 못 찾았을 때만 길이가 비슷한 벽끼리 맞춘다.
         """
-        from recommender.plandiff import reconcile
+        from recommender.plandiff import GAPS_RULE, reconcile
         from recommender.planfit import calibrate_scan_objects, plan_structure, plan_transform, scan_beams
         from worker.ceiling import scan_ceiling_m
         from worker.orient import clear_side_walls, fix_wall_facing_fixtures
@@ -1057,7 +1082,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         asked = fp.get("choices") or {}
         diffs = [{**d, "asked": d["key"] in asked} for d in diffs]
         p["floorplan"] = {**fp, "place": pl.as_dict(), "note": None, "diffs": diffs,
-                          "objects": [o.object_id for o in plan_objects], "calibrated": calibrated,
+                          "objects": [o.object_id for o in plan_objects], "calibrated": calibrated, "gaps": GAPS_RULE,
                           "applied": {"walls": fixed, "openings": changed, "added": added, "by": by, "size": size, "at": now()}}
         self._rejudge_all(self.get_room(pid), p)
         self._save_project(p)
