@@ -16,7 +16,7 @@ def ctx(tmp_path):
     with TestClient(main.app) as client:
         with SAMPLE.open('rb') as f:
             r=client.post('/api/projects',files={'file':('test.usdz',f)},data={'scanned_by':'customer'})
-        assert r.status_code==200,r.text
+        assert r.status_code==201,r.text
         pid=r.json()['project_id']
         client.put(f'/api/projects/{pid}/objects/hidden',json={'hidden':True})
         yield client,pid,svc
@@ -34,7 +34,6 @@ def test_general_fridge_keeps_model_and_rear_clearance_in_existing_cabinet(ctx):
     assert app['size_m']==pytest.approx([.914,1.787,.918])
     _,front=svc._local(cab,app['center_xz'])
     assert front==pytest.approx(9,abs=.1)  # -1000/2 + rear50 + body918/2
-    before=cab['cab']['outer_mm'].copy()
     out=c.patch(f"/api/projects/{pid}/cabinets/{cab['placement_id']}",json={'measured_mm':{'w':1013}})
     assert out.status_code==200,out.text
     chk=out.json()['placement']['cab_check']
