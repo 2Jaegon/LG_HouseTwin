@@ -42,6 +42,13 @@ export function moveEnd(e, k, v, { span, top, door = false }) {
 }
 
 /** 양 끝을 저장할 값으로 (m) */
+// 사이드바 창·문 그림 (px): 벽 높이를 그림 칸 높이 120px에 맞춘 한 비율로 그린다.
+// 칸 높이를 고정하고 가로세로 비율만 주면 높이를 낮출 때 그림이 넓어져 폭이 는 것처럼 보였다 (지예 12-16)
+export const OP_FIG = { H: 120, W: 170 };
+export function opFigure(e, wallHmm) {
+  const s = OP_FIG.H / Math.max(wallHmm, 1), px = (v) => Math.round(Math.max(v, 0) * s);
+  return { w: Math.min(Math.max(px(e.r - e.l), 6), OP_FIG.W), h: Math.max(px(e.t - e.b), 6), b: px(e.b) }; // shortcut: 벽 높이의 약 1.4배 넘는 폭은 칸 끝에서 자른다
+}
 export const opFromEnds = (e) => ({ offset_m: e.l / 1000, width_m: (e.r - e.l) / 1000, sill_m: e.b / 1000, height_m: (e.t - e.b) / 1000 });
 
 /** 단면 SVG. opts: heightMm(그릴 벽 높이), sel(고른 문·창 id), over({id: {w,h,sill,off} mm} 끄는 중인 값), W·H(그림 크기 px) */
