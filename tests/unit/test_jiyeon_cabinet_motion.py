@@ -115,3 +115,22 @@ def test_catalog_has_exact_sourced_installation_values(tmp_path):
     assert catalog.get("K135LW123").install_mm["lid_open_height"] == 1448
     assert catalog.get("B053S14").install_mm["open_width"] == 850
     assert catalog.get("B053S14").install_mm["open_depth"] == 850
+
+
+def test_unknown_wall_height_does_not_crash_or_mean_zero_ceiling():
+    r=Room(walls=[Wall(wall_id='unknown',start=(0,0),end=(4,0),
+        scanned=ScannedDims(length_m=4,height_m=0))],floor=[(0,0),(4,0),(4,4),(0,4)],openings=[],objects=[])
+    result=check_pose(r,small_fridge(),Pose((2,2),math.pi/2))
+    assert result.verdict.value=='conditional'
+    assert not any(x['code']=='ceiling_low' for x in result.reasons)
+    assert any(x['code']=='open_geometry_unknown' for x in result.reasons)
+
+
+def test_unknown_wall_does_not_hide_a_known_open_envelope_obstacle():
+    r=Room(walls=[Wall(wall_id='unknown',start=(0,0),end=(4,0),
+        scanned=ScannedDims(length_m=4,height_m=0))],floor=[(0,0),(4,0),(4,4),(0,4)],openings=[],objects=[])
+    ob={'placement_id':'side','sku':'decor:cab_tall','center_xz':[2.5,2.3],
+        'yaw_rad':math.pi/2,'size_m':[.1,1,.1]}
+    result=check_pose(r,small_fridge(),Pose((2,2),math.pi/2),others=[ob])
+    assert result.verdict.value=='no_fit'
+    assert any(x['code']=='open_envelope' for x in result.reasons)
