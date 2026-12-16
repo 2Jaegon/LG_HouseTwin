@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 from core.service import Catalog
+from tests.catalog_history import before_jiyeon_installation_updates
 from .test_product_models import bbox_mm, read_glb
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -103,7 +104,7 @@ def test_unrelated_products_and_shared_files_are_preserved_and_replaced_files_ar
         assert canonical({k:v for k,v in before_laundry(key,read(path)['models']).items() if k not in TARGET})==baseline[f'{key}_untargeted_sha256']
     tv={m['sku'] for m in FIXTURE['models'] if m['category']=='tv'}
     old=laundry['previous_metadata']['catalog']
-    catalog=[old.get(p['sku'],p) for p in read(ROOT/'data/catalog/products.json')['products']]
+    catalog=[old.get(p['sku'],p) for p in before_jiyeon_installation_updates(read(ROOT/'data/catalog/products.json')['products'])]
     # 설치가이드 이격(옆·위·뒤 여유, 필요 공간, 그 근거 메모)은 이관 뒤에 따로 넣었으니 그 제품의 세 필드만 빼고 대조한다
     spec=importlib.util.spec_from_file_location('setup_guide',ROOT/'tools/catalog/add_setup_guide_clearance.py')
     guide_tool=importlib.util.module_from_spec(spec);spec.loader.exec_module(guide_tool)

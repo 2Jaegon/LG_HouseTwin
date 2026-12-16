@@ -7,6 +7,7 @@ from pathlib import Path
 
 import pytest
 from core.service import Catalog
+from tests.catalog_history import before_jiyeon_installation_updates
 from .test_product_models import read_glb, bbox_mm
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -76,7 +77,7 @@ def test_replaced_r6_files_are_recoverable_outside_web_and_towers_are_reused():
 
 def test_product_facts_and_non_laundry_models_and_choices_are_unchanged():
     ids={m['sku'] for m in FIX['models']};base=FIX['baseline']
-    products=read(ROOT/'data/catalog/products.json')['products'];cats={p['sku']:p['category'] for p in products}
+    products=before_jiyeon_installation_updates(read(ROOT/'data/catalog/products.json')['products']);cats={p['sku']:p['category'] for p in products}
     # 설치가이드 이격(옆·위·뒤 여유, 필요 공간, 근거 메모)은 R7 뒤에 따로 넣었으니 그 제품의 세 필드만 빼고 대조한다
     spec=importlib.util.spec_from_file_location('setup_guide',ROOT/'tools/catalog/add_setup_guide_clearance.py')
     guide_tool=importlib.util.module_from_spec(spec);spec.loader.exec_module(guide_tool)
