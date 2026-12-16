@@ -20,3 +20,19 @@ test("만드는 중 화면에 가려진 제품 목록은 화면 밖 카드 계�
   assert.match(rule, /content-visibility:\s*auto/);
   assert.match(rule, /contain-intrinsic-size:\s*auto\s+\d+px/); // 처음 보기 전에도 스크롤 길이가 비슷하게
 });
+
+// 휴대폰 (지예 12-16 이어서): 가려진 동안 제품 목록을 몇 번이고 새로 그리고(한 번에 0.1초 넘게),
+// 아래 시트 높이를 매 장 재느라 마지막 '3D 화면을 그리는 중' 구간이 5~10fps였다.
+const remodel = readFileSync(new URL("../../apps/web/js/remodel.js", import.meta.url), "utf8");
+
+test("가려진 동안 제품 목록은 다시 그리지 않고, 만드는 중 화면이 닫히면 한 번 그린다", () => {
+  const body = remodel.slice(remodel.indexOf("  renderLib = () => {"), remodel.indexOf("  renderLib = () => {") + 400);
+  assert.match(body, /renderLib = \(\) => \{\s*\n\s*if \(covered\(\)\) \{ libLater = true; return; \}/);
+  const made = remodel.slice(remodel.indexOf("const onMade = async () => {"), remodel.indexOf("document.addEventListener(MADE, onMade)"));
+  assert.match(made, /if \(libLater\) \{ libLater = false; renderLib\(\); \}/);
+  assert.ok(made.indexOf("renderLib()") < made.indexOf("await"), "다시 읽기를 기다리기 전에 그린다 (빈 목록이 보이지 않게)");
+});
+
+test("가려진 동안 아래 시트 높이는 매 장이 아니라 가끔 잰다", () => {
+  assert.match(remodel, /const kick = \(\) => \{ if \(!raf\) raf = covered\(\) \? setTimeout\(sync, \d+\) : requestAnimationFrame\(sync\); \};/);
+});

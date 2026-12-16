@@ -301,6 +301,9 @@ export async function customer(pid) {
       ${botHtml()}
     </div>`;
   const studio = $app.querySelector(".studio");
+  // '3D로 만드는 중' 화면(makeflow.js)이 덮고 있으면(inert) 사람이 못 본다. 그동안 목록 다시 그리기·시트 높이 재기를 미뤄 그 화면이 버벅이지 않게
+  const covered = () => !!studio.closest("[inert]");
+  let libLater = false;
   cleanup.push(mountEditorHeader(studio));
   // 앱(폰·작은 창): 3D를 꽉 채우고, 제품은 아래 서랍, 고른 제품은 아래 카드로. 덜 쓰는 버튼은 숨긴다
   const appMq = matchMedia(`(max-width: ${APP_MAX_W}px)`);
@@ -905,6 +908,7 @@ export async function customer(pid) {
   let chain = Promise.resolve();
   // 만드는 중 화면이 닫히면 다시 읽어, 미뤄 둔 창(도면 맞추기 → 우리 집 질문 → 둘러보기)을 차례대로 연다
   const onMade = async () => {
+    if (libLater) { libLater = false; renderLib(); } // 가려진 동안 미룬 목록 (다시 읽기 전에 그려 빈 목록이 안 보이게)
     const fit = fitPending();
     await (chain = chain.catch(() => {}).then(() => load(true)));
     if (!fit && !renderGuide() && tourLater) { const t = tourLater; tourLater = null; setTimeout(t, 400); }
@@ -1311,7 +1315,7 @@ export async function customer(pid) {
       }
       put(Math.round(cover));
     };
-    const kick = () => { if (!raf) raf = requestAnimationFrame(sync); };
+    const kick = () => { if (!raf) raf = covered() ? setTimeout(sync, 500) : requestAnimationFrame(sync); };
     new MutationObserver(kick).observe(studio, { attributes: true, attributeFilter: ["class", "hidden"], subtree: true, childList: true });
     studio.addEventListener("transitionend", kick);
     addEventListener("resize", kick);
@@ -2172,6 +2176,7 @@ export async function customer(pid) {
     el.onfocus = () => el.select();
   }
   renderLib = () => {
+    if (covered()) { libLater = true; return; }
     const panel=capturePanelState(studio.querySelector(".lib"));
     renderDesignEntry();
     const builtinView=libTab==='builtin'&&builtinGroup==='appliances',allView=libTab==='all';
