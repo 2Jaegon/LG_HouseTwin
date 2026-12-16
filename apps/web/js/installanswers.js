@@ -18,7 +18,11 @@ export function renderInstallAnswers(item) {
   const site = item.site?.supported ? item.site : null, questions = site?.questions || [];
   const own = new Set((site?.checks || []).map(c=>c.type));
   // 지원 범위 밖의 기존 항목은 기존 숫자+확인+사진 양식을 유지한다.
-  const legacy = (item.feasibility?.open || []).filter(c=>!own.has(c.type) && !String(c.type).startsWith('appliance_site_'));
+  const publicMethods = new Set(['site_question','customer_measurement','technician','measurement','scan_or_measure']);
+  const candidates = [...(item.feasibility?.checks || []), ...(item.feasibility?.open || [])];
+  // 이미 불가/충족된 입력도 수정할 수 있다. 충돌 이유·공식 검토·계산값은 질문 정의가 아니다.
+  const legacy = [...new Map(candidates.filter(c=>!own.has(c.type) && !String(c.type).startsWith('appliance_site_')
+    && publicMethods.has(c.method) && c.input_type !== null && c.input !== 'existing_pose_check').map(c=>[c.type,c])).values()];
   const saved = item.answers || {};
   const title = (q) => `<b>${esc(q.label || q.note || q.type)}</b>${q.required == null ? '' : ` · 기준 ${esc(Array.isArray(q.required)?q.required.join(' ~ '):q.required)} ${esc(q.unit || '')}`}${/^https:\/\//.test(q.source_url || '')?` <a href="${esc(q.source_url)}" target="_blank" rel="noopener">LG 근거</a>`:''}`;
   const form = (q) => {
@@ -32,7 +36,9 @@ export function renderInstallAnswers(item) {
     return `<li>${title(q)}<form class="install-answer" data-pl="${esc(item.placement_id)}" data-type="${esc(q.type)}" data-input="${esc(kind)}">${input}<input type="file" name="photo" accept="image/jpeg,image/png,image/webp" aria-label="현장 사진"><button class="small" type="submit">저장</button></form></li>`;
   };
   const editable = new Set(questions.map(q=>q.type));
-  const review = site ? (site.checks || []).filter(c=>!editable.has(c.type) && (c.input_type === null || c.method==='derived_geometry' || c.method==='official_review')) : [];
+  const legacyReadOnly = [...new Map(candidates.filter(c=>!own.has(c.type)
+    && (c.input_type===null || c.method==='derived_geometry' || c.method==='official_review')).map(c=>[c.type,c])).values()];
+  const review = [...(site ? (site.checks || []).filter(c=>!editable.has(c.type) && (c.input_type === null || c.method==='derived_geometry' || c.method==='official_review')) : []), ...legacyReadOnly];
   const stale = site?.answers_current === false ? '<p class="hint-sm">위치·방향이나 주변 조건이 달라졌어요. 이전 입력은 보존했으니 현재 자리에서 다시 확인해 주세요.</p>' : '';
   return `<details><summary>설치 조건과 확인 자료 입력</summary>${stale}<ul>${[...questions,...legacy,...review].map(form).join('')}</ul></details>`;
 }

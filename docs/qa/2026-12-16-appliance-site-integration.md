@@ -29,3 +29,10 @@ node --test tests/web/installanswers.test.mjs
 ```
 
 사용 스킬은 ECC codebase-onboarding, tdd-workflow, verification-loop다. 전체 통합 검사·브라우저 검수·SW 버전 갱신은 부모 작업 브랜치에서 수행한다. 이 하위 작업에서는 push·원격PR·머지·배포하지 않았다.
+
+## 후속 독립 검토: 부적합 입력 재편집
+
+WU523AWB의80mm 타공이 no_fit이 된 뒤에는 `feasibility.open`에서 빠져 수정 양식도 사라지던 문제를 고쳤다. 기존 `feasibility.checks`의 공개 질문 method만 재사용해 충족/불충족 여부와 관계없이 입력을 수정할 수 있게 한다. 충돌 이유·실제 공간 계산·공식 검토 전용 항목은 입력 양식으로 복제하지 않는다. `install-check` 응답은 모든 LG 제품의 기존 답변을 보존한다.
+
+- RED: 입력UI1실패, 실제API1실패(`answers` 누락). 체크포인트 e6d2603f.
+- GREEN: UI7개·관련실측/물API·규칙36개 통과. 실제API80→28수정 후 재조회값28, 고객 실측 항목pending 유지.
