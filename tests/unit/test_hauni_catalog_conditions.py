@@ -258,3 +258,25 @@ def test_total_budget_failure_does_not_claim_individually_affordable_item_is_ove
         {'wanted':['dryer','air_purifier'],'budget_krw':1_500_000,'budget_scope':'total'})
     assert out['combination']['deficit_krw']==100_000
     assert all(g['empty']['code']=='total_budget' for g in out['groups'] if g['requested'])
+
+
+def test_exact_sku_selection_does_not_add_other_variants_with_shared_model_code():
+    products=[product('MODEL77A','tv',model_code='MODEL77A'),product('MODEL77B','tv',model_code='MODEL77A')]
+    out=read_design_turn('MODEL77A 설계에 추가해 줘',draft(),products=products)
+    assert out['patch']['skus']==['MODEL77A']
+    lookup=read_design_turn('MODEL77A 자세히 보여줘',draft(),products=products)
+    assert lookup['candidate_needs']['query']=='MODEL77A'
+
+
+def test_shared_model_code_selection_asks_for_variant_instead_of_adding_all():
+    products=[product('MODEL77A','tv',model_code='SERIES77'),product('MODEL77B','tv',model_code='SERIES77')]
+    out=read_design_turn('SERIES77 설계에 담아 줘',draft(),products=products)
+    assert out['patch']=={}
+    assert set(out['reference_candidates'])=={'MODEL77A','MODEL77B'}
+
+
+def test_model_only_explicit_quantity_preserved_in_selection():
+    products=[product('DISH77','dishwasher')]
+    out=read_design_turn('DISH77 두 대 설계에 담아 줘',draft(),products=products)
+    assert out['patch']['skus']==['DISH77','DISH77']
+    assert out['patch']['needs']['quantities']=={'dishwasher':2}
