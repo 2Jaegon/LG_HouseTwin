@@ -68,9 +68,9 @@ def _fits(p, available, side):
 
 
 def _score(p, f, cat, needs, people):
-    """(정렬 키, 이유). 이유는 이 모델의 실제 값부터."""
+    """(정렬 키, 이유, 말한 조건에 안 맞는 정도). 이유는 이 모델의 실제 값부터. 가격 순으로 볼 때도 안 맞는 모델은 뒤로."""
     prefs = needs.get("prefs") or {}
-    reasons, key = [], []
+    reasons, key, off_by = [], [], 0
     cap, burners, places = f["capacity_l"], f["burners"], f["place_settings"]
     if cat == "cooktop":
         want = prefs.get("burners_min")
@@ -85,10 +85,12 @@ def _score(p, f, cat, needs, people):
         miss = (0 if burners and burners >= want else 2 if burners else 1) if want else 0
         target = exact or (2 if people == 1 else 3)
         key += [miss, abs((burners or 0) - exact) if exact else 0, p.install_type != "built_in", abs((burners or 1) - target)]
+        off_by = miss + (exact is not None and burners != exact)
     elif cat == "dishwasher":
         want = prefs.get("place_settings")
         reasons.append(f"{places}인용 (공식 표기)" if places else "식기 수용량 확인 필요")
         key += [abs((places or 0) - want) if want else 0, p.install_type != "built_in"]
+        off_by = bool(want and places != want)
     else:
         size = prefs.get("capacity")
         band = _band(people) if cat == "refrigerator" else None
@@ -103,13 +105,15 @@ def _score(p, f, cat, needs, people):
         off = (max(band[0] - cap, 0, cap - band[1]) / 100 if cap else 10) if band else 0
         order = -(cap or 0) if size == "large" else (cap or 9999) if size == "small" else 0
         key += [order, off, p.install_type == "freestanding"]
+        off_by = bool(off)
     color = prefs.get("color")
     if color:
         hit = color in f["color_text"]
         reasons.append(f"{color} 색상" if hit else f"{color} 색상 아님")
         key.append(not hit)
+        off_by += not hit
     reasons.append(INSTALL_KO.get(p.install_type, "설치 방식 확인 필요"))
-    return key, reasons
+    return key, reasons, off_by
 
 
 def _rank_category(products, cat, needs, people, available, side):
@@ -130,7 +134,7 @@ def _rank_category(products, cat, needs, people, available, side):
             continue
         stats["budget"] += 1
         f = facts(p)
-        key, reasons = _score(p, f, cat, needs, people)
+        key, reasons, off_by = _score(p, f, cat, needs, people)
         if fit is None:
             reasons.append("치수 미공개 · 설치 확인 필요")
         else:
@@ -142,15 +146,19 @@ def _rank_category(products, cat, needs, people, available, side):
         sort = needs.get("sort")
         price_key = price if price is not None else math.inf
         head = [fit is None]
-        order = ([price_key] if sort == "price_asc" else [-(price or 0)] if sort == "price_desc" else []) + key + [price_key, p.sku]
+        order = ([off_by, price_key] if sort == "price_asc" else [off_by, -(price or 0)] if sort == "price_desc" else []) + key + [price_key, p.sku]
         rows.append({"sku": p.sku, "category": cat, "price_krw": price, "install": "check" if fit is None else "ok",
                      "capacity_l": f["capacity_l"], "burners": f["burners"], "place_settings": f["place_settings"],
-                     "reasons": reasons, "_key": head + order})
+                     "reasons": reasons, "_key": head + order, "_off": off_by})
     rows.sort(key=lambda r: r["_key"])
     if needs.get("sort") in ("price_asc", "price_desc"):
-        for i, r in enumerate(rows, 1):
-            if r["price_krw"]:
-                r["reasons"].insert(0, f"가격 {'낮은' if needs['sort'] == 'price_asc' else '높은'} 순 {i}번째")
+        word, mixed, i = "낮은" if needs["sort"] == "price_asc" else "높은", any(r["_off"] for r in rows), 0
+        for r in rows:
+            if r["_off"]:
+                r["reasons"].insert(0, "말씀하신 조건과 달라 가격 순 뒤에 둠")
+            elif r["price_krw"]:
+                i += 1
+                r["reasons"].insert(0, f"{'조건 맞는 모델 중 ' if mixed else ''}가격 {word} 순 {i}번째")
     return rows, stats
 
 
@@ -218,7 +226,7 @@ def rank_appliances(products, context, walls, needs=None) -> dict:
         found, stats = ranked[c]
         found = found[:TOP_N]
         for i, r in enumerate(found, 1):
-            r = {k: v for k, v in r.items() if k != "_key"}
+            r = {k: v for k, v in r.items() if k not in ("_key", "_off")}
             r["rank"] = i
             r["reasons"] = [*r["reasons"], CLOSING]
             rows[r["sku"]] = r
