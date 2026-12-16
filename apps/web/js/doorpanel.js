@@ -71,3 +71,12 @@ export function wireDoorPanel(box, id, viewer, { category, report = null, rigRep
   // 버튼 하나: 하나라도 열려 있으면 모두 닫고, 다 닫혀 있으면 모두 연다
   sec.querySelector("#doorToggle")?.addEventListener("click", () => { viewer.setDoorsOpen(id, !viewer.doorsOf(id)?.open); redraw(); });
 }
+
+/** 3D 위 메뉴의 '문 열기'·'문 닫기': 따로 창을 띄우지 않고 누르자마자 모든 문·서랍을 한 번에 여닫는다 (지예 12-16).
+ *  문 자료가 없는 모델은 움직이지 않고 알려 줄 문구를, 문 없는 제품은 빈 글을 돌려준다 */
+export function toggleDoorsNow(viewer, id, category) {
+  const doors = viewer.doorsOf(id);
+  if (!doors) return doorSupport(category, false) === "pending" ? "이 모델은 문 열림 미리보기 준비 중이에요" : "";
+  viewer.setDoorsOpen(id, !doors.open);
+  return "";
+}

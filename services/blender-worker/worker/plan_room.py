@@ -296,6 +296,29 @@ def room_from_plan(plan: PlanRead) -> Room:
 CLOSET_REACH_M = 1.5  # 붙박이장 문 자리에서 이 안에 가운데가 있는 수납장이 그 문의 수납장
 
 
+def mark_closet_fronts(room: Room) -> Room:
+    """closet 표시가 생기기 전(12-15)에 만든 도면 집: 트인 곳 바로 뒤에 도면 붙박이장 수납장(cl…)이 있으면 붙박이장 앞면으로 표시한다.
+    바꿀 게 없으면 room 그대로"""
+    walls = {w.wall_id: w for w in room.walls}
+    units = [ob for ob in room.objects if ob.category == "storage" and ob.object_id.startswith("cl")]
+
+    def behind(o: Opening) -> bool:
+        w = walls.get(o.wall_id)
+        if w is None:
+            return False
+        L = math.dist(w.start, w.end) or 1
+        u = ((w.end[0] - w.start[0]) / L, (w.end[1] - w.start[1]) / L)
+        for ob in units:
+            dx, dy = ob.position[0] - w.start[0], ob.position[2] - w.start[1]
+            along, off = dx * u[0] + dy * u[1], -dx * u[1] + dy * u[0]
+            if o.offset_m - 0.05 <= along <= o.offset_m + o.width_m + 0.05 and abs(off) <= CLOSET_REACH_M:
+                return True
+        return False
+
+    marked = [o.model_copy(update={"closet": True}) if o.type == "opening" and not o.closet and behind(o) else o for o in room.openings]
+    return room if marked == room.openings else room.model_copy(update={"openings": marked})
+
+
 def _closet_units(room: Room, closet_leaves: dict[str, int]) -> Room:
     """붙박이장 문 자리(트인 곳)마다 뒤 수납장을 3D에 선 벽에 맞춰 세우고, 문 두 짝마다 한 칸으로 나눈다. 문 자리는 그대로 둔다"""
     walls = {w.wall_id: w for w in room.walls}

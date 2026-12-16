@@ -1,0 +1,123 @@
+// 창·문 모드 점검 (지예 12-16: 창·문 배치는 벽 고치기가 아니라 따로, 가전·가구 배치처럼)
+//   STORAGE_DIR=<빈 폴더> SHARE_GATE=0 CATALOG_INCLUDE_DEMO=1 uv run python tests/e2e/area_zones_server.py 8037   (다른 창)
+//   node tests/e2e/opening_place.js http://127.0.0.1:8037   (스크린샷 폴더는 SHOT_DIR)
+// 창·문 카드에 벽 정보가 없는지, 창을 고르면 벽 위에 자리가 따라오고 누르면 그 자리에 들어가는지,
+// 넣은 창이 바로 골라져 테두리·끌기로 고쳐지는지, 벽 고치기 카드에는 창·문이 없는지 본다.
+let pw; try { pw = require("playwright"); } catch { pw = require("playwright-core"); } // playwright-core면 CHROME_PATH로 깔린 크롬을 쓴다
+const { chromium } = pw;
+const fs = require("fs"), path = require("path");
+
+const BASE = process.argv[2] || "http://127.0.0.1:8037";
+const SHOT = process.env.SHOT_DIR || "";
+let failed = 0;
+const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok ? "PASS" : "FAIL"}  ${name}${info ? "  · " + info : ""}`); };
+
+(async () => {
+  const req = async (p, opt = {}) => { const r = await fetch(BASE + p, { ...opt, headers: opt.form ? {} : { "content-type": "application/json" } }); return r.json(); };
+  const fd = new FormData();
+  fd.append("file", new Blob([fs.readFileSync(path.join(__dirname, "out", "area_zones_plan.png"))], { type: "image/png" }), "plan.png");
+  const pid = (await req("/api/projects/from-plan", { method: "POST", body: fd, form: true })).project_id;
+  await req(`/api/projects/${pid}/home/skip`, { method: "POST", body: "{}" });
+  const getRoom = () => req(`/api/projects/${pid}/room`);
+
+  const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  await ctx.addInitScript(() => { try { localStorage.setItem("lgb.tour.v1", "1"); } catch { /* 안내만 건너뛴다 */ } });
+  await ctx.addInitScript(() => { setInterval(() => { for (const re of [/나중에 할게요/, /건너뛰기/]) { const b = [...document.querySelectorAll("button")].find((x) => re.test(x.textContent) && x.offsetParent); b?.click(); } }, 500); });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(String(e.stack || e).split("\n").slice(0, 3).join(" ")));
+  const shot = async (n) => { if (SHOT) await page.screenshot({ path: path.join(SHOT, `${n}.png`) }); };
+  await page.goto(`${BASE}/#/c/${pid}`, { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.getElementById("viewer")?.viewer, null, { timeout: 60000 });
+  await page.waitForFunction(() => document.querySelectorAll("#lib li").length > 0, null, { timeout: 90000 });
+  await page.waitForTimeout(4000);
+  const toScreen = (c, y = 0) => page.evaluate(([c, y]) => document.getElementById("viewer").viewer.toScreen(c, y), [c, y]);
+  const frame = () => page.evaluate(() => document.getElementById("viewer").viewer.edgeFrameInfo());
+  const card = () => page.evaluate(() => document.querySelector(".wm-head")?.closest(".wm")?.textContent || "");
+  const room0 = await getRoom();
+
+  // ---- 창·문 모드 켜기: 벽 정보 없이 넣을 창·문 목록부터 ----
+  await page.click("#opFixBtn"); await page.waitForTimeout(600);
+  const c0 = await card();
+  check("창·문 카드: 제목이 창·문이고 벽 길이·두께·옮기기·철거가 없다", /창·문/.test(c0) && !/두께|옮기기|철거|평면도에서 고치기/.test(c0), c0.slice(0, 80));
+  check("창·문 카드: 넣을 창 4가지와 문이 있다", (await page.locator("[data-op-arm]").count()) === 5);
+  check("벽 고치기는 꺼져 있다", (await page.getAttribute("#wallFixBtn", "aria-pressed")) !== "true" && (await page.getAttribute("#opFixBtn", "aria-pressed")) === "true");
+
+  // ---- 일반 창을 들고 벽 위로: 자리가 따라온다 ----
+  await page.click('[data-op-arm="2"]'); await page.waitForTimeout(300);
+  check("고른 창 칸이 눌린 채로 보인다", (await page.getAttribute('[data-op-arm="2"]', "aria-pressed")) === "true");
+  let target = null, ghost = null;
+  const empty = room0.walls.filter((w) => !room0.openings.some((o) => o.wall_id === w.wall_id) && Math.hypot(w.end[0] - w.start[0], w.end[1] - w.start[1]) > 2.5);
+  for (const w of [...empty, ...room0.walls]) {
+    for (const t of [0.5, 0.35, 0.65]) {
+      const p = [w.start[0] + (w.end[0] - w.start[0]) * t, w.start[1] + (w.end[1] - w.start[1]) * t];
+      const s = await toScreen(p, 1.3);
+      if (!s || s[0] < 380 || s[0] > 1100 || s[1] < 80 || s[1] > 860) continue;
+      await page.mouse.move(s[0] - 4, s[1]); await page.mouse.move(...s); await page.waitForTimeout(150);
+      const f = await frame();
+      if (f?.key === "new-op") { target = s; ghost = f; break; }
+    }
+    if (ghost) break;
+  }
+  check("벽 위에 마우스를 올리면 넣을 창 테두리가 보인다 (손잡이 없이)", !!ghost && ghost.edges.length === 0 && Math.round(ghost.rect.r - ghost.rect.l) === 1500, JSON.stringify(ghost));
+  if (target) {
+    await page.mouse.move(target[0] + 60, target[1]); await page.waitForTimeout(150);
+    const moved = await frame();
+    check("마우스를 옮기면 테두리도 따라간다", !!moved && Math.abs(moved.rect.l - ghost.rect.l) > 20, `${ghost?.rect.l} → ${moved?.rect.l}`);
+    ghost = moved || ghost;
+    await shot("op-ghost");
+    await page.mouse.click(target[0] + 60, target[1]); await page.waitForTimeout(2500);
+  }
+  const room1 = await getRoom();
+  const added = room1.openings.filter((o) => !room0.openings.some((q) => q.opening_id === o.opening_id));
+  check("누르면 창이 하나 들어간다", added.length === 1 && added[0].type === "window", JSON.stringify(added.map((o) => [o.wall_id, o.offset_m, o.width_m])));
+  const nw = added[0];
+  check("보여 준 자리에 들어간다 (1 cm 안)", !!nw && !!ghost && Math.abs(nw.offset_m * 1000 - ghost.rect.l) <= 10, `${nw?.offset_m} vs ${ghost?.rect.l}`);
+  const f1 = await frame();
+  check("넣은 창이 바로 골라져 네 변 테두리 손잡이가 나온다", !!nw && f1?.key === nw.opening_id && f1.edges.length === 4, JSON.stringify(f1));
+  check("고른 창 칸에 없애기·창 종류가 있다", (await page.locator("#wmOpGone").count()) === 1 && (await page.locator("[data-wm-style]").count()) === 4);
+  check("넣은 뒤에는 든 창이 없다", (await page.locator('[data-op-arm][aria-pressed="true"]').count()) === 0);
+  await shot("op-placed");
+
+  // ---- 넣은 창 가운데를 잡고 벽 따라 끌기 ----
+  if (nw) {
+    const w = room1.walls.find((x) => x.wall_id === nw.wall_id), L = Math.hypot(w.end[0] - w.start[0], w.end[1] - w.start[1]);
+    const u = [(w.end[0] - w.start[0]) / L, (w.end[1] - w.start[1]) / L], mid = nw.offset_m + nw.width_m / 2;
+    const at = (a) => [w.start[0] + u[0] * a, w.start[1] + u[1] * a];
+    const dir = mid + 0.6 + nw.width_m / 2 < L - 0.2 ? 1 : -1;
+    const a = await toScreen(at(mid), nw.sill_m + nw.height_m / 2), b = await toScreen(at(mid + dir * 0.5), nw.sill_m + nw.height_m / 2);
+    await page.mouse.move(...a); await page.mouse.down();
+    for (let i = 1; i <= 10; i++) await page.mouse.move(a[0] + ((b[0] - a[0]) * i) / 10, a[1] + ((b[1] - a[1]) * i) / 10);
+    await page.mouse.up(); await page.waitForTimeout(2500);
+    const after = (await getRoom()).openings.find((o) => o.opening_id === nw.opening_id);
+    check("가운데를 잡고 끌면 벽을 따라 옮겨진다", Math.abs(after.offset_m - nw.offset_m - dir * 0.5) < 0.08, `${nw.offset_m} → ${after.offset_m}`);
+  }
+
+  // ---- Esc: 든 것만 내려놓고 모드는 그대로 ----
+  await page.click('[data-op-arm="door"]'); await page.waitForTimeout(300);
+  await page.keyboard.press("Escape"); await page.waitForTimeout(300);
+  check("Esc는 든 문만 내려놓고 창·문 모드는 켜 둔다", (await page.locator('[data-op-arm][aria-pressed="true"]').count()) === 0 && (await page.getAttribute("#opFixBtn", "aria-pressed")) === "true");
+
+  // ---- 벽 고치기 카드에는 창·문이 없다 ----
+  await page.click("#wallFixBtn"); await page.waitForTimeout(600);
+  if (target) { await page.mouse.click(target[0] + 200, target[1] - 120); await page.waitForTimeout(800); }
+  const c1 = await card();
+  check("벽 고치기 카드에 창·문 넣기·없애기·문 디자인이 없다", /벽 고치기/.test(c1) && !/창·문 넣기|없애기|문 디자인|경첩/.test(c1) && !(await page.locator("[data-op-arm], #wmOpGone, #wmOpDoor").count()), c1.slice(0, 120));
+  await shot("wall-card");
+
+  // ---- 휴대폰: 창·문 단추가 보이고 카드가 열린다 ----
+  await page.keyboard.press("Escape");
+  await page.setViewportSize({ width: 390, height: 844 }); await page.waitForTimeout(1200);
+  const btn = page.locator("#opFixBtn");
+  await btn.scrollIntoViewIfNeeded().catch(() => {});
+  check("휴대폰: 창·문 단추가 보인다", await btn.isVisible());
+  await btn.click(); await page.waitForTimeout(800);
+  check("휴대폰: 창·문 카드가 열린다", (await page.locator("[data-op-arm]").count()) === 5 && await page.locator('[data-op-arm="0"]').isVisible());
+  await shot("phone-op");
+
+  check("화면 오류 없음", !errors.length, errors.join(" | ").slice(0, 400));
+  await browser.close();
+  console.log(failed ? `실패 ${failed}` : "모두 통과");
+  process.exit(failed ? 1 : 0);
+})().catch((e) => { console.error(e); process.exit(1); });

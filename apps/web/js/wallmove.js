@@ -284,6 +284,18 @@ export function slideOpening(op, off, walls, openings) {
   return best === null ? null : Math.round(best * 1000) / 1000;
 }
 
+/** 창·문 모드에서 새로 넣을 창·문 자리 (벽 시작에서 왼쪽 끝 m). 시선(o, d: 3D [x, y, z])이 벽 가운데 면과 만나는 곳을
+ *  가운데로 두고, 벽 끝·옆 창·문은 slideOpening처럼 비켜선다. 벽과 나란히 보거나 들어갈 칸이 없으면 null */
+export function newOpeningAt(w, o, d, width, walls, openings) {
+  const L = Math.hypot(w.end[0] - w.start[0], w.end[1] - w.start[1]) || 1, u = [(w.end[0] - w.start[0]) / L, (w.end[1] - w.start[1]) / L], n = [-u[1], u[0]];
+  const den = d[0] * n[0] + d[2] * n[1];
+  if (Math.abs(den) < 1e-6) return null;
+  const t = ((w.start[0] - o[0]) * n[0] + (w.start[1] - o[2]) * n[1]) / den;
+  if (t <= 0) return null;
+  const along = (o[0] + d[0] * t - w.start[0]) * u[0] + (o[2] + d[2] * t - w.start[1]) * u[1];
+  return slideOpening({ opening_id: null, wall_id: w.wall_id, width_m: width }, along - width / 2, walls, openings);
+}
+
 const mmText = (v) => Math.round(v).toLocaleString("ko-KR");
 
 /** 벽 옮기기 응답(서버 move_wall)에서 합친 것 안내. 합치지 않았으면 null (편집기·벽 확인 화면 같이 씀) */
