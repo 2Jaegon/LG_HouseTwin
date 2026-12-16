@@ -53,9 +53,9 @@ test("든 창·문은 마우스가 가리키는 벽 자리를 따라오고, 누�
   assert.match(src, /\.\.\.\(off != null \? \{ offset_m: off \} : \{\}\)/);
 });
 
-test("창·문 모드에서는 벽을 옮기지 않는다 (끌기·바닥 누르기·미리 보기)", () => {
+test("창·문 모드에서는 벽을 옮기지 않는다 (끌기·미리 보기. 바닥 누르기로 옮기는 것은 12-16에 없앰)", () => {
   assert.match(src, /wallDrag: \(id\) => wallMove\?\.kind === "wall" && wallMove\.id === id,/);
-  for (const k of ["to: (p) => {", "hover: (p) => {", "drag: (p, o = {}) => {"]) {
+  for (const k of ["hover: (p) => {", "drag: (p, o = {}) => {"]) {
     const i = src.indexOf(`    ${k}`);
     assert.ok(i > 0, k);
     assert.match(src.slice(i, i + 200), /wallMove\?\.kind === "wall" && wallMove\.id/);

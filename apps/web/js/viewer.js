@@ -1877,7 +1877,7 @@ export function makeViewer(el, handlers = {}) {
       renderer.domElement.setPointerCapture?.(e.pointerId);
       return;
     }
-    if ((hit?.type === "placement" || hit?.type === "object") && handlers.canGrab?.(hit)) {
+    if ((hit?.type === "placement" || hit?.type === "object" || hit?.type === "router") && handlers.canGrab?.(hit)) {
       // 고른 물건 위에서 누르고 끌면 잡혀서 따라온다 (잡아도 되는지는 canGrab이 정한다). 놓으면 그 자리에 내려놓는다
       e.preventDefault(); // 끄는 동안 화면 글자가 파랗게 잡히지 않게
       ctl.enabled = false;

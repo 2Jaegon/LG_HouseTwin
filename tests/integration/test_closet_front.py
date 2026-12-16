@@ -78,3 +78,13 @@ def test_closet_front_still_cuts_the_wall_and_says_it_is_a_closet(home):
     _, svc, pid = home
     box = next(b for b in boxes_for_room(svc._load_room(pid)) if b["kind"] == "opening")
     assert box["extras"]["closet"] is True  # 3D는 벽만 뚫고, 누르면 문이 아니라 뒤 수납장이 잡힌다
+
+
+def test_closet_front_of_a_home_made_before_the_mark_is_marked_when_it_loads(home):
+    # 지예 12-16: 예전에 만든 집은 표시가 없어 붙박이장을 누르면 여전히 문이 잡혔다. 불러올 때 뒤 수납장을 보고 표시한다
+    c, svc, pid = home
+    path = svc.root / svc.get_project(pid)["scan"]["room_json"]
+    old = path.read_text(encoding="utf-8").replace('"closet": true', '"closet": false')
+    path.write_text(old, encoding="utf-8")
+    assert [o["type"] for o in c.get(f"/api/projects/{pid}/room").json()["openings"]] == ["door"]
+    assert _front(svc, pid).closet is True
