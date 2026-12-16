@@ -41,7 +41,7 @@ import { makeDoorLayer } from "./door3d.js";
 import { createCurtainLayer } from "./curtain3d.js";
 import { RIG_MAKERS } from "./rigs/handoff.js";
 import { driveRig, rigParts } from "./rigs/parts.js";
-import { inspectRigSweep as inspectClonedRigSweep } from "./rigs/sweep.js";
+import { inspectRigSweep as inspectClonedRigSweep, rigSweepStateKey as actualRigSweepStateKey } from "./rigs/sweep.js";
 import { ensureF2, f2Of } from "./furniture2.js";
 import { createF2Controller, f2Parts } from "./rigs/furniture2.js";
 import { sunLevels } from "./sunlight.js";
@@ -2645,6 +2645,7 @@ export function makeViewer(el, handlers = {}) {
       products.traverse((o) => { if (o.userData.cab && o.userData.cabCfg) setAddonView(o, addonView); });
       wakeAt = performance.now() + 500;
     },
+    rigSweepStateKey() { return actualRigSweepStateKey(rigs, openingDoors.group); },
     /** 실제 리그 복제본의 개폐 간섭 후보. 현재 화면·목표 상태와 공식 설치 판정은 바꾸지 않는다. */
     inspectRigSweep(id, options = {}) {
       const r = rigs.get(id);

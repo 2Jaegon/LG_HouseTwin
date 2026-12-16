@@ -176,3 +176,25 @@ export function inspectRigSweep({ template, spec, makeController, parts = rigPar
   }
   return result;
 }
+/** 실제 개폐값과 새 문 레이어 자세만으로 만든 캐시 키. 목표값은 읽지 않는다. 실패하면 재검사를 위해 null. */
+export function rigSweepStateKey(rigs = new Map(), openingRoot = null) {
+  function transforms(root) {
+    if (!root?.isObject3D) return null;
+    root.updateWorldMatrix(true, true);
+    const rows = [];
+    root.traverse(node => rows.push([node.uuid, node.visible, node.matrixWorld.elements.slice()]));
+    return rows;
+  }
+  function stable(value) {
+    if (Array.isArray(value)) return value.map(stable);
+    if (value && typeof value === "object") return Object.fromEntries(Object.keys(value).sort().map(key => [key, stable(value[key])]));
+    return value;
+  }
+  try {
+    const states = [...rigs.entries()].sort(([a], [b]) => String(a).localeCompare(String(b))).map(([id, rig]) => {
+      const controller = rig.c || rig;
+      return [id, typeof controller.snapshot === "function" ? controller.snapshot() : transforms(rig.root)];
+    });
+    return JSON.stringify(stable({ rigs: states, openings: transforms(openingRoot) }));
+  } catch { return null; }
+}
