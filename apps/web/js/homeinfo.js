@@ -247,10 +247,10 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
       const r = await post(`/api/projects/${pid}/zones/from-rooms`, {}).catch(() => null);
       if (r?.zones?.length) zones = r.zones;
     }
-    if (!tidied && zones.length > 1) { // 예전에 겹친 채 저장된 영역: 창을 열 때 한 번, 나중에 그린 영역 기준으로 정리 (남은 곳은 기타)
+    if (!tidied && zones.length > 1) { // 예전에 겹친 채 저장된 영역: 창을 열 때 한 번, 나중에 그린 영역 기준으로 정리 (남은 곳은 기타), 둘로 나뉘어 저장된 이어진 기타는 하나로
       tidied = true;
       const r = await post(`/api/projects/${pid}/zones/tidy`, {}).catch(() => null);
-      if (r?.changed) { zones = r.zones; toast("겹쳐 있던 영역을 정리했어요. 나중에 그린 영역이 그 자리를 차지하고 남은 곳은 기타예요"); }
+      if (r?.changed) { zones = r.zones; toast(r.clipped === false ? "나뉘어 있던 기타 영역을 하나로 합쳤어요" : "겹쳐 있던 영역을 정리했어요. 나중에 그린 영역이 그 자리를 차지하고 남은 곳은 기타예요"); }
     }
   };
   const changed = async () => { await load(); render(); onChange?.(); };

@@ -241,3 +241,23 @@ def clip(old, new):
                 out.append([(round(x, 4), round(y, 4)) for x, y in _turn(piece, t)])
     long_side = max(cut_box[2] - cut_box[0], cut_box[3] - cut_box[1])
     return {"pieces": sorted(out, key=poly_area, reverse=True), "area": gone, "thick": gone / long_side}
+
+
+def union(polys):
+    """변을 맞대고 이어진 영역들을 다각형 하나로 (구멍은 다리로 이은 한 고리). 한 덩어리로 안 이어지면 None"""
+    t = _angle(*polys)
+    ps = [_turn(p, -t) for p in polys]
+    lo_x, hi_x = min(p[0] for q in ps for p in q), max(p[0] for q in ps for p in q)
+    lo_y, hi_y = min(p[1] for q in ps for p in q), max(p[1] for q in ps for p in q)
+    slanted = [e for q in ps for e in _edges(q) if abs(e[0][0] - e[1][0]) > 1e-4 and abs(e[0][1] - e[1][1]) > 1e-4]
+    xs, ys = _ticks(0, ps, slanted, lo_x, hi_x), _ticks(1, ps, slanted, lo_y, hi_y)
+    cells = {(i, j) for i, (x0, x1) in enumerate(zip(xs, xs[1:])) for j, (y0, y1) in enumerate(zip(ys, ys[1:]))
+             if any(in_poly(((x0 + x1) / 2, (y0 + y1) / 2), q) for q in ps)}
+    groups = _groups(cells)
+    rings = _rings(groups[0]) if len(groups) == 1 else []
+    if len(rings) != 1:
+        return None
+    piece = _straight([(xs[i], ys[j]) for i, j in rings[0]])
+    if slanted:
+        piece = _simplify(piece, STEP_M * 0.6)
+    return [(round(x, 4), round(y, 4)) for x, y in _turn(piece, t)]

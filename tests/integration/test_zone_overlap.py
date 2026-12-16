@@ -195,3 +195,29 @@ def test_tidy_reads_the_zones_once_not_once_per_pair(env):
     svc.db.get = lambda kind, *a, **k: (n.append(kind) if kind == "zone" else None) or real(kind, *a, **k)
     svc.tidy_zone_overlaps(pid)
     assert n.count("zone") <= 2
+
+
+def test_tidy_joins_other_pieces_split_before_the_fix(env):
+    # 12-16 전에는 거실 가운데에 그리면 둘레가 가운데로 잘려 '기타' 둘로 저장됐다. 창을 열 때 이어진 기타는 하나로 합친다
+    svc, pid = env
+    a = svc.create_zone(pid, "other", [[0, 0], [3.5, 0], [3.5, 1], [2, 1], [2, 3.5], [3.5, 3.5], [3.5, 4.5], [0, 4.5]], name="기타")
+    b = svc.create_zone(pid, "other", [[3.5, 0], [8, 0], [8, 4.5], [3.5, 4.5], [3.5, 3.5], [5, 3.5], [5, 1], [3.5, 1]], name="기타")
+    mine = svc.create_zone(pid, "living", box(2, 1, 5, 3.5), name="거실")
+    far = svc.create_zone(pid, "other", box(10, 0, 11, 1), name="기타")  # 떨어진 기타는 그대로
+    placed = svc.get_project(pid)
+    placed["scene_state"]["placements"].append({"placement_id": "pl_x", "sku": "decor:x", "zone_id": b["zone_id"], "center_xz": [7, 2]})
+    svc._save_project(placed)
+    r = svc.tidy_zone_overlaps(pid)
+    assert r["changed"]
+    zones = svc.list_zones(pid)
+    no_overlap(zones)
+    others = sorted((z for z in zones if z["name"] == "기타"), key=lambda z: z["zone_id"])
+    assert [z["zone_id"] for z in others] == [a["zone_id"], far["zone_id"]]
+    joined = others[0]["polygon_m"]
+    assert poly_area(joined) == pytest.approx(36 - 7.5, abs=0.05)
+    assert in_poly((1, 2), joined) and in_poly((7, 2), joined) and not in_poly((3.5, 2.25), joined)
+    assert svc.get_zone(pid, mine["zone_id"])["name"] == "거실"
+    pl = next(x for x in svc.get_project(pid)["scene_state"]["placements"] if x["placement_id"] == "pl_x")
+    assert pl["zone_id"] == a["zone_id"]  # 지운 조각에 놓인 제품은 합친 영역으로
+    v = svc.get_project(pid)["version"]
+    assert not svc.tidy_zone_overlaps(pid)["changed"] and svc.get_project(pid)["version"] == v
