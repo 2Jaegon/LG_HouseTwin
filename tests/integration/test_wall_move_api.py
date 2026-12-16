@@ -40,7 +40,7 @@ def test_moved_wall_takes_the_window_placed_on_it_and_undo_puts_everything_back(
     from worker.wall_edit import _off
     wid = min(before["walls"], key=lambda w: _off(win["center_xz"], w["start"], w["end"])[1]
               if 0 <= _off(win["center_xz"], w["start"], w["end"])[0] <= _off(w["end"], w["start"], w["end"])[0] else 99)["wall_id"]
-    r = c.post(f"/api/projects/{pid}/walls/{wid}/move", json={"distance_m": 0.5})
+    r = c.post(f"/api/projects/{pid}/walls/{wid}/move", json={"distance_m": -0.5})  # 바깥벽이라 안쪽으로 (밖은 집 테두리 너머)
     assert r.status_code == 200, r.text
     dx, dz = r.json()["delta"]
     assert abs(dx) + abs(dz) == pytest.approx(0.5, abs=1e-3)
@@ -57,8 +57,9 @@ def test_moved_wall_takes_the_window_placed_on_it_and_undo_puts_everything_back(
     assert pl["center_xz"] == pytest.approx(win["center_xz"], abs=1e-6)
 
 
-def test_zone_corner_on_the_moved_wall_moves_too(c, pid):
-    w = wall_of(c, pid, room(c, pid)["walls"][0]["wall_id"])
+def test_zone_corner_on_the_moved_wall_moves_too(c, pid, svc):
+    svc._save_room(pid, balcony_room())
+    w = wall_of(c, pid, "w3")  # 거실·발코니 사이 벽: 바깥(발코니) 쪽으로 옮긴다
     (ax, az), (bx, bz) = w["start"], w["end"]
     r = c.post(f"/api/projects/{pid}/walls/{w['wall_id']}/move", json={"distance_m": 0.3})
     dx, dz = r.json()["delta"]
@@ -72,6 +73,15 @@ def test_zone_corner_on_the_moved_wall_moves_too(c, pid):
     got = next(x for x in c.get(f"/api/projects/{pid}/zones").json() if x["zone_id"] == z["zone_id"])["polygon_m"]
     assert got[0] == pytest.approx([ax + dx, az + dz], abs=1e-3)
     assert got[2] == pytest.approx(poly[2], abs=1e-6)
+
+
+def balcony_room():
+    """4 × 3 m 거실 위로 1.5 m 발코니. w3이 거실·발코니 사이 벽, w7이 새시"""
+    from core.models import Room, ScannedDims, Wall
+    W = lambda i, a, b: Wall(wall_id=i, start=a, end=b, thickness_m=0.2, scanned=ScannedDims(length_m=1.0, height_m=2.4))  # noqa: E731
+    return Room(source="floorplan_image", walls=[
+        W("w1", (0, 0), (4, 0)), W("w2", (4, 0), (4, 3)), W("w3", (4, 3), (0, 3)), W("w4", (0, 3), (0, 0)),
+        W("w5", (0, 3), (0, 4.5)), W("w6", (4, 3), (4, 4.5)), W("w7", (0, 4.5), (4, 4.5))])
 
 
 def test_move_refusals_are_plain_sentences(c, pid):
@@ -119,20 +129,18 @@ def test_window_can_be_put_on_a_wall_from_the_editor(c, pid):
     assert not any(o["opening_id"] == oid for o in room(c, pid)["openings"])
 
 
-def test_pushing_past_the_sash_carries_it_out_in_one_undo(c, pid, svc):
-    # 지예: 벽을 끌 수 있는 길이가 딱 새시까지였다. 새시를 지나 밀면 새시와 합친 뒤 새시째 바깥으로, 되돌리기는 한 번에
-    from core.models import Room, ScannedDims, Wall
-    W = lambda i, a, b: Wall(wall_id=i, start=a, end=b, thickness_m=0.2, scanned=ScannedDims(length_m=1.0, height_m=2.4))  # noqa: E731
-    svc._save_room(pid, Room(source="floorplan_image", walls=[
-        W("w1", (0, 0), (4, 0)), W("w2", (4, 0), (4, 3)), W("w3", (4, 3), (0, 3)), W("w4", (0, 3), (0, 0)),
-        W("w5", (0, 3), (0, 4.5)), W("w6", (4, 3), (4, 4.5)), W("w7", (0, 4.5), (4, 4.5))]))
-    before = room(c, pid)
+def test_wall_stops_at_the_first_outline_even_after_the_sash_moved_in(c, pid, svc):
+    # 지예 (12-16): 확장은 집의 원래 바깥 벽 너머로 넘어가지 않게. 새시째 밖으로 미는 것(12-11)은 뺐다
+    svc._save_room(pid, balcony_room())
     r = c.post(f"/api/projects/{pid}/walls/w3/move", json={"distance_m": 2.0})
+    assert r.status_code == 422 and "원래 바깥 벽" in r.json()["detail"]
+    assert c.post(f"/api/projects/{pid}/walls/w7/move", json={"distance_m": 0.3}).status_code == 422  # 바깥벽은 밖으로 안 간다
+    assert c.post(f"/api/projects/{pid}/walls/w7/move", json={"distance_m": -0.5}).status_code == 200
+    assert max(q[1] for q in room(c, pid)["outline"]) == pytest.approx(4.5)  # 새시를 들여도 처음 테두리를 적어 둔다
+    assert c.post(f"/api/projects/{pid}/walls/w7/move", json={"distance_m": 0.7}).status_code == 422
+    r = c.post(f"/api/projects/{pid}/walls/w7/move", json={"distance_m": 0.5})  # 처음 자리까지는 다시 나간다
     assert r.status_code == 200, r.text
-    assert r.json()["carried"] == "w7" and r.json()["merged"] and "legs" not in r.json()
-    assert wall_of(c, pid, "w7")["start"][1] == pytest.approx(5.0)
-    assert c.post(f"/api/projects/{pid}/walls/undo").status_code == 200
-    assert room(c, pid)["walls"] == before["walls"]
+    assert wall_of(c, pid, "w7")["start"][1] == pytest.approx(4.5)
 
 
 def test_window_merged_into_the_sash_is_kept_in_the_drawing_log(tmp_path, monkeypatch):

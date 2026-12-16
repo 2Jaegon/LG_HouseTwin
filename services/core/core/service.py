@@ -1408,9 +1408,46 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
                 k += len(rec["added"])
                 zs = {z["zone_id"]: z for z in self.db.list("zone", parent=pid)}
             k += 1
+        clipped = changed
+        joined = self._join_others(p, zs, room)
+        changed = clipped or joined
         if changed:
             self._save_project(p)
-        return {"changed": changed, "zones": self.list_zones(pid)}
+        return {"changed": changed, "clipped": clipped, "joined": joined, "zones": self.list_zones(pid)}
+
+    def _join_others(self, p: dict, zs: dict, room) -> bool:
+        """변을 맞대고 이어진 '기타' 영역들을 하나로 (12-16 전에는 가운데에 그리면 둘레가 기타 둘로 잘려 저장됐다).
+        번호가 앞선 영역이 남고, 지운 영역에 놓인 제품은 남은 영역으로 옮긴다. p의 제품만 고치고 저장은 부른 쪽이 한다"""
+        from recommender.fit import zone_walls
+        from .kitchen_area import poly_area
+        from .zone_clip import union
+        num = lambda z: int(z["zone_id"].split("_")[-1]) if z["zone_id"].split("_")[-1].isdigit() else 0
+        others = sorted((z for z in zs.values() if z.get("purpose") == "other" and z.get("name") == "기타"
+                         and len(z.get("polygon_m") or []) >= 3), key=num)
+        joined = False
+        i = 0
+        while i < len(others):
+            a = others[i]
+            for b in others[i + 1:]:
+                poly = union([a["polygon_m"], b["polygon_m"]])
+                # 겹친 기타(넓이가 합보다 작음)나 계단 근사로 넓이가 크게 바뀐 것은 건드리지 않는다
+                if poly is None or abs(poly_area(poly) - poly_area(a["polygon_m"]) - poly_area(b["polygon_m"])) > 0.02 * poly_area(poly):
+                    continue
+                zz = Zone(zone_id=a["zone_id"], purpose="other", polygon_m=poly)
+                a = {**a, "polygon_m": zz.polygon_m, "wall_ids": [],
+                     "auto_wall_ids": [w.wall_id for w in zone_walls(room or self.get_room(p["project_id"]), zz, self.fit_cfg)]}
+                self.db.put("zone", a["zone_id"], a, parent=p["project_id"])
+                self.db.delete("zone", b["zone_id"])
+                for x in p["scene_state"]["placements"]:
+                    if x.get("zone_id") == b["zone_id"]:
+                        x["zone_id"] = a["zone_id"]
+                others.remove(b)
+                others[i] = a
+                joined = True
+                break
+            else:
+                i += 1
+        return joined
 
     def zones_from_rooms(self, pid: str) -> list[dict]:
         """영역이 하나도 없을 때 벽으로 닫힌 방 이름(도면 글자 등)으로 영역을 미리 만든다. 용도를 모르는 방·한 칸짜리 집은 건너뛴다."""

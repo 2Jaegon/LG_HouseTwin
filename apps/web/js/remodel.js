@@ -48,9 +48,10 @@ import { readLength, fmtMm, cardSpot } from "./measure.js";
 import { mountSiteMeasure, siteBody, wallSpot } from "./sitemeasure.js";
 import { GUIDE_KO, canBuy, flowStepHtml, hauniMeasureText, newTargets, orderStepHtml } from "./installflow.js";
 import { DIM_EDGE_PX, dimChainSvg, openMeasureView, savedText } from "./measureview.js";
-import { pullDistance, snapMove, sashDistance, movedSeg, moveRange, movedWalls, outward, fitMove as fitMoveTo, slideOpening, newOpeningAt, openingSpan, lengthEnds, lengthMove, moveNote as sharedMoveNote, mergedText, WIN_STYLES, WIN_PRESETS, wallTopMm, presetMm, presetTitle } from "./wallmove.js";
+import { pullDistance, snapMove, sashDistance, movedSeg, moveRange, movedWalls, outward, setOutline, fitMove as fitMoveTo, slideOpening, newOpeningAt, openingSpan, lengthEnds, lengthMove, moveNote as sharedMoveNote, mergedText, WIN_STYLES, WIN_PRESETS, wallTopMm, presetMm, presetTitle } from "./wallmove.js";
 import { sectionSvg, wallHeightLimits, opEnds, endsHtml, endsBand, wireEnds, opFromEnds, opFigure } from "./wallsection.js";
 import { swatchUrl, TEXTURE_KO } from "./finishes.js";
+import { askRemove, opAtScreen } from "./rmchoice.js";
 import { mountSaveBar } from "./account.js";
 import { mountEditorHeader } from "./editorheader.js";
 import { fitCardHtml, VERDICT_LABEL } from "./guide.js";
@@ -594,7 +595,7 @@ export async function customer(pid) {
   studio.querySelectorAll("[data-swap]").forEach((b) => (b.onclick = () => setView(b.dataset.swap)));
   // 3D 안에서 바로 놓기·옮기기·고르기 (plans/virtual-remodel.md S10)
   let drag3d = null, hovering = false; // hovering: 마우스가 3D 위에 있는지 (버튼 위로 나가면 늦게 온 미리 보기를 버린다)
-  let wallPicking = false, removeWall = () => {}; // 벽 철거: 3D에서 벽을 눌러 고르는 중 (아래에서 채운다)
+  let wallPicking = false, removeWall = () => {}, removeAt = () => {}; // 벽 철거: 3D에서 벽을 눌러 고르는 중 (아래에서 채운다)
   let furnPick = false, furnHover = () => {}; // 가구 치우기: 마우스가 올라간 가구·창에만 ✕ (아래에서 채운다)
   let measuring = null, measureWall = () => {}; // 벽 길이 재기: {wall: 고른 벽 id 또는 null} (아래에서 채운다)
   let wallDraw = null, wallPoint = () => {}; // 벽 추가: 바닥에서 시작점 → 끝점 ({start} 또는 {})
@@ -745,7 +746,7 @@ export async function customer(pid) {
         return;
       }
       hit = cabHost(hit);
-      if (wallPicking) { if (hit?.type === "wall") removeWall(hit.id); return; }
+      if (wallPicking) { if (hit?.type === "wall") removeAt(hit.id, hit.opening, event, true); return; }
       if (wallMatPick) { if (hit?.type === "wall") chooseWallMat(hit.id); return; }
       if (roomPicking() && !armed && !viewer.held() && hit?.type !== "placement" && hit?.type !== "object") { // 벽지 탭: 바닥·벽을 누르면 그 방을 칠할 곳으로
         const r = roomAt(viewer.roomPointAt(event));
@@ -2803,7 +2804,7 @@ export async function customer(pid) {
     const onOp = e.target.closest("[data-op]"), opHit = onOp && room.openings.find((o) => o.opening_id === onOp.dataset.op);
     const wallHit = opHit ? opHit.wall_id : e.target.closest("[data-wall]")?.dataset.wall; // 문·창을 눌러도 그 벽 (3D와 같게, 벽 고르는 모든 곳)
     if(runEd){if(wallHit&&runEd.picking())runEd.pickWall(wallHit);else if(runEd.pickZoneAt?.(p))return;return;}
-    if (wallPicking) { if (wallHit) removeWall(wallHit); return; } // 벽 철거: 평면도에서도 고른다
+    if (wallPicking) { if (wallHit) removeAt(wallHit, opHit?.opening_id, e); return; } // 벽 철거: 평면도에서도 고른다
     if (wallMove) { // 확장: 평면에서도 벽을 눌러 고르고, 누른 채 끌어 옮긴다
       if (!wallHit) return;
       if (wallMove.kind === "op") { moveWallHandlers.pick(wallHit, opHit?.opening_id); if (opHit) startOpDrag(e, opHit); return; } // 창·문 모드: 창·문을 고르고 누른 채 끌면 벽을 따라 옮긴다. 벽을 누르면 넣을 벽
@@ -3540,7 +3541,8 @@ export async function customer(pid) {
     if (on && measuring) setMeasuring(false);
     wallPicking = on;
     viewer.setWallPick(on);
-    if (on) { selPl = null; selObj = null; armed = null; ghost(null); renderInspector(); setHint("철거할 벽을 3D에서 누르세요 · Esc 취소"); }
+    document.getElementById("plan")?.classList.toggle("wall-pick", !!(wallMove || on)); // 평면도도 바로: 문짝·여는 호 안을 눌러도 그 문 (다시 그리기 전에도)
+    if (on) { selPl = null; selObj = null; armed = null; ghost(null); renderInspector(); setHint("철거할 벽을 누르세요 · 문·창 자리를 누르면 벽과 문·창 중 골라요 · Esc 취소"); }
     else setHint();
     renderDecorLib();
   };
@@ -3675,6 +3677,24 @@ export async function customer(pid) {
     toast("벽을 철거해 봤어요 (가상 체험). 실제 철거 가능 여부는 현장에서 확인해요");
     await refresh(true);
   });
+  // 벽 제거에서 문·창 자리를 누르면 벽과 그 문·창 중 지울 것을 고른다 (지예 12-16). 문·창이 없으면 바로 벽
+  removeAt = async (wid, opId, ev, in3d) => {
+    const live = room.openings.filter((o) => !o.closet && !(project.scene_state.hidden_openings || []).includes(o.opening_id));
+    const w = in3d && !opId && room.walls.find((x) => x.wall_id === wid); // 3D에서 문·창 상자를 못 맞혀도 누른 자리가 문·창 면이면
+    const op = opId ? live.find((o) => o.opening_id === opId) : w ? opAtScreen(ev.clientX, ev.clientY, live, w, (xz, y) => viewer.toScreen(xz, y)) : null;
+    if (!op) return removeWall(wid);
+    const pick = await askRemove({ x: ev.clientX, y: ev.clientY, type: op.type });
+    if (pick === "wall") return removeWall(wid);
+    if (pick === "op") return removeOpening(op);
+  };
+  const removeOpening = guard(async (op) => {
+    await put(`/api/projects/${pid}/openings/${op.opening_id}/hidden`, { hidden: true });
+    remember({ kind: "winShow", id: op.opening_id });
+    setWallPick(false);
+    const name = op.type === "window" ? "창" : op.type === "door" ? "문" : "트인 곳";
+    toast(`${name}${josa(name, "을")} 지웠어요`, false, { label: "되돌리기", run: () => undoBtn.click() });
+    await refresh(true);
+  });
   // 벽 추가: 바닥에서 시작점과 끝점을 차례로 누르면 그 사이에 가벽을 세운다
   const WALL_H = 2.4, WALL_T = 0.1, WALL_MIN = 0.3;
   const setWallDraw = (on) => {
@@ -3743,8 +3763,7 @@ export async function customer(pid) {
     const r = await wallOp(`${w.wall_id}/move`, { distance_m: d });
     wallMove.d = 0; wallMove.stop = null; peekKey = "";
     if (r.removed?.includes(w.wall_id)) { wallMove.id = null; viewer.markWall(null); } // 합쳐 없어진 벽의 바닥 표시가 남지 않게
-    toast(r.carried ? `벽을 새시와 합친 뒤 새시째 바깥으로 옮겼어요 (발코니 확장). 그 벽의 창은 새시로 옮겼어요`
-      : mergedText(r) || `벽을 ${d > 0 ? "바깥쪽" : "안쪽"}으로 ${mm(Math.abs(d) * 1000)} mm 옮겼어요${r.removed?.length ? ` · 짧아져 없어진 벽 ${r.removed.length}개` : ""}`);
+    toast(mergedText(r) || `벽을 ${d > 0 ? "바깥쪽" : "안쪽"}으로 ${mm(Math.abs(d) * 1000)} mm 옮겼어요${r.removed?.length ? ` · 짧아져 없어진 벽 ${r.removed.length}개` : ""}`);
     await refresh(true);
     viewer.setWallPreview?.(null);
     if (wallMove) { viewer.setTape(null); renderInspector(); if (!wallMove.id) setHint(wallMove.kind === "op" ? OP_HINT : MOVE_HINT); }
@@ -6080,6 +6099,7 @@ export async function customer(pid) {
     if (!studio.isConnected) return; // 화면을 떠난 뒤 늦게 온 응답은 그리지 않는다
     version = v;
     [project, room, zones, ROOMS, homeInfo, dims] = got;
+    setOutline(room.outline); // 벽 옮기기는 집의 처음 바깥 테두리까지만
     refreshDesignRecommendations();
     inlineAppliances?.sync(applianceSelection(homeInfo?.profile,project.scene_state?.kitchen_assembly));
     lighting?.refreshContext();
