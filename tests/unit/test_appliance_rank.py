@@ -123,3 +123,31 @@ def test_explicit_price_order_precedes_soft_preferences_after_required_filtering
     cook, fridge = out["groups"][:2]
     assert cook["skus"] == ["CP", "C1", "C3"]
     assert fridge["skus"] == ["R2", "R1"]
+
+
+def test_comparison_uses_known_laundry_and_tv_specs_in_correct_units():
+    products=[P('DRY10','dryer','건조기',900_000,dry_kg=10,kind='건조기'),
+              P('TOWER25','wash_tower','워시타워',2_000_000,wash_kg=25,dry_kg=21,kind='워시타워'),
+              P('TV163','tv','텔레비전',1_000_000,screen_cm=163,kind='LED TV')]
+    out=rank_appliances(products,{},[],{'wanted':['dryer','wash_tower','tv']})
+    reasons={sku:' '.join(row['reasons']) for sku,row in out['rows'].items()}
+    assert '건조 10 kg' in reasons['DRY10'] and '건조기' in reasons['DRY10']
+    assert '세탁 25 kg' in reasons['TOWER25'] and '건조 21 kg' in reasons['TOWER25']
+    assert '화면 163 cm' in reasons['TV163'] and 'LED TV' in reasons['TV163']
+    assert all('용량 확인 필요' not in text for text in reasons.values())
+    assert out['rows']['DRY10']['dry_kg']==10
+    assert out['rows']['TOWER25']['wash_kg']==25
+    assert out['rows']['TV163']['screen_cm']==163
+
+
+def test_missing_product_specs_are_not_invented_from_category_or_other_models():
+    products=[P('DRYUNKNOWN','dryer','건조기',500_000),P('TVUNKNOWN','tv','TV',800_000),
+              P('WASHONLY','wash_tower','워시타워',1_900_000,wash_kg=22)]
+    out=rank_appliances(products,{},[],{'wanted':['dryer','tv','wash_tower']})
+    dry=' '.join(out['rows']['DRYUNKNOWN']['reasons'])
+    television=' '.join(out['rows']['TVUNKNOWN']['reasons'])
+    tower=' '.join(out['rows']['WASHONLY']['reasons'])
+    assert '건조 용량 확인 필요' in dry and ' kg' not in dry
+    assert '화면 크기 확인 필요' in television and ' cm' not in television
+    assert '세탁 22 kg' in tower and '건조 용량 확인 필요' in tower
+    assert out['rows']['DRYUNKNOWN']['dry_kg'] is None
