@@ -41,7 +41,7 @@ import { makeDoorLayer } from "./door3d.js";
 import { createCurtainLayer } from "./curtain3d.js";
 import { RIG_MAKERS } from "./rigs/handoff.js";
 import { driveRig, rigParts } from "./rigs/parts.js";
-import { inspectRigSweep as inspectClonedRigSweep } from "./rigs/sweep.js";
+import { inspectRigSweep as inspectClonedRigSweep, rigSweepStateKey as actualRigSweepStateKey } from "./rigs/sweep.js";
 import { ensureF2, f2Of } from "./furniture2.js";
 import { createF2Controller, f2Parts } from "./rigs/furniture2.js";
 import { sunLevels } from "./sunlight.js";
@@ -2645,6 +2645,7 @@ export function makeViewer(el, handlers = {}) {
       products.traverse((o) => { if (o.userData.cab && o.userData.cabCfg) setAddonView(o, addonView); });
       wakeAt = performance.now() + 500;
     },
+    rigSweepStateKey() { return actualRigSweepStateKey(rigs, openingDoors.group); },
     /** 실제 리그 복제본의 개폐 간섭 후보. 현재 화면·목표 상태와 공식 설치 판정은 바꾸지 않는다. */
     inspectRigSweep(id, options = {}) {
       const r = rigs.get(id);
@@ -2656,7 +2657,8 @@ export function makeViewer(el, handlers = {}) {
         // 숨긴 장·바닥·테두리·검사 볼륨은 빼고, 투명 유리를 포함한 실제 부재는 남긴다.
         const add = (mesh, ref) => {
           if (!mesh.isMesh || isSceneNodeHidden(mesh) || mesh.userData.verdictPlate || mesh.userData.doorWarn
-              || mesh.userData.reserved || mesh.userData.role === "gap" || mesh.userData.print_only) return;
+              || mesh.userData.reserved || mesh.userData.role === "gap" || mesh.userData.print_only
+              || mesh.userData.gone || mesh.userData.replaced || mesh.userData.fitted) return;
           mesh.updateWorldMatrix(true, false);
           mesh.geometry.computeBoundingBox();
           if (mesh.geometry.boundingBox?.isEmpty() === false)
@@ -2673,7 +2675,17 @@ export function makeViewer(el, handlers = {}) {
               const box = new THREE.Box3(new THREE.Vector3(x0 / L, y0 / H, -.5), new THREE.Vector3(x1 / L, y1 / H, .5));
               obstacles.push({ id: mesh.name, mesh: `wall-piece-${i}`, box: box.applyMatrix4(mesh.matrixWorld) });
             }
-          } else if (["object", "door", "window", "beam"].includes(kind)) add(mesh, mesh.name);
+          } else if (["object", "door", "window", "beam"].includes(kind)) {
+            const openingId = mesh.userData.openingId || mesh.name;
+            if (!model.userData.replacedOpenings?.has(openingId)) add(mesh, mesh.name);
+          }
+        });
+        openingDoors.group.updateWorldMatrix(true, true);
+        openingDoors.group.traverse(mesh => {
+          const openingId = openingDoors.openingOf(mesh);
+          if (!openingId || sceneVisibility.openings.has(openingId)) return;
+          for (let node = mesh; node; node = node.parent) if (node.visible === false) return;
+          add(mesh, openingId);
         });
         for (const group of products.children) if (group.userData.placementId !== id && group.userData.sku !== "decor:rug")
           group.traverse(mesh => add(mesh, group.userData.placementId));
