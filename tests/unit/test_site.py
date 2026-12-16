@@ -184,6 +184,7 @@ def test_guide_marks_where_to_measure_inside_the_niche():
     w, h, d = g
     assert w["xz"][0] == pytest.approx(1.5) and -0.7 < w["xz"][1] < 0  # 옆벽 사이 가운데, 벽감 안
     assert h["y"] > w["y"]  # 높이는 위쪽에
+    assert abs(h["xz"][0] - w["xz"][0]) >= 0.3  # 위에서 봐도 폭 글자와 겹치지 않게 옆으로
     assert d["xz"][0] < 1.2 and -0.7 < d["xz"][1] < 0  # 깊이는 옆벽 따라
 
 
