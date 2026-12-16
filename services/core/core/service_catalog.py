@@ -13,7 +13,7 @@ from recommender.fit import Verdict, worst
 from recommender.mount import BUILTIN, FLUSH, WALL, TOUCH_M, mount_kind
 from recommender.pose import (ISLAND_HOOD, MOUNT_SKUS, WALL_CABS, WALL_HOOD, Pose, PoseResult,
                               can_sit, check_pose, floats, needs_counter, needs_support_surface, on_surface, overlaps,
-                              product_size, rect)
+                              product_size, support_size, rect)
 
 from .decor import cab_kind, is_decor, is_flat
 from .kitchen_area import polygon_inside
@@ -111,8 +111,9 @@ class CatalogPlacementMixin:
             else:
                 if base_m is not None and abs(base_m - host["top_m"]) > .002:
                     add("surface_height_changed", "선택한 상판 높이가 달라졌어요. 위치를 다시 확인해 주세요", key)
-                if not all(on_surface(host, q, 1e-6) for q in footprint):
-                    add("surface_overhang", "제품 전체가 선택한 상판 안에 들어와야 해요", key)
+                supported = rect(pose.center_xz, yaw_rad-math.pi/2, *(support_size(prod) or (width, depth)))
+                if not all(on_surface(host, q, 1e-6) for q in supported):
+                    add("surface_overhang", "제품의 받침 전체가 선택한 상판 안에 들어와야 해요", key)
         elif kind == "wall":
             if required != "wall" and mount_kind(prod) not in (BUILTIN, FLUSH):
                 add("surface_incompatible", "이 제품은 벽걸이 설치 대상이 아니에요", key)

@@ -255,6 +255,17 @@ def can_sit(p: Product) -> bool:
     return d.w <= TABLETOP_MAX_MM[0] and d.h <= TABLETOP_MAX_MM[1] and d.d <= TABLETOP_MAX_MM[2]
 
 
+def support_size(p: Product) -> tuple[float, float] | None:
+    """받침 면 검사만 실제 TV 발 크기를 쓴다. 충돌·천장·바닥은 본체 전체를 쓴다."""
+    if p.category == "tv":
+        from .tv_installation import support_footprint
+        feet = support_footprint(p)
+        if feet is not None:
+            return feet
+    size = product_size(p)
+    return (size[0], size[2]) if size else None
+
+
 def _local(s: dict, p: g.Pt) -> g.Pt:
     dx, dy = p[0] - s["center_xz"][0], p[1] - s["center_xz"][1]
     c, n = math.cos(s["yaw_rad"]), math.sin(s["yaw_rad"])
@@ -516,7 +527,8 @@ def check_pose(room: Room, product: Product, pose: Pose, cfg: FitConfig | None =
     # (바닥에 놓을 때 스캔 가구는 높이를 따지지 않고 전처럼 다 본다: 스캔 높이는 믿기 어렵다)
     obstacles = [ob for ob in obstacles if ob[1] != host_id
                  and ((base <= EPS and ob[0] == "object") or (ob[4] > base + EPS and ob[3] < base + h_m + top - EPS))]
-    if host and not all(on_surface(host, q, 1e-4) for q in F):
+    supported = rect(c, yaw, *(support_size(product) or (w_m, d_m))) if host else F
+    if host and not all(on_surface(host, q, 1e-4) for q in supported):
         add("surface_overhang", Verdict.NO_FIT, host_id)
 
     hit_code = {"wall": "hits_wall", "object": "overlaps_object", "placement": "overlaps_placement"}
