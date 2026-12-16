@@ -3569,10 +3569,10 @@ class Service(ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, CurtainMixin,
         for item in result["items"]:
             item["feasibility"] = assess(by_id[item["placement_id"]], self.catalog.get(item["sku"]), item,
                                          p.get("install_answers", {}).get(item["placement_id"]))
+            item["answers"] = copy.deepcopy(p.get("install_answers", {}).get(item["placement_id"], {}))
             site = self._appliance_site_review(room, p, by_id[item["placement_id"]])
             if site.get("supported"):
                 item["site"] = site
-                item["answers"] = copy.deepcopy(p.get("install_answers", {}).get(item["placement_id"], {}))
                 item["feasibility"] = merged_feasibility(item["feasibility"], by_id[item["placement_id"]], site)
         return result
 
