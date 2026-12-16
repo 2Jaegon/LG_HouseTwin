@@ -2,6 +2,7 @@
 import importlib
 import json
 import math
+import shutil
 from pathlib import Path
 
 import pytest
@@ -121,3 +122,52 @@ def test_tv_check_source_and_public_question_contract():
         assert row["source_url"].startswith("https://www.lge.co.kr/")
         assert row["source_checked_at"]=="2026-12-16"
     assert {q["type"] for q in report["questions"]} >= {"tv_bracket_vesa_w","tv_bracket_load","tv_wall_fixing"}
+
+
+def test_changed_active_model_mapping_does_not_reuse_old_stand_datum(tmp_path,monkeypatch):
+    module=api()
+    row=module.load_tv_installation()["models"]["65QNED65BBA"]
+    file=row["stand_geometry"]["file"]
+    shutil.copyfile(module.MODELS/file,tmp_path/file)
+    (tmp_path/"index.json").write_text(json.dumps({"models":{"65QNED65BBA":{"file":"different.glb"}}}),encoding="utf8")
+    monkeypatch.setattr(module,"MODELS",tmp_path)
+    assert module.support_footprint(PRODUCTS["65QNED65BBA"]) is None
+
+
+def test_changed_glb_bytes_or_official_body_dimensions_do_not_relax_support(tmp_path,monkeypatch):
+    module=api()
+    row=module.load_tv_installation()["models"]["65QNED65BBA"]
+    file=row["stand_geometry"]["file"]
+    (tmp_path/file).write_bytes(b"new model bytes")
+    (tmp_path/"index.json").write_text(json.dumps({"models":{"65QNED65BBA":{"file":file}}}),encoding="utf8")
+    monkeypatch.setattr(module,"MODELS",tmp_path)
+    assert module.support_footprint(PRODUCTS["65QNED65BBA"]) is None
+    monkeypatch.undo()
+    p=PRODUCTS["65QNED65BBA"]
+    assert module.support_footprint(p.model_copy(update={"product_dims_mm":p.product_dims_mm.model_copy(update={"w":1500})})) is None
+
+
+def test_all_exact_tv_records_keep_traceable_mode_and_unapproved_site_checks():
+    module=api()
+    rows=module.load_tv_installation()["models"]
+    assert len(rows)==35
+    for sku,row in rows.items():
+        assert row["source_url"].startswith("https://www.lge.co.kr/")
+        assert module.determine_mode(PRODUCTS[sku]) in ("stand","wall")
+        report=module.evaluate_tv_installation(sku)
+        assert report["status"]=="conditional" and report["unknowns"] and report["final_approval"] is False
+        footprint=module.support_footprint(PRODUCTS[sku])
+        if row["catalog_mode"]=="stand" and sku!="115QNED90BS":
+            assert footprint==pytest.approx(tuple(v/1000 for v in row["stand_footprint_mm"]))
+        else:
+            assert footprint is None
+
+
+def test_technician_negative_fixing_blocks_while_customer_positive_does_not_approve():
+    blocked=api().evaluate_tv_installation("OLED65C5ENA",answers={"tv_wall_fixing":answer(confirmed=False)})
+    assert blocked["status"]=="no_fit"
+    pending=api().evaluate_tv_installation("OLED65C5ENA",answers={"tv_wall_fixing":answer(confirmed=True,verified_by="customer")})
+    assert check(pending,"tv_wall_fixing")["status"]=="pending"
+    confirmed=api().evaluate_tv_installation("OLED65C5ENA",answers={"tv_wall_fixing":answer(confirmed=True)})
+    assert check(confirmed,"tv_wall_fixing")["status"]=="fit"
+    assert check(confirmed,"tv_ventilation_service")["status"]=="pending"
