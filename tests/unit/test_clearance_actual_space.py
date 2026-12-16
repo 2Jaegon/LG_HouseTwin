@@ -181,3 +181,29 @@ def test_missing_side_boundaries_remain_unconfirmed():
     result = check_pose(r, product(), Pose((2, 1.5), UP), CFG)
     assert result.verdict == Verdict.CONDITIONAL
     assert "side_clearance_unknown" in reasons(result)
+
+@pytest.mark.parametrize("left,right,expected", [(40, 40, Verdict.NO_FIT), (100, 40, Verdict.FIT)])
+def test_real_wd520mh_catalog_uses_one_side_installation_clearance(left, right, expected):
+    import json
+    from core import config
+    products = json.loads((config.ROOT / "data/catalog/products.json").read_text(encoding="utf-8"))["products"]
+    p = Product.model_validate(next(p for p in products if p["sku"] == "WD520MH"))
+    assert p.clearance_mm.side_total == 100
+    obs = []
+    for pid, sign, gap in (("left", -1, left), ("right", 1, right)):
+        distance = p.product_dims_mm.w / 2000 + .1 + gap / 1000
+        obs.append(block(pid, (2 + sign * distance, 1.5), size=(.2, p.product_dims_mm.h / 1000, .7)))
+    result = check_pose(room(), p, Pose((2, 1.5), UP), CFG, others=obs)
+    assert result.verdict == expected
+    assert ("side_clearance_blocked" in reasons(result)) == (expected == Verdict.NO_FIT)
+
+
+def test_real_s836mee022_top_gap_uses_upper_cabinet_underside():
+    import json
+    from core import config
+    products = json.loads((config.ROOT / "data/catalog/products.json").read_text(encoding="utf-8"))["products"]
+    p = Product.model_validate(next(p for p in products if p["sku"] == "S836MEE022"))
+    upper = block("actual-upper", (2, 1.5), size=(1.1, .3, .9), base=p.product_dims_mm.h / 1000 + .01)
+    top = measure(room(), p, Pose((2, 1.5), UP), CFG, others=[upper])["top"]
+    assert top["mm"] == pytest.approx(10)
+    assert top["need_mm"] == 20 and top["ok"] is False and top["ref"] == "actual-upper"
