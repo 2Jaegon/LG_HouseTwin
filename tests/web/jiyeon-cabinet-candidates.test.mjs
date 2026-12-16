@@ -40,3 +40,27 @@ test('S836 좌우 도면 기준 각도를 사진 임시값·하드웨어 최대�
     assert.equal(spec.hinges[id].evidence.installation_eligible,false);
   }
 });
+
+for(const [body,cab,expected] of [
+  ['fit','no_fit','no_fit'],['fit','unknown','unknown'],['fit','conditional','conditional'],
+  ['no_fit','fit','no_fit'],['no_fit','unknown','no_fit'],['conditional','fit','conditional']
+]) test(`장 본체 ${body}와 내부 가전 ${cab} 배너는 ${expected}`,()=>{
+  assert.equal(typeof kitchen.cabinetBadgeReview,'function');
+  const row={cab:{kind:'fridge'},cab_check:{verdict:cab,summary:'내고 10 mm 부족'}};
+  const result=kitchen.cabinetBadgeReview(row,body);
+  assert.equal(result.verdict,expected);
+  assert.equal(result.summary,body===expected?null:'내고 10 mm 부족');
+});
+
+test('가전을 빼면 예전 장 검토 없이 본체 배너로 돌아온다',()=>{
+  assert.equal(typeof kitchen.cabinetBadgeReview,'function');
+  assert.deepEqual(kitchen.cabinetBadgeReview({cab:{kind:'fridge'}},'fit'),{verdict:'fit',summary:null});
+  assert.deepEqual(kitchen.cabinetBadgeReview({sku:'T873MEE111'},'no_fit'),{verdict:'no_fit',summary:null});
+});
+
+test('실제 선택 배너가 장 내부 설치 검토와 그 이유를 함께 표시한다',()=>{
+  const source=fs.readFileSync(new URL('../../apps/web/js/remodel.js',import.meta.url),'utf8');
+  const block=source.slice(source.indexOf('renderAct = () => {'),source.indexOf('// 인덕션은 자리가 맞아도'));
+  assert.match(block,/cabinetBadgeReview\(x, shownVerdict\(x.verdict, x.reasons\)\)/);
+  assert.match(block,/fitBadge.title = review.summary \|\| why/);
+});
