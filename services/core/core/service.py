@@ -37,6 +37,7 @@ from recommender.recommend import recommend_zone
 from recommender.variants import families, shape_key
 
 from . import config
+from .service_appliance_install import ApplianceInstallMixin, merged_feasibility, site_signature
 from .ai_products import chat_message, interpret_products
 from .ai_style import interpret_style
 from .accounts import Accounts, Conflict, Forbidden, is_approved_tech
@@ -194,7 +195,7 @@ class Catalog:
 PLAN_SCALE_OK = (0.9, 1.1)  # 치수가 적힌 도면: 스캔을 이 배율 밖으로 키워야 겹치면 자리를 잘못 놓은 것
 
 
-class Service(FixMixin, RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin, CatalogPlacementMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin, GroupMixin, SelectionMixin, KitchenMixin,
+class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin, CatalogPlacementMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin, GroupMixin, SelectionMixin, KitchenMixin,
               AssemblyMixin, LayoutMixin, PlanMixin, AreaMixin, AsmEditMixin, ReferenceMixin, HomeMixin, WallMixin, VisitMixin,
               AlternativesMixin, SiteMixin):
     def __init__(self, storage: Path | None = None, catalog: Catalog | None = None, fit_cfg: FitConfig | None = None,
@@ -1878,6 +1879,7 @@ class Service(FixMixin, RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin,
         if is_flat(prod.sku):
             return {}
         others = self._gap_others(p, exclude)
+        others += self._cab_gap_parts(p, exclude)
         if self._undersink(prod.sku):  # 하부장 안에 들어간 정수기: 그 하부장은 옆 틈이 아니다
             others = [x for x in others if x.get("sku") not in self.CABINETS]
         elif prod.sku in self.CABINETS:
@@ -2105,7 +2107,8 @@ class Service(FixMixin, RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin,
                             window_walls=window_walls)
         if site:
             result.reasons.append({"code": "site_measured", "label": site_label(site), "ref": site.get("back"), "verdict": "fit"})
-        return self._floor_result(room,p,prod,self._laundry_cap(p,exclude,self._model_pose_result(prod, result, shift)),exclude)
+        result = self._floor_result(room,p,prod,self._laundry_cap(p,exclude,self._model_pose_result(prod, result, shift)),exclude)
+        return self._appliance_site_pose(room, p, prod, result, exclude)
 
     @staticmethod
     def _model_note(review: dict) -> str:
@@ -2369,6 +2372,7 @@ class Service(FixMixin, RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin,
         self._sync_hoods(room, p)
         self._cabinets_sync(p, room)  # 장 판정은 옆 장까지 다 놓인 뒤에
         self._model_review_placements(p)
+        self._appliance_site_sync(room, p)
 
     def pose_check(self, pid: str, sku: str, center_xz, yaw_rad: float = 0.0, snap: bool = True,
                    placement_id: str | None = None, size_m=None, base_m: float | None = None, slot: bool = True,
@@ -3562,11 +3566,17 @@ class Service(FixMixin, RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin,
         p, room = self.get_project(pid), self.get_room(pid)
         # 꾸미기 가구는 사는 물건이 아니라 빼고 LG 제품만 본다
         pls = [x for x in p["scene_state"]["placements"] if not is_decor(x.get("sku"))]
+        self._appliance_site_sync(room, p)
         result = install_checklist(room, pls, self.catalog.get)
         by_id = {x["placement_id"]: x for x in pls}
         for item in result["items"]:
             item["feasibility"] = assess(by_id[item["placement_id"]], self.catalog.get(item["sku"]), item,
                                          p.get("install_answers", {}).get(item["placement_id"]))
+            item["answers"] = copy.deepcopy(p.get("install_answers", {}).get(item["placement_id"], {}))
+            site = self._appliance_site_review(room, p, by_id[item["placement_id"]])
+            if site.get("supported"):
+                item["site"] = site
+                item["feasibility"] = merged_feasibility(item["feasibility"], by_id[item["placement_id"]], site)
         return result
 
     def save_install_answer(self, pid: str, placement_id: str, condition_type: str, value=None,
@@ -3574,9 +3584,17 @@ class Service(FixMixin, RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin,
         p = self.get_project(pid)
         if not any(x["placement_id"] == placement_id for x in p["scene_state"]["placements"]):
             raise NotFound(placement_id)
+        placement = self._find_placement(p, placement_id)
+        room = self.get_room(pid)
+        value, site = self._site_answer_value(room, p, placement, condition_type, value, confirmed)
         answers = p.setdefault("install_answers", {}).setdefault(placement_id, {})
         answers[condition_type] = {"value": value, "confirmed": confirmed, "photo": photo,
                                    "verified_by": "customer", "updated_at": now()}
+        if site.get("supported"):
+            answers[condition_type]["geometry_signature"] = site_signature(room, p, placement)
+            self._rejudge_all(room, p)
+            answers[condition_type]["geometry_signature"] = site_signature(room, p, placement)
+            self._appliance_site_sync(room, p)
         self._save_project(p)
         return next(x for x in self.install_check(pid)["items"] if x["placement_id"] == placement_id)["feasibility"]
 

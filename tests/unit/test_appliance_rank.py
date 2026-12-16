@@ -114,3 +114,12 @@ def test_item_budget_limits_only_that_item():
     assert fridge["skus"] == [] and "냉장고 예산 100만 원" in fridge["empty"]["why"]
     assert not any("합쳐서" in a for a in fridge["empty"]["adjust"])
     assert dish["skus"] and dish["empty"] is None
+
+
+def test_cheapest_first_still_puts_models_that_meet_what_was_said_first():
+    """'저렴한 순'이어도 말한 습관·가구원 수에 맞는 모델 안에서 싼 순. 안 맞는 싼 모델은 그 뒤."""
+    out = rank_appliances(CATALOG, context(4), WALLS, {"wanted": ["cooktop", "refrigerator"], "sort": "price_asc",
+                                                      "prefs": {"burners_min": 3}})
+    cook, fridge = out["groups"][:2]
+    assert cook["skus"] == ["C3", "CP", "C1"]
+    assert fridge["skus"] == ["R1", "R2"]

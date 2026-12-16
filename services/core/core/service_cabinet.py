@@ -75,6 +75,11 @@ class CabinetMixin:
                 left = right = p.get("side_w", 0)
             du = (left - right) / 2 / 1000 + off_mm / 1000
             df = (-o["d"] / 2 + p.get("back", 0)) / 1000 + size_m[2] / 2
+            if c["kind"] == "fridge" and sku:
+                prod = self.catalog.get(sku)
+                if prod.install_type == "freestanding":
+                    from recommender.pose import _clear
+                    df += _clear(prod)[1]  # 실제 본체도 후면 설치 여유를 남긴다
             if c["kind"] == "cooktop_base":
                 from recommender.cooktop_install import rules_for
                 rule = rules_for(sku)
@@ -218,7 +223,24 @@ class CabinetMixin:
         neighbours = self._cab_neighbours(p, cab)
         if prod.category == "dishwasher":
             neighbours.update(self._cab_front_context(p, cab, app, room))
-        return judge(prod, c, self.cab_rules.get(prod.sku), neighbours)
+            neighbours["leg_lift_mm"] = max(0, ((app.get("base_m") or 0)-(cab.get("base_m") or 0))*1000-cavity_floor_mm(c))
+        result = judge(prod, c, self.cab_rules.get(prod.sku), neighbours)
+        if room is not None and prod.install_type == "freestanding" and c["kind"] == "fridge":
+            from recommender.motion_space import check_motion_space
+            from recommender.pose import Pose
+            shut = set(p["scene_state"].get("hidden_openings") or [])
+            check_room = room.model_copy(update={"openings": [o for o in room.openings if o.opening_id not in shut]}) if shut else room
+            extra = check_motion_space(check_room, prod, Pose(tuple(app["center_xz"]), app["yaw_rad"]),
+                                       others=self._others(p, app["placement_id"])+self._cab_gap_parts(p, app["placement_id"]),
+                                       hidden=self._blocked_off(p), base=app.get("base_m") or 0)
+            for item in extra:
+                result["checks"].append({"code": item["code"], "label": "개방 공간",
+                                         "status": "blocked" if item["verdict"] == "no_fit" else "check",
+                                         "detail": item["label"], "ref": item.get("ref")})
+            blocked = next((item for item in extra if item["verdict"] == "no_fit"), None)
+            if blocked:
+                result.update(verdict="no_fit", verdict_ko="불가", summary=blocked["label"])
+        return result
 
     def _cab_front_context(self, p: dict, cab: dict, app: dict, room=None) -> dict:
         """실제 제품 전면에서 현재 scene의 벽 solid·배치·scan까지 계산한다."""
@@ -292,6 +314,33 @@ class CabinetMixin:
             skip.add(me["in_cab"])
         return skip
 
+    def _cab_gap_parts(self, p: dict, exclude: str | None) -> list[dict]:
+        """장 속 빈 공간을 외경 상자로 막지 않고 3D와 같은 실제 부재를 이격 검사에 쓴다."""
+        from worker.cabinet_parts import cabinet_layout
+        pls = p["scene_state"]["placements"]
+        app = next((x for x in pls if x.get("placement_id") == exclude), None)
+        host = next((x for x in pls if app and x.get("placement_id") == app.get("in_cab") and x.get("cab")), None)
+        if host is None:
+            return []
+        layout = cabinet_layout(host["cab"])
+        if layout is None:
+            return []
+        u, f = _uf(host["yaw_rad"])
+        cx, cz = host["center_xz"]
+        out = []
+        for part in layout["parts"]:
+            if part["role"] == "addon":
+                continue
+            x0,y0,z0,x1,y1,z1 = part["box"]
+            if min(x1-x0, y1-y0, z1-z0) <= 0:
+                continue
+            x,z = (x0+x1)/2000, (z0+z1)/2000
+            out.append({"placement_id": host["placement_id"], "sku": host["sku"], "part": part["name"],
+                        "center_xz": [cx+u[0]*x+f[0]*z, cz+u[1]*x+f[1]*z], "yaw_rad": host["yaw_rad"],
+                        "size_m": [(x1-x0)/1000,(y1-y0)/1000,(z1-z0)/1000],
+                        "base_m": (host.get("base_m") or 0)+y0/1000})
+        return out
+
     # ---- 장 놓기·고치기 ----
     def _cab_category_ok(self, kind: str, sku: str):
         prod = self.catalog.get(sku)
@@ -318,6 +367,10 @@ class CabinetMixin:
             raise self._invalid(f"놓을 수 없는 장: {kind}")
         if sku:
             self._cab_category_ok(kind, sku)
+        if mode == "new" and kind == "dishwasher" and sku and "toe_kick" not in (parts or {}):
+            rule = self.cab_rules.get(sku)
+            if rule and rule.get("dishwasher_site"):
+                parts = {**(parts or {}), "toe_kick": rule["toe_kick_mm"]["nominal"]}
         base = {"kind": kind, "mode": mode, "parts": parts or {}, "finish": finish or {}}
         if outer_mm:
             base["outer_mm"] = outer_mm

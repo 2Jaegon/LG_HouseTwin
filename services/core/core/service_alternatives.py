@@ -40,7 +40,7 @@ class AlternativesMixin:
                 return None
             at = {"placement_id": placement_id, "center_xz": center, "yaw_rad": yaw,
                   "size_m": [d.w / 1000, d.h / 1000, d.d / 1000]}
-            return U.judge({"sku": prod.sku, "category": prod.category, "name": prod.name}, at, pins)
+            return U.judge({"sku": prod.sku, "category": prod.category, "name": prod.name, "needs_drain": prod.needs_drain}, at, pins)
 
         variants = {v["sku"]: (f, v) for f in self.catalog.families() for v in f["variants"]}
         res = recommend_alternatives(base, {"verdict": x.get("verdict"), "reasons": x.get("reasons") or []},

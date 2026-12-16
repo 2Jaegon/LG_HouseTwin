@@ -32,11 +32,14 @@ LABELS = {
     "outside_room": "방 밖",
     "hits_wall": "벽을 뚫고 들어감",
     "clearance_blocked": "설치 이격 공간 부족",
+    "side_clearance_blocked": "한쪽에 필요한 옆 여유 공간 부족",
+    "side_clearance_unknown": "한쪽 옆 여유 공간 확인 필요",
     "tight": "여유가 마진보다 적음",
     "overlaps_object": "기존 가구와 겹침",
     "overlaps_placement": "다른 제품과 겹침",
     "ceiling_low": "천장이 낮음",
     "ceiling_tight": "천장 여유가 마진보다 적음",
+    "ceiling_unknown": "천장 높이 확인 필요",
     "door_blocked": "여기 두면 문을 열 수 없어요",
     "door_swing_assumed": "문 열림 범위에 걸침 (반대쪽으로 열린다고 가정)",
     "covers_window": "창을 가림",
@@ -187,7 +190,7 @@ def _clear(p: Product) -> tuple[float, float, float, tuple[str, ...]]:
         return derived if stated is None else stated if derived is None else max(stated, derived)
 
     # side_total(한쪽에만 두면 되는 옆 여유)은 어느 쪽에 둘지 몰라 사각형에는 넣지 않는다
-    side = pick(c.side, from_space(req.w, dims.w, 2))
+    side = pick(c.side, from_space(req.w, dims.w, 2) if c.side_total is None else None)
     top = pick(c.top, from_space(req.h, dims.h))
     back = pick(c.back, from_space(req.d, dims.d))
     missing = tuple(name for name, v in (("옆", side if side is not None else c.side_total), ("위", top), ("뒤", back))
@@ -445,6 +448,7 @@ def check_pose(room: Room, product: Product, pose: Pose, cfg: FitConfig | None =
         add("outside_room", Verdict.NO_FIT)
 
     hidden = set(hidden)  # 치운 가구 id + 철거한 벽 id
+    others = [o for o in others if (o.get("placement_id") or o.get("sku")) not in hidden]
     INF = float("inf")
     # (종류, id, 바닥 사각형, 밑면 높이, 윗면 높이)
     obstacles: list[tuple[str, str, list[g.Pt], float, float]] = [("wall", w.wall_id, wall_rect(w), 0.0, INF) for w in room.walls
@@ -534,8 +538,11 @@ def check_pose(room: Room, product: Product, pose: Pose, cfg: FitConfig | None =
     # 천장: 가장 가까운 벽 높이 (후드는 천장에 닿게 다는 것이라 보지 않는다)
     if room.walls and not hood:
         wall, _ = _nearest_wall(room, c)
-        slack = _wall_height(wall) - (base + h_m + top)
-        if slack < -EPS:
+        height = _wall_height(wall)
+        slack = height - (base + h_m + top)
+        if height <= 0:
+            add("ceiling_unknown", Verdict.CONDITIONAL, wall.wall_id)
+        elif slack < -EPS:
             add("ceiling_low", Verdict.NO_FIT, wall.wall_id)
         elif slack < margin - EPS:
             add("ceiling_tight", Verdict.CONDITIONAL, wall.wall_id)
@@ -591,10 +598,32 @@ def check_pose(room: Room, product: Product, pose: Pose, cfg: FitConfig | None =
             add("plan_only", Verdict.CONDITIONAL, wall.wall_id)
             break
 
+    if product.clearance_mm.side_total is not None:
+        # 사각형 R에는 좌우 각각의 여유만 넣는다. 편측 조건은 실제 틈을 별도로 비교한다.
+        from .gaps import measure
+        side_gaps = measure(room, product, pose, cfg, others, hidden, base)
+        side_gap = side_gaps.get("side_any") or {}
+        if side_gap.get("ok") is False:
+            add("side_clearance_blocked", Verdict.NO_FIT, side_gap.get("ref"),
+                label=f"한쪽 옆 여유가 {product.clearance_mm.side_total:g} mm 이상이어야 해요")
+        elif side_gap.get("ok") is None:
+            add("side_clearance_unknown", Verdict.CONDITIONAL)
+        need_width = product.required_space_mm.w
+        if need_width is not None and need_width > product.product_dims_mm.w + product.clearance_mm.side_total:
+            # 전체 필요 폭이 별도로 더 크면 두 틈의 합계도 검사하되, 반씩 강제 배분하지 않는다.
+            left, right = side_gaps["left"]["mm"], side_gaps["right"]["mm"]
+            if left is None or right is None:
+                add("side_clearance_unknown", Verdict.CONDITIONAL)
+            elif left + product.product_dims_mm.w + right < need_width - .5:
+                add("clearance_blocked", Verdict.NO_FIT, label=f"설치에 필요한 전체 폭 {need_width:g} mm가 부족해요")
     if clear_unknown:
         add("clearance_unknown", Verdict.CONDITIONAL, label=clearance_unknown_label(clear_unknown))
     if cfg.scanned_max_conditional:
         add("scan_based", Verdict.CONDITIONAL)
+    from .motion_space import check_motion_space
+    for check in check_motion_space(room, product, pose, others=others, hidden=hidden, base=base):
+        state = Verdict(check["verdict"])
+        add(check["code"], state, check.get("ref"), label=check["label"])
     v = worst(verdicts) if verdicts else Verdict.FIT
     return PoseResult(v, pose, reasons, F, R, (w_m, h_m, d_m), base, host_id)
 

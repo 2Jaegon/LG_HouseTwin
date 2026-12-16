@@ -13,11 +13,11 @@ from core.models import Product, Room
 
 from . import geometry as g
 from .fit import FitConfig
-from .collide import span
-from .pose import EPS, Pose, _nearest_wall, _wall_height, product_size, rect, wall_rect
+from .collide import env, span
+from .pose import EPS, Pose, _nearest_wall, _wall_height, product_size, rect, wall_rect, overlaps
 
 BAND_TRIM_M = 0.002   # 띠를 이만큼 줄여서 모서리만 스치는 것(등 뒤 벽 등)은 옆 틈으로 세지 않는다
-OK_TOL_MM = 0.5
+OK_TOL_MM = EPS * 1000  # 부동소수 오차만 허용; 표시 반올림을 제조사 설치 여유로 더하지 않는다
 
 
 def _clip(poly: Sequence[g.Pt], axis: int, lo: float, hi: float) -> list[g.Pt]:
@@ -46,9 +46,11 @@ def _obstacles(room: Room, others: Iterable[dict], hidden: Iterable[str], base: 
         if o.object_id in hidden:
             continue
         lo, hi = o.position[1] - o.bbox_m.h / 2, o.position[1] + o.bbox_m.h / 2
-        if base <= EPS or (hi > base + EPS and lo < top - EPS):
+        if hi > base + EPS and lo < top - EPS:
             out.append(("object", o.object_id, rect((o.position[0], o.position[2]), o.yaw_rad, o.bbox_m.w, o.bbox_m.d), 0.0))
     for o in others:
+        if (o.get("placement_id") or o.get("sku")) in hidden:
+            continue
         sw, sh, sd = o["size_m"]
         lo, hi = span(o)  # 상판에 묻힌 인덕션은 몸통이 상판 아래로 들어간다
         if hi > base + EPS and lo < top - EPS:
@@ -64,6 +66,29 @@ def _entry(mm: Optional[float], need: Optional[float], kind=None, ref=None, line
             "line": [[round(x, 4), round(y, 4)] for x, y in line] if line else None, "raw_m": raw}
 
 
+
+def _above(room: Room, footprint, top: float, others: Iterable[dict], hidden: set[str]):
+    """본체 평면과 겹치는 위쪽 장애물의 밑면. 문·뚜껑의 동작 범위와는 별개인 닫힌 본체의 틈이다."""
+    candidates = []
+    for o in room.objects:
+        if o.object_id in hidden:
+            continue
+        lo, hi = o.position[1] - o.bbox_m.h / 2, o.position[1] + o.bbox_m.h / 2
+        if hi > top + EPS and overlaps(footprint, rect((o.position[0], o.position[2]), o.yaw_rad, o.bbox_m.w, o.bbox_m.d)):
+            candidates.append((max(0.0, lo - top), "object", o.object_id))
+    for o in others:
+        ref = o.get("placement_id") or o.get("sku")
+        if ref in hidden:
+            continue
+        lo, hi = span(o, outer=True)
+        e = env(o)
+        poly = rect(tuple(o["center_xz"]), o.get("yaw_rad", 0.0) - math.pi / 2,
+                    o["size_m"][0], o["size_m"][2], left=e["left"], right=e["right"], front=e["front"])
+        if hi > top + EPS and overlaps(footprint, poly):
+            candidates.append((max(0.0, lo - top), "placement", ref))
+    return candidates
+
+
 def measure(room: Room, product: Product, pose: Pose, cfg: FitConfig | None = None, others: Iterable[dict] = (),
             hidden: Iterable[str] = (), base: float = 0.0) -> dict:
     """왼쪽·오른쪽·뒤·위 틈. 왼쪽 = 폭 축의 음(-) 방향 (정면에서 봤을 때가 아니라 판정 사각형의 u 축 기준).
@@ -74,6 +99,7 @@ def measure(room: Room, product: Product, pose: Pose, cfg: FitConfig | None = No
     if size is None:
         return {}
     w, h, d = size
+    others, hidden = tuple(others), set(hidden)
     c = product.clearance_mm
     ux, uy = math.cos(pose.yaw_rad - math.pi / 2), math.sin(pose.yaw_rad - math.pi / 2)
     vx, vy = -uy, ux
@@ -102,22 +128,39 @@ def measure(room: Room, product: Product, pose: Pose, cfg: FitConfig | None = No
 
     out = {}
     own_side = c.side
+    side_mm = {}
     for name, sign in (("left", -1), ("right", 1)):
         hit = nearest(0, sign, w / 2, d / 2)
         if hit is None:
+            side_mm[name] = None
             out[name] = _entry(None, own_side)
             continue
         dist, kind, ref, side, raw = hit
+        side_mm[name] = dist * 1000
         need = max(own_side or 0.0, side) if (own_side is not None or side > 0) else None
         out[name] = _entry(dist * 1000, need, kind, ref, [world(sign * w / 2, 0), world(sign * (w / 2 + dist), 0)], raw)
+    if c.side_total is not None:
+        # 편측은 두 틈의 합계가 아니다. 어느 한쪽이라도 실제 요구치를 만족해야 한다.
+        known = [name for name in ("left", "right") if side_mm[name] is not None]
+        best_name = max(known, key=lambda name: side_mm[name], default=None)
+        satisfied = best_name is not None and side_mm[best_name] >= c.side_total - EPS * 1000
+        if best_name is not None and (satisfied or len(known) == 2):
+            best = out[best_name]
+            out["side_any"] = _entry(side_mm[best_name], c.side_total, best["kind"], best["ref"], best["line"])
+            out["side_any"]["ok"] = satisfied  # 표시용 반올림 허용치를 필수 설치 기준에 더하지 않는다.
+        else:
+            out["side_any"] = _entry(None, c.side_total)
     hit = nearest(1, -1, d / 2, w / 2)
     out["back"] = (_entry(None, c.back) if hit is None else
                    _entry(hit[0] * 1000, c.back, hit[1], hit[2], [world(0, -d / 2), world(0, -d / 2 - hit[0])], hit[4]))
+    above = _above(room, rect(pose.center_xz, pose.yaw_rad - math.pi / 2, w, d), base + h, others, hidden)
     if room.walls:
         wall, _ = _nearest_wall(room, pose.center_xz)
-        out["top"] = _entry((_wall_height(wall) - (base + h)) * 1000, c.top, "ceiling", wall.wall_id)
-    else:
-        out["top"] = _entry(None, c.top)
+        if _wall_height(wall) > 0:
+            above.append((_wall_height(wall) - (base + h), "ceiling", wall.wall_id))
+    nearest_top = min(above, key=lambda x: x[0], default=None)
+    out["top"] = (_entry(None, c.top) if nearest_top is None else
+                  _entry(nearest_top[0] * 1000, c.top, nearest_top[1], nearest_top[2]))
     return out
 
 

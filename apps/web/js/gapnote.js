@@ -11,9 +11,14 @@ export function gapNotes(gaps) {
   for (const key of ["left", "right", "back", "top"]) {
     const q = gaps[key];
     if (!q || q.mm == null || !(q.need_mm > 0) || q.ok !== false) continue;
-    const what = key === "top" ? "천장과" : (key === "back" ? BACK : SIDE)[q.kind] || (key === "back" ? "뒤쪽을" : "옆을");
+    const what = key === "top" ? (q.kind === "placement" || q.kind === "object" ? "위 가구와" : "천장과") : (key === "back" ? BACK : SIDE)[q.kind] || (key === "back" ? "뒤쪽을" : "옆을");
     const text = `${what} ${mm(q.need_mm - Math.max(q.mm, 0))} mm 더 띄워야 해요`;
     if (!out.some((x) => x.text === text)) out.push({ key, line: q.line || null, text }); // 양옆이 같은 말이면 한 번만
+  }
+  const any = gaps.side_any;
+  if (any?.ok === false && any.mm != null && any.need_mm > 0) {
+    out.push({key:"side_any",line:any.line||null,
+      text:`왼쪽이나 오른쪽 한쪽에 ${mm(any.need_mm-Math.max(any.mm,0))} mm 더 확보해야 해요`});
   }
   return out;
 }

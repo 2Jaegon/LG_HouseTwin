@@ -14,7 +14,7 @@ from pathlib import Path
 from core.models import Product
 
 from .cabinet import interior
-from .door_clearance import door_front_check
+from .door_clearance import door_front_check, dishwasher_installation_checks
 
 RULES_PATH = Path(__file__).resolve().parents[3] / "data" / "catalog" / "install_rules.json"
 AXES = {"w": "폭", "h": "높이", "d": "깊이"}
@@ -145,6 +145,37 @@ def _bay_clearance(product: Product, inside: dict) -> dict:
             "summary": "LG 설치가이드 여유까지 장 안에 들어가요. 장 안 매입은 공식 기준이 없어 판정 불가예요"}
 
 
+def _fridge_clearance(product: Product, inside: dict) -> dict:
+    """일반형은 장 치수 위반을 검사하되 힌지·서랍 미확인을 적합으로 바꾸지 않는다."""
+    out = _bay_clearance(product, inside)
+    needs, _known = _need(product)
+    axes = []
+    for a in "whd":
+        need, have = needs[a], inside[a]
+        short = max(0, need-have) if need is not None and have is not None else None
+        verdict = "unknown" if short is None else "no_fit" if short > 0 else "fit"
+        axes.append({"axis": a, "label": AXES[a], "have_mm": _r(have), "need_mm": _r(need),
+                     "need_text": "확인 필요" if need is None else f"{_r(need):,} 이상",
+                     "recommend_mm": None, "short_mm": _r(short), "over_mm": 0,
+                     "source": inside["source"], "source_ko": SOURCE_KO[inside["source"]],
+                     "basis": "모델 본체와 등록된 설치 여유", "note": "", "verdict": verdict})
+    checks = [{"code": key, "label": label, "status": "check", "detail": detail}
+              for key, label, detail in (
+                  ("hinge_axis", "측판 끝과 힌지 위치", "측판 끝보다 힌지가 앞으로 나오는지 현장 확인이 필요해요"),
+                  ("door_sweep", "좌우 문 회전", "3D 근사와 모델별 공식 문 도면을 함께 확인해 주세요"),
+                  ("drawer_pull", "서랍·선반 인출", "문을 연 뒤 실제 인출 경로와 김치통·선반을 꺼낼 공간을 확인해 주세요"))]
+    lid = product.install_mm.get("lid_open_height")
+    if lid is not None and product.product_dims_mm.h is not None and lid > product.product_dims_mm.h:
+        have = inside["h"]
+        blocked = have is not None and have < lid
+        checks.append({"code": "lid_open_height", "label": "뚜껑 개방 높이", "status": "blocked" if blocked else "check",
+                       "have_mm": _r(have), "need_mm": lid,
+                       "detail": f"뚜껑을 열려면 바닥 기준 {lid:g} mm가 필요해요. 실제 회전 경로·용기 인출은 별도 확인해 주세요"})
+        if blocked:
+            out.update(verdict="no_fit", verdict_ko=VERDICT_KO["no_fit"], summary=f"장 안에서 뚜껑 개방 높이 {lid:g} mm를 확보할 수 없어요")
+    return {**out, "axes": axes, "checks": checks}
+
+
 def judge(product: Product, cab: dict, rule: dict | None, neighbours: dict | None = None) -> dict:
     """장(cabinet.normalize 결과) 안에 product를 넣었을 때의 공식 기준 판정.
     neighbours: {"left": 옆에 붙은 장이 있음, "right": …, "sink": 옆에 싱크 하부장} — 좌우 고정면·배관 안내에만 쓴다."""
@@ -160,6 +191,8 @@ def judge(product: Product, cab: dict, rule: dict | None, neighbours: dict | Non
         off = _r(pd["d"] - inside["d"])
         front = {"offset_mm": off, "state": "flush" if abs(off) <= FLUSH_MM else "protrudes" if off > 0 else "recessed"}
     base = {"sku": product.sku, "mode": cab["mode"], "inside_mm": inside, "outline": outline, "front": front}
+    if rule is None and cab["kind"] == "fridge" and product.install_type == "freestanding":
+        return {**base, **_fridge_clearance(product, inside)}
     if rule is None and cab["kind"] == "appliance_tall":
         return {**base, **_bay_clearance(product, inside)}
     if rule is None:
@@ -170,7 +203,9 @@ def judge(product: Product, cab: dict, rule: dict | None, neighbours: dict | Non
     checks = [_check(c, cab, rule, nb) for c in rule.get("checks", [])]
     if product.category == "dishwasher":
         checks.append(door_front_check(product, rule, nb))
-    verdict = _worst([x["verdict"] for x in axes] + [_CHECK_VERDICT[c["status"]] for c in checks if c["status"] in _CHECK_VERDICT])
+        checks.extend(dishwasher_installation_checks(product, cab, rule, nb))
+    pending_site = ["conditional" for c in checks if c["code"].startswith("dw_") and c["status"] == "site"]
+    verdict = _worst([x["verdict"] for x in axes] + [_CHECK_VERDICT[c["status"]] for c in checks if c["status"] in _CHECK_VERDICT] + pending_site)
     looked = ["장 안쪽 폭·높이·깊이"] + [c["label"] for c in checks if c["status"] in ("ok", "blocked", "check")]
     scope = f"검사한 범위: {', '.join(looked)} ({SOURCE_KO[src]} 기준)"
     if src == "designed":
@@ -192,7 +227,7 @@ def judge(product: Product, cab: dict, rule: dict | None, neighbours: dict | Non
         summary = "실측값이 없는 치수가 있어 판정 불가예요"
     elif verdict == "conditional":
         x = next((x for x in axes if x["verdict"] == "conditional"), None)
-        summary = (f"{x['label']}: {x['note']}" if x else next(c["detail"] for c in checks if c["status"] == "check"))
+        summary = (f"{x['label']}: {x['note']}" if x else next(c["detail"] for c in checks if c["status"] in ("check", "site")))
     else:
         summary = "LG 공식 기준 안에 들어가요 (검사한 범위 기준)"
     # 3D 근사 검사용 식기세척기 문 밑 높이: 가이드의 걸레받이 기준(150)에 다리를 올린 만큼 (가이드: 올린 만큼 기준이 바뀐다)
