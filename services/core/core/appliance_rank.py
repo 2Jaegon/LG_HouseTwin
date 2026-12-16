@@ -45,7 +45,11 @@ def facts(p) -> dict:
         m = re.search(r"(\d{1,2})\s*인용", str(p.options.get("capacity") or "")) or re.search(r"(\d{1,2})\s*인용", p.name)
         places = int(m[1]) if m else None
     colors = " ".join([p.name, *[str(v) for v in p.options.values()], *[c.color or "" for c in p.cmf_options]])
-    return {"capacity_l": float(cap) if cap else None, "burners": burners, "place_settings": places, "color_text": colors}
+    specific = {key: float(p.options[key]) if _pos(p.options.get(key)) else None
+                for key in ("wash_kg", "dry_kg", "screen_cm")}
+    kind = p.options.get("kind")
+    return {"capacity_l": float(cap) if cap else None, "burners": burners, "place_settings": places, "color_text": colors,
+            **specific, "kind": kind.strip() if isinstance(kind, str) and kind.strip() else None}
 
 
 def _band(people):
@@ -89,6 +93,18 @@ def _score(p, f, cat, needs, people):
         reasons.append(f"{places}인용 (공식 표기)" if places else "식기 수용량 확인 필요")
         key += [abs((places or 0) - want) if want else 0, p.install_type != "built_in"]
         off_by = bool(want and places != want)
+    elif cat in ("washer", "dryer", "wash_tower", "washer_dryer", "tv", "portable_tv"):
+        if f["kind"]:
+            reasons.append(f"제품 종류: {f['kind']} (공식 표기)")
+        if cat in ("washer", "wash_tower", "washer_dryer"):
+            reasons.append(f"세탁 {f['wash_kg']:g} kg (공식 표기)" if f["wash_kg"] else "세탁 용량 확인 필요")
+        if cat in ("dryer", "wash_tower", "washer_dryer"):
+            reasons.append(f"건조 {f['dry_kg']:g} kg (공식 표기)" if f["dry_kg"] else "건조 용량 확인 필요")
+        if cat in ("tv", "portable_tv"):
+            reasons.append(f"화면 {f['screen_cm']:g} cm (공식 표기)" if f["screen_cm"] else "화면 크기 확인 필요")
+        primary = f["screen_cm"] if cat in ("tv", "portable_tv") else f["dry_kg"] if cat == "dryer" else f["wash_kg"]
+        size = prefs.get("capacity")
+        key += [-(primary or 0) if size == "large" else primary or math.inf if size == "small" else 0]
     else:
         size = prefs.get("capacity")
         band = _band(people) if cat == "refrigerator" else None
@@ -217,6 +233,7 @@ def _rank_category(products, cat, needs, people, available, side):
                      "capabilities": {"lookup": True, "model_3d": bool(p.model_3d), "purchase": p.on_sale,
                          "auto_layout": cat in ("refrigerator", "kimchi_refrigerator", "dishwasher", "cooktop")},
                      "capacity_l": f["capacity_l"], "burners": f["burners"], "place_settings": f["place_settings"],
+                     "wash_kg": f["wash_kg"], "dry_kg": f["dry_kg"], "screen_cm": f["screen_cm"], "kind": f["kind"],
                      "reasons": reasons, "_key": [not p.on_sale] + order, "_off": off_by})
     rows.sort(key=lambda r: r["_key"])
     if needs.get("sort") in ("price_asc", "price_desc"):
