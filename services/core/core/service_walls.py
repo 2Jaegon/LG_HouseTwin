@@ -71,23 +71,25 @@ class WallMixin:
         at = lambda px, py: frame(((px - ox) / kx, (py - oy) / ky))  # noqa: E731
         o, x, y = at(0, 0), at(1, 0), at(0, 1)
         out = {"w": img["w"], "h": img["h"], "matrix": [x[0] - o[0], x[1] - o[1], y[0] - o[0], y[1] - o[1], o[0], o[1]]}
-        if not fp.get("image") and img.get("x"):  # 도면만 올린 집: 그림을 만든 벽 자리에 맞춰 늘이고 줄인 것을 깐다
-            out["fit"] = self._fit_key(fp, room, img)
+        if img.get("x"):  # 그림을 벽 자리에 맞춰 늘이고 줄인 것을 깐다. 도면만 올린 집도, 스캔 + 도면 집도 같게
+            out["fit"] = self._fit_key(fp, room if not fp.get("image") else None, img)
         return out
 
     @staticmethod
     def _fit_key(fp: dict, room, img: dict) -> str:
-        """늘이고 줄인 그림이 무엇으로 만들어졌는지: 도면 파일·벽 자리·축 맞춤이 같으면 같은 그림"""
+        """늘이고 줄인 그림이 무엇으로 만들어졌는지: 도면 파일·벽 자리·축 맞춤이 같으면 같은 그림.
+        스캔 + 도면 집(room None)은 도면에서 읽은 벽에 맞추니 도면 파일과 축 맞춤만으로 정해진다"""
         import hashlib
 
-        walls = [(w.start, w.end) for w in room.walls]
-        raw = json.dumps([fp["file"], fp.get("uploaded_at"), walls, img["x"], img["y"]], default=str)
+        walls = [(w.start, w.end) for w in room.walls] if room is not None else None
+        raw = json.dumps([fp.get("file"), fp.get("uploaded_at"), walls, img["x"], img["y"]], default=str)
         return hashlib.sha1(raw.encode()).hexdigest()[:12]
 
     def floorplan_fit_path(self, pid: str) -> tuple:
         """벽 확인 화면 밑에 까는 그림: 도면 그림을 만든 벽 자리에 맞춰 칸마다 늘이고 줄인 것 (plan/floorplan_fit.png).
         도면은 칸마다 축척이 조금씩 다르게 그려져 있어 한 비율로 깔면 적힌 치수대로 선 벽과 그림 벽이 몇 px 어긋난다.
-        도면만 올린 집이 아니면 원래 그림 그대로"""
+        도면만 올린 집은 만든 벽에, 스캔 + 도면 집은 도면에서 읽은 벽(도면 좌표, 맞출 때 재 둔 축 맞춤)에 맞춘다.
+        축 맞춤을 못 한 도면이면 원래 그림 그대로"""
         from PIL import Image
 
         from .plan_underlay import drawn_walls, fit_picture
@@ -95,10 +97,16 @@ class WallMixin:
         hit = self.floorplan_path(pid)
         p = self.get_project(pid)
         fp = p.get("floorplan") or {}
-        if hit is None or fp.get("image") or p["scan"].get("source") != "floorplan_image":
+        if hit is None:
             return hit
-        room = self._load_room(pid)
-        img = self._plan_image(fp, room)
+        if fp.get("image"):  # 스캔 + 도면: 그림은 도면 좌표에 깔리고 벽 확인 화면이 도면 → 집 좌표로 옮긴다
+            img, room = fp["image"], None
+            walls = self._plan_room(pid).walls if img.get("x") else None
+        elif p["scan"].get("source") == "floorplan_image":
+            room = self._load_room(pid)
+            img, walls = self._plan_image(fp, room), room.walls
+        else:
+            return hit
         if not img or not img.get("x"):
             return hit
         key = self._fit_key(fp, room, img)
@@ -107,7 +115,7 @@ class WallMixin:
             for old in out.parent.glob("floorplan_fit_*.png"):
                 old.unlink(missing_ok=True)
             with Image.open(hit[0]) as im:
-                fit_picture(im, drawn_walls(hit[0]), room.walls, tuple(img["x"]), tuple(img["y"])).save(out)
+                fit_picture(im, drawn_walls(hit[0]), walls, tuple(img["x"]), tuple(img["y"])).save(out)
         return out, "image/png"
 
     def edit_walls(self, pid: str, remove: list[str], add: list[tuple], put: list[tuple] = (), take: list[str] = ()) -> dict:

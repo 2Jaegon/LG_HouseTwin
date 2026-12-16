@@ -98,6 +98,32 @@ def test_plan_home_lays_the_drawing_stretched_to_the_built_walls(client):
     assert _check(client, pid)["image"]["fit"] != img["fit"]
 
 
+def _scan_plan_home(client, data):
+    """스캔에 도면을 붙여 도면 구조로 맞춘 집"""
+    with open(SAMPLE, "rb") as f:
+        pid = client.post("/api/projects", files={"file": ("room.usdz", f)}).json()["project_id"]
+    _reader(client, _whole_plan())
+    fp = client.post(f"/api/projects/{pid}/floorplan", files={"file": ("도면.png", data, "image/png")}).json()["floorplan"]
+    assert fp["applied"]["by"] == "plan" and fp["image"]["x"]
+    return pid
+
+
+def test_scan_plus_plan_home_lays_the_same_stretched_drawing(client):
+    """지예(2026-12-16): 도면만 올린 집은 벽이 그림에 맞는데 스캔 + 도면 집은 그림 벽과 만든 벽이 어긋났다.
+    같은 도면이면 벽 확인 화면에 같은 늘인 그림(도면 좌표)을 깔고, '도면에 맞추기' 화면도 그 그림을 쓴다"""
+    pid = _scan_plan_home(client, _drawing())
+    img = _check(client, pid)["image"]
+    assert img["fit"]
+    r = client.get(f"/api/projects/{pid}/files/floorplan", params={"fit": img["fit"]})
+    assert r.status_code == 200 and r.headers["content-type"] == "image/png"
+    assert Image.open(io.BytesIO(r.content)).size == (img["w"], img["h"])
+    plan_only = _plan_home(client, _drawing())["project_id"]
+    same = client.get(f"/api/projects/{plan_only}/files/floorplan", params={"fit": _check(client, plan_only)["image"]["fit"]})
+    assert r.content == same.content  # 벽을 안 고쳤으면 두 집 밑그림이 같다
+    view = client.get(f"/api/projects/{pid}/floorplan/place").json()
+    assert view["image"]["fit"] == img["fit"]
+
+
 def test_scan_only_home_skips_the_check(client):
     with open(SAMPLE, "rb") as f:
         pid = client.post("/api/projects", files={"file": ("room.usdz", f)}).json()["project_id"]

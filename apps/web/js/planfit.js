@@ -102,8 +102,10 @@ export async function openPlanFit(pid, onDone, { onClose } = {}) {
   fitView();
   const base = el("g", {}, svg);
   if (img) {
-    el("image", { href: apiUrl(`/api/projects/${pid}/files/floorplan`), x: -img.ox / img.px_per_m, y: -img.oy / img.px_per_m,
-      width: img.w / img.px_per_m, height: img.h / img.px_per_m, class: "pf-img", preserveAspectRatio: "none" }, base);
+    // 축마다 맞춘 자리(x·y: [px/m, 원점 px])가 있으면 벽 확인 화면과 같은 늘인 그림을 그 자리에 깐다
+    const [kx, ox] = img.x || [img.px_per_m, img.ox], [ky, oy] = img.y || [img.px_per_m, img.oy];
+    el("image", { href: apiUrl(`/api/projects/${pid}/files/floorplan${img.fit ? `?fit=${img.fit}` : ""}`), x: -ox / kx, y: -oy / ky,
+      width: img.w / kx, height: img.h / ky, class: "pf-img", preserveAspectRatio: "none" }, base);
   }
   for (const w of view.plan.walls) el("line", { x1: w.a[0], y1: w.a[1], x2: w.b[0], y2: w.b[1], class: "pf-plan", "stroke-width": w.t || 0.1 }, base);
   // 도면 문·창: 벽을 끊고 얇은 선 (도면 그리는 방식)

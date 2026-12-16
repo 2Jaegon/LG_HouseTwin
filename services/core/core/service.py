@@ -1114,8 +1114,13 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
 
         return {"scan": [line(w) for w in room.walls], "scan_openings": gaps(room),
                 "plan": {"walls": [line(w) for w in plan.walls], "openings": gaps(plan)},
-                "image": fp.get("image"), "place": fp.get("place"), "scale_from": fp.get("scale_from"),
+                "image": self._fitted_image(fp), "place": fp.get("place"), "scale_from": fp.get("scale_from"),
                 "dims_checked": self._dims_checked(pid, fp), "applied": fp.get("applied"), "match": fp.get("match")}
+
+    def _fitted_image(self, fp: dict) -> dict | None:
+        """도면 그림 자리에, 벽 확인 화면과 같은 늘인 그림 주소 값(fit)을 붙인다 (축 맞춤을 한 그림만)"""
+        img = fp.get("image")
+        return {**img, "fit": self._fit_key(fp, None, img)} if img and img.get("x") else img
 
     @staticmethod
     def _numbers_checked(read) -> bool:
