@@ -262,3 +262,20 @@ test("벽 고르기: 양개문은 두 문짝 다, 미닫이·창은 호가 없�
   assert.equal(at({ type: "door", operation: "sliding" }, [1.5, 0.5]), null);
   assert.equal(at({ type: "window" }, [1.5, 0.5]), null);
 });
+
+// 지예 (12-16): 제거하기에서 누른 자리에 문·창이 있으면 벽/문/창 중 무엇을 지울지 고른다.
+import { pickOpening } from "../../apps/web/js/walledit.js";
+
+test("누른 자리의 문·창: 빈칸 위, 문짝·여는 호 안. 벽의 다른 곳·문이 안 열리는 쪽은 없다", () => {
+  const w1 = { id: "w1", start: [0, 0], end: [4, 0], thickness_m: 0.2 };
+  const ops = [
+    { id: "d1", type: "door", wall: "w1", offset_m: 1, width_m: 0.9, hinge: "start", swing: "left" },
+    { id: "n1", type: "window", wall: "w1", offset_m: 2.5, width_m: 1 },
+  ];
+  const at = (p) => pickOpening(p, ops, [w1], 0.1, [2, 2])?.id ?? null;
+  assert.equal(at([1.4, 0.02]), "d1"); // 빈칸
+  assert.equal(at([1.3, 0.5]), "d1"); // 호 안
+  assert.equal(at([3, 0]), "n1");
+  assert.equal(at([0.5, 0]), null); // 벽만 있는 곳
+  assert.equal(at([1.4, -0.5]), null);
+});
