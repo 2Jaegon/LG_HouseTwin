@@ -14,13 +14,7 @@ export const CLEARANCE_OPEN = { head: "몸체는 들어가요", why: "설치 여
 export const clearanceOpen = (reasons) => (Array.isArray(reasons) ? reasons.find((r) => r?.code === "clearance_unknown") || null : null);
 export const LABEL = { fit: "적합", conditional: "현장 점검", no_fit: "부적합", unknown: "판정 불가" };
 export { PURPOSE } from "./areas.js"; // 영역 용도 표는 한 곳에만
-export const CATEGORY = {
-  refrigerator: "냉장고", freezer: "냉동고", kimchi_refrigerator: "김치냉장고", wine_cellar: "와인셀러", dishwasher: "식기세척기",
-  oven: "광파오븐", microwave: "전자레인지", cooktop: "인덕션", water_purifier: "정수기",
-  washer: "세탁기", dryer: "건조기", wash_tower: "워시타워", washer_dryer: "워시콤보", styler: "스타일러", shoe_care: "슈케어",
-  tv: "TV", portable_tv: "스탠바이미", air_conditioner: "에어컨", air_purifier: "공기청정기", humidifier: "가습기",
-  dehumidifier: "제습기", vacuum: "청소기", massage_chair: "안마의자", plant_grower: "식물재배기",
-};
+export { CATEGORY } from "./catalogconversation.js";
 // 제품 서랍 위 큰 분류 (LGE.COM 메뉴 묶음과 같은 순서)
 // 가전을 고를 때 먼저 묻는 공간 용도 (카탈로그 zone_fit 값)
 export const USE = { kitchen: "주방", living: "거실", bedroom: "침실", utility: "세탁실·다용도실", entrance: "현관" };

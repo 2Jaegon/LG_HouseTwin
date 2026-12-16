@@ -1,3 +1,4 @@
+import { cloneNeeds, cloneValue, catalogView } from "./catalogconversation.js";
 // 벽면 맞춤가구 편집기: 벽을 고르면 그 벽만 정하고, 장은 하나씩 골라 '미리보기 → 여기에 놓기'로 넣는다 (docs/specs/wall-run.md).
 // 고칠 때마다 서버 미리보기(/runs/preview)를 받아 3D에 그대로 보여 준다. 장을 놓거나 '저장'을 눌러야 저장된다.
 // 자리·사용 폭·문제·판정·필수 구성은 서버가 계산한다. 여기서는 그리고, 고친 값을 모아 보낸다.
@@ -7,7 +8,7 @@ import { openEdit, editPolygon, wireEditor } from "./kitchenarea.js";
 import { addSku, applyHouseholdContext, dropSku, findPlan, flowHtml, invalidateFlow, locationReady, newFlow, planReady, planRequest, productStatus, replaceAppliances, samePlanRequest, setDining, setFurniturePreferences, setIsland, setIslandShapes, setReference, setScope, setSite, setWall, setWallRange, setZone, toggleClear, toggleWall } from "./planflow.js";
 import { capturePanelState, restorePanelState } from "./panelstate.js";
 import { mergeApplianceSeeds } from "./applianceentry.js";
-import { applyPatch, designAppsHtml, designPanelHtml, designPrefsHtml, designSummary, draftOf, existingAppliances, restoreDraft, setExisting, touch, selectDesignZone, designZoneAt, designRegionToken, chooseApplianceMode, addDesignSku } from "./designdraft.js";
+import { applyPatch, applyCatalogResponse, adoptCatalogComparison, designAppsHtml, designPanelHtml, designPrefsHtml, designSummary, draftOf, existingAppliances, restoreDraft, setExisting, touch, selectDesignZone, designZoneAt, designRegionToken, chooseApplianceMode, addDesignSku } from "./designdraft.js";
 import { loadRecommendations, recommendationKey } from "./kitchenrecommendations.js";
 import { designWallOverlaps, candidateDesignSpec, designProfileRequest, designProfileKey, changeDesignFinish, chooseDesignProfile, designProfileForZone } from './areadesign.js';
 import { wireReferenceGallery } from "./referencegallery.js";
@@ -575,7 +576,7 @@ export function openRunEditor(mount, ctx, start = {}) {
   const flowH = {
     nameOf: (s) => ctx.nameOf(s), wallNo: (w) => ctx.room.walls.findIndex((q) => q.wall_id === w) + 1,
     allWalls: () => ctx.room.walls.map((w) => w.wall_id), room: () => ctx.room,
-    products: (cat) => ctx.planProducts?.([cat]) || [], product: (s) => (ctx.planProducts?.(["refrigerator", "kimchi_refrigerator", "freezer", "dishwasher", "cooktop"]) || []).find((p) => p.sku === s),
+    products: (cat) => ctx.planProducts?.(cat?[cat]:null) || [], allProducts:()=>ctx.planProducts?.(null)||[], categoryLabel:cat=>ctx.categoryLabel?.(cat), product: (s) => (ctx.planProducts?.(null) || []).find((p) => p.sku === s),
     // 하우니와 설계하기: 내 설계 요약·가전 상세·기존 가전 고르기·원하는 구성
     category: (s) => ctx.category(s), price: (s) => hauni?.info?.(s)?.price_krw ?? null, info: (s) => hauni?.info?.(s) || null, thumb: (s) => hauni?.thumb?.(s) || null,
     previous: () => hauni?.previous?.() || [],
@@ -758,7 +759,7 @@ export function openRunEditor(mount, ctx, start = {}) {
   const openAppliances = (mode='recommend') => {
     const fs=st.flow;
     if(!fs?.hauni||closed||st.writing||!locationReady(fs)||!['recommend','manual'].includes(mode))return false;
-    flowOff();chooseApplianceMode(fs,mode);fs.detail=null;touch(fs,'pickMode');touch(fs,'no_appliances');
+    flowOff();if(mode==='manual')fs.catalogComparison=null;chooseApplianceMode(fs,mode);fs.detail=null;touch(fs,'pickMode');touch(fs,'no_appliances');
     if(mode==='recommend'&&fs.recommendationError)fs.recommendation_key=null;
     render();const focus=()=>{if(st.flow===fs&&!closed)mount.querySelector('[data-panel-section="appliances"]')?.scrollIntoView?.({block:'start'});};
     if(globalThis.requestAnimationFrame)requestAnimationFrame(focus);else focus();return true;
@@ -821,7 +822,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     const token=designRegionToken(fs),id=fs.design_profile_id;
     flowOff();fs.requestSeq=(fs.requestSeq||0)+1;fs.busy=false;st.writing=true;fs.designProfileError=null;fs.designProfileNote=null;render();
     try{
-      const version=ctx.version?.(),body={profile_id:id,zone_id:fs.zone.zone_id,...(Number.isInteger(version)?{expected_version:version}:{})};
+      const version=ctx.version?.(),body={profile_id:id,zone_id:fs.zone.zone_id,...(fs.preserve_finishes?.length?{preserve_finishes:fs.preserve_finishes}:{}),...(Number.isInteger(version)?{expected_version:version}:{})};
       const r=await ctx.api(`/api/projects/${ctx.pid}/assembly/palette`,{method:'POST',body:JSON.stringify(body)});
       if(closed||st.flow!==fs||designRegionToken(fs)!==token||fs.design_profile_id!==id)return;
       const notes=(r.notes||r.assembly_result?.notes||[]).map(n=>typeof n==='string'?n:n?.label).filter(Boolean);
@@ -848,7 +849,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     if (fs.scope === "wall" && fs.wall_id && !fs.wallRangeError) wallRangeLoad(fs);
     if (fs.scope === "kitchen" && fs.zone?.zone_id && !fs.no_appliances && !fs.contextError) contextLoad(fs);
     if (locationReady(fs) && fs.scope!=='space' && !fs.referenceError) referenceLoad(fs);
-    if(locationReady(fs)&&fs.scope!=='space'&&!fs.no_appliances)loadRecommendations(fs,ctx.api,ctx.pid,{
+    if(locationReady(fs)&&!fs.catalogComparison&&!fs.no_appliances&&(fs.scope!=='space'||fs.pickMode))loadRecommendations(fs,ctx.api,ctx.pid,{
       profile:ctx.homeProfile?.(),current:()=>st.flow===fs&&!closed&&fs.recommendation_key===recommendationKey(fs,ctx.homeProfile?.()),
       context:value=>{const preview=!!fs.previewId;if(applyHouseholdContext(fs,value)&&preview)ctx.restore();},
       changed:()=>{if(st.flow===fs)render();},
@@ -914,14 +915,14 @@ export function openRunEditor(mount, ctx, start = {}) {
       await loadWall(p.wall_id, p.id);
     }));
     mount.querySelectorAll("[data-pf-scope]").forEach((b) => b.addEventListener("click", () => { flowOff(); if (setScope(fs, b.dataset.pfScope)) render(); }));
-    mount.querySelectorAll("[data-pf-cat]").forEach((b) => b.addEventListener("click", () => { fs.cat = b.dataset.pfCat; render(); }));
+    mount.querySelectorAll("[data-pf-cat]").forEach((b) => b.addEventListener("click", () => { fs.cat = b.dataset.pfCat; fs.manualLimit=30;if(fs.hauni)touch(fs,'needs');render(); }));
     mount.querySelector("#pfQ")?.addEventListener("input", (e) => {
-      fs.q = e.target.value;
+      fs.q = e.target.value;fs.manualLimit=30;if(fs.hauni)touch(fs,'needs');
       const pos = e.target.selectionStart;
       render();
       const el = mount.querySelector("#pfQ"); el?.focus(); el?.setSelectionRange(pos, pos);
     });
-    mount.querySelectorAll("[data-pf-add]").forEach((b) => b.addEventListener("click", () => { flowOff(); if ((fs.hauni?addDesignSku:addSku)(fs, b.dataset.pfAdd)) { ctx.picked?.(fs.skus); render(); } }));
+    mount.querySelectorAll("[data-pf-add]").forEach((b) => b.addEventListener("click", (e) => { if(e.detail>1||b.disabled)return;b.disabled=true;flowOff(); if ((fs.hauni?addDesignSku:addSku)(fs, b.dataset.pfAdd)) { ctx.picked?.(fs.skus); render(); } }));
     mount.querySelectorAll("[data-pf-drop]").forEach((b) => b.addEventListener("click", () => { flowOff(); if (dropSku(fs, b.dataset.pfDrop)) { ctx.picked?.(fs.skus); render(); } }));
     mount.querySelectorAll("[data-pf-change-appliances]").forEach(b=>b.addEventListener("click",changeAppliances));
     mount.querySelector("[data-pf-run]")?.addEventListener("click", flowRun);
@@ -939,13 +940,28 @@ export function openRunEditor(mount, ctx, start = {}) {
     if (fs.hauni) hauniWire(fs);
   };
   // 하우니와 설계하기: 왼쪽에서 고친 것은 touch로 적어 늦게 온 채팅 답이 덮지 않게 한다
+  const restoreDetail=()=>{const fs=st.flow;if(!fs?.detail)return;const state=fs.detailReturn;fs.detail=null;fs.detailReturn=null;render();restorePanelState(mount,state);};
+  const closeDetail=()=>{if(globalThis.history?.state?.hdProductDetail===ctx.pid)globalThis.history?.back?.();else restoreDetail();};
+  const detailBack=()=>{if(globalThis.history?.state?.hdProductDetail!==ctx.pid)restoreDetail();};
+  window.addEventListener?.('popstate',detailBack);
+  const detailEscape=e=>{if(e.key==='Escape'&&st.flow?.detail){e.preventDefault();e.stopPropagation();closeDetail();}};
+  mount.addEventListener?.('keydown',detailEscape);
   const hauniWire = (fs) => {
     const on = (sel, ev, fn) => mount.querySelectorAll(sel).forEach((el) => el.addEventListener(ev, (e) => fn(el, e)));
-    on("[data-hd-detail]", "click", (el) => { fs.detail = el.dataset.hdDetail; render(); mount.querySelector(".hd-detail")?.scrollIntoView?.({ block: "nearest" }); });
-    on("[data-hd-detail-close]", "click", () => { fs.detail = null; render(); });
-    on("[data-hd-pick]", "click", (el) => { flowOff(); if(addDesignSku(fs,el.dataset.hdPick))render(); });
+    on("[data-hd-detail]", "click", (el) => { if(!fs.detail){fs.detailReturn=capturePanelState(mount);globalThis.history?.pushState?.({...globalThis.history?.state,hdProductDetail:ctx.pid},"",globalThis.location?.href);} fs.detail = el.dataset.hdDetail;fs.viewed_skus=[...(fs.viewed_skus||[]).filter(s=>s!==fs.detail),fs.detail].slice(-80);render(); mount.querySelector(".hd-detail")?.scrollIntoView?.({ block: "nearest" });mount.querySelector("[data-hd-detail-close]")?.focus({preventScroll:true}); });
+    on("[data-hd-detail-close]", "click", ()=>closeDetail());
+    on("[data-hd-model-more]","click",()=>{fs.manualLimit=(fs.manualLimit||30)+30;render();});
+    on("[data-hd-adopt]","click",()=>{if(adoptCatalogComparison(fs))render();});
+    on("[data-hd-comparison-close]","click",()=>{fs.catalogComparison=null;render();});
+    mount.querySelectorAll("[data-hd-product-image]").forEach(img=>{img.addEventListener("error",()=>{img.hidden=true;});if(img.complete&&!img.naturalWidth)img.hidden=true;});
+    on("[data-hd-pick]", "click", (el,e) => { if(e.detail>1||el.disabled)return;el.disabled=true;flowOff(); if(addDesignSku(fs,el.dataset.hdPick))render(); });
     on("[data-hd-pickmode]", "click", (el) => {if(['recommend','manual'].includes(el.dataset.hdPickmode)){openAppliances(el.dataset.hdPickmode);return;}flowOff();invalidateFlow(fs); fs.pickMode = el.dataset.hdPickmode;fs.no_appliances=['none','keep'].includes(fs.pickMode);touch(fs,'no_appliances');if(fs.no_appliances){fs.skus=[];touch(fs,'skus');}if(fs.pickMode==='keep'){for(const a of flowH.existingList().target)setExisting(fs,a,true,'keep');touch(fs,'existing');} touch(fs, "pickMode"); render(); });
     on('[data-hd-category]','click',el=>{fs.cat=el.dataset.hdCategory;touch(fs,'cat');render();mount.querySelector(`[data-hd-rec-category="${fs.cat}"]`)?.scrollIntoView?.({block:'nearest'});});
+    const updateNeeds=change=>{fs.catalogComparison=null;fs.needs=cloneNeeds(fs.needs||{});change(fs.needs);touch(fs,'needs');fs.recommendation_key=null;render();};
+    on('[data-hd-needs-budget]','change',el=>updateNeeds(n=>{n.budget_krw=Number(el.value)>0?Number(el.value):null;}));
+    on('[data-hd-needs-scope]','change',el=>updateNeeds(n=>{n.budget_scope=el.value;}));
+    on('[data-hd-needs-sort]','change',el=>updateNeeds(n=>{n.sort=el.value||null;}));
+    for(const [attr,key] of [['quantity','quantities'],['cap','caps'],['unit','unit_caps']])on(`[data-hd-needs-${attr}]`,'change',el=>updateNeeds(n=>{n[key]||={};const cat=el.getAttribute(`data-hd-needs-${attr}`),v=Number(el.value);if(v>0)n[key][cat]=Math.min(key==='quantities'?12:1000000000,v);else delete n[key][cat];}));
     on("[data-hd-existing]", "change", (el) => { flowOff(); touch(fs, "existing"); setExisting(fs, { id: el.dataset.hdExisting, sku: el.dataset.sku }, el.checked); render(); });
     on("[data-hd-move]", "change", (el) => { flowOff(); touch(fs, "existing"); const e = fs.existing[el.dataset.hdMove]; if (e) setExisting(fs, { id: el.dataset.hdMove, sku: e.sku }, true, el.value); render(); });
     // 공사 범위·먼저 볼 것은 배치안 순서와 앞 3개를 바꾼다: 이미 만든 미리보기는 지우고 다시 만들게 한다
@@ -1568,6 +1584,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     return true;
   };
   const close = () => {
+    window.removeEventListener?.("popstate",detailBack);mount.removeEventListener?.("keydown",detailEscape);
     if (closed) return;
     closed = true;
     try {
@@ -1609,7 +1626,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     picking: () => st.picking,
     // 하우니와 설계하기: 채팅이 쓰는 초안 창구
     hauni: () => !!st.flow?.hauni,
-    designSummary: () => st.flow?.hauni ? designSummary(st.flow) : null,
+    designSummary: () => {if(!st.flow?.hauni)return null;const summary=designSummary(st.flow),shown=[...mount.querySelectorAll('[data-hd-product]')].filter(el=>!el.closest?.('details:not([open])')).map(el=>el.dataset.hdProduct);return {...summary,...(shown.length?{displayed_skus:[...new Set(shown)].slice(0,80)}:{})};},
     draftRev: () => st.flow?.draftRev || 0,
     regionToken:()=>st.flow?designRegionToken(st.flow):null,
     selectZone:chooseZone,
@@ -1634,6 +1651,15 @@ export function openRunEditor(mount, ctx, start = {}) {
       if(r.actions.includes('preview')&&fs.areaFirst&&(fs.scope==='space'||!planSkus(fs).length)){if(fs.zone?.purpose==='living'&&fs.interests?.includes('tv_storage'))previewArea('tv_storage');else if(Object.keys(fs.selected_finishes||{}).length)previewArea('finishes');else ctx.toast('이 공간은 등록된 가구를 골라 직접 배치해 주세요');}
       else if (r.actions.includes("preview") && planReady(fs)) flowRun();
       return { ...r, ready: planReady(fs) };
+    },
+    applyResponse:(out,sentRev,sentRegion)=>{
+      const fs=st.flow;if(!fs?.hauni||closed||st.writing)return {changed:[],kept:['saving'],actions:[]};
+      const r=applyCatalogResponse(fs,out,sentRev,{...flowH,...(sentRegion===undefined?{}:{sentRegion})});
+      if(out.catalog_result&&!r.kept.includes('needs')&&!r.kept.includes('zone'))fs.recommendation_key=recommendationKey(fs,ctx.homeProfile?.());
+      if(r.changed.includes('zone'))st.flow={...fs};render();
+      if(r.actions.includes('preview')&&planReady(fs))flowRun();
+      if(r.actions.includes('catalog'))mount.querySelector('[data-panel-section="appliances"]')?.scrollIntoView?.({block:'start'});
+      return {...r,ready:planReady(fs)};
     },
     planningRequest: () => st.flow ? planRequest(st.flow) : null,
     writing:()=>!!st.writing,

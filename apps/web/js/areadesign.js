@@ -1,12 +1,12 @@
 // 영역 ID가 하우니 초안의 경계다. 배치·설치 판정과 적용은 서버가 계산한다.
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const copy=v=>JSON.parse(JSON.stringify(v));
-const fields=['scope','wall_id','wall_range_mm','walls','skus','existing','wanted','needs','construction','priority','finish','skipped','budget_krw','pickMode','reference_id','style_label','clear','no_appliances','interests','selected_finishes','island_functions','island_seating','island_shapes','dining_mode','dining_seats','display_tall','hood_style','needs_wall','design_profile_id','design_profile_label'];
-const defaults={scope:null,wall_id:null,wall_range_mm:null,walls:null,skus:[],existing:{},wanted:[],needs:null,construction:null,priority:null,finish:[],skipped:[],budget_krw:null,pickMode:null,reference_id:null,style_label:null,clear:[],no_appliances:false,interests:[],selected_finishes:{},island_functions:['storage','sink','cooktop','mixed'],island_seating:0,island_shapes:null,dining_mode:'separate',dining_seats:2,display_tall:'prefer',hood_style:'hidden',needs_wall:false,design_profile_id:null,design_profile_label:null};
+const fields=['viewed_skus','preserve_finishes','scope','wall_id','wall_range_mm','walls','skus','existing','wanted','needs','construction','priority','finish','skipped','budget_krw','pickMode','reference_id','style_label','clear','no_appliances','interests','selected_finishes','island_functions','island_seating','island_shapes','dining_mode','dining_seats','display_tall','hood_style','needs_wall','design_profile_id','design_profile_label'];
+const defaults={viewed_skus:[],preserve_finishes:[],scope:null,wall_id:null,wall_range_mm:null,walls:null,skus:[],existing:{},wanted:[],needs:null,construction:null,priority:null,finish:[],skipped:[],budget_krw:null,pickMode:null,reference_id:null,style_label:null,clear:[],no_appliances:false,interests:[],selected_finishes:{},island_functions:['storage','sink','cooktop','mixed'],island_seating:0,island_shapes:null,dining_mode:'separate',dining_seats:2,display_tall:'prefer',hood_style:'hidden',needs_wall:false,design_profile_id:null,design_profile_label:null};
 const snapshot=fs=>Object.fromEntries(fields.filter(k=>fs[k]!==undefined).map(k=>[k,copy(fs[k])]));
 export const validDesignZones=zones=>(zones||[]).filter(z=>z.zone_id&&z.polygon_m?.length>=3&&z.polygon_m.every(p=>p.length===2&&p.every(Number.isFinite)));
 export const designRegionToken=fs=>JSON.stringify([fs.zone?.zone_id||null,fs.zone?.polygon_m||null,fs.regionEpoch||0,fs.scope==='wall'?[fs.wall_id,fs.wall_range_mm]:null]);
-const reset=fs=>Object.assign(fs,{plans:null,previewId:null,error:null,busy:false,status:null,areaPreview:null,areaBusy:false,areaError:null,area:null,ka:null,detail:null,site:undefined,siteDirty:false,siteSaving:false,contextKey:null,planning_context:null,recommendation_key:null,recommendations:[],recommendationsLoading:false,pickingBaseWall:false,zonePickError:null,asked:null,recommendation_seq:(fs.recommendation_seq||0)+1,requestSeq:(fs.requestSeq||0)+1,
+const reset=fs=>Object.assign(fs,{catalogComparison:null,combination:null,plans:null,previewId:null,error:null,busy:false,status:null,areaPreview:null,areaBusy:false,areaError:null,area:null,ka:null,detail:null,site:undefined,siteDirty:false,siteSaving:false,contextKey:null,planning_context:null,recommendation_key:null,recommendations:[],recommendationsLoading:false,pickingBaseWall:false,zonePickError:null,asked:null,recommendation_seq:(fs.recommendation_seq||0)+1,requestSeq:(fs.requestSeq||0)+1,
  siteLoading:false,contextLoading:false,referencesLoading:false,wallRangeLoading:false,zoneLoading:false,siteError:null,contextError:null,referenceError:null,wallRangeError:null,zoneError:null,recommendationError:null,wallOptions:[],designProfiles:[],designProfilesLoading:false,designProfilesError:null,designProfilesKey:null,designProfilesNotes:[],designProfilesScopeStatus:null,designProfileError:null,designProfileNote:null});
 // 영역과 낱말이 바뀐 요청은 이전 추천이나 미리보기를 이어받지 않는다.
 export function designProfileRequest(fs){
@@ -105,6 +105,7 @@ export function candidateDesignSpec(fs,candidate){
  if(!fs.zone?.zone_id||spec.zone_id!==fs.zone.zone_id)throw new Error('선택 영역이 미리보기와 달라요. 배치안을 다시 만들어 주세요');
  if(Object.keys(fs.selected_finishes||{}).length)spec.area_finishes=copy(fs.selected_finishes);
  if(fs.design_profile_id)spec.design_profile_id=fs.design_profile_id;
+ if(fs.preserve_finishes?.length)spec.preserve_finishes=[...fs.preserve_finishes];
  return spec;
 }
 export function applianceChoiceMode(choice){
@@ -113,7 +114,7 @@ export function applianceChoiceMode(choice){
 }
 export function areaChatQuestion(summary){
  if(!summary?.zone_id)return '어느 공간을 꾸밀까요?';
- if(summary.zone_purpose==='kitchen'&&!summary.no_appliances&&['recommend','manual'].includes(summary.appliance_mode))return `${zoneName({name:summary.zone_name,purpose:summary.zone_purpose})}에 놓을 가전을 골라보세요`;
+ if(!summary.no_appliances&&['recommend','manual'].includes(summary.appliance_mode))return `${zoneName({name:summary.zone_name,purpose:summary.zone_purpose})}에 놓을 가전을 골라보세요`;
  if(summary.asked==='priority'&&!summary.priority)return '수납과 동선 중 어느 쪽이 더 중요해요?';
  if(summary.asked==='finish'&&!summary.finish?.length)return '이 영역의 색·마감은 어떻게 할까요?';
  if(summary.zone_purpose==='kitchen')return summary.no_appliances||summary.skus?.length||summary.existing?'가구·마감은 어떻게 바꿀까요?':'어떤 가전을 쓰실래요?';
