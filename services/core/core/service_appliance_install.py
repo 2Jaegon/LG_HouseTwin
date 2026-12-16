@@ -67,7 +67,15 @@ class ApplianceInstallMixin:
 
     @staticmethod
     def _site_reasons(report):
-        out = [{'code': 'appliance_site_' + c['type'], 'label': c['note'], 'verdict': 'no_fit',
+        def label(check):
+            text = check['note']
+            actual, required = check.get('input'), check.get('required')
+            numeric = lambda n: isinstance(n, (int, float)) and not isinstance(n, bool) and math.isfinite(n)
+            if check.get('unit') == 'mm' and numeric(actual) and numeric(required):
+                bound = '최소' if check.get('operator') == '>=' else '최대' if check.get('operator') == '<=' else '필요'
+                text += f' (현재 {actual:g} mm / {bound} {required:g} mm)'
+            return text
+        out = [{'code': 'appliance_site_' + c['type'], 'label': label(c), 'verdict': 'no_fit',
                 'ref': c['type'], 'source': c.get('source')} for c in report['checks'] if c['status'] == 'no_fit']
         if report.get('unknowns'):
             out.append({'code': 'appliance_site_pending', 'label': '모델별 설치 실측·설비 조건 확인 필요',

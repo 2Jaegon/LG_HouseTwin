@@ -3,7 +3,7 @@ import { NO_SERVER } from "./loadfail.js";
 export const $app = document.getElementById("app");
 export const cleanup = [];
 // 화면에는 놓을 수 없는 것만 알린다: 조건부(옆·뒤 여유 모름 등)는 적합으로 보인다 (판정 자체는 서버 값 그대로)
-export const SOFT_FIT_NOTES = new Set(["clearance_unknown", "scan_based", "front_space_assumed"]);
+export const SOFT_FIT_NOTES = new Set(["clearance_unknown", "scan_based"]);
 export const shownVerdict = (v, reasons = null) => {
   if (v !== "conditional") return v;
   if (!Array.isArray(reasons)) return "fit";

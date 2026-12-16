@@ -7,7 +7,7 @@ const worst = (list) => list.reduce((a, v) => (WORST[v] > WORST[a] ? v : a), "fi
 // 판정 코드 → 검사 카드의 줄. 데이터가 있는 것만 검사한다.
 const GROUPS = [
   { label: "놓을 공간", codes: ["dims_unknown", "outside_room", "hits_wall", "clearance_blocked", "side_clearance_blocked", "side_clearance_unknown", "tight", "overlaps_object", "overlaps_placement", "surface_overhang", "needs_counter", "needs_wall", "not_on_wall", "no_window_wall"] },
-  { label: "제품 문 여는 공간", codes: ["front_blocked", "lid_open_height", "lid_path_unknown", "open_envelope", "open_geometry_unknown", "open_path_unknown"] },
+  { label: "제품 문 여는 공간", codes: ["front_blocked", "front_space_assumed", "lid_open_height", "lid_path_unknown", "open_envelope", "open_geometry_unknown", "open_path_unknown"] },
   { label: "통행 공간", codes: ["passage_narrow"] },
   // 아래는 걸릴 때만 줄을 보인다 (카드를 짧게)
   { label: "방문 여닫이", codes: ["door_blocked", "door_swing_assumed"], optional: true },
@@ -23,12 +23,15 @@ const VERDICT = { fit: "적합", conditional: "현장 점검", no_fit: "부적�
 
 export function fitRows(placement) {
   const reasons = placement?.reasons || [];
-  return GROUPS.map((g) => {
+  const rows = GROUPS.map((g) => {
     const mine = reasons.filter((r) => g.codes.includes(r.code));
     if (g.optional && !mine.length) return null;
     const eff = mine.map((r) => (r.verdict === "conditional" && SOFT_FIT_NOTES.has(r.code) ? "fit" : r.verdict));
     return { label: g.label, verdict: worst(eff), why: [...new Set(mine.map((r) => r.label))].join(" · ") };
   }).filter(Boolean);
+  const site = reasons.filter(r => r.code?.startsWith('appliance_site_'));
+  if (site.length) rows.push({label:'모델별 설치 조건',verdict:worst(site.map(r=>r.verdict)),why:[...new Set(site.map(r=>r.label))].join(' · ')});
+  return rows;
 }
 
 const BANNER = { fit: "설치 가능합니다!", conditional: "현장 확인이 필요해요", no_fit: "이 자리에는 설치하기 어려워요", unknown: "판정할 정보가 부족해요" };

@@ -79,8 +79,8 @@ def recommend_appliances(products, context, walls):
             continue
         need = product.required_space_mm
         gap = product.clearance_mm
-        side = max((gap.lateral("left") or 0) + (gap.lateral("right") or 0), gap.side_total or 0)
-        required_w = max(d.w, need.w or 0, d.w + side)
+        lateral_space = max((gap.lateral("left") or 0) + (gap.lateral("right") or 0), gap.side_total or 0)
+        required_w = max(d.w, need.w or 0, d.w + lateral_space)
         required_d = max(d.d, need.d or 0) + (product.clearance_mm.back or 0)
         if available is not None and required_w > available or required_d + 600 > side:
             continue
