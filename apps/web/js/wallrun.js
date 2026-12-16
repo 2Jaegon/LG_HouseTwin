@@ -756,13 +756,19 @@ export function openRunEditor(mount, ctx, start = {}) {
     const zone=(fs.zones||kitchenZones()).find(z=>z.zone_id===id);if(!zone)return false;
     const next={...fs};flowOff();if(!selectDesignZone(next,zone))return false;st.flow=next;ctx.markWall?.(null);markArea();render();return true;
   };
+  const focusAppliances = () => {
+    const fs=st.flow,zone=fs?.zone?.zone_id,epoch=fs?.regionEpoch;
+    const focus=()=>{if(st.flow!==fs||closed||fs?.zone?.zone_id!==zone||fs?.regionEpoch!==epoch)return;
+      (mount.querySelector('[data-hd-top]')||mount.querySelector('[data-hd-product]')||mount.querySelector('[data-panel-section="appliances"]'))?.scrollIntoView?.({block:'start'});
+    };
+    if(globalThis.requestAnimationFrame)requestAnimationFrame(focus);else focus();
+  };
   const openAppliances = (mode='recommend') => {
     const fs=st.flow;
     if(!fs?.hauni||closed||st.writing||!locationReady(fs)||!['recommend','manual'].includes(mode))return false;
     flowOff();if(mode==='manual')fs.catalogComparison=null;chooseApplianceMode(fs,mode);fs.detail=null;touch(fs,'pickMode');touch(fs,'no_appliances');
     if(mode==='recommend'&&fs.recommendationError)fs.recommendation_key=null;
-    render();const focus=()=>{if(st.flow===fs&&!closed)mount.querySelector('[data-panel-section="appliances"]')?.scrollIntoView?.({block:'start'});};
-    if(globalThis.requestAnimationFrame)requestAnimationFrame(focus);else focus();return true;
+    render();focusAppliances();return true;
   };
   const areaRequest=fs=>({zone_id:fs.zone?.zone_id,action:fs.areaAction||'finishes',...(fs.reference_id?{reference_id:fs.reference_id}:{}),...(Object.keys(fs.selected_finishes||{}).length?{finishes:fs.selected_finishes}:{})});
   const previewArea=async action=>{
@@ -1660,7 +1666,7 @@ export function openRunEditor(mount, ctx, start = {}) {
       if(r.changed.includes('zone'))st.flow={...fs};render();
       if(r.actions.includes('preview')&&fs.areaFirst&&(fs.scope==='space'||!planSkus(fs).length)){if(fs.zone?.purpose==='living'&&fs.interests?.includes('tv_storage'))previewArea('tv_storage');else if(Object.keys(fs.selected_finishes||{}).length)previewArea('finishes');else ctx.toast('이 공간은 등록된 가구를 골라 직접 배치해 주세요');}
       else if(r.actions.includes('preview')&&planReady(fs))flowRun();
-      if(r.actions.includes('catalog'))(mount.querySelector('[data-hd-top]')||mount.querySelector('[data-panel-section="appliances"]'))?.scrollIntoView?.({block:'start'});
+      if(r.actions.includes('catalog'))focusAppliances();
       return {...r,ready:planReady(fs)};
     },
     planningRequest: () => st.flow ? planRequest(st.flow) : null,

@@ -41,9 +41,11 @@ test('이전 영역의 늦은 결과는 새 영역이나 기존 선택을 덮지
  const f=fresh();let done;const pending=loadRecommendations(f,()=>new Promise(r=>{done=r;}),'p');selectDesignZone(f,living);done({recommendations:[{sku:'D'}]});await pending;assert.equal(f.zone.zone_id,'l');assert.deepEqual(f.recommendations,[]);assert.deepEqual(f.skus,[]);
 });
 function actual(file,name,env){const s=fs.readFileSync(new URL(`../../apps/web/js/${file}.js`,import.meta.url),'utf8'),a=s.indexOf(`\n  const ${name} =`)+1,b=s.indexOf('\n  };',a);assert.ok(a>0&&b>a,`${name} entry point`);return vm.runInNewContext(`(()=>{${s.slice(a,b+5)};return ${name};})()`,env);}
+function actualOpen(env){env.focusAppliances=actual('wallrun','focusAppliances',env);return actual('wallrun','openAppliances',env);}
+
 test('추천 열기는 같은 초안을 유지하고 왼쪽 상품 영역을 한 번에 연다',()=>{
  const f=fresh();f.skus=['R'];f.no_appliances=true;f.pickMode='keep';let scrolls=0,renders=0;
- const open=actual('wallrun','openAppliances',{st:{flow:f,writing:false},closed:false,locationReady:()=>true,chooseApplianceMode:draft.chooseApplianceMode,touch:draft.touch,flowOff(){},render(){renders++;},mount:{querySelector:()=>({scrollIntoView(){scrolls++;}})}});
+ const open=actualOpen({st:{flow:f,writing:false},closed:false,locationReady:()=>true,chooseApplianceMode:draft.chooseApplianceMode,touch:draft.touch,flowOff(){},render(){renders++;},mount:{querySelector:()=>({scrollIntoView(){scrolls++;}})}});
  assert.equal(open('recommend'),true);assert.equal(scrolls,1);assert.equal(renders,1);assert.equal(f.pickMode,'recommend');assert.equal(f.no_appliances,false);assert.deepEqual(f.skus,['R']);assert.deepEqual(f.existing,{old:{sku:'OLD',mode:'keep'}});
 });
 test('좁은 화면의 추천 열기와 채팅 복귀는 기존 보기 전환을 공유한다',()=>{
@@ -70,7 +72,7 @@ test('늦은 추천 패치는 같은 영역에서 최근 고른 기존 유지·�
 });
 test('모바일 추천 구간은 내 설계가 표시된 프레임에서 스크롤한다',()=>{
  const f=fresh();let frame,visible=false,scrolled=false;
- const open=actual('wallrun','openAppliances',{st:{flow:f,writing:false},closed:false,locationReady:()=>true,chooseApplianceMode:draft.chooseApplianceMode,touch:draft.touch,flowOff(){},render(){},requestAnimationFrame:fn=>{frame=fn;},mount:{querySelector:()=>({scrollIntoView(){assert.equal(visible,true);scrolled=true;}})}});
+ const open=actualOpen({st:{flow:f,writing:false},closed:false,locationReady:()=>true,chooseApplianceMode:draft.chooseApplianceMode,touch:draft.touch,flowOff(){},render(){},requestAnimationFrame:fn=>{frame=fn;},mount:{querySelector:()=>({scrollIntoView(){assert.equal(visible,true);scrolled=true;}})}});
  open('recommend');visible=true;frame?.();assert.equal(scrolled,true);
 });
 test('이전 영역의 응답 버튼은 새 영역에 기존 가전 유지 요청을 보내지 않는다',async()=>{
@@ -119,5 +121,8 @@ test('추천 사유·분류·순위가 잘못된 행은 렌더 예외 대신 재
 });
 
 function responseHandler(env){const s=fs.readFileSync(new URL('../../apps/web/js/wallrun.js',import.meta.url),'utf8'),a=s.indexOf('    applyResponse:')+'    applyResponse:'.length,b=s.indexOf('\n    planningRequest:',a);return vm.runInNewContext(`(${s.slice(a,b).trim().replace(/,$/,'')})`,env);}
-test('catalog response waits until the mine pane is visible before scrolling to actual representative cards',()=>{const f=fresh();let frame,visible=false,scrolls=0;const e={st:{flow:f,writing:false},closed:false,applyCatalogResponse:()=>({changed:[],kept:[],actions:['catalog']}),flowH:{},recommendationKey:()=>'',ctx:{},render(){},planReady:()=>false,requestAnimationFrame:fn=>{frame=fn;},mount:{querySelector:selector=>selector==='[data-hd-top]'?{scrollIntoView(){assert.equal(visible,true);scrolls++;}}:null}};if(fs.readFileSync(new URL('../../apps/web/js/wallrun.js',import.meta.url),'utf8').includes('const focusAppliances ='))e.focusAppliances=actual('wallrun','focusAppliances',e);responseHandler(e)({intent:'lookup',catalog_result:{}},0);assert.equal(scrolls,0);visible=true;frame();assert.equal(scrolls,1);});
-test('recommendation list button focuses representative cards rather than section setup',()=>{const f=fresh();let chosen;const e={st:{flow:f,writing:false},closed:false,locationReady:()=>true,chooseApplianceMode:draft.chooseApplianceMode,touch:draft.touch,flowOff(){},render(){},mount:{querySelector:selector=>({scrollIntoView(){chosen=selector;}})}};if(fs.readFileSync(new URL('../../apps/web/js/wallrun.js',import.meta.url),'utf8').includes('const focusAppliances ='))e.focusAppliances=actual('wallrun','focusAppliances',e);actual('wallrun','openAppliances',e)('recommend');assert.equal(chosen,'[data-hd-top]');});
+test('catalog response waits until the mine pane is visible before scrolling to actual representative cards',()=>{const f=fresh();let frame,visible=false,scrolls=0;const e={st:{flow:f,writing:false},closed:false,applyCatalogResponse:()=>({changed:[],kept:[],actions:['catalog']}),flowH:{},recommendationKey:()=>'',ctx:{},render(){},planReady:()=>false,requestAnimationFrame:fn=>{frame=fn;},mount:{querySelector:selector=>selector==='[data-hd-top]'?{scrollIntoView(){assert.equal(visible,true);scrolls++;}}:null}};e.focusAppliances=actual('wallrun','focusAppliances',e);responseHandler(e)({intent:'lookup',catalog_result:{}},0);assert.equal(scrolls,0);visible=true;frame();assert.equal(scrolls,1);});
+test('recommendation list button focuses representative cards rather than section setup',()=>{const f=fresh();let chosen;const e={st:{flow:f,writing:false},closed:false,locationReady:()=>true,chooseApplianceMode:draft.chooseApplianceMode,touch:draft.touch,flowOff(){},render(){},mount:{querySelector:selector=>({scrollIntoView(){chosen=selector;}})}};e.focusAppliances=actual('wallrun','focusAppliances',e);actualOpen(e)('recommend');assert.equal(chosen,'[data-hd-top]');});
+
+
+test('queued recommendation scrolling cannot move the panel after a region switch',()=>{const f=fresh();let frame,scrolled=false;const e={st:{flow:f},closed:false,requestAnimationFrame:fn=>{frame=fn;},mount:{querySelector:()=>({scrollIntoView(){scrolled=true;}})}};actual('wallrun','focusAppliances',e)();selectDesignZone(f,living);frame();assert.equal(scrolled,false);});
