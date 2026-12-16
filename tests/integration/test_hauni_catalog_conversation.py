@@ -1,0 +1,122 @@
+"""Full-catalog design conversation: API contracts and non-mutating lookup."""
+import copy
+import shutil
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+
+from api import main
+from core.service import Catalog, Service
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+@pytest.fixture
+def conversation(tmp_path, monkeypatch):
+    from core import ai_design
+    monkeypatch.setattr(ai_design, "pick_provider", lambda: None)
+    catalog = Catalog([ROOT / "data/catalog/products.json"], ROOT / "data/catalog/lineup.json")
+    service = Service(storage=tmp_path, catalog=catalog)
+    pid = service.db.next_id("p")
+    room = service.pdir(pid) / "scan/room.json"
+    room.parent.mkdir(parents=True)
+    shutil.copyfile(ROOT / "data/samples/apt_living_kitchen.room.json", room)
+    scan = {"source": "ugscan_roomplan_usdz", "scanned_by": "customer", "room_json": str(room.relative_to(service.root))}
+    service.db.put("project", pid, service._new_project(pid, "하우니 대화 회귀", scan, None))
+    for zid, purpose, name in (("qa-k", "kitchen", "우리 주방"), ("qa-l", "living", "거실")):
+        service.db.put("zone", zid, {"zone_id": zid, "project_id": pid, "name": name, "purpose": purpose,
+                                    "polygon_m": [[0, 0], [2, 0], [2, 2], [0, 2]], "wall_ids": [], "style_tags": {}}, parent=pid)
+    main.app.dependency_overrides[main.get_service] = lambda: service
+    try:
+        with TestClient(main.app) as client:
+            yield client, service, pid
+    finally:
+        main.app.dependency_overrides.clear()
+
+
+def draft(**changes):
+    return {"area_first": True, "zone_id": "qa-k", "scope": "kitchen", "skus": ["DEE6BGE"],
+            "existing": 1, "categories": ["dishwasher"], "appliance_mode": "recommend",
+            "needs": {"wanted": ["dishwasher"], "owned": ["refrigerator"], "budget_krw": 800000,
+                      "budget_scope": "total", "sort": "price_asc", "prefs": {}, "caps": {}}, **changes}
+
+
+def assist(conversation, prompt, state=None):
+    client, service, pid = conversation
+    before = copy.deepcopy(service.get_project(pid))
+    response = client.post(f"/api/projects/{pid}/assist", json={"prompt": prompt, "design": state or draft()})
+    assert response.status_code == 200, response.text
+    after = service.get_project(pid)
+    assert after["scene_state"].get("placements") == before["scene_state"].get("placements")
+    return response.json()
+
+
+@pytest.mark.parametrize("prompt,category", [("정수기 보여줘", "water_purifier"),
+                                             ("거실 TV 보여줘", "tv"), ("건조기 추천해 줘", "dryer")])
+def test_full_catalog_products_are_visible_in_kitchen_without_placing(conversation, prompt, category):
+    got = assist(conversation, prompt, draft(needs=None))
+    assert got["catalog_result"]["recommendations"]
+    assert any(row["category"] == category for row in got["catalog_result"]["recommendations"])
+    assert not got["patch"].get("skus")
+    assert "어떤 가전을 쓰실래요" not in got["message"]
+
+
+@pytest.mark.parametrize("sku", ["WU923ACB", "X321GB3S", "DUE6BG"])
+def test_exact_model_lookup_ignores_current_category_budget_and_room(conversation, sku):
+    got = assist(conversation, f"{sku.lower()} 보고 싶어", draft(zone_id="qa-l", scope="space"))
+    assert got["intent"] == "lookup"
+    assert got["patch"] == {}
+    assert got["catalog_result"]["recommendations"][0]["sku"] == sku
+
+
+def test_hypothetical_budget_is_not_a_draft_or_home_update(conversation):
+    client, service, pid = conversation
+    before = copy.deepcopy(service.get_project(pid))
+    got = assist(conversation, "300만 원이면 어떤 조합이 가능해? 비교만 하고 현재 예산은 바꾸지 마.")
+    assert got["intent"] == "hypothetical"
+    assert got["patch"] == {}
+    assert got["candidate_needs"]["budget_krw"] == 3000000
+    assert got["catalog_result"]["recommendations"]
+    assert service.get_project(pid) == before
+
+
+def test_chat_and_manual_conditions_share_order_prices_and_quantities(conversation):
+    client, _, pid = conversation
+    got = assist(conversation, "정수기만 볼게. 예산도 80만 원으로 바꿔줘.")
+    needs = got["patch"]["needs"]
+    response = client.post(f"/api/projects/{pid}/assembly/recommendations", json={"scope": "kitchen", "zone_id": "qa-k", "needs": needs})
+    # Both the panel and chat must use the existing recommendation endpoint.
+    assert response.status_code == 200, response.text
+    manual = response.json()
+    assert manual["groups"] == got["catalog_result"]["groups"]
+    assert manual["recommendations"] == got["catalog_result"]["recommendations"]
+
+
+def test_unregistered_model_is_a_lookup_miss_not_a_layout_prompt(conversation):
+    got = assist(conversation, "ZZQ9876XYZ 모델 보고 싶어")
+    assert got["patch"] == {}
+    assert not got["catalog_result"]["recommendations"]
+    assert got["catalog_result"]["empty"]["reason"] == "unregistered_model"
+    assert "미등록" in got["message"]
+
+
+def test_full_needs_schema_round_trips_without_four_category_limit(conversation):
+    client, _, pid = conversation
+    needs = {"wanted": ["water_purifier", "dryer", "tv", "washer", "air_purifier"],
+             "owned": [], "excluded": ["kimchi_refrigerator"], "query": None,
+             "quantities": {"water_purifier": 2}, "unit_caps": {"water_purifier": 700000},
+             "dimensions": {"water_purifier": [{"kind": "body", "axis": "w", "max_mm": 350}]},
+             "prefs": {"strict": []}, "sort": "size_asc", "caps": {}}
+    got = client.post(f"/api/projects/{pid}/assist", json={"prompt": "싼 순으로 보여줘", "design": draft(needs=needs, categories=needs["wanted"])})
+    assert got.status_code == 200, got.text
+    assert got.json()["patch"]["needs"]["quantities"] == {"water_purifier": 2}
+
+
+def test_catalog_metadata_labels_are_shared_with_design(conversation):
+    client, _, _ = conversation
+    response = client.get("/api/catalog?q=WU923ACB")
+    assert response.status_code == 200
+    assert response.json()[0]["sku"] == "WU923ACB"
+    assert response.json()[0]["category_label"] == "정수기"
+
