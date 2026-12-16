@@ -2645,7 +2645,7 @@ export function makeViewer(el, handlers = {}) {
       products.traverse((o) => { if (o.userData.cab && o.userData.cabCfg) setAddonView(o, addonView); });
       wakeAt = performance.now() + 500;
     },
-    rigSweepStateKey() { return actualRigSweepStateKey(rigs, openingDoors.group); },
+    rigSweepStateKey() { return actualRigSweepStateKey(rigs, openingDoors.group, [products, model]); },
     /** 실제 리그 복제본의 개폐 간섭 후보. 현재 화면·목표 상태와 공식 설치 판정은 바꾸지 않는다. */
     inspectRigSweep(id, options = {}) {
       const r = rigs.get(id);
