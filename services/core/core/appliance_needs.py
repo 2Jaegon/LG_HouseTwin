@@ -91,7 +91,8 @@ _MODEL = re.compile(r"(?<![A-Za-z0-9])([A-Za-z]{1,8}[0-9][A-Za-z0-9]*(?:[-.][A-Z
 
 
 def _mentions_and_tails(t, products=()):
-    mentions = category_mentions(t, products)
+    mentions = [(start, end, cat) for start, end, cat in category_mentions(t, products)
+                if not re.match(r"(?:장|수납장|선반)", t[end:])]
     result = []
     for i, (start, end, cat) in enumerate(mentions):
         stop = _END.search(t, end)
@@ -222,7 +223,7 @@ def read_needs(text: str, products=()) -> dict:
 def conversation_intent(text: str, read: dict) -> str:
     """검색 조건 변경과 조회/가정은 선택·저장과 별개다. 명확한 규칙은 AI 결과보다 우선한다."""
     t = text or ""
-    if re.search(r"비교만|바꾸지\s*마|변경하지\s*마|저장하지|추가하면|늘리면|줄이면|바꾸면|(?:원|만원)\s*이면", t):
+    if re.search(r"비교만|(?:예산|설계|초안|조건).{0,8}(?:바꾸지|변경하지)\s*마|저장하지|추가하면|늘리면|줄이면|바꾸면|올리면|낮추면|(?:원|만원)\s*(?:정도|쯤)?(?:이|라)면", t):
         return "hypothetical"
     if _SELECT.search(t) or read.get("query") and re.search(r"추가(?:해|할게)|담아|담을게|선택할게|넣어", t):
         return "select"

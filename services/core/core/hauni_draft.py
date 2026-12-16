@@ -69,7 +69,7 @@ def read_patch(text: str) -> dict:
     scope = _first(t, {"wall": WALL, "kitchen": KITCHEN})
     if scope:
         patch["scope"] = scope
-    cats = categories_named(t)
+    cats = read_needs(t)["buy"]
     if cats:
         patch["categories"] = cats
     skus = SKU.findall(t.upper())
@@ -158,7 +158,7 @@ def read_design_turn(text: str, draft: dict | None = None, reader=None, *, produ
     is_catalog = bool(said["buy"] or said["drop"] or said.get("query") or said.get("sort") or
                       said.get("budget_krw") or said.get("caps") or said.get("clear_budget"))
     if is_catalog and intent in ("lookup", "compare", "hypothetical"):
-        candidate = merge_needs(d.get("needs"), {**said, "replace": bool(said["buy"])})
+        candidate = merge_needs(d.get("needs"), {**said, "replace": bool(said["buy"]) if intent == "lookup" else said.get("replace", False)})
         if said.get("query"):
             # 정확 모델 조회는 현재 찾는 품목/예산 때문에 숨기지 않는다.
             candidate = {"wanted": said["buy"], "owned": [], "query": said["query"], "prefs": {}, "caps": {}}
