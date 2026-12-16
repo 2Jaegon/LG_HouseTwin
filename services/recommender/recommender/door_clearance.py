@@ -186,3 +186,84 @@ def wall_solid_obstacles(room, hidden_walls=(), hidden_openings=()) -> list[dict
                     (s0, -thickness/2), (s1, -thickness/2), (s1, thickness/2), (s0, thickness/2))]
                 out.append({"id": wid, "label": "벽", "poly": poly, "y0": y0, "y1": y1})
     return out
+
+
+def dishwasher_installation_checks(product, cab: dict, rule: dict | None, context: dict | None = None) -> list[dict]:
+    """DE 저상 가이드의 다리·내고를 검사하고 미확인 시공은 별도 site로 남긴다.
+
+    기존 legacy judge가 반환 checks를 합치면 된다. 사진 rig 각도는 쓰지 않는다.
+    context의 toe/leg_lift_mm는 현재 설계/실측 값이고, hose/fixation/toe_clearance는
+    {confirmed, verified_by:'technician'} 현장 확인이다. 공사 의향은 확인 근거가 아니다.
+    """
+    if (_get(product, "category") != "dishwasher" or not isinstance(rule, dict)
+            or _get(product, "sku") not in (rule.get("applies_to") or [])):
+        return []
+    policy = rule.get("dishwasher_site")
+    if not isinstance(policy, dict) or not _source(policy.get("guide_source")):
+        return []
+    from .cabinet import interior
+    ctx, parts, inside = context or {}, cab.get("parts") or {}, interior(cab)
+    guide = policy["guide_source"]
+    manual = policy.get("manual_source")
+    toe_ctx = ctx.get("toe") if isinstance(ctx.get("toe"), dict) else None
+    toe = toe_ctx.get("h") if toe_ctx is not None else parts.get("toe_kick")
+    recess = toe_ctx.get("recess") if toe_ctx is not None else parts.get("toe_recess")
+    height, depth = inside.get("h"), inside.get("d")
+    nominal, maximum = policy["nominal_toe_mm"], policy["max_toe_mm"]
+    base, leg_max = policy["base_height_mm"], policy["leg_max_mm"]
+    valid_toe = _num(toe) and toe >= 0
+    in_scope = valid_toe and toe <= maximum
+    required_lift = max(0, toe-nominal) if in_scope else None
+    required_height = base+required_lift if required_lift is not None else None
+    out = []
+
+    def emit(code, label, status, need, have, detail, source=None):
+        out.append({"code": code, "label": label, "status": status, "need_mm": need,
+                    "have_mm": have, "source": source or guide, "detail": detail})
+
+    emit("dw_toe_height", "저상 걸레받이 높이", "ok" if in_scope and toe <= nominal else "check", maximum,
+         toe if valid_toe else None,
+         "저상 가이드 범위 안이에요. 실제 문·걸레받이 경로는 별도로 확인해요" if in_scope else
+         "걸레받이 높이가 없거나 DE 저상 가이드(120mm 이하) 범위 밖이에요. 시공 조건을 다시 확인해요")
+    room_status = "check" if required_height is None or not _num(height) else "blocked" if height+1e-6 < required_height else "ok"
+    emit("dw_leg_height", "다리 조절 후 필요한 장 내고", room_status, required_height,
+         height if _num(height) else None,
+         "걸레받이 높이만큼 다리를 올릴 장 내고가 부족해요" if room_status == "blocked" else
+         "100mm 초과 걸레받이는 초과량만큼 다리를 올려요. 120mm이면 다리20mm·장 내고835mm 이상이에요")
+    actual_lift = ctx.get("leg_lift_mm")
+    actual_valid = _num(actual_lift) and actual_lift >= 0
+    if required_lift is None or (not actual_valid and required_lift > 0):
+        lift_status = "check"
+    elif actual_valid and (actual_lift+1e-6 < required_lift or actual_lift > leg_max
+                          or (_num(height) and base+actual_lift > height+1e-6)):
+        lift_status = "blocked"
+    else:
+        lift_status = "ok"
+    emit("dw_leg_adjustment", "실제 다리 올림", lift_status, required_lift,
+         actual_lift if actual_valid else None,
+         "공간에 여유가 있다는 이유만으로 실제 다리 조절이 끝난 것으로 보지 않아요. 다리는 본체 치수와 별개예요")
+    standard = policy.get("manual_standard_opening_mm") or {}
+    known = all(_num(inside.get(a)) for a in standard)
+    within = known and all(inside[a] >= bounds.get("min", 0) and (bounds.get("max") is None or inside[a] <= bounds["max"]) for a,bounds in standard.items())
+    emit("dw_manual_standard", "정확 모델 설명서의 표준 설치 공간", "ok" if within else "check", None, None,
+         "정확 설명서의 표준 설치 공간 안이에요" if within else
+         "정확 설명서의 표준 범위와 계열 가이드의 대체시공 범위가 달라요. 대체시공 승인·현재 설치 조건을 확인해요", manual)
+
+    def confirmed(key):
+        row = ctx.get(key)
+        if isinstance(row, dict) and row.get("verified_by") == "technician":
+            return row.get("confirmed")
+        return None
+
+    toe_ok = confirmed("toe_clearance")
+    emit("dw_toe_recess", "걸레받이 후퇴량·문 경로", "blocked" if toe_ok is False else "ok" if toe_ok is True else "site", None,
+         recess if _num(recess) and recess >= 0 else None,
+         "저상 일반/높이조절 도면과 실제 문·걸레받이 경로를 확인해요. 다른 모델의 후퇴량 기준을 복사하지 않아요")
+    hose_ok = confirmed("hose")
+    hose_status = "blocked" if hose_ok is False else "check" if _num(depth) and depth < 600 else "ok" if hose_ok is True else "site"
+    emit("dw_hose_space", "급·배수 호스 눌림·연결", hose_status, 600, depth if _num(depth) else None,
+         "600mm는 표준 권장 깊이예요. 567~600mm는 호스 눌림 확인, 더 얕은 가이드 대안은 전면 돌출·사전 동의와 정확 모델 시공 확인이 필요해요")
+    fixation = confirmed("fixation")
+    emit("dw_fixation", "측면·상판 고정 시공", "blocked" if fixation is False else "ok" if fixation is True else "site", None, None,
+         "고정할 측판이 보여도 실제 나사 고정·상판 지지 가능 여부는 현장에서 확인해요", manual)
+    return out

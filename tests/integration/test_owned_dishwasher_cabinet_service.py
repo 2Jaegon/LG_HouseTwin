@@ -1,7 +1,7 @@
 """Actual CabinetMixin rule dispatch and scene front geometry, no stored house changes."""
-from types import SimpleNamespace
 import json
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 from core.models import Product
