@@ -337,5 +337,12 @@ def rank_appliances(products, context, walls, needs=None) -> dict:
         groups.append({"category": c, "label": labels.get(c, CAT_KO.get(c, c)), "requested": c in wanted, "owned": c in owned,
                        "skus": [r["sku"] for r in found],
                        "empty": None if found else _empty(c, stats, needs, available, labels.get(c))})
+    if budget and scope == "total" and combination.get("minimum_total_krw") is not None:
+        for group in groups:
+            if group["requested"] and not group["skus"]:
+                minimum = combination["minimum_total_krw"]
+                group["empty"] = {"code": "total_budget", "why": f"합산 예산 {_man(budget)} 안의 조합이 없어요 (최소 합계 {_won(minimum)})",
+                    "adjust": [f"총 예산을 {_man(minimum)} 이상으로 검토하거나 수량·품목을 조정해 주세요"],
+                    "deficit_krw": combination["deficit_krw"]}
     return {"groups": groups, "rows": rows, "budget_question": question, "combination": combination,
             "query_status": ("found" if products else "unregistered") if needs.get("query") else None}
