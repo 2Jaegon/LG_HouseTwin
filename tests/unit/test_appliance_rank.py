@@ -166,3 +166,15 @@ def test_exact_sku_priority_is_preserved_with_explicit_price_order():
     products=[P('GROUP77','dryer','건조기',900_000),P('GROUP77B','dryer','건조기',300_000)]
     out=rank_appliances(products,{},[],{'query':' group 77 ','sort':'price_asc'})
     assert out['groups'][0]['skus'][0]=='GROUP77'
+
+
+def test_explicit_sort_precedes_sale_status_for_information_lookup():
+    scenarios=[('price_asc',300_000,400),('price_desc',1_500_000,900),('size_asc',300_000,400),('size_desc',1_500_000,900)]
+    for sort,price,width in scenarios:
+        retired=P('RETIRED','dryer','단종 건조기',price,w=width).model_copy(update={'sale_status':'DISCONTINUED'})
+        active=P('ACTIVE','dryer','현재 건조기',900_000,w=600)
+        out=rank_appliances([active,retired],{},[],{'wanted':['dryer'],'sort':sort})
+        assert out['groups'][0]['skus']==['RETIRED','ACTIVE'], sort
+        assert out['rows']['RETIRED']['capabilities']['purchase'] is False
+    default=rank_appliances([retired,active],{},[],{'wanted':['dryer']})
+    assert default['groups'][0]['skus'][0]=='ACTIVE'
