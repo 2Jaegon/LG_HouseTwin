@@ -164,8 +164,7 @@ export async function makeHome({ scan, plan, extra = null, open, fold = false })
   }
   const pid = p.project_id;
   // ---- 3D 화면을 밑에 먼저 열어 받고 그려 둔다 ----
-  go("draw");
-  shown = Math.max(shown, segs.draw[0]); // 읽기·짓기는 실제로 끝났다
+  go("draw"); // 목표만 올린다. 보이는 값을 한 번에 옮기면 퍼센트와 그림이 뚝 건너뛴다 (stepGauge가 시간에 맞춰 따라간다)
   waitScene(pid).then(() => (drawn = true));
   // 뒤로 가기 등으로 이 집을 떠나면 덮은 화면도 같이 치운다
   let leave;

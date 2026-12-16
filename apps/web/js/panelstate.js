@@ -28,6 +28,8 @@ function details(root) {
   return result;
 }
 export function capturePanelState(root,memory={}) {
+  // 만드는 중 화면(makeflow.js)에 가려진 편집기는 사람이 만질 수 없다. 여기서 위치를 재면 그때마다 레이아웃을 새로 계산해 그 화면이 멈춘다
+  if (root?.closest?.('[inert]')) return null;
   memory.details ||= new Map();
   details(root).forEach(({key,element})=>memory.details.set(key,element.open));
   const active=(root.ownerDocument || globalThis.document)?.activeElement;
@@ -36,9 +38,11 @@ export function capturePanelState(root,memory={}) {
   const flows=nodes(root,'.pfl');const one=root.querySelector?.('.pfl');if(one&&!flows.includes(one))flows.push(one);
   const containers=[{element:root,key:null},...nodes(root,'[data-panel-scroll]').map(element=>({element,key:locator(root,element)})),...flows.filter(element=>!element.hasAttribute?.('data-panel-scroll')).map(element=>({element,key:{selector:'.pfl',index:0}}))];
   const scroll=containers.filter(({element})=>Number.isFinite(element.scrollTop)).map(({element,key})=>{
-    const rect=element.getBoundingClientRect?.(),visible=el=>{const r=el?.getBoundingClientRect?.();return r&&rect&&r.bottom>rect.top&&r.top<rect.bottom;};
-    const choices=[...nodes(element,'input, select, button, summary'),...nodes(element,'[data-pf-card]')].filter(visible).sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top);
-    const anchor=visible(focused)?focused:choices.find(el=>el.getBoundingClientRect().top>=rect.top)||choices[0];
+    // 화면 밖이라 그리지 않는 카드(content-visibility) 속은 재지 않는다. 재면 그 카드를 하나하나 다시 계산해 몇 초씩 멈춘다
+    const rects=new Map(),box=el=>{if(!rects.has(el))rects.set(el,el.getBoundingClientRect());return rects.get(el);};
+    const rect=element.getBoundingClientRect?.(),visible=el=>{if(!el?.getBoundingClientRect||el.checkVisibility?.({contentVisibilityAuto:true})===false)return false;const r=box(el);return r&&rect&&r.bottom>rect.top&&r.top<rect.bottom;};
+    const choices=[...nodes(element,'input, select, button, summary'),...nodes(element,'[data-pf-card]')].filter(visible).sort((a,b)=>box(a).top-box(b).top);
+    const anchor=visible(focused)?focused:choices.find(el=>box(el).top>=rect.top)||choices[0];
     return {key,top:element.scrollTop,left:element.scrollLeft || 0,anchor:locator(root,anchor),offset:anchor&&rect?anchor.getBoundingClientRect().top-rect.top:null};
   });
   return {scroll,focus,details:new Map(memory.details)};

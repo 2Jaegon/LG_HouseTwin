@@ -25,7 +25,7 @@ import { GTAOPass } from "three/addons/postprocessing/GTAOPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { clone as cloneSkinned } from "three/addons/utils/SkeletonUtils.js";
 import { toast } from "./core.js";
-import { announceScene } from "./sceneready.js";
+import { announceScene, shaderGate } from "./sceneready.js";
 import { WALK_SPEED, pathLength, poseAt, smoothPath, tourClock } from "./walker.js";
 import { makeWifiLayer, textSprite } from "./wifi/heat3d.js";
 import { buildCabinet, leafMesh, cabOf, setAddonView } from "./cabinet3d.js";
@@ -45,7 +45,7 @@ import { inspectRigSweep as inspectClonedRigSweep, rigSweepStateKey as actualRig
 import { ensureF2, f2Of } from "./furniture2.js";
 import { createF2Controller, f2Parts } from "./rigs/furniture2.js";
 import { sunLevels } from "./sunlight.js";
-import { quietSkip } from "./framegate.js";
+import { coveredSkip, quietSkip } from "./framegate.js";
 import { createEdgePan, perspectiveWorldPerPixel } from "./edgepan.js";
 import { createVisibleFloorOrigin } from "./previeworigin.js";
 import { longPress } from "./boxselect.js";
@@ -201,6 +201,7 @@ export const modelReady = (sku) => loadModel(sku).catch(() => false);
 
 export function makeViewer(el, handlers = {}) {
   const renderer = new THREE.WebGLRenderer({ antialias: true });
+  const shaders = shaderGate();
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; // OutputPass가 마지막에 한 번 적용
@@ -876,6 +877,8 @@ export function makeViewer(el, handlers = {}) {
     myGloss.forEach((m) => { if (!m.envMap) m.needsUpdate = true; m.envMap = roomEnv.texture; });
   };
   const renderFrame = (now, dtMs) => {
+    if (shaders.busy) return; // 셰이더를 따로 만드는 중. 끝나면 invalidateOcclusion으로 한 장 그린다
+    if (coveredSkip(!!el.closest("[inert]"), now, drawnAt)) return;
     if (occlusionDirty) {
       occlusionDirty = false; occlusionFrames += 1; drawnAt = now; fullRun = 0;
       renderer.shadowMap.needsUpdate = true;
@@ -2230,12 +2233,13 @@ export function makeViewer(el, handlers = {}) {
         }, (id) => objectCats[id], (id) => objectColors[id], (id) => objectPartColors[id], (id) => objectLooks[id]);
         syncRoomVisibility(model);
         scene.add(model);
+        shaders.prepare(renderer, scene, cam).then(() => alive && invalidateOcclusion()); // 처음 그릴 때 셰이더 만들기로 화면이 멈추지 않게
         new THREE.Box3().setFromObject(model).getCenter(center);
         if (!framed) { frame(keepCam); framed = true; }
         applySun();
         invalidateOcclusion();
         if (flagLast[0]) { flagged = null; api.flagWall(...flagLast); }
-        announceScene(url, true, () => assetsLoading); // 만드는 중 화면이 3D가 다 그려지길 기다린다
+        announceScene(url, true, () => assetsLoading || shaders.busy); // 만드는 중 화면이 3D가 다 그려지길 기다린다
       }, undefined, () => { if (!alive || generation !== sceneLoadGeneration) return; announceScene(url, false); toast("3D 파일을 불러오지 못했습니다", true); });
     },
     /** 서버 GLB를 기다리지 않고 치운 스캔 가구·벽을 숨긴다. 새 GLB와 늦게 온 가구에도 같은 상태를 적용한다. */
