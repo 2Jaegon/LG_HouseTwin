@@ -1322,9 +1322,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 100,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -1334,7 +1334,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 595 x 1,488 x 585: 제품 페이지 스펙 표",
-        "121병, 2존(상/하)"
+        "121병, 2존(상/하)",
+        "설치 기준 재확인(2026-12-16): https://gscs-b2c.lge.com/open/downloadFile?fileId=wm0VqoOms6F1Fd1nZEBQ / 공식 모델별 설명서 연결, 19,21,23쪽"
       ],
       "options": {
         "doors": "1도어",
@@ -1381,9 +1382,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 100,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -1393,7 +1394,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 595 x 1,488 x 585: 제품 페이지 스펙 표",
-        "121병, 2존(상/하), 다중 글라스 도어"
+        "121병, 2존(상/하), 다중 글라스 도어",
+        "설치 기준 재확인(2026-12-16): https://gscs-b2c.lge.com/open/downloadFile?fileId=wm0VqoOms6F1Fd1nZEBQ / 공식 모델별 설명서 연결, 19,21,23쪽"
       ],
       "options": {
         "doors": "1도어",
@@ -1500,7 +1502,7 @@
       },
       "clearance_mm": {
         "side": 100,
-        "top": null,
+        "top": 100,
         "back": 100
       },
       "door_swing_mm": null,
@@ -1512,7 +1514,8 @@
       "spec_notes": [
         "크기 (WxHxD) 282 x 497 x 534: 제품 페이지 스펙 표",
         "8병, 싱글존",
-        "설치 기준 재확인(2026-12-16): https://gscs-b2c.lge.com/open/downloadFile?fileId=18Xkpq8KgLZ281M3cffTw / 18쪽 제품 설치하기; exactSKU 매뉴얼API 연결"
+        "설치 기준 재확인(2026-12-16): https://gscs-b2c.lge.com/open/downloadFile?fileId=18Xkpq8KgLZ281M3cffTw / 18쪽 제품 설치하기; exactSKU 매뉴얼API 연결",
+        "설치 기준 재확인(2026-12-16): https://gscs-b2c.lge.com/open/downloadFile?fileId=18Xkpq8KgLZ281M3cffTw / 공식 모델별 설명서 연결, 18,21,22쪽"
       ],
       "options": {
         "doors": "1도어",
@@ -68363,7 +68366,7 @@
       },
       "clearance_mm": {
         "side": 100,
-        "top": null,
+        "top": 100,
         "back": 100
       },
       "door_swing_mm": null,
@@ -68376,7 +68379,8 @@
         "크기 (WxHxD) 282 x 497 x 534: 전달받은 모델 묶음(LG-HANDOFF-01)에 적힌 LGE.COM 스펙 기록",
         "이름·판매 상태·가격·옵션: LGE.COM 제품 페이지와 스펙 표",
         "종류·설치 방식: 색만 다른 같은 제품군 모델 W0082GLE과 같게",
-        "설치 기준 재확인(2026-12-16): https://gscs-b2c.lge.com/open/downloadFile?fileId=18Xkpq8KgLZ281M3cffTw / 18쪽 제품 설치하기; exactSKU 매뉴얼API 연결"
+        "설치 기준 재확인(2026-12-16): https://gscs-b2c.lge.com/open/downloadFile?fileId=18Xkpq8KgLZ281M3cffTw / 18쪽 제품 설치하기; exactSKU 매뉴얼API 연결",
+        "설치 기준 재확인(2026-12-16): https://gscs-b2c.lge.com/open/downloadFile?fileId=18Xkpq8KgLZ281M3cffTw / 공식 모델별 설명서 연결, 18,21,22쪽"
       ],
       "options": {
         "doors": "1도어",
@@ -68424,7 +68428,7 @@
       },
       "clearance_mm": {
         "side": 100,
-        "top": null,
+        "top": 100,
         "back": 100
       },
       "door_swing_mm": null,
@@ -68437,7 +68441,8 @@
         "크기 (WxHxD) 282 x 497 x 534: 전달받은 모델 묶음(LG-HANDOFF-01)에 적힌 LGE.COM 스펙 기록",
         "이름·판매 상태·가격·옵션: LGE.COM 제품 페이지와 스펙 표",
         "종류·설치 방식: 색만 다른 같은 제품군 모델 W0082GLE과 같게",
-        "설치 기준 재확인(2026-12-16): https://gscs-b2c.lge.com/open/downloadFile?fileId=18Xkpq8KgLZ281M3cffTw / 18쪽 제품 설치하기; exactSKU 매뉴얼API 연결"
+        "설치 기준 재확인(2026-12-16): https://gscs-b2c.lge.com/open/downloadFile?fileId=18Xkpq8KgLZ281M3cffTw / 18쪽 제품 설치하기; exactSKU 매뉴얼API 연결",
+        "설치 기준 재확인(2026-12-16): https://gscs-b2c.lge.com/open/downloadFile?fileId=18Xkpq8KgLZ281M3cffTw / 공식 모델별 설명서 연결, 18,21,22쪽"
       ],
       "options": {
         "doors": "1도어",
@@ -68485,7 +68490,7 @@
       },
       "clearance_mm": {
         "side": 100,
-        "top": null,
+        "top": 100,
         "back": 100
       },
       "door_swing_mm": null,
@@ -68498,7 +68503,8 @@
         "크기 (WxHxD) 282 x 497 x 534: 전달받은 모델 묶음(LG-HANDOFF-01)에 적힌 LGE.COM 스펙 기록",
         "이름·판매 상태·가격·옵션: LGE.COM 제품 페이지와 스펙 표",
         "종류·설치 방식: 색만 다른 같은 제품군 모델 W0082GLE과 같게",
-        "설치 기준 재확인(2026-12-16): https://gscs-b2c.lge.com/open/downloadFile?fileId=18Xkpq8KgLZ281M3cffTw / 18쪽 제품 설치하기; exactSKU 매뉴얼API 연결"
+        "설치 기준 재확인(2026-12-16): https://gscs-b2c.lge.com/open/downloadFile?fileId=18Xkpq8KgLZ281M3cffTw / 18쪽 제품 설치하기; exactSKU 매뉴얼API 연결",
+        "설치 기준 재확인(2026-12-16): https://gscs-b2c.lge.com/open/downloadFile?fileId=18Xkpq8KgLZ281M3cffTw / 공식 모델별 설명서 연결, 18,21,22쪽"
       ],
       "options": {
         "doors": "1도어",
@@ -68546,7 +68552,7 @@
       },
       "clearance_mm": {
         "side": 100,
-        "top": null,
+        "top": 100,
         "back": 100
       },
       "door_swing_mm": null,
@@ -68559,7 +68565,8 @@
         "크기 (WxHxD) 282 x 497 x 534: 전달받은 모델 묶음(LG-HANDOFF-01)에 적힌 LGE.COM 스펙 기록",
         "이름·판매 상태·가격·옵션: LGE.COM 제품 페이지와 스펙 표",
         "종류·설치 방식: 색만 다른 같은 제품군 모델 W0082GLE과 같게",
-        "설치 기준 재확인(2026-12-16): https://gscs-b2c.lge.com/open/downloadFile?fileId=18Xkpq8KgLZ281M3cffTw / 18쪽 제품 설치하기; exactSKU 매뉴얼API 연결"
+        "설치 기준 재확인(2026-12-16): https://gscs-b2c.lge.com/open/downloadFile?fileId=18Xkpq8KgLZ281M3cffTw / 18쪽 제품 설치하기; exactSKU 매뉴얼API 연결",
+        "설치 기준 재확인(2026-12-16): https://gscs-b2c.lge.com/open/downloadFile?fileId=18Xkpq8KgLZ281M3cffTw / 공식 모델별 설명서 연결, 18,21,22쪽"
       ],
       "options": {
         "doors": "1도어",

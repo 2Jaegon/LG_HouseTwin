@@ -127,12 +127,26 @@ def evaluate_appliance_site(sku: str, *, base_m=None, clearance_mm: dict | None 
             # 성능 권장거리는 충돌·제조사 필수 이격과 별개이며, 장과 벽의 구분도 보존한다.
             emit("recommended_wall_distance", "pending", None, wall_distance,
                  f"공기 흐름을 위한 벽 이격 {wall_distance:g} mm 권장 · 실제 흡입·토출 방향 확인", src=src, unit="mm", method="official_review", input_type=None)
-        if guidance.get("support") == "hard_level_floor":
+        if _number(guidance.get("side_distance_mm")):
+            emit("recommended_side_distance", "pending", None, guidance["side_distance_mm"],
+                 f"공기 흐름을 위한 좌우 {guidance['side_distance_mm']:g} mm 권장 · 뒤쪽 거리와 별개", src=src, unit="mm", method="official_review", input_type=None)
+        if guidance.get("support") in ("hard_level_floor", "floor"):
             status = "no_fit" if _number(base_m) and base_m > 1e-7 else "pending"
             emit("floor_support", status, base_m, 0, "단단하고 평평한 바닥에 설치 · 탁자나 물건 위 설치 금지", src=src, method="derived_geometry", input_type=None)
         if guidance.get("outlet_to_ceiling_distance_mm"):
             emit("outlet_to_ceiling", "pending", None, guidance["outlet_to_ceiling_distance_mm"],
                  "토출구부터 천장까지 1,000 mm 권장 · 토출구 높이와 조명·화재감지기 아래 설치 여부 확인", src=src, unit="mm", method="official_review", input_type=None)
+        for field, key, label in (("appliance_distance_mm", "appliance_distance", "TV·오디오 등 가전과 실제 최단 거리"),
+                                  ("light_distance_mm", "light_distance", "조명과 실제 최단 거리"),
+                                  ("strong_light_distance_mm", "strong_light_distance", "강한 조명과 실제 최단 거리")):
+            if _number(guidance.get(field)):
+                minimum(key, guidance[field], label, src=src)
+        if guidance.get("anti_tip_anchor_required"):
+            confirm("anti_tip_anchor", "고정 가능한 벽체와 전도방지 벨트 실제 체결 확인", src)
+        if guidance.get("installation_by_technician"):
+            confirm("technician_installation", "해당 모델의 전문기사 설치 확인", src)
+        if guidance.get("prohibited_above"):
+            confirm("overhead_obstructions_clear", "토출구 위 조명·화재감지기 등 금지 장애물 없음 확인", src)
     else:
         mode = facts.get("mode", "one_body" if kind == "wash_tower" else "standalone")
         if kind == "wash_tower" and mode != "one_body":
