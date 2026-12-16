@@ -5408,6 +5408,7 @@ export async function customer(pid) {
     if (!project || !room) return; // 집을 다 받기 전에 3D를 누른 경우
     pv = planView(svg, room, { selectedWall: wallMove?.id || undefined, zones: [], placements: project.scene_state.placements, hidden: project.scene_state.hidden_objects, hiddenOpenings: project.scene_state.hidden_openings,
       selectedPl: selPl, selectedMany: multi.size >= 2 ? [...multi] : [], selectedObj: selObj, overlay: overlay + diningHintSvg(project.scene_state.kitchen_assembly?.dining_reservation), viewDeg: viewTurnDeg(project, room), edgePx: dims?.available ? DIM_EDGE_PX : undefined, northDeg: simOn("daylight") ? project.site?.north_deg ?? 0 : null, hoodCandidates: hoodCands(), pins: homeInfo?.pins });
+    svg.classList.toggle("wall-pick", !!(wallMove || wallPicking)); // 벽 고르기: 문짝·여는 호를 눌러도 그 문의 벽 (style.css)
     planView2d?.drawn();
     drawDraft();
     pv.layer.insertAdjacentHTML("beforeend", dimChainSvg(pv, room, dims, viewTurnDeg(project, room))); // 도면처럼 네 변 밖 치수줄 (도면으로 만든 집)

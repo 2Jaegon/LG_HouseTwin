@@ -1,6 +1,7 @@
 // 벽 확인 화면(처음 만들기·'벽 수정')에서 문·창 자리를 눌러도 문·창이 아니라 그 벽이 골라지는지.
 // 지예(2026-12-16): 벽 제거·확장할 때 벽이 아니라 문이나 창이 골라져서 불편했다.
 // 문·창은 창·문 모드에서 고치고, 벽을 고르는 곳에서는 문·창 자리를 눌러도 그 벽이다.
+// 지예(12-16, 집도면+스캔): 그려진 문짝·여는 호를 누르면 옆 벽이 빠지거나 아무 일도 없었다. 문짝·호도 그 문의 벽이다.
 //   uv run lgb-api   (다른 창)
 //   node tests/e2e/wall_check_opening.js [http://localhost:8000]
 // 서버의 벽 데이터는 쓰지 않는다: 벽 확인 API 응답을 이 스크립트가 정해 준다.
@@ -18,6 +19,7 @@ const WALLS = {
     { id: "w3", start: [6, 4], end: [0, 4], thickness_m: 0.2, height_m: 2.4 },
     { id: "w4", start: [0, 4], end: [0, 0], thickness_m: 0.2, height_m: 2.4 },
     { id: "w5", start: [3, 0], end: [3, 4], thickness_m: 0.1, height_m: 2.4 },
+    { id: "w6", start: [3, 1.35], end: [6, 1.35], thickness_m: 0.1, height_m: 2.4 }, // 문 경첩 바로 옆 벽
   ],
   openings: [
     { id: "d1", wall_id: "w5", type: "door", offset_m: 1.5, width_m: 0.9, height_m: 2.1, sill_m: 0 },
@@ -48,6 +50,15 @@ const WALLS = {
     check(`${label}: 제거하기에서 문 자리를 누르면 그 벽이 지워진다`, (await cls("w5")).includes("gone"), await cls("w5"));
     await tap(await page.evaluate(() => { const b = document.querySelector('.wc-wall[data-wall="w5"]').getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2]; }));
     check(`${label}: 다시 누르면 벽이 살아난다`, !(await cls("w5")).includes("gone"), await cls("w5"));
+    // 문짝(경첩 쪽)과 여는 호: 화면에 그린 선 위 점
+    const swing = (f) => page.evaluate((f) => { const s = document.querySelector("#wcOpenings .wc-swing"), q = s.getPointAtLength(s.getTotalLength() * f), r = q.matrixTransform(s.getScreenCTM()); return [r.x, r.y]; }, f);
+    for (const [name, f] of [["문짝", 0.15], ["여는 호", 0.7]]) {
+      const p = await swing(f);
+      if (!opts.hasTouch) { await page.mouse.move(...p); check(`${label}: ${name}에 마우스를 올리면 문이 달린 벽이 칠해진다`, (await cls("w5")).includes("hot") && !(await cls("w6")).includes("hot"), `${await cls("w5")} · ${await cls("w6")}`); }
+      await tap(p);
+      check(`${label}: ${name}을 누르면 문이 달린 벽이 지워진다 (옆 벽 아님)`, (await cls("w5")).includes("gone") && !(await cls("w6")).includes("gone"), `${await cls("w5")} · ${await cls("w6")}`);
+      await page.evaluate(() => { for (const w of ["w5", "w6"]) { const l = document.querySelector(`.wc-wall[data-wall="${w}"]`); if (l.classList.contains("gone")) l.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true })); } });
+    }
     await tap(await at("win1"));
     check(`${label}: 제거하기에서 창 자리를 누르면 그 벽이 지워진다`, (await cls("w1")).includes("gone"), await cls("w1"));
     await tap(await at("win1").catch(() => null) || [0, 0]).catch(() => {});

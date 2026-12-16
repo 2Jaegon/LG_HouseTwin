@@ -96,7 +96,7 @@ body:has(.mk, .wc) { overflow: hidden; }
 .wc-wall.low { stroke-opacity: .4; }
 .wc-wall.new { stroke: var(--lg); stroke-opacity: 1; }
 .wc-wall.gone { stroke: var(--lg-active); stroke-opacity: .8; stroke-dasharray: .14 .1; }
-.wc[data-mode="erase"] .wc-wall:hover { stroke: var(--lg-active); stroke-opacity: 1; }
+.wc[data-mode="erase"] .wc-wall.hot { stroke: var(--lg-active); stroke-opacity: 1; }
 /* 벽 선은 도면 좌표(m)로 그려져 브라우저 초점 테두리(5px)가 5 m 굵기의 검은 알약이 된다: 테두리는 끄고 선 색으로 보인다 */
 .wc-wall:focus { outline: none; }
 .wc-wall:focus-visible { stroke: var(--ink); stroke-opacity: 1; }
@@ -120,7 +120,7 @@ body:has(.mk, .wc) { overflow: hidden; }
 /* 확장: 고른 벽·창 (편집기 확장 카드와 같은 내용). 넓은 화면은 오른쪽 위, 폰은 아래 띠 위 */
 .wc-wall.sel { stroke: var(--lg); stroke-opacity: 1; }
 .wc-op.sel { stroke: var(--lg); }
-.wc[data-mode="expand"] .wc-wall:hover { stroke: var(--lg); stroke-opacity: 1; }
+.wc[data-mode="expand"] .wc-wall.hot { stroke: var(--lg); stroke-opacity: 1; }
 .wc-ghost { stroke: var(--lg); stroke-opacity: .55; stroke-dasharray: .12 .08; pointer-events: none; }
 .wc-card { position: absolute; top: 16px; right: 16px; width: 320px; max-height: calc(100% - 32px); overflow-y: auto; overscroll-behavior: contain;
   padding: 14px 16px; background: var(--sheet); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow-float); font-size: var(--t-sm); }
