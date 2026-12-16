@@ -79,3 +79,39 @@ def test_low_furniture_in_front_does_not_block_upward_lid():
 def test_lid_open_height_boundary(bottom, blocked):
     result = check_pose(room(), lid(), Pose((2, 1), math.pi/2), others=[shelf(bottom)])
     assert any(r["code"] == "lid_open_height" for r in result.reasons) == blocked
+
+
+def small_fridge():
+    return Product(sku="B053S14", name="검증용 소형", category="refrigerator", zone_fit=["kitchen"],
+                   install_type="freestanding", product_dims_mm=Dims(w=443, h=501, d=450),
+                   clearance_mm=Clearance(side=0, top=0, back=0),
+                   install_mm={"open_width":850, "open_depth":850, "opening_right":1},
+                   source_url=None, source_checked_at=None, demo_only=True)
+
+
+def test_opened_depth_is_from_rear_and_not_added_wholesale_to_front():
+    assert front_space(small_fridge(), FitConfig()) == (400, False)
+
+
+def test_full_opened_width_detects_obstacle_outside_closed_body():
+    side = {"placement_id":"side", "sku":"decor:cab_tall", "center_xz":[2.5,1.3],
+            "yaw_rad":math.pi/2, "size_m":[.1,1,.1]}
+    result = check_pose(room(), small_fridge(), Pose((2,1),math.pi/2), others=[side])
+    assert any(r["code"] == "open_envelope" and r["ref"] == "side" for r in result.reasons)
+    assert result.verdict.value == "no_fit"
+
+
+def test_opened_envelope_remains_unverified_for_other_model():
+    result = check_pose(room(), small_fridge().model_copy(update={"install_mm":{}}), Pose((2,1),math.pi/2))
+    assert any(r["code"] == "front_space_assumed" for r in result.reasons)
+
+
+def test_catalog_has_exact_sourced_installation_values(tmp_path):
+    from core.service import Service
+    catalog = Service(storage=tmp_path).catalog
+    t = catalog.get("T873MEE111")
+    assert (t.clearance_mm.side, t.clearance_mm.back, t.clearance_mm.top) == (50,50,20)
+    assert (t.required_space_mm.h, t.required_space_mm.d) == (1807,968)
+    assert catalog.get("K135LW123").install_mm["lid_open_height"] == 1448
+    assert catalog.get("B053S14").install_mm["open_width"] == 850
+    assert catalog.get("B053S14").install_mm["open_depth"] == 850

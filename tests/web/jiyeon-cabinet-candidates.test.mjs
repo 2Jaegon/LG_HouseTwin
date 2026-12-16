@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {rigParts} from '../../apps/web/js/rigs/parts.js';
 globalThis.document = {getElementById:()=>null};
 globalThis.window = {LGB_API:''};
 const kitchen = await import('../../apps/web/js/kitchen.js');
@@ -24,4 +26,17 @@ test('숨김·단종·치수 미확인 모델을 새로 노출하지 않는다',
   assert.equal(typeof kitchen.cabinetCandidates, 'function');
   const hidden = {...products[0], listed:false};
   assert.deepEqual(kitchen.cabinetCandidates([hidden], ['refrigerator'], 'existing', new Set()), []);
+});
+
+test('S836 좌우 도면 기준 각도를 사진 임시값·하드웨어 최대각과 구분한다',()=>{
+  const spec=JSON.parse(fs.readFileSync(new URL('../../apps/web/models/products/rigs/S836MEE022.json',import.meta.url)));
+  const parts=rigParts(spec);
+  for(const [id,angle] of [['door_left',143],['door_right',144]]){
+    const part=parts.find(p=>p.id===id);
+    assert.equal(part.max,angle);
+    assert.equal(part.referenceDeg,angle);
+    assert.equal(part.official,false);
+    assert.equal(spec.hinges[id].evidence.path_verified,false);
+    assert.equal(spec.hinges[id].evidence.installation_eligible,false);
+  }
 });
