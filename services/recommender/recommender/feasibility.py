@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import math
 from functools import lru_cache
 from pathlib import Path
 
@@ -22,6 +23,17 @@ def assess(placement: dict, product, checklist: dict, answers: dict | None = Non
     catalog = load_conditions() if conditions is None else None
     rules = [c for c in (conditions if conditions is not None else catalog["conditions"])
              if c["sku"] == product.sku and product.install_type in c["install_types"]]
+    # 모델에 필수 배수가 기록돼 있으면 선택 질문으로만 남기지 않는다.
+    # 상세 호스 경로·허용 길이가 없는 경우는 별도 현장 확인 상태를 유지한다.
+    if getattr(product, "category", None) == "water_purifier" and getattr(product, "needs_drain", None) is True:
+        guide = "https://www.lge.co.kr/story/user-guide/lg-water-purifiers-install-guide"
+        sourced = any(guide in n for n in getattr(product, "spec_notes", ()))
+        if not any(c["type"] == "drain" for c in rules):
+            rules.append({"sku": product.sku, "type": "drain", "label": "필수 배수 연결",
+                          "required": True, "value": None, "unit": None, "method": "technician",
+                          "source_url": guide if sourced else None,
+                          "source_checked_at": getattr(product, "source_checked_at", None),
+                          "install_types": [product.install_type], "exception": "실제 배수 경로·호스 조건은 현장 확인"})
     profile = (catalog or {}).get("sku_profiles", {}).get(product.sku)
     questions = (catalog or {}).get("profiles", {}).get(profile, [])
     checks = []
@@ -36,13 +48,18 @@ def assess(placement: dict, product, checklist: dict, answers: dict | None = Non
         key = rule["type"]
         answer = answers.get(key) or {}
         value = answer.get("value")
+        if isinstance(value, (int, float)) and not isinstance(value, bool) and not math.isfinite(value):
+            value = None
         trusted = answer.get("verified_by") == "technician"
         status = "pending"
         if key == "top_clearance" and placement.get("verdict") == "fit" and not answer:
             # check_pose already compares the scanned ceiling to catalog top clearance.
             status, value = "fit", "existing_pose_check"
         elif rule["value"] is not None and isinstance(value, (int, float)) and not isinstance(value, bool):
-            status = "no_fit" if value < rule["value"] else ("fit" if trusted else "pending")
+            # 타공 지름은 최소값이 아니다. 공식 목표 지름 외의 기존 구멍은 별도 보수·시공 검토가 필요하다.
+            comparison = rule.get("comparison", "min")
+            satisfies = value == rule["value"] if comparison == "exact" else value >= rule["value"]
+            status = "no_fit" if not satisfies else ("fit" if trusted else "pending")
         elif rule["value"] is None and answer.get("confirmed") is False and trusted:
             status = "no_fit"
         elif rule["value"] is None and answer.get("confirmed") is True and trusted and rule["source_url"]:
@@ -51,7 +68,7 @@ def assess(placement: dict, product, checklist: dict, answers: dict | None = Non
                        "required": rule["value"], "required_condition": rule["required"],
                        "unit": rule["unit"], "method": rule["method"], "exception": rule["exception"], "source_url": rule["source_url"],
                        "source_checked_at": rule["source_checked_at"],
-                       "note": key + " · " + ("기사 확인 필요" if not trusted else "현장 확인")})
+                       "note": rule.get("label", key) + " · " + ("기사 확인 필요" if not trusted else "현장 확인")})
     for question in questions:
         if any(c["type"] == question["type"] for c in checks):
             continue

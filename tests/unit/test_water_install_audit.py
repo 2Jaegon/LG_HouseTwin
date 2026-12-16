@@ -77,3 +77,16 @@ def test_confirmed_absent_required_drain_is_not_only_an_optional_question():
     assert drain['required_condition'] is True
     assert drain['status'] == 'no_fit'
     assert result['verdict'] == '부적격'
+
+
+def test_proposed_drain_and_unverified_hose_are_never_satisfied_by_a_pin():
+    product = PRODUCTS['WD525ACB'].model_dump()
+    pins = [{'pin_id': kind, 'kind': kind, 'xz': [1., 1.], 'status': 'candidate', 'conn_checked': True}
+            for kind in ('power', 'water', 'drain')]
+    result = U.judge(product, AT, pins)
+    items = {i['code']: i for i in result['items']}
+    assert items['drain_loc']['status'] == 'unmet'
+    assert items['drain_cond']['status'] == 'unmet'
+    assert items['hose_drain']['status'] == 'site'
+    assert result['plan_kind'] == 'work'
+    assert result['complete'] is False

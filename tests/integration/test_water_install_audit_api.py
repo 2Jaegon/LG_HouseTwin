@@ -42,3 +42,12 @@ def test_oversize_faucet_hole_survives_answer_save_and_reload_as_blocked(env):
     assert c.get(f'/api/projects/{pid}').json()['scene_state']['placements'] == before
     assert svc.get_project(pid)['install_answers'][pl['placement_id']]['faucet_hole_diameter']['value'] == 80
 
+
+def test_water_install_review_includes_the_same_required_drain(env):
+    c, home, svc = env
+    pid = home()
+    pl = placed(c, pid, 'WD525ACB')
+    project = svc.get_project(pid)
+    result = svc._kitchen_install_review(svc.get_room(pid), project, {}, placements=[pl])
+    assert next(i for i in result['checks'] if i['code'] == 'drain_loc')['status'] == 'check'
+    assert next(i for i in result['checks'] if i['code'] == 'hose_drain')['status'] == 'check'
