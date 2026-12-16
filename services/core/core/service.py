@@ -25,7 +25,7 @@ from recommender.fit import FitConfig, Verdict, check_fit
 from recommender.install import install_checklist
 from recommender.feasibility import assess
 from recommender.gaps import fill_width, measure as measure_gaps
-from recommender.pose import SURFACE_MAX_M as PRODUCT_SURFACE_MAX_M, FLOOR_FIRST, HOOD_GAP_M, ISLAND_HOOD, MOUNT_SKUS, _clear, product_size, WALL_HOOD, floats, is_hood, WALL_LIKE, can_sit, needs_counter, settle_on, surface_under, Pose, check_pose, find_spot, snap_door, snap_to_wall, against_wall
+from recommender.pose import SURFACE_MAX_M as PRODUCT_SURFACE_MAX_M, FLOOR_FIRST, HOOD_GAP_M, ISLAND_HOOD, MOUNT_SKUS, _clear, product_size, support_size, WALL_HOOD, floats, is_hood, WALL_LIKE, can_sit, needs_counter, settle_on, surface_under, Pose, check_pose, find_spot, snap_door, snap_to_wall, against_wall
 from sim.regions import REGIONS
 from recommender.mount import REACH_M as MOUNT_REACH_M, WALL, hang, mount_kind
 from recommender.geometry import point_segment_distance
@@ -1941,11 +1941,11 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
 
     def _settle(self, room: Room, p: dict, prod: Product, pose: Pose, exclude: str | None = None) -> Pose:
         """올려 두는 가전이 윗면 가장자리에 걸치면 다 올라오는 자리로 당긴다."""
-        size = can_sit(prod) and prod.product_dims_mm
+        size = can_sit(prod) and support_size(prod)
         host = surface_under(pose.center_xz, self._tops(room, p, prod, exclude)) if size else None
         if not host:
             return pose
-        return Pose(settle_on(host, pose.center_xz, pose.yaw_rad, size.w / 1000, size.d / 1000), pose.yaw_rad, pose.wall_id)
+        return Pose(settle_on(host, pose.center_xz, pose.yaw_rad, *size), pose.yaw_rad, pose.wall_id)
 
     # ---- 장 칸에 끼워 넣기 (recommender/slot.py) ----
     SCAN_HOST_MAX_M = 1.0  # 스캔한 수납장 가운데 이보다 낮은 것(싱크대·하부장)은 칸을 내줄 수 있는 장으로 본다

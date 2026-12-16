@@ -41,17 +41,26 @@ def _digest(path: str, stamp: int, size: int) -> str:
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def _stand_reference(row) -> bool:
+@lru_cache(maxsize=8)
+def _model_index(path: str, stamp: int, size: int) -> dict:
+    return json.loads(Path(path).read_text(encoding="utf8"))["models"]
+
+
+def _stand_reference(row, sku) -> bool:
     ref = row.get("stand_geometry") or {}
     file = ref.get("file")
     if (not isinstance(file, str) or Path(file).name != file or not ref.get("nodes")
             or ref.get("center_xz_mm") != [0, 0] or ref.get("base_mm") != 0):
         return False
     try:
+        index = MODELS/"index.json"
+        info = index.stat()
+        if _model_index(str(index), info.st_mtime_ns, info.st_size).get(sku, {}).get("file") != file:
+            return False
         path = MODELS/file
         stat = path.stat()
         return _digest(str(path), stat.st_mtime_ns, stat.st_size) == ref.get("sha256")
-    except OSError:
+    except (OSError, ValueError, KeyError):
         return False
 
 
@@ -65,7 +74,7 @@ def support_footprint(product) -> tuple[float, float] | None:
         return None
     row = load_tv_installation()["models"][product.sku]
     feet, dims = row.get("stand_footprint_mm"), row.get("stand_included_dims_mm")
-    if not _dimensions(feet, 2) or not _dimensions(dims, 3) or not _stand_reference(row):
+    if not _dimensions(feet, 2) or not _dimensions(dims, 3) or not _stand_reference(row, product.sku):
         return None
     body = product.product_dims_mm
     if any(not _number(actual) or abs(actual-expected) > 1 for actual, expected in zip((body.w, body.h, body.d), dims)):
@@ -124,7 +133,7 @@ def evaluate_tv_installation(sku: str, *, mode: str | None = None, answers: dict
              "이 설치 방식의 정확한 모델·스탠드·본체 치수를 확인해 주세요", method="official_review", input_type=None)
     elif selected == "stand":
         dims = row.get("stand_included_dims_mm")
-        verified = _dimensions(dims, 3) and _stand_reference(row)
+        verified = _dimensions(dims, 3) and _stand_reference(row, sku)
         emit("tv_stand_configuration", "fit" if verified else "pending", dims, row.get("stand_footprint_mm"),
              "스탠드 구성·높이와 실제 받침 기준점 확인", method="derived_geometry" if verified else "official_review", input_type=None)
         numeric("tv_support_load", row.get("mass_with_stand_kg"), "가구 상판의 허용 하중 (스탠드 포함 TV 무게 이상)")
