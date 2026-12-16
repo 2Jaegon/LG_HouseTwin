@@ -156,7 +156,8 @@ def guide(room: Room, s: Site, at) -> list[dict]:
     out = []
     if s.w_m is not None:
         out.append({"key": "w_mm", "xz": pt(mid, face + 0.15), "y": 0.8})
-    out.append({"key": "h_mm", "xz": pt(mid, face + 0.05), "y": round(min(1.45, s.h_m - 0.3), 3)})  # 제품 위 도구 막대에 가리지 않게
+    side = min(mid + 0.45, s.u1 - 0.12) if s.u1 is not None else mid + 0.45  # 높이는 오른쪽 옆벽 쪽: 위에서 봐도 폭 글자와 안 겹치게
+    out.append({"key": "h_mm", "xz": pt(side, face + 0.05), "y": round(min(1.45, s.h_m - 0.3), 3)})  # 제품 위 도구 막대에 가리지 않게
     if s.niche and s.d_m:
         out.append({"key": "d_mm", "xz": pt(s.u0 + 0.08, face + s.d_m / 2), "y": 0.6})
     return out

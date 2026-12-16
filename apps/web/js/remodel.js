@@ -46,7 +46,7 @@ import { MADE } from "./sceneready.js";
 import { guideHtml, guideState } from "./setupguide.js";
 import { readLength, fmtMm, cardSpot } from "./measure.js";
 import { mountSiteMeasure, siteBody, wallSpot } from "./sitemeasure.js";
-import { GUIDE_KO, canBuy, flowStepHtml, hauniMeasureText, newTargets, orderStepHtml } from "./installflow.js";
+import { GUIDE_KO, canBuy, flowStepHtml, hauniMeasureText, newTargets, orderStepHtml, spreadTags } from "./installflow.js";
 import { DIM_EDGE_PX, dimChainSvg, openMeasureView, savedText } from "./measureview.js";
 import { pullDistance, snapMove, sashDistance, movedSeg, moveRange, movedWalls, outward, setOutline, fitMove as fitMoveTo, slideOpening, newOpeningAt, openingSpan, lengthEnds, lengthMove, moveNote as sharedMoveNote, mergedText, WIN_STYLES, WIN_PRESETS, wallTopMm, presetMm, presetTitle } from "./wallmove.js";
 import { sectionSvg, wallHeightLimits, opEnds, endsHtml, endsBand, wireEnds, opFromEnds, opFigure } from "./wallsection.js";
@@ -4152,10 +4152,11 @@ export async function customer(pid) {
     gapBox.hidden = off;
     if (off) return;
     const r = canvasEl.getBoundingClientRect();
+    const pts = tags.map((t) => { const [x, y] = viewer.toScreen(t.xz, t.y); return { x, y, w: t.text.length * 13 + 24 }; });
+    const ys = spreadTags(pts); // 멀리서 보면 폭·높이 글자가 한자리에 모인다: 겹치면 아래로 비킨다
     [...gapBox.children].forEach((el, i) => {
       if (!tags[i]) return;
-      const [sx, sy] = viewer.toScreen(tags[i].xz, tags[i].y);
-      el.style.transform = `translate(${Math.round(sx - r.left)}px, ${Math.round(sy - r.top)}px) translate(-50%, -50%)`;
+      el.style.transform = `translate(${Math.round(pts[i].x - r.left)}px, ${Math.round(ys[i] - r.top)}px) translate(-50%, -50%)`;
     });
   };
   const unNear = () => { if (actBar.classList.contains("near")) { actBar.classList.remove("near", "under"); actBar.style.left = ""; actBar.style.top = ""; } };
