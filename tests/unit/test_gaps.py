@@ -9,7 +9,7 @@ import pytest
 
 from core.models import Clearance, Dims, Product, Room, ScannedDims, Wall
 from recommender.fit import FitConfig
-from recommender.gaps import fill_width, measure
+from recommender.gaps import fill_width, measure, slide_fix
 from recommender.pose import Pose
 
 UP = math.pi / 2
@@ -113,3 +113,47 @@ def test_fill_width_refuses_when_overlapping():
     fridge = {"placement_id": "pl_rf", "sku": "T-FM", "center_xz": [1.0, 0.45], "yaw_rad": UP, "size_m": [0.6, 1.86, 0.7], "side_mm": 4}
     c = item(w=600, h=2200, d=600, side=0, top=0, back=0, sku="decor:tallcab", install="freestanding")
     assert fill_width(room(), c, Pose((1.2, 0.4), UP), CFG, others=[fridge]) is None
+
+
+# ---- 맞추기: 눈으로는 들어갔는데 조금 겹치거나 옆 여유가 모자랄 때 (지예, 2026-12-16) ----
+# 냉장고(오른쪽 면 1.3, 옆 4 mm) 오른쪽에 1.304 ~ 1.904 = 꼭 0.6 m 빈틈, 그 오른쪽에 장 B
+FRIDGE_PL = {"placement_id": "pl_rf", "sku": "T-FM", "center_xz": [1.0, 0.45], "yaw_rad": UP, "size_m": [0.6, 1.86, 0.7], "side_mm": 4}
+B_CAB = cab((2.204, 0.4), pid="pl_b")
+
+
+def _cab_item(w_mm=600):
+    return item(w=w_mm, h=2200, d=600, side=0, top=0, back=0, sku="decor:tallcab", install="freestanding")
+
+
+def test_slide_fix_pushes_out_of_a_hair_overlap():
+    # 0.01 mm 왼쪽으로 치우쳐 냉장고 옆 여유 4 mm를 못 채움 → 오른쪽으로 0.01 mm
+    g = measure(room(), _cab_item(), Pose((1.604 - 1e-5, 0.4), UP), CFG, others=[FRIDGE_PL, B_CAB])
+    out = slide_fix(g, 0.6)
+    assert out["w"] is None and out["short_mm"] is None
+    assert out["shift_u"] == pytest.approx(1e-5, abs=2e-6)
+
+
+def test_slide_fix_moves_away_when_one_side_is_open():
+    # 냉장고에 2 mm만 띄움, 오른쪽은 벽까지 비었음 → 오른쪽으로 2 mm
+    g = measure(room(), _cab_item(), Pose((1.602, 0.4), UP), CFG, others=[FRIDGE_PL])
+    out = slide_fix(g, 0.6)
+    assert out["shift_u"] == pytest.approx(0.002, abs=1e-5) and out["w"] is None
+
+
+def test_slide_fix_shrinks_a_stretchable_cabinet_to_the_slot():
+    g = measure(room(), _cab_item(620), Pose((1.604, 0.4), UP), CFG, others=[FRIDGE_PL, B_CAB])
+    out = slide_fix(g, 0.62, stretch=True)
+    assert out["w"] == pytest.approx(0.6, abs=1e-5) and out["shift_u"] == pytest.approx(0, abs=1e-5)
+
+
+def test_slide_fix_tells_how_much_a_fixed_size_item_is_short():
+    g = measure(room(), _cab_item(620), Pose((1.604, 0.4), UP), CFG, others=[FRIDGE_PL, B_CAB])
+    out = slide_fix(g, 0.62)
+    assert out["w"] is None and out["short_mm"] == pytest.approx(20, abs=0.1) and out["slot_mm"] == pytest.approx(600, abs=0.1)
+
+
+def test_slide_fix_does_not_shrink_below_the_smallest_width_allowed():
+    # 1.3 m 장을 0.6 m 틈에: 반 넘게 줄여야 하면 줄이지 않고 모자란 mm로
+    g = measure(room(), _cab_item(1300), Pose((1.604, 0.4), UP), CFG, others=[FRIDGE_PL, B_CAB])
+    out = slide_fix(g, 1.3, stretch=True, min_w=0.65)
+    assert out["w"] is None and out["short_mm"] == pytest.approx(700, abs=0.1)

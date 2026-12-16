@@ -23,15 +23,19 @@ test('휴대폰은 미리보기로 시작하되 추천 자리를 찾지 않는�
   const env=placeEnv(false);constant('startPlace',env)('F873SN55');
   assert.deepEqual(env.seen,[['draft','F873SN55',null,false]]);
 });
-test('상판·천장·문 자리처럼 설치면을 골라야 하는 제품은 PC에서도 미리보기로 (설치면을 찾아 준다)',()=>{
+test('상판·천장·문 자리처럼 설치면을 골라야 하는 제품도 추천 자리로 가지 않는다 (누른 설치면에 놓는다)',()=>{
   for(const s of ['countertop','ceiling','opening']){
     const env=placeEnv(true,s);constant('startPlace',env)('decor:cab_counter');
-    assert.deepEqual(env.seen,[['draft','decor:cab_counter',null,true]],s);
+    assert.deepEqual(env.seen,[['draft','decor:cab_counter',null,false]],s);
   }
 });
-test('영역 설계 중이면 PC에서도 영역 검사하는 미리보기로',()=>{
+test('휴대폰 벽걸이도 추천 자리로 가지 않는다',()=>{
+  const env=placeEnv(false,'wall');constant('startPlace',env)('OLED65C5ENA');
+  assert.deepEqual(env.seen,[['draft','OLED65C5ENA',null,false]]);
+});
+test('영역 설계 중이어도 PC는 손에 든다 (누른 자리에서 영역 검사 미리보기가 열린다)',()=>{
   const env=placeEnv(true,null,{manualDesignZone:{zone_id:'k'}});constant('startPlace',env)('decor:chair');
-  assert.equal(env.seen[0][0],'draft');
+  assert.deepEqual(env.seen,[['arm','decor:chair']]);
 });
 test('치수가 없는 제품은 들지 않고 알린다',()=>{
   const env=placeEnv(true,null,{armedSize:()=>null});constant('startPlace',env)('X');
@@ -44,12 +48,36 @@ test('미리보기를 고치던 중 배치하기를 누르면 미리보기를 �
   assert.equal(cancelled,1);assert.deepEqual(env.seen,[['arm','F873SN55']]);
 });
 
-test('목록·상세·가구 타일의 배치하기는 startPlace로, 추천 카드의 배치는 그대로 추천 자리로',()=>{
+test('목록·상세·가구 타일·추천 카드·하우니 넣어 보기·첫 안내의 배치하기는 모두 startPlace로 (12-16 지예: 같은 기능은 다 같게)',()=>{
   assert.match(source,/#lib \[data-place\]"\)\.forEach\(\(b\) => \(b\.onclick = \(e\) => \{ e\.stopPropagation\(\); startPlace\(b\.dataset\.place\)/);
   assert.match(source,/startPlace\(b\.dataset\.decor\)/);
   const pd=source.slice(source.indexOf('if (sized) place.onclick'),source.indexOf('const pdCab'));
   assert.match(pd,/startPlace\(sku\)/);
-  assert.match(source,/\[data-splace\]"\)\.forEach\(\(b\) => \(b\.onclick = \(\) => \{ beginCatalogPlacement\(b\.dataset\.splace\)/);
+  assert.match(source,/\[data-splace\]"\)\.forEach\(\(b\) => \(b\.onclick = \(\) => \{ startPlace\(b\.dataset\.splace\)/);
+  const tries=[...source.matchAll(/\[data-try\]"\)\.forEach\(\(b\) => \(b\.onclick = \(\) => \{([\s\S]*?)\}\)\);/g)].map(m=>m[1]);
+  assert.equal(tries.length,2);for(const t of tries)assert.match(t,/startPlace\(sku\)/);
+  const tour=source.slice(source.indexOf('const tryIt = guard('),source.indexOf('const runTour ='));
+  assert.match(tour,/startPlace\(sku\)/);assert.doesNotMatch(tour,/autoPlace\(/);
+});
+// 새 단추가 startPlace를 건너뛰고 바로 놓거나 추천 자리로 보내면 여기서 걸린다
+test('제품 하나를 바로 놓거나 손에 드는 길은 startPlace 말고는 정해진 곳에만 있다',()=>{
+  const lines=source.split('\n').map(l=>l.trim());
+  const auto=lines.filter(l=>/(^|[^.\w])autoPlace\(/.test(l)&&!/const autoPlace =/.test(l));
+  assert.deepEqual(auto.map(l=>/actAuto/.test(l)?'actAuto':/spot\?\.direct/.test(l)?'direct':l),['direct','actAuto'],'autoPlace는 알맞은 자리에 놓기 단추·후드 direct만');
+  const begin=lines.filter(l=>/(^|[^.\w])beginCatalogPlacement\(/.test(l)&&!/const beginCatalogPlacement =/.test(l));
+  assert.deepEqual(begin.map(l=>/__lgbOpenPreview/.test(l)?'hook':/manualDesignZone/.test(l)?'zone':/auto:false/.test(l)?'start':l),['hook','zone','start']);
+  const armed=lines.filter(l=>/(^|[^.\w])arm\((?!null\)|\)|fn)/.test(l)&&!/const arm =/.test(l));
+  assert.deepEqual(armed,['arm(sku);return;']);
+});
+test('설치면을 골라야 하는 제품은 추천 자리를 찾지 않으면 다음에 누른 설치면에 놓는다',async()=>{
+  const env={catalogDraft:{begin(){return {token:1};},state:()=>({token:1,moved:false})},pid:'p_1',manualDesignZone:null,cabKindOf:()=>null,autoPlace(){},
+    post:async()=>{throw new Error('auto-spot 부르면 안 됨');},armedSize:()=>[1,1,1],setHint(){},
+    viewer:{previewOrigin(){return {xz:[2,2],point:[2,0,2]};},cancelHold(){},lookAt(){}},
+    studio:{dataset:{view:'3d'},isConnected:true},setView(){},Promise,cancelCatalog:()=>true,openingDoors:null,armed:null,selPl:null,selObj:null,multi:null,
+    wallPicking:false,wallMove:null,wallDraw:null,mode:null,catalogSurfacePick:null,familyOf:()=>null,catalogRequiredSurface:()=>'countertop',renderInspector(){},toast(){},
+    requestAnimationFrame:cb=>cb(),catalogStart:0,Set,lighting:null,curtains:null};
+  await constant('beginCatalogPlacement',env)('BEI3QKBLOE',null,{auto:false});
+  assert.equal(vm.runInNewContext('catalogSurfacePick',env),'countertop');
 });
 
 test('추천 자리를 찾지 말라고 하면 auto-spot을 부르지 않고 화면 가운데에서 시작한다',async()=>{

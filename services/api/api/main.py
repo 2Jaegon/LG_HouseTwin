@@ -1904,6 +1904,28 @@ def auto_align(pid: str, plid: str, s: Service = S):
     return s.auto_align(pid, plid)
 
 
+class FixSpotIn(PoseIn):
+    stretch: bool = Field(False, description="폭을 바꿀 수 있는 장이면 틈에 맞게 폭도 바꾼다")
+
+
+@app.post("/api/projects/{pid}/fix-spot")
+def fix_spot(pid: str, body: FixSpotIn, s: Service = S):
+    """미리보기의 '맞추기': 놓을 수 있는 가장 가까운 자리(와 폭)를 저장 없이."""
+    return s.fix_spot(pid, body.sku, body.center_xz, body.yaw_rad, body.size_m, body.placement_id, body.base_m, body.stretch,
+                      body.strict, body.installation_surface.model_dump() if body.installation_surface else None)
+
+
+class FixIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    stretch: bool = False
+
+
+@app.post("/api/projects/{pid}/placements/{plid}/fix")
+def fix_placement(pid: str, plid: str, body: FixIn, s: Service = S):
+    """놓은 것의 '맞추기': 놓을 수 있는 가장 가까운 자리로 옮긴다. 없으면 422와 까닭 한 줄."""
+    return s.fix_placement(pid, plid, body.stretch)
+
+
 @app.post("/api/projects/{pid}/placements/{plid}/fit-gap")
 def fit_gap(pid: str, plid: str, s: Service = S):
     return s.fit_gap(pid, plid)
