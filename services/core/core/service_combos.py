@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import math
+import re
 from statistics import median
 from typing import Optional
 
@@ -295,6 +296,50 @@ class ComboMixin:
     DECOR_WORDS = ("꾸미", "꾸며", "분위기", "느낌", "무드", "인테리어", "침대", "소파", "책상", "식탁", "호텔", "리조트",
                    "컨셉", "콘셉")
 
+    def _needs_answer(self, pid: str, design: dict, out: dict) -> dict:
+        """대화로 말한 가구원 수는 우리 집 정보(수동 입력과 같은 곳)에 저장하고, 왼쪽 추천 패널과 같은 계산으로 품목별 1순위를 답에 붙인다.
+        모델을 설계에 넣지는 않는다 (실제 추가는 '이번 설계에 추가')."""
+        from .appliance_rank import CAT_KO
+        patch = out["patch"]
+        if patch.get("people_count"):
+            out["home"] = self.put_home_profile(pid, {"people_count": patch["people_count"]})
+        zone_id = patch.get("zone_id") or design.get("zone_id")
+        needs = patch.get("needs") or design.get("needs")
+        zone = next((z for z in design.get("zones") or [] if z["zone_id"] == zone_id), None)
+        if not (needs and needs.get("wanted") and zone and zone["purpose"] == "kitchen"
+                and (patch.get("needs") or patch.get("people_count"))):
+            return out
+        try:
+            got = self.assembly_recommendations(pid, scope="kitchen", zone_id=zone_id, needs=needs)
+        except Exception:  # noqa: BLE001 - 추천을 못 읽어도 대화는 이어 간다 (왼쪽 패널이 다시 읽는다)
+            return out
+        rows = {r["sku"]: r for r in got["recommendations"]}
+        picks, lines = [], []
+        for g in got.get("groups") or []:
+            if not g["requested"]:
+                continue
+            if g["skus"]:
+                r, p = rows[g["skus"][0]], self.catalog.get(g["skus"][0])
+                picks.append({"category": g["category"], "sku": r["sku"], "price_krw": r.get("price_krw")})
+                price = f" {r['price_krw']:,}원" if r.get("price_krw") else " 가격 확인 필요"
+                lines.append(f"{CAT_KO[g['category']]} 1순위 {p.name} ({r['sku']}){price}: {r['reasons'][0]}")
+            else:
+                picks.append({"category": g["category"], "sku": None, "price_krw": None})
+                lines.append(f"{CAT_KO[g['category']]}: {g['empty']['why']}. {g['empty']['adjust'][0]}")
+        out["picks"] = picks
+        people = got["planning_context"]["household"].get("people_count")
+        base = re.sub(r"가구원 \d+명으로 추천 기준에 반영할게요\. |\S+부터 비교해 보세요\. |가전 상세를 보고 이번 설계에 추가해 주세요\.", "", out["message"]).strip()
+        head = f"가구원 {people}명 기준, " if people else ""
+        out["message"] = "\n".join([f"{base} {head}말씀하신 순서대로 품목별 1순위를 왼쪽 위에 모았어요.".strip(), *lines,
+                                     "마음에 드는 모델은 상세를 보고 '이번 설계에 추가'를 눌러 주세요."])
+        q = got.get("budget_question")
+        if q:
+            b = f"{q['budget_krw'] // 10_000:,}만 원"
+            out["message"] += f"\n예산 {b}을 품목마다로 보고 먼저 골랐어요. 합쳐서 {b}이면 고르는 모델이 달라져요."
+            out["ask"] = {"key": "budget_scope", "question": f"예산 {b}은 합쳐서인가요, 품목마다인가요?",
+                          "choices": [{"label": f"합쳐서 {b}", "say": f"합쳐서 {b}이야"}, {"label": f"품목마다 {b}", "say": f"품목마다 {b}이야"}]}
+        return out
+
     def assist(self, pid: str, prompt: str, image: str | None = None, categories: list[str] | None = None,
                life: dict | None = None, budget: int | None = None, kitchen_active: bool = False,
                design: dict | None = None) -> dict:
@@ -322,7 +367,10 @@ class ComboMixin:
                 selected = next((z for z in design["zones"] if z["zone_id"] == design.get("zone_id")), None)
                 design["zone_name"] = selected["name"] if selected else None
                 design["zone_purpose"] = selected["purpose"] if selected else None
-            return {"type": "design_draft", **design_turn(prompt, design)}
+            if design.get("needs"):
+                design["needs"] = {**design["needs"], "prefs": {k: v for k, v in (design["needs"].get("prefs") or {}).items() if v is not None}}
+            out = {"type": "design_draft", **design_turn(prompt, design)}
+            return self._needs_answer(pid, design, out) if design.get("area_first") else out
         if not categories:  # 주방·거실 꾸미기·모델 고르기·지금 것 고치기는 의도로 먼저 나눈다 (service_design)
             routed = self._hauni_route(pid, prompt, photo, kitchen_active)
             if routed is not None:

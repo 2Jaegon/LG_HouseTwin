@@ -25,6 +25,7 @@ ASKED_KO = {"scope": "설계할 공간(주방 전체 / 벽 한 면)", "appliance
             "finish": "색·마감"}
 UTILITY_WORDS = re.compile(r"전기|급배수|급수|배수|배관|수도|콘센트|설비|가스|공사")
 FURNITURE_WORDS = re.compile(r"가구|수납장|상부장|하부장|싱크대|(^|\s)장\s*(만|을|은|이)")
+HOUSEHOLD_WORDS = re.compile(r"가족|식구|가구|명|인\b|부부|아이|자녀|아들|딸|혼자|둘|셋|넷|다섯|여섯|부모|남편|아내|살")
 RESET_WORDS = re.compile(r"처음|초기화|리셋|새로|다시")
 BUTTON_PHRASES = {say for _, choices in QUESTIONS.values() for _, say in choices}
 
@@ -44,6 +45,7 @@ class DesignRead(BaseModel):
     reset: bool = Field(description="설계를 처음부터 다시 하자고 했으면 true")
     manual: bool = Field(description="가전을 직접 고르겠다고 했으면 true")
     later: bool = Field(description="방금 받은 질문을 나중에 정하겠다·모르겠다·상관없다고 했으면 true")
+    people_count: Optional[int] = Field(description="함께 사는 가구원 수 (고객 본인 포함). 제품 사양 숫자(4구, 14인용, 2인용 식탁)는 아니다. 말하지 않았으면 null")
 
 
 SYSTEM = """고객이 빌트인 주방 설계 조건을 말한다. 문장에 적힌 것만 정해진 값으로 옮겨라. 짐작하지 마라. 말하지 않은 칸은 null·빈 목록·false로 둔다.
@@ -80,6 +82,8 @@ def _clean(read: DesignRead, text: str) -> dict:
     budget = _budget(text)
     if budget:
         patch["budget_krw"] = budget
+    if isinstance(read.people_count, int) and 1 <= read.people_count <= 12 and HOUSEHOLD_WORDS.search(text):
+        patch["people_count"] = read.people_count  # 규칙이 못 읽은 때만 쓴다 (hauni_draft.read_area_turn)
     for key in ("preview", "recommend", "manual", "later"):
         if getattr(read, key):
             patch[key] = True

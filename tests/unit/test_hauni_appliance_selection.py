@@ -77,3 +77,32 @@ def test_keep_wine_fridge_does_not_cancel_regular_fridge_recommendation():
         got = read_design_turn(text, kitchen_draft(), reader=reader)
         assert got["patch"]["categories"] == ["refrigerator"]
         assert got["ask"]["key"] == "appliance_selection"
+
+def test_household_and_purchase_list_open_recommendations_in_spoken_order():
+    got = read_design_turn("2인가구고 냉장고, 인덕션, 식기세척기 구매할 예정이야", kitchen_draft())
+    p = got["patch"]
+    assert p["people_count"] == 2
+    assert p["needs"]["wanted"] == ["refrigerator", "cooktop", "dishwasher"]
+    assert p["categories"] == ["refrigerator", "cooktop", "dishwasher"]
+    assert p.get("recommend") is True and not p.get("skus")
+    assert got["ask"]["key"] == "appliance_selection"
+    assert "냉장고·인덕션·식기세척기" in got["message"]
+    assert "가구원 2명" in got["message"]
+
+
+def test_follow_up_turns_replace_needs_only_where_said():
+    d = kitchen_draft()
+    first = read_design_turn("네 식구고 식기세척기랑 냉장고를 살 거야", d)["patch"]
+    second = read_design_turn("냉장고는 그냥 쓰고 인덕션부터 볼래", kitchen_draft(needs=first["needs"]))["patch"]
+    assert second["needs"]["wanted"] == ["cooktop", "dishwasher"]
+    assert "people_count" not in second
+    third = read_design_turn("아, 다섯 명이야", kitchen_draft(needs=second["needs"]))["patch"]
+    assert third["people_count"] == 5
+    assert "needs" not in third and "categories" not in third  # 인원만 바뀌고 품목 목록은 그대로 둔다
+
+
+def test_reader_people_count_is_used_only_when_rules_found_none():
+    got = read_design_turn("우리 가족은 여섯이야", kitchen_draft(), reader=lambda *a: {"people_count": 6})
+    assert got["patch"]["people_count"] == 6
+    got = read_design_turn("4인 가구예요", kitchen_draft(), reader=lambda *a: {"people_count": 3})
+    assert got["patch"]["people_count"] == 4

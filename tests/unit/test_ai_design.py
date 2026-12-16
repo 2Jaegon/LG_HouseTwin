@@ -13,7 +13,7 @@ from core.ai_design import DesignRead, read_patch
 from core.hauni_draft import read_design_turn
 
 BLANK = dict(scope=None, categories=[], skus=[], construction=None, priority=None, finish=[], preview=False, recommend=False,
-             reset=False, manual=False, later=False)
+             reset=False, manual=False, later=False, people_count=None)
 
 
 class Fake:
@@ -98,3 +98,10 @@ def test_furniture_only_is_kept_only_when_furniture_was_said():
     assert read_patch("전기 공사는 하기 싫어요", client=Fake(construction="furniture"))[0] == {"construction": "keep"}  # 규칙이 읽은 '하기 싫다'
     assert read_patch("장만 새로 짜고 싶어요", client=Fake(construction="furniture"))[0] == {"construction": "furniture"}
     assert read_patch("가구만 바꿀게요", client=Fake(construction="furniture"))[0] == {"construction": "furniture"}
+
+
+def test_household_count_from_the_model_needs_household_words():
+    patch, _ = read_patch("우리 가족은 여섯이야", client=Fake(people_count=6))
+    assert patch["people_count"] == 6
+    patch, _ = read_patch("인덕션 보여줘", client=Fake(people_count=4))
+    assert "people_count" not in patch
