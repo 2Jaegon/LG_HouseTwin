@@ -1413,7 +1413,7 @@ export function makeViewer(el, handlers = {}) {
   const opHop = (e) => {
     if (!model) return {};
     setNdc(e);
-    const w = wallUnderRay(model, ray.ray, handlers.openingWall);
+    const w = wallUnderRay(model, ray.ray, handlers.openingWall, null, wallSeen()); // 흐린 벽 너머도 보이는 대로
     return w?.name ? { wall: w.name, o: ray.ray.origin.toArray(), d: ray.ray.direction.toArray() } : {};
   };
   // 가구 윗면(책상·선반·식탁)을 가리키면 그 윗면 자리. 공유기·작은 가전처럼 위에 올려놓는 물건을 놓거나 옮길 때 쓴다
@@ -1447,6 +1447,13 @@ export function makeViewer(el, handlers = {}) {
     return hit ? [hit.point.x, hit.point.z] : null;
   };
   const pointFor = (e) => { const sf = handlers.onSurface?.(); return sf === "wall" ? wallPoint(e) : sf === "slot" ? cabPoint(e) || floorPoint(e) : sf ? surfacePoint(e, sf === true ? "router" : sf) : floorPoint(e); };
+  // 흐린 벽(카메라 쪽, cutaway)은 내려다볼 때는 그 너머를 누른 것으로 치고, 눈높이로 볼 때는 그 벽을 누른 것으로 친다.
+  // 벽 고르기(철거·벽 고치기·맞춤가구)와 빈 곳 누르기가 모두 이것으로 본다: 보이는 대로 골라진다
+  const wallSeen = () => {
+    toCam.copy(cam.position).sub(ctl.target);
+    const level = Math.atan2(toCam.y, Math.hypot(toCam.x, toCam.z)) < THREE.MathUtils.degToRad(25);
+    return (o) => level || [].concat(o.material).every((m) => (m.opacity ?? 1) > 0.5);
+  };
   const markAt = (e) => { setNdc(e); return ray.intersectObjects(homeEdit.handles(), false)[0]?.object.userData.mark || null; };
   const pick = (e) => {
     setNdc(e);
@@ -1457,7 +1464,7 @@ export function makeViewer(el, handlers = {}) {
     if (model && !wallPick) model.traverse((o) => { if (o.isMesh && o.visible && !o.userData.shared && !o.userData.replaced && !o.userData.closet && ['door','window','opening'].includes(o.userData?.kind)) targets.push(o); });
     if (wallPick && model) {
       // 벽 철거 고르기: 벽만 맞힌다. 문·창·트인 곳 구멍을 눌러도 그 벽, 문·창 상자는 handlers.openingWall로 그 벽 (room3d.wallUnderRay)
-      const at = {}, name = wallUnderRay(model, ray.ray, handlers.openingWall, at)?.name;
+      const at = {}, name = wallUnderRay(model, ray.ray, handlers.openingWall, at, wallSeen())?.name;
       if (at.opening && handlers.openingDrag?.(at.opening)) return { type: "opening", id: at.opening }; // 벽 고치기에서 고른 창·문은 잡아 끈다
       return name ? { type: "wall", id: wallChainMode ? wallChainInfo().byId.get(name)?.wall_id || name : name, opening: at.opening } : null;
     }
@@ -1707,8 +1714,8 @@ export function makeViewer(el, handlers = {}) {
       const h = new THREE.Group();
       h.position.copy(P(...mid[k]));
       h.lookAt(h.position.x + n[0], h.position.y, h.position.z + n[1]);
-      h.scale.setScalar(Math.max(1, cam.position.distanceTo(h.position) / 8)); // 멀리서 봐도 보일 만큼만 (지예 12-16: 점이 너무 컸다)
-      const rim = new THREE.Mesh(new THREE.CircleGeometry(0.04, 24), knobRimMat), dot = new THREE.Mesh(new THREE.CircleGeometry(0.03, 24), knobMat);
+      h.scale.setScalar(Math.max(1, cam.position.distanceTo(h.position) / 6)); // 멀리서 봐도 보일 만큼만 (지예 12-16: 점이 너무 컸다)
+      const rim = new THREE.Mesh(new THREE.CircleGeometry(0.045, 24), knobRimMat), dot = new THREE.Mesh(new THREE.CircleGeometry(0.034, 24), knobMat);
       const grip = new THREE.Mesh(new THREE.CircleGeometry(0.13, 16), edgeGripMat); // 보이는 점보다 넓게 잡힌다 (휴대폰 손가락)
       rim.renderOrder = 8; dot.renderOrder = 9; dot.position.z = 0.001;
       grip.userData.edge = k;
@@ -1931,7 +1938,7 @@ export function makeViewer(el, handlers = {}) {
     if (wallHoverMode && model && !e.buttons) {
       setNdc(e);
       // 누를 때(pick)와 같이 문·창 구멍도 그 벽으로 본다: 새시처럼 거의 창인 벽도 가리키면 그 벽 (안 그러면 미리 보기와 누른 결과가 다르다)
-      const w = wallUnderRay(model, ray.ray, handlers.openingWall), name = w?.name;
+      const w = wallUnderRay(model, ray.ray, handlers.openingWall, null, wallSeen()), name = w?.name;
       hoverWall(w);
       handlers.onWallHover?.(name ? (wallChainMode ? wallChainInfo().byId.get(name)?.wall_id || name : name) : null);
     }
@@ -2773,18 +2780,16 @@ export function makeViewer(el, handlers = {}) {
     },
     /** 노크온: 안쪽 조명이 켜지고 10초 뒤 꺼진다 */
     knockOn(id) { const c = rigs.get(id)?.c; wakeAt = performance.now() + 500; if (c?.setKnockOn) c.setKnockOn(true); return !!c?.setKnockOn; },
-    /** 화면에서 그 벽이 맨 앞에 보이는 점 (E2E가 3D 클릭으로 벽을 고를 때). 안 보이면 null */
+    /** 화면에서 누르면 그 벽이 골라지는 점 (E2E가 3D 클릭으로 벽을 고를 때, 벽 고르기와 같은 계산). 없으면 null */
     wallSpot(id) {
       const w = model?.getObjectByName(id);
       if (!w?.isMesh) return null;
-      const walls = [];
-      model.traverse((o) => { if (o.isMesh && o.userData?.kind === "wall" && o.visible) walls.push(o); });
-      const bb = new THREE.Box3().setFromObject(w), r = dom.getBoundingClientRect(), v = new THREE.Vector3();
+      const seen = wallSeen(), bb = new THREE.Box3().setFromObject(w), r = dom.getBoundingClientRect(), v = new THREE.Vector3();
       for (const ty of [0.5, 0.3, 0.7]) for (const t of [0.5, 0.3, 0.7, 0.15, 0.85]) {
         v.set(bb.min.x + (bb.max.x - bb.min.x) * t, bb.min.y + (bb.max.y - bb.min.y) * ty, bb.min.z + (bb.max.z - bb.min.z) * t).project(cam);
         if (Math.abs(v.x) > 0.95 || Math.abs(v.y) > 0.95) continue;
         ray.setFromCamera(new THREE.Vector2(v.x, v.y), cam);
-        if (ray.intersectObjects(walls, false)[0]?.object.name === id) return [r.left + ((v.x + 1) / 2) * r.width, r.top + ((1 - v.y) / 2) * r.height];
+        if (wallUnderRay(model, ray.ray, handlers.openingWall, null, seen)?.name === id) return [r.left + ((v.x + 1) / 2) * r.width, r.top + ((1 - v.y) / 2) * r.height];
       }
       return null;
     },
@@ -3157,10 +3162,7 @@ export function makeViewer(el, handlers = {}) {
     wallAt(e) {
       if (!model || walk) return null;
       setNdc(e);
-      // 흐린 벽(카메라 쪽)은 내려다볼 때는 그 너머를 누른 것으로 치고, 눈높이로 볼 때는 그 벽을 누른 것으로 친다
-      toCam.copy(cam.position).sub(ctl.target);
-      const level = Math.atan2(toCam.y, Math.hypot(toCam.x, toCam.z)) < THREE.MathUtils.degToRad(25);
-      const solid = (o) => level || [].concat(o.material).every((m) => (m.opacity ?? 1) > 0.5);
+      const solid = wallSeen();
       const hits = [];
       model.traverse((o) => { if (o.isMesh && o.visible && (o.userData?.kind === "floor" || (o.userData?.kind === "wall" && solid(o)))) hits.push(o); });
       const h = ray.intersectObjects(hits, false)[0];

@@ -441,11 +441,14 @@ export function cutWalls(model, extra = []) {
 /** 벽 고르기(철거·고치기)에서 광선이 처음 닿는 벽 메시. 문·창·트인 곳 구멍도 그 벽으로 친다:
  *  뚫기 전 벽 상자(userData.solid)로도 맞혀서, 구멍으로 빠져나가 뒤쪽 먼 벽이 골라지지 않게 한다.
  *  벽 조각이나 문·창 상자(openingWall(id) = 그 문·창이 달린 벽)가 상자 자리 바로 뒤에서 맞으면 그쪽:
- *  나란히 겹친 새시의 창을 누르면 안쪽 벽이 아니라 새시 */
+ *  나란히 겹친 새시의 창을 누르면 안쪽 벽이 아니라 새시.
+ *  seen(벽) = 그 벽 면이 눈에 막히는가: 흐린 벽(카메라 쪽, cutaway) 면은 비쳐 보이는 대로 건너뛰고 그 너머 벽·문·창을 고른다.
+ *  문·창 상자는 벽이 흐려도 보이니 그대로 친다 (흐린 벽의 문을 누르면 그 벽, 흐린 벽 면 너머 문도 그 문의 벽).
+ *  흐린 벽 면밖에 안 맞으면 흐린 벽도 막는 것으로 본다 */
 const wallRay = new THREE.Ray(), wallInv = new THREE.Matrix4(), wallHitP = new THREE.Vector3(), wallCaster = new THREE.Raycaster();
 const NEAR_HIT_M = 0.5;
-export function wallUnderRay(model, ray, openingWall = null, out = null) { // out.opening: 문·창 상자를 눌렀으면 그 id
-  let best = null, bestD = Infinity;
+export function wallUnderRay(model, ray, openingWall = null, out = null, seen = null) { // out.opening: 문·창 상자를 눌렀으면 그 id
+  let best = null, bestD = Infinity, faded = false;
   const walls = [], boxes = [];
   model?.traverse((o) => {
     if (!o.isMesh || !o.visible) return;
@@ -458,13 +461,20 @@ export function wallUnderRay(model, ray, openingWall = null, out = null) { // ou
     wallRay.copy(ray).applyMatrix4(wallInv.copy(o.matrixWorld).invert());
     if (!wallRay.intersectBox(g.boundingBox, wallHitP)) return;
     const d = wallHitP.applyMatrix4(o.matrixWorld).distanceTo(ray.origin);
+    if (seen && !seen(o)) { faded = true; return; }
     if (d < bestD) { bestD = d; best = o; }
   });
   if (out) out.opening = null;
-  if (!best) return null;
+  if (!best && !faded) return null;
   wallCaster.ray.copy(ray);
   const wallOf = (o) => (o.userData.kind === "wall" ? o : walls.find((w) => w.name === openingWall(o.name)));
-  const h = wallCaster.intersectObjects([...walls, ...boxes], false).find((q) => wallOf(q.object));
+  const blocks = (o) => o.userData.kind !== "wall" || !seen || seen(o);
+  const h = wallCaster.intersectObjects([...walls, ...boxes], false).find((q) => blocks(q.object) && wallOf(q.object));
+  if (!best) { // 흐린 벽뿐: 문·창을 눌렀으면 그 벽, 아니면 흐린 벽도 막는 것으로
+    if (!h) return wallUnderRay(model, ray, openingWall, out);
+    if (out) out.opening = h.object.name;
+    return wallOf(h.object);
+  }
   const near = h && h.distance <= bestD + NEAR_HIT_M;
   if (out && near && h.object.userData.kind !== "wall") out.opening = h.object.name;
   return near ? wallOf(h.object) : best;
