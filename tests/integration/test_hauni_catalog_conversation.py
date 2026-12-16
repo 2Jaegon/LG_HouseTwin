@@ -127,6 +127,7 @@ def test_registered_query_filtered_by_budget_is_not_reported_as_unregistered(con
     assert not got["catalog_result"]["recommendations"]
     assert got["catalog_result"]["empty"]["reason"] != "unregistered_model"
     assert "미등록" not in got["message"]
+    assert "가격이 확인되지 않은 모델" not in got["message"]
 
 
 @pytest.mark.slow
@@ -148,3 +149,36 @@ def test_every_actual_catalog_sku_and_category_through_design_api(conversation):
             failures.append({"category":metadata["id"],"rows":len(rows)})
     assert len(products) >= 1200 and len(category_metadata(products)) >= 24
     assert failures == []
+
+def test_exact_catalog_lookup_crosses_wrong_tab_and_room_only_for_models(conversation):
+    client, _, _ = conversation
+    rows=client.get('/api/catalog?category=dishwasher&zone=bedroom&q=X321GB3S').json()
+    assert rows[0]['sku']=='X321GB3S'
+    assert client.get('/api/catalog?category=dishwasher&q=정수기').json()==[]
+
+
+def test_hypothetical_household_is_used_without_saving_it(conversation):
+    client,service,pid=conversation
+    before=copy.deepcopy(service.get_project(pid))
+    response=client.post(f'/api/projects/{pid}/assembly/recommendations',json={
+        'zone_id':'qa-k','needs':{'wanted':['refrigerator']},'comparison_people_count':6})
+    assert response.status_code==200,response.text
+    assert response.json()['planning_context']['household']['people_count']==6
+    assert response.json()['planning_context']['household']['source']=='hypothetical'
+    assert service.get_project(pid)==before
+
+@pytest.mark.parametrize('prompt,sku,quantity',[
+    ('65NU850BENA 설계에 추가해 줘','65NU850BENA',1),
+    ('DEE6BGE 두 대 설계에 담아 줘','DEE6BGE',2),
+])
+def test_explicit_model_selection_has_exact_color_and_requested_quantity(conversation,prompt,sku,quantity):
+    got=assist(conversation,prompt)
+    assert got['patch']['skus']==[sku]
+    assert got['patch'].get('sku_quantities',{}).get(sku,1)==quantity
+
+
+def test_family_fact_plus_product_lookup_does_not_generate_a_layout_preview(conversation):
+    got=assist(conversation,'넷이 살아요. 식기세척기 보여줘')
+    assert got['patch']['people_count']==4
+    assert not got['patch'].get('preview')
+    assert got['catalog_result']['recommendations']

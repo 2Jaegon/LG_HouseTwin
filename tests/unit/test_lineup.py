@@ -22,7 +22,9 @@ def test_every_lineup_category_has_a_real_product():
 
 def test_every_category_has_a_korean_label():
     core = (WEB / "js/core.js").read_text(encoding="utf-8")
-    block = re.search(r"export const CATEGORY = {(.*?)};", core, re.S).group(1)
+    assert 'export { CATEGORY } from "./catalogconversation.js"' in core
+    shared = (WEB / "js/catalogconversation.js").read_text(encoding="utf-8")
+    block = re.search(r"export const CATEGORY = {(.*?)};", shared, re.S).group(1)
     labels = set(re.findall(r"(\w+):", block))
     assert {p["category"] for p in CAT} <= labels
 

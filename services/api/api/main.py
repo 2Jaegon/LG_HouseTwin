@@ -1610,6 +1610,7 @@ class PlansIn(BaseModel):
 
 
 class RecommendationsIn(BaseModel):
+    comparison_people_count: Optional[int] = Field(None,ge=1,le=12)
     model_config = {"extra":"forbid"}
     needs: Optional[NeedsIn] = None
     before_area: bool = Field(False,strict=True)
@@ -2699,7 +2700,7 @@ def catalog(category: Optional[str] = None, zone: Optional[str] = None, q: Optio
     metadata = {row["id"]: row for row in category_metadata(s.catalog.products)}
     return [{**p.model_dump(), "category_label": metadata.get(p.category, {}).get("label", p.category),
              "category_aliases": metadata.get(p.category, {}).get("aliases", []),
-             "benefit": s.benefit(p.sku, p.price_krw)} for p in s.catalog.search(category, zone, q)]
+             "benefit": s.benefit(p.sku, p.price_krw)} for p in s.catalog.search(category, zone, q, global_model_query=bool(q))]
 
 
 SAMPLES = {"synthetic_room.usdz", "apt_living_kitchen.usdz", "studio_living.usdz", "ugscan_2026-11-18.usdz"}

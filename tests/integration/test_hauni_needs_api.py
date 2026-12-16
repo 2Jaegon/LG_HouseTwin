@@ -55,7 +55,8 @@ def test_chat_sets_household_and_panel_shows_same_categories_and_models_in_order
     tops = [g["skus"][0] for g in requested]
     assert [t["sku"] for t in d["picks"]] == tops
     msg = d["message"]
-    assert msg.index("식기세척기 1순위") < msg.index("냉장고 1순위")
+    assert msg.index("식기세척기:") < msg.index("냉장고:")
+    assert msg.index(tops[0]) < msg.index(tops[1])
     assert not svc.get_project(pid)["scene_state"].get("kitchen_assembly", {}).get("skus")  # 모델을 설계에 넣지 않는다
 
     d2 = say(c, pid, zone, "냉장고는 그냥 쓰고 인덕션부터 볼래", needs)

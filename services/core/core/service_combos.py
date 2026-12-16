@@ -313,7 +313,8 @@ class ComboMixin:
             needs = {"wanted": patch.get("categories") or design.get("categories") or []}
         zone_id = patch.get("zone_id") or design.get("zone_id")
         try:
-            got = self.assembly_recommendations(pid, scope=design.get("scope") or "kitchen", zone_id=zone_id, needs=needs)
+            got = self.assembly_recommendations(pid, scope=design.get("scope") or "kitchen", zone_id=zone_id, needs=needs,
+                comparison_people_count=out.get("candidate_people_count") if transient else None)
         except Exception:  # noqa: BLE001 - preserve draft and expose a retry, never pretend it is an empty result
             out["catalog_error"] = {"reason":"request_failed", "message":"추천 목록을 불러오지 못했어요. 다시 시도해 주세요."}
             out["message"] = out["catalog_error"]["message"]
@@ -351,7 +352,7 @@ class ComboMixin:
             lines.append(f"수량을 포함한 합계 {combo['total_krw']:,}원")
             if combo.get("remaining_krw") is not None and combo["remaining_krw"] >= 0:
                 lines.append(f"예산에서 {combo['remaining_krw']:,}원 남아요.")
-        elif combo.get("price_complete") is False:
+        elif combo.get("price_complete") is False and any(pick.get("sku") for pick in picks):
             lines.append("가격이 확인되지 않은 모델이 있어 합계는 확정하지 않았어요.")
         if combo.get("deficit_krw"):
             lines.append(f"현재 조건에서 예산이 최소 {combo['deficit_krw']:,}원 부족해요.")
