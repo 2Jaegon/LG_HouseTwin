@@ -47,7 +47,7 @@ import { guideHtml, guideState } from "./setupguide.js";
 import { readLength, fmtMm, cardSpot } from "./measure.js";
 import { mountSiteMeasure, siteBody, wallSpot } from "./sitemeasure.js";
 import { DIM_EDGE_PX, dimChainSvg, openMeasureView, savedText } from "./measureview.js";
-import { moveTarget, pullDistance, snapMove, sashDistance, movedSeg, moveRange, movedWalls, outward, fitMove as fitMoveTo, slideOpening, openingSpan, lengthEnds, lengthMove, moveNote as sharedMoveNote, mergedText, WIN_STYLES, WIN_PRESETS, wallTopMm, presetMm, presetTitle } from "./wallmove.js";
+import { pullDistance, snapMove, sashDistance, movedSeg, moveRange, movedWalls, outward, fitMove as fitMoveTo, slideOpening, openingSpan, lengthEnds, lengthMove, moveNote as sharedMoveNote, mergedText, WIN_STYLES, WIN_PRESETS, wallTopMm, presetMm, presetTitle } from "./wallmove.js";
 import { sectionSvg, sectionInset, wallHeightLimits, opEnds, endsHtml, endsBand, wireEnds, opFromEnds } from "./wallsection.js";
 import { swatchUrl, TEXTURE_KO } from "./finishes.js";
 import { mountSaveBar } from "./account.js";
@@ -623,8 +623,9 @@ export async function customer(pid) {
     // 고른 물건만 누른 채 끌면 잡힌다 (IKEA·Planner 5D처럼 먼저 눌러 고르고 옮긴다). 안 고른 물건 위에서 끌면 화면이 돈다
     // 고정한 물건은 끌어도 안 움직인다. 잡은 채 휠이나 E+마우스로 돌린다
     canGrab: (hit) => !curtainArm && !lightArm && !lightRealState && !laundryRealState && !runEd && !kitReal && mode === "move" && !armed && !armedRouter && !armedStart && !wallDraw && !wallPicking && !wallMove && !measuring && !furnPick
-      && (hit.type === "placement" ? hit.id === selPl || (multi.size >= 2 && multi.has(cabHost(hit).id)) : hit.id === selObj || (multi.size >= 2 && multi.has(hit.id))) && !isLocked(hit.id),
+      && (hit.type === "router" || (hit.type === "placement" ? hit.id === selPl || (multi.size >= 2 && multi.has(cabHost(hit).id)) : hit.id === selObj || (multi.size >= 2 && multi.has(hit.id)))) && !isLocked(hit.id), // 공유기는 고르지 않고 바로 잡는다
     onGrab: (hit, point) => {
+      if (hit.type === "router") { pickUp(hit, point); return; } // 공유기: 누른 채 끌면 따라오고 놓으면 그 자리 (누르기만으로는 안 든다, 지예 12-16)
       hit = cabHost(hit);
       if (hit.type === "placement") { selPl = hit.id; selObj = null; } else { selObj = hit.id; selPl = null; }
       if (!(multi.size >= 2 && multi.has(hit.id))) multi = new Set(hit.type === "placement" ? groupOf(hit.id)?.ids || [] : []); // 여러 개 고른 채 끌면 같이 (스캔 가구도)
@@ -723,7 +724,7 @@ export async function customer(pid) {
       if(!runEd&&curtains?.selected())curtains.select(null);
       if(!runEd&&(selectedLightId||lightRealState))lighting?.select(null);
       if (measuring) { if (hit?.type === "wall") measureWall(hit.id); return; }
-      if (wallMove) { if (hit?.type === "wall") moveWallHandlers.pick?.(hit.id, hit.opening); else if (hit?.type !== "opening" && point) moveWallHandlers.to(point); return; } // 창·문은 '창·문' 모드에서만 고른다
+      if (wallMove) { if (hit?.type === "wall") moveWallHandlers.pick?.(hit.id, hit.opening); return; } // 누르면 고르기만. 옮기기는 고른 벽을 잡고 끌 때만 (지예 12-16)
       if (kitReal) return; // 하우니 주방 미리 보기 중: 저장 안 된 장면이라 고치지 않는다 (아래 막대에서 적용·그만 보기)
       if (runEd) { // 벽면 맞춤가구 편집 중: 벽을 누르면 그 벽, 장이나 냉장고(장 안 냉장고도)를 누르면 그것을 고른다
         if (hit?.type === "wall" && runEd.picking()) runEd.pickWall(hit.id);
@@ -741,7 +742,7 @@ export async function customer(pid) {
         if (paintRoom) pickPaintRoom(null); // 방 밖을 누르면 푼다
       }
       if (point && floorAction(point)) return;
-      if (hit?.type === "router") { if (mode === "move" && !armed) pickUp(hit, point); return; }
+      if (hit?.type === "router") { if (mode === "move" && !armed) setHint("공유기를 누른 채 끌면 옮겨져요"); return; } // 누르기만으로는 들지 않는다 (지예 12-16: 옮기기는 잡고 끌기)
       if (hit?.type === "placement" || hit?.type === "object") { // 누른 곳(등받이·헤드·상판)을 기억해 두면 색 버튼이 그 부위부터 연다
         const same = hit.id === (hit.type === "placement" ? selPl : selObj), key = partHit(hit);
         if (key || !same) colourPart = key;
@@ -2776,7 +2777,7 @@ export async function customer(pid) {
       if (!wallHit) return;
       if (wallMove.kind === "op") { moveWallHandlers.pick(wallHit, opHit?.opening_id); if (opHit) startOpDrag(e, opHit); return; } // 창·문 모드: 창·문을 고르고 누른 채 끌면 벽을 따라 옮긴다. 벽을 누르면 넣을 벽
       if (opHit && wallMove.id === wallHit) return; // 벽 고치기: 고른 벽의 창·문 자리를 눌러도 벽만 (끌어 옮기지 않는다)
-      if (wallMove.id !== wallHit && moveWallHandlers.pick?.(wallHit)) return; // 다른 벽에 맞춰 옮겼으면 끌기는 시작하지 않는다
+      if (wallMove.id !== wallHit) moveWallHandlers.pick?.(wallHit); // 다른 벽을 누르면 고르고, 누른 채 끌면 바로 옮긴다 (누르기만으로는 옮기지 않는다)
       wallMove.drag2d = { x: e.clientX, y: e.clientY, moved: false };
       svg.setPointerCapture(e.pointerId);
       return;
@@ -3702,7 +3703,7 @@ export async function customer(pid) {
     viewer.setWallPreview?.(null);
     if (wallMove) { viewer.setTape(null); renderInspector(); if (!wallMove.id) setHint(wallMove.kind === "op" ? OP_HINT : MOVE_HINT); }
   });
-  const PICKED_HINT = "옮길 자리(나란한 벽이나 바닥)를 누르면 그리로 옮겨요 · 벽을 누른 채 끌어도 돼요 · 오른쪽에 mm로 적어도 돼요 · Esc 그만";
+  const PICKED_HINT = "고른 벽을 누른 채 끌면 옮겨져요 (나란한 벽 줄에 붙어요 · Alt 누르면 안 붙어요) · 오른쪽에 mm로 적어도 돼요 · Esc 그만";
   let peekKey = ""; // 같은 자리 위에서는 안내 글을 다시 쓰지 않는다
   moveWallHandlers = {
     set: (on, kind = "wall") => { // kind "wall": 벽 고치기, "op": 창·문
@@ -3732,31 +3733,21 @@ export async function customer(pid) {
         return true;
       }
       // 벽 고치기: 창·문 자리를 눌러도 그 벽 (창·문은 '창·문' 모드에서)
-      // 벽을 고른 채 나란한 다른 벽을 누르면 고른 벽을 그 벽 줄까지 옮긴다 (지예: 옮길 벽을 고르고 어디로 옮길지 누르면 이동). 같은 줄이거나 나란하지 않으면 그 벽을 고른다
-      const cur = wallMove.id && wallById(wallMove.id);
-      // 미리 보기로 옮겨 그린 그 벽을 누른 것: 보여 준 자리로 옮긴다 (벽이 커서 밑으로 와 있다)
-      const t = cur && moveTarget(cur, { wall: wallById(id) }, room.walls);
-      if (t?.act === "move") { wallMove.d = t.d; wallMove.stop = t.stop; showMove(); moveTo(t.d); return true; }
+      // 다른 벽을 누르면 그 벽을 고르기만 한다. 옮기기는 잡고 끌 때만 (지예 12-16: 누른 자리로 옮겨지는 게 불편. 나란한 벽 줄에는 끄는 동안 붙는다)
       wallMove.id = id; wallMove.d = 0; wallMove.stop = null; wallMove.op = null; peekKey = "";
       showMove();
       setHint(PICKED_HINT);
       renderInspector(); draw();
     },
-    // 바닥을 누른 자리로 (가까운 벽 줄·면엔 붙는다)
-    to: (p) => {
-      const w = wallMove?.kind === "wall" && wallMove.id && wallById(wallMove.id), t = w && moveTarget(w, { point: p }, room.walls);
-      if (t?.act === "move") { wallMove.d = t.d; wallMove.stop = t.stop; showMove(); moveTo(t.d); }
-    },
-    // 마우스를 올린 자리: 누르면 어디로 갈지 3D에 옅게 그리고 위에 한 줄로 알려 준다
+    // 마우스를 올린 자리: 위에 한 줄로 알려 준다 (고른 벽 위면 끌어서 옮기기, 다른 벽 위면 고르기)
     hover: (p) => {
       const w = wallMove?.kind === "wall" && wallMove.id && wallById(wallMove.id);
       if (!w) return;
       // 안내 글만 바꾼다. 고른 벽을 커서 자리로 옮겨 그리지 않는다 (지예 12-11: 벽이 마우스를 따라오는 것 빼기)
-      const t = p && hoverWallId !== w.wall_id ? moveTarget(w, hoverWallId ? { wall: wallById(hoverWallId) } : { point: p }, room.walls) : null;
-      const key = t ? `${t.act}:${t.d ?? t.wall_id}` : "";
+      const key = !p || !hoverWallId ? "" : hoverWallId === w.wall_id ? "grab" : "pick";
       if (key === peekKey) return;
       peekKey = key;
-      setHint(t?.act === "move" ? `누르면 여기로 옮겨요 · ${moveNote(w, t.d, t.stop)}` : t?.act === "pick" ? "누르면 이 벽을 골라요" : PICKED_HINT);
+      setHint(key === "grab" ? "이 벽을 누른 채 끌면 옮겨져요" : key === "pick" ? "누르면 이 벽을 골라요" : PICKED_HINT);
     },
     drag: (p, o = {}) => {
       const w = wallMove?.kind === "wall" && wallMove.id && wallById(wallMove.id);
