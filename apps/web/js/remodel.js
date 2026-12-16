@@ -3790,11 +3790,7 @@ export async function customer(pid) {
       // 위치 조정: 그림 위에 폭, 옆에 높이 (지예 12-16 스케치). 슬라이더는 3D 테두리 끌기 계산에만 쓰고 숨긴다
       const posHtml = `<div class="op-tab" role="tabpanel" aria-labelledby="opTab-pos">
           <p class="hint-sm">3D에서 가운데를 잡고 끌면 자리가 바뀌어요. 다른 벽 위로 끌어 놓으면 그 벽으로 가요. 테두리의 점을 끌면 크기가 바뀌어요.</p>
-          <div class="op-fig">
-            <div class="op-fig-w">${cell("w", "폭")}</div>
-            <div class="op-fig-body"><div class="op-shape${win ? " win" : ""}" aria-hidden="true"></div>${cell("h", "높이")}</div>
-            ${win ? `<div class="op-fig-s">${cell("s", "창 아래")}</div>` : ""}
-          </div>
+          <div class="op-fig">${cell("w", "폭")}<span></span><div class="op-shape${win ? " win" : ""}" aria-hidden="true"></div>${cell("h", "높이")}${win ? cell("s", "창 아래") : ""}</div>
           <p class="sz-unit op-unit">단위 mm</p>
           ${endsHtml("x", "", [0, L], [e0.l, e0.r], { names: ["왼쪽 끝", "오른쪽 끝"] })}
           ${endsHtml("y", door ? "높이" : "아래·위", [0, H], [e0.b, e0.t], { keys: ["b", "t"], only: door ? "t" : null, names: ["아래 끝", "위 끝"] })}
