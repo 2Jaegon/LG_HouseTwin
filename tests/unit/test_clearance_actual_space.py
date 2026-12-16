@@ -136,3 +136,25 @@ def test_side_measurement_preserves_each_side_and_adds_one_side_requirement():
     assert gaps["side_any"]["need_mm"] == 100
     assert gaps["side_any"]["mm"] == pytest.approx(60)
     assert gaps["side_any"]["ok"] is False
+
+def test_required_total_width_does_not_turn_one_side_gap_into_two_symmetric_gaps():
+    p = product()
+    p.required_space_mm = Dims(w=700)
+    result = check_pose(room(), p, Pose((2, 1.5), UP), CFG, others=flank(100, 0))
+    assert result.verdict == Verdict.FIT
+
+
+def test_scanned_high_side_furniture_does_not_block_lower_product_side_clearance():
+    r = room()
+    r.objects = [RoomObject(object_id=pid, category="cabinet", bbox_m=BBox(w=.2, h=.2, d=.6),
+                            position=(x, 2.1, 1.5)) for pid, x in (("left-high", 1.56), ("right-high", 2.44))]
+    result = check_pose(r, product(), Pose((2, 1.5), UP), CFG)
+    assert result.verdict == Verdict.FIT
+
+
+def test_neighbor_rendered_overhang_is_part_of_top_obstacle():
+    upper = block("upper-overhang", (2.6, 1.5), size=(.4, .4, .7), base=1.8)
+    upper["env_m"] = {"left": .15}
+    top = measure(room(), product(side_total=None), Pose((2, 1.5), UP), CFG, others=[upper])["top"]
+    assert top["ref"] == "upper-overhang"
+    assert top["mm"] == pytest.approx(10)
