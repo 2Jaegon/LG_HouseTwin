@@ -16,7 +16,6 @@ MATCH_M = 0.6      # 스캔 벽에서 이 안쪽의 나란한 도면 벽 면이�
 PARALLEL_SIN = 0.05
 OVERLAP = 0.5      # 스캔 벽 길이의 이만큼은 도면 벽과 겹쳐야 같은 벽
 MIN_SCAN_M = 0.3   # 이보다 짧은 스캔 벽은 견주지 않는다 (벽 이음매 토막. 도면 벽이 나뉜 곳의 50 cm 조각은 견준다)
-CLEAR_M = 0.3      # 나란한 스캔 벽에서 이만큼 떨어져 스캔 바닥 안을 지나는 도면 벽 구간은 스캔에서 뚫린 곳
 STEP_M = 0.05      # 도면 벽을 이 간격으로 잘라 뚫린 곳을 찾는다
 JOINT_GAP_M = 0.06 # 와 닿는 도면 벽 면에서 트인 곳까지 남기는 틈
 MIN_OPEN_M = 0.5   # 이보다 짧게 뚫린 구간은 내지 않는다 (벽 끝 토막)
@@ -87,6 +86,9 @@ def _open_spans(w, walls, scan_walls, scan_floors, seen):
     u = _dir(w.start, w.end)
     near = [sw for sw in scan_walls if abs(_cross(u, _dir(sw.start, sw.end))) <= PARALLEL_SIN]
     joined = [o for o in walls if o is not w and abs(_cross(u, _dir(o.start, o.end))) > PARALLEL_SIN]
+    # 나란한 스캔 벽이 같은 벽으로 볼 거리(MATCH_M) 안이면 그 벽이 조금 비켜 찍힌 것이라 뚫지 않는다.
+    # 짝지을 때(_match)는 겹친 길이도 보니, 길이가 달라 짝이 안 된 벽도 여기서 거른다 (우리 집 부엌 옆 벽, 2026-12-16)
+    clear = (w.thickness_m or DEFAULT_THICK_M) / 2 + MATCH_M
     covered = []
     for sw in seen:
         ts = [(p[0] - w.start[0]) * u[0] + (p[1] - w.start[1]) * u[1] for p in (sw.start, sw.end)]
@@ -97,7 +99,7 @@ def _open_spans(w, walls, scan_walls, scan_floors, seen):
         t = (i + 0.5) * L / n
         p = (w.start[0] + u[0] * t, w.start[1] + u[1] * t)
         is_open = (any(_inside(p, f) for f in scan_floors) and not any(a <= t <= b for a, b in covered)
-                   and all(_seg_dist(p, sw.start, sw.end) > CLEAR_M for sw in near)
+                   and all(_seg_dist(p, sw.start, sw.end) > clear for sw in near)
                    and all(_seg_dist(p, o.start, o.end) > (o.thickness_m or DEFAULT_THICK_M) / 2 + JOINT_GAP_M for o in joined))
         if is_open:
             cur = [i * L / n, (i + 1) * L / n] if cur is None else [cur[0], (i + 1) * L / n]
