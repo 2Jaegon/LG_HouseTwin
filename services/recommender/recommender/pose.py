@@ -189,7 +189,7 @@ def _clear(p: Product) -> tuple[float, float, float, tuple[str, ...]]:
         return derived if stated is None else stated if derived is None else max(stated, derived)
 
     # side_total(한쪽에만 두면 되는 옆 여유)은 어느 쪽에 둘지 몰라 사각형에는 넣지 않는다
-    side = pick(c.side, from_space(req.w, dims.w, 2))
+    side = pick(c.side, from_space(req.w, dims.w, 2) if c.side_total is None else None)
     top = pick(c.top, from_space(req.h, dims.h))
     back = pick(c.back, from_space(req.d, dims.d))
     missing = tuple(name for name, v in (("옆", side if side is not None else c.side_total), ("위", top), ("뒤", back))
@@ -597,12 +597,21 @@ def check_pose(room: Room, product: Product, pose: Pose, cfg: FitConfig | None =
     if product.clearance_mm.side_total is not None:
         # 사각형 R에는 좌우 각각의 여유만 넣는다. 편측 조건은 실제 틈을 별도로 비교한다.
         from .gaps import measure
-        side_gap = measure(room, product, pose, cfg, others, hidden, base).get("side_any") or {}
+        side_gaps = measure(room, product, pose, cfg, others, hidden, base)
+        side_gap = side_gaps.get("side_any") or {}
         if side_gap.get("ok") is False:
             add("side_clearance_blocked", Verdict.NO_FIT, side_gap.get("ref"),
                 label=f"한쪽 옆 여유가 {product.clearance_mm.side_total:g} mm 이상이어야 해요")
         elif side_gap.get("ok") is None:
             add("side_clearance_unknown", Verdict.CONDITIONAL)
+        need_width = product.required_space_mm.w
+        if need_width is not None and need_width > product.product_dims_mm.w + product.clearance_mm.side_total:
+            # 전체 필요 폭이 별도로 더 크면 두 틈의 합계도 검사하되, 반씩 강제 배분하지 않는다.
+            left, right = side_gaps["left"]["mm"], side_gaps["right"]["mm"]
+            if left is None or right is None:
+                add("side_clearance_unknown", Verdict.CONDITIONAL)
+            elif left + product.product_dims_mm.w + right < need_width - .5:
+                add("clearance_blocked", Verdict.NO_FIT, label=f"설치에 필요한 전체 폭 {need_width:g} mm가 부족해요")
     if clear_unknown:
         add("clearance_unknown", Verdict.CONDITIONAL, label=clearance_unknown_label(clear_unknown))
     if cfg.scanned_max_conditional:

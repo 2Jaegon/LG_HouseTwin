@@ -13,7 +13,7 @@ from core.models import Product, Room
 
 from . import geometry as g
 from .fit import FitConfig
-from .collide import span
+from .collide import env, span
 from .pose import EPS, Pose, _nearest_wall, _wall_height, product_size, rect, wall_rect, overlaps
 
 BAND_TRIM_M = 0.002   # 띠를 이만큼 줄여서 모서리만 스치는 것(등 뒤 벽 등)은 옆 틈으로 세지 않는다
@@ -46,7 +46,7 @@ def _obstacles(room: Room, others: Iterable[dict], hidden: Iterable[str], base: 
         if o.object_id in hidden:
             continue
         lo, hi = o.position[1] - o.bbox_m.h / 2, o.position[1] + o.bbox_m.h / 2
-        if base <= EPS or (hi > base + EPS and lo < top - EPS):
+        if hi > base + EPS and lo < top - EPS:
             out.append(("object", o.object_id, rect((o.position[0], o.position[2]), o.yaw_rad, o.bbox_m.w, o.bbox_m.d), 0.0))
     for o in others:
         if (o.get("placement_id") or o.get("sku")) in hidden:
@@ -80,8 +80,10 @@ def _above(room: Room, footprint, top: float, others: Iterable[dict], hidden: se
         if ref in hidden:
             continue
         lo, hi = span(o, outer=True)
-        if hi > top + EPS and overlaps(footprint, rect(tuple(o["center_xz"]), o.get("yaw_rad", 0.0) - math.pi / 2,
-                                                        o["size_m"][0], o["size_m"][2])):
+        e = env(o)
+        poly = rect(tuple(o["center_xz"]), o.get("yaw_rad", 0.0) - math.pi / 2,
+                    o["size_m"][0], o["size_m"][2], left=e["left"], right=e["right"], front=e["front"])
+        if hi > top + EPS and overlaps(footprint, poly):
             candidates.append((max(0.0, lo - top), "placement", ref))
     return candidates
 
