@@ -102,8 +102,9 @@ def test_unknown_official_size_is_not_filled_from_the_rendered_model(service, sk
 def test_typed_catalog_size_filter_also_checks_the_larger_existing_model(service):
     narrow = service.find(Conditions(category="refrigerator", space_w=650, space_h=2000, space_d=680))
     wide = service.find(Conditions(category="refrigerator", space_w=650, space_h=2000, space_d=750))
-    narrow_row = next(row for row in narrow["items"] if row["product"]["sku"] == "X321GB3S")
-    wide_row = next(row for row in wide["items"] if row["product"]["sku"] == "X321GB3S")
+    # find는 색상 SKU마다 중복 카드가 아니라 같은 family의 대표 SKU 한 개를 반환한다.
+    narrow_row = next(row for row in narrow["items"] if row["product"]["sku"] in SKUS[:3])
+    wide_row = next(row for row in wide["items"] if row["product"]["sku"] in SKUS[:3])
     assert narrow_row["fit"]["verdict"] == "no_fit"
     assert wide_row["fit"]["verdict"] == "conditional"
     assert wide_row["product"]["product_dims_mm"]["d"] == 670
