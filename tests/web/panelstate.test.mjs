@@ -22,3 +22,12 @@ test('패널 밖으로 옮긴 포커스를 빼앗지 않고 앵커가 없어져�
   const next=panel();next.scrollTop=0;next.querySelectorAll=s=>s==='details'?[next.detail]:[];
   mod.restorePanelState(next,snapshot,{});assert.equal(next.scrollTop,480);assert.equal(next.focused,undefined);
 });
+
+test('만드는 중 화면에 가려진(inert) 패널은 위치를 재지 않는다 (밑에서 편집기를 여는 동안 화면을 멈추지 않게)',async()=>{
+  const mod=await import('../../apps/web/js/panelstate.js');
+  const old=panel();old.closest=s=>s==='[inert]'?{}:null;
+  old.getBoundingClientRect=()=>{throw new Error('가려진 패널에서 레이아웃을 강제로 계산했다');};
+  const snapshot=mod.capturePanelState(old,{});
+  const next=panel();next.scrollTop=0;next.getBoundingClientRect=old.getBoundingClientRect;
+  mod.restorePanelState(next,snapshot,{});assert.equal(next.scrollTop,0);
+});

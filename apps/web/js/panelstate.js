@@ -28,6 +28,8 @@ function details(root) {
   return result;
 }
 export function capturePanelState(root,memory={}) {
+  // 만드는 중 화면(makeflow.js)에 가려진 편집기는 사람이 만질 수 없다. 여기서 위치를 재면 그때마다 레이아웃을 새로 계산해 그 화면이 멈춘다
+  if (root?.closest?.('[inert]')) return null;
   memory.details ||= new Map();
   details(root).forEach(({key,element})=>memory.details.set(key,element.open));
   const active=(root.ownerDocument || globalThis.document)?.activeElement;
