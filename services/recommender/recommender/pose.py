@@ -32,6 +32,8 @@ LABELS = {
     "outside_room": "방 밖",
     "hits_wall": "벽을 뚫고 들어감",
     "clearance_blocked": "설치 이격 공간 부족",
+    "side_clearance_blocked": "한쪽에 필요한 옆 여유 공간 부족",
+    "side_clearance_unknown": "한쪽 옆 여유 공간 확인 필요",
     "tight": "여유가 마진보다 적음",
     "overlaps_object": "기존 가구와 겹침",
     "overlaps_placement": "다른 제품과 겹침",
@@ -445,6 +447,7 @@ def check_pose(room: Room, product: Product, pose: Pose, cfg: FitConfig | None =
         add("outside_room", Verdict.NO_FIT)
 
     hidden = set(hidden)  # 치운 가구 id + 철거한 벽 id
+    others = [o for o in others if (o.get("placement_id") or o.get("sku")) not in hidden]
     INF = float("inf")
     # (종류, id, 바닥 사각형, 밑면 높이, 윗면 높이)
     obstacles: list[tuple[str, str, list[g.Pt], float, float]] = [("wall", w.wall_id, wall_rect(w), 0.0, INF) for w in room.walls
@@ -591,6 +594,15 @@ def check_pose(room: Room, product: Product, pose: Pose, cfg: FitConfig | None =
             add("plan_only", Verdict.CONDITIONAL, wall.wall_id)
             break
 
+    if product.clearance_mm.side_total is not None:
+        # 사각형 R에는 좌우 각각의 여유만 넣는다. 편측 조건은 실제 틈을 별도로 비교한다.
+        from .gaps import measure
+        side_gap = measure(room, product, pose, cfg, others, hidden, base).get("side_any") or {}
+        if side_gap.get("ok") is False:
+            add("side_clearance_blocked", Verdict.NO_FIT, side_gap.get("ref"),
+                label=f"한쪽 옆 여유가 {product.clearance_mm.side_total:g} mm 이상이어야 해요")
+        elif side_gap.get("ok") is None:
+            add("side_clearance_unknown", Verdict.CONDITIONAL)
     if clear_unknown:
         add("clearance_unknown", Verdict.CONDITIONAL, label=clearance_unknown_label(clear_unknown))
     if cfg.scanned_max_conditional:
