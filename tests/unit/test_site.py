@@ -194,3 +194,15 @@ def test_guide_on_open_wall_has_only_height():
     s = find_site(room, at, yaw=math.pi / 2)
     keys = [x["key"] for x in guide(room, s, at)]
     assert "d_mm" not in keys and "h_mm" in keys
+
+
+def test_measuring_the_shown_width_keeps_the_walls():
+    # 화면에는 mm로 반올림해 보인다. 고객이 같은 값을 재 넣으면 벽을 옮기지 않는다 (옮길 수 없는 벽이어도 저장돼야 최종 판정이 된다)
+    room = niche_room()
+    walls = {w.wall_id: w for w in room.walls}
+    walls["nr"] = W("nr", (2.0004, -0.7), (2.0004, 0))
+    walls["nb"] = W("nb", (1, -0.7), (2.0004, -0.7))
+    walls["b"] = W("b", (2.0004, 0), (4, 0))
+    room = room.model_copy(update={"walls": list(walls.values())})
+    after = apply_site(room, entry(room, w_mm=900))  # 안쪽 폭 900.4 mm
+    assert same(after.wall("nr"), room.wall("nr")) and same(after.wall("nl"), room.wall("nl"))
