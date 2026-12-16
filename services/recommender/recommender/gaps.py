@@ -57,10 +57,11 @@ def _obstacles(room: Room, others: Iterable[dict], hidden: Iterable[str], base: 
     return out
 
 
-def _entry(mm: Optional[float], need: Optional[float], kind=None, ref=None, line=None) -> dict:
+def _entry(mm: Optional[float], need: Optional[float], kind=None, ref=None, line=None, raw: Optional[float] = None) -> dict:
+    """raw: 겹치면 음수인 틈(m). 맞추기(slide_fix)가 겹친 만큼을 알아야 해서 따로 둔다 (화면의 mm는 0에서 멈춘다)."""
     ok = None if mm is None or need is None else mm >= need - OK_TOL_MM
     return {"mm": None if mm is None else round(mm, 1), "need_mm": need, "ok": ok, "kind": kind, "ref": ref,
-            "line": [[round(x, 4), round(y, 4)] for x, y in line] if line else None}
+            "line": [[round(x, 4), round(y, 4)] for x, y in line] if line else None, "raw_m": raw}
 
 
 def measure(room: Room, product: Product, pose: Pose, cfg: FitConfig | None = None, others: Iterable[dict] = (),
@@ -94,9 +95,9 @@ def measure(room: Room, product: Product, pose: Pose, cfg: FitConfig | None = No
             vals = [sign * p[axis] for p in cut]
             if not vals or max(vals) <= 0:   # 띠 밖이거나 반대쪽에 있는 것
                 continue
-            dist = max(min(vals) - half, 0.0)
-            if best is None or dist < best[0]:
-                best = (dist, kind, ref, side)
+            raw = min(vals) - half
+            if best is None or raw < best[4]:
+                best = (max(raw, 0.0), kind, ref, side, raw)
         return best
 
     out = {}
@@ -106,12 +107,12 @@ def measure(room: Room, product: Product, pose: Pose, cfg: FitConfig | None = No
         if hit is None:
             out[name] = _entry(None, own_side)
             continue
-        dist, kind, ref, side = hit
+        dist, kind, ref, side, raw = hit
         need = max(own_side or 0.0, side) if (own_side is not None or side > 0) else None
-        out[name] = _entry(dist * 1000, need, kind, ref, [world(sign * w / 2, 0), world(sign * (w / 2 + dist), 0)])
+        out[name] = _entry(dist * 1000, need, kind, ref, [world(sign * w / 2, 0), world(sign * (w / 2 + dist), 0)], raw)
     hit = nearest(1, -1, d / 2, w / 2)
     out["back"] = (_entry(None, c.back) if hit is None else
-                   _entry(hit[0] * 1000, c.back, hit[1], hit[2], [world(0, -d / 2), world(0, -d / 2 - hit[0])]))
+                   _entry(hit[0] * 1000, c.back, hit[1], hit[2], [world(0, -d / 2), world(0, -d / 2 - hit[0])], hit[4]))
     if room.walls:
         wall, _ = _nearest_wall(room, pose.center_xz)
         out["top"] = _entry((_wall_height(wall) - (base + h)) * 1000, c.top, "ceiling", wall.wall_id)
@@ -139,3 +140,34 @@ def fill_width(room: Room, product: Product, pose: Pose, cfg: FitConfig | None =
     ux, uy = math.cos(pose.yaw_rad - math.pi / 2), math.sin(pose.yaw_rad - math.pi / 2)
     shift = (gr - gl) / 2
     return (pose.center_xz[0] + ux * shift, pose.center_xz[1] + uy * shift), new_w
+
+
+def slide_fix(gp: dict, w: float, stretch: bool = False, min_w: float = 0.1) -> dict:
+    """맞추기: 옆 틈(measure 결과)만 보고 폭 축으로 얼마나 밀면 양옆 여유가 맞는지.
+
+    shift_u: 폭 축(+ = 오른쪽)으로 옮길 거리(m). 이미 맞으면 0.
+    양옆이 다 막혀 틈이 모자라면 stretch(폭을 바꿀 수 있는 장)는 w에 틈에 맞는 폭을, 아니면 short_mm에 모자란 mm를 준다.
+    한쪽 면이 본체 가운데를 넘어 들어와 있으면(옆 틈이 아니라 위에 겹침) 밀지 않는다: blocked=True.
+    """
+    out = {"shift_u": 0.0, "w": None, "short_mm": None, "slot_mm": None, "blocked": False}
+    side = {}
+    for name in ("left", "right"):
+        e = gp.get(name) or {}
+        raw = e.get("raw_m")
+        if raw is not None and raw <= -w / 2:
+            out["blocked"] = True
+            return out
+        side[name] = (raw, (e.get("need_mm") or 0.0) / 1000)
+    (lraw, lneed), (rraw, rneed) = side["left"], side["right"]
+    lo = -math.inf if lraw is None else lneed - lraw   # 이만큼은 오른쪽으로 가야 왼쪽 여유가 찬다
+    hi = math.inf if rraw is None else rraw - rneed    # 이보다 더 가면 오른쪽 여유가 모자란다
+    if lo <= hi + EPS:
+        out["shift_u"] = min(max(0.0, lo), hi) if lo <= hi else (lo + hi) / 2
+        return out
+    slot = lraw + rraw + w - lneed - rneed  # 양옆이 다 막힌 경우만 여기 온다
+    out["slot_mm"] = round(slot * 1000, 1)
+    if stretch and slot >= min_w:
+        out["w"], out["shift_u"] = slot, ((rraw - rneed) - (lraw - lneed)) / 2
+    else:
+        out["short_mm"] = round((w - slot) * 1000, 1)
+    return out
