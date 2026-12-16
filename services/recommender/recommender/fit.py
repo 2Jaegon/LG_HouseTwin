@@ -148,6 +148,13 @@ def front_space(p: Product, cfg: FitConfig) -> tuple[Optional[float], bool]:
     두 번째 값: LGE.COM 값이 없어 기본값(FIT_FRONT_DEFAULT_MM)을 가정했는지."""
     if p.install_type != "freestanding":
         return None, False
+    # 공식 개방 높이가 등록된 상향 뚜껑은 전방 여닫이 문이 아니다.
+    lid = p.install_mm.get("lid_open_height")
+    if lid is not None and math.isfinite(lid) and p.product_dims_mm.h is not None and lid > p.product_dims_mm.h:
+        return None, False
+    opened = p.install_mm.get("open_depth")
+    if opened is not None and math.isfinite(opened) and p.product_dims_mm.d is not None and opened > p.product_dims_mm.d:
+        return opened-p.product_dims_mm.d, False
     if p.door_swing_mm is not None:
         return p.door_swing_mm, False
     if p.category in DOOR_CATEGORIES:

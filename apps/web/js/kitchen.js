@@ -8,6 +8,23 @@ import { cabinetSection } from "./catalogsections.js";
 
 export const CAB_PREFIX = "decor:cab_";
 export const cabKindOf = (sku) => (typeof sku === "string" && sku.startsWith(CAB_PREFIX) ? sku.slice(CAB_PREFIX.length) : null);
+// 장 본체가 바닥에 들어가도 내부 가전의 설치 불가·미확인을 초록 배너로 덮지 않는다.
+export function cabinetBadgeReview(placement, bodyVerdict) {
+  const order = {fit:0, conditional:1, unknown:2, no_fit:3}, check = placement?.cab_check;
+  const result = {verdict:bodyVerdict, summary:null};
+  if (!placement?.cab || !check || !(check.verdict in order)) return result;
+  return order[check.verdict] > order[bodyVerdict]
+    ? {verdict:check.verdict, summary:check.summary || null} : result;
+}
+// 기존 장 검토에서는 일반 냉장고도 비교한다. 새 장의 빌트인 분류는 유지한다.
+export function cabinetCandidates(catalog, hosts, mode, ruleSkus) {
+  return catalog.filter(p => hosts.includes(p.category)
+    && (["built_in", "built_in_look"].includes(p.install_type)
+      || (mode === "existing" && ["refrigerator", "kimchi_refrigerator", "freezer"].includes(p.category)))
+    && p.listed !== false && ["ACTIVE", "SOLD_OUT"].includes(p.sale_status) && p.product_dims_mm?.w)
+    .map(p => ({sku:p.sku, name:p.name, rule:ruleSkus.has(p.sku)}))
+    .sort((a,b) => b.rule-a.rule || a.name.localeCompare(b.name, "ko"));
+}
 const HOST_KINDS = new Set(["fridge", "dishwasher", "oven_tall", "cooktop_base", "tvwall"]);
 const VERDICT_KO = { fit: "적합", conditional: "조건부", no_fit: "불가", unknown: "판정 불가" };
 const MARK = { fit: "✓", conditional: "!", no_fit: "✕", unknown: "?" };
@@ -172,6 +189,7 @@ function verdictHtml(chk, kind) {
 
 function doorHtml(r) {
   if (!r) return "";
+  if (r.rigSweep) return ""; // 같은 장의 실제 모델 검사 카드를 문 패널에서 보여 준다
   const what = r.hits.map((h) => `<li><span>${esc(h.label)}</span><b>${h.fromDeg}°부터</b></li>`).join("");
   const why = `문을 ${r.openDeg}°까지 ${r.stepDeg}°마다 열어 봤어요. 문짝을 두께 60 mm 판으로 본 3D 근사예요. LG 공식 판정과 따로 봐요${r.assumed ? ". 문 밑 높이는 기준이 없어 150 mm로 봤어요" : ""}`;
   return `<section class="cab-door ${r.clear ? "ok" : "bad"}" aria-label="3D 문 열림 근사 검사" title="${esc(why)}">

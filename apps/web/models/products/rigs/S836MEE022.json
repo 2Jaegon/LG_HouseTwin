@@ -414,10 +414,10 @@
    ],
    "sign": -1,
    "parent": null,
-   "max_deg": 120,
-   "pose_deg": 120,
+   "max_deg": 143,
+   "pose_deg": 143,
    "official_max_deg": null,
-   "range_status": "visualization temporary 120; exact official maximum unconfirmed",
+   "range_status": "official installation drawing reference angle; hardware maximum and full path unverified",
    "baseline": [
     "LeftSeal",
     "LeftDoorBack",
@@ -434,16 +434,18 @@
     "forward_mm": 0
    },
    "evidence": {
-    "max_category": "visualization_estimate",
-    "max_source": null,
+    "max_category": "official_drawing_reference",
+    "max_source": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
     "path_verified": false,
-    "installation_eligible": false
+    "installation_eligible": false,
+    "checked_at": "2026-12-16"
    },
    "closed_position_glb_m": [
     -0.45650002360343933,
     0.02500000037252903,
     0.3500000238418579
-   ]
+   ],
+   "official_reference_deg": 143
   },
   "door_right": {
    "pivot_mm": [
@@ -453,10 +455,10 @@
    ],
    "sign": 1,
    "parent": null,
-   "max_deg": 120,
-   "pose_deg": 120,
+   "max_deg": 144,
+   "pose_deg": 144,
    "official_max_deg": null,
-   "range_status": "visualization temporary 120; exact official maximum unconfirmed",
+   "range_status": "official installation drawing reference angle; hardware maximum and full path unverified",
    "baseline": [
     "RightSeal",
     "RightDoorBack",
@@ -473,16 +475,18 @@
     "forward_mm": 0
    },
    "evidence": {
-    "max_category": "visualization_estimate",
-    "max_source": null,
+    "max_category": "official_drawing_reference",
+    "max_source": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
     "path_verified": false,
-    "installation_eligible": false
+    "installation_eligible": false,
+    "checked_at": "2026-12-16"
    },
    "closed_position_glb_m": [
     0.45650002360343933,
     0.02500000037252903,
     0.3500000238418579
-   ]
+   ],
+   "official_reference_deg": 144
   }
  },
  "drawers": {

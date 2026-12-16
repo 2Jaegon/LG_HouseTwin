@@ -133,7 +133,8 @@ def test_water_and_power_stay_site_checks_even_next_to_a_sink():
 
 
 def test_rules_point_only_at_the_models_the_guide_names():
-    assert RULES.get("DEE6BGE") is None  # 낮은 걸레받이용(DE)은 이 표가 아니다
+    assert RULES.get("DEE6BGE")["id"] == "dw-builtin-de"  # 현재 확인한 DE 전용 저상 가이드
+    assert "DEE6BGE" not in RULES.get("DUE6BGE")["applies_to"]
     assert RULES.get("DFE6BGE") is None
     assert RULES.get("G646GBB021") is None  # 같은 G646이라도 카탈로그에 공식 값이 없는 모델에는 복사하지 않는다
 

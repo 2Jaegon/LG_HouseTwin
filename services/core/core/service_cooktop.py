@@ -229,6 +229,7 @@ class CooktopMixin:
             try:
                 product = self.catalog.get(sku)
                 x["category"], x["name"] = product.category, product.name
+                x["needs_drain"] = product.needs_drain
             except KeyError:
                 # 사용자 정의 가구의 역할은 서버가 붙인 표식이다. 실제 LG 종류를 덮어쓰지 않는다.
                 x["category"] = x.get("category") or x.get("planning_role")
@@ -261,7 +262,8 @@ class CooktopMixin:
                 old_sinks = self._kitchen_sinks(project.get("project_id"), room)
                 x["utility_moved"] = bool(old_sinks and min(math.dist(x["center_xz"], (o.position[0], o.position[2])) for o in old_sinks) > 0.5)
             elif category and not is_decor(x.get("sku")):
-                utility_reviews[pid] = U.judge({"sku": x.get("sku"), "category": category, "name": x.get("name", "")}, x, pins)
+                utility_reviews[pid] = U.judge({"sku": x.get("sku"), "category": category, "name": x.get("name", ""),
+                                              "needs_drain": x.get("needs_drain")}, x, pins)
         site = ((scene.get("kitchen") or {}).get("planning_site") or {})
         at = next((x["center_xz"] for x in normalized if x.get("island") and x.get("category") == "cooktop"),
                   next((x["center_xz"] for x in normalized if x.get("center_xz")), (0, 0)))

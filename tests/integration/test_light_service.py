@@ -126,7 +126,7 @@ def test_explicit_table_follow_moves_as_a_unit_and_keeps_old_position_if_blocked
 
 def test_catalog_product_door_space_is_reserved_without_placement_metadata():
     s=service();prepare(s)
-    s.catalog=SimpleNamespace(get=lambda sku:SimpleNamespace(category='refrigerator',install_type='freestanding',door_swing_mm=700))
+    s.catalog=SimpleNamespace(get=lambda sku:SimpleNamespace(category='refrigerator',install_type='freestanding',door_swing_mm=700,install_mm={}))
     s.p['scene_state']['placements']=[{'placement_id':'fridge','sku':'FRIDGE','center_xz':[3,2],'size_m':[.8,2,.7],'base_m':0,'yaw_rad':0}]
     result=s.place_light('p',{'model':'floor1','center_xz':[4.1,2]})
     assert result['check']['state']=='blocked'
