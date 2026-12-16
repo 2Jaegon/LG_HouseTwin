@@ -127,20 +127,26 @@ def measure(room: Room, product: Product, pose: Pose, cfg: FitConfig | None = No
 
     out = {}
     own_side = c.side
+    side_mm = {}
     for name, sign in (("left", -1), ("right", 1)):
         hit = nearest(0, sign, w / 2, d / 2)
         if hit is None:
+            side_mm[name] = None
             out[name] = _entry(None, own_side)
             continue
         dist, kind, ref, side = hit
+        side_mm[name] = dist * 1000
         need = max(own_side or 0.0, side) if (own_side is not None or side > 0) else None
         out[name] = _entry(dist * 1000, need, kind, ref, [world(sign * w / 2, 0), world(sign * (w / 2 + dist), 0)])
     if c.side_total is not None:
         # 편측은 두 틈의 합계가 아니다. 어느 한쪽이라도 실제 요구치를 만족해야 한다.
-        known = [out[name] for name in ("left", "right") if out[name]["mm"] is not None]
-        best = max(known, key=lambda x: x["mm"], default=None)
-        if best is not None and (best["mm"] >= c.side_total - OK_TOL_MM or len(known) == 2):
-            out["side_any"] = _entry(best["mm"], c.side_total, best["kind"], best["ref"], best["line"])
+        known = [name for name in ("left", "right") if side_mm[name] is not None]
+        best_name = max(known, key=lambda name: side_mm[name], default=None)
+        satisfied = best_name is not None and side_mm[best_name] >= c.side_total - EPS * 1000
+        if best_name is not None and (satisfied or len(known) == 2):
+            best = out[best_name]
+            out["side_any"] = _entry(side_mm[best_name], c.side_total, best["kind"], best["ref"], best["line"])
+            out["side_any"]["ok"] = satisfied  # 표시용 반올림 허용치를 필수 설치 기준에 더하지 않는다.
         else:
             out["side_any"] = _entry(None, c.side_total)
     hit = nearest(1, -1, d / 2, w / 2)
