@@ -50,3 +50,19 @@ export function newTargets(placements, seen) {
 export function hauniMeasureText(name, m) {
   return `${name}${josa(name, "은")} ${WHY[m.need] || ""} 주변 공간을 재야 해요.`.replace(/\s+/g, " ");
 }
+
+/** 3D 위 글자(화면 x·y, 대략 너비 w px)가 서로 겹치면 뒤의 것을 아래로 비킨 y 목록. 레이아웃을 읽지 않는다 (매 프레임 부름) */
+export function spreadTags(pts, h = 26) {
+  const placed = [];
+  return pts.map((p) => {
+    let y = p.y;
+    for (let moved = true; moved;) {
+      moved = false;
+      for (const q of placed) {
+        if (Math.abs(p.x - q.x) < (p.w + q.w) / 2 && Math.abs(y - q.y) < h) { y = q.y + h; moved = true; }
+      }
+    }
+    placed.push({ x: p.x, y, w: p.w });
+    return y;
+  });
+}

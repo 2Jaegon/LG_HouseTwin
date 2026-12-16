@@ -45,7 +45,7 @@ const WALLS = {
     const tap = async (p) => { if (opts.hasTouch) await page.touchscreen.tap(...p); else await page.mouse.click(...p); await page.waitForTimeout(200); };
     const cls = (w) => page.locator(`.wc-wall[data-wall="${w}"]`).getAttribute("class");
     const menu = () => page.evaluate(() => [...document.querySelectorAll(".rm-choice [data-rm]")].map((b) => b.textContent));
-    const choose = async (k) => { await page.locator(`.rm-choice [data-rm="${k}"]`).click(); await page.waitForTimeout(150); };
+    const choose = async (k) => { await page.locator(".rm-choice [data-rm]").nth(k === "wall" ? 0 : 1).click(); await page.waitForTimeout(150); }; // 벽 다음이 그 벽의 문·창
     const opGone = (lab) => page.evaluate((lab) => [...document.querySelectorAll("#wcOpenings .wc-op")].some((x) => x.getAttribute("aria-label")?.startsWith(lab) && x.classList.contains("gone")), lab);
 
     // 제거하기: 문 자리를 누르면 그 벽이 지워진다 (문만 빠지지 않는다)
@@ -54,6 +54,11 @@ const WALLS = {
     await tap(await page.evaluate(() => { const l = document.querySelector('.wc-wall[data-wall="w2"]'), q = l.ownerSVGElement.createSVGPoint(); q.x = 6; q.y = 3.5; const r = q.matrixTransform(l.getScreenCTM()); return [r.x, r.y]; }));
     check(`${label}: 문·창 없는 자리는 고르기 없이 바로 벽이 지워진다`, (await cls("w2")).includes("gone") && !(await menu()).length, await cls("w2"));
     await page.evaluate(() => document.querySelector('.wc-wall[data-wall="w2"]').dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true })));
+    // 문 달린 벽은 문 자리가 아닌 곳을 눌러도 벽·문 중 고른다 (지예 12-16: 벽을 누르면 창·문도 지울 수 있게)
+    const w5End = await page.evaluate(() => { const l = document.querySelector('.wc-wall[data-wall="w5"]'), q = l.ownerSVGElement.createSVGPoint(); q.x = +l.getAttribute("x1") + (+l.getAttribute("x2") - +l.getAttribute("x1")) * 0.2; q.y = +l.getAttribute("y1") + (+l.getAttribute("y2") - +l.getAttribute("y1")) * 0.2; const r = q.matrixTransform(l.getScreenCTM()); return [r.x, r.y]; });
+    await tap(w5End);
+    check(`${label}: 문 달린 벽의 문 아닌 곳을 눌러도 벽·문 중 고르는 메뉴`, JSON.stringify(await menu()) === JSON.stringify(["벽 지우기", "문 지우기"]) && !(await cls("w5")).includes("gone"), JSON.stringify(await menu()));
+    await page.keyboard.press("Escape"); await page.waitForTimeout(150);
     await tap(await at("d1"));
     check(`${label}: 문 자리를 누르면 벽·문 중 고르는 메뉴`, JSON.stringify(await menu()) === JSON.stringify(["벽 지우기", "문 지우기"]), JSON.stringify(await menu()));
     await choose("op");

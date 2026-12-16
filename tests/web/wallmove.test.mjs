@@ -272,3 +272,15 @@ test("다 덮지 않는 새시 줄에서 멈추면 겹친 자리만 이 벽 하�
   assert.match(note, /그 벽의 문·창은 이 벽으로/);
   assert.match(moveNote(w3, 1.5, { d: 1.5, kind: "line", wall_id: "w7" }, walls), /하나로 합쳐요/); // 다 덮으면 그대로
 });
+
+test("도면 테두리 밖으로 한 점도: 점 사이로 들어온 홈·끝에서 꺾인 테두리·통째로 밖인 벽", async () => {
+  const { outlineReach } = await import("../../apps/web/js/wallmove.js");
+  const notch = [[0, 0], [4, 0], [4, 4.5], [2.05, 4.5], [2.05, 3.6], [1.95, 3.6], [1.95, 4.5], [0, 4.5]];
+  const corner = [[0, 0], [4, 0], [4, 3.6], [3.9, 3.6], [3.9, 4.5], [0, 4.5]];
+  const w3 = W("w3", [4, 3], [0, 3]);
+  assert.equal(Math.round(outlineReach(notch, w3, [0, 1]) * 1000), 600);
+  assert.equal(Math.round(outlineReach(corner, w3, [0, 1]) * 1000), 600);
+  const small = [[0, 0], [4, 0], [4, 3.5], [0, 3.5]], sash = W("w7", [0, 4.5], [4, 4.5]);
+  assert.equal(outlineReach(small, sash, [0, 1]), 0);                       // 예전에 밖으로 민 새시는 더 못 나가고
+  assert.equal(Math.round(outlineReach(small, sash, [0, -1]) * 1000), 4500); // 안으로는 돌아온다
+});

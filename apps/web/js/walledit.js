@@ -110,11 +110,6 @@ export function pickWall(p, walls, tol, { ops = [], centre = [0, 0] } = {}) {
   return (o && walls.find((w) => w.id === o.wall)) || hitWall(p, walls, tol);
 }
 
-/** 누른 자리의 문·창: 빈칸(tol 안) 위거나 문짝·여는 호 안. 제거하기에서 벽/문/창 중 고르게 한다 (지예 12-16) */
-export function pickOpening(p, ops, walls, tol, centre = [0, 0]) {
-  return hitOpening(p, ops, walls, tol) || hitSwing(p, ops, walls, centre);
-}
-
 /** 누른 자리에서 tol(m) 안에 있는 가장 가까운 문·창. ops: {wall(벽 id), offset_m, width_m} */
 export function hitOpening(p, ops, walls, tol) {
   const byId = Object.fromEntries(walls.map((w) => [w.id, w]));
