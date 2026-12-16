@@ -19,6 +19,7 @@ PERP_COS = 0.087         # 약 5°: 이보다 작으면 수직
 NICHE_MAX_M = 1.5        # 옆벽이 이보다 짧으면 벽감
 MAX_DELTA_M, MAX_DELTA_RATIO = 0.3, 0.15  # 잰 값이 지금 값과 이보다 크게 다르면 다른 자리를 잰 것
 MIN_SIZE_M = 0.1
+SAME_M = 0.0005  # 화면은 mm로 반올림해 보인다: 보인 값을 그대로 재 넣으면 벽을 옮기지 않는다
 REACH_M = 1.2  # 벽감이 아닌 벽 구간: 뒷벽에서 이만큼 안에 선 가전만 그 자리로 본다
 
 
@@ -231,7 +232,7 @@ def apply_site(room: Room, e: dict) -> Room:
     s = site()
     if e.get("w_mm") is not None:
         delta = _check(s.w_m, e["w_mm"] / 1000, "폭")
-        if abs(delta) > 1e-6:
+        if abs(delta) > SAME_M:
             u, _ = _unit(walls[s.back])
             # 벽감은 양옆을 반씩 (가전이 가운데 그대로), 벽 구간은 붙은 벽이 적은 한쪽만 (같으면 오른쪽)
             order = sorted([[("r", s.right)], [("l", s.left)]], key=lambda q: _side_cost(walls, q[0][1]))
@@ -256,7 +257,7 @@ def apply_site(room: Room, e: dict) -> Room:
         if not s.niche:
             raise SiteError("깊이는 벽감(움푹 들어간 자리)만 잴 수 있어요")
         delta = _check(s.d_m, e["d_mm"] / 1000, "깊이")
-        if abs(delta) > 1e-6:
+        if abs(delta) > SAME_M:
             _, n, _ = _frame(walls[s.back], at)
             try:
                 _move(walls, openings, s.back, (-n[0] * delta, -n[1] * delta))
