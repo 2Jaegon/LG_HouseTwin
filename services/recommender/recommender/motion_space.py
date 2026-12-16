@@ -14,13 +14,19 @@ def check_motion_space(room, product, pose, *, others=(), hidden=(), base=0.0):
         return []
     w, h, d = size
     values = product.install_mm
+    checks = []
+    if values.get("installation_profile_unconfirmed") == 1:
+        checks.append({"code": "installation_profile_unconfirmed", "verdict": "conditional",
+                       "label": "설치가이드와 일반 설명서의 적용 프로필·기준면을 현장에서 확인해 주세요"})
     lid = values.get("lid_open_height")
-    if lid is None or not math.isfinite(lid) or lid <= h*1000:
-        return []
-    target = base+lid/1000
+    lid = lid if lid is not None and math.isfinite(lid) and lid > h*1000 else None
+    ow, od = values.get("open_width"), values.get("open_depth")
+    envelope = all(v is not None and math.isfinite(v) and v > 0 for v in (ow, od))
+    if lid is None and not envelope:
+        return checks
+    target = base+lid/1000 if lid else None
     footprint = rect(pose.center_xz, pose.yaw_rad-math.pi/2, w, d)
     hidden = set(hidden)
-    checks = []
 
     def block(ref, height):
         checks.append({"code": "lid_open_height", "ref": ref, "verdict": "no_fit",
@@ -28,16 +34,20 @@ def check_motion_space(room, product, pose, *, others=(), hidden=(), base=0.0):
                        "label": f"뚜껑 개방 높이 {lid:g} mm를 확보할 수 없어요"})
 
     visible = room.model_copy(update={"walls": [x for x in room.walls if x.wall_id not in hidden]})
-    if visible.walls:
+    if visible.walls and lid:
         wall, _ = _nearest_wall(visible, pose.center_xz)
         if _wall_height(wall) < target-EPS:
             block(wall.wall_id, _wall_height(wall))
+    obstacles = []
+    from .door_clearance import wall_solid_obstacles
+    obstacles.extend(wall_solid_obstacles(room, hidden))
     for ob in room.objects:
         if ob.object_id in hidden:
             continue
         lo, hi = ob.position[1]-ob.bbox_m.h/2, ob.position[1]+ob.bbox_m.h/2
         poly = rect((ob.position[0], ob.position[2]), ob.yaw_rad, ob.bbox_m.w, ob.bbox_m.d)
-        if hi > base+h-EPS and lo < target-EPS and overlaps(footprint, poly):
+        obstacles.append({"id": ob.object_id, "poly": poly, "y0": lo, "y1": hi})
+        if lid and hi > base+h-EPS and lo < target-EPS and overlaps(footprint, poly):
             block(ob.object_id, lo)
     for ob in others:
         ref = ob.get("placement_id") or ob.get("sku")
@@ -47,9 +57,24 @@ def check_motion_space(room, product, pose, *, others=(), hidden=(), base=0.0):
         e = env(ob)
         poly = rect(tuple(ob["center_xz"]), ob.get("yaw_rad", 0)-math.pi/2,
                     ob["size_m"][0], ob["size_m"][2], left=e["left"], right=e["right"], front=e["front"])
-        if hi > base+h-EPS and lo < target-EPS and overlaps(footprint, poly):
+        obstacles.append({"id": ref, "poly": poly, "y0": lo, "y1": hi})
+        if lid and hi > base+h-EPS and lo < target-EPS and overlaps(footprint, poly):
             block(ref, lo)
     # 개방 높이 도면만으로 숨은 힌지의 전체 회전 경로를 검증한 것으로 보지 않는다.
-    checks.append({"code": "lid_path_unknown", "verdict": "conditional",
-                   "label": "뚜껑 개방 높이는 검사했어요. 힌지 경로와 용기 인출은 현장 확인이 필요해요"})
+    if lid:
+        checks.append({"code": "lid_path_unknown", "verdict": "conditional",
+                       "label": "뚜껑 개방 높이는 검사했어요. 힌지 경로와 용기 인출은 현장 확인이 필요해요"})
+    if envelope:
+        right = values.get("opening_right")
+        if right in (0, 1):
+            extra = max(0, ow/1000-w)
+            opened = rect(pose.center_xz, pose.yaw_rad-math.pi/2, w, d,
+                          left=extra if right == 0 else 0, right=extra if right == 1 else 0,
+                          front=max(0, od/1000-d))
+            for ob in obstacles:
+                if ob["y1"] > base+EPS and ob["y0"] < base+h-EPS and overlaps(opened, ob["poly"]):
+                    checks.append({"code": "open_envelope", "ref": ob["id"], "verdict": "no_fit",
+                                   "label": f"공식 열린 외곽 {ow:g} × {od:g} mm 확보 범위에 장애물이 있어요"})
+        checks.append({"code": "open_path_unknown", "verdict": "conditional",
+                       "label": "열린 전체 외곽과 숨은 힌지·서랍의 실제 이동 경로는 별도로 확인해 주세요"})
     return checks

@@ -152,6 +152,9 @@ def front_space(p: Product, cfg: FitConfig) -> tuple[Optional[float], bool]:
     lid = p.install_mm.get("lid_open_height")
     if lid is not None and math.isfinite(lid) and p.product_dims_mm.h is not None and lid > p.product_dims_mm.h:
         return None, False
+    opened = p.install_mm.get("open_depth")
+    if opened is not None and math.isfinite(opened) and p.product_dims_mm.d is not None and opened > p.product_dims_mm.d:
+        return opened-p.product_dims_mm.d, False
     if p.door_swing_mm is not None:
         return p.door_swing_mm, False
     if p.category in DOOR_CATEGORIES:

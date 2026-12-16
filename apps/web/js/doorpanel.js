@@ -30,11 +30,14 @@ export function doorPanelHtml({ category, doors, report = null, generic = false 
   }
   const official = doors.parts.filter(p=>p.kind==="door"&&p.official&&Number.isFinite(p.officialDeg))
     .map(p=>`${p.label} ${Math.round(p.officialDeg)}°`).join(" · ");
+  const reference = doors.parts.filter(p=>p.kind==="door"&&Number.isFinite(p.referenceDeg))
+    .map(p=>`${p.label} ${p.referenceDeg}°`).join(" · ");
   return `<section class="door-panel" id="doorPanel" aria-label="문 열어 보기">
     <header><h3>문 열어 보기</h3><span class="dp-tag" title="전달받은 모델의 화면 재현 동작이에요. 문을 열고 닫아도 설치 판정은 바뀌지 않아요">미리보기</span>
       <span class="dp-sp"></span><button type="button" class="ghost small" id="doorToggle" aria-pressed="${doors.open ? "true" : "false"}">${doors.open ? "모두 닫기" : "모두 열기"}</button></header>
     ${generic ? `<p class="dp-note">사진 참고 가구의 문 동작 미리보기예요. 문을 열고 닫아도 배치 판정은 바뀌지 않고, 문 앞 공간은 따로 검사하지 않아요.</p>`
     : `${official ? `<p class="dp-note">공식 최대 ${esc(official)}</p>` : ""}
+    ${reference ? `<p class="dp-note">설치 도면 기준 ${esc(reference)} · 하드웨어 최대각·힌지 경로는 확인 필요</p>` : ""}
     <p class="dp-check ${report ? (report.clear ? "ok" : "bad") : "unk"}" title="${esc(interferenceWhy(report))}"><b>문 간섭</b> ${esc(interferenceText(report))}<span class="sr"> · ${esc(interferenceWhy(report))}</span></p>`}
   </section>`;
 }
