@@ -13,9 +13,10 @@ test("집이 생겨도 게이지 값을 한 번에 올리지 않는다", () => {
   assert.deepEqual(sets.map((l) => l.trim().startsWith("shown = stepGauge(")), [true], sets.join("\n"));
 });
 
-test("제품 목록 카드는 화면 밖이면 그리기·배치 계산을 건너뛴다 (카드 280여 개, 높이 6만 px)", () => {
+test("만드는 중 화면에 가려진 제품 목록은 화면 밖 카드 계산을 건너뛴다 (카드 280여 개, 높이 6만 px)", () => {
   const css = readFileSync(new URL("../../apps/web/studio.css", import.meta.url), "utf8");
-  const rule = css.match(/#lib\s*>\s*li\.prod\s*\{[^}]*\}/)?.[0] || "";
+  assert.doesNotMatch(css, /(^|\n)\s*#lib\s*>\s*li\.prod\s*\{[^}]*content-visibility/); // 평소에는 그대로 (색을 바꿀 때 목록이 밀리지 않게)
+  const rule = css.match(/\[inert\]\s+#lib\s*>\s*li\.prod\s*\{[^}]*\}/)?.[0] || "";
   assert.match(rule, /content-visibility:\s*auto/);
   assert.match(rule, /contain-intrinsic-size:\s*auto\s+\d+px/); // 처음 보기 전에도 스크롤 길이가 비슷하게
 });

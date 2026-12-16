@@ -38,11 +38,9 @@ export function capturePanelState(root,memory={}) {
   const flows=nodes(root,'.pfl');const one=root.querySelector?.('.pfl');if(one&&!flows.includes(one))flows.push(one);
   const containers=[{element:root,key:null},...nodes(root,'[data-panel-scroll]').map(element=>({element,key:locator(root,element)})),...flows.filter(element=>!element.hasAttribute?.('data-panel-scroll')).map(element=>({element,key:{selector:'.pfl',index:0}}))];
   const scroll=containers.filter(({element})=>Number.isFinite(element.scrollTop)).map(({element,key})=>{
-    // 화면 밖이라 그리지 않는 카드(content-visibility) 속은 재지 않는다. 재면 그 카드를 하나하나 다시 계산해 몇 초씩 멈춘다
-    const rects=new Map(),box=el=>{if(!rects.has(el))rects.set(el,el.getBoundingClientRect());return rects.get(el);};
-    const rect=element.getBoundingClientRect?.(),visible=el=>{if(!el?.getBoundingClientRect||el.checkVisibility?.({contentVisibilityAuto:true})===false)return false;const r=box(el);return r&&rect&&r.bottom>rect.top&&r.top<rect.bottom;};
-    const choices=[...nodes(element,'input, select, button, summary'),...nodes(element,'[data-pf-card]')].filter(visible).sort((a,b)=>box(a).top-box(b).top);
-    const anchor=visible(focused)?focused:choices.find(el=>box(el).top>=rect.top)||choices[0];
+    const rect=element.getBoundingClientRect?.(),visible=el=>{const r=el?.getBoundingClientRect?.();return r&&rect&&r.bottom>rect.top&&r.top<rect.bottom;};
+    const choices=[...nodes(element,'input, select, button, summary'),...nodes(element,'[data-pf-card]')].filter(visible).sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top);
+    const anchor=visible(focused)?focused:choices.find(el=>el.getBoundingClientRect().top>=rect.top)||choices[0];
     return {key,top:element.scrollTop,left:element.scrollLeft || 0,anchor:locator(root,anchor),offset:anchor&&rect?anchor.getBoundingClientRect().top-rect.top:null};
   });
   return {scroll,focus,details:new Map(memory.details)};

@@ -131,9 +131,9 @@
 .order-benefits :is(a, button, select, summary, input):focus-visible,
 #lib .prod:focus-visible,
 #pls li[data-sel]:focus-visible { outline: var(--ax-focus-ring, 2px solid var(--lg)); outline-offset: 2px; }
-/* 제품 카드가 280여 개(목록 높이 6만 px)라 목록을 다시 그릴 때마다 전부 배치를 다시 계산해 '3D로 만드는 중' 화면이 멈췄다.
-   화면 밖 카드는 건너뛴다. 높이는 처음 볼 때 잰 값을 기억하고, 그 전에는 카드 평균 높이로 둔다 */
-#lib > li.prod { content-visibility: auto; contain-intrinsic-size: auto 240px; }
+/* 제품 카드가 280여 개(목록 높이 6만 px)라 '3D로 만드는 중' 화면 밑에서 편집기가 목록을 다시 그릴 때마다 전부 배치를 다시 계산해
+   그 화면이 멈췄다. 가려져 있는 동안(inert)만 화면 밖 카드를 건너뛴다. 평소에 켜 두면 색을 바꿀 때 목록이 10~30px 밀린다 */
+[inert] #lib > li.prod { content-visibility: auto; contain-intrinsic-size: auto 240px; }
 .benefit-warn, .benefit-stale, .benefit-mismatch { margin: 0; padding: 8px 10px; border-radius: 10px; background: var(--warn-bg); color: var(--warn); font-size: 12px; }
 .benefit-prices.is-warn strong, .benefit-prices.is-warn .bp-disc { color: var(--graphite); font-weight: 500; }
 .benefit-prices { display: flex; flex-direction: column; gap: 4px; padding: 11px 12px; border-radius: 12px; background: var(--sheet); font-size: 13px; font-variant-numeric: tabular-nums; }
