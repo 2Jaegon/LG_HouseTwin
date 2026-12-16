@@ -1714,8 +1714,8 @@ export function makeViewer(el, handlers = {}) {
       const h = new THREE.Group();
       h.position.copy(P(...mid[k]));
       h.lookAt(h.position.x + n[0], h.position.y, h.position.z + n[1]);
-      h.scale.setScalar(Math.max(1, cam.position.distanceTo(h.position) / 8)); // 멀리서 봐도 보일 만큼만 (지예 12-16: 점이 너무 컸다)
-      const rim = new THREE.Mesh(new THREE.CircleGeometry(0.04, 24), knobRimMat), dot = new THREE.Mesh(new THREE.CircleGeometry(0.03, 24), knobMat);
+      h.scale.setScalar(Math.max(1, cam.position.distanceTo(h.position) / 6)); // 멀리서 봐도 보일 만큼만 (지예 12-16: 점이 너무 컸다)
+      const rim = new THREE.Mesh(new THREE.CircleGeometry(0.045, 24), knobRimMat), dot = new THREE.Mesh(new THREE.CircleGeometry(0.034, 24), knobMat);
       const grip = new THREE.Mesh(new THREE.CircleGeometry(0.13, 16), edgeGripMat); // 보이는 점보다 넓게 잡힌다 (휴대폰 손가락)
       rim.renderOrder = 8; dot.renderOrder = 9; dot.position.z = 0.001;
       grip.userData.edge = k;

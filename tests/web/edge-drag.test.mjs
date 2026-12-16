@@ -58,7 +58,7 @@ test("테두리 손잡이 점은 작게 (지예 12-16: 잡아 끄는 점이 너�
   const r = (name) => +pl.match(new RegExp(`${name} = new THREE\\.Mesh\\(new THREE\\.CircleGeometry\\(([0-9.]+)`))[1];
   assert.ok(r("rim") <= 0.045, r("rim"));
   assert.ok(r("grip") >= 2.5 * r("rim"));
-  assert.match(pl, /h\.scale\.setScalar\(Math\.max\(1, cam\.position\.distanceTo\(h\.position\) \/ 8\)\)/);
+  assert.match(pl, /h\.scale\.setScalar\(Math\.max\(1, cam\.position\.distanceTo\(h\.position\) \/ 6\)\)/);
 });
 
 test("사이드바 X 버튼은 네모 가운데 (grid면 숨긴 '닫기' 글자가 둘째 줄이 돼 X가 위로 뜬다)", () => {
