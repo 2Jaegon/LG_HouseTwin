@@ -1876,6 +1876,7 @@ class Service(RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin
         if is_flat(prod.sku):
             return {}
         others = self._gap_others(p, exclude)
+        others += self._cab_gap_parts(p, exclude)
         if self._undersink(prod.sku):  # 하부장 안에 들어간 정수기: 그 하부장은 옆 틈이 아니다
             others = [x for x in others if x.get("sku") not in self.CABINETS]
         elif prod.sku in self.CABINETS:

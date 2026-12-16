@@ -297,6 +297,33 @@ class CabinetMixin:
             skip.add(me["in_cab"])
         return skip
 
+    def _cab_gap_parts(self, p: dict, exclude: str | None) -> list[dict]:
+        """장 속 빈 공간을 외경 상자로 막지 않고 3D와 같은 실제 부재를 이격 검사에 쓴다."""
+        from worker.cabinet_parts import cabinet_layout
+        pls = p["scene_state"]["placements"]
+        app = next((x for x in pls if x.get("placement_id") == exclude), None)
+        host = next((x for x in pls if app and x.get("placement_id") == app.get("in_cab") and x.get("cab")), None)
+        if host is None:
+            return []
+        layout = cabinet_layout(host["cab"])
+        if layout is None:
+            return []
+        u, f = _uf(host["yaw_rad"])
+        cx, cz = host["center_xz"]
+        out = []
+        for part in layout["parts"]:
+            if part["role"] == "addon":
+                continue
+            x0,y0,z0,x1,y1,z1 = part["box"]
+            if min(x1-x0, y1-y0, z1-z0) <= 0:
+                continue
+            x,z = (x0+x1)/2000, (z0+z1)/2000
+            out.append({"placement_id": host["placement_id"], "sku": host["sku"], "part": part["name"],
+                        "center_xz": [cx+u[0]*x+f[0]*z, cz+u[1]*x+f[1]*z], "yaw_rad": host["yaw_rad"],
+                        "size_m": [(x1-x0)/1000,(y1-y0)/1000,(z1-z0)/1000],
+                        "base_m": (host.get("base_m") or 0)+y0/1000})
+        return out
+
     # ---- 장 놓기·고치기 ----
     def _cab_category_ok(self, kind: str, sku: str):
         prod = self.catalog.get(sku)
