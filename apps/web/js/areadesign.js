@@ -29,7 +29,7 @@ export function changeDesignFinish(fs,words){
 export function chooseDesignProfile(fs,id){
  const p=(fs.designProfiles||[]).find(p=>p.profile_id===id&&p.ready_for_preview!==false);
  if(!p||!designProfileRequest(fs)||fs.design_profile_id===id)return false;
- Object.assign(fs,{design_profile_id:id,design_profile_label:p.label||'선택한 마감',previewId:null,areaPreview:null,busy:false,requestSeq:(fs.requestSeq||0)+1,designProfileError:null,designProfileNote:null,status:'선택한 마감으로 배치안을 다시 미리 봐 주세요'});
+ Object.assign(fs,{design_profile_id:id,design_profile_label:p.label||'선택한 마감',previewId:null,areaPreview:null,busy:false,requestSeq:(fs.requestSeq||0)+1,designProfileError:null,designProfileNote:'선택한 마감으로 배치안을 다시 미리 봐 주세요',status:null});
  return true;
 }
 export function selectDesignZone(fs,zone){

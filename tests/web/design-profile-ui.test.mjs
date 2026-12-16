@@ -26,7 +26,7 @@ test('프로필 카드는 사진·출처를 읽거나 노출하지 않고 미준
 });
 test('프로필 선택은 원본 대신 초안만 바꾸고 같은 배치안은 유지하며 재검수를 요구한다',()=>{
  const s=make(),plans={candidates:[{candidate_id:'layout1'}]};s.plans=plans;s.previewId='layout1';s.designProfiles=[profile];
- assert.equal(area.chooseDesignProfile(s,profile.profile_id),true);assert.equal(s.design_profile_id,profile.profile_id);assert.equal(s.previewId,null);assert.equal(s.plans,plans);assert.match(s.status,/다시|미리/);
+ assert.equal(area.chooseDesignProfile(s,profile.profile_id),true);assert.equal(s.design_profile_id,profile.profile_id);assert.equal(s.previewId,null);assert.equal(s.plans,plans);assert.match(s.designProfileNote,/다시|미리/);
  assert.equal(area.chooseDesignProfile(s,'missing'),false);assert.equal(s.design_profile_id,profile.profile_id);
 });
 test('영역별 프로필 선택과 이름은 저장·복원되며 거실로 넘겨지지 않는다',()=>{
