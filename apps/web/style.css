@@ -106,8 +106,8 @@ p { text-wrap: pretty; }
   border-bottom: 1px solid rgba(29, 28, 26, .08);
   position: sticky; top: 0; z-index: 20;
 }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-size: 18px; white-space: nowrap; letter-spacing: -.03em; }
-.brand .wm { font-weight: 700; }
+.brand { display: flex; flex-wrap: wrap; align-content: center; align-items: baseline; gap: 10px; text-decoration: none; font-size: 18px; white-space: nowrap; letter-spacing: -.03em; }
+.brand .wm { font-weight: 700; line-height: 1; } /* 글자 밑선을 로고 아래선에 맞춤(로고 img의 기준선은 아래 끝). wrap+align-content는 손가락 화면 min-height 40px에서도 한 줄을 가운데 두려고 */
 .brand .wm b { color: var(--lg); font-weight: 800; }
 .tag { font-size: 11px; font-weight: 600; letter-spacing: 0; color: var(--lg); background: var(--lg-soft); padding: 1px 7px; border-radius: 999px; }
 .install-wrap { position: relative; }

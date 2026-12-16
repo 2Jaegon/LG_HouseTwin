@@ -51,15 +51,14 @@ const safe=e=>String(e).replaceAll(token||'\0','[redacted]');
     console.log('PASS 기존 건조기 재사용·수량 유지·실제 3D 적층·저장');
     await page.evaluate(id=>window.__lgbSelect(id),fixture.ids.fridge);
     await page.waitForFunction(id=>window.__lgbDoors(id)?.parts.some(p=>p.kind!=='door'),fixture.ids.fridge);
+    // 문 열기는 따로 창 없이 누르자마자 문·서랍을 모두 열고, 다시 누르면 닫는다
     await page.locator('#actDoor').click();
-    const doors=page.locator('.dooring #doorPanel');
-    assert.equal(await doors.locator('button').count(),1);
-    await doors.locator('#doorToggle').click();
+    assert.equal(await page.locator('#actBar #doorPanel').count(),0); // 메뉴 자리에 문 창이 뜨지 않는다
     await page.waitForFunction(id=>{const d=window.__lgbDoors(id);return d.parts.every(p=>d.state[p.id]>0);},fixture.ids.fridge);
-    await doors.locator('#doorToggle').click();
+    assert.match(await page.locator('#actDoor').innerText(),/문 닫기/);
+    await page.locator('#actDoor').click();
     await page.waitForFunction(id=>Object.values(window.__lgbDoors(id).state).every(v=>v===0),fixture.ids.fridge);
     console.log('PASS 문·서랍 전체 열기/닫기 실제 컨트롤러');
-    await page.locator('#dpDone').click();
     const tableBefore=(await get()).scene_state.placements.find(p=>p.placement_id===fixture.ids.table);
     const edge=await fixtureRequest(`/placements/${fixture.ids.table}`,'PATCH',{center_xz:[30,30],snap:false,slot:false,check:'off'});
     assert.equal(edge.blocked.kind,'boundary');
