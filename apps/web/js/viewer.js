@@ -41,6 +41,7 @@ import { makeDoorLayer } from "./door3d.js";
 import { createCurtainLayer } from "./curtain3d.js";
 import { RIG_MAKERS } from "./rigs/handoff.js";
 import { driveRig, rigParts } from "./rigs/parts.js";
+import { inspectRigSweep as inspectClonedRigSweep } from "./rigs/sweep.js";
 import { ensureF2, f2Of } from "./furniture2.js";
 import { createF2Controller, f2Parts } from "./rigs/furniture2.js";
 import { sunLevels } from "./sunlight.js";
@@ -1338,7 +1339,8 @@ export function makeViewer(el, handlers = {}) {
     try {
       const c = spec && make ? make(m, spec) : createF2Controller(m, motions);
       // 문 위치·경첩 궤적은 전달본 컨트롤러가 정한다 (옆판을 파고들지 않게 안쪽으로 비켜 여는 모델도 있다). 판정에는 쓰지 않는다
-      const r = { c, d: driveRig(c, spec && make ? rigParts(spec) : f2Parts(motions)) };
+      const r = { c, d: driveRig(c, spec && make ? rigParts(spec) : f2Parts(motions)),
+        root: m, spec: spec && make ? spec : null, make, template: spec && make ? templates.get(modelKey(p)) : null };
       if (rigState.has(p.placement_id)) r.d.restore(rigState.get(p.placement_id));
       rigs.set(p.placement_id, r);
       g.userData.rig = r;
@@ -2642,6 +2644,43 @@ export function makeViewer(el, handlers = {}) {
       addonView = { volumes: !!view.volumes, open: +view.open || 0 };
       products.traverse((o) => { if (o.userData.cab && o.userData.cabCfg) setAddonView(o, addonView); });
       wakeAt = performance.now() + 500;
+    },
+    /** 실제 리그 복제본의 개폐 간섭 후보. 현재 화면·목표 상태와 공식 설치 판정은 바꾸지 않는다. */
+    inspectRigSweep(id, options = {}) {
+      const r = rigs.get(id);
+      if (!r?.spec || !r?.template?.isObject3D)
+        return { status: "needs_verification", approximate: true, physical_unverified: true, path_verified: false,
+          physical_installation: "needs_verification", reason: "rig_not_ready", parts: [], candidate_count: 0 };
+      const obstacles = options.obstacles || [];
+      if (!options.obstacles) {
+        // 숨긴 장·바닥·테두리·검사 볼륨은 빼고, 투명 유리를 포함한 실제 부재는 남긴다.
+        const add = (mesh, ref) => {
+          if (!mesh.isMesh || isSceneNodeHidden(mesh) || mesh.userData.verdictPlate || mesh.userData.doorWarn
+              || mesh.userData.reserved || mesh.userData.role === "gap" || mesh.userData.print_only) return;
+          mesh.updateWorldMatrix(true, false);
+          mesh.geometry.computeBoundingBox();
+          if (mesh.geometry.boundingBox?.isEmpty() === false)
+            obstacles.push({ id: ref, mesh: mesh.name, box: mesh.geometry.boundingBox.clone().applyMatrix4(mesh.matrixWorld) });
+        };
+        model?.updateWorldMatrix(true, true);
+        model?.traverse(mesh => {
+          const kind = mesh.userData?.kind;
+          if (kind === "wall" && mesh.isMesh && !isSceneNodeHidden(mesh)) {
+            // 전체 벽 상자는 문·창을 다시 막으므로 실제로 남아 있는 벽 조각을 사용한다.
+            const L = mesh.scale.x, H = mesh.scale.y;
+            for (const [i, [x0, x1, y0, y1]] of wallPieces(L, H, mesh.userData.holes || []).entries()) {
+              if (!(L > 0 && H > 0)) continue;
+              const box = new THREE.Box3(new THREE.Vector3(x0 / L, y0 / H, -.5), new THREE.Vector3(x1 / L, y1 / H, .5));
+              obstacles.push({ id: mesh.name, mesh: `wall-piece-${i}`, box: box.applyMatrix4(mesh.matrixWorld) });
+            }
+          } else if (["object", "door", "window", "beam"].includes(kind)) add(mesh, mesh.name);
+        });
+        for (const group of products.children) if (group.userData.placementId !== id && group.userData.sku !== "decor:rug")
+          group.traverse(mesh => add(mesh, group.userData.placementId));
+      }
+      r.root.updateWorldMatrix(true, true);
+      return inspectClonedRigSweep({ ...options, template: r.template, spec: r.spec, makeController: r.make,
+        parts: r.d.parts, worldMatrix: r.root.matrixWorld.clone(), obstacles });
     },
     doorsOf(id) {
       const r = rigs.get(id);
