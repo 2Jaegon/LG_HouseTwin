@@ -22,12 +22,35 @@ test("위에 '창·문' 모드 버튼이 따로 있고 벽 고치기와 서로 �
   assert.match(src, /wallMove = on \? \{ id: null, d: 0, stop: null, kind \} : null;/);
 });
 
-test("벽 고치기 카드에는 창·문 편집이 없고, 창·문 카드에는 벽 옮기기·높이·철거가 없다", () => {
-  assert.match(src, /if \(!opk\) wallMove\.op = null;/);
-  assert.match(src, /<section class="wm-sec op-only" aria-labelledby="wmWT">/);
-  for (const id of ["wmMoveT", "wmRmT"]) assert.match(src, new RegExp(`<section class="wm-sec wall-only" aria-labelledby="${id}">`));
+test("창·문은 벽 고치기 카드가 아니라 따로 된 창·문 카드 (지예 12-16: 벽 고치기에 넣지 말고 따로)", () => {
+  assert.match(src, /if \(opk\) \{ opCard\(box\); return; \}/);
+  const wall = src.slice(src.indexOf("    card: (box) => {"), src.indexOf("  const opCard = (box) => {"));
+  for (const bad of ["op-only", "wmDoor", "data-wm-win", "wmOpGone", "wmOpDoor", "data-wm-flip", "이 벽에 창·문 넣기"]) assert.ok(!wall.includes(bad), bad);
   const css = fs.readFileSync(new URL("../../apps/web/studio.css", import.meta.url), "utf8");
-  assert.match(css, /\.wm\.opk \.wall-only, \.wm\.wallk \.op-only \{ display: none; \}/);
+  assert.doesNotMatch(css, /\.op-only/);
+});
+
+test("창·문 카드는 벽 정보 없이 넣을 창·문 목록부터 (가전·가구 배치처럼 골라서 벽에 놓기)", () => {
+  const op = src.slice(src.indexOf("  const opCard = (box) => {"), src.indexOf("  moveWallHandlers = {"));
+  assert.ok(op.length > 100);
+  assert.match(op, /WIN_PRESETS\.map/);
+  assert.match(op, /data-op-arm="\$\{k\}"/);
+  assert.match(op, /tile\("door", "문"/);
+  assert.doesNotMatch(op, /두께/);
+  assert.doesNotMatch(op, /평면도에서 고치기/);
+});
+
+test("창·문 모드에서는 벽에 색을 입히지 않는다 (벽 고치기처럼 보이지 않게). 놓을 창·문을 든 동안만 가리킨 벽을 옅게", () => {
+  assert.match(src, /viewer\.setWallPick\(!!on, kind === "op" \? false : "one"\)/);
+  assert.match(src, /viewer\.setWallPick\(true, wallMove\.arm \? "one" : false\)/);
+});
+
+test("든 창·문은 마우스가 가리키는 벽 자리를 따라오고, 누르면 그 자리에 들어간다", () => {
+  assert.match(src, /onSurface: \(\) => \(wallMove\?\.arm \? "wall" :/);
+  assert.match(src, /hangPoint: \(o, d, p\) => \{ if \(wallMove\?\.arm\) \{ opGhost\(o, d\); return p; \}/);
+  assert.match(src, /newOpeningAt\(/);
+  assert.match(src, /placeOpening\(w, wallMove\.ghost\?\.wall === id \? wallMove\.ghost\.off : null\)/);
+  assert.match(src, /\.\.\.\(off != null \? \{ offset_m: off \} : \{\}\)/);
 });
 
 test("창·문 모드에서는 벽을 옮기지 않는다 (끌기·미리 보기. 바닥 누르기로 옮기는 것은 12-16에 없앰)", () => {
@@ -50,9 +73,9 @@ test("창·문 끌기는 창·문 모드에서 고른 창·문만", () => {
   assert.doesNotMatch(line("onOpeningDrag:"), /selOp/);
 });
 
-test("창·문 모드에서 창·문을 누르면 그 벽과 그 창·문, 벽 고치기에서는 벽만 (3D·평면도)", () => {
+test("창·문 모드에서 창·문을 누르면 그 창·문, 든 것이 있으면 누른 벽에 넣기, 벽 고치기에서는 벽만 (3D·평면도)", () => {
   assert.match(line("if (wallMove) { if (hit?.type"), /moveWallHandlers\.pick\?\.\(hit\.id, hit\.opening\)/);
-  assert.match(src, /pick: \(id, opId\) => \{\n\s*if \(!wallMove[^\n]*\n\s*if \(wallMove\.kind === "op"\) \{[^\n]*\n[^\n]*\n\s*wallMove\.op = opId &&/);
+  assert.match(src, /if \(wallMove\.kind === "op"\) \{ opPick\(id, opId\); return true; \}/);
   assert.match(src, /if \(wallMove\.kind === "op"\) \{ moveWallHandlers\.pick\(wallHit, opHit\?\.opening_id\); if \(opHit\) startOpDrag\(e, opHit\); return; \}/);
 });
 
@@ -68,12 +91,12 @@ test("창·문 카드에 고른 창·문의 종류·안팎·경첩·없애기·�
   for (const id of ["wmOpGone", "wmOpDoor"]) assert.match(src, new RegExp(`id="${id}"`));
   assert.match(src, /data-wm-flip=/);
   assert.match(src, /data-wm-style=/);
-  assert.match(line('$("wmOpDoor")'), /openingDoors\?\.open\(wsSel\.opening_id\)/);
+  assert.match(line('#wmOpDoor'), /openingDoors\?\.open\(sel\.opening_id\)/);
 });
 
-test("새로 넣은 창·문은 창·문 카드에서 고른다", () => {
+test("새로 넣은 창·문은 바로 골라진다 (테두리로 크기, 가운데를 끌어 자리)", () => {
   assert.doesNotMatch(src, /selOp = r\.opening_id/);
-  assert.equal((src.match(/wallMove\.op = r\.opening_id/g) || []).length, 2);
+  assert.equal((src.match(/wallMove\.op = r\.opening_id/g) || []).length, 1);
 });
 
 test("벽 고치기·창·문을 켜고 끌 때 문 디자인 창을 닫는다", () => {

@@ -2238,6 +2238,7 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .wm .sz-unit { padding-bottom: 9px; font-size: 12px; color: var(--graphite); }
 .wm .sz-presets { display: flex; flex-wrap: wrap; gap: 6px; }
 .wm .sz-presets .chip { min-height: 32px; padding: 5px 11px; font-size: 12.5px; background: var(--warm-grey); border-color: transparent; }
+.wm .sz-presets .chip.on { background: var(--lg); border-color: var(--lg); color: #fff; } /* 고른 창 종류·든 창·문이 눌린 채로 보이게 */
 .ws-box { margin: 2px 0 8px; padding: 8px; border-radius: 12px; background: var(--warm-grey); line-height: 0; }
 .ws-svg { width: 100%; height: auto; }
 .ws-svg .ws-floor { stroke: var(--graphite); stroke-width: 1; opacity: .5; }
@@ -2272,7 +2273,7 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 /* 벽 고치기·창·문: 크기는 3D 테두리 손잡이로 끌어 바꾼다 (지예 12-15, 슬라이더 금지). 슬라이더는 숨기고 mm 칸만 (손잡이가 숨은 슬라이더 값을 쓴다) */
 .wm.edge3d .ws-ends, .wm.edge3d .ws-row input[type="range"], .wm.edge3d .wm-range { display: none; }
 /* 벽 고치기 카드에는 벽 것만, 창·문 카드에는 창·문 것만 (지예 12-15) */
-.wm.opk .wall-only, .wm.wallk .op-only { display: none; }
+
 .wm.edge3d .ws-row.bare { grid-template-columns: 76px auto; justify-content: start; }
 .ws-box .ws-ends-track { margin: 0 calc(var(--r0, 0%) - 7px) 0 calc(var(--l0, 0%) - 7px); } /* 손잡이 가운데가 그림 속 벽 양 끝에 오게 */
 .act-bar .ws-box { min-width: 280px; margin: 0; }

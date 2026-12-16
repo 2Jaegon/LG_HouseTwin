@@ -1666,6 +1666,7 @@ export function makeViewer(el, handlers = {}) {
   scene.add(edgeG);
   const edgeLineMat = new THREE.LineBasicMaterial({ color: RING_ON_HEX, depthTest: false, depthWrite: false, transparent: true });
   const edgeGripMat = new THREE.MeshBasicMaterial({ visible: false });
+  const edgeFillMat = new THREE.MeshBasicMaterial({ color: RING_ON_HEX, transparent: true, opacity: 0.22, depthTest: false, depthWrite: false, side: THREE.DoubleSide });
   const edgePlane = new THREE.Plane();
   let edgeInfo = null, edgeDrag = null;
   const edgeAxes = (f) => {
@@ -1685,6 +1686,13 @@ export function makeViewer(el, handlers = {}) {
     const line = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints([P(l, b), P(r, b), P(r, t), P(l, t)]), edgeLineMat);
     line.renderOrder = 7;
     edgeG.add(line);
+    if (!f.edges.length) { // 손잡이 없는 테두리 = 넣기 전 자리 (창·문 모드): 옅게 채워 어디 들어갈지 보이게
+      const fill = new THREE.Mesh(new THREE.PlaneGeometry(Math.max(r - l, 1) / 1000, Math.max(t - b, 1) / 1000), edgeFillMat);
+      fill.position.copy(P((l + r) / 2, (b + t) / 2));
+      fill.lookAt(fill.position.x + n[0], fill.position.y, fill.position.z + n[1]);
+      fill.renderOrder = 6;
+      edgeG.add(fill);
+    }
     const mid = { l: [l, (b + t) / 2], r: [r, (b + t) / 2], b: [(l + r) / 2, b], t: [(l + r) / 2, t] };
     for (const k of f.edges) {
       const h = new THREE.Group();
@@ -1702,7 +1710,10 @@ export function makeViewer(el, handlers = {}) {
   const edgeAt = (e) => {
     if (!edgeG.visible || !edgeInfo || walk) return null;
     setNdc(e);
-    return ray.intersectObjects(edgeG.children, true).find((x) => x.object.userData.edge)?.object.userData.edge || null;
+    const k = ray.intersectObjects(edgeG.children, true).find((x) => x.object.userData.edge)?.object.userData.edge || null;
+    const p = k && edgePoint(e), { l, r, b, t } = edgeInfo.rect;
+    if (p && p.u > l + (r - l) / 4 && p.u < r - (r - l) / 4 && p.y > b + (t - b) / 4 && p.y < t - (t - b) / 4) return null; // 가운데는 손잡이가 아니라 몸통 (멀리서 봐 손잡이가 커져도 끌어 옮기기)
+    return k;
   };
   const edgePoint = (e) => { // 벽 줄을 지나는 세로 면 위 (벽 시작에서 mm)
     const f = edgeInfo, { n } = edgeAxes(f);
@@ -2848,6 +2859,8 @@ export function makeViewer(el, handlers = {}) {
       placeStretch();
     },
     stretching: () => !!stretchDrag,
+    /** 테두리 손잡이 지금 모양 (점검용) {key, rect, edges}. 없으면 null */
+    edgeFrameInfo() { return edgeInfo && edgeG.visible ? { key: edgeInfo.key, rect: { ...edgeInfo.rect }, edges: [...edgeInfo.edges] } : null; },
     /** 벽 고치기 테두리 손잡이 (위 edgeInfo 모양). null이면 없앤다. 끄는 중에는 그대로 */
     setEdgeFrame(f) {
       if (edgeDrag) return;
