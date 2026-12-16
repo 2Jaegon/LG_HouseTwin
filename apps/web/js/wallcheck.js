@@ -2,19 +2,19 @@
 // 밑에 올린 도면을 깔아 견줘 본다. 계산(고르기·스냅·되돌리기)은 walledit.js, 저장은 PUT /api/projects/{pid}/walls.
 // 확장(벽 옮기기·높이·이 벽에 창·창 종류)은 편집기와 같은 서버 API를 바로 부른다. 그 전에 고친 것을 먼저 저장한다.
 import { api, apiUrl, esc, toast } from "./core.js";
-import { snapPoint, createEdit, viewBox, zoomBox, hitWall, hitOpening, openingEnds, openingSymbol } from "./walledit.js";
+import { snapPoint, createEdit, viewBox, zoomBox, hitWall, openingEnds, openingSymbol } from "./walledit.js";
 import { pullDistance, snapMove, sashDistance, movedSeg, moveNote, mergedText, fitMove, WIN_STYLES, WIN_PRESETS, wallTopMm, presetMm, presetTitle } from "./wallmove.js";
 
 const TAP_PX = 8;    // 이보다 많이 움직이면 누르기가 아니라 끌기
 const REACH_PX = 16; // 손가락·마우스가 벽에 닿았다고 보는 거리 (화면 px)
 const LOW_M = 1.8;   // 이보다 낮으면 난간·턱
 const HINT = {
-  erase: "뺄 벽이나 문·창을 누르세요. 뺀 것을 다시 누르면 살아나요.",
+  erase: "뺄 벽을 누르세요. 문·창 자리를 눌러도 그 벽이 빠져요. 뺀 벽을 다시 누르면 살아나요.",
   draw: "벽이 시작하는 곳과 끝나는 곳을 차례로 누르세요. 벽 끝과 직각에 맞춰 붙어요.",
   second: "끝나는 곳을 누르세요. 그만두려면 Esc를 누르거나 시작점을 다시 누르세요.",
   door: "문을 넣을 벽 자리를 누르세요 (폭 900 mm). 원래 문·창 자리에 넣으면 새 문으로 바뀌어요. 크기는 3D에서 바꿀 수 있어요.",
   window: "창을 넣을 벽 자리를 누르세요 (폭 1,200 mm). 원래 문·창 자리에 넣으면 새 창으로 바뀌어요. 크기·종류는 확장·높이에서 바꿀 수 있어요.",
-  expand: "옮기거나 높이를 바꿀 벽, 크기·종류를 바꿀 창을 누르세요. 고른 벽은 누른 채 끌어도 돼요 (Alt 누르면 안 붙음).",
+  expand: "옮기거나 높이를 바꿀 벽을 누르세요. 창·문 자리를 눌러도 그 벽이에요. 고른 벽은 누른 채 끌어도 돼요 (Alt 누르면 안 붙음).",
 };
 const PUT = { door: "문", window: "창" };
 // 도구 라인 아이콘 (24 칸, 선 1.6). 벽 그리기는 두 점 잇기, 문·창은 평면도 기호 그대로
@@ -70,7 +70,7 @@ function mount(pid, token, data, resolve, again) {
     </header>
     <div class="wc-bar" role="toolbar" aria-label="벽 고치기">
       <div class="seg" role="group" aria-label="하는 일">
-        <button type="button" data-mode="erase">${IC.erase}<span>제거하기</span></button><button type="button" data-mode="draw">${IC.draw}<span>벽 그리기</span></button><button type="button" data-mode="door">${IC.door}<span>문 넣기</span></button><button type="button" data-mode="window">${IC.window}<span>창 넣기</span></button><button type="button" data-mode="expand" title="벽 옮기기(발코니 확장)·벽 높이·창 종류와 크기">${IC.expand}<span>확장·높이</span></button>
+        <button type="button" data-mode="erase">${IC.erase}<span>제거하기</span></button><button type="button" data-mode="draw">${IC.draw}<span>벽 그리기</span></button><button type="button" data-mode="door">${IC.door}<span>문 넣기</span></button><button type="button" data-mode="window">${IC.window}<span>창 넣기</span></button><button type="button" data-mode="expand" title="벽 옮기기(발코니 확장)·벽 높이">${IC.expand}<span>확장·높이</span></button>
       </div>
       <button type="button" class="ghost" id="wcUndo" title="되돌리기 (Ctrl+Z)">${IC.undo}<span>되돌리기</span></button>
       <span class="wc-count" id="wcCount" aria-live="polite"></span>
@@ -107,7 +107,7 @@ function mount(pid, token, data, resolve, again) {
       return line(w.start, w.end, cls, gone ? 0.05 : Math.max(w.thickness_m || 0.1, 0.07),
         ` data-wall="${esc(w.id)}" tabindex="0" role="button" aria-label="${esc(label)}"`);
     }).join("");
-    // 문·창 자리 (벽을 지우면 같이 없어진다). 뺀 것은 흐리게 남겨 다시 누르면 살린다
+    // 문·창 자리 (벽을 지우면 같이 없어진다). 예전에 뺀 것은 흐리게 남는다
     const byId = Object.fromEntries(edit.standing().map((w) => [w.id, w]));
     const mark = (o, cls) => {
       const w = byId[o.wall];
@@ -313,10 +313,10 @@ function mount(pid, token, data, resolve, again) {
     $("wcCardX").onclick = () => { sel = null; mv = { d: 0, stop: null }; render(); };
     card.querySelectorAll("button, input").forEach((x) => { if (busy) x.disabled = true; });
   };
+  // 벽을 고르는 곳: 문·창 자리를 눌러도 그 벽 (문·창은 창·문 모드에서 고친다, 지예 12-16)
   const pickExpand = (p, tol) => {
-    const o = hitOpening(p, read.filter((x) => x.id), edit.standing(), tol);
-    const w = !o && hitWall(p, edit.standing(), tol);
-    sel = o ? { kind: "opening", id: o.id } : w ? { kind: "wall", id: w.id } : null;
+    const w = hitWall(p, edit.standing(), tol);
+    sel = w ? { kind: "wall", id: w.id } : null;
     mv = { d: 0, stop: null };
     render();
   };
@@ -332,11 +332,8 @@ function mount(pid, token, data, resolve, again) {
   const tap = (e) => {
     if (saving) return;
     const p = toPlan(e), tol = REACH_PX / scale();
-    const ops = () => hitOpening(p, [...edit.openings(), ...read.filter((x) => x.id)], edit.standing(), tol);
     if (mode === "expand") { pickExpand(p, tol); return; }
-    if (mode === "erase") { // 문·창을 누르면 그 문·창만, 아니면 벽을 뺀다
-      const o = ops();
-      if (o) { edit.toggleOpening(o.id); render(); return; }
+    if (mode === "erase") { // 문·창 자리를 눌러도 그 벽을 뺀다 (벽의 문·창도 같이)
       const w = hitWall(p, [...edit.added(), ...data.walls], tol);
       if (w) toggle(w.id);
       return;
