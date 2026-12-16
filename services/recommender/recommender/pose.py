@@ -175,6 +175,13 @@ def product_size(p: Product) -> Optional[tuple[float, float, float]]:
     return d.w / 1000, d.h / 1000, d.d / 1000
 
 
+def _side_clear(p: Product) -> tuple[float | None, float | None]:
+    """좌우 필수 여유(mm). 양쪽을 명시한 가이드를 대칭 값으로 바꾸지 않는다."""
+    c, req, dims = p.clearance_mm, p.required_space_mm, p.product_dims_mm
+    derived = None if req.w is None or dims.w is None or c.side_total is not None else max(0., (req.w-dims.w)/2)
+    return tuple(c.lateral(s) if c.lateral(s) is not None else derived for s in ("left", "right"))
+
+
 def _clear(p: Product) -> tuple[float, float, float, tuple[str, ...]]:
     """옆·뒤·위 이격(m)과 값이 없는 쪽 이름들. 없는 쪽은 0으로 보고 판정한다 (빈 튜플이면 다 있음).
 
@@ -190,10 +197,13 @@ def _clear(p: Product) -> tuple[float, float, float, tuple[str, ...]]:
         return derived if stated is None else stated if derived is None else max(stated, derived)
 
     # side_total(한쪽에만 두면 되는 옆 여유)은 어느 쪽에 둘지 몰라 사각형에는 넣지 않는다
-    side = pick(c.side, from_space(req.w, dims.w, 2) if c.side_total is None else None)
+    left, right = _side_clear(p)
+    # 대칭 외곽을 사용하는 기존 자동 정렬은 큰 쪽을 확보한다. 실제 판정은 아래에서 좌우를 따로 쓴다.
+    side = max((v for v in (left, right) if v is not None), default=None)
     top = pick(c.top, from_space(req.h, dims.h))
     back = pick(c.back, from_space(req.d, dims.d))
-    missing = tuple(name for name, v in (("옆", side if side is not None else c.side_total), ("위", top), ("뒤", back))
+    side_known = side if left is not None and right is not None else c.side_total
+    missing = tuple(name for name, v in (("옆", side_known), ("위", top), ("뒤", back))
                     if v is None)
     return (side or 0) / 1000, (back or 0) / 1000, (top or 0) / 1000, missing
 
@@ -416,6 +426,7 @@ def check_pose(room: Room, product: Product, pose: Pose, cfg: FitConfig | None =
         return PoseResult(Verdict.UNKNOWN, pose, reasons)
     w_m, h_m, d_m = size
     side, back, top, clear_unknown = _clear(product)
+    left, right = ((v or 0) / 1000 for v in _side_clear(product))
     margin = cfg.margin_scanned_mm / 1000
     c, yaw = pose.center_xz, pose.yaw_rad - math.pi / 2  # 폭 축
     kind = mount_kind(product)
@@ -427,8 +438,8 @@ def check_pose(room: Room, product: Product, pose: Pose, cfg: FitConfig | None =
         first = HOOD_BASE_M if hood else WALL_CAB_BASE.get(product.category, WALL_CAB_BASE_M) if product.category in WALL_CABS else default_base(product, ceiling)
         base = clamp_base(first if base_m is None else float(base_m), h_m, ceiling)
     F = rect(c, yaw, w_m, d_m)
-    R = rect(c, yaw, w_m, d_m, left=side, right=side, back=back)
-    M = rect(c, yaw, w_m, d_m, left=side + margin, right=side + margin, back=back + margin, front=margin)
+    R = rect(c, yaw, w_m, d_m, left=left, right=right, back=back)
+    M = rect(c, yaw, w_m, d_m, left=left + margin, right=right + margin, back=back + margin, front=margin)
     front_mm, front_assumed = front_space(product, cfg)
     # 문 열림 공간: 본체 앞면부터 문 열림 깊이만큼 (본체 폭)
     D = None if front_mm is None else rect(c, yaw, w_m, d_m, back=-d_m, front=front_mm / 1000)

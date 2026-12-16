@@ -150,9 +150,15 @@ class Dims(_Strict):
 
 class Clearance(_Strict):
     side: Optional[float] = None        # 양옆 각각
+    left: Optional[float] = None        # 제품 정면에서 본 왼쪽. 명시하면 side보다 우선한다
+    right: Optional[float] = None       # 제품 정면에서 본 오른쪽
     side_total: Optional[float] = None  # 한쪽에만 두어도 되는 옆 여유 (정수기: "옆 쪽으로 100mm"). 폭에 한 번만 더한다
     top: Optional[float] = None
     back: Optional[float] = None
+
+    def lateral(self, side: Literal["left", "right"]) -> Optional[float]:
+        value = getattr(self, side)
+        return self.side if value is None else value
 
 
 class CmfOption(_Strict):

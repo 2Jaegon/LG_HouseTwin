@@ -127,9 +127,9 @@ def measure(room: Room, product: Product, pose: Pose, cfg: FitConfig | None = No
         return best
 
     out = {}
-    own_side = c.side
     side_mm = {}
     for name, sign in (("left", -1), ("right", 1)):
+        own_side = c.lateral(name)
         hit = nearest(0, sign, w / 2, d / 2)
         if hit is None:
             side_mm[name] = None

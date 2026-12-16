@@ -128,7 +128,10 @@ def required_space(p: Product) -> tuple[dict[str, Optional[float]], bool]:
             return dim
         return dim + extra
 
-    side = cl.side_total if cl.side_total is not None else None if cl.side is None else 2 * cl.side
+    sides = (cl.lateral("left"), cl.lateral("right"))
+    side = cl.side_total if cl.side_total is not None else None if all(v is None for v in sides) else sum(v or 0 for v in sides)
+    if cl.side_total is None and any(v is None for v in sides) and rs.w is None:
+        clearance_unknown = True
     w = pick(rs.w, pd.w, side)
     h = pick(rs.h, pd.h, cl.top)
     d = pick(rs.d, pd.d, cl.back)

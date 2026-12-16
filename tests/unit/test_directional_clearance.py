@@ -12,6 +12,7 @@ from recommender.pose import Pose, check_pose
 def product(**gap):
     return Product(sku="directional-fixture", name="비대칭 시험 제품", category="air_purifier",
                    zone_fit=["living"], install_type="freestanding", demo_only=True,
+                   source_url=None, source_checked_at=None,
                    product_dims_mm=Dims(w=600, h=1000, d=600),
                    clearance_mm=Clearance(top=0, back=0, **gap))
 
