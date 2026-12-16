@@ -315,3 +315,31 @@ def test_gap_cut_by_the_old_rule_is_closed_when_the_house_is_opened(client):
     backup = svc.pdir(pid) / "plan" / "room_before_gaps.json"
     assert stale.opening_id in backup.read_text(encoding="utf-8")
     assert svc.get_project(pid)["floorplan"]["gaps"] == 2
+
+
+def _ring_gap(a, b):
+    """두 테두리 꼭짓점이 서로의 가장 가까운 꼭짓점에서 떨어진 가장 큰 거리"""
+    return max(min(math.dist(p, q) for q in b) for p in a)
+
+
+def test_wall_move_limit_is_the_plan_outline_even_after_older_moves_went_past_it(client):
+    """지예 12-16: 벽은 가장 먼 바깥 벽까지가 아니라 도면 밖으로 안 넘어가게. 테두리는 지금 벽이 아니라 도면에서 잡는다.
+    도면에 맞춘 집의 도면 테두리는 맞춘 벽 테두리와 같은 자리이고, 예전에 도면 밖으로 밀어 둔 벽은 더 못 나간다"""
+    from core.models import Room
+    pid = _project(client)
+    _reader(client, _whole_plan())
+    assert client.post(f"/api/projects/{pid}/floorplan", files={"file": ("도면.png", PNG_1PX, "image/png")}).json()["floorplan"]["place"]["found"]
+    room = _room(client, pid)
+    walls = Room.model_validate({k: v for k, v in room.items() if k != "outline"}).walls
+    assert _ring_gap(room["outline"], floor_outline(walls)) < 0.03 and _ring_gap(floor_outline(walls), room["outline"]) < 0.03
+
+    svc = main.app.dependency_overrides[main.get_service]()
+    got = svc.get_room(pid)
+    right = max(got.walls, key=lambda w: w.start[0] + w.end[0])        # 오른쪽 바깥벽
+    out = 1.0 if right.start[0] == right.end[0] else 0.0
+    pushed = right.model_copy(update={"start": (right.start[0] + out, right.start[1]), "end": (right.end[0] + out, right.end[1])})
+    old = got.model_copy(update={"walls": [pushed if w.wall_id == right.wall_id else w for w in got.walls], "outline": None})
+    svc._save_room(pid, old)                     # 예전 규칙(새시째 밖으로)으로 도면 밖 1 m에 둔 벽
+    assert _ring_gap(_room(client, pid)["outline"], room["outline"]) < 1e-3   # 테두리는 밀어 둔 벽이 아니라 도면 그대로
+    assert client.post(f"/api/projects/{pid}/walls/{right.wall_id}/move", json={"distance_m": 0.5}).status_code == 422
+    assert client.post(f"/api/projects/{pid}/walls/{right.wall_id}/move", json={"distance_m": -0.5}).status_code == 200
