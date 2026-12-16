@@ -2373,6 +2373,17 @@ button[aria-busy="true"]::after { content: ""; display: inline-block; width: .85
 .hd-rec { margin: 8px 0; }
 .hd-rec li { display: flex; gap: 8px; align-items: center; justify-content: space-between; font-size: 14px; }
 .hd-rec li > span { display: grid; min-width: 0; }
+.hd-top > ul { gap: 10px; }
+.hd-top li.hd-group { display: block; }
+.hd-top li.hd-group > ul { margin: 0; }
+.hd-rec button.link { border: 0; background: none; padding: 4px 0; min-height: 32px; border-radius: 0; text-align: left; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.hd-cat { font-style: normal; font-size: 12px; font-weight: 600; color: var(--graphite); }
+.hd-why { line-height: 1.4; }
+.hd-empty b { font-weight: 500; font-size: 13px; }
+.hd-more, .hd-others { border-top: 1px solid var(--line); padding-top: 6px; }
+.hd-more > summary, .hd-others > summary { cursor: pointer; font-size: 13px; font-weight: 600; min-height: 36px; display: flex; align-items: center; gap: 6px; }
+.hd-others > div { margin: 6px 0; }
+.hd-others > div > b { font-size: 13px; }
 .hd-modes { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
 .hd-prev { margin-top: 8px; }
 @media (max-width: 900px) {
