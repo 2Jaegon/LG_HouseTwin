@@ -14,19 +14,39 @@ from core.models import Product, Room
 from . import geometry as g
 from .fit import FitConfig
 from .collide import env, span
-from .pose import EPS, Pose, _nearest_wall, _wall_height, product_size, rect, wall_rect, overlaps
+from .pose import EPS, WALL_LIKE, Pose, _nearest_wall, _wall_height, product_size, rect, wall_rect, overlaps
 
 BAND_TRIM_M = 0.002   # 띠를 이만큼 줄여서 모서리만 스치는 것(등 뒤 벽 등)은 옆 틈으로 세지 않는다
 OK_TOL_MM = EPS * 1000  # 부동소수 오차만 허용; 표시 반올림을 제조사 설치 여유로 더하지 않는다
 
 
-def nearest_wall_distance(room, center_xz, yaw_rad, size_m, base_m=0, *, hidden_walls=(), hidden_openings=()):
-    """제품 외곽과 실제 벽 solid 사이 최단 3D 거리. 가구 틈을 벽 거리로 쓰지 않는다."""
+def nearest_wall_distance(room, center_xz, yaw_rad, size_m, base_m=0, *, hidden_walls=(), hidden_openings=(),
+                          placements=(), hidden_placements=()):
+    """제품 외곽과 실제 벽·가벽 solid 사이 최단 3D 거리. 일반 가구는 벽이 아니다."""
     from .door_clearance import wall_solid_obstacles
     width, height, depth = size_m
     body = rect(tuple(center_xz), yaw_rad-math.pi/2, width, depth)
     distances, complete = [], True
     solids = wall_solid_obstacles(room, hidden_walls, hidden_openings)
+    hidden = set(hidden_placements)
+    for placement in placements:
+        if placement.get("sku") not in WALL_LIKE or placement.get("placement_id") in hidden:
+            continue
+        # 가벽의 실제 배치 치수를 쓴다. 잘못된 저장 치수는 먼 원래 벽만 보고 적합 처리하지 않는다.
+        try:
+            w, h, d = placement["size_m"]
+            x, z = placement["center_xz"]
+            yaw = placement.get("yaw_rad", 0)
+            base = placement.get("base_m") or 0
+            values = (w, h, d, x, z, yaw, base)
+            if not all(isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) for v in values):
+                raise ValueError("unknown partition geometry")
+            if min(w, h, d) <= 0 or base < 0:
+                raise ValueError("invalid partition dimensions")
+        except (KeyError, TypeError, ValueError):
+            complete = False
+            continue
+        solids.append({"poly": rect((x, z), yaw-math.pi/2, w, d), "y0": base, "y1": base+h})
     for wall in solids:
         poly = wall.get("poly")
         if not poly:
