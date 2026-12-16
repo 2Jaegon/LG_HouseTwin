@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1280px; font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; color: #1d1d1f; background: #fff;
+       -webkit-font-smoothing: antialiased; word-break: keep-all; }
+.wrap { padding: 36px 48px 40px; }
+.pill { display: inline-block; background: #a50034; color: #fff; font-size: 15px; font-weight: 600; padding: 6px 16px;
+        border-radius: 10px; }
+.center { text-align: center; }
+h1 { font-size: 34px; font-weight: 800; letter-spacing: -0.5px; margin: 14px 0 6px; }
+h1 em { font-style: normal; color: #a50034; }
+.sub { font-size: 15px; color: #6e6e73; }
+.voices { display: grid; grid-template-columns: 1fr 236px 1fr; gap: 14px; align-items: start; margin-top: 24px; }
+.bubble { background: #fff; border: 1.5px solid #e3e3e8; border-radius: 18px; padding: 16px 20px 14px;
+          box-shadow: 0 4px 14px rgba(0,0,0,0.04); }
+.bubble.r { margin-top: 26px; }
+.bubble h4 { font-size: 13px; color: #a50034; font-weight: 700; margin-bottom: 6px; }
+.bubble p { font-size: 13.5px; line-height: 1.55; margin: 5px 0; color: #3a3a3c; }
+.bubble p span { color: #8e8e93; font-size: 12px; white-space: nowrap; }
+.emojis { position: relative; height: 236px; margin-top: 40px; }
+.emojis img { position: absolute; }
+.tables { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 24px; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th { width: 118px; background: #f5f5f7; font-weight: 700; text-align: center; padding: 10px 8px; border-bottom: 1.5px solid #fff; }
+td { padding: 10px 14px; line-height: 1.55; border-bottom: 1px solid #e3e3e8; }
+tr:first-child td, tr:first-child th { border-top: 2px solid #a50034; }
+td ul { padding-left: 16px; } td li { margin: 2px 0; }
+tr.key th { background: #a50034; color: #fff; } tr.key td { font-weight: 700; color: #1d1d1f; background: #fbf0f3; }
+.note { font-size: 11.5px; color: #8e8e93; margin-top: 10px; }
+/* 페르소나 */
+.about { position: relative; display: grid; grid-template-columns: 1fr 230px 1fr; align-items: center; margin-top: 26px;
+         background: #f5f5f7; border-radius: 20px; height: 196px; }
+.about .a { text-align: right; padding-right: 26px; font-size: 14.5px; line-height: 1.7; }
+.about .g { padding-left: 26px; font-size: 14.5px; line-height: 1.6; }
+.about b { display: block; color: #a50034; font-size: 15px; margin-bottom: 2px; }
+.photo { justify-self: center; width: 216px; height: 216px; border-radius: 50%; overflow: hidden; border: 6px solid #fff;
+         box-shadow: 0 6px 20px rgba(0,0,0,0.12); background: #e5e5ea; display: flex; align-items: center; justify-content: center;
+         color: #8e8e93; font-size: 14px; }
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+.pgrid { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 14px 18px; margin-top: 40px; }
+.pgrid .h { text-align: center; font-weight: 700; font-size: 17px; padding: 10px; border-top: 2px solid #a50034;
+            border-bottom: 2px solid #a50034; }
+.pgrid .h.sol { background: #a50034; color: #fff; }
+.pgrid .c { border-radius: 14px; padding: 18px 20px; font-size: 14.5px; line-height: 1.6; display: flex; align-items: center;
+            justify-content: center; text-align: center; min-height: 92px; }
+.pgrid .d { background: #f5f5f7; } .pgrid .p { background: #fff; color: #3a3a3c; }
+.pgrid .s { background: #fbf0f3; color: #a50034; font-weight: 700; border: 1px solid #f0d3dc; }
+.pgrid .s small { display: block; font-weight: 500; font-size: 12px; color: #6e6e73; margin-top: 4px; }
+/* 서비스 정의서 */
+.svc { display: grid; grid-template-columns: 520px 1fr; gap: 20px 36px; margin-top: 8px; }
+.sec { display: grid; grid-template-columns: 140px 1fr; gap: 14px; margin-bottom: 22px; }
+.sec .t { color: #a50034; font-size: 19px; font-weight: 700; border-left: 3px solid #a50034; padding-left: 10px; height: 26px; line-height: 26px; }
+.sec .b { font-size: 14px; line-height: 1.75; }
+.sec .b.big { font-size: 19px; font-weight: 700; line-height: 1.5; }
+.sec ul { list-style: none; } .sec li::before { content: '• '; color: #a50034; }
+.shot { width: 520px; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.12); }
+.shot img { width: 100%; display: block; }
+.tags { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+.tags span { border: 1.5px solid #d9a3b4; color: #a50034; background: #fbf0f3; border-radius: 22px; text-align: center;
+             padding: 9px 0; font-weight: 700; font-size: 14.5px; }
+.tgt { display: grid; grid-template-columns: 1fr; gap: 2px; }
+ body{height:1000px;overflow:hidden}</style></head><body><div class="wrap">
+<div class="center"><span class="pill">Customer Action Map | A2-2</span><h1><em>빌트인 가전 자리</em>를 만들려고 주방을 고치는 고객</h1><div class="sub">에어컨 언급 글 제외 기회영역 3위 · 564건 · 네이버 블로그 87% (대부분 시공 업체 글)</div></div>
+<div class="voices"><div class="bubble l"><h4>고객의 요청 (업체 글에 옮겨 적힌 것 포함)</h4><p>“가지고 있는 인덕션 사이즈가 커서, 싱크대 상판 리폼을 해야할 것 같다고 하네요~가능할까요~?” <span>— 네이버 블로그 · 업체 글</span></p><p>“여기를 조금 손보면 60cm 식기세척기가 들어갈까요?” <span>— 티스토리 · 업체 글</span></p><p>“오래 써온 가스오븐을 없애고 그 자리 하부 수납장을 넣고 싶어요.” <span>— 네이버 블로그 · 업체 글</span></p><p>“이사를 가려고 인덕션 쓰던것을 가스렌지로 바꾸려고 하는데 대리석 뒤쪽 공간이 남아서 복원을 하려고 합니다.” <span>— 네이버 블로그 · 고객 글</span></p></div><div class="emojis"><img src="icons/mechanic.png" style="left:54px;top:52px;width:128px"><img src="icons/cooking.png" style="left:0px;top:150px;width:74px"><img src="icons/carpentry_saw.png" style="left:162px;top:150px;width:74px"><img src="icons/toolbox.png" style="left:6px;top:0px;width:62px"><img src="icons/electric_plug.png" style="left:168px;top:4px;width:62px"></div>
+<div class="bubble r"><h4>시공 업체가 본 현장</h4><p>“기존 하부장을 그대로 두면 식기세척기 폭과 깊이가 맞지 않아 설치가 불가능한 구조였습니다.” <span>— 네이버 블로그 · 업체 글</span></p><p>“아파트마다 타공사이즈가 조금씩 달라 설치를 못하고 계셨습니다.” <span>— 네이버 블로그 · 업체 글</span></p><p>“새로 이사 가는 집에는 식세기 자리가 아예 없고 배관도 새로 뽑아야 해서” <span>— 네이버 블로그 · 업체 글</span></p><p>“이사 후 싱크대 타공 사이즈가 맞지 않아 설치가 어려운 상황이 자주 발생합니다.” <span>— 네이버 블로그 · 업체 글</span></p></div></div>
+<div class="tables">
+<table><tr><th>Needs</th><td><ul><li>식기세척기·인덕션·오븐이 지금 하부장·상판에 들어가는지 공사 전에 알고 싶다.</li><li>이사할 때 옛 집 타공·장을 어떻게 되돌리고, 새 집에서 무엇을 고칠지 미리 정하고 싶다.</li></ul></td></tr><tr><th>Pain Points</th><td><ul><li>하부장 폭·깊이, 상판 타공 크기가 제품과 달라 설치가 막힌다.</li><li>맞는지 보려면 업체가 현장에 와야 하고, 안 맞으면 철거·리폼 비용이 든다.</li><li>이사하면 같은 제품도 새 집 타공·배관이 달라 다시 공사한다.</li></ul></td></tr></table>
+<table><tr><th>Action</th><td>빌트인 가전을 넣거나 빼려고 업체를 불러 하부장 철거, 상판 타공·복원, 장 리폼을 맡긴다.</td></tr><tr><th>Keywords</th><td>철거, 싱크대, 상판, 하부장, 식기세척기, 인덕션, 오븐, 리폼</td></tr>
+<tr><th>Artifact</th><td>싱크대 상판 타공 구멍, 식기세척기장·오븐장, 제품 설치 도면</td></tr><tr><th>Sentiment</th><td>감성 0.88 (전체 평균 0.67) · 만족도 5.5 / 10 · 기회점수 13.6 (3위)</td></tr>
+<tr class="key"><th>Key Insight</th><td>빌트인 설치를 막는 것은 가전이 아니라 가구다. 하부장 안쪽 치수·상판 타공·배관 위치를 제품 설치 기준과 미리 견주면 업체 방문 전에 공사 여부와 고칠 곳을 정할 수 있다.</td></tr></table></div>
+<div class="note">인용은 수집 원문에 그대로 있는 문장이다(맞춤법 그대로). 감성은 KNU 감성사전 평균(−2~+2), 만족도·기회점수는 0~10 척도의 기회영역 값.</div>
+</div></body></html>

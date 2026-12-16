@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1280px; font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; color: #1d1d1f; background: #fff;
+       -webkit-font-smoothing: antialiased; word-break: keep-all; }
+.wrap { padding: 36px 48px 40px; }
+.pill { display: inline-block; background: #a50034; color: #fff; font-size: 15px; font-weight: 600; padding: 6px 16px;
+        border-radius: 10px; }
+.center { text-align: center; }
+h1 { font-size: 34px; font-weight: 800; letter-spacing: -0.5px; margin: 14px 0 6px; }
+h1 em { font-style: normal; color: #a50034; }
+.sub { font-size: 15px; color: #6e6e73; }
+.voices { display: grid; grid-template-columns: 1fr 236px 1fr; gap: 14px; align-items: start; margin-top: 24px; }
+.bubble { background: #fff; border: 1.5px solid #e3e3e8; border-radius: 18px; padding: 16px 20px 14px;
+          box-shadow: 0 4px 14px rgba(0,0,0,0.04); }
+.bubble.r { margin-top: 26px; }
+.bubble h4 { font-size: 13px; color: #a50034; font-weight: 700; margin-bottom: 6px; }
+.bubble p { font-size: 13.5px; line-height: 1.55; margin: 5px 0; color: #3a3a3c; }
+.bubble p span { color: #8e8e93; font-size: 12px; white-space: nowrap; }
+.emojis { position: relative; height: 236px; margin-top: 40px; }
+.emojis img { position: absolute; }
+.tables { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 24px; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th { width: 118px; background: #f5f5f7; font-weight: 700; text-align: center; padding: 10px 8px; border-bottom: 1.5px solid #fff; }
+td { padding: 10px 14px; line-height: 1.55; border-bottom: 1px solid #e3e3e8; }
+tr:first-child td, tr:first-child th { border-top: 2px solid #a50034; }
+td ul { padding-left: 16px; } td li { margin: 2px 0; }
+tr.key th { background: #a50034; color: #fff; } tr.key td { font-weight: 700; color: #1d1d1f; background: #fbf0f3; }
+.note { font-size: 11.5px; color: #8e8e93; margin-top: 10px; }
+/* 페르소나 */
+.about { position: relative; display: grid; grid-template-columns: 1fr 230px 1fr; align-items: center; margin-top: 26px;
+         background: #f5f5f7; border-radius: 20px; height: 196px; }
+.about .a { text-align: right; padding-right: 26px; font-size: 14.5px; line-height: 1.7; }
+.about .g { padding-left: 26px; font-size: 14.5px; line-height: 1.6; }
+.about b { display: block; color: #a50034; font-size: 15px; margin-bottom: 2px; }
+.photo { justify-self: center; width: 216px; height: 216px; border-radius: 50%; overflow: hidden; border: 6px solid #fff;
+         box-shadow: 0 6px 20px rgba(0,0,0,0.12); background: #e5e5ea; display: flex; align-items: center; justify-content: center;
+         color: #8e8e93; font-size: 14px; }
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+.pgrid { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 14px 18px; margin-top: 40px; }
+.pgrid .h { text-align: center; font-weight: 700; font-size: 17px; padding: 10px; border-top: 2px solid #a50034;
+            border-bottom: 2px solid #a50034; }
+.pgrid .h.sol { background: #a50034; color: #fff; }
+.pgrid .c { border-radius: 14px; padding: 18px 20px; font-size: 14.5px; line-height: 1.6; display: flex; align-items: center;
+            justify-content: center; text-align: center; min-height: 92px; }
+.pgrid .d { background: #f5f5f7; } .pgrid .p { background: #fff; color: #3a3a3c; }
+.pgrid .s { background: #fbf0f3; color: #a50034; font-weight: 700; border: 1px solid #f0d3dc; }
+.pgrid .s small { display: block; font-weight: 500; font-size: 12px; color: #6e6e73; margin-top: 4px; }
+/* 서비스 정의서 */
+.svc { display: grid; grid-template-columns: 520px 1fr; gap: 20px 36px; margin-top: 8px; }
+.sec { display: grid; grid-template-columns: 140px 1fr; gap: 14px; margin-bottom: 22px; }
+.sec .t { color: #a50034; font-size: 19px; font-weight: 700; border-left: 3px solid #a50034; padding-left: 10px; height: 26px; line-height: 26px; }
+.sec .b { font-size: 14px; line-height: 1.75; }
+.sec .b.big { font-size: 19px; font-weight: 700; line-height: 1.5; }
+.sec ul { list-style: none; } .sec li::before { content: '• '; color: #a50034; }
+.shot { width: 520px; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.12); }
+.shot img { width: 100%; display: block; }
+.tags { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+.tags span { border: 1.5px solid #d9a3b4; color: #a50034; background: #fbf0f3; border-radius: 22px; text-align: center;
+             padding: 9px 0; font-weight: 700; font-size: 14.5px; }
+.tgt { display: grid; grid-template-columns: 1fr; gap: 2px; }
+ body{height:1000px;overflow:hidden}</style></head><body><div class="wrap"><div class="sec"><div class="t">서비스 정의</div><div class="b big">우리 집 3D에 가전을 미리 놓아 보고 설치 조건까지 확인하는 공간 설계 서비스, LG HouseTwin</div></div>
+<div class="svc"><div><div class="sec"><div class="t">Target</div><div class="b "><div class="tgt"><div>• 구축 아파트 리모델링 가구</div><div>• 신축 아파트 입주 가구</div><div>• 쓰던 가전을 들고 이사하는 가구</div><div>• LG 설치 기사·상담사</div></div></div></div><div class="shot"><img src="app_3d.jpg"></div><div class="tags"><span>#우리집3D</span><span>#빌트인가전</span><span>#설치판정</span><span>#LiDAR스캔</span><span>#AI하우니</span><span>#이사·리모델링</span></div></div><div><div class="sec"><div class="t">Key Value</div><div class="b "><ul><li>따로 보던 가전·가구를 <b>한 공간에서 조합 비교</b></li><li>주문·공사 전에 <b>설치 조건과 추가로 확인할 항목</b> 확인</li><li>판정마다 <b>치수별로 몇 mm 남거나 모자란지</b> 근거 표시</li><li>고른 배치와 확인할 내용을 저장해 <b>상담·설치 준비</b></li></ul></div></div><div class="sec"><div class="t">Concept</div><div class="b "><ul><li>스캔·도면으로 만든 <b>우리 집 3D에 가전을 미리 놓아 본다</b></li><li>가전·가구를 직접 배치하며 <b>여러 조합을 비교</b>한다</li><li>주문·공사 전에 <b>설치할 수 있는지, 더 확인할 것은 무엇인지</b> 안다</li></ul></div></div><div class="sec"><div class="t">Touch Point</div><div class="b "><ul><li><b>웹 3D 편집기</b>: 제품을 배치하고 바꾸면 설치 판정</li><li><b>AI 하우니</b>: 사용자에게 맞는 제품과 배치 추천</li><li><b>설치 신청</b>: 고른 제품과 판정 결과를 기사에게 전달</li></ul></div></div><div class="sec"><div class="t">Key<br>Accelerator</div><div class="b "><ul><li><b>3D 공간 생성</b>: 스캔·도면에서 벽·문·창을 읽어 우리 집을 3D로 구현</li><li><b>설치 판정 엔진</b>: 제품 치수·이격을 우리 집 치수와 비교해 4단계 판정</li><li><b>AI 하우니</b>: 말과 사진을 조건으로 바꿔 맞는 제품·조합 추천</li><li><b>공식 근거 카탈로그</b>: LGE.COM에서 확인한 제품 1,258개의 치수·이격</li></ul></div></div></div></div></div></body></html>

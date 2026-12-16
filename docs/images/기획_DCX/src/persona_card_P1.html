@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1280px; font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; color: #1d1d1f; background: #fff;
+       -webkit-font-smoothing: antialiased; word-break: keep-all; }
+.wrap { padding: 36px 48px 40px; }
+.pill { display: inline-block; background: #a50034; color: #fff; font-size: 15px; font-weight: 600; padding: 6px 16px;
+        border-radius: 10px; }
+.center { text-align: center; }
+h1 { font-size: 34px; font-weight: 800; letter-spacing: -0.5px; margin: 14px 0 6px; }
+h1 em { font-style: normal; color: #a50034; }
+.sub { font-size: 15px; color: #6e6e73; }
+.voices { display: grid; grid-template-columns: 1fr 236px 1fr; gap: 14px; align-items: start; margin-top: 24px; }
+.bubble { background: #fff; border: 1.5px solid #e3e3e8; border-radius: 18px; padding: 16px 20px 14px;
+          box-shadow: 0 4px 14px rgba(0,0,0,0.04); }
+.bubble.r { margin-top: 26px; }
+.bubble h4 { font-size: 13px; color: #a50034; font-weight: 700; margin-bottom: 6px; }
+.bubble p { font-size: 13.5px; line-height: 1.55; margin: 5px 0; color: #3a3a3c; }
+.bubble p span { color: #8e8e93; font-size: 12px; white-space: nowrap; }
+.emojis { position: relative; height: 236px; margin-top: 40px; }
+.emojis img { position: absolute; }
+.tables { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 24px; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th { width: 118px; background: #f5f5f7; font-weight: 700; text-align: center; padding: 10px 8px; border-bottom: 1.5px solid #fff; }
+td { padding: 10px 14px; line-height: 1.55; border-bottom: 1px solid #e3e3e8; }
+tr:first-child td, tr:first-child th { border-top: 2px solid #a50034; }
+td ul { padding-left: 16px; } td li { margin: 2px 0; }
+tr.key th { background: #a50034; color: #fff; } tr.key td { font-weight: 700; color: #1d1d1f; background: #fbf0f3; }
+.note { font-size: 11.5px; color: #8e8e93; margin-top: 10px; }
+/* 페르소나 */
+.about { position: relative; display: grid; grid-template-columns: 1fr 230px 1fr; align-items: center; margin-top: 26px;
+         background: #f5f5f7; border-radius: 20px; height: 196px; }
+.about .a { text-align: right; padding-right: 26px; font-size: 14.5px; line-height: 1.7; }
+.about .g { padding-left: 26px; font-size: 14.5px; line-height: 1.6; }
+.about b { display: block; color: #a50034; font-size: 15px; margin-bottom: 2px; }
+.photo { justify-self: center; width: 216px; height: 216px; border-radius: 50%; overflow: hidden; border: 6px solid #fff;
+         box-shadow: 0 6px 20px rgba(0,0,0,0.12); background: #e5e5ea; display: flex; align-items: center; justify-content: center;
+         color: #8e8e93; font-size: 14px; }
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+.pgrid { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 14px 18px; margin-top: 40px; }
+.pgrid .h { text-align: center; font-weight: 700; font-size: 17px; padding: 10px; border-top: 2px solid #a50034;
+            border-bottom: 2px solid #a50034; }
+.pgrid .h.sol { background: #a50034; color: #fff; }
+.pgrid .c { border-radius: 14px; padding: 18px 20px; font-size: 14.5px; line-height: 1.6; display: flex; align-items: center;
+            justify-content: center; text-align: center; min-height: 92px; }
+.pgrid .d { background: #f5f5f7; } .pgrid .p { background: #fff; color: #3a3a3c; }
+.pgrid .s { background: #fbf0f3; color: #a50034; font-weight: 700; border: 1px solid #f0d3dc; }
+.pgrid .s small { display: block; font-weight: 500; font-size: 12px; color: #6e6e73; margin-top: 4px; }
+/* 서비스 정의서 */
+.svc { display: grid; grid-template-columns: 520px 1fr; gap: 20px 36px; margin-top: 8px; }
+.sec { display: grid; grid-template-columns: 140px 1fr; gap: 14px; margin-bottom: 22px; }
+.sec .t { color: #a50034; font-size: 19px; font-weight: 700; border-left: 3px solid #a50034; padding-left: 10px; height: 26px; line-height: 26px; }
+.sec .b { font-size: 14px; line-height: 1.75; }
+.sec .b.big { font-size: 19px; font-weight: 700; line-height: 1.5; }
+.sec ul { list-style: none; } .sec li::before { content: '• '; color: #a50034; }
+.shot { width: 520px; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.12); }
+.shot img { width: 100%; display: block; }
+.tags { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+.tags span { border: 1.5px solid #d9a3b4; color: #a50034; background: #fbf0f3; border-radius: 22px; text-align: center;
+             padding: 9px 0; font-weight: 700; font-size: 14.5px; }
+.tgt { display: grid; grid-template-columns: 1fr; gap: 2px; }
+ body{height:1000px;overflow:hidden}</style></head><body><div class="wrap"><div class="center"><h1>준공 20년 아파트 리모델링을 앞둔 44세 회사원 <em>박서연</em>씨</h1><div class="sub">고객 대표 페르소나 P1 (가상 인물)</div></div>
+<div class="about"><div class="a"><b>About</b>#44세 #구축 아파트 32평<br>#주방·거실 리모델링<br>#냉장고장 맞춤 제작 #키친핏 고민</div><div class="photo"><img src="../persona_P1.jpg"></div>
+<div class="g"><b>Goal</b>공사 전에 가전 모델과 자리를 정해, 가구 도면과 콘센트 공사에 그대로 반영하는 것</div></div>
+<div class="pgrid"><div class="h">Desire</div><div class="h">Pain Points</div><div class="h sol">예상 솔루션</div><div class="c d">새 마감과 가전이 함께 놓였을 때 어울리는지 공사 전에 보고 싶어</div><div class="c p">제품 사진과 시안만으로 완성 모습을 상상해야 해서, 시공이 끝나야 어울리는지 알게 됩니다.</div><div class="c s"><div>스캔한 우리 집 3D에서 가전·가구·마감 조합을 바꿔 가며 비교<small>웹 3D 편집기</small></div></div><div class="c d">냉장고장·수납장을 짜기 전에 들어갈 가전을 확정하고 싶어</div><div class="c p">가구 제작 일정이 먼저 와서 대략 잰 치수로 장을 짜고, 맞지 않으면 다시 공사합니다.</div><div class="c s"><div>제품 치수·이격을 장 치수와 견줘 적합·조건부·불가·판정 불가로 판정<small>설치 판정 엔진</small></div></div><div class="c d">가구 업체·기사와 같은 기준으로 이야기하고 싶어</div><div class="c p">가구 업체, 가전 기사, 전기 공사가 따로 움직여 정한 내용이 중간에 끊깁니다.</div><div class="c s"><div>확정한 배치와 판정 결과를 저장해 설치 상담 신청으로 전달<small>설치 신청</small></div></div></div></div></body></html>

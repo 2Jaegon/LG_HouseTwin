@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1280px; font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; color: #1d1d1f; background: #fff;
+       -webkit-font-smoothing: antialiased; word-break: keep-all; }
+.wrap { padding: 36px 48px 40px; }
+.pill { display: inline-block; background: #a50034; color: #fff; font-size: 15px; font-weight: 600; padding: 6px 16px;
+        border-radius: 10px; }
+.center { text-align: center; }
+h1 { font-size: 34px; font-weight: 800; letter-spacing: -0.5px; margin: 14px 0 6px; }
+h1 em { font-style: normal; color: #a50034; }
+.sub { font-size: 15px; color: #6e6e73; }
+.voices { display: grid; grid-template-columns: 1fr 236px 1fr; gap: 14px; align-items: start; margin-top: 24px; }
+.bubble { background: #fff; border: 1.5px solid #e3e3e8; border-radius: 18px; padding: 16px 20px 14px;
+          box-shadow: 0 4px 14px rgba(0,0,0,0.04); }
+.bubble.r { margin-top: 26px; }
+.bubble h4 { font-size: 13px; color: #a50034; font-weight: 700; margin-bottom: 6px; }
+.bubble p { font-size: 13.5px; line-height: 1.55; margin: 5px 0; color: #3a3a3c; }
+.bubble p span { color: #8e8e93; font-size: 12px; white-space: nowrap; }
+.emojis { position: relative; height: 236px; margin-top: 40px; }
+.emojis img { position: absolute; }
+.tables { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 24px; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th { width: 118px; background: #f5f5f7; font-weight: 700; text-align: center; padding: 10px 8px; border-bottom: 1.5px solid #fff; }
+td { padding: 10px 14px; line-height: 1.55; border-bottom: 1px solid #e3e3e8; }
+tr:first-child td, tr:first-child th { border-top: 2px solid #a50034; }
+td ul { padding-left: 16px; } td li { margin: 2px 0; }
+tr.key th { background: #a50034; color: #fff; } tr.key td { font-weight: 700; color: #1d1d1f; background: #fbf0f3; }
+.note { font-size: 11.5px; color: #8e8e93; margin-top: 10px; }
+/* 페르소나 */
+.about { position: relative; display: grid; grid-template-columns: 1fr 230px 1fr; align-items: center; margin-top: 26px;
+         background: #f5f5f7; border-radius: 20px; height: 196px; }
+.about .a { text-align: right; padding-right: 26px; font-size: 14.5px; line-height: 1.7; }
+.about .g { padding-left: 26px; font-size: 14.5px; line-height: 1.6; }
+.about b { display: block; color: #a50034; font-size: 15px; margin-bottom: 2px; }
+.photo { justify-self: center; width: 216px; height: 216px; border-radius: 50%; overflow: hidden; border: 6px solid #fff;
+         box-shadow: 0 6px 20px rgba(0,0,0,0.12); background: #e5e5ea; display: flex; align-items: center; justify-content: center;
+         color: #8e8e93; font-size: 14px; }
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+.pgrid { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 14px 18px; margin-top: 40px; }
+.pgrid .h { text-align: center; font-weight: 700; font-size: 17px; padding: 10px; border-top: 2px solid #a50034;
+            border-bottom: 2px solid #a50034; }
+.pgrid .h.sol { background: #a50034; color: #fff; }
+.pgrid .c { border-radius: 14px; padding: 18px 20px; font-size: 14.5px; line-height: 1.6; display: flex; align-items: center;
+            justify-content: center; text-align: center; min-height: 92px; }
+.pgrid .d { background: #f5f5f7; } .pgrid .p { background: #fff; color: #3a3a3c; }
+.pgrid .s { background: #fbf0f3; color: #a50034; font-weight: 700; border: 1px solid #f0d3dc; }
+.pgrid .s small { display: block; font-weight: 500; font-size: 12px; color: #6e6e73; margin-top: 4px; }
+/* 서비스 정의서 */
+.svc { display: grid; grid-template-columns: 520px 1fr; gap: 20px 36px; margin-top: 8px; }
+.sec { display: grid; grid-template-columns: 140px 1fr; gap: 14px; margin-bottom: 22px; }
+.sec .t { color: #a50034; font-size: 19px; font-weight: 700; border-left: 3px solid #a50034; padding-left: 10px; height: 26px; line-height: 26px; }
+.sec .b { font-size: 14px; line-height: 1.75; }
+.sec .b.big { font-size: 19px; font-weight: 700; line-height: 1.5; }
+.sec ul { list-style: none; } .sec li::before { content: '• '; color: #a50034; }
+.shot { width: 520px; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.12); }
+.shot img { width: 100%; display: block; }
+.tags { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+.tags span { border: 1.5px solid #d9a3b4; color: #a50034; background: #fbf0f3; border-radius: 22px; text-align: center;
+             padding: 9px 0; font-weight: 700; font-size: 14.5px; }
+.tgt { display: grid; grid-template-columns: 1fr; gap: 2px; }
+ body{height:1000px;overflow:hidden}</style></head><body><div class="wrap">
+<div class="center"><span class="pill">Customer Action Map | A1-0</span><h1>우리 집 <em>어디에 둘지, 들어갈지</em> 묻는 고객</h1><div class="sub">에어컨 언급 글 제외 기회영역 1위 · 589건 · 디시인사이드 74% · 네이버 카페 12% · 유튜브 13%</div></div>
+<div class="voices"><div class="bubble l"><h4>자리·치수를 묻는 고객 글</h4><p>“LG세탁기24k 건조기21k세트 세탁 다용도실에 들어가나요?” <span>— 네이버 카페 · 고객 글</span></p><p>“냉장고장 높이가 187cm이던데 삼성전자에서는 여유 공간 포함 필요 높이가 190cm라고 하더라구요” <span>— 네이버 카페 · 고객 글</span></p><p>“공간 폭이 90cm야 저기다 로봇청소기 설치 가능할까?” <span>— 디시인사이드 · 고객 글</span></p><p>“수납장 깊이가 40cm인걸 주문했어요.ㅠㅠ” <span>— 네이버 카페 · 고객 글</span></p></div><div class="emojis"><img src="icons/thinking_face.png" style="left:54px;top:52px;width:128px"><img src="icons/person_raising_hand.png" style="left:0px;top:150px;width:74px"><img src="icons/television.png" style="left:162px;top:150px;width:74px"><img src="icons/couch_and_lamp.png" style="left:6px;top:0px;width:62px"><img src="icons/straight_ruler.png" style="left:168px;top:4px;width:62px"></div>
+<div class="bubble r"><h4>배치를 묻는 고객 글</h4><p>“주방 공간이 좁은데 정수기 배치 어디에할까?” <span>— 디시인사이드 · 고객 글</span></p><p>“냉장고 배치가 너무 어려움…” <span>— 디시인사이드 · 고객 글</span></p><p>“입주 가구가전배치 고민중” <span>— 디시인사이드 · 고객 글</span></p><p>“원래쓰던 냉장고 안 들어가서” <span>— 디시인사이드 · 고객 글</span></p><p>“스타일러 어디다두고사용하세요? 드레스룸엔 옷넣기에도 좁아서 거실이나 안방생각하고있는데” <span>— 네이버 카페 · 고객 글</span></p></div></div>
+<div class="tables">
+<table><tr><th>Needs</th><td><ul><li>사기 전에 우리 집 이 자리에 가전이 들어가는지 알고 싶다.</li><li>냉장고·TV·건조기를 어디에 두어야 동선과 분위기가 맞는지 비교하고 싶다.</li></ul></td></tr><tr><th>Pain Points</th><td><ul><li>폭·높이는 재지만 이격·여유 공간 기준을 몰라 커뮤니티에 치수와 사진을 올려 묻는다.</li><li>답이 사람마다 달라 감으로 정하고, 산 뒤에야 안 들어가는 것을 안다.</li><li>여러 가전을 함께 놓은 모습을 미리 볼 방법이 없다.</li></ul></td></tr></table>
+<table><tr><th>Action</th><td>냉장고·TV·건조기 등을 사거나 옮기기 전에 자리 치수와 사진을 올려 "들어가나요, 어디에 둘까요"를 묻는다.</td></tr><tr><th>Keywords</th><td>냉장고, 티비, 건조기, 공간, 배치, 사다</td></tr>
+<tr><th>Artifact</th><td>줄자로 잰 자리 치수, 방·주방 사진, 커뮤니티 질문 글</td></tr><tr><th>Sentiment</th><td>감성 0.20 (전체 평균 0.67) · 만족도 0.2 / 10 · 기회점수 19.8 (1위)</td></tr>
+<tr class="key"><th>Key Insight</th><td>고객은 "어떤 제품이 좋은가"보다 "우리 집 이 자리에 맞는가"를 묻는다. 치수를 재고도 판단 기준을 몰라 답을 못 얻는다. 자리 치수와 제품 설치 기준을 바로 견줘 주는 도구가 필요하다.</td></tr></table></div>
+<div class="note">인용은 수집 원문에 그대로 있는 문장이다(맞춤법 그대로). 감성은 KNU 감성사전 평균(−2~+2), 만족도·기회점수는 0~10 척도의 기회영역 값.</div>
+</div></body></html>
