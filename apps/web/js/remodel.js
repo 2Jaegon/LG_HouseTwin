@@ -46,12 +46,12 @@ import { MADE } from "./sceneready.js";
 import { guideHtml, guideState } from "./setupguide.js";
 import { readLength, fmtMm, cardSpot } from "./measure.js";
 import { mountSiteMeasure, siteBody, wallSpot } from "./sitemeasure.js";
-import { GUIDE_KO, canBuy, flowStepHtml, hauniMeasureText, newTargets, orderStepHtml } from "./installflow.js";
+import { GUIDE_KO, canBuy, flowStepHtml, hauniMeasureText, newTargets, orderStepHtml, spreadTags } from "./installflow.js";
 import { DIM_EDGE_PX, dimChainSvg, openMeasureView, savedText } from "./measureview.js";
 import { pullDistance, snapMove, sashDistance, movedSeg, moveRange, movedWalls, outward, setOutline, fitMove as fitMoveTo, slideOpening, newOpeningAt, openingSpan, lengthEnds, lengthMove, moveNote as sharedMoveNote, mergedText, WIN_STYLES, WIN_PRESETS, wallTopMm, presetMm, presetTitle } from "./wallmove.js";
 import { sectionSvg, wallHeightLimits, opEnds, endsHtml, endsBand, wireEnds, opFromEnds, opFigure } from "./wallsection.js";
 import { swatchUrl, TEXTURE_KO } from "./finishes.js";
-import { askRemove, opAtScreen } from "./rmchoice.js";
+import { askRemove, removeItems } from "./rmchoice.js";
 import { mountSaveBar } from "./account.js";
 import { mountEditorHeader } from "./editorheader.js";
 import { fitCardHtml, VERDICT_LABEL } from "./guide.js";
@@ -746,7 +746,7 @@ export async function customer(pid) {
         return;
       }
       hit = cabHost(hit);
-      if (wallPicking) { if (hit?.type === "wall") removeAt(hit.id, hit.opening, event, true); return; }
+      if (wallPicking) { if (hit?.type === "wall") removeAt(hit.id, hit.opening, event); return; }
       if (wallMatPick) { if (hit?.type === "wall") chooseWallMat(hit.id); return; }
       if (roomPicking() && !armed && !viewer.held() && hit?.type !== "placement" && hit?.type !== "object") { // 벽지 탭: 바닥·벽을 누르면 그 방을 칠할 곳으로
         const r = roomAt(viewer.roomPointAt(event));
@@ -1805,7 +1805,7 @@ export async function customer(pid) {
     const out = Object.fromEntries(["wall", "floor"].map((k) => [k, finById(curFinish(k)?.id)]).filter(([, f]) => f));
     const { places, sides } = PL(), shape = (rid) => places.find((q) => q.room_id === rid)?.polygon;
     const looks = (m) => Object.entries(m).map(([rid, v]) => [rid, finById(v.id) ? { finish: finById(v.id), tone: v.tone } : null]).filter(([rid, v]) => v && shape(rid));
-    const rooms = Object.fromEntries(looks(roomFin()));
+    const rooms = Object.fromEntries(looks(roomFin()).map(([rid, v]) => [rid, { ...v, polygon: shape(rid) }])); // 모양: 보는 들어 있는 방 벽지
     if (Object.keys(rooms).length) Object.assign(out, { rooms, sides });
     const floors = Object.fromEntries(looks(roomFloor()).map(([rid, v]) => [rid, { ...v, polygon: shape(rid) }]));
     if (Object.keys(floors).length) out.floors = floors;
@@ -3677,15 +3677,20 @@ export async function customer(pid) {
     toast("벽을 철거해 봤어요 (가상 체험). 실제 철거 가능 여부는 현장에서 확인해요");
     await refresh(true);
   });
-  // 벽 제거에서 문·창 자리를 누르면 벽과 그 문·창 중 지울 것을 고른다 (지예 12-16). 문·창이 없으면 바로 벽
-  removeAt = async (wid, opId, ev, in3d) => {
-    const live = room.openings.filter((o) => !o.closet && !(project.scene_state.hidden_openings || []).includes(o.opening_id));
-    const w = in3d && !opId && room.walls.find((x) => x.wall_id === wid); // 3D에서 문·창 상자를 못 맞혀도 누른 자리가 문·창 면이면
-    const op = opId ? live.find((o) => o.opening_id === opId) : w ? opAtScreen(ev.clientX, ev.clientY, live, w, (xz, y) => viewer.toScreen(xz, y)) : null;
-    if (!op) return removeWall(wid);
-    const pick = await askRemove({ x: ev.clientX, y: ev.clientY, type: op.type });
+  // 벽 제거에서 문·창이 달린 벽을 누르면(어디를 누르든) 벽 / 창 1 / 문 1 … 중 지울 것을 고른다 (지예 12-16). 문·창이 없으면 바로 벽
+  removeAt = async (wid, opId, ev) => {
+    const hidden = project.scene_state.hidden_openings || [];
+    const ops = room.openings.filter((o) => !o.closet && !hidden.includes(o.opening_id) && (o.wall_id === wid || o.opening_id === opId));
+    if (!ops.length) return removeWall(wid);
+    const markOp = (id) => { // 메뉴에서 가리킨 문·창: 평면도는 칠하고 3D는 테두리 (어느 것이 '창 1'인지)
+      document.querySelectorAll("#plan [data-op]").forEach((g) => g.classList.toggle("hot", g.dataset.op === id));
+      const o = ops.find((x) => x.opening_id === id), w = o && room.walls.find((x) => x.wall_id === o.wall_id);
+      viewer.setEdgeFrame?.(w ? { key: `rm:${id}`, start: w.start, end: w.end, thick: w.thickness_m, rect: opEnds(o), edges: [] } : null);
+    };
+    const pick = await askRemove({ x: ev.clientX, y: ev.clientY, items: removeItems(ops.map((o) => ({ id: o.opening_id, type: o.type, offset_m: o.offset_m }))), onHover: markOp });
     if (pick === "wall") return removeWall(wid);
-    if (pick === "op") return removeOpening(op);
+    const op = pick && ops.find((o) => o.opening_id === pick);
+    if (op) return removeOpening(op);
   };
   const removeOpening = guard(async (op) => {
     await put(`/api/projects/${pid}/openings/${op.opening_id}/hidden`, { hidden: true });
@@ -4152,10 +4157,11 @@ export async function customer(pid) {
     gapBox.hidden = off;
     if (off) return;
     const r = canvasEl.getBoundingClientRect();
+    const pts = tags.map((t) => { const [x, y] = viewer.toScreen(t.xz, t.y); return { x, y, w: t.text.length * 13 + 24 }; });
+    const ys = spreadTags(pts); // 멀리서 보면 폭·높이 글자가 한자리에 모인다: 겹치면 아래로 비킨다
     [...gapBox.children].forEach((el, i) => {
       if (!tags[i]) return;
-      const [sx, sy] = viewer.toScreen(tags[i].xz, tags[i].y);
-      el.style.transform = `translate(${Math.round(sx - r.left)}px, ${Math.round(sy - r.top)}px) translate(-50%, -50%)`;
+      el.style.transform = `translate(${Math.round(pts[i].x - r.left)}px, ${Math.round(ys[i] - r.top)}px) translate(-50%, -50%)`;
     });
   };
   const unNear = () => { if (actBar.classList.contains("near")) { actBar.classList.remove("near", "under"); actBar.style.left = ""; actBar.style.top = ""; } };

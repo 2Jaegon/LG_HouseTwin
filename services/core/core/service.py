@@ -1727,7 +1727,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         sides = 벽마다 왼쪽·오른쪽 면이 보는 방 (벽 start→end 방향 기준)
         zone_sides = 같은 모양으로 벽면마다 닿은 그린 영역 (영역 단위로 벽지 칠하기)
         bath_sinks = 개수대 가운데 욕실 세면대인 것 (주방 싱크대로 셈하지 않는다)"""
-        from worker.rooms import area_sides, balconies, bath_sinks, find_rooms, is_nook, name_rooms
+        from worker.rooms import area_sides, balconies, bath_sinks, find_rooms, is_nook, name_rooms, paint_sides
 
         p = self.get_project(pid)
         room = self._standing(self.get_room(pid), p)
@@ -1739,13 +1739,15 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             prod = self.catalog.get(x.get("sku"))
             if prod and x.get("center_xz"):
                 things.append((prod.category, tuple(x["center_xz"])))
-        rooms, sides = find_rooms(room.walls)
-        rooms = [r for r in rooms if not is_nook(r, room.labels)]
+        cells, raw = find_rooms(room.walls)
+        rooms = [r for r in cells if not is_nook(r, room.labels)]
         keep = {r["room_id"] for r in rooms}
-        sides = {w: {k: [g for g in segs if g[2] in keep] for k, segs in s.items()} for w, s in sides.items()}
+        sides = {w: {k: [g for g in segs if g[2] in keep] for k, segs in s.items()} for w, s in raw.items()}
         named = name_rooms(rooms, things, room.labels, balconies(rooms, sides, room.walls, room.openings))
+        # 벽지: 좁은 칸·덕트 벽도 맞닿은 방 것으로 (지예 12-16: 방을 다 칠해도 붙박이장 띠·발코니 바깥 띠 벽이 그대로)
+        sides = paint_sides(cells, raw, room.walls, keep)
         zones = [z for z in self.list_zones(pid) if len(z.get("polygon_m") or []) >= 3]
-        zone_sides = area_sides(room.walls, [{"id": z["zone_id"], "polygon": z["polygon_m"]} for z in zones]) if zones else {}
+        zone_sides = area_sides(room.walls, [{"id": z["zone_id"], "polygon": z["polygon_m"]} for z in zones], sides, rooms) if zones else {}
         sinks = [(o.object_id, (o.position[0], o.position[2])) for o in room.objects if o.category == "sink"]
         basins = bath_sinks(sinks, named, self.list_zones(pid), things) if sinks else set()
         return {"rooms": named, "sides": sides, "zone_sides": zone_sides, "bath_sinks": sorted(basins)}

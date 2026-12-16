@@ -2,15 +2,15 @@
 // 밑에 올린 도면을 깔아 견줘 본다. 계산(고르기·스냅·되돌리기)은 walledit.js, 저장은 PUT /api/projects/{pid}/walls.
 // 확장(벽 옮기기·높이·이 벽에 창·창 종류)은 편집기와 같은 서버 API를 바로 부른다. 그 전에 고친 것을 먼저 저장한다.
 import { api, apiUrl, esc, toast } from "./core.js";
-import { snapPoint, createEdit, viewBox, zoomBox, hitWall, pickWall, pickOpening, openingEnds, openingSymbol } from "./walledit.js";
-import { askRemove } from "./rmchoice.js";
+import { snapPoint, createEdit, viewBox, zoomBox, hitWall, pickWall, openingEnds, openingSymbol } from "./walledit.js";
+import { askRemove, removeItems } from "./rmchoice.js";
 import { pullDistance, snapMove, sashDistance, movedSeg, moveNote, mergedText, fitMove, setOutline, WIN_STYLES, WIN_PRESETS, wallTopMm, presetMm, presetTitle } from "./wallmove.js";
 
 const TAP_PX = 8;    // 이보다 많이 움직이면 누르기가 아니라 끌기
 const REACH_PX = 16; // 손가락·마우스가 벽에 닿았다고 보는 거리 (화면 px)
 const LOW_M = 1.8;   // 이보다 낮으면 난간·턱
 const HINT = {
-  erase: "뺄 벽을 누르세요. 문·창 자리를 누르면 벽과 문·창 중 지울 것을 골라요. 뺀 벽을 다시 누르면 살아나요.",
+  erase: "뺄 벽을 누르세요. 문·창이 달린 벽은 벽과 문·창 중 지울 것을 골라요. 뺀 벽을 다시 누르면 살아나요.",
   draw: "벽이 시작하는 곳과 끝나는 곳을 차례로 누르세요. 벽 끝과 직각에 맞춰 붙어요.",
   second: "끝나는 곳을 누르세요. 그만두려면 Esc를 누르거나 시작점을 다시 누르세요.",
   door: "문을 넣을 벽 자리를 누르세요 (폭 900 mm). 원래 문·창 자리에 넣으면 새 문으로 바뀌어요. 크기는 3D에서 바꿀 수 있어요.",
@@ -131,7 +131,7 @@ function mount(pid, token, data, resolve, again) {
       const label = `${name} ${Math.round(o.width_m * 1000).toLocaleString("ko-KR")} mm`;
       const on = sel?.kind === "opening" && sel.id === o.id ? " sel" : "";
       // 문은 문짝·호, 창은 유리 선도 (지예 12-15: 벽을 비운 빈칸뿐이라 문·창이 안 보였다). 뺀 것은 빈칸만
-      return line(a, b, `wc-op ${o.type}${cls}${on}`, (w.thickness_m || 0.1) * 0.7, ` role="img" aria-label="${esc(label)}"`)
+      return line(a, b, `wc-op ${o.type}${cls}${on}`, (w.thickness_m || 0.1) * 0.7, ` data-op="${esc(o.id)}" role="img" aria-label="${esc(label)}"`)
         + (cls.includes("gone") ? "" : openingSymbol(o, w, centre));
     };
     const centre = centreOf();
@@ -348,14 +348,16 @@ function mount(pid, token, data, resolve, again) {
     if (saving) return;
     const p = toPlan(e), tol = REACH_PX / scale();
     if (mode === "expand") { pickExpand(p, tol); return; }
-    if (mode === "erase") { // 서 있는 벽의 문·창 자리를 누르면 벽과 그 문·창 중 지울 것을 고른다 (지예 12-16). 벽을 빼면 문·창도 같이
+    if (mode === "erase") { // 문·창이 달린 벽은 어디를 눌러도 벽 / 창 1 / 문 1 … 중 지울 것을 고른다 (지예 12-16). 벽을 빼면 문·창도 같이
       const w = wallAt(p, pickable(), tol);
       if (!w) return;
-      const o = pickOpening(p, shownOps(), edit.standing(), tol, centreOf());
-      if (o?.wall !== w.id) { toggle(w.id); return; }
-      askRemove({ x: e.clientX, y: e.clientY, type: o.type }).then((k) => {
+      const ops = shownOps().filter((o) => o.wall === w.id);
+      if (!ops.length) { toggle(w.id); return; } // 문·창 없는 벽, 뺀 벽 살리기
+      const markOp = (id) => document.querySelectorAll("#wcOpenings .wc-op").forEach((l) => l.classList.toggle("hot", l.dataset.op === id));
+      markHot(w.id);
+      askRemove({ x: e.clientX, y: e.clientY, items: removeItems(ops), onHover: markOp }).then((k) => {
         if (k === "wall") toggle(w.id);
-        else if (k === "op") { edit.toggleOpening(o.id); render(); }
+        else if (k) { edit.toggleOpening(k); render(); }
       });
       return;
     }

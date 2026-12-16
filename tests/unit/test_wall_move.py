@@ -320,3 +320,35 @@ def test_outer_wall_cannot_be_pushed_out_but_comes_back_to_the_first_outline():
     assert back.wall("w7").start[1] == 4.5
     with pytest.raises(ValueError, match="outside"):
         move_wall(inside, "w7", 0.7, outline=ring)
+
+
+# 지예 12-16: 가장 먼 바깥 벽까지가 아니라 도면 테두리 밖으로 한 점도 못 나가게. 벽을 따라 25 cm마다 재던 점 사이·끝 20 cm는 안 봤다
+NOTCH = [(0, 0), (4, 0), (4, 4.5), (2.05, 4.5), (2.05, 3.6), (1.95, 3.6), (1.95, 4.5), (0, 4.5)]  # 위에서 x 2 자리로 10 cm 폭 홈이 3.6까지 들어온다
+CORNER = [(0, 0), (4, 0), (4, 3.6), (3.9, 3.6), (3.9, 4.5), (0, 4.5)]  # 오른쪽 끝 10 cm만 3.6에서 꺾인다
+
+
+@pytest.mark.parametrize("ring", [NOTCH, CORNER])
+def test_wall_stops_where_the_outline_dents_in_even_between_or_past_the_measured_points(ring):
+    from worker.wall_edit import outline_reach
+    room = balcony()
+    assert outline_reach(ring, room.wall("w3"), (0, 1)) == pytest.approx(0.6)
+    with pytest.raises(ValueError, match="outside"):
+        move_wall(room, "w3", 0.7, outline=ring)
+
+
+def test_small_overshoot_stops_on_the_outline_instead_of_going_past_it():
+    ring = [(0, 0), (4, 0), (4, 4.0), (0, 4.0)]  # 새시(4.5)보다 안쪽이 도면 테두리
+    room = balcony()
+    after, _ = move_wall(room, "w3", 1.04, outline=ring)  # 붙여 주는 5 cm 안이면 넘어가지 않고 테두리에 선다
+    assert after.wall("w3").start[1] == pytest.approx(4.0)
+
+
+def test_wall_already_outside_the_outline_only_moves_back_in():
+    from worker.wall_edit import outline_reach
+    ring = [(0, 0), (4, 0), (4, 3.5), (0, 3.5)]  # 예전에 새시째 밖으로 민 집: 새시 w7(4.5)이 도면 밖에 있다
+    room = balcony()
+    assert outline_reach(ring, room.wall("w7"), (0, 1)) == 0
+    with pytest.raises(ValueError, match="outside"):
+        move_wall(room, "w7", 0.3, outline=ring)
+    back, _ = move_wall(room, "w7", -1.0, outline=ring)
+    assert back.wall("w7").start[1] == pytest.approx(3.5)
