@@ -122,11 +122,11 @@ def evaluate_appliance_site(sku: str, *, base_m=None, clearance_mm: dict | None 
                  "수도꼭지 위치·도면 방향 확인 (오른쪽 임의 반전 불가)", input_type="select",
                  options=[{"value":key,"label":{"rear":"뒤쪽 수도", "left_side_as_illustrated":"정면에서 왼쪽 수도 (공식 도면)"}.get(key,key)} for key in tap_cases])
             for side in ("rear", "left", "right", "top"):
-                required = tap_cases[case].get(side) if matched and trusted("laundry_tap_case") else None
+                required = tap_cases[case].get(side) if matched else None
                 if _number(required):
                     minimum("laundry_tap_"+side, required, {"rear":"뒤쪽 수도·장애물 돌출 끝부터 제품까지", "left":"왼쪽 수도·장애물 돌출 끝부터 제품까지", "right":"오른쪽 수도·장애물 돌출 끝부터 제품까지", "top":"제품 위쪽 설치 공간"}[side])
             required_height = (profile.get("minimum_site_height_mm_by_tap_case") or {}).get(case) if matched else None
-            if _number(required_height) and trusted("laundry_tap_case"):
+            if _number(required_height):
                 minimum("laundry_site_height", required_height, "바닥부터 설치 공간의 윗면까지 높이")
         elif kind in ("washer", "wash_tower"):
             # Do not copy a tower's per-side numbers to an ordinary washer.

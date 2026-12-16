@@ -110,3 +110,57 @@ def test_unowned_microwave_keeps_existing_assessment(env):
     result = item(c, pid, microwave)
     assert not result.get('site')
     assert all(not x['code'].startswith('appliance_site_') for x in microwave['reasons'])
+
+
+def test_stacking_change_invalidates_old_hose_facts_and_kit_uses_same_answer_api(env):
+    from core.models import Room
+    c, home, svc = env
+    pid = home()
+    room = Room.model_validate({'walls':[
+        {'wall_id':'w1','start':[0,0],'end':[6,0],'scanned':{'length_m':6,'height_m':2.6}},
+        {'wall_id':'w2','start':[6,0],'end':[6,5],'scanned':{'length_m':5,'height_m':2.6}},
+        {'wall_id':'w3','start':[6,5],'end':[0,5],'scanned':{'length_m':6,'height_m':2.6}},
+        {'wall_id':'w4','start':[0,5],'end':[0,0],'scanned':{'length_m':5,'height_m':2.6}}],
+        'floor':[[0,0],[6,0],[6,5],[0,5]]})
+    svc._save_room(pid,room)
+    lower = place(c,pid,'FX25GAR')
+    upper = place(c,pid,'RD20ENER',center_xz=[4.,2.])
+    assert answer(c,pid,upper,'laundry_drain_mode',value='external_hose').status_code == 200
+    response=c.post(f'/api/projects/{pid}/laundry-stacks',json={'lower_id':lower['placement_id'],
+        'upper_id':upper['placement_id'],'kit_sku':'WMKITG','dry_run':False})
+    assert response.status_code == 200, response.text
+    assert response.json()['applied'] is True, response.text
+    current=item(c,pid,upper)
+    assert current['site']['answers_current'] is False
+    assert current['answers']['laundry_drain_mode']['value']=='external_hose'
+    assert any(q['type']=='installation_kit' for q in current['site']['questions'])
+    assert answer(c,pid,upper,'installation_kit',value='WMKITE').status_code == 200
+    current=item(c,pid,upper)
+    assert current['answers']['installation_kit']['value']=='WMKITE'
+    assert next(x for x in current['site']['checks'] if x['type']=='installation_kit')['status']=='pending'
+    assert next(x for x in current['site']['checks'] if x['type']=='stack_installed_geometry')['status']=='pending'
+    assert current['feasibility']['final_approval'] is False
+
+
+def test_oven_niche_height_is_checked_after_cabinet_sync_and_reload(env):
+    c, home, svc = env
+    pid=home()
+    response=c.post(f'/api/projects/{pid}/cabinets',json={'kind':'oven_tall','sku':'MLJ32ERS',
+        'center_xz':[2.,2.], 'parts':{'niche_y':750,'niche_h':600}})
+    assert response.status_code == 200,response.text
+    cabinet=response.json()['placement']
+    p=c.get(f'/api/projects/{pid}').json()
+    oven=next(x for x in p['scene_state']['placements'] if x.get('in_cab')==cabinet['placement_id'])
+    assert oven['base_m']==pytest.approx(.75)
+    assert oven['verdict']=='no_fit'
+    assert any(x['code']=='appliance_site_support_height' and x['verdict']=='no_fit' for x in oven['reasons'])
+    current=item(c,pid,oven)
+    assert next(x for x in current['feasibility']['checks'] if x['type']=='support_height')['status']=='no_fit'
+    response=c.patch(f"/api/projects/{pid}/cabinets/{cabinet['placement_id']}",json={'parts':{'niche_y':850}})
+    assert response.status_code==200,response.text
+    actual=next(x for x in c.get(f'/api/projects/{pid}').json()['scene_state']['placements'] if x.get('in_cab')==cabinet['placement_id'])
+    assert actual['placement_id']==oven['placement_id']
+    assert actual['base_m']==pytest.approx(.85)
+    assert not any(x['code']=='appliance_site_support_height' for x in actual['reasons'])
+    current=item(c,pid,actual)
+    assert next(x for x in current['feasibility']['checks'] if x['type']=='support_height')['status']=='fit'
