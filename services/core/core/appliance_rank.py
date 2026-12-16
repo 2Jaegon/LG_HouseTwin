@@ -234,7 +234,7 @@ def _rank_category(products, cat, needs, people, available, side):
                          "auto_layout": cat in ("refrigerator", "kimchi_refrigerator", "dishwasher", "cooktop")},
                      "capacity_l": f["capacity_l"], "burners": f["burners"], "place_settings": f["place_settings"],
                      "wash_kg": f["wash_kg"], "dry_kg": f["dry_kg"], "screen_cm": f["screen_cm"], "kind": f["kind"],
-                     "reasons": reasons, "_key": [not p.on_sale] + order, "_off": off_by})
+                     "reasons": reasons, "_key": order + [not p.on_sale] if sort in ("price_asc", "price_desc", "size_asc", "size_desc") else [not p.on_sale] + order, "_off": off_by})
     rows.sort(key=lambda r: r["_key"])
     if needs.get("sort") in ("price_asc", "price_desc"):
         word = "낮은" if needs["sort"] == "price_asc" else "높은"
