@@ -14,7 +14,7 @@ from pathlib import Path
 from core.models import Product
 
 from .cabinet import interior
-from .door_clearance import door_front_check
+from .door_clearance import door_front_check, dishwasher_installation_checks
 
 RULES_PATH = Path(__file__).resolve().parents[3] / "data" / "catalog" / "install_rules.json"
 AXES = {"w": "폭", "h": "높이", "d": "깊이"}
@@ -203,7 +203,9 @@ def judge(product: Product, cab: dict, rule: dict | None, neighbours: dict | Non
     checks = [_check(c, cab, rule, nb) for c in rule.get("checks", [])]
     if product.category == "dishwasher":
         checks.append(door_front_check(product, rule, nb))
-    verdict = _worst([x["verdict"] for x in axes] + [_CHECK_VERDICT[c["status"]] for c in checks if c["status"] in _CHECK_VERDICT])
+        checks.extend(dishwasher_installation_checks(product, cab, rule, nb))
+    pending_site = ["conditional" for c in checks if c["code"].startswith("dw_") and c["status"] == "site"]
+    verdict = _worst([x["verdict"] for x in axes] + [_CHECK_VERDICT[c["status"]] for c in checks if c["status"] in _CHECK_VERDICT] + pending_site)
     looked = ["장 안쪽 폭·높이·깊이"] + [c["label"] for c in checks if c["status"] in ("ok", "blocked", "check")]
     scope = f"검사한 범위: {', '.join(looked)} ({SOURCE_KO[src]} 기준)"
     if src == "designed":
@@ -225,7 +227,7 @@ def judge(product: Product, cab: dict, rule: dict | None, neighbours: dict | Non
         summary = "실측값이 없는 치수가 있어 판정 불가예요"
     elif verdict == "conditional":
         x = next((x for x in axes if x["verdict"] == "conditional"), None)
-        summary = (f"{x['label']}: {x['note']}" if x else next(c["detail"] for c in checks if c["status"] == "check"))
+        summary = (f"{x['label']}: {x['note']}" if x else next(c["detail"] for c in checks if c["status"] in ("check", "site")))
     else:
         summary = "LG 공식 기준 안에 들어가요 (검사한 범위 기준)"
     # 3D 근사 검사용 식기세척기 문 밑 높이: 가이드의 걸레받이 기준(150)에 다리를 올린 만큼 (가이드: 올린 만큼 기준이 바뀐다)

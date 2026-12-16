@@ -223,6 +223,7 @@ class CabinetMixin:
         neighbours = self._cab_neighbours(p, cab)
         if prod.category == "dishwasher":
             neighbours.update(self._cab_front_context(p, cab, app, room))
+            neighbours["leg_lift_mm"] = max(0, ((app.get("base_m") or 0)-(cab.get("base_m") or 0))*1000-cavity_floor_mm(c))
         return judge(prod, c, self.cab_rules.get(prod.sku), neighbours)
 
     def _cab_front_context(self, p: dict, cab: dict, app: dict, room=None) -> dict:
@@ -350,6 +351,10 @@ class CabinetMixin:
             raise self._invalid(f"놓을 수 없는 장: {kind}")
         if sku:
             self._cab_category_ok(kind, sku)
+        if mode == "new" and kind == "dishwasher" and sku and "toe_kick" not in (parts or {}):
+            rule = self.cab_rules.get(sku)
+            if rule and rule.get("dishwasher_site"):
+                parts = {**(parts or {}), "toe_kick": rule["toe_kick_mm"]["nominal"]}
         base = {"kind": kind, "mode": mode, "parts": parts or {}, "finish": finish or {}}
         if outer_mm:
             base["outer_mm"] = outer_mm
