@@ -8,7 +8,7 @@ import { openEdit, editPolygon, wireEditor } from "./kitchenarea.js";
 import { addSku, applyHouseholdContext, dropSku, findPlan, flowHtml, invalidateFlow, locationReady, newFlow, planReady, planRequest, productStatus, replaceAppliances, samePlanRequest, setDining, setFurniturePreferences, setIsland, setIslandShapes, setReference, setScope, setSite, setWall, setWallRange, setZone, toggleClear, toggleWall } from "./planflow.js";
 import { capturePanelState, restorePanelState } from "./panelstate.js";
 import { mergeApplianceSeeds } from "./applianceentry.js";
-import { applyPatch, applyCatalogResponse, adoptCatalogComparison, designAppsHtml, designPanelHtml, designPrefsHtml, designSummary, draftOf, existingAppliances, restoreDraft, setExisting, touch, selectDesignZone, designZoneAt, designRegionToken, chooseApplianceMode, addDesignSku } from "./designdraft.js";
+import { applyPatch, applyCatalogResponse, adoptCatalogComparison, designAppsHtml, designPanelHtml, designPrefsHtml, designSummary, displayedDesignSkus, draftOf, existingAppliances, restoreDraft, setExisting, touch, selectDesignZone, designZoneAt, designRegionToken, chooseApplianceMode, addDesignSku } from "./designdraft.js";
 import { loadRecommendations, recommendationKey } from "./kitchenrecommendations.js";
 import { designWallOverlaps, candidateDesignSpec, designProfileRequest, designProfileKey, changeDesignFinish, chooseDesignProfile, designProfileForZone } from './areadesign.js';
 import { wireReferenceGallery } from "./referencegallery.js";
@@ -1626,7 +1626,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     picking: () => st.picking,
     // 하우니와 설계하기: 채팅이 쓰는 초안 창구
     hauni: () => !!st.flow?.hauni,
-    designSummary: () => {if(!st.flow?.hauni)return null;const summary=designSummary(st.flow),shown=[...mount.querySelectorAll('[data-hd-product]')].filter(el=>!el.closest?.('details:not([open])')).map(el=>el.dataset.hdProduct);return {...summary,...(shown.length?{displayed_skus:[...new Set(shown)].slice(0,80)}:{})};},
+    designSummary: () => st.flow?.hauni?designSummary(st.flow,displayedDesignSkus(mount)):null,
     draftRev: () => st.flow?.draftRev || 0,
     regionToken:()=>st.flow?designRegionToken(st.flow):null,
     selectZone:chooseZone,

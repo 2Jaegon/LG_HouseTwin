@@ -64,9 +64,12 @@ export function priceSplit(fs, h) {
 }
 
 /** 하우니에 보낼 지금 초안 요약 (아는 것은 다시 묻지 않게) */
-export function designSummary(fs) {
+export function displayedDesignSkus(root){
+ return [...new Set([...root.querySelectorAll("[data-hd-product]")].filter(el=>!el.closest?.('details:not([open]),[hidden],[aria-hidden="true"]')).map(el=>el.dataset.hdProduct).filter(Boolean))].slice(0,80);
+}
+export function designSummary(fs,displayedSkus=[]) {
   return { ...(fs.areaFirst?{area_first:true,zone_id:fs.zone?.zone_id||null,zone_name:fs.zone?zoneName(fs.zone):null,zone_purpose:fs.zone?.purpose||null,zones:(fs.zones||[]).map(z=>({zone_id:z.zone_id,name:z.name||'',purpose:z.purpose})),no_appliances:!!fs.no_appliances,appliance_mode:fs.catalogComparison?"recommend":fs.pickMode||null,needs_wall:!!fs.needs_wall,interests:[...(fs.interests||[])]}:{}),scope: fs.scope || null, skus: [...fs.skus], existing: Object.keys(fs.existing || {}).length, categories: [...(fs.wanted || [])],
-    ...(fs.needs ? { needs: cloneNeeds(fs.needs) } : {}), ...((catalogView(fs).recommendations||[]).length?{displayed_skus:(catalogView(fs).recommendations||[]).map(r=>r.sku).slice(0,80)}:{}), ...(fs.viewed_skus?.length?{viewed_skus:[...fs.viewed_skus].slice(-80)}:{}), ...(fs.preserve_finishes?.length?{preserve_finishes:[...fs.preserve_finishes]}:{}),
+    ...(fs.needs ? { needs: cloneNeeds(fs.needs) } : {}), displayed_skus:[...new Set(displayedSkus)].slice(0,80), ...(fs.viewed_skus?.length?{viewed_skus:[...fs.viewed_skus].slice(-80)}:{}), ...(fs.preserve_finishes?.length?{preserve_finishes:[...fs.preserve_finishes]}:{}),
     construction: fs.construction || null, priority: fs.priority || null, finish: fs.finish?.length?[...fs.finish]:Object.values(fs.selected_finishes||{}).map(v=>v.tone).filter(Boolean), skipped: [...(fs.skipped || [])], asked: fs.asked || null };
 }
 
