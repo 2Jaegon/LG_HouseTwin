@@ -51,3 +51,21 @@ def test_water_install_review_includes_the_same_required_drain(env):
     result = svc._kitchen_install_review(svc.get_room(pid), project, {}, placements=[pl])
     assert next(i for i in result['checks'] if i['code'] == 'drain_loc')['status'] == 'check'
     assert next(i for i in result['checks'] if i['code'] == 'hose_drain')['status'] == 'check'
+
+
+def test_failing_hole_answer_can_be_edited_and_restored_after_reload(env):
+    c, home, svc = env
+    pid=home()
+    pl=placed(c,pid,'WU523AWB')
+    endpoint=f"/api/projects/{pid}/placements/{pl['placement_id']}/install-answer"
+    assert c.put(endpoint,json={'condition_type':'faucet_hole_diameter','value':80}).status_code==200
+    def current():
+        return next(x for x in c.get(f'/api/projects/{pid}/install-check').json()['items'] if x['placement_id']==pl['placement_id'])
+    blocked=current()
+    assert blocked['answers']['faucet_hole_diameter']['value']==80
+    assert next(x for x in blocked['feasibility']['checks'] if x['type']=='faucet_hole_diameter')['status']=='no_fit'
+    assert c.put(endpoint,json={'condition_type':'faucet_hole_diameter','value':28}).status_code==200
+    corrected=current()
+    assert corrected['answers']['faucet_hole_diameter']['value']==28
+    assert next(x for x in corrected['feasibility']['checks'] if x['type']=='faucet_hole_diameter')['status']=='pending'
+    assert svc.get_project(pid)['install_answers'][pl['placement_id']]['faucet_hole_diameter']['value']==28
