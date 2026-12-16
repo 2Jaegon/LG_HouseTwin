@@ -110,3 +110,16 @@ test("단면 그림: 벽 길이를 바꾸는 중이면 원래 벽 자리를 반�
   const svg = sectionSvg(wall, [], { heightMm: 2400, was: { x: 500, w: 3000 } });
   assert.equal((svg.match(/class="ws-ghost"/g) || []).length, 1);
 });
+
+test("창·문 그림은 벽 높이 기준 같은 비율: 높이를 낮춰도 그림 폭은 그대로 (지예 12-16)", async () => {
+  const { opFigure } = await import("../../apps/web/js/wallsection.js");
+  const tall = opFigure({ l: 0, r: 1200, b: 900, t: 2100 }, 2400);
+  const low = opFigure({ l: 0, r: 1200, b: 900, t: 1500 }, 2400);
+  assert.equal(low.w, tall.w);
+  assert.ok(low.h < tall.h);
+  assert.equal(low.b, tall.b); // 창 아래 높이도 그대로
+  const door = opFigure({ l: 0, r: 900, b: 0, t: 2100 }, 2400);
+  assert.equal(door.b, 0);
+  assert.ok(Math.abs(door.h / door.w - 2100 / 900) < 0.01); // 실제 비율 그대로
+  assert.ok(opFigure({ l: 0, r: 2400, b: 0, t: 2400 }, 2400).h <= 120); // 벽 높이 = 그림 칸 높이
+});

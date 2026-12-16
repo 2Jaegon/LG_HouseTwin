@@ -821,7 +821,12 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         pl, found = self._find_place(read.scale_from, plan, base)
         fp = {**fp, "scale_from": read.scale_from, "dims_checked": read.scale_from == "dimensions" and self._numbers_checked(read),
               "image": self._plan_image(fp, plan), "match": found}
-        return self._apply_place(p, fp, room, plan, pl)
+        out = self._apply_place(p, fp, room, plan, pl)
+        try:  # 도면만 올린 집처럼 벽 확인·도면에 맞추기 밑그림(늘인 그림)을 미리 만들어 둔다
+            self.floorplan_fit_path(pid)
+        except Exception:  # 못 만들어도 맞춘 집은 그대로 (창을 열 때 다시 해 본다)
+            pass
+        return out
 
     @staticmethod
     def _find_place(scale_from: str | None, plan: Room, base: Room, at=None, radius_m: float = 2.0):
@@ -1105,8 +1110,13 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
 
         return {"scan": [line(w) for w in room.walls], "scan_openings": gaps(room),
                 "plan": {"walls": [line(w) for w in plan.walls], "openings": gaps(plan)},
-                "image": fp.get("image"), "place": fp.get("place"), "scale_from": fp.get("scale_from"),
+                "image": self._fitted_image(fp), "place": fp.get("place"), "scale_from": fp.get("scale_from"),
                 "dims_checked": self._dims_checked(pid, fp), "applied": fp.get("applied"), "match": fp.get("match")}
+
+    def _fitted_image(self, fp: dict) -> dict | None:
+        """도면 그림 자리에, 벽 확인 화면과 같은 늘인 그림 주소 값(fit)을 붙인다 (축 맞춤을 한 그림만)"""
+        img = fp.get("image")
+        return {**img, "fit": self._fit_key(fp, None, img)} if img and img.get("x") else img
 
     @staticmethod
     def _numbers_checked(read) -> bool:
