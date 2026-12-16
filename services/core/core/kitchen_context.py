@@ -78,7 +78,9 @@ def recommend_appliances(products, context, walls):
         if not all(_positive(getattr(d, k)) for k in "whd"):
             continue
         need = product.required_space_mm
-        required_w = max(d.w, need.w or 0, d.w + 2*(product.clearance_mm.side or 0) + (product.clearance_mm.side_total or 0))
+        gap = product.clearance_mm
+        side = max((gap.lateral("left") or 0) + (gap.lateral("right") or 0), gap.side_total or 0)
+        required_w = max(d.w, need.w or 0, d.w + side)
         required_d = max(d.d, need.d or 0) + (product.clearance_mm.back or 0)
         if available is not None and required_w > available or required_d + 600 > side:
             continue

@@ -55,7 +55,8 @@ def _obstacles(room: Room, others: Iterable[dict], hidden: Iterable[str], base: 
         lo, hi = span(o)  # 상판에 묻힌 인덕션은 몸통이 상판 아래로 들어간다
         if hi > base + EPS and lo < top - EPS:
             out.append(("placement", o.get("placement_id") or o.get("sku"),
-                        rect(tuple(o["center_xz"]), o.get("yaw_rad", 0.0) - math.pi / 2, sw, sd), float(o.get("side_mm") or 0.0)))
+                        rect(tuple(o["center_xz"]), o.get("yaw_rad", 0.0) - math.pi / 2, sw, sd),
+                        {**o["clearance_mm"], "yaw_rad": o.get("yaw_rad", 0.0)} if o.get("clearance_mm") else float(o.get("side_mm") or 0.0)))
     return out
 
 
@@ -123,7 +124,18 @@ def measure(room: Room, product: Product, pose: Pose, cfg: FitConfig | None = No
                 continue
             raw = min(vals) - half
             if best is None or raw < best[4]:
-                best = (max(raw, 0.0), kind, ref, side, raw)
+                need = side
+                if isinstance(side, dict):
+                    # 이웃 제품에서 현재 제품 쪽으로 향하는 면. 회전 후에도 반대쪽 기준을 쓰지 않는다.
+                    nx, ny = ((-sign * ux, -sign * uy) if axis == 0 else (-sign * vx, -sign * vy))
+                    angle = side["yaw_rad"] - math.pi / 2
+                    a = nx * math.cos(angle) + ny * math.sin(angle)
+                    b = -nx * math.sin(angle) + ny * math.cos(angle)
+                    face = side.get("right" if a >= 0 else "left")
+                    if face is None:
+                        face = side.get("side")
+                    need = abs(a) * (face or 0) + max(0., -b) * (side.get("back") or 0)
+                best = (max(raw, 0.0), kind, ref, need, raw)
         return best
 
     out = {}

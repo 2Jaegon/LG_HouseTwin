@@ -1877,12 +1877,15 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         out = []
         for x in self._others(p, exclude):
             side = None
+            clearance = None
             if not is_decor(x.get("sku")):
                 try:
-                    side = self.catalog.get(x.get("model_sku") or x["sku"]).clearance_mm.side
+                    gap = self.catalog.get(x.get("model_sku") or x["sku"]).clearance_mm
+                    side = gap.side
+                    clearance = gap.model_dump()
                 except KeyError:
                     side = None
-            out.append({**x, "side_mm": side or 0})
+            out.append({**x, "side_mm": side or 0, **({"clearance_mm": clearance} if clearance else {})})
         return out
 
     def _gaps(self, room: Room, p: dict, prod: Product, pose: Pose, exclude: str | None, base: float) -> dict:
