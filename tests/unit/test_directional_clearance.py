@@ -1,0 +1,70 @@
+"""모델별 비대칭 이격을 폭 합계와 실제 배치에서 같은 방향으로 검사한다."""
+import math
+
+import pytest
+
+from core.models import Clearance, Dims, Product, Room, ScannedDims, Wall
+from recommender.fit import FitConfig, required_space
+from recommender.gaps import measure
+from recommender.pose import Pose, check_pose
+
+
+def product(**gap):
+    return Product(sku="directional-fixture", name="비대칭 시험 제품", category="air_purifier",
+                   zone_fit=["living"], install_type="freestanding", demo_only=True,
+                   product_dims_mm=Dims(w=600, h=1000, d=600),
+                   clearance_mm=Clearance(top=0, back=0, **gap))
+
+
+def room():
+    points = [(0, 0), (4, 0), (4, 4), (0, 4)]
+    return Room(walls=[Wall(wall_id=f"w{i}", start=p, end=points[(i+1) % 4],
+                           thickness_m=.1, scanned=ScannedDims(length_m=4, height_m=2.4))
+                       for i, p in enumerate(points)], openings=[], objects=[])
+
+
+def cabinet(x):
+    return {"placement_id": "cab", "sku": "decor:tallcab", "center_xz": [x, 2],
+            "yaw_rad": math.pi / 2, "size_m": [.6, 2, .6]}
+
+
+def test_cabinet_width_sums_distinct_sides_instead_of_doubling():
+    need, unknown = required_space(product(left=30, right=40))
+    assert need["width"] == 670
+    assert unknown is False
+
+
+def test_one_missing_side_remains_unknown_and_counts_known_side():
+    need, unknown = required_space(product(left=30))
+    assert need["width"] == 630
+    assert unknown is True
+
+
+@pytest.mark.parametrize("side,gap,blocked", [("left", 30, False), ("left", 29.9, True),
+                                             ("right", 40, False), ("right", 39.9, True)])
+def test_each_model_side_keeps_its_own_threshold(side, gap, blocked):
+    prod, pose = product(left=30, right=40), Pose((2, 2), math.pi / 2)
+    obstacle = cabinet(2 + (-1 if side == "left" else 1) * (.6 + gap / 1000))
+    gaps = measure(room(), prod, pose, others=[obstacle])
+    assert gaps[side]["need_mm"] == (30 if side == "left" else 40)
+    assert gaps[side]["ok"] is (not blocked)
+    result = check_pose(room(), prod, pose, FitConfig(margin_scanned_mm=0, passage_mm=0), others=[obstacle])
+    assert (result.verdict.value == "no_fit") is blocked
+
+
+def test_directional_override_preserves_symmetric_default_on_other_side():
+    prod = product(side=50, left=30)
+    assert required_space(prod)[0]["width"] == 680
+    gaps = measure(room(), prod, Pose((2, 2), math.pi / 2))
+    assert [gaps[x]["need_mm"] for x in ("left", "right")] == [30, 50]
+
+
+@pytest.mark.parametrize("yaw", [0, math.pi / 2, math.pi, -math.pi / 2])
+def test_directional_requirements_rotate_with_product(yaw):
+    # right face plus 35 mm: sufficient for left (30), insufficient for right (40).
+    ux, uy = math.cos(yaw-math.pi/2), math.sin(yaw-math.pi/2)
+    obstacle = cabinet(0)
+    obstacle.update(center_xz=[2+ux*.635, 2+uy*.635], yaw_rad=yaw)
+    gaps = measure(room(), product(left=30, right=40), Pose((2, 2), yaw), others=[obstacle])
+    assert gaps["right"]["ref"] == "cab"
+    assert gaps["right"]["ok"] is False
