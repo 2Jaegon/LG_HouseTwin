@@ -80,3 +80,14 @@ def test_moving_neighbor_cabinet_keeps_appliance_facing_side_requirement(sign, n
     result = measure(room(), target, Pose((2+sign*.635, 2), math.pi/2), others=[other])
     assert result[side]["need_mm"] == need
     assert result[side]["ok"] is (need <= 35)
+
+
+def test_space_recommendations_reject_a_narrow_asymmetric_envelope():
+    from core.kitchen_context import _comparison_fits
+    from core.appliance_rank import _fits
+    prod = product(left=30, right=40).model_copy(update={
+        "clearance_mm": Clearance(left=30, right=40, back=70, top=25)})
+    assert not _comparison_fits(prod, [[0, 0], [.65, 0], [.65, 2.1], [0, 2.1]])
+    assert _fits(prod, 650, 2100) is False
+    assert _comparison_fits(prod, [[0, 0], [.67, 0], [.67, 2.1], [0, 2.1]])
+    assert _fits(prod, 670, 2100) is True
