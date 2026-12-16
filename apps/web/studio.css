@@ -2485,3 +2485,5 @@ button[aria-busy="true"]::after { content: ""; display: inline-block; width: .85
 .hd-on .hd-needs-controls label { display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,130px);gap:8px;align-items:center;margin:6px 0; }
 .hd-on .hd-needs-controls input,.hd-on .hd-needs-controls select { width:100%;min-width:0; }
 @media(max-width:480px){.hd-on .hd-product-card{grid-template-columns:76px minmax(0,1fr);gap:8px}.hd-on .hd-product-photo{width:76px;height:80px}}
+/* 대표 카드로 이동할 때 고정된 설계 패널 머리와 간격을 둔다. */
+.hd-on .run-ed [data-hd-top] { scroll-margin-top:80px; }
