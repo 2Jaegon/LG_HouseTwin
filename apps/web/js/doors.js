@@ -175,7 +175,7 @@ export function mountDoors(ctx) {
     const u = res.unit === "deg" ? "°" : " mm";
     return `지금 ${v}${u} 열림 · 통과 폭 ${res.clearAt(v)} mm${res.status === "partial" && v >= res.limit ? " — 걸려서 더 못 열어요 (완전 개방 아님)" : ""}`;
   };
-  const panel = (box) => {
+  const panel = (box, { embed = false } = {}) => { // embed: 창·문 카드의 디자인 탭 안 (제목·닫기 없이)
     const scroller = box.closest('.side-body'), keep = scroller?.scrollTop || 0;
     if (!meta.models.length) { box.innerHTML = `<p class="dr-note">${esc(catalogError || '문 목록을 받는 중…')}</p>`; return; }
     const op = opening(openId);
@@ -224,7 +224,7 @@ export function mountDoors(ctx) {
       ...(draft.operation === "pocket" ? ["포켓 공간 실측(길이·안쪽 폭)·벽 속 설비"] : []), ...(draft.operation === "swing" ? ["힌지 좌우·열리는 방향은 사용자가 고른 값"] : []),
       "벽 속 배관·전선 위치"].filter((x, i, a) => a.indexOf(x) === i);
     box.innerHTML = `<fieldset class="dr-panel" style="border:0;padding:0;min-width:0" ${busy ? 'disabled' : ''} data-door-panel="${esc(openId)}">
-      <div class="dr-row" style="justify-content:space-between;padding-right:44px"><h2>문 ${saved ? "바꾸기" : "달기"}</h2><button class="ghost small" id="drClose" aria-label="문 패널 닫기">닫기</button></div>
+      ${embed ? "" : `<div class="dr-row" style="justify-content:space-between;padding-right:44px"><h2>문 ${saved ? "바꾸기" : "달기"}</h2><button class="ghost small" id="drClose" aria-label="문 패널 닫기">닫기</button></div>`}
       <p class="dr-sub">${op.type === "opening" ? "트인 곳" : "문"} ${Math.round(op.width_m * 1000)} × ${Math.round(op.height_m * 1000)} mm</p>
       <div class="dr-models">${tiles}</div>
       <div class="dr-row"><span class="lab">작동</span>${opSeg}</div>
@@ -245,7 +245,7 @@ export function mountDoors(ctx) {
   };
   const wire = (box, res) => {
     const set = (patch) => { draft = { ...draft, ...patch, auto: false }; ctx.draw(); ctx.renderInspector(); };
-    box.querySelector("#drClose").onclick = () => close();
+    box.querySelector("#drClose")?.addEventListener("click", close);
     box.querySelectorAll("[data-model]").forEach((b) => (b.onclick = () => {
       set(modelDraft(modelOf(b.dataset.model),draft));
     }));
