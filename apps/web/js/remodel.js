@@ -10,7 +10,7 @@ import { setCabinetKinds } from "./cabinet3d.js";
 import { addonPanelHtml } from "./cabaddons.js";
 import { doorPanelHtml, toggleDoorsNow, wireDoorPanel } from "./doorpanel.js";
 import { doorSupport } from "./rigs/parts.js";
-import { CAB_PREFIX, cabKindOf, cabPanelHtml, doorReport, islandPassage, kitchenLibHtml, wireCabPanel } from "./kitchen.js";
+import { CAB_PREFIX, cabKindOf, cabinetCandidates, cabinetBadgeReview, cabPanelHtml, doorReport, islandPassage, kitchenLibHtml, wireCabPanel } from "./kitchen.js";
 import { capturePanelState, restorePanelState } from "./panelstate.js";
 import { cartRows } from "./cart.js";
 import { libraryTabsHtml, catalogDesignEntryHtml, arrangeCatalogSections, libraryLocation, BUILTIN_GROUPS, FURNITURE_GROUPS, isVerifiedBuiltin, decorLibraryGroup } from "./catalogsections.js";
@@ -1480,14 +1480,31 @@ export async function customer(pid) {
   let cabSku = null; // 제품 상세에서 '맞춤장 만들기'로 고른 가전: 장을 놓으면 그 안에 넣는다
   let cabAlso = []; // 마감을 같이 바꿀 다른 장
   const doorReports = new Map(); // 장 id → 문 열림 3D 근사 검사 (그릴 때마다 다시)
+  let rigSweepCache = null;
+  const inspectSelectedRig = (app) => {
+    if (!app || viewer.planOnly || !viewer.doorsOf(app.placement_id) || !viewer.inspectRigSweep) return null;
+    const ss=project.scene_state;
+    const motionKey=viewer.rigSweepStateKey?.();
+    const key=JSON.stringify([app.placement_id, ss.placements.map(x=>[x.placement_id,x.sku,x.center_xz,x.yaw_rad,x.base_m,x.size_m,x.env_m,x.cab]),
+      room.walls,room.openings,room.objects,ss.hidden_walls,ss.hidden_openings,ss.hidden_objects,motionKey]);
+    if(motionKey!==null&&rigSweepCache?.key===key)return rigSweepCache.report;
+    const report=viewer.inspectRigSweep(app.placement_id);
+    if(!report.parts?.length || report.reason==='rig_not_ready')return null;
+    for(const part of report.parts){
+      const hit=part.first_collision;
+      if(!hit)continue;
+      const ob=ss.placements.find(x=>x.placement_id===hit.obstacle);
+      hit.obstacle_label=ob?.cab ? cabKind(ob.cab.kind)?.label : ob ? nameOf(ob.sku) : room.walls.find(w=>w.wall_id===hit.obstacle)?.name || hit.obstacle;
+    }
+    rigSweepCache=motionKey===null ? null : {key,report};
+    return report;
+  };
   // 설치 방식이 built_in·built_in_look인 냉장고·김치냉장고·식기세척기만 맞춤장에 넣는다
   const cabHostKind = (p) => (!p || !["built_in", "built_in_look"].includes(p.install_type) ? null
     : cabInfo.kinds.find((k) => k.stage === 1 && k.host.includes(p.category))?.kind || null);
-  const cabCandidates = (kind) => {
+  const cabCandidates = (kind, mode) => {
     const hosts = cabKind(kind)?.host || [];
-    return catalog.filter((p) => hosts.includes(p.category) && ["built_in", "built_in_look"].includes(p.install_type) && p.listed !== false && (p.sale_status === "ACTIVE" || p.sale_status === "SOLD_OUT") && p.product_dims_mm?.w)
-      .map((p) => ({ sku: p.sku, name: p.name, rule: ruleSkus.has(p.sku) }))
-      .sort((a, b) => b.rule - a.rule || a.name.localeCompare(b.name, "ko"));
+    return cabinetCandidates(catalog, hosts, mode, ruleSkus);
   };
   // 앞 단계에서 확정한 모델·수량을 그대로 설계에 전달한다.
   let confirmedDesignAppliances=null,inlineAppliances=null;
@@ -4340,7 +4357,8 @@ export async function customer(pid) {
     fitBadge.hidden = !x || walking;
     if (x) {
       // 안 들어가거나 현장 점검이 필요하면 이유와 해결 안내까지 한 줄로 보여 준다
-      const sv = shownVerdict(x.verdict, x.reasons);
+      const review = cabinetBadgeReview(x, shownVerdict(x.verdict, x.reasons));
+      const sv = review.verdict;
       const r = sv === "no_fit"
         ? badReasons(x)[0]
         : (sv === "conditional" ? (x.reasons || []).find((q) => q.verdict === "conditional" && !SOFT_FIT_NOTES.has(q.code)) : null);
@@ -4350,7 +4368,7 @@ export async function customer(pid) {
       const head = x.sku === DOOR_SKU && !r ? "문이 잘 열려요" : doorShut ? "문이 안 열려요" : blocksDoor ? DOOR_SHUT : BADGE[sv] || BADGE.unknown;
       const why = doorShut ? "앞에 문짝만큼 비워 주세요. R로 돌리면 반대쪽으로 열려요" : blocksDoor ? FIX.door_blocked : r ? `${r.label} · ${FIX[r.code] || "다른 자리로 옮겨 보세요"}` : "";
       // 안 들어가면 까닭을 한 줄 더 (툴팁은 휴대폰에서 안 보인다). 고치는 건 아래 '맞추기'
-      fitBadge.innerHTML = `<b>${esc(head)}</b>${sv === "no_fit" && r && !doorShut && !blocksDoor ? `<span>${esc(r.label)}</span>` : ""}`; fitBadge.title = why;
+      fitBadge.innerHTML = `<b>${esc(head)}</b>${sv === "no_fit" && r && !doorShut && !blocksDoor ? `<span>${esc(r.label)}</span>` : ""}`; fitBadge.title = review.summary || why;
       const open = sv === "fit" && x.sku !== DOOR_SKU ? clearanceOpen(x.reasons) : null; // 이격 자료 없음: 초록 '가능' 대신 확인 필요
       if (open) {
         fitBadge.className = "fit-badge v-conditional";
@@ -4457,7 +4475,8 @@ export async function customer(pid) {
   // 맞춤장 안 가전이면 그 장의 문 간섭 근사 결과(doorReports)를 같이 보여 준다
   const doorCtx = (id) => {
     const q = project?.scene_state.placements.find((z) => z.placement_id === id);
-    return { category: q && prodOf(q.sku)?.category, report: (q?.in_cab && doorReports.get(q.in_cab)) || null, generic: !!(q && f2Of(q.sku)) };
+    return { category: q && prodOf(q.sku)?.category, report: (q?.in_cab && doorReports.get(q.in_cab)) || null,
+      rigReport: inspectSelectedRig(q), generic: !!(q && f2Of(q.sku)) };
   };
   const doorRowHtml = (id) => (!viewer.planOnly && id ? doorPanelHtml({ ...doorCtx(id), doors: viewer.doorsOf(id) }) : "");
   const wireDoorRow = (box, id) => wireDoorPanel(box, id, viewer, { ...doorCtx(id), after: renderAct });
@@ -4470,10 +4489,12 @@ export async function customer(pid) {
     const product = app ? prodOf(app.sku) : null;
     const others = pls.filter((q) => q.cab && q.placement_id !== x.placement_id).map((q) => ({ id: q.placement_id, label: cabKind(q.cab.kind)?.label || q.cab.kind }));
     cabAlso = cabAlso.filter((id) => others.some((o) => o.id === id));
-    const report = doorReports.get(x.placement_id) || null;
+    const approximateReport = doorReports.get(x.placement_id) || null;
+    const sweep = inspectSelectedRig(app);
+    const report = approximateReport && sweep ? {...approximateReport,rigSweep:sweep} : approximateReport;
     const scroller = box.closest(".side-body"), keep = scroller && scroller.dataset.cab === x.placement_id ? scroller.scrollTop : 0;
     const open = [...box.querySelectorAll("details")].map((d) => d.open);
-    box.innerHTML = cabPanelHtml({ x, app, product, kind: cabKind(x.cab.kind), finishes: cabInfo.finishes, candidates: cabCandidates(x.cab.kind), others, report, pick: cabAlso });
+    box.innerHTML = cabPanelHtml({ x, app, product, kind: cabKind(x.cab.kind), finishes: cabInfo.finishes, candidates: cabCandidates(x.cab.kind, x.cab.mode), others, report, pick: cabAlso });
     if (app) { box.querySelector(".cab-head")?.insertAdjacentHTML("afterend", doorRowHtml(app.placement_id)); wireDoorRow(box, app.placement_id); }
     // 검사 치수: 장 본체와 본체 밖 부재(손잡이·천장 마감판·수전), 장에 든 가전은 그 모델과 견준다 (⑥)
     box.querySelector(".cab-head")?.insertAdjacentHTML("afterend", dimsHtml(dimsBasis(x, null, null), cabExtras(x.cab))
@@ -5450,9 +5471,13 @@ export async function customer(pid) {
       const app = pls.find((q) => q.in_cab === cab.placement_id);
       const r = app && doorReport({ cab, app, product: prodOf(app.sku), placements: pls, room, hidden });
       if (!r) continue;
+      const actual=(selPl===cab.placement_id||selPl===app.placement_id) ? inspectSelectedRig(app) : null;
+      if(actual)r.rigSweep=actual;
       doorReports.set(cab.placement_id, r);
-      warn.push(...r.warn);
-      if (cab.placement_id === selPl && r.clear) warn.push(...r.show);
+      if(!actual){
+        warn.push(...r.warn);
+        if (cab.placement_id === selPl && r.clear) warn.push(...r.show);
+      }
     }
     viewer.setDoorWarn(warn);
   };

@@ -466,7 +466,7 @@ class HomeMixin:
                 prod = self.catalog.get(sku)
             except KeyError:
                 continue
-            r = U.judge({"sku": sku, "category": prod.category, "name": prod.name},
+            r = U.judge({"sku": sku, "category": prod.category, "name": prod.name, "needs_drain": prod.needs_drain},
                         {"placement_id": x["placement_id"], "center_xz": x["center_xz"], "yaw_rad": x.get("yaw_rad", 0.0),
                          "size_m": x["size_m"]}, h["pins"])
             space = self._space_of(prod.category)
@@ -519,7 +519,7 @@ class HomeMixin:
                     prod = self.catalog.get(m["sku"])
                 except KeyError:
                     continue
-                r = U.judge({"sku": m["sku"], "category": prod.category, "name": prod.name}, at, h["pins"])
+                r = U.judge({"sku": m["sku"], "category": prod.category, "name": prod.name, "needs_drain": prod.needs_drain}, at, h["pins"])
                 kinds.append(r["plan_kind"])
                 works += r["work_ko"]
                 lines.append(f"{CAT_KO.get(prod.category, prod.name)}: {U.headline('fit', r)}")  # 가전마다 공간 판정 · 설비 판정

@@ -1970,7 +1970,7 @@ def pose_check(pid: str, body: PoseIn, s: Service = S):
 class InstallAnswerIn(BaseModel):
     model_config = {"extra": "forbid"}
     condition_type: str = Field(min_length=1, max_length=80)
-    value: Optional[float] = None
+    value: Optional[float | Annotated[str, Field(max_length=120)]] = Field(None, union_mode="left_to_right")
     confirmed: Optional[bool] = None
     photo: Optional[str] = Field(None, max_length=3000000, pattern=r"^data:image/(jpeg|png|webp);base64,")
 

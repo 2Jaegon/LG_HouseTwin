@@ -7,6 +7,7 @@ import {
   checkVisitRequest, toRequestPayload, readLocalVisits, saveLocalVisit,
 } from "./visit.js";
 import { makeViewer } from "./viewer.js";
+import { renderInstallAnswers, readInstallAnswer } from "./installanswers.js";
 import { planView } from "./plan.js";
 import { viewTurnDeg } from "./planmath.js";
 import { wallNames, wallSpan } from "./wallnames.js";
@@ -563,7 +564,7 @@ export async function installCheck(el, pid) {
       <p>${esc(it.feasibility.reason)}. ${esc(it.feasibility.next_action)}</p>
       <p class="muted ic-dims">${esc(it.sku)} · ${mm(it.dims_mm.w)} × ${mm(it.dims_mm.h)} × ${mm(it.dims_mm.d)} mm${it.wall_id ? ` · 벽 ${esc(it.wall_id)}` : ""}</p>
       <ul class="ic-checks">${it.checks.map((c) => `<li><span class="badge ${IC_STATUS[c.status][0]}">${IC_STATUS[c.status][1]}</span><span>${esc(c.label)}${c.detail ? ` <em class="muted">${esc(c.detail)}</em>` : ""}</span></li>`).join("")}</ul>
-      <details><summary>설치 조건과 확인 자료 입력</summary><ul>${it.feasibility.open.map((c) => `<li><b>${esc(c.note)}</b>${c.required == null ? "" : ` · 기준 ${esc(c.required)} ${esc(c.unit || "")}`}${c.source_url ? ` <a href="${esc(c.source_url)}" target="_blank" rel="noopener">LG 근거</a>` : ""}<form class="install-answer" data-pl="${esc(it.placement_id)}" data-type="${esc(c.type)}"><input type="number" step="any" name="value" aria-label="${esc(c.type)} 측정값" placeholder="측정값"><select name="confirmed" aria-label="현장 확인 답변"><option value="">확인 답변</option><option value="true">예</option><option value="false">아니요</option></select><input type="file" name="photo" accept="image/jpeg,image/png,image/webp" aria-label="현장 사진"><button class="small" type="submit">저장</button></form></li>`).join("")}</ul></details>
+      ${renderInstallAnswers(it)}
       ${it.source_url ? `<a class="src-link" href="${esc(it.source_url)}" target="_blank" rel="noopener">LGE.COM에서 가격 보고 구매하기 ↗</a>` : ""}</li>`).join("")}</ul>
     <p class="hint-sm">‘현장 확인’은 스캔으로 알 수 없어서 방문했을 때 보는 항목이에요.</p>`;
   el.querySelectorAll(".install-answer").forEach((form) => form.onsubmit = guard(async (e) => {
@@ -572,7 +573,7 @@ export async function installCheck(el, pid) {
     if (file?.size > 2000000) { toast("사진은 2 MB 이하로 선택해 주세요", true); return; }
     const photo = file?.size ? await new Promise((resolve) => { const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.readAsDataURL(file); }) : null;
     await put(`/api/projects/${pid}/placements/${form.dataset.pl}/install-answer`, { condition_type: form.dataset.type,
-      value: f.get("value") === "" ? null : Number(f.get("value")), confirmed: f.get("confirmed") === "" ? null : f.get("confirmed") === "true", photo });
+      ...readInstallAnswer(f, form.dataset.input), photo });
     toast("확인 자료를 저장했어요"); await installCheck(el, pid);
   }));
   return d;

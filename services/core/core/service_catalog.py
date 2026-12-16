@@ -213,7 +213,7 @@ class CatalogPlacementMixin:
                 add("beam_overlap", "제품이 실제 보와 겹쳐요", beam.beam_id)
         result.reasons.extend(extra)
         result.verdict = worst([Verdict(r["verdict"]) for r in result.reasons]) if result.reasons else Verdict.FIT
-        return result
+        return self._appliance_site_pose(room, p, prod, result, exclude)
 
     def _catalog_preview(self, room, p, prod, center_xz, yaw_rad, base_m, installation_surface, exclude=None):
         r = self._catalog_pose_result(room, p, prod, center_xz, yaw_rad, base_m, installation_surface, exclude)

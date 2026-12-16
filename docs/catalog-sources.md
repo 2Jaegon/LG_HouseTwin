@@ -1,5 +1,19 @@
 # 제품 데이터 출처 기록
 
+## 2026-12-16 지연 모델 설치 조건 보완
+
+모델 자료 `jiyeonson@0adbbfa2`의 SKU 디렉터리192개와 앱 `jaegon@69e60551`을 대조했다. 연결155개(공개153·기존 저장 호환2), 카탈로그만7개, 자료에만30개다. 이 작업은 모델 치수·가격·색상·판매 여부·GLB를 바꾸거나 자료 브랜치를 앱에 합치지 않는다. 정확한 범위는 `data/catalog/jiyeon_site_conditions.json.scope`에 기록한다.
+
+- **T873MEE111**: [LG 냉장고 설치가이드](https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide)의 T875 계열(T873 포함)50/50/20mm, 최소높이1807·깊이968mm를 반영했다. 일반 설명서와 적용 프로필·기준면이 달라 현장 확인 상태를 별도 보존한다.
+- **S836MEE022**: 같은 가이드의50/50/20mm·높이1810·깊이963mm는 기존 값 그대로다. 도면의 좌143°·우144°는 리그의 `official_reference_deg`로 기록하고 실제 하드웨어 최대각(`official_max_deg`)은 null이다. 일반 설명서 적용 프로필 확인 필요.
+- **K135LW123**: [LG 설명서17쪽](https://gscs-b2c.lge.com/open/downloadFile?fileId=qGPNLRg4X5sYBHEGDN4ZNQ#page=17)의 본체높이900·열림높이1448mm를 구분했다.
+- **B053S14**: [LG 설명서15쪽](https://gscs-b2c.lge.com/open/downloadFile?fileId=MZtKFUFDpyYUOg55iw#page=15) 유형1의 본체443×501×450mm·전체 열린 외곽850×850mm를 구분했다. 이번 웹 조회에서는 다운로드가 제한되어 전달받은 해당 공식 페이지 이미지와 기존 모델 문서를 대조했다. 사진 리그160°를 공식 최대각으로 쓰지 않는다.
+- **DEE6BGE·DEE6EWE**: [LG 식기세척기 설치가이드](https://www.lge.co.kr/story/user-guide/dishwashers-install-guide)의 DE 저상 그룹, 제품 전면590mm, 걸레받이100~120mm·다리20mm·내고835mm 조건과 DE 설명서(`fileId=47eEeOZ5yQ3pVzw1uosMxg`,58쪽)의 표준 개구부를 구분해 기록했다. DU 규칙은 보존한다.
+- **정수기 소유16모델**: 기존 SKU별 `needs_drain`·`install_mm`을 재사용한다. [LG 정수기 설치가이드](https://www.lge.co.kr/story/user-guide/lg-water-purifiers-install-guide)의 편측100mm와 출수구 타공28mm·장식링52mm·하부102×70mm를 구분한다. 기존28mm 타공 조건을 가진 WU6모델만 정확 비교로 보완했다.
+- **오븐14·세탁56모델**: 모델 자료의 `integration/ovens-installation`, `integration/ovens-conditions`, `integration/laundry` 계약과 SKU별 공식 설명서 출처·쪽수·미확인 필드를 `jiyeon_site_conditions.json`에 보존했다. 기존 카탈로그 방열·`laundry_r6.json`의 실제 키트/조합을 재사용한다. 원본 사진·ZIP·모델 검수 이미지는 git·웹·API에 추가하지 않는다.
+
+이전 자산 이관의 해시는 변경하지 않는다. `tests/fixtures/jiyeon-installation-updates-20261216.json`에 이번 네 SKU의 전후 필드만 기록하고, 정확한 현재값을 검사한 다음 해당 필드만 복원해 과거 보존 검사를 수행한다. 상세 근거와 현장 확인은 [검수 기록](qa/2026-12-16-jiyeon-installation-fit.md)에 있다.
+
 | sku | 제품명 | 출처 URL | 확인일 | 확인한 값 | 비고 |
 |-----|--------|----------|--------|-----------|------|
 | G646GBB031 | LG 디오스 AI 오브제컬렉션 냉장고 Fit & Max (650L) | https://www.lge.co.kr/refrigerators/g646gbb031 | 2026-11-19 | 제품 크기, 색상, 재질, 설치 공간, 이격(좌우) | 좌우 4mm: 제품 페이지 FAQ 'Fit & Max 냉장고는 … 좌,우 4mm의 공간만 있어도 설치'; 필요 공간 높이 최소 1,869 · 깊이 최소 700(권장 720) · 상단 9mm: 설치가이드 '하냉동 600L (26년형・G646)' https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide; 깊이 709는 후면 운반핸들 포함(핸들 제외 698) |

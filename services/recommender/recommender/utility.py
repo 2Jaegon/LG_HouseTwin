@@ -52,7 +52,14 @@ def needs_for(product: dict) -> dict:
         needs.append("water")
         complete = False
         missing.append("급수 연결 조건 공식 값 (모델별)")
-    return {"needs": needs, "hose": bool(row.get("hose")), "complete": complete, "missing": missing,
+    hose = bool(row.get("hose"))
+    if product.get("category") == "water_purifier" and product.get("needs_drain") is True:
+        if "drain" not in needs:
+            needs.append("drain")
+        hose = True
+        complete = False
+        missing.append("모델별 배수 호스 실제 경로·허용 길이 확인")
+    return {"needs": needs, "hose": hose, "complete": complete, "missing": missing,
             "basis": row.get("basis")}
 
 
