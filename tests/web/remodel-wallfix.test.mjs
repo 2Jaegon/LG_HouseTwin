@@ -25,17 +25,28 @@ test("'벽 고치기' 버튼은 스캔 집에서도 보인다 (3D 옮기기·높
   assert.doesNotMatch(line('id="wallFixBtn"'), /\shidden>/);
 });
 
-// 지예: 옮길 벽을 고르고 어디로 옮길지 누르면 그리로 가야 하는데 아무 일도 없었다 (빈 바닥을 누르면 벽 고치기가 닫혔다)
-test("벽 고치기 중 바닥을 누르면 고른 벽을 그 자리로 옮긴다 (닫지 않는다)", () => {
+// 지예 (12-16): 누른 자리로 벽이 옮겨지는 게 불편하다. 옮기기는 잡고 끌 때만 (12-11 '누르면 그리로'를 뒤집음)
+test("벽 고치기 중 바닥을 눌러도 벽은 옮겨지지 않는다 (닫지도 않는다)", () => {
   const click = line('if (wallMove) {');
-  assert.match(click, /moveWallHandlers\.to\(/);
+  assert.match(click, /moveWallHandlers\.pick\?\.\(hit\.id, hit\.opening\)/);
+  assert.doesNotMatch(click, /moveWallHandlers\.to\(/);
   assert.doesNotMatch(click, /set\(false\)/);
+  assert.doesNotMatch(src, /^\s{4}to: \(p\) => \{/m);
 });
 
-test("옮길 자리에 마우스를 올리면 미리 보여 준다 (벽·바닥 둘 다)", () => {
+test("고른 채 다른 벽을 누르면 그 벽을 고르기만 한다 (그 줄로 옮기지 않는다)", () => {
+  const pick = src.slice(src.indexOf("    pick: (id, opId) => {"), src.indexOf("    hover: (p) => {"));
+  assert.ok(pick.length > 0);
+  assert.doesNotMatch(pick, /moveTo\(/);
+  assert.doesNotMatch(pick, /moveTarget\(/);
+});
+
+test("마우스를 올리면 '누르면 옮겨요'가 아니라 끌어서 옮긴다고 알려 준다", () => {
   assert.match(line('onWallHover:'), /hoverWallId = id/);
   assert.match(line('onHover: (p'), /moveWallHandlers\.hover/);
-  assert.match(src, /moveTarget\(/);
+  assert.doesNotMatch(src, /누르면 여기로 옮겨요/);
+  assert.doesNotMatch(src, /옮길 자리\(나란한 벽이나 바닥\)를 누르면/);
+  assert.match(line('const PICKED_HINT = '), /끌면/);
 });
 
 test("벽 카드: '옮기기' 아래 '바깥쪽으로'와 '단면' 아래 '벽 높이' 글은 보이지 않는다 (읽어 주기 이름만)", () => {
@@ -48,7 +59,7 @@ test("벽 고치기 중에는 3D 위 안내 한 줄이 보인다 (평소엔 숨�
   assert.match(css, /\.studio:not\(\.app\)\.wall-sel \.canvas \.hint:not\(:empty\) \{ display: block; \}/);
 });
 
-test("마우스를 올려도 고른 벽이 따라오지 않는다 (지예 12-11: 안내 글만, 옮기기는 누를 때)", () => {
+test("마우스를 올려도 고른 벽이 따라오지 않는다 (지예 12-11: 안내 글만, 옮기기는 끌 때)", () => {
   const hover = src.slice(src.indexOf("    hover: (p) => {"), src.indexOf("    drag: (p, o = {}) => {"));
   assert.ok(hover.length > 0);
   assert.doesNotMatch(hover, /showMove\(/);
@@ -75,4 +86,13 @@ test("벽 카드에 '이 벽 철거하기'가 있고 removeWall로 그 벽을 �
   const h = src.slice(src.indexOf('$("wmRemove").onclick'), src.indexOf('$("wmRemove").onclick') + 500);
   assert.match(h, /removeWall\(/);
   assert.match(h, /setWallPick\(true, "one"\)/); // 철거 뒤에도 벽 고치기로 다음 벽을 고른다
+});
+
+// 지예 (12-16): 놓인 것 옮기기는 잡고 끌기가 기본. 공유기도 누르면 들리던 것을 끌어 옮기기로
+test("공유기는 누르기만으로 들지 않고, 누른 채 끌면 잡혀 따라온다", () => {
+  assert.doesNotMatch(line('if (hit?.type === "router")'), /pickUp\(/);
+  assert.match(line('onGrab: (hit, point) => {') + src.slice(src.indexOf('onGrab: (hit, point) => {'), src.indexOf('onGrab: (hit, point) => {') + 200), /hit\.type === "router"\) \{ pickUp\(hit, point\)/);
+  assert.match(line('&& (hit.type === "router" ||'), /isLocked/);
+  const viewer = fs.readFileSync(new URL('../../apps/web/js/viewer.js', import.meta.url), 'utf8');
+  assert.match(viewer, /hit\?\.type === "router"\) && handlers\.canGrab\?\.\(hit\)/);
 });
