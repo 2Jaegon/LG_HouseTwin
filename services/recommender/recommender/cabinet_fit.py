@@ -164,6 +164,15 @@ def _fridge_clearance(product: Product, inside: dict) -> dict:
                   ("hinge_axis", "측판 끝과 힌지 위치", "측판 끝보다 힌지가 앞으로 나오는지 현장 확인이 필요해요"),
                   ("door_sweep", "좌우 문 회전", "3D 근사와 모델별 공식 문 도면을 함께 확인해 주세요"),
                   ("drawer_pull", "서랍·선반 인출", "문을 연 뒤 실제 인출 경로와 김치통·선반을 꺼낼 공간을 확인해 주세요"))]
+    lid = product.install_mm.get("lid_open_height")
+    if lid is not None and product.product_dims_mm.h is not None and lid > product.product_dims_mm.h:
+        have = inside["h"]
+        blocked = have is not None and have < lid
+        checks.append({"code": "lid_open_height", "label": "뚜껑 개방 높이", "status": "blocked" if blocked else "check",
+                       "have_mm": _r(have), "need_mm": lid,
+                       "detail": f"뚜껑을 열려면 바닥 기준 {lid:g} mm가 필요해요. 실제 회전 경로·용기 인출은 별도 확인해 주세요"})
+        if blocked:
+            out.update(verdict="no_fit", verdict_ko=VERDICT_KO["no_fit"], summary=f"장 안에서 뚜껑 개방 높이 {lid:g} mm를 확보할 수 없어요")
     return {**out, "axes": axes, "checks": checks}
 
 

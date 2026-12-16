@@ -75,6 +75,11 @@ class CabinetMixin:
                 left = right = p.get("side_w", 0)
             du = (left - right) / 2 / 1000 + off_mm / 1000
             df = (-o["d"] / 2 + p.get("back", 0)) / 1000 + size_m[2] / 2
+            if c["kind"] == "fridge" and sku:
+                prod = self.catalog.get(sku)
+                if prod.install_type == "freestanding":
+                    from recommender.pose import _clear
+                    df += _clear(prod)[1]  # 실제 본체도 후면 설치 여유를 남긴다
             if c["kind"] == "cooktop_base":
                 from recommender.cooktop_install import rules_for
                 rule = rules_for(sku)
