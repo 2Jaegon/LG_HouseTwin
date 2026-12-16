@@ -78,6 +78,17 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
   check("넣은 창이 바로 골라져 네 변 테두리 손잡이가 나온다", !!nw && f1?.key === nw.opening_id && f1.edges.length === 4, JSON.stringify(f1));
   check("고른 창 칸: 위치 조정·디자인 탭과 맨 아래 삭제 (지예 12-16)", (await page.locator("[data-op-tab]").count()) === 2 && ((await page.textContent("#wmOpGone")) || "").trim() === "삭제");
   check("위치 조정 탭: 그림 위 폭·옆 높이·창 아래 칸에 지금 크기", (await page.inputValue('.op-fig [data-endmm="w"]')) === String(Math.round(nw?.width_m * 1000)) && (await page.inputValue('.op-fig [data-endmm="h"]')) === String(Math.round(nw?.height_m * 1000)));
+  // 지예 12-16: 높이를 낮추면 그림이 넓어져 폭이 는 것처럼 보였다. 그림 폭·저장된 폭 둘 다 그대로여야 한다
+  const figW = () => page.evaluate(() => document.querySelector(".op-shape")?.getBoundingClientRect().width);
+  const fw0 = await figW(), h0 = Number(await page.inputValue('.op-fig [data-endmm="h"]'));
+  await page.fill('.op-fig [data-endmm="h"]', String(h0 - 400)); await page.waitForTimeout(200);
+  const fwTyping = await figW();
+  await page.press('.op-fig [data-endmm="h"]', "Enter"); await page.waitForTimeout(2000);
+  const lowered = (await getRoom()).openings.find((o) => o.opening_id === nw?.opening_id);
+  check("높이를 400 낮춰도 그림 폭·저장된 폭은 그대로, 높이만 준다", Math.abs(fwTyping - fw0) < 1 && Math.abs((await figW()) - fw0) < 1 && Math.abs(lowered?.width_m - nw?.width_m) < 0.001 && Math.abs(lowered?.height_m * 1000 - (h0 - 400)) < 2,
+    `fig ${fw0}→${fwTyping}→${await figW()} · w ${nw?.width_m}→${lowered?.width_m} · h ${lowered?.height_m}`);
+  await shot("op-lowered");
+  await page.fill('.op-fig [data-endmm="h"]', String(h0)); await page.press('.op-fig [data-endmm="h"]', "Enter"); await page.waitForTimeout(2000); // 아래 끌기 점검은 원래 크기 기준
   await page.click('[data-op-tab="design"]'); await page.waitForTimeout(400);
   check("디자인 탭: 창 종류 4가지", (await page.locator("[data-wm-style]").count()) === 4 && (await page.locator("#wmOpGone").count()) === 1);
   await page.click('[data-op-tab="pos"]'); await page.waitForTimeout(400);

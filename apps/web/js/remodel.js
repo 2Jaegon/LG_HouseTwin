@@ -48,7 +48,7 @@ import { readLength, fmtMm, cardSpot } from "./measure.js";
 import { mountSiteMeasure, siteBody, wallSpot } from "./sitemeasure.js";
 import { DIM_EDGE_PX, dimChainSvg, openMeasureView, savedText } from "./measureview.js";
 import { pullDistance, snapMove, sashDistance, movedSeg, moveRange, movedWalls, outward, fitMove as fitMoveTo, slideOpening, newOpeningAt, openingSpan, lengthEnds, lengthMove, moveNote as sharedMoveNote, mergedText, WIN_STYLES, WIN_PRESETS, wallTopMm, presetMm, presetTitle } from "./wallmove.js";
-import { sectionSvg, wallHeightLimits, opEnds, endsHtml, endsBand, wireEnds, opFromEnds } from "./wallsection.js";
+import { sectionSvg, wallHeightLimits, opEnds, endsHtml, endsBand, wireEnds, opFromEnds, opFigure } from "./wallsection.js";
 import { swatchUrl, TEXTURE_KO } from "./finishes.js";
 import { mountSaveBar } from "./account.js";
 import { mountEditorHeader } from "./editorheader.js";
@@ -3807,7 +3807,7 @@ export async function customer(pid) {
       // 위치 조정: 그림 위에 폭, 옆에 높이 (지예 12-16 스케치). 슬라이더는 3D 테두리 끌기 계산에만 쓰고 숨긴다
       const posHtml = `<div class="op-tab" role="tabpanel" aria-labelledby="opTab-pos">
           <p class="hint-sm">3D에서 가운데를 잡고 끌면 자리가 바뀌어요. 다른 벽 위로 끌어 놓으면 그 벽으로 가요. 테두리의 점을 끌면 크기가 바뀌어요.</p>
-          <div class="op-fig">${cell("w", "폭")}<span></span><div class="op-shape${win ? " win" : ""}" aria-hidden="true"></div>${cell("h", "높이")}${win ? cell("s", "창 아래") : ""}</div>
+          <div class="op-fig">${cell("w", "폭")}<span></span><div class="op-wall" aria-hidden="true"><div class="op-shape${win ? " win" : ""}"></div></div>${cell("h", "높이")}${win ? cell("s", "창 아래") : ""}</div>
           <p class="sz-unit op-unit">단위 mm</p>
           ${endsHtml("x", "", [0, L], [e0.l, e0.r], { names: ["왼쪽 끝", "오른쪽 끝"] })}
           ${endsHtml("y", door ? "높이" : "아래·위", [0, H], [e0.b, e0.t], { keys: ["b", "t"], only: door ? "t" : null, names: ["아래 끝", "위 끝"] })}
@@ -3822,7 +3822,7 @@ export async function customer(pid) {
       selWire = () => {
         let cur = e0;
         const fig = box.querySelector(".op-shape");
-        const shape = (e) => { if (fig) fig.style.aspectRatio = `${Math.max(e.r - e.l, 1)} / ${Math.max(e.t - e.b, 1)}`; };
+        const shape = (e) => { if (!fig) return; const f = opFigure(door ? { ...e, b: 0 } : e, H); Object.assign(fig.style, { width: `${f.w}px`, height: `${f.h}px`, bottom: `${f.b}px` }); };
         shape(e0);
         const saveOp = guard(async (e) => {
           if (["l", "r", "b", "t"].every((k) => Math.abs(e[k] - e0[k]) < 5)) return;

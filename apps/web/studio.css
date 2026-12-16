@@ -2247,8 +2247,9 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .wm .op-fig { display: grid; grid-template-columns: auto auto; justify-content: center; justify-items: center; align-items: center; gap: 8px 12px; margin: 4px 0 0; padding: 14px 12px 12px; border-radius: 12px; background: var(--warm-grey); }
 .wm .op-fig .sz-f { align-items: center; }
 .wm .op-fig .sz-f input { width: 84px; }
-.wm .op-shape { width: auto; height: 120px; max-width: 150px; min-width: 24px; border: 2px solid var(--ink); border-bottom-width: 3px; border-radius: 3px 3px 0 0; background: var(--sheet); }
-.wm .op-shape.win { height: 84px; border-bottom-width: 2px; border-radius: 3px; background: linear-gradient(90deg, transparent calc(50% - 1px), var(--line) calc(50% - 1px), var(--line) calc(50% + 1px), transparent calc(50% + 1px)), #eaf2f7; }
+.wm .op-wall { position: relative; width: 170px; height: 120px; border-bottom: 2px solid var(--line); }
+.wm .op-shape { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); box-sizing: border-box; border: 2px solid var(--ink); border-bottom-width: 3px; border-radius: 3px 3px 0 0; background: var(--sheet); }
+.wm .op-shape.win { border-bottom-width: 2px; border-radius: 3px; background: linear-gradient(90deg, transparent calc(50% - 1px), var(--line) calc(50% - 1px), var(--line) calc(50% + 1px), transparent calc(50% + 1px)), #eaf2f7; }
 .wm .op-unit { margin: 6px 0 0; padding: 0; text-align: right; }
 .wm .op-del { width: 100%; min-height: 40px; margin-top: 18px; }
 .ws-box { margin: 2px 0 8px; padding: 8px; border-radius: 12px; background: var(--warm-grey); line-height: 0; }
