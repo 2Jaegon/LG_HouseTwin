@@ -144,7 +144,7 @@ def read_needs(text: str, products=()) -> dict:
     quantities = {}
     for i, (start, end, cat, local, _) in enumerate(mentions):
         # 수량의 '대'만 읽는다. 화구 수/가구원 수는 다른 필드다.
-        q = _QTY.search(local)
+        q = _QTY.search(local) or _QTY.search(t[max(0, start - 12):start])
         if q and (n := _n(q.group(1))):
             quantities[cat] = n
         if len(monies) > 1:
@@ -203,7 +203,8 @@ def read_needs(text: str, products=()) -> dict:
         prefs["capacity"] = "large"
     elif _SMALL.search(t):
         prefs["capacity"] = "small"
-    if m := _COLOR.search(t):
+    color_text = re.sub(r"(?:" + "|".join(COLORS) + r")(?:색|톤)?\s*(?:상판|벽지|바닥|가구장)(?:은|는|을|를)?\s*(?:그대로|유지|안\s*바꾸|바꾸지)", "", t)
+    if m := _COLOR.search(color_text):
         prefs["color"] = COLORS[m.group(0)]
         if re.search(re.escape(m.group(0)) + r"(?:색)?\s*만", t):
             strict.append("color")

@@ -116,10 +116,10 @@ def test_item_budget_limits_only_that_item():
     assert dish["skus"] and dish["empty"] is None
 
 
-def test_cheapest_first_still_puts_models_that_meet_what_was_said_first():
-    """'저렴한 순'이어도 말한 습관·가구원 수에 맞는 모델 안에서 싼 순. 안 맞는 싼 모델은 그 뒤."""
+def test_explicit_price_order_precedes_soft_preferences_after_required_filtering():
+    """명시 가격 정렬은 가구원·습관 선호보다 우선한다. 필수 사양은 prefs.strict로 먼저 거른다."""
     out = rank_appliances(CATALOG, context(4), WALLS, {"wanted": ["cooktop", "refrigerator"], "sort": "price_asc",
                                                       "prefs": {"burners_min": 3}})
     cook, fridge = out["groups"][:2]
-    assert cook["skus"] == ["C3", "CP", "C1"]
-    assert fridge["skus"] == ["R1", "R2"]
+    assert cook["skus"] == ["CP", "C1", "C3"]
+    assert fridge["skus"] == ["R2", "R1"]

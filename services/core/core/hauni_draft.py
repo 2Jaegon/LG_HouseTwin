@@ -88,6 +88,7 @@ def read_patch(text: str) -> dict:
     for key, word in (("countertop", "상판"), ("wall", "벽지|벽 마감"), ("floor", "바닥"), ("cabinet", "가구장|장 색")):
         if re.search(r"(?:" + word + r")(?:은|는|을|를)?\s*(?:그대로|유지|안\s*바꾸|바꾸지)", t):
             preserve.append(key)
+            finish = [w for w in finish if not re.search(re.escape(w) + r"(?:색|톤)?\s*(?:" + word + r")(?:은|는|을|를)?\s*(?:그대로|유지|안\s*바꾸|바꾸지)", t)]
     if preserve:
         patch["preserve_finishes"] = preserve
     if finish:

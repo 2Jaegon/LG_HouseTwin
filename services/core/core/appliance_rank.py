@@ -13,7 +13,7 @@ import math
 import re
 
 from .ai_products import CATEGORY_KO
-from .catalog_query import category_metadata, query_products
+from .catalog_query import category_metadata, model_matches_in_text, query_products
 
 CAT_KO = CATEGORY_KO  # 공용 카탈로그 표시 이름. 하우니 전용 품목 목록을 두지 않는다.
 INSTALL_KO = {"built_in": "빌트인", "built_in_look": "빌트인 핏", "freestanding": "일반 설치"}
@@ -178,7 +178,7 @@ def _rank_category(products, cat, needs, people, available, side):
             (prefs[key] not in f["color_text"] if key == "color" else
              f.get(key) is None or (f[key] < prefs[key] if key == "burners_min" else f[key] != prefs[key])))
             for key in ("burners", "burners_min", "place_settings", "color")
-            if key not in ("burners", "burners_min") or cat == "cooktop")
+            if (key not in ("burners", "burners_min") or cat == "cooktop") and (key != "place_settings" or cat == "dishwasher"))
         if failed:
             stats["specs"] += 1
             continue
@@ -207,7 +207,7 @@ def _rank_category(products, cat, needs, people, available, side):
         sort = needs.get("sort")
         price_key = price if price is not None else math.inf
         volume = math.prod(getattr(p.product_dims_mm, axis) for axis in "whd") if body_fit is not None else None
-        order = ([off_by, price_key] if sort == "price_asc" else [off_by, -(price or 0)] if sort == "price_desc" else
+        order = ([price_key] if sort == "price_asc" else [-(price or 0)] if sort == "price_desc" else
                  [volume if volume is not None else math.inf] if sort == "size_asc" else
                  [-(volume or 0)] if sort == "size_desc" else []) + key + [price_key, p.sku]
         price_kind = str(p.options.get("price_kind") or "public") if price is not None else "unknown"
@@ -223,13 +223,10 @@ def _rank_category(products, cat, needs, people, available, side):
                      "reasons": reasons, "_key": [not p.on_sale] + order, "_off": off_by})
     rows.sort(key=lambda r: r["_key"])
     if needs.get("sort") in ("price_asc", "price_desc"):
-        word, mixed, i = "낮은" if needs["sort"] == "price_asc" else "높은", any(r["_off"] for r in rows), 0
-        for r in rows:
-            if r["_off"]:
-                r["reasons"].insert(0, "말씀하신 선호와 달라 가격 순 뒤에 둠")
-            elif r["price_krw"]:
-                i += 1
-                r["reasons"].insert(0, f"{'조건 맞는 모델 중 ' if mixed else ''}가격 {word} 순 {i}번째")
+        word = "낮은" if needs["sort"] == "price_asc" else "높은"
+        for i, row in enumerate(rows, 1):
+            if row["price_krw"]:
+                row["reasons"].insert(0, f"가격 {word} 순 {i}번째")
     return rows, stats
 
 
@@ -278,8 +275,9 @@ def rank_appliances(products, context, walls, needs=None) -> dict:
     labels = {m["id"]: m["label"] for m in metadata}
     wanted = list(dict.fromkeys(needs.get("wanted") or []))
     if query := needs.get("query"):
-        products = query_products(products, query=query, global_model_query=True)
+        products = query_products(products, query=query, global_model_query=True) or model_matches_in_text(query, products)
         wanted = list(dict.fromkeys(p.category for p in products)) or wanted
+    query_order = {p.sku: i for i, p in enumerate(products)} if needs.get("query") else {}
     excluded = needs.get("excluded") or []
     wanted = [c for c in wanted if c not in excluded]
     owned = [c for c in needs.get("owned") or [] if c not in wanted]
@@ -290,6 +288,9 @@ def rank_appliances(products, context, walls, needs=None) -> dict:
     side = min(kitchen.get("width_mm") or math.inf, kitchen.get("depth_mm") or math.inf) if walls else math.inf
     people = (context.get("household") or {}).get("minimum_people")
     ranked = {c: _rank_category(products, c, needs if c in wanted or not wanted else {}, people, available, side) for c in cats}
+    if query_order:
+        for rows, _ in ranked.values():
+            rows.sort(key=lambda row: query_order.get(row["sku"], math.inf))
     budget, scope = needs.get("budget_krw"), needs.get("budget_scope")
     question, combination = None, None
     requested_lists = [ranked[c][0] for c in wanted]
@@ -302,7 +303,7 @@ def rank_appliances(products, context, walls, needs=None) -> dict:
                                 for other in wanted if other != c)
                 eligible = [r for r in ranked[c][0] if r["line_total_krw"] is not None and r["line_total_krw"] + other_min <= budget]
                 rows = [pick, *[r for r in eligible if r["sku"] != pick["sku"]]]
-                pick["reasons"].insert(0, f"合계 {_won(total)} · 합산 예산 {_man(budget)} 안 조합".replace("合", "합"))
+                pick["reasons"].insert(0, f"합계 {_won(total)} · 합산 예산 {_man(budget)} 안 조합")
                 ranked[c] = (rows, ranked[c][1])
         else:
             known = [ranked[c][1]["min_price"] for c in wanted]
@@ -336,4 +337,5 @@ def rank_appliances(products, context, walls, needs=None) -> dict:
         groups.append({"category": c, "label": labels.get(c, CAT_KO.get(c, c)), "requested": c in wanted, "owned": c in owned,
                        "skus": [r["sku"] for r in found],
                        "empty": None if found else _empty(c, stats, needs, available, labels.get(c))})
-    return {"groups": groups, "rows": rows, "budget_question": question, "combination": combination}
+    return {"groups": groups, "rows": rows, "budget_question": question, "combination": combination,
+            "query_status": ("found" if products else "unregistered") if needs.get("query") else None}
