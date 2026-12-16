@@ -114,11 +114,11 @@ test("벽 카드 단면의 문·창은 그림만: 손가락 모양·올렸을 �
   assert.doesNotMatch(s, /\.ws-svg \.ws-op:hover/);
 });
 
-// 지예 (12-16): 벽 제거에서 누른 자리에 문·창이 있으면 벽/문/창 중 지울 것을 고른다 (3D·평면도 모두)
-test("벽 제거는 3D·평면도 모두 removeAt으로: 누른 문·창이 있으면 고르는 메뉴, 없으면 바로 벽", () => {
-  assert.match(line('if (wallPicking) { if (hit?.type === "wall")'), /removeAt\(hit\.id, hit\.opening, event, true\)/);
+// 지예 (12-16): 벽 제거에서 문·창이 달린 벽을 누르면(어디를 누르든) 벽/창1/문1 … 중 지울 것을 고른다 (3D·평면도 모두)
+test("벽 제거는 3D·평면도 모두 removeAt으로: 그 벽에 문·창이 있으면 목록 메뉴, 없으면 바로 벽", () => {
+  assert.match(line('if (wallPicking) { if (hit?.type === "wall")'), /removeAt\(hit\.id, hit\.opening, event\)/);
   assert.match(line('if (wallPicking) { if (wallHit)'), /removeAt\(wallHit, opHit\?\.opening_id, e\)/);
   assert.match(src, /wallPicking = on;\n    viewer\.setWallPick\(on\);\n    document\.getElementById\("plan"\)\?\.classList\.toggle\("wall-pick", !!\(wallMove \|\| on\)\)/); // 벽 제거를 켜자마자 평면도 문짝·호도 눌린다
-  assert.match(src, /removeAt = async \(wid, opId, ev, in3d\) => \{[\s\S]{0,600}opAtScreen\([\s\S]{0,400}askRemove\(/);
+  assert.match(src, /removeAt = async \(wid, opId, ev\) => \{[\s\S]{0,400}o\.wall_id === wid[\s\S]{0,900}askRemove\(\{ x: ev\.clientX, y: ev\.clientY, items: removeItems\(/);
   assert.match(src, /const removeOpening = guard\(async \(op\) => \{[\s\S]{0,200}openings\/\$\{op\.opening_id\}\/hidden`, \{ hidden: true \}\)[\s\S]{0,80}remember\(\{ kind: "winShow"/);
 });

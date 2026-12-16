@@ -51,7 +51,7 @@ import { DIM_EDGE_PX, dimChainSvg, openMeasureView, savedText } from "./measurev
 import { pullDistance, snapMove, sashDistance, movedSeg, moveRange, movedWalls, outward, setOutline, fitMove as fitMoveTo, slideOpening, newOpeningAt, openingSpan, lengthEnds, lengthMove, moveNote as sharedMoveNote, mergedText, WIN_STYLES, WIN_PRESETS, wallTopMm, presetMm, presetTitle } from "./wallmove.js";
 import { sectionSvg, wallHeightLimits, opEnds, endsHtml, endsBand, wireEnds, opFromEnds, opFigure } from "./wallsection.js";
 import { swatchUrl, TEXTURE_KO } from "./finishes.js";
-import { askRemove, opAtScreen } from "./rmchoice.js";
+import { askRemove, removeItems } from "./rmchoice.js";
 import { mountSaveBar } from "./account.js";
 import { mountEditorHeader } from "./editorheader.js";
 import { fitCardHtml, VERDICT_LABEL } from "./guide.js";
@@ -746,7 +746,7 @@ export async function customer(pid) {
         return;
       }
       hit = cabHost(hit);
-      if (wallPicking) { if (hit?.type === "wall") removeAt(hit.id, hit.opening, event, true); return; }
+      if (wallPicking) { if (hit?.type === "wall") removeAt(hit.id, hit.opening, event); return; }
       if (wallMatPick) { if (hit?.type === "wall") chooseWallMat(hit.id); return; }
       if (roomPicking() && !armed && !viewer.held() && hit?.type !== "placement" && hit?.type !== "object") { // 벽지 탭: 바닥·벽을 누르면 그 방을 칠할 곳으로
         const r = roomAt(viewer.roomPointAt(event));
@@ -3677,15 +3677,20 @@ export async function customer(pid) {
     toast("벽을 철거해 봤어요 (가상 체험). 실제 철거 가능 여부는 현장에서 확인해요");
     await refresh(true);
   });
-  // 벽 제거에서 문·창 자리를 누르면 벽과 그 문·창 중 지울 것을 고른다 (지예 12-16). 문·창이 없으면 바로 벽
-  removeAt = async (wid, opId, ev, in3d) => {
-    const live = room.openings.filter((o) => !o.closet && !(project.scene_state.hidden_openings || []).includes(o.opening_id));
-    const w = in3d && !opId && room.walls.find((x) => x.wall_id === wid); // 3D에서 문·창 상자를 못 맞혀도 누른 자리가 문·창 면이면
-    const op = opId ? live.find((o) => o.opening_id === opId) : w ? opAtScreen(ev.clientX, ev.clientY, live, w, (xz, y) => viewer.toScreen(xz, y)) : null;
-    if (!op) return removeWall(wid);
-    const pick = await askRemove({ x: ev.clientX, y: ev.clientY, type: op.type });
+  // 벽 제거에서 문·창이 달린 벽을 누르면(어디를 누르든) 벽 / 창 1 / 문 1 … 중 지울 것을 고른다 (지예 12-16). 문·창이 없으면 바로 벽
+  removeAt = async (wid, opId, ev) => {
+    const hidden = project.scene_state.hidden_openings || [];
+    const ops = room.openings.filter((o) => !o.closet && !hidden.includes(o.opening_id) && (o.wall_id === wid || o.opening_id === opId));
+    if (!ops.length) return removeWall(wid);
+    const markOp = (id) => { // 메뉴에서 가리킨 문·창: 평면도는 칠하고 3D는 테두리 (어느 것이 '창 1'인지)
+      document.querySelectorAll("#plan [data-op]").forEach((g) => g.classList.toggle("hot", g.dataset.op === id));
+      const o = ops.find((x) => x.opening_id === id), w = o && room.walls.find((x) => x.wall_id === o.wall_id);
+      viewer.setEdgeFrame?.(w ? { key: `rm:${id}`, start: w.start, end: w.end, thick: w.thickness_m, rect: opEnds(o), edges: [] } : null);
+    };
+    const pick = await askRemove({ x: ev.clientX, y: ev.clientY, items: removeItems(ops.map((o) => ({ id: o.opening_id, type: o.type, offset_m: o.offset_m }))), onHover: markOp });
     if (pick === "wall") return removeWall(wid);
-    if (pick === "op") return removeOpening(op);
+    const op = pick && ops.find((o) => o.opening_id === pick);
+    if (op) return removeOpening(op);
   };
   const removeOpening = guard(async (op) => {
     await put(`/api/projects/${pid}/openings/${op.opening_id}/hidden`, { hidden: true });
