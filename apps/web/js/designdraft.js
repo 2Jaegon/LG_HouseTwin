@@ -121,7 +121,9 @@ export function applyPatch(fs, patch = {}, sentRev = 0, h = {}) {
     if (stale("needs")) kept.push("needs");
     else {
       const n = patch.needs;
-      fs.needs = cloneNeeds(n);
+      const previousBudget=fs.needs&&Object.hasOwn(fs.needs,'budget_krw')?fs.needs.budget_krw:fs.budget_krw??null;
+      fs.needs = cloneNeeds(Object.hasOwn(n,'budget_krw')?n:{...n,budget_krw:previousBudget});
+      if(Object.hasOwn(n,'budget_krw')){if(stale('budget_krw')){kept.push('budget_krw');fs.needs.budget_krw=fs.budget_krw??null;}else set('budget_krw',n.budget_krw??null);}
       fs.catalogComparison=null;
       fs.wanted = [...fs.needs.wanted];
       if (!stale("cat") && fs.wanted[0]) fs.cat = fs.wanted[0];
@@ -145,7 +147,7 @@ export function applyPatch(fs, patch = {}, sentRev = 0, h = {}) {
     if (stale("skus")) kept.push("skus");
     else for (const s of patch.skus) if (h.product?.(s) && !fs.skus.includes(s) && addSku(fs, s)) changed.push("skus");
   }
-  for (const f of ["construction", "priority", "budget_krw"]) if (patch[f] != null) set(f, patch[f]);
+  for (const f of ["construction", "priority", "budget_krw"]) if (patch[f] != null && !(f==="budget_krw"&&patch.needs&&Object.hasOwn(patch.needs,"budget_krw"))) set(f, patch[f]);
   if (fs.plans && changed.some((f) => f === "construction" || f === "priority")) invalidateFlow(fs); // 순서와 앞 3개가 달라지니 다시 만든다
   if(patch.preserve_finishes&&!stale("finish"))set("preserve_finishes",[...patch.preserve_finishes]);
   if (patch.finish?.length) { if(stale('finish'))kept.push('finish');else if(changeDesignFinish(fs,patch.finish))changed.push('finish'); }
@@ -177,7 +179,7 @@ export function applyCatalogResponse(fs,out,sentRev=0,h={}){
 }
 export function adoptCatalogComparison(fs){
  const c=fs.catalogComparison;if(!c)return false;
- fs.needs=cloneNeeds(c.needs);fs.wanted=[...(fs.needs?.wanted||[])];fs.cat=fs.wanted[0]||fs.cat;fs.pickMode='recommend';fs.catalogComparison=null;fs.recommendation_key=null;touch(fs,'needs');return true;
+ fs.needs=cloneNeeds(c.needs);fs.budget_krw=fs.needs?.budget_krw??null;fs.wanted=[...(fs.needs?.wanted||[])];fs.cat=fs.wanted[0]||fs.cat;fs.pickMode='recommend';fs.catalogComparison=null;fs.recommendation_key=null;touch(fs,'needs');return true;
 }
 export function closeProductDetail(fs){fs.detail=null;}
 

@@ -957,7 +957,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     on("[data-hd-pick]", "click", (el,e) => { if(e.detail>1||el.disabled)return;el.disabled=true;flowOff(); if(addDesignSku(fs,el.dataset.hdPick))render(); });
     on("[data-hd-pickmode]", "click", (el) => {if(['recommend','manual'].includes(el.dataset.hdPickmode)){openAppliances(el.dataset.hdPickmode);return;}flowOff();invalidateFlow(fs); fs.pickMode = el.dataset.hdPickmode;fs.no_appliances=['none','keep'].includes(fs.pickMode);touch(fs,'no_appliances');if(fs.no_appliances){fs.skus=[];touch(fs,'skus');}if(fs.pickMode==='keep'){for(const a of flowH.existingList().target)setExisting(fs,a,true,'keep');touch(fs,'existing');} touch(fs, "pickMode"); render(); });
     on('[data-hd-category]','click',el=>{fs.cat=el.dataset.hdCategory;touch(fs,'cat');render();mount.querySelector(`[data-hd-rec-category="${fs.cat}"]`)?.scrollIntoView?.({block:'nearest'});});
-    const updateNeeds=change=>{fs.catalogComparison=null;fs.needs=cloneNeeds(fs.needs||{});change(fs.needs);touch(fs,'needs');fs.recommendation_key=null;render();};
+    const updateNeeds=change=>{fs.catalogComparison=null;fs.needs=cloneNeeds(fs.needs||{});change(fs.needs);fs.budget_krw=fs.needs.budget_krw??null;touch(fs,'needs');fs.recommendation_key=null;render();};
     on('[data-hd-needs-budget]','change',el=>updateNeeds(n=>{n.budget_krw=Number(el.value)>0?Number(el.value):null;}));
     on('[data-hd-needs-scope]','change',el=>updateNeeds(n=>{n.budget_scope=el.value;}));
     on('[data-hd-needs-sort]','change',el=>updateNeeds(n=>{n.sort=el.value||null;}));
