@@ -1,0 +1,1844 @@
+{
+  "schema_version": 1,
+  "application": "Exact verified SKUs only. Manufacturer minimums, performance recommendations and unknown hardware are separate. Does not change catalog visibility or model geometry.",
+  "sources": {
+    "all-site-MW23FDI": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mw23fdi",
+      "checked_at": "2026-12-16",
+      "locator": "크기/무게 > 설치환경",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-MWJ23PI": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mwj23pi",
+      "checked_at": "2026-12-16",
+      "locator": "크기/무게 > 설치환경",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-MW23FD": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mw23fd",
+      "checked_at": "2026-12-16",
+      "locator": "크기/무게 > 설치환경",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-MW23GDI": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mw23gdi",
+      "checked_at": "2026-12-16",
+      "locator": "크기/무게 > 설치환경",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-MW23BDI": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mw23bdi",
+      "checked_at": "2026-12-16",
+      "locator": "크기/무게 > 설치환경",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-MW23WDI": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mw23wdi",
+      "checked_at": "2026-12-16",
+      "locator": "크기/무게 > 설치환경",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-MW23BPI": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mw23bpi",
+      "checked_at": "2026-12-16",
+      "locator": "크기/무게 > 설치환경",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-MW23WD": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mw23wd",
+      "checked_at": "2026-12-16",
+      "locator": "크기/무게 > 설치환경",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-MW23GD": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mw23gd",
+      "checked_at": "2026-12-16",
+      "locator": "크기/무게 > 설치환경",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-MW23BD": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mw23bd",
+      "checked_at": "2026-12-16",
+      "locator": "크기/무게 > 설치환경",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-MW23BP": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mw23bp",
+      "checked_at": "2026-12-16",
+      "locator": "크기/무게 > 설치환경",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-MW30EDN": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mw30edn",
+      "checked_at": "2026-12-16",
+      "locator": "크기/무게 > 설치환경",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-MW20GDN": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mw20gdn",
+      "checked_at": "2026-12-16",
+      "locator": "크기/무게 > 설치환경",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-MW20CDN": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mw20cdn",
+      "checked_at": "2026-12-16",
+      "locator": "크기/무게 > 설치환경",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-MWE25HD": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mwe25hd",
+      "checked_at": "2026-12-16",
+      "locator": "크기/무게 > 설치환경",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-MW25B": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mw25b",
+      "checked_at": "2026-12-16",
+      "locator": "크기/무게 > 설치환경",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-MWJ25E": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mwj25e",
+      "checked_at": "2026-12-16",
+      "locator": "크기/무게 > 설치환경",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-MWJ20EDN": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mwj20edn",
+      "checked_at": "2026-12-16",
+      "locator": "크기/무게 > 설치환경",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-MW22CA": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mw22ca",
+      "checked_at": "2026-12-16",
+      "locator": "크기/무게 > 설치환경",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-MW30BDN": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mw30bdn",
+      "checked_at": "2026-12-16",
+      "locator": "크기/무게 > 설치환경",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-MWJ23EI": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mwj23ei",
+      "checked_at": "2026-12-16",
+      "locator": "크기/무게 > 설치환경",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-SC5GMR80S": {
+      "url": "https://www.lge.co.kr/story/setup-guide/styler-installation-guide",
+      "checked_at": "2026-12-16",
+      "locator": "SC5 NEW / ALL NEW 적용모델",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-SC5MBR80S": {
+      "url": "https://www.lge.co.kr/story/setup-guide/styler-installation-guide",
+      "checked_at": "2026-12-16",
+      "locator": "SC5 NEW / ALL NEW 적용모델",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-SC5MSR82A": {
+      "url": "https://www.lge.co.kr/story/setup-guide/styler-installation-guide",
+      "checked_at": "2026-12-16",
+      "locator": "SC5 NEW / ALL NEW 적용모델",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-SC5MSR42S": {
+      "url": "https://www.lge.co.kr/story/setup-guide/styler-installation-guide",
+      "checked_at": "2026-12-16",
+      "locator": "SC5 NEW / ALL NEW 적용모델",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-SC5MRR42S": {
+      "url": "https://www.lge.co.kr/story/setup-guide/styler-installation-guide",
+      "checked_at": "2026-12-16",
+      "locator": "SC5 NEW / ALL NEW 적용모델",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-SC5MBR60S": {
+      "url": "https://www.lge.co.kr/story/setup-guide/styler-installation-guide",
+      "checked_at": "2026-12-16",
+      "locator": "SC5 NEW / ALL NEW 적용모델",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-SC5MFR60S": {
+      "url": "https://www.lge.co.kr/story/setup-guide/styler-installation-guide",
+      "checked_at": "2026-12-16",
+      "locator": "SC5 NEW / ALL NEW 적용모델",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-SC5MHR60S": {
+      "url": "https://www.lge.co.kr/story/setup-guide/styler-installation-guide",
+      "checked_at": "2026-12-16",
+      "locator": "SC5 NEW / ALL NEW 적용모델",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-SC5GMR60S": {
+      "url": "https://www.lge.co.kr/story/setup-guide/styler-installation-guide",
+      "checked_at": "2026-12-16",
+      "locator": "SC5 NEW / ALL NEW 적용모델",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-SC5MSR40S": {
+      "url": "https://www.lge.co.kr/story/setup-guide/styler-installation-guide",
+      "checked_at": "2026-12-16",
+      "locator": "SC5 NEW / ALL NEW 적용모델",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-SC5MBR42S": {
+      "url": "https://www.lge.co.kr/story/setup-guide/styler-installation-guide",
+      "checked_at": "2026-12-16",
+      "locator": "SC5 NEW / ALL NEW 적용모델",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-SC5MBR4ES": {
+      "url": "https://www.lge.co.kr/story/setup-guide/styler-installation-guide",
+      "checked_at": "2026-12-16",
+      "locator": "SC5 NEW / ALL NEW 적용모델",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-SC5MSR42CS": {
+      "url": "https://www.lge.co.kr/story/setup-guide/styler-installation-guide",
+      "checked_at": "2026-12-16",
+      "locator": "SC5 NEW / ALL NEW 적용모델",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-SC5GMR4ES": {
+      "url": "https://www.lge.co.kr/story/setup-guide/styler-installation-guide",
+      "checked_at": "2026-12-16",
+      "locator": "SC5 NEW / ALL NEW 적용모델",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-SS4RHS60E": {
+      "url": "https://www.lge.co.kr/support/solutions-20153070574759",
+      "checked_at": "2026-12-16",
+      "locator": "적용모델 SS4R*S60E",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-SS4RWS60E": {
+      "url": "https://www.lge.co.kr/support/solutions-20153070574759",
+      "checked_at": "2026-12-16",
+      "locator": "적용모델 SS4R*S60E",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-W0082GLE": {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=18Xkpq8KgLZ281M3cffTw",
+      "checked_at": "2026-12-16",
+      "locator": "18쪽 제품 설치하기; exactSKU 매뉴얼API 연결",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-AS305DWWL": {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=ky3CBBPfm5otPgg2TQ2g0g",
+      "checked_at": "2026-12-16",
+      "locator": "16쪽 설치 장소 정하기; exactSKU 매뉴얼API 연결",
+      "basis": "performance_guidance"
+    },
+    "all-site-DQ235MWGA": {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=cjWYbQyaRTWI1OkweUXooQ",
+      "checked_at": "2026-12-16",
+      "locator": "14쪽 설치 장소 정하기; exactSKU 매뉴얼API 연결",
+      "basis": "performance_guidance"
+    },
+    "all-site-AS305DWWA": {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=ky3CBBPfm5otPgg2TQ2g0g",
+      "checked_at": "2026-12-16",
+      "locator": "16쪽 설치 장소 정하기; exactSKU 매뉴얼API 연결",
+      "basis": "performance_guidance"
+    },
+    "all-site-AS285DWWD": {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=ky3CBBPfm5otPgg2TQ2g0g",
+      "checked_at": "2026-12-16",
+      "locator": "16쪽 설치 장소 정하기; exactSKU 매뉴얼API 연결",
+      "basis": "performance_guidance"
+    },
+    "all-site-AS285DWWA": {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=ky3CBBPfm5otPgg2TQ2g0g",
+      "checked_at": "2026-12-16",
+      "locator": "16쪽 설치 장소 정하기; exactSKU 매뉴얼API 연결",
+      "basis": "performance_guidance"
+    },
+    "all-site-AS285DWWC": {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=ky3CBBPfm5otPgg2TQ2g0g",
+      "checked_at": "2026-12-16",
+      "locator": "16쪽 설치 장소 정하기; exactSKU 매뉴얼API 연결",
+      "basis": "performance_guidance"
+    },
+    "all-site-DQ235MEGA": {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=cjWYbQyaRTWI1OkweUXooQ",
+      "checked_at": "2026-12-16",
+      "locator": "14쪽 설치 장소 정하기; exactSKU 매뉴얼API 연결",
+      "basis": "performance_guidance"
+    },
+    "all-site-DQ214MWGA": {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=cjWYbQyaRTWI1OkweUXooQ",
+      "checked_at": "2026-12-16",
+      "locator": "14쪽 설치 장소 정하기; exactSKU 매뉴얼API 연결",
+      "basis": "performance_guidance"
+    },
+    "all-site-DQ154MWGA": {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=cjWYbQyaRTWI1OkweUXooQ",
+      "checked_at": "2026-12-16",
+      "locator": "14쪽 설치 장소 정하기; exactSKU 매뉴얼API 연결",
+      "basis": "performance_guidance"
+    },
+    "all-site-DQ134MWEC": {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=cjWYbQyaRTWI1OkweUXooQ",
+      "checked_at": "2026-12-16",
+      "locator": "14쪽 설치 장소 정하기; exactSKU 매뉴얼API 연결",
+      "basis": "performance_guidance"
+    },
+    "all-site-W0082GBE": {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=18Xkpq8KgLZ281M3cffTw",
+      "checked_at": "2026-12-16",
+      "locator": "18쪽 제품 설치하기; exactSKU 매뉴얼API 연결",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-W0082GPE": {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=18Xkpq8KgLZ281M3cffTw",
+      "checked_at": "2026-12-16",
+      "locator": "18쪽 제품 설치하기; exactSKU 매뉴얼API 연결",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-W0082GCB": {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=18Xkpq8KgLZ281M3cffTw",
+      "checked_at": "2026-12-16",
+      "locator": "18쪽 제품 설치하기; exactSKU 매뉴얼API 연결",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-W0082GTB": {
+      "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=18Xkpq8KgLZ281M3cffTw",
+      "checked_at": "2026-12-16",
+      "locator": "18쪽 제품 설치하기; exactSKU 매뉴얼API 연결",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-HY706RWUAB": {
+      "url": "https://www.lge.co.kr/support/solutions-20153513489340",
+      "checked_at": "2026-12-16",
+      "locator": "하이드로타워 설치환경",
+      "basis": "family_guidance"
+    },
+    "all-site-HY706RSUAB": {
+      "url": "https://www.lge.co.kr/support/solutions-20153513489340",
+      "checked_at": "2026-12-16",
+      "locator": "하이드로타워 설치환경",
+      "basis": "family_guidance"
+    },
+    "all-site-OLED65C5ENA": {
+      "url": "https://www.lge.co.kr/product/tvs/oled65c5ena-wall",
+      "checked_at": "2026-12-16",
+      "locator": "크기/무게",
+      "basis": "mode_specific_dimensions"
+    },
+    "all-site-HEI1V9E": {
+      "url": "https://www.lge.co.kr/product/electric-ranges/hei1v9e",
+      "checked_at": "2026-12-16",
+      "locator": "제품명/상세 크기 그림",
+      "basis": "installation_mode"
+    },
+    "all-site-MLJ32ERS": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj32ers",
+      "checked_at": "2026-12-16",
+      "locator": "크기/무게 > 설치환경",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-MLJ39ER": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj39er",
+      "checked_at": "2026-12-16",
+      "locator": "크기/무게 > 설치환경",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-MLJ39PR": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj39pr",
+      "checked_at": "2026-12-16",
+      "locator": "크기/무게 > 설치환경",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-MLJ39KR": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj39kr",
+      "checked_at": "2026-12-16",
+      "locator": "크기/무게 > 설치환경",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-MLJ39EWO": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj39ewo",
+      "checked_at": "2026-12-16",
+      "locator": "크기/무게 > 설치환경",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-MLJ39WW": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj39ww",
+      "checked_at": "2026-12-16",
+      "locator": "크기/무게 > 설치환경",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-MLJ39EW": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj39ew",
+      "checked_at": "2026-12-16",
+      "locator": "크기/무게 > 설치환경",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-MLJ39HW": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj39hw",
+      "checked_at": "2026-12-16",
+      "locator": "크기/무게 > 설치환경",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-MLJ32HWS": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj32hws",
+      "checked_at": "2026-12-16",
+      "locator": "크기/무게 > 설치환경",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-MLJ32EWSO": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj32ewso",
+      "checked_at": "2026-12-16",
+      "locator": "크기/무게 > 설치환경",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-MLJ32PWSO": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj32pwso",
+      "checked_at": "2026-12-16",
+      "locator": "크기/무게 > 설치환경",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-MLJ28ERN": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj28ern",
+      "checked_at": "2026-12-16",
+      "locator": "크기/무게 > 설치환경",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-ML39BW": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/ml39bw",
+      "checked_at": "2026-12-16",
+      "locator": "크기/무게 > 설치환경",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-ML32WW1": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/ml32ww1",
+      "checked_at": "2026-12-16",
+      "locator": "크기/무게 > 설치환경",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-MWJ23P": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mwj23p",
+      "checked_at": "2026-12-16",
+      "locator": "크기/무게 > 설치환경",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-MWJ23E": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mwj23e",
+      "checked_at": "2026-12-16",
+      "locator": "크기/무게 > 설치환경",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-MW22CAI": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mw22cai",
+      "checked_at": "2026-12-16",
+      "locator": "크기/무게 > 설치환경",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-MW25S": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mw25s",
+      "checked_at": "2026-12-16",
+      "locator": "크기/무게 > 설치환경",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-MLJ39CW": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj39cw",
+      "checked_at": "2026-12-16",
+      "locator": "크기/무게 > 설치환경",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-MWJ25P": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mwj25p",
+      "checked_at": "2026-12-16",
+      "locator": "크기/무게 > 설치환경",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-MW22EA": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mw22ea",
+      "checked_at": "2026-12-16",
+      "locator": "크기/무게 > 설치환경",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-MLJ32MRS": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj32mrs",
+      "checked_at": "2026-12-16",
+      "locator": "크기/무게 > 설치환경",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-MLJ32PRS": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj32prs",
+      "checked_at": "2026-12-16",
+      "locator": "크기/무게 > 설치환경",
+      "basis": "manufacturer_minimum"
+    },
+    "all-site-MLJ32HRS": {
+      "url": "https://www.lge.co.kr/product/microwaves-and-ovens/mlj32hrs",
+      "checked_at": "2026-12-16",
+      "locator": "크기/무게 > 설치환경",
+      "basis": "manufacturer_minimum"
+    }
+  },
+  "models": {
+    "MW23FDI": {
+      "kind": "microwave",
+      "sources": {
+        "location": "all-site-MW23FDI"
+      },
+      "evidence_notes": [
+        "높이는 지지면 기준. 미확인 최대각도/전방 문거리 추가금지"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100,
+        "top": 200
+      },
+      "support_height_mm": 850,
+      "support_source": "all-site-MW23FDI",
+      "motion_review_required": true
+    },
+    "MWJ23PI": {
+      "kind": "microwave",
+      "sources": {
+        "location": "all-site-MWJ23PI"
+      },
+      "evidence_notes": [
+        "높이는 지지면 기준. 미확인 최대각도/전방 문거리 추가금지"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100,
+        "top": 200
+      },
+      "support_height_mm": 850,
+      "support_source": "all-site-MWJ23PI",
+      "motion_review_required": true
+    },
+    "MW23FD": {
+      "kind": "microwave",
+      "sources": {
+        "location": "all-site-MW23FD"
+      },
+      "evidence_notes": [
+        "높이는 지지면 기준. 미확인 최대각도/전방 문거리 추가금지"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100,
+        "top": 200
+      },
+      "support_height_mm": 850,
+      "support_source": "all-site-MW23FD",
+      "motion_review_required": true
+    },
+    "MW23GDI": {
+      "kind": "microwave",
+      "sources": {
+        "location": "all-site-MW23GDI"
+      },
+      "evidence_notes": [
+        "높이는 지지면 기준. 미확인 최대각도/전방 문거리 추가금지"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100,
+        "top": 200
+      },
+      "support_height_mm": 850,
+      "support_source": "all-site-MW23GDI",
+      "motion_review_required": true
+    },
+    "MW23BDI": {
+      "kind": "microwave",
+      "sources": {
+        "location": "all-site-MW23BDI"
+      },
+      "evidence_notes": [
+        "높이는 지지면 기준. 미확인 최대각도/전방 문거리 추가금지"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100,
+        "top": 200
+      },
+      "support_height_mm": 850,
+      "support_source": "all-site-MW23BDI",
+      "motion_review_required": true
+    },
+    "MW23WDI": {
+      "kind": "microwave",
+      "sources": {
+        "location": "all-site-MW23WDI"
+      },
+      "evidence_notes": [
+        "높이는 지지면 기준. 미확인 최대각도/전방 문거리 추가금지"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100,
+        "top": 200
+      },
+      "support_height_mm": 850,
+      "support_source": "all-site-MW23WDI",
+      "motion_review_required": true
+    },
+    "MW23BPI": {
+      "kind": "microwave",
+      "sources": {
+        "location": "all-site-MW23BPI"
+      },
+      "evidence_notes": [
+        "높이는 지지면 기준. 미확인 최대각도/전방 문거리 추가금지"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100,
+        "top": 200
+      },
+      "support_height_mm": 850,
+      "support_source": "all-site-MW23BPI",
+      "motion_review_required": true
+    },
+    "MW23WD": {
+      "kind": "microwave",
+      "sources": {
+        "location": "all-site-MW23WD"
+      },
+      "evidence_notes": [
+        "높이는 지지면 기준. 미확인 최대각도/전방 문거리 추가금지"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100,
+        "top": 200
+      },
+      "support_height_mm": 850,
+      "support_source": "all-site-MW23WD",
+      "motion_review_required": true
+    },
+    "MW23GD": {
+      "kind": "microwave",
+      "sources": {
+        "location": "all-site-MW23GD"
+      },
+      "evidence_notes": [
+        "높이는 지지면 기준. 미확인 최대각도/전방 문거리 추가금지"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100,
+        "top": 200
+      },
+      "support_height_mm": 850,
+      "support_source": "all-site-MW23GD",
+      "motion_review_required": true
+    },
+    "MW23BD": {
+      "kind": "microwave",
+      "sources": {
+        "location": "all-site-MW23BD"
+      },
+      "evidence_notes": [
+        "높이는 지지면 기준. 미확인 최대각도/전방 문거리 추가금지"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100,
+        "top": 200
+      },
+      "support_height_mm": 850,
+      "support_source": "all-site-MW23BD",
+      "motion_review_required": true
+    },
+    "MW23BP": {
+      "kind": "microwave",
+      "sources": {
+        "location": "all-site-MW23BP"
+      },
+      "evidence_notes": [
+        "높이는 지지면 기준. 미확인 최대각도/전방 문거리 추가금지"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100,
+        "top": 200
+      },
+      "support_height_mm": 850,
+      "support_source": "all-site-MW23BP",
+      "motion_review_required": true
+    },
+    "MW30EDN": {
+      "kind": "microwave",
+      "sources": {
+        "location": "all-site-MW30EDN"
+      },
+      "evidence_notes": [
+        "높이는 지지면 기준. 미확인 최대각도/전방 문거리 추가금지"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100,
+        "top": 200
+      },
+      "support_height_mm": 850,
+      "support_source": "all-site-MW30EDN",
+      "motion_review_required": true
+    },
+    "MW20GDN": {
+      "kind": "microwave",
+      "sources": {
+        "location": "all-site-MW20GDN"
+      },
+      "evidence_notes": [
+        "높이는 지지면 기준. 미확인 최대각도/전방 문거리 추가금지"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100,
+        "top": 200
+      },
+      "support_height_mm": 850,
+      "support_source": "all-site-MW20GDN",
+      "motion_review_required": true
+    },
+    "MW20CDN": {
+      "kind": "microwave",
+      "sources": {
+        "location": "all-site-MW20CDN"
+      },
+      "evidence_notes": [
+        "높이는 지지면 기준. 미확인 최대각도/전방 문거리 추가금지"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100,
+        "top": 200
+      },
+      "support_height_mm": 850,
+      "support_source": "all-site-MW20CDN",
+      "motion_review_required": true
+    },
+    "MWE25HD": {
+      "kind": "microwave",
+      "sources": {
+        "location": "all-site-MWE25HD"
+      },
+      "evidence_notes": [
+        "높이는 지지면 기준. 미확인 최대각도/전방 문거리 추가금지"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100,
+        "top": 200
+      },
+      "support_height_mm": 850,
+      "support_source": "all-site-MWE25HD",
+      "motion_review_required": true
+    },
+    "MW25B": {
+      "kind": "microwave",
+      "sources": {
+        "location": "all-site-MW25B"
+      },
+      "evidence_notes": [
+        "높이는 지지면 기준. 미확인 최대각도/전방 문거리 추가금지"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100,
+        "top": 200
+      },
+      "support_height_mm": 850,
+      "support_source": "all-site-MW25B",
+      "motion_review_required": true
+    },
+    "MWJ25E": {
+      "kind": "microwave",
+      "sources": {
+        "location": "all-site-MWJ25E"
+      },
+      "evidence_notes": [
+        "높이는 지지면 기준. 미확인 최대각도/전방 문거리 추가금지"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100,
+        "top": 200
+      },
+      "support_height_mm": 850,
+      "support_source": "all-site-MWJ25E",
+      "motion_review_required": true
+    },
+    "MWJ20EDN": {
+      "kind": "microwave",
+      "sources": {
+        "location": "all-site-MWJ20EDN"
+      },
+      "evidence_notes": [
+        "높이는 지지면 기준. 미확인 최대각도/전방 문거리 추가금지"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100,
+        "top": 200
+      },
+      "support_height_mm": 850,
+      "support_source": "all-site-MWJ20EDN",
+      "motion_review_required": true
+    },
+    "MW22CA": {
+      "kind": "microwave",
+      "sources": {
+        "location": "all-site-MW22CA"
+      },
+      "evidence_notes": [
+        "높이는 지지면 기준. 미확인 최대각도/전방 문거리 추가금지"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100,
+        "top": 200
+      },
+      "support_height_mm": 850,
+      "support_source": "all-site-MW22CA",
+      "motion_review_required": true
+    },
+    "MW30BDN": {
+      "kind": "microwave",
+      "sources": {
+        "location": "all-site-MW30BDN"
+      },
+      "evidence_notes": [
+        "높이는 지지면 기준. 미확인 최대각도/전방 문거리 추가금지"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100,
+        "top": 200
+      },
+      "support_height_mm": 850,
+      "support_source": "all-site-MW30BDN",
+      "motion_review_required": true
+    },
+    "MWJ23EI": {
+      "kind": "microwave",
+      "sources": {
+        "location": "all-site-MWJ23EI"
+      },
+      "evidence_notes": [
+        "높이는 지지면 기준. 미확인 최대각도/전방 문거리 추가금지"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100,
+        "top": 200
+      },
+      "support_height_mm": 850,
+      "support_source": "all-site-MWJ23EI",
+      "motion_review_required": true
+    },
+    "SC5GMR80S": {
+      "kind": "appliance",
+      "sources": {
+        "location": "all-site-SC5GMR80S"
+      },
+      "evidence_notes": [
+        "좌우는 공식도면 정면 기준; 도어 반전시 별도확인",
+        "열린 외곽과 전방거리 구분; S5/SC3/S3에 복사금지"
+      ],
+      "clearance_mm": {
+        "left": 30,
+        "right": 40,
+        "top": 25,
+        "back": 50
+      },
+      "motion_review_required": true
+    },
+    "SC5MBR80S": {
+      "kind": "appliance",
+      "sources": {
+        "location": "all-site-SC5MBR80S"
+      },
+      "evidence_notes": [
+        "좌우는 공식도면 정면 기준; 도어 반전시 별도확인",
+        "열린 외곽과 전방거리 구분; S5/SC3/S3에 복사금지"
+      ],
+      "clearance_mm": {
+        "left": 30,
+        "right": 40,
+        "top": 25,
+        "back": 50
+      },
+      "motion_review_required": true
+    },
+    "SC5MSR82A": {
+      "kind": "appliance",
+      "sources": {
+        "location": "all-site-SC5MSR82A"
+      },
+      "evidence_notes": [
+        "좌우는 공식도면 정면 기준; 도어 반전시 별도확인",
+        "열린 외곽과 전방거리 구분; S5/SC3/S3에 복사금지"
+      ],
+      "clearance_mm": {
+        "left": 30,
+        "right": 40,
+        "top": 25,
+        "back": 50
+      },
+      "motion_review_required": true
+    },
+    "SC5MSR42S": {
+      "kind": "appliance",
+      "sources": {
+        "location": "all-site-SC5MSR42S"
+      },
+      "evidence_notes": [
+        "좌우는 공식도면 정면 기준; 도어 반전시 별도확인",
+        "열린 외곽과 전방거리 구분; S5/SC3/S3에 복사금지"
+      ],
+      "clearance_mm": {
+        "left": 30,
+        "right": 40,
+        "top": 25,
+        "back": 50
+      },
+      "motion_review_required": true
+    },
+    "SC5MRR42S": {
+      "kind": "appliance",
+      "sources": {
+        "location": "all-site-SC5MRR42S"
+      },
+      "evidence_notes": [
+        "좌우는 공식도면 정면 기준; 도어 반전시 별도확인",
+        "열린 외곽과 전방거리 구분; S5/SC3/S3에 복사금지"
+      ],
+      "clearance_mm": {
+        "left": 30,
+        "right": 40,
+        "top": 25,
+        "back": 50
+      },
+      "motion_review_required": true
+    },
+    "SC5MBR60S": {
+      "kind": "appliance",
+      "sources": {
+        "location": "all-site-SC5MBR60S"
+      },
+      "evidence_notes": [
+        "좌우는 공식도면 정면 기준; 도어 반전시 별도확인",
+        "열린 외곽과 전방거리 구분; S5/SC3/S3에 복사금지"
+      ],
+      "clearance_mm": {
+        "left": 30,
+        "right": 40,
+        "top": 25,
+        "back": 50
+      },
+      "motion_review_required": true
+    },
+    "SC5MFR60S": {
+      "kind": "appliance",
+      "sources": {
+        "location": "all-site-SC5MFR60S"
+      },
+      "evidence_notes": [
+        "좌우는 공식도면 정면 기준; 도어 반전시 별도확인",
+        "열린 외곽과 전방거리 구분; S5/SC3/S3에 복사금지"
+      ],
+      "clearance_mm": {
+        "left": 30,
+        "right": 40,
+        "top": 25,
+        "back": 50
+      },
+      "motion_review_required": true
+    },
+    "SC5MHR60S": {
+      "kind": "appliance",
+      "sources": {
+        "location": "all-site-SC5MHR60S"
+      },
+      "evidence_notes": [
+        "좌우는 공식도면 정면 기준; 도어 반전시 별도확인",
+        "열린 외곽과 전방거리 구분; S5/SC3/S3에 복사금지"
+      ],
+      "clearance_mm": {
+        "left": 30,
+        "right": 40,
+        "top": 25,
+        "back": 50
+      },
+      "motion_review_required": true
+    },
+    "SC5GMR60S": {
+      "kind": "appliance",
+      "sources": {
+        "location": "all-site-SC5GMR60S"
+      },
+      "evidence_notes": [
+        "좌우는 공식도면 정면 기준; 도어 반전시 별도확인",
+        "열린 외곽과 전방거리 구분; S5/SC3/S3에 복사금지"
+      ],
+      "clearance_mm": {
+        "left": 30,
+        "right": 40,
+        "top": 25,
+        "back": 50
+      },
+      "motion_review_required": true
+    },
+    "SC5MSR40S": {
+      "kind": "appliance",
+      "sources": {
+        "location": "all-site-SC5MSR40S"
+      },
+      "evidence_notes": [
+        "좌우는 공식도면 정면 기준; 도어 반전시 별도확인",
+        "열린 외곽과 전방거리 구분; S5/SC3/S3에 복사금지"
+      ],
+      "clearance_mm": {
+        "left": 30,
+        "right": 40,
+        "top": 25,
+        "back": 50
+      },
+      "motion_review_required": true
+    },
+    "SC5MBR42S": {
+      "kind": "appliance",
+      "sources": {
+        "location": "all-site-SC5MBR42S"
+      },
+      "evidence_notes": [
+        "좌우는 공식도면 정면 기준; 도어 반전시 별도확인",
+        "열린 외곽과 전방거리 구분; S5/SC3/S3에 복사금지"
+      ],
+      "clearance_mm": {
+        "left": 30,
+        "right": 40,
+        "top": 25,
+        "back": 50
+      },
+      "motion_review_required": true
+    },
+    "SC5MBR4ES": {
+      "kind": "appliance",
+      "sources": {
+        "location": "all-site-SC5MBR4ES"
+      },
+      "evidence_notes": [
+        "좌우는 공식도면 정면 기준; 도어 반전시 별도확인",
+        "열린 외곽과 전방거리 구분; S5/SC3/S3에 복사금지"
+      ],
+      "clearance_mm": {
+        "left": 30,
+        "right": 40,
+        "top": 25,
+        "back": 50
+      },
+      "motion_review_required": true
+    },
+    "SC5MSR42CS": {
+      "kind": "appliance",
+      "sources": {
+        "location": "all-site-SC5MSR42CS"
+      },
+      "evidence_notes": [
+        "좌우는 공식도면 정면 기준; 도어 반전시 별도확인",
+        "열린 외곽과 전방거리 구분; S5/SC3/S3에 복사금지"
+      ],
+      "clearance_mm": {
+        "left": 30,
+        "right": 40,
+        "top": 25,
+        "back": 50
+      },
+      "motion_review_required": true
+    },
+    "SC5GMR4ES": {
+      "kind": "appliance",
+      "sources": {
+        "location": "all-site-SC5GMR4ES"
+      },
+      "evidence_notes": [
+        "좌우는 공식도면 정면 기준; 도어 반전시 별도확인",
+        "열린 외곽과 전방거리 구분; S5/SC3/S3에 복사금지"
+      ],
+      "clearance_mm": {
+        "left": 30,
+        "right": 40,
+        "top": 25,
+        "back": 50
+      },
+      "motion_review_required": true
+    },
+    "SS4RHS60E": {
+      "kind": "appliance",
+      "sources": {
+        "location": "all-site-SS4RHS60E"
+      },
+      "evidence_notes": [
+        "115도는 도어 개방 가능 여부 확인 기준"
+      ],
+      "clearance_mm": {
+        "side": 50,
+        "back": 50,
+        "top": 200
+      },
+      "required_door_open_deg": 115,
+      "motion_review_required": true
+    },
+    "SS4RWS60E": {
+      "kind": "appliance",
+      "sources": {
+        "location": "all-site-SS4RWS60E"
+      },
+      "evidence_notes": [
+        "115도는 도어 개방 가능 여부 확인 기준"
+      ],
+      "clearance_mm": {
+        "side": 50,
+        "back": 50,
+        "top": 200
+      },
+      "required_door_open_deg": 115,
+      "motion_review_required": true
+    },
+    "W0082GLE": {
+      "kind": "appliance",
+      "sources": {
+        "location": "all-site-W0082GLE"
+      },
+      "evidence_notes": [
+        "렌더도면 검수; 공용이미지alt측50 대신 설명서100 우선",
+        "F773=전체 열린깊이, 전방773으로 사용금지. D/E/F 기준점 별도매핑",
+        "상부거리와 문각도 미확인"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100
+      },
+      "motion_review_required": true
+    },
+    "AS305DWWL": {
+      "kind": "appliance",
+      "sources": {
+        "location": "all-site-AS305DWWL"
+      },
+      "evidence_notes": [
+        "벽과거리; 상부/가구거리 복사금지",
+        "공기흡입부족 청정능력감소, 충돌과분리"
+      ],
+      "guidance": {
+        "wall_distance_mm": 1000
+      },
+      "motion_review_required": false
+    },
+    "DQ235MWGA": {
+      "kind": "appliance",
+      "sources": {
+        "location": "all-site-DQ235MWGA"
+      },
+      "evidence_notes": [
+        "벽과거리; 상부거리 복사금지",
+        "공기흡입부족 제습능력감소; 연속배수경로 별도확인"
+      ],
+      "guidance": {
+        "wall_distance_mm": 300
+      },
+      "motion_review_required": false
+    },
+    "AS305DWWA": {
+      "kind": "appliance",
+      "sources": {
+        "location": "all-site-AS305DWWA"
+      },
+      "evidence_notes": [
+        "벽과거리; 상부/가구거리 복사금지",
+        "공기흡입부족 청정능력감소, 충돌과분리"
+      ],
+      "guidance": {
+        "wall_distance_mm": 1000
+      },
+      "motion_review_required": false
+    },
+    "AS285DWWD": {
+      "kind": "appliance",
+      "sources": {
+        "location": "all-site-AS285DWWD"
+      },
+      "evidence_notes": [
+        "벽과거리; 상부/가구거리 복사금지",
+        "공기흡입부족 청정능력감소, 충돌과분리"
+      ],
+      "guidance": {
+        "wall_distance_mm": 1000
+      },
+      "motion_review_required": false
+    },
+    "AS285DWWA": {
+      "kind": "appliance",
+      "sources": {
+        "location": "all-site-AS285DWWA"
+      },
+      "evidence_notes": [
+        "벽과거리; 상부/가구거리 복사금지",
+        "공기흡입부족 청정능력감소, 충돌과분리"
+      ],
+      "guidance": {
+        "wall_distance_mm": 1000
+      },
+      "motion_review_required": false
+    },
+    "AS285DWWC": {
+      "kind": "appliance",
+      "sources": {
+        "location": "all-site-AS285DWWC"
+      },
+      "evidence_notes": [
+        "벽과거리; 상부/가구거리 복사금지",
+        "공기흡입부족 청정능력감소, 충돌과분리"
+      ],
+      "guidance": {
+        "wall_distance_mm": 1000
+      },
+      "motion_review_required": false
+    },
+    "DQ235MEGA": {
+      "kind": "appliance",
+      "sources": {
+        "location": "all-site-DQ235MEGA"
+      },
+      "evidence_notes": [
+        "벽과거리; 상부거리 복사금지",
+        "공기흡입부족 제습능력감소; 연속배수경로 별도확인"
+      ],
+      "guidance": {
+        "wall_distance_mm": 300
+      },
+      "motion_review_required": false
+    },
+    "DQ214MWGA": {
+      "kind": "appliance",
+      "sources": {
+        "location": "all-site-DQ214MWGA"
+      },
+      "evidence_notes": [
+        "벽과거리; 상부거리 복사금지",
+        "공기흡입부족 제습능력감소; 연속배수경로 별도확인"
+      ],
+      "guidance": {
+        "wall_distance_mm": 300
+      },
+      "motion_review_required": false
+    },
+    "DQ154MWGA": {
+      "kind": "appliance",
+      "sources": {
+        "location": "all-site-DQ154MWGA"
+      },
+      "evidence_notes": [
+        "벽과거리; 상부거리 복사금지",
+        "공기흡입부족 제습능력감소; 연속배수경로 별도확인"
+      ],
+      "guidance": {
+        "wall_distance_mm": 300
+      },
+      "motion_review_required": false
+    },
+    "DQ134MWEC": {
+      "kind": "appliance",
+      "sources": {
+        "location": "all-site-DQ134MWEC"
+      },
+      "evidence_notes": [
+        "벽과거리; 상부거리 복사금지",
+        "공기흡입부족 제습능력감소; 연속배수경로 별도확인"
+      ],
+      "guidance": {
+        "wall_distance_mm": 300
+      },
+      "motion_review_required": false
+    },
+    "W0082GBE": {
+      "kind": "appliance",
+      "sources": {
+        "location": "all-site-W0082GBE"
+      },
+      "evidence_notes": [
+        "렌더도면 검수; 공용이미지alt측50 대신 설명서100 우선",
+        "F773=전체 열린깊이, 전방773으로 사용금지. D/E/F 기준점 별도매핑",
+        "상부거리와 문각도 미확인"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100
+      },
+      "motion_review_required": true
+    },
+    "W0082GPE": {
+      "kind": "appliance",
+      "sources": {
+        "location": "all-site-W0082GPE"
+      },
+      "evidence_notes": [
+        "렌더도면 검수; 공용이미지alt측50 대신 설명서100 우선",
+        "F773=전체 열린깊이, 전방773으로 사용금지. D/E/F 기준점 별도매핑",
+        "상부거리와 문각도 미확인"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100
+      },
+      "motion_review_required": true
+    },
+    "W0082GCB": {
+      "kind": "appliance",
+      "sources": {
+        "location": "all-site-W0082GCB"
+      },
+      "evidence_notes": [
+        "렌더도면 검수; 공용이미지alt측50 대신 설명서100 우선",
+        "F773=전체 열린깊이, 전방773으로 사용금지. D/E/F 기준점 별도매핑",
+        "상부거리와 문각도 미확인"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100
+      },
+      "motion_review_required": true
+    },
+    "W0082GTB": {
+      "kind": "appliance",
+      "sources": {
+        "location": "all-site-W0082GTB"
+      },
+      "evidence_notes": [
+        "렌더도면 검수; 공용이미지alt측50 대신 설명서100 우선",
+        "F773=전체 열린깊이, 전방773으로 사용금지. D/E/F 기준점 별도매핑",
+        "상부거리와 문각도 미확인"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100
+      },
+      "motion_review_required": true
+    },
+    "HY706RWUAB": {
+      "kind": "appliance",
+      "sources": {
+        "location": "all-site-HY706RWUAB"
+      },
+      "evidence_notes": [
+        "해당 SKU의 공식제품페이지에서 하이드로타워 제품명 확인완료",
+        "exact manual목록은 빈응답. 공용 하이드로타워 가이드 근거",
+        "1000mm 성능거리와 금지위치 구분. 토출구 기준 높이 확인 필요"
+      ],
+      "guidance": {
+        "wall_furniture_distance_mm": 1000,
+        "outlet_to_ceiling_distance_mm": 1000,
+        "support": "hard_level_floor",
+        "prohibited_above": [
+          "fire_alarm",
+          "light"
+        ],
+        "prohibited_support": [
+          "table",
+          "object"
+        ]
+      },
+      "motion_review_required": false
+    },
+    "HY706RSUAB": {
+      "kind": "appliance",
+      "sources": {
+        "location": "all-site-HY706RSUAB"
+      },
+      "evidence_notes": [
+        "해당 SKU의 공식제품페이지에서 하이드로타워 제품명 확인완료",
+        "exact manual목록은 빈응답. 공용 하이드로타워 가이드 근거",
+        "1000mm 성능거리와 금지위치 구분. 토출구 기준 높이 확인 필요"
+      ],
+      "guidance": {
+        "wall_furniture_distance_mm": 1000,
+        "outlet_to_ceiling_distance_mm": 1000,
+        "support": "hard_level_floor",
+        "prohibited_above": [
+          "fire_alarm",
+          "light"
+        ],
+        "prohibited_support": [
+          "table",
+          "object"
+        ]
+      },
+      "motion_review_required": false
+    },
+    "OLED65C5ENA": {
+      "kind": "appliance",
+      "sources": {
+        "location": "all-site-OLED65C5ENA"
+      },
+      "evidence_notes": [
+        "스탠드/벽걸이 상태별분리; 거치대·벽체/고정·상판하중 미확인은 적합금지"
+      ],
+      "guidance": {
+        "stand_excluded_dims_mm": {
+          "w": 1441,
+          "h": 826,
+          "d": 45.1
+        },
+        "stand_included_dims_mm": {
+          "w": 1441,
+          "h": 880,
+          "d": 230
+        },
+        "stand_footprint_mm": {
+          "w": 470,
+          "d": 230
+        },
+        "mass_without_stand_kg": 16.6,
+        "mass_with_stand_kg": 18.5,
+        "vesa_mm": [
+          300,
+          200
+        ]
+      },
+      "motion_review_required": false
+    },
+    "HEI1V9E": {
+      "kind": "appliance",
+      "sources": {
+        "location": "all-site-HEI1V9E"
+      },
+      "evidence_notes": [
+        "매립타공 대상아님; 상판/내열/전원/제조사주변조건 별도",
+        "미확인 타공/방열 수치는 null"
+      ],
+      "guidance": {
+        "installation_mode": "portable_countertop",
+        "product_dims_mm": {
+          "w": 300,
+          "h": 40,
+          "d": 410
+        }
+      },
+      "motion_review_required": false
+    },
+    "MLJ32ERS": {
+      "kind": "oven",
+      "sources": {
+        "location": "all-site-MLJ32ERS"
+      },
+      "evidence_notes": [
+        "모델별 공식 PDP 재확인. 문열림각도/전방거리 추정금지"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100,
+        "top": 200
+      },
+      "support_height_mm": 850,
+      "support_source": "all-site-MLJ32ERS",
+      "motion_review_required": true
+    },
+    "MLJ39ER": {
+      "kind": "oven",
+      "sources": {
+        "location": "all-site-MLJ39ER"
+      },
+      "evidence_notes": [
+        "모델별 공식 PDP 재확인. 문열림각도/전방거리 추정금지"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100,
+        "top": 200
+      },
+      "support_height_mm": 850,
+      "support_source": "all-site-MLJ39ER",
+      "motion_review_required": true
+    },
+    "MLJ39PR": {
+      "kind": "oven",
+      "sources": {
+        "location": "all-site-MLJ39PR"
+      },
+      "evidence_notes": [
+        "모델별 공식 PDP 재확인. 문열림각도/전방거리 추정금지"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100,
+        "top": 200
+      },
+      "support_height_mm": 850,
+      "support_source": "all-site-MLJ39PR",
+      "motion_review_required": true
+    },
+    "MLJ39KR": {
+      "kind": "oven",
+      "sources": {
+        "location": "all-site-MLJ39KR"
+      },
+      "evidence_notes": [
+        "모델별 공식 PDP 재확인. 문열림각도/전방거리 추정금지"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100,
+        "top": 200
+      },
+      "support_height_mm": 850,
+      "support_source": "all-site-MLJ39KR",
+      "motion_review_required": true
+    },
+    "MLJ39EWO": {
+      "kind": "oven",
+      "sources": {
+        "location": "all-site-MLJ39EWO"
+      },
+      "evidence_notes": [
+        "모델별 공식 PDP 재확인. 문열림각도/전방거리 추정금지"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100,
+        "top": 200
+      },
+      "support_height_mm": 850,
+      "support_source": "all-site-MLJ39EWO",
+      "motion_review_required": true
+    },
+    "MLJ39WW": {
+      "kind": "oven",
+      "sources": {
+        "location": "all-site-MLJ39WW"
+      },
+      "evidence_notes": [
+        "모델별 공식 PDP 재확인. 문열림각도/전방거리 추정금지"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100,
+        "top": 200
+      },
+      "support_height_mm": 850,
+      "support_source": "all-site-MLJ39WW",
+      "motion_review_required": true
+    },
+    "MLJ39EW": {
+      "kind": "oven",
+      "sources": {
+        "location": "all-site-MLJ39EW"
+      },
+      "evidence_notes": [
+        "모델별 공식 PDP 재확인. 문열림각도/전방거리 추정금지"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100,
+        "top": 200
+      },
+      "support_height_mm": 850,
+      "support_source": "all-site-MLJ39EW",
+      "motion_review_required": true
+    },
+    "MLJ39HW": {
+      "kind": "oven",
+      "sources": {
+        "location": "all-site-MLJ39HW"
+      },
+      "evidence_notes": [
+        "모델별 공식 PDP 재확인. 문열림각도/전방거리 추정금지"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100,
+        "top": 200
+      },
+      "support_height_mm": 850,
+      "support_source": "all-site-MLJ39HW",
+      "motion_review_required": true
+    },
+    "MLJ32HWS": {
+      "kind": "oven",
+      "sources": {
+        "location": "all-site-MLJ32HWS"
+      },
+      "evidence_notes": [
+        "모델별 공식 PDP 재확인. 문열림각도/전방거리 추정금지"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100,
+        "top": 200
+      },
+      "support_height_mm": 850,
+      "support_source": "all-site-MLJ32HWS",
+      "motion_review_required": true
+    },
+    "MLJ32EWSO": {
+      "kind": "oven",
+      "sources": {
+        "location": "all-site-MLJ32EWSO"
+      },
+      "evidence_notes": [
+        "모델별 공식 PDP 재확인. 문열림각도/전방거리 추정금지"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100,
+        "top": 200
+      },
+      "support_height_mm": 850,
+      "support_source": "all-site-MLJ32EWSO",
+      "motion_review_required": true
+    },
+    "MLJ32PWSO": {
+      "kind": "oven",
+      "sources": {
+        "location": "all-site-MLJ32PWSO"
+      },
+      "evidence_notes": [
+        "모델별 공식 PDP 재확인. 문열림각도/전방거리 추정금지"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100,
+        "top": 200
+      },
+      "support_height_mm": 850,
+      "support_source": "all-site-MLJ32PWSO",
+      "motion_review_required": true
+    },
+    "MLJ28ERN": {
+      "kind": "oven",
+      "sources": {
+        "location": "all-site-MLJ28ERN"
+      },
+      "evidence_notes": [
+        "모델별 공식 PDP 재확인. 문열림각도/전방거리 추정금지"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100,
+        "top": 200
+      },
+      "support_height_mm": 850,
+      "support_source": "all-site-MLJ28ERN",
+      "motion_review_required": true
+    },
+    "ML39BW": {
+      "kind": "oven",
+      "sources": {
+        "location": "all-site-ML39BW"
+      },
+      "evidence_notes": [
+        "모델별 공식 PDP 재확인. 문열림각도/전방거리 추정금지"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100,
+        "top": 200
+      },
+      "support_height_mm": 850,
+      "support_source": "all-site-ML39BW",
+      "motion_review_required": true
+    },
+    "ML32WW1": {
+      "kind": "oven",
+      "sources": {
+        "location": "all-site-ML32WW1"
+      },
+      "evidence_notes": [
+        "모델별 공식 PDP 재확인. 문열림각도/전방거리 추정금지"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100,
+        "top": 200
+      },
+      "support_height_mm": 850,
+      "support_source": "all-site-ML32WW1",
+      "motion_review_required": true
+    },
+    "MWJ23P": {
+      "kind": "microwave",
+      "sources": {
+        "location": "all-site-MWJ23P"
+      },
+      "evidence_notes": [
+        "모델별 공식 PDP 재확인. 문열림각도/전방거리 추정금지"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100,
+        "top": 200
+      },
+      "support_height_mm": 850,
+      "support_source": "all-site-MWJ23P",
+      "motion_review_required": true
+    },
+    "MWJ23E": {
+      "kind": "microwave",
+      "sources": {
+        "location": "all-site-MWJ23E"
+      },
+      "evidence_notes": [
+        "모델별 공식 PDP 재확인. 문열림각도/전방거리 추정금지"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100,
+        "top": 200
+      },
+      "support_height_mm": 850,
+      "support_source": "all-site-MWJ23E",
+      "motion_review_required": true
+    },
+    "MW22CAI": {
+      "kind": "microwave",
+      "sources": {
+        "location": "all-site-MW22CAI"
+      },
+      "evidence_notes": [
+        "모델별 공식 PDP 재확인. 문열림각도/전방거리 추정금지"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100,
+        "top": 200
+      },
+      "support_height_mm": 850,
+      "support_source": "all-site-MW22CAI",
+      "motion_review_required": true
+    },
+    "MW25S": {
+      "kind": "microwave",
+      "sources": {
+        "location": "all-site-MW25S"
+      },
+      "evidence_notes": [
+        "모델별 공식 PDP 재확인. 문열림각도/전방거리 추정금지"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100,
+        "top": 200
+      },
+      "support_height_mm": 850,
+      "support_source": "all-site-MW25S",
+      "motion_review_required": true
+    },
+    "MLJ39CW": {
+      "kind": "oven",
+      "sources": {
+        "location": "all-site-MLJ39CW"
+      },
+      "evidence_notes": [
+        "모델별 공식 PDP 재확인. 문열림각도/전방거리 추정금지"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100,
+        "top": 200
+      },
+      "support_height_mm": 850,
+      "support_source": "all-site-MLJ39CW",
+      "motion_review_required": true
+    },
+    "MWJ25P": {
+      "kind": "microwave",
+      "sources": {
+        "location": "all-site-MWJ25P"
+      },
+      "evidence_notes": [
+        "모델별 공식 PDP 재확인. 문열림각도/전방거리 추정금지"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100,
+        "top": 200
+      },
+      "support_height_mm": 850,
+      "support_source": "all-site-MWJ25P",
+      "motion_review_required": true
+    },
+    "MW22EA": {
+      "kind": "microwave",
+      "sources": {
+        "location": "all-site-MW22EA"
+      },
+      "evidence_notes": [
+        "모델별 공식 PDP 재확인. 문열림각도/전방거리 추정금지"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100,
+        "top": 200
+      },
+      "support_height_mm": 850,
+      "support_source": "all-site-MW22EA",
+      "motion_review_required": true
+    },
+    "MLJ32MRS": {
+      "kind": "oven",
+      "sources": {
+        "location": "all-site-MLJ32MRS"
+      },
+      "evidence_notes": [
+        "모델별 공식 PDP 재확인. 문열림각도/전방거리 추정금지"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100,
+        "top": 200
+      },
+      "support_height_mm": 850,
+      "support_source": "all-site-MLJ32MRS",
+      "motion_review_required": true
+    },
+    "MLJ32PRS": {
+      "kind": "oven",
+      "sources": {
+        "location": "all-site-MLJ32PRS"
+      },
+      "evidence_notes": [
+        "모델별 공식 PDP 재확인. 문열림각도/전방거리 추정금지"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100,
+        "top": 200
+      },
+      "support_height_mm": 850,
+      "support_source": "all-site-MLJ32PRS",
+      "motion_review_required": true
+    },
+    "MLJ32HRS": {
+      "kind": "oven",
+      "sources": {
+        "location": "all-site-MLJ32HRS"
+      },
+      "evidence_notes": [
+        "모델별 공식 PDP 재확인. 문열림각도/전방거리 추정금지"
+      ],
+      "clearance_mm": {
+        "side": 100,
+        "back": 100,
+        "top": 200
+      },
+      "support_height_mm": 850,
+      "support_source": "all-site-MLJ32HRS",
+      "motion_review_required": true
+    }
+  }
+}

@@ -1,4 +1,4 @@
-"""Owner-SKU site conditions layered on, never replacing, placement validation.
+"""Exact-SKU site conditions layered on, never replacing, placement validation.
 
 Inputs reuse install_answers[placement_id]: value/confirmed/verified_by.
 Geometry is in metres, source criteria and measurements in millimetres.
@@ -18,7 +18,11 @@ CONDITIONS = ROOT / "data/catalog/jiyeon_site_conditions.json"
 
 @lru_cache(maxsize=1)
 def load_site_conditions() -> dict:
-    return json.loads(CONDITIONS.read_text(encoding="utf-8"))
+    data = json.loads(CONDITIONS.read_text(encoding="utf-8"))
+    extra = json.loads((ROOT / "data/catalog/appliance_site_conditions.json").read_text(encoding="utf-8"))
+    data["sources"].update(extra["sources"])
+    data["models"].update(extra["models"])
+    return data
 
 
 @lru_cache(maxsize=1)
@@ -91,25 +95,44 @@ def evaluate_appliance_site(sku: str, *, base_m=None, clearance_mm: dict | None 
              method="derived_geometry" if geometry else "measurement", input_type="number", operator=">=")
 
     kind = profile["kind"]
-    if kind == "oven":
-        src = sources.get(profile.get("support_source"), {})
+    if kind in ("oven", "microwave", "appliance"):
+        src = sources.get(profile.get("support_source")) or source()
+        label = "오븐" if kind == "oven" else "전자레인지" if kind == "microwave" else "제품"
         actual = base_m * 1000 if _number(base_m) and base_m >= 0 else None
         # Current geometry cannot be replaced by an unrelated saved confirmation.
-        if actual is not None:
-            minimum("support_height", profile["support_height_mm"], "바닥부터 오븐 지지면까지 높이", actual=actual, geometry=True, src=src)
-        else:
-            minimum("support_height", profile["support_height_mm"], "바닥부터 오븐 지지면까지 높이", src=src)
-        gaps = _catalog().get(sku, {}).get("clearance_mm", {})
+        if "support_height_mm" in profile:
+            if actual is not None:
+                minimum("support_height", profile["support_height_mm"], f"바닥부터 {label} 지지면까지 높이", actual=actual, geometry=True, src=src)
+            else:
+                minimum("support_height", profile["support_height_mm"], f"바닥부터 {label} 지지면까지 높이", src=src)
+        gaps = profile.get("clearance_mm", _catalog().get(sku, {}).get("clearance_mm", {}))
         for side in ("left", "right", "back", "top"):
             required = gaps.get(side, gaps.get("side") if side in ("left", "right") else None)
             key = "ventilation_" + side
             if _number(required):
                 value = clearance_mm.get(side)
-                minimum(key, required, {"left":"오븐 왼쪽 방열 공간", "right":"오븐 오른쪽 방열 공간", "back":"오븐 뒤 방열 공간", "top":"오븐 위 방열 공간"}[side],
+                minimum(key, required, label + " " + {"left":"왼쪽 설치 여유", "right":"오른쪽 설치 여유", "back":"뒤 설치 여유", "top":"위 설치 여유"}[side],
                         actual=value, geometry=_number(value) and value >= 0, src=src)
             else:
                 emit(key, "pending", None, None, "이 모델의 방열 기준 확인 필요", src=src, method="official_review")
-        emit("door_path", "pending", None, None, "오븐 문·손잡이·트레이의 실제 개폐 경로 확인 필요", src=src, method="official_review", input_type=None)
+        if profile.get("motion_review_required", kind in ("oven", "microwave")):
+            angle = profile.get("required_door_open_deg")
+            note = f"{label} 문·손잡이·선반의 실제 개폐 경로 확인 필요"
+            if angle:
+                note += f" (공식 요구 개방 {angle:g}°; 화면 리그 각도로 충족 처리하지 않음)"
+            emit("door_path", "pending", None, angle, note, src=src, method="official_review", input_type=None)
+        guidance = profile.get("guidance", {})
+        wall_distance = guidance.get("wall_distance_mm", guidance.get("wall_furniture_distance_mm"))
+        if _number(wall_distance):
+            # 성능 권장거리는 충돌·제조사 필수 이격과 별개이며, 장과 벽의 구분도 보존한다.
+            emit("recommended_wall_distance", "pending", None, wall_distance,
+                 f"공기 흐름을 위한 벽 이격 {wall_distance:g} mm 권장 · 실제 흡입·토출 방향 확인", src=src, unit="mm", method="official_review", input_type=None)
+        if guidance.get("support") == "hard_level_floor":
+            status = "no_fit" if _number(base_m) and base_m > 1e-7 else "pending"
+            emit("floor_support", status, base_m, 0, "단단하고 평평한 바닥에 설치 · 탁자나 물건 위 설치 금지", src=src, method="derived_geometry", input_type=None)
+        if guidance.get("outlet_to_ceiling_distance_mm"):
+            emit("outlet_to_ceiling", "pending", None, guidance["outlet_to_ceiling_distance_mm"],
+                 "토출구부터 천장까지 1,000 mm 권장 · 토출구 높이와 조명·화재감지기 아래 설치 여부 확인", src=src, unit="mm", method="official_review", input_type=None)
     else:
         mode = facts.get("mode", "one_body" if kind == "wash_tower" else "standalone")
         if kind == "wash_tower" and mode != "one_body":

@@ -59,7 +59,7 @@ class ApplianceInstallMixin:
                      'kit': (answers.get('installation_kit') or {}).get('value') or upper.get('stack_kit')}
         prod = self.catalog.get(placement['sku'])
         gaps = self._gaps(room, p, prod, Pose(tuple(placement['center_xz']), placement.get('yaw_rad', 0)), ident,
-                          placement.get('base_m') or 0) if prod.category == 'oven' else {}
+                          placement.get('base_m') or 0)
         result = evaluate_appliance_site(prod.sku, base_m=placement.get('base_m'),
                     clearance_mm={k: v.get('mm') for k, v in gaps.items()}, answers=answers, facts=facts)
         return {**result, 'answers_current': all(k in answers for k in stored),
