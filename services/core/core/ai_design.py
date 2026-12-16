@@ -33,7 +33,7 @@ BUTTON_PHRASES = {say for _, choices in QUESTIONS.values() for _, say in choices
 class DesignRead(BaseModel):
     model_config = ConfigDict(extra="forbid")
     scope: Optional[Literal["kitchen", "wall"]] = Field(description="설계할 곳: 주방 전체 kitchen, 벽 한 면 wall. 말하지 않았으면 null")
-    categories: list[Literal["refrigerator", "kimchi_refrigerator", "dishwasher", "cooktop"]] = Field(
+    categories: list[str] = Field(
         description="새로 넣고 싶다고 한 가전 종류. 빼겠다·필요 없다·이미 있다고 한 것은 넣지 않는다")
     skus: list[str] = Field(description="고객이 적은 모델 번호 그대로. 적지 않았으면 빈 목록")
     construction: Optional[Literal["keep", "furniture", "utilities"]] = Field(
@@ -89,6 +89,10 @@ def _clean(read: DesignRead, text: str) -> dict:
             patch[key] = True
     if read.reset and RESET_WORDS.search(text):
         patch["reset"] = True
+    # 규칙이 잡은 스타일·부분 유지도 함께 전달한다. LLM이 일부 조건을 빠뜨려도 손실시키지 않는다.
+    for key in ("finish", "preserve_finishes"):
+        if rule_patch(text).get(key):
+            patch[key] = rule_patch(text)[key]
     return patch
 
 
@@ -114,7 +118,7 @@ def read_patch(text: str, asked: str | None = None, *, client=None) -> tuple[dic
         return rule_patch(t), "rules"
 
 
-def design_turn(text: str, draft: dict | None = None, *, client=None) -> dict:
+def design_turn(text: str, draft: dict | None = None, *, client=None, products=()) -> dict:
     """hauni_draft.read_design_turn과 같은 답 + engine(이 말을 무엇으로 읽었는지). 서비스 계층은 이 함수를 부른다."""
     how = []
 
@@ -122,5 +126,5 @@ def design_turn(text: str, draft: dict | None = None, *, client=None) -> dict:
         patch, engine = read_patch(said, asked, client=client)
         how.append(engine)
         return patch
-    out = read_design_turn(text, draft, reader=reader)
+    out = read_design_turn(text, draft, reader=reader, products=products)
     return {**out, "engine": how[0] if how else "rules"}  # 영역 흐름의 버튼은 reader를 부르지 않는다

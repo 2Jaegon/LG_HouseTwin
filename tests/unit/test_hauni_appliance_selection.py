@@ -86,7 +86,7 @@ def test_household_and_purchase_list_open_recommendations_in_spoken_order():
     assert p["categories"] == ["refrigerator", "cooktop", "dishwasher"]
     assert p.get("recommend") is True and not p.get("skus")
     assert got["ask"]["key"] == "appliance_selection"
-    assert "냉장고·인덕션·식기세척기" in got["message"]
+    assert "냉장고·인덕션·전기레인지·식기세척기" in got["message"]
     assert "가구원 2명" in got["message"]
 
 

@@ -9,12 +9,13 @@
 """
 from __future__ import annotations
 
-import itertools
 import math
 import re
 
-CATS = ("refrigerator", "kimchi_refrigerator", "dishwasher", "cooktop")
-CAT_KO = {"refrigerator": "냉장고", "kimchi_refrigerator": "김치냉장고", "dishwasher": "식기세척기", "cooktop": "인덕션"}
+from .ai_products import CATEGORY_KO
+from .catalog_query import category_metadata, query_products
+
+CAT_KO = CATEGORY_KO  # 공용 카탈로그 표시 이름. 하우니 전용 품목 목록을 두지 않는다.
 INSTALL_KO = {"built_in": "빌트인", "built_in_look": "빌트인 핏", "freestanding": "일반 설치"}
 TOP_N = 6
 CLOSING = "전원·급배수·방열·모델별 설치는 배치안에서 다시 검증해요"
@@ -116,113 +117,215 @@ def _score(p, f, cat, needs, people):
     return key, reasons, off_by
 
 
+def _quantity(needs, cat):
+    value = (needs.get("quantities") or {}).get(cat, 1)
+    return value if type(value) is int and 1 <= value <= 50 else 1
+
+
+def _dimension_review(p, limits):
+    """본체·필요 설치 공간·타공은 서로 대체하지 않는다. 모르는 설치 치수는 미확인으로 남긴다."""
+    checks, body_fit = [], True
+    for limit in limits:
+        kind, axis, cap = limit.get("kind"), limit.get("axis"), limit.get("max_mm")
+        if axis not in ("w", "h", "d") or not _pos(cap):
+            continue
+        source = p.product_dims_mm if kind == "body" else p.cutout_mm if kind == "cutout" else p.required_space_mm
+        measured = getattr(source, axis, None)
+        body = getattr(p.product_dims_mm, axis, None)
+        # 본체 자체가 설치 공간보다 크면 요구 설치자료가 없어도 불가능하다.
+        if kind != "cutout" and _pos(body) and body > cap:
+            return False, checks, False
+        if _pos(measured) and measured > cap:
+            return False, checks, body_fit
+        if not _pos(measured):
+            checks.append(f"{'타공' if kind == 'cutout' else '설치 공간' if kind == 'space' else '본체'} {axis} 치수 확인 필요")
+            if kind == "body":
+                body_fit = None
+    return True, checks, body_fit
+
+
+def _installation_checks(p):
+    checks = ["전원·고정·방열과 현장 설치면 확인 필요"]
+    if p.category in ("refrigerator", "kimchi_refrigerator", "freezer", "wine_cellar"):
+        checks.append("문·서랍 열림과 측판·상부 여유 확인 필요")
+    if p.category in ("dishwasher", "water_purifier", "washer", "washer_dryer", "wash_tower"):
+        checks.append("급수 연결과 필요한 배수·호스 경로 확인 필요")
+    if p.category == "cooktop" and p.install_type == "built_in":
+        checks.append("상판 타공·하부 이격·전원과 호환 후드 확인 필요")
+    return checks
+
+
 def _rank_category(products, cat, needs, people, available, side):
     budget, cap = needs.get("budget_krw"), (needs.get("caps") or {}).get(cat)
+    unit_cap, qty = (needs.get("unit_caps") or {}).get(cat), _quantity(needs, cat)
     each = budget and needs.get("budget_scope") != "total"
-    pool = [p for p in products if p.category == cat and not p.demo_only and p.on_sale]
-    stats = {"total": len(pool), "fit": 0, "budget": 0, "min_price": None}
+    pool = [p for p in products if p.category == cat and not p.demo_only]
+    stats = {"total": len(pool), "fit": 0, "budget": 0, "min_price": None, "dimensions": 0, "specs": 0, "unknown_price": 0}
     rows = []
     for p in pool:
-        fit = _fits(p, available, side)
+        fit = _fits(p, available, side) if available is not None else None
         if fit is False:
+            continue
+        limits = [*(needs.get("dimensions") or {}).get("*", []), *(needs.get("dimensions") or {}).get(cat, [])]
+        okay, dim_checks, body_fit = _dimension_review(p, limits)
+        if not okay:
+            stats["dimensions"] += 1
+            continue
+        f = facts(p)
+        prefs = needs.get("prefs") or {}
+        strict = prefs.get("strict") or []
+        failed = any(key in strict and prefs.get(key) is not None and (
+            (prefs[key] not in f["color_text"] if key == "color" else
+             f.get(key) is None or (f[key] < prefs[key] if key == "burners_min" else f[key] != prefs[key])))
+            for key in ("burners", "burners_min", "place_settings", "color")
+            if key not in ("burners", "burners_min") or cat == "cooktop")
+        if failed:
+            stats["specs"] += 1
             continue
         stats["fit"] += 1
         price = p.price_krw if _pos(p.price_krw) else None
+        line = price * qty if price is not None else None
         if price is not None:
-            stats["min_price"] = min(stats["min_price"] or price, price)
-        if budget and (price is None or each and price > budget) or cap and (price is None or price > cap):
+            stats["min_price"] = min(stats["min_price"] or line, line)
+        else:
+            stats["unknown_price"] += 1
+        if (budget and (price is None or each and line > budget)
+                or cap and (line is None or line > cap) or unit_cap and (price is None or price > unit_cap)):
             continue
         stats["budget"] += 1
-        f = facts(p)
         key, reasons, off_by = _score(p, f, cat, needs, people)
-        if fit is None:
+        if not all(_pos(getattr(p.product_dims_mm, axis)) for axis in "whd"):
+            body_fit = None
             reasons.append("치수 미공개 · 설치 확인 필요")
         else:
-            reasons.append(f"폭 {p.product_dims_mm.w:,.0f} mm{f' · 벽 유효 구간 {available:,.0f} mm 안' if available else ''}")
-        if cap and price:
-            reasons.append(f"{CAT_KO[cat]} 예산 {_man(cap)} 안")
-        elif each and price:
+            reasons.append(f"본체 {p.product_dims_mm.w:g} × {p.product_dims_mm.h:g} × {p.product_dims_mm.d:g} mm")
+        reasons.extend(dim_checks)
+        if cap and line:
+            reasons.append(f"{CAT_KO.get(cat,cat)} 예산 {_man(cap)} 안")
+        elif each and line:
             reasons.append(f"예산 {_man(budget)} 안")
         sort = needs.get("sort")
         price_key = price if price is not None else math.inf
-        head = [fit is None]
-        order = ([off_by, price_key] if sort == "price_asc" else [off_by, -(price or 0)] if sort == "price_desc" else []) + key + [price_key, p.sku]
-        rows.append({"sku": p.sku, "category": cat, "price_krw": price, "install": "check" if fit is None else "ok",
+        volume = math.prod(getattr(p.product_dims_mm, axis) for axis in "whd") if body_fit is not None else None
+        order = ([off_by, price_key] if sort == "price_asc" else [off_by, -(price or 0)] if sort == "price_desc" else
+                 [volume if volume is not None else math.inf] if sort == "size_asc" else
+                 [-(volume or 0)] if sort == "size_desc" else []) + key + [price_key, p.sku]
+        price_kind = str(p.options.get("price_kind") or "public") if price is not None else "unknown"
+        condition = p.options.get("price_condition") or p.options.get("discount_condition")
+        if condition:
+            reasons.append(f"가격 조건: {condition}")
+        rows.append({"sku": p.sku, "category": cat, "price_krw": price, "quantity": qty, "line_total_krw": line,
+                     "price_kind": price_kind, "price_condition": condition, "body_fit": body_fit, "install": "check",
+                     "installation_checks": _installation_checks(p),
+                     "capabilities": {"lookup": True, "model_3d": bool(p.model_3d), "purchase": p.on_sale,
+                         "auto_layout": cat in ("refrigerator", "kimchi_refrigerator", "dishwasher", "cooktop")},
                      "capacity_l": f["capacity_l"], "burners": f["burners"], "place_settings": f["place_settings"],
-                     "reasons": reasons, "_key": head + order, "_off": off_by})
+                     "reasons": reasons, "_key": [not p.on_sale] + order, "_off": off_by})
     rows.sort(key=lambda r: r["_key"])
     if needs.get("sort") in ("price_asc", "price_desc"):
         word, mixed, i = "낮은" if needs["sort"] == "price_asc" else "높은", any(r["_off"] for r in rows), 0
         for r in rows:
             if r["_off"]:
-                r["reasons"].insert(0, "말씀하신 조건과 달라 가격 순 뒤에 둠")
+                r["reasons"].insert(0, "말씀하신 선호와 달라 가격 순 뒤에 둠")
             elif r["price_krw"]:
                 i += 1
                 r["reasons"].insert(0, f"{'조건 맞는 모델 중 ' if mixed else ''}가격 {word} 순 {i}번째")
     return rows, stats
 
 
-def _empty(cat, stats, needs, available):
-    name = CAT_KO[cat]
+def _empty(cat, stats, needs, available, label=None):
+    name = label or CAT_KO.get(cat, cat)
     if not stats["total"]:
-        return {"why": f"지금 판매 중인 {name} 모델이 카탈로그에 없어요", "adjust": ["다른 품목을 먼저 살펴보세요"]}
+        return {"code": "unregistered", "why": f"등록된 {name} 모델이 없어요", "adjust": ["모델번호를 확인하거나 다른 품목을 골라 주세요"]}
     if not stats["fit"]:
-        wall = f" (벽 유효 구간 {available:,.0f} mm)" if available else ""
-        return {"why": f"선택한 주방{wall}에 들어가는 {name} 모델이 없어요",
-                "adjust": ["다른 벽 구간이나 영역을 골라 보세요", "벽 치수를 실측해 다시 확인해 보세요"]}
+        code = "dimensions" if stats["dimensions"] else "specs" if stats["specs"] else "space"
+        return {"code": code, "why": f"말씀하신 {'치수' if code == 'dimensions' else '사양' if code == 'specs' else '공간'} 안의 {name} 모델이 없어요",
+                "adjust": ["치수·사양 조건을 조정하거나 모델을 직접 비교해 주세요"]}
     low, cap = stats["min_price"], (needs.get("caps") or {}).get(cat)
-    raise_ = f"예산을 {_man(-(-low // 10_000) * 10_000)} 이상으로 올려 보세요" if low else "예산을 올려 보세요"
-    tail = f" (가장 낮은 모델 {_won(low)})" if low else ""
-    if cap and (low is None or low > cap):
-        return {"why": f"{name} 예산 {_man(cap)} 안의 모델이 없어요{tail}", "adjust": [raise_.replace("예산을", f"{name} 예산을")]}
-    return {"why": f"예산 {_man(needs.get('budget_krw'))} 안의 {name} 모델이 없어요{tail}",
-            "adjust": [raise_, "합산 예산이면 '합쳐서'라고 말해 주세요"]}
+    budget = cap or needs.get("budget_krw") or (needs.get("unit_caps") or {}).get(cat)
+    if low is None:
+        return {"code": "price_unknown", "why": f"{name} 가격이 미확인이라 예산을 확인할 수 없어요", "adjust": ["가격을 확인하거나 예산 제한을 풀어 제품 정보를 보세요"]}
+    tail = f" (가장 낮은 모델 {_won(low)})"
+    return {"code": "budget", "why": f"{name} 예산 {_man(budget)} 안의 모델이 없어요{tail}" if budget else f"조건에 맞는 {name} 모델이 없어요",
+            "adjust": [f"{name} 예산을 {_man(low)} 이상으로 검토해 주세요"],
+            "deficit_krw": max(0, low - budget) if budget else None}
 
 
 def _combo(lists, budget):
-    """합산 예산 안에서 품목별 순위 합이 가장 작은 조합 (같으면 싼 쪽). 없으면 None."""
-    best = None
-    for combo in itertools.product(*[list(enumerate(rows[:TOP_N])) for rows in lists]):
-        total = sum(r["price_krw"] or 0 for _, r in combo)
-        if total > budget:
-            continue
-        key = (sum(i for i, _ in combo), total)
-        if best is None or key < best[0]:
-            best = (key, [r for _, r in combo])
-    return best[1] if best else None
+    """품목별 수량을 곱한 합산 예산. 각 순위 합에서 최소비용만 남기는 정확한 동적 계산."""
+    states = {0: (0, [])}
+    for rows in lists:
+        next_states = {}
+        for rank_sum, (cost, picked) in states.items():
+            for i, row in enumerate(rows):
+                price = row.get("line_total_krw")
+                if price is None or cost + price > budget:
+                    continue
+                rank = rank_sum + i
+                if rank not in next_states or cost + price < next_states[rank][0]:
+                    next_states[rank] = (cost + price, [*picked, row])
+        states = next_states
+        if not states:
+            return None
+    return states[min(states)][1] if states else None
 
 
 def rank_appliances(products, context, walls, needs=None) -> dict:
-    """→ {groups: [{category, requested, owned, skus, empty}], rows: {sku: row}, budget_question}. 저장·선택은 하지 않는다."""
-    needs = dict(needs or {})
-    wanted = [c for c in needs.get("wanted") or [] if c in CATS]
-    owned = [c for c in needs.get("owned") or [] if c in CATS and c not in wanted]
+    """전체 카탈로그 조회·추천. 설치 적합 판정이나 저장·선택을 하지 않는다."""
+    products, needs = list(products), dict(needs or {})
+    metadata = category_metadata(products)
+    ids = [m["id"] for m in metadata]
+    labels = {m["id"]: m["label"] for m in metadata}
+    wanted = list(dict.fromkeys(needs.get("wanted") or []))
+    if query := needs.get("query"):
+        products = query_products(products, query=query, global_model_query=True)
+        wanted = list(dict.fromkeys(p.category for p in products)) or wanted
+    excluded = needs.get("excluded") or []
+    wanted = [c for c in wanted if c not in excluded]
+    owned = [c for c in needs.get("owned") or [] if c not in wanted]
+    cats = list(dict.fromkeys([*wanted, *[c for c in ids if c not in wanted]]))
     widths = [b - a for w in walls for a, b in w.get("ranges_mm", [])]
     available = max(widths, default=None)
     kitchen = context.get("kitchen") or {}
-    side = min(kitchen.get("width_mm") or math.inf, kitchen.get("depth_mm") or math.inf)
+    side = min(kitchen.get("width_mm") or math.inf, kitchen.get("depth_mm") or math.inf) if walls else math.inf
     people = (context.get("household") or {}).get("minimum_people")
-    ranked = {c: _rank_category(products, c, needs, people, available, side) for c in CATS}
+    ranked = {c: _rank_category(products, c, needs if c in wanted or not wanted else {}, people, available, side) for c in cats}
     budget, scope = needs.get("budget_krw"), needs.get("budget_scope")
-    question = None
-    if budget and len(wanted) > 1:
-        loose = {c: _rank_category(products, c, {**needs, "budget_scope": "total"}, people, available, side)[0] for c in wanted}
-        combo = _combo([loose[c] for c in wanted], budget)
-        if scope == "total":
-            for c, pick in zip(wanted, combo or []):
-                rows = [pick, *[r for r in loose[c] if r["sku"] != pick["sku"]]]
-                pick["reasons"].insert(0, f"합계 {_won(sum(r['price_krw'] or 0 for r in combo))} · 합산 예산 {_man(budget)} 안 조합")
+    question, combination = None, None
+    requested_lists = [ranked[c][0] for c in wanted]
+    combo = _combo(requested_lists, budget) if budget and requested_lists else None
+    if budget and wanted and scope == "total":
+        if combo:
+            total = sum(r["line_total_krw"] for r in combo)
+            for c, pick in zip(wanted, combo):
+                other_min = sum(min((r["line_total_krw"] for r in ranked[other][0] if r["line_total_krw"] is not None), default=math.inf)
+                                for other in wanted if other != c)
+                eligible = [r for r in ranked[c][0] if r["line_total_krw"] is not None and r["line_total_krw"] + other_min <= budget]
+                rows = [pick, *[r for r in eligible if r["sku"] != pick["sku"]]]
+                pick["reasons"].insert(0, f"合계 {_won(total)} · 합산 예산 {_man(budget)} 안 조합".replace("合", "합"))
                 ranked[c] = (rows, ranked[c][1])
-            if combo is None:
-                for c in wanted:
-                    ranked[c] = ([], {**ranked[c][1], "budget": 0})
-        elif scope is None:
-            each_tops = [ranked[c][0][0]["sku"] if ranked[c][0] else None for c in wanted]
-            total_tops = [r["sku"] for r in combo] if combo else [None] * len(wanted)
-            if each_tops != total_tops:
-                question = {"budget_krw": budget, "each": each_tops, "total": total_tops}
+        else:
+            known = [ranked[c][1]["min_price"] for c in wanted]
+            minimum = sum(known) if all(p is not None for p in known) else None
+            combination = {"items": [], "total_krw": None, "remaining_krw": None,
+                           "deficit_krw": max(0, minimum - budget) if minimum is not None else None,
+                           "minimum_total_krw": minimum, "price_complete": minimum is not None}
+            for c in wanted:
+                ranked[c] = ([], {**ranked[c][1], "budget": 0})
+    elif budget and len(wanted) > 1 and scope is None:
+        total_tops = [r["sku"] for r in combo] if combo else [None] * len(wanted)
+        each_tops = [ranked[c][0][0]["sku"] if ranked[c][0] else None for c in wanted]
+        if each_tops != total_tops:
+            question = {"budget_krw": budget, "each": each_tops, "total": total_tops}
+    if combination is None:
+        top_rows = [ranked[c][0][0] for c in wanted if ranked[c][0]]
+        complete = bool(wanted) and len(top_rows) == len(wanted) and all(r["line_total_krw"] is not None for r in top_rows)
+        total = sum(r["line_total_krw"] for r in top_rows) if complete else None
+        combination = {"items": [{k: r[k] for k in ("sku", "category", "quantity", "price_krw", "line_total_krw", "price_kind", "price_condition")} for r in top_rows],
+                       "total_krw": total, "remaining_krw": budget - total if total is not None and budget and scope == "total" else None,
+                       "deficit_krw": None, "price_complete": complete}
     rows, groups = {}, []
-    for c in [*wanted, *[c for c in CATS if c not in wanted]]:
+    for c in cats:
         found, stats = ranked[c]
         found = found[:TOP_N]
         for i, r in enumerate(found, 1):
@@ -230,7 +333,7 @@ def rank_appliances(products, context, walls, needs=None) -> dict:
             r["rank"] = i
             r["reasons"] = [*r["reasons"], CLOSING]
             rows[r["sku"]] = r
-        groups.append({"category": c, "label": CAT_KO[c], "requested": c in wanted, "owned": c in owned,
+        groups.append({"category": c, "label": labels.get(c, CAT_KO.get(c, c)), "requested": c in wanted, "owned": c in owned,
                        "skus": [r["sku"] for r in found],
-                       "empty": None if found else _empty(c, stats, needs, available)})
-    return {"groups": groups, "rows": rows, "budget_question": question}
+                       "empty": None if found else _empty(c, stats, needs, available, labels.get(c))})
+    return {"groups": groups, "rows": rows, "budget_question": question, "combination": combination}
