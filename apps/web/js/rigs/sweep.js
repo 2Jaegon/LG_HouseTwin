@@ -15,6 +15,7 @@ const unavailable = (part, reason) => ({ id: part.id, kind: part.kind, max: part
   complete: false, reason, mesh_count: 0, first_collision: null,
   preview_limit: { value: null, unit: part.kind === "door" ? "deg" : "fraction" } });
 const boxOf = p => p.box.clone().applyMatrix4(p.node.matrixWorld);
+const validBox = box => box?.isBox3 && !box.isEmpty() && [...box.min.toArray(), ...box.max.toArray()].every(Number.isFinite);
 const changed = (a, b) => a.elements.some((v, i) => Math.abs(v - b.elements[i]) > 1e-9);
 const overlap = (a, b) => ["x", "y", "z"].every(k => a.max[k] > b.min[k] + EPS && b.max[k] > a.min[k] + EPS);
 
@@ -22,10 +23,13 @@ const overlap = (a, b) => ["x", "y", "z"].every(k => a.max[k] > b.min[k] + EPS &
 function obstacleBoxes(rows) {
   const out = [];
   for (const row of rows || []) {
-    if (row?.box?.isBox3 && !row.box.isEmpty()) out.push({ id: row.id, mesh: row.mesh || null, box: row.box.clone() });
+    if (validBox(row?.box)) out.push({ id: row.id, mesh: row.mesh || null, box: row.box.clone() });
     else if (row?.root?.isObject3D) {
-      for (const p of allMeshBoxes(row.root)) if (!p.box.isEmpty())
-        out.push({ id: row.id, mesh: p.node.name, box: boxOf(p) });
+      for (const p of allMeshBoxes(row.root)) if (!p.box.isEmpty()) {
+        const box = boxOf(p);
+        if (!validBox(box)) throw new Error("invalid_obstacle");
+        out.push({ id: row.id, mesh: p.node.name, box });
+      }
     } else throw new Error("invalid_obstacle");
   }
   return out;
@@ -45,7 +49,7 @@ function materialClone(root) {
  * worldMatrix는 그 제품 루트의 실제 세계 변환(m, Y-up). 반환값으로 문 상태를 자동 제한하지 않는다.
  */
 export function inspectRigSweep({ template, spec, makeController, parts = rigParts(spec), obstacles = [], worldMatrix,
-  partIds = null, stepDeg = 3, stepMm = 5, maxSamples = 2049 } = {}) {
+  partIds = null, stepDeg = 3, stepMm = 5, maxSamples = 4097 } = {}) {
   const result = resultBase();
   const chosen = parts.filter(p => !partIds || partIds.includes(p.id));
   if (!template?.isObject3D || typeof makeController !== "function")
@@ -153,7 +157,13 @@ export function inspectRigSweep({ template, spec, makeController, parts = rigPar
     result.reason = e.message;
     if (!result.parts.length) result.parts = chosen.map(p => unavailable(p, e.message));
   } finally {
-    try { controller?.dispose?.(); } finally { disposeMaterials(); }
+    let failed = false;
+    try { controller?.dispose?.(); } catch { failed = true; }
+    try { disposeMaterials(); } catch { failed = true; }
+    if (failed) {
+      result.reason = "cleanup_failed";
+      for (const part of result.parts) { part.complete = false; part.reason = "cleanup_failed"; part.preview_limit.value = null; }
+    }
   }
   return result;
 }
