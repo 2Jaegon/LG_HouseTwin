@@ -646,7 +646,7 @@ html body .onb:not(.comparison-brief) .onb-card { border: 1px solid var(--line);
   }
   .studio.app:not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .canvas > .sim-switches .simsw { padding: 0 10px; gap: 0; }
   .studio.app:not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .canvas > .sim-switches .sw-track { display: none; }
-  .studio.app:not(.hd-on):not(.run-on):not(.walking) .fit-badge { top: 60px; }
+  .studio.app:not(.hd-on):not(.run-on):not(.walking) .fit-badge { top: 60px; bottom: auto; } /* studio.css의 bottom: 64px와 같이 걸리면 판정 줄이 위아래로 늘어난다 */
   /* 하우니 동그라미: 띠 아래 오른쪽 (예전 자리는 띠와 겹친다) */
   .studio.app:not(.hd-on):not(.run-on):not(.walking) .bot:not(.open) { top: calc(var(--topbar) + 110px + 52px + 8px); right: 8px; }
   .studio.app.walking:not(.hd-on):not(.run-on) .bot:not(.open) { top: calc(var(--topbar) + 110px + 8px); right: 8px; }
