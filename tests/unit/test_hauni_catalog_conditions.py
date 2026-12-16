@@ -251,3 +251,10 @@ def test_existing_room_tv_unit_flow_is_not_changed_into_television_shopping():
     out=read_design_turn('TV장을 추가할게요',d)
     assert out['patch']['interests']==['tv_storage']
     assert not out['patch'].get('needs')
+
+
+def test_total_budget_failure_does_not_claim_individually_affordable_item_is_over_budget():
+    out=rank_appliances([product('D1','dryer',700_000),product('A1','air_purifier',900_000)],{},[],
+        {'wanted':['dryer','air_purifier'],'budget_krw':1_500_000,'budget_scope':'total'})
+    assert out['combination']['deficit_krw']==100_000
+    assert all(g['empty']['code']=='total_budget' for g in out['groups'] if g['requested'])
