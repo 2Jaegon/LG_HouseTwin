@@ -96,3 +96,19 @@ test("공유기는 누르기만으로 들지 않고, 누른 채 끌면 잡혀 �
   const viewer = fs.readFileSync(new URL('../../apps/web/js/viewer.js', import.meta.url), 'utf8');
   assert.match(viewer, /hit\?\.type === "router"\) && handlers\.canGrab\?\.\(hit\)/);
 });
+
+// 지예 (12-16, 집도면+스캔): 벽 고치기·벽 수정하기에서 여전히 문·창이 골라지는 것 같았다.
+// 평면도에서 그려진 문짝·여는 호를 눌러도 그 문의 벽, 벽 카드 단면의 문·창은 눌리는 것처럼 보이지 않게
+const css = (f) => fs.readFileSync(new URL(`../../apps/web/${f}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+
+test("벽을 고르는 동안 평면도의 문짝·여는 호 안을 눌러도 문 묶음(data-op)으로 잡혀 그 벽이 된다", () => {
+  assert.match(src, /svg\.classList\.toggle\("wall-pick", !!\(wallMove \|\| wallPicking\)\)/);
+  assert.match(css('style.css'), /\.plan\.wall-pick \[data-op\] \.swing \{[^}]*pointer-events: all/);
+});
+
+test("벽 카드 단면의 문·창은 그림만: 손가락 모양·올렸을 때 색이 없다", () => {
+  const s = css('studio.css');
+  assert.match(s, /\.ws-svg \.ws-op \{[^}]*pointer-events: none/);
+  assert.doesNotMatch(s, /\.ws-svg \.ws-op \{[^}]*cursor: pointer/);
+  assert.doesNotMatch(s, /\.ws-svg \.ws-op:hover/);
+});

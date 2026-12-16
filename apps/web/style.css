@@ -274,6 +274,7 @@ button.sw.on { box-shadow: 0 0 0 2px var(--sheet), 0 0 0 4px var(--ink); }
 .plan .door, .plan .window { stroke: #fdfbf8; stroke-linecap: butt; cursor: pointer; }
 .plan .glass { stroke: #8fa9b8; stroke-width: 1.5px; vector-effect: non-scaling-stroke; pointer-events: none; }
 .plan .swing { fill: none; stroke: #a39a8d; stroke-width: 1px; vector-effect: non-scaling-stroke; pointer-events: none; }
+.plan.wall-pick [data-op] .swing { pointer-events: all; } /* 벽 고르기 중: 문짝·여는 호 부채꼴 안을 눌러도 그 문(→ 그 벽) */
 .plan [data-op].sel :is(.door, .window) { stroke: var(--lg-soft); }
 .plan [data-op].sel :is(.glass, .swing) { stroke: var(--lg); stroke-width: 2.5px; }
 /* 가구 기호: 흰 바탕에 가는 선, 쿠션·상판 같은 덩어리만 살짝 진하게 */
