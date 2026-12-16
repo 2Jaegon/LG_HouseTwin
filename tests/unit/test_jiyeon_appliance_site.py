@@ -161,3 +161,9 @@ def test_existing_site_check_format_and_questions_are_compatible():
     assert any(q["type"]=="water" for q in questions)
     assert any(q["type"]=="laundry_tap_case" and q["options"] for q in questions)
     assert module.appliance_site_questions("MW23FDI")==[]
+
+
+def test_customer_tap_case_exposes_measurement_questions_without_becoming_confirmed():
+    result = evaluate('W2421EEAMR', answers={'laundry_tap_case':answer('rear', verified_by='customer')})
+    assert check(result,'laundry_tap_case')['status'] == 'pending'
+    assert any(q['type']=='laundry_tap_left' and q['input_type']=='number' for q in result['questions'])
