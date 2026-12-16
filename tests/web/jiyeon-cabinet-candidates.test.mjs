@@ -61,6 +61,6 @@ test('가전을 빼면 예전 장 검토 없이 본체 배너로 돌아온다',(
 test('실제 선택 배너가 장 내부 설치 검토와 그 이유를 함께 표시한다',()=>{
   const source=fs.readFileSync(new URL('../../apps/web/js/remodel.js',import.meta.url),'utf8');
   const block=source.slice(source.indexOf('renderAct = () => {'),source.indexOf('// 인덕션은 자리가 맞아도'));
-  assert.match(block,/cabinetBadgeReview\(x, shownVerdict\(x.verdict, x.reasons\)\)/);
-  assert.match(block,/fitBadge.title = review.summary \|\| why/);
+  assert.ok(block.includes('cabinetBadgeReview(x, shownVerdict(x.verdict, x.reasons))'),'중앙 배너도 내부 설치 판정을 읽어야 한다');
+  assert.ok(block.includes('fitBadge.title = review.summary || why'),'장 내부 부족 사유를 배너에 보존해야 한다');
 });

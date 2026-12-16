@@ -10,7 +10,7 @@ import { setCabinetKinds } from "./cabinet3d.js";
 import { addonPanelHtml } from "./cabaddons.js";
 import { doorPanelHtml, wireDoorPanel } from "./doorpanel.js";
 import { doorSupport } from "./rigs/parts.js";
-import { CAB_PREFIX, cabKindOf, cabinetCandidates, cabPanelHtml, doorReport, islandPassage, kitchenLibHtml, wireCabPanel } from "./kitchen.js";
+import { CAB_PREFIX, cabKindOf, cabinetCandidates, cabinetBadgeReview, cabPanelHtml, doorReport, islandPassage, kitchenLibHtml, wireCabPanel } from "./kitchen.js";
 import { capturePanelState, restorePanelState } from "./panelstate.js";
 import { cartRows } from "./cart.js";
 import { libraryTabsHtml, catalogDesignEntryHtml, arrangeCatalogSections, libraryLocation, BUILTIN_GROUPS, FURNITURE_GROUPS, isVerifiedBuiltin, decorLibraryGroup } from "./catalogsections.js";
@@ -4241,7 +4241,8 @@ export async function customer(pid) {
     fitBadge.hidden = !x || walking;
     if (x) {
       // 안 들어가거나 현장 점검이 필요하면 이유와 해결 안내까지 한 줄로 보여 준다
-      const sv = shownVerdict(x.verdict, x.reasons);
+      const review = cabinetBadgeReview(x, shownVerdict(x.verdict, x.reasons));
+      const sv = review.verdict;
       const r = sv === "no_fit"
         ? badReasons(x)[0]
         : (sv === "conditional" ? (x.reasons || []).find((q) => q.verdict === "conditional" && !SOFT_FIT_NOTES.has(q.code)) : null);
@@ -4250,7 +4251,7 @@ export async function customer(pid) {
       const blocksDoor = r?.code === "door_blocked";
       const head = x.sku === DOOR_SKU && !r ? "문이 잘 열려요" : doorShut ? "문이 안 열려요" : blocksDoor ? DOOR_SHUT : BADGE[sv] || BADGE.unknown;
       const why = doorShut ? "앞에 문짝만큼 비워 주세요. R로 돌리면 반대쪽으로 열려요" : blocksDoor ? FIX.door_blocked : r ? `${r.label} · ${FIX[r.code] || "다른 자리로 옮겨 보세요"}` : "";
-      fitBadge.innerHTML = `<b>${esc(head)}</b>`; fitBadge.title = why;
+      fitBadge.innerHTML = `<b>${esc(head)}</b>`; fitBadge.title = review.summary || why;
       const open = sv === "fit" && x.sku !== DOOR_SKU ? clearanceOpen(x.reasons) : null; // 이격 자료 없음: 초록 '가능' 대신 확인 필요
       if (open) {
         fitBadge.className = "fit-badge v-conditional";

@@ -8,6 +8,14 @@ import { cabinetSection } from "./catalogsections.js";
 
 export const CAB_PREFIX = "decor:cab_";
 export const cabKindOf = (sku) => (typeof sku === "string" && sku.startsWith(CAB_PREFIX) ? sku.slice(CAB_PREFIX.length) : null);
+// 장 본체가 바닥에 들어가도 내부 가전의 설치 불가·미확인을 초록 배너로 덮지 않는다.
+export function cabinetBadgeReview(placement, bodyVerdict) {
+  const order = {fit:0, conditional:1, unknown:2, no_fit:3}, check = placement?.cab_check;
+  const result = {verdict:bodyVerdict, summary:null};
+  if (!placement?.cab || !check || !(check.verdict in order)) return result;
+  return order[check.verdict] > order[bodyVerdict]
+    ? {verdict:check.verdict, summary:check.summary || null} : result;
+}
 // 기존 장 검토에서는 일반 냉장고도 비교한다. 새 장의 빌트인 분류는 유지한다.
 export function cabinetCandidates(catalog, hosts, mode, ruleSkus) {
   return catalog.filter(p => hosts.includes(p.category)
