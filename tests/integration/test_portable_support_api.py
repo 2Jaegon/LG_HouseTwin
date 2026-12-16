@@ -3,8 +3,6 @@ import importlib.util
 import math
 from pathlib import Path
 
-import pytest
-
 _spec = importlib.util.spec_from_file_location("portable_catalog_fixture", Path(__file__).with_name("test_catalog_strict.py"))
 _module = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_module)
@@ -43,6 +41,11 @@ def test_portable_table_preview_apply_reload_has_no_cutout_or_automatic_cabinet(
     assert [p["sku"] for p in scene["placements"]] == ["decor:table", "HEI1V9E"]
     assert x["placement_id"] not in scene.get("cooktops", {})
     assert next(p for p in scene["placements"] if p["sku"] == "HEI1V9E")["base_m"] == .85
+    checks = c.get(f"/api/projects/{pid}/install-check").json()
+    item = next(i for i in checks["items"] if i["placement_id"] == x["placement_id"])
+    types = {i["type"] for i in item["feasibility"]["checks"]}
+    assert not ({"cutout", "installation_kit"} & types)
+    assert "portable_support_unverified" in types and "outlet_capacity" in types
 
 
 def test_portable_floor_commit_is_blocked_without_adding_cabinet(env):

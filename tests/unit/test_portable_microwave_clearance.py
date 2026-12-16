@@ -5,6 +5,7 @@ from pathlib import Path
 
 from core.models import BBox, Product, Room, RoomObject, ScannedDims, Wall
 from recommender.fit import FitConfig, Verdict, front_space
+from recommender.feasibility import assess
 from recommender.pose import Pose, can_sit, check_pose, needs_counter
 
 
@@ -72,3 +73,26 @@ def test_microwave_front_obstacle_below_support_does_not_block_door():
 def test_builtin_microwave_does_not_inherit_freestanding_assumption():
     p = product("MW23FDI").model_copy(update={"install_type": "built_in"})
     assert front_space(p, FitConfig()) == (None, False)
+
+
+def test_portable_questions_skip_generic_cutout_and_builtin_kit_but_keep_power_unknown():
+    out = assess({"verdict": "conditional", "reasons": []}, product("HEI1V9E"), {"checks": []})
+    checks = {x["type"]: x for x in out["checks"]}
+    assert not ({"cutout", "installation_kit"} & checks.keys())
+    assert checks["outlet_capacity"]["status"] == "pending"
+    assert checks["official_criteria"]["status"] == "pending"
+    assert out["final_approval"] is False
+
+
+def test_builtin_still_has_cutout_and_kit_questions():
+    out = assess({"verdict": "conditional", "reasons": []}, product("BEI3ANBLE"), {"checks": []})
+    assert {"cutout", "installation_kit"} <= {x["type"] for x in out["checks"]}
+
+
+def test_exact_model_rule_is_not_erased_by_portable_generic_question_filter():
+    p = product("HEI1V9E")
+    rule = {"sku": p.sku, "type": "installation_kit", "label": "정확 모델의 부속품 확인", "required": True,
+            "value": None, "unit": None, "method": "technician", "source_url": "https://www.lge.co.kr/example",
+            "source_checked_at": "2026-12-16", "install_types": ["freestanding"], "exception": None}
+    out = assess({"verdict": "conditional", "reasons": []}, p, {"checks": []}, conditions=[rule])
+    assert next(x for x in out["checks"] if x["type"] == "installation_kit")["status"] == "pending"
