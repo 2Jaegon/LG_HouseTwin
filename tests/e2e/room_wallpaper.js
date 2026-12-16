@@ -70,7 +70,8 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
   await page.waitForTimeout(6000);
   const tones = await page.evaluate(() => {
     const out = {};
-    document.getElementById("viewer").viewer._scene?.traverse?.((o) => {
+    const v = document.getElementById("viewer").viewer;
+    (v._scene || v.scene)?.traverse?.((o) => {
       if (!o.isMesh || !["wall", "beam"].includes(o.userData?.kind)) return;
       const ms = Array.isArray(o.material) ? o.material : [o.material], used = o.geometry.groups?.length && Array.isArray(o.material) ? o.geometry.groups.map((g) => g.materialIndex) : [0];
       for (const i of used) (out[ms[i].color.getHexString()] ||= []).push(o.name);
