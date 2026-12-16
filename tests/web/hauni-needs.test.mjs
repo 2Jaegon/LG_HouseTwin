@@ -36,7 +36,7 @@ test('대화 답이 늦게 와도 그 사이 왼쪽에서 바꾼 품목 조건�
 
 test('추천 요청과 다시 읽기 기준에 같은 needs가 들어간다',()=>{
   const f=fresh();f.scope='kitchen';const before=recommendationKey(f,{people_count:2});
-  f.needs=needs;assert.deepEqual(recommendationRequest(f).needs,needs);assert.notEqual(recommendationKey(f,{people_count:2}),before);
+  f.needs=needs;assert.deepEqual(recommendationRequest(f).needs,{...needs,caps:{}});assert.notEqual(recommendationKey(f,{people_count:2}),before);
 });
 
 test('요청한 품목별 1순위를 말한 순서대로 위에 모으고 미요청 품목은 다른 가전 보기에 접는다',async()=>{
@@ -62,4 +62,10 @@ test('후보가 없는 요청 품목은 그 자리에 이유와 조정할 조건
 test('추천 기준에는 실제 가구원 수가 보인다',()=>{
   assert.equal(householdText({people_count:4,minimum_people:4,label:'4인 이상',confirmed_count:true}),'가구원 수 4명');
   assert.equal(householdText({label:'unknown',confirmed_count:false}),'가구원 수 모름');
+});
+
+test('품목 하나에 건 예산(caps)도 패널 상태·추천 요청·하우니 요약에 그대로 간다',()=>{
+  const f=fresh();const caps={dishwasher:500000};
+  draft.applyPatch(f,{needs:{...needs,caps}},f.draftRev,h);
+  assert.deepEqual(f.needs.caps,caps);assert.deepEqual(recommendationRequest(f).needs.caps,caps);assert.deepEqual(draft.designSummary(f).needs.caps,caps);
 });

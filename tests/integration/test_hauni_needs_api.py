@@ -83,3 +83,15 @@ def test_ambiguous_budget_over_several_items_is_asked_only_when_results_differ(e
     d2 = say(c, pid, zone, "합쳐서 200만 원이야", d["patch"]["needs"])
     assert d2["patch"]["needs"]["budget_scope"] == "total"
     assert sum(p["price_krw"] or 0 for p in d2["picks"]) <= 2_000_000
+
+
+def test_item_budget_goes_through_the_api_and_keeps_other_items(env):
+    svc, c, pid, zone = env
+    d = say(c, pid, zone, "인덕션이랑 식기세척기 볼래")
+    d2 = say(c, pid, zone, "식기세척기는 10만 원 안에서 보여줘", d["patch"]["needs"])
+    needs = d2["patch"]["needs"]
+    assert needs["caps"] == {"dishwasher": 100_000} and needs["wanted"] == ["cooktop", "dishwasher"]
+    got = panel(c, pid, zone, needs)
+    cook, dish = [g for g in got["groups"] if g["requested"]]
+    assert cook["skus"] and dish["skus"] == [] and "식기세척기 예산 10만 원" in dish["empty"]["why"]
+    assert "식기세척기 예산 10만 원" in d2["message"]

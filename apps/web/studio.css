@@ -2375,6 +2375,7 @@ button[aria-busy="true"]::after { content: ""; display: inline-block; width: .85
 .hd-top > ul { gap: 10px; }
 .hd-top li.hd-group { display: block; }
 .hd-top li.hd-group > ul { margin: 0; }
+.hd-rec button.link { border: 0; background: none; padding: 4px 0; min-height: 32px; border-radius: 0; text-align: left; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .hd-cat { font-style: normal; font-size: 12px; font-weight: 600; color: var(--graphite); }
 .hd-why { line-height: 1.4; }
 .hd-empty b { font-weight: 500; font-size: 13px; }

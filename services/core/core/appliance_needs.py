@@ -41,6 +41,8 @@ _PARENTS = re.compile(r"부모님")
 _ELDER = re.compile(r"어머니|아버지|엄마|아빠|할머니|할아버지|장모님|장인어른|시어머니|시아버지")
 _ALONE = re.compile(r"혼자|자취|1인\s*가구")
 
+# 덧붙이는 말: "식기세척기도", "같이", "추가로", "더 볼래". 없이 품목을 둘 이상 말하면 목록을 새로 말한 것으로 본다
+_ADD = re.compile(r"(?:기|고|션|판|롭|셀러|기기)도\b|도\s*(?:같이|함께|볼|보여|추천|살|사)|같이|함께|추가|\b더\s")
 _EACH = re.compile(r"각각|하나당|개당|대당|품목\s*(?:마다|별)|마다|씩")
 _SUM = re.compile(r"합쳐|합계|합해|총\s*(?:예산|금액|\d)|통틀어|(?:다|모두|전부)\s*(?:해서|합)|전체\s*(?:예산|금액|합)")
 _CHEAP = re.compile(r"저렴|싼\s*(?:거|걸|순|것|모델)|싸게|가격\s*(?:이|을)?\s*낮|가성비")
@@ -114,8 +116,13 @@ def read_needs(text: str) -> dict:
         out["people_count"] = people
     if focus:
         out["focus"] = focus
+    if _ADD.search(t):
+        out["add"] = True
     budget = _budget(t)
-    if budget:
+    one = buy[0] if len(buy) == 1 and not drop else None
+    if budget and one and not (_SUM.search(t) or _EACH.search(t)):  # "식기세척기는 50만 원 안에서": 그 품목에만
+        out["caps"] = {one: budget}
+    elif budget:
         out["budget_krw"] = budget
         out["budget_scope"] = None
     if _EACH.search(t):
@@ -146,7 +153,8 @@ def merge_needs(prev: dict | None, read: dict) -> dict:
     """앞 상태 + 이번 말 → 새 상태. 말한 것만 바꾼다. 품목 순서는 처음 말한 순서, '부터'라고 하면 그 품목이 맨 앞."""
     p = prev or {}
     drop, buy = read.get("drop") or [], read.get("buy") or []
-    wanted = [c for c in p.get("wanted") or [] if c not in drop]
+    keep = [] if len(buy) >= 2 and not read.get("add") else p.get("wanted") or []  # 품목을 다시 다 말하면 그 순서가 새 목록
+    wanted = [c for c in keep if c not in drop]
     wanted += [c for c in buy if c not in wanted]
     focus = read.get("focus")
     if focus in wanted:
@@ -154,7 +162,8 @@ def merge_needs(prev: dict | None, read: dict) -> dict:
     owned = [c for c in p.get("owned") or [] if c not in buy]
     owned += [c for c in drop if c not in owned]
     state = {"wanted": wanted, "owned": owned, "budget_krw": p.get("budget_krw"), "budget_scope": p.get("budget_scope"),
-             "sort": read.get("sort") or p.get("sort"), "prefs": {**(p.get("prefs") or {}), **(read.get("prefs") or {})}}
+             "sort": read.get("sort") or p.get("sort"), "prefs": {**(p.get("prefs") or {}), **(read.get("prefs") or {})},
+             "caps": {**(p.get("caps") or {}), **(read.get("caps") or {})}}
     if read.get("budget_krw"):
         state["budget_krw"], state["budget_scope"] = read["budget_krw"], read.get("budget_scope")
     elif read.get("budget_scope"):

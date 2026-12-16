@@ -7,9 +7,9 @@ const validRecommendation=row=>row&&typeof row.sku==='string'&&!!row.sku.trim()
   &&(row.reasons==null||Array.isArray(row.reasons)&&row.reasons.every(reason=>typeof reason==='string'
     ||reason&&typeof reason==='object'&&!Array.isArray(reason)&&['label','reason'].every(k=>reason[k]==null||typeof reason[k]==='string')));
 // 하우니 대화로 모은 가전 조건 (서버 core/appliance_needs.py merge_needs와 같은 모양). 대화와 왼쪽 패널이 같은 것을 보낸다
-const needsOf=fs=>fs.needs&&(fs.needs.wanted?.length||fs.needs.budget_krw||fs.needs.sort)?{wanted:fs.needs.wanted||[],owned:fs.needs.owned||[],
+const needsOf=fs=>fs.needs&&(fs.needs.wanted?.length||fs.needs.budget_krw||fs.needs.sort||Object.keys(fs.needs.caps||{}).length)?{wanted:fs.needs.wanted||[],owned:fs.needs.owned||[],
   budget_krw:fs.needs.budget_krw||null,budget_scope:fs.needs.budget_scope||null,sort:fs.needs.sort||null,
-  prefs:Object.fromEntries(Object.entries(fs.needs.prefs||{}).filter(([,v])=>v!=null))}:null;
+  prefs:Object.fromEntries(Object.entries(fs.needs.prefs||{}).filter(([,v])=>v!=null)),caps:{...(fs.needs.caps||{})}}:null;
 export function recommendationRequest(fs) {
   const needs=needsOf(fs);
   return {...(fs.scope==='kitchen'?{scope:'kitchen',zone_id:fs.zone?.zone_id}:{scope:'wall',wall_id:fs.wall_id,wall_range_mm:fs.wall_range_mm}),...(needs?{needs}:{})};

@@ -113,7 +113,7 @@ def _score(p, f, cat, needs, people):
 
 
 def _rank_category(products, cat, needs, people, available, side):
-    budget = needs.get("budget_krw")
+    budget, cap = needs.get("budget_krw"), (needs.get("caps") or {}).get(cat)
     each = budget and needs.get("budget_scope") != "total"
     pool = [p for p in products if p.category == cat and not p.demo_only and p.on_sale]
     stats = {"total": len(pool), "fit": 0, "budget": 0, "min_price": None}
@@ -126,7 +126,7 @@ def _rank_category(products, cat, needs, people, available, side):
         price = p.price_krw if _pos(p.price_krw) else None
         if price is not None:
             stats["min_price"] = min(stats["min_price"] or price, price)
-        if budget and (price is None or each and price > budget):
+        if budget and (price is None or each and price > budget) or cap and (price is None or price > cap):
             continue
         stats["budget"] += 1
         f = facts(p)
@@ -135,7 +135,9 @@ def _rank_category(products, cat, needs, people, available, side):
             reasons.append("치수 미공개 · 설치 확인 필요")
         else:
             reasons.append(f"폭 {p.product_dims_mm.w:,.0f} mm{f' · 벽 유효 구간 {available:,.0f} mm 안' if available else ''}")
-        if each and price:
+        if cap and price:
+            reasons.append(f"{CAT_KO[cat]} 예산 {_man(cap)} 안")
+        elif each and price:
             reasons.append(f"예산 {_man(budget)} 안")
         sort = needs.get("sort")
         price_key = price if price is not None else math.inf
@@ -160,10 +162,13 @@ def _empty(cat, stats, needs, available):
         wall = f" (벽 유효 구간 {available:,.0f} mm)" if available else ""
         return {"why": f"선택한 주방{wall}에 들어가는 {name} 모델이 없어요",
                 "adjust": ["다른 벽 구간이나 영역을 골라 보세요", "벽 치수를 실측해 다시 확인해 보세요"]}
-    budget, low = needs.get("budget_krw"), stats["min_price"]
-    why = f"예산 {_man(budget)} 안의 {name} 모델이 없어요" + (f" (가장 낮은 모델 {_won(low)})" if low else "")
-    return {"why": why, "adjust": [f"예산을 {_man(-(-low // 10_000) * 10_000)} 이상으로 올려 보세요" if low else "예산을 올려 보세요",
-                                   "합산 예산이면 '합쳐서'라고 말해 주세요"]}
+    low, cap = stats["min_price"], (needs.get("caps") or {}).get(cat)
+    raise_ = f"예산을 {_man(-(-low // 10_000) * 10_000)} 이상으로 올려 보세요" if low else "예산을 올려 보세요"
+    tail = f" (가장 낮은 모델 {_won(low)})" if low else ""
+    if cap and (low is None or low > cap):
+        return {"why": f"{name} 예산 {_man(cap)} 안의 모델이 없어요{tail}", "adjust": [raise_.replace("예산을", f"{name} 예산을")]}
+    return {"why": f"예산 {_man(needs.get('budget_krw'))} 안의 {name} 모델이 없어요{tail}",
+            "adjust": [raise_, "합산 예산이면 '합쳐서'라고 말해 주세요"]}
 
 
 def _combo(lists, budget):

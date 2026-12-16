@@ -101,3 +101,25 @@ def test_same_meaning_same_conditions():
     a = read_needs("저희 부부랑 아이 둘이에요. 식기세척기랑 인덕션 사려고요")
     b = read_needs("4인 가구인데 식기세척기, 인덕션 구매할 거예요")
     assert (a["people_count"], a["buy"]) == (b["people_count"], b["buy"])
+
+
+def test_restating_the_whole_list_replaces_the_old_order():
+    """새로 고친 뒤 이어진 설계에서 품목을 다시 다 말하면 그 순서가 새 목록이다. '도·같이·추가'면 덧붙인다."""
+    old = merge_needs({}, read_needs("2인가구고 냉장고, 인덕션, 식기세척기 구매할 예정이야"))
+    s = merge_needs(old, read_needs("네 식구고 식기세척기랑 냉장고를 살 거야"))
+    assert s["wanted"] == ["dishwasher", "refrigerator"]
+    s = merge_needs(old, read_needs("식기세척기랑 김치냉장고도 같이 볼래"))
+    assert s["wanted"] == ["refrigerator", "cooktop", "dishwasher", "kimchi_refrigerator"]
+    s = merge_needs(old, read_needs("인덕션은 3구로 보여줘"))
+    assert s["wanted"] == ["refrigerator", "cooktop", "dishwasher"]
+
+
+def test_budget_said_about_one_item_is_that_items_cap():
+    s = merge_needs({}, read_needs("냉장고랑 인덕션, 식기세척기 볼래"))
+    s = merge_needs(s, read_needs("식기세척기는 50만 원 안에서 보여줘"))
+    assert s["wanted"] == ["refrigerator", "cooktop", "dishwasher"]
+    assert s["caps"] == {"dishwasher": 500_000} and s["budget_krw"] is None
+    s = merge_needs(s, read_needs("인덕션은 30만 원 이하로"))
+    assert s["caps"] == {"dishwasher": 500_000, "cooktop": 300_000}
+    s = merge_needs(s, read_needs("전체 예산은 합쳐서 500만 원이야"))
+    assert s["budget_krw"] == 5_000_000 and s["budget_scope"] == "total" and len(s["caps"]) == 2

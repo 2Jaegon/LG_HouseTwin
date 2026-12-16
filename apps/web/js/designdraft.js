@@ -65,7 +65,7 @@ export function priceSplit(fs, h) {
 /** 하우니에 보낼 지금 초안 요약 (아는 것은 다시 묻지 않게) */
 export function designSummary(fs) {
   return { ...(fs.areaFirst?{area_first:true,zone_id:fs.zone?.zone_id||null,zone_name:fs.zone?zoneName(fs.zone):null,zone_purpose:fs.zone?.purpose||null,zones:(fs.zones||[]).map(z=>({zone_id:z.zone_id,name:z.name||'',purpose:z.purpose})),no_appliances:!!fs.no_appliances,appliance_mode:fs.pickMode||null,needs_wall:!!fs.needs_wall,interests:[...(fs.interests||[])]}:{}),scope: fs.scope || null, skus: [...fs.skus], existing: Object.keys(fs.existing || {}).length, categories: [...(fs.wanted || [])],
-    ...(fs.needs ? { needs: { ...fs.needs, prefs: { ...(fs.needs.prefs || {}) } } } : {}),
+    ...(fs.needs ? { needs: { ...fs.needs, prefs: { ...(fs.needs.prefs || {}) }, caps: { ...(fs.needs.caps || {}) } } } : {}),
     construction: fs.construction || null, priority: fs.priority || null, finish: fs.finish?.length?[...fs.finish]:Object.values(fs.selected_finishes||{}).map(v=>v.tone).filter(Boolean), skipped: [...(fs.skipped || [])], asked: fs.asked || null };
 }
 
@@ -120,7 +120,7 @@ export function applyPatch(fs, patch = {}, sentRev = 0, h = {}) {
     else {
       const n = patch.needs;
       fs.needs = { wanted: (n.wanted || []).filter((c) => CAT_KO[c]), owned: (n.owned || []).filter((c) => CAT_KO[c]), budget_krw: n.budget_krw || null,
-        budget_scope: n.budget_scope || null, sort: n.sort || null, prefs: { ...(n.prefs || {}) } };
+        budget_scope: n.budget_scope || null, sort: n.sort || null, prefs: { ...(n.prefs || {}) }, caps: { ...(n.caps || {}) } };
       fs.wanted = [...fs.needs.wanted];
       if (!stale("cat") && fs.wanted[0]) fs.cat = fs.wanted[0];
       if (!fs.pickMode) fs.pickMode = "recommend";
@@ -283,7 +283,7 @@ export function designAppsHtml(fs, h, manual = "") {
   const empty = (g) => `<li class="hd-empty"><span><em class="hd-cat">${CAT_KO[g.category]}</em><b>${esc(g.empty?.why || "선택 영역과 현재 카탈로그에서 추천할 모델을 찾지 못했어요.")}</b>${(g.empty?.adjust || []).map((a) => `<small>${esc(a)}</small>`).join("")}</span></li>`;
   const byCat = (g) => g.skus.map((s) => (fs.recommendations || []).find((r) => r.sku === s)).filter(Boolean);
   const top = requested.length ? `<div class="hd-rec hd-top" data-hd-top aria-label="품목별 1순위"><b>${fs.needs?.wanted?.length ? "말씀하신 품목의 1순위" : "품목별 1순위"}</b><ul>${requested.map((g) => { const rs = byCat(g); return `<li class="hd-group" data-hd-rec-category="${g.category}"><ul>${rs.length ? row(rs[0], g.category) : empty(g)}</ul></li>`; }).join("")}</ul></div>` : "";
-  const more = requested.filter((g) => byCat(g).length > 1).map((g) => { const rs = byCat(g).slice(1); return `<details class="hd-rec hd-more" data-hd-more="${g.category}"${fs.cat === g.category && fs.touched?.cat ? " open" : ""}><summary>${CAT_KO[g.category]} 더 보기 <small>${rs.length}개 · 적합도 순</small></summary><ul>${rs.map((r) => row(r)).join("")}</ul></details>`; }).join("");
+  const more = requested.filter((g) => byCat(g).length > 1).map((g) => { const rs = byCat(g).slice(1); return `<details class="hd-rec hd-more" data-hd-more="${g.category}"${fs.cat === g.category && fs.touched?.cat ? " open" : ""}><summary>${CAT_KO[g.category]} 더 보기 <small>${rs.length}개 · ${fs.needs?.sort === "price_asc" ? "가격 낮은 순" : fs.needs?.sort === "price_desc" ? "가격 높은 순" : "적합도 순"}</small></summary><ul>${rs.map((r) => row(r)).join("")}</ul></details>`; }).join("");
   const rest = others.length ? `<details class="hd-rec hd-others" data-hd-others${others.some((g) => g.category === fs.cat && fs.touched?.cat) ? " open" : ""}><summary>다른 가전 보기 <small>${others.map((g) => CAT_KO[g.category]).join(" · ")}</small></summary>${others.map((g) => { const rs = byCat(g).slice(0, 3); return `<div data-hd-rec-category="${g.category}"><b>${CAT_KO[g.category]}</b>${rs.length ? `<ul>${rs.map((r) => row(r)).join("")}</ul>` : `<p class="hint-sm">${esc(g.empty?.why || "추천할 모델을 찾지 못했어요")}</p>`}</div>`; }).join("")}</details>` : "";
   const nothing = !(fs.recommendations || []).length && !groups.some((g) => g.requested && g.empty);
   const recs = fs.pickMode !== "recommend" ? "" : !locationReady(fs) ? '<p class="hint-sm">공간을 고르면 그 공간의 크기·설치 방식에 맞춰 추천해요.</p>'

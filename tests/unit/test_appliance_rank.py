@@ -105,3 +105,12 @@ def test_unknown_dimensions_stay_with_install_check():
 def test_same_input_same_output():
     needs = {"wanted": ["cooktop", "dishwasher"], "prefs": {"color": "화이트"}}
     assert rank_appliances(CATALOG, context(3), WALLS, needs) == rank_appliances(CATALOG, context(3), WALLS, needs)
+
+
+def test_item_budget_limits_only_that_item():
+    """'식기세척기는 100만 원 안에서': 식기세척기에만 건다. 다른 품목은 그대로, 비면 그 품목 예산을 말한다."""
+    out = rank_appliances(CATALOG, context(2), WALLS, {"wanted": ["refrigerator", "dishwasher"], "caps": {"refrigerator": 1_000_000}})
+    fridge, dish = out["groups"][:2]
+    assert fridge["skus"] == [] and "냉장고 예산 100만 원" in fridge["empty"]["why"]
+    assert not any("합쳐서" in a for a in fridge["empty"]["adjust"])
+    assert dish["skus"] and dish["empty"] is None

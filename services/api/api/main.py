@@ -888,6 +888,7 @@ class NeedsIn(BaseModel):
     budget_scope: Optional[Literal["each","total"]] = None
     sort: Optional[Literal["price_asc","price_desc"]] = None
     prefs: NeedPrefsIn = Field(default_factory=NeedPrefsIn)
+    caps: dict[KitchenCat, Annotated[int, Field(ge=1, le=1_000_000_000)]] = Field(default_factory=dict, max_length=4)  # 품목 하나에 건 예산
 
 
 class DesignDraftIn(BaseModel):
