@@ -104,6 +104,7 @@ const css = (f) => fs.readFileSync(new URL(`../../apps/web/${f}`, import.meta.ur
 test("벽을 고르는 동안 평면도의 문짝·여는 호 안을 눌러도 문 묶음(data-op)으로 잡혀 그 벽이 된다", () => {
   assert.match(src, /svg\.classList\.toggle\("wall-pick", !!\(wallMove \|\| wallPicking\)\)/);
   assert.match(css('style.css'), /\.plan\.wall-pick \[data-op\] \.swing \{[^}]*pointer-events: all/);
+  assert.match(css('style.css'), /\.plan\.wall-pick :is\(\[data-obj\], \[data-pl\]\) \{ pointer-events: none; \}/); // 휴대폰: 가구가 문짝 위를 먼저 잡지 않게
 });
 
 test("벽 카드 단면의 문·창은 그림만: 손가락 모양·올렸을 때 색이 없다", () => {
@@ -111,4 +112,13 @@ test("벽 카드 단면의 문·창은 그림만: 손가락 모양·올렸을 �
   assert.match(s, /\.ws-svg \.ws-op \{[^}]*pointer-events: none/);
   assert.doesNotMatch(s, /\.ws-svg \.ws-op \{[^}]*cursor: pointer/);
   assert.doesNotMatch(s, /\.ws-svg \.ws-op:hover/);
+});
+
+// 지예 (12-16): 벽 제거에서 누른 자리에 문·창이 있으면 벽/문/창 중 지울 것을 고른다 (3D·평면도 모두)
+test("벽 제거는 3D·평면도 모두 removeAt으로: 누른 문·창이 있으면 고르는 메뉴, 없으면 바로 벽", () => {
+  assert.match(line('if (wallPicking) { if (hit?.type === "wall")'), /removeAt\(hit\.id, hit\.opening, event, true\)/);
+  assert.match(line('if (wallPicking) { if (wallHit)'), /removeAt\(wallHit, opHit\?\.opening_id, e\)/);
+  assert.match(src, /wallPicking = on;\n    viewer\.setWallPick\(on\);\n    document\.getElementById\("plan"\)\?\.classList\.toggle\("wall-pick", !!\(wallMove \|\| on\)\)/); // 벽 제거를 켜자마자 평면도 문짝·호도 눌린다
+  assert.match(src, /removeAt = async \(wid, opId, ev, in3d\) => \{[\s\S]{0,600}opAtScreen\([\s\S]{0,400}askRemove\(/);
+  assert.match(src, /const removeOpening = guard\(async \(op\) => \{[\s\S]{0,200}openings\/\$\{op\.opening_id\}\/hidden`, \{ hidden: true \}\)[\s\S]{0,80}remember\(\{ kind: "winShow"/);
 });
