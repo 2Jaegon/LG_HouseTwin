@@ -10,7 +10,7 @@ import math
 import re
 
 from .ai_products import CATEGORY_KO
-from .catalog_query import category_metadata, model_matches_in_text, query_products
+from .catalog_query import category_metadata, model_matches_in_text, normalize_query, query_products
 
 CAT_KO = CATEGORY_KO  # 공용 카탈로그 표시 이름. 하우니 전용 품목 목록을 두지 않는다.
 INSTALL_KO = {"built_in": "빌트인", "built_in_look": "빌트인 핏", "freestanding": "일반 설치"}
@@ -291,7 +291,7 @@ def rank_appliances(products, context, walls, needs=None) -> dict:
     if query := needs.get("query"):
         products = query_products(products, query=query, global_model_query=True) or model_matches_in_text(query, products)
         wanted = list(dict.fromkeys(p.category for p in products)) or wanted
-    query_order = {p.sku: i for i, p in enumerate(products)} if needs.get("query") else {}
+    exact_query = {p.sku for p in products if normalize_query(p.sku) == normalize_query(needs.get("query"))} if needs.get("query") else set()
     excluded = needs.get("excluded") or []
     wanted = [c for c in wanted if c not in excluded]
     owned = [c for c in needs.get("owned") or [] if c not in wanted]
@@ -302,9 +302,9 @@ def rank_appliances(products, context, walls, needs=None) -> dict:
     side = min(kitchen.get("width_mm") or math.inf, kitchen.get("depth_mm") or math.inf) if walls else math.inf
     people = (context.get("household") or {}).get("minimum_people")
     ranked = {c: _rank_category(products, c, needs if c in wanted or not wanted else {}, people, available, side) for c in cats}
-    if query_order:
+    if exact_query:
         for rows, _ in ranked.values():
-            rows.sort(key=lambda row: query_order.get(row["sku"], math.inf))
+            rows.sort(key=lambda row: row["sku"] not in exact_query)  # 정확 SKU만 우선, 나머지 사용자 정렬은 유지
     budget, scope = needs.get("budget_krw"), needs.get("budget_scope")
     question, combination = None, None
     requested_lists = [ranked[c][0] for c in wanted]
