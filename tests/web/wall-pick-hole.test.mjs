@@ -87,3 +87,66 @@ test("창 상자를 눌렀으면 어느 창인지도 알려 준다 (벽 조각�
   assert.equal(wallUnderRay(model, rayAt(-1.5, 1), () => "w1", off)?.name, "w1");
   assert.equal(off.opening, null);
 });
+
+// 지예 12-16: 문·창이 있는 벽이 잘 안 골라졌다. 가까이 비스듬히 보면 카메라 쪽 벽이 흐려지는데(cutaway),
+// 그 흐린 벽 너머 문·창을 눌러도 흐린 벽이 먼저 맞아 엉뚱한 벽이 골라졌다. 흐린 벽은 비쳐 보이는 대로 건너뛴다
+test("흐린 앞 벽 너머 문을 누르면 문이 달린 뒤 벽", () => {
+  const model = house();
+  cutWalls(model, [{ x: 0, y: 1.05, z: -3, w: 0.9, h: 2.1, door: true }]);
+  const seen = (o) => o.name !== "w1"; // w1은 흐린 벽
+  assert.equal(wallUnderRay(model, rayAt(0, 1), null, null, seen)?.name, "w2", "문 구멍");
+  assert.equal(wallUnderRay(model, rayAt(-1.5, 1), null, null, seen)?.name, "w2", "벽 면");
+  assert.equal(wallUnderRay(model, rayAt(0, 1))?.name, "w1", "흐린 벽을 따로 안 알려 주면 예전처럼 앞 벽");
+});
+
+test("흐린 앞 벽 너머 창 상자를 눌러도 뒤 벽", () => {
+  const model = house();
+  const m = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial()); m.name = "win2"; m.userData.kind = "window"; m.scale.set(1.2, 1, 0.15); m.position.set(0, 1.5, -3); model.add(m);
+  model.updateMatrixWorld(true);
+  cutWalls(model, []);
+  const at = {};
+  assert.equal(wallUnderRay(model, rayAt(0, 1.5), () => "w2", at, (o) => o.name !== "w1")?.name, "w2");
+  assert.equal(at.opening, "win2");
+});
+
+test("흐린 벽에 달린 문·창은 보이니 누르면 그 벽 (그 너머 벽이 아니라)", () => {
+  const model = house();
+  const op = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial());
+  op.name = "d1"; op.userData.kind = "door"; op.scale.set(0.9, 2.1, 0.15); op.position.set(0, 1.05, 0);
+  model.add(op); model.updateMatrixWorld(true);
+  cutWalls(model, []);
+  const at = {};
+  assert.equal(wallUnderRay(model, rayAt(0, 1), () => "w1", at, (o) => o.name !== "w1")?.name, "w1");
+  assert.equal(at.opening, "d1");
+  assert.equal(wallUnderRay(model, rayAt(-1.5, 1), () => "w1", null, (o) => o.name !== "w1")?.name, "w2", "흐린 벽 면은 비쳐 보이니 그 너머");
+});
+
+test("흐린 벽만 맞으면 예전처럼: 나란히 겹친 새시 창을 누르면 새시", () => {
+  const model = house();
+  const sash = model.getObjectByName("w2");
+  sash.position.z = -0.1; sash.scale.z = 0.1;
+  model.getObjectByName("w1").scale.z = 0.1;
+  const win = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial());
+  win.name = "win1"; win.userData.kind = "window"; win.scale.set(1.5, 1.2, 0.1); win.position.set(0, 1.5, -0.1);
+  model.add(win); model.updateMatrixWorld(true);
+  cutWalls(model, []);
+  assert.equal(wallUnderRay(model, rayAt(0, 1.5), (id) => (id === "win1" ? "w2" : null), null, () => false)?.name, "w2");
+});
+
+test("흐린 벽밖에 안 맞으면 그 흐린 벽 (위에서 볼 때 카메라 쪽 벽도 고를 수 있게)", () => {
+  const model = house();
+  model.getObjectByName("w2").visible = false;
+  assert.equal(wallUnderRay(model, rayAt(0, 1), null, null, (o) => o.name !== "w1")?.name, "w1");
+});
+
+test("둘 다 흐려도 흐린 앞 벽 면 너머 문을 누르면 문이 달린 벽", () => {
+  const model = house();
+  const op = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial());
+  op.name = "d2"; op.userData.kind = "door"; op.scale.set(0.9, 2.1, 0.15); op.position.set(0, 1.05, -3);
+  model.add(op); model.updateMatrixWorld(true);
+  cutWalls(model, []);
+  const at = {};
+  assert.equal(wallUnderRay(model, rayAt(0, 1), () => "w2", at, () => false)?.name, "w2");
+  assert.equal(at.opening, "d2");
+  assert.equal(wallUnderRay(model, rayAt(-1.5, 1), () => "w2", null, () => false)?.name, "w1", "문이 없는 곳은 앞 흐린 벽");
+});
