@@ -830,7 +830,12 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         pl, found = self._find_place(read.scale_from, plan, base)
         fp = {**fp, "scale_from": read.scale_from, "dims_checked": read.scale_from == "dimensions" and self._numbers_checked(read),
               "image": self._plan_image(fp, plan), "match": found}
-        return self._apply_place(p, fp, room, plan, pl)
+        out = self._apply_place(p, fp, room, plan, pl)
+        try:  # 도면만 올린 집처럼 벽 확인·도면에 맞추기 밑그림(늘인 그림)을 미리 만들어 둔다
+            self.floorplan_fit_path(pid)
+        except Exception:  # 못 만들어도 맞춘 집은 그대로 (창을 열 때 다시 해 본다)
+            pass
+        return out
 
     @staticmethod
     def _find_place(scale_from: str | None, plan: Room, base: Room, at=None, radius_m: float = 2.0):

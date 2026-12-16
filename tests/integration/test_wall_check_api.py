@@ -406,3 +406,9 @@ def test_making_a_plan_home_readies_the_wall_check_picture(client, tmp_path):
     # 3D를 만드는 동안(어차피 기다리는 화면) 미리 만들어 둔다
     pid = _plan_home(client, _drawing())["project_id"]
     assert list((tmp_path / "projects" / pid / "plan").glob("floorplan_fit_*.png"))
+
+
+def test_fitting_a_drawing_to_a_scan_readies_the_wall_check_picture(client, tmp_path):
+    # 도면만 올린 집처럼 스캔에 도면을 붙일 때도 늘인 그림을 미리 만들어 둔다 (처음 열 때 4~5초 기다리지 않게)
+    pid = _scan_plan_home(client, _drawing())
+    assert list((tmp_path / "projects" / pid / "plan").glob("floorplan_fit_*.png"))
