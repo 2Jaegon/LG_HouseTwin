@@ -10,8 +10,8 @@ const validRecommendation=row=>row&&typeof row.sku==='string'&&!!row.sku.trim()
 // 하우니 대화로 모은 가전 조건 (서버 core/appliance_needs.py merge_needs와 같은 모양). 대화와 왼쪽 패널이 같은 것을 보낸다
 const needsOf=fs=>cloneNeeds(fs.needs);
 export function recommendationRequest(fs) {
-  const needs=needsOf(fs);
-  return {...(fs.scope==='kitchen'||fs.scope==='space'?{scope:fs.scope,zone_id:fs.zone?.zone_id}:{scope:'wall',wall_id:fs.wall_id,wall_range_mm:fs.wall_range_mm}),...(needs?{needs}:{})};
+  const needs=fs.catalogComparison?cloneNeeds(fs.catalogComparison.needs):needsOf(fs);
+  return {...(fs.scope==='kitchen'||fs.scope==='space'?{scope:fs.scope,zone_id:fs.zone?.zone_id}:{scope:'wall',wall_id:fs.wall_id,wall_range_mm:fs.wall_range_mm}),...(needs?{needs}:{}),...(fs.catalogComparison?.people_count?{comparison_people_count:fs.catalogComparison.people_count}:{})};
 }
 export const recommendationKey=(fs,profile)=>JSON.stringify([recommendationRequest(fs),fs.zone?.polygon_m,fs.clear,fs.site,profile]);
 export async function loadRecommendations(fs,api,pid,{profile,current=()=>true,changed,context,force=false}={}) {

@@ -1660,7 +1660,7 @@ export function openRunEditor(mount, ctx, start = {}) {
       if(r.changed.includes('zone'))st.flow={...fs};render();
       if(r.actions.includes('preview')&&fs.areaFirst&&(fs.scope==='space'||!planSkus(fs).length)){if(fs.zone?.purpose==='living'&&fs.interests?.includes('tv_storage'))previewArea('tv_storage');else if(Object.keys(fs.selected_finishes||{}).length)previewArea('finishes');else ctx.toast('이 공간은 등록된 가구를 골라 직접 배치해 주세요');}
       else if(r.actions.includes('preview')&&planReady(fs))flowRun();
-      if(r.actions.includes('catalog'))mount.querySelector('[data-panel-section="appliances"]')?.scrollIntoView?.({block:'start'});
+      if(r.actions.includes('catalog'))(mount.querySelector('[data-hd-top]')||mount.querySelector('[data-panel-section="appliances"]'))?.scrollIntoView?.({block:'start'});
       return {...r,ready:planReady(fs)};
     },
     planningRequest: () => st.flow ? planRequest(st.flow) : null,

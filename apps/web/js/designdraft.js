@@ -65,7 +65,7 @@ export function priceSplit(fs, h) {
 
 /** 하우니에 보낼 지금 초안 요약 (아는 것은 다시 묻지 않게) */
 export function designSummary(fs) {
-  return { ...(fs.areaFirst?{area_first:true,zone_id:fs.zone?.zone_id||null,zone_name:fs.zone?zoneName(fs.zone):null,zone_purpose:fs.zone?.purpose||null,zones:(fs.zones||[]).map(z=>({zone_id:z.zone_id,name:z.name||'',purpose:z.purpose})),no_appliances:!!fs.no_appliances,appliance_mode:fs.pickMode||null,needs_wall:!!fs.needs_wall,interests:[...(fs.interests||[])]}:{}),scope: fs.scope || null, skus: [...fs.skus], existing: Object.keys(fs.existing || {}).length, categories: [...(fs.wanted || [])],
+  return { ...(fs.areaFirst?{area_first:true,zone_id:fs.zone?.zone_id||null,zone_name:fs.zone?zoneName(fs.zone):null,zone_purpose:fs.zone?.purpose||null,zones:(fs.zones||[]).map(z=>({zone_id:z.zone_id,name:z.name||'',purpose:z.purpose})),no_appliances:!!fs.no_appliances,appliance_mode:fs.catalogComparison?"recommend":fs.pickMode||null,needs_wall:!!fs.needs_wall,interests:[...(fs.interests||[])]}:{}),scope: fs.scope || null, skus: [...fs.skus], existing: Object.keys(fs.existing || {}).length, categories: [...(fs.wanted || [])],
     ...(fs.needs ? { needs: cloneNeeds(fs.needs) } : {}), ...((catalogView(fs).recommendations||[]).length?{displayed_skus:(catalogView(fs).recommendations||[]).map(r=>r.sku).slice(0,80)}:{}), ...(fs.viewed_skus?.length?{viewed_skus:[...fs.viewed_skus].slice(-80)}:{}), ...(fs.preserve_finishes?.length?{preserve_finishes:[...fs.preserve_finishes]}:{}),
     construction: fs.construction || null, priority: fs.priority || null, finish: fs.finish?.length?[...fs.finish]:Object.values(fs.selected_finishes||{}).map(v=>v.tone).filter(Boolean), skipped: [...(fs.skipped || [])], asked: fs.asked || null };
 }
@@ -134,7 +134,14 @@ export function applyPatch(fs, patch = {}, sentRev = 0, h = {}) {
     if (!fs.pickMode) fs.pickMode = "recommend";
     changed.push("categories");
   }
-  if (patch.skus?.length) {
+  if(patch.sku_quantities&&typeof patch.sku_quantities==='object'){
+    if(stale('skus'))kept.push('skus');
+    else{
+      const entries=Object.entries(patch.sku_quantities),valid=entries.every(([sku,n])=>h.product?.(sku)&&Number.isInteger(n)&&n>=1&&n<=12);
+      const target=new Map(entries),next=fs.skus.filter(s=>!target.has(s));for(const [sku,n] of entries)if(Number.isInteger(n)&&n>=1&&n<=12)next.push(...Array(n).fill(sku));
+      if(!valid||next.length>12)kept.push('skus');else if(JSON.stringify(next)!==JSON.stringify(fs.skus)){fs.skus=next;invalidateFlow(fs);changed.push('skus');}
+    }
+  }else if (patch.skus?.length) {
     if (stale("skus")) kept.push("skus");
     else for (const s of patch.skus) if (h.product?.(s) && !fs.skus.includes(s) && addSku(fs, s)) changed.push("skus");
   }
@@ -156,13 +163,13 @@ export function applyPatch(fs, patch = {}, sentRev = 0, h = {}) {
 export function applyCatalogResponse(fs,out,sentRev=0,h={}){
  if(h.sentRegion!==undefined&&h.sentRegion!==designRegionToken(fs))return {changed:[],kept:['zone'],actions:[]};
  const late=Object.values(fs.touched||{}).some(r=>r>sentRev),readonly=['lookup','compare','hypothetical'].includes(out.intent);
- const patch={...(out.patch||{})};if(readonly)for(const key of ['needs','categories','skus','budget_krw','people_count','reset'])delete patch[key];
+ const patch={...(out.patch||{})};if(readonly)for(const key of ['needs','categories','skus','sku_quantities','budget_krw','people_count','reset'])delete patch[key];
  const r=applyPatch(fs,patch,sentRev,h);
  if(out.catalog_result&&!late){
   const result=cloneValue(out.catalog_result);
   if(!Array.isArray(result.recommendations)||!Array.isArray(result.groups)){fs.recommendationError='추천 응답을 확인하지 못했어요. 다시 시도해 주세요.';return {...r,actions:['recommend']};}
   fs.recommendation_seq=(fs.recommendation_seq||0)+1;
-  if(readonly)fs.catalogComparison={intent:out.intent,needs:cloneNeeds(out.candidate_needs||fs.needs),result};
+  if(readonly)fs.catalogComparison={intent:out.intent,needs:cloneNeeds(out.candidate_needs||fs.needs),people_count:out.candidate_people_count||null,result};
   else{fs.catalogComparison=null;Object.assign(fs,{recommendations:result.recommendations,recommendation_groups:result.groups,planning_context:result.planning_context,category_metadata:result.category_metadata||[],combination:result.combination||null,recommendationsLoading:false,recommendationError:null});fs.pickMode='recommend';}
   r.actions=[...new Set([...r.actions,'catalog'])];
  }else if(out.catalog_result&&late)r.kept.push('needs');
@@ -303,23 +310,24 @@ export function designAppsHtml(fs, h, manual = "") {
   const modes = `<div class="hd-modes" role="group" aria-label="가전 고르는 방법">${[...(fs.areaFirst?[["keep","기존 가전 유지"]]:[]),["recommend", "우리 집에 맞는 가전 추천"], ["manual", "내가 직접 모델 고르기"],...(fs.areaFirst?[["none","가전 없이 가구·마감만"]]:[])].map(([k, t]) => `<button type="button" class="${fs.pickMode === k ? "primary" : "ghost"} small" data-hd-pickmode="${k}" aria-pressed="${fs.pickMode === k}">${t}</button>`).join("")}</div>`;
   const direct='<button type="button" class="ghost small" data-hd-pickmode="manual">직접 모델 고르기</button>';
   const groups = recGroups(fs, h), requested = groups.filter((g) => g.requested), others = groups.filter((g) => !g.requested);
-  const kinds=`<div class="re-chips" role="group" aria-label="추천 가전 품목">${groups.map((g)=>`<button type="button" class="re-chip${fs.cat===g.category?' on':''}" data-hd-category="${g.category}" aria-pressed="${fs.cat===g.category}">${esc(categoryLabel(g.category,fs,h))}${g.requested?'':' <small>다른 가전</small>'}</button>`).join('')}</div>`;
+  const kinds=`<div class="re-chips" role="group" aria-label="추천 가전 품목">${requested.map((g)=>`<button type="button" class="re-chip${fs.cat===g.category?' on':''}" data-hd-category="${g.category}" aria-pressed="${fs.cat===g.category}">${esc(categoryLabel(g.category,fs,h))}${g.requested?'':' <small>다른 가전</small>'}</button>`).join('')}</div>`;
   const add = (sku) => `<button type="button" class="ghost small" data-pf-add="${esc(sku)}"${fs.skus.length >= 12 ? " disabled" : ""}>이번 설계에 추가</button>`;
   const row = (r, cat) => productCard({...h.product?.(r.sku),...h.info?.(r.sku),...r,sku:r.sku,name:h.nameOf?.(r.sku)||r.sku,price_krw:r.price_krw??h.price?.(r.sku)},fs,h,recWhy(r),cat?categoryLabel(cat,fs,h):'');
   const empty = (g) => `<li class="hd-empty"><span><em class="hd-cat">${esc(categoryLabel(g.category,fs,h))}</em><b>${esc(g.empty?.why || "선택 영역과 현재 카탈로그에서 추천할 모델을 찾지 못했어요.")}</b>${(g.empty?.adjust || []).map((a) => `<small>${esc(a)}</small>`).join("")}</span></li>`;
   const byCat = (g) => g.skus.map((s) => (fs.recommendations || []).find((r) => r.sku === s)).filter(Boolean);
   const top = requested.length ? `<div class="hd-rec hd-top" data-hd-top aria-label="품목별 1순위"><b>${fs.needs?.wanted?.length ? "말씀하신 품목의 1순위" : "품목별 1순위"}</b><ul>${requested.map((g) => { const rs = byCat(g); return `<li class="hd-group" data-hd-rec-category="${g.category}"><ul>${rs.length ? row(rs[0], g.category) : empty(g)}</ul></li>`; }).join("")}</ul></div>` : "";
   const more = requested.filter((g) => byCat(g).length > 1).map((g) => { const rs = byCat(g).slice(1); return `<details class="hd-rec hd-more" data-hd-more="${g.category}"${fs.cat === g.category && fs.touched?.cat ? " open" : ""}><summary>${esc(categoryLabel(g.category,fs,h))} 더 보기 <small>${rs.length}개 · ${fs.needs?.sort === "price_asc" ? "가격 낮은 순" : fs.needs?.sort === "price_desc" ? "가격 높은 순" : "적합도 순"}</small></summary><ul>${rs.map((r) => row(r)).join("")}</ul></details>`; }).join("");
-  const rest = others.length ? `<details class="hd-rec hd-others" data-hd-others${others.some((g) => g.category === fs.cat && fs.touched?.cat) ? " open" : ""}><summary>다른 가전 보기 <small>${others.map((g) => categoryLabel(g.category,fs,h)).join(" · ")}</small></summary>${others.map((g) => { const rs = byCat(g).slice(0, 3); return `<div data-hd-rec-category="${g.category}"><b>${esc(categoryLabel(g.category,fs,h))}</b>${rs.length ? `<ul>${rs.map((r) => row(r)).join("")}</ul>` : `<p class="hint-sm">${esc(g.empty?.why || "추천할 모델을 찾지 못했어요")}</p>`}</div>`; }).join("")}</details>` : "";
+  const rest = others.length ? `<details class="hd-rec hd-others" data-hd-others${others.some((g) => g.category === fs.cat && fs.touched?.cat) ? " open" : ""}><summary>다른 가전 보기 <small>${others.length}개 품목</small></summary>${others.map((g) => { const rs = byCat(g).slice(0, 3); return `<div data-hd-rec-category="${g.category}"><b>${esc(categoryLabel(g.category,fs,h))}</b>${rs.length ? `<ul>${rs.map((r) => row(r)).join("")}</ul>` : `<p class="hint-sm">${esc(g.empty?.why || "추천할 모델을 찾지 못했어요")}</p>`}</div>`; }).join("")}</details>` : "";
   const nothing = !(fs.recommendations || []).length && !groups.some((g) => g.requested && g.empty);
-  const recs = fs.pickMode !== "recommend" ? "" : `${recommendationsHtml(fs,{retryLabel:'다시 시도'})}${kinds}<p class="hint-sm">상세를 보고 이번 설계에 추가해 주세요. 실제 집에는 아직 배치하지 않아요.</p>${fs.recommendationsLoading || fs.recommendationError ? "" : nothing ? '<p class="hint-sm">선택 영역과 현재 카탈로그에서 추천할 모델을 찾지 못했어요.</p>' : top + more + rest}${direct}`;
+  const recs = fs.pickMode !== "recommend" ? "" : `${kinds}${fs.recommendationsLoading || fs.recommendationError ? recommendationsHtml(fs,{retryLabel:'다시 시도'}) : nothing ? '<p class="hint-sm">선택 영역과 현재 카탈로그에서 추천할 모델을 찾지 못했어요.</p>' : top + more + rest}${direct}${!fs.recommendationsLoading&&!fs.recommendationError?`<details class="hd-rec-criteria"><summary>추천 기준</summary>${recommendationsHtml(fs,{retryLabel:'다시 시도'})}</details>`:""}`;
   const picked = fs.skus.length ? `<div class="pfl-picked"><b>새로 살 가전 ${fs.skus.length}대</b><ul>${[...new Set(fs.skus)].map((s) => `<li><span><button type="button" class="link" data-hd-detail="${esc(s)}">${esc(h.nameOf?.(s) || s)}</button><small>${esc(s)} · ${fs.skus.filter((x) => x === s).length}대</small></span><button class="ghost small" data-pf-drop="${esc(s)}" aria-label="${esc(s)} 한 대 빼기">− 1대</button><button class="ghost small" data-pf-add="${esc(s)}"${fs.skus.length >= 12 ? " disabled" : ""}>+ 1대</button></li>`).join("")}</ul></div>` : "";
   const prev = mergeApplianceSeeds(fs.skus, h.previous?.() || []).slice(fs.skus.length);
   const previous = prev.length ? `<p class="hint-sm hd-prev">이전 선택: ${esc([...new Set(prev)].map((s) => h.nameOf?.(s) || s).join(", "))} <small>(아직 놓은 가전이 아니에요)</small> <button type="button" class="link" data-hd-prev>설계에 담기</button></p>` : "";
   const n=fs.needs||{}, controls=`<details class="hd-needs-controls"><summary>추천 조건 변경</summary><label>예산 (원)<input type="number" min="0" step="10000" data-hd-needs-budget value="${n.budget_krw||''}"></label><label>예산 범위<select data-hd-needs-scope><option value="each"${n.budget_scope!=='total'?' selected':''}>품목별</option><option value="total"${n.budget_scope==='total'?' selected':''}>전체 합산</option></select></label><label>정렬<select data-hd-needs-sort>${[['','추천 순'],['price_asc','싼 순'],['price_desc','비싼 순'],['size_asc','작은 것부터'],['size_desc','큰 것부터']].map(([v,t])=>`<option value="${v}"${(n.sort||'')===v?' selected':''}>${t}</option>`).join('')}</select></label>${(n.wanted||[]).map(c=>`<div><b>${esc(categoryLabel(c,fs,h))}</b><label>수량<input type="number" min="1" max="12" data-hd-needs-quantity="${esc(c)}" value="${n.quantities?.[c]||1}"></label><label>품목 예산 (원)<input type="number" min="0" data-hd-needs-cap="${esc(c)}" value="${n.caps?.[c]||''}"></label><label>한 대당 예산 (원)<input type="number" min="0" data-hd-needs-unit="${esc(c)}" value="${n.unit_caps?.[c]||''}"></label></div>`).join('')}</details>`;
-  const compare=fs.catalogComparison?`<section class="hd-comparison"><b>${fs.catalogComparison.intent==='lookup'?'제품 조회':'비교안'}</b><p>${esc(needsSummary(fs.needs,c=>categoryLabel(c,fs,h)))}</p><p>현재 설계의 조건과 담은 모델은 그대로예요.</p>${fs.catalogComparison.intent!=='lookup'?'<button type="button" class="primary small" data-hd-adopt>이 비교 조건 사용</button>':''}<button type="button" class="ghost small" data-hd-comparison-close>현재 추천으로 돌아가기</button></section>`:'';
+  const comparison=fs.catalogComparison;
+  const compare=comparison?`<section class="hd-comparison"><b>${comparison.intent==='lookup'?'제품 조회':'비교안'}</b>${comparison.intent==='lookup'?'':`<p>${esc(needsSummary(fs.needs,c=>categoryLabel(c,fs,h)))}</p>`}${comparison.people_count?`<p>가구원 ${comparison.people_count}명은 비교용 · 집 정보는 유지해요.</p>`:''}${comparison.intent!=='lookup'?`<button type="button" class="primary small" data-hd-adopt>${comparison.people_count?'가전 조건만 사용':'이 비교 조건 사용'}</button>`:''}<button type="button" class="ghost small" data-hd-comparison-close>현재 추천으로 돌아가기</button></section>`:'';
   const combination=fs.combination?`<p class="hd-combination">${fs.combination.price_complete===false?'가격 확인 필요':`조합 합계 ${won(fs.combination.total_krw||0)}`}${Number.isFinite(fs.combination.remaining_krw)?` · 남은 예산 ${won(fs.combination.remaining_krw)}`:''}${fs.combination.deficit_krw>0?` · ${won(fs.combination.deficit_krw)} 부족`:''}</p>`:'';
-  return `<section class="pfl-step" data-panel-section="appliances" style="scroll-margin-top:80px"><h4>넣을 가전</h4>${compare}${combination}${fs.catalogComparison?"":controls}${existing}${modes}${recs}${manual}${picked}${previous}</section>`;
+  return `<section class="pfl-step" data-panel-section="appliances" style="scroll-margin-top:80px"><h4>넣을 가전</h4>${compare}${recs}${combination}${fs.catalogComparison?`<details><summary>기존 가전·선택 방법</summary>${existing}${modes}</details>`:`${controls}${existing}${modes}`}${manual}${picked}${previous}</section>`;
 }
 
 /** 원하는 구성: 공사 범위 → 수납·동선 → 색·마감. 하나씩 고르거나 하우니에게 말해도 된다 */
