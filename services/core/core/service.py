@@ -152,19 +152,10 @@ class Catalog:
         raise NotFound(f"카탈로그에 없는 제품: {sku}")
 
     def search(self, category: str | None = None, zone: str | None = None, query: str | None = None,
-               install_type: str | None = None) -> list[Product]:
-        out = self.products
-        if category:
-            out = [p for p in out if p.category == category]
-        if zone:
-            out = [p for p in out if zone in p.zone_fit]
-        if install_type:
-            out = [p for p in out if p.install_type == install_type]
-        if query:
-            q = query.lower()
-            out = [p for p in out if any(q in str(value or "").lower() for value in
-                   (p.name,p.sku,p.category,p.options.get("sales_code"),p.options.get("model_code")))]
-        return out
+               install_type: str | None = None, *, global_model_query: bool = False) -> list[Product]:
+        from .catalog_query import query_products
+        return query_products(self.products, query, category, zone, install_type,
+                              global_model_query=global_model_query)
 
     def families(self) -> list[dict]:
         """같은 모델(종류·치수·도면 모양이 같음)의 색·재질 다른 SKU를 묶는다."""
