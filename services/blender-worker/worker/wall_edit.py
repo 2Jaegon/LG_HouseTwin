@@ -265,6 +265,7 @@ MIN_OVERLAP_M = 0.1  # 나란한 벽과 길이가 이만큼 겹쳐야 그 벽을
 FLOOR_REACH_M = 0.2  # 바닥 테두리·영역 꼭짓점이 벽 가운데 줄에서 이만큼(+두께 반) 안이면 그 벽 위에 있다
 OUTLINE_EDGE_M = 0.05  # 벽에서 이만큼 나간 점이 집 테두리 밖이면 그쪽으로는 못 간다 (테두리 위에 놓인 바깥벽)
 OUTLINE_STEP_M = 0.25  # 벽을 따라 이 간격으로 테두리까지 거리를 잰다
+OUTLINE_END_M = 0.01   # 벽 끝에서 이만큼 안쪽 점도 잰다 (끝에서 꺾인 테두리)
 MIN_WALL_H, MAX_WALL_H = 0.1, 5.0
 MIN_OPENING_H = 0.3
 
@@ -409,29 +410,41 @@ def _inside(ring, p) -> bool:
 
 def outline_reach(ring, w: Wall, n) -> float:
     """벽 w를 n 쪽으로 옮길 때 집 테두리 ring(벽 가운데 줄)을 넘지 않는 거리 m. 벽을 따라 여러 점에서 n 쪽으로 테두리까지 재어 가장 짧은 것.
-    한 점이라도 테두리 위에서 바로 앞이 밖이면(바깥벽) 0. 벽이 테두리 밖으로 삐져나온 곳(스캔 벽 끝)의 점은 보지 않는다.
-    웹 wallmove.outlineReach와 같다"""
+    재는 점: 양 끝 1 cm 안쪽, 25 cm 간격, 벽 앞으로 들어온 테두리 꼭짓점 자리 (지예 12-16: 점 사이로 들어온 홈·끝의 꺾임을 놓쳤다).
+    한 점이라도 테두리 위에서 바로 앞이 밖이면(바깥벽) 0. 벽 일부가 테두리 밖으로 삐져나온 곳(스캔 벽 끝)의 점은 보지 않는다.
+    벽이 통째로 테두리 밖이면(예전에 밖으로 민 벽) 안으로 돌아오는 쪽으로만 간다. 웹 wallmove.outlineReach와 같다"""
     L, (ux, uy) = math.dist(w.start, w.end), _unit(w)
-    inset = min(0.2, L / 4)
-    k = max(2, math.ceil((L - 2 * inset) / OUTLINE_STEP_M) + 1)
-    best = math.inf
-    for i in range(k):
-        t = inset + (L - 2 * inset) * i / (k - 1)
-        px, py = w.start[0] + ux * t, w.start[1] + uy * t
-        if not _inside(ring, (px + n[0] * OUTLINE_EDGE_M, py + n[1] * OUTLINE_EDGE_M)):
-            if _inside(ring, (px - n[0] * OUTLINE_EDGE_M, py - n[1] * OUTLINE_EDGE_M)):
-                return 0.0
-            continue
-        for a, b in zip(ring, list(ring[1:]) + [ring[0]]):
+    edges = list(zip(ring, list(ring[1:]) + [ring[0]]))
+
+    def hits(px, py):
+        out = []
+        for a, b in edges:
             ex, ey = b[0] - a[0], b[1] - a[1]
             den = n[0] * ey - n[1] * ex
             if abs(den) < 1e-12:
                 continue
             qx, qy = a[0] - px, a[1] - py
             r, v = (qx * ey - qy * ex) / den, (qx * n[1] - qy * n[0]) / den
-            if r > OUTLINE_EDGE_M and 0 <= v <= 1:
-                best = min(best, r)
-    return best
+            if r > OUTLINE_EDGE_M and -1e-9 <= v <= 1 + 1e-9:
+                out.append(r)
+        return sorted(out)
+
+    inset = min(OUTLINE_END_M, L / 4)
+    k = max(2, math.ceil((L - 2 * inset) / OUTLINE_STEP_M) + 1)
+    ts = {inset + (L - 2 * inset) * i / (k - 1) for i in range(k)}
+    ts |= {t for t in (((q[0] - w.start[0]) * ux + (q[1] - w.start[1]) * uy) for q in ring) if inset < t < L - inset}
+    best, inside, away = math.inf, False, math.inf
+    for t in sorted(ts):
+        px, py = w.start[0] + ux * t, w.start[1] + uy * t
+        if not _inside(ring, (px + n[0] * OUTLINE_EDGE_M, py + n[1] * OUTLINE_EDGE_M)):
+            if _inside(ring, (px - n[0] * OUTLINE_EDGE_M, py - n[1] * OUTLINE_EDGE_M)):
+                return 0.0
+            h = hits(px, py)  # 밖에 있는 점: 테두리로 들어갔다 다시 나가는 데까지. 안 만나면 멀어지는 쪽
+            away = min(away, h[1] if len(h) > 1 else (math.inf if h else 0.0))
+            continue
+        inside = True
+        best = min([best] + hits(px, py)[:1])
+    return best if inside else away
 
 
 def move_wall(room: Room, wall_id: str, distance_m: float, outline=None) -> tuple[Room, dict]:
@@ -450,8 +463,11 @@ def move_wall(room: Room, wall_id: str, distance_m: float, outline=None) -> tupl
     nx, ny = outward(room, wall_id)
     ring = outline if outline is not None else floor_outline(room.walls)
     k = 1.0 if d > 0 else -1.0
-    if ring and abs(d) > outline_reach(ring, w, (nx * k, ny * k)) + MERGE_M:
-        raise ValueError("outside")
+    if ring:
+        reach = outline_reach(ring, w, (nx * k, ny * k))
+        if abs(d) > reach + MERGE_M or reach < 0.001:
+            raise ValueError("outside")
+        d = k * min(abs(d), reach)  # 붙여 주는 거리 안으로 조금 넘친 것은 테두리에 세운다
     snap = []  # 바깥벽(새시) 면 앞까지 밀었으면 그 줄로 합친다 (지예 12-15: 면에 붙어 새시가 그대로 남고 창만 따라갔다)
     for s in room.walls:
         if s.wall_id == wall_id or not _parallel(s, w) or _overlap(w, s) < MIN_OVERLAP_M:

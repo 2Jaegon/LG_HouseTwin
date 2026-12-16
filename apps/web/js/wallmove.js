@@ -122,7 +122,7 @@ function covers(w, x) {
 // 집의 처음 바깥 테두리 [[x, z], ...] (벽 가운데 줄, 서버 room.outline). 벽 옮기기는 이 밖으로 못 나간다 (지예 12-16)
 let OUTLINE = null;
 export const setOutline = (ring) => { OUTLINE = Array.isArray(ring) && ring.length >= 3 ? ring : null; };
-const OUTLINE_EDGE_M = 0.05, OUTLINE_STEP_M = 0.25;
+const OUTLINE_EDGE_M = 0.05, OUTLINE_STEP_M = 0.25, OUTLINE_END_M = 0.01;
 const inside = (ring, p) => {
   let out = false;
   for (let i = 0; i < ring.length; i++) {
@@ -135,22 +135,39 @@ const inside = (ring, p) => {
  *  서버 wall_edit.outline_reach와 같다 */
 export function outlineReach(ring, w, n) {
   const L = Math.hypot(w.end[0] - w.start[0], w.end[1] - w.start[1]), [ux, uz] = unit(w);
-  const inset = Math.min(0.2, L / 4), k = Math.max(2, Math.ceil((L - 2 * inset) / OUTLINE_STEP_M) + 1);
-  let best = Infinity;
-  for (let i = 0; i < k; i++) {
-    const t = inset + (L - 2 * inset) * i / (k - 1), px = w.start[0] + ux * t, pz = w.start[1] + uz * t;
-    if (!inside(ring, [px + n[0] * OUTLINE_EDGE_M, pz + n[1] * OUTLINE_EDGE_M])) {
-      if (inside(ring, [px - n[0] * OUTLINE_EDGE_M, pz - n[1] * OUTLINE_EDGE_M])) return 0;
-      continue; // 테두리 밖으로 삐져나온 곳(스캔 벽 끝)의 점은 보지 않는다
-    }
+  const hits = (px, pz) => {
+    const out = [];
     for (let j = 0; j < ring.length; j++) {
       const a = ring[j], b = ring[(j + 1) % ring.length], ex = b[0] - a[0], ez = b[1] - a[1], den = n[0] * ez - n[1] * ex;
       if (Math.abs(den) < 1e-12) continue;
       const qx = a[0] - px, qz = a[1] - pz, r = (qx * ez - qz * ex) / den, v = (qx * n[1] - qz * n[0]) / den;
-      if (r > OUTLINE_EDGE_M && v >= 0 && v <= 1) best = Math.min(best, r);
+      if (r > OUTLINE_EDGE_M && v >= -1e-9 && v <= 1 + 1e-9) out.push(r);
     }
+    return out.sort((x, y) => x - y);
+  };
+  // 재는 점: 양 끝 1 cm 안쪽, 25 cm 간격, 벽 앞으로 들어온 테두리 꼭짓점 자리 (지예 12-16: 점 사이로 들어온 홈·끝의 꺾임을 놓쳤다)
+  const inset = Math.min(OUTLINE_END_M, L / 4), k = Math.max(2, Math.ceil((L - 2 * inset) / OUTLINE_STEP_M) + 1);
+  const ts = new Set();
+  for (let i = 0; i < k; i++) ts.add(inset + (L - 2 * inset) * i / (k - 1));
+  for (const q of ring) {
+    const t = (q[0] - w.start[0]) * ux + (q[1] - w.start[1]) * uz;
+    if (t > inset && t < L - inset) ts.add(t);
   }
-  return best;
+  let best = Infinity, isIn = false, away = Infinity;
+  for (const t of [...ts].sort((x, y) => x - y)) {
+    const px = w.start[0] + ux * t, pz = w.start[1] + uz * t;
+    if (!inside(ring, [px + n[0] * OUTLINE_EDGE_M, pz + n[1] * OUTLINE_EDGE_M])) {
+      if (inside(ring, [px - n[0] * OUTLINE_EDGE_M, pz - n[1] * OUTLINE_EDGE_M])) return 0;
+      // 테두리 밖으로 삐져나온 곳(스캔 벽 끝)의 점은 보지 않는다. 벽이 통째로 밖이면(예전에 밖으로 민 벽) 안으로 돌아오는 쪽으로만
+      const h = hits(px, pz);
+      away = Math.min(away, h.length > 1 ? h[1] : (h.length ? Infinity : 0));
+      continue;
+    }
+    isIn = true;
+    const h = hits(px, pz);
+    if (h.length) best = Math.min(best, h[0]);
+  }
+  return isIn ? best : away;
 }
 
 /** 옮길 수 있는 범위 m (+ 바깥쪽). 닿은 옆 벽이 0이 되는 곳까지, 비스듬해 0이 안 되면 끝을 넘기 1 mm 전까지.
