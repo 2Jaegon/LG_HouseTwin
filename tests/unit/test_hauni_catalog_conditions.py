@@ -228,3 +228,26 @@ def test_explicit_price_order_precedes_soft_household_preferences():
     out=rank_appliances([product('BIG','refrigerator',900_000,name='냉장고 650L'),product('SMALL','refrigerator',300_000,name='냉장고 350L')],
         {'household':{'minimum_people':4}},[],{'wanted':['refrigerator'],'sort':'price_asc'})
     assert out['groups'][0]['skus']==['SMALL','BIG']
+
+
+def test_hypothetical_addition_keeps_current_items_without_mutating_draft():
+    d=draft({'wanted':['cooktop'],'budget_krw':800_000,'budget_scope':'total'})
+    out=read_design_turn('정수기도 추가하면 얼마야?',d)
+    assert out['intent']=='hypothetical' and out['patch']=={}
+    assert out['candidate_needs']['wanted']==['cooktop','water_purifier']
+    assert d['needs']['wanted']==['cooktop']
+
+
+@pytest.mark.parametrize('text',['예산을 230만 원 정도로 올리면 어때?','230만 원 정도라면 어떤 조합이 나와?'])
+def test_heldout_conditional_budget_wording_remains_read_only(text):
+    d=draft({'wanted':['cooktop'],'budget_krw':800_000,'budget_scope':'total'})
+    out=read_design_turn(text,d)
+    assert out['intent']=='hypothetical' and out['patch']=={}
+    assert out['candidate_needs']['budget_krw']==2_300_000
+
+
+def test_existing_room_tv_unit_flow_is_not_changed_into_television_shopping():
+    d={**draft(), 'zone_id':'l1','zones':[{'zone_id':'l1','name':'거실','purpose':'living'}]}
+    out=read_design_turn('TV장을 추가할게요',d)
+    assert out['patch']['interests']==['tv_storage']
+    assert not out['patch'].get('needs')
