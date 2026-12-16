@@ -242,3 +242,35 @@ test('missing modeled drawer travel stays null instead of inventing a distance',
   assert.equal(r.parts[0].preview_limit_mm, null);
   assert.equal(r.parts[0].official_travel_mm, null);
 });
+
+async function stateKey(rigs, openings) {
+  const {rigSweepStateKey} = await import(await moduleUrl(new URL('js/rigs/sweep.js', WEB)));
+  return rigSweepStateKey(rigs, openings);
+}
+test('sweep cache key follows actual controller state rather than a changed target', async () => {
+  let current = 0, goal = 0;
+  const rigs = new Map([['one', {c: {snapshot: () => ({door_deg: current})}, d: {state: () => ({door: goal})}}]]);
+  const before = await stateKey(rigs);
+  goal = 90; assert.equal(await stateKey(rigs), before);
+  current = 30; assert.notEqual(await stateKey(rigs), before);
+});
+
+test('sweep cache key includes actual door-layer movement and visibility', async () => {
+  const openings = new THREE.Group(), leaf = new THREE.Group(); leaf.name = 'Leaf'; openings.add(leaf);
+  const before = await stateKey(new Map(), openings);
+  leaf.rotation.y = .3; assert.notEqual(await stateKey(new Map(), openings), before);
+  const rotated = await stateKey(new Map(), openings);
+  leaf.visible = false; assert.notEqual(await stateKey(new Map(), openings), rotated);
+});
+
+test('cache key is stable across rig-map insertion order', async () => {
+  const a = {c: {snapshot: () => ({doors: {left: 20, right: 0}})}}, b = {c: {snapshot: () => ({door_deg: 40})}};
+  assert.equal(await stateKey(new Map([['a', a], ['b', b]])), await stateKey(new Map([['b', b], ['a', a]])));
+});
+
+test('missing snapshots use real node transforms and snapshot failures disable caching', async () => {
+  const root = new THREE.Group(), rigs = new Map([['one', {c: {}, root}]]), before = await stateKey(rigs);
+  root.position.x = .2; assert.notEqual(await stateKey(rigs), before);
+  rigs.get('one').c.snapshot = () => {throw Error('unavailable');};
+  assert.equal(await stateKey(rigs), null);
+});
