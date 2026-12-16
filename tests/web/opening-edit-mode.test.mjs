@@ -30,9 +30,9 @@ test("벽 고치기 카드에는 창·문 편집이 없고, 창·문 카드에�
   assert.match(css, /\.wm\.opk \.wall-only, \.wm\.wallk \.op-only \{ display: none; \}/);
 });
 
-test("창·문 모드에서는 벽을 옮기지 않는다 (끌기·바닥 누르기·미리 보기)", () => {
+test("창·문 모드에서는 벽을 옮기지 않는다 (끌기·미리 보기. 바닥 누르기로 옮기는 것은 12-16에 없앰)", () => {
   assert.match(src, /wallDrag: \(id\) => wallMove\?\.kind === "wall" && wallMove\.id === id,/);
-  for (const k of ["to: (p) => {", "hover: (p) => {", "drag: (p, o = {}) => {"]) {
+  for (const k of ["hover: (p) => {", "drag: (p, o = {}) => {"]) {
     const i = src.indexOf(`    ${k}`);
     assert.ok(i > 0, k);
     assert.match(src.slice(i, i + 200), /wallMove\?\.kind === "wall" && wallMove\.id/);
