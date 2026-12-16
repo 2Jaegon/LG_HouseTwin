@@ -161,7 +161,7 @@ def read_design_turn(text: str, draft: dict | None = None, reader=None, *, produ
         candidate = merge_needs(d.get("needs"), {**said, "replace": bool(said["buy"]) if intent == "lookup" else said.get("replace", False)})
         if said.get("query"):
             # 정확 모델 조회는 현재 찾는 품목/예산 때문에 숨기지 않는다.
-            candidate = {"wanted": said["buy"], "owned": [], "query": said["query"], "prefs": {}, "caps": {}}
+            candidate = merge_needs({}, said)  # 이전 초안 제한은 제외하되 이번 발화의 명시 조건은 모두 보존
         if said.get("budget_krw") and intent == "hypothetical":
             candidate["budget_scope"] = said.get("budget_scope") or (d.get("needs") or {}).get("budget_scope")
         current = next((z for z in d.get("zones") or [] if z["zone_id"] == d.get("zone_id")), None)
