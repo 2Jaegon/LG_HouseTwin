@@ -6,21 +6,27 @@ const validRecommendation=row=>row&&typeof row.sku==='string'&&!!row.sku.trim()
   &&(row.rank==null||Number.isFinite(row.rank))
   &&(row.reasons==null||Array.isArray(row.reasons)&&row.reasons.every(reason=>typeof reason==='string'
     ||reason&&typeof reason==='object'&&!Array.isArray(reason)&&['label','reason'].every(k=>reason[k]==null||typeof reason[k]==='string')));
+// 하우니 대화로 모은 가전 조건 (서버 core/appliance_needs.py merge_needs와 같은 모양). 대화와 왼쪽 패널이 같은 것을 보낸다
+const needsOf=fs=>fs.needs&&(fs.needs.wanted?.length||fs.needs.budget_krw||fs.needs.sort)?{wanted:fs.needs.wanted||[],owned:fs.needs.owned||[],
+  budget_krw:fs.needs.budget_krw||null,budget_scope:fs.needs.budget_scope||null,sort:fs.needs.sort||null,
+  prefs:Object.fromEntries(Object.entries(fs.needs.prefs||{}).filter(([,v])=>v!=null))}:null;
 export function recommendationRequest(fs) {
-  return fs.scope==='kitchen'?{scope:'kitchen',zone_id:fs.zone?.zone_id}:{scope:'wall',wall_id:fs.wall_id,wall_range_mm:fs.wall_range_mm};
+  const needs=needsOf(fs);
+  return {...(fs.scope==='kitchen'?{scope:'kitchen',zone_id:fs.zone?.zone_id}:{scope:'wall',wall_id:fs.wall_id,wall_range_mm:fs.wall_range_mm}),...(needs?{needs}:{})};
 }
 export const recommendationKey=(fs,profile)=>JSON.stringify([recommendationRequest(fs),fs.zone?.polygon_m,fs.clear,fs.site,profile]);
 export async function loadRecommendations(fs,api,pid,{profile,current=()=>true,changed,context,force=false}={}) {
   const key=recommendationKey(fs,profile);
   if(!force&&fs.recommendation_key===key)return;
   const seq=fs.recommendation_seq=(fs.recommendation_seq||0)+1;
-  fs.recommendation_key=key;fs.recommendationsLoading=true;fs.recommendationError=null;fs.recommendations=[];
+  fs.recommendation_key=key;fs.recommendationsLoading=true;fs.recommendationError=null;fs.recommendations=[];fs.recommendation_groups=null;fs.budget_question=null;
   try {
     const r=await api(`/api/projects/${encodeURIComponent(pid)}/assembly/recommendations`,{method:'POST',body:JSON.stringify(recommendationRequest(fs))});
     if(seq!==fs.recommendation_seq||key!==recommendationKey(fs,profile)||!current())return;
     if(!r||!Array.isArray(r.recommendations)||r.recommendations.some(row=>!validRecommendation(row)))throw new Error('추천 응답을 확인하지 못했어요. 다시 시도해 주세요.');
     const seen=new Set();
     fs.planning_context=r.planning_context||{};fs.recommendations=(Array.isArray(r.recommendations)?r.recommendations:[]).filter(row=>typeof row?.sku==='string'&&!seen.has(row.sku)&&seen.add(row.sku));fs.recommendation_revision=r.revision;
+    fs.recommendation_groups=Array.isArray(r.groups)?r.groups:null;fs.budget_question=r.budget_question||null;
     context?.(fs.planning_context);
   } catch(e) {if(seq===fs.recommendation_seq&&current())fs.recommendationError=e.message||'추천 정보를 읽지 못했어요';}
   finally {if(seq===fs.recommendation_seq){fs.recommendationsLoading=false;changed?.();}}
@@ -42,6 +48,7 @@ export function recommendationBadge(fs) {
 }
 /** 가구원 수 한 줄. 서버는 모르면 'unknown'을 보낸다. */
 export function householdText(h) {
+  if(Number.isInteger(h?.people_count))return `가구원 수 ${h.people_count}명`;
   if(h?.confirmed_count===true&&h.label&&h.label!=='unknown')return h.label;
   if(Number.isInteger(h?.minimum_people))return `${h.minimum_people}인 이상`;
   return '가구원 수 모름';
