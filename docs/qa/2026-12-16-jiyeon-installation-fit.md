@@ -1,6 +1,6 @@
 # 지연 모델의 설치 판정·3D 개폐 연결 검수
 
-브랜치 `work/jiyeon-installation-fit`, PR #240. 앱 `69e60551`·모델 자료 `jiyeonson@0adbbfa2`에서 시작해 최신 앱 `3a9dcd1f`를 일반 merge했다. 원본 모델·개인 작업·환경파일을 보존했다. 운영 DB 변경·원격 머지·배포는 실행하지 않는다.
+브랜치 `work/jiyeon-installation-fit`, PR #240. 앱 `69e60551`·모델 자료 `jiyeonson@0adbbfa2`에서 시작해 앱 `3a9dcd1f`, 이후 병행 작업이 끝난 최신 `6881eddd`를 일반 merge했다(통합 `7668a9d6`). 원본 모델·개인 작업·환경파일을 보존했다. 운영 DB 변경·원격 머지·배포는 실행하지 않는다.
 
 ## 정확한 소유 범위
 
@@ -28,7 +28,7 @@
 7. **저상 식기세척기**: DEE6BGE·DEE6EWE는 제품전면590mm와 걸레받이120mm일 때 다리20mm·내고835mm를 함께 본다. 표준 설명서 개구부와 가이드의 얕은 장 호스 예외를 구분한다. 호스·고정·후퇴 미확인은 남기고 DU 조건을 유지한다.
 8. **재판정**: 장 동기화가 알려진 개방 위반·오븐 높이 위반을 unknown/fit으로 덮지 않는다. 숨긴 개구부도 일반 배치와 같은 실제 벽 구조로 검사한다.
 
-주요 파일: `recommender/gaps.py`, `pose.py`, `motion_space.py`, `cabinet_fit.py`, `door_clearance.py`, `appliance_site.py`, `core/service_cabinet.py`, `service_appliance_install.py`, `service_home.py`, `apps/web/js/rigs/sweep.js`, `viewer.js`, `doorpanel.js`, `installanswers.js`. 기존 install-answer의 값에 짧은 선택 문자열을 추가했다. 판정은 코드가 계산한다. SW `lgb-shell-v360`.
+주요 파일: `recommender/gaps.py`, `pose.py`, `motion_space.py`, `cabinet_fit.py`, `door_clearance.py`, `appliance_site.py`, `core/service_cabinet.py`, `service_appliance_install.py`, `service_home.py`, `apps/web/js/rigs/sweep.js`, `viewer.js`, `doorpanel.js`, `installanswers.js`. 기존 install-answer의 값에 짧은 선택 문자열을 추가했다. 판정은 코드가 계산한다. SW는 최신 기준의364와 이 작업360을 보존해 **lgb-shell-v365**로 통합했다.
 
 ## TDD·독립 검토
 
@@ -41,9 +41,9 @@
 
 ## 최종 자동 검사
 
-전체 Python은 소스 `7395c8d2`에서 `uv run --no-sync pytest --all -n2 -q --tb=short -o tmp_path_retention_policy=failed -o tmp_path_retention_count=1`로 재실행해 **6453통과·12skip·3xfail·0실패**(1084.56초)였다. 실제 Blender5.3를 지정하고 외부 AI 키를 제거했다. 이후 표시 전용 배너 수정 `1867dec3`에서 관련 Python47건을 추가 실행해 모두 통과했다. Python 판정 소스는 이 사이에 바꾸지 않았다.
+최신 기준 통합 소스 **7668a9d6**에서 `uv run --no-sync pytest --all -n2 -q --tb=short -o tmp_path_retention_policy=failed -o tmp_path_retention_count=1`를 실행해 **6454통과·12skip·3xfail·0실패**(899.89초)였다. 실제 Blender5.3를 지정하고 외부 AI 키를 제거했다. 이전7395c8d2의 전체6453통과와 표시 전용1867dec3의 관련47통과 뒤, 기준 브랜치 병행 변경까지 합쳐 전체를 다시 확인한 결과다.
 
-- 최종 UI 소스 `1867dec3` 전체 웹 `node --test --test-concurrency=4 tests/web/*.test.mjs`: **1653통과·4skip·0실패**.
+- UI 소스 `1867dec3` 전체 웹1653통과·4skip. 이후 최신 `6881eddd` 통합본 `7668a9d6`에서 같은 전체 웹 명령을 다시 실행해 **1660통과·4skip·0실패**.
 - 부모 통합 커버리지209통과: motion_space88%·cabinet_fit92%·door_clearance99%, 합계95%. 별도 상부/배치 실행문은 gaps97.2%·pose90.9%.
 - 하위 관련 검사: 정수기132통과(판정98%·설비99%), 현장 입력170통과 및 후속94통과(합계93%), 실제 GLB 경로 관련94통과(V8 함수94.3%·블록83%). 측정 방식을 구분한다.
 - Python33파일 AST·JS11파일 `node --check`·JSON6파일 파싱과 `git diff --check` 통과. 추가 행의 비밀값 패턴·비공개/바이너리 자산 검사 통과. 별도 빌드·TypeScript·lint 설정이 없는 정적 웹이므로 이를 실행했다고 표시하지 않는다. `GRAPHIFY_BACKEND=none`으로 최종 그래프를 갱신했다.
@@ -58,6 +58,7 @@
 - W2421EEAMR 뒤쪽 수도를 UI로 저장하자 해당 도면의 왼쪽300·뒤200·오른쪽50mm·높이2000mm 질문이 나왔다. 왼쪽299mm는불가,300mm 고객입력은확인필요였다.
 - WU523AWB80mm 불가 후에도 수정 양식이 남고28mm 고객입력은확인필요였다. 자동화 스크롤이 숫자 입력을 바꾸는 일을 피하려고 후반 숫자 경계 검수는 실제 DOM 양식의 `requestSubmit()`으로 프런트 저장 핸들러를 실행했다. 마우스 클릭 검수와 구분한다.
 - 명시 저장 완료→새로고침 뒤16개 배치, S836 모델·치수·내고1800·불가, 정수기28mm, 워시타워 rear/300 입력이 유지됐다. 구매·설치 신청은 제출하지 않았다.
+- 이후 최신 기준 병합 뒤 서버를 `7668a9d6`로 재시작해 실제 HTTP 응답의16배치·S836 불가·28mm/rear300 고객입력 확인필요와 SW365/경로검사 모듈을 다시 확인했다(`merged-runtime-smoke.json`). Ego 시각/조작 검수는 앞선1867dec3에서 수행한 것으로 구분한다.
 
 로그·화면은 정적 폴더 밖 `work/jiyeon-installation-fit-qa-20261216/`에 있다. 대표 화면 `dev-s836-open-actual.png`, `dev-cabinet-actual-sweep.png`, `dev-water-hole-80.png`, `dev-water-hole-28.png`, `dev-laundry-tap-confirmation.png`; 결과 `browser-final-reload-proof.json`, `browser-water-evidence.json`, `browser-laundry-evidence.json`. 계정·토큰·원본 사진·ZIP과 함께 git에 추가하지 않았다.
 
