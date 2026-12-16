@@ -9,7 +9,7 @@ import pytest
 from core import model_datum as md
 from core.kitchen_area import foot, polygon_inside
 from core.models import MeasuredDims, Room, ScannedDims, Wall, Zone
-from core.service import Service
+from core.service import Catalog, Service
 from recommender.fit import FitConfig, Verdict
 from recommender.finder import Conditions
 
@@ -27,6 +27,7 @@ INDEX = json.loads((MODELS / "index.json").read_text(encoding="utf-8"))["models"
 def service(tmp_path_factory):
     return Service(
         storage=tmp_path_factory.mktemp("legacy-envelope"),
+        catalog=Catalog([ROOT / "data/catalog/products.json"], lineup=ROOT / "data/catalog/lineup.json"),
         fit_cfg=FitConfig(margin_scanned_mm=0, margin_measured_mm=0, scanned_max_conditional=False),
     )
 
