@@ -292,3 +292,15 @@ def test_catalog_request_with_family_does_not_trigger_layout_preview():
 def test_hypothetical_household_is_explicit_candidate_context_only():
     out=read_design_turn('만약 여섯 명이면 어떤 식기세척기가 좋아? 비교만 해줘',draft())
     assert out['patch']=={} and out['candidate_people_count']==6
+
+
+def test_model_query_keeps_this_turn_sort_budget_dimensions_but_not_old_restrictions():
+    previous={'wanted':['refrigerator'],'budget_krw':100_000,'prefs':{'color':'베이지'},'caps':{'refrigerator':80_000}}
+    out=read_design_turn('DUE6 중 150만 원 이하 싼 순으로 보여줘',draft(previous))
+    candidate=out['candidate_needs']
+    assert candidate['query']=='DUE6' and candidate['sort']=='price_asc'
+    assert candidate['budget_krw']==1_500_000 and candidate['caps']=={} and candidate['prefs']=={}
+    assert out['patch']=={}
+    out=read_design_turn('DUE6 중 본체 폭 65cm 이하만 보여줘',draft(previous))
+    assert out['candidate_needs']['dimensions']['*']==[{'kind':'body','axis':'w','max_mm':650}]
+    assert out['candidate_needs']['budget_krw'] is None
