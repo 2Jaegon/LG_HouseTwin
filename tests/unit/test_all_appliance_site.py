@@ -1,0 +1,69 @@
+"""이전 소유 모델 밖의 확인된 공식 설치 조건도 실제 위치로 판정한다."""
+import json
+from pathlib import Path
+
+import pytest
+
+from core.models import Product
+from recommender.appliance_site import evaluate_appliance_site
+from recommender.fit import required_space
+
+MICROWAVES = "MW23FDI MWJ23PI MW23FD MW23GDI MW23BDI MW23WDI MW23BPI MW23WD MW23GD MW23BD MW23BP MW30EDN MW20GDN MW20CDN MWE25HD MW25B MWJ25E MWJ20EDN MW22CA MW30BDN MWJ23EI".split()
+GAPS = {"left": 100, "right": 100, "back": 100, "top": 200}
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def check(result, name):
+    return next(c for c in result["checks"] if c["type"] == name)
+
+
+@pytest.mark.parametrize("sku", MICROWAVES)
+def test_official_microwave_support_is_a_real_height_constraint(sku):
+    below = evaluate_appliance_site(sku, base_m=.849, clearance_mm=GAPS)
+    assert below["supported"] is True
+    assert below["status"] == "no_fit"
+    assert check(below, "support_height")["required"] == 850
+    boundary = evaluate_appliance_site(sku, base_m=.850, clearance_mm=GAPS)
+    assert check(boundary, "support_height")["status"] == "fit"
+    assert check(boundary, "door_path")["status"] == "pending"
+    assert boundary["status"] == "conditional"
+
+
+@pytest.mark.parametrize("value", [None, True, float("nan"), float("inf"), -1])
+def test_bad_or_missing_microwave_support_never_approves(value):
+    assert check(evaluate_appliance_site("MW23FDI", base_m=value), "support_height")["status"] == "pending"
+
+
+def test_confirmation_cannot_replace_current_microwave_geometry():
+    answer = {"support_height": {"verified_by": "technician", "value": 900}}
+    result = evaluate_appliance_site("MW23FDI", base_m=.750, answers=answer)
+    assert check(result, "support_height")["input"] == 750
+    assert result["status"] == "no_fit"
+
+
+def test_sc5_keeps_asymmetric_minima_and_unknown_hinge_path():
+    rows = json.loads((ROOT / "data/catalog/products.json").read_text(encoding="utf8"))["products"]
+    p = Product.model_validate(next(x for x in rows if x["sku"] == "SC5GMR80S"))
+    assert (p.clearance_mm.lateral("left"), p.clearance_mm.lateral("right")) == (30, 40)
+    assert required_space(p)[0] == {"width": 670, "height": 1990, "depth": 670}
+    actual = {"left": 30, "right": 39, "back": 50, "top": 25}
+    bad = evaluate_appliance_site(p.sku, clearance_mm=actual)
+    assert check(bad, "ventilation_right")["status"] == "no_fit"
+    good = evaluate_appliance_site(p.sku, clearance_mm={**actual, "right": 40})
+    assert good["status"] == "conditional"
+    assert check(good, "door_path")["status"] == "pending"
+
+
+@pytest.mark.parametrize("sku", ["SS4RHS60E", "SS4RWS60E"])
+def test_shoe_care_ceiling_and_walls_are_not_front_door_distance(sku):
+    result = evaluate_appliance_site(sku, clearance_mm={"left": 50, "right": 50, "back": 50, "top": 199})
+    assert result["status"] == "no_fit"
+    assert check(result, "ventilation_top")["required"] == 200
+
+
+def test_performance_recommendation_does_not_become_hard_installation_failure():
+    result = evaluate_appliance_site("AS305DWWL", clearance_mm={"left": 100, "right": 100, "back": 100})
+    assert result["supported"] is True
+    assert result["status"] == "conditional"
+    assert all(c["status"] != "no_fit" for c in result["checks"])
+    assert any("권장" in c["note"] for c in result["checks"])
