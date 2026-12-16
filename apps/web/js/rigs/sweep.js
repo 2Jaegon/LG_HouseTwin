@@ -13,7 +13,14 @@ const resultBase = () => ({ status: "needs_verification", approximate: true, phy
 const unavailable = (part, reason) => ({ id: part.id, kind: part.kind, max: part.max,
   official_max_deg: part.official ? part.officialDeg ?? null : null, reference_deg: part.referenceDeg ?? null,
   complete: false, reason, mesh_count: 0, first_collision: null,
+  preview_travel_mm: null, preview_limit_mm: null, official_travel_mm: part.officialMm ?? null,
   preview_limit: { value: null, unit: part.kind === "door" ? "deg" : "fraction" } });
+function drawerTravel(part, spec) {
+  if (part.kind !== "drawer") return null;
+  const source = spec?.drawers?.[part.id] || spec?.nodes?.[part.id] || (spec?.tray?.node === part.id ? spec.tray : null);
+  const value = source?.travel_mm ?? (source?.travel_m == null ? null : source.travel_m * 1000);
+  return Number.isFinite(value) && value >= 0 ? value : null;
+}
 const boxOf = p => p.box.clone().applyMatrix4(p.node.matrixWorld);
 const validBox = box => box?.isBox3 && !box.isEmpty() && [...box.min.toArray(), ...box.max.toArray()].every(Number.isFinite);
 const changed = (a, b) => a.elements.some((v, i) => Math.abs(v - b.elements[i]) > 1e-9);
@@ -99,6 +106,7 @@ export function inspectRigSweep({ template, spec, makeController, parts = rigPar
     }
     for (const part of chosen) {
       const row = unavailable(part, "unavailable"), unit = row.preview_limit.unit;
+      row.preview_travel_mm = drawerTravel(part, spec);
       result.parts.push(row);
       try {
         const pivot = clone.getObjectByName(part.id);
@@ -149,6 +157,7 @@ export function inspectRigSweep({ template, spec, makeController, parts = rigPar
         row.first_collision = candidates[0] || null;
         row.candidates = candidates.slice(0, 40);
         row.preview_limit = { value: row.first_collision ? row.first_collision.interval[0] : part.max, unit };
+        row.preview_limit_mm = row.preview_travel_mm == null ? null : row.preview_limit.value * row.preview_travel_mm;
         row.samples = near.length ? row.required_samples : 3;
         result.candidate_count += hits.size;
       } catch (e) { row.reason = e.message; }
@@ -162,7 +171,7 @@ export function inspectRigSweep({ template, spec, makeController, parts = rigPar
     try { disposeMaterials(); } catch { failed = true; }
     if (failed) {
       result.reason = "cleanup_failed";
-      for (const part of result.parts) { part.complete = false; part.reason = "cleanup_failed"; part.preview_limit.value = null; }
+      for (const part of result.parts) { part.complete = false; part.reason = "cleanup_failed"; part.preview_limit.value = null; part.preview_limit_mm = null; }
     }
   }
   return result;
