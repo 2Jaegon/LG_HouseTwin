@@ -70,6 +70,11 @@ def assess(placement: dict, product, checklist: dict, answers: dict | None = Non
                        "source_checked_at": rule["source_checked_at"],
                        "note": rule.get("label", key) + " · " + ("기사 확인 필요" if not trusted else "현장 확인")})
     for question in questions:
+        # 포터블 인덕션의 일반 질문에 매립용 타공·장 고정 키트를 요구하지 않는다.
+        # 위에서 평가한 정확 SKU 규칙은 보존하며 전원·설치 근거 미확인은 계속 남긴다.
+        if (getattr(product, "category", None) == "cooktop" and product.install_type == "freestanding"
+                and question["type"] in ("cutout", "installation_kit")):
+            continue
         if any(c["type"] == question["type"] for c in checks):
             continue
         checks.append({"type": question["type"], "status": "pending", "input": (answers.get(question["type"]) or {}).get("value"),
