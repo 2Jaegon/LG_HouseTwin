@@ -69,3 +69,14 @@ def test_directional_requirements_rotate_with_product(yaw):
     gaps = measure(room(), product(left=30, right=40), Pose((2, 2), yaw), others=[obstacle])
     assert gaps["right"]["ref"] == "cab"
     assert gaps["right"]["ok"] is False
+
+
+@pytest.mark.parametrize("sign,need", [(-1, 30), (1, 40)])
+def test_moving_neighbor_cabinet_keeps_appliance_facing_side_requirement(sign, need):
+    other = cabinet(2)
+    other.update(sku="directional-fixture", clearance_mm={"left": 30, "right": 40, "back": 50})
+    target = product(side=0)
+    side = "right" if sign == -1 else "left"
+    result = measure(room(), target, Pose((2+sign*.635, 2), math.pi/2), others=[other])
+    assert result[side]["need_mm"] == need
+    assert result[side]["ok"] is (need <= 35)
