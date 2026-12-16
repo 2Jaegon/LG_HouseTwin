@@ -223,11 +223,11 @@
         "guide_source": {
           "kind": "official_install_guide",
           "url": "https://www.lge.co.kr/story/user-guide/dishwashers-install-guide",
-          "title": "LG 식기세척기 설치가이드 DE* 낮은 걸레받이용 도어 오픈 공간",
+          "title": "LG 식기세척기 설치가이드 DE* 저상 설치 공간·다리·걸레받이 조건",
           "checked_at": "2026-12-16",
           "scope": "공식 가이드가 명시한 DE* 빌트인 전용 낮은 걸레받이용(100mm). 이 규칙의 exact SKU 두 개에만 적용. 사진 리그의 각도·랙 인출·사람 통행 공간과 별개.",
-          "reference_plane": "product_front",
-          "image_url": "https://www.lge.co.kr/kr/story/user-guide/images/dishwashers-install-guide/recommend-list04-05.png"
+          "reference_plane": "named_per_check",
+          "image_url": "https://www.lge.co.kr/kr/story/user-guide/images/dishwashers-install-guide/recommend-list04-04_modify.png"
         },
         "manual_standard_opening_mm": {
           "w": {
