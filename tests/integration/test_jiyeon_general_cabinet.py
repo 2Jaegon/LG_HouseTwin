@@ -54,3 +54,18 @@ def test_lid_fridge_cannot_be_certified_under_950mm_cavity(ctx):
     assert chk['verdict']=='no_fit'
     check=next(x for x in chk['checks'] if x['code']=='lid_open_height')
     assert check['status']=='blocked' and check['have_mm']==950 and check['need_mm']==1448
+
+
+def test_host_upper_cabinet_is_measured_instead_of_ceiling(ctx):
+    c,pid,_=ctx
+    cab=c.post(f'/api/projects/{pid}/cabinets',json={'kind':'fridge','mode':'existing','sku':'S836MEE022',
+        'measured_mm':{'w':1100,'h':1800,'d':1000}}).json()['placement']
+    home=c.get(f'/api/projects/{pid}').json()
+    app=next(x for x in home['scene_state']['placements'] if x.get('in_cab')==cab['placement_id'])
+    r=c.post(f'/api/projects/{pid}/pose-check',json={'sku':app['sku'],'placement_id':app['placement_id'],
+        'center_xz':app['center_xz'],'yaw_rad':app['yaw_rad'],'snap':False})
+    assert r.status_code==200,r.text
+    top=r.json()['gaps']['top']
+    assert top['mm']==pytest.approx(10,abs=.1)
+    assert top['kind']=='placement' and top['ref']==cab['placement_id']
+    assert top['ok'] is False and top['need_mm']==20
