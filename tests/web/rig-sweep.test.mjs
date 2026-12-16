@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import vm from 'node:vm';
 import * as THREE from '../../apps/web/vendor/three/three.module.min.js';
 
 const WEB = new URL('../../apps/web/', import.meta.url), urls = new Map();
@@ -243,9 +244,9 @@ test('missing modeled drawer travel stays null instead of inventing a distance',
   assert.equal(r.parts[0].official_travel_mm, null);
 });
 
-async function stateKey(rigs, openings) {
+async function stateKey(rigs, openings, obstacleRoots) {
   const {rigSweepStateKey} = await import(await moduleUrl(new URL('js/rigs/sweep.js', WEB)));
-  return rigSweepStateKey(rigs, openings);
+  return rigSweepStateKey(rigs, openings, obstacleRoots);
 }
 test('sweep cache key follows actual controller state rather than a changed target', async () => {
   let current = 0, goal = 0;
@@ -273,4 +274,44 @@ test('missing snapshots use real node transforms and snapshot failures disable c
   root.position.x = .2; assert.notEqual(await stateKey(rigs), before);
   rigs.get('one').c.snapshot = () => {throw Error('unavailable');};
   assert.equal(await stateKey(rigs), null);
+});
+
+
+test('late non-rig model geometry invalidates the previously clear sweep cache', async () => {
+  const f = fixture(), productRoot = new THREE.Group(), other = new THREE.Group();
+  productRoot.add(other);
+  const placeholder = new THREE.Mesh(new THREE.BoxGeometry(.1, .1, .1), new THREE.MeshBasicMaterial());
+  placeholder.position.set(3, .5, 3); other.add(placeholder);
+  const rigs = new Map([['A', {c: {snapshot: () => ({door_deg: 0})}}]]), cache = new Map();
+  const savedPlacement = Object.freeze({placement_id: 'B', center_xz: [3, 3], size_m: [.6, .8, .6]});
+  let checks = 0;
+  async function cachedCheck() {
+    const key = await stateKey(rigs, null, productRoot);
+    if (!cache.has(key)) {checks++; cache.set(key, await inspect({...f, obstacles: [{id: savedPlacement.placement_id, root: other}]}));}
+    return cache.get(key);
+  }
+  assert.equal((await cachedCheck()).candidate_count, 0);
+  await cachedCheck(); assert.equal(checks, 1);
+  // 일반 가구의 실제 GLB 자식만 늦게 붙는다. 저장 위치·모델번호·리그 A의 snapshot은 그대로다.
+  const actual = new THREE.Mesh(new THREE.BoxGeometry(.01, .04, .01), new THREE.MeshBasicMaterial());
+  actual.name = 'ChairArmActual'; actual.position.set(...at(55)); other.add(actual);
+  const result = await cachedCheck();
+  assert.equal(checks, 2, 'the new obstacle geometry must trigger a new sweep');
+  assert.ok(result.candidate_count > 0);
+  assert.equal(result.parts[0].first_collision.obstacle, 'B');
+  await cachedCheck(); assert.equal(checks, 2);
+});
+
+test('viewer includes current non-rig product geometry in its cache key', async () => {
+  const {rigSweepStateKey} = await import(await moduleUrl(new URL('js/rigs/sweep.js', WEB)));
+  const source = fs.readFileSync(new URL('js/viewer.js', WEB), 'utf8');
+  const line = source.match(/    rigSweepStateKey\(\) \{[^\n]+/)[0].trim().replace(/,$/, '');
+  const products = new THREE.Group(), model = new THREE.Group(), openingDoors = {group: new THREE.Group()};
+  const api = vm.runInNewContext(`({${line}})`, {rigs: new Map(), products, model, openingDoors, actualRigSweepStateKey: rigSweepStateKey});
+  const before = api.rigSweepStateKey();
+  products.add(new THREE.Mesh(new THREE.BoxGeometry(.2, .3, .4), new THREE.MeshBasicMaterial()));
+  assert.notEqual(api.rigSweepStateKey(), before, 'the real viewer method must expose late-loaded geometry changes');
+  const loaded = api.rigSweepStateKey();
+  products.children[0].material.color.set('#ff0000');
+  assert.equal(api.rigSweepStateKey(), loaded, 'material-only changes do not need another physical sweep');
 });

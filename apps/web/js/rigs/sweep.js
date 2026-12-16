@@ -177,12 +177,26 @@ export function inspectRigSweep({ template, spec, makeController, parts = rigPar
   return result;
 }
 /** 실제 개폐값과 새 문 레이어 자세만으로 만든 캐시 키. 목표값은 읽지 않는다. 실패하면 재검사를 위해 null. */
-export function rigSweepStateKey(rigs = new Map(), openingRoot = null) {
+export function rigSweepStateKey(rigs = new Map(), openingRoot = null, obstacleRoots = null) {
   function transforms(root) {
     if (!root?.isObject3D) return null;
     root.updateWorldMatrix(true, true);
     const rows = [];
     root.traverse(node => rows.push([node.uuid, node.visible, node.matrixWorld.elements.slice()]));
+    return rows;
+  }
+  function obstacleGeometry(roots) {
+    const rows = [];
+    for (const root of Array.isArray(roots) ? roots : [roots]) {
+      if (!root?.isObject3D) continue;
+      root.updateWorldMatrix(true, true);
+      root.traverse(node => {
+        if (!node.isMesh || !node.geometry || node.userData.verdictPlate || node.userData.reserved || node.userData.role === "gap") return;
+        // 비리그 가구도 임시 상자에서 실제 GLB로 바뀐다. 저장 배치가 같아도 실제 메시 세대가 다르면 다시 검사한다.
+        rows.push([node.uuid, node.geometry.uuid, node.geometry.attributes.position?.version ?? 0,
+          node.geometry.index?.version ?? 0, node.visible, node.matrixWorld.elements.slice()]);
+      });
+    }
     return rows;
   }
   function stable(value) {
@@ -195,6 +209,6 @@ export function rigSweepStateKey(rigs = new Map(), openingRoot = null) {
       const controller = rig.c || rig;
       return [id, typeof controller.snapshot === "function" ? controller.snapshot() : transforms(rig.root)];
     });
-    return JSON.stringify(stable({ rigs: states, openings: transforms(openingRoot) }));
+    return JSON.stringify(stable({ rigs: states, openings: transforms(openingRoot), obstacle_geometry: obstacleGeometry(obstacleRoots) }));
   } catch { return null; }
 }
