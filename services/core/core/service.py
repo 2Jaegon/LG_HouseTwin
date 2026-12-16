@@ -563,15 +563,16 @@ class Service(RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin
     # ---- room ----
     def _load_room(self, pid: str) -> Room:
         """스캔 그대로(+실측). 저장할 때는 이걸 고쳐서 저장한다 (가구 옮긴 자리가 스캔에 섞이지 않게)."""
+        from worker.plan_room import mark_closet_fronts
         from worker.sink_seat import seat_sinks
         from worker.tidy import tidy_openings
 
         p = self.get_project(pid)
         path = self.root / p["scan"]["room_json"]
         room = Room.model_validate_json(path.read_text(encoding="utf-8"))
-        fixed = seat_sinks(tidy_openings(room), bath=lambda: self._raw_bath_sinks(pid, room))
+        fixed = seat_sinks(mark_closet_fronts(tidy_openings(room)), bath=lambda: self._raw_bath_sinks(pid, room))
         if fixed is not room:
-            # 예전에 만든 집: 벽이 가로지르는 문, 겹친 문, 하부장 안에 묻힌 개수대를 바로잡아 다시 써 두고 3D도 새로 만든다
+            # 예전에 만든 집: 벽이 가로지르는 문, 겹친 문, 하부장 안에 묻힌 개수대, 표시 없는 붙박이장 앞면을 바로잡아 다시 써 두고 3D도 새로 만든다
             path.write_text(fixed.model_dump_json(indent=2), encoding="utf-8")
             if p.get("scene"):
                 self._rebuild(pid)
