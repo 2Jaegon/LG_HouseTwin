@@ -342,3 +342,24 @@ test("설비 핀은 놓은 가전 다음에 그려 가전에 가려지지 않는
   assert.ok(at > svg.innerHTML.indexOf('data-pl="pl1"'), "핀이 가전보다 뒤(위)에 그려진다");
   assert.ok(svg.innerHTML.slice(at).includes("급"), "급수 핀 글자");
 });
+
+test("가운데가 빠진 영역(바깥과 구멍을 폭 없는 다리로 이은 한 고리)은 다리 줄 없이 바깥·구멍 두 테두리로 그린다 (12-16)", () => {
+  const svg = { setAttribute() {}, innerHTML: "" };
+  // 4×3 거실 가운데 (1,1)-(2,2)가 빠진 기타: (4,1.5)→(2,1.5)가 폭 없는 다리
+  const ring = [[4, 1.5], [2, 1.5], [2, 1], [1, 1], [1, 2], [2, 2], [2, 1.5], [4, 1.5], [4, 3], [0, 3], [0, 0], [4, 0]];
+  planView(svg, room, { zones: [{ zone_id: "z9", purpose: "other", name: "기타", polygon_m: ring }] });
+  const el = /<(polygon|path)[^>]*data-zone="z9"[^>]*>/.exec(svg.innerHTML)[0];
+  assert.match(el, /^<path/);
+  assert.match(el, /fill-rule="evenodd"/);
+  const d = /\bd="([^"]+)"/.exec(el)[1];
+  assert.equal((d.match(/M/g) || []).length, 2, d);
+  const pts = d.split(/[MZ]/).filter((s) => s.trim()).map((s) => s.trim().split(/\s+/).map((p) => p.split(",").map(Number)));
+  const segs = pts.flatMap((r) => r.map((p, i) => [p, r[(i + 1) % r.length]]));
+  assert.ok(!segs.some(([a, b]) => (a[0] === 4 && a[1] === 1.5 && b[0] === 2 && b[1] === 1.5) || (a[0] === 2 && a[1] === 1.5 && b[0] === 4 && b[1] === 1.5)), "다리 줄이 그려졌다");
+});
+
+test("보통 영역은 예전처럼 polygon 하나", () => {
+  const svg = { setAttribute() {}, innerHTML: "" };
+  planView(svg, room, { zones: [{ zone_id: "z1", purpose: "living", name: "거실", polygon_m: [[0, 0], [4, 0], [4, 3], [0, 3]] }] });
+  assert.match(svg.innerHTML, /<polygon class="zone living" data-zone="z1"/);
+});

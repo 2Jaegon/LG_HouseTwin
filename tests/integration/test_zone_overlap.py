@@ -49,8 +49,10 @@ def test_living_drawn_inside_old_living_takes_its_place_and_rest_becomes_other(e
     livings = [z for z in zones if z["purpose"] == "living"]
     assert [z["zone_id"] for z in livings] == [new["zone_id"]]
     rest = [z for z in zones if z["zone_id"] != new["zone_id"]]
-    assert rest and all(z["purpose"] == "other" and z["name"] == "기타" for z in rest)
-    assert old["zone_id"] in {z["zone_id"] for z in rest}  # 가장 큰 조각은 원래 번호를 쓴다
+    # 둘레에 남은 곳은 이어져 있으니 기타 하나 (예전엔 가운데로 잘려 둘이었다, 12-16)
+    assert len(rest) == 1 and rest[0]["purpose"] == "other" and rest[0]["name"] == "기타"
+    assert rest[0]["zone_id"] == old["zone_id"]
+    assert not in_poly((3.5, 2.25), rest[0]["polygon_m"]) and in_poly((1, 2), rest[0]["polygon_m"])
     assert sum(area(z) for z in rest) == pytest.approx(8 * 4.5 - 3 * 2.5, abs=0.05)
 
 

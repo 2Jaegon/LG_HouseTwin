@@ -4899,7 +4899,7 @@ export async function customer(pid) {
     if (furnPick) furnBtn.click();
     selPl = null; selObj = null; armed = null; ghost(null); multi = new Set();
     setPinOn(true); renderInspector(); draw();
-    return openHomePanel({ pid, room, placements: project.scene_state.placements, first, onChange: () => refresh(true) }).done
+    return openHomePanel({ pid, room, placements: project.scene_state.placements, first, viewDeg: viewTurnDeg(project, room), onChange: () => refresh(true) }).done
       .then(() => { setPinOn(false); return refresh(true); });
   };
   pinBtn.onclick = () => openPlanPanel();
