@@ -52,6 +52,7 @@ import { pullDistance, snapMove, sashDistance, movedSeg, moveRange, movedWalls, 
 import { sectionSvg, wallHeightLimits, opEnds, endsHtml, endsBand, wireEnds, opFromEnds, opFigure } from "./wallsection.js";
 import { swatchUrl, TEXTURE_KO } from "./finishes.js";
 import { askRemove, opAtScreen } from "./rmchoice.js";
+import { liftAbove } from "./floatclear.js";
 import { mountSaveBar } from "./account.js";
 import { mountEditorHeader } from "./editorheader.js";
 import { fitCardHtml, VERDICT_LABEL } from "./guide.js";
@@ -350,6 +351,7 @@ export async function customer(pid) {
   studio.querySelector(".stage > .toolbar").addEventListener("click", () => foldDock(false), true);
   // 걸어 보기의 큰 도면은 정보 칸 위까지만 (칸 높이는 켠 것마다 달라 재서 CSS로 넘긴다)
   new ResizeObserver(([e]) => studio.querySelector(".canvas").style.setProperty("--sheet-h", `${e.target.offsetHeight}px`)).observe(document.getElementById("simctl"));
+  new ResizeObserver(([e]) => studio.querySelector(".canvas").style.setProperty("--order-card-h", `${e.target.offsetHeight}px`)).observe(document.getElementById("orderBar")); // 맞추기 카드를 구매·설치 위로
   if (saved.libFolded) foldLib(true);
   studio.addEventListener("click", (e) => { if (e.target === studio) openLib(false); }); // 서랍 바깥 어두운 곳
   document.getElementById("q").addEventListener("focus", () => { if (studio.classList.contains("app")) openLib(true); });
@@ -4196,7 +4198,12 @@ export async function customer(pid) {
       return viewer.toScreen([xz[0] + rr * Math.sin(a), xz[1] + rr * Math.cos(a)], base)[1]; }) : [];
     const above = Math.min(sy, ...ringYs) - r.top - h - 14, below = Math.max(viewer.toScreen(xz, base)[1], ...ringYs) - r.top + 14;
     const under = above < 8 && below + h <= r.height - 8;
-    const topPx = under ? below : Math.min(Math.max(above, 8), r.height - h - 8);
+    const topPx0 = under ? below : Math.min(Math.max(above, 8), r.height - h - 8);
+    // 하우니 단추·말풍선·구매·설치·맞추기 카드·미니맵 밑으로 들어가지 않게 그 위로 (물건이 3D 아래쪽 구석에 있을 때)
+    const pr = (actBar.offsetParent || canvasEl).getBoundingClientRect(); // 막대 left·top의 기준 상자 (3D 칸보다 8px 아래일 수 있다)
+    const floats = [...document.querySelectorAll(".bot-btn, .bot-hint, .side .order-bar, .setup-guide, .canvas .minimap")].map((e) => e.getBoundingClientRect())
+      .filter((q) => q.width && q.height).map((q) => ({ left: q.left - pr.left, right: q.right - pr.left, top: q.top - pr.top, bottom: q.bottom - pr.top }));
+    const topPx = Math.max(8, liftAbove({ left: left - w / 2, right: left + w / 2, top: topPx0, height: h }, floats));
     actBar.classList.add("near");
     actBar.classList.toggle("under", under);
     actBar.style.left = `${left}px`; actBar.style.top = `${topPx}px`;
