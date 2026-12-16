@@ -35,7 +35,7 @@ export const OBJ = { chair: "의자", table: "테이블", storage: "수납장", 
   sink: "싱크", washer_dryer: "세탁기", oven: "오븐", dishwasher: "식기세척기", television: "TV", toilet: "변기", bathtub: "욕조", fireplace: "벽난로", stairs: "계단",
   tvstand: "거실장", plant: "화분", lamp: "조명" };
 export const VCOLOR = { fit: "var(--fit)", conditional: "var(--cond)", no_fit: "var(--nofit)", unknown: "var(--unk)" };
-export const NOTE = { clearance_unknown: "이격 정보 없음", scan_based: "스캔값 사용(실측 필요)", no_wall_in_zone: "영역에 벽 없음", front_space_assumed: "문 열림 공간 정보 없음(기본값으로 가정)" };
+export const NOTE = { clearance_unknown: "이격 정보 없음", scan_based: "스캔값 사용(실측 필요)", no_wall_in_zone: "영역에 벽 없음", front_space_assumed: "문 열림 공간 정보 없음(기본값으로 가정)", lid_path_unknown: "뚜껑 개방 높이·인출 경로 확인 필요" };
 
 // ---------- 공통 ----------
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

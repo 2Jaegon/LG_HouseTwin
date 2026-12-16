@@ -35,3 +35,14 @@ AS065CWHA는 기존 정면 근거와 W/D 기준 차이 상태를 그대로 보�
 이 자동 검사는 브라우저 이미지 디코딩과 외형의 수동 시각 검수가 아니다. 문이 있는 품목 357개 중 리그가 없는 **219개**는 정적 GLB로 남으며, 임의 경첩이나 공식 최대각을 만들지 않았다. 501부위의 연결·동기 동작 검사는 모든 독립 위상 조합의 동시 충돌이나 실물 힌지·설치 허용오차를 증명하지 않는다. 공식 근거와 현장 조건이 부족한 항목은 확인 필요를 유지한다.
 
 사용 스킬: ECC `tdd-workflow`, `verification-loop`. 구조 탐색은 기존 graphify 보고서를 먼저 읽었으며 최종 그래프 갱신은 부모 통합 단계에서 수행한다.
+
+## 상향 뚜껑의 전방 여닫이 오판 후속 수정
+
+부모 통합 브랜치 `b8596ac2`를 반영한 뒤 추가 재현했다. 공개 GLB 목록에 있는 통돌이 세탁기 26종과 뚜껑형 김치냉장고 4종은 제품 방식이 알려져 있지만 공식 개방 높이가 없다. 기존 `front_space()`는 높이 값이 없으면 일반 전방 여닫이의 기본 600 mm를 적용했다. 제품 앞 500 mm에 높이 400 mm 장을 두면 TR16DV6·T18DX7·K220S111을 비롯한 이 30종 모두 `front_blocked/no_fit`이었다.
+
+`fit.opens_upward()`는 카탈로그의 정확한 품목·방식 또는 기존에 등록된 유효한 개방 높이만 사용한다. 알려진 상향 뚜껑에 전방 여닫이 기본값을 적용하지 않으며, 모르는 개방 높이·힌지·인출 경로는 `lid_path_unknown/conditional`로 남긴다. 앞 통로 검사는 독립적으로 유지되어 낮은 앞 장이 있는 경우 `passage_narrow`는 계속 나온다. 새 라벨만 공통 표시 사전에 추가했다. GLB·물리 치수·각도·공식 높이·다른 모델의 근거는 변경하지 않았다.
+
+- RED 체크포인트 `b88285ea`: 신규 71건 중 **66 실패·5 통과**. 잘못된 전방 600 mm와 `no_fit`, 누락된 미확인 뚜껑 경로를 각각 확인했다.
+- GREEN: 같은 71건 **모두 통과**. 30종 전체의 낮은 앞 장, 대표 3종의 빈 공간·상부 선반·영역 추천, K135LW123의 공식 1448 mm 기준 아래/동일/위 경계를 검사했다. 전방 드럼 세탁기 및 방식 미확인 제품의 기존 전방 검사는 보존했다.
+- 관련 검증: `uv run --no-sync pytest tests/unit/test_upward_lid_clearance.py tests/unit/test_fit.py tests/unit/test_pose.py tests/unit/test_jiyeon_cabinet_motion.py tests/unit/test_jiyeon_appliance_site.py tests/unit/test_all_appliance_site.py tests/unit/test_cabinet_fit.py tests/integration/test_jiyeon_general_cabinet.py tests/integration/test_all_appliance_site_api.py -n0 -q --tb=short` — **296 통과**, 19.69초.
+- 이 후속 수정의 브라우저·전체 테스트는 부모 통합 브랜치에서 수행한다. 실제 뚜껑 최대 높이와 전체 경로가 없는 30종을 설치 적합으로 확정하지 않는다.
