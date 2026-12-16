@@ -46,7 +46,7 @@ def reasons(result):
 def test_top_reports_upper_cabinet_not_distant_ceiling():
     upper = block("upper", (2, 1.5), size=(1, .4, .7), base=1.8)
     gaps = measure(room(), product(side_total=None, top=20), Pose((2, 1.5), UP), CFG, others=[upper])
-    assert gaps["top"] == {"mm": 10.0, "need_mm": 20.0, "ok": False, "kind": "placement", "ref": "upper", "line": None}
+    assert gaps["top"] == {"mm": 10.0, "need_mm": 20.0, "ok": False, "kind": "placement", "ref": "upper", "line": None, "raw_m": None}
 
 
 @pytest.mark.parametrize("yaw", [0, UP, .37])
