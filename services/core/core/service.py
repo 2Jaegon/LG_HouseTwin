@@ -2073,7 +2073,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
     COUNTER_SCANNED = frozenset({"storage"})  # 스캔한 낮은 수납장(싱크대·하부장)은 조리대로 본다
 
     def _inset(self, sku: str | None) -> bool:
-        """하부장과 한 몸으로 들어가는 제품: 빌트인 정수기(하부장 안), 인덕션(상판)."""
+        """하부장 안의 정수기·매립 인덕션. 포터블의 지지 면은 매립 구조가 아니다."""
         if not sku or is_decor(sku):
             return False
         try:
@@ -2218,7 +2218,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
                        "decor:tvstand", "decor:cab_sink", "decor:cab_drawer", "decor:cab_dishwasher", "decor:cab_counter"}) | CABINETS
 
     def _tops(self, room: Room, p: dict, prod: Product, exclude: str | None = None) -> list[dict]:
-        """이 제품을 올릴 수 있는 윗면. 인덕션은 조리대(하부장·아일랜드·스캔한 낮은 수납장)에만."""
+        """매립 인덕션만 가공 가능한 조리대로 제한하고 포터블은 실제 탁자 윗면도 쓴다."""
         return self._surfaces(room, p, exclude, counters=needs_counter(prod))
 
     def _surfaces(self, room: Room, p: dict, exclude: str | None = None, counters: bool = False) -> list[dict]:

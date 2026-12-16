@@ -54,6 +54,7 @@ LABELS = {
     "passage_narrow": "문을 열었을 때 앞 통로가 좁음",
     "surface_overhang": "올려 둔 가구 밖으로 나옴",
     "needs_counter": "하부장이나 아일랜드 위에 놓아야 해요",
+    "needs_support_surface": "제품을 받칠 실제 탁자·조리대 윗면을 선택해 주세요",
     "needs_wall": "벽에 붙여야 해요",
 }
 
@@ -222,18 +223,28 @@ TABLETOP_MAX_MM = (700, 650, 700)  # 폭·높이·깊이가 이보다 작아야 
 SURFACE_MAX_M = 1.2                # 이보다 높은 윗면에는 올리지 않는다 (손이 닿는 조리대·식탁 높이까지)
 
 
-COUNTER_ONLY = frozenset({"cooktop"})  # 상판을 따내고 넣는 제품: 하부장·아일랜드 위에만 놓는다
+COUNTER_ONLY = frozenset({"cooktop"})
+
+
+def needs_support_surface(p: Product) -> bool:
+    """포터블도 바닥에 설치하지 않는다. 상판 타공 여부와 지지 면 필요는 별개다."""
+    return p.category in COUNTER_ONLY
 
 
 def needs_counter(p: Product) -> bool:
-    """상판에 넣는 제품(인덕션·전기레인지)인지. 바닥에는 놓을 수 없다."""
-    return p.category in COUNTER_ONLY
+    """매립 설치 제품만 하부장·아일랜드의 가공 가능한 조리대를 요구한다.
+
+    포터블은 공식 카탈로그의 freestanding 방식으로 구분한다. 제품 이름이나
+    얇은 외형을 보고 매립용으로 바꾸지 않는다. 빌트인의 별도 케이스 선택은
+    기존 cooktop 설치 구성에서 처리한다.
+    """
+    return needs_support_surface(p) and p.install_type != "freestanding"
 
 
 def can_sit(p: Product) -> bool:
     """가구 윗면에 올려 둘 수 있는 제품인지."""
     d = p.product_dims_mm
-    if needs_counter(p):
+    if needs_support_surface(p):
         return None not in (d.w, d.h, d.d)
     if mount_kind(p) or p.category not in TABLETOP or p.install_type == "built_in" or d.w is None or d.h is None or d.d is None:
         return False
@@ -499,8 +510,8 @@ def check_pose(room: Room, product: Product, pose: Pose, cfg: FitConfig | None =
         if not stuck:
             add("needs_wall", Verdict.NO_FIT, label=MOUNT_LABELS[kind])
     host_id = host["id"] if host else None
-    if needs_counter(product) and host is None:
-        add("needs_counter", Verdict.NO_FIT)
+    if needs_support_surface(product) and host is None:
+        add("needs_counter" if needs_counter(product) else "needs_support_surface", Verdict.NO_FIT)
     # 올려 둔 가구 자신, 그리고 높이가 겹치지 않는 것(윗면+top 이격보다 높은 상부장 등)은 뺀다
     # (바닥에 놓을 때 스캔 가구는 높이를 따지지 않고 전처럼 다 본다: 스캔 높이는 믿기 어렵다)
     obstacles = [ob for ob in obstacles if ob[1] != host_id

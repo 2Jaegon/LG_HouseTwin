@@ -141,7 +141,7 @@ def required_space(p: Product) -> tuple[dict[str, Optional[float]], bool]:
 # 앞으로 여닫는 문이 있는 종류. 일반(프리스탠딩) 제품이면 앞쪽에 문 열림 공간이 필요하다.
 # 빌트인과 Fit & Max(빌트인 핏)는 장 안에 들어가는지만 본다.
 DOOR_CATEGORIES = {
-    "refrigerator", "kimchi_refrigerator", "freezer", "wine_cellar", "dishwasher", "oven",
+    "refrigerator", "kimchi_refrigerator", "freezer", "wine_cellar", "dishwasher", "oven", "microwave",
     "washer", "dryer", "wash_tower", "washer_dryer", "styler", "shoe_care",
 }
 
