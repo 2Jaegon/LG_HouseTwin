@@ -8,7 +8,7 @@ import { makeViewer, modelReady, setProductSurfaces } from "./viewer.js";
 import { startEditorViewer, planFallbackHtml } from "./viewerstart.js";
 import { setCabinetKinds } from "./cabinet3d.js";
 import { addonPanelHtml } from "./cabaddons.js";
-import { doorPanelHtml, wireDoorPanel } from "./doorpanel.js";
+import { doorPanelHtml, toggleDoorsNow, wireDoorPanel } from "./doorpanel.js";
 import { doorSupport } from "./rigs/parts.js";
 import { CAB_PREFIX, cabKindOf, cabPanelHtml, doorReport, islandPassage, kitchenLibHtml, wireCabPanel } from "./kitchen.js";
 import { capturePanelState, restorePanelState } from "./panelstate.js";
@@ -3376,7 +3376,7 @@ export async function customer(pid) {
     const label={countertop:'상판',wall:'벽',ceiling:'천장',opening:'기존 개구부'}[s.requiredSurface];
     const checked=s.checked,reasons=checked?.reasons || [],reason=s.moved?(reasons.find(r=>r.verdict==='no_fit') || reasons.find(r=>r.verdict==='conditional' || r.verdict==='unknown'))?.label:null;
     const status=s.error || (s.auto?spotText(s.auto.area,s.auto.how):null) || geometry.label || (needs?`${label} 설치면을 선택해 주세요`:checked?.verdict==='no_fit'?'이 위치에는 배치할 수 없어요':checked&&checked.verdict!=='fit'?'설치 확인 필요':s.moved?'위치를 정한 뒤 설치 조건을 함께 확인해요':'원하는 위치로 옮겨 주세요');
-    actBar.hidden=false;actBar.classList.remove('sizing','colouring','dooring');
+    actBar.hidden=false;actBar.classList.remove('sizing','colouring');
     // 어디에 어떻게 놓을지가 먼저 읽히게: 위 줄은 자리 한 줄(굵게), 아래는 제품 이름
     actBar.innerHTML=`<span class="draft-info"><b class="draft-status">${esc(status)}${reason?' · '+esc(reason):''}</b><span class="draft-name">${esc(nameOf(s.sku))}</span></span>
       <button class="ghost small" id="draftRotate" ${s.saving?'disabled':''}>회전</button>
@@ -4075,8 +4075,8 @@ export async function customer(pid) {
       const cw = canvasEl.getBoundingClientRect().width;
       Object.assign(actBar.style, { width: "max-content", maxWidth: `${Math.max(220, cw - 16)}px`, flexWrap: "wrap", justifyContent: "center", rowGap: "6px" });
     }
-    // 문 열기·색·크기 조절은 물건 위가 아니라 3D 오른쪽에 붙여 띄운다 (지예 12-09: 3D 가운데를 가리지 않게)
-    const dock = !actBar.hidden && !studio.classList.contains("app") && actBar.matches(".dooring, .colouring, .sizing");
+    // 색·크기 조절은 물건 위가 아니라 3D 오른쪽에 붙여 띄운다 (지예 12-09: 3D 가운데를 가리지 않게)
+    const dock = !actBar.hidden && !studio.classList.contains("app") && actBar.matches(".colouring, .sizing");
     actBar.classList.toggle("docked", dock);
     if (dock || actBar.hidden || armed || studio.classList.contains("app") || studio.dataset.view !== "3d") { unNear(); return; }
     const x = selPl && project?.scene_state.placements.find((q) => q.placement_id === selPl);
@@ -4190,7 +4190,6 @@ export async function customer(pid) {
   });
   // 색 고르기: 3D 메뉴가 색 점 줄로 바뀐다. 누르면 바로 입혀진다 (놓은 가구도, 스캔한 가구도)
   let colouring = null;
-  let dooring = null; // 문 열어 보기 막대를 띄운 배치 id (3D 위 메뉴의 '문 열기')
   const paintOf = (x, o) => (x ? x.sku.slice(x.sku.indexOf(":") + 1) : o ? lookOfObject(o, ceilingOf(room), ROOMS.bath_sinks || []) : null);
   // 설치한 LG 가전의 색: 그 모델에 실제로 있는 색만 (같은 사양에서 색만 다른 모델로 바꾼다)
   const lgColours = (x) => {
@@ -4289,7 +4288,7 @@ export async function customer(pid) {
         fitBadge.innerHTML = `<b>놓을 자리는 괜찮아요</b>`; fitBadge.title = `설치 조건은 ${cook.verdict_ko}`;
       }
     }
-    actBar.classList.remove("sizing", "colouring", "dooring");
+    actBar.classList.remove("sizing", "colouring");
     if (walking) { actBar.hidden = true; showRing(null); return; }
     if (armed) {
       showRing(null);
@@ -4305,7 +4304,7 @@ export async function customer(pid) {
     const locked = target && isLocked(target.id);
     const grp = x && groupOf(x.placement_id), set = x && moveSet(x.placement_id);
     showRing(locked || set ? null : target, x); // 그룹·여러 개는 돌리지 않는다 (간격·방향 그대로 평행 이동만)
-    if (!target) { sizing = null; colouring = null; dooring = null; return; }
+    if (!target) { sizing = null; colouring = null; return; }
     const tmp = selTemp();
     if (tmp) fitBadge.hidden = true; // 여러 개 고른 동안은 한 제품 판정 줄을 숨긴다 (설치 조건은 목록에서)
     if (tmp) { // 여러 개 고름(임시 묶음): 같이 옮기기·돌리기·지우기·묶기. 하나라도 막히면 아무것도 안 바꾼다
@@ -4333,8 +4332,6 @@ export async function customer(pid) {
     const paintable = x && !deco ? lgColours(x).length > 0 : (deco || obj) && partsOf(paintOf(deco ? x : null, obj)).length > 0;
     if (paintable && colouring === target.id) { colourBar(x || null, obj); return; }
     if (colouring !== target.id) colouring = null;
-    if (x && dooring === target.id) { doorBar(x); return; }
-    if (dooring !== target.id) dooring = null;
     // v2 가구(f2)는 카탈로그 motions가 있으면 문 열기 (rigs/furniture2.js), 크기는 S·M·L 모델로만 (늘이지 않음)
     const f2 = x && f2Of(x.sku);
     const doorKind = x && !deco ? doorSupport(prodOf(x.sku)?.category, !!viewer.doorsOf(x.placement_id)) : f2 && viewer.doorsOf(x.placement_id) ? "rig" : "none";
@@ -4351,7 +4348,8 @@ export async function customer(pid) {
     document.getElementById("actGroup")?.addEventListener("click", () => makeGroup());
     document.getElementById("actUngroup")?.addEventListener("click", () => ungroupSel());
     document.getElementById("actInfo")?.addEventListener("click", () => openDetail(x.sku, x));
-    document.getElementById("actDoor")?.addEventListener("click", () => { dooring = target.id; renderAct(); focusDocked("#doorToggle, #dpDone"); });
+    // 문 열기·닫기는 누르자마자 모든 문을 한 번에 (지예 12-16: 따로 창 없이)
+    document.getElementById("actDoor")?.addEventListener("click", () => { const m = toggleDoorsNow(viewer, x.placement_id, doorCtx(x.placement_id).category); if (m) toast(m); renderAct(); renderInspector(); focusDocked("#actDoor"); });
     document.getElementById("actCopy")?.addEventListener("click", () => copyPlacement(x.placement_id));
     document.getElementById("actSize")?.addEventListener("click", () => { sizing = target.id; renderAct(); actBar.querySelector("[data-dim]")?.select(); });
     document.getElementById("actColor")?.addEventListener("click", () => { colouring = target.id; renderAct(); focusDocked("[data-hex], #clDone"); });
@@ -4386,14 +4384,6 @@ export async function customer(pid) {
   };
   const doorRowHtml = (id) => (!viewer.planOnly && id ? doorPanelHtml({ ...doorCtx(id), doors: viewer.doorsOf(id) }) : "");
   const wireDoorRow = (box, id) => wireDoorPanel(box, id, viewer, { ...doorCtx(id), after: renderAct });
-  // 3D 위 메뉴의 '문 열기': 메뉴 자리에 문·서랍별 단추를 띄운다 (색 바꾸기와 같은 방식). 완료를 누르면 메뉴로 돌아간다
-  const doorBar = (x) => {
-    const id = x.placement_id;
-    actBar.classList.add("dooring");
-    actBar.innerHTML = doorRowHtml(id) + `<div class="dp-foot"><span class="spacer"></span><button class="primary small" id="dpDone">완료</button></div>`;
-    wireDoorPanel(actBar, id, viewer, { ...doorCtx(id) });
-    document.getElementById("dpDone").onclick = () => { dooring = null; renderAct(); renderInspector(); focusDocked("#actDoor"); };
-  };
   const renderCabPanel = (box, x) => {
     document.getElementById("plBox").hidden = true;
     document.getElementById("chkBox").hidden = true;

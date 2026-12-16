@@ -121,3 +121,21 @@ test("문 간섭 풀이는 마우스 없이도(화면 읽기) 닿는다", () => 
   const h = doorPanelHtml({ category: "dishwasher", doors: doorsFor("DUE6BGE") });
   assert.match(h, /<span class="sr">[^<]*공식 개방 치수/);
 });
+
+test("3D 위 메뉴 '문 열기'는 팝업 없이 바로 모든 문을 열고, 다시 누르면 닫는다", async () => {
+  const { toggleDoorsNow } = await import("../../apps/web/js/doorpanel.js");
+  let open = false;
+  const calls = [];
+  const viewer = { doorsOf: () => ({ ...doorsFor("G646GBB021"), open }), setDoorsOpen: (id, v) => { calls.push([id, v]); open = v; return true; } };
+  assert.equal(toggleDoorsNow(viewer, "pl1", "refrigerator"), "");
+  assert.deepEqual(calls, [["pl1", true]]);
+  toggleDoorsNow(viewer, "pl1", "refrigerator");
+  assert.deepEqual(calls[1], ["pl1", false]);
+});
+
+test("문 자료가 없는 모델은 안 움직이고 '준비 중' 안내만 돌려준다", async () => {
+  const { toggleDoorsNow } = await import("../../apps/web/js/doorpanel.js");
+  const viewer = { doorsOf: () => null, setDoorsOpen: () => { throw new Error("불리면 안 됨"); } };
+  assert.match(toggleDoorsNow(viewer, "pl1", "washer"), /준비 중/);
+  assert.equal(toggleDoorsNow(viewer, "pl1", "air_purifier"), "");
+});
