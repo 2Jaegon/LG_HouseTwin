@@ -75,3 +75,11 @@ def test_dragged_slanted_corner_is_quick_and_stays_simple():
     assert time.time() - t < 1.0
     assert all(len(p) <= 30 for p in rest)
     assert sum(map(poly_area, rest)) == pytest.approx(30 - poly_area([(0.3, 0.3), (3, 0.3), (3.4, 3.2), (0.3, 2.5)]), abs=0.15)
+
+
+def test_union_joins_pieces_sharing_an_edge_but_not_a_corner():
+    from core.zone_clip import union
+    one = union([box(0, 0, 2, 2), box(2, 0, 4, 2)])
+    assert one and len(one) == 4 and poly_area(one) == pytest.approx(8, abs=1e-6)
+    assert union([box(0, 0, 2, 2), box(2, 2, 4, 4)]) is None  # 꼭짓점만 닿음
+    assert union([box(0, 0, 2, 2), box(3, 0, 4, 2)]) is None  # 떨어짐
