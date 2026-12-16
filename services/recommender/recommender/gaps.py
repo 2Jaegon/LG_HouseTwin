@@ -17,7 +17,7 @@ from .collide import env, span
 from .pose import EPS, Pose, _nearest_wall, _wall_height, product_size, rect, wall_rect, overlaps
 
 BAND_TRIM_M = 0.002   # 띠를 이만큼 줄여서 모서리만 스치는 것(등 뒤 벽 등)은 옆 틈으로 세지 않는다
-OK_TOL_MM = 0.5
+OK_TOL_MM = EPS * 1000  # 부동소수 오차만 허용; 표시 반올림을 제조사 설치 여유로 더하지 않는다
 
 
 def _clip(poly: Sequence[g.Pt], axis: int, lo: float, hi: float) -> list[g.Pt]:

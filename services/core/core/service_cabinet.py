@@ -224,7 +224,21 @@ class CabinetMixin:
         if prod.category == "dishwasher":
             neighbours.update(self._cab_front_context(p, cab, app, room))
             neighbours["leg_lift_mm"] = max(0, ((app.get("base_m") or 0)-(cab.get("base_m") or 0))*1000-cavity_floor_mm(c))
-        return judge(prod, c, self.cab_rules.get(prod.sku), neighbours)
+        result = judge(prod, c, self.cab_rules.get(prod.sku), neighbours)
+        if room is not None and prod.install_type == "freestanding" and c["kind"] == "fridge":
+            from recommender.motion_space import check_motion_space
+            from recommender.pose import Pose
+            extra = check_motion_space(room, prod, Pose(tuple(app["center_xz"]), app["yaw_rad"]),
+                                       others=self._others(p, app["placement_id"])+self._cab_gap_parts(p, app["placement_id"]),
+                                       hidden=self._blocked_off(p), base=app.get("base_m") or 0)
+            for item in extra:
+                result["checks"].append({"code": item["code"], "label": "개방 공간",
+                                         "status": "blocked" if item["verdict"] == "no_fit" else "check",
+                                         "detail": item["label"], "ref": item.get("ref")})
+            blocked = next((item for item in extra if item["verdict"] == "no_fit"), None)
+            if blocked:
+                result.update(verdict="no_fit", verdict_ko="불가", summary=blocked["label"])
+        return result
 
     def _cab_front_context(self, p: dict, cab: dict, app: dict, room=None) -> dict:
         """실제 제품 전면에서 현재 scene의 벽 solid·배치·scan까지 계산한다."""
