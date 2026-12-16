@@ -3,7 +3,7 @@
 - 기준은 data/catalog/install_rules.json에 모델별로 적힌 것만 쓴다. 같은 카테고리의 다른 모델 값으로 채우지 않는다.
 - 장 안쪽 치수(cabinet.interior)만 본다. 측판·뒷판 두께는 거기서 이미 빠졌다.
 - 결과 네 가지: fit 적합 · conditional 조건부 · no_fit 불가 · unknown 판정 불가.
-  공식 기준이 없거나 필요한 실측값이 없으면 외형 비교는 보여 주되 판정 불가. '적합'은 검사한 범위 기준이다.
+  공식 기준이 없거나 필요한 실측값이 없으면 판정 불가. 단, 아는 본체 치수가 장을 초과하면 불가다. '적합'은 검사한 범위 기준이다.
 - 3D 문 열림 간섭(근사)은 여기서 보지 않는다. 화면이 따로 계산해 따로 보여 준다 (apps/web/js/cabinet.js).
 """
 from __future__ import annotations
@@ -196,9 +196,17 @@ def judge(product: Product, cab: dict, rule: dict | None, neighbours: dict | Non
     if rule is None and cab["kind"] == "appliance_tall":
         return {**base, **_bay_clearance(product, inside)}
     if rule is None:
-        return {**base, "verdict": "unknown", "verdict_ko": VERDICT_KO["unknown"], "rule_id": None, "axes": [], "checks": [],
+        # 다른 치수나 공식 설치 여유가 없어도 확인된 본체 초과를 판정 불가로 낮추지 않는다.
+        # 규칙에 명시된 전면 돌출 등은 아래 공식 규칙 분기에서 그대로 처리한다.
+        blocked = [a for a in "whd" if outline[a]["fits"] is False]
+        axes = [_axis(a, {"bands": [{"lo": pd[a], "verdict": "fit"}],
+                          "basis": "모델 본체 외형만 비교 (공식 설치 여유 미확인)"}, inside[a], src) for a in blocked]
+        verdict = "no_fit" if blocked else "unknown"
+        summary = (f"가전 본체가 들어가려면 장 안쪽 {AXES[blocked[0]]}이 {_r(pd[blocked[0]]-inside[blocked[0]]):,} mm 부족해요. 공식 설치 조건은 별도 확인이 필요해요"
+                   if blocked else "공식 설치 기준이 없어 외형만 견줬어요. 공식 설치 여부는 판정 불가예요")
+        return {**base, "verdict": verdict, "verdict_ko": VERDICT_KO[verdict], "rule_id": None, "axes": axes, "checks": [],
                 "source_url": product.source_url, "scope": "LG 공식 설치 기준이 없는 모델이라 제품 외형과 장 안쪽만 견줬어요",
-                "summary": "공식 설치 기준이 없어 외형만 견줬어요. 공식 설치 여부는 판정 불가예요"}
+                "summary": summary}
     axes = [_axis(a, rule["axes"][a], inside[a], src) for a in "whd"]
     checks = [_check(c, cab, rule, nb) for c in rule.get("checks", [])]
     if product.category == "dishwasher":
