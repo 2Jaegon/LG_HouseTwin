@@ -9,13 +9,14 @@ LiDAR 스캔 기반 LG 빌트인 가전 공간 설계 서비스. **시연 전용
 ## 실행 명령
 ```bash
 uv sync --extra dev                       # 설치 (Python 3.11+)
+cp .env.example .env                      # 처음 한 번 (PowerShell은 copy)
 uv run pytest                             # 테스트 (병렬, 느린 것 빼고. 아래 '빠르게 작업하기')
 uv run pytest --all                       # 느린 테스트까지 전부 (커밋·PR 전에 한 번)
 uv run pytest tests/unit/test_fit.py -n0  # 파일 하나만 (테스트 하나는 뒤에 ::이름)
 node --test tests/web/*.test.mjs          # 웹 JS 단위 테스트
 node tests/e2e/demo_flow.js [주소]        # 브라우저 e2e (lgb-api 켠 뒤, Playwright 필요. 주소 기본 http://localhost:8000)
 uv run lgb-api                            # 웹 + API  → http://localhost:8000 (포트는 .env의 API_PORT, 개발 PC는 8010)
-uv run python -m mcp_server               # MCP stdio (Claude Code·Codex가 자동 실행)
+uv run python -m mcp_server               # MCP stdio (Claude Code·Codex가 자동 실행, 같은 것: uv run lgb-mcp)
 uv run python -m mcp_server --http        # MCP Streamable HTTP → http://127.0.0.1:8765/mcp (MCP_HTTP_TOKEN 필요)
 uv run python -m worker.converter X.usdz  # USDZ → room.json 출력
 ```
@@ -37,6 +38,7 @@ uv run python -m worker.converter X.usdz  # USDZ → room.json 출력
 ## 구조
 집 하나가 만들어지는 길: 올린 파일 → `room.json`(벽·문·창·가구) → `storage/projects/<pid>/` + `storage/app.sqlite3` → glb → 웹 3D.
 - 스캔(USDZ)은 `worker/converter.py`가 읽는다. 도면 그림은 AI가 좌표·치수만 읽고(`core/plan_read.py`), 벽 찾기·mm 평면·`Room` 만들기는 코드가 한다(`worker/plan_*.py`). 일부만 찍은 스캔을 도면에 맞추는 건 `worker/plan_place.py`.
+- 경로 읽는 법: `services/*` 폴더마다 패키지가 하나씩 있고 pytest `pythonpath`(pyproject.toml)가 그 폴더들을 올린다. 그래서 import는 패키지 이름이다: `services/core/core` → `core`, `services/blender-worker/worker` → `worker`, `services/mcp-server/mcp_server` → `mcp_server`, `services/api/api` → `api`, `recommender`, `sim`. 아래 `worker/converter.py`·`core/plan_read.py` 같은 짧은 경로도 이 패키지 기준이다.
 - `services/core` 모델(`models.py`)·저장소(SQLite)·서비스 계층. **api와 mcp-server는 반드시 `core.service.Service`를 통해서만 상태를 바꾼다** (채팅 ↔ 웹 동기화).
   api와 MCP는 따로 뜬 프로세스가 같은 `storage/`를 쓰고, 웹은 2초마다 다시 읽어 맞춘다. `Service`는 기능별 mixin(`core/service_*.py`)을 합친 것이다. 새 기능은 맞는 mixin에 넣고, `api/main.py`와 `mcp_server/server.py`는 `Service`를 부르기만 한다.
 - AI를 부르는 코드는 `services/core`에만 있다 (`ai_*.py`, `plan_read.py`, `photoreal*.py`, `combos.py`). 공급자는 `ai_style.pick_provider`가 `STYLE_AI_PROVIDER`로 고르고, 키는 `.env.ai`. 하우니·도면 읽기는 키가 없거나 실패하면 규칙 기반으로 돈다.
