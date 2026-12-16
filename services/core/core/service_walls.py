@@ -54,7 +54,7 @@ class WallMixin:
                           "height_m": o.height_m, "sill_m": o.sill_m, "style": o.style,
                           "hinge": o.hinge, "swing": o.swing, "operation": o.operation} for o in room.openings if not o.closet],
             "labels": [{"text": x.text, "at": list(x.at)} for x in room.labels],
-            "outline": self.wall_outline(room),
+            "outline": self.wall_outline(pid, room),
             "image": self._underlay(p, room, frame),
         }
 
@@ -302,12 +302,45 @@ class WallMixin:
         except KeyError:
             raise NotFound(f"벽 없음: {wall_id}")
 
-    @staticmethod
-    def wall_outline(room) -> list | None:
-        """벽 옮기기가 넘지 못하는 집 테두리: 처음 옮기기 전에 적어 둔 것, 없으면 지금 벽의 바깥 테두리"""
+    def wall_outline(self, pid: str, room) -> list | None:
+        """벽 옮기기가 넘지 못하는 집 테두리 (벽 가운데 줄).
+        도면이 있으면 도면 테두리다 (지예 12-16: 지금 벽이 아니라 도면 밖으로 안 넘어가게. 예전에 밖으로 민 집도).
+        도면이 없으면 처음 옮기기 전에 적어 둔 것, 그것도 없으면 지금 벽의 바깥 테두리"""
         from worker.outline import floor_outline
-        ring = room.outline or floor_outline(room.walls)
+        ring = self._plan_outline(pid) or room.outline or floor_outline(room.walls)
         return [[round(x, 3), round(y, 3)] for x, y in ring] if ring else None
+
+    def _plan_outline(self, pid: str) -> list | None:
+        """도면 벽의 바깥 테두리를 이 집 좌표로. 도면만 올린 집은 읽은 도면 그대로, 스캔에 붙인 도면은 맞춘 자리로 옮겨서.
+        도면 자리가 바뀌지 않으면 다시 계산하지 않게 plan/outline.json에 둔다 (웹이 2초마다 집을 다시 읽는다)"""
+        from recommender.planfit import plan_transform
+        from worker.outline import floor_outline
+        from worker.plan_place import scan_faces
+
+        from .service import PLAN_SCALE_OK
+
+        p = self.get_project(pid)
+        fp = p.get("floorplan") or {}
+        read = self.pdir(pid) / "plan" / "read.json"
+        alone = p["scan"].get("source") == "floorplan_image"
+        place = fp.get("place") or {}
+        if not read.exists() or not (alone or place.get("found")):
+            return None
+        key = json.dumps([alone, place, fp.get("scale_from"), read.stat().st_mtime_ns], sort_keys=True)
+        cache = self.pdir(pid) / "plan" / "outline.json"
+        if cache.exists():
+            got = json.loads(cache.read_text(encoding="utf-8"))
+            if got.get("key") == key:
+                return got["ring"]
+        ring = floor_outline(self._plan_room(pid).walls)
+        if ring and not alone:  # 도면에 맞추기와 같은 식으로 도면 좌표를 스캔 좌표로 (service._apply_place)
+            dims = fp.get("scale_from") == "dimensions" and PLAN_SCALE_OK[0] <= place["scale"] <= PLAN_SCALE_OK[1]
+            f, _ = plan_transform(scan_faces(self._scan_base(pid)).walls,
+                                  (place["rot_deg"], place["scale"], place["tx"], place["ty"]), dims)
+            ring = [f(q) for q in ring]
+        ring = [[round(x, 4), round(y, 4)] for x, y in ring] if ring else None
+        cache.write_text(json.dumps({"key": key, "ring": ring}), encoding="utf-8")
+        return ring
 
     def move_wall(self, pid: str, wall_id: str, distance_m: float) -> dict:
         """벽 하나를 수직으로 옮긴다 (+ = 집 바깥쪽). 닿은 벽은 늘고 줄고, 새시까지 밀면 합친다 (worker/wall_edit.move_wall).
@@ -317,7 +350,7 @@ class WallMixin:
         room = self._load_room(pid)
         p = self.get_project(pid)
         old = self._wall_or_404(room, wall_id)
-        ring = self.wall_outline(room)
+        ring = self.wall_outline(pid, room)
         try:
             fixed, info = move_wall(room, wall_id, distance_m, outline=[tuple(q) for q in ring] if ring else None)
         except ValueError as e:

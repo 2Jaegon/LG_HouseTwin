@@ -704,7 +704,7 @@ def get_version(pid: str, s: Service = S):
 @app.get("/api/projects/{pid}/room")
 def get_room(pid: str, s: Service = S):
     got = s.get_room(pid)
-    room = {**got.model_dump(), "outline": s.wall_outline(got)}  # 웹 벽 옮기기 범위가 서버와 같은 테두리에서 멈추게
+    room = {**got.model_dump(), "outline": s.wall_outline(pid, got)}  # 웹 벽 옮기기 범위가 서버와 같은 테두리에서 멈추게
     # 붙박이장 앞면은 문·트인 곳이 아니다: 웹은 이 목록으로 벽 고치기·문 달기·걸어 보기를 하니 뺀다 (3D 벽 구멍은 glb에 그대로)
     room["openings"] = [o for o in room["openings"] if not o.get("closet")]
     return room
