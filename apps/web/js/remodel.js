@@ -655,7 +655,12 @@ export async function customer(pid) {
       const op = room?.openings.find((o) => o.opening_id === id), w = op && room.walls.find((x) => x.wall_id === op.wall_id);
       return w ? { start: w.start, end: w.end } : null;
     },
-    onOpeningDrag: (id, dt, o) => { slideShow(id, dt, o); },
+    onOpeningDrag: (id, dt, o) => {
+      const op = room?.openings.find((q) => q.opening_id === id);
+      if (op && hopShow(op, o)) { viewer.setOpeningPreview(null); return; } // 다른 벽 위: 그 벽 자리만 보여 준다
+      if (opFrame && wallMove?.op === id) viewer.setEdgeFrame?.(opFrame);
+      if (dt != null) slideShow(id, dt, o);
+    },
     // 벽 고치기: 3D 테두리 손잡이를 끄는 동안 카드의 같은 손잡이를 같이 움직여 그 계산(최소·최대·옆 창)을 그대로 쓰고, 놓으면 그 손잡이처럼 저장
     edgeDrag: (key, k, mmv, fine) => {
       const inp = edgeRows?.[k];
@@ -667,7 +672,9 @@ export async function customer(pid) {
     },
     onEdgeDrop: (key, k) => edgeRows?.[k]?.onchange?.(),
     onOpeningDrop: (id, dt, o) => {
-      const op = room.openings.find((q) => q.opening_id === id), off = dt == null ? null : slideShow(id, dt, o);
+      const op0 = room.openings.find((q) => q.opening_id === id), hop = op0 && hopShow(op0, o);
+      if (hop) { viewer.setOpeningPreview(null); hopTo(op0, hop); return; }
+      const op = op0, off = dt == null ? null : slideShow(id, dt, o);
       if (op && off != null && Math.abs(off - op.offset_m) >= 0.001) slideTo(op, off); else viewer.setOpeningPreview(null);
     },
     wantHoverHit: () => furnPick,
@@ -3758,29 +3765,52 @@ export async function customer(pid) {
     if (wallMove.arm && w) { placeOpening(w, wallMove.ghost?.wall === id ? wallMove.ghost.off : null); return; }
     wallMove.op = null; setHint(OP_HINT); renderInspector(); draw();
   };
+  let opFrame = null; // 고른 창·문 테두리 (다른 벽 위로 끌다가 돌아오면 다시 그린다)
   const opCard = (box) => {
     const gone = project.scene_state.hidden_openings || [], a = wallMove.arm;
     const sel = room.openings.find((o) => o.opening_id === wallMove.op && !gone.includes(o.opening_id)), w = sel && wallById(sel.wall_id);
     if (!w) wallMove.op = null;
+    const tab = wallMove.tab || "pos", doorDesign = !!w && sel.type !== "window" && tab === "design";
+    if (openingDoors?.active() && (!doorDesign || openingDoors.active() !== sel.opening_id)) { openingDoors.close(); return; } // 닫으면 이 카드를 다시 그린다
     viewer.markWall(null);
+    opFrame = null;
     if (!a) viewer.setEdgeFrame?.(null);
     edgeRows = null; edgeNow = null;
     const tile = (k, label, title) => `<button class="chip${a === k ? " on" : ""}" data-op-arm="${k}" aria-pressed="${a === k}" title="${esc(title)}">${label}</button>`;
+    const addHtml = (head) => `<section class="wm-sec" aria-labelledby="opAddT"><h3 id="opAddT">${head}</h3>
+          <div class="sz-presets" role="group" aria-label="넣을 창·문">${WIN_PRESETS.map((x, i) => tile(String(i), x.label, `폭 ${mm(x.w)} mm · ${presetTitle(x, wallTopMm(null))}`)).join("")}${tile("door", "문", "폭 900 mm 문")}</div>
+          <p class="hint-sm">${a ? "벽에 마우스를 올리면 들어갈 자리가 보여요. 누르면 거기에 넣어요. 다시 누르거나 Esc로 내려놓아요." : "넣을 창·문을 고른 뒤 벽을 누르세요. 이미 있는 창·문은 3D나 평면도에서 누르면 고쳐요."}</p></section>`;
     let selHtml = "", selWire = null;
     if (w) {
       const L = Math.round(Math.hypot(w.end[0] - w.start[0], w.end[1] - w.start[1]) * 1000), H = Math.round((w.measured?.height_m || w.scanned.height_m) * 1000);
       const win = sel.type === "window", door = !win, e0 = opEnds(sel), span = openingSpan(sel, room.walls, room.openings), style = sel.style || "auto";
       const lim = { span: span ? span.map((v) => Math.round(v * 1000)) : [0, L], top: H, door };
       const name = win ? "창" : "문";
-      selHtml = `<section class="wm-sec" aria-labelledby="opSelT"><h3 id="opSelT">고른 ${name}</h3>
-          <p class="hint-sm">3D에서 테두리의 동그라미를 잡고 끌면 크기가, 가운데를 잡고 끌면 자리가 바뀌어요. 아래 칸에 mm로 적어도 돼요.</p>
+      const cell = (k, label) => `<label class="sz-f">${label}<input type="number" inputmode="numeric" data-endmm="${k}" step="10" aria-label="${name} ${label} (mm)"></label>`;
+      // 위치 조정: 그림 위에 폭, 옆에 높이 (지예 12-16 스케치). 슬라이더는 3D 테두리 끌기 계산에만 쓰고 숨긴다
+      const posHtml = `<div class="op-tab" role="tabpanel" aria-labelledby="opTab-pos">
+          <p class="hint-sm">3D에서 가운데를 잡고 끌면 자리가 바뀌어요. 다른 벽 위로 끌어 놓으면 그 벽으로 가요. 테두리의 점을 끌면 크기가 바뀌어요.</p>
+          <div class="op-fig">
+            <div class="op-fig-w">${cell("w", "폭")}</div>
+            <div class="op-fig-body"><div class="op-shape${win ? " win" : ""}" aria-hidden="true"></div>${cell("h", "높이")}</div>
+            ${win ? `<div class="op-fig-s">${cell("s", "창 아래")}</div>` : ""}
+          </div>
+          <p class="sz-unit op-unit">단위 mm</p>
           ${endsHtml("x", "", [0, L], [e0.l, e0.r], { names: ["왼쪽 끝", "오른쪽 끝"] })}
           ${endsHtml("y", door ? "높이" : "아래·위", [0, H], [e0.b, e0.t], { keys: ["b", "t"], only: door ? "t" : null, names: ["아래 끝", "위 끝"] })}
-          <div class="sz-row ws-mm">${(door ? ["w", "h"] : ["w", "h", "s"]).map((k) => `<label class="sz-f">${{ w: "폭", h: "높이", s: "창 아래" }[k]}<input type="number" inputmode="numeric" data-endmm="${k}" step="10" aria-label="${{ w: "폭", h: "높이", s: "창 아래" }[k]} (mm)"></label>`).join("")}<span class="sz-unit">mm</span></div>
-          <div class="sz-presets">${door && sel.operation !== "sliding" ? `<button class="chip" data-wm-flip="swing">안팎 바꾸기</button>${sel.hinge === "both" ? "" : `<button class="chip" data-wm-flip="hinge">경첩 바꾸기</button>`}` : ""}${win ? "" : `<button class="chip" id="wmOpDoor">문 디자인 ${openingDoors?.has(sel.opening_id) ? "바꾸기" : "고르기"}</button>`}<button class="chip" id="wmOpGone">이 ${name} 없애기</button></div>
-          ${win ? `<div class="sz-presets" role="group" aria-label="창 종류">${WIN_STYLES.map(([k, t]) => `<button class="chip${k === style ? " on" : ""}" data-wm-style="${k}" aria-pressed="${k === style}">${t}</button>`).join("")}</div>` : ""}</section>`;
+          ${door && sel.operation !== "sliding" ? `<h3 class="op-sub">여는 쪽</h3><div class="sz-presets"><button class="chip" data-wm-flip="swing">안팎 바꾸기</button>${sel.hinge === "both" ? "" : `<button class="chip" data-wm-flip="hinge">경첩 바꾸기</button>`}</div>` : ""}</div>`;
+      const designHtml = `<div class="op-tab" role="tabpanel" aria-labelledby="opTab-design">${win
+        ? `<h3 class="op-sub">창 종류</h3><div class="sz-presets" role="group" aria-label="창 종류">${WIN_STYLES.map(([k, t]) => `<button class="chip${k === style ? " on" : ""}" data-wm-style="${k}" aria-pressed="${k === style}">${t}</button>`).join("")}</div>`
+        : `<div id="opDesign" class="op-design"></div>`}</div>`;
+      selHtml = `<section class="wm-sec op-sel" aria-label="고른 ${name}">
+          <div class="seg2 op-tabs" role="tablist" aria-label="고른 ${name} 고치기">${[["pos", "위치 조정"], ["design", "디자인"]].map(([k, t]) => `<button type="button" role="tab" id="opTab-${k}" data-op-tab="${k}" class="${k === tab ? "on" : ""}" aria-selected="${k === tab}">${t}</button>`).join("")}</div>
+          ${tab === "design" ? designHtml : posHtml}
+          <button class="danger small op-del" id="wmOpGone">삭제</button></section>`;
       selWire = () => {
         let cur = e0;
+        const fig = box.querySelector(".op-shape");
+        const shape = (e) => { if (fig) fig.style.aspectRatio = `${Math.max(e.r - e.l, 1)} / ${Math.max(e.t - e.b, 1)}`; };
+        shape(e0);
         const saveOp = guard(async (e) => {
           if (["l", "r", "b", "t"].every((k) => Math.abs(e[k] - e0[k]) < 5)) return;
           const before = opBody(sel);
@@ -3788,30 +3818,32 @@ export async function customer(pid) {
           remember({ kind: "opSize", id: sel.opening_id, body: before });
           await refresh(true);
         });
-        wireEnds(box, e0, lim, { onInput: (e) => { cur = e; }, onCommit: saveOp });
-        const thumb = (row, k) => box.querySelector(`[data-ends="${row}"] [data-end="${k}"]`);
-        edgeRows = { l: thumb("x", "l"), r: thumb("x", "r"), b: thumb("y", "b"), t: thumb("y", "t") };
-        edgeNow = () => ({ ...cur });
-        if (!a) viewer.setEdgeFrame?.({ key: sel.opening_id, start: w.start, end: w.end, thick: w.thickness_m, rect: { ...e0 }, edges: ["l", "r", "b", "t"].filter((k) => edgeRows[k]) });
+        box.querySelectorAll("[data-op-tab]").forEach((b) => (b.onclick = () => { wallMove.tab = b.dataset.opTab; renderInspector(); }));
+        if (tab === "pos") {
+          wireEnds(box, e0, lim, { onInput: (e) => { cur = e; shape(e); }, onCommit: saveOp });
+          const thumb = (row, k) => box.querySelector(`[data-ends="${row}"] [data-end="${k}"]`);
+          edgeRows = { l: thumb("x", "l"), r: thumb("x", "r"), b: thumb("y", "b"), t: thumb("y", "t") };
+          edgeNow = () => ({ ...cur });
+        }
+        opFrame = { key: sel.opening_id, start: w.start, end: w.end, thick: w.thickness_m, rect: { ...e0 }, edges: ["l", "r", "b", "t"].filter((k) => edgeRows?.[k]) };
+        if (!a) viewer.setEdgeFrame?.(opFrame);
         box.querySelectorAll("[data-wm-flip]").forEach((b) => (b.onclick = () => turnDoor(sel, b.dataset.wmFlip)));
         box.querySelectorAll("[data-wm-style]").forEach((b) => (b.onclick = () => b.dataset.wmStyle !== style && resizeOpening(sel, { w: Math.round(sel.width_m * 1000), h: Math.round(sel.height_m * 1000), style: b.dataset.wmStyle })));
-        box.querySelector("#wmOpDoor")?.addEventListener("click", () => openingDoors?.open(sel.opening_id)); // 문 디자인 창 (창·문 모드 안에서만 연다)
         box.querySelector("#wmOpGone").onclick = guard(async () => {
           await put(`/api/projects/${pid}/openings/${sel.opening_id}/hidden`, { hidden: true });
           remember({ kind: "winShow", id: sel.opening_id });
           wallMove.op = null;
           await refresh(true);
           if (wallMove) renderInspector();
-          toast(`${name}${josa(name, "을")} 없앴어요`, false, { label: "되돌리기", run: () => undoBtn.click() });
+          toast(`${name}${josa(name, "을")} 지웠어요`, false, { label: "되돌리기", run: () => undoBtn.click() });
         });
+        // 문 디자인: 따로 창을 띄우지 않고 이 탭 안에 (지예 12-16). 처음 열면 문 패널이 이 카드를 다시 그린다
+        if (doorDesign && openingDoors) { if (openingDoors.active() === sel.opening_id) openingDoors.panel(box.querySelector("#opDesign"), { embed: true }); else openingDoors.open(sel.opening_id); }
       };
     }
     box.innerHTML = `<div class="wm edge3d">
-        <div class="wm-head"><h2 class="insp-name">창·문</h2><button class="ghost small" id="wmClose" aria-label="창·문 그만">닫기</button></div>
-        <section class="wm-sec" aria-labelledby="opAddT"><h3 id="opAddT">넣기</h3>
-          <div class="sz-presets" role="group" aria-label="넣을 창·문">${WIN_PRESETS.map((x, i) => tile(String(i), x.label, `폭 ${mm(x.w)} mm · ${presetTitle(x, wallTopMm(null))}`)).join("")}${tile("door", "문", "폭 900 mm 문")}</div>
-          <p class="hint-sm">${a ? "벽에 마우스를 올리면 들어갈 자리가 보여요. 누르면 거기에 넣어요. 다시 누르거나 Esc로 내려놓아요." : "넣을 창·문을 고른 뒤 벽을 누르세요. 이미 있는 창·문은 3D나 평면도에서 누르면 고쳐요."}</p></section>
-        ${selHtml}</div>`;
+        <div class="wm-head"><h2 class="insp-name">${w ? `고른 ${sel.type === "window" ? "창" : "문"}` : "창·문"}</h2><button class="ghost small" id="wmClose" aria-label="창·문 그만">닫기</button></div>
+        ${w ? selHtml + addHtml("창·문 더 넣기") : addHtml("넣기")}</div>`;
     box.querySelector("#wmClose").onclick = () => moveWallHandlers.set(false);
     box.querySelectorAll("[data-op-arm]").forEach((b) => (b.onclick = () => opArm(wallMove.arm === b.dataset.opArm ? null : b.dataset.opArm)));
     selWire?.();
@@ -4156,7 +4188,7 @@ export async function customer(pid) {
   };
   // 스캔·도면에서 읽은 문·창: 눌러 고르면 폭·높이를 mm로 적어 바꾼다 (가운데는 그대로, 옆 문·창에 닿으면 조금 비켜난다)
   const OP_MIN = { w: 400, h: 300 }, OP_MAX = { w: 6000, h: 3000 };
-  const opBody = (op) => ({ width_m: op.width_m, height_m: op.height_m, sill_m: op.sill_m || 0, style: op.style || "auto", offset_m: op.offset_m });
+  const opBody = (op) => ({ wall_id: op.wall_id, width_m: op.width_m, height_m: op.height_m, sill_m: op.sill_m || 0, style: op.style || "auto", offset_m: op.offset_m });
   // 창·문을 벽 따라 옮기기: 끄는 동안·방향키는 3D에서만 옮겨 보이고, 손을 떼면 저장 (벽 끝·닿은 벽·옆 문·창 5 cm 앞에서 멈춘다)
   const slideShow = (id, dt, o = {}) => {
     const op = room.openings.find((q) => q.opening_id === id), w = op && room.walls.find((x) => x.wall_id === op.wall_id);
@@ -4167,6 +4199,22 @@ export async function customer(pid) {
     viewer.setOpeningPreview(id, [(w.end[0] - w.start[0]) / L * d, (w.end[1] - w.start[1]) / L * d]);
     return off;
   };
+  // 창·문을 끌다가 다른 벽 위로 가면 그 벽에 들어갈 자리를 테두리로 보여 주고, 놓으면 그 벽으로 옮긴다 (지예 12-16: 옆벽 문이 앞뒤로만 움직였다)
+  const hopShow = (op, o = {}) => {
+    const w = o.wall && o.wall !== op.wall_id && !(project.scene_state.hidden_walls || []).includes(o.wall) && wallById(o.wall);
+    const off = w ? newOpeningAt(w, o.o, o.d, op.width_m, room.walls, room.openings.filter((q) => q.opening_id !== op.opening_id)) : null;
+    if (off == null) return null;
+    const b = Math.round((op.sill_m || 0) * 1000);
+    viewer.setEdgeFrame?.({ key: "hop", start: w.start, end: w.end, thick: w.thickness_m, rect: { l: off * 1000, r: (off + op.width_m) * 1000, b, t: b + op.height_m * 1000 }, edges: [] });
+    return { wall: w.wall_id, off };
+  };
+  const hopTo = guard(async (op, hop) => {
+    const before = opBody(op);
+    try {
+      await put(`/api/projects/${pid}/openings/${op.opening_id}/size`, { wall_id: hop.wall, offset_m: hop.off });
+      remember({ kind: "opSize", id: op.opening_id, body: before });
+    } finally { await refresh(true); if (wallMove) renderInspector(); }
+  });
   const slideTo = guard(async (op, off) => {
     const before = opBody(op);
     try {
@@ -4509,7 +4557,7 @@ export async function customer(pid) {
     laundryPanel?.dispose();laundryPanel=null;
     studio.classList.remove("cab-sel"); // 맞춤장 패널을 띄웠을 때만 다시 붙인다
     const box = document.getElementById("insp");
-    if (openingDoors?.active()) {
+    if (openingDoors?.active() && wallMove?.kind !== "op") {
       studio.classList.remove('alt-sel','wall-sel','laundry-sel');
       studio.classList.add('has-sel','cab-sel');
       document.getElementById('plBox').hidden = true;
