@@ -176,11 +176,64 @@ def _fridge_clearance(product: Product, inside: dict) -> dict:
     return {**out, "axes": axes, "checks": checks}
 
 
+
+def _cooktop_clearance(product: Product, cab: dict, inside: dict) -> dict:
+    """유리 외형은 상판, 매립 본체는 장 몸통, 타공은 공식 타공 치수와 각각 견준다."""
+    from .cabinet import _side_total
+    from .cooktop_install import cabinet_cutout_items, rules_for
+
+    outer, parts = cab["outer_mm"], cab["parts"]
+    dimensions = product.product_dims_mm
+    embedded = ((rules_for(product.sku) or {}).get("product_envelope") or {}).get("embedded_body") or {}
+    body_space = {"w": outer["w"] - _side_total(parts), "d": outer["d"] - parts.get("back", 0)}
+    checks, outline = [], {}
+
+    def compare(code, label, need, have):
+        short = max(0, need-have) if need is not None and have is not None else None
+        status = "site" if short is None else "blocked" if short else "ok"
+        detail = (f"{label}이 {_r(short):,} mm 부족해요" if short else
+                  f"{label} 치수 확인이 필요해요" if short is None else f"{label} 치수 범위 안이에요")
+        checks.append({"code": code, "label": label, "status": status, "detail": detail,
+                       "have_mm": _r(have), "need_mm": _r(need), "short_mm": _r(short)})
+
+    for axis, key in (("w", "width"), ("d", "depth")):
+        need, have = getattr(dimensions, axis), outer[axis]
+        compare(f"countertop_{axis}", f"상판 {AXES[axis]}", need, have)
+        outline[axis] = {"product_mm": _r(need), "have_mm": _r(have),
+                         "fits": None if need is None else have >= need, "surface": "countertop"}
+        if product.install_type != "freestanding":
+            spec = embedded.get(key) or {}
+            need = spec.get("value") if spec.get("status") != "확인 필요" else None
+            compare(f"embedded_{axis}", f"매립 본체 공간 {AXES[axis]}", need, body_space[axis])
+    # 장 전체 높이는 매립 여유 높이가 아니다. 받침판·서랍 등 실제 기준면은 기존 설치 판정에서 확인한다.
+    outline["h"] = {"product_mm": _r(dimensions.h), "have_mm": None, "fits": None, "surface": "embedded_space"}
+    if product.install_type != "freestanding":
+        origin = "design" if inside["source"] == "designed" else "measured"
+        for item in cabinet_cutout_items(product.sku, inside, origin):
+            have, need = item["used_mm"], item["official_mm"]
+            checks.append({"code": item["code"], "label": item["label"],
+                           "status": {"fail": "blocked", "candidate": "ok"}.get(item["verdict"], "site"),
+                           "detail": item["reason"] or "공식 타공 치수와 같아요. 설치 승인은 아니에요",
+                           "have_mm": have, "need_mm": need, "source": item["source"],
+                           "short_mm": max(0, need-have) if have is not None and need is not None else None})
+    checks.append({"code": "cooktop_installation", "label": "설치 조건", "status": "site",
+                   "detail": "받침·방열·전원·후드는 기존 인덕션 설치 판정에서 별도로 확인해 주세요"})
+    blocked = next((item for item in checks if item["status"] == "blocked"), None)
+    verdict = "no_fit" if blocked else "unknown"
+    return {"sku": product.sku, "mode": cab["mode"], "inside_mm": inside, "outline": outline, "front": None,
+            "verdict": verdict, "verdict_ko": VERDICT_KO[verdict], "rule_id": None, "axes": [], "checks": checks,
+            "source_url": product.source_url,
+            "scope": "유리 외형·장 내부 매립 공간·공식 타공 치수를 구분해 비교했어요. 남은 설치 조건은 별도 확인이 필요해요",
+            "summary": blocked["detail"] if blocked else "상판과 타공을 구분해 비교했어요. 인덕션 설치 조건 확인이 필요해요"}
+
+
 def judge(product: Product, cab: dict, rule: dict | None, neighbours: dict | None = None) -> dict:
     """장(cabinet.normalize 결과) 안에 product를 넣었을 때의 공식 기준 판정.
     neighbours: {"left": 옆에 붙은 장이 있음, "right": …, "sink": 옆에 싱크 하부장} — 좌우 고정면·배관 안내에만 쓴다."""
     nb = neighbours or {}
     inside = interior(cab)
+    if rule is None and cab["kind"] == "cooktop_base" and product.category == "cooktop":
+        return _cooktop_clearance(product, cab, inside)
     src = inside["source"]
     dims = product.product_dims_mm
     pd = {"w": dims.w, "h": dims.h, "d": dims.d}
