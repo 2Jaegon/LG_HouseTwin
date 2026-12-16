@@ -39,6 +39,7 @@ LABELS = {
     "overlaps_placement": "다른 제품과 겹침",
     "ceiling_low": "천장이 낮음",
     "ceiling_tight": "천장 여유가 마진보다 적음",
+    "ceiling_unknown": "천장 높이 확인 필요",
     "door_blocked": "여기 두면 문을 열 수 없어요",
     "door_swing_assumed": "문 열림 범위에 걸침 (반대쪽으로 열린다고 가정)",
     "covers_window": "창을 가림",
@@ -537,8 +538,11 @@ def check_pose(room: Room, product: Product, pose: Pose, cfg: FitConfig | None =
     # 천장: 가장 가까운 벽 높이 (후드는 천장에 닿게 다는 것이라 보지 않는다)
     if room.walls and not hood:
         wall, _ = _nearest_wall(room, c)
-        slack = _wall_height(wall) - (base + h_m + top)
-        if slack < -EPS:
+        height = _wall_height(wall)
+        slack = height - (base + h_m + top)
+        if height <= 0:
+            add("ceiling_unknown", Verdict.CONDITIONAL, wall.wall_id)
+        elif slack < -EPS:
             add("ceiling_low", Verdict.NO_FIT, wall.wall_id)
         elif slack < margin - EPS:
             add("ceiling_tight", Verdict.CONDITIONAL, wall.wall_id)

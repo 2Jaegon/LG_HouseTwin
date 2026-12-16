@@ -36,7 +36,7 @@ def check_motion_space(room, product, pose, *, others=(), hidden=(), base=0.0):
     visible = room.model_copy(update={"walls": [x for x in room.walls if x.wall_id not in hidden]})
     if visible.walls and lid:
         wall, _ = _nearest_wall(visible, pose.center_xz)
-        if _wall_height(wall) < target-EPS:
+        if _wall_height(wall) > 0 and _wall_height(wall) < target-EPS:
             block(wall.wall_id, _wall_height(wall))
     obstacles = []
     from .door_clearance import wall_solid_obstacles
@@ -72,6 +72,10 @@ def check_motion_space(room, product, pose, *, others=(), hidden=(), base=0.0):
                           left=extra if right == 0 else 0, right=extra if right == 1 else 0,
                           front=max(0, od/1000-d))
             for ob in obstacles:
+                if any(key not in ob for key in ("y0", "y1", "poly")):
+                    checks.append({"code": "open_geometry_unknown", "ref": ob.get("id"), "verdict": "conditional",
+                                   "label": "벽·장애물 치수가 없어 개방 공간을 모두 확인할 수 없어요"})
+                    continue
                 if ob["y1"] > base+EPS and ob["y0"] < base+h-EPS and overlaps(opened, ob["poly"]):
                     checks.append({"code": "open_envelope", "ref": ob["id"], "verdict": "no_fit",
                                    "label": f"공식 열린 외곽 {ow:g} × {od:g} mm 확보 범위에 장애물이 있어요"})

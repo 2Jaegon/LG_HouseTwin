@@ -155,7 +155,8 @@ def measure(room: Room, product: Product, pose: Pose, cfg: FitConfig | None = No
     above = _above(room, rect(pose.center_xz, pose.yaw_rad - math.pi / 2, w, d), base + h, others, hidden)
     if room.walls:
         wall, _ = _nearest_wall(room, pose.center_xz)
-        above.append((_wall_height(wall) - (base + h), "ceiling", wall.wall_id))
+        if _wall_height(wall) > 0:
+            above.append((_wall_height(wall) - (base + h), "ceiling", wall.wall_id))
     nearest_top = min(above, key=lambda x: x[0], default=None)
     out["top"] = (_entry(None, c.top) if nearest_top is None else
                   _entry(nearest_top[0] * 1000, c.top, nearest_top[1], nearest_top[2]))
