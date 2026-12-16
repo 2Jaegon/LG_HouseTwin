@@ -67,3 +67,34 @@ def test_performance_recommendation_does_not_become_hard_installation_failure():
     assert result["status"] == "conditional"
     assert all(c["status"] != "no_fit" for c in result["checks"])
     assert any("권장" in c["note"] for c in result["checks"])
+
+
+def test_corner_air_purifier_requires_real_wall_anchoring_not_a_generic_wall_gap():
+    result = evaluate_appliance_site("AS405BWRP", base_m=0)
+    assert check(result, "anti_tip_anchor")["status"] == "pending"
+    assert not any(c["type"] == "recommended_wall_distance" for c in result["checks"])
+    customer = evaluate_appliance_site("AS405BWRP", answers={"anti_tip_anchor": {"confirmed": True, "verified_by": "customer"}})
+    assert check(customer, "anti_tip_anchor")["status"] == "pending"
+    blocked = evaluate_appliance_site("AS405BWRP", answers={"anti_tip_anchor": {"confirmed": False, "verified_by": "technician"}})
+    assert blocked["status"] == "no_fit"
+
+
+def test_floor_humidifier_cannot_be_approved_on_table_or_near_light():
+    result = evaluate_appliance_site("HW500DAS", base_m=.8)
+    assert check(result, "floor_support")["status"] == "no_fit"
+    result = evaluate_appliance_site("HW500DAS", base_m=0, answers={"light_distance": {"value": 1499, "verified_by": "technician"}})
+    assert check(result, "light_distance")["required"] == 1500
+    assert check(result, "light_distance")["status"] == "no_fit"
+
+
+def test_left_right_only_guidance_is_not_copied_behind_product():
+    result = evaluate_appliance_site("AS356LSAA")
+    assert check(result, "recommended_side_distance")["required"] == 1000
+    assert not any(c["type"] == "recommended_wall_distance" for c in result["checks"])
+
+
+@pytest.mark.parametrize("sku", ["W0082GBE", "W1212GB", "W1213GG"])
+def test_verified_wine_cellars_reject_low_upper_shelf(sku):
+    result = evaluate_appliance_site(sku, clearance_mm={"left": 100, "right": 100, "back": 100, "top": 99})
+    assert check(result, "ventilation_top")["required"] == 100
+    assert result["status"] == "no_fit"
