@@ -153,6 +153,33 @@ def test_cabinet_sync_cannot_erase_known_open_envelope_violation(tmp_path):
     assert any(c['code']=='open_envelope' and c['status']=='blocked' for c in host['cab_check']['checks'])
 
 
+@pytest.mark.parametrize('hidden',[False,True])
+def test_cabinet_sync_uses_same_hidden_openings_as_pose_check(tmp_path,hidden):
+    from core.models import Opening
+    from core.service import Service
+    svc=Service(storage=tmp_path)
+    wall=Wall(wall_id='side',start=(2.58,1),end=(2.58,3),thickness_m=.1,
+              scanned=ScannedDims(length_m=2,height_m=2.4))
+    r=Room(walls=[wall],floor=[(0,0),(6,0),(6,6),(0,6)],objects=[],
+           openings=[Opening(opening_id='hidden-window',wall_id='side',type='window',
+                             offset_m=0,width_m=2,height_m=2.4,sill_m=0)])
+    cfg=cabinet(w=2000,h=1500,d=450)
+    host={'placement_id':'host','sku':'decor:cab_fridge','center_xz':[2,2],'yaw_rad':math.pi/2,
+          'size_m':[cfg['outer_mm'][a]/1000 for a in 'whd'],'base_m':0,'cab':cfg}
+    at,yaw=svc._cab_slot(host,[.443,.501,.450],'B053S14')
+    app={'placement_id':'rf','sku':'B053S14','center_xz':at,'yaw_rad':yaw,'size_m':[.443,.501,.450],
+         'base_m':0,'in_cab':'host','verdict':'unknown','reasons':[]}
+    project={'scene_state':{'placements':[host,app],
+                            'hidden_openings':['hidden-window'] if hidden else []}}
+    before=svc._judge(r,project,svc.catalog.get(app['sku']),Pose(tuple(at),yaw),'rf')
+    assert any(c['code']=='open_envelope' for c in before.reasons) is hidden
+    svc._cabinets_sync(project,r)
+    checks=host['cab_check']['checks']
+    assert any(c['code']=='open_envelope' and c['status']=='blocked' for c in checks) is hidden
+    if hidden:
+        assert app['verdict']=='no_fit'
+
+
 @pytest.mark.parametrize('gap',[19.5,19.6,19.9])
 def test_reported_top_gap_cannot_approve_less_than_official20mm(gap):
     from recommender.gaps import measure
