@@ -93,6 +93,168 @@
       ]
     },
     {
+      "id": "dw-builtin-de",
+      "door_front": {
+        "mm": 590,
+        "confirmed": true,
+        "source": {
+          "kind": "official_install_guide",
+          "url": "https://www.lge.co.kr/story/user-guide/dishwashers-install-guide",
+          "title": "LG 식기세척기 설치가이드 DE* 낮은 걸레받이용 도어 오픈 공간",
+          "checked_at": "2026-12-16",
+          "scope": "공식 가이드가 명시한 DE* 빌트인 전용 낮은 걸레받이용(100mm). 이 규칙의 exact SKU 두 개에만 적용. 사진 리그의 각도·랙 인출·사람 통행 공간과 별개.",
+          "reference_plane": "product_front",
+          "image_url": "https://www.lge.co.kr/kr/story/user-guide/images/dishwashers-install-guide/recommend-list04-05.png"
+        }
+      },
+      "title": "식기세척기 빌트인 전용 낮은 걸레받이용 (DE로 시작하는 소유 모델)",
+      "applies_to": [
+        "DEE6BGE",
+        "DEE6EWE"
+      ],
+      "install": "built_in",
+      "toe_kick_mm": {
+        "nominal": 100,
+        "max": 120
+      },
+      "leg_adjust_max_mm": 60,
+      "source_url": "https://www.lge.co.kr/story/user-guide/dishwashers-install-guide",
+      "source_title": "LG 식기세척기 설치가이드 낮은 걸레받이용(100mm) · DE* 예: DEE6BGE (2026-12-16 직접 확인)",
+      "checked_at": "2026-12-16",
+      "axes": {
+        "w": {
+          "recommend": 600,
+          "basis": "싱크대 폭 598 미만 설치 불가 · 598~600 주의 · 600~605 설치 가능 · 605 초과 불가",
+          "bands": [
+            {
+              "lo": 600,
+              "hi": 605.0001,
+              "verdict": "fit"
+            },
+            {
+              "lo": 598,
+              "hi": 600,
+              "verdict": "conditional",
+              "note": "설치는 되지만 여유 공간이 없을 수 있어요"
+            },
+            {
+              "lo": 605.0001,
+              "verdict": "no_fit",
+              "note": "605를 넘으면 옆에 틈이 생겨 설치하지 않아요"
+            }
+          ]
+        },
+        "h": {
+          "recommend": 815,
+          "basis": "싱크대 높이 815 미만 불가 · 815~820 설치 가능 · 820~880 다리(Leg) 조정, 상판 없는 기준",
+          "bands": [
+            {
+              "lo": 815,
+              "hi": 820.0001,
+              "verdict": "fit"
+            },
+            {
+              "lo": 820.0001,
+              "hi": 880.0001,
+              "verdict": "conditional",
+              "note": "다리 높이를 올려야 하고 제품 위 상판을 떼고 넣어요"
+            },
+            {
+              "lo": 880.0001,
+              "verdict": "no_fit",
+              "note": "다리를 올려도 880까지만 맞출 수 있어요"
+            }
+          ]
+        },
+        "d": {
+          "recommend": 600,
+          "basis": "싱크대 깊이 600 이상 표준 · 567~600 주의(급·배수관 눌림) · 532~567 전면 돌출, 사전 동의",
+          "bands": [
+            {
+              "lo": 600,
+              "verdict": "fit"
+            },
+            {
+              "lo": 567,
+              "hi": 600,
+              "verdict": "conditional",
+              "note": "급·배수관이 눌리지 않게 주의해서 넣어요"
+            },
+            {
+              "lo": 532,
+              "hi": 567,
+              "verdict": "conditional",
+              "note": "제품 앞이 장보다 튀어나와요. 미리 동의가 필요해요"
+            }
+          ]
+        }
+      },
+      "checks": [
+        {
+          "code": "side_fix",
+          "label": "좌우 고정면",
+          "status": "required",
+          "detail": "설치 공간 좌·우에 나사로 고정할 수 있어야 설치해요"
+        },
+        {
+          "code": "toe_kick",
+          "label": "낮은 걸레받이·다리 조절",
+          "status": "site",
+          "detail": "DE 저상용은 120mm 이하 가이드. 100mm 초과 시 다리 조절·장 내고와 걸레받이 후퇴량을 함께 확인해요. 120mm 걸레받이는 다리20mm·내고835mm 이상이 필요해요."
+        },
+        {
+          "code": "water",
+          "label": "급수·배수 연결",
+          "status": "site",
+          "detail": "하부장 안 수도·배수구 위치는 현장에서 봐야 해요"
+        },
+        {
+          "code": "power",
+          "label": "전원",
+          "status": "site",
+          "detail": "콘센트 위치는 현장에서 봐야 해요"
+        }
+      ],
+      "dishwasher_site": {
+        "nominal_toe_mm": 100,
+        "max_toe_mm": 120,
+        "base_height_mm": 815,
+        "leg_max_mm": 60,
+        "guide_source": {
+          "kind": "official_install_guide",
+          "url": "https://www.lge.co.kr/story/user-guide/dishwashers-install-guide",
+          "title": "LG 식기세척기 설치가이드 DE* 낮은 걸레받이용 도어 오픈 공간",
+          "checked_at": "2026-12-16",
+          "scope": "공식 가이드가 명시한 DE* 빌트인 전용 낮은 걸레받이용(100mm). 이 규칙의 exact SKU 두 개에만 적용. 사진 리그의 각도·랙 인출·사람 통행 공간과 별개.",
+          "reference_plane": "product_front",
+          "image_url": "https://www.lge.co.kr/kr/story/user-guide/images/dishwashers-install-guide/recommend-list04-05.png"
+        },
+        "manual_standard_opening_mm": {
+          "w": {
+            "min": 600,
+            "max": 605
+          },
+          "h": {
+            "min": 815,
+            "max": 880
+          },
+          "d": {
+            "min": 600
+          }
+        },
+        "manual_source": {
+          "kind": "official_installation_manual",
+          "url": "https://gscs-b2c.lge.com/open/downloadFile?fileId=47eEeOZ5yQ3pVzw1uosMxg",
+          "title": "DEE6**E 포함 정확 모델 지원 설명서 MFL71959117 Rev.07_030626, 표준 설치 공간 PDF p.58",
+          "checked_at": "2026-12-02",
+          "page": 58,
+          "reference_plane": "standard_opening"
+        },
+        "scope_note": "표준 설명서 W600~605/H815~880/D600이상과 계열 가이드의 얕은 장 대체시공 범위를 별도로 표시한다. 567~600 호스 주의나 532~567 전면돌출은 정확 SKU의 현장 대체시공 승인이 아니다.",
+        "toe_recess_review": "저상 걸레받이 일반/높이조절 도면과 실제 문·걸레받이 경로를 대조해야 한다. 후퇴량 기준을 일반 DU 차트에서 복사하지 않는다."
+      }
+    },
+    {
       "id": "bay-g646gbb341-solo",
       "schema": 2,
       "title": "Fit & Max 냉장고 G646GBB341 단독 설치 (26년형 G646 가이드)",
