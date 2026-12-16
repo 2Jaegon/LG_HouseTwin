@@ -4603,7 +4603,8 @@ export async function customer(pid) {
     const x = sel0 && !isDecor(sel0.sku) ? sel0 : null;
     studio.classList.toggle('laundry-sel',!!x&&['washer','dryer','washer_dryer','wash_tower'].includes(prodOf(x.sku)?.category));
     // 넓은 화면은 오른쪽 패널이 없어서, 불가·조건부 제품을 고르면 대안 추천 칸만 카드로 띄운다
-    studio.classList.toggle("alt-sel", !!x && wantsAlternatives(x));
+    // 실측 대상(실측 필요·구매 보류)도 같은 카드: 단계 한 줄과 잴 값 칸이 보여야 한다 (installflow.js)
+    studio.classList.toggle("alt-sel", !!x && (wantsAlternatives(x) || ["measure", "final_hold"].includes(x.measure?.stage)));
     studio.classList.toggle("wall-sel", !!(wallMove && !x && !selObj)); // 넓은 화면엔 오른쪽 패널이 없어 확장 카드를 3D 오른쪽에 띄운다
     renderAct(); // 카드 클래스를 정한 뒤에 메뉴 자리를 잡는다 (카드 밑에 깔리지 않게)
     document.getElementById("plBox").hidden = !!(x || selObj || wallMove);

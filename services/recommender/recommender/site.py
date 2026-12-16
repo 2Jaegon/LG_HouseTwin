@@ -154,8 +154,8 @@ def guide(room: Room, s: Site, at) -> list[dict]:
     mid = (s.u0 + s.u1) / 2 if s.u0 is not None and s.u1 is not None else (at[0] - o[0]) * u[0] + (at[1] - o[1]) * u[1]
     out = []
     if s.w_m is not None:
-        out.append({"key": "w_mm", "xz": pt(mid, face + 0.15), "y": 1.1})
-    out.append({"key": "h_mm", "xz": pt(mid, face + 0.05), "y": round(max(s.h_m - 0.25, 0.5), 3)})
+        out.append({"key": "w_mm", "xz": pt(mid, face + 0.15), "y": 0.8})
+    out.append({"key": "h_mm", "xz": pt(mid, face + 0.05), "y": round(min(1.45, s.h_m - 0.3), 3)})  # 제품 위 도구 막대에 가리지 않게
     if s.niche and s.d_m:
         out.append({"key": "d_mm", "xz": pt(s.u0 + 0.08, face + s.d_m / 2), "y": 0.6})
     return out
