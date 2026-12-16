@@ -24,8 +24,9 @@ test("뷰어: 테두리 손잡이를 그리고, 누르면 다른 것보다 먼�
   assert.match(viewer, /handlers\.onEdgeDrop\?\.\(/);
 });
 
-test("벽 고치기 카드: 고른 창·문은 그 창·문 테두리, 아니면 벽 테두리(양 끝·위)를 3D에 띄운다", () => {
-  assert.match(src, /viewer\.setEdgeFrame\?\.\(wsSel \?/);
+test("벽 고치기 카드는 벽 테두리(양 끝·위), 창·문 카드는 고른 창·문 테두리를 3D에 띄운다", () => {
+  assert.match(src, /viewer\.setEdgeFrame\?\.\(\{ key: w\.wall_id, start: w\.start, end: w\.end, thick: w\.thickness_m, rect: edgeNow\(\), edges: \["l", "r", "t"\]/);
+  assert.match(src, /viewer\.setEdgeFrame\?\.\(\{ key: sel\.opening_id, start: w\.start, end: w\.end, thick: w\.thickness_m, rect: \{ \.\.\.e0 \}, edges: \["l", "r", "b", "t"\]/);
   assert.match(src, /edgeDrag: \(key, k, mmv, fine\) =>/);
   assert.match(src, /onEdgeDrop: \(key, k\) =>/);
 });
@@ -38,9 +39,16 @@ test("벽 고치기를 끄면 테두리 손잡이도 없앤다", () => {
 test("벽 고치기·창·문 카드에 슬라이더가 안 보인다 (옮기기 막대까지, mm 칸만)", () => {
   const css = fs.readFileSync(new URL("../../apps/web/studio.css", import.meta.url), "utf8");
   assert.match(css, /\.wm\.edge3d \.ws-ends, \.wm\.edge3d \.ws-row input\[type="range"\], \.wm\.edge3d \.wm-range \{ display: none; \}/);
-  assert.match(src, /box\.innerHTML = `<div class="wm edge3d \$\{opk \? "opk" : "wallk"\}">/);
+  assert.equal((src.match(/box\.innerHTML = `<div class="wm edge3d">/g) || []).length, 2); // 벽 고치기 카드, 창·문 카드
 });
 
-test("창·문 모드는 고른 창·문에만 테두리 손잡이, 벽 고치기는 벽 테두리", () => {
-  assert.match(src, /if \(!opk \|\| wsSel\) viewer\.setEdgeFrame\?\.\(wsSel \? \{/);
+test("창·문 모드는 고른 창·문에만 테두리 손잡이 (든 창·문이 있으면 그 자리 테두리만, 손잡이 없이)", () => {
+  assert.match(src, /if \(!a\) viewer\.setEdgeFrame\?\.\(\{ key: sel\.opening_id/);
+  assert.match(src, /key: "new-op", [^\n]*edges: \[\] \}/);
+});
+
+test("테두리 가운데 쪽은 손잡이가 아니라 몸통: 멀리서 봐 손잡이가 커져도 가운데를 잡으면 끌어 옮긴다", () => {
+  const at = viewer.slice(viewer.indexOf("const edgeAt = (e) => {"), viewer.indexOf("const edgePoint = (e) =>"));
+  assert.match(at, /edgePoint\(e\)/);
+  assert.match(at, /return null; \/\/ 가운데/);
 });

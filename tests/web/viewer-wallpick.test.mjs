@@ -45,5 +45,5 @@ test('벽 고치기("one")의 고른 벽 표시는 그 벽 길이만큼',()=>{
 test('벽 고치기는 이어진 벽 전체가 아니라 벽 하나로 고른다',()=>{
   const i=remodel.indexOf('  moveWallHandlers = {');assert.ok(i>=0);
   const j=remodel.indexOf('    pick: (id, opId) =>',i);assert.ok(j>i); // set 안에서 (글자 수 대신 다음 처리기 앞까지)
-  assert.match(remodel.slice(i,j),/viewer\.setWallPick\(!!on, "one"\)/);
+  assert.match(remodel.slice(i,j),/viewer\.setWallPick\(!!on, kind === "op" \? false : "one"\)/);
 });

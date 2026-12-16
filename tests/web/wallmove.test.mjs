@@ -126,6 +126,18 @@ test("창·문 옮길 자리: 벽 끝(닿은 벽 면 + 5 cm)과 옆 창에서 �
   assert.equal(slideOpening(ops[0], 9, box6, ops), 4.65);  // 반대쪽 끝 (6 - 0.15 - 1.2)
 });
 
+// 창·문 모드: 고른 창·문이 마우스가 가리키는 벽 자리를 따라온다 (가전·가구 배치처럼)
+test("새 창·문 자리: 시선이 벽과 만나는 곳을 가운데로, 벽 끝·옆 창은 비켜서", async () => {
+  const { newOpeningAt } = await import("../../apps/web/js/wallmove.js");
+  const ops = [O("win1", 0.3, 1.2)];
+  const look = (x) => [[x, 1.2, 2], [0, 0, -1]]; // 방 안(z 2)에서 w1(z 0)을 똑바로 본다
+  assert.equal(newOpeningAt(box6[0], ...look(3), 0.9, box6, ops), 2.55);   // 3 - 0.9/2
+  assert.equal(newOpeningAt(box6[0], ...look(5.9), 0.9, box6, ops), 4.95); // 끝 벽 앞 (6 - 0.15 - 0.9)
+  assert.equal(newOpeningAt(box6[0], ...look(1), 0.9, box6, ops), 1.55);   // win1 뒤 5 cm (0.3 + 1.2 + 0.05)
+  assert.equal(newOpeningAt(box6[0], [3, 1.2, 2], [1, 0, 0], 0.9, box6, ops), null); // 벽과 나란히 보면 없음
+  assert.equal(newOpeningAt(box6[0], ...look(3), 6.5, box6, ops), null);    // 벽보다 넓으면 없음
+});
+
 // 지예: 발코니 안쪽 벽을 바깥으로 끌면 사라졌다. 양 끝이 같은 줄의 벽에 이어진 벽은 따라 늘 옆 벽이 없어
 // 범위가 6 m였고, 새시를 지나 집 밖으로 나가 보이지 않았다. 나란히 겹친 벽(새시)의 줄까지만 옮긴다.
 const jog = [W("w1", [0, 0], [6, 0]), W("w2", [6, 0], [6, 3]), W("w3a", [6, 3], [4, 3]), W("w3b", [4, 3], [2, 3]), W("w3c", [2, 3], [0, 3]),
