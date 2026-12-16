@@ -131,23 +131,47 @@ def test_registered_query_filtered_by_budget_is_not_reported_as_unregistered(con
 
 
 @pytest.mark.slow
-def test_every_actual_catalog_sku_and_category_through_design_api(conversation):
+@pytest.mark.parametrize("batch", range(16))
+def test_every_actual_catalog_sku_through_design_api(conversation, batch):
     client, service, pid = conversation
-    from core.catalog_query import category_metadata
     failures = []
     products = [p for p in service.catalog.products if not p.demo_only]
-    for product in products:
+    # Independent projects per batch let xdist share the real HTTP checks without
+    # concurrent mutations or omitting any catalog SKU.
+    for product in products[batch::16]:
         response = client.post(f"/api/projects/{pid}/assist", json={"prompt": product.sku + " 보여줘", "design": draft()})
         data = response.json()
         rows = (data.get("catalog_result") or {}).get("recommendations") or []
         if response.status_code != 200 or not rows or rows[0]["sku"] != product.sku or data.get("patch"):
             failures.append({"sku":product.sku,"status":response.status_code,"first":rows[0]["sku"] if rows else None})
+    assert len(products) >= 1200
+    assert failures == []
+
+
+def test_every_actual_category_through_design_api(conversation):
+    client, service, pid = conversation
+    from core.catalog_query import category_metadata
+    products = [p for p in service.catalog.products if not p.demo_only]
+    failures = []
     for metadata in category_metadata(products):
         response = client.post(f"/api/projects/{pid}/assist", json={"prompt": metadata["label"] + " 보여줘", "design": draft(needs=None)})
-        rows = (response.json().get("catalog_result") or {}).get("recommendations") or []
-        if not rows or any(row["category"] != metadata["id"] for row in rows):
-            failures.append({"category":metadata["id"],"rows":len(rows)})
-    assert len(products) >= 1200 and len(category_metadata(products)) >= 24
+        data = response.json()
+        result = data.get("catalog_result") or {}
+        rows = result.get("recommendations") or []
+        requested = [group for group in result.get("groups", []) if group.get("requested")]
+        requested_skus = {sku for group in requested for sku in group["skus"]}
+        requested_rows = [row for row in rows if row["sku"] in requested_skus]
+        # Unrequested rows intentionally power the collapsed 'other appliances'.
+        if (response.status_code != 200 or data.get("patch") or data.get("catalog_error")
+                or [group["category"] for group in requested] != [metadata["id"]]
+                or not requested_rows or len(requested_rows) != len(requested_skus)
+                or any(row["category"] != metadata["id"] for row in requested_rows)
+                or not rows or rows[0]["category"] != metadata["id"]
+                or result["groups"][0] != requested[0]
+                or rows[0]["sku"] != requested[0]["skus"][0]
+                or len({row["sku"] for row in rows}) != len(rows)):
+            failures.append({"category":metadata["id"],"requested_rows":len(requested_rows)})
+    assert len(category_metadata(products)) >= 24
     assert failures == []
 
 def test_exact_catalog_lookup_crosses_wrong_tab_and_room_only_for_models(conversation):
