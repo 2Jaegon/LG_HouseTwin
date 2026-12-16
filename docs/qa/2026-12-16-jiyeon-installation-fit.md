@@ -71,3 +71,13 @@
 - 소유 근거 없는 제품과 자료에만 있는 모델은 옆 모델 수치로 승인하지 않는다.
 
 사용 스킬: ECC codebase-onboarding, tdd-workflow, verification-loop, git-workflow, Spreadsheets, ego-browser.
+
+## 사용자 머지 요청 후 최신 통합 검증 (2026-12-16)
+
+- PR #248의 직접 배치 진입, #249의 맞추기, #250의 하우니 needs·순위 변경을 보존해 `65046333`까지 합친 `2cb8dc2c`에서 전체 Python 검사를 실행했다. 이후 PR #252의 가격순 가구원·화구 조건과 #251 로고 CSS를 기준 `30250e92`까지 통합한 소스는 `25665dda`, 서비스워커는 **v369**이다.
+- #249 통합 전체 검사에서 6469통과·1실패·12skip·3xfail. 실패는 상부 틈 결과에 새 `raw_m: null`이 추가된 형식 차이였다. 실제 여유10mm·필요20mm·불가·장 ID는 같았으며 새 필드를 기대값에 반영했다. #248 검사 중 중단한 실행은 통과로 세지 않았다.
+- 최종 `uv run --no-sync pytest --all -n2 -q --tb=short -o tmp_path_retention_policy=failed -o tmp_path_retention_count=1`: **6517통과·12skip·3xfail·0실패**, 1872.12초. 실제 Blender5.3, Git Bash 경로, 외부 AI 키 제거 환경에서 실행했다.
+- 최종 `node --test --test-concurrency=4 tests/web/*.test.mjs`: **1670통과·4skip·0실패**. 별도 graphify 갱신과 독립 읽기 전용 통합 검토도 완료했다. FixMixin·ApplianceInstallMixin, 실제 상부/편측 판정, installanswers/sweep 모듈과 #250 추천의 확인 필요 상태가 유지된다.
+- 전체 검사 중 추가된 #252는 순위 계산·그 테스트, #251은 로고 CSS·SW의 소규모 변경이다. 마지막 통합 후 가전 조건·순위·하우니 API 및 설치 통합 관련 **219통과**, 전체 웹은 위의 **1670통과**를 다시 확인했다. 전체 Python을 #252 이후 다시 실행했다고 표시하지 않는다.
+- 이번 마지막 통합에서 Ego 시각 검수를 새로 수행하지 않았다. 실제 개발 편집기 조작은 위의 기존 증거와 구분한다. 첨부된 새 하우니 전체 카탈로그 요청은 별도 준비 브랜치이며 이 PR에 넣지 않았다.
+- 로그: `python-premerge-250-all.log`, `python-premerge-252-related.log`, `web-premerge-final.log`, `graphify-premerge-250.log` (기존 정적 폴더 밖 QA 경로). 사용자 승인에 따른 일반 머지의 실제 결과·자동 배포 상태는 [PR #240](https://github.com/2Jaegon/LG_HouseTwin/pull/240)에서 확인한다.
