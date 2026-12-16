@@ -10,7 +10,7 @@ import { setCabinetKinds } from "./cabinet3d.js";
 import { addonPanelHtml } from "./cabaddons.js";
 import { doorPanelHtml, wireDoorPanel } from "./doorpanel.js";
 import { doorSupport } from "./rigs/parts.js";
-import { CAB_PREFIX, cabKindOf, cabPanelHtml, doorReport, islandPassage, kitchenLibHtml, wireCabPanel } from "./kitchen.js";
+import { CAB_PREFIX, cabKindOf, cabinetCandidates, cabPanelHtml, doorReport, islandPassage, kitchenLibHtml, wireCabPanel } from "./kitchen.js";
 import { capturePanelState, restorePanelState } from "./panelstate.js";
 import { cartRows } from "./cart.js";
 import { libraryTabsHtml, catalogDesignEntryHtml, arrangeCatalogSections, libraryLocation, BUILTIN_GROUPS, FURNITURE_GROUPS, isVerifiedBuiltin, decorLibraryGroup } from "./catalogsections.js";
@@ -1475,11 +1475,9 @@ export async function customer(pid) {
   // 설치 방식이 built_in·built_in_look인 냉장고·김치냉장고·식기세척기만 맞춤장에 넣는다
   const cabHostKind = (p) => (!p || !["built_in", "built_in_look"].includes(p.install_type) ? null
     : cabInfo.kinds.find((k) => k.stage === 1 && k.host.includes(p.category))?.kind || null);
-  const cabCandidates = (kind) => {
+  const cabCandidates = (kind, mode) => {
     const hosts = cabKind(kind)?.host || [];
-    return catalog.filter((p) => hosts.includes(p.category) && ["built_in", "built_in_look"].includes(p.install_type) && p.listed !== false && (p.sale_status === "ACTIVE" || p.sale_status === "SOLD_OUT") && p.product_dims_mm?.w)
-      .map((p) => ({ sku: p.sku, name: p.name, rule: ruleSkus.has(p.sku) }))
-      .sort((a, b) => b.rule - a.rule || a.name.localeCompare(b.name, "ko"));
+    return cabinetCandidates(catalog, hosts, mode, ruleSkus);
   };
   // 앞 단계에서 확정한 모델·수량을 그대로 설계에 전달한다.
   let confirmedDesignAppliances=null,inlineAppliances=null;
@@ -4372,7 +4370,7 @@ export async function customer(pid) {
     const report = doorReports.get(x.placement_id) || null;
     const scroller = box.closest(".side-body"), keep = scroller && scroller.dataset.cab === x.placement_id ? scroller.scrollTop : 0;
     const open = [...box.querySelectorAll("details")].map((d) => d.open);
-    box.innerHTML = cabPanelHtml({ x, app, product, kind: cabKind(x.cab.kind), finishes: cabInfo.finishes, candidates: cabCandidates(x.cab.kind), others, report, pick: cabAlso });
+    box.innerHTML = cabPanelHtml({ x, app, product, kind: cabKind(x.cab.kind), finishes: cabInfo.finishes, candidates: cabCandidates(x.cab.kind, x.cab.mode), others, report, pick: cabAlso });
     if (app) { box.querySelector(".cab-head")?.insertAdjacentHTML("afterend", doorRowHtml(app.placement_id)); wireDoorRow(box, app.placement_id); }
     // 검사 치수: 장 본체와 본체 밖 부재(손잡이·천장 마감판·수전), 장에 든 가전은 그 모델과 견준다 (⑥)
     box.querySelector(".cab-head")?.insertAdjacentHTML("afterend", dimsHtml(dimsBasis(x, null, null), cabExtras(x.cab))

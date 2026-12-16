@@ -8,6 +8,15 @@ import { cabinetSection } from "./catalogsections.js";
 
 export const CAB_PREFIX = "decor:cab_";
 export const cabKindOf = (sku) => (typeof sku === "string" && sku.startsWith(CAB_PREFIX) ? sku.slice(CAB_PREFIX.length) : null);
+// 기존 장 검토에서는 일반 냉장고도 비교한다. 새 장의 빌트인 분류는 유지한다.
+export function cabinetCandidates(catalog, hosts, mode, ruleSkus) {
+  return catalog.filter(p => hosts.includes(p.category)
+    && (["built_in", "built_in_look"].includes(p.install_type)
+      || (mode === "existing" && ["refrigerator", "kimchi_refrigerator", "freezer"].includes(p.category)))
+    && p.listed !== false && ["ACTIVE", "SOLD_OUT"].includes(p.sale_status) && p.product_dims_mm?.w)
+    .map(p => ({sku:p.sku, name:p.name, rule:ruleSkus.has(p.sku)}))
+    .sort((a,b) => b.rule-a.rule || a.name.localeCompare(b.name, "ko"));
+}
 const HOST_KINDS = new Set(["fridge", "dishwasher", "oven_tall", "cooktop_base", "tvwall"]);
 const VERDICT_KO = { fit: "적합", conditional: "조건부", no_fit: "불가", unknown: "판정 불가" };
 const MARK = { fit: "✓", conditional: "!", no_fit: "✕", unknown: "?" };

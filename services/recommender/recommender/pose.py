@@ -616,6 +616,10 @@ def check_pose(room: Room, product: Product, pose: Pose, cfg: FitConfig | None =
         add("clearance_unknown", Verdict.CONDITIONAL, label=clearance_unknown_label(clear_unknown))
     if cfg.scanned_max_conditional:
         add("scan_based", Verdict.CONDITIONAL)
+    from .motion_space import check_motion_space
+    for check in check_motion_space(room, product, pose, others=others, hidden=hidden, base=base):
+        state = Verdict(check["verdict"])
+        add(check["code"], state, check.get("ref"), label=check["label"])
     v = worst(verdicts) if verdicts else Verdict.FIT
     return PoseResult(v, pose, reasons, F, R, (w_m, h_m, d_m), base, host_id)
 
