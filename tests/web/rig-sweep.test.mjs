@@ -220,3 +220,25 @@ test('non-finite obstacle boxes remain unconfirmed instead of reporting clear', 
   assert.equal(r.reason, 'invalid_obstacle');
   assert.ok(r.parts.every(p => p.complete === false));
 });
+
+for (const kind of ['drawers-mm', 'drawers-m', 'nodes-mm', 'tray-m'])
+  test(`modeled drawer travel is reported separately in mm (${kind})`, async () => {
+    const f = fixture({drawer: true});
+    if (kind === 'drawers-m') f.spec.drawers.Drawer = {travel_m: .4};
+    if (kind === 'nodes-mm') {f.spec.drawers = {}; f.spec.nodes = {Drawer: {kind: 'translation', travel_mm: 400}};}
+    if (kind === 'tray-m') {f.spec.drawers = {}; f.spec.tray = {node: 'Drawer', travel_m: .4};}
+    const r = await inspect({...f, partIds: ['Drawer'], obstacles: [obstacle('stop', [0, .3, .42], [.1, .1, .03])]});
+    const drawer = r.parts[0];
+    assert.equal(drawer.preview_travel_mm, 400);
+    assert.equal(drawer.preview_limit_mm, drawer.preview_limit.value * 400);
+    assert.equal(drawer.official_travel_mm, null);
+    assert.equal(r.physical_unverified, true);
+  });
+
+test('missing modeled drawer travel stays null instead of inventing a distance', async () => {
+  const f = fixture({drawer: true}); f.spec.drawers.Drawer = {};
+  const r = await inspect({...f, partIds: ['Drawer'], obstacles: []});
+  assert.equal(r.parts[0].preview_travel_mm, null);
+  assert.equal(r.parts[0].preview_limit_mm, null);
+  assert.equal(r.parts[0].official_travel_mm, null);
+});
