@@ -162,3 +162,25 @@ def test_dragging_one_end_keeps_the_other_end_where_it_was():
     # 위 끝만 내리면 창 아래 높이는 그대로
     w = by_id(resize_opening(room, "win1", None, 1.0, sill_m=0.9))["win1"]
     assert w.sill_m == pytest.approx(0.9) and w.height_m == pytest.approx(1.0)
+
+
+def test_drag_onto_another_wall_moves_the_opening_there():
+    # 지예 12-16: 옆벽 문은 그 벽을 따라서만 움직여 화면에선 앞뒤로만 갔다. 끌다가 다른 벽에 놓으면 그 벽으로 옮긴다
+    room = box([door("d1", "w2", 1.0), window("win1", "w1", 2.0)])
+    d = by_id(resize_opening(room, "d1", offset_m=4.0, wall_id="w1"))["d1"]
+    assert d.wall_id == "w1" and (d.offset_m, d.width_m, d.height_m) == (4.0, 0.9, 2.1)
+    d = by_id(resize_opening(room, "d1", offset_m=2.2, wall_id="w1"))["d1"]  # 창(2.0~3.2) 위면 그 옆 빈자리
+    assert d.wall_id == "w1" and (d.offset_m + d.width_m <= 2.0 - 0.05 + 1e-9 or d.offset_m >= 3.2 + 0.05 - 1e-9)
+
+
+def test_moving_a_door_to_another_wall_forgets_its_hinge():
+    # 경첩·여는 쪽은 벽 방향 기준이라 다른 벽에서는 뜻이 달라진다. 집 가운데 쪽으로 다시 정하게 비운다
+    room = box([door("d1", "w2", 1.0).model_copy(update={"hinge": "start", "swing": "left"})])
+    d = by_id(resize_opening(room, "d1", offset_m=1.0, wall_id="w3"))["d1"]
+    assert d.wall_id == "w3" and d.hinge is None and d.swing is None
+
+
+def test_moving_onto_a_wall_too_short_is_refused():
+    room = box([window("win1", "w1", 1.0, 3.0)], extra=[wall("w5", (3.0, 2.0), (3.0, 3.0))])
+    with pytest.raises(NoRoom):
+        resize_opening(room, "win1", offset_m=0.0, wall_id="w5")

@@ -746,7 +746,7 @@ html body .onb:not(.comparison-brief) .onb-card { border: 1px solid var(--line);
   .studio:not(.app, .walking, .run-on) :is(#hpClose, #wmClose, #keysClose),
   .studio:not(.app, .walking, .run-on) .side #insp .insp-close {
     width: 36px; height: 36px; padding: 0; flex: none; font-size: 0; color: var(--ink); border: 1px solid var(--line); border-radius: 10px; background: var(--sheet);
-    display: inline-grid; place-items: center; box-shadow: none;
+    display: inline-flex; align-items: center; justify-content: center; box-shadow: none; /* grid면 숨긴 '닫기' 글자가 둘째 줄이 돼 X가 위로 뜬다 */
   }
   .studio:not(.app, .walking, .run-on) :is(#hpClose, #wmClose, #keysClose)::before,
   .studio:not(.app, .walking, .run-on) .side #insp .insp-close::before {
@@ -930,7 +930,7 @@ html body .onb:not(.comparison-brief) .onb-card { border: 1px solid var(--line);
   .studio.app :is(.side .hp-head, .side .wm-head) h2, .studio.app #selList .sel-head b { margin: 0; font-size: 16px; font-weight: 700; white-space: nowrap; }
   .studio.app .side :is(.hp-head, .wm-head) > span { display: flex; align-items: center; gap: 8px; }
   .studio.app :is(.side .hp-head, .side .wm-head, #selList .sel-head) button { min-height: 44px; white-space: nowrap; }
-  .studio.app :is(#hpClose, #wmClose) { width: 44px; height: 44px; padding: 0; font-size: 0; display: inline-grid; place-items: center; border: 1px solid var(--line); border-radius: 12px; background: var(--sheet); color: var(--ink); }
+  .studio.app :is(#hpClose, #wmClose) { width: 44px; height: 44px; padding: 0; font-size: 0; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 12px; background: var(--sheet); color: var(--ink); }
   .studio.app :is(#hpClose, #wmClose)::before {
     content: ""; width: 18px; height: 18px; background: currentColor;
     -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center / contain no-repeat;
@@ -1063,7 +1063,7 @@ body:has(.studio) .onb :is(p, label, legend, .onb-chip) { word-break: keep-all; 
 @media (max-width: 900px) {
   .studio.app:is(.alt-sel, .cab-sel, .laundry-sel) .side #insp .insp-close {
     position: fixed !important; top: calc(44dvh + 8px) !important; right: 64px !important; left: auto !important; z-index: 28;
-    width: 44px; height: 44px; padding: 0; font-size: 0; display: inline-grid; place-items: center; border: 1px solid var(--line); border-radius: 12px; background: var(--sheet); color: var(--ink); box-shadow: none;
+    width: 44px; height: 44px; padding: 0; font-size: 0; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 12px; background: var(--sheet); color: var(--ink); box-shadow: none;
   }
   .studio.app:is(.alt-sel, .cab-sel, .laundry-sel) .side #insp .insp-close::before {
     content: ""; width: 18px; height: 18px; background: currentColor;

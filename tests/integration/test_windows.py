@@ -150,3 +150,21 @@ def test_opening_slides_along_its_wall(c, pid):
     after = next(o for o in c.get(f"/api/projects/{pid}/room").json()["openings"] if o["opening_id"] == "win1")
     assert after["offset_m"] == pytest.approx(target, abs=1e-3) and after["width_m"] == pytest.approx(win["width_m"], abs=1e-3)
     assert c.put(f"/api/projects/{pid}/openings/win1/size", json={"offset_m": -1}).status_code == 422
+
+
+def test_dragged_window_can_land_on_another_wall_and_go_back(c, pid):
+    # 지예 12-16: 끌다가 다른 벽에 놓으면 그 벽으로. 되돌리기는 같은 길로 원래 벽·자리를 보낸다
+    room = c.get(f"/api/projects/{pid}/room").json()
+    win = next(o for o in room["openings"] if o["opening_id"] == "win1")
+    busy = {o["wall_id"] for o in room["openings"]}
+    other = max((w for w in room["walls"] if w["wall_id"] not in busy),
+                key=lambda w: ((w["end"][0] - w["start"][0]) ** 2 + (w["end"][1] - w["start"][1]) ** 2))
+    r = c.put(f"/api/projects/{pid}/openings/win1/size", json={"wall_id": other["wall_id"], "offset_m": 0.3})
+    assert r.status_code == 200, r.text
+    after = next(o for o in c.get(f"/api/projects/{pid}/room").json()["openings"] if o["opening_id"] == "win1")
+    assert after["wall_id"] == other["wall_id"] and after["width_m"] == pytest.approx(win["width_m"], abs=1e-3)
+    r = c.put(f"/api/projects/{pid}/openings/win1/size", json={"wall_id": win["wall_id"], "offset_m": win["offset_m"]})
+    back = next(o for o in c.get(f"/api/projects/{pid}/room").json()["openings"] if o["opening_id"] == "win1")
+    assert (back["wall_id"], back["offset_m"]) == (win["wall_id"], pytest.approx(win["offset_m"], abs=1e-3))
+    assert c.put(f"/api/projects/{pid}/openings/win1/size", json={"wall_id": "nope", "offset_m": 0.3}).status_code == 404
+    assert c.put(f"/api/projects/{pid}/openings/win1/size", json={"wall_id": other["wall_id"]}).status_code in (400, 422)

@@ -133,13 +133,22 @@ class NoRoom(ValueError):
 
 
 def resize_opening(room: Room, opening_id: str, width_m: float | None = None, height_m: float | None = None,
-                   sill_m: float | None = None, style: str | None = None, offset_m: float | None = None) -> Room:
+                   sill_m: float | None = None, style: str | None = None, offset_m: float | None = None,
+                   wall_id: str | None = None) -> Room:
     """문·창 하나의 폭(과 높이, 창 아래 높이, 창 종류)을 바꾼다. 가운데는 그대로 두고, 벽 끝·닿는 벽·옆 문·창에 걸리면
     같은 벽에서 가까운 빈자리로 조금 옮긴다. 들어갈 자리가 없으면 NoRoom.
-    offset_m을 주면 벽을 따라 그 자리(벽 시작에서 문·창 시작까지)로 옮긴다. 걸리면 그 벽에서 가장 가까운 빈자리로."""
+    offset_m을 주면 벽을 따라 그 자리(벽 시작에서 문·창 시작까지)로 옮긴다. 걸리면 그 벽에서 가장 가까운 빈자리로.
+    wall_id를 주면 그 벽의 offset_m 자리로 옮긴다 (3D에서 끌다가 다른 벽에 놓은 자리). 경첩·여는 쪽은 벽 방향 기준이라 비운다."""
     o = next((q for q in room.openings if q.opening_id == opening_id), None)
     if o is None:
         raise KeyError(opening_id)
+    hop = wall_id is not None and wall_id != o.wall_id
+    if hop:
+        if offset_m is None:
+            raise ValueError("offset")
+        if not any(q.wall_id == wall_id for q in room.walls):
+            raise KeyError(wall_id)
+        o = o.model_copy(update={"wall_id": wall_id, "hinge": None, "swing": None})
     w = next((q for q in room.walls if q.wall_id == o.wall_id), None)
     new_w = o.width_m if width_m is None else float(width_m)
     new_h = o.height_m if height_m is None else float(height_m)
