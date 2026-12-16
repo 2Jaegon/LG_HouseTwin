@@ -148,3 +148,19 @@ def reconcile(scan_walls, walls, openings, scan_floors) -> Result:
             cuts.append(Opening(opening_id=f"so{w.wall_id}_{k}", type="opening", wall_id=w.wall_id, offset_m=round(a, 4),
                                 width_m=round(b - a, 4), height_m=w.scanned.height_m))
     return Result(walls_out, [o for o in openings if o.opening_id not in gone] + cuts)
+
+
+GAPS_RULE = 2  # 트인 곳 규칙 판. 2: 나란한 스캔 벽이 같은 벽 거리 안이면 안 튼다 (2026-12-16). 예전 판으로 만든 집은 열 때 다시 본다
+
+
+def stale_gaps(scan_walls, walls, openings, scan_floors) -> set:
+    """예전 규칙으로 낸 트인 곳(id 'so…') 가운데 지금 규칙으로는 트지 않을 것들의 id.
+    지금 규칙으로 같은 벽에 트일 구간과 겹치면 남긴다. 고객이 옮긴 벽·단 문·창은 보지 않는다 (새로 트지도 않는다)"""
+    gaps = [o for o in openings if o.type == "opening" and o.opening_id.startswith("so")]
+    if not gaps:
+        return set()
+    keep = reconcile(scan_walls, walls, [o for o in openings if o not in gaps], scan_floors).openings
+    cuts = [o for o in keep if o.opening_id.startswith("so")]
+    return {g.opening_id for g in gaps
+            if not any(c.wall_id == g.wall_id and min(c.offset_m + c.width_m, g.offset_m + g.width_m) - max(c.offset_m, g.offset_m) > 0
+                       for c in cuts)}
