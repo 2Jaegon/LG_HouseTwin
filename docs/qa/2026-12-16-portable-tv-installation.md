@@ -1,7 +1,7 @@
 # 포터블·전자레인지·TV 설치 회귀 검수 (2026-12-16)
 
 작업 브랜치: `work/appliance-portable-clearance`, 기준 `e3cd1544`.
-이 문서는 전체 모델 이격 개선의 분담 검증이다. 전체 테스트·개발 브라우저 검수·서비스의 TV 현장 조건 연결은 통합 브랜치에서 별도로 확인한다. 운영 반영은 하지 않았다.
+이 문서는 전체 모델 이격 개선의 분담 검증이다. 전체 테스트·개발 브라우저 검수는 통합 브랜치에서 별도로 확인한다. TV 현장 조건 연결의 API 검증 결과는 아래 후속 기록에 포함했다. 운영 반영은 하지 않았다.
 
 ## 바뀐 동작
 
@@ -45,8 +45,26 @@ uv run --no-sync pytest tests/unit/test_tv_installation.py tests/integration/tes
 
 ## 통합 시 확인할 사항
 
-- `evaluate_tv_installation(sku, mode=None, answers=None)`와 `determine_mode(product)`를 기존 현장 설치 결과에 연결한다. 응답은 `checks/questions/unknowns/status/final_approval` 및 `method/unit/input_type`를 포함한다. 긍정 현장 답변은 기사 확인이 있어야 적합이고, 최종 설치 승인 필드는 항상 false다.
+- `evaluate_tv_installation(sku, mode=None, answers=None)`와 `determine_mode(product)`를 기존 현장 설치 결과에 연결했다. 응답은 `checks/questions/unknowns/status/final_approval` 및 `method/unit/input_type`를 포함한다. 긍정 현장 답변은 기사 확인이 있어야 적합이고, 최종 설치 승인 필드는 항상 false다.
 - API가 TV GLB와 `models/products/index.json`을 읽을 수 있어야 검증된 받침 크기를 쓴다. 누락·변경된 파일은 안전하게 본체 전체 검사와 확인 필요로 돌아간다.
 - 전체 Python/웹 테스트와 Ego 실제 화면 검수는 통합 담당 작업으로 남는다. 제조사 방열·정비 공간의 미확인값은 추정하지 않는다.
 
 사용한 스킬: ECC `tdd-workflow`, `verification-loop`.
+
+
+## TV 현장 조건 API 연결 후속 검증
+
+부모 변경 `59ff31be`를 이 분담 작업트리에 병합한 뒤 진행했다. 일반 가전 조건과 세탁 적층 계산은 그대로 두고, TV만 해당 판정기로 연결했다.
+
+- RED `4b976bd7`: `tests/integration/test_tv_site_api.py` **7 실패 / 1 통과**. TV가 기존 현장 판정 지원 범위에 포함되지 않아 설치 체크·경고·저장 판정에 결과가 나오지 않는 문제를 재현했다.
+- GREEN `98d8aa19`: **8 통과**. 명시적 미리보기/배치·설치 확인·저장 복원 경로에 TV 판정이 반영된다. 정확 SKU의 설치 방식과 미확인 공식 조건은 사용자 답변으로 덮어쓰지 못한다.
+- 스탠드 하중 부족, 벽걸이 VESA/하중 불일치, 기사 확인의 고정 불가 답변은 각각 부적격이다. 고객의 긍정 답변은 확인 필요이고, 기사 확인이 있어도 공식 방열·정비 근거 미확인은 남는다.
+- 위치를 바꾸면 기존 공통 지문 검사로 확인값이 오래된 것으로 표시된다. 원래 측정값·기사 확인 기록은 삭제하지 않는다. 받침 외부로 나온 화면의 충돌도 계속 차단한다.
+
+관련 회귀 **76 통과, 27.32초**:
+
+```powershell
+uv run --no-sync pytest tests/unit/test_tv_installation.py tests/integration/test_tv_support_api.py tests/integration/test_tv_site_api.py tests/integration/test_appliance_site_answers_api.py tests/integration/test_all_appliance_site_api.py tests/integration/test_catalog_strict.py tests/integration/test_portable_support_api.py -n0 -q
+```
+
+위 테스트를 branch coverage로 실행한 결과: `service_appliance_install` 82%, `tv_installation` 95%, 합계 87%. 전체 테스트와 Ego 검수는 이 분담 작업에서 실행하지 않았다.
