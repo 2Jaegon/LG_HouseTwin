@@ -13,7 +13,7 @@ const SHOTS = process.argv[3] || path.join(__dirname, "out");
 const PLAN = path.join(__dirname, "out", "area_zones_plan.png");
 const fail = (m) => { throw new Error(m); };
 const NEW = [[3, 0.5], [7, 0.5], [7, 2.5], [3, 2.5]]; // 거실(0~5 m)과 주방(5~8 m, 위 칸)에 걸친다
-const NEW_3D = [[1, 1], [4, 1], [4, 3], [1, 3]]; // 3D는 오른쪽 창이 주방을 가려서 거실 한가운데에 (남은 거실은 구멍 없는 기타 조각들로)
+const NEW_3D = [[1, 1], [4, 1], [4, 3], [1, 3]]; // 3D는 오른쪽 창이 주방을 가려서 거실 한가운데에 (둘레에 남은 거실은 이어져 있으니 기타 하나)
 
 const toScreen = (page, x, y) => page.evaluate(([x, y]) => {
   const svg = document.querySelector("#hpPlan"), pt = svg.createSVGPoint();
@@ -94,9 +94,9 @@ async function check(req, pid, label, drawn, kitchen, others) {
     if (!overlaps(await req(`/api/projects/${pid}/zones`))) fail("시험 준비: 겹친 거실이 있어야 한다");
     await page.click("#pinBtn");
     await page.waitForSelector(".hp .hp-zone-btn", { timeout: 10000 });
-    await page.waitForFunction(() => [...document.querySelectorAll(".hp .hp-zone-btn")].filter((b) => b.textContent.includes("기타")).length >= 2, null, { timeout: 10000 });
+    await page.waitForFunction(() => [...document.querySelectorAll(".hp .hp-zone-btn")].filter((b) => b.textContent.includes("기타")).length === 1, null, { timeout: 10000 });
     await page.screenshot({ path: path.join(SHOTS, "overlap_2_3d.png") });
-    await check(req, pid, "편집기에서 창을 열어 정리한 뒤", NEW_3D, 9, 2);
+    await check(req, pid, "편집기에서 창을 열어 정리한 뒤", NEW_3D, 9, 1);
     console.log("ok");
   } catch (e) {
     await page.screenshot({ path: path.join(SHOTS, "overlap_fail.png") }).catch(() => {});

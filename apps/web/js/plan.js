@@ -1,6 +1,6 @@
 // 평면도 (SVG). 평면 좌표 (x, y) = 3D (x, z), 단위 m
 import { esc, OBJ, PURPOSE } from "./core.js";
-import { labelAt } from "./areas.js";
+import { labelAt, zoneRings } from "./areas.js";
 import { furnitureSymbol, hasSymbol, roomOutline } from "./symbols.js";
 import { lookOf } from "./furncolors.js";
 import { doorHang, isSliding, replacedOpenings, slidePanels } from "./walk.js";
@@ -58,7 +58,10 @@ export function planView(svg, room, opts = {}) {
   for (const z of opts.zones || []) {
     const cls = z.purpose in PURPOSE ? z.purpose : "other";
     const c = labelAt(z.polygon_m);
-    html += `<polygon class="zone ${cls}" data-zone="${esc(z.zone_id)}" points="${z.polygon_m.map((p) => p.join(",")).join(" ")}" style="stroke-width:${sw(2)}px"/>`;
+    const rings = zoneRings(z.polygon_m); // 구멍 있는 영역: 다리 줄 없이 바깥·구멍 테두리만
+    html += rings.length === 1 && rings[0] === z.polygon_m
+      ? `<polygon class="zone ${cls}" data-zone="${esc(z.zone_id)}" points="${z.polygon_m.map((p) => p.join(",")).join(" ")}" style="stroke-width:${sw(2)}px"/>`
+      : `<path class="zone ${cls}" data-zone="${esc(z.zone_id)}" fill-rule="evenodd" d="${rings.map((r) => `M${r.map((p) => p.join(",")).join(" ")}Z`).join(" ")}" style="stroke-width:${sw(2)}px"/>`;
     const name = z.name || PURPOSE[z.purpose] || z.purpose;
     zoneText += T(c[0], c[1], sw(13), esc(name), `text-anchor="middle"`, `font-weight:700;pointer-events:none;stroke:#fff;paint-order:stroke;stroke-width:${sw(13) * 250}px`); // 가구 그림에 가리지 않게 맨 위에 (흰 테두리)
     wrote(c[0], c[1], sw(13), name, sw(13) * 0.35); // 글자 밑줄이 c에 온다: 상자는 그 위
