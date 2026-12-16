@@ -440,7 +440,7 @@ class AsmEditMixin:
                 "scope_status": "checked" if any(members.values()) else "check",
                 "notes": [] if any(members.values()) else ["배치안을 고르면 실제 장 구성에 맞는 마감인지 다시 확인해요"]}
 
-    def _asm_apply_profile(self, p, profile_id, zone, placement_ids=None):
+    def _asm_apply_profile(self, p, profile_id, zone, placement_ids=None, preserve_finishes=None, source_project=None):
         profile = self._design_profile(profile_id)
         members = self._profile_members(p, zone)
         if placement_ids is not None:
@@ -454,12 +454,52 @@ class AsmEditMixin:
         # Moulded fronts support only projecting hardware. Preserve that validated selection.
         kept = {x["placement_id"]: x["cab"]["finish"].get("handle") for x in p["scene_state"]["placements"]
                 if x["placement_id"] in ids and (x.get("cab", {}).get("parts") or {}).get("door_profile") == "shaker"}
+        preserved = self._profile_preserved_finishes(p, source_project or p, zone, ids, preserve_finishes)
         counts = self._asm_apply_palette(p, pal, placement_ids=ids, preserve_handles=kept)
+        for placement_id, finish in preserved.items():
+            self._asm_set_finish(p, finish, [placement_id])
         asm = self._asm(p)
+        asm["preserve_finishes"] = list(preserve_finishes or [])
         asm["design_profile_id"] = profile_id
         asm["design_profile_zone_id"] = zone["zone_id"]
         asm.setdefault("design_profiles_by_zone", {})[zone["zone_id"]] = profile_id
         return counts, ids
+
+    def _profile_preserved_finishes(self, p, source, zone, ids, preserve):
+        """Keep actual registered materials. Never invent the color of an unmeasured surface."""
+        preserve = set(preserve or [])
+        if preserve - {"countertop", "wall", "floor", "cabinet"}:
+            raise self._invalid("유지할 마감의 종류를 확인해 주세요")
+        keys = ({"top"} if "countertop" in preserve else set()) | (
+            {"front", "body", "handle", "glass", "accent"} if "cabinet" in preserve else set())
+        if not keys:
+            return {}
+        old_ids = {i for rows in self._profile_members(source, zone).values() for i in rows}
+        old = [x for x in source["scene_state"]["placements"] if x["placement_id"] in old_ids and x.get("cab")]
+        if not old:
+            raise self._invalid("유지할 기존 장·상판 마감 정보가 없어요. 실제 마감을 먼저 확인해 주세요")
+        out = {}
+        for item in p["scene_state"]["placements"]:
+            if item["placement_id"] not in ids:
+                continue
+            same = next((x for x in old if x["placement_id"] == item["placement_id"]), None)
+            if same is None:
+                same = next((x for x in old if x.get("center_xz") == item.get("center_xz") and
+                             x.get("yaw_rad") == item.get("yaw_rad") and x.get("size_m") == item.get("size_m")), None)
+            finish = {}
+            for key in keys:
+                values = {x["cab"]["finish"].get(key) for x in old if x["cab"]["finish"].get(key) is not None}
+                if same is not None:
+                    value = same["cab"]["finish"].get(key)
+                elif len(values) <= 1:
+                    value = next(iter(values), None)
+                else:
+                    raise self._invalid("기존 마감이 여러 종류예요. 새 장에서 유지할 마감을 먼저 선택해 주세요")
+                if value is not None:
+                    finish[key] = value
+            if finish:
+                out[item["placement_id"]] = finish
+        return out
 
     @staticmethod
     def _profile_geometry(p):
@@ -530,7 +570,7 @@ class AsmEditMixin:
                 p["scene_state"]["placements"][i] = copy.deepcopy(unchanged[x["placement_id"]])
         return now
 
-    def assembly_palette(self, pid: str, palette_id: str | None = None, *, profile_id=None, zone_id=None, expected_version=None) -> dict:
+    def assembly_palette(self, pid: str, palette_id: str | None = None, *, profile_id=None, zone_id=None, expected_version=None, preserve_finishes=None) -> dict:
         """마감 조합을 설계안에 한 번에 입힌다. 장 위치·치수·부재·판정은 그대로, 마감만 바뀐다 (되돌리기 가능)."""
         if bool(palette_id) == bool(profile_id):
             raise self._invalid("마감 조합 또는 디자인 프로필 하나만 선택해 주세요")
@@ -542,7 +582,7 @@ class AsmEditMixin:
                 raise self._invalid("프로젝트 조건이 바뀌었어요. 새로 확인해 주세요")
             zone = self._selected_kitchen_zone(p0, zone_id)
             p = copy.deepcopy(p0)
-            counts, ids = self._asm_apply_profile(p, profile_id, zone)
+            counts, ids = self._asm_apply_profile(p, profile_id, zone, preserve_finishes=preserve_finishes)
             assessment = self._profile_rejudge(room, p0, p, zone, ids)
             latest = self.get_project(pid)
             if (latest["version"] != p0["version"] or
@@ -555,6 +595,8 @@ class AsmEditMixin:
             out["assembly_result"].update(design_profile_id=profile_id, assessment=assessment)
             out["palette_counts"] = counts
             return out
+        if preserve_finishes:
+            raise self._invalid("부분 마감 유지는 선택 영역의 디자인 프로필에서 적용해 주세요")
         try:
             pal = kitchen_palette.get(palette_id)
         except ValueError as e:

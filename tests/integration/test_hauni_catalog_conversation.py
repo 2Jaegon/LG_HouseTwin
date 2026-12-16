@@ -120,3 +120,31 @@ def test_catalog_metadata_labels_are_shared_with_design(conversation):
     assert response.json()[0]["sku"] == "WU923ACB"
     assert response.json()[0]["category_label"] == "정수기"
 
+
+def test_registered_query_filtered_by_budget_is_not_reported_as_unregistered(conversation):
+    state = draft(needs={"wanted": ["dishwasher"], "query": "DEE6BGE", "prefs": {}, "caps": {}})
+    got = assist(conversation, "예산을 1만 원으로 바꿔줘", state)
+    assert not got["catalog_result"]["recommendations"]
+    assert got["catalog_result"]["empty"]["reason"] != "unregistered_model"
+    assert "미등록" not in got["message"]
+
+
+@pytest.mark.slow
+def test_every_actual_catalog_sku_and_category_through_design_api(conversation):
+    client, service, pid = conversation
+    from core.catalog_query import category_metadata
+    failures = []
+    products = [p for p in service.catalog.products if not p.demo_only]
+    for product in products:
+        response = client.post(f"/api/projects/{pid}/assist", json={"prompt": product.sku + " 보여줘", "design": draft()})
+        data = response.json()
+        rows = (data.get("catalog_result") or {}).get("recommendations") or []
+        if response.status_code != 200 or not rows or rows[0]["sku"] != product.sku or data.get("patch"):
+            failures.append({"sku":product.sku,"status":response.status_code,"first":rows[0]["sku"] if rows else None})
+    for metadata in category_metadata(products):
+        response = client.post(f"/api/projects/{pid}/assist", json={"prompt": metadata["label"] + " 보여줘", "design": draft(needs=None)})
+        rows = (response.json().get("catalog_result") or {}).get("recommendations") or []
+        if not rows or any(row["category"] != metadata["id"] for row in rows):
+            failures.append({"category":metadata["id"],"rows":len(rows)})
+    assert len(products) >= 1200 and len(category_metadata(products)) >= 24
+    assert failures == []

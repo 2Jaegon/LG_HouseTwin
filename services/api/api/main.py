@@ -873,22 +873,35 @@ class NeedPrefsIn(BaseModel):
     burners: Optional[int] = Field(None,ge=1,le=8)
     place_settings: Optional[int] = Field(None,ge=1,le=20)
     capacity: Optional[Literal["large","small"]] = None
-    color: Optional[str] = Field(None,max_length=10)
+    color: Optional[str] = Field(None,max_length=40)
+    strict: list[Annotated[str, Field(min_length=1, max_length=40)]] = Field(default_factory=list,max_length=24)
 
 
-KitchenCat = Literal["refrigerator","kimchi_refrigerator","dishwasher","cooktop"]
+CatalogCategory = Annotated[str, Field(min_length=1, max_length=64, pattern=r"^[a-z][a-z0-9_]*$")]
+
+
+class NeedDimensionIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    kind: Literal["body", "space", "cutout"]
+    axis: Literal["w", "h", "d"]
+    max_mm: float = Field(gt=0, le=100000, allow_inf_nan=False)
 
 
 class NeedsIn(BaseModel):
     """하우니 대화·왼쪽 패널이 같이 쓰는 가전 조건 (core/appliance_needs.py merge_needs와 같은 모양)."""
     model_config = {"extra":"forbid"}
-    wanted: list[KitchenCat] = Field(default_factory=list,max_length=4)
-    owned: list[KitchenCat] = Field(default_factory=list,max_length=4)
+    wanted: list[CatalogCategory] = Field(default_factory=list,max_length=64)
+    owned: list[CatalogCategory] = Field(default_factory=list,max_length=64)
+    excluded: list[CatalogCategory] = Field(default_factory=list,max_length=64)
+    query: Optional[str] = Field(None,max_length=160)
+    quantities: dict[CatalogCategory, Annotated[int, Field(ge=1,le=20)]] = Field(default_factory=dict,max_length=64)
+    unit_caps: dict[CatalogCategory, Annotated[int, Field(ge=1,le=1_000_000_000)]] = Field(default_factory=dict,max_length=64)
+    dimensions: dict[Annotated[str, Field(min_length=1,max_length=64,pattern=r"^(?:\*|[a-z][a-z0-9_]*)$")], Annotated[list[NeedDimensionIn], Field(max_length=9)]] = Field(default_factory=dict,max_length=64)
     budget_krw: Optional[int] = Field(None,ge=1,le=1_000_000_000)
     budget_scope: Optional[Literal["each","total"]] = None
-    sort: Optional[Literal["price_asc","price_desc"]] = None
+    sort: Optional[Literal["price_asc","price_desc","size_asc","size_desc"]] = None
     prefs: NeedPrefsIn = Field(default_factory=NeedPrefsIn)
-    caps: dict[KitchenCat, Annotated[int, Field(ge=1, le=1_000_000_000)]] = Field(default_factory=dict, max_length=4)  # 품목 하나에 건 예산
+    caps: dict[CatalogCategory, Annotated[int, Field(ge=1, le=1_000_000_000)]] = Field(default_factory=dict, max_length=64)  # 품목 하나에 건 예산
 
 
 class DesignDraftIn(BaseModel):
@@ -905,8 +918,11 @@ class DesignDraftIn(BaseModel):
     interests: list[Annotated[str, Field(max_length=40)]] = Field(default_factory=list, max_length=20)
     scope: Optional[Literal["kitchen", "wall", "space"]] = None
     skus: list[Annotated[str, Field(max_length=40)]] = Field(default_factory=list, max_length=12)
+    displayed_skus: list[Annotated[str, Field(min_length=1,max_length=80)]] = Field(default_factory=list,max_length=80)
+    viewed_skus: list[Annotated[str, Field(min_length=1,max_length=80)]] = Field(default_factory=list,max_length=80)
+    preserve_finishes: list[Literal["countertop","wall","floor","cabinet"]] = Field(default_factory=list,max_length=4)
     existing: int = Field(0, ge=0, le=50)  # 설계에 쓰기로 고른 이미 놓은 가전 수
-    categories: list[Literal["refrigerator", "kimchi_refrigerator", "dishwasher", "cooktop"]] = Field(default_factory=list, max_length=4)
+    categories: list[CatalogCategory] = Field(default_factory=list, max_length=64)
     construction: Optional[Literal["keep", "furniture", "utilities"]] = None
     priority: Optional[Literal["storage", "flow"]] = None
     finish: list[Annotated[str, Field(max_length=20)]] = Field(default_factory=list, max_length=6)
@@ -1532,6 +1548,7 @@ class CandSpecIn(BaseModel):
     reference: Optional[dict] = None
     reference_id: Optional[str] = Field(None, min_length=1, max_length=40)
     design_profile_id: Optional[str] = Field(None, min_length=1, max_length=60)
+    preserve_finishes: list[Literal["countertop","wall","floor","cabinet"]] = Field(default_factory=list,max_length=4)
     reference_revision: Optional[str] = Field(None, min_length=1, max_length=64)
     clear_objects: list[str] = Field(default_factory=list, max_length=100)  # 적용할 때 숨길 스캔 가구 (주방 영역 '치우기')
     # 주방 영역 (배치안 카드가 그대로 돌려보냄). 서버는 이 값을 믿지 않고 저장된 주방 영역으로 다시 계산한다
@@ -1685,6 +1702,7 @@ class AsmPaletteIn(BaseModel):
     model_config = {"extra": "forbid"}
     palette_id: Optional[str] = Field(None, min_length=1, max_length=60)
     profile_id: Optional[str] = Field(None, min_length=1, max_length=60)
+    preserve_finishes: list[Literal["countertop","wall","floor","cabinet"]] = Field(default_factory=list,max_length=4)
     zone_id: Optional[str] = Field(None, min_length=1, max_length=40)
     expected_version: Optional[int] = Field(None, ge=0)
 
@@ -1770,7 +1788,7 @@ def list_kitchen_palettes(s: Service = S):
 @app.post("/api/projects/{pid}/assembly/palette")
 def asm_palette(pid: str, body: AsmPaletteIn, s: Service = S):
     return s.assembly_palette(pid, body.palette_id, profile_id=body.profile_id,
-                              zone_id=body.zone_id, expected_version=body.expected_version)
+                              zone_id=body.zone_id, expected_version=body.expected_version, preserve_finishes=body.preserve_finishes)
 
 
 @app.post("/api/projects/{pid}/design-profiles")
@@ -2677,7 +2695,11 @@ def catalog_benefits(s: Service = S):
 
 @app.get("/api/catalog")
 def catalog(category: Optional[str] = None, zone: Optional[str] = None, q: Optional[str] = None, s: Service = S):
-    return [{**p.model_dump(), "benefit": s.benefit(p.sku, p.price_krw)} for p in s.catalog.search(category, zone, q)]
+    from core.catalog_query import category_metadata
+    metadata = {row["id"]: row for row in category_metadata(s.catalog.products)}
+    return [{**p.model_dump(), "category_label": metadata.get(p.category, {}).get("label", p.category),
+             "category_aliases": metadata.get(p.category, {}).get("aliases", []),
+             "benefit": s.benefit(p.sku, p.price_krw)} for p in s.catalog.search(category, zone, q)]
 
 
 SAMPLES = {"synthetic_room.usdz", "apt_living_kitchen.usdz", "studio_living.usdz", "ugscan_2026-11-18.usdz"}
