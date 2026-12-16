@@ -8,6 +8,7 @@ import math
 from recommender.appliance_site import evaluate_appliance_site, load_site_conditions
 from recommender.fit import Verdict, worst
 from recommender.pose import Pose
+from recommender.tv_installation import determine_mode, evaluate_tv_installation
 
 
 def site_signature(room, project, placement):
@@ -43,13 +44,24 @@ def merged_feasibility(previous, placement, report):
 
 
 class ApplianceInstallMixin:
+    def _appliance_site_supported(self, sku):
+        # Unknown TV hardware still needs an explicit mode/official review, never a generic approval.
+        return sku in load_site_conditions()['models'] or any(p.sku == sku and p.category == 'tv' for p in self.catalog.products)
+
     def _appliance_site_review(self, room, p, placement):
-        if placement.get('sku') not in load_site_conditions()['models']:
+        if not self._appliance_site_supported(placement.get('sku')):
             return {'supported': False}
         ident = placement.get('placement_id')
         stored = (p.get('install_answers') or {}).get(ident) or {}
         signature = site_signature(room, p, placement)
         answers = {k: v for k, v in stored.items() if v.get('geometry_signature') == signature}
+        prod = self.catalog.get(placement['sku'])
+        if prod.category == 'tv':
+            # Known SKU mode cannot be changed by a customer answer; unknown variants stay pending.
+            mode = determine_mode(prod) or (answers.get('tv_installation_mode') or {}).get('value')
+            result = evaluate_tv_installation(prod.sku, mode=mode, answers=answers)
+            return {**result, 'answers_current': all(k in answers for k in stored),
+                    'answer_current': {k: k in answers for k in stored}}
         placements = (p.get('scene_state') or {}).get('placements') or []
         upper = placement if placement.get('stack_on') else next((x for x in placements if x.get('stack_on') == ident), None)
         facts = {}
@@ -57,7 +69,6 @@ class ApplianceInstallMixin:
             lower = next((x for x in placements if x.get('placement_id') == upper.get('stack_on')), {})
             facts = {'mode': 'stacked', 'lower': lower.get('sku'), 'upper': upper.get('sku'),
                      'kit': (answers.get('installation_kit') or {}).get('value') or upper.get('stack_kit')}
-        prod = self.catalog.get(placement['sku'])
         gaps = self._gaps(room, p, prod, Pose(tuple(placement['center_xz']), placement.get('yaw_rad', 0)), ident,
                           placement.get('base_m') or 0)
         profile = load_site_conditions()['models'][prod.sku]
@@ -91,7 +102,7 @@ class ApplianceInstallMixin:
         return out
 
     def _appliance_site_pose(self, room, p, prod, result, exclude=None):
-        if prod.sku not in load_site_conditions()['models']:
+        if not self._appliance_site_supported(prod.sku):
             return result
         current = next((x for x in p['scene_state'].get('placements', []) if x.get('placement_id') == exclude), {})
         candidate = {**current, 'placement_id': exclude or '__site_preview__', 'sku': prod.sku,
@@ -105,7 +116,7 @@ class ApplianceInstallMixin:
 
     def _appliance_site_sync(self, room, p):
         for placement in p['scene_state'].get('placements', []):
-            if placement.get('sku') not in load_site_conditions()['models']:
+            if not self._appliance_site_supported(placement.get('sku')):
                 continue
             report = self._appliance_site_review(room, p, placement)
             old = placement.get('reasons') or []
