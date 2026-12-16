@@ -154,3 +154,69 @@ test('viewer exposes the same cloned-rig inspection entry point', () => {
   assert.match(source, /inspectRigSweep\(id[,)]/);
   assert.match(source, /from "\.\/rigs\/sweep\.js"/);
 });
+
+const assetDir = process.env.RIG_SWEEP_MODEL_ROOT;
+const readAsset = relative => assetDir ? fs.readFileSync(`${assetDir}/${relative}`) : fs.readFileSync(new URL(`models/products/${relative}`, WEB));
+async function actual(sku) {
+  const {MeshoptDecoder} = await import(new URL('vendor/meshopt/meshopt_decoder.module.js', WEB));
+  const {GLTFLoader} = await import(await moduleUrl(new URL('vendor/three/addons/loaders/GLTFLoader.js', WEB)));
+  const {RIG_MAKERS} = await import(await moduleUrl(new URL('js/rigs/handoff.js', WEB)));
+  const {rigParts} = await import(await moduleUrl(new URL('js/rigs/parts.js', WEB)));
+  const index = JSON.parse(readAsset('index.json').toString('utf8')).models;
+  const spec = JSON.parse(readAsset(`rigs/${sku}.json`).toString('utf8'));
+  const raw = readAsset(index[sku].file), jsonLength = raw.readUInt32LE(12);
+  const json = JSON.parse(raw.subarray(20, 20 + jsonLength).toString('utf8'));
+  // 실제 형상·계층·리그·BIN을 보존하고 Node에서 사용할 수 없는 이미지 디코딩만 생략한다.
+  json.materials = (json.materials || []).map(m => ({name: m.name})); delete json.images; delete json.textures;
+  const text = Buffer.from(JSON.stringify(json)), padded = Buffer.alloc(Math.ceil(text.length / 4) * 4, 0x20); text.copy(padded);
+  const header = Buffer.from(raw.subarray(0, 12)), chunk = Buffer.alloc(8), binary = raw.subarray(20 + jsonLength);
+  header.writeUInt32LE(20 + padded.length + binary.length, 8); chunk.writeUInt32LE(padded.length); chunk.writeUInt32LE(0x4e4f534a, 4);
+  const bytes = Buffer.concat([header, chunk, padded, binary]);
+  const loaded = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '');
+  loaded.scene.userData.sku = spec.sku;
+  return {template: loaded.scene, spec: {...spec, clips: loaded.animations}, parts: rigParts(spec), makeController: RIG_MAKERS[sku]};
+}
+
+for (const sku of ['B053S14', 'S836MEE022', 'K135LW123', 'DEE6BGE', 'MLJ32ERS', 'F24WDLPR'])
+  test(`actual ${sku}: every declared door/drawer maps to moving GLB meshes and keeps the original state`, async () => {
+    const f = await actual(sku), before = f.template.toJSON();
+    const r = await inspect({...f, obstacles: [], maxSamples: 16385});
+    assert.ok(f.parts.length > 0);
+    assert.equal(r.parts.length, f.parts.length);
+    for (const p of r.parts) {
+      assert.equal(p.complete, true, `${sku}/${p.id}: ${p.reason}`);
+      assert.ok(p.mesh_count > 0, `${sku}/${p.id}`);
+      assert.equal(p.preview_limit.value, p.max);
+    }
+    assert.deepEqual(f.template.toJSON(), before);
+    assert.equal(r.physical_unverified, true);
+  });
+
+for (const sku of ['B053S14', 'S836MEE022'])
+  test(`actual ${sku}: an obstacle on an actual halfway handle path is detected`, async () => {
+    const f = await actual(sku), part = f.parts.find(p => p.kind === 'door');
+    const oracle = f.template.clone(true), controller = f.makeController(oracle, f.spec);
+    controller.setDoor(part.id, part.max / 2, {animate: false}); oracle.updateMatrixWorld(true);
+    const pivot = oracle.getObjectByName(part.id); let handle;
+    pivot.traverse(o => {if (!handle && o.isMesh && /handle|grip/i.test(o.name + " " + o.material?.name)) handle = o;});
+    assert.ok(handle, `${sku}: actual handle under ${part.id}`);
+    const center = new THREE.Box3().setFromObject(handle).getCenter(new THREE.Vector3());
+    controller.dispose();
+    const r = await inspect({...f, partIds: [part.id], obstacles: [obstacle('actual-handle-stop', center.toArray(), [.002, .002, .002])]});
+    assert.ok(r.parts[0].first_collision, `${sku}: actual node sweep ${JSON.stringify(r.parts)}`);
+    assert.ok(r.parts[0].preview_limit.value < part.max);
+  });
+
+test('cleanup errors stay isolated from the editor', async () => {
+  const f = fixture(), make = f.makeController;
+  f.makeController = root => ({...make(root), dispose() {throw Error('cleanup failed');}});
+  const r = await inspect({...f, obstacles: []});
+  assert.equal(r.physical_unverified, true);
+  assert.equal(r.reason, 'cleanup_failed');
+});
+
+test('non-finite obstacle boxes remain unconfirmed instead of reporting clear', async () => {
+  const r = await inspect({...fixture(), obstacles: [obstacle('invalid', [NaN, 0, 0])]});
+  assert.equal(r.reason, 'invalid_obstacle');
+  assert.ok(r.parts.every(p => p.complete === false));
+});
