@@ -113,6 +113,14 @@ def test_every_object_on_screen_is_listed_with_its_place_and_nothing_else_may_be
     assert "empty" in p and "bare floor" in p
 
 
+def test_wallpaper_painted_room_by_room_is_kept_like_whole_home(c, svc, pid):
+    """방마다만 칠해도 집 전체로 칠한 것처럼 3D 벽·바닥 색을 지키라고 한다 (지예 12-16: 같은 기능은 모든 곳 같게)"""
+    rid = c.get(f"/api/projects/{pid}/rooms").json()["rooms"][0]["room_id"]
+    assert c.post(f"/api/projects/{pid}/finishes", json={"finish_id": "w_lx_diamant_plaster", "room_id": rid}).status_code == 200
+    assert c.post(f"/api/projects/{pid}/photoreal", json=shot()).status_code == 200
+    assert "Keep the wall and floor colors close to the 3D view." in svc.image_client.prompts[-1]
+
+
 def test_router_on_the_floor_says_so(c, svc, pid):
     assert c.put(f"/api/projects/{pid}/router", json={"center_xz": [9.5, 9.5]}).status_code == 200
     r = c.post(f"/api/projects/{pid}/photoreal", json=shot(objects=[{"ref": "router", "box": [0.4, 0.5, 0.45, 0.55]}]))
