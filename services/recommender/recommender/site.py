@@ -145,6 +145,22 @@ def find_site(room: Room, at, wall_id: Optional[str] = None, yaw: Optional[float
                 (u1 - u0) if left and right else None, h, d, niche, u0, u1)
 
 
+def guide(room: Room, s: Site, at) -> list[dict]:
+    """3D에 '여기를 재 주세요'를 띄울 자리 (평면 xz m, 높이 y m). 폭은 옆벽 사이, 높이는 그 위, 깊이는 옆벽 따라."""
+    back = room.wall(s.back)
+    u, n, _ = _frame(back, at)
+    o, face = back.start, _t(back) / 2
+    pt = lambda uu, vv: [round(o[0] + u[0] * uu + n[0] * vv, 4), round(o[1] + u[1] * uu + n[1] * vv, 4)]  # noqa: E731
+    mid = (s.u0 + s.u1) / 2 if s.u0 is not None and s.u1 is not None else (at[0] - o[0]) * u[0] + (at[1] - o[1]) * u[1]
+    out = []
+    if s.w_m is not None:
+        out.append({"key": "w_mm", "xz": pt(mid, face + 0.15), "y": 1.1})
+    out.append({"key": "h_mm", "xz": pt(mid, face + 0.05), "y": round(max(s.h_m - 0.25, 0.5), 3)})
+    if s.niche and s.d_m:
+        out.append({"key": "d_mm", "xz": pt(s.u0 + 0.08, face + s.d_m / 2), "y": 0.6})
+    return out
+
+
 # ---- 벽 옮기기 ----
 def _move(walls: dict[str, Wall], openings: list, wid: str, m) -> None:
     """벽 wid를 m만큼 옮기고, 그 벽에 닿아 있던 벽 끝은 제 줄을 따라 따라오게 한다. 따라올 수 없으면 SiteError."""

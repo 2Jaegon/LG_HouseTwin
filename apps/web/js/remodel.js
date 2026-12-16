@@ -46,6 +46,7 @@ import { MADE } from "./sceneready.js";
 import { guideHtml, guideState } from "./setupguide.js";
 import { readLength, fmtMm, cardSpot } from "./measure.js";
 import { mountSiteMeasure, siteBody, wallSpot } from "./sitemeasure.js";
+import { GUIDE_KO, canBuy, flowStepHtml, hauniMeasureText, newTargets, orderStepHtml } from "./installflow.js";
 import { DIM_EDGE_PX, dimChainSvg, openMeasureView, savedText } from "./measureview.js";
 import { pullDistance, snapMove, sashDistance, movedSeg, moveRange, movedWalls, outward, fitMove as fitMoveTo, slideOpening, newOpeningAt, openingSpan, lengthEnds, lengthMove, moveNote as sharedMoveNote, mergedText, WIN_STYLES, WIN_PRESETS, wallTopMm, presetMm, presetTitle } from "./wallmove.js";
 import { sectionSvg, wallHeightLimits, opEnds, endsHtml, endsBand, wireEnds, opFromEnds, opFigure } from "./wallsection.js";
@@ -4104,7 +4105,16 @@ export async function customer(pid) {
   // 메뉴가 그 자리부터 아래까지 길게 늘어나 바닥 클릭을 가로채서 물건이 안 놓였다.
   // ---- 남는 틈: 숫자는 띄우지 않는다. 설치 여유가 모자란 곳에만 그 자리에 한 문장 (gapnote.js). 잘 들어가면 초록 테두리뿐 ----
   const gapBox = document.getElementById("gapTags");
-  let gapInfo = null;
+  let gapInfo = null, guideInfo = null; // guideInfo: 실측 대상 가전의 '잴 곳' (installflow.js)
+  const drawTags = () => {
+    gapBox.innerHTML = (gapInfo || []).map((t) => `<span class="gap-tag bad">${esc(t.text)}</span>`).join("")
+      + (guideInfo || []).map((t) => `<span class="gap-tag measure">${esc(t.text)}</span>`).join("");
+  };
+  const showGuide = (s) => {
+    const x = project.scene_state.placements.find((q) => q.placement_id === selPl);
+    guideInfo = s?.guide && x?.measure?.stage === "measure" ? s.guide.map((g) => ({ text: GUIDE_KO[g.key], xz: g.xz, y: g.y })) : null;
+    drawTags();
+  };
   const showGaps = (r) => {
     const g = r?.gaps, size = r?.size_m;
     gapInfo = null;
@@ -4115,15 +4125,17 @@ export async function customer(pid) {
         y: base + (n.key === "top" ? size[1] + 0.1 : n.key === "back" ? size[1] : Math.min(size[1] * 0.55, 1.0)) }));
       if (tags.length) gapInfo = tags;
     }
-    gapBox.innerHTML = (gapInfo || []).map((t) => `<span class="gap-tag bad">${esc(t.text)}</span>`).join("");
+    drawTags();
   };
   const trackGaps = () => {
-    const off = !gapInfo || walking || studio.dataset.view !== "3d";
+    const tags = [...(gapInfo || []), ...(guideInfo || [])];
+    const off = !tags.length || walking || studio.dataset.view !== "3d";
     gapBox.hidden = off;
     if (off) return;
     const r = canvasEl.getBoundingClientRect();
     [...gapBox.children].forEach((el, i) => {
-      const [sx, sy] = viewer.toScreen(gapInfo[i].xz, gapInfo[i].y);
+      if (!tags[i]) return;
+      const [sx, sy] = viewer.toScreen(tags[i].xz, tags[i].y);
       el.style.transform = `translate(${Math.round(sx - r.left)}px, ${Math.round(sy - r.top)}px) translate(-50%, -50%)`;
     });
   };
@@ -4609,6 +4621,7 @@ export async function customer(pid) {
         <h2 class="insp-name">${esc(p.name)}</h2>
         ${p.demo_only ? `<p class="insp-meta"><span class="badge demo">가상 데이터 · 실제 제품 아님</span></p>` : ""}
         ${typeof fv?.price_krw === "number" ? `<p class="insp-price">${priceTagHtml(fv.price_krw, fv.benefit)} <span class="muted">LGE.COM 판매가${fv.benefit?.status === "적용" ? " · 쿠폰 적용" : ""}</span></p>${needsCheck(fv.benefit) ? `<p class="hint-sm">${esc(fv.benefit.reason)}</p>` : ""}` : ""}
+        ${flowStepHtml(x.measure)}
         ${altButtonHtml(x)}
         <div class="insp-benefit" id="inspBenefit"></div>
         ${project.scene_state.cooktops?.[x.placement_id] && x.verdict !== "no_fit" ? "" : fitCardHtml(x)}
@@ -4619,7 +4632,7 @@ export async function customer(pid) {
         <p class="insp-links"><button class="linklike" id="inspDetail">제품 상세</button>${safeHref(p.source_url) && !p.demo_only ? `<a href="${esc(safeHref(p.source_url))}" target="_blank" rel="noopener">LGE.COM에서 보기 ↗</a>` : ""}</p>`;
       box.querySelector("#inspDetail").onclick = () => openDetail(x.sku);
       wireDoorRow(box, x.placement_id);
-      if (!x.zone_id) mountSiteMeasure(box.querySelector("#siteBox"), { api, pid, plid: x.placement_id, toast, remember, changed: () => { needKey = ""; return refresh(true); } }); // 잰 뒤 틈 안내도 새로
+      if (!x.zone_id) mountSiteMeasure(box.querySelector("#siteBox"), { api, pid, plid: x.placement_id, toast, remember, guide: showGuide, changed: () => { needKey = ""; return refresh(true); } }); // 잰 뒤 틈 안내도 새로
       const laundryHost=box.querySelector('#laundryPanel');
       if(laundryHost)laundryPanel=mountLaundryPanel(laundryHost,{
         pid,api,toast,nameOf,placements:()=>project.scene_state.placements,
@@ -4767,8 +4780,9 @@ export async function customer(pid) {
         <i class="dot" style="background:${safeHex(x.hex, "#fff")}"></i>
         <span class="nm">${esc(p.name)}<small>${esc(x.sku)}${x.color ? ` · ${esc(x.color)}` : ""}</small></span>
         ${typeof p.price_krw === "number" ? `<b class="order-price">${priceTagHtml(p.price_krw, p.benefit)}</b>` : ""}
-        ${x.verdict === "no_fit" ? `<button class="btn small order-fix" data-fix="${esc(x.placement_id)}">자리 옮기기</button>` : ""}
-        ${link && !p.demo_only ? `<a class="btn ghost small" href="${esc(link)}" target="_blank" rel="noopener">LGE.COM에서 구매</a>` : ""}</li>`; }).join("")}</ul>
+        ${x.verdict === "no_fit" && x.measure?.stage !== "final_hold" ? `<button class="btn small order-fix" data-fix="${esc(x.placement_id)}">자리 옮기기</button>` : ""}
+        ${orderStepHtml(x)}
+        ${link && !p.demo_only && canBuy(x) ? `<a class="btn ghost small" href="${esc(link)}" target="_blank" rel="noopener">LGE.COM에서 구매</a>` : ""}${x.measure && !canBuy(x) && x.verdict !== "no_fit" ? `<small class="order-why">잰 치수로 최종 판정을 받은 뒤 구매할 수 있어요</small>` : ""}</li>`; }).join("")}</ul>
       ${known.length ? `<p class="order-all"><span>합계</span><b>${sum.toLocaleString("ko-KR")}원</b></p>` : ""}
       <div class="order-benefits" id="orderBenefits" aria-busy="true"><p class="hint-sm">할인 혜택을 확인하고 있어요…</p></div>
       <p class="order-note">구매는 LGE.COM 제품 페이지에서 해요. 공사 여부와 비용은 현장 확인 뒤 정해져요. 지금 있는 가전(보유 가전)은 합계에 넣지 않았어요.</p>
@@ -4836,6 +4850,9 @@ export async function customer(pid) {
     if (irBox) installRequestBox(irBox, pid, project, () => refresh(true).then(() => { if (!orderSheet.hidden) openOrder(); }));
     document.getElementById("orderClose").onclick = closeOrder;
     orderSheet.querySelectorAll("[data-fix]").forEach((b) => (b.onclick = () => { closeOrder(); focusPlacement(b.dataset.fix); }));
+    orderSheet.querySelectorAll("[data-measure]").forEach((b) => (b.onclick = () => { closeOrder(); focusPlacement(b.dataset.measure); }));
+    // 구매 보류: 아래 설치 신청 칸(방문 설치 상담)으로
+    orderSheet.querySelectorAll("[data-consult]").forEach((b) => (b.onclick = () => { const ir = document.getElementById("irBox"); ir?.scrollIntoView({ block: "center", behavior: "smooth" }); ir?.querySelector("button, input, select, textarea")?.focus({ preventScroll: true }); }));
     // 결제 수단·제휴카드를 바꾸면 신청 창과 오른쪽 합계를 같은 기준으로 다시 그린다
     const repay = (sel) => { openOrder(); renderPlacements(); orderSheet.querySelector(sel)?.focus({ preventScroll: true }); };
     const pm = orderSheet.querySelector("[data-bn-method]"), pa = orderSheet.querySelector("[data-bn-aff]");
@@ -5221,13 +5238,34 @@ export async function customer(pid) {
       try { addonItems = (await api(`/api/projects/${pid}/addons`)).items; } catch { return; }
       const top = addonItems.find((it) => !passed.has(it.id));
       // 처음 열었을 때는 조용히 있고, 무언가 놓거나 뺀 뒤에만 말을 건다
+      if (waiting?.measure) return; // 실측 알림이 먼저 (설치 판정 흐름)
       waiting = !first && top ? top : null;
       showHint(bot.classList.contains("open") ? null : waiting);
     }, 1500);
   };
   botClosed = () => { if (waiting && !passed.has(waiting.id) && addonItems.some((it) => it.id === waiting.id)) showHint(waiting); };
+  // ---- 실측 대상 알림 (installflow.js): 놓은 가전이 장 안·빌트인·벽 사이·바짝 붙은 자리면 하우니가 한 번 알리고, 누르면 그 가전과 잴 곳으로 ----
+  const tellMeasure = (x) => {
+    const m = x.measure, text = hauniMeasureText(CATEGORY[prodOf(x.sku)?.category] || "이 가전", m);
+    const box = say("hb", `<p>${esc(text)} 3D에 표시한 폭·높이·깊이를 줄자로 재서 넣어 주시면 잰 치수로 최종 판정해 드려요.</p><button class="chip" data-measure-go="${esc(x.placement_id)}">잴 곳 보기</button>`);
+    box.querySelector("[data-measure-go]").onclick = () => { if (studio.classList.contains("app")) openBot(false); focusPlacement(x.placement_id); };
+    return text;
+  };
+  const checkMeasure = () => {
+    const told = new Set(uiState(pid).measureTold || []);
+    const fresh = newTargets(project.scene_state.placements, told);
+    if (!fresh.length) return;
+    fresh.forEach((x) => told.add(x.placement_id));
+    saveUiState(pid, { measureTold: [...told].slice(-50) });
+    const x = fresh[fresh.length - 1], text = tellMeasure(x);
+    if (bot.classList.contains("open")) return;
+    waiting = { id: `measure:${x.placement_id}`, text: `${text} 잴 곳을 알려 드릴게요.`, measure: x.placement_id };
+    showHint(waiting);
+  };
   hint.querySelector("[data-open]").onclick = () => {
+    const go = waiting?.measure;
     showHint(null); waiting = null;
+    if (go) { focusPlacement(go); return; } // 실측 알림: 하우니 말은 대화에 남기고 바로 그 가전과 3D 잴 곳으로
     openBot(true);
     showAddons(say("hb", ""), addonItems);
   };
@@ -5495,7 +5533,7 @@ export async function customer(pid) {
     if (key === needKey) return;
     needKey = key;
     document.getElementById("needTag").hidden = true;
-    if (!x) { viewer.setNeed(null); showGaps(null); return; }
+    if (!x) { viewer.setNeed(null); guideInfo = null; showGaps(null); return; }
     try {
       const r = await post(`/api/projects/${pid}/pose-check`, { sku: x.sku, center_xz: x.center_xz, yaw_rad: x.yaw_rad, snap: false, placement_id: x.placement_id, size_m: x.size_m });
       if (needKey !== key) return;
@@ -6066,6 +6104,7 @@ export async function customer(pid) {
     renderFinishes();
     scheduleSuggest();
     checkAddons();
+    checkMeasure();
     floorplanBox(document.getElementById("fpBox"), pid, project, () => refresh(true));
     document.getElementById("planFitBtn").hidden = !project.floorplan?.place;
     // 도면을 처음 붙인 집: 스캔 평면을 도면 위에 놓는 화면을 한 번 바로 연다 (찾은 자리 확인, 못 찾았으면 직접 놓기)

@@ -2383,6 +2383,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         self._cabinets_sync(p, room)  # 장 판정은 옆 장까지 다 놓인 뒤에
         self._model_review_placements(p)
         self._appliance_site_sync(room, p)
+        self._measure_sync(room, p)
 
     def pose_check(self, pid: str, sku: str, center_xz, yaw_rad: float = 0.0, snap: bool = True,
                    placement_id: str | None = None, size_m=None, base_m: float | None = None, slot: bool = True,
