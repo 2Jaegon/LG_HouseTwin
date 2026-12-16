@@ -174,3 +174,23 @@ def test_settle_keeps_a_wall_span_appliance_where_it_is_unless_a_side_wall_cuts_
     assert out.wall("b").start[1] == pytest.approx(0.25)  # 붙은 벽이 적은 아래 옆벽이 올라왔다
     x, y = settle(out, e, (3.6, 0.4), half_w=0.45)  # 올라온 옆벽에 걸친 가전
     assert (x, y) == (pytest.approx(3.6), pytest.approx(y0 + s.u0 + 0.45))  # 옆벽 안으로 딱 그만큼만 민다
+
+
+def test_guide_marks_where_to_measure_inside_the_niche():
+    from recommender.site import guide
+    room = niche_room()
+    g = guide(room, find_site(room, FRIDGE), FRIDGE)
+    assert [x["key"] for x in g] == ["w_mm", "h_mm", "d_mm"]
+    w, h, d = g
+    assert w["xz"][0] == pytest.approx(1.5) and -0.7 < w["xz"][1] < 0  # 옆벽 사이 가운데, 벽감 안
+    assert h["y"] > w["y"]  # 높이는 위쪽에
+    assert d["xz"][0] < 1.2 and -0.7 < d["xz"][1] < 0  # 깊이는 옆벽 따라
+
+
+def test_guide_on_open_wall_has_only_height():
+    from recommender.site import guide
+    room = niche_room()
+    at = (3.0, 0.4)
+    s = find_site(room, at, yaw=math.pi / 2)
+    keys = [x["key"] for x in guide(room, s, at)]
+    assert "d_mm" not in keys and "h_mm" in keys
