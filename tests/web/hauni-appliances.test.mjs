@@ -25,7 +25,7 @@ test('명시적 추가만 공유 선택을 바꾸며 기존 유지 가전은 보
 });
 test('식기세척기를 요청하면 이전에 본 냉장고보다 먼저 표시한다',()=>{
  const f=fresh();f.pickMode='recommend';f.wanted=['refrigerator','dishwasher'];f.cat='dishwasher';f.recommendations=[{sku:'R'},{sku:'D'}];
- const html=draft.designAppsHtml(f,h);assert.ok(html.indexOf('data-hd-rec-category="dishwasher"')>=0);assert.ok(html.indexOf('data-hd-rec-category="dishwasher"')<html.indexOf('data-hd-rec-category="refrigerator"'));assert.match(html,/이번 설계에 추가/);
+ const html=draft.designAppsHtml(f,h);assert.ok(html.indexOf('data-hd-rec-category="dishwasher"')>=0);assert.ok(html.indexOf('data-hd-rec-category="dishwasher"')<html.indexOf('data-hd-rec-category="refrigerator"'));assert.match(html,/>설계에 추가<\/button>/);
 });
 test('요청 실패·빈 추천·로딩은 구분하고 선택을 지우지 않는다',async()=>{
  const f=fresh();f.pickMode='recommend';f.skus=['R'];await loadRecommendations(f,async()=>{throw Error('연결 실패');},'p');

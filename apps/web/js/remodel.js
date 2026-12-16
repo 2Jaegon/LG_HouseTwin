@@ -1649,6 +1649,7 @@ export async function customer(pid) {
     load: () => { try { return JSON.parse(localStorage.getItem(DRAFT_KEY) || "null"); } catch { return null; } },
     save: (d) => { try { localStorage.setItem(DRAFT_KEY, JSON.stringify(d)); } catch { /* 저장 공간이 없으면 이번 화면에서만 */ } },
     info: (s) => prodOf(s) || null,
+    photo: (s) => familyOf(s)?.variants.find((v) => v.sku === s)?.photo_url || null,
     thumb: (s) => familyOf(s)?.variants.find((v) => v.sku === s)?.thumb || null,
     previous: () => [...currentAppliances().skus], // 예전에 '설계에 담기'로 저장한 선택: 놓은 가전이 아니라 '이전 선택'으로만 보인다
   };

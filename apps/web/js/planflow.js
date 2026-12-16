@@ -321,9 +321,9 @@ export function manualPicker(fs, h) {
   const all=h.allProducts?.()||h.products(null), categories=catalogCategories(all,fs.category_metadata||[]);
   const list=catalogMatches(all,fs.q,fs.cat);
   const limit=fs.manualLimit||30;
-  return `<section class="pfl-step pfl-manual-pick" data-panel-section="model-picker"><h4>모델 직접 고르기</h4><div class="re-chips" role="tablist"><button type="button" class="re-chip${!fs.cat?' on':''}" data-pf-cat="" role="tab" aria-selected="${!fs.cat}">전체</button>${categories.map(({id,label})=>`<button type="button" class="re-chip${fs.cat===id?' on':''}" data-pf-cat="${esc(id)}" role="tab" aria-selected="${fs.cat===id}">${esc(label)}</button>`).join('')}</div>
-  <input type="search" class="pfl-q" id="pfQ" placeholder="전체 모델명·모델 번호 검색" value="${esc(fs.q)}" aria-label="가전 모델 검색">
-  <ul class="pfl-list hd-model-list" data-panel-scroll="model-picker">${list.slice(0,limit).map(p=>productCard(p,fs,h)).join('')||'<li class="pfl-empty">등록된 모델 중 검색어와 맞는 제품이 없어요.</li>'}</ul>${list.length>limit?`<button type="button" class="ghost" data-hd-model-more>더 보기 (${limit}/${list.length})</button>`:''}</section>`;
+  return `<section class="pfl-step pfl-manual-pick" data-panel-section="model-picker"><h4>모델 직접 고르기</h4><div class="hd-catalog-tools"><details data-hd-categories><summary>품목 · ${esc(categories.find(c=>c.id===fs.cat)?.label||"전체")} <small>변경</small></summary><div class="re-chips" role="tablist" aria-label="가전 품목"><button type="button" class="re-chip${!fs.cat?' on':''}" data-pf-cat="" role="tab" aria-selected="${!fs.cat}">전체</button>${categories.map(({id,label})=>`<button type="button" class="re-chip${fs.cat===id?' on':''}" data-pf-cat="${esc(id)}" role="tab" aria-selected="${fs.cat===id}">${esc(label)}</button>`).join('')}</div></details>
+  <input type="search" class="pfl-q" id="pfQ" placeholder="전체 모델명·모델 번호 검색" value="${esc(fs.q)}" aria-label="가전 모델 검색"></div>
+  <ul class="pfl-list hd-model-list">${list.slice(0,limit).map(p=>productCard(p,fs,h)).join('')||'<li class="pfl-empty">등록된 모델 중 검색어와 맞는 제품이 없어요.</li>'}</ul>${list.length>limit?`<button type="button" class="ghost" data-hd-model-more>더 보기 (${limit}/${list.length})</button>`:''}</section>`;
 }
 
 /** 주방 전체: 쓸 벽 칩 + 벽 앞 스캔 가구 유지/치우기. 배치안을 한 번 계산한 뒤부터 보인다 */

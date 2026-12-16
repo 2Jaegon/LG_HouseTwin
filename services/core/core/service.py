@@ -169,12 +169,15 @@ class Catalog:
             self._families = families([p.model_dump() for p in self.products], shapes)
             # 제품 사진: 우리 3D 모델을 Blender로 렌더한 것 (웹 기준 상대 경로, 없으면 None)
             photos = config.ROOT / "apps" / "web" / "img" / "products"
+            from .service_photoreal import _photo_refs
+            official_photos = _photo_refs()  # 실제 제품 사진: 같은 SKU만 연결. 렌더 thumb는 기존 화면용으로 유지.
             for f in self._families:
                 for v in f["variants"]:
                     v["tabletop"] = can_sit(self.get(v["sku"]))  # 식탁·아일랜드 위에 올려 둘 수 있는 가전
                     v["slot"] = slotable(self.get(v["sku"]))  # 하부장·키큰장 칸에 끼워 넣는 빌트인
                     v["mount"] = mount_kind(self.get(v["sku"]))  # 벽에 걸거나(wall) 붙여(flush·builtin) 설치하는 제품
                     v["thumb"] = f"img/products/{v['sku']}.webp" if (photos / f"{v['sku']}.webp").exists() else None
+                    v["photo_url"] = official_photos.get(v["sku"])
         return self._families
 
     def family_of(self, sku: str) -> dict:

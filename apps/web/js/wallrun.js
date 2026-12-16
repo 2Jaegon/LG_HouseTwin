@@ -578,7 +578,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     allWalls: () => ctx.room.walls.map((w) => w.wall_id), room: () => ctx.room,
     products: (cat) => ctx.planProducts?.(cat?[cat]:null) || [], allProducts:()=>ctx.planProducts?.(null)||[], categoryLabel:cat=>ctx.categoryLabel?.(cat), product: (s) => (ctx.planProducts?.(null) || []).find((p) => p.sku === s),
     // 하우니와 설계하기: 내 설계 요약·가전 상세·기존 가전 고르기·원하는 구성
-    category: (s) => ctx.category(s), price: (s) => hauni?.info?.(s)?.price_krw ?? null, info: (s) => hauni?.info?.(s) || null, thumb: (s) => hauni?.thumb?.(s) || null,
+    category: (s) => ctx.category(s), price: (s) => hauni?.info?.(s)?.price_krw ?? null, info: (s) => hauni?.info?.(s) || null, photo: (s) => hauni?.photo?.(s) || null, thumb: (s) => hauni?.thumb?.(s) || null,
     previous: () => hauni?.previous?.() || [],
     zones:()=>st.flow?.zones||kitchenZones(),
     areaFinishes:()=>ctx.areaFinishes?.()||[],
@@ -921,7 +921,7 @@ export function openRunEditor(mount, ctx, start = {}) {
       await loadWall(p.wall_id, p.id);
     }));
     mount.querySelectorAll("[data-pf-scope]").forEach((b) => b.addEventListener("click", () => { flowOff(); if (setScope(fs, b.dataset.pfScope)) render(); }));
-    mount.querySelectorAll("[data-pf-cat]").forEach((b) => b.addEventListener("click", () => { fs.cat = b.dataset.pfCat; fs.manualLimit=30;if(fs.hauni)touch(fs,'needs');render(); }));
+    mount.querySelectorAll("[data-pf-cat]").forEach((b) => b.addEventListener("click", () => { fs.cat = b.dataset.pfCat; fs.manualLimit=30;const chooser=b.closest('[data-hd-categories]');if(chooser)chooser.open=false;if(fs.hauni)touch(fs,'needs');render(); }));
     mount.querySelector("#pfQ")?.addEventListener("input", (e) => {
       fs.q = e.target.value;fs.manualLimit=30;if(fs.hauni)touch(fs,'needs');
       const pos = e.target.selectionStart;
