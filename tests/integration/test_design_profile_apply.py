@@ -297,3 +297,21 @@ def test_hidden_island_cannot_satisfy_visible_group_scope(env):
     assert request(c, pid, zid).status_code == 422
     rows = c.post(f"/api/projects/{pid}/design-profiles", json={"zone_id": zid, "words": ["세이지"]}).json()
     assert rows["profiles"] == []
+
+def test_profile_keeps_requested_countertop_and_undo_restores_every_finish(env):
+    svc, c, pid, zid, _ = env
+    p = svc.get_project(pid)
+    for item in p['scene_state']['placements']:
+        if item.get('cab') and item['cab']['finish'].get('top'):
+            item['cab']['finish']['top'] = 'ceramic_dark'
+    svc._save_project(p)
+    p = svc.get_project(pid)
+    before = {x['placement_id']: copy.deepcopy(x['cab']['finish']) for x in p['scene_state']['placements'] if x.get('cab')}
+    r = request(c, pid, zid, preserve_finishes=['countertop'])
+    assert r.status_code == 200, r.text
+    changed = {x['placement_id']: x['cab']['finish'] for x in r.json()['scene_state']['placements'] if x.get('cab')}
+    assert all(changed[i].get('top') == fin.get('top') for i, fin in before.items())
+    assert any(changed[i] != fin for i, fin in before.items())
+    assert r.json()['scene_state']['kitchen_assembly']['preserve_finishes'] == ['countertop']
+    restored = c.post(f'/api/projects/{pid}/assembly/undo').json()
+    assert {x['placement_id']: x['cab']['finish'] for x in restored['scene_state']['placements'] if x.get('cab')} == before
