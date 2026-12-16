@@ -1472,6 +1472,25 @@ export async function customer(pid) {
   let cabSku = null; // 제품 상세에서 '맞춤장 만들기'로 고른 가전: 장을 놓으면 그 안에 넣는다
   let cabAlso = []; // 마감을 같이 바꿀 다른 장
   const doorReports = new Map(); // 장 id → 문 열림 3D 근사 검사 (그릴 때마다 다시)
+  let rigSweepCache = null;
+  const inspectSelectedRig = (app) => {
+    if (!app || viewer.planOnly || !viewer.doorsOf(app.placement_id) || !viewer.inspectRigSweep) return null;
+    const ss=project.scene_state;
+    const motionKey=viewer.rigSweepStateKey?.();
+    const key=JSON.stringify([app.placement_id, ss.placements.map(x=>[x.placement_id,x.sku,x.center_xz,x.yaw_rad,x.base_m,x.size_m,x.env_m,x.cab]),
+      room.walls,room.openings,room.objects,ss.hidden_walls,ss.hidden_openings,ss.hidden_objects,motionKey]);
+    if(motionKey!==null&&rigSweepCache?.key===key)return rigSweepCache.report;
+    const report=viewer.inspectRigSweep(app.placement_id);
+    if(!report.parts?.length || report.reason==='rig_not_ready')return null;
+    for(const part of report.parts){
+      const hit=part.first_collision;
+      if(!hit)continue;
+      const ob=ss.placements.find(x=>x.placement_id===hit.obstacle);
+      hit.obstacle_label=ob?.cab ? cabKind(ob.cab.kind)?.label : ob ? nameOf(ob.sku) : room.walls.find(w=>w.wall_id===hit.obstacle)?.name || hit.obstacle;
+    }
+    rigSweepCache=motionKey===null ? null : {key,report};
+    return report;
+  };
   // 설치 방식이 built_in·built_in_look인 냉장고·김치냉장고·식기세척기만 맞춤장에 넣는다
   const cabHostKind = (p) => (!p || !["built_in", "built_in_look"].includes(p.install_type) ? null
     : cabInfo.kinds.find((k) => k.stage === 1 && k.host.includes(p.category))?.kind || null);
@@ -4346,7 +4365,8 @@ export async function customer(pid) {
   // 맞춤장 안 가전이면 그 장의 문 간섭 근사 결과(doorReports)를 같이 보여 준다
   const doorCtx = (id) => {
     const q = project?.scene_state.placements.find((z) => z.placement_id === id);
-    return { category: q && prodOf(q.sku)?.category, report: (q?.in_cab && doorReports.get(q.in_cab)) || null, generic: !!(q && f2Of(q.sku)) };
+    return { category: q && prodOf(q.sku)?.category, report: (q?.in_cab && doorReports.get(q.in_cab)) || null,
+      rigReport: inspectSelectedRig(q), generic: !!(q && f2Of(q.sku)) };
   };
   const doorRowHtml = (id) => (!viewer.planOnly && id ? doorPanelHtml({ ...doorCtx(id), doors: viewer.doorsOf(id) }) : "");
   const wireDoorRow = (box, id) => wireDoorPanel(box, id, viewer, { ...doorCtx(id), after: renderAct });
@@ -4367,7 +4387,9 @@ export async function customer(pid) {
     const product = app ? prodOf(app.sku) : null;
     const others = pls.filter((q) => q.cab && q.placement_id !== x.placement_id).map((q) => ({ id: q.placement_id, label: cabKind(q.cab.kind)?.label || q.cab.kind }));
     cabAlso = cabAlso.filter((id) => others.some((o) => o.id === id));
-    const report = doorReports.get(x.placement_id) || null;
+    const approximateReport = doorReports.get(x.placement_id) || null;
+    const sweep = inspectSelectedRig(app);
+    const report = approximateReport && sweep ? {...approximateReport,rigSweep:sweep} : approximateReport;
     const scroller = box.closest(".side-body"), keep = scroller && scroller.dataset.cab === x.placement_id ? scroller.scrollTop : 0;
     const open = [...box.querySelectorAll("details")].map((d) => d.open);
     box.innerHTML = cabPanelHtml({ x, app, product, kind: cabKind(x.cab.kind), finishes: cabInfo.finishes, candidates: cabCandidates(x.cab.kind, x.cab.mode), others, report, pick: cabAlso });
@@ -5346,9 +5368,13 @@ export async function customer(pid) {
       const app = pls.find((q) => q.in_cab === cab.placement_id);
       const r = app && doorReport({ cab, app, product: prodOf(app.sku), placements: pls, room, hidden });
       if (!r) continue;
+      const actual=(selPl===cab.placement_id||selPl===app.placement_id) ? inspectSelectedRig(app) : null;
+      if(actual)r.rigSweep=actual;
       doorReports.set(cab.placement_id, r);
-      warn.push(...r.warn);
-      if (cab.placement_id === selPl && r.clear) warn.push(...r.show);
+      if(!actual){
+        warn.push(...r.warn);
+        if (cab.placement_id === selPl && r.clear) warn.push(...r.show);
+      }
     }
     viewer.setDoorWarn(warn);
   };

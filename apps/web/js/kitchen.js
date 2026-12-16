@@ -181,6 +181,7 @@ function verdictHtml(chk, kind) {
 
 function doorHtml(r) {
   if (!r) return "";
+  if (r.rigSweep) return ""; // 같은 장의 실제 모델 검사 카드를 문 패널에서 보여 준다
   const what = r.hits.map((h) => `<li><span>${esc(h.label)}</span><b>${h.fromDeg}°부터</b></li>`).join("");
   const why = `문을 ${r.openDeg}°까지 ${r.stepDeg}°마다 열어 봤어요. 문짝을 두께 60 mm 판으로 본 3D 근사예요. LG 공식 판정과 따로 봐요${r.assumed ? ". 문 밑 높이는 기준이 없어 150 mm로 봤어요" : ""}`;
   return `<section class="cab-door ${r.clear ? "ok" : "bad"}" aria-label="3D 문 열림 근사 검사" title="${esc(why)}">
