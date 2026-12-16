@@ -6,11 +6,12 @@ globalThis.document = {getElementById: () => null};
 globalThis.window = {LGB_API: ''};
 const kitchen = await import('../../apps/web/js/kitchen.js');
 const rules = JSON.parse(fs.readFileSync(new URL('../../data/catalog/install_rules.json', import.meta.url))).rules;
+const products = JSON.parse(fs.readFileSync(new URL('../../data/catalog/products.json', import.meta.url))).products;
 const official = rules.find(r => r.applies_to.includes('G646GBB031'));
 const outline = (width = 900) => Object.fromEntries(Object.entries({w:914,h:1860,d:709}).map(([key, product_mm]) =>
   [key, {product_mm, have_mm:key === 'w' ? width : product_mm, fits:key !== 'w' || width >= product_mm}]));
 const base = {sku:'D646GBB021', rule_id:null, verdict:'unknown', axes:[], checks:[], outline:outline(914),
-  source_url:'https://www.lge.co.kr/refrigerators/d646gbb021', scope:'제품 외형과 장 안쪽만 비교', summary:'공식 설치 조건은 별도 확인이 필요해요'};
+  source_url:products.find(p => p.sku === 'D646GBB021').source_url, scope:'제품 외형과 장 안쪽만 비교', summary:'공식 설치 조건은 별도 확인이 필요해요'};
 const panel = (check, report = null) => kitchen.cabPanelHtml({x:{cab:{kind:'fridge',mode:'existing',parts:{},finish:{},
   outer_mm:{w:1000,h:2300,d:800},measured_mm:{w:900,h:1860,d:709}},cab_check:check},finishes:{},report});
 const verdictSection = html => html.match(/<section class="cab-verdict[\s\S]*?<\/section>/)?.[0];
@@ -40,12 +41,14 @@ test('규칙 없는 914 mm 본체와 900 mm 장의 불가는 공식 기준으로
 });
 
 test('일반 냉장고의 등록 설치 여유 수치는 유지하되 장 설치 규칙이 없음을 구분한다', () => {
-  const check = {...base,sku:'T873MEE111',axes:[{label:'폭',need_text:'1,014 이상',have_mm:1100,
+  const check = {...base,sku:'T873MEE111',source_url:products.find(p => p.sku === 'T873MEE111').source_url,
+    axes:[{label:'폭',need_text:'1,014 이상',have_mm:1100,
     short_mm:0,source:'measured',verdict:'fit',basis:'모델 본체와 등록된 설치 여유'}]};
   const html = verdictSection(panel(check));
   assert.match(html, /본체·장 치수 비교 · 판정 불가/);
   assert.match(html, /1,014 이상/);
   assert.match(html, /모델 본체와 등록된 설치 여유/);
+  assert.ok(html.includes(check.source_url));
 });
 
 test('실제 G646 공식 규칙의 제목과 상세 출처는 유지한다', () => {
