@@ -151,3 +151,18 @@ def test_missing_product_specs_are_not_invented_from_category_or_other_models():
     assert '화면 크기 확인 필요' in television and ' cm' not in television
     assert '세탁 22 kg' in tower and '건조 용량 확인 필요' in tower
     assert out['rows']['DRYUNKNOWN']['dry_kg'] is None
+
+
+def test_partial_model_search_preserves_explicit_price_and_size_order():
+    products=[P('GROUP77A','dryer','건조기',900_000,w=800),
+              P('GROUP77B','dryer','건조기',300_000,w=400),
+              P('GROUP77C','dryer','건조기',600_000,w=600)]
+    for sort in ('price_asc','size_asc'):
+        out=rank_appliances(products,{},[],{'query':'GROUP77','sort':sort})
+        assert out['groups'][0]['skus']==['GROUP77B','GROUP77C','GROUP77A']
+
+
+def test_exact_sku_priority_is_preserved_with_explicit_price_order():
+    products=[P('GROUP77','dryer','건조기',900_000),P('GROUP77B','dryer','건조기',300_000)]
+    out=rank_appliances(products,{},[],{'query':' group 77 ','sort':'price_asc'})
+    assert out['groups'][0]['skus'][0]=='GROUP77'
