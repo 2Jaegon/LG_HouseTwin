@@ -28,3 +28,14 @@ test("양옆이 같은 말이면 한 번만 말한다", () => {
   const n = gapNotes({ left: { ...side, line: [[0, 0], [1, 0]] }, right: side });
   assert.deepEqual(n.map((x) => x.text), ["옆 가구와 4 mm 더 띄워야 해요"]);
 });
+
+test("실제 상부장·선반을 천장이라고 부르지 않는다",()=>{
+  assert.equal(gapNotes({top:{mm:10,need_mm:20,ok:false,kind:'placement'}})[0].text,'위 가구와 10 mm 더 띄워야 해요');
+  assert.equal(gapNotes({top:{mm:10,need_mm:20,ok:false,kind:'object'}})[0].text,'위 가구와 10 mm 더 띄워야 해요');
+});
+
+test("편측100은 좌우합계가 아니라 한쪽확보로 안내한다",()=>{
+  const n=gapNotes({side_any:{mm:40,need_mm:100,ok:false,kind:'placement'}});
+  assert.equal(n.length,1);
+  assert.equal(n[0].text,'왼쪽이나 오른쪽 한쪽에 60 mm 더 확보해야 해요');
+});
