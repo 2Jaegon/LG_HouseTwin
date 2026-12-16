@@ -4,6 +4,7 @@ import { CATEGORY, CATEGORY_GROUP, api, esc, post, put, toast, guard, currentUse
 import { PEOPLE_OPTIONS } from "./people.js";
 import { plannedFor } from "./prefs.js";
 import { planView, svgText } from "./plan.js";
+import { viewToWorld } from "./planmath.js";
 import { PURPOSE, centroid, closesAt, nameForPurpose, pickAgain, snapZonePoint } from "./areas.js";
 import { panelPurpose, panelZoneName, panelZoneInput, panelZoneNamePatch, panelAutoLabel } from "./homepanelview.js";
 import { zoomBox } from "./walledit.js";
@@ -214,7 +215,7 @@ export function homeEditSvg(s, sw) {
  *  token = 막 만든 집이라 브라우저가 아직 모르는 집 링크 토큰. done은 창이 닫히면 "done"·"skip"으로 풀린다
  *  dock = 편집기 옆 칸에 붙이는 판 (평면도 없이 칸만). 바닥은 본 화면 3D·평면도가 맡는다: 누르기 tap, 끌기 drag·drop, 그림은 onDraw로
  *  넘긴다 ({edit: viewer.setHomeEdit·homeEditSvg, marks: viewer.setHomeMarks}) */
-export function openHomePanel({ pid, room, placements, onChange, first = false, token = null, dock = false, onDraw = null }) {
+export function openHomePanel({ pid, room, placements, onChange, first = false, token = null, dock = false, onDraw = null, viewDeg = 0 }) {
   const el = document.createElement("section");
   el.className = first ? "hp hp-first" : dock ? "hp hp-dock" : "hp";
   el.setAttribute("role", dock ? "region" : "dialog");
@@ -310,6 +311,7 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
 
   const overlay = (sw) => {
     let h = "";
+    const down = viewToWorld([0, 1], viewDeg); // 화면 아래쪽 (도면 방향으로 돌려 그린 평면도에서도 핀 이름은 핀 밑에)
     if (draft.length) { // 그리는 중인 영역
       const pts = draft.map((p) => p.join(",")).join(" ");
       h += `<polyline class="hp-draft" points="${pts}" style="stroke-width:${sw(2)}px;stroke-dasharray:${sw(6)} ${sw(4)}"/>`;
@@ -320,7 +322,7 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
       const on = sel?.type === "owned" && sel.id === o.id;
       h += `<g class="hp-own${o.keep ? " keep" : ""}${o.place.precision === "approx" ? " approx" : ""}${on ? " sel" : ""}" data-own="${esc(o.id)}">
         <rect transform="rotate(${deg} ${x} ${y})" x="${x - w / 2}" y="${y - d / 2}" width="${w}" height="${d}" style="stroke-width:${sw(on ? 2.5 : 1.5)}px${o.place.precision === "approx" ? `;stroke-dasharray:${sw(5)} ${sw(3)}` : ""}"/>
-        ${svgText(x, y, sw(10), `기존 ${esc(catKo(o.category))}`, `text-anchor="middle" dominant-baseline="middle"`)}</g>`;
+        ${svgText(x, y, sw(10), `기존 ${esc(catKo(o.category))}`, `text-anchor="middle" dominant-baseline="middle"`, "", -viewDeg)}</g>`;
     }
     for (const p of home.pins) {
       const [x, y] = p.xz, r = sw(9), on = sel?.type === "pin" && sel.id === p.pin_id;
@@ -328,8 +330,8 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
       if (from) h += `<line class="hp-move" x1="${from.xz[0]}" y1="${from.xz[1]}" x2="${x}" y2="${y}" style="stroke-width:${sw(1.5)}px;stroke-dasharray:${sw(4)} ${sw(3)}"/>`;
       h += `<g class="hp-pin k-${p.kind} s-${p.status}${on ? " sel" : ""}" data-pin="${esc(p.pin_id)}">
         <circle cx="${x}" cy="${y}" r="${r}" style="stroke-width:${sw(p.status === "existing" ? 2 : 1.5)}px${p.status === "candidate" ? `;stroke-dasharray:${sw(3)} ${sw(2)}` : ""}"/>
-        ${svgText(x, y, sw(9), { power: "콘", water: "급", drain: "배" }[p.kind], `text-anchor="middle" dominant-baseline="central"`)}
-        ${svgText(x, y + r + sw(10), sw(9), PIN_SHORT[p.status], `class="hp-pin-l" text-anchor="middle"`)}</g>`;
+        ${svgText(x, y, sw(9), { power: "콘", water: "급", drain: "배" }[p.kind], `text-anchor="middle" dominant-baseline="central"`, "", -viewDeg)}
+        ${svgText(x + down[0] * (r + sw(10)), y + down[1] * (r + sw(10)), sw(9), PIN_SHORT[p.status], `class="hp-pin-l" text-anchor="middle"`, "", -viewDeg)}</g>`;
     }
     return h;
   };
@@ -448,10 +450,11 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
           ${tab in PIN_KIND ? `<p class="hp-legend"><span class="lg s-existing">기존 위치 확인</span><span class="lg s-estimated">기존 위치 추정</span><span class="lg s-candidate">신설·이설 후보</span></p>` : ""}
         </aside></div></div>`;
     const svg = el.querySelector("#hpPlan");
-    const pv = svg && planView(svg, room, { placements, overlay: "", zones: zones.map((z) => ({ ...z, name: panelZoneName(z) })), labelText: panelAutoLabel });
+    // 스캔+도면 집은 본 화면 평면도처럼 올린 도면 방향으로 돌려 그린다 (viewDeg). 집 좌표로 덧그리는 것은 pv.layer에
+    const pv = svg && planView(svg, room, { placements, overlay: "", zones: zones.map((z) => ({ ...z, name: panelZoneName(z) })), labelText: panelAutoLabel, viewDeg });
     // 핀·보유 가전은 놓은 제품 위에 그린다 (밑에 깔리면 누를 수 없다)
     if (svg) {
-      svg.insertAdjacentHTML("beforeend", `<g class="hp-top">${overlay(pv.sw)}</g>`);
+      pv.layer.insertAdjacentHTML("beforeend", `<g class="hp-top">${overlay(pv.sw)}</g>`);
       if (sel?.type === "zone") svg.querySelector(`[data-zone="${CSS.escape(sel.id)}"]`)?.classList.add("sel");
       svg.classList.toggle("placing", !!placing || tool !== "select");
     } else draw3d();
@@ -620,7 +623,7 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
     const touches = new Map();
     let pan = null, pinch = 0, panned = false;
     // 영역 꼭짓점 찍기 도움: 벽 끝·벽·앞 점과 수평·수직·10 cm 격자에 붙인다 (areas.js snapZonePoint). 붙는 거리는 화면 12px
-    svg.insertAdjacentHTML("beforeend", `<g class="hp-snap"></g>`);
+    pv.layer.insertAdjacentHTML("beforeend", `<g class="hp-snap"></g>`);
     const snapG = svg.querySelector(".hp-snap");
     const snapAt = (e) => {
       const m = pv.layer.getScreenCTM(), q = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse()), raw = [q.x, q.y];

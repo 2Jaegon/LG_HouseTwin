@@ -55,6 +55,26 @@ export function labelAt(poly) {
   return best ? [(best[0] + best[1]) / 2, c[1]] : c;
 }
 
+/** 가운데가 빠진 영역은 서버가 바깥 테두리와 구멍을 폭 없는 다리(같은 줄을 갔다 오는 두 변)로 이어 한 고리로 준다.
+ *  그릴 때는 다리를 빼고 테두리 고리들로 나눈다 (fill-rule evenodd). 다리가 없으면 [poly] 그대로 */
+export function zoneRings(poly) {
+  const key = (p) => `${p[0]},${p[1]}`;
+  const edges = poly.map((p, i) => [p, poly[(i + 1) % poly.length]]).filter(([a, b]) => key(a) !== key(b));
+  const all = new Set(edges.map(([a, b]) => `${key(a)}>${key(b)}`));
+  const keep = edges.filter(([a, b]) => !all.has(`${key(b)}>${key(a)}`));
+  if (keep.length === edges.length) return [poly];
+  const from = new Map();
+  for (const e of keep) from.set(key(e[0]), [...(from.get(key(e[0])) || []), e]);
+  const rings = [];
+  for (const start of keep) {
+    if (start.used) continue;
+    const ring = [];
+    for (let e = start; e && !e.used; e = (from.get(key(e[1])) || []).find((n) => !n.used)) { e.used = true; ring.push(e[0]); }
+    if (ring.length >= 3) rings.push(ring);
+  }
+  return rings;
+}
+
 /** 점을 찍는 중인 영역: 첫 점 가까이(tol m)나 마지막 점 바로 위(lastTol m)를 다시 누르면 닫는다. 꼭짓점 3개 이상일 때만 */
 export const closesAt = (pts, at, tol = 0.3, lastTol = 0) => {
   if (pts.length < 3) return false;
