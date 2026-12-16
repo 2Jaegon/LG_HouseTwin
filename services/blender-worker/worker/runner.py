@@ -14,6 +14,7 @@ from core.models import Room
 from core.store import atomic_write_text
 
 from .converter import convert_usdz
+from .tidy import tidy_objects
 from .glb import boxes_for_room, room_to_glb
 from .plan_render import render_png
 
@@ -31,7 +32,7 @@ def blender_bin() -> str | None:
 
 def process_scan(usdz: Path, out_dir: Path) -> Room:
     out_dir.mkdir(parents=True, exist_ok=True)
-    room = convert_usdz(usdz)
+    room = tidy_objects(convert_usdz(usdz))  # 서로 파고든 스캔 가구를 푼다 (변환기는 스캔 그대로, 집에 쓸 때 바로잡는다)
     atomic_write_text(out_dir / "room.json", room.model_dump_json(indent=2), encoding="utf-8")
     return room
 
