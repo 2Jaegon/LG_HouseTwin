@@ -1,6 +1,5 @@
 """Named styles are supported only through a registered reference/palette link."""
 import json
-from types import SimpleNamespace
 
 import pytest
 
