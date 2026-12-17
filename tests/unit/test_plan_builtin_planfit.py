@@ -97,3 +97,35 @@ def test_duplicate_helper_only_returns_matching_generic_scan_storage_and_keeps_i
 
 def test_duplicate_helper_never_replaces_scan_storage_for_ordinary_plan_object():
     assert planfit.plan_builtin_scan_duplicates([cabinet("scan", builtin=False)], [cabinet(builtin=False)]) == {}
+
+
+def test_submillimetre_scan_height_never_rounds_builtin_above_ceiling():
+    [result] = combine([cabinet()], height=2.3006)
+    assert result.position[1] + result.bbox_m.h/2 <= 2.3006 + 1e-9
+
+
+def test_explicit_height_at_scan_ceiling_is_kept():
+    reviews = []
+    original = cabinet(height=2.3, estimated=(), evidence=("height_dimension",))
+    [result] = combine([original], builtin_reviews=reviews)
+    assert result.bbox_m == original.bbox_m
+    assert reviews == []
+
+
+def test_two_builtin_candidates_do_not_claim_the_same_scan_storage():
+    scans = [cabinet("scan1", height=2.3, builtin=False)]
+    builtins = [cabinet("first", height=2.3), cabinet("second", height=2.3)]
+    assert planfit.plan_builtin_scan_duplicates(scans, builtins) == {}
+    reviews = []
+    assert combine(builtins, scan_objects=scans, builtin_reviews=reviews) == []
+    assert len(reviews) == 2
+
+
+def test_duplicate_helper_accepts_opposite_fronts_but_defers_angled_scan():
+    built = cabinet("fcl1", height=2.3)
+    scanned = cabinet("scan1", height=2.3, builtin=False)
+    import math
+    opposite = scanned.model_copy(update={"yaw_rad": math.pi})
+    assert planfit.plan_builtin_scan_duplicates([opposite], [built]) == {"fcl1": ["scan1"]}
+    angled = scanned.model_copy(update={"yaw_rad": math.radians(15)})
+    assert planfit.plan_builtin_scan_duplicates([angled], [built]) == {}
