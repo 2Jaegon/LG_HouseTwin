@@ -1433,26 +1433,37 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
     # ---- F5 영역 ----
     def create_zone(self, pid: str, purpose: str, polygon_m: list, wall_ids: list[str] | None = None,
                     name: str | None = None, replace_overlap: bool = False) -> dict:
-        self.get_project(pid)
-        if len(polygon_m) < 3:
-            raise Invalid("영역 다각형은 꼭짓점 3개 이상")
+        p = self.get_project(pid)
         room = self.get_room(pid)
-        for wid in wall_ids or []:
-            room.wall(wid)
-        self._check_kitchen_zone(room, purpose, polygon_m)
+        self._check_new_zone(room, purpose, polygon_m, wall_ids)
         zid = self.db.next_id("z")
-        z = Zone(zone_id=zid, purpose=purpose, polygon_m=[tuple(map(float, pt)) for pt in polygon_m],
-                 wall_ids=wall_ids or [])
-        body = {**z.model_dump(), "project_id": pid, "name": name or purpose}
-        if not z.wall_ids:  # 자동 감지 결과를 보여 준다
-            from recommender.fit import zone_walls
-            body["auto_wall_ids"] = [w.wall_id for w in zone_walls(room, z, self.fit_cfg)]
+        body = self._new_zone_body(p, room, zid, purpose, polygon_m, wall_ids, name)
         self.db.put("zone", zid, body, parent=pid)
-        self._apply_project_style_to_new_zone(pid, zid)
         p = self.get_project(pid)
         clip = self._keep_clip(p, zid, self._give_way(p, room, body)) if replace_overlap else None
         self._save_project(p)
         return {**self.get_zone(pid, zid), **({"clip": clip} if clip else {})}
+
+    def _check_new_zone(self, room, purpose: str, polygon_m: list, wall_ids: list[str] | None) -> None:
+        if len(polygon_m) < 3:
+            raise Invalid("영역 다각형은 꼭짓점 3개 이상")
+        for wid in wall_ids or []:
+            room.wall(wid)
+        self._check_kitchen_zone(room, purpose, polygon_m)
+
+    def _new_zone_body(self, p: dict, room, zid: str, purpose: str, polygon_m: list,
+                       wall_ids: list[str] | None = None, name: str | None = None) -> dict:
+        """저장할 새 영역 (DB는 부르지 않는다): 자동 감지한 벽, 집 스타일이 있으면 그 스타일"""
+        z = Zone(zone_id=zid, purpose=purpose, polygon_m=[tuple(map(float, pt)) for pt in polygon_m],
+                 wall_ids=wall_ids or [])
+        body = {**z.model_dump(), "project_id": p["project_id"], "name": name or purpose}
+        if not z.wall_ids:  # 자동 감지 결과를 보여 준다
+            from recommender.fit import zone_walls
+            body["auto_wall_ids"] = [w.wall_id for w in zone_walls(room, z, self.fit_cfg)]
+        st = p["style"]
+        if (st.get("palette") or st.get("materials")) and not (body["style_tags"]["palette"] or body["style_tags"]["materials"]):
+            body["style_tags"] = {"palette": st["palette"], "materials": st["materials"]}
+        return body
 
     ZONE_CLIPS_N = 10  # 되돌리기로 겹침 정리를 풀 수 있는 최근 영역 수
 
@@ -1638,7 +1649,9 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         from worker.rooms import reading_order, split_by_spots
 
         from .kitchen_area import poly_area
-        labels = self.get_room(pid).labels
+        # 운영 DB는 왕복마다 수십 ms: 영역마다 집을 다시 읽고 저장하면 19개에 15초였다 (12-17). 다 만든 뒤 한 번에 저장한다
+        p, room = self.get_project(pid), self.get_room(pid)
+        labels = room.labels
         out = []
         for r in [rooms[i] for i in reading_order([r["polygon"] for r in rooms])]:  # 번호가 오른쪽 위부터 이어지게 그 차례로 만든다
             if len(r["polygon"]) < 3:
@@ -1655,10 +1668,17 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
                 if not kind:
                     continue
                 try:
-                    out.append(self.create_zone(pid, kind, poly, name=name))
+                    self._check_new_zone(room, kind, poly, None)
                 except Invalid:  # 주방 검사에 걸린 칸은 직접 그리게 둔다
                     continue
-        return out
+                out.append((name, kind, poly))
+        if not out:
+            return []
+        made = [self._new_zone_body(p, room, zid, kind, poly, name=name)
+                for zid, (name, kind, poly) in zip(self.db.next_ids("z", len(out)), out)]
+        self.db.put_many("zone", [(z["zone_id"], z) for z in made], parent=pid)
+        self._save_project(p)
+        return made
 
     @staticmethod
     def _name_spots(labels, poly) -> list[tuple]:
@@ -1712,14 +1732,6 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
                                 parent=pid)
                     changed = True
         return changed
-
-    def _apply_project_style_to_new_zone(self, pid: str, zid: str) -> None:
-        st = self.get_project(pid)["style"]
-        z = self.db.get("zone", zid)
-        if st.get("palette") or st.get("materials"):
-            if not (z["style_tags"]["palette"] or z["style_tags"]["materials"]):
-                z["style_tags"] = {"palette": st["palette"], "materials": st["materials"]}
-                self.db.put("zone", zid, z, parent=pid)
 
     def list_zones(self, pid: str) -> list[dict]:
         p = self.get_project(pid)

@@ -208,7 +208,24 @@
 .hp-tools .hp-hand .ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .hp-znew { margin: -6px 0 16px; }
 /* 영역·설비 창을 바로 열고 영역을 채우는 동안 (지예 12-17): 흰 빈 판 대신 창 안 한 줄, 도구는 잠깐 잠금 */
-.hp-wait :is(.hp-tools, .hp-stage) { opacity: .45; pointer-events: none; }
-.hp-loading { display: flex; align-items: center; gap: 10px; margin: 8px 0; color: var(--graphite); font-size: 14px; }
-.hp-spin { flex: none; width: 16px; height: 16px; border: 2px solid var(--line); border-top-color: var(--lg); border-radius: 50%; animation: render-spin .8s linear infinite; }
-@media (prefers-reduced-motion: reduce) { .hp-spin { animation: none; } }
+.hp-wait :is(.hp-tools, .hp-stage) { opacity: .45; cursor: progress; }
+.hp-wait :is(.hp-tools, .hp-stage) > * { pointer-events: none; }
+.hp-loading { display: grid; justify-items: center; gap: 10px; margin: 28px 0 8px; color: var(--graphite); font-size: 14px; text-align: center; word-break: keep-all; animation: hp-load-in .2s .25s both; }
+@keyframes hp-load-in { from { opacity: 0; } } /* 금방 끝나면 번쩍이지 않게 조금 뒤에 */
+/* 작은 집 모형(js/zonefillart.js, anatomy 키트 그림): 방 바닥이 차례로 영역 색으로 칠해졌다 빠진다 */
+.zf-art { width: 168px; height: auto; overflow: visible; }
+.zf-art path, .zf-art circle { vector-effect: non-scaling-stroke; }
+.zf-art .iso-halo { fill: #8a8273; opacity: .22; filter: blur(6px); transform: translateY(2px); }
+.zf-art .iso-fill, .zf-art .iso-top { fill: var(--sheet); stroke: none; }
+.zf-art .iso-shade { stroke: none; }
+.zf-art .iso-shade[data-shade="0"] { fill: #ddd7cd; } .zf-art .iso-shade[data-shade="1"] { fill: #e6e1d8; }
+.zf-art .iso-shade[data-shade="2"] { fill: #eeeae3; } .zf-art .iso-shade[data-shade="3"] { fill: #f5f2ed; }
+.zf-art .iso-line { fill: none; stroke: #bbb4a9; stroke-width: .7px; stroke-linecap: round; stroke-linejoin: round; }
+.zf-art .iso-line[data-tone="mid"] { stroke: #8c857b; }
+.zf-art .iso-line[data-tone="faint"] { stroke: #d9d3c9; }
+.zf-art .iso-dots circle { fill: var(--ink); opacity: .35; }
+.zf-floor { fill-opacity: 0; stroke: none; animation: zf-fill 3.2s var(--ease-out, cubic-bezier(.32,.72,0,1)) calc(var(--i) * .45s) infinite both; }
+.zf-floor[data-k="kitchen"] { fill: var(--lg); } .zf-floor[data-k="living"] { fill: var(--wifi); }
+.zf-floor[data-k="bedroom"] { fill: #8a6bb8; } .zf-floor[data-k="veranda"] { fill: #8c8a84; }
+@keyframes zf-fill { 0%, 6% { fill-opacity: 0; } 24%, 76% { fill-opacity: .42; } 100% { fill-opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .zf-floor, .hp-loading { animation: none; } .zf-floor { fill-opacity: .3; } }

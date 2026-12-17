@@ -173,6 +173,20 @@ class PgStore:
                          (prefix,), "one")
         return f"{prefix}_{v:03d}"
 
+    def next_ids(self, prefix: str, n: int) -> list[str]:
+        (v,) = self._run(f"INSERT INTO {self._t('counters')}(name, value) VALUES(%s, %s) "
+                         f"ON CONFLICT(name) DO UPDATE SET value = {self._t('counters')}.value + %s RETURNING value",
+                         (prefix, n, n), "one")
+        return [f"{prefix}_{i:03d}" for i in range(v - n + 1, v + 1)]
+
+    def put_many(self, kind: str, items: list[tuple[str, dict[str, Any]]], parent: str | None = None) -> None:
+        if not items:
+            return
+        with self._pool.connection() as c, c.cursor() as cur:  # 연결 하나·트랜잭션 하나 (executemany는 파이프라인으로 보낸다)
+            cur.executemany(f"INSERT INTO {self._t('docs')}(kind, id, parent, body) VALUES(%s,%s,%s,%s) "
+                            f"ON CONFLICT(kind, id) DO UPDATE SET body=excluded.body, parent=excluded.parent, updated_at={_NOW}",
+                            [(kind, i, parent, Json(b)) for i, b in items])
+
     def put(self, kind: str, id_: str, body: dict[str, Any], parent: str | None = None) -> dict[str, Any]:
         self._run(f"INSERT INTO {self._t('docs')}(kind, id, parent, body) VALUES(%s,%s,%s,%s) "
                   f"ON CONFLICT(kind, id) DO UPDATE SET body=excluded.body, parent=excluded.parent, updated_at={_NOW}",
