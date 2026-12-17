@@ -76,7 +76,7 @@ from .service_life import LifeMixin
 from .service_laundry import LaundryMixin
 from .service_photoreal import PhotorealMixin
 from .service_runs import RunMixin, app_out
-from .service_walls import WallMixin
+from .service_walls import WallMixin, unpaint_built_walls
 from .service_sites import SiteMixin
 from .service_visits import VisitMixin
 from .store import Store
@@ -1194,6 +1194,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             w.measured = MeasuredDims(length_m=length, height_m=old.height_m, depth_m=old.depth_m, by="floorplan", at=now())
             fixed.append(wall_id)
         self._reestimate(room)
+        self._carry_room_paint(pid, p, room)
         self._save_room(pid, room)
         asked = fp.get("choices") or {}
         diffs = [{**d, "asked": d["key"] in asked} for d in diffs]
@@ -1992,17 +1993,20 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         p = self.get_project(pid)
         st = p["scene_state"]
         if room_id:
-            ids = {r["room_id"] for r in self.rooms(pid)["rooms"]} | {z["zone_id"] for z in self.list_zones(pid)}
-            if room_id not in ids:
+            shapes = {r["room_id"]: r["polygon"] for r in self.rooms(pid)["rooms"]} | {z["zone_id"]: z.get("polygon_m") for z in self.list_zones(pid)}
+            if room_id not in shapes:
                 raise NotFound(f"방·영역 없음: {room_id}")
             key = "room_finishes" if f.kind == "wall" else "room_floors"
             st.setdefault(key, {})[room_id] = {"id": f.id, "tone": t.hex}
+            if f.kind == "wall":
+                unpaint_built_walls(st, shapes[room_id])
             self._save_project(p)
             return self._rebuild(pid)
         st.setdefault("finish_ids", {})[f.kind] = {"id": f.id, "tone": t.hex}
         st["materials"][f.kind] = t.hex
         if f.kind == "wall":
             st.pop("wall_colors", None)  # 벽마다 칠한 색보다 벽지가 우선
+            unpaint_built_walls(st)
             st.pop("room_finishes", None)  # 집 전체로 칠하면 방마다 칠한 것도 같이 바뀐다
         else:
             st.pop("room_floors", None)
@@ -2113,6 +2117,20 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             return room
         return room.model_copy(update={"walls": [w for w in room.walls if w.wall_id not in gone],
                                        "openings": [o for o in room.openings if o.wall_id not in gone and o.opening_id not in shut]})
+
+    def _carry_room_paint(self, pid: str, p: dict, room: Room) -> None:
+        """방마다 칠한 벽지·바닥재를 벽을 고친 뒤의 방으로 옮겨 적는다 (지예 12-17: 고친 벽은 벽지가 안 바뀜).
+        방 id가 두른 벽 id라 벽을 옮기거나 헐거나 새로 그리면 바뀐다. room·p = 고친 뒤, 저장된 것 = 고치기 전"""
+        ss = p["scene_state"]
+        if not (ss.get("room_finishes") or ss.get("room_floors")):
+            return
+        from worker.rooms import carry_rooms, find_rooms
+
+        old, _ = find_rooms(self._standing(self._load_room(pid), self.get_project(pid)).walls)
+        new, _ = find_rooms(self._standing(room, p).walls)
+        for key in ("room_finishes", "room_floors"):
+            if ss.get(key):
+                ss[key] = carry_rooms(ss[key], old, new)
 
     def _blocked_off(self, p: dict) -> list[str]:
         """판정에서 빼는 것: 치운 가구 + 철거한 벽."""
@@ -2952,6 +2970,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             hs.append(wall_id)
         if not hidden and wall_id in hs:
             hs.remove(wall_id)
+        self._carry_room_paint(pid, p, room)
         self._rejudge_all(room, p)
         self._save_project(p)
         return self._rebuild(pid)
