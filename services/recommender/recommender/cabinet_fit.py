@@ -110,7 +110,7 @@ def _need(product: Product) -> tuple[dict, bool]:
 
 
 def size_bay(cab: dict, product: Product) -> dict:
-    """가전 키큰장(appliance_tall)을 그 가전 몸체 + 설치 여유가 들어가게. 위 수납장 높이를 줄이고, 모자라면 장을 키운다.
+    """공식 장 규칙이 없는 키큰 가전 칸을 몸체 + 설치 여유가 들어가게. 위 수납장 높이를 줄이고, 모자라면 장을 키운다.
     여유를 모르면 몸체만큼만 잡는다 (판정은 '설치 여유 확인 필요')."""
     from .cabinet import _side_total, normalize
     need, _ = _need(product)
