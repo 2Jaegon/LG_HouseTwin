@@ -461,6 +461,33 @@ class CabinetMixin:
         self._save_project(p)
         return self._cab_done(pid, placement_id)
 
+    def add_cabinet_beside(self, pid: str, host_id: str, kind: str, side: int = 1) -> dict:
+        """맞춤장 옆에 장을 붙여 한 세트로 묶는다 (지예 12-17: 냉장고 장 + 서랍장·키큰장…).
+        같은 방향, 옆면을 딱 붙이고 뒷면을 맞춘다. 키큰장끼리는 높이·깊이도 맞춘다. 마감은 옆 장 그대로.
+        이미 세트(그룹)면 그 세트에 넣는다."""
+        if kind not in KINDS or KINDS[kind]["stage"] != 1 or KINDS[kind].get("shape"):
+            raise self._invalid(f"옆에 붙일 수 없는 장: {kind}")
+        p = self.get_project(pid)
+        host = self._find_placement(p, host_id)
+        if not host.get("cab"):
+            raise self._invalid("맞춤장이 아니에요")
+        hk = KINDS.get(host["cab"]["kind"], {})
+        o = dict(zip("whd", KINDS[kind]["outer"]))
+        if KINDS[kind].get("band") == "tall" and hk.get("band") == "tall":
+            o["h"], o["d"] = host["cab"]["outer_mm"]["h"], host["cab"]["outer_mm"]["d"]
+        u, f = _uf(host["yaw_rad"])
+        sgn = 1 if side >= 0 else -1
+        along = sgn * (host["size_m"][0] + o["w"] / 1000) / 2
+        back = (o["d"] / 1000 - host["size_m"][2]) / 2  # 뒷면을 맞춘다
+        c = [host["center_xz"][i] + u[i] * along + f[i] * back for i in (0, 1)]
+        # shortcut: 막힌 쪽이어도 그 자리에 놓고 판정(빨간색)으로 알린다. 반대쪽 자동 시도는 요청이 오면
+        out = self.add_cabinet(pid, kind, "new", None, c, host["yaw_rad"], o, None, None,
+                               dict(host["cab"].get("finish") or {}), None, snap=False)
+        new_id = out["placement"]["placement_id"]
+        g = next((g for g in self._groups(self.get_project(pid)) if host_id in g["ids"]), None)
+        self.create_group(pid, (g["ids"] if g else [host_id]) + [new_id])  # 있던 세트는 그대로 두고 새 장만 더한다
+        return self._cab_done(pid, new_id)
+
     def set_cabinet_appliance(self, pid: str, placement_id: str, sku: str | None, resize: bool = False) -> dict:
         """장에 가전을 넣거나 바꾸거나 뺀다(sku=None). 기존 장은 크기를 그대로 두고,
         새 장은 resize=True일 때만 그 모델에 맞춰 다시 잡는다 (공식 권장 안쪽 치수, 없으면 몸체 + 설치 여유)."""

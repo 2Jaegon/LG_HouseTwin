@@ -196,3 +196,31 @@ def test_dragging_a_cabinet_end_sends_size_and_center_together(env):
     app = next(x for x in pls if x.get("in_cab") == cid)
     assert now["cab"]["outer_mm"]["w"] == 936 and now["center_xz"] == [2.0, 2.05]
     assert abs(app["center_xz"][1] - 2.05) < 1e-6  # 장 안 가전도 장 가운데를 따라간다
+
+
+# 지예 12-17: 냉장고 장 옆에 서랍장·키큰장 같은 장을 붙여 한 세트로 (그룹으로 묶여 같이 움직인다)
+def test_cabinet_beside_lines_up_and_joins_one_set(env):
+    import math
+    c, home, s = env
+    pid = home()
+    walls = c.get(f"/api/projects/{pid}/room").json()["walls"]
+    mid = [sum(v for w in walls for v in (w["start"][i], w["end"][i])) / (2 * len(walls)) for i in (0, 1)]  # 집 가운데쯤
+    fr = c.post(f"/api/projects/{pid}/cabinets", json={"kind": "fridge", "center_xz": mid, "yaw_rad": 0.0, "snap": False}).json()["placement"]
+    fid = fr["placement_id"]
+    r = c.post(f"/api/projects/{pid}/cabinets/{fid}/beside", json={"kind": "tall", "side": 1})
+    assert r.status_code == 200, r.text
+    tall = r.json()["placement"]
+    # 키큰장은 냉장고 장과 높이·깊이를 맞추고, 오른쪽(폭 축 +)에 딱 붙는다
+    assert tall["cab"]["outer_mm"]["h"] == fr["cab"]["outer_mm"]["h"] and tall["cab"]["outer_mm"]["d"] == fr["cab"]["outer_mm"]["d"]
+    u = (math.cos(-math.pi / 2), math.sin(-math.pi / 2))
+    gap = (tall["center_xz"][0] - fr["center_xz"][0]) * u[0] + (tall["center_xz"][1] - fr["center_xz"][1]) * u[1]
+    assert abs(gap - (fr["size_m"][0] + tall["size_m"][0]) / 2) < 1e-6
+    # 서랍장(하부)은 깊이가 달라도 뒷면을 맞춘다. 같은 세트에 들어간다
+    r2 = c.post(f"/api/projects/{pid}/cabinets/{fid}/beside", json={"kind": "drawer", "side": -1})
+    assert r2.status_code == 200, r2.text
+    dr = r2.json()["placement"]
+    f = (1.0, 0.0)  # yaw 0: 정면이 +x, 뒷면은 그 반대쪽
+    back = lambda x: (x["center_xz"][0] * f[0] + x["center_xz"][1] * f[1]) - x["size_m"][2] / 2
+    assert abs(back(dr) - back(fr)) < 1e-6
+    groups = c.get(f"/api/projects/{pid}").json()["scene_state"]["groups"]
+    assert len(groups) == 1 and set(groups[0]["ids"]) == {fid, tall["placement_id"], dr["placement_id"]}

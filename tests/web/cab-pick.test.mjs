@@ -46,12 +46,12 @@ test('고르는 창 글은 이스케이프한다', () => {
 
 const cabX = (extra={}) => ({placement_id:'c1', cab:{kind:'appliance_tall', mode:'new', outer_mm:{w:800,h:2300,d:900}, parts:{side_l:18,side_r:18,back:9,upper_h:400,doors:2}, finish:{}}, ...extra});
 
-test('장 패널: 제품 빼기와 장만 지우기가 따로 있고, 치수 칸이 펼쳐져 있다', () => {
+test('장 패널: 제품 빼기와 장만 지우기가 따로 있고, 치수 탭에 폭·높이·깊이 숫자 칸이 있다', () => {
   const html = kitchen.cabPanelHtml({x:cabX(), app:{sku:'W1', placement_id:'a1'}, product:{name:'워시타워'}, kind:{label:'가전 키큰장'}, finishes:{}, candidates:[{sku:'W1',name:'워시타워',rule:false}]});
   assert.match(html, /id="cabOut"[^>]*>제품 빼기/);
   assert.match(html, /id="cabOnly"[^>]*>장만 지우기/);
-  assert.match(html, /<details class="cab-sec" open><summary>장 치수·부재/);
-  assert.match(html, /id="cabSuggest"[^>]*>이 제품 크기에 맞추기/); // 공식 기준이 없어도 몸체 + 설치 여유로 맞출 수 있다
+  assert.match(html, /data-cab-page="size"[\s\S]*data-ow[\s\S]*data-oh[\s\S]*data-od/);
+  assert.match(html, /id="cabSuggest"[^>]*>이 제품에 맞추기/); // 공식 기준이 없어도 몸체 + 설치 여유로 맞출 수 있다
 });
 
 test('빈 장에는 장만 지우기 단추가 없다 (아래 삭제가 장을 지운다)', () => {
