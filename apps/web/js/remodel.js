@@ -3250,7 +3250,7 @@ export async function customer(pid) {
     elevArm = null;
     if (cabArm && cabArm.from !== x.placement_id) cabArm = null;
     if (!page || !room) return;
-    const wall = elevWall(room, x);
+    const wall = elevWall(room, x, project.scene_state.hidden_walls || []); // 한 줄로 이어진 벽 조각은 한 벽 (지예 12-18)
     if (!wall) { page.insertAdjacentHTML("afterbegin", `<p class="cab-sub cab-elev-none">벽에 등을 댄 장만 정면도로 보여요</p>`); return; }
     const items = elevItems(room, pls, wall), me = items.find((m) => m.id === x.placement_id);
     if (!me) return;
@@ -3336,7 +3336,7 @@ export async function customer(pid) {
       if (!sp) return;
       // 깊이(앞면)는 고른 장을 따른다. 옆에 붙이기와 같은 규칙 (따로 단 상부장 옆 바닥 장만 제 깊이). 가전 장은 그 제품 설치 규격 깊이
       const d = fit ? fit.d : cabKind(x.cab.kind)?.hang_mm && !sp.k.hang_mm ? sp.k.outer_mm.d : x.cab.outer_mm.d;
-      const back = (wall.w.thickness_m || 0.1) / 2 + d / 2000 + SNAP_MARGIN_M, sc = (s0 + sp.w / 2) / 1000;
+      const back = (wall.w.thickness_m ?? 0.1) / 2 + d / 2000 + SNAP_MARGIN_M, sc = (s0 + sp.w / 2) / 1000; // 정면도 벽은 방 쪽 면(두께 0)
       const o = wall.ax.origin, c = [o[0] + wall.ax.r[0] * sc + wall.ax.v[0] * back, o[1] + wall.ax.r[1] * sc + wall.ax.v[1] * back];
       cabArm = null;
       cabCall(async () => {

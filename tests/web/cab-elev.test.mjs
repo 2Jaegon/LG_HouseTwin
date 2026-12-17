@@ -84,3 +84,40 @@ test('정면도에 새 장을 놓은 알림: 제품을 넣는 장에만 제품 �
   assert.match(line, /sp\.k\.host\?\.length/);
   assert.match(line, /eul\(/);
 });
+
+// 지예 12-18: 한 줄로 이어진 벽이 여러 조각(도면 T자 이음, 고친 벽, 두께가 다른 벽)으로 나뉘어 있으면
+// 장이 등을 댄 얇은 조각 하나만 정면도로 보여 붙일 자리가 모자라 보였다. 방 쪽 면이 한 줄이면 한 벽으로 본다
+const split = { walls: [W('N1', [0, 3], [1, 3]), W('N2', [1, 3], [1.15, 3]), { ...W('N3', [4, 3.05], [1.15, 3.05]), thickness_m: 0.2 },
+  W('S', [0, 0], [4, 0]), W('Wst', [0, 0], [0, 3]), W('E', [4, 0], [4, 3]), W('stub', [1.1, 3], [1.1, 3.6])],
+  openings: [{ opening_id: 'o2', wall_id: 'N3', type: 'window', offset_m: 0.5, width_m: 1, sill_m: 0.9, height_m: 1.2 }] };
+
+test('조각난 벽: 방 쪽 면이 한 줄로 이어지면 한 벽으로 보고, 벽에 꽂힌 짧은 벽은 고르지 않는다', () => {
+  const me = cab('a', 1.1); // 얇은 조각 N2와 수직 토막 stub 바로 앞
+  const wall = elevWall(split, me);
+  assert.ok(wall, '벽을 찾아야 한다');
+  assert.equal(Math.round(wall.ax.L * 1000), 4000);
+  assert.deepEqual([...wall.ids].sort(), ['N1', 'N2', 'N3']);
+  const items = elevItems(split, [me, cab('b', 0.4), cab('c', 3.2)], wall);
+  assert.deepEqual(items.map((m) => m.id).sort(), ['a', 'b', 'c']);
+  const [b, c] = ['b', 'c'].map((id) => items.find((m) => m.id === id));
+  assert.ok(Math.abs(b.s1 - 3900) <= 1 && Math.abs(c.s0 - 500) <= 1, JSON.stringify(items)); // 방 안에서 위 벽을 보면 왼쪽 끝이 x 4 m
+  const [win] = elevOpenings(split, wall); // N3은 거꾸로 그린 벽: offset 0.5 m는 x 3.5 m에서 시작해 2.5 m까지
+  assert.ok(Math.abs(win.s0 - 500) <= 1 && Math.abs(win.s1 - 1500) <= 1, JSON.stringify(win));
+});
+
+test('벽 반대쪽에 등을 댄 장은 그쪽 면으로 본다', () => {
+  const out = { placement_id: 'o', center_xz: [2, 3 + 0.05 + 0.3], yaw_rad: Math.PI / 2, size_m: [0.6, 0.85, 0.6], cab: { kind: 'drawer' } };
+  const wall = elevWall(room, out);
+  assert.ok(wall);
+  assert.deepEqual(elevItems(room, [out, cab('a', 2)], wall).map((m) => m.id), ['o']);
+});
+
+test('숨긴 벽은 이어 붙이지 않는다', () => {
+  const wall = elevWall(split, cab('a', 1.1), ['N3']);
+  assert.equal(Math.round(wall.ax.L * 1000), 1150);
+});
+
+test('조각난 벽에서도 w.wall_id는 장이 실제로 기댄 조각', () => {
+  assert.equal(elevWall(split, cab('a', 1.1)).w.wall_id, 'N2');
+  assert.equal(elevWall(split, cab('a', 3)).w.wall_id, 'N3');
+});
