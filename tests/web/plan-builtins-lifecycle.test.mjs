@@ -25,12 +25,13 @@ test('restored drawing builtin is selectable in 2D again',()=>{
   assert.match(draw(),/붙박이장/);
 });
 
-function objectInspector(o=builtin){
+function objectInspector(o=builtin,history=null){
   const calls=[],buttons=new Map(),box={innerHTML:'',querySelector(selector){if(!buttons.has(selector))buttons.set(selector,{addEventListener(){}});return buttons.get(selector);}};
   const line=src.split('\n').find(x=>x.includes('const objName = '));
   const env={OBJ:{storage:'수납장'},ROOMS:{},o,room:{objects:[o]},selObj:o.object_id,project:{scene_state:{hidden_objects:[],object_poses:{}}},box,
     esc:s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;'),guard:f=>f,viewer:{cancelHold(){}},setHint(){},remember:s=>calls.push(s),put:async(...args)=>calls.push(args),refresh:async()=>{},rotate(){},ROT_STEP:Math.PI/4,pid:'p'};
   env.objName=vm.runInNewContext(`(()=>{${line}\nreturn objName;})()`,env);
+  if(history) env.remember=history.remember;
   const start=src.indexOf('    const o = selObj && room.objects.find('),end=src.indexOf('    const mw = measuring?.wall',start);
   vm.runInNewContext(`(()=>{${src.slice(start,end)}})()`,env);
   return {env,box,buttons,calls};
@@ -41,6 +42,64 @@ test('drawing furniture inspector names the builtin and identifies estimated dim
   assert.match(box.innerHTML,/<h2[^>]*>붙박이장<\/h2>/);
   assert.match(box.innerHTML,/도면|추정|확인/);
   assert.doesNotMatch(box.innerHTML,/스캔된 가구/);
+});
+
+function undoHistory(mapping={cl1:'drawing-a:one'}){
+  const calls=[],toasts=[],env={project:{scene_state:{placements:[],plan_builtin_objects:mapping}},pid:'p',
+    document:{getElementById:()=>({})},runEd:null,put:async(...args)=>calls.push(args),guard:f=>f,
+    viewer:{cancelHold(){}},selBad:null,selAsk:null,dropNudge(){},toast:s=>toasts.push(s),setHint(){},refresh:async()=>{}};
+  const a=src.indexOf('  const UNDO_MAX ='),b=src.indexOf('  const undo = travel(',a);
+  const history=vm.runInNewContext(`(()=>{${src.slice(a,b)};return {remember,applyStep,withSlot,travel,undoStack,redoStack};})()`,env);
+  return {...history,env,calls,toasts};
+}
+
+test('builtin undo and its inverse follow source through renumbering',async()=>{
+  const h=undoHistory();
+  h.remember({kind:'objShow',id:'cl1'});
+  h.env.project.scene_state.plan_builtin_objects={fcl9:'drawing-a:one'};
+  const inverse=await h.applyStep(h.undoStack.pop());
+  assert.equal(h.calls[0][0],'/api/projects/p/objects/fcl9/hidden');
+  assert.equal(h.calls[0][1].hidden,false);
+  h.env.project.scene_state.plan_builtin_objects={fcl8:'drawing-a:one'};
+  await h.applyStep(inverse);
+  assert.equal(h.calls[1][0],'/api/projects/p/objects/fcl8/hidden');
+  assert.equal(h.calls[1][1].hidden,true);
+});
+
+test('undo from another drawing with a reused id is consumed without changing furniture',async()=>{
+  const h=undoHistory();
+  h.remember({kind:'objHide',id:'cl1'});
+  h.env.project.scene_state.plan_builtin_objects={cl1:'drawing-b:one'};
+  await h.travel(h.undoStack,h.redoStack,'되돌렸어요')();
+  assert.equal(h.calls.length,0);
+  assert.equal(h.undoStack.length,0);
+  assert.equal(h.redoStack.length,0);
+  assert.match(h.toasts.at(-1),/도면|가구/);
+  assert.notEqual(h.toasts.at(-1),'되돌렸어요');
+});
+
+test('inspector and Delete capture builtin source for undo',async()=>{
+  for(const trigger of ['inspector','delete']){
+    const h=undoHistory();
+    if(trigger==='inspector') await objectInspector(builtin,h).buttons.get('#hide').onclick();
+    else {
+      const a=src.indexOf('  const removeSelected = guard('),b=src.indexOf('\n  });',a)+6;
+      const env={...h.env,remember:h.remember,selObj:'cl1',selPl:null};
+      await vm.runInNewContext(`(()=>{${src.slice(a,b)};return removeSelected;})()`,env)();
+      h.calls.length=0;
+    }
+    h.env.project.scene_state.plan_builtin_objects={fcl9:'drawing-a:one'};
+    await h.applyStep(h.undoStack.pop());
+    assert.equal(h.calls.at(-1)[0],'/api/projects/p/objects/fcl9/hidden',trigger);
+  }
+});
+
+test('slot grouped hidden builtin undo also follows source, ordinary storage keeps its id',async()=>{
+  const h=undoHistory();
+  const step=h.withSlot({kind:'objShow',id:'ordinary'},{slot_changes:{added:[],hidden:['cl1'],resized:[],removed:[]}});
+  h.env.project.scene_state.plan_builtin_objects={fcl9:'drawing-a:one'};
+  await h.applyStep(step);
+  assert.deepEqual(h.calls.map(c=>c[0]),['/api/projects/p/objects/ordinary/hidden','/api/projects/p/objects/fcl9/hidden']);
 });
 
 test('inspector hide enters the same undo history as Delete',async()=>{

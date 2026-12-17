@@ -3,6 +3,8 @@ import copy
 import json
 from types import SimpleNamespace
 
+import pytest
+
 from core.service import Service
 
 
@@ -124,3 +126,38 @@ def test_replacing_reference_image_does_not_change_existing_object_origin():
     p["floorplan"]["source_id"] = "reference-only-image"
     svc._sync_plan_builtin_objects(p, original)
     assert p["scene_state"]["hidden_objects"] == ["cl1"]
+
+
+@pytest.mark.parametrize("key,one,two", [
+    ("object_poses", {"center_xz": [1, 2], "yaw_rad": .5, "size_m": {"w": 2}}, {"center_xz": [3, 4]}),
+    ("object_colors", "#123456", "#abcdef"),
+    ("object_part_colors", {"door": "#123456"}, {"body": "#abcdef"}),
+])
+def test_builtin_edits_follow_full_source_when_generated_ids_swap(key, one, two):
+    svc, p = Service.__new__(Service), project()
+    svc._sync_plan_builtin_objects(p, room(("fcl1", "one"), ("fcl9", "two")))
+    p["scene_state"][key] = {"fcl1": one, "fcl9": two, "ordinary": "keep"}
+    svc._sync_plan_builtin_objects(p, room(("fcl9", "one"), ("fcl1", "two"), ("ordinary", None)))
+    assert p["scene_state"][key] == {"fcl9": one, "fcl1": two, "ordinary": "keep"}
+
+
+@pytest.mark.parametrize("key", ["object_poses", "object_colors", "object_part_colors"])
+@pytest.mark.parametrize("drawing,source", [("drawing-b", "one"), ("drawing-a", "other-source")])
+def test_reused_builtin_id_cannot_inherit_another_source_edits(key, drawing, source):
+    svc, p = Service.__new__(Service), project()
+    svc._sync_plan_builtin_objects(p, room(("fcl1", "one")))
+    p["scene_state"][key] = {"fcl1": {"edited": True}, "ordinary": {"untouched": True}}
+    p["floorplan"]["source_id"] = drawing
+    svc._sync_plan_builtin_objects(p, room(("fcl1", source), ("ordinary", None)))
+    assert p["scene_state"][key] == {"ordinary": {"untouched": True}}
+
+
+def test_jitter_alias_preserves_pose_and_removed_builtin_edits_are_cleared():
+    svc, p = Service.__new__(Service), project()
+    svc._sync_plan_builtin_objects(p, SimpleNamespace(objects=[shaped("cl1", "first")]), from_plan=True)
+    pose = {"center_xz": [8, 9], "yaw_rad": .25}
+    p["scene_state"]["object_poses"] = {"cl1": pose, "ordinary": {"center_xz": [3, 4]}}
+    svc._sync_plan_builtin_objects(p, SimpleNamespace(objects=[shaped("fcl9", "jitter", 2.01)]), from_plan=True)
+    assert p["scene_state"]["object_poses"] == {"fcl9": pose, "ordinary": {"center_xz": [3, 4]}}
+    svc._sync_plan_builtin_objects(p, room(("ordinary", None)))
+    assert p["scene_state"]["object_poses"] == {"ordinary": {"center_xz": [3, 4]}}
