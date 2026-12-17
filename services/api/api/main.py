@@ -1252,6 +1252,16 @@ def cabinet_beside(pid: str, plid: str, body: CabBesideIn, s: Service = S):
     return s.add_cabinet_beside(pid, plid, body.kind, body.side, _clean(body.parts), body.sku)
 
 
+class CabEvenIn(BaseModel):
+    ids: list[str] = Field(..., min_length=2, max_length=40, description="맞출 맞춤장 id들")
+    what: Literal["w", "h"] = Field(..., description="w: 사이를 같은 너비로 채우기, h: 낮은 장 높이를 가장 높은 장에")
+
+
+@app.post("/api/projects/{pid}/cabinets/even")
+def cabinets_even(pid: str, body: CabEvenIn, s: Service = S):
+    return s.even_cabinets(pid, body.ids, body.what)
+
+
 @app.patch("/api/projects/{pid}/cabinets/{plid}")
 def patch_cabinet(pid: str, plid: str, body: CabinetPatch, s: Service = S):
     patch = {"mode": body.mode, "outer_mm": _clean(body.outer_mm), "parts": _clean(body.parts), "finish": _clean(body.finish),

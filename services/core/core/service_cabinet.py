@@ -15,7 +15,7 @@ from recommender.cabinet import KINDS, cavity_floor_mm, interior, leg_lift_mm, k
 from recommender.cabinet_fit import _need, borrow_need, judge, load_rules, size_bay
 from recommender.fronts import door_front_z, handles
 from recommender.door_clearance import door_front_context, wall_solid_obstacles
-from recommender.collide import span
+from recommender.collide import span, body, penetration, EPS_M
 
 from .service_groups import _gid
 from recommender.pose import rect
@@ -29,6 +29,7 @@ SINKS = frozenset({"decor:cab_sink", "decor:sink"})
 BAY_SIDE_M = 0.15      # 가전 장 옆으로 이 안의 장은 문 열림·앞면 판정에서 옆 장으로 본다
 BAY_WALL_M = 1.0       # 옆 벽은 이 안까지만 찾는다
 BAY_FRONT_M = 1.2      # 문 앞 물건은 이 안까지만 찾는다
+REFLOW_TOUCH_M = 0.005  # 옆 장으로 보는 틈 (세트 안 장 폭을 바꿀 때 같이 비킬 장)
 
 
 def _uf(yaw: float):
@@ -476,9 +477,11 @@ class CabinetMixin:
         if cur.get("mode") == "new":
             cur.pop("measured_mm", None)
         cfg = self._cab_cfg(cur)
+        was = (list(x["center_xz"]), x["size_m"][0])
         self._cab_resized(x, cfg)
         if patch.get("center_xz") is not None:  # 3D에서 끝을 끌어 늘인 장: 잡지 않은 끝이 그대로 있게 화면이 계산한 가운데
             x["center_xz"] = [float(v) for v in patch["center_xz"]]
+        self._cab_reflow(room, p, x, *was, fixed=patch.get("center_xz") is not None)
         app = next((y for y in p["scene_state"]["placements"] if y.get("in_cab") == placement_id), None)
         if app is not None:  # 장 안 가전도 새 장 자리에
             app["center_xz"], app["yaw_rad"] = self._cab_slot(x, app["size_m"], app["sku"], app.get("cab_off_mm") or 0)
@@ -487,6 +490,103 @@ class CabinetMixin:
         self._rejudge_all(room, p)
         self._save_project(p)
         return self._cab_done(pid, placement_id)
+
+    def _cab_reflow(self, room, p: dict, x: dict, c0, w0: float, fixed: bool = False) -> None:
+        """세트 안 장의 폭이 바뀌면 같은 줄(같은 방향·높이가 겹치는) 옆 장을 그만큼 비켜 세운다 (지예 12-17).
+        가운데 장은 제자리에서 양쪽으로 반씩. 한쪽이 벽 등에 막히면 다른 쪽이 다 받는다. 둘 다 막히면 거절."""
+        g = next((g for g in self._groups(p) if x["placement_id"] in g["ids"]), None)
+        dw = x["size_m"][0] - w0
+        if g is None or abs(dw) < 1e-9 or (x.get("cab") or {}).get("run"):
+            return
+        u, f = _uf(x["yaw_rad"])
+        pls = p["scene_state"]["placements"]
+        along = lambda c: sum((c[i] - c0[i]) * u[i] for i in (0, 1))  # noqa: E731
+        lo, hi = span(x, outer=True)
+        sides = {-1: [], 1: []}
+        for q in pls:
+            if q["placement_id"] not in g["ids"] or q is x or not q.get("size_m") or abs(math.remainder(q["yaw_rad"] - x["yaw_rad"], math.tau)) > 1e-3:
+                continue
+            ql, qh = span(q, outer=True)
+            a = along(q["center_xz"])
+            if abs(sum((q["center_xz"][i] - c0[i]) * f[i] for i in (0, 1))) > 1.0 or ql >= hi - 1e-6 or qh <= lo + 1e-6:
+                continue
+            if a - q["size_m"][0] / 2 >= w0 / 2 - REFLOW_TOUCH_M:
+                sides[1].append(q)
+            elif a + q["size_m"][0] / 2 <= -w0 / 2 + REFLOW_TOUCH_M:
+                sides[-1].append(q)
+        movers = [x, *sides[-1], *sides[1]]
+        ride = {y["placement_id"]: y for y in pls if y.get("in_cab") in {m["placement_id"] for m in movers}}
+        obs = self._obstacles(room, p, [m["placement_id"] for m in movers] + list(ride))
+        olds = {m["placement_id"]: body({**m, "center_xz": c0, "size_m": [w0, *m["size_m"][1:]]} if m is x else m) for m in movers}
+        new_c = along(x["center_xz"])  # 화면이 정한 가운데 (끝 끌기) 또는 제자리
+        plans = [new_c] if fixed else [0.0, dw / 2, -dw / 2]  # 양쪽 반씩, 오른쪽만, 왼쪽만
+        for cx in plans:
+            gl, gr = dw / 2 - cx, dw / 2 + cx  # 왼쪽·오른쪽으로 는 만큼
+            moved = {x["placement_id"]: [c0[i] + u[i] * cx for i in (0, 1)]}
+            for sgn, grow in ((-1, gl), (1, gr)):
+                for q in sides[sgn]:
+                    moved[q["placement_id"]] = [q["center_xz"][i] + u[i] * sgn * grow for i in (0, 1)]
+            ok = all(penetration(body({**m, "center_xz": moved[m["placement_id"]]}), o)[0] <= max(0.0, penetration(olds[m["placement_id"]], o)[0]) + EPS_M
+                     for m in movers for o in obs)
+            if ok or fixed:
+                for m in movers:
+                    m["center_xz"] = moved[m["placement_id"]]
+                return
+        raise self._invalid("양옆이 막혀 이 장을 넓힐 자리가 없어요")
+
+    def even_cabinets(self, pid: str, ids: list[str], what: str) -> dict:
+        """고른 맞춤장 맞추기 (지예 12-17, Ctrl+클릭으로 여럿 고른 뒤).
+        w: 양옆 가장 가까운 장(없으면 고른 것 양 끝) 사이를 같은 너비로 나눠 빈틈없이 채운다.
+        h: 바닥에 서는 낮은 장(하부장·싱크·식기세척기…)만, 그중 가장 높은 장 높이로. 키큰장·냉장고장·거는 장은 빠진다. 서로 붙어 있어야 한다."""
+        room, p = self.get_room(pid), self.get_project(pid)
+        ids = list(dict.fromkeys(ids))
+        xs = [self._find_placement(p, i) for i in ids]
+        if any(not x.get("cab") for x in xs):
+            raise self._invalid("맞춤장만 골라 주세요")
+        x0, o = xs[0], list(xs[0]["center_xz"])  # 기준점은 옮기기 전 자리로 고정
+        u, f = _uf(x0["yaw_rad"])
+        along = lambda q: sum((q["center_xz"][i] - o[i]) * u[i] for i in (0, 1))  # noqa: E731
+        row = lambda q: (q.get("cab") and abs(math.remainder(q["yaw_rad"] - x0["yaw_rad"], math.tau)) < 1e-3  # noqa: E731
+                         and abs(sum((q["center_xz"][i] - o[i]) * f[i] for i in (0, 1))) < 1.0)
+        if not all(row(x) for x in xs):
+            raise self._invalid("같은 벽 한 줄에 선 장끼리만 맞춰요")
+        if what == "h":
+            xs = [x for x in xs if KINDS.get(x["cab"]["kind"], {}).get("band") == "base" and not KINDS[x["cab"]["kind"]].get("hang")]
+        if len(xs) < 2:
+            raise self._invalid("맞출 장을 두 개 이상 골라 주세요" if what == "w" else "높이를 맞출 낮은 장(하부장·싱크·식기세척기)을 두 개 이상 골라 주세요")
+        xs.sort(key=along)
+        edges = [(along(x) - x["size_m"][0] / 2, along(x) + x["size_m"][0] / 2) for x in xs]
+        if what == "h":
+            if any(abs(edges[k + 1][0] - edges[k][1]) > REFLOW_TOUCH_M for k in range(len(xs) - 1)):
+                raise self._invalid("서로 붙어 있는 장끼리만 높이를 맞춰요")
+            top = max(x["cab"]["outer_mm"]["h"] for x in xs)
+            for x in xs:
+                self._cab_resized(x, self._cab_cfg({**x["cab"], "outer_mm": {**x["cab"]["outer_mm"], "h": top}}))
+        else:
+            lo = min(span(x, outer=True)[0] for x in xs)
+            hi = max(span(x, outer=True)[1] for x in xs)
+            chosen = {x["placement_id"] for x in xs}
+            ls, rs = [], []  # 고른 줄 양옆에서 높이가 겹치는 장의 맞닿는 끝 (1 m 안)
+            for q in p["scene_state"]["placements"]:
+                if q["placement_id"] in chosen or not row(q):
+                    continue
+                ql, qh = span(q, outer=True)
+                if ql >= hi - 1e-6 or qh <= lo + 1e-6:
+                    continue
+                a, hw = along(q), q["size_m"][0] / 2
+                if edges[0][0] - 1.0 < a + hw <= edges[0][0] + REFLOW_TOUCH_M:
+                    ls.append(a + hw)
+                if edges[-1][1] - REFLOW_TOUCH_M <= a - hw < edges[-1][1] + 1.0:
+                    rs.append(a - hw)
+            left, right = max(ls, default=edges[0][0]), min(rs, default=edges[-1][1])  # 가장 가까운 장까지 채운다
+            w = (right - left) / len(xs)
+            for k, x in enumerate(xs):
+                self._cab_resized(x, self._cab_cfg({**x["cab"], "outer_mm": {**x["cab"]["outer_mm"], "w": round(w * 1000)}}))
+                d = left + w * (k + 0.5) - along(x)
+                x["center_xz"] = [x["center_xz"][i] + u[i] * d for i in (0, 1)]
+        self._rejudge_all(room, p)
+        self._save_project(p)
+        return self._rebuild(pid)
 
     def add_cabinet_beside(self, pid: str, host_id: str, kind: str, side: int = 1, parts: dict | None = None,
                            sku: str | None = None) -> dict:
