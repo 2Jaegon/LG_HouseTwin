@@ -237,10 +237,19 @@ def clip(old, new):
                 piece = _simplify(piece, STEP_M * 0.6)
             w = max(p[0] for p in piece) - min(p[0] for p in piece)
             h = max(p[1] for p in piece) - min(p[1] for p in piece)
-            if poly_area(piece) >= MIN_PIECE_M2 and min(w, h) >= MIN_SIDE_M:
+            # 두께는 넓이 ÷ 긴 변: 비스듬한 세모 띠는 둘레 상자가 넓어도 실제로는 얇다 (12-17)
+            if poly_area(piece) >= MIN_PIECE_M2 and min(w, h, poly_area(piece) / max(w, h)) >= MIN_SIDE_M:
                 out.append([(round(x, 4), round(y, 4)) for x, y in _turn(piece, t)])
     long_side = max(cut_box[2] - cut_box[0], cut_box[3] - cut_box[1])
     return {"pieces": sorted(out, key=poly_area, reverse=True), "area": gone, "thick": gone / long_side}
+
+
+def thin(poly) -> bool:
+    """남은 조각으로 두기엔 얇은지: 벽 방향으로 돌려 본 짧은 변이나 평균 두께(넓이 ÷ 긴 변)가 MIN_SIDE_M보다 작다"""
+    a = _turn(poly, -_angle(poly))
+    w = max(p[0] for p in a) - min(p[0] for p in a)
+    h = max(p[1] for p in a) - min(p[1] for p in a)
+    return min(w, h, poly_area(a) / max(w, h, 1e-9)) < MIN_SIDE_M
 
 
 def union(polys):
