@@ -54,3 +54,12 @@ test('긴 벽은 세트 둘레만 크게 보여 준다', () => {
   const svg = elevSvg({ wall, items: [], ops: [], sel: null, focus: [1000, 2500] });
   assert.match(svg, /viewBox="880 /);
 });
+
+test('끌어 놓은 장은 같은 높이에 있는 장과 겹치지 않게 가까운 쪽 끝에 붙는다', async () => {
+  const { dropAt } = await import('../../apps/web/js/cabelev.js');
+  const tall = [{ s0: 1000, s1: 1958, y0: 0, y1: 2300 }];
+  assert.equal(dropAt(tall, 900, 800, 1450, 700, 4000), 200);   // 가운데 900 → 왼쪽 끝 500이 겹침 → 왼쪽에 붙어 200
+  assert.equal(dropAt(tall, 1800, 800, 1450, 700, 4000), 1958); // 오른쪽이 가까우면 오른쪽에
+  assert.equal(dropAt([{ s0: 1000, s1: 1600, y0: 0, y1: 850 }], 1300, 800, 1450, 700, 4000), 900); // 높이가 안 겹치면 그대로
+  assert.equal(dropAt(tall, 2050, 800, 1450, 700, 4000), 1958); // 30 mm 안 틈은 딱 붙인다
+});
