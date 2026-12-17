@@ -1,5 +1,6 @@
 // 우리 집 정보: 보유 가전 위치, 설비(콘센트·급수·배수) 위치 표시, 설치 전 확인 목록 (docs/specs/utility-pins.md)
 // 판정은 서버(recommender/utility.py)가 한다. 여기서는 입력을 받고 결과를 보여 주기만 한다.
+import { ZONE_FILL_ART } from "./zonefillart.js";
 import { CATEGORY, api, esc, post, toast, guard } from "./core.js";
 import { planView, svgText } from "./plan.js";
 import { viewToWorld } from "./planmath.js";
@@ -341,8 +342,8 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
           <button type="button" data-hpzoom="1.25" aria-label="작게 보기" title="작게 보기">${IC.minus}</button>
           <button type="button" data-hpzoom="fit" aria-label="집 전체 보기" title="집 전체 보기">${IC.fit}</button>
         </div></div>`}
-        <aside class="hp-side" role="tabpanel" aria-label="${esc(HP_TAB_NAME[tab])}">
-          ${wait ? `<p class="hp-loading" role="status"><span class="hp-spin" aria-hidden="true"></span>${first ? "도면 방 이름으로 영역을 채우고 있어요" : "영역을 불러오고 있어요"}</p>` : tab === "zone" ? zoneSide() : tab === "owned" ? `<h3>지금 쓰는 가전 <span class="count">${home.owned.length}</span></h3>
+        <aside class="hp-side" role="tabpanel"${wait ? ' aria-busy="true"' : ""} aria-label="${esc(HP_TAB_NAME[tab])}">
+          ${wait ? `<p class="hp-loading" role="status">${ZONE_FILL_ART}<span>${first ? "도면 방 이름으로 영역을 채우고 있어요" : "영역을 불러오고 있어요"}</span></p>` : tab === "zone" ? zoneSide() : tab === "owned" ? `<h3>지금 쓰는 가전 <span class="count">${home.owned.length}</span></h3>
           ${home.owned.length ? `<ul class="hp-owned">${home.owned.map(ownedRow).join("")}</ul>` : `<p class="hint-sm">표시할 기존 가전이 없어요.</p>`}` : pinSide(tab)}
           ${tab === "owned" && unl.length ? `<p class="hp-warn">기존 가전 위치 확인 필요: ${unl.map((o) => esc(catKo(o.category))).join(", ")}. 자리를 몰라 다른 배치와 겹치는지 아직 못 봐요 (자동으로 놓지 않아요).</p>` : ""}
           ${sugg()}

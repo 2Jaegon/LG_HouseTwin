@@ -356,3 +356,19 @@ def test_migrate_command_uses_server_settings_and_stops_without_them(tmp_path, m
     assert main(["--sqlite", str(tmp_path / "app.sqlite3")]) == 2
     assert "DATABASE_URL" in capsys.readouterr().out
     assert sqlite3.connect(tmp_path / "app.sqlite3").execute("SELECT count(*) FROM docs").fetchone()[0] == 3
+
+
+def test_next_ids_hands_out_a_block_after_next_id(db):
+    """영역 여럿을 한 번에 만들 때 번호를 한 번에 받는다 (운영 DB는 왕복마다 수십 ms)"""
+    assert db.next_id("z") == "z_001"
+    assert db.next_ids("z", 3) == ["z_002", "z_003", "z_004"]
+    assert db.next_id("z") == "z_005"
+    assert db.next_ids("q", 2) == ["q_001", "q_002"]
+
+
+def test_put_many_saves_all_in_order(db):
+    db.put("zone", "z_000", {"n": 0}, parent="p_001")
+    db.put_many("zone", [("z_001", {"n": 1}), ("z_002", {"n": 2, "이름": "주방"})], parent="p_001")
+    assert [z["n"] for z in db.list("zone", parent="p_001")] == [0, 1, 2]
+    assert db.get("zone", "z_002") == {"n": 2, "이름": "주방"}
+    db.put_many("zone", [], parent="p_001")  # 빈 목록은 아무것도 안 한다

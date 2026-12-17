@@ -303,3 +303,27 @@ def test_blocked_corner_past_the_split_line_goes_to_the_open_side(c, pid):
     assert _inside((8, 5), zs["주방 및 식당"]) and not _inside((8, 5), zs["거실"])
     assert _inside((2.5, 7), zs["거실"])
 
+
+
+def test_prefill_zones_talks_to_db_a_few_times_not_per_zone(c, pid):
+    """운영 DB(Supabase)는 왕복마다 수십 ms라, 영역 19개를 하나씩 저장하면 15초 걸렸다 (12-17).
+    영역 수와 상관없이 몇 번만 오간다. 만든 영역은 그대로 저장되고 집 버전도 오른다."""
+    cl, s = c
+    room = s.get_room(pid)
+    room.walls.append(Wall(wall_id="wsplit", start=(5.8, 0.0), end=(5.8, 4.6), thickness_m=0.1,
+                           scanned=ScannedDims(length_m=4.6, height_m=2.4)))
+    room.labels = [RoomLabel(text="발코니", at=(6.8, 2.3)), RoomLabel(text="주방 및 식당", at=(1.2, 2.3)),
+                   RoomLabel(text="거실", at=(4.4, 2.3))]
+    s._save_room(pid, room)
+    v0 = s.get_project(pid)["version"]
+    n = {"calls": 0}
+    for k in ("get", "put", "list", "next_id", "next_ids", "put_many", "delete"):
+        f = getattr(s.db, k)
+        setattr(s.db, k, lambda *a, _f=f, **kw: (n.__setitem__("calls", n["calls"] + 1), _f(*a, **kw))[1])
+    made = s.zones_from_rooms(pid)
+    assert len(made) == 3 and n["calls"] <= 15, n  # 예전엔 영역마다 10번 넘게 (3개에 39번)
+    stored = {z["zone_id"]: z for z in s.db.list("zone", parent=pid)}
+    assert [z["zone_id"] for z in made] == list(stored)
+    assert {z["name"] for z in stored.values()} == {"발코니", "주방 및 식당", "거실"}
+    assert all(z["auto_wall_ids"] for z in stored.values())
+    assert s.get_project(pid)["version"] > v0

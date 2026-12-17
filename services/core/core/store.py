@@ -97,6 +97,25 @@ class Store:
             (v,) = c.execute("SELECT value FROM counters WHERE name=?", (prefix,)).fetchone()
         return f"{prefix}_{v:03d}"
 
+    def next_ids(self, prefix: str, n: int) -> list[str]:
+        """번호 n개를 한 번에 (여럿 만들 때 왕복을 줄인다)"""
+        with self._conn(immediate=True) as c:
+            c.execute("INSERT INTO counters(name, value) VALUES(?, ?) ON CONFLICT(name) DO UPDATE SET value = value + ?",
+                      (prefix, n, n))
+            (v,) = c.execute("SELECT value FROM counters WHERE name=?", (prefix,)).fetchone()
+        return [f"{prefix}_{i:03d}" for i in range(v - n + 1, v + 1)]
+
+    def put_many(self, kind: str, items: list[tuple[str, dict[str, Any]]], parent: str | None = None) -> None:
+        """여럿을 한 트랜잭션에 (차례대로)"""
+        if not items:
+            return
+        with self._conn(immediate=True) as c:
+            c.executemany(
+                "INSERT INTO docs(kind, id, parent, body) VALUES(?,?,?,?) ON CONFLICT(kind, id) DO UPDATE SET "
+                "body=excluded.body, parent=excluded.parent, updated_at=strftime('%Y-%m-%dT%H:%M:%fZ','now')",
+                [(kind, i, parent, json.dumps(b, ensure_ascii=False)) for i, b in items],
+            )
+
     def put(self, kind: str, id_: str, body: dict[str, Any], parent: str | None = None) -> dict[str, Any]:
         with self._conn(immediate=True) as c:
             c.execute(
