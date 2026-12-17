@@ -82,7 +82,7 @@ import { wifiClient } from "./wifi/client.js";
 import { ANTENNA_UP_M } from "./wifi/scene.js";
 import { contourLabels } from "./wifi/contours.js";
 import { colorAt, diffColorAt } from "./wifi/palette.js";
-import { paneTabs, paneAttr, wirePaneTabs } from "./panetabs.js";
+import { paneTabs, paneAttr, wirePaneTabs, revealPane } from "./panetabs.js";
 import { ENCLOSURE, WIDTHS_MHZ, DEFAULT_WIDTH_MHZ, MATERIALS as WIFI_MATERIALS, WALL_CHOICES as WIFI_WALL_CHOICES } from "./wifi/materials.js";
 import { CAUSES as WIFI_CAUSES, MODES as WIFI_MODES, RANGES as WIFI_RANGES, labelText as wifiLabel, legendHtml as wifiLegend, summarize as wifiSummary,
   summaryHtml as wifiSumHtml, probeHtml as wifiProbeHtml, probeBadges as wifiBadges, mbpsValue } from "./wifi/ui.js";
@@ -4774,7 +4774,11 @@ export async function customer(pid) {
     const open = [...box.querySelectorAll("details")].map((d) => d.open);
     box.innerHTML = cabPanelHtml({ x, app, product, kind: cabKind(x.cab.kind), finishes: cabInfo.finishes, candidates: cabCandidates(x.cab.kind, x.cab.mode), others, report, pick: cabAlso, page: cabPage, side: cabSide });
     const pageOf = (k) => box.querySelector(`.cab-page[data-pane="${k}"]`);
-    if (app && pageOf("product")) { pageOf("product").insertAdjacentHTML("beforeend", doorRowHtml(app.placement_id)); wireDoorRow(box, app.placement_id); }
+    if (app && pageOf("product")) { // 문 열어 보기는 판정 카드 위에 (판정은 맨 밑)
+      const v = pageOf("product").querySelector(".cab-fold");
+      v ? v.insertAdjacentHTML("beforebegin", doorRowHtml(app.placement_id)) : pageOf("product").insertAdjacentHTML("beforeend", doorRowHtml(app.placement_id));
+      wireDoorRow(box, app.placement_id);
+    }
     // 검사 치수: 장 본체와 본체 밖 부재(손잡이·천장 마감판·수전), 장에 든 가전은 그 모델과 견준다 (⑥)
     pageOf("size")?.insertAdjacentHTML("afterbegin", dimsHtml(dimsBasis(x, null, null), cabExtras(x.cab)));
     if (app) pageOf("product")?.insertAdjacentHTML("afterbegin", dimsHtml(dimsBasis(app, product, viewer.drawnBox?.(app.placement_id))).replace("<b>검사 치수</b>", "<b>제품 검사 치수</b>"));
@@ -5618,7 +5622,7 @@ export async function customer(pid) {
     const zs=summary.zones||[],counts=new Map(),options=areaChatChoices(summary);
     panel.innerHTML=`<b>${selected&&!selection?`${esc(zoneName({name:summary.zone_name,purpose:summary.zone_purpose}))} · `:''}${esc(question)}</b>${selected?`${summary.zone_purpose==='kitchen'&&summary.skus?.length?`<p class="hint-sm" data-hd-chat-picked>${[...new Set(summary.skus)].map(s=>`${esc(nameOf(s))} ${summary.skus.filter(x=>x===s).length}대`).join(' · ')}</p>`:'<p class="hint-sm">왼쪽 내 설계와 같은 영역을 편집해요.</p>'}<div class="chips">${options.map((o,i)=>`<button type="button" class="chip" data-chat-intent="${i}">${esc(o.label)}</button>`).join('')}</div>`:`<div class="chips">${zs.map(z=>{const key=zoneName(z),n=(counts.get(key)||0)+1;counts.set(key,n);return `<button type="button" class="chip" data-chat-zone="${esc(z.zone_id)}">${esc(key)}${zs.filter(x=>zoneName(x)===key).length>1?` ${n}`:''}</button>`;}).join('')||'<button type="button" class="chip" data-chat-mark-area>영역 표시하기</button>'}</div>`}`;
     panel.querySelectorAll('[data-chat-zone]').forEach(b=>b.onclick=()=>runEd?.selectZone?.(b.dataset.chatZone));
-    panel.querySelectorAll('[data-chat-intent]').forEach(b=>b.onclick=()=>{const option=options[+b.dataset.chatIntent],mode=applianceChoiceMode(option);if(mode)showHauniAppliances(mode);else if(option.action==='finishes'){const detail=document.querySelector('[data-panel-section="area-finishes"]');if(detail){detail.open=true;detail.scrollIntoView({block:'nearest'});}}else if(option.action==='browse')runEd?.browseCatalog?.(option.tab);else ask(option.say);});
+    panel.querySelectorAll('[data-chat-intent]').forEach(b=>b.onclick=()=>{const option=options[+b.dataset.chatIntent],mode=applianceChoiceMode(option);if(mode)showHauniAppliances(mode);else if(option.action==='finishes'){const detail=document.querySelector('[data-panel-section="area-finishes"]');if(detail){revealPane(detail);detail.open=true;detail.scrollIntoView({block:'nearest'});}}else if(option.action==='browse')runEd?.browseCatalog?.(option.tab);else ask(option.say);});
     panel.querySelector('[data-chat-mark-area]')?.addEventListener('click',()=>{runEd?.cancel();document.getElementById('pinBtn')?.click();});
     botIn.placeholder=!selected?'예) 주방을 꾸며 줘':summary.zone_purpose==='kitchen'?'예) 기존 가전 유지하고 가구와 마감만 바꿔 줘':summary.zone_purpose==='living'?'예) 소파는 유지하고 TV장을 추가하고 싶어':'예) 침대는 유지하고 책상을 고르고 싶어';
   }

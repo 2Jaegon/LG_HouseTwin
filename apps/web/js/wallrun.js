@@ -6,6 +6,8 @@ import { CATEGORY, esc } from "./core.js";
 import { openEdit, editPolygon, wireEditor } from "./kitchenarea.js";
 import { addSku, applyHouseholdContext, dropSku, findPlan, flowHtml, invalidateFlow, locationReady, newFlow, planReady, planRequest, productStatus, replaceAppliances, samePlanRequest, setDining, setFurniturePreferences, setIsland, setIslandShapes, setReference, setScope, setSite, setWall, setWallRange, setZone, toggleClear, toggleWall } from "./planflow.js";
 import { capturePanelState, restorePanelState } from "./panelstate.js";
+import { hauniPanes } from "./hdpanes.js";
+import { revealPane } from "./panetabs.js";
 import { mergeApplianceSeeds } from "./applianceentry.js";
 import { applyPatch, designAppsHtml, designPanelHtml, designPrefsHtml, designSummary, draftOf, existingAppliances, restoreDraft, setExisting, touch, selectDesignZone, designZoneAt, designRegionToken, chooseApplianceMode, addDesignSku } from "./designdraft.js";
 import { loadRecommendations, recommendationKey } from "./kitchenrecommendations.js";
@@ -760,7 +762,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     if(!fs?.hauni||closed||st.writing||!locationReady(fs)||!['recommend','manual'].includes(mode))return false;
     flowOff();chooseApplianceMode(fs,mode);fs.detail=null;touch(fs,'pickMode');touch(fs,'no_appliances');
     if(mode==='recommend'&&fs.recommendationError)fs.recommendation_key=null;
-    render();const focus=()=>{if(st.flow===fs&&!closed)mount.querySelector('[data-panel-section="appliances"]')?.scrollIntoView?.({block:'start'});};
+    render();const focus=()=>{if(st.flow===fs&&!closed){revealPane(mount.querySelector('[data-panel-section="appliances"]'));mount.querySelector('[data-panel-section="appliances"]')?.scrollIntoView?.({block:'start'});}};
     if(globalThis.requestAnimationFrame)requestAnimationFrame(focus);else focus();return true;
   };
   const areaRequest=fs=>({zone_id:fs.zone?.zone_id,action:fs.areaAction||'finishes',...(fs.reference_id?{reference_id:fs.reference_id}:{}),...(Object.keys(fs.selected_finishes||{}).length?{finishes:fs.selected_finishes}:{})});
@@ -1217,6 +1219,7 @@ export function openRunEditor(mount, ctx, start = {}) {
       </div>`}`;
     if (st.busy||st.writing) mount.querySelectorAll("input, select, button").forEach((el) => { el.disabled = true; });
     wire();
+    if (st.flow?.hauni) hauniPanes(mount, st);
     restorePanelState(mount,panelState);
     if (st.flow?.hauni) hauni?.save?.(draftOf(st.flow));
     ctx.drafted?.();
