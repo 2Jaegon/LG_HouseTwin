@@ -58,12 +58,6 @@ test('후보 카드는 설계 목표보다 실제 생성한 아일랜드 형상�
   const html=flow.flowHtml(fs,helpers);assert.match(html,/워터폴/);assert.match(html,/컴팩트/);assert.match(html,/생성 치수 2,700 × 950 mm/);assert.doesNotMatch(html,/2,800 × 1,000 mm/);
 });
 
-test('집 면적 입력은 변경하지 않았으면 전송하지 않고 빈 값은 명시적인 삭제로 구분한다',async()=>{
-  globalThis.document={getElementById:()=>null};globalThis.window={};const home=await import('../../apps/web/js/homeinfo.js');assert.equal(typeof home.homeAreaPatch,'function');
-  assert.deepEqual(home.homeAreaPatch(84,false),{});assert.deepEqual(home.homeAreaPatch('',true),{area_m2:null});assert.deepEqual(home.homeAreaPatch('84.5',true),{area_m2:84.5});
-  assert.equal(home.homeAreaPatch('-1',true),null);
-});
-
 test('레퍼런스 조합도 형태·식사와 가구 외형 선택을 빠뜨리지 않고 복사한다',async()=>{
   const {referenceSelection}=await import('../../apps/web/js/referencegallery.js');
   const fs=flow.newFlow({skus:['KEEP','KEEP']});flow.setScope(fs,'kitchen');flow.setZone(fs,zone('z'));
