@@ -762,8 +762,8 @@ export function openRunEditor(mount, ctx, start = {}) {
     const fs=st.flow,zone=fs?.zone?.zone_id,epoch=fs?.regionEpoch;
     const focus=()=>{
       if(st.flow!==fs||closed||fs?.zone?.zone_id!==zone||fs?.regionEpoch!==epoch)return;
+      revealPane(mount.querySelector('[data-panel-section="appliances"]'));
       const target=mount.querySelector('[data-hd-top]')||mount.querySelector('[data-hd-product]')||mount.querySelector('[data-panel-section="appliances"]');
-      revealPane(target);
       target?.scrollIntoView?.({block:'start'});
     };
     if(globalThis.requestAnimationFrame)requestAnimationFrame(focus);else focus();

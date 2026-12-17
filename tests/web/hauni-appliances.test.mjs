@@ -45,9 +45,9 @@ function actualOpen(env){env.revealPane??=()=>{};env.focusAppliances=actual('wal
 
 test('채팅의 가전 선택 버튼은 숨겨진 가전 탭을 연 뒤 추천 첫 카드로 이동한다',()=>{
  const f=fresh(), events=[];
- const card={scrollIntoView(){events.push('scroll');}};
+ const pane={},card={scrollIntoView(){events.push('scroll');}};
  const open=actualOpen({st:{flow:f},closed:false,locationReady:()=>true,chooseApplianceMode:draft.chooseApplianceMode,touch:draft.touch,flowOff(){},render(){},
-  revealPane(target){assert.equal(target,card);events.push('reveal');},mount:{querySelector:s=>s==='[data-hd-top]'?card:null}});
+  revealPane(target){assert.equal(target,pane);events.push('reveal');},mount:{querySelector:s=>s==='[data-hd-top]'?card:pane}});
  assert.equal(open('recommend'),true);
  assert.deepEqual(events,['reveal','scroll']);
 });
@@ -130,7 +130,18 @@ test('추천 사유·분류·순위가 잘못된 행은 렌더 예외 대신 재
 });
 
 function responseHandler(env){const s=fs.readFileSync(new URL('../../apps/web/js/wallrun.js',import.meta.url),'utf8'),a=s.indexOf('    applyResponse:')+'    applyResponse:'.length,b=s.indexOf('\n    planningRequest:',a);return vm.runInNewContext(`(${s.slice(a,b).trim().replace(/,$/,'')})`,env);}
-test('catalog response waits until the mine pane is visible before scrolling to actual representative cards',()=>{const f=fresh();let frame,visible=false,scrolls=0;const e={st:{flow:f,writing:false},closed:false,applyCatalogResponse:()=>({changed:[],kept:[],actions:['catalog']}),flowH:{},recommendationKey:()=>'',ctx:{},render(){},planReady:()=>false,requestAnimationFrame:fn=>{frame=fn;},mount:{querySelector:selector=>selector==='[data-hd-top]'?{scrollIntoView(){assert.equal(visible,true);scrolls++;}}:null}};e.focusAppliances=actual('wallrun','focusAppliances',e);responseHandler(e)({intent:'lookup',catalog_result:{}},0);assert.equal(scrolls,0);visible=true;frame();assert.equal(scrolls,1);});
+test('catalog response waits until the mine pane is visible before scrolling to actual representative cards',()=>{
+ const f=fresh(),pane={};let frame,visible=false,opened=false,scrolls=0;
+ const card={scrollIntoView(){assert.equal(opened,true);scrolls++;}};
+ const e={st:{flow:f,writing:false},closed:false,applyCatalogResponse:()=>({changed:[],kept:[],actions:['catalog']}),
+  flowH:{},recommendationKey:()=>'',ctx:{},render(){},planReady:()=>false,requestAnimationFrame:fn=>{frame=fn;},
+  revealPane(target){assert.equal(visible,true);assert.equal(target,pane);opened=true;},
+  mount:{querySelector:selector=>selector==='[data-hd-top]'?card:pane}};
+ e.focusAppliances=actual('wallrun','focusAppliances',e);
+ responseHandler(e)({intent:'lookup',catalog_result:{}},0);
+ assert.equal(scrolls,0);
+ visible=true;frame();assert.equal(scrolls,1);
+});
 test('recommendation list button focuses representative cards rather than section setup',()=>{const f=fresh();let chosen;const e={st:{flow:f,writing:false},closed:false,locationReady:()=>true,chooseApplianceMode:draft.chooseApplianceMode,touch:draft.touch,flowOff(){},render(){},mount:{querySelector:selector=>({scrollIntoView(){chosen=selector;}})}};e.focusAppliances=actual('wallrun','focusAppliances',e);actualOpen(e)('recommend');assert.equal(chosen,'[data-hd-top]');});
 
 
