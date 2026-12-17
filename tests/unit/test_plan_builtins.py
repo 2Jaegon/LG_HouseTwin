@@ -190,6 +190,13 @@ def test_orphan_pixel_symbol_without_a_front_is_reviewed_and_does_not_hide_a_roo
     assert not any(l.text == "붙박이장" for l in room.labels)
 
 
+def test_existing_bounded_closet_cell_keeps_its_name_when_the_front_needs_review():
+    walls = WALLS + [PlanWall(x1=4000, y1=0, x2=4000, y2=4000, exterior=False)]
+    room = room_from_plan(plan(walls=walls, symbols=[PlanSymbol(kind="closet", x1=4100, y1=100, x2=4900, y2=3900)]))
+    assert not builtins(room) and len(room.plan_builtin_reviews) == 1
+    assert any(l.text == "붙박이장" for l in room.labels)
+
+
 def test_pixel_geometry_can_supply_missing_outline_for_an_explicit_low_height_label():
     walls = WALLS + [PlanWall(x1=4060, y1=0, x2=4060, y2=4000, exterior=False)]
     room = room_from_plan(plan([{"label": "붙박이장", "anchor_mm": (4500, 2000), "height_mm": 900, "low": True}],
@@ -236,7 +243,8 @@ def test_real_ai_coordinate_conflict_with_the_top_wall_is_reviewed_after_dimensi
     assert "벽" in room.plan_builtin_reviews[0].message
 
 
-@pytest.mark.parametrize("name,count,review_count,ordinary", [("explicit", 1, 0, 2), ("label_only", 0, 1, 2), ("generic", 0, 0, 4)])
+@pytest.mark.parametrize("name,count,review_count,ordinary", [("explicit", 1, 0, 2), ("dimensioned", 1, 0, 2),
+                                                           ("label_only", 0, 1, 2), ("generic", 0, 0, 4)])
 def test_synthetic_fixture_keeps_the_independent_builtin_and_ordinary_storage_separate(name, count, review_count, ordinary):
     path = Path(__file__).parents[1] / "fixtures" / "plan_builtins" / f"{name}.read.json"
     room = room_from_plan(PlanRead.model_validate_json(path.read_text(encoding="utf-8")))
