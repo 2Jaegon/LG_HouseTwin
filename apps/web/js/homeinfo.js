@@ -1,8 +1,6 @@
-// 우리 집 정보: 온보딩 질문, 보유 가전 위치, 설비(콘센트·급수·배수) 위치 표시, 설치 전 확인 목록 (docs/specs/utility-pins.md)
+// 우리 집 정보: 보유 가전 위치, 설비(콘센트·급수·배수) 위치 표시, 설치 전 확인 목록 (docs/specs/utility-pins.md)
 // 판정은 서버(recommender/utility.py)가 한다. 여기서는 입력을 받고 결과를 보여 주기만 한다.
-import { CATEGORY, CATEGORY_GROUP, api, esc, post, put, toast, guard, currentUser } from "./core.js";
-import { PEOPLE_OPTIONS } from "./people.js";
-import { plannedFor } from "./prefs.js";
+import { CATEGORY, api, esc, post, toast, guard } from "./core.js";
 import { planView, svgText } from "./plan.js";
 import { viewToWorld } from "./planmath.js";
 import { PURPOSE, centroid, closesAt, nameForPurpose, pickAgain, snapZonePoint } from "./areas.js";
@@ -29,7 +27,6 @@ export const remapHist = (history, type, from, to) => history.forEach((t) => {
   if (t.type === type && t.id === from) t.id = to;
   if (type === "pin" && t.make?.from_pin === from) t.make.from_pin = to;
 });
-export const homePeoplePatch=(people,touched)=>!touched?{}:{people_count:/^[123]인$/.test(people||'')?Number(people[0]):null};
 export const PIN_STATUS = { existing: "기존 위치 확인", estimated: "기존 위치 추정", candidate: "신설·이설 후보" };
 const PIN_SHORT = { existing: "기존", estimated: "추정", candidate: "신설 후보" };
 const SOURCE = { user: "직접 표시", user_confirmed: "직접 확인", measured: "실측", floorplan: "도면", scan: "스캔", estimate: "앱 추정" };
@@ -59,118 +56,6 @@ const HAND = `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M1
 const statusChips = (cur) => `<div class="hp-chips st" role="group" aria-label="새로 찍을 핀 상태">${Object.entries(PIN_STATUS)
   .map(([k, l]) => `<button type="button" class="hp-chip lg-chip s-${k}${k === cur ? " on" : ""}" data-status="${k}" aria-pressed="${k === cur}">${l}</button>`)
   .join("")}</div>`;
-
-// ---------------- 온보딩 ----------------
-const LIVING_SKIP = new Set(["kitchen", "veranda"]);
-/** 공간별 연결점 질문. 그 공간에 놓을 가전(보유·구매 예정)을 고르지 않았으면 null(묻지 않음).
- *  고른 가전이 전원만 쓰면 급배수 문구를 뺀다. needs·spaceCats는 서버(GET /home)가 준 표 */
-export function utilityQuestion(space, cats, needs, spaceCats) {
-  const inSpace = (c) => {
-    if (space === "other") return true;
-    if (space === "living") return ![...LIVING_SKIP].some((s) => (spaceCats[s] || []).includes(c));
-    return (spaceCats[space] || []).includes(c);
-  };
-  const mine = cats.filter(inSpace);
-  if (!mine.length) return null;
-  const water = mine.some((c) => (needs[c] || ["power"]).some((k) => k !== "power"));
-  return water ? "기존 전원·급배수 연결점을 그대로 사용할 예정인가요?" : "기존 콘센트를 그대로 사용할 예정인가요?";
-}
-const STEPS = ["people", "owned", "planned", "remodel", "spaces", "works"];
-export function homeAreaPatch(value,touched) {
-  if(!touched)return {};
-  if(String(value??'').trim()==='')return {area_m2:null};
-  const area=Number(value);return Number.isFinite(area)&&area>0?{area_m2:area}:null;
-}
-
-/** 새 집을 만든 뒤(또는 '우리 집 정보'를 눌렀을 때) 묻는다. 좌표·배관 길이·회로는 묻지 않는다. 안 고르면 '아직 모름'.
- *  집이 아직 없을 때(3D로 만드는 동안)는 save(답)·later()를 넘기면 서버 대신 그쪽으로 넘긴다 (makeflow.js). */
-export function openOnboarding({ pid, home, catalog, onDone, save, later }) {
-  const prof = home.profile;
-  const st = {
-    people: prof.people,people_touched:false, remodel: prof.remodel,area_m2:prof.area_m2??'',area_touched:false,
-    owned: home.owned.map((o) => ({ category: o.category, sku: o.sku || null })),
-    planned: plannedFor(prof.planned, home.pending, currentUser()?.prefs), // 가입 때 고른 관심 가전은 미리 골라 둔다
-    spaces: JSON.parse(JSON.stringify(prof.spaces)),
-  };
-  let step = 0;
-  const box = document.createElement("section");
-  box.className = "onb";
-  box.setAttribute("role", "dialog");
-  // 편집기에서는 왼쪽 칸(휴대폰은 아래 시트)에 붙어 3D를 보며 답한다 (docs/ui-rules.md 8). 다른 화면에서는 가운데 창
-  box.setAttribute("aria-modal", document.querySelector(".studio") ? "false" : "true");
-  box.setAttribute("aria-label", "우리 집 정보");
-  document.body.append(box);
-  const close = () => box.remove();
-  const chip = (on, attrs, label) => `<button type="button" class="onb-chip${on ? " on" : ""}" aria-pressed="${on}" ${attrs}>${label}</button>`;
-  const models = (cat) => catalog.filter((p) => p.category === cat && !p.demo_only);
-  const pickHtml = (key) => {
-    const list = st[key];
-    return CATEGORY_GROUP.map(([g, label, cats]) => `<div class="onb-grp"><h4>${esc(label)}</h4><div class="onb-chips">${cats.map((c) =>
-      chip(list.some((x) => x.category === c), `data-cat="${c}"`, esc(catKo(c)))).join("")}</div></div>`).join("")
-      + (list.length ? `<div class="onb-models"><h4>모델명 <span class="muted">(선택, 모르면 비워 두세요)</span></h4>${list.map((x, i) => `<label class="onb-model">
-        <span>${esc(catKo(x.category))}</span><select data-model="${i}"><option value="">모델 모름</option>${models(x.category).map((p) =>
-          `<option value="${esc(p.sku)}"${p.sku === x.sku ? " selected" : ""}>${esc(p.name)} · ${esc(p.sku)}</option>`).join("")}</select></label>`).join("")}</div>` : "");
-  };
-  const chosen = () => [...new Set([...st.owned, ...st.planned].map((x) => x.category))];
-  const utilQ = (s) => utilityQuestion(s, chosen(), home.utility_needs || {}, home.space_cats || {});
-  const body = () => {
-    const k = STEPS[step];
-    if (k === "people") return `<h2>몇 인 가구인가요?</h2><div class="onb-chips big">${PEOPLE_OPTIONS.map((v) => chip(st.people === v, `data-people="${v}"`, v)).join("")}</div><label class="onb-model"><span>집 전용면적 ㎡ (선택)</span><input type="number" min="0.1" step="0.1" data-home-area value="${esc(st.area_m2)}"></label>`;
-    if (k === "owned") return `<h2>지금 쓰고 있는 가전을 골라 주세요</h2><p class="sub">종류만 골라도 돼요. 어디에 있는지는 편집기에서 표시해요.</p>${pickHtml("owned")}`;
-    if (k === "planned") return `<h2>새로 살 계획인 가전이 있나요?</h2><p class="sub">고른 가전은 맞춤가구 배치안을 만들 때 미리 골라 둬요.</p>${pickHtml("planned")}`;
-    if (k === "remodel") return `<h2>리모델링·인테리어 계획이 있나요?</h2><div class="onb-chips big">${[["none", "안 해요"], ["partial", "일부 공간만"], ["full", "집 전체"], ["unknown", "아직 모르겠어요"]]
-      .map(([v, l]) => chip(st.remodel === v, `data-remodel="${v}"`, l)).join("")}</div>`;
-    if (k === "spaces") return `<h2>어느 공간을 꾸밀 건가요?</h2><p class="sub">여러 곳을 골라도 돼요.</p><div class="onb-chips big">${Object.entries(SPACE)
-      .map(([s, l]) => chip(st.spaces[s].on, `data-space="${s}"`, l)).join("")}</div>`;
-    const on = Object.keys(SPACE).filter((s) => st.spaces[s].on);
-    if (!on.length) return `<h2>공간별 공사 계획</h2><p class="sub">꾸밀 공간을 고르지 않았어요. 그대로 마치면 모두 '아직 모름'으로 둘게요.</p>`;
-    return `<h2>공간별 공사 계획</h2><p class="sub">답하지 않은 질문은 '아직 모름'으로 둬요.</p>${on.map((s) => `<fieldset class="onb-space"><legend>${SPACE[s]}</legend>
-      ${s === "kitchen" ? `<p class="q">싱크대 위치를 바꿀 계획인가요?</p><div class="onb-chips">${[["keep", "유지"], ["move", "이동 고려"], ["unknown", "아직 모르겠어요"]]
-        .map(([v, l]) => chip(st.spaces[s].sink === v, `data-sink="${s}" data-v="${v}"`, l)).join("")}</div>` : ""}
-      ${utilQ(s) ? `<p class="q">${utilQ(s)}</p><div class="onb-chips">${[["existing", "그대로 사용"], ["consider", "필요한 공사도 고려"], ["unknown", "아직 모르겠어요"]]
-        .map(([v, l]) => chip(st.spaces[s].utility === v, `data-util="${s}" data-v="${v}"`, l)).join("")}</div>`
-        : s === "kitchen" ? "" : `<p class="sub">이 공간에 놓을 가전을 고르지 않아서 연결점은 묻지 않을게요.</p>`}</fieldset>`).join("")}`;
-  };
-  const render = () => {
-    box.innerHTML = `<div class="onb-card">
-      <div class="onb-top"><ol class="onb-dots" aria-label="${step + 1} / ${STEPS.length}">${STEPS.map((_, i) => `<li class="${i <= step ? "on" : ""}"></li>`).join("")}</ol>
-        <button type="button" class="linklike" id="onbSkip">나중에 할게요</button></div>
-      <div class="onb-body">${body()}</div>
-      <div class="onb-foot">${step ? `<button type="button" class="ghost" id="onbPrev">이전</button>` : "<span></span>"}
-        <button type="button" class="primary" id="onbNext">${step === STEPS.length - 1 ? "마치기" : "다음"}</button></div></div>`;
-    const toggleCat = (key, c) => {
-      const i = st[key].findIndex((x) => x.category === c);
-      st[key] = i >= 0 ? st[key].filter((_, j) => j !== i) : [...st[key], { category: c, sku: null }];
-    };
-    box.querySelectorAll("[data-people]").forEach((b) => (b.onclick = () => { st.people = st.people === b.dataset.people ? "unknown" : b.dataset.people;st.people_touched=true; render(); }));
-    box.querySelector('[data-home-area]')?.addEventListener('input',e=>{st.area_m2=e.target.value;st.area_touched=true;});
-    box.querySelectorAll("[data-remodel]").forEach((b) => (b.onclick = () => { st.remodel = st.remodel === b.dataset.remodel ? "unknown" : b.dataset.remodel; render(); }));
-    box.querySelectorAll("[data-cat]").forEach((b) => (b.onclick = () => { toggleCat(STEPS[step], b.dataset.cat); render(); }));
-    box.querySelectorAll("[data-model]").forEach((s) => (s.onchange = () => { st[STEPS[step]][+s.dataset.model].sku = s.value || null; }));
-    box.querySelectorAll("[data-space]").forEach((b) => (b.onclick = () => { const r = st.spaces[b.dataset.space]; r.on = !r.on; render(); }));
-    box.querySelectorAll("[data-sink]").forEach((b) => (b.onclick = () => { const r = st.spaces[b.dataset.sink]; r.sink = r.sink === b.dataset.v ? "unknown" : b.dataset.v; render(); }));
-    box.querySelectorAll("[data-util]").forEach((b) => (b.onclick = () => { const r = st.spaces[b.dataset.util]; r.utility = r.utility === b.dataset.v ? "unknown" : b.dataset.v; render(); }));
-    box.querySelector("#onbPrev")?.addEventListener("click", () => { step--; render(); });
-    box.querySelector("#onbSkip").onclick = guard(async () => {
-      if (later) await later(); else if (home.pending) await post(`/api/projects/${pid}/home/skip`, {});
-      close(); onDone?.(false);
-    });
-    box.querySelector("#onbNext").onclick = guard(async () => {
-      const area=homeAreaPatch(st.area_m2,st.area_touched);
-      if(!area){toast('집 전용면적을 0보다 큰 ㎡ 숫자로 입력하거나 비워 주세요',true);return;}
-      if (step < STEPS.length - 1) { step++; render(); return; }
-      const spaces = Object.fromEntries(Object.entries(st.spaces).map(([s, r]) => [s, s === "kitchen" ? r : { on: r.on, utility: r.utility }]));
-      const answers = { people: st.people, ...homePeoplePatch(st.people,st.people_touched), remodel: st.remodel, owned: st.owned, planned: st.planned, spaces,...area };
-      if (save) await save(answers); else await put(`/api/projects/${pid}/home/profile`, answers);
-      close();
-      if (!save) toast("우리 집 정보를 저장했어요. 기존 가전과 설비 위치는 '영역·설비'에서 표시할 수 있어요");
-      onDone?.(true);
-    });
-    box.querySelector("#onbNext").focus({ preventScroll: true });
-  };
-  box.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.stopPropagation(); box.querySelector("#onbSkip").click(); } });
-  render();
-}
 
 // ---------------- 3D 표시용 ----------------
 export function homeMarks(home) {
@@ -443,7 +328,7 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
         </div></div>`}
         <aside class="hp-side" role="tabpanel" aria-label="${esc(HP_TAB_NAME[tab])}">
           ${tab === "zone" ? zoneSide() : tab === "owned" ? `<h3>지금 쓰는 가전 <span class="count">${home.owned.length}</span></h3>
-          ${home.owned.length ? `<ul class="hp-owned">${home.owned.map(ownedRow).join("")}</ul>` : `<p class="hint-sm">'우리 집 정보'에서 쓰고 있는 가전을 고르면 여기에 나와요.</p>`}` : pinSide(tab)}
+          ${home.owned.length ? `<ul class="hp-owned">${home.owned.map(ownedRow).join("")}</ul>` : `<p class="hint-sm">표시할 기존 가전이 없어요.</p>`}` : pinSide(tab)}
           ${tab === "owned" && unl.length ? `<p class="hp-warn">기존 가전 위치 확인 필요: ${unl.map((o) => esc(catKo(o.category))).join(", ")}. 자리를 몰라 다른 배치와 겹치는지 아직 못 봐요 (자동으로 놓지 않아요).</p>` : ""}
           ${sugg()}
           <div class="hp-detail">${detail()}</div>
