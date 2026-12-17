@@ -1242,11 +1242,12 @@ class CabBesideIn(BaseModel):
     model_config = {"extra": "forbid"}
     kind: CabKind
     side: Literal[-1, 1] = Field(1, description="붙일 쪽: 1 오른쪽, -1 왼쪽 (장 정면에서 볼 때)")
+    parts: Optional[CabParts] = Field(None, description="부재·구성. 문 없는 오픈 칸은 {style: open}")
 
 
 @app.post("/api/projects/{pid}/cabinets/{plid}/beside")
 def cabinet_beside(pid: str, plid: str, body: CabBesideIn, s: Service = S):
-    return s.add_cabinet_beside(pid, plid, body.kind, body.side)
+    return s.add_cabinet_beside(pid, plid, body.kind, body.side, _clean(body.parts))
 
 
 @app.patch("/api/projects/{pid}/cabinets/{plid}")

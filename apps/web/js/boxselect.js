@@ -48,6 +48,10 @@ export function refuseReason(x, chosen = new Set(), opts = {}) {
   return null;
 }
 
+/** 지울 것: 둘 이상 골랐으면 고른 것 전부 (저장한 그룹·맞춤장 세트와 같아도). 하나면 null (원래 하나 지우기).
+ *  isPl(id): 놓은 것인가 (아니면 스캔 가구) */
+export const deleteTargets = (multi, isPl) => (multi.size >= 2 ? { ids: [...multi].filter(isPl), objects: [...multi].filter((i) => !isPl(i)) } : null);
+
 /** 누른 것 → 같이 골라야 하는 묶음. 장 속 가전은 그 장, 빌트인 정수기와 하부장은 둘 다 */
 export function unitIds(id, placements) {
   const by = new Map(placements.map((q) => [q.placement_id, q]));

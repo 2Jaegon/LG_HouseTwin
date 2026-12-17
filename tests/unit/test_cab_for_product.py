@@ -224,13 +224,19 @@ def test_cabinet_beside_lines_up_and_joins_one_set(env):
     assert abs(back(dr) - back(fr)) < 1e-6
     assert dr["cab"]["outer_mm"]["d"] == fr["cab"]["outer_mm"]["d"]  # 붙인 장은 깊이(앞면)도 맞춘다 (지예 12-17)
     wall = c.post(f"/api/projects/{pid}/cabinets/{fid}/beside", json={"kind": "wall", "side": -1}).json()["placement"]
-    assert wall["cab"]["outer_mm"]["d"] < fr["cab"]["outer_mm"]["d"]  # 상부장은 원래 얕은 장이라 깊이는 그대로, 뒷면만 맞춘다
-    under = c.post(f"/api/projects/{pid}/cabinets/{wall['placement_id']}/beside", json={"kind": "drawer", "side": 1}).json()
+    # 상부장도 기준 장 깊이를 따르고 뒷면을 맞춘다: 앞면이 기준 장과 한 줄 (지예 12-17)
+    assert wall["cab"]["outer_mm"]["d"] == fr["cab"]["outer_mm"]["d"] and abs(back(wall) - back(fr)) < 1e-6
+    from recommender.cabinet import KINDS
+    lone = c.post(f"/api/projects/{pid}/cabinets", json={"kind": "wall"}).json()  # 빈 자리를 서버가 고른다
+    assert "placement" in lone, lone
+    lone = lone["placement"]
+    under = c.post(f"/api/projects/{pid}/cabinets/{lone['placement_id']}/beside", json={"kind": "drawer", "side": 1}).json()
     assert "placement" in under, under
     under = under["placement"]
-    assert under["cab"]["outer_mm"]["d"] > wall["cab"]["outer_mm"]["d"]  # 상부장 옆에 붙인 바닥 장은 상부장 깊이를 따르지 않는다
+    assert under["cab"]["outer_mm"]["d"] == KINDS["drawer"]["outer"][2]  # 따로 단 상부장 옆 바닥 장은 상부장 얕은 깊이를 따르지 않는다
     groups = c.get(f"/api/projects/{pid}").json()["scene_state"]["groups"]
-    assert len(groups) == 1 and set(groups[0]["ids"]) == {fid, tall["placement_id"], dr["placement_id"], wall["placement_id"], under["placement_id"]}
+    sets = sorted(sorted(g["ids"]) for g in groups)
+    assert sets == sorted([sorted([fid, tall["placement_id"], dr["placement_id"], wall["placement_id"]]), sorted([lone["placement_id"], under["placement_id"]])])
 
 
 # 지예 12-17: 장 없이 벽에 붙여도 설치 여유만큼 띄운다. 값이 없는 모델은 같은 몸체·같은 종류 LG 모델 값을 빌려 자리만 잡는다
@@ -293,3 +299,21 @@ def test_new_wall_cabinet_takes_its_height_on_create(env):
     assert pl["cab"]["base_mm"] == 1600 and abs(pl["base_m"] - 1.6) < 1e-6
     r = c.post(f"/api/projects/{pid}/cabinets", json={"kind": "drawer", "center_xz": mid, "base_mm": 500, "snap": False})
     assert r.status_code == 422
+
+
+# 지예 12-17: 같은 쪽에 두 번 붙이면 겹쳤다. 이미 붙은 장 다음으로 간다. 문 없는 오픈 칸도 붙인다
+def test_attaching_twice_on_one_side_goes_past_the_first(env):
+    import math
+    c, home, _ = env
+    pid = home()
+    walls = c.get(f"/api/projects/{pid}/room").json()["walls"]
+    mid = [sum(v for w in walls for v in (w["start"][i], w["end"][i])) / (2 * len(walls)) for i in (0, 1)]  # 집 가운데쯤
+    fr = c.post(f"/api/projects/{pid}/cabinets", json={"kind": "fridge", "center_xz": mid, "yaw_rad": math.pi / 2, "snap": False}).json()["placement"]
+    a = c.post(f"/api/projects/{pid}/cabinets/{fr['placement_id']}/beside", json={"kind": "drawer", "side": -1}).json()["placement"]
+    b = c.post(f"/api/projects/{pid}/cabinets/{fr['placement_id']}/beside", json={"kind": "base", "side": -1, "parts": {"style": "open"}}).json()
+    assert "placement" in b, (b, fr["center_xz"], fr["size_m"], a["center_xz"], a["size_m"])
+    b = b["placement"]
+    u = (math.cos(fr["yaw_rad"] - math.pi / 2), math.sin(fr["yaw_rad"] - math.pi / 2))
+    at = lambda x: x["center_xz"][0] * u[0] + x["center_xz"][1] * u[1]
+    assert abs((at(a) - at(b)) - (a["size_m"][0] + b["size_m"][0]) / 2) < 1e-6  # 서랍장 왼쪽에 딱 붙는다
+    assert b["cab"]["parts"]["style"] == "open" and b["cab"]["outer_mm"]["d"] == fr["cab"]["outer_mm"]["d"]

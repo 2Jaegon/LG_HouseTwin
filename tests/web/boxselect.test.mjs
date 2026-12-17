@@ -2,7 +2,7 @@
 // 규칙: 바깥 윤곽이 사각형 안에 전부 들어온 것만. 가려 안 보이는 것·못 고르는 것은 빼고, 못 고르는 이유는 알려 준다.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normRect, allInside, footprint, boxPick, refuseReason, unitIds, toggle, pivotOf, moveBlocked, turnFootprint } from "../../apps/web/js/boxselect.js";
+import { normRect, allInside, footprint, boxPick, refuseReason, unitIds, toggle, pivotOf, moveBlocked, turnFootprint, deleteTargets } from "../../apps/web/js/boxselect.js";
 
 const UP = Math.PI / 2;
 const near = (a, b, eps = 1e-6) => assert.ok(Math.abs(a - b) <= eps, `${a} ≠ ${b}`);
@@ -115,4 +115,13 @@ test("떼거나 다른 손가락이 오면 취소, 다른 손가락의 움직임
   a.cancel();
   t.fire();
   assert.equal(got.length, 0);
+});
+
+// 지예 12-17: 맞춤장 세트처럼 저장한 그룹만 사각형으로 골라 지우면 하나만 지워지고 나머지가 남았다
+test("여러 개 고른 것 지우기: 고른 게 저장한 그룹과 같아도 전부 지운다 (놓은 것·스캔 가구 나눠서)", () => {
+  const isPl = (id) => id.startsWith("pl_");
+  assert.deepEqual(deleteTargets(new Set(["pl_1", "pl_2"]), isPl), { ids: ["pl_1", "pl_2"], objects: [] });
+  assert.deepEqual(deleteTargets(new Set(["pl_1", "obj_3"]), isPl), { ids: ["pl_1"], objects: ["obj_3"] });
+  assert.equal(deleteTargets(new Set(["pl_1"]), isPl), null); // 하나면 원래 지우기
+  assert.equal(deleteTargets(new Set(), isPl), null);
 });

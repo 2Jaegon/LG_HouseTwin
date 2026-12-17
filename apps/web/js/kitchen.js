@@ -5,6 +5,7 @@ import { boxObstacle, cabObstacles, doorCheck, doorsOf, leafCorners, KIND_LABEL,
 import { bayCardHtml } from "./baycard.js";
 import { span } from "./collide.js";
 import { esc } from "./core.js";
+import { appListHtml, wirePickList } from "./cabpick.js";
 import { cabinetSection } from "./catalogsections.js";
 
 export const CAB_PREFIX = "decor:cab_";
@@ -210,6 +211,7 @@ function doorHtml(r) {
 }
 
 // 붙이기 탭에서 옆에 붙일 수 있는 장 (한 세트로 묶인다, 지예 12-17)
+export const ATTACH_OPEN = [["base:open", "오픈 하부장"], ["wall:open", "오픈 상부장"], ["tall:open", "오픈 키큰장"]]; // 문 없는 칸 (지예 12-17)
 export const ATTACH_KINDS = [["drawer", "서랍장"], ["sink", "싱크장"], ["base", "하부장"], ["tall", "키큰장"], ["pantry", "팬트리장"], ["glass_tall", "유리장"], ["wall", "상부장"]];
 // 빌트인 가전 장: 빈 장으로 붙이고, 제품 탭에서 넣을 제품을 고른다
 export const ATTACH_BUILT = [["fridge", "냉장고장"], ["dishwasher", "식기세척기장"], ["oven_tall", "오븐장"], ["appliance_tall", "세탁·가전장"], ["cooktop_base", "인덕션장"]];
@@ -229,10 +231,7 @@ export function cabPanelHtml({ x, app, product, kind, finishes, candidates = [],
   const rule = (s) => candidates.find((q) => q.sku === s)?.rule;
   const appRow = host ? (app ? `<div class="cab-app" title="${esc(app.sku)} · ${rule(app.sku) ? "LG 공식 설치 기준 있음" : "공식 기준 없음 (외형만 비교)"}"><div><b>${esc(product?.name || app.sku)}</b></div>
         <span class="cab-app-act"><button class="ghost small" id="cabOut" title="장은 두고 제품만 빼요. 빈 장에 다른 제품을 넣어 볼 수 있어요">제품 빼기</button><button class="ghost small" id="cabOnly" title="장만 지우고 제품은 그 자리에 둬요">장만 지우기</button></span></div>` : `<p class="cab-empty">빈 장</p>`) : "";
-  const opts = (list) => list.map((q) => `<option value="${esc(q.sku)}" ${app?.sku === q.sku ? "disabled" : ""}>${esc(q.name)} · ${esc(q.sku)}</option>`).join("");
-  const picker = host ? `<label class="cab-pick"><span class="sr">가전 고르기</span><select id="cabApp" title="공식 기준이 없는 모델은 외형만 비교해요"><option value="">${app ? "다른 가전으로 바꾸기" : "가전 고르기"}</option>
-      <optgroup label="공식 기준 있음">${opts(candidates.filter((q) => q.rule))}</optgroup>
-      <optgroup label="공식 기준 없음">${opts(candidates.filter((q) => !q.rule))}</optgroup></select></label>` : "";
+  const picker = host ? `<p class="cab-sub">${app ? "다른 제품으로 바꾸기" : "넣을 제품"}</p>${appListHtml(candidates, app?.sku)}` : "";
   const finRows = FIN_ROWS.filter(([p]) => p !== "top" || STONE_KINDS.has(c.kind)).filter(([p]) => !(c.kind === "counter" && p !== "top"));
   const fin = finRows.map(([part, label, group]) => `<div class="cab-finrow"><span>${label}</span><div class="cab-sws" role="radiogroup" aria-label="${label}">
       ${(finishes[group] || []).map((f) => swatch(f, c.finish[part] === f.id, part)).join("")}</div></div>`).join("")
@@ -255,6 +254,7 @@ export function cabPanelHtml({ x, app, product, kind, finishes, candidates = [],
       ${toggles.map(([k, l]) => `<label class="cab-tog"><input type="checkbox" data-t-${k} ${c.parts[k] ? "checked" : ""}><span>${l}</span></label>`).join("")}</details>` : ""}`;
   const setPage = `<div class="seg2 cab-side" role="group" aria-label="붙일 쪽"><button data-attach-side="-1" class="${side < 0 ? "on" : ""}" aria-pressed="${side < 0}">왼쪽</button><button data-attach-side="1" class="${side > 0 ? "on" : ""}" aria-pressed="${side > 0}">오른쪽</button></div>
       <p class="cab-sub">수납장</p><div class="cab-attach" title="고른 쪽에 붙여 한 세트로 묶어요. 하나를 끌면 같이 움직여요">${ATTACH_KINDS.map(([k, l]) => `<button class="ghost small" data-attach="${k}">${l}</button>`).join("")}</div>
+      <p class="cab-sub">문 없는 오픈 칸</p><div class="cab-attach open" title="문 없이 깊이만 있는 칸이에요">${ATTACH_OPEN.map(([k, l]) => `<button class="ghost small" data-attach="${k}">${l}</button>`).join("")}</div>
       <p class="cab-sub">빌트인 가전 장</p><div class="cab-attach built" title="빈 장으로 붙여요. 넣을 제품은 제품 탭에서 골라요">${ATTACH_BUILT.map(([k, l]) => `<button class="ghost small" data-attach="${k}">${l}</button>`).join("")}</div>`;
   return `<div class="cab-panel">
     <div class="cab-head"><div><span class="cab-kicker">맞춤장</span><h2 class="insp-name">${esc(kind?.label || KIND_LABEL[c.kind])}</h2></div>
@@ -280,7 +280,8 @@ export function wireCabPanel(box, x, on) {
       ? { mode: "existing", measured_mm: { w: null, h: null, d: null } } // 설계값은 실측이 아니다: 줄자로 잰 값만 넣는다
       : { mode: "new" });
   }));
-  box.querySelector("#cabApp")?.addEventListener("change", (e) => { if (e.target.value) on.appliance(e.target.value, false); });
+  const apps = box.querySelector(".cab-apps");
+  if (apps) wirePickList(apps, (sku) => on.appliance(sku, false));
   box.querySelector("#cabOut")?.addEventListener("click", () => on.appliance(null, false));
   box.querySelector("#cabOnly")?.addEventListener("click", () => on.cabOnly?.());
   box.querySelector("#cabSuggest")?.addEventListener("click", () => on.appliance(on.appSku(), true));
