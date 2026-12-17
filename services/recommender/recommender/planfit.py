@@ -325,25 +325,73 @@ def _in_poly(p, poly) -> bool:
     return hit
 
 
-def _covered(o, at, scan_objects) -> bool:
-    """도면 물건 o(스캔 좌표 at에 놓임)를 같은 종류 스캔 물건이 바닥에서 OBJECT_OVERLAP 넘게 덮는가"""
+def _object_overlap_area(o, at, so) -> float:
+    """스캔 좌표의 두 가구 외곽이 바닥에서 겹친 넓이. 입력 가구는 바꾸지 않는다."""
     from .gaps import _clip
     from .pose import rect
 
-    kind = SAME_OBJECT.get(o.category, o.category)
     w, d = o.bbox_m.w, o.bbox_m.d
     ux, uy = math.cos(o.yaw_rad), math.sin(o.yaw_rad)
+    local = [((x - at[0]) * ux + (y - at[1]) * uy, -(x - at[0]) * uy + (y - at[1]) * ux)
+             for x, y in rect((so.position[0], so.position[2]), so.yaw_rad, so.bbox_m.w, so.bbox_m.d)]
+    cut = _clip(_clip(local, 0, -w / 2, w / 2), 1, -d / 2, d / 2)
+    return abs(sum(p[0] * q[1] - q[0] * p[1] for p, q in zip(cut, cut[1:] + cut[:1]))) / 2
+
+
+def _covered(o, at, scan_objects) -> bool:
+    """도면 물건 o(스캔 좌표 at에 놓임)를 같은 종류 스캔 물건이 바닥에서 OBJECT_OVERLAP 넘게 덮는가"""
+    kind = SAME_OBJECT.get(o.category, o.category)
     for so in scan_objects:
         if SAME_OBJECT.get(so.category, so.category) != kind:
             continue
-        # 스캔 물건 바닥 사각형을 도면 물건 기준 좌표(폭 u, 앞 v)로 옮겨 도면 물건 사각형으로 자른다
-        local = [((x - at[0]) * ux + (y - at[1]) * uy, -(x - at[0]) * uy + (y - at[1]) * ux)
-                 for x, y in rect((so.position[0], so.position[2]), so.yaw_rad, so.bbox_m.w, so.bbox_m.d)]
-        cut = _clip(_clip(local, 0, -w / 2, w / 2), 1, -d / 2, d / 2)
-        area = abs(sum(p[0] * q[1] - q[0] * p[1] for p, q in zip(cut, cut[1:] + cut[:1]))) / 2
-        if area > OBJECT_OVERLAP * min(w * d, so.bbox_m.w * so.bbox_m.d):
+        if _object_overlap_area(o, at, so) > OBJECT_OVERLAP * min(o.bbox_m.w * o.bbox_m.d, so.bbox_m.w * so.bbox_m.d):
             return True
     return False
+
+
+def plan_builtin_scan_duplicates(scan_objects, plan_objects) -> dict[str, list[str]]:
+    """새 붙박이장과 강하게 일치하는 일반 스캔 장 ID만 반환한다. 원본·수동 placements는 바꾸지 않는다.
+
+    양쪽 바닥의 80%, 높이의 75%가 겹치고 방향 차이가 10도 이내인 경우만 같은 장으로 본다.
+    하나의 스캔 장에 도면 장 후보가 여럿이면 자동 대체하지 않는다. 반환 ID는 표현용 조합에만 쓴다.
+    """
+    candidates = {}
+    for ob in plan_objects:
+        if not ob.plan_builtin or SAME_OBJECT.get(ob.category, ob.category) != "storage":
+            continue
+        ids = []
+        for so in scan_objects:
+            if so.plan_builtin or SAME_OBJECT.get(so.category, so.category) != "storage":
+                continue
+            area = _object_overlap_area(ob, (ob.position[0], ob.position[2]), so)
+            vertical = min(ob.position[1] + ob.bbox_m.h/2, so.position[1] + so.bbox_m.h/2) - max(ob.position[1] - ob.bbox_m.h/2, so.position[1] - so.bbox_m.h/2)
+            if (area + 1e-9 >= .8 * max(ob.bbox_m.w * ob.bbox_m.d, so.bbox_m.w * so.bbox_m.d)
+                    and vertical + 1e-9 >= .75 * max(ob.bbox_m.h, so.bbox_m.h)
+                    and abs(math.sin(ob.yaw_rad - so.yaw_rad)) <= math.sin(math.radians(10))):
+                ids.append(so.object_id)
+        candidates[ob.object_id] = ids
+    return {oid: unique for oid, ids in candidates.items()
+            if (unique := [sid for sid in ids if sum(sid in group for group in candidates.values()) == 1])}
+
+
+def _fit_plan_builtin_height(ob, height_m, reviews):
+    """추정한 천장형 장만 스캔 높이에 맞춘다. 명시 높이나 낮은 장 의도는 유지한다."""
+    from core.models import PlanBuiltinReview
+
+    meta = ob.plan_builtin
+    base = ob.position[1] - ob.bbox_m.h / 2
+    estimated = bool(set(meta.estimated_fields) & {"height", "height_m", "height_mm"})
+    if estimated and "low_cabinet_text" not in meta.evidence and "height_dimension" not in meta.evidence:
+        height = round(height_m - base, 3)
+        if math.isfinite(height) and height > 0:
+            return ob.model_copy(update={"bbox_m": ob.bbox_m.model_copy(update={"h": height}),
+                                         "position": (ob.position[0], base + height/2, ob.position[2])})
+    elif base + ob.bbox_m.h <= height_m + 1e-6:
+        return ob
+    if reviews is not None:
+        reviews.append(PlanBuiltinReview(source_id=meta.source_id,
+            message="붙박이장 높이가 스캔 천장 높이에 맞지 않아 생성을 보류했어요. 실제 높이를 확인해 주세요."))
+    return None
 
 
 SAME_WALL_M = 0.35     # 도면 벽과 스캔 벽이 이 안에서 나란하면 같은 자리의 벽
@@ -370,7 +418,7 @@ def _scanned_full(a, b, scan_walls, height_m: float) -> bool:
 
 
 def plan_structure(scan_walls, scan_openings, plan_walls, plan_openings, place, keep_size: bool, height_m: float,
-                   plan_labels=(), plan_objects=(), scan_floors=(), outside_walls=None, scan_objects=()):
+                   plan_labels=(), plan_objects=(), scan_floors=(), outside_walls=None, scan_objects=(), builtin_reviews=None):
     """도면 집 전체를 스캔 좌표의 벽·문·창으로 만든다. 순수 계산.
 
     - 벽: 도면 벽 전부 (id 'f' + 도면 id), 높이는 스캔 천장 높이. 도면이 난간·턱으로 본 낮은 벽은 그 높이 그대로
@@ -382,7 +430,8 @@ def plan_structure(scan_walls, scan_openings, plan_walls, plan_openings, place, 
       스캔 문·트인 곳은 안쪽 벽도 연다. outside_walls를 안 주면 가리지 않는다.
     - 방 이름 글자(plan_labels): 도면 자리를 벽과 같은 식으로 스캔 좌표로 옮긴다.
     - 도면 물건(plan_objects: 욕실 설비·붙박이장): 전부 같은 식으로 옮겨 놓는다 (id 'f' + 도면 id). 스캔 바닥 안이어도 놓는다.
-      같은 종류 스캔 물건(scan_objects)이 바닥에서 겹치는 것만 빼고 스캔 것을 쓴다 (도면 먼저, 지예 2026-12-08).
+      일반 물건은 같은 종류 스캔 물건이 겹치면 스캔 것을 쓴다. 근거 있는 붙박이장은 강한 중복만 도면 것을 쓰고 애매한 겹침은 보류한다.
+      추정한 천장형 붙박이장 높이는 스캔에 맞춘다. 명시 높이 초과·애매한 겹침은 builtin_reviews에 남긴다.
       도면 주방 줄(하부장·쿡탑·개수대)만은 전처럼 스캔이 안 본 곳(scan_floors 밖)의 것만 놓는다.
     돌려주는 것: (벽, 문·창, 도면에만 있던 문·창 id, 스캔 문·창을 이어받은 id, 스캔 벽 id → 도면 벽 id, 방 이름 글자, 도면 물건)
     """
@@ -410,9 +459,26 @@ def plan_structure(scan_walls, scan_openings, plan_walls, plan_openings, place, 
     objects = [o.model_copy(update={"object_id": "f" + o.object_id, "position": (round(x, 3), o.position[1], round(y, 3)),
                                     "yaw_rad": round(o.yaw_rad - math.radians(place[0]), 4)})
                for o, (x, y) in zip(plan_objects, spots)]
+    objects = [fitted for o in objects if (fitted := _fit_plan_builtin_height(o, height_m, builtin_reviews) if o.plan_builtin else o) is not None]
+    duplicates = plan_builtin_scan_duplicates(scan_objects, objects)
     seen = lambda o: any(_in_poly((o.position[0], o.position[2]), fl) for fl in scan_floors)
-    objects = [o for o in objects
-               if not (seen(o) if o.object_id[1:3] in KITCHEN_RUN_IDS else _covered(o, (o.position[0], o.position[2]), scan_objects))]
+    kept_objects = []
+    for ob in objects:
+        if ob.plan_builtin:
+            ambiguous = any(SAME_OBJECT.get(so.category, so.category) == "storage"
+                            and so.object_id not in duplicates.get(ob.object_id, ())
+                            and _object_overlap_area(ob, (ob.position[0], ob.position[2]), so) > 1e-6
+                            for so in scan_objects)
+            if ambiguous:
+                if builtin_reviews is not None:
+                    from core.models import PlanBuiltinReview
+                    builtin_reviews.append(PlanBuiltinReview(source_id=ob.plan_builtin.source_id,
+                        message="붙박이장과 스캔 수납장이 겹치지만 같은 장인지 확인되지 않아 생성을 보류했어요."))
+                continue
+        elif seen(ob) if ob.object_id[1:3] in KITCHEN_RUN_IDS else _covered(ob, (ob.position[0], ob.position[2]), scan_objects):
+            continue
+        kept_objects.append(ob)
+    objects = kept_objects
     by_id = {w.wall_id: w for w in walls}
     # 도면에 없는 스캔 창을 달 수 있는 벽: 방과 방 사이 벽에 창이 생기지 않게 집 밖을 보는 벽만 (도면 먼저, 지예 2026-12-07)
     window_walls = walls if outside_walls is None else [w for w in walls if w.wall_id[1:] in outside_walls]
