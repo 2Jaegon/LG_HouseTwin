@@ -502,22 +502,14 @@ export function makeViewer(el, handlers = {}) {
     starter.add(ring);
   }
 
-  // 카메라 쪽 벽은 흐리게 (돌하우스 보기, cutaway.js). 돌리는 동안 서서히 바뀌고, 다 흐려도 벽 면은 보인다
-  const setFade = (w, k) => {
-    const base = w.userData.baseOpacity ?? 1, op = base * k;
-    for (const m of [].concat(w.material)) { // 방마다 벽지가 다르면 벽 한 장에 재질이 둘
-      m.opacity = op;
-      m.transparent = op < 1;
-      m.depthWrite = op === 1;
-    }
-  };
-  const cutaway = () => {
-    toCam.copy(cam.position).sub(ctl.target);
+  // 화면의 벽은 흐리지 않는다 (지예 12-17). 추천 배치 사진(previewShot)만 카메라를 가리는 벽을 찍는 동안 숨긴다 (cutaway.js)
+  const camSideWalls = (target) => {
+    toCam.copy(cam.position).sub(target);
     const pitch = THREE.MathUtils.radToDeg(Math.atan2(toCam.y, Math.hypot(toCam.x, toCam.z)));
-    for (const w of walls) {
+    return walls.filter((w) => {
       w.getWorldPosition(tmp);
-      setFade(w, wallFade([tmp.x, tmp.z], [center.x, center.z], [cam.position.x, cam.position.z], pitch));
-    }
+      return w.visible && wallFade([tmp.x, tmp.z], [center.x, center.z], [cam.position.x, cam.position.z], pitch) < 1;
+    });
   };
   let wakeAt = 0; // 이때까지는 서 있어도 계속 그린다 (화면 크기가 바뀌었거나 문이 움직일 때)
   const lightingLayer=createLightLayer(scene,{loadModel:loadAsset,wake:()=>{wakeAt=performance.now()+1000;warmNeeded=true;},onError:()=>toast('조명 3D 모델을 불러오지 못했어요',true)});
@@ -765,11 +757,6 @@ export function makeViewer(el, handlers = {}) {
       }
     }
   };
-  const solidWalls = () => {
-    for (const w of walls) {
-      setFade(w, 1);
-    }
-  };
 
   let down = null, dragging = null, lightDrag = null; // lightDrag: 천장 조명을 천장 면을 따라 끌기
   let markDrag = null; // 영역 꼭짓점·핀·보유 가전 손잡이 끌기 ({id, moved})
@@ -926,7 +913,6 @@ export function makeViewer(el, handlers = {}) {
       if (isMoving(camVel)) { api.panCamera(camVel[0] * dt, camVel[1] * dt); api.orbitCamera(camVel[2] * dt); }
       ctl.update();
       edgePanTick(dt);
-      cutaway();
     }
     // 브라우저 확대·축소나 모니터 이동으로 화면 배율만 바뀌면 크기 변화가 안 잡혀 일부만 그려진다 → 매 프레임 배율을 확인
     if (renderer.getPixelRatio() !== Math.min(devicePixelRatio, 1.5)) resize();
@@ -1452,7 +1438,7 @@ export function makeViewer(el, handlers = {}) {
     return hit ? [hit.point.x, hit.point.z] : null;
   };
   const pointFor = (e) => { const sf = handlers.onSurface?.(); return sf === "wall" ? wallPoint(e) : sf === "slot" ? cabPoint(e) || floorPoint(e) : sf ? surfacePoint(e, sf === true ? "router" : sf) : floorPoint(e); };
-  // 흐린 벽(카메라 쪽, cutaway)은 내려다볼 때는 그 너머를 누른 것으로 치고, 눈높이로 볼 때는 그 벽을 누른 것으로 친다.
+  // 반투명한 면(창 유리 등, 벽은 이제 안 흐림)은 내려다볼 때는 그 너머를 누른 것으로 치고, 눈높이로 볼 때는 그 벽을 누른 것으로 친다.
   // 벽 고르기(철거·벽 고치기·맞춤가구)와 빈 곳 누르기가 모두 이것으로 본다: 보이는 대로 골라진다
   const wallSeen = () => {
     toCam.copy(cam.position).sub(ctl.target);
@@ -3135,7 +3121,7 @@ export function makeViewer(el, handlers = {}) {
         renderer.setPixelRatio(1); composer.setPixelRatio(1);
         renderer.setSize(W, H, false); composer.setSize(W, H);
         cam.aspect = W / H; cam.updateProjectionMatrix();
-        cutaway();
+        for (const w of camSideWalls(t)) { w.visible = false; hidden.push(w); }
         renderer.shadowMap.needsUpdate = true;
         composer.render();
         return renderer.domElement.toDataURL("image/jpeg", 0.82);
@@ -3148,7 +3134,6 @@ export function makeViewer(el, handlers = {}) {
         renderer.setPixelRatio(pr); composer.setPixelRatio(pr);
         cam.aspect = aspect; applyInset();
         renderer.setSize(size.x, size.y); composer.setSize(size.x, size.y);
-        cutaway();
         renderer.shadowMap.needsUpdate = true;
         composer.render(); // 다음 그리기 전에 원래 장면으로 채워 둔다 (깜빡임 없이)
       }
@@ -3372,7 +3357,6 @@ export function makeViewer(el, handlers = {}) {
         openingDoors.walkMode(true); // 문은 닫고 시작한다
         ctl.enabled = false;
         if (grid) grid.visible = false;
-        solidWalls();
         const c = shell?.userData.ceiling;
         if (c) { refreshCeilings(); ceilingMesh.visible = true; kitchenCeiling.visible = !!kitchenCeilingSurface; }
         const s = spawnPoint(world);
