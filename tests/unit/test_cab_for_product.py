@@ -143,3 +143,56 @@ def test_changing_cabinet_depth_keeps_its_back_on_the_wall(env):
     c.patch(f"/api/projects/{pid}/cabinets/{cid}", json={"outer_mm": {"d": 950}})
     now = next(x for x in c.get(f"/api/projects/{pid}").json()["scene_state"]["placements"] if x["placement_id"] == cid)
     assert now["size_m"][2] == 0.95 and _back(now) == back
+
+
+# 지예 12-17: 이 모델에 설치 여유 값이 없으면 장 안에 딱 붙어 보였다. 같은 몸체 LG 모델의 공식 여유를 빌려 쓴다
+def test_model_without_clearance_borrows_it_from_the_same_body_model():
+    from recommender.cabinet_fit import borrow_need
+    peers = [prod(x["sku"]) for x in ITEMS if x["category"] == "wash_tower"]
+    need = borrow_need(prod("WL2521EGNR"), peers)  # 700×1890×830, 여유 정보 없음
+    assert need == {"w": 800, "h": 2000, "d": 880}  # W2520WZNM(같은 몸체)의 LG 설치 공간
+
+
+def test_model_with_its_own_clearance_keeps_it():
+    from recommender.cabinet_fit import borrow_need
+    assert borrow_need(prod("W2520WZNM"), []) is None
+
+
+def test_without_a_same_body_model_the_smallest_clearance_of_its_kind_is_used():
+    from recommender.cabinet_fit import borrow_need
+    peers = [prod("W2520WZNM"), prod("WL2521EGNR")]
+    need = borrow_need(prod("WL2521EGNR", w=690), peers)  # 같은 몸체가 없으면 같은 종류에서 가장 작은 여유
+    assert need == {"w": 790, "h": 2000, "d": 880}
+
+
+def test_cabinet_for_a_model_without_clearance_leaves_room_around_it(env):
+    c, home, s = env
+    pid = home()
+    size = c.get("/api/cabinet/fit", params={"kind": "appliance_tall", "sku": "WL2521EGNR"}).json()
+    assert size["inside_mm"] == {"w": 800, "h": 2000, "d": 880}
+
+
+def test_product_sits_off_the_cabinet_back_by_its_back_clearance(env):
+    import math
+    c, home, s = env
+    pid = home()
+    cab = c.post(f"/api/projects/{pid}/cabinets", json={"kind": "appliance_tall", "sku": "WL2521EGNR", "center_xz": [2.0, 2.0], "yaw_rad": 0.0}).json()["placement"]
+    app = next(x for x in c.get(f"/api/projects/{pid}").json()["scene_state"]["placements"] if x.get("in_cab") == cab["placement_id"])
+    inner_back = cab["center_xz"][0] - cab["size_m"][2] / 2 + cab["cab"]["parts"].get("back", 0) / 1000
+    app_back = app["center_xz"][0] - app["size_m"][2] / 2
+    assert math.isclose(app_back - inner_back, 0.05, abs_tol=1e-6)  # 뒤 여유 50 mm (880 - 830)
+
+
+# 지예 12-17: 3D에서 장 끝을 끌어 폭·깊이를 바꾸면 잡지 않은 쪽은 그대로다. 그래서 치수와 함께 새 가운데를 보낸다
+def test_dragging_a_cabinet_end_sends_size_and_center_together(env):
+    c, home, s = env
+    pid = home()
+    cab = c.post(f"/api/projects/{pid}/cabinets", json={"kind": "appliance_tall", "sku": "W2520WZNM", "center_xz": [2.0, 2.0], "yaw_rad": 0.0}).json()["placement"]
+    cid = cab["placement_id"]
+    r = c.patch(f"/api/projects/{pid}/cabinets/{cid}", json={"outer_mm": {"w": 936}, "center_xz": [2.0, 2.05]})
+    assert r.status_code == 200, r.text
+    pls = c.get(f"/api/projects/{pid}").json()["scene_state"]["placements"]
+    now = next(x for x in pls if x["placement_id"] == cid)
+    app = next(x for x in pls if x.get("in_cab") == cid)
+    assert now["cab"]["outer_mm"]["w"] == 936 and now["center_xz"] == [2.0, 2.05]
+    assert abs(app["center_xz"][1] - 2.05) < 1e-6  # 장 안 가전도 장 가운데를 따라간다

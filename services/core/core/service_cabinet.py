@@ -12,7 +12,7 @@ import os
 
 from recommender import bay, cab_addons
 from recommender.cabinet import KINDS, cavity_floor_mm, interior, leg_lift_mm, kinds_list, normalize, palette, suggest
-from recommender.cabinet_fit import judge, load_rules, size_bay
+from recommender.cabinet_fit import _need, borrow_need, judge, load_rules, size_bay
 from recommender.fronts import door_front_z, handles
 from recommender.door_clearance import door_front_context, wall_solid_obstacles
 from recommender.collide import span
@@ -75,6 +75,8 @@ class CabinetMixin:
                 left = right = p.get("side_w", 0)
             du = (left - right) / 2 / 1000 + off_mm / 1000
             df = (-o["d"] / 2 + p.get("back", 0)) / 1000 + size_m[2] / 2
+            if c["kind"] in ("appliance_tall", "oven_tall", "dishwasher") and sku:  # 등 뒤 설치 여유만큼 띄운다 (지예 12-17)
+                df += self._cab_back_gap(self.catalog.get(sku), o["d"] - p.get("back", 0) - size_m[2] * 1000) / 1000
             if c["kind"] == "fridge" and sku:
                 prod = self.catalog.get(sku)
                 if prod.install_type == "freestanding":
@@ -360,7 +362,15 @@ class CabinetMixin:
 
     def _cab_fit(self, kind: str, sku: str, cfg: dict) -> dict:
         """고른 가전에 맞춘 새 장: 공식 기준이 있으면 안쪽 권장 치수로, 없으면 몸체 + 설치가이드 여유로."""
-        return suggest(kind, self.cab_rules.get(sku), cfg) or size_bay(cfg, self.catalog.get(sku))
+        prod = self.catalog.get(sku)
+        return suggest(kind, self.cab_rules.get(sku), cfg) or size_bay(cfg, prod, borrow_need(prod, self.catalog.products))
+
+    def _cab_back_gap(self, prod, room_mm: float) -> float:
+        """장 안 가전 등 뒤에 남길 여유(mm): 설치 공간 깊이 - 몸체 깊이 (값이 없으면 빌려 온 값), 장 안쪽을 넘지 않게."""
+        need = borrow_need(prod, self.catalog.products) or _need(prod)[0]
+        if need.get("d") is None or prod.product_dims_mm.d is None:
+            return 0.0
+        return max(0.0, min(need["d"] - prod.product_dims_mm.d, room_mm))
 
     def cabinet_fit_size(self, kind: str, sku: str, parts: dict | None = None) -> dict:
         """놓기 전 미리보기: 이 가전을 넣어 새로 만들 장의 외경 (add_cabinet과 같은 계산)."""
@@ -440,6 +450,11 @@ class CabinetMixin:
             cur.pop("measured_mm", None)
         cfg = self._cab_cfg(cur)
         self._cab_resized(x, cfg)
+        if patch.get("center_xz") is not None:  # 3D에서 끝을 끌어 늘인 장: 잡지 않은 끝이 그대로 있게 화면이 계산한 가운데
+            x["center_xz"] = [float(v) for v in patch["center_xz"]]
+        app = next((y for y in p["scene_state"]["placements"] if y.get("in_cab") == placement_id), None)
+        if app is not None:  # 장 안 가전도 새 장 자리에
+            app["center_xz"], app["yaw_rad"] = self._cab_slot(x, app["size_m"], app["sku"], app.get("cab_off_mm") or 0)
         if "base_mm" in cfg and x.get("hung"):
             x["base_m"] = cfg["base_mm"] / 1000
         self._rejudge_all(room, p)
