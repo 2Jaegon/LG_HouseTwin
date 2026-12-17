@@ -1105,7 +1105,10 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
 
         pid = p["project_id"]
         self._keep_base(pid)
-        room = scan = self._from_base(self._scan_base(pid), room, drop=fp.get("objects") or (), calibrated=fp.get("calibrated"))
+        # 참고 도면을 교체하면 floorplan.objects는 새로 시작한다. 앞 도면에서 만든 붙박이장은
+        # scene의 원본 연결에도 남아 있으므로 스캔 가구로 다시 섞이지 않게 함께 뺀다.
+        prior_objects = set(fp.get("objects") or ()) | set(p["scene_state"].get("plan_builtin_objects") or {})
+        room = scan = self._from_base(self._scan_base(pid), room, drop=prior_objects, calibrated=fp.get("calibrated"))
         dims = fp.get("scale_from") == "dimensions"
         changed, added, diffs, plan_objects, calibrated = [], [], [], [], {}
         size = "none"
@@ -1347,7 +1350,8 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         if not base.exists():
             return False
         meta = fp or p.get("floorplan") or {}
-        room = self._from_base(self._scan_base(pid), self._load_room(pid), drop=meta.get("objects") or (), calibrated=meta.get("calibrated"))
+        prior_objects = set(meta.get("objects") or ()) | set(p["scene_state"].get("plan_builtin_objects") or {})
+        room = self._from_base(self._scan_base(pid), self._load_room(pid), drop=prior_objects, calibrated=meta.get("calibrated"))
         base.unlink()
         back = {}
         for scan_id, plan_id in ((fp or p.get("floorplan") or {}).get("wall_map") or {}).items():
