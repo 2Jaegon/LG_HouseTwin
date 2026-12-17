@@ -11,7 +11,7 @@ const placeEnv=(hover,surface=null,extra={})=>{
   const seen=[];
   const env={seen,globalThis:{matchMedia:()=>({matches:hover})},catalogRequiredSurface:()=>surface,manualDesignZone:null,armedSize:()=>[.6,.8,.6],
     catalogDraft:{state:()=>null},cancelCatalog:()=>true,toast:m=>seen.push(['toast',m]),
-    arm:sku=>seen.push(['arm',sku]),beginCatalogPlacement:(sku,size,opts)=>seen.push(['draft',sku,size,opts?.auto]),...extra};
+    arm:sku=>seen.push(['arm',sku]),beginCatalogPlacement:(sku,size,opts)=>seen.push(['draft',sku,size,opts?.auto,...(opts?.follow?['follow']:[])]),...extra};
   return env;
 };
 
@@ -23,11 +23,56 @@ test('휴대폰은 미리보기로 시작하되 추천 자리를 찾지 않는�
   const env=placeEnv(false);constant('startPlace',env)('F873SN55');
   assert.deepEqual(env.seen,[['draft','F873SN55',null,false]]);
 });
-test('상판·천장·문 자리처럼 설치면을 골라야 하는 제품도 추천 자리로 가지 않는다 (누른 설치면에 놓는다)',()=>{
+test('상판·천장·문 자리처럼 설치면을 골라야 하는 제품도 PC에서는 마우스를 따라온다 (가운데에 미리 놓지 않는다, 12-17 지예)',()=>{
   for(const s of ['countertop','ceiling','opening']){
     const env=placeEnv(true,s);constant('startPlace',env)('decor:cab_counter');
-    assert.deepEqual(env.seen,[['draft','decor:cab_counter',null,false]],s);
+    assert.deepEqual(env.seen,[['draft','decor:cab_counter',null,false,'follow']],s);
   }
+  const phone=placeEnv(false,'countertop');constant('startPlace',phone)('BEI3QKBLOE');
+  assert.deepEqual(phone.seen,[['draft','BEI3QKBLOE',null,false]],'휴대폰은 그대로 가운데 미리보기');
+});
+const followDraftEnv=(extra={})=>{
+  const order=[],env={order,catalogDraft:{begin(item){order.push(['begin',item.origin]);return {token:1};},state:()=>({token:1,moved:false})},pid:'p_1',manualDesignZone:null,cabKindOf:()=>null,autoPlace(){},
+    post:async()=>{throw new Error('auto-spot 부르면 안 됨');},armedSize:()=>[.6,.05,.5],setHint:t=>order.push(['hint',t]),
+    viewer:{previewOrigin(){order.push('origin');return {xz:[2,2],point:[2,0,2]};},cancelHold(){},lookAt(){}},
+    studio:{dataset:{view:'3d'},isConnected:true},setView(){},Promise,cancelCatalog:()=>true,openingDoors:null,armed:null,selPl:null,selObj:null,multi:null,
+    wallPicking:false,wallMove:null,wallDraw:null,mode:null,catalogSurfacePick:null,catalogFollow:false,familyOf:()=>null,catalogRequiredSurface:()=>'countertop',renderInspector(){},toast:m=>order.push(['toast',m]),
+    requestAnimationFrame:cb=>cb(),catalogStart:0,Set,lighting:null,curtains:null,FLOOR_PROMPT:'바닥',
+    FOLLOW_HINT:vm.runInNewContext('('+source.match(/const FOLLOW_HINT = (\{.*\});/)[1]+')'),...extra};
+  return env;
+};
+test('따라오기로 시작한 상판 제품은 화면 가운데에 미리 나타나지 않고, 상판을 누르라고 한다',async()=>{
+  const env=followDraftEnv();
+  await constant('beginCatalogPlacement',env)('BEI3QKBLOE',null,{auto:false,follow:true});
+  assert.deepEqual(env.order.find(x=>x[0]==='begin'),['begin',null],'가운데 자리(origin) 없이 시작');
+  assert.ok(!env.order.includes('origin'));
+  assert.equal(vm.runInNewContext('catalogSurfacePick',env),'countertop');
+  assert.equal(vm.runInNewContext('catalogFollow',env),true);
+  assert.ok(env.order.some(x=>x[0]==='hint'&&/따라와요/.test(x[1])&&/상판/.test(x[1])));
+  assert.ok(!env.order.some(x=>x[0]==='toast'),'바닥 안내를 띄우지 않는다');
+});
+test('따라오는 동안 마우스가 가리키는 상판으로 미리보기가 옮겨 간다',()=>{
+  const moves=[],picked={center_xz:[1,2],base_m:.9,surface:{kind:'countertop',id:'pl_1'}};
+  const env={catalogFollow:true,catalogSurfacePick:'countertop',catalogDraft:{state:()=>({pose:null})},updateCatalog:p=>moves.push(p),
+    viewer:{previewSurfaceAt:(e,k)=>k==='countertop'&&e.clientX>0?picked:null}};
+  const follow=constant('followCatalog',env);
+  follow({clientX:5,buttons:0});follow({clientX:-1,buttons:0});follow({clientX:5,buttons:1});
+  assert.deepEqual(JSON.parse(JSON.stringify(moves)),[picked],'상판 위에서만, 누른 채 끌 때는 안 옮긴다');
+  env.catalogFollow=false;follow({clientX:5,buttons:0});
+  assert.equal(moves.length,1,'따라오기가 아니면 그대로');
+});
+test('따라오던 상판 제품은 상판을 누르면 바로 놓이고, 못 놓으면 계속 따라온다',async()=>{
+  let confirms=0;const toasts=[];
+  const hints=[],env={catalogFollow:true,catalogSurfacePick:null,toast:(m)=>toasts.push(m),clearTimeout(){},catalogCheckTimer:0,setHint:h=>hints.push(h),FOLLOW_HINT:{countertop:'상판을 누르세요'},
+    catalogDraft:{confirm:async()=>{confirms++;if(confirms===2)throw new Error('겹쳐요');return {};},state:()=>({sku:'X'})}};
+  const drop=constant('dropFollowed',env);
+  await drop('countertop');assert.equal(confirms,1);
+  await drop('countertop');assert.equal(confirms,2);assert.deepEqual(toasts,['겹쳐요']);
+  assert.equal(vm.runInNewContext('catalogSurfacePick',env),'countertop','실패하면 다시 상판을 따라간다');
+  assert.deepEqual(hints,['상판을 누르세요'],'안내도 다시 따라오기로');
+  const click=source.slice(source.indexOf('if(catalogSurfacePick){'),source.indexOf('}else moveDraftTo('));
+  assert.match(click,/if\(picked\)\{updateCatalog\(picked\);catalogSurfacePick=null;if\(catalogFollow\)dropFollowed\(/);
+  assert.match(source,/addEventListener\("pointermove", followCatalog\)/);
 });
 test('휴대폰 벽걸이도 추천 자리로 가지 않는다',()=>{
   const env=placeEnv(false,'wall');constant('startPlace',env)('OLED65C5ENA');
