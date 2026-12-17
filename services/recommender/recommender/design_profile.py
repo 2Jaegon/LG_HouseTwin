@@ -6,8 +6,9 @@ data/finishes/design_profiles.json. 프로필은 사진이 아니라 우리 마�
 from __future__ import annotations
 
 import json
+import re
 
-from . import kitchen_palette
+from . import kitchen_palette, style_ref, styles
 from .cabinet import FINISHES_PATH, palette as cabinet_palette
 
 PROFILES_PATH = FINISHES_PATH.with_name("design_profiles.json")
@@ -83,6 +84,34 @@ def tags_for(words: list[str]) -> list[str]:
     return out
 
 
+def _requested_styles(words: list[str]) -> list[str]:
+    """Reuse the shared style vocabulary, keeping existing colour/material requests intact."""
+    # Match leftmost first: a longer suffix such as 유럽풍 must not consume 북유럽풍.
+    pattern = re.compile("|".join(re.escape(w) for w in sorted(styles.STYLE_WORDS, key=len, reverse=True)))
+    named = [m.group() for text in words or [] for m in pattern.finditer(text) if m.group() not in WORDS]
+    return list(dict.fromkeys(axis for name in named for axis in styles.STYLE_WORDS[name]))
+
+
+def _palette_styles() -> dict[str, set[str]]:
+    """Join reviewed references to palettes explicitly; never infer from an id or colour.
+
+    Reference/photo identifiers stay inside this function and are not public results.
+    """
+    path = style_ref.REF_DIR / "style_tags.json"
+    try:
+        tags = json.loads(path.read_text(encoding="utf-8"))["references"]
+    except (OSError, ValueError, KeyError):
+        return {}
+    result = {}
+    for ref in style_ref.builtin():
+        meta = tags.get(ref.referenceId) or {}
+        if not ref.paletteId or not ref.analyzed_by.get("photo_checked") or meta.get("space") != "kitchen":
+            continue
+        registered = set(meta.get("styles") or []) & set(styles.STYLES)
+        result.setdefault(ref.paletteId, set()).update(registered)
+    return result
+
+
 def _look(g: dict) -> tuple:
     """벽 쪽 장이 어떻게 보이는지. 섬만 다른 조합은 섬이 없는 집에서 똑같이 보이므로 함께 내놓지 않는다."""
     return tuple((g.get(k) or {}).get(s) for k, s in (("upper", "front"), ("lower", "front"), ("tall", "front"), ("counter", "top")))
@@ -92,27 +121,34 @@ def rank(words: list[str], limit: int = 3) -> list[dict]:
     """말과 맞는 프로필을 가까운 순으로 limit개까지. 맞는 것이 없으면 빈 목록 (짐작으로 내놓지 않는다).
     순서: 말한 색이 맞는 수 → 맞은 꼬리표 수 → 말하지 않은 색이 적은 것 → 목록 순서."""
     want = tags_for(words)
+    requested_styles = _requested_styles(words)
+    palette_styles = _palette_styles() if requested_styles else {}
     requested_colors = set(want) & set(COLORS)
     scored = []
     for n, p in enumerate(profiles()):
         if p.get("ready_for_preview") is False:
             continue
+        matched_styles = [axis for axis in requested_styles if axis in palette_styles.get(p.get("palette_id"), set())]
+        if requested_styles and not matched_styles:
+            continue
         matched = [t for t in want if t in p["tags"]]
         if requested_colors and not requested_colors.intersection(matched):
             continue  # 해당 색이 없으면 분위기만 맞는 다른 색으로 채우지 않는다
-        if matched:
+        if matched or matched_styles:
             color = sum(t in COLORS for t in matched)
             extra = sum(t in COLORS and t not in want for t in p["tags"])
-            scored.append(((-color, -len(matched), extra, n), p, matched))
+            scored.append(((-len(matched_styles), -color, -len(matched), extra, n), p, matched, matched_styles))
     out, seen = [], set()
-    for _, p, matched in sorted(scored, key=lambda x: x[0]):
+    for _, p, matched, matched_styles in sorted(scored, key=lambda x: x[0]):
         g = groups(p)
         if _look(g) in seen:
             continue
         seen.add(_look(g))
         label = p.get("label") or kitchen_palette.get(p["palette_id"])["label"]
         out.append({"profile_id": p["profile_id"], "label": label, "palette_id": p.get("palette_id"), "tags": list(p["tags"]),
-                    "matched": matched, "groups": g})
+                    "matched": list(dict.fromkeys([*matched, *matched_styles])), "groups": g,
+                    **({"matched_styles": [{"id": axis, "label": styles.STYLES[axis]["label"]} for axis in matched_styles]}
+                       if matched_styles else {})})
         if len(out) == limit:
             break
     return out

@@ -21,8 +21,8 @@ def test_appliances_said_before_the_space_are_kept_as_categories():
     assert out["ask"]["key"] == "scope"  # 공간부터 묻는다 (가전은 기억해 둔다)
 
 
-def test_only_builtin_kitchen_categories_are_taken():
-    assert read_design_turn("세탁기랑 인덕션")["patch"]["categories"] == ["cooktop"]
+def test_all_catalog_categories_are_available_without_claiming_auto_layout():
+    assert read_design_turn("세탁기랑 인덕션")["patch"]["categories"] == ["washer", "cooktop"]
 
 
 def test_construction_scope_never_assumes_moving_utilities():

@@ -1,3 +1,4 @@
+import { needsSummary } from "./catalogconversation.js";
 // 화면: 우리 집 가상 리모델링 (제품 배치, 색·재질, 살아 보기)
 import { ringRadius } from "./rotring.js";
 import { $app, cleanup, LABEL, SOFT_FIT_NOTES, shownVerdict, CLEARANCE_OPEN, clearanceOpen, PURPOSE, USE, CATEGORY, CATEGORY_GROUP, DIM, OBJ, NOTE, esc, safeHex, safeHref, mm, api, apiUrl, post, put, toast, guard,
@@ -1674,6 +1675,7 @@ export async function customer(pid) {
     load: () => { try { return JSON.parse(localStorage.getItem(DRAFT_KEY) || "null"); } catch { return null; } },
     save: (d) => { try { localStorage.setItem(DRAFT_KEY, JSON.stringify(d)); } catch { /* 저장 공간이 없으면 이번 화면에서만 */ } },
     info: (s) => prodOf(s) || null,
+    photo: (s) => familyOf(s)?.variants.find((v) => v.sku === s)?.photo_url || null,
     thumb: (s) => familyOf(s)?.variants.find((v) => v.sku === s)?.thumb || null,
     previous: () => [...currentAppliances().skus], // 예전에 '설계에 담기'로 저장한 선택: 놓은 가전이 아니라 '이전 선택'으로만 보인다
   };
@@ -1734,8 +1736,9 @@ export async function customer(pid) {
       markWall: (wid) => { const w = wid && room.walls.find((q) => q.wall_id === wid); viewer.markWall(w ? { start: w.start, end: w.end } : null); },
       markKitchenArea: (polygon) => viewer.markKitchenArea(polygon),
       // 배치안에 넣을 가전 고르기: 빌트인·빌트인 핏, 판매 중, 치수 있는 모델 (색은 카탈로그 cmf 값 그대로)
-      planProducts: (cats) => catalog.filter((p) => cats.includes(p.category) && ["built_in", "built_in_look"].includes(p.install_type) && p.sale_status !== "discontinued" && p.product_dims_mm?.w)
-        .map((p) => ({ sku: p.sku, name: p.name, category: p.category, color: (p.cmf_options || []).map((c) => c.color).filter(Boolean).join(" / ") || null })),
+      planProducts: (cats) => catalog.filter((p) => (!cats||cats.includes(p.category)) && (opts.hauni||["built_in", "built_in_look"].includes(p.install_type) && p.sale_status !== "discontinued" && p.product_dims_mm?.w))
+        .map((p) => ({ ...p, category_label:p.category_label||CATEGORY[p.category]||p.category, color: (p.cmf_options || []).map((c) => c.color).filter(Boolean).join(" / ") || null })),
+      categoryLabel:c=>catalog.find(p=>p.category===c)?.category_label||CATEGORY[c]||c,
       look: (xz) => viewer.lookAt(xz),
       // 고른 가전 상태: 모델을 불러온 뒤 화면에 실제로 그렸으면 ok, 못 불러오면 fail(치수 상자), 아직이면 loading
       modelShown: (sku) => modelReady(sku).then((ok) => (!ok ? "fail" : new Promise((res) => {
@@ -5627,15 +5630,16 @@ export async function customer(pid) {
   function syncHauniPrompt(){
     const summary=runEd?.designSummary?.(),root=document.getElementById('botLog');if(!root)return;
     const welcome=document.getElementById('botWelcome');if(welcome)welcome.hidden=!!summary;
-    const designWelcome=document.getElementById('botDesignWelcome');if(designWelcome)designWelcome.hidden=!summary;
+    const continued=!!(summary?.needs||summary?.skus?.length||summary?.existing||summary?.scope==='wall');
+    const designWelcome=document.getElementById('botDesignWelcome');if(designWelcome)designWelcome.hidden=!summary||continued;
     const quick=document.getElementById('botEx');if(quick)quick.hidden=!!summary?.area_first;
     let panel=document.getElementById('hdRegionPrompt');
     // 영역을 고르기 전에는 판의 1단계가 같은 것을 묻는다: 대화에 같은 질문 카드를 또 띄우지 않는다
-    if(!summary?.area_first||!summary.zone_id){panel?.remove();if(summary?.area_first)botIn.placeholder='예) 주방은 밝게, 냉장고는 지금 자리에';return;}
+    if(!summary||summary.area_first&&!summary.zone_id){panel?.remove();if(summary?.area_first)botIn.placeholder='예) 주방은 밝게, 냉장고는 지금 자리에';return;}
     if(!panel){panel=document.createElement('section');panel.id='hdRegionPrompt';panel.className='hd-region-prompt';if(designWelcome)designWelcome.after(panel);else root.prepend(panel);}
-    const selected=!!summary.zone_id,question=areaChatQuestion(summary),selection=summary.zone_purpose==='kitchen'&&!summary.no_appliances&&['recommend','manual'].includes(summary.appliance_mode);
+    const selected=!!summary.zone_id||summary.scope==='wall',question=summary.scope==='wall'?'벽 한 면 설계를 이어서 볼까요?':areaChatQuestion(summary),selection=!summary.no_appliances&&['recommend','manual'].includes(summary.appliance_mode);
     const zs=summary.zones||[],counts=new Map(),options=areaChatChoices(summary);
-    panel.innerHTML=`<b>${selected&&!selection?`${esc(zoneName({name:summary.zone_name,purpose:summary.zone_purpose}))} · `:''}${esc(question)}</b>${selected?`${summary.zone_purpose==='kitchen'&&summary.skus?.length?`<p class="hint-sm" data-hd-chat-picked>${[...new Set(summary.skus)].map(s=>`${esc(nameOf(s))} ${summary.skus.filter(x=>x===s).length}대`).join(' · ')}</p>`:'<p class="hint-sm">왼쪽 내 설계와 같은 영역을 편집해요.</p>'}<div class="chips">${options.map((o,i)=>`<button type="button" class="chip" data-chat-intent="${i}">${esc(o.label)}</button>`).join('')}</div>`:`<div class="chips">${zs.map(z=>{const key=zoneName(z),n=(counts.get(key)||0)+1;counts.set(key,n);return `<button type="button" class="chip" data-chat-zone="${esc(z.zone_id)}">${esc(key)}${zs.filter(x=>zoneName(x)===key).length>1?` ${n}`:''}</button>`;}).join('')||'<button type="button" class="chip" data-chat-mark-area>영역 표시하기</button>'}</div>`}`;
+    panel.innerHTML=`${continued?`<p class="hint-sm" data-hd-resume-summary>${esc(needsSummary(summary.needs))}${summary.skus?.length?` · 담은 가전 ${summary.skus.length}대 (${esc([...new Set(summary.skus)].join(' · '))})`:''}</p>`:''}<b>${selected&&!selection?`${esc(zoneName({name:summary.zone_name,purpose:summary.zone_purpose}))} · `:''}${esc(question)}</b>${selected?`${summary.zone_purpose==='kitchen'&&summary.skus?.length?`<p class="hint-sm" data-hd-chat-picked>${[...new Set(summary.skus)].map(s=>`${esc(nameOf(s))} ${summary.skus.filter(x=>x===s).length}대`).join(' · ')}</p>`:'<p class="hint-sm">왼쪽 내 설계와 같은 영역을 편집해요.</p>'}<div class="chips">${options.map((o,i)=>`<button type="button" class="chip" data-chat-intent="${i}">${esc(o.label)}</button>`).join('')}</div>`:`<div class="chips">${zs.map(z=>{const key=zoneName(z),n=(counts.get(key)||0)+1;counts.set(key,n);return `<button type="button" class="chip" data-chat-zone="${esc(z.zone_id)}">${esc(key)}${zs.filter(x=>zoneName(x)===key).length>1?` ${n}`:''}</button>`;}).join('')||'<button type="button" class="chip" data-chat-mark-area>영역 표시하기</button>'}</div>`}`;
     panel.querySelectorAll('[data-chat-zone]').forEach(b=>b.onclick=()=>runEd?.selectZone?.(b.dataset.chatZone));
     panel.querySelectorAll('[data-chat-intent]').forEach(b=>b.onclick=()=>{const option=options[+b.dataset.chatIntent],mode=applianceChoiceMode(option);if(mode)showHauniAppliances(mode);else if(option.action==='finishes'){const detail=document.querySelector('[data-panel-section="area-finishes"]');if(detail){revealPane(detail);detail.open=true;detail.scrollIntoView({block:'nearest'});}}else if(option.action==='browse')runEd?.browseCatalog?.(option.tab);else ask(option.say);});
     panel.querySelector('[data-chat-mark-area]')?.addEventListener('click',()=>{runEd?.cancel();document.getElementById('pinBtn')?.click();});
@@ -5661,14 +5665,15 @@ export async function customer(pid) {
         if (d.type === "design_mode" && !target && (await openHauniDesign())) { target = runEd; rev = runEd.draftRev(); }
         if (!target) { wait.innerHTML = `<p>설계 창이 닫혀 있어 반영하지 않았어요. '하우니와 설계하기'를 다시 열어 주세요.</p>`; return; }
         if (d.home) homeInfo = d.home; // 대화에서 읽은 가구원 수는 서버가 집 정보에 저장했다. 왼쪽 추천 기준도 같은 값으로
-        const r = target.applyPatch(d.patch || {}, rev,ed?sentRegion:undefined) || { kept: [], actions: [] };
+        const r = (target.applyResponse?target.applyResponse(d, rev,ed?sentRegion:undefined):target.applyPatch(d.patch||{}, rev,ed?sentRegion:undefined)) || { kept: [], actions: [] };
         target.asked(d.ask?.key);
         const responseRegion=target.regionToken?.();
         const KEPT = { scope: "공간", skus: "가전", construction: "공사 범위", priority: "먼저 볼 것", finish: "색·마감", budget_krw: "예산", needs: "품목 조건", reset: "처음부터 다시" };
         const kept = [...new Set(r.kept)].map((k) => KEPT[k]).filter(Boolean);
         wait.innerHTML = `<p>${esc(d.message).replace(/\n/g, "<br>")}</p>${kept.length ? `<p class="bot-sub">다만 그 사이 왼쪽에서 바꾼 ${esc(kept.join("·"))}이(가) 먼저라 왼쪽 것을 그대로 뒀어요.</p>` : ""}${d.ask?.choices?.length ? `<div class="chips">${d.ask.choices.map((c, i) => {const zone=(zones||[]).find(z=>z.zone_id===c.zone_id);return `<button type="button" class="chip" data-hd-say="${i}">${esc(zone?designZoneLabel(zone,zones):c.label)}</button>`;}).join("")}</div>` : ""}`;
         wait.querySelectorAll("[data-hd-say]").forEach((b) => (b.onclick = () => { if(runEd!==target||target.regionToken?.()!==responseRegion){toast('영역이 바뀌었어요. 현재 영역에서 다시 골라 주세요');return;}const c=d.ask.choices[+b.dataset.hdSay],mode=applianceChoiceMode(c);if(mode)showHauniAppliances(mode);else if(typeof c.say==='string'){wait.querySelector('.chips')?.remove();ask(c.say);} }));
-        if(r.actions.includes('recommend')||r.actions.includes('manual'))showHauniAppliances(r.actions.includes('manual')?'manual':'recommend');
+        if(r.actions.includes('catalog'))setHauniView('mine');
+        else if(r.actions.includes('recommend')||r.actions.includes('manual'))showHauniAppliances(r.actions.includes('manual')?'manual':'recommend');
       } else if (d.type === "message") {
         wait.innerHTML = `<p>${esc(d.message)}</p>`;
       } else if (d.type === "kitchen") {

@@ -89,7 +89,11 @@ def test_hauni_in_design_mode_returns_a_draft_patch_without_changing_the_home(en
     d = r.json()
     assert d["type"] == "design_draft"
     assert d["patch"]["categories"] == ["dishwasher", "refrigerator"]
-    assert d["ask"]["key"] == "scope" and d["message"]
+    # Catalog exploration no longer needs a wall/scope first; it still does not
+    # expand a saved wall draft or change the home.
+    assert d["ask"]["key"] == "appliance_selection" and d["message"]
+    assert d["catalog_result"]["recommendations"]
+    assert "scope" not in d["patch"]
     assert c.get(f"/api/projects/{pid}").json()["scene_state"] == before
 
     r = c.post(f"/api/projects/{pid}/assist", json={"prompt": "냉장고 추천해 줘", "design": {"scope": "kitchen"}})

@@ -153,19 +153,10 @@ class Catalog:
         raise NotFound(f"카탈로그에 없는 제품: {sku}")
 
     def search(self, category: str | None = None, zone: str | None = None, query: str | None = None,
-               install_type: str | None = None) -> list[Product]:
-        out = self.products
-        if category:
-            out = [p for p in out if p.category == category]
-        if zone:
-            out = [p for p in out if zone in p.zone_fit]
-        if install_type:
-            out = [p for p in out if p.install_type == install_type]
-        if query:
-            q = query.lower()
-            out = [p for p in out if any(q in str(value or "").lower() for value in
-                   (p.name,p.sku,p.category,p.options.get("sales_code"),p.options.get("model_code")))]
-        return out
+               install_type: str | None = None, *, global_model_query: bool = False) -> list[Product]:
+        from .catalog_query import query_products
+        return query_products(self.products, query, category, zone, install_type,
+                              global_model_query=global_model_query)
 
     def families(self) -> list[dict]:
         """같은 모델(종류·치수·도면 모양이 같음)의 색·재질 다른 SKU를 묶는다."""
@@ -179,12 +170,15 @@ class Catalog:
             self._families = families([p.model_dump() for p in self.products], shapes)
             # 제품 사진: 우리 3D 모델을 Blender로 렌더한 것 (웹 기준 상대 경로, 없으면 None)
             photos = config.ROOT / "apps" / "web" / "img" / "products"
+            from .service_photoreal import _photo_refs
+            official_photos = _photo_refs()  # 실제 제품 사진: 같은 SKU만 연결. 렌더 thumb는 기존 화면용으로 유지.
             for f in self._families:
                 for v in f["variants"]:
                     v["tabletop"] = can_sit(self.get(v["sku"]))  # 식탁·아일랜드 위에 올려 둘 수 있는 가전
                     v["slot"] = slotable(self.get(v["sku"]))  # 하부장·키큰장 칸에 끼워 넣는 빌트인
                     v["mount"] = mount_kind(self.get(v["sku"]))  # 벽에 걸거나(wall) 붙여(flush·builtin) 설치하는 제품
                     v["thumb"] = f"img/products/{v['sku']}.webp" if (photos / f"{v['sku']}.webp").exists() else None
+                    v["photo_url"] = official_photos.get(v["sku"])
         return self._families
 
     def family_of(self, sku: str) -> dict:

@@ -124,15 +124,35 @@ class PlanMixin:
     def _ranked_rows(self,context,walls,needs):
         """요청 품목 순서 → 품목 안 적합도 순 (core/appliance_rank.py). 행은 그룹 순서대로 펼친다."""
         from .appliance_rank import rank_appliances
-        out=rank_appliances(self.catalog.products,context,walls,needs)
+        products = self.catalog.products if needs is not None else [p for p in self.catalog.products if p.on_sale and not p.demo_only]
+        out=rank_appliances(products,context,walls,needs)
         label="인원수 기반 추천" if context["household"].get("minimum_people") else "공간 기준 추천"
-        rows=[{**out["rows"][sku],"label":label,"status":"check"} for g in out["groups"] for sku in g["skus"]]
-        return rows,{"groups":out["groups"],"budget_question":out["budget_question"]}
+        rows=[{**out["rows"][sku],"label":label,"status":out["rows"][sku].get("install", "check")}
+              for g in out["groups"] for sku in g["skus"]]
+        return rows,{k:v for k,v in out.items() if k != "rows"}
 
-    def assembly_recommendations(self,pid,scope="kitchen",zone_id=None,wall_id=None,wall_range_mm=None,before_area=False,space=None,needs=None):
+    def assembly_recommendations(self,pid,scope="kitchen",zone_id=None,wall_id=None,wall_range_mm=None,before_area=False,space=None,needs=None,comparison_people_count=None):
         from .service import Invalid
         from .kitchen_context import planning_context,recommend_space_appliances
         p,room=self.get_project(pid),self.get_room(pid)
+        if needs is not None:
+            # Product exploration is independent of automatic layout support and
+            # the currently visible room. Only explicit dimensions constrain it.
+            # The chosen region supplies context without inventing a house area.
+            from .catalog_query import category_metadata
+            selected = self._zone_model(pid,zone_id).model_dump(mode="json") if zone_id else None
+            context = planning_context(room,p,selected)
+            if comparison_people_count is not None:
+                if type(comparison_people_count) is not int or not 1 <= comparison_people_count <= 12:
+                    raise Invalid("비교할 가구원 수는 1~12명으로 입력해 주세요")
+                context["household"].update(people_count=comparison_people_count, minimum_people=comparison_people_count,
+                    label=f"{comparison_people_count}인 비교", confirmed_count=False, source="hypothetical")
+            rows, extra = self._ranked_rows(context,[],needs)
+            data = {"stage":"catalog_conversation","context":context,"needs":needs,
+                    "products":[self.catalog.get(row["sku"]).model_dump(mode="json") for row in rows]}
+            revision = hashlib.sha256(json.dumps(data,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+            return {"planning_context":context,"recommendations":rows,"revision":revision,
+                    "category_metadata":category_metadata(self.catalog.products),**extra}
         if scope == "space":
             from .kitchen_area import check_zone
             from .service_home import COMPARISON_SPACES

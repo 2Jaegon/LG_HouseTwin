@@ -2530,3 +2530,35 @@ button[aria-busy="true"]::after { content: ""; display: inline-block; width: .85
   .cp-row { grid-template-columns: 1fr; gap: 4px; }
   .cp-sz { justify-items: start; }
 }
+
+/* 하우니 제품 카드는 패널 폭 안에서 사진·모델·가격·추가를 함께 보여 준다. */
+.hd-on .hd-product-card { display:grid;grid-template-columns:80px minmax(0,1fr);align-items:start;gap:10px;padding:12px 0;border:0;border-bottom:1px solid var(--line-soft);border-radius:0; }
+.hd-on .hd-product-photo { width:80px;height:80px;position:relative;display:grid;place-items:center;background:var(--drafting);border:1px solid var(--line-soft);border-radius:8px;overflow:hidden;padding:0; }
+.hd-on .hd-product-photo span { font-size:11px;line-height:1.35;color:var(--graphite);text-align:center;padding:6px; }
+.hd-on .hd-product-photo img { position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:5px;box-sizing:border-box; }
+.hd-on .hd-product-photo img[hidden] { display:none; }
+.hd-on .hd-product-info { min-width:0;display:grid;gap:4px;overflow-wrap:anywhere; }
+.hd-on .hd-product-name { min-width:0;width:100%;white-space:normal;text-align:left;justify-content:flex-start;line-height:1.4;border:0;border-radius:0;background:none;padding:0;font:inherit;font-weight:600;cursor:pointer;overflow-wrap:anywhere; }
+.hd-on .hd-product-name:hover { text-decoration:underline; }
+.hd-on .hd-product-name:focus-visible { outline:2px solid var(--accent,#a50034);outline-offset:3px; }
+.hd-on .hd-product-info .hd-product-specs { color:var(--ink,#222);font-weight:600; }
+.hd-on .hd-product-info .primary { width:max-content;max-width:100%;margin-top:3px;white-space:normal; }
+.hd-on .hd-product-price { white-space:nowrap; }
+.hd-on .hd-product-card button { scroll-margin-top:180px;scroll-margin-bottom:16px; }
+.hd-on .hd-model-list { max-height:none;overflow:visible; }
+.hd-on .hd-comparison { padding:10px;border:1px solid var(--accent,#a50034);border-radius:10px;margin-bottom:10px; }
+.hd-on .hd-comparison button { margin:4px 4px 0 0; }
+.hd-on .hd-needs-controls { margin:8px 0; }
+.hd-on .hd-needs-controls label { display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,130px);gap:8px;align-items:center;margin:6px 0; }
+.hd-on .hd-needs-controls input,.hd-on .hd-needs-controls select { width:100%;min-width:0; }
+@media(max-width:480px){.hd-on .hd-product-card{grid-template-columns:76px minmax(0,1fr);gap:8px}.hd-on .hd-product-photo{width:76px;height:76px}}
+.hd-on .hd-catalog-tools { position:sticky;top:60px;z-index:3;background:var(--sheet,#fff);padding:8px 0;display:grid;gap:8px; }
+.hd-on .hd-catalog-tools summary { cursor:pointer;font-weight:600;min-height:32px;line-height:32px; }
+.hd-on .hd-catalog-tools summary small { float:right;font-weight:400; }
+.hd-on .hd-catalog-tools .re-chips { margin-top:8px; }
+.hd-on .hd-catalog-tools .pfl-q { margin:0;width:100%;min-width:0;box-sizing:border-box; }
+.hd-on .hd-detail-img { position:relative;height:260px;background:#fff; }
+.hd-on .hd-detail-img img { position:absolute;inset:0;width:100%;height:100%;padding:10px;box-sizing:border-box;object-fit:contain;background:#fff; }
+.hd-on .hd-detail-img img[hidden] { display:none; }
+/* 대표 카드로 이동할 때 고정된 설계 패널 머리와 간격을 둔다. */
+.hd-on .run-ed [data-hd-top] { scroll-margin-top:80px; }
