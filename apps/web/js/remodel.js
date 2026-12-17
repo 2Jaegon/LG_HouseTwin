@@ -246,6 +246,7 @@ export async function customer(pid) {
             <div class="keys-head"><b>도면·실측 <span class="muted">선택</span></b><button class="ghost small" id="extraClose">닫기</button></div>
             <p class="hint-sm">스캔만으로도 판정해요. 도면이나 잰 값이 있으면 더 정확해져요.</p>
             <h3>도면</h3><div id="fpBox"></div>
+            <section id="planBuiltinReviews" aria-label="붙박이장 확인사항" hidden></section>
             <h3 class="gap">벽 길이 재기</h3>
             <p class="hint-sm">벽 하나만 바닥 쪽을 줄자로 재서 넣으면, 스캔과의 오차율로 다른 벽도 모두 바로잡아요.</p>
             <button class="small" id="measureGo">잴 벽 고르기</button>
@@ -1799,7 +1800,7 @@ export async function customer(pid) {
   // 방·영역마다 벽지·바닥: 영역을 그렸으면 영역, 아니면 벽으로 닫힌 칸(GET /rooms). paintRoom = 지금 칠할 곳 id (null이면 집 전체)
   let ROOMS = { rooms: [], sides: {} }, paintRoom = null;
   const PL = () => paintPlaces(ROOMS, zones || []);
-  const objName = (o) => (o.category === "sink" && ROOMS.bath_sinks?.includes(o.object_id) ? "세면대" : OBJ[o.category]); // 욕실 개수대는 세면대
+  const objName = (o) => o.plan_builtin?.label || (o.category === "sink" && ROOMS.bath_sinks?.includes(o.object_id) ? "세면대" : OBJ[o.category]); // 욕실 개수대는 세면대
   const roomFin = () => project?.scene_state.room_finishes || {};
   const roomFloor = () => project?.scene_state.room_floors || {};
   const finishSet = () => {
@@ -4618,6 +4619,16 @@ export async function customer(pid) {
       if (cur && altKey(cur) === altShown.key) showAlternatives(document.getElementById("insp"), cur, altShown.data);
     });
   };
+  const renderPlanBuiltinReviews = () => {
+    const reviews = room.plan_builtin_reviews || [], box = document.getElementById("planBuiltinReviews");
+    if (!box) return;
+    box.hidden = !reviews.length;
+    box.innerHTML = reviews.length ? `<h3>붙박이장 확인사항</h3><ul>${reviews.map(r => `<li>${esc(r.message)}</li>`).join("")}</ul>` : "";
+    for (const id of ["extraBtn", "extraBtn2"]) {
+      const btn = document.getElementById(id);
+      if (btn) btn.textContent = `도면·실측${reviews.length ? ` · 확인 ${reviews.length}` : ""}`;
+    }
+  };
   const renderInspector = () => {
     laundryPanel?.dispose();laundryPanel=null;
     studio.classList.remove("cab-sel"); // 맞춤장 패널을 띄웠을 때만 다시 붙인다
@@ -4632,10 +4643,11 @@ export async function customer(pid) {
     const sel0 = selPl && project.scene_state.placements.find((q) => q.placement_id === selPl);
     // 지예: 가구·가벽을 골라도 오른쪽은 그대로. 조절은 3D 위 메뉴에서만 (이동·회전·크기·복사·삭제)
     const x = sel0 && !isDecor(sel0.sku) ? sel0 : null;
+    const builtinSelected = !!(selObj && room.objects.find(o => o.object_id === selObj)?.plan_builtin);
     studio.classList.toggle('laundry-sel',!!x&&['washer','dryer','washer_dryer','wash_tower'].includes(prodOf(x.sku)?.category));
     // 넓은 화면은 오른쪽 패널이 없어서, 불가·조건부 제품을 고르면 대안 추천 칸만 카드로 띄운다
     // 실측 대상(실측 필요·구매 보류)도 같은 카드: 단계 한 줄과 잴 값 칸이 보여야 한다 (installflow.js)
-    studio.classList.toggle("alt-sel", !!x && (wantsAlternatives(x) || ["measure", "final_hold"].includes(x.measure?.stage)));
+    studio.classList.toggle("alt-sel", builtinSelected || (!!x && (wantsAlternatives(x) || ["measure", "final_hold"].includes(x.measure?.stage))));
     studio.classList.toggle("wall-sel", !!(wallMove && !x && !selObj)); // 넓은 화면엔 오른쪽 패널이 없어 확장 카드를 3D 오른쪽에 띄운다
     renderAct(); // 카드 클래스를 정한 뒤에 메뉴 자리를 잡는다 (카드 밑에 깔리지 않게)
     document.getElementById("plBox").hidden = !!(x || selObj || wallMove);
@@ -4697,15 +4709,19 @@ export async function customer(pid) {
     if (o) {
       const gone = (project.scene_state.hidden_objects || []).includes(o.object_id);
       const pose = (project.scene_state.object_poses || {})[o.object_id], moved = !!pose;
-      box.innerHTML = `<div class="verdict-strip v-object"><span>스캔된 가구</span><em>${esc(o.object_id)}${pose?.size_m ? " · 크기 바꿈" : moved ? " · 옮김" : ""}</em></div>
+      const builtin = o.plan_builtin, fields = { height_mm: "높이", depth_mm: "깊이", width_mm: "폭", height_m: "높이", depth_m: "깊이", width_m: "폭", height: "높이", depth: "깊이", width: "폭", door_count: "문짝 수" };
+      const estimated = (builtin?.estimated_fields || []).map(k => fields[k] || k);
+      const basis = builtin ? `<p class="hint-sm">도면에서 만든 붙박이장 · 문 ${Number(builtin.door_count) || 1}짝${estimated.length ? `<br>${esc(estimated.join("·"))}은 추정값입니다. 실제 치수를 확인해 주세요.` : ""}</p>` : "";
+      box.innerHTML = `<div class="verdict-strip v-object"><span>${builtin ? "도면에서 만든 가구" : "스캔된 가구"}</span><em>${esc(o.object_id)}${pose?.size_m ? " · 크기 바꿈" : moved ? " · 옮김" : ""}</em></div>
         <h2 class="insp-name">${esc(objName(o) || o.category)}</h2>
         <p class="insp-meta">${o.bbox_m.w.toFixed(2)} × ${o.bbox_m.d.toFixed(2)} m · 높이 ${o.bbox_m.h.toFixed(2)} m</p>
         <div class="tool-row">${gone ? "" : `<button class="small ghost" id="orl" title="왼쪽으로 45° (Shift+R)">⟲ 45°</button><button class="small ghost" id="orr" title="오른쪽으로 45° (R)">⟳ 45°</button>`}
           ${moved ? `<button class="small ghost" id="oreset" title="스캔한 자리·크기로">원래대로</button>` : ""}<span class="spacer"></span><button class="small danger" id="hide" title="Delete">${gone ? "되돌리기" : "치우기"}</button></div>
-        <p class="hint-sm">끌거나 '이동'을 눌러 옮겨요. 크기는 '크기 조절'이나 끝 손잡이로 바꿔요. 바꾼 가구는 판정·동선에도 반영되고, 원래 스캔은 그대로 남습니다.</p>`;
+        ${basis}<p class="hint-sm">끌거나 '이동'을 눌러 옮겨요. 크기는 '크기 조절'이나 끝 손잡이로 바꿔요. 바꾼 가구는 판정·동선에도 반영되고, 원래 ${builtin ? "도면" : "스캔"}은 그대로 남습니다.</p>`;
       box.querySelector("#hide").onclick = guard(async () => {
         viewer.cancelHold(); setHint();
         await put(`/api/projects/${pid}/objects/${o.object_id}/hidden`, { hidden: !gone });
+        remember({ kind: gone ? "objHide" : "objShow", id: o.object_id });
         if (!gone) selObj = null;
         await refresh(true);
       });
@@ -5461,6 +5477,7 @@ export async function customer(pid) {
   const draw = () => {
     syncOutlines();
     if (!project || !room) return; // 집을 다 받기 전에 3D를 누른 경우
+    renderPlanBuiltinReviews();
     pv = planView(svg, room, { selectedWall: wallMove?.id || undefined, zones: [], placements: project.scene_state.placements, hidden: project.scene_state.hidden_objects, hiddenOpenings: project.scene_state.hidden_openings,
       selectedPl: selPl, selectedMany: multi.size >= 2 ? [...multi] : [], selectedObj: selObj, overlay: overlay + diningHintSvg(project.scene_state.kitchen_assembly?.dining_reservation), viewDeg: viewTurnDeg(project, room), edgePx: dims?.available ? DIM_EDGE_PX : undefined, northDeg: simOn("daylight") ? project.site?.north_deg ?? 0 : null, hoodCandidates: hoodCands(), pins: homeInfo?.pins });
     svg.classList.toggle("wall-pick", !!(wallMove || wallPicking)); // 벽 고르기: 문짝·여는 호를 눌러도 그 문의 벽 (style.css)
