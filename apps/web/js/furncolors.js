@@ -109,6 +109,7 @@ const RUN_LOOKS = new Set(["basecab", "storage", "tallcab", "wardrobe", "sink"])
 export function runOf(objects, id, ceilingM = 0) {
   const first = objects.find((o) => o.object_id === id);
   if (!first) return [];
+  if (first.plan_builtin) return [first.object_id];
   const look = (o) => lookOfObject(o, ceilingM);
   if (!RUN_LOOKS.has(look(first))) return [first.object_id];
   const touch = (a, b) => Math.hypot(a.position[0] - b.position[0], a.position[2] - b.position[2])
@@ -116,7 +117,7 @@ export function runOf(objects, id, ceilingM = 0) {
   const run = [first];
   for (let i = 0; i < run.length; i++)
     for (const o of objects)
-      if (!run.includes(o) && look(o) === look(first) && touch(run[i], o)) run.push(o);
+      if (!o.plan_builtin && !run.includes(o) && look(o) === look(first) && touch(run[i], o)) run.push(o);
   return run.map((o) => o.object_id);
 }
 
@@ -131,10 +132,10 @@ export function lookOf(category, heightM, at = {}) {
   return at.ceiling && base + heightM >= at.ceiling - FULL_GAP_M ? flat : "storage";
 }
 /** 스캔 가구 하나가 그려지는 모델 이름. ceilingM = 천장 높이 (ceilingOf) */
-export const lookOfObject = (o, ceilingM = 0, bathSinks = []) => (o.category === "sink" && bathSinks.includes(o.object_id) ? "basin"
+export const lookOfObject = (o, ceilingM = 0, bathSinks = []) => (o.plan_builtin ? "storage" : o.category === "sink" && bathSinks.includes(o.object_id) ? "basin"
   : lookOf(o.category, o.bbox_m.h, { base: o.position[1] - o.bbox_m.h / 2, ceiling: ceilingM, width: o.bbox_m.w }));
 /** 개수대마다 그릴 모양: 욕실 안(서버 rooms의 bath_sinks)이면 세면대(basin), 아니면 싱크대. {object_id: 모양} */
 export const objectLooks = (objects, bathSinks = []) =>
-  Object.fromEntries((objects || []).filter((o) => o.category === "sink").map((o) => [o.object_id, bathSinks.includes(o.object_id) ? "basin" : "sink"]));
+  Object.fromEntries((objects || []).filter((o) => o.plan_builtin || o.category === "sink").map((o) => [o.object_id, o.plan_builtin ? "storage" : bathSinks.includes(o.object_id) ? "basin" : "sink"]));
 /** 천장 높이: 가장 높은 벽 (스캔 집은 천장까지 선 벽이 모두 이 높이다) */
 export const ceilingOf = (room) => Math.max(0, ...(room?.walls || []).map((w) => w.measured?.height_m || w.scanned?.height_m || 0));

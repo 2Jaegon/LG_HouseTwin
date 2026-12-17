@@ -149,28 +149,28 @@ def test_unnamed_closet_next_to_the_stair_core_is_not_taken_for_the_lobby():
     assert 5.0 in xs  # 붙박이장 바깥 벽이 남는다
 
 
-def test_closet_unit_is_split_by_door_pairs_and_its_front_stays_one_opening():
-    """붙박이장 문 8짝: 수납장을 한 덩이(3.4 m에 문 두 짝)로 두지 않고 두 짝마다 한 칸(수납장 모델이 문 두 짝).
-    문 자리는 트인 곳 하나 그대로 (도면도 문짝 줄만 긋고 여는 호는 없다)"""
+def test_closet_is_one_object_with_eight_door_leaves_and_one_front():
+    """새 도면은 장 하나가 독립 객체 하나이고 문 8짝을 메타데이터로 보존한다."""
     room = room_from_plan(PlanRead(readable=True, scale_from="dimensions", walls=CW, exact=True,
                                    openings=[PlanOpening(type="sliding_door", wall=4, offset_mm=300, width_mm=3400, closet=True, leaves=8)],
                                    symbols=[PlanSymbol(kind="closet", x1=4110, y1=300, x2=4900, y2=3700)],
                                    spaces=[PlanSpace(names=["침실"], x_mm=2000, y_mm=2000)]))
     assert [(o.type, o.width_m, o.hinge) for o in room.openings] == [("opening", 3.4, None)]
     units = sorted((o for o in room.objects if o.category == "storage"), key=lambda o: o.position[2])
-    assert len(units) == 4 and all(abs(u.bbox_m.w - 0.85) < 0.002 for u in units)
-    assert [round(u.position[2], 3) for u in units] == [0.725, 1.575, 2.425, 3.275]
+    assert len(units) == 1 and units[0].bbox_m.w == 3.4
+    assert [round(u.position[2], 3) for u in units] == [2.0]
     assert all(abs(u.position[0] - 4.505) < 0.02 and u.yaw_rad == units[0].yaw_rad for u in units)
-    assert len({o.object_id for o in units}) == 4
+    assert units[0].plan_builtin.door_count == 8
 
 
-def test_closet_with_an_odd_door_count_ends_with_a_single_door_unit():
+def test_closet_with_an_odd_door_count_keeps_one_object_and_all_leaves():
     room = room_from_plan(PlanRead(readable=True, scale_from="dimensions", walls=CW, exact=True,
                                    openings=[PlanOpening(type="sliding_door", wall=4, offset_mm=300, width_mm=3000, closet=True, leaves=5)],
                                    symbols=[PlanSymbol(kind="closet", x1=4110, y1=300, x2=4900, y2=3300)],
                                    spaces=[PlanSpace(names=["침실"], x_mm=2000, y_mm=2000)]))
     widths = sorted(round(o.bbox_m.w, 3) for o in room.objects if o.category == "storage")
-    assert widths == [0.6, 1.2, 1.2]
+    assert widths == [3.0]
+    assert room.objects[0].plan_builtin.door_count == 5
 
 
 NICHE = CW + [PlanWall(x1=4060, y1=1000, x2=5000, y2=1000, exterior=False), PlanWall(x1=4060, y1=3000, x2=5000, y2=3000, exterior=False)]
@@ -201,7 +201,9 @@ def test_closets_back_to_back_each_keep_their_own_unit():
                                             PlanSymbol(kind="closet", x1=3250, y1=1150, x2=4010, y2=2850)],
                                    spaces=[PlanSpace(names=["복도"], x_mm=2000, y_mm=2000)]))
     units = [o for o in room.objects if o.category == "storage"]
-    assert sorted((round(u.position[0], 2), u.bbox_m.w) for u in units) == [(3.63, 0.85), (3.63, 0.85), (4.43, 0.85), (4.43, 0.85)]
+    assert sorted((round(u.position[0], 2), u.bbox_m.w) for u in units) == [(3.63, 1.7), (4.43, 1.7)]
+    assert len({u.plan_builtin.source_id for u in units}) == 2
+    assert all(u.plan_builtin.door_count == 4 for u in units)
 
 
 # ---- 수납장 상자는 3D에 선 벽 면과 문 자리에서 만든다 (그림에서 읽은 상자는 벽 두께·자리가 3D와 다르다) ----
@@ -232,12 +234,13 @@ def test_closet_unit_stands_behind_its_door_opening_even_when_the_drawn_box_is_o
     assert abs(unit.position[2] - 2.0) < 0.001 and unit.bbox_m.w == 1.7
 
 
-def test_split_closet_units_fill_the_door_opening_and_reach_the_back_wall():
-    """문 8짝 수납장(네 칸)도 같다: 읽은 상자가 옆으로 42 mm, 뒤로 22 mm 어긋나도 네 칸이 문 자리를 채우고 등은 뒤 벽 면"""
+def test_whole_closet_fills_the_front_and_reaches_the_back_wall():
+    """읽은 상자가 어긋나도 장 전체 폭과 뒤 벽면을 보존하고 문 8짝은 별도로 기록한다."""
     room = room_from_plan(PlanRead(readable=True, scale_from="dimensions", walls=CW, exact=True,
                                    openings=[PlanOpening(type="sliding_door", wall=4, offset_mm=300, width_mm=3400, closet=True, leaves=8)],
                                    symbols=[PlanSymbol(kind="closet", x1=4110, y1=342, x2=4878, y2=3742)],
                                    spaces=[PlanSpace(names=["침실"], x_mm=2000, y_mm=2000)]))
     units = sorted((o for o in room.objects if o.category == "storage"), key=lambda o: o.position[2])
-    assert [round(u.position[2], 3) for u in units] == [0.725, 1.575, 2.425, 3.275]
-    assert all(_gaps(room, u) == (0.0, 0.0) and abs(u.bbox_m.w - 0.85) < 0.002 for u in units)
+    assert [round(u.position[2], 3) for u in units] == [2.0]
+    assert all(_gaps(room, u) == (0.0, 0.0) and abs(u.bbox_m.w - 3.4) < 0.002 for u in units)
+    assert units[0].plan_builtin.door_count == 8
