@@ -207,3 +207,8 @@
 .hp-tools .hp-hand { justify-content: center; width: 40px; height: 36px; padding: 0; }
 .hp-tools .hp-hand .ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .hp-znew { margin: -6px 0 16px; }
+/* 영역·설비 창을 바로 열고 영역을 채우는 동안 (지예 12-17): 흰 빈 판 대신 창 안 한 줄, 도구는 잠깐 잠금 */
+.hp-wait :is(.hp-tools, .hp-stage) { opacity: .45; pointer-events: none; }
+.hp-loading { display: flex; align-items: center; gap: 10px; margin: 8px 0; color: var(--graphite); font-size: 14px; }
+.hp-spin { flex: none; width: 16px; height: 16px; border: 2px solid var(--line); border-top-color: var(--lg); border-radius: 50%; animation: render-spin .8s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .hp-spin { animation: none; } }
