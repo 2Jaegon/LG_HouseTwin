@@ -4806,7 +4806,8 @@ export async function customer(pid) {
         const r = await post(`/api/projects/${pid}/cabinets/${x.placement_id}/beside`, { kind, side });
         remember({ kind: "remove", id: r.placement.placement_id }); // 지우면 세트에서도 빠진다
         selPl = r.placement.placement_id;
-      }, `${cabKind(kind)?.label || "장"}을 ${side < 0 ? "왼쪽" : "오른쪽"}에 붙였어요. 한 세트로 같이 움직여요`),
+        if (cabKind(kind)?.host) cabPage = "product"; // 빈 가전 장은 바로 넣을 제품 고르기로
+      }, `${cabKind(kind)?.label || "장"}을 ${side < 0 ? "왼쪽" : "오른쪽"}에 붙였어요. ${cabKind(kind)?.host ? "넣을 제품을 골라 주세요" : "한 세트로 같이 움직여요"}`),
     });
     // 벽면 세트 장이면 세트 편집으로, 아일랜드면 서랍을 연 통로를 같이 보여 준다
     const run = x.cab.run && (project.scene_state.cab_runs || []).find((r) => r.run_id === x.cab.run.id);
