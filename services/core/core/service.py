@@ -49,6 +49,7 @@ from recommender.cabinet import KINDS as CAB_KINDS
 from recommender.cabinet import cavity_floor_mm, envelope_mm as cab_envelope_mm
 from .models import MeasuredDims, Product, Room, Zone
 from .progress import Progress
+from .zone_square import square_zone
 from .service_addons import AddonMixin
 from .service_alternatives import AlternativesMixin
 from .service_assembly import AssemblyMixin
@@ -78,6 +79,7 @@ from .service_photoreal import PhotorealMixin
 from .service_runs import RunMixin, app_out
 from .service_walls import WallMixin, unpaint_built_walls
 from .service_sites import SiteMixin
+from .service_target import TargetMixin
 from .service_visits import VisitMixin
 from .store import Store
 
@@ -192,7 +194,7 @@ PLAN_SCALE_OK = (0.9, 1.1)  # 치수가 적힌 도면: 스캔을 이 배율 밖�
 
 class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin, CatalogPlacementMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin, GroupMixin, SelectionMixin, KitchenMixin,
               AssemblyMixin, LayoutMixin, PlanMixin, AreaMixin, AsmEditMixin, ReferenceMixin, HomeMixin, WallMixin, VisitMixin,
-              AlternativesMixin, SiteMixin):
+              AlternativesMixin, SiteMixin, TargetMixin):
     def __init__(self, storage: Path | None = None, catalog: Catalog | None = None, fit_cfg: FitConfig | None = None,
                  stylist=None, product_reader=None, benefit_client: LgbClient | None = None):
         self.root = Path(storage or config.storage_dir())
@@ -305,14 +307,20 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         d = self.pdir(pid)
         (d / "scan").mkdir(parents=True, exist_ok=True)
         ext = Path(filename).suffix.lower() or ".usdz"
-        if ext not in (".usdz", ".usda", ".usdc", ".usd"):
-            raise Invalid("USDZ(USD) 파일만 업로드할 수 있습니다")
+        if ext not in (".usdz", ".usda", ".usdc", ".usd", ".zip"):
+            shutil.rmtree(d, ignore_errors=True)
+            raise Invalid("USDZ(USD) 파일이나 전용 앱 스캔 묶음(zip)만 업로드할 수 있습니다")
         usdz = d / "scan" / f"room{ext}"
         usdz.write_bytes(data)
         stage = on_stage or (lambda _: None)
         stage("convert")
         try:
-            if ext == ".usdz":
+            if ext == ".zip":  # 전용 앱 묶음: room.usdz·points.ply·objects.json을 꺼내 같이 쓴다 (worker/scanpack.py)
+                from worker.scanpack import unpack
+
+                pack, usdz = usdz, unpack(usdz, d / "scan")
+                pack.unlink()
+            if usdz.suffix == ".usdz":
                 _validate_usdz_zip(usdz)
             room = process_scan(usdz, d / "scan")
         except Exception as e:
@@ -321,7 +329,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         if not room.walls:
             shutil.rmtree(d, ignore_errors=True)
             raise Invalid(SCAN_NO_WALLS)
-        scan = {"source": "ugscan_roomplan_usdz", "usdz": str(usdz.relative_to(self.root)),
+        scan = {"source": "roomscan_package" if ext == ".zip" else "ugscan_roomplan_usdz", "usdz": str(usdz.relative_to(self.root)),
                 "room_json": str((d / "scan" / "room.json").relative_to(self.root)), "scanned_by": scanned_by}
         self.db.put("project", pid, self._new_project(pid, name, scan, user, request_id, req=req))
         tech = user["user_id"] if user and user.get("role") == "technician" and is_approved_tech(user) else None
@@ -1435,6 +1443,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
                     name: str | None = None, replace_overlap: bool = False) -> dict:
         p = self.get_project(pid)
         room = self.get_room(pid)
+        polygon_m = square_zone(polygon_m, room.walls)  # 벽 방향에서 조금 어긋난 모서리는 직각으로 (core.zone_square)
         self._check_new_zone(room, purpose, polygon_m, wall_ids)
         zid = self.db.next_id("z")
         body = self._new_zone_body(p, room, zid, purpose, polygon_m, wall_ids, name)
@@ -1823,6 +1832,8 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
 
     def update_zone(self, pid: str, zid: str, replace_overlap: bool = False, **fields) -> dict:
         z = dict(self.get_zone(pid, zid))
+        if fields.get("polygon_m") is not None:
+            fields["polygon_m"] = square_zone(fields["polygon_m"], self.get_room(pid).walls)
         for k in ("purpose", "polygon_m", "wall_ids", "name"):
             if fields.get(k) is not None:
                 z[k] = fields[k]

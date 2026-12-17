@@ -1,0 +1,128 @@
+"""집 안 요소의 해시번호(core/objhash)와 하우니 '#번호' 고치기.
+
+- elements: 놓은 제품·장·꾸미기 가구, 스캔 가구, 문·창, 벽, 영역, 조명, 커튼, 세트, 가진 가전마다 번호.
+- '#번호 + 말': 번호를 실제 id로 풀어 그 대상만 고친다. 놓은 것은 지우기·옮기기·돌리기, 스캔 가구는 치우기·옮기기·돌리기.
+  나머지(벽·문·창·영역 등)는 무엇인지만 알려 준다 (말로 고치기는 그 화면에서).
+- 놓은 것을 바꾸면 되돌리기 목록(asm_history)에 쌓아 한 번에 되돌린다.
+"""
+from __future__ import annotations
+
+import copy
+import math
+
+from .ai_target import read_target
+from .objhash import fnv1a, resolve, shorten, tokens
+from .service_groups import OBJECT_KO
+
+KIND_KO = {"placement": "놓은 것", "object": "스캔 가구", "opening": "문·창", "wall": "벽", "zone": "영역", "light": "조명",
+           "curtain": "커튼", "group": "세트", "owned": "가진 가전"}
+OPENING_KO = {"door": "문", "window": "창", "opening": "트인 곳"}
+EDITABLE = ("placement", "object")
+
+
+class TargetMixin:
+    target_reader = staticmethod(read_target)  # (text, targets) -> (TargetEdit, engine). 테스트에서 바꿔 끼운다
+
+    def elements(self, pid: str) -> list[dict]:
+        """[{kind, id, label, hash}] 이 집에서 번호를 붙이는 모든 요소"""
+        room, p = self.get_room(pid), self.get_project(pid)
+        ss = p["scene_state"]
+        rows = [("placement", x["placement_id"], self._target_label(room, p, x)) for x in ss["placements"]]
+        rows += [("object", o.object_id, OBJECT_KO.get(o.category, "기존 가구")) for o in room.objects]
+        rows += [("opening", o.opening_id, OPENING_KO.get(o.type, "문·창")) for o in room.openings]
+        rows += [("wall", w.wall_id, "벽") for w in room.walls]
+        rows += [("zone", z["zone_id"], z.get("name") or z["purpose"]) for z in self.list_zones(pid)]
+        rows += [("light", x["light_id"], "조명") for x in ss.get("ceiling_lights") or []]
+        rows += [("curtain", x["curtain_id"], "커튼") for x in ss.get("curtains") or []]
+        rows += [("group", g["group_id"], "세트") for g in ss.get("groups") or []]
+        rows += [("owned", o["id"], "가진 가전") for o in self._home(p).get("owned") or []]
+        short = shorten({(k, i): fnv1a(f"{k}:{i}") for k, i, _ in rows})
+        return [{"kind": k, "id": i, "label": lab, "hash": short[(k, i)]} for k, i, lab in rows]
+
+    def _target_label(self, room, p: dict, x: dict) -> str:
+        cab = x.get("cab")
+        if cab:
+            from recommender.cabinet import KINDS
+            return (KINDS.get(cab.get("kind")) or {}).get("label") or "맞춤장"
+        return self._thing(room, p, x["placement_id"])["label"]
+
+    def _target_turn(self, pid: str, prompt: str) -> dict | None:
+        """'#번호'가 있으면 그 대상 고치기. 없으면 None (예전 하우니 길)"""
+        toks = tokens(prompt)
+        if not toks:
+            return None
+        els = self.elements(pid)
+        by = {(e["kind"], e["id"]): e for e in els}
+        hit, miss = resolve(toks, {k: fnv1a(f"{k[0]}:{k[1]}") for k in by})
+        targets = [by[h["key"]] for h in hit]
+        notes = [f"#{t}는 {'여럿과 겹쳐요. 번호를 더 길게 적어 주세요' if why == 'ambiguous' else '이 집에서 못 찾았어요'}."
+                 for t, why in miss.items()]
+        out = {"type": "target_edit", "targets": targets, "changed": False, "undo": False}
+        if not targets:
+            return {**out, "message": " ".join(notes), "engine": "rules"}
+        act, engine = self.target_reader(prompt, targets)
+        out["engine"] = engine
+        name = lambda t: f"#{t['hash']} {t['label']}"  # noqa: E731
+        if act.action == "none":
+            what = ", ".join(f"{name(t)}({KIND_KO[t['kind']]})" for t in targets)
+            tip = " 지우기·옮기기·돌리기를 말해 주세요. 예) 왼쪽으로 30cm 옮겨 줘" if any(t["kind"] in EDITABLE for t in targets) else ""
+            return {**out, "message": " ".join([f"{what}예요.{tip}", *notes])}
+        if act.action == "move" and not (act.right_cm or act.forward_cm):
+            return {**out, "message": "어느 쪽으로 몇 cm 옮길까요? 예) 왼쪽으로 30cm 옮겨 줘"}
+        before = copy.deepcopy(self.get_project(pid))
+        done, said = [], []
+        for t in targets:
+            if t["kind"] not in EDITABLE:
+                said.append(f"{name(t)}은(는) {KIND_KO[t['kind']]}이라 말로는 못 고쳐요. 해당 화면에서 바꿔 주세요.")
+                continue
+            try:
+                said.append(self._target_apply(pid, t, act))
+                done.append(t)
+            except Exception as e:  # noqa: BLE001 - 막힌 이유를 그대로 말한다 (Invalid·Conflict 등)
+                said.append(f"{name(t)}은(는) 못 바꿨어요: {e}")
+        if not done:
+            return {**out, "message": " ".join(said + notes)}
+        after = self.get_project(pid)
+        undo = any(t["kind"] == "placement" for t in done) or act.action == "remove"
+        if undo:  # 놓은 것·치운 가구는 되돌리기 한 번에 (스캔 가구 옮기기·돌리기는 그 자리 되돌리기로)
+            self._asm_remember(before, after)
+            self._save_project(after)
+        return {**out, "changed": True, "undo": undo, "message": " ".join(said + notes)}
+
+    def _target_apply(self, pid: str, t: dict, act) -> str:
+        name = f"#{t['hash']} {t['label']}"
+        if t["kind"] == "placement":
+            x = self._find_placement(self.get_project(pid), t["id"])
+            c, yaw = x["center_xz"], x["yaw_rad"]
+            front = (math.cos(yaw), math.sin(yaw))
+        else:
+            o = next(o for o in self.get_room(pid).objects if o.object_id == t["id"])
+            c, yaw = [o.position[0], o.position[2]], o.yaw_rad
+            front = (-math.sin(yaw), math.cos(yaw))  # 스캔 가구 정면 (worker/orient.front_of)
+        if act.action == "remove":
+            if t["kind"] == "placement":
+                self.delete_placement(pid, t["id"])
+                return f"{name}을(를) 뺐어요."
+            self.set_object_hidden(pid, t["id"], True)
+            return f"{name}을(를) 치웠어요."
+        if act.action == "rotate":
+            yaw2 = yaw + math.radians(act.turn_deg)
+            if t["kind"] == "placement":
+                self.move_placement(pid, t["id"], yaw_rad=yaw2)
+            else:
+                self.move_object(pid, t["id"], c, yaw2)
+            return f"{name}을(를) {'시계' if act.turn_deg > 0 else '반시계'} 방향으로 {abs(act.turn_deg):g}° 돌렸어요."
+        right = (front[1], -front[0])  # 대상 앞에 서서(정면을 마주 보고) 볼 때 오른쪽
+        r, f = act.right_cm / 100, act.forward_cm / 100
+        to = [c[0] + right[0] * r + front[0] * f, c[1] + right[1] * r + front[1] * f]
+        if t["kind"] == "placement":
+            self.move_placement(pid, t["id"], center_xz=to, snap=False)
+            got = self._find_placement(self.get_project(pid), t["id"])["center_xz"]
+        else:
+            self.move_object(pid, t["id"], to, yaw)
+            got = to
+        want, moved = math.hypot(r, f), math.hypot(got[0] - c[0], got[1] - c[1])
+        how = " · ".join(w for w, v in (("오른쪽" if r > 0 else "왼쪽", r), ("앞" if f > 0 else "뒤", f)) if v)
+        if moved + 0.005 < want:
+            return f"{name}을(를) {how}으로 옮기다 막혀서 {moved * 100:.0f} cm만 옮겼어요."
+        return f"{name}을(를) {how}으로 {want * 100:g} cm 옮겼어요."

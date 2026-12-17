@@ -189,3 +189,22 @@ test('배치하기 미리 보기 한 줄: 어느 영역 어디에 놓일지', ()
   assert.equal(spotText({ kind: 'any', name: null }, 'hang'), '벽에 걸게요');
   assert.equal(spotText(null), '놓을 자리를 찾았어요');
 });
+
+test("squareZone: 벽 방향에서 조금 어긋난 모서리는 직각, 일부러 기운 변은 그대로 (core.zone_square와 같은 규칙)", async () => {
+  const { squareZone } = await import("../../apps/web/js/areas.js");
+  const walls = [{ start: [0, 0], end: [6, 0] }, { start: [6, 0], end: [6, 4] }, { start: [6, 4], end: [0, 4] }, { start: [0, 4], end: [0, 0] }];
+  const ang = (P, i) => { const a = P.at(i - 1), b = P[i], c = P[(i + 1) % P.length]; const u = [a[0] - b[0], a[1] - b[1]], v = [c[0] - b[0], c[1] - b[1]];
+    return (Math.acos((u[0] * v[0] + u[1] * v[1]) / (Math.hypot(...u) * Math.hypot(...v))) * 180) / Math.PI; };
+  const out = squareZone([[1, 1], [4, 1], [4.03, 3], [1, 3]], walls);
+  for (let i = 0; i < 4; i++) assert.ok(Math.abs(ang(out, i) - 90) < 1e-4, `${i}: ${ang(out, i)}`);
+  assert.deepEqual(out[0], [1, 1]);
+  const trap = [[0, 0], [4, 0], [3.3, 4], [0, 4]];
+  assert.equal(squareZone(trap, walls), trap);
+  const cham = squareZone([[0, 0], [3, 0], [3, 2], [2, 3], [0.02, 3]], walls);
+  assert.equal(cham.length, 5);
+  assert.ok(Math.abs(ang(cham, 2) - 135) < 0.5 && Math.abs(ang(cham, 0) - 90) < 1e-4);
+  // 집이 20° 돌아가 있으면 그 방향으로
+  const r = (p) => { const t = (20 * Math.PI) / 180; return [p[0] * Math.cos(t) - p[1] * Math.sin(t), p[0] * Math.sin(t) + p[1] * Math.cos(t)]; };
+  const rot = squareZone([[1, 1], [4, 1], [4.03, 3], [1, 3]].map(r), walls.map((w) => ({ start: r(w.start), end: r(w.end) })));
+  for (let i = 0; i < 4; i++) assert.ok(Math.abs(ang(rot, i) - 90) < 1e-4);
+});
