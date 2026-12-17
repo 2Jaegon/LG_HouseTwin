@@ -290,12 +290,13 @@ def room_from_plan(plan: PlanRead) -> Room:
     room = apply_spaces(room, spaces, x0, y0)
     # 붙박이장 칸 이름은 '붙박이장'. 거기 적힌 다른 이름은 칸을 잘못 읽은 것 (집도면: 침실 옆 서랍장 띠를 '발코니'로).
     # 이름이 있어야 계단실 옆 이름 없는 칸(공용 로비)으로 빠지지 않는다
-    if boxes["closet"] and room.objects:
+    if boxes["closet"]:
         cells, _ = find_rooms(room.walls)
         shut = {}
         for b in boxes["closet"]:
             at = (round((b[0] + b[2]) / 2, 3), round((b[1] + b[3]) / 2, 3))
-            if (c := cell_at(cells, at)) is not None:
+            # 실제로 닫힌 얕은 수납칸을 채우는 기호만 칸 이름으로 쓴다. 침실 안 작은 장으로 침실 전체를 숨기지 않는다.
+            if (c := cell_at(cells, at)) is not None and (b[2] - b[0]) * (b[3] - b[1]) >= c["area_m2"] * 0.5:
                 shut.setdefault(id(c), at)
         labels = [l for l in room.labels if id(cell_at(cells, l.at)) not in shut]
         room = room.model_copy(update={"labels": labels + [RoomLabel(text=CLOSET_NAME, at=at) for at in shut.values()]})

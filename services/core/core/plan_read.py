@@ -180,7 +180,13 @@ REVIEW = """두 번째 그림은 방금 이 도면에서 옮겨 적은 결과를
 - 도면에는 있는데 빠진 벽(비스듬한 벽, 밖으로 튀어나온 부분 포함), 창, 문을 더한다. 바깥벽에 난 창은 하나도 빠뜨리지 않는다.
 - 도면에 없는데 적힌 것은 뺀다. 위치나 길이가 눈에 띄게 다른 것은 고친다.
 - 맞는 것은 좌표를 그대로 둔다. 좌표 원점과 크기 기준(scale_from)은 바꾸지 않는다.
-- 벽을 더하거나 빼면 문과 창의 wall 번호를 새 목록 순서에 맞게 다시 매긴다."""
+- 벽을 더하거나 빼면 문과 창의 wall 번호를 새 목록 순서에 맞게 다시 매긴다.
+- 보라색 윤곽은 붙박이장 외곽, 초록색 선은 그 장의 문 전면선, 갈색 십자는 윤곽 없이 읽힌 글자 위치다(b1, b2...).
+  원본의 붙박이장 실제 윤곽·전면선과 하나씩 대조한다. 글자 위치를 외곽으로 삼지 않는다.
+- 장과 벽은 반드시 같은 원점·축척이다. 장 뒤쪽이 벽 중심선이 아닌 실내면에 닿는지, 벽 안을 침범하지 않는지 확인한다.
+  도면에 연결된 치수가 있으면 그 치수선 양 끝과 장 외곽을 함께 대조한다. 맞추기 위한 임의 평행이동은 하지 않는다.
+- 붙박이장 글자만 있거나 모순을 고칠 근거가 부족하면 label·anchor_mm은 남기고 outline_mm·frontline_mm을 비워 확인 필요로 남긴다.
+  없는 장·문짝·높이를 만들거나 일반 수납장·드레스룸을 붙박이장으로 바꾸지 않는다."""
 SKETCH_PX = 1000
 SKETCH_COLORS = {"door": (230, 126, 34), "window": (41, 128, 185), "sliding_door": (41, 128, 185), "balcony_window": (41, 128, 185)}
 
@@ -209,6 +215,24 @@ def plan_sketch(plan: PlanRead) -> bytes:
         ux, uy = (w.x2 - w.x1) / L, (w.y2 - w.y1) / L
         a, b = o.offset_mm, o.offset_mm + o.width_mm
         d.line([px(w.x1 + ux * a, w.y1 + uy * a), px(w.x1 + ux * b, w.y1 + uy * b)], fill=SKETCH_COLORS[o.type], width=11)
+    from worker.plan_builtins import is_builtin_label
+
+    for i, c in enumerate(plan.builtins, 1):
+        if not is_builtin_label(c.label):
+            continue
+        outline = c.outline_mm if all(math.isfinite(v) for p in c.outline_mm for v in p) else []
+        front = c.frontline_mm if all(math.isfinite(v) for p in c.frontline_mm for v in p) else []
+        if len(outline) >= 3:
+            d.line([px(*p) for p in outline + outline[:1]], fill=(125, 60, 152), width=3)
+        if len(front) == 2:
+            d.line([px(*p) for p in front], fill=(0, 128, 90), width=6)
+        at = c.anchor_mm or (outline[0] if outline else None)
+        if at is not None and all(math.isfinite(v) for v in at):
+            x, y = px(*at)
+            if not outline and not front:
+                d.line([(x - 7, y), (x + 7, y)], fill=(160, 110, 0), width=3)
+                d.line([(x, y - 7), (x, y + 7)], fill=(160, 110, 0), width=3)
+            d.text((x + 9, y + 3), f"b{i}" + (" ?" if not outline else ""), fill=(160, 110, 0))
     for i, w in enumerate(plan.walls):
         cx, cy = px((w.x1 + w.x2) / 2, (w.y1 + w.y2) / 2)
         d.rectangle([cx - 11, cy - 8, cx + 11, cy + 8], fill="white")
@@ -442,6 +466,45 @@ def _crop_builtin(item, transform, res, fallback, image_size):
                                 height_mm=item.height_mm, door_count=item.door_count, low=item.low)
 
 
+def _refine_builtin(candidate, img, res):
+    """AI의 후보 위치를 기존 픽셀 선으로 확인한다. 선이 모호하면 글자 후보만 남긴다."""
+    from worker.plan_builtins import pixel_outline
+    from worker.plan_pixels import find_walls
+
+    if not candidate.outline_mm or not candidate.frontline_mm:
+        return candidate
+    knots = res.knots
+    if any(len(knots.get(axis, [])) < 2 for axis in ("x", "y")):
+        return candidate.model_copy(update={"outline_mm": [], "frontline_mm": []})
+    # AI crop 결과는 벽에 맞춘 축으로 mm가 됐다. 검색 위치를 되돌릴 때도 그 축을 사용한다.
+    axes = getattr(res, "axes", {})
+    near = candidate.anchor_mm or candidate.outline_mm[0]
+    near_px = (_to_px(knots["x"], near[0]), _to_px(knots["y"], near[1]))
+    adjusted = {}
+    for axis, lo in (("x", near_px[1] <= img.height / 2), ("y", near_px[0] <= img.width / 2)):
+        if axis in axes:
+            selected = axes[axis].sides[lo]
+            adjusted[axis] = selected if len(selected) >= 3 else axes[axis].line
+        else:
+            adjusted[axis] = knots[axis]
+    to_px = lambda p: (_to_px(adjusted["x"], p[0]), _to_px(adjusted["y"], p[1]))
+    scales = [abs((ks[-1].mm - ks[0].mm) / (ks[-1].px - ks[0].px)) for ks in knots.values() if ks[-1].px != ks[0].px]
+
+    def snap(axis, value):
+        nearest = min(knots[axis], key=lambda k: abs(k.px - value))
+        return nearest.px if abs(nearest.px - value) <= 2 else value
+
+    result = pixel_outline(img, [to_px(p) for p in candidate.outline_mm], [to_px(p) for p in candidate.frontline_mm],
+                           find_walls(img), sum(scales) / len(scales), snap=snap)
+    if result is None:
+        return candidate.model_copy(update={"outline_mm": [], "frontline_mm": [],
+                                            "evidence": [*candidate.evidence, "pixel_outline_unverified"]})
+    mm = lambda p: (round(_px_mm(knots["x"], p[0]), 1), round(_px_mm(knots["y"], p[1]), 1))
+    return candidate.model_copy(update={"outline_mm": [mm(p) for p in result[0]],
+                                        "frontline_mm": [mm(p) for p in result[1]],
+                                        "evidence": [*candidate.evidence, "pixel_outline"]})
+
+
 def _read_spaces(img, res, filename: str, client, provider: str, *, builtins=None) -> list[PlanSpace]:
     """벽으로 닫힌 칸마다 잘라 낸 그림을 한 번에 보내 그림마다 적힌 방 이름을 받는다. 어느 칸인지는 코드가 안다."""
     from worker.plan_builtins import is_builtin_label
@@ -467,7 +530,8 @@ def _read_spaces(img, res, filename: str, client, provider: str, *, builtins=Non
         if builtins is not None:
             items = [item for item in getattr(cell, "builtins", []) if is_builtin_label(item.label)]
             for item in items:
-                builtins.append(_crop_builtin(item, transforms[cell.n - 1], res, (x, y), img.size))
+                candidate = _crop_builtin(item, transforms[cell.n - 1], res, (x, y), img.size)
+                builtins.append(_refine_builtin(candidate, img, res))
             if not items and any(is_builtin_label(n) for n in cell.names):
                 builtins.append(PlanBuiltinCandidate(anchor_mm=(round(x * 1000, 1), round(y * 1000, 1))))
         if names:
