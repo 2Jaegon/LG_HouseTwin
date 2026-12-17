@@ -82,7 +82,7 @@ import { wifiClient } from "./wifi/client.js";
 import { ANTENNA_UP_M } from "./wifi/scene.js";
 import { contourLabels } from "./wifi/contours.js";
 import { colorAt, diffColorAt } from "./wifi/palette.js";
-import { paneTabs, paneAttr, wirePaneTabs } from "./panetabs.js";
+import { paneTabs, paneAttr, wirePaneTabs, revealPane } from "./panetabs.js";
 import { ENCLOSURE, WIDTHS_MHZ, DEFAULT_WIDTH_MHZ, MATERIALS as WIFI_MATERIALS, WALL_CHOICES as WIFI_WALL_CHOICES } from "./wifi/materials.js";
 import { CAUSES as WIFI_CAUSES, MODES as WIFI_MODES, RANGES as WIFI_RANGES, labelText as wifiLabel, legendHtml as wifiLegend, summarize as wifiSummary,
   summaryHtml as wifiSumHtml, probeHtml as wifiProbeHtml, probeBadges as wifiBadges, mbpsValue } from "./wifi/ui.js";
@@ -5622,7 +5622,7 @@ export async function customer(pid) {
     const zs=summary.zones||[],counts=new Map(),options=areaChatChoices(summary);
     panel.innerHTML=`<b>${selected&&!selection?`${esc(zoneName({name:summary.zone_name,purpose:summary.zone_purpose}))} · `:''}${esc(question)}</b>${selected?`${summary.zone_purpose==='kitchen'&&summary.skus?.length?`<p class="hint-sm" data-hd-chat-picked>${[...new Set(summary.skus)].map(s=>`${esc(nameOf(s))} ${summary.skus.filter(x=>x===s).length}대`).join(' · ')}</p>`:'<p class="hint-sm">왼쪽 내 설계와 같은 영역을 편집해요.</p>'}<div class="chips">${options.map((o,i)=>`<button type="button" class="chip" data-chat-intent="${i}">${esc(o.label)}</button>`).join('')}</div>`:`<div class="chips">${zs.map(z=>{const key=zoneName(z),n=(counts.get(key)||0)+1;counts.set(key,n);return `<button type="button" class="chip" data-chat-zone="${esc(z.zone_id)}">${esc(key)}${zs.filter(x=>zoneName(x)===key).length>1?` ${n}`:''}</button>`;}).join('')||'<button type="button" class="chip" data-chat-mark-area>영역 표시하기</button>'}</div>`}`;
     panel.querySelectorAll('[data-chat-zone]').forEach(b=>b.onclick=()=>runEd?.selectZone?.(b.dataset.chatZone));
-    panel.querySelectorAll('[data-chat-intent]').forEach(b=>b.onclick=()=>{const option=options[+b.dataset.chatIntent],mode=applianceChoiceMode(option);if(mode)showHauniAppliances(mode);else if(option.action==='finishes'){const detail=document.querySelector('[data-panel-section="area-finishes"]');if(detail){detail.open=true;detail.scrollIntoView({block:'nearest'});}}else if(option.action==='browse')runEd?.browseCatalog?.(option.tab);else ask(option.say);});
+    panel.querySelectorAll('[data-chat-intent]').forEach(b=>b.onclick=()=>{const option=options[+b.dataset.chatIntent],mode=applianceChoiceMode(option);if(mode)showHauniAppliances(mode);else if(option.action==='finishes'){const detail=document.querySelector('[data-panel-section="area-finishes"]');if(detail){revealPane(detail);detail.open=true;detail.scrollIntoView({block:'nearest'});}}else if(option.action==='browse')runEd?.browseCatalog?.(option.tab);else ask(option.say);});
     panel.querySelector('[data-chat-mark-area]')?.addEventListener('click',()=>{runEd?.cancel();document.getElementById('pinBtn')?.click();});
     botIn.placeholder=!selected?'예) 주방을 꾸며 줘':summary.zone_purpose==='kitchen'?'예) 기존 가전 유지하고 가구와 마감만 바꿔 줘':summary.zone_purpose==='living'?'예) 소파는 유지하고 TV장을 추가하고 싶어':'예) 침대는 유지하고 책상을 고르고 싶어';
   }
