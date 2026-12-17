@@ -149,6 +149,54 @@ def test_area_sides_leave_faces_outside_any_zone_empty():
     assert sides["w2"]["left"] == []
 
 
+# 8 × 5 m 방 + 오른쪽 0.6 m 붙박이장 띠(w5~w7) + 위쪽 바깥에 닫히지 않은 덕트 상자(w8~w10)
+CLOSET_HOME = [*BOX, ((8, 0), (8.6, 0)), ((8.6, 0), (8.6, 5)), ((8.6, 5), (8, 5)),
+               ((2, 5), (2, 5.6)), ((2, 5.6), (2.6, 5.6)), ((2.6, 5.6), (2.6, 5.3))]
+
+
+def _paint(segs, labels=()):
+    from worker.rooms import is_nook, paint_sides
+    ws = walls(*segs)
+    cells, raw = find_rooms(ws)
+    keep = {c["room_id"] for c in cells if not is_nook(c, labels)}
+    return cells, keep, paint_sides(cells, raw, ws, keep)
+
+
+def test_walls_of_a_closet_strip_take_the_room_next_to_it():
+    """방으로 안 치는 좁은 칸(붙박이장 띠·발코니 바깥 띠) 벽도 맞닿은 방 벽지로 칠한다 (지예 12-16: 벽지를 골라도 안 바뀌는 벽)."""
+    cells, keep, sides = _paint(CLOSET_HOME)
+    (rid,) = keep
+    assert rid == find_rooms(walls(*BOX))[0][0]["room_id"]  # 방 id는 그대로 (칠해 둔 벽지가 안 풀린다)
+    for w in ("w5", "w6", "w7"):  # 띠 안쪽 면
+        assert sides[w]["left"] == [[0, 1, rid]], w
+    assert sides["w2"] == {"left": [[0, 1, rid]], "right": [[0, 1, rid]]}  # 방과 띠 사이 벽은 양쪽 다 그 방
+    assert sides["w1"] == {"left": [[0, 1, rid]], "right": []}             # 보통 바깥벽은 그대로 (집 밖 면은 비움)
+
+
+def test_walls_in_no_closed_cell_take_the_nearest_room():
+    """닫히지 않은 덕트 상자처럼 어느 칸에도 안 닿은 벽: 1 m 안 가장 가까운 방"""
+    _, keep, sides = _paint(CLOSET_HOME)
+    (rid,) = keep
+    for w in ("w8", "w9", "w10"):
+        assert sides[w] == {"left": [[0, 1, rid]], "right": [[0, 1, rid]]}, w
+    _, _, far = _paint([*BOX, ((2, 7), (2, 8))])  # 방에서 2 m 떨어진 벽은 그대로
+    assert far["w5"] == {"left": [], "right": []}
+
+
+def test_zone_faces_of_closet_strip_take_the_zone_just_inside_the_room():
+    """영역 단위로 칠할 때도: 좁은 칸·덕트 벽 면은 맞닿은 방 안쪽 바로 그 자리 영역. 그 자리에 영역이 없으면 그대로 (집 전체 벽지)."""
+    from worker.rooms import area_sides
+    cells, keep, paint = _paint(CLOSET_HOME)
+    ws, rooms = walls(*CLOSET_HOME), [c for c in cells if c["room_id"] in keep]
+    whole = area_sides(ws, [{"id": "z", "polygon": [[0, 0], [8, 0], [8, 5], [0, 5]]}], paint, rooms)
+    assert whole["w6"]["left"] == [[0, 1, "z"]] and whole["w2"]["right"] == [[0, 1, "z"]]
+    assert whole["w9"] == {"left": [[0, 1, "z"]], "right": [[0, 1, "z"]]}
+    assert whole["w1"]["right"] == []  # 집 밖 면은 그대로
+    kitchen = area_sides(ws, [{"id": "zk", "polygon": [[0, 0], [3, 0], [3, 5], [0, 5]]}], paint, rooms)
+    assert kitchen["w6"]["left"] == [] and kitchen["w2"]["right"] == []  # 붙박이장 앞은 주방 영역이 아니다
+    assert kitchen["w9"] == {"left": [[0, 1, "zk"]], "right": [[0, 1, "zk"]]}  # 덕트는 주방 바로 위
+
+
 def test_closet_strip_is_not_a_room():
     """붙박이장처럼 깊이 60 cm 남짓한 좁은 칸은 방으로 치지 않는다 (영역 미리 채우기·벽지 방 목록에서 빠진다)."""
     from worker.rooms import is_nook

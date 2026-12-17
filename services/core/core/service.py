@@ -567,12 +567,18 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         """스캔 그대로(+실측). 저장할 때는 이걸 고쳐서 저장한다 (가구 옮긴 자리가 스캔에 섞이지 않게)."""
         from worker.plan_room import mark_closet_fronts
         from worker.sink_seat import seat_sinks
-        from worker.tidy import tidy_openings
+        from worker.tidy import tidy_objects, tidy_openings
 
         p = self.get_project(pid)
         path = self.root / p["scan"]["room_json"]
         room = Room.model_validate_json(path.read_text(encoding="utf-8"))
-        fixed = seat_sinks(mark_closet_fronts(tidy_openings(room)), bath=lambda: self._raw_bath_sinks(pid, room))
+        untangled = tidy_objects(room)
+        if untangled is not room:
+            # 예전에 만든 집: 서로 파고든 스캔 가구를 풀기 전 모습을 한 번만 남겨 되돌릴 수 있게 한다
+            keep = path.with_name("room_before_objects.json")
+            if not keep.exists():
+                keep.write_text(room.model_dump_json(indent=2), encoding="utf-8")
+        fixed = seat_sinks(mark_closet_fronts(tidy_openings(untangled)), bath=lambda: self._raw_bath_sinks(pid, room))
         fixed = self._close_stale_gaps(p, fixed)
         if fixed is not room:
             # 예전에 만든 집: 벽이 가로지르는 문, 겹친 문, 하부장 안에 묻힌 개수대, 표시 없는 붙박이장 앞면을 바로잡아 다시 써 두고 3D도 새로 만든다
@@ -1010,7 +1016,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         from worker.outline import floor_outline
         from worker.plan_place import scan_faces
         from worker.plan_spaces import outside_walls
-        from worker.tidy import tidy_openings
+        from worker.tidy import tidy_objects, tidy_openings
         from worker.wall_edit import replay
 
         pid = p["project_id"]
@@ -1047,9 +1053,9 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             calibrated = {n.object_id: [list(n.position), n.yaw_rad]
                           for old, n in zip(room.objects, scan_objs) if (n.position, n.yaw_rad) != (old.position, old.yaw_rad)}
             # 방 이름·전체 바닥: 집 전체를 아는 도면 이름을 쓰고(없으면 스캔 구역 이름 그대로), 집 전체 벽 테두리가 바닥이 되도록 부분 스캔 바닥은 비운다
-            room = tidy_openings(room.model_copy(update={"walls": walls, "openings": openings, "objects": scan_objs + plan_objects,
+            room = tidy_openings(tidy_objects(room.model_copy(update={"walls": walls, "openings": openings, "objects": scan_objs + plan_objects,
                                                          "floor": None, "floors": None,
-                                                         **({"labels": labels} if labels else {})}))
+                                                         **({"labels": labels} if labels else {})})))
             # 도면과 스캔이 다를 때 (지예, 2026-12-07): 벽은 도면 그대로, 스캔에서 뚫린 곳만 도면 벽에 트인 곳으로 낸다.
             # 트인 곳은 벽 끝까지 갈 수 있어 문·창 자리 바로잡기(tidy_openings) 뒤에 낸다
             fixed_up = reconcile(faces.walls, room.walls, room.openings, floors)
@@ -1721,7 +1727,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         sides = 벽마다 왼쪽·오른쪽 면이 보는 방 (벽 start→end 방향 기준)
         zone_sides = 같은 모양으로 벽면마다 닿은 그린 영역 (영역 단위로 벽지 칠하기)
         bath_sinks = 개수대 가운데 욕실 세면대인 것 (주방 싱크대로 셈하지 않는다)"""
-        from worker.rooms import area_sides, balconies, bath_sinks, find_rooms, is_nook, name_rooms
+        from worker.rooms import area_sides, balconies, bath_sinks, find_rooms, is_nook, name_rooms, paint_sides
 
         p = self.get_project(pid)
         room = self._standing(self.get_room(pid), p)
@@ -1733,13 +1739,15 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             prod = self.catalog.get(x.get("sku"))
             if prod and x.get("center_xz"):
                 things.append((prod.category, tuple(x["center_xz"])))
-        rooms, sides = find_rooms(room.walls)
-        rooms = [r for r in rooms if not is_nook(r, room.labels)]
+        cells, raw = find_rooms(room.walls)
+        rooms = [r for r in cells if not is_nook(r, room.labels)]
         keep = {r["room_id"] for r in rooms}
-        sides = {w: {k: [g for g in segs if g[2] in keep] for k, segs in s.items()} for w, s in sides.items()}
+        sides = {w: {k: [g for g in segs if g[2] in keep] for k, segs in s.items()} for w, s in raw.items()}
         named = name_rooms(rooms, things, room.labels, balconies(rooms, sides, room.walls, room.openings))
+        # 벽지: 좁은 칸·덕트 벽도 맞닿은 방 것으로 (지예 12-16: 방을 다 칠해도 붙박이장 띠·발코니 바깥 띠 벽이 그대로)
+        sides = paint_sides(cells, raw, room.walls, keep)
         zones = [z for z in self.list_zones(pid) if len(z.get("polygon_m") or []) >= 3]
-        zone_sides = area_sides(room.walls, [{"id": z["zone_id"], "polygon": z["polygon_m"]} for z in zones]) if zones else {}
+        zone_sides = area_sides(room.walls, [{"id": z["zone_id"], "polygon": z["polygon_m"]} for z in zones], sides, rooms) if zones else {}
         sinks = [(o.object_id, (o.position[0], o.position[2])) for o in room.objects if o.category == "sink"]
         basins = bath_sinks(sinks, named, self.list_zones(pid), things) if sinks else set()
         return {"rooms": named, "sides": sides, "zone_sides": zone_sides, "bath_sinks": sorted(basins)}

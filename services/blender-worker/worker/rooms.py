@@ -154,6 +154,67 @@ def find_rooms(walls, tol: float = TOL):
     return rooms, sides
 
 
+NEAR_ROOM_M = 1.0  # 어느 칸에도 안 닿은 벽(닫히지 않은 덕트 상자 등)은 이 거리 안 가장 가까운 방 벽지로 칠한다
+
+
+def _dist_to(p, poly) -> float:
+    if _inside(p, poly):
+        return 0.0
+    best = math.inf
+    for a, b in zip(poly, poly[1:] + poly[:1]):
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        t = max(0.0, min(1.0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / ((dx * dx + dy * dy) or 1)))
+        best = min(best, math.hypot(a[0] + t * dx - p[0], a[1] + t * dy - p[1]))
+    return best
+
+
+def _hosts(cells, sides, walls, keep) -> dict[str, str]:
+    """방으로 안 치는 좁은 칸마다 그 칸을 품을 방: 벽을 사이에 두고 가장 길게 맞댄 방. 좁은 칸끼리 붙어 있으면 건너서 찾는다."""
+    length = {w.wall_id: math.dist(w.start, w.end) for w in walls}
+    touch: dict[tuple[str, str], float] = {}
+    for wid, s in sides.items():
+        for a0, a1, a in s.get("left", []):
+            for b0, b1, b in s.get("right", []):
+                d = (min(a1, b1) - max(a0, b0)) * length.get(wid, 0)
+                if a != b and d > 1e-6:
+                    touch[(a, b)] = touch.get((a, b), 0) + d
+                    touch[(b, a)] = touch.get((b, a), 0) + d
+    hosts = {r: r for r in keep}
+    left = [c["room_id"] for c in cells if c["room_id"] not in keep]
+    while left:
+        got = {}
+        for n in left:
+            near = [(d, hosts[m]) for (x, m), d in touch.items() if x == n and m in hosts]
+            if near:
+                got[n] = max(near)[1]
+        if not got:
+            break
+        hosts.update(got)
+        left = [n for n in left if n not in got]
+    return hosts
+
+
+def paint_sides(cells, sides, walls, keep) -> dict:
+    """벽지 칠할 면 (GET /rooms의 sides). find_rooms의 sides에서 방으로 안 치는 좁은 칸(붙박이장 띠·발코니 바깥 띠·설비 칸, keep 밖)은
+    맞닿은 방 것으로 바꾼다. 양쪽 면 다 어느 칸에도 안 닿은 벽은 NEAR_ROOM_M 안 가장 가까운 방. 방 id는 그대로라 칠해 둔 벽지가 안 풀린다."""
+    hosts = _hosts(cells, sides, walls, keep)
+    rooms = [c for c in cells if c["room_id"] in keep]
+    out = {}
+    for w in walls:
+        s = sides.get(w.wall_id, {})
+        got = {k: _merge([[a, b, hosts[r]] for a, b, r in s.get(k, []) if r in hosts]) for k in ("left", "right")}
+        if not any(s.get(k) for k in ("left", "right")) and rooms:
+            dx, dy = w.end[0] - w.start[0], w.end[1] - w.start[1]
+            L = math.hypot(dx, dy) or 1
+            for side, k in (("left", 1), ("right", -1)):
+                p = ((w.start[0] + w.end[0]) / 2 - k * dy / L * PROBE_M, (w.start[1] + w.end[1]) / 2 + k * dx / L * PROBE_M)
+                d, rid = min((_dist_to(p, r["polygon"]), r["room_id"]) for r in rooms)
+                if d <= NEAR_ROOM_M:
+                    got[side] = [[0.0, 1.0, rid]]
+        out[w.wall_id] = got
+    return out
+
+
 NOOK_SHORT_M = 0.9  # 짧은 쪽이 이보다 좁고
 NOOK_MAX_M2 = 6.0   # 이보다 작은 칸은 방이 아니다 (붙박이장·벽장, 발코니 밖 좁은 바닥 띠)
 NOOK_MIN_M2 = 1.2   # 이보다 작으면 모양과 상관없이 방이 아니다
@@ -233,11 +294,42 @@ def auto_zone_fixes(zones, cells, labels, nooks=(), balcony_ids=()):
 AREA_STEP_M = 0.05  # 영역 경계를 이 간격으로 찾는다
 
 
-def area_sides(walls, areas):
+def _just_inside(p, poly, step=0.15):
+    """p에서 가장 가까운 poly 테두리 점을 지나 poly 안쪽으로 step 들어간 점 (못 찾으면 None)"""
+    best = None
+    for a, b in zip(poly, poly[1:] + poly[:1]):
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        t = max(0.0, min(1.0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / ((dx * dx + dy * dy) or 1)))
+        q = (a[0] + t * dx, a[1] + t * dy)
+        d = math.hypot(q[0] - p[0], q[1] - p[1])
+        if best is None or d < best[0]:
+            best = (d, q)
+    if best is None or best[0] < 1e-9:
+        return None
+    d, q = best
+    x = (q[0] + (q[0] - p[0]) / d * step, q[1] + (q[1] - p[1]) / d * step)
+    return x if _inside(x, poly) else None
+
+
+def area_sides(walls, areas, paint=None, rooms=()):
     """벽 면마다 앞에 있는 영역 구간. areas = [{id, polygon}] (직접 그린 영역, 벽으로 닫히지 않아도 된다).
-    → {wall_id: {"left": [[t0, t1, id]...], "right": [...]}} (find_rooms의 sides와 같은 모양). 영역 밖 면은 빈 목록."""
+    → {wall_id: {"left": [[t0, t1, id]...], "right": [...]}} (find_rooms의 sides와 같은 모양). 영역 밖 면은 빈 목록.
+    paint(paint_sides 결과)·rooms(방 칸)를 주면 방 밖 면(붙박이장 띠·덕트 등)은 paint가 정한 방 안쪽 바로 그 자리 영역으로 칠한다."""
     areas = [a for a in areas if len(a.get("polygon") or []) >= 3]
     size = {a["id"]: abs(_area([tuple(p) for p in a["polygon"]])) for a in areas}
+    shape = {r["room_id"]: r["polygon"] for r in rooms}
+
+    def zone_at(p):
+        hit = [a for a in areas if _inside(p, a["polygon"])]
+        return min(hit, key=lambda a: size[a["id"]])["id"] if hit else None
+
+    def borrowed(w, side, m, p):  # 방 밖 면: 그 면을 품은 방 안쪽 바로 그 자리 영역
+        if not paint or any(_inside(p, poly) for poly in shape.values()):
+            return None
+        rid = next((r for a, b, r in paint.get(w.wall_id, {}).get(side, []) if a - 1e-6 <= m <= b + 1e-6), None)
+        q = _just_inside(p, shape[rid]) if rid in shape else None
+        return zone_at(q) if q else None
+
     out = {}
     for w in walls:
         dx, dy = w.end[0] - w.start[0], w.end[1] - w.start[1]
@@ -251,9 +343,9 @@ def area_sides(walls, areas):
                 t0, t1 = i / n, (i + 1) / n
                 m = (t0 + t1) / 2
                 p = (w.start[0] + dx * m - k * dy / L * off, w.start[1] + dy * m + k * dx / L * off)
-                hit = [a for a in areas if _inside(p, a["polygon"])]
-                if hit:
-                    segs.append([t0, t1, min(hit, key=lambda a: size[a["id"]])["id"]])
+                z = zone_at(p) or borrowed(w, side, m, p)
+                if z:
+                    segs.append([t0, t1, z])
             s[side] = [[round(a, 4), round(b, 4), z] for a, b, z in _merge(segs)]
         out[w.wall_id] = s
     return out

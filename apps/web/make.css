@@ -109,6 +109,7 @@ body:has(.mk, .wc) { overflow: hidden; }
 .wc-op.new { stroke-dasharray: .12 .06; }
 .wc-op.door.new { stroke: var(--lg); }
 .wc-op.gone { stroke: var(--lg-active); stroke-opacity: .45; }
+.wc-op.hot { stroke: var(--lg-active); } /* 지울 것 고르기 메뉴에서 가리킨 문·창 */
 .wc[data-mode="door"] .wc-stage > svg, .wc[data-mode="window"] .wc-stage > svg { cursor: copy; }
 .wc-acts { display: flex; flex: none; gap: 8px; }
 .wc-acts button { min-height: 44px; }

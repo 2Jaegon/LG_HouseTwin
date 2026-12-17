@@ -286,7 +286,8 @@ class PhotorealMixin:
             if len(q) >= limit:
                 raise TooMany(f"실사 이미지는 10분에 {limit}장까지 만들 수 있어요. 잠시 뒤 다시 눌러 주세요")
             q.append(t)  # 다시 그려도 한 장으로 센다
-        fin = p["scene_state"].get("finish_ids") or {}
+        st = p["scene_state"]
+        fin = st.get("finish_ids") or st.get("room_finishes") or st.get("room_floors")  # 방마다만 칠해도 같게
         lines, refs, boxes = self._photo_scene(p, products, objects)
         extra = "\n".join(x for x in [
             "Keep the wall and floor colors close to the 3D view." if fin else "",

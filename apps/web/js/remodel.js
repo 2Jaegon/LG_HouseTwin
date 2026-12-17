@@ -51,7 +51,8 @@ import { DIM_EDGE_PX, dimChainSvg, openMeasureView, savedText } from "./measurev
 import { pullDistance, snapMove, sashDistance, movedSeg, moveRange, movedWalls, outward, setOutline, fitMove as fitMoveTo, slideOpening, newOpeningAt, openingSpan, lengthEnds, lengthMove, moveNote as sharedMoveNote, mergedText, WIN_STYLES, WIN_PRESETS, wallTopMm, presetMm, presetTitle } from "./wallmove.js";
 import { sectionSvg, wallHeightLimits, opEnds, endsHtml, endsBand, wireEnds, opFromEnds, opFigure } from "./wallsection.js";
 import { swatchUrl, TEXTURE_KO } from "./finishes.js";
-import { askRemove, opAtScreen } from "./rmchoice.js";
+import { askRemove, removeItems } from "./rmchoice.js";
+import { liftAbove } from "./floatclear.js";
 import { mountSaveBar } from "./account.js";
 import { mountEditorHeader } from "./editorheader.js";
 import { fitCardHtml, VERDICT_LABEL } from "./guide.js";
@@ -350,6 +351,7 @@ export async function customer(pid) {
   studio.querySelector(".stage > .toolbar").addEventListener("click", () => foldDock(false), true);
   // 걸어 보기의 큰 도면은 정보 칸 위까지만 (칸 높이는 켠 것마다 달라 재서 CSS로 넘긴다)
   new ResizeObserver(([e]) => studio.querySelector(".canvas").style.setProperty("--sheet-h", `${e.target.offsetHeight}px`)).observe(document.getElementById("simctl"));
+  new ResizeObserver(([e]) => studio.querySelector(".canvas").style.setProperty("--order-card-h", `${e.target.offsetHeight}px`)).observe(document.getElementById("orderBar")); // 맞추기 카드를 구매·설치 위로
   if (saved.libFolded) foldLib(true);
   studio.addEventListener("click", (e) => { if (e.target === studio) openLib(false); }); // 서랍 바깥 어두운 곳
   document.getElementById("q").addEventListener("focus", () => { if (studio.classList.contains("app")) openLib(true); });
@@ -746,7 +748,7 @@ export async function customer(pid) {
         return;
       }
       hit = cabHost(hit);
-      if (wallPicking) { if (hit?.type === "wall") removeAt(hit.id, hit.opening, event, true); return; }
+      if (wallPicking) { if (hit?.type === "wall") removeAt(hit.id, hit.opening, event); return; }
       if (wallMatPick) { if (hit?.type === "wall") chooseWallMat(hit.id); return; }
       if (roomPicking() && !armed && !viewer.held() && hit?.type !== "placement" && hit?.type !== "object") { // 벽지 탭: 바닥·벽을 누르면 그 방을 칠할 곳으로
         const r = roomAt(viewer.roomPointAt(event));
@@ -1805,7 +1807,7 @@ export async function customer(pid) {
     const out = Object.fromEntries(["wall", "floor"].map((k) => [k, finById(curFinish(k)?.id)]).filter(([, f]) => f));
     const { places, sides } = PL(), shape = (rid) => places.find((q) => q.room_id === rid)?.polygon;
     const looks = (m) => Object.entries(m).map(([rid, v]) => [rid, finById(v.id) ? { finish: finById(v.id), tone: v.tone } : null]).filter(([rid, v]) => v && shape(rid));
-    const rooms = Object.fromEntries(looks(roomFin()));
+    const rooms = Object.fromEntries(looks(roomFin()).map(([rid, v]) => [rid, { ...v, polygon: shape(rid) }])); // 모양: 보는 들어 있는 방 벽지
     if (Object.keys(rooms).length) Object.assign(out, { rooms, sides });
     const floors = Object.fromEntries(looks(roomFloor()).map(([rid, v]) => [rid, { ...v, polygon: shape(rid) }]));
     if (Object.keys(floors).length) out.floors = floors;
@@ -3677,15 +3679,20 @@ export async function customer(pid) {
     toast("벽을 철거해 봤어요 (가상 체험). 실제 철거 가능 여부는 현장에서 확인해요");
     await refresh(true);
   });
-  // 벽 제거에서 문·창 자리를 누르면 벽과 그 문·창 중 지울 것을 고른다 (지예 12-16). 문·창이 없으면 바로 벽
-  removeAt = async (wid, opId, ev, in3d) => {
-    const live = room.openings.filter((o) => !o.closet && !(project.scene_state.hidden_openings || []).includes(o.opening_id));
-    const w = in3d && !opId && room.walls.find((x) => x.wall_id === wid); // 3D에서 문·창 상자를 못 맞혀도 누른 자리가 문·창 면이면
-    const op = opId ? live.find((o) => o.opening_id === opId) : w ? opAtScreen(ev.clientX, ev.clientY, live, w, (xz, y) => viewer.toScreen(xz, y)) : null;
-    if (!op) return removeWall(wid);
-    const pick = await askRemove({ x: ev.clientX, y: ev.clientY, type: op.type });
+  // 벽 제거에서 문·창이 달린 벽을 누르면(어디를 누르든) 벽 / 창 1 / 문 1 … 중 지울 것을 고른다 (지예 12-16). 문·창이 없으면 바로 벽
+  removeAt = async (wid, opId, ev) => {
+    const hidden = project.scene_state.hidden_openings || [];
+    const ops = room.openings.filter((o) => !o.closet && !hidden.includes(o.opening_id) && (o.wall_id === wid || o.opening_id === opId));
+    if (!ops.length) return removeWall(wid);
+    const markOp = (id) => { // 메뉴에서 가리킨 문·창: 평면도는 칠하고 3D는 테두리 (어느 것이 '창 1'인지)
+      document.querySelectorAll("#plan [data-op]").forEach((g) => g.classList.toggle("hot", g.dataset.op === id));
+      const o = ops.find((x) => x.opening_id === id), w = o && room.walls.find((x) => x.wall_id === o.wall_id);
+      viewer.setEdgeFrame?.(w ? { key: `rm:${id}`, start: w.start, end: w.end, thick: w.thickness_m, rect: opEnds(o), edges: [] } : null);
+    };
+    const pick = await askRemove({ x: ev.clientX, y: ev.clientY, items: removeItems(ops.map((o) => ({ id: o.opening_id, type: o.type, offset_m: o.offset_m }))), onHover: markOp });
     if (pick === "wall") return removeWall(wid);
-    if (pick === "op") return removeOpening(op);
+    const op = pick && ops.find((o) => o.opening_id === pick);
+    if (op) return removeOpening(op);
   };
   const removeOpening = guard(async (op) => {
     await put(`/api/projects/${pid}/openings/${op.opening_id}/hidden`, { hidden: true });
@@ -4197,7 +4204,12 @@ export async function customer(pid) {
       return viewer.toScreen([xz[0] + rr * Math.sin(a), xz[1] + rr * Math.cos(a)], base)[1]; }) : [];
     const above = Math.min(sy, ...ringYs) - r.top - h - 14, below = Math.max(viewer.toScreen(xz, base)[1], ...ringYs) - r.top + 14;
     const under = above < 8 && below + h <= r.height - 8;
-    const topPx = under ? below : Math.min(Math.max(above, 8), r.height - h - 8);
+    const topPx0 = under ? below : Math.min(Math.max(above, 8), r.height - h - 8);
+    // 하우니 단추·말풍선·구매·설치·맞추기 카드·미니맵 밑으로 들어가지 않게 그 위로 (물건이 3D 아래쪽 구석에 있을 때)
+    const pr = (actBar.offsetParent || canvasEl).getBoundingClientRect(); // 막대 left·top의 기준 상자 (3D 칸보다 8px 아래일 수 있다)
+    const floats = [...document.querySelectorAll(".bot-btn, .bot-hint, .side .order-bar, .setup-guide, .canvas .minimap")].map((e) => e.getBoundingClientRect())
+      .filter((q) => q.width && q.height).map((q) => ({ left: q.left - pr.left, right: q.right - pr.left, top: q.top - pr.top, bottom: q.bottom - pr.top }));
+    const topPx = Math.max(8, liftAbove({ left: left - w / 2, right: left + w / 2, top: topPx0, height: h }, floats));
     actBar.classList.add("near");
     actBar.classList.toggle("under", under);
     actBar.style.left = `${left}px`; actBar.style.top = `${topPx}px`;
