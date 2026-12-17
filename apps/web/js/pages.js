@@ -70,7 +70,7 @@ export async function selfScan() {
             <h2 id="upH">내 집 올리기</h2>
             <div class="slots">
               ${slotHtml("plan", ICON_PLAN, "도면", "", "치수가 적힌 평면도 이미지나 PDF", PLAN_ACCEPT)}
-              ${slotHtml("scan", ICON_SCAN, "스캔 파일", "", "RoomPlan USDZ나 전용 앱 스캔 묶음(zip)", ".usdz,.usd,.usda,.usdc,.zip")}
+              ${slotHtml("scan", ICON_SCAN, "스캔 파일", "", "RoomPlan USDZ나 전용 앱 스캔 묶음(zip). 룸스캔 정보 파일(json)도 같이 고를 수 있어요", ".usdz,.usd,.usda,.usdc,.zip,.json")}
             </div>
             <p class="slots-note" id="slotsNote">${SLOT_NOTE.none}</p>
             <div class="start-foot"><a class="quiet" href="#/r">스캔이 어렵다면 기사 방문 신청</a>
@@ -102,16 +102,17 @@ export async function selfScan() {
   document.getElementById("slotsNote").textContent = noteNone;
 
   // ---- 올리기: 스캔 파일(필수)과 도면(선택)을 칸을 나눠 받는다 ----
-  const picked = { scan: null, plan: null };
+  const picked = { scan: null, plan: null, info: null }; // info: 룸스캔 정보 파일(RoomScan-housetwin.json), 스캔과 같이 고른 것만
   const go = document.getElementById("go");
   const OK = { scan: /\.(usdz|usd|usda|usdc|zip)$/i, plan: /\.(png|jpe?g|webp|pdf)$/i };
   const setSlot = async (kind, f) => {
     if (f && kind === "plan") f = (await planFile(f)) || f;
     if (f && !OK[kind].test(f.name)) { toast(kind === "scan" ? "USDZ 파일이나 스캔 묶음(zip)을 올려 주세요" : "도면은 이미지나 PDF로 올려 주세요", true); return; }
     picked[kind] = f || null;
+    if (kind === "scan" && !f) picked.info = null;
     const el = document.querySelector(`[data-slot="${kind}"]`);
     el.classList.toggle("has", !!f);
-    el.querySelector(".slot-name").textContent = f ? f.name : "";
+    el.querySelector(".slot-name").textContent = f ? (kind === "scan" && picked.info ? `${f.name} + ${picked.info.name}` : f.name) : "";
     el.querySelector(".slot-file").hidden = !f;
     if (!f) el.querySelector("input").value = "";
     go.disabled = !picked.scan && !picked.plan;
@@ -120,16 +121,25 @@ export async function selfScan() {
     noteEl.dataset.mode = mode;
     noteEl.textContent = mode === "none" ? noteNone : (SLOT_NOTE[mode] || "");
   };
+  // 스캔 칸은 USDZ와 룸스캔 정보 파일(json)을 같이 받는다. json만 고르면 이미 고른 스캔에 붙인다
+  const pickFiles = (kind, files) => {
+    const list = [...files];
+    if (kind !== "scan") return setSlot(kind, list[0]);
+    const info = list.find((f) => /\.json$/i.test(f.name)), scan = list.find((f) => !/\.json$/i.test(f.name));
+    if (!scan && !picked.scan) { toast("룸스캔 정보 파일은 USDZ와 같이 골라 주세요", true); return; }
+    if (info || scan) picked.info = info || null; // 새 스캔만 고르면 예전 정보 파일은 뺀다
+    return setSlot("scan", scan || picked.scan);
+  };
   document.querySelectorAll("[data-slot]").forEach((el) => {
     const kind = el.dataset.slot, input = el.querySelector("input");
     el.onclick = (e) => { if (!e.target.closest(".slot-x")) input.click(); };
     el.onkeydown = (e) => { if ((e.key === "Enter" || e.key === " ") && e.target === el) { e.preventDefault(); input.click(); } };
     input.onclick = (e) => e.stopPropagation();
-    input.onchange = () => input.files[0] && setSlot(kind, input.files[0]);
+    input.onchange = () => input.files.length && pickFiles(kind, input.files);
     el.querySelector(".slot-x").onclick = () => setSlot(kind, null);
     el.ondragover = (e) => { e.preventDefault(); el.classList.add("over"); };
     el.ondragleave = () => el.classList.remove("over");
-    el.ondrop = (e) => { e.preventDefault(); el.classList.remove("over"); const f = e.dataTransfer.files[0]; if (f) setSlot(kind, f); };
+    el.ondrop = (e) => { e.preventDefault(); el.classList.remove("over"); if (e.dataTransfer.files.length) pickFiles(kind, e.dataTransfer.files); };
   });
   const create = async (blob, filename, name) => {
     const fd = new FormData();
@@ -150,7 +160,7 @@ export async function selfScan() {
       let p, fallbackPlanOnly = false;
       try {
         p = await makeHome({
-          scan: picked.scan, plan: picked.scan ? null : picked.plan, open: openHome, fold: true, // 화면이 편지로 접혀 날아간다
+          scan: picked.scan, info: picked.info, plan: picked.scan ? null : picked.plan, open: openHome, fold: true, // 화면이 편지로 접혀 날아간다
           // 스캔과 도면을 같이 올리면 스캔으로 집을 만든 뒤 도면 치수로 맞춘다. 도면에서 탈이 나도 집은 그대로 연다
           extra: picked.scan && picked.plan ? async (made) => {
             fp = (await uploadFloorplan(made.project_id, picked.plan, made.share_token).catch((e) => ({ floorplan: { note: e.message } }))).floorplan;
@@ -265,7 +275,7 @@ function slotHtml(kind, icon, title, need, hint, accept) {
     ${icon}<span class="slot-t"><b>${title}</b>${need ? `<em>${need}</em>` : ""}</span>
     <span class="slot-hint">${hint}</span>
     <span class="slot-file" hidden><span class="slot-name"></span><button class="slot-x" type="button" aria-label="${title} 빼기" title="빼기">×</button></span>
-    <input type="file" id="${kind === "scan" ? "file" : "fp"}" accept="${accept}" hidden></div>`;
+    <input type="file" id="${kind === "scan" ? "file" : "fp"}" accept="${accept}"${kind === "scan" ? " multiple" : ""} hidden></div>`;
 }
 
 const isApprovedTech = (u) => !!u && (u.role === "admin" || (u.role === "technician" && u.status === "approved"));

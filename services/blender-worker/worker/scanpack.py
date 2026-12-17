@@ -13,7 +13,8 @@ MAX_ENTRIES = 500
 MAX_TOTAL = 500_000_000
 # 묶음 안 이름 → 꺼낼 이름. RoomPlan 원본 room.json은 우리 room.json을 덮지 않게 이름을 바꾼다
 KNOWN = {"points.ply": "points.ply", "objects.json": "objects.json", "metadata.json": "metadata.json",
-         "structure.json": "structure.json", "room.json": "roomplan.json"}
+         "structure.json": "structure.json", "room.json": "roomplan.json",
+         "roomscan-housetwin.json": "RoomScan-housetwin.json"}  # 룸스캔 정보 파일 (worker/sidecar.py)
 
 
 def _entries(z: zipfile.ZipFile) -> list[zipfile.ZipInfo]:

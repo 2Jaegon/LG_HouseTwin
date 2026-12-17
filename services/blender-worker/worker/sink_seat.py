@@ -88,7 +88,7 @@ def _seat(s: RoomObject, o: RoomObject) -> list[RoomObject]:
         unit = o.model_copy(update={"object_id": s.object_id, "category": "sink"})
     else:
         unit = box(s.object_id, "sink", u0, u1, v0, v1, o.yaw_rad if b >= 0 or D <= DEEP_M else o.yaw_rad + math.pi)
-    return out + [unit]
+    return out + [unit.model_copy(update={"roomplan_id": s.roomplan_id, "lidar": s.lidar})]  # 싱크대 칸은 개수대의 RoomPlan id·룸스캔 값
 
 
 def seat_sinks(room: Room, bath: Callable[[], set[str]] = set) -> Room:
@@ -98,16 +98,23 @@ def seat_sinks(room: Room, bath: Callable[[], set[str]] = set) -> Room:
     if not any(_host(s, objects) for s in objects):
         return room
     skip, changed = bath(), False
+    groups = [list(g.object_ids) for g in room.joined_groups]
     for s in [s for s in objects if s.object_id not in skip]:
         host = _host(s, objects)
         if host is None:
             continue
         i = objects.index(host)
-        objects = [x for x in objects[:i] + _seat(s, host) + objects[i + 1:] if x is not s]
+        made = _seat(s, host)
+        objects = [x for x in objects[:i] + made + objects[i + 1:] if x is not s]
+        for g in groups:  # 룸스캔 맞붙은 묶음: 떼어 낸 조각과 싱크대 칸도 하부장 자리에 같이 든다
+            if host.object_id in g:
+                k = g.index(host.object_id)
+                g[k:k + 1] = [m.object_id for m in made if m.object_id == host.object_id or m.object_id not in g]
         changed = True
     if not changed:
         return room
     taken = [o.object_id for o in objects]
     if len(taken) != len(set(taken)):  # 조각 이름이 다른 물건과 겹치면 고치지 않는다 (id가 가리키는 것이 바뀌면 안 된다)
         return room
-    return room.model_copy(update={"objects": objects})
+    return room.model_copy(update={"objects": objects, "joined_groups": [
+        g.model_copy(update={"object_ids": ids}) for g, ids in zip(room.joined_groups, groups)]})

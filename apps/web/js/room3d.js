@@ -4,7 +4,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { finishTexture, tileMeters, BUMP, ROUGH } from "./finishes.js";
-import { partsOf, partColours, lookOf } from "./furncolors.js";
+import { partsOf, partColours, lookOf, sharesTop } from "./furncolors.js";
 import { rowXs } from "./repeat.js";
 import { builtinFurniture } from "./planbuiltins.js";
 import { ceilingHeight, doorHang, isSliding, SLIDE_LAP_M, SLIDE_TRACK_M, slideReach } from "./walk.js";
@@ -210,6 +210,7 @@ export function furnish(model, isCurrent, categoryOf = () => null, colorOf = () 
     (built?.length ? Promise.resolve({ builtin: built }) : flat ? Promise.resolve({ cooktop: true }) : furnitureTemplate(look)).then((t) => {
       if (!t || !isCurrent()) return;
       const fitted = t.builtin ? builtinFurniture(t.builtin) : t.cooktop ? cooktop(box.scale) : fitFurniture(t.scene, t.ref, box.scale);
+      if (sharesTop(box.userData.joined, look)) flatTop(fitted);
       fitted.position.set(box.position.x, box.position.y - box.scale.y / 2, box.position.z);
       fitted.quaternion.copy(box.quaternion);
       tintFurniture(fitted, look, colorOf(box.name), partColorsOf(box.name));
@@ -219,6 +220,24 @@ export function furnish(model, isCurrent, categoryOf = () => null, colorOf = () 
       box.castShadow = false;
       (box.parent || model).add(fitted);
     });
+  }
+}
+
+/** 맞붙은 하부장 상판: 모서리를 굴린 상판 대신 모서리 없는 판을 같은 자리·재질로 둔다. 옆 장 판과 면이 이어져 한 장으로 보인다 */
+function flatTop(g) {
+  const tops = [];
+  g.traverse((o) => { if (o.isMesh && o.material?.name === "stone") tops.push(o); });
+  for (const o of tops) {
+    o.geometry.computeBoundingBox();
+    const b = o.geometry.boundingBox, size = b.getSize(new THREE.Vector3()).multiply(o.scale);
+    const slab = new THREE.Mesh(new THREE.BoxGeometry(size.x, size.y, size.z), o.material);
+    slab.position.copy(b.getCenter(new THREE.Vector3()).multiply(o.scale).add(o.position));
+    slab.quaternion.copy(o.quaternion);
+    slab.name = o.name;
+    slab.castShadow = slab.receiveShadow = true;
+    slab.userData = { ...o.userData };
+    o.parent.add(slab);
+    o.removeFromParent();
   }
 }
 

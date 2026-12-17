@@ -113,13 +113,17 @@ def boxes_for_room(room: Room, state: dict | None = None) -> list[dict]:
                       "color": colors.get(o.type, colors["opening"]),
                       **({"extras": extras} if (extras := _door_extras(o, L, room.openings)) else {})})
     basins = set(state.get("bath_sinks") or ())  # 욕실 개수대는 세면대 모양으로 (worker/rooms.py bath_sinks)
+    # 룸스캔이 맞붙었다고 한 상자 묶음: 웹이 한 장으로 그린다 (room3d.furnish)
+    joined = {oid: {"band": g.band, "group": i, "top_m": g.top_m} for i, g in enumerate(room.joined_groups) for oid in g.object_ids}
     for ob in room.objects:
         builtin = getattr(ob, "plan_builtin", None)
+        extras = {**({"plan_builtin": builtin.model_dump(),
+                      "builtin_parts": builtin_parts((ob.bbox_m.w, ob.bbox_m.h, ob.bbox_m.d), builtin.door_count)} if builtin else {}),
+                  **({"joined": joined[ob.object_id]} if ob.object_id in joined else {})}
         boxes.append({"name": ob.object_id, "kind": "object", "center": list(ob.position),
                       "size": [ob.bbox_m.w, ob.bbox_m.h, ob.bbox_m.d], "yaw": ob.yaw_rad, "color": colors["object"],
                       "category": "basin" if ob.object_id in basins else ob.category,
-                      **({"extras": {"plan_builtin": builtin.model_dump(),
-                                     "builtin_parts": builtin_parts((ob.bbox_m.w, ob.bbox_m.h, ob.bbox_m.d), builtin.door_count)}} if builtin else {})})
+                      **({"extras": extras} if extras else {})})
     for pl in state.get("placements") or []:
         w_, h_, d_ = pl["size_m"]
         body = cabinet_layout(pl["cab"]) if pl.get("cab") else None

@@ -25,6 +25,7 @@ from core.models import BBox, Opening, Room, RoomLabel, RoomObject, ScannedDims,
 
 from .ceiling import level_ceiling
 from .pointcloud import aligned, apply_layers, levels, measure_objects
+from .sidecar import alignment, attach, joined_groups, read_sidecar
 from .orient import clear_side_walls, fix_wall_facing_fixtures, orient_objects, seat_on_wall
 from .tidy import GAP_M, _thick, _touches, tidy_openings
 
@@ -301,7 +302,7 @@ def _hole_openings(walls_raw, walls: list[Wall], openings: list[Opening], floor_
     구멍은 스캔이 잰 자리 그대로 둔다: 닿는 벽 몸통에 걸친 만큼만 빼고, 옆 문·창과 5 cm 틈만 둔다"""
     out: list[Opening] = []
     count = {t: sum(1 for o in openings if o.type == t) for t in ("opening", "window")}
-    for (_, _, _, _, holes, _), w in zip(walls_raw, walls):
+    for (_, _, _, _, holes, _, _), w in zip(walls_raw, walls):
         a, b = np.array(w.start), np.array(w.end)
         L = float(np.linalg.norm(b - a))
         if not holes or L < 1e-6:
@@ -358,15 +359,18 @@ def _r(x: float, nd: int = 4) -> float:
     return 0.0 if v == 0 else v
 
 
-def convert_stage(stage: Usd.Stage, points: np.ndarray | None = None, layers: dict | None = None) -> Room:
-    """points: 전용 앱 LiDAR 점(N×3, USDZ와 같은 세계 좌표), layers: 앱 objects.json. 둘 다 물체만 바꾼다 (벽·문·창은 USDZ 그대로)"""
+def convert_stage(stage: Usd.Stage, points: np.ndarray | None = None, layers: dict | None = None,
+                  sidecar: dict | None = None) -> Room:
+    """points: 전용 앱 LiDAR 점(N×3, USDZ와 같은 세계 좌표), layers: 앱 objects.json,
+    sidecar: 룸스캔 정보 파일 RoomScan-housetwin.json (worker/sidecar.py). 셋 다 물체만 바꾼다 (벽·문·창은 USDZ 그대로)"""
+    sidecar = read_sidecar(sidecar)
     scale = UsdGeom.GetStageMetersPerUnit(stage) or 1.0
     up = UsdGeom.GetStageUpAxis(stage)
 
-    elements: list[tuple[str, str, str, np.ndarray, object, object]] = []  # (kind, category, parent path, corners, 스캔 틀, 벽 방향)
+    elements: list[tuple[str, str, str, np.ndarray, object, object, str]] = []  # (kind, category, parent path, corners, 스캔 틀, 벽 방향, 이름)
     it = iter(Usd.PrimRange(stage.GetPseudoRoot()))
     for prim in it:
-        if not prim.IsA(UsdGeom.Imageable):
+        if not prim.IsA(UsdGeom.Imageable) or prim.GetParent().IsPseudoRoot():  # 맨 위 프림은 파일 전체다: 이름에 숫자가 있어도 요소가 아니다
             continue
         c = classify(prim.GetName())
         if c is None:
@@ -379,14 +383,14 @@ def convert_stage(stage: Usd.Stage, points: np.ndarray | None = None, layers: di
         if len(corners):
             frame = _scan_frame(prim, scale, up) if kind == "object" else _wall_holes(prim, scale, up) if kind == "wall" else None
             own = _wall_frame(prim, up) if kind == "wall" else None  # 벽 방향 = 행렬의 로컬 x (짧은 벽도 눕지 않게), 잰 면 쪽 = +z
-            elements.append((kind, cat, str(prim.GetParent().GetPath()), corners, frame, own))
+            elements.append((kind, cat, str(prim.GetParent().GetPath()), corners, frame, own, prim.GetName()))
 
     walls_raw = [e for e in elements if e[0] == "wall"]
     floor_y = min((e[3][:, 1].min() for e in walls_raw), default=0.0)
 
     walls: list[Wall] = []
     wall_by_group: dict[str, Wall] = {}
-    for i, (_, _, parent, cs, _, own) in enumerate(walls_raw):
+    for i, (_, _, parent, cs, _, own, _) in enumerate(walls_raw):
         center, axis, length, thick, (y0, y1) = _plan_obb(cs, own[0] if own else None)
         s, e = center - axis * length / 2, center + axis * length / 2
         side = None if own is None else (1 if float(np.array([-axis[1], axis[0]]) @ own[1]) > 0 else -1)
@@ -401,7 +405,8 @@ def convert_stage(stage: Usd.Stage, points: np.ndarray | None = None, layers: di
     objects: list[RoomObject] = []
     known: set[str] = set()  # 스캔이 앞쪽을 알려 준 가구
     counters: dict[str, int] = {}
-    for kind, cat, parent, cs, frame, _ in elements:
+    names: dict[str, str] = {}  # object_id → 메시 이름 (룸스캔 usdzNames로 UUID를 찾는다)
+    for kind, cat, parent, cs, frame, _, name in elements:
         if kind == "wall":
             continue
         center, axis, length, depth, (y0, y1) = _plan_obb(cs)
@@ -425,6 +430,7 @@ def convert_stage(stage: Usd.Stage, points: np.ndarray | None = None, layers: di
                 position=(_r(cx), _r(cy - floor_y), _r(cz)), yaw_rad=_r(yaw),
             ))
             known.add(objects[-1].object_id)
+            names[objects[-1].object_id] = name
         else:
             counters["o"] = counters.get("o", 0) + 1
             objects.append(RoomObject(
@@ -433,6 +439,7 @@ def convert_stage(stage: Usd.Stage, points: np.ndarray | None = None, layers: di
                 position=(_r(center[0]), _r((y0 + y1) / 2 - floor_y), _r(center[1])),
                 yaw_rad=_r(math.atan2(axis[1], axis[0])),
             ))
+            names[objects[-1].object_id] = name
     deep: set[str] = set()  # 점으로 깊이까지 잰 장
     if layers:
         before = {o.object_id for o in objects}
@@ -446,6 +453,8 @@ def convert_stage(stage: Usd.Stage, points: np.ndarray | None = None, layers: di
     floors = _floors(stage, scale, up)
     guessed = {o.object_id: o for o in orient_objects(objects, walls)}
     objects = fix_wall_facing_fixtures([o if o.object_id in known else guessed[o.object_id] for o in objects], walls)
+    if sidecar:  # 앞쪽을 정한 뒤, 벽에 대고 집을 돌리기 전: 정보 파일과 아직 같은 좌표다
+        objects = attach(objects, names, sidecar)
     measured = {o.object_id: o for o in objects if o.object_id in deep}
     objects = [measured.get(o.object_id, o) for o in seat_on_wall(objects, walls)]  # 스캔이 못 본 벽 앞에 떠 있는 붙박이 장·가전은 벽에 댄다. 점으로 깊이를 잰 장은 그대로
     aside = {o.object_id: o for o in clear_side_walls(objects, walls)}  # 옆 벽에 묻힌 줄은 빼낸다: 벽 면을 잰 RoomPlan 스캔만 (벽을 가운데 줄로 그린 파일은 그대로)
@@ -453,7 +462,8 @@ def convert_stage(stage: Usd.Stage, points: np.ndarray | None = None, layers: di
     openings = tidy_openings(Room(walls=walls, openings=openings)).openings  # 문·창 요소만 바로잡는다. 벽 메시 구멍은 잰 자리 그대로
     openings += _hole_openings(walls_raw, walls, openings, floor_y)
     room = Room(walls=walls, openings=openings, objects=objects, labels=_sections(stage, scale, up),
-                floor=floors[0] if floors else None, floors=floors or None)
+                floor=floors[0] if floors else None, floors=floors or None,
+                **({"joined_groups": joined_groups(objects, sidecar), "lidar_alignment": alignment(sidecar)} if sidecar else {}))
     return square_up(level_ceiling(room))  # 천장까지 선 벽은 스캔 최대 높이로 (worker/ceiling.py)
 
 
@@ -509,7 +519,8 @@ def _nearest_wall(walls: list[Wall], pt) -> tuple[Wall | None, float]:
     return best, best_u
 
 
-def convert_usdz(path: str | Path, points: np.ndarray | None = None, layers: dict | None = None) -> Room:
+def convert_usdz(path: str | Path, points: np.ndarray | None = None, layers: dict | None = None,
+                 sidecar: dict | None = None) -> Room:
     p = Path(path).resolve()
     try:
         stage = Usd.Stage.Open(str(p))
@@ -524,10 +535,10 @@ def convert_usdz(path: str | Path, points: np.ndarray | None = None, layers: dic
             shutil.copy2(p, tmp)
             stage = Usd.Stage.Open(str(tmp))
             if stage is not None:
-                return convert_stage(stage, points, layers)
+                return convert_stage(stage, points, layers, sidecar)
     if stage is None:
         raise ValueError(f"USD 파일을 열 수 없음: {path}")
-    return convert_stage(stage, points, layers)
+    return convert_stage(stage, points, layers, sidecar)
 
 
 if __name__ == "__main__":
