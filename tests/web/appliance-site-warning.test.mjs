@@ -25,3 +25,10 @@ test('site reason strings are escaped rather than rendered as HTML',()=>{
   assert.match(html,/&lt;script&gt;/);
   assert.doesNotMatch(html,/<script>/);
 });
+
+test('portable cooktop support surface failure is explained in the space row',()=>{
+  const html=fitCardHtml({verdict:'no_fit',reasons:[{code:'needs_support_surface',verdict:'no_fit',label:'제품을 받칠 지지면이 필요해요'}]});
+  assert.match(html,/놓을 공간/);
+  assert.match(html,/제품을 받칠 지지면이 필요해요/);
+  assert.doesNotMatch(html,/설치 가능합니다/);
+});
