@@ -434,8 +434,10 @@ class WallMixin:
         return self._wall_saved(pid, p, fixed, {"wall_id": wall_id, "height_m": fixed.wall(wall_id).scanned.height_m, "openings_removed": gone})
 
     def add_wall_opening(self, pid: str, wall_id: str, kind: str, width_m: float, height_m: float | None = None,
-                         sill_m: float | None = None, style: str | None = None, offset_m: float | None = None) -> dict:
-        """편집기에서 벽에 문·창을 새로 낸다 (발코니를 막은 벽에 창 넣기). 자리를 안 주면 벽 가운데."""
+                         sill_m: float | None = None, style: str | None = None, offset_m: float | None = None,
+                         operation: str | None = None, hinge: str | None = None, swing: str | None = None) -> dict:
+        """편집기에서 벽에 문·창을 새로 낸다 (발코니를 막은 벽에 창 넣기). 자리를 안 주면 벽 가운데.
+        operation·hinge·swing: 복사한 문을 붙여넣을 때 원래 문처럼 열리게 (문만)."""
         from .service import Invalid
 
         room = self._load_room(pid)
@@ -447,6 +449,9 @@ class WallMixin:
             fixed, [oid] = edit_openings(room, put=[(wall_id, kind, off, width_m)])
             if height_m is not None or sill_m is not None or style:
                 fixed = resize_opening(fixed, oid, None, height_m, sill_m, style)
+            if kind == "door" and (operation or hinge or swing):
+                how = {k: v for k, v in (("operation", operation), ("hinge", hinge), ("swing", swing)) if v}
+                fixed = fixed.model_copy(update={"openings": [o.model_copy(update=how) if o.opening_id == oid else o for o in fixed.openings]})
         except NoRoom:
             raise Invalid("그 벽에는 그 폭이 들어갈 자리가 모자라요. 폭을 줄이거나 다른 벽에 넣어 주세요")
         except ValueError:

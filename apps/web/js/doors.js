@@ -29,7 +29,7 @@ export function mountDoors(ctx) {
   let catalogError = '', renderedVersion = null;
   if (!document.getElementById("dr-css")) document.head.insertAdjacentHTML("beforeend", `<style id="dr-css">${CSS}</style>`);
   const ready = api("/api/doors/models").then((d) => {
-    meta = d; if (ctx.project() && ctx.room()) ctx.draw();
+    meta = d; if (ctx.project() && ctx.room()) { ctx.draw(); ctx.renderInspector(); } // 창·문 카드의 문 디자인 이름도
   }).catch((e) => { catalogError = e.message || '문 목록을 받지 못했어요'; });
   const installs = () => ctx.project()?.scene_state.doors || [];
   const savedAt = (oid) => installs().find((d) => d.opening_id === oid) || null;
@@ -287,6 +287,7 @@ export function mountDoors(ctx) {
     close,
     active: () => openId,
     has: (oid) => !!savedAt(oid),
+    modelName: (id) => modelOf(id)?.name || null,
     panel,
     sync,
     plan,
