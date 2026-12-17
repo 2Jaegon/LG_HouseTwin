@@ -49,3 +49,14 @@ def test_three_names_split_into_three_without_gaps():
         assert in_poly(s, piece)
         for a in edge_angles(piece):
             assert min(a, 90 - a) < 1e-6
+
+
+def test_cut_off_corner_goes_to_the_side_it_opens_onto():
+    """자른 선 아래로 떨어져도 거실과 장으로 막힌 복도 칸은 이어진 주방 쪽 몫 (12-17 지예: 붙박이장 옆 복도가 거실로 잡힘)"""
+    # 주방(위) 10×4, 거실(왼쪽 아래) 5×6, 오른쪽 아래 복도 2×2는 위 주방으로만 트여 있고 거실과는 장(5~7)으로 막힘
+    cell = [(0, 0), (10, 0), (10, 4), (9, 4), (9, 6), (7, 6), (7, 4), (5, 4), (5, 10), (0, 10)]
+    kitchen, living = split_by_spots(cell, [(5, 2), (2.5, 7)])
+    assert in_poly((8, 5), kitchen) and not in_poly((8, 5), living)
+    assert in_poly((2.5, 7), living) and in_poly((5, 2), kitchen)
+    assert poly_area(kitchen) + poly_area(living) == pytest.approx(poly_area(cell), abs=0.01)
+
