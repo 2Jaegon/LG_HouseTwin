@@ -227,7 +227,7 @@ export function cabPanelHtml({ x, app, product, kind, finishes, candidates = [],
     + (c.glass ? `<div class="cab-finrow"><span>유리</span><div class="cab-sws" role="radiogroup" aria-label="유리">${(finishes.glass || []).map((f) => swatch(f, c.glass === f.id, "glass")).join("")}</div></div>` : "");
   const many = others.length ? `<div class="cab-many"><span>같이 바꿀 장</span>${others.map((o) => `<label class="chip"><input type="checkbox" data-also="${esc(o.id)}" ${pick.includes(o.id) ? "checked" : ""}>${esc(o.label)}</label>`).join("")}</div>` : "";
   return `<div class="cab-panel">
-    <div class="cab-head"><div><span class="cab-kicker">빌트인 주방 · 맞춤장</span><h2 class="insp-name">${esc(kind?.label || KIND_LABEL[c.kind])}</h2></div>
+    <div class="cab-head"><div><span class="cab-kicker">맞춤장</span><h2 class="insp-name">${esc(kind?.label || KIND_LABEL[c.kind])}</h2></div>
       <button class="ghost small insp-close" id="inspClose" aria-label="선택 풀기">닫기</button></div>
     ${host ? `<div class="seg2 cab-mode" role="group" aria-label="만드는 방법" title="${existing ? "줄자로 잰 장 안쪽 치수를 그대로 써요. 가전을 바꿔도 장 크기는 그대로예요" : "공식 기준이 있는 가전은 안쪽 권장 치수로 장을 맞춰요. 숫자는 설계값이에요"}"><button data-mode="new" aria-pressed="${!existing}" class="${existing ? "" : "on"}">새 장 설계</button><button data-mode="existing" aria-pressed="${existing}" class="${existing ? "on" : ""}">기존 장에 넣기</button></div>
       ${appRow}${picker}` : ""}

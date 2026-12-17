@@ -348,6 +348,16 @@ class CabinetMixin:
             raise self._invalid(f"{KINDS[kind]['label']}에는 {prod.name}을 넣을 수 없어요")
         return prod
 
+    @staticmethod
+    def _cab_resized(x: dict, cfg: dict) -> None:
+        """장 설정·크기를 바꾼다. 깊이가 바뀌어도 뒷면은 그 자리에 (벽에 붙은 장이 벽에서 떨어지거나 벽을 뚫지 않게)."""
+        old_d = (x.get("size_m") or [0, 0, 0])[2]
+        x["cab"], x["size_m"] = cfg, [cfg["outer_mm"][a] / 1000 for a in "whd"]
+        dd = (x["size_m"][2] - old_d) / 2
+        if old_d and dd:
+            _, f = _uf(x["yaw_rad"])
+            x["center_xz"] = [x["center_xz"][0] + f[0] * dd, x["center_xz"][1] + f[1] * dd]
+
     def _cab_fit(self, kind: str, sku: str, cfg: dict) -> dict:
         """고른 가전에 맞춘 새 장: 공식 기준이 있으면 안쪽 권장 치수로, 없으면 몸체 + 설치가이드 여유로."""
         return suggest(kind, self.cab_rules.get(sku), cfg) or size_bay(cfg, self.catalog.get(sku))
@@ -429,8 +439,7 @@ class CabinetMixin:
         if cur.get("mode") == "new":
             cur.pop("measured_mm", None)
         cfg = self._cab_cfg(cur)
-        x["cab"] = cfg
-        x["size_m"] = [cfg["outer_mm"][a] / 1000 for a in "whd"]
+        self._cab_resized(x, cfg)
         if "base_mm" in cfg and x.get("hung"):
             x["base_m"] = cfg["base_mm"] / 1000
         self._rejudge_all(room, p)
@@ -439,7 +448,7 @@ class CabinetMixin:
 
     def set_cabinet_appliance(self, pid: str, placement_id: str, sku: str | None, resize: bool = False) -> dict:
         """장에 가전을 넣거나 바꾸거나 뺀다(sku=None). 기존 장은 크기를 그대로 두고,
-        새 장은 resize=True일 때만 그 모델의 공식 권장 안쪽 치수로 다시 맞춘다 (기준이 없으면 그대로)."""
+        새 장은 resize=True일 때만 그 모델에 맞춰 다시 잡는다 (공식 권장 안쪽 치수, 없으면 몸체 + 설치 여유)."""
         room, p = self.get_room(pid), self.get_project(pid)
         cab = self._find_placement(p, placement_id)
         if not cab.get("cab"):
@@ -454,7 +463,7 @@ class CabinetMixin:
             if resize and cab["cab"]["mode"] == "new":
                 cfg = self._cab_fit(kind, sku, cab["cab"])
                 if cfg:
-                    cab["cab"], cab["size_m"] = cfg, [cfg["outer_mm"][a] / 1000 for a in "whd"]
+                    self._cab_resized(cab, cfg)
             d = prod.product_dims_mm
             if d.w is None or d.h is None or d.d is None:
                 raise self._invalid("제품 치수 정보가 없어 넣을 수 없어요")

@@ -124,3 +124,22 @@ _spec = __import__("importlib.util").util.spec_from_file_location(
 _home = __import__("importlib.util").util.module_from_spec(_spec)
 _spec.loader.exec_module(_home)
 env = _home.env
+
+
+def _back(x):
+    import math
+    fx, fz = math.cos(x["yaw_rad"]), math.sin(x["yaw_rad"])  # 장 정면 방향 (service_cabinet._uf)
+    return [round(x["center_xz"][0] - fx * x["size_m"][2] / 2, 3), round(x["center_xz"][1] - fz * x["size_m"][2] / 2, 3)]
+
+
+def test_changing_cabinet_depth_keeps_its_back_on_the_wall(env):
+    c, home, s = env
+    pid = home()
+    cab = c.post(f"/api/projects/{pid}/cabinets", json={"kind": "appliance_tall", "sku": "W2520WZNM", "center_xz": [2.0, 2.0], "yaw_rad": 1.2}).json()["placement"]
+    cid, back = cab["placement_id"], _back(cab)
+    c.put(f"/api/projects/{pid}/cabinets/{cid}/appliance", json={"sku": "SC5GMR80S", "resize": True})
+    now = next(x for x in c.get(f"/api/projects/{pid}").json()["scene_state"]["placements"] if x["placement_id"] == cid)
+    assert now["size_m"][2] < cab["size_m"][2] and _back(now) == back
+    c.patch(f"/api/projects/{pid}/cabinets/{cid}", json={"outer_mm": {"d": 950}})
+    now = next(x for x in c.get(f"/api/projects/{pid}").json()["scene_state"]["placements"] if x["placement_id"] == cid)
+    assert now["size_m"][2] == 0.95 and _back(now) == back
