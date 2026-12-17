@@ -27,3 +27,24 @@ test("보 가운데가 들어 있는 칠한 방 (겹치면 작은 방)", () => {
   assert.equal(paintedRoomAt({ rooms }, 9, 4), null); // 칠한 방 밖: 집 전체 벽지
   assert.equal(paintedRoomAt({}, 6, 4), null);
 });
+
+// 직접 세운 벽(decor:wall)도 벽지를 따른다. 3D에서 가구처럼 그려져 벽지를 아예 안 받았다 (지예 12-17)
+const { builtWallLook } = await import("../../apps/web/js/room3d.js");
+const wall = (center_xz, extra = {}) => ({ sku: "decor:wall", center_xz, yaw_rad: Math.PI / 2, size_m: [2, 2.3, 0.1], ...extra });
+const WHOLE = { id: "w0" };
+
+test("세운 벽: 그 자리 칠한 방 벽지, 없으면 집 전체 벽지", () => {
+  assert.equal(builtWallLook({ rooms }, wall([3, 2])).tone, "#445566");
+  assert.equal(builtWallLook({ rooms }, wall([6, 4])).tone, "#112233");
+  assert.deepEqual(builtWallLook({ rooms, wall: WHOLE, wallTone: "#ABCDEF" }, wall([9, 4])), { finish: WHOLE, tone: "#ABCDEF" });
+  assert.equal(builtWallLook({}, wall([9, 4])), null);
+});
+
+test("방 테두리에 세운 벽(창 자리 메움)은 안쪽 방 벽지", () => {
+  // big 방 위 테두리 z=5에 x 방향으로 세운 벽: 안쪽(z<5)이 big
+  assert.equal(builtWallLook({ rooms }, wall([6, 5], { yaw_rad: Math.PI / 2 })).tone, "#112233");
+});
+
+test("세운 벽에 직접 고른 색이 있으면 그 색 그대로", () => {
+  assert.equal(builtWallLook({ rooms }, wall([3, 2], { hex: "#FF0000" })), null);
+});

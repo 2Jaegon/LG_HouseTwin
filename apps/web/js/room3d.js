@@ -552,6 +552,21 @@ export function paintedRoomAt(finishes, x, z) {
   return hit.sort((a, b) => polyArea(a[1].polygon) - polyArea(b[1].polygon))[0]?.[0] ?? null;
 }
 
+/** 직접 세운 벽(decor:wall)에 바를 벽지 {finish, tone}: 양쪽 면 앞 자리 중 칠한 방·영역 것, 없으면 집 전체 벽지(finishes.wall·wallTone).
+ *  그 벽에 직접 고른 색(hex·부위 색)이 있으면 null (고른 색 그대로). 벽지를 새로 칠하면 서버가 그 색을 지운다
+ *  shortcut: 벽 하나에 벽지 하나 (두 방 사이에 세운 벽도 먼저 찾은 쪽 방 것). 면마다 다르게 하려면 wall 메시를 면별 재질로 나눈다 */
+export function builtWallLook(finishes, p) {
+  if (p.hex || p.part_colors) return null;
+  const a = (p.yaw_rad ?? Math.PI / 2) - Math.PI / 2, off = (p.size_m?.[2] || 0.1) / 2 + 0.15, [x, z] = p.center_xz;
+  for (const k of [1, -1]) {
+    const rid = paintedRoomAt(finishes, x - Math.sin(a) * off * k, z + Math.cos(a) * off * k);
+    if (rid) return finishes.rooms[rid];
+  }
+  return finishes.wall ? { finish: finishes.wall, tone: finishes.wallTone } : null;
+}
+
+export { finishMaterial };
+
 /** 바닥 마루, 벽 걸레받이, 창 유리·창틀, 문 나무·문틀. 반환: 컷어웨이(앞쪽 벽 흐리게)에 넣을 메시들
  *  finishes = { wall?: 마감재, floor?: 마감재, rooms?: {room_id: {finish, tone}}, sides?: {wall_id: {left, right}}, floors?: {id: {finish, tone, polygon}} }
  *  (마감재 = data/finishes의 항목. rooms·sides는 방·영역마다 칠한 벽지: GET /rooms, floors는 방·영역마다 깐 바닥재)
