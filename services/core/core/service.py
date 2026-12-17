@@ -79,6 +79,7 @@ from .service_photoreal import PhotorealMixin
 from .service_runs import RunMixin, app_out
 from .service_walls import WallMixin, unpaint_built_walls
 from .service_sites import SiteMixin
+from .service_target import TargetMixin
 from .service_visits import VisitMixin
 from .store import Store
 
@@ -193,7 +194,7 @@ PLAN_SCALE_OK = (0.9, 1.1)  # 치수가 적힌 도면: 스캔을 이 배율 밖�
 
 class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin, CatalogPlacementMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin, GroupMixin, SelectionMixin, KitchenMixin,
               AssemblyMixin, LayoutMixin, PlanMixin, AreaMixin, AsmEditMixin, ReferenceMixin, HomeMixin, WallMixin, VisitMixin,
-              AlternativesMixin, SiteMixin):
+              AlternativesMixin, SiteMixin, TargetMixin):
     def __init__(self, storage: Path | None = None, catalog: Catalog | None = None, fit_cfg: FitConfig | None = None,
                  stylist=None, product_reader=None, benefit_client: LgbClient | None = None):
         self.root = Path(storage or config.storage_dir())
@@ -2113,6 +2114,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
                    "verdict": fit.verdict.value, "wall_id": fit.wall_id, "reasons": []})
         p["scene_state"]["placements"] = pl
         self._assert_floor_changes(room,p,before)
+        self._utility_sync(p, room)  # 영역에 놓기는 전체 재판정을 안 거쳐 설비 경고만 따로
         self._save_project(p)
         out = self._rebuild(pid)
         out["fit"] = fit.to_dict()
@@ -2714,6 +2716,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         self._model_review_placements(p)
         self._appliance_site_sync(room, p)
         self._measure_sync(room, p)
+        self._utility_sync(p, room)
 
     def pose_check(self, pid: str, sku: str, center_xz, yaw_rad: float = 0.0, snap: bool = True,
                    placement_id: str | None = None, size_m=None, base_m: float | None = None, slot: bool = True,

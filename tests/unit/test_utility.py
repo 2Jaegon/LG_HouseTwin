@@ -224,3 +224,40 @@ def test_mixed_work_headline_names_each_group():
     pins = [pin("power", status="candidate"), pin("water", status="candidate"), pin("drain")]
     r = U.judge(DW, AT, pins)
     assert U.headline("fit", r) == "공간 배치 가능 · 콘센트·급배수 공사 필요"
+
+
+# ---- 놓을 때 바로 띄우는 경고 (warn_lines): 근처에 표시한 설비가 없으면 알린다. 없다고 단정하지 않는다 ----
+SINK = {"sku": "decor:cab_sink", "category": "sink", "name": "싱크대"}
+TUB = {"sku": "obj", "category": "bathtub", "name": "욕조"}
+
+
+def test_sink_and_bathtub_need_water_and_drain_but_are_not_complete():
+    for p in (SINK, TUB):
+        n = U.needs_for(p)
+        assert n["needs"] == ["water", "drain"]
+        assert n["complete"] is False  # 공식 연결 조건 자료가 없어 비율을 만들지 않는다
+
+
+def test_warn_when_no_outlet_marked_near():
+    lines = U.warn_lines(FRIDGE, AT, [])
+    assert lines == ["근처에 표시된 콘센트가 없어요. 영역·설비 창에서 찍어 두거나 현장에서 확인해 주세요"]
+
+
+def test_no_warn_when_outlet_marked_near_even_if_only_estimated():
+    assert U.warn_lines(FRIDGE, AT, [pin("power")]) == []
+    assert U.warn_lines(FRIDGE, AT, [pin("power", "estimated")]) == []
+
+
+def test_far_outlet_still_warns():
+    assert U.warn_lines(FRIDGE, AT, [pin("power", xz=(5.0, 5.0))]) != []
+
+
+def test_water_things_warn_per_missing_kind():
+    assert U.warn_lines(SINK, AT, []) == ["근처에 표시된 급수·배수가 없어요. 영역·설비 창에서 찍어 두거나 현장에서 확인해 주세요"]
+    assert U.warn_lines(SINK, AT, [pin("water")]) == ["근처에 표시된 배수가 없어요. 영역·설비 창에서 찍어 두거나 현장에서 확인해 주세요"]
+    assert U.warn_lines(DW, AT, [pin("water"), pin("drain")]) == [
+        "근처에 표시된 콘센트가 없어요. 영역·설비 창에서 찍어 두거나 현장에서 확인해 주세요"]
+
+
+def test_candidate_only_means_work_not_existing():
+    assert U.warn_lines(FRIDGE, AT, [pin("power", "candidate")]) == ["근처 콘센트는 신설·이설 후보뿐이라 공사가 필요해요"]

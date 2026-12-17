@@ -67,6 +67,18 @@ export function hauniMeasureText(name, m) {
   return `${name}${josa(name, "은")} ${WHY[m.need] || ""} ${WHAT(m)} 재야 해요.`.replace(/\s+/g, " ");
 }
 
+/** 설비 경고 (서버 recommender/utility.py warn_lines): 근처에 표시한 콘센트·급수·배수가 없거나 신설 후보뿐일 때 한 줄씩 */
+export function utilityWarnHtml(lines) {
+  return (lines || []).map((t) => `<div class="flow-step t-cond" data-utility-warn><b>설비 확인</b><span>${esc(t)}</span></div>`).join("");
+}
+
+/** 새로 생긴 설비 경고 (한 번만 알린다). 경고 문장이 바뀌면(콘센트는 찍었는데 급수가 남음 등) 다시 알린다.
+ * placements: 배치 목록, objectWarn: {스캔 가구 id: [문장]}, seen: 알린 키 모음 → [{key, id, line}] */
+export function newUtilityWarns(placements, objectWarn, seen) {
+  const rows = [...(placements || []).map((x) => [x.placement_id, x.utility_warn]), ...Object.entries(objectWarn || {})];
+  return rows.filter(([, w]) => w?.length).map(([id, w]) => ({ key: `${id}:${w.join("|")}`, id, line: w[0] })).filter((r) => !seen.has(r.key));
+}
+
 /** 3D 위 글자(화면 x·y, 대략 너비 w px)가 서로 겹치면 뒤의 것을 아래로 비킨 y 목록. 레이아웃을 읽지 않는다 (매 프레임 부름) */
 export function spreadTags(pts, h = 26) {
   const placed = [];
