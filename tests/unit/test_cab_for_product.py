@@ -278,3 +278,18 @@ def test_builtin_appliance_cabinet_attaches_empty_and_takes_a_product(env):
     sku = next(x["sku"] for x in ITEMS if x["category"] == "dishwasher" and "built" in (x.get("install_type") or ""))
     put = c.put(f"/api/projects/{pid}/cabinets/{dw['placement_id']}/appliance", json={"sku": sku, "resize": True})
     assert put.status_code == 200, put.text
+
+
+def test_new_wall_cabinet_takes_its_height_on_create(env):
+    """정면도에서 높이를 정해 놓는 상부장 (지예 12-17): 만들 때 밑면 높이를 받는다. 바닥 장은 높이를 받지 않는다."""
+    c, home, s = env
+    pid = home()
+    walls = c.get(f"/api/projects/{pid}/room").json()["walls"]
+    allw = [v for q in walls for v in (q["start"], q["end"])]
+    mid = [sum(p[i] for p in allw) / len(allw) for i in (0, 1)]
+    r = c.post(f"/api/projects/{pid}/cabinets", json={"kind": "wall", "center_xz": mid, "base_mm": 1600, "snap": False})
+    assert r.status_code == 200, r.text
+    pl = r.json()["placement"]
+    assert pl["cab"]["base_mm"] == 1600 and abs(pl["base_m"] - 1.6) < 1e-6
+    r = c.post(f"/api/projects/{pid}/cabinets", json={"kind": "drawer", "center_xz": mid, "base_mm": 500, "snap": False})
+    assert r.status_code == 422

@@ -393,10 +393,13 @@ class CabinetMixin:
 
     def add_cabinet(self, pid: str, kind: str, mode: str = "new", sku: str | None = None, center_xz=None, yaw_rad: float = 0.0,
                     outer_mm: dict | None = None, measured_mm: dict | None = None, parts: dict | None = None,
-                    finish: dict | None = None, glass: str | None = None, snap: bool = True) -> dict:
-        """맞춤장을 놓는다. 새 장 설계에 공식 기준이 있는 가전을 고르면 안쪽 권장 치수에 맞춰 외경을 정한다."""
+                    finish: dict | None = None, glass: str | None = None, snap: bool = True, base_mm: float | None = None) -> dict:
+        """맞춤장을 놓는다. 새 장 설계에 공식 기준이 있는 가전을 고르면 안쪽 권장 치수에 맞춰 외경을 정한다.
+        base_mm: 거는 장의 밑면 높이 (정면도에서 높이를 정해 놓을 때). 바닥에 서는 장은 받지 않는다."""
         if kind not in KINDS or KINDS[kind]["stage"] != 1:
             raise self._invalid(f"놓을 수 없는 장: {kind}")
+        if base_mm is not None and not KINDS[kind].get("hang"):
+            raise self._invalid("밑면 높이는 벽에 거는 장만 정할 수 있어요")
         if sku:
             self._cab_category_ok(kind, sku)
         if mode == "new" and kind == "dishwasher" and sku and "toe_kick" not in (parts or {}):
@@ -404,6 +407,8 @@ class CabinetMixin:
             if rule and rule.get("dishwasher_site"):
                 parts = {**(parts or {}), "toe_kick": rule["toe_kick_mm"]["nominal"]}
         base = {"kind": kind, "mode": mode, "parts": parts or {}, "finish": finish or {}}
+        if base_mm is not None:
+            base["base_mm"] = base_mm
         if outer_mm:
             base["outer_mm"] = outer_mm
         if measured_mm is not None:
