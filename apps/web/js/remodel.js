@@ -66,7 +66,7 @@ import { optionSteps, priceScale } from "./options.js";
 import { SIZE_W, SIZE_H, appliedFilters, clearFilter, detailCount, groupOf as catGroupOf, installCounts, matchesProductQuery, matchingProductSku, parseManwon, scopeAfter, scopeRestore, wonText } from "./filters.js";
 import { startTour, tourSeen } from "./tour.js";
 import { snapPose, SNAP_WALL_M, lateralPadding } from "./snap.js";
-import { elevWall, elevItems, elevOpenings, elevSvg, slideTo as elevSlide, liftTo, SNAP_MM } from "./cabelev.js";
+import { elevWall, elevItems, elevOpenings, elevSvg, slideTo as elevSlide, liftTo, dropAt, SNAP_MM } from "./cabelev.js";
 import { bodiesFrom, body as colBody, moveThrough, wallLines, sweep, floorsFrom, fitsFloor, tucks, penetration } from "./collide.js";
 import { normRect, boxPick, footprint, bodyOf, cornersOf, refuseReason, unitIds, toggle, pivotOf, moveBlocked, turnFootprint, longPress } from "./boxselect.js";
 import { slotPose, DOOR_BACK_M } from "./slot.js";
@@ -3235,8 +3235,8 @@ export async function customer(pid) {
         if (!start) return;
         const [px, py] = toMm(e);
         ds = elevSlide(moving, others, px - start[0], L);
-        dy = hang(m) && moving.length === 1 ? liftTo(m.y0, m.y1 - m.y0, py - start[1], wall.H) - m.y0 : 0;
-        nodes.forEach((n) => n.setAttribute("transform", `translate(${ds} ${-dy})`));
+        dy = hang(m) ? liftTo(m.y0, m.y1 - m.y0, py - start[1], wall.H) - m.y0 : 0; // 높이는 끈 장만, 가로는 세트째
+        nodes.forEach((n) => n.setAttribute("transform", `translate(${ds} ${n === el ? -dy : 0})`));
       });
       el.addEventListener("pointerup", async () => {
         if (!start) return;
@@ -3270,7 +3270,8 @@ export async function customer(pid) {
       const kind = e.dataTransfer.getData("text/plain"), k = cabKind(kind);
       if (!k) return;
       const [s, y] = toMm(e), o = k.outer_mm, half = o.w / 2;
-      const sc = Math.min(Math.max(s, half), L - half), base = k.hang_mm ? liftTo(0, o.h, y - o.h / 2, wall.H) : null;
+      const base = k.hang_mm ? liftTo(0, o.h, y - o.h / 2, wall.H) : null;
+      const sc = dropAt(items, s, o.w, base ?? 0, o.h, L) + half; // 같은 높이의 장과 겹치지 않게 가까운 쪽에 붙인다
       const back = (wall.w.thickness_m || 0.1) / 2 + o.d / 2000 + SNAP_MARGIN_M;
       const sOrigin = wall.ax.origin, c = [sOrigin[0] + wall.ax.r[0] * sc / 1000 + wall.ax.v[0] * back, sOrigin[1] + wall.ax.r[1] * sc / 1000 + wall.ax.v[1] * back];
       cabCall(async () => {
