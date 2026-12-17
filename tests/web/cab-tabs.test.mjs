@@ -45,3 +45,19 @@ test('설명 글은 툴팁으로: 제품 줄 아래 작은 설명 줄이 없다'
   assert.doesNotMatch(html, /<small>G1 · LG 공식 설치 기준 있음<\/small>/);
   assert.match(html, /title="[^"]*LG 공식 설치 기준 있음/);
 });
+
+// 지예 12-17: 'LG 공식 기준 · 적합' 카드는 접을 수 있게, 제품 탭 맨 밑에
+const check = (verdict) => ({verdict, scope:'범위', summary:'요약', axes:[], checks:[], outline:{w:{},h:{},d:{}}, source_url:'', source_title:''});
+test('판정 카드는 접고 펴는 칸이고 제품 탭 맨 끝에 있다 (적합이면 접혀 있다)', () => {
+  const x = {...cab(), cab_check: check('fit')};
+  const html = kitchen.cabPanelHtml({x, app:{sku:'G1', placement_id:'a1'}, product:{name:'냉장고'}, kind:{label:'냉장고장'}, finishes:{}, candidates:[], page:'product',
+    report:{hits:[], openDeg:90, stepDeg:5, clear:true}});
+  const page = html.match(/data-pane="product"[^>]*>([\s\S]*?)<\/div>\s*<div class="cab-page"/)[1];
+  assert.match(page, /<details class="cab-verdict[^"]*"[^>]*>\s*<summary><header>[\s\S]*<\/header><\/summary>[\s\S]*<\/details>\s*$/);
+  assert.doesNotMatch(page.match(/<details[^>]*cab-verdict[^>]*>/)[0], /\bopen\b/);
+  assert.ok(page.indexOf('cab-door') < page.indexOf('cab-verdict'));
+});
+test('안 맞는 판정은 펼쳐 둔다', () => {
+  const html = kitchen.cabPanelHtml({x:{...cab(), cab_check: check('no_fit')}, app:null, product:null, kind:{label:'냉장고장'}, finishes:{}, candidates:[], page:'product'});
+  assert.match(html, /<details open class="cab-verdict/);
+});
