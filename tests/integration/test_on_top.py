@@ -90,10 +90,12 @@ def test_mini_wine_cellar_on_wallside_desk_still_requires_rear_clearance(c, pid)
     chk = c.post(f"/api/projects/{pid}/pose-check", json=body).json()
     assert chk["on"] == desk["placement_id"] and chk["base_m"] == pytest.approx(desk["size_m"][1])
     assert chk["verdict"] == "no_fit", chk["reasons"]
+    assert chk["gaps"]["back"]["need_mm"] == 100
+    assert 0 <= chk["gaps"]["back"]["mm"] < 100
     assert "clearance_blocked" in {r["code"] for r in chk["reasons"]}
     pl = c.post(f"/api/projects/{pid}/placements", json=body).json()["placement"]
     assert pl["on"] == desk["placement_id"] and pl["verdict"] == "no_fit"
-    rear = next(r for r in pl["reasons"] if r["code"] == "appliance_site_back")
+    rear = next(r for r in pl["reasons"] if r["code"] == "appliance_site_ventilation_back")
     assert rear["verdict"] == "no_fit", rear
 
 
