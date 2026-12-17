@@ -13,7 +13,7 @@ function editor() {
   const pending = [], shown = [], models = [];
   const noop = () => {};
   const ctx = vm.createContext({
-    pid: 'test', project: {scene_state: {placements: []}}, viewer: {setNeed: noop, held: () => null},
+    pid: 'test', version: 1, project: {scene_state: {placements: []}}, viewer: {setNeed: noop, held: () => null},
     document: {getElementById: () => ({})}, studio: {isConnected: true},
     armed: null, selPl: null, selObj: null, drag: null, drag3d: null, hovering: true,
     armedYaw: 0, armedVerdict: 'unknown', mode: 'move', wallPicking: false, wallDraw: null,
@@ -77,4 +77,25 @@ test('이미 놓인 제품의 검사 응답도 새로 들고 있는 제품에 �
   assert.deepEqual(shown.flat(), []);
   await respond(1, 0, 0);
   assert.deepEqual(shown.at(-1), []);
+});
+
+test('카탈로그 미리보기에서 옆에 붙일 때 두 모델 중 더 큰 측면 여유를 남긴다', async () => {
+  const {snapPose} = await import('../../apps/web/js/snap.js');
+  const state = {sku:fridge, size_m:[.914,1.86,.709]};
+  const other = {sku:'decor:basecab', center_xz:[0,0], size_m:[.6,.9,.709], yaw_rad:Math.PI/2};
+  const env = {catalogDraft:{state:()=>state},standingWalls:()=>[],project:{scene_state:{placements:[other]}},
+    snapPose,mountOf:()=>false,prodOf:sku=>catalog.find(p=>p.sku===sku),
+    sideNeed:sku=>(env.prodOf(sku)?.clearance_mm?.side || 0)/1000};
+  const start=source.indexOf('  const snapCatalog ='), end=source.indexOf('\n  };', start);
+  const snap=vm.runInNewContext(source.slice(start,end+5)+';snapCatalog',env);
+  for(const [sku, neighbor, required] of [[fridge, 'decor:basecab', 4], [second, fridge, 50], [fridge, second, 50]]) {
+    state.sku=sku; other.sku=neighbor;
+    const snapped=snap([.3+.457+.01,0],Math.PI/2);
+    assert.ok(Math.abs((snapped.xz[0]-.3-.457)*1000-required)<1e-6);
+  }
+  state.sku=second;
+  env.project.scene_state.placements=[];
+  env.standingWalls=()=>[{start:[-2,0],end:[2,0],thickness_m:.1}];
+  const atWall=snap([0,.05+state.size_m[2]/2+.01],Math.PI/2);
+  assert.ok(Math.abs((atWall.xz[1]-.05-state.size_m[2]/2)*1000-50)<1e-6);
 });

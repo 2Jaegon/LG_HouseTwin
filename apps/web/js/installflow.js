@@ -56,13 +56,12 @@ export function spreadTags(pts, h = 26) {
   const placed = [];
   return pts.map((p) => {
     let y = p.y;
-    for (let moved = true; moved;) {
-      moved = false;
-      for (const q of placed) {
-        if (Math.abs(p.x - q.x) < (p.w + q.w) / 2 && Math.abs(y - q.y) < h) { y = q.y + h; moved = true; }
-      }
+    // 위에서 아래로 한 번만 검사한다. 옮긴 좌표를 빼서 간격을 다시 재면 소수점 오차로 같은 자리를 반복할 수 있다.
+    for (const q of placed) {
+      if (Math.abs(p.x - q.x) < (p.w + q.w) / 2 && y > q.y - h && y < q.y + h) y = q.y + h;
     }
     placed.push({ x: p.x, y, w: p.w });
+    placed.sort((a, b) => a.y - b.y);
     return y;
   });
 }
