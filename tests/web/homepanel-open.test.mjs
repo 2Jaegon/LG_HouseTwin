@@ -70,3 +70,16 @@ test("읽기에 실패하면 빈 창을 남기지 않고 닫는다", async () =>
   assert.equal(await p.done, "done");
   assert.equal(body.length, 0);
 });
+
+test("막 만든 집처럼 가진 영역이 없으면 창 안에 채우는 중 표시를 두고, 다 채우면 영역을 그린다 (그 사이 빈 목록에 그리지 않게)", async () => {
+  body.length = 0; waiting.length = 0;
+  const p = openHomePanel({ pid: "p1", room, placements: [], first: true, initial: { home, zones: [] } });
+  assert.equal(body.length, 1, "창은 바로 붙는다");
+  assert.match(body[0].innerHTML, /hp-loading/, "영역을 채우는 동안은 채우는 중 표시");
+  let n = 0;
+  answer = () => [home, [], { zones }][n++];
+  await serve();
+  assert.doesNotMatch(body[0].innerHTML, /hp-loading/);
+  assert.match(body[0].innerHTML, /주방/);
+  p.close();
+});

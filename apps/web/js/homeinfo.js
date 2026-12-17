@@ -113,7 +113,7 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
   let vsel = null; // 고른 영역에서 누른 꼭짓점 번호 (점 지우기)
   let finish;
   const done = new Promise((r) => (finish = r));
-  let shut = false;
+  let shut = false, pending = true; // pending: 처음 읽기(영역 채우기·정리 포함)가 아직 안 끝났다
   const close = (how = "done") => { shut = true; el.remove(); document.removeEventListener("keydown", onKey); onDraw?.(null); finish(how); };
   const onKey = (e) => {
     if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === "z" && el.isConnected && !e.target.closest?.("input,select,textarea")) { e.preventDefault(); undo(); return; }
@@ -319,6 +319,8 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
     const at = tabOf(sel, home.pins);
     if (at && (at !== "owned" || showOwned)) tab = at; // 도면에서 고른 것의 탭으로
     const counts = { zone: zones.length, owned: home.owned.length, ...Object.fromEntries(Object.keys(PIN_KIND).map((k) => [k, home.pins.filter((p) => p.kind === k).length])) };
+    const wait = pending && !zones.length; // 막 만든 집: 영역을 채우는 동안 빈 목록에 그리지 않게 도구를 잠그고 창 안에 채우는 중을 보인다
+    el.classList.toggle("hp-wait", wait);
     const scrolled = el.querySelector(".hp-side")?.scrollTop || 0; // 다시 그려도 오른쪽 목록은 보던 자리 그대로
     el.innerHTML = `<div class="hp-card">
       <header class="hp-head">${first
@@ -340,7 +342,7 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
           <button type="button" data-hpzoom="fit" aria-label="집 전체 보기" title="집 전체 보기">${IC.fit}</button>
         </div></div>`}
         <aside class="hp-side" role="tabpanel" aria-label="${esc(HP_TAB_NAME[tab])}">
-          ${tab === "zone" ? zoneSide() : tab === "owned" ? `<h3>지금 쓰는 가전 <span class="count">${home.owned.length}</span></h3>
+          ${wait ? `<p class="hp-loading" role="status"><span class="hp-spin" aria-hidden="true"></span>${first ? "도면 방 이름으로 영역을 채우고 있어요" : "영역을 불러오고 있어요"}</p>` : tab === "zone" ? zoneSide() : tab === "owned" ? `<h3>지금 쓰는 가전 <span class="count">${home.owned.length}</span></h3>
           ${home.owned.length ? `<ul class="hp-owned">${home.owned.map(ownedRow).join("")}</ul>` : `<p class="hint-sm">표시할 기존 가전이 없어요.</p>`}` : pinSide(tab)}
           ${tab === "owned" && unl.length ? `<p class="hp-warn">기존 가전 위치 확인 필요: ${unl.map((o) => esc(catKo(o.category))).join(", ")}. 자리를 몰라 다른 배치와 겹치는지 아직 못 봐요 (자동으로 놓지 않아요).</p>` : ""}
           ${sugg()}
@@ -747,7 +749,8 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
   const show = () => { if (!dock && !el.isConnected) document.body.append(el); render(); };
   if (home) show();
   guard(async () => {
-    try { await load(); } catch (e) { if (!el.isConnected) close(); throw e; } // 처음 읽기에 실패하면 빈 창 대신 닫고 알린다
+    try { await load(); } catch (e) { pending = false; if (el.isConnected) render(); else close(); throw e; }
+    pending = false; // 처음 읽기에 실패하면 빈 창 대신 닫고 알린다
     if (!shut) show();
   })();
   return { close, done, ...(dock ? { mount, tap, hover, canDrag, drag: dragMark, drop: dropMark } : {}) };
