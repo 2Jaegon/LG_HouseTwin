@@ -2703,7 +2703,9 @@ def catalog_benefits(s: Service = S):
 
 @app.get("/api/catalog")
 def catalog(category: Optional[str] = None, zone: Optional[str] = None, q: Optional[str] = None, s: Service = S):
-    return [{**p.model_dump(), "benefit": s.benefit(p.sku, p.price_krw)} for p in s.catalog.search(category, zone, q)]
+    place = s.place_clearances()  # 벽에 붙일 때 띄울 여유. 판정·화면 기준 값(clearance_mm)과 따로 준다
+    return [{**p.model_dump(), "benefit": s.benefit(p.sku, p.price_krw),
+             **({"place_clearance_mm": place[p.sku]} if p.sku in place else {})} for p in s.catalog.search(category, zone, q)]
 
 
 SAMPLES = {"synthetic_room.usdz", "apt_living_kitchen.usdz", "studio_living.usdz", "ugscan_2026-11-18.usdz"}

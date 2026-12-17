@@ -399,10 +399,11 @@ SPLIT_SNAP_M = 0.5  # 자르는 선을 벽 모서리에 맞출 때 이름 자리
 SPLIT_PAD_M = 0.05  # 맞춘 벽 모서리에서 가운데 쪽으로 이만큼 비켜 자른다
 
 
-def split_by_spots(poly, spots) -> list[list]:
+def split_by_spots(poly, spots, apart: bool = True) -> list[list]:
     """벽 없이 이어진 한 칸(주방·거실)을 이름 자리마다 나눈다. spots[i] 몫이 i번째 조각.
     자르는 선은 칸의 벽과 나란하게 긋는다. 예전엔 두 자리의 수직 이등분선이라 경계가 대각선으로 났고,
     그 위에 반듯한 영역을 그리면 세모 자투리가 '기타'로 남았다 (12-17 지예).
+    선 너머 한쪽이 둘로 떨어지면 이름 없는 조각은 맞닿은 건너편 몫 (apart=False는 그 전 나누기, 예전 영역 알아보기용).
     이름이 셋 이상이면 자리가 더 퍼진 쪽으로 가장 크게 벌어진 틈에서 둘로 나누기를 되풀이한다 (빈틈·겹침 없게).
     선 자리는 두 이름 사이의 칸 꼭짓점(벽 모서리)이 있으면 가운데에 가장 가까운 것, 없으면 가운데."""
     from core.zone_clip import _angle, _turn
@@ -438,8 +439,43 @@ def split_by_spots(poly, spots) -> list[list]:
         cut = min(corners, key=lambda v: abs(v - mid), default=mid)
         if cut != mid:  # 벽 모서리에서 조금 비켜 자른다: 스캔 벽은 몇 mm씩 어긋나 딱 맞춰 자르면 바늘 같은 꼬리가 남는다
             cut += math.copysign(min(SPLIT_PAD_M, abs(mid - cut)), mid - cut)
-        go(half(region, ax, cut, True), order[:g + 1])
-        go(half(region, ax, cut, False), order[g + 1:])
+        low, high = order[:g + 1], order[g + 1:]
+        a, b = apart and cut_apart(region, ax, cut, [at[i] for i in low], [at[i] for i in high]) or (
+            half(region, ax, cut, True), half(region, ax, cut, False))
+        go(a, low)
+        go(b, high)
+
+    def cut_apart(region, ax, cut, low_at, high_at):
+        """선 한쪽이 둘 이상으로 떨어지면(장·벽에 막힌 복도 구석 등), 그쪽 이름이 없는 조각은 맞닿은 건너편 몫으로.
+        예전엔 선 너머 구석이 막힌 칸인데도 선 아래라서 거실로 붙었다 (12-17 지예). 떨어진 조각이 없으면 None"""
+        from core.kitchen_area import in_poly
+        from core.zone_clip import STEP_M, _edges, _groups, _rings, _simplify, _straight, _ticks
+        slanted = [e for e in _edges(region) if abs(e[0][0] - e[1][0]) > 1e-4 and abs(e[0][1] - e[1][1]) > 1e-4]
+        box = [(min(p[k] for p in region), max(p[k] for p in region)) for k in (0, 1)]
+        ticks = [_ticks(k, (region,), slanted, *box[k]) for k in (0, 1)]
+        ticks[ax] = sorted(set(ticks[ax]) | {round(cut, 4)})
+        xs, ys = ticks
+        mids = {(i, j): ((x0 + x1) / 2, (y0 + y1) / 2) for i, (x0, x1) in enumerate(zip(xs, xs[1:]))
+                for j, (y0, y1) in enumerate(zip(ys, ys[1:]))}
+        cells = {c for c, m in mids.items() if in_poly(m, region)}
+        sides = [{c for c in cells if mids[c][ax] < cut}, {c for c in cells if mids[c][ax] >= cut}]
+        has = lambda g, pts: any(xs[i] <= p[0] <= xs[i + 1] and ys[j] <= p[1] <= ys[j + 1] for i, j in g for p in pts)  # noqa: E731
+        stray = [[g for g in _groups(sides[k]) if not has(g, (low_at, high_at)[k])] for k in (0, 1)]
+        if not stray[0] and not stray[1]:
+            return None
+        for k in (0, 1):
+            for g in stray[k]:
+                sides[k] -= g
+                sides[1 - k] |= g
+        out = []
+        for side in sides:
+            gs = _groups(side)
+            rings = _rings(gs[0]) if len(gs) == 1 else []
+            if len(rings) != 1:
+                return None
+            piece = _straight([(xs[i], ys[j]) for i, j in rings[0]])
+            out.append(_simplify(piece, STEP_M * 0.6) if slanted else piece)
+        return out
 
     go(cell, list(range(len(spots))))
     return [_turn(p, t) if p else [] for p in pieces]

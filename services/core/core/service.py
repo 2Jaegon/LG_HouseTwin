@@ -1681,7 +1681,8 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         return named
 
     def _square_split_zones(self, pid: str, room, cells: list[dict], zones: list[dict]) -> bool:
-        """12-17 전에 한 칸을 이름 자리의 수직 이등분선으로 나눠 경계가 대각선으로 저장된 자동 영역을 벽과 나란한 경계로 바꾼다.
+        """예전 나누기로 저장된 자동 영역을 지금 나누기로 바꾼다. 예전 나누기 둘:
+        12-17 전 수직 이등분선(경계가 대각선), 그 뒤 선 너머 막힌 구석까지 한쪽에 붙이던 것(복도 구석이 거실로).
         그 칸의 이름 영역이 모두 예전 모양 그대로일 때만 (하나라도 손댔으면 그대로 둔다). 바꾼 게 있으면 True"""
         import math
 
@@ -1695,14 +1696,19 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             if len(named) < 2:
                 continue
             spots = [x[2] for x in named]
-            old, new = bisect_by_spots(c["polygon"], spots), split_by_spots(c["polygon"], spots)
-            hits = []
-            for (_, kind, _), was, now in zip(named, old, new):
-                z = next((z for z in zones if z.get("purpose") == kind and same(z.get("polygon_m") or [], was)), None)
-                if z is None or len(now) < 3:
+            new = split_by_spots(c["polygon"], spots)
+            for old in (bisect_by_spots(c["polygon"], spots), split_by_spots(c["polygon"], spots, apart=False)):
+                hits = []
+                for (_, kind, _), was, now in zip(named, old, new):
+                    z = next((z for z in zones if z.get("purpose") == kind and same(z.get("polygon_m") or [], was)), None)
+                    if z is None or len(now) < 3:
+                        break
+                    hits.append((z, now))
+                else:
                     break
-                hits.append((z, now))
             else:
+                continue
+            if hits:
                 for z, now in hits:
                     if same(z["polygon_m"], now):
                         continue
@@ -2181,6 +2187,29 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             others = [x for x in others if not self._inset(x.get("sku"))]
         return measure_gaps(room, prod, pose, self.fit_cfg, others=others, hidden=self._blocked_off(p), base=base)
 
+    def place_clearances(self) -> dict:
+        """벽에 붙일 때 띄울 여유(mm) {sku: {side, back, top}}. 카탈로그 값과 다른 모델만. 판정은 카탈로그 값 그대로 본다.
+        - LG 여유 값이 없는 모델: 같은 종류·같은 설치 방식 모델의 값을 빌린다 (장 안에 넣을 때와 같은 값, recommender.cabinet_fit)
+        - 세탁기·건조기류: LG 세탁기 설치 가이드의 최소 50 mm (laundry_stack.GUIDE)"""
+        if getattr(self, "_place_clear", None) is None:
+            from recommender.cabinet_fit import borrowed_clearances
+            from .service_home import LAUNDRY_CATS
+            borrowed, out = borrowed_clearances(self.catalog.products), {}
+            for q in self.catalog.products:
+                c, b = q.clearance_mm, borrowed.get(q.sku, {})
+                got = {a: getattr(c, a) if getattr(c, a) is not None else b.get(a) for a in ("side", "back", "top")}
+                if q.category in LAUNDRY_CATS:
+                    got.update({a: max(50.0, got[a] or 0) for a in ("side", "back")})
+                if any(got[a] != getattr(c, a) for a in got):
+                    out[q.sku] = got
+            self._place_clear = out
+        return self._place_clear
+
+    def _placing(self, prod: Product) -> Product:
+        """벽에 붙일 자리를 잡을 때 쓰는 제품: 띄울 여유를 채운 사본."""
+        got = self.place_clearances().get(prod.sku)
+        return prod.model_copy(update={"clearance_mm": prod.clearance_mm.model_copy(update=got)}) if got else prod
+
     def _pose(self, room: Room, prod: Product, center_xz, yaw_rad: float, snap: bool, p: dict | None = None) -> Pose:
         if len(center_xz) != 2:
             raise Invalid("center_xz는 [x, z]")
@@ -2196,7 +2225,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             return hang(self._wall_faces(room, p, gone), pose, d.w / 1000, d.d / 1000) or pose if d.w and d.d else pose
         if gone:  # 철거한 벽에는 붙지 않는다
             room = room.model_copy(update={"walls": [w for w in room.walls if w.wall_id not in gone]})
-        return snap_to_wall(room, prod, pose, self.fit_cfg, reach_m=MOUNT_REACH_M if kind else None)
+        return snap_to_wall(room, self._placing(prod), pose, self.fit_cfg, reach_m=MOUNT_REACH_M if kind else None)
 
     @staticmethod
     def _wall_faces(room: Room, p: dict | None, gone: set[str]) -> list[tuple]:
@@ -3073,7 +3102,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         steps = [0.0] + [s * i * 0.1 for i in range(1, int(self.ALIGN_SLIDE_M / 0.1) + 1) for s in (1, -1)]
         for w in walls[:3]:
             for shift in steps:
-                pose = against_wall(room, prod, w, at, self.fit_cfg, shift)
+                pose = against_wall(room, self._placing(prod), w, at, self.fit_cfg, shift)
                 if pose and self._judge(room, p, prod, pose, exclude).verdict.value != "no_fit":
                     return pose
         return None

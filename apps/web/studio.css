@@ -1363,6 +1363,13 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 
 .cab-verdict { --vc: var(--unk); --vb: var(--warm-grey); border-radius: 14px; border: 1px solid var(--line-soft); background: var(--sheet); overflow: hidden; }
 .cab-verdict.v-fit { --vc: var(--fit); --vb: var(--fit-bg); }
+.cab-fold > summary { list-style: none; cursor: pointer; }
+.cab-fold > summary::-webkit-details-marker { display: none; }
+.cab-fold > summary header { position: relative; padding-right: 36px; }
+.cab-fold > summary header::after { content: ""; position: absolute; right: 16px; top: 18px; width: 7px; height: 7px; border-right: 2px solid var(--vc); border-bottom: 2px solid var(--vc); transform: rotate(45deg); transition: transform .15s; }
+.cab-fold[open] > summary header::after { transform: rotate(-135deg); top: 22px; }
+.cab-fold > summary:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; border-radius: 14px; }
+.cab-fold:not([open]) > summary header { padding-bottom: 12px; }
 .cab-verdict.v-conditional { --vc: #8a5a00; --vb: #f6eedc; }
 .cab-verdict.v-no_fit { --vc: var(--nofit); --vb: var(--nofit-bg); }
 .cab-verdict header { display: flex; gap: 10px; align-items: flex-start; padding: 12px 12px 10px; background: var(--vb); }

@@ -981,7 +981,9 @@ export async function customer(pid) {
     : !!prodOf(sku) && !tabletop(sku) && !isPurifier(sku) && !hangs(sku));
   // 빌트인 가전처럼 벽에 붙여 짜는 것은 더 멀리서도 벽으로 끌려간다
   const snapReach = (sku) => (mountOf(sku) || floorCab(sku) ? MOUNT_REACH_M : null);
-  const sideNeed = (sku) => (isDecor(sku) ? 0 : lateralPadding(prodOf(sku)?.clearance_mm));
+  // 벽에 붙일 때 띄울 여유: LG 값이 없으면 서버가 빌린 값·세탁류 최소 50 mm (place_clearance_mm). 판정 표시는 clearance_mm 그대로
+  const placeClear = (sku) => { const p = prodOf(sku); return p?.place_clearance_mm ? { ...p.clearance_mm, ...p.place_clearance_mm } : p?.clearance_mm; };
+  const sideNeed = (sku) => (isDecor(sku) ? 0 : lateralPadding(placeClear(sku)));
   // 빌트인을 하부장·키큰장 줄 가까이 가져가면 줄에 끼운 자리 (js/slot.js, 서버와 같은 계산). 장은 놓을 때 서버가 칸을 내준다
   const slotAt = (sku, size, xz, skipId = null) => {
     if (!size || !project || !slotOf(sku)) return null;
@@ -1024,7 +1026,7 @@ export async function customer(pid) {
       .filter((q) => q.placement_id !== skipId && q.size_m && !(q.base_m > 0) && q.sku !== "decor:rug" && !isPurifier(q.sku))
       .map((q) => ({ xz: q.center_xz, yaw: q.yaw_rad, w: q.size_m[0], d: q.size_m[2], side: sideNeed(q.sku) }));
     const mid = walls.reduce((a, w) => [a[0] + (w.start[0] + w.end[0]) / 2 / walls.length, a[1] + (w.start[1] + w.end[1]) / 2 / walls.length], [0, 0]);
-    const back = isDecor(sku) ? 0 : (prodOf(sku)?.clearance_mm?.back || 0) / 1000 + SNAP_MARGIN_M;
+    const back = isDecor(sku) ? 0 : (placeClear(sku)?.back || 0) / 1000 + SNAP_MARGIN_M;
     const r = snapPose({ xz, yaw, w: size[0], d: size[2], side: sideNeed(sku), backOff: back, ...(snapReach(sku) ? { reach: snapReach(sku) } : {}) }, walls, others, mid);
     const sl2 = r.wall ? slotAt(sku, size, r.xz, skipId) : null; // 벽에 붙고 보니 장 줄 안이면 줄에 맞춘다
     if (sl2) return { xz: sl2.xz, yaw: sl2.yaw, wall: true, slot: true, carve: sl2.carve };
@@ -3533,7 +3535,7 @@ export async function customer(pid) {
     }));
     // PC에서 들고 다닐 때와 같은 거리에서 붙는다 (빌트인·맞춤장은 멀리서도, 장·가전은 20 cm 안). 붙지 않는 가구는 바짝 댈 때만
     const reach=snapReach(s.sku) ?? (snappable(s.sku)?SNAP_WALL_M:.06);
-    const backOff = (prodOf(s.sku)?.clearance_mm?.back || 0) / 1000;
+    const backOff = (placeClear(s.sku)?.back || 0) / 1000;
     const r=snapPose({xz:to,yaw,w:s.size_m[0],d:s.size_m[2],reach,side:sideNeed(s.sku),backOff},walls,others,to);
     return r.wall || (Math.abs(r.yaw-yaw)<1e-6 && Math.hypot(r.xz[0]-to[0],r.xz[1]-to[1])<=reach+.02) ? {xz:r.xz,yaw:r.yaw} : null;
   };
@@ -4775,7 +4777,11 @@ export async function customer(pid) {
     const open = [...box.querySelectorAll("details")].map((d) => d.open);
     box.innerHTML = cabPanelHtml({ x, app, product, kind: cabKind(x.cab.kind), finishes: cabInfo.finishes, candidates: cabCandidates(x.cab.kind, x.cab.mode), others, report, pick: cabAlso, page: cabPage, side: cabSide });
     const pageOf = (k) => box.querySelector(`.cab-page[data-pane="${k}"]`);
-    if (app && pageOf("product")) { pageOf("product").insertAdjacentHTML("beforeend", doorRowHtml(app.placement_id)); wireDoorRow(box, app.placement_id); }
+    if (app && pageOf("product")) { // 문 열어 보기는 판정 카드 위에 (판정은 맨 밑)
+      const v = pageOf("product").querySelector(".cab-fold");
+      v ? v.insertAdjacentHTML("beforebegin", doorRowHtml(app.placement_id)) : pageOf("product").insertAdjacentHTML("beforeend", doorRowHtml(app.placement_id));
+      wireDoorRow(box, app.placement_id);
+    }
     // 검사 치수: 장 본체와 본체 밖 부재(손잡이·천장 마감판·수전), 장에 든 가전은 그 모델과 견준다 (⑥)
     pageOf("size")?.insertAdjacentHTML("afterbegin", dimsHtml(dimsBasis(x, null, null), cabExtras(x.cab)));
     if (app) pageOf("product")?.insertAdjacentHTML("afterbegin", dimsHtml(dimsBasis(app, product, viewer.drawnBox?.(app.placement_id))).replace("<b>검사 치수</b>", "<b>제품 검사 치수</b>"));

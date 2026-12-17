@@ -463,7 +463,7 @@ class CabinetMixin:
 
     def add_cabinet_beside(self, pid: str, host_id: str, kind: str, side: int = 1) -> dict:
         """맞춤장 옆에 장을 붙여 한 세트로 묶는다 (지예 12-17: 냉장고 장 + 서랍장·키큰장…).
-        같은 방향, 옆면을 딱 붙이고 뒷면을 맞춘다. 키큰장끼리는 높이·깊이도 맞춘다. 마감은 옆 장 그대로.
+        같은 방향, 옆면을 딱 붙이고 뒷면을 맞춘다. 바닥 장은 깊이도, 키큰장끼리는 높이도 맞춘다. 마감은 옆 장 그대로.
         이미 세트(그룹)면 그 세트에 넣는다."""
         if kind not in KINDS or KINDS[kind]["stage"] != 1 or KINDS[kind].get("shape"):
             raise self._invalid(f"옆에 붙일 수 없는 장: {kind}")
@@ -473,8 +473,10 @@ class CabinetMixin:
             raise self._invalid("맞춤장이 아니에요")
         hk = KINDS.get(host["cab"]["kind"], {})
         o = dict(zip("whd", KINDS[kind]["outer"]))
+        if not KINDS[kind].get("hang") and not hk.get("hang"):  # 바닥에 서는 장끼리는 옆 장과 깊이(앞면)를 맞춘다. 상부장처럼 거는 장은 원래 깊이
+            o["d"] = host["cab"]["outer_mm"]["d"]
         if KINDS[kind].get("band") == "tall" and hk.get("band") == "tall":
-            o["h"], o["d"] = host["cab"]["outer_mm"]["h"], host["cab"]["outer_mm"]["d"]
+            o["h"] = host["cab"]["outer_mm"]["h"]
         u, f = _uf(host["yaw_rad"])
         sgn = 1 if side >= 0 else -1
         along = sgn * (host["size_m"][0] + o["w"] / 1000) / 2

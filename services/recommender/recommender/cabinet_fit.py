@@ -109,28 +109,57 @@ def _need(product: Product) -> tuple[dict, bool]:
     return {"w": need["width"], "h": need["height"], "d": need["depth"]}, not unknown
 
 
-def borrow_need(product: Product, peers) -> dict | None:
-    """이 모델에 LG 설치 여유 값이 없을 때 장 안에 둘 설치 공간(mm). 여유를 알면 None.
-    같은 종류에서 몸체(폭·높이·깊이)가 같은 모델의 공식 설치 공간을 쓰고, 없으면 같은 종류 모델들의
-    가장 작은 여유를 몸체에 더한다. 장 크기·장 안 자리만 이걸로 잡고, 판정은 그대로 '여유 정보 없음'이다."""
+def _known_rows(peers) -> dict:
+    """종류별로 LG 설치 여유를 다 아는 모델들의 (몸체, 설치 공간) mm."""
+    rows: dict = {}
+    for q in peers:
+        qd = q.product_dims_mm
+        if None in (qd.w, qd.h, qd.d):
+            continue
+        qn, known = _need(q)
+        if known and None not in qn.values():
+            row = (q.sku, {"w": qd.w, "h": qd.h, "d": qd.d}, qn)
+            rows.setdefault(q.category, []).append(row)
+            rows.setdefault((q.category, _built(q)), []).append(row)
+    return rows
+
+
+def _built(p: Product) -> bool:
+    return (p.install_type or "").startswith("built_in")
+
+
+def _borrow(product: Product, rows: dict) -> dict | None:
     d = product.product_dims_mm
     body = {"w": d.w, "h": d.h, "d": d.d}
     if any(v is None for v in body.values()) or _need(product)[1]:
         return None
-    rows = []
-    for q in peers:
-        qd = q.product_dims_mm
-        if q.sku == product.sku or q.category != product.category or None in (qd.w, qd.h, qd.d):
-            continue
-        qn, known = _need(q)
-        if known and None not in qn.values():
-            rows.append(({"w": qd.w, "h": qd.h, "d": qd.d}, qn))
-    if not rows:
+    # 같은 설치 방식(빌트인끼리, 프리스탠딩끼리)을 먼저 본다. 빌트인 냉장고는 뒤 여유 0이 많아 섞으면 프리스탠딩이 벽에 붙는다
+    mine = [(qb, qn) for sku, qb, qn in rows.get((product.category, _built(product)), []) if sku != product.sku] \
+        or [(qb, qn) for sku, qb, qn in rows.get(product.category, []) if sku != product.sku]
+    if not mine:
         return None
-    same = [qn for qb, qn in rows if qb == body]
+    same = [qn for qb, qn in mine if qb == body]
     if same:
         return {a: _int_mm(same[0][a]) for a in "whd"}
-    return {a: _int_mm(body[a] + min(max(0.0, qn[a] - qb[a]) for qb, qn in rows)) for a in "whd"}
+    return {a: _int_mm(body[a] + min(max(0.0, qn[a] - qb[a]) for qb, qn in mine)) for a in "whd"}
+
+
+def borrow_need(product: Product, peers) -> dict | None:
+    """이 모델에 LG 설치 여유 값이 없을 때 장 안에 둘 설치 공간(mm). 여유를 알면 None.
+    같은 종류에서 몸체(폭·높이·깊이)가 같은 모델의 공식 설치 공간을 쓰고, 없으면 같은 종류 모델들의
+    가장 작은 여유를 몸체에 더한다. 장 크기·장 안 자리만 이걸로 잡고, 판정은 그대로 '여유 정보 없음'이다."""
+    return _borrow(product, _known_rows(peers))
+
+
+def borrowed_clearances(products) -> dict:
+    """LG 여유 값이 없는 모델마다 빌린 여유(mm) {sku: {side, back, top}}. 벽에 붙일 자리만 이걸로 잡는다 (판정은 그대로)."""
+    rows, out = _known_rows(products), {}
+    for p in products:
+        need = _borrow(p, rows)
+        if need:
+            d = p.product_dims_mm
+            out[p.sku] = {"side": max(0, (need["w"] - d.w) / 2), "back": max(0, need["d"] - d.d), "top": max(0, need["h"] - d.h)}
+    return out
 
 
 def size_bay(cab: dict, product: Product, need: dict | None = None) -> dict:
