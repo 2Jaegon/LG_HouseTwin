@@ -82,6 +82,21 @@ class BBox(_Strict):
     d: float
 
 
+class PlanBuiltinMetadata(_Strict):
+    """도면의 한 붙박이장. source_id는 도면 안 형상 ID이고 파일 식별자는 서비스가 관리한다."""
+    source_id: str
+    label: Literal["붙박이장"] = "붙박이장"
+    door_count: int = Field(ge=1)
+    evidence: list[str] = Field(default_factory=list)
+    estimated_fields: list[str] = Field(default_factory=list)
+
+
+class PlanBuiltinReview(_Strict):
+    source_id: str
+    label: Literal["붙박이장"] = "붙박이장"
+    message: str
+
+
 class RoomObject(_Strict):
     object_id: str
     category: str
@@ -89,6 +104,7 @@ class RoomObject(_Strict):
     position: tuple[float, float, float]  # (x, y=높이 중심, z) — 평면 좌표는 (x, z)
     yaw_rad: float = 0.0
     scan_depth_m: Optional[float] = None  # 스캔이 깊이를 못 재 벽까지 늘린 장이면 스캔이 적은 깊이 (worker/orient.seat_on_wall)
+    plan_builtin: Optional[PlanBuiltinMetadata] = None  # 새 도면에서 근거를 읽어 만든 붙박이장만. 기존 스캔/저장본은 그대로
 
     def posed(self, q: Optional[dict]) -> "RoomObject":
         """scene_state.object_poses의 한 항목(옮긴 자리·돌린 방향·바꾼 크기)을 씌운 모습. 크기를 바꿔도 바닥 높이는 그대로"""
@@ -114,6 +130,7 @@ class Room(_Strict):
     walls: list[Wall]
     openings: list[Opening] = Field(default_factory=list)
     objects: list[RoomObject] = Field(default_factory=list)
+    plan_builtin_reviews: list[PlanBuiltinReview] = Field(default_factory=list)
     labels: list[RoomLabel] = Field(default_factory=list)  # 방 이름 글자: 도면에 적힌 이름, 스캔 구역 이름
     floor: Optional[list[Point2]] = None  # 스캔 바닥 테두리 (m). 바닥이 여럿이면 가장 넓은 것
     floors: Optional[list[list[Point2]]] = None  # 방마다 따로인 스캔 바닥 테두리 전부 (m). 바닥은 이 모양들을 따른다

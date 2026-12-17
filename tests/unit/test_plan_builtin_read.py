@@ -19,7 +19,8 @@ def test_space_reader_maps_crop_geometry_to_plan_mm_and_keeps_text_only_as_revie
     walls = [PlanWall(x1=0, y1=0, x2=5000, y2=0), PlanWall(x1=5000, y1=0, x2=5000, y2=4000),
              PlanWall(x1=5000, y1=4000, x2=0, y2=4000), PlanWall(x1=0, y1=4000, x2=0, y2=0)]
     plan = PlanRead(readable=True, scale_from="dimensions", walls=walls, exact=True)
-    res = SimpleNamespace(plan=plan, knots={"x": [(0, 0), (500, 5000)], "y": [(0, 0), (400, 4000)]})
+    res = SimpleNamespace(plan=plan, knots={"x": [SimpleNamespace(px=0, mm=0), SimpleNamespace(px=500, mm=5000)],
+                                           "y": [SimpleNamespace(px=0, mm=0), SimpleNamespace(px=400, mm=4000)]})
     # Crop origin + normalized coords produce the visible 1800 x 600 mm outline, front facing +y.
     crop = Image.new("RGB", (500, 400), "white")
     def crops(*args, **kwargs):
