@@ -47,7 +47,7 @@ import { MADE } from "./sceneready.js";
 import { guideHtml, guideState } from "./setupguide.js";
 import { readLength, fmtMm, cardSpot } from "./measure.js";
 import { mountSiteMeasure, siteBody, wallSpot } from "./sitemeasure.js";
-import { GUIDE_KO, canBuy, flowStepHtml, hauniMeasureText, newTargets, orderStepHtml, spreadTags } from "./installflow.js";
+import { GUIDE_KO, canBuy, flowStepHtml, hauniMeasureText, measureGoal, newTargets, orderStepHtml, spreadTags, toldKey } from "./installflow.js";
 import { DIM_EDGE_PX, dimChainSvg, openMeasureView, savedText } from "./measureview.js";
 import { copyOpening, clipSize, clipBody, clipLabel, openingInfo } from "./opclip.js";
 import { pullDistance, snapMove, sashDistance, movedSeg, moveRange, movedWalls, outward, setOutline, fitMove as fitMoveTo, slideOpening, newOpeningAt, openingSpan, lengthEnds, lengthMove, moveNote as sharedMoveNote, mergedText, WIN_STYLES, WIN_PRESETS, wallTopMm, presetMm, presetTitle } from "./wallmove.js";
@@ -4347,7 +4347,8 @@ export async function customer(pid) {
       + (guideInfo || []).map((t) => `<span class="gap-tag measure">${esc(t.text)}</span>`).join("");
   };
   const showGuide = (s) => {
-    const x = project.scene_state.placements.find((q) => q.placement_id === selPl);
+    const pls = project.scene_state.placements, sel = pls.find((q) => q.placement_id === selPl);
+    const x = sel?.cab ? pls.find((q) => q.in_cab === sel.placement_id) : sel; // 장을 고르면 그 안 가전의 단계
     guideInfo = s?.guide && x?.measure?.stage === "measure" ? s.guide.map((g) => ({ text: GUIDE_KO[g.key], xz: g.xz, y: g.y })) : null;
     drawTags();
   };
@@ -4777,6 +4778,9 @@ export async function customer(pid) {
     if (app && pageOf("product")) { pageOf("product").insertAdjacentHTML("beforeend", doorRowHtml(app.placement_id)); wireDoorRow(box, app.placement_id); }
     // 검사 치수: 장 본체와 본체 밖 부재(손잡이·천장 마감판·수전), 장에 든 가전은 그 모델과 견준다 (⑥)
     pageOf("size")?.insertAdjacentHTML("afterbegin", dimsHtml(dimsBasis(x, null, null), cabExtras(x.cab)));
+    // 장 안 가전의 설치 판정 단계 한 줄과 3D 잴 곳 (장 안쪽 폭·높이·깊이, installflow.js)
+    if (app?.measure) for (const k of ["product", "size"]) pageOf(k)?.insertAdjacentHTML("afterbegin", flowStepHtml(app.measure, app.verdict));
+    showGuide(app?.measure?.guide ? { guide: app.measure.guide } : null);
     if (app) pageOf("product")?.insertAdjacentHTML("afterbegin", dimsHtml(dimsBasis(app, product, viewer.drawnBox?.(app.placement_id))).replace("<b>검사 치수</b>", "<b>제품 검사 치수</b>"));
     pageOf("finish")?.insertAdjacentHTML("beforeend", addonPanelHtml({ cab: x.cab, catalog: cabAddons, view: addonView }));
     box.querySelectorAll("[data-ad-toggle]").forEach((el) => el.addEventListener("change", () => cabCall(
@@ -4890,7 +4894,7 @@ export async function customer(pid) {
     studio.classList.toggle('laundry-sel',!!x&&['washer','dryer','washer_dryer','wash_tower'].includes(prodOf(x.sku)?.category));
     // 넓은 화면은 오른쪽 패널이 없어서, 불가·조건부 제품을 고르면 대안 추천 칸만 카드로 띄운다
     // 실측 대상(실측 필요·구매 보류)도 같은 카드: 단계 한 줄과 잴 값 칸이 보여야 한다 (installflow.js)
-    studio.classList.toggle("alt-sel", builtinSelected || (!!x && (wantsAlternatives(x) || ["measure", "final_hold"].includes(x.measure?.stage))));
+    studio.classList.toggle("alt-sel", builtinSelected || (!!x && (wantsAlternatives(x) || ["measure", "final_hold", "consult"].includes(x.measure?.stage))));
     studio.classList.toggle("wall-sel", !!(wallMove && !x && !selObj)); // 넓은 화면엔 오른쪽 패널이 없어 확장 카드를 3D 오른쪽에 띄운다
     renderAct(); // 카드 클래스를 정한 뒤에 메뉴 자리를 잡는다 (카드 밑에 깔리지 않게)
     document.getElementById("plBox").hidden = !!(x || selObj || wallMove);
@@ -4914,7 +4918,7 @@ export async function customer(pid) {
         ${typeof fv?.price_krw === "number" ? `<p class="insp-price" title="LGE.COM 판매가${fv.benefit?.status === "적용" ? " · 쿠폰 적용" : ""}${needsCheck(fv.benefit) ? ` · ${esc(fv.benefit.reason)}` : ""}">${priceTagHtml(fv.price_krw, fv.benefit)}</p>` : ""}
         ${paneTabs("고른 제품", itabs, itab)}
         <div class="insp-pane" ${paneAttr("fit", itab)}>
-        ${flowStepHtml(x.measure)}
+        ${flowStepHtml(x.measure, x.verdict)}
         ${altButtonHtml(x)}
         <div class="insp-benefit" id="inspBenefit"></div>
         ${project.scene_state.cooktops?.[x.placement_id] && x.verdict !== "no_fit" ? "" : fitCardHtml(x)}
@@ -5147,7 +5151,7 @@ export async function customer(pid) {
     if (irBox) installRequestBox(irBox, pid, project, () => refresh(true).then(() => { if (!orderSheet.hidden) openOrder(); }));
     document.getElementById("orderClose").onclick = closeOrder;
     orderSheet.querySelectorAll("[data-fix]").forEach((b) => (b.onclick = () => { closeOrder(); focusPlacement(b.dataset.fix); }));
-    orderSheet.querySelectorAll("[data-measure]").forEach((b) => (b.onclick = () => { closeOrder(); focusPlacement(b.dataset.measure); }));
+    orderSheet.querySelectorAll("[data-measure]").forEach((b) => (b.onclick = () => { closeOrder(); focusMeasure(b.dataset.measure); }));
     // 구매 보류: 아래 설치 신청 칸(방문 설치 상담)으로
     orderSheet.querySelectorAll("[data-consult]").forEach((b) => (b.onclick = () => { const ir = document.getElementById("irBox"); ir?.scrollIntoView({ block: "center", behavior: "smooth" }); ir?.querySelector("button, input, select, textarea")?.focus({ preventScroll: true }); }));
     // 결제 수단·제휴카드를 바꾸면 신청 창과 오른쪽 합계를 같은 기준으로 다시 그린다
@@ -5221,6 +5225,13 @@ export async function customer(pid) {
     if (!x) return;
     selPl = id; selObj = null; setTab("sel"); draw(); renderInspector(); renderPlacements();
     viewer.lookAt(x.center_xz);
+  };
+  // 잴 곳 보기·실측 먼저 (installflow.js): 장 안 가전은 그 장의 치수 칸(장 안쪽 실측), 나머지는 그 가전의 자리 실측 칸
+  const focusMeasure = (id) => {
+    const g = measureGoal(project.scene_state.placements.find((q) => q.placement_id === id));
+    if (g.cab) cabPage = "size"; else inspTab = "site";
+    focusPlacement(g.id);
+    document.querySelector(g.cab ? "#insp [data-mw]" : "#insp #siteBox")?.scrollIntoView({ block: "center" }); // 휴대폰은 판 아래쪽이라 입력 칸까지
   };
   // 설치 체크: 안 되는 것만, 왜 안 되는지와 어떻게 하면 되는지를 같이. 누르면 그 제품으로 간다
   const FIX = {
@@ -5527,14 +5538,14 @@ export async function customer(pid) {
   const tellMeasure = (x) => {
     const m = x.measure, text = hauniMeasureText(CATEGORY[prodOf(x.sku)?.category] || "이 가전", m);
     const box = say("hb", `<p>${esc(text)} 3D에 표시한 폭·높이·깊이를 줄자로 재서 넣어 주시면 잰 치수로 최종 판정해 드려요.</p><button class="chip" data-measure-go="${esc(x.placement_id)}">잴 곳 보기</button>`);
-    box.querySelector("[data-measure-go]").onclick = () => { if (studio.classList.contains("app")) openBot(false); focusPlacement(x.placement_id); };
+    box.querySelector("[data-measure-go]").onclick = () => { if (studio.classList.contains("app")) openBot(false); focusMeasure(x.placement_id); };
     return text;
   };
   const checkMeasure = () => {
     const told = new Set(uiState(pid).measureTold || []);
     const fresh = newTargets(project.scene_state.placements, told);
     if (!fresh.length) return;
-    fresh.forEach((x) => told.add(x.placement_id));
+    fresh.forEach((x) => told.add(toldKey(x)));
     saveUiState(pid, { measureTold: [...told].slice(-50) });
     const x = fresh[fresh.length - 1], text = tellMeasure(x);
     if (bot.classList.contains("open")) return;
@@ -5544,7 +5555,7 @@ export async function customer(pid) {
   hint.querySelector("[data-open]").onclick = () => {
     const go = waiting?.measure;
     showHint(null); waiting = null;
-    if (go) { focusPlacement(go); return; } // 실측 알림: 하우니 말은 대화에 남기고 바로 그 가전과 3D 잴 곳으로
+    if (go) { focusMeasure(go); return; } // 실측 알림: 하우니 말은 대화에 남기고 바로 그 가전과 3D 잴 곳으로
     openBot(true);
     showAddons(say("hb", ""), addonItems);
   };
