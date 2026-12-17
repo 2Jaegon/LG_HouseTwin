@@ -13,7 +13,7 @@ def builtin_parts(size, door_count=2):
     t = min(.018, w / 8, d / 8)
     trim = min(.02, h / 20)
     toe = min(.08, h / 8)
-    count = max(1, min(24, int(door_count or math.ceil(w / .6))))
+    count = max(1, min(64, int(door_count or math.ceil(w / .6))))
     gap = min(.003, (w - 2*t) / count / 10)
     parts = []
 
