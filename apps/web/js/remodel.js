@@ -66,6 +66,7 @@ import { optionSteps, priceScale } from "./options.js";
 import { SIZE_W, SIZE_H, appliedFilters, clearFilter, detailCount, groupOf as catGroupOf, installCounts, matchesProductQuery, matchingProductSku, parseManwon, scopeAfter, scopeRestore, wonText } from "./filters.js";
 import { startTour, tourSeen } from "./tour.js";
 import { snapPose, SNAP_WALL_M, lateralPadding } from "./snap.js";
+import { elevWall, elevItems, elevOpenings, elevSvg, slideTo as elevSlide, liftTo, SNAP_MM } from "./cabelev.js";
 import { bodiesFrom, body as colBody, moveThrough, wallLines, sweep, floorsFrom, fitsFloor, tucks, penetration } from "./collide.js";
 import { normRect, boxPick, footprint, bodyOf, cornersOf, refuseReason, unitIds, toggle, pivotOf, moveBlocked, turnFootprint, longPress } from "./boxselect.js";
 import { slotPose, DOOR_BACK_M } from "./slot.js";
@@ -3201,6 +3202,87 @@ export async function customer(pid) {
     if (r?.blocked) blockNote(r.blocked.id, null);
     await refresh(true);
   });
+  // 맞춤장 정면도 (붙이기 탭 위, js/cabelev.js): 장을 끌어 벽 왼쪽 끝에서 얼마에 둘지, 거는 장은 바닥에서 얼마에 둘지.
+  // 붙이기 단추를 그림에 끌어 놓으면 그 자리에 새 장을 놓고, 고른 장의 세트와 닿으면 그 세트에 넣는다
+  const wireCabElev = (page, x, pls) => {
+    if (!page || !room) return;
+    const wall = elevWall(room, x);
+    if (!wall) { page.insertAdjacentHTML("afterbegin", `<p class="cab-sub cab-elev-none">벽에 등을 댄 장만 정면도로 보여요</p>`); return; }
+    const items = elevItems(room, pls, wall), me = items.find((m) => m.id === x.placement_id);
+    if (!me) return;
+    const g = groupOf(x.placement_id), setIds = g ? g.ids : [x.placement_id];
+    const labels = Object.fromEntries(items.filter((m) => m.cab).map((m) => [m.id, (cabKind(m.cab.kind)?.label || "").replace(/ ?(자리|형)$/, "")]));
+    const hang = (m) => !!(m.cab && cabKind(m.cab.kind)?.hang_mm);
+    const L = Math.round(wall.ax.L * 1000);
+    const focusOf = (set) => { const a = Math.min(...set.map((q) => q.s0)) - 1500, b = Math.max(...set.map((q) => q.s1)) + 1500; return b - a >= L ? null : [a, b]; }; // 세트 둘레 1.5 m만 크게
+    page.insertAdjacentHTML("afterbegin", `<section class="cab-elev" aria-label="벽 정면도">
+      ${elevSvg({ wall, items, ops: elevOpenings(room, wall, project.scene_state.hidden_openings || []), sel: x.placement_id, set: setIds, labels, focus: focusOf(items.filter((q) => setIds.includes(q.id))) })}
+      <div class="cab-grid">${`<label class="cab-num" title="방 안에서 이 벽을 봤을 때 왼쪽 끝에서 장 왼쪽 끝까지"><span>왼쪽에서</span><input type="number" inputmode="numeric" step="10" data-elev-x value="${me.s0}"><i>mm</i></label>`}${hang(me) ? `<label class="cab-num" title="바닥에서 장 밑면까지"><span>바닥에서</span><input type="number" inputmode="numeric" step="10" data-elev-y value="${me.y0}"><i>mm</i></label>` : ""}</div>
+      <p class="cab-sub" title="장을 끌어 자리를 바꿔요. 세트는 같이 움직여요. 아래 장 단추를 그림 위에 끌어 놓으면 그 자리에 놓아요">끌어서 옮기기 · 단추를 끌어 놓기</p></section>`);
+    const svg = page.querySelector(".cab-elev-svg");
+    const toMm = (e) => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()); return [p.x, -p.y]; };
+    const along = (ds) => [wall.ax.r[0] * ds / 1000, wall.ax.r[1] * ds / 1000];
+    const slide = (grp, ids, ds) => saveGroupMove(grp || { ids }, along(ds)); // 세트면 세트째
+    const lift = (id, y) => cabCall(() => { rememberPlacement(id); return api(`/api/projects/${pid}/cabinets/${id}`, { method: "PATCH", body: JSON.stringify({ base_mm: y }) }); });
+    svg.querySelectorAll(".el-mod[data-eid]").forEach((el) => {
+      const id = el.dataset.eid, m = items.find((q) => q.id === id);
+      const grp = groupOf(id), ids = grp ? grp.ids : [id];
+      const moving = items.filter((q) => ids.includes(q.id)), others = items.filter((q) => !ids.includes(q.id));
+      const nodes = moving.map((q) => svg.querySelector(`[data-eid="${CSS.escape(q.id)}"]`));
+      let start = null, ds = 0, dy = 0;
+      el.addEventListener("pointerdown", (e) => { start = toMm(e); ds = 0; dy = 0; el.setPointerCapture(e.pointerId); el.classList.add("drag"); });
+      el.addEventListener("pointermove", (e) => {
+        if (!start) return;
+        const [px, py] = toMm(e);
+        ds = elevSlide(moving, others, px - start[0], L);
+        dy = hang(m) && moving.length === 1 ? liftTo(m.y0, m.y1 - m.y0, py - start[1], wall.H) - m.y0 : 0;
+        nodes.forEach((n) => n.setAttribute("transform", `translate(${ds} ${-dy})`));
+      });
+      el.addEventListener("pointerup", async () => {
+        if (!start) return;
+        start = null; el.classList.remove("drag");
+        if (Math.abs(ds) < 1 && Math.abs(dy) < 1) { if (id !== x.placement_id) { selPl = id; draw(); renderInspector(); } return; }
+        // shortcut: 가로·높이를 같이 바꾸면 되돌리기가 두 번이다. 한 번에 되돌리게 하려면 서버에 둘을 같이 받는 길을 낸다
+        if (Math.abs(ds) >= 1) await slide(grp, ids, ds);
+        if (Math.abs(dy) >= 1) await lift(id, m.y0 + dy);
+      });
+      el.addEventListener("keydown", (e) => { // 키보드: 좌우 화살표 10 mm (Shift 100 mm)
+        const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+        if (!k) return;
+        e.preventDefault();
+        const d = elevSlide(moving, [], k * (e.shiftKey ? 100 : 10), L);
+        if (d) slide(grp, ids, d);
+      });
+    });
+    page.querySelector("[data-elev-x]")?.addEventListener("change", (e) => {
+      const v = Number(e.target.value), ids = g ? g.ids : [x.placement_id], moving = items.filter((q) => ids.includes(q.id));
+      if (Number.isFinite(v)) { const d = elevSlide(moving, [], v - me.s0, L); if (d) slide(g, ids, d); }
+    });
+    page.querySelector("[data-elev-y]")?.addEventListener("change", (e) => {
+      const v = Number(e.target.value);
+      if (Number.isFinite(v)) lift(x.placement_id, liftTo(0, me.y1 - me.y0, v, wall.H));
+    });
+    // 붙이기 단추를 그림에 끌어 놓기: 놓은 곳이 새 장 가운데. 서버가 벽에 붙인다(3D로 놓을 때와 같은 자리)
+    page.querySelectorAll("[data-attach]").forEach((b) => { b.draggable = true; b.addEventListener("dragstart", (e) => e.dataTransfer.setData("text/plain", b.dataset.attach)); });
+    svg.addEventListener("dragover", (e) => e.preventDefault());
+    svg.addEventListener("drop", (e) => {
+      e.preventDefault();
+      const kind = e.dataTransfer.getData("text/plain"), k = cabKind(kind);
+      if (!k) return;
+      const [s, y] = toMm(e), o = k.outer_mm, half = o.w / 2;
+      const sc = Math.min(Math.max(s, half), L - half), base = k.hang_mm ? liftTo(0, o.h, y - o.h / 2, wall.H) : null;
+      const back = (wall.w.thickness_m || 0.1) / 2 + o.d / 2000 + SNAP_MARGIN_M;
+      const sOrigin = wall.ax.origin, c = [sOrigin[0] + wall.ax.r[0] * sc / 1000 + wall.ax.v[0] * back, sOrigin[1] + wall.ax.r[1] * sc / 1000 + wall.ax.v[1] * back];
+      cabCall(async () => {
+        const r = await post(`/api/projects/${pid}/cabinets`, { kind, center_xz: c, yaw_rad: Math.atan2(wall.ax.v[1], wall.ax.v[0]), ...(base != null ? { base_mm: base } : {}), finish: x.cab.finish || undefined });
+        remember({ kind: "remove", id: r.placement.placement_id });
+        const s0 = sc - half, s1 = sc + half, touch = items.filter((q) => setIds.includes(q.id)).some((q) => s0 <= q.s1 + SNAP_MM && s1 >= q.s0 - SNAP_MM);
+        if (touch) await post(`/api/projects/${pid}/groups`, { ids: [...setIds, r.placement.placement_id] }); // 세트와 닿으면 그 세트에
+        selPl = r.placement.placement_id;
+        if (k.host) cabPage = "product";
+      }, `${k.label}을 놓았어요`);
+    });
+  };
   const putDown = () => {
     resetPreview(); needKey = "";
     const hh = viewer.held();
@@ -4817,6 +4899,7 @@ export async function customer(pid) {
         if (cabKind(kind)?.host) cabPage = "product"; // 빈 가전 장은 바로 넣을 제품 고르기로
       }, `${cabKind(kind)?.label || "장"}을 ${side < 0 ? "왼쪽" : "오른쪽"}에 붙였어요. ${cabKind(kind)?.host ? "넣을 제품을 골라 주세요" : "한 세트로 같이 움직여요"}`),
     });
+    wireCabElev(box.querySelector('.cab-page[data-pane="set"]'), x, pls);
     // 벽면 세트 장이면 세트 편집으로, 아일랜드면 서랍을 연 통로를 같이 보여 준다
     const run = x.cab.run && (project.scene_state.cab_runs || []).find((r) => r.run_id === x.cab.run.id);
     const head = box.querySelector(".cab-head");

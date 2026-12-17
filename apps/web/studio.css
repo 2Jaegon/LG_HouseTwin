@@ -1348,6 +1348,15 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .cab-page[hidden] { display: none; }
 .cab-attach { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 .cab-attach button { min-height: 44px; justify-content: center; }
+.cab-attach button[draggable="true"] { cursor: grab; }
+.cab-elev { display: grid; gap: 6px; margin-bottom: 4px; }
+.cab-elev .el-svg { max-height: 200px; min-height: 120px; border-radius: 10px; background: var(--sheet); }
+.cab-elev .el-mod:not(.on):not(.pend) .el-body { fill: #f4efe8; }
+.cab-elev .el-mod.on .el-body { fill: #fbe9ee; }
+.cab-elev .el-mod.pend .el-body { fill: #f7eef1; stroke-dasharray: none; stroke-width: 9; }
+.cab-elev .el-other .el-body { fill: #ebe7e1; stroke: #b5aca2; stroke-width: 5; }
+.cab-elev .el-mod text, .cab-elev .el-other text { font-size: .8em; }
+.cab-elev-none { margin: 0 0 6px; }
 .ad-box { margin-top: 10px; padding: 8px 10px; border: 1px dashed var(--line, #d6d3cd); border-radius: 10px; font-size: 12.5px; }
 .ad-box summary { cursor: pointer; font-weight: 600; } .ad-row, .ad-view label { display: flex; align-items: center; gap: 6px; margin: 4px 0; }
 .ad-view { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line, #e4e1db); } .ad-legend { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 4px 0 0; }

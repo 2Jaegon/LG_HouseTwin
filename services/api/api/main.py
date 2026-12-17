@@ -1191,6 +1191,7 @@ class CabinetIn(BaseModel):
     finish: Optional[CabFinish] = None
     glass: Optional[Literal["clear", "bronze", "smoke", "ribbed"]] = None
     snap: bool = Field(True, description="false면 center_xz 그대로 (화면에서 벽에 붙여 둔 자리)")
+    base_mm: Optional[Mm] = Field(None, description="거는 장(상부장 등)의 밑면 높이. 정면도에서 높이를 정해 놓을 때")
 
 
 class CabinetPatch(BaseModel):
@@ -1234,7 +1235,7 @@ def cabinet_kinds(s: Service = S):
 def add_cabinet(pid: str, body: CabinetIn, s: Service = S):
     measured = body.measured_mm.model_dump() if body.measured_mm else None
     return s.add_cabinet(pid, body.kind, body.mode, body.sku, body.center_xz, body.yaw_rad, _clean(body.outer_mm), measured,
-                         _clean(body.parts), _clean(body.finish), body.glass, snap=body.snap)
+                         _clean(body.parts), _clean(body.finish), body.glass, snap=body.snap, base_mm=body.base_mm)
 
 
 class CabBesideIn(BaseModel):
