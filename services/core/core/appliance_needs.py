@@ -7,19 +7,13 @@
 from __future__ import annotations
 
 import re
+from copy import deepcopy
 
 from .ai_products import CATEGORY_WORDS
 from .hauni_intent import _budget
 
-KITCHEN_WORDS = {
-    "kimchi_refrigerator": ("김치냉장고", "김치 냉장고", "김냉"),
-    "refrigerator": ("냉장고",),
-    "dishwasher": ("식기세척기", "식세기"),
-    "cooktop": ("인덕션", "쿡탑", "전기레인지", "하이라이트"),
-}
-# 다른 가전 이름도 함께 찾아야 '와인냉장고'를 냉장고로 읽지 않는다 (주방 품목만 쓴다)
-_ALIAS = {**{w: c for c, _, ws in CATEGORY_WORDS for w in ws}, **{w: c for c, ws in KITCHEN_WORDS.items() for w in ws}}
-_ITEM = re.compile("|".join(sorted(map(re.escape, _ALIAS), key=len, reverse=True)))
+# 품목 이름과 별칭은 전체 카탈로그가 쓰는 공통 사전에서 읽는다.
+from .catalog_query import category_mentions, model_matches_in_text, normalize_query
 
 _END = re.compile(r"[.?!\n]")
 # 품목 뒤 첫 동사. 이미 있음·계속 씀·빼기 = owned, 사기·보기·추천 = buy
@@ -86,14 +80,34 @@ def household_count(t: str) -> int | None:
     return 1 if _ALONE.search(t) else None
 
 
-def _items(t: str) -> tuple[list[str], list[str], str | None]:
+_EXCLUDE = re.compile(r"빼|제외|말고|필요\s*없|안\s*(?:살|사|쓸|넣|봐|볼)|사지\s*않")
+_ONLY = re.compile(r"^\s*(?:은|는|을|를|이|가)?\s*만(?!원)")
+_QTY = re.compile(_NUM + r"\s*대(?!당|용|로|형)")
+_MONEY = re.compile(r"(?<![\d.])(\d[\d,]*(?:\.\d+)?)\s*(천|만|백만)?\s*원")
+_DIM = re.compile(r"(폭|가로|너비|높이|세로|깊이)\s*(?:는|은|가|이)?\s*(\d+(?:\.\d+)?)\s*(mm|cm|m|밀리미터|센티미터|미터)", re.I)
+_CLEAR_BUDGET = re.compile(r"(?:예산|가격|금액)(?:\s*제한)?\s*(?:만|은|을|는)?\s*(?:풀|없애|해제|상관\s*없|제한\s*없)")
+_SELECT = re.compile(r"설계\s*에.{0,18}(?:담|추가|넣)|(?:이걸|이거|모델|번째|[A-Z0-9])(?:로|를)?\s*(?:할게|선택할|담아)", re.I)
+_MODEL = re.compile(r"(?<![A-Za-z0-9])([A-Za-z]{1,8}[0-9][A-Za-z0-9]*(?:[-.][A-Za-z0-9]+)*)(?![A-Za-z0-9])")
+
+
+def _mentions_and_tails(t, products=()):
+    mentions = [(start, end, cat) for start, end, cat in category_mentions(t, products)
+                if not re.match(r"(?:장|수납장|선반)", t[end:])]
+    result = []
+    for i, (start, end, cat) in enumerate(mentions):
+        stop = _END.search(t, end)
+        boundary = stop.start() if stop else len(t)
+        following = mentions[i + 1][0] if i + 1 < len(mentions) else boundary
+        local = t[end:min(following, boundary)]
+        # '냉장고와 식기세척기는 유지': 공통 동사만 다음 품목 뒤에서 이어받는다.
+        tail = local if _KEEP.search(local) or _BUY.search(local) else t[end:boundary]
+        result.append((start, end, cat, local, tail))
+    return result
+
+
+def _items(t: str, products=()) -> tuple[list[str], list[str], str | None]:
     buy, drop, focus = [], [], None
-    for m in _ITEM.finditer(t):
-        cat = _ALIAS[m.group(0)]
-        if cat not in KITCHEN_WORDS:
-            continue
-        end = _END.search(t, m.end())
-        tail = t[m.end():end.start() if end else len(t)]
+    for _, _, cat, local, tail in _mentions_and_tails(t, products):
         keep, want = _KEEP.search(tail), _BUY.search(tail)
         owned = keep and (not want or keep.start() < want.start())
         target, other = (drop, buy) if owned else (buy, drop)
@@ -101,71 +115,194 @@ def _items(t: str) -> tuple[list[str], list[str], str | None]:
             other.remove(cat)
         if cat not in target:
             target.append(cat)
-        if not owned and focus is None and _FOCUS.search(tail):
+        if not owned and focus is None and _FOCUS.search(local):
             focus = cat
     return buy, drop, focus
 
 
-def read_needs(text: str) -> dict:
-    """한 마디에서 읽은 가전 조건. 말하지 않은 것은 넣지 않는다 (buy·drop·prefs는 늘 있다)."""
+def exact_models_in_text(text, products):
+    """등록된 정확 SKU만 찾는다. 조회용 공유 모델코드 후보를 명시 선택으로 오인하지 않는다."""
+    found = []
+    normalized = normalize_query(text)
+    for p in products:
+        if normalize_query(p.sku) not in normalized:
+            continue
+        pattern = r"(?<![A-Za-z0-9])" + r"\s*".join(re.escape(c) for c in p.sku) + r"(?![A-Za-z0-9])"
+        if match := re.search(pattern, text, re.I):
+            found.append((match.start(), p))
+    return [p for _, p in sorted(found, key=lambda x: x[0])]
+
+
+def model_quantities(text, models):
+    """실제 언급한 SKU 뒤의 수량. 제품 숫자·모델코드 숫자는 수량으로 읽지 않는다."""
+    spans = []
+    for p in models:
+        pattern = r"(?<![A-Za-z0-9])" + r"\s*".join(re.escape(c) for c in p.sku) + r"(?![A-Za-z0-9])"
+        if m := re.search(pattern, text, re.I):
+            spans.append((m.start(), m.end(), p.sku))
+    spans.sort()
+    out = {}
+    for i, (_, end, sku) in enumerate(spans):
+        stop = spans[i + 1][0] if i + 1 < len(spans) else len(text)
+        if (m := _QTY.search(text[end:stop])) and (n := _n(m[1])) and 1 <= n <= 50:
+            out[sku] = n
+    if not spans and len(models) == 1 and (m := _QTY.search(text)) and (n := _n(m[1])):
+        out[models[0].sku] = n
+    return out
+
+
+def read_needs(text: str, products=()) -> dict:
+    """한 발화의 변경분. 상품 선택이나 저장은 하지 않으며 실제 카탈로그의 별칭도 사용한다."""
     t = (text or "").strip()
-    buy, drop, focus = _items(t)
+    buy, drop, focus = _items(t, products)
+    mentions = _mentions_and_tails(t, products)
     out: dict = {"buy": buy, "drop": drop, "prefs": {}}
-    people = household_count(t)
-    if people:
+    excluded = [cat for _, _, cat, _, tail in mentions if cat in drop and _EXCLUDE.search(tail)]
+    if excluded:
+        out["excluded"] = list(dict.fromkeys(excluded))
+    if any(cat in buy and _ONLY.search(local) for _, _, cat, local, _ in mentions):
+        out["replace"] = True
+    if people := household_count(t):
         out["people_count"] = people
     if focus:
         out["focus"] = focus
-    if _ADD.search(t):
+    if _ADD.search(t) or any(re.match(r"^\s*도(?:\s|$)", local) for _, _, _, local, _ in mentions):
         out["add"] = True
+    if _CLEAR_BUDGET.search(t):
+        out["clear_budget"] = True
+    monies = list(_MONEY.finditer(t))
+    unit = bool(re.search(r"한\s*대당|대당|개당|하나당", t))
+    caps = {}
+    quantities = {}
+    for i, (start, end, cat, local, _) in enumerate(mentions):
+        # 수량의 '대'만 읽는다. 화구 수/가구원 수는 다른 필드다.
+        q = _QTY.search(local) or _QTY.search(t[max(0, start - 12):start])
+        if q and (n := _n(q.group(1))):
+            quantities[cat] = n
+        if len(monies) > 1:
+            price = _budget(local)
+            if price:
+                caps[cat] = price
+    if quantities:
+        out["quantities"] = quantities
     budget = _budget(t)
-    one = buy[0] if len(buy) == 1 and not drop else None
-    if budget and one and not (_SUM.search(t) or _EACH.search(t)):  # "식기세척기는 50만 원 안에서": 그 품목에만
-        out["caps"] = {one: budget}
+    if caps:
+        out["unit_caps" if unit else "caps"] = caps
     elif budget:
-        out["budget_krw"] = budget
-        out["budget_scope"] = None
-    if _EACH.search(t):
+        one = buy[0] if len(buy) == 1 and not drop else None
+        global_budget = bool(re.search(r"예산(?:도|은|을|는)?\s*|전체|합쳐|합계|총액", t))
+        if unit and one:
+            out["unit_caps"] = {one: budget}
+        elif one and not (global_budget or _SUM.search(t) or _EACH.search(t)):
+            out["caps"] = {one: budget}
+        else:
+            out["budget_krw"] = budget
+            out["budget_scope"] = None
+    if _EACH.search(t) and not unit:
         out["budget_scope"] = "each"
     elif _SUM.search(t):
         out["budget_scope"] = "total"
-    if _CHEAP.search(t):
+    if _CHEAP.search(t) or re.search(r"최저가|싼\s*순", t):
         out["sort"] = "price_asc"
     elif _PRICEY.search(t):
         out["sort"] = "price_desc"
+    if re.search(r"작은\s*(?:것|거|모델)?(?:부터|순)|크기\s*(?:작은|순)|사이즈\s*작은\s*순", t):
+        out["sort"] = "size_asc"
+    elif re.search(r"큰\s*(?:것|거|모델)?(?:부터|순)", t):
+        out["sort"] = "size_desc"
+    dims = {}
+    for m in _DIM.finditer(t):
+        cat = next((cat for start, _, cat, _, _ in reversed(mentions) if start < m.start()), buy[0] if len(buy) == 1 else "*")
+        prefix = t[max(0, m.start() - 18):m.start()]
+        kind = "cutout" if re.search(r"타공|구멍", prefix) else "space" if re.search(r"설치|공간|장\s*내|자리|여유", prefix) else "body"
+        axis = "w" if m[1] in ("폭", "가로", "너비") else "d" if m[1] == "깊이" else "h"
+        unit_name = m[3].lower()
+        factor = 1 if unit_name in ("mm", "밀리미터") else 10 if unit_name in ("cm", "센티미터") else 1000
+        dims.setdefault(cat, []).append({"kind": kind, "axis": axis, "max_mm": float(m[2]) * factor})
+    if dims:
+        out["dimensions"] = dims
     prefs = out["prefs"]
+    strict = []
     if (m := _POTS.search(t)) and (n := _n(m.group(1))):
         prefs["burners_min"] = n
     if "cooktop" in buy and (m := _BURNERS.search(t)):
         prefs["burners"] = int(m.group(1))
+        strict.append("burners")
     if "dishwasher" in buy and (m := _SETTINGS.search(t)):
         prefs["place_settings"] = int(m.group(1))
+        strict.append("place_settings")
     if _LARGE.search(t):
         prefs["capacity"] = "large"
     elif _SMALL.search(t):
         prefs["capacity"] = "small"
-    if m := _COLOR.search(t):
+    color_text = re.sub(r"(?:" + "|".join(COLORS) + r")(?:색|톤)?\s*(?:상판|벽지|바닥|가구장)(?:은|는|을|를)?\s*(?:그대로|유지|안\s*바꾸|바꾸지)", "", t)
+    if m := _COLOR.search(color_text):
         prefs["color"] = COLORS[m.group(0)]
+        if re.search(re.escape(m.group(0)) + r"(?:색)?\s*만", t):
+            strict.append("color")
+    if strict:
+        prefs["strict"] = strict
+    models = (exact_models_in_text(t, products) or model_matches_in_text(t, products)) if products else []
+    raw_models = _MODEL.findall(t)
+    if models or raw_models:
+        out["query"] = models[0].sku if len(models) == 1 else " ".join(p.sku for p in models) if models else " ".join(s.upper() for s in raw_models)
+        if models:
+            out["buy"] = list(dict.fromkeys(p.category for p in models))
+            model_qty = model_quantities(t, models)
+            if model_qty:
+                totals = {}
+                for p in models:
+                    if p.sku in model_qty:
+                        totals[p.category] = totals.get(p.category, 0) + model_qty[p.sku]
+                out["quantities"] = {**out.get("quantities", {}), **totals}
     return out
 
 
+def conversation_intent(text: str, read: dict) -> str:
+    """검색 조건 변경과 조회/가정은 선택·저장과 별개다. 명확한 규칙은 AI 결과보다 우선한다."""
+    t = text or ""
+    if re.search(r"비교만|(?:예산|설계|초안|조건).{0,8}(?:바꾸지|변경하지)\s*마|저장하지|추가하면|늘리면|줄이면|바꾸면|올리면|낮추면|(?:원|만원)\s*(?:정도|쯤)?(?:이|라)면", t):
+        return "hypothetical"
+    if _SELECT.search(t) or read.get("query") and re.search(r"추가(?:해|할게)|담아|담을게|선택할게|넣어", t):
+        return "select"
+    if re.search(r"비교", t):
+        return "compare"
+    if read.get("query"):
+        return "lookup"
+    changing = any(read.get(k) for k in ("people_count", "replace", "drop", "focus", "add", "clear_budget", "budget_krw", "caps", "unit_caps", "quantities", "dimensions", "prefs", "sort"))
+    if not changing and re.search(r"보여|보고|조회|검색|찾아", t) and not re.search(r"살|사고|구매|교체|바꾸|새로", t):
+        return "lookup"
+    return "update"
+
+
 def merge_needs(prev: dict | None, read: dict) -> dict:
-    """앞 상태 + 이번 말 → 새 상태. 말한 것만 바꾼다. 품목 순서는 처음 말한 순서, '부터'라고 하면 그 품목이 맨 앞."""
-    p = prev or {}
+    """기존 선택 목록은 건드리지 않고 조회 조건만 원자적으로 병합한다."""
+    p = deepcopy(prev or {})
     drop, buy = read.get("drop") or [], read.get("buy") or []
-    keep = [] if len(buy) >= 2 and not read.get("add") else p.get("wanted") or []  # 품목을 다시 다 말하면 그 순서가 새 목록
-    wanted = [c for c in keep if c not in drop]
-    wanted += [c for c in buy if c not in wanted]
-    focus = read.get("focus")
-    if focus in wanted:
+    replace = read.get("replace") or len(buy) >= 2 and not read.get("add")
+    keep = [] if replace else p.get("wanted") or []
+    wanted = list(dict.fromkeys([*[c for c in keep if c not in drop], *buy]))
+    if (focus := read.get("focus")) in wanted:
         wanted = [focus, *[c for c in wanted if c != focus]]
+    excluded = [c for c in p.get("excluded") or [] if c not in buy]
+    excluded = list(dict.fromkeys([*excluded, *(read.get("excluded") or [])]))
     owned = [c for c in p.get("owned") or [] if c not in buy]
-    owned += [c for c in drop if c not in owned]
-    state = {"wanted": wanted, "owned": owned, "budget_krw": p.get("budget_krw"), "budget_scope": p.get("budget_scope"),
+    owned = list(dict.fromkeys([*owned, *[c for c in drop if c not in excluded]]))
+    state = {**p, "wanted": wanted, "owned": owned, "excluded": excluded,
+             "budget_krw": p.get("budget_krw"), "budget_scope": p.get("budget_scope"),
              "sort": read.get("sort") or p.get("sort"), "prefs": {**(p.get("prefs") or {}), **(read.get("prefs") or {})},
              "caps": {**(p.get("caps") or {}), **(read.get("caps") or {})}}
+    for key in ("quantities", "unit_caps", "dimensions"):
+        if p.get(key) or read.get(key):
+            state[key] = {**(p.get(key) or {}), **(read.get(key) or {})}
+    if read.get("query"):
+        state["query"] = read["query"]
+    elif buy or read.get("replace"):
+        state.pop("query", None)
     if read.get("budget_krw"):
         state["budget_krw"], state["budget_scope"] = read["budget_krw"], read.get("budget_scope")
     elif read.get("budget_scope"):
         state["budget_scope"] = read["budget_scope"]
+    if read.get("clear_budget"):
+        state.update(budget_krw=None, budget_scope=None, caps={}, unit_caps={})
     return state

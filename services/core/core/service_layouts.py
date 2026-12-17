@@ -617,7 +617,8 @@ class LayoutMixin:
             unpainted = copy.deepcopy(q)
             try:
                 owned_ids = {x["placement_id"] for x in self._candidate_placements(q, spec) if x.get("cab")}
-                _, profile_ids = self._asm_apply_profile(q, spec["design_profile_id"], selected, owned_ids)
+                _, profile_ids = self._asm_apply_profile(q, spec["design_profile_id"], selected, owned_ids,
+                    preserve_finishes=spec.get("preserve_finishes"), source_project=p0)
                 res["assessment"] = self._profile_rejudge(room, unpainted, q, selected, profile_ids)
                 res["design_profile_id"] = spec["design_profile_id"]
                 latest = self.get_project(p0["project_id"])
@@ -629,6 +630,8 @@ class LayoutMixin:
                 return [{"code": "design_profile_blocked", "level": "no", "label": str(e)}], res, None, None, spec
         if selected:
             from .service_area_design import zone_scene_issues
+            if spec.get("area_finishes") and spec.get("preserve_finishes"):
+                spec["area_finishes"] = {k:v for k,v in spec["area_finishes"].items() if k not in spec["preserve_finishes"]}
             if spec.get("area_finishes"):
                 self._area_design_finishes(q, selected, spec["area_finishes"], room=room)
             bad = zone_scene_issues(room, p0, q, selected["polygon_m"])

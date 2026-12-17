@@ -13,12 +13,12 @@ import re
 
 from recommender.styles import style_words
 
-from .ai_products import CATEGORY_WORDS, categories_named
-from .appliance_needs import merge_needs, read_needs
+from .ai_products import CATEGORY_WORDS, CATEGORY_KO, categories_named
+from .appliance_needs import conversation_intent, exact_models_in_text, model_quantities, merge_needs, read_needs
+from .catalog_query import category_metadata, model_matches_in_text
 from .hauni_intent import SKU, _budget
 
-KITCHEN_CATS = ("refrigerator", "kimchi_refrigerator", "dishwasher", "cooktop")  # 빌트인 설계에 넣는 가전 (planflow APP_CATS)
-CAT_KO = {"refrigerator": "냉장고", "kimchi_refrigerator": "김치냉장고", "dishwasher": "식기세척기", "cooktop": "인덕션"}
+CAT_KO = CATEGORY_KO
 SCOPE_KO = {"kitchen": "주방 전체", "wall": "벽 한 면"}
 CONSTRUCTION_KO = {"keep": "기존 설비 그대로", "furniture": "가구 변경만", "utilities": "전기·급배수 변경 검토"}
 PRIORITY_KO = {"storage": "수납", "flow": "동선"}
@@ -69,7 +69,7 @@ def read_patch(text: str) -> dict:
     scope = _first(t, {"wall": WALL, "kitchen": KITCHEN})
     if scope:
         patch["scope"] = scope
-    cats = [c for c in categories_named(t) if c in KITCHEN_CATS]
+    cats = read_needs(t)["buy"]
     if cats:
         patch["categories"] = cats
     skus = SKU.findall(t.upper())
@@ -83,7 +83,14 @@ def read_patch(text: str) -> dict:
     priority = _first(t, {"storage": re.compile(r"수납"), "flow": re.compile(r"동선|움직임|작업\s*공간")})
     if priority:
         patch["priority"] = priority
-    finish = style_words(t)
+    finish = style_words(re.sub(r"([가-힣]{2,})풍", r"\1", t))
+    preserve = []
+    for key, word in (("countertop", "상판"), ("wall", "벽지|벽 마감"), ("floor", "바닥"), ("cabinet", "가구장|장 색")):
+        if re.search(r"(?:" + word + r")(?:은|는|을|를)?\s*(?:그대로|유지|안\s*바꾸|바꾸지)", t):
+            preserve.append(key)
+            finish = [w for w in finish if not re.search(re.escape(w) + r"(?:색|톤)?\s*(?:" + word + r")(?:은|는|을|를)?\s*(?:그대로|유지|안\s*바꾸|바꾸지)", t)]
+    if preserve:
+        patch["preserve_finishes"] = preserve
     if finish:
         patch["finish"] = finish
     budget = _budget(t)
@@ -117,7 +124,7 @@ def _said(patch: dict) -> str:
     if patch.get("scope"):
         parts.append(f"{SCOPE_KO[patch['scope']]}{'으로' if patch['scope'] == 'wall' else '로'} 정했어요")
     if patch.get("categories"):
-        parts.append(f"{'·'.join(CAT_KO[c] for c in patch['categories'])} 후보를 왼쪽에 올렸어요")
+        parts.append(f"{'·'.join(CAT_KO.get(c, c) for c in patch['categories'])} 후보를 왼쪽에 올렸어요")
     if patch.get("skus"):
         parts.append(f"{', '.join(patch['skus'])} 모델을 설계에 담았어요")
     if patch.get("construction"):
@@ -133,12 +140,88 @@ def _said(patch: dict) -> str:
     return ". ".join(parts) + ("." if parts else "")
 
 
-def read_design_turn(text: str, draft: dict | None = None, reader=None) -> dict:
+def read_design_turn(text: str, draft: dict | None = None, reader=None, *, products=()) -> dict:
     """draft: 지금 초안 요약 {scope, skus, existing(쓰기로 고른 기존 가전 수), categories, construction, priority, finish,
     skipped, asked(바로 전에 물은 것)}. 돌려줌: {patch, ask, message}. 집은 바꾸지 않는다.
     reader(text, asked) → patch: 말을 읽는 방법 (없으면 규칙 read_patch). patch의 later는 '방금 질문은 나중에'라는 뜻이다."""
-    if (draft or {}).get("area_first"):
-        return read_area_turn(text, draft, reader)
+    said = read_needs(text, products)
+    intent = conversation_intent(text, said)
+    d = dict(draft or {})
+    # 실제 보여준 후보 순서와 이력만 지시어의 근거로 쓴다. 없으면 임의 모델을 고르지 않는다.
+    reference = resolve_product_reference(text, d, products)
+    if reference.get("ambiguous"):
+        return {"patch": {}, "intent": "lookup", "ask": None, "message": reference["message"], "reference_candidates": reference["skus"]}
+    if reference.get("sku"):
+        said["query"] = reference["sku"]
+        if intent != "select":
+            intent = "lookup"
+    is_catalog = bool(said["buy"] or said["drop"] or said.get("query") or said.get("sort") or
+                      said.get("budget_krw") or said.get("caps") or said.get("clear_budget"))
+    if is_catalog and intent in ("lookup", "compare", "hypothetical"):
+        candidate = merge_needs(d.get("needs"), {**said, "replace": bool(said["buy"]) if intent == "lookup" else said.get("replace", False)})
+        if said.get("query"):
+            # 정확 모델 조회는 현재 찾는 품목/예산 때문에 숨기지 않는다.
+            candidate = merge_needs({}, said)  # 이전 초안 제한은 제외하되 이번 발화의 명시 조건은 모두 보존
+        if said.get("budget_krw") and intent == "hypothetical":
+            candidate["budget_scope"] = said.get("budget_scope") or (d.get("needs") or {}).get("budget_scope")
+        current = next((z for z in d.get("zones") or [] if z["zone_id"] == d.get("zone_id")), None)
+        lead = "현재 설계는 유지하고 비교할 후보를 볼게요." if intent != "lookup" else "요청한 제품을 왼쪽에서 살펴보세요."
+        return {"patch": {}, "intent": intent, "candidate_needs": candidate, "candidate_people_count": said.get("people_count"),
+                "ask": {"key": "appliance_selection", "question": f"{area_label(current)}에 놓을 가전을 골라보세요." if current else "가전을 골라보세요.",
+                    "choices": [{"label": "추천 목록 보기", "action": "appliances", "mode": "recommend"}]},
+                "message": lead}
+    if d.get("area_first"):
+        out = read_area_turn(text, d, reader, products=products)
+    else:
+        out = _read_legacy_turn(text, d, reader)
+        if is_catalog:
+            out["patch"]["needs"] = merge_needs(d.get("needs"), said)
+            out["patch"]["categories"] = out["patch"]["needs"]["wanted"]
+    if is_catalog:
+        out["intent"] = intent
+        if not re.search(r"배치안|배치\s*미리|설계안|주방\s*미리|배치해|배치\s*해", text or ""):
+            out["patch"].pop("preview", None)
+    if intent != "select":
+        out["patch"].pop("skus", None)
+    elif said.get("query"):
+        exact = exact_models_in_text(text, products) if products else []
+        models = exact or (model_matches_in_text(said["query"], products) if products else [])
+        if len(models) > 1 and not exact:
+            return {"patch": {}, "intent": "lookup", "ask": None, "reference_candidates": [p.sku for p in models],
+                    "message": "같은 모델코드에 색상·사양이 다른 제품이 있어요. 추가할 모델번호를 하나 골라 주세요."}
+        out["patch"]["skus"] = [p.sku for p in models] if products else [said["query"]]
+        quantities = model_quantities(text, models)
+        if quantities:
+            if re.search(r"대\s*(?:를)?\s*더|추가로", text):
+                quantities = {sku: count + (d.get("skus") or []).count(sku) for sku, count in quantities.items()}
+            out["patch"]["sku_quantities"] = quantities
+    return out
+
+
+def resolve_product_reference(text, draft, products=()):
+    """지시어는 실제 노출 순서/조회 이력만 참조한다. 여러 후보면 확인 질문을 반환한다."""
+    t = text or ""
+    ordinal = re.search(r"(첫|한|두|세|네|다섯|\d+)\s*번째", t)
+    earlier = bool(re.search(r"아까|이전(?:에)?\s*(?:본|봤)|전에\s*본", t))
+    if not (ordinal or earlier):
+        return {}
+    ids = draft.get("viewed_skus" if earlier else "displayed_skus") or []
+    ids = list(dict.fromkeys(ids))
+    lookup = {p.sku: p for p in products}
+    if earlier:
+        color = read_needs(t).get("prefs", {}).get("color")
+        if color:
+            ids = [sku for sku in ids if sku in lookup and color in " ".join([lookup[sku].name, *[str(v) for v in lookup[sku].options.values()], *[x.color or "" for x in lookup[sku].cmf_options]])]
+    elif ordinal:
+        n = {"첫": 1, "한": 1, "두": 2, "세": 3, "네": 4, "다섯": 5}.get(ordinal[1], int(ordinal[1]) if ordinal[1].isdigit() else 0)
+        ids = ids[n - 1:n] if n else []
+    if len(ids) == 1 and (not products or ids[0] in lookup):
+        return {"sku": ids[0]}
+    return {"ambiguous": True, "skus": ids, "message": "말씀하신 후보를 하나로 정할 수 없어요. 모델번호나 색상을 골라 주세요."}
+
+
+def _read_legacy_turn(text: str, draft: dict | None = None, reader=None) -> dict:
+
     d = dict(draft or {})
     asked = d.get("asked")
     patch = dict(reader(text, asked)) if reader else read_patch(text)
@@ -182,29 +265,11 @@ def area_label(zone: dict) -> str:
     return name if name and name != purpose else labels.get(purpose, "영역")
 
 
-def requested_appliance_categories(text: str) -> list[str]:
-    """품목별 유지·제외는 새 추천 품목으로 되돌리지 않는다."""
-    remaining, mentions = text, []
-    words = sorted(((word, cat) for cat, _, aliases in CATEGORY_WORDS
-                    for word in aliases), key=lambda row: -len(row[0]))
-    for word, cat in words:
-        start = remaining.find(word)
-        while start >= 0:
-            end = start + len(word)
-            if cat in KITCHEN_CATS:
-                mentions.append((start, end, cat))
-            remaining = remaining[:start] + "\0" * len(word) + remaining[end:]
-            start = remaining.find(word)
-    intents = {}
-    for _, end, cat in sorted(mentions):
-        tail = text[end:]
-        keep = re.search(r"유지|그대로|빼|제외|말고|안\s*(?:쓸|살|넣)|필요\s*없", tail)
-        change = re.search(r"추천|추가|교체|바꾸|바꿔|고르|골라|넣", tail)
-        intents[cat] = not (keep and (not change or keep.start() <= change.start()))
-    return [cat for cat in categories_named(text) if intents.get(cat)]
+def requested_appliance_categories(text: str, products=()) -> list[str]:
+    return read_needs(text, products)["buy"]
 
 
-def read_area_turn(text: str, draft: dict, reader=None) -> dict:
+def read_area_turn(text: str, draft: dict, reader=None, *, products=()) -> dict:
     """등록된 영역을 한 곳만 고르는 설계 대화. 목록은 서비스가 검증해 준다."""
     t = (text or "").strip()
     zones = draft.get("zones") or []
@@ -212,10 +277,16 @@ def read_area_turn(text: str, draft: dict, reader=None) -> dict:
         raw = z.get("purpose")
         return raw if raw in ("kitchen", "living") else "bedroom" if raw in ("bedroom", "room", "study") else "other"
     aliases = {"kitchen": r"주방|부엌|키친", "living": r"거실", "bedroom": r"침실|안방|아이\s*방|(?<!주)방(?!향|법|식)"}
+    appliance_words = read_needs(t, products)
+    product_context = bool(appliance_words["buy"] or appliance_words.get("query"))
+    # '주방을 편집하며 거실 TV 조회'는 설계 영역 전환 명령이 아니다.
+    region_change = bool(re.search(r"(?:영역|공간).*(?:바꾸|변경|선택|꾸밀)|(?:주방|거실|방)(?:을|를|으로|로)\s*(?:꾸미|꾸며|설계|바꾸|변경)", t))
     named_kinds = {k for k, pat in aliases.items() if re.search(pat, t)}
+    if draft.get("zone_id") and product_context and not region_change:
+        named_kinds = set()
     by_id = [z for z in zones if re.search(r"(?<![\w-])" + re.escape(z["zone_id"]) + r"(?=$|[^\w-]|[을를이가은는](?:\s|$))", t)]
     by_name = [z for z in zones if z.get("name") and (bool(re.search(r"(?<!주)방(?!향|법|식|금|문|송|전)", t)) if z["name"] == "방" else z["name"] in t)]
-    matched = by_id or by_name or [z for z in zones if area_kind(z) in named_kinds]
+    matched = by_id or ([] if draft.get("zone_id") and product_context and not region_change else by_name) or [z for z in zones if area_kind(z) in named_kinds]
     # A phrase naming two spaces never silently chooses one of them.
     ambiguous = len(matched) > 1 or len(named_kinds) > 1
     explicit = len(matched) == 1 and not ambiguous
@@ -250,30 +321,30 @@ def read_area_turn(text: str, draft: dict, reader=None) -> dict:
     if keep_apps:
         patch["keep_existing"] = True
     add_apps = re.search(r"추가|새로|새\s*(가전|모델)|추천|모델\s*(고르|선택)", t)
-    mentioned_cats = [c for c in categories_named(t) if c in KITCHEN_CATS]
+    mentioned_cats = categories_named(t)
     named_cats = requested_appliance_categories(t)
     # 가구원 수·살 품목·이미 있는 품목·예산·정렬은 규칙이 말의 구조로 읽는다 (core/appliance_needs.py). LLM 값은 규칙이 못 읽은 빈칸만 채운다
-    said = read_needs(t)
+    said = read_needs(t, products)
     reader_people = patch.pop("people_count", None)
     people = said.get("people_count") or (reader_people if type(reader_people) is int and 1 <= reader_people <= 12 else None)
     if people:
         patch["people_count"] = people
-    if purpose == "kitchen" and not (said["buy"] or said["drop"]) and patch.get("categories"):
-        said["buy"] = [c for c in patch["categories"] if c in KITCHEN_CATS]
-    about_apps = purpose == "kitchen" and bool(said["buy"] or said["drop"] or said.get("focus") or said.get("budget_krw")
-                                               or said.get("budget_scope") or said.get("sort") or said["prefs"])
+    if not (said["buy"] or said["drop"]) and patch.get("categories"):
+        said["buy"] = [c for c in patch["categories"] if c in {m["id"] for m in category_metadata(products)}]
+    about_apps = bool(said["buy"] or said["drop"] or said.get("focus") or said.get("budget_krw")
+                                               or said.get("budget_scope") or said.get("clear_budget") or said.get("caps") or said.get("quantities") or said.get("dimensions") or said.get("sort") or said["prefs"])
     if about_apps:
         needs = merge_needs(draft.get("needs"), said)
         patch["needs"] = needs
         patch["categories"] = named_cats = needs["wanted"]
-    elif purpose == "kitchen" and (mentioned_cats or patch.get("categories")):
+    elif mentioned_cats or patch.get("categories"):
         excluded = set(mentioned_cats) - set(named_cats)
-        patch["categories"] = [c for c in patch.get("categories", named_cats) if c in KITCHEN_CATS and c not in excluded]
+        patch["categories"] = [c for c in patch.get("categories", named_cats) if c not in excluded]
         named_cats = patch["categories"]
-    appliance_request = purpose == "kitchen" and (named_cats or patch.get("categories") or patch.get("skus") or re.search(r"가전|모델", t))
+    appliance_request = (named_cats or patch.get("categories") or patch.get("skus") or re.search(r"가전|모델", t))
     wants_more = bool(said["buy"] or said.get("focus"))
     new_apps = bool(appliance_request and (add_apps or wants_more) and (not no_apps or (add_apps or no_apps).start() > no_apps.end()))
-    manual_apps = purpose == "kitchen" and patch.get("manual") and (appliance_request or draft.get("asked") in ("appliances", "appliance_selection"))
+    manual_apps = patch.get("manual") and (appliance_request or draft.get("asked") in ("appliances", "appliance_selection"))
     model_add = bool(patch.get("skus"))
     if new_apps or manual_apps:
         patch["no_appliances"] = False
@@ -304,7 +375,7 @@ def read_area_turn(text: str, draft: dict, reader=None) -> dict:
     # Moving areas must not count the old area's appliances/interests as answers.
     if explicit and selected["zone_id"] != draft.get("zone_id"):
         merged = {**patch, "zone_id": selected["zone_id"]}
-    choosing_apps = purpose == "kitchen" and not merged.get("no_appliances") and (
+    choosing_apps = not merged.get("no_appliances") and (
         (new_apps or manual_apps) and not model_add or merged.get("appliance_mode") in ("recommend", "manual") and not merged.get("skus"))
     if choosing_apps:
         ask = {"key": "appliance_selection", "question": "가전 상세를 보고 이번 설계에 추가해 주세요.", "choices": [
@@ -328,7 +399,7 @@ def read_area_turn(text: str, draft: dict, reader=None) -> dict:
     if people:
         msg += f"가구원 {people}명으로 추천 기준에 반영할게요. "
     if choosing_apps and named_cats:
-        msg += f"{'·'.join(CAT_KO[c] for c in named_cats)}부터 비교해 보세요. "
+        msg += f"{'·'.join(CAT_KO.get(c, c) for c in named_cats)}부터 비교해 보세요. "
     if keep_apps:
         msg += "기존 가전은 그대로 유지할게요. "
     if kept:

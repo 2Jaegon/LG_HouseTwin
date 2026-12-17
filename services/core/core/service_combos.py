@@ -297,47 +297,80 @@ class ComboMixin:
                    "컨셉", "콘셉")
 
     def _needs_answer(self, pid: str, design: dict, out: dict) -> dict:
-        """대화로 말한 가구원 수는 우리 집 정보(수동 입력과 같은 곳)에 저장하고, 왼쪽 추천 패널과 같은 계산으로 품목별 1순위를 답에 붙인다.
-        모델을 설계에 넣지는 않는다 (실제 추가는 '이번 설계에 추가')."""
-        from .appliance_rank import CAT_KO
-        patch = out["patch"]
-        if patch.get("people_count"):
+        """One catalog calculation for chat and the panel; lookup never places or selects."""
+        from .catalog_query import category_metadata
+        if out.get("reference_candidates"):
+            return out
+        patch = out.get("patch") or {}
+        transient = out.get("intent") in ("lookup", "compare", "hypothetical")
+        if patch.get("people_count") and not transient:
             out["home"] = self.put_home_profile(pid, {"people_count": patch["people_count"]})
+        needs = out.get("candidate_needs") if transient else patch.get("needs") or design.get("needs")
+        requested = transient or patch.get("needs") is not None or patch.get("people_count") or patch.get("recommend") or patch.get("manual")
+        if not requested:
+            return out
+        if needs is None:
+            needs = {"wanted": patch.get("categories") or design.get("categories") or []}
         zone_id = patch.get("zone_id") or design.get("zone_id")
-        needs = patch.get("needs") or design.get("needs")
-        zone = next((z for z in design.get("zones") or [] if z["zone_id"] == zone_id), None)
-        if not (needs and needs.get("wanted") and zone and zone["purpose"] == "kitchen"
-                and (patch.get("needs") or patch.get("people_count"))):
-            return out
         try:
-            got = self.assembly_recommendations(pid, scope="kitchen", zone_id=zone_id, needs=needs)
-        except Exception:  # noqa: BLE001 - 추천을 못 읽어도 대화는 이어 간다 (왼쪽 패널이 다시 읽는다)
+            got = self.assembly_recommendations(pid, scope=design.get("scope") or "kitchen", zone_id=zone_id, needs=needs,
+                comparison_people_count=out.get("candidate_people_count") if transient else None)
+        except Exception:  # noqa: BLE001 - preserve draft and expose a retry, never pretend it is an empty result
+            out["catalog_error"] = {"reason":"request_failed", "message":"추천 목록을 불러오지 못했어요. 다시 시도해 주세요."}
+            out["message"] = out["catalog_error"]["message"]
+            out["ask"] = {"key":"appliance_selection", "question":out["message"],
+                          "choices":[{"label":"다시 시도", "action":"appliances", "mode":"recommend"}]}
             return out
-        rows = {r["sku"]: r for r in got["recommendations"]}
+        out["catalog_result"] = got
+        labels = {row["id"]:row["label"] for row in category_metadata(self.catalog.products)}
+        rows = {r["sku"]:r for r in got["recommendations"]}
         picks, lines = [], []
-        for g in got.get("groups") or []:
-            if not g["requested"]:
+        for group in got.get("groups") or []:
+            if not group.get("requested"):
                 continue
-            if g["skus"]:
-                r, p = rows[g["skus"][0]], self.catalog.get(g["skus"][0])
-                picks.append({"category": g["category"], "sku": r["sku"], "price_krw": r.get("price_krw")})
-                price = f" {r['price_krw']:,}원" if r.get("price_krw") else " 가격 확인 필요"
-                lines.append(f"{CAT_KO[g['category']]} 1순위 {p.name} ({r['sku']}){price}: {r['reasons'][0]}")
+            label = labels.get(group["category"],group["category"])
+            if group["skus"]:
+                row = rows[group["skus"][0]]
+                product = self.catalog.get(row["sku"])
+                picks.append({"category":group["category"],"sku":row["sku"],"price_krw":row.get("price_krw")})
+                price = f"{row['price_krw']:,}원" if row.get("price_krw") is not None else "가격 확인 필요"
+                reasons = row.get("reasons") or []
+                lines.append(f"{label}: {product.name} ({row['sku']}) · {price}" + (f" · {reasons[0]}" if reasons else ""))
             else:
-                picks.append({"category": g["category"], "sku": None, "price_krw": None})
-                lines.append(f"{CAT_KO[g['category']]}: {g['empty']['why']}. {g['empty']['adjust'][0]}")
+                empty = group.get("empty") or {}
+                picks.append({"category":group["category"],"sku":None,"price_krw":None})
+                lines.append(f"{label}: {empty.get('why') or '현재 조건을 충족하는 모델이 없어요.'}")
+                lines.extend((empty.get("adjust") or [])[:1])
         out["picks"] = picks
-        people = got["planning_context"]["household"].get("people_count")
-        base = re.sub(r"가구원 \d+명으로 추천 기준에 반영할게요\. |\S+부터 비교해 보세요\. |가전 상세를 보고 이번 설계에 추가해 주세요\.", "", out["message"]).strip()
-        head = f"가구원 {people}명 기준, " if people else ""
-        out["message"] = "\n".join([f"{base} {head}말씀하신 순서대로 품목별 1순위를 왼쪽 위에 모았어요.".strip(), *lines,
-                                     "마음에 드는 모델은 상세를 보고 '이번 설계에 추가'를 눌러 주세요."])
-        q = got.get("budget_question")
-        if q:
-            b = f"{q['budget_krw'] // 10_000:,}만 원"
-            out["message"] += f"\n예산 {b}을 품목마다로 보고 먼저 골랐어요. 합쳐서 {b}이면 고르는 모델이 달라져요."
-            out["ask"] = {"key": "budget_scope", "question": f"예산 {b}은 합쳐서인가요, 품목마다인가요?",
-                          "choices": [{"label": f"합쳐서 {b}", "say": f"합쳐서 {b}이야"}, {"label": f"품목마다 {b}", "say": f"품목마다 {b}이야"}]}
+        if not got["recommendations"] and needs.get("query") and got.get("query_status") == "unregistered":
+            got["empty"] = {"reason":"unregistered_model","why":"미등록 모델이에요. 모델번호를 확인하거나 직접 모델을 골라 주세요."}
+            lines = [got["empty"]["why"]]
+        elif not got["recommendations"]:
+            got.setdefault("empty", {"reason":"conditions","why":"현재 조건을 충족하는 모델이 없어요."})
+        combo = got.get("combination") or {}
+        if combo.get("total_krw") is not None:
+            lines.append(f"수량을 포함한 합계 {combo['total_krw']:,}원")
+            if combo.get("remaining_krw") is not None and combo["remaining_krw"] >= 0:
+                lines.append(f"예산에서 {combo['remaining_krw']:,}원 남아요.")
+        elif combo.get("price_complete") is False and any(pick.get("sku") for pick in picks):
+            lines.append("가격이 확인되지 않은 모델이 있어 합계는 확정하지 않았어요.")
+        if combo.get("deficit_krw"):
+            lines.append(f"현재 조건에서 예산이 최소 {combo['deficit_krw']:,}원 부족해요.")
+        head = "현재 설계는 유지하고 비교 목록을 열었어요." if transient else "말씀하신 조건으로 가전 목록을 준비했어요."
+        if patch.get("finish"):
+            head += f" 색·마감 조건도 {'·'.join(patch['finish'])}으로 반영했어요."
+        if patch.get("preserve_finishes"):
+            head += " 유지하기로 한 마감은 그대로 둘게요."
+        out["message"] = "\n".join([head,*lines,"상세를 보는 것만으로 설계에 추가되지 않아요."])
+        out["ask"] = {"key":"appliance_selection", "question":"가전 목록에서 비교하고 이번 설계에 추가해 주세요.",
+                      "choices":[{"label":"추천 목록 보기" if got["recommendations"] else "직접 모델 고르기",
+                                  "action":"appliances","mode":"recommend" if got["recommendations"] else "manual"}]}
+        if got.get("budget_question") and not transient:
+            question = got["budget_question"]
+            budget = f"{question['budget_krw'] // 10_000:,}만 원"
+            out["ask"] = {"key":"budget_scope","question":f"예산 {budget}은 합쳐서인가요, 품목마다인가요?",
+                          "choices":[{"label":f"합쳐서 {budget}","say":f"합쳐서 {budget}이야"},
+                                     {"label":f"품목마다 {budget}","say":f"품목마다 {budget}이야"}]}
         return out
 
     def assist(self, pid: str, prompt: str, image: str | None = None, categories: list[str] | None = None,
@@ -369,8 +402,8 @@ class ComboMixin:
                 design["zone_purpose"] = selected["purpose"] if selected else None
             if design.get("needs"):
                 design["needs"] = {**design["needs"], "prefs": {k: v for k, v in (design["needs"].get("prefs") or {}).items() if v is not None}}
-            out = {"type": "design_draft", **design_turn(prompt, design)}
-            return self._needs_answer(pid, design, out) if design.get("area_first") else out
+            out = {"type": "design_draft", **design_turn(prompt, design, products=self.catalog.products)}
+            return self._needs_answer(pid, design, out)
         if not categories:  # 주방·거실 꾸미기·모델 고르기·지금 것 고치기는 의도로 먼저 나눈다 (service_design)
             routed = self._hauni_route(pid, prompt, photo, kitchen_active)
             if routed is not None:

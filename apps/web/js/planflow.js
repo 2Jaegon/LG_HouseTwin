@@ -1,3 +1,4 @@
+import { catalogCategories, catalogMatches, catalogView, productCard } from "./catalogconversation.js";
 // 벽면 맞춤가구 패널의 시작 흐름: 범위 → 벽 → 가전 여러 개 → 배치안 미리보기 → 적용 (docs/builtin-layout/PROGRESS.md 2026-12-03)
 // 사진은 디자인 방향만 고르고 배치·판정은 서버 규칙 엔진(/assembly/plans)이 계산한다. '이 배치안 적용'을 눌러야 저장.
 // 여기는 상태 → HTML (순수 함수, node 테스트용)과 상태 바꾸기만. 서버 호출·3D는 wallrun.js가 한다.
@@ -279,8 +280,8 @@ function flowBody(fs, h) {
   const applianceSummary=fs.externalAppliances?`<section class="pfl-step pfl-unnumbered" data-panel-section="appliances"><h4>선택한 가전 ${fs.skus.length}개</h4>${fs.skus.length?`<ul class="pfl-picked">${[...new Set(fs.skus)].map(s=>`<li><span>${esc(h.product(s)?.name||h.nameOf(s))}<small>${esc(s)} · ${fs.skus.filter(x=>x===s).length}대</small></span></li>`).join('')}</ul><p class="hint-sm">이 모델과 수량으로 배치와 맞춤가구를 설계해요.</p>`:'<p class="hint-sm">이전 화면에서 가전을 먼저 골라 주세요.</p>'}<button class="ghost small" data-pf-change-appliances>${fs.skus.length?'가전 변경':'가전 먼저 선택'}</button></section>`:'';
   if(fs.externalAppliances&&!fs.skus.length)return `<div class="pfl">${applianceSummary}</div>`;
   const scope = fs.areaFirst?areaChoiceHtml(fs):`<section class="pfl-step" data-panel-section="scope"><h4>어디까지 설계할까요?</h4><div class="pfl-scopes">${SCOPES.map(([v,t,d]) => `<button class="pfl-scope${fs.scope === v ? " on" : ""}" data-pf-scope="${v}" aria-pressed="${fs.scope === v}"><b>${t}</b><small>${d}</small></button>`).join("")}</div></section>`;
-  if(fs.areaFirst&&!fs.zone)return `<div class="pfl">${scope}</div>`;
-  if(fs.areaFirst&&fs.scope==='space')return `<div class="pfl">${scope}${spaceFlowHtml(fs,h)}</div>`;
+  if(fs.areaFirst&&!fs.zone)return `<div class="pfl">${scope}${fs.catalogComparison?h.designApps?.()||"":""}</div>`;
+  if(fs.areaFirst&&fs.scope==='space')return `<div class="pfl">${scope}${fs.pickMode||fs.catalogComparison?h.designApps?.(fs.pickMode==="manual"?manualPicker(fs,h):"")||"":""}${spaceFlowHtml(fs,h)}</div>`;
   if(fs.areaFirst&&fs.no_appliances)return `<div class="pfl">${scope}${h.designApps?.()||''}${h.designPrefs?.()||''}</div>`;
   const manual = `<p class="pfl-manual"><button class="link" data-pf-manual>배치안 없이 벽 하나를 직접 고칠래요</button></p>`;
   // 하우니와 설계하기: 공간을 정하기 전에도 가전·원하는 구성을 고를 수 있다 (먼저 말한 것은 공간을 고를 때까지 남는다)
@@ -316,11 +317,13 @@ function flowBody(fs, h) {
 }
 
 /** 직접 고르기: 종류 칩 + 모델 검색 + 넣기 (예전 패널의 가전 목록 그대로) */
-function manualPicker(fs, h) {
-  const list = rankedProducts(h.products(fs.cat),fs).filter(p=>!fs.q || `${p.name} ${p.sku}`.toLowerCase().includes(fs.q.toLowerCase()));
-  return `<section class="pfl-step pfl-manual-pick" data-panel-section="model-picker"><h4>모델 직접 고르기</h4><div class="re-chips" role="tablist">${APP_CATS.map(([c,t])=>`<button class="re-chip${fs.cat === c ? " on" : ""}" data-pf-cat="${c}" role="tab" aria-selected="${fs.cat === c}">${t}</button>`).join("")}</div>
-    <input type="search" class="pfl-q" id="pfQ" placeholder="모델명·모델 번호 검색" value="${esc(fs.q)}" aria-label="가전 모델 검색">
-    <ul class="pfl-list" data-panel-scroll="model-picker">${list.slice(0,30).map(p=>`<li><span><button type="button" class="link" data-hd-detail="${esc(p.sku)}">${esc(p.name)}</button><small>${esc(p.sku)}${p.color ? ` · ${esc(p.color)}` : ""}</small></span><button class="primary small" data-pf-add="${esc(p.sku)}"${fs.skus.length >= 12 ? " disabled" : ""}>${fs.hauni?"이번 설계에 추가":"선택"}</button></li>`).join("") || '<li class="pfl-empty">맞는 모델이 없어요</li>'}</ul></section>`;
+export function manualPicker(fs, h) {
+  const all=h.allProducts?.()||h.products(null), categories=catalogCategories(all,fs.category_metadata||[]);
+  const list=catalogMatches(all,fs.q,fs.cat);
+  const limit=fs.manualLimit||30;
+  return `<section class="pfl-step pfl-manual-pick" data-panel-section="model-picker"><h4>모델 직접 고르기</h4><div class="hd-catalog-tools"><details data-hd-categories><summary>품목 · ${esc(categories.find(c=>c.id===fs.cat)?.label||"전체")} <small>변경</small></summary><div class="re-chips" role="tablist" aria-label="가전 품목"><button type="button" class="re-chip${!fs.cat?' on':''}" data-pf-cat="" role="tab" aria-selected="${!fs.cat}">전체</button>${categories.map(({id,label})=>`<button type="button" class="re-chip${fs.cat===id?' on':''}" data-pf-cat="${esc(id)}" role="tab" aria-selected="${fs.cat===id}">${esc(label)}</button>`).join('')}</div></details>
+  <input type="search" class="pfl-q" id="pfQ" placeholder="전체 모델명·모델 번호 검색" value="${esc(fs.q)}" aria-label="가전 모델 검색"></div>
+  <ul class="pfl-list hd-model-list">${list.slice(0,limit).map(p=>productCard(p,fs,h)).join('')||'<li class="pfl-empty">등록된 모델 중 검색어와 맞는 제품이 없어요.</li>'}</ul>${list.length>limit?`<button type="button" class="ghost" data-hd-model-more>더 보기 (${limit}/${list.length})</button>`:''}</section>`;
 }
 
 /** 주방 전체: 쓸 벽 칩 + 벽 앞 스캔 가구 유지/치우기. 배치안을 한 번 계산한 뒤부터 보인다 */

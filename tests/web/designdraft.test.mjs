@@ -125,7 +125,7 @@ test("초안은 저장했다가 같은 프로젝트에서 그대로 되살린다
 test("하우니에 보내는 요약은 아는 것만 담는다", () => {
   const fs = hauniFlow(); setScope(fs, "wall"); fs.skus = ["D1"]; setExisting(fs, { id: "pl_1", sku: "F1" }, true);
   fs.wanted = ["dishwasher"]; fs.skipped = ["finish"]; fs.asked = "priority";
-  assert.deepEqual(designSummary(fs), { scope: "wall", skus: ["D1"], existing: 1, categories: ["dishwasher"], construction: null,
+  assert.deepEqual(designSummary(fs), { scope: "wall", skus: ["D1"], existing: 1, categories: ["dishwasher"], displayed_skus: [], construction: null,
     priority: null, finish: [], skipped: ["finish"], asked: "priority" });
 });
 
