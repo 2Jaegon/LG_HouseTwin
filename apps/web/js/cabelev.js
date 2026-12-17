@@ -55,15 +55,15 @@ export function slideTo(moving, others, ds, L) {
 }
 
 /** 끌어 놓은 새 장의 왼쪽 끝. s: 놓은 가운데, w·h: 장 폭·높이, y0: 밑면.
- * 같은 높이 구간의 장과 겹치면 가까운 쪽 끝에 붙이고, SNAP_MM 안 틈은 붙인다. 벽 밖으로는 안 나간다 */
-export function dropAt(items, s, w, y0, h, L) {
+ * 같은 높이 구간의 장과 겹치면 가까운 쪽 끝에 붙이고, snap(기본 SNAP_MM) 안 틈은 붙인다. 벽 밖으로는 안 나간다 */
+export function dropAt(items, s, w, y0, h, L, snap = SNAP_MM) {
   const clamp = (v) => Math.min(Math.max(Math.round(v), 0), Math.max(0, L - w));
   let s0 = clamp(s - w / 2);
   const same = items.filter((m) => m.y0 < y0 + h && m.y1 > y0);
   for (const m of same) {
     if (s0 < m.s1 && s0 + w > m.s0) s0 = clamp(s < (m.s0 + m.s1) / 2 ? m.s0 - w : m.s1);
-    else if (Math.abs(s0 - m.s1) <= SNAP_MM) s0 = clamp(m.s1);
-    else if (Math.abs(s0 + w - m.s0) <= SNAP_MM) s0 = clamp(m.s0 - w);
+    else if (Math.abs(s0 - m.s1) <= snap) s0 = clamp(m.s1);
+    else if (Math.abs(s0 + w - m.s0) <= snap) s0 = clamp(m.s0 - w);
   }
   return s0;
 }

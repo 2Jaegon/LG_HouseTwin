@@ -211,6 +211,7 @@ function doorHtml(r) {
 }
 
 // 붙이기 탭에서 옆에 붙일 수 있는 장 (한 세트로 묶인다, 지예 12-17)
+export const ATTACH_OPEN = [["base:open", "오픈 하부장"], ["wall:open", "오픈 상부장"], ["tall:open", "오픈 키큰장"]]; // 문 없는 칸 (지예 12-17)
 export const ATTACH_KINDS = [["drawer", "서랍장"], ["sink", "싱크장"], ["base", "하부장"], ["tall", "키큰장"], ["pantry", "팬트리장"], ["glass_tall", "유리장"], ["wall", "상부장"]];
 // 빌트인 가전 장: 빈 장으로 붙이고, 제품 탭에서 넣을 제품을 고른다
 export const ATTACH_BUILT = [["fridge", "냉장고장"], ["dishwasher", "식기세척기장"], ["oven_tall", "오븐장"], ["appliance_tall", "세탁·가전장"], ["cooktop_base", "인덕션장"]];
@@ -253,6 +254,7 @@ export function cabPanelHtml({ x, app, product, kind, finishes, candidates = [],
       ${toggles.map(([k, l]) => `<label class="cab-tog"><input type="checkbox" data-t-${k} ${c.parts[k] ? "checked" : ""}><span>${l}</span></label>`).join("")}</details>` : ""}`;
   const setPage = `<div class="seg2 cab-side" role="group" aria-label="붙일 쪽"><button data-attach-side="-1" class="${side < 0 ? "on" : ""}" aria-pressed="${side < 0}">왼쪽</button><button data-attach-side="1" class="${side > 0 ? "on" : ""}" aria-pressed="${side > 0}">오른쪽</button></div>
       <p class="cab-sub">수납장</p><div class="cab-attach" title="고른 쪽에 붙여 한 세트로 묶어요. 하나를 끌면 같이 움직여요">${ATTACH_KINDS.map(([k, l]) => `<button class="ghost small" data-attach="${k}">${l}</button>`).join("")}</div>
+      <p class="cab-sub">문 없는 오픈 칸</p><div class="cab-attach open" title="문 없이 깊이만 있는 칸이에요">${ATTACH_OPEN.map(([k, l]) => `<button class="ghost small" data-attach="${k}">${l}</button>`).join("")}</div>
       <p class="cab-sub">빌트인 가전 장</p><div class="cab-attach built" title="빈 장으로 붙여요. 넣을 제품은 제품 탭에서 골라요">${ATTACH_BUILT.map(([k, l]) => `<button class="ghost small" data-attach="${k}">${l}</button>`).join("")}</div>`;
   return `<div class="cab-panel">
     <div class="cab-head"><div><span class="cab-kicker">맞춤장</span><h2 class="insp-name">${esc(kind?.label || KIND_LABEL[c.kind])}</h2></div>
