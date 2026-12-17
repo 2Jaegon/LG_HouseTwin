@@ -3025,8 +3025,13 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             y["yaw_rad"] = y["yaw_rad"] + turn
             y["wall_id"] = None
 
-    def delete_placement(self, pid: str, placement_id: str) -> dict:
+    def delete_placement(self, pid: str, placement_id: str, keep_inside: bool = False) -> dict:
         room, p = self.get_room(pid), self.get_project(pid)
+        if keep_inside:  # 맞춤장만 지운다: 장과 같이 만든 가전도 장에서 빼서 그 자리에 남긴다
+            for y in p["scene_state"]["placements"]:
+                if y.get("in_cab") == placement_id:
+                    app_out(y)
+                    y.pop("cab_made", None)
         self._drop_placement(p, placement_id)
         self._rejudge_all(room, p)
         self._save_project(p)

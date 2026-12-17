@@ -110,15 +110,43 @@ def _need(product: Product) -> tuple[dict, bool]:
 
 
 def size_bay(cab: dict, product: Product) -> dict:
-    """가전 키큰장(appliance_tall)을 그 가전 몸체 + 설치 여유가 들어가게. 위 수납장 높이를 줄이고, 모자라면 장을 키운다.
-    여유를 모르면 몸체만큼만 잡는다 (판정은 '설치 여유 확인 필요')."""
+    """공식 기준이 없는 가전에 맞춰 새 장 크기를 잡는다: 몸체 + LG 설치가이드 여유(카탈로그 clearance_mm)가 들어가게.
+    여유를 모르면 몸체만큼만 잡는다 (판정은 그대로 '판정 불가'·'설치 여유 확인 필요').
+    - 냉장고장·가전 키큰장: 폭·깊이는 딱 맞게, 높이는 위 수납장을 줄이고 모자라면 장을 키운다.
+    - 식기세척기 자리: 폭만 맞추고, 하부장 줄 높이·깊이는 모자랄 때만 키운다.
+    - 오븐·전자레인지 키큰장: 폭을 맞추고, 가전 칸 높이·장 깊이는 모자랄 때만 키운다.
+    - TV월: 가운데 TV 칸이 모자랄 때만 키운다. 인덕션 하부장은 공식 타공 치수로만 잡으니 그대로 둔다."""
     from .cabinet import _side_total, normalize
     need, _ = _need(product)
-    if any(need[a] is None for a in "whd"):
+    kind = cab["kind"]
+    if any(need[a] is None for a in "whd") or kind == "cooktop_base":
         return cab
-    p = cab["parts"]
-    o = {"w": need["w"] + _side_total(p), "d": need["d"] + p.get("back", 0), "h": max(cab["outer_mm"]["h"], need["h"])}
-    return normalize({**cab, "outer_mm": o, "parts": {**p, "upper_h": o["h"] - need["h"]}})
+    p, o = dict(cab["parts"]), dict(cab["outer_mm"])
+    sides, back = _side_total(p), p.get("back", 0)
+    if kind == "tvwall":
+        o["w"] = max(o["w"], need["w"] + 2 * p.get("side_w", 0))
+        o["d"] = max(o["d"], need["d"] + back)
+        if o["h"] - p.get("upper_h", 0) - p.get("media_h", 0) < need["h"]:
+            p["upper_h"] = max(0, o["h"] - p.get("media_h", 0) - need["h"])
+            o["h"] = max(o["h"], need["h"] + p.get("media_h", 0))
+    elif kind == "dishwasher":
+        o["w"] = need["w"] + sides
+        o["d"] = max(o["d"], need["d"] + back)
+        o["h"] = max(o["h"], need["h"] + p.get("counter", 0))
+    elif kind == "oven_tall":
+        o["w"] = need["w"] + sides
+        o["d"] = max(o["d"], need["d"] + back)
+        p["niche_h"] = max(p.get("niche_h", 0), need["h"])
+        o["h"] = max(o["h"], p.get("niche_y", 0) + p["niche_h"])
+    else:  # 냉장고장·가전 키큰장 (UPPER_BAYS)
+        o = {"w": need["w"] + sides, "d": need["d"] + back, "h": max(o["h"], need["h"])}
+        p["upper_h"] = o["h"] - need["h"]
+    o = {a: _int_mm(v) for a, v in o.items()}
+    return normalize({**cab, "outer_mm": o, "parts": p})
+
+
+def _int_mm(v: float) -> int | float:
+    return int(v) if float(v).is_integer() else v
 
 
 def _bay_clearance(product: Product, inside: dict) -> dict:

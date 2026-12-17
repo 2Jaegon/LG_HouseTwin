@@ -11,8 +11,8 @@ import math
 import os
 
 from recommender import bay, cab_addons
-from recommender.cabinet import KINDS, cavity_floor_mm, leg_lift_mm, kinds_list, normalize, palette, suggest
-from recommender.cabinet_fit import judge, load_rules
+from recommender.cabinet import KINDS, cavity_floor_mm, interior, leg_lift_mm, kinds_list, normalize, palette, suggest
+from recommender.cabinet_fit import judge, load_rules, size_bay
 from recommender.fronts import door_front_z, handles
 from recommender.door_clearance import door_front_context, wall_solid_obstacles
 from recommender.collide import span
@@ -348,6 +348,18 @@ class CabinetMixin:
             raise self._invalid(f"{KINDS[kind]['label']}에는 {prod.name}을 넣을 수 없어요")
         return prod
 
+    def _cab_fit(self, kind: str, sku: str, cfg: dict) -> dict:
+        """고른 가전에 맞춘 새 장: 공식 기준이 있으면 안쪽 권장 치수로, 없으면 몸체 + 설치가이드 여유로."""
+        return suggest(kind, self.cab_rules.get(sku), cfg) or size_bay(cfg, self.catalog.get(sku))
+
+    def cabinet_fit_size(self, kind: str, sku: str, parts: dict | None = None) -> dict:
+        """놓기 전 미리보기: 이 가전을 넣어 새로 만들 장의 외경 (add_cabinet과 같은 계산)."""
+        if kind not in KINDS or KINDS[kind]["stage"] != 1 or not KINDS[kind].get("host"):
+            raise self._invalid(f"가전을 넣는 장이 아니에요: {kind}")
+        self._cab_category_ok(kind, sku)
+        cfg = self._cab_fit(kind, sku, self._cab_cfg({"kind": kind, "mode": "new", "parts": parts or {}}))
+        return {"kind": kind, "sku": sku, "outer_mm": cfg["outer_mm"], "inside_mm": {a: v for a, v in interior(cfg).items() if a in "whd"}}
+
     @staticmethod
     def _invalid(msg: str):
         from .service import Invalid
@@ -380,7 +392,7 @@ class CabinetMixin:
             base["glass"] = glass
         cfg = self._cab_cfg(base)
         if mode == "new" and sku and not outer_mm:
-            cfg = suggest(kind, self.cab_rules.get(sku), cfg) or cfg
+            cfg = self._cab_fit(kind, sku, cfg)
         size = [cfg["outer_mm"][a] / 1000 for a in "whd"]
         sku_cab = f"{PREFIX}cab_{kind}"
         base_m = cfg["base_mm"] / 1000 if "base_mm" in cfg else None
@@ -440,7 +452,7 @@ class CabinetMixin:
         if sku:
             prod = self._cab_category_ok(kind, sku)
             if resize and cab["cab"]["mode"] == "new":
-                cfg = suggest(kind, self.cab_rules.get(sku), cab["cab"])
+                cfg = self._cab_fit(kind, sku, cab["cab"])
                 if cfg:
                     cab["cab"], cab["size_m"] = cfg, [cfg["outer_mm"][a] / 1000 for a in "whd"]
             d = prod.product_dims_mm
