@@ -191,3 +191,75 @@ def test_cabinet_placed_where_the_screen_snapped_it_stays_there(c, pid):
     assert r.status_code == 200, r.text
     got = r.json()["placement"]
     assert got["center_xz"] == pytest.approx(flush, abs=1e-6) and got["yaw_rad"] == pytest.approx(yaw)
+
+
+# ---- 장 안 가전의 설치 판정 흐름: 실측은 그 장 안쪽 (recommender/install_flow.py, 지예 12-17) ----
+def measure(c, pid, cab_id):
+    return inside(c, pid, cab_id)["measure"]
+
+
+def patch(c, pid, cab_id, body):
+    r = c.patch(f"/api/projects/{pid}/cabinets/{cab_id}", json=body)
+    assert r.status_code == 200, r.text
+    return r.json()["placement"]
+
+
+def test_appliance_in_cabinet_asks_for_that_cabinets_inside(c, pid):
+    cab = c.post(f"/api/projects/{pid}/cabinets", json={"kind": "fridge", "sku": "G646GBB031"}).json()["placement"]
+    m = measure(c, pid, cab["placement_id"])
+    assert m["need"] == "in_cab" and m["done"] is False and m["stage"] == "measure" and m["cab"] == cab["placement_id"]
+    assert [g["key"] for g in m["guide"]] == ["w_mm", "h_mm", "d_mm"]
+
+
+def test_measured_cabinet_inside_gives_the_final_verdict(c, pid):
+    cab = c.post(f"/api/projects/{pid}/cabinets", json={"kind": "fridge", "sku": "G646GBB031"}).json()["placement"]
+    cid = cab["placement_id"]
+    x = patch(c, pid, cid, {"mode": "existing", "measured_mm": {"w": 940, "h": 1910, "d": 720}})
+    assert x["cab_check"]["verdict"] == "fit"
+    assert measure(c, pid, cid)["done"] is True and measure(c, pid, cid)["stage"] == "ready"  # 구매 검토
+    x = patch(c, pid, cid, {"measured_mm": {"w": 900}})
+    w = x["cab_check"]["axes"][0]
+    assert x["cab_check"]["verdict"] == "no_fit" and w["short_mm"] == 22
+    assert measure(c, pid, cid)["stage"] == "final_hold"  # 잰 장에도 안 맞음 → 구매 보류·설치 상담
+    patch(c, pid, cid, {"measured_mm": {"w": 940, "d": None}})  # 하나를 지우면 다시 실측 필요
+    m = measure(c, pid, cid)
+    assert m["done"] is False and m["stage"] == "measure"
+
+
+def test_switching_to_existing_does_not_count_design_values_as_measured(c, pid):
+    cab = c.post(f"/api/projects/{pid}/cabinets", json={"kind": "fridge", "sku": "G646GBB031"}).json()["placement"]
+    x = patch(c, pid, cab["placement_id"], {"mode": "existing"})
+    assert x["cab"]["measured_mm"] == {"w": None, "h": None, "d": None}
+    assert measure(c, pid, cab["placement_id"])["done"] is False
+
+
+def test_wall_spot_measure_does_not_finish_a_cabinet_appliance(c, pid):
+    cab = c.post(f"/api/projects/{pid}/cabinets", json={"kind": "fridge", "sku": "G646GBB031"}).json()["placement"]
+    app = inside(c, pid, cab["placement_id"])
+    s = c.get(f"/api/projects/{pid}/placements/{app['placement_id']}/site").json()
+    assert s["available"] is False and s["cab"] == cab["placement_id"]  # 벽 앞 자리가 아니라 장 안쪽을 잰다
+    r = c.put(f"/api/projects/{pid}/placements/{app['placement_id']}/site", json={"h_mm": 2400})
+    assert r.status_code == 422
+    assert measure(c, pid, cab["placement_id"])["done"] is False
+
+
+def test_cabinet_away_from_walls_still_asks_for_its_inside(c, pid):
+    room = c.get(f"/api/projects/{pid}/room").json()
+    xs = [p for w in room["walls"] for p in (w["start"], w["end"])]
+    mid = [sum(p[0] for p in xs) / len(xs), sum(p[1] for p in xs) / len(xs)]
+    cab = c.post(f"/api/projects/{pid}/cabinets", json={"kind": "fridge", "sku": "G646GBB031", "center_xz": mid,
+                                                       "yaw_rad": 0.4, "snap": False}).json()["placement"]
+    m = measure(c, pid, cab["placement_id"])
+    assert m["need"] == "in_cab" and m["stage"] == "measure" and len(m["guide"]) == 3
+
+
+def test_swapping_appliance_keeps_the_cabinet_measurement(c, pid):
+    cab = c.post(f"/api/projects/{pid}/cabinets", json={"kind": "fridge", "mode": "existing", "sku": "G646GBB031",
+                                                       "measured_mm": {"w": 940, "h": 1910, "d": 720}}).json()["placement"]
+    cid = cab["placement_id"]
+    before = inside(c, pid, cid)
+    assert before["measure"]["stage"] == "ready"
+    c.put(f"/api/projects/{pid}/cabinets/{cid}/appliance", json={"sku": "Z386GBB281", "resize": False})
+    after = inside(c, pid, cid)
+    assert after["sku"] == "Z386GBB281" and after["measure"]["done"] is True
+    assert after["measure"]["stage"] == ("final_hold" if after["verdict"] == "no_fit" else "consult" if after["verdict"] == "unknown" else "ready")
