@@ -109,7 +109,31 @@ def _need(product: Product) -> tuple[dict, bool]:
     return {"w": need["width"], "h": need["height"], "d": need["depth"]}, not unknown
 
 
-def size_bay(cab: dict, product: Product) -> dict:
+def borrow_need(product: Product, peers) -> dict | None:
+    """이 모델에 LG 설치 여유 값이 없을 때 장 안에 둘 설치 공간(mm). 여유를 알면 None.
+    같은 종류에서 몸체(폭·높이·깊이)가 같은 모델의 공식 설치 공간을 쓰고, 없으면 같은 종류 모델들의
+    가장 작은 여유를 몸체에 더한다. 장 크기·장 안 자리만 이걸로 잡고, 판정은 그대로 '여유 정보 없음'이다."""
+    d = product.product_dims_mm
+    body = {"w": d.w, "h": d.h, "d": d.d}
+    if any(v is None for v in body.values()) or _need(product)[1]:
+        return None
+    rows = []
+    for q in peers:
+        qd = q.product_dims_mm
+        if q.sku == product.sku or q.category != product.category or None in (qd.w, qd.h, qd.d):
+            continue
+        qn, known = _need(q)
+        if known and None not in qn.values():
+            rows.append(({"w": qd.w, "h": qd.h, "d": qd.d}, qn))
+    if not rows:
+        return None
+    same = [qn for qb, qn in rows if qb == body]
+    if same:
+        return {a: _int_mm(same[0][a]) for a in "whd"}
+    return {a: _int_mm(body[a] + min(max(0.0, qn[a] - qb[a]) for qb, qn in rows)) for a in "whd"}
+
+
+def size_bay(cab: dict, product: Product, need: dict | None = None) -> dict:
     """공식 기준이 없는 가전에 맞춰 새 장 크기를 잡는다: 몸체 + LG 설치가이드 여유(카탈로그 clearance_mm)가 들어가게.
     여유를 모르면 몸체만큼만 잡는다 (판정은 그대로 '판정 불가'·'설치 여유 확인 필요').
     - 냉장고장·가전 키큰장: 폭·깊이는 딱 맞게, 높이는 위 수납장을 줄이고 모자라면 장을 키운다.
@@ -117,7 +141,7 @@ def size_bay(cab: dict, product: Product) -> dict:
     - 오븐·전자레인지 키큰장: 폭을 맞추고, 가전 칸 높이·장 깊이는 모자랄 때만 키운다.
     - TV월: 가운데 TV 칸이 모자랄 때만 키운다. 인덕션 하부장은 공식 타공 치수로만 잡으니 그대로 둔다."""
     from .cabinet import _side_total, normalize
-    need, _ = _need(product)
+    need = need or _need(product)[0]  # need: 여유 값이 없는 모델에 빌려 온 설치 공간 (borrow_need)
     kind = cab["kind"]
     if any(need[a] is None for a in "whd") or kind == "cooktop_base":
         return cab

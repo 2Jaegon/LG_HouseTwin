@@ -1186,6 +1186,7 @@ class CabinetPatch(BaseModel):
     finish: Optional[CabFinish] = None
     glass: Optional[Literal["clear", "bronze", "smoke", "ribbed"]] = None
     base_mm: Optional[Mm] = None
+    center_xz: Optional[tuple[float, float]] = Field(None, description="3D에서 장 끝을 끌어 늘일 때 새 가운데 (m). 잡지 않은 끝은 그대로")
 
 
 class CabApplianceIn(BaseModel):
@@ -1223,7 +1224,7 @@ def add_cabinet(pid: str, body: CabinetIn, s: Service = S):
 @app.patch("/api/projects/{pid}/cabinets/{plid}")
 def patch_cabinet(pid: str, plid: str, body: CabinetPatch, s: Service = S):
     patch = {"mode": body.mode, "outer_mm": _clean(body.outer_mm), "parts": _clean(body.parts), "finish": _clean(body.finish),
-             "glass": body.glass, "base_mm": body.base_mm,
+             "glass": body.glass, "base_mm": body.base_mm, "center_xz": list(body.center_xz) if body.center_xz else None,
              "measured_mm": body.measured_mm.model_dump(exclude_unset=True) if body.measured_mm else None}
     return s.set_cabinet(pid, plid, patch)
 
