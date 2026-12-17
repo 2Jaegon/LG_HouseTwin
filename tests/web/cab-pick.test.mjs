@@ -105,13 +105,16 @@ test('제품 탭은 고르는 칸 대신 사진 목록이다', () => {
   assert.match(html, /data-pick="W1"[^>]*disabled/);
 });
 
-test('빈 장에 다른 제품을 고르면 장 크기는 그대로 둔다', () => {
+test('새 장에 다른 제품을 고르면 그 설치 규격대로 장을 다시 잡고, 기존 장(실측)은 그대로 둔다', () => {
   const calls = [];
   const body = (sel) => sel==='.cab-apps .cp-body' || sel==='.cp-body' ? {addEventListener:(_, fn)=>fn({target:{closest:()=>({dataset:{pick:'W2'}, disabled:false})}})} : null;
   const apps = {querySelector:body, querySelectorAll:()=>[]};
   const box = {listeners:{}, querySelector(sel){ return sel==='.cab-apps' ? apps : null; }, querySelectorAll(){ return []; }};
-  kitchen.wireCabPanel(box, cabX(), {close(){}, patch(){}, appliance:(sku, resize)=>calls.push([sku, resize]), appSku:()=>null, finish(){}, also(){}, cabOnly(){}});
-  assert.deepEqual(calls, [['W2', false]]);
+  const on = {close(){}, patch(){}, appliance:(sku, resize)=>calls.push([sku, resize]), appSku:()=>null, finish(){}, also(){}, cabOnly(){}};
+  kitchen.wireCabPanel(box, cabX(), on);
+  const old = cabX(); old.cab = {...old.cab, mode:'existing'};
+  kitchen.wireCabPanel(box, old, on);
+  assert.deepEqual(calls, [['W2', true], ['W2', false]]);
 });
 
 test('빌트인 설계 판: 이미 놓은 가전 연결 줄을 맨 위 묶음으로, 고르면 따로 정한 값', () => {

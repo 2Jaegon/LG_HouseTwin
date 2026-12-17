@@ -2386,6 +2386,8 @@ button[aria-busy="true"]::after { content: ""; display: inline-block; width: .85
 .sel-list ul { list-style: none; margin: 0; padding: 0; }
 .sel-list .sel-items li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 3px 0; border-top: 1px solid var(--drafting); }
 .sel-list .sel-items li:first-child { border-top: 0; }
+.sel-list .sel-even { display: flex; gap: 6px; margin: 2px 0 6px; }
+.sel-list .sel-even button { flex: 1; }
 .sel-list .sel-sub { margin: 8px 0 2px; font-size: 12px; font-weight: 700; color: var(--graphite); }
 .sel-list .sel-sub.bad { color: var(--nofit); }
 .sel-list .sel-why li { padding: 2px 0; font-size: 12px; color: var(--graphite); }

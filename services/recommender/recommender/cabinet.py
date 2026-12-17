@@ -354,6 +354,28 @@ def interior(cfg: dict) -> dict:
     return {**_designed(cfg), "source": "designed"}
 
 
+def with_inside(cfg: dict, want: dict) -> dict:
+    """새 장의 안쪽(가전 칸) 폭·높이·깊이를 직접 정한다 (지예 12-17). 폭·깊이는 겉 크기가 판재만큼 따라가고,
+    높이는 그 칸만: 오븐 칸은 칸 높이, 냉장고·가전 키큰장은 위 수납장을 줄여서(겉 높이 그대로), 인덕션은 타공 치수, 나머지는 겉 높이."""
+    c = normalize(cfg)
+    o, p, kind, cur = dict(c["outer_mm"]), dict(c["parts"]), c["kind"], _designed(c)
+    for a in "whd":
+        if want.get(a) is None:
+            continue
+        dv = want[a] - cur[a]
+        if kind == "cooktop_base" and a in "wd":
+            p["cutout_" + a] = want[a]
+        elif a in "wd":
+            o[a] += dv
+        elif kind == "oven_tall":
+            p["niche_h"] = p.get("niche_h", 0) + dv
+        elif kind in UPPER_BAYS or kind == "tvwall":
+            p["upper_h"] = p.get("upper_h", 0) - dv
+        else:
+            o["h"] += dv
+    return normalize({**c, "outer_mm": o, "parts": p})
+
+
 def suggest(kind: str, rule: dict | None, base: dict | None = None) -> dict | None:
     """새 장 설계: 공식 기준이 있는 모델만 안쪽 권장 치수를 내고, 그만큼 들어가게 외경을 정한다. 기준이 없으면 None."""
     if not rule:

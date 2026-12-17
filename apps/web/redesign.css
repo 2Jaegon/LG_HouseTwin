@@ -950,6 +950,7 @@ html body .onb:not(.comparison-brief) .onb-card { border: 1px solid var(--line);
   .studio.app #simctl .sim-row .seg3 { flex: 1 1 100%; }
   .studio.app #simctl .sim-row:has(.seg3) > button { flex: 1 1 auto; min-height: 44px; }
   .studio.app #selList .sel-items button { min-height: 44px; }
+  .studio.app #selList .sel-even button { min-height: 44px; }
   .studio.app #selList .sel-caret { display: none; }
   .studio.app #selList:not(.open) .sel-body { display: block; }
   /* 접기: 시트 머리 오른쪽 끝, 아래를 가리킨다. 접으면 52px 띠 (이름 + 펼치기) */

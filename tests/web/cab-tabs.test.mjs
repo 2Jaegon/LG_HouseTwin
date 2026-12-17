@@ -29,11 +29,11 @@ test('붙이기 탭: 서랍장·싱크·하부장·키큰장·오픈장·상부�
   assert.match(html, /data-attach-side="1"/);
 });
 
-test('붙이기 탭: 빌트인 가전 장(냉장고·식기세척기·오븐·세탁·인덕션)도 따로 묶어 붙인다', () => {
+test('붙이기 탭: 빌트인 가전 장(냉장고·식기세척기·오븐·세탁·인덕션·후드)도 따로 묶어 붙인다', () => {
   const html = panel({page:'set'});
   const group = html.match(/<div class="cab-attach built"[^>]*>([\s\S]*?)<\/div>/)?.[1] || '';
   const kinds = [...group.matchAll(/data-attach="(\w+)"/g)].map((m)=>m[1]);
-  assert.deepEqual(kinds, ['fridge','dishwasher','oven_tall','appliance_tall','cooktop_base']);
+  assert.deepEqual(kinds, ['fridge','dishwasher','oven_tall','appliance_tall','cooktop_base','hood_cab']);
 });
 
 test('탭 누르기와 붙이기 단추가 화면에 알린다', () => {

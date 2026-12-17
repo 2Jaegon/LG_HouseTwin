@@ -214,7 +214,7 @@ function doorHtml(r) {
 export const ATTACH_OPEN = [["base:open", "오픈 하부장"], ["wall:open", "오픈 상부장"], ["tall:open", "오픈 키큰장"]]; // 문 없는 칸 (지예 12-17)
 export const ATTACH_KINDS = [["drawer", "서랍장"], ["sink", "싱크장"], ["base", "하부장"], ["tall", "키큰장"], ["pantry", "팬트리장"], ["glass_tall", "유리장"], ["wall", "상부장"]];
 // 빌트인 가전 장: 빈 장으로 붙이고, 제품 탭에서 넣을 제품을 고른다
-export const ATTACH_BUILT = [["fridge", "냉장고장"], ["dishwasher", "식기세척기장"], ["oven_tall", "오븐장"], ["appliance_tall", "세탁·가전장"], ["cooktop_base", "인덕션장"]];
+export const ATTACH_BUILT = [["fridge", "냉장고장"], ["dishwasher", "식기세척기장"], ["oven_tall", "오븐장"], ["appliance_tall", "세탁·가전장"], ["cooktop_base", "인덕션장"], ["hood_cab", "후드장"]]; // 후드장: 인덕션장 위에 (지예 12-17)
 const CAB_TABS = [["product", "제품"], ["size", "치수"], ["finish", "마감"], ["set", "붙이기"]];
 
 /** 맞춤장 패널. x = 장 배치, app = 안에 넣은 가전 배치, product = 그 가전 카탈로그, kind = 종류 정보,
@@ -244,7 +244,7 @@ export function cabPanelHtml({ x, app, product, kind, finishes, candidates = [],
   const sizePage = `${modeSeg}
       <div class="cab-grid">${numIn("ow", c.outer_mm.w, "폭")}${numIn("oh", c.outer_mm.h, "높이")}${numIn("od", c.outer_mm.d, "깊이")}</div>
       ${host && (existing || app) ? `<p class="cab-sub" title="줄자로 잰 장 안쪽 폭·높이·깊이 셋을 다 넣으면 잰 치수로 최종 판정해요${existing ? "" : ". 넣으면 기존 장으로 바뀌어요"}">장 안쪽 실측</p><form class="cab-measure"><div class="cab-grid">${["w", "h", "d"].map((a) => numIn(`m${a}`, c.measured_mm?.[a], `안쪽 ${{ w: "폭", h: "높이", d: "깊이" }[a]}`, !existing && inside?.[a] != null ? `placeholder="${Math.round(inside[a])}"` : "")).join("")}</div><button class="small" type="submit">잰 값 넣기</button></form>` : ""}
-      ${host && !existing && inside ? `<p class="cab-inside" title="가전이 들어가는 안쪽 설계값이에요">안쪽 <b>${mm(inside.w)} × ${mm(inside.h)} × ${mm(inside.d)}</b> mm</p>` : ""}
+      ${host && !existing && inside ? `<p class="cab-sub" title="가전이 들어가는 칸의 안쪽이에요. 바꾸면 겉 크기(또는 그 칸 높이)가 판재만큼 따라가요">가전 칸 안쪽</p><div class="cab-grid cab-inside">${["w", "h", "d"].map((a) => numIn(`i${a}`, inside[a] ? Math.round(inside[a]) : "", `안쪽 ${{ w: "폭", h: "높이", d: "깊이" }[a]}`)).join("")}</div>` : ""}
       ${host && !existing && app ? `<button class="ghost small cab-fitbtn" id="cabSuggest" title="${rule(app.sku) ? "LG 공식 권장 안쪽 치수로" : "제품 몸체와 설치 여유로"} 장 크기를 다시 잡아요">이 제품에 맞추기</button>` : ""}
       ${"base_mm" in c && c.kind !== "counter" ? `<div class="cab-grid">${numIn("base", c.base_mm, "바닥에서 밑면까지")}</div>` : ""}
       ${parts.length || counts.length || enums.length || toggles.length ? `<details class="cab-sec"><summary>부재·구성</summary>
@@ -255,7 +255,7 @@ export function cabPanelHtml({ x, app, product, kind, finishes, candidates = [],
   const setPage = `<div class="seg2 cab-side" role="group" aria-label="붙일 쪽"><button data-attach-side="-1" class="${side < 0 ? "on" : ""}" aria-pressed="${side < 0}">왼쪽</button><button data-attach-side="1" class="${side > 0 ? "on" : ""}" aria-pressed="${side > 0}">오른쪽</button></div>
       <p class="cab-sub">수납장</p><div class="cab-attach" title="고른 쪽에 붙여 한 세트로 묶어요. 하나를 끌면 같이 움직여요">${ATTACH_KINDS.map(([k, l]) => `<button class="ghost small" data-attach="${k}">${l}</button>`).join("")}</div>
       <p class="cab-sub">문 없는 오픈 칸</p><div class="cab-attach open" title="문 없이 깊이만 있는 칸이에요">${ATTACH_OPEN.map(([k, l]) => `<button class="ghost small" data-attach="${k}">${l}</button>`).join("")}</div>
-      <p class="cab-sub">빌트인 가전 장</p><div class="cab-attach built" title="빈 장으로 붙여요. 넣을 제품은 제품 탭에서 골라요">${ATTACH_BUILT.map(([k, l]) => `<button class="ghost small" data-attach="${k}">${l}</button>`).join("")}</div>`;
+      <p class="cab-sub">빌트인 가전 장</p><div class="cab-attach built" title="넣을 제품부터 고르면 그 설치 규격대로 장 크기를 정해요">${ATTACH_BUILT.map(([k, l]) => `<button class="ghost small" data-attach="${k}">${l}</button>`).join("")}</div>`;
   return `<div class="cab-panel">
     <div class="cab-head"><div><span class="cab-kicker">맞춤장</span><h2 class="insp-name">${esc(kind?.label || KIND_LABEL[c.kind])}</h2></div>
       <button class="ghost small insp-close" id="inspClose" aria-label="선택 풀기">닫기</button></div>
@@ -268,12 +268,12 @@ export function cabPanelHtml({ x, app, product, kind, finishes, candidates = [],
 }
 
 /** 패널 버튼·입력 연결. on: {close, patch(body), appliance(sku|null, resize), cabOnly(), finish(part, id), also(ids)}
- *  다른 제품을 고르면 장 크기는 그대로 둔다 (지예 12-17: 빈 장에 여러 제품을 넣어 보기). 맞추려면 '이 제품 크기에 맞추기' */
+ *  새 장에 다른 제품을 고르면 그 제품 설치 규격대로 장 크기를 다시 잡는다 (지예 12-17 저녁: 장이 제품 규격을 따라야). 기존 장(실측)은 그대로 */
 export function wireCabPanel(box, x, on) {
   box.querySelector("#inspClose")?.addEventListener("click", on.close);
   wirePaneTabs(box, (k) => on.page?.(k)); // 다시 그리지 않고 칸만 바꾼다 (보던 탭은 화면이 기억)
   box.querySelectorAll("[data-attach-side]").forEach((b) => b.addEventListener("click", () => on.side?.(Number(b.dataset.attachSide))));
-  box.querySelectorAll("[data-attach]").forEach((b) => b.addEventListener("click", () => on.attach?.(b.dataset.attach, Number(box.querySelector("[data-attach-side].on")?.dataset.attachSide || 1))));
+  box.querySelectorAll("[data-attach]").forEach((b) => b.addEventListener("click", () => on.attach?.(b.dataset.attach, Number(box.querySelector("[data-attach-side].on")?.dataset.attachSide || 1), b)));
   box.querySelectorAll(".cab-mode [data-mode]").forEach((b) => b.addEventListener("click", () => {
     if (b.dataset.mode === x.cab.mode) return;
     on.patch(b.dataset.mode === "existing"
@@ -281,7 +281,7 @@ export function wireCabPanel(box, x, on) {
       : { mode: "new" });
   }));
   const apps = box.querySelector(".cab-apps");
-  if (apps) wirePickList(apps, (sku) => on.appliance(sku, false));
+  if (apps) wirePickList(apps, (sku) => on.appliance(sku, x.cab.mode !== "existing"));
   box.querySelector("#cabOut")?.addEventListener("click", () => on.appliance(null, false));
   box.querySelector("#cabOnly")?.addEventListener("click", () => on.cabOnly?.());
   box.querySelector("#cabSuggest")?.addEventListener("click", () => on.appliance(on.appSku(), true));
@@ -292,6 +292,7 @@ export function wireCabPanel(box, x, on) {
     on.patch(make(el, v));
   }));
   bind("[data-ow],[data-oh],[data-od]", (el, v) => ({ outer_mm: { [el.hasAttribute("data-ow") ? "w" : el.hasAttribute("data-oh") ? "h" : "d"]: v } }));
+  bind("[data-iw],[data-ih],[data-id]", (el, v) => ({ inside_mm: { [el.hasAttribute("data-iw") ? "w" : el.hasAttribute("data-ih") ? "h" : "d"]: v } })); // 가전 칸 안쪽 (지예 12-17)
   // 장 안쪽 실측은 셋을 한 번에 (칸마다 보내면 느린 서버에서 앞 값이 덮이거나, 다시 그리며 치던 칸이 지워진다)
   box.querySelector(".cab-measure")?.addEventListener("submit", (e) => {
     e.preventDefault();
