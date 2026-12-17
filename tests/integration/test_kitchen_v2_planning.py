@@ -22,6 +22,56 @@ def kitchen(tmp_path):
     main.app.dependency_overrides.clear()
 
 
+def test_purifier_with_fridge_survives_preview_and_apply(kitchen):
+    from recommender.pose import can_sit
+    c, svc, pid, zid = kitchen
+    sku = next(p.sku for p in svc.catalog.products if p.category == "water_purifier" and can_sit(p))
+    url = f"/api/projects/{pid}/assembly"
+    original = svc.get_project(pid)["scene_state"]
+    result = c.post(url+"/plans", json={"scope":"kitchen", "zone_id":zid,
+                    "skus":["G646MEE021", sku], "island_functions":[]}).json()
+    assert result["candidates"], result.get("note", result)
+    first = result["candidates"][0]
+    body = {"spec":first["spec"], "apps":first["apps"]}
+    assert body["apps"]["extra"][0]["sku"] == sku
+    preview = c.post(url+"/candidates/preview", json=body).json()
+    assert preview["ok"], preview.get("issues")
+    assert svc.get_project(pid)["scene_state"] == original
+    assert c.post(url+"/candidates/apply", json=body).json()["assembly_result"]["ok"]
+    placed = svc.get_project(pid)["scene_state"]["placements"]
+    unit, = [x for x in placed if x["sku"] == sku]
+    assert unit["on"] in {x["placement_id"] for x in placed if x.get("cab")}
+    assert not unit["on"].startswith("new")
+
+
+def test_space_plan_keeps_quantity_rechecks_conditions_and_preserves_kitchen(kitchen):
+    c, svc, pid, _ = kitchen
+    sku = next(p.sku for p in svc.catalog.products if p.category == "washer")
+    url = f"/api/projects/{pid}"
+    zone = c.post(url+"/zones", json={"purpose":"living", "polygon_m":[[1,1],[7,1],[7,6],[1,6]]}).json()
+    scene = svc.get_project(pid)["scene_state"]
+    result = c.post(url+"/assembly/plans", json={"scope":"space", "zone_id":zone["zone_id"], "skus":[sku,sku]}).json()
+    assert result["candidates"], result.get("note", result)
+    first = result["candidates"][0]
+    body = {"spec":first["spec"], "apps":first["apps"]}
+    damaged = copy.deepcopy(body)
+    damaged["apps"]["extra"].pop()
+    apply = url+"/assembly/candidates/apply"
+    assert c.post(apply, json=damaged).json()["issues"][0]["code"] == "selection_mismatch"
+    assert svc.get_project(pid)["scene_state"] == scene
+    assert c.post(apply, json=body).json()["assembly_result"]["ok"]
+    after = svc.get_project(pid)["scene_state"]
+    assert sum(x["sku"] == sku for x in after["placements"]) == 2
+    assert after.get("kitchen_assembly") == scene.get("kitchen_assembly")
+    assert c.post(apply, json=body).json()["issues"][0]["code"] == "planning_stale"
+    ids = [x["placement_id"] for x in after["placements"] if x["sku"] == sku]
+    again = c.post(url+"/assembly/plans", json={"scope":"space", "zone_id":zone["zone_id"],
+                   "skus":[sku], "reuse_ids":[ids[0]]}).json()["candidates"][0]
+    assert c.post(apply, json={"spec":again["spec"],"apps":again["apps"]}).json()["assembly_result"]["ok"]
+    assert {x["placement_id"] for x in svc.get_project(pid)["scene_state"]["placements"]
+            if x["sku"] == sku} == set(ids)
+
+
 def test_optional_house_area_survives_legacy_profile_save_and_can_be_cleared(kitchen):
     c, svc, pid, zid = kitchen
     url = f"/api/projects/{pid}/home/profile"
