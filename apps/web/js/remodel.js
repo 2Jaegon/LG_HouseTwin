@@ -3892,7 +3892,7 @@ export async function customer(pid) {
   };
   opGhost = (o, d) => {
     const w = wallMove?.arm && o && hoverWallId && wallById(hoverWallId), g = w && armSize(wallMove.arm, w);
-    const off = g && g.w >= OP_MIN.w ? newOpeningAt(w, o, d, g.w / 1000, room.walls, room.openings) : null;
+    const off = g && g.w >= OP_MIN.w && g.h >= OP_MIN.h ? newOpeningAt(w, o, d, g.w / 1000, room.walls, room.openings) : null;
     if (wallMove) wallMove.ghost = off == null ? null : { wall: w.wall_id, off };
     viewer.setEdgeFrame?.(off == null ? null : { key: "new-op", start: w.start, end: w.end, thick: w.thickness_m, rect: { l: off * 1000, r: off * 1000 + g.w, b: g.sill, t: g.sill + g.h }, edges: [] });
   };
