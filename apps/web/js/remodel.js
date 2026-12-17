@@ -246,6 +246,7 @@ export async function customer(pid) {
             <div class="keys-head"><b>도면·실측 <span class="muted">선택</span></b><button class="ghost small" id="extraClose">닫기</button></div>
             <p class="hint-sm">스캔만으로도 판정해요. 도면이나 잰 값이 있으면 더 정확해져요.</p>
             <h3>도면</h3><div id="fpBox"></div>
+            <section id="planBuiltinReviews" aria-label="붙박이장 확인사항" hidden></section>
             <h3 class="gap">벽 길이 재기</h3>
             <p class="hint-sm">벽 하나만 바닥 쪽을 줄자로 재서 넣으면, 스캔과의 오차율로 다른 벽도 모두 바로잡아요.</p>
             <button class="small" id="measureGo">잴 벽 고르기</button>
@@ -4618,6 +4619,16 @@ export async function customer(pid) {
       if (cur && altKey(cur) === altShown.key) showAlternatives(document.getElementById("insp"), cur, altShown.data);
     });
   };
+  const renderPlanBuiltinReviews = () => {
+    const reviews = room.plan_builtin_reviews || [], box = document.getElementById("planBuiltinReviews");
+    if (!box) return;
+    box.hidden = !reviews.length;
+    box.innerHTML = reviews.length ? `<h3>붙박이장 확인사항</h3><ul>${reviews.map(r => `<li>${esc(r.message)}</li>`).join("")}</ul>` : "";
+    for (const id of ["extraBtn", "extraBtn2"]) {
+      const btn = document.getElementById(id);
+      if (btn) btn.textContent = `도면·실측${reviews.length ? ` · 확인 ${reviews.length}` : ""}`;
+    }
+  };
   const renderInspector = () => {
     laundryPanel?.dispose();laundryPanel=null;
     studio.classList.remove("cab-sel"); // 맞춤장 패널을 띄웠을 때만 다시 붙인다
@@ -4632,10 +4643,11 @@ export async function customer(pid) {
     const sel0 = selPl && project.scene_state.placements.find((q) => q.placement_id === selPl);
     // 지예: 가구·가벽을 골라도 오른쪽은 그대로. 조절은 3D 위 메뉴에서만 (이동·회전·크기·복사·삭제)
     const x = sel0 && !isDecor(sel0.sku) ? sel0 : null;
+    const builtinSelected = !!(selObj && room.objects.find(o => o.object_id === selObj)?.plan_builtin);
     studio.classList.toggle('laundry-sel',!!x&&['washer','dryer','washer_dryer','wash_tower'].includes(prodOf(x.sku)?.category));
     // 넓은 화면은 오른쪽 패널이 없어서, 불가·조건부 제품을 고르면 대안 추천 칸만 카드로 띄운다
     // 실측 대상(실측 필요·구매 보류)도 같은 카드: 단계 한 줄과 잴 값 칸이 보여야 한다 (installflow.js)
-    studio.classList.toggle("alt-sel", !!x && (wantsAlternatives(x) || ["measure", "final_hold"].includes(x.measure?.stage)));
+    studio.classList.toggle("alt-sel", builtinSelected || (!!x && (wantsAlternatives(x) || ["measure", "final_hold"].includes(x.measure?.stage))));
     studio.classList.toggle("wall-sel", !!(wallMove && !x && !selObj)); // 넓은 화면엔 오른쪽 패널이 없어 확장 카드를 3D 오른쪽에 띄운다
     renderAct(); // 카드 클래스를 정한 뒤에 메뉴 자리를 잡는다 (카드 밑에 깔리지 않게)
     document.getElementById("plBox").hidden = !!(x || selObj || wallMove);
@@ -5465,6 +5477,7 @@ export async function customer(pid) {
   const draw = () => {
     syncOutlines();
     if (!project || !room) return; // 집을 다 받기 전에 3D를 누른 경우
+    renderPlanBuiltinReviews();
     pv = planView(svg, room, { selectedWall: wallMove?.id || undefined, zones: [], placements: project.scene_state.placements, hidden: project.scene_state.hidden_objects, hiddenOpenings: project.scene_state.hidden_openings,
       selectedPl: selPl, selectedMany: multi.size >= 2 ? [...multi] : [], selectedObj: selObj, overlay: overlay + diningHintSvg(project.scene_state.kitchen_assembly?.dining_reservation), viewDeg: viewTurnDeg(project, room), edgePx: dims?.available ? DIM_EDGE_PX : undefined, northDeg: simOn("daylight") ? project.site?.north_deg ?? 0 : null, hoodCandidates: hoodCands(), pins: homeInfo?.pins });
     svg.classList.toggle("wall-pick", !!(wallMove || wallPicking)); // 벽 고르기: 문짝·여는 호를 눌러도 그 문의 벽 (style.css)
