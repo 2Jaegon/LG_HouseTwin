@@ -91,7 +91,7 @@ test("방향키로 창·문 옮기기는 창·문 모드에서 고른 창·문",
 test("고른 창·문은 한 카드 안에서 '위치 조정'·'디자인' 탭으로 오가고, 맨 아래 삭제 버튼 (지예 12-16)", () => {
   const op = src.slice(src.indexOf("  const opCard = (box) => {"), src.indexOf("  moveWallHandlers = {"));
   assert.match(op, /role="tablist"/);
-  assert.match(op, /\["pos", "위치 조정"\], \["design", "디자인"\]/);
+  assert.match(op, /\["pos", "위치 조정"[^\]]*\], \["design", "디자인"\], \["add", "더 넣기"/); // 12-17: 더 넣기도 탭
   assert.match(op, /wallMove\.tab/);
   assert.match(op, /<button class="danger[^"]*" id="wmOpGone">삭제<\/button>/);
   assert.doesNotMatch(op, /없애기<\/button>/);

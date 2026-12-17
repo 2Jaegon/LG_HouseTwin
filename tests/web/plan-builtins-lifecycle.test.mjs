@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
+import {wirePaneTabs} from '../../apps/web/js/panetabs.js';
 
 globalThis.document = {getElementById:()=>null};
 globalThis.window = globalThis;
@@ -232,11 +233,18 @@ test('review-only toolbar button opens the existing panel and Escape restores it
     els.set(id,{hidden:true,classList:{toggle(){}},attrs:{},setAttribute(k,v){this.attrs[k]=v;},
       addEventListener(k,f){listeners.set(`${id}:${k}`,f);},focus(){focused.push(id);},scrollIntoView(){scrolled.push(id);}});
   }
-  const env={document:{getElementById:id=>els.get(id)},studio:{classList:{contains:()=>false}},showKeys(){}};
+  const tabs=['plan','tape'].map(k=>({dataset:{paneTab:k},classList:{toggle(){}},setAttribute(){},click(){this.onclick();}}));
+  const panes=['plan','tape'].map(k=>({dataset:{pane:k},hidden:k!=='tape'}));
+  els.get('extraPop').querySelectorAll=s=>s==='[data-pane-tab]'?tabs:panes;
+  els.get('extraPop').querySelector=s=>s==='[data-pane-tab="plan"]'?tabs[0]:null;
+  const saved={extraTab:'tape'};
+  const env={document:{getElementById:id=>els.get(id)},studio:{classList:{contains:()=>false}},showKeys(){},saved,wirePaneTabs};
   const a=src.indexOf('  const extraPop = document.getElementById("extraPop")'),b=src.indexOf('  // 전체 화면:',a);
   vm.runInNewContext(`(()=>{${src.slice(a,b)}})()`,env);
   assert.equal(typeof els.get('planBuiltinReviewBtn').onclick,'function');
   els.get('planBuiltinReviewBtn').onclick();
+  assert.equal(saved.extraTab,'plan','review entry leaves the previous tape tab and exposes the review');
+  assert.deepEqual(panes.map(p=>p.hidden),[false,true]);
   assert.equal(els.get('extraPop').hidden,false);
   assert.equal(els.get('planBuiltinReviewBtn').attrs['aria-expanded'],true);
   assert.equal(focused.at(-1),'extraClose');
