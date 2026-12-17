@@ -24,6 +24,7 @@ from pxr import Gf, Usd, UsdGeom
 from core.models import BBox, Opening, Room, RoomLabel, RoomObject, ScannedDims, Wall
 
 from .ceiling import level_ceiling
+from .pointcloud import aligned, apply_layers, levels, measure_objects
 from .orient import clear_side_walls, fix_wall_facing_fixtures, orient_objects, seat_on_wall
 from .tidy import GAP_M, _thick, _touches, tidy_openings
 
@@ -357,7 +358,8 @@ def _r(x: float, nd: int = 4) -> float:
     return 0.0 if v == 0 else v
 
 
-def convert_stage(stage: Usd.Stage) -> Room:
+def convert_stage(stage: Usd.Stage, points: np.ndarray | None = None, layers: dict | None = None) -> Room:
+    """points: 전용 앱 LiDAR 점(N×3, USDZ와 같은 세계 좌표), layers: 앱 objects.json. 둘 다 물체만 바꾼다 (벽·문·창은 USDZ 그대로)"""
     scale = UsdGeom.GetStageMetersPerUnit(stage) or 1.0
     up = UsdGeom.GetStageUpAxis(stage)
 
@@ -431,10 +433,21 @@ def convert_stage(stage: Usd.Stage) -> Room:
                 position=(_r(center[0]), _r((y0 + y1) / 2 - floor_y), _r(center[1])),
                 yaw_rad=_r(math.atan2(axis[1], axis[0])),
             ))
+    deep: set[str] = set()  # 점으로 깊이까지 잰 장
+    if layers:
+        before = {o.object_id for o in objects}
+        objects = apply_layers(objects, layers, floor_y)
+        known |= {o.object_id for o in objects} - before  # 더한 덩어리는 앞쪽이 없다: 돌리지 않는다
+    if points is not None and len(points):
+        rel = points - np.array([0.0, floor_y, 0.0], dtype=points.dtype)
+        if aligned(rel, walls):  # 다른 좌표계면 점을 쓰지 않는다
+            lo, hi = levels(rel, 0.0, max((w.scanned.height_m or 0.0) for w in walls))
+            objects, deep = measure_objects(objects, rel, walls, lo, hi)
     floors = _floors(stage, scale, up)
     guessed = {o.object_id: o for o in orient_objects(objects, walls)}
     objects = fix_wall_facing_fixtures([o if o.object_id in known else guessed[o.object_id] for o in objects], walls)
-    objects = seat_on_wall(objects, walls)  # 스캔이 못 본 벽 앞에 떠 있는 붙박이 장·가전은 벽에 댄다
+    measured = {o.object_id: o for o in objects if o.object_id in deep}
+    objects = [measured.get(o.object_id, o) for o in seat_on_wall(objects, walls)]  # 스캔이 못 본 벽 앞에 떠 있는 붙박이 장·가전은 벽에 댄다. 점으로 깊이를 잰 장은 그대로
     aside = {o.object_id: o for o in clear_side_walls(objects, walls)}  # 옆 벽에 묻힌 줄은 빼낸다: 벽 면을 잰 RoomPlan 스캔만 (벽을 가운데 줄로 그린 파일은 그대로)
     objects = [aside[o.object_id] if o.object_id in known else o for o in objects]
     openings = tidy_openings(Room(walls=walls, openings=openings)).openings  # 문·창 요소만 바로잡는다. 벽 메시 구멍은 잰 자리 그대로
@@ -496,7 +509,7 @@ def _nearest_wall(walls: list[Wall], pt) -> tuple[Wall | None, float]:
     return best, best_u
 
 
-def convert_usdz(path: str | Path) -> Room:
+def convert_usdz(path: str | Path, points: np.ndarray | None = None, layers: dict | None = None) -> Room:
     p = Path(path).resolve()
     try:
         stage = Usd.Stage.Open(str(p))
@@ -511,10 +524,10 @@ def convert_usdz(path: str | Path) -> Room:
             shutil.copy2(p, tmp)
             stage = Usd.Stage.Open(str(tmp))
             if stage is not None:
-                return convert_stage(stage)
+                return convert_stage(stage, points, layers)
     if stage is None:
         raise ValueError(f"USD 파일을 열 수 없음: {path}")
-    return convert_stage(stage)
+    return convert_stage(stage, points, layers)
 
 
 if __name__ == "__main__":
