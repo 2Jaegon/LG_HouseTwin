@@ -359,7 +359,8 @@ def build(job):
             mod.solver = "EXACT"
         except TypeError:
             pass
-        if n in front or o["kind"] == "cut":  # 낮게 자른 벽: 그림자용 벽에 구멍만 내고 틀은 안 그린다. cut은 단 문 모델이 틀을 갖고 있다
+        virtual_closet = o["kind"] == "opening" and o.get("extras", {}).get("closet")
+        if n in front or o["kind"] == "cut" or virtual_closet:  # 가상 장 전면도 웹과 같이 벽 구멍만 유지한다. 틀은 장 부재에 속한다.
             continue
         local = lambda dx, dy: Vector((dx, 0, dy))  # noqa: E731  (벽 방향 기준 오프셋)
         rot = wall_obs[n].rotation_euler.to_matrix()
@@ -393,8 +394,11 @@ def build(job):
             base = gl_to_bl(o["center"])
             base.z -= h_ / 2
             root.location, root.rotation_euler = base, (0, 0, -o["yaw"])
+            body_color = (state.get("object_colors") or {}).get(o["name"])
+            part_colors = (state.get("object_part_colors") or {}).get(o["name"]) or {}
             for part in parts:
-                color = "#ded9cd" if part["material"] == "niche" else "#eeeae2"
+                # 웹 storage 팔레트: 대표색은 white 부재, niche는 내부 칸에만 적용한다.
+                color = (part_colors.get("niche") or "#ded9cd") if part["material"] == "niche" else (body_color or "#eeeae2")
                 mat = principled(f"{o['name']}_{part['material']}", lin(color), rough=.65)
                 member = box(f"{o['name']}:{part['key']}", gl_to_bl(part["center"]), part["size"], 0, mat, coll)
                 member.parent = root
