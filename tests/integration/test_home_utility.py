@@ -537,3 +537,13 @@ def test_moved_scan_bathtub_warns_but_untouched_one_does_not(env):
     svc._utility_sync(p, room)
     assert p["scene_state"]["object_warn"]["o_tub"] == [
         "근처에 표시된 급수·배수가 없어요. 영역·설비 창에서 찍어 두거나 현장에서 확인해 주세요"]
+
+
+def test_zone_place_product_also_warns(env):
+    """영역에 놓기(MCP place_product)도 같은 경고를 남긴다."""
+    c, home, svc = env
+    pid = home("wide")
+    z = svc.create_zone(pid, "kitchen", [[0, 0], [6, 0], [6, 4.5], [0, 4.5]])
+    out = svc.place_product(pid, z["zone_id"], FRIDGE)
+    x = next(q for q in out["scene_state"]["placements"] if q["sku"] == FRIDGE)
+    assert any(w.startswith(NO_POWER) for w in x["utility_warn"])

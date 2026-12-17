@@ -2103,6 +2103,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
                    "verdict": fit.verdict.value, "wall_id": fit.wall_id, "reasons": []})
         p["scene_state"]["placements"] = pl
         self._assert_floor_changes(room,p,before)
+        self._utility_sync(p, room)  # 영역에 놓기는 전체 재판정을 안 거쳐 설비 경고만 따로
         self._save_project(p)
         out = self._rebuild(pid)
         out["fit"] = fit.to_dict()
