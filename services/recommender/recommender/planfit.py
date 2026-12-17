@@ -382,7 +382,7 @@ def _fit_plan_builtin_height(ob, height_m, reviews):
     base = ob.position[1] - ob.bbox_m.h / 2
     estimated = bool(set(meta.estimated_fields) & {"height", "height_m", "height_mm"})
     if estimated and "low_cabinet_text" not in meta.evidence and "height_dimension" not in meta.evidence:
-        height = round(height_m - base, 3)
+        height = height_m - base  # 반올림으로 실제 천장보다 높아지지 않게 한다.
         if math.isfinite(height) and height > 0:
             return ob.model_copy(update={"bbox_m": ob.bbox_m.model_copy(update={"h": height}),
                                          "position": (ob.position[0], base + height/2, ob.position[2])})
