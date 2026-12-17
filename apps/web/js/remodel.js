@@ -186,6 +186,7 @@ export async function customer(pid) {
         <section class="run-ed" id="runEd" aria-label="벽면 맞춤가구 편집" hidden></section>
         <div class="toolbar">
           <div class="tool-main">
+          <button class="furn-btn" id="planBuiltinReviewBtn" aria-expanded="false" aria-controls="extraPop" title="도면에서 읽은 붙박이장의 위치와 치수 확인사항을 봐요" hidden>붙박이장 확인</button>
           <button class="furn-btn live-btn" id="liveBtn" aria-pressed="false" title="실제로 살아 보듯 둘러보고, 볕·와이파이·동선을 봐요"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg>살아 보기</button>
           <button class="furn-btn" id="extraBtn" aria-expanded="false" aria-controls="extraPop" title="도면을 올리거나 줄자로 잰 벽 길이를 넣어요">도면·실측</button>
           <button class="furn-btn" id="rulerBtn" title="평면도에서 두 점·벽 길이를 재고 도면 치수와 비교해요">치수 재기</button>
@@ -408,14 +409,19 @@ export async function customer(pid) {
   document.getElementById("keysClose").onclick = () => showKeys(false);
   // 도면·실측: 탭 대신 버튼 하나로 여는 창
   const extraPop = document.getElementById("extraPop"), extraBtn = document.getElementById("extraBtn");
-  const showExtra = (on) => {
-    extraPop.hidden = !on; extraBtn.classList.toggle("on", on); extraBtn.setAttribute("aria-expanded", on); if (on) showKeys(false);
+  const planBuiltinReviewBtn = document.getElementById("planBuiltinReviewBtn");
+  let extraReturnFocus = extraBtn;
+  const showExtra = (on, opener = extraBtn) => {
+    extraPop.hidden = !on;
+    for (const btn of [extraBtn, planBuiltinReviewBtn]) { btn.classList.toggle("on", on); btn.setAttribute("aria-expanded", on); }
+    if (on) { extraReturnFocus = opener; showKeys(false); document.getElementById("extraClose").focus(); }
     if (studio.classList.contains("app")) document.getElementById("botBtn")?.toggleAttribute("hidden", on); // 폰에서 하우니 얼굴이 닫기 버튼을 가리지 않게
   };
   extraBtn.onclick = () => showExtra(extraPop.hidden);
-  document.getElementById("extraBtn2").onclick = () => showExtra(true);
-  document.getElementById("extraClose").onclick = () => showExtra(false);
-  extraPop.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.stopPropagation(); showExtra(false); extraBtn.focus(); } });
+  document.getElementById("extraBtn2").onclick = () => showExtra(true, document.getElementById("extraBtn2"));
+  planBuiltinReviewBtn.onclick = () => { showExtra(true, planBuiltinReviewBtn); document.getElementById("planBuiltinReviews").scrollIntoView({ block: "nearest" }); };
+  document.getElementById("extraClose").onclick = () => { showExtra(false); extraReturnFocus.focus(); };
+  extraPop.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); showExtra(false); extraReturnFocus.focus(); } });
   // 전체 화면: 3D 쪽만 크게
   const fullBtn = document.getElementById("fullBtn");
   fullBtn.onclick = () => {
@@ -4640,6 +4646,8 @@ export async function customer(pid) {
     if (!box) return;
     box.hidden = !reviews.length;
     box.innerHTML = reviews.length ? `<h3>붙박이장 확인사항</h3><ul>${reviews.map(r => `<li>${esc(r.message)}</li>`).join("")}</ul>` : "";
+    const reviewBtn = document.getElementById("planBuiltinReviewBtn");
+    if (reviewBtn) { reviewBtn.hidden = !reviews.length; reviewBtn.textContent = `붙박이장 확인 ${reviews.length}`; }
     for (const id of ["extraBtn", "extraBtn2"]) {
       const btn = document.getElementById(id);
       if (btn) btn.textContent = `도면·실측${reviews.length ? ` · 확인 ${reviews.length}` : ""}`;
@@ -4726,10 +4734,10 @@ export async function customer(pid) {
     if (o) {
       const gone = (project.scene_state.hidden_objects || []).includes(o.object_id);
       const pose = (project.scene_state.object_poses || {})[o.object_id], moved = !!pose;
-      const builtin = o.plan_builtin, fields = { height_mm: "높이", depth_mm: "깊이", width_mm: "폭", height_m: "높이", depth_m: "깊이", width_m: "폭", height: "높이", depth: "깊이", width: "폭", door_count: "문짝 수" };
+      const builtin = o.plan_builtin, fields = { height_mm: "높이", depth_mm: "깊이", width_mm: "폭", height_m: "높이", depth_m: "깊이", width_m: "폭", height: "높이", depth: "깊이", width: "폭", door_count: "문짝 수", position: "위치" };
       const estimated = (builtin?.estimated_fields || []).map(k => fields[k] || k);
       const basis = builtin ? `<p class="hint-sm">도면에서 만든 붙박이장 · 문 ${Number(builtin.door_count) || 1}짝${estimated.length ? `<br>추정 치수: ${esc(estimated.join("·"))}. 실제 치수를 확인해 주세요.` : ""}<br>표시된 크기는 외관 기준입니다. 제작·설치 여유는 별도로 확인해 주세요.</p>` : "";
-      box.innerHTML = `<div class="verdict-strip v-object"><span>${builtin ? "도면에서 만든 가구" : "스캔된 가구"}</span><em>${esc(o.object_id)}${pose?.size_m ? " · 크기 바꿈" : moved ? " · 옮김" : ""}</em></div>
+      box.innerHTML = `<div class="verdict-strip v-object"><span>${builtin ? "도면에서 만든 가구" : "스캔된 가구"}</span><em>${builtin ? "도면 윤곽 기준" : esc(o.object_id)}${pose?.size_m ? " · 크기 바꿈" : moved ? " · 옮김" : ""}</em></div>
         <h2 class="insp-name">${esc(objName(o) || o.category)}</h2>
         <p class="insp-meta">${o.bbox_m.w.toFixed(2)} × ${o.bbox_m.d.toFixed(2)} m · 높이 ${o.bbox_m.h.toFixed(2)} m</p>
         <div class="tool-row">${gone ? "" : `<button class="small ghost" id="orl" title="왼쪽으로 45° (Shift+R)">⟲ 45°</button><button class="small ghost" id="orr" title="오른쪽으로 45° (R)">⟳ 45°</button>`}
