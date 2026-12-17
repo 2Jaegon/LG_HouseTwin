@@ -234,3 +234,32 @@ test("문은 경첩에서 문짝과 열리는 호를, 창은 유리 선을, 트�
   assert.match(win, /class="wc-glass"/);
   assert.equal(openingSymbol({ type: "opening", wall: "w1", offset_m: 1, width_m: 1 }, w, [2, 2]), "");
 });
+
+// 지예 (12-16): '벽 수정하기'에서 그려진 문짝·여는 호를 누르면 옆 다른 벽이 빠지거나 아무 일도 없었다.
+// 벽을 고르는 곳에서는 문을 눌러도 그 문이 달린 벽 (그린 벽을 바로 누른 것은 그 벽)
+import { pickWall } from "../../apps/web/js/walledit.js";
+
+test("벽 고르기: 문짝·여는 호 안을 누르면 문이 달린 벽, 옆 벽 가까이여도 문이 먼저", () => {
+  // w1 아래 벽(0,0)-(4,0), 문은 시작 쪽 경첩(1,0)에서 집 가운데(+y)로 열린다. 옆 벽 w2는 x=0.8에 세로로
+  const w1 = { id: "w1", start: [0, 0], end: [4, 0], thickness_m: 0.2 }, w2 = { id: "w2", start: [0.8, 0], end: [0.8, 3], thickness_m: 0.1 };
+  const ops = [{ id: "d1", type: "door", wall: "w1", offset_m: 1, width_m: 0.9, hinge: "start", swing: "left" }];
+  const at = (p) => pickWall(p, [w1, w2], 0.3, { ops, centre: [2, 2] })?.id ?? null;
+  assert.equal(at([1.02, 0.6]), "w1"); // 문짝 바로 옆 (예전엔 옆 벽 w2가 빠졌다)
+  assert.equal(at([0.99, 0.6]), "w1"); // 문짝 선 위 (부채꼴 가장자리를 살짝 넘어도)
+  assert.equal(at([1.5, 0.5]), "w1"); // 호 안
+  assert.equal(at([1.6, 0.66]), "w1"); // 호 선 가까이
+  assert.equal(at([0.8, 0.6]), "w2"); // 그린 옆 벽을 바로 누르면 그 벽
+  assert.equal(at([1.45, 0]), "w1"); // 문 빈칸
+  assert.equal(at([3, 2]), null); // 멀면 없다
+  assert.equal(at([1.5, -0.5]), null); // 문이 안 열리는 쪽은 문 자리가 아니다
+});
+
+test("벽 고르기: 양개문은 두 문짝 다, 미닫이·창은 호가 없다", () => {
+  const w = { id: "w1", start: [0, 0], end: [4, 0], thickness_m: 0.2 };
+  const at = (o, p) => pickWall(p, [w], 0.1, { ops: [{ wall: "w1", offset_m: 1, width_m: 1.2, ...o }], centre: [2, 2] })?.id ?? null;
+  assert.equal(at({ type: "door", hinge: "both" }, [1.15, 0.4]), "w1");
+  assert.equal(at({ type: "door", hinge: "both" }, [2.05, 0.4]), "w1");
+  assert.equal(at({ type: "door", operation: "sliding" }, [1.5, 0.5]), null);
+  assert.equal(at({ type: "window" }, [1.5, 0.5]), null);
+});
+

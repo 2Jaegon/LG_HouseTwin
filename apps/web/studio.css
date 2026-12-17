@@ -131,6 +131,9 @@
 .order-benefits :is(a, button, select, summary, input):focus-visible,
 #lib .prod:focus-visible,
 #pls li[data-sel]:focus-visible { outline: var(--ax-focus-ring, 2px solid var(--lg)); outline-offset: 2px; }
+/* 제품 카드가 280여 개(목록 높이 6만 px)라 '3D로 만드는 중' 화면 밑에서 편집기가 목록을 다시 그릴 때마다 전부 배치를 다시 계산해
+   그 화면이 멈췄다. 가려져 있는 동안(inert)만 화면 밖 카드를 건너뛴다. 평소에 켜 두면 색을 바꿀 때 목록이 10~30px 밀린다 */
+[inert] #lib > li.prod { content-visibility: auto; contain-intrinsic-size: auto 240px; }
 .benefit-warn, .benefit-stale, .benefit-mismatch { margin: 0; padding: 8px 10px; border-radius: 10px; background: var(--warn-bg); color: var(--warn); font-size: 12px; }
 .benefit-prices.is-warn strong, .benefit-prices.is-warn .bp-disc { color: var(--graphite); font-weight: 500; }
 .benefit-prices { display: flex; flex-direction: column; gap: 4px; padding: 11px 12px; border-radius: 12px; background: var(--sheet); font-size: 13px; font-variant-numeric: tabular-nums; }
@@ -725,8 +728,8 @@ button.ghost:hover, .btn.ghost:hover { background: var(--warm-grey); border-colo
 .canvas > .sim-switches { position: absolute; top: 12px; right: 12px; z-index: 5; background: var(--sheet); border: 1px solid var(--line); box-shadow: 0 2px 10px -4px rgba(29, 28, 26, .12); }
 .sim-switches .simsw.on { background: var(--warm-grey); }
 /* 설치 단계 안내 카드는 뺀다: 놓으면 3D에서 초록·빨강으로 바로 보인다 */
-/* 신청 카드는 오른쪽 끝, 하우니 버튼 바로 위 */
-.studio:not(.app) .side { margin: 0 12px 88px 0; }
+/* 신청 카드는 오른쪽 끝, 하우니 버튼 바로 위: 하우니 아래 24 + 단추 68 + 틈 12 (88이면 단추에 4px 걸쳤다) */
+.studio:not(.app) .side { margin: 0 12px 104px 0; }
 .studio:not(.app) .side .order-bar { padding-right: 12px; }
 
 /* ---- 조합 카드 (하우니 답) ---- */
@@ -984,6 +987,17 @@ details[open] > summary > .fbox-arrow { transform: rotate(225deg) translate(-2px
 .gap-tag.ok { border-color: var(--fit); color: var(--fit); background: var(--fit-bg); }
 .gap-tag.bad { border-color: var(--nofit); color: #fff; background: var(--nofit); font-weight: 600; padding: 4px 10px; }
 .gap-tag small { margin-top: -1px; }
+/* 실측 대상 가전의 '잴 곳' (installflow.js): 줄자 색, 테두리는 점선 */
+.gap-tag.measure { border: 1.5px dashed var(--warn); color: var(--ink); background: var(--warn-bg); font-weight: 600; padding: 4px 10px; }
+/* 설치 판정 단계 한 줄 (오른쪽 칸): 단계 이름 + 한 문장 + 판정 기준 */
+.flow-step { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; align-items: baseline; margin: 10px 0; padding: 10px 12px; border-radius: 10px; border-left: 3px solid var(--line); background: var(--sheet); font-size: 13px; line-height: 1.45; }
+.flow-step b { font-weight: 700; white-space: nowrap; }
+.flow-step span { color: var(--ink); }
+.flow-step small { grid-column: 2; font-size: 11.5px; color: var(--graphite); }
+.flow-step.t-ok { border-left-color: var(--fit); background: var(--fit-bg); } .flow-step.t-ok b { color: var(--fit); }
+.flow-step.t-cond { border-left-color: var(--warn); background: var(--warn-bg); } .flow-step.t-cond b { color: var(--warn); }
+.flow-step.t-bad { border-left-color: var(--nofit); background: var(--nofit-bg); } .flow-step.t-bad b { color: var(--nofit); }
+.order-list .order-why { grid-column: 1 / -1; font-size: 12px; color: var(--nofit); font-weight: 600; }
 .gap-tag:has(small) { border-radius: 12px; }
 
 /* 크기 조절: 실제 제품 치수 칩 + 폭·높이·깊이 mm 입력 */
@@ -1329,6 +1343,11 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .cab-panel { display: flex; flex-direction: column; gap: 12px; }
 .cab-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
 .cab-head .insp-name { margin: 2px 0 0; }
+.studio .cab-panel > .pane-tabs { position: sticky; top: 0; z-index: 2; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin: 0; }
+.cab-page { display: flex; flex-direction: column; gap: 12px; }
+.cab-page[hidden] { display: none; }
+.cab-attach { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.cab-attach button { min-height: 44px; justify-content: center; }
 .ad-box { margin-top: 10px; padding: 8px 10px; border: 1px dashed var(--line, #d6d3cd); border-radius: 10px; font-size: 12.5px; }
 .ad-box summary { cursor: pointer; font-weight: 600; } .ad-row, .ad-view label { display: flex; align-items: center; gap: 6px; margin: 4px 0; }
 .ad-view { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line, #e4e1db); } .ad-legend { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 4px 0 0; }
@@ -1344,6 +1363,13 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 
 .cab-verdict { --vc: var(--unk); --vb: var(--warm-grey); border-radius: 14px; border: 1px solid var(--line-soft); background: var(--sheet); overflow: hidden; }
 .cab-verdict.v-fit { --vc: var(--fit); --vb: var(--fit-bg); }
+.cab-fold > summary { list-style: none; cursor: pointer; }
+.cab-fold > summary::-webkit-details-marker { display: none; }
+.cab-fold > summary header { position: relative; padding-right: 36px; }
+.cab-fold > summary header::after { content: ""; position: absolute; right: 16px; top: 18px; width: 7px; height: 7px; border-right: 2px solid var(--vc); border-bottom: 2px solid var(--vc); transform: rotate(45deg); transition: transform .15s; }
+.cab-fold[open] > summary header::after { transform: rotate(-135deg); top: 22px; }
+.cab-fold > summary:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; border-radius: 14px; }
+.cab-fold:not([open]) > summary header { padding-bottom: 12px; }
 .cab-verdict.v-conditional { --vc: #8a5a00; --vb: #f6eedc; }
 .cab-verdict.v-no_fit { --vc: var(--nofit); --vb: var(--nofit-bg); }
 .cab-verdict header { display: flex; gap: 10px; align-items: flex-start; padding: 12px 12px 10px; background: var(--vb); }
@@ -1466,7 +1492,7 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .studio:not(.app).alt-sel:not(.laundry-sel):not(.cab-sel) .side .side-body { display: flex; pointer-events: auto; width: 340px; margin-left: -40px; max-height: calc(100vh - 480px); min-height: 0; overflow-y: auto;
   overscroll-behavior: contain; scrollbar-width: thin; margin-bottom: 10px; padding: 14px; border-radius: 16px; background: var(--sheet); box-shadow: var(--shadow-float); }
 .studio:not(.app).alt-sel:not(.laundry-sel):not(.cab-sel) .side :is(#mapSlot, #suggSlot) { display: none; }
-.studio:not(.app).alt-sel:not(.laundry-sel):not(.cab-sel) #insp > :not(.insp-photo, .insp-name, .alt-box) { display: none; }
+.studio:not(.app).alt-sel:not(.laundry-sel):not(.cab-sel):not(.plan-builtin-sel) #insp > :not(.insp-photo, .insp-name, .alt-box) { display: none; }
 .studio:not(.app).alt-sel:not(.laundry-sel):not(.cab-sel) #insp .insp-photo { background: none !important; min-height: 0; height: auto; aspect-ratio: auto; padding: 0; display: flex; justify-content: flex-end; }
 .studio:not(.app).alt-sel:not(.laundry-sel):not(.cab-sel) #insp .insp-photo img { display: none; }
 .studio:not(.app).alt-sel:not(.laundry-sel):not(.cab-sel) #insp .insp-close { position: static; }
@@ -2251,13 +2277,19 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .wm .op-shape { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); box-sizing: border-box; border: 2px solid var(--ink); border-bottom-width: 3px; border-radius: 3px 3px 0 0; background: var(--sheet); }
 .wm .op-shape.win { border-bottom-width: 2px; border-radius: 3px; background: linear-gradient(90deg, transparent calc(50% - 1px), var(--line) calc(50% - 1px), var(--line) calc(50% + 1px), transparent calc(50% + 1px)), #eaf2f7; }
 .wm .op-unit { margin: 6px 0 0; padding: 0; text-align: right; }
-.wm .op-del { width: 100%; min-height: 40px; margin-top: 18px; }
+.wm .op-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; }
+.wm .op-acts > button { min-height: 40px; }
+.wm .op-acts .op-del { width: auto; margin-top: 0; }
+/* 고른 창·문이 어떤 것인지 (지예 12-17): 이름 | 값 두 칸, 값은 길면 줄바꿈 */
+.wm .op-info { display: grid; gap: 4px; margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; background: var(--warm-grey); font-size: 13px; }
+.wm .op-info > div { display: grid; grid-template-columns: 64px 1fr; gap: 8px; align-items: baseline; }
+.wm .op-info dt { color: var(--graphite); font-size: 12px; }
+.wm .op-info dd { margin: 0; color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
 .ws-box { margin: 2px 0 8px; padding: 8px; border-radius: 12px; background: var(--warm-grey); line-height: 0; }
 .ws-svg { width: 100%; height: auto; }
 .ws-svg .ws-floor { stroke: var(--graphite); stroke-width: 1; opacity: .5; }
 .ws-svg .ws-wall { fill: var(--sheet); stroke: var(--graphite); stroke-width: 1; }
-.ws-svg .ws-op { fill: #cfe0ea; stroke: var(--graphite); stroke-width: 1; cursor: pointer; }
-.ws-svg .ws-op:hover { fill: #b9d2e1; }
+.ws-svg .ws-op { fill: #cfe0ea; stroke: var(--graphite); stroke-width: 1; pointer-events: none; } /* 벽 카드 단면의 문·창은 그림만 (고치기는 창·문 모드) */
 .ws-svg .ws-op.on { fill: #f3d5de; stroke: var(--lg); stroke-width: 2; }
 .ws-sub { margin: 12px 0 6px; font-size: 13px; }
 .ws-row { display: grid; grid-template-columns: 64px 1fr 76px auto; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 12.5px; color: var(--graphite); }
@@ -2469,6 +2501,36 @@ button[aria-busy="true"]::after { content: ""; display: inline-block; width: .85
 @media (max-width: 699px) {
   .studio.app.lib-open .lib { height: 78dvh; max-height: 78dvh; }
 }
+
+/* 맞춤장 고르기 다음: 넣을 제품 고르기 (cabpick.js) */
+.cp-dialog { width: min(520px, calc(100vw - 24px)); max-height: min(640px, calc(100dvh - 24px)); padding: 0; border: 0; border-radius: 16px; background: var(--sheet); color: var(--ink); box-shadow: 0 18px 48px rgba(29, 28, 26, .22); display: none; }
+.cp-dialog[open] { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; }
+.cp-dialog::backdrop { background: rgba(29, 28, 26, .38); }
+.cp-head { padding: 18px 20px 6px; }
+.cp-head h2 { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.35; }
+.cp-head p { margin: 4px 0 0; font-size: 13px; color: var(--graphite); }
+.cp-find { display: block; padding: 8px 20px 10px; }
+.cp-find input { width: 100%; min-height: 40px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--drafting); font: inherit; font-size: 14px; color: var(--ink); }
+.cp-find input:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; background: var(--sheet); }
+.cp-body { overflow-y: auto; overscroll-behavior: contain; padding: 0 12px 8px; border-top: 1px solid var(--line-soft); }
+.cp-list { list-style: none; margin: 0; padding: 0; }
+.cp-row { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 56px; margin: 0; padding: 10px 8px; border: 0; border-bottom: 1px solid var(--line-soft); border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.cp-row:hover { background: var(--drafting); }
+.cp-row:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; border-radius: 8px; }
+.cp-nm { display: grid; gap: 2px; min-width: 0; }
+.cp-nm b { font-size: 14px; font-weight: 600; line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cp-nm small, .cp-sz small { font-size: 12px; color: var(--graphite); }
+.cp-sz { display: grid; gap: 2px; justify-items: end; font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cp-empty { margin: 16px 8px; font-size: 13px; color: var(--graphite); }
+.cp-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 20px 16px; border-top: 1px solid var(--line); }
+.cp-foot button { min-height: 40px; margin: 0; }
+.cab-app-act { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.cab-app-act button { margin: 0; white-space: nowrap; }
+@media (max-width: 560px) {
+  .cp-row { grid-template-columns: 1fr; gap: 4px; }
+  .cp-sz { justify-items: start; }
+}
+
 /* 하우니 제품 카드는 패널 폭 안에서 사진·모델·가격·추가를 함께 보여 준다. */
 .hd-on .hd-product-card { display:grid;grid-template-columns:80px minmax(0,1fr);align-items:start;gap:10px;padding:12px 0;border:0;border-bottom:1px solid var(--line-soft);border-radius:0; }
 .hd-on .hd-product-photo { width:80px;height:80px;position:relative;display:grid;place-items:center;background:var(--drafting);border:1px solid var(--line-soft);border-radius:8px;overflow:hidden;padding:0; }

@@ -128,7 +128,10 @@ def required_space(p: Product) -> tuple[dict[str, Optional[float]], bool]:
             return dim
         return dim + extra
 
-    side = cl.side_total if cl.side_total is not None else None if cl.side is None else 2 * cl.side
+    sides = (cl.lateral("left"), cl.lateral("right"))
+    side = cl.side_total if cl.side_total is not None else None if all(v is None for v in sides) else sum(v or 0 for v in sides)
+    if cl.side_total is None and any(v is None for v in sides) and rs.w is None:
+        clearance_unknown = True
     w = pick(rs.w, pd.w, side)
     h = pick(rs.h, pd.h, cl.top)
     d = pick(rs.d, pd.d, cl.back)
@@ -138,9 +141,19 @@ def required_space(p: Product) -> tuple[dict[str, Optional[float]], bool]:
 # 앞으로 여닫는 문이 있는 종류. 일반(프리스탠딩) 제품이면 앞쪽에 문 열림 공간이 필요하다.
 # 빌트인과 Fit & Max(빌트인 핏)는 장 안에 들어가는지만 본다.
 DOOR_CATEGORIES = {
-    "refrigerator", "kimchi_refrigerator", "freezer", "wine_cellar", "dishwasher", "oven",
+    "refrigerator", "kimchi_refrigerator", "freezer", "wine_cellar", "dishwasher", "oven", "microwave",
     "washer", "dryer", "wash_tower", "washer_dryer", "styler", "shoe_care",
 }
+
+
+def opens_upward(p: Product) -> bool:
+    """확인된 제품 방식만으로 개폐축을 구분한다. 미등록 뚜껑 치수는 추정하지 않는다."""
+    if (p.category == "washer" and p.options.get("kind") == "통돌이") or (
+        p.category == "kimchi_refrigerator" and p.options.get("kind") == "뚜껑형"
+    ):
+        return True
+    lid = p.install_mm.get("lid_open_height")
+    return lid is not None and math.isfinite(lid) and p.product_dims_mm.h is not None and lid > p.product_dims_mm.h
 
 
 def front_space(p: Product, cfg: FitConfig) -> tuple[Optional[float], bool]:
@@ -148,9 +161,8 @@ def front_space(p: Product, cfg: FitConfig) -> tuple[Optional[float], bool]:
     두 번째 값: LGE.COM 값이 없어 기본값(FIT_FRONT_DEFAULT_MM)을 가정했는지."""
     if p.install_type != "freestanding":
         return None, False
-    # 공식 개방 높이가 등록된 상향 뚜껑은 전방 여닫이 문이 아니다.
-    lid = p.install_mm.get("lid_open_height")
-    if lid is not None and math.isfinite(lid) and p.product_dims_mm.h is not None and lid > p.product_dims_mm.h:
+    # 상향 뚜껑의 높이를 몰라도 전방 여닫이 문으로 바꾸어 검사하지 않는다.
+    if opens_upward(p):
         return None, False
     opened = p.install_mm.get("open_depth")
     if opened is not None and math.isfinite(opened) and p.product_dims_mm.d is not None and opened > p.product_dims_mm.d:
@@ -268,6 +280,10 @@ def _check_wall(room: Room, zone: Zone, wall: Wall, p: Product, cfg: FitConfig) 
             verdict = Verdict.CONDITIONAL
     if clearance_unknown:
         notes.append("clearance_unknown")
+        if verdict == Verdict.FIT:
+            verdict = Verdict.CONDITIONAL
+    if opens_upward(p):
+        notes.append("lid_path_unknown")
         if verdict == Verdict.FIT:
             verdict = Verdict.CONDITIONAL
     if any(d.source == "scanned" for d in dims.values()):

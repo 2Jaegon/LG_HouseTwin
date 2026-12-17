@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import math
 
-from core.models import Opening, Room, Wall
+from core.models import BBox, Opening, Room, RoomObject, Wall
 
 GAP_M = 0.05          # 문·창 사이, 닿는 벽과의 사이에 남기는 틈
 MAX_SHIFT_M = 0.6     # 이보다 멀리 옮겨야 하면 잘못 읽은 것으로 본다
@@ -75,7 +75,8 @@ def _fit(o: Opening, free: list[tuple[float, float]]) -> float | None:
     return best
 
 
-def tidy_openings(room: Room) -> Room:
+def tidy_openings(room: Room, max_shift: float = MAX_SHIFT_M) -> Room:
+    """max_shift: 이보다 멀리 비켜야 하는 문은 뺀다 (읽은 자리가 틀린 것). 벽을 옮긴 뒤에는 멀어도 비킨다"""
     walls = {w.wall_id: w for w in room.walls}
     placed: dict[str, list[Opening]] = {}
     result: dict[str, Opening | None] = {}
@@ -103,16 +104,16 @@ def tidy_openings(room: Room) -> Room:
             continue
         others = [(q.offset_m - GAP_M, q.offset_m + q.width_m + GAP_M) for q in mine]
         off = _fit(o, _free(L, blocked + others))
-        if off is None or abs(off - o.offset_m) > MAX_SHIFT_M:
+        if off is None or abs(off - o.offset_m) > max_shift:
             # 닿는 벽 면에서 면까지 꽉 채워 그린 문·창: 틈은 못 남겨도 면 사이에는 둔다. 틈만큼까지 넓으면 면에 맞춰 줄인다
             tight = _free(L, faces + others)
             off = _fit(o, tight)
-            if off is None or abs(off - o.offset_m) > MAX_SHIFT_M:
+            if off is None or abs(off - o.offset_m) > max_shift:
                 a, b = max(tight, key=lambda f: min(f[1], o.offset_m + o.width_m) - max(f[0], o.offset_m), default=(0.0, 0.0))
                 if 0 < o.width_m - (b - a) <= 2 * GAP_M and a - GAP_M <= o.offset_m and o.offset_m + o.width_m <= b + GAP_M:
                     o = o.model_copy(update={"offset_m": round(a, 3), "width_m": round(b - a, 3)})
                     off = o.offset_m
-        if off is not None and abs(off - o.offset_m) <= MAX_SHIFT_M:
+        if off is not None and abs(off - o.offset_m) <= max_shift:
             if abs(off - o.offset_m) > 1e-6:
                 o = o.model_copy(update={"offset_m": round(off, 3)})
         elif o.type != "window":
@@ -179,3 +180,160 @@ def resize_opening(room: Room, opening_id: str, width_m: float | None = None, he
     new = o.model_copy(update={"offset_m": round(off, 3), "width_m": round(new_w, 3), "height_m": round(new_h, 3), "sill_m": round(sill, 3),
                                **({"style": None if style == "auto" else style} if style else {})})
     return room.model_copy(update={"openings": [new if q.opening_id == opening_id else q for q in room.openings]})
+
+
+# ---- 스캔 가구끼리 겹친 것 ----
+# RoomPlan 상자는 서로 파고든 채 온다 (키 큰 장을 꿰뚫은 윗장, 식탁 모서리에서 겹친 의자).
+# 원래 겹치는 것(식탁 밑 의자, 장·상판 속 오븐·개수대·쿡탑)은 그대로 두고, 나머지는
+# 같은 것을 두 번 읽었으면 하나만, 장끼리는 겹친 만큼 잘라 내고, 가구는 가장 조금 밀어 뗀다.
+TOUCH_M = 0.02        # 이만큼까지 파고든 것은 스캔 오차로 본다
+PUSH_MAX_M = 0.3      # 이보다 멀리 밀어야 하면 그대로 둔다 (스캔 자리에서 크게 벗어나지 않게)
+PUSH_GAP_M = 0.01
+CUT_MIN_M = 0.1       # 잘라서 이보다 얇게 남으면 그 자르기는 안 한다
+FLOOR_M = 0.05        # 밑면이 이 안이면 바닥에 선 것 (밑을 잘라 띄우지 않는다)
+PARALLEL_RAD = 0.05
+BUILT_IN = frozenset({"oven", "stove", "sink", "dishwasher", "refrigerator", "washerDryer", "television"})
+HOSTS = frozenset({"storage", "table"})
+
+
+def _box(o: RoomObject) -> dict:
+    from recommender.collide import _object
+    return _object(o.model_dump())
+
+
+def _allowed(a: RoomObject, b: RoomObject) -> bool:
+    from recommender.collide import tucks
+    ca, cb = a.category, b.category
+    return (tucks(ca, cb) or {ca, cb} == {"stove", "oven"}
+            or (ca in BUILT_IN and cb in HOSTS) or (cb in BUILT_IN and ca in HOSTS))
+
+
+def _depth(a: dict, b: dict) -> float:
+    """겹친 깊이: 평면에서 빼내야 할 거리와 위아래로 겹친 높이 중 작은 것. 0 이하면 안 겹친다"""
+    from recommender.collide import penetration
+    pen, _ = penetration(a, b)
+    return min(pen, min(a["y1"], b["y1"]) - max(a["y0"], b["y0"]))
+
+
+def object_overlaps(room: Room) -> list[tuple[str, str, float]]:
+    """있을 수 없게 겹친 가구 쌍 (id, id, 깊이 m)"""
+    objs = room.objects
+    boxes = [_box(o) for o in objs]
+    out = []
+    for i in range(len(objs)):
+        for j in range(i + 1, len(objs)):
+            d = _depth(boxes[i], boxes[j])
+            if d > TOUCH_M and not _allowed(objs[i], objs[j]):
+                out.append((objs[i].object_id, objs[j].object_id, round(d, 3)))
+    return out
+
+
+def _vol(o: RoomObject) -> float:
+    return o.bbox_m.w * o.bbox_m.h * o.bbox_m.d
+
+
+def _twin(a: RoomObject, b: RoomObject) -> RoomObject | None:
+    """같은 것을 두 번 읽었으면 지울 쪽 (작은 것)"""
+    small, big = sorted((a, b), key=_vol)
+    dims = lambda o: sorted((o.bbox_m.w, o.bbox_m.h, o.bbox_m.d))  # noqa: E731
+    if a.category != b.category or any(s < 0.7 * g for s, g in zip(dims(small), dims(big))):
+        return None
+    near = math.dist((a.position[0], a.position[2]), (b.position[0], b.position[2])) <= 0.25 * max(small.bbox_m.w, small.bbox_m.d)
+    return small if near else None
+
+
+def _cut(x: RoomObject, y: RoomObject) -> tuple[float, RoomObject] | None:
+    """장 x를 장 y와 안 겹치게 가장 적게 잘라 낸 모습과 잘라 낸 부피. 나란하지 않거나 자를 수 없으면 None"""
+    turn = (y.yaw_rad - x.yaw_rad) % (math.pi / 2)
+    if min(turn, math.pi / 2 - turn) > PARALLEL_RAD:
+        return None
+    ux, uz = math.cos(x.yaw_rad), math.sin(x.yaw_rad)
+    vx, vz = -uz, ux
+    dx, dz = y.position[0] - x.position[0], y.position[2] - x.position[2]
+    yu = (math.cos(y.yaw_rad), math.sin(y.yaw_rad))
+    yv = (-yu[1], yu[0])
+
+    def reach(ax):  # y가 x의 축 ax 위에서 차지하는 구간
+        c = dx * ax[0] + dz * ax[1]
+        r = y.bbox_m.w / 2 * abs(yu[0] * ax[0] + yu[1] * ax[1]) + y.bbox_m.d / 2 * abs(yv[0] * ax[0] + yv[1] * ax[1])
+        return c - r, c + r
+
+    bb, (px, py, pz) = x.bbox_m, x.position
+    y0, y1 = py - bb.h / 2, py + bb.h / 2
+    oy0, oy1 = y.position[1] - y.bbox_m.h / 2, y.position[1] + y.bbox_m.h / 2
+    best = None
+    for ax, size, name in (((ux, uz), bb.w, "w"), ((vx, vz), bb.d, "d")):
+        lo, hi = reach(ax)
+        for a, b in ((hi, size / 2), (-size / 2, lo)):  # 앞쪽 끝을 자르거나 뒤쪽 끝을 자른다
+            a, b = max(a, -size / 2), min(b, size / 2)
+            if b - a < CUT_MIN_M:
+                continue
+            m = (a + b) / 2
+            sizes = {"w": bb.w, "h": bb.h, "d": bb.d, name: round(b - a, 4)}
+            new = x.model_copy(update={"bbox_m": BBox(**sizes),
+                                       "position": (round(px + ax[0] * m, 4), py, round(pz + ax[1] * m, 4))})
+            cost = (size - (b - a)) * _vol(x) / size
+            if best is None or cost < best[0]:
+                best = (cost, new)
+    for a, b in ((y0, min(y1, oy0)), (max(y0, oy1) if y0 > FLOOR_M else y1, y1)):  # 위를 자르거나 (떠 있는 장만) 밑을 자른다
+        if b - a < CUT_MIN_M:
+            continue
+        cost = (bb.h - (b - a)) * _vol(x) / bb.h
+        if best is None or cost < best[0]:
+            best = (cost, x.model_copy(update={"bbox_m": BBox(w=bb.w, h=round(b - a, 4), d=bb.d), "position": (px, round((a + b) / 2, 4), pz)}))
+    return best
+
+
+def _push(m: int, o: int, objs: list[RoomObject], walls: list[dict]) -> RoomObject | None:
+    """objs[m]를 objs[o]에서 가장 조금 밀어 뗀 모습. 멀거나 벽·다른 가구에 걸리면 None"""
+    from recommender.collide import penetration
+    me, other = _box(objs[m]), _box(objs[o])
+    pen, n = penetration(me, other)
+    if n is None or pen + PUSH_GAP_M > PUSH_MAX_M:
+        return None
+    k = pen + PUSH_GAP_M
+    x, h, z = objs[m].position
+    moved = objs[m].model_copy(update={"position": (round(x + n[0] * k, 4), h, round(z + n[1] * k, 4))})
+    after = _box(moved)
+    for wb in walls:
+        if penetration(after, wb)[0] > max(penetration(me, wb)[0], 0.0) + 1e-6:
+            return None
+    for i, q in enumerate(objs):
+        if i != m and not _allowed(moved, q) and _depth(after, _box(q)) > TOUCH_M:
+            return None
+    return moved
+
+
+def tidy_objects(room: Room) -> Room:
+    """스캔 가구끼리 있을 수 없게 겹친 것을 바로잡는다. 바꿀 게 없으면 room을 그대로 돌려준다"""
+    from recommender.collide import _walls
+    if len(room.objects) < 2 or not object_overlaps(room):
+        return room
+    openings = [o.model_dump() for o in room.openings]
+    walls = [b for w in room.walls for b in _walls(w.model_dump(), openings)]
+    objs = list(room.objects)
+    for _ in range(4 * len(objs)):
+        idx = {o.object_id: i for i, o in enumerate(objs)}
+        pairs = sorted(object_overlaps(room.model_copy(update={"objects": objs})), key=lambda p: -p[2])
+        for ia, ib, _d in pairs:
+            i, j = idx[ia], idx[ib]
+            a, b = objs[i], objs[j]
+            gone = _twin(a, b)
+            if gone is not None:
+                objs = [q for q in objs if q is not gone]
+                break
+            if a.category == b.category == "storage":
+                cuts = [c for c in ((_cut(a, b), i), (_cut(b, a), j)) if c[0]]
+                if cuts:
+                    (_, new), k = min(cuts, key=lambda c: c[0][0])
+                    objs[k] = new
+                    break
+                continue
+            smaller = sorted(((i, j), (j, i)), key=lambda p: objs[p[0]].bbox_m.w * objs[p[0]].bbox_m.d)
+            moved = next(((m, r) for m, o in smaller if (r := _push(m, o, objs, walls)) is not None), None)
+            if moved:
+                objs[moved[0]] = moved[1]
+                break
+        else:
+            break
+    return room if objs == list(room.objects) else room.model_copy(update={"objects": objs})

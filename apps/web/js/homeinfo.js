@@ -1,13 +1,12 @@
-// 우리 집 정보: 온보딩 질문, 보유 가전 위치, 설비(콘센트·급수·배수) 위치 표시, 설치 전 확인 목록 (docs/specs/utility-pins.md)
+// 우리 집 정보: 보유 가전 위치, 설비(콘센트·급수·배수) 위치 표시, 설치 전 확인 목록 (docs/specs/utility-pins.md)
 // 판정은 서버(recommender/utility.py)가 한다. 여기서는 입력을 받고 결과를 보여 주기만 한다.
-import { CATEGORY, CATEGORY_GROUP, api, esc, post, put, toast, guard, currentUser } from "./core.js";
-import { PEOPLE_OPTIONS } from "./people.js";
-import { plannedFor } from "./prefs.js";
+import { CATEGORY, api, esc, post, toast, guard } from "./core.js";
 import { planView, svgText } from "./plan.js";
+import { viewToWorld } from "./planmath.js";
 import { PURPOSE, centroid, closesAt, nameForPurpose, pickAgain, snapZonePoint } from "./areas.js";
 import { panelPurpose, panelZoneName, panelZoneInput, panelZoneNamePatch, panelAutoLabel } from "./homepanelview.js";
 import { zoomBox } from "./walledit.js";
-import { moveVertex, nearestMark } from "./zonevertex.js";
+import { corners, editable, insertVertex, moveVertex, nearestMark, removeVertex } from "./zonevertex.js";
 import { IC } from "./wallcheck.js";
 
 export const PIN_KIND = { power: "콘센트", water: "급수", drain: "배수" };
@@ -28,7 +27,6 @@ export const remapHist = (history, type, from, to) => history.forEach((t) => {
   if (t.type === type && t.id === from) t.id = to;
   if (type === "pin" && t.make?.from_pin === from) t.make.from_pin = to;
 });
-export const homePeoplePatch=(people,touched)=>!touched?{}:{people_count:/^[123]인$/.test(people||'')?Number(people[0]):null};
 export const PIN_STATUS = { existing: "기존 위치 확인", estimated: "기존 위치 추정", candidate: "신설·이설 후보" };
 const PIN_SHORT = { existing: "기존", estimated: "추정", candidate: "신설 후보" };
 const SOURCE = { user: "직접 표시", user_confirmed: "직접 확인", measured: "실측", floorplan: "도면", scan: "스캔", estimate: "앱 추정" };
@@ -58,118 +56,6 @@ const HAND = `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M1
 const statusChips = (cur) => `<div class="hp-chips st" role="group" aria-label="새로 찍을 핀 상태">${Object.entries(PIN_STATUS)
   .map(([k, l]) => `<button type="button" class="hp-chip lg-chip s-${k}${k === cur ? " on" : ""}" data-status="${k}" aria-pressed="${k === cur}">${l}</button>`)
   .join("")}</div>`;
-
-// ---------------- 온보딩 ----------------
-const LIVING_SKIP = new Set(["kitchen", "veranda"]);
-/** 공간별 연결점 질문. 그 공간에 놓을 가전(보유·구매 예정)을 고르지 않았으면 null(묻지 않음).
- *  고른 가전이 전원만 쓰면 급배수 문구를 뺀다. needs·spaceCats는 서버(GET /home)가 준 표 */
-export function utilityQuestion(space, cats, needs, spaceCats) {
-  const inSpace = (c) => {
-    if (space === "other") return true;
-    if (space === "living") return ![...LIVING_SKIP].some((s) => (spaceCats[s] || []).includes(c));
-    return (spaceCats[space] || []).includes(c);
-  };
-  const mine = cats.filter(inSpace);
-  if (!mine.length) return null;
-  const water = mine.some((c) => (needs[c] || ["power"]).some((k) => k !== "power"));
-  return water ? "기존 전원·급배수 연결점을 그대로 사용할 예정인가요?" : "기존 콘센트를 그대로 사용할 예정인가요?";
-}
-const STEPS = ["people", "owned", "planned", "remodel", "spaces", "works"];
-export function homeAreaPatch(value,touched) {
-  if(!touched)return {};
-  if(String(value??'').trim()==='')return {area_m2:null};
-  const area=Number(value);return Number.isFinite(area)&&area>0?{area_m2:area}:null;
-}
-
-/** 새 집을 만든 뒤(또는 '우리 집 정보'를 눌렀을 때) 묻는다. 좌표·배관 길이·회로는 묻지 않는다. 안 고르면 '아직 모름'.
- *  집이 아직 없을 때(3D로 만드는 동안)는 save(답)·later()를 넘기면 서버 대신 그쪽으로 넘긴다 (makeflow.js). */
-export function openOnboarding({ pid, home, catalog, onDone, save, later }) {
-  const prof = home.profile;
-  const st = {
-    people: prof.people,people_touched:false, remodel: prof.remodel,area_m2:prof.area_m2??'',area_touched:false,
-    owned: home.owned.map((o) => ({ category: o.category, sku: o.sku || null })),
-    planned: plannedFor(prof.planned, home.pending, currentUser()?.prefs), // 가입 때 고른 관심 가전은 미리 골라 둔다
-    spaces: JSON.parse(JSON.stringify(prof.spaces)),
-  };
-  let step = 0;
-  const box = document.createElement("section");
-  box.className = "onb";
-  box.setAttribute("role", "dialog");
-  // 편집기에서는 왼쪽 칸(휴대폰은 아래 시트)에 붙어 3D를 보며 답한다 (docs/ui-rules.md 8). 다른 화면에서는 가운데 창
-  box.setAttribute("aria-modal", document.querySelector(".studio") ? "false" : "true");
-  box.setAttribute("aria-label", "우리 집 정보");
-  document.body.append(box);
-  const close = () => box.remove();
-  const chip = (on, attrs, label) => `<button type="button" class="onb-chip${on ? " on" : ""}" aria-pressed="${on}" ${attrs}>${label}</button>`;
-  const models = (cat) => catalog.filter((p) => p.category === cat && !p.demo_only);
-  const pickHtml = (key) => {
-    const list = st[key];
-    return CATEGORY_GROUP.map(([g, label, cats]) => `<div class="onb-grp"><h4>${esc(label)}</h4><div class="onb-chips">${cats.map((c) =>
-      chip(list.some((x) => x.category === c), `data-cat="${c}"`, esc(catKo(c)))).join("")}</div></div>`).join("")
-      + (list.length ? `<div class="onb-models"><h4>모델명 <span class="muted">(선택, 모르면 비워 두세요)</span></h4>${list.map((x, i) => `<label class="onb-model">
-        <span>${esc(catKo(x.category))}</span><select data-model="${i}"><option value="">모델 모름</option>${models(x.category).map((p) =>
-          `<option value="${esc(p.sku)}"${p.sku === x.sku ? " selected" : ""}>${esc(p.name)} · ${esc(p.sku)}</option>`).join("")}</select></label>`).join("")}</div>` : "");
-  };
-  const chosen = () => [...new Set([...st.owned, ...st.planned].map((x) => x.category))];
-  const utilQ = (s) => utilityQuestion(s, chosen(), home.utility_needs || {}, home.space_cats || {});
-  const body = () => {
-    const k = STEPS[step];
-    if (k === "people") return `<h2>몇 인 가구인가요?</h2><div class="onb-chips big">${PEOPLE_OPTIONS.map((v) => chip(st.people === v, `data-people="${v}"`, v)).join("")}</div><label class="onb-model"><span>집 전용면적 ㎡ (선택)</span><input type="number" min="0.1" step="0.1" data-home-area value="${esc(st.area_m2)}"></label>`;
-    if (k === "owned") return `<h2>지금 쓰고 있는 가전을 골라 주세요</h2><p class="sub">종류만 골라도 돼요. 어디에 있는지는 편집기에서 표시해요.</p>${pickHtml("owned")}`;
-    if (k === "planned") return `<h2>새로 살 계획인 가전이 있나요?</h2><p class="sub">고른 가전은 맞춤가구 배치안을 만들 때 미리 골라 둬요.</p>${pickHtml("planned")}`;
-    if (k === "remodel") return `<h2>리모델링·인테리어 계획이 있나요?</h2><div class="onb-chips big">${[["none", "안 해요"], ["partial", "일부 공간만"], ["full", "집 전체"], ["unknown", "아직 모르겠어요"]]
-      .map(([v, l]) => chip(st.remodel === v, `data-remodel="${v}"`, l)).join("")}</div>`;
-    if (k === "spaces") return `<h2>어느 공간을 꾸밀 건가요?</h2><p class="sub">여러 곳을 골라도 돼요.</p><div class="onb-chips big">${Object.entries(SPACE)
-      .map(([s, l]) => chip(st.spaces[s].on, `data-space="${s}"`, l)).join("")}</div>`;
-    const on = Object.keys(SPACE).filter((s) => st.spaces[s].on);
-    if (!on.length) return `<h2>공간별 공사 계획</h2><p class="sub">꾸밀 공간을 고르지 않았어요. 그대로 마치면 모두 '아직 모름'으로 둘게요.</p>`;
-    return `<h2>공간별 공사 계획</h2><p class="sub">답하지 않은 질문은 '아직 모름'으로 둬요.</p>${on.map((s) => `<fieldset class="onb-space"><legend>${SPACE[s]}</legend>
-      ${s === "kitchen" ? `<p class="q">싱크대 위치를 바꿀 계획인가요?</p><div class="onb-chips">${[["keep", "유지"], ["move", "이동 고려"], ["unknown", "아직 모르겠어요"]]
-        .map(([v, l]) => chip(st.spaces[s].sink === v, `data-sink="${s}" data-v="${v}"`, l)).join("")}</div>` : ""}
-      ${utilQ(s) ? `<p class="q">${utilQ(s)}</p><div class="onb-chips">${[["existing", "그대로 사용"], ["consider", "필요한 공사도 고려"], ["unknown", "아직 모르겠어요"]]
-        .map(([v, l]) => chip(st.spaces[s].utility === v, `data-util="${s}" data-v="${v}"`, l)).join("")}</div>`
-        : s === "kitchen" ? "" : `<p class="sub">이 공간에 놓을 가전을 고르지 않아서 연결점은 묻지 않을게요.</p>`}</fieldset>`).join("")}`;
-  };
-  const render = () => {
-    box.innerHTML = `<div class="onb-card">
-      <div class="onb-top"><ol class="onb-dots" aria-label="${step + 1} / ${STEPS.length}">${STEPS.map((_, i) => `<li class="${i <= step ? "on" : ""}"></li>`).join("")}</ol>
-        <button type="button" class="linklike" id="onbSkip">나중에 할게요</button></div>
-      <div class="onb-body">${body()}</div>
-      <div class="onb-foot">${step ? `<button type="button" class="ghost" id="onbPrev">이전</button>` : "<span></span>"}
-        <button type="button" class="primary" id="onbNext">${step === STEPS.length - 1 ? "마치기" : "다음"}</button></div></div>`;
-    const toggleCat = (key, c) => {
-      const i = st[key].findIndex((x) => x.category === c);
-      st[key] = i >= 0 ? st[key].filter((_, j) => j !== i) : [...st[key], { category: c, sku: null }];
-    };
-    box.querySelectorAll("[data-people]").forEach((b) => (b.onclick = () => { st.people = st.people === b.dataset.people ? "unknown" : b.dataset.people;st.people_touched=true; render(); }));
-    box.querySelector('[data-home-area]')?.addEventListener('input',e=>{st.area_m2=e.target.value;st.area_touched=true;});
-    box.querySelectorAll("[data-remodel]").forEach((b) => (b.onclick = () => { st.remodel = st.remodel === b.dataset.remodel ? "unknown" : b.dataset.remodel; render(); }));
-    box.querySelectorAll("[data-cat]").forEach((b) => (b.onclick = () => { toggleCat(STEPS[step], b.dataset.cat); render(); }));
-    box.querySelectorAll("[data-model]").forEach((s) => (s.onchange = () => { st[STEPS[step]][+s.dataset.model].sku = s.value || null; }));
-    box.querySelectorAll("[data-space]").forEach((b) => (b.onclick = () => { const r = st.spaces[b.dataset.space]; r.on = !r.on; render(); }));
-    box.querySelectorAll("[data-sink]").forEach((b) => (b.onclick = () => { const r = st.spaces[b.dataset.sink]; r.sink = r.sink === b.dataset.v ? "unknown" : b.dataset.v; render(); }));
-    box.querySelectorAll("[data-util]").forEach((b) => (b.onclick = () => { const r = st.spaces[b.dataset.util]; r.utility = r.utility === b.dataset.v ? "unknown" : b.dataset.v; render(); }));
-    box.querySelector("#onbPrev")?.addEventListener("click", () => { step--; render(); });
-    box.querySelector("#onbSkip").onclick = guard(async () => {
-      if (later) await later(); else if (home.pending) await post(`/api/projects/${pid}/home/skip`, {});
-      close(); onDone?.(false);
-    });
-    box.querySelector("#onbNext").onclick = guard(async () => {
-      const area=homeAreaPatch(st.area_m2,st.area_touched);
-      if(!area){toast('집 전용면적을 0보다 큰 ㎡ 숫자로 입력하거나 비워 주세요',true);return;}
-      if (step < STEPS.length - 1) { step++; render(); return; }
-      const spaces = Object.fromEntries(Object.entries(st.spaces).map(([s, r]) => [s, s === "kitchen" ? r : { on: r.on, utility: r.utility }]));
-      const answers = { people: st.people, ...homePeoplePatch(st.people,st.people_touched), remodel: st.remodel, owned: st.owned, planned: st.planned, spaces,...area };
-      if (save) await save(answers); else await put(`/api/projects/${pid}/home/profile`, answers);
-      close();
-      if (!save) toast("우리 집 정보를 저장했어요. 기존 가전과 설비 위치는 '영역·설비'에서 표시할 수 있어요");
-      onDone?.(true);
-    });
-    box.querySelector("#onbNext").focus({ preventScroll: true });
-  };
-  box.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.stopPropagation(); box.querySelector("#onbSkip").click(); } });
-  render();
-}
 
 // ---------------- 3D 표시용 ----------------
 export function homeMarks(home) {
@@ -214,7 +100,7 @@ export function homeEditSvg(s, sw) {
  *  token = 막 만든 집이라 브라우저가 아직 모르는 집 링크 토큰. done은 창이 닫히면 "done"·"skip"으로 풀린다
  *  dock = 편집기 옆 칸에 붙이는 판 (평면도 없이 칸만). 바닥은 본 화면 3D·평면도가 맡는다: 누르기 tap, 끌기 drag·drop, 그림은 onDraw로
  *  넘긴다 ({edit: viewer.setHomeEdit·homeEditSvg, marks: viewer.setHomeMarks}) */
-export function openHomePanel({ pid, room, placements, onChange, first = false, token = null, dock = false, onDraw = null }) {
+export function openHomePanel({ pid, room, placements, onChange, first = false, token = null, dock = false, onDraw = null, viewDeg = 0 }) {
   const el = document.createElement("section");
   el.className = first ? "hp hp-first" : dock ? "hp hp-dock" : "hp";
   el.setAttribute("role", dock ? "region" : "dialog");
@@ -224,11 +110,13 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
   let draft = [], newPurpose = "kitchen", filled = false, tidied = false, tab = "zone"; // tab: 영역·배수·급수·콘센트·기존 가전 중 지금 보는 것
   const WHERE = dock ? "바닥" : "도면"; // 안내 글: 본 화면에 붙인 판은 3D든 평면도든 바닥을 누른다
   let hist = [], zv = null, press = null; // 이 창에서 한 일(되돌리기용), 확대한 평면 viewBox (다시 그려도 유지)
+  let vsel = null; // 고른 영역에서 누른 꼭짓점 번호 (점 지우기)
   let finish;
   const done = new Promise((r) => (finish = r));
   const close = (how = "done") => { el.remove(); document.removeEventListener("keydown", onKey); onDraw?.(null); finish(how); };
   const onKey = (e) => {
     if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === "z" && el.isConnected && !e.target.closest?.("input,select,textarea")) { e.preventDefault(); undo(); return; }
+    if ((e.key === "Delete" || e.key === "Backspace") && vsel != null && el.isConnected && !e.target.closest?.("input,select,textarea")) { e.preventDefault(); dropVertex(); return; }
     if (e.key === "Escape" && el.isConnected) {
       if (dock) e.preventDefault(); // 3D 편집기의 Esc(고른 것 풀기)와 겹치지 않게
       if (placing || tool !== "select") { placing = null; tool = "select"; draft = []; render(); }
@@ -246,10 +134,10 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
       const r = await post(`/api/projects/${pid}/zones/from-rooms`, {}).catch(() => null);
       if (r?.zones?.length) zones = r.zones;
     }
-    if (!tidied && zones.length > 1) { // 예전에 겹친 채 저장된 영역: 창을 열 때 한 번, 나중에 그린 영역 기준으로 정리 (남은 곳은 기타)
+    if (!tidied && zones.length > 1) { // 예전에 겹친 채 저장된 영역: 창을 열 때 한 번, 나중에 그린 영역 기준으로 정리 (남은 곳은 기타), 둘로 나뉘어 저장된 이어진 기타는 하나로
       tidied = true;
       const r = await post(`/api/projects/${pid}/zones/tidy`, {}).catch(() => null);
-      if (r?.changed) { zones = r.zones; toast("겹쳐 있던 영역을 정리했어요. 나중에 그린 영역이 그 자리를 차지하고 남은 곳은 기타예요"); }
+      if (r?.changed) { zones = r.zones; toast(r.clipped === false ? (r.joined ? "나뉘어 있던 기타 영역을 하나로 합쳤어요" : "경계에 얇게 남아 있던 기타 영역을 지웠어요") : "겹쳐 있던 영역을 정리했어요. 나중에 그린 영역이 그 자리를 차지하고 남은 곳은 기타예요"); }
     }
   };
   const changed = async () => { await load(); render(); onChange?.(); };
@@ -310,17 +198,25 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
 
   const overlay = (sw) => {
     let h = "";
+    const down = viewToWorld([0, 1], viewDeg); // 화면 아래쪽 (도면 방향으로 돌려 그린 평면도에서도 핀 이름은 핀 밑에)
     if (draft.length) { // 그리는 중인 영역
       const pts = draft.map((p) => p.join(",")).join(" ");
       h += `<polyline class="hp-draft" points="${pts}" style="stroke-width:${sw(2)}px;stroke-dasharray:${sw(6)} ${sw(4)}"/>`;
       h += draft.map((p, i) => `<circle class="hp-draft-pt${i === 0 && draft.length >= 3 ? " close" : ""}" cx="${p[0]}" cy="${p[1]}" r="${sw(i === 0 ? 7 : 5)}"/>`).join("");
+    }
+    const vz = !dock && tool === "select" && !placing && sel?.type === "zone" ? zones.find((q) => q.zone_id === sel.id) : null;
+    if (vz && editable(vz.polygon_m)) { // 고른 영역: 꼭짓점은 끌어 옮기고, 변 가운데 점을 끌면 점이 하나 는다
+      const P = corners(vz.polygon_m), n = P.length; // 일직선 위 점은 손잡이를 안 단다
+      h += `<g class="hp-vedit"><polygon class="hp-vpoly" points="${P.map((p) => p.join(",")).join(" ")}" style="stroke-width:${sw(2)}px"/>`
+        + P.map((p, i) => { const q = P[(i + 1) % n]; return `<circle class="hp-vmid" data-vmid="${i}" cx="${(p[0] + q[0]) / 2}" cy="${(p[1] + q[1]) / 2}" r="${sw(5)}" style="stroke-width:${sw(1.5)}px"/>`; }).join("")
+        + P.map((p, i) => `<circle class="hp-vtx${i === vsel ? " on" : ""}" data-vtx="${i}" cx="${p[0]}" cy="${p[1]}" r="${sw(i === vsel ? 9 : 7)}" style="stroke-width:${sw(2)}px"/>`).join("") + "</g>";
     }
     for (const o of home.owned.filter((q) => q.place)) {
       const [w, , d] = o.size_m, [x, y] = o.place.center_xz, deg = ((o.place.yaw_rad - Math.PI / 2) * 180) / Math.PI;
       const on = sel?.type === "owned" && sel.id === o.id;
       h += `<g class="hp-own${o.keep ? " keep" : ""}${o.place.precision === "approx" ? " approx" : ""}${on ? " sel" : ""}" data-own="${esc(o.id)}">
         <rect transform="rotate(${deg} ${x} ${y})" x="${x - w / 2}" y="${y - d / 2}" width="${w}" height="${d}" style="stroke-width:${sw(on ? 2.5 : 1.5)}px${o.place.precision === "approx" ? `;stroke-dasharray:${sw(5)} ${sw(3)}` : ""}"/>
-        ${svgText(x, y, sw(10), `기존 ${esc(catKo(o.category))}`, `text-anchor="middle" dominant-baseline="middle"`)}</g>`;
+        ${svgText(x, y, sw(10), `기존 ${esc(catKo(o.category))}`, `text-anchor="middle" dominant-baseline="middle"`, "", -viewDeg)}</g>`;
     }
     for (const p of home.pins) {
       const [x, y] = p.xz, r = sw(9), on = sel?.type === "pin" && sel.id === p.pin_id;
@@ -328,8 +224,8 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
       if (from) h += `<line class="hp-move" x1="${from.xz[0]}" y1="${from.xz[1]}" x2="${x}" y2="${y}" style="stroke-width:${sw(1.5)}px;stroke-dasharray:${sw(4)} ${sw(3)}"/>`;
       h += `<g class="hp-pin k-${p.kind} s-${p.status}${on ? " sel" : ""}" data-pin="${esc(p.pin_id)}">
         <circle cx="${x}" cy="${y}" r="${r}" style="stroke-width:${sw(p.status === "existing" ? 2 : 1.5)}px${p.status === "candidate" ? `;stroke-dasharray:${sw(3)} ${sw(2)}` : ""}"/>
-        ${svgText(x, y, sw(9), { power: "콘", water: "급", drain: "배" }[p.kind], `text-anchor="middle" dominant-baseline="central"`)}
-        ${svgText(x, y + r + sw(10), sw(9), PIN_SHORT[p.status], `class="hp-pin-l" text-anchor="middle"`)}</g>`;
+        ${svgText(x, y, sw(9), { power: "콘", water: "급", drain: "배" }[p.kind], `text-anchor="middle" dominant-baseline="central"`, "", -viewDeg)}
+        ${svgText(x + down[0] * (r + sw(10)), y + down[1] * (r + sw(10)), sw(9), PIN_SHORT[p.status], `class="hp-pin-l" text-anchor="middle"`, "", -viewDeg)}</g>`;
     }
     return h;
   };
@@ -374,7 +270,9 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
       if (!z) return "";
       return `<h4>영역 · ${esc(panelZoneName(z))}</h4>
         <label>이름 <span class="muted">(선택)</span><input id="hpZName" maxlength="30" value="${esc(panelZoneInput(z))}" placeholder="${esc(panelPurpose(z.purpose) || "")}"></label>
-        <div class="row"><button type="button" class="small ghost danger" id="hpZDel">영역 지우기</button></div>`;
+        ${editable(z.polygon_m) ? `<p class="hint-sm">꼭짓점을 끌어 모양을 고쳐요. 변 가운데 작은 점을 끌면 꼭짓점이 늘어요.</p>`
+          : `<p class="hint-sm">가운데가 빈 영역은 꼭짓점을 고칠 수 없어요. 지우고 다시 그려 주세요.</p>`}
+        <div class="row">${vsel != null ? `<button type="button" class="small ghost" id="hpVDel">꼭짓점 지우기</button>` : ""}<button type="button" class="small ghost danger" id="hpZDel">영역 지우기</button></div>`;
     }
     if (sel.type === "owned") {
       const o = home.owned.find((q) => q.id === sel.id);
@@ -413,6 +311,7 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
   };
 
   const render = () => {
+    if (sel?.type !== "zone") vsel = null;
     const unl = home.owned.filter((o) => !o.place);
     const showOwned = !(first && !home.owned.length);
     if (!showOwned && tab === "owned") tab = "zone";
@@ -441,17 +340,18 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
         </div></div>`}
         <aside class="hp-side" role="tabpanel" aria-label="${esc(HP_TAB_NAME[tab])}">
           ${tab === "zone" ? zoneSide() : tab === "owned" ? `<h3>지금 쓰는 가전 <span class="count">${home.owned.length}</span></h3>
-          ${home.owned.length ? `<ul class="hp-owned">${home.owned.map(ownedRow).join("")}</ul>` : `<p class="hint-sm">'우리 집 정보'에서 쓰고 있는 가전을 고르면 여기에 나와요.</p>`}` : pinSide(tab)}
+          ${home.owned.length ? `<ul class="hp-owned">${home.owned.map(ownedRow).join("")}</ul>` : `<p class="hint-sm">표시할 기존 가전이 없어요.</p>`}` : pinSide(tab)}
           ${tab === "owned" && unl.length ? `<p class="hp-warn">기존 가전 위치 확인 필요: ${unl.map((o) => esc(catKo(o.category))).join(", ")}. 자리를 몰라 다른 배치와 겹치는지 아직 못 봐요 (자동으로 놓지 않아요).</p>` : ""}
           ${sugg()}
           <div class="hp-detail">${detail()}</div>
           ${tab in PIN_KIND ? `<p class="hp-legend"><span class="lg s-existing">기존 위치 확인</span><span class="lg s-estimated">기존 위치 추정</span><span class="lg s-candidate">신설·이설 후보</span></p>` : ""}
         </aside></div></div>`;
     const svg = el.querySelector("#hpPlan");
-    const pv = svg && planView(svg, room, { placements, overlay: "", zones: zones.map((z) => ({ ...z, name: panelZoneName(z) })), labelText: panelAutoLabel });
+    // 스캔+도면 집은 본 화면 평면도처럼 올린 도면 방향으로 돌려 그린다 (viewDeg). 집 좌표로 덧그리는 것은 pv.layer에
+    const pv = svg && planView(svg, room, { placements, overlay: "", zones: zones.map((z) => ({ ...z, name: panelZoneName(z) })), labelText: panelAutoLabel, viewDeg });
     // 핀·보유 가전은 놓은 제품 위에 그린다 (밑에 깔리면 누를 수 없다)
     if (svg) {
-      svg.insertAdjacentHTML("beforeend", `<g class="hp-top">${overlay(pv.sw)}</g>`);
+      pv.layer.insertAdjacentHTML("beforeend", `<g class="hp-top">${overlay(pv.sw)}</g>`);
       if (sel?.type === "zone") svg.querySelector(`[data-zone="${CSS.escape(sel.id)}"]`)?.classList.add("sel");
       svg.classList.toggle("placing", !!placing || tool !== "select");
     } else draw3d();
@@ -545,8 +445,22 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
   });
   const patchPin = (id, body) => api(`/api/projects/${pid}/pins/${id}`, withTok({ method: "PATCH", body: JSON.stringify(body) }));
   // 영역을 누르면 고르고, 고른 영역을 다시 누르거나 빈 곳(id 없음)을 누르면 푼다
-  const pickZone = (id) => { const z = pickAgain(sel?.type === "zone" ? sel.id : null, id); sel = z ? { type: "zone", id: z } : null; };
+  const pickZone = (id) => { const z = pickAgain(sel?.type === "zone" ? sel.id : null, id); sel = z ? { type: "zone", id: z } : null; vsel = null; };
   const patchZone = (id, body) => api(`/api/projects/${pid}/zones/${id}`, withTok({ method: "PATCH", body: JSON.stringify(body) }));
+  // 꼭짓점을 고친 모양 저장: 옆 영역을 덮으면 고친 영역이 그 자리를 차지 (3D 끌기와 같게). 되돌리면 옆 영역도 원래대로
+  const saveShape = async (z, poly) => {
+    const r = await patchZone(z.zone_id, { polygon_m: poly, replace_overlap: true });
+    hist.push({ type: "zone", id: z.zone_id, back: { polygon_m: z.polygon_m }, clip: r?.clip?.id });
+    vsel = null;
+    await changed();
+  };
+  const dropVertex = guard(async () => {
+    const z = sel?.type === "zone" && zones.find((q) => q.zone_id === sel.id);
+    if (!z || vsel == null) return;
+    const base = corners(z.polygon_m), poly = removeVertex(base, vsel);
+    if (!poly) { toast(base.length <= 3 ? "꼭짓점이 셋인 영역은 점을 더 지울 수 없어요" : "이 점을 지우면 영역 변이 엇갈려요", true); return; }
+    await saveShape(z, poly);
+  });
   // 고치고 지우는 일도 되돌리기에 남긴다 (요청이 성공한 뒤에만, 값이 그대로인 것은 빼고)
   const record = (type, id, body, back) => { if (!sameValues(body, back)) hist.push({ type, id, back }); };
   const editPin = async (p, body) => { await patchPin(p.pin_id, body); record("pin", p.pin_id, body, pinBack(p, body)); };
@@ -562,6 +476,7 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
       if (!z) return;
       const nm = q("#hpZName");
       nm.onchange = guard(async () => { const body=panelZoneNamePatch(z,nm.value);if(!body)return;await editZone(z,body);await changed(); });
+      if (q("#hpVDel")) q("#hpVDel").onclick = dropVertex;
       q("#hpZDel").onclick = guard(async () => {
         await api(`/api/projects/${pid}/zones/${z.zone_id}`, withTok({ method: "DELETE" }));
         hist.push({ type: "zone", id: z.zone_id, restore: true }); // 서버가 같은 번호로, 같이 빠진 제품까지 되살린다
@@ -620,7 +535,7 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
     const touches = new Map();
     let pan = null, pinch = 0, panned = false;
     // 영역 꼭짓점 찍기 도움: 벽 끝·벽·앞 점과 수평·수직·10 cm 격자에 붙인다 (areas.js snapZonePoint). 붙는 거리는 화면 12px
-    svg.insertAdjacentHTML("beforeend", `<g class="hp-snap"></g>`);
+    pv.layer.insertAdjacentHTML("beforeend", `<g class="hp-snap"></g>`);
     const snapG = svg.querySelector(".hp-snap");
     const snapAt = (e) => {
       const m = pv.layer.getScreenCTM(), q = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse()), raw = [q.x, q.y];
@@ -640,7 +555,7 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
       touches.set(e.pointerId, [e.clientX, e.clientY]);
       if (touches.size === 2) { pan = null; drag = null; pinch = 0; return; }
       panned = false;
-      const grabs = tool === "select" && !placing && e.target.closest("[data-pin],[data-own]"); // 핀·보유 가전은 끌어서 옮긴다
+      const grabs = tool === "select" && !placing && e.target.closest("[data-pin],[data-own],[data-vtx],[data-vmid]"); // 핀·보유 가전·영역 꼭짓점은 끌어서 옮긴다
       if (!grabs) pan = { last: [e.clientX, e.clientY], x: e.clientX, y: e.clientY, moved: false, id: e.pointerId };
     });
     svg.addEventListener("pointermove", (e) => {
@@ -661,6 +576,14 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
     const lift = (e) => { touches.delete(e.pointerId); if (!touches.size) pinch = 0; if (pan?.id === e.pointerId) pan = null; };
     svg.addEventListener("pointercancel", lift);
     svg.onpointerdown = (e) => {
+      const vh = tool === "select" && !placing && e.target.closest("[data-vtx],[data-vmid]");
+      if (vh) {
+        const z = zones.find((q) => q.zone_id === sel?.id);
+        if (!z) return;
+        drag = { type: "vtx", z, base: corners(z.polygon_m), i: +(vh.dataset.vtx ?? vh.dataset.vmid), mid: vh.dataset.vmid != null, start: pv.toWorld(e), moved: false };
+        svg.setPointerCapture(e.pointerId);
+        return;
+      }
       const g = e.target.closest("[data-pin],[data-own]");
       const zg = !g && tool === "select" && !placing && e.target.closest("[data-zone]");
       press = !g && tool === "select" && !placing ? { zone: zg ? zg.dataset.zone : null } : null; // 영역·빈 곳: 끌지 않고 떼면(onpointerup) 고르거나 푼다
@@ -677,6 +600,17 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
       if (Math.hypot(at[0] - drag.start[0], at[1] - drag.start[1]) < 0.04) return;
       drag.moved = true;
       drag.at = at;
+      if (drag.type === "vtx") {
+        const m = pv.layer.getScreenCTM(), p = snapZonePoint(at, { walls: room.walls, zones: zones.filter((q) => q !== drag.z), draft: [],
+          tol: Math.max(0.05, 12 / Math.hypot(m.a, m.b)), free: e.altKey }).point;
+        drag.poly = drag.mid ? insertVertex(drag.base, drag.i, p) : moveVertex(drag.base, drag.i, p);
+        const raw = drag.mid ? [...drag.base.slice(0, drag.i + 1), p, ...drag.base.slice(drag.i + 1)] : drag.base.map((q, j) => (j === drag.i ? p : q));
+        svg.querySelector(".hp-vpoly")?.setAttribute("points", (drag.poly || raw).map((q) => q.join(",")).join(" ")); // 엇갈려도 끄는 모양은 보여 주고 빨갛게
+        svg.querySelector(".hp-vedit")?.classList.toggle("bad", !drag.poly);
+        const hnd = svg.querySelector(drag.mid ? `[data-vmid="${drag.i}"]` : `[data-vtx="${drag.i}"]`);
+        hnd?.setAttribute("cx", p[0]); hnd?.setAttribute("cy", p[1]);
+        return;
+      }
       const node = svg.querySelector(drag.type === "pin" ? `[data-pin="${drag.id}"]` : `[data-own="${drag.id}"]`);
       if (node) node.setAttribute("transform", `translate(${at[0] - drag.start[0]} ${at[1] - drag.start[1]})`);
     };
@@ -685,6 +619,12 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
       if (panned) { panned = false; drag = null; press = null; return; } // 끌어서 옮겨 본 것: 찍지도 풀지도 않는다
       const d = drag;
       drag = null;
+      if (d?.type === "vtx") {
+        if (!d.moved) { if (!d.mid) vsel = vsel === d.i ? null : d.i; render(); return; } // 누르기만: 그 꼭짓점을 골라 지울 수 있게
+        if (!d.poly) { toast("영역 변이 서로 엇갈려서 옮기지 않았어요", true); render(); return; }
+        await saveShape(d.z, d.poly);
+        return;
+      }
       if (d) {
         if (!d.moved) { render(); return; }
         await dropAt(d);

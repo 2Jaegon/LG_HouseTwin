@@ -53,8 +53,8 @@ def test_saved_confirmation_cannot_override_actual_low_oven_position():
     assert check(result,"support_height")["status"] == "no_fit"
 
 
-def test_unowned_microwave_is_not_given_owner_oven_requirements():
-    result = evaluate("MW23FDI",base_m=.75)
+def test_unverified_model_is_not_given_other_model_oven_requirements():
+    result = evaluate("UNVERIFIED-MICROWAVE",base_m=.75)
     assert result["supported"] is False
     assert result["checks"] == []
 
@@ -160,7 +160,7 @@ def test_existing_site_check_format_and_questions_are_compatible():
     questions=module.appliance_site_questions("W2421EEAMR")
     assert any(q["type"]=="water" for q in questions)
     assert any(q["type"]=="laundry_tap_case" and q["options"] for q in questions)
-    assert module.appliance_site_questions("MW23FDI")==[]
+    assert module.appliance_site_questions("UNVERIFIED-MICROWAVE")==[]
 
 
 def test_customer_tap_case_exposes_measurement_questions_without_becoming_confirmed():

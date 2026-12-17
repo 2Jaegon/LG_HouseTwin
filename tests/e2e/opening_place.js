@@ -125,6 +125,38 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
     check("되돌리면 원래 벽으로", (await getRoom()).openings.find((o) => o.opening_id === nw.opening_id)?.wall_id === nw.wall_id);
   }
 
+  // ---- 고른 창 정보·복사·붙여넣기 (지예 12-17) ----
+  if (nw) {
+    const info = await page.evaluate(() => document.querySelector(".op-info")?.textContent || "");
+    check("고른 창 정보: 종류와 크기가 보인다", /종류/.test(info) && /크기/.test(info) && /미닫이|고정/.test(info), info);
+    const src = (await getRoom()).openings.find((o) => o.opening_id === nw.opening_id);
+    await page.keyboard.press("Control+c"); await page.waitForTimeout(400);
+    check("Ctrl+C 뒤 넣기 칸에 붙여넣기가 생긴다", (await page.locator('[data-op-arm="clip"]').count()) === 1);
+    await page.keyboard.press("Control+v"); await page.waitForTimeout(400);
+    check("Ctrl+V로 복사한 창을 든다", (await page.getAttribute('[data-op-arm="clip"]', "aria-pressed")) === "true");
+    const before = await getRoom(), busy = new Set(before.openings.map((o) => o.wall_id));
+    let at = null, g = null;
+    for (const w of before.walls.filter((x) => !busy.has(x.wall_id) && Math.hypot(x.end[0] - x.start[0], x.end[1] - x.start[1]) > 2.5)) {
+      const s = await toScreen([(w.start[0] + w.end[0]) / 2, (w.start[1] + w.end[1]) / 2], 1.3);
+      if (!s || s[0] < 380 || s[0] > 1100 || s[1] < 80 || s[1] > 860) continue;
+      await page.mouse.move(s[0] - 4, s[1]); await page.mouse.move(...s); await page.waitForTimeout(150);
+      const f = await frame();
+      if (f?.key === "new-op") { at = s; g = f; break; }
+    }
+    check("붙여넣을 창이 마우스를 따라 벽 위에 같은 크기로 보인다", !!g && Math.round(g.rect.r - g.rect.l) === Math.round(src.width_m * 1000) && Math.round(g.rect.t - g.rect.b) === Math.round(src.height_m * 1000), JSON.stringify(g?.rect));
+    if (at) { await page.mouse.click(...at); await page.waitForTimeout(2500); }
+    const pasted = (await getRoom()).openings.filter((o) => !before.openings.some((q) => q.opening_id === o.opening_id));
+    const p0 = pasted[0];
+    check("누르면 같은 창이 그 벽에 들어간다 (폭·높이·창 아래·종류)", pasted.length === 1 && p0.type === src.type && Math.abs(p0.width_m - src.width_m) < 0.001 && Math.abs(p0.height_m - src.height_m) < 0.001 && Math.abs(p0.sill_m - src.sill_m) < 0.001 && (p0.style || null) === (src.style || null),
+      JSON.stringify([src, p0].map((o) => o && [o.wall_id, o.width_m, o.height_m, o.sill_m, o.style])));
+    check("붙여넣은 창이 골라진다", (await frame())?.key === p0?.opening_id);
+    await page.click("#wmOpCopy"); await page.waitForTimeout(300);
+    check("복사 단추도 붙여넣기 칸을 남긴다", (await page.locator('[data-op-arm="clip"]').count()) === 1);
+    await page.keyboard.press("Control+z"); await page.waitForTimeout(2500);
+    check("되돌리면 붙여넣은 창이 빠진다", !(await getRoom()).openings.some((o) => o.opening_id === p0?.opening_id));
+    await shot("op-pasted");
+  }
+
   // ---- Esc: 든 것만 내려놓고 모드는 그대로 ----
   await page.click('[data-op-arm="door"]'); await page.waitForTimeout(300);
   await page.keyboard.press("Escape"); await page.waitForTimeout(300);
@@ -144,7 +176,7 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
   await btn.scrollIntoViewIfNeeded().catch(() => {});
   check("휴대폰: 창·문 단추가 보인다", await btn.isVisible());
   await btn.click(); await page.waitForTimeout(800);
-  check("휴대폰: 창·문 카드가 열린다", (await page.locator("[data-op-arm]").count()) === 5 && await page.locator('[data-op-arm="0"]').isVisible());
+  check("휴대폰: 창·문 카드가 열린다", (await page.locator("[data-op-arm]").count()) === 6 && await page.locator('[data-op-arm="0"]').isVisible()); // 넣을 창 넷·문·붙여넣기(앞에서 복사함)
   await shot("phone-op");
 
   check("화면 오류 없음", !errors.length, errors.join(" | ").slice(0, 400));

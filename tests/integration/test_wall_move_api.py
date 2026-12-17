@@ -40,7 +40,7 @@ def test_moved_wall_takes_the_window_placed_on_it_and_undo_puts_everything_back(
     from worker.wall_edit import _off
     wid = min(before["walls"], key=lambda w: _off(win["center_xz"], w["start"], w["end"])[1]
               if 0 <= _off(win["center_xz"], w["start"], w["end"])[0] <= _off(w["end"], w["start"], w["end"])[0] else 99)["wall_id"]
-    r = c.post(f"/api/projects/{pid}/walls/{wid}/move", json={"distance_m": 0.5})
+    r = c.post(f"/api/projects/{pid}/walls/{wid}/move", json={"distance_m": -0.5})  # 바깥벽이라 안쪽으로 (밖은 집 테두리 너머)
     assert r.status_code == 200, r.text
     dx, dz = r.json()["delta"]
     assert abs(dx) + abs(dz) == pytest.approx(0.5, abs=1e-3)
@@ -57,8 +57,9 @@ def test_moved_wall_takes_the_window_placed_on_it_and_undo_puts_everything_back(
     assert pl["center_xz"] == pytest.approx(win["center_xz"], abs=1e-6)
 
 
-def test_zone_corner_on_the_moved_wall_moves_too(c, pid):
-    w = wall_of(c, pid, room(c, pid)["walls"][0]["wall_id"])
+def test_zone_corner_on_the_moved_wall_moves_too(c, pid, svc):
+    svc._save_room(pid, balcony_room())
+    w = wall_of(c, pid, "w3")  # 거실·발코니 사이 벽: 바깥(발코니) 쪽으로 옮긴다
     (ax, az), (bx, bz) = w["start"], w["end"]
     r = c.post(f"/api/projects/{pid}/walls/{w['wall_id']}/move", json={"distance_m": 0.3})
     dx, dz = r.json()["delta"]
@@ -72,6 +73,15 @@ def test_zone_corner_on_the_moved_wall_moves_too(c, pid):
     got = next(x for x in c.get(f"/api/projects/{pid}/zones").json() if x["zone_id"] == z["zone_id"])["polygon_m"]
     assert got[0] == pytest.approx([ax + dx, az + dz], abs=1e-3)
     assert got[2] == pytest.approx(poly[2], abs=1e-6)
+
+
+def balcony_room():
+    """4 × 3 m 거실 위로 1.5 m 발코니. w3이 거실·발코니 사이 벽, w7이 새시"""
+    from core.models import Room, ScannedDims, Wall
+    W = lambda i, a, b: Wall(wall_id=i, start=a, end=b, thickness_m=0.2, scanned=ScannedDims(length_m=1.0, height_m=2.4))  # noqa: E731
+    return Room(source="floorplan_image", walls=[
+        W("w1", (0, 0), (4, 0)), W("w2", (4, 0), (4, 3)), W("w3", (4, 3), (0, 3)), W("w4", (0, 3), (0, 0)),
+        W("w5", (0, 3), (0, 4.5)), W("w6", (4, 3), (4, 4.5)), W("w7", (0, 4.5), (4, 4.5))])
 
 
 def test_move_refusals_are_plain_sentences(c, pid):
@@ -119,20 +129,18 @@ def test_window_can_be_put_on_a_wall_from_the_editor(c, pid):
     assert not any(o["opening_id"] == oid for o in room(c, pid)["openings"])
 
 
-def test_pushing_past_the_sash_carries_it_out_in_one_undo(c, pid, svc):
-    # 지예: 벽을 끌 수 있는 길이가 딱 새시까지였다. 새시를 지나 밀면 새시와 합친 뒤 새시째 바깥으로, 되돌리기는 한 번에
-    from core.models import Room, ScannedDims, Wall
-    W = lambda i, a, b: Wall(wall_id=i, start=a, end=b, thickness_m=0.2, scanned=ScannedDims(length_m=1.0, height_m=2.4))  # noqa: E731
-    svc._save_room(pid, Room(source="floorplan_image", walls=[
-        W("w1", (0, 0), (4, 0)), W("w2", (4, 0), (4, 3)), W("w3", (4, 3), (0, 3)), W("w4", (0, 3), (0, 0)),
-        W("w5", (0, 3), (0, 4.5)), W("w6", (4, 3), (4, 4.5)), W("w7", (0, 4.5), (4, 4.5))]))
-    before = room(c, pid)
+def test_wall_stops_at_the_first_outline_even_after_the_sash_moved_in(c, pid, svc):
+    # 지예 (12-16): 확장은 집의 원래 바깥 벽 너머로 넘어가지 않게. 새시째 밖으로 미는 것(12-11)은 뺐다
+    svc._save_room(pid, balcony_room())
     r = c.post(f"/api/projects/{pid}/walls/w3/move", json={"distance_m": 2.0})
+    assert r.status_code == 422 and "원래 바깥 벽" in r.json()["detail"]
+    assert c.post(f"/api/projects/{pid}/walls/w7/move", json={"distance_m": 0.3}).status_code == 422  # 바깥벽은 밖으로 안 간다
+    assert c.post(f"/api/projects/{pid}/walls/w7/move", json={"distance_m": -0.5}).status_code == 200
+    assert max(q[1] for q in room(c, pid)["outline"]) == pytest.approx(4.5)  # 새시를 들여도 처음 테두리를 적어 둔다
+    assert c.post(f"/api/projects/{pid}/walls/w7/move", json={"distance_m": 0.7}).status_code == 422
+    r = c.post(f"/api/projects/{pid}/walls/w7/move", json={"distance_m": 0.5})  # 처음 자리까지는 다시 나간다
     assert r.status_code == 200, r.text
-    assert r.json()["carried"] == "w7" and r.json()["merged"] and "legs" not in r.json()
-    assert wall_of(c, pid, "w7")["start"][1] == pytest.approx(5.0)
-    assert c.post(f"/api/projects/{pid}/walls/undo").status_code == 200
-    assert room(c, pid)["walls"] == before["walls"]
+    assert wall_of(c, pid, "w7")["start"][1] == pytest.approx(4.5)
 
 
 def test_window_merged_into_the_sash_is_kept_in_the_drawing_log(tmp_path, monkeypatch):
@@ -164,6 +172,42 @@ def test_window_merged_into_the_sash_is_kept_in_the_drawing_log(tmp_path, monkey
         assert v["wall_id"] == "w7"
         log = client.get(f"/api/projects/{pid}").json()["floorplan"]["wall_edits"]
         assert any(kind == "window" and abs(a[1] - 4.5) < 0.01 and abs(b[1] - 4.5) < 0.01 for a, b, kind in log["doors"])
+    finally:
+        main.app.dependency_overrides.clear()
+
+
+def test_door_dropped_on_the_outer_sash_is_not_written_back_into_the_drawing_log(tmp_path, monkeypatch):
+    # 지예 (12-17): 바깥 테두리에 온 문은 없앤다. 도면을 다시 맞춰도 돌아오지 않게 기록에도 안 남긴다
+    import sys
+    from pathlib import Path
+
+    from core.models import Opening, Room, ScannedDims, Wall
+    sys.path.insert(0, str(Path(__file__).parent))
+    from test_wall_check_api import _plan_home
+
+    monkeypatch.setenv("USE_BLENDER", "0")
+    svc = Service(storage=tmp_path)
+    main.app.dependency_overrides[main.get_service] = lambda: svc
+    from api import gate
+    gate.reset_plan_limits()
+    try:
+        client = TestClient(main.app)
+        pid = _plan_home(client)["project_id"]
+        W = lambda i, a, b: Wall(wall_id=i, start=a, end=b, thickness_m=0.2, scanned=ScannedDims(length_m=1.0, height_m=2.4))  # noqa: E731
+        svc._save_room(pid, Room(source="floorplan_image", walls=[
+            W("w1", (0, 0), (4, 0)), W("w2", (4, 0), (4, 3)), W("w3", (4, 3), (0, 3)), W("w4", (0, 3), (0, 0)),
+            W("w5", (0, 3), (0, 4.5)), W("w6", (4, 3), (4, 4.5)), W("w7", (0, 4.5), (4, 4.5))],
+            openings=[Opening(opening_id="v1", type="window", wall_id="w3", offset_m=1.0, width_m=1.5, height_m=1.2, sill_m=0.9),
+                      Opening(opening_id="d1", type="door", wall_id="w3", offset_m=2.8, width_m=0.9, height_m=2.1)]))
+        monkeypatch.setattr(svc, "wall_outline", lambda *_: [(0, 0), (4, 0), (4, 4.5), (0, 4.5)])  # 이 시험 집의 도면 테두리
+        r = client.post(f"/api/projects/{pid}/walls/w3/move", json={"distance_m": 1.5})
+        assert r.status_code == 200, r.text
+        assert r.json()["merged_into"] == "w7" and r.json()["dropped_doors"] == ["d1"]
+        v = next(o for o in client.get(f"/api/projects/{pid}/room").json()["openings"] if o["opening_id"] == "v1")
+        assert v["wall_id"] == "w7"
+        log = client.get(f"/api/projects/{pid}").json()["floorplan"]["wall_edits"]
+        assert any(kind == "window" and abs(a[1] - 4.5) < 0.01 and abs(b[1] - 4.5) < 0.01 for a, b, kind in log["doors"])
+        assert not any(kind == "door" for a, b, kind in log["doors"])
     finally:
         main.app.dependency_overrides.clear()
 
@@ -204,3 +248,29 @@ def test_kitchen_expanded_to_the_sash_takes_the_balcony_name_and_zone_and_leaves
     assert c.post(f"/api/projects/{home}/walls/undo").status_code == 200
     assert {z["zone_id"]: z["polygon_m"] for z in svc.list_zones(home)} == before
     assert [(x["text"], x["at"]) for x in room(c, home)["labels"]] == labels
+
+
+def test_balcony_door_pushed_onto_the_outer_sash_goes_away_and_undo_brings_it_back(c, pid, svc):
+    # 지예 (12-17): 확장했을 때 도면 최외곽 벽에는 현관 말고 문이 있을 수 없다. 문은 없애고 창은 새시로
+    from core.models import Opening
+    r0 = balcony_room()
+    svc._save_room(pid, r0.model_copy(update={"openings": [
+        Opening(opening_id="d1", type="door", wall_id="w3", offset_m=1.0, width_m=0.9, height_m=2.1),
+        Opening(opening_id="v1", type="window", wall_id="w3", offset_m=2.5, width_m=1.0, height_m=1.2, sill_m=0.9)]}))
+    r = c.post(f"/api/projects/{pid}/walls/w3/move", json={"distance_m": 1.5})
+    assert r.status_code == 200, r.text
+    assert r.json()["dropped_doors"] == ["d1"]
+    assert {o["opening_id"]: o["wall_id"] for o in room(c, pid)["openings"]} == {"v1": "w7"}
+    assert c.post(f"/api/projects/{pid}/walls/undo").status_code == 200
+    assert {o["opening_id"] for o in room(c, pid)["openings"]} == {"d1", "v1"}
+
+
+def test_pasted_door_keeps_its_size_and_how_it_opens(c, pid, svc):
+    # 지예 (12-17): 창·문을 복사해 다른 벽에 똑같이 붙여넣기. 문 높이·여는 방식·경첩·여는 쪽까지 같게
+    svc._save_room(pid, balcony_room())
+    r = c.post(f"/api/projects/{pid}/walls/w1/openings", json={"type": "door", "width_m": 1.2, "height_m": 2.0, "offset_m": 1.0,
+                                                               "operation": "sliding", "hinge": "both", "swing": "left"})
+    assert r.status_code == 200, r.text
+    o = next(o for o in room(c, pid)["openings"] if o["opening_id"] == r.json()["opening_id"])
+    assert (o["wall_id"], o["offset_m"], o["width_m"], o["height_m"]) == ("w1", 1.0, 1.2, 2.0)
+    assert (o["operation"], o["hinge"], o["swing"]) == ("sliding", "both", "left")

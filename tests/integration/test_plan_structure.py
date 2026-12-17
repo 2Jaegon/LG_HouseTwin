@@ -283,3 +283,63 @@ def test_closet_cell_on_a_plan_only_home_is_not_a_room(client):
     rooms = client.get(f"/api/projects/{pid}/rooms").json()["rooms"]
     assert [round(r["area_m2"]) for r in rooms] == [16]
     assert all("붙박이장" not in r["name"] for r in rooms)
+
+
+def test_gap_cut_by_the_old_rule_is_closed_when_the_house_is_opened(client):
+    """예전 규칙(나란한 스캔 벽에서 30 cm)으로 도면 벽에 낸 트인 곳은 집을 열 때 한 번 다시 보고 메운다 (2026-12-16).
+    지금 규칙으로도 트일 곳(스캔에서 정말 뚫린 칸막이)과 고객이 단 창은 그대로 두고, 바꾸기 전 집은 따로 남겨 되돌릴 수 있다."""
+    from worker.plan_room import PlanWall
+    pid = _project(client)
+    f = lambda x, y: (round((10 - y) * 1000), round(x * 1000))
+    a, b = f(2.5, -0.05), f(2.5, 3.65)
+    plan = _whole_plan()
+    plan = plan.model_copy(update={"walls": plan.walls + [PlanWall(x1=a[0], y1=a[1], x2=b[0], y2=b[1], exterior=False)]})
+    _reader(client, plan)
+    assert client.post(f"/api/projects/{pid}/floorplan", files={"file": ("도면.png", PNG_1PX, "image/png")}).json()["floorplan"]["place"]["found"]
+    svc = main.app.dependency_overrides[main.get_service]()
+    room = svc.get_room(pid)
+    cross = next(w for w in room.walls if abs(w.start[0] - 2.5) < 0.05 and abs(w.end[0] - 2.5) < 0.05)
+    real = next(o for o in room.openings if o.wall_id == cross.wall_id)
+    seen = next(w for w in room.walls if w.seen_m and w.seen_m[1] - w.seen_m[0] > 2 and w.wall_id != cross.wall_id)
+    stale = real.model_copy(update={"opening_id": f"so{seen.wall_id}_0", "wall_id": seen.wall_id, "offset_m": 0.5, "width_m": 1.2})
+    mine = real.model_copy(update={"opening_id": "u1", "type": "window", "wall_id": seen.wall_id, "offset_m": 2.0, "width_m": 0.8,
+                                   "height_m": 1.0, "sill_m": 0.9})
+    old = room.model_copy(update={"openings": room.openings + [stale, mine]})
+    svc._save_room(pid, old)                       # 예전 규칙으로 만들어 둔 집
+    p = svc.get_project(pid)
+    p["floorplan"].pop("gaps", None)
+    svc._save_project(p)
+
+    ids = {o["opening_id"] for o in _room(client, pid)["openings"]}
+    assert stale.opening_id not in ids and {real.opening_id, "u1"} <= ids
+    backup = svc.pdir(pid) / "plan" / "room_before_gaps.json"
+    assert stale.opening_id in backup.read_text(encoding="utf-8")
+    assert svc.get_project(pid)["floorplan"]["gaps"] == 2
+
+
+def _ring_gap(a, b):
+    """두 테두리 꼭짓점이 서로의 가장 가까운 꼭짓점에서 떨어진 가장 큰 거리"""
+    return max(min(math.dist(p, q) for q in b) for p in a)
+
+
+def test_wall_move_limit_is_the_plan_outline_even_after_older_moves_went_past_it(client):
+    """지예 12-16: 벽은 가장 먼 바깥 벽까지가 아니라 도면 밖으로 안 넘어가게. 테두리는 지금 벽이 아니라 도면에서 잡는다.
+    도면에 맞춘 집의 도면 테두리는 맞춘 벽 테두리와 같은 자리이고, 예전에 도면 밖으로 밀어 둔 벽은 더 못 나간다"""
+    from core.models import Room
+    pid = _project(client)
+    _reader(client, _whole_plan())
+    assert client.post(f"/api/projects/{pid}/floorplan", files={"file": ("도면.png", PNG_1PX, "image/png")}).json()["floorplan"]["place"]["found"]
+    room = _room(client, pid)
+    walls = Room.model_validate({k: v for k, v in room.items() if k != "outline"}).walls
+    assert _ring_gap(room["outline"], floor_outline(walls)) < 0.03 and _ring_gap(floor_outline(walls), room["outline"]) < 0.03
+
+    svc = main.app.dependency_overrides[main.get_service]()
+    got = svc.get_room(pid)
+    right = max(got.walls, key=lambda w: w.start[0] + w.end[0])        # 오른쪽 바깥벽
+    out = 1.0 if right.start[0] == right.end[0] else 0.0
+    pushed = right.model_copy(update={"start": (right.start[0] + out, right.start[1]), "end": (right.end[0] + out, right.end[1])})
+    old = got.model_copy(update={"walls": [pushed if w.wall_id == right.wall_id else w for w in got.walls], "outline": None})
+    svc._save_room(pid, old)                     # 예전 규칙(새시째 밖으로)으로 도면 밖 1 m에 둔 벽
+    assert _ring_gap(_room(client, pid)["outline"], room["outline"]) < 1e-3   # 테두리는 밀어 둔 벽이 아니라 도면 그대로
+    assert client.post(f"/api/projects/{pid}/walls/{right.wall_id}/move", json={"distance_m": 0.5}).status_code == 422
+    assert client.post(f"/api/projects/{pid}/walls/{right.wall_id}/move", json={"distance_m": -0.5}).status_code == 200

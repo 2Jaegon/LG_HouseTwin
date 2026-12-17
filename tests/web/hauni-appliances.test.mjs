@@ -41,7 +41,16 @@ test('이전 영역의 늦은 결과는 새 영역이나 기존 선택을 덮지
  const f=fresh();let done;const pending=loadRecommendations(f,()=>new Promise(r=>{done=r;}),'p');selectDesignZone(f,living);done({recommendations:[{sku:'D'}]});await pending;assert.equal(f.zone.zone_id,'l');assert.deepEqual(f.recommendations,[]);assert.deepEqual(f.skus,[]);
 });
 function actual(file,name,env){const s=fs.readFileSync(new URL(`../../apps/web/js/${file}.js`,import.meta.url),'utf8'),a=s.indexOf(`\n  const ${name} =`)+1,b=s.indexOf('\n  };',a);assert.ok(a>0&&b>a,`${name} entry point`);return vm.runInNewContext(`(()=>{${s.slice(a,b+5)};return ${name};})()`,env);}
-function actualOpen(env){env.focusAppliances=actual('wallrun','focusAppliances',env);return actual('wallrun','openAppliances',env);}
+function actualOpen(env){env.revealPane??=()=>{};env.focusAppliances=actual('wallrun','focusAppliances',env);return actual('wallrun','openAppliances',env);}
+
+test('채팅의 가전 선택 버튼은 숨겨진 가전 탭을 연 뒤 추천 첫 카드로 이동한다',()=>{
+ const f=fresh(), events=[];
+ const card={scrollIntoView(){events.push('scroll');}};
+ const open=actualOpen({st:{flow:f},closed:false,locationReady:()=>true,chooseApplianceMode:draft.chooseApplianceMode,touch:draft.touch,flowOff(){},render(){},
+  revealPane(target){assert.equal(target,card);events.push('reveal');},mount:{querySelector:s=>s==='[data-hd-top]'?card:null}});
+ assert.equal(open('recommend'),true);
+ assert.deepEqual(events,['reveal','scroll']);
+});
 
 test('추천 열기는 같은 초안을 유지하고 왼쪽 상품 영역을 한 번에 연다',()=>{
  const f=fresh();f.skus=['R'];f.no_appliances=true;f.pickMode='keep';let scrolls=0,renders=0;

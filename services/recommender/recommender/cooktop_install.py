@@ -147,6 +147,15 @@ def _cutout_item(code, label, rule, used, sku) -> dict:
     return _item(code, label, OK, used=used, **kw)
 
 
+
+def cabinet_cutout_items(sku: str, dimensions: dict, origin: str) -> list[dict]:
+    """장 타공도 같은 모델의 공식 타공 판정을 쓴다. 미지정 0은 실측 0이 아니다."""
+    cutout = (rules_for(sku) or {}).get("countertop_cutout") or {}
+    return [_cutout_item(f"cutout_{axis}", f"타공 {label}", cutout.get(key),
+                        {"mm": dimensions.get(axis) or None, "origin": origin}, sku)
+            for axis, key, label in (("w", "width", "폭"), ("d", "depth", "깊이"))]
+
+
 def _cooktop_items(sku: str, rules: dict, setup: dict, geom: dict) -> list[dict]:
     env, cut, under, clr = rules["product_envelope"], rules["countertop_cutout"], rules["under_space"], rules["clearances"]
     vals = setup.get("values") or {}

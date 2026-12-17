@@ -10,3 +10,8 @@ export function quietSkip({ walk, forceLite, sunBusy, now, lastBusy, wakeAt, dra
   if (forceLite || sunBusy) return false;
   return now - Math.max(lastBusy, wakeAt) > QUIET_MS && now - drawnAt < quietEvery(walk);
 }
+
+// '3D로 만드는 중' 화면(makeflow.js)이 편집기를 덮고 있으면(inert) 사람이 못 본다. 매 장 곱게 그리면 그 화면이 버벅인다.
+// 가끔만 그려 셰이더·그림자를 미리 데워 두고, 덮개가 걷히면 평소대로 그린다
+export const COVERED_EVERY_MS = 1200; // 600이면 휴대폰에서 그리는 데만 시간의 30% 넘게 썼다
+export const coveredSkip = (covered, now, drawnAt) => covered && now - drawnAt < COVERED_EVERY_MS;

@@ -1,6 +1,6 @@
 // '3D로 만들기'를 누른 뒤의 흐름: 올리기 → 읽기·짓기 → 3D 화면.
 // 집이 생기면 3D 화면을 이 화면 밑에 먼저 열어 그려 두고, 다 그려지면 바로 보인다.
-// 벽 수정·영역/설비·우리 집 질문은 여기서 묻지 않고 본 화면의 안내 카드(setupguide.js)에서 한다 (지예 12-15).
+// 벽 수정·영역/설비는 여기서 묻지 않고 본 화면의 안내 카드(setupguide.js)에서 한다 (지예 12-15). 우리 집 질문은 12-17에 뺐다.
 // 게이지는 실제 신호만 따라간다: 올리기는 보낸 바이트, 그다음은 서버 단계(/api/progress). 한 단계 안에서는
 // 천천히 차오르되 다음 단계 경계를 넘지 않는다. 진행값을 지어내지 않는다.
 import { api, apiUrl, authToken, esc } from "./core.js";
@@ -164,8 +164,7 @@ export async function makeHome({ scan, plan, extra = null, open, fold = false })
   }
   const pid = p.project_id;
   // ---- 3D 화면을 밑에 먼저 열어 받고 그려 둔다 ----
-  go("draw");
-  shown = Math.max(shown, segs.draw[0]); // 읽기·짓기는 실제로 끝났다
+  go("draw"); // 목표만 올린다. 보이는 값을 한 번에 옮기면 퍼센트와 그림이 뚝 건너뛴다 (stepGauge가 시간에 맞춰 따라간다)
   waitScene(pid).then(() => (drawn = true));
   // 뒤로 가기 등으로 이 집을 떠나면 덮은 화면도 같이 치운다
   let leave;

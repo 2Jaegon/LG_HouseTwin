@@ -9,6 +9,8 @@ from __future__ import annotations
 import math
 import re
 
+from recommender.fit import required_space
+
 from .ai_products import CATEGORY_KO
 from .catalog_query import category_metadata, model_matches_in_text, normalize_query, query_products
 
@@ -63,9 +65,8 @@ def _fits(p, available, side):
     d = p.product_dims_mm
     if not all(_pos(getattr(d, k)) for k in "whd"):
         return None
-    need, cl = p.required_space_mm, p.clearance_mm
-    w = max(d.w, need.w or 0, d.w + 2 * (cl.side or 0) + (cl.side_total or 0))
-    depth = max(d.d, need.d or 0) + (cl.back or 0)
+    envelope, _ = required_space(p)
+    w, depth = envelope["width"], envelope["depth"]
     return not (available is not None and w > available or depth + 600 > side)
 
 

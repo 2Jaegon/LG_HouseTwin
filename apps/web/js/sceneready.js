@@ -25,3 +25,19 @@ export function waitScene(pid, target = document, timeoutMs = 25000) {
     target.addEventListener(SCENE_READY, on);
   });
 }
+
+/** 셰이더를 브라우저가 따로 만들게 하고(compileAsync), 그동안 busy로 그리기를 쉬게 한다.
+ *  처음 그릴 때 한꺼번에 만들면 화면이 1~2초 멈춘다 ('3D로 만드는 중' 화면이 버벅였다). maxMs가 지나면 그냥 그린다 */
+export function shaderGate(maxMs = 3000) {
+  let n = 0;
+  return {
+    get busy() { return n > 0; },
+    prepare(renderer, scene, camera) {
+      if (!renderer?.compileAsync) return Promise.resolve();
+      n += 1;
+      let job, timer;
+      try { job = Promise.resolve(renderer.compileAsync(scene, camera, scene)).catch(() => {}); } catch { job = Promise.resolve(); }
+      return Promise.race([job, new Promise((r) => (timer = setTimeout(r, maxMs)))]).then(() => { clearTimeout(timer); n -= 1; });
+    },
+  };
+}

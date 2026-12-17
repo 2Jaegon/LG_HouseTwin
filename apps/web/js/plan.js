@@ -1,6 +1,6 @@
 // 평면도 (SVG). 평면 좌표 (x, y) = 3D (x, z), 단위 m
 import { esc, OBJ, PURPOSE } from "./core.js";
-import { labelAt } from "./areas.js";
+import { labelAt, zoneRings } from "./areas.js";
 import { furnitureSymbol, hasSymbol, roomOutline } from "./symbols.js";
 import { lookOf } from "./furncolors.js";
 import { doorHang, isSliding, replacedOpenings, slidePanels } from "./walk.js";
@@ -8,7 +8,7 @@ import { isMainWall, roomNames, wallLength, wallNames, wallTitle } from "./walln
 
 const inPoly = ([x, y], poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [ax, ay] = poly[i], [bx, by] = poly[j]; if ((ay > y) !== (by > y) && x < ax + ((y - ay) * (bx - ax)) / (by - ay)) c = !c; } return c; };
 const WALL_MIN_PX = 5;   // 멀리서 봐도 벽이 이보다 가늘어지지 않게
-const symbolAt = (kind, x, y, deg, w, d, extra = "") => `<g class="sym${extra}" transform="translate(${x} ${y}) rotate(${deg})">${furnitureSymbol(kind, w, d)}</g>`;
+const symbolAt = (kind, x, y, deg, w, d, extra = "", options) => `<g class="sym${extra}" transform="translate(${x} ${y}) rotate(${deg})">${furnitureSymbol(kind, w, d, options)}</g>`;
 // 평면도 글자: 좌표가 m라 글자 크기가 1보다 작으면 Chrome이 자간을 크게 틀려 글자가 겹친다.
 // TEXT_UP배 크게 쓰고 scale로 줄인다 (보이는 크기·자리는 같다). size = 보이는 글자 크기 (m)
 const TEXT_UP = 1000;
@@ -27,6 +27,17 @@ const textW = (text, size) => [...text].reduce((a, c) => a + (KO.test(c) ? 1 : C
  *  opts.labelText(text, kind): 이 그림의 자동 방·벽 이름만 바꾼다. 원본·벽 치수와 다른 화면에는 영향 없음.
  *  돌렸을 때는 집 좌표로 그리는 것들이 <g id="planLayer"> 안에 있다. 뒤에 덧그릴 것은 반환한 layer에 넣는다 */
 export function planView(svg, room, opts = {}) {
+  const hidden = new Set(opts.hidden || []);
+  const removedBuiltins = room.objects.filter(o => o.plan_builtin && hidden.has(o.object_id));
+  if (removedBuiltins.length && room.labels?.length) {
+    // 도면의 수납칸 이름은 원본에 남기고, 지운 가구 자리의 이름만 이 화면에서 뺀다.
+    const labels = room.labels.filter(l => !removedBuiltins.some(o => {
+      if (l.text.replace(/\s/g, '') !== o.plan_builtin.label.replace(/\s/g, '')) return false;
+      const dx = l.at[0] - o.position[0], dz = l.at[1] - o.position[2], c = Math.cos(o.yaw_rad), s = Math.sin(o.yaw_rad);
+      return Math.abs(dx * c + dz * s) <= o.bbox_m.w / 2 + .02 && Math.abs(-dx * s + dz * c) <= o.bbox_m.d / 2 + .02;
+    }));
+    room = { ...room, labels };
+  }
   const deg = opts.viewDeg || 0, rad = (deg * Math.PI) / 180, cs = Math.cos(rad), sn = Math.sin(rad);
   const V = deg ? ([x, y]) => [cs * x - sn * y, sn * x + cs * y] : (p) => p; // 집 → 화면
   const W = deg ? ([x, y]) => [cs * x + sn * y, -sn * x + cs * y] : (p) => p; // 화면 → 집
@@ -58,22 +69,25 @@ export function planView(svg, room, opts = {}) {
   for (const z of opts.zones || []) {
     const cls = z.purpose in PURPOSE ? z.purpose : "other";
     const c = labelAt(z.polygon_m);
-    html += `<polygon class="zone ${cls}" data-zone="${esc(z.zone_id)}" points="${z.polygon_m.map((p) => p.join(",")).join(" ")}" style="stroke-width:${sw(2)}px"/>`;
+    const rings = zoneRings(z.polygon_m); // 구멍 있는 영역: 다리 줄 없이 바깥·구멍 테두리만
+    html += rings.length === 1 && rings[0] === z.polygon_m
+      ? `<polygon class="zone ${cls}" data-zone="${esc(z.zone_id)}" points="${z.polygon_m.map((p) => p.join(",")).join(" ")}" style="stroke-width:${sw(2)}px"/>`
+      : `<path class="zone ${cls}" data-zone="${esc(z.zone_id)}" fill-rule="evenodd" d="${rings.map((r) => `M${r.map((p) => p.join(",")).join(" ")}Z`).join(" ")}" style="stroke-width:${sw(2)}px"/>`;
     const name = z.name || PURPOSE[z.purpose] || z.purpose;
     zoneText += T(c[0], c[1], sw(13), esc(name), `text-anchor="middle"`, `font-weight:700;pointer-events:none;stroke:#fff;paint-order:stroke;stroke-width:${sw(13) * 250}px`); // 가구 그림에 가리지 않게 맨 위에 (흰 테두리)
     wrote(c[0], c[1], sw(13), name, sw(13) * 0.35); // 글자 밑줄이 c에 온다: 상자는 그 위
     zoneNames.push(busy[busy.length - 1]);
   }
   html += `<g id="overlay">${opts.overlay || ""}</g>`;
-  const hidden = new Set(opts.hidden || []);
   for (const o of room.objects) {
+    if (o.plan_builtin && hidden.has(o.object_id)) continue;
     const [x, , zz] = o.position;
     const deg = (o.yaw_rad * 180) / Math.PI;
     const picked = opts.selectedObj === o.object_id || (opts.selectedMany || []).includes(o.object_id); // 여러 개 고른 스캔 가구도
     const cls = `obj${hidden.has(o.object_id) ? " gone" : ""}${picked ? " sel" : ""}`;
     const kind = lookOf(o.category, o.bbox_m.h), drawn = hasSymbol(kind) && !hidden.has(o.object_id);
     html += `<rect class="${cls}${drawn ? " has-sym" : ""}" data-obj="${esc(o.object_id)}" x="${x - o.bbox_m.w / 2}" y="${zz - o.bbox_m.d / 2}" width="${o.bbox_m.w}" height="${o.bbox_m.d}" transform="rotate(${deg} ${x} ${zz})" stroke-width="${sw(1)}"/>`;
-    if (drawn) html += symbolAt(kind, x, zz, deg, o.bbox_m.w, o.bbox_m.d, picked ? " sel" : "");
+    if (drawn) html += symbolAt(kind, x, zz, deg, o.bbox_m.w, o.bbox_m.d, picked ? " sel" : "", o.plan_builtin ? { doorCount: o.plan_builtin.door_count } : undefined);
     else if (!hidden.has(o.object_id)) {
       const name = OBJ[o.category] || o.category;
       html += T(x, zz, sw(10), esc(name), `text-anchor="middle" dominant-baseline="middle" fill="#6b6f76"`, "pointer-events:none");

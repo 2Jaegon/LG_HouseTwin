@@ -2,14 +2,15 @@
 // 밑에 올린 도면을 깔아 견줘 본다. 계산(고르기·스냅·되돌리기)은 walledit.js, 저장은 PUT /api/projects/{pid}/walls.
 // 확장(벽 옮기기·높이·이 벽에 창·창 종류)은 편집기와 같은 서버 API를 바로 부른다. 그 전에 고친 것을 먼저 저장한다.
 import { api, apiUrl, esc, toast } from "./core.js";
-import { snapPoint, createEdit, viewBox, zoomBox, hitWall, openingEnds, openingSymbol } from "./walledit.js";
-import { pullDistance, snapMove, sashDistance, movedSeg, moveNote, mergedText, fitMove, WIN_STYLES, WIN_PRESETS, wallTopMm, presetMm, presetTitle } from "./wallmove.js";
+import { snapPoint, createEdit, viewBox, zoomBox, hitWall, pickWall, openingEnds, openingSymbol } from "./walledit.js";
+import { askRemove, removeItems } from "./rmchoice.js";
+import { pullDistance, snapMove, sashDistance, movedSeg, moveNote, mergedText, fitMove, setOutline, WIN_STYLES, WIN_PRESETS, wallTopMm, presetMm, presetTitle } from "./wallmove.js";
 
 const TAP_PX = 8;    // 이보다 많이 움직이면 누르기가 아니라 끌기
 const REACH_PX = 16; // 손가락·마우스가 벽에 닿았다고 보는 거리 (화면 px)
 const LOW_M = 1.8;   // 이보다 낮으면 난간·턱
 const HINT = {
-  erase: "뺄 벽을 누르세요. 문·창 자리를 눌러도 그 벽이 빠져요. 뺀 벽을 다시 누르면 살아나요.",
+  erase: "뺄 벽을 누르세요. 문·창이 달린 벽은 벽과 문·창 중 지울 것을 골라요. 뺀 벽을 다시 누르면 살아나요.",
   draw: "벽이 시작하는 곳과 끝나는 곳을 차례로 누르세요. 벽 끝과 직각에 맞춰 붙어요.",
   second: "끝나는 곳을 누르세요. 그만두려면 Esc를 누르거나 시작점을 다시 누르세요.",
   door: "문을 넣을 벽 자리를 누르세요 (폭 900 mm). 원래 문·창 자리에 넣으면 새 문으로 바뀌어요. 크기는 3D에서 바꿀 수 있어요.",
@@ -44,6 +45,7 @@ export async function openWallCheck({ pid, token, again = false }) {
 }
 
 function mount(pid, token, data, resolve, again) {
+  setOutline(data.outline); // 확장은 집의 처음 바깥 테두리까지만 (서버 move_wall과 같다)
   let edit = createEdit(data.walls);
   // 읽힌 문·창 (id가 없는 예전 서버는 빼기만 못 한다)
   let read = data.openings.map((o) => ({ ...o, wall: o.wall_id }));
@@ -53,7 +55,7 @@ function mount(pid, token, data, resolve, again) {
   const headers = token ? { "x-share-token": token } : {};
   const deg = data.turn_deg || 0;
   const home = viewBox(data.walls, deg);
-  let view = [...home], mode = "erase", from = null, hover = null, saving = false;
+  let view = [...home], mode = "erase", from = null, hover = null, saving = false, hot = null; // hot: 마우스가 가리킨, 누르면 고를 벽
 
   const el = document.createElement("section");
   el.className = "wc";
@@ -97,12 +99,25 @@ function mount(pid, token, data, resolve, again) {
   // 글자는 크게 쓰고 줄인다 (SVG 글자 크기를 m로 주면 Chrome이 잘못 잰다). 도면을 돌려 보여도 글자는 바로 선다
   const text = (at, str, cls, size) => `<text class="${cls}" transform="translate(${at[0]} ${at[1]}) rotate(${-deg}) scale(${size / 100})" font-size="100" text-anchor="middle" dominant-baseline="middle">${esc(str)}</text>`;
 
+  // 집 가운데: 문이 열리는 쪽을 모를 때 이쪽으로 (그린 문짝과 누르는 자리가 같게)
+  const centreOf = () => {
+    const all = [...data.walls, ...edit.added()], xs = all.flatMap((w) => [w.start[0], w.end[0]]), ys = all.flatMap((w) => [w.start[1], w.end[1]]);
+    return [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2];
+  };
+  // 벽을 고르는 곳(제거하기·확장): 그려진 문짝·여는 호를 눌러도 그 문이 달린 벽 (지예 12-16: 옆 벽이 빠지거나 아무 일 없었다)
+  const shownOps = () => {
+    const up = new Set(edit.standing().map((w) => w.id));
+    return [...read.filter((o) => !edit.gone.has(o.id)), ...edit.openings()].filter((o) => up.has(o.wall));
+  };
+  const wallAt = (p, walls, tol) => pickWall(p, walls, tol, { ops: shownOps(), centre: centreOf() });
+  const pickable = () => (mode === "expand" ? edit.standing() : [...edit.added(), ...data.walls]);
+
   const drawWalls = () => {
     const all = [...data.walls, ...edit.added()];
     $("wcWalls").innerHTML = all.map((w) => {
       const gone = edit.removed.has(w.id), isNew = w.id.startsWith("new");
       const cls = (gone ? "wc-wall gone" : isNew ? "wc-wall new" : (w.height_m ?? 2.4) < LOW_M ? "wc-wall low" : "wc-wall")
-        + (sel?.kind === "wall" && sel.id === w.id ? " sel" : "");
+        + (sel?.kind === "wall" && sel.id === w.id ? " sel" : "") + (hot === w.id ? " hot" : "");
       const label = `${isNew ? "새로 그린 벽" : "벽"} ${mmText(w.start, w.end)}. ${gone ? "지움. 누르면 살리기" : "누르면 지우기"}`;
       return line(w.start, w.end, cls, gone ? 0.05 : Math.max(w.thickness_m || 0.1, 0.07),
         ` data-wall="${esc(w.id)}" tabindex="0" role="button" aria-label="${esc(label)}"`);
@@ -116,11 +131,10 @@ function mount(pid, token, data, resolve, again) {
       const label = `${name} ${Math.round(o.width_m * 1000).toLocaleString("ko-KR")} mm`;
       const on = sel?.kind === "opening" && sel.id === o.id ? " sel" : "";
       // 문은 문짝·호, 창은 유리 선도 (지예 12-15: 벽을 비운 빈칸뿐이라 문·창이 안 보였다). 뺀 것은 빈칸만
-      return line(a, b, `wc-op ${o.type}${cls}${on}`, (w.thickness_m || 0.1) * 0.7, ` role="img" aria-label="${esc(label)}"`)
+      return line(a, b, `wc-op ${o.type}${cls}${on}`, (w.thickness_m || 0.1) * 0.7, ` data-op="${esc(o.id)}" role="img" aria-label="${esc(label)}"`)
         + (cls.includes("gone") ? "" : openingSymbol(o, w, centre));
     };
-    const xs = all.flatMap((w) => [w.start[0], w.end[0]]), ys = all.flatMap((w) => [w.start[1], w.end[1]]);
-    const centre = [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2];
+    const centre = centreOf();
     $("wcOpenings").innerHTML = [...read.map((o) => mark(o, edit.gone.has(o.id) ? " gone" : "")),
       ...edit.openings().map((o) => mark(o, " new"))].join("");
   };
@@ -168,6 +182,7 @@ function mount(pid, token, data, resolve, again) {
   const selOpening = () => (sel?.kind === "opening" ? read.find((o) => o.id === sel.id) : null);
   const reload = async () => {
     data = await api(`/api/projects/${pid}/walls/check`);
+    setOutline(data.outline);
     edit = createEdit(data.walls);
     read = data.openings.map((o) => ({ ...o, wall: o.wall_id }));
     if (sel?.kind === "wall" && !data.walls.some((w) => w.id === sel.id)) sel = null;
@@ -315,7 +330,7 @@ function mount(pid, token, data, resolve, again) {
   };
   // 벽을 고르는 곳: 문·창 자리를 눌러도 그 벽 (문·창은 창·문 모드에서 고친다, 지예 12-16)
   const pickExpand = (p, tol) => {
-    const w = hitWall(p, edit.standing(), tol);
+    const w = wallAt(p, edit.standing(), tol);
     sel = w ? { kind: "wall", id: w.id } : null;
     mv = { d: 0, stop: null };
     render();
@@ -324,7 +339,7 @@ function mount(pid, token, data, resolve, again) {
   const toggle = (id) => { edit.toggle(id); render(); };
   const undo = () => { if (saving || busy) return; if (edit.canUndo()) { edit.undo(); from = null; render(); } else undoServer(); };
   const setMode = (m) => {
-    mode = m; from = null; hover = null;
+    mode = m; from = null; hover = null; hot = null;
     if (m !== "expand") { sel = null; mv = { d: 0, stop: null }; }
     render();
     if (m === "expand" && edit.dirty()) serverDo(async () => null); // 확장은 서버 벽 id로 일한다: 그린 벽부터 저장
@@ -333,9 +348,17 @@ function mount(pid, token, data, resolve, again) {
     if (saving) return;
     const p = toPlan(e), tol = REACH_PX / scale();
     if (mode === "expand") { pickExpand(p, tol); return; }
-    if (mode === "erase") { // 문·창 자리를 눌러도 그 벽을 뺀다 (벽의 문·창도 같이)
-      const w = hitWall(p, [...edit.added(), ...data.walls], tol);
-      if (w) toggle(w.id);
+    if (mode === "erase") { // 문·창이 달린 벽은 어디를 눌러도 벽 / 창 1 / 문 1 … 중 지울 것을 고른다 (지예 12-16). 벽을 빼면 문·창도 같이
+      const w = wallAt(p, pickable(), tol);
+      if (!w) return;
+      const ops = shownOps().filter((o) => o.wall === w.id);
+      if (!ops.length) { toggle(w.id); return; } // 문·창 없는 벽, 뺀 벽 살리기
+      const markOp = (id) => document.querySelectorAll("#wcOpenings .wc-op").forEach((l) => l.classList.toggle("hot", l.dataset.op === id));
+      markHot(w.id);
+      askRemove({ x: e.clientX, y: e.clientY, items: removeItems(ops), onHover: markOp }).then((k) => {
+        if (k === "wall") toggle(w.id);
+        else if (k) { edit.toggleOpening(k); render(); }
+      });
       return;
     }
     if (PUT[mode]) {
@@ -391,8 +414,16 @@ function mount(pid, token, data, resolve, again) {
       }
       return;
     }
+    if (mode === "erase" || mode === "expand") markHot(wallAt(toPlan(e), pickable(), REACH_PX / scale())?.id || null);
     if (mode === "draw" && !saving) { hover = snapPoint(toPlan(e), edit.standing(), { from, tol: Math.max(REACH_PX / scale(), 0.2) }); drawDraft(); }
   });
+  // 누르면 고를 벽을 미리 칠한다 (문짝·호 위에서도 그 벽). 다시 그리지 않고 class만
+  const markHot = (id) => {
+    if (id === hot) return;
+    for (const x of [hot, id]) if (x) el.querySelector(`[data-wall="${CSS.escape(x)}"]`)?.classList.toggle("hot", x === id);
+    hot = id;
+  };
+  svg.addEventListener("pointerleave", () => markHot(null));
   const lift = (e, tapped) => {
     touches.delete(e.pointerId);
     if (wallDrag) { const g = wallDrag; wallDrag = null; if (g.moved && tapped) moveBy(mv.d); else if (!g.moved) { mv = { d: 0, stop: null }; showMove(); } return; }

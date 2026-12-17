@@ -60,6 +60,27 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
   check("두 번째 방도 따로 칠해진다", Object.keys(st.room_finishes || {}).length === 2);
   await shot("3-two-rooms.png");
 
+  // 방을 전부 같은 벽지로 칠하면 벽·보가 남김없이 그 색이다 (붙박이장 띠·발코니 바깥 띠·덕트 벽도. 지예 12-16)
+  const ids = await page.locator("#decorLib [data-room]").evaluateAll((els) => els.map((e) => e.dataset.room).filter(Boolean));
+  for (const rid of ids) {
+    await page.click(`#decorLib [data-room="${rid}"]`);
+    await page.locator('#decorLib .fin-sws').first().locator(".fin-sw").nth(24).click();
+    await page.waitForTimeout(1500);
+  }
+  await page.waitForTimeout(6000);
+  const tones = await page.evaluate(() => {
+    const out = {};
+    const v = document.getElementById("viewer").viewer;
+    (v._scene || v.scene)?.traverse?.((o) => {
+      if (!o.isMesh || !["wall", "beam"].includes(o.userData?.kind)) return;
+      const ms = Array.isArray(o.material) ? o.material : [o.material], used = o.geometry.groups?.length && Array.isArray(o.material) ? o.geometry.groups.map((g) => g.materialIndex) : [0];
+      for (const i of used) (out[ms[i].color.getHexString()] ||= []).push(o.name);
+    });
+    return out;
+  });
+  check("방을 다 칠하면 벽·보가 모두 그 색", Object.keys(tones).length === 1, Object.entries(tones).map(([k, v]) => `${k}: ${[...new Set(v)].slice(0, 6).join(",")}`).join(" / "));
+  await shot("4-all-rooms.png");
+
   // 집 전체로 칠하면 방마다 칠한 것은 지워진다
   await page.click('#decorLib [data-room=""]');
   await page.locator('#decorLib .fin-sws').first().locator(".fin-sw").nth(2).click();

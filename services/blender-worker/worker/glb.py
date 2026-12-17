@@ -18,6 +18,7 @@ from recommender.cabinet import palette
 
 from .outline import floor_outline
 from .cabinet_parts import cabinet_layout, counter_holes
+from .plan_builtin_parts import builtin_parts
 from .wall_gaps import corner_fill, slabs_of_walls
 
 DEFAULT_COLORS = {
@@ -113,9 +114,12 @@ def boxes_for_room(room: Room, state: dict | None = None) -> list[dict]:
                       **({"extras": extras} if (extras := _door_extras(o, L, room.openings)) else {})})
     basins = set(state.get("bath_sinks") or ())  # 욕실 개수대는 세면대 모양으로 (worker/rooms.py bath_sinks)
     for ob in room.objects:
+        builtin = getattr(ob, "plan_builtin", None)
         boxes.append({"name": ob.object_id, "kind": "object", "center": list(ob.position),
                       "size": [ob.bbox_m.w, ob.bbox_m.h, ob.bbox_m.d], "yaw": ob.yaw_rad, "color": colors["object"],
-                      "category": "basin" if ob.object_id in basins else ob.category})
+                      "category": "basin" if ob.object_id in basins else ob.category,
+                      **({"extras": {"plan_builtin": builtin.model_dump(),
+                                     "builtin_parts": builtin_parts((ob.bbox_m.w, ob.bbox_m.h, ob.bbox_m.d), builtin.door_count)}} if builtin else {})})
     for pl in state.get("placements") or []:
         w_, h_, d_ = pl["size_m"]
         body = cabinet_layout(pl["cab"]) if pl.get("cab") else None

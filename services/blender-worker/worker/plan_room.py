@@ -93,12 +93,25 @@ class PlanSymbol(BaseModel):
     y2: float
 
 
+class PlanBuiltinCandidate(BaseModel):
+    """도면에 적힌 붙박이장과 그려진 근거. 벽과 같은 mm 좌표이며 없는 근거는 비운다."""
+    label: str = "붙박이장"
+    outline_mm: list[tuple[float, float]] = Field(default_factory=list, description="장 자체 외곽 네 꼭짓점, mm. 글자만 있으면 빈 목록")
+    frontline_mm: list[tuple[float, float]] = Field(default_factory=list, description="장 문 전면선 양 끝점, mm. 확인되지 않으면 빈 목록")
+    anchor_mm: tuple[float, float] | None = None
+    height_mm: float | None = Field(default=None, description="도면에 높이로 명시된 숫자만. 없으면 null")
+    door_count: int | None = Field(default=None, description="그려진 문짝 수만. 없으면 null")
+    low: bool = Field(default=False, description="낮은 장이라고 도면에 명시된 경우만 true")
+    evidence: list[str] = Field(default_factory=list)
+
+
 class PlanRead(BaseModel):
     readable: bool
     reason: str = ""
     scale_from: Literal["dimensions", "door_width", "none"]
     walls: list[PlanWall] = Field(default_factory=list)
     openings: list[PlanOpening] = Field(default_factory=list)
+    builtins: list[PlanBuiltinCandidate] = Field(default_factory=list)
     # 치수선마다 눈금 자리와 적힌 숫자. 있으면 벽 좌표를 이 숫자에 맞춘다 (worker/plan_dims.py)
     dims: list[DimChain] = Field(default_factory=list)
     # 그림 픽셀과 치수 숫자로 코드가 이미 맞춘 좌표다 (worker/plan_vector.py). 곧게 펴기·모으기를 하지 않는다.
@@ -186,6 +199,8 @@ def _fit_dims(plan: PlanRead, walls: list[PlanWall]) -> tuple[list[PlanWall], li
 
 
 def room_from_plan(plan: PlanRead) -> Room:
+    from worker.plan_builtins import attach_builtins, is_builtin_label
+
     if not plan.readable:
         raise ValueError(plan.reason or "도면을 읽지 못했어요")
     if plan.scale_from == "none":
@@ -195,6 +210,18 @@ def room_from_plan(plan: PlanRead) -> Room:
     else:
         walls = [_straighten(w) for w in plan.walls]
         walls, plan_openings, fixed_x, fixed_y = _fit_dims(plan, walls)
+        if plan.dims:
+            # 전체 이미지 AI 좌표도 벽과 같은 원점이다. 벽만 치수에 맞춰 이동하면 장이 옛 원점에 남는다.
+            # 장 외곽은 벽 눈금으로 스냅하지 않고 같은 선형 환산만 한다 (벽 중심선에 붙이면 몸체가 벽을 침범함).
+            kx, ky, _ = plan_knots(plan.dims)
+            fx, fy = fit_axis(kx, snap=False), fit_axis(ky, snap=False)
+            point = lambda p: (fx(p[0]), fy(p[1]))
+            plan = plan.model_copy(update={
+                "builtins": [c.model_copy(update={"outline_mm": [point(p) for p in c.outline_mm],
+                    "frontline_mm": [point(p) for p in c.frontline_mm],
+                    "anchor_mm": point(c.anchor_mm) if c.anchor_mm else None}) for c in plan.builtins],
+                "spaces": [s.model_copy(update={"x_mm": fx(s.x_mm), "y_mm": fy(s.y_mm)}) for s in plan.spaces],
+                "symbols": [s.model_copy(update={"x1": fx(s.x1), "x2": fx(s.x2), "y1": fy(s.y1), "y2": fy(s.y2)}) for s in plan.symbols]})
         sx = _snap([v for w in walls for v in (w.x1, w.x2)], fixed_x)
         sy = _snap([v for w in walls for v in (w.y1, w.y2)], fixed_y)
         walls = [w.model_copy(update={"x1": sx[w.x1], "x2": sx[w.x2], "y1": sy[w.y1], "y2": sy[w.y2]}) for w in walls]
@@ -258,7 +285,9 @@ def room_from_plan(plan: PlanRead) -> Room:
                  for s in plan.symbols if s.kind == k] for k in ("bathtub", "bowl", "closet", "counter", "stove", "sink")}
     fronts = [out[[w.wall_id for w in out].index(o.wall_id)] for o in openings if o.type == "opening"]
     room = Room(source="floorplan_image", walls=out, openings=openings, objects=_closets(boxes["closet"], fronts))
-    room = apply_spaces(room, plan.spaces, x0, y0)
+    # 장 이름은 방 이름이 아니다. 글자만 읽은 후보가 침실 전체를 수납칸으로 바꾸지 않게 한다.
+    spaces = [s.model_copy(update={"names": [n for n in s.names if not is_builtin_label(n)]}) for s in plan.spaces]
+    room = apply_spaces(room, spaces, x0, y0)
     # 붙박이장 칸 이름은 '붙박이장'. 거기 적힌 다른 이름은 칸을 잘못 읽은 것 (집도면: 침실 옆 서랍장 띠를 '발코니'로).
     # 이름이 있어야 계단실 옆 이름 없는 칸(공용 로비)으로 빠지지 않는다
     if boxes["closet"]:
@@ -266,7 +295,8 @@ def room_from_plan(plan: PlanRead) -> Room:
         shut = {}
         for b in boxes["closet"]:
             at = (round((b[0] + b[2]) / 2, 3), round((b[1] + b[3]) / 2, 3))
-            if (c := cell_at(cells, at)) is not None:
+            # 실제로 닫힌 얕은 수납칸을 채우는 기호만 칸 이름으로 쓴다. 침실 안 작은 장으로 침실 전체를 숨기지 않는다.
+            if (c := cell_at(cells, at)) is not None and (b[2] - b[0]) * (b[3] - b[1]) >= c["area_m2"] * 0.5:
                 shut.setdefault(id(c), at)
         labels = [l for l in room.labels if id(cell_at(cells, l.at)) not in shut]
         room = room.model_copy(update={"labels": labels + [RoomLabel(text=CLOSET_NAME, at=at) for at in shut.values()]})
@@ -284,13 +314,14 @@ def room_from_plan(plan: PlanRead) -> Room:
     room = rejoin(room, [p for w in split.walls if w.wall_id not in left for p in (w.start, w.end)])
     # 문으로 갈 길이 없는 방 앞의 '창'은 문 (문 두 짝을 창 기호처럼 그린 도면)
     room = open_sealed_rooms(room, two_leaf=two_leaf)
-    # 붙박이장 수납장은 문 두 짝마다 한 칸 (수납장 모델이 문 두 짝이라 한 덩이면 3.4 m에 문 두 짝이 된다)
-    room = _closet_units(room, leaves)
+    # 한 장은 독립 객체 하나. 문짝 수는 plan_builtin에 보존해 모델이 여러 문짝을 그린다.
+    room = _closet_units(room, {})
     # 주방: 도면에 그린 상판은 하부장 줄로, 그 안 가스레인지·개수대는 쿡탑·싱크대로
     counters = [clip_box(b, room.walls) for b in boxes["counter"]]  # 하부장 줄은 벽 면에서 벽 면까지 (그림 띠에는 벽 두께가 섞여 있다)
     room = room.model_copy(update={"objects": room.objects + _kitchen(counters, boxes["stove"], boxes["sink"], room.walls)})
     # 욕실 설비: 도면 기호가 있으면 그 자리에, 없으면 기본 설비 (변기·세면대, 넉넉하면 욕조)
-    return bath_fixtures(room, [(k, *b) for k in ("bathtub", "bowl") for b in boxes[k]])
+    room = bath_fixtures(room, [(k, *b) for k in ("bathtub", "bowl") for b in boxes[k]])
+    return attach_builtins(room, plan, x0, y0, leaves)
 
 
 CLOSET_REACH_M = 1.5  # 붙박이장 문 자리에서 이 안에 가운데가 있는 수납장이 그 문의 수납장

@@ -7,6 +7,8 @@ import { CATEGORY, esc } from "./core.js";
 import { openEdit, editPolygon, wireEditor } from "./kitchenarea.js";
 import { addSku, applyHouseholdContext, dropSku, findPlan, flowHtml, invalidateFlow, locationReady, newFlow, planReady, planRequest, productStatus, replaceAppliances, samePlanRequest, setDining, setFurniturePreferences, setIsland, setIslandShapes, setReference, setScope, setSite, setWall, setWallRange, setZone, toggleClear, toggleWall } from "./planflow.js";
 import { capturePanelState, restorePanelState } from "./panelstate.js";
+import { hauniPanes } from "./hdpanes.js";
+import { revealPane } from "./panetabs.js";
 import { mergeApplianceSeeds } from "./applianceentry.js";
 import { applyPatch, applyCatalogResponse, adoptCatalogComparison, designAppsHtml, designPanelHtml, designPrefsHtml, designSummary, displayedDesignSkus, draftOf, existingAppliances, restoreDraft, setExisting, touch, selectDesignZone, designZoneAt, designRegionToken, chooseApplianceMode, addDesignSku } from "./designdraft.js";
 import { loadRecommendations, recommendationKey } from "./kitchenrecommendations.js";
@@ -758,8 +760,11 @@ export function openRunEditor(mount, ctx, start = {}) {
   };
   const focusAppliances = () => {
     const fs=st.flow,zone=fs?.zone?.zone_id,epoch=fs?.regionEpoch;
-    const focus=()=>{if(st.flow!==fs||closed||fs?.zone?.zone_id!==zone||fs?.regionEpoch!==epoch)return;
-      (mount.querySelector('[data-hd-top]')||mount.querySelector('[data-hd-product]')||mount.querySelector('[data-panel-section="appliances"]'))?.scrollIntoView?.({block:'start'});
+    const focus=()=>{
+      if(st.flow!==fs||closed||fs?.zone?.zone_id!==zone||fs?.regionEpoch!==epoch)return;
+      const target=mount.querySelector('[data-hd-top]')||mount.querySelector('[data-hd-product]')||mount.querySelector('[data-panel-section="appliances"]');
+      revealPane(target);
+      target?.scrollIntoView?.({block:'start'});
     };
     if(globalThis.requestAnimationFrame)requestAnimationFrame(focus);else focus();
   };
@@ -861,7 +866,6 @@ export function openRunEditor(mount, ctx, start = {}) {
       changed:()=>{if(st.flow===fs)render();},
     });
     mount.querySelector('[data-pf-recommendations-retry]')?.addEventListener('click',()=>{fs.recommendation_key=null;render();});
-    mount.querySelector('[data-pf-household-edit]')?.addEventListener('click',()=>ctx.editHome?.());
     mount.querySelector(".pfl-style")?.addEventListener("toggle",e=>{fs.styleOpen=e.target.open;});
     wireReferenceGallery(mount,{
       // 고른 사진은 집 스타일이 된다 (하우니도 같은 것을 쓴다). 기본 구성은 스타일을 바꾸지 않는다
@@ -1240,6 +1244,7 @@ export function openRunEditor(mount, ctx, start = {}) {
       </div>`}`;
     if (st.busy||st.writing) mount.querySelectorAll("input, select, button").forEach((el) => { el.disabled = true; });
     wire();
+    if (st.flow?.hauni) hauniPanes(mount, st);
     restorePanelState(mount,panelState);
     if (st.flow?.hauni) hauni?.save?.(draftOf(st.flow));
     ctx.drafted?.();

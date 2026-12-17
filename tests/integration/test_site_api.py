@@ -144,3 +144,42 @@ def test_widening_the_niche_moves_the_fridge_to_its_middle(home):
     x = next(x for x in svc.get_project(pid)["scene_state"]["placements"] if x["placement_id"] == plid)
     assert x["center_xz"] == [pytest.approx(1.5), pytest.approx(-0.24)]
     assert verdict(c, pid, plid)[0] == "fit"
+
+
+# ---- 설치 판정 흐름 (recommender/install_flow.py): 빌트인 룩 냉장고 = 실측 대상 ----
+def flow(c, pid, plid):
+    x = next(x for x in c.get(f"/api/projects/{pid}").json()["scene_state"]["placements"] if x["placement_id"] == plid)
+    return x.get("measure")
+
+
+def test_niche_fridge_is_a_measure_target_held_until_measured(home):
+    c, _, pid, plid = home
+    m = flow(c, pid, plid)
+    assert m == {"need": "built_in", "done": False, "stage": "hold"}  # 1차 판정(모델 치수)이 안 맞아 배치 보류
+
+
+def test_measuring_gives_the_final_verdict(home):
+    c, _, pid, plid = home
+    c.put(f"/api/projects/{pid}/placements/{plid}/site", json={"w_mm": 940})
+    assert flow(c, pid, plid) == {"need": "built_in", "done": True, "stage": "ready"}  # 최종 적합 → 구매 검토
+    c.put(f"/api/projects/{pid}/placements/{plid}/site", json={"w_mm": 905})
+    assert flow(c, pid, plid)["stage"] == "final_hold"  # 잰 자리에도 안 맞음 → 구매 보류
+    c.delete(f"/api/projects/{pid}/placements/{plid}/site")
+    assert flow(c, pid, plid)["done"] is False
+
+
+def test_open_floor_fridge_goes_straight_to_review(home):
+    c, _, pid, _ = home
+    r = c.post(f"/api/projects/{pid}/placements", json={"sku": "DEMO-RF-02", "center_xz": [3.0, 1.5],
+                                                          "yaw_rad": 0, "snap": False})
+    m = flow(c, pid, r.json()["placement"]["placement_id"])
+    assert m["need"] is None and m["done"] is False  # 벽에서 떨어져 잴 자리가 없다: 1차 판정이 그대로 단계
+
+
+def test_site_info_shows_where_to_measure(home):
+    c, _, pid, plid = home
+    s = c.get(f"/api/projects/{pid}/placements/{plid}/site").json()
+    keys = [g["key"] for g in s["guide"]]
+    assert keys == ["w_mm", "h_mm", "d_mm"]  # 벽감이라 셋 다
+    w = s["guide"][0]
+    assert 1.0 < w["xz"][0] < 2.0 and -0.7 < w["xz"][1] < 0  # 벽감 안 폭 자리

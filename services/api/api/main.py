@@ -703,7 +703,8 @@ def get_version(pid: str, s: Service = S):
 
 @app.get("/api/projects/{pid}/room")
 def get_room(pid: str, s: Service = S):
-    room = s.get_room(pid).model_dump()
+    got = s.get_room(pid)
+    room = {**got.model_dump(), "outline": s.wall_outline(pid, got)}  # 웹 벽 옮기기 범위가 서버와 같은 테두리에서 멈추게
     # 붙박이장 앞면은 문·트인 곳이 아니다: 웹은 이 목록으로 벽 고치기·문 달기·걸어 보기를 하니 뺀다 (3D 벽 구멍은 glb에 그대로)
     room["openings"] = [o for o in room["openings"] if not o.get("closet")]
     return room
@@ -1189,6 +1190,7 @@ class CabinetIn(BaseModel):
     parts: Optional[CabParts] = None
     finish: Optional[CabFinish] = None
     glass: Optional[Literal["clear", "bronze", "smoke", "ribbed"]] = None
+    snap: bool = Field(True, description="false면 center_xz 그대로 (화면에서 벽에 붙여 둔 자리)")
 
 
 class CabinetPatch(BaseModel):
@@ -1200,6 +1202,7 @@ class CabinetPatch(BaseModel):
     finish: Optional[CabFinish] = None
     glass: Optional[Literal["clear", "bronze", "smoke", "ribbed"]] = None
     base_mm: Optional[Mm] = None
+    center_xz: Optional[tuple[float, float]] = Field(None, description="3D에서 장 끝을 끌어 늘일 때 새 가운데 (m). 잡지 않은 끝은 그대로")
 
 
 class CabApplianceIn(BaseModel):
@@ -1231,13 +1234,24 @@ def cabinet_kinds(s: Service = S):
 def add_cabinet(pid: str, body: CabinetIn, s: Service = S):
     measured = body.measured_mm.model_dump() if body.measured_mm else None
     return s.add_cabinet(pid, body.kind, body.mode, body.sku, body.center_xz, body.yaw_rad, _clean(body.outer_mm), measured,
-                         _clean(body.parts), _clean(body.finish), body.glass)
+                         _clean(body.parts), _clean(body.finish), body.glass, snap=body.snap)
+
+
+class CabBesideIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    kind: CabKind
+    side: Literal[-1, 1] = Field(1, description="붙일 쪽: 1 오른쪽, -1 왼쪽 (장 정면에서 볼 때)")
+
+
+@app.post("/api/projects/{pid}/cabinets/{plid}/beside")
+def cabinet_beside(pid: str, plid: str, body: CabBesideIn, s: Service = S):
+    return s.add_cabinet_beside(pid, plid, body.kind, body.side)
 
 
 @app.patch("/api/projects/{pid}/cabinets/{plid}")
 def patch_cabinet(pid: str, plid: str, body: CabinetPatch, s: Service = S):
     patch = {"mode": body.mode, "outer_mm": _clean(body.outer_mm), "parts": _clean(body.parts), "finish": _clean(body.finish),
-             "glass": body.glass, "base_mm": body.base_mm,
+             "glass": body.glass, "base_mm": body.base_mm, "center_xz": list(body.center_xz) if body.center_xz else None,
              "measured_mm": body.measured_mm.model_dump(exclude_unset=True) if body.measured_mm else None}
     return s.set_cabinet(pid, plid, patch)
 
@@ -1411,6 +1425,12 @@ def _run_spec(body: RunIn) -> dict:
 @app.get("/api/cabinet/presets")
 def cabinet_presets(s: Service = S):
     return s.cabinet_presets()
+
+
+# 고른 가전에 맞춘 새 장 크기 (놓기 전 미리보기가 놓은 뒤와 같은 크기가 되게)
+@app.get("/api/cabinet/fit")
+def cabinet_fit(kind: str, sku: str, s: Service = S):
+    return s.cabinet_fit_size(kind, sku)
 
 
 class RunSetIn(BaseModel):
@@ -1884,6 +1904,10 @@ class WallOpeningAddIn(BaseModel):
     sill_m: Optional[float] = Field(None, ge=0, le=4)
     offset_m: Optional[float] = Field(None, ge=0, le=100)
     style: Optional[WindowStyle] = None
+    # 붙여넣은 문: 원래 문처럼 열리게 (여는 방식·경첩·여는 쪽)
+    operation: Optional[Literal["swing", "sliding"]] = None
+    hinge: Optional[Literal["start", "end", "both"]] = None
+    swing: Optional[Literal["left", "right"]] = None
 
 
 @app.post("/api/projects/{pid}/walls/{wid}/move")
@@ -1899,7 +1923,8 @@ async def wall_height(pid: str, wid: str, body: WallHeightIn, s: Service = S):
 
 @app.post("/api/projects/{pid}/walls/{wid}/openings")
 async def add_wall_opening(pid: str, wid: str, body: WallOpeningAddIn, s: Service = S):
-    return await run_in_threadpool(s.add_wall_opening, pid, wid, body.type, body.width_m, body.height_m, body.sill_m, body.style, body.offset_m)
+    return await run_in_threadpool(s.add_wall_opening, pid, wid, body.type, body.width_m, body.height_m, body.sill_m, body.style, body.offset_m,
+                                   body.operation, body.hinge, body.swing)
 
 
 @app.post("/api/projects/{pid}/walls/undo")
@@ -2152,8 +2177,9 @@ def kitchen_apply(pid: str, cid: str, body: KitchenLayoutIn, s: Service = S):
 
 
 @app.delete("/api/projects/{pid}/placements/{plid}")
-def delete_placement(pid: str, plid: str, s: Service = S):
-    return s.delete_placement(pid, plid)
+def delete_placement(pid: str, plid: str, keep_inside: bool = False, s: Service = S):
+    # keep_inside: 맞춤장만 지우고 안에 넣은 가전은 그 자리에 남긴다
+    return s.delete_placement(pid, plid, keep_inside=keep_inside)
 
 
 @app.put("/api/projects/{pid}/site")
@@ -2698,9 +2724,12 @@ def catalog_benefits(s: Service = S):
 def catalog(category: Optional[str] = None, zone: Optional[str] = None, q: Optional[str] = None, s: Service = S):
     from core.catalog_query import category_metadata
     metadata = {row["id"]: row for row in category_metadata(s.catalog.products)}
+    place = s.place_clearances()  # 벽에 붙이는 여유와 공식 판정 데이터는 구분한다.
     return [{**p.model_dump(), "category_label": metadata.get(p.category, {}).get("label", p.category),
              "category_aliases": metadata.get(p.category, {}).get("aliases", []),
-             "benefit": s.benefit(p.sku, p.price_krw)} for p in s.catalog.search(category, zone, q, global_model_query=bool(q))]
+             "benefit": s.benefit(p.sku, p.price_krw),
+             **({"place_clearance_mm": place[p.sku]} if p.sku in place else {})}
+            for p in s.catalog.search(category, zone, q, global_model_query=bool(q))]
 
 
 SAMPLES = {"synthetic_room.usdz", "apt_living_kitchen.usdz", "studio_living.usdz", "ugscan_2026-11-18.usdz"}

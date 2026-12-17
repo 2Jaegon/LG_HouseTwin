@@ -154,6 +154,67 @@ def find_rooms(walls, tol: float = TOL):
     return rooms, sides
 
 
+NEAR_ROOM_M = 1.0  # 어느 칸에도 안 닿은 벽(닫히지 않은 덕트 상자 등)은 이 거리 안 가장 가까운 방 벽지로 칠한다
+
+
+def _dist_to(p, poly) -> float:
+    if _inside(p, poly):
+        return 0.0
+    best = math.inf
+    for a, b in zip(poly, poly[1:] + poly[:1]):
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        t = max(0.0, min(1.0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / ((dx * dx + dy * dy) or 1)))
+        best = min(best, math.hypot(a[0] + t * dx - p[0], a[1] + t * dy - p[1]))
+    return best
+
+
+def _hosts(cells, sides, walls, keep) -> dict[str, str]:
+    """방으로 안 치는 좁은 칸마다 그 칸을 품을 방: 벽을 사이에 두고 가장 길게 맞댄 방. 좁은 칸끼리 붙어 있으면 건너서 찾는다."""
+    length = {w.wall_id: math.dist(w.start, w.end) for w in walls}
+    touch: dict[tuple[str, str], float] = {}
+    for wid, s in sides.items():
+        for a0, a1, a in s.get("left", []):
+            for b0, b1, b in s.get("right", []):
+                d = (min(a1, b1) - max(a0, b0)) * length.get(wid, 0)
+                if a != b and d > 1e-6:
+                    touch[(a, b)] = touch.get((a, b), 0) + d
+                    touch[(b, a)] = touch.get((b, a), 0) + d
+    hosts = {r: r for r in keep}
+    left = [c["room_id"] for c in cells if c["room_id"] not in keep]
+    while left:
+        got = {}
+        for n in left:
+            near = [(d, hosts[m]) for (x, m), d in touch.items() if x == n and m in hosts]
+            if near:
+                got[n] = max(near)[1]
+        if not got:
+            break
+        hosts.update(got)
+        left = [n for n in left if n not in got]
+    return hosts
+
+
+def paint_sides(cells, sides, walls, keep) -> dict:
+    """벽지 칠할 면 (GET /rooms의 sides). find_rooms의 sides에서 방으로 안 치는 좁은 칸(붙박이장 띠·발코니 바깥 띠·설비 칸, keep 밖)은
+    맞닿은 방 것으로 바꾼다. 양쪽 면 다 어느 칸에도 안 닿은 벽은 NEAR_ROOM_M 안 가장 가까운 방. 방 id는 그대로라 칠해 둔 벽지가 안 풀린다."""
+    hosts = _hosts(cells, sides, walls, keep)
+    rooms = [c for c in cells if c["room_id"] in keep]
+    out = {}
+    for w in walls:
+        s = sides.get(w.wall_id, {})
+        got = {k: _merge([[a, b, hosts[r]] for a, b, r in s.get(k, []) if r in hosts]) for k in ("left", "right")}
+        if not any(s.get(k) for k in ("left", "right")) and rooms:
+            dx, dy = w.end[0] - w.start[0], w.end[1] - w.start[1]
+            L = math.hypot(dx, dy) or 1
+            for side, k in (("left", 1), ("right", -1)):
+                p = ((w.start[0] + w.end[0]) / 2 - k * dy / L * PROBE_M, (w.start[1] + w.end[1]) / 2 + k * dx / L * PROBE_M)
+                d, rid = min((_dist_to(p, r["polygon"]), r["room_id"]) for r in rooms)
+                if d <= NEAR_ROOM_M:
+                    got[side] = [[0.0, 1.0, rid]]
+        out[w.wall_id] = got
+    return out
+
+
 NOOK_SHORT_M = 0.9  # 짧은 쪽이 이보다 좁고
 NOOK_MAX_M2 = 6.0   # 이보다 작은 칸은 방이 아니다 (붙박이장·벽장, 발코니 밖 좁은 바닥 띠)
 NOOK_MIN_M2 = 1.2   # 이보다 작으면 모양과 상관없이 방이 아니다
@@ -233,11 +294,42 @@ def auto_zone_fixes(zones, cells, labels, nooks=(), balcony_ids=()):
 AREA_STEP_M = 0.05  # 영역 경계를 이 간격으로 찾는다
 
 
-def area_sides(walls, areas):
+def _just_inside(p, poly, step=0.15):
+    """p에서 가장 가까운 poly 테두리 점을 지나 poly 안쪽으로 step 들어간 점 (못 찾으면 None)"""
+    best = None
+    for a, b in zip(poly, poly[1:] + poly[:1]):
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        t = max(0.0, min(1.0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / ((dx * dx + dy * dy) or 1)))
+        q = (a[0] + t * dx, a[1] + t * dy)
+        d = math.hypot(q[0] - p[0], q[1] - p[1])
+        if best is None or d < best[0]:
+            best = (d, q)
+    if best is None or best[0] < 1e-9:
+        return None
+    d, q = best
+    x = (q[0] + (q[0] - p[0]) / d * step, q[1] + (q[1] - p[1]) / d * step)
+    return x if _inside(x, poly) else None
+
+
+def area_sides(walls, areas, paint=None, rooms=()):
     """벽 면마다 앞에 있는 영역 구간. areas = [{id, polygon}] (직접 그린 영역, 벽으로 닫히지 않아도 된다).
-    → {wall_id: {"left": [[t0, t1, id]...], "right": [...]}} (find_rooms의 sides와 같은 모양). 영역 밖 면은 빈 목록."""
+    → {wall_id: {"left": [[t0, t1, id]...], "right": [...]}} (find_rooms의 sides와 같은 모양). 영역 밖 면은 빈 목록.
+    paint(paint_sides 결과)·rooms(방 칸)를 주면 방 밖 면(붙박이장 띠·덕트 등)은 paint가 정한 방 안쪽 바로 그 자리 영역으로 칠한다."""
     areas = [a for a in areas if len(a.get("polygon") or []) >= 3]
     size = {a["id"]: abs(_area([tuple(p) for p in a["polygon"]])) for a in areas}
+    shape = {r["room_id"]: r["polygon"] for r in rooms}
+
+    def zone_at(p):
+        hit = [a for a in areas if _inside(p, a["polygon"])]
+        return min(hit, key=lambda a: size[a["id"]])["id"] if hit else None
+
+    def borrowed(w, side, m, p):  # 방 밖 면: 그 면을 품은 방 안쪽 바로 그 자리 영역
+        if not paint or any(_inside(p, poly) for poly in shape.values()):
+            return None
+        rid = next((r for a, b, r in paint.get(w.wall_id, {}).get(side, []) if a - 1e-6 <= m <= b + 1e-6), None)
+        q = _just_inside(p, shape[rid]) if rid in shape else None
+        return zone_at(q) if q else None
+
     out = {}
     for w in walls:
         dx, dy = w.end[0] - w.start[0], w.end[1] - w.start[1]
@@ -251,17 +343,103 @@ def area_sides(walls, areas):
                 t0, t1 = i / n, (i + 1) / n
                 m = (t0 + t1) / 2
                 p = (w.start[0] + dx * m - k * dy / L * off, w.start[1] + dy * m + k * dx / L * off)
-                hit = [a for a in areas if _inside(p, a["polygon"])]
-                if hit:
-                    segs.append([t0, t1, min(hit, key=lambda a: size[a["id"]])["id"]])
+                z = zone_at(p) or borrowed(w, side, m, p)
+                if z:
+                    segs.append([t0, t1, z])
             s[side] = [[round(a, 4), round(b, 4), z] for a, b, z in _merge(segs)]
         out[w.wall_id] = s
     return out
 
 
-def split_by_spots(poly, spots) -> list[list]:
-    """벽 없이 이어진 한 칸(주방·거실)을 이름 자리마다 가장 가까운 곳끼리 나눈다. spots[i] 몫이 i번째 조각.
-    두 자리의 수직 이등분선으로 자른다 (오목한 칸도 반평면 자르기는 된다)."""
+SPLIT_SNAP_M = 0.5  # 자르는 선을 벽 모서리에 맞출 때 이름 자리에서 이만큼은 떨어뜨린다
+SPLIT_PAD_M = 0.05  # 맞춘 벽 모서리에서 가운데 쪽으로 이만큼 비켜 자른다
+
+
+def split_by_spots(poly, spots, apart: bool = True) -> list[list]:
+    """벽 없이 이어진 한 칸(주방·거실)을 이름 자리마다 나눈다. spots[i] 몫이 i번째 조각.
+    자르는 선은 칸의 벽과 나란하게 긋는다. 예전엔 두 자리의 수직 이등분선이라 경계가 대각선으로 났고,
+    그 위에 반듯한 영역을 그리면 세모 자투리가 '기타'로 남았다 (12-17 지예).
+    선 너머 한쪽이 둘로 떨어지면 이름 없는 조각은 맞닿은 건너편 몫 (apart=False는 그 전 나누기, 예전 영역 알아보기용).
+    이름이 셋 이상이면 자리가 더 퍼진 쪽으로 가장 크게 벌어진 틈에서 둘로 나누기를 되풀이한다 (빈틈·겹침 없게).
+    선 자리는 두 이름 사이의 칸 꼭짓점(벽 모서리)이 있으면 가운데에 가장 가까운 것, 없으면 가운데."""
+    from core.zone_clip import _angle, _turn
+
+    t = _angle([tuple(p) for p in poly])
+    cell, at = _turn([tuple(p) for p in poly], -t), _turn([tuple(p) for p in spots], -t)
+    pieces: list[list] = [[] for _ in spots]
+
+    def half(pts, ax, cut, low):  # ax 좌표가 cut 아래(low) 또는 위 쪽만 남긴다
+        side = (lambda a: a[ax] - cut) if low else (lambda a: cut - a[ax])  # noqa: E731
+        out = []
+        for k, a in enumerate(pts):
+            b = pts[(k + 1) % len(pts)]
+            sa, sb = side(a), side(b)
+            if sa <= 0:
+                out.append(tuple(a))
+            if sa < 0 < sb or sb < 0 < sa:
+                u = sa / (sa - sb)
+                out.append((a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u))
+        return out
+
+    def go(region, idx):
+        if len(idx) == 1 or len(region) < 3:
+            for i in idx:
+                pieces[i] = region
+            return
+        ax = max((0, 1), key=lambda k: max(at[i][k] for i in idx) - min(at[i][k] for i in idx))
+        order = sorted(idx, key=lambda i: at[i][ax])
+        g = max(range(len(order) - 1), key=lambda k: at[order[k + 1]][ax] - at[order[k]][ax])
+        lo, hi = at[order[g]][ax], at[order[g + 1]][ax]
+        mid, room_m = (lo + hi) / 2, min(SPLIT_SNAP_M, (hi - lo) / 4)
+        corners = [p[ax] for p in region if lo + room_m < p[ax] < hi - room_m]
+        cut = min(corners, key=lambda v: abs(v - mid), default=mid)
+        if cut != mid:  # 벽 모서리에서 조금 비켜 자른다: 스캔 벽은 몇 mm씩 어긋나 딱 맞춰 자르면 바늘 같은 꼬리가 남는다
+            cut += math.copysign(min(SPLIT_PAD_M, abs(mid - cut)), mid - cut)
+        low, high = order[:g + 1], order[g + 1:]
+        a, b = apart and cut_apart(region, ax, cut, [at[i] for i in low], [at[i] for i in high]) or (
+            half(region, ax, cut, True), half(region, ax, cut, False))
+        go(a, low)
+        go(b, high)
+
+    def cut_apart(region, ax, cut, low_at, high_at):
+        """선 한쪽이 둘 이상으로 떨어지면(장·벽에 막힌 복도 구석 등), 그쪽 이름이 없는 조각은 맞닿은 건너편 몫으로.
+        예전엔 선 너머 구석이 막힌 칸인데도 선 아래라서 거실로 붙었다 (12-17 지예). 떨어진 조각이 없으면 None"""
+        from core.kitchen_area import in_poly
+        from core.zone_clip import STEP_M, _edges, _groups, _rings, _simplify, _straight, _ticks
+        slanted = [e for e in _edges(region) if abs(e[0][0] - e[1][0]) > 1e-4 and abs(e[0][1] - e[1][1]) > 1e-4]
+        box = [(min(p[k] for p in region), max(p[k] for p in region)) for k in (0, 1)]
+        ticks = [_ticks(k, (region,), slanted, *box[k]) for k in (0, 1)]
+        ticks[ax] = sorted(set(ticks[ax]) | {round(cut, 4)})
+        xs, ys = ticks
+        mids = {(i, j): ((x0 + x1) / 2, (y0 + y1) / 2) for i, (x0, x1) in enumerate(zip(xs, xs[1:]))
+                for j, (y0, y1) in enumerate(zip(ys, ys[1:]))}
+        cells = {c for c, m in mids.items() if in_poly(m, region)}
+        sides = [{c for c in cells if mids[c][ax] < cut}, {c for c in cells if mids[c][ax] >= cut}]
+        has = lambda g, pts: any(xs[i] <= p[0] <= xs[i + 1] and ys[j] <= p[1] <= ys[j + 1] for i, j in g for p in pts)  # noqa: E731
+        stray = [[g for g in _groups(sides[k]) if not has(g, (low_at, high_at)[k])] for k in (0, 1)]
+        if not stray[0] and not stray[1]:
+            return None
+        for k in (0, 1):
+            for g in stray[k]:
+                sides[k] -= g
+                sides[1 - k] |= g
+        out = []
+        for side in sides:
+            gs = _groups(side)
+            rings = _rings(gs[0]) if len(gs) == 1 else []
+            if len(rings) != 1:
+                return None
+            piece = _straight([(xs[i], ys[j]) for i, j in rings[0]])
+            out.append(_simplify(piece, STEP_M * 0.6) if slanted else piece)
+        return out
+
+    go(cell, list(range(len(spots))))
+    return [_turn(p, t) if p else [] for p in pieces]
+
+
+def bisect_by_spots(poly, spots) -> list[list]:
+    """12-17 전 나누기: 두 이름 자리의 수직 이등분선으로 자른다 (경계가 대각선이 될 수 있다).
+    그때 저장된 자동 영역을 알아보고 바로잡을 때만 쓴다 (Service._square_split_zones)."""
     def half(pts, p, q):  # p 쪽만 남긴다
         n, m = (q[0] - p[0], q[1] - p[1]), ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2)
         side = lambda a: (a[0] - m[0]) * n[0] + (a[1] - m[1]) * n[1]  # noqa: E731

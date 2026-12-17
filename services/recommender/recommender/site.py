@@ -19,6 +19,7 @@ PERP_COS = 0.087         # 약 5°: 이보다 작으면 수직
 NICHE_MAX_M = 1.5        # 옆벽이 이보다 짧으면 벽감
 MAX_DELTA_M, MAX_DELTA_RATIO = 0.3, 0.15  # 잰 값이 지금 값과 이보다 크게 다르면 다른 자리를 잰 것
 MIN_SIZE_M = 0.1
+SAME_M = 0.0005  # 화면은 mm로 반올림해 보인다: 보인 값을 그대로 재 넣으면 벽을 옮기지 않는다
 REACH_M = 1.2  # 벽감이 아닌 벽 구간: 뒷벽에서 이만큼 안에 선 가전만 그 자리로 본다
 
 
@@ -145,6 +146,23 @@ def find_site(room: Room, at, wall_id: Optional[str] = None, yaw: Optional[float
                 (u1 - u0) if left and right else None, h, d, niche, u0, u1)
 
 
+def guide(room: Room, s: Site, at) -> list[dict]:
+    """3D에 '여기를 재 주세요'를 띄울 자리 (평면 xz m, 높이 y m). 폭은 옆벽 사이, 높이는 그 위, 깊이는 옆벽 따라."""
+    back = room.wall(s.back)
+    u, n, _ = _frame(back, at)
+    o, face = back.start, _t(back) / 2
+    pt = lambda uu, vv: [round(o[0] + u[0] * uu + n[0] * vv, 4), round(o[1] + u[1] * uu + n[1] * vv, 4)]  # noqa: E731
+    mid = (s.u0 + s.u1) / 2 if s.u0 is not None and s.u1 is not None else (at[0] - o[0]) * u[0] + (at[1] - o[1]) * u[1]
+    out = []
+    if s.w_m is not None:
+        out.append({"key": "w_mm", "xz": pt(mid, face + 0.15), "y": 0.8})
+    side = min(mid + 0.45, s.u1 - 0.12) if s.u1 is not None else mid + 0.45  # 높이는 오른쪽 옆벽 쪽: 위에서 봐도 폭 글자와 안 겹치게
+    out.append({"key": "h_mm", "xz": pt(side, face + 0.05), "y": round(min(1.45, s.h_m - 0.3), 3)})  # 제품 위 도구 막대에 가리지 않게
+    if s.niche and s.d_m:
+        out.append({"key": "d_mm", "xz": pt(s.u0 + 0.08, face + s.d_m / 2), "y": 0.6})
+    return out
+
+
 # ---- 벽 옮기기 ----
 def _move(walls: dict[str, Wall], openings: list, wid: str, m) -> None:
     """벽 wid를 m만큼 옮기고, 그 벽에 닿아 있던 벽 끝은 제 줄을 따라 따라오게 한다. 따라올 수 없으면 SiteError."""
@@ -215,7 +233,7 @@ def apply_site(room: Room, e: dict) -> Room:
     s = site()
     if e.get("w_mm") is not None:
         delta = _check(s.w_m, e["w_mm"] / 1000, "폭")
-        if abs(delta) > 1e-6:
+        if abs(delta) > SAME_M:
             u, _ = _unit(walls[s.back])
             # 벽감은 양옆을 반씩 (가전이 가운데 그대로), 벽 구간은 붙은 벽이 적은 한쪽만 (같으면 오른쪽)
             order = sorted([[("r", s.right)], [("l", s.left)]], key=lambda q: _side_cost(walls, q[0][1]))
@@ -240,7 +258,7 @@ def apply_site(room: Room, e: dict) -> Room:
         if not s.niche:
             raise SiteError("깊이는 벽감(움푹 들어간 자리)만 잴 수 있어요")
         delta = _check(s.d_m, e["d_mm"] / 1000, "깊이")
-        if abs(delta) > 1e-6:
+        if abs(delta) > SAME_M:
             _, n, _ = _frame(walls[s.back], at)
             try:
                 _move(walls, openings, s.back, (-n[0] * delta, -n[1] * delta))

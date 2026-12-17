@@ -32,3 +32,30 @@ test("핀·보유 가전 중 누른 자리에 가장 가까운 것을 고른다"
   assert.equal(nearestMark(marks, [1.25, 1.02], 0.3)?.id, "p2");
   assert.equal(nearestMark(marks, [2, 2], 0.3), null);
 });
+
+test("변 가운데에 점을 더하면 그 변 사이에 끼우고, 엇갈리면 null", async () => {
+  const { insertVertex } = await import("../../apps/web/js/zonevertex.js");
+  const sq = [[0, 0], [4, 0], [4, 3], [0, 3]];
+  assert.deepEqual(insertVertex(sq, 0, [2, -1]), [[0, 0], [2, -1], [4, 0], [4, 3], [0, 3]]);
+  assert.deepEqual(insertVertex(sq, 3, [-1, 1.5]), [[0, 0], [4, 0], [4, 3], [0, 3], [-1, 1.5]]);
+  assert.equal(insertVertex(sq, 0, [2, 5]), null); // 맞은편 변을 넘는다
+});
+
+test("점을 지우면 남은 점으로 다시 잇고, 셋 남은 영역이나 지워서 변이 엇갈리는 것은 못 지운다", async () => {
+  const { removeVertex } = await import("../../apps/web/js/zonevertex.js");
+  assert.deepEqual(removeVertex([[0, 0], [2, -1], [4, 0], [4, 3], [0, 3]], 1), [[0, 0], [4, 0], [4, 3], [0, 3]]);
+  assert.equal(removeVertex([[0, 0], [4, 0], [0, 3]], 1), null);
+  assert.equal(removeVertex([[0, 0], [4, 0], [4, 4], [3, 4], [3, -1], [1, 4], [0, 4]], 0), null); // 지우면 변이 엇갈린다
+});
+
+test("구멍을 다리로 이은 영역(같은 점이 두 번)은 꼭짓점을 고치지 않는다", async () => {
+  const { editable } = await import("../../apps/web/js/zonevertex.js");
+  assert.equal(editable([[0, 0], [4, 0], [4, 3], [0, 3]]), true);
+  assert.equal(editable([[0, 0], [4, 0], [4, 3], [0, 3], [0, 0], [1, 1], [1, 2], [2, 2], [2, 1], [1, 1]]), false);
+});
+
+test("고칠 때는 벽 이음매마다 찍힌 일직선 위 점은 빼고 모서리만 손잡이로 쓴다", async () => {
+  const { corners } = await import("../../apps/web/js/zonevertex.js");
+  assert.deepEqual(corners([[0, 0], [2, 0.005], [4, 0], [4, 3], [2, 3], [0, 3], [0, 1.5]]), [[0, 0], [4, 0], [4, 3], [0, 3]]);
+  assert.deepEqual(corners([[0, 0], [4, 0], [4, 3], [0, 3]]), [[0, 0], [4, 0], [4, 3], [0, 3]]);
+});

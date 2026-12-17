@@ -1,4 +1,5 @@
-"""새로 그린 영역이 덮은 자리를 기존 영역에서 떼어 낸다. 남은 곳은 구멍 없는 다각형 조각들로 돌려준다.
+"""새로 그린 영역이 덮은 자리를 기존 영역에서 떼어 낸다. 남은 곳은 이어진 곳마다 다각형 하나로 돌려준다.
+가운데가 빠져 구멍이 생기면 바깥 테두리와 구멍을 폭 없는 다리로 이은 한 고리로 준다 (짝홀 규칙으로 안팎을 가린다).
 
 영역 꼭짓점의 x·y 값으로 칸을 나누고, 기존 영역 안이면서 새 영역 밖인 칸만 모아 외곽을 딴다.
 영역은 보통 벽 방향(축)을 따르므로 두 영역의 변이 가장 많이 따르는 방향으로 돌려서 계산한다.
@@ -63,50 +64,104 @@ def _groups(cells: set) -> list[set]:
 
 
 def _loops(g: set):
-    """칸 묶음의 테두리 고리들 (격자 번호, 바깥은 반시계). 한 점에서 두 갈래로 나뉘면(꼭짓점만 닿은 칸) None"""
-    nxt = {}
+    """칸 묶음의 테두리 고리들 (격자 번호, 안쪽이 왼쪽: 바깥은 반시계, 구멍은 시계).
+    꼭짓점만 닿은 칸은 그 점에서 오른쪽으로 꺾어 한 고리로 잇는다 (8자 모양)"""
+    out = defaultdict(list)
     for i, j in g:
         for n, a, b in (((i, j - 1), (i, j), (i + 1, j)), ((i + 1, j), (i + 1, j), (i + 1, j + 1)),
                         ((i, j + 1), (i + 1, j + 1), (i, j + 1)), ((i - 1, j), (i, j + 1), (i, j))):
             if n not in g:
-                if a in nxt:
-                    return None
-                nxt[a] = b
+                out[a].append(b)
     loops = []
-    while nxt:
-        start = next(iter(nxt))
-        loop, cur = [], start
+    while out:
+        start = next(iter(out))
+        loop, prev, cur = [], None, start
         while True:
+            nexts = out[cur]
+            if prev is not None and len(nexts) > 1:  # 오른쪽으로 가장 많이 꺾는 쪽 (외적이 가장 작은)
+                d = (cur[0] - prev[0], cur[1] - prev[1])
+                nexts.sort(key=lambda q: d[0] * (q[1] - cur[1]) - d[1] * (q[0] - cur[0]))
             loop.append(cur)
-            cur = nxt.pop(cur)
-            if cur == start:
+            nxt = nexts.pop(0)
+            if not nexts:
+                del out[cur]
+            prev, cur = cur, nxt
+            if cur == start and start not in out:
                 break
         loops.append(loop)
     return loops
 
 
-def _pieces(g: set, cut) -> list[list]:
-    """칸 묶음 하나를 구멍 없는 고리들로. 구멍이 있으면 나눈다:
-    긴 쪽을 가로지르게, 새 영역(구멍) 가운데를 지나는 줄 cut = (열, 행)에서. 그 줄이 묶음을 못 나누면 가운데 열·행"""
+def _rings(g: set) -> list[list]:
+    """칸 묶음 하나(이어진 곳)를 고리 하나로. 구멍은 다리로 이어 붙인다"""
     loops = _loops(g)
-    if loops is not None and len(loops) == 1:
+    if len(loops) == 1:
         return loops
-    vals = ({c[0] for c in g}, {c[1] for c in g})
-    axes = (1, 0) if max(vals[1]) - min(vals[1]) > max(vals[0]) - min(vals[0]) else (0, 1)
-    tries = [(a, cut[a]) for a in axes] + [(a, sorted(vals[a])[len(vals[a]) // 2]) for a in axes]
-    for a, k in tries:
-        halves = [{c for c in g if c[a] < k}, {c for c in g if c[a] >= k}]
+    one = _joined(g, loops)
+    if one:
+        return [one]
+    # shortcut: 다리를 못 놓으면(거의 없다) 예전처럼 가운데 열·행에서 둘로 나눈다
+    for a in (0, 1):
+        vals = sorted({c[a] for c in g})
+        halves = [{c for c in g if c[a] < vals[len(vals) // 2]}, {c for c in g if c[a] >= vals[len(vals) // 2]}]
         if all(halves):
-            return [p for h in halves for part in _groups(h) for p in _pieces(part, cut)]
-    return []  # 칸 하나짜리는 늘 고리 하나라 여기 오지 않는다
+            return [r for h in halves for part in _groups(h) for r in _rings(part)]
+    return [max(loops, key=_signed)]
+
+
+def _signed(loop):
+    return sum(a[0] * b[1] - b[0] * a[1] for a, b in _edges(loop)) / 2
+
+
+def _joined(g: set, loops: list) -> list | None:
+    """구멍 고리들을 바깥 고리에 폭 없는 다리(격자 줄을 따라 곧게, 칸 안으로만)로 이어 고리 하나로. 못 이으면 None"""
+    loops = sorted(loops, key=_signed, reverse=True)
+    merged, holes, blocked = list(loops[0]), [list(h) for h in loops[1:]], set()
+
+    def inside(v, d):  # v에서 d로 한 칸 가는 줄이 묶음 안(양쪽 칸이 다 묶음)인지
+        i, j = v
+        if d[0] == 0:
+            jj = min(j, j + d[1])
+            return (i - 1, jj) in g and (i, jj) in g
+        ii = min(i, i + d[0])
+        return (ii, j - 1) in g and (ii, j) in g
+
+    while holes:
+        on = {v: k for k, v in enumerate(merged)}
+        best = None
+        for hi, h in enumerate(holes):
+            for vi, v in enumerate(h):
+                for d in ((0, -1), (0, 1), (-1, 0), (1, 0)):
+                    cur, path = v, []
+                    while inside(cur, d):
+                        nxt = (cur[0] + d[0], cur[1] + d[1])
+                        if frozenset((cur, nxt)) in blocked:
+                            break
+                        path.append(frozenset((cur, nxt)))
+                        cur = nxt
+                        if cur in on and merged.count(cur) == 1:
+                            if best is None or len(path) < len(best[3]):
+                                best = (hi, vi, on[cur], path)
+                            break
+                        if cur in h or any(cur in o for o in holes):
+                            break
+        if best is None:
+            return None
+        hi, vi, ti, path = best
+        h = holes.pop(hi)
+        merged = merged[:ti + 1] + h[vi:] + h[:vi + 1] + merged[ti:]
+        blocked |= set(path)
+    return merged
 
 
 def _straight(pts):
-    """한 줄에 놓인 가운데 점을 뺀다"""
+    """한 줄에 놓인 가운데 점과 겹친 점을 뺀다. 두 번 지나는 점(구멍으로 가는 다리 끝)과 되짚어 가는 점은 남긴다"""
     out, i = list(pts), 0
+    twice = {p for p in pts if pts.count(p) > 1}
     while i < len(out) and len(out) > 3:
         a, b, c = out[i - 1], out[i], out[(i + 1) % len(out)]
-        if abs((b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0])) < 1e-9:
+        if b == a or (b not in twice and abs((b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0])) < 1e-9
+                      and (b[0] - a[0]) * (c[0] - b[0]) + (b[1] - a[1]) * (c[1] - b[1]) > 0):
             out.pop(i)
             i = max(i - 1, 0)
         else:
@@ -118,7 +173,11 @@ def _simplify(pts, tol: float):
     """계단 모양을 tol(m) 안에서 줄인다 (닫힌 다각형 Douglas-Peucker). 넓이가 5% 넘게 바뀌면 그대로"""
     def dp(seq):
         a, b = seq[0], seq[-1]
-        L = math.dist(a, b) or 1e-12
+        L = math.dist(a, b)
+        if L < 1e-9 and len(seq) > 2:  # 같은 점으로 돌아오는 줄(구멍 한 바퀴): 가장 먼 점에서 나눈다
+            k = max(range(len(seq)), key=lambda i: math.dist(a, seq[i]))
+            return dp(seq[:k + 1])[:-1] + dp(seq[k:])
+        L = L or 1e-12
         far, k = 0.0, 0
         for i, p in enumerate(seq[1:-1], 1):
             d = abs((b[0] - a[0]) * (a[1] - p[1]) - (a[0] - p[0]) * (b[1] - a[1])) / L
@@ -127,6 +186,13 @@ def _simplify(pts, tol: float):
         return dp(seq[:k + 1])[:-1] + dp(seq[k:]) if far > tol else [a, b]
     if len(pts) < 8:
         return pts
+    twice = [i for i, p in enumerate(pts) if pts.count(p) > 1]  # 구멍으로 가는 다리 끝: 그대로 두고 그 사이만 줄인다
+    if twice:
+        pts = pts[twice[0]:] + pts[:twice[0]]
+        cuts = [i for i, p in enumerate(pts) if pts.count(p) > 1] + [len(pts)]
+        ring = pts + [pts[0]]
+        out = [q for a, b in zip(cuts, cuts[1:]) for q in dp(ring[a:b + 1])[:-1]]
+        return out if abs(poly_area(out) - poly_area(pts)) < 0.05 * poly_area(pts) else pts
     k = max(range(len(pts)), key=lambda i: math.dist(pts[0], pts[i]))
     out = dp(pts[:k + 1])[:-1] + dp(pts[k:] + [pts[0]])[:-1]
     return out if len(out) >= 3 and abs(poly_area(out) - poly_area(pts)) < 0.05 * poly_area(pts) else pts
@@ -148,10 +214,8 @@ def clip(old, new):
             or max(p[1] for p in b) <= lo_y or min(p[1] for p in b) >= hi_y):
         return None
     slanted = [e for e in _edges(a) + _edges(b) if abs(e[0][0] - e[1][0]) > 1e-4 and abs(e[0][1] - e[1][1]) > 1e-4]
-    mx, my = sum(p[0] for p in b) / len(b), sum(p[1] for p in b) / len(b)  # 새 영역 가운데: 구멍이 남으면 여기서 자른다
-    xs = _ticks(0, (a, b, [(mx, my)]), slanted, lo_x, hi_x)
-    ys = _ticks(1, (a, b, [(mx, my)]), slanted, lo_y, hi_y)
-    cut = (sum(x < round(mx, 4) for x in xs), sum(y < round(my, 4) for y in ys))
+    xs = _ticks(0, (a, b), slanted, lo_x, hi_x)
+    ys = _ticks(1, (a, b), slanted, lo_y, hi_y)
     keep, gone, cut_box = set(), 0.0, [math.inf, math.inf, -math.inf, -math.inf]
     for i, (x0, x1) in enumerate(zip(xs, xs[1:])):
         for j, (y0, y1) in enumerate(zip(ys, ys[1:])):
@@ -167,13 +231,42 @@ def clip(old, new):
         return None
     out = []
     for g in _groups(keep):
-        for loop in _pieces(g, cut):
+        for loop in _rings(g):
             piece = _straight([(xs[i], ys[j]) for i, j in loop])
             if slanted:
                 piece = _simplify(piece, STEP_M * 0.6)
             w = max(p[0] for p in piece) - min(p[0] for p in piece)
             h = max(p[1] for p in piece) - min(p[1] for p in piece)
-            if poly_area(piece) >= MIN_PIECE_M2 and min(w, h) >= MIN_SIDE_M:
+            # 두께는 넓이 ÷ 긴 변: 비스듬한 세모 띠는 둘레 상자가 넓어도 실제로는 얇다 (12-17)
+            if poly_area(piece) >= MIN_PIECE_M2 and min(w, h, poly_area(piece) / max(w, h)) >= MIN_SIDE_M:
                 out.append([(round(x, 4), round(y, 4)) for x, y in _turn(piece, t)])
     long_side = max(cut_box[2] - cut_box[0], cut_box[3] - cut_box[1])
     return {"pieces": sorted(out, key=poly_area, reverse=True), "area": gone, "thick": gone / long_side}
+
+
+def thin(poly) -> bool:
+    """남은 조각으로 두기엔 얇은지: 벽 방향으로 돌려 본 짧은 변이나 평균 두께(넓이 ÷ 긴 변)가 MIN_SIDE_M보다 작다"""
+    a = _turn(poly, -_angle(poly))
+    w = max(p[0] for p in a) - min(p[0] for p in a)
+    h = max(p[1] for p in a) - min(p[1] for p in a)
+    return min(w, h, poly_area(a) / max(w, h, 1e-9)) < MIN_SIDE_M
+
+
+def union(polys):
+    """변을 맞대고 이어진 영역들을 다각형 하나로 (구멍은 다리로 이은 한 고리). 한 덩어리로 안 이어지면 None"""
+    t = _angle(*polys)
+    ps = [_turn(p, -t) for p in polys]
+    lo_x, hi_x = min(p[0] for q in ps for p in q), max(p[0] for q in ps for p in q)
+    lo_y, hi_y = min(p[1] for q in ps for p in q), max(p[1] for q in ps for p in q)
+    slanted = [e for q in ps for e in _edges(q) if abs(e[0][0] - e[1][0]) > 1e-4 and abs(e[0][1] - e[1][1]) > 1e-4]
+    xs, ys = _ticks(0, ps, slanted, lo_x, hi_x), _ticks(1, ps, slanted, lo_y, hi_y)
+    cells = {(i, j) for i, (x0, x1) in enumerate(zip(xs, xs[1:])) for j, (y0, y1) in enumerate(zip(ys, ys[1:]))
+             if any(in_poly(((x0 + x1) / 2, (y0 + y1) / 2), q) for q in ps)}
+    groups = _groups(cells)
+    rings = _rings(groups[0]) if len(groups) == 1 else []
+    if len(rings) != 1:
+        return None
+    piece = _straight([(xs[i], ys[j]) for i, j in rings[0]])
+    if slanted:
+        piece = _simplify(piece, STEP_M * 0.6)
+    return [(round(x, 4), round(y, 4)) for x, y in _turn(piece, t)]

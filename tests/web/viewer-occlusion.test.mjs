@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
 import * as THREE from '../../apps/web/vendor/three/three.module.min.js';
-import {quietSkip} from '../../apps/web/js/framegate.js';
+import {coveredSkip,quietSkip} from '../../apps/web/js/framegate.js';
+const shaders={busy:false,prepare:()=>Promise.resolve()},el={closest:()=>null}; // 셰이더 준비 끝, 만드는 중 화면에 안 가려짐
 
 const source=await readFile(new URL('../../apps/web/js/viewer.js',import.meta.url),'utf8');
 // 실제 viewer 메서드를 경계에서 분리한다. Node는 WebGL을 모사하지 않고 변경 신호·요청 순서만 검사한다.
@@ -39,14 +40,14 @@ test('moving or turning a placement keeps its 3D object and only refreshes shado
 });
 test('one dirty geometry frame refreshes GTAO even in forced lite mode and then returns to lite rendering',()=>{
   let full=0,lite=0;const env={THREE,roomEnvDirty:false,roomEnvAt:0,ROOM_ENV_REST_MS:700,ROOM_ENV_EVERY_MS:2500,lastBusy:0,fullRun:0,fullMs:0,held:null,dragging:null,doorsBusy:false,walkers:[],walkersPaused:false,
-    cam:{position:new THREE.Vector3(),quaternion:new THREE.Quaternion()},seenPos:new THREE.Vector3(),seenQuat:new THREE.Quaternion(),walk:null,starter:{visible:false},quietSkip,warmNeeded:false,forceLite:true,sunBusy:false,wakeAt:0,drawnAt:0,QUIET_MS:500,QUIET_EVERY_MS:150,SETTLE_MS:220,WALK_SLOW_FRAME_MS:19,SLOW_FRAME_MS:28,liteFrames:0,
+    cam:{position:new THREE.Vector3(),quaternion:new THREE.Quaternion()},seenPos:new THREE.Vector3(),seenQuat:new THREE.Quaternion(),walk:null,starter:{visible:false},quietSkip,coveredSkip,shaders,el,warmNeeded:false,forceLite:true,sunBusy:false,wakeAt:0,drawnAt:0,QUIET_MS:500,QUIET_EVERY_MS:150,SETTLE_MS:220,WALK_SLOW_FRAME_MS:19,SLOW_FRAME_MS:28,liteFrames:0,
     renderer:{shadowMap:{autoUpdate:false,needsUpdate:true},setRenderTarget(){},render(){lite++;}},composer:{render(){full++;}},scene:{background:null},occlusionDirty:true,occlusionFrames:0};
   const frame=constant('renderFrame',env);frame(1000,16);assert.equal(full,1);assert.equal(env.occlusionDirty,false);
   frame(1016,16);assert.equal(full,1);assert.equal(lite,1);
 });
 function loadEnv(){
   const jobs=[],announced=[];const env={THREE,last:{list:[]},loader:{load(url,done,progress,fail){jobs.push({url,done,fail});}},scene:new THREE.Scene(),model:null,held:null,grid:null,walls:[],shell:null,finishSet:{},alive:true,sceneLoadGeneration:0,
-    center:new THREE.Vector3(),framed:true,keepCam:false,openWalls(){},dressRoom:()=>[],furnish(){},applySun(){},flagLast:[],assetsLoading:false,announceScene:(url,ok)=>announced.push([url,ok]),toast(){},clear:g=>g.clear(),syncRoomVisibility:()=>false,invalidateOcclusion(){},roomEnvDirty:false,warmNeeded:false,queueMicrotask};
+    center:new THREE.Vector3(),framed:true,keepCam:false,openWalls(){},dressRoom:()=>[],furnish(){},applySun(){},flagLast:[],assetsLoading:false,announceScene:(url,ok)=>announced.push([url,ok]),toast(){},clear:g=>g.clear(),syncRoomVisibility:()=>false,invalidateOcclusion(){},roomEnvDirty:false,warmNeeded:false,queueMicrotask,shaders,renderer:{},cam:{}};
   env.openingDoors={attach(){}};
   env.api={load:method('load',env)};return {env,jobs,announced};
 }

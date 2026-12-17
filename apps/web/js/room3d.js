@@ -6,6 +6,7 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { finishTexture, tileMeters, BUMP, ROUGH } from "./finishes.js";
 import { partsOf, partColours, lookOf } from "./furncolors.js";
 import { rowXs } from "./repeat.js";
+import { builtinFurniture } from "./planbuiltins.js";
 import { ceilingHeight, doorHang, isSliding, SLIDE_LAP_M, SLIDE_TRACK_M, slideReach } from "./walk.js";
 
 const FURN_DIR = "models/furniture/";
@@ -202,12 +203,13 @@ export function furnish(model, isCurrent, categoryOf = () => null, colorOf = () 
     const cat = box.userData.category || categoryOf(box.name);
     if (!cat) continue;
     // 허리 높이 수납장은 주방 하부장(상판 있는 모델), 천장까지 닿거나 벽에 걸린 장은 민문 장 (furncolors.lookOf)
-    const look = lookFor(box.name) || lookOf(cat, box.scale.y, { base: box.position.y - box.scale.y / 2, ceiling, width: box.scale.x });
+    const look = box.userData.builtin_parts?.length ? "storage" : lookFor(box.name) || lookOf(cat, box.scale.y, { base: box.position.y - box.scale.y / 2, ceiling, width: box.scale.x });
     // 스캔 레인지가 몇 cm 두께면 상판에 얹힌 쿡탑이다: 서 있는 레인지 모델을 눌러 담지 않고 검은 유리판으로
     const flat = cat === "stove" && box.scale.y < COOKTOP_MAX_M;
-    (flat ? Promise.resolve({ cooktop: true }) : furnitureTemplate(look)).then((t) => {
+    const built = box.userData.builtin_parts;
+    (built?.length ? Promise.resolve({ builtin: built }) : flat ? Promise.resolve({ cooktop: true }) : furnitureTemplate(look)).then((t) => {
       if (!t || !isCurrent()) return;
-      const fitted = t.cooktop ? cooktop(box.scale) : fitFurniture(t.scene, t.ref, box.scale);
+      const fitted = t.builtin ? builtinFurniture(t.builtin) : t.cooktop ? cooktop(box.scale) : fitFurniture(t.scene, t.ref, box.scale);
       fitted.position.set(box.position.x, box.position.y - box.scale.y / 2, box.position.z);
       fitted.quaternion.copy(box.quaternion);
       tintFurniture(fitted, look, colorOf(box.name), partColorsOf(box.name));
@@ -542,6 +544,14 @@ export function outlineGeometry(outline) {
   return geo;
 }
 
+const polyArea = (q) => Math.abs(q.reduce((s, [x, z], i) => { const [x2, z2] = q[(i + 1) % q.length]; return s + x * z2 - x2 * z; }, 0)) / 2;
+const inPoly = ([x, z], q) => { let c = false; for (let i = 0, j = q.length - 1; i < q.length; j = i++) { const [ax, az] = q[i], [bx, bz] = q[j]; if ((az > z) !== (bz > z) && x < ax + ((z - az) * (bx - ax)) / (bz - az)) c = !c; } return c; };
+/** (x, z)가 들어 있는 칠한 방·영역 id (finishes.rooms[id].polygon, 겹치면 작은 것). 없으면 null: 보처럼 벽면 구간이 없는 것의 벽지 */
+export function paintedRoomAt(finishes, x, z) {
+  const hit = Object.entries(finishes.rooms || {}).filter(([, v]) => v.polygon?.length >= 3 && inPoly([x, z], v.polygon));
+  return hit.sort((a, b) => polyArea(a[1].polygon) - polyArea(b[1].polygon))[0]?.[0] ?? null;
+}
+
 /** 바닥 마루, 벽 걸레받이, 창 유리·창틀, 문 나무·문틀. 반환: 컷어웨이(앞쪽 벽 흐리게)에 넣을 메시들
  *  finishes = { wall?: 마감재, floor?: 마감재, rooms?: {room_id: {finish, tone}}, sides?: {wall_id: {left, right}}, floors?: {id: {finish, tone, polygon}} }
  *  (마감재 = data/finishes의 항목. rooms·sides는 방·영역마다 칠한 벽지: GET /rooms, floors는 방·영역마다 깐 바닥재)
@@ -598,9 +608,10 @@ export function dressRoom(model, finishes = {}, isCurrent = () => true, later = 
       fitBaseboard(o);
       add.push(bb);
       extra.push(bb);
-    } else if (kind === "beam") { // 보: 벽과 같은 칠, 걸레받이 없음
-      const old = o.material;
-      if (finishes.wall) { o.material = finishMaterial(finishes.wall, old.color, s.x, s.y); old.dispose(); }
+    } else if (kind === "beam") { // 보: 그 자리 방 벽지(방마다 칠했으면), 아니면 집 전체 벽지. 걸레받이 없음
+      const old = o.material, room = finishes.rooms?.[paintedRoomAt(finishes, o.position.x, o.position.z)];
+      if (room) { o.material = finishMaterial(room.finish, room.tone, s.x, s.y); old.dispose(); }
+      else if (finishes.wall) { o.material = finishMaterial(finishes.wall, old.color, s.x, s.y); old.dispose(); }
       else old.roughness = 0.92;
     } else if (kind === "window" || kind === "door") {
       openings.push(o);

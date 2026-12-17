@@ -83,6 +83,33 @@ export function openingSymbol(o, w, centre) {
   }).join("");
 }
 
+/** 문짝·여는 호(경첩에서 문 폭만큼의 부채꼴) 안을 누른 문. 그린 호 선 바깥을 살짝 눌러도 (SWING_PAD) */
+const SWING_PAD = 0.05;
+function hitSwing(p, ops, walls, centre) {
+  const byId = Object.fromEntries(walls.map((w) => [w.id, w]));
+  for (const o of ops) {
+    const w = byId[o.wall];
+    if (!w || o.type !== "door" || isSliding(o)) continue;
+    const [p1, p2] = openingEnds(o, w), { ends, n } = doorHang(o, p1, p2, centre), r = o.width_m / ends.length;
+    const mid = [(p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2];
+    for (const e of ends) {
+      const h = e === "end" ? p2 : p1, to = ends.length === 2 ? mid : e === "end" ? p1 : p2, v = [p[0] - h[0], p[1] - h[1]];
+      // 문짝 선 위를 눌러도 (선이 부채꼴 가장자리라 SWING_PAD만큼 넓게)
+      if (Math.hypot(...v) <= r + SWING_PAD && v[0] * n[0] + v[1] * n[1] >= -SWING_PAD && v[0] * (to[0] - h[0]) + v[1] * (to[1] - h[1]) >= -SWING_PAD * r) return o;
+    }
+  }
+  return null;
+}
+
+/** 벽을 고르는 곳(제거·확장)에서 누른 벽: 그린 벽을 바로 누르면 그 벽, 문짝·여는 호 안이면 그 문이 달린 벽,
+ *  아니면 tol 안 가장 가까운 벽. ops는 화면에 그린 문·창(wall = 벽 id), centre는 문이 모르면 열리는 쪽 (openingSymbol과 같게) */
+export function pickWall(p, walls, tol, { ops = [], centre = [0, 0] } = {}) {
+  const on = hitWall(p, walls, 0);
+  if (on) return on;
+  const o = hitSwing(p, ops, walls, centre);
+  return (o && walls.find((w) => w.id === o.wall)) || hitWall(p, walls, tol);
+}
+
 /** 누른 자리에서 tol(m) 안에 있는 가장 가까운 문·창. ops: {wall(벽 id), offset_m, width_m} */
 export function hitOpening(p, ops, walls, tol) {
   const byId = Object.fromEntries(walls.map((w) => [w.id, w]));

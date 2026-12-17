@@ -31,3 +31,10 @@ test("걸어 보기는 전처럼 더 자주 다시 그린다", () => {
   assert.ok(quietEvery(true) < quietEvery(false));
   assert.equal(quietSkip({ ...base, walk: true, drawnAt: base.now - quietEvery(true) }), false);
 });
+
+test("'3D로 만드는 중' 화면에 가려져 있으면 가끔만 그린다 (지예 12-16: 밑에서 매 장 곱게 그려 그 화면이 버벅였다)", async () => {
+  const { coveredSkip, COVERED_EVERY_MS } = await import("../../apps/web/js/framegate.js");
+  assert.equal(coveredSkip(true, 1000, 1000 - COVERED_EVERY_MS / 2), true);
+  assert.equal(coveredSkip(true, 1000, 1000 - COVERED_EVERY_MS), false); // 간격이 지나면 한 장 그린다 (다 그린 집이 보일 준비)
+  assert.equal(coveredSkip(false, 1000, 999), false); // 보이면 평소대로
+});

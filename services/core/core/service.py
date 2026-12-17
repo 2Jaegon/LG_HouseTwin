@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import json
 import copy
+import hashlib
 import math
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
@@ -25,7 +26,7 @@ from recommender.fit import FitConfig, Verdict, check_fit
 from recommender.install import install_checklist
 from recommender.feasibility import assess
 from recommender.gaps import fill_width, measure as measure_gaps
-from recommender.pose import SURFACE_MAX_M as PRODUCT_SURFACE_MAX_M, FLOOR_FIRST, HOOD_GAP_M, ISLAND_HOOD, MOUNT_SKUS, _clear, product_size, WALL_HOOD, floats, is_hood, WALL_LIKE, can_sit, needs_counter, settle_on, surface_under, Pose, check_pose, find_spot, snap_door, snap_to_wall, against_wall
+from recommender.pose import SURFACE_MAX_M as PRODUCT_SURFACE_MAX_M, FLOOR_FIRST, HOOD_GAP_M, ISLAND_HOOD, MOUNT_SKUS, _clear, product_size, support_size, WALL_HOOD, floats, is_hood, WALL_LIKE, can_sit, needs_counter, settle_on, surface_under, Pose, check_pose, find_spot, snap_door, snap_to_wall, against_wall
 from sim.regions import REGIONS
 from recommender.mount import REACH_M as MOUNT_REACH_M, WALL, hang, mount_kind
 from recommender.geometry import point_segment_distance
@@ -379,7 +380,9 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         scan = {"source": "floorplan_image", "usdz": None, "scale_from": plan.scale_from,
                 "room_json": str((d / "scan" / "room.json").relative_to(self.root)), "scanned_by": "customer"}
         self.db.put("project", pid, self._new_project(pid, name, scan, user))
-        self.set_floorplan(pid, data, filename)  # 읽은 도면은 그대로 붙여 둔다 (도면·실측 창에서 다시 볼 수 있게)
+        p = self.set_floorplan(pid, data, filename)  # 읽은 도면은 그대로 붙여 둔다 (도면·실측 창에서 다시 볼 수 있게)
+        self._sync_plan_builtin_objects(p, room, from_plan=True)
+        self._save_project(p)
         (d / "plan" / "read.json").write_text(plan.model_dump_json(), encoding="utf-8")  # 도면 치수 대조에 쓴다
         stage("scene")
         self._rebuild(pid)
@@ -517,6 +520,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         self._save_room(pid, room)
         # 저장본의 가구·문은 저장본의 실측값과 함께 판정한다. 먼저 저장하면
         # 복원 전 낮은 천장/주변 조건으로 열린 문을 줄인 뒤 되살릴 수 없다.
+        self._sync_plan_builtin_objects(p, room)
         self._save_project(p)
         self._rebuild(pid)
         return self.get_project(pid)
@@ -543,6 +547,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
 
     def _save_project(self, p: dict) -> dict:
         p = {k: v for k, v in p.items() if k not in ("customer_url", "technician_url")}
+        self._capture_plan_builtin_hidden(p)
         self._model_review_placements(p)
         self._sync_lights(p)
         self._sync_curtains(p)
@@ -556,23 +561,147 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         self.db.put("project", p["project_id"], p)
         return p
 
+    @staticmethod
+    def _capture_plan_builtin_hidden(p: dict) -> None:
+        """기존 숨기기·되돌리기 경로의 결과를 원본 도면/가구 키에 기록한다. 이전 집은 대상이 아니다."""
+        ss = p["scene_state"]
+        mapped = ss.get("plan_builtin_objects") or {}
+        if not mapped:
+            return
+        hidden, deleted = set(ss.get("hidden_objects") or []), set(ss.get("hidden_plan_builtins") or [])
+        replacements = ss.get("plan_builtin_scan_replacements") or {}
+        for object_id, source in mapped.items():
+            if object_id in hidden:
+                deleted.add(source)
+                hidden.update(replacements.get(source, ()))
+            else:
+                deleted.discard(source)
+                hidden.difference_update(replacements.get(source, ()))
+        previous = ss.get("hidden_objects") or []
+        ss["hidden_objects"] = [oid for oid in previous if oid in hidden] + sorted(hidden.difference(previous))
+        if deleted:
+            ss["hidden_plan_builtins"] = sorted(deleted)
+        else:
+            ss.pop("hidden_plan_builtins", None)
+
+    @staticmethod
+    def _match_plan_builtin_sources(registry: dict, room: Room) -> dict:
+        """같은 이미지의 원래 도면 좌표에서만, 서로 유일한 30 mm 이내 재인식 오차를 연결한다."""
+        aliases, shapes = registry.setdefault("aliases", {}), registry.setdefault("shapes", {})
+        current = {}
+        for o in room.objects:
+            meta = getattr(o, "plan_builtin", None)
+            if meta is not None:
+                current[meta.source_id] = [o.position[0], o.position[2], o.bbox_m.w, o.bbox_m.d, o.yaw_rad]
+        occupied = {aliases[source] for source in current if source in aliases}
+
+        def near(a, b):
+            turn = (a[4] - b[4] + math.pi) % (2 * math.pi) - math.pi
+            return all(abs(x - y) <= 0.030001 for x, y in zip(a[:4], b[:4])) and abs(turn) <= math.radians(3)
+
+        choices = {source: [known for known, shape in shapes.items() if known not in occupied and near(at, shape)]
+                   for source, at in current.items() if source not in aliases}
+        for source, candidates in choices.items():
+            unique = len(candidates) == 1 and sum(candidates[0] in ids for ids in choices.values()) == 1
+            aliases[source] = candidates[0] if unique else source
+        for source, at in current.items():
+            shapes.setdefault(aliases[source], at)  # 최초 근거를 고정: 재처리마다 조금씩 다른 장으로 이동하지 않는다
+        return aliases
+
+    def _sync_plan_builtin_objects(self, p: dict, room: Room, *, from_plan: bool = False, source_room: Room | None = None) -> None:
+        """신규 생성/명시적 도면 재처리에서만 가구 ID를 연결한다. 원본 room과 일반 가구는 그대로 둔다.
+
+        저장본은 floorplan을 되돌리지 않는다. 그래서 과거 cl1의 숨김 표시를 새 도면의 cl1에
+        적용하지 않고 도면 내용 해시와 안정적인 source_id가 모두 같은 객체에만 적용한다.
+        """
+        ss = p["scene_state"]
+        old = ss.get("plan_builtin_objects") or {}
+        builtins = [(o.object_id, getattr(o, "plan_builtin", None)) for o in room.objects]
+        builtins = [(oid, meta) for oid, meta in builtins if meta is not None]
+        if not old and not builtins:
+            return
+        self._capture_plan_builtin_hidden(p)
+        fp, scan = p.get("floorplan") or {}, p.get("scan") or {}
+        scope = fp.get("source_id") if from_plan else scan.get("plan_builtin_source_id") or fp.get("source_id")
+        if not scope and builtins and fp.get("file"):
+            scope = hashlib.sha256((self.root / fp["file"]).read_bytes()).hexdigest()
+            fp["source_id"] = scope
+        aliases = {}
+        if scope and builtins:
+            if from_plan:
+                scan = p.setdefault("scan", {})
+                scan["plan_builtin_source_id"] = scope
+                registry = scan.setdefault("plan_builtin_sources", {}).setdefault(scope, {})
+                aliases = self._match_plan_builtin_sources(registry, source_room or room)
+            else:
+                aliases = ((scan.get("plan_builtin_sources") or {}).get(scope) or {}).get("aliases") or {}
+        mapped = {oid: f"{scope}:{aliases.get(meta.source_id, meta.source_id)}" for oid, meta in builtins} if scope else {}
+        # 생성 번호는 다른 도면에서 재사용될 수 있다. 편집값도 삭제와 같은 원본에만 이어 붙인다.
+        for key in ("object_poses", "object_colors", "object_part_colors"):
+            if key not in ss:
+                continue
+            values = ss[key] or {}
+            by_source = {source: values[oid] for oid, source in old.items() if oid in values}
+            kept = {oid: value for oid, value in values.items() if oid not in old}
+            kept.update({oid: by_source[source] for oid, source in mapped.items() if source in by_source})
+            ss[key] = kept
+        hidden = [oid for oid in ss.get("hidden_objects") or [] if oid not in old]
+        deleted = set(ss.get("hidden_plan_builtins") or [])
+        hidden.extend(oid for oid, source in mapped.items() if source in deleted and oid not in hidden)
+        ss["hidden_objects"] = hidden
+        if mapped:
+            ss["plan_builtin_objects"] = mapped
+        else:
+            ss.pop("plan_builtin_objects", None)
+
     # ---- room ----
     def _load_room(self, pid: str) -> Room:
         """스캔 그대로(+실측). 저장할 때는 이걸 고쳐서 저장한다 (가구 옮긴 자리가 스캔에 섞이지 않게)."""
         from worker.plan_room import mark_closet_fronts
         from worker.sink_seat import seat_sinks
-        from worker.tidy import tidy_openings
+        from worker.tidy import tidy_objects, tidy_openings
 
         p = self.get_project(pid)
         path = self.root / p["scan"]["room_json"]
         room = Room.model_validate_json(path.read_text(encoding="utf-8"))
-        fixed = seat_sinks(mark_closet_fronts(tidy_openings(room)), bath=lambda: self._raw_bath_sinks(pid, room))
+        untangled = tidy_objects(room)
+        if untangled is not room:
+            # 예전에 만든 집: 서로 파고든 스캔 가구를 풀기 전 모습을 한 번만 남겨 되돌릴 수 있게 한다
+            keep = path.with_name("room_before_objects.json")
+            if not keep.exists():
+                keep.write_text(room.model_dump_json(indent=2), encoding="utf-8")
+        fixed = seat_sinks(mark_closet_fronts(tidy_openings(untangled)), bath=lambda: self._raw_bath_sinks(pid, room))
+        fixed = self._close_stale_gaps(p, fixed)
         if fixed is not room:
             # 예전에 만든 집: 벽이 가로지르는 문, 겹친 문, 하부장 안에 묻힌 개수대, 표시 없는 붙박이장 앞면을 바로잡아 다시 써 두고 3D도 새로 만든다
             path.write_text(fixed.model_dump_json(indent=2), encoding="utf-8")
             if p.get("scene"):
                 self._rebuild(pid)
         return fixed
+
+    def _close_stale_gaps(self, p: dict, room: Room) -> Room:
+        """도면+스캔 집: 예전 트인 곳 규칙으로 도면 벽에 낸 구멍 가운데 지금 규칙으로는 안 낼 것을 집을 열 때 한 번 메운다.
+        고치기 전 집은 plan/room_before_gaps.json에 한 번만 남겨 되돌릴 수 있다. 판(GAPS_RULE)을 적어 다음부터는 안 본다"""
+        from recommender.plandiff import GAPS_RULE, stale_gaps
+        from worker.outline import floor_outline
+        from worker.plan_place import scan_faces
+
+        fp = p.get("floorplan") or {}
+        base = self.pdir(p["project_id"]) / "plan" / "scan_room.json"
+        if not (fp.get("place") or {}).get("found") or fp.get("gaps") == GAPS_RULE or not base.exists():
+            return room
+        if any(o.opening_id.startswith("so") for o in room.openings):
+            scan = Room.model_validate_json(base.read_text(encoding="utf-8"))
+            floors = scan.floors or ([scan.floor] if scan.floor else [o for o in [floor_outline(scan.walls)] if o])
+            gone = stale_gaps(scan_faces(scan).walls, room.walls, room.openings, floors)
+            if gone:
+                keep = base.parent / "room_before_gaps.json"
+                if not keep.exists():
+                    keep.write_text(room.model_dump_json(indent=2), encoding="utf-8")
+                room = room.model_copy(update={"openings": [o for o in room.openings if o.opening_id not in gone]})
+        p["floorplan"] = {**fp, "gaps": GAPS_RULE}
+        self._save_project(p)
+        return room
 
     def get_room(self, pid: str) -> Room:
         """지금 집 모습: 스캔 + 잰 가전 자리(scene_state.site_measures) + 옮기거나 크기를 바꾼 가구(scene_state.object_poses)."""
@@ -784,7 +913,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             old.unlink()
         path = d / f"floorplan{ext}"
         path.write_bytes(data)
-        p["floorplan"] = {"file": str(path.relative_to(self.root)), "name": Path(filename).name,
+        p["floorplan"] = {"file": str(path.relative_to(self.root)), "name": Path(filename).name, "source_id": hashlib.sha256(data).hexdigest(),
                           "content_type": self.FLOORPLAN_TYPES[ext], "uploaded_at": now()}
         return self._save_project(p)
 
@@ -940,9 +1069,10 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             f.write_text(self._load_room(pid).model_dump_json(indent=2), encoding="utf-8")
 
     @staticmethod
-    def _from_base(base: Room, now_room: Room, drop=(), calibrated: dict | None = None) -> Room:
+    def _from_base(base: Room, now_room: Room, drop=(), calibrated: dict | None = None, restore=()) -> Room:
         """스캔 그대로의 벽 자리·문·창에, 지금 집의 가구와 줄자로 잰 값을 얹는다 (도면으로 맞춘 값은 뺀다).
-        drop: 앞서 도면에서 가져다 놓은 물건 id. calibrated: 도면 벽에 맞춰 보정했던 스캔 가구 좌표(직접 옮기지 않았으면 원래 스캔 자리로 복원)"""
+        drop: 앞서 도면에서 가져다 놓은 물건 id. restore: 도면 붙박이장이 대체했던 스캔 id만 복구한다.
+        calibrated: 도면 벽에 맞춰 보정했던 스캔 가구 좌표(직접 옮기지 않았으면 원래 스캔 자리로 복원)"""
         measured = {w.wall_id: w.measured for w in now_room.walls}
         walls = []
         for w in base.walls:
@@ -962,6 +1092,8 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
                 objs.append(base_objs[o.object_id])
             else:
                 objs.append(o)
+        present = {o.object_id for o in objs}
+        objs.extend(o for o in base.objects if o.object_id in restore and o.object_id not in present)
         return base.model_copy(update={"walls": walls, "objects": objs})
 
     def _apply_place(self, p: dict, fp: dict, room: Room, plan: Room, pl) -> dict:
@@ -972,21 +1104,26 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         스캔 그대로의 집(plan/scan_room.json)에서 매번 다시 맞추므로 몇 번을 맞춰도 쌓이지 않는다.
         자리를 못 찾았거나 어림한 도면이면 3D는 스캔 그대로 두고, 못 찾았을 때만 길이가 비슷한 벽끼리 맞춘다.
         """
-        from recommender.plandiff import reconcile
-        from recommender.planfit import calibrate_scan_objects, plan_structure, plan_transform, scan_beams
+        from recommender.plandiff import GAPS_RULE, reconcile
+        from recommender.planfit import calibrate_scan_objects, plan_builtin_scan_duplicates, plan_structure, plan_transform, scan_beams
         from worker.ceiling import scan_ceiling_m
         from worker.orient import clear_side_walls, fix_wall_facing_fixtures
         from worker.outline import floor_outline
         from worker.plan_place import scan_faces
         from worker.plan_spaces import outside_walls
-        from worker.tidy import tidy_openings
+        from worker.tidy import tidy_objects, tidy_openings
         from worker.wall_edit import replay
 
         pid = p["project_id"]
         self._keep_base(pid)
-        room = scan = self._from_base(self._scan_base(pid), room, drop=fp.get("objects") or (), calibrated=fp.get("calibrated"))
+        # 참고 도면을 교체하면 floorplan.objects는 새로 시작한다. 앞 도면에서 만든 붙박이장은
+        # scene의 원본 연결에도 남아 있으므로 스캔 가구로 다시 섞이지 않게 함께 뺀다.
+        prior_objects = set(fp.get("objects") or ()) | set(p["scene_state"].get("plan_builtin_objects") or {})
+        room = scan = self._from_base(self._scan_base(pid), room, drop=prior_objects, calibrated=fp.get("calibrated"),
+                                     restore=p["scene_state"].get("plan_builtin_replaced_scan_ids") or ())
         dims = fp.get("scale_from") == "dimensions"
         changed, added, diffs, plan_objects, calibrated = [], [], [], [], {}
+        builtin_reviews, duplicates = list(getattr(plan, "plan_builtin_reviews", [])), {}
         size = "none"
         if pl.found:
             same = PLAN_SCALE_OK[0] <= pl.scale <= PLAN_SCALE_OK[1]
@@ -1007,7 +1144,9 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             walls, openings, added, changed, wall_map, labels, plan_objects = plan_structure(
                 faces.walls, faces.openings, plan.walls, plan.openings, place, keep_size=dims, height_m=ceiling,
                 plan_labels=plan.labels, plan_objects=plan.objects, scan_floors=floors, outside_walls=outside_walls(plan),
-                scan_objects=room.objects)
+                scan_objects=room.objects, builtin_reviews=builtin_reviews)
+            duplicates = plan_builtin_scan_duplicates(room.objects, plan_objects)
+            replaced = {sid for ids in duplicates.values() for sid in ids}
             scan_objs = calibrate_scan_objects(room.objects, faces.walls, walls)
             # 도면 벽이 스캔 벽보다 안쪽이라 옆면이 벽에 묻힌 장 줄은 빼낸다. 스캔에서 이미 벽에 걸쳐 있던 것(벽을 가운데 줄로 그린 파일)은 그대로 둔다
             in_scan = {o.object_id for o, c in zip(room.objects, clear_side_walls(room.objects, room.walls)) if c.position != o.position}
@@ -1015,10 +1154,12 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             scan_objs = fix_wall_facing_fixtures(scan_objs, walls)
             calibrated = {n.object_id: [list(n.position), n.yaw_rad]
                           for old, n in zip(room.objects, scan_objs) if (n.position, n.yaw_rad) != (old.position, old.yaw_rad)}
+            scan_objs = [o for o in scan_objs if o.object_id not in replaced]
             # 방 이름·전체 바닥: 집 전체를 아는 도면 이름을 쓰고(없으면 스캔 구역 이름 그대로), 집 전체 벽 테두리가 바닥이 되도록 부분 스캔 바닥은 비운다
-            room = tidy_openings(room.model_copy(update={"walls": walls, "openings": openings, "objects": scan_objs + plan_objects,
+            room = tidy_openings(tidy_objects(room.model_copy(update={"walls": walls, "openings": openings, "objects": scan_objs + plan_objects,
+                                                         "plan_builtin_reviews": builtin_reviews,
                                                          "floor": None, "floors": None,
-                                                         **({"labels": labels} if labels else {})}))
+                                                         **({"labels": labels} if labels else {})})))
             # 도면과 스캔이 다를 때 (지예, 2026-12-07): 벽은 도면 그대로, 스캔에서 뚫린 곳만 도면 벽에 트인 곳으로 낸다.
             # 트인 곳은 벽 끝까지 갈 수 있어 문·창 자리 바로잡기(tidy_openings) 뒤에 낸다
             fixed_up = reconcile(faces.walls, room.walls, room.openings, floors)
@@ -1051,8 +1192,22 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         asked = fp.get("choices") or {}
         diffs = [{**d, "asked": d["key"] in asked} for d in diffs]
         p["floorplan"] = {**fp, "place": pl.as_dict(), "note": None, "diffs": diffs,
-                          "objects": [o.object_id for o in plan_objects], "calibrated": calibrated,
+                          "objects": [o.object_id for o in plan_objects], "calibrated": calibrated, "gaps": GAPS_RULE,
                           "applied": {"walls": fixed, "openings": changed, "added": added, "by": by, "size": size, "at": now()}}
+        self._sync_plan_builtin_objects(p, room, from_plan=True, source_room=plan)
+        ss = p["scene_state"]
+        if duplicates:
+            ss["plan_builtin_replaced_scan_ids"] = sorted({sid for ids in duplicates.values() for sid in ids})
+            mapped = ss.get("plan_builtin_objects") or {}
+            ss["plan_builtin_scan_replacements"] = {mapped[oid]: ids for oid, ids in duplicates.items() if oid in mapped}
+            hidden = self._hidden(p)
+            for oid, ids in duplicates.items():
+                if any(sid in hidden for sid in ids) and oid not in hidden:
+                    hidden.append(oid)
+        else:
+            ss.pop("plan_builtin_replaced_scan_ids", None)
+            ss.pop("plan_builtin_scan_replacements", None)
+        self._capture_plan_builtin_hidden(p)
         self._rejudge_all(self.get_room(pid), p)
         self._save_project(p)
         self._rebuild(pid)
@@ -1224,7 +1379,9 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         if not base.exists():
             return False
         meta = fp or p.get("floorplan") or {}
-        room = self._from_base(self._scan_base(pid), self._load_room(pid), drop=meta.get("objects") or (), calibrated=meta.get("calibrated"))
+        prior_objects = set(meta.get("objects") or ()) | set(p["scene_state"].get("plan_builtin_objects") or {})
+        room = self._from_base(self._scan_base(pid), self._load_room(pid), drop=prior_objects, calibrated=meta.get("calibrated"),
+                               restore=p["scene_state"].get("plan_builtin_replaced_scan_ids") or ())
         base.unlink()
         back = {}
         for scan_id, plan_id in ((fp or p.get("floorplan") or {}).get("wall_map") or {}).items():
@@ -1234,6 +1391,9 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         self._rescale_house(p, room)
         self._save_room(pid, room)
         self._rejudge_all(self.get_room(pid), p)
+        self._sync_plan_builtin_objects(p, room)
+        p["scene_state"].pop("plan_builtin_replaced_scan_ids", None)
+        p["scene_state"].pop("plan_builtin_scan_replacements", None)
         return True
 
     def clear_floorplan(self, pid: str) -> dict:
@@ -1402,9 +1562,66 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
                 k += len(rec["added"])
                 zs = {z["zone_id"]: z for z in self.db.list("zone", parent=pid)}
             k += 1
+        clipped = changed
+        joined = self._join_others(p, zs, room)
+        thin = self._drop_thin_others(p, {z["zone_id"]: z for z in self.db.list("zone", parent=pid)} if joined else zs)
+        changed = clipped or joined or thin
         if changed:
             self._save_project(p)
-        return {"changed": changed, "zones": self.list_zones(pid)}
+        return {"changed": changed, "clipped": clipped, "joined": joined, "thinned": thin, "zones": self.list_zones(pid)}
+
+    def _drop_thin_others(self, p: dict, zs: dict) -> bool:
+        """얇은 '기타' 띠를 지운다 (12-17 전에는 대각선 경계 위에 다시 그리면 세모 자투리가 기타로 남았다).
+        그 위에 놓인 제품은 그대로 두고, 놓인 자리를 품은 다른 영역이 있으면 그 영역으로 옮긴다. 저장은 부른 쪽이 한다"""
+        from .kitchen_area import in_poly
+        from .zone_clip import thin
+        gone = [z for z in zs.values() if z.get("purpose") == "other" and z.get("name") == "기타"
+                and len(z.get("polygon_m") or []) >= 3 and thin(z["polygon_m"])]
+        rest = [z for z in zs.values() if z not in gone and len(z.get("polygon_m") or []) >= 3]
+        for z in gone:
+            self.db.delete("zone", z["zone_id"])
+            for x in p["scene_state"]["placements"]:
+                if x.get("zone_id") == z["zone_id"]:
+                    home = next((o for o in rest if x.get("center_xz") and in_poly(tuple(x["center_xz"]), o["polygon_m"])), None)
+                    if home:
+                        x["zone_id"] = home["zone_id"]
+                    else:
+                        x.pop("zone_id", None)
+        return bool(gone)
+
+    def _join_others(self, p: dict, zs: dict, room) -> bool:
+        """변을 맞대고 이어진 '기타' 영역들을 하나로 (12-16 전에는 가운데에 그리면 둘레가 기타 둘로 잘려 저장됐다).
+        번호가 앞선 영역이 남고, 지운 영역에 놓인 제품은 남은 영역으로 옮긴다. p의 제품만 고치고 저장은 부른 쪽이 한다"""
+        from recommender.fit import zone_walls
+        from .kitchen_area import poly_area
+        from .zone_clip import union
+        num = lambda z: int(z["zone_id"].split("_")[-1]) if z["zone_id"].split("_")[-1].isdigit() else 0
+        others = sorted((z for z in zs.values() if z.get("purpose") == "other" and z.get("name") == "기타"
+                         and len(z.get("polygon_m") or []) >= 3), key=num)
+        joined = False
+        i = 0
+        while i < len(others):
+            a = others[i]
+            for b in others[i + 1:]:
+                poly = union([a["polygon_m"], b["polygon_m"]])
+                # 겹친 기타(넓이가 합보다 작음)나 계단 근사로 넓이가 크게 바뀐 것은 건드리지 않는다
+                if poly is None or abs(poly_area(poly) - poly_area(a["polygon_m"]) - poly_area(b["polygon_m"])) > 0.02 * poly_area(poly):
+                    continue
+                zz = Zone(zone_id=a["zone_id"], purpose="other", polygon_m=poly)
+                a = {**a, "polygon_m": zz.polygon_m, "wall_ids": [],
+                     "auto_wall_ids": [w.wall_id for w in zone_walls(room or self.get_room(p["project_id"]), zz, self.fit_cfg)]}
+                self.db.put("zone", a["zone_id"], a, parent=p["project_id"])
+                self.db.delete("zone", b["zone_id"])
+                for x in p["scene_state"]["placements"]:
+                    if x.get("zone_id") == b["zone_id"]:
+                        x["zone_id"] = a["zone_id"]
+                others.remove(b)
+                others[i] = a
+                joined = True
+                break
+            else:
+                i += 1
+        return joined
 
     def zones_from_rooms(self, pid: str) -> list[dict]:
         """영역이 하나도 없을 때 벽으로 닫힌 방 이름(도면 글자 등)으로 영역을 미리 만든다. 용도를 모르는 방·한 칸짜리 집은 건너뛴다."""
@@ -1419,7 +1636,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             return []
         from worker.rooms import reading_order, split_by_spots
 
-        from .kitchen_area import in_poly, poly_area
+        from .kitchen_area import poly_area
         labels = self.get_room(pid).labels
         out = []
         for r in [rooms[i] for i in reading_order([r["polygon"] for r in rooms])]:  # 번호가 오른쪽 위부터 이어지게 그 차례로 만든다
@@ -1427,12 +1644,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
                 continue
             # 벽 없이 이어진 칸에 용도가 다른 이름이 여럿이면 (집도면 '주방 및 식당'·'거실') 이름 자리마다 나눈다.
             # 하나로 두면 주방 영역이 없어 하우니가 주방을 못 고른다 (12-15)
-            named, seen = [], set()
-            for lb in labels:
-                k = purposes_of_name(lb.text)
-                if k and k[0] not in seen and in_poly(tuple(lb.at), r["polygon"]):
-                    seen.add(k[0])
-                    named.append((lb.text, k[0], tuple(lb.at)))
+            named = self._name_spots(labels, r["polygon"])
             parts = [(r["name"], (purposes_of_name(r["name"]) or [None])[0], r["polygon"])]
             if len(named) >= 2:
                 cut = split_by_spots(r["polygon"], [x[2] for x in named])
@@ -1446,6 +1658,59 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
                 except Invalid:  # 주방 검사에 걸린 칸은 직접 그리게 둔다
                     continue
         return out
+
+    @staticmethod
+    def _name_spots(labels, poly) -> list[tuple]:
+        """칸 안의 도면 이름 가운데 용도가 서로 다른 것만 (이름, 용도, 자리). 용도가 같으면 앞의 것"""
+        from recommender.areas import purposes_of_name
+
+        from .kitchen_area import in_poly
+        named, seen = [], set()
+        for lb in labels:
+            k = purposes_of_name(lb.text)
+            if k and k[0] not in seen and in_poly(tuple(lb.at), poly):
+                seen.add(k[0])
+                named.append((lb.text, k[0], tuple(lb.at)))
+        return named
+
+    def _square_split_zones(self, pid: str, room, cells: list[dict], zones: list[dict]) -> bool:
+        """예전 나누기로 저장된 자동 영역을 지금 나누기로 바꾼다. 예전 나누기 둘:
+        12-17 전 수직 이등분선(경계가 대각선), 그 뒤 선 너머 막힌 구석까지 한쪽에 붙이던 것(복도 구석이 거실로).
+        그 칸의 이름 영역이 모두 예전 모양 그대로일 때만 (하나라도 손댔으면 그대로 둔다). 바꾼 게 있으면 True"""
+        import math
+
+        from recommender.fit import zone_walls
+        from worker.rooms import bisect_by_spots, split_by_spots
+
+        same = lambda a, b: len(a) == len(b) and all(math.dist(p, q) < 0.01 for p, q in zip(a, b))  # noqa: E731
+        changed = False
+        for c in cells:
+            named = self._name_spots(room.labels, c["polygon"])
+            if len(named) < 2:
+                continue
+            spots = [x[2] for x in named]
+            new = split_by_spots(c["polygon"], spots)
+            for old in (bisect_by_spots(c["polygon"], spots), split_by_spots(c["polygon"], spots, apart=False)):
+                hits = []
+                for (_, kind, _), was, now in zip(named, old, new):
+                    z = next((z for z in zones if z.get("purpose") == kind and same(z.get("polygon_m") or [], was)), None)
+                    if z is None or len(now) < 3:
+                        break
+                    hits.append((z, now))
+                else:
+                    break
+            else:
+                continue
+            if hits:
+                for z, now in hits:
+                    if same(z["polygon_m"], now):
+                        continue
+                    zz = Zone(zone_id=z["zone_id"], purpose=z["purpose"], polygon_m=[tuple(map(float, q)) for q in now])
+                    self.db.put("zone", z["zone_id"], {**z, "polygon_m": zz.polygon_m, "wall_ids": [],
+                                                       "auto_wall_ids": [w.wall_id for w in zone_walls(room, zz, self.fit_cfg)]},
+                                parent=pid)
+                    changed = True
+        return changed
 
     def _apply_project_style_to_new_zone(self, pid: str, zid: str) -> None:
         st = self.get_project(pid)["style"]
@@ -1522,7 +1787,10 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
                     self.update_zone(pid, zid, name=name, purpose=(purposes_of_name(name) or ["other"])[0])
             except (Invalid, NotFound):
                 continue
-        return bool(fixes)
+        if fixes:
+            zones = self.db.list("zone", parent=pid)
+        keep = [c for c in cells if not is_nook(c, room.labels)]
+        return self._square_split_zones(pid, room, keep, zones) or bool(fixes)
 
     def get_zone(self, pid: str, zid: str) -> dict:
         z = self.db.get("zone", zid)
@@ -1653,7 +1921,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         sides = 벽마다 왼쪽·오른쪽 면이 보는 방 (벽 start→end 방향 기준)
         zone_sides = 같은 모양으로 벽면마다 닿은 그린 영역 (영역 단위로 벽지 칠하기)
         bath_sinks = 개수대 가운데 욕실 세면대인 것 (주방 싱크대로 셈하지 않는다)"""
-        from worker.rooms import area_sides, balconies, bath_sinks, find_rooms, is_nook, name_rooms
+        from worker.rooms import area_sides, balconies, bath_sinks, find_rooms, is_nook, name_rooms, paint_sides
 
         p = self.get_project(pid)
         room = self._standing(self.get_room(pid), p)
@@ -1665,13 +1933,15 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             prod = self.catalog.get(x.get("sku"))
             if prod and x.get("center_xz"):
                 things.append((prod.category, tuple(x["center_xz"])))
-        rooms, sides = find_rooms(room.walls)
-        rooms = [r for r in rooms if not is_nook(r, room.labels)]
+        cells, raw = find_rooms(room.walls)
+        rooms = [r for r in cells if not is_nook(r, room.labels)]
         keep = {r["room_id"] for r in rooms}
-        sides = {w: {k: [g for g in segs if g[2] in keep] for k, segs in s.items()} for w, s in sides.items()}
+        sides = {w: {k: [g for g in segs if g[2] in keep] for k, segs in s.items()} for w, s in raw.items()}
         named = name_rooms(rooms, things, room.labels, balconies(rooms, sides, room.walls, room.openings))
+        # 벽지: 좁은 칸·덕트 벽도 맞닿은 방 것으로 (지예 12-16: 방을 다 칠해도 붙박이장 띠·발코니 바깥 띠 벽이 그대로)
+        sides = paint_sides(cells, raw, room.walls, keep)
         zones = [z for z in self.list_zones(pid) if len(z.get("polygon_m") or []) >= 3]
-        zone_sides = area_sides(room.walls, [{"id": z["zone_id"], "polygon": z["polygon_m"]} for z in zones]) if zones else {}
+        zone_sides = area_sides(room.walls, [{"id": z["zone_id"], "polygon": z["polygon_m"]} for z in zones], sides, rooms) if zones else {}
         sinks = [(o.object_id, (o.position[0], o.position[2])) for o in room.objects if o.category == "sink"]
         basins = bath_sinks(sinks, named, self.list_zones(pid), things) if sinks else set()
         return {"rooms": named, "sides": sides, "zone_sides": zone_sides, "bath_sinks": sorted(basins)}
@@ -1871,12 +2141,15 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         out = []
         for x in self._others(p, exclude):
             side = None
+            clearance = None
             if not is_decor(x.get("sku")):
                 try:
-                    side = self.catalog.get(x.get("model_sku") or x["sku"]).clearance_mm.side
+                    gap = self.catalog.get(x.get("model_sku") or x["sku"]).clearance_mm
+                    side = gap.side
+                    clearance = gap.model_dump()
                 except KeyError:
                     side = None
-            out.append({**x, "side_mm": side or 0})
+            out.append({**x, "side_mm": side or 0, **({"clearance_mm": clearance} if clearance else {})})
         return out
 
     def _gaps(self, room: Room, p: dict, prod: Product, pose: Pose, exclude: str | None, base: float) -> dict:
@@ -1889,6 +2162,29 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         elif prod.sku in self.CABINETS:
             others = [x for x in others if not self._inset(x.get("sku"))]
         return measure_gaps(room, prod, pose, self.fit_cfg, others=others, hidden=self._blocked_off(p), base=base)
+
+    def place_clearances(self) -> dict:
+        """벽에 붙일 때 띄울 여유(mm) {sku: {side, back, top}}. 카탈로그 값과 다른 모델만. 판정은 카탈로그 값 그대로 본다.
+        - LG 여유 값이 없는 모델: 같은 종류·같은 설치 방식 모델의 값을 빌린다 (장 안에 넣을 때와 같은 값, recommender.cabinet_fit)
+        - 세탁기·건조기류: LG 세탁기 설치 가이드의 최소 50 mm (laundry_stack.GUIDE)"""
+        if getattr(self, "_place_clear", None) is None:
+            from recommender.cabinet_fit import borrowed_clearances
+            from .service_home import LAUNDRY_CATS
+            borrowed, out = borrowed_clearances(self.catalog.products), {}
+            for q in self.catalog.products:
+                c, b = q.clearance_mm, borrowed.get(q.sku, {})
+                got = {a: getattr(c, a) if getattr(c, a) is not None else b.get(a) for a in ("side", "back", "top")}
+                if q.category in LAUNDRY_CATS:
+                    got.update({a: max(50.0, got[a] or 0) for a in ("side", "back")})
+                if any(got[a] != getattr(c, a) for a in got):
+                    out[q.sku] = got
+            self._place_clear = out
+        return self._place_clear
+
+    def _placing(self, prod: Product) -> Product:
+        """벽에 붙일 자리를 잡을 때 쓰는 제품: 띄울 여유를 채운 사본."""
+        got = self.place_clearances().get(prod.sku)
+        return prod.model_copy(update={"clearance_mm": prod.clearance_mm.model_copy(update=got)}) if got else prod
 
     def _pose(self, room: Room, prod: Product, center_xz, yaw_rad: float, snap: bool, p: dict | None = None) -> Pose:
         if len(center_xz) != 2:
@@ -1905,7 +2201,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             return hang(self._wall_faces(room, p, gone), pose, d.w / 1000, d.d / 1000) or pose if d.w and d.d else pose
         if gone:  # 철거한 벽에는 붙지 않는다
             room = room.model_copy(update={"walls": [w for w in room.walls if w.wall_id not in gone]})
-        return snap_to_wall(room, prod, pose, self.fit_cfg, reach_m=MOUNT_REACH_M if kind else None)
+        return snap_to_wall(room, self._placing(prod), pose, self.fit_cfg, reach_m=MOUNT_REACH_M if kind else None)
 
     @staticmethod
     def _wall_faces(room: Room, p: dict | None, gone: set[str]) -> list[tuple]:
@@ -1932,11 +2228,11 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
 
     def _settle(self, room: Room, p: dict, prod: Product, pose: Pose, exclude: str | None = None) -> Pose:
         """올려 두는 가전이 윗면 가장자리에 걸치면 다 올라오는 자리로 당긴다."""
-        size = can_sit(prod) and prod.product_dims_mm
+        size = can_sit(prod) and support_size(prod)
         host = surface_under(pose.center_xz, self._tops(room, p, prod, exclude)) if size else None
         if not host:
             return pose
-        return Pose(settle_on(host, pose.center_xz, pose.yaw_rad, size.w / 1000, size.d / 1000), pose.yaw_rad, pose.wall_id)
+        return Pose(settle_on(host, pose.center_xz, pose.yaw_rad, *size), pose.yaw_rad, pose.wall_id)
 
     # ---- 장 칸에 끼워 넣기 (recommender/slot.py) ----
     SCAN_HOST_MAX_M = 1.0  # 스캔한 수납장 가운데 이보다 낮은 것(싱크대·하부장)은 칸을 내줄 수 있는 장으로 본다
@@ -2064,7 +2360,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
     COUNTER_SCANNED = frozenset({"storage"})  # 스캔한 낮은 수납장(싱크대·하부장)은 조리대로 본다
 
     def _inset(self, sku: str | None) -> bool:
-        """하부장과 한 몸으로 들어가는 제품: 빌트인 정수기(하부장 안), 인덕션(상판)."""
+        """하부장 안의 정수기·매립 인덕션. 포터블의 지지 면은 매립 구조가 아니다."""
         if not sku or is_decor(sku):
             return False
         try:
@@ -2209,7 +2505,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
                        "decor:tvstand", "decor:cab_sink", "decor:cab_drawer", "decor:cab_dishwasher", "decor:cab_counter"}) | CABINETS
 
     def _tops(self, room: Room, p: dict, prod: Product, exclude: str | None = None) -> list[dict]:
-        """이 제품을 올릴 수 있는 윗면. 인덕션은 조리대(하부장·아일랜드·스캔한 낮은 수납장)에만."""
+        """매립 인덕션만 가공 가능한 조리대로 제한하고 포터블은 실제 탁자 윗면도 쓴다."""
         return self._surfaces(room, p, exclude, counters=needs_counter(prod))
 
     def _surfaces(self, room: Room, p: dict, exclude: str | None = None, counters: bool = False) -> list[dict]:
@@ -2377,6 +2673,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         self._cabinets_sync(p, room)  # 장 판정은 옆 장까지 다 놓인 뒤에
         self._model_review_placements(p)
         self._appliance_site_sync(room, p)
+        self._measure_sync(room, p)
 
     def pose_check(self, pid: str, sku: str, center_xz, yaw_rad: float = 0.0, snap: bool = True,
                    placement_id: str | None = None, size_m=None, base_m: float | None = None, slot: bool = True,
@@ -2780,7 +3077,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         steps = [0.0] + [s * i * 0.1 for i in range(1, int(self.ALIGN_SLIDE_M / 0.1) + 1) for s in (1, -1)]
         for w in walls[:3]:
             for shift in steps:
-                pose = against_wall(room, prod, w, at, self.fit_cfg, shift)
+                pose = against_wall(room, self._placing(prod), w, at, self.fit_cfg, shift)
                 if pose and self._judge(room, p, prod, pose, exclude).verdict.value != "no_fit":
                     return pose
         return None
@@ -2948,8 +3245,13 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             y["yaw_rad"] = y["yaw_rad"] + turn
             y["wall_id"] = None
 
-    def delete_placement(self, pid: str, placement_id: str) -> dict:
+    def delete_placement(self, pid: str, placement_id: str, keep_inside: bool = False) -> dict:
         room, p = self.get_room(pid), self.get_project(pid)
+        if keep_inside:  # 맞춤장만 지운다: 장과 같이 만든 가전도 장에서 빼서 그 자리에 남긴다
+            for y in p["scene_state"]["placements"]:
+                if y.get("in_cab") == placement_id:
+                    app_out(y)
+                    y.pop("cab_made", None)
         self._drop_placement(p, placement_id)
         self._rejudge_all(room, p)
         self._save_project(p)
