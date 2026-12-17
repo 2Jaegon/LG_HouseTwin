@@ -1,0 +1,25 @@
+"""#번호로 집은 대상 고치기: 키 없이 규칙으로 읽기"""
+import pytest
+
+from core.ai_target import read_target, rule_target
+
+
+@pytest.mark.parametrize("text, want", [
+    ("#866c2 지워 줘", ("remove", 0, 0, 0)),
+    ("#866c2 빼줘", ("remove", 0, 0, 0)),
+    ("#866c2 왼쪽으로 30cm 옮겨 줘", ("move", -30, 0, 0)),
+    ("#866c2를 오른쪽으로 0.5m", ("move", 50, 0, 0)),
+    ("#866c2 앞으로 100mm 당겨", ("move", 0, 10, 0)),
+    ("#866c2 돌려 줘", ("rotate", 0, 0, 90)),
+    ("#866c2 왼쪽으로 45도 돌려", ("rotate", 0, 0, -45)),
+    ("#866c2 반대로 돌려", ("rotate", 0, 0, 180)),
+    ("#866c2 이건 뭐야?", ("none", 0, 0, 0)),
+])
+def test_rule_target(text, want):
+    r = rule_target(text)
+    assert (r.action, r.right_cm, r.forward_cm, r.turn_deg) == want
+
+
+def test_read_target_without_key_uses_rules():
+    r, engine = read_target("#866c2 지워", [{"hash": "866c2", "kind": "placement", "label": "냉장고"}])
+    assert (r.action, engine) == ("remove", "rules")

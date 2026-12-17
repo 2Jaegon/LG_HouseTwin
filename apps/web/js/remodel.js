@@ -85,6 +85,7 @@ import { ANTENNA_UP_M } from "./wifi/scene.js";
 import { contourLabels } from "./wifi/contours.js";
 import { colorAt, diffColorAt } from "./wifi/palette.js";
 import { paneTabs, paneAttr, wirePaneTabs, revealPane } from "./panetabs.js";
+import { houseHashes } from "./objhash.js";
 import { ENCLOSURE, WIDTHS_MHZ, DEFAULT_WIDTH_MHZ, MATERIALS as WIFI_MATERIALS, WALL_CHOICES as WIFI_WALL_CHOICES } from "./wifi/materials.js";
 import { CAUSES as WIFI_CAUSES, MODES as WIFI_MODES, RANGES as WIFI_RANGES, labelText as wifiLabel, legendHtml as wifiLegend, summarize as wifiSummary,
   summaryHtml as wifiSumHtml, probeHtml as wifiProbeHtml, probeBadges as wifiBadges, mbpsValue } from "./wifi/ui.js";
@@ -733,6 +734,7 @@ export async function customer(pid) {
         return;
       }
       if (!project || !room) return; // 집을 다 받기 전에 누른 것은 넘긴다
+      if (aimPick) { aimPick(hit, point); return; } // 하우니 포인터: 고르기만 하고 다른 동작은 하지 않는다
       if(curtainArm){curtainArm(hit||{});return;} // 커튼 달 창 고르기: 창이 아니면 패널이 '창문을 골라 주세요'
       if(lightArm&&point){lightArm(point,hit||{});return;}
       if(laundryRealState){laundryPanel?.dispose();laundryPanel=null;}
@@ -903,6 +905,7 @@ export async function customer(pid) {
   let mode = "move", draft = [], dragging = null, version = -1, zoneSel = null, project, room, zones, pv;
   let dims = null; // 도면 치수 대조 (GET floorplan/compare), 평면도 치수줄
   let homeInfo = null, tourLater = null; // 우리 집 정보 (보유 가전·설비 핀)
+  let aimPick = null; // 하우니 포인터: 3D에서 누른 대상의 해시번호를 입력란에 넣는 중
   let renderGuide = () => false; // 막 만든 집 첫 맞추기 안내 (아래에서 채운다). 띄웠으면 true
   let finishDesignReady;
   const designReady=new Promise(resolve=>{finishDesignReady=resolve;});
@@ -5791,6 +5794,42 @@ export async function customer(pid) {
   botIn.addEventListener("paste", (e) => { const f = [...(e.clipboardData?.files || [])].find((x) => x.type.startsWith("image/")); if (f) { e.preventDefault(); takePhoto(f); } });
   document.getElementById("botPanel").addEventListener("dragover", (e) => e.preventDefault());
   document.getElementById("botPanel").addEventListener("drop", (e) => { const f = e.dataTransfer?.files?.[0]; if (f) { e.preventDefault(); takePhoto(f); } });
+  // 하우니 포인터: 단추를 누르고 3D에서 대상을 누르면 그 대상의 해시번호(#a3f9c)를 입력란 커서 자리에 넣는다.
+  // 번호는 서버(core/objhash.py)와 같은 규칙으로 id에서 계산한다. 서버는 그 번호의 대상만 고친다
+  const aimBtn = document.getElementById("botAim");
+  const hashOf = (kind, id) => houseHashes([
+    ...project.scene_state.placements.map((x) => ["placement", x.placement_id]), ...room.objects.map((o) => ["object", o.object_id]),
+    ...room.openings.map((o) => ["opening", o.opening_id]), ...room.walls.map((w) => ["wall", w.wall_id]),
+    ...(zones || []).map((z) => ["zone", z.zone_id]), ...(project.scene_state.ceiling_lights || []).map((x) => ["light", x.light_id]),
+    ...(project.scene_state.curtains || []).map((x) => ["curtain", x.curtain_id]), ...(project.scene_state.groups || []).map((g) => ["group", g.group_id]),
+    ...(homeInfo?.owned || []).map((o) => ["owned", o.id]),
+  ]).get(`${kind}:${id}`);
+  const aimTarget = (hit, point) => {
+    if (hit?.type === "placement" || hit?.type === "object" || hit?.type === "light" || hit?.type === "curtain") return [hit.type, hit.id];
+    if (hit?.type === "wall") return hit.opening ? ["opening", hit.opening] : ["wall", hit.id];
+    const z = point && (zones || []).filter((q) => inPoly(point, q.polygon_m)).sort((a, b) => Math.abs(polyArea(a.polygon_m)) - Math.abs(polyArea(b.polygon_m)))[0];
+    return z ? ["zone", z.zone_id] : null;
+  };
+  const polyArea = (poly) => poly.reduce((a, [x, y], i) => { const [u, v] = poly[(i + 1) % poly.length]; return a + x * v - u * y; }, 0) / 2;
+  const aimEsc = (e) => { if (e.key === "Escape") { e.stopPropagation(); e.preventDefault(); stopAim(); } };
+  const stopAim = () => {
+    aimPick = null; aimBtn.setAttribute("aria-pressed", "false"); studio.classList.remove("aiming");
+    document.removeEventListener("keydown", aimEsc, true); setHint(); botIn.focus();
+  };
+  aimBtn.onclick = () => {
+    if (aimPick) { stopAim(); return; }
+    aimBtn.setAttribute("aria-pressed", "true"); studio.classList.add("aiming");
+    document.addEventListener("keydown", aimEsc, true);
+    setHint("하우니에게 알려 줄 대상을 3D에서 누르세요 · Esc 취소");
+    aimPick = (hit, point) => {
+      const t = aimTarget(hit, point), h = t && hashOf(...t);
+      if (!h) { setHint("번호를 붙일 대상이 없는 곳이에요. 가구·가전·벽·문을 누르세요 · Esc 취소"); return; }
+      const at = botIn.selectionStart ?? botIn.value.length, end = botIn.selectionEnd ?? at;
+      const pre = botIn.value.slice(0, at), tag = `${pre && !/\s$/.test(pre) ? " " : ""}#${h} `;
+      botIn.setRangeText(tag, at, end, "end");
+      stopAim();
+    };
+  };
   botForm.onsubmit = (e) => {
     e.preventDefault();
     const prompt = botIn.value.trim(), image = botPhoto;
@@ -5852,6 +5891,9 @@ export async function customer(pid) {
         else if(r.actions.includes('recommend')||r.actions.includes('manual'))showHauniAppliances(r.actions.includes('manual')?'manual':'recommend');
       } else if (d.type === "message") {
         wait.innerHTML = `<p>${esc(d.message)}</p>`;
+      } else if (d.type === "target_edit") { // '#번호'로 집은 대상만 고쳤다 (core/service_target.py)
+        wait.innerHTML = `<p>${esc(d.message)}</p>`;
+        if (d.changed) { if (d.undo) remember({ kind: "asmUndo" }); await refresh(true); }
       } else if (d.type === "kitchen") {
         // 주방 만들기 중 모델·품목 이야기: 카드로 고른 것과 같은 상태로 (서버가 말 → 고른 상태로만 바꿨다)
         wait.remove();
@@ -6745,7 +6787,9 @@ function botHtml() {
       <div class="bot-photo-prev" id="botPhotoPrev" hidden></div>
       <form class="bot-form" id="botForm"><label class="bot-photo" title="사진 붙이기"><input type="file" id="botPhoto" accept="image/jpeg,image/png,image/webp" hidden>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-          <span class="sr">사진 붙이기</span></label><input id="botIn" maxlength="500" autocomplete="off" placeholder="예) 화이트 우드 주방, 식기세척기 넣어서 500만 원 안" aria-label="하우니에게 말하기">
+          <span class="sr">사진 붙이기</span></label><button type="button" class="bot-photo bot-aim" id="botAim" aria-pressed="false" title="3D에서 대상 골라 번호 넣기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l12 6.5-5.2 1.6L10.5 18z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <span class="sr">3D에서 대상 골라 번호 넣기</span></button><input id="botIn" maxlength="500" autocomplete="off" placeholder="예) 화이트 우드 주방, 식기세척기 넣어서 500만 원 안" aria-label="하우니에게 말하기">
         <button class="primary" aria-label="보내기">보내기</button></form>
     </section>
     <div class="bot-hint" id="botHint" hidden><button class="bot-hint-main" data-open title="하우니 제안 보기"><span></span><b>보기</b></button><button class="bot-x" data-pass aria-label="제안 닫기">×</button></div>

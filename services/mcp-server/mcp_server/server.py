@@ -92,15 +92,20 @@ def _wrap(fn):
     return inner
 
 
-def _brief_room(room) -> dict:
+def _brief_room(room, tag: dict) -> dict:
+    """tag: {(종류, id): 해시번호} (하우니 '#번호'와 같은 번호)"""
     return {
-        "walls": [{"wall_id": w.wall_id, "length_m": w.scanned.length_m, "height_m": w.scanned.height_m,
-                   "measured": w.measured.model_dump(exclude_none=True) if w.measured else None,
+        "walls": [{"wall_id": w.wall_id, "hash": tag.get(("wall", w.wall_id)), "length_m": w.scanned.length_m,
+                   "height_m": w.scanned.height_m, "measured": w.measured.model_dump(exclude_none=True) if w.measured else None,
                    "start": w.start, "end": w.end} for w in room.walls],
-        "openings": [o.model_dump() for o in room.openings],
-        "objects": [{"object_id": o.object_id, "category": o.category, "bbox_m": o.bbox_m.model_dump(),
-                     "position": o.position} for o in room.objects],
+        "openings": [{**o.model_dump(), "hash": tag.get(("opening", o.opening_id))} for o in room.openings],
+        "objects": [{"object_id": o.object_id, "hash": tag.get(("object", o.object_id)), "category": o.category,
+                     "bbox_m": o.bbox_m.model_dump(), "position": o.position} for o in room.objects],
     }
+
+
+def _tags(pid: str) -> dict:
+    return {(e["kind"], e["id"]): e["hash"] for e in svc().elements(pid)}
 
 
 @mcp.tool()
@@ -121,7 +126,7 @@ def get_room(project_id: PID = None) -> dict:
     """방 구조: 벽(스캔 길이·높이, 기사 실측값), 문·창문, 기존 가구. 단위 m."""
     pid = _pid(project_id)
     p = svc().get_project(pid)
-    return {"project_id": pid, "customer_url": p["customer_url"], **_brief_room(svc().get_room(pid))}
+    return {"project_id": pid, "customer_url": p["customer_url"], **_brief_room(svc().get_room(pid), _tags(pid))}
 
 
 @mcp.tool()
@@ -281,8 +286,10 @@ def measure_spot(placement_id: Annotated[Optional[str], Field(description="놓�
 @mcp.tool()
 @_wrap
 def list_placements(project_id: PID = None) -> list[dict]:
-    """지금 놓여 있는 제품 목록(위치, 방향, 색, 판정, 이유)."""
-    return svc().get_project(_pid(project_id))["scene_state"]["placements"]
+    """지금 놓여 있는 제품 목록(위치, 방향, 색, 판정, 이유, 해시번호)."""
+    pid = _pid(project_id)
+    tag = _tags(pid)
+    return [{**x, "hash": tag.get(("placement", x["placement_id"]))} for x in svc().get_project(pid)["scene_state"]["placements"]]
 
 
 @mcp.tool()
