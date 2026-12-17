@@ -12,6 +12,7 @@ import re
 from recommender.fit import required_space
 
 from .ai_products import CATEGORY_KO
+from .plan_eligibility import plan_eligible
 from .catalog_query import category_metadata, model_matches_in_text, normalize_query, query_products
 
 CAT_KO = CATEGORY_KO  # 공용 카탈로그 표시 이름. 하우니 전용 품목 목록을 두지 않는다.
@@ -232,7 +233,7 @@ def _rank_category(products, cat, needs, people, available, side):
                      "price_kind": price_kind, "price_condition": condition, "body_fit": body_fit, "install": "check",
                      "installation_checks": _installation_checks(p),
                      "capabilities": {"lookup": True, "model_3d": bool(p.model_3d), "purchase": p.on_sale,
-                         "auto_layout": cat in ("refrigerator", "kimchi_refrigerator", "dishwasher", "cooktop")},
+                         "auto_layout": plan_eligible(p.sku)},
                      "capacity_l": f["capacity_l"], "burners": f["burners"], "place_settings": f["place_settings"],
                      "wash_kg": f["wash_kg"], "dry_kg": f["dry_kg"], "screen_cm": f["screen_cm"], "kind": f["kind"],
                      "reasons": reasons, "_key": order + [not p.on_sale] if sort in ("price_asc", "price_desc", "size_asc", "size_desc") else [not p.on_sale] + order, "_off": off_by})

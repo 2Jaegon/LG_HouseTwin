@@ -15,8 +15,8 @@ const won = (n) => `${Math.round(n).toLocaleString("ko-KR")}원`;
 
 export const DESIGN_CATS = Object.entries(CATEGORY);
 const CAT_KO = CATEGORY;
-// 이미 놓은 가전 중 빌트인 설계에서 쓸 수 있는 것 (장에 넣거나 장애물로 보는 주방 가전)
-const KITCHEN_APPS = new Set(["refrigerator", "kimchi_refrigerator", "freezer", "wine_cellar", "dishwasher", "cooktop", "oven", "microwave", "water_purifier"]);
+// 카탈로그 가전만 재사용 대상으로 표시한다. 스캔에서만 찾은 물건은 모델 확인이 필요하다.
+const APPLIANCES = new Set(Object.keys(CATEGORY));
 export const CONSTRUCTION = [["keep", "기존 설비 그대로"], ["furniture", "가구 변경만"], ["utilities", "전기·급배수 변경 검토"]];
 export const PRIORITY = [["storage", "수납"], ["flow", "동선"]];
 export const FINISHES = ["화이트", "우드", "그레이", "베이지", "블랙"];
@@ -43,16 +43,16 @@ export function setExisting(fs, item, on, mode) {
 
 const inPoly = ([x, y], poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [ax, ay] = poly[i], [bx, by] = poly[j]; if ((ay > y) !== (by > y) && x < ax + ((y - ay) * (bx - ax)) / (by - ay)) c = !c; } return c; };
 
-/** 이미 놓은 주방 가전: 설계 공간 안(target) 먼저, 다른 곳(other)은 따로. 스캔에서만 찾은 가전(모델 미확인)은 unverified.
+/** 이미 놓은 가전: 설계 공간 안(target) 먼저, 다른 곳(other)은 따로. 스캔에서만 찾은 가전(모델 미확인)은 unverified.
  *  opts: {polygon?: 주방 영역, inside?(xz): 벽 한 면이면 그 벽 앞인지, category(sku)} */
 export function existingAppliances(placements = [], objects = [], { polygon = null, inside = null, category = () => null } = {}) {
   const near = (xz) => Array.isArray(xz) && (inside ? inside(xz) : polygon?.length >= 3 ? inPoly(xz, polygon) : false);
-  const apps = placements.filter((p) => !p.cab && typeof p.sku === "string" && !/^(decor|cab):/.test(p.sku) && KITCHEN_APPS.has(category(p.sku)))
+  const apps = placements.filter((p) => !p.cab && typeof p.sku === "string" && !/^(decor|cab):/.test(p.sku) && APPLIANCES.has(category(p.sku)))
     .map((p) => ({ id: p.placement_id, sku: p.sku, xz: p.center_xz, in_cab: !!p.in_cab }));
   return {
     target: apps.filter((a) => near(a.xz)),
     other: apps.filter((a) => !near(a.xz)),
-    unverified: objects.filter((o) => KITCHEN_APPS.has(o.category)).map((o) => ({ id: o.object_id, category: o.category })),
+    unverified: objects.filter((o) => APPLIANCES.has(o.category)).map((o) => ({ id: o.object_id, category: o.category })),
   };
 }
 
