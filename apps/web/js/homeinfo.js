@@ -135,6 +135,7 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
       filled = true;
       const r = await post(`/api/projects/${pid}/zones/from-rooms`, {}).catch(() => null);
       if (r?.zones?.length) zones = r.zones;
+      if (pending && el.isConnected) { pending = false; render(); } // 채운 영역은 바로 보인다 (뒤따르는 겹침 정리는 기다리지 않는다)
     }
     if (!tidied && zones.length > 1) { // 예전에 겹친 채 저장된 영역: 창을 열 때 한 번, 나중에 그린 영역 기준으로 정리 (남은 곳은 기타), 둘로 나뉘어 저장된 이어진 기타는 하나로
       tidied = true;

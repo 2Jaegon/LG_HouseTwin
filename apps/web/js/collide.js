@@ -8,6 +8,7 @@ import { passable } from "./walk.js";
 import { roomOutline } from "./symbols.js";
 
 export const EPS_M = 1e-6, STEP_M = 0.01;
+const JOIN_M = 0.005; // 바닥 테두리: 이만큼 어긋난 벽 끝은 이어진 것으로 본다 (옮긴 벽은 mm 반올림이라 1 mm 안쪽으로 어긋난다)
 /** 식탁과 의자는 서로 막지 않는다: 의자는 식탁 밑으로, 식탁은 밑에 넣은 의자 위로 (서버 recommender/collide.tucks와 같다) */
 export const tucks = (a, b) => (a === "table" && b === "chair") || (a === "chair" && b === "table");
 const GAP_M = 1e-5; // 막혀 멈출 때는 이만큼 덜 가서 선다 (판정 pose.overlaps가 맞닿음으로 보게)
@@ -163,7 +164,7 @@ export function floorsFrom(room) {
   const floors=(room?.floors || []).filter(f=>f?.length>=3);
   if(floors.length) return floors;
   if(room?.floor?.length>=3) return [room.floor];
-  const outline=roomOutline(room?.walls || [],EPS_M) || roomOutline(room?.walls || []);
+  const outline=roomOutline(room?.walls || [],JOIN_M) || roomOutline(room?.walls || []);
   return outline ? [outline] : [];
 }
 const cross=(a,b)=>a[0]*b[1]-a[1]*b[0];

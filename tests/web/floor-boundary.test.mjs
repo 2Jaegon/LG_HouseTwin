@@ -47,6 +47,13 @@ test('실측 바닥 우선, 없으면 실제 벽을 따르며 오목부를 감�
   assert.deepEqual(floorsFrom({}),[]);
 });
 
+test('벽 끝이 1 mm 안쪽으로 어긋나도 그 방을 바닥에서 빼지 않음 (벽 옮긴 뒤)',()=>{
+  const seg=(a,b)=>({wall_id:`${a}-${b}`,start:a,end:b});
+  const walls=[seg([0,0],[2,0]),seg([2,0],[2,4]),seg([2,4],[0,4]),seg([0,4],[0,0]),
+    seg([2.0004,0],[4,0]),seg([4,0],[4,4]),seg([4,4],[2.0004,4])];
+  assert.equal(fitsFloor([b(3,2)],[0,0],floorsFrom({walls})),true);
+});
+
 test('문으로 뚫린 외벽을 넘어도 도면 밖이면 넘어가기를 하지 않음',()=>{
   const walls=[{wall_id:'w',start:[4,0],end:[4,4],thickness_m:.1}];
   const r=moveThrough([b()],[7,0],[7,0],[],wallLines(walls),{floors:sq});

@@ -216,6 +216,22 @@ def clip(old, new):
     slanted = [e for e in _edges(a) + _edges(b) if abs(e[0][0] - e[1][0]) > 1e-4 and abs(e[0][1] - e[1][1]) > 1e-4]
     xs = _ticks(0, (a, b), slanted, lo_x, hi_x)
     ys = _ticks(1, (a, b), slanted, lo_y, hi_y)
+    # 겹친 넓이는 new 둘레 상자 안 칸만 보면 안다: 벽 하나를 사이에 둔 옆 방처럼 살짝 닿기만 한 쌍은 여기서 끝낸다
+    # (영역·설비 창을 열 때 모든 쌍을 보니, 집 전체를 칸마다 훑으면 영역 19개에 몇 초씩 걸렸다)
+    bx = (max(lo_x, min(p[0] for p in b)), min(hi_x, max(p[0] for p in b)))
+    by = (max(lo_y, min(p[1] for p in b)), min(hi_y, max(p[1] for p in b)))
+    near = 0.0
+    for x0, x1 in zip(xs, xs[1:]):
+        if x1 <= bx[0] or x0 >= bx[1]:
+            continue
+        for y0, y1 in zip(ys, ys[1:]):
+            if y1 <= by[0] or y0 >= by[1]:
+                continue
+            mid = ((x0 + x1) / 2, (y0 + y1) / 2)
+            if in_poly(mid, a) and in_poly(mid, b):
+                near += (x1 - x0) * (y1 - y0)
+    if near < MIN_OVERLAP_M2:
+        return None
     keep, gone, cut_box = set(), 0.0, [math.inf, math.inf, -math.inf, -math.inf]
     for i, (x0, x1) in enumerate(zip(xs, xs[1:])):
         for j, (y0, y1) in enumerate(zip(ys, ys[1:])):

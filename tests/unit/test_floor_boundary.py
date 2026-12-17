@@ -66,6 +66,15 @@ def test_missing_floor_uses_closed_actual_wall_outline_not_a_bounding_rectangle(
     assert not c.fits_floor([box(2,2,w=2,d=.5)],[0,0],c.floors_from(dict(walls=walls)))
 
 
+def test_wall_ends_that_miss_by_under_a_millimetre_still_close_the_whole_house():
+    # 벽을 옮기면 끝점이 3자리 반올림으로 0.4 mm쯤 어긋난다: 그 방이 바닥에서 빠지면 안 된다
+    walls=[dict(wall_id='l',start=[0,0],end=[2,0]),dict(wall_id='m',start=[2,0],end=[2,4]),
+           dict(wall_id='t',start=[2,4],end=[0,4]),dict(wall_id='f',start=[0,4],end=[0,0]),
+           dict(wall_id='rb',start=[2.0004,0],end=[4,0]),dict(wall_id='rr',start=[4,0],end=[4,4]),
+           dict(wall_id='rt',start=[4,4],end=[2.0004,4])]
+    assert c.fits_floor([box(3,2)],[0,0],c.floors_from(dict(walls=walls)))
+
+
 def test_python_and_web_boundary_results_are_identical():
     cases=[dict(movers=[box()],delta=[8,0],obs=[],floors=SQUARE),
            dict(movers=[box(1,.5)],delta=[2,2],obs=[],floors=NOTCH),
