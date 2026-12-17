@@ -12,8 +12,8 @@ from recommender.collide import body, fits_floor, floors_from, penetration
 from recommender.fit import Verdict, worst
 from recommender.mount import BUILTIN, FLUSH, WALL, TOUCH_M, mount_kind
 from recommender.pose import (ISLAND_HOOD, MOUNT_SKUS, WALL_CABS, WALL_HOOD, Pose, PoseResult,
-                              can_sit, check_pose, floats, needs_counter, on_surface, overlaps,
-                              product_size, rect)
+                              can_sit, check_pose, floats, needs_counter, needs_support_surface, on_surface, overlaps,
+                              product_size, support_size, rect)
 
 from .decor import cab_kind, is_decor, is_flat
 from .kitchen_area import polygon_inside
@@ -34,7 +34,7 @@ class CatalogPlacementMixin:
     def _catalog_surface_kind(prod):
         if prod.sku in MOUNT_SKUS:
             return "opening"
-        if needs_counter(prod) or cab_kind(prod.sku) == "counter":
+        if needs_support_surface(prod) or cab_kind(prod.sku) == "counter":
             return "countertop"
         if mount_kind(prod) == WALL or prod.category == WALL_HOOD or prod.category in WALL_CABS:
             return "wall"
@@ -100,7 +100,7 @@ class CatalogPlacementMixin:
             extra.append({"code": code, "label": label, "ref": ref, "verdict": verdict})
 
         if required and kind != required:
-            add("installation_surface_required", {"countertop": "인덕션을 넣을 실제 상판을 선택해 주세요", "wall": "설치할 실제 벽면을 선택해 주세요",
+            add("installation_surface_required", {"countertop": "제품을 받칠 실제 상판을 선택해 주세요", "wall": "설치할 실제 벽면을 선택해 주세요",
                 "ceiling": "설치할 실제 천장을 선택해 주세요", "opening": "기존 문·창·트인 곳을 선택해 주세요"}[required])
         if kind == "countertop":
             if not can_sit(prod) and cab_kind(prod.sku) != "counter":
@@ -111,8 +111,9 @@ class CatalogPlacementMixin:
             else:
                 if base_m is not None and abs(base_m - host["top_m"]) > .002:
                     add("surface_height_changed", "선택한 상판 높이가 달라졌어요. 위치를 다시 확인해 주세요", key)
-                if not all(on_surface(host, q, 1e-6) for q in footprint):
-                    add("surface_overhang", "제품 전체가 선택한 상판 안에 들어와야 해요", key)
+                supported = rect(pose.center_xz, yaw_rad-math.pi/2, *(support_size(prod) or (width, depth)))
+                if not all(on_surface(host, q, 1e-6) for q in supported):
+                    add("surface_overhang", "제품의 받침 전체가 선택한 상판 안에 들어와야 해요", key)
         elif kind == "wall":
             if required != "wall" and mount_kind(prod) not in (BUILTIN, FLUSH):
                 add("surface_incompatible", "이 제품은 벽걸이 설치 대상이 아니에요", key)
@@ -177,6 +178,8 @@ class CatalogPlacementMixin:
             add("surface_required", "제품을 띄워 놓을 실제 지지 면을 선택해 주세요")
         if needs_counter(prod) and host:
             add("countertop_installation_unverified", "상판 타공·하부 설비·전원·후드는 설치 전에 확인해야 해요", host["id"], "conditional")
+        elif needs_support_surface(prod) and host:
+            add("portable_support_unverified", "포터블 제품을 받치는 면의 내열성·안정성과 전원·방열 조건을 확인해 주세요", host["id"], "conditional")
         for reason in result.reasons:
             if reason["code"] == "needs_wall" and mount_kind(prod) in (BUILTIN, FLUSH) and required is None:
                 reason.update(code="builtin_support_unverified", label="가전 크기를 비교하는 배치예요. 최종 벽·가구장 연결 조건은 확인이 필요해요", verdict="conditional")

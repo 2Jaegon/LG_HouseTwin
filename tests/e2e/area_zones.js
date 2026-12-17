@@ -1,5 +1,5 @@
 // 영역 점검: 도면으로 집을 만들면 중간 창 없이 바로 본 화면이 열리고, 오른쪽 아래 '우리 집 맞추기' 안내가 뜬다 (지예 12-15).
-// 안내에서 벽 수정 → 영역·설비(2D 평면도 창, 도면 방 이름으로 미리 채움) → 우리 집 질문을 차례로 한다.
+// 안내에서 벽 수정 → 영역·설비(2D 평면도 창, 도면 방 이름으로 미리 채움)을 차례로 한다 (우리 집 질문은 12-17에 뺐다).
 // 영역 창에서 영역을 하나 더 그리고 콘센트를 찍는다. (배치하기가 주방에 놓던 점검은 12-11 가운데 미리 보기로 바뀐 뒤 맞지 않아 뺐다)
 // 위 '영역·설비' 버튼도 같은 2D 평면도 창을 열고(3D에 붙는 창이 아니다), 그동안 벽은 잡히지 않는다.
 //   STORAGE_DIR=<빈 폴더> CATALOG_INCLUDE_DEMO=1 uv run python tests/e2e/area_zones_server.py 8053   (다른 창)
@@ -31,12 +31,12 @@ const clickAt = async (page, x, y) => { const [sx, sy] = await toScreen(page, x,
   await page.goto(BASE + "/#/new", { waitUntil: "domcontentloaded" });
   await page.setInputFiles('[data-slot="plan"] input', PLAN);
   await page.click("#go");
-  // 만드는 중 화면이 닫히면 바로 본 화면. 벽 확인·영역·설문 창은 그 사이에 뜨지 않는다
+  // 만드는 중 화면이 닫히면 바로 본 화면. 벽 확인·영역 창은 그 사이에 뜨지 않는다
   await page.waitForSelector(".setup-guide", { timeout: 120000 });
   await page.waitForSelector(".mk", { state: "detached", timeout: 60000 });
   if (await page.locator(".wc, .hp, .onb").count()) fail("3D로 만들기 뒤 본 화면 전에 창이 떴다");
   const guideKeys = await page.$$eval(".setup-guide [data-guide-step]", (bs) => bs.map((b) => b.dataset.guideStep));
-  if (guideKeys.join() !== "wall,zone,survey") fail(`안내 단계가 벽 수정·영역·질문 차례여야 한다: ${guideKeys}`);
+  if (guideKeys.join() !== "wall,zone") fail(`안내 단계가 벽 수정·영역 차례여야 한다 (우리 집 질문은 뺐다): ${guideKeys}`);
   await page.screenshot({ path: path.join(SHOTS, "area_0_guide.png") });
   // 1단계 벽 수정: 도면 집이라 평면도 벽 확인 창이 열린다. 그대로 닫으면 ✓
   await page.click('.setup-guide [data-guide-step="wall"]');
@@ -122,11 +122,8 @@ const clickAt = async (page, x, y) => { const [sx, sy] = await toScreen(page, x,
   await page.click("#hpDone");
   await page.waitForSelector('.setup-guide li.done [data-guide-step="zone"]', { timeout: 30000 });
 
-  // 3단계 설문은 '나중에'로 넘긴다 → 안내가 다 끝났다고 바뀌고, 닫는다
-  await page.click('.setup-guide [data-guide-step="survey"]');
-  await page.waitForSelector(".onb", { timeout: 30000 });
-  await page.click("#onbSkip");
-  await page.waitForSelector('.setup-guide li.done [data-guide-step="survey"]', { timeout: 30000 });
+  // 두 단계를 마치면 안내가 다 끝났다고 바뀌고, 닫는다
+  await page.waitForSelector(".setup-guide [data-guide-close]", { timeout: 30000 });
   await page.screenshot({ path: path.join(SHOTS, "area_3c_guide_done.png") });
   await page.click(".setup-guide [data-guide-close]");
   await page.waitForSelector(".setup-guide", { state: "detached", timeout: 5000 });

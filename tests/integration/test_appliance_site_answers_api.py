@@ -103,13 +103,14 @@ def test_unknown_official_conditions_cannot_be_confirmed_by_customer(env):
     assert next(x for x in result['site']['checks'] if x['type'] == 'drain_hose_spec')['status'] == 'pending'
 
 
-def test_unowned_microwave_keeps_existing_assessment(env):
+def test_verified_microwave_is_checked_even_outside_original_owner_scope(env):
     c, home, svc = env
     pid = home()
     microwave = place(c, pid, 'MW23FDI')
     result = item(c, pid, microwave)
-    assert not result.get('site')
-    assert all(not x['code'].startswith('appliance_site_') for x in microwave['reasons'])
+    assert result['site']['supported'] is True
+    assert result['feasibility']['verdict'] == '부적격'
+    assert any(x['code'] == 'appliance_site_support_height' for x in microwave['reasons'])
 
 
 def test_stacking_change_invalidates_old_hose_facts_and_kit_uses_same_answer_api(env):

@@ -13,6 +13,8 @@ import itertools
 import math
 import re
 
+from recommender.fit import required_space
+
 CATS = ("refrigerator", "kimchi_refrigerator", "dishwasher", "cooktop")
 CAT_KO = {"refrigerator": "냉장고", "kimchi_refrigerator": "김치냉장고", "dishwasher": "식기세척기", "cooktop": "인덕션"}
 INSTALL_KO = {"built_in": "빌트인", "built_in_look": "빌트인 핏", "freestanding": "일반 설치"}
@@ -61,9 +63,8 @@ def _fits(p, available, side):
     d = p.product_dims_mm
     if not all(_pos(getattr(d, k)) for k in "whd"):
         return None
-    need, cl = p.required_space_mm, p.clearance_mm
-    w = max(d.w, need.w or 0, d.w + 2 * (cl.side or 0) + (cl.side_total or 0))
-    depth = max(d.d, need.d or 0) + (cl.back or 0)
+    envelope, _ = required_space(p)
+    w, depth = envelope["width"], envelope["depth"]
     return not (available is not None and w > available or depth + 600 > side)
 
 

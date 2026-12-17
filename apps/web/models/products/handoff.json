@@ -2596,7 +2596,34 @@
    "datum": "floor_center",
    "y0_mm": 0,
    "revision": "handoffs/LG-CONTINUATION-20261124-b40",
-   "size_note": "모델 595x1860x707 / 스펙 표 595x1860x670"
+   "size_note": "모델 595x1860x707 / 스펙 표 595x1860x670",
+   "model_review": {
+    "state": "check",
+    "code": "existing_model_envelope",
+    "label": "3D 외곽과 공식 본체 치수의 기준 차이를 확인해 주세요",
+    "official_dims_mm": {
+     "w": 595,
+     "h": 1860,
+     "d": 670
+    },
+    "model_bbox_mm": {
+     "w": 595,
+     "h": 1860,
+     "d": 707
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 0,
+     "d": 37
+    },
+    "source_url": "https://www.lge.co.kr/product/convertible-refrigerators/x321gb3s",
+    "source_checked_at": "2026-11-20",
+    "raw_sha256": "dcac0b056afb8dff8938cc020f9b22d6b3c8bbc250bbe29a5da623fb12292960",
+    "sha256_scope": "deployed_glb_bytes",
+    "model_file": "X321-b40-031ac6.glb",
+    "reviewed_at": "2026-12-16",
+    "decision": "Preserve the existing GLB and nominal product dimensions. Check the union envelope in recommendations, placement and zone bounds; unknown installation clearances remain unverified."
+   }
   },
   "X321MB3S": {
    "package_id": "LG-WEB-DEVELOPER-01",
@@ -2606,7 +2633,34 @@
    "datum": "floor_center",
    "y0_mm": 0,
    "revision": "handoffs/LG-CONTINUATION-20261124-b40",
-   "size_note": "모델 595x1860x707 / 스펙 표 595x1860x670"
+   "size_note": "모델 595x1860x707 / 스펙 표 595x1860x670",
+   "model_review": {
+    "state": "check",
+    "code": "existing_model_envelope",
+    "label": "3D 외곽과 공식 본체 치수의 기준 차이를 확인해 주세요",
+    "official_dims_mm": {
+     "w": 595,
+     "h": 1860,
+     "d": 670
+    },
+    "model_bbox_mm": {
+     "w": 595,
+     "h": 1860,
+     "d": 707
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 0,
+     "d": 37
+    },
+    "source_url": "https://www.lge.co.kr/product/convertible-refrigerators/x321mb3s",
+    "source_checked_at": "2026-11-20",
+    "raw_sha256": "dcac0b056afb8dff8938cc020f9b22d6b3c8bbc250bbe29a5da623fb12292960",
+    "sha256_scope": "deployed_glb_bytes",
+    "model_file": "X321-b40-031ac6.glb",
+    "reviewed_at": "2026-12-16",
+    "decision": "Preserve the existing GLB and nominal product dimensions. Check the union envelope in recommendations, placement and zone bounds; unknown installation clearances remain unverified."
+   }
   },
   "X321SG3S": {
    "package_id": "LG-WEB-DEVELOPER-01",
@@ -2616,7 +2670,34 @@
    "datum": "floor_center",
    "y0_mm": 0,
    "revision": "handoffs/LG-CONTINUATION-20261124-b40",
-   "size_note": "모델 595x1860x707 / 스펙 표 595x1860x670"
+   "size_note": "모델 595x1860x707 / 스펙 표 595x1860x670",
+   "model_review": {
+    "state": "check",
+    "code": "existing_model_envelope",
+    "label": "3D 외곽과 공식 본체 치수의 기준 차이를 확인해 주세요",
+    "official_dims_mm": {
+     "w": 595,
+     "h": 1860,
+     "d": 670
+    },
+    "model_bbox_mm": {
+     "w": 595,
+     "h": 1860,
+     "d": 707
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 0,
+     "d": 37
+    },
+    "source_url": "https://www.lge.co.kr/product/convertible-refrigerators/x321sg3s",
+    "source_checked_at": "2026-11-20",
+    "raw_sha256": "dcac0b056afb8dff8938cc020f9b22d6b3c8bbc250bbe29a5da623fb12292960",
+    "sha256_scope": "deployed_glb_bytes",
+    "model_file": "X321-b40-031ac6.glb",
+    "reviewed_at": "2026-12-16",
+    "decision": "Preserve the existing GLB and nominal product dimensions. Check the union envelope in recommendations, placement and zone bounds; unknown installation clearances remain unverified."
+   }
   },
   "Y321GB3S": {
    "package_id": "LG-WEB-DEVELOPER-01",
@@ -2626,7 +2707,34 @@
    "datum": "floor_center",
    "y0_mm": 0,
    "revision": "handoffs/LG-CONTINUATION-20261124-b40",
-   "size_note": "모델 595x1860x707 / 스펙 표 595x1860x670"
+   "size_note": "모델 595x1860x707 / 스펙 표 595x1860x670",
+   "model_review": {
+    "state": "check",
+    "code": "existing_model_envelope",
+    "label": "3D 외곽과 공식 본체 치수의 기준 차이를 확인해 주세요",
+    "official_dims_mm": {
+     "w": 595,
+     "h": 1860,
+     "d": 670
+    },
+    "model_bbox_mm": {
+     "w": 595,
+     "h": 1860,
+     "d": 707
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 0,
+     "d": 37
+    },
+    "source_url": "https://www.lge.co.kr/product/convertible-refrigerators/y321gb3s",
+    "source_checked_at": "2026-11-20",
+    "raw_sha256": "b5390a22491c714c340a479aa56bbdd54c50b9315b48789628f22013ee423439",
+    "sha256_scope": "deployed_glb_bytes",
+    "model_file": "Y321-b40-d8b828.glb",
+    "reviewed_at": "2026-12-16",
+    "decision": "Preserve the existing GLB and nominal product dimensions. Check the union envelope in recommendations, placement and zone bounds; unknown installation clearances remain unverified."
+   }
   },
   "Y321MW3S": {
    "package_id": "LG-WEB-DEVELOPER-01",
@@ -2636,7 +2744,34 @@
    "datum": "floor_center",
    "y0_mm": 0,
    "revision": "handoffs/LG-CONTINUATION-20261124-b40",
-   "size_note": "모델 595x1860x707 / 스펙 표 595x1860x670"
+   "size_note": "모델 595x1860x707 / 스펙 표 595x1860x670",
+   "model_review": {
+    "state": "check",
+    "code": "existing_model_envelope",
+    "label": "3D 외곽과 공식 본체 치수의 기준 차이를 확인해 주세요",
+    "official_dims_mm": {
+     "w": 595,
+     "h": 1860,
+     "d": 670
+    },
+    "model_bbox_mm": {
+     "w": 595,
+     "h": 1860,
+     "d": 707
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 0,
+     "d": 37
+    },
+    "source_url": "https://www.lge.co.kr/product/convertible-refrigerators/y321mw3s",
+    "source_checked_at": "2026-11-20",
+    "raw_sha256": "b5390a22491c714c340a479aa56bbdd54c50b9315b48789628f22013ee423439",
+    "sha256_scope": "deployed_glb_bytes",
+    "model_file": "Y321-b40-d8b828.glb",
+    "reviewed_at": "2026-12-16",
+    "decision": "Preserve the existing GLB and nominal product dimensions. Check the union envelope in recommendations, placement and zone bounds; unknown installation clearances remain unverified."
+   }
   },
   "Y321SS3S": {
    "package_id": "LG-WEB-DEVELOPER-01",
@@ -2646,7 +2781,34 @@
    "datum": "floor_center",
    "y0_mm": 0,
    "revision": "handoffs/LG-CONTINUATION-20261124-b40",
-   "size_note": "모델 595x1860x707 / 스펙 표 595x1860x670"
+   "size_note": "모델 595x1860x707 / 스펙 표 595x1860x670",
+   "model_review": {
+    "state": "check",
+    "code": "existing_model_envelope",
+    "label": "3D 외곽과 공식 본체 치수의 기준 차이를 확인해 주세요",
+    "official_dims_mm": {
+     "w": 595,
+     "h": 1860,
+     "d": 670
+    },
+    "model_bbox_mm": {
+     "w": 595,
+     "h": 1860,
+     "d": 707
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 0,
+     "d": 37
+    },
+    "source_url": "https://www.lge.co.kr/product/convertible-refrigerators/y321ss3s",
+    "source_checked_at": "2026-11-20",
+    "raw_sha256": "b5390a22491c714c340a479aa56bbdd54c50b9315b48789628f22013ee423439",
+    "sha256_scope": "deployed_glb_bytes",
+    "model_file": "Y321-b40-d8b828.glb",
+    "reviewed_at": "2026-12-16",
+    "decision": "Preserve the existing GLB and nominal product dimensions. Check the union envelope in recommendations, placement and zone bounds; unknown installation clearances remain unverified."
+   }
   },
   "Z321GC3CS": {
    "package_id": "LG-WEB-DEVELOPER-01",
@@ -2656,7 +2818,34 @@
    "datum": "floor_center",
    "y0_mm": 0,
    "revision": "handoffs/LG-CONTINUATION-20261124-b40",
-   "size_note": "모델 595x1860x707 / 스펙 표 595x1860x670"
+   "size_note": "모델 595x1860x707 / 스펙 표 595x1860x670",
+   "model_review": {
+    "state": "check",
+    "code": "existing_model_envelope",
+    "label": "3D 외곽과 공식 본체 치수의 기준 차이를 확인해 주세요",
+    "official_dims_mm": {
+     "w": 595,
+     "h": 1860,
+     "d": 670
+    },
+    "model_bbox_mm": {
+     "w": 595,
+     "h": 1860,
+     "d": 707
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 0,
+     "d": 37
+    },
+    "source_url": "https://www.lge.co.kr/product/convertible-refrigerators/z321gc3cs",
+    "source_checked_at": "2026-11-20",
+    "raw_sha256": "d8dc723d7cc2554809a378f39879bcaf7c9d59920a0478029ac81a0441d10caf",
+    "sha256_scope": "deployed_glb_bytes",
+    "model_file": "Z321-b40-24e995.glb",
+    "reviewed_at": "2026-12-16",
+    "decision": "Preserve the existing GLB and nominal product dimensions. Check the union envelope in recommendations, placement and zone bounds; unknown installation clearances remain unverified."
+   }
   },
   "Z321SG3CS": {
    "package_id": "LG-WEB-DEVELOPER-01",
@@ -2666,7 +2855,34 @@
    "datum": "floor_center",
    "y0_mm": 0,
    "revision": "handoffs/LG-CONTINUATION-20261124-b40",
-   "size_note": "모델 595x1860x707 / 스펙 표 595x1860x670"
+   "size_note": "모델 595x1860x707 / 스펙 표 595x1860x670",
+   "model_review": {
+    "state": "check",
+    "code": "existing_model_envelope",
+    "label": "3D 외곽과 공식 본체 치수의 기준 차이를 확인해 주세요",
+    "official_dims_mm": {
+     "w": 595,
+     "h": 1860,
+     "d": 670
+    },
+    "model_bbox_mm": {
+     "w": 595,
+     "h": 1860,
+     "d": 707
+    },
+    "delta_mm": {
+     "w": 0,
+     "h": 0,
+     "d": 37
+    },
+    "source_url": "https://www.lge.co.kr/product/convertible-refrigerators/z321sg3cs",
+    "source_checked_at": "2026-11-20",
+    "raw_sha256": "d8dc723d7cc2554809a378f39879bcaf7c9d59920a0478029ac81a0441d10caf",
+    "sha256_scope": "deployed_glb_bytes",
+    "model_file": "Z321-b40-24e995.glb",
+    "reviewed_at": "2026-12-16",
+    "decision": "Preserve the existing GLB and nominal product dimensions. Check the union envelope in recommendations, placement and zone bounds; unknown installation clearances remain unverified."
+   }
   },
   "X324GB3": {
    "package_id": "LG-WEB-DEVELOPER-01",

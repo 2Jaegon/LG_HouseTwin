@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 from core.service import Catalog
-from tests.catalog_history import before_jiyeon_installation_updates
+from tests.catalog_history import before_jiyeon_installation_updates, before_all_model_envelope_reviews
 from .test_product_models import read_glb, bbox_mm
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -84,6 +84,6 @@ def test_product_facts_and_non_laundry_models_and_choices_are_unchanged():
     guided={sku for rule in guide_tool.RULES for sku in rule[0]};guide=('clearance_mm','required_space_mm','spec_notes')
     assert canonical([{k:v for k,v in p.items() if not (p['sku'] in guided and k in guide)} for p in products])==base['products_without_setup_guide_sha256']
     assert canonical({k:v for k,v in INDEX.items() if k not in ids})==base['non_laundry_index_sha256']
-    assert canonical({k:v for k,v in HANDOFF.items() if k not in ids})==base['non_laundry_handoff_sha256']
+    assert canonical({k:v for k,v in before_all_model_envelope_reviews(HANDOFF).items() if k not in ids})==base['non_laundry_handoff_sha256']
     lineup=read(ROOT/'data/catalog/lineup.json')['models']
     assert canonical({k:v for k,v in lineup.items() if cats.get(k) not in {'washer','dryer','wash_tower'}})==base['non_laundry_lineup_sha256']

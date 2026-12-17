@@ -7,6 +7,12 @@
 export const SNAP_WALL_M = 0.2, SNAP_SIDE_M = 0.12, SNAP_YAW = (20 * Math.PI) / 180;
 const SQUARE = (5 * Math.PI) / 180;
 
+// 방향을 정하기 전 스냅은 큰 쪽을 확보하고, 실제 좌우 판정은 서버가 제품 방향으로 검사한다.
+export function lateralPadding(gaps = {}) {
+  const left = gaps.left ?? gaps.side, right = gaps.right ?? gaps.side;
+  return Math.max(0, ...[left, right].filter(x => Number.isFinite(x))) / 1000;
+}
+
 const axes = (yaw) => ({ u: [Math.sin(yaw), -Math.cos(yaw)], v: [Math.cos(yaw), Math.sin(yaw)] });
 const angDiff = (a, b) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
 const corners = (c, ux, hw, hd) => {

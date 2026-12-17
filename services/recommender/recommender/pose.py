@@ -54,6 +54,7 @@ LABELS = {
     "passage_narrow": "문을 열었을 때 앞 통로가 좁음",
     "surface_overhang": "올려 둔 가구 밖으로 나옴",
     "needs_counter": "하부장이나 아일랜드 위에 놓아야 해요",
+    "needs_support_surface": "제품을 받칠 실제 탁자·조리대 윗면을 선택해 주세요",
     "needs_wall": "벽에 붙여야 해요",
 }
 
@@ -175,6 +176,13 @@ def product_size(p: Product) -> Optional[tuple[float, float, float]]:
     return d.w / 1000, d.h / 1000, d.d / 1000
 
 
+def _side_clear(p: Product) -> tuple[float | None, float | None]:
+    """좌우 필수 여유(mm). 양쪽을 명시한 가이드를 대칭 값으로 바꾸지 않는다."""
+    c, req, dims = p.clearance_mm, p.required_space_mm, p.product_dims_mm
+    derived = None if req.w is None or dims.w is None or c.side_total is not None else max(0., (req.w-dims.w)/2)
+    return tuple(c.lateral(s) if c.lateral(s) is not None else derived for s in ("left", "right"))
+
+
 def _clear(p: Product) -> tuple[float, float, float, tuple[str, ...]]:
     """옆·뒤·위 이격(m)과 값이 없는 쪽 이름들. 없는 쪽은 0으로 보고 판정한다 (빈 튜플이면 다 있음).
 
@@ -190,10 +198,13 @@ def _clear(p: Product) -> tuple[float, float, float, tuple[str, ...]]:
         return derived if stated is None else stated if derived is None else max(stated, derived)
 
     # side_total(한쪽에만 두면 되는 옆 여유)은 어느 쪽에 둘지 몰라 사각형에는 넣지 않는다
-    side = pick(c.side, from_space(req.w, dims.w, 2) if c.side_total is None else None)
+    left, right = _side_clear(p)
+    # 대칭 외곽을 사용하는 기존 자동 정렬은 큰 쪽을 확보한다. 실제 판정은 아래에서 좌우를 따로 쓴다.
+    side = max((v for v in (left, right) if v is not None), default=None)
     top = pick(c.top, from_space(req.h, dims.h))
     back = pick(c.back, from_space(req.d, dims.d))
-    missing = tuple(name for name, v in (("옆", side if side is not None else c.side_total), ("위", top), ("뒤", back))
+    side_known = side if left is not None and right is not None else c.side_total
+    missing = tuple(name for name, v in (("옆", side_known), ("위", top), ("뒤", back))
                     if v is None)
     return (side or 0) / 1000, (back or 0) / 1000, (top or 0) / 1000, missing
 
@@ -212,18 +223,28 @@ TABLETOP_MAX_MM = (700, 650, 700)  # 폭·높이·깊이가 이보다 작아야 
 SURFACE_MAX_M = 1.2                # 이보다 높은 윗면에는 올리지 않는다 (손이 닿는 조리대·식탁 높이까지)
 
 
-COUNTER_ONLY = frozenset({"cooktop"})  # 상판을 따내고 넣는 제품: 하부장·아일랜드 위에만 놓는다
+COUNTER_ONLY = frozenset({"cooktop"})
+
+
+def needs_support_surface(p: Product) -> bool:
+    """포터블도 바닥에 설치하지 않는다. 상판 타공 여부와 지지 면 필요는 별개다."""
+    return p.category in COUNTER_ONLY
 
 
 def needs_counter(p: Product) -> bool:
-    """상판에 넣는 제품(인덕션·전기레인지)인지. 바닥에는 놓을 수 없다."""
-    return p.category in COUNTER_ONLY
+    """매립 설치 제품만 하부장·아일랜드의 가공 가능한 조리대를 요구한다.
+
+    포터블은 공식 카탈로그의 freestanding 방식으로 구분한다. 제품 이름이나
+    얇은 외형을 보고 매립용으로 바꾸지 않는다. 빌트인의 별도 케이스 선택은
+    기존 cooktop 설치 구성에서 처리한다.
+    """
+    return needs_support_surface(p) and p.install_type != "freestanding"
 
 
 def can_sit(p: Product) -> bool:
     """가구 윗면에 올려 둘 수 있는 제품인지."""
     d = p.product_dims_mm
-    if needs_counter(p):
+    if needs_support_surface(p):
         return None not in (d.w, d.h, d.d)
     if mount_kind(p) or p.category not in TABLETOP or p.install_type == "built_in" or d.w is None or d.h is None or d.d is None:
         return False
@@ -232,6 +253,17 @@ def can_sit(p: Product) -> bool:
     if p.install_form in ("빌트인", "스탠드"):
         return False
     return d.w <= TABLETOP_MAX_MM[0] and d.h <= TABLETOP_MAX_MM[1] and d.d <= TABLETOP_MAX_MM[2]
+
+
+def support_size(p: Product) -> tuple[float, float] | None:
+    """받침 면 검사만 실제 TV 발 크기를 쓴다. 충돌·천장·바닥은 본체 전체를 쓴다."""
+    if p.category == "tv":
+        from .tv_installation import support_footprint
+        feet = support_footprint(p)
+        if feet is not None:
+            return feet
+    size = product_size(p)
+    return (size[0], size[2]) if size else None
 
 
 def _local(s: dict, p: g.Pt) -> g.Pt:
@@ -416,6 +448,7 @@ def check_pose(room: Room, product: Product, pose: Pose, cfg: FitConfig | None =
         return PoseResult(Verdict.UNKNOWN, pose, reasons)
     w_m, h_m, d_m = size
     side, back, top, clear_unknown = _clear(product)
+    left, right = ((v or 0) / 1000 for v in _side_clear(product))
     margin = cfg.margin_scanned_mm / 1000
     c, yaw = pose.center_xz, pose.yaw_rad - math.pi / 2  # 폭 축
     kind = mount_kind(product)
@@ -427,8 +460,8 @@ def check_pose(room: Room, product: Product, pose: Pose, cfg: FitConfig | None =
         first = HOOD_BASE_M if hood else WALL_CAB_BASE.get(product.category, WALL_CAB_BASE_M) if product.category in WALL_CABS else default_base(product, ceiling)
         base = clamp_base(first if base_m is None else float(base_m), h_m, ceiling)
     F = rect(c, yaw, w_m, d_m)
-    R = rect(c, yaw, w_m, d_m, left=side, right=side, back=back)
-    M = rect(c, yaw, w_m, d_m, left=side + margin, right=side + margin, back=back + margin, front=margin)
+    R = rect(c, yaw, w_m, d_m, left=left, right=right, back=back)
+    M = rect(c, yaw, w_m, d_m, left=left + margin, right=right + margin, back=back + margin, front=margin)
     front_mm, front_assumed = front_space(product, cfg)
     # 문 열림 공간: 본체 앞면부터 문 열림 깊이만큼 (본체 폭)
     D = None if front_mm is None else rect(c, yaw, w_m, d_m, back=-d_m, front=front_mm / 1000)
@@ -488,13 +521,14 @@ def check_pose(room: Room, product: Product, pose: Pose, cfg: FitConfig | None =
         if not stuck:
             add("needs_wall", Verdict.NO_FIT, label=MOUNT_LABELS[kind])
     host_id = host["id"] if host else None
-    if needs_counter(product) and host is None:
-        add("needs_counter", Verdict.NO_FIT)
+    if needs_support_surface(product) and host is None:
+        add("needs_counter" if needs_counter(product) else "needs_support_surface", Verdict.NO_FIT)
     # 올려 둔 가구 자신, 그리고 높이가 겹치지 않는 것(윗면+top 이격보다 높은 상부장 등)은 뺀다
     # (바닥에 놓을 때 스캔 가구는 높이를 따지지 않고 전처럼 다 본다: 스캔 높이는 믿기 어렵다)
     obstacles = [ob for ob in obstacles if ob[1] != host_id
                  and ((base <= EPS and ob[0] == "object") or (ob[4] > base + EPS and ob[3] < base + h_m + top - EPS))]
-    if host and not all(on_surface(host, q, 1e-4) for q in F):
+    supported = rect(c, yaw, *(support_size(product) or (w_m, d_m))) if host else F
+    if host and not all(on_surface(host, q, 1e-4) for q in supported):
         add("surface_overhang", Verdict.NO_FIT, host_id)
 
     hit_code = {"wall": "hits_wall", "object": "overlaps_object", "placement": "overlaps_placement"}

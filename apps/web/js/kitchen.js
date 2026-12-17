@@ -8,6 +8,8 @@ import { cabinetSection } from "./catalogsections.js";
 
 export const CAB_PREFIX = "decor:cab_";
 export const cabKindOf = (sku) => (typeof sku === "string" && sku.startsWith(CAB_PREFIX) ? sku.slice(CAB_PREFIX.length) : null);
+// 본체·장 비교는 공식 설치 규칙으로 승격하지 않는다. 상세 수치와 출처는 서버 값을 그대로 쓴다.
+export const cabinetCheckLabel = (check) => check?.rule_id ? "LG 공식 기준" : "본체·장 치수 비교";
 // 장 본체가 바닥에 들어가도 내부 가전의 설치 불가·미확인을 초록 배너로 덮지 않는다.
 export function cabinetBadgeReview(placement, bodyVerdict) {
   const order = {fit:0, conditional:1, unknown:2, no_fit:3}, check = placement?.cab_check;
@@ -171,6 +173,7 @@ const swatch = (f, on, part) => `<button class="cab-sw k-${esc(f.kind)}${on ? " 
 function verdictHtml(chk, kind) {
   if (chk.review) return bayCardHtml(chk.review, kind); // 가전 기준 맞춤장: 항목별 검토 카드
   const v = chk.verdict;
+  const label = cabinetCheckLabel(chk);
   const rows = chk.axes.map((a) => `<tr class="v-${a.verdict}"><th scope="row">${esc(a.label)}</th><td>${esc(a.need_text)}</td>
       <td>${mm(a.have_mm)}<small>${esc(SRC_KO[a.source] || "")}</small></td>
       <td>${a.short_mm ? `<b>${mm(a.short_mm)}</b>` : a.over_mm ? `<b>+${mm(a.over_mm)}</b>` : a.verdict === "unknown" ? "?" : "–"}</td></tr>`).join("");
@@ -181,8 +184,8 @@ function verdictHtml(chk, kind) {
   const checks = chk.checks.length ? `<ul class="cab-checks">${chk.checks.map((c) => c.status === "ok" ? `<li class="s-ok" title="${esc(c.detail)}"><span>${esc(c.label)}</span><b>${CHECK_KO.ok}</b></li>` : `<li class="s-${c.status}"><span>${esc(c.label)}<small>${esc(c.detail)}</small></span><b>${CHECK_KO[c.status]}</b></li>`).join("")}</ul>` : "";
   const basis = chk.axes.length ? `<details class="cab-basis"><summary>근거</summary><ul>${chk.axes.map((a) => `<li><b>${esc(a.label)}</b> ${esc(a.basis)}${a.note ? ` · ${esc(a.note)}` : ""}</li>`).join("")}</ul>
       <p><a href="${esc(chk.source_url)}" target="_blank" rel="noopener">${esc(chk.source_title)} ↗</a> <span class="muted">${esc(chk.checked_at || "")} 확인</span></p></details>` : "";
-  return `<section class="cab-verdict v-${v}" aria-label="LG 공식 설치 기준 판정" title="${esc(chk.scope)}. ‘적합’은 검사한 범위 기준이에요.">
-    <header><span class="mark" aria-hidden="true">${MARK[v]}</span><div><h3>LG 공식 기준 · ${VERDICT_KO[v]}</h3><p>${esc(chk.summary)}</p></div></header>
+  return `<section class="cab-verdict v-${v}" aria-label="${label} 판정" title="${esc(chk.scope)}. ‘적합’은 검사한 범위 기준이에요.">
+    <header><span class="mark" aria-hidden="true">${MARK[v]}</span><div><h3>${label} · ${VERDICT_KO[v]}</h3><p>${esc(chk.summary)}</p></div></header>
     ${front}
     ${chk.axes.length ? `<table class="cab-tbl"><thead><tr><th></th><th>필요</th><th>확보</th><th>부족</th></tr></thead><tbody>${rows}</tbody></table>` : outline}
     ${checks}

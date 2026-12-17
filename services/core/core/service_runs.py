@@ -172,9 +172,10 @@ class RunMixin:
             cfg = self._cab_fit(cfg["kind"], sku, cfg)
             if pre:
                 cfg["preset"] = pre
-        if sku and cfg["mode"] == "new" and not spec.get("outer_mm") and cfg["kind"] == "appliance_tall":
+        if sku and cfg["mode"] == "new" and not spec.get("outer_mm") and (cfg["kind"] == "appliance_tall"
+                or cfg["kind"] == "fridge" and not self.cab_rules.get(sku)):
             self._cab_category_ok(cfg["kind"], sku)
-            # 세탁기·스타일러 등은 빌트인 공식 기준이 없다: 몸체 + LG 설치가이드 여유만큼 칸을 잡는다
+            # 공식 장 규칙이 없으면 몸체 + 확인된 설치 여유 + 판재로 잡는다. 마감판이 가전 칸을 줄이면 안 된다.
             cfg = size_bay(cfg, self.catalog.get(sku))
             if pre:
                 cfg["preset"] = pre

@@ -58,7 +58,7 @@ def _ratio(a: Optional[float], b: Optional[float]) -> float:
 
 def _clear_total(p: Product) -> float:
     c = p.clearance_mm
-    side = c.side_total if c.side_total is not None else 2 * (c.side or 0)
+    side = c.side_total if c.side_total is not None else (c.lateral("left") or 0) + (c.lateral("right") or 0)
     return side + (c.top or 0) + (c.back or 0)
 
 

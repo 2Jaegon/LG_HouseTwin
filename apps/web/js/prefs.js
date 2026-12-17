@@ -16,13 +16,6 @@ export function startPlan(prefs) {
 /** 관심 가전이면 1 (제품 목록 정렬에 쓴다) */
 export const wants = (prefs, category) => (prefs?.interests?.includes(category) ? 1 : 0);
 
-/** 새 집 설문의 '살 가전': 아직 안 마친 집이고 비어 있으면 관심 가전을 미리 골라 둔다 */
-export function plannedFor(planned, pending, prefs) {
-  if (planned?.length) return planned.map((o) => ({ category: o.category, sku: o.sku || null }));
-  if (!pending) return [];
-  return (prefs?.interests || []).map((category) => ({ category, sku: null }));
-}
-
 /** 설문 칩을 눌렀을 때의 답: 목적은 하나(다시 누르면 해제), 가전은 여러 개. pick = 누른 단추의 dataset */
 export function pickAnswer(state, { purpose, cat }) {
   if (purpose) return { ...state, purpose: state.purpose === purpose ? null : purpose };
