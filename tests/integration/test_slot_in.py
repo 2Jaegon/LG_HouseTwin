@@ -8,7 +8,7 @@ from api import main
 from core.service import Service
 
 REAL = main.config.ROOT / "data" / "samples" / "ugscan_2026-11-18.usdz"
-DISH, FITMAX, MICRO = "DUE6BGE", "M336DS123", None
+DISH, FITMAX, MICRO = "DUE6BGE", "M336DS123", "MW23FDI"
 
 
 @pytest.fixture
@@ -117,10 +117,9 @@ def test_auto_place_puts_a_dishwasher_into_the_cabinet_run(c, pid):
 def test_things_can_stand_on_the_countertop_over_the_dishwasher(c, pid):
     cab = cabinet(c, pid)
     x = c.post(f"/api/projects/{pid}/placements", json={"sku": DISH, "center_xz": along(cab, 0.0)}).json()["placement"]
-    # 상판 위에 올릴 수 있는지만 본다: 뒤·위 이격값이 있는 모델은 벽까지 여유를 따로 따지므로 뺀다
-    no_gap = {p["sku"] for p in c.get("/api/catalog").json() if not any((p.get("clearance_mm") or {}).values())}
-    oven = next(v["sku"] for f in c.get("/api/catalog/families").json() if f["category"] in ("microwave", "oven")
-                for v in f["variants"] if v["sku"] in no_gap)
+    # 실제 상판형 전자레인지로 지지면과 공식 설치 여유를 함께 검사한다.
+    # 이격 미등록 제품을 고르면 가상 빌트인 오븐이 선택될 수 있다.
+    oven = MICRO
     selected = next(p for p in c.get("/api/catalog").json() if p["sku"] == oven)
     assert selected["install_type"] == "freestanding", oven
     m = c.post(f"/api/projects/{pid}/placements", json={"sku": oven, "center_xz": x["center_xz"], "yaw_rad": cab["yaw_rad"], "snap": False}).json()["placement"]
@@ -150,7 +149,7 @@ def microwave_checks(c, pid, ident):
 def test_microwave_keeps_dishwasher_counter_support_when_installation_clearance_fails(c, pid, height, rear_shift, blocked, minimum):
     cab = cabinet(c, pid, size=(1.8, height, 0.6))
     x = c.post(f"/api/projects/{pid}/placements", json={"sku": DISH, "center_xz": along(cab, 0.0)}).json()["placement"]
-    payload = {"sku": "MW23FDI", "center_xz": along(x, 0, rear_shift), "yaw_rad": cab["yaw_rad"], "snap": False}
+    payload = {"sku": MICRO, "center_xz": along(x, 0, rear_shift), "yaw_rad": cab["yaw_rad"], "snap": False}
     preview = c.post(f"/api/projects/{pid}/pose-check", json=payload).json()
     m = c.post(f"/api/projects/{pid}/placements", json=payload).json()["placement"]
     for result in (preview, m):
