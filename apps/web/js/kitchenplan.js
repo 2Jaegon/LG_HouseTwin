@@ -11,7 +11,7 @@ const MAX_PICK = 3;
 /**
  * ctx: { pid, api(path, opt), say(cls, html) → 말풍선 요소, log, thumb(sku), toast(msg, bad),
  *        preview(scene_state), restore(), applied(resp), openRun(start), closeBot(), openBot(), bar,
- *        editHome() 온보딩 답 고치기, remember(step) 되돌리기에 넣기, undo() }
+ *        remember(step) 되돌리기에 넣기, undo() }
  */
 export function kitchenFlow(ctx) {
   let st = null, box = null, pv = null; // pv = 지금 미리 보는 {case_id, layout}
@@ -22,7 +22,7 @@ export function kitchenFlow(ctx) {
   const shortName = (n) => n.replace(/^LG\s*/, "").replace(/\s*\(.*\)$/, "");
 
   // ---- 0. 이미 아는 것 (온보딩 답) · 기존 주방장 철거 여부 ----
-  const headHtml = () => `${st.known ? `<p class="kit-known">${esc(st.known.text)} <button type="button" class="link" data-edit-home>바꾸기</button></p>` : ""}
+  const headHtml = () => `${st.known ? `<p class="kit-known">${esc(st.known.text)}</p>` : ""}
     ${st.clear?.mode === "clear" && st.clear.objects.length ? `<p class="kit-note">${esc(st.clear.text)} <button type="button" class="link" data-keep="1">그대로 두고 계산</button></p>`
       : st.clear?.mode === "keep" ? `<p class="kit-note">${esc(st.clear.text)} <button type="button" class="link" data-keep="0">철거하고 계산</button></p>` : ""}`;
 
@@ -102,7 +102,6 @@ export function kitchenFlow(ctx) {
     try { await fn(); } catch (e) { ctx.toast(e.message || "잠시 뒤 다시 해 주세요", true); } finally { box.classList.remove("busy"); }
   };
   const bind = () => {
-    box.querySelector("[data-edit-home]")?.addEventListener("click", () => ctx.editHome?.());
     box.querySelectorAll("[data-keep]").forEach((b) => (b.onclick = () => busy(async () => {
       st = await call("/brief", "PUT", { need: st.brief.need, owned: st.brief.owned_extra || [], keep_existing: b.dataset.keep === "1" });
       render();
