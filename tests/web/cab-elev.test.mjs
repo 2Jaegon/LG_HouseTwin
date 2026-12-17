@@ -77,3 +77,10 @@ test('그림에서 놓을 때는 붙는 거리를 넓게 줄 수 있다', async 
   assert.equal(dropAt(tall, 1300, 800, 1450, 700, 5000), 900);       // 100 mm 틈: 기본(30 mm)은 그대로
   assert.equal(dropAt(tall, 1300, 800, 1450, 700, 5000, 300), 1200); // 300 mm 안이면 붙임
 });
+
+test('정면도에 새 장을 놓은 알림: 제품을 넣는 장에만 제품 탭 안내, 조사는 이름에 맞게', async () => {
+  const src = (await import('node:fs')).readFileSync(new URL('../../apps/web/js/remodel.js', import.meta.url), 'utf8');
+  const line = src.split('\n').find((l) => l.includes('놓았어요') && l.includes('sp.k'));
+  assert.match(line, /sp\.k\.host\?\.length/);
+  assert.match(line, /eul\(/);
+});
