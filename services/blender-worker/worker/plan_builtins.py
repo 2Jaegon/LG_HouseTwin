@@ -8,7 +8,7 @@ import math
 from core.models import BBox, PlanBuiltinMetadata, PlanBuiltinReview, RoomObject
 
 LABEL = "붙박이장"
-HEIGHT_M, LOW_HEIGHT_M = 2.2, 0.9  # 도면에 높이가 없을 때만 쓰고 estimated_fields에 기록
+DEFAULT_CEILING_M, LOW_HEIGHT_M = 2.4, 0.9  # 높이가 없을 때만 쓰고 estimated_fields에 기록
 TOL_M = 0.005
 
 
@@ -96,26 +96,68 @@ def _rectangle(points, front):
 
 def _height(candidate, ceiling):
     explicit = candidate.height_mm
-    height = explicit / 1000 if explicit is not None else LOW_HEIGHT_M if candidate.low else min(HEIGHT_M, ceiling)
+    height = explicit / 1000 if explicit is not None else min(LOW_HEIGHT_M, ceiling) if candidate.low else ceiling
     if not math.isfinite(height) or not 0.3 <= height <= ceiling + TOL_M or (candidate.low and height > 1.2):
         return None
     return height
 
 
-def _blocked(poly, room):
+def _local_ceiling(poly, room):
+    """장에 닿는 벽의 실측 높이를 우선한다. 낮은 단차·겹치는 보는 높은 방의 최대값으로 덮지 않는다."""
+    heights, nearby = [], []
+    for w in room.walls:
+        measured = w.measured.height_m if w.measured else None
+        h = measured if measured is not None else w.scanned.height_m
+        if not math.isfinite(h) or h <= 0:
+            continue
+        heights.append(h)
+        if _overlap(poly, _strip(w.start, w.end, (w.thickness_m or 0.1) / 2 + 0.15)):
+            nearby.append(h)
+    result = min(nearby or heights, default=DEFAULT_CEILING_M)
+    for beam in room.beams or []:
+        if _overlap(poly, _strip(beam.start, beam.end, beam.thickness_m / 2)):
+            result = min(result, beam.bottom_m)
+    return result
+
+
+def _door_sectors(a, b, op):
+    """도면의 경첩·열림 쪽으로 문짝이 지나가는 면. 방향이 없으면 양쪽 가능성을 확인한다."""
+    if op.operation == "sliding":
+        return []
+    width = math.dist(a, b)
+    if width <= 0:
+        return []
+    u = ((b[0] - a[0]) / width, (b[1] - a[1]) / width)
+    normal = (-u[1], u[0])
+    sides = [1] if op.swing == "left" else [-1] if op.swing == "right" else [1, -1]
+    hinges = [(a, u)] if op.hinge == "start" else [(b, (-u[0], -u[1]))] if op.hinge == "end" else [(a, u), (b, (-u[0], -u[1]))]
+    radius = width / 2 if op.hinge == "both" else width
+    return [[point] + [(point[0] + radius * (math.cos(i * math.pi / 24) * closed[0] + math.sin(i * math.pi / 24) * side * normal[0]),
+                       point[1] + radius * (math.cos(i * math.pi / 24) * closed[1] + math.sin(i * math.pi / 24) * side * normal[1]))
+                      for i in range(13)] for point, closed in hinges for side in sides]
+
+
+def _blocked(poly, room, height):
     walls = {w.wall_id: w for w in room.walls}
     for w in room.walls:
         if _overlap(poly, _strip(w.start, w.end, (w.thickness_m or 0.1) / 2)):
             return "도면 외곽이 벽과 겹쳐요. 붙박이장 위치와 치수를 확인해 주세요"
     for op in room.openings:
-        if op.closet or op.type not in ("door", "opening") or op.wall_id not in walls:
+        if op.closet or op.wall_id not in walls:
             continue
         w = walls[op.wall_id]
         length = math.dist(w.start, w.end) or 1
         u = ((w.end[0] - w.start[0]) / length, (w.end[1] - w.start[1]) / length)
         a, b = [(w.start[0] + u[0] * t, w.start[1] + u[1] * t) for t in (op.offset_m, op.offset_m + op.width_m)]
-        if _overlap(poly, _strip(a, b, max(0.2, (w.thickness_m or 0.1) / 2))):
+        if op.type == "window":
+            if height > op.sill_m + TOL_M and _overlap(poly, _strip(a, b, 0.6)):
+                return "붙박이장이 창 앞을 가릴 수 있어요. 창 높이와 장 위치를 확인해 주세요"
+            continue
+        # 사람이 지나는 문·트임 앞 600 mm (기존 FitConfig.passage_mm 기본값과 같음).
+        if _overlap(poly, _strip(a, b, max(0.6, (w.thickness_m or 0.1) / 2))):
             return "문이나 통로 앞과 겹칠 수 있어요. 붙박이장 위치를 확인해 주세요"
+        if op.type == "door" and any(_overlap(poly, swept) for swept in _door_sectors(a, b, op)):
+            return "문을 여는 범위와 겹칠 수 있어요. 붙박이장 위치와 문 방향을 확인해 주세요"
     from worker.rooms import _inside, find_rooms
     cells, _ = find_rooms(room.walls)
     if cells and not all(any(_inside(p, c["polygon"]) for c in cells) for p in poly):
@@ -128,7 +170,7 @@ def attach_builtins(room, plan, x0, y0, leaves):
     from worker.plan_room import PlanBuiltinCandidate
 
     objects, reviews = [], []
-    ceiling = max((w.scanned.height_m for w in room.walls), default=2.4)
+    legacy_fronts = {}
     inferred_scale = ["width", "depth", "position"] if plan.scale_from != "dimensions" else []
     wall_map = {w.wall_id: w for w in room.walls}
     for ob in room.objects:
@@ -150,10 +192,15 @@ def attach_builtins(room, plan, x0, y0, leaves):
                 break
         n = leaves.get(opening.opening_id) if opening else None
         source_id = _key(poly, front)
+        height = _local_ceiling(poly, room)
         metadata = PlanBuiltinMetadata(source_id=source_id, door_count=max(1, n or 1),
             evidence=["door_symbol", "outline", "frontline", "wall_faces"],
             estimated_fields=[*inferred_scale, "height", *([] if n else ["door_count"])])
-        objects.append(ob.model_copy(update={"object_id": "cl_" + source_id[3:], "plan_builtin": metadata}))
+        objects.append(ob.model_copy(update={"object_id": "cl_" + source_id[3:], "plan_builtin": metadata,
+            "bbox_m": ob.bbox_m.model_copy(update={"h": round(height, 3)}),
+            "position": (ob.position[0], round(height / 2, 4), ob.position[2])}))
+        if opening:
+            legacy_fronts[source_id] = opening.opening_id
 
     def review(source_id, message):
         if not any(r.source_id == source_id for r in reviews):
@@ -183,7 +230,7 @@ def attach_builtins(room, plan, x0, y0, leaves):
             continue
         poly, front, (cx, cy), width, depth, yaw = geometry
         source_id = _key(poly, front)
-        height = _height(c, ceiling)
+        height = _height(c, _local_ceiling(poly, room))
         if height is None or (c.door_count is not None and not 1 <= c.door_count <= 64):
             review(source_id, "붙박이장 높이 또는 문짝 수가 다른 근거와 맞지 않아요. 확인해 주세요")
             continue
@@ -196,7 +243,7 @@ def attach_builtins(room, plan, x0, y0, leaves):
                 continue
             source_id = existing.plan_builtin.source_id
         if existing is None:
-            if message := _blocked(poly, room):
+            if message := _blocked(poly, room, height):
                 review(source_id, message)
                 continue
             if any(_overlap(poly, _corners(o)[0]) for o in objects):
@@ -214,4 +261,9 @@ def attach_builtins(room, plan, x0, y0, leaves):
             objects.append(ob)
         else:
             objects[objects.index(existing)] = ob
-    return room.model_copy(update={"objects": objects, "plan_builtin_reviews": reviews})
+    # 기존 픽셀 기호가 만든 가상 장 전면만 맞춘다. 실제 벽·일반 문·창은 건드리지 않는다.
+    front_heights = {legacy_fronts[o.plan_builtin.source_id]: o.bbox_m.h for o in objects
+                     if o.plan_builtin and o.plan_builtin.source_id in legacy_fronts}
+    openings = [o.model_copy(update={"height_m": front_heights[o.opening_id]})
+                if o.closet and o.opening_id in front_heights else o for o in room.openings]
+    return room.model_copy(update={"objects": objects, "openings": openings, "plan_builtin_reviews": reviews})
