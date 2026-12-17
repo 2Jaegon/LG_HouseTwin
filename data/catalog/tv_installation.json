@@ -1,0 +1,1377 @@
+{
+  "schema": 1,
+  "checked_at": "2026-12-16",
+  "notes": "Official dimensions describe product and stand; model geometry establishes placement datum only, never load capacity or hardware approval.",
+  "models": {
+    "OLED65C5ENA": {
+      "source_url": "https://www.lge.co.kr/product/tvs/oled65c5ena-wall",
+      "source_checked_at": "2026-12-16",
+      "locator": "크기/무게",
+      "catalog_mode": "wall",
+      "stand_excluded_dims_mm": [
+        1441.0,
+        826.0,
+        45.1
+      ],
+      "stand_included_dims_mm": [
+        1441.0,
+        880.0,
+        230.0
+      ],
+      "stand_footprint_mm": [
+        470.0,
+        230.0
+      ],
+      "vesa_mm": [
+        300.0,
+        200.0
+      ],
+      "mass_without_stand_kg": 16.6,
+      "mass_with_stand_kg": 18.5
+    },
+    "65QNED65BBA": {
+      "source_url": "https://www.lge.co.kr/product/tvs/65qned65bba-stand",
+      "source_checked_at": "2026-12-16",
+      "locator": "크기/무게",
+      "catalog_mode": "stand",
+      "stand_excluded_dims_mm": [
+        1447.0,
+        838.0,
+        70.8
+      ],
+      "stand_included_dims_mm": [
+        1447.0,
+        901.0,
+        269.0
+      ],
+      "stand_footprint_mm": [
+        1185.0,
+        269.0
+      ],
+      "vesa_mm": [
+        300.0,
+        200.0
+      ],
+      "mass_without_stand_kg": 13.9,
+      "mass_with_stand_kg": 14.1,
+      "stand_geometry": {
+        "file": "LCD-STD-55-65-85-65-stand-9b95ea.glb",
+        "sha256": "9b95ea450cff99aa9129b419a88bcc65ab7639a046d2f0323da9c0379a9db862",
+        "nodes": [
+          "Stand"
+        ],
+        "center_xz_mm": [
+          0,
+          0
+        ],
+        "base_mm": 0,
+        "bbox_mm": {
+          "w": 1185.0,
+          "d": 269.0
+        },
+        "checked_at": "2026-12-16",
+        "basis": "GLB node geometry; official stand dimensions above are kept separately"
+      }
+    },
+    "OLED77B6BNA": {
+      "source_url": "https://www.lge.co.kr/product/tvs/oled77b6bna-stand",
+      "source_checked_at": "2026-12-16",
+      "locator": "크기/무게",
+      "catalog_mode": "stand",
+      "stand_excluded_dims_mm": [
+        1719.0,
+        989.0,
+        50.9
+      ],
+      "stand_included_dims_mm": [
+        1719.0,
+        1057.0,
+        268.0
+      ],
+      "stand_footprint_mm": [
+        1390.0,
+        268.0
+      ],
+      "vesa_mm": [
+        300.0,
+        200.0
+      ],
+      "mass_without_stand_kg": 22.9,
+      "mass_with_stand_kg": 23.3,
+      "stand_geometry": {
+        "file": "OLED77B6BNA-reuse-r1-f4c942.glb",
+        "sha256": "1f9fa866b8afe89a6d8839b86d374ec6c24d480c93e6566ff8f4bb38d500068d",
+        "nodes": [
+          "trim_foot_left"
+        ],
+        "center_xz_mm": [
+          0,
+          0
+        ],
+        "base_mm": 0,
+        "bbox_mm": {
+          "w": 1390.0,
+          "d": 268.0
+        },
+        "checked_at": "2026-12-16",
+        "basis": "GLB node geometry; official stand dimensions above are kept separately"
+      }
+    },
+    "OLED77B6SNA": {
+      "source_url": "https://www.lge.co.kr/product/tvs/oled77b6sna-stand",
+      "source_checked_at": "2026-12-16",
+      "locator": "크기/무게",
+      "catalog_mode": "stand",
+      "stand_excluded_dims_mm": [
+        1719.0,
+        989.0,
+        50.9
+      ],
+      "stand_included_dims_mm": [
+        1719.0,
+        1057.0,
+        268.0
+      ],
+      "stand_footprint_mm": [
+        1390.0,
+        268.0
+      ],
+      "vesa_mm": [
+        300.0,
+        200.0
+      ],
+      "mass_without_stand_kg": 22.9,
+      "mass_with_stand_kg": 23.3,
+      "stand_geometry": {
+        "file": "OLED77B6S-b27-33b1dd.glb",
+        "sha256": "5f49583ca054d5a27bc9bf0bc2cc255a15601114f79cbe21afd3078e88f2c17f",
+        "nodes": [
+          "StandRearBraceEstimate_1"
+        ],
+        "center_xz_mm": [
+          0,
+          0
+        ],
+        "base_mm": 0,
+        "bbox_mm": {
+          "w": 1390.0,
+          "d": 268.0
+        },
+        "checked_at": "2026-12-16",
+        "basis": "GLB node geometry; official stand dimensions above are kept separately"
+      }
+    },
+    "75QNED8MBEA": {
+      "source_url": "https://www.lge.co.kr/product/tvs/75qned8mbea-stand",
+      "source_checked_at": "2026-12-16",
+      "locator": "크기/무게",
+      "catalog_mode": "stand",
+      "stand_excluded_dims_mm": [
+        1669.0,
+        963.0,
+        72.1
+      ],
+      "stand_included_dims_mm": [
+        1669.0,
+        1026.0,
+        361.0
+      ],
+      "stand_footprint_mm": [
+        1299.0,
+        361.0
+      ],
+      "vesa_mm": [
+        300.0,
+        300.0
+      ],
+      "mass_without_stand_kg": 22.1,
+      "mass_with_stand_kg": 22.5,
+      "stand_geometry": {
+        "file": "LCD-STD-75-stand-ef7580.glb",
+        "sha256": "ef7580aedbdd74abbf9e18d64c26c6c05713107a9dbe1b2656914d12cf2de7ec",
+        "nodes": [
+          "Stand"
+        ],
+        "center_xz_mm": [
+          0,
+          0
+        ],
+        "base_mm": 0,
+        "bbox_mm": {
+          "w": 1299.0,
+          "d": 361.0
+        },
+        "checked_at": "2026-12-16",
+        "basis": "GLB node geometry; official stand dimensions above are kept separately"
+      }
+    },
+    "85QNED65BBA": {
+      "source_url": "https://www.lge.co.kr/product/tvs/85qned65bba-stand",
+      "source_checked_at": "2026-12-16",
+      "locator": "크기/무게",
+      "catalog_mode": "stand",
+      "stand_excluded_dims_mm": [
+        1890.0,
+        1088.0,
+        72.4
+      ],
+      "stand_included_dims_mm": [
+        1890.0,
+        1148.0,
+        362.0
+      ],
+      "stand_footprint_mm": [
+        1565.0,
+        362.0
+      ],
+      "vesa_mm": [
+        400.0,
+        400.0
+      ],
+      "mass_without_stand_kg": 29.6,
+      "mass_with_stand_kg": 30.3,
+      "stand_geometry": {
+        "file": "QNED85-65B-b29-0b59c9.glb",
+        "sha256": "83bbdad5f548e3f242f3ef469d23319e74b59370675cb6fa3af33f547a1a3f6c",
+        "nodes": [
+          "StandLimbEstimate_left_1"
+        ],
+        "center_xz_mm": [
+          0,
+          0
+        ],
+        "base_mm": 0,
+        "bbox_mm": {
+          "w": 1565.001,
+          "d": 362.0
+        },
+        "checked_at": "2026-12-16",
+        "basis": "GLB node geometry; official stand dimensions above are kept separately"
+      }
+    },
+    "85QNED65BNA": {
+      "source_url": "https://www.lge.co.kr/product/tvs/85qned65bna-stand",
+      "source_checked_at": "2026-12-16",
+      "locator": "크기/무게",
+      "catalog_mode": "stand",
+      "stand_excluded_dims_mm": [
+        1890.0,
+        1088.0,
+        72.4
+      ],
+      "stand_included_dims_mm": [
+        1890.0,
+        1148.0,
+        362.0
+      ],
+      "stand_footprint_mm": [
+        1565.0,
+        362.0
+      ],
+      "vesa_mm": [
+        400.0,
+        400.0
+      ],
+      "mass_without_stand_kg": 29.6,
+      "mass_with_stand_kg": 30.3,
+      "stand_geometry": {
+        "file": "QNED85-65B-b29-0b59c9.glb",
+        "sha256": "83bbdad5f548e3f242f3ef469d23319e74b59370675cb6fa3af33f547a1a3f6c",
+        "nodes": [
+          "StandLimbEstimate_left_1"
+        ],
+        "center_xz_mm": [
+          0,
+          0
+        ],
+        "base_mm": 0,
+        "bbox_mm": {
+          "w": 1565.001,
+          "d": 362.0
+        },
+        "checked_at": "2026-12-16",
+        "basis": "GLB node geometry; official stand dimensions above are kept separately"
+      }
+    },
+    "85QNED8MBEA": {
+      "source_url": "https://www.lge.co.kr/product/tvs/85qned8mbea-stand",
+      "source_checked_at": "2026-12-16",
+      "locator": "크기/무게",
+      "catalog_mode": "stand",
+      "stand_excluded_dims_mm": [
+        1890.0,
+        1088.0,
+        72.4
+      ],
+      "stand_included_dims_mm": [
+        1890.0,
+        1148.0,
+        362.0
+      ],
+      "stand_footprint_mm": [
+        1565.0,
+        362.0
+      ],
+      "vesa_mm": [
+        400.0,
+        400.0
+      ],
+      "mass_without_stand_kg": 29.6,
+      "mass_with_stand_kg": 30.3,
+      "stand_geometry": {
+        "file": "LCD-STD-55-65-85-85-stand-e67db3.glb",
+        "sha256": "e67db36d05469908d098f3a19cffc1000fd7071d69e7f87da02017c69eb16682",
+        "nodes": [
+          "Stand"
+        ],
+        "center_xz_mm": [
+          0,
+          0
+        ],
+        "base_mm": 0,
+        "bbox_mm": {
+          "w": 1565.0,
+          "d": 362.0
+        },
+        "checked_at": "2026-12-16",
+        "basis": "GLB node geometry; official stand dimensions above are kept separately"
+      }
+    },
+    "65QNED8MBEA": {
+      "source_url": "https://www.lge.co.kr/product/tvs/65qned8mbea-stand",
+      "source_checked_at": "2026-12-16",
+      "locator": "크기/무게",
+      "catalog_mode": "stand",
+      "stand_excluded_dims_mm": [
+        1447.0,
+        838.0,
+        70.8
+      ],
+      "stand_included_dims_mm": [
+        1447.0,
+        901.0,
+        269.0
+      ],
+      "stand_footprint_mm": [
+        1185.0,
+        269.0
+      ],
+      "vesa_mm": [
+        300.0,
+        200.0
+      ],
+      "mass_without_stand_kg": 13.9,
+      "mass_with_stand_kg": 14.1,
+      "stand_geometry": {
+        "file": "LCD-STD-55-65-85-65-stand-9b95ea.glb",
+        "sha256": "9b95ea450cff99aa9129b419a88bcc65ab7639a046d2f0323da9c0379a9db862",
+        "nodes": [
+          "Stand"
+        ],
+        "center_xz_mm": [
+          0,
+          0
+        ],
+        "base_mm": 0,
+        "bbox_mm": {
+          "w": 1185.0,
+          "d": 269.0
+        },
+        "checked_at": "2026-12-16",
+        "basis": "GLB node geometry; official stand dimensions above are kept separately"
+      }
+    },
+    "75QNED65BBA": {
+      "source_url": "https://www.lge.co.kr/product/tvs/75qned65bba-stand",
+      "source_checked_at": "2026-12-16",
+      "locator": "크기/무게",
+      "catalog_mode": "stand",
+      "stand_excluded_dims_mm": [
+        1669.0,
+        963.0,
+        72.1
+      ],
+      "stand_included_dims_mm": [
+        1669.0,
+        1026.0,
+        361.0
+      ],
+      "stand_footprint_mm": [
+        1299.0,
+        361.0
+      ],
+      "vesa_mm": [
+        300.0,
+        300.0
+      ],
+      "mass_without_stand_kg": 22.1,
+      "mass_with_stand_kg": 22.5,
+      "stand_geometry": {
+        "file": "QNED75-65B-b29-8fcc61.glb",
+        "sha256": "1a5d1cf1bbba6f14f43268a1c63c5e0136b1b84e857871c2669b36a9dbd801e5",
+        "nodes": [
+          "StandLimbEstimate_left_1"
+        ],
+        "center_xz_mm": [
+          0,
+          0
+        ],
+        "base_mm": 0,
+        "bbox_mm": {
+          "w": 1299.001,
+          "d": 361.0
+        },
+        "checked_at": "2026-12-16",
+        "basis": "GLB node geometry; official stand dimensions above are kept separately"
+      }
+    },
+    "75QNED65BNA": {
+      "source_url": "https://www.lge.co.kr/product/tvs/75qned65bna-stand",
+      "source_checked_at": "2026-12-16",
+      "locator": "크기/무게",
+      "catalog_mode": "stand",
+      "stand_excluded_dims_mm": [
+        1669.0,
+        963.0,
+        72.1
+      ],
+      "stand_included_dims_mm": [
+        1669.0,
+        1026.0,
+        361.0
+      ],
+      "stand_footprint_mm": [
+        1299.0,
+        361.0
+      ],
+      "vesa_mm": [
+        300.0,
+        300.0
+      ],
+      "mass_without_stand_kg": 22.1,
+      "mass_with_stand_kg": 22.5,
+      "stand_geometry": {
+        "file": "QNED75-65B-b29-8fcc61.glb",
+        "sha256": "1a5d1cf1bbba6f14f43268a1c63c5e0136b1b84e857871c2669b36a9dbd801e5",
+        "nodes": [
+          "StandLimbEstimate_left_1"
+        ],
+        "center_xz_mm": [
+          0,
+          0
+        ],
+        "base_mm": 0,
+        "bbox_mm": {
+          "w": 1299.001,
+          "d": 361.0
+        },
+        "checked_at": "2026-12-16",
+        "basis": "GLB node geometry; official stand dimensions above are kept separately"
+      }
+    },
+    "65QNED65BNA": {
+      "source_url": "https://www.lge.co.kr/product/tvs/65qned65bna-stand",
+      "source_checked_at": "2026-12-16",
+      "locator": "크기/무게",
+      "catalog_mode": "stand",
+      "stand_excluded_dims_mm": [
+        1447.0,
+        838.0,
+        70.8
+      ],
+      "stand_included_dims_mm": [
+        1447.0,
+        901.0,
+        269.0
+      ],
+      "stand_footprint_mm": [
+        1185.0,
+        269.0
+      ],
+      "vesa_mm": [
+        300.0,
+        200.0
+      ],
+      "mass_without_stand_kg": 13.9,
+      "mass_with_stand_kg": 14.1,
+      "stand_geometry": {
+        "file": "QNED65B6-b28-82ee1e.glb",
+        "sha256": "9c202599a3120443edf7be687110ed85b10fe2e91cc7b310adbb8574ac83419d",
+        "nodes": [
+          "StandLimbEstimate_left_1"
+        ],
+        "center_xz_mm": [
+          0,
+          0
+        ],
+        "base_mm": 0,
+        "bbox_mm": {
+          "w": 1185.0,
+          "d": 269.0
+        },
+        "checked_at": "2026-12-16",
+        "basis": "GLB node geometry; official stand dimensions above are kept separately"
+      }
+    },
+    "75NU850BENA": {
+      "source_url": "https://www.lge.co.kr/product/tvs/75nu850bena-stand",
+      "source_checked_at": "2026-12-16",
+      "locator": "크기/무게",
+      "catalog_mode": "stand",
+      "stand_excluded_dims_mm": [
+        1669.0,
+        963.0,
+        72.1
+      ],
+      "stand_included_dims_mm": [
+        1669.0,
+        1026.0,
+        361.0
+      ],
+      "stand_footprint_mm": [
+        1299.0,
+        361.0
+      ],
+      "vesa_mm": [
+        300.0,
+        300.0
+      ],
+      "mass_without_stand_kg": 22.1,
+      "mass_with_stand_kg": 22.5,
+      "stand_geometry": {
+        "file": "LCD-STD-75-stand-ef7580.glb",
+        "sha256": "ef7580aedbdd74abbf9e18d64c26c6c05713107a9dbe1b2656914d12cf2de7ec",
+        "nodes": [
+          "Stand"
+        ],
+        "center_xz_mm": [
+          0,
+          0
+        ],
+        "base_mm": 0,
+        "bbox_mm": {
+          "w": 1299.0,
+          "d": 361.0
+        },
+        "checked_at": "2026-12-16",
+        "basis": "GLB node geometry; official stand dimensions above are kept separately"
+      }
+    },
+    "86MRGB83BEA": {
+      "source_url": "https://www.lge.co.kr/product/tvs/86mrgb83bea-stand",
+      "source_checked_at": "2026-12-16",
+      "locator": "크기/무게",
+      "catalog_mode": "stand",
+      "stand_excluded_dims_mm": [
+        1929.0,
+        1108.0,
+        51.9
+      ],
+      "stand_included_dims_mm": [
+        1929.0,
+        1174.0,
+        359.0
+      ],
+      "stand_footprint_mm": [
+        1700.0,
+        359.0
+      ],
+      "vesa_mm": [
+        600.0,
+        400.0
+      ],
+      "mass_without_stand_kg": 45.5,
+      "mass_with_stand_kg": 46.5,
+      "stand_geometry": {
+        "file": "86MRGB83-stand-44284b.glb",
+        "sha256": "44284bba021dcff43877bf246acec445db920c3a4310f841b873ff0308b8432f",
+        "nodes": [
+          "Stand"
+        ],
+        "center_xz_mm": [
+          0,
+          0
+        ],
+        "base_mm": 0,
+        "bbox_mm": {
+          "w": 1700.0,
+          "d": 359.0
+        },
+        "checked_at": "2026-12-16",
+        "basis": "GLB node geometry; official stand dimensions above are kept separately"
+      }
+    },
+    "65NU850BENA": {
+      "source_url": "https://www.lge.co.kr/product/tvs/65nu850bena-stand",
+      "source_checked_at": "2026-12-16",
+      "locator": "크기/무게",
+      "catalog_mode": "stand",
+      "stand_excluded_dims_mm": [
+        1447.0,
+        838.0,
+        70.8
+      ],
+      "stand_included_dims_mm": [
+        1447.0,
+        901.0,
+        269.0
+      ],
+      "stand_footprint_mm": [
+        1185.0,
+        269.0
+      ],
+      "vesa_mm": [
+        300.0,
+        200.0
+      ],
+      "mass_without_stand_kg": 13.9,
+      "mass_with_stand_kg": 14.1,
+      "stand_geometry": {
+        "file": "LCD-STD-55-65-85-65-stand-9b95ea.glb",
+        "sha256": "9b95ea450cff99aa9129b419a88bcc65ab7639a046d2f0323da9c0379a9db862",
+        "nodes": [
+          "Stand"
+        ],
+        "center_xz_mm": [
+          0,
+          0
+        ],
+        "base_mm": 0,
+        "bbox_mm": {
+          "w": 1185.0,
+          "d": 269.0
+        },
+        "checked_at": "2026-12-16",
+        "basis": "GLB node geometry; official stand dimensions above are kept separately"
+      }
+    },
+    "32LB650BENA": {
+      "source_url": "https://www.lge.co.kr/product/tvs/32lb650bena-stand",
+      "source_checked_at": "2026-12-16",
+      "locator": "크기/무게",
+      "catalog_mode": "stand",
+      "stand_excluded_dims_mm": [
+        719.0,
+        430.0,
+        71.0
+      ],
+      "stand_included_dims_mm": [
+        719.0,
+        456.0,
+        180.0
+      ],
+      "stand_footprint_mm": [
+        589.0,
+        180.0
+      ],
+      "vesa_mm": [
+        100.0,
+        100.0
+      ],
+      "mass_without_stand_kg": 3.5,
+      "mass_with_stand_kg": 3.6,
+      "stand_geometry": {
+        "file": "32LB650-stand-3e4821.glb",
+        "sha256": "3e4821b4721354501dcb73bd95c16c827967491b1b434edb10d625d2dc171816",
+        "nodes": [
+          "Stand"
+        ],
+        "center_xz_mm": [
+          0,
+          0
+        ],
+        "base_mm": 0,
+        "bbox_mm": {
+          "w": 589.0,
+          "d": 180.0
+        },
+        "checked_at": "2026-12-16",
+        "basis": "GLB node geometry; official stand dimensions above are kept separately"
+      }
+    },
+    "OLED55B6ENA": {
+      "source_url": "https://www.lge.co.kr/product/tvs/oled55b6ena-stand",
+      "source_checked_at": "2026-12-16",
+      "locator": "크기/무게",
+      "catalog_mode": "stand",
+      "stand_excluded_dims_mm": [
+        1228.0,
+        708.0,
+        45.9
+      ],
+      "stand_included_dims_mm": [
+        1228.0,
+        776.0,
+        218.0
+      ],
+      "stand_footprint_mm": [
+        1069.0,
+        218.0
+      ],
+      "vesa_mm": [
+        300.0,
+        200.0
+      ],
+      "mass_without_stand_kg": 14.3,
+      "mass_with_stand_kg": 14.5,
+      "stand_geometry": {
+        "file": "OLED55B6-b28-0c11e6.glb",
+        "sha256": "d9da7ebba0b9b9e360223160e55c853e52f10feab5b7fabea05e9a1e5dc51e6a",
+        "nodes": [
+          "StandRearBraceEstimate_1"
+        ],
+        "center_xz_mm": [
+          0,
+          0
+        ],
+        "base_mm": 0,
+        "bbox_mm": {
+          "w": 1069.0,
+          "d": 218.0
+        },
+        "checked_at": "2026-12-16",
+        "basis": "GLB node geometry; official stand dimensions above are kept separately"
+      }
+    },
+    "OLED55B6KNA": {
+      "source_url": "https://www.lge.co.kr/product/tvs/oled55b6kna-stand",
+      "source_checked_at": "2026-12-16",
+      "locator": "크기/무게",
+      "catalog_mode": "stand",
+      "stand_excluded_dims_mm": [
+        1228.0,
+        708.0,
+        45.9
+      ],
+      "stand_included_dims_mm": [
+        1228.0,
+        776.0,
+        218.0
+      ],
+      "stand_footprint_mm": [
+        1069.0,
+        218.0
+      ],
+      "vesa_mm": [
+        300.0,
+        200.0
+      ],
+      "mass_without_stand_kg": 14.3,
+      "mass_with_stand_kg": 14.5,
+      "stand_geometry": {
+        "file": "OLED55B6-b28-0c11e6.glb",
+        "sha256": "d9da7ebba0b9b9e360223160e55c853e52f10feab5b7fabea05e9a1e5dc51e6a",
+        "nodes": [
+          "StandRearBraceEstimate_1"
+        ],
+        "center_xz_mm": [
+          0,
+          0
+        ],
+        "base_mm": 0,
+        "bbox_mm": {
+          "w": 1069.0,
+          "d": 218.0
+        },
+        "checked_at": "2026-12-16",
+        "basis": "GLB node geometry; official stand dimensions above are kept separately"
+      }
+    },
+    "OLED55B6BNA": {
+      "source_url": "https://www.lge.co.kr/product/tvs/oled55b6bna-stand",
+      "source_checked_at": "2026-12-16",
+      "locator": "크기/무게",
+      "catalog_mode": "stand",
+      "stand_excluded_dims_mm": [
+        1228.0,
+        708.0,
+        45.9
+      ],
+      "stand_included_dims_mm": [
+        1228.0,
+        776.0,
+        218.0
+      ],
+      "stand_footprint_mm": [
+        1069.0,
+        218.0
+      ],
+      "vesa_mm": [
+        300.0,
+        200.0
+      ],
+      "mass_without_stand_kg": 14.3,
+      "mass_with_stand_kg": 14.5,
+      "stand_geometry": {
+        "file": "OLED55B6-b28-0c11e6.glb",
+        "sha256": "d9da7ebba0b9b9e360223160e55c853e52f10feab5b7fabea05e9a1e5dc51e6a",
+        "nodes": [
+          "StandRearBraceEstimate_1"
+        ],
+        "center_xz_mm": [
+          0,
+          0
+        ],
+        "base_mm": 0,
+        "bbox_mm": {
+          "w": 1069.0,
+          "d": 218.0
+        },
+        "checked_at": "2026-12-16",
+        "basis": "GLB node geometry; official stand dimensions above are kept separately"
+      }
+    },
+    "OLED65B6ENA": {
+      "source_url": "https://www.lge.co.kr/product/tvs/oled65b6ena-stand",
+      "source_checked_at": "2026-12-16",
+      "locator": "크기/무게",
+      "catalog_mode": "stand",
+      "stand_excluded_dims_mm": [
+        1449.0,
+        832.0,
+        45.9
+      ],
+      "stand_included_dims_mm": [
+        1449.0,
+        900.0,
+        218.0
+      ],
+      "stand_footprint_mm": [
+        1069.0,
+        218.0
+      ],
+      "vesa_mm": [
+        300.0,
+        200.0
+      ],
+      "mass_without_stand_kg": 17.1,
+      "mass_with_stand_kg": 17.3,
+      "stand_geometry": {
+        "file": "OLED65B6-b28-23a02c.glb",
+        "sha256": "bbcc5f521a9abf3beb0608ccd2ffcc942ce31d1e62eacd83dc694d7a0ab25eb4",
+        "nodes": [
+          "StandRearBraceEstimate_1"
+        ],
+        "center_xz_mm": [
+          0,
+          0
+        ],
+        "base_mm": 0,
+        "bbox_mm": {
+          "w": 1069.0,
+          "d": 218.0
+        },
+        "checked_at": "2026-12-16",
+        "basis": "GLB node geometry; official stand dimensions above are kept separately"
+      }
+    },
+    "OLED65B6SNA": {
+      "source_url": "https://www.lge.co.kr/product/tvs/oled65b6sna-stand",
+      "source_checked_at": "2026-12-16",
+      "locator": "크기/무게",
+      "catalog_mode": "stand",
+      "stand_excluded_dims_mm": [
+        1449.0,
+        832.0,
+        45.9
+      ],
+      "stand_included_dims_mm": [
+        1449.0,
+        900.0,
+        218.0
+      ],
+      "stand_footprint_mm": [
+        1069.0,
+        218.0
+      ],
+      "vesa_mm": [
+        300.0,
+        200.0
+      ],
+      "mass_without_stand_kg": 17.1,
+      "mass_with_stand_kg": 17.3,
+      "stand_geometry": {
+        "file": "OLED65B6-b28-23a02c.glb",
+        "sha256": "bbcc5f521a9abf3beb0608ccd2ffcc942ce31d1e62eacd83dc694d7a0ab25eb4",
+        "nodes": [
+          "StandRearBraceEstimate_1"
+        ],
+        "center_xz_mm": [
+          0,
+          0
+        ],
+        "base_mm": 0,
+        "bbox_mm": {
+          "w": 1069.0,
+          "d": 218.0
+        },
+        "checked_at": "2026-12-16",
+        "basis": "GLB node geometry; official stand dimensions above are kept separately"
+      }
+    },
+    "OLED65B6BNA": {
+      "source_url": "https://www.lge.co.kr/product/tvs/oled65b6bna-stand",
+      "source_checked_at": "2026-12-16",
+      "locator": "크기/무게",
+      "catalog_mode": "stand",
+      "stand_excluded_dims_mm": [
+        1449.0,
+        832.0,
+        45.9
+      ],
+      "stand_included_dims_mm": [
+        1449.0,
+        900.0,
+        218.0
+      ],
+      "stand_footprint_mm": [
+        1069.0,
+        218.0
+      ],
+      "vesa_mm": [
+        300.0,
+        200.0
+      ],
+      "mass_without_stand_kg": 17.1,
+      "mass_with_stand_kg": 17.3,
+      "stand_geometry": {
+        "file": "OLED65B6-b28-23a02c.glb",
+        "sha256": "bbcc5f521a9abf3beb0608ccd2ffcc942ce31d1e62eacd83dc694d7a0ab25eb4",
+        "nodes": [
+          "StandRearBraceEstimate_1"
+        ],
+        "center_xz_mm": [
+          0,
+          0
+        ],
+        "base_mm": 0,
+        "bbox_mm": {
+          "w": 1069.0,
+          "d": 218.0
+        },
+        "checked_at": "2026-12-16",
+        "basis": "GLB node geometry; official stand dimensions above are kept separately"
+      }
+    },
+    "55NU850BENA": {
+      "source_url": "https://www.lge.co.kr/product/tvs/55nu850bena-stand",
+      "source_checked_at": "2026-12-16",
+      "locator": "크기/무게",
+      "catalog_mode": "stand",
+      "stand_excluded_dims_mm": [
+        1228.0,
+        715.0,
+        70.8
+      ],
+      "stand_included_dims_mm": [
+        1228.0,
+        776.0,
+        230.0
+      ],
+      "stand_footprint_mm": [
+        989.0,
+        230.0
+      ],
+      "vesa_mm": [
+        300.0,
+        200.0
+      ],
+      "mass_without_stand_kg": 9.5,
+      "mass_with_stand_kg": 9.6,
+      "stand_geometry": {
+        "file": "LCD-STD-55-65-85-55-stand-be8a9e.glb",
+        "sha256": "be8a9e2e626b603cb3d8b093e10de87dfd5c0f3ae66e10352d3de80c1b58b41a",
+        "nodes": [
+          "Stand"
+        ],
+        "center_xz_mm": [
+          0,
+          0
+        ],
+        "base_mm": 0,
+        "bbox_mm": {
+          "w": 989.0,
+          "d": 230.0
+        },
+        "checked_at": "2026-12-16",
+        "basis": "GLB node geometry; official stand dimensions above are kept separately"
+      }
+    },
+    "55QNED65BEA": {
+      "source_url": "https://www.lge.co.kr/product/tvs/55qned65bea-stand",
+      "source_checked_at": "2026-12-16",
+      "locator": "크기/무게",
+      "catalog_mode": "stand",
+      "stand_excluded_dims_mm": [
+        1228.0,
+        715.0,
+        70.8
+      ],
+      "stand_included_dims_mm": [
+        1228.0,
+        776.0,
+        230.0
+      ],
+      "stand_footprint_mm": [
+        989.0,
+        230.0
+      ],
+      "vesa_mm": [
+        300.0,
+        200.0
+      ],
+      "mass_without_stand_kg": 9.5,
+      "mass_with_stand_kg": 9.6,
+      "stand_geometry": {
+        "file": "QNED55B6-b28-4f0400.glb",
+        "sha256": "41eb4fdd365e3af152b1917b09505d5710d90f3bd1ec75a05b05d4cd35463558",
+        "nodes": [
+          "StandLimbEstimate_left_1"
+        ],
+        "center_xz_mm": [
+          0,
+          0
+        ],
+        "base_mm": 0,
+        "bbox_mm": {
+          "w": 989.0,
+          "d": 230.0
+        },
+        "checked_at": "2026-12-16",
+        "basis": "GLB node geometry; official stand dimensions above are kept separately"
+      }
+    },
+    "115QNED90BS": {
+      "source_url": "https://www.lge.co.kr/tvs/115qned90bk-stand",
+      "source_checked_at": "2026-12-16",
+      "locator": "크기/무게",
+      "catalog_mode": "stand",
+      "stand_excluded_dims_mm": [
+        2565.0,
+        1469.0,
+        58.9
+      ],
+      "stand_footprint_mm": [
+        1880.0,
+        465.0
+      ],
+      "mass_without_stand_kg": 93.3,
+      "mass_with_stand_kg": 96.0,
+      "vesa_options_mm": [
+        [
+          1000,
+          700
+        ],
+        [
+          1000,
+          500
+        ]
+      ],
+      "stand_included_dims_options_mm": [
+        [
+          2565,
+          1524,
+          465
+        ],
+        [
+          2565,
+          1554,
+          465
+        ]
+      ],
+      "stand_configuration_note": "2,565 x 1,524 / 1,554 x 465",
+      "stand_geometry": {
+        "file": "115QNED90-stand-bce1b8.glb",
+        "sha256": "bce1b8135727df80d6a23b361a35597466cc84e8d324302325ba105a1007cc27",
+        "nodes": [
+          "Stand"
+        ],
+        "center_xz_mm": [
+          0,
+          0
+        ],
+        "base_mm": 0,
+        "bbox_mm": {
+          "w": 1880.0,
+          "d": 465.0
+        },
+        "checked_at": "2026-12-16",
+        "basis": "GLB node geometry; official stand dimensions above are kept separately"
+      }
+    },
+    "115QNED90BW": {
+      "source_url": "https://www.lge.co.kr/tvs/115qned90bk-wall",
+      "source_checked_at": "2026-12-16",
+      "locator": "크기/무게",
+      "catalog_mode": "wall",
+      "stand_excluded_dims_mm": [
+        2565.0,
+        1469.0,
+        58.9
+      ],
+      "stand_footprint_mm": [
+        1880.0,
+        465.0
+      ],
+      "mass_without_stand_kg": 93.3,
+      "mass_with_stand_kg": 96.0,
+      "vesa_options_mm": [
+        [
+          1000,
+          700
+        ],
+        [
+          1000,
+          500
+        ]
+      ],
+      "stand_included_dims_options_mm": [
+        [
+          2565,
+          1524,
+          465
+        ],
+        [
+          2565,
+          1554,
+          465
+        ]
+      ],
+      "stand_configuration_note": "2,565 x 1,524 / 1,554 x 465"
+    },
+    "86MRGB83BEW": {
+      "source_url": "https://www.lge.co.kr/tvs/86mrgb83bea-wall",
+      "source_checked_at": "2026-12-16",
+      "locator": "크기/무게",
+      "catalog_mode": "wall",
+      "stand_excluded_dims_mm": [
+        1929.0,
+        1108.0,
+        51.9
+      ],
+      "stand_included_dims_mm": [
+        1929.0,
+        1174.0,
+        359.0
+      ],
+      "stand_footprint_mm": [
+        1700.0,
+        359.0
+      ],
+      "vesa_mm": [
+        600.0,
+        400.0
+      ],
+      "mass_without_stand_kg": 45.5,
+      "mass_with_stand_kg": 46.5
+    },
+    "65NU850BEW": {
+      "source_url": "https://www.lge.co.kr/tvs/65nu850bena-wall",
+      "source_checked_at": "2026-12-16",
+      "locator": "크기/무게",
+      "catalog_mode": "wall",
+      "stand_excluded_dims_mm": [
+        1447.0,
+        838.0,
+        70.8
+      ],
+      "stand_included_dims_mm": [
+        1447.0,
+        901.0,
+        269.0
+      ],
+      "stand_footprint_mm": [
+        1185.0,
+        269.0
+      ],
+      "vesa_mm": [
+        300.0,
+        200.0
+      ],
+      "mass_without_stand_kg": 13.9,
+      "mass_with_stand_kg": 14.1
+    },
+    "65QNED8MBEW": {
+      "source_url": "https://www.lge.co.kr/tvs/65qned8mbea-wall",
+      "source_checked_at": "2026-12-16",
+      "locator": "크기/무게",
+      "catalog_mode": "wall",
+      "stand_excluded_dims_mm": [
+        1447.0,
+        838.0,
+        70.8
+      ],
+      "stand_included_dims_mm": [
+        1447.0,
+        901.0,
+        269.0
+      ],
+      "stand_footprint_mm": [
+        1185.0,
+        269.0
+      ],
+      "vesa_mm": [
+        300.0,
+        200.0
+      ],
+      "mass_without_stand_kg": 13.9,
+      "mass_with_stand_kg": 14.1
+    },
+    "85NU850BEW": {
+      "source_url": "https://www.lge.co.kr/tvs/85nu850bena-wall",
+      "source_checked_at": "2026-12-16",
+      "locator": "크기/무게",
+      "catalog_mode": "wall",
+      "stand_excluded_dims_mm": [
+        1890.0,
+        1088.0,
+        72.4
+      ],
+      "stand_included_dims_mm": [
+        1890.0,
+        1148.0,
+        362.0
+      ],
+      "stand_footprint_mm": [
+        1565.0,
+        362.0
+      ],
+      "vesa_mm": [
+        400.0,
+        400.0
+      ],
+      "mass_without_stand_kg": 29.6,
+      "mass_with_stand_kg": 30.3
+    },
+    "85QNED8MBEW": {
+      "source_url": "https://www.lge.co.kr/tvs/85qned8mbea-wall",
+      "source_checked_at": "2026-12-16",
+      "locator": "크기/무게",
+      "catalog_mode": "wall",
+      "stand_excluded_dims_mm": [
+        1890.0,
+        1088.0,
+        72.4
+      ],
+      "stand_included_dims_mm": [
+        1890.0,
+        1148.0,
+        362.0
+      ],
+      "stand_footprint_mm": [
+        1565.0,
+        362.0
+      ],
+      "vesa_mm": [
+        400.0,
+        400.0
+      ],
+      "mass_without_stand_kg": 29.6,
+      "mass_with_stand_kg": 30.3
+    },
+    "75NU850BEW": {
+      "source_url": "https://www.lge.co.kr/tvs/75nu850bena-wall",
+      "source_checked_at": "2026-12-16",
+      "locator": "크기/무게",
+      "catalog_mode": "wall",
+      "stand_excluded_dims_mm": [
+        1669.0,
+        963.0,
+        72.1
+      ],
+      "stand_included_dims_mm": [
+        1669.0,
+        1026.0,
+        361.0
+      ],
+      "stand_footprint_mm": [
+        1299.0,
+        361.0
+      ],
+      "vesa_mm": [
+        300.0,
+        300.0
+      ],
+      "mass_without_stand_kg": 22.1,
+      "mass_with_stand_kg": 22.5
+    },
+    "75QNED8MBEW": {
+      "source_url": "https://www.lge.co.kr/tvs/75qned8mbea-wall",
+      "source_checked_at": "2026-12-16",
+      "locator": "크기/무게",
+      "catalog_mode": "wall",
+      "stand_excluded_dims_mm": [
+        1669.0,
+        963.0,
+        72.1
+      ],
+      "stand_included_dims_mm": [
+        1669.0,
+        1026.0,
+        361.0
+      ],
+      "stand_footprint_mm": [
+        1299.0,
+        361.0
+      ],
+      "vesa_mm": [
+        300.0,
+        300.0
+      ],
+      "mass_without_stand_kg": 22.1,
+      "mass_with_stand_kg": 22.5
+    },
+    "75QNED65BBW": {
+      "source_url": "https://www.lge.co.kr/tvs/75qned65bba-wall",
+      "source_checked_at": "2026-12-16",
+      "locator": "크기/무게",
+      "catalog_mode": "wall",
+      "stand_excluded_dims_mm": [
+        1669.0,
+        963.0,
+        72.1
+      ],
+      "stand_included_dims_mm": [
+        1669.0,
+        1026.0,
+        361.0
+      ],
+      "stand_footprint_mm": [
+        1299.0,
+        361.0
+      ],
+      "vesa_mm": [
+        300.0,
+        300.0
+      ],
+      "mass_without_stand_kg": 22.1,
+      "mass_with_stand_kg": 22.5
+    },
+    "OLED77C6QW": {
+      "source_url": "https://www.lge.co.kr/tvs/oled77c6qna-wall",
+      "source_checked_at": "2026-12-16",
+      "locator": "크기/무게",
+      "catalog_mode": "wall",
+      "stand_excluded_dims_mm": [
+        1711.0,
+        982.0,
+        47.1
+      ],
+      "stand_included_dims_mm": [
+        1711.0,
+        1035.0,
+        267.0
+      ],
+      "stand_footprint_mm": [
+        520.0,
+        267.0
+      ],
+      "vesa_mm": [
+        300.0,
+        200.0
+      ],
+      "mass_without_stand_kg": 23.5,
+      "mass_with_stand_kg": 27.0
+    }
+  }
+}
