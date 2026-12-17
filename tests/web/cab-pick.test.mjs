@@ -113,3 +113,12 @@ test('빈 장에 다른 제품을 고르면 장 크기는 그대로 둔다', () 
   kitchen.wireCabPanel(box, cabX(), {close(){}, patch(){}, appliance:(sku, resize)=>calls.push([sku, resize]), appSku:()=>null, finish(){}, also(){}, cabOnly(){}});
   assert.deepEqual(calls, [['W2', false]]);
 });
+
+test('빌트인 설계 판: 이미 놓은 가전 연결 줄을 맨 위 묶음으로, 고르면 따로 정한 값', () => {
+  const html = pick.pickListHtml([{sku:'R1', name:'놓은 냉장고', pick:'id:pl_3', group:'이미 놓은 가전 연결', dims:{}}, {sku:'R2', name:'새 냉장고', rule:true, dims:{}}], '', 'sku:R2');
+  assert.ok(html.indexOf('이미 놓은 가전 연결') < html.indexOf('data-pick="id:pl_3"'));
+  assert.ok(html.indexOf('data-pick="id:pl_3"') < html.indexOf('LG 공식 설치 기준'));
+  assert.match(html, /data-pick="R2"/);
+  const cur = pick.pickListHtml([{sku:'R2', name:'새 냉장고', rule:true, dims:{}, pick:'sku:R2'}], '', 'sku:R2');
+  assert.match(cur, /data-pick="sku:R2"[^>]*disabled/);
+});

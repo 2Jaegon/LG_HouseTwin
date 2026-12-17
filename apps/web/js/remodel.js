@@ -1708,6 +1708,7 @@ export async function customer(pid) {
     runEd = openRunEditor(document.getElementById("runEd"), {
       pid, room, presets: cabPresets, finishes: cabInfo.finishes, palettes: palInfo.palettes || [], kinds: Object.fromEntries(cabInfo.kinds.map((k) => [k.kind, k])),
       api, toast, nameOf, candidates: cabCandidates, category: (sku) => prodOf(sku)?.category,
+      photo: (sku) => { const v = familyOf(sku)?.variants.find((q) => q.sku === sku); return { thumb: v?.thumb || null, hex: v?.hex || null, cat: CATEGORY[prodOf(sku)?.category] || "" }; },
       homeProfile: () => homeInfo?.profile,
       areaFinishes:()=>FIN,
       areaExisting:zone=>zone?[

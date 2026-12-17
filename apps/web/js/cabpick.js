@@ -15,25 +15,32 @@ export function filterPick(rows, query) {
 const photo = (r) => `<i class="cp-ph"${r.thumb ? "" : ` style="background:${esc(r.hex || "#f4f2ee")}"`}>${r.thumb
   ? `<img src="${esc(r.thumb)}" alt="" loading="lazy" decoding="async" draggable="false">` : `<span>${esc(r.cat || "")}</span>`}</i>`;
 
-const rowHtml = (r, cur) => `<li data-q="${esc(flat(r.name) + flat(r.sku))}"><button type="button" class="cp-row" data-pick="${esc(r.sku)}"${r.sku === cur ? ` disabled aria-current="true"` : ""}>
+// pick: 고르면 넘길 값(기본 모델명), group: 묶음 제목(기본은 공식 기준 있음·없음), note: 크기 대신 한 줄
+const rowHtml = (r, cur) => { const v = r.pick ?? r.sku, on = v === cur;
+  return `<li data-q="${esc(flat(r.name) + flat(r.sku))}"><button type="button" class="cp-row" data-pick="${esc(v)}"${on ? ` disabled aria-current="true"` : ""}>
     ${photo(r)}<span class="cp-nm"><b>${esc(r.name)}</b><small>${esc(r.sku)}</small>
-    <small class="cp-sz">${mm(r.dims?.w)} × ${mm(r.dims?.h)} × ${mm(r.dims?.d)} mm${r.sku === cur ? " · 지금 넣은 제품" : ""}</small></span></button></li>`;
+    <small class="cp-sz">${r.note ? esc(r.note) : `${mm(r.dims?.w)} × ${mm(r.dims?.h)} × ${mm(r.dims?.d)} mm`}${on ? " · 지금 넣은 제품" : ""}</small></span></button></li>`; };
 
-/** 후보 목록. 공식 설치 기준이 있는 제품을 먼저, 없는 제품은 '외형만 비교'로 나눠 둔다. cur = 지금 장에 든 제품 */
+const RULE = "LG 공식 설치 기준으로 맞춤", LOOK = "외형만 비교 (몸체 + 설치 여유)";
+/** 후보 목록. 따로 묶음을 준 줄을 먼저, 그다음 공식 설치 기준이 있는 제품, 없는 제품은 '외형만 비교'로 나눠 둔다. cur = 지금 고른 값 */
 export function pickListHtml(rows, query, cur = null) {
   if (!rows.length) return `<p class="cp-empty">${query ? "찾는 제품이 없어요. 다른 이름이나 모델명으로 찾아 보세요" : "이 장에 넣을 수 있는 제품이 아직 없어요"}</p>`;
-  const group = (title, list) => (list.length ? `<li class="cp-grp" role="presentation">${title}</li>${list.map((r) => rowHtml(r, cur)).join("")}` : "");
-  return `<ul class="cp-list" aria-label="넣을 제품">${group("LG 공식 설치 기준으로 맞춤", rows.filter((r) => r.rule))}${group("외형만 비교 (몸체 + 설치 여유)", rows.filter((r) => !r.rule))}</ul>
+  const of = (r) => r.group || (r.rule ? RULE : LOOK);
+  const titles = [...new Set([...rows.filter((r) => r.group).map(of), RULE, LOOK])];
+  const group = (title) => { const list = rows.filter((r) => of(r) === title);
+    return list.length ? `<li class="cp-grp" role="presentation">${esc(title)}</li>${list.map((r) => rowHtml(r, cur)).join("")}` : ""; };
+  return `<ul class="cp-list" aria-label="넣을 제품">${titles.map(group).join("")}</ul>
     <p class="cp-empty cp-none" hidden>찾는 제품이 없어요. 다른 이름이나 모델명으로 찾아 보세요</p>`;
 }
 
 const findHtml = (query = "") => `<label class="cp-find"><span class="sr">제품 찾기</span><input type="search" class="cp-findbox" placeholder="이름이나 모델명" value="${esc(query)}" autocomplete="off"></label>`;
 
 /** 맞춤장 판 제품 탭에 들어가는 사진 목록 (찾기 칸 + 목록) */
-export const appListHtml = (rows, cur) => `<div class="cab-apps">${rows.length > 6 ? findHtml() : ""}<div class="cp-body">${pickListHtml(rows, "", cur)}</div></div>`;
+export const appListHtml = (rows, cur, attrs = "") => `<div class="cab-apps"${attrs ? " " + attrs : ""}>${rows.length > 6 ? findHtml() : ""}<div class="cp-body">${pickListHtml(rows, "", cur)}</div></div>`;
 
 /** 찾기 칸은 다시 그리지 않고 줄만 숨긴다(치던 글·스크롤 유지). 누른 제품은 onPick(sku) */
 export function wirePickList(root, onPick) {
+  if (typeof root?.querySelector !== "function") return;
   root.querySelector(".cp-findbox")?.addEventListener("input", (e) => {
     const q = flat(e.target.value), items = [...root.querySelectorAll("li[data-q]")];
     for (const li of items) li.hidden = !!q && !li.dataset.q.includes(q);
