@@ -1,7 +1,23 @@
-// 카메라 쪽 벽은 흐리게 보인다 (apps/web/js/cutaway.js). 실행: node --test tests/web/
+// 카메라 쪽 벽 고르기 (apps/web/js/cutaway.js). 화면의 벽은 흐려지지 않고, 추천 배치 사진을 찍을 때만 이 벽을 잠깐 숨긴다.
+// 실행: node --test tests/web/
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { FADE, wallFade } from "../../apps/web/js/cutaway.js";
+
+const viewer = readFileSync(new URL("../../apps/web/js/viewer.js", import.meta.url), "utf8");
+
+// 지예 12-17: 벽이 투명하게 보이는 것을 없앤다. 화면을 돌려도 벽 재질의 불투명도는 그대로다
+test("화면의 벽은 카메라 쪽이어도 흐려지지 않는다", () => {
+  assert.doesNotMatch(viewer, /setFade|cutaway\(\)/, "벽을 흐리게 만드는 길이 남아 있다");
+});
+
+test("추천 배치 사진은 카메라 쪽 벽을 찍는 동안만 숨기고 되돌린다", () => {
+  const shot = viewer.slice(viewer.indexOf("async previewShot("), viewer.indexOf("/** 스캔 가구 종류"));
+  assert.match(shot, /camSideWalls\(/, "사진에서 카메라 쪽 벽을 고르지 않는다");
+  assert.match(viewer, /const camSideWalls = [\s\S]{0,400}wallFade\(/, "카메라 쪽 벽은 wallFade로 고른다");
+  assert.match(shot, /hidden\.push\(w\)/, "고른 벽을 숨긴 목록에 넣어 되돌리지 않는다");
+});
 
 const C = [10, 8]; // 집 가운데 (x, z)
 const around = (deg, r = 20) => [C[0] + r * Math.sin((deg * Math.PI) / 180), C[1] + r * Math.cos((deg * Math.PI) / 180)];
