@@ -56,7 +56,7 @@ const check = (name, ok, info = "") => {
   const act = async (fn) => { await panelNode(); await fn(); await freshPanel(); await wait(300); };
   const setNum = (sel, v) => act(() => page.$eval(sel, (el, v) => { el.value = String(v); el.dispatchEvent(new Event("change", { bubbles: true })); }, v));
   const tap = (sel) => act(() => page.$eval(sel, (b) => b.click()));
-  const choose = (v) => act(() => page.selectOption("#cabApp", v));
+  const choose = (v) => act(() => page.click(`.cab-apps [data-pick="${v}"]`));
 
   await page.goto(BASE + "/#/");
   await page.setInputFiles("#file", path.join(ROOT, "data/samples/ugscan_2026-11-18.usdz"));
@@ -126,7 +126,10 @@ const check = (name, ok, info = "") => {
   check("기존 장에서 가전을 바꿔도 장 크기는 그대로", JSON.stringify(cab.cab.outer_mm) === before && pls.find((q) => q.in_cab === cab.placement_id)?.sku === "Z386GBB281");
 
   // 5. 공식 기준 없는 가전 → 판정 불가 (외형만)
-  const noRule = await page.$$eval("#cabApp optgroup:nth-of-type(2) option", (os) => os.map((o) => o.value));
+  const noRule = await page.$$eval(".cab-apps .cp-list > li", (li) => { // '외형만 비교' 제목 아래 제품
+    const at = li.findIndex((x) => x.classList.contains("cp-grp") && x.textContent.includes("외형만"));
+    return at < 0 ? [] : li.slice(at + 1).map((x) => x.querySelector("[data-pick]")?.dataset.pick).filter(Boolean);
+  });
   if (noRule.length) {
     await choose(noRule[0]);
     cab = (await placements(pid)).find((q) => q.placement_id === cab.placement_id);

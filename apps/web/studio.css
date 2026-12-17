@@ -2513,33 +2513,31 @@ button[aria-busy="true"]::after { content: ""; display: inline-block; width: .85
   .studio.app.lib-open .lib { height: 78dvh; max-height: 78dvh; }
 }
 
-/* 맞춤장 고르기 다음: 넣을 제품 고르기 (cabpick.js) */
-.cp-dialog { width: min(520px, calc(100vw - 24px)); max-height: min(640px, calc(100dvh - 24px)); padding: 0; border: 0; border-radius: 16px; background: var(--sheet); color: var(--ink); box-shadow: 0 18px 48px rgba(29, 28, 26, .22); display: none; }
-.cp-dialog[open] { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; }
-.cp-dialog::backdrop { background: rgba(29, 28, 26, .38); }
-.cp-head { padding: 18px 20px 6px; }
-.cp-head h2 { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.35; }
-.cp-head p { margin: 4px 0 0; font-size: 13px; color: var(--graphite); }
-.cp-find { display: block; padding: 8px 20px 10px; }
+/* 맞춤장 넣을 제품: 사이드바 사진 목록 (cabpick.js). 새 장 놓기 전 판과 장 판 제품 탭이 같이 쓴다 */
+.cp-lead { margin: -4px 0 0; font-size: 13px; color: var(--graphite); }
+.cp-find { display: block; }
 .cp-find input { width: 100%; min-height: 40px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--drafting); font: inherit; font-size: 14px; color: var(--ink); }
 .cp-find input:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; background: var(--sheet); }
-.cp-body { overflow-y: auto; overscroll-behavior: contain; padding: 0 12px 8px; border-top: 1px solid var(--line-soft); }
+.cab-apps { display: grid; gap: 8px; }
+.cab-apps .cp-body { max-height: 360px; overflow-y: auto; overscroll-behavior: contain; }
 .cp-list { list-style: none; margin: 0; padding: 0; }
-.cp-row { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 56px; margin: 0; padding: 10px 8px; border: 0; border-bottom: 1px solid var(--line-soft); border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.cp-row:hover { background: var(--drafting); }
+.cp-grp { padding: 10px 2px 4px; font-size: 12px; font-weight: 600; color: var(--graphite); }
+.cp-row { width: 100%; display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: center; gap: 12px; min-height: 64px; margin: 0; padding: 6px 4px; border: 0; border-bottom: 1px solid var(--line-soft); border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.cp-row:hover:not(:disabled) { background: var(--drafting); }
 .cp-row:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; border-radius: 8px; }
+.cp-row:disabled { cursor: default; opacity: 1; }
+.cp-row:disabled .cp-sz { color: var(--ink); font-weight: 600; }
+.cp-ph { width: 56px; height: 56px; display: grid; place-items: center; border: 1px solid var(--line-soft); border-radius: 8px; background: #fff; overflow: hidden; font-style: normal; }
+.cp-ph img { width: 100%; height: 100%; object-fit: contain; }
+.cp-ph span { font-size: 11px; color: var(--graphite); text-align: center; line-height: 1.2; padding: 2px; }
 .cp-nm { display: grid; gap: 2px; min-width: 0; }
-.cp-nm b { font-size: 14px; font-weight: 600; line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.cp-nm small, .cp-sz small { font-size: 12px; color: var(--graphite); }
-.cp-sz { display: grid; gap: 2px; justify-items: end; font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.cp-empty { margin: 16px 8px; font-size: 13px; color: var(--graphite); }
-.cp-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 20px 16px; border-top: 1px solid var(--line); }
-.cp-foot button { min-height: 40px; margin: 0; }
+.cp-nm b { font-size: 14px; font-weight: 600; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.cp-nm small { font-size: 12px; color: var(--graphite); font-variant-numeric: tabular-nums; }
+.cp-empty { margin: 12px 2px; font-size: 13px; color: var(--graphite); }
+.cp-empty[hidden] { display: none; }
+.cp-side .cp-skip { min-height: 44px; margin: 0; }
 .cab-app-act { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
 .cab-app-act button { margin: 0; white-space: nowrap; }
-@media (max-width: 560px) {
-  .cp-row { grid-template-columns: 1fr; gap: 4px; }
-  .cp-sz { justify-items: start; }
 }
 
 /* 하우니 제품 카드는 패널 폭 안에서 사진·모델·가격·추가를 함께 보여 준다. */

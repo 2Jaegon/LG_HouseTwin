@@ -5,6 +5,7 @@ import { boxObstacle, cabObstacles, doorCheck, doorsOf, leafCorners, KIND_LABEL,
 import { bayCardHtml } from "./baycard.js";
 import { span } from "./collide.js";
 import { esc } from "./core.js";
+import { appListHtml, wirePickList } from "./cabpick.js";
 import { cabinetSection } from "./catalogsections.js";
 
 export const CAB_PREFIX = "decor:cab_";
@@ -229,10 +230,7 @@ export function cabPanelHtml({ x, app, product, kind, finishes, candidates = [],
   const rule = (s) => candidates.find((q) => q.sku === s)?.rule;
   const appRow = host ? (app ? `<div class="cab-app" title="${esc(app.sku)} · ${rule(app.sku) ? "LG 공식 설치 기준 있음" : "공식 기준 없음 (외형만 비교)"}"><div><b>${esc(product?.name || app.sku)}</b></div>
         <span class="cab-app-act"><button class="ghost small" id="cabOut" title="장은 두고 제품만 빼요. 빈 장에 다른 제품을 넣어 볼 수 있어요">제품 빼기</button><button class="ghost small" id="cabOnly" title="장만 지우고 제품은 그 자리에 둬요">장만 지우기</button></span></div>` : `<p class="cab-empty">빈 장</p>`) : "";
-  const opts = (list) => list.map((q) => `<option value="${esc(q.sku)}" ${app?.sku === q.sku ? "disabled" : ""}>${esc(q.name)} · ${esc(q.sku)}</option>`).join("");
-  const picker = host ? `<label class="cab-pick"><span class="sr">가전 고르기</span><select id="cabApp" title="공식 기준이 없는 모델은 외형만 비교해요"><option value="">${app ? "다른 가전으로 바꾸기" : "가전 고르기"}</option>
-      <optgroup label="공식 기준 있음">${opts(candidates.filter((q) => q.rule))}</optgroup>
-      <optgroup label="공식 기준 없음">${opts(candidates.filter((q) => !q.rule))}</optgroup></select></label>` : "";
+  const picker = host ? `<p class="cab-sub">${app ? "다른 제품으로 바꾸기" : "넣을 제품"}</p>${appListHtml(candidates, app?.sku)}` : "";
   const finRows = FIN_ROWS.filter(([p]) => p !== "top" || STONE_KINDS.has(c.kind)).filter(([p]) => !(c.kind === "counter" && p !== "top"));
   const fin = finRows.map(([part, label, group]) => `<div class="cab-finrow"><span>${label}</span><div class="cab-sws" role="radiogroup" aria-label="${label}">
       ${(finishes[group] || []).map((f) => swatch(f, c.finish[part] === f.id, part)).join("")}</div></div>`).join("")
@@ -280,7 +278,8 @@ export function wireCabPanel(box, x, on) {
       ? { mode: "existing", measured_mm: { w: null, h: null, d: null } } // 설계값은 실측이 아니다: 줄자로 잰 값만 넣는다
       : { mode: "new" });
   }));
-  box.querySelector("#cabApp")?.addEventListener("change", (e) => { if (e.target.value) on.appliance(e.target.value, false); });
+  const apps = box.querySelector(".cab-apps");
+  if (apps) wirePickList(apps, (sku) => on.appliance(sku, false));
   box.querySelector("#cabOut")?.addEventListener("click", () => on.appliance(null, false));
   box.querySelector("#cabOnly")?.addEventListener("click", () => on.cabOnly?.());
   box.querySelector("#cabSuggest")?.addEventListener("click", () => on.appliance(on.appSku(), true));

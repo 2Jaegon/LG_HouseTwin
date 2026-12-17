@@ -83,3 +83,17 @@ test("막 만든 집처럼 가진 영역이 없으면 창 안에 채우는 중 �
   assert.match(body[0].innerHTML, /주방/);
   p.close();
 });
+
+test("영역을 채우면 뒤따르는 겹침 정리를 기다리지 않고 바로 영역을 보여 준다", async () => {
+  body.length = 0; waiting.length = 0;
+  const two = [...zones, { zone_id: "z2", purpose: "living", name: "거실", polygon_m: [[2, 0], [4, 0], [4, 3], [2, 3]] }];
+  const p = openHomePanel({ pid: "p1", room, placements: [], first: true, initial: { home, zones: [] } });
+  const reply = async (v) => { waiting.shift()({ status: 200, ok: true, json: async () => v }); await flush(); };
+  await reply(home); await reply([]); // 집 정보·영역 (아직 없음)
+  await reply({ zones: two }); // 도면 방 이름으로 채움
+  assert.equal(waiting.length, 1, "겹침 정리를 보내 놓고 기다리는 중");
+  assert.doesNotMatch(body[0].innerHTML, /hp-loading/, "정리를 기다리는 동안에도 채운 영역은 보인다");
+  assert.match(body[0].innerHTML, /거실/);
+  await reply({ changed: false });
+  p.close();
+});

@@ -14,7 +14,7 @@ import { doorSupport } from "./rigs/parts.js";
 import { CAB_PREFIX, cabKindOf, cabinetCandidates, cabinetBadgeReview, cabinetCheckLabel, cabPanelHtml, doorReport, islandPassage, kitchenLibHtml, wireCabPanel } from "./kitchen.js";
 import { capturePanelState, restorePanelState } from "./panelstate.js";
 import { cartRows } from "./cart.js";
-import { cabPickHtml, filterPick, pickListHtml } from "./cabpick.js";
+import { cabPickHtml, wirePickList } from "./cabpick.js";
 import { libraryTabsHtml, catalogDesignEntryHtml, arrangeCatalogSections, libraryLocation, BUILTIN_GROUPS, FURNITURE_GROUPS, isVerifiedBuiltin, decorLibraryGroup } from "./catalogsections.js";
 import { DECOR_PICKS, mountLighting } from "./pendant.js";
 import { mountCurtains } from "./curtain.js";
@@ -1544,7 +1544,10 @@ export async function customer(pid) {
     : cabInfo.kinds.find((k) => k.stage === 1 && k.host.includes(p.category))?.kind || null);
   const cabCandidates = (kind, mode) => {
     const hosts = cabKind(kind)?.host || [];
-    return cabinetCandidates(catalog, hosts, mode, ruleSkus);
+    return cabinetCandidates(catalog, hosts, mode, ruleSkus).map((r) => { // 사진·색·종류 이름은 LG 제품 목록 카드와 같은 곳에서
+      const v = familyOf(r.sku)?.variants.find((q) => q.sku === r.sku);
+      return { ...r, thumb: v?.thumb || null, hex: v?.hex || null, cat: CATEGORY[prodOf(r.sku)?.category] || "" };
+    });
   };
   // 앞 단계에서 확정한 모델·수량을 그대로 설계에 전달한다.
   let confirmedDesignAppliances=null,inlineAppliances=null;
@@ -1829,26 +1832,36 @@ export async function customer(pid) {
     openRun({ room: presetRoom(preset), rows: { base: [{ uid: "fridge0", preset, gap_mm: 0, app: { sku: p.sku } }], wall: [] },
       note: `벽을 고르면 ${p.name}${gwa(p.name)} 맞춤장을 같이 미리 보여 줘요` });
   };
-  // 장 고르기 → 넣을 제품 고르기 (지예 12-17). 고르면 {sku}, 건너뛰면 {skip: true}, 닫으면 null
+  // 장 고르기 → 넣을 제품 고르기 (지예 12-17). 창 대신 오른쪽 사이드바에 사진 목록을 띄운다.
+  // 고르면 {sku}, 건너뛰면 {skip: true}, 닫기·Esc·다른 것 고르기는 null
+  let cabPicking = null;
+  const endCabPick = (result) => {
+    const p = cabPicking;
+    if (!p) return;
+    cabPicking = null;
+    p.done(result);
+    if (studio.isConnected) renderInspector();
+    if (!result && p.opener?.isConnected) p.opener.focus({ preventScroll: true });
+  };
   const openCabPick = (label, rows, opener) => new Promise((done) => {
-    let dlg = document.getElementById("cabPick"), result = null;
-    if (!dlg) { dlg = document.createElement("dialog"); dlg.id = "cabPick"; dlg.className = "cp-dialog"; dlg.setAttribute("aria-labelledby", "cpTitle"); studio.append(dlg); }
-    dlg.innerHTML = cabPickHtml({ label, rows, query: "" });
-    const find = dlg.querySelector("#cpFind"), body = dlg.querySelector(".cp-body");
-    find.oninput = () => { body.innerHTML = pickListHtml(filterPick(rows, find.value), find.value.trim()); };
-    dlg.onclick = (e) => {
-      if (e.target === dlg) { dlg.close(); return; } // 바깥(어두운 곳)을 누르면 닫기
-      const b = e.target.closest("button");
-      if (!b) return;
-      if (b.dataset.pick) result = { sku: b.dataset.pick };
-      else if (b.hasAttribute("data-pick-skip")) result = { skip: true };
-      else if (!b.hasAttribute("data-pick-cancel")) return;
-      dlg.close();
-    };
-    dlg.onclose = () => { done(result); if (opener?.isConnected) opener.focus({ preventScroll: true }); };
-    dlg.showModal();
-    find.focus();
+    endCabPick(null); // 앞에서 열어 둔 고르기는 닫는다
+    selPl = null; selObj = null;
+    cabPicking = { label, rows, opener, done };
+    draw(); renderInspector();
+    document.querySelector("#insp .cp-findbox")?.focus({ preventScroll: true });
   });
+  const renderCabPick = (box) => {
+    document.getElementById("plBox").hidden = true;
+    document.getElementById("chkBox").hidden = true;
+    studio.classList.add("has-sel", "cab-sel");
+    renderAct();
+    if (box.querySelector(".cp-side")) return; // 다시 읽어 그려도 치던 찾기 글·스크롤은 그대로
+    box.innerHTML = cabPickHtml({ label: cabPicking.label, rows: cabPicking.rows, query: "" });
+    const side = box.querySelector(".cp-side");
+    wirePickList(side, (sku) => endCabPick({ sku }));
+    side.querySelector("[data-pick-skip]").onclick = () => endCabPick({ skip: true });
+    side.querySelector("[data-pick-cancel]").onclick = () => endCabPick(null);
+  };
   const pickForCab = async (decorSku, opener) => {
     const kind = cabKindOf(decorSku);
     const picked = await openCabPick(cabKind(kind)?.label || "맞춤장", cabCandidates(kind, "new"), opener);
@@ -1995,6 +2008,7 @@ export async function customer(pid) {
         if (wallMove) moveWallHandlers.set?.(false);
         openLib(false);
         if (b.dataset.decor === "decor:wall") { setWallDraw(!wallDraw); return; } // 벽은 바닥에 직접 그린다
+        endCabPick(null);
         if (!b.closest("[data-cab-keep]")) { cabSku = null; cabFit = null; }
         const ck = cabKindOf(b.dataset.decor);
         if (ck && cabKind(ck)?.host?.length && !b.closest("[data-cab-keep]")) { pickForCab(b.dataset.decor, b); return; } // 가전 장: 넣을 제품부터
@@ -3281,15 +3295,18 @@ export async function customer(pid) {
       e.preventDefault();
       const kind = e.dataTransfer.getData("text/plain"), k = cabKind(kind);
       if (!k) return;
-      const [s, y] = toMm(e), o = k.outer_mm, half = o.w / 2;
-      const base = k.hang_mm ? liftTo(0, o.h, y - o.h / 2, wall.H) : null;
-      const sc = dropAt(items, s, o.w, base ?? 0, o.h, L) + half; // 같은 높이의 장과 겹치지 않게 가까운 쪽에 붙인다
+      const [s, y] = toMm(e), half = k.outer_mm.w / 2;
+      const base = k.hang_mm ? liftTo(0, k.outer_mm.h, y - k.outer_mm.h / 2, wall.H) : null;
+      const sc = dropAt(items, s, k.outer_mm.w, base ?? 0, k.outer_mm.h, L) + half; // 같은 높이의 장과 겹치지 않게 가까운 쪽에 붙인다
+      const s0 = sc - half, s1 = sc + half, touch = items.filter((q) => setIds.includes(q.id)).some((q) => s0 <= q.s1 + SNAP_MM && s1 >= q.s0 - SNAP_MM);
+      // 세트에 붙으면 깊이(앞면)는 고른 장을 따른다. 옆에 붙이기와 같은 규칙 (거는 장 옆 바닥 장만 제 깊이)
+      const sameD = touch && !(cabKind(x.cab.kind)?.hang_mm && !k.hang_mm), o = { ...k.outer_mm, ...(sameD ? { d: x.cab.outer_mm.d } : {}) };
       const back = (wall.w.thickness_m || 0.1) / 2 + o.d / 2000 + SNAP_MARGIN_M;
       const sOrigin = wall.ax.origin, c = [sOrigin[0] + wall.ax.r[0] * sc / 1000 + wall.ax.v[0] * back, sOrigin[1] + wall.ax.r[1] * sc / 1000 + wall.ax.v[1] * back];
       cabCall(async () => {
-        const r = await post(`/api/projects/${pid}/cabinets`, { kind, center_xz: c, yaw_rad: Math.atan2(wall.ax.v[1], wall.ax.v[0]), ...(base != null ? { base_mm: base } : {}), finish: x.cab.finish || undefined });
+        const r = await post(`/api/projects/${pid}/cabinets`, { kind, center_xz: c, yaw_rad: Math.atan2(wall.ax.v[1], wall.ax.v[0]), ...(base != null ? { base_mm: base } : {}),
+          ...(sameD ? { outer_mm: { d: o.d } } : {}), finish: x.cab.finish || undefined });
         remember({ kind: "remove", id: r.placement.placement_id });
-        const s0 = sc - half, s1 = sc + half, touch = items.filter((q) => setIds.includes(q.id)).some((q) => s0 <= q.s1 + SNAP_MM && s1 >= q.s0 - SNAP_MM);
         if (touch) await post(`/api/projects/${pid}/groups`, { ids: [...setIds, r.placement.placement_id] }); // 세트와 닿으면 그 세트에
         selPl = r.placement.placement_id;
         if (k.host) cabPage = "product";
@@ -3434,6 +3451,7 @@ export async function customer(pid) {
   const onKey = (e) => {
     const osEl = document.getElementById("orderSheet");
     if (e.key === "Escape" && osEl && !osEl.hidden) { e.preventDefault(); closeOrder(); return; }
+    if (e.key === "Escape" && cabPicking) { e.preventDefault(); endCabPick(null); return; }
     if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName) || document.activeElement?.isContentEditable) return; // 채팅·검색·치수 입력 중에는 단축키 없음
     if (viewer.walking()) return; // 둘러보기 중에는 걷기 키만 (뷰어가 받는다)
     const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
@@ -5001,6 +5019,8 @@ export async function customer(pid) {
       document.getElementById('chkBox').hidden = true;
       openingDoors.panel(box); renderAct(); return;
     }
+    if (cabPicking && (selPl || selObj || wallMove)) endCabPick(null); // 3D에서 다른 것을 고르면 고르기는 그만
+    if (cabPicking) { renderCabPick(box); return; }
     const sel0 = selPl && project.scene_state.placements.find((q) => q.placement_id === selPl);
     // 지예: 가구·가벽을 골라도 오른쪽은 그대로. 조절은 3D 위 메뉴에서만 (이동·회전·크기·복사·삭제)
     const x = sel0 && !isDecor(sel0.sku) ? sel0 : null;
