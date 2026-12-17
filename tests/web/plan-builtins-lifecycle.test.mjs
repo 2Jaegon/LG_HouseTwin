@@ -117,6 +117,34 @@ test('drawing builtin selection makes its inspector available on desktop',()=>{
   const a=src.indexOf('  const renderInspector = () => {'),b=src.indexOf('    if (wallMove && !x && !selObj)',a);
   vm.runInNewContext(`(()=>{${src.slice(a,b)}\n};renderInspector();})()`,env);
   assert.equal(classes.get('alt-sel'),true);
+  assert.equal(classes.get('plan-builtin-sel'),true);
+  env.selObj=null;
+  vm.runInNewContext(`(()=>{${src.slice(a,b)}\n};renderInspector();})()`,env);
+  assert.equal(classes.get('plan-builtin-sel'),false);
+});
+
+test('desktop alternatives-only hiding excludes the builtin inspector body',()=>{
+  const css=fs.readFileSync(new URL('../../apps/web/studio.css',import.meta.url),'utf8');
+  const rule=css.split('\n').find(line=>line.includes('#insp > :not(.insp-photo, .insp-name, .alt-box)'));
+  assert.ok(rule,'the ordinary product alternatives-only rule remains');
+  assert.match(rule,/:not\(\.plan-builtin-sel\)/);
+  assert.match(rule,/display:\s*none/);
+  const {box}=objectInspector();
+  assert.match(box.innerHTML,/class="insp-meta"/);
+  assert.match(box.innerHTML,/추정 치수:.*높이.*깊이/);
+});
+
+test('2D builtin symbol follows evidenced doors while ordinary storage retains its width estimate',()=>{
+  const symbolLines=o=>{
+    const svg={setAttribute(){},innerHTML:''};
+    planView(svg,{...room,objects:[o],labels:[]});
+    return (svg.innerHTML.match(/<line class="ln"/g)||[]).length;
+  };
+  for(const doors of [1,4,18]){
+    const o={...builtin,bbox_m:{...builtin.bbox_m,w:1.8},plan_builtin:{...builtin.plan_builtin,door_count:doors}};
+    assert.equal(symbolLines(o),doors,`${doors} evidenced doors`);
+    assert.equal(symbolLines({...o,plan_builtin:null}),3,'ordinary storage keeps width-based divisions');
+  }
 });
 
 test('unresolved plan candidates are listed as checks, escaped, and cleared when no longer present',()=>{

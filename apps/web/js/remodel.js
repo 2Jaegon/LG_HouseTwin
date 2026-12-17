@@ -4647,7 +4647,7 @@ export async function customer(pid) {
   };
   const renderInspector = () => {
     laundryPanel?.dispose();laundryPanel=null;
-    studio.classList.remove("cab-sel"); // 맞춤장 패널을 띄웠을 때만 다시 붙인다
+    studio.classList.remove("cab-sel", "plan-builtin-sel"); // 해당 가구 패널을 띄웠을 때만 다시 붙인다
     const box = document.getElementById("insp");
     if (openingDoors?.active() && wallMove?.kind !== "op") {
       studio.classList.remove('alt-sel','wall-sel','laundry-sel');
@@ -4660,6 +4660,7 @@ export async function customer(pid) {
     // 지예: 가구·가벽을 골라도 오른쪽은 그대로. 조절은 3D 위 메뉴에서만 (이동·회전·크기·복사·삭제)
     const x = sel0 && !isDecor(sel0.sku) ? sel0 : null;
     const builtinSelected = !!(selObj && room.objects.find(o => o.object_id === selObj)?.plan_builtin);
+    studio.classList.toggle("plan-builtin-sel", builtinSelected);
     studio.classList.toggle('laundry-sel',!!x&&['washer','dryer','washer_dryer','wash_tower'].includes(prodOf(x.sku)?.category));
     // 넓은 화면은 오른쪽 패널이 없어서, 불가·조건부 제품을 고르면 대안 추천 칸만 카드로 띄운다
     // 실측 대상(실측 필요·구매 보류)도 같은 카드: 단계 한 줄과 잴 값 칸이 보여야 한다 (installflow.js)

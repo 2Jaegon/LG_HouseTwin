@@ -30,8 +30,8 @@ function bed(w, d) {
   s += box(-w / 2 + 0.03, fold, w - 0.06, d / 2 - fold - 0.03, 0.05, "soft") + line(-w / 2 + 0.03, fold + d * 0.07, w / 2 - 0.03, fold + d * 0.07);
   return s;
 }
-function cabinet(w, d, { counter = false, bowl = false } = {}) {
-  const n = Math.max(1, Math.round(w / DOOR_M)), front = d / 2 - Math.min(0.04, d * 0.1);
+function cabinet(w, d, { counter = false, bowl = false, doorCount } = {}) {
+  const n = Number.isInteger(doorCount) && doorCount > 0 ? doorCount : Math.max(1, Math.round(w / DOOR_M)), front = d / 2 - Math.min(0.04, d * 0.1);
   let s = box(-w / 2, -d / 2, w, d, 0.02) + line(-w / 2, front, w / 2, front);
   for (let i = 1; i < n; i++) s += line(-w / 2 + (w / n) * i, counter ? front : -d / 2, -w / 2 + (w / n) * i, d / 2);
   if (bowl) { const bw = Math.min(0.5, w * 0.5), bd = d * 0.5; s += box(-bw / 2, -bd / 2 - d * 0.04, bw, bd, 0.06, "soft") + ring(0, -d / 2 + d * 0.12, 0.03); }
@@ -66,8 +66,8 @@ const DRAW = {
 export const hasSymbol = (kind) => kind in DRAW;
 
 /** 가구 기호 SVG 조각. 모르는 종류는 네모 */
-export function furnitureSymbol(kind, w, d) {
-  return (DRAW[kind] || plain)(Math.max(w, 0.05), Math.max(d, 0.05));
+export function furnitureSymbol(kind, w, d, options) {
+  return (DRAW[kind] || plain)(Math.max(w, 0.05), Math.max(d, 0.05), options);
 }
 
 /** 벽을 끝점끼리 이어 방 테두리를 만든다. 한 바퀴로 이어지지 않으면 null (바닥을 잘못 칠하지 않게) */

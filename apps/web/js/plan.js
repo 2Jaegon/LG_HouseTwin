@@ -8,7 +8,7 @@ import { isMainWall, roomNames, wallLength, wallNames, wallTitle } from "./walln
 
 const inPoly = ([x, y], poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [ax, ay] = poly[i], [bx, by] = poly[j]; if ((ay > y) !== (by > y) && x < ax + ((y - ay) * (bx - ax)) / (by - ay)) c = !c; } return c; };
 const WALL_MIN_PX = 5;   // 멀리서 봐도 벽이 이보다 가늘어지지 않게
-const symbolAt = (kind, x, y, deg, w, d, extra = "") => `<g class="sym${extra}" transform="translate(${x} ${y}) rotate(${deg})">${furnitureSymbol(kind, w, d)}</g>`;
+const symbolAt = (kind, x, y, deg, w, d, extra = "", options) => `<g class="sym${extra}" transform="translate(${x} ${y}) rotate(${deg})">${furnitureSymbol(kind, w, d, options)}</g>`;
 // 평면도 글자: 좌표가 m라 글자 크기가 1보다 작으면 Chrome이 자간을 크게 틀려 글자가 겹친다.
 // TEXT_UP배 크게 쓰고 scale로 줄인다 (보이는 크기·자리는 같다). size = 보이는 글자 크기 (m)
 const TEXT_UP = 1000;
@@ -87,7 +87,7 @@ export function planView(svg, room, opts = {}) {
     const cls = `obj${hidden.has(o.object_id) ? " gone" : ""}${picked ? " sel" : ""}`;
     const kind = lookOf(o.category, o.bbox_m.h), drawn = hasSymbol(kind) && !hidden.has(o.object_id);
     html += `<rect class="${cls}${drawn ? " has-sym" : ""}" data-obj="${esc(o.object_id)}" x="${x - o.bbox_m.w / 2}" y="${zz - o.bbox_m.d / 2}" width="${o.bbox_m.w}" height="${o.bbox_m.d}" transform="rotate(${deg} ${x} ${zz})" stroke-width="${sw(1)}"/>`;
-    if (drawn) html += symbolAt(kind, x, zz, deg, o.bbox_m.w, o.bbox_m.d, picked ? " sel" : "");
+    if (drawn) html += symbolAt(kind, x, zz, deg, o.bbox_m.w, o.bbox_m.d, picked ? " sel" : "", o.plan_builtin ? { doorCount: o.plan_builtin.door_count } : undefined);
     else if (!hidden.has(o.object_id)) {
       const name = OBJ[o.category] || o.category;
       html += T(x, zz, sw(10), esc(name), `text-anchor="middle" dominant-baseline="middle" fill="#6b6f76"`, "pointer-events:none");
