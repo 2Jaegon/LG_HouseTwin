@@ -626,11 +626,11 @@ export async function customer(pid) {
     },
     onPreviewCancel:pose=>updateCatalog(pose),
     onWalkStop: () => setTouring(false), // 직접 걷거나 화면을 누르면 이어 보기를 멈춘다
-    canDrag: (id) => !curtainArm && !lightArm && !lightRealState && !laundryRealState && !runEd && !kitReal && mode === "move" && !armed && !armedRouter && !armedStart && id === selPl && !isLocked(id) && !hungId(id),
+    canDrag: (id) => !curtainArm && !lightArm && !lightRealState && !laundryRealState && !runEd && !kitReal && mode === "move" && !armed && !armedRouter && !armedStart && (id === selPl || plOf(id)?.in_cab === selPl) && !isLocked(id) && !hungId(id),
     // 고른 물건만 누른 채 끌면 잡힌다 (IKEA·Planner 5D처럼 먼저 눌러 고르고 옮긴다). 안 고른 물건 위에서 끌면 화면이 돈다
     // 고정한 물건은 끌어도 안 움직인다. 잡은 채 휠이나 E+마우스로 돌린다
     canGrab: (hit) => !curtainArm && !lightArm && !lightRealState && !laundryRealState && !runEd && !kitReal && mode === "move" && !armed && !armedRouter && !armedStart && !wallDraw && !wallPicking && !wallMove && !measuring && !furnPick
-      && (hit.type === "router" || (hit.type === "placement" ? hit.id === selPl || (multi.size >= 2 && multi.has(cabHost(hit).id)) : hit.id === selObj || (multi.size >= 2 && multi.has(hit.id)))) && !isLocked(hit.id), // 공유기는 고르지 않고 바로 잡는다
+      && (hit.type === "router" || (hit.type === "placement" ? hit.id === selPl || cabHost(hit).id === selPl || (multi.size >= 2 && multi.has(cabHost(hit).id)) : hit.id === selObj || (multi.size >= 2 && multi.has(hit.id)))) && !isLocked(hit.id), // 공유기는 고르지 않고 바로 잡는다
     onGrab: (hit, point) => {
       if (hit.type === "router") { pickUp(hit, point); return; } // 공유기: 누른 채 끌면 따라오고 놓으면 그 자리 (누르기만으로는 안 든다, 지예 12-16)
       hit = cabHost(hit);
@@ -747,7 +747,7 @@ export async function customer(pid) {
         else if (hit?.type === "placement" && runEd.has(cabHost(hit).id)) runEd.select(cabHost(hit).id);
         return;
       }
-      hit = cabHost(hit);
+      // 장 안 제품을 누르면 그 제품을 고른다 (문 열어 보기·상세). 끌면 장과 같이 움직인다 (onGrab의 cabHost, 지예 12-17)
       if (wallPicking) { if (hit?.type === "wall") removeAt(hit.id, hit.opening, event); return; }
       if (wallMatPick) { if (hit?.type === "wall") chooseWallMat(hit.id); return; }
       if (roomPicking() && !armed && !viewer.held() && hit?.type !== "placement" && hit?.type !== "object") { // 벽지 탭: 바닥·벽을 누르면 그 방을 칠할 곳으로
@@ -3299,6 +3299,11 @@ export async function customer(pid) {
       e.preventDefault(); return;
     }
     if (!held && !selPl && !selObj) return;
+    const inApp = !held && selPl && !multi.size ? plOf(selPl) : null;
+    if (inApp?.in_cab && plOf(inApp.in_cab)) { // 장 안 제품을 고른 채: 지우기는 제품 빼기, 옮기기·돌리기는 장째로
+      if (k === "Delete" || k === "Backspace") { e.preventDefault(); cabAppOut(plOf(inApp.in_cab)); return; }
+      if (["r", ".", ",", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(k)) selPl = inApp.in_cab;
+    }
     // 돌리기: R / . 오른쪽, Shift+R / , 왼쪽, Alt를 같이 누르면 15°
     const step = e.altKey ? ROT_FINE : ROT_STEP;
     if (k === "r") { rotate(e.shiftKey ? -step : step); e.preventDefault(); return; }
@@ -4557,6 +4562,19 @@ export async function customer(pid) {
     const f2 = x && f2Of(x.sku);
     const doorKind = x && !deco ? doorSupport(prodOf(x.sku)?.category, !!viewer.doorsOf(x.placement_id)) : f2 && viewer.doorsOf(x.placement_id) ? "rig" : "none";
     // 고정한 물건은 옮기는 버튼을 빼고 '고정 풀기'만 앞에 둔다
+    if (x?.in_cab && plOf(x.in_cab)) { // 장 안 제품: 문 열기·상세와 장 고르기·빼기만 (옮기기·돌리기는 장을 골라서)
+      const host = plOf(x.in_cab);
+      actBar.innerHTML = `<span class="act-tag">맞춤장 안</span>`
+        + (doorKind !== "none" ? actBtn("actDoor", "door", viewer.doorsOf(x.placement_id)?.open ? "문 닫기" : "문 열기") : "")
+        + (paintable ? actBtn("actColor", "color", "색") : "") + actBtn("actInfo", "info", "상세")
+        + actBtn("actHost", "cab", "장 고르기") + (isLocked(host.placement_id) ? "" : actBtn("actAppOut", "cab", "제품 빼기", "danger"));
+      document.getElementById("actDoor")?.addEventListener("click", () => { const m = toggleDoorsNow(viewer, x.placement_id, doorCtx(x.placement_id).category); if (m) toast(m); renderAct(); renderInspector(); focusDocked("#actDoor"); });
+      document.getElementById("actColor")?.addEventListener("click", () => { colouring = target.id; renderAct(); focusDocked("[data-hex], #clDone"); });
+      document.getElementById("actInfo").onclick = () => openDetail(x.sku, x);
+      document.getElementById("actHost").onclick = () => { selPl = host.placement_id; selObj = null; multi = new Set(); draw(); renderInspector(); };
+      document.getElementById("actAppOut")?.addEventListener("click", () => cabAppOut(host));
+      return;
+    }
     const canGroup = multi.size >= 2 && !(grp && multi.size === grp.ids.length && [...multi].every((i) => grp.ids.includes(i)));
     actBar.innerHTML = (canGroup ? actBtn("actGroup", "group", `그룹 만들기 (${multi.size})`) : "") + (grp ? `<span class="act-tag">그룹 ${grp.ids.length}개</span>` + actBtn("actUngroup", "ungroup", "그룹 해제") : "")
       + (!locked && x && !grp && !x.in_cab && !x.cab?.run && !x.stack_on && shownVerdict(x.verdict, x.reasons) === "no_fit" && fixable(x.reasons) ? actBtn("actFix", "fix", "맞추기", "primary") : "")
