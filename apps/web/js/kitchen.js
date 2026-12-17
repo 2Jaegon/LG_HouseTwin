@@ -214,7 +214,7 @@ function doorHtml(r) {
 export const ATTACH_OPEN = [["base:open", "오픈 하부장"], ["wall:open", "오픈 상부장"], ["tall:open", "오픈 키큰장"]]; // 문 없는 칸 (지예 12-17)
 export const ATTACH_KINDS = [["drawer", "서랍장"], ["sink", "싱크장"], ["base", "하부장"], ["tall", "키큰장"], ["pantry", "팬트리장"], ["glass_tall", "유리장"], ["wall", "상부장"]];
 // 빌트인 가전 장: 빈 장으로 붙이고, 제품 탭에서 넣을 제품을 고른다
-export const ATTACH_BUILT = [["fridge", "냉장고장"], ["dishwasher", "식기세척기장"], ["oven_tall", "오븐장"], ["appliance_tall", "세탁·가전장"], ["cooktop_base", "인덕션장"]];
+export const ATTACH_BUILT = [["fridge", "냉장고장"], ["dishwasher", "식기세척기장"], ["oven_tall", "오븐장"], ["appliance_tall", "세탁·가전장"], ["cooktop_base", "인덕션장"], ["hood_cab", "후드장"]]; // 후드장: 인덕션장 위에 (지예 12-17)
 const CAB_TABS = [["product", "제품"], ["size", "치수"], ["finish", "마감"], ["set", "붙이기"]];
 
 /** 맞춤장 패널. x = 장 배치, app = 안에 넣은 가전 배치, product = 그 가전 카탈로그, kind = 종류 정보,
@@ -255,7 +255,7 @@ export function cabPanelHtml({ x, app, product, kind, finishes, candidates = [],
   const setPage = `<div class="seg2 cab-side" role="group" aria-label="붙일 쪽"><button data-attach-side="-1" class="${side < 0 ? "on" : ""}" aria-pressed="${side < 0}">왼쪽</button><button data-attach-side="1" class="${side > 0 ? "on" : ""}" aria-pressed="${side > 0}">오른쪽</button></div>
       <p class="cab-sub">수납장</p><div class="cab-attach" title="고른 쪽에 붙여 한 세트로 묶어요. 하나를 끌면 같이 움직여요">${ATTACH_KINDS.map(([k, l]) => `<button class="ghost small" data-attach="${k}">${l}</button>`).join("")}</div>
       <p class="cab-sub">문 없는 오픈 칸</p><div class="cab-attach open" title="문 없이 깊이만 있는 칸이에요">${ATTACH_OPEN.map(([k, l]) => `<button class="ghost small" data-attach="${k}">${l}</button>`).join("")}</div>
-      <p class="cab-sub">빌트인 가전 장</p><div class="cab-attach built" title="빈 장으로 붙여요. 넣을 제품은 제품 탭에서 골라요">${ATTACH_BUILT.map(([k, l]) => `<button class="ghost small" data-attach="${k}">${l}</button>`).join("")}</div>`;
+      <p class="cab-sub">빌트인 가전 장</p><div class="cab-attach built" title="넣을 제품부터 고르면 그 설치 규격대로 장 크기를 정해요">${ATTACH_BUILT.map(([k, l]) => `<button class="ghost small" data-attach="${k}">${l}</button>`).join("")}</div>`;
   return `<div class="cab-panel">
     <div class="cab-head"><div><span class="cab-kicker">맞춤장</span><h2 class="insp-name">${esc(kind?.label || KIND_LABEL[c.kind])}</h2></div>
       <button class="ghost small insp-close" id="inspClose" aria-label="선택 풀기">닫기</button></div>
@@ -273,7 +273,7 @@ export function wireCabPanel(box, x, on) {
   box.querySelector("#inspClose")?.addEventListener("click", on.close);
   wirePaneTabs(box, (k) => on.page?.(k)); // 다시 그리지 않고 칸만 바꾼다 (보던 탭은 화면이 기억)
   box.querySelectorAll("[data-attach-side]").forEach((b) => b.addEventListener("click", () => on.side?.(Number(b.dataset.attachSide))));
-  box.querySelectorAll("[data-attach]").forEach((b) => b.addEventListener("click", () => on.attach?.(b.dataset.attach, Number(box.querySelector("[data-attach-side].on")?.dataset.attachSide || 1))));
+  box.querySelectorAll("[data-attach]").forEach((b) => b.addEventListener("click", () => on.attach?.(b.dataset.attach, Number(box.querySelector("[data-attach-side].on")?.dataset.attachSide || 1), b)));
   box.querySelectorAll(".cab-mode [data-mode]").forEach((b) => b.addEventListener("click", () => {
     if (b.dataset.mode === x.cab.mode) return;
     on.patch(b.dataset.mode === "existing"

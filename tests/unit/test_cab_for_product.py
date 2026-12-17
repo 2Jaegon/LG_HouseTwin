@@ -317,3 +317,51 @@ def test_attaching_twice_on_one_side_goes_past_the_first(env):
     at = lambda x: x["center_xz"][0] * u[0] + x["center_xz"][1] * u[1]
     assert abs((at(a) - at(b)) - (a["size_m"][0] + b["size_m"][0]) / 2) < 1e-6  # 서랍장 왼쪽에 딱 붙는다
     assert b["cab"]["parts"]["style"] == "open" and b["cab"]["outer_mm"]["d"] == fr["cab"]["outer_mm"]["d"]
+
+
+def test_new_cabinet_joins_the_set_in_one_save(env):
+    """정면도에서 놓은 장: 만들기와 세트 넣기를 한 번에 (12-17 운영에서 일곱 번 중 두 번 세트에 안 들어갔다)"""
+    import math
+    c, home, _ = env
+    pid = home()
+    walls = c.get(f"/api/projects/{pid}/room").json()["walls"]
+    mid = [sum(v for w in walls for v in (w["start"][i], w["end"][i])) / (2 * len(walls)) for i in (0, 1)]
+    fr = c.post(f"/api/projects/{pid}/cabinets", json={"kind": "fridge", "center_xz": mid, "yaw_rad": math.pi / 2, "snap": False}).json()["placement"]
+    a = c.post(f"/api/projects/{pid}/cabinets/{fr['placement_id']}/beside", json={"kind": "drawer", "side": -1}).json()["placement"]
+    u = (math.cos(fr["yaw_rad"] - math.pi / 2), math.sin(fr["yaw_rad"] - math.pi / 2))
+    at = [fr["center_xz"][i] + u[i] * (fr["size_m"][0] / 2 + 0.4) for i in (0, 1)]
+    r = c.post(f"/api/projects/{pid}/cabinets", json={"kind": "wall", "center_xz": at, "yaw_rad": fr["yaw_rad"], "snap": False,
+                                                     "join": fr["placement_id"]}).json()
+    new = r["placement"]["placement_id"]
+    groups = c.get(f"/api/projects/{pid}").json()["scene_state"]["groups"]
+    assert any(set(g["ids"]) == {fr["placement_id"], a["placement_id"], new} for g in groups), groups
+
+
+def test_wall_cabinet_beside_tall_one_lines_up_with_its_top(env):
+    """상부장 위 끝은 세트에서 가장 높은 장 위 끝에 맞춘다 (지예 12-17)"""
+    import math
+    c, home, _ = env
+    pid = home()
+    walls = c.get(f"/api/projects/{pid}/room").json()["walls"]
+    mid = [sum(v for w in walls for v in (w["start"][i], w["end"][i])) / (2 * len(walls)) for i in (0, 1)]
+    fr = c.post(f"/api/projects/{pid}/cabinets", json={"kind": "fridge", "center_xz": mid, "yaw_rad": math.pi / 2, "snap": False}).json()["placement"]
+    w = c.post(f"/api/projects/{pid}/cabinets/{fr['placement_id']}/beside", json={"kind": "wall", "side": -1}).json()["placement"]
+    top = lambda x: (x["cab"].get("base_mm") or 0) + x["cab"]["outer_mm"]["h"]
+    assert top(w) == top(fr), (top(w), top(fr))
+
+
+def test_appliance_cabinet_beside_starts_from_the_product(env):
+    """빌트인 가전 장을 붙일 때 넣을 제품을 주면 그 제품 설치 규격 크기로 만들고 넣는다 (지예 12-17)"""
+    import math
+    c, home, _ = env
+    pid = home()
+    walls = c.get(f"/api/projects/{pid}/room").json()["walls"]
+    mid = [sum(v for w in walls for v in (w["start"][i], w["end"][i])) / (2 * len(walls)) for i in (0, 1)]
+    fr = c.post(f"/api/projects/{pid}/cabinets", json={"kind": "fridge", "center_xz": mid, "yaw_rad": math.pi / 2, "snap": False}).json()["placement"]
+    sku = next(x["sku"] for x in ITEMS if x["category"] == "dishwasher" and "built" in (x.get("install_type") or ""))
+    fit = c.get(f"/api/cabinet/fit?kind=dishwasher&sku={sku}").json()["outer_mm"]
+    r = c.post(f"/api/projects/{pid}/cabinets/{fr['placement_id']}/beside", json={"kind": "dishwasher", "side": -1, "sku": sku}).json()
+    dw = r["placement"]
+    assert dw["cab"]["outer_mm"] == fit
+    pls = c.get(f"/api/projects/{pid}").json()["scene_state"]["placements"]
+    assert any(q.get("in_cab") == dw["placement_id"] and q["sku"] == sku for q in pls)

@@ -1192,6 +1192,7 @@ class CabinetIn(BaseModel):
     glass: Optional[Literal["clear", "bronze", "smoke", "ribbed"]] = None
     snap: bool = Field(True, description="false면 center_xz 그대로 (화면에서 벽에 붙여 둔 자리)")
     base_mm: Optional[Mm] = Field(None, description="거는 장(상부장 등)의 밑면 높이. 정면도에서 높이를 정해 놓을 때")
+    join: Optional[str] = Field(None, max_length=40, description="이 장이 든 세트(그룹)에 같이 넣기 (맞춤장 id)")
 
 
 class CabinetPatch(BaseModel):
@@ -1235,7 +1236,7 @@ def cabinet_kinds(s: Service = S):
 def add_cabinet(pid: str, body: CabinetIn, s: Service = S):
     measured = body.measured_mm.model_dump() if body.measured_mm else None
     return s.add_cabinet(pid, body.kind, body.mode, body.sku, body.center_xz, body.yaw_rad, _clean(body.outer_mm), measured,
-                         _clean(body.parts), _clean(body.finish), body.glass, snap=body.snap, base_mm=body.base_mm)
+                         _clean(body.parts), _clean(body.finish), body.glass, snap=body.snap, base_mm=body.base_mm, join=body.join)
 
 
 class CabBesideIn(BaseModel):
@@ -1243,11 +1244,12 @@ class CabBesideIn(BaseModel):
     kind: CabKind
     side: Literal[-1, 1] = Field(1, description="붙일 쪽: 1 오른쪽, -1 왼쪽 (장 정면에서 볼 때)")
     parts: Optional[CabParts] = Field(None, description="부재·구성. 문 없는 오픈 칸은 {style: open}")
+    sku: Optional[str] = Field(None, max_length=40, description="가전 장에 넣을 제품. 그 제품 설치 규격 크기로 만든다")
 
 
 @app.post("/api/projects/{pid}/cabinets/{plid}/beside")
 def cabinet_beside(pid: str, plid: str, body: CabBesideIn, s: Service = S):
-    return s.add_cabinet_beside(pid, plid, body.kind, body.side, _clean(body.parts))
+    return s.add_cabinet_beside(pid, plid, body.kind, body.side, _clean(body.parts), body.sku)
 
 
 @app.patch("/api/projects/{pid}/cabinets/{plid}")

@@ -16,6 +16,8 @@ from recommender.cabinet_fit import _need, borrow_need, judge, load_rules, size_
 from recommender.fronts import door_front_z, handles
 from recommender.door_clearance import door_front_context, wall_solid_obstacles
 from recommender.collide import span
+
+from .service_groups import _gid
 from recommender.pose import rect
 
 from .decor import PREFIX, cab_kind
@@ -393,9 +395,12 @@ class CabinetMixin:
 
     def add_cabinet(self, pid: str, kind: str, mode: str = "new", sku: str | None = None, center_xz=None, yaw_rad: float = 0.0,
                     outer_mm: dict | None = None, measured_mm: dict | None = None, parts: dict | None = None,
-                    finish: dict | None = None, glass: str | None = None, snap: bool = True, base_mm: float | None = None) -> dict:
+                    finish: dict | None = None, glass: str | None = None, snap: bool = True, base_mm: float | None = None,
+                    join: str | None = None) -> dict:
         """맞춤장을 놓는다. 새 장 설계에 공식 기준이 있는 가전을 고르면 안쪽 권장 치수에 맞춰 외경을 정한다.
-        base_mm: 거는 장의 밑면 높이 (정면도에서 높이를 정해 놓을 때). 바닥에 서는 장은 받지 않는다."""
+        base_mm: 거는 장의 밑면 높이 (정면도에서 높이를 정해 놓을 때). 바닥에 서는 장은 받지 않는다.
+        join: 이 맞춤장이 든 세트에 같이 넣는다. 만들기와 같은 저장에서 묶는다 (따로 묶으면 가끔 빠졌다).
+        거는 장을 세트에 넣을 때 밑면 높이를 안 주면 위 끝을 세트에서 가장 높은 장 위 끝에 맞춘다."""
         if kind not in KINDS or KINDS[kind]["stage"] != 1:
             raise self._invalid(f"놓을 수 없는 장: {kind}")
         if base_mm is not None and not KINDS[kind].get("hang"):
@@ -406,6 +411,18 @@ class CabinetMixin:
             rule = self.cab_rules.get(sku)
             if rule and rule.get("dishwasher_site"):
                 parts = {**(parts or {}), "toe_kick": rule["toe_kick_mm"]["nominal"]}
+        mates = []
+        if join:
+            p0 = self.get_project(pid)
+            if not self._find_placement(p0, join).get("cab"):
+                raise self._invalid("세트에 넣을 기준이 맞춤장이 아니에요")
+            g = next((g for g in self._groups(p0) if join in g["ids"]), None)
+            mates = g["ids"] if g else [join]
+            if base_mm is None and KINDS[kind].get("hang"):
+                h = (outer_mm or {}).get("h") or KINDS[kind]["outer"][1]
+                tops = [((q.get("base_m") or 0) + q["size_m"][1]) * 1000 for q in p0["scene_state"]["placements"] if q["placement_id"] in mates]
+                if tops and max(tops) - h >= KINDS[kind]["hang"]:
+                    base_mm = round(max(tops) - h)
         base = {"kind": kind, "mode": mode, "parts": parts or {}, "finish": finish or {}}
         if base_mm is not None:
             base["base_mm"] = base_mm
@@ -431,6 +448,11 @@ class CabinetMixin:
         x["cab"] = cfg
         if kind == "counter" and base_m is not None:
             x["base_m"], x["float"] = base_m, True
+        if mates:  # create_group과 같은 규칙: 다른 세트에서는 빼고 새 세트 하나로
+            ids = list(dict.fromkeys([*mates, cab_id]))
+            rest = [{**g, "ids": [i for i in g["ids"] if i not in ids]} for g in self._groups(p)]
+            old = next((g for g in self._groups(p) if join in g["ids"]), None)
+            p["scene_state"]["groups"] = [g for g in rest if len(g["ids"]) >= 2] + [{"group_id": old["group_id"] if old else _gid(), "ids": ids}]
         self._save_project(p)
         if sku:
             return self.set_cabinet_appliance(pid, cab_id, sku, resize=False)
@@ -466,7 +488,8 @@ class CabinetMixin:
         self._save_project(p)
         return self._cab_done(pid, placement_id)
 
-    def add_cabinet_beside(self, pid: str, host_id: str, kind: str, side: int = 1, parts: dict | None = None) -> dict:
+    def add_cabinet_beside(self, pid: str, host_id: str, kind: str, side: int = 1, parts: dict | None = None,
+                           sku: str | None = None) -> dict:
         """맞춤장 옆에 장을 붙여 한 세트로 묶는다 (지예 12-17: 냉장고 장 + 서랍장·키큰장…).
         같은 방향, 옆면을 딱 붙이고 뒷면을 맞춘다. 깊이도 기준 장을 따르고(상부장 포함, 거는 장 옆 바닥 장은 제외), 키큰장끼리는 높이도 맞춘다. 마감은 옆 장 그대로.
         이미 세트(그룹)면 그 세트에 넣는다."""
@@ -482,6 +505,9 @@ class CabinetMixin:
             o["d"] = host["cab"]["outer_mm"]["d"]
         if KINDS[kind].get("band") == "tall" and hk.get("band") == "tall":
             o["h"] = host["cab"]["outer_mm"]["h"]
+        if sku:  # 가전 장은 넣을 제품의 설치 규격 크기 (깊이도 그 제품 기준)
+            self._cab_category_ok(kind, sku)
+            o = dict(self._cab_fit(kind, sku, self._cab_cfg({"kind": kind, "mode": "new", "parts": parts or {}, "finish": {}}))["outer_mm"])
         u, f = _uf(host["yaw_rad"])
         sgn = 1 if side >= 0 else -1
         along = sgn * (host["size_m"][0] + o["w"] / 1000) / 2
@@ -501,12 +527,9 @@ class CabinetMixin:
             along = hit[0] + sgn * (hit[1] + o["w"] / 1000) / 2
         c = [host["center_xz"][i] + u[i] * along + f[i] * back for i in (0, 1)]
         # shortcut: 막힌 쪽이어도 그 자리에 놓고 판정(빨간색)으로 알린다. 반대쪽 자동 시도는 요청이 오면
-        out = self.add_cabinet(pid, kind, "new", None, c, host["yaw_rad"], o, None, parts,
-                               dict(host["cab"].get("finish") or {}), None, snap=False)
-        new_id = out["placement"]["placement_id"]
-        g = next((g for g in self._groups(self.get_project(pid)) if host_id in g["ids"]), None)
-        self.create_group(pid, (g["ids"] if g else [host_id]) + [new_id])  # 있던 세트는 그대로 두고 새 장만 더한다
-        return self._cab_done(pid, new_id)
+        out = self.add_cabinet(pid, kind, "new", sku, c, host["yaw_rad"], o, None, parts,
+                               dict(host["cab"].get("finish") or {}), None, snap=False, join=host_id)
+        return self._cab_done(pid, out["placement"]["placement_id"])
 
     def set_cabinet_appliance(self, pid: str, placement_id: str, sku: str | None, resize: bool = False) -> dict:
         """장에 가전을 넣거나 바꾸거나 뺀다(sku=None). 기존 장은 크기를 그대로 두고,
