@@ -450,6 +450,11 @@ class CabinetMixin:
             cur.pop("measured_mm", None)
         cfg = self._cab_cfg(cur)
         self._cab_resized(x, cfg)
+        if patch.get("center_xz") is not None:  # 3D에서 끝을 끌어 늘인 장: 잡지 않은 끝이 그대로 있게 화면이 계산한 가운데
+            x["center_xz"] = [float(v) for v in patch["center_xz"]]
+        app = next((y for y in p["scene_state"]["placements"] if y.get("in_cab") == placement_id), None)
+        if app is not None:  # 장 안 가전도 새 장 자리에
+            app["center_xz"], app["yaw_rad"] = self._cab_slot(x, app["size_m"], app["sku"], app.get("cab_off_mm") or 0)
         if "base_mm" in cfg and x.get("hung"):
             x["base_m"] = cfg["base_mm"] / 1000
         self._rejudge_all(room, p)

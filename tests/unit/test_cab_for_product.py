@@ -181,3 +181,18 @@ def test_product_sits_off_the_cabinet_back_by_its_back_clearance(env):
     inner_back = cab["center_xz"][0] - cab["size_m"][2] / 2 + cab["cab"]["parts"].get("back", 0) / 1000
     app_back = app["center_xz"][0] - app["size_m"][2] / 2
     assert math.isclose(app_back - inner_back, 0.05, abs_tol=1e-6)  # 뒤 여유 50 mm (880 - 830)
+
+
+# 지예 12-17: 3D에서 장 끝을 끌어 폭·깊이를 바꾸면 잡지 않은 쪽은 그대로다. 그래서 치수와 함께 새 가운데를 보낸다
+def test_dragging_a_cabinet_end_sends_size_and_center_together(env):
+    c, home, s = env
+    pid = home()
+    cab = c.post(f"/api/projects/{pid}/cabinets", json={"kind": "appliance_tall", "sku": "W2520WZNM", "center_xz": [2.0, 2.0], "yaw_rad": 0.0}).json()["placement"]
+    cid = cab["placement_id"]
+    r = c.patch(f"/api/projects/{pid}/cabinets/{cid}", json={"outer_mm": {"w": 936}, "center_xz": [2.0, 2.05]})
+    assert r.status_code == 200, r.text
+    pls = c.get(f"/api/projects/{pid}").json()["scene_state"]["placements"]
+    now = next(x for x in pls if x["placement_id"] == cid)
+    app = next(x for x in pls if x.get("in_cab") == cid)
+    assert now["cab"]["outer_mm"]["w"] == 936 and now["center_xz"] == [2.0, 2.05]
+    assert abs(app["center_xz"][1] - 2.05) < 1e-6  # 장 안 가전도 장 가운데를 따라간다

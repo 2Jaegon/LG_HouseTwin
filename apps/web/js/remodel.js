@@ -2593,6 +2593,13 @@ export async function customer(pid) {
       await put(`/api/projects/${pid}/cabinets/${id}/appliance`, { sku: step.sku, resize: false });
       return { kind: "cabApp", id: step.id, sku: cur };
     }
+    if (step.kind === "cabPatch") { // 맞춤장 치수·부재를 그때 값으로
+      const x = plOf(id);
+      if (!x?.cab) return null;
+      const back = { kind: "cabPatch", id: step.id, body: { outer_mm: { ...x.cab.outer_mm }, parts: { ...x.cab.parts }, ...(step.body.center_xz ? { center_xz: [...x.center_xz] } : {}) } };
+      await api(`/api/projects/${pid}/cabinets/${id}`, { method: "PATCH", body: JSON.stringify(step.body) });
+      return back;
+    }
     if (step.kind === "cabAdd") {
       const r = await post(`/api/projects/${pid}/cabinets`, step.body);
       undoIds[step.id] = r.placement.placement_id; selPl = r.placement.placement_id; selObj = null;
@@ -2724,9 +2731,37 @@ export async function customer(pid) {
     await refresh(true);
     return r;
   };
+  // 빈 맞춤장 위에 그 장에 넣는 가전을 놓으면 장 안에 넣는다 (지예 12-17: 눈으로는 들어갈 것 같은데 겹친다며 안 놓이던 것)
+  const emptyCabAt = (sku, xz) => {
+    const cat = prodOf(sku)?.category, pls = project?.scene_state.placements || [];
+    if (!cat || !xz || cabKindOf(sku)) return null;
+    return pls.find((q) => {
+      if (!q.cab || !q.size_m || !cabKind(q.cab.kind)?.host?.includes(cat) || pls.some((y) => y.in_cab === q.placement_id)) return false;
+      const dx = xz[0] - q.center_xz[0], dz = xz[1] - q.center_xz[1], a = q.yaw_rad;
+      return Math.abs(dx * Math.sin(a) - dz * Math.cos(a)) <= q.size_m[0] / 2 && Math.abs(dx * Math.cos(a) + dz * Math.sin(a)) <= q.size_m[2] / 2;
+    }) || null;
+  };
+  // 안 맞아도 일단 넣고, 새로 짜는 장이면 그 제품 크기(설치 여유 포함)로 장을 바로 맞춘다 (지예 12-17). 되돌리면 빈 장·그 크기로
+  const putInCab = async (cab, sku) => {
+    const before = { kind: "cabPatch", id: cab.placement_id, body: { outer_mm: { ...cab.cab.outer_mm }, parts: { ...cab.cab.parts } } };
+    const url = `/api/projects/${pid}/cabinets/${cab.placement_id}/appliance`;
+    editSeq++;
+    let r = await put(url, { sku, resize: false }), grew = false;
+    if (r.placement?.cab_check?.verdict === "no_fit" && cab.cab.mode === "new") { r = await put(url, { sku, resize: true }); grew = true; }
+    editSeq++;
+    remember(grew ? { kind: "multi", steps: [{ kind: "cabApp", id: cab.placement_id, sku: null }, before] } : { kind: "cabApp", id: cab.placement_id, sku: null });
+    armed = null; cabSku = null; cabFit = null; lastHang = null; ghost(null); showGaps(null);
+    const chk = r.placement?.cab_check, o = r.placement?.cab?.outer_mm;
+    toast(`${nameOf(sku)}${eul(nameOf(sku))} 장 안에 넣었어요${grew && o ? `. 장을 ${mm(o.w)} × ${mm(o.h)} × ${mm(o.d)} mm로 맞췄어요` : !chk || chk.verdict === "fit" ? "" : `. ${chk.summary}`}`, !grew && chk?.verdict === "no_fit");
+    selPl = cab.placement_id; selObj = null; setTab("sel"); setHint(); renderLib();
+    await refresh(true);
+    return r;
+  };
   const placeAt = guard(async (sku, p) => {
     const yaw0 = armed === sku ? armedYaw : Math.PI / 2;
     if(manualDesignZone){await beginCatalogPlacement(sku);if(catalogDraft?.state()?.sku===sku)updateCatalog({center_xz:p,yaw_rad:yaw0,base_m:0});return;}
+    const into = emptyCabAt(sku, p);
+    if (into) { await putInCab(into, sku); return; }
     if (cabKindOf(sku)) {
       showGaps(null);
       if (hangs(sku)) {
@@ -3385,7 +3420,8 @@ export async function customer(pid) {
   };
   const OVERLAP_TEXT='벽이나 다른 가구와 겹쳐요. 빈 곳으로 옮겨 주세요';
   const catalogGeometry = s => {
-    if(s?.auto)return {okay:true,label:null}; // 서버가 찾은 자리: 장 칸·상판 위는 원래 겹친다 (확정은 auto-place가 장을 잘라 낸다)
+    if(s?.auto)return {okay:true,label:null}; // 서버가 찾은 자리
+    if(s?.pose&&emptyCabAt(s.sku,s.pose.center_xz))return {okay:true,label:null}; // 빈 맞춤장 위: 놓으면 장 안에 넣는다: 장 칸·상판 위는 원래 겹친다 (확정은 auto-place가 장을 잘라 낸다)
     const body=catalogBody(s);if(!body)return {okay:false,label:FLOOR_PROMPT};
     if(!fitsFloor([body],[0,0],floorsFrom(room)))return {okay:false,label:'가구 전체가 도면 안에 들어오도록 옮겨 주세요'};
     if(manualDesignZone&&!fitsFloor([body],[0,0],[manualDesignZone.polygon_m]))return {okay:false,label:'가구 전체가 선택한 설계 영역 안에 들어오도록 옮겨 주세요'};
@@ -3538,11 +3574,13 @@ export async function customer(pid) {
       selPl=r.placement.placement_id;selObj=null;setTab('sel');refresh(true).then(()=>renderInspector()).catch(e=>toast(e.message,true));return r;
     },
     check:async s=>{
+      if(s.pose&&emptyCabAt(s.sku,s.pose.center_xz))return {verdict:'fit',reason:'놓으면 맞춤장 안에 넣어요'};
       const geo=catalogGeometry(s);if(!geo.okay)return {verdict:'no_fit',reason:geo.label};
       return post(`/api/projects/${pid}/pose-check`,catalogArgs(s));
     },
     commit:async body=>{
       if(cabKindOf(body.sku)&&cabSku)return placeCab(body.sku,{xz:body.center_xz,yaw:body.yaw_rad});
+      const into=emptyCabAt(body.sku,body.center_xz);if(into)return putInCab(into,body.sku); // 빈 맞춤장 위면 장 안에
       const r=await post(`/api/projects/${pid}/placements`,body);
       remember(withSlot({kind:'remove',id:r.placement.placement_id},r));
       selPl=r.placement.placement_id;selObj=null;setTab('sel');refresh(true).then(()=>renderInspector()).catch(e=>toast(e.message,true));return r;
@@ -3599,7 +3637,7 @@ export async function customer(pid) {
       out.push({ pts: box(it.xz, it.yaw, it.w, it.d) });
     }
     for (const q of project.scene_state.placements) {
-      if (q.placement_id === skipId || !q.size_m || q.base_m > 0 || q.sku === "decor:rug" || isPurifier(q.sku)) continue;
+      if (q.placement_id === skipId || q.in_cab === skipId || !q.size_m || q.base_m > 0 || q.sku === "decor:rug" || isPurifier(q.sku)) continue;
       out.push({ pts: box(q.center_xz, q.yaw_rad, q.size_m[0], q.size_m[2]), pad: sideNeed(q.sku) });
     }
     return out;
@@ -3616,6 +3654,12 @@ export async function customer(pid) {
     }
     const x = project.scene_state.placements.find((q) => q.placement_id === base.id);
     if (!x) return;
+    if (x.cab) { // 맞춤장: 외경을 바꾸고, 잡지 않은 끝이 그대로 있게 가운데도 같이
+      remember({ kind: "cabPatch", id: base.id, body: { outer_mm: { ...x.cab.outer_mm }, center_xz: [...base.xz] } });
+      await api(`/api/projects/${pid}/cabinets/${base.id}`, { method: "PATCH", body: JSON.stringify({ outer_mm: { [axis]: Math.round(r.w * 1000) }, center_xz: r.xz }) });
+      await refresh(true);
+      return;
+    }
     const sized = (len) => (axis === "d" ? [x.size_m[0], x.size_m[1], len] : [len, x.size_m[1], x.size_m[2]]);
     const size_m = sized(r.w);
     remember({ kind: "pose", id: base.id, body: { center_xz: [...base.xz], yaw_rad: x.yaw_rad, size_m: sized(base.w), snap: false, slot: false } });
@@ -4613,7 +4657,8 @@ export async function customer(pid) {
     const onWall = x && (WALL_SKUS.has(x.sku) || hangs(x.sku));
     viewer.setRotateRing(it && size?.[0] && !onWall ? { kind: it.kind, id: it.id, xz: it.xz, yaw: it.yaw, r: +ringRadius(size[0], size[1]).toFixed(3), y: x?.base_m || 0 } : null);
     const oh = it && o && objectHandles(o.category), oBase = o && o.position[1] - o.bbox_m.h / 2;
-    viewer.setStretch(it && x && stretchOf(x.sku) && !(x.base_m > 0) ? { id: x.placement_id, xz: [...x.center_xz], yaw: x.yaw_rad, w: x.size_m[0], d: x.size_m[2], y: 0, deep: stretchOf(x.sku).deep }
+    const sh = x && (x.cab ? { deep: true } : stretchOf(x.sku)); // 맞춤장은 폭·깊이 모두 끌어 바꾼다 (지예 12-17)
+    viewer.setStretch(it && sh && !(x.base_m > 0) ? { id: x.placement_id, xz: [...x.center_xz], yaw: x.yaw_rad, w: x.size_m[0], d: x.size_m[2], y: 0, deep: sh.deep }
       : oh && oBase < 0.3 ? { kind: "object", id: o.object_id, ...objectItem(o), y: Math.max(0, oBase), deep: oh.deep } : null); // 벽에 건 장은 바닥 손잡이 대신 숫자로
   };
   const OPT_SHORT = (p) => {
