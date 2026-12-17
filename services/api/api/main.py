@@ -36,6 +36,7 @@ WEB_DIR = config.ROOT / "apps" / "web"
 mimetypes.add_type("text/javascript", ".js")
 mimetypes.add_type("application/manifest+json", ".webmanifest")
 MAX_UPLOAD = int(os.getenv("MAX_UPLOAD_MB", 200)) * 1024 * 1024
+MAX_SIDECAR = 2 * 1024 * 1024  # 룸스캔 정보 파일 (worker/sidecar.MAX_BYTES와 같게)
 
 
 @lru_cache
@@ -625,15 +626,17 @@ def update_visit_request(rid: str, body: VisitPatchIn, u: dict = TECH, s: Servic
 
 
 @app.post("/api/projects", status_code=201)
-async def upload_scan(file: UploadFile = File(...), request_id: Optional[str] = Form(None),
+async def upload_scan(file: UploadFile = File(...), info: Optional[UploadFile] = File(None), request_id: Optional[str] = Form(None),
                       scanned_by: str = Form("technician"), name: Optional[str] = Form(None),
                       job: Optional[str] = Form(None), u: Optional[dict] = ME_OPT, s: Service = S):
+    """info: 룸스캔 정보 파일(RoomScan-housetwin.json). 선택이고, 없으면 USDZ만으로 만든다"""
     data = await _read_upload_limited(file, MAX_UPLOAD, "파일이 너무 큽니다")
     if not data:
         raise HTTPException(422, "빈 파일")
+    extra = await _read_upload_limited(info, MAX_SIDECAR, "정보 파일이 너무 커요") if info is not None else None
     # 변환하는 동안에도 화면이 /api/progress로 단계를 물을 수 있게 따로 돌린다
     return await _with_progress(s, job, s.create_project_from_usdz, data, file.filename or "room.usdz",
-                                request_id or None, scanned_by, user=u, name=name)
+                                request_id or None, scanned_by, user=u, name=name, info=extra or None)
 
 
 async def _with_progress(s: Service, job: Optional[str], fn, *args, **kw):

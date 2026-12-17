@@ -63,7 +63,7 @@ function addCss() {
  *  open(p)는 3D 화면을 여는 일: 집이 생기면 이 화면 밑에서 먼저 연다.
  *  fold면 지금 화면이 편지처럼 접혀 작업대로 날아간다 (동작 줄이기를 켰으면 접지 않는다).
  *  집(project)을 돌려준다. 실패하면 화면을 닫고 오류를 던진다. */
-export async function makeHome({ scan, plan, extra = null, open, fold = false }) {
+export async function makeHome({ scan, info = null, plan, extra = null, open, fold = false }) {
   addCss();
   const folding = fold && !matchMedia("(prefers-reduced-motion: reduce)").matches;
   const sources = folding ? [...document.querySelectorAll("header.top, #app")] : [];
@@ -142,6 +142,7 @@ export async function makeHome({ scan, plan, extra = null, open, fold = false })
   fd.append("file", scan || plan, (scan || plan).name);
   fd.append("job", job);
   if (scan) fd.append("scanned_by", "customer");
+  if (scan && info) fd.append("info", info, info.name); // 룸스캔 정보 파일 (선택)
   let poll = 0;
   const watch = () => {
     poll = setInterval(async () => {

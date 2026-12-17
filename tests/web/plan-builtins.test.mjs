@@ -24,7 +24,7 @@ test('built-in parts are one independently selectable furniture group with uncha
 test('furnish uses the common parts instead of fetching or fitting a generic wardrobe',async()=>{
   const source=await readFile(new URL('../../apps/web/js/room3d.js',import.meta.url),'utf8');
   const fn=source.slice(source.indexOf('export function furnish('),source.indexOf('\nconst COOKTOP_MAX_M')).replace('export function','function');
-  const calls=[];const furnish=vm.runInNewContext(fn+';furnish',{THREE,builtinFurniture:build,lookOf:()=> 'storage',COOKTOP_MAX_M:.2,
+  const calls=[];const furnish=vm.runInNewContext(fn+';furnish',{THREE,builtinFurniture:build,lookOf:()=> 'storage',sharesTop:()=>false,COOKTOP_MAX_M:.2,
     furnitureTemplate:()=>{calls.push('generic');return Promise.resolve(null)},tintFurniture(){},Promise});
   const group=new THREE.Group(),box=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial());
   box.name='builtin:a';box.userData={kind:'object',category:'storage',builtin_parts:parts};box.scale.set(1.2,2.4,.6);box.position.set(2,1.2,1);group.add(box);

@@ -96,15 +96,15 @@ def _rot_y(p, deg):
 
 
 def build_stage(path: str | os.PathLike, boxes=DEMO_ROOM, room_yaw_deg: float = 0.0,
-                offset=(0.0, 0.0, 0.0), meters_per_unit: float = 1.0, geom: str = "cube") -> Usd.Stage:
+                offset=(0.0, 0.0, 0.0), meters_per_unit: float = 1.0, geom: str = "cube", root: str = "Room") -> Usd.Stage:
     stage = Usd.Stage.CreateNew(str(path))
     UsdGeom.SetStageUpAxis(stage, UsdGeom.Tokens.y)
     UsdGeom.SetStageMetersPerUnit(stage, meters_per_unit)
-    root = UsdGeom.Xform.Define(stage, "/Room")
-    stage.SetDefaultPrim(root.GetPrim())
+    top = UsdGeom.Xform.Define(stage, f"/{root}")  # 폰 room.usdz는 맨 위 이름에 숫자가 있기도 하다
+    stage.SetDefaultPrim(top.GetPrim())
     s = 1.0 / meters_per_unit
     for b in boxes:
-        full = Sdf.Path("/Room").AppendPath(b.path)
+        full = Sdf.Path(f"/{root}").AppendPath(b.path)
         # 그룹 Xform 생성
         for anc in reversed(list(full.GetParentPath().GetPrefixes())):
             if not stage.GetPrimAtPath(anc):

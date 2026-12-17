@@ -292,8 +292,10 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
     # ---- F2·F4 스캔 등록 ----
     def create_project_from_usdz(self, data: bytes, filename: str = "room.usdz", request_id: str | None = None,
                                  scanned_by: str = "technician", user: dict | None = None,
-                                 name: str | None = None, on_stage=None) -> dict:
+                                 name: str | None = None, on_stage=None, info: bytes | None = None) -> dict:
+        """info: 룸스캔 정보 파일(RoomScan-housetwin.json) 내용. 선택이고, 없거나 형식이 다르면 USDZ만 올린 것과 같다"""
         from worker.runner import process_scan  # 지연 import: pxr 로딩 비용
+        from worker.sidecar import NAME as SIDECAR
 
         req = self.get_request(request_id) if request_id else None
         self.check_scan_request(req, user)
@@ -322,6 +324,8 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
                 pack.unlink()
             if usdz.suffix == ".usdz":
                 _validate_usdz_zip(usdz)
+            if info:  # 따로 올린 정보 파일이 묶음 안 것보다 앞선다
+                (usdz.parent / SIDECAR).write_bytes(info)
             room = process_scan(usdz, d / "scan")
         except Exception as e:
             shutil.rmtree(d, ignore_errors=True)
@@ -330,7 +334,8 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             shutil.rmtree(d, ignore_errors=True)
             raise Invalid(SCAN_NO_WALLS)
         scan = {"source": "roomscan_package" if ext == ".zip" else "ugscan_roomplan_usdz", "usdz": str(usdz.relative_to(self.root)),
-                "room_json": str((d / "scan" / "room.json").relative_to(self.root)), "scanned_by": scanned_by}
+                "room_json": str((d / "scan" / "room.json").relative_to(self.root)), "scanned_by": scanned_by,
+                **({"sidecar": str((usdz.parent / SIDECAR).relative_to(self.root))} if (usdz.parent / SIDECAR).exists() else {})}
         self.db.put("project", pid, self._new_project(pid, name, scan, user, request_id, req=req))
         tech = user["user_id"] if user and user.get("role") == "technician" and is_approved_tech(user) else None
         self._set_request_status(request_id, "scanned", project_id=pid, technician_id=tech)

@@ -100,6 +100,8 @@ export function partColours(model, hex, partColors, topHex = null) {
 /** 놓은 가구(placement)에 저장된 부위별 색 */
 export const placedColours = (model, p) => partColours(model, p.hex, p.part_colors, p.top_hex);
 
+/** 룸스캔이 맞붙었다고 한 하부장 묶음(glb extras.joined): 상판을 이음매 없이 한 장으로 그린다. 개수대 상판은 구멍 난 네 조각 그대로 */
+export const sharesTop = (joined, look) => joined?.band === "lower" && look === "basecab";
 /** 스캔 가구가 그려지는 모델 이름: 허리 높이 수납장은 하부장 */
 export const COUNTER_MAX_M = 1.0;
 /** 나란히 붙어 있는 같은 종류 가구 (싱크대 하부장처럼 여러 칸으로 스캔된 한 줄). 색은 한 줄을 같이 바꾼다. */

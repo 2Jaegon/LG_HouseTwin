@@ -112,3 +112,11 @@ test('도면 붙박이장은 낮거나 천장에 닿아도 실제 부재와 같�
     assert.deepEqual(runOf([normal,o],'normal',2.4),['normal']);
   }
 });
+
+test("룸스캔이 맞붙었다고 한 하부장 묶음만 상판을 이음매 없이 한 장으로 그린다", async () => {
+  const { sharesTop } = await import("../../apps/web/js/furncolors.js");
+  assert.equal(sharesTop({ band: "lower", group: 0 }, "basecab"), true);
+  assert.equal(sharesTop({ band: "upper", group: 1 }, "tallcab"), false);
+  assert.equal(sharesTop({ band: "lower", group: 0 }, "sink"), false); // 개수대 상판은 구멍 난 네 조각 그대로
+  assert.equal(sharesTop(undefined, "basecab"), false);
+});

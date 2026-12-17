@@ -97,6 +97,56 @@ class PlanBuiltinReview(_Strict):
     message: str
 
 
+Certainty = Literal["measured", "atMost", "atLeast", "range", "estimated"]
+
+
+class LidarAxis(_Strict):
+    """설치 칸 한 축. measured가 아니면 고객 실측 대상 (range는 low_m…value_m 사이)"""
+    value_m: float
+    certainty: Certainty
+    low_m: Optional[float] = None
+    reason: Optional[str] = None
+
+
+class LidarSlot(_Strict):
+    """가전이 든 장 칸 크기 (룸스캔이 LiDAR로 잰 값)"""
+    w: Optional[LidarAxis] = None
+    h: Optional[LidarAxis] = None
+    d: Optional[LidarAxis] = None
+    bottom_m: Optional[float] = None
+
+
+class LidarFront(_Strict):
+    """룸스캔이 LiDAR로 잰 가전 앞면. 높이는 바닥에서 m. 상자 가로·세로·자리는 이 값으로 바꿔 둔다"""
+    w_m: float
+    h_m: float
+    bottom_m: float
+    top_m: float
+    method: Optional[str] = None
+
+
+class LidarNote(_Strict):
+    """룸스캔이 모른다고 남긴 값. message는 고객에게 그대로 보여 줄 수 있는 문장"""
+    kind: str
+    message: str
+
+
+class ObjectLidar(_Strict):
+    """룸스캔 정보 파일(RoomScan-housetwin.json)에서 이 물체에 붙은 값. 출처는 lidar (scanned·measured와 따로)"""
+    front: Optional[LidarFront] = None
+    slot: Optional[LidarSlot] = None
+    counter_height_m: Optional[float] = None
+    unknowns: list[LidarNote] = Field(default_factory=list)
+    estimated: list[str] = Field(default_factory=list)  # 룸스캔이 근거 약한 추정으로 바꾼 상자 값 (top·y·width·depth): 실측 대상
+
+
+class JoinedGroup(_Strict):
+    """맞붙은 장·가전 상자 묶음 (룸스캔 joinedGroups). 판정은 상자마다, 화면은 한 장으로 그린다"""
+    band: Literal["lower", "tall", "upper"]
+    object_ids: list[str]
+    top_m: Optional[float] = None  # 하부장 묶음의 LiDAR 상판 높이 (바닥에서)
+
+
 class RoomObject(_Strict):
     object_id: str
     category: str
@@ -105,6 +155,8 @@ class RoomObject(_Strict):
     yaw_rad: float = 0.0
     scan_depth_m: Optional[float] = None  # 스캔이 깊이를 못 재 벽까지 늘린 장이면 스캔이 적은 깊이 (worker/orient.seat_on_wall)
     plan_builtin: Optional[PlanBuiltinMetadata] = None  # 새 도면에서 근거를 읽어 만든 붙박이장만. 기존 스캔/저장본은 그대로
+    roomplan_id: Optional[str] = None  # RoomPlan UUID. 룸스캔 정보 파일 usdzNames로 찾은 것만 (USDZ customData.UUID는 그룹 첫 물체 것이라 안 씀)
+    lidar: Optional[ObjectLidar] = None
 
     def posed(self, q: Optional[dict]) -> "RoomObject":
         """scene_state.object_poses의 한 항목(옮긴 자리·돌린 방향·바꾼 크기)을 씌운 모습. 크기를 바꿔도 바닥 높이는 그대로"""
@@ -137,6 +189,8 @@ class Room(_Strict):
     beams: Optional[list[Beam]] = None  # 스캔이 잰 보 (도면과 합친 집에서 도면 통로 위에 단다). 벽이 아니다
     outline: Optional[list[Point2]] = None  # 처음 벽을 옮기기 전 집 바깥 테두리(벽 가운데 줄, m). 벽 옮기기는 이 밖으로 못 나간다
     turned_deg: Optional[float] = None  # 스캔을 벽 방향에 맞추려고 집 전체를 돌린 각도(°, 평면 x→y 쪽이 +). 안 돌렸으면 없음
+    joined_groups: list[JoinedGroup] = Field(default_factory=list)  # 룸스캔 정보 파일의 맞붙은 상자 묶음
+    lidar_alignment: Optional[str] = None  # 룸스캔 alignment.verdict. misaligned면 이 스캔의 LiDAR 값은 한 단계 덜 믿는다
 
     def wall(self, wall_id: str) -> Wall:
         for w in self.walls:
