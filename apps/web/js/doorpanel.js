@@ -43,7 +43,7 @@ export function doorPanelHtml({ category, doors, report = null, rigReport = null
   if (support === "none") return "";
   if (support === "pending") {
     return `<section class="door-panel pending" id="doorPanel" aria-label="문 열어 보기"><h3>문 열어 보기</h3>
-      <p>이 모델은 문 열림 미리보기 준비 중이에요. 받은 3D 모델에 문 경첩 위치와 여는 각도 자료가 없어요.</p></section>`;
+      <p title="받은 3D 모델에 문 경첩 위치와 여는 각도 자료가 없어요">문 열림 미리보기 준비 중</p></section>`;
   }
   const official = doors.parts.filter(p=>p.kind==="door"&&p.official&&Number.isFinite(p.officialDeg))
     .map(p=>`${p.label} ${Math.round(p.officialDeg)}°`).join(" · ");
