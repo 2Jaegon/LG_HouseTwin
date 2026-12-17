@@ -2760,10 +2760,10 @@ export async function customer(pid) {
   // 안 맞아도 일단 넣고, 새로 짜는 장이면 그 제품 크기(설치 여유 포함)로 장을 바로 맞춘다 (지예 12-17). 되돌리면 빈 장·그 크기로
   const putInCab = async (cab, sku) => {
     const before = { kind: "cabPatch", id: cab.placement_id, body: { outer_mm: { ...cab.cab.outer_mm }, parts: { ...cab.cab.parts } } };
-    const url = `/api/projects/${pid}/cabinets/${cab.placement_id}/appliance`;
+    const fill = (resize) => put(`/api/projects/${pid}/cabinets/${cab.placement_id}/appliance`, { sku, resize });
     editSeq++;
-    let r = await put(url, { sku, resize: false }), grew = false;
-    if (r.placement?.cab_check?.verdict === "no_fit" && cab.cab.mode === "new") { r = await put(url, { sku, resize: true }); grew = true; }
+    let r = await fill(false), grew = false;
+    if (r.placement?.cab_check?.verdict === "no_fit" && cab.cab.mode === "new") { r = await fill(true); grew = true; }
     editSeq++;
     remember(grew ? { kind: "multi", steps: [{ kind: "cabApp", id: cab.placement_id, sku: null }, before] } : { kind: "cabApp", id: cab.placement_id, sku: null });
     armed = null; cabSku = null; cabFit = null; lastHang = null; ghost(null); showGaps(null);
