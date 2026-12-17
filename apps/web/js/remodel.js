@@ -62,7 +62,7 @@ import { hoodCardHtml, wireHoodCard } from "./hoodcard.js";
 import { optionSteps, priceScale } from "./options.js";
 import { SIZE_W, SIZE_H, appliedFilters, clearFilter, detailCount, groupOf as catGroupOf, installCounts, matchesProductQuery, matchingProductSku, parseManwon, scopeAfter, scopeRestore, wonText } from "./filters.js";
 import { startTour, tourSeen } from "./tour.js";
-import { snapPose } from "./snap.js";
+import { snapPose, SNAP_WALL_M } from "./snap.js";
 import { bodiesFrom, body as colBody, moveThrough, wallLines, sweep, floorsFrom, fitsFloor, tucks, penetration } from "./collide.js";
 import { normRect, boxPick, footprint, bodyOf, cornersOf, refuseReason, unitIds, toggle, pivotOf, moveBlocked, turnFootprint, longPress } from "./boxselect.js";
 import { slotPose, DOOR_BACK_M } from "./slot.js";
@@ -965,9 +965,14 @@ export async function customer(pid) {
   const MOUNT_REACH_M = 0.6; // 벽에 붙여 설치하는 제품(월핏·핏 앤 맥스·빌트인)은 더 멀리서도 벽으로 끌려간다 (서버 mount.py와 같은 값)
   const SNAP_MARGIN_M = 0.03; // 가전은 벽에서 뒤 여유 + 이만큼 띄운다 (서버 '벽에 붙이기'와 같은 값)
   const isPurifier = (sku) => prodOf(sku)?.category === "water_purifier";
+  // 맞춤장(하부장·키큰장·가전장 등)도 장처럼 등을 벽에 붙인다 (12-17 지예). 벽에 거는 장·아일랜드·연속 상판은 빼고
+  const CAB_LOOSE = new Set(["decor:cab_island_storage", "decor:cab_counter"]);
+  const floorCab = (sku) => decorOf(sku)?.group === "kitchen" && !decorOf(sku).hang && !CAB_LOOSE.has(sku);
   const snappable = (sku) => (isDecor(sku)
-    ? (decorOf(sku)?.group === "storage" && sku !== "decor:island" && !HOOD_SKUS.has(sku)) || SNAP_MORE.has(sku)
+    ? (decorOf(sku)?.group === "storage" && sku !== "decor:island" && !HOOD_SKUS.has(sku)) || SNAP_MORE.has(sku) || floorCab(sku)
     : !!prodOf(sku) && !tabletop(sku) && !isPurifier(sku) && !hangs(sku));
+  // 빌트인 가전처럼 벽에 붙여 짜는 것은 더 멀리서도 벽으로 끌려간다
+  const snapReach = (sku) => (mountOf(sku) || floorCab(sku) ? MOUNT_REACH_M : null);
   const sideNeed = (sku) => (isDecor(sku) ? 0 : (prodOf(sku)?.clearance_mm?.side || 0) / 1000);
   // 빌트인을 하부장·키큰장 줄 가까이 가져가면 줄에 끼운 자리 (js/slot.js, 서버와 같은 계산). 장은 놓을 때 서버가 칸을 내준다
   const slotAt = (sku, size, xz, skipId = null) => {
@@ -1012,7 +1017,7 @@ export async function customer(pid) {
       .map((q) => ({ xz: q.center_xz, yaw: q.yaw_rad, w: q.size_m[0], d: q.size_m[2], side: sideNeed(q.sku) }));
     const mid = walls.reduce((a, w) => [a[0] + (w.start[0] + w.end[0]) / 2 / walls.length, a[1] + (w.start[1] + w.end[1]) / 2 / walls.length], [0, 0]);
     const back = isDecor(sku) ? 0 : (prodOf(sku)?.clearance_mm?.back || 0) / 1000 + SNAP_MARGIN_M;
-    const r = snapPose({ xz, yaw, w: size[0], d: size[2], side: sideNeed(sku), backOff: back, ...(mountOf(sku) ? { reach: MOUNT_REACH_M } : {}) }, walls, others, mid);
+    const r = snapPose({ xz, yaw, w: size[0], d: size[2], side: sideNeed(sku), backOff: back, ...(snapReach(sku) ? { reach: snapReach(sku) } : {}) }, walls, others, mid);
     const sl2 = r.wall ? slotAt(sku, size, r.xz, skipId) : null; // 벽에 붙고 보니 장 줄 안이면 줄에 맞춘다
     if (sl2) return { xz: sl2.xz, yaw: sl2.yaw, wall: true, slot: true, carve: sl2.carve };
     return r.wall || r.side || r.yaw !== yaw ? r : null;
@@ -2655,8 +2660,10 @@ export async function customer(pid) {
   const DOOR_SHUT = "여기 두면 문을 열 수 없어요";
   const shutsDoor = (pl) => (pl?.reasons || []).some((r) => r.code === "door_blocked" && r.verdict === "no_fit");
   // 맞춤장 놓기: 장을 놓고, 제품 상세에서 고른 가전이 있으면 그 안에 넣는다 (새 장은 공식 권장 안쪽 치수로)
-  const placeCab = async (sku, at) => {
-    const body = { kind: cabKindOf(sku), ...(at ? { center_xz: at.xz, yaw_rad: at.yaw } : {}), ...(cabSku ? { sku: cabSku } : {}) };
+  // asShown: 미리 보기에 보이던 자리 그대로 저장한다 (서버가 다시 벽에 붙이면 3 cm 떠서 본 자리와 달라진다).
+  // 가전을 넣는 장은 서버가 크기를 새로 정하니 서버가 붙인다
+  const placeCab = async (sku, at, asShown = false) => {
+    const body = { kind: cabKindOf(sku), ...(at ? { center_xz: at.xz, yaw_rad: at.yaw } : {}), ...(cabSku ? { sku: cabSku } : {}), ...(at && asShown && !cabSku ? { snap: false } : {}) };
     editSeq++; // 그사이 읽던 옛 상태가 새 장을 지우고 선택을 풀지 않게
     const r = await post(`/api/projects/${pid}/cabinets`, body);
     editSeq++;
@@ -2678,7 +2685,7 @@ export async function customer(pid) {
         await placeCab(sku, h ? { xz: h.xz, yaw: h.yaw } : { xz: p, yaw: yaw0 });
       } else {
         const sn = snapAt(sku, armedSize(sku), p, yaw0);
-        await placeCab(sku, sn ? { xz: sn.xz, yaw: sn.yaw } : { xz: p, yaw: yaw0 });
+        await placeCab(sku, sn ? { xz: sn.xz, yaw: sn.yaw } : { xz: p, yaw: yaw0 }, true);
       }
       return;
     }
@@ -3354,7 +3361,8 @@ export async function customer(pid) {
     const s=catalogDraft?.state();if(!s || s.surface)return null;
     const walls=standingWalls().map(w=>({start:w.start,end:w.end,t:w.thickness_m || .1}));
     const others=project.scene_state.placements.filter(p=>p.size_m).map(p=>({xz:p.center_xz,yaw:p.yaw_rad,w:p.size_m[0],d:p.size_m[2]}));
-    const reach=mountOf(s.sku)?MOUNT_REACH_M:.06; // 벽에 붙여 설치하는 제품은 놓인 제품 끌기처럼 멀리서도 벽으로
+    // PC에서 들고 다닐 때와 같은 거리에서 붙는다 (빌트인·맞춤장은 멀리서도, 장·가전은 20 cm 안). 붙지 않는 가구는 바짝 댈 때만
+    const reach=snapReach(s.sku) ?? (snappable(s.sku)?SNAP_WALL_M:.06);
     const r=snapPose({xz:to,yaw,w:s.size_m[0],d:s.size_m[2],reach},walls,others,to);
     return r.wall || (Math.abs(r.yaw-yaw)<1e-6 && Math.hypot(r.xz[0]-to[0],r.xz[1]-to[1])<=reach+.02) ? {xz:r.xz,yaw:r.yaw} : null;
   };
