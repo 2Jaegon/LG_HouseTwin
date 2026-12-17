@@ -1,0 +1,56 @@
+// 맞춤장 정면도 (지예 12-17): 벽 기준 가로·높이, 뒤집힌 벽의 창 자리, 끌 때 옆 장에 붙기
+import test from 'node:test';
+import assert from 'node:assert/strict';
+globalThis.document ??= { getElementById: () => null, dispatchEvent() {} }; globalThis.window ??= {}; // wallrun.js가 불러올 때 찾는다
+const { elevWall, elevItems, elevOpenings, slideTo, liftTo, elevSvg } = await import('../../apps/web/js/cabelev.js');
+
+// 4 m × 3 m 방. 아래 벽(z=0)은 시작→끝이 +x, 위 벽(z=3)도 +x라 방 안에서 보면 뒤집혀 있다
+const W = (id, s, e) => ({ wall_id: id, start: s, end: e, thickness_m: 0.1, scanned: { height_m: 2.4 } });
+const room = { walls: [W('S', [0, 0], [4, 0]), W('N', [0, 3], [4, 3]), W('Wst', [0, 0], [0, 3]), W('E', [4, 0], [4, 3])],
+  openings: [{ opening_id: 'o1', wall_id: 'N', type: 'window', offset_m: 0.5, width_m: 1, sill_m: 0.9, height_m: 1.2 }] };
+// 위 벽에 등을 댄 장: 정면이 -z (yaw = -90°)
+const cab = (id, x, extra = {}) => ({ placement_id: id, center_xz: [x, 3 - 0.05 - 0.3], yaw_rad: -Math.PI / 2, size_m: [0.6, 0.85, 0.6], cab: { kind: 'drawer' }, ...extra });
+
+test('장이 등을 댄 벽을 찾고, 벽에서 떨어진 장은 없다', () => {
+  assert.equal(elevWall(room, cab('a', 2)).w.wall_id, 'N');
+  assert.equal(elevWall(room, { ...cab('a', 2), center_xz: [2, 1.5] }), null);
+});
+
+test('뒤집힌 벽에서도 창은 방 안에서 본 자리에 그린다 (장과 같은 기준)', () => {
+  const wall = elevWall(room, cab('a', 2));
+  const [win] = elevOpenings(room, wall);
+  const [c] = elevItems(room, [cab('a', 1)], wall); // x=1 m 장 (벽 시작점 기준 0.7~1.3 m)
+  // 창은 x 0.5~1.5 m. 같은 기준이면 장(0.7~1.3)이 창 안쪽에 든다
+  assert.ok(c.s0 >= win.s0 && c.s1 <= win.s1, JSON.stringify({ c, win }));
+  assert.equal(win.y0, 900);
+});
+
+test('끌면 벽 밖으로 못 나가고, 옆 장 끝 30 mm 안이면 딱 붙는다', () => {
+  const me = [{ s0: 1000, s1: 1600 }], other = [{ s0: 2000, s1: 2600 }];
+  assert.equal(slideTo(me, other, 380, 4000), 400); // 오른쪽 끝 1980 → 2000에 붙음
+  assert.equal(slideTo(me, other, 300, 4000), 300);
+  assert.equal(slideTo(me, [], -5000, 4000), -1000);
+  assert.equal(slideTo(me, [], 9000, 4000), 2400);
+});
+
+test('거는 장 높이는 바닥과 벽 높이 안에서 10 mm 단위', () => {
+  assert.equal(liftTo(1450, 700, 123, 2400), 1570);
+  assert.equal(liftTo(1450, 700, 900, 2400), 1700);
+  assert.equal(liftTo(100, 700, -500, 2400), 0);
+});
+
+test('정면도: 고른 장과 같은 세트를 표시하고 장이 아닌 것은 회색', () => {
+  const wall = elevWall(room, cab('a', 2));
+  const items = elevItems(room, [cab('a', 2), cab('b', 2.6), { ...cab('c', 3.3), cab: null, sku: 'F1' }], wall);
+  const svg = elevSvg({ wall, items, ops: elevOpenings(room, wall), sel: 'a', set: ['b'], labels: { a: '서랍장' } });
+  assert.match(svg, /class="el-mod on" data-eid="a"/);
+  assert.match(svg, /class="el-mod pend" data-eid="b"/);
+  assert.match(svg, /class="el-other" data-eid="c"/);
+  assert.match(svg, /el-win/);
+});
+
+test('긴 벽은 세트 둘레만 크게 보여 준다', () => {
+  const wall = elevWall(room, cab('a', 2));
+  const svg = elevSvg({ wall, items: [], ops: [], sel: null, focus: [1000, 2500] });
+  assert.match(svg, /viewBox="880 /);
+});
