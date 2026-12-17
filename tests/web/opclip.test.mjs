@@ -32,6 +32,7 @@ test("복사한 문은 높이·여는 방식·경첩·여는 쪽까지, 문 디�
 test("문 디자인을 안 단 문은 디자인 없이", () => {
   assert.equal(copyOpening(door).design, null);
   assert.equal(copyOpening(door, null).design, null);
+  assert.equal(copyOpening(door, { ...install, operation: "pocket" }).design, null); // 포켓 자리는 그 벽에서 다시 재야 한다
 });
 
 test("붙여넣기 단추에는 무엇을 붙일지 적는다", () => {

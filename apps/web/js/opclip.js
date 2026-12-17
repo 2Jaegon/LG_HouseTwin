@@ -10,7 +10,8 @@ const WIDE_DOOR_M = 3.2, WIDE_WINDOW_M = 2.4;
 
 /** 창·문 하나와 (문이면) 단 문 디자인을 붙여넣을 것으로 */
 export function copyOpening(o, install = null) {
-  const d = install && o.type === "door" ? { door_id: install.door_id, face: install.face, operation: install.operation, open_to: install.open_to ?? null, hinge: install.hinge ?? null } : null;
+  // 포켓형은 벽 속 포켓 자리를 그 벽에서 다시 재야 해서 디자인은 옮기지 않는다 (기본 문으로 들어간다)
+  const d = install && o.type === "door" && install.operation !== "pocket" ? { door_id: install.door_id, face: install.face, operation: install.operation, open_to: install.open_to ?? null, hinge: install.hinge ?? null } : null;
   return { type: o.type === "door" ? "door" : "window", w: MM(o.width_m), h: MM(o.height_m), sill: o.type === "door" ? 0 : MM(o.sill_m || 0),
     style: o.style || null, operation: o.operation || "swing", hinge: o.hinge || null, swing: o.swing || null, design: d };
 }

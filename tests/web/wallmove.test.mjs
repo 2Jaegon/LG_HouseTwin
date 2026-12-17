@@ -284,3 +284,11 @@ test("도면 테두리 밖으로 한 점도: 점 사이로 들어온 홈·끝에
   assert.equal(outlineReach(small, sash, [0, 1]), 0);                       // 예전에 밖으로 민 새시는 더 못 나가고
   assert.equal(Math.round(outlineReach(small, sash, [0, -1]) * 1000), 4500); // 안으로는 돌아온다
 });
+
+test("확장하다 바깥 벽에 온 문을 없앴으면 안내에 적는다 (지예 12-17)", async () => {
+  const { mergedText } = await import("../../apps/web/js/wallmove.js");
+  assert.equal(mergedText({ merged: true, dropped_doors: [] }), "벽을 나란한 벽까지 밀어 하나로 합쳤어요 (발코니 확장). 그 벽의 문·창은 새시로 옮겼어요.");
+  assert.match(mergedText({ merged: true, dropped_doors: ["d1", "d2"] }), /그 벽의 창은 새시로 옮겼어요\. 바깥 벽이 된 자리의 문 2개는 없앴어요/);
+  assert.match(mergedText({ dropped_doors: ["d1"] }), /문 1개는 없앴어요/);
+  assert.equal(mergedText({}), null);
+});

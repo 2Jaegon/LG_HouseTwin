@@ -176,6 +176,42 @@ def test_window_merged_into_the_sash_is_kept_in_the_drawing_log(tmp_path, monkey
         main.app.dependency_overrides.clear()
 
 
+def test_door_dropped_on_the_outer_sash_is_not_written_back_into_the_drawing_log(tmp_path, monkeypatch):
+    # 지예 (12-17): 바깥 테두리에 온 문은 없앤다. 도면을 다시 맞춰도 돌아오지 않게 기록에도 안 남긴다
+    import sys
+    from pathlib import Path
+
+    from core.models import Opening, Room, ScannedDims, Wall
+    sys.path.insert(0, str(Path(__file__).parent))
+    from test_wall_check_api import _plan_home
+
+    monkeypatch.setenv("USE_BLENDER", "0")
+    svc = Service(storage=tmp_path)
+    main.app.dependency_overrides[main.get_service] = lambda: svc
+    from api import gate
+    gate.reset_plan_limits()
+    try:
+        client = TestClient(main.app)
+        pid = _plan_home(client)["project_id"]
+        W = lambda i, a, b: Wall(wall_id=i, start=a, end=b, thickness_m=0.2, scanned=ScannedDims(length_m=1.0, height_m=2.4))  # noqa: E731
+        svc._save_room(pid, Room(source="floorplan_image", walls=[
+            W("w1", (0, 0), (4, 0)), W("w2", (4, 0), (4, 3)), W("w3", (4, 3), (0, 3)), W("w4", (0, 3), (0, 0)),
+            W("w5", (0, 3), (0, 4.5)), W("w6", (4, 3), (4, 4.5)), W("w7", (0, 4.5), (4, 4.5))],
+            openings=[Opening(opening_id="v1", type="window", wall_id="w3", offset_m=1.0, width_m=1.5, height_m=1.2, sill_m=0.9),
+                      Opening(opening_id="d1", type="door", wall_id="w3", offset_m=2.8, width_m=0.9, height_m=2.1)]))
+        monkeypatch.setattr(svc, "wall_outline", lambda *_: [(0, 0), (4, 0), (4, 4.5), (0, 4.5)])  # 이 시험 집의 도면 테두리
+        r = client.post(f"/api/projects/{pid}/walls/w3/move", json={"distance_m": 1.5})
+        assert r.status_code == 200, r.text
+        assert r.json()["merged_into"] == "w7" and r.json()["dropped_doors"] == ["d1"]
+        v = next(o for o in client.get(f"/api/projects/{pid}/room").json()["openings"] if o["opening_id"] == "v1")
+        assert v["wall_id"] == "w7"
+        log = client.get(f"/api/projects/{pid}").json()["floorplan"]["wall_edits"]
+        assert any(kind == "window" and abs(a[1] - 4.5) < 0.01 and abs(b[1] - 4.5) < 0.01 for a, b, kind in log["doors"])
+        assert not any(kind == "door" for a, b, kind in log["doors"])
+    finally:
+        main.app.dependency_overrides.clear()
+
+
 @pytest.fixture
 def home(svc, pid):
     """우리 집 도면(tests/web/fixtures/house-plan.json)과 도면 방 이름으로 미리 만든 영역"""
