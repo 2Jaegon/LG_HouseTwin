@@ -210,3 +210,67 @@ def test_open_living_beside_a_closed_kitchen_keeps_the_fridge_behind_the_kitchen
     assert fridge["placement"]["center_xz"][0] < 3.0
     tv = place(cl, pid, "OLED65C5ENA")
     assert tv["placement"]["center_xz"][0] > 3.0
+
+
+def _open_plan(s, pid):
+    room = s.get_room(pid)
+    room.walls.append(Wall(wall_id="wsplit", start=(5.8, 0.0), end=(5.8, 4.6), thickness_m=0.1,
+                           scanned=ScannedDims(length_m=4.6, height_m=2.4)))
+    room.labels = [RoomLabel(text="발코니", at=(6.8, 2.3)), RoomLabel(text="주방 및 식당", at=(1.2, 1.0)),
+                   RoomLabel(text="거실", at=(4.4, 3.6))]
+    s._save_room(pid, room)
+
+
+def _square(poly):
+    import math
+    return all(min(a % 90, 90 - a % 90) < 0.05 for a in
+               (math.degrees(math.atan2(q[1] - p[1], q[0] - p[0])) for p, q in zip(poly, poly[1:] + poly[:1])
+                if math.dist(p, q) > 1e-6))
+
+
+def test_open_plan_split_line_runs_along_the_walls(c, pid):
+    """이름 자리가 비스듬히 떨어져 있어도 주방·거실 경계는 벽과 나란하다 (12-17 지예: 대각선 경계)"""
+    cl, s = c
+    _open_plan(s, pid)
+    zs = {z["name"]: z for z in cl.post(f"/api/projects/{pid}/zones/from-rooms").json()["zones"]}
+    assert _square(zs["주방 및 식당"]["polygon_m"]) and _square(zs["거실"]["polygon_m"])
+
+
+def test_old_diagonal_auto_zones_are_squared_when_read(c, pid):
+    """예전에 대각선으로 나뉘어 저장된 자동 영역은 영역을 읽을 때 벽과 나란한 경계로 바로잡는다. 손댄 영역은 그대로"""
+    from worker.rooms import bisect_by_spots
+    cl, s = c
+    _open_plan(s, pid)
+    cell = next(r["polygon"] for r in s.rooms(pid)["rooms"] if _inside((1.2, 1.0), r["polygon"]))
+    old_k, old_l = bisect_by_spots(cell, [(1.2, 1.0), (4.4, 3.6)])
+    assert not _square(old_k)
+    s.create_zone(pid, "kitchen", [list(p) for p in old_k], name="주방 및 식당")
+    s.create_zone(pid, "living", [list(p) for p in old_l], name="거실")
+    zs = {z["name"]: z for z in cl.get(f"/api/projects/{pid}/zones").json()}
+    assert _square(zs["주방 및 식당"]["polygon_m"]) and _square(zs["거실"]["polygon_m"])
+    assert _inside((1.2, 1.0), zs["주방 및 식당"]["polygon_m"]) and _inside((4.4, 3.6), zs["거실"]["polygon_m"])
+
+
+def test_old_diagonal_zone_the_user_reshaped_is_left_alone(c, pid):
+    from worker.rooms import bisect_by_spots
+    cl, s = c
+    _open_plan(s, pid)
+    cell = next(r["polygon"] for r in s.rooms(pid)["rooms"] if _inside((1.2, 1.0), r["polygon"]))
+    old_k, _ = bisect_by_spots(cell, [(1.2, 1.0), (4.4, 3.6)])
+    s.create_zone(pid, "kitchen", [list(p) for p in old_k], name="주방 및 식당")
+    s.create_zone(pid, "living", [[3.5, 2.5], [5.7, 2.5], [5.7, 4.5], [3.5, 4.5]], name="거실")  # 거실은 손으로 다시 그림
+    got = {z["name"]: z["polygon_m"] for z in cl.get(f"/api/projects/{pid}/zones").json()}
+    assert not _square(got["주방 및 식당"])
+
+
+def test_thin_slanted_other_zone_is_removed_on_tidy(c, pid):
+    """예전에 대각선 경계 위에 다시 그려 남은 세모 '기타' 띠는 영역·설비 창을 열 때 지운다. 그 위 제품은 남는다"""
+    cl, s = c
+    zone(cl, pid, "kitchen", [[0, 0], [3, 0], [3, 4.6], [0, 4.6]])
+    zone(cl, pid, "living", [[3.4, 0], [5.8, 0], [5.8, 4.6], [3.4, 4.6]])
+    zone(cl, pid, "other", [[3, 0], [3.4, 0], [3, 4.6]], name="기타")
+    zone(cl, pid, "other", [[6.0, 0.5], [7.5, 0.5], [7.5, 2.0], [6.0, 2.0]], name="기타")
+    r = cl.post(f"/api/projects/{pid}/zones/tidy")
+    assert r.status_code == 200 and r.json()["changed"]
+    others = [z for z in cl.get(f"/api/projects/{pid}/zones").json() if z["purpose"] == "other"]
+    assert len(others) == 1 and _inside((6.5, 1.0), others[0]["polygon_m"])  # 넓은 기타는 그대로

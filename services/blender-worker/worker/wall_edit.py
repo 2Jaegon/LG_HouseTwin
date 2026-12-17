@@ -266,6 +266,8 @@ FLOOR_REACH_M = 0.2  # 바닥 테두리·영역 꼭짓점이 벽 가운데 줄�
 OUTLINE_EDGE_M = 0.05  # 벽에서 이만큼 나간 점이 집 테두리 밖이면 그쪽으로는 못 간다 (테두리 위에 놓인 바깥벽)
 OUTLINE_STEP_M = 0.25  # 벽을 따라 이 간격으로 테두리까지 거리를 잰다
 OUTLINE_END_M = 0.01   # 벽 끝에서 이만큼 안쪽 점도 잰다 (끝에서 꺾인 테두리)
+ON_OUTLINE_M = 0.15    # 문 가운데가 테두리(벽 가운데 줄) 변에서 이 안이고 그 변과 나란하면 바깥 벽의 문
+ENTRY_NEAR_M = 3.0     # 도면의 '현관' 글자가 문 가운데에서 이 안이면 현관문
 MIN_WALL_H, MAX_WALL_H = 0.1, 5.0
 MIN_OPENING_H = 0.3
 
@@ -445,6 +447,40 @@ def outline_reach(ring, w: Wall, n) -> float:
         inside = True
         best = min([best] + hits(px, py)[:1])
     return best if inside else away
+
+
+def _on_outline(ring, a, b) -> bool:
+    """문·창 자리 a→b가 집 테두리 위에 있다: 가운데가 테두리 변에서 ON_OUTLINE_M 안이고 그 변과 나란하다"""
+    m, L0 = _mid((a, b)), math.dist(a, b) or 1.0
+    ux, uy = (b[0] - a[0]) / L0, (b[1] - a[1]) / L0
+    for p, q in zip(ring, list(ring[1:]) + [ring[0]]):
+        L = math.dist(p, q)
+        if L < 1e-9:
+            continue
+        ex, ey = (q[0] - p[0]) / L, (q[1] - p[1]) / L
+        if abs(ux * ey - uy * ex) > PARALLEL_SIN:
+            continue
+        t, c = (m[0] - p[0]) * ex + (m[1] - p[1]) * ey, (m[0] - p[0]) * ey - (m[1] - p[1]) * ex
+        if -ON_OUTLINE_M <= t <= L + ON_OUTLINE_M and abs(c) <= ON_OUTLINE_M:
+            return True
+    return False
+
+
+def _outer_doors(room: Room, fixed: Room, ring, walls: set[str]) -> list[str]:
+    """확장한 뒤 벽들(walls) 중 도면 바깥 테두리에 놓인 문. 거기엔 현관 말고 문이 있을 수 없다 (지예 12-17).
+    현관문 = 옮기기 전에도 바깥 테두리에 있던 문. 도면에 '현관' 이름이 있으면 그 글자 가까이 있는 것만 (없으면 어느 문인지 몰라 남긴다)"""
+    named = [x.at for x in room.labels if "현관" in x.text]
+    before = {o.opening_id: o for o in room.openings}
+
+    def entrance(o: Opening) -> bool:
+        o0 = before.get(o.opening_id)
+        if o0 is None or o0.wall_id is None or not any(x.wall_id == o0.wall_id for x in room.walls):
+            return False
+        span = opening_span(room, o0)
+        return _on_outline(ring, *span) and (not named or any(math.dist(_mid(span), q) <= ENTRY_NEAR_M for q in named))
+
+    return [o.opening_id for o in fixed.openings
+            if o.type == "door" and o.wall_id in walls and _on_outline(ring, *opening_span(fixed, o)) and not entrance(o)]
 
 
 def move_wall(room: Room, wall_id: str, distance_m: float, outline=None) -> tuple[Room, dict]:
@@ -633,7 +669,10 @@ def move_wall(room: Room, wall_id: str, distance_m: float, outline=None) -> tupl
         added += more
     # 옮긴 벽 끝이 옆 벽의 문 자리에 닿으면 그 벽 빈자리로 비킨다: 멀어도 지우지 않는다 (지예 12-16: 확장하면 문이 사라졌다)
     fixed = tidy_openings(room.model_copy(update={"walls": keep, "openings": openings, "floor": floor, "floors": floors}), max_shift=math.inf)
-    return fixed, {"moved": wall_id, "delta": [round(delta[0], 3), round(delta[1], 3)], "stretched": stretched,
+    dropped = _outer_doors(room, fixed, ring, {wall_id, *lapped, *([into.wall_id] if into is not None else [])}) if ring else []
+    if dropped:
+        fixed = fixed.model_copy(update={"openings": [o for o in fixed.openings if o.opening_id not in dropped]})
+    return fixed, {"dropped_doors": dropped, "moved": wall_id, "delta": [round(delta[0], 3), round(delta[1], 3)], "stretched": stretched,
                    "removed": list(dict.fromkeys(gone)), "added": added, "merged": merged, "merged_into": into.wall_id if into is not None else None,
                    "absorbed": sorted(lapped)}
 

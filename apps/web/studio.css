@@ -2265,7 +2265,14 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .wm .op-shape { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); box-sizing: border-box; border: 2px solid var(--ink); border-bottom-width: 3px; border-radius: 3px 3px 0 0; background: var(--sheet); }
 .wm .op-shape.win { border-bottom-width: 2px; border-radius: 3px; background: linear-gradient(90deg, transparent calc(50% - 1px), var(--line) calc(50% - 1px), var(--line) calc(50% + 1px), transparent calc(50% + 1px)), #eaf2f7; }
 .wm .op-unit { margin: 6px 0 0; padding: 0; text-align: right; }
-.wm .op-del { width: 100%; min-height: 40px; margin-top: 18px; }
+.wm .op-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; }
+.wm .op-acts > button { min-height: 40px; }
+.wm .op-acts .op-del { width: auto; margin-top: 0; }
+/* 고른 창·문이 어떤 것인지 (지예 12-17): 이름 | 값 두 칸, 값은 길면 줄바꿈 */
+.wm .op-info { display: grid; gap: 4px; margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; background: var(--warm-grey); font-size: 13px; }
+.wm .op-info > div { display: grid; grid-template-columns: 64px 1fr; gap: 8px; align-items: baseline; }
+.wm .op-info dt { color: var(--graphite); font-size: 12px; }
+.wm .op-info dd { margin: 0; color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
 .ws-box { margin: 2px 0 8px; padding: 8px; border-radius: 12px; background: var(--warm-grey); line-height: 0; }
 .ws-svg { width: 100%; height: auto; }
 .ws-svg .ws-floor { stroke: var(--graphite); stroke-width: 1; opacity: .5; }
@@ -2481,4 +2488,33 @@ button[aria-busy="true"]::after { content: ""; display: inline-block; width: .85
 .bot-ex[hidden], #botWelcome[hidden] { display: none !important; }
 @media (max-width: 699px) {
   .studio.app.lib-open .lib { height: 78dvh; max-height: 78dvh; }
+}
+
+/* 맞춤장 고르기 다음: 넣을 제품 고르기 (cabpick.js) */
+.cp-dialog { width: min(520px, calc(100vw - 24px)); max-height: min(640px, calc(100dvh - 24px)); padding: 0; border: 0; border-radius: 16px; background: var(--sheet); color: var(--ink); box-shadow: 0 18px 48px rgba(29, 28, 26, .22); display: none; }
+.cp-dialog[open] { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; }
+.cp-dialog::backdrop { background: rgba(29, 28, 26, .38); }
+.cp-head { padding: 18px 20px 6px; }
+.cp-head h2 { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.35; }
+.cp-head p { margin: 4px 0 0; font-size: 13px; color: var(--graphite); }
+.cp-find { display: block; padding: 8px 20px 10px; }
+.cp-find input { width: 100%; min-height: 40px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--drafting); font: inherit; font-size: 14px; color: var(--ink); }
+.cp-find input:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; background: var(--sheet); }
+.cp-body { overflow-y: auto; overscroll-behavior: contain; padding: 0 12px 8px; border-top: 1px solid var(--line-soft); }
+.cp-list { list-style: none; margin: 0; padding: 0; }
+.cp-row { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 56px; margin: 0; padding: 10px 8px; border: 0; border-bottom: 1px solid var(--line-soft); border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.cp-row:hover { background: var(--drafting); }
+.cp-row:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; border-radius: 8px; }
+.cp-nm { display: grid; gap: 2px; min-width: 0; }
+.cp-nm b { font-size: 14px; font-weight: 600; line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cp-nm small, .cp-sz small { font-size: 12px; color: var(--graphite); }
+.cp-sz { display: grid; gap: 2px; justify-items: end; font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cp-empty { margin: 16px 8px; font-size: 13px; color: var(--graphite); }
+.cp-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 20px 16px; border-top: 1px solid var(--line); }
+.cp-foot button { min-height: 40px; margin: 0; }
+.cab-app-act { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.cab-app-act button { margin: 0; white-space: nowrap; }
+@media (max-width: 560px) {
+  .cp-row { grid-template-columns: 1fr; gap: 4px; }
+  .cp-sz { justify-items: start; }
 }

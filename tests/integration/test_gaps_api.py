@@ -83,3 +83,17 @@ def test_fit_gap_stretches_cabinet_and_keeps_required_clearance(c, pid):
 def test_fit_gap_only_for_furniture(c, pid):
     fr = c.post(f"/api/projects/{pid}/auto-place", json={"sku": FRIDGE}).json()["placement"]
     assert c.post(f"/api/projects/{pid}/placements/{fr['placement_id']}/fit-gap").status_code == 422
+
+
+def test_preview_uses_requested_model_at_the_same_pose_without_saving(c, pid):
+    url = f"/api/projects/{pid}"
+    before = c.get(url).json()["scene_state"]["placements"]
+    pose = {"center_xz": [1.0, 1.0], "yaw_rad": math.pi / 2, "snap": False, "slot": False}
+    for sku, top, side in ((FRIDGE, 9, 4), ("T873MEE111", 20, 50), ("X323MEF", None, None)):
+        for strict in (False, True):
+            response = c.post(f"{url}/pose-check", json={**pose, "sku": sku, "strict": strict})
+            assert response.status_code == 200, response.text
+            gaps = response.json()["gaps"]
+            assert gaps["top"]["need_mm"] == top
+            assert gaps["right"]["need_mm"] == gaps["left"]["need_mm"] == side
+    assert c.get(url).json()["scene_state"]["placements"] == before

@@ -1,0 +1,198 @@
+"""고른 제품에 맞춘 맞춤장: 공식 기준이 없는 모델도 몸체 + LG 설치가이드 여유가 들어가게 장 크기를 잡는다.
+판정은 그대로 (공식 기준이 없으면 '판정 불가'). 장 크기만 제품에 맞춘다."""
+import json
+from pathlib import Path
+
+import pytest
+from core.models import Product
+from recommender.cabinet import interior, normalize
+from recommender.cabinet_fit import size_bay
+from recommender.runs import preset_cfg
+
+ITEMS = json.loads((Path(__file__).resolve().parents[2] / "data/catalog/products.json").read_text(encoding="utf-8"))["products"]
+
+
+def prod(sku, **dims):
+    p = Product.model_validate(next(x for x in ITEMS if x["sku"] == sku))
+    return p.model_copy(update={"product_dims_mm": p.product_dims_mm.model_copy(update=dims)}) if dims else p
+
+
+def inside(cab):
+    return {a: interior(cab)[a] for a in "whd"}
+
+
+def test_fridge_cabinet_takes_the_fridge_width_and_depth():
+    cab = size_bay(normalize(preset_cfg("bay_fridge")), prod("G646GBB031"))  # 914×1860×709, 옆 4·위 9
+    assert inside(cab)["w"] == 922 and inside(cab)["d"] == 709 and inside(cab)["h"] >= 1869
+    assert cab["outer_mm"]["w"] == 958 and cab["outer_mm"]["h"] == 2300  # 높이는 위 수납장을 줄여 맞춘다
+
+
+def test_microwave_cabinet_niche_fits_body_plus_clearance():
+    cab = size_bay(normalize(preset_cfg("bay_oven")), prod("MW23FDI"))  # 476×272×369 + 옆 100·위 200·뒤 100
+    got = inside(cab)
+    assert got["w"] == 676 and got["h"] >= 472 and got["d"] >= 469
+    assert cab["outer_mm"]["d"] == 600  # 키큰장 줄 깊이는 줄이지 않는다
+
+
+def test_dishwasher_cabinet_keeps_counter_height_and_depth():
+    cab = size_bay(normalize(preset_cfg("bay_dishwasher")), prod("DUE6BGE"))  # 598×815×567
+    assert inside(cab)["w"] == 598
+    assert cab["outer_mm"]["h"] == 910 and cab["outer_mm"]["d"] == 600  # 하부장 줄 높이·깊이는 그대로
+
+
+def test_tv_wall_grows_only_when_the_tv_is_bigger():
+    small = size_bay(normalize(preset_cfg("tvwall")), prod("OLED65C5ENA"))
+    assert small["outer_mm"] == normalize(preset_cfg("tvwall"))["outer_mm"]
+    big = size_bay(normalize(preset_cfg("tvwall")), prod("OLED65C5ENA", w=2100, h=1700))
+    assert inside(big)["w"] >= 2100 and inside(big)["h"] >= 1700
+
+
+def test_cooktop_base_is_left_to_the_official_cutout():
+    base = normalize(preset_cfg("bay_cooktop"))
+    sku = next(x["sku"] for x in ITEMS if x["category"] == "cooktop" and x.get("product_dims_mm", {}).get("w"))
+    assert size_bay(base, prod(sku)) == base
+
+
+def test_unknown_body_size_leaves_the_cabinet_alone():
+    base = normalize(preset_cfg("bay_oven"))
+    assert size_bay(base, prod("MW23FDI", w=None)) == base
+
+
+def test_new_cabinet_with_a_ruleless_product_is_sized_to_it(env):
+    c, home, s = env
+    pid = home()
+    r = c.post(f"/api/projects/{pid}/cabinets", json={"kind": "oven_tall", "sku": "MW23FDI", "center_xz": [2.0, 2.0]})
+    assert r.status_code == 200, r.text
+    cab = r.json()["placement"]
+    assert inside(cab["cab"])["w"] == 676
+    pls = c.get(f"/api/projects/{pid}").json()["scene_state"]["placements"]
+    assert any(x.get("in_cab") == cab["placement_id"] and x["sku"] == "MW23FDI" for x in pls)
+
+
+def test_fit_size_preview_matches_the_placed_cabinet(env):
+    c, home, s = env
+    pid = home()
+    size = c.get("/api/cabinet/fit", params={"kind": "fridge", "sku": "G646GBB031"})
+    assert size.status_code == 200, size.text
+    placed = c.post(f"/api/projects/{pid}/cabinets", json={"kind": "fridge", "sku": "G646GBB031", "center_xz": [2.0, 2.0]}).json()["placement"]
+    assert size.json()["outer_mm"] == placed["cab"]["outer_mm"]
+
+
+def test_fit_size_refuses_a_product_that_does_not_go_in_that_cabinet(env):
+    c, _home, _s = env
+    assert c.get("/api/cabinet/fit", params={"kind": "fridge", "sku": "MW23FDI"}).status_code == 422
+
+
+def test_deleting_only_the_cabinet_leaves_the_product_standing(env):
+    c, home, s = env
+    pid = home()
+    cab = c.post(f"/api/projects/{pid}/cabinets", json={"kind": "oven_tall", "sku": "MW23FDI", "center_xz": [2.0, 2.0]}).json()["placement"]
+    app = next(x for x in c.get(f"/api/projects/{pid}").json()["scene_state"]["placements"] if x.get("in_cab") == cab["placement_id"])
+    r = c.delete(f"/api/projects/{pid}/placements/{cab['placement_id']}", params={"keep_inside": True})
+    assert r.status_code == 200, r.text
+    pls = c.get(f"/api/projects/{pid}").json()["scene_state"]["placements"]
+    left = next(x for x in pls if x["placement_id"] == app["placement_id"])
+    assert "in_cab" not in left and not any(x.get("cab") for x in pls)
+
+
+def test_deleting_the_cabinet_without_the_flag_still_takes_its_product(env):
+    c, home, s = env
+    pid = home()
+    cab = c.post(f"/api/projects/{pid}/cabinets", json={"kind": "oven_tall", "sku": "MW23FDI", "center_xz": [2.0, 2.0]}).json()["placement"]
+    c.delete(f"/api/projects/{pid}/placements/{cab['placement_id']}")
+    assert not c.get(f"/api/projects/{pid}").json()["scene_state"]["placements"]
+
+
+def test_emptied_cabinet_keeps_its_size_when_another_product_goes_in(env):
+    c, home, s = env
+    pid = home()
+    cab = c.post(f"/api/projects/{pid}/cabinets", json={"kind": "oven_tall", "sku": "MW23FDI", "center_xz": [2.0, 2.0]}).json()["placement"]
+    cid = cab["placement_id"]
+    c.put(f"/api/projects/{pid}/cabinets/{cid}/appliance", json={"sku": None, "resize": False})
+    c.patch(f"/api/projects/{pid}/cabinets/{cid}", json={"outer_mm": {"w": 720}})
+    r = c.put(f"/api/projects/{pid}/cabinets/{cid}/appliance", json={"sku": "MLJ32ERS", "resize": False})
+    assert r.status_code == 200, r.text
+    now = next(x for x in c.get(f"/api/projects/{pid}").json()["scene_state"]["placements"] if x["placement_id"] == cid)
+    assert now["cab"]["outer_mm"]["w"] == 720
+    r = c.put(f"/api/projects/{pid}/cabinets/{cid}/appliance", json={"sku": "MLJ32ERS", "resize": True})
+    now = next(x for x in c.get(f"/api/projects/{pid}").json()["scene_state"]["placements"] if x["placement_id"] == cid)
+    assert inside(now["cab"])["w"] == 727  # 527 + 옆 100 × 2: '이 제품에 맞추기'를 누르면 그 제품 크기로
+
+
+_spec = __import__("importlib.util").util.spec_from_file_location(
+    "home_utility_fixture", Path(__file__).resolve().parents[1] / "integration/test_home_utility.py")
+_home = __import__("importlib.util").util.module_from_spec(_spec)
+_spec.loader.exec_module(_home)
+env = _home.env
+
+
+def _back(x):
+    import math
+    fx, fz = math.cos(x["yaw_rad"]), math.sin(x["yaw_rad"])  # 장 정면 방향 (service_cabinet._uf)
+    return [round(x["center_xz"][0] - fx * x["size_m"][2] / 2, 3), round(x["center_xz"][1] - fz * x["size_m"][2] / 2, 3)]
+
+
+def test_changing_cabinet_depth_keeps_its_back_on_the_wall(env):
+    c, home, s = env
+    pid = home()
+    cab = c.post(f"/api/projects/{pid}/cabinets", json={"kind": "appliance_tall", "sku": "W2520WZNM", "center_xz": [2.0, 2.0], "yaw_rad": 1.2}).json()["placement"]
+    cid, back = cab["placement_id"], _back(cab)
+    c.put(f"/api/projects/{pid}/cabinets/{cid}/appliance", json={"sku": "SC5GMR80S", "resize": True})
+    now = next(x for x in c.get(f"/api/projects/{pid}").json()["scene_state"]["placements"] if x["placement_id"] == cid)
+    assert now["size_m"][2] < cab["size_m"][2] and _back(now) == back
+    c.patch(f"/api/projects/{pid}/cabinets/{cid}", json={"outer_mm": {"d": 950}})
+    now = next(x for x in c.get(f"/api/projects/{pid}").json()["scene_state"]["placements"] if x["placement_id"] == cid)
+    assert now["size_m"][2] == 0.95 and _back(now) == back
+
+
+# 지예 12-17: 이 모델에 설치 여유 값이 없으면 장 안에 딱 붙어 보였다. 같은 몸체 LG 모델의 공식 여유를 빌려 쓴다
+def test_model_without_clearance_borrows_it_from_the_same_body_model():
+    from recommender.cabinet_fit import borrow_need
+    peers = [prod(x["sku"]) for x in ITEMS if x["category"] == "wash_tower"]
+    need = borrow_need(prod("WL2521EGNR"), peers)  # 700×1890×830, 여유 정보 없음
+    assert need == {"w": 800, "h": 2000, "d": 880}  # W2520WZNM(같은 몸체)의 LG 설치 공간
+
+
+def test_model_with_its_own_clearance_keeps_it():
+    from recommender.cabinet_fit import borrow_need
+    assert borrow_need(prod("W2520WZNM"), []) is None
+
+
+def test_without_a_same_body_model_the_smallest_clearance_of_its_kind_is_used():
+    from recommender.cabinet_fit import borrow_need
+    peers = [prod("W2520WZNM"), prod("WL2521EGNR")]
+    need = borrow_need(prod("WL2521EGNR", w=690), peers)  # 같은 몸체가 없으면 같은 종류에서 가장 작은 여유
+    assert need == {"w": 790, "h": 2000, "d": 880}
+
+
+def test_cabinet_for_a_model_without_clearance_leaves_room_around_it(env):
+    c, home, s = env
+    pid = home()
+    size = c.get("/api/cabinet/fit", params={"kind": "appliance_tall", "sku": "WL2521EGNR"}).json()
+    assert size["inside_mm"] == {"w": 800, "h": 2000, "d": 880}
+
+
+def test_product_sits_off_the_cabinet_back_by_its_back_clearance(env):
+    import math
+    c, home, s = env
+    pid = home()
+    cab = c.post(f"/api/projects/{pid}/cabinets", json={"kind": "appliance_tall", "sku": "WL2521EGNR", "center_xz": [2.0, 2.0], "yaw_rad": 0.0}).json()["placement"]
+    app = next(x for x in c.get(f"/api/projects/{pid}").json()["scene_state"]["placements"] if x.get("in_cab") == cab["placement_id"])
+    inner_back = cab["center_xz"][0] - cab["size_m"][2] / 2 + cab["cab"]["parts"].get("back", 0) / 1000
+    app_back = app["center_xz"][0] - app["size_m"][2] / 2
+    assert math.isclose(app_back - inner_back, 0.05, abs_tol=1e-6)  # 뒤 여유 50 mm (880 - 830)
+
+
+# 지예 12-17: 3D에서 장 끝을 끌어 폭·깊이를 바꾸면 잡지 않은 쪽은 그대로다. 그래서 치수와 함께 새 가운데를 보낸다
+def test_dragging_a_cabinet_end_sends_size_and_center_together(env):
+    c, home, s = env
+    pid = home()
+    cab = c.post(f"/api/projects/{pid}/cabinets", json={"kind": "appliance_tall", "sku": "W2520WZNM", "center_xz": [2.0, 2.0], "yaw_rad": 0.0}).json()["placement"]
+    cid = cab["placement_id"]
+    r = c.patch(f"/api/projects/{pid}/cabinets/{cid}", json={"outer_mm": {"w": 936}, "center_xz": [2.0, 2.05]})
+    assert r.status_code == 200, r.text
+    pls = c.get(f"/api/projects/{pid}").json()["scene_state"]["placements"]
+    now = next(x for x in pls if x["placement_id"] == cid)
+    app = next(x for x in pls if x.get("in_cab") == cid)
+    assert now["cab"]["outer_mm"]["w"] == 936 and now["center_xz"] == [2.0, 2.05]
+    assert abs(app["center_xz"][1] - 2.05) < 1e-6  # 장 안 가전도 장 가운데를 따라간다

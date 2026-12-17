@@ -1570,10 +1570,30 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             k += 1
         clipped = changed
         joined = self._join_others(p, zs, room)
-        changed = clipped or joined
+        thin = self._drop_thin_others(p, {z["zone_id"]: z for z in self.db.list("zone", parent=pid)} if joined else zs)
+        changed = clipped or joined or thin
         if changed:
             self._save_project(p)
-        return {"changed": changed, "clipped": clipped, "joined": joined, "zones": self.list_zones(pid)}
+        return {"changed": changed, "clipped": clipped, "joined": joined, "thinned": thin, "zones": self.list_zones(pid)}
+
+    def _drop_thin_others(self, p: dict, zs: dict) -> bool:
+        """얇은 '기타' 띠를 지운다 (12-17 전에는 대각선 경계 위에 다시 그리면 세모 자투리가 기타로 남았다).
+        그 위에 놓인 제품은 그대로 두고, 놓인 자리를 품은 다른 영역이 있으면 그 영역으로 옮긴다. 저장은 부른 쪽이 한다"""
+        from .kitchen_area import in_poly
+        from .zone_clip import thin
+        gone = [z for z in zs.values() if z.get("purpose") == "other" and z.get("name") == "기타"
+                and len(z.get("polygon_m") or []) >= 3 and thin(z["polygon_m"])]
+        rest = [z for z in zs.values() if z not in gone and len(z.get("polygon_m") or []) >= 3]
+        for z in gone:
+            self.db.delete("zone", z["zone_id"])
+            for x in p["scene_state"]["placements"]:
+                if x.get("zone_id") == z["zone_id"]:
+                    home = next((o for o in rest if x.get("center_xz") and in_poly(tuple(x["center_xz"]), o["polygon_m"])), None)
+                    if home:
+                        x["zone_id"] = home["zone_id"]
+                    else:
+                        x.pop("zone_id", None)
+        return bool(gone)
 
     def _join_others(self, p: dict, zs: dict, room) -> bool:
         """변을 맞대고 이어진 '기타' 영역들을 하나로 (12-16 전에는 가운데에 그리면 둘레가 기타 둘로 잘려 저장됐다).
@@ -1622,7 +1642,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             return []
         from worker.rooms import reading_order, split_by_spots
 
-        from .kitchen_area import in_poly, poly_area
+        from .kitchen_area import poly_area
         labels = self.get_room(pid).labels
         out = []
         for r in [rooms[i] for i in reading_order([r["polygon"] for r in rooms])]:  # 번호가 오른쪽 위부터 이어지게 그 차례로 만든다
@@ -1630,12 +1650,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
                 continue
             # 벽 없이 이어진 칸에 용도가 다른 이름이 여럿이면 (집도면 '주방 및 식당'·'거실') 이름 자리마다 나눈다.
             # 하나로 두면 주방 영역이 없어 하우니가 주방을 못 고른다 (12-15)
-            named, seen = [], set()
-            for lb in labels:
-                k = purposes_of_name(lb.text)
-                if k and k[0] not in seen and in_poly(tuple(lb.at), r["polygon"]):
-                    seen.add(k[0])
-                    named.append((lb.text, k[0], tuple(lb.at)))
+            named = self._name_spots(labels, r["polygon"])
             parts = [(r["name"], (purposes_of_name(r["name"]) or [None])[0], r["polygon"])]
             if len(named) >= 2:
                 cut = split_by_spots(r["polygon"], [x[2] for x in named])
@@ -1649,6 +1664,53 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
                 except Invalid:  # 주방 검사에 걸린 칸은 직접 그리게 둔다
                     continue
         return out
+
+    @staticmethod
+    def _name_spots(labels, poly) -> list[tuple]:
+        """칸 안의 도면 이름 가운데 용도가 서로 다른 것만 (이름, 용도, 자리). 용도가 같으면 앞의 것"""
+        from recommender.areas import purposes_of_name
+
+        from .kitchen_area import in_poly
+        named, seen = [], set()
+        for lb in labels:
+            k = purposes_of_name(lb.text)
+            if k and k[0] not in seen and in_poly(tuple(lb.at), poly):
+                seen.add(k[0])
+                named.append((lb.text, k[0], tuple(lb.at)))
+        return named
+
+    def _square_split_zones(self, pid: str, room, cells: list[dict], zones: list[dict]) -> bool:
+        """12-17 전에 한 칸을 이름 자리의 수직 이등분선으로 나눠 경계가 대각선으로 저장된 자동 영역을 벽과 나란한 경계로 바꾼다.
+        그 칸의 이름 영역이 모두 예전 모양 그대로일 때만 (하나라도 손댔으면 그대로 둔다). 바꾼 게 있으면 True"""
+        import math
+
+        from recommender.fit import zone_walls
+        from worker.rooms import bisect_by_spots, split_by_spots
+
+        same = lambda a, b: len(a) == len(b) and all(math.dist(p, q) < 0.01 for p, q in zip(a, b))  # noqa: E731
+        changed = False
+        for c in cells:
+            named = self._name_spots(room.labels, c["polygon"])
+            if len(named) < 2:
+                continue
+            spots = [x[2] for x in named]
+            old, new = bisect_by_spots(c["polygon"], spots), split_by_spots(c["polygon"], spots)
+            hits = []
+            for (_, kind, _), was, now in zip(named, old, new):
+                z = next((z for z in zones if z.get("purpose") == kind and same(z.get("polygon_m") or [], was)), None)
+                if z is None or len(now) < 3:
+                    break
+                hits.append((z, now))
+            else:
+                for z, now in hits:
+                    if same(z["polygon_m"], now):
+                        continue
+                    zz = Zone(zone_id=z["zone_id"], purpose=z["purpose"], polygon_m=[tuple(map(float, q)) for q in now])
+                    self.db.put("zone", z["zone_id"], {**z, "polygon_m": zz.polygon_m, "wall_ids": [],
+                                                       "auto_wall_ids": [w.wall_id for w in zone_walls(room, zz, self.fit_cfg)]},
+                                parent=pid)
+                    changed = True
+        return changed
 
     def _apply_project_style_to_new_zone(self, pid: str, zid: str) -> None:
         st = self.get_project(pid)["style"]
@@ -1725,7 +1787,10 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
                     self.update_zone(pid, zid, name=name, purpose=(purposes_of_name(name) or ["other"])[0])
             except (Invalid, NotFound):
                 continue
-        return bool(fixes)
+        if fixes:
+            zones = self.db.list("zone", parent=pid)
+        keep = [c for c in cells if not is_nook(c, room.labels)]
+        return self._square_split_zones(pid, room, keep, zones) or bool(fixes)
 
     def get_zone(self, pid: str, zid: str) -> dict:
         z = self.db.get("zone", zid)
@@ -3157,8 +3222,13 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             y["yaw_rad"] = y["yaw_rad"] + turn
             y["wall_id"] = None
 
-    def delete_placement(self, pid: str, placement_id: str) -> dict:
+    def delete_placement(self, pid: str, placement_id: str, keep_inside: bool = False) -> dict:
         room, p = self.get_room(pid), self.get_project(pid)
+        if keep_inside:  # 맞춤장만 지운다: 장과 같이 만든 가전도 장에서 빼서 그 자리에 남긴다
+            for y in p["scene_state"]["placements"]:
+                if y.get("in_cab") == placement_id:
+                    app_out(y)
+                    y.pop("cab_made", None)
         self._drop_placement(p, placement_id)
         self._rejudge_all(room, p)
         self._save_project(p)

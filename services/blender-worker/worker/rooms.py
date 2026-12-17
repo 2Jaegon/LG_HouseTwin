@@ -351,9 +351,59 @@ def area_sides(walls, areas, paint=None, rooms=()):
     return out
 
 
+SPLIT_SNAP_M = 0.5  # 자르는 선을 벽 모서리에 맞출 때 이름 자리에서 이만큼은 떨어뜨린다
+SPLIT_PAD_M = 0.05  # 맞춘 벽 모서리에서 가운데 쪽으로 이만큼 비켜 자른다
+
+
 def split_by_spots(poly, spots) -> list[list]:
-    """벽 없이 이어진 한 칸(주방·거실)을 이름 자리마다 가장 가까운 곳끼리 나눈다. spots[i] 몫이 i번째 조각.
-    두 자리의 수직 이등분선으로 자른다 (오목한 칸도 반평면 자르기는 된다)."""
+    """벽 없이 이어진 한 칸(주방·거실)을 이름 자리마다 나눈다. spots[i] 몫이 i번째 조각.
+    자르는 선은 칸의 벽과 나란하게 긋는다. 예전엔 두 자리의 수직 이등분선이라 경계가 대각선으로 났고,
+    그 위에 반듯한 영역을 그리면 세모 자투리가 '기타'로 남았다 (12-17 지예).
+    이름이 셋 이상이면 자리가 더 퍼진 쪽으로 가장 크게 벌어진 틈에서 둘로 나누기를 되풀이한다 (빈틈·겹침 없게).
+    선 자리는 두 이름 사이의 칸 꼭짓점(벽 모서리)이 있으면 가운데에 가장 가까운 것, 없으면 가운데."""
+    from core.zone_clip import _angle, _turn
+
+    t = _angle([tuple(p) for p in poly])
+    cell, at = _turn([tuple(p) for p in poly], -t), _turn([tuple(p) for p in spots], -t)
+    pieces: list[list] = [[] for _ in spots]
+
+    def half(pts, ax, cut, low):  # ax 좌표가 cut 아래(low) 또는 위 쪽만 남긴다
+        side = (lambda a: a[ax] - cut) if low else (lambda a: cut - a[ax])  # noqa: E731
+        out = []
+        for k, a in enumerate(pts):
+            b = pts[(k + 1) % len(pts)]
+            sa, sb = side(a), side(b)
+            if sa <= 0:
+                out.append(tuple(a))
+            if sa < 0 < sb or sb < 0 < sa:
+                u = sa / (sa - sb)
+                out.append((a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u))
+        return out
+
+    def go(region, idx):
+        if len(idx) == 1 or len(region) < 3:
+            for i in idx:
+                pieces[i] = region
+            return
+        ax = max((0, 1), key=lambda k: max(at[i][k] for i in idx) - min(at[i][k] for i in idx))
+        order = sorted(idx, key=lambda i: at[i][ax])
+        g = max(range(len(order) - 1), key=lambda k: at[order[k + 1]][ax] - at[order[k]][ax])
+        lo, hi = at[order[g]][ax], at[order[g + 1]][ax]
+        mid, room_m = (lo + hi) / 2, min(SPLIT_SNAP_M, (hi - lo) / 4)
+        corners = [p[ax] for p in region if lo + room_m < p[ax] < hi - room_m]
+        cut = min(corners, key=lambda v: abs(v - mid), default=mid)
+        if cut != mid:  # 벽 모서리에서 조금 비켜 자른다: 스캔 벽은 몇 mm씩 어긋나 딱 맞춰 자르면 바늘 같은 꼬리가 남는다
+            cut += math.copysign(min(SPLIT_PAD_M, abs(mid - cut)), mid - cut)
+        go(half(region, ax, cut, True), order[:g + 1])
+        go(half(region, ax, cut, False), order[g + 1:])
+
+    go(cell, list(range(len(spots))))
+    return [_turn(p, t) if p else [] for p in pieces]
+
+
+def bisect_by_spots(poly, spots) -> list[list]:
+    """12-17 전 나누기: 두 이름 자리의 수직 이등분선으로 자른다 (경계가 대각선이 될 수 있다).
+    그때 저장된 자동 영역을 알아보고 바로잡을 때만 쓴다 (Service._square_split_zones)."""
     def half(pts, p, q):  # p 쪽만 남긴다
         n, m = (q[0] - p[0], q[1] - p[1]), ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2)
         side = lambda a: (a[0] - m[0]) * n[0] + (a[1] - m[1]) * n[1]  # noqa: E731
