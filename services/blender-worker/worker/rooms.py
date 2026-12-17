@@ -157,6 +157,25 @@ def find_rooms(walls, tol: float = TOL):
 NEAR_ROOM_M = 1.0  # 어느 칸에도 안 닿은 벽(닫히지 않은 덕트 상자 등)은 이 거리 안 가장 가까운 방 벽지로 칠한다
 
 
+FILL_M = 0.3  # 벽 면 끝·사이에 이만큼 안 되는 안 칠한 틈은 옆 구간 벽지로 잇는다 (옮긴 벽·스캔 벽 끝)
+
+
+def _fill(segs, length):
+    """한 면의 [[t0, t1, id]] 구간 사이·양 끝의 짧은 틈(FILL_M 이하)을 옆 구간으로 메운다"""
+    out = [list(g) for g in segs]
+    if not out or length <= 0:
+        return out
+    gap = FILL_M / length
+    if out[0][0] <= gap:
+        out[0][0] = 0.0
+    if 1 - out[-1][1] <= gap:
+        out[-1][1] = 1.0
+    for a, b in zip(out, out[1:]):
+        if 0 < b[0] - a[1] <= gap:
+            a[1] = b[0] = round((a[1] + b[0]) / 2, 4)
+    return _merge(out)
+
+
 def _dist_to(p, poly) -> float:
     if _inside(p, poly):
         return 0.0
@@ -211,7 +230,7 @@ def paint_sides(cells, sides, walls, keep) -> dict:
                 d, rid = min((_dist_to(p, r["polygon"]), r["room_id"]) for r in rooms)
                 if d <= NEAR_ROOM_M:
                     got[side] = [[0.0, 1.0, rid]]
-        out[w.wall_id] = got
+        out[w.wall_id] = {k: _fill(v, math.dist(w.start, w.end)) for k, v in got.items()}
     return out
 
 
@@ -294,6 +313,18 @@ def auto_zone_fixes(zones, cells, labels, nooks=(), balcony_ids=()):
 AREA_STEP_M = 0.05  # 영역 경계를 이 간격으로 찾는다
 
 
+def _nearest_on(p, poly):
+    """poly 테두리에서 p에 가장 가까운 점"""
+    best = None
+    for a, b in zip(poly, poly[1:] + poly[:1]):
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        t = max(0.0, min(1.0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / ((dx * dx + dy * dy) or 1)))
+        q = (a[0] + t * dx, a[1] + t * dy)
+        if best is None or math.dist(p, q) < math.dist(p, best):
+            best = q
+    return best
+
+
 def _just_inside(p, poly, step=0.15):
     """p에서 가장 가까운 poly 테두리 점을 지나 poly 안쪽으로 step 들어간 점 (못 찾으면 None)"""
     best = None
@@ -330,6 +361,19 @@ def area_sides(walls, areas, paint=None, rooms=()):
         q = _just_inside(p, shape[rid]) if rid in shape else None
         return zone_at(q) if q else None
 
+    def near(w, k, p):  # 영역이 벽 면까지 안 닿았다 (스캔 벽, 벽만 고친 영역): 이쪽 면 앞 NEAR_ROOM_M 안 가장 가까운 영역
+        dx, dy = w.end[0] - w.start[0], w.end[1] - w.start[1]
+        L = math.hypot(dx, dy) or 1
+        nx, ny = -k * dy / L, k * dx / L
+        best = None
+        for a in areas:
+            q = _nearest_on(p, a["polygon"])
+            d = math.dist(p, q)
+            # 벽 건너편 영역은 안 된다: 가장 가까운 점이 벽 가운데 줄보다 이쪽에 있어야
+            if d <= NEAR_ROOM_M and (q[0] - w.start[0]) * nx + (q[1] - w.start[1]) * ny > 0.02 and (best is None or d < best[0]):
+                best = (d, a["id"])
+        return best[1] if best else None
+
     out = {}
     for w in walls:
         dx, dy = w.end[0] - w.start[0], w.end[1] - w.start[1]
@@ -343,10 +387,10 @@ def area_sides(walls, areas, paint=None, rooms=()):
                 t0, t1 = i / n, (i + 1) / n
                 m = (t0 + t1) / 2
                 p = (w.start[0] + dx * m - k * dy / L * off, w.start[1] + dy * m + k * dx / L * off)
-                z = zone_at(p) or borrowed(w, side, m, p)
+                z = zone_at(p) or borrowed(w, side, m, p) or near(w, k, p)
                 if z:
                     segs.append([t0, t1, z])
-            s[side] = [[round(a, 4), round(b, 4), z] for a, b, z in _merge(segs)]
+            s[side] = _fill(_merge(segs), L)
         out[w.wall_id] = s
     return out
 
@@ -552,4 +596,44 @@ def bath_sinks(sinks, rooms, zones, things) -> set[str]:
         bath = near(BATH_FIXTURES)
         if bath <= BATH_NEAR_M and bath < near(KITCHEN_THINGS):
             out.add(sid)
+    return out
+
+
+def _samples(poly, n=400):
+    """poly 안에 고르게 찍은 점 (넓이에 맞춰 많아야 n개쯤)"""
+    xs, ys = [p[0] for p in poly], [p[1] for p in poly]
+    step = max(0.05, math.sqrt(max(abs(_area([tuple(p) for p in poly])), 1e-6) / n))
+    out, y = [], min(ys) + step / 2
+    while y < max(ys):
+        x = min(xs) + step / 2
+        while x < max(xs):
+            if _inside((x, y), poly):
+                out.append((x, y))
+            x += step
+        y += step
+    return out
+
+
+CARRY_SHARE = 0.3  # 새 칸 넓이의 이만큼 넘게 칠한 옛 칸이 차지하고 있었으면 그 칸 것을 이어받는다
+
+
+def carry_rooms(painted: dict, old, new) -> dict:
+    """방마다 칠한 것 {방 id: 값}을 벽을 고친 뒤의 칸(find_rooms)으로 옮긴다. 방 id는 두른 벽 id로 만들어서
+    벽을 옮기거나 헐거나 새로 그리면 바뀐다. 없어진 옛 칸 것은 새 칸 넓이 대부분을 차지하던 칸 것을 따른다 (넓힌 방·합친 방·나눈 방).
+    옛 칸 id가 아닌 열쇠(영역 id)와 그대로 남은 방은 건드리지 않는다."""
+    old_ids, new_ids = {c["room_id"] for c in old}, {c["room_id"] for c in new}
+    out = {k: v for k, v in painted.items() if k not in old_ids or k in new_ids}
+    gone = [c for c in old if c["room_id"] in painted and c["room_id"] not in new_ids]
+    for c in new:
+        if not gone or c["room_id"] in out:
+            continue
+        pts, votes = _samples(c["polygon"]), {}
+        for p in pts:
+            hit = [o for o in gone if _inside(p, o["polygon"])]
+            if hit:
+                k = min(hit, key=lambda o: o["area_m2"])["room_id"]
+                votes[k] = votes.get(k, 0) + 1
+        best = max(votes, key=votes.get, default=None)
+        if best and votes[best] >= CARRY_SHARE * len(pts):
+            out[c["room_id"]] = painted[best]
     return out

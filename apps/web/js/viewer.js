@@ -49,7 +49,7 @@ import { coveredSkip, quietSkip } from "./framegate.js";
 import { createEdgePan, perspectiveWorldPerPixel } from "./edgepan.js";
 import { createVisibleFloorOrigin } from "./previeworigin.js";
 import { longPress } from "./boxselect.js";
-import { dressRoom, furnish, shadowShell, cutWalls, wallUnderRay, wallPieces, piecesGeometry, outlineGeometry, furnitureTemplate, fitFurniture, fitDoor, tintFurniture, glassLook, WIDE_DOOR_M, WIDE_WINDOW_M } from "./room3d.js";
+import { builtWallLook, finishMaterial, dressRoom, furnish, shadowShell, cutWalls, wallUnderRay, wallPieces, piecesGeometry, outlineGeometry, furnitureTemplate, fitFurniture, fitDoor, tintFurniture, glassLook, WIDE_DOOR_M, WIDE_WINDOW_M } from "./room3d.js";
 
 // 가구 모델·무늬를 받는 중인지 (3D를 다 그렸는지 알릴 때 쓴다)
 let assetsLoading = false;
@@ -1279,6 +1279,8 @@ export function makeViewer(el, handlers = {}) {
         }
       });
       if (tmpl.decor && !preview) tintFurniture(m, p.sku.slice(p.sku.indexOf(":") + 1), p.hex, p.part_colors, p.top_hex); // 고른 가구 색 (부위별)
+      const wallLook = p.sku === WALL_SKU && !preview ? builtWallLook(finishSet, p) : null; // 세운 벽도 방·집 벽지 (지예 12-17)
+      if (wallLook) m.traverse((o) => { if (o.isMesh && o.name === "wall") { o.material.dispose(); o.material = finishMaterial(wallLook.finish, wallLook.tone, w, h); } });
       if (!preview) bindRig(m, p, g);
       // 스펙보다 깊은 모델(env_m.front, 서버 model_datum.env_m): 가운데가 원점이라 그대로면 등이 벽 속으로 들어간다. 등을 본체 등에 맞춘다
       if (!tmpl.decor && p.env_m?.front) m.position.z += p.env_m.front / 2;
@@ -2194,6 +2196,7 @@ export function makeViewer(el, handlers = {}) {
   const loader = new GLTFLoader();
   let sceneLoadGeneration = 0;
   let finishSet = {};
+  const wallLookKey = (p) => { const l = p.sku === WALL_SKU && builtWallLook(finishSet, p); return l ? `${l.finish.id}|${l.tone}` : ""; }; // 세운 벽 벽지가 바뀌면 다시 만든다
   const api = {
     setBottomInset(px) { const v = Math.max(0, Math.round(px || 0)); if (v === insetB) return; insetB = v; applyInset(); },
     load(url) {
@@ -2286,7 +2289,7 @@ export function makeViewer(el, handlers = {}) {
         const selected = p.placement_id === selectedId;
         // 자리·방향은 열쇠에 넣지 않는다: 옮기거나 돌리기만 했으면 새로 만들지 않고 그 자리로 옮긴다 (방향키·R이 바로 보이게)
         const key = JSON.stringify([p.placement_id, p.sku, p.size_m, p.verdict, p.hex, p.part_colors, p.top_hex, selected, templates.has(modelKey(p)), p.cab || 0,
-          p.slot ? [p.slot, templates.has(`decor:${p.slot.look}`)] : 0, builtWallHoles(p, list)]);
+          p.slot ? [p.slot, templates.has(`decor:${p.slot.look}`)] : 0, builtWallHoles(p, list), wallLookKey(p)]);
         const old = keep.get(key);
         if (old) { keep.delete(key); next.push(old); if (placeBox(old, p)) moved = true; continue; }
         const g = productBox(p, { selected });
@@ -3152,7 +3155,7 @@ export function makeViewer(el, handlers = {}) {
     },
     /** 스캔 가구 종류 (3D 파일에 종류가 없을 때 씀). load 전에 부른다 */
     /** 3D에 입힐 실제 벽지·바닥재 { wall?, floor? }. 다음 load부터 반영 */
-    setFinishes(f) { finishSet = f || {}; },
+    setFinishes(f) { finishSet = f || {}; if (last.list.length) api.setPlacements(last.list, last.selectedId); }, // 세운 벽 벽지도 다시
     setObjects(objects, colors, partColors, looks) { objectCats = Object.fromEntries((objects || []).map((o) => [o.object_id, o.category])); objectColors = colors || {}; objectPartColors = partColors || {}; objectLooks = looks || {}; },
     /** 화면에 그린 것 세기 (E2E 확인용) */
     stats() {

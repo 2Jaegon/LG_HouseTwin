@@ -35,6 +35,7 @@ from .hauni_intent import KITCHEN_SLOT_CATS, read_request
 from .kitchen_context import planning_context, recommend_appliances
 from .service_area import FRONT_M, _seg_box_dist
 from .service_kitchen import CAT_SLOT, SLOTS
+from .service_walls import unpaint_built_walls
 
 KEY = "hauni_design"
 TAGS = ROOT / "data" / "references" / "style_tags.json"
@@ -433,6 +434,7 @@ class DesignMixin:
             if kind == "wall":
                 st.pop("wall_colors", None)
                 st.pop("room_finishes", None)
+                unpaint_built_walls(st)
             else:
                 st.pop("room_floors", None)
         return q, notes
@@ -764,6 +766,7 @@ class DesignMixin:
                 if kind == "wall":
                     ss.pop("wall_colors", None)
                     ss.pop("room_finishes", None)
+                    unpaint_built_walls(ss)
                 else:
                     ss.pop("room_floors", None)
             return True

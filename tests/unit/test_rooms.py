@@ -263,3 +263,25 @@ def test_auto_zone_fixes_for_houses_made_before():
              {"zone_id": "z5", "name": "방", "polygon_m": [[0, 0], [1, 0], [1, 1], [0, 1]]}]  # 칸과 모양이 다르면 그대로
     got = auto_zone_fixes(zones, [closet, bal, big], labels, nooks={"c"}, balcony_ids={"b"})
     assert got == [("z1", None), ("z2", "발코니"), ("z3", "거실")]
+
+
+def test_zone_drawn_short_of_the_walls_still_paints_them():
+    """스캔 벽처럼 영역 테두리가 벽 면까지 안 닿아도 1 m 안이면 그 영역 벽지 (지예 12-17: 스캔·고친 벽은 벽지가 안 바뀜)"""
+    from worker.rooms import area_sides
+    sides = area_sides(walls(*BOX), [{"id": "z", "polygon": [[0.3, 0.3], [7.7, 0.3], [7.7, 4.7], [0.3, 4.7]]}])
+    for w in ("w1", "w2", "w3", "w4"):
+        assert sides[w] == {"left": [[0, 1, "z"]], "right": []}, w
+
+
+def test_near_zone_does_not_reach_through_the_wall():
+    """칸막이 건너편 영역은 가까워도 이쪽 면을 칠하지 않는다"""
+    from worker.rooms import area_sides
+    sides = area_sides(walls(*BOX, ((3, 0), (3, 5))), [{"id": "zk", "polygon": [[0, 0], [3, 0], [3, 5], [0, 5]]}])
+    assert sides["w5"] == {"left": [[0, 1, "zk"]], "right": []}
+
+
+def test_short_unpainted_ends_of_a_face_take_the_next_piece():
+    """벽 끝 몇 cm만 영역 밖이면 이어 칠한다 (옮긴 벽·스캔 벽 끝이 집 전체 색으로 남았다)"""
+    from worker.rooms import area_sides
+    sides = area_sides(walls(((-0.2, 0), (8, 0))), [{"id": "z", "polygon": [[0, 0], [8, 0], [8, 5], [0, 5]]}])
+    assert sides["w1"]["left"] == [[0, 1, "z"]]
