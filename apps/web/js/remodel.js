@@ -771,7 +771,8 @@ export async function customer(pid) {
         const same = hit.id === (hit.type === "placement" ? selPl : selObj), key = partHit(hit);
         if (key || !same) colourPart = key;
       }
-      if (hit?.type === "placement" && hit.id === selPl && !(event?.ctrlKey || event?.metaKey || event?.shiftKey)) { // 고른 장을 한 번 더 누르면 그 안 가전을 고른다 (장 앞판에 가려도, 지예 12-17)
+      if (hit?.type === "placement" && (hit.id === selPl || (multi.size >= 2 && multi.has(hit.id))) && !(event?.ctrlKey || event?.metaKey || event?.shiftKey)) {
+        // 고른 장(세트)을 한 번 더 누르면 그 안 가전을 고른다. 식기세척기처럼 장 앞판에 가려도 (지예 12-17)
         const inside = project.scene_state.placements.find((q) => q.in_cab === hit.id);
         if (inside) hit = { ...hit, id: inside.placement_id };
       }
@@ -3936,7 +3937,8 @@ export async function customer(pid) {
     const x = project.scene_state.placements.find((q) => q.placement_id === base.id);
     if (!x) return;
     if (x.cab) { // 맞춤장: 외경을 바꾸고, 잡지 않은 끝이 그대로 있게 가운데도 같이
-      remember({ kind: "cabPatch", id: base.id, body: { outer_mm: { ...x.cab.outer_mm }, center_xz: [...base.xz] } });
+      remember(groupOf(base.id) ? { kind: "multi", steps: [{ kind: "cabPatch", id: base.id, body: { outer_mm: { ...x.cab.outer_mm }, center_xz: [...base.xz] } }, ...cabSnap(setMates([base.id]).filter((i) => i !== base.id)).steps] }
+        : { kind: "cabPatch", id: base.id, body: { outer_mm: { ...x.cab.outer_mm }, center_xz: [...base.xz] } }); // 세트면 비켜 선 옆 장도 되돌린다
       await api(`/api/projects/${pid}/cabinets/${base.id}`, { method: "PATCH", body: JSON.stringify({ outer_mm: { [axis]: Math.round(r.w * 1000) }, center_xz: r.xz }) });
       await refresh(true);
       return;
@@ -4976,7 +4978,20 @@ export async function customer(pid) {
     return { category: q && prodOf(q.sku)?.category, report: (q?.in_cab && doorReports.get(q.in_cab)) || null,
       rigReport: inspectSelectedRig(q), generic: !!(q && f2Of(q.sku)) };
   };
-  const doorRowHtml = (id) => (!viewer.planOnly && id ? doorPanelHtml({ ...doorCtx(id), doors: viewer.doorsOf(id) }) : "");
+  // 3D 모델이 아직 안 왔으면 문 자료가 없어 '준비 중'만 뜬다: 모델이 오면 판을 다시 그려 문 열기 단추를 보인다 (지예 12-17: 붙인 식기세척기에 단추 없음)
+  const doorWait = new Set();
+  const doorRowHtml = (id) => {
+    if (viewer.planOnly || !id) return "";
+    const doors = viewer.doorsOf(id), q = plOf(id);
+    if (!doors && q && !doorWait.has(id)) {
+      doorWait.add(id);
+      modelReady(q.sku).then(() => setTimeout(() => {
+        doorWait.delete(id);
+        if (viewer.doorsOf(id) && (selPl === id || (q.in_cab && selPl === q.in_cab))) renderInspector();
+      }, 300));
+    }
+    return doorPanelHtml({ ...doorCtx(id), doors });
+  };
   const wireDoorRow = (box, id) => wireDoorPanel(box, id, viewer, { ...doorCtx(id), after: renderAct });
   const renderCabPanel = (box, x) => {
     if (elevBusy && box.querySelector(".cab-elev")) return; // 정면도에서 끄는 중에는 다시 그리지 않는다 (끊김)
