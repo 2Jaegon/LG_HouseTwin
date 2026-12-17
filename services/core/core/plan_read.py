@@ -180,7 +180,13 @@ REVIEW = """두 번째 그림은 방금 이 도면에서 옮겨 적은 결과를
 - 도면에는 있는데 빠진 벽(비스듬한 벽, 밖으로 튀어나온 부분 포함), 창, 문을 더한다. 바깥벽에 난 창은 하나도 빠뜨리지 않는다.
 - 도면에 없는데 적힌 것은 뺀다. 위치나 길이가 눈에 띄게 다른 것은 고친다.
 - 맞는 것은 좌표를 그대로 둔다. 좌표 원점과 크기 기준(scale_from)은 바꾸지 않는다.
-- 벽을 더하거나 빼면 문과 창의 wall 번호를 새 목록 순서에 맞게 다시 매긴다."""
+- 벽을 더하거나 빼면 문과 창의 wall 번호를 새 목록 순서에 맞게 다시 매긴다.
+- 보라색 윤곽은 붙박이장 외곽, 초록색 선은 그 장의 문 전면선, 갈색 십자는 윤곽 없이 읽힌 글자 위치다(b1, b2...).
+  원본의 붙박이장 실제 윤곽·전면선과 하나씩 대조한다. 글자 위치를 외곽으로 삼지 않는다.
+- 장과 벽은 반드시 같은 원점·축척이다. 장 뒤쪽이 벽 중심선이 아닌 실내면에 닿는지, 벽 안을 침범하지 않는지 확인한다.
+  도면에 연결된 치수가 있으면 그 치수선 양 끝과 장 외곽을 함께 대조한다. 맞추기 위한 임의 평행이동은 하지 않는다.
+- 붙박이장 글자만 있거나 모순을 고칠 근거가 부족하면 label·anchor_mm은 남기고 outline_mm·frontline_mm을 비워 확인 필요로 남긴다.
+  없는 장·문짝·높이를 만들거나 일반 수납장·드레스룸을 붙박이장으로 바꾸지 않는다."""
 SKETCH_PX = 1000
 SKETCH_COLORS = {"door": (230, 126, 34), "window": (41, 128, 185), "sliding_door": (41, 128, 185), "balcony_window": (41, 128, 185)}
 
@@ -209,6 +215,24 @@ def plan_sketch(plan: PlanRead) -> bytes:
         ux, uy = (w.x2 - w.x1) / L, (w.y2 - w.y1) / L
         a, b = o.offset_mm, o.offset_mm + o.width_mm
         d.line([px(w.x1 + ux * a, w.y1 + uy * a), px(w.x1 + ux * b, w.y1 + uy * b)], fill=SKETCH_COLORS[o.type], width=11)
+    from worker.plan_builtins import is_builtin_label
+
+    for i, c in enumerate(plan.builtins, 1):
+        if not is_builtin_label(c.label):
+            continue
+        outline = c.outline_mm if all(math.isfinite(v) for p in c.outline_mm for v in p) else []
+        front = c.frontline_mm if all(math.isfinite(v) for p in c.frontline_mm for v in p) else []
+        if len(outline) >= 3:
+            d.line([px(*p) for p in outline + outline[:1]], fill=(125, 60, 152), width=3)
+        if len(front) == 2:
+            d.line([px(*p) for p in front], fill=(0, 128, 90), width=6)
+        at = c.anchor_mm or (outline[0] if outline else None)
+        if at is not None and all(math.isfinite(v) for v in at):
+            x, y = px(*at)
+            if not outline and not front:
+                d.line([(x - 7, y), (x + 7, y)], fill=(160, 110, 0), width=3)
+                d.line([(x, y - 7), (x, y + 7)], fill=(160, 110, 0), width=3)
+            d.text((x + 9, y + 3), f"b{i}" + (" ?" if not outline else ""), fill=(160, 110, 0))
     for i, w in enumerate(plan.walls):
         cx, cy = px((w.x1 + w.x2) / 2, (w.y1 + w.y2) / 2)
         d.rectangle([cx - 11, cy - 8, cx + 11, cy + 8], fill="white")
