@@ -210,6 +210,18 @@ def room_from_plan(plan: PlanRead) -> Room:
     else:
         walls = [_straighten(w) for w in plan.walls]
         walls, plan_openings, fixed_x, fixed_y = _fit_dims(plan, walls)
+        if plan.dims:
+            # 전체 이미지 AI 좌표도 벽과 같은 원점이다. 벽만 치수에 맞춰 이동하면 장이 옛 원점에 남는다.
+            # 장 외곽은 벽 눈금으로 스냅하지 않고 같은 선형 환산만 한다 (벽 중심선에 붙이면 몸체가 벽을 침범함).
+            kx, ky, _ = plan_knots(plan.dims)
+            fx, fy = fit_axis(kx, snap=False), fit_axis(ky, snap=False)
+            point = lambda p: (fx(p[0]), fy(p[1]))
+            plan = plan.model_copy(update={
+                "builtins": [c.model_copy(update={"outline_mm": [point(p) for p in c.outline_mm],
+                    "frontline_mm": [point(p) for p in c.frontline_mm],
+                    "anchor_mm": point(c.anchor_mm) if c.anchor_mm else None}) for c in plan.builtins],
+                "spaces": [s.model_copy(update={"x_mm": fx(s.x_mm), "y_mm": fy(s.y_mm)}) for s in plan.spaces],
+                "symbols": [s.model_copy(update={"x1": fx(s.x1), "x2": fx(s.x2), "y1": fy(s.y1), "y2": fy(s.y2)}) for s in plan.symbols]})
         sx = _snap([v for w in walls for v in (w.x1, w.x2)], fixed_x)
         sy = _snap([v for w in walls for v in (w.y1, w.y2)], fixed_y)
         walls = [w.model_copy(update={"x1": sx[w.x1], "x2": sx[w.x2], "y1": sy[w.y1], "y2": sy[w.y2]}) for w in walls]
@@ -278,7 +290,7 @@ def room_from_plan(plan: PlanRead) -> Room:
     room = apply_spaces(room, spaces, x0, y0)
     # 붙박이장 칸 이름은 '붙박이장'. 거기 적힌 다른 이름은 칸을 잘못 읽은 것 (집도면: 침실 옆 서랍장 띠를 '발코니'로).
     # 이름이 있어야 계단실 옆 이름 없는 칸(공용 로비)으로 빠지지 않는다
-    if boxes["closet"]:
+    if boxes["closet"] and room.objects:
         cells, _ = find_rooms(room.walls)
         shut = {}
         for b in boxes["closet"]:
