@@ -222,5 +222,8 @@ def test_cabinet_beside_lines_up_and_joins_one_set(env):
     f = (1.0, 0.0)  # yaw 0: 정면이 +x, 뒷면은 그 반대쪽
     back = lambda x: (x["center_xz"][0] * f[0] + x["center_xz"][1] * f[1]) - x["size_m"][2] / 2
     assert abs(back(dr) - back(fr)) < 1e-6
+    assert dr["cab"]["outer_mm"]["d"] == fr["cab"]["outer_mm"]["d"]  # 붙인 장은 깊이(앞면)도 맞춘다 (지예 12-17)
+    wall = c.post(f"/api/projects/{pid}/cabinets/{fid}/beside", json={"kind": "wall", "side": -1}).json()["placement"]
+    assert wall["cab"]["outer_mm"]["d"] < fr["cab"]["outer_mm"]["d"]  # 상부장은 원래 얕은 장이라 깊이는 그대로, 뒷면만 맞춘다
     groups = c.get(f"/api/projects/{pid}").json()["scene_state"]["groups"]
-    assert len(groups) == 1 and set(groups[0]["ids"]) == {fid, tall["placement_id"], dr["placement_id"]}
+    assert len(groups) == 1 and set(groups[0]["ids"]) == {fid, tall["placement_id"], dr["placement_id"], wall["placement_id"]}

@@ -194,6 +194,10 @@ function verdictHtml(chk, kind) {
   </section>`;
 }
 
+// 판정 카드를 접고 펴는 칸으로: 머리줄만 summary로 (지예 12-17: 적합이면 접어 두고 제품 탭 맨 밑에)
+const foldVerdict = (html, open) => html.replace(/^<section class="cab-verdict/, `<details${open ? " open" : ""} class="cab-verdict cab-fold`)
+  .replace(/<header>([\s\S]*?)<\/header>/, "<summary><header>$1</header></summary>").replace(/<\/section>\s*$/, "</details>");
+
 function doorHtml(r) {
   if (!r) return "";
   if (r.rigSweep) return ""; // 같은 장의 실제 모델 검사 카드를 문 패널에서 보여 준다
@@ -253,7 +257,7 @@ export function cabPanelHtml({ x, app, product, kind, finishes, candidates = [],
     <div class="cab-head"><div><span class="cab-kicker">맞춤장</span><h2 class="insp-name">${esc(kind?.label || KIND_LABEL[c.kind])}</h2></div>
       <button class="ghost small insp-close" id="inspClose" aria-label="선택 풀기">닫기</button></div>
     ${paneTabs("맞춤장 편집", tabs, on)}
-    ${pg("product", `${appRow}${picker}${x.cab_check ? verdictHtml(x.cab_check, c.kind) : ""}${doorHtml(report)}`)}
+    ${pg("product", `${appRow}${picker}${doorHtml(report)}${x.cab_check ? foldVerdict(verdictHtml(x.cab_check, c.kind), x.cab_check.verdict !== "fit") : ""}`)}
     ${pg("size", sizePage)}
     ${pg("finish", `${fin}${many}`)}
     ${pg("set", setPage)}
