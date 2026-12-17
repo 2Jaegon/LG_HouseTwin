@@ -24,10 +24,17 @@ test('기존 장으로 바꿀 때 설계 치수를 실측값으로 채우지 않
   assert.deepEqual(seen, [{mode:'existing', measured_mm:{w:null,h:null,d:null}}]);
 });
 
-test('새 장에서 안쪽을 재 넣으면 기존 장 실측으로 바뀐다', () => {
+test('장 안쪽 셋은 한 번에 보낸다 (칸마다 보내면 느린 서버에서 앞 값이 덮이거나 다시 그려져 지워짐)', () => {
   const seen = [];
-  const input = {value:'940', hasAttribute:(a)=>a==='data-mw', addEventListener:(_, fn)=>fn()};
-  const box = {querySelector:()=>null, querySelectorAll:(sel)=> sel==='[data-mw],[data-mh],[data-md]' ? [input] : []};
+  const vals = {mw:'940', mh:'1910', md:''};
+  const inp = (k) => ({value:vals[k]});
+  const form = {addEventListener:(ev, fn)=>{ if (ev==='submit') fn({preventDefault(){}}); }, querySelector:(sel)=>inp(sel.slice(6,8))};
+  const box = {querySelector:(sel)=> sel==='.cab-measure' ? form : null, querySelectorAll:()=>[]};
   kitchen.wireCabPanel(box, cab(), {close(){}, patch:(b)=>seen.push(b), appliance(){}, appSku:()=>null, finish(){}, also(){}});
-  assert.deepEqual(seen, [{mode:'existing', measured_mm:{w:940}}]);
+  assert.deepEqual(seen, [{mode:'existing', measured_mm:{w:940, h:1910, d:null}}]);
+});
+
+test('장 안쪽 실측 칸은 넣기 단추가 있는 한 묶음', () => {
+  const html = panel(cab());
+  assert.match(html, /<form class="cab-measure"[\s\S]*data-mw[\s\S]*data-md[\s\S]*type="submit"[\s\S]*<\/form>/);
 });

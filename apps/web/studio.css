@@ -1457,6 +1457,8 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .cab-num input:focus { outline: 2px solid var(--lg); outline-offset: -1px; }
 .cab-num i { position: absolute; right: 8px; bottom: 8px; font-style: normal; font-size: 11px; color: var(--graphite); }
 .cab-sub { margin: 4px 0 6px; font-size: 12.5px; font-weight: 600; }
+.cab-measure { margin-bottom: 8px; }
+.cab-measure button { width: 100%; }
 .cab-inside { margin: 0 0 8px; font-size: 13px; }
 .cab-fitbtn { margin-bottom: 8px; }
 .cab-tog { display: flex; align-items: center; gap: 8px; margin: 4px 0; font-size: 13px; }
