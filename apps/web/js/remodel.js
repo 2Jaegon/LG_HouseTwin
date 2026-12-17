@@ -2486,7 +2486,13 @@ export async function customer(pid) {
   const undoBtn = document.getElementById("undo");
   const liveId = (id) => { while (undoIds[id]) id = undoIds[id]; return id; };
   let captureSteps = null; // 묶음 지우기가 단계들을 한데 모을 때
-  const remember = (step) => { if (captureSteps) { captureSteps.push(step); return; } undoStack.push(step); if (undoStack.length > UNDO_MAX) undoStack.shift(); redoStack.length = 0; syncUndo(); };
+  const sourceStep = (step) => {
+    if (step.kind === "multi") return { ...step, steps: step.steps.map(sourceStep) };
+    if (step.kind !== "objShow" && step.kind !== "objHide") return step;
+    const source = step.plan_builtin_source || project.scene_state.plan_builtin_objects?.[step.id];
+    return source ? { ...step, plan_builtin_source: source } : step;
+  };
+  const remember = (step) => { step = sourceStep(step); if (captureSteps) { captureSteps.push(step); return; } undoStack.push(step); if (undoStack.length > UNDO_MAX) undoStack.shift(); redoStack.length = 0; syncUndo(); };
   // 되돌리기는 그 자리로 그대로 (길 검사 없이: 원래 있던 자리다)
   const poseStep = (x) => ({ kind: "pose", id: x.placement_id, body: { center_xz: [...x.center_xz], yaw_rad: x.yaw_rad, ...(isDecor(x.sku) ? sizeArgs(x) : { sku: x.sku }), ...(x.hung ? { base_m: x.base_m || 0 } : {}), snap: false, slot: false, check: "off" } });
   const rememberPlacement = (plid) => {
@@ -2500,7 +2506,7 @@ export async function customer(pid) {
     const yawOf = (id) => project.scene_state.placements.find((q) => q.placement_id === id)?.yaw_rad;
     return { kind: "multi", steps: [step,
       ...ch.added.map((id) => ({ kind: "remove", id })),
-      ...(ch.hidden || []).map((id) => ({ kind: "objShow", id })), // 칸을 내주느라 치운 스캔 장
+      ...(ch.hidden || []).map((id) => sourceStep({ kind: "objShow", id })), // 칸을 내주느라 치운 스캔 장
       ...ch.resized.map((c) => ({ kind: "pose", id: c.id, body: { center_xz: c.center_xz, yaw_rad: yawOf(c.id), size_m: c.size_m, snap: false, slot: false } })),
       ...ch.removed.map((c, i) => ({ kind: "add", id: `gone-${Date.now()}-${i}`, body: { sku: c.sku, center_xz: c.center_xz, yaw_rad: c.yaw_rad, size_m: c.size_m, snap: false, slot: false, ...(c.color ? { color: c.color } : {}) }, hex: c.hex, top_hex: c.top_hex })),
     ] };
@@ -2516,18 +2522,27 @@ export async function customer(pid) {
     if (x && !x.zone_id) remember({ kind: "add", id: plid, body: { sku: x.sku, center_xz: [...x.center_xz], yaw_rad: x.yaw_rad, snap: false, slot: false, ...sizeArgs(x), ...(x.hung ? { base_m: x.base_m || 0 } : {}), ...(x.color ? { color: x.color } : {}) } });
   };
   // 단계 하나를 되돌리고, 그 반대 단계를 돌려준다 (되돌리기 ↔ 다시 실행)
-  const applyStep = async (step) => {
+  const applyStep = async (step, outcome = {}) => {
     if (step.kind === "multi") { // 묶인 단계는 차례로 되돌리고, 다시 할 때는 거꾸로
       const back = [];
-      for (const one of step.steps) { const b = await applyStep(one); if (b) back.unshift(b); }
-      return { kind: "multi", steps: back };
+      for (const one of step.steps) { const b = await applyStep(one, outcome); if (b) back.unshift(b); }
+      return back.length ? { kind: "multi", steps: back } : null;
     }
     if (step.kind === "asmUndo" || step.kind === "asmRedo") { // 하우니 안 적용: 서버에 남긴 그 전 주방으로 한 번에 (치운 장까지)
       const redo = step.kind === "asmRedo";
       const ok = await post(`/api/projects/${pid}/assembly/${redo ? "redo" : "undo"}`, {}).then(r=>{runEd?.assemblyRestored?.(r);return true;}, () => false);
       return ok ? { kind: redo ? "asmUndo" : "asmRedo" } : null;
     }
-    const id = liveId(step.id);
+    let id = liveId(step.id);
+    if (step.plan_builtin_source) {
+      const matches = Object.entries(project.scene_state.plan_builtin_objects || {}).filter(([, source]) => source === step.plan_builtin_source);
+      if (matches.length !== 1) {
+        outcome.skippedBuiltin = true;
+        toast("원래 도면의 붙박이장을 찾지 못해 이 가구의 되돌리기는 건너뛰었어요");
+        return null;
+      }
+      id = matches[0][0];
+    }
     if (step.kind === "groupMake") { // 묶기 (되돌리면 풀기)
       const r = await post(`/api/projects/${pid}/groups`, { ids: step.ids.map(liveId) });
       if (step.gid) undoIds[step.gid] = r.group.group_id;
@@ -2622,7 +2637,7 @@ export async function customer(pid) {
     }
     const hide = step.kind === "objHide";
     await put(`/api/projects/${pid}/objects/${id}/hidden`, { hidden: hide });
-    return { kind: hide ? "objShow" : "objHide", id };
+    return { kind: hide ? "objShow" : "objHide", id, ...(step.plan_builtin_source ? { plan_builtin_source: step.plan_builtin_source } : {}) };
   };
   const redoStack = [];
   const redoBtn = document.getElementById("redo");
@@ -2637,12 +2652,13 @@ export async function customer(pid) {
     syncUndo();
     if (!step) return;
     viewer.cancelHold(); selBad = null; selAsk = null; dropNudge();
-    const back = await applyStep(step);
+    const outcome = {};
+    const back = await applyStep(step, outcome);
     if(fromAssemblyEditor&&!back){toast('장 마감을 복원하지 못했어요. 다시 시도해 주세요',true);return false;}
     if(fromAssemblyEditor)from.pop();
     if (back) { to.push(back); if (to.length > UNDO_MAX) to.shift(); }
     syncUndo();
-    toast(msg);
+    if (!outcome.skippedBuiltin) toast(msg);
     setHint();
     await refresh(true);
   });

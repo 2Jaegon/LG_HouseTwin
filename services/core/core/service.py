@@ -637,6 +637,15 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             else:
                 aliases = ((scan.get("plan_builtin_sources") or {}).get(scope) or {}).get("aliases") or {}
         mapped = {oid: f"{scope}:{aliases.get(meta.source_id, meta.source_id)}" for oid, meta in builtins} if scope else {}
+        # 생성 번호는 다른 도면에서 재사용될 수 있다. 편집값도 삭제와 같은 원본에만 이어 붙인다.
+        for key in ("object_poses", "object_colors", "object_part_colors"):
+            if key not in ss:
+                continue
+            values = ss[key] or {}
+            by_source = {source: values[oid] for oid, source in old.items() if oid in values}
+            kept = {oid: value for oid, value in values.items() if oid not in old}
+            kept.update({oid: by_source[source] for oid, source in mapped.items() if source in by_source})
+            ss[key] = kept
         hidden = [oid for oid in ss.get("hidden_objects") or [] if oid not in old]
         deleted = set(ss.get("hidden_plan_builtins") or [])
         hidden.extend(oid for oid, source in mapped.items() if source in deleted and oid not in hidden)
