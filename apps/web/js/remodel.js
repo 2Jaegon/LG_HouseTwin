@@ -43,7 +43,7 @@ import { openPlanFit, resultSentence } from "./planfit.js";
 import { paintPlaces, pickAgain, placedText, roomGroups, spotText } from "./areas.js";
 import { homeMarks, openHomePanel, utilityOrderHtml, utilitySideHtml, wireUtilityOrder } from "./homeinfo.js";
 import { MADE } from "./sceneready.js";
-import { guideHtml, guideState } from "./setupguide.js";
+import { autoFillZones, guideHtml, guideState } from "./setupguide.js";
 import { readLength, fmtMm, cardSpot } from "./measure.js";
 import { mountSiteMeasure, siteBody, wallSpot } from "./sitemeasure.js";
 import { GUIDE_KO, canBuy, flowStepHtml, hauniMeasureText, newTargets, orderStepHtml, spreadTags } from "./installflow.js";
@@ -4917,7 +4917,9 @@ export async function customer(pid) {
     if (furnPick) furnBtn.click();
     selPl = null; selObj = null; armed = null; ghost(null); multi = new Set();
     setPinOn(true); renderInspector(); draw();
-    return openHomePanel({ pid, room, placements: project.scene_state.placements, first, viewDeg: viewTurnDeg(project, room), onChange: () => refresh(true) }).done
+    const fill = first || autoFillZones(uiState(pid)); // 위 도구 단추로 처음 열어도 안내 카드처럼 영역을 채운다
+    saveUiState(pid, { zoneFill: true });
+    return openHomePanel({ pid, room, placements: project.scene_state.placements, first, fill, viewDeg: viewTurnDeg(project, room), onChange: () => refresh(true) }).done
       .then(() => { setPinOn(false); return refresh(true); });
   };
   pinBtn.onclick = () => openPlanPanel();
