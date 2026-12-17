@@ -121,9 +121,49 @@ def test_things_can_stand_on_the_countertop_over_the_dishwasher(c, pid):
     no_gap = {p["sku"] for p in c.get("/api/catalog").json() if not any((p.get("clearance_mm") or {}).values())}
     oven = next(v["sku"] for f in c.get("/api/catalog/families").json() if f["category"] in ("microwave", "oven")
                 for v in f["variants"] if v["sku"] in no_gap)
+    selected = next(p for p in c.get("/api/catalog").json() if p["sku"] == oven)
+    assert selected["install_type"] == "freestanding", oven
     m = c.post(f"/api/projects/{pid}/placements", json={"sku": oven, "center_xz": x["center_xz"], "yaw_rad": cab["yaw_rad"], "snap": False}).json()["placement"]
     assert m["base_m"] == 0.85 and m["on"] == x["placement_id"]
     assert m["verdict"] != "no_fit", m["reasons"]
+    assert m["tabletop"] is True and m["size_m"] == [0.476, 0.272, 0.369]
+    checks = microwave_checks(c, pid, m["placement_id"])
+    for key, minimum in (("support_height", 850), ("ventilation_back", 100), ("ventilation_top", 200)):
+        assert checks[key]["status"] == "fit"
+        assert checks[key]["required"] == minimum
+    assert checks["door_path"]["status"] == "pending"
+    saved = next(p for p in placements(c, pid) if p["placement_id"] == m["placement_id"])
+    assert saved["base_m"] == 0.85 and saved["on"] == x["placement_id"]
+
+
+def microwave_checks(c, pid, ident):
+    report = c.get(f"/api/projects/{pid}/install-check").json()
+    item = next(p for p in report["items"] if p["placement_id"] == ident)
+    assert item["feasibility"]["final_approval"] is False
+    return {row["type"]: row for row in item["feasibility"]["checks"]}
+
+
+@pytest.mark.parametrize("height,rear_shift,blocked,minimum", [
+    (0.849, 0, "support_height", 850),
+    (0.85, -0.08, "ventilation_back", 100),
+])
+def test_microwave_keeps_dishwasher_counter_support_when_installation_clearance_fails(c, pid, height, rear_shift, blocked, minimum):
+    cab = cabinet(c, pid, size=(1.8, height, 0.6))
+    x = c.post(f"/api/projects/{pid}/placements", json={"sku": DISH, "center_xz": along(cab, 0.0)}).json()["placement"]
+    payload = {"sku": "MW23FDI", "center_xz": along(x, 0, rear_shift), "yaw_rad": cab["yaw_rad"], "snap": False}
+    preview = c.post(f"/api/projects/{pid}/pose-check", json=payload).json()
+    m = c.post(f"/api/projects/{pid}/placements", json=payload).json()["placement"]
+    for result in (preview, m):
+        assert result["base_m"] == height and result["on"] == x["placement_id"]
+        assert result["verdict"] == "no_fit"
+        assert "appliance_site_" + blocked in codes(result)
+    checks = microwave_checks(c, pid, m["placement_id"])
+    assert checks[blocked]["status"] == "no_fit" and checks[blocked]["input"] < minimum
+    assert checks[blocked]["required"] == minimum
+    assert checks["door_path"]["status"] == "pending"
+    saved = next(p for p in placements(c, pid) if p["placement_id"] == m["placement_id"])
+    assert saved["base_m"] == height and saved["on"] == x["placement_id"]
+    assert saved["verdict"] == "no_fit"
 
 
 def test_a_locked_cabinet_is_not_cut(c, pid):
