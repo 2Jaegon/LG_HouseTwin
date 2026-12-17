@@ -212,3 +212,29 @@ def test_kitchen_expanded_to_the_sash_takes_the_balcony_name_and_zone_and_leaves
     assert c.post(f"/api/projects/{home}/walls/undo").status_code == 200
     assert {z["zone_id"]: z["polygon_m"] for z in svc.list_zones(home)} == before
     assert [(x["text"], x["at"]) for x in room(c, home)["labels"]] == labels
+
+
+def test_balcony_door_pushed_onto_the_outer_sash_goes_away_and_undo_brings_it_back(c, pid, svc):
+    # 지예 (12-17): 확장했을 때 도면 최외곽 벽에는 현관 말고 문이 있을 수 없다. 문은 없애고 창은 새시로
+    from core.models import Opening
+    r0 = balcony_room()
+    svc._save_room(pid, r0.model_copy(update={"openings": [
+        Opening(opening_id="d1", type="door", wall_id="w3", offset_m=1.0, width_m=0.9, height_m=2.1),
+        Opening(opening_id="v1", type="window", wall_id="w3", offset_m=2.5, width_m=1.0, height_m=1.2, sill_m=0.9)]}))
+    r = c.post(f"/api/projects/{pid}/walls/w3/move", json={"distance_m": 1.5})
+    assert r.status_code == 200, r.text
+    assert r.json()["dropped_doors"] == ["d1"]
+    assert {o["opening_id"]: o["wall_id"] for o in room(c, pid)["openings"]} == {"v1": "w7"}
+    assert c.post(f"/api/projects/{pid}/walls/undo").status_code == 200
+    assert {o["opening_id"] for o in room(c, pid)["openings"]} == {"d1", "v1"}
+
+
+def test_pasted_door_keeps_its_size_and_how_it_opens(c, pid, svc):
+    # 지예 (12-17): 창·문을 복사해 다른 벽에 똑같이 붙여넣기. 문 높이·여는 방식·경첩·여는 쪽까지 같게
+    svc._save_room(pid, balcony_room())
+    r = c.post(f"/api/projects/{pid}/walls/w1/openings", json={"type": "door", "width_m": 1.2, "height_m": 2.0, "offset_m": 1.0,
+                                                               "operation": "sliding", "hinge": "both", "swing": "left"})
+    assert r.status_code == 200, r.text
+    o = next(o for o in room(c, pid)["openings"] if o["opening_id"] == r.json()["opening_id"])
+    assert (o["wall_id"], o["offset_m"], o["width_m"], o["height_m"]) == ("w1", 1.0, 1.2, 2.0)
+    assert (o["operation"], o["hinge"], o["swing"]) == ("sliding", "both", "left")
