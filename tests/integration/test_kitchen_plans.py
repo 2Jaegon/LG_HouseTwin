@@ -234,6 +234,26 @@ def test_unknown_product_is_retained_in_the_adjustment(env):
     assert r["adjustments"][0]["requested_skus"] == ["NOT-A-CATALOG-SKU"]
 
 
+def test_slanted_kitchen_keeps_all_appliances_inside_when_the_wall_ends_narrow(env, monkeypatch):
+    c, home = env
+    monkeypatch.setitem(SPACES, "slanted", _mod.rect(6600, 5500, []))
+    pid = home("slanted")
+    area = [[0.6, 0], [6, 0], [5.7, 5], [0.9, 5]]
+    zone = c.post(f"/api/projects/{pid}/zones", json={"purpose": "kitchen", "polygon_m": area}).json()
+    skus = [FRIDGE, DW, COOK]
+    payload = {"scope": "kitchen", "zone_id": zone["zone_id"], "walls": ["w1"], "skus": skus,
+               "island_shapes": [], "island_functions": [], "dining_mode": "separate", "dining_seats": 4}
+    result = c.post(f"/api/projects/{pid}/assembly/plans", json=payload).json()
+    assert result["candidates"], result.get("excluded")
+    candidate = result["candidates"][0]
+    assert candidate["dining_reservation"]["seats"] == 4
+    assert candidate["can_apply"] and skus_of(candidate["apps"]) == sorted(skus)
+    assert [w["wall_id"] for w in candidate["walls"]] == ["w1"]
+    body = {"spec": candidate["spec"], "apps": candidate["apps"]}
+    assert c.post(f"/api/projects/{pid}/assembly/candidates/preview", json=body).json()["ok"]
+    assert apply(c, pid, candidate)["assembly_result"]["ok"]
+
+
 def test_search_budget_counts_real_trials_and_always_returns_a_result(env, monkeypatch):
     c, home = env
     pid = home("wide")
@@ -248,3 +268,13 @@ def test_search_budget_counts_real_trials_and_always_returns_a_result(env, monke
     assert r["attempts"] == len(calls) <= 2
     assert r["search_limited"] is True
     assert r["candidates"] or r["partial"] or r["work_plans"] or r["adjustments"]
+
+
+def test_galley_recovery_swaps_walls_and_keeps_washing_pair():
+    from core.service_plans import PlanMixin
+    walls = [{"wall_id": "w1", "roles": ["tall", "sink", "dishwasher"]},
+             {"wall_id": "w3", "roles": ["cooktop"], "lead": True}]
+    spec = {"layout": "galley", "walls": walls}
+    swapped, = PlanMixin._recovery_specs([(spec, "공간 부족")], [])
+    assert swapped["walls"] == [{**walls[0], "wall_id": "w3"}, {**walls[1], "wall_id": "w1"}]
+    assert walls[0]["wall_id"] == "w1"

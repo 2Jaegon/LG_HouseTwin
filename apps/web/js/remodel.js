@@ -727,7 +727,7 @@ export async function customer(pid) {
             if(h){updateCatalog({center_xz:h.xz,yaw_rad:h.yaw,base_m:h.base,surface:{kind:'wall',id:picked.wall_id}});catalogSurfacePick=null;}
             else toast('이 제품을 걸 수 있는 벽면을 선택해 주세요');return;
           }
-          if(picked){updateCatalog(picked);catalogSurfacePick=null;}
+          if(picked){updateCatalog(picked);catalogSurfacePick=null;if(catalogFollow)dropFollowed(draftPlacement.requiredSurface);}
           else toast('이 제품에 맞는 실제 설치면을 선택해 주세요');
         }else moveDraftTo(draftPlacement,viewer.previewFloorAt?.(event));
         return;
@@ -938,7 +938,7 @@ export async function customer(pid) {
   let armed = null, selPl = null, selObj = null, drag = null, cat = typeof saved.cat === "string" ? saved.cat : "", catalog = [];
   const sims = new Set(); // 켜 둔 살아 보기 (채광·와이파이·동선을 같이 켤 수 있다)
   let openingDoors = null;
-  let catalogDraft = null, catalogSurfacePick = null, catalogCheckTimer = null;
+  let catalogDraft = null, catalogSurfacePick = null, catalogCheckTimer = null, catalogFollow = false; // catalogFollow: PC에서 설치면 제품이 마우스를 따라오는 중
   function editorViewport(full) {
     let left=full.left,top=full.top,right=full.right ?? full.left+full.width,bottom=full.bottom ?? full.top+full.height;
     const exclusions=[];
@@ -1751,8 +1751,8 @@ export async function customer(pid) {
       lookWall: (wid) => { const w = room.walls.find((q) => q.wall_id === wid); if (w) viewer.lookAt([(w.start[0] + w.end[0]) / 2, (w.start[1] + w.end[1]) / 2]); },
       markWall: (wid) => { const w = wid && room.walls.find((q) => q.wall_id === wid); viewer.markWall(w ? { start: w.start, end: w.end } : null); },
       markKitchenArea: (polygon) => viewer.markKitchenArea(polygon),
-      // 배치안에 넣을 가전 고르기: 빌트인·빌트인 핏, 판매 중, 치수 있는 모델 (색은 카탈로그 cmf 값 그대로)
-      planProducts: (cats) => catalog.filter((p) => (!cats||cats.includes(p.category)) && (opts.hauni||["built_in", "built_in_look"].includes(p.install_type) && p.sale_status !== "discontinued" && p.product_dims_mm?.w))
+      // 설치 유형과 무관하게 판매·치수를 확인하고 실제 배치 및 설치 판정은 서버에서 처리한다.
+      planProducts: (cats) => catalog.filter((p) => (!cats||cats.includes(p.category)) && (opts.hauni||p.purchase_eligible !== false && p.listed !== false && p.sale_status !== "discontinued" && p.product_dims_mm?.w))
         .map((p) => ({ ...p, category_label:p.category_label||CATEGORY[p.category]||p.category, color: (p.cmf_options || []).map((c) => c.color).filter(Boolean).join(" / ") || null })),
       categoryLabel:c=>catalog.find(p=>p.category===c)?.category_label||CATEGORY[c]||c,
       look: (xz) => viewer.lookAt(xz),
@@ -2511,6 +2511,7 @@ export async function customer(pid) {
   const onRightDown = (e) => { if (e.button === 2) rightDown = [e.clientX, e.clientY]; };
   const onRightClick = (e) => {
     const d = rightDown; rightDown = null;
+    if (catalogFollow && d && Math.hypot(e.clientX - d[0], e.clientY - d[1]) <= 6) { e.preventDefault(); cancelCatalog(); return; } // 따라오던 상판 제품도 오른쪽 클릭으로 취소
     if (!armed || !d || Math.hypot(e.clientX - d[0], e.clientY - d[1]) > 6) return;
     e.preventDefault(); armed = null; ghost(null); setHint(); renderLib(); renderDecorLib();
   };
@@ -3704,7 +3705,7 @@ export async function customer(pid) {
   const cancelCatalog = () => {
     if(catalogDraft?.cancel()===false){toast('배치를 저장하고 있어요. 잠시만 기다려 주세요');return false;}
     resetPreview();
-    clearTimeout(catalogCheckTimer);catalogSurfacePick=null;viewer.edgeDrag?.(false);viewer.setPlacementPreview?.(null);setHint();return true;
+    clearTimeout(catalogCheckTimer);catalogSurfacePick=null;catalogFollow=false;viewer.edgeDrag?.(false);viewer.setPlacementPreview?.(null);setHint();return true;
   };
   const updateCatalog = patch => {
     catalogDraft?.update(patch);clearTimeout(catalogCheckTimer);
@@ -3741,7 +3742,7 @@ export async function customer(pid) {
     updateCatalog({center_xz:sn?.xz || floor.xz,...(sn?{yaw_rad:sn.yaw}:{}),base_m:floor.point[1]});
   };
   let catalogStart=0;
-  const beginCatalogPlacement = async (sku,size_override=null,{auto=true}={}) => {
+  const beginCatalogPlacement = async (sku,size_override=null,{auto=true,follow=false}={}) => {
     if(!catalogDraft)return;
     const size=size_override || armedSize(sku);
     if(!size){toast('치수가 없어 미리 볼 수 없어요',true);return;}
@@ -3756,11 +3757,12 @@ export async function customer(pid) {
       await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
       if(mine!==catalogStart || !studio.isConnected)return;
     }
-    const origin=viewer.previewOrigin?.() || null;
+    const origin=follow?null:viewer.previewOrigin?.() || null; // 따라오기는 화면 가운데에 미리 두지 않는다
     const variant=familyOf(sku)?.variants.find(v=>v.sku===sku);
     const required=catalogRequiredSurface(sku),token=catalogDraft.begin({sku,size_m:size,origin,size_override,hex:variant?.hex || null,requiredSurface:required}).token;
     renderInspector();
-    if(!auto && required){catalogSurfacePick=required;setHint('놓을 설치면을 3D에서 눌러 주세요');} // 추천 자리 대신 누른 설치면에 놓는다
+    catalogFollow=follow;
+    if(!auto && required){catalogSurfacePick=required;setHint(follow?FOLLOW_HINT[required]:'놓을 설치면을 3D에서 눌러 주세요');} // 추천 자리 대신 누른 설치면에 놓는다
     // 맞는 자리(영역·벽·상판·장 칸)를 서버에서 찾아 그 자리로 옮긴다. 기다리지 않고 화면 가운데에서 먼저 보여 준다
     const spot=!auto || manualDesignZone || ['opening','ceiling'].includes(required) ? null
       : await post(`/api/projects/${pid}/auto-spot`,{sku,...(size_override?{size_m:size_override}:{})}).catch(()=>null);
@@ -3769,7 +3771,7 @@ export async function customer(pid) {
     if(spot?.found && cabKindOf(sku)){ // 맞춤장은 엄격 확정으로 (장 부재 설정을 같이 저장)
       if(!catalogDraft.state().moved)updateCatalog({center_xz:spot.pose.center_xz,yaw_rad:spot.pose.yaw_rad,base_m:spot.base_m || 0,...(spot.surface?{surface:spot.surface}:{})});
     }else if(spot?.found && catalogDraft.suggest(spot,token))viewer.lookAt?.(spot.pose.center_xz);
-    else if(!origin)toast(FLOOR_PROMPT);
+    else if(!origin && !follow)toast(FLOOR_PROMPT);
   };
   // 배치하기 (12-15 지예): 추천 자리에 바로 놓지 않는다. PC는 제품이 마우스를 따라오다 누른 자리에 놓이고, 놓은 뒤에는 끌어서 옮긴다.
   // 휴대폰은 화면 가운데에서 시작해 바닥을 누른 곳으로 옮긴다. 상판·천장·문 자리처럼 설치면을 골라야 하는 제품과 영역 설계는 미리보기로
@@ -3780,13 +3782,25 @@ export async function customer(pid) {
       if(catalogDraft?.state() && !cancelCatalog())return;
       arm(sku);return;
     }
-    beginCatalogPlacement(sku,null,{auto:false});
+    beginCatalogPlacement(sku,null,{auto:false,follow:hover}); // PC 상판·문 자리 제품도 가운데에 미리 두지 않고 마우스를 따라온다 (12-17 지예)
+  };
+  const FOLLOW_HINT = {countertop:'제품이 마우스를 따라와요. 놓을 상판을 누르세요 · R 회전 · Esc 취소',opening:'바꿀 문이나 트인 곳을 누르세요 · Esc 취소',ceiling:'놓을 천장을 누르세요 · Esc 취소'};
+  // 따라오는 상판 제품: 마우스가 가리키는 상판 위로 미리보기를 옮긴다 (누른 채 끌 때는 화면 돌리기라 그대로)
+  const followCatalog = (e) => {
+    if(!catalogFollow || catalogSurfacePick!=='countertop' || e.buttons || !catalogDraft?.state())return;
+    const picked=viewer.previewSurfaceAt?.(e,'countertop');
+    if(picked)updateCatalog(picked);
+  };
+  // 따라오던 제품은 설치면을 누르면 바로 놓는다. 못 놓으면 알리고 계속 따라온다
+  const dropFollowed = (kind) => {
+    clearTimeout(catalogCheckTimer);
+    return catalogDraft.confirm().catch(e=>{toast(e.message,true);if(catalogDraft.state()){catalogSurfacePick=kind;setHint(FOLLOW_HINT[kind]);}});
   };
   const renderCatalogActions = s => {
     const geometry=catalogGeometry(s),needs=s.requiredSurface&&!s.surface;
     const label={countertop:'상판',wall:'벽',ceiling:'천장',opening:'기존 개구부'}[s.requiredSurface];
     const checked=s.checked,reasons=checked?.reasons || [],reason=s.moved?(reasons.find(r=>r.verdict==='no_fit') || reasons.find(r=>r.verdict==='conditional' || r.verdict==='unknown'))?.label:null;
-    const status=s.error || (s.auto?spotText(s.auto.area,s.auto.how):null) || geometry.label || (needs?`${label} 설치면을 선택해 주세요`:checked?.verdict==='no_fit'?'이 위치에는 배치할 수 없어요':checked&&checked.verdict!=='fit'?'설치 확인 필요':s.moved?'위치를 정한 뒤 설치 조건을 함께 확인해요':'원하는 위치로 옮겨 주세요');
+    const status=(catalogFollow&&catalogSurfacePick&&!s.pose?FOLLOW_HINT[catalogSurfacePick]:null) || s.error || (s.auto?spotText(s.auto.area,s.auto.how):null) || geometry.label || (needs?`${label} 설치면을 선택해 주세요`:checked?.verdict==='no_fit'?'이 위치에는 배치할 수 없어요':checked&&checked.verdict!=='fit'?'설치 확인 필요':s.moved?'위치를 정한 뒤 설치 조건을 함께 확인해요':'원하는 위치로 옮겨 주세요');
     actBar.hidden=false;actBar.classList.remove('sizing','colouring');
     // 어디에 어떻게 놓을지가 먼저 읽히게: 위 줄은 자리 한 줄(굵게), 아래는 제품 이름
     actBar.innerHTML=`<span class="draft-info"><b class="draft-status">${esc(status)}${reason?' · '+esc(reason):''}</b><span class="draft-name">${esc(nameOf(s.sku))}</span></span>
@@ -3849,7 +3863,8 @@ export async function customer(pid) {
       if(s){const hint=document.getElementById('botHint');if(hint)hint.hidden=true;}
       showGaps(s?.checked);
       renderCatalogPreview();renderAct();
-      document.getElementById('hint').textContent=s?(s.pose?'원하는 위치로 옮겨 주세요 · R 회전 · 배치 확정 / 취소':FLOOR_PROMPT):HINT[mode];
+      if(!s)catalogFollow=false;
+      document.getElementById('hint').textContent=s?(catalogFollow&&catalogSurfacePick?FOLLOW_HINT[catalogSurfacePick]:s.pose?'원하는 위치로 옮겨 주세요 · R 회전 · 배치 확정 / 취소':FLOOR_PROMPT):HINT[mode];
     },
   });
   cleanup.push(()=>{clearTimeout(catalogCheckTimer);catalogDraft.cancel();});
@@ -6180,6 +6195,7 @@ export async function customer(pid) {
   let tipXY = [0, 0];
   const onTipMove = (e) => { tipXY = [e.clientX, e.clientY]; };
   document.getElementById("viewer").addEventListener("pointermove", onTipMove);
+  viewerEl.addEventListener("pointermove", followCatalog);
   hideProbe = () => { probeAt = null; wifiTip.hidden = true; viewer.setWifiProbe(null); };
   // 집이 바뀌었을 때만 Worker에 다시 보낸다 (공유기만 옮기면 그대로)
   const ensureWifiScene = () => {

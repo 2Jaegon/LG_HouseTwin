@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import copy
 import math
+from contextlib import contextmanager
+from contextvars import ContextVar
 
 from recommender import bay, kitchen_req, niche
 from recommender.cabinet import KINDS, normalize
@@ -40,6 +42,19 @@ HEAT_CODES = ("rear", "heat", "vent", "side_gap", "top_gap")
 FRIDGE_CATS = ("refrigerator", "kimchi_refrigerator", "freezer")
 NEAR_WALL_MM = 300    # 등이 벽 면에서 이만큼 안이면 그 벽에 놓인 가전으로 본다
 APP_OFF_MAX_MM = 300  # 장 안 가전을 옆으로 옮길 수 있는 끝 (판정이 측판과 겹침을 알린다)
+
+
+_PLAN_WALLS = ContextVar("plan_walls", default=None)
+
+
+@contextmanager
+def plan_wall_cache():
+    """한 번의 주방 탐색에서 동일한 벽 목록의 연결 구간만 재사용한다."""
+    token = _PLAN_WALLS.set({})
+    try:
+        yield
+    finally:
+        _PLAN_WALLS.reset(token)
 
 
 class RunMixin:
@@ -86,16 +101,25 @@ class RunMixin:
         room.wall(wall_id)
         runs = (p or {}).get("scene_state", {}).get("cab_runs", [])
         saved = next((r for r in runs if wall_id in r.get("wall_ids", [r["wall_id"]])), None)
-        walls = [w.model_dump() for w in room.walls]
         if saved is not None:
             ids = saved.get("wall_ids", [saved["wall_id"]])
-            spans = wall_chains([w for w in walls if w["wall_id"] in ids])
+            walls = [w for w in room.walls if w.wall_id in ids]
         else:
             # Legacy runs must not silently acquire a new origin when a neighbor is selected.
             excluded = set((p or {}).get("scene_state", {}).get("hidden_walls", []))
             excluded.update(wid for r in runs for wid in r.get("wall_ids", [r["wall_id"]]))
-            spans = wall_chains([w for w in walls if w["wall_id"] not in excluded or w["wall_id"] == wall_id])
-        span = next((s for s in spans if wall_id in s["wall_ids"]), None)
+            walls = [w for w in room.walls if w.wall_id not in excluded or w.wall_id == wall_id]
+        cache = _PLAN_WALLS.get()
+        if cache is None:
+            spans = wall_chains([w.model_dump() for w in walls])
+            span = next((s for s in spans if wall_id in s["wall_ids"]), None)
+        else:
+            # 탐색 중 도면은 고정돼 있고 후보마다 숨긴 벽·기존 세트가 다르다.
+            key = (id(room), tuple(w.wall_id for w in walls))
+            if key not in cache:
+                spans = wall_chains([w.model_dump() for w in walls])
+                cache[key] = {member: s for s in spans for member in s["wall_ids"]}
+            span = copy.deepcopy(cache[key].get(wall_id))
         if span is None:
             w = room.wall(wall_id)
             return {"wall_id": wall_id, "wall_ids": [wall_id], "start": list(w.start), "end": list(w.end)}

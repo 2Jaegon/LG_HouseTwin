@@ -170,6 +170,46 @@ class LayoutMixin:
             return None
         return {"placement_id": "asm_island", "w": ln, "d": d, "aisle_mm": _d("island_aisle_min"), "peninsula": True}
 
+    @staticmethod
+    def _take_extra_units(q, spec, extra):
+        """이동을 허용한 제품만 사본에서 빼 두고, 배치가 끝나면 원래 ID로 돌려놓는다."""
+        placements = q["scene_state"]["placements"]
+        allow = spec.get("reuse_ids")
+        zid = spec.get("zone_id")
+        wid = spec["walls"][0]["wall_id"] if spec.get("scope") == "wall" else None
+        def reusable(x):
+            if x.get("locked") or x.get("cab") or x.get("in_cab") or x.get("stack_on") or x.get("zone_id"):
+                return False
+            if any(other.get("stack_on") == x["placement_id"] or other.get("on") == x["placement_id"] for other in placements):
+                return False
+            if allow is not None:
+                return x["placement_id"] in allow
+            return x.get("planned_extra") and ((zid and x.get("planning_zone_id") == zid)
+                                               or (wid and x.get("planning_wall_id") == wid))
+
+        units = []
+        for a in extra:
+            previous = next((x for x in placements if x["sku"] == a["sku"] and reusable(x)), None)
+            if previous:
+                placements.remove(previous)
+            units.append({**a, "previous": previous})
+        return units
+
+    def _plan_extra_units(self, room, q, spec, extra):
+        from .plan_appliances import place_extras
+        placed, issues = place_extras(self, room, q, spec, extra)
+        for x, unit in zip(placed, extra):
+            x["planning_zone_id"] = spec.get("zone_id")
+            x["planning_wall_id"] = spec["walls"][0]["wall_id"] if spec.get("scope") == "wall" else None
+            previous = unit.get("previous")
+            if previous:
+                x["reuse_placement_id"] = previous["placement_id"]
+                x["cab_made"] = False
+                for key in ("color", "hex", "name", "appliance_site"):
+                    if key in previous:
+                        x[key] = previous[key]
+        return issues
+
     def _try_spec(self, room, p0: dict, spec: dict, apps: dict) -> tuple[dict, dict | None]:
         """후보 하나를 사본에 채워 본다. 돌려줌: (결과, 사본 프로젝트 | 실패면 None). spec의 tall_side는 실제 고른 쪽으로 채운다.
         spec.scope(범위 → 벽 → 가전 흐름)가 있으면 이전 설계안을 통째로 빼지 않는다: 쓰는 벽의 세트만 새로 채우고 나머지 벽은 그대로."""
@@ -182,6 +222,22 @@ class LayoutMixin:
             if spec.get("reference_revision") and spec["reference_revision"] != style_ref.fingerprint(ref):
                 return {"ok":False,"issues":[{"code":"reference_stale","level":"no","label":"사진 분석·가구 구성이 바뀌었어요. 미리보기를 다시 생성해 주세요"}]},None
         q = copy.deepcopy(p0)
+        apps = dict(apps)
+        extra = self._take_extra_units(q, spec, apps.pop("extra", None) or [])
+        if spec.get("appliance_only"):
+            if spec.get("clear_objects"):
+                self._area_check_clear(room, spec["clear_objects"])
+                hidden = self._hidden(q)
+                hidden.extend(i for i in spec["clear_objects"] if i not in hidden)
+            issues = self._plan_extra_units(room, q, spec, extra)
+            bad = [i for i in issues if i["level"] == "no"]
+            if bad:
+                return {"ok": False, "issues": bad}, None
+            res = {"ok": True, "plans": [], "reports": [{"issues": issues, "fit": []}],
+                   "blocking": [], "island": None}
+            res["assessment"] = self._candidate_assessment(room, q, spec, res)
+            res["blocking"] = res["assessment"]["installation"]["blocked_reasons"]
+            return res, q
         # 새 후보가 기존 아일랜드를 이어 쓰거나 중복 생성하지 않게 소유 부재만 교체한다.
         if spec.get("scope")=="kitchen" and spec.get("zone_id"):
             if not self._clear_planned_zone(q,spec["zone_id"],keep_apps=spec.get("reuse_ids") is not None):
@@ -369,11 +425,17 @@ class LayoutMixin:
             replace_reference_state(asm,spec,reference_design,reference)
         else:
             replace_reference_state(asm,spec)
+        extra_issues = self._plan_extra_units(room, q, spec, extra) if extra else []
+        bad = [i for i in extra_issues if i["level"] == "no"]
+        if bad:
+            return {"ok": False, "issues": bad}, None
         reps = [self._run_report(room, q, next(r for r in self._runs(q) if r["run_id"] == rep["run"]["run_id"]),
                                  self._wall_info(room, wid, q), []) for (wid, _), rep in zip(plans, reps)]  # 다른 벽까지 다 놓은 뒤 다시 판정
         for (_,plan),rep in zip(plans,reps):
             known={(i["code"],i["label"]) for i in rep["issues"]}
             rep["issues"].extend(copy.deepcopy(i) for i in plan.get("issues") or [] if i.get("level")=="check" and (i["code"],i["label"]) not in known)
+        if extra_issues and reps:
+            reps[0]["issues"].extend(extra_issues)
         if reference_design and reps:
             reps[0]["issues"].extend({"code":c["code"],"label":c["label"],"level":"check"} for c in reference_design["checks"])
         if island and reps:
@@ -501,6 +563,11 @@ class LayoutMixin:
         else:
             self._asm_clear(p0)
             specs = self._layout_specs(room, p0)
+            if apps.get("extra"):
+                skus = [sku for _, sku in self._app_skus(apps)]
+                revision = self._planning_revision(room, self.get_project(p0["project_id"]), None, skus)
+                for spec in specs:
+                    spec.update(scope="kitchen", requested_skus=skus, conditions_revision=revision)
         cands, why = [], {}
         for spec in specs:
             if composition is not None:
@@ -566,9 +633,9 @@ class LayoutMixin:
             return {"ok": False, "issues": bad}
         if not commit:
             return {"ok": True, "preview": True, "spec": spec, "scene_state": q["scene_state"],"assessment":res.get("assessment"),"installation":latest_install}
-        if spec.get("scope"):  # 범위를 같이 저장한다: 벽 한 면이면 '필수 싱크대'를 묻지 않는다
+        if spec.get("scope") and not spec.get("appliance_only"):
             q["scene_state"].setdefault("kitchen", {})["scope"] = "full" if spec["scope"] == "kitchen" else "wall"
-        self._renumber(q)
+        self._renumber(q, keep_assembly=bool(spec.get("appliance_only")))
         self._asm_remember(p0, q, finishes=bool(spec.get("area_finishes")))  # 선택 영역 마감도 같은 되돌리기에 포함
         p0["scene_state"] = q["scene_state"]
         self._rejudge_all(room, p0)  # 판정 까닭이 미리 보기 이름(new…)이 아니라 실제 이름을 가리키게
@@ -582,6 +649,18 @@ class LayoutMixin:
         돌려줌: (bad | None, 결과, 사본 프로젝트, 설치 검토, 실제로 쓴 spec). 하우니 설계안(service_design)도 같은 길."""
         spec = copy.deepcopy(spec)
         selected = self._selected_kitchen_zone(p0, spec.get("zone_id")) if spec.get("scope") == "kitchen" and spec.get("zone_id") else None
+        if spec.get("scope") == "space":
+            selected = self._appliance_zone(room, p0, spec.get("zone_id"))
+        if apps.get("extra") or spec.get("appliance_only") or spec.get("scope") == "space":
+            from .plan_eligibility import plan_eligible
+            from .service_plans import SLOT_OF_CAT
+            extra = apps.get("extra") or []
+            if (not spec.get("conditions_revision") or not extra or
+                spec.get("scope") not in ("kitchen", "space", "wall") or
+                (spec.get("appliance_only") and self._roles(apps, False)) or
+                any(not self._cat(a["sku"]) or not plan_eligible(a["sku"]) or
+                    (spec["scope"] != "space" and self._cat(a["sku"]) in SLOT_OF_CAT) for a in extra)):
+                return [{"code":"selection_mismatch","level":"no","label":"선택한 가전과 설치 조건을 다시 확인해 주세요"}], None, None, None, spec
         if spec.get("area_finishes") is not None and selected is None:
             return [{"code": "out_of_area", "level": "no", "label": "영역 마감은 설계할 주방 영역 한 곳을 선택한 배치안에서만 적용할 수 있어요"}], None, None, None, spec
         if selected:
@@ -601,6 +680,8 @@ class LayoutMixin:
             if Counter(s for _,s in self._app_skus(apps)) != Counter(spec.get("requested_skus") or []):
                 return [{"code":"selection_mismatch","level":"no","label":"선택한 모델과 수량을 모두 유지해야 해요"}], None, None, None, spec
         spec.pop("area", None)
+        if spec.get("scope") == "space":
+            spec["area"] = [selected["polygon_m"]]
         if spec.get("scope") == "kitchen":  # 주방 영역은 화면이 보낸 값이 아니라 저장된 영역으로 (service_plans._kitchen_area)
             area = self._kitchen_area(p0,spec.get("zone_id"))
             if area:
@@ -638,20 +719,27 @@ class LayoutMixin:
             if bad:
                 return bad, res, None, None, spec
         latest_install=self._kitchen_install_review(room,q,spec,placements=self._candidate_placements(q,spec))
+        if apps.get("extra") and not spec.get("design_profile_id"):
+            latest_install = res["assessment"]["installation"]
         if latest_install["status"]=="blocked":
             return [{"code":"installation_blocked","level":"no","label":x} for x in latest_install["blocked_reasons"]], res, None, latest_install, spec
         return None, res, q, latest_install, spec
 
-    def _renumber(self, q: dict) -> None:
+    def _renumber(self, q: dict, *, keep_assembly=False) -> None:
         """미리보기용 임시 id(run_new…, new…, asm_new, asm_island)를 저장 id로 바꾼다."""
         ss = q["scene_state"]
-        ren = {x["placement_id"]: self.db.next_id("pl") for x in ss["placements"]
+        ren = {x["placement_id"]: x.pop("reuse_placement_id", None) or self.db.next_id("pl") for x in ss["placements"]
                if x["placement_id"].startswith("new") or x["placement_id"] == "asm_island"}
         rruns = {r["run_id"]: self.db.next_id("run") for r in ss.get("cab_runs") or [] if r["run_id"].startswith("run_new")}
         for x in ss["placements"]:
             x["placement_id"] = ren.get(x["placement_id"], x["placement_id"])
             if x.get("in_cab"):
                 x["in_cab"] = ren.get(x["in_cab"], x["in_cab"])
+            if x.get("on"):
+                x["on"] = ren.get(x["on"], x["on"])
+            surface = x.get("installation_surface")
+            if surface and surface.get("id") in ren:
+                surface["id"] = ren[surface["id"]]
             run = (x.get("cab") or {}).get("run")
             if run:
                 run["id"] = rruns.get(run["id"], run["id"])
@@ -661,7 +749,7 @@ class LayoutMixin:
                 for row in r["rows"][t]:
                     row["id"] = ren.get(row["id"], row["id"])
         asm = ss.get("kitchen_assembly")
-        if not asm:
+        if keep_assembly or not asm:
             return
         asm["assembly_id"] = self.db.next_id("asm")
         asm["status"] = "applied"

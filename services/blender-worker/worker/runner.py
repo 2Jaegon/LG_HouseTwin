@@ -17,6 +17,7 @@ from .converter import convert_usdz
 from .tidy import tidy_objects
 from .glb import boxes_for_room, room_to_glb
 from .plan_render import render_png
+from .pointcloud import read_ply
 
 SCRIPT = Path(__file__).parent / "bpy_scripts" / "build_scene.py"
 # 웹과 같은 제품·가구 모델을 렌더에도 쓴다 (build_products.py, build_furniture.py 결과)
@@ -31,8 +32,12 @@ def blender_bin() -> str | None:
 
 
 def process_scan(usdz: Path, out_dir: Path) -> Room:
+    """스캔 → room.json. 전용 앱 묶음에서 꺼낸 points.ply·objects.json이 USDZ 옆에 있으면 물체를 그것으로 다시 잡는다 (worker/pointcloud.py)"""
     out_dir.mkdir(parents=True, exist_ok=True)
-    room = tidy_objects(convert_usdz(usdz))  # 서로 파고든 스캔 가구를 푼다 (변환기는 스캔 그대로, 집에 쓸 때 바로잡는다)
+    ply, layers = usdz.parent / "points.ply", usdz.parent / "objects.json"
+    points = read_ply(ply.read_bytes()) if ply.exists() else None
+    layer_file = json.loads(layers.read_text(encoding="utf-8")) if layers.exists() else None
+    room = tidy_objects(convert_usdz(usdz, points=points, layers=layer_file))  # 서로 파고든 스캔 가구를 푼다 (변환기는 스캔 그대로, 집에 쓸 때 바로잡는다)
     atomic_write_text(out_dir / "room.json", room.model_dump_json(indent=2), encoding="utf-8")
     return room
 
