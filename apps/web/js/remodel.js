@@ -189,6 +189,7 @@ export async function customer(pid) {
         <section class="run-ed" id="runEd" aria-label="벽면 맞춤가구 편집" hidden></section>
         <div class="toolbar">
           <div class="tool-main">
+          <button class="furn-btn" id="planBuiltinReviewBtn" aria-expanded="false" aria-controls="extraPop" title="도면에서 읽은 붙박이장의 위치와 치수 확인사항을 봐요" hidden>붙박이장 확인</button>
           <button class="furn-btn live-btn" id="liveBtn" aria-pressed="false" title="실제로 살아 보듯 둘러보고, 볕·와이파이·동선을 봐요"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg>살아 보기</button>
           <button class="furn-btn" id="extraBtn" aria-expanded="false" aria-controls="extraPop" title="도면을 올리거나 줄자로 잰 벽 길이를 넣어요">도면·실측</button>
           <button class="furn-btn" id="rulerBtn" title="평면도에서 두 점·벽 길이를 재고 도면 치수와 비교해요">치수 재기</button>
@@ -248,7 +249,7 @@ export async function customer(pid) {
           <section class="extra-pop" id="extraPop" role="dialog" aria-label="도면·실측" hidden>
             <div class="keys-head"><b title="스캔만으로도 판정해요. 도면이나 잰 값이 있으면 더 정확해져요.">도면·실측 <span class="muted">선택</span></b><button class="ghost small" id="extraClose">닫기</button></div>
             ${paneTabs("도면·실측", [["plan", "도면"], ["tape", "벽 길이 재기", "벽 하나만 바닥 쪽을 줄자로 재서 넣으면, 스캔과의 오차율로 다른 벽도 모두 바로잡아요."]], saved.extraTab || "plan")}
-            <div ${paneAttr("plan", saved.extraTab || "plan")}><div id="fpBox"></div></div>
+            <div ${paneAttr("plan", saved.extraTab || "plan")}><div id="fpBox"></div><section id="planBuiltinReviews" aria-label="붙박이장 확인사항" hidden></section></div>
             <div ${paneAttr("tape", saved.extraTab || "plan")}><button class="small" id="measureGo" title="벽 하나만 재도 그 오차율로 다른 벽도 고쳐요">잴 벽 고르기</button>
             <ul class="measured-list" id="measuredList"></ul></div>
           </section>
@@ -408,15 +409,20 @@ export async function customer(pid) {
   document.getElementById("keysClose").onclick = () => showKeys(false);
   // 도면·실측: 탭 대신 버튼 하나로 여는 창
   const extraPop = document.getElementById("extraPop"), extraBtn = document.getElementById("extraBtn");
-  const showExtra = (on) => {
-    extraPop.hidden = !on; extraBtn.classList.toggle("on", on); extraBtn.setAttribute("aria-expanded", on); if (on) showKeys(false);
+  const planBuiltinReviewBtn = document.getElementById("planBuiltinReviewBtn");
+  let extraReturnFocus = extraBtn;
+  const showExtra = (on, opener = extraBtn) => {
+    extraPop.hidden = !on;
+    for (const btn of [extraBtn, planBuiltinReviewBtn]) { btn.classList.toggle("on", on); btn.setAttribute("aria-expanded", on); }
+    if (on) { extraReturnFocus = opener; showKeys(false); document.getElementById("extraClose").focus(); }
     if (studio.classList.contains("app")) document.getElementById("botBtn")?.toggleAttribute("hidden", on); // 폰에서 하우니 얼굴이 닫기 버튼을 가리지 않게
   };
   extraBtn.onclick = () => showExtra(extraPop.hidden);
   wirePaneTabs(extraPop, (k) => (saved.extraTab = k));
-  document.getElementById("extraBtn2").onclick = () => showExtra(true);
-  document.getElementById("extraClose").onclick = () => showExtra(false);
-  extraPop.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.stopPropagation(); showExtra(false); extraBtn.focus(); } });
+  document.getElementById("extraBtn2").onclick = () => showExtra(true, document.getElementById("extraBtn2"));
+  planBuiltinReviewBtn.onclick = () => { showExtra(true, planBuiltinReviewBtn); extraPop.querySelector('[data-pane-tab="plan"]')?.click(); document.getElementById("planBuiltinReviews").scrollIntoView({ block: "nearest" }); };
+  document.getElementById("extraClose").onclick = () => { showExtra(false); extraReturnFocus.focus(); };
+  extraPop.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); showExtra(false); extraReturnFocus.focus(); } });
   // 전체 화면: 3D 쪽만 크게
   const fullBtn = document.getElementById("fullBtn");
   fullBtn.onclick = () => {
@@ -1848,7 +1854,7 @@ export async function customer(pid) {
   // 방·영역마다 벽지·바닥: 영역을 그렸으면 영역, 아니면 벽으로 닫힌 칸(GET /rooms). paintRoom = 지금 칠할 곳 id (null이면 집 전체)
   let ROOMS = { rooms: [], sides: {} }, paintRoom = null;
   const PL = () => paintPlaces(ROOMS, zones || []);
-  const objName = (o) => (o.category === "sink" && ROOMS.bath_sinks?.includes(o.object_id) ? "세면대" : OBJ[o.category]); // 욕실 개수대는 세면대
+  const objName = (o) => o.plan_builtin?.label || (o.category === "sink" && ROOMS.bath_sinks?.includes(o.object_id) ? "세면대" : OBJ[o.category]); // 욕실 개수대는 세면대
   const roomFin = () => project?.scene_state.room_finishes || {};
   const roomFloor = () => project?.scene_state.room_floors || {};
   const finishSet = () => {
@@ -2555,7 +2561,17 @@ export async function customer(pid) {
   const undoBtn = document.getElementById("undo");
   const liveId = (id) => { while (undoIds[id]) id = undoIds[id]; return id; };
   let captureSteps = null; // 묶음 지우기가 단계들을 한데 모을 때
-  const remember = (step) => { if (captureSteps) { captureSteps.push(step); return; } undoStack.push(step); if (undoStack.length > UNDO_MAX) undoStack.shift(); redoStack.length = 0; syncUndo(); };
+  const sourceStep = (step) => {
+    if (step.kind === "multi") return { ...step, steps: step.steps.map(sourceStep) };
+    if (step.kind === "selPoses") {
+      const sources = Object.fromEntries(Object.keys(step.poses.objects || {}).map(id => [id, step.plan_builtin_sources?.[id] || project.scene_state.plan_builtin_objects?.[id]]).filter(([, source]) => source));
+      return Object.keys(sources).length ? { ...step, plan_builtin_sources: sources } : step;
+    }
+    if (step.kind !== "objShow" && step.kind !== "objHide" && step.kind !== "objPose") return step;
+    const source = step.plan_builtin_source || project.scene_state.plan_builtin_objects?.[step.id];
+    return source ? { ...step, plan_builtin_source: source } : step;
+  };
+  const remember = (step) => { step = sourceStep(step); if (captureSteps) { captureSteps.push(step); return; } undoStack.push(step); if (undoStack.length > UNDO_MAX) undoStack.shift(); redoStack.length = 0; syncUndo(); };
   // 되돌리기는 그 자리로 그대로 (길 검사 없이: 원래 있던 자리다)
   const poseStep = (x) => ({ kind: "pose", id: x.placement_id, body: { center_xz: [...x.center_xz], yaw_rad: x.yaw_rad, ...(isDecor(x.sku) ? sizeArgs(x) : { sku: x.sku }), ...(x.hung ? { base_m: x.base_m || 0 } : {}), snap: false, slot: false, check: "off" } });
   const rememberPlacement = (plid) => {
@@ -2569,7 +2585,7 @@ export async function customer(pid) {
     const yawOf = (id) => project.scene_state.placements.find((q) => q.placement_id === id)?.yaw_rad;
     return { kind: "multi", steps: [step,
       ...ch.added.map((id) => ({ kind: "remove", id })),
-      ...(ch.hidden || []).map((id) => ({ kind: "objShow", id })), // 칸을 내주느라 치운 스캔 장
+      ...(ch.hidden || []).map((id) => sourceStep({ kind: "objShow", id })), // 칸을 내주느라 치운 스캔 장
       ...ch.resized.map((c) => ({ kind: "pose", id: c.id, body: { center_xz: c.center_xz, yaw_rad: yawOf(c.id), size_m: c.size_m, snap: false, slot: false } })),
       ...ch.removed.map((c, i) => ({ kind: "add", id: `gone-${Date.now()}-${i}`, body: { sku: c.sku, center_xz: c.center_xz, yaw_rad: c.yaw_rad, size_m: c.size_m, snap: false, slot: false, ...(c.color ? { color: c.color } : {}) }, hex: c.hex, top_hex: c.top_hex })),
     ] };
@@ -2585,18 +2601,29 @@ export async function customer(pid) {
     if (x && !x.zone_id) remember({ kind: "add", id: plid, body: { sku: x.sku, center_xz: [...x.center_xz], yaw_rad: x.yaw_rad, snap: false, slot: false, ...sizeArgs(x), ...(x.hung ? { base_m: x.base_m || 0 } : {}), ...(x.color ? { color: x.color } : {}) } });
   };
   // 단계 하나를 되돌리고, 그 반대 단계를 돌려준다 (되돌리기 ↔ 다시 실행)
-  const applyStep = async (step) => {
+  const sourceObjectId = (source, outcome) => {
+    const matches = Object.entries(project.scene_state.plan_builtin_objects || {}).filter(([, value]) => value === source);
+    if (matches.length === 1) return matches[0][0];
+    outcome.skippedBuiltin = true;
+    toast("원래 도면의 붙박이장을 찾지 못해 이 가구의 되돌리기는 건너뛰었어요");
+    return null;
+  };
+  const applyStep = async (step, outcome = {}) => {
     if (step.kind === "multi") { // 묶인 단계는 차례로 되돌리고, 다시 할 때는 거꾸로
       const back = [];
-      for (const one of step.steps) { const b = await applyStep(one); if (b) back.unshift(b); }
-      return { kind: "multi", steps: back };
+      for (const one of step.steps) { const b = await applyStep(one, outcome); if (b) back.unshift(b); }
+      return back.length ? { kind: "multi", steps: back } : null;
     }
     if (step.kind === "asmUndo" || step.kind === "asmRedo") { // 하우니 안 적용: 서버에 남긴 그 전 주방으로 한 번에 (치운 장까지)
       const redo = step.kind === "asmRedo";
       const ok = await post(`/api/projects/${pid}/assembly/${redo ? "redo" : "undo"}`, {}).then(r=>{runEd?.assemblyRestored?.(r);return true;}, () => false);
       return ok ? { kind: redo ? "asmUndo" : "asmRedo" } : null;
     }
-    const id = liveId(step.id);
+    let id = liveId(step.id);
+    if (step.plan_builtin_source) {
+      id = sourceObjectId(step.plan_builtin_source, outcome);
+      if (!id) return null;
+    }
     if (step.kind === "groupMake") { // 묶기 (되돌리면 풀기)
       const r = await post(`/api/projects/${pid}/groups`, { ids: step.ids.map(liveId) });
       if (step.gid) undoIds[step.gid] = r.group.group_id;
@@ -2656,14 +2683,20 @@ export async function customer(pid) {
     }
     if (step.kind === "selPoses") { // 여러 개 같이 옮기기·돌리기: 전부 한 번에 제자리로 (되돌렸다 다시 놓은 것은 새 번호로)
       const pl = Object.fromEntries(Object.entries(step.poses.placements || {}).map(([i, q]) => [liveId(i), q]));
-      const r = await post(`/api/projects/${pid}/selection`, { op: "restore", poses: { placements: pl, objects: step.poses.objects || {} } });
-      return { kind: "selPoses", poses: r.before };
+      const objects = {};
+      for (const [i, pose] of Object.entries(step.poses.objects || {})) {
+        const source = step.plan_builtin_sources?.[i], target = source ? sourceObjectId(source, outcome) : i;
+        if (target) objects[target] = pose;
+      }
+      if (!Object.keys(pl).length && !Object.keys(objects).length) return null;
+      const r = await post(`/api/projects/${pid}/selection`, { op: "restore", poses: { placements: pl, objects } });
+      return sourceStep({ kind: "selPoses", poses: r.before });
     }
     if (step.kind === "objPose") {
       const o = objOf(id), had = (project.scene_state.object_poses || {})[id];
       if (step.pose) await put(`/api/projects/${pid}/objects/${id}/pose`, step.pose);
       else await api(`/api/projects/${pid}/objects/${id}/pose`, { method: "DELETE" });
-      return { kind: "objPose", id, pose: had && o ? objNow(o) : null };
+      return { kind: "objPose", id, pose: had && o ? objNow(o) : null, ...(step.plan_builtin_source ? { plan_builtin_source: step.plan_builtin_source } : {}) };
     }
     if (step.kind === "opSize") {
       const op = room.openings.find((q) => q.opening_id === step.id);
@@ -2703,7 +2736,7 @@ export async function customer(pid) {
     }
     const hide = step.kind === "objHide";
     await put(`/api/projects/${pid}/objects/${id}/hidden`, { hidden: hide });
-    return { kind: hide ? "objShow" : "objHide", id };
+    return { kind: hide ? "objShow" : "objHide", id, ...(step.plan_builtin_source ? { plan_builtin_source: step.plan_builtin_source } : {}) };
   };
   const redoStack = [];
   const redoBtn = document.getElementById("redo");
@@ -2718,12 +2751,13 @@ export async function customer(pid) {
     syncUndo();
     if (!step) return;
     viewer.cancelHold(); selBad = null; selAsk = null; dropNudge();
-    const back = await applyStep(step);
+    const outcome = {};
+    const back = await applyStep(step, outcome);
     if(fromAssemblyEditor&&!back){toast('장 마감을 복원하지 못했어요. 다시 시도해 주세요',true);return false;}
     if(fromAssemblyEditor)from.pop();
     if (back) { to.push(back); if (to.length > UNDO_MAX) to.shift(); }
     syncUndo();
-    toast(msg);
+    if (!outcome.skippedBuiltin) toast(msg);
     setHint();
     await refresh(true);
   });
@@ -4824,10 +4858,22 @@ export async function customer(pid) {
       if (cur && altKey(cur) === altShown.key) showAlternatives(document.getElementById("insp"), cur, altShown.data);
     });
   };
+  const renderPlanBuiltinReviews = () => {
+    const reviews = room.plan_builtin_reviews || [], box = document.getElementById("planBuiltinReviews");
+    if (!box) return;
+    box.hidden = !reviews.length;
+    box.innerHTML = reviews.length ? `<h3>붙박이장 확인사항</h3><ul>${reviews.map(r => `<li>${esc(r.message)}</li>`).join("")}</ul>` : "";
+    const reviewBtn = document.getElementById("planBuiltinReviewBtn");
+    if (reviewBtn) { reviewBtn.hidden = !reviews.length; reviewBtn.textContent = `붙박이장 확인 ${reviews.length}`; }
+    for (const id of ["extraBtn", "extraBtn2"]) {
+      const btn = document.getElementById(id);
+      if (btn) btn.textContent = `도면·실측${reviews.length ? ` · 확인 ${reviews.length}` : ""}`;
+    }
+  };
   let inspTab = "fit"; // 고른 제품 판에서 마지막으로 본 탭
   const renderInspector = () => {
     laundryPanel?.dispose();laundryPanel=null;
-    studio.classList.remove("cab-sel"); // 맞춤장 패널을 띄웠을 때만 다시 붙인다
+    studio.classList.remove("cab-sel", "plan-builtin-sel"); // 해당 가구 패널을 띄웠을 때만 다시 붙인다
     const box = document.getElementById("insp");
     if (openingDoors?.active() && wallMove?.kind !== "op") {
       studio.classList.remove('alt-sel','wall-sel','laundry-sel');
@@ -4839,10 +4885,12 @@ export async function customer(pid) {
     const sel0 = selPl && project.scene_state.placements.find((q) => q.placement_id === selPl);
     // 지예: 가구·가벽을 골라도 오른쪽은 그대로. 조절은 3D 위 메뉴에서만 (이동·회전·크기·복사·삭제)
     const x = sel0 && !isDecor(sel0.sku) ? sel0 : null;
+    const builtinSelected = !!(selObj && room.objects.find(o => o.object_id === selObj)?.plan_builtin);
+    studio.classList.toggle("plan-builtin-sel", builtinSelected);
     studio.classList.toggle('laundry-sel',!!x&&['washer','dryer','washer_dryer','wash_tower'].includes(prodOf(x.sku)?.category));
     // 넓은 화면은 오른쪽 패널이 없어서, 불가·조건부 제품을 고르면 대안 추천 칸만 카드로 띄운다
     // 실측 대상(실측 필요·구매 보류)도 같은 카드: 단계 한 줄과 잴 값 칸이 보여야 한다 (installflow.js)
-    studio.classList.toggle("alt-sel", !!x && (wantsAlternatives(x) || ["measure", "final_hold"].includes(x.measure?.stage)));
+    studio.classList.toggle("alt-sel", builtinSelected || (!!x && (wantsAlternatives(x) || ["measure", "final_hold"].includes(x.measure?.stage))));
     studio.classList.toggle("wall-sel", !!(wallMove && !x && !selObj)); // 넓은 화면엔 오른쪽 패널이 없어 확장 카드를 3D 오른쪽에 띄운다
     renderAct(); // 카드 클래스를 정한 뒤에 메뉴 자리를 잡는다 (카드 밑에 깔리지 않게)
     document.getElementById("plBox").hidden = !!(x || selObj || wallMove);
@@ -4911,15 +4959,19 @@ export async function customer(pid) {
     if (o) {
       const gone = (project.scene_state.hidden_objects || []).includes(o.object_id);
       const pose = (project.scene_state.object_poses || {})[o.object_id], moved = !!pose;
-      box.innerHTML = `<div class="verdict-strip v-object"><span>스캔된 가구</span><em>${esc(o.object_id)}${pose?.size_m ? " · 크기 바꿈" : moved ? " · 옮김" : ""}</em></div>
+      const builtin = o.plan_builtin, fields = { height_mm: "높이", depth_mm: "깊이", width_mm: "폭", height_m: "높이", depth_m: "깊이", width_m: "폭", height: "높이", depth: "깊이", width: "폭", door_count: "문짝 수", position: "위치" };
+      const estimated = (builtin?.estimated_fields || []).map(k => fields[k] || k);
+      const basis = builtin ? `<p class="hint-sm">도면에서 만든 붙박이장 · 문 ${Number(builtin.door_count) || 1}짝${estimated.length ? `<br>추정 치수: ${esc(estimated.join("·"))}. 실제 치수를 확인해 주세요.` : ""}<br>표시된 크기는 외관 기준입니다. 제작·설치 여유는 별도로 확인해 주세요.</p>` : "";
+      box.innerHTML = `<div class="verdict-strip v-object"><span>${builtin ? "도면에서 만든 가구" : "스캔된 가구"}</span><em>${builtin ? "도면 윤곽 기준" : esc(o.object_id)}${pose?.size_m ? " · 크기 바꿈" : moved ? " · 옮김" : ""}</em></div>
         <h2 class="insp-name">${esc(objName(o) || o.category)}</h2>
         <p class="insp-meta">${o.bbox_m.w.toFixed(2)} × ${o.bbox_m.d.toFixed(2)} m · 높이 ${o.bbox_m.h.toFixed(2)} m</p>
         <div class="tool-row">${gone ? "" : `<button class="small ghost" id="orl" title="왼쪽으로 45° (Shift+R)">⟲ 45°</button><button class="small ghost" id="orr" title="오른쪽으로 45° (R)">⟳ 45°</button>`}
           ${moved ? `<button class="small ghost" id="oreset" title="스캔한 자리·크기로">원래대로</button>` : ""}<span class="spacer"></span><button class="small danger" id="hide" title="Delete">${gone ? "되돌리기" : "치우기"}</button></div>
-        <p class="hint-sm" title="크기는 '크기 조절'이나 끝 손잡이로 바꿔요. 바꾼 가구는 판정·동선에도 반영되고, 원래 스캔은 그대로 남습니다.">끌거나 '이동'을 눌러 옮겨요</p>`;
+        ${basis}<p class="hint-sm" title="크기는 '크기 조절'이나 끝 손잡이로 바꿔요. 바꾼 가구는 판정·동선에도 반영되고, 원래 ${builtin ? "도면" : "스캔"}은 그대로 남습니다.">끌거나 '이동'을 눌러 옮겨요</p>`;
       box.querySelector("#hide").onclick = guard(async () => {
         viewer.cancelHold(); setHint();
         await put(`/api/projects/${pid}/objects/${o.object_id}/hidden`, { hidden: !gone });
+        remember({ kind: gone ? "objHide" : "objShow", id: o.object_id });
         if (!gone) selObj = null;
         await refresh(true);
       });
@@ -5676,6 +5728,7 @@ export async function customer(pid) {
   const draw = () => {
     syncOutlines();
     if (!project || !room) return; // 집을 다 받기 전에 3D를 누른 경우
+    renderPlanBuiltinReviews();
     pv = planView(svg, room, { selectedWall: wallMove?.id || undefined, zones: [], placements: project.scene_state.placements, hidden: project.scene_state.hidden_objects, hiddenOpenings: project.scene_state.hidden_openings,
       selectedPl: selPl, selectedMany: multi.size >= 2 ? [...multi] : [], selectedObj: selObj, overlay: overlay + diningHintSvg(project.scene_state.kitchen_assembly?.dining_reservation), viewDeg: viewTurnDeg(project, room), edgePx: dims?.available ? DIM_EDGE_PX : undefined, northDeg: simOn("daylight") ? project.site?.north_deg ?? 0 : null, hoodCandidates: hoodCands(), pins: homeInfo?.pins });
     svg.classList.toggle("wall-pick", !!(wallMove || wallPicking)); // 벽 고르기: 문짝·여는 호를 눌러도 그 문의 벽 (style.css)

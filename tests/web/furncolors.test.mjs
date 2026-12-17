@@ -99,3 +99,16 @@ test("욕실 개수대는 세면대 모양(basin)으로 그리고, 하부장 문
   assert.equal(lookOfObject(objs[1], 2.3, ["s1"]), "sink");
   assert.deepEqual(partsOf("basin").map((p) => p.key), ["door", "faucet"]);
 });
+
+test('도면 붙박이장은 낮거나 천장에 닿아도 실제 부재와 같은 문·안쪽 칸 색상을 쓴다', async()=>{
+  const {lookOfObject,objectLooks,partsOf,runOf}=await import('../../apps/web/js/furncolors.js');
+  for(const h of [.95,2.4]){
+    const o={object_id:'builtin',category:'storage',position:[0,h/2,0],bbox_m:{w:1.2,h,d:.6},plan_builtin:{source_id:'a'}};
+    const normal={...o,object_id:'normal',plan_builtin:null,position:[1.2,h/2,0]};
+    assert.equal(lookOfObject(o,2.4),'storage');
+    assert.deepEqual(objectLooks([o,normal]),{builtin:'storage'});
+    assert.deepEqual(partsOf(lookOfObject(o,2.4)).map(p=>p.key),['door','niche']);
+    assert.deepEqual(runOf([o,normal],'builtin',2.4),['builtin']);
+    assert.deepEqual(runOf([normal,o],'normal',2.4),['normal']);
+  }
+});
