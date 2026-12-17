@@ -34,8 +34,8 @@ def test_outline_and_frontline_make_one_independent_builtin_with_assumed_height(
     assert unit.position == pytest.approx((1.0, 1.2, 0.4))
     assert (-math.sin(unit.yaw_rad), math.cos(unit.yaw_rad)) == pytest.approx((0, 1), abs=1e-3)
     assert unit.plan_builtin.label == "붙박이장" and unit.plan_builtin.door_count == 4
-    assert unit.plan_builtin.estimated_fields == ["height"]
-    assert {"outline", "frontline", "text"} <= set(unit.plan_builtin.evidence)
+    assert unit.plan_builtin.estimated_fields == ["width", "depth", "height"]
+    assert {"outline", "frontline", "text", "scaled_outline"} <= set(unit.plan_builtin.evidence)
     assert room.walls == before.walls and room.openings == before.openings
     assert not room.plan_builtin_reviews
     assert Room.model_validate_json(room.model_dump_json()) == room
@@ -68,7 +68,7 @@ def test_other_storage_and_dressing_room_labels_are_not_converted(label):
 def test_explicit_height_and_low_cabinet_are_not_promoted_to_ceiling(changes, expected, estimated):
     unit, = builtins(room_from_plan(plan([candidate(**changes)])))
     assert unit.bbox_m.h == expected and unit.position[1] == expected / 2
-    assert unit.plan_builtin.estimated_fields == estimated
+    assert unit.plan_builtin.estimated_fields == ["width", "depth", *estimated]
 
 
 @pytest.mark.parametrize("changes", [
@@ -178,3 +178,31 @@ def test_only_new_pixel_closet_front_is_raised_with_its_cabinet_to_the_ceiling()
     assert unit.bbox_m.h == 2.4 and unit.position[1] == 1.2
     assert [(o.height_m, o.closet) for o in room.openings] == [(2.4, True), (2.1, False)]
     assert all(w.scanned.height_m == 2.4 for w in room.walls)
+
+
+def test_orphan_pixel_symbol_without_a_front_is_reviewed_and_does_not_hide_a_room():
+    room = room_from_plan(plan(symbols=[PlanSymbol(kind="closet", x1=100, y1=100, x2=1900, y2=700)]))
+    assert not builtins(room) and len(room.plan_builtin_reviews) == 1
+    assert not any(l.text == "붙박이장" for l in room.labels)
+
+
+def test_pixel_geometry_can_supply_missing_outline_for_an_explicit_low_height_label():
+    walls = WALLS + [PlanWall(x1=4060, y1=0, x2=4060, y2=4000, exterior=False)]
+    room = room_from_plan(plan([{"label": "붙박이장", "anchor_mm": (4500, 2000), "height_mm": 900, "low": True}],
+        walls=walls, openings=[PlanOpening(type="sliding_door", wall=4, offset_mm=300, width_mm=3400, closet=True, leaves=8)],
+        symbols=[PlanSymbol(kind="closet", x1=4110, y1=300, x2=4900, y2=3700)]))
+    unit, = builtins(room)
+    assert unit.bbox_m.h == .9 and unit.plan_builtin.door_count == 8
+    assert "height" not in unit.plan_builtin.estimated_fields and not room.plan_builtin_reviews
+    assert room.openings[0].height_m == .9
+
+
+def test_conflicting_door_count_does_not_override_the_pixel_evidence():
+    walls = WALLS + [PlanWall(x1=4060, y1=0, x2=4060, y2=4000, exterior=False)]
+    explicit = candidate(outline_mm=[(4110, 300), (4900, 300), (4900, 3700), (4110, 3700)],
+                         frontline_mm=[(4110, 300), (4110, 3700)], door_count=4)
+    room = room_from_plan(plan([explicit], walls=walls,
+        openings=[PlanOpening(type="sliding_door", wall=4, offset_mm=300, width_mm=3400, closet=True, leaves=8)],
+        symbols=[PlanSymbol(kind="closet", x1=4110, y1=300, x2=4900, y2=3700)]))
+    unit, = builtins(room)
+    assert unit.plan_builtin.door_count == 8 and len(room.plan_builtin_reviews) == 1
