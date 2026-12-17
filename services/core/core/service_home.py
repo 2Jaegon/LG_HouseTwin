@@ -523,6 +523,20 @@ class HomeMixin:
                 kinds.append(r["plan_kind"])
                 works += r["work_ko"]
                 lines.append(f"{CAT_KO.get(prod.category, prod.name)}: {U.headline('fit', r)}")  # 가전마다 공간 판정 · 설비 판정
+        for at in c.get("_extra_placements", []):
+            prod = self.catalog.get(at["sku"])
+            for o in self._owned_overlaps(h, at):
+                label = CAT_KO.get(o["category"], o["category"])
+                if o.get("keep"):
+                    blocked = True
+                    notes.append(f"현재 위치를 유지하는 기존 {label}와 겹쳐요")
+                else:
+                    moves.append(f"보유 {label}")
+            r = U.judge({"sku": prod.sku, "category": prod.category, "name": prod.name,
+                         "needs_drain": prod.needs_drain}, at, h["pins"])
+            kinds.append(r["plan_kind"])
+            works += r["work_ko"]
+            lines.append(f"{CAT_KO.get(prod.category, prod.name)} · {U.headline('fit', r)}")
         if works:
             notes.append("별도 공사 검토안: " + "·".join(dict.fromkeys(works)) + " (공사 여부는 현장 확인 뒤 정해요)")
             kind = "work"

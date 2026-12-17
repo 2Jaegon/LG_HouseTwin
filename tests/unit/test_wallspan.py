@@ -88,6 +88,27 @@ def test_saved_legacy_run_keeps_its_origin_and_does_not_absorb_a_neighbor():
     assert svc._wall_info(geometry_room(), "a", project)["wall_ids"] == ["a"]
 
 
+def test_plan_span_cache_respects_hidden_walls_and_saved_runs(monkeypatch):
+    from unittest.mock import Mock
+    from core import service_runs
+    svc = service_runs.RunMixin()
+    room = geometry_room()
+    compute = Mock(wraps=service_runs.wall_chains)
+    monkeypatch.setattr(service_runs, "wall_chains", compute)
+    with service_runs.plan_wall_cache():
+        first = svc._wall_span(room, "a")
+        first["wall_ids"].clear()
+        assert svc._wall_span(room, "b")["wall_ids"] == ["a", "b"]
+        assert compute.call_count == 1
+        hidden = {"scene_state": {"hidden_walls": ["b"]}}
+        assert svc._wall_span(room, "a", hidden)["wall_ids"] == ["a"]
+        saved = {"scene_state": {"cab_runs": [{"wall_id": "b"}]}}
+        assert svc._wall_span(room, "b", saved)["wall_ids"] == ["b"]
+    count = compute.call_count
+    svc._wall_span(room, "b")
+    assert compute.call_count == count + 1
+
+
 def test_hidden_middle_wall_does_not_bridge_a_gap():
     from core.service_runs import RunMixin
     from core.models import Room

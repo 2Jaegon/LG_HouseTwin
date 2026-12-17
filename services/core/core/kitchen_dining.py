@@ -4,8 +4,24 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+from contextlib import contextmanager
+from contextvars import ContextVar
+from copy import deepcopy
 
 from .kitchen_area import polygon_inside, _cuts, in_poly
+
+
+_RESERVATIONS = ContextVar("dining_reservations", default=None)
+
+
+@contextmanager
+def reservation_cache():
+    """현재 배치안 계산 한 번에 한해 동일한 입력의 식탁 자리를 재사용한다."""
+    token = _RESERVATIONS.set({})
+    try:
+        yield
+    finally:
+        _RESERVATIONS.reset(token)
 
 
 def overlap(a, b):
@@ -20,8 +36,35 @@ def _box(x, z, w, d, yaw):
     return [[round(x+a*u[0]+b*v[0],5), round(z+a*u[1]+b*v[1],5)] for a,b in ((-w/2,-d/2),(w/2,-d/2),(w/2,d/2),(-w/2,d/2))]
 
 
+def _bounds(polygon):
+    xs, zs = zip(*polygon)
+    return min(xs), min(zs), max(xs), max(zs)
+
+
+def _blocked(clearance, obstacles):
+    # 확실히 떨어진 벽만 건너뛴다. 경계가 닿거나 겹치면 원래 다각형 검사를 거친다.
+    left, top, right, bottom = _bounds(clearance)
+    for (x0, z0, x1, z1), polygon in obstacles:
+        if x1 < left or right < x0 or z1 < top or bottom < z0:
+            continue
+        if overlap(clearance, polygon):
+            return True
+    return False
+
+
 def reservations(polygon, seats, obstacles=(), *, limit=16):
     """선택 영역에 전체 본체+의자 인출 공간이 들어가는 결정적 후보. 치수는 설계 가정."""
+    cache = _RESERVATIONS.get()
+    if cache is None:
+        return _reservations(polygon, seats, obstacles, limit)
+
+    key = json.dumps([polygon, seats, obstacles, limit], separators=(",", ":"))
+    if key not in cache:
+        cache[key] = _reservations(polygon, seats, obstacles, limit)
+    return deepcopy(cache[key])
+
+
+def _reservations(polygon, seats, obstacles, limit):
     if len(polygon) < 3:
         return []
     seats = min(6, max(1, seats))
@@ -33,6 +76,7 @@ def reservations(polygon, seats, obstacles=(), *, limit=16):
     x0,x1=min(p[0] for p in polygon),max(p[0] for p in polygon)
     z0,z1=min(p[1] for p in polygon),max(p[1] for p in polygon)
     angles = sorted({round(math.atan2(b[1]-a[1],b[0]-a[0]) % math.pi,6) for a,b in zip(polygon,polygon[1:]+polygon[:1])})
+    bounded = [(_bounds(o), o) for o in obstacles if o]
     out=[]
     for yaw in angles:
         bw=abs(math.cos(yaw))*ew+abs(math.sin(yaw))*ed
@@ -45,7 +89,7 @@ def reservations(polygon, seats, obstacles=(), *, limit=16):
                 x=x0+bw/2+(x1-x0-bw)*ix/nx
                 z=z0+bd/2+(z1-z0-bd)*iz/nz
                 clearance=_box(x,z,ew,ed,yaw)
-                if not polygon_inside(clearance,polygon,tol=0) or any(overlap(clearance, o) for o in obstacles):
+                if not polygon_inside(clearance, polygon, tol=0) or _blocked(clearance, bounded):
                     continue
                 table=_box(x,z,width/1000,depth/1000,yaw)
                 ident=hashlib.sha1(json.dumps([table,seats],sort_keys=True).encode()).hexdigest()[:12]
