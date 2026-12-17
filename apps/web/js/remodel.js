@@ -1732,8 +1732,8 @@ export async function customer(pid) {
       lookWall: (wid) => { const w = room.walls.find((q) => q.wall_id === wid); if (w) viewer.lookAt([(w.start[0] + w.end[0]) / 2, (w.start[1] + w.end[1]) / 2]); },
       markWall: (wid) => { const w = wid && room.walls.find((q) => q.wall_id === wid); viewer.markWall(w ? { start: w.start, end: w.end } : null); },
       markKitchenArea: (polygon) => viewer.markKitchenArea(polygon),
-      // 배치안에 넣을 가전 고르기: 빌트인·빌트인 핏, 판매 중, 치수 있는 모델 (색은 카탈로그 cmf 값 그대로)
-      planProducts: (cats) => catalog.filter((p) => (!cats||cats.includes(p.category)) && (opts.hauni||["built_in", "built_in_look"].includes(p.install_type) && p.sale_status !== "discontinued" && p.product_dims_mm?.w))
+      // 설치 유형과 무관하게 판매·치수를 확인하고 실제 배치 및 설치 판정은 서버에서 처리한다.
+      planProducts: (cats) => catalog.filter((p) => (!cats||cats.includes(p.category)) && (opts.hauni||p.purchase_eligible !== false && p.listed !== false && p.sale_status !== "discontinued" && p.product_dims_mm?.w))
         .map((p) => ({ ...p, category_label:p.category_label||CATEGORY[p.category]||p.category, color: (p.cmf_options || []).map((c) => c.color).filter(Boolean).join(" / ") || null })),
       categoryLabel:c=>catalog.find(p=>p.category===c)?.category_label||CATEGORY[c]||c,
       look: (xz) => viewer.lookAt(xz),
