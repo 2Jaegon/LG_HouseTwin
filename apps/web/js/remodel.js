@@ -1861,6 +1861,7 @@ export async function customer(pid) {
   const roomFloor = () => project?.scene_state.room_floors || {};
   const finishSet = () => {
     const out = Object.fromEntries(["wall", "floor"].map((k) => [k, finById(curFinish(k)?.id)]).filter(([, f]) => f));
+    if (out.wall) out.wallTone = curFinish("wall").tone; // 세운 벽(decor:wall)에 바를 집 전체 벽지 톤
     const { places, sides } = PL(), shape = (rid) => places.find((q) => q.room_id === rid)?.polygon;
     const looks = (m) => Object.entries(m).map(([rid, v]) => [rid, finById(v.id) ? { finish: finById(v.id), tone: v.tone } : null]).filter(([rid, v]) => v && shape(rid));
     const rooms = Object.fromEntries(looks(roomFin()).map(([rid, v]) => [rid, { ...v, polygon: shape(rid) }])); // 모양: 보는 들어 있는 방 벽지

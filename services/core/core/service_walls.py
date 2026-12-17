@@ -20,6 +20,17 @@ UNDO_N = 20  # 벽 옮기기·높이·창 넣기를 되돌릴 수 있는 수 (�
 SS_WALL_KEYS = ("hidden_walls", "hidden_openings", "wall_colors", "wall_materials")
 
 
+def unpaint_built_walls(st: dict, poly=None) -> None:
+    """직접 세운 벽(decor:wall)에 고른 색을 지운다: 벽지를 칠하면 스캔 벽 wall_colors처럼 벽지가 우선 (웹 room3d.builtWallLook).
+    poly(방·영역 모양)를 주면 그 안에 선 벽만"""
+    from worker.rooms import _inside
+
+    for x in st.get("placements") or []:
+        if x.get("sku") == "decor:wall" and x.get("center_xz") and (not poly or len(poly) < 3 or _inside(tuple(x["center_xz"]), [tuple(q) for q in poly])):
+            x.pop("hex", None)
+            x.pop("part_colors", None)
+
+
 class WallMixin:
     def _drawing_frame(self, pid: str, p: dict):
         """벽이 도면에서 온 집이면 '도면 좌표 → 집 좌표' 함수, 아니면 None"""
@@ -174,6 +185,7 @@ class WallMixin:
                 put=[(*span(fixed, after[o]), after[o].type) for o in put_ids],
                 take=[span(room, before[o]) for o in take])
         self._forget_walls(p, set(remove), fixed)
+        self._carry_room_paint(pid, p, fixed)
         self._save_room(pid, fixed)
         self._rejudge_all(self.get_room(pid), p)
         self._save_project(p)
@@ -289,6 +301,7 @@ class WallMixin:
         return self._wall_saved(pid, p, fixed, {"undone": True})
 
     def _wall_saved(self, pid: str, p: dict, fixed, out: dict) -> dict:
+        self._carry_room_paint(pid, p, fixed)
         self._save_room(pid, fixed)
         self._rejudge_all(self.get_room(pid), p)
         self._save_project(p)
