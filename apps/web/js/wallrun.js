@@ -6,7 +6,7 @@ import { bayCardHtml } from "./baycard.js";
 import { appListHtml, wirePickList } from "./cabpick.js";
 import { CATEGORY, esc } from "./core.js";
 import { openEdit, editPolygon, wireEditor } from "./kitchenarea.js";
-import { addSku, applyHouseholdContext, dropSku, findPlan, flowHtml, invalidateFlow, locationReady, newFlow, planReady, planRequest, productStatus, replaceAppliances, samePlanRequest, setDining, setFurniturePreferences, setIsland, setIslandShapes, setReference, setScope, setSite, setWall, setWallRange, setZone, toggleClear, toggleWall } from "./planflow.js";
+import { addSku, applyHouseholdContext, dropSku, findPlan, flowHtml, invalidateFlow, locationReady, newFlow, planReady, planRequest, planSkus, productStatus, replaceAppliances, samePlanRequest, setDining, setFurniturePreferences, setIsland, setIslandShapes, setReference, setScope, setSite, setWall, setWallRange, setZone, toggleClear, toggleWall } from "./planflow.js";
 import { capturePanelState, restorePanelState } from "./panelstate.js";
 import { hauniPanes } from "./hdpanes.js";
 import { revealPane } from "./panetabs.js";
@@ -586,7 +586,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     areaExisting:()=>ctx.areaExisting?.(st.flow?.zone)||[],
     existingList: () => {
       const fs = st.flow, wall = fs?.scope === "wall" && fs.wall_id;
-      return existingAppliances(ctx.placed(), ctx.room.objects || [], { category: ctx.category, polygon: fs?.scope === "kitchen" ? fs.zone?.polygon_m : null,
+      return existingAppliances(ctx.placed(), ctx.room.objects || [], { category: ctx.category, polygon: wall ? null : fs?.zone?.polygon_m,
         inside: wall ? (xz) => nearWalls(ctx.room, xz).some((n) => n.w.wall_id === wall && n.d < 0.9) : null });
     },
     designApps: (manual) => st.flow ? designAppsHtml(st.flow, flowH, manual) : "",
@@ -638,9 +638,9 @@ export function openRunEditor(mount, ctx, start = {}) {
     const epoch = previewEpoch, seq = fs.requestSeq;
     const missing = Object.fromEntries([...(fs.plans?.not_placed || []), ...(c.unplaced || [])].map((u) => [u.sku, u.why]));
     const models = Object.fromEntries(previous.filter(x=>["shown","box"].includes(x.state)).map(x=>[x.sku,x.state === "shown" ? "ok" : "fail"]));
-    const show = () => { if (currentPreview(epoch) && st.flow === fs && fs.requestSeq === seq && fs.previewId === id) { fs.status = productStatus(fs.skus, placements, missing, models); render(); } };
+    const show = () => { if (currentPreview(epoch) && st.flow === fs && fs.requestSeq === seq && fs.previewId === id) { fs.status = productStatus(planSkus(fs), placements, missing, models); render(); } };
     show();
-    fs.skus.filter((sku) => placements.some((p) => p.sku === sku && !p.cab))
+    planSkus(fs).filter((sku) => placements.some((p) => p.sku === sku && !p.cab))
       .forEach((sku) => ctx.modelShown?.(sku).then((m) => { models[sku] = m; show(); }));
   };
   // ---------- 주방 영역 (kitchenarea.js): 그리기·고치기 → 서버 저장(서버도 방 밖·너무 좁음 검사) → 배치안 다시 계산 ----------
@@ -1658,7 +1658,7 @@ export function openRunEditor(mount, ctx, start = {}) {
       if(r.changed.includes('zone'))st.flow={...fs};
       if (r.changed.includes("scope")) ctx.markWall?.(null);
       render();
-      if(r.actions.includes('preview')&&fs.areaFirst&&(fs.scope==='space'||!planSkus(fs).length)){if(fs.zone?.purpose==='living'&&fs.interests?.includes('tv_storage'))previewArea('tv_storage');else if(Object.keys(fs.selected_finishes||{}).length)previewArea('finishes');else ctx.toast('이 공간은 등록된 가구를 골라 직접 배치해 주세요');}
+      if(r.actions.includes('preview')&&fs.areaFirst&&!planSkus(fs).length){if(fs.zone?.purpose==='living'&&fs.interests?.includes('tv_storage'))previewArea('tv_storage');else if(Object.keys(fs.selected_finishes||{}).length)previewArea('finishes');else ctx.toast('이 공간은 등록된 가구를 골라 직접 배치해 주세요');}
       else if (r.actions.includes("preview") && planReady(fs)) flowRun();
       return { ...r, ready: planReady(fs) };
     },
@@ -1668,7 +1668,7 @@ export function openRunEditor(mount, ctx, start = {}) {
       const r=applyCatalogResponse(fs,out,sentRev,{...flowH,...(sentRegion===undefined?{}:{sentRegion})});
       if(out.catalog_result&&!r.kept.includes('needs')&&!r.kept.includes('zone'))fs.recommendation_key=recommendationKey(fs,ctx.homeProfile?.());
       if(r.changed.includes('zone'))st.flow={...fs};render();
-      if(r.actions.includes('preview')&&fs.areaFirst&&(fs.scope==='space'||!planSkus(fs).length)){if(fs.zone?.purpose==='living'&&fs.interests?.includes('tv_storage'))previewArea('tv_storage');else if(Object.keys(fs.selected_finishes||{}).length)previewArea('finishes');else ctx.toast('이 공간은 등록된 가구를 골라 직접 배치해 주세요');}
+      if(r.actions.includes('preview')&&fs.areaFirst&&!planSkus(fs).length){if(fs.zone?.purpose==='living'&&fs.interests?.includes('tv_storage'))previewArea('tv_storage');else if(Object.keys(fs.selected_finishes||{}).length)previewArea('finishes');else ctx.toast('이 공간은 등록된 가구를 골라 직접 배치해 주세요');}
       else if(r.actions.includes('preview')&&planReady(fs))flowRun();
       if(r.actions.includes('catalog'))focusAppliances();
       return {...r,ready:planReady(fs)};
