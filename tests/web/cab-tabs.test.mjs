@@ -7,8 +7,8 @@ const kitchen = await import('../../apps/web/js/kitchen.js');
 
 const cab = (kind='fridge') => ({placement_id:'c1', cab:{kind, mode:'new', outer_mm:{w:958,h:2300,d:720}, parts:{side_l:18,side_r:18,upper_h:400,doors:2}, finish:{}}});
 const panel = (o={}) => kitchen.cabPanelHtml({x:cab(o.kind), app:null, product:null, kind:{label:'냉장고장'}, finishes:{}, candidates:[], ...o});
-const tabs = (html) => [...html.matchAll(/role="tab"[^>]*data-cab-tab="(\w+)"/g)].map((m)=>m[1]);
-const shown = (html) => [...html.matchAll(/data-cab-page="(\w+)"(?![^>]*hidden)/g)].map((m)=>m[1]);
+const tabs = (html) => [...html.matchAll(/role="tab"[^>]*data-pane-tab="(\w+)"/g)].map((m)=>m[1]);
+const shown = (html) => [...html.matchAll(/data-pane="(\w+)"(?![^>]*hidden)/g)].map((m)=>m[1]);
 
 test('가전 장은 제품·치수·마감·붙이기 탭, 가전 없는 장은 제품 탭이 없다', () => {
   assert.deepEqual(tabs(panel()), ['product','size','finish','set']);
@@ -18,7 +18,7 @@ test('가전 장은 제품·치수·마감·붙이기 탭, 가전 없는 장은 
 test('고른 탭 한 장만 보이고, 없는 탭을 고르면 첫 탭', () => {
   assert.deepEqual(shown(panel({page:'finish'})), ['finish']);
   assert.deepEqual(shown(panel({kind:'drawer', page:'product'})), ['size']);
-  assert.match(panel({page:'set'}), /data-cab-tab="set"[^>]*aria-selected="true"/);
+  assert.match(panel({page:'set'}), /data-pane-tab="set"[^>]*aria-selected="true"/);
 });
 
 test('붙이기 탭: 서랍장·싱크·하부장·키큰장·오픈장·상부장을 왼쪽·오른쪽에 붙인다', () => {
@@ -31,11 +31,13 @@ test('붙이기 탭: 서랍장·싱크·하부장·키큰장·오픈장·상부�
 
 test('탭 누르기와 붙이기 단추가 화면에 알린다', () => {
   const seen = [];
-  const el = (data) => ({dataset:data, addEventListener:(_, fn)=>fn()});
+  const el = (data) => ({dataset:data, addEventListener:(_, fn)=>fn(), classList:{toggle(){}}, setAttribute(){}});
+  const tab = el({paneTab:'set'});
   const box = {querySelector(sel){ return sel==='[data-attach-side].on' ? {dataset:{attachSide:'1'}} : null; },
-    querySelectorAll(sel){ return sel==='[data-cab-tab]' ? [el({cabTab:'set'})] : sel==='[data-attach]' ? [el({attach:'drawer'})] : []; }};
+    querySelectorAll(sel){ return sel==='[data-pane-tab]' ? [tab] : sel==='[data-attach]' ? [el({attach:'drawer'})] : []; }};
   kitchen.wireCabPanel(box, cab(), {close(){}, patch(){}, appliance(){}, appSku:()=>null, finish(){}, also(){}, page:(p)=>seen.push(['page',p]), attach:(k,s)=>seen.push(['attach',k,s])});
-  assert.deepEqual(seen, [['page','set'],['attach','drawer',1]]);
+  tab.onclick();
+  assert.deepEqual(seen, [['attach','drawer',1],['page','set']]);
 });
 
 test('설명 글은 툴팁으로: 제품 줄 아래 작은 설명 줄이 없다', () => {

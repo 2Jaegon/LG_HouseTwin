@@ -1343,11 +1343,7 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .cab-panel { display: flex; flex-direction: column; gap: 12px; }
 .cab-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
 .cab-head .insp-name { margin: 2px 0 0; }
-.cab-tabs { position: sticky; top: 0; z-index: 2; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; margin: 0 -2px; background: var(--sheet, #fff); border-bottom: 1px solid var(--line-soft); }
-.cab-tabs button { min-height: 44px; padding: 0 4px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; box-shadow: none; color: var(--graphite); font-size: 14px; font-weight: 600; }
-.cab-tabs button:hover { color: var(--ink); background: none; }
-.cab-tabs button.on { color: var(--ink); border-bottom-color: var(--ink); font-weight: 700; }
-.cab-tabs button:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.studio .cab-panel > .pane-tabs { position: sticky; top: 0; z-index: 2; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin: 0; }
 .cab-page { display: flex; flex-direction: column; gap: 12px; }
 .cab-page[hidden] { display: none; }
 .cab-attach { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }

@@ -4739,7 +4739,7 @@ export async function customer(pid) {
     const scroller = box.closest(".side-body"), keep = scroller && scroller.dataset.cab === x.placement_id ? scroller.scrollTop : 0;
     const open = [...box.querySelectorAll("details")].map((d) => d.open);
     box.innerHTML = cabPanelHtml({ x, app, product, kind: cabKind(x.cab.kind), finishes: cabInfo.finishes, candidates: cabCandidates(x.cab.kind, x.cab.mode), others, report, pick: cabAlso, page: cabPage, side: cabSide });
-    const pageOf = (k) => box.querySelector(`[data-cab-page="${k}"]`);
+    const pageOf = (k) => box.querySelector(`.cab-page[data-pane="${k}"]`);
     if (app && pageOf("product")) { pageOf("product").insertAdjacentHTML("beforeend", doorRowHtml(app.placement_id)); wireDoorRow(box, app.placement_id); }
     // 검사 치수: 장 본체와 본체 밖 부재(손잡이·천장 마감판·수전), 장에 든 가전은 그 모델과 견준다 (⑥)
     pageOf("size")?.insertAdjacentHTML("afterbegin", dimsHtml(dimsBasis(x, null, null), cabExtras(x.cab)));
@@ -4760,7 +4760,7 @@ export async function customer(pid) {
       cabOnly: () => removeCabOnly(x),
       finish: (part, finish) => cabCall(() => post(`/api/projects/${pid}/cabinets/finish`, { ids: [x.placement_id, ...cabAlso], part, finish })),
       also: (ids) => { cabAlso = ids; },
-      page: (k) => { cabPage = k; renderInspector(); },
+      page: (k) => { cabPage = k; },
       side: (v) => { cabSide = v; renderInspector(); },
       attach: (kind, side) => cabCall(async () => {
         const r = await post(`/api/projects/${pid}/cabinets/${x.placement_id}/beside`, { kind, side });

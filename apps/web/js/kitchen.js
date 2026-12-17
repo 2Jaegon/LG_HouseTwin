@@ -1,5 +1,6 @@
 // 빌트인 주방 화면: 라이브러리 타일, 오른쪽 맞춤장 패널(공식 기준 판정 · 3D 문 열림 근사 · 치수·부재 · 마감).
 // 판정 숫자는 서버(cab_check)가 낸 값만 보여 준다. 문 열림 근사는 cabinet.js doorCheck가 계산한다.
+import { paneTabs, paneAttr, wirePaneTabs } from "./panetabs.js";
 import { boxObstacle, cabObstacles, doorCheck, doorsOf, leafCorners, KIND_LABEL, OPEN_DEG, STEP_DEG } from "./cabinet.js";
 import { bayCardHtml } from "./baycard.js";
 import { span } from "./collide.js";
@@ -233,7 +234,7 @@ export function cabPanelHtml({ x, app, product, kind, finishes, candidates = [],
   const many = others.length ? `<div class="cab-many"><span>같이 바꿀 장</span>${others.map((o) => `<label class="chip"><input type="checkbox" data-also="${esc(o.id)}" ${pick.includes(o.id) ? "checked" : ""}>${esc(o.label)}</label>`).join("")}</div>` : "";
   const tabs = CAB_TABS.filter(([k]) => k !== "product" || host);
   const on = tabs.some(([k]) => k === page) ? page : tabs[0][0];
-  const pg = (k, body) => tabs.some(([t]) => t === k) ? `<div class="cab-page" data-cab-page="${k}" role="tabpanel"${k === on ? "" : " hidden"}>${body}</div>` : "";
+  const pg = (k, body) => tabs.some(([t]) => t === k) ? `<div class="cab-page" role="tabpanel" ${paneAttr(k, on)}>${body}</div>` : "";
   const modeSeg = host ? `<div class="seg2 cab-mode" role="group" aria-label="만드는 방법" title="${existing ? "줄자로 잰 장 안쪽 치수를 그대로 써요. 가전을 바꿔도 장 크기는 그대로예요" : "공식 기준이 있는 가전은 안쪽 권장 치수로 장을 맞춰요. 숫자는 설계값이에요"}"><button data-mode="new" aria-pressed="${!existing}" class="${existing ? "" : "on"}">새 장 설계</button><button data-mode="existing" aria-pressed="${existing}" class="${existing ? "on" : ""}">기존 장에 넣기</button></div>` : "";
   const sizePage = `${modeSeg}
       <div class="cab-grid">${numIn("ow", c.outer_mm.w, "폭")}${numIn("oh", c.outer_mm.h, "높이")}${numIn("od", c.outer_mm.d, "깊이")}</div>
@@ -251,7 +252,7 @@ export function cabPanelHtml({ x, app, product, kind, finishes, candidates = [],
   return `<div class="cab-panel">
     <div class="cab-head"><div><span class="cab-kicker">맞춤장</span><h2 class="insp-name">${esc(kind?.label || KIND_LABEL[c.kind])}</h2></div>
       <button class="ghost small insp-close" id="inspClose" aria-label="선택 풀기">닫기</button></div>
-    <div class="cab-tabs" role="tablist" aria-label="맞춤장 편집">${tabs.map(([k, l]) => `<button role="tab" data-cab-tab="${k}" aria-selected="${k === on}" class="${k === on ? "on" : ""}">${l}</button>`).join("")}</div>
+    ${paneTabs("맞춤장 편집", tabs, on)}
     ${pg("product", `${appRow}${picker}${x.cab_check ? verdictHtml(x.cab_check, c.kind) : ""}${doorHtml(report)}`)}
     ${pg("size", sizePage)}
     ${pg("finish", `${fin}${many}`)}
@@ -263,7 +264,7 @@ export function cabPanelHtml({ x, app, product, kind, finishes, candidates = [],
  *  다른 제품을 고르면 장 크기는 그대로 둔다 (지예 12-17: 빈 장에 여러 제품을 넣어 보기). 맞추려면 '이 제품 크기에 맞추기' */
 export function wireCabPanel(box, x, on) {
   box.querySelector("#inspClose")?.addEventListener("click", on.close);
-  box.querySelectorAll("[data-cab-tab]").forEach((b) => b.addEventListener("click", () => on.page?.(b.dataset.cabTab)));
+  wirePaneTabs(box, (k) => on.page?.(k)); // 다시 그리지 않고 칸만 바꾼다 (보던 탭은 화면이 기억)
   box.querySelectorAll("[data-attach-side]").forEach((b) => b.addEventListener("click", () => on.side?.(Number(b.dataset.attachSide))));
   box.querySelectorAll("[data-attach]").forEach((b) => b.addEventListener("click", () => on.attach?.(b.dataset.attach, Number(box.querySelector("[data-attach-side].on")?.dataset.attachSide || 1))));
   box.querySelectorAll(".cab-mode [data-mode]").forEach((b) => b.addEventListener("click", () => {

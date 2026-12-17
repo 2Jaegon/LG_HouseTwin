@@ -50,7 +50,7 @@ test('장 패널: 제품 빼기와 장만 지우기가 따로 있고, 치수 탭
   const html = kitchen.cabPanelHtml({x:cabX(), app:{sku:'W1', placement_id:'a1'}, product:{name:'워시타워'}, kind:{label:'가전 키큰장'}, finishes:{}, candidates:[{sku:'W1',name:'워시타워',rule:false}]});
   assert.match(html, /id="cabOut"[^>]*>제품 빼기/);
   assert.match(html, /id="cabOnly"[^>]*>장만 지우기/);
-  assert.match(html, /data-cab-page="size"[\s\S]*data-ow[\s\S]*data-oh[\s\S]*data-od/);
+  assert.match(html, /data-pane="size"[\s\S]*data-ow[\s\S]*data-oh[\s\S]*data-od/);
   assert.match(html, /id="cabSuggest"[^>]*>이 제품에 맞추기/); // 공식 기준이 없어도 몸체 + 설치 여유로 맞출 수 있다
 });
 
