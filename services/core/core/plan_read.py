@@ -456,9 +456,12 @@ def _crop_builtin(item, transform, res, fallback, image_size):
 
     anchor = tuple(v * 1000 for v in fallback)
     outline, front = [], []
-    try:
-        if item.anchor is not None:
+    if item.anchor is not None:
+        try:
             anchor = mm(item.anchor)
+        except (ValueError, KeyError, IndexError, OverflowError):
+            pass  # 글자 위치만 단위를 잘못 답해도 별도로 유효한 외곽 근거를 버리지 않는다.
+    try:
         outline, front = [mm(p) for p in item.outline], [mm(p) for p in item.frontline]
     except (ValueError, KeyError, IndexError, OverflowError):
         outline, front = [], []

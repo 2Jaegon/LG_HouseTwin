@@ -14,6 +14,7 @@ from worker.plan_vector import vectorize
 FIXTURES = Path(__file__).parents[1] / "fixtures" / "plan_builtins"
 
 
+@pytest.mark.slow
 def test_actual_ai_candidate_uses_unique_connected_strokes_without_moving_walls():
     image = Image.open(FIXTURES / "dimensioned.png")
     values = json.loads((FIXTURES / "dimensioned.read.json").read_text(encoding="utf-8"))["dim_values"]
@@ -31,6 +32,28 @@ def test_actual_ai_candidate_uses_unique_connected_strokes_without_moving_walls(
     assert len([ob for ob in room.objects if ob.plan_builtin]) == 1
     assert "pixel_outline" in next(ob for ob in room.objects if ob.plan_builtin).plan_builtin.evidence
     assert room.plan_builtin_reviews == []
+
+
+@pytest.mark.slow
+def test_actual_space_response_keeps_valid_outline_when_anchor_uses_wrong_units(monkeypatch):
+    image = Image.open(FIXTURES / "dimensioned.png")
+    values = json.loads((FIXTURES / "dimensioned.read.json").read_text(encoding="utf-8"))["dim_values"]
+    res = vectorize(image, values)
+    before = res.plan.model_dump()
+    # 실제 응답을 그대로 재생한다. anchor만 픽셀 단위이고 외곽/전면선은 0..1 좌표였다.
+    actual = plan_read.SpaceRead.model_validate_json((FIXTURES / "dimensioned.actual-space-read.json").read_text(encoding="utf-8"))
+    monkeypatch.setattr(plan_read, "_ask", lambda *a, **k: actual)
+    candidates = []
+    spaces = plan_read._read_spaces(image, res, "synthetic-dimensioned.png", object(), "gemini", builtins=candidates)
+    assert [space.names for space in spaces] == [["침실"]]
+    assert len(candidates) == 1  # 일반 하부 수납장은 붙박이장 후보가 아니다.
+    assert candidates[0].outline_mm == [(100, 100), (1900, 100), (1900, 700), (100, 700)]
+    room = room_from_plan(res.plan.model_copy(update={"spaces": spaces, "builtins": candidates}))
+    builtins = [ob for ob in room.objects if ob.plan_builtin]
+    assert len(builtins) == 1 and room.plan_builtin_reviews == []
+    assert builtins[0].position == pytest.approx((1, 1.2, .4))
+    assert builtins[0].bbox_m.w == pytest.approx(1.8) and builtins[0].bbox_m.d == pytest.approx(.6)
+    assert res.plan.model_dump() == before
 
 
 def drawn(rectangles):
