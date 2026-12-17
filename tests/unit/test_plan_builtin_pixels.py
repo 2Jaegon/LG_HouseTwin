@@ -14,6 +14,7 @@ from worker.plan_vector import vectorize
 FIXTURES = Path(__file__).parents[1] / "fixtures" / "plan_builtins"
 
 
+@pytest.mark.slow
 def test_actual_ai_candidate_uses_unique_connected_strokes_without_moving_walls():
     image = Image.open(FIXTURES / "dimensioned.png")
     values = json.loads((FIXTURES / "dimensioned.read.json").read_text(encoding="utf-8"))["dim_values"]
@@ -33,6 +34,7 @@ def test_actual_ai_candidate_uses_unique_connected_strokes_without_moving_walls(
     assert room.plan_builtin_reviews == []
 
 
+@pytest.mark.slow
 def test_actual_space_response_keeps_valid_outline_when_anchor_uses_wrong_units(monkeypatch):
     image = Image.open(FIXTURES / "dimensioned.png")
     values = json.loads((FIXTURES / "dimensioned.read.json").read_text(encoding="utf-8"))["dim_values"]
