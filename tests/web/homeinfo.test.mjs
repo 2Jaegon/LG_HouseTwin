@@ -6,16 +6,7 @@ globalThis.localStorage ??= { getItem: () => null, setItem: () => {}, removeItem
 globalThis.window ??= globalThis;
 globalThis.location ??= { hash: "", origin: "http://localhost", search: "" };
 globalThis.document ??= { getElementById: () => null, querySelector: () => null, addEventListener: () => {} };
-const { homeMarks, checklistText, utilityQuestion, utilitySideHtml, undoTarget } = await import("../../apps/web/js/homeinfo.js");
-test('구형 인원 칩은 변경했을 때만 정확 인원을 함께 바꾸고 미확정 4인 이상을 4명으로 확정하지 않는다',async()=>{
-  const {homePeoplePatch}=await import('../../apps/web/js/homeinfo.js');
-  assert.equal(typeof homePeoplePatch,'function');
-  assert.deepEqual(homePeoplePatch('4인 이상',false),{});
-  assert.deepEqual(homePeoplePatch('2인',true),{people_count:2});
-  assert.deepEqual(homePeoplePatch('4인 이상',true),{people_count:null});
-  assert.deepEqual(homePeoplePatch('unknown',true),{people_count:null});
-});
-
+const { homeMarks, checklistText, utilitySideHtml, undoTarget } = await import("../../apps/web/js/homeinfo.js");
 test("위치를 모르는 보유 가전은 3D에 그리지 않는다", () => {
   const m = homeMarks({ owned: [{ id: "o1", category: "refrigerator", place: null, size_m: [0.9, 1.8, 0.7], keep: true },
     { id: "o2", category: "dishwasher", keep: false, size_m: [0.6, 0.85, 0.6], place: { center_xz: [1, 1], yaw_rad: 0, precision: "approx" } }], pins: [] });
@@ -39,24 +30,6 @@ test("설치 전 확인 목록에는 제품별 판정과 위치 미확인 가전
   assert.doesNotMatch(t, /성공|%|급배수/);
 });
 
-
-const NEEDS = { dishwasher: ["power", "water", "drain"], refrigerator: ["power"], air_purifier: ["power"], washer: ["power", "water", "drain"], tv: ["power"] };
-const SPACE_CATS = { kitchen: ["refrigerator", "dishwasher"], veranda: ["washer"] };
-
-test("관련 가전을 고르지 않은 공간은 연결점 질문을 하지 않는다", () => {
-  assert.equal(utilityQuestion("kitchen", ["tv"], NEEDS, SPACE_CATS), null);
-  assert.equal(utilityQuestion("veranda", [], NEEDS, SPACE_CATS), null);
-});
-
-test("전원만 필요한 가전이면 급배수 문구를 뺀다", () => {
-  assert.equal(utilityQuestion("kitchen", ["refrigerator"], NEEDS, SPACE_CATS), "기존 콘센트를 그대로 사용할 예정인가요?");
-  assert.equal(utilityQuestion("living", ["air_purifier", "dishwasher"], NEEDS, SPACE_CATS), "기존 콘센트를 그대로 사용할 예정인가요?");
-});
-
-test("급배수가 필요한 가전이 있으면 전원·급배수를 같이 묻는다", () => {
-  assert.equal(utilityQuestion("kitchen", ["refrigerator", "dishwasher"], NEEDS, SPACE_CATS), "기존 전원·급배수 연결점을 그대로 사용할 예정인가요?");
-  assert.equal(utilityQuestion("other", ["washer"], NEEDS, SPACE_CATS), "기존 전원·급배수 연결점을 그대로 사용할 예정인가요?");
-});
 
 test("모델을 아는 보유 가전은 3D에 그 모델로, 이름표에 '보유'를 붙인다", () => {
   const m = homeMarks({ owned: [{ id: "o1", category: "refrigerator", sku: "G646MEE021", keep: true, size_m: [0.9, 1.8, 0.7],

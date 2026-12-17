@@ -2,7 +2,7 @@
 // 답이 화면을 바꾸지 않는 질문은 두지 않는다: 목적 → 첫 화면, 관심 가전 → 제품 목록과 집 설문.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { PURPOSES, needsSurvey, startPlan, wants, plannedFor, surveyHtml, pickAnswer, paintChips } from "../../apps/web/js/prefs.js";
+import { PURPOSES, needsSurvey, startPlan, wants, surveyHtml, pickAnswer, paintChips } from "../../apps/web/js/prefs.js";
 
 test("칩을 누르면 목적은 하나만(다시 누르면 해제), 가전은 여러 개. 원래 답은 바꾸지 않는다", () => {
   const s = { purpose: null, interests: ["tv"] };
@@ -50,14 +50,6 @@ test("관심 가전은 제품 목록에서 앞으로", () => {
   items.sort((a, b) => wants(prefs, b.category) - wants(prefs, a.category));
   assert.deepEqual(items.map((i) => i.category), ["dishwasher", "tv", "oven"]); // 나머지 순서는 그대로
   assert.equal(wants(undefined, "tv"), 0);
-});
-
-test("새 집 설문의 '살 가전'은 관심 가전으로 미리 골라 둔다. 이미 답한 집은 건드리지 않는다", () => {
-  const prefs = { interests: ["refrigerator", "dishwasher"] };
-  assert.deepEqual(plannedFor([], true, prefs), [{ category: "refrigerator", sku: null }, { category: "dishwasher", sku: null }]);
-  assert.deepEqual(plannedFor([{ category: "tv", sku: "T1" }], true, prefs), [{ category: "tv", sku: "T1" }]);
-  assert.deepEqual(plannedFor([], false, prefs), []); // 설문을 마치고 아무것도 안 고른 집
-  assert.deepEqual(plannedFor(undefined, true, undefined), []);
 });
 
 test("설문 창: 목적 넷 중 하나, 가전은 여러 개, 건너뛸 수 있고 고른 것은 눌려 있다", () => {

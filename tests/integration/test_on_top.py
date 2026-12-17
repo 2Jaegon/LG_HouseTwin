@@ -84,9 +84,33 @@ def test_catalog_marks_tabletop_products(c):
     assert flag[MICRO] is True and flag[FRIDGE] is False
 
 
-def test_mini_wine_cellar_sits_on_a_desk_but_auto_place_keeps_it_on_the_floor(c, pid):
+def test_mini_wine_cellar_on_wallside_desk_still_requires_rear_clearance(c, pid):
     desk = c.post(f"/api/projects/{pid}/auto-place", json={"sku": "decor:desk"}).json()["placement"]
     body = {"sku": "W0082GLE", "center_xz": desk["center_xz"], "yaw_rad": desk["yaw_rad"], "snap": False}
+    chk = c.post(f"/api/projects/{pid}/pose-check", json=body).json()
+    assert chk["on"] == desk["placement_id"] and chk["base_m"] == pytest.approx(desk["size_m"][1])
+    assert chk["verdict"] == "no_fit", chk["reasons"]
+    assert chk["gaps"]["back"]["need_mm"] == 100
+    assert 0 <= chk["gaps"]["back"]["mm"] < 100
+    assert "clearance_blocked" in {r["code"] for r in chk["reasons"]}
+    pl = c.post(f"/api/projects/{pid}/placements", json=body).json()["placement"]
+    assert pl["on"] == desk["placement_id"] and pl["verdict"] == "no_fit"
+    rear = next(r for r in pl["reasons"] if r["code"] == "appliance_site_ventilation_back")
+    assert rear["verdict"] == "no_fit", rear
+
+
+def test_mini_wine_cellar_sits_on_a_desk_but_auto_place_keeps_it_on_the_floor(c, pid):
+    desk = c.post(f"/api/projects/{pid}/auto-place", json={"sku": "decor:desk"}).json()["placement"]
+    # 벽붙임 책상 가운데는 와인셀러 뒤가 63 mm뿐이다. 모델의 공식 뒤 여유 100 mm를 확보한다.
+    at = [desk["center_xz"][0] + 0.2 * math.cos(desk["yaw_rad"]),
+          desk["center_xz"][1] + 0.2 * math.sin(desk["yaw_rad"])]
+    moved = c.patch(f"/api/projects/{pid}/placements/{desk['placement_id']}", json={"center_xz": at, "snap": False})
+    assert moved.status_code == 200, moved.text
+    desk = moved.json()["placement"]
+    body = {"sku": "W0082GLE", "center_xz": desk["center_xz"], "yaw_rad": desk["yaw_rad"], "snap": False}
+    chk = c.post(f"/api/projects/{pid}/pose-check", json=body).json()
+    assert chk["gaps"]["back"]["need_mm"] == 100
+    assert chk["gaps"]["back"]["mm"] >= 100 and chk["gaps"]["back"]["ok"] is True
     pl = c.post(f"/api/projects/{pid}/placements", json=body).json()["placement"]
     assert pl["on"] == desk["placement_id"] and pl["base_m"] == pytest.approx(desk["size_m"][1]) and pl["tabletop"] is True
     assert pl["verdict"] != "no_fit", pl["reasons"]

@@ -175,10 +175,12 @@ def test_handoff_models_keep_their_datum_and_colour():
     retired = json.loads((ROOT / "data/models/laundry-r7-2026-12-09.json").read_text(encoding="utf-8"))["retired_from_new_selection"]
     assert set(models) == set(LINEUP) | OWNED_ONLY | set(retired)
     by_sku = {p["sku"]: p for p in CATALOG}
-    noted = [s for s, info in models.items() if "size_note" in info and not info.get("model_review")]
-    assert len(noted) <= 10, noted
     reviewed = {s: info for s, info in models.items() if info.get("model_review")}
-    assert len(reviewed) == 14
+    index = json.loads((MODELS / "index.json").read_text(encoding="utf-8"))["models"]
+    differing = {sku for sku, entry in index.items()
+                 if any(abs(entry["bbox_mm"][axis] - by_sku[sku]["product_dims_mm"][axis]) > TOL_MM
+                        for axis in ("w", "h", "d") if by_sku[sku]["product_dims_mm"][axis] is not None)}
+    assert set(reviewed) == differing, "크기 메모만 있고 실제 판정에는 연결되지 않은 모델이 없어야 한다"
     for sku, info in reviewed.items():
         review = info["model_review"]
         assert info["size_note"] and review["state"] == "check"

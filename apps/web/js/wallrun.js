@@ -854,7 +854,6 @@ export function openRunEditor(mount, ctx, start = {}) {
       changed:()=>{if(st.flow===fs)render();},
     });
     mount.querySelector('[data-pf-recommendations-retry]')?.addEventListener('click',()=>{fs.recommendation_key=null;render();});
-    mount.querySelector('[data-pf-household-edit]')?.addEventListener('click',()=>ctx.editHome?.());
     mount.querySelector(".pfl-style")?.addEventListener("toggle",e=>{fs.styleOpen=e.target.open;});
     wireReferenceGallery(mount,{
       // 고른 사진은 집 스타일이 된다 (하우니도 같은 것을 쓴다). 기본 구성은 스타일을 바꾸지 않는다

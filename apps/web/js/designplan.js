@@ -31,7 +31,7 @@ const priceLine = (pr) => {
 export function designHtml(design, message) {
   const plans = design.plans || [];
   return `${message ? `<p>${esc(message)}</p>` : ""}
-    ${design.known?.text ? `<p class="kit-known">${esc(design.known.text)} <button type="button" class="link" data-edit-home>바꾸기</button></p>` : ""}
+    ${design.known?.text ? `<p class="kit-known">${esc(design.known.text)}</p>` : ""}
     ${design.basis?.line && !(message || "").includes(design.basis.line) ? `<p class="kit-note dz-basis">${esc(design.basis.line)}</p>` : ""}
     ${plans.map((p, i) => {
       const img = imgOk(p.reference?.image), ref = p.reference?.title || "";
@@ -65,7 +65,7 @@ export function editHtml(edit, pick = false) {
 
 /**
  * ctx: { pid, api(path, opt), say(cls, html), toast(msg, bad), preview(scene_state), restore(), applied(resp),
- *        openRun(start), closeBot(), openBot(), bar, remember(step), undo(), editHome(), confirm(msg) → Promise<bool> }
+ *        openRun(start), closeBot(), openBot(), bar, remember(step), undo(), confirm(msg) → Promise<bool> }
  */
 export function designFlow(ctx) {
   let pv = null; // 지금 미리 보는 설계안 {plan_id}
@@ -149,7 +149,6 @@ export function designFlow(ctx) {
     show(box, d) {
       box.classList.add("kit");
       box.innerHTML = designHtml(d.design, d.message);
-      box.querySelector("[data-edit-home]")?.addEventListener("click", () => ctx.editHome?.());
       box.querySelectorAll("[data-pv]").forEach((b) => (b.onclick = () => busy(b, () => preview(b.dataset.pv))));
     },
     edit(box, d) { box.classList.add("kit"); showEdit(box, d); },

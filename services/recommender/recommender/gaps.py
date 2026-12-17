@@ -14,10 +14,49 @@ from core.models import Product, Room
 from . import geometry as g
 from .fit import FitConfig
 from .collide import env, span
-from .pose import EPS, Pose, _nearest_wall, _wall_height, product_size, rect, wall_rect, overlaps
+from .pose import EPS, WALL_LIKE, Pose, _nearest_wall, _wall_height, product_size, rect, wall_rect, overlaps
 
 BAND_TRIM_M = 0.002   # 띠를 이만큼 줄여서 모서리만 스치는 것(등 뒤 벽 등)은 옆 틈으로 세지 않는다
 OK_TOL_MM = EPS * 1000  # 부동소수 오차만 허용; 표시 반올림을 제조사 설치 여유로 더하지 않는다
+
+
+def nearest_wall_distance(room, center_xz, yaw_rad, size_m, base_m=0, *, hidden_walls=(), hidden_openings=(),
+                          placements=(), hidden_placements=()):
+    """제품 외곽과 실제 벽·가벽 solid 사이 최단 3D 거리. 일반 가구는 벽이 아니다."""
+    from .door_clearance import wall_solid_obstacles
+    width, height, depth = size_m
+    body = rect(tuple(center_xz), yaw_rad-math.pi/2, width, depth)
+    distances, complete = [], True
+    solids = wall_solid_obstacles(room, hidden_walls, hidden_openings)
+    hidden = set(hidden_placements)
+    for placement in placements:
+        if placement.get("sku") not in WALL_LIKE or placement.get("placement_id") in hidden:
+            continue
+        # 가벽의 실제 배치 치수를 쓴다. 잘못된 저장 치수는 먼 원래 벽만 보고 적합 처리하지 않는다.
+        try:
+            w, h, d = placement["size_m"]
+            x, z = placement["center_xz"]
+            yaw = placement.get("yaw_rad", 0)
+            base = placement.get("base_m") or 0
+            values = (w, h, d, x, z, yaw, base)
+            if not all(isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) for v in values):
+                raise ValueError("unknown partition geometry")
+            if min(w, h, d) <= 0 or base < 0:
+                raise ValueError("invalid partition dimensions")
+        except (KeyError, TypeError, ValueError):
+            complete = False
+            continue
+        solids.append({"poly": rect((x, z), yaw-math.pi/2, w, d), "y0": base, "y1": base+h})
+    for wall in solids:
+        poly = wall.get("poly")
+        if not poly:
+            complete = False
+            continue
+        planar = 0 if overlaps(body, poly) else min(
+            g.distance_to_boundary(p, other) for shape, other in ((body, poly), (poly, body)) for p in shape)
+        vertical = max(wall["y0"]-(base_m+height), base_m-wall["y1"], 0)
+        distances.append(math.hypot(planar, vertical)*1000)
+    return {"mm": min(distances) if distances else None, "complete": complete and bool(distances)}
 
 
 def _clip(poly: Sequence[g.Pt], axis: int, lo: float, hi: float) -> list[g.Pt]:
@@ -55,7 +94,8 @@ def _obstacles(room: Room, others: Iterable[dict], hidden: Iterable[str], base: 
         lo, hi = span(o)  # 상판에 묻힌 인덕션은 몸통이 상판 아래로 들어간다
         if hi > base + EPS and lo < top - EPS:
             out.append(("placement", o.get("placement_id") or o.get("sku"),
-                        rect(tuple(o["center_xz"]), o.get("yaw_rad", 0.0) - math.pi / 2, sw, sd), float(o.get("side_mm") or 0.0)))
+                        rect(tuple(o["center_xz"]), o.get("yaw_rad", 0.0) - math.pi / 2, sw, sd),
+                        {**o["clearance_mm"], "yaw_rad": o.get("yaw_rad", 0.0)} if o.get("clearance_mm") else float(o.get("side_mm") or 0.0)))
     return out
 
 
@@ -123,13 +163,24 @@ def measure(room: Room, product: Product, pose: Pose, cfg: FitConfig | None = No
                 continue
             raw = min(vals) - half
             if best is None or raw < best[4]:
-                best = (max(raw, 0.0), kind, ref, side, raw)
+                need = side
+                if isinstance(side, dict):
+                    # 이웃 제품에서 현재 제품 쪽으로 향하는 면. 회전 후에도 반대쪽 기준을 쓰지 않는다.
+                    nx, ny = ((-sign * ux, -sign * uy) if axis == 0 else (-sign * vx, -sign * vy))
+                    angle = side["yaw_rad"] - math.pi / 2
+                    a = nx * math.cos(angle) + ny * math.sin(angle)
+                    b = -nx * math.sin(angle) + ny * math.cos(angle)
+                    face = side.get("right" if a >= 0 else "left")
+                    if face is None:
+                        face = side.get("side")
+                    need = abs(a) * (face or 0) + max(0., -b) * (side.get("back") or 0)
+                best = (max(raw, 0.0), kind, ref, need, raw)
         return best
 
     out = {}
-    own_side = c.side
     side_mm = {}
     for name, sign in (("left", -1), ("right", 1)):
+        own_side = c.lateral(name)
         hit = nearest(0, sign, w / 2, d / 2)
         if hit is None:
             side_mm[name] = None

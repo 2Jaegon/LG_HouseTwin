@@ -84,7 +84,7 @@ test('카탈로그 미리보기에서 옆에 붙일 때 두 모델 중 더 큰 �
   const state = {sku:fridge, size_m:[.914,1.86,.709]};
   const other = {sku:'decor:basecab', center_xz:[0,0], size_m:[.6,.9,.709], yaw_rad:Math.PI/2};
   const env = {catalogDraft:{state:()=>state},standingWalls:()=>[],project:{scene_state:{placements:[other]}},
-    snapPose,mountOf:()=>false,prodOf:sku=>catalog.find(p=>p.sku===sku),
+    snapPose,snapReach:()=>null,snappable:()=>true,SNAP_WALL_M:.2,prodOf:sku=>catalog.find(p=>p.sku===sku),
     sideNeed:sku=>(env.prodOf(sku)?.clearance_mm?.side || 0)/1000};
   const start=source.indexOf('  const snapCatalog ='), end=source.indexOf('\n  };', start);
   const snap=vm.runInNewContext(source.slice(start,end+5)+';snapCatalog',env);
