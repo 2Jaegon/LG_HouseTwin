@@ -9,13 +9,14 @@ import base64
 import hashlib
 import io
 import logging
+import math
 import os
 import time
 from collections import OrderedDict
 from typing import Literal
 
 from pydantic import BaseModel, Field
-from worker.plan_room import PlanRead, PlanSpace, better_reading
+from worker.plan_room import PlanBuiltinCandidate, PlanRead, PlanSpace, better_reading
 
 from .ai_style import CHAT_PROVIDERS, GEMINI_MODEL, MODEL, OPENAI_MODEL, chat_client, openai_extra, pick_provider
 
@@ -57,6 +58,15 @@ SYSTEM = """집 평면도 한 장을 보고 벽, 문, 창의 위치를 mm 좌표
 - sliding_door: 방·거실에서 발코니로 나가는 바닥까지 내려오는 큰 유리문.
 - balcony_window: 발코니 바깥쪽 벽에 난 큰 창. 방과 발코니 사이 벽에 창이 있고 그 바깥 발코니 벽에도 창이 있으면 바깥쪽 창이 balcony_window다.
 - wall은 그 문·창이 있는 벽이 walls 목록에서 몇 번째인지(0부터), offset_mm는 그 벽의 (x1, y1) 끝에서 문·창이 시작하는 곳까지의 거리다.
+
+붙박이장
+- '붙박이장' 또는 '붙박이 장' 글자는 builtins에 따로 적는다. 일반 수납장·옷장·드레스룸을 붙박이장으로 바꾸지 않는다.
+- outline_mm은 장 자체 외곽 네 꼭짓점, frontline_mm은 문 전면선 양 끝점이다. 벽과 같은 mm 좌표로 보이는 선만 옮긴다.
+- walls와 정확히 같은 원점·축척을 사용한다. 글자 위치가 아니라 장 윤곽의 실제 모서리를 따른다.
+  벽에 붙은 장의 뒤쪽은 벽 중심선이 아니라 실내 쪽 벽면이다. 벽 두께 안에 장을 놓거나 좌표를 임의로 평행이동하지 않는다.
+- 글자만 있으면 anchor_mm에 글자 위치만 적고 outline_mm·frontline_mm은 비운다. 방이나 벽 전체 크기로 채우지 않는다.
+- height_mm은 높이로 명시된 숫자만, door_count는 보이는 문짝 수만 적고 모르면 null. 낮은 장이라고 명시되어야 low=true다.
+- 붙박이장 때문에 벽·문·창을 추가하거나 지우지 않는다. 장 외곽과 문 전면선은 건축 벽이 아니다.
 
 평면도가 아니거나 너무 흐려서 벽을 알아볼 수 없으면 readable=false로 하고 reason에 한국어 한 문장으로 이유를 쓴다.
 벽이 많아 복잡하거나 일부 위치·치수가 또렷하지 않은 것만으로는 readable=false로 하지 않는다. 보이는 대로 어림해서 끝까지 적는다. 길이는 나중에 실제로 재서 바로잡는다."""
@@ -118,14 +128,30 @@ SPACE_SYSTEM = """집 평면도에서 방 하나씩 잘라 낸 그림들이다. 
 - names: 빨간 테두리 안에 적힌 방 이름 글자를 적힌 그대로 (예: 침실, 거실, 주방 및 식당, 드레스룸, 발코니, 현관).
   한 칸에 이름이 둘 이상 적혀 있으면 위에 적힌 것부터(같은 높이면 왼쪽부터) 차례로 다 적는다. 흐린 칸 밖 글자는 적지 않는다.
 - 글자가 없으면 그려진 것으로 알 수 있을 때만 적는다 (변기·욕조·세면대 → 욕실, 계단 → 계단실, X 친 네모 → 엘리베이터).
-  모르면 비운다. 숫자 치수, 면적은 적지 않는다."""
+  모르면 비운다. 숫자 치수, 면적은 적지 않는다.
+- '붙박이장'·'붙박이 장'은 방 이름이 아니다. names 대신 builtins에 장마다 따로 적는다. 일반 수납장·옷장·드레스룸을 바꾸지 않는다.
+- builtins의 outline은 장 자체 외곽 네 꼭짓점, frontline은 그 장 문 전면선 양 끝점, anchor는 글자 위치다.
+  좌표는 각 잘린 그림의 왼쪽 위 (0,0), 오른쪽 아래 (1,1)이다. 빨간 칸 테두리나 방 벽을 장 외곽으로 대신 쓰지 않는다.
+- 글자만 보이면 anchor와 label만 적고 outline·frontline은 비운다. 빠진 선이나 깊이를 추정하지 않는다.
+- height_mm은 높이로 명시된 숫자만, door_count는 보이는 문짝 수만 적고 모르면 null. 낮은 장이라고 명시되어야 low=true다."""
 SPACE_ASK = "그림마다 빨간 테두리 안에 적힌 방 이름을 옮겨 적어 주세요. n은 그림 번호입니다."
 CROP_MIN_SIDE = 320
+
+
+class SpaceBuiltin(BaseModel):
+    label: str = "붙박이장"
+    outline: list[tuple[float, float]] = Field(default_factory=list)
+    frontline: list[tuple[float, float]] = Field(default_factory=list)
+    anchor: tuple[float, float] | None = None
+    height_mm: float | None = None
+    door_count: int | None = None
+    low: bool = False
 
 
 class SpaceCell(BaseModel):
     n: int
     names: list[str] = Field(default_factory=list)
+    builtins: list[SpaceBuiltin] = Field(default_factory=list)
 
 
 class SpaceRead(BaseModel):
@@ -341,7 +367,7 @@ def _to_px(knots, mm: float) -> float:
     return p0 + (mm - m0) * (p1 - p0) / ((m1 - m0) or 1)
 
 
-def space_crops(img, res):
+def space_crops(img, res, *, include_transforms=False):
     """벽으로 닫힌 칸마다 그 칸만 잘라 낸 그림(칸 테두리는 빨갛게, 칸 밖은 흐리게) → (그림 목록, 칸 안의 한 점 m 목록)"""
     from types import SimpleNamespace
 
@@ -355,7 +381,7 @@ def space_crops(img, res):
     k = max(DIM_MIN_SIDE / max(img.size), 1.0)
     big = img.resize((round(img.width * k), round(img.height * k)), Image.LANCZOS) if k > 1 else img
     px = lambda p: (_to_px(res.knots["x"], p[0] * 1000) * k, _to_px(res.knots["y"], p[1] * 1000) * k)  # noqa: E731
-    crops, points = [], []
+    crops, points, transforms = [], [], []
     for c in cells:
         poly = [px(p) for p in c["polygon"]]
         xs, ys = [p[0] for p in poly], [p[1] for p in poly]
@@ -372,12 +398,55 @@ def space_crops(img, res):
             crop = crop.resize((round(crop.width * f), round(crop.height * f)), Image.LANCZOS)
         crops.append(crop)
         points.append(_inner_point(c["polygon"]))
-    return crops, points
+        transforms.append({"box": box, "scale": k})
+    return (crops, points, transforms) if include_transforms else (crops, points)
 
 
-def _read_spaces(img, res, filename: str, client, provider: str) -> list[PlanSpace]:
+def _px_mm(knots, value):
+    ks = sorted({(k.px, k.mm) for k in knots})
+    if len(ks) < 2:
+        raise ValueError("붙박이장 좌표를 바꿀 눈금이 부족해요")
+    i = 1
+    while i < len(ks) - 1 and ks[i][0] < value:
+        i += 1
+    (p0, m0), (p1, m1) = ks[i - 1], ks[i]
+    return m0 + (value - p0) * (m1 - m0) / ((p1 - p0) or 1)
+
+
+def _crop_builtin(item, transform, res, fallback, image_size):
+    """정규화 crop 좌표를 기존 도면 눈금으로 바꾼다. 눈금/좌표가 불명확하면 글자 후보만 남긴다."""
+    box, scale = transform["box"], transform["scale"]
+
+    def px(p):
+        if not all(math.isfinite(v) and 0 <= v <= 1 for v in p):
+            raise ValueError("그림 밖 좌표")
+        return ((box[0] + p[0] * (box[2] - box[0])) / scale,
+                (box[1] + p[1] * (box[3] - box[1])) / scale)
+
+    def mm(p):
+        x, y = px(p)
+        axes = getattr(res, "axes", {})
+        if "x" in axes and "y" in axes:
+            return round(axes["x"].free(x, y <= image_size[1] / 2), 1), round(axes["y"].free(y, x <= image_size[0] / 2), 1)
+        return round(_px_mm(res.knots["x"], x), 1), round(_px_mm(res.knots["y"], y), 1)
+
+    anchor = tuple(v * 1000 for v in fallback)
+    outline, front = [], []
+    try:
+        if item.anchor is not None:
+            anchor = mm(item.anchor)
+        outline, front = [mm(p) for p in item.outline], [mm(p) for p in item.frontline]
+    except (ValueError, KeyError, IndexError, OverflowError):
+        outline, front = [], []
+    return PlanBuiltinCandidate(label=item.label, outline_mm=outline, frontline_mm=front, anchor_mm=anchor,
+                                height_mm=item.height_mm, door_count=item.door_count, low=item.low)
+
+
+def _read_spaces(img, res, filename: str, client, provider: str, *, builtins=None) -> list[PlanSpace]:
     """벽으로 닫힌 칸마다 잘라 낸 그림을 한 번에 보내 그림마다 적힌 방 이름을 받는다. 어느 칸인지는 코드가 안다."""
-    crops, points = space_crops(img, res)
+    from worker.plan_builtins import is_builtin_label
+
+    crops, points, transforms = space_crops(img, res, include_transforms=True)
     if not crops:
         return []
     content: list[dict] = []
@@ -391,9 +460,17 @@ def _read_spaces(img, res, filename: str, client, provider: str) -> list[PlanSpa
         return []
     out = []
     for cell in cells:
-        names = [n.strip() for n in cell.names if n.strip()]
-        if 1 <= cell.n <= len(points) and names:
-            x, y = points[cell.n - 1]
+        if not 1 <= cell.n <= len(points):
+            continue
+        x, y = points[cell.n - 1]
+        names = [n.strip() for n in cell.names if n.strip() and not is_builtin_label(n)]
+        if builtins is not None:
+            items = [item for item in getattr(cell, "builtins", []) if is_builtin_label(item.label)]
+            for item in items:
+                builtins.append(_crop_builtin(item, transforms[cell.n - 1], res, (x, y), img.size))
+            if not items and any(is_builtin_label(n) for n in cell.names):
+                builtins.append(PlanBuiltinCandidate(anchor_mm=(round(x * 1000, 1), round(y * 1000, 1))))
+        if names:
             out.append(PlanSpace(names=names, x_mm=round(x * 1000, 1), y_mm=round(y * 1000, 1)))
     return out
 
@@ -486,12 +563,13 @@ def _from_pixels_inner(data: bytes, content_type: str, filename: str, client, pr
     for n in res.warnings:
         log.warning(n)
     spaces: list[PlanSpace] = []
+    builtins: list[PlanBuiltinCandidate] = []
     try:
-        spaces = _read_spaces(img, res, filename, client, provider)
+        spaces = _read_spaces(img, res, filename, client, provider, builtins=builtins)
     except Exception as e:  # noqa: BLE001 - 못 읽어도 벽은 그대로 쓰되, 조용히 넘기지 않는다
         log.warning("도면 방 이름 읽기 실패 (%s): %s", provider, e)
         res.warnings.append(NAMES_FAILED_NOTE)
-    return res.plan.model_copy(update={"notes": res.warnings, "dim_values": values, "spaces": spaces})
+    return res.plan.model_copy(update={"notes": res.warnings, "dim_values": values, "spaces": spaces, "builtins": builtins})
 
 
 def read_plan(data: bytes, content_type: str, filename: str = "floorplan", client=None, provider: str | None = None) -> PlanRead:
@@ -558,7 +636,7 @@ def read_plan_cached(data: bytes, content_type: str, filename: str = "floorplan"
 
     파일 이름은 보지 않고 내용과 읽는 설정(모델·생각 정도·다시 보기)만 본다. 못 읽은 결과는 남기지 않는다.
     """
-    key = hashlib.sha256(data).hexdigest() + "|px4|" + "|".join(os.getenv(k) or "" for k in (
+    key = hashlib.sha256(data).hexdigest() + "|px5-builtins|" + "|".join(os.getenv(k) or "" for k in (
         "STYLE_AI_PROVIDER", "PLAN_AI_MODEL", "PLAN_AI_OPENAI_MODEL", "PLAN_AI_OPENAI_EFFORT", "PLAN_AI_GEMINI_MODEL",
         "PLAN_AI_GEMINI_EFFORT", "PLAN_AI_REVIEW", "PLAN_AI_TILES",
         "PLAN_PIXELS"))

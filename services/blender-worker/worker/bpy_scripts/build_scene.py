@@ -386,6 +386,19 @@ def build(job):
     furn = furniture_templates(job.get("furniture_dir"))
     for o in (b for b in boxes if b["kind"] == "object"):
         w_, h_, d_ = o["size"]
+        parts = o.get("extras", {}).get("builtin_parts")
+        if parts:
+            root = bpy.data.objects.new(o["name"], None)
+            coll.objects.link(root)
+            base = gl_to_bl(o["center"])
+            base.z -= h_ / 2
+            root.location, root.rotation_euler = base, (0, 0, -o["yaw"])
+            for part in parts:
+                color = "#ded9cd" if part["material"] == "niche" else "#eeeae2"
+                mat = principled(f"{o['name']}_{part['material']}", lin(color), rough=.65)
+                member = box(f"{o['name']}:{part['key']}", gl_to_bl(part["center"]), part["size"], 0, mat, coll)
+                member.parent = root
+            continue
         t = furn.get(o.get("category"))
         if t:
             root = bpy.data.objects.new(o["name"], None)
