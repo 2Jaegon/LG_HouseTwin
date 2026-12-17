@@ -30,7 +30,7 @@ function objectInspector(o=builtin,history=null){
   const calls=[],buttons=new Map(),box={innerHTML:'',querySelector(selector){if(!buttons.has(selector))buttons.set(selector,{addEventListener(){}});return buttons.get(selector);}};
   const line=src.split('\n').find(x=>x.includes('const objName = '));
   const env={OBJ:{storage:'수납장'},ROOMS:{},o,room:{objects:[o]},selObj:o.object_id,project:{scene_state:{hidden_objects:[],object_poses:{}}},box,
-    esc:s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;'),guard:f=>f,viewer:{cancelHold(){}},setHint(){},remember:s=>calls.push(s),put:async(...args)=>calls.push(args),refresh:async()=>{},rotate(){},ROT_STEP:Math.PI/4,pid:'p'};
+    esc:s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;'),guard:f=>f,viewer:{cancelHold(){}},setHint(){},remember:s=>calls.push(s),put:async(...args)=>calls.push(args),refresh:async()=>{},rotate(){},ROT_STEP:Math.PI/4,pid:'p',utilityWarnHtml:()=>''};
   env.objName=vm.runInNewContext(`(()=>{${line}\nreturn objName;})()`,env);
   if(history) env.remember=history.remember;
   const start=src.indexOf('    const o = selObj && room.objects.find('),end=src.indexOf('    const mw = measuring?.wall',start);

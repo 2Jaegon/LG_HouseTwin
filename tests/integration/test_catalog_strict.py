@@ -313,3 +313,11 @@ def test_preview_and_saved_visual_metadata_match_without_changing_body_dimension
         assert checked["drop_m"] > 0 and checked["size_m"] == [.58, .059, .52]
     else:
         assert checked["cab"]["kind"] == "island_storage"
+
+
+def test_strict_commit_carries_utility_warning(env):
+    """상판·개구부 놓기(strict)도 일반 놓기와 같은 설비 경고: 식기세척기는 콘센트·급수·배수."""
+    result = request(env, payload())
+    assert result.status_code == 200, result.text
+    assert result.json()["placement"]["utility_warn"] == [
+        "근처에 표시된 콘센트·급수·배수가 없어요. 영역·설비 창에서 찍어 두거나 현장에서 확인해 주세요"]

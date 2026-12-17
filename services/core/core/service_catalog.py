@@ -247,6 +247,7 @@ class CatalogPlacementMixin:
         if (metadata.get("cab") or {}).get("kind") == "counter":
             x["float"] = True
         p["scene_state"]["placements"].append(x)
+        self._utility_sync(p, room)  # 상판·개구부 놓기(strict)도 같은 설비 경고
         self._save_project(p)
         out = self._rebuild(pid)
         out["placement"] = next(y for y in out["scene_state"]["placements"] if y["placement_id"] == x["placement_id"])

@@ -176,6 +176,24 @@ def judge(product: dict, at: dict, pins: list[dict], hose_limit_mm: dict | None 
             "plan_kind": kind, "work": sorted(set(work)), "work_ko": [WORK_KO[w] for w in sorted(set(work))]}
 
 
+def warn_lines(product: dict, at: dict, pins: list[dict]) -> list[str]:
+    """놓을 때 바로 띄우는 경고. 필요한 설비가 근처에 표시돼 있지 않거나 신설·이설 후보뿐일 때만.
+    핀이 없다는 건 '표시를 안 했다'는 뜻이라 설비가 없다고 단정하지 않는다 (추정 핀도 표시한 것으로 본다)."""
+    none, cand = [], []
+    for kind in needs_for(product)["needs"]:
+        p = _pin_for(kind, at, pins)
+        if p is None:
+            none.append(KIND_KO[kind])
+        elif p.get("status") == "candidate":
+            cand.append(KIND_KO[kind])
+    out = []
+    if none:  # 콘센트·급수·배수 모두 모음으로 끝나 조사는 '가'
+        out.append(f"근처에 표시된 {'·'.join(none)}가 없어요. 영역·설비 창에서 찍어 두거나 현장에서 확인해 주세요")
+    if cand:
+        out.append(f"근처 {'·'.join(cand)}는 신설·이설 후보뿐이라 공사가 필요해요")
+    return out
+
+
 def headline(space_verdict: str | None, r: dict) -> str:
     """'공간 배치 가능 · 급배수 확인 필요'처럼 공간 판정과 설비 판정을 한 줄에 나눠 적는다."""
     space = {"fit": "공간 배치 가능", "conditional": "공간 배치 가능(조건부)", "no_fit": "공간 배치 어려움"}.get(

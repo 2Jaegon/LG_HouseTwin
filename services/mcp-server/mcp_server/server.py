@@ -242,7 +242,7 @@ def _placed(r: dict) -> dict:
 def place_at(sku: str, center_xz: XZ, yaw_rad: YAW = 0.0, snap: SNAP = True,
              color: Annotated[Optional[str], Field(description="제품 색상 옵션명. 생략 시 첫 옵션")] = None,
              project_id: PID = None) -> dict:
-    """제품을 지정한 자리·방향에 놓고 판정(적합/조건부/불가)과 이유를 돌려준다."""
+    """제품을 지정한 자리·방향에 놓고 판정(적합/조건부/불가)과 이유를 돌려준다. 근처에 표시한 콘센트·급배수가 없으면 placement.utility_warn."""
     return _placed(svc().place_at(_pid(project_id), sku, center_xz, yaw_rad, snap, color))
 
 
