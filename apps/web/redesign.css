@@ -1383,3 +1383,7 @@ body:has(.studio) .onb :is(p, label, legend, .onb-chip) { word-break: keep-all; 
 .wm .wm-sec[data-pane] { border-top: 0; padding-top: 0; }
 .wm-range-t { margin: 8px 0 0; font-variant-numeric: tabular-nums; }
 [data-pane][hidden] { display: none !important; }
+
+/* 하우니와 설계하기 판 탭 (12-17, ui-rules.md 12장): 탭이 단계 번호를 대신한다 */
+.run-ed > .pane-tabs { margin: 12px 0; }
+.run-ed .hd-panes .pfl-step[data-panel-section] > h4::before { content: none; }
