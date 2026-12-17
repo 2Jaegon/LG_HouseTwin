@@ -90,3 +90,7 @@ Ego task space `HouseTwin 전 모델 설치 검수`, API/웹 `127.0.0.1:8074`, �
 - `services/core/core/service_appliance_install.py`: 저장·이동·재검사와 현장 답변 연결.
 - `apps/web/js/guide.js`, `core.js`, `remodel.js`, `snap.js`: 실제 경고 표시, 기준 구분, 방향별 스냅.
 - `data/catalog/appliance_site_conditions.json`, `tv_installation.json`, `products.json`, `apps/web/models/products/handoff.json`: 모델별 공식 근거와 외곽 검토 정보. GLB 파일은 변경하지 않음.
+
+## 2026-12-17 머지 전 최신 통합
+
+사용자의 PR #266 머지 요청에 따라 `origin/jaegon 0e6a4f3c`(#278 질문 창 정리)를 `141628cb`로 합쳤다. 서비스워커 버전 충돌만 해결해 v391로 올렸다. 서버 판정 변경은 없으며, 영향 Python UI 검사 40건과 전체 웹 1,726건/4 skip을 다시 통과했다. 웹 수 차이는 최신 팀 변경의 질문 창 검사 5건 제거에 따른 것이다. 기존 전체 Python 7,092건 대조 결과는 위 기록을 따른다.
