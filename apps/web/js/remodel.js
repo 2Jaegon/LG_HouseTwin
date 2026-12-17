@@ -2562,7 +2562,11 @@ export async function customer(pid) {
   let captureSteps = null; // 묶음 지우기가 단계들을 한데 모을 때
   const sourceStep = (step) => {
     if (step.kind === "multi") return { ...step, steps: step.steps.map(sourceStep) };
-    if (step.kind !== "objShow" && step.kind !== "objHide") return step;
+    if (step.kind === "selPoses") {
+      const sources = Object.fromEntries(Object.keys(step.poses.objects || {}).map(id => [id, step.plan_builtin_sources?.[id] || project.scene_state.plan_builtin_objects?.[id]]).filter(([, source]) => source));
+      return Object.keys(sources).length ? { ...step, plan_builtin_sources: sources } : step;
+    }
+    if (step.kind !== "objShow" && step.kind !== "objHide" && step.kind !== "objPose") return step;
     const source = step.plan_builtin_source || project.scene_state.plan_builtin_objects?.[step.id];
     return source ? { ...step, plan_builtin_source: source } : step;
   };
@@ -2596,6 +2600,13 @@ export async function customer(pid) {
     if (x && !x.zone_id) remember({ kind: "add", id: plid, body: { sku: x.sku, center_xz: [...x.center_xz], yaw_rad: x.yaw_rad, snap: false, slot: false, ...sizeArgs(x), ...(x.hung ? { base_m: x.base_m || 0 } : {}), ...(x.color ? { color: x.color } : {}) } });
   };
   // 단계 하나를 되돌리고, 그 반대 단계를 돌려준다 (되돌리기 ↔ 다시 실행)
+  const sourceObjectId = (source, outcome) => {
+    const matches = Object.entries(project.scene_state.plan_builtin_objects || {}).filter(([, value]) => value === source);
+    if (matches.length === 1) return matches[0][0];
+    outcome.skippedBuiltin = true;
+    toast("원래 도면의 붙박이장을 찾지 못해 이 가구의 되돌리기는 건너뛰었어요");
+    return null;
+  };
   const applyStep = async (step, outcome = {}) => {
     if (step.kind === "multi") { // 묶인 단계는 차례로 되돌리고, 다시 할 때는 거꾸로
       const back = [];
@@ -2609,13 +2620,8 @@ export async function customer(pid) {
     }
     let id = liveId(step.id);
     if (step.plan_builtin_source) {
-      const matches = Object.entries(project.scene_state.plan_builtin_objects || {}).filter(([, source]) => source === step.plan_builtin_source);
-      if (matches.length !== 1) {
-        outcome.skippedBuiltin = true;
-        toast("원래 도면의 붙박이장을 찾지 못해 이 가구의 되돌리기는 건너뛰었어요");
-        return null;
-      }
-      id = matches[0][0];
+      id = sourceObjectId(step.plan_builtin_source, outcome);
+      if (!id) return null;
     }
     if (step.kind === "groupMake") { // 묶기 (되돌리면 풀기)
       const r = await post(`/api/projects/${pid}/groups`, { ids: step.ids.map(liveId) });
@@ -2676,14 +2682,20 @@ export async function customer(pid) {
     }
     if (step.kind === "selPoses") { // 여러 개 같이 옮기기·돌리기: 전부 한 번에 제자리로 (되돌렸다 다시 놓은 것은 새 번호로)
       const pl = Object.fromEntries(Object.entries(step.poses.placements || {}).map(([i, q]) => [liveId(i), q]));
-      const r = await post(`/api/projects/${pid}/selection`, { op: "restore", poses: { placements: pl, objects: step.poses.objects || {} } });
-      return { kind: "selPoses", poses: r.before };
+      const objects = {};
+      for (const [i, pose] of Object.entries(step.poses.objects || {})) {
+        const source = step.plan_builtin_sources?.[i], target = source ? sourceObjectId(source, outcome) : i;
+        if (target) objects[target] = pose;
+      }
+      if (!Object.keys(pl).length && !Object.keys(objects).length) return null;
+      const r = await post(`/api/projects/${pid}/selection`, { op: "restore", poses: { placements: pl, objects } });
+      return sourceStep({ kind: "selPoses", poses: r.before });
     }
     if (step.kind === "objPose") {
       const o = objOf(id), had = (project.scene_state.object_poses || {})[id];
       if (step.pose) await put(`/api/projects/${pid}/objects/${id}/pose`, step.pose);
       else await api(`/api/projects/${pid}/objects/${id}/pose`, { method: "DELETE" });
-      return { kind: "objPose", id, pose: had && o ? objNow(o) : null };
+      return { kind: "objPose", id, pose: had && o ? objNow(o) : null, ...(step.plan_builtin_source ? { plan_builtin_source: step.plan_builtin_source } : {}) };
     }
     if (step.kind === "opSize") {
       const op = room.openings.find((q) => q.opening_id === step.id);

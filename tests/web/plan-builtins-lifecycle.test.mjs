@@ -87,6 +87,55 @@ test('undo from another drawing with a reused id is consumed without changing fu
   assert.notEqual(h.toasts.at(-1),'되돌렸어요');
 });
 
+test('builtin move/resize undo and redo follow the original drawing through renumbering',async()=>{
+  const h=undoHistory(),original={center_xz:[1,2],size_m:{w:1.8,h:2.4,d:.6}},current={center_xz:[2,3],size_m:{w:2,h:2.4,d:.7}};
+  h.env.objOf=()=>builtin;h.env.objNow=()=>current;
+  h.remember({kind:'objPose',id:'cl1',pose:original});
+  h.env.project.scene_state.plan_builtin_objects={fcl9:'drawing-a:one'};
+  h.env.project.scene_state.object_poses={fcl9:current};
+  const inverse=await h.applyStep(h.undoStack.pop());
+  assert.equal(h.calls[0][0],'/api/projects/p/objects/fcl9/pose');
+  assert.deepEqual(h.calls[0][1],original);
+  h.env.project.scene_state.plan_builtin_objects={fcl8:'drawing-a:one'};
+  await h.applyStep(inverse);
+  assert.equal(h.calls[1][0],'/api/projects/p/objects/fcl8/pose');
+  assert.deepEqual(h.calls[1][1],current);
+});
+
+test('builtin pose reset never changes a reused id from another drawing',async()=>{
+  const h=undoHistory();h.env.objOf=()=>builtin;
+  h.env.api=async(...args)=>h.calls.push(args);
+  h.remember({kind:'objPose',id:'cl1',pose:null});
+  h.env.project.scene_state.plan_builtin_objects={cl1:'drawing-b:one'};
+  assert.equal(await h.applyStep(h.undoStack.pop()),null);
+  assert.equal(h.calls.length,0);
+  assert.match(h.toasts.at(-1),/도면|가구/);
+});
+
+test('group pose undo remaps builtins and preserves ordinary furniture and placement poses',async()=>{
+  const h=undoHistory(),pose={center_xz:[1,2],yaw_rad:.5},poses={objects:{cl1:pose,ordinary:pose},placements:{p1:pose}};
+  h.env.post=async(...args)=>{h.calls.push(args);return {before:args[1].poses};};
+  h.remember({kind:'selPoses',poses});
+  h.env.project.scene_state.plan_builtin_objects={fcl9:'drawing-a:one'};
+  const inverse=await h.applyStep(h.undoStack.pop());
+  assert.deepEqual(Object.keys(h.calls[0][1].poses.objects).sort(),['fcl9','ordinary']);
+  assert.deepEqual(Object.keys(h.calls[0][1].poses.placements),['p1']);
+  assert.deepEqual(Object.keys(poses.objects),['cl1','ordinary'],'recorded snapshot is not mutated');
+  h.env.project.scene_state.plan_builtin_objects={fcl8:'drawing-a:one'};
+  await h.applyStep(inverse);
+  assert.deepEqual(Object.keys(h.calls[1][1].poses.objects).sort(),['fcl8','ordinary']);
+});
+
+test('group pose undo skips missing builtins without moving a different drawing',async()=>{
+  const h=undoHistory(),pose={center_xz:[1,2]};
+  h.env.post=async(...args)=>{h.calls.push(args);return {before:args[1].poses};};
+  h.remember({kind:'selPoses',poses:{objects:{cl1:pose}}});
+  h.env.project.scene_state.plan_builtin_objects={cl1:'drawing-b:one'};
+  assert.equal(await h.applyStep(h.undoStack.pop()),null);
+  assert.equal(h.calls.length,0,'an empty restoration must not call the selection API');
+  assert.match(h.toasts.at(-1),/도면|가구/);
+});
+
 test('inspector and Delete capture builtin source for undo',async()=>{
   for(const trigger of ['inspector','delete']){
     const h=undoHistory();
