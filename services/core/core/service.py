@@ -1680,7 +1680,8 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         return named
 
     def _square_split_zones(self, pid: str, room, cells: list[dict], zones: list[dict]) -> bool:
-        """12-17 전에 한 칸을 이름 자리의 수직 이등분선으로 나눠 경계가 대각선으로 저장된 자동 영역을 벽과 나란한 경계로 바꾼다.
+        """예전 나누기로 저장된 자동 영역을 지금 나누기로 바꾼다. 예전 나누기 둘:
+        12-17 전 수직 이등분선(경계가 대각선), 그 뒤 선 너머 막힌 구석까지 한쪽에 붙이던 것(복도 구석이 거실로).
         그 칸의 이름 영역이 모두 예전 모양 그대로일 때만 (하나라도 손댔으면 그대로 둔다). 바꾼 게 있으면 True"""
         import math
 
@@ -1694,14 +1695,19 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             if len(named) < 2:
                 continue
             spots = [x[2] for x in named]
-            old, new = bisect_by_spots(c["polygon"], spots), split_by_spots(c["polygon"], spots)
-            hits = []
-            for (_, kind, _), was, now in zip(named, old, new):
-                z = next((z for z in zones if z.get("purpose") == kind and same(z.get("polygon_m") or [], was)), None)
-                if z is None or len(now) < 3:
+            new = split_by_spots(c["polygon"], spots)
+            for old in (bisect_by_spots(c["polygon"], spots), split_by_spots(c["polygon"], spots, apart=False)):
+                hits = []
+                for (_, kind, _), was, now in zip(named, old, new):
+                    z = next((z for z in zones if z.get("purpose") == kind and same(z.get("polygon_m") or [], was)), None)
+                    if z is None or len(now) < 3:
+                        break
+                    hits.append((z, now))
+                else:
                     break
-                hits.append((z, now))
             else:
+                continue
+            if hits:
                 for z, now in hits:
                     if same(z["polygon_m"], now):
                         continue
