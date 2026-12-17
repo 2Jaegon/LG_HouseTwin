@@ -1,17 +1,19 @@
 // 배포 버전 차이·연결 실패를 복구한다. 위치·점수·설치 적합을 브라우저에서 만들어 내지 않는다.
 const list = (v) => Array.isArray(v) ? v : [];
-const skusOf = (a = {}) => [...list(a.fridges), a.dishwasher, a.cooktop].filter(x => x?.sku).map(x => x.sku);
+export const skusOf = (a = {}) => [...list(a.fridges), a.dishwasher, a.cooktop, ...list(a.extra)].filter(x => x?.sku).map(x => x.sku);
 
 function selectedApps(req, product) {
   const apps = { fridges: [], dishwasher: null, cooktop: null }, not_placed = [];
+  let hasExtra = false;
   for (const sku of req.skus) {
     const cat = product(sku)?.category;
     const key = ["refrigerator", "kimchi_refrigerator", "freezer"].includes(cat) ? "fridges" : cat;
+    if (key && !["fridges", "dishwasher", "cooktop"].includes(key)) hasExtra = true;
     if (key === "fridges" && apps.fridges.length < 3) apps.fridges.push({ sku, recommended: false });
     else if (["dishwasher", "cooktop"].includes(key) && !apps[key]) apps[key] = { sku, recommended: false };
     else not_placed.push({ sku, why: "이 조합에서 배치할 수 있는 종류·대수를 확인해 주세요" });
   }
-  return { apps, not_placed };
+  return { apps, not_placed, hasExtra };
 }
 
 export function adjustmentDraft(req, blocking = [], reason = "space") {
@@ -73,9 +75,9 @@ export async function requestPlans(api, pid, req, { product = () => null, timeou
   }
   const selected = selectedApps(req, product);
   // 구형 서버는 영역·선택 구간·동일 모델 수량 계약을 검증하지 못한다. 조건을 버린 초안을 만들지 않는다.
-  if (req.zone_id || req.wall_range_mm || req.reference_id || ['island_shapes','dining_mode','dining_seats','display_tall','hood_style'].some(key=>req[key]!==undefined) || new Set(req.skus).size !== req.skus.length) {
+  if (selected.hasExtra || req.zone_id || req.wall_range_mm || req.reference_id || ['island_shapes','dining_mode','dining_seats','display_tall','hood_style'].some(key=>req[key]!==undefined) || new Set(req.skus).size !== req.skus.length) {
     return complete({ candidates: [], partial: [], source: "review", tried: 0,
-      adjustments: [adjustmentDraft(req, ["선택한 영역·벽 구간·가전 수량·가구와 식사 조건을 검증할 계산 서버에 연결하지 못했어요"], "connection")] }, req);
+      adjustments: [adjustmentDraft(req, [selected.hasExtra ? "선택한 가전 전체의 설치 조건을 확인할 계산 서버에 연결하지 못했어요" : "선택한 영역·벽 구간·가전 수량·가구와 식사 조건을 검증할 계산 서버에 연결하지 못했어요"], "connection")] }, req);
   }
   try {
     const raw = await timedPost(api, pid, "/candidates", { apps: req.skus.length ? selected.apps : null }, baseTimeoutMs);

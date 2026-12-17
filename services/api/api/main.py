@@ -19,7 +19,7 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, ConfigDict, Field, FiniteFloat
+from pydantic import BaseModel, ConfigDict, Field, FiniteFloat, model_validator
 
 from core import config
 from core.decor import decor_items
@@ -1557,7 +1557,8 @@ class PlanningOptionsIn(BaseModel):
 class CandSpecIn(BaseModel):
     model_config = {"extra": "forbid"}
     layout: Literal["straight", "l", "u", "galley", "island", "peninsula"]
-    walls: list[CandWallIn] = Field(min_length=1, max_length=3)
+    walls: list[CandWallIn] = Field(max_length=3)
+    appliance_only: bool = False
     island: bool = False
     peninsula: Optional[PeninsulaIn] = None
     pantry: bool = False
@@ -1565,7 +1566,7 @@ class CandSpecIn(BaseModel):
     composition: Optional[CompositionIn] = None
     dropped: list[Literal["dishwasher"]] = Field(default_factory=list)
     aisle_mm: Optional[float] = None
-    scope: Optional[Literal["kitchen", "wall"]] = None  # 범위 → 벽 → 가전 흐름: 쓰는 벽의 세트만 바꾸고 범위를 같이 저장
+    scope: Optional[Literal["kitchen", "wall", "space"]] = None
     reference: Optional[dict] = None
     reference_id: Optional[str] = Field(None, min_length=1, max_length=40)
     design_profile_id: Optional[str] = Field(None, min_length=1, max_length=60)
@@ -1591,10 +1592,30 @@ class CandSpecIn(BaseModel):
     planning_options: Optional[PlanningOptionsIn] = None
 
 
+    @model_validator(mode="after")
+    def validate_scope(self):
+        if self.scope == "space" and (not self.zone_id or self.walls or not self.appliance_only):
+            raise ValueError("가전을 배치할 영역 한 곳을 선택해 주세요")
+        if self.scope != "space" and not self.walls:
+            raise ValueError("배치할 벽을 선택해 주세요")
+        if self.appliance_only and (self.scope not in ("space", "wall") or self.island or self.peninsula
+                                    or self.scope == "wall" and len(self.walls) != 1):
+            raise ValueError("가전만 배치할 영역 또는 벽 한 면을 선택해 주세요")
+        return self
+
+
+class ExtraAppIn(AsmAppIn):
+    sku: str = Field(min_length=1, max_length=40)
+
+
+class CandidateAppsIn(AsmAppsIn):
+    extra: list[ExtraAppIn] = Field(default_factory=list, max_length=12)
+
+
 class CandApplyIn(BaseModel):
     model_config = {"extra": "forbid"}
     spec: CandSpecIn
-    apps: Optional[AsmAppsIn] = None
+    apps: Optional[CandidateAppsIn] = None
 
 
 class CandsIn(BaseModel):
@@ -1610,7 +1631,7 @@ def assembly_candidates(pid: str, body: CandsIn, s: Service = S):
 
 class PlansIn(BaseModel):
     model_config = {"extra": "forbid"}
-    scope: Literal["kitchen", "wall"]
+    scope: Literal["kitchen", "wall", "space"]
     wall_id: Optional[str] = Field(None, max_length=40)
     zone_id: Optional[str] = Field(None, max_length=40)
     wall_range_mm: Optional[list[float]] = Field(None, min_length=2, max_length=2)
@@ -2724,9 +2745,11 @@ def catalog_benefits(s: Service = S):
 @app.get("/api/catalog")
 def catalog(category: Optional[str] = None, zone: Optional[str] = None, q: Optional[str] = None, s: Service = S):
     from core.catalog_query import category_metadata
+    from core.plan_eligibility import plan_eligible
     metadata = {row["id"]: row for row in category_metadata(s.catalog.products)}
     place = s.place_clearances()  # 벽에 붙이는 여유와 공식 판정 데이터는 구분한다.
     return [{**p.model_dump(), "category_label": metadata.get(p.category, {}).get("label", p.category),
+             "capabilities": {**(p.model_dump().get("capabilities") or {}), "auto_layout": plan_eligible(p.sku)},
              "category_aliases": metadata.get(p.category, {}).get("aliases", []),
              "benefit": s.benefit(p.sku, p.price_krw),
              **({"place_clearance_mm": place[p.sku]} if p.sku in place else {})}
