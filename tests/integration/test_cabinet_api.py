@@ -94,7 +94,7 @@ def test_missing_measurement_or_rule_is_never_fit(c, pid):
                                                        "measured_mm": {"w": 930, "h": 1900}}).json()["placement"]
     assert cab["cab_check"]["verdict"] == "unknown"
     other = c.post(f"/api/projects/{pid}/cabinets", json={"kind": "fridge", "sku": "D646GBB021"}).json()["placement"]
-    assert other["cab_check"]["verdict"] == "unknown" and other["cab"]["outer_mm"]["w"] == 958  # 권장 치수 없이 기본 크기
+    assert other["cab_check"]["verdict"] == "unknown" and other["cab"]["outer_mm"]["w"] == 950  # 공식 기준이 없어도 장은 몸체 + 설치 여유에 맞춘다 (판정은 그대로 판정 불가)
 
 
 def test_dishwasher_bay_and_wrong_appliance(c, pid):

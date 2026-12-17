@@ -1399,6 +1399,12 @@ def cabinet_presets(s: Service = S):
     return s.cabinet_presets()
 
 
+# 고른 가전에 맞춘 새 장 크기 (놓기 전 미리보기가 놓은 뒤와 같은 크기가 되게)
+@app.get("/api/cabinet/fit")
+def cabinet_fit(kind: str, sku: str, s: Service = S):
+    return s.cabinet_fit_size(kind, sku)
+
+
 class RunSetIn(BaseModel):
     model_config = {"extra": "forbid"}
     wall_id: str = Field(max_length=40)
@@ -2135,8 +2141,9 @@ def kitchen_apply(pid: str, cid: str, body: KitchenLayoutIn, s: Service = S):
 
 
 @app.delete("/api/projects/{pid}/placements/{plid}")
-def delete_placement(pid: str, plid: str, s: Service = S):
-    return s.delete_placement(pid, plid)
+def delete_placement(pid: str, plid: str, keep_inside: bool = False, s: Service = S):
+    # keep_inside: 맞춤장만 지우고 안에 넣은 가전은 그 자리에 남긴다
+    return s.delete_placement(pid, plid, keep_inside=keep_inside)
 
 
 @app.put("/api/projects/{pid}/site")

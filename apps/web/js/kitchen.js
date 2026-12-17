@@ -18,16 +18,19 @@ export function cabinetBadgeReview(placement, bodyVerdict) {
   return order[check.verdict] > order[bodyVerdict]
     ? {verdict:check.verdict, summary:check.summary || null} : result;
 }
-// 기존 장 검토에서는 일반 냉장고도 비교한다. 새 장의 빌트인 분류는 유지한다.
+// 기존 장 검토에서는 일반 냉장고도 비교한다. 새 장은 빌트인 모델이 있는 제품군(냉장고·식기세척기·인덕션)은 빌트인만,
+// 빌트인 모델이 없는 제품군(세탁기·스타일러·오븐·전자레인지·TV)은 일반 모델도 넣는다 (장 크기는 몸체 + 설치 여유로 잡는다)
+const BUILT_IN = ["built_in", "built_in_look"];
 export function cabinetCandidates(catalog, hosts, mode, ruleSkus) {
-  return catalog.filter(p => hosts.includes(p.category)
-    && (["built_in", "built_in_look"].includes(p.install_type)
-      || (mode === "existing" && ["refrigerator", "kimchi_refrigerator", "freezer"].includes(p.category)))
-    && p.listed !== false && ["ACTIVE", "SOLD_OUT"].includes(p.sale_status) && p.product_dims_mm?.w)
-    .map(p => ({sku:p.sku, name:p.name, rule:ruleSkus.has(p.sku)}))
+  const live = (p) => hosts.includes(p.category) && p.listed !== false && ["ACTIVE", "SOLD_OUT"].includes(p.sale_status) && p.product_dims_mm?.w;
+  const hasBuiltIn = new Set(catalog.filter((p) => live(p) && BUILT_IN.includes(p.install_type)).map((p) => p.category));
+  return catalog.filter(p => live(p)
+    && (BUILT_IN.includes(p.install_type) || !hasBuiltIn.has(p.category)
+      || (mode === "existing" && ["refrigerator", "kimchi_refrigerator", "freezer"].includes(p.category))))
+    .map(p => ({sku:p.sku, name:p.name, rule:ruleSkus.has(p.sku), dims:p.product_dims_mm}))
     .sort((a,b) => b.rule-a.rule || a.name.localeCompare(b.name, "ko"));
 }
-const HOST_KINDS = new Set(["fridge", "dishwasher", "oven_tall", "cooktop_base", "tvwall"]);
+const HOST_KINDS = new Set(["fridge", "dishwasher", "oven_tall", "cooktop_base", "tvwall", "appliance_tall"]);
 const VERDICT_KO = { fit: "적합", conditional: "조건부", no_fit: "불가", unknown: "판정 불가" };
 const MARK = { fit: "✓", conditional: "!", no_fit: "✕", unknown: "?" };
 const CHECK_KO = { ok: "맞음", blocked: "불가", check: "확인 필요", site: "현장 확인", none: "공식 자료 없음" };
@@ -213,7 +216,7 @@ export function cabPanelHtml({ x, app, product, kind, finishes, candidates = [],
   const numIn = (name, v, label, opt = "") => `<label class="cab-num"><span>${label}</span><input type="number" inputmode="numeric" min="0" step="1" data-${name} value="${v ?? ""}" ${opt}><i>mm</i></label>`;
   const rule = (s) => candidates.find((q) => q.sku === s)?.rule;
   const appRow = host ? (app ? `<div class="cab-app"><div><b>${esc(product?.name || app.sku)}</b><small>${esc(app.sku)} · ${rule(app.sku) ? "LG 공식 설치 기준 있음" : "공식 기준 없음 (외형만 비교)"}</small></div>
-        <button class="ghost small" id="cabOut">빼기</button></div>` : `<p class="cab-empty">넣을 LG 가전을 골라 주세요</p>`) : "";
+        <span class="cab-app-act"><button class="ghost small" id="cabOut" title="장은 두고 제품만 빼요. 빈 장에 다른 제품을 넣어 볼 수 있어요">제품 빼기</button><button class="ghost small" id="cabOnly" title="장만 지우고 제품은 그 자리에 둬요">장만 지우기</button></span></div>` : `<p class="cab-empty">넣을 LG 가전을 골라 주세요</p>`) : "";
   const opts = (list) => list.map((q) => `<option value="${esc(q.sku)}" ${app?.sku === q.sku ? "disabled" : ""}>${esc(q.name)} · ${esc(q.sku)}</option>`).join("");
   const picker = host ? `<label class="cab-pick"><span class="sr">가전 고르기</span><select id="cabApp"><option value="">${app ? "다른 가전으로 바꾸기" : "가전 고르기"}</option>
       <optgroup label="LG 공식 설치 기준 있음">${opts(candidates.filter((q) => q.rule))}</optgroup>
@@ -224,17 +227,17 @@ export function cabPanelHtml({ x, app, product, kind, finishes, candidates = [],
     + (c.glass ? `<div class="cab-finrow"><span>유리</span><div class="cab-sws" role="radiogroup" aria-label="유리">${(finishes.glass || []).map((f) => swatch(f, c.glass === f.id, "glass")).join("")}</div></div>` : "");
   const many = others.length ? `<div class="cab-many"><span>같이 바꿀 장</span>${others.map((o) => `<label class="chip"><input type="checkbox" data-also="${esc(o.id)}" ${pick.includes(o.id) ? "checked" : ""}>${esc(o.label)}</label>`).join("")}</div>` : "";
   return `<div class="cab-panel">
-    <div class="cab-head"><div><span class="cab-kicker">빌트인 주방 · 맞춤장</span><h2 class="insp-name">${esc(kind?.label || KIND_LABEL[c.kind])}</h2></div>
+    <div class="cab-head"><div><span class="cab-kicker">맞춤장</span><h2 class="insp-name">${esc(kind?.label || KIND_LABEL[c.kind])}</h2></div>
       <button class="ghost small insp-close" id="inspClose" aria-label="선택 풀기">닫기</button></div>
     ${host ? `<div class="seg2 cab-mode" role="group" aria-label="만드는 방법" title="${existing ? "줄자로 잰 장 안쪽 치수를 그대로 써요. 가전을 바꿔도 장 크기는 그대로예요" : "공식 기준이 있는 가전은 안쪽 권장 치수로 장을 맞춰요. 숫자는 설계값이에요"}"><button data-mode="new" aria-pressed="${!existing}" class="${existing ? "" : "on"}">새 장 설계</button><button data-mode="existing" aria-pressed="${existing}" class="${existing ? "on" : ""}">기존 장에 넣기</button></div>
       ${appRow}${picker}` : ""}
     ${x.cab_check ? verdictHtml(x.cab_check, c.kind) : ""}
     ${doorHtml(report)}
-    <details class="cab-sec"${existing ? " open" : ""}><summary>장 치수·부재</summary>
+    <details class="cab-sec" open><summary>장 치수·부재</summary>
       <div class="cab-grid">${numIn("ow", c.outer_mm.w, "외경 폭")}${numIn("oh", c.outer_mm.h, "외경 높이")}${numIn("od", c.outer_mm.d, "외경 깊이")}</div>
       ${host && existing ? `<p class="cab-sub">장 안쪽 실측 <span class="muted">비워 두면 판정 불가</span></p><div class="cab-grid">${numIn("mw", c.measured_mm?.w, "안쪽 폭")}${numIn("mh", c.measured_mm?.h, "안쪽 높이")}${numIn("md", c.measured_mm?.d, "안쪽 깊이")}</div>` : ""}
       ${host && !existing && inside ? `<p class="cab-inside">가전이 들어가는 안쪽 <b>${mm(inside.w)} × ${mm(inside.h)} × ${mm(inside.d)} mm</b> <span class="muted">설계값</span></p>` : ""}
-      ${host && !existing && app && rule(app.sku) ? `<button class="ghost small cab-fitbtn" id="cabSuggest">이 가전 권장 치수로 맞추기</button>` : ""}
+      ${host && !existing && app ? `<button class="ghost small cab-fitbtn" id="cabSuggest">${rule(app.sku) ? "이 가전 권장 치수로 맞추기" : "이 제품 크기에 맞추기"}</button>` : ""}
       ${parts.length ? `<div class="cab-grid parts">${parts.map(([k, l]) => numIn(`p-${k}`, c.parts[k], l)).join("")}</div>` : ""}
       ${counts.length ? `<div class="cab-grid parts">${counts.map(([k, l]) => `<label class="cab-num"><span>${l}</span><input type="number" min="0" max="8" step="1" data-p-${k} value="${c.parts[k]}"><i>개</i></label>`).join("")}</div>` : ""}
       ${enums.length ? `<div class="cab-grid parts">${enums.map(([k, l, o]) => `<label class="cab-num"><span>${l}</span><select data-e-${k}>${Object.entries(o).map(([v, t]) => `<option value="${v}" ${c.parts[k] === v ? "selected" : ""}>${t}</option>`).join("")}</select></label>`).join("")}</div>` : ""}
@@ -245,7 +248,8 @@ export function cabPanelHtml({ x, app, product, kind, finishes, candidates = [],
   </div>`;
 }
 
-/** 패널 버튼·입력 연결. on: {close, patch(body), appliance(sku|null, resize), finish(part, id), also(ids)} */
+/** 패널 버튼·입력 연결. on: {close, patch(body), appliance(sku|null, resize), cabOnly(), finish(part, id), also(ids)}
+ *  다른 제품을 고르면 장 크기는 그대로 둔다 (지예 12-17: 빈 장에 여러 제품을 넣어 보기). 맞추려면 '이 제품 크기에 맞추기' */
 export function wireCabPanel(box, x, on) {
   box.querySelector("#inspClose")?.addEventListener("click", on.close);
   box.querySelectorAll(".cab-mode [data-mode]").forEach((b) => b.addEventListener("click", () => {
@@ -254,8 +258,9 @@ export function wireCabPanel(box, x, on) {
       ? { mode: "existing", measured_mm: { w: x.cab_check?.inside_mm?.w ?? null, h: x.cab_check?.inside_mm?.h ?? null, d: null } }
       : { mode: "new" });
   }));
-  box.querySelector("#cabApp")?.addEventListener("change", (e) => { if (e.target.value) on.appliance(e.target.value, x.cab.mode === "new"); });
+  box.querySelector("#cabApp")?.addEventListener("change", (e) => { if (e.target.value) on.appliance(e.target.value, false); });
   box.querySelector("#cabOut")?.addEventListener("click", () => on.appliance(null, false));
+  box.querySelector("#cabOnly")?.addEventListener("click", () => on.cabOnly?.());
   box.querySelector("#cabSuggest")?.addEventListener("click", () => on.appliance(on.appSku(), true));
   const num = (el) => (el.value === "" ? null : Number(el.value));
   const bind = (sel, make) => box.querySelectorAll(sel).forEach((el) => el.addEventListener("change", () => {

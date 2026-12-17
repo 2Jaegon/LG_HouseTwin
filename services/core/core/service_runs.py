@@ -12,7 +12,7 @@ import copy
 import math
 
 from recommender import bay, kitchen_req, niche
-from recommender.cabinet import KINDS, normalize, suggest
+from recommender.cabinet import KINDS, normalize
 from recommender.pose import Pose, _thick, room_center
 from recommender.areas import is_dress, room_for, wall_side
 from recommender.cabinet_fit import size_bay
@@ -168,8 +168,8 @@ class RunMixin:
         if sku and cfg["mode"] == "new" and not spec.get("outer_mm") and KINDS[cfg["kind"]].get("host") \
                 and (app.get("sku") or bay.is_bay_rule(self.cab_rules.get(sku))):
             self._cab_category_ok(cfg["kind"], sku)
-            # 공식 기준이 있는 모델만 그 치수로. 이미 놓은 가전을 감쌀 때는 가전 기준 규칙(schema 2)이 있는 모델만
-            cfg = suggest(cfg["kind"], self.cab_rules.get(sku), cfg) or cfg
+            # 공식 기준이 있으면 그 치수로, 없으면 몸체 + 설치가이드 여유로. 이미 놓은 가전을 감쌀 때는 가전 기준 규칙(schema 2)이 있는 모델만
+            cfg = self._cab_fit(cfg["kind"], sku, cfg)
             if pre:
                 cfg["preset"] = pre
         if sku and cfg["mode"] == "new" and not spec.get("outer_mm") and (cfg["kind"] == "appliance_tall"
