@@ -1,4 +1,6 @@
 """'배치하기'(auto-place)는 그 물건에 어울리는 영역 안에 놓는다. 베란다·현관에는 맞는 것만 (docs/specs/areas.md)."""
+import math
+
 import pytest
 from api import main
 from core import config
@@ -274,3 +276,30 @@ def test_thin_slanted_other_zone_is_removed_on_tidy(c, pid):
     assert r.status_code == 200 and r.json()["changed"]
     others = [z for z in cl.get(f"/api/projects/{pid}/zones").json() if z["purpose"] == "other"]
     assert len(others) == 1 and _inside((6.5, 1.0), others[0]["polygon_m"])  # 넓은 기타는 그대로
+
+
+def _corner_plan(s, pid):
+    """주방(위) 아래 오른쪽 복도 구석은 주방으로만 트여 있고 거실과는 장 벽으로 막힌 집 (12-17 지예 캡처)"""
+    cell = [(0, 0), (10, 0), (10, 4), (9, 4), (9, 6), (7, 6), (7, 4), (5, 4), (5, 10), (0, 10)]
+    room = s.get_room(pid)
+    room.walls = [Wall(wall_id=f"wc{k}", start=a, end=b, thickness_m=0.1, scanned=ScannedDims(length_m=math.dist(a, b), height_m=2.4))
+                  for k, (a, b) in enumerate(zip(cell, cell[1:] + cell[:1]))]
+    room.openings, room.objects = [], []
+    room.labels = [RoomLabel(text="주방 및 식당", at=(5, 2)), RoomLabel(text="거실", at=(2.5, 7))]
+    s._save_room(pid, room)
+    return next(r["polygon"] for r in s.rooms(pid)["rooms"] if _inside((5, 2), r["polygon"]))
+
+
+def test_blocked_corner_past_the_split_line_goes_to_the_open_side(c, pid):
+    """선 아래라도 거실과 막힌 복도 구석은 주방 몫. 예전 나누기로 저장된 집도 읽을 때 바로잡는다"""
+    from worker.rooms import split_by_spots
+    cl, s = c
+    cell = _corner_plan(s, pid)
+    old_k, old_l = split_by_spots(cell, [(5, 2), (2.5, 7)], apart=False)
+    assert _inside((8, 5), old_l)  # 예전엔 거실로 붙었다
+    s.create_zone(pid, "kitchen", [list(p) for p in old_k], name="주방 및 식당")
+    s.create_zone(pid, "living", [list(p) for p in old_l], name="거실")
+    zs = {z["name"]: z["polygon_m"] for z in cl.get(f"/api/projects/{pid}/zones").json()}
+    assert _inside((8, 5), zs["주방 및 식당"]) and not _inside((8, 5), zs["거실"])
+    assert _inside((2.5, 7), zs["거실"])
+

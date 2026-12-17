@@ -14,7 +14,7 @@ const base = {sku:'D646GBB021', rule_id:null, verdict:'unknown', axes:[], checks
   source_url:products.find(p => p.sku === 'D646GBB021').source_url, scope:'제품 외형과 장 안쪽만 비교', summary:'공식 설치 조건은 별도 확인이 필요해요'};
 const panel = (check, report = null) => kitchen.cabPanelHtml({x:{cab:{kind:'fridge',mode:'existing',parts:{},finish:{},
   outer_mm:{w:1000,h:2300,d:800},measured_mm:{w:900,h:1860,d:709}},cab_check:check},finishes:{},report});
-const verdictSection = html => html.match(/<section class="cab-verdict[\s\S]*?<\/section>/)?.[0];
+const verdictSection = html => html.match(/<details[^>]*class="cab-verdict[\s\S]*?<\/details>\s*<\/div>/)?.[0]; // 판정 카드는 접는 칸 (12-17)
 
 for (const rule_id of [null, undefined, '']) test(`설치 규칙이 ${String(rule_id)}이면 공식 기준이라고 하지 않는다`, () => {
   assert.equal(typeof kitchen.cabinetCheckLabel, 'function');
