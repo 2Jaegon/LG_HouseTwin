@@ -3,7 +3,7 @@ import math
 
 import pytest
 
-from core.models import Room
+from core.models import Beam, MeasuredDims, Room
 from worker.plan_room import PlanOpening, PlanRead, PlanSpace, PlanSymbol, PlanWall, room_from_plan
 
 
@@ -30,8 +30,8 @@ def test_outline_and_frontline_make_one_independent_builtin_with_assumed_height(
     room = room_from_plan(plan([candidate()]))
     unit, = builtins(room)
     assert unit.category == "storage"
-    assert (unit.bbox_m.w, unit.bbox_m.d, unit.bbox_m.h) == (1.8, 0.6, 2.2)
-    assert unit.position == pytest.approx((1.0, 1.1, 0.4))
+    assert (unit.bbox_m.w, unit.bbox_m.d, unit.bbox_m.h) == (1.8, 0.6, 2.4)
+    assert unit.position == pytest.approx((1.0, 1.2, 0.4))
     assert (-math.sin(unit.yaw_rad), math.cos(unit.yaw_rad)) == pytest.approx((0, 1), abs=1e-3)
     assert unit.plan_builtin.label == "붙박이장" and unit.plan_builtin.door_count == 4
     assert unit.plan_builtin.estimated_fields == ["height"]
@@ -109,7 +109,7 @@ def test_ids_do_not_depend_on_symbol_order_outline_order_or_plan_origin():
     assert {o.plan_builtin.source_id for o in builtins(first)} == {o.plan_builtin.source_id for o in builtins(second)}
 
 
-def test_repeated_candidate_is_one_object_and_different_front_directions_remain_distinct():
+def test_repeated_candidate_is_one_object():
     room = room_from_plan(plan([candidate(), candidate(outline_mm=list(reversed(candidate()["outline_mm"])))]))
     assert len(builtins(room)) == 1 and not room.plan_builtin_reviews
 
@@ -137,3 +137,44 @@ def test_existing_saved_storage_objects_gain_no_builtin_metadata_on_validation()
 def test_scale_from_door_width_is_not_reported_as_measured_builtin_geometry():
     unit, = builtins(room_from_plan(plan([candidate()], scale_from="door_width")))
     assert {"width", "depth", "position", "height"} <= set(unit.plan_builtin.estimated_fields)
+
+
+def test_unknown_height_follows_local_measured_ceiling_and_lower_beam():
+    from worker.plan_builtins import attach_builtins
+    reading = plan([candidate()])
+    room = room_from_plan(plan())
+    walls = [w.model_copy(update={"measured": MeasuredDims(height_m=2.1 if w.wall_id == "w1" else 2.8)}) for w in room.walls]
+    lower = room.model_copy(update={"walls": walls})
+    unit, = builtins(attach_builtins(lower, reading, 0, 0, {}))
+    assert unit.bbox_m.h == 2.1 and "height" in unit.plan_builtin.estimated_fields
+    beam = Beam(beam_id="b1", start=(0, .5), end=(2, .5), thickness_m=.2, bottom_m=1.9, top_m=2.4)
+    lower = lower.model_copy(update={"beams": [beam]})
+    unit, = builtins(attach_builtins(lower, reading, 0, 0, {}))
+    assert unit.bbox_m.h == 1.9
+    blocked = attach_builtins(lower, plan([candidate(height_mm=2300)]), 0, 0, {})
+    assert not builtins(blocked) and len(blocked.plan_builtin_reviews) == 1
+
+
+def test_window_projection_and_door_swing_are_reviewed_but_low_cabinet_under_window_is_kept():
+    window = PlanOpening(type="window", wall=0, offset_mm=100, width_mm=1800)
+    blocked = room_from_plan(plan([candidate()], openings=[window]))
+    assert not builtins(blocked) and len(blocked.plan_builtin_reviews) == 1
+    low = room_from_plan(plan([candidate(height_mm=800, low=True)], openings=[window]))
+    assert len(builtins(low)) == 1 and not low.plan_builtin_reviews
+    door = PlanOpening(type="door", wall=0, offset_mm=100, width_mm=900, hinge="start", swing="left")
+    near = candidate(outline_mm=[(100, 500), (900, 500), (900, 1100), (100, 1100)],
+                     frontline_mm=[(100, 1100), (900, 1100)])
+    blocked = room_from_plan(plan([near], openings=[door]))
+    assert not builtins(blocked) and len(blocked.plan_builtin_reviews) == 1
+
+
+def test_only_new_pixel_closet_front_is_raised_with_its_cabinet_to_the_ceiling():
+    walls = WALLS + [PlanWall(x1=4060, y1=0, x2=4060, y2=4000, exterior=False)]
+    room = room_from_plan(plan(walls=walls,
+        openings=[PlanOpening(type="sliding_door", wall=4, offset_mm=300, width_mm=3400, closet=True, leaves=8),
+                  PlanOpening(type="door", wall=0, offset_mm=500, width_mm=900)],
+        symbols=[PlanSymbol(kind="closet", x1=4110, y1=300, x2=4900, y2=3700)]))
+    unit, = builtins(room)
+    assert unit.bbox_m.h == 2.4 and unit.position[1] == 1.2
+    assert [(o.height_m, o.closet) for o in room.openings] == [(2.4, True), (2.1, False)]
+    assert all(w.scanned.height_m == 2.4 for w in room.walls)
