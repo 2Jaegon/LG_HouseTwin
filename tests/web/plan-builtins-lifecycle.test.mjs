@@ -46,8 +46,8 @@ test('drawing furniture inspector names the builtin and identifies estimated dim
 test('inspector hide enters the same undo history as Delete',async()=>{
   const {buttons,calls}=objectInspector();
   await buttons.get('#hide').onclick();
-  assert.equal(calls[0]?.kind,'objShow');
-  assert.equal(calls[0]?.id,'cl1');
-  assert.equal(calls[1]?.[0],'/api/projects/p/objects/cl1/hidden');
-  assert.equal(calls[1]?.[1].hidden,true);
+  assert.equal(calls[0]?.[0],'/api/projects/p/objects/cl1/hidden');
+  assert.equal(calls[0]?.[1].hidden,true);
+  assert.equal(calls[1]?.kind,'objShow');
+  assert.equal(calls[1]?.id,'cl1');
 });

@@ -27,6 +27,17 @@ const textW = (text, size) => [...text].reduce((a, c) => a + (KO.test(c) ? 1 : C
  *  opts.labelText(text, kind): 이 그림의 자동 방·벽 이름만 바꾼다. 원본·벽 치수와 다른 화면에는 영향 없음.
  *  돌렸을 때는 집 좌표로 그리는 것들이 <g id="planLayer"> 안에 있다. 뒤에 덧그릴 것은 반환한 layer에 넣는다 */
 export function planView(svg, room, opts = {}) {
+  const hidden = new Set(opts.hidden || []);
+  const removedBuiltins = room.objects.filter(o => o.plan_builtin && hidden.has(o.object_id));
+  if (removedBuiltins.length && room.labels?.length) {
+    // 도면의 수납칸 이름은 원본에 남기고, 지운 가구 자리의 이름만 이 화면에서 뺀다.
+    const labels = room.labels.filter(l => !removedBuiltins.some(o => {
+      if (l.text.replace(/\s/g, '') !== o.plan_builtin.label.replace(/\s/g, '')) return false;
+      const dx = l.at[0] - o.position[0], dz = l.at[1] - o.position[2], c = Math.cos(o.yaw_rad), s = Math.sin(o.yaw_rad);
+      return Math.abs(dx * c + dz * s) <= o.bbox_m.w / 2 + .02 && Math.abs(-dx * s + dz * c) <= o.bbox_m.d / 2 + .02;
+    }));
+    room = { ...room, labels };
+  }
   const deg = opts.viewDeg || 0, rad = (deg * Math.PI) / 180, cs = Math.cos(rad), sn = Math.sin(rad);
   const V = deg ? ([x, y]) => [cs * x - sn * y, sn * x + cs * y] : (p) => p; // 집 → 화면
   const W = deg ? ([x, y]) => [cs * x + sn * y, -sn * x + cs * y] : (p) => p; // 화면 → 집
@@ -68,8 +79,8 @@ export function planView(svg, room, opts = {}) {
     zoneNames.push(busy[busy.length - 1]);
   }
   html += `<g id="overlay">${opts.overlay || ""}</g>`;
-  const hidden = new Set(opts.hidden || []);
   for (const o of room.objects) {
+    if (o.plan_builtin && hidden.has(o.object_id)) continue;
     const [x, , zz] = o.position;
     const deg = (o.yaw_rad * 180) / Math.PI;
     const picked = opts.selectedObj === o.object_id || (opts.selectedMany || []).includes(o.object_id); // 여러 개 고른 스캔 가구도

@@ -1799,7 +1799,7 @@ export async function customer(pid) {
   // 방·영역마다 벽지·바닥: 영역을 그렸으면 영역, 아니면 벽으로 닫힌 칸(GET /rooms). paintRoom = 지금 칠할 곳 id (null이면 집 전체)
   let ROOMS = { rooms: [], sides: {} }, paintRoom = null;
   const PL = () => paintPlaces(ROOMS, zones || []);
-  const objName = (o) => (o.category === "sink" && ROOMS.bath_sinks?.includes(o.object_id) ? "세면대" : OBJ[o.category]); // 욕실 개수대는 세면대
+  const objName = (o) => o.plan_builtin?.label || (o.category === "sink" && ROOMS.bath_sinks?.includes(o.object_id) ? "세면대" : OBJ[o.category]); // 욕실 개수대는 세면대
   const roomFin = () => project?.scene_state.room_finishes || {};
   const roomFloor = () => project?.scene_state.room_floors || {};
   const finishSet = () => {
@@ -4697,15 +4697,19 @@ export async function customer(pid) {
     if (o) {
       const gone = (project.scene_state.hidden_objects || []).includes(o.object_id);
       const pose = (project.scene_state.object_poses || {})[o.object_id], moved = !!pose;
-      box.innerHTML = `<div class="verdict-strip v-object"><span>스캔된 가구</span><em>${esc(o.object_id)}${pose?.size_m ? " · 크기 바꿈" : moved ? " · 옮김" : ""}</em></div>
+      const builtin = o.plan_builtin, fields = { height_mm: "높이", depth_mm: "깊이", width_mm: "폭", height_m: "높이", depth_m: "깊이", width_m: "폭", height: "높이", depth: "깊이", width: "폭", door_count: "문짝 수" };
+      const estimated = (builtin?.estimated_fields || []).map(k => fields[k] || k);
+      const basis = builtin ? `<p class="hint-sm">도면에서 만든 붙박이장 · 문 ${Number(builtin.door_count) || 1}짝${estimated.length ? `<br>${esc(estimated.join("·"))}은 추정값입니다. 실제 치수를 확인해 주세요.` : ""}</p>` : "";
+      box.innerHTML = `<div class="verdict-strip v-object"><span>${builtin ? "도면에서 만든 가구" : "스캔된 가구"}</span><em>${esc(o.object_id)}${pose?.size_m ? " · 크기 바꿈" : moved ? " · 옮김" : ""}</em></div>
         <h2 class="insp-name">${esc(objName(o) || o.category)}</h2>
         <p class="insp-meta">${o.bbox_m.w.toFixed(2)} × ${o.bbox_m.d.toFixed(2)} m · 높이 ${o.bbox_m.h.toFixed(2)} m</p>
         <div class="tool-row">${gone ? "" : `<button class="small ghost" id="orl" title="왼쪽으로 45° (Shift+R)">⟲ 45°</button><button class="small ghost" id="orr" title="오른쪽으로 45° (R)">⟳ 45°</button>`}
           ${moved ? `<button class="small ghost" id="oreset" title="스캔한 자리·크기로">원래대로</button>` : ""}<span class="spacer"></span><button class="small danger" id="hide" title="Delete">${gone ? "되돌리기" : "치우기"}</button></div>
-        <p class="hint-sm">끌거나 '이동'을 눌러 옮겨요. 크기는 '크기 조절'이나 끝 손잡이로 바꿔요. 바꾼 가구는 판정·동선에도 반영되고, 원래 스캔은 그대로 남습니다.</p>`;
+        ${basis}<p class="hint-sm">끌거나 '이동'을 눌러 옮겨요. 크기는 '크기 조절'이나 끝 손잡이로 바꿔요. 바꾼 가구는 판정·동선에도 반영되고, 원래 ${builtin ? "도면" : "스캔"}은 그대로 남습니다.</p>`;
       box.querySelector("#hide").onclick = guard(async () => {
         viewer.cancelHold(); setHint();
         await put(`/api/projects/${pid}/objects/${o.object_id}/hidden`, { hidden: !gone });
+        remember({ kind: gone ? "objHide" : "objShow", id: o.object_id });
         if (!gone) selObj = null;
         await refresh(true);
       });
