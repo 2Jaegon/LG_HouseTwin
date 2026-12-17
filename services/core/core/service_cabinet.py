@@ -466,7 +466,7 @@ class CabinetMixin:
         self._save_project(p)
         return self._cab_done(pid, placement_id)
 
-    def add_cabinet_beside(self, pid: str, host_id: str, kind: str, side: int = 1) -> dict:
+    def add_cabinet_beside(self, pid: str, host_id: str, kind: str, side: int = 1, parts: dict | None = None) -> dict:
         """맞춤장 옆에 장을 붙여 한 세트로 묶는다 (지예 12-17: 냉장고 장 + 서랍장·키큰장…).
         같은 방향, 옆면을 딱 붙이고 뒷면을 맞춘다. 깊이도 기준 장을 따르고(상부장 포함, 거는 장 옆 바닥 장은 제외), 키큰장끼리는 높이도 맞춘다. 마감은 옆 장 그대로.
         이미 세트(그룹)면 그 세트에 넣는다."""
@@ -486,9 +486,22 @@ class CabinetMixin:
         sgn = 1 if side >= 0 else -1
         along = sgn * (host["size_m"][0] + o["w"] / 1000) / 2
         back = (o["d"] / 1000 - host["size_m"][2]) / 2  # 뒷면을 맞춘다
+        # 그쪽에 이미 붙은 장(같은 방향, 높이가 겹치는 장)이 있으면 그 다음으로 (지예 12-17: 같은 쪽에 두 번 붙이면 겹쳤다)
+        lo = (KINDS[kind].get("hang") or 0) / 1000
+        hi = lo + o["h"] / 1000
+        rows = [(sum((q["center_xz"][i] - host["center_xz"][i]) * u[i] for i in (0, 1)), q["size_m"][0], q.get("base_m") or 0.0, q["size_m"][1])
+                for q in p["scene_state"]["placements"] if q.get("cab") and q["placement_id"] != host_id
+                and abs(math.remainder(q["yaw_rad"] - host["yaw_rad"], math.tau)) < 1e-3
+                and abs(sum((q["center_xz"][i] - host["center_xz"][i]) * f[i] for i in (0, 1))) < 1.0]
+        for _ in range(len(rows)):
+            hit = next((r for r in rows if r[2] < hi - 1e-3 and r[2] + r[3] > lo + 1e-3
+                        and abs(r[0] - along) < (r[1] + o["w"] / 1000) / 2 - 1e-3), None)
+            if not hit:
+                break
+            along = hit[0] + sgn * (hit[1] + o["w"] / 1000) / 2
         c = [host["center_xz"][i] + u[i] * along + f[i] * back for i in (0, 1)]
         # shortcut: 막힌 쪽이어도 그 자리에 놓고 판정(빨간색)으로 알린다. 반대쪽 자동 시도는 요청이 오면
-        out = self.add_cabinet(pid, kind, "new", None, c, host["yaw_rad"], o, None, None,
+        out = self.add_cabinet(pid, kind, "new", None, c, host["yaw_rad"], o, None, parts,
                                dict(host["cab"].get("finish") or {}), None, snap=False)
         new_id = out["placement"]["placement_id"]
         g = next((g for g in self._groups(self.get_project(pid)) if host_id in g["ids"]), None)

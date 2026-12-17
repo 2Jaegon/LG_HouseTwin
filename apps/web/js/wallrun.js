@@ -3,6 +3,7 @@ import { cloneNeeds, cloneValue, catalogView } from "./catalogconversation.js";
 // 고칠 때마다 서버 미리보기(/runs/preview)를 받아 3D에 그대로 보여 준다. 장을 놓거나 '저장'을 눌러야 저장된다.
 // 자리·사용 폭·문제·판정·필수 구성은 서버가 계산한다. 여기서는 그리고, 고친 값을 모아 보낸다.
 import { bayCardHtml } from "./baycard.js";
+import { appListHtml, wirePickList } from "./cabpick.js";
 import { CATEGORY, esc } from "./core.js";
 import { openEdit, editPolygon, wireEditor } from "./kitchenarea.js";
 import { addSku, applyHouseholdContext, dropSku, findPlan, flowHtml, invalidateFlow, locationReady, newFlow, planReady, planRequest, productStatus, replaceAppliances, samePlanRequest, setDining, setFurniturePreferences, setIsland, setIslandShapes, setReference, setScope, setSite, setWall, setWallRange, setZone, toggleClear, toggleWall } from "./planflow.js";
@@ -565,11 +566,9 @@ export function openRunEditor(mount, ctx, start = {}) {
     const label = inCab ? ctx.nameOf(inCab.sku) : null;
     return `<div class="re-app"><span>넣을 가전</span>
       ${label ? `<b>${esc(label)}</b><small>${inCab.cab_made === false ? "이미 놓은 가전을 연결했어요" : "이 장과 같이 놓아요"}</small>` : `<small>가전을 고르지 않으면 빈 공간 치수로만 보고, 설치 기준은 확인 필요로 나와요</small>`}
-      <select id="reApp" aria-label="넣을 가전 고르기"><option value="">${label ? "다른 가전으로 바꾸기" : "가전 고르기"}</option>
-        ${placed.length ? `<optgroup label="이미 놓은 가전 연결">${placed.map((x) => `<option value="id:${esc(x.placement_id)}" ${curId === x.placement_id ? "selected" : ""}>${esc(ctx.nameOf(x.sku))}</option>`).join("")}</optgroup>` : ""}
-        ${[["LG 공식 설치 기준 있음", cand.filter((q) => q.rule)], ["공식 기준 없음 · 판정 불가", cand.filter((q) => !q.rule)]].map(([g, list]) => { const nm = optionNames(list);
-          return `<optgroup label="${g}">${list.map((q, i) => `<option value="sku:${esc(q.sku)}" title="${esc(q.name)}" ${curSku === q.sku ? "selected" : ""}>${esc(nm[i])}</option>`).join("")}</optgroup>`; }).join("")}
-        ${label ? `<option value="none">가전 빼기</option>` : ""}</select></div>`;
+      ${label ? `<button class="ghost small" data-app-out>가전 빼기</button>` : ""}
+      ${appListHtml([...placed.map((x) => ({ ...(ctx.photo?.(x.sku) || {}), sku: x.sku, name: ctx.nameOf(x.sku), pick: `id:${x.placement_id}`, group: "이미 놓은 가전 연결", note: "이미 놓은 가전" })),
+        ...cand.map((q) => ({ ...q, pick: `sku:${q.sku}` }))], curId ? `id:${curId}` : curSku ? `sku:${curSku}` : null, `id="reApp" aria-label="넣을 가전 고르기"`)}</div>`; // 사이드바 사진 목록 (지예 12-17)
   };
   // 벽은 3D에서 누른다 (커서를 올린 벽이 옅게 물든다). 영역이 있는 빈 벽은 방 세트를 미리 놓는다 (저장 전까지 저장 안 됨)
   const wallStep = () => `<div class="re-step"><h3>어느 벽을 직접 고칠까요?</h3><p>3D에서 벽을 누르세요</p>
@@ -1131,8 +1130,7 @@ export function openRunEditor(mount, ctx, start = {}) {
       if (externalAppliances) return `<li><span>${esc(SLOT_KO[s.appliance] || s.appliance)}</span><b>${esc(ctx.nameOf(s.sku))}</b></li>`;
       const cand = ctx.candidates(s.appliance) || [];
       return `<li><span>${esc(SLOT_KO[s.appliance] || s.appliance)}</span>
-        <select data-swap="${esc(s.slot_id)}" aria-label="${esc(SLOT_KO[s.appliance] || "가전")} 바꾸기"><option value="">${s.sku ? esc(ctx.nameOf(s.sku)) : "모델 고르기"}</option>
-        ${cand.filter((q) => q.sku !== s.sku).map((q) => `<option value="${esc(q.sku)}">${esc(q.name)} · ${esc(q.sku)}${q.rule ? "" : " (공식 기준 없음)"}</option>`).join("")}</select></li>`;
+        <details class="re-swap"><summary>${s.sku ? `${esc(ctx.nameOf(s.sku))} · 바꾸기` : "모델 고르기"}</summary>${appListHtml(cand, s.sku, `data-swap="${esc(s.slot_id)}" aria-label="${esc(SLOT_KO[s.appliance] || "가전")} 바꾸기"`)}</details></li>`;
     }).join("");
     const q = st.sel?.type === "mod" && find(st.sel.uid);
     const cab = q && ar.cabinets.find((c) => c.placement_id === q.m._pid);
@@ -1279,7 +1277,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     $("#reAutoFlip")?.addEventListener("click", () => { const b = st.auto.body; st.auto = null; autoPreview({ apps: b.apps, tall_side: b.tall_side === "l" ? "r" : "l" }); });
     $("#reAutoCancel")?.addEventListener("click", autoCancel);
     $("#reSwapOk")?.addEventListener("click", swapApply);
-    mount.querySelectorAll("[data-swap]").forEach((s) => s.addEventListener("change", (e) => { if (e.target.value) swapPreview(s.dataset.swap, e.target.value); }));
+    mount.querySelectorAll(".cab-apps[data-swap]").forEach((s) => wirePickList(s, (sku) => swapPreview(s.dataset.swap, sku)));
     $("#reAsmWOk")?.addEventListener("click", () => { const v = Number($("#reAsmW").value); if (v) asmMod("resize", { w: v }); });
     $("#reAsmKind")?.addEventListener("change", (e) => { if (e.target.value) asmMod("replace", { preset: e.target.value }); });
     mount.querySelectorAll("[data-asm-del]").forEach((b) => b.addEventListener("click", () => deleteSelectedCab(st, asmMod, b.dataset.asmDel)));
@@ -1444,8 +1442,7 @@ export function openRunEditor(mount, ctx, start = {}) {
       for (const t of TIERS) for (const m of st.rows[t]) m.finish = { ...(m.finish || {}), ...fin };
       ctx.toast("이 벽 장 전체에 같은 색을 입혔어요");
     }));
-    $("#reApp")?.addEventListener("change", (e) => {
-      const v = e.target.value;
+    const setApp = (v) => {
       if (!v) return;
       patch(q.m.uid, (m) => {
         if (v === "none") m.app = null;
@@ -1453,7 +1450,9 @@ export function openRunEditor(mount, ctx, start = {}) {
         else m.app = { sku: v.slice(4) };
         if (m.app && !m.dims_by) delete m.outer_mm; // 공식 기준이 있는 모델이면 서버가 그 치수로 맞춘다
       });
-    });
+    };
+    if ($("#reApp")) wirePickList($("#reApp"), setApp);
+    $("[data-app-out]")?.addEventListener("click", () => setApp("none"));
   };
 
   // '앞면 맞추기'(가전 장 검토 카드): 서버가 옆 장 깊이를 가전 장에 맞춘 값을 미리 받아 모듈 값으로 옮긴다 (저장 전까지 미리보기)
