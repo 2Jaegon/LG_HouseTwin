@@ -184,7 +184,7 @@
 
 | PR | 브랜치 | 내용 | 머지 전에 할 것 |
 |---|---|---|---|
-| #266 | `work/appliance-clearance-all` (초안) | 전 모델 이격·설치 판정 전수 보완. 1,258 SKU·513 3D 연결 검사, 대표 실제 편집기 검수. [기록](qa/2026-12-16-all-model-installation.md) | 전체 Python 회귀 완료, 독립 검토. 이 작업은 머지·운영 배포하지 않음 |
+| #266 | `work/appliance-clearance-all` (검수 완료) | 전 모델 이격·설치 판정 보완. 1,258 SKU·513 3D 연결 검사. Python 7,077 통과/12 skip/3 xfail(전체 목록 대조), 웹 1,731 통과/4 skip, Ego 대표 8모델·독립 리뷰 완료. [기록](qa/2026-12-16-all-model-installation.md) | 사용자 검토. 공식 근거·현장 미확인은 유지. 이 작업은 머지·운영 배포하지 않음 |
 | #6 | `jiyeonson-app` (Codex PC) | 이어진 벽면 전체 선택, 가구 배치 길이 통합. 웹 v176 | API 서버도 같이 바뀌어서 웹·API를 함께 배포 |
 | #8 | `claude/install-guide-conditions` (초안) | 받은 묶음 설치 설명서 조건을 판정·설치 전 확인 목록에 연결 | `jaegon`보다 200커밋 넘게 뒤라 최신을 먼저 합쳐야 함 |
 | #9 | `claude/lidar-scan-error` (초안) | 라이다 오차 조사, 길이에 따라 커지는 스캔 마진, 원본 깊이 보정(시험) | 최신 합치기, 실제 원본 깊이 캡처로 확인 |
