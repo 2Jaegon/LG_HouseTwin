@@ -361,7 +361,7 @@ class CabinetMixin:
 
     def add_cabinet(self, pid: str, kind: str, mode: str = "new", sku: str | None = None, center_xz=None, yaw_rad: float = 0.0,
                     outer_mm: dict | None = None, measured_mm: dict | None = None, parts: dict | None = None,
-                    finish: dict | None = None, glass: str | None = None) -> dict:
+                    finish: dict | None = None, glass: str | None = None, snap: bool = True) -> dict:
         """맞춤장을 놓는다. 새 장 설계에 공식 기준이 있는 가전을 고르면 안쪽 권장 치수에 맞춰 외경을 정한다."""
         if kind not in KINDS or KINDS[kind]["stage"] != 1:
             raise self._invalid(f"놓을 수 없는 장: {kind}")
@@ -387,7 +387,7 @@ class CabinetMixin:
         if center_xz is None:
             out = self.auto_place(pid, sku_cab, size_m=size)
         else:
-            out = self.place_at(pid, sku_cab, center_xz, yaw_rad, snap=True, size_m=size, base_m=base_m, slot=False)
+            out = self.place_at(pid, sku_cab, center_xz, yaw_rad, snap=snap, size_m=size, base_m=base_m, slot=False)
         cab_id = out["placement"]["placement_id"]
         p = self.get_project(pid)
         x = self._find_placement(p, cab_id)
