@@ -1,4 +1,5 @@
 """빌트인 주방 맞춤장 API: 장 놓기 → 가전 넣기 → 부재 바꾸기 → 마감 → 저장·복원 (docs/specs/builtin-kitchen.md)."""
+import math
 import pytest
 from api import main
 from core.service import Service
@@ -178,3 +179,15 @@ def test_switch_to_existing_with_partly_measured_inside(c, pid):
     assert r.status_code == 200, r.text
     x = r.json()["placement"]
     assert x["cab"]["mode"] == "existing" and x["cab_check"]["verdict"] == "unknown"  # 깊이를 안 쟀으면 판정 불가
+
+
+def test_cabinet_placed_where_the_screen_snapped_it_stays_there(c, pid):
+    """화면이 벽에 붙여 보여 준 맞춤장은 그 자리 그대로 놓는다 (서버가 다시 붙이면 3 cm 떠서 본 것과 달라진다)."""
+    first = c.post(f"/api/projects/{pid}/cabinets", json={"kind": "base"}).json()["placement"]  # 벽에 붙은 자리
+    c.delete(f"/api/projects/{pid}/placements/{first['placement_id']}")
+    (x, z), yaw = first["center_xz"], first["yaw_rad"]
+    flush = [x - 0.03 * math.cos(yaw), z - 0.03 * math.sin(yaw)]  # 등을 벽 면에 바짝
+    r = c.post(f"/api/projects/{pid}/cabinets", json={"kind": "base", "center_xz": flush, "yaw_rad": yaw, "snap": False})
+    assert r.status_code == 200, r.text
+    got = r.json()["placement"]
+    assert got["center_xz"] == pytest.approx(flush, abs=1e-6) and got["yaw_rad"] == pytest.approx(yaw)
