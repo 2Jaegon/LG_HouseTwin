@@ -118,6 +118,52 @@ export function snapZonePoint(p, { walls = [], zones = [], draft = [], tol = 0.2
   return { point: [grid(p[0]), grid(p[1])], kind: "grid", guides: [] };
 }
 
+/** 영역 꺾이는 곳 직각 보정 (서버 core/zone_square.py와 같은 규칙). 집 벽 방향(가장 많은 벽 방향과 그 직각)에서
+ *  tolDeg 안쪽으로 어긋난 변만 그 방향으로 펴고, 꼭짓점은 이웃 두 변이 만나는 점으로 다시 구한다. 많이 기운 변은 그대로.
+ *  고칠 변이 없으면 받은 배열을 그대로 돌려준다 */
+export function squareZone(poly, walls = [], tolDeg = 3) {
+  const n = poly.length;
+  if (n < 3) return poly;
+  let s = 0, c = 0;
+  for (const w of walls) {
+    const dx = w.end[0] - w.start[0], dy = w.end[1] - w.start[1], L = Math.hypot(dx, dy), t = 4 * Math.atan2(dy, dx);
+    s += L * Math.sin(t); c += L * Math.cos(t);
+  }
+  const base = s || c ? Math.atan2(s, c) / 4 : 0, Q = Math.PI / 2, tol = (tolDeg * Math.PI) / 180;
+  const off = (phi) => ((((phi - base + Q / 2) % Q) + Q) % Q) - Q / 2;
+  let edges = poly.map((a, i) => {
+    const b = poly[(i + 1) % n], phi = Math.atan2(b[1] - a[1], b[0] - a[0]), d = off(phi);
+    return { a, b, th: Math.abs(d) <= tol ? phi - d : null, moving: Math.abs(d) > 1e-9 && Math.abs(d) <= tol };
+  });
+  if (!edges.some((e) => e.moving)) return poly;
+  for (let merged = true; merged && edges.length > 3;) { // 같은 축으로 펴는 이웃 변 둘은 한 변으로
+    merged = false;
+    for (let i = 0; i < edges.length; i++) {
+      const e = edges[i], j = (i + 1) % edges.length, f = edges[j];
+      if (e.th !== null && f.th !== null && Math.abs(Math.sin(e.th - f.th)) < 1e-9) {
+        edges[i] = { ...e, b: f.b, moving: e.moving || f.moving };
+        edges = edges.filter((_, k) => k !== j);
+        merged = true;
+        break;
+      }
+    }
+  }
+  const m = edges.length;
+  const lines = edges.map((e, i) => {
+    if (e.th === null) return [e.a, [e.b[0] - e.a[0], e.b[1] - e.a[1]]];
+    const prevStill = !edges[(i - 1 + m) % m].moving, nextStill = !edges[(i + 1) % m].moving;
+    const at = prevStill ? e.a : nextStill ? e.b : [(e.a[0] + e.b[0]) / 2, (e.a[1] + e.b[1]) / 2];
+    return [at, [Math.cos(e.th), Math.sin(e.th)]];
+  });
+  const r6 = (v) => Math.round(v * 1e6) / 1e6 + 0;
+  return edges.map((e, i) => {
+    const [p, u] = lines[(i - 1 + m) % m], [q, v] = lines[i], den = u[0] * v[1] - u[1] * v[0];
+    if (Math.abs(den) < 1e-12) return [r6(e.a[0]), r6(e.a[1])];
+    const t = ((q[0] - p[0]) * v[1] - (q[1] - p[1]) * v[0]) / den;
+    return [r6(p[0] + u[0] * t), r6(p[1] + u[1] * t)];
+  });
+}
+
 const inPoly = ([x, y], poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [ax, ay] = poly[i], [bx, by] = poly[j]; if ((ay > y) !== (by > y) && x < ax + ((y - ay) * (bx - ax)) / (by - ay)) c = !c; } return c; };
 const polyArea = (poly) => Math.abs(poly.reduce((s, [x, y], i) => { const [nx, ny] = poly[(i + 1) % poly.length]; return s + x * ny - nx * y; }, 0)) / 2;
 /** 바닥 누른 자리 p의 영역: 그린 영역(겹치면 작은 것)이 먼저, 없으면 벽으로 닫힌 방. { key, name, polygon } 또는 null */

@@ -49,6 +49,7 @@ from recommender.cabinet import KINDS as CAB_KINDS
 from recommender.cabinet import cavity_floor_mm, envelope_mm as cab_envelope_mm
 from .models import MeasuredDims, Product, Room, Zone
 from .progress import Progress
+from .zone_square import square_zone
 from .service_addons import AddonMixin
 from .service_alternatives import AlternativesMixin
 from .service_assembly import AssemblyMixin
@@ -1441,6 +1442,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
                     name: str | None = None, replace_overlap: bool = False) -> dict:
         p = self.get_project(pid)
         room = self.get_room(pid)
+        polygon_m = square_zone(polygon_m, room.walls)  # 벽 방향에서 조금 어긋난 모서리는 직각으로 (core.zone_square)
         self._check_new_zone(room, purpose, polygon_m, wall_ids)
         zid = self.db.next_id("z")
         body = self._new_zone_body(p, room, zid, purpose, polygon_m, wall_ids, name)
@@ -1829,6 +1831,8 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
 
     def update_zone(self, pid: str, zid: str, replace_overlap: bool = False, **fields) -> dict:
         z = dict(self.get_zone(pid, zid))
+        if fields.get("polygon_m") is not None:
+            fields["polygon_m"] = square_zone(fields["polygon_m"], self.get_room(pid).walls)
         for k in ("purpose", "polygon_m", "wall_ids", "name"):
             if fields.get(k) is not None:
                 z[k] = fields[k]

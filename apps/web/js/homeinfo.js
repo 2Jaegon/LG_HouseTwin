@@ -4,7 +4,7 @@ import { ZONE_FILL_ART } from "./zonefillart.js";
 import { CATEGORY, api, esc, post, toast, guard } from "./core.js";
 import { planView, svgText } from "./plan.js";
 import { viewToWorld } from "./planmath.js";
-import { PURPOSE, centroid, closesAt, nameForPurpose, pickAgain, snapZonePoint } from "./areas.js";
+import { PURPOSE, centroid, closesAt, nameForPurpose, pickAgain, snapZonePoint, squareZone } from "./areas.js";
 import { panelPurpose, panelZoneName, panelZoneInput, panelZoneNamePatch, panelAutoLabel } from "./homepanelview.js";
 import { zoomBox } from "./walledit.js";
 import { corners, editable, insertVertex, moveVertex, nearestMark, removeVertex } from "./zonevertex.js";
@@ -609,6 +609,7 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
         const m = pv.layer.getScreenCTM(), p = snapZonePoint(at, { walls: room.walls, zones: zones.filter((q) => q !== drag.z), draft: [],
           tol: Math.max(0.05, 12 / Math.hypot(m.a, m.b)), free: e.altKey }).point;
         drag.poly = drag.mid ? insertVertex(drag.base, drag.i, p) : moveVertex(drag.base, drag.i, p);
+        if (drag.poly && !e.altKey) drag.poly = squareZone(drag.poly, room.walls); // 조금 어긋난 모서리는 직각으로 (저장 때 서버도 같게 편다)
         const raw = drag.mid ? [...drag.base.slice(0, drag.i + 1), p, ...drag.base.slice(drag.i + 1)] : drag.base.map((q, j) => (j === drag.i ? p : q));
         svg.querySelector(".hp-vpoly")?.setAttribute("points", (drag.poly || raw).map((q) => q.join(",")).join(" ")); // 엇갈려도 끄는 모양은 보여 주고 빨갛게
         svg.querySelector(".hp-vedit")?.classList.toggle("bad", !drag.poly);
@@ -726,7 +727,8 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
       if (!z) return;
       const others = zones.filter((q) => q !== z);
       const p = snapZonePoint(at, { walls: room.walls, zones: others, draft: [], tol: SNAP_M, free: !!o.free }).point;
-      moving = { mark, at: p, poly: moveVertex(z.polygon_m, i, p) || z.polygon_m, ok: !!moveVertex(z.polygon_m, i, p) };
+      const moved = moveVertex(z.polygon_m, i, p);
+      moving = { mark, at: p, poly: moved ? (o.free ? moved : squareZone(moved, room.walls)) : z.polygon_m, ok: !!moved };
     } else {
       if (!sel || `${sel.type[0]}:${sel.id}` !== mark) { sel = markSel(mark); render(); }
       moving = { mark, at };
