@@ -1,5 +1,6 @@
 """도면 붙박이장: 근거가 있는 장 하나는 객체 하나, 글자만 있으면 확인 필요."""
 import math
+from pathlib import Path
 
 import pytest
 
@@ -77,6 +78,9 @@ def test_explicit_height_and_low_cabinet_are_not_promoted_to_ceiling(changes, ex
     {"frontline_mm": [(100, 400), (1900, 400)]},
     {"outline_mm": [(-100, 100), (1900, 100), (1900, 700), (-100, 700)]},
     {"height_mm": 3500}, {"height_mm": -1}, {"low": True, "height_mm": 2200},
+    {"door_count": 0}, {"door_count": 65}, {"height_mm": float("nan")},
+    {"outline_mm": [(100, 100), (1900, 100), (1800, 700), (100, 700)]},
+    {"outline_mm": [(100, 100), (1900, 100), (1900, float("inf")), (100, 700)]},
 ])
 def test_incomplete_or_conflicting_geometry_requires_review_without_objects(changes):
     room = room_from_plan(plan([candidate(**changes)]))
@@ -230,3 +234,44 @@ def test_real_ai_coordinate_conflict_with_the_top_wall_is_reviewed_after_dimensi
     room = room_from_plan(plan([approximate], walls=walls, dims=dims, exact=False))
     assert not builtins(room) and len(room.plan_builtin_reviews) == 1
     assert "벽" in room.plan_builtin_reviews[0].message
+
+
+@pytest.mark.parametrize("name,count,review_count,ordinary", [("explicit", 1, 0, 2), ("label_only", 0, 1, 2), ("generic", 0, 0, 4)])
+def test_synthetic_fixture_keeps_the_independent_builtin_and_ordinary_storage_separate(name, count, review_count, ordinary):
+    path = Path(__file__).parents[1] / "fixtures" / "plan_builtins" / f"{name}.read.json"
+    room = room_from_plan(PlanRead.model_validate_json(path.read_text(encoding="utf-8")))
+    assert len(builtins(room)) == count and len(room.plan_builtin_reviews) == review_count
+    assert len([o for o in room.objects if o.category == "storage" and o.plan_builtin is None]) == ordinary
+    assert [label.text for label in room.labels] == ["침실"]
+
+
+def test_rotated_outline_and_closed_polygon_preserve_drawn_dimensions_and_front():
+    angle = math.pi / 6
+    def rotate(p):
+        x, y = p[0] - 1000, p[1] - 400
+        return 2500 + math.cos(angle) * x - math.sin(angle) * y, 2000 + math.sin(angle) * x + math.cos(angle) * y
+    c = candidate()
+    outline = [rotate(p) for p in c["outline_mm"]]
+    room = room_from_plan(plan([candidate(outline_mm=outline + [outline[0]], frontline_mm=[rotate(p) for p in c["frontline_mm"]])]))
+    unit, = builtins(room)
+    assert (unit.bbox_m.w, unit.bbox_m.d) == (1.8, .6)
+    assert unit.yaw_rad == pytest.approx(angle, abs=.0001)
+
+
+def test_outline_beyond_the_house_is_reviewed_without_clipping_or_new_walls():
+    room = room_from_plan(plan([candidate(outline_mm=[(6000, 1000), (7800, 1000), (7800, 1600), (6000, 1600)],
+                                         frontline_mm=[(6000, 1600), (7800, 1600)])]))
+    assert not builtins(room) and "집 안쪽" in room.plan_builtin_reviews[0].message
+    assert room.walls == room_from_plan(plan()).walls
+
+
+def test_door_swing_beyond_the_passage_strip_respects_the_drawn_swing_side():
+    c = candidate(outline_mm=[(100, 800), (900, 800), (900, 1400), (100, 1400)],
+                  frontline_mm=[(100, 1400), (900, 1400)])
+    door = PlanOpening(type="door", wall=0, offset_mm=100, width_mm=1800, hinge="start", swing="left")
+    blocked = room_from_plan(plan([c], openings=[door]))
+    assert not builtins(blocked) and "여는 범위" in blocked.plan_builtin_reviews[0].message
+    clear = room_from_plan(plan([c], openings=[door.model_copy(update={"swing": "right"})]))
+    assert len(builtins(clear)) == 1
+    sliding = room_from_plan(plan([c], openings=[door.model_copy(update={"operation": "sliding"})]))
+    assert len(builtins(sliding)) == 1

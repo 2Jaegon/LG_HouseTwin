@@ -1,5 +1,7 @@
 """AI는 붙박이장 글자와 그려진 근거를 읽고, 좌표와 생성 여부는 코드가 정한다."""
 from types import SimpleNamespace
+from io import BytesIO
+from pathlib import Path
 
 import pytest
 from PIL import Image
@@ -45,3 +47,21 @@ def test_space_reader_maps_crop_geometry_to_plan_mm_and_keeps_text_only_as_revie
 def test_space_schema_does_not_turn_general_storage_into_a_builtin():
     got = plan_read.SpaceRead.model_validate({"cells": [{"n": 1, "names": ["드레스룸", "수납장"]}]})
     assert got.cells[0].builtins == []
+
+
+def test_optional_review_sketch_shows_builtin_outline_and_frontline_separately():
+    fixture = Path(__file__).parents[1] / "fixtures" / "plan_builtins" / "explicit.read.json"
+    reading = PlanRead.model_validate_json(fixture.read_text(encoding="utf-8"))
+    image = Image.open(BytesIO(plan_read.plan_sketch(reading)))
+    colours = {colour for _, colour in image.getcolors(image.width * image.height)}
+    assert (125, 60, 152) in colours and (0, 128, 90) in colours
+    assert "붙박이장" in plan_read.REVIEW and "전면선" in plan_read.REVIEW and "원점" in plan_read.REVIEW
+
+
+def test_optional_review_does_not_draw_a_guessed_box_for_text_only():
+    fixture = Path(__file__).parents[1] / "fixtures" / "plan_builtins" / "label_only.read.json"
+    reading = PlanRead.model_validate_json(fixture.read_text(encoding="utf-8"))
+    image = Image.open(BytesIO(plan_read.plan_sketch(reading)))
+    colours = {colour for _, colour in image.getcolors(image.width * image.height)}
+    assert (160, 110, 0) in colours
+    assert (125, 60, 152) not in colours and (0, 128, 90) not in colours
