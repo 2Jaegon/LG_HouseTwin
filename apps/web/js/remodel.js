@@ -1098,7 +1098,6 @@ export async function customer(pid) {
   let boxRun = null;   // 끄는 중: {from: [clientX, clientY], items: 화면 외곽, add: Shift·Ctrl로 더하기, cand: 지금 후보 id}
   let selSkip = [];    // 마지막 사각형에서 못 고른 것과 이유 [{id, label, reason}]
   let selOpen = false; // 좁은 화면에서 목록을 편 상태
-  let selAsk = null;   // 지우기 확인 중: {t, targets, affected} (목록 카드 안에서 묻는다)
   let dropNudge = () => {}; // 방향키로 모아 둔 이동 버리기 (아래 nudgeSel에서 채운다)
   let selBad = null;   // 옮기기·돌리기 미리 보기에서 막힌 것 {blocked: [{id, label, reason}], warnings, shift: [dx, dz] | null, turn: {pivot, ang} | null}
   const selObjOf = (id) => room?.objects.find((o) => o.object_id === id);
@@ -1189,42 +1188,33 @@ export async function customer(pid) {
   selList.className = "sel-list"; selList.id = "selList"; selList.hidden = true;
   selList.setAttribute("aria-label", "고른 물건");
   document.getElementById("actBar")?.after(selList);
-  // 묻던 것이 지금 고른 것과 달라졌으면(다른 데를 눌러 풀렸으면) 묻기를 거둔다
-  const askLive = () => { if (selAsk && !(multi.size >= 2 && [...selAsk.t.ids, ...selAsk.t.objects].every((i) => multi.has(i)))) selAsk = null; return selAsk; };
   const renderSelList = () => {
-    askLive();
     const t = selTemp(), n = multi.size;
-    selList.hidden = !t && !selAsk; // 그룹(맞춤장 세트)만 골라 지울 때도 확인은 보인다
+    selList.hidden = !t;
     if (selList.hidden) { selList.innerHTML = ""; return; }
     const rows = [...multi].map((id) => `<li><span>${esc(selLabel(id))}${plOf(id) ? "" : ' <small class="muted">스캔</small>'}</span><button type="button" class="ghost small" data-unsel="${esc(id)}" aria-label="${esc(selLabel(id))} 선택에서 빼기">빼기</button></li>`).join("");
     const skip = selSkip.length ? `<p class="sel-sub">빠진 것 ${selSkip.length}개</p><ul class="sel-why">${selSkip.map((s) => `<li><b>${esc(s.label)}</b> ${esc(s.reason)}</li>`).join("")}</ul>` : "";
     const bad = selBad?.blocked?.length ? `<p class="sel-sub bad">옮기지 않았어요: 막힌 것 ${selBad.blocked.length}개</p><ul class="sel-why bad">${selBad.blocked.map((b) => `<li><b>${esc(b.label)}</b> ${esc(b.reason)}</li>`).join("")}</ul>` : "";
     const warn = selBad?.warnings?.length ? `<ul class="sel-why warn">${selBad.warnings.map((w) => `<li><b>${esc(w.label)}</b> ${esc(w.reason)} <small>(옮기기는 돼요)</small></li>`).join("")}</ul>` : "";
-    const ask = selAsk && `<div class="sel-ask" role="alertdialog" aria-label="삭제 확인"><b>선택한 ${selAsk.targets.length}개를 삭제할까요?</b>${selAsk.checking ? ' <small class="muted">같이 바뀌는 것 확인 중…</small>' : ""}
-      <ul class="sel-why">${selAsk.targets.map((x) => `<li>${esc(known(x.id) ? selLabel(x.id) : x.label)}${x.kind === "object" ? " <small>(스캔 가구는 숨기기만, 원본은 그대로)</small>" : ""}</li>`).join("")}</ul>
-      ${selAsk.affected.length ? `<p class="sel-sub warn">같이 바뀌는 것 ${selAsk.affected.length}개</p><ul class="sel-why warn">${selAsk.affected.map((a) => `<li><b>${esc(known(a.id) ? selLabel(a.id) : a.label)}</b> ${esc(a.how)}</li>`).join("")}</ul>` : ""}
-      <div class="sel-ask-btn"><button type="button" class="primary small danger" data-seldel-yes>${selAsk.targets.length}개 삭제</button><button type="button" class="ghost small" data-seldel-no>취소</button></div></div>`;
     // 좁은 화면에서는 머리줄만 보이고 눌러서 편다 (3D를 가리지 않게). 막힌 것이 생기면 저절로 편다
     if (bad) selOpen = true;
     selList.classList.toggle("open", selOpen);
-    selList.innerHTML = (ask || "") + `<div class="sel-head"><button type="button" class="sel-fold" data-selfold aria-expanded="${selOpen}"><b>선택 ${n}개</b><span class="sel-caret" aria-hidden="true">▾</span></button><button type="button" class="ghost small" data-selclear>선택 해제</button></div>
+    selList.innerHTML = `<div class="sel-head"><button type="button" class="sel-fold" data-selfold aria-expanded="${selOpen}"><b>선택 ${n}개</b><span class="sel-caret" aria-hidden="true">▾</span></button><button type="button" class="ghost small" data-selclear>선택 해제</button></div>
       <div class="sel-body">${n ? `<ul class="sel-items">${rows}</ul>` : `<p class="hint-sm">Shift를 누른 채(휴대폰은 빈 곳을 길게 누른 뒤) 끌면 사각형 안에 다 들어온 가구·가전을 골라요.</p>`}${skip}${bad}${warn}</div>`;
     selList.querySelector("[data-selfold]").onclick = () => { selOpen = !selOpen; renderSelList(); };
     selList.querySelectorAll("[data-unsel]").forEach((b) => { b.onclick = () => selToggle(plOf(b.dataset.unsel) ? "placement" : "object", b.dataset.unsel); });
     selList.querySelector("[data-selclear]").onclick = () => selClear();
-    const yes = selList.querySelector("[data-seldel-yes]");
-    if (yes) { yes.onclick = () => removeSelGo(); selList.querySelector("[data-seldel-no]").onclick = () => removeSelCancel(); }
   };
   // 고른 것이 바뀌면: 하나만 남으면 그것을 하나 고른 상태로, 둘 이상이면 임시 묶음으로
   const selChanged = () => {
-    selBad = null; selAsk = null; dropNudge();
+    selBad = null; dropNudge();
     const ids = [...multi];
     if (ids.length === 1) { const only = ids[0]; multi = new Set(); if (plOf(only)) { selPl = only; selObj = null; } else { selObj = only; selPl = null; } }
     else if (ids.length >= 2) { const lead = ids.find(plOf); selPl = lead || null; selObj = lead ? null : ids[0]; setTab("sel"); }
     else { selPl = null; selObj = null; }
     draw(); renderInspector(); renderPlacements(); renderAct(); renderSelList();
   };
-  const selClear = () => { dropNudge(); multi = new Set(); selSkip = []; selBad = null; selAsk = null; selPl = null; selObj = null; draw(); renderInspector(); renderAct(); renderSelList(); };
+  const selClear = () => { dropNudge(); multi = new Set(); selSkip = []; selBad = null; selPl = null; selObj = null; draw(); renderInspector(); renderAct(); renderSelList(); };
   // 하나 넣기·빼기 (Ctrl·Shift+누르기, 목록의 빼기)
   const selToggle = (kind, id) => {
     if (!multi.size && (selPl || selObj)) { const u = pickUnit(selPl ? "placement" : "object", selPl || selObj); u?.ids?.forEach((i) => multi.add(i)); } // 하나 고른 데서 시작하면 그것도 넣는다
@@ -1359,27 +1349,13 @@ export async function customer(pid) {
   // 지우기: 대상 수와 같이 바뀌는 것을 먼저 보여 주고 확인받는다. 놓은 것은 빼고 스캔 가구는 숨긴다 (스캔 원본은 그대로)
   // 둘 이상 고른 것은 전부 지운다: 저장한 그룹·맞춤장 세트와 똑같이 골라도 (지예 12-17: 세트만 골라 지우면 하나만 지워졌다)
   const delSel = () => { const d = deleteTargets(multi, (i) => !!plOf(i)); return d && { ...d, objects: d.objects.filter(selObjOf) }; };
+  // 누르면 바로 지운다 (지예 12-17: 확인을 한 번 더 누르게 하니 '선택한 n개 삭제'가 안 먹는 줄 알았다). 되돌리기 한 번에 다 돌아온다.
+  // 서버가 몇 초 걸려도 화면에서는 먼저 뺀다. 실패하면 서버 상태로 다시 그린다. 놓은 것은 빼고 스캔 가구는 숨긴다 (스캔 원본은 그대로)
   const removeSel = guard(async () => {
     const t = delSel();
     if (!t) return;
     viewer.cancelHold();
-    // 확인은 누르자마자 고른 자리(메뉴)와 목록 둘 다에 띄운다. 같이 바뀌는 것은 서버 dry_run이 오면 채운다 (운영에서 2초쯤 걸린다)
-    const ask = { t, targets: [...t.ids, ...t.objects].map((id) => ({ id, kind: plOf(id) ? "placement" : "object", label: selLabel(id) })), affected: [], checking: true };
-    selAsk = ask;
-    renderSelList(); renderAct();
-    document.getElementById("actDelNo")?.focus(); // 실수로 Enter를 눌러도 지워지지 않게 취소에 먼저
-    const pre = await selPost({ op: "remove", ...t, dry_run: true }).catch(() => null);
-    if (selAsk !== ask) return; // 그사이 지웠거나 취소했다
-    selAsk = { ...ask, targets: pre?.targets || ask.targets, affected: pre?.affected || [], checking: false };
-    renderSelList(); renderAct();
-  });
-  const removeSelCancel = () => { selAsk = null; renderSelList(); renderAct(); toast("삭제를 취소했어요 · 아무것도 바뀌지 않았어요"); };
-  const removeSelGo = guard(async () => {
-    const ask = selAsk;
-    selAsk = null;
-    renderSelList(); renderAct(); // 확인 칸은 바로 거둔다 (실패해도 눌리지 않는 버튼이 남지 않게)
-    if (!ask) return;
-    const t = ask.t, n = ask.targets.length;
+    const n = t.ids.length + t.objects.length;
     const gone = new Set(t.ids);
     const steps = [];
     captureSteps = steps; // 되돌리기 단계를 쌓지 않고 모은다 (되돌리기 목록이 꽉 차도 한 단계로 남게)
@@ -1390,11 +1366,15 @@ export async function customer(pid) {
       // 지우면 풀리는 그룹(맞춤장 세트 등)은 되돌릴 때 다시 묶는다 (다시 놓은 것은 새 번호라 liveId로 찾는다)
       for (const g of project.scene_state.groups || []) if (g.ids.some((i) => gone.has(i)) && g.ids.filter((i) => !gone.has(i)).length < 2) remember({ kind: "groupMake", ids: [...g.ids] });
     } finally { captureSteps = null; }
-    const r = await selPost({ op: "remove", ...t });
-    if (!r.applied) { toast("삭제하지 않았어요 · 아무것도 바뀌지 않았어요"); await refresh(true); renderSelList(); return; }
-    if (steps.length) remember({ kind: "multi", steps });
+    const ss = project.scene_state;
+    ss.placements = ss.placements.filter((q) => !gone.has(q.placement_id) && !gone.has(q.host_of) && !gone.has(q.in_cab));
+    ss.hidden_objects = [...new Set([...(ss.hidden_objects || []), ...t.objects])];
     multi = new Set(); selPl = null; selObj = null; selBad = null; selSkip = [];
-    toast(`${n}개를 삭제했어요 · 되돌리기 한 번으로 다시 놓아요`);
+    draw(); renderInspector(); renderAct(); renderSelList();
+    const r = await selPost({ op: "remove", ...t }).catch((e) => { toast(e.message, true); return null; });
+    if (!r?.applied) { if (r) toast("삭제하지 않았어요 · 아무것도 바뀌지 않았어요"); await refresh(true); renderSelList(); return; }
+    if (steps.length) remember({ kind: "multi", steps });
+    toast(`${n}개를 삭제했어요`, false, { label: "되돌리기", run: () => undoBtn.click() });
     await refresh(true); renderSelList();
   });
   // 옮기는 길에 다른 가구·벽이 있으면 처음 닿는 자리에서 멈춘다. 서버(recommender/collide.py)와 같은 계산
@@ -2783,7 +2763,7 @@ export async function customer(pid) {
     const step = fromAssemblyEditor?from.at(-1):from.pop();
     syncUndo();
     if (!step) return;
-    viewer.cancelHold(); selBad = null; selAsk = null; dropNudge();
+    viewer.cancelHold(); selBad = null; dropNudge();
     const outcome = {};
     const back = await applyStep(step, outcome);
     if(fromAssemblyEditor&&!back){toast('장 마감을 복원하지 못했어요. 다시 시도해 주세요',true);return false;}
@@ -3487,7 +3467,6 @@ export async function customer(pid) {
     if (k === "g" && (e.ctrlKey || e.metaKey) && !runEd) { e.preventDefault(); if (e.shiftKey) ungroupSel(); else makeGroup(); return; } // Ctrl+G 묶기 · Ctrl+Shift+G 풀기
     if (k === "Escape" && wallMatPick) { setWallMatPick(false); return; }
     if (k === "Escape" && paintRoom && roomPicking() && !multi.size && !armed && !armedStart && !armedRouter && !wallPicking && !measuring && !wallDraw && !wallMove && !viewer.held()) { pickPaintRoom(null); return; } // 다른 할 일이 없을 때만 고른 방을 푼다
-    if (k === "Escape" && selAsk) { removeSelCancel(); return; } // 지우기 확인만 거둔다
     if (k === "Escape" && boxRun) { viewer.cancelHold(); viewer.cancelBoxSelection?.(); boxCancel(); return; } // 끄던 사각형만 거둔다
     if (k === "Escape" && (multi.size || selSkip.length || selBad)) { viewer.cancelHold(); selClear(); if (!(armed || armedStart || armedRouter || wallDraw || measuring)) return; } // 고르기만 풀고 물건은 그대로
     if (k === "Escape" && wallMove?.arm) { opArm(null); return; } // 든 창·문만 내려놓고 창·문 모드는 그대로
@@ -4777,14 +4756,6 @@ export async function customer(pid) {
     const grp = x && groupOf(x.placement_id), set = x && moveSet(x.placement_id);
     showRing(locked || set ? null : target, x); // 그룹·여러 개는 돌리지 않는다 (간격·방향 그대로 평행 이동만)
     if (!target) { sizing = null; colouring = null; return; }
-    if (askLive()) { // 지우기 확인: 누른 메뉴 자리에서 바로 묻는다 (목록 카드와 같은 확인)
-      showRing(null);
-      const n = selAsk.targets.length;
-      actBar.innerHTML = `<span class="act-tag">${n}개를 삭제할까요?</span>` + actBtn("actDelYes", "del", `${n}개 삭제`, "danger") + actBtn("actDelNo", "close", "취소");
-      document.getElementById("actDelYes").onclick = () => removeSelGo();
-      document.getElementById("actDelNo").onclick = () => removeSelCancel();
-      return;
-    }
     const tmp = selTemp();
     if (tmp) fitBadge.hidden = true; // 여러 개 고른 동안은 한 제품 판정 줄을 숨긴다 (설치 조건은 목록에서)
     if (tmp) { // 여러 개 고름(임시 묶음): 같이 옮기기·돌리기·지우기·묶기. 하나라도 막히면 아무것도 안 바꾼다
