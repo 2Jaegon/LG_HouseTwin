@@ -4,7 +4,7 @@ from io import BytesIO
 from pathlib import Path
 
 import pytest
-from PIL import Image
+from PIL import Image, ImageDraw
 
 from core import plan_read
 from worker.plan_room import PlanRead, PlanWall, room_from_plan
@@ -25,6 +25,7 @@ def test_space_reader_maps_crop_geometry_to_plan_mm_and_keeps_text_only_as_revie
                                            "y": [SimpleNamespace(px=0, mm=0), SimpleNamespace(px=400, mm=4000)]})
     # Crop origin + normalized coords produce the visible 1800 x 600 mm outline, front facing +y.
     crop = Image.new("RGB", (500, 400), "white")
+    ImageDraw.Draw(crop).rectangle((10, 10, 190, 70), outline="black")
     def crops(*args, **kwargs):
         result = ([crop], [(2.5, 2.0)])
         return (*result, [{"box": (0, 0, 500, 400), "scale": 1.0}]) if kwargs.get("include_transforms") else result

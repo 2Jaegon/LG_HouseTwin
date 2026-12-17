@@ -7,7 +7,6 @@ from PIL import Image, ImageDraw
 
 from core import plan_read
 from worker import plan_builtins
-from worker.plan_pixels import find_walls
 from worker.plan_room import PlanBuiltinCandidate, room_from_plan
 from worker.plan_vector import vectorize
 
@@ -30,6 +29,7 @@ def test_actual_ai_candidate_uses_unique_connected_strokes_without_moving_walls(
     assert res.plan.model_dump() == before
     room = room_from_plan(res.plan.model_copy(update={"builtins": [result]}))
     assert len([ob for ob in room.objects if ob.plan_builtin]) == 1
+    assert "pixel_outline" in next(ob for ob in room.objects if ob.plan_builtin).plan_builtin.evidence
     assert room.plan_builtin_reviews == []
 
 

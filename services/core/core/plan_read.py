@@ -466,6 +466,45 @@ def _crop_builtin(item, transform, res, fallback, image_size):
                                 height_mm=item.height_mm, door_count=item.door_count, low=item.low)
 
 
+def _refine_builtin(candidate, img, res):
+    """AI의 후보 위치를 기존 픽셀 선으로 확인한다. 선이 모호하면 글자 후보만 남긴다."""
+    from worker.plan_builtins import pixel_outline
+    from worker.plan_pixels import find_walls
+
+    if not candidate.outline_mm or not candidate.frontline_mm:
+        return candidate
+    knots = res.knots
+    if any(len(knots.get(axis, [])) < 2 for axis in ("x", "y")):
+        return candidate.model_copy(update={"outline_mm": [], "frontline_mm": []})
+    # AI crop 결과는 벽에 맞춘 축으로 mm가 됐다. 검색 위치를 되돌릴 때도 그 축을 사용한다.
+    axes = getattr(res, "axes", {})
+    near = candidate.anchor_mm or candidate.outline_mm[0]
+    near_px = (_to_px(knots["x"], near[0]), _to_px(knots["y"], near[1]))
+    adjusted = {}
+    for axis, lo in (("x", near_px[1] <= img.height / 2), ("y", near_px[0] <= img.width / 2)):
+        if axis in axes:
+            selected = axes[axis].sides[lo]
+            adjusted[axis] = selected if len(selected) >= 3 else axes[axis].line
+        else:
+            adjusted[axis] = knots[axis]
+    to_px = lambda p: (_to_px(adjusted["x"], p[0]), _to_px(adjusted["y"], p[1]))
+    scales = [abs((ks[-1].mm - ks[0].mm) / (ks[-1].px - ks[0].px)) for ks in knots.values() if ks[-1].px != ks[0].px]
+
+    def snap(axis, value):
+        nearest = min(knots[axis], key=lambda k: abs(k.px - value))
+        return nearest.px if abs(nearest.px - value) <= 2 else value
+
+    result = pixel_outline(img, [to_px(p) for p in candidate.outline_mm], [to_px(p) for p in candidate.frontline_mm],
+                           find_walls(img), sum(scales) / len(scales), snap=snap)
+    if result is None:
+        return candidate.model_copy(update={"outline_mm": [], "frontline_mm": [],
+                                            "evidence": [*candidate.evidence, "pixel_outline_unverified"]})
+    mm = lambda p: (round(_px_mm(knots["x"], p[0]), 1), round(_px_mm(knots["y"], p[1]), 1))
+    return candidate.model_copy(update={"outline_mm": [mm(p) for p in result[0]],
+                                        "frontline_mm": [mm(p) for p in result[1]],
+                                        "evidence": [*candidate.evidence, "pixel_outline"]})
+
+
 def _read_spaces(img, res, filename: str, client, provider: str, *, builtins=None) -> list[PlanSpace]:
     """벽으로 닫힌 칸마다 잘라 낸 그림을 한 번에 보내 그림마다 적힌 방 이름을 받는다. 어느 칸인지는 코드가 안다."""
     from worker.plan_builtins import is_builtin_label
@@ -491,7 +530,8 @@ def _read_spaces(img, res, filename: str, client, provider: str, *, builtins=Non
         if builtins is not None:
             items = [item for item in getattr(cell, "builtins", []) if is_builtin_label(item.label)]
             for item in items:
-                builtins.append(_crop_builtin(item, transforms[cell.n - 1], res, (x, y), img.size))
+                candidate = _crop_builtin(item, transforms[cell.n - 1], res, (x, y), img.size)
+                builtins.append(_refine_builtin(candidate, img, res))
             if not items and any(is_builtin_label(n) for n in cell.names):
                 builtins.append(PlanBuiltinCandidate(anchor_mm=(round(x * 1000, 1), round(y * 1000, 1))))
         if names:

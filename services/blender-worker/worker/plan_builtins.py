@@ -16,6 +16,85 @@ def is_builtin_label(text: str) -> bool:
     return "".join(text.split()) == LABEL
 
 
+def pixel_outline(img, outline, front, walls, mm_per_px, *, snap=None):
+    """명시된 후보 근처에서 유일한 닫힌 직선 윤곽을 검증한다. 새 기호 분류나 벽 변경은 하지 않는다."""
+    from itertools import product
+
+    import numpy as np
+
+    from worker.plan_doors import _hits, ink_mask
+    from worker.plan_pixels import PxWall, _components, _long_runs
+
+    if len(outline) != 4 or len(front) != 2 or mm_per_px <= 0:
+        return None
+    if not all(math.isfinite(v) for point in outline + front for v in point):
+        return None
+    xs, ys = [p[0] for p in outline], [p[1] for p in outline]
+    x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+    width, depth = x1 - x0, y1 - y0
+    if min(width, depth) < 4 or any(min(abs(x - x0), abs(x - x1)) > 2 or
+                                  min(abs(y - y0), abs(y - y1)) > 2 for x, y in outline):
+        return None
+    edges = [[(x0, y0), (x1, y0)], [(x1, y0), (x1, y1)],
+             [(x1, y1), (x0, y1)], [(x0, y1), (x0, y0)]]
+    distance = lambda edge: min(sum(math.dist(a, b) for a, b in zip(front, order)) for order in (edge, edge[::-1]))
+    front_index = min(range(4), key=lambda i: distance(edges[i]))
+    if distance(edges[front_index]) > 4:
+        return None
+    radius = min(250 / mm_per_px, max(width, depth) * .15)
+    left, top = max(0, math.floor(x0 - radius - 3)), max(0, math.floor(y0 - radius - 3))
+    right, bottom = min(img.width, math.ceil(x1 + radius + 4)), min(img.height, math.ceil(y1 + radius + 4))
+    if right <= left or bottom <= top:
+        return None
+    # 색 있는 전면선도 선 근거다. 기존 ink/run 계산을 밝기 그림에 적용한다.
+    ink = ink_mask(img.convert("L"))
+    local = ink[top:bottom, left:right]
+    lines = []
+    for horiz, mask, length in ((True, local, width), (False, local.T, depth)):
+        for r0, r1, c0, c1 in _components(_long_runs(mask, max(4, int(length * .6)))):
+            if r1 - r0 + 1 > 4:
+                continue  # 벽 띠 가운데를 장의 외곽으로 사용하지 않는다.
+            lines.append(PxWall(horiz, (r0 + r1) / 2 + (top if horiz else left),
+                                c0 + (left if horiz else top), c1 - 1 + (left if horiz else top), r1 - r0 + 1))
+    # 벽에 맞닿은 뒤/옆면은 이미 검출된 벽의 실내 면을 사용한다.
+    for wall in walls:
+        center = (y0 + y1) / 2 if wall.horiz else (x0 + x1) / 2
+        face = wall.pos + (1 if center > wall.pos else -1) * wall.thick / 2
+        lines.append(PxWall(wall.horiz, face, wall.a, wall.b, 1))
+
+    def positions(horiz, expected):
+        values = set()
+        axis = "y" if horiz else "x"
+        for line in lines:
+            if line.horiz == horiz and abs(line.pos - expected) <= radius:
+                values.add(round(snap(axis, line.pos) if snap else line.pos, 4))
+        return sorted(values)
+
+    choices = [positions(False, x0), positions(False, x1), positions(True, y0), positions(True, y1)]
+    if any(not c or len(c) > 12 for c in choices):
+        return None
+    matches = []
+    for a, b, c, d in product(*choices):
+        if not (.7 * width <= b - a <= 1.3 * width and .6 * depth <= d - c <= 1.4 * depth):
+            continue
+        poly = [(a, c), (b, c), (b, d), (a, d)]
+        candidate_edges = list(zip(poly, poly[1:] + poly[:1]))
+        if any(_hits(ink, np.linspace(p[0], q[0], max(8, math.ceil(math.dist(p, q)))),
+                     np.linspace(p[1], q[1], max(8, math.ceil(math.dist(p, q))))).mean() < .95
+               for p, q in candidate_edges):
+            continue
+        # 서로 다른 닫힌 외곽이 있으면 어느 것을 뜻하는지 추가 확인해야 한다.
+        if not any(max(math.dist(p, q) for p, q in zip(poly, old)) <= 1.5 for old in matches):
+            matches.append(poly)
+    if len(matches) != 1:
+        return None
+    poly = matches[0]
+    edge = [poly[front_index], poly[(front_index + 1) % 4]]
+    if math.dist(front[0], edge[1]) < math.dist(front[0], edge[0]):
+        edge.reverse()
+    return poly, edge
+
+
 def _key(points, front=()) -> str:
     """원점 보정한 형상을 mm로 정렬한다. 목록 순서·문선 방향·객체 번호는 ID에 들어가지 않는다."""
     value = [sorted({(round(x * 1000), round(y * 1000)) for x, y in points}),
@@ -267,7 +346,7 @@ def attach_builtins(room, plan, x0, y0, leaves):
         n = c.door_count or (existing.plan_builtin.door_count if existing else 1)
         estimated = [*inferred_scale, *(["height"] if c.height_mm is None and not keep_height else []),
                      *(["door_count"] if c.door_count is None and (existing is None or "door_count" in existing.plan_builtin.estimated_fields) else [])]
-        evidence = sorted({"text", "outline", "frontline", "scaled_outline", *(["height_dimension"] if c.height_mm is not None else []),
+        evidence = sorted({"text", "outline", "frontline", "scaled_outline", *c.evidence, *(["height_dimension"] if c.height_mm is not None else []),
                            *(["low_cabinet_text"] if c.low else []), *(existing.plan_builtin.evidence if existing else [])})
         meta = PlanBuiltinMetadata(source_id=source_id, door_count=n, evidence=evidence, estimated_fields=estimated)
         ob = RoomObject(object_id="cl_" + source_id[3:], category="storage", bbox_m=BBox(w=round(width, 3), h=round(height, 3), d=round(depth, 3)),
