@@ -206,3 +206,27 @@ def test_conflicting_door_count_does_not_override_the_pixel_evidence():
         symbols=[PlanSymbol(kind="closet", x1=4110, y1=300, x2=4900, y2=3700)]))
     unit, = builtins(room)
     assert unit.plan_builtin.door_count == 8 and len(room.plan_builtin_reviews) == 1
+
+
+def test_whole_image_builtin_coordinates_follow_the_same_dimension_transform_as_walls():
+    walls = [w.model_copy(update={k: getattr(w, k) + 300 for k in ('x1', 'y1', 'x2', 'y2')}) for w in WALLS]
+    dims = [{"side": "top", "ticks": [300, 5300], "values": [5000]},
+            {"side": "right", "ticks": [300, 4300], "values": [4000]}]
+    shifted = candidate(outline_mm=[(400, 400), (2200, 400), (2200, 1000), (400, 1000)],
+                        frontline_mm=[(400, 1000), (2200, 1000)], anchor_mm=(1300, 700))
+    room = room_from_plan(plan([shifted], walls=walls, dims=dims, exact=False))
+    unit, = builtins(room)
+    assert unit.position == pytest.approx((1, 1.2, .4))
+    assert unit.plan_builtin.source_id == builtins(room_from_plan(plan([candidate()])))[0].plan_builtin.source_id
+
+
+def test_real_ai_coordinate_conflict_with_the_top_wall_is_reviewed_after_dimension_transform():
+    # 합성 fixture를 실제 AI가 읽은 답의 좌표: 벽 원점300,300 / 장은 y300부터라 벽을 침범한다.
+    walls = [w.model_copy(update={k: getattr(w, k) + 300 for k in ('x1', 'y1', 'x2', 'y2')}) for w in WALLS]
+    dims = [{"side": "top", "ticks": [300, 5300], "values": [5000]},
+            {"side": "right", "ticks": [300, 4300], "values": [4000]}]
+    approximate = candidate(outline_mm=[(500, 300), (2300, 300), (2300, 900), (500, 900)],
+                            frontline_mm=[(500, 900), (2300, 900)], anchor_mm=(1400, 600))
+    room = room_from_plan(plan([approximate], walls=walls, dims=dims, exact=False))
+    assert not builtins(room) and len(room.plan_builtin_reviews) == 1
+    assert "벽" in room.plan_builtin_reviews[0].message
