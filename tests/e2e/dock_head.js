@@ -13,8 +13,23 @@ const STATES = {
     const id = window.__lgbScene?.()?.filter((q) => !q.in_cab)[i]?.placement_id; if (id) window.__lgbSelect(id); return id; }, i)])),
   keys: async (p) => p.evaluate(() => { const b = document.getElementById("keysBtn"); if (!b || getComputedStyle(b).display === "none") return null; b.click(); return true; }),
   sim: async (p) => p.evaluate(() => { const b = document.querySelector('.simsw[data-sim="daylight"]'); if (!b) return null; b.click(); return true; }),
+  ...Object.fromEntries([["wallFix", "wallFixBtn"], ["opFix", "opFixBtn"], ["zones", "pinBtn"]].map(([k, id]) => [k, async (p) => { // 벽 고치기·창·문·영역·설비
+    const ok = await p.evaluate((id) => { const b = document.getElementById(id); if (!b || !b.offsetParent) return null; b.click(); return true; }, id);
+    if (ok) await p.waitForTimeout(2500); // 영역·설비는 판을 그리는 데 조금 걸린다
+    return ok;
+  }])),
+  multi: async (p) => { // 놓인 것 둘을 클릭 + Shift 클릭 → 고른 물건 여러 개 판
+    const pts = await p.evaluate(() => { const s = (window.__lgbScene?.() || []).filter((q) => !q.in_cab); return [s[0], s.at(-1)].filter((q, i, a) => q && a.indexOf(q) === i).map((q) => window.__lgbToScreen(q.center_xz, 0.5)); }); // 서로 떨어진 첫·끝 것
+    if (pts.length < 2 || pts.some((q) => !q)) return null;
+    await p.mouse.click(pts[0][0], pts[0][1]); await p.waitForTimeout(500);
+    await p.keyboard.down("Shift"); await p.mouse.click(pts[1][0], pts[1][1]); await p.keyboard.up("Shift");
+    await p.waitForTimeout(800);
+    return p.evaluate(() => !document.getElementById("selList")?.hidden || null);
+  },
 };
 const reset = (p) => p.evaluate(() => {
+  for (const id of ["wmClose", "hpClose", "hpSkip"]) document.getElementById(id)?.click();
+  document.querySelector("#selList [data-selclear]")?.click();
   window.__lgbSelect?.(null); window.__lgbSelectObj?.(null);
   const k = document.getElementById("keysPop"); if (k && !k.hidden) document.getElementById("keysBtn").click();
   document.querySelectorAll('.simsw[aria-checked="true"]').forEach((b) => b.click());
