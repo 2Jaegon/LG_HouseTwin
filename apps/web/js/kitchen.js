@@ -1,5 +1,6 @@
 // 빌트인 주방 화면: 라이브러리 타일, 오른쪽 맞춤장 패널(공식 기준 판정 · 3D 문 열림 근사 · 치수·부재 · 마감).
 // 판정 숫자는 서버(cab_check)가 낸 값만 보여 준다. 문 열림 근사는 cabinet.js doorCheck가 계산한다.
+import { paneTabs, paneAttr, wirePaneTabs } from "./panetabs.js";
 import { boxObstacle, cabObstacles, doorCheck, doorsOf, leafCorners, KIND_LABEL, OPEN_DEG, STEP_DEG } from "./cabinet.js";
 import { bayCardHtml } from "./baycard.js";
 import { span } from "./collide.js";
@@ -185,7 +186,7 @@ function verdictHtml(chk, kind) {
   const basis = chk.axes.length ? `<details class="cab-basis"><summary>근거</summary><ul>${chk.axes.map((a) => `<li><b>${esc(a.label)}</b> ${esc(a.basis)}${a.note ? ` · ${esc(a.note)}` : ""}</li>`).join("")}</ul>
       <p><a href="${esc(chk.source_url)}" target="_blank" rel="noopener">${esc(chk.source_title)} ↗</a> <span class="muted">${esc(chk.checked_at || "")} 확인</span></p></details>` : "";
   return `<section class="cab-verdict v-${v}" aria-label="${label} 판정" title="${esc(chk.scope)}. ‘적합’은 검사한 범위 기준이에요.">
-    <header><span class="mark" aria-hidden="true">${MARK[v]}</span><div><h3>${label} · ${VERDICT_KO[v]}</h3><p>${esc(chk.summary)}</p></div></header>
+    <header><span class="mark" aria-hidden="true">${MARK[v]}</span><div title="${esc(chk.summary)}"><h3>${label} · ${VERDICT_KO[v]}</h3>${v === "fit" ? "" : `<p>${esc(chk.summary)}</p>`}</div></header>
     ${front}
     ${chk.axes.length ? `<table class="cab-tbl"><thead><tr><th></th><th>필요</th><th>확보</th><th>부족</th></tr></thead><tbody>${rows}</tbody></table>` : outline}
     ${checks}
@@ -204,9 +205,14 @@ function doorHtml(r) {
   </section>`;
 }
 
+// 붙이기 탭에서 옆에 붙일 수 있는 장 (한 세트로 묶인다, 지예 12-17)
+export const ATTACH_KINDS = [["drawer", "서랍장"], ["sink", "싱크장"], ["base", "하부장"], ["tall", "키큰장"], ["pantry", "팬트리장"], ["glass_tall", "유리장"], ["wall", "상부장"]];
+const CAB_TABS = [["product", "제품"], ["size", "치수"], ["finish", "마감"], ["set", "붙이기"]];
+
 /** 맞춤장 패널. x = 장 배치, app = 안에 넣은 가전 배치, product = 그 가전 카탈로그, kind = 종류 정보,
- *  finishes = 마감 목록, candidates = 넣을 수 있는 가전 [{sku, name, rule}], others = 다른 맞춤장 [{id, label}], report = doorReport 결과 */
-export function cabPanelHtml({ x, app, product, kind, finishes, candidates = [], others = [], report = null, pick = [] }) {
+ *  finishes = 마감 목록, candidates = 넣을 수 있는 가전 [{sku, name, rule}], others = 다른 맞춤장 [{id, label}], report = doorReport 결과,
+ *  page = 보여 줄 탭 (product·size·finish·set). 설명 글은 title 툴팁으로 두고 화면에는 숫자와 판정만 */
+export function cabPanelHtml({ x, app, product, kind, finishes, candidates = [], others = [], report = null, pick = [], page = null, side = 1 }) {
   const c = x.cab, host = HOST_KINDS.has(c.kind), existing = c.mode === "existing";
   const parts = PART_ROWS.filter(([k]) => k in c.parts);
   const counts = COUNT_ROWS.filter(([k]) => k in c.parts);
@@ -215,36 +221,42 @@ export function cabPanelHtml({ x, app, product, kind, finishes, candidates = [],
   const inside = x.cab_check?.inside_mm;
   const numIn = (name, v, label, opt = "") => `<label class="cab-num"><span>${label}</span><input type="number" inputmode="numeric" min="0" step="1" data-${name} value="${v ?? ""}" ${opt}><i>mm</i></label>`;
   const rule = (s) => candidates.find((q) => q.sku === s)?.rule;
-  const appRow = host ? (app ? `<div class="cab-app"><div><b>${esc(product?.name || app.sku)}</b><small>${esc(app.sku)} · ${rule(app.sku) ? "LG 공식 설치 기준 있음" : "공식 기준 없음 (외형만 비교)"}</small></div>
-        <span class="cab-app-act"><button class="ghost small" id="cabOut" title="장은 두고 제품만 빼요. 빈 장에 다른 제품을 넣어 볼 수 있어요">제품 빼기</button><button class="ghost small" id="cabOnly" title="장만 지우고 제품은 그 자리에 둬요">장만 지우기</button></span></div>` : `<p class="cab-empty">넣을 LG 가전을 골라 주세요</p>`) : "";
+  const appRow = host ? (app ? `<div class="cab-app" title="${esc(app.sku)} · ${rule(app.sku) ? "LG 공식 설치 기준 있음" : "공식 기준 없음 (외형만 비교)"}"><div><b>${esc(product?.name || app.sku)}</b></div>
+        <span class="cab-app-act"><button class="ghost small" id="cabOut" title="장은 두고 제품만 빼요. 빈 장에 다른 제품을 넣어 볼 수 있어요">제품 빼기</button><button class="ghost small" id="cabOnly" title="장만 지우고 제품은 그 자리에 둬요">장만 지우기</button></span></div>` : `<p class="cab-empty">빈 장</p>`) : "";
   const opts = (list) => list.map((q) => `<option value="${esc(q.sku)}" ${app?.sku === q.sku ? "disabled" : ""}>${esc(q.name)} · ${esc(q.sku)}</option>`).join("");
-  const picker = host ? `<label class="cab-pick"><span class="sr">가전 고르기</span><select id="cabApp"><option value="">${app ? "다른 가전으로 바꾸기" : "가전 고르기"}</option>
-      <optgroup label="LG 공식 설치 기준 있음">${opts(candidates.filter((q) => q.rule))}</optgroup>
-      <optgroup label="공식 기준 없음 · 판정 불가">${opts(candidates.filter((q) => !q.rule))}</optgroup></select></label>` : "";
+  const picker = host ? `<label class="cab-pick"><span class="sr">가전 고르기</span><select id="cabApp" title="공식 기준이 없는 모델은 외형만 비교해요"><option value="">${app ? "다른 가전으로 바꾸기" : "가전 고르기"}</option>
+      <optgroup label="공식 기준 있음">${opts(candidates.filter((q) => q.rule))}</optgroup>
+      <optgroup label="공식 기준 없음">${opts(candidates.filter((q) => !q.rule))}</optgroup></select></label>` : "";
   const finRows = FIN_ROWS.filter(([p]) => p !== "top" || STONE_KINDS.has(c.kind)).filter(([p]) => !(c.kind === "counter" && p !== "top"));
   const fin = finRows.map(([part, label, group]) => `<div class="cab-finrow"><span>${label}</span><div class="cab-sws" role="radiogroup" aria-label="${label}">
       ${(finishes[group] || []).map((f) => swatch(f, c.finish[part] === f.id, part)).join("")}</div></div>`).join("")
     + (c.glass ? `<div class="cab-finrow"><span>유리</span><div class="cab-sws" role="radiogroup" aria-label="유리">${(finishes.glass || []).map((f) => swatch(f, c.glass === f.id, "glass")).join("")}</div></div>` : "");
   const many = others.length ? `<div class="cab-many"><span>같이 바꿀 장</span>${others.map((o) => `<label class="chip"><input type="checkbox" data-also="${esc(o.id)}" ${pick.includes(o.id) ? "checked" : ""}>${esc(o.label)}</label>`).join("")}</div>` : "";
-  return `<div class="cab-panel">
-    <div class="cab-head"><div><span class="cab-kicker">맞춤장</span><h2 class="insp-name">${esc(kind?.label || KIND_LABEL[c.kind])}</h2></div>
-      <button class="ghost small insp-close" id="inspClose" aria-label="선택 풀기">닫기</button></div>
-    ${host ? `<div class="seg2 cab-mode" role="group" aria-label="만드는 방법" title="${existing ? "줄자로 잰 장 안쪽 치수를 그대로 써요. 가전을 바꿔도 장 크기는 그대로예요" : "공식 기준이 있는 가전은 안쪽 권장 치수로 장을 맞춰요. 숫자는 설계값이에요"}"><button data-mode="new" aria-pressed="${!existing}" class="${existing ? "" : "on"}">새 장 설계</button><button data-mode="existing" aria-pressed="${existing}" class="${existing ? "on" : ""}">기존 장에 넣기</button></div>
-      ${appRow}${picker}` : ""}
-    ${x.cab_check ? verdictHtml(x.cab_check, c.kind) : ""}
-    ${doorHtml(report)}
-    <details class="cab-sec" open><summary>장 치수·부재</summary>
-      <div class="cab-grid">${numIn("ow", c.outer_mm.w, "외경 폭")}${numIn("oh", c.outer_mm.h, "외경 높이")}${numIn("od", c.outer_mm.d, "외경 깊이")}</div>
-      ${host && existing ? `<p class="cab-sub">장 안쪽 실측 <span class="muted">비워 두면 판정 불가</span></p><div class="cab-grid">${numIn("mw", c.measured_mm?.w, "안쪽 폭")}${numIn("mh", c.measured_mm?.h, "안쪽 높이")}${numIn("md", c.measured_mm?.d, "안쪽 깊이")}</div>` : ""}
-      ${host && !existing && inside ? `<p class="cab-inside">가전이 들어가는 안쪽 <b>${mm(inside.w)} × ${mm(inside.h)} × ${mm(inside.d)} mm</b> <span class="muted">설계값</span></p>` : ""}
-      ${host && !existing && app ? `<button class="ghost small cab-fitbtn" id="cabSuggest">${rule(app.sku) ? "이 가전 권장 치수로 맞추기" : "이 제품 크기에 맞추기"}</button>` : ""}
+  const tabs = CAB_TABS.filter(([k]) => k !== "product" || host);
+  const on = tabs.some(([k]) => k === page) ? page : tabs[0][0];
+  const pg = (k, body) => tabs.some(([t]) => t === k) ? `<div class="cab-page" role="tabpanel" ${paneAttr(k, on)}>${body}</div>` : "";
+  const modeSeg = host ? `<div class="seg2 cab-mode" role="group" aria-label="만드는 방법" title="${existing ? "줄자로 잰 장 안쪽 치수를 그대로 써요. 가전을 바꿔도 장 크기는 그대로예요" : "공식 기준이 있는 가전은 안쪽 권장 치수로 장을 맞춰요. 숫자는 설계값이에요"}"><button data-mode="new" aria-pressed="${!existing}" class="${existing ? "" : "on"}">새 장 설계</button><button data-mode="existing" aria-pressed="${existing}" class="${existing ? "on" : ""}">기존 장에 넣기</button></div>` : "";
+  const sizePage = `${modeSeg}
+      <div class="cab-grid">${numIn("ow", c.outer_mm.w, "폭")}${numIn("oh", c.outer_mm.h, "높이")}${numIn("od", c.outer_mm.d, "깊이")}</div>
+      ${host && existing ? `<p class="cab-sub" title="비워 두면 판정할 수 없어요">장 안쪽 실측</p><div class="cab-grid">${numIn("mw", c.measured_mm?.w, "안쪽 폭")}${numIn("mh", c.measured_mm?.h, "안쪽 높이")}${numIn("md", c.measured_mm?.d, "안쪽 깊이")}</div>` : ""}
+      ${host && !existing && inside ? `<p class="cab-inside" title="가전이 들어가는 안쪽 설계값이에요">안쪽 <b>${mm(inside.w)} × ${mm(inside.h)} × ${mm(inside.d)}</b> mm</p>` : ""}
+      ${host && !existing && app ? `<button class="ghost small cab-fitbtn" id="cabSuggest" title="${rule(app.sku) ? "LG 공식 권장 안쪽 치수로" : "제품 몸체와 설치 여유로"} 장 크기를 다시 잡아요">이 제품에 맞추기</button>` : ""}
+      ${"base_mm" in c && c.kind !== "counter" ? `<div class="cab-grid">${numIn("base", c.base_mm, "바닥에서 밑면까지")}</div>` : ""}
+      ${parts.length || counts.length || enums.length || toggles.length ? `<details class="cab-sec"><summary>부재·구성</summary>
       ${parts.length ? `<div class="cab-grid parts">${parts.map(([k, l]) => numIn(`p-${k}`, c.parts[k], l)).join("")}</div>` : ""}
       ${counts.length ? `<div class="cab-grid parts">${counts.map(([k, l]) => `<label class="cab-num"><span>${l}</span><input type="number" min="0" max="8" step="1" data-p-${k} value="${c.parts[k]}"><i>개</i></label>`).join("")}</div>` : ""}
       ${enums.length ? `<div class="cab-grid parts">${enums.map(([k, l, o]) => `<label class="cab-num"><span>${l}</span><select data-e-${k}>${Object.entries(o).map(([v, t]) => `<option value="${v}" ${c.parts[k] === v ? "selected" : ""}>${t}</option>`).join("")}</select></label>`).join("")}</div>` : ""}
-      ${toggles.map(([k, l]) => `<label class="cab-tog"><input type="checkbox" data-t-${k} ${c.parts[k] ? "checked" : ""}><span>${l}</span></label>`).join("")}
-      ${"base_mm" in c && c.kind !== "counter" ? `<div class="cab-grid">${numIn("base", c.base_mm, "바닥에서 밑면까지")}</div>` : ""}
-    </details>
-    <details class="cab-sec" open><summary title="미리보기 색이에요. LG 가전 색은 제품 색 그대로예요">색상·마감</summary>${fin}${many}</details>
+      ${toggles.map(([k, l]) => `<label class="cab-tog"><input type="checkbox" data-t-${k} ${c.parts[k] ? "checked" : ""}><span>${l}</span></label>`).join("")}</details>` : ""}`;
+  const setPage = `<div class="seg2 cab-side" role="group" aria-label="붙일 쪽"><button data-attach-side="-1" class="${side < 0 ? "on" : ""}" aria-pressed="${side < 0}">왼쪽</button><button data-attach-side="1" class="${side > 0 ? "on" : ""}" aria-pressed="${side > 0}">오른쪽</button></div>
+      <div class="cab-attach" title="고른 쪽에 붙여 한 세트로 묶어요. 하나를 끌면 같이 움직여요">${ATTACH_KINDS.map(([k, l]) => `<button class="ghost small" data-attach="${k}">${l}</button>`).join("")}</div>`;
+  return `<div class="cab-panel">
+    <div class="cab-head"><div><span class="cab-kicker">맞춤장</span><h2 class="insp-name">${esc(kind?.label || KIND_LABEL[c.kind])}</h2></div>
+      <button class="ghost small insp-close" id="inspClose" aria-label="선택 풀기">닫기</button></div>
+    ${paneTabs("맞춤장 편집", tabs, on)}
+    ${pg("product", `${appRow}${picker}${x.cab_check ? verdictHtml(x.cab_check, c.kind) : ""}${doorHtml(report)}`)}
+    ${pg("size", sizePage)}
+    ${pg("finish", `${fin}${many}`)}
+    ${pg("set", setPage)}
   </div>`;
 }
 
@@ -252,6 +264,9 @@ export function cabPanelHtml({ x, app, product, kind, finishes, candidates = [],
  *  다른 제품을 고르면 장 크기는 그대로 둔다 (지예 12-17: 빈 장에 여러 제품을 넣어 보기). 맞추려면 '이 제품 크기에 맞추기' */
 export function wireCabPanel(box, x, on) {
   box.querySelector("#inspClose")?.addEventListener("click", on.close);
+  wirePaneTabs(box, (k) => on.page?.(k)); // 다시 그리지 않고 칸만 바꾼다 (보던 탭은 화면이 기억)
+  box.querySelectorAll("[data-attach-side]").forEach((b) => b.addEventListener("click", () => on.side?.(Number(b.dataset.attachSide))));
+  box.querySelectorAll("[data-attach]").forEach((b) => b.addEventListener("click", () => on.attach?.(b.dataset.attach, Number(box.querySelector("[data-attach-side].on")?.dataset.attachSide || 1))));
   box.querySelectorAll(".cab-mode [data-mode]").forEach((b) => b.addEventListener("click", () => {
     if (b.dataset.mode === x.cab.mode) return;
     on.patch(b.dataset.mode === "existing"

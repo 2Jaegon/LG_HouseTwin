@@ -1221,6 +1221,17 @@ def add_cabinet(pid: str, body: CabinetIn, s: Service = S):
                          _clean(body.parts), _clean(body.finish), body.glass, snap=body.snap)
 
 
+class CabBesideIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    kind: CabKind
+    side: Literal[-1, 1] = Field(1, description="붙일 쪽: 1 오른쪽, -1 왼쪽 (장 정면에서 볼 때)")
+
+
+@app.post("/api/projects/{pid}/cabinets/{plid}/beside")
+def cabinet_beside(pid: str, plid: str, body: CabBesideIn, s: Service = S):
+    return s.add_cabinet_beside(pid, plid, body.kind, body.side)
+
+
 @app.patch("/api/projects/{pid}/cabinets/{plid}")
 def patch_cabinet(pid: str, plid: str, body: CabinetPatch, s: Service = S):
     patch = {"mode": body.mode, "outer_mm": _clean(body.outer_mm), "parts": _clean(body.parts), "finish": _clean(body.finish),

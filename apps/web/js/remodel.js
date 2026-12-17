@@ -1495,6 +1495,7 @@ export async function customer(pid) {
   let cabSku = null; // 장 타일 다음 '넣을 제품'에서 고른 가전: 장을 놓으면 그 안에 넣는다
   let cabFit = null; // {sku, kind, size_m}: 그 가전에 맞춘 장 크기 (서버 /api/cabinet/fit, 미리보기와 놓은 장이 같은 크기)
   let cabAlso = []; // 마감을 같이 바꿀 다른 장
+  let cabPage = null, cabSide = 1; // 맞춤장 사이드바에서 보던 탭, 붙일 쪽 (다시 그려도 그대로)
   const doorReports = new Map(); // 장 id → 문 열림 3D 근사 검사 (그릴 때마다 다시)
   let rigSweepCache = null;
   const inspectSelectedRig = (app) => {
@@ -4737,12 +4738,13 @@ export async function customer(pid) {
     const report = approximateReport && sweep ? {...approximateReport,rigSweep:sweep} : approximateReport;
     const scroller = box.closest(".side-body"), keep = scroller && scroller.dataset.cab === x.placement_id ? scroller.scrollTop : 0;
     const open = [...box.querySelectorAll("details")].map((d) => d.open);
-    box.innerHTML = cabPanelHtml({ x, app, product, kind: cabKind(x.cab.kind), finishes: cabInfo.finishes, candidates: cabCandidates(x.cab.kind, x.cab.mode), others, report, pick: cabAlso });
-    if (app) { box.querySelector(".cab-head")?.insertAdjacentHTML("afterend", doorRowHtml(app.placement_id)); wireDoorRow(box, app.placement_id); }
+    box.innerHTML = cabPanelHtml({ x, app, product, kind: cabKind(x.cab.kind), finishes: cabInfo.finishes, candidates: cabCandidates(x.cab.kind, x.cab.mode), others, report, pick: cabAlso, page: cabPage, side: cabSide });
+    const pageOf = (k) => box.querySelector(`.cab-page[data-pane="${k}"]`);
+    if (app && pageOf("product")) { pageOf("product").insertAdjacentHTML("beforeend", doorRowHtml(app.placement_id)); wireDoorRow(box, app.placement_id); }
     // 검사 치수: 장 본체와 본체 밖 부재(손잡이·천장 마감판·수전), 장에 든 가전은 그 모델과 견준다 (⑥)
-    box.querySelector(".cab-head")?.insertAdjacentHTML("afterend", dimsHtml(dimsBasis(x, null, null), cabExtras(x.cab))
-      + (app ? dimsHtml(dimsBasis(app, product, viewer.drawnBox?.(app.placement_id))).replace("<b>검사 치수</b>", `<b>${esc(nameOf(app.sku))} 검사 치수</b>`) : ""));
-    box.insertAdjacentHTML("beforeend", addonPanelHtml({ cab: x.cab, catalog: cabAddons, view: addonView }));
+    pageOf("size")?.insertAdjacentHTML("afterbegin", dimsHtml(dimsBasis(x, null, null), cabExtras(x.cab)));
+    if (app) pageOf("product")?.insertAdjacentHTML("afterbegin", dimsHtml(dimsBasis(app, product, viewer.drawnBox?.(app.placement_id))).replace("<b>검사 치수</b>", "<b>제품 검사 치수</b>"));
+    pageOf("finish")?.insertAdjacentHTML("beforeend", addonPanelHtml({ cab: x.cab, catalog: cabAddons, view: addonView }));
     box.querySelectorAll("[data-ad-toggle]").forEach((el) => el.addEventListener("change", () => cabCall(
       () => post(`/api/projects/${pid}/cabinets/${x.placement_id}/addons`, { addon: el.dataset.adToggle, on: el.checked }),
       el.checked ? "추가 부품을 붙였어요 (검사용 데모 치수)" : "추가 부품을 뗐어요").catch(() => renderInspector())));
@@ -4758,6 +4760,13 @@ export async function customer(pid) {
       cabOnly: () => removeCabOnly(x),
       finish: (part, finish) => cabCall(() => post(`/api/projects/${pid}/cabinets/finish`, { ids: [x.placement_id, ...cabAlso], part, finish })),
       also: (ids) => { cabAlso = ids; },
+      page: (k) => { cabPage = k; },
+      side: (v) => { cabSide = v; renderInspector(); },
+      attach: (kind, side) => cabCall(async () => {
+        const r = await post(`/api/projects/${pid}/cabinets/${x.placement_id}/beside`, { kind, side });
+        remember({ kind: "remove", id: r.placement.placement_id }); // 지우면 세트에서도 빠진다
+        selPl = r.placement.placement_id;
+      }, `${cabKind(kind)?.label || "장"}을 ${side < 0 ? "왼쪽" : "오른쪽"}에 붙였어요. 한 세트로 같이 움직여요`),
     });
     // 벽면 세트 장이면 세트 편집으로, 아일랜드면 서랍을 연 통로를 같이 보여 준다
     const run = x.cab.run && (project.scene_state.cab_runs || []).find((r) => r.run_id === x.cab.run.id);
@@ -4768,7 +4777,7 @@ export async function customer(pid) {
     }
     if (x.cab.kind === "island_storage" && head) {
       const r = islandPassage(x, pls, room, { walls: project.scene_state.hidden_walls || [], objects: project.scene_state.hidden_objects || [] });
-      if (r) head.insertAdjacentHTML("afterend", `<section class="cab-door ${r.ok ? "ok" : "bad"}" aria-label="서랍을 연 통로"><h3>서랍을 연 통로 <span>${r.ok ? "지나갈 수 있음" : "좁음"}</span></h3>
+      if (r) (pageOf("size") || head).insertAdjacentHTML("afterbegin", `<section class="cab-door ${r.ok ? "ok" : "bad"}" aria-label="서랍을 연 통로"><h3>서랍을 연 통로 <span>${r.ok ? "지나갈 수 있음" : "좁음"}</span></h3>
         <p>${esc(r.text)}</p><small>서랍을 끝까지 뺀 끝에서 벽·가구까지 잰 3D 근사예요. 통로 ${r.need_mm} mm는 일반 기준값이에요</small></section>`);
     }
     // 숫자를 고칠 때마다 다시 그려도 보던 자리·펼친 칸은 그대로 (같은 장일 때만)
