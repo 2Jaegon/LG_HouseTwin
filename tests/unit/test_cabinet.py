@@ -147,3 +147,19 @@ def test_dishwasher_leg_lift_stays_in_official_range():
     over = normalize({**dw, "outer_mm": {**dw["outer_mm"], "h": 990}})
     assert leg_lift_mm(over, rule) == 60   # 다리는 공식 최대까지만 (장 판정은 따로 부적합)
     assert leg_lift_mm(tall, None) == 0
+
+
+def test_inside_size_can_be_set_directly_and_the_outside_follows():
+    """가전 칸 안쪽 폭·높이·깊이를 직접 (지예 12-17). 겉 크기는 판재만큼 따라가고, 높이는 그 칸만 바꾼다."""
+    from recommender.cabinet import with_inside
+    oven = normalize({"kind": "oven_tall"})
+    cur = interior(oven)
+    got = with_inside(oven, {"w": cur["w"] + 20, "h": cur["h"] + 30, "d": cur["d"] - 10})
+    assert {a: interior(got)[a] for a in "whd"} == {"w": cur["w"] + 20, "h": cur["h"] + 30, "d": cur["d"] - 10}
+    assert got["outer_mm"]["h"] == oven["outer_mm"]["h"]  # 오븐 칸만 커지고 키큰장 높이는 그대로
+    fridge = normalize({"kind": "fridge"})
+    got = with_inside(fridge, {"h": interior(fridge)["h"] + 40})
+    assert interior(got)["h"] == interior(fridge)["h"] + 40 and got["outer_mm"]["h"] == fridge["outer_mm"]["h"]
+    dw = normalize({"kind": "dishwasher"})
+    got = with_inside(dw, {"h": interior(dw)["h"] + 15})
+    assert interior(got)["h"] == interior(dw)["h"] + 15

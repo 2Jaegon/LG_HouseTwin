@@ -1205,6 +1205,7 @@ class CabinetPatch(BaseModel):
     glass: Optional[Literal["clear", "bronze", "smoke", "ribbed"]] = None
     base_mm: Optional[Mm] = None
     center_xz: Optional[tuple[float, float]] = Field(None, description="3D에서 장 끝을 끌어 늘일 때 새 가운데 (m). 잡지 않은 끝은 그대로")
+    inside_mm: Optional[MmBox] = Field(None, description="새 장의 안쪽(가전 칸) 폭·높이·깊이. 겉 크기는 판재만큼 따라간다")
 
 
 class CabApplianceIn(BaseModel):
@@ -1266,6 +1267,7 @@ def cabinets_even(pid: str, body: CabEvenIn, s: Service = S):
 def patch_cabinet(pid: str, plid: str, body: CabinetPatch, s: Service = S):
     patch = {"mode": body.mode, "outer_mm": _clean(body.outer_mm), "parts": _clean(body.parts), "finish": _clean(body.finish),
              "glass": body.glass, "base_mm": body.base_mm, "center_xz": list(body.center_xz) if body.center_xz else None,
+             "inside_mm": body.inside_mm.model_dump(exclude_none=True) if body.inside_mm else None,
              "measured_mm": body.measured_mm.model_dump(exclude_unset=True) if body.measured_mm else None}
     return s.set_cabinet(pid, plid, patch)
 

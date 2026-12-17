@@ -124,3 +124,58 @@ def test_heights_match_only_for_cabinets_that_touch(env):
     b = _put(c, pid, "base", [mid[i] + u[i] * 1.2 for i in (0, 1)], yaw)  # 45 cm 떨어짐
     r = c.post(f"/api/projects/{pid}/cabinets/even", json={"ids": [a["placement_id"], b["placement_id"]], "what": "h"})
     assert r.status_code in (400, 422) and "붙어" in r.text
+
+
+def test_swapping_the_product_resizes_to_its_spec_and_the_set_follows(env):
+    """장 안 가전을 바꾸면 그 제품 설치 규격대로 장을 다시 잡고, 세트 옆 장도 따라 붙는다 (지예 12-17)."""
+    c, home, _ = env
+    pid = home()
+    walls = c.get(f"/api/projects/{pid}/room").json()["walls"]
+    mid = [sum(v for w in walls for v in (w["start"][i], w["end"][i])) / (2 * len(walls)) for i in (0, 1)]
+    fr = c.post(f"/api/projects/{pid}/cabinets", json={"kind": "fridge", "sku": "G646GBB031", "center_xz": mid, "yaw_rad": math.pi / 2, "snap": False}).json()["placement"]
+    left = c.post(f"/api/projects/{pid}/cabinets/{fr['placement_id']}/beside", json={"kind": "drawer", "side": -1}).json()["placement"]
+    right = c.post(f"/api/projects/{pid}/cabinets/{fr['placement_id']}/beside", json={"kind": "drawer", "side": 1}).json()["placement"]
+    o, yaw = fr["center_xz"], fr["yaw_rad"]
+    a0, b0 = _along(left, o, yaw), _along(right, o, yaw)
+    fit = c.get("/api/cabinet/fit?kind=fridge&sku=Z386GBB281").json()["outer_mm"]
+    r = c.put(f"/api/projects/{pid}/cabinets/{fr['placement_id']}/appliance", json={"sku": "Z386GBB281", "resize": True})
+    assert r.status_code == 200, r.text
+    now = _pls(c, pid)
+    assert now[fr["placement_id"]]["cab"]["outer_mm"] == fit
+    half = (fr["cab"]["outer_mm"]["w"] - fit["w"]) / 2000
+    assert abs(_along(now[left["placement_id"]], o, yaw) - (a0 + half)) < 1e-6
+    assert abs(_along(now[right["placement_id"]], o, yaw) - (b0 - half)) < 1e-6
+    app = next(q for q in now.values() if q.get("in_cab") == fr["placement_id"])
+    assert app["verdict"] == "fit"
+
+
+def test_oven_cabinet_inside_can_be_edited_and_too_big_is_refused(env):
+    c, home, _ = env
+    pid = home()
+    walls = c.get(f"/api/projects/{pid}/room").json()["walls"]
+    mid = [sum(v for w in walls for v in (w["start"][i], w["end"][i])) / (2 * len(walls)) for i in (0, 1)]
+    ov = c.post(f"/api/projects/{pid}/cabinets", json={"kind": "oven_tall", "center_xz": mid, "yaw_rad": math.pi / 2, "snap": False}).json()["placement"]
+    r = c.patch(f"/api/projects/{pid}/cabinets/{ov['placement_id']}", json={"inside_mm": {"w": 600, "h": 620}})
+    assert r.status_code == 200, r.text
+    cab = _pls(c, pid)[ov["placement_id"]]["cab"]
+    assert cab["outer_mm"]["w"] == 636 and cab["parts"]["niche_h"] == 620 and cab["outer_mm"]["h"] == ov["cab"]["outer_mm"]["h"]
+    r = c.patch(f"/api/projects/{pid}/cabinets/{ov['placement_id']}", json={"inside_mm": {"h": 5000}})
+    assert r.status_code in (400, 422)
+
+
+def test_matching_heights_never_breaks_the_install_spec_of_the_product_inside(env):
+    c, home, _ = env
+    pid = home()
+    walls = c.get(f"/api/projects/{pid}/room").json()["walls"]
+    mid = [sum(v for w in walls for v in (w["start"][i], w["end"][i])) / (2 * len(walls)) for i in (0, 1)]
+    yaw = math.pi / 2
+    dw = _put(c, pid, "dishwasher", mid, yaw, sku="DUE6BGE")
+    tall = c.post(f"/api/projects/{pid}/cabinets/{dw['placement_id']}/beside", json={"kind": "base", "side": 1}).json()["placement"]
+    c.patch(f"/api/projects/{pid}/cabinets/{tall['placement_id']}", json={"outer_mm": {"h": 1000}})
+    r = c.post(f"/api/projects/{pid}/cabinets/even", json={"ids": [dw["placement_id"], tall["placement_id"]], "what": "h"})
+    assert r.status_code == 200, r.text
+    now = _pls(c, pid)
+    app = next(q for q in now.values() if q.get("in_cab") == dw["placement_id"])
+    assert app["verdict"] != "no_fit"
+    if now[dw["placement_id"]]["cab"]["outer_mm"]["h"] != 1000:
+        assert dw["placement_id"] in r.json()["kept"]

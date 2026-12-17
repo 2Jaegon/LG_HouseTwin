@@ -771,6 +771,10 @@ export async function customer(pid) {
         const same = hit.id === (hit.type === "placement" ? selPl : selObj), key = partHit(hit);
         if (key || !same) colourPart = key;
       }
+      if (hit?.type === "placement" && hit.id === selPl && !(event?.ctrlKey || event?.metaKey || event?.shiftKey)) { // 고른 장을 한 번 더 누르면 그 안 가전을 고른다 (장 앞판에 가려도, 지예 12-17)
+        const inside = project.scene_state.placements.find((q) => q.in_cab === hit.id);
+        if (inside) hit = { ...hit, id: inside.placement_id };
+      }
       if ((event?.ctrlKey || event?.metaKey || event?.shiftKey) && (hit?.type === "placement" || hit?.type === "object") && mode === "move" && !armed) {
         // Ctrl(⌘)·Shift+클릭: 고르기에 더하기·빼기. 고른 것은 끌거나 방향키로 같이 움직이고, Ctrl+G로 묶을 수 있다
         selToggle(hit.type, hit.id);
@@ -1207,13 +1211,15 @@ export async function customer(pid) {
     selList.querySelectorAll("[data-even]").forEach((b) => { b.onclick = () => evenCabs(b.dataset.even); });
   };
   // 고른 맞춤장 맞추기: 너비는 양옆 장 사이를 같은 폭으로, 높이는 붙은 낮은 장끼리 가장 높은 장에 (서버가 계산)
-  const cabSnap = (ids) => ({ kind: "multi", steps: ids.map(plOf).filter((q) => q?.cab).map((q) => ({ kind: "cabPatch", id: q.placement_id, body: { outer_mm: { ...q.cab.outer_mm }, center_xz: [...q.center_xz] } })) });
+  const cabSnap = (ids) => ({ kind: "multi", steps: ids.map(plOf).filter((q) => q?.cab).map((q) => ({ kind: "cabPatch", id: q.placement_id, body: { outer_mm: { ...q.cab.outer_mm }, parts: { ...q.cab.parts }, center_xz: [...q.center_xz] } })) });
   const setMates = (ids) => [...new Set(ids.flatMap((i) => [i, ...(groupOf(i)?.ids || [])]))];
   const evenCabs = (what) => cabCall(async () => {
     const ids = [...multi].filter((i) => plOf(i)?.cab), snap = cabSnap(setMates(ids));
-    await post(`/api/projects/${pid}/cabinets/even`, { ids, what });
+    const r = await post(`/api/projects/${pid}/cabinets/even`, { ids, what });
     remember(snap); // 되돌리면 크기와 자리를 그때대로 (세트 옆 장까지)
-  }, what === "w" ? "고른 장을 같은 너비로 맞췄어요" : "붙은 낮은 장 높이를 가장 높은 장에 맞췄어요");
+    const kept = (r.kept || []).length;
+    toast(what === "w" ? "고른 장을 같은 너비로 맞췄어요" : `붙은 낮은 장 높이를 가장 높은 장에 맞췄어요${kept ? `. ${kept}개는 넣은 제품 설치 규격 때문에 그대로 뒀어요` : ""}`);
+  });
   // 고른 것이 바뀌면: 하나만 남으면 그것을 하나 고른 상태로, 둘 이상이면 임시 묶음으로
   const selChanged = () => {
     selBad = null; dropNudge();
@@ -5009,9 +5015,12 @@ export async function customer(pid) {
     box.querySelector("[data-ad-open]")?.addEventListener("change", (e) => setView({ open: e.target.checked ? 1 : 0 }));
     wireCabPanel(box, x, {
       close: () => { selPl = null; draw(); renderInspector(); renderPlacements(); },
-      patch: (body) => cabCall(() => { if (body.outer_mm && groupOf(x.placement_id)) remember(cabSnap(setMates([x.placement_id]))); else rememberPlacement(x.placement_id); return api(`/api/projects/${pid}/cabinets/${x.placement_id}`, { method: "PATCH", body: JSON.stringify(body) }); }),
-      appliance: (sku, resize) => cabCall(() => { if (!resize) remember({ kind: "cabApp", id: x.placement_id, sku: app?.sku || null }); return put(`/api/projects/${pid}/cabinets/${x.placement_id}/appliance`, { sku, resize }); },
-        resize ? `${nameOf(sku)} 크기에 장을 맞췄어요` : sku ? `${nameOf(sku)}${eul(nameOf(sku))} 장에 넣었어요. 장 크기는 그대로예요` : "제품을 뺐어요. 빈 장에 다른 제품을 넣어 볼 수 있어요"),
+      patch: (body) => cabCall(() => { if ((body.outer_mm || body.inside_mm) && groupOf(x.placement_id)) remember(cabSnap(setMates([x.placement_id]))); else rememberPlacement(x.placement_id); return api(`/api/projects/${pid}/cabinets/${x.placement_id}`, { method: "PATCH", body: JSON.stringify(body) }); }),
+      appliance: (sku, resize) => cabCall(() => { // 되돌리면 제품과 장 크기·자리를 세트 옆 장까지 그때대로
+        const back = { kind: "cabApp", id: x.placement_id, sku: app?.sku || null };
+        remember(resize ? { kind: "multi", steps: [back, ...cabSnap(setMates([x.placement_id])).steps] } : back);
+        return put(`/api/projects/${pid}/cabinets/${x.placement_id}/appliance`, { sku, resize }); },
+        resize ? `${nameOf(sku)} 설치 규격대로 장 크기를 맞췄어요` : sku ? `${nameOf(sku)}${eul(nameOf(sku))} 장에 넣었어요. 장 크기는 그대로예요` : "제품을 뺐어요. 빈 장에 다른 제품을 넣어 볼 수 있어요"),
       appSku: () => app?.sku || null,
       cabOnly: () => removeCabOnly(x),
       finish: (part, finish) => cabCall(() => post(`/api/projects/${pid}/cabinets/finish`, { ids: [x.placement_id, ...cabAlso], part, finish })),
