@@ -87,3 +87,11 @@ test("영역·설비 창에 건너뛰기 버튼이 없다", () => {
   assert.doesNotMatch(src, />건너뛰기</);
   assert.match(src, /id="hpDone"/);
 });
+
+test("영역·설비 창을 처음 열면 어디서 열든 도면 방 이름으로 영역을 채우고, 한 번 채운 뒤엔 다시 안 채운다", async () => {
+  const { autoFillZones } = await import("../../apps/web/js/setupguide.js");
+  assert.equal(autoFillZones({}), true);
+  assert.equal(autoFillZones(null), true);
+  assert.equal(autoFillZones({ zoneFill: true }), false);
+  assert.equal(autoFillZones({ setup: { zone: true } }), false); // 안내 카드로 이미 영역 단계를 끝냈다
+});

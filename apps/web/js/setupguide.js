@@ -22,6 +22,12 @@ export function guideState(ui, home, { scanOnly = false } = {}) {
   return { show, steps, next };
 }
 
+/** 영역·설비 창을 열 때 도면 방 이름으로 영역을 채울지: 안내 카드든 위 도구 단추든 처음 한 번만 (지예 12-17).
+ *  한 번 채웠거나 안내 카드의 영역 단계를 끝낸 집은 영역을 다 지워도 다시 채우지 않는다 */
+export function autoFillZones(ui) {
+  return !ui?.zoneFill && !ui?.setup?.zone;
+}
+
 /** 카드 HTML. 다 끝나면 '다 했어요'로 닫는다 */
 export function guideHtml(g) {
   const all = !g.next;
