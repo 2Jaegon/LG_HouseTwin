@@ -1159,6 +1159,8 @@ body:has(.studio) .onb :is(p, label, legend, .onb-chip) { word-break: keep-all; 
   .studio:not(.app, .walking, .run-on).alt-sel:not(.laundry-sel):not(.cab-sel) #insp > .flow-step { display: grid; }
   .studio:not(.app, .walking, .run-on).alt-sel:not(.laundry-sel):not(.cab-sel) #insp > .insp-links { display: flex; }
   .studio:not(.app, .walking, .run-on).alt-sel:not(.laundry-sel):not(.cab-sel) #insp > [hidden] { display: none; }
+  .studio:not(.app, .walking, .run-on).alt-sel:not(.laundry-sel):not(.cab-sel) #insp > .pane-tabs { display: grid; } /* 12-17 판정·자리 실측·문 열기 탭 */
+  .studio:not(.app, .walking, .run-on).alt-sel:not(.laundry-sel):not(.cab-sel) #insp > .insp-pane:not([hidden]) { display: block; }
 }
 
 /* 편집기 헤더만: 파일·계정·설치는 같은 grid에서 각자 실제 너비를 쓴다.
@@ -1370,3 +1372,14 @@ body:has(.studio) .onb :is(p, label, legend, .onb-chip) { word-break: keep-all; 
 .catalog-design-entry .run-cta { flex: 1 1 auto; }
 .catalog-design-entry .cart-cta { flex: 0 0 auto; margin: 0; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--sheet); color: var(--ink); font-size: 13.5px; font-weight: 600; white-space: nowrap; box-shadow: none; }
 .catalog-design-entry .cart-cta:hover, .catalog-design-entry .cart-cta.on { border-color: var(--ink); background: var(--drafting); }
+
+/* 판 안 기능 탭 (12-17, ui-rules.md 12장): 창·문 카드의 위치 조정·디자인 탭과 같은 모양. 탭 수만큼 칸을 나눈다 */
+.seg2[style*="--n"] { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+.pane-tabs { margin: 0 0 12px; }
+.studio .side .pane-tabs, .studio #insp .pane-tabs { margin: 12px 0; }
+.extra-pop .pane-tabs { margin: 4px 0 12px; }
+.decor-lib .pane-tabs { margin: 4px 0 0; }
+.decor-lib .fin-pane { border-top: 0; padding-top: 12px; }
+.wm .wm-sec[data-pane] { border-top: 0; padding-top: 0; }
+.wm-range-t { margin: 8px 0 0; font-variant-numeric: tabular-nums; }
+[data-pane][hidden] { display: none !important; }

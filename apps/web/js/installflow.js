@@ -25,7 +25,9 @@ export const basisKo = (m) => (m?.need && m.done ? "최종 판정 · 잰 치수 
 /** 오른쪽 칸 한 줄 */
 export function flowStepHtml(m) {
   if (!m?.stage) return "";
-  return `<div class="flow-step t-${TONE[m.stage]}" data-stage="${esc(m.stage)}"><b>${STAGE_KO[m.stage]}</b><span>${esc(stageLine(m))}</span><small>${basisKo(m)}</small></div>`;
+  // 할 일이 있는 단계(실측 필요)만 문장을 보이고, 나머지는 단계 이름 + 기준만 (문장은 마우스를 올리면, 지예 12-17)
+  const say = m.stage === "measure";
+  return `<div class="flow-step t-${TONE[m.stage]}" data-stage="${esc(m.stage)}"${say ? "" : ` title="${esc(stageLine(m))}"`}><b>${STAGE_KO[m.stage]}</b>${say ? `<span>${esc(stageLine(m))}</span>` : ""}<small>${basisKo(m)}</small></div>`;
 }
 
 /** 구매 창 한 줄: 무엇을 할 수 있는지 단추 하나 (실측 먼저 · 설치 상담). 구매 검토면 빈 문자열 */
