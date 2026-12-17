@@ -51,3 +51,25 @@ test('inspector hide enters the same undo history as Delete',async()=>{
   assert.equal(calls[1]?.kind,'objShow');
   assert.equal(calls[1]?.id,'cl1');
 });
+
+test('drawing builtin selection makes its inspector available on desktop',()=>{
+  const classes=new Map(),env={room:{objects:[builtin]},selObj:'cl1',selPl:null,project:{scene_state:{placements:[]}},laundryPanel:null,openingDoors:null,wallMove:null,measuring:null,
+    studio:{classList:{remove(){},toggle:(k,v)=>classes.set(k,v)}},document:{getElementById:()=>({})},renderAct(){}};
+  const a=src.indexOf('  const renderInspector = () => {'),b=src.indexOf('    if (wallMove && !x && !selObj)',a);
+  vm.runInNewContext(`(()=>{${src.slice(a,b)}\n};renderInspector();})()`,env);
+  assert.equal(classes.get('alt-sel'),true);
+});
+
+test('unresolved plan candidates are listed as checks, escaped, and cleared when no longer present',()=>{
+  const els=new Map(['planBuiltinReviews','extraBtn','extraBtn2'].map(id=>[id,{innerHTML:'',textContent:'',hidden:true}]));
+  const env={room:{plan_builtin_reviews:[{source_id:'private-shape',label:'붙박이장',message:'외곽 <확인> 필요'}]},document:{getElementById:id=>els.get(id)},esc:s=>String(s).replaceAll('<','&lt;').replaceAll('>','&gt;')};
+  const a=src.indexOf('  const renderPlanBuiltinReviews = () => {');assert.ok(a>=0,'actual review renderer exists');
+  const b=src.indexOf('\n  };',a)+5;
+  const render=vm.runInNewContext(`(()=>{${src.slice(a,b)};return renderPlanBuiltinReviews;})()`,env);
+  render();assert.equal(els.get('planBuiltinReviews').hidden,false);
+  assert.match(els.get('planBuiltinReviews').innerHTML,/외곽 &lt;확인&gt; 필요/);
+  assert.doesNotMatch(els.get('planBuiltinReviews').innerHTML,/private-shape/);
+  assert.match(els.get('extraBtn').textContent,/확인 1/);
+  env.room.plan_builtin_reviews=[];render();assert.equal(els.get('planBuiltinReviews').hidden,true);
+  assert.equal(els.get('extraBtn').textContent,'도면·실측');
+});
