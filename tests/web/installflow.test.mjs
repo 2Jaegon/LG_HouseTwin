@@ -52,3 +52,13 @@ test("3D 글자가 화면에서 겹치면 아래로 비켜 놓는다", async () 
   assert.ok(Math.abs(out[1] - out[0]) >= 26, String(out));
   assert.equal(out[2], 100); // 떨어진 글자는 그대로
 });
+
+test("소수점 화면 좌표에서 9·4 mm 경고가 겹쳐도 한 프레임 안에 배치를 마친다", async () => {
+  const { runInNewContext } = await import("node:vm");
+  const { spreadTags } = await import("../../apps/web/js/installflow.js");
+  const y = 486.6923076923077;
+  const pts = [y, y, y].map(value => ({ x: 300, y: value, w: 100 }));
+  // A regression would hang the test runner as well as the animation frame.
+  const result = runInNewContext("(" + spreadTags.toString() + ")(pts)", { pts }, { timeout: 250 });
+  assert.deepEqual(Array.from(result), [y, y + 26, y + 52]);
+});
