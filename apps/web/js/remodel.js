@@ -49,6 +49,7 @@ import { readLength, fmtMm, cardSpot } from "./measure.js";
 import { mountSiteMeasure, siteBody, wallSpot } from "./sitemeasure.js";
 import { GUIDE_KO, canBuy, flowStepHtml, hauniMeasureText, newTargets, orderStepHtml, spreadTags } from "./installflow.js";
 import { DIM_EDGE_PX, dimChainSvg, openMeasureView, savedText } from "./measureview.js";
+import { copyOpening, clipSize, clipBody, clipLabel, openingInfo } from "./opclip.js";
 import { pullDistance, snapMove, sashDistance, movedSeg, moveRange, movedWalls, outward, setOutline, fitMove as fitMoveTo, slideOpening, newOpeningAt, openingSpan, lengthEnds, lengthMove, moveNote as sharedMoveNote, mergedText, WIN_STYLES, WIN_PRESETS, wallTopMm, presetMm, presetTitle } from "./wallmove.js";
 import { sectionSvg, wallHeightLimits, opEnds, endsHtml, endsBand, wireEnds, opFromEnds, opFigure } from "./wallsection.js";
 import { swatchUrl, TEXTURE_KO } from "./finishes.js";
@@ -602,6 +603,7 @@ export async function customer(pid) {
   let measuring = null, measureWall = () => {}; // 벽 길이 재기: {wall: 고른 벽 id 또는 null} (아래에서 채운다)
   let wallDraw = null, wallPoint = () => {}; // 벽 추가: 바닥에서 시작점 → 끝점 ({start} 또는 {})
   let edgeRows = null, edgeNow = null; // 벽 고치기 테두리 손잡이가 움직이는 카드 손잡이(슬라이더)들과 지금 사각형 (mm)
+  let opClip = null; // 창·문 모드에서 복사한 창·문 (opclip.copyOpening). 창·문 모드를 껐다 켜도 남는다
   let wallMove = null, moveWallHandlers = {}, hoverWallId = null, opGhost = () => {}; // hoverWallId: 3D에서 마우스가 올라간 벽 (옮길 자리 미리 보기). 확장: {id: 고른 벽 또는 null, d: 끄는 거리 m, stop} (아래에서 채운다)
   let hideProbe = () => {}, probeWifi = () => {}; // 와이파이 커서 탐침 (아래에서 채운다)
   let runEd = null, realState = null; // 배치·벽 편집 세션 상태 (포인터 핸들러 TDZ 방지)
@@ -3316,6 +3318,10 @@ export async function customer(pid) {
     }
     if (k === "z" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); if (e.shiftKey) redo(); else undo(); return; }
     if (k === "y" && e.ctrlKey) { e.preventDefault(); redo(); return; }
+    if ((k === "c" || k === "v") && (e.ctrlKey || e.metaKey) && !e.shiftKey && wallMove?.kind === "op") { // 창·문 모드: 고른 창·문 복사 · 붙여넣기 (제품 복사와 섞지 않는다)
+      if (k === "c" ? opCopy() : opPaste()) e.preventDefault();
+      return;
+    }
     if ((k === "d" || k === "c" || k === "v") && (e.ctrlKey || e.metaKey) && !e.shiftKey && !runEd) { // Ctrl+D 하나 더 놓기, Ctrl+C 기억 · Ctrl+V 그것 하나 더
       const one = selPl && !multi.size && project.scene_state.placements.some((q) => q.placement_id === selPl) ? selPl : null;
       if (k === "c") { if (one) { clip = one; toast("복사했어요. Ctrl+V로 하나 더 놓아요"); } return; } // 고른 게 없으면 글자 복사 그대로
@@ -3927,6 +3933,7 @@ export async function customer(pid) {
   // 창·문 모드 (지예 12-16: 벽 고치기에 넣지 말고 가전·가구 배치처럼 따로). 넣을 창·문을 고르면(arm) 마우스가 가리키는
   // 벽 자리를 따라 테두리로 보이고, 벽을 누르면 거기에 넣는다. 놓은 창·문은 누르면 테두리로 크기, 가운데를 잡고 끌어 자리
   const armSize = (a, w) => { // 든 창·문의 크기 mm {w, sill, h}. 벽보다 넓으면 벽에 맞춘다
+    if (a === "clip") return clipSize(opClip, w); // 복사한 창·문 붙여넣기
     const room_ = Math.floor((Math.hypot(w.end[0] - w.start[0], w.end[1] - w.start[1]) - 0.3) * 100) * 10, top = wallTopMm(w);
     if (a === "door") return { w: Math.min(900, room_), sill: 0, h: Math.min(2100, top), name: "문" };
     const x = WIN_PRESETS[+a], v = presetMm(x, top);
@@ -3947,11 +3954,27 @@ export async function customer(pid) {
     setHint(a ? ARM_HINT : OP_HINT);
     renderInspector(); draw();
   };
+  const opSaved = (id) => (project.scene_state.doors || []).find((d) => d.opening_id === id) || null; // 단 문 디자인
+  const opCopy = () => { // 고른 창·문을 복사 (지예 12-17: 다른 벽에 똑같이 붙여넣기)
+    const o = wallMove?.kind === "op" && room.openings.find((x) => x.opening_id === wallMove.op);
+    if (!o) return false;
+    opClip = copyOpening(o, opSaved(o.opening_id));
+    toast(`${o.type === "window" ? "창" : "문"}을 복사했어요 · Ctrl+V나 '붙여넣기'를 누르고 벽을 누르면 같은 것이 들어가요`);
+    renderInspector();
+    return true;
+  };
+  const opPaste = () => { if (wallMove?.kind === "op" && opClip) { opArm("clip"); return true; } return false; };
   const placeOpening = guard(async (w, off) => {
     const a = wallMove.arm, g = armSize(a, w);
     if (g.w < OP_MIN.w || g.h < OP_MIN.h) { toast(`이 벽에는 ${g.name}${josa(g.name, "이")} 들어갈 자리가 모자라요`, true); return; }
-    const r = await wallOp(`${w.wall_id}/openings`, { type: a === "door" ? "door" : "window", width_m: g.w / 1000, ...(a === "door" ? {} : { height_m: g.h / 1000, sill_m: g.sill / 1000, style: g.style }), ...(off != null ? { offset_m: off } : {}) });
-    toast(`${g.name}${josa(g.name, "을")} 넣었어요 · 테두리를 끌면 크기, 가운데를 잡고 끌면 자리가 바뀌어요`);
+    const paste = a === "clip" ? opClip : null;
+    const r = await wallOp(`${w.wall_id}/openings`, paste ? clipBody(paste, g, off) : { type: a === "door" ? "door" : "window", width_m: g.w / 1000, ...(a === "door" ? {} : { height_m: g.h / 1000, sill_m: g.sill / 1000, style: g.style }), ...(off != null ? { offset_m: off } : {}) });
+    let lost = false;
+    if (paste?.design) { // 복사한 문 디자인도 같이 단다. 이 자리에 못 달면 기본 문으로 둔다
+      try { await put(`/api/projects/${pid}/doors/${r.opening_id}`, paste.design); } catch { lost = true; }
+    }
+    toast(paste ? `${g.name}${josa(g.name, "을")} 붙여넣었어요${lost ? " · 문 디자인은 이 자리에 맞지 않아 기본 문으로 넣었어요" : ""} · Ctrl+V로 또 붙여넣어요`
+      : `${g.name}${josa(g.name, "을")} 넣었어요 · 테두리를 끌면 크기, 가운데를 잡고 끌면 자리가 바뀌어요`);
     await refresh(true);
     if (wallMove) { wallMove.arm = null; wallMove.ghost = null; wallMove.op = r.opening_id; viewer.setWallPick(true, false); setHint(OP_HINT); renderInspector(); draw(); }
   });
@@ -3974,7 +3997,7 @@ export async function customer(pid) {
     edgeRows = null; edgeNow = null;
     const tile = (k, label, title) => `<button class="chip${a === k ? " on" : ""}" data-op-arm="${k}" aria-pressed="${a === k}" title="${esc(title)}">${label}</button>`;
     const addHtml = (head) => `<section class="wm-sec" aria-labelledby="opAddT"><h3 id="opAddT">${head}</h3>
-          <div class="sz-presets" role="group" aria-label="넣을 창·문">${WIN_PRESETS.map((x, i) => tile(String(i), x.label, `폭 ${mm(x.w)} mm · ${presetTitle(x, wallTopMm(null))}`)).join("")}${tile("door", "문", "폭 900 mm 문")}</div>
+          <div class="sz-presets" role="group" aria-label="넣을 창·문">${WIN_PRESETS.map((x, i) => tile(String(i), x.label, `폭 ${mm(x.w)} mm · ${presetTitle(x, wallTopMm(null))}`)).join("")}${tile("door", "문", "폭 900 mm 문")}${opClip ? tile("clip", clipLabel(opClip), "복사한 창·문을 같은 크기·모양으로 넣어요 (Ctrl+V)") : ""}</div>
           <p class="hint-sm">${a ? "벽에 마우스를 올리면 들어갈 자리가 보여요. 누르면 거기에 넣어요. 다시 누르거나 Esc로 내려놓아요." : "넣을 창·문을 고른 뒤 벽을 누르세요. 이미 있는 창·문은 3D나 평면도에서 누르면 고쳐요."}</p></section>`;
     let selHtml = "", selWire = null;
     if (w) {
@@ -3994,10 +4017,12 @@ export async function customer(pid) {
       const designHtml = `<div class="op-tab" role="tabpanel" aria-labelledby="opTab-design">${win
         ? `<h3 class="op-sub">창 종류</h3><div class="sz-presets" role="group" aria-label="창 종류">${WIN_STYLES.map(([k, t]) => `<button class="chip${k === style ? " on" : ""}" data-wm-style="${k}" aria-pressed="${k === style}">${t}</button>`).join("")}</div>`
         : `<div id="opDesign" class="op-design"></div>`}</div>`;
+      const info = openingInfo(sel, door ? opSaved(sel.opening_id) : null, openingDoors?.modelName);
       selHtml = `<section class="wm-sec op-sel" aria-label="고른 ${name}">
+          <dl class="op-info">${info.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
           <div class="seg2 op-tabs" role="tablist" aria-label="고른 ${name} 고치기">${[["pos", "위치 조정"], ["design", "디자인"]].map(([k, t]) => `<button type="button" role="tab" id="opTab-${k}" data-op-tab="${k}" class="${k === tab ? "on" : ""}" aria-selected="${k === tab}">${t}</button>`).join("")}</div>
           ${tab === "design" ? designHtml : posHtml}
-          <button class="danger small op-del" id="wmOpGone">삭제</button></section>`;
+          <div class="op-acts"><button class="ghost small" id="wmOpCopy" title="Ctrl+C · 다른 벽에 같은 ${name}${josa(name, "을")} 붙여넣어요">복사</button><button class="danger small op-del" id="wmOpGone">삭제</button></div></section>`;
       selWire = () => {
         let cur = e0;
         const fig = box.querySelector(".op-shape");
@@ -4021,6 +4046,7 @@ export async function customer(pid) {
         if (!a) viewer.setEdgeFrame?.(opFrame);
         box.querySelectorAll("[data-wm-flip]").forEach((b) => (b.onclick = () => turnDoor(sel, b.dataset.wmFlip)));
         box.querySelectorAll("[data-wm-style]").forEach((b) => (b.onclick = () => b.dataset.wmStyle !== style && resizeOpening(sel, { w: Math.round(sel.width_m * 1000), h: Math.round(sel.height_m * 1000), style: b.dataset.wmStyle })));
+        box.querySelector("#wmOpCopy").onclick = opCopy;
         box.querySelector("#wmOpGone").onclick = guard(async () => {
           await put(`/api/projects/${pid}/openings/${sel.opening_id}/hidden`, { hidden: true });
           remember({ kind: "winShow", id: sel.opening_id });

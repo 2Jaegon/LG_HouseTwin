@@ -337,8 +337,11 @@ const mmText = (v) => Math.round(v).toLocaleString("ko-KR");
 
 /** 벽 옮기기 응답(서버 move_wall)에서 합친 것 안내. 합치지 않았으면 null (편집기·벽 확인 화면 같이 씀) */
 export function mergedText(r) {
-  if (r?.absorbed?.length) return "벽을 나란한 벽 자리까지 옮겨 하나로 합쳤어요 (발코니 확장). 겹쳤던 벽의 문·창은 옮긴 벽에 남겼어요";
-  return r?.merged ? "벽을 나란한 벽까지 밀어 하나로 합쳤어요 (발코니 확장). 그 벽의 문·창은 새시로 옮겼어요" : null;
+  // 바깥 테두리에 온 문은 서버가 없앤다 (지예 12-17: 도면 최외곽 벽엔 현관 말고 문이 있을 수 없다)
+  const n = r?.dropped_doors?.length || 0, gone = n ? ` 바깥 벽이 된 자리의 문 ${n}개는 없앴어요 (현관문은 그대로)` : "";
+  if (r?.absorbed?.length) return `벽을 나란한 벽 자리까지 옮겨 하나로 합쳤어요 (발코니 확장). 겹쳤던 벽의 ${n ? "창" : "문·창"}은 옮긴 벽에 남겼어요.${gone}`;
+  if (r?.merged) return `벽을 나란한 벽까지 밀어 하나로 합쳤어요 (발코니 확장). 그 벽의 ${n ? "창" : "문·창"}은 새시로 옮겼어요.${gone}`;
+  return n ? `벽을 옮겼어요.${gone}` : null;
 }
 
 /** 옮기기 안내 한 줄 (편집기·벽 확인 화면 같이 씀). d m, + 바깥쪽. stop = snapMove가 붙인 자리 */

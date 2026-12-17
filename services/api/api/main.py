@@ -1874,6 +1874,10 @@ class WallOpeningAddIn(BaseModel):
     sill_m: Optional[float] = Field(None, ge=0, le=4)
     offset_m: Optional[float] = Field(None, ge=0, le=100)
     style: Optional[WindowStyle] = None
+    # 붙여넣은 문: 원래 문처럼 열리게 (여는 방식·경첩·여는 쪽)
+    operation: Optional[Literal["swing", "sliding"]] = None
+    hinge: Optional[Literal["start", "end", "both"]] = None
+    swing: Optional[Literal["left", "right"]] = None
 
 
 @app.post("/api/projects/{pid}/walls/{wid}/move")
@@ -1889,7 +1893,8 @@ async def wall_height(pid: str, wid: str, body: WallHeightIn, s: Service = S):
 
 @app.post("/api/projects/{pid}/walls/{wid}/openings")
 async def add_wall_opening(pid: str, wid: str, body: WallOpeningAddIn, s: Service = S):
-    return await run_in_threadpool(s.add_wall_opening, pid, wid, body.type, body.width_m, body.height_m, body.sill_m, body.style, body.offset_m)
+    return await run_in_threadpool(s.add_wall_opening, pid, wid, body.type, body.width_m, body.height_m, body.sill_m, body.style, body.offset_m,
+                                   body.operation, body.hinge, body.swing)
 
 
 @app.post("/api/projects/{pid}/walls/undo")
