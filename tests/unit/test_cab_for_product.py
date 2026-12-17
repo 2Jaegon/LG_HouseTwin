@@ -260,3 +260,21 @@ def test_snapping_to_a_wall_leaves_the_placement_back_gap(env, sku):
     ax = (w["end"][0] - w["start"][0], w["end"][1] - w["start"][1])
     dist = abs((pl["center_xz"][0] - w["start"][0]) * ax[1] - (pl["center_xz"][1] - w["start"][1]) * ax[0]) / math.hypot(*ax)
     assert dist - pl["size_m"][2] / 2 - (w.get("thickness_m") or 0.1) / 2 >= gap / 1000 - 1e-6
+
+
+def test_builtin_appliance_cabinet_attaches_empty_and_takes_a_product(env):
+    """붙이기 탭의 빌트인 장(지예 12-17): 빈 가전 장으로 붙고, 거기에 식기세척기를 넣을 수 있다."""
+    c, home, s = env
+    pid = home()
+    walls = c.get(f"/api/projects/{pid}/room").json()["walls"]
+    allw = [v for q in walls for v in (q["start"], q["end"])]
+    mid = [sum(p[i] for p in allw) / len(allw) for i in (0, 1)]
+    fr = c.post(f"/api/projects/{pid}/cabinets", json={"kind": "fridge", "center_xz": mid}).json()["placement"]
+    r = c.post(f"/api/projects/{pid}/cabinets/{fr['placement_id']}/beside", json={"kind": "dishwasher", "side": 1})
+    assert r.status_code == 200, r.text
+    dw = r.json()["placement"]
+    assert dw["cab"]["kind"] == "dishwasher" and not dw["cab"].get("sku")
+    assert dw["cab"]["outer_mm"]["d"] == fr["cab"]["outer_mm"]["d"]
+    sku = next(x["sku"] for x in ITEMS if x["category"] == "dishwasher" and "built" in (x.get("install_type") or ""))
+    put = c.put(f"/api/projects/{pid}/cabinets/{dw['placement_id']}/appliance", json={"sku": sku, "resize": True})
+    assert put.status_code == 200, put.text
