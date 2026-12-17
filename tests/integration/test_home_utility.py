@@ -489,3 +489,51 @@ def test_bathroom_basin_is_drawn_as_a_washbasin_in_3d_and_render(env):
     sink = next(o for o in room.objects if o.category == "sink")
     box = next(b for b in boxes_for_room(room, state) if b["name"] == sink.object_id)
     assert box["category"] == "basin"
+
+
+# ---- 놓을 때 바로 보이는 설비 경고 (placement.utility_warn): 웹·하우니·MCP가 같은 배치 기록을 읽는다 ----
+NO_POWER = "근처에 표시된 콘센트가 없어요"
+
+
+def test_placing_appliance_without_outlet_pin_warns_and_marking_one_clears_it(env):
+    c, home, svc = env
+    pid = home()
+    at, yaw = wall_point(c, pid, "w2", 0.5, 0.3)
+    air = next(p.sku for p in svc.catalog.products if p.category == "air_purifier" and not getattr(p, "demo_only", False))
+    x = place(c, pid, air, at, yaw)
+    assert any(w.startswith(NO_POWER) for w in x["utility_warn"])
+    pin(c, pid, kind="power", status="existing", source="user", xz=at)
+    got = next(p for p in c.get(f"/api/projects/{pid}").json()["scene_state"]["placements"] if p["placement_id"] == x["placement_id"])
+    assert "utility_warn" not in got  # 핀을 찍으면 바로 다시 계산된다
+
+
+def test_sink_furniture_warns_water_and_drain(env):
+    c, home, _ = env
+    pid = home()
+    r = c.post(f"/api/projects/{pid}/auto-place", json={"sku": "decor:sink"})
+    assert r.status_code == 200, r.text
+    assert r.json()["placement"]["utility_warn"] == [
+        "근처에 표시된 급수·배수가 없어요. 영역·설비 창에서 찍어 두거나 현장에서 확인해 주세요"]
+
+
+def test_plain_furniture_has_no_utility_warn(env):
+    c, home, _ = env
+    pid = home()
+    r = c.post(f"/api/projects/{pid}/auto-place", json={"sku": "decor:sofa"})
+    assert r.status_code == 200, r.text
+    assert "utility_warn" not in r.json()["placement"]
+
+
+def test_moved_scan_bathtub_warns_but_untouched_one_does_not(env):
+    from core.models import BBox, RoomObject
+    c, home, svc = env
+    pid = home()
+    p, room = svc.get_project(pid), svc.get_room(pid)
+    tub = RoomObject(object_id="o_tub", category="bathtub", bbox_m=BBox(w=1.6, h=0.55, d=0.75), position=(1.0, 0.3, 1.0))
+    room = room.model_copy(update={"objects": [*room.objects, tub]})
+    svc._utility_sync(p, room)
+    assert "object_warn" not in p["scene_state"]  # 그대로 둔 기존 욕조는 이미 연결돼 있다고 본다
+    p["scene_state"]["object_poses"] = {"o_tub": {"center_xz": [1.0, 1.0], "yaw_rad": 0.0}}
+    svc._utility_sync(p, room)
+    assert p["scene_state"]["object_warn"]["o_tub"] == [
+        "근처에 표시된 급수·배수가 없어요. 영역·설비 창에서 찍어 두거나 현장에서 확인해 주세요"]

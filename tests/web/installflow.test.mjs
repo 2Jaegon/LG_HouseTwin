@@ -1,7 +1,7 @@
 // 설치 판정 흐름 화면 문구: 한 문장, 숫자 나열 없음, 단계마다 할 일 하나
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { stageLine, flowStepHtml, orderStepHtml, canBuy, newTargets, hauniMeasureText, basisKo } from "../../apps/web/js/installflow.js";
+import { stageLine, flowStepHtml, orderStepHtml, canBuy, newTargets, hauniMeasureText, basisKo, utilityWarnHtml, newUtilityWarns } from "../../apps/web/js/installflow.js";
 
 const M = (stage, need = null, done = false) => ({ stage, need, done });
 
@@ -93,4 +93,20 @@ test("같은 장 자리에 다른 제품을 넣으면 다시 알린다", async (
   const seen = new Set([toldKey(a)]);
   assert.deepEqual(newTargets([a], seen), []);
   assert.deepEqual(newTargets([{ ...a, sku: "Z386GBB281" }], seen).map((x) => x.sku), ["Z386GBB281"]);
+});
+
+test("설비 경고: 줄마다 한 칸, 없으면 빈 문자열, 글자는 이스케이프", () => {
+  assert.equal(utilityWarnHtml(undefined), "");
+  const h = utilityWarnHtml(["근처에 표시된 콘센트가 없어요", "<b>"]);
+  assert.equal((h.match(/data-utility-warn/g) || []).length, 2);
+  assert.ok(h.includes("<span>&lt;b&gt;</span>"));
+});
+
+test("설비 경고 알림: 처음 한 번만, 문장이 바뀌면 다시", () => {
+  const pls = [{ placement_id: "pl_1", utility_warn: ["콘센트 없음"] }, { placement_id: "pl_2" }];
+  const first = newUtilityWarns(pls, { o_tub: ["급수·배수 없음"] }, new Set());
+  assert.deepEqual(first.map((r) => r.id), ["pl_1", "o_tub"]);
+  const seen = new Set(first.map((r) => r.key));
+  assert.equal(newUtilityWarns(pls, { o_tub: ["급수·배수 없음"] }, seen).length, 0);
+  assert.deepEqual(newUtilityWarns([{ placement_id: "pl_1", utility_warn: ["배수 없음"] }], {}, seen).map((r) => r.line), ["배수 없음"]);
 });

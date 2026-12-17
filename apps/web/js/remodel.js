@@ -48,7 +48,7 @@ import { MADE } from "./sceneready.js";
 import { guideHtml, guideState } from "./setupguide.js";
 import { readLength, fmtMm, cardSpot } from "./measure.js";
 import { mountSiteMeasure, siteBody, wallSpot } from "./sitemeasure.js";
-import { GUIDE_KO, canBuy, flowStepHtml, hauniMeasureText, measureGoal, newTargets, orderStepHtml, spreadTags, toldKey } from "./installflow.js";
+import { GUIDE_KO, canBuy, flowStepHtml, hauniMeasureText, measureGoal, newTargets, newUtilityWarns, orderStepHtml, spreadTags, toldKey, utilityWarnHtml } from "./installflow.js";
 import { DIM_EDGE_PX, dimChainSvg, openMeasureView, savedText } from "./measureview.js";
 import { copyOpening, clipSize, clipBody, clipLabel, openingInfo } from "./opclip.js";
 import { pullDistance, snapMove, sashDistance, movedSeg, moveRange, movedWalls, outward, setOutline, fitMove as fitMoveTo, slideOpening, newOpeningAt, openingSpan, lengthEnds, lengthMove, moveNote as sharedMoveNote, mergedText, WIN_STYLES, WIN_PRESETS, wallTopMm, presetMm, presetTitle } from "./wallmove.js";
@@ -4947,6 +4947,9 @@ export async function customer(pid) {
     pageOf("size")?.insertAdjacentHTML("afterbegin", dimsHtml(dimsBasis(x, null, null), cabExtras(x.cab)));
     // 장 안 가전의 설치 판정 단계 한 줄과 3D 잴 곳 (장 안쪽 폭·높이·깊이, installflow.js)
     if (app?.measure) for (const k of ["product", "size"]) pageOf(k)?.insertAdjacentHTML("afterbegin", flowStepHtml(app.measure, app.verdict));
+    // 설비 경고: 장 안 가전은 그 가전 것, 싱크대 장은 장 것 (근처에 표시한 콘센트·급수·배수가 없을 때)
+    const uw = [...(app?.utility_warn || []), ...(x.utility_warn || [])];
+    if (uw.length) (pageOf("product") || pageOf("size"))?.insertAdjacentHTML("afterbegin", utilityWarnHtml(uw));
     showGuide(app?.measure?.guide ? { guide: app.measure.guide } : null);
     if (app) pageOf("product")?.insertAdjacentHTML("afterbegin", dimsHtml(dimsBasis(app, product, viewer.drawnBox?.(app.placement_id))).replace("<b>검사 치수</b>", "<b>제품 검사 치수</b>"));
     pageOf("finish")?.insertAdjacentHTML("beforeend", addonPanelHtml({ cab: x.cab, catalog: cabAddons, view: addonView }));
@@ -5091,6 +5094,7 @@ export async function customer(pid) {
         ${paneTabs("고른 제품", itabs, itab)}
         <div class="insp-pane" ${paneAttr("fit", itab)}>
         ${flowStepHtml(x.measure, x.verdict)}
+        ${utilityWarnHtml(x.utility_warn)}
         ${altButtonHtml(x)}
         <div class="insp-benefit" id="inspBenefit"></div>
         ${project.scene_state.cooktops?.[x.placement_id] && x.verdict !== "no_fit" ? "" : fitCardHtml(x)}
@@ -5143,7 +5147,7 @@ export async function customer(pid) {
         <p class="insp-meta">${o.bbox_m.w.toFixed(2)} × ${o.bbox_m.d.toFixed(2)} m · 높이 ${o.bbox_m.h.toFixed(2)} m</p>
         <div class="tool-row">${gone ? "" : `<button class="small ghost" id="orl" title="왼쪽으로 45° (Shift+R)">⟲ 45°</button><button class="small ghost" id="orr" title="오른쪽으로 45° (R)">⟳ 45°</button>`}
           ${moved ? `<button class="small ghost" id="oreset" title="스캔한 자리·크기로">원래대로</button>` : ""}<span class="spacer"></span><button class="small danger" id="hide" title="Delete">${gone ? "되돌리기" : "치우기"}</button></div>
-        ${basis}<p class="hint-sm" title="크기는 '크기 조절'이나 끝 손잡이로 바꿔요. 바꾼 가구는 판정·동선에도 반영되고, 원래 ${builtin ? "도면" : "스캔"}은 그대로 남습니다.">끌거나 '이동'을 눌러 옮겨요</p>`;
+        ${basis}${utilityWarnHtml(project.scene_state.object_warn?.[o.object_id])}<p class="hint-sm" title="크기는 '크기 조절'이나 끝 손잡이로 바꿔요. 바꾼 가구는 판정·동선에도 반영되고, 원래 ${builtin ? "도면" : "스캔"}은 그대로 남습니다.">끌거나 '이동'을 눌러 옮겨요</p>`;
       box.querySelector("#hide").onclick = guard(async () => {
         viewer.cancelHold(); setHint();
         await put(`/api/projects/${pid}/objects/${o.object_id}/hidden`, { hidden: !gone });
@@ -5712,6 +5716,17 @@ export async function customer(pid) {
     const box = say("hb", `<p>${esc(text)} 3D에 표시한 폭·높이·깊이를 줄자로 재서 넣어 주시면 잰 치수로 최종 판정해 드려요.</p><button class="chip" data-measure-go="${esc(x.placement_id)}">잴 곳 보기</button>`);
     box.querySelector("[data-measure-go]").onclick = () => { if (studio.classList.contains("app")) openBot(false); focusMeasure(x.placement_id); };
     return text;
+  };
+  // ---- 설비 경고 (installflow.js): 놓거나 옮긴 것 근처에 표시한 콘센트·급수·배수가 없으면 한 번 알린다 ----
+  const checkUtility = () => {
+    const told = new Set(uiState(pid).utilityTold || []);
+    const fresh = newUtilityWarns(project.scene_state.placements, project.scene_state.object_warn, told);
+    if (!fresh.length) return;
+    fresh.forEach((r) => told.add(r.key));
+    saveUiState(pid, { utilityTold: [...told].slice(-80) });
+    const r = fresh[fresh.length - 1], pl = project.scene_state.placements.find((x) => x.placement_id === r.id);
+    const o = !pl && room?.objects.find((q) => q.object_id === r.id);
+    toast(`${pl ? nameOf(pl.sku) : o ? objName(o) || o.category : "놓은 것"}: ${r.line}`);
   };
   const checkMeasure = () => {
     const told = new Set(uiState(pid).measureTold || []);
@@ -6575,6 +6590,7 @@ export async function customer(pid) {
     scheduleSuggest();
     checkAddons();
     checkMeasure();
+    checkUtility();
     floorplanBox(document.getElementById("fpBox"), pid, project, () => refresh(true));
     document.getElementById("planFitBtn").hidden = !project.floorplan?.place;
     // 도면을 처음 붙인 집: 스캔 평면을 도면 위에 놓는 화면을 한 번 바로 연다 (찾은 자리 확인, 못 찾았으면 직접 놓기)

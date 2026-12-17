@@ -2704,6 +2704,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         self._model_review_placements(p)
         self._appliance_site_sync(room, p)
         self._measure_sync(room, p)
+        self._utility_sync(p, room)
 
     def pose_check(self, pid: str, sku: str, center_xz, yaw_rad: float = 0.0, snap: bool = True,
                    placement_id: str | None = None, size_m=None, base_m: float | None = None, slot: bool = True,

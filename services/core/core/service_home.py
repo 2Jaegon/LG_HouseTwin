@@ -92,7 +92,42 @@ class HomeMixin:
 
     def _home_store(self, p: dict, h: dict) -> dict:
         p["scene_state"]["home"] = h
+        self._utility_sync(p, self.get_room(p["project_id"]))  # 핀을 찍거나 옮기면 놓은 것의 설비 경고도 바로 다시
         return self._save_project(p)
+
+    # 물 쓰는 꾸미기 가구 (맞춤장 싱크대·싱크대 가구)는 싱크대 조건으로 본다
+    WATER_DECOR = {"decor:cab_sink": "sink", "decor:sink": "sink"}
+
+    def _utility_sync(self, p: dict, room=None) -> None:
+        """놓은 가전·싱크대, 옮긴 스캔 설비(욕조·변기·싱크대…)마다 근처에 표시한 설비가 없으면 경고 (recommender.utility.warn_lines).
+        배치는 placement.utility_warn, 스캔 가구는 scene_state.object_warn[id]. 경고가 없으면 키를 뺀다."""
+        pins = self._home(p)["pins"]
+        for x in p["scene_state"].get("placements") or []:
+            sku = x.get("sku") or ""
+            prod = {"sku": sku, "category": self.WATER_DECOR[sku]} if sku in self.WATER_DECOR else None
+            if prod is None and ":" not in sku and (c := self._catalog_or_none(sku)) is not None:
+                prod = {"sku": sku, "category": c.category, "name": c.name, "needs_drain": c.needs_drain}
+            lines = U.warn_lines(prod, {"placement_id": x["placement_id"], "center_xz": x["center_xz"],
+                                        "yaw_rad": x.get("yaw_rad") or 0.0, "size_m": x["size_m"]}, pins) \
+                if prod and x.get("size_m") else []
+            if lines:
+                x["utility_warn"] = lines
+            else:
+                x.pop("utility_warn", None)
+        moved = p["scene_state"].get("object_poses") or {}
+        table = U._table()["categories"]
+        warn = {}
+        for o in (room.objects if room is not None else []):
+            if o.object_id not in moved or o.category not in table or "water" not in table[o.category]["needs"]:
+                continue  # 옮긴 스캔 설비 중 물 쓰는 것만 (그대로 둔 기존 설비는 이미 연결돼 있다고 본다)
+            lines = U.warn_lines({"category": o.category}, {"center_xz": [o.position[0], o.position[2]], "yaw_rad": o.yaw_rad,
+                                                           "size_m": [o.bbox_m.w, o.bbox_m.h, o.bbox_m.d]}, pins)
+            if lines:
+                warn[o.object_id] = lines
+        if warn:
+            p["scene_state"]["object_warn"] = warn
+        else:
+            p["scene_state"].pop("object_warn", None)
 
     def home_template(self) -> dict:
         """집을 만들기 전에 띄우는 설문용 빈 답안과 질문 표. 답은 집이 생긴 뒤 put_home_profile로 넣는다."""
