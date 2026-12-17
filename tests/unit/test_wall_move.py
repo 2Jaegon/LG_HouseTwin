@@ -1,7 +1,7 @@
 """발코니 확장: 벽 하나를 수직으로 옮기면 닿은 벽이 늘고 줄고, 새시까지 밀면 합쳐진다 (worker/wall_edit.move_wall)."""
 import pytest
 
-from core.models import MeasuredDims, Opening, Room, ScannedDims, Wall
+from core.models import MeasuredDims, Opening, Room, RoomLabel, ScannedDims, Wall
 from worker.wall_edit import move_wall, moved_points, moved_ring, outward, set_wall_height
 
 
@@ -279,13 +279,50 @@ def test_short_move_still_closes_the_gap_next_to_a_same_line_wall():
 def test_door_on_the_wall_pushed_to_the_sash_moves_onto_the_sash_too():
     # 지예 (12-16): 확장하면 문·창이 사라진다. 주방-발코니 벽의 문 둘이 새시와 합칠 때 지워졌다 (발코니로 나가던 문은 없앤다던 규칙을 바꿈).
     # 문도 창처럼 새시 같은 자리로 간다. 새시의 그 자리에 원래 창·문이 있으면 그것이 남는다 (문이 바깥 창을 지우지 않는다)
+    # 지예 (12-17): 새시가 도면 바깥 테두리면 거기엔 현관 말고 문이 있을 수 없다. 그래서 여기는 테두리가 넉넉한 집으로 본다
     room = balcony(openings=[op("d1", "w3", 1.0), op("d2", "w3", 2.5, width=1.2), op("c1", "w7", 3.3, "window", 0.6, 2.0, 0.2)])
-    after, info = move_wall(room, "w3", 1.5)
+    after, info = move_wall(room, "w3", 1.5, outline=BIG)
     assert info["merged_into"] == "w7"
     got = {o.opening_id: o for o in after.openings}
     assert set(got) == {"d1", "d2", "c1"}
     assert (got["d1"].wall_id, got["d1"].offset_m) == ("w7", pytest.approx(2.1))  # w3 1.0~1.9 m (x 3.0~2.1)
     assert (got["d2"].wall_id, got["d2"].offset_m, got["d2"].width_m) == ("w7", pytest.approx(0.3), 1.2)
+
+
+def test_doors_that_end_up_on_the_outermost_wall_after_expanding_are_dropped_but_windows_stay():
+    # 지예 (12-17): 확장했을 때 도면 최외곽 벽에는 현관 말고 문이 있을 수 없으니 문은 없앤다 (창은 그대로 새시로)
+    room = balcony(openings=[op("d1", "w3", 1.0), op("v1", "w3", 2.5, "window", 1.0, 1.2, 0.9)])
+    after, info = move_wall(room, "w3", 1.5)
+    assert {o.opening_id for o in after.openings} == {"v1"}
+    assert after.openings[0].wall_id == "w7"
+    assert info["dropped_doors"] == ["d1"]
+
+
+def test_door_already_on_the_outer_wall_stays_when_the_plan_names_no_entrance():
+    # 현관 이름이 없으면(스캔만 한 집) 어느 문이 현관인지 모른다. 원래 바깥 벽에 있던 문은 현관일 수 있어 남긴다
+    room = balcony(openings=[op("d1", "w3", 1.0), op("d7", "w7", 3.0)])
+    after, info = move_wall(room, "w3", 1.5)
+    assert {o.opening_id for o in after.openings} == {"d7"} and info["dropped_doors"] == ["d1"]
+
+
+def test_expanding_short_of_the_outline_keeps_the_door():
+    room = balcony(openings=[op("d1", "w3", 1.0)])
+    after, info = move_wall(room, "w3", 1.0)
+    assert [o.opening_id for o in after.openings] == ["d1"] and info["dropped_doors"] == []
+
+
+def test_entrance_door_on_the_outer_wall_stays_when_a_wall_is_pushed_onto_it():
+    # 현관 칸 안쪽 벽을 현관문이 난 바깥 벽까지 밀어도 현관문은 남는다. 옮긴 벽에서 온 문은 없앤다
+    room = balcony(openings=[op("d1", "w3", 0.5), op("e1", "w7", 1.5)]).model_copy(
+        update={"labels": [RoomLabel(text="현관", at=(2.0, 3.8))]})
+    after, info = move_wall(room, "w3", 1.5)
+    assert {o.opening_id for o in after.openings} == {"e1"} and info["dropped_doors"] == ["d1"]
+
+
+def test_door_far_from_the_entrance_label_on_the_outer_wall_is_dropped():
+    room = balcony(openings=[op("d7", "w7", 3.0)]).model_copy(update={"labels": [RoomLabel(text="현관", at=(-6.0, 1.0))]})
+    after, info = move_wall(room, "w3", 1.5)
+    assert after.openings == [] and info["dropped_doors"] == ["d7"]
 
 
 def test_door_on_a_side_wall_where_the_moved_wall_now_ends_slides_along_instead_of_vanishing():

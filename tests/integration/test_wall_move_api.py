@@ -176,6 +176,42 @@ def test_window_merged_into_the_sash_is_kept_in_the_drawing_log(tmp_path, monkey
         main.app.dependency_overrides.clear()
 
 
+def test_door_dropped_on_the_outer_sash_is_not_written_back_into_the_drawing_log(tmp_path, monkeypatch):
+    # 지예 (12-17): 바깥 테두리에 온 문은 없앤다. 도면을 다시 맞춰도 돌아오지 않게 기록에도 안 남긴다
+    import sys
+    from pathlib import Path
+
+    from core.models import Opening, Room, ScannedDims, Wall
+    sys.path.insert(0, str(Path(__file__).parent))
+    from test_wall_check_api import _plan_home
+
+    monkeypatch.setenv("USE_BLENDER", "0")
+    svc = Service(storage=tmp_path)
+    main.app.dependency_overrides[main.get_service] = lambda: svc
+    from api import gate
+    gate.reset_plan_limits()
+    try:
+        client = TestClient(main.app)
+        pid = _plan_home(client)["project_id"]
+        W = lambda i, a, b: Wall(wall_id=i, start=a, end=b, thickness_m=0.2, scanned=ScannedDims(length_m=1.0, height_m=2.4))  # noqa: E731
+        svc._save_room(pid, Room(source="floorplan_image", walls=[
+            W("w1", (0, 0), (4, 0)), W("w2", (4, 0), (4, 3)), W("w3", (4, 3), (0, 3)), W("w4", (0, 3), (0, 0)),
+            W("w5", (0, 3), (0, 4.5)), W("w6", (4, 3), (4, 4.5)), W("w7", (0, 4.5), (4, 4.5))],
+            openings=[Opening(opening_id="v1", type="window", wall_id="w3", offset_m=1.0, width_m=1.5, height_m=1.2, sill_m=0.9),
+                      Opening(opening_id="d1", type="door", wall_id="w3", offset_m=2.8, width_m=0.9, height_m=2.1)]))
+        monkeypatch.setattr(svc, "wall_outline", lambda *_: [(0, 0), (4, 0), (4, 4.5), (0, 4.5)])  # 이 시험 집의 도면 테두리
+        r = client.post(f"/api/projects/{pid}/walls/w3/move", json={"distance_m": 1.5})
+        assert r.status_code == 200, r.text
+        assert r.json()["merged_into"] == "w7" and r.json()["dropped_doors"] == ["d1"]
+        v = next(o for o in client.get(f"/api/projects/{pid}/room").json()["openings"] if o["opening_id"] == "v1")
+        assert v["wall_id"] == "w7"
+        log = client.get(f"/api/projects/{pid}").json()["floorplan"]["wall_edits"]
+        assert any(kind == "window" and abs(a[1] - 4.5) < 0.01 and abs(b[1] - 4.5) < 0.01 for a, b, kind in log["doors"])
+        assert not any(kind == "door" for a, b, kind in log["doors"])
+    finally:
+        main.app.dependency_overrides.clear()
+
+
 @pytest.fixture
 def home(svc, pid):
     """우리 집 도면(tests/web/fixtures/house-plan.json)과 도면 방 이름으로 미리 만든 영역"""
@@ -212,3 +248,29 @@ def test_kitchen_expanded_to_the_sash_takes_the_balcony_name_and_zone_and_leaves
     assert c.post(f"/api/projects/{home}/walls/undo").status_code == 200
     assert {z["zone_id"]: z["polygon_m"] for z in svc.list_zones(home)} == before
     assert [(x["text"], x["at"]) for x in room(c, home)["labels"]] == labels
+
+
+def test_balcony_door_pushed_onto_the_outer_sash_goes_away_and_undo_brings_it_back(c, pid, svc):
+    # 지예 (12-17): 확장했을 때 도면 최외곽 벽에는 현관 말고 문이 있을 수 없다. 문은 없애고 창은 새시로
+    from core.models import Opening
+    r0 = balcony_room()
+    svc._save_room(pid, r0.model_copy(update={"openings": [
+        Opening(opening_id="d1", type="door", wall_id="w3", offset_m=1.0, width_m=0.9, height_m=2.1),
+        Opening(opening_id="v1", type="window", wall_id="w3", offset_m=2.5, width_m=1.0, height_m=1.2, sill_m=0.9)]}))
+    r = c.post(f"/api/projects/{pid}/walls/w3/move", json={"distance_m": 1.5})
+    assert r.status_code == 200, r.text
+    assert r.json()["dropped_doors"] == ["d1"]
+    assert {o["opening_id"]: o["wall_id"] for o in room(c, pid)["openings"]} == {"v1": "w7"}
+    assert c.post(f"/api/projects/{pid}/walls/undo").status_code == 200
+    assert {o["opening_id"] for o in room(c, pid)["openings"]} == {"d1", "v1"}
+
+
+def test_pasted_door_keeps_its_size_and_how_it_opens(c, pid, svc):
+    # 지예 (12-17): 창·문을 복사해 다른 벽에 똑같이 붙여넣기. 문 높이·여는 방식·경첩·여는 쪽까지 같게
+    svc._save_room(pid, balcony_room())
+    r = c.post(f"/api/projects/{pid}/walls/w1/openings", json={"type": "door", "width_m": 1.2, "height_m": 2.0, "offset_m": 1.0,
+                                                               "operation": "sliding", "hinge": "both", "swing": "left"})
+    assert r.status_code == 200, r.text
+    o = next(o for o in room(c, pid)["openings"] if o["opening_id"] == r.json()["opening_id"])
+    assert (o["wall_id"], o["offset_m"], o["width_m"], o["height_m"]) == ("w1", 1.0, 1.2, 2.0)
+    assert (o["operation"], o["hinge"], o["swing"]) == ("sliding", "both", "left")
