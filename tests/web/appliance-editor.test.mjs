@@ -264,3 +264,10 @@ test('cancellation restores scroll after the hidden parent panel becomes visible
     frames.splice(0).forEach(fn=>fn());assert.equal(x.mount.querySelector('.pfl').scrollTop,1855);
   }finally{x.editor.cancel();if(previous)globalThis.requestAnimationFrame=previous;else delete globalThis.requestAnimationFrame;}
 });
+
+test('빌트인 설계 판의 넣을 가전 고르기는 고르는 칸이 아니라 사진 목록이다', async () => {
+  const src = (await import('node:fs')).readFileSync(new URL('../../apps/web/js/wallrun.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(src, /<select id="reApp"/);
+  assert.doesNotMatch(src, /<select data-swap=/);
+  assert.match(src, /appListHtml\(/);
+});

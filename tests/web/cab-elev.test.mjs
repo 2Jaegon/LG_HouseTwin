@@ -63,3 +63,24 @@ test('끌어 놓은 장은 같은 높이에 있는 장과 겹치지 않게 가�
   assert.equal(dropAt([{ s0: 1000, s1: 1600, y0: 0, y1: 850 }], 1300, 800, 1450, 700, 4000), 900); // 높이가 안 겹치면 그대로
   assert.equal(dropAt(tall, 2050, 800, 1450, 700, 4000), 1958); // 30 mm 안 틈은 딱 붙인다
 });
+
+test('끌어 놓을 자리가 줄지어 막혀 있으면 가장 가까운 빈 자리로 간다', async () => {
+  const { dropAt } = await import('../../apps/web/js/cabelev.js');
+  const row = [{ s0: 1000, s1: 1958, y0: 0, y1: 2300 }, { s0: 1958, s1: 2758, y0: 1450, y1: 2150 }];
+  assert.equal(dropAt(row, 2358, 800, 1450, 700, 5000), 2758); // 이미 붙은 상부장 자리를 눌러도 그 옆으로
+  assert.equal(dropAt(row, 2358, 800, 0, 850, 5000), 1958);    // 바닥 장은 상부장과 높이가 안 겹쳐 그 자리에
+});
+
+test('그림에서 놓을 때는 붙는 거리를 넓게 줄 수 있다', async () => {
+  const { dropAt } = await import('../../apps/web/js/cabelev.js');
+  const tall = [{ s0: 2000, s1: 2958, y0: 0, y1: 2300 }];
+  assert.equal(dropAt(tall, 1300, 800, 1450, 700, 5000), 900);       // 100 mm 틈: 기본(30 mm)은 그대로
+  assert.equal(dropAt(tall, 1300, 800, 1450, 700, 5000, 300), 1200); // 300 mm 안이면 붙임
+});
+
+test('정면도에 새 장을 놓은 알림: 제품을 넣는 장에만 제품 탭 안내, 조사는 이름에 맞게', async () => {
+  const src = (await import('node:fs')).readFileSync(new URL('../../apps/web/js/remodel.js', import.meta.url), 'utf8');
+  const line = src.split('\n').find((l) => l.includes('놓았어요') && l.includes('sp.k'));
+  assert.match(line, /sp\.k\.host\?\.length/);
+  assert.match(line, /eul\(/);
+});
