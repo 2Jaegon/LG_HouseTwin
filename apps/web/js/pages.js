@@ -70,7 +70,7 @@ export async function selfScan() {
             <h2 id="upH">내 집 올리기</h2>
             <div class="slots">
               ${slotHtml("plan", ICON_PLAN, "도면", "", "치수가 적힌 평면도 이미지나 PDF", PLAN_ACCEPT)}
-              ${slotHtml("scan", ICON_SCAN, "스캔 파일", "", "RoomPlan으로 내보낸 USDZ", ".usdz,.usd,.usda,.usdc")}
+              ${slotHtml("scan", ICON_SCAN, "스캔 파일", "", "RoomPlan USDZ나 전용 앱 스캔 묶음(zip)", ".usdz,.usd,.usda,.usdc,.zip")}
             </div>
             <p class="slots-note" id="slotsNote">${SLOT_NOTE.none}</p>
             <div class="start-foot"><a class="quiet" href="#/r">스캔이 어렵다면 기사 방문 신청</a>
@@ -104,10 +104,10 @@ export async function selfScan() {
   // ---- 올리기: 스캔 파일(필수)과 도면(선택)을 칸을 나눠 받는다 ----
   const picked = { scan: null, plan: null };
   const go = document.getElementById("go");
-  const OK = { scan: /\.(usdz|usd|usda|usdc)$/i, plan: /\.(png|jpe?g|webp|pdf)$/i };
+  const OK = { scan: /\.(usdz|usd|usda|usdc|zip)$/i, plan: /\.(png|jpe?g|webp|pdf)$/i };
   const setSlot = async (kind, f) => {
     if (f && kind === "plan") f = (await planFile(f)) || f;
-    if (f && !OK[kind].test(f.name)) { toast(kind === "scan" ? "USDZ 파일을 올려 주세요" : "도면은 이미지나 PDF로 올려 주세요", true); return; }
+    if (f && !OK[kind].test(f.name)) { toast(kind === "scan" ? "USDZ 파일이나 스캔 묶음(zip)을 올려 주세요" : "도면은 이미지나 PDF로 올려 주세요", true); return; }
     picked[kind] = f || null;
     const el = document.querySelector(`[data-slot="${kind}"]`);
     el.classList.toggle("has", !!f);
@@ -754,7 +754,7 @@ export async function technicianHome() {
         <label for="by">스캔한 사람</label>
         <select id="by"><option value="technician">서비스센터 기사</option><option value="customer">고객 셀프 스캔 (L1)</option></select>
         <label>USDZ 파일</label>
-        <div class="drop" id="drop">파일을 끌어다 놓거나 <u>선택</u>하세요<input type="file" id="file" accept=".usdz,.usd,.usda,.usdc" hidden></div>
+        <div class="drop" id="drop">파일을 끌어다 놓거나 <u>선택</u>하세요<input type="file" id="file" accept=".usdz,.usd,.usda,.usdc,.zip" hidden></div>
         <label for="fp">도면 (선택) — 같이 올리면 스캔한 벽 길이를 도면 치수로 맞춥니다</label>
         <input type="file" id="fp" accept="${PLAN_ACCEPT}">
         <div class="row" style="margin-top:12px">
