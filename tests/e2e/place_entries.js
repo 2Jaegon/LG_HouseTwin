@@ -132,7 +132,7 @@ const ENTRIES = [
       await page.mouse.click(at[0], at[1]);
       await page.waitForTimeout(3500);
       check(`${who} 바닥을 누르면 놓인다`, (await state(page)).scene === n0 + 1, sku);
-      // 상판 제품(쿡탑)은 미리보기를 열고 상판을 누르라고 한다 (추천 자리로 가지 않는다)
+      // 상판 제품(쿡탑)도 따라오고 상판을 누르면 놓인다 (추천 자리로 가지 않는다)
       await reset(page);
       const before = calls.length;
       const has = await js(page, (s) => !!document.querySelector(`[data-design-add="${s}"]`), COOKTOP);
@@ -144,7 +144,8 @@ const ENTRIES = [
         await js(page, (s) => document.querySelector(`[data-cart-place="${s}"]`).click(), COOKTOP);
         await page.waitForTimeout(2500);
         const s = await state(page);
-        check(`${who} 쿡탑: 추천 자리를 찾지 않고 상판을 누르라고 한다`, s.draft?.sku === COOKTOP && !calls.slice(before).includes("auto-spot") && /설치면/.test(s.hint), s.hint);
+        // 12-17 지예: 화면 가운데에 미리 놓지 않고 마우스를 따라오다 상판을 누르면 놓인다
+        check(`${who} 쿡탑: 가운데에 미리 놓지 않고 따라온다`, s.draft?.sku === COOKTOP && !s.draft?.pose && !calls.slice(before).includes("auto-spot") && /따라와요/.test(s.hint), s.hint);
       }
     }
     if (phone) await ctx.close();
