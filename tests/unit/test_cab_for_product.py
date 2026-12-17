@@ -225,5 +225,38 @@ def test_cabinet_beside_lines_up_and_joins_one_set(env):
     assert dr["cab"]["outer_mm"]["d"] == fr["cab"]["outer_mm"]["d"]  # 붙인 장은 깊이(앞면)도 맞춘다 (지예 12-17)
     wall = c.post(f"/api/projects/{pid}/cabinets/{fid}/beside", json={"kind": "wall", "side": -1}).json()["placement"]
     assert wall["cab"]["outer_mm"]["d"] < fr["cab"]["outer_mm"]["d"]  # 상부장은 원래 얕은 장이라 깊이는 그대로, 뒷면만 맞춘다
+    under = c.post(f"/api/projects/{pid}/cabinets/{wall['placement_id']}/beside", json={"kind": "drawer", "side": 1}).json()
+    assert "placement" in under, under
+    under = under["placement"]
+    assert under["cab"]["outer_mm"]["d"] > wall["cab"]["outer_mm"]["d"]  # 상부장 옆에 붙인 바닥 장은 상부장 깊이를 따르지 않는다
     groups = c.get(f"/api/projects/{pid}").json()["scene_state"]["groups"]
-    assert len(groups) == 1 and set(groups[0]["ids"]) == {fid, tall["placement_id"], dr["placement_id"], wall["placement_id"]}
+    assert len(groups) == 1 and set(groups[0]["ids"]) == {fid, tall["placement_id"], dr["placement_id"], wall["placement_id"], under["placement_id"]}
+
+
+# 지예 12-17: 장 없이 벽에 붙여도 설치 여유만큼 띄운다. 값이 없는 모델은 같은 몸체·같은 종류 LG 모델 값을 빌려 자리만 잡는다
+def test_borrowed_clearance_fills_only_the_missing_sides():
+    from recommender.cabinet_fit import borrowed_clearances
+    got = borrowed_clearances([prod(x["sku"]) for x in ITEMS if x["category"] == "wash_tower"])
+    assert "WL2521EGNR" in got and got["WL2521EGNR"]["back"] > 0
+    known = next(x["sku"] for x in ITEMS if x["category"] == "wash_tower" and (x.get("clearance_mm") or {}).get("back"))
+    assert known not in got  # LG가 값을 낸 모델은 그대로
+
+
+@pytest.mark.parametrize("sku", ["WL2521EGNR", "S834MEE111", "Z323MEF"])  # 세탁류 50 mm · 값 없는 프리스탠딩 냉장고 · 값 없는 빌트인 김치
+def test_snapping_to_a_wall_leaves_the_placement_back_gap(env, sku):
+    import math
+    c, home, s = env
+    pid = home()
+    walls = c.get(f"/api/projects/{pid}/room").json()["walls"]
+    w = max(walls, key=lambda q: math.dist(q["start"], q["end"]))
+    mid = [(w["start"][i] + w["end"][i]) / 2 for i in (0, 1)]
+    allw = [v for q in walls for v in (q["start"], q["end"])]
+    cen = [sum(p[i] for p in allw) / len(allw) for i in (0, 1)]
+    at = [mid[i] + (cen[i] - mid[i]) * 0.15 for i in (0, 1)]  # 벽 가까이
+    pl = c.post(f"/api/projects/{pid}/placements", json={"sku": sku, "center_xz": at, "yaw_rad": 0.0}).json()["placement"]
+    item = next(x for x in c.get("/api/catalog", params={"q": sku}).json() if x["sku"] == sku)
+    gap = item["place_clearance_mm"]["back"]
+    assert gap > 0 and item["clearance_mm"]["back"] in (None, 0) or item["clearance_mm"]["back"] < gap  # 카탈로그 값은 그대로
+    ax = (w["end"][0] - w["start"][0], w["end"][1] - w["start"][1])
+    dist = abs((pl["center_xz"][0] - w["start"][0]) * ax[1] - (pl["center_xz"][1] - w["start"][1]) * ax[0]) / math.hypot(*ax)
+    assert dist - pl["size_m"][2] / 2 - (w.get("thickness_m") or 0.1) / 2 >= gap / 1000 - 1e-6

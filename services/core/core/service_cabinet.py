@@ -473,7 +473,7 @@ class CabinetMixin:
             raise self._invalid("맞춤장이 아니에요")
         hk = KINDS.get(host["cab"]["kind"], {})
         o = dict(zip("whd", KINDS[kind]["outer"]))
-        if not KINDS[kind].get("hang"):  # 바닥에 서는 장은 옆 장과 깊이(앞면)를 맞춘다. 상부장처럼 거는 장은 원래 깊이
+        if not KINDS[kind].get("hang") and not hk.get("hang"):  # 바닥에 서는 장끼리는 옆 장과 깊이(앞면)를 맞춘다. 상부장처럼 거는 장은 원래 깊이
             o["d"] = host["cab"]["outer_mm"]["d"]
         if KINDS[kind].get("band") == "tall" and hk.get("band") == "tall":
             o["h"] = host["cab"]["outer_mm"]["h"]
