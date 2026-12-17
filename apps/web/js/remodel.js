@@ -3283,15 +3283,18 @@ export async function customer(pid) {
       e.preventDefault();
       const kind = e.dataTransfer.getData("text/plain"), k = cabKind(kind);
       if (!k) return;
-      const [s, y] = toMm(e), o = k.outer_mm, half = o.w / 2;
-      const base = k.hang_mm ? liftTo(0, o.h, y - o.h / 2, wall.H) : null;
-      const sc = dropAt(items, s, o.w, base ?? 0, o.h, L) + half; // 같은 높이의 장과 겹치지 않게 가까운 쪽에 붙인다
+      const [s, y] = toMm(e), half = k.outer_mm.w / 2;
+      const base = k.hang_mm ? liftTo(0, k.outer_mm.h, y - k.outer_mm.h / 2, wall.H) : null;
+      const sc = dropAt(items, s, k.outer_mm.w, base ?? 0, k.outer_mm.h, L) + half; // 같은 높이의 장과 겹치지 않게 가까운 쪽에 붙인다
+      const s0 = sc - half, s1 = sc + half, touch = items.filter((q) => setIds.includes(q.id)).some((q) => s0 <= q.s1 + SNAP_MM && s1 >= q.s0 - SNAP_MM);
+      // 세트에 붙으면 깊이(앞면)는 고른 장을 따른다. 옆에 붙이기와 같은 규칙 (거는 장 옆 바닥 장만 제 깊이)
+      const sameD = touch && !(cabKind(x.cab.kind)?.hang_mm && !k.hang_mm), o = { ...k.outer_mm, ...(sameD ? { d: x.cab.outer_mm.d } : {}) };
       const back = (wall.w.thickness_m || 0.1) / 2 + o.d / 2000 + SNAP_MARGIN_M;
       const sOrigin = wall.ax.origin, c = [sOrigin[0] + wall.ax.r[0] * sc / 1000 + wall.ax.v[0] * back, sOrigin[1] + wall.ax.r[1] * sc / 1000 + wall.ax.v[1] * back];
       cabCall(async () => {
-        const r = await post(`/api/projects/${pid}/cabinets`, { kind, center_xz: c, yaw_rad: Math.atan2(wall.ax.v[1], wall.ax.v[0]), ...(base != null ? { base_mm: base } : {}), finish: x.cab.finish || undefined });
+        const r = await post(`/api/projects/${pid}/cabinets`, { kind, center_xz: c, yaw_rad: Math.atan2(wall.ax.v[1], wall.ax.v[0]), ...(base != null ? { base_mm: base } : {}),
+          ...(sameD ? { outer_mm: { d: o.d } } : {}), finish: x.cab.finish || undefined });
         remember({ kind: "remove", id: r.placement.placement_id });
-        const s0 = sc - half, s1 = sc + half, touch = items.filter((q) => setIds.includes(q.id)).some((q) => s0 <= q.s1 + SNAP_MM && s1 >= q.s0 - SNAP_MM);
         if (touch) await post(`/api/projects/${pid}/groups`, { ids: [...setIds, r.placement.placement_id] }); // 세트와 닿으면 그 세트에
         selPl = r.placement.placement_id;
         if (k.host) cabPage = "product";
