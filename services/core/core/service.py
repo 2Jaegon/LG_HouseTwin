@@ -387,7 +387,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
                 "room_json": str((d / "scan" / "room.json").relative_to(self.root)), "scanned_by": "customer"}
         self.db.put("project", pid, self._new_project(pid, name, scan, user))
         p = self.set_floorplan(pid, data, filename)  # 읽은 도면은 그대로 붙여 둔다 (도면·실측 창에서 다시 볼 수 있게)
-        self._sync_plan_builtin_objects(p, room)
+        self._sync_plan_builtin_objects(p, room, from_plan=True)
         self._save_project(p)
         (d / "plan" / "read.json").write_text(plan.model_dump_json(), encoding="utf-8")  # 도면 치수 대조에 쓴다
         stage("scene")
@@ -585,7 +585,31 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         else:
             ss.pop("hidden_plan_builtins", None)
 
-    def _sync_plan_builtin_objects(self, p: dict, room: Room) -> None:
+    @staticmethod
+    def _match_plan_builtin_sources(registry: dict, room: Room) -> dict:
+        """같은 이미지의 원래 도면 좌표에서만, 서로 유일한 30 mm 이내 재인식 오차를 연결한다."""
+        aliases, shapes = registry.setdefault("aliases", {}), registry.setdefault("shapes", {})
+        current = {}
+        for o in room.objects:
+            meta = getattr(o, "plan_builtin", None)
+            if meta is not None:
+                current[meta.source_id] = [o.position[0], o.position[2], o.bbox_m.w, o.bbox_m.d, o.yaw_rad]
+        occupied = {aliases[source] for source in current if source in aliases}
+
+        def near(a, b):
+            turn = (a[4] - b[4] + math.pi) % (2 * math.pi) - math.pi
+            return all(abs(x - y) <= 0.030001 for x, y in zip(a[:4], b[:4])) and abs(turn) <= math.radians(3)
+
+        choices = {source: [known for known, shape in shapes.items() if known not in occupied and near(at, shape)]
+                   for source, at in current.items() if source not in aliases}
+        for source, candidates in choices.items():
+            unique = len(candidates) == 1 and sum(candidates[0] in ids for ids in choices.values()) == 1
+            aliases[source] = candidates[0] if unique else source
+        for source, at in current.items():
+            shapes.setdefault(aliases[source], at)  # 최초 근거를 고정: 재처리마다 조금씩 다른 장으로 이동하지 않는다
+        return aliases
+
+    def _sync_plan_builtin_objects(self, p: dict, room: Room, *, from_plan: bool = False, source_room: Room | None = None) -> None:
         """신규 생성/명시적 도면 재처리에서만 가구 ID를 연결한다. 원본 room과 일반 가구는 그대로 둔다.
 
         저장본은 floorplan을 되돌리지 않는다. 그래서 과거 cl1의 숨김 표시를 새 도면의 cl1에
@@ -598,12 +622,21 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         if not old and not builtins:
             return
         self._capture_plan_builtin_hidden(p)
-        fp = p.get("floorplan") or {}
-        scope = fp.get("source_id")
+        fp, scan = p.get("floorplan") or {}, p.get("scan") or {}
+        scope = fp.get("source_id") if from_plan else scan.get("plan_builtin_source_id") or fp.get("source_id")
         if not scope and builtins and fp.get("file"):
             scope = hashlib.sha256((self.root / fp["file"]).read_bytes()).hexdigest()
             fp["source_id"] = scope
-        mapped = {oid: f"{scope}:{meta.source_id}" for oid, meta in builtins} if scope else {}
+        aliases = {}
+        if scope and builtins:
+            if from_plan:
+                scan = p.setdefault("scan", {})
+                scan["plan_builtin_source_id"] = scope
+                registry = scan.setdefault("plan_builtin_sources", {}).setdefault(scope, {})
+                aliases = self._match_plan_builtin_sources(registry, source_room or room)
+            else:
+                aliases = ((scan.get("plan_builtin_sources") or {}).get(scope) or {}).get("aliases") or {}
+        mapped = {oid: f"{scope}:{aliases.get(meta.source_id, meta.source_id)}" for oid, meta in builtins} if scope else {}
         hidden = [oid for oid in ss.get("hidden_objects") or [] if oid not in old]
         deleted = set(ss.get("hidden_plan_builtins") or [])
         hidden.extend(oid for oid, source in mapped.items() if source in deleted and oid not in hidden)
@@ -1142,7 +1175,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         p["floorplan"] = {**fp, "place": pl.as_dict(), "note": None, "diffs": diffs,
                           "objects": [o.object_id for o in plan_objects], "calibrated": calibrated, "gaps": GAPS_RULE,
                           "applied": {"walls": fixed, "openings": changed, "added": added, "by": by, "size": size, "at": now()}}
-        self._sync_plan_builtin_objects(p, room)
+        self._sync_plan_builtin_objects(p, room, from_plan=True, source_room=plan)
         self._rejudge_all(self.get_room(pid), p)
         self._save_project(p)
         self._rebuild(pid)
