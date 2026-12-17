@@ -1322,9 +1322,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 100,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -1334,7 +1334,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 595 x 1,488 x 585: 제품 페이지 스펙 표",
-        "121병, 2존(상/하)"
+        "121병, 2존(상/하)",
+        "설치 기준 재확인(2026-12-16): https://gscs-b2c.lge.com/open/downloadFile?fileId=wm0VqoOms6F1Fd1nZEBQ / 공식 모델별 설명서 연결, 19,21,23쪽"
       ],
       "options": {
         "doors": "1도어",
@@ -1381,9 +1382,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 100,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -1393,7 +1394,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 595 x 1,488 x 585: 제품 페이지 스펙 표",
-        "121병, 2존(상/하), 다중 글라스 도어"
+        "121병, 2존(상/하), 다중 글라스 도어",
+        "설치 기준 재확인(2026-12-16): https://gscs-b2c.lge.com/open/downloadFile?fileId=wm0VqoOms6F1Fd1nZEBQ / 공식 모델별 설명서 연결, 19,21,23쪽"
       ],
       "options": {
         "doors": "1도어",
@@ -1499,9 +1501,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 100,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -1511,7 +1513,9 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 282 x 497 x 534: 제품 페이지 스펙 표",
-        "8병, 싱글존"
+        "8병, 싱글존",
+        "설치 기준 재확인(2026-12-16): https://gscs-b2c.lge.com/open/downloadFile?fileId=18Xkpq8KgLZ281M3cffTw / 18쪽 제품 설치하기; exactSKU 매뉴얼API 연결",
+        "설치 기준 재확인(2026-12-16): https://gscs-b2c.lge.com/open/downloadFile?fileId=18Xkpq8KgLZ281M3cffTw / 공식 모델별 설명서 연결, 18,21,22쪽"
       ],
       "options": {
         "doors": "1도어",
@@ -1569,7 +1573,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 527 x 394 x 480: 제품 페이지 스펙 표",
-        "상하도어. 설치환경: 윗면 20cm 이상, 측면/뒷면 벽과 10cm 이상, 바닥에서 85cm 이상"
+        "상하도어. 설치환경: 윗면 20cm 이상, 측면/뒷면 벽과 10cm 이상, 바닥에서 85cm 이상",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/product/microwaves-and-ovens/mlj32ers / 크기/무게 > 설치환경"
       ],
       "options": {
         "kind": "광파오븐",
@@ -1627,7 +1632,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 540 x 325 x 523: 제품 페이지 스펙 표",
-        "슬림형, 상하도어. 설치환경: 윗면 20cm 이상, 측면/뒷면 벽과 10cm 이상, 바닥에서 85cm 이상"
+        "슬림형, 상하도어. 설치환경: 윗면 20cm 이상, 측면/뒷면 벽과 10cm 이상, 바닥에서 85cm 이상",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/product/microwaves-and-ovens/mlj39er / 크기/무게 > 설치환경"
       ],
       "options": {
         "kind": "광파오븐",
@@ -1685,7 +1691,8 @@
       },
       "spec_notes": [
         "크기 (WxHxD) 476 x 272 x 369: 제품 페이지 스펙 표",
-        "슬림형, 좌우도어. 설치환경: 윗면 20cm 이상, 측면/뒷면 벽과 10cm 이상"
+        "슬림형, 좌우도어. 설치환경: 윗면 20cm 이상, 측면/뒷면 벽과 10cm 이상",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/product/microwaves-and-ovens/mw23fdi / 크기/무게 > 설치환경"
       ],
       "options": {
         "kind": "전자레인지",
@@ -2150,8 +2157,10 @@
       },
       "clearance_mm": {
         "side": null,
-        "top": null,
-        "back": null
+        "top": 25,
+        "back": 50,
+        "left": 30,
+        "right": 40
       },
       "door_swing_mm": 570.0,
       "cutout_mm": {
@@ -2162,7 +2171,8 @@
       "spec_notes": [
         "크기 (WxHxD) 600 x 1,965 x 620: 제품 페이지 스펙 표",
         "우측 열림, 도어 열림 시 깊이 1,190",
-        "문 열림 깊이 570: 스펙 표 '도어 열림 시 크기' 600 x 1,965 x 1,190 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 570: 스펙 표 '도어 열림 시 크기' 600 x 1,965 x 1,190 의 깊이에서 제품 깊이를 뺀 값",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/story/setup-guide/styler-installation-guide / SC5 NEW / ALL NEW 적용모델"
       ],
       "options": {
         "kind": "스타일러",
@@ -2186,7 +2196,11 @@
       "energy_parts": {},
       "energy_checked_at": "2026-11-25",
       "model_3d": null,
-      "demo_only": false
+      "demo_only": false,
+      "install_mm": {
+        "open_width": 804,
+        "open_depth": 1190
+      }
     },
     {
       "sku": "SC5MBR80S",
@@ -2209,8 +2223,10 @@
       },
       "clearance_mm": {
         "side": null,
-        "top": null,
-        "back": null
+        "top": 25,
+        "back": 50,
+        "left": 30,
+        "right": 40
       },
       "door_swing_mm": 570.0,
       "cutout_mm": {
@@ -2221,7 +2237,8 @@
       "spec_notes": [
         "크기 (WxHxD) 600 x 1,965 x 620: 제품 페이지 스펙 표",
         "우측 열림, 도어 열림 시 깊이 1,190",
-        "문 열림 깊이 570: 스펙 표 '도어 열림 시 크기' 600 x 1,965 x 1,190 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 570: 스펙 표 '도어 열림 시 크기' 600 x 1,965 x 1,190 의 깊이에서 제품 깊이를 뺀 값",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/story/setup-guide/styler-installation-guide / SC5 NEW / ALL NEW 적용모델"
       ],
       "options": {
         "kind": "스타일러",
@@ -2245,7 +2262,11 @@
       "energy_parts": {},
       "energy_checked_at": "2026-11-25",
       "model_3d": null,
-      "demo_only": false
+      "demo_only": false,
+      "install_mm": {
+        "open_width": 804,
+        "open_depth": 1190
+      }
     },
     {
       "sku": "SC5MSR82A",
@@ -2268,8 +2289,10 @@
       },
       "clearance_mm": {
         "side": null,
-        "top": null,
-        "back": null
+        "top": 25,
+        "back": 50,
+        "left": 30,
+        "right": 40
       },
       "door_swing_mm": 570.0,
       "cutout_mm": {
@@ -2280,7 +2303,8 @@
       "spec_notes": [
         "크기 (WxHxD) 600 x 1,965 x 620: 제품 페이지 스펙 표",
         "우측 열림, 도어 열림 시 깊이 1,190",
-        "문 열림 깊이 570: 스펙 표 '도어 열림 시 크기' 600 x 1,965 x 1,190 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 570: 스펙 표 '도어 열림 시 크기' 600 x 1,965 x 1,190 의 깊이에서 제품 깊이를 뺀 값",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/story/setup-guide/styler-installation-guide / SC5 NEW / ALL NEW 적용모델"
       ],
       "options": {
         "kind": "스타일러",
@@ -2304,7 +2328,11 @@
       "energy_parts": {},
       "energy_checked_at": "2026-11-25",
       "model_3d": null,
-      "demo_only": false
+      "demo_only": false,
+      "install_mm": {
+        "open_width": 804,
+        "open_depth": 1190
+      }
     },
     {
       "sku": "SS4RHS60E",
@@ -2325,9 +2353,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 50,
+        "top": 200,
+        "back": 50
       },
       "door_swing_mm": 360.0,
       "cutout_mm": {
@@ -2338,7 +2366,8 @@
       "spec_notes": [
         "크기 (WxHxD) 380 x 1,008 x 390: 제품 페이지 스펙 표",
         "최대 4켤레, 우측 열림, 도어 열림 시 깊이 750",
-        "문 열림 깊이 360: 스펙 표 '도어 열림 시 크기' 380 x 1,008 x 750 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 360: 스펙 표 '도어 열림 시 크기' 380 x 1,008 x 750 의 깊이에서 제품 깊이를 뺀 값",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/support/solutions-20153070574759 / 적용모델 SS4R*S60E"
       ],
       "options": {
         "kind": "슈케어",
@@ -2383,9 +2412,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 50,
+        "top": 200,
+        "back": 50
       },
       "door_swing_mm": 360.0,
       "cutout_mm": {
@@ -2396,7 +2425,8 @@
       "spec_notes": [
         "크기 (WxHxD) 380 x 1,008 x 390: 제품 페이지 스펙 표",
         "최대 4켤레, 우측 열림, 도어 열림 시 깊이 750",
-        "문 열림 깊이 360: 스펙 표 '도어 열림 시 크기' 380 x 1,008 x 750 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 360: 스펙 표 '도어 열림 시 크기' 380 x 1,008 x 750 의 깊이에서 제품 깊이를 뺀 값",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/support/solutions-20153070574759 / 적용모델 SS4R*S60E"
       ],
       "options": {
         "kind": "슈케어",
@@ -28006,8 +28036,10 @@
       },
       "clearance_mm": {
         "side": null,
-        "top": null,
-        "back": null
+        "top": 25,
+        "back": 50,
+        "left": 30,
+        "right": 40
       },
       "door_swing_mm": 570.0,
       "cutout_mm": {
@@ -28019,7 +28051,8 @@
         "크기 (WxHxD) 600 x 1,965 x 620: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
         "구분: 스타일러",
-        "문 열림 깊이 570: 스펙 표 '도어 열림 시 크기' 600 x 1,965 x 1,190 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 570: 스펙 표 '도어 열림 시 크기' 600 x 1,965 x 1,190 의 깊이에서 제품 깊이를 뺀 값",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/story/setup-guide/styler-installation-guide / SC5 NEW / ALL NEW 적용모델"
       ],
       "options": {
         "kind": "스타일러",
@@ -28043,7 +28076,11 @@
       "energy_parts": {},
       "energy_checked_at": "2026-11-25",
       "model_3d": null,
-      "demo_only": false
+      "demo_only": false,
+      "install_mm": {
+        "open_width": 804,
+        "open_depth": 1190
+      }
     },
     {
       "sku": "SC5MBR42CS",
@@ -28126,8 +28163,10 @@
       },
       "clearance_mm": {
         "side": null,
-        "top": null,
-        "back": null
+        "top": 25,
+        "back": 50,
+        "left": 30,
+        "right": 40
       },
       "door_swing_mm": 570.0,
       "cutout_mm": {
@@ -28139,7 +28178,8 @@
         "크기 (WxHxD) 600 x 1,965 x 620: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
         "구분: 스타일러",
-        "문 열림 깊이 570: 스펙 표 '도어 열림 시 크기' 600 x 1,965 x 1,190 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 570: 스펙 표 '도어 열림 시 크기' 600 x 1,965 x 1,190 의 깊이에서 제품 깊이를 뺀 값",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/story/setup-guide/styler-installation-guide / SC5 NEW / ALL NEW 적용모델"
       ],
       "options": {
         "kind": "스타일러",
@@ -28163,7 +28203,11 @@
       "energy_parts": {},
       "energy_checked_at": "2026-11-25",
       "model_3d": null,
-      "demo_only": false
+      "demo_only": false,
+      "install_mm": {
+        "open_width": 804,
+        "open_depth": 1190
+      }
     },
     {
       "sku": "SC5MBR52S",
@@ -28306,8 +28350,10 @@
       },
       "clearance_mm": {
         "side": null,
-        "top": null,
-        "back": null
+        "top": 25,
+        "back": 50,
+        "left": 30,
+        "right": 40
       },
       "door_swing_mm": 570.0,
       "cutout_mm": {
@@ -28319,7 +28365,8 @@
         "크기 (WxHxD) 600 x 1,965 x 620: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
         "구분: 스타일러",
-        "문 열림 깊이 570: 스펙 표 '도어 열림 시 크기' 600 x 1,965 x 1,190 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 570: 스펙 표 '도어 열림 시 크기' 600 x 1,965 x 1,190 의 깊이에서 제품 깊이를 뺀 값",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/story/setup-guide/styler-installation-guide / SC5 NEW / ALL NEW 적용모델"
       ],
       "options": {
         "kind": "스타일러",
@@ -28343,7 +28390,11 @@
       "energy_parts": {},
       "energy_checked_at": "2026-11-25",
       "model_3d": null,
-      "demo_only": false
+      "demo_only": false,
+      "install_mm": {
+        "open_width": 804,
+        "open_depth": 1190
+      }
     },
     {
       "sku": "SC5MFR60S",
@@ -28366,8 +28417,10 @@
       },
       "clearance_mm": {
         "side": null,
-        "top": null,
-        "back": null
+        "top": 25,
+        "back": 50,
+        "left": 30,
+        "right": 40
       },
       "door_swing_mm": 570.0,
       "cutout_mm": {
@@ -28379,7 +28432,8 @@
         "크기 (WxHxD) 600 x 1,965 x 620: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
         "구분: 스타일러",
-        "문 열림 깊이 570: 스펙 표 '도어 열림 시 크기' 600 x 1,965 x 1,190 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 570: 스펙 표 '도어 열림 시 크기' 600 x 1,965 x 1,190 의 깊이에서 제품 깊이를 뺀 값",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/story/setup-guide/styler-installation-guide / SC5 NEW / ALL NEW 적용모델"
       ],
       "options": {
         "kind": "스타일러",
@@ -28403,7 +28457,11 @@
       "energy_parts": {},
       "energy_checked_at": "2026-11-25",
       "model_3d": null,
-      "demo_only": false
+      "demo_only": false,
+      "install_mm": {
+        "open_width": 804,
+        "open_depth": 1190
+      }
     },
     {
       "sku": "SC5MHR60S",
@@ -28426,8 +28484,10 @@
       },
       "clearance_mm": {
         "side": null,
-        "top": null,
-        "back": null
+        "top": 25,
+        "back": 50,
+        "left": 30,
+        "right": 40
       },
       "door_swing_mm": 570.0,
       "cutout_mm": {
@@ -28439,7 +28499,8 @@
         "크기 (WxHxD) 600 x 1,965 x 620: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
         "구분: 스타일러",
-        "문 열림 깊이 570: 스펙 표 '도어 열림 시 크기' 600 x 1,965 x 1,190 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 570: 스펙 표 '도어 열림 시 크기' 600 x 1,965 x 1,190 의 깊이에서 제품 깊이를 뺀 값",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/story/setup-guide/styler-installation-guide / SC5 NEW / ALL NEW 적용모델"
       ],
       "options": {
         "kind": "스타일러",
@@ -28463,7 +28524,11 @@
       "energy_parts": {},
       "energy_checked_at": "2026-11-25",
       "model_3d": null,
-      "demo_only": false
+      "demo_only": false,
+      "install_mm": {
+        "open_width": 804,
+        "open_depth": 1190
+      }
     },
     {
       "sku": "SC5GMR60S",
@@ -28486,8 +28551,10 @@
       },
       "clearance_mm": {
         "side": null,
-        "top": null,
-        "back": null
+        "top": 25,
+        "back": 50,
+        "left": 30,
+        "right": 40
       },
       "door_swing_mm": 570.0,
       "cutout_mm": {
@@ -28499,7 +28566,8 @@
         "크기 (WxHxD) 600 x 1,965 x 620: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
         "구분: 스타일러",
-        "문 열림 깊이 570: 스펙 표 '도어 열림 시 크기' 600 x 1,965 x 1,190 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 570: 스펙 표 '도어 열림 시 크기' 600 x 1,965 x 1,190 의 깊이에서 제품 깊이를 뺀 값",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/story/setup-guide/styler-installation-guide / SC5 NEW / ALL NEW 적용모델"
       ],
       "options": {
         "kind": "스타일러",
@@ -28523,7 +28591,11 @@
       "energy_parts": {},
       "energy_checked_at": "2026-11-25",
       "model_3d": null,
-      "demo_only": false
+      "demo_only": false,
+      "install_mm": {
+        "open_width": 804,
+        "open_depth": 1190
+      }
     },
     {
       "sku": "SC5GMR5ES",
@@ -28606,8 +28678,10 @@
       },
       "clearance_mm": {
         "side": null,
-        "top": null,
-        "back": null
+        "top": 25,
+        "back": 50,
+        "left": 30,
+        "right": 40
       },
       "door_swing_mm": 570.0,
       "cutout_mm": {
@@ -28619,7 +28693,8 @@
         "크기 (WxHxD) 600 x 1,965 x 620: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
         "구분: 스타일러",
-        "문 열림 깊이 570: 스펙 표 '도어 열림 시 크기' 600 x 1,965 x 1,190 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 570: 스펙 표 '도어 열림 시 크기' 600 x 1,965 x 1,190 의 깊이에서 제품 깊이를 뺀 값",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/story/setup-guide/styler-installation-guide / SC5 NEW / ALL NEW 적용모델"
       ],
       "options": {
         "kind": "스타일러",
@@ -28643,7 +28718,11 @@
       "energy_parts": {},
       "energy_checked_at": "2026-11-25",
       "model_3d": null,
-      "demo_only": false
+      "demo_only": false,
+      "install_mm": {
+        "open_width": 804,
+        "open_depth": 1190
+      }
     },
     {
       "sku": "SC5MBR42S",
@@ -28666,8 +28745,10 @@
       },
       "clearance_mm": {
         "side": null,
-        "top": null,
-        "back": null
+        "top": 25,
+        "back": 50,
+        "left": 30,
+        "right": 40
       },
       "door_swing_mm": 570.0,
       "cutout_mm": {
@@ -28679,7 +28760,8 @@
         "크기 (WxHxD) 600 x 1,965 x 620: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
         "구분: 스타일러",
-        "문 열림 깊이 570: 스펙 표 '도어 열림 시 크기' 600 x 1,965 x 1,190 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 570: 스펙 표 '도어 열림 시 크기' 600 x 1,965 x 1,190 의 깊이에서 제품 깊이를 뺀 값",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/story/setup-guide/styler-installation-guide / SC5 NEW / ALL NEW 적용모델"
       ],
       "options": {
         "kind": "스타일러",
@@ -28703,7 +28785,11 @@
       "energy_parts": {},
       "energy_checked_at": "2026-11-25",
       "model_3d": null,
-      "demo_only": false
+      "demo_only": false,
+      "install_mm": {
+        "open_width": 804,
+        "open_depth": 1190
+      }
     },
     {
       "sku": "SC5MBR4ES",
@@ -28726,8 +28812,10 @@
       },
       "clearance_mm": {
         "side": null,
-        "top": null,
-        "back": null
+        "top": 25,
+        "back": 50,
+        "left": 30,
+        "right": 40
       },
       "door_swing_mm": 570.0,
       "cutout_mm": {
@@ -28739,7 +28827,8 @@
         "크기 (WxHxD) 600 x 1,965 x 620: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
         "구분: 스타일러",
-        "문 열림 깊이 570: 스펙 표 '도어 열림 시 크기' 600 x 1,965 x 1,190 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 570: 스펙 표 '도어 열림 시 크기' 600 x 1,965 x 1,190 의 깊이에서 제품 깊이를 뺀 값",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/story/setup-guide/styler-installation-guide / SC5 NEW / ALL NEW 적용모델"
       ],
       "options": {
         "kind": "스타일러",
@@ -28763,7 +28852,11 @@
       "energy_parts": {},
       "energy_checked_at": "2026-11-25",
       "model_3d": null,
-      "demo_only": false
+      "demo_only": false,
+      "install_mm": {
+        "open_width": 804,
+        "open_depth": 1190
+      }
     },
     {
       "sku": "SC5MSR42CS",
@@ -28786,8 +28879,10 @@
       },
       "clearance_mm": {
         "side": null,
-        "top": null,
-        "back": null
+        "top": 25,
+        "back": 50,
+        "left": 30,
+        "right": 40
       },
       "door_swing_mm": 570.0,
       "cutout_mm": {
@@ -28799,7 +28894,8 @@
         "크기 (WxHxD) 600 x 1,965 x 620: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
         "구분: 스타일러",
-        "문 열림 깊이 570: 스펙 표 '도어 열림 시 크기' 600 x 1,965 x 1,190 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 570: 스펙 표 '도어 열림 시 크기' 600 x 1,965 x 1,190 의 깊이에서 제품 깊이를 뺀 값",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/story/setup-guide/styler-installation-guide / SC5 NEW / ALL NEW 적용모델"
       ],
       "options": {
         "kind": "스타일러",
@@ -28823,7 +28919,11 @@
       "energy_parts": {},
       "energy_checked_at": "2026-11-25",
       "model_3d": null,
-      "demo_only": false
+      "demo_only": false,
+      "install_mm": {
+        "open_width": 804,
+        "open_depth": 1190
+      }
     },
     {
       "sku": "SC5GMR4ES",
@@ -28846,8 +28946,10 @@
       },
       "clearance_mm": {
         "side": null,
-        "top": null,
-        "back": null
+        "top": 25,
+        "back": 50,
+        "left": 30,
+        "right": 40
       },
       "door_swing_mm": 570.0,
       "cutout_mm": {
@@ -28859,7 +28961,8 @@
         "크기 (WxHxD) 600 x 1,965 x 620: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
         "구분: 스타일러",
-        "문 열림 깊이 570: 스펙 표 '도어 열림 시 크기' 600 x 1,965 x 1,190 의 깊이에서 제품 깊이를 뺀 값"
+        "문 열림 깊이 570: 스펙 표 '도어 열림 시 크기' 600 x 1,965 x 1,190 의 깊이에서 제품 깊이를 뺀 값",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/story/setup-guide/styler-installation-guide / SC5 NEW / ALL NEW 적용모델"
       ],
       "options": {
         "kind": "스타일러",
@@ -28883,7 +28986,11 @@
       "energy_parts": {},
       "energy_checked_at": "2026-11-25",
       "model_3d": null,
-      "demo_only": false
+      "demo_only": false,
+      "install_mm": {
+        "open_width": 804,
+        "open_depth": 1190
+      }
     },
     {
       "sku": "SC5MER42S",
@@ -64446,7 +64553,8 @@
         "크기 (WxHxD) 540 x 325 x 523: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
         "구분: 광파오븐",
-        "광파오븐 설치환경: 윗면 20cm·측면/뒷면 10cm 이상, 바닥에서 85cm 이상: 제품 페이지 https://www.lge.co.kr/microwaves-and-ovens/mlj39pr (2026-12-09 확인)"
+        "광파오븐 설치환경: 윗면 20cm·측면/뒷면 10cm 이상, 바닥에서 85cm 이상: 제품 페이지 https://www.lge.co.kr/microwaves-and-ovens/mlj39pr (2026-12-09 확인)",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/product/microwaves-and-ovens/mlj39pr / 크기/무게 > 설치환경"
       ],
       "options": {
         "kind": "광파오븐",
@@ -64506,7 +64614,8 @@
         "크기 (WxHxD) 540 x 325 x 523: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
         "구분: 광파오븐",
-        "광파오븐 설치환경: 윗면 20cm·측면/뒷면 10cm 이상, 바닥에서 85cm 이상: 제품 페이지 https://www.lge.co.kr/microwaves-and-ovens/mlj39kr (2026-12-09 확인)"
+        "광파오븐 설치환경: 윗면 20cm·측면/뒷면 10cm 이상, 바닥에서 85cm 이상: 제품 페이지 https://www.lge.co.kr/microwaves-and-ovens/mlj39kr (2026-12-09 확인)",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/product/microwaves-and-ovens/mlj39kr / 크기/무게 > 설치환경"
       ],
       "options": {
         "kind": "광파오븐",
@@ -64566,7 +64675,8 @@
         "크기 (WxHxD) 540 x 325 x 523: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
         "구분: 광파오븐",
-        "광파오븐 설치환경: 윗면 20cm·측면/뒷면 10cm 이상, 바닥에서 85cm 이상: 제품 페이지 https://www.lge.co.kr/microwaves-and-ovens/mlj39ewo (2026-12-09 확인)"
+        "광파오븐 설치환경: 윗면 20cm·측면/뒷면 10cm 이상, 바닥에서 85cm 이상: 제품 페이지 https://www.lge.co.kr/microwaves-and-ovens/mlj39ewo (2026-12-09 확인)",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/product/microwaves-and-ovens/mlj39ewo / 크기/무게 > 설치환경"
       ],
       "options": {
         "kind": "광파오븐",
@@ -64626,7 +64736,8 @@
         "크기 (WxHxD) 540 x 325 x 523: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
         "구분: 광파오븐",
-        "광파오븐 설치환경: 윗면 20cm·측면/뒷면 10cm 이상, 바닥에서 85cm 이상: 제품 페이지 https://www.lge.co.kr/microwaves-and-ovens/mlj39ww (2026-12-09 확인)"
+        "광파오븐 설치환경: 윗면 20cm·측면/뒷면 10cm 이상, 바닥에서 85cm 이상: 제품 페이지 https://www.lge.co.kr/microwaves-and-ovens/mlj39ww (2026-12-09 확인)",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/product/microwaves-and-ovens/mlj39ww / 크기/무게 > 설치환경"
       ],
       "options": {
         "kind": "광파오븐",
@@ -64686,7 +64797,8 @@
         "크기 (WxHxD) 540 x 325 x 523: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
         "구분: 광파오븐",
-        "광파오븐 설치환경: 윗면 20cm·측면/뒷면 10cm 이상, 바닥에서 85cm 이상: 제품 페이지 https://www.lge.co.kr/microwaves-and-ovens/mlj39ew (2026-12-09 확인)"
+        "광파오븐 설치환경: 윗면 20cm·측면/뒷면 10cm 이상, 바닥에서 85cm 이상: 제품 페이지 https://www.lge.co.kr/microwaves-and-ovens/mlj39ew (2026-12-09 확인)",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/product/microwaves-and-ovens/mlj39ew / 크기/무게 > 설치환경"
       ],
       "options": {
         "kind": "광파오븐",
@@ -64746,7 +64858,8 @@
         "크기 (WxHxD) 540 x 325 x 523: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
         "구분: 광파오븐",
-        "광파오븐 설치환경: 윗면 20cm·측면/뒷면 10cm 이상, 바닥에서 85cm 이상: 제품 페이지 https://www.lge.co.kr/microwaves-and-ovens/mlj39hw (2026-12-09 확인)"
+        "광파오븐 설치환경: 윗면 20cm·측면/뒷면 10cm 이상, 바닥에서 85cm 이상: 제품 페이지 https://www.lge.co.kr/microwaves-and-ovens/mlj39hw (2026-12-09 확인)",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/product/microwaves-and-ovens/mlj39hw / 크기/무게 > 설치환경"
       ],
       "options": {
         "kind": "광파오븐",
@@ -64806,7 +64919,8 @@
         "크기 (WxHxD) 527 x 394 x 480: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
         "구분: 광파오븐",
-        "광파오븐 설치환경: 윗면 20cm·측면/뒷면 10cm 이상, 바닥에서 85cm 이상: 제품 페이지 https://www.lge.co.kr/microwaves-and-ovens/mlj32hws (2026-12-09 확인)"
+        "광파오븐 설치환경: 윗면 20cm·측면/뒷면 10cm 이상, 바닥에서 85cm 이상: 제품 페이지 https://www.lge.co.kr/microwaves-and-ovens/mlj32hws (2026-12-09 확인)",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/product/microwaves-and-ovens/mlj32hws / 크기/무게 > 설치환경"
       ],
       "options": {
         "kind": "광파오븐",
@@ -64866,7 +64980,8 @@
         "크기 (WxHxD) 527 x 394 x 480: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
         "구분: 광파오븐",
-        "광파오븐 설치환경: 윗면 20cm·측면/뒷면 10cm 이상, 바닥에서 85cm 이상: 제품 페이지 https://www.lge.co.kr/microwaves-and-ovens/mlj32ewso (2026-12-09 확인)"
+        "광파오븐 설치환경: 윗면 20cm·측면/뒷면 10cm 이상, 바닥에서 85cm 이상: 제품 페이지 https://www.lge.co.kr/microwaves-and-ovens/mlj32ewso (2026-12-09 확인)",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/product/microwaves-and-ovens/mlj32ewso / 크기/무게 > 설치환경"
       ],
       "options": {
         "kind": "광파오븐",
@@ -64924,7 +65039,8 @@
       },
       "spec_notes": [
         "제품 크기 (WXHXD,mm) 527 x 394 x 480: 제품 페이지 스펙 표",
-        "광파오븐 설치환경: 윗면 20cm·측면/뒷면 10cm 이상, 바닥에서 85cm 이상: 제품 페이지 https://www.lge.co.kr/microwaves-and-ovens/mlj32pwso (2026-12-09 확인)"
+        "광파오븐 설치환경: 윗면 20cm·측면/뒷면 10cm 이상, 바닥에서 85cm 이상: 제품 페이지 https://www.lge.co.kr/microwaves-and-ovens/mlj32pwso (2026-12-09 확인)",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/product/microwaves-and-ovens/mlj32pwso / 크기/무게 > 설치환경"
       ],
       "options": {
         "kind": "광파오븐",
@@ -64970,9 +65086,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -64983,7 +65099,8 @@
       "spec_notes": [
         "크기 (WxHxD) 512 x 311 x 488: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
-        "구분: 광파오븐"
+        "구분: 광파오븐",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/product/microwaves-and-ovens/mlj28ern / 크기/무게 > 설치환경"
       ],
       "options": {
         "kind": "광파오븐",
@@ -65043,7 +65160,8 @@
         "크기 (WxHxD) 540 x 325 x 523: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
         "구분: 광파오븐",
-        "광파오븐 설치환경: 윗면 20cm·측면/뒷면 10cm 이상, 바닥에서 85cm 이상: 제품 페이지 https://www.lge.co.kr/microwaves-and-ovens/ml39bw (2026-12-09 확인)"
+        "광파오븐 설치환경: 윗면 20cm·측면/뒷면 10cm 이상, 바닥에서 85cm 이상: 제품 페이지 https://www.lge.co.kr/microwaves-and-ovens/ml39bw (2026-12-09 확인)",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/product/microwaves-and-ovens/ml39bw / 크기/무게 > 설치환경"
       ],
       "options": {
         "kind": "광파오븐",
@@ -65089,9 +65207,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -65102,7 +65220,8 @@
       "spec_notes": [
         "크기 (WxHxD) 527 x 389 x 472: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
-        "구분: 광파오븐"
+        "구분: 광파오븐",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/product/microwaves-and-ovens/ml32ww1 / 크기/무게 > 설치환경"
       ],
       "options": {
         "kind": "광파오븐",
@@ -65148,9 +65267,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -65161,7 +65280,8 @@
       "spec_notes": [
         "크기 (WxHxD) 476 x 272 x 369: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
-        "구분: 전자레인지"
+        "구분: 전자레인지",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/product/microwaves-and-ovens/mwj23pi / 크기/무게 > 설치환경"
       ],
       "options": {
         "kind": "전자레인지",
@@ -65207,9 +65327,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -65220,7 +65340,8 @@
       "spec_notes": [
         "크기 (WxHxD) 476 x 272 x 369: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
-        "구분: 전자레인지"
+        "구분: 전자레인지",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/product/microwaves-and-ovens/mwj23p / 크기/무게 > 설치환경"
       ],
       "options": {
         "kind": "전자레인지",
@@ -65266,9 +65387,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -65279,7 +65400,8 @@
       "spec_notes": [
         "크기 (WxHxD) 476 x 272 x 369: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
-        "구분: 전자레인지"
+        "구분: 전자레인지",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/product/microwaves-and-ovens/mwj23e / 크기/무게 > 설치환경"
       ],
       "options": {
         "kind": "전자레인지",
@@ -65325,9 +65447,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -65338,7 +65460,8 @@
       "spec_notes": [
         "크기 (WxHxD) 476 x 272 x 369: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
-        "구분: 전자레인지"
+        "구분: 전자레인지",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/product/microwaves-and-ovens/mw23fd / 크기/무게 > 설치환경"
       ],
       "options": {
         "kind": "전자레인지",
@@ -65384,9 +65507,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -65397,7 +65520,8 @@
       "spec_notes": [
         "크기 (WxHxD) 476 x 272 x 369: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
-        "구분: 전자레인지"
+        "구분: 전자레인지",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/product/microwaves-and-ovens/mw23gdi / 크기/무게 > 설치환경"
       ],
       "options": {
         "kind": "전자레인지",
@@ -65443,9 +65567,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -65456,7 +65580,8 @@
       "spec_notes": [
         "크기 (WxHxD) 476 x 272 x 369: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
-        "구분: 전자레인지"
+        "구분: 전자레인지",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/product/microwaves-and-ovens/mw23bdi / 크기/무게 > 설치환경"
       ],
       "options": {
         "kind": "전자레인지",
@@ -65502,9 +65627,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -65515,7 +65640,8 @@
       "spec_notes": [
         "크기 (WxHxD) 476 x 272 x 369: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
-        "구분: 전자레인지"
+        "구분: 전자레인지",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/product/microwaves-and-ovens/mw23wdi / 크기/무게 > 설치환경"
       ],
       "options": {
         "kind": "전자레인지",
@@ -65561,9 +65687,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -65574,7 +65700,8 @@
       "spec_notes": [
         "크기 (WxHxD) 476 x 272 x 369: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
-        "구분: 전자레인지"
+        "구분: 전자레인지",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/product/microwaves-and-ovens/mw23bpi / 크기/무게 > 설치환경"
       ],
       "options": {
         "kind": "전자레인지",
@@ -65620,9 +65747,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -65633,7 +65760,8 @@
       "spec_notes": [
         "크기 (WxHxD) 476 x 272 x 369: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
-        "구분: 전자레인지"
+        "구분: 전자레인지",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/product/microwaves-and-ovens/mw22cai / 크기/무게 > 설치환경"
       ],
       "options": {
         "kind": "전자레인지",
@@ -65679,9 +65807,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -65692,7 +65820,8 @@
       "spec_notes": [
         "크기 (WxHxD) 476 x 272 x 369: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
-        "구분: 전자레인지"
+        "구분: 전자레인지",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/product/microwaves-and-ovens/mw23wd / 크기/무게 > 설치환경"
       ],
       "options": {
         "kind": "전자레인지",
@@ -65738,9 +65867,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -65751,7 +65880,8 @@
       "spec_notes": [
         "크기 (WxHxD) 476 x 272 x 369: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
-        "구분: 전자레인지"
+        "구분: 전자레인지",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/product/microwaves-and-ovens/mw23gd / 크기/무게 > 설치환경"
       ],
       "options": {
         "kind": "전자레인지",
@@ -65797,9 +65927,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -65810,7 +65940,8 @@
       "spec_notes": [
         "크기 (WxHxD) 476 x 272 x 369: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
-        "구분: 전자레인지"
+        "구분: 전자레인지",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/product/microwaves-and-ovens/mw23bd / 크기/무게 > 설치환경"
       ],
       "options": {
         "kind": "전자레인지",
@@ -65856,9 +65987,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -65869,7 +66000,8 @@
       "spec_notes": [
         "크기 (WxHxD) 476 x 272 x 369: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
-        "구분: 전자레인지"
+        "구분: 전자레인지",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/product/microwaves-and-ovens/mw23bp / 크기/무게 > 설치환경"
       ],
       "options": {
         "kind": "전자레인지",
@@ -65915,9 +66047,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -65928,7 +66060,8 @@
       "spec_notes": [
         "크기 (WxHxD) 508 x 290 x 400: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
-        "구분: 전자레인지"
+        "구분: 전자레인지",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/product/microwaves-and-ovens/mw30edn / 크기/무게 > 설치환경"
       ],
       "options": {
         "kind": "전자레인지",
@@ -65974,9 +66107,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -65987,7 +66120,8 @@
       "spec_notes": [
         "크기 (WxHxD) 454 x 261 x 328: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
-        "구분: 전자레인지"
+        "구분: 전자레인지",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/product/microwaves-and-ovens/mw20gdn / 크기/무게 > 설치환경"
       ],
       "options": {
         "kind": "전자레인지",
@@ -66033,9 +66167,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -66046,7 +66180,8 @@
       "spec_notes": [
         "크기 (WxHxD) 454 x 261 x 328: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
-        "구분: 전자레인지"
+        "구분: 전자레인지",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/product/microwaves-and-ovens/mw20cdn / 크기/무게 > 설치환경"
       ],
       "options": {
         "kind": "전자레인지"
@@ -66090,9 +66225,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -66103,7 +66238,8 @@
       "spec_notes": [
         "크기 (WxHxD) 476 x 272 x 355: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
-        "구분: 전자레인지"
+        "구분: 전자레인지",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/product/microwaves-and-ovens/mwe25hd / 크기/무게 > 설치환경"
       ],
       "options": {
         "kind": "전자레인지",
@@ -66149,9 +66285,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -66162,7 +66298,8 @@
       "spec_notes": [
         "크기 (WxHxD) 476 x 272 x 370: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
-        "구분: 전자레인지"
+        "구분: 전자레인지",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/product/microwaves-and-ovens/mw25b / 크기/무게 > 설치환경"
       ],
       "options": {
         "kind": "전자레인지",
@@ -66208,9 +66345,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -66221,7 +66358,8 @@
       "spec_notes": [
         "크기 (WxHxD) 476 x 272 x 370: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
-        "구분: 전자레인지"
+        "구분: 전자레인지",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/product/microwaves-and-ovens/mw25s / 크기/무게 > 설치환경"
       ],
       "options": {
         "kind": "전자레인지",
@@ -66267,9 +66405,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -66280,7 +66418,8 @@
       "spec_notes": [
         "크기 (WxHxD) 476 x 272 x 370: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
-        "구분: 전자레인지"
+        "구분: 전자레인지",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/product/microwaves-and-ovens/mwj25e / 크기/무게 > 설치환경"
       ],
       "options": {
         "kind": "전자레인지",
@@ -66326,9 +66465,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -66339,7 +66478,8 @@
       "spec_notes": [
         "크기 (WxHxD) 454 x 261 x 328: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
-        "구분: 전자레인지"
+        "구분: 전자레인지",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/product/microwaves-and-ovens/mwj20edn / 크기/무게 > 설치환경"
       ],
       "options": {
         "kind": "전자레인지",
@@ -66385,9 +66525,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -66398,7 +66538,8 @@
       "spec_notes": [
         "크기 (WxHxD) 476 x 272 x 346: 제품 페이지 스펙 표",
         "스펙 표에 색상 표기 없음 (화면 색은 중립 회색)",
-        "구분: 전자레인지"
+        "구분: 전자레인지",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/product/microwaves-and-ovens/mw22ca / 크기/무게 > 설치환경"
       ],
       "options": {
         "kind": "전자레인지",
@@ -67936,9 +68077,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -67949,7 +68090,8 @@
       "spec_notes": [
         "크기 (WxHxD) 540 x 325 x 523: 전달받은 모델 묶음(LG-HANDOFF-01)에 적힌 LGE.COM 스펙 기록",
         "이름·판매 상태·가격·옵션: LGE.COM 제품 페이지와 스펙 표",
-        "종류·설치 방식: 색만 다른 같은 제품군 모델 MLJ39EW과 같게"
+        "종류·설치 방식: 색만 다른 같은 제품군 모델 MLJ39EW과 같게",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/product/microwaves-and-ovens/mlj39cw / 크기/무게 > 설치환경"
       ],
       "options": {
         "kind": "광파오븐",
@@ -68223,9 +68365,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 100,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -68236,7 +68378,9 @@
       "spec_notes": [
         "크기 (WxHxD) 282 x 497 x 534: 전달받은 모델 묶음(LG-HANDOFF-01)에 적힌 LGE.COM 스펙 기록",
         "이름·판매 상태·가격·옵션: LGE.COM 제품 페이지와 스펙 표",
-        "종류·설치 방식: 색만 다른 같은 제품군 모델 W0082GLE과 같게"
+        "종류·설치 방식: 색만 다른 같은 제품군 모델 W0082GLE과 같게",
+        "설치 기준 재확인(2026-12-16): https://gscs-b2c.lge.com/open/downloadFile?fileId=18Xkpq8KgLZ281M3cffTw / 18쪽 제품 설치하기; exactSKU 매뉴얼API 연결",
+        "설치 기준 재확인(2026-12-16): https://gscs-b2c.lge.com/open/downloadFile?fileId=18Xkpq8KgLZ281M3cffTw / 공식 모델별 설명서 연결, 18,21,22쪽"
       ],
       "options": {
         "doors": "1도어",
@@ -68283,9 +68427,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 100,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -68296,7 +68440,9 @@
       "spec_notes": [
         "크기 (WxHxD) 282 x 497 x 534: 전달받은 모델 묶음(LG-HANDOFF-01)에 적힌 LGE.COM 스펙 기록",
         "이름·판매 상태·가격·옵션: LGE.COM 제품 페이지와 스펙 표",
-        "종류·설치 방식: 색만 다른 같은 제품군 모델 W0082GLE과 같게"
+        "종류·설치 방식: 색만 다른 같은 제품군 모델 W0082GLE과 같게",
+        "설치 기준 재확인(2026-12-16): https://gscs-b2c.lge.com/open/downloadFile?fileId=18Xkpq8KgLZ281M3cffTw / 18쪽 제품 설치하기; exactSKU 매뉴얼API 연결",
+        "설치 기준 재확인(2026-12-16): https://gscs-b2c.lge.com/open/downloadFile?fileId=18Xkpq8KgLZ281M3cffTw / 공식 모델별 설명서 연결, 18,21,22쪽"
       ],
       "options": {
         "doors": "1도어",
@@ -68343,9 +68489,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 100,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -68356,7 +68502,9 @@
       "spec_notes": [
         "크기 (WxHxD) 282 x 497 x 534: 전달받은 모델 묶음(LG-HANDOFF-01)에 적힌 LGE.COM 스펙 기록",
         "이름·판매 상태·가격·옵션: LGE.COM 제품 페이지와 스펙 표",
-        "종류·설치 방식: 색만 다른 같은 제품군 모델 W0082GLE과 같게"
+        "종류·설치 방식: 색만 다른 같은 제품군 모델 W0082GLE과 같게",
+        "설치 기준 재확인(2026-12-16): https://gscs-b2c.lge.com/open/downloadFile?fileId=18Xkpq8KgLZ281M3cffTw / 18쪽 제품 설치하기; exactSKU 매뉴얼API 연결",
+        "설치 기준 재확인(2026-12-16): https://gscs-b2c.lge.com/open/downloadFile?fileId=18Xkpq8KgLZ281M3cffTw / 공식 모델별 설명서 연결, 18,21,22쪽"
       ],
       "options": {
         "doors": "1도어",
@@ -68403,9 +68551,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 100,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -68416,7 +68564,9 @@
       "spec_notes": [
         "크기 (WxHxD) 282 x 497 x 534: 전달받은 모델 묶음(LG-HANDOFF-01)에 적힌 LGE.COM 스펙 기록",
         "이름·판매 상태·가격·옵션: LGE.COM 제품 페이지와 스펙 표",
-        "종류·설치 방식: 색만 다른 같은 제품군 모델 W0082GLE과 같게"
+        "종류·설치 방식: 색만 다른 같은 제품군 모델 W0082GLE과 같게",
+        "설치 기준 재확인(2026-12-16): https://gscs-b2c.lge.com/open/downloadFile?fileId=18Xkpq8KgLZ281M3cffTw / 18쪽 제품 설치하기; exactSKU 매뉴얼API 연결",
+        "설치 기준 재확인(2026-12-16): https://gscs-b2c.lge.com/open/downloadFile?fileId=18Xkpq8KgLZ281M3cffTw / 공식 모델별 설명서 연결, 18,21,22쪽"
       ],
       "options": {
         "doors": "1도어",
@@ -68578,9 +68728,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -68591,7 +68741,8 @@
       "spec_notes": [
         "크기 (WxHxD) 508 x 290 x 400: 전달받은 모델 묶음(LG-HANDOFF-01)에 적힌 LGE.COM 스펙 기록",
         "이름·판매 상태·가격·옵션: LGE.COM 제품 페이지와 스펙 표",
-        "종류·설치 방식: 색만 다른 같은 제품군 모델 MW30EDN과 같게"
+        "종류·설치 방식: 색만 다른 같은 제품군 모델 MW30EDN과 같게",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/product/microwaves-and-ovens/mw30bdn / 크기/무게 > 설치환경"
       ],
       "options": {
         "kind": "전자레인지",
@@ -68751,9 +68902,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -68764,7 +68915,8 @@
       "spec_notes": [
         "크기 (WxHxD) 476 x 272 x 369: 전달받은 모델 묶음(LG-HANDOFF-01)에 적힌 LGE.COM 스펙 기록",
         "이름·판매 상태·가격·옵션: LGE.COM 제품 페이지와 스펙 표",
-        "종류·설치 방식: 색만 다른 같은 제품군 모델 MWJ23PI과 같게"
+        "종류·설치 방식: 색만 다른 같은 제품군 모델 MWJ23PI과 같게",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/product/microwaves-and-ovens/mwj23ei / 크기/무게 > 설치환경"
       ],
       "options": {
         "kind": "전자레인지",
@@ -68810,9 +68962,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -68823,7 +68975,8 @@
       "spec_notes": [
         "크기 (WxHxD) 476 x 272 x 370: 전달받은 모델 묶음(LG-HANDOFF-01)에 적힌 LGE.COM 스펙 기록",
         "이름·판매 상태·가격·옵션: LGE.COM 제품 페이지와 스펙 표",
-        "종류·설치 방식: 색만 다른 같은 제품군 모델 MWJ25E과 같게"
+        "종류·설치 방식: 색만 다른 같은 제품군 모델 MWJ25E과 같게",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/product/microwaves-and-ovens/mwj25p / 크기/무게 > 설치환경"
       ],
       "options": {
         "kind": "전자레인지",
@@ -68929,9 +69082,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -68942,7 +69095,8 @@
       "spec_notes": [
         "크기 (WxHxD) 476 x 272 x 346: 전달받은 모델 묶음(LG-HANDOFF-01)에 적힌 LGE.COM 스펙 기록",
         "이름·판매 상태·가격·옵션: LGE.COM 제품 페이지와 스펙 표",
-        "종류·설치 방식: 색만 다른 같은 제품군 모델 MW22CA과 같게"
+        "종류·설치 방식: 색만 다른 같은 제품군 모델 MW22CA과 같게",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/product/microwaves-and-ovens/mw22ea / 크기/무게 > 설치환경"
       ],
       "options": {
         "kind": "전자레인지",
@@ -69352,7 +69506,8 @@
         "크기 (WxHxD) 527 x 394 x 480: 제품 페이지 스펙 표 (전달받은 모델 묶음 LG-WEB-DEVELOPER-01의 공식 치수와 같음)",
         "이름·판매 상태·가격·색·용량·도어: LGE.COM 제품 페이지와 스펙 표",
         "종류·설치 방식: 같은 계열 모델 MLJ32ERS과 같게",
-        "광파오븐 설치환경: 윗면 20cm·측면/뒷면 10cm 이상, 바닥에서 85cm 이상: 제품 페이지 https://www.lge.co.kr/microwaves-and-ovens/mlj32mrs (2026-12-09 확인)"
+        "광파오븐 설치환경: 윗면 20cm·측면/뒷면 10cm 이상, 바닥에서 85cm 이상: 제품 페이지 https://www.lge.co.kr/microwaves-and-ovens/mlj32mrs (2026-12-09 확인)",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/product/microwaves-and-ovens/mlj32mrs / 크기/무게 > 설치환경"
       ],
       "options": {
         "kind": "광파오븐",
@@ -69398,9 +69553,9 @@
         "d": null
       },
       "clearance_mm": {
-        "side": null,
-        "top": null,
-        "back": null
+        "side": 100,
+        "top": 200,
+        "back": 100
       },
       "door_swing_mm": null,
       "cutout_mm": {
@@ -69411,7 +69566,8 @@
       "spec_notes": [
         "크기 (WxHxD) 527 x 394 x 480: 제품 페이지 스펙 표 (전달받은 모델 묶음 LG-WEB-DEVELOPER-01의 공식 치수와 같음)",
         "이름·판매 상태·가격·색·용량·도어: LGE.COM 제품 페이지와 스펙 표",
-        "종류·설치 방식: 같은 계열 모델 MLJ32ERS과 같게"
+        "종류·설치 방식: 같은 계열 모델 MLJ32ERS과 같게",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/product/microwaves-and-ovens/mlj32prs / 크기/무게 > 설치환경"
       ],
       "options": {
         "kind": "광파오븐",
@@ -69471,7 +69627,8 @@
         "크기 (WxHxD) 527 x 394 x 480: 제품 페이지 스펙 표 (전달받은 모델 묶음 LG-WEB-DEVELOPER-01의 공식 치수와 같음)",
         "이름·판매 상태·가격·색·용량·도어: LGE.COM 제품 페이지와 스펙 표",
         "종류·설치 방식: 같은 계열 모델 MLJ32HWS과 같게",
-        "광파오븐 설치환경: 윗면 20cm·측면/뒷면 10cm 이상, 바닥에서 85cm 이상: 제품 페이지 https://www.lge.co.kr/microwaves-and-ovens/mlj32hrs (2026-12-09 확인)"
+        "광파오븐 설치환경: 윗면 20cm·측면/뒷면 10cm 이상, 바닥에서 85cm 이상: 제품 페이지 https://www.lge.co.kr/microwaves-and-ovens/mlj32hrs (2026-12-09 확인)",
+        "설치 기준 재확인(2026-12-16): https://www.lge.co.kr/product/microwaves-and-ovens/mlj32hrs / 크기/무게 > 설치환경"
       ],
       "options": {
         "kind": "광파오븐",

@@ -4,6 +4,7 @@ from __future__ import annotations
 import math
 
 from .collide import env, span
+from .fit import opens_upward
 
 
 def check_motion_space(room, product, pose, *, others=(), hidden=(), base=0.0):
@@ -20,6 +21,9 @@ def check_motion_space(room, product, pose, *, others=(), hidden=(), base=0.0):
                        "label": "설치가이드와 일반 설명서의 적용 프로필·기준면을 현장에서 확인해 주세요"})
     lid = values.get("lid_open_height")
     lid = lid if lid is not None and math.isfinite(lid) and lid > h*1000 else None
+    if lid is None and opens_upward(product):
+        checks.append({"code": "lid_path_unknown", "verdict": "conditional",
+                       "label": "뚜껑 개방 높이와 힌지·인출 경로는 확인이 필요해요"})
     ow, od = values.get("open_width"), values.get("open_depth")
     envelope = all(v is not None and math.isfinite(v) and v > 0 for v in (ow, od))
     if lid is None and not envelope:

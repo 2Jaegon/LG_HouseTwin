@@ -10,7 +10,7 @@ import { setCabinetKinds } from "./cabinet3d.js";
 import { addonPanelHtml } from "./cabaddons.js";
 import { doorPanelHtml, toggleDoorsNow, wireDoorPanel } from "./doorpanel.js";
 import { doorSupport } from "./rigs/parts.js";
-import { CAB_PREFIX, cabKindOf, cabinetCandidates, cabinetBadgeReview, cabPanelHtml, doorReport, islandPassage, kitchenLibHtml, wireCabPanel } from "./kitchen.js";
+import { CAB_PREFIX, cabKindOf, cabinetCandidates, cabinetBadgeReview, cabinetCheckLabel, cabPanelHtml, doorReport, islandPassage, kitchenLibHtml, wireCabPanel } from "./kitchen.js";
 import { capturePanelState, restorePanelState } from "./panelstate.js";
 import { cartRows } from "./cart.js";
 import { libraryTabsHtml, catalogDesignEntryHtml, arrangeCatalogSections, libraryLocation, BUILTIN_GROUPS, FURNITURE_GROUPS, isVerifiedBuiltin, decorLibraryGroup } from "./catalogsections.js";
@@ -62,7 +62,7 @@ import { hoodCardHtml, wireHoodCard } from "./hoodcard.js";
 import { optionSteps, priceScale } from "./options.js";
 import { SIZE_W, SIZE_H, appliedFilters, clearFilter, detailCount, groupOf as catGroupOf, installCounts, matchesProductQuery, matchingProductSku, parseManwon, scopeAfter, scopeRestore, wonText } from "./filters.js";
 import { startTour, tourSeen } from "./tour.js";
-import { snapPose, SNAP_WALL_M } from "./snap.js";
+import { snapPose, SNAP_WALL_M, lateralPadding } from "./snap.js";
 import { bodiesFrom, body as colBody, moveThrough, wallLines, sweep, floorsFrom, fitsFloor, tucks, penetration } from "./collide.js";
 import { normRect, boxPick, footprint, bodyOf, cornersOf, refuseReason, unitIds, toggle, pivotOf, moveBlocked, turnFootprint, longPress } from "./boxselect.js";
 import { slotPose, DOOR_BACK_M } from "./slot.js";
@@ -972,7 +972,7 @@ export async function customer(pid) {
     : !!prodOf(sku) && !tabletop(sku) && !isPurifier(sku) && !hangs(sku));
   // 빌트인 가전처럼 벽에 붙여 짜는 것은 더 멀리서도 벽으로 끌려간다
   const snapReach = (sku) => (mountOf(sku) || floorCab(sku) ? MOUNT_REACH_M : null);
-  const sideNeed = (sku) => (isDecor(sku) ? 0 : (prodOf(sku)?.clearance_mm?.side || 0) / 1000);
+  const sideNeed = (sku) => (isDecor(sku) ? 0 : lateralPadding(prodOf(sku)?.clearance_mm));
   // 빌트인을 하부장·키큰장 줄 가까이 가져가면 줄에 끼운 자리 (js/slot.js, 서버와 같은 계산). 장은 놓을 때 서버가 칸을 내준다
   const slotAt = (sku, size, xz, skipId = null) => {
     if (!size || !project || !slotOf(sku)) return null;
@@ -2669,7 +2669,7 @@ export async function customer(pid) {
     remember({ kind: "remove", id: r.placement.placement_id });
     selPl = r.placement.placement_id; selObj = null; armed = null; cabSku = null; lastHang = null; ghost(null); setTab("sel");
     const chk = r.placement.cab_check;
-    toast(chk ? `${nameOf(sku)}: LG 공식 기준 ${{ fit: "적합", conditional: "조건부", no_fit: "불가", unknown: "판정 불가" }[chk.verdict]}` : `${nameOf(sku)}${eul(nameOf(sku))} 놓았어요`);
+    toast(chk ? `${nameOf(sku)}: ${cabinetCheckLabel(chk)} ${{ fit: "적합", conditional: "조건부", no_fit: "불가", unknown: "판정 불가" }[chk.verdict]}` : `${nameOf(sku)}${eul(nameOf(sku))} 놓았어요`);
     setHint(); renderLib(); renderDecorLib();
     await refresh(true);
     return r;

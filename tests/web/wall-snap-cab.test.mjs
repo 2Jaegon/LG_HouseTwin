@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-import {snapPose,SNAP_WALL_M} from '../../apps/web/js/snap.js';
+import {snapPose,SNAP_WALL_M,lateralPadding} from '../../apps/web/js/snap.js';
 const source=fs.readFileSync(new URL('../../apps/web/js/remodel.js',import.meta.url),'utf8');
 const slice=(from,to)=>{const a=source.indexOf(from),b=source.indexOf(to,a);assert.ok(a>0&&b>a,`${from} 없음`);return source.slice(a,b);};
 
@@ -13,7 +13,7 @@ const DECOR={
   'decor:cab_wall':{group:'kitchen',hang:true},'decor:cab_island_storage':{group:'kitchen'},'decor:cab_counter':{group:'kitchen'},
 };
 const env=(extra={})=>{
-  const e={Set,Math,snapPose,SNAP_WALL_M,decorOf:s=>DECOR[s],isDecor:s=>s.startsWith('decor:'),prodOf:()=>null,tabletop:()=>false,hangs:()=>false,mountOf:()=>null,
+  const e={Set,Math,snapPose,SNAP_WALL_M,lateralPadding,decorOf:s=>DECOR[s],isDecor:s=>s.startsWith('decor:'),prodOf:()=>null,tabletop:()=>false,hangs:()=>false,mountOf:()=>null,
     slotAt:()=>null,...extra};
   vm.createContext(e);
   vm.runInContext(slice('  const SNAP_MORE =','\n  // 빌트인을 하부장'),e);
