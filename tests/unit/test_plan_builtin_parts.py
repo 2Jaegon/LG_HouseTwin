@@ -11,7 +11,7 @@ from worker.glb import boxes_for_room, room_to_glb
 from worker.plan_builtin_parts import builtin_parts
 
 
-@pytest.mark.parametrize("size,doors", [((3.4, 2.4, .79), 8), ((1.7, 2.65, .6), 3), ((1.2, .95, .45), 2)])
+@pytest.mark.parametrize("size,doors", [((3.4, 2.4, .79), 8), ((1.7, 2.65, .6), 3), ((1.2, .95, .45), 2), ((12,2.4,.65),32)])
 def test_parts_fill_the_envelope_without_crossing_its_outline(size, doors):
     parts = builtin_parts(size, doors)
     assert len([p for p in parts if p["key"].startswith("door_")]) == doors
