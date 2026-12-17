@@ -1,24 +1,70 @@
 // 맞춤장 정면도 (지예 12-17): 고른 장이 등을 댄 벽을 정면에서 본 그림. 창·문 '위치 조정'처럼 사이드바에 그린다.
 // 가로(벽 왼쪽 끝에서 mm)는 장을 끌어서, 높이(바닥에서 mm)는 거는 장만 바꾼다. 붙이기 탭의 장 단추를 끌어 놓으면 그 자리에 새 장.
 // 왼쪽·오른쪽은 방 안에서 그 벽을 바라본 쪽이다 (wallrun.js wallAxes, 벽면 세트 정면도와 같은 기준).
-import { nearestWall } from "./wallrun.js";
+import { wallAxes } from "./wallrun.js";
+import { wallChains } from "./wallspan.js";
 import { esc } from "./core.js";
 
-const NEAR_M = 0.25; // 등이 벽에서 이만큼 안이면 그 벽에 붙은 것으로 본다
+const NEAR_M = 0.25; // 등이 벽 면에서 이만큼 안이면 그 벽에 붙은 것으로 본다
+const FACING = 0.9; // 장 정면과 벽 면 방향의 cos: 벽에 꽂힌 짧은 토막 벽(수직)은 등을 댄 벽이 아니다
 export const SNAP_MM = 30; // 끌다가 옆 장 끝에 이만큼 가까우면 딱 붙인다
 
 const back = (x) => {
   const d = (x.size_m?.[2] || 0) / 2;
   return [x.center_xz[0] - Math.cos(x.yaw_rad) * d, x.center_xz[1] - Math.sin(x.yaw_rad) * d];
 };
+const heightOf = (w) => w.measured?.height_m || w.scanned?.height_m || 0;
 
-/** 장이 등을 댄 벽 {w, ax, H(mm)}. 벽에서 떨어진 장(아일랜드 등)은 null */
-export function elevWall(room, x) {
+// 벽 면들을 한 줄씩 묶는다 (지예 12-18). 도면 T자 이음·고친 벽·두께가 다른 벽으로 조각나 있어도
+// 방 쪽 면이 한 줄로 이어지면 한 벽이다. 면은 벽 양쪽에 하나씩, 같은 쪽을 보는 면끼리만 잇는다(wallspan.js 허용 오차 그대로)
+const TILT = [Math.cos(0.3), Math.sin(0.3)]; // 면 방향을 두 무리로 나누는 기준 (흔한 벽 방향과 안 겹치게 비스듬히)
+function faceLines(room, hidden) {
+  const groups = [[], []], src = {};
+  for (const w of room.walls || []) {
+    if (hidden.includes(w.wall_id)) continue;
+    const dx = w.end[0] - w.start[0], dz = w.end[1] - w.start[1], L = Math.hypot(dx, dz);
+    if (!L) continue;
+    const t = (w.thickness_m || 0.1) / 2;
+    for (const k of [1, -1]) {
+      const n = [-dz / L * k, dx / L * k], id = `${w.wall_id}|${k}`;
+      src[id] = { w, n };
+      groups[n[0] * TILT[0] + n[1] * TILT[1] > 0 ? 0 : 1].push({ wall_id: id, thickness_m: 0.1,
+        start: [w.start[0] + n[0] * t, w.start[1] + n[1] * t], end: [w.end[0] + n[0] * t, w.end[1] + n[1] * t] });
+    }
+  }
+  return groups.flatMap((g) => wallChains(g)).map((c) => {
+    const { n } = src[c.wall_id], walls = c.wall_ids.map((id) => src[id].w);
+    const mid = [(c.start[0] + c.end[0]) / 2, (c.start[1] + c.end[1]) / 2];
+    return { ...c, n, walls, ax: wallAxes(c, [mid[0] + n[0], mid[1] + n[1]]) }; // 면 방향 쪽에서 본 축
+  });
+}
+
+// 장이 등을 댄 면 줄: 장 정면과 같은 쪽을 보고, 등이 면 앞 NEAR_M 안, 가로로 면 안(±0.2 m)
+function backFace(lines, x) {
   if (!x?.size_m) return null;
-  const hit = nearestWall(room, back(x));
-  if (!hit || hit.d > NEAR_M) return null;
-  const H = Math.round(((hit.w.measured?.height_m || hit.w.scanned?.height_m) || 2.4) * 1000);
-  return { w: hit.w, ax: hit.ax, H };
+  const f = [Math.cos(x.yaw_rad), Math.sin(x.yaw_rad)], p = back(x);
+  let best = null;
+  for (const c of lines) {
+    if (c.n[0] * f[0] + c.n[1] * f[1] < FACING) continue;
+    const s = c.ax.sOf(p) / 1000, d = (p[0] - c.start[0]) * c.n[0] + (p[1] - c.start[1]) * c.n[1];
+    if (s < -0.2 || s > c.ax.L + 0.2 || d < -0.05 || d > NEAR_M) continue;
+    if (!best || Math.abs(d) < best.d) best = { c, d: Math.abs(d) };
+  }
+  return best?.c || null;
+}
+
+/** 장이 등을 댄 벽 {w, ax, H(mm), ids}. 한 줄로 이어진 벽 조각은 한 벽. 벽에서 떨어진 장(아일랜드 등)은 null.
+ * w는 그 면을 따라 그은 선(두께 0)이라 장 등은 ax.v 쪽으로 바로 붙는다. hidden: 숨긴 벽 id */
+export function elevWall(room, x, hidden = []) {
+  const lines = faceLines(room, hidden), c = backFace(lines, x);
+  if (!c) return null;
+  const p = back(x), gap = (w) => { // 등 가운데에서 그 조각 선분까지 거리: 장이 실제로 기댄 조각
+    const dx = w.end[0] - w.start[0], dz = w.end[1] - w.start[1], t = Math.max(0, Math.min(1, ((p[0] - w.start[0]) * dx + (p[1] - w.start[1]) * dz) / (dx * dx + dz * dz || 1)));
+    return Math.hypot(p[0] - w.start[0] - dx * t, p[1] - w.start[1] - dz * t);
+  };
+  const own = c.walls.reduce((a, w) => (gap(w) < gap(a) ? w : a));
+  const H = Math.round((Math.max(...c.walls.map(heightOf)) || 2.4) * 1000);
+  return { w: { wall_id: own.wall_id, start: c.start, end: c.end, thickness_m: 0 }, ax: c.ax, H, ids: c.walls.map((w) => w.wall_id), key: c.wall_id, lines };
 }
 
 /** 그 벽에 등을 댄 배치들 (mm, 왼쪽 끝 s0·오른쪽 끝 s1·밑 y0·위 y1) */
@@ -26,20 +72,21 @@ export function elevItems(room, pls, wall) {
   const out = [];
   for (const x of pls) {
     if (!x.size_m || x.in_cab || x.sku === "decor:rug") continue;
-    const hit = nearestWall(room, back(x));
-    if (!hit || hit.w.wall_id !== wall.w.wall_id || hit.d > NEAR_M) continue;
+    if (backFace(wall.lines, x)?.wall_id !== wall.key) continue;
     const s = wall.ax.sOf(x.center_xz), half = x.size_m[0] * 500, y0 = Math.round((x.base_m || 0) * 1000);
     out.push({ id: x.placement_id, s0: Math.round(s - half), s1: Math.round(s + half), y0, y1: y0 + Math.round(x.size_m[1] * 1000), cab: x.cab || null });
   }
   return out;
 }
 
-/** 그 벽의 창·문 (mm). offset_m은 벽 시작점에서 재니, 벽을 뒤집어 본 쪽이면 반대로 */
+/** 그 벽(이어진 조각 전부)의 창·문 (mm). offset_m은 제 벽 시작점에서 재니 세계 좌표로 바꿔 이 면 기준으로 잰다 */
 export function elevOpenings(room, wall, hidden = []) {
-  const L = wall.ax.L * 1000;
-  return (room.openings || []).filter((o) => o.wall_id === wall.w.wall_id && !hidden.includes(o.opening_id)).map((o) => {
-    const a = o.offset_m * 1000, b = a + o.width_m * 1000, y0 = (o.sill_m || 0) * 1000;
-    return { type: o.type, s0: Math.round(wall.ax.flip ? L - b : a), s1: Math.round(wall.ax.flip ? L - a : b), y0: Math.round(y0), y1: Math.round(y0 + o.height_m * 1000) };
+  const by = Object.fromEntries((room.walls || []).map((w) => [w.wall_id, w]));
+  return (room.openings || []).filter((o) => wall.ids.includes(o.wall_id) && !hidden.includes(o.opening_id)).map((o) => {
+    const w = by[o.wall_id], L = Math.hypot(w.end[0] - w.start[0], w.end[1] - w.start[1]) || 1e-9;
+    const at = (t) => wall.ax.sOf([w.start[0] + (w.end[0] - w.start[0]) * t / L, w.start[1] + (w.end[1] - w.start[1]) * t / L]);
+    const [s0, s1] = [at(o.offset_m), at(o.offset_m + o.width_m)].sort((a, b) => a - b), y0 = (o.sill_m || 0) * 1000;
+    return { type: o.type, s0: Math.round(s0), s1: Math.round(s1), y0: Math.round(y0), y1: Math.round(y0 + o.height_m * 1000) };
   });
 }
 
