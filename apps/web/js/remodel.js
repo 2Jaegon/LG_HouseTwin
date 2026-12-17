@@ -3313,7 +3313,7 @@ export async function customer(pid) {
         remember({ kind: "remove", id: r.placement.placement_id });
         if (touch) await post(`/api/projects/${pid}/groups`, { ids: [...setIds, r.placement.placement_id] }); // 세트와 닿으면 그 세트에
         selPl = r.placement.placement_id; cabPage = "set"; // 정면도를 보던 그대로
-      }, `${sp.style === "open" ? "오픈 " : ""}${sp.k.label}을 놓았어요${sp.k.host ? ". 넣을 제품은 제품 탭에서 골라요" : ""}`);
+      }, `${(sp.style === "open" ? "오픈 " : "") + sp.k.label}${eul(sp.k.label)} 놓았어요${sp.k.host?.length ? ". 넣을 제품은 제품 탭에서 골라요" : ""}`);
     };
     const near = () => Math.max(SNAP_MM, 14 / (svg.getScreenCTM()?.a || 1)); // 그림에서 14 px 안이면 옆 장에 딱 붙인다
     const ghostAt = (sp, sc, yc) => { const y0 = baseOf(sp, yc); return { s0: dropAt(items, sc, sp.w, y0, sp.h, L, near()), y0 }; };
