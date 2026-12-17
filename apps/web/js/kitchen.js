@@ -244,7 +244,7 @@ export function cabPanelHtml({ x, app, product, kind, finishes, candidates = [],
   const modeSeg = host ? `<div class="seg2 cab-mode" role="group" aria-label="만드는 방법" title="${existing ? "줄자로 잰 장 안쪽 치수를 그대로 써요. 가전을 바꿔도 장 크기는 그대로예요" : "공식 기준이 있는 가전은 안쪽 권장 치수로 장을 맞춰요. 숫자는 설계값이에요"}"><button data-mode="new" aria-pressed="${!existing}" class="${existing ? "" : "on"}">새 장 설계</button><button data-mode="existing" aria-pressed="${existing}" class="${existing ? "on" : ""}">기존 장에 넣기</button></div>` : "";
   const sizePage = `${modeSeg}
       <div class="cab-grid">${numIn("ow", c.outer_mm.w, "폭")}${numIn("oh", c.outer_mm.h, "높이")}${numIn("od", c.outer_mm.d, "깊이")}</div>
-      ${host && existing ? `<p class="cab-sub" title="비워 두면 판정할 수 없어요">장 안쪽 실측</p><div class="cab-grid">${numIn("mw", c.measured_mm?.w, "안쪽 폭")}${numIn("mh", c.measured_mm?.h, "안쪽 높이")}${numIn("md", c.measured_mm?.d, "안쪽 깊이")}</div>` : ""}
+      ${host && (existing || app) ? `<p class="cab-sub" title="줄자로 잰 장 안쪽 폭·높이·깊이 셋을 다 넣으면 잰 치수로 최종 판정해요${existing ? "" : ". 넣으면 기존 장으로 바뀌어요"}">장 안쪽 실측</p><div class="cab-grid">${["w", "h", "d"].map((a) => numIn(`m${a}`, c.measured_mm?.[a], `안쪽 ${{ w: "폭", h: "높이", d: "깊이" }[a]}`, !existing && inside?.[a] != null ? `placeholder="${Math.round(inside[a])}"` : "")).join("")}</div>` : ""}
       ${host && !existing && inside ? `<p class="cab-inside" title="가전이 들어가는 안쪽 설계값이에요">안쪽 <b>${mm(inside.w)} × ${mm(inside.h)} × ${mm(inside.d)}</b> mm</p>` : ""}
       ${host && !existing && app ? `<button class="ghost small cab-fitbtn" id="cabSuggest" title="${rule(app.sku) ? "LG 공식 권장 안쪽 치수로" : "제품 몸체와 설치 여유로"} 장 크기를 다시 잡아요">이 제품에 맞추기</button>` : ""}
       ${"base_mm" in c && c.kind !== "counter" ? `<div class="cab-grid">${numIn("base", c.base_mm, "바닥에서 밑면까지")}</div>` : ""}
@@ -277,7 +277,7 @@ export function wireCabPanel(box, x, on) {
   box.querySelectorAll(".cab-mode [data-mode]").forEach((b) => b.addEventListener("click", () => {
     if (b.dataset.mode === x.cab.mode) return;
     on.patch(b.dataset.mode === "existing"
-      ? { mode: "existing", measured_mm: { w: x.cab_check?.inside_mm?.w ?? null, h: x.cab_check?.inside_mm?.h ?? null, d: null } }
+      ? { mode: "existing", measured_mm: { w: null, h: null, d: null } } // 설계값은 실측이 아니다: 줄자로 잰 값만 넣는다
       : { mode: "new" });
   }));
   box.querySelector("#cabApp")?.addEventListener("change", (e) => { if (e.target.value) on.appliance(e.target.value, false); });
@@ -291,7 +291,7 @@ export function wireCabPanel(box, x, on) {
     on.patch(make(el, v));
   }));
   bind("[data-ow],[data-oh],[data-od]", (el, v) => ({ outer_mm: { [el.hasAttribute("data-ow") ? "w" : el.hasAttribute("data-oh") ? "h" : "d"]: v } }));
-  bind("[data-mw],[data-mh],[data-md]", (el, v) => ({ measured_mm: { [el.hasAttribute("data-mw") ? "w" : el.hasAttribute("data-mh") ? "h" : "d"]: v } }));
+  bind("[data-mw],[data-mh],[data-md]", (el, v) => ({ ...(x.cab.mode === "existing" ? {} : { mode: "existing" }), measured_mm: { [el.hasAttribute("data-mw") ? "w" : el.hasAttribute("data-mh") ? "h" : "d"]: v } }));
   bind("[data-base]", (_el, v) => ({ base_mm: v }));
   box.querySelectorAll("input[type=number]").forEach((el) => {
     const key = [...el.attributes].map((a) => a.name).find((n) => n.startsWith("data-p-"));

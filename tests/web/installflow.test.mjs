@@ -35,9 +35,9 @@ test("구매 창: 실측 먼저·설치 상담 단추, 구매 링크는 구매 �
 });
 
 test("하우니는 새 실측 대상만 한 번 알린다", () => {
-  const pls = [{ placement_id: "a", measure: M("measure", "built_in") }, { placement_id: "b", measure: M("ready") }];
+  const pls = [{ placement_id: "a", sku: "S", measure: M("measure", "built_in") }, { placement_id: "b", sku: "S", measure: M("ready") }];
   assert.deepEqual(newTargets(pls, new Set()).map((x) => x.placement_id), ["a"]);
-  assert.deepEqual(newTargets(pls, new Set(["a"])), []);
+  assert.deepEqual(newTargets(pls, new Set(["a:S"])), []);
 });
 
 test("하우니 말은 받침에 맞춘 조사", () => {
@@ -61,4 +61,36 @@ test("소수점 화면 좌표에서 9·4 mm 경고가 겹쳐도 한 프레임 �
   // A regression would hang the test runner as well as the animation frame.
   const result = runInNewContext("(" + spreadTags.toString() + ")(pts)", { pts }, { timeout: 250 });
   assert.deepEqual(Array.from(result), [y, y + 26, y + 52]);
+});
+
+// ---- 장 안 가전: 실측은 그 장 안쪽 (지예 12-17) ----
+test("장 안 가전의 잴 곳은 그 장 치수 칸", async () => {
+  const { measureGoal } = await import("../../apps/web/js/installflow.js");
+  assert.deepEqual(measureGoal({ placement_id: "app", in_cab: "cab1", measure: { ...M("measure", "in_cab"), cab: "cab1" } }), { id: "cab1", cab: true });
+  assert.deepEqual(measureGoal({ placement_id: "app", measure: M("measure", "niche") }), { id: "app", cab: false });
+});
+
+test("장 안 가전 문장은 장 안쪽을 재라고 한다", () => {
+  assert.match(stageLine(M("measure", "in_cab")), /장 안쪽/);
+  assert.match(hauniMeasureText("냉장고", M("measure", "in_cab")), /장 안쪽/);
+});
+
+test("잰 뒤에도 판정 불가면 설치 상담, 구매 링크 없음", () => {
+  const m = M("consult", "in_cab", true);
+  assert.match(flowStepHtml(m), /설치 상담/);
+  assert.ok(!/\d(?!D)/.test(stageLine(m)), stageLine(m));
+  assert.match(orderStepHtml({ placement_id: "p1", measure: m }), /data-consult="p1"/);
+  assert.equal(canBuy({ measure: m }), false);
+});
+
+test("잰 뒤 조건부면 확인할 것이 남았다고 한다", () => {
+  assert.match(stageLine(M("ready", "in_cab", true), "conditional"), /확인/);
+});
+
+test("같은 장 자리에 다른 제품을 넣으면 다시 알린다", async () => {
+  const { toldKey } = await import("../../apps/web/js/installflow.js");
+  const a = { placement_id: "a", sku: "G646GBB031", measure: M("measure", "in_cab") };
+  const seen = new Set([toldKey(a)]);
+  assert.deepEqual(newTargets([a], seen), []);
+  assert.deepEqual(newTargets([{ ...a, sku: "Z386GBB281" }], seen).map((x) => x.sku), ["Z386GBB281"]);
 });

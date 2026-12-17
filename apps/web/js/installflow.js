@@ -5,17 +5,22 @@ import { josa } from "./josa.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-export const STAGE_KO = { hold: "배치 보류", measure: "실측 필요", ready: "구매 검토", final_hold: "구매 보류" };
-const TONE = { hold: "bad", final_hold: "bad", measure: "cond", ready: "ok" };
+export const STAGE_KO = { hold: "배치 보류", measure: "실측 필요", ready: "구매 검토", final_hold: "구매 보류", consult: "설치 상담" };
+const TONE = { hold: "bad", final_hold: "bad", measure: "cond", ready: "ok", consult: "cond" };
 const WHY = { in_cab: "가구장 안에 넣는 제품이라", built_in: "빌트인 제품이라", niche: "벽 사이에 들어가는 자리라", tight: "옆이나 위가 바짝 붙는 자리라" };
 export const GUIDE_KO = { w_mm: "폭 재기", h_mm: "높이 재기", d_mm: "깊이 재기" };
 
-/** 단계마다 한 문장 */
-export function stageLine(m) {
+// 무엇을 재는지: 장 안 가전은 그 장 안쪽, 나머지는 가전 둘레 (벽 앞 자리 실측)
+const WHAT = (m) => (m?.need === "in_cab" ? "장 안쪽 폭·높이·깊이를" : "주변 공간을");
+
+/** 단계마다 한 문장. verdict: 그 가전 판정 (잰 뒤 조건부면 확인할 것이 남았다고 한다) */
+export function stageLine(m, verdict = null) {
   if (!m) return "";
   if (m.stage === "hold") return "지금 자리에 맞지 않아 배치를 보류했어요. 이유와 대안 제품을 확인해 주세요.";
-  if (m.stage === "measure") return `${WHY[m.need] || ""} 주변 공간을 재야 해요. 3D에 표시한 곳을 줄자로 재서 넣어 주세요.`.trim();
+  if (m.stage === "measure") return `${WHY[m.need] || ""} ${WHAT(m)} 재야 해요. 3D에 표시한 곳을 줄자로 재서 넣어 주세요.`.trim();
   if (m.stage === "final_hold") return "잰 치수로도 맞지 않아 구매를 보류했어요. 설치 상담을 받아 보세요.";
+  if (m.stage === "consult") return "잰 치수로도 공식 설치 기준을 다 확인하지 못했어요. 설치 상담을 받아 보세요.";
+  if (m.done && verdict === "conditional") return "잰 치수로 들어가지만 확인할 것이 남았어요. 판정 이유를 보고 구매를 검토해 주세요.";
   return m.done ? "잰 치수로 다시 봐도 들어가요. 구매를 검토해 보세요." : "모델 치수로 들어가요. 구매를 검토해 보세요.";
 }
 
@@ -23,11 +28,11 @@ export function stageLine(m) {
 export const basisKo = (m) => (m?.need && m.done ? "최종 판정 · 잰 치수 기준" : "1차 판정 · 모델 치수 기준");
 
 /** 오른쪽 칸 한 줄 */
-export function flowStepHtml(m) {
+export function flowStepHtml(m, verdict = null) {
   if (!m?.stage) return "";
   // 할 일이 있는 단계(실측 필요)만 문장을 보이고, 나머지는 단계 이름 + 기준만 (문장은 마우스를 올리면, 지예 12-17)
   const say = m.stage === "measure";
-  return `<div class="flow-step t-${TONE[m.stage]}" data-stage="${esc(m.stage)}"${say ? "" : ` title="${esc(stageLine(m))}"`}><b>${STAGE_KO[m.stage]}</b>${say ? `<span>${esc(stageLine(m))}</span>` : ""}<small>${basisKo(m)}</small></div>`;
+  return `<div class="flow-step t-${TONE[m.stage]}" data-stage="${esc(m.stage)}"${say ? "" : ` title="${esc(stageLine(m, verdict))}"`}><b>${STAGE_KO[m.stage]}</b>${say ? `<span>${esc(stageLine(m, verdict))}</span>` : ""}<small>${basisKo(m)}</small></div>`;
 }
 
 /** 구매 창 한 줄: 무엇을 할 수 있는지 단추 하나 (실측 먼저 · 설치 상담). 구매 검토면 빈 문자열 */
@@ -43,14 +48,23 @@ export function orderStepHtml(x) {
 /** 구매 링크를 보여도 되는지: 실측 대상인데 아직 안 쟀거나 보류면 아직 */
 export const canBuy = (x) => !x.measure || x.measure.stage === "ready";
 
-/** 새로 실측 대상이 된 가전 (하우니가 한 번만 알린다). seen: 알린 placement_id 모음 */
+/** 하우니가 알린 것 표시: 같은 장 자리(같은 배치 id)에 다른 제품을 넣으면 다시 알린다 */
+export const toldKey = (x) => `${x.placement_id}:${x.sku}`;
+
+/** 새로 실측 대상이 된 가전 (하우니가 한 번만 알린다). seen: 알린 toldKey 모음 */
 export function newTargets(placements, seen) {
-  return (placements || []).filter((x) => x.measure?.stage === "measure" && !seen.has(x.placement_id));
+  return (placements || []).filter((x) => x.measure?.stage === "measure" && !seen.has(toldKey(x)));
+}
+
+/** 잴 곳 보기·실측 먼저가 갈 곳: 장 안 가전은 그 장(치수 칸), 나머지는 그 가전(자리 실측 칸) */
+export function measureGoal(x) {
+  const cab = x?.measure?.cab || x?.in_cab;
+  return cab ? { id: cab, cab: true } : { id: x?.placement_id, cab: false };
 }
 
 /** 하우니 말: 한 문장 + 잴 곳 보기 */
 export function hauniMeasureText(name, m) {
-  return `${name}${josa(name, "은")} ${WHY[m.need] || ""} 주변 공간을 재야 해요.`.replace(/\s+/g, " ");
+  return `${name}${josa(name, "은")} ${WHY[m.need] || ""} ${WHAT(m)} 재야 해요.`.replace(/\s+/g, " ");
 }
 
 /** 3D 위 글자(화면 x·y, 대략 너비 w px)가 서로 겹치면 뒤의 것을 아래로 비킨 y 목록. 레이아웃을 읽지 않는다 (매 프레임 부름) */

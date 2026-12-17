@@ -6,7 +6,7 @@ room.json(스캔·도면 원본)과 벽 실측(Wall.measured, 집 전체 배율)
 """
 from __future__ import annotations
 
-from recommender.install_flow import BUILT_IN, measure_reason, stage
+from recommender.install_flow import BUILT_IN, cab_guide, cab_measured, measure_reason, stage
 from recommender.pose import Pose
 from recommender.site import REACH_M, SiteError, _seg_dist, apply_site, apply_sites, find_site, guide, settle, site_at
 
@@ -36,6 +36,8 @@ class SiteMixin:
         yaw = None
         if placement_id:
             x = self._find_placement(p, placement_id)
+            if x.get("in_cab"):  # 장 안 가전은 벽 앞 자리가 아니라 그 장 안쪽을 잰다 (장 수정 API의 measured_mm)
+                raise Invalid("장 안 가전은 장 안쪽 폭·높이·깊이를 재서 넣어 주세요")
             at, yaw, wall_id = tuple(x["center_xz"]), x.get("yaw_rad"), None
         elif not wall_id or at is None:
             raise Invalid("잴 자리의 가전이나 벽을 골라 주세요")
@@ -62,6 +64,9 @@ class SiteMixin:
         except Invalid:
             if not placement_id:
                 raise
+            host = self._find_placement(self.get_project(pid), placement_id).get("in_cab")
+            if host:
+                return {"placement_id": placement_id, "available": False, "cab": host}
             # 뒤에 벽이 없는 가전: 고를 때마다 묻는 조회라 오류 대신 '잴 자리 없음'으로 답한다
             return {"placement_id": placement_id, "available": False}
         now = find_site(apply_sites(before, [mine])[0] if mine else before, at, s0.back)
@@ -85,7 +90,16 @@ class SiteMixin:
     def _measure_sync(self, room, p: dict) -> None:
         """놓은 LG 가전마다 measure = {need 실측 대상 까닭, done 잰 적 있음, stage 흐름 단계} (recommender/install_flow.py)."""
         entries = self._site_entries(p)
+        cabs = {c["placement_id"]: c for c in p["scene_state"]["placements"] if c.get("cab")}
         for x in p["scene_state"]["placements"]:
+            host = cabs.get(x.get("in_cab"))
+            if host is not None and not is_decor(x["sku"]) and self._catalog_or_none(x["sku"]) is not None:
+                # 장 안 가전: 벽 실측과 상관없이 그 장 안쪽 실측값이 셋 다 있어야 최종 판정 (판정은 장 판정 cab_check)
+                done = cab_measured(host["cab"])
+                x["measure"] = {"need": "in_cab", "done": done, "stage": stage(x.get("verdict"), "in_cab", done),
+                                "cab": host["placement_id"],
+                                "guide": cab_guide(host["center_xz"], host.get("yaw_rad") or 0.0, host.get("base_m") or 0.0, host["cab"])}
+                continue
             prod = None if is_decor(x["sku"]) or any(x.get(k) for k in self.NO_FLOW) else self._catalog_or_none(x["sku"])
             if prod is None:
                 x.pop("measure", None)
