@@ -4711,7 +4711,7 @@ export async function customer(pid) {
       const pose = (project.scene_state.object_poses || {})[o.object_id], moved = !!pose;
       const builtin = o.plan_builtin, fields = { height_mm: "높이", depth_mm: "깊이", width_mm: "폭", height_m: "높이", depth_m: "깊이", width_m: "폭", height: "높이", depth: "깊이", width: "폭", door_count: "문짝 수" };
       const estimated = (builtin?.estimated_fields || []).map(k => fields[k] || k);
-      const basis = builtin ? `<p class="hint-sm">도면에서 만든 붙박이장 · 문 ${Number(builtin.door_count) || 1}짝${estimated.length ? `<br>${esc(estimated.join("·"))}은 추정값입니다. 실제 치수를 확인해 주세요.` : ""}</p>` : "";
+      const basis = builtin ? `<p class="hint-sm">도면에서 만든 붙박이장 · 문 ${Number(builtin.door_count) || 1}짝${estimated.length ? `<br>추정 치수: ${esc(estimated.join("·"))}. 실제 치수를 확인해 주세요.` : ""}<br>표시된 크기는 외관 기준입니다. 제작·설치 여유는 별도로 확인해 주세요.</p>` : "";
       box.innerHTML = `<div class="verdict-strip v-object"><span>${builtin ? "도면에서 만든 가구" : "스캔된 가구"}</span><em>${esc(o.object_id)}${pose?.size_m ? " · 크기 바꿈" : moved ? " · 옮김" : ""}</em></div>
         <h2 class="insp-name">${esc(objName(o) || o.category)}</h2>
         <p class="insp-meta">${o.bbox_m.w.toFixed(2)} × ${o.bbox_m.d.toFixed(2)} m · 높이 ${o.bbox_m.h.toFixed(2)} m</p>
