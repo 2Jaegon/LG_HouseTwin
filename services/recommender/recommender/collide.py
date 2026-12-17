@@ -15,6 +15,7 @@ from __future__ import annotations
 import math
 
 EPS_M = 1e-6       # 이 깊이까지는 맞닿음으로 본다 (부동소수 오차)
+JOIN_M = 0.005     # 바닥 테두리: 이만큼 어긋난 벽 끝은 이어진 것으로 본다 (옮긴 벽은 mm 반올림이라 1 mm 안쪽으로 어긋난다)
 GAP_M = 1e-5       # 막혀 멈출 때는 이만큼 덜 가서 선다 (판정 recommender.pose.overlaps가 맞닿음으로 보게)
 STEP_M = 0.01      # 경로를 이 간격으로 본다 (가장 얇은 벽·장보다 훨씬 작다)
 MAX_STEPS = 4000
@@ -260,7 +261,7 @@ def floors_from(room) -> list:
     from worker.outline import floor_outline
     from types import SimpleNamespace
     walls = [SimpleNamespace(**w) if isinstance(w, dict) else w for w in (get("walls") or [])]
-    outline = floor_outline(walls, tol=EPS_M) or floor_outline(walls)
+    outline = floor_outline(walls, tol=JOIN_M) or floor_outline(walls)
     return [outline] if outline else []
 
 
