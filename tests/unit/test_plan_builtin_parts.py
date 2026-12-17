@@ -1,5 +1,6 @@
 """One selectable built-in envelope; construction parts never extend beyond it."""
 import json
+import math
 import struct
 from types import SimpleNamespace
 
@@ -51,6 +52,17 @@ def test_glb_carries_parts_on_one_selectable_object_not_generic_storage_duplicat
 def test_old_and_manually_placed_storage_is_not_materialized_as_builtin():
     box = next(b for b in boxes_for_room(_room(False)) if b["kind"] == "object")
     assert not box.get("extras", {}).get("builtin_parts")
+
+
+@pytest.mark.parametrize("yaw", [0,math.pi/2,math.pi,-math.pi/2,.37])
+def test_door_face_follows_existing_room_object_front_direction(yaw):
+    from worker.orient import front_of
+    parts = builtin_parts((2.4,2.4,.65),4)
+    doors = [p for p in parts if p["key"].startswith("door_")]
+    x,z = [sum(p["center"][i] for p in doors)/len(doors) for i in (0,2)]
+    world_front = (math.cos(yaw)*x-math.sin(yaw)*z,math.sin(yaw)*x+math.cos(yaw)*z)
+    expected = front_of(yaw)
+    assert sum(a*b for a,b in zip(world_front,expected)) > .3
 
 
 @pytest.mark.parametrize("size", [(0,2,.6), (2,float('nan'),.6), (2,2,-1)])
