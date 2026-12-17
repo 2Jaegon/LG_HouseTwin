@@ -53,3 +53,13 @@ PR #253의 후속 UI 변경. 개발 웹과 같은 코드의 API, 별도 합성 �
 - `browser-baseline.json` / `browser-added.json`, `narrow-verification.json`, `narrow-browse.json`
 - `narrow-image-error.png`, `narrow-detail-error.png`, `narrow-loaded.png`, `narrow-later-steps.png`
 - `web-tests.log`, `python-all.log`, `coverage.log`, `graphify.log`
+
+## 2026-12-17 머지 전 통합 검수
+
+최신 `jaegon`의 편집기 탭·벽지·맞춤장 실측을 통합했다. 가전 추천을 열 때 기존 가전 탭을 표시한 후 대표 카드로 이동한다. 카탈로그 API에서 정확 모델 검색과 품목 정보, 배치 이격 데이터를 함께 유지했다. 캐시 `lgb-shell-v409`.
+
+- `aa4fc5b1`의 Python 7,385건 전수 실행(16묶음)에서 **7,370 통과, 12 skip, 3 xfail**. 실패·누락 0.
+- 이후 기준 `9841beed`를 합친 `be869295`의 벽지·맞춤장·하우니·편집기 관련 Python **222 통과**. 최종 전체 웹 **1,849 통과, 4 skip**. diff 및 graphify 갱신 완료.
+- 로컬 근거는 `python-pr253-merge/summary.json`, `pr253-python-latest.log`, `pr253-web-latest.log`와 가전 탭 열기 실패 회귀 `pr253-tab-red.log`.
+
+사용 스킬은 ECC `git-workflow`, `verification-loop`. [PR #253](https://github.com/2Jaegon/LG_HouseTwin/pull/253)의 일반 머지는 사용자가 승인했다.
