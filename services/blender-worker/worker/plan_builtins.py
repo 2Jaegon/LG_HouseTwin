@@ -171,7 +171,8 @@ def attach_builtins(room, plan, x0, y0, leaves):
 
     objects, reviews = [], []
     legacy_fronts = {}
-    inferred_scale = ["width", "depth", "position"] if plan.scale_from != "dimensions" else []
+    # 집 축척이 치수로 정해져도 장 자체 폭·깊이는 그린 외곽의 환산값이지 실측값이 아니다.
+    inferred_scale = ["width", "depth", *(["position"] if plan.scale_from != "dimensions" else [])]
     wall_map = {w.wall_id: w for w in room.walls}
     for ob in room.objects:
         if ob.category != "storage" or not ob.object_id.startswith("cl"):
@@ -206,6 +207,16 @@ def attach_builtins(room, plan, x0, y0, leaves):
         if not any(r.source_id == source_id for r in reviews):
             reviews.append(PlanBuiltinReview(source_id=source_id, message=message))
 
+    for symbol in plan.symbols:
+        if symbol.kind != "closet":
+            continue
+        at = ((symbol.x1 + symbol.x2 - 2 * x0) / 2000, (symbol.y1 + symbol.y2 - 2 * y0) / 2000)
+        if not any(o.plan_builtin and _inside(at, o) for o in objects):
+            points = [((x - x0) / 1000, (y - y0) / 1000)
+                      for x, y in ((symbol.x1, symbol.y1), (symbol.x2, symbol.y1),
+                                   (symbol.x2, symbol.y2), (symbol.x1, symbol.y2))]
+            review(_key(points), "붙박이장 기호의 문 전면선을 확인할 수 없어요. 위치와 치수를 확인해 주세요")
+
     candidates = list(plan.builtins)
     for sp in plan.spaces:
         if any(is_builtin_label(n) for n in sp.names):
@@ -215,22 +226,23 @@ def attach_builtins(room, plan, x0, y0, leaves):
             continue
         local = lambda p: ((p[0] - x0) / 1000, (p[1] - y0) / 1000)
         points, front = [local(p) for p in c.outline_mm], [local(p) for p in c.frontline_mm]
-        anchor = local(c.anchor_mm) if c.anchor_mm else tuple(sum(p[a] for p in points) / len(points) for a in (0, 1)) if points else None
+        anchors = points or front
+        anchor = local(c.anchor_mm) if c.anchor_mm else tuple(sum(p[a] for p in anchors) / len(anchors) for a in (0, 1)) if anchors else None
         finite = [p for p in points if all(math.isfinite(v) for v in p)]
         source_id = _key(finite or ([anchor] if anchor and all(math.isfinite(v) for v in anchor) else []),
                          [p for p in front if all(math.isfinite(v) for v in p)])
-        geometry = _rectangle(points, front)
         existing = next((o for o in objects if o.plan_builtin and anchor and _inside(anchor, o)), None)
+        if existing is not None:
+            ep, ef = _corners(existing)
+            points, front = points or ep, front or ef  # 이미 확인한 기호 외곽·전면선을 글자 근거와 연결
+        geometry = _rectangle(points, front)
         if geometry is None:
-            if existing is not None and not points and not front:
-                meta = existing.plan_builtin.model_copy(update={"evidence": sorted(set(existing.plan_builtin.evidence + ["text"]))})
-                objects[objects.index(existing)] = existing.model_copy(update={"plan_builtin": meta})
-                continue
             review(source_id, "붙박이장 글자는 있지만 외곽과 문 전면선을 확정할 수 없어요. 위치와 치수를 확인해 주세요")
             continue
         poly, front, (cx, cy), width, depth, yaw = geometry
         source_id = _key(poly, front)
-        height = _height(c, _local_ceiling(poly, room))
+        keep_height = existing is not None and c.height_mm is None and not c.low and "height" not in existing.plan_builtin.estimated_fields
+        height = existing.bbox_m.h if keep_height else _height(c, _local_ceiling(poly, room))
         if height is None or (c.door_count is not None and not 1 <= c.door_count <= 64):
             review(source_id, "붙박이장 높이 또는 문짝 수가 다른 근거와 맞지 않아요. 확인해 주세요")
             continue
@@ -242,6 +254,9 @@ def attach_builtins(room, plan, x0, y0, leaves):
                 review(source_id, "붙박이장 외곽·전면선 근거가 서로 달라요. 확인해 주세요")
                 continue
             source_id = existing.plan_builtin.source_id
+            if c.door_count is not None and "door_count" not in existing.plan_builtin.estimated_fields and c.door_count != existing.plan_builtin.door_count:
+                review(source_id, "붙박이장 문짝 수 근거가 서로 달라요. 도면을 확인해 주세요")
+                continue
         if existing is None:
             if message := _blocked(poly, room, height):
                 review(source_id, message)
@@ -250,9 +265,9 @@ def attach_builtins(room, plan, x0, y0, leaves):
                 review(source_id, "다른 가구나 붙박이장과 겹쳐요. 도면의 외곽을 확인해 주세요")
                 continue
         n = c.door_count or (existing.plan_builtin.door_count if existing else 1)
-        estimated = [*inferred_scale, *(["height"] if c.height_mm is None else []),
+        estimated = [*inferred_scale, *(["height"] if c.height_mm is None and not keep_height else []),
                      *(["door_count"] if c.door_count is None and (existing is None or "door_count" in existing.plan_builtin.estimated_fields) else [])]
-        evidence = sorted({"text", "outline", "frontline", *(["height_dimension"] if c.height_mm is not None else []),
+        evidence = sorted({"text", "outline", "frontline", "scaled_outline", *(["height_dimension"] if c.height_mm is not None else []),
                            *(["low_cabinet_text"] if c.low else []), *(existing.plan_builtin.evidence if existing else [])})
         meta = PlanBuiltinMetadata(source_id=source_id, door_count=n, evidence=evidence, estimated_fields=estimated)
         ob = RoomObject(object_id="cl_" + source_id[3:], category="storage", bbox_m=BBox(w=round(width, 3), h=round(height, 3), d=round(depth, 3)),
