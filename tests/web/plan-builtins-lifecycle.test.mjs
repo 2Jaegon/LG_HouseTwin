@@ -44,6 +44,15 @@ test('drawing furniture inspector names the builtin and identifies estimated dim
   assert.doesNotMatch(box.innerHTML,/스캔된 가구/);
 });
 
+test('builtin inspector uses human-readable origin and position while ordinary scan keeps its id',()=>{
+  const o={...builtin,object_id:'cl_private_shape_hash',plan_builtin:{...builtin.plan_builtin,estimated_fields:['position']}};
+  const {box}=objectInspector(o);
+  assert.match(box.innerHTML,/도면 윤곽 기준/);
+  assert.match(box.innerHTML,/추정 치수: 위치/);
+  assert.doesNotMatch(box.innerHTML,/cl_private_shape_hash|추정 치수: position/);
+  assert.match(objectInspector({...o,plan_builtin:null}).box.innerHTML,/cl_private_shape_hash/);
+});
+
 function undoHistory(mapping={cl1:'drawing-a:one'}){
   const calls=[],toasts=[],env={project:{scene_state:{placements:[],plan_builtin_objects:mapping}},pid:'p',
     document:{getElementById:()=>({})},runEd:null,put:async(...args)=>calls.push(args),guard:f=>f,
@@ -148,7 +157,7 @@ test('2D builtin symbol follows evidenced doors while ordinary storage retains i
 });
 
 test('unresolved plan candidates are listed as checks, escaped, and cleared when no longer present',()=>{
-  const els=new Map(['planBuiltinReviews','extraBtn','extraBtn2'].map(id=>[id,{innerHTML:'',textContent:'',hidden:true}]));
+  const els=new Map(['planBuiltinReviews','planBuiltinReviewBtn','extraBtn','extraBtn2'].map(id=>[id,{innerHTML:'',textContent:'',hidden:true}]));
   const env={room:{plan_builtin_reviews:[{source_id:'private-shape',label:'붙박이장',message:'외곽 <확인> 필요'}]},document:{getElementById:id=>els.get(id)},esc:s=>String(s).replaceAll('<','&lt;').replaceAll('>','&gt;')};
   const a=src.indexOf('  const renderPlanBuiltinReviews = () => {');assert.ok(a>=0,'actual review renderer exists');
   const b=src.indexOf('\n  };',a)+5;
@@ -157,6 +166,37 @@ test('unresolved plan candidates are listed as checks, escaped, and cleared when
   assert.match(els.get('planBuiltinReviews').innerHTML,/외곽 &lt;확인&gt; 필요/);
   assert.doesNotMatch(els.get('planBuiltinReviews').innerHTML,/private-shape/);
   assert.match(els.get('extraBtn').textContent,/확인 1/);
+  assert.equal(els.get('planBuiltinReviewBtn').hidden,false);
+  assert.equal(els.get('planBuiltinReviewBtn').textContent,'붙박이장 확인 1');
   env.room.plan_builtin_reviews=[];render();assert.equal(els.get('planBuiltinReviews').hidden,true);
   assert.equal(els.get('extraBtn').textContent,'도면·실측');
+  assert.equal(els.get('planBuiltinReviewBtn').hidden,true);
+});
+
+test('review-only toolbar button opens the existing panel and Escape restores its focus',()=>{
+  const toolbar=src.slice(src.indexOf('<div class="toolbar">'),src.indexOf('<div class="live-bar"'));
+  assert.match(toolbar,/<div class="tool-main">\s*<button[^>]*id="planBuiltinReviewBtn"[^>]*hidden/);
+  const tag=toolbar.match(/<button[^>]*id="planBuiltinReviewBtn"[^>]*>/)?.[0];
+  assert.doesNotMatch(tag,/app-only/);
+  const els=new Map(),focused=[],scrolled=[],listeners=new Map();
+  for(const id of ['extraPop','extraBtn','extraBtn2','extraClose','planBuiltinReviewBtn','planBuiltinReviews']){
+    els.set(id,{hidden:true,classList:{toggle(){}},attrs:{},setAttribute(k,v){this.attrs[k]=v;},
+      addEventListener(k,f){listeners.set(`${id}:${k}`,f);},focus(){focused.push(id);},scrollIntoView(){scrolled.push(id);}});
+  }
+  const env={document:{getElementById:id=>els.get(id)},studio:{classList:{contains:()=>false}},showKeys(){}};
+  const a=src.indexOf('  const extraPop = document.getElementById("extraPop")'),b=src.indexOf('  // 전체 화면:',a);
+  vm.runInNewContext(`(()=>{${src.slice(a,b)}})()`,env);
+  assert.equal(typeof els.get('planBuiltinReviewBtn').onclick,'function');
+  els.get('planBuiltinReviewBtn').onclick();
+  assert.equal(els.get('extraPop').hidden,false);
+  assert.equal(els.get('planBuiltinReviewBtn').attrs['aria-expanded'],true);
+  assert.equal(focused.at(-1),'extraClose');
+  assert.equal(scrolled.at(-1),'planBuiltinReviews');
+  listeners.get('extraPop:keydown')({key:'Escape',preventDefault(){},stopPropagation(){}});
+  assert.equal(els.get('extraPop').hidden,true);
+  assert.equal(els.get('planBuiltinReviewBtn').attrs['aria-expanded'],false);
+  assert.equal(focused.at(-1),'planBuiltinReviewBtn');
+  els.get('extraBtn2').onclick();
+  listeners.get('extraPop:keydown')({key:'Escape',preventDefault(){},stopPropagation(){}});
+  assert.equal(focused.at(-1),'extraBtn2','existing mobile opener keeps its own focus return');
 });
