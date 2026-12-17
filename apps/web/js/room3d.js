@@ -203,7 +203,7 @@ export function furnish(model, isCurrent, categoryOf = () => null, colorOf = () 
     const cat = box.userData.category || categoryOf(box.name);
     if (!cat) continue;
     // 허리 높이 수납장은 주방 하부장(상판 있는 모델), 천장까지 닿거나 벽에 걸린 장은 민문 장 (furncolors.lookOf)
-    const look = lookFor(box.name) || lookOf(cat, box.scale.y, { base: box.position.y - box.scale.y / 2, ceiling, width: box.scale.x });
+    const look = box.userData.builtin_parts?.length ? "storage" : lookFor(box.name) || lookOf(cat, box.scale.y, { base: box.position.y - box.scale.y / 2, ceiling, width: box.scale.x });
     // 스캔 레인지가 몇 cm 두께면 상판에 얹힌 쿡탑이다: 서 있는 레인지 모델을 눌러 담지 않고 검은 유리판으로
     const flat = cat === "stove" && box.scale.y < COOKTOP_MAX_M;
     const built = box.userData.builtin_parts;
