@@ -20,3 +20,13 @@ export function wirePaneTabs(box, onPick) {
     onPick?.(k);
   }));
 }
+
+/** 숨은 탭 칸 안의 el로 보낼 때(스크롤·포커스) 그 탭을 먼저 연다 */
+export function revealPane(el) {
+  const pane = el?.closest?.("[data-pane]");
+  if (!pane?.hidden) return;
+  for (let box = pane.parentElement; box; box = box.parentElement) {
+    const tab = box.querySelector?.(`[data-pane-tab="${pane.dataset.pane}"]`);
+    if (tab) { tab.click(); return; }
+  }
+}
