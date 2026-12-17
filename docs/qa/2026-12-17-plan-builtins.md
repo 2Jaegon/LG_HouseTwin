@@ -50,4 +50,15 @@ fixture를 쓴 편집기 검증과 실제 AI 검증을 구분한다. 최초 실�
 
 사용 스킬: ECC `search-first`, `codebase-onboarding`, `tdd-workflow`, `git-workflow`, `verification-loop`; 실제 화면은 `ego-browser`.
 
-신규 기능은 PR #282에서 검토한다. 운영 배포·병합하지 않았다. 이전 작업 PR #266은 사용자 요청대로 일반 병합했으며 병합 커밋은 `62c8f4fb`다.
+최초 개발 검수는 운영 배포·병합 없이 진행했다. 이후 사용자가 PR #282 머지를 승인했다. 이전 작업 PR #266의 병합 커밋은 `62c8f4fb`다. 최종 병합·자동 배포 상태는 [PR #282](https://github.com/2Jaegon/LG_HouseTwin/pull/282)에서 확인한다.
+
+## 2026-12-17 · 머지 승인 후 통합 검수
+
+- 최신 `jaegon`의 창·문 복사, 맞춤장 제품·크기 편집과 탭 UI까지 통합했다(최종 기준 `bf90acd6`, 통합 `2b46eb43`). 서비스워커는 양쪽 모듈을 모두 보존해 `lgb-shell-v401`로 올렸다.
+- 독립 리뷰에서 삭제 외의 이동·크기/그룹 되돌리기에 원본 연결이 빠진 것을 발견했다. 4건 RED 후 원본 ID를 보존하도록 고쳐 18건 GREEN을 확인했고 재검토를 통과했다(`e70c10a0`). 다른 도면이 같은 ID를 재사용하면 그 객체는 변경하지 않는다.
+- 새 탭 UI에서 이전에 벽 길이 재기 탭을 본 경우에도 확인사항이 있는 도면 탭을 열도록 했다. RED 후 탭/붙박이장 관련 30건 GREEN, 별도 읽기 전용 리뷰 통과.
+- `925e4860` 기준 Python 전체 7,254건을 16묶음으로 실행: **7,239 통과, 12 skip, 3 xfail**, 실패·누락 0. 그 뒤 들어온 맞춤장 옆 장 추가 API와 최신 화면 통합은 `2b46eb43`에서 관련 12파일 **169 통과**로 추가 확인했다. 전수 실행과 이후 변경 검사를 구분한다.
+- 최종 웹 전체(`2b46eb43`): **1,787 통과, 4 skip**. JS 구문·diff 검사 통과, 코드 그래프 갱신 완료.
+- 로그: `python-merge-925e4860/summary.json`, `python-latest-delta.log`, `web-latest-final.log`, `undo-source-red.log`, `undo-source-green.log`, `review-tab-red.log`, `review-tab-green.log`.
+
+사용 스킬: ECC `git-workflow`, `verification-loop`. 새로운 운영 집 생성이나 데이터 재처리는 하지 않고, 승인된 PR의 일반 머지와 자동 배포 상태 확인만 진행한다.
