@@ -68,3 +68,9 @@ test('안 맞는 판정은 펼쳐 둔다', () => {
   const html = kitchen.cabPanelHtml({x:{...cab(), cab_check: check('no_fit')}, app:null, product:null, kind:{label:'냉장고장'}, finishes:{}, candidates:[], page:'product'});
   assert.match(html, /<details open class="cab-verdict/);
 });
+
+test('붙이기 탭: 문 없는 오픈 칸(하부·상부·키큰)도 따로 묶어 붙인다', () => {
+  const html = panel({page:'set'});
+  const group = html.match(/<div class="cab-attach open"[^>]*>([\s\S]*?)<\/div>/)?.[1] || '';
+  assert.deepEqual([...group.matchAll(/data-attach="([\w:]+)"/g)].map((m)=>m[1]), ['base:open','wall:open','tall:open']);
+});
