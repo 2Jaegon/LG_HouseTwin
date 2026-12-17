@@ -83,3 +83,9 @@ def test_union_joins_pieces_sharing_an_edge_but_not_a_corner():
     assert one and len(one) == 4 and poly_area(one) == pytest.approx(8, abs=1e-6)
     assert union([box(0, 0, 2, 2), box(2, 2, 4, 4)]) is None  # 꼭짓점만 닿음
     assert union([box(0, 0, 2, 2), box(3, 0, 4, 2)]) is None  # 떨어짐
+
+
+def test_slanted_sliver_left_by_drawn_zone_is_dropped():
+    """대각선으로 나뉜 예전 자동 영역 위에 반듯한 영역을 그리면 남는 세모 띠(평균 두께 0.2 m 남짓)는 '기타'로 남기지 않는다 (12-17)"""
+    kitchen = [(-0.91, -0.93), (-0.23, -6.83), (6.0, -6.83), (6.0, -0.93)]  # 집도면 스캔 집 주방 쪽: 거실과 맞닿은 변이 비스듬
+    assert leftover(kitchen, box(-0.6, -6.83, 6.0, -0.93)) == []
