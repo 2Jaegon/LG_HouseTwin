@@ -239,9 +239,20 @@ def test_bay_smaller_than_body_plus_clearance_is_no_fit():
     assert "폭" in r["summary"] and "36" in r["summary"]
 
 
-def test_styler_without_clearance_says_to_check_on_site():
+def test_styler_verified_directional_clearance_sizes_bay_without_approving_enclosure():
     from recommender.cabinet_fit import judge, size_bay
     st = prod("SC5GMR80S")
+    cab = size_bay(normalize(preset_cfg("bay_styler")), st)
+    assert {a: interior(cab)[a] for a in "whd"} == {"w": 670, "h": 1990, "d": 670}
+    r = judge(st, cab, None)
+    assert r["verdict"] == "unknown"  # clearance evidence is not built-in enclosure approval
+    assert r["clearance"] == {"need_mm": {"w": 670, "h": 1990, "d": 670}, "known": True, "fits": True}
+
+
+def test_styler_without_clearance_says_to_check_on_site():
+    from core.models import Clearance
+    from recommender.cabinet_fit import judge, size_bay
+    st = prod("SC5GMR80S").model_copy(update={"clearance_mm": Clearance()})
     cab = size_bay(normalize(preset_cfg("bay_styler")), st)
     assert {a: interior(cab)[a] for a in "whd"} == {"w": 600, "h": 1965, "d": 620}
     r = judge(st, cab, None)
