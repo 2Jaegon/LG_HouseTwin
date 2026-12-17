@@ -1,4 +1,4 @@
-"""Construction display for a plan-built-in envelope (m, Y up, front -Z).
+"""Construction display for a plan-built-in envelope (m, Y up, front +Z).
 
 Parts are visual fabrication intent, not certified installation clearance.
 One room object owns every part; both the browser and Blender use this list.
@@ -25,14 +25,14 @@ def builtin_parts(size, door_count=2):
     part("side_finish_l", (t,h,d), (-w/2+t/2,h/2,0))
     part("side_finish_r", (t,h,d), (w/2-t/2,h/2,0))
     part("top_finish", (w-2*t,trim,d), (0,h-trim/2,0))
-    part("back", (w-2*t,h-trim,toe/10), (0,(h-trim)/2,d/2-toe/20), "niche")
-    part("bottom", (w-2*t,t,d-t), (0,toe+t/2,t/2), "niche")
-    part("plinth", (w-2*t,toe,t), (0,toe/2,-d/2+2*t))
+    part("back", (w-2*t,h-trim,toe/10), (0,(h-trim)/2,-d/2+toe/20), "niche")
+    part("bottom", (w-2*t,t,d-t), (0,toe+t/2,-t/2), "niche")
+    part("plinth", (w-2*t,toe,t), (0,toe/2,d/2-2*t))
     inner_w, door_h = w-2*t, h-trim-toe-gap
     for i in range(count):
         leaf_w = inner_w/count-gap
         part(f"door_{i+1}", (leaf_w,door_h,t),
-             (-inner_w/2+inner_w/count*(i+.5),toe+door_h/2,-d/2+t/2))
+             (-inner_w/2+inner_w/count*(i+.5),toe+door_h/2,d/2-t/2))
     for i in range(1, max(2, math.ceil((h-toe)/.65))):
         y = toe+(h-trim-toe)*i/max(2,math.ceil((h-toe)/.65))
         part(f"shelf_{i}", (w-2*t,t,d-2*t), (0,y,0), "niche")

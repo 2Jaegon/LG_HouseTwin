@@ -1,4 +1,4 @@
-// 서버에서 계산한 동일 부재를 웹에서도 사용한다. 원점은 장의 바닥 가운데, 전면은 -Z.
+// 서버에서 계산한 동일 부재를 웹에서도 사용한다. 원점은 장의 바닥 가운데, 전면은 +Z.
 import * as THREE from 'three';
 
 export function builtinFurniture(parts) {
