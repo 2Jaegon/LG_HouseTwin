@@ -945,6 +945,12 @@ class DesignDraftIn(BaseModel):
     needs: Optional[NeedsIn] = None  # 대화로 모은 가전 조건 (추천 패널과 같은 것)
 
 
+class PhotoConfirmationIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    token: str = Field(min_length=1, max_length=16_000)
+    target_id: str = Field(min_length=1, max_length=120)
+
+
 class AssistIn(BaseModel):
     prompt: str = Field("", max_length=500)
     image: Optional[str] = Field(None, max_length=7_500_000)  # 하우니에 붙인 사진 (data URL, 5MB 안). 저장하지 않는다
@@ -955,12 +961,14 @@ class AssistIn(BaseModel):
     budget: Optional[int] = Field(None, ge=100_000, le=100_000_000)  # 생활에 맞는 가전을 고를 때 지킬 LG 가전 합계
     kitchen_active: bool = False  # 하우니 주방 만들기 카드가 열려 있음 (모델 고르는 말만 그 카드로 보낸다)
     design: Optional[DesignDraftIn] = None  # 하우니와 설계하기 모드: 말을 초안 조건으로만 바꾼다 (집은 그대로)
+    photo_confirmation: Optional[PhotoConfirmationIn] = None
 
 
 @app.post("/api/projects/{pid}/assist")
 def assist(pid: str, body: AssistIn, s: Service = S):
     return s.assist(pid, body.prompt, body.image, body.categories, body.life.model_dump() if body.life else None, body.budget,
-                    kitchen_active=body.kitchen_active, design=body.design.model_dump() if body.design else None)
+                    kitchen_active=body.kitchen_active, design=body.design.model_dump() if body.design else None,
+                    photo_confirmation=body.photo_confirmation.model_dump() if body.photo_confirmation else None)
 
 
 class DesignApplyIn(BaseModel):
@@ -987,6 +995,7 @@ class AreaDesignIn(BaseModel):
     finishes: Optional[AreaFinishesIn] = None
     photo_materials: Optional[Materials] = None
     photo_floor_kind: Optional[Literal["wood", "tile", "unknown"]] = None
+    photo_changes_token: Optional[str] = Field(None, min_length=1, max_length=16_000)
     design_profile_id: Optional[str] = Field(None, min_length=1, max_length=64)
     preserve_finishes: Optional[list[Literal["countertop", "wall", "floor", "cabinet"]]] = Field(None, max_length=4)
     expected_fingerprint: Optional[str] = Field(None, min_length=1, max_length=64)

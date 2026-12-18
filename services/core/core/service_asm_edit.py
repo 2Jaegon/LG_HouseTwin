@@ -27,7 +27,7 @@ STATE_KEYS = ("placements", "cab_runs", "kitchen_assembly", "kitchen")
 # (패널에서 장만 고친 것을 되돌릴 때 그 사이 따로 바꾼 벽지까지 돌아가지 않게). 집 스타일(project.style)도 이때만
 FINISH_KEYS = ("finish_ids", "materials", "wall_colors", "room_finishes", "room_floors")
 # 하우니 '지금 것 고치기'는 집 정보의 가족 수도 바꾼다: 그 고치기를 되돌릴 때만 집 정보까지
-EXTRA_KEYS = {"_finishes": FINISH_KEYS, "_home": ("home",)}
+EXTRA_KEYS = {"_finishes": FINISH_KEYS, "_home": ("home",), "_groups": ("groups",)}
 # 하우니가 '적용한 안' 표시: 되돌리면 적용 전 표시로 (남아 있으면 다음 말을 '지금 것 고치기'로 읽는다)
 APPLIED = ("hauni_design", "hauni_kitchen")
 HIDDEN = "hidden_objects"
@@ -63,6 +63,10 @@ class AsmEditMixin:
                    if was_poses.get(i) != now_poses.get(i)}
         if touched:
             snap["_object_poses"] = touched
+        old_groups, new_groups = (q["scene_state"].get("groups") for q in (p_before, p_after))
+        if old_groups != new_groups:
+            snap["_groups"] = True
+            snap["groups"] = copy.deepcopy(old_groups)
         h["past"] = (h["past"] + [snap])[-HIST_MAX:]
         h["future"] = []
         p_after["scene_state"]["asm_history"] = h
@@ -76,6 +80,9 @@ class AsmEditMixin:
             raise self._invalid("다시 할 것이 없어요" if redo else "되돌릴 것이 없어요")
         snap = h[src].pop()
         back = self._asm_snap(p, bool(snap.get("_finishes")), bool(snap.get("_home")))
+        if snap.get("_groups"):
+            back["_groups"] = True
+            back["groups"] = copy.deepcopy(ss.get("groups"))
         if snap.get("_hidden"):
             back["_hidden"] = {"hid": snap["_hidden"]["shown"], "shown": snap["_hidden"]["hid"]}
         h[dst] = (h[dst] + [back])[-HIST_MAX:]

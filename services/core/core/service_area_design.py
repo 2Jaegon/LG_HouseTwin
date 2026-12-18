@@ -76,7 +76,10 @@ def zone_scene_issues(room, before, after, polygon):
 
 
 class AreaDesignMixin:
-    def _area_photo_turn(self, pid, prompt, photo, draft):
+    def _area_photo_turn(self, pid, prompt, photo, draft, confirmation=None):
+        from .ai_photo_intent import read_photo_intent
+        from .photo_object_changes import photo_turn_binding, resolve_photo_targets, seal_photo_token
+
         p = self.get_project(pid)
         base = {"type": "design_photo"}
         zone_id = draft.get("zone_id")
@@ -91,10 +94,41 @@ class AreaDesignMixin:
             prompt)
         mood = re.search(r"(?:사진|이\s*느낌)\s*(?:같은|과\s*같은|의)?\s*분위기", prompt)
         asks_for_layout = re.search(r"(?:배치|위치)(?:도|를|는)?\s*(?:다시|바꿔|변경|옮겨|해\s*줘)", prompt)
-        layout = kitchen and not (finish_only or (mood and not asks_for_layout))
-        scope = "plans" if layout or (kitchen and not draft.get("no_appliances")
-                and (draft.get("skus") or draft.get("existing"))
-                and not any(self._profile_members(p, selected).values())) else "finishes"
+        intent = {} if confirmation else read_photo_intent(prompt)
+        skus = list(draft.get("skus") or [])
+        changes = {"remove_ids": [], "remove_skus": [], "keep_labels": [], "remove_labels": []}
+        token, report = None, []
+        preserve_scene = False
+        if confirmation or intent.get("keep") or intent.get("remove"):
+            room = self.get_room(pid)
+            fingerprint = self._area_design_fingerprint(room, p, selected, {})
+            binding = photo_turn_binding(fingerprint, prompt, photo, skus)
+            edit = resolve_photo_targets(self, room, p, selected, skus, intent, binding, confirmation)
+            if edit["status"] != "resolved":
+                return {**result, **edit}
+            intent, changes = edit["intent"], edit["changes"]
+            preserve_scene = edit["has_scene"] and bool(edit["preserve_scene"] or changes["remove_ids"] or
+                changes["remove_skus"] or edit["missing"] or edit["unavailable"])
+            if changes["remove_ids"] or changes["remove_skus"]:
+                token = seal_photo_token("changes", scene=fingerprint, **changes)
+            for sku in changes["remove_skus"]:
+                skus.remove(sku)
+            if changes["keep_labels"]:
+                report.append("·".join(changes["keep_labels"]) + " 유지")
+            if changes["remove_labels"]:
+                report.append("·".join(changes["remove_labels"]) + " 제외")
+            if edit["missing"]:
+                report.append("현재 영역·담은 가전에서 찾지 못함 · " + "·".join(edit["missing"]))
+            if edit["unavailable"]:
+                report.append("고정되거나 연결된 물건 유지 · " + "·".join(edit["unavailable"]))
+        mode = intent.get("mode") or ("finish" if finish_only or (mood and not asks_for_layout) else "layout")
+        layout = kitchen and mode == "layout" and not preserve_scene
+        pending_empty = bool(changes.get("remove_skus") and not skus and not draft.get("existing"))
+        scope = "plans" if not preserve_scene and not pending_empty and (layout or (
+            kitchen and not draft.get("no_appliances") and (skus or draft.get("existing"))
+            and not any(self._profile_members(p, selected).values()))) else "finishes"
+        if scope == "finishes" and token:
+            layout = False
         data = self._read_photo(photo)
         if data:
             ref = style_ref.validate(data)
@@ -107,8 +141,12 @@ class AreaDesignMixin:
                 note = f"사진에서 읽은 {applied}을 미리보기에서 확인해 보세요."
                 if not kitchen and not finish_only:
                     note = "이 공간에서는 사진의 마감만 미리 볼 수 있어요."
+                if report:
+                    note = " / ".join([*report, f"사진의 {applied} 반영"])
                 return {**result, "status": "ready", "mode": "layout" if layout else "finish",
-                        "preview": scope, "reference": ref.model_dump(mode="json"), "message": note}
+                        "preview": scope, "reference": ref.model_dump(mode="json"), "message": note,
+                        "object_changes": changes,
+                        **({"photo_changes_token": token} if token else {})}
         return {**result, "status": "unreadable",
                 "message": "사진에서 적용할 특징을 읽지 못했어요. 사진을 다시 첨부하거나 원하는 색·마감을 글로 알려 주세요."}
 
@@ -255,6 +293,18 @@ class AreaDesignMixin:
             q = copy.deepcopy(p)
         else:
             raise Invalid("지원하지 않는 영역 설계예요")
+        removal = None
+        if token := request.get("photo_changes_token"):
+            from .photo_object_changes import apply_photo_removals, open_photo_token
+            removal = open_photo_token(token, "changes")
+            current = self._area_design_fingerprint(room, p, selected, {})
+            if not removal or removal["scene"] != current:
+                raise Conflict("영역·가구 조건이 바뀌었어요. 사진 요청부터 다시 미리 봐 주세요")
+            if action != "finishes" or not request.get("photo_materials"):
+                raise Invalid("사진과 함께 요청한 제외는 같은 영역의 마감 미리보기에서 적용해 주세요")
+            if not apply_photo_removals(self, room, q, selected, removal["remove_ids"]):
+                raise Conflict("선택한 물건을 지금 영역에서 제외할 수 없어요. 다시 미리 봐 주세요")
+        before_finish = copy.deepcopy(q) if removal and removal["remove_ids"] else p
         finishes = dict(request.get("finishes") or {})
         material = request.get("photo_materials")
         preserve = request.get("preserve_finishes") or []
@@ -266,7 +316,7 @@ class AreaDesignMixin:
             if not profile_id and selected["purpose"] == "kitchen":
                 photo_ids, photo_labels = self._photo_finish_cabinets(q, material, self._profile_members(q, selected), preserve)
                 if photo_ids:
-                    assessment = self._profile_rejudge(room, p, q, selected, photo_ids)
+                    assessment = self._profile_rejudge(room, before_finish, q, selected, photo_ids)
                     if assessment["installation"]["status"] == "check":
                         issues.append({"code": "installation_check", "level": "check", "label": "바꾼 장의 설치와 문 열림은 현장에서 확인해 주세요"})
         count = self._area_design_finishes(q, selected, finishes, room=room)
@@ -276,10 +326,12 @@ class AreaDesignMixin:
         if profile_id:
             _, ids = self._asm_apply_profile(q, profile_id, selected,
                 preserve_finishes=request.get("preserve_finishes"), preview=True)
-            assessment = self._profile_rejudge(room, p, q, selected, ids)
+            assessment = self._profile_rejudge(room, before_finish, q, selected, ids)
             if assessment["installation"]["status"] == "check":
                 issues.append({"code": "installation_check", "level": "check", "label": "바꾼 장의 설치와 문 열림은 현장에서 확인해 주세요"})
-        if action == "finishes" and not (count or profile_id or photo_ids):
+        if removal and removal["remove_ids"] and not (profile_id or photo_ids):
+            self._profile_rejudge(room, before_finish, q, selected, ())
+        if action == "finishes" and not (count or profile_id or photo_ids or removal):
             raise Invalid("사진에서 이 영역에 적용할 수 있는 마감을 찾지 못했어요" if material else "영역에 적용할 벽지·바닥 마감을 골라 주세요")
         bad = zone_scene_issues(room, p, q, selected["polygon_m"])
         if bad:
@@ -289,8 +341,12 @@ class AreaDesignMixin:
                "notes": ["기존 가구는 유지해요. 새 TV장만 영역 안에 추가해요."] if preset else []}
         if profile_id:
             out["notes"].append("장 마감과 부위별 선택을 함께 확인해요." if count else "선택한 영역의 장 마감이에요.")
-        if material:
-            out["notes"].extend(["현재 가전·가구의 위치와 치수를 유지한 사진 마감이에요.", *photo_labels])
+        if removal:
+            out["notes"].append("·".join(removal["remove_labels"]) + " 제외")
+        if material and (count or photo_ids or profile_id):
+            out["notes"].extend(["유지한 가전·가구의 위치와 치수는 그대로예요.", *photo_labels])
+        elif material and removal:
+            out["notes"].append("이 영역에 적용할 사진 마감이 없어 기존 마감을 유지했어요.")
         if request.get("reference_id"):
             out["notes"].append("이 공간의 레퍼런스 형상 자동 적용은 지원하지 않아요. 등록 가구와 선택 마감만 반영해요.")
         if not commit:

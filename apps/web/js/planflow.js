@@ -35,7 +35,7 @@ export function newFlow(pre = {}) { // pre: 온보딩에서 고른 구매 예정
     dining_mode:'separate',...seatDefaults(pre.people,pre.people_count),dining_seats_edited:false,island_shapes:null,display_tall:'prefer',hood_style:'hidden',recommendations:[] };
 }
 
-export const invalidateFlow = (fs) => { fs.plans = null; fs.moreOpen = false; fs.previewId = null; fs.error = null; fs.busy = false; fs.reviewPreviewLoading = false; fs.status = null;fs.areaBusy=false;fs.areaPreview=null;fs.areaError=null; fs.requestSeq = (fs.requestSeq || 0) + 1; };
+export const invalidateFlow = (fs) => { fs.plans = null; fs.moreOpen = false; fs.previewId = null; fs.error = null; fs.busy = false; fs.reviewPreviewLoading = false; fs.status = null;fs.areaBusy=false;fs.areaPreview=null;fs.areaError=null; if (fs.photoDesign?.objectChanges) fs.photoDesign=null; fs.requestSeq = (fs.requestSeq || 0) + 1; };
 const reset = invalidateFlow;
 /** 이전 화면에서 확정한 모델/수량만 교체한다. 설계 영역·조건과 취향은 보존한다. */
 export function replaceAppliances(fs, skus) {
@@ -101,7 +101,16 @@ export function applyHouseholdContext(fs,context) {
 export const locationReady = fs => fs.scope === "kitchen"||fs.areaFirst&&fs.scope==='space' ? !!fs.zone?.zone_id : fs.scope === "wall" && !!fs.wall_id && !!fs.wall_range_mm;
 /** 하우니와 설계하기: '설계 안에서 이동 허용'한 이미 놓은 가전 (designdraft.js). 배치안은 새로 살 가전 + 이 가전으로 만든다 */
 export const reuseIds = fs => Object.entries(fs.existing || {}).filter(([, e]) => e?.mode === "move").map(([id]) => id);
-export const planSkus = fs => [...fs.skus, ...reuseIds(fs).map(id => fs.existing[id].sku)];
+export function photoSkus(fs, changes = fs.photoDesign?.objectChanges) {
+  const removals = [...(changes?.remove_skus || [])];
+  return fs.skus.filter(sku => {
+    const index = removals.indexOf(sku);
+    if (index < 0) return true;
+    removals.splice(index, 1);
+    return false;
+  });
+}
+export const planSkus = (fs, changes) => [...photoSkus(fs, changes), ...reuseIds(fs).map(id => fs.existing[id].sku)];
 export const planReady = fs => !!locationReady(fs) && (!fs.areaFirst||!fs.needs_wall) && (planSkus(fs).length > 0 || !!fs.hauni && Object.keys(fs.existing || {}).length > 0 || needsKitchenCheck(fs)) && !fs.siteDirty && !fs.siteSaving && !fs.ka;
 const areaOf = (fs) => fs.plans && fs.plans.scope === "kitchen"
   ? { auto: fs.plans.walls_auto || fs.plans.walls_allowed || [], allowed: fs.plans.walls_allowed || [], items: fs.plans.items || [] } : fs.area;
@@ -159,12 +168,11 @@ export function planRequest(fs) {
   if (fs.scope !== "space") { req.display_tall=fs.display_tall;req.hood_style=fs.hood_style; }
   if (fs.scope === "kitchen" && fs.walls) req.walls = [...fs.walls];
   if (fs.scope === "kitchen" && fs.clear?.length) req.clear = [...fs.clear];
-  if (fs.photoDesign && fs.scope === "kitchen") {
+  if (fs.photoDesign && fs.photoDesign.preview !== 'finishes' && fs.scope === "kitchen") {
     req.photo_mode = fs.photoDesign.mode;
     req.reference_analysis = fs.photoDesign.reference;
     if (Object.keys(fs.selected_finishes || {}).length) req.area_finishes = { ...fs.selected_finishes };
     if (fs.preserve_finishes?.length) req.preserve_finishes = [...fs.preserve_finishes];
-    if (fs.design_profile_id) req.design_profile_id = fs.design_profile_id;
   } else if (fs.reference_id) req.reference_id = fs.reference_id;
   if (fs.construction || fs.hauni&&fs.areaFirst&&fs.scope==='kitchen') req.construction = fs.construction || "keep";
   if (fs.priority) req.priority = fs.priority; // 먼저 볼 것: 동선 | 수납
@@ -392,7 +400,9 @@ function planResultsHtml(fs,h) {
     const pending = fs.busy || fs.reviewPreviewLoading ? '<p role="status">배치안을 계산하고 있어요.</p>' : "";
     const guidance = !pending && !fs.plans && !fs.error && !questions.length && !fs.areaPreview && !fs.areaBusy
       ? '<p class="hint-sm">설계 조건에서 미리보기를 누르면 배치안을 볼 수 있어요.</p>' : "";
-    return `<section class="pfl-step" data-panel-section="results"><h4>미리보기</h4>${pending}${kitchenCheckHtml(questions)}${guidance}${fs.status ? statusHtml(fs.status,h) : ""}${plansHtml(fs,h)}</section>`;
+    const exclusions = fs.photoDesign?.objectChanges?.remove_labels || [];
+    const photoNotes = exclusions.length ? `<p class="pfl-note">이번 미리보기에서 제외 · ${esc(exclusions.join(' · '))}</p>` : '';
+    return `<section class="pfl-step" data-panel-section="results"><h4>미리보기</h4>${pending}${photoNotes}${kitchenCheckHtml(questions)}${guidance}${fs.status ? statusHtml(fs.status,h) : ""}${plansHtml(fs,h)}</section>`;
   }
   return `<section class="pfl-step" data-panel-section="results"><h4>${fs.hauni ? "미리보기" : "배치안 보고 적용하기"}</h4><button class="primary" data-pf-run${!planReady(fs) || fs.busy || questions.length ? " disabled" : ""}>${fs.busy ? "만드는 중…" : fs.hauni ? "미리보기 만들기" : runLabel(fs.scope)}</button>${kitchenCheckHtml(questions)}${fs.hauni ? '<p class="hint-sm">미리보기는 집을 바꾸지 않아요. \'이 안 적용\'을 눌러야 바뀌어요.</p>' : ""}${!planReady(fs) && !planSkus(fs).length ? '<p class="hint-sm">가전을 선택하면 배치안을 만들 수 있어요.</p>' : ""}${fs.status ? statusHtml(fs.status,h) : ""}${plansHtml(fs,h)}</section>`;
 }

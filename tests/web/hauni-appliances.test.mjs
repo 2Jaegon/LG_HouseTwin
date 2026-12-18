@@ -132,9 +132,10 @@ test('첨부 사진과 현재 영역·가전을 한 요청에 보내며 늦은 �
    previewPhoto:r=>{previews.push(r);return 'plans';}};
  const env={pid:'p',botForm:{dataset:{}},bot:{classList:{add(){},remove(){}}},say:()=>wait,
    esc:String,DOTS:'...',runEd:editor,kit:{active:()=>false},botLog:{},
-   setPhoto(){},post:async(path,body)=>{posted={path,body};return new Promise(r=>{receive=r;});}};
+   setPhoto(){},syncHauniPrompt(){},post:async(path,body)=>{posted={path,body};return new Promise(r=>{receive=r;});}};
  const ask=actual('remodel','ask',env);
- const ready={type:'design_photo',status:'ready',zone_id:'k',zone_name:'주방',mode:'layout',message:'미리보기'};
+ const ready={type:'design_photo',status:'ready',zone_id:'k',zone_name:'주방',mode:'layout',message:'미리보기',
+   object_changes:{remove_ids:[],remove_skus:[],keep_labels:[],remove_labels:[]}};
  const image='data:image/png;base64,fixture';
  let complete=ask('사진처럼 배치해 줘',image);
  assert.equal(posted.path,'/api/projects/p/assist');

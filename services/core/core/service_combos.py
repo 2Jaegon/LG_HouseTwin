@@ -382,7 +382,7 @@ class ComboMixin:
 
     def assist(self, pid: str, prompt: str, image: str | None = None, categories: list[str] | None = None,
                life: dict | None = None, budget: int | None = None, kitchen_active: bool = False,
-               design: dict | None = None) -> dict:
+               design: dict | None = None, photo_confirmation: dict | None = None) -> dict:
         """하우니 한 번. 꾸미기·분위기를 말하거나 사진을 붙이면 조합 2~3개, 제품만 물으면 이 집에 맞는 하나 + 대안 둘.
         사진은 AI에 한 번 보내고 버린다 (저장하지 않음)."""
         from .service import Invalid
@@ -397,7 +397,7 @@ class ComboMixin:
         if not prompt and not photo:
             raise Invalid("원하는 것을 적거나 사진을 붙여 주세요")
         if photo is not None and design is not None and design.get("area_first"):
-            return self._area_photo_turn(pid, prompt, photo, design)
+            return self._area_photo_turn(pid, prompt, photo, design, photo_confirmation)
         if photo is None and (aimed := self._target_turn(pid, prompt)) is not None:  # '#번호'로 콕 집은 대상만 고친다
             return aimed
         if design is not None and photo is None:  # 하우니와 설계하기: 말은 왼쪽 초안의 조건으로만 (core/hauni_draft.py)

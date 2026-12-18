@@ -6,9 +6,9 @@ const esc = value => String(value).replace(/[&<>"']/g, c => ({
 export const needsKitchenCheck = fs => !!(fs.hauni && fs.areaFirst && fs.scope === 'kitchen' &&
   fs.zone?.zone_id && fs.pickMode !== 'none');
 
-export function kitchenCheckRequest(fs) {
+export function kitchenCheckRequest(fs, newSkus = fs.skus) {
   if (!needsKitchenCheck(fs)) return null;
-  return { new_skus: [...fs.skus], existing: fs.existing || {}, answers: fs.kitchenCheckAnswers || {} };
+  return { new_skus: [...newSkus], existing: fs.existing || {}, answers: fs.kitchenCheckAnswers || {} };
 }
 
 function selection(fs) {

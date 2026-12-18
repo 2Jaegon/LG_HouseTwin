@@ -105,13 +105,14 @@ export function areaFinishHtml(fs,h,{compact=false}={}){
  return `<details class="${compact?'pfl-site hd-finish-parts':'pfl-step'}" data-panel-section="area-finishes"><summary>${compact?'부위별로 바꾸기':'이 영역 색·마감'}</summary>${['wall','floor'].map(kind=>`<p>${kind==='wall'?'벽지':'바닥'}</p><div class="re-chips">${compact?`<button type="button" class="ghost small" data-hd-area-finish="" data-kind="${kind}" aria-pressed="${!fs.selected_finishes?.[kind]}">현재 ${kind==='wall'?'벽지':'바닥'} 유지</button>`:''}${finishes.filter(f=>f.kind===kind).flatMap(f=>(f.tones||[]).map(t=>`<button type="button" class="ghost small${fs.selected_finishes?.[kind]?.id===f.id&&fs.selected_finishes?.[kind]?.tone===t.hex?' on':''}" data-hd-area-finish="${esc(f.id)}" data-kind="${kind}" data-tone="${esc(t.hex)}" aria-pressed="${fs.selected_finishes?.[kind]?.id===f.id&&fs.selected_finishes?.[kind]?.tone===t.hex}">${esc(t.name||f.label||f.id)}</button>`)).join('')||'<span class="hint-sm">사용 가능한 마감을 읽는 중이에요.</span>'}</div>`).join('')}${!compact&&Object.keys(fs.selected_finishes||{}).length?'<button type="button" class="ghost" data-hd-area-preview="finishes">영역 마감 미리보기</button>':''}<p class="hint-sm">선택한 영역에만 적용해요. 구분해 칠할 수 없는 면은 제한을 알려 드려요.</p></details>`;
 }
 export function areaResultHtml(fs){
- const p=fs.areaPreview;return `${fs.areaBusy?'<p role="status">선택 영역의 설치·배치를 확인하는 중…</p>':''}${fs.areaError?`<p class="pfl-err" role="alert" data-panel-section="results">${esc(fs.areaError)}</p>`:''}${p?`<section class="pfl-step"><h4>${fs.areaAction==='finishes'?'마감 미리보기':'미리보기'}</h4>${(p.notes||[]).map(n=>`<p>${esc(typeof n==='string'?n:n.label)}</p>`).join('')}<p>${p.installation_status==='fit'?'배치 조건 확인':'설치 확인 필요'}</p><button type="button" class="primary" data-hd-area-apply${fs.areaBusy?' disabled':''}>이 설계 적용</button><button type="button" class="ghost" data-hd-area-cancel>취소</button></section>`:''}`;
+ const p=fs.areaPreview, photo=fs.photoDesign?.preview==='finishes', exclusions=photo?fs.photoDesign.objectChanges?.remove_labels||[]:[];
+ return `${fs.areaBusy?'<p role="status">선택 영역의 설치·배치를 확인하는 중…</p>':''}${fs.areaError?`<p class="pfl-err" role="alert" data-panel-section="results">${esc(fs.areaError)}</p>`:''}${p?`<section class="pfl-step" data-panel-section="results"><h4>${fs.areaAction==='finishes'?'마감 미리보기':'미리보기'}</h4>${(p.notes||[]).map(n=>`<p>${esc(typeof n==='string'?n:n.label)}</p>`).join('')}<p>${p.installation_status==='fit'?'배치 조건 확인':'설치 확인 필요'}</p><button type="button" class="primary" data-hd-area-apply${fs.areaBusy?' disabled':''}>${photo?'이 안 적용':'이 설계 적용'}</button><button type="button" class="ghost" data-hd-area-cancel>취소</button></section>`:''}`;
 }
 export function candidateDesignSpec(fs,candidate){
  const spec={...candidate.spec};if(!fs.areaFirst||fs.scope!=='kitchen')return spec;
  if(!fs.zone?.zone_id||spec.zone_id!==fs.zone.zone_id)throw new Error('선택 영역이 미리보기와 달라요. 배치안을 다시 만들어 주세요');
  if(Object.keys(fs.selected_finishes||{}).length)spec.area_finishes={...spec.area_finishes,...copy(fs.selected_finishes)};
- if(fs.design_profile_id)spec.design_profile_id=fs.design_profile_id;
+ if(fs.design_profile_id&&!fs.photoDesign)spec.design_profile_id=fs.design_profile_id;
  if(fs.preserve_finishes?.length)spec.preserve_finishes=[...fs.preserve_finishes];
  return spec;
 }

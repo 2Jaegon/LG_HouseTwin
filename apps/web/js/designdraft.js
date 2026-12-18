@@ -351,7 +351,7 @@ export function designAppsHtml(fs, h, manual = "") {
   // 설문 중에도 가전 탭을 유지한다. 답한 조건은 위 내 설계에 표시한다.
   if (surveyStep(summary)) return '<div data-panel-section="appliances"></div>';
   if(guided&&!fs.pickMode&&!fs.catalogComparison){
-    return `<section class="pfl-step" data-panel-section="appliances"><h4>가전을 어떻게 준비할까요?</h4>
+    return `<section class="pfl-step" data-panel-section="appliances" data-hd-appliance-prep><h4>가전을 어떻게 준비할까요?</h4>
       <div class="pfl-scopes">${preparedChoices().map(c=>`<button type="button" class="pfl-scope" data-hd-prepare="${c.mode}"><b>${c.label}</b></button>`).join('')}</div></section>`;
   }
   const list = h.existingList?.() || { target: [], other: [], unverified: [] };
