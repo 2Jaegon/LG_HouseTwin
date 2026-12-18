@@ -7,7 +7,6 @@ import { placedSvg, planView } from "./plan.js";
 import { withZoneNames } from "./wallnames.js";
 import { ELEVATOR, JOURNEY, STATE, groupItems, remaining, roleTabs, verDate } from "./handover.js";
 
-const del = (p) => api(p, { method: "DELETE" });
 const st = (s) => `<span class="ho-st s-${STATE[s]?.[0] ?? "unk"}">${esc(STATE[s]?.[1] ?? s)}</span>`;
 const AX = [["w_mm", "폭"], ["h_mm", "높이"], ["d_mm", "깊이"]];
 const valuesText = (v) => (v ? AX.filter(([k]) => v[k] != null).map(([k, t]) => `${t} ${mm(v[k])}`).join(", ") + " mm" : "");
@@ -19,9 +18,9 @@ const FAIL = { 410: "고객이 이 링크를 끊었어요. 새 링크를 고객�
 export async function rolePage(token) {
   document.body.dataset.route = "s";
   $app.innerHTML = `<section class="ho-page"><p class="muted">불러오는 중…</p></section>`;
-  const url = `/api/handover/${encodeURIComponent(token)}`;
+  const t = encodeURIComponent(token);
   let v;
-  try { v = await api(url); }
+  try { v = await api(`/api/handover/${t}`); }
   catch (e) { $app.innerHTML = `<section class="ho-page"><p class="ho-empty">${esc(FAIL[e.status] || e.message)}</p></section>`; return; }
   let tab = "todo", openIssue = null;
 
@@ -87,7 +86,7 @@ export async function rolePage(token) {
       for (const [k] of AX) { const n = String(fd.get(k) ?? "").replace(/[^\d]/g, ""); if (n) values[k] = Number(n); }
       const note = String(fd.get("note") ?? "").trim();
       if (status === "issue" && !note) { toast("무엇이 문제인지 적어 주세요", true); return; }
-      const r = await post(`${url}/answers`, { item_id: f.dataset.id, status, values: Object.keys(values).length ? values : null, note: note || null });
+      const r = await post(`/api/handover/${t}/answers`, { item_id: f.dataset.id, status, values: Object.keys(values).length ? values : null, note: note || null });
       v.items = v.items.map((x) => (x.id === r.id ? { ...x, state: r.state, answer: r.answer } : x));
       openIssue = null;
       toast(status === "ok" ? "보냈어요" : "문제를 보냈어요");
@@ -136,8 +135,7 @@ const ORDER = { issue: 0, recheck: 1, ok: 2, gone: 3 };
 
 export async function openHandover(pid, onChange = () => {}) {
   if (document.querySelector(".mv.ho")) return;
-  const base = `/api/projects/${pid}/handover`;
-  let v = await api(base), tab = "send";
+  let v = await api(`/api/projects/${pid}/handover`), tab = "send";
   const root = document.createElement("div");
   root.className = "mv ho";
   root.setAttribute("role", "dialog");
@@ -147,7 +145,7 @@ export async function openHandover(pid, onChange = () => {}) {
   const close = () => { root.remove(); document.removeEventListener("keydown", onKey); };
   const onKey = (e) => { if (e.key === "Escape") close(); };
   document.addEventListener("keydown", onKey);
-  const reload = async () => { v = await api(base); render(); };
+  const reload = async () => { v = await api(`/api/projects/${pid}/handover`); render(); };
 
   const verLine = () => {
     if (!v.version) return `<p class="ho-ver-line">아직 보낸 기준본이 없어요. 링크를 만들면 지금 집이 v1이 돼요.</p>`;
@@ -214,22 +212,22 @@ export async function openHandover(pid, onChange = () => {}) {
     root.querySelector("#hoClose").onclick = close;
     root.querySelectorAll("[data-tab]").forEach((b) => (b.onclick = guard(async () => { tab = b.dataset.tab; await reload(); }))); // 업체가 그사이 보낸 확인도 보이게
     const freeze = root.querySelector("#hoFreeze");
-    if (freeze) freeze.onclick = guard(async () => { const r = await post(`${base}/versions`, {}); toast(`기준본 v${r.n}을 보냈어요`); await reload(); });
+    if (freeze) freeze.onclick = guard(async () => { const r = await post(`/api/projects/${pid}/handover/versions`, {}); toast(`기준본 v${r.n}을 보냈어요`); await reload(); });
     root.querySelectorAll("[data-journey]").forEach((b) => (b.onclick = guard(async () => {
-      v = await put(`${base}/profile`, { ...v.profile, journey: v.journey === b.dataset.journey ? null : b.dataset.journey }); render();
+      v = await put(`/api/projects/${pid}/handover/profile`, { ...v.profile, journey: v.journey === b.dataset.journey ? null : b.dataset.journey }); render();
     })));
     root.querySelectorAll("[data-make]").forEach((b) => (b.onclick = guard(async () => {
       const role = b.dataset.make, wc = root.querySelector(`[data-contact="${role}"]`)?.checked;
-      const lk = await post(`${base}/links`, { role, with_contact: !!wc });
+      const lk = await post(`/api/projects/${pid}/handover/links`, { role, with_contact: !!wc });
       await navigator.clipboard?.writeText(linkUrl(lk.url_hash)).catch(() => {});
       toast("링크를 만들고 복사했어요");
       await reload();
     })));
     root.querySelectorAll("[data-copy]").forEach((b) => (b.onclick = () =>
       navigator.clipboard.writeText(linkUrl(b.dataset.copy)).then(() => toast("링크를 복사했어요"), () => toast(linkUrl(b.dataset.copy)))));
-    root.querySelectorAll("[data-cut]").forEach((b) => (b.onclick = guard(async () => { await del(`${base}/links/${b.dataset.cut}`); toast("링크를 끊었어요"); await reload(); })));
+    root.querySelectorAll("[data-cut]").forEach((b) => (b.onclick = guard(async () => { await api(`/api/projects/${pid}/handover/links/${b.dataset.cut}`, { method: "DELETE" }); toast("링크를 끊었어요"); await reload(); })));
     root.querySelectorAll("[data-apply]").forEach((b) => (b.onclick = guard(async () => {
-      await post(`${base}/answers/${b.dataset.apply}/apply`, {}); toast("잰 값으로 집을 맞췄어요"); onChange(); await reload();
+      await post(`/api/projects/${pid}/handover/answers/${b.dataset.apply}/apply`, {}); toast("잰 값으로 집을 맞췄어요"); onChange(); await reload();
     })));
     const form = root.querySelector("#hoInfo");
     if (form) form.onsubmit = guard(async (e) => {
@@ -243,7 +241,7 @@ export async function openHandover(pid, onChange = () => {}) {
         cabinet: some({ base_w_mm: n(f.base_w_mm), plinth_h_mm: n(f.plinth_h_mm), plinth_material: s(f.plinth_material), top_material: s(f.top_material),
           gas_oven: f.gas_oven === "" ? null : f.gas_oven === "1" }),
         drain_h_mm: n(f.drain_h_mm), contact: some({ name: s(f.name), phone: s(f.phone), address: s(f.address) }) };
-      v = await put(`${base}/profile`, body); toast("집 정보를 저장했어요"); render();
+      v = await put(`/api/projects/${pid}/handover/profile`, body); toast("집 정보를 저장했어요"); render();
     });
   };
   render();
