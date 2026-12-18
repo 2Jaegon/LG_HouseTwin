@@ -1,0 +1,80 @@
+"""함께 보는 기준본: 역할마다 맡는 항목, 바뀌면 다시 확인할 것, 바뀐 것 목록을 코드가 정한다."""
+import math
+
+from core.handover import diff, item_state, items_for, snapshot
+from core.models import Room, ScannedDims, Wall
+
+FRIDGE = {"placement_id": "pl_1", "sku": "F1", "name": "냉장고", "center_cm": [100, 50], "yaw_deg": 0, "in_cab": False,
+          "builtin": False, "verdict": "fit", "wall_id": "w1", "wall_len_cm": 300, "site": None,
+          "checks": [{"type": "outlet_capacity", "label": "전용 콘센트", "status": "pending"},
+                     {"type": "carry", "label": "반입", "status": "pending"},
+                     {"type": "official_criteria", "label": "공식 기준", "status": "pending"}]}
+DW = {**FRIDGE, "placement_id": "pl_2", "sku": "D1", "name": "식기세척기", "builtin": True,
+      "checks": [{"type": "water", "label": "급수", "status": "pending"}, {"type": "cutout", "label": "타공", "status": "pending"}]}
+SNAP = {"products": [FRIDGE, DW], "pins": [{"pin_id": "pin_1", "kind": "power", "at_cm": [90, 0]}],
+        "walls": [{"wall_id": "w1", "len_cm": 300}], "profile": {"journey": "remodel"}}
+
+
+def ids(role, snap=SNAP):
+    return {i["id"] for i in items_for(snap) if i["role"] == role}
+
+
+def sigs(snap):
+    return {i["id"]: i["sig"] for i in items_for(snap)}
+
+
+def test_each_role_gets_its_share():
+    assert ids("electric") == {"electric:pl_1:outlet_capacity"}
+    assert ids("plumbing") == {"plumbing:pl_2:water"}
+    assert ids("furniture") >= {"furniture:pl_2:cutout", "furniture:pl_2:measure", "furniture:house:cabinet"}
+    assert "installer:pl_1:measure" in ids("installer") and "installer:pl_2:measure" not in ids("installer")
+    assert {"installer:pl_1:carry", "mover:pl_1:carry"} <= ids("installer") | ids("mover")
+    assert ids("office") == {"office:house:schedule", "office:house:access"}
+    assert "store:pl_1:model" in ids("store") and not any("official_criteria" in i for i in ids("installer"))
+
+
+def test_in_cab_product_gets_no_measure_item():
+    snap = {**SNAP, "products": [{**DW, "in_cab": True}]}
+    assert not any(i["kind"] == "measure" for i in items_for(snap))
+
+
+def test_moving_an_outlet_rechecks_power_only():
+    moved = {**SNAP, "pins": [{"pin_id": "pin_1", "kind": "power", "at_cm": [140, 0]}]}
+    a, b = sigs(SNAP), sigs(moved)
+    assert {k for k in a if a[k] != b[k]} == {"electric:pl_1:outlet_capacity", "installer:pl_1:outlet_capacity"}
+
+
+def test_moving_a_product_rechecks_its_items_not_the_others():
+    moved = {**SNAP, "products": [{**FRIDGE, "center_cm": [130, 50]}, DW]}
+    a, b = sigs(SNAP), sigs(moved)
+    changed = {k for k in a if a[k] != b[k]}
+    assert changed and all(":pl_1:" in k for k in changed)
+
+
+def test_diff_names_what_changed():
+    cur = {**SNAP, "products": [{**FRIDGE, "sku": "F2"}], "walls": [{"wall_id": "w1", "len_cm": 310}]}
+    assert {c["kind"] for c in diff(SNAP, cur)} == {"model_changed", "product_removed", "wall_changed"}
+    assert all(c["label"] for c in diff(SNAP, cur))
+    assert diff(SNAP, SNAP) == [] and diff(None, SNAP) == []
+
+
+def test_item_state():
+    item = {"sig": "a"}
+    assert item_state(None, item) == "open"
+    assert item_state({"status": "ok", "sig": "a"}, item) == "ok"
+    assert item_state({"status": "issue", "sig": "a"}, item) == "issue"
+    assert item_state({"status": "ok", "sig": "b"}, item) == "recheck"
+    assert item_state({"status": "ok", "sig": "a"}, None) == "gone"
+
+
+def W(wid, a, b):
+    return Wall(wall_id=wid, start=a, end=b, thickness_m=0.1, scanned=ScannedDims(length_m=round(math.dist(a, b), 3), height_m=2.4))
+
+
+def test_snapshot_reads_room_and_pins():
+    room = Room(walls=[W("a", (0, 0), (3, 0)), W("b", (3, 0), (3, 2.5))], floor=[(0, 0), (3, 0), (3, 2.5)])
+    pins = [{"pin_id": "pin_1", "kind": "power", "xz": [0.9, 0.0]}, {"pin_id": "pin_2", "kind": "water", "xz": None}]
+    snap = snapshot(room.model_dump(), [], [], pins, {}, lambda sku: None)
+    assert snap["walls"] == [{"wall_id": "a", "len_cm": 300}, {"wall_id": "b", "len_cm": 250}]
+    assert snap["pins"] == [{"pin_id": "pin_1", "kind": "power", "at_cm": [90, 0]}, {"pin_id": "pin_2", "kind": "water", "at_cm": None}]
+    assert snap["products"] == [] and snap["profile"] == {}
