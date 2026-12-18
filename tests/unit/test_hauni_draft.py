@@ -203,3 +203,21 @@ def test_area_typed_sentence_goes_to_the_sentence_reader():
     out = read_design_turn("요리할 때 덜 움직였으면 해요", area_draft("kitchen", no_appliances=True), reader=_spy_reader(calls))
     assert calls == ["요리할 때 덜 움직였으면 해요"]
     assert out["patch"].get("zone_id") is None or out["patch"]["zone_id"] == "selected"
+
+
+def test_only_specific_wall_requests_require_picking_a_wall():
+    zone = {"zone_id": "k", "name": "주방", "purpose": "kitchen"}
+    draft = {"area_first": True, "zone_id": "k", "zone_purpose": "kitchen", "scope": "kitchen", "zones": [zone]}
+    for text in ("냉장고장과 상부장 넣어 줘", "벽면 수납장도 넣어 줘"):
+        assert not read_design_turn(text, draft)["patch"].get("needs_wall")
+    for text in ("이 벽에 냉장고장 짜 줘", "오른쪽 벽에 인덕션 놓아 줘", "벽 2번으로 바꿔 줘"):
+        assert read_design_turn(text, draft)["patch"]["needs_wall"] is True
+
+
+def test_specific_wall_request_survives_active_appliance_survey():
+    zone = {"zone_id": "k", "name": "주방", "purpose": "kitchen"}
+    draft = {"area_first": True, "guide_survey": True, "people_count": 4, "zone_id": "k",
+             "zone_purpose": "kitchen", "scope": "kitchen", "zones": [zone]}
+    patch = read_design_turn("오른쪽 벽에 인덕션 놓아 줘", draft)["patch"]
+    assert patch["needs_wall"] is True
+    assert patch["needs"]["wanted"] == ["cooktop"]

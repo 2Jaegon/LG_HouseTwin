@@ -15,7 +15,7 @@ import { applyPatch, applyCatalogResponse, adoptCatalogComparison, designAppsHtm
 import { loadRecommendations, recommendationKey } from "./kitchenrecommendations.js";
 import { guidedKitchen, surveyStep, ownedSubmission } from "./hauniguided.js";
 import { acceptKitchenAnswer, kitchenCheckRequest, kitchenQuestions, syncKitchenCheck, wireKitchenCheck } from "./kitchencheck.js";
-import { designWallOverlaps, candidateDesignSpec, designProfileRequest, designProfileKey, changeDesignFinish, chooseDesignProfile, designProfileForZone } from './areadesign.js';
+import { designWallOverlaps, needsBaseWall, candidateDesignSpec, designProfileRequest, designProfileKey, changeDesignFinish, chooseDesignProfile, designProfileForZone } from './areadesign.js';
 import { wireReferenceGallery } from "./referencegallery.js";
 import { paletteCardsHtml, wirePalettePicker, profileCardsHtml, profilePartsHtml } from "./palettepicker.js";
 import { siteAnswer } from "./kitchensite.js";
@@ -989,6 +989,54 @@ export function openRunEditor(mount, ctx, start = {}) {
     catch(e){if(st.flow===fs&&!closed)fs.designProfileError=e.message||'적용 전 상태를 다시 확인해 주세요';}
     finally{st.writing=false;if(!closed)render();ctx.onHist?.();}
   };
+  const closePeopleEditor = () => {
+    const editor = mount.querySelector('[data-hd-people-editor]');
+    if (!editor) return;
+    const hadFocus = editor.contains(mount.ownerDocument.activeElement);
+    editor.open = false;
+    if (hadFocus) editor.querySelector('summary')?.focus({preventScroll:true});
+  };
+  const saveDesignPeople = async (form) => {
+    const fs = st.flow;
+    const input = form.querySelector('[data-hd-people-count]');
+    const people = input.valueAsNumber;
+    if (st.peopleSaving || !form.reportValidity() || !Number.isInteger(people) || people < 1 || people > 12) return;
+    st.peopleSaving = true;
+    const buttons = [...form.querySelectorAll('button')];
+    input.readOnly = true;
+    buttons.forEach(button => { button.disabled = true; });
+    try {
+      const home = await ctx.api(`/api/projects/${ctx.pid}/home/profile`, {method:'PUT', body:JSON.stringify({people_count:people})});
+      ctx.homeChanged?.(home);
+      if (st.flow === fs) closePeopleEditor();
+      render();
+    } catch (error) {
+      if (!closed) ctx.toast?.(error.message || '가구원 수를 저장하지 못했어요', true);
+    } finally {
+      st.peopleSaving = false;
+      input.readOnly = false;
+      buttons.forEach(button => { button.disabled = false; });
+    }
+  };
+  const startBaseWallPick = () => {
+    if (!needsBaseWall(st.flow) || st.busy || st.writing) return;
+    st.flow.pickingBaseWall = true;
+    ctx.showDesignPanel?.();
+    render();
+  };
+  const chooseBaseWall = (wallId) => {
+    const fs = st.flow;
+    if (!needsBaseWall(fs) || st.busy || st.writing) return;
+    flowOff();
+    invalidateFlow(fs);
+    fs.walls = wallId ? [wallId] : null;
+    fs.pickingBaseWall = false;
+    fs.needs_wall = false;
+    touch(fs,'walls');
+    touch(fs,'needs_wall');
+    ctx.markWall?.(wallId);
+    render();
+  };
   const flowWire = () => {
     const fs = st.flow;
     mount.querySelector("#reCancel")?.addEventListener("click",askClose); // 만드는 중에도 닫을 수 있게
@@ -1022,12 +1070,16 @@ export function openRunEditor(mount, ctx, start = {}) {
     mount.querySelectorAll('[data-hd-prepare]').forEach(b=>b.addEventListener('click',()=>prepareAppliances(b.dataset.hdPrepare)));
     mount.querySelector('[data-hd-complete]')?.addEventListener('click',completeAppliances);
     mount.querySelector('[data-hd-show-survey]')?.addEventListener('click',()=>ctx.showDesignChat?.());
+    const peopleForm = mount.querySelector('[data-hd-people-form]');
+    peopleForm?.addEventListener('submit', e => { e.preventDefault(); void saveDesignPeople(e.currentTarget); });
+    peopleForm?.addEventListener('reset', closePeopleEditor);
     mount.querySelector('[data-hd-show-finishes]')?.addEventListener('click',showDesignFinishes);
     const ownedForm=mount.querySelector('[data-hd-owned-form]');
     ownedForm?.addEventListener('input',()=>{fs.guideOwnedForm=Object.fromEntries(new FormData(ownedForm));});
     ownedForm?.addEventListener('submit',e=>{e.preventDefault();void registerExistingAppliance(e.currentTarget);});
     mount.querySelector('[data-hd-mark-area]')?.addEventListener('click',()=>ctx.markAreas?.());
-    mount.querySelector('[data-hd-wall-pick]')?.addEventListener('click',()=>{fs.pickingBaseWall=!fs.pickingBaseWall;render();});
+    mount.querySelector('[data-hd-wall-pick]')?.addEventListener('click',startBaseWallPick);
+    mount.querySelector('[data-hd-wall-auto]')?.addEventListener('click',()=>chooseBaseWall(null));
     mount.querySelectorAll('[data-hd-interest]').forEach(b=>b.addEventListener('click',()=>{flowOff();invalidateFlow(fs);const id=b.dataset.hdInterest;fs.interests=(fs.interests||[]).includes(id)?fs.interests.filter(x=>x!==id):[...(fs.interests||[]),id];touch(fs,'interests');render();}));
     mount.querySelectorAll('[data-hd-browse]').forEach(b=>b.addEventListener('click',()=>ctx.browseArea?.(b.dataset.hdBrowse,fs.zone)));
     mount.querySelectorAll('[data-hd-area-finish]').forEach(b=>b.addEventListener('click',()=>{
@@ -1716,7 +1768,16 @@ export function openRunEditor(mount, ctx, start = {}) {
   const pickWall = (wid) => {
     if (closed || selectionChange || !ctx.room.walls.some((w) => w.wall_id === wid) || st.busy || st.writing) return;
     if (st.flow) { // 배치안 흐름: 벽만 정하고 표시한다. 장을 만들거나 옮기지 않는다
-      if(st.flow.areaFirst){const fs=st.flow,wall=ctx.room.walls.find(w=>w.wall_id===wid);if(!fs.pickingBaseWall||!designWallOverlaps(fs.zone,wall)){ctx.toast('선택 영역과 겹치는 실제 벽만 고를 수 있어요');return;}flowOff();invalidateFlow(fs);fs.walls=[wid];fs.pickingBaseWall=false;fs.needs_wall=false;touch(fs,'walls');ctx.markWall?.(wid);render();return;}
+      if(st.flow.areaFirst){
+        if (!needsBaseWall(st.flow) || !st.flow.pickingBaseWall) return;
+        const wall = ctx.room.walls.find(w => w.wall_id === wid);
+        if (!designWallOverlaps(st.flow.zone,wall)) {
+          ctx.toast('선택 영역과 겹치는 실제 벽만 고를 수 있어요');
+          return;
+        }
+        chooseBaseWall(wid);
+        return;
+      }
       flowOff();
       if (st.flow.hauni) touch(st.flow, "scope");
       if (setWall(st.flow, wid)) { ctx.markWall?.(wid); render(); }
@@ -1817,6 +1878,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     photoContext:()=>st.flow?JSON.stringify([designRegionToken(st.flow),st.flow.draftRev,draftOf(st.flow)]):null,
     previewPhoto,
     selectZone:chooseZone,
+    startBaseWallPick,
     openAppliances,
     checksKitchenAppliances: () => !!(st.flow && kitchenCheckRequest(st.flow)),
     kitchenQuestions: () => st.flow ? kitchenQuestions(st.flow) : [],
