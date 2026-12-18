@@ -271,3 +271,19 @@ def test_finishes_from_existing_modules():
             {"key": "c", "tier": "base", "role": "storage", "kind": "base", "s0": 1800, "w": 600, "d": 600, "counter": True}]
     f = finishes(copy.deepcopy(mods), {})
     assert [(c["s0"], c["s1"]) for c in f["countertops"]] == [(0, 1200), (1800, 2400)]
+
+
+
+@pytest.mark.parametrize("side", ["l", "r"])
+def test_appliance_first_fill_can_add_storage_without_repositioning_essentials(side):
+    simple = ctx(5600, tall_side=side, essential_only=True)
+    essentials = fill_wall(simple)
+    expanded = fill_wall({**simple, "extra_storage_mm": 900})
+    assert essentials["ok"] and expanded["ok"]
+    assert {"tall", "sink", "dishwasher", "prep", "cooktop", "hood"} <= {m["role"] for m in essentials["modules"]}
+    assert not by_role(essentials, "storage") and not by_role(essentials, "upper")
+    assert sum(m["w"] for m in by_role(expanded, "storage")) == 900
+    needed = {"tall", "sink", "dishwasher", "prep", "cooktop", "hood"}
+    assert [(m["key"], m["s0"], m["w"]) for m in essentials["modules"] if m["role"] in needed] == [
+        (m["key"], m["s0"], m["w"]) for m in expanded["modules"] if m["role"] in needed
+    ]

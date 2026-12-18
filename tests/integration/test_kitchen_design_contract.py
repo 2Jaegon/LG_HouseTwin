@@ -330,3 +330,39 @@ def test_sink_island_preserves_work_aisle_facing_and_checks_dishwasher_workflow(
     movement=candidate["assessment"]["movement"]
     assert any(r["label"]=="sink → dishwasher" for r in movement["work_routes"])
     assert movement["operating_status"] in ("pass","check")
+
+
+
+def test_appliance_first_recovers_when_default_dining_does_not_fit(kitchen):
+    c, service, pid = kitchen
+    room = Room.model_validate({"walls": [{"wall_id": "w1", "start": [0, 0], "end": [4.35, 0],
+        "thickness_m": .1, "scanned": {"length_m": 4.35, "height_m": 2.4}}],
+        "floor": [[0, 0], [4.35, 0], [4.35, 2.15], [0, 2.15]]})
+    service._save_room(pid, room)
+    zid = zone(c, pid, room.floor)
+    selected = [FRIDGE, DW, COOK]
+    base = {"scope": "kitchen", "zone_id": zid, "skus": selected, "island_functions": [],
+            "island_shapes": [], "dining_mode": "separate", "dining_seats": 6}
+    original = service.get_project(pid)["scene_state"]
+    result = request(c, pid, **base, dining_required=False)
+    assert result["candidates"], result
+    first = result["candidates"][0]
+    assert first["spec"]["dining_mode"] == "none"
+    assert first["unplaced"] == [] and "식사" in " ".join(first["notes"])
+    assert first["assessment"]["installation"]["status"] != "blocked"
+    assert first["assessment"]["movement"]["unreachable"] == 0
+    payload = {"spec": first["spec"], "apps": first["apps"]}
+    url = f"/api/projects/{pid}/assembly/candidates"
+    preview = c.post(url + "/preview", json=payload).json()
+    assert preview["ok"], preview
+    assert service.get_project(pid)["scene_state"] == original
+    kept = request(c, pid, **base, dining_required=True)
+    assert not kept["candidates"]
+    assert kept["dining_alternatives"] and "식사" in " ".join(kept["dining_alternatives"][0]["notes"])
+    after = c.post(url + "/apply", json=payload).json()
+    assert after["assembly_result"]["ok"]
+    def appliances(out):
+        return sorted((p["sku"], p["center_xz"], p["yaw_rad"], p["size_m"])
+                      for p in out["scene_state"]["placements"] if p["sku"] in selected)
+    assert appliances(preview) == appliances(after)
+    assert Counter(sku for sku, *_ in appliances(after)) == Counter(selected)

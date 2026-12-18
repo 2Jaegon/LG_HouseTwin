@@ -315,3 +315,27 @@ def test_profile_keeps_requested_countertop_and_undo_restores_every_finish(env):
     assert r.json()['scene_state']['kitchen_assembly']['preserve_finishes'] == ['countertop']
     restored = c.post(f'/api/projects/{pid}/assembly/undo').json()
     assert {x['placement_id']: x['cab']['finish'] for x in restored['scene_state']['placements'] if x.get('cab')} == before
+
+
+
+@pytest.mark.parametrize("prompt", ["모던하게 바꿔 줘", "유럽풍으로", "화이트 우드로 보여 줘"])
+def test_style_request_focuses_finishes_without_entering_layout(env, prompt):
+    svc, c, pid, zid, _outside = env
+    before = svc.get_project(pid)
+    r = c.post(f"/api/projects/{pid}/assist", json={"prompt": prompt,
+        "design": {"area_first": True, "scope": "kitchen", "zone_id": zid, "skus": ["G646GBB031"]}})
+    assert r.status_code == 200, r.text
+    turn = r.json()
+    assert turn["patch"]["finish"] and turn["patch"]["finish_only"]
+    assert not turn["patch"].get("preview") and not turn.get("catalog_result")
+    assert turn["ask"]["key"] == "finish_profiles"
+    assert svc.get_project(pid) == before
+
+
+def test_style_with_explicit_layout_request_still_requests_layout(env):
+    _svc, c, pid, zid, _outside = env
+    r = c.post(f"/api/projects/{pid}/assist", json={"prompt": "화이트 우드로 배치안 만들어 줘",
+        "design": {"area_first": True, "scope": "kitchen", "zone_id": zid, "skus": ["G646GBB031"]}})
+    assert r.status_code == 200, r.text
+    assert r.json()["patch"]["preview"]
+    assert not r.json()["patch"].get("finish_only")
