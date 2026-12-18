@@ -135,6 +135,10 @@ def diff(prev: dict | None, cur: dict) -> list[dict]:
         moved = round(math.dist(q["center_cm"], p["center_cm"]))
         if moved or q["yaw_deg"] != p["yaw_deg"]:
             out.append({"kind": "product_moved", "label": f"{p['name']} 옮김" + (f" {moved} cm" if moved else " (방향)")})
+        if q.get("site") != p.get("site"):
+            out.append({"kind": "site_measured", "label": f"{p['name']} 잰 값 바뀜"})
+        if q.get("verdict") != p.get("verdict"):
+            out.append({"kind": "verdict_changed", "label": f"{p['name']} 자리 판정 바뀜"})
     out += [{"kind": "product_removed", "label": f"{q['name']} 뺌"} for k, q in a.items() if k not in b]
     wa = {w["wall_id"]: w["len_cm"] for w in prev.get("walls") or []}
     for w in cur.get("walls") or []:
@@ -153,4 +157,14 @@ def diff(prev: dict | None, cur: dict) -> list[dict]:
     for k in sorted(set(fa) | set(fb)):
         if fa.get(k) != fb.get(k):
             out.append({"kind": "profile_changed", "label": f"집 정보 {PROFILE_NAMES.get(k, k)} 바뀜"})
+    return out
+
+
+def changes(prev: dict | None, cur: dict) -> list[dict]:
+    """새 기준본을 보낼 까닭. diff 목록에 안 잡히는 것으로 항목 sig만 바뀌어도 한 줄을 남긴다
+    (그래야 '다시 확인'만 뜨고 고객은 보낼 단추가 없는 일이 없다). 고정·고객 보기 둘 다 이것 하나로 판단한다."""
+    out = diff(prev, cur)
+    if prev is not None and not out and \
+            {i["id"]: i["sig"] for i in prev.get("items") or []} != {i["id"]: i["sig"] for i in items_for(cur)}:
+        out.append({"kind": "other", "label": "설치 조건 바뀜"})
     return out

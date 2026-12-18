@@ -67,6 +67,12 @@ def test_diff_names_what_changed():
     assert diff(SNAP, SNAP) == [] and diff(None, SNAP) == []
 
 
+def test_diff_names_measured_value_and_verdict_changes():
+    cur = {**SNAP, "products": [{**FRIDGE, "site": {"w_mm": 940}, "verdict": "conditional"}, DW]}
+    labels = [c["label"] for c in diff(SNAP, cur)]
+    assert "냉장고 잰 값 바뀜" in labels and "냉장고 자리 판정 바뀜" in labels
+
+
 def test_item_state():
     item = {"sig": "a"}
     assert item_state(None, item) == "open"

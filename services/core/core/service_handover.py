@@ -11,8 +11,14 @@ import datetime as dt
 import json
 import re
 import secrets
+import threading
+from collections import defaultdict
 
-from .handover import JOURNEYS, ROLES, diff, item_state, items_for, snapshot
+from .handover import JOURNEYS, ROLES, changes, item_state, items_for, snapshot
+
+# 집마다 기준본 문서를 읽고-고치고-쓰는 동안 잠근다. 문서 하나에 링크·답이 다 들어 있어, 두 요청이 겹치면
+# 늦게 쓴 쪽이 먼저 쓴 링크·답을 지운다. 이 문서를 쓰는 건 API 한 프로세스뿐이다 (MCP는 안 씀).
+_LOCKS: dict[str, threading.RLock] = defaultdict(threading.RLock)
 
 CONTACT_DEFAULT = {"installer", "mover", "office", "store"}
 # 역할 화면에 보여 줄 집 정보 칸
@@ -144,6 +150,10 @@ class HandoverMixin:
             out[a["item_id"]] = a
         return out
 
+    @staticmethod
+    def _ho_lock(pid: str) -> threading.RLock:
+        return _LOCKS[pid]
+
     def _ho_link(self, token: str) -> tuple[str, dict, dict]:
         from .service import NotFound
 
@@ -152,7 +162,8 @@ class HandoverMixin:
             raise NotFound("링크가 없어요")
         h = self._ho(idx["pid"])
         lk = next((x for x in h["links"] if x["lid"] == idx["lid"]), None)
-        if lk is None:
+        # 색인만 남은 옛 토큰이 같은 번호의 다른 링크를 열지 않게 토큰까지 맞춰 본다
+        if lk is None or not secrets.compare_digest(str(lk.get("token")), str(token)):
             raise NotFound("링크가 없어요")
         if lk.get("revoked_at"):
             raise Gone("고객이 링크를 끊었어요")
@@ -161,30 +172,32 @@ class HandoverMixin:
     # ---- 고객 ----
     def set_handover_profile(self, pid: str, data: dict) -> dict:
         self.get_project(pid)
-        h = self._ho(pid)
-        h["profile"] = clean_profile(data)
-        self._ho_save(pid, h)
+        prof = clean_profile(data)
+        with self._ho_lock(pid):
+            h = self._ho(pid)
+            h["profile"] = prof
+            self._ho_save(pid, h)
         return self.handover_view(pid)
 
     def freeze_handover(self, pid: str) -> dict:
         from .service import now
 
-        h = self._ho(pid)
-        snap, rd = self._ho_live(pid, h)
-        items = items_for(snap)
-        last = self._ho_last(pid, h)
-        if last is not None and not diff(last, snap) and \
-                {i["id"]: i["sig"] for i in last["items"]} == {i["id"]: i["sig"] for i in items}:
-            return {"n": last["n"], "at": last["at"]}
-        n, at = len(h["versions"]) + 1, now()
-        f = self._ho_file(pid, n)
-        f.parent.mkdir(parents=True, exist_ok=True)
-        zones = [{"name": z.get("name"), "polygon_m": z.get("polygon_m")} for z in self.list_zones(pid)]
-        f.write_text(json.dumps({"n": n, "at": at, **snap, "items": items, "room": rd, "zones": zones}, ensure_ascii=False),
-                     encoding="utf-8")
-        h["versions"].append({"n": n, "at": at, "changes": diff(last, snap)})
-        self._ho_save(pid, h)
-        return {"n": n, "at": at}
+        with self._ho_lock(pid):
+            snap, rd = self._ho_live(pid, self._ho(pid))
+            h = self._ho(pid)  # 집을 계산하는 사이 들어온 답·링크를 지우지 않게 다시 읽는다
+            last = self._ho_last(pid, h)
+            ch = changes(last, snap)
+            if last is not None and not ch:
+                return {"n": last["n"], "at": last["at"]}
+            n, at = len(h["versions"]) + 1, now()
+            f = self._ho_file(pid, n)
+            f.parent.mkdir(parents=True, exist_ok=True)
+            zones = [{"name": z.get("name"), "polygon_m": z.get("polygon_m")} for z in self.list_zones(pid)]
+            f.write_text(json.dumps({"n": n, "at": at, **snap, "items": items_for(snap), "room": rd, "zones": zones},
+                                    ensure_ascii=False), encoding="utf-8")
+            h["versions"].append({"n": n, "at": at, "changes": ch})
+            self._ho_save(pid, h)
+            return {"n": n, "at": at}
 
     def create_handover_link(self, pid: str, role: str, with_contact: bool | None = None) -> dict:
         from .service import now
@@ -192,19 +205,19 @@ class HandoverMixin:
         if role not in ROLES:
             raise _bad("모르는 역할이에요")
         self.get_project(pid)
-        h = self._ho(pid)
-        live = next((x for x in h["links"] if x["role"] == role and not x.get("revoked_at")), None)
-        if live:
-            return self._link_out(live)
-        self.freeze_handover(pid)
-        h = self._ho(pid)
-        lk = {"lid": f"hl_{len(h['links']) + 1}", "role": role, "token": secrets.token_urlsafe(16),
-              "with_contact": role in CONTACT_DEFAULT if with_contact is None else bool(with_contact),
-              "created_at": now(), "revoked_at": None}
-        h["links"].append(lk)
-        self.db.put("handover_link", lk["token"], {"pid": pid, "lid": lk["lid"]}, parent=pid)
-        self._ho_save(pid, h)
-        return self._link_out(lk)
+        with self._ho_lock(pid):
+            live = next((x for x in self._ho(pid)["links"] if x["role"] == role and not x.get("revoked_at")), None)
+            if live:
+                return self._link_out(live)
+            self.freeze_handover(pid)
+            h = self._ho(pid)
+            lk = {"lid": f"hl_{secrets.token_hex(4)}", "role": role, "token": secrets.token_urlsafe(16),
+                  "with_contact": role in CONTACT_DEFAULT if with_contact is None else bool(with_contact),
+                  "created_at": now(), "revoked_at": None}
+            h["links"].append(lk)
+            self.db.put("handover_link", lk["token"], {"pid": pid, "lid": lk["lid"]}, parent=pid)
+            self._ho_save(pid, h)
+            return self._link_out(lk)
 
     @staticmethod
     def _link_out(lk: dict) -> dict:
@@ -214,19 +227,20 @@ class HandoverMixin:
     def revoke_handover_link(self, pid: str, lid: str) -> None:
         from .service import NotFound, now
 
-        h = self._ho(pid)
-        lk = next((x for x in h["links"] if x["lid"] == lid), None)
-        if lk is None:
-            raise NotFound(f"링크 없음: {lid}")
-        lk["revoked_at"] = lk.get("revoked_at") or now()
-        self._ho_save(pid, h)
+        with self._ho_lock(pid):
+            h = self._ho(pid)
+            lk = next((x for x in h["links"] if x["lid"] == lid), None)
+            if lk is None:
+                raise NotFound(f"링크 없음: {lid}")
+            lk["revoked_at"] = lk.get("revoked_at") or now()
+            self._ho_save(pid, h)
 
     def handover_view(self, pid: str) -> dict:
         """고객 보기: 역할·링크·마지막 기준본·지금 바뀐 것·항목별 확인. 링크 토큰이 들어 있어 문지기를 거친 사람에게만."""
         self.get_project(pid)
         h = self._ho(pid)
         last = self._ho_last(pid, h)
-        drift = diff(last, self._ho_live(pid, h)[0]) if last else []
+        drift = changes(last, self._ho_live(pid, h)[0]) if last else []
         latest = self._ho_latest(h)
         items = []
         if last:
@@ -276,11 +290,12 @@ class HandoverMixin:
         if live is None or live["sig"] != a["sig"]:
             raise _bad("잰 뒤에 제품이나 벽이 바뀌었어요. 지금 자리를 다시 재 달라고 해 주세요")
         out = self.set_site_measure(pid, a["placement_id"], **a["values"], by=a["role"])
-        h = self._ho(pid)  # set_site_measure가 오래 걸려도 그사이 들어온 답을 지우지 않게 다시 읽는다
-        for x in h["answers"]:
-            if x["aid"] == aid:
-                x["applied_at"] = now()
-        self._ho_save(pid, h)
+        with self._ho_lock(pid):
+            h = self._ho(pid)  # set_site_measure가 오래 걸려도 그사이 들어온 답을 지우지 않게 다시 읽는다
+            for x in h["answers"]:
+                if x["aid"] == aid:
+                    x["applied_at"] = now()
+            self._ho_save(pid, h)
         return out
 
     def _ho_annotate(self, pid: str, ic_items: list[dict]) -> None:
@@ -324,10 +339,15 @@ class HandoverMixin:
                 "contact": h["profile"].get("contact") if lk["with_contact"] else None}
 
     def answer_handover(self, token: str, item_id: str, status: str, values: dict | None = None, note: str | None = None) -> dict:
+        pid = self._ho_link(token)[0]
+        with self._ho_lock(pid):
+            return self._answer_locked(token, item_id, status, values, note)
+
+    def _answer_locked(self, token: str, item_id: str, status: str, values: dict | None, note: str | None) -> dict:
         from .accounts import Forbidden
         from .service import NotFound, now
 
-        pid, h, lk = self._ho_link(token)
+        pid, h, lk = self._ho_link(token)  # 잠근 뒤 다시 읽는다
         role = lk["role"]
         if str(item_id).split(":")[0] != role:
             raise Forbidden("이 링크로 확인할 수 없는 항목이에요")
@@ -344,7 +364,7 @@ class HandoverMixin:
             if set(values) - set(item.get("axes", AXES)):
                 raise _bad("이 자리는 옆 벽이 없어 폭을 잴 수 없어요" if "w_mm" in set(values) - set(item.get("axes", AXES))
                            else "이 자리에서 잴 수 없는 치수가 들어 있어요")
-        a = {"aid": f"ha_{len(h['answers']) + 1}", "lid": lk["lid"], "role": role, "item_id": item_id, "kind": item["kind"],
+        a = {"aid": f"ha_{secrets.token_hex(4)}", "lid": lk["lid"], "role": role, "item_id": item_id, "kind": item["kind"],
              "label": item["label"], "placement_id": item["placement_id"], "check_type": item["check_type"],
              "n": last["n"], "sig": item["sig"], "status": status, "values": values or None,
              "note": _text(note, 300, "메모"), "at": now(), "applied_at": None}

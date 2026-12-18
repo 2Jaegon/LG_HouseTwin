@@ -6,7 +6,7 @@ import pytest
 
 from core.accounts import Forbidden
 from core.models import Room, ScannedDims, Wall
-from core.service import Invalid, Service
+from core.service import Invalid, NotFound, Service
 from core.service_handover import Gone
 
 
@@ -130,6 +130,47 @@ def test_measure_waits_for_customer(fridge):
     sm = svc.get_project(pid)["scene_state"]["site_measures"][-1]
     assert sm["by"] == "installer" and sm["w_mm"] == 940
     assert next(a for i in svc.handover_view(pid)["items"] for a in i["answers"])["applied_at"]
+
+
+def test_applied_measure_is_listed_as_change(fridge):
+    """잰 값을 집에 넣으면 '바뀐 것'에 보이고 새 기준본을 보낼 수 있다 (다시 확인만 뜨고 까닭이 없으면 안 된다)"""
+    svc, pid, plid = fridge
+    tok = link(svc, pid, "installer")["token"]
+    svc.answer_handover(tok, mine(view(svc, tok), "measure")["id"], "ok", {"w_mm": 940}, None)
+    svc.apply_handover_measure(pid, next(a for i in svc.handover_view(pid)["items"] for a in i["answers"])["aid"])
+    assert any("잰 값" in c["label"] for c in svc.handover_view(pid)["drift"])
+    v2 = svc.freeze_handover(pid)
+    assert v2["n"] == 2 and svc._ho(pid)["versions"][-1]["changes"]
+
+
+def test_stale_token_does_not_open_another_roles_link(fridge):
+    """링크 기록이 덮어써져 사라져도, 남은 옛 토큰이 다음에 만든 다른 역할 링크로 열리면 안 된다"""
+    svc, pid, plid = fridge
+    old = link(svc, pid, "mover")["token"]
+    h = svc._ho(pid)
+    h["links"] = []  # 동시에 쓴 저장이 링크를 덮어쓴 상황
+    svc._ho_save(pid, h)
+    link(svc, pid, "electric")
+    with pytest.raises(NotFound):
+        svc.handover_for_token(old)
+
+
+def test_answer_sent_while_freezing_is_kept(fridge, monkeypatch):
+    """고객이 새 기준본을 만드는 동안(집 계산이 느림) 업체가 보낸 확인이 지워지지 않는다"""
+    svc, pid, plid = fridge
+    tok = link(svc, pid, "installer")["token"]
+    item = mine(view(svc, tok), "check")
+    svc.move_placement(pid, plid, center_xz=(2.6, 1.0), snap=False)
+    real = svc._ho_live
+
+    def slow(*a, **k):
+        out = real(*a, **k)
+        monkeypatch.setattr(svc, "_ho_live", real)
+        svc.answer_handover(tok, item["id"], "ok", None, None)  # 계산하는 사이 들어온 답
+        return out
+    monkeypatch.setattr(svc, "_ho_live", slow)
+    assert svc.freeze_handover(pid)["n"] == 2
+    assert any(a["item_id"] == item["id"] for a in svc._ho(pid)["answers"])
 
 
 def test_apply_needs_measured_values(fridge):
