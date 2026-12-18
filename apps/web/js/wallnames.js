@@ -24,15 +24,45 @@ const turner = (deg) => {
 // 위에서 아래, 왼쪽에서 오른쪽 (30 cm 안의 높이 차이는 같은 줄)
 const reading = (a, b) => (Math.abs(a[1] - b[1]) > 0.3 ? a[1] - b[1] : a[0] - b[0]);
 
-/** room.labels에 번호를 붙인다: 같은 이름이 여럿이면 화면 위·왼쪽부터 "침실 1", "침실 2" */
+/** room.labels에 번호를 붙인다: 같은 이름이 여럿이면 화면 위·왼쪽부터 "침실 1", "침실 2". 영역 이름을 입은 이름표(withZoneNames)는 그대로 */
 export function roomNames(room, viewDeg = 0) {
-  const V = turner(viewDeg), labels = (room.labels || []).map((l) => ({ text: l.text, at: l.at, v: V(l.at) }));
-  const out = labels.map((l) => ({ text: l.text, at: l.at }));
+  const V = turner(viewDeg), labels = (room.labels || []).map((l) => ({ text: l.base ?? l.text, at: l.at, v: V(l.at), zoned: !!l.zoned }));
+  const out = (room.labels || []).map((l) => ({ text: l.text, at: l.at }));
+  const taken = new Set(out.filter((_, i) => labels[i].zoned).map((l) => l.text));
   for (const text of new Set(labels.map((l) => l.text))) {
     const same = labels.map((l, i) => i).filter((i) => labels[i].text === text);
     if (same.length < 2) continue;
-    same.sort((a, b) => reading(labels[a].v, labels[b].v)).forEach((i, n) => (out[i].text = `${text} ${n + 1}`));
+    // 번호는 원래 이름표끼리 읽는 순서대로. 영역 이름을 입은 칸은 번호만 차지하고, 그 번호를 영역이 이미 쓰면 빈 번호로
+    same.sort((a, b) => reading(labels[a].v, labels[b].v)).forEach((i, n) => {
+      if (labels[i].zoned) return;
+      let k = taken.has(`${text} ${n + 1}`) ? 1 : n + 1;
+      while (taken.has(`${text} ${k}`)) k++;
+      taken.add((out[i].text = `${text} ${k}`));
+    });
   }
+  return out;
+}
+
+const inside = ([x, y], poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [ax, ay] = poly[i], [bx, by] = poly[j]; if ((ay > y) !== (by > y) && x < ax + ((y - ay) * (bx - ax)) / (by - ay)) c = !c; } return c; };
+const zoneMemo = new WeakMap(); // room → { 영역 모양·이름 열쇠: 입힌 room }
+
+/** 영역 이름을 방 이름표에 입힌다. 서버가 영역을 만들 때 붙인 번호(오른쪽 위부터)와 이 파일의 번호(왼쪽 위부터)가 달라
+ *  같은 방이 영역 창에선 '침실 2', 치수 재기에선 '침실 4'였다 (12-19 점검). 영역이 이름표 하나만 품으면 그 이름표를,
+ *  여럿 품으면 영역 이름에서 번호를 뗀 것과 같은 이름표만 바꾼다. 같은 집·같은 영역이면 같은 객체를 돌려줘 wallNames 캐시가 산다 */
+export function withZoneNames(room, zones) {
+  const list = (zones || []).filter((z) => z?.name && (z.polygon_m || []).length >= 3);
+  if (!list.length || !room.labels?.length) return room;
+  const key = JSON.stringify(list.map((z) => [z.name, z.polygon_m]));
+  const memo = zoneMemo.get(room) || new Map();
+  if (memo.has(key)) return memo.get(key);
+  const labels = room.labels.map((l) => {
+    const z = list.find((z) => inside(l.at, z.polygon_m)
+      && (room.labels.filter((m) => inside(m.at, z.polygon_m)).length === 1 || z.name.replace(/\s*\d+$/, "") === l.text));
+    return z ? { ...l, text: z.name, base: l.text, zoned: true } : l;
+  });
+  const out = { ...room, labels };
+  memo.set(key, out);
+  zoneMemo.set(room, memo);
   return out;
 }
 
