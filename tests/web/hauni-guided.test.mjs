@@ -59,7 +59,7 @@ test('구매할 가전은 채팅에서 답하고 왼쪽은 저장한 추천 조�
   assert.equal(areaChatQuestion(summary),'이번에 어떤 가전을 새로 사거나 바꾸실 생각이에요?');
   assert.equal(designAppsHtml(fs,helpers), '<div data-panel-section="appliances"></div>');
   const answered = {...fs, needs:{wanted:['refrigerator'], quantities:{refrigerator:2}}};
-  assert.match(designPanelHtml(answered,helpers), /가구원 5명/);
+  assert.match(designPanelHtml(answered,helpers), /가구원 수 수정, 현재 5명/);
   assert.match(designPanelHtml(answered,helpers), /냉장고/);
 });
 
@@ -121,39 +121,27 @@ test('사용자 메시지와 답변은 현재 질문 바로 앞에 쌓인다', (
   assert.equal(botLog.scrollTop, 400);
 });
 
-test('예산 질문과 버튼을 유지하면서 저장된 가구원 수를 수정할 수 있다', () => {
+test('가구원 수가 저장되면 왼쪽 내 설계에서 수정하고 채팅에는 예산 질문만 표시한다', () => {
   const summary = {zone_id:'k', zone_name:'주방', zone_purpose:'kitchen', guided_kitchen:true,
     appliance_mode:'recommend', guide_survey:true, people_count:4, needs:{wanted:['dishwasher']}};
-  const input = {value:'', valueAsNumber:5, focus(){}};
-  const form = {dataset:{zone:'k'}, querySelector:()=>input, reportValidity:()=>true};
-  const edit = {focus(){}};
-  const cancel = {};
-  const panel = {dataset:{}, innerHTML:'', querySelector(selector) {
-    if (selector === '[data-chat-people-edit]' && this.innerHTML.includes('data-chat-people-edit')) return edit;
-    if (selector === '[data-chat-people-cancel]' && this.innerHTML.includes('data-chat-people-cancel')) return cancel;
-    return selector === '[data-chat-people]' && this.innerHTML.includes('data-chat-people data-zone') ? form : null;
-  }, querySelectorAll:()=>[]};
-  let sent;
+  const panel = {dataset:{}, innerHTML:'', querySelector:()=>null, querySelectorAll:()=>[]};
   const env = {runEd:{designSummary:()=>summary},
     document:{getElementById:id=>id==='botLog'?{}:id==='hdRegionPrompt'?panel:null,querySelector:()=>null},
     waitingPhoto:null, botIn:{}, esc:String, surveyStep, areaChatQuestion, areaChatChoices, zoneName:z=>z.name,
-    needsSummary:()=>'', ask:value=>{sent=value;}};
+    needsSummary:()=>''};
   const source = readFileSync(new URL('../../apps/web/js/remodel.js', import.meta.url), 'utf8');
   const sync = source.slice(source.indexOf('  function syncHauniPrompt(){'), source.indexOf('\n  const ask ='));
   vm.runInNewContext(sync+'\nsyncHauniPrompt()',env);
   assert.match(panel.innerHTML, /얼마 정도 생각하세요/);
-  assert.match(panel.innerHTML, /가구원 수 수정/);
-  edit.onclick();
-  assert.equal(String(input.value), '4');
   assert.match(panel.innerHTML, /아직 미정/);
-  cancel.onclick();
-  assert.doesNotMatch(panel.innerHTML, /data-chat-people data-zone/);
-  assert.equal(sent, undefined);
-  edit.onclick();
-  form.onsubmit({preventDefault(){}});
-  assert.equal(sent, '5명이 같이 살아요');
-  assert.match(panel.innerHTML, /얼마 정도 생각하세요/);
-  assert.doesNotMatch(panel.innerHTML, /data-chat-people data-zone/);
+  assert.doesNotMatch(panel.innerHTML, /가구원 수 수정|data-chat-people/);
+
+  const zone = {zone_id:'k', name:'주방', purpose:'kitchen', polygon_m:[[0,0],[5,0],[5,4],[0,4]]};
+  const fs = {hauni:true, areaFirst:true, scope:'kitchen', zone, skus:[], needs:summary.needs};
+  const left = designPanelHtml(fs,{peopleCount:()=>4});
+  assert.match(left, /가구원 수 수정, 현재 4명/);
+  assert.match(left, /data-hd-people-count[^>]*value="4"/);
+  assert.doesNotMatch(designPanelHtml(fs,{peopleCount:()=>null}), /data-hd-people-form/);
 });
 
 

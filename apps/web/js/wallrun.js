@@ -989,6 +989,35 @@ export function openRunEditor(mount, ctx, start = {}) {
     catch(e){if(st.flow===fs&&!closed)fs.designProfileError=e.message||'적용 전 상태를 다시 확인해 주세요';}
     finally{st.writing=false;if(!closed)render();ctx.onHist?.();}
   };
+  const closePeopleEditor = () => {
+    const editor = mount.querySelector('[data-hd-people-editor]');
+    if (!editor) return;
+    const hadFocus = editor.contains(mount.ownerDocument.activeElement);
+    editor.open = false;
+    if (hadFocus) editor.querySelector('summary')?.focus({preventScroll:true});
+  };
+  const saveDesignPeople = async (form) => {
+    const fs = st.flow;
+    const input = form.querySelector('[data-hd-people-count]');
+    const people = input.valueAsNumber;
+    if (st.peopleSaving || !form.reportValidity() || !Number.isInteger(people) || people < 1 || people > 12) return;
+    st.peopleSaving = true;
+    const buttons = [...form.querySelectorAll('button')];
+    input.readOnly = true;
+    buttons.forEach(button => { button.disabled = true; });
+    try {
+      const home = await ctx.api(`/api/projects/${ctx.pid}/home/profile`, {method:'PUT', body:JSON.stringify({people_count:people})});
+      ctx.homeChanged?.(home);
+      if (st.flow === fs) closePeopleEditor();
+      render();
+    } catch (error) {
+      if (!closed) ctx.toast?.(error.message || '가구원 수를 저장하지 못했어요', true);
+    } finally {
+      st.peopleSaving = false;
+      input.readOnly = false;
+      buttons.forEach(button => { button.disabled = false; });
+    }
+  };
   const flowWire = () => {
     const fs = st.flow;
     mount.querySelector("#reCancel")?.addEventListener("click",askClose); // 만드는 중에도 닫을 수 있게
@@ -1022,6 +1051,9 @@ export function openRunEditor(mount, ctx, start = {}) {
     mount.querySelectorAll('[data-hd-prepare]').forEach(b=>b.addEventListener('click',()=>prepareAppliances(b.dataset.hdPrepare)));
     mount.querySelector('[data-hd-complete]')?.addEventListener('click',completeAppliances);
     mount.querySelector('[data-hd-show-survey]')?.addEventListener('click',()=>ctx.showDesignChat?.());
+    const peopleForm = mount.querySelector('[data-hd-people-form]');
+    peopleForm?.addEventListener('submit', e => { e.preventDefault(); void saveDesignPeople(e.currentTarget); });
+    peopleForm?.addEventListener('reset', closePeopleEditor);
     mount.querySelector('[data-hd-show-finishes]')?.addEventListener('click',showDesignFinishes);
     const ownedForm=mount.querySelector('[data-hd-owned-form]');
     ownedForm?.addEventListener('input',()=>{fs.guideOwnedForm=Object.fromEntries(new FormData(ownedForm));});

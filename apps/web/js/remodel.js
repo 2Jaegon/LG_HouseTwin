@@ -5973,7 +5973,6 @@ export async function customer(pid) {
     panel.hidden = !summary || (summary.area_first && !summary.zone_id);
     if (panel.hidden) {
       panel.replaceChildren();
-      delete panel.dataset.editPeople;
       if (summary?.area_first) botIn.placeholder = '예) 주방은 밝게, 냉장고는 지금 자리에';
       return;
     }
@@ -5981,7 +5980,6 @@ export async function customer(pid) {
     const questions = runEd?.kitchenQuestions?.() || [];
     if (questions.length) {
       const firstCheck = !panel.querySelector('.hd-kitchen-check');
-      delete panel.dataset.editPeople;
       panel.innerHTML = kitchenCheckHtml(questions);
       wireKitchenCheck(panel, (key, action) => runEd?.answerKitchenCheck?.(key, action));
       if (followLatest || firstCheck) root.scrollTop = root.scrollHeight;
@@ -5995,14 +5993,10 @@ export async function customer(pid) {
     if (summary.guided_kitchen && summary.guide_survey && !survey && !result && summary.asked === 'appliance_selection') {
       panel.hidden = true;
       panel.replaceChildren();
-      delete panel.dataset.editPeople;
       botIn.placeholder = '예) 더 저렴한 모델도 보여줘';
       return;
     }
-    const canEditPeople = survey && survey !== 'people' && summary.people_count;
-    const editingPeople = canEditPeople && panel.dataset.editPeople === summary.zone_id;
-    if (!editingPeople) delete panel.dataset.editPeople;
-    const showPeopleInput = survey === 'people' || editingPeople;
+    const showPeopleInput = survey === 'people';
     const previousPeople = showPeopleInput && panel.querySelector('[data-chat-people]');
     const previousCount = previousPeople?.dataset?.zone === summary.zone_id ? previousPeople.querySelector('input') : null;
     const restoreCountFocus = previousCount && document.activeElement === previousCount;
@@ -6011,38 +6005,22 @@ export async function customer(pid) {
       ? `<form class="hd-people-form" data-chat-people data-zone="${esc(summary.zone_id)}">
            <input type="number" min="1" max="12" step="1" inputmode="numeric" aria-label="가구원 수" placeholder="예: 5" required>
            <span aria-hidden="true">명</span><button type="submit" class="chip">확인</button>
-           ${editingPeople ? '<button type="button" class="link" data-chat-people-cancel>취소</button>' : ''}
          </form>`
-      : canEditPeople ? '<button type="button" class="link" data-chat-people-edit>가구원 수 수정</button>' : '';
+      : '';
     const answer = choices + peopleControl;
     panel.innerHTML=`${continued?`<p class="hint-sm" data-hd-resume-summary>${esc(needsSummary(summary.needs))}${summary.skus?.length?` · 담은 가전 ${summary.skus.length}대 (${esc([...new Set(summary.skus)].join(' · '))})`:''}</p>`:''}<b>${selected&&!selection?`${esc(zoneName({name:summary.zone_name,purpose:summary.zone_purpose}))} · `:''}${esc(question)}</b>${selected?`${summary.zone_purpose==='kitchen'&&summary.skus?.length?`<p class="hint-sm" data-hd-chat-picked>${[...new Set(summary.skus)].map(s=>`${esc(nameOf(s))} ${summary.skus.filter(x=>x===s).length}대`).join(' · ')}</p>`:'<p class="hint-sm">왼쪽 내 설계와 같은 영역을 편집해요.</p>'}${answer}`:`<div class="chips">${zs.map(z=>{const key=zoneName(z),n=(counts.get(key)||0)+1;counts.set(key,n);return `<button type="button" class="chip" data-chat-zone="${esc(z.zone_id)}">${esc(key)}${zs.filter(x=>zoneName(x)===key).length>1?` ${n}`:''}</button>`;}).join('')||'<button type="button" class="chip" data-chat-mark-area>영역 표시하기</button>'}</div>`}`;
     if (showPeopleInput) {
       const form = panel.querySelector('[data-chat-people]');
       const count = form.querySelector('input');
-      count.value = previousCount?.value ?? (editingPeople ? summary.people_count : '');
+      count.value = previousCount?.value ?? '';
       if (restoreCountFocus) count.focus({preventScroll:true});
       form.onsubmit = e => {
         e.preventDefault();
         const people = count.valueAsNumber;
         if (!form.reportValidity() || !Number.isInteger(people) || people < 1 || people > 12) return;
-        if (editingPeople) endPeopleEdit();
         void ask(`${people}명이 같이 살아요`);
       };
-      const cancel = panel.querySelector('[data-chat-people-cancel]');
-      if (cancel) cancel.onclick = endPeopleEdit;
     }
-    function endPeopleEdit() {
-      delete panel.dataset.editPeople;
-      syncHauniPrompt();
-      panel.querySelector('[data-chat-people-edit]')?.focus({preventScroll:true});
-    }
-    const edit = panel.querySelector('[data-chat-people-edit]');
-    if (edit) edit.onclick = () => {
-      panel.dataset.editPeople = summary.zone_id;
-      syncHauniPrompt();
-      panel.querySelector('[data-chat-people]')?.querySelector('input')?.focus({preventScroll:true});
-      root.scrollTop = root.scrollHeight;
-    };
     if (followLatest) root.scrollTop = root.scrollHeight;
     panel.querySelectorAll('[data-chat-zone]').forEach(b=>b.onclick=()=>runEd?.selectZone?.(b.dataset.chatZone));
     panel.querySelectorAll('[data-chat-intent]').forEach(b=>b.onclick=()=>{const option=options[+b.dataset.chatIntent],mode=applianceChoiceMode(option);if(mode)showHauniAppliances(mode);else if(option.action==='prepare')runEd?.prepareAppliances(option.mode);else if(option.action==='complete-appliances')runEd?.completeAppliances();else if(option.action==='show-plan')runEd?.showDesignPlan();else if(option.action==='finish-profiles')showHauniDesignFinishes();else if(option.action==='finishes'){showHauniDesignFinishes();const detail=document.querySelector('[data-panel-section="area-finishes"]');if(detail&&!detail.closest('[data-panel-section="design-style"]')){revealPane(detail);detail.open=true;detail.scrollIntoView({block:'nearest'});}}else if(option.action==='browse')runEd?.browseCatalog?.(option.tab);else if(option.say)ask(option.say);});

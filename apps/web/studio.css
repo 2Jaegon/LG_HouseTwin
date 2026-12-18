@@ -2529,6 +2529,10 @@ button[aria-busy="true"]::after { content: ""; display: inline-block; width: .85
 .catalog-section-title h3 { margin: 0 0 4px; font-size: 14px; }
 .hd-region-prompt { flex: 0 0 auto; padding: 10px; border-radius: 10px; background: var(--warm-grey); }
 .hd-region-prompt b { display: block; margin-bottom: 6px; }
+.hd-people-editor summary { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.hd-people-editor summary::-webkit-details-marker { display: none; }
+.hd-people-editor summary span { color: var(--graphite); text-decoration: underline; }
+.hd-people-editor .hd-people-form { margin-top: 6px; }
 .hd-people-form { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .hd-people-form input { width: 80px; max-width: 100%; min-height: 38px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--sheet); color: var(--ink); font: inherit; }
 .bot-ex[hidden], #botWelcome[hidden] { display: none !important; }

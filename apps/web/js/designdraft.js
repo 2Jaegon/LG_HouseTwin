@@ -264,9 +264,18 @@ export function designPanelHtml(fs, h) {
   const cs = checks(fs);
   const kitchen=!fs.areaFirst||fs.zone?.purpose==='kitchen',furniture=h.areaExisting?.()||[];
   const people = guidedKitchen(fs) ? h.peopleCount?.() : null;
-  const savedNeeds = [people ? `가구원 ${people}명` : '', fs.needs ? needsSummary(fs.needs,c=>categoryLabel(c,fs,h)) : ''].filter(Boolean).join(' · ');
+  const savedNeeds = fs.needs ? needsSummary(fs.needs,c=>categoryLabel(c,fs,h)) : '';
+  const peopleEditor = people ? `<details class="hd-people-editor" data-hd-people-editor>
+    <summary data-hd-people-edit aria-label="가구원 수 수정, 현재 ${esc(people)}명">${esc(people)}명 <span>수정</span></summary>
+    <form class="hd-people-form" data-hd-people-form>
+      <input type="number" min="1" max="12" step="1" inputmode="numeric" aria-label="가구원 수" data-hd-people-count value="${esc(people)}" required>
+      <span aria-hidden="true">명</span><button type="submit" class="chip">확인</button>
+      <button type="reset" class="link">취소</button>
+    </form>
+  </details>` : '';
   const mine = `<section class="hd-mine" aria-label="내 설계"><header><b>내 설계</b><button type="button" class="link" data-hd-reset>처음부터</button></header><dl>
     ${row("공간", placeText(fs, h))}
+    ${peopleEditor ? row("가구원 수", peopleEditor) : ""}
     ${fs.wanted?.length ? row("찾는 가전", esc(fs.wanted.map((c) => categoryLabel(c,fs,h)).join(" · "))) : ""}
     ${ex.length ? row("기존 가전", `<ul>${ex.map(([, e]) => `<li>${esc(h.nameOf?.(e.sku) || e.sku)} <small>${MODE_KO[e.mode]}</small></li>`).join("")}</ul><small>이미 있는 가전이라 구매 금액에 넣지 않아요</small>`) : ""}
     ${furniture.length?row('유지할 가전·가구',`${furniture.length}개 · 현재 자리 유지`):''}
