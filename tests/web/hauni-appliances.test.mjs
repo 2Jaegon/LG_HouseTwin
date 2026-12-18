@@ -165,7 +165,7 @@ test('누락·잘못된 추천 응답은 빈 결과가 아니라 실패·다시 
 });
 test('현재 질문에 들어가는 사용자 영역 이름은 HTML로 해석하지 않는다',()=>{
  const summary={area_first:true,zone_id:'k',zone_name:'<img src=x>& prep',zone_purpose:'kitchen',appliance_mode:'recommend',skus:[],zones:[]};
- const panel={innerHTML:'',querySelectorAll:()=>[],querySelector:()=>null};
+ const panel={dataset:{},innerHTML:'',querySelectorAll:()=>[],querySelector:()=>null};
  const env={waitingPhoto:null,runEd:{designSummary:()=>summary},document:{querySelector:()=>null,getElementById:id=>id==='botLog'?{}:id==='hdRegionPrompt'?panel:null},areaChatQuestion,areaChatChoices,zoneName:areas.zoneName,purposeLabel:areas.purposeLabel,esc:s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),botIn:{}};
  const code=fs.readFileSync(new URL('../../apps/web/js/remodel.js',import.meta.url),'utf8');const a=code.indexOf('  function syncHauniPrompt(){'),b=code.indexOf('\n  const ask =',a);
  const sync=vm.runInNewContext(`(()=>{${code.slice(a,b)};return syncHauniPrompt;})()`,env);sync();assert.match(panel.innerHTML,/&lt;img src=x&gt;&amp; prep/);assert.doesNotMatch(panel.innerHTML,/<img src=x>/);

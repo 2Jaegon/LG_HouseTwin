@@ -97,3 +97,61 @@ test('every active finish profile and built-in style resolves to a 3:2 WebP', ()
     assert.match(styleThumbnailHtml(image), /width="768" height="512".*AI 스타일 예시/, id);
   }
 });
+
+test('사용자 메시지와 답변은 현재 질문 바로 앞에 쌓인다', () => {
+  const messages = [{html:'첫 인사'}];
+  const prompt = {
+    insertAdjacentHTML(position, html) {
+      assert.equal(position, 'beforebegin');
+      messages.splice(-1, 0, {html});
+    },
+    get previousElementSibling() { return messages.at(-2); },
+  };
+  messages.push(prompt);
+  const botLog = {scrollHeight:400, insertAdjacentHTML:(_p,html)=>messages.push({html}),
+    get lastElementChild() { return messages.at(-1); }};
+  const source = readFileSync(new URL('../../apps/web/js/remodel.js', import.meta.url), 'utf8');
+  const say = source.slice(source.indexOf('  const say ='), source.indexOf('\n  // ---- 하우니로 주방 만들기'));
+  assert.ok(source.includes('id="hdRegionPrompt" class="hd-region-prompt" hidden'));
+  const env = {botLog, hdRegionPrompt:prompt, document:{getElementById:()=>prompt}};
+  const reply = vm.runInNewContext(say+"\nsay('me','냉장고'); say('hb','반영했어요');",env);
+  assert.equal(reply, messages.at(-2));
+  assert.deepEqual(messages.slice(0,-1).map(x=>x.html), ['첫 인사','<div class="msg me">냉장고</div>','<div class="msg hb">반영했어요</div>']);
+  assert.equal(messages.at(-1), prompt);
+  assert.equal(botLog.scrollTop, 400);
+});
+
+test('예산 질문과 버튼을 유지하면서 저장된 가구원 수를 수정할 수 있다', () => {
+  const summary = {zone_id:'k', zone_name:'주방', zone_purpose:'kitchen', guided_kitchen:true,
+    appliance_mode:'recommend', guide_survey:true, people_count:4, needs:{wanted:['dishwasher']}};
+  const input = {value:'', valueAsNumber:5, focus(){}};
+  const form = {dataset:{zone:'k'}, querySelector:()=>input, reportValidity:()=>true};
+  const edit = {focus(){}};
+  const cancel = {};
+  const panel = {dataset:{}, innerHTML:'', querySelector(selector) {
+    if (selector === '[data-chat-people-edit]' && this.innerHTML.includes('data-chat-people-edit')) return edit;
+    if (selector === '[data-chat-people-cancel]' && this.innerHTML.includes('data-chat-people-cancel')) return cancel;
+    return selector === '[data-chat-people]' && this.innerHTML.includes('data-chat-people data-zone') ? form : null;
+  }, querySelectorAll:()=>[]};
+  let sent;
+  const env = {runEd:{designSummary:()=>summary},
+    document:{getElementById:id=>id==='botLog'?{}:id==='hdRegionPrompt'?panel:null,querySelector:()=>null},
+    waitingPhoto:null, botIn:{}, esc:String, surveyStep, areaChatQuestion, areaChatChoices, zoneName:z=>z.name,
+    needsSummary:()=>'', ask:value=>{sent=value;}};
+  const source = readFileSync(new URL('../../apps/web/js/remodel.js', import.meta.url), 'utf8');
+  const sync = source.slice(source.indexOf('  function syncHauniPrompt(){'), source.indexOf('\n  const ask ='));
+  vm.runInNewContext(sync+'\nsyncHauniPrompt()',env);
+  assert.match(panel.innerHTML, /얼마 정도 생각하세요/);
+  assert.match(panel.innerHTML, /가구원 수 수정/);
+  edit.onclick();
+  assert.equal(String(input.value), '4');
+  assert.match(panel.innerHTML, /아직 미정/);
+  cancel.onclick();
+  assert.doesNotMatch(panel.innerHTML, /data-chat-people data-zone/);
+  assert.equal(sent, undefined);
+  edit.onclick();
+  form.onsubmit({preventDefault(){}});
+  assert.equal(sent, '5명이 같이 살아요');
+  assert.match(panel.innerHTML, /얼마 정도 생각하세요/);
+  assert.doesNotMatch(panel.innerHTML, /data-chat-people data-zone/);
+});
