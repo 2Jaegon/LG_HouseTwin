@@ -92,7 +92,7 @@ function resetDraft(fs) {
   setScope(fs, null);
   if(fs.hauni){fs.areaFirst=true;fs.legacyWall=false;}
   Object.assign(fs, { skus: [], existing: {}, wanted: [], needs: null, construction: null, priority: null, finish: [], skipped: [], budget_krw: null,
-    detail: null, pickMode: null, asked: null, zone: undefined,areaDrafts:{},regionEpoch:(fs.regionEpoch||0)+1,design_profile_id:null,design_profile_label:null,designProfiles:[],designProfilesKey:null,designProfilesLoading:false,designProfilesError:null,designProfilesNotes:[],designProfilesScopeStatus:null,designProfileError:null,designProfileNote:null });
+    detail: null, pickMode: null, asked: null, zone: undefined,areaDrafts:{},kitchenCheckAnswers:{},kitchenCheckPrompt:null,kitchenCheckSelection:null,kitchenCheckStarted:false,recommendationFocus:null,regionEpoch:(fs.regionEpoch||0)+1,design_profile_id:null,design_profile_label:null,designProfiles:[],designProfilesKey:null,designProfilesLoading:false,designProfilesError:null,designProfilesNotes:[],designProfilesScopeStatus:null,designProfileError:null,designProfileNote:null });
   invalidateFlow(fs);
 }
 

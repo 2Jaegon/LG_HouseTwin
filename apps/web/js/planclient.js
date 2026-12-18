@@ -67,10 +67,14 @@ export async function requestPlans(api, pid, req, { product = () => null, timeou
   let primaryError;
   try {
     const r = await timedPost(api, pid, "/plans", req, primaryTimeoutMs);
+    if (req.kitchen_check) {
+      if (!Array.isArray(r?.kitchen_check?.missing)) throw new Error("가전 확인 결과를 읽지 못했어요. 다시 시도해 주세요");
+      if (r.kitchen_check.missing.length) return r;
+    }
     if (!r || !Array.isArray(r.candidates) || !Array.isArray(r.partial)) throw new TypeError("Invalid plan response");
     return complete({ ...r, source: "plans" }, req);
   } catch (e) {
-    if (protectedError(e)) throw e;
+    if (req.kitchen_check || protectedError(e)) throw e;
     primaryError = e;
   }
   const selected = selectedApps(req, product);

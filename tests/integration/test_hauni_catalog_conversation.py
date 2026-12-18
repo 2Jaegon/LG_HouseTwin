@@ -206,3 +206,109 @@ def test_family_fact_plus_product_lookup_does_not_generate_a_layout_preview(conv
     assert got['patch']['people_count']==4
     assert not got['patch'].get('preview')
     assert got['catalog_result']['recommendations']
+
+
+def check(env, skus=(), *, existing=None, answers=None, zone="qa-k"):
+    client, _, pid = env
+    r = client.post(f"/api/projects/{pid}/assembly/plans", json={
+        "scope": "kitchen", "zone_id": zone, "skus": list(skus), "walls": [],
+        "kitchen_check": {"new_skus": list(skus), "existing": existing or {}, "answers": answers or {}},
+    })
+    assert r.status_code == 200, r.text
+    return r.json()
+
+
+def choices(result):
+    return {item["key"]: item for item in result["kitchen_check"]["missing"]}
+
+
+def answer(result, key, action):
+    return {"answer": action, "basis": choices(result)[key]["basis"]}
+
+
+def test_checks_at_generation_and_asks_for_both_at_once(conversation):
+    _, service, pid = conversation
+    before = copy.deepcopy(service.get_project(pid))
+    result = check(conversation, ["DEE6BGE"])
+    assert list(choices(result)) == ["refrigerator", "cooking"]
+    assert "candidates" not in result
+    assert list(choices(check(conversation, ["DEE6BGE", "BEI3QKBLOE"]))) == ["refrigerator"]
+    assert service.get_project(pid) == before
+
+
+def test_same_answers_reused_but_cannot_cross_area_or_project(conversation):
+    _, service, pid = conversation
+    result = check(conversation, ["DEE6BGE"])
+    answers = {"refrigerator": answer(result, "refrigerator", "skip"),
+               "cooking": answer(result, "cooking", "existing")}
+    again = check(conversation, ["DEE6BGE"], answers=answers)
+    assert not choices(again) and again["kitchen_check"]["answers"] == answers
+    z = {**service.list_zones(pid)[0], "zone_id": "qa-second", "purpose": "kitchen"}
+    service.db.put("zone", z["zone_id"], z, parent=pid)
+    assert list(choices(check(conversation, ["DEE6BGE"], answers=answers, zone="qa-second"))) == ["refrigerator", "cooking"]
+
+
+def test_kind_confirmed_keep_counts_and_removing_it_checks_again(conversation):
+    _, service, pid = conversation
+    project = service.get_project(pid)
+    project["scene_state"]["placements"].append({
+        "placement_id": "fr-existing", "sku": "G646SVV031", "center_xz": [1., 1.],
+        "size_m": [.9, 1.8, .7], "yaw_rad": 0.,
+    })
+    service._save_project(project)
+    kept = {"fr-existing": {"sku": "G646SVV031", "mode": "keep"}}
+    assert not choices(check(conversation, ["BEI3QKBLOE"], existing=kept))
+    unconfirmed = check(conversation, ["BEI3QKBLOE"])
+    assert list(choices(unconfirmed)) == ["refrigerator"]
+    receipt = {"refrigerator": answer(unconfirmed, "refrigerator", "existing")}
+    assert not choices(check(conversation, ["BEI3QKBLOE"], answers=receipt))
+    project = service.get_project(pid)
+    project["scene_state"]["placements"] = []
+    service._save_project(project)
+    assert list(choices(check(conversation, ["BEI3QKBLOE"], existing=kept, answers=receipt))) == ["refrigerator"]
+
+
+def test_substitute_requires_explicit_confirmation(conversation):
+    models = ["K135LW123", "BEI3QKBLOE"]
+    r = check(conversation, models)
+    assert list(choices(r)) == ["refrigerator"]
+    assert not choices(check(conversation, models, answers={"refrigerator": answer(r, "refrigerator", "substitute")}))
+
+
+def test_removing_new_fridge_asks_again_without_repeating_cooking_answer(conversation):
+    first = check(conversation, ["DEE6BGE", "G646SVV031"])
+    receipts = {"cooking": answer(first, "cooking", "skip")}
+    assert not choices(check(conversation, ["DEE6BGE", "G646SVV031"], answers=receipts))
+    final = check(conversation, ["DEE6BGE"], answers=receipts)
+    assert list(choices(final)) == ["refrigerator"]
+    assert final["kitchen_check"]["answers"] == receipts
+
+
+def test_scan_guesses_ask_and_located_user_owned_keep_is_confirmed(conversation):
+    _, service, pid = conversation
+    room = service.get_room(pid)
+    from core.models import RoomObject
+    item = RoomObject(object_id="fr-check-scan", category="refrigerator",
+                      bbox_m={"w": .8, "h": 1.7, "d": .7}, position=(1., .85, 1.))
+    room.objects.append(item)
+    (service.pdir(pid) / "scan/room.json").write_text(room.model_dump_json(), encoding="utf-8")
+    result = check(conversation, ["BEI3QKBLOE"])
+    assert choices(result)["refrigerator"]["question"] == "기존 냉장고가 있나요?"
+    kept = {"id": "fr-user-kept", "category": "refrigerator", "sku": None,
+            "place": {"center_xz": [1., 1.], "yaw_rad": 0.}, "keep": True, "size_m": [.8, 1.7, .7]}
+    p = service.get_project(pid)
+    p["scene_state"].setdefault("home", {})["owned"] = [kept]
+    service._save_project(p)
+    assert not choices(check(conversation, ["BEI3QKBLOE"]))
+
+
+def test_wall_and_furniture_only_requests_bypass(conversation):
+    client, service, pid = conversation
+    wall = service.get_room(pid).walls[0].wall_id
+    for plan in (
+        {"scope": "wall", "wall_id": wall, "skus": [], "kitchen_check": {"new_skus": []}},
+        {"scope": "kitchen", "zone_id": "qa-k", "skus": [], "walls": []},
+    ):
+        r = client.post(f"/api/projects/{pid}/assembly/plans", json=plan)
+        assert r.status_code == 200, r.text
+        assert "kitchen_check" not in r.json()

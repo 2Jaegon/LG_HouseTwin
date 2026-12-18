@@ -23,6 +23,7 @@ from recommender.runs import TIERS
 from recommender.kitchen_composition import COMPOSITION_PROFILES
 
 from .kitchen_dining import reservation_cache
+from .kitchen_check import kitchen_check
 from .service_groups import OBJECT_KO
 from .service_layouts import LAYOUT_KO
 from .service_runs import plan_wall_cache
@@ -611,7 +612,8 @@ class PlanMixin:
                        walls_pick: list[str] | None = None, clear: list[str] | None = None, *,
                        zone_id=None, wall_range_mm=None, island_functions=None, island_seating=0,
                        reference_id=None,reference_analysis=None,island_shapes=None,dining_mode=None,dining_seats=None,
-                       display_tall=None,hood_style=None,reuse_ids=None,construction=None,priority=None) -> dict:
+                       display_tall=None,hood_style=None,reuse_ids=None,construction=None,priority=None,
+                       kitchen_confirmation=None) -> dict:
         """walls_pick: 주방 전체에서 쓸 벽 (없으면 자동). clear: 숨기고 계산할 스캔 가구 (service_area).
         reuse_ids: 장에 넣어도 되는 이미 놓은 가전 (하우니와 설계하기의 '설계 안에서 이동 허용'). None이면 같은 모델을 자동으로 다시 쓴다.
         construction: 공사 범위 keep|furniture|utilities. 설비를 그대로 쓰면 공사가 필요한 안은 work_plans로 빼고, keep이면 기존 장을 바꾸는 안도 앞에 두지 않는다.
@@ -621,8 +623,15 @@ class PlanMixin:
         from .service import Invalid
         from recommender import style_ref
         from recommender.kitchen_composition import from_reference
-        ref = self._ref(reference_id,reference_analysis) if reference_id or reference_analysis is not None else None
         selected = self._selected_kitchen_zone(p0,zone_id) if scope == "kitchen" else None
+        check = None
+        if selected and kitchen_confirmation is not None:
+            check, live_move = kitchen_check(pid, selected, room, p0["scene_state"], kitchen_confirmation, self._cat, clear)
+            if check["missing"]:
+                return {"kitchen_check": check}
+            skus = [*kitchen_confirmation["new_skus"], *(p["sku"] for p in live_move)]
+            reuse_ids = [p["placement_id"] for p in live_move]
+        ref = self._ref(reference_id,reference_analysis) if reference_id or reference_analysis is not None else None
         if scope == "space":
             selected = self._appliance_zone(room, p0, zone_id)
         from .kitchen_context import planning_context
@@ -659,7 +668,8 @@ class PlanMixin:
             walls, how = [wid for wid in auto if wid in walls_pick], "picked"
         context = {"selected_zone":({**selected,"width_mm":round((max(x[0] for x in selected["polygon_m"])-min(x[0] for x in selected["polygon_m"]))*1000),
                         "depth_mm":round((max(x[1] for x in selected["polygon_m"])-min(x[1] for x in selected["polygon_m"]))*1000)} if selected else None),
-                   "wall_options":self._planning_wall_options(room,p0,selected),"planning_context":planning}
+                    "wall_options":self._planning_wall_options(room,p0,selected),"planning_context":planning,
+                    **({"kitchen_check": check} if check is not None else {})}
         if not skus and selected:
             return {**context,"scope":scope,"wall_id":None,"walls_allowed":walls,"items":self._area_items(room,p0,walls,clear,{}),
                     "candidates":[],"top_count":0,"conflicts":None,"conditions":{"construction":construction,"priority":priority},"partial":[],"work_plans":[],"clear_plans":[],"excluded":[],"not_placed":[],"note":None}

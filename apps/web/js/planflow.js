@@ -1,4 +1,5 @@
 import { CATEGORY, catalogCategories, catalogMatches, catalogView, productCard } from "./catalogconversation.js";
+import { kitchenCheckHtml, kitchenQuestions, needsKitchenCheck } from "./kitchencheck.js";
 import { skusOf as appsList } from "./planclient.js";
 // 벽면 맞춤가구 패널의 시작 흐름: 범위 → 벽 → 가전 여러 개 → 배치안 미리보기 → 적용 (docs/builtin-layout/PROGRESS.md 2026-12-03)
 // 사진은 디자인 방향만 고르고 배치·판정은 서버 규칙 엔진(/assembly/plans)이 계산한다. '이 배치안 적용'을 눌러야 저장.
@@ -98,7 +99,7 @@ export const locationReady = fs => fs.scope === "kitchen"||fs.areaFirst&&fs.scop
 /** 하우니와 설계하기: '설계 안에서 이동 허용'한 이미 놓은 가전 (designdraft.js). 배치안은 새로 살 가전 + 이 가전으로 만든다 */
 export const reuseIds = fs => Object.entries(fs.existing || {}).filter(([, e]) => e?.mode === "move").map(([id]) => id);
 export const planSkus = fs => [...fs.skus, ...reuseIds(fs).map(id => fs.existing[id].sku)];
-export const planReady = fs => !!locationReady(fs) && (!fs.areaFirst||!fs.needs_wall) && (planSkus(fs).length > 0 || !!fs.hauni && Object.keys(fs.existing || {}).length > 0) && !fs.siteDirty && !fs.siteSaving && !fs.ka;
+export const planReady = fs => !!locationReady(fs) && (!fs.areaFirst||!fs.needs_wall) && (planSkus(fs).length > 0 || !!fs.hauni && Object.keys(fs.existing || {}).length > 0 || needsKitchenCheck(fs)) && !fs.siteDirty && !fs.siteSaving && !fs.ka;
 const areaOf = (fs) => fs.plans && fs.plans.scope === "kitchen"
   ? { auto: fs.plans.walls_auto || fs.plans.walls_allowed || [], allowed: fs.plans.walls_allowed || [], items: fs.plans.items || [] } : fs.area;
 /** 주방 전체에서 쓸 벽 켜고 끄기. 시작 벽은 늘 쓴다. 바뀌면 배치안을 지운다 (부르는 쪽이 다시 계산) */
@@ -321,7 +322,8 @@ function flowBody(fs, h) {
 }
 
 function planResultsHtml(fs,h) {
-  return `<section class="pfl-step" data-panel-section="results"><h4>${fs.hauni ? "미리보기" : "배치안 보고 적용하기"}</h4><button class="primary" data-pf-run${!planReady(fs) || fs.busy ? " disabled" : ""}>${fs.busy ? "만드는 중…" : fs.hauni ? "미리보기 만들기" : runLabel(fs.scope)}</button>${fs.hauni ? '<p class="hint-sm">미리보기는 집을 바꾸지 않아요. \'이 안 적용\'을 눌러야 바뀌어요.</p>' : ""}${!planReady(fs) && !planSkus(fs).length ? '<p class="hint-sm">가전을 선택하면 배치안을 만들 수 있어요.</p>' : ""}${fs.status ? statusHtml(fs.status,h) : ""}${plansHtml(fs,h)}</section>`;
+  const questions = kitchenQuestions(fs);
+  return `<section class="pfl-step" data-panel-section="results"><h4>${fs.hauni ? "미리보기" : "배치안 보고 적용하기"}</h4><button class="primary" data-pf-run${!planReady(fs) || fs.busy || questions.length ? " disabled" : ""}>${fs.busy ? "만드는 중…" : fs.hauni ? "미리보기 만들기" : runLabel(fs.scope)}</button>${kitchenCheckHtml(questions)}${fs.hauni ? '<p class="hint-sm">미리보기는 집을 바꾸지 않아요. \'이 안 적용\'을 눌러야 바뀌어요.</p>' : ""}${!planReady(fs) && !planSkus(fs).length ? '<p class="hint-sm">가전을 선택하면 배치안을 만들 수 있어요.</p>' : ""}${fs.status ? statusHtml(fs.status,h) : ""}${plansHtml(fs,h)}</section>`;
 }
 
 /** 직접 고르기: 종류 칩 + 모델 검색 + 넣기 (예전 패널의 가전 목록 그대로) */

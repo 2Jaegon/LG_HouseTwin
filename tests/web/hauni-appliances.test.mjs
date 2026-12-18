@@ -43,6 +43,20 @@ test('이전 영역의 늦은 결과는 새 영역이나 기존 선택을 덮지
 function actual(file,name,env){const s=fs.readFileSync(new URL(`../../apps/web/js/${file}.js`,import.meta.url),'utf8'),a=s.indexOf(`\n  const ${name} =`)+1,b=s.indexOf('\n  };',a);assert.ok(a>0&&b>a,`${name} entry point`);return vm.runInNewContext(`(()=>{${s.slice(a,b+5)};return ${name};})()`,env);}
 function actualOpen(env){env.revealPane??=()=>{};env.focusAppliances=actual('wallrun','focusAppliances',env);return actual('wallrun','openAppliances',env);}
 
+test('whole-kitchen chat preview does not show a second unrelated question while the appliance check runs',async()=>{
+ const wait={innerHTML:''},editor={
+  hauni:()=>true, regionToken:()=>1, draftRev:()=>0, designSummary:()=>({}),
+  applyResponse:()=>({actions:['preview'],ready:true,kept:[]}), checksKitchenAppliances:()=>true,
+  asked(){assert.fail('the older recommendation question must not replace the preview check');}
+ };
+ const env={pid:'p',botForm:{dataset:{}},bot:{classList:{add(){},remove(){}}},say:()=>wait,esc:String,DOTS:'...',
+  document:{getElementById:()=>null},runEd:editor,syncHauniPrompt(){},kit:{active:()=>false},botLog:{scrollTop:0,scrollHeight:0},
+  post:async()=>({type:'design_draft',message:'수납과 동선 중 어느 쪽이 더 중요해요?',patch:{preview:true},ask:{key:'priority',choices:[{label:'동선'}]}})};
+ await actual('remodel','ask',env)('배치안 보여줘');
+ assert.match(wait.innerHTML,/가전을 확인할게요/);
+ assert.doesNotMatch(wait.innerHTML,/수납과 동선|data-hd-say/);
+});
+
 test('채팅의 가전 선택 버튼은 숨겨진 가전 탭을 연 뒤 추천 첫 카드로 이동한다',()=>{
  const f=fresh(), events=[];
  const pane={},card={scrollIntoView(){events.push('scroll');}};
