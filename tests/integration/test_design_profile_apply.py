@@ -339,3 +339,46 @@ def test_style_with_explicit_layout_request_still_requests_layout(env):
     assert r.status_code == 200, r.text
     assert r.json()["patch"]["preview"]
     assert not r.json()["patch"].get("finish_only")
+
+
+def test_style_with_a_fridge_move_targets_only_that_existing_category(env):
+    svc, c, pid, zid, _outside = env
+    before = svc.get_project(pid)
+    response = c.post(f"/api/projects/{pid}/assist", json={
+        "prompt": "화이트 우드로 바꾸고 냉장고 위치도 바꿔 줘",
+        "design": {"area_first": True, "scope": "kitchen", "zone_id": zid, "skus": []}}).json()
+    assert response["patch"]["finish"] and response["patch"]["preview"]
+    assert response["patch"]["move_existing"] == ["refrigerator"]
+    assert not response["patch"].get("skus") and not response.get("catalog_result")
+    assert svc.get_project(pid) == before
+
+
+def test_modern_chat_recommendation_applies_only_the_selected_finish(env):
+    svc, c, pid, zid, outside = env
+    api = f"/api/projects/{pid}"
+    before = svc.get_project(pid)
+    response = c.post(api + "/assist", json={"prompt": "모던하게 바꿔 줘",
+        "design": {"area_first": True, "scope": "kitchen", "zone_id": zid, "skus": ["G646GBB031"]}}).json()
+    ranked = c.post(api + "/design-profiles", json={"zone_id": zid, "words": response["patch"]["finish"]}).json()
+    assert ranked["profiles"] and ranked["scope_status"] == "checked"
+    assert svc.get_project(pid) == before
+    apply = c.post(api + "/assembly/palette", json={"zone_id": zid,
+        "profile_id": ranked["profiles"][0]["profile_id"], "expected_version": before["version"]})
+    assert apply.status_code == 200, apply.text
+    assert geometry(apply.json()) == geometry(before)
+    finishes = lambda p: {x["placement_id"]: x["cab"]["finish"] for x in p["scene_state"]["placements"] if x.get("cab")}
+    assert finishes(apply.json()) != finishes(before)
+    assert finishes(apply.json())[outside] == finishes(before)[outside]
+
+
+def test_style_profiles_include_editable_manual_kitchen_cabinets(env):
+    svc, c, pid, zid, outside = env
+    manual = svc.add_cabinet(pid, "sink", center_xz=[3.5, 3.3], yaw_rad=0,
+        outer_mm={"w": 900, "h": 900, "d": 600})["placement"]
+    before = svc.get_project(pid)
+    apply = request(c, pid, zid, expected_version=before["version"])
+    assert apply.status_code == 200, apply.text
+    after = {x["placement_id"]: x for x in apply.json()["scene_state"]["placements"]}
+    assert after[manual["placement_id"]]["cab"]["finish"] != manual["cab"]["finish"]
+    assert geometry(apply.json()) == geometry(before)
+    assert after[outside] == next(x for x in before["scene_state"]["placements"] if x["placement_id"] == outside)

@@ -12,12 +12,16 @@ import copy
 from collections import Counter
 
 from recommender import design_profile, kitchen_palette
-from recommender.assembly import doors_for, rule
+from recommender.assembly import doors_for, new_assembly, rule
 from recommender.cabinet import KINDS
 from recommender.runs import TIERS, layout, presets
 from recommender.autofill import UPPER_PRESET_H
 
 HIST_MAX = 10
+KITCHEN_MANUAL_KINDS = frozenset({
+    "fridge", "dishwasher", "sink", "drawer", "base", "wall", "pantry", "glass_wall",
+    "glass_tall", "corner", "oven_tall", "cooktop_base", "hood_cab",
+})
 STATE_KEYS = ("placements", "cab_runs", "kitchen_assembly", "kitchen")
 # 하우니 설계안(service_design)은 벽지·바닥도 바꾼다. 그 적용을 되돌릴 때만 마감까지 되돌린다
 # (패널에서 장만 고친 것을 되돌릴 때 그 사이 따로 바꾼 벽지까지 돌아가지 않게). 집 스타일(project.style)도 이때만
@@ -389,12 +393,10 @@ class AsmEditMixin:
         return profile
 
     def _profile_members(self, p, zone):
-        """선택한 영역 안에 본체 전체가 있는 실제 설계안 장만. 열린 경계/다른 영역으로 확대하지 않는다."""
+        """선택한 영역 안에 본체 전체가 있는 편집 가능한 주방장."""
         from .kitchen_area import foot_inside
-        asm = self._asm(p)
+        asm = self._asm(p) or {}
         members = {g: [] for g in kitchen_palette.CAB_GROUPS}
-        if not asm:
-            return members
         hidden = set(p["scene_state"].get("hidden_objects") or [])
         by = {x["placement_id"]: x for x in p["scene_state"]["placements"]
               if x.get("cab") and x["placement_id"] not in hidden}
@@ -403,7 +405,9 @@ class AsmEditMixin:
         def inside(i):
             return i in by and foot_inside(by[i], [zone["polygon_m"]])
         members["island"] = [i for i in ids if inside(i)]
+        assigned = set(ids)
         for run in asm.get("runs", []):
+            assigned.update(cb.get("placement_id") for cb in run.get("cabinets", []))
             # An explicitly linked run from another draft must never leak into this area's finish.
             linked = run.get("planning_zone_id") or (run.get("fill_spec") or {}).get("zone_id")
             if linked and linked != zone["zone_id"]:
@@ -413,6 +417,14 @@ class AsmEditMixin:
                 if i not in ids and inside(i):
                     cab = by[i]["cab"]
                     members[kitchen_palette.group_of(cab["kind"], cb.get("tier"), cab["outer_mm"]["h"])].append(i)
+        for i, x in by.items():
+            cab = x["cab"]
+            if (i in assigned or cab["kind"] not in KITCHEN_MANUAL_KINDS or not inside(i)
+                    or x.get("planning_zone_id") not in (None, zone["zone_id"])):
+                continue
+            kind = cab["kind"]
+            group = kitchen_palette.group_of(kind, KINDS[kind].get("band"), cab["outer_mm"]["h"])
+            members[group].append(i)
         return members
 
     @staticmethod
@@ -455,9 +467,11 @@ class AsmEditMixin:
         kept = {x["placement_id"]: x["cab"]["finish"].get("handle") for x in p["scene_state"]["placements"]
                 if x["placement_id"] in ids and (x.get("cab", {}).get("parts") or {}).get("door_profile") == "shaker"}
         preserved = self._profile_preserved_finishes(p, source_project or p, zone, ids, preserve_finishes)
-        counts = self._asm_apply_palette(p, pal, placement_ids=ids, preserve_handles=kept)
+        if self._asm(p) is None:
+            p["scene_state"]["kitchen_assembly"] = new_assembly(self.db.next_id("asm"))
+        counts = self._asm_apply_palette(p, pal, preserve_handles=kept, profile_members=members)
         for placement_id, finish in preserved.items():
-            self._asm_set_finish(p, finish, [placement_id])
+            self._cab_set_finish(p, [placement_id], finish)
         asm = self._asm(p)
         asm["preserve_finishes"] = list(preserve_finishes or [])
         asm["design_profile_id"] = profile_id
@@ -516,7 +530,8 @@ class AsmEditMixin:
         reports = [self._run_report(room, p, r, self._wall_info(room, r["wall_id"], p), []) for r in runs]
         spec = {"walls": [{"wall_id": r["wall_id"]} for r in runs], "island": bool(members["island"]),
                 "zone_id": zone["zone_id"], "area": [zone["polygon_m"]], "scope": "kitchen"}
-        return self._candidate_assessment(room, p, spec, {"reports": reports, "blocking": []})
+        owned = [x for x in p["scene_state"]["placements"] if x["placement_id"] in ids or x.get("in_cab") in ids]
+        return self._candidate_assessment(room, p, spec, {"reports": reports, "blocking": []}, placements=owned)
 
     def _profile_rejudge(self, room, before, p, zone, ids):
         """Recompute handle envelopes before the existing collision, door and walking-path checks."""
@@ -608,7 +623,7 @@ class AsmEditMixin:
         out["palette_counts"] = counts
         return out
 
-    def _asm_apply_palette(self, p: dict, pal: dict, placement_ids=None, preserve_handles=None) -> dict[str, int]:
+    def _asm_apply_palette(self, p: dict, pal: dict, placement_ids=None, preserve_handles=None, profile_members=None) -> dict[str, int]:
         """그룹별로 마감을 입힌다: 상부·하부·키큰장은 설계안 줄의 장, 섬은 asm.island 장. 그룹에 장이 없으면 0으로 건너뛴다.
         counter는 하부장 상판, island_counter는 섬 상판으로 간다. 팔레트에 없는 accent는 지운다.
         placement_ids: 이 장들만 (레퍼런스가 벽 하나만 다시 만들 때). 돌려줌: 그룹별 바꾼 장 수."""
@@ -627,6 +642,8 @@ class AsmEditMixin:
                     members[kitchen_palette.group_of(cab["kind"], cb.get("tier"), cab["outer_mm"]["h"])].append(i)
         if placement_ids is not None:
             members = {g: [i for i in ids if i in placement_ids] for g, ids in members.items()}
+        if profile_members is not None:
+            members = profile_members
         groups = pal["groups"]
         tops = {"lower": groups.get("counter"), "island": groups.get("island_counter")}
         counts = {}
@@ -635,7 +652,7 @@ class AsmEditMixin:
             counts[g] = 0
             for i in members[g] if fin else []:
                 selected = {**fin, "handle": preserve_handles[i]} if preserve_handles and i in preserve_handles else fin
-                counts[g] += self._asm_set_finish(p, selected, [i], drop=("accent",))
+                counts[g] += self._cab_set_finish(p, [i], selected, drop=("accent",))
         glass = (groups.get("glass") or {}).get("glass")
         counts["glass"] = 0
         if glass:

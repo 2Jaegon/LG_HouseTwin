@@ -35,7 +35,7 @@ function complete(data, req) {
     work_plans: list(data.work_plans), excluded: list(data.excluded), adjustments: list(data.adjustments),
     clear_plans: list(data.clear_plans), items: list(data.items),
     walls_auto: list(data.walls_auto).length ? data.walls_auto : list(data.walls_allowed).length ? data.walls_allowed : [req.wall_id].filter(Boolean) };
-  if (!r.candidates.length && !r.clear_plans.length && !r.partial.length && !r.work_plans.length && !r.adjustments.length) {
+  if (!r.candidates.length && !r.clear_plans.length && !r.partial.length && !r.work_plans.length && !r.adjustments.length && !r.dining_alternatives?.length) {
     r.adjustments.push(adjustmentDraft(req, r.excluded.map(x => x.why).filter(Boolean)));
   }
   return r;

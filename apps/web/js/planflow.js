@@ -139,6 +139,7 @@ export function planRequest(fs) {
   if(fs.scope==='kitchen'){
     req.island_shapes=fs.island_shapes===null?ISLAND_SHAPES.map(([id])=>id).filter(id=>fs.dining_mode==='island'||id!=='dining_recess'):[...fs.island_shapes];
     req.dining_mode=fs.dining_mode;req.dining_seats=fs.dining_seats;
+    if(fs.hauni&&fs.areaFirst)req.dining_required=!!(fs.dining_mode_edited||fs.dining_seats_edited||fs.dining_mode==='island');
   }
   if (fs.scope !== "space") { req.display_tall=fs.display_tall;req.hood_style=fs.hood_style; }
   if (fs.scope === "kitchen" && fs.walls) req.walls = [...fs.walls];
@@ -378,6 +379,9 @@ export function plansHtml(fs, h) {
   const cp = r.clear_plans || [];
   const clearPart = cp.length ? `<details class="pfl-part pfl-clear"${r.candidates.length ? "" : " open"}><summary>치우면 되는 안 ${cp.length}개 <small>벽 앞 스캔 가구를 숨기고 놓아요</small></summary>${cp.map((c) => cardHtml(c, fs, h, false)).join("")}</details>` : "";
   const work = (r.work_plans || []).length ? `<details class="pfl-part"${r.candidates.length ? "" : " open"}><summary>공사 검토안 ${r.work_plans.length}개</summary>${r.work_plans.map(c => cardHtml({ ...c, can_apply: false }, fs, h, false)).join("")}</details>` : "";
+  const dining = r.dining_alternatives?.length ? `<details class="pfl-part" open><summary>식사 자리를 바꾸면 가능한 안</summary>${r.dining_alternatives.map(c => cardHtml({...c,can_apply:false},fs,h,false)).join("")}<button type="button" class="ghost small" data-pf-dining-relax>식사 자리를 다른 공간으로 옮겨 다시 계산</button></details>` : "";
+  const problems = r.appliance_problems?.length ? `<details class="pfl-part"><summary>가전 우선 탐색에서 걸린 조건</summary><ul>${r.appliance_problems.map(p=>`<li>벽 ${esc(p.walls.map(w=>h.wallNo(w)).join('·'))} · ${esc(p.skus.join(' · '))}<br>${esc(p.reason)}</li>`).join('')}</ul></details>` : "";
+  const searchLimit = r.appliance_search_limited && !normal.length ? '<p role="status">탐색 한도에 도달했어요. 아직 보지 못한 조합이 있어요.</p>' : '';
   const adjustments = (r.adjustments || []).map(c => `<article class="pfl-card part" role="group" aria-label="조건 조정안">
     <header><b>${esc(c.layout_ko)}</b><span class="kit-tag check">배치 위치 미확정 · 조정 필요</span></header>
     <p>선택한 제품을 유지한 검토안이에요. 실제 배치·설치 가능으로 판정한 결과가 아니에요.</p>
@@ -385,13 +389,13 @@ export function plansHtml(fs, h) {
     <ul class="pfl-un">${(c.blocking || []).map(s => `<li>${esc(s)}</li>`).join("")}</ul>
     <ol>${(c.actions || []).map(s => `<li>${esc(s)}</li>`).join("")}</ol></article>`).join("");
   const head = `<p class="pfl-count">배치안 ${normal.length}개${more.length ? ` · 먼저 ${first.length}개` : ""}${adjustments ? ` · 조정안 ${r.adjustments.length}개` : ""}${r.scope === "kitchen" ? ` · 쓸 수 있는 벽 ${r.walls_allowed.map((w) => h.wallNo(w)).join("·")}${r.walls_from === "zone" ? " (그린 주방 영역)" : r.walls_from === "picked" ? " (직접 고른 벽)" : ""}` : ""}</p>`;
-  return `${head}<p class="hint-sm">${order} 순서로 비교해요. 설치불가 안은 추천에서 제외해요.</p>${draft}${np}${conflict}${note}${ex}<div class="pfl-cards">${cards}</div>${rejected.length ? `<details class="pfl-part"${normal.length ? "" : " open"}><summary>설치불가로 제외한 안 ${rejected.length}개</summary>${rejected.map(c=>cardHtml({...c,can_preview:false,can_apply:false},fs,h,false)).join("")}</details>` : ""}${clearPart}${part}${work}${adjustments}`;
+  return `${head}<p class="hint-sm">${order} 순서로 비교해요. 설치불가 안은 추천에서 제외해요.</p>${draft}${np}${conflict}${note}${searchLimit}${ex}<div class="pfl-cards">${cards}</div>${dining}${problems}${rejected.length ? `<details class="pfl-part"${normal.length ? "" : " open"}><summary>설치불가로 제외한 안 ${rejected.length}개</summary>${rejected.map(c=>cardHtml({...c,can_preview:false,can_apply:false},fs,h,false)).join("")}</details>` : ""}${clearPart}${part}${work}${adjustments}`;
 }
 
 /** 카드 id로 카드 찾기 (전체·일부 둘 다) */
 export function findPlan(fs, id) {
   const r = fs.plans;
-  const c = (r && [...r.candidates, ...(r.clear_plans || []), ...r.partial, ...(r.work_plans || [])].find((c) => c.id === id)) || null;
+  const c = (r && [...r.candidates, ...(r.clear_plans || []), ...r.partial, ...(r.work_plans || []), ...(r.dining_alternatives || [])].find((c) => c.id === id)) || null;
   return c && ((r.work_plans || []).includes(c) || (r.partial || []).includes(c) || c.unplaced?.length || !hasAllSelected(fs,c) || c.assessment?.installation?.status === "blocked")
     ? { ...c, can_apply: false, ...(c.assessment?.installation?.status === "blocked" ? { can_preview: false } : {}) } : c;
 }

@@ -366,3 +366,80 @@ def test_appliance_first_recovers_when_default_dining_does_not_fit(kitchen):
                       for p in out["scene_state"]["placements"] if p["sku"] in selected)
     assert appliances(preview) == appliances(after)
     assert Counter(sku for sku, *_ in appliances(after)) == Counter(selected)
+
+
+def test_appliance_first_reports_exact_shortfall_instead_of_approving(kitchen):
+    c, service, pid = kitchen
+    room = Room.model_validate({"walls": [{"wall_id": "w1", "start": [0, 0], "end": [1.8, 0],
+        "scanned": {"length_m": 1.8, "height_m": 2.4}}], "floor": [[0, 0], [1.8, 0], [1.8, 2.4], [0, 2.4]]})
+    service._save_room(pid, room)
+    zid = zone(c, pid, room.floor)
+    result = request(c, pid, scope="kitchen", zone_id=zid, skus=[FRIDGE, DW, COOK],
+                     dining_required=False, dining_mode="none", island_functions=[], island_shapes=[])
+    assert not result["candidates"]
+    first = result["appliance_problems"][0]
+    assert first["walls"] == ["w1"] and Counter(first["skus"]) == Counter([FRIDGE, DW, COOK])
+    assert "mm가 더 필요" in first["reason"]
+    assert not result["appliance_search_limited"]
+
+
+def test_hauni_new_layout_keeps_manual_cabinet_and_uses_another_wall(kitchen):
+    c, service, pid = kitchen
+    zid = zone(c, pid, service.get_room(pid).floor)
+    service.confirm_run(pid, {"wall_id": "w1", "absolute": True, "rows": {
+        "base": [{"s_mm": 5000, "preset": "base_door"}], "wall": []}})
+    manual, = service.get_project(pid)["scene_state"]["placements"]
+    options = dict(scope="kitchen", zone_id=zid, reuse_ids=[], skus=[FRIDGE, DW, COOK],
+                   dining_mode="none", dining_required=False, island_functions=[], island_shapes=[])
+    blocked = request(c, pid, walls=["w1"], **options)
+    assert not blocked["candidates"]
+    assert any("기존 맞춤가구" in row["why"] for row in blocked["excluded"])
+    result = request(c, pid, walls=["w1", "w3"], **options)
+    first = result["candidates"][0]
+    assert first["replaces"] == []
+    payload = {"spec": first["spec"], "apps": first["apps"]}
+    url = f"/api/projects/{pid}/assembly/candidates"
+    for action in ("preview", "apply"):
+        got = c.post(f"{url}/{action}", json=payload).json()
+        assert (got.get("assembly_result") or got)["ok"], got
+        after = next(p for p in got["scene_state"]["placements"] if p["placement_id"] == manual["placement_id"])
+        for key in ("sku", "center_xz", "yaw_rad", "size_m"):
+            assert after[key] == manual[key]
+        assert after["cab"]["outer_mm"] == manual["cab"]["outer_mm"]
+
+
+def test_appliance_first_compares_split_real_walls(kitchen):
+    c, service, pid = kitchen
+    room = Room.model_validate({"walls": [
+        {"wall_id": "w1", "start": [0, 0], "end": [3.1, 0], "thickness_m": .1,
+         "scanned": {"length_m": 3.1, "height_m": 2.4}},
+        {"wall_id": "w2", "start": [3.1, 0], "end": [3.1, 2.8], "thickness_m": .1,
+         "scanned": {"length_m": 2.8, "height_m": 2.4}}],
+        "floor": [[0, 0], [3.1, 0], [3.1, 2.8], [0, 2.8]]})
+    service._save_room(pid, room)
+    zid = zone(c, pid, room.floor)
+    chosen = [FRIDGE, DW, COOK]
+    result = request(c, pid, scope="kitchen", zone_id=zid, skus=chosen, dining_mode="separate",
+                     dining_seats=6, dining_required=False, island_functions=[], island_shapes=[])
+    first = result["candidates"][0]
+    assert first["spec"]["appliance_first"]
+    assert {w["wall_id"] for w in first["spec"]["walls"]} == {"w1", "w2"}
+    assert first["spec"]["requested_skus"] == chosen
+    assert first["assessment"]["movement"]["unreachable"] == 0
+
+
+def test_appliance_first_rejects_a_wall_with_blocked_front_clearance(kitchen):
+    c, service, pid = kitchen
+    room = Room.model_validate({"walls": [
+        {"wall_id": "w1", "start": [0, 0], "end": [4.35, 0], "thickness_m": .1,
+         "scanned": {"length_m": 4.35, "height_m": 2.4}},
+        {"wall_id": "w2", "start": [4.35, 1.22], "end": [0, 1.22], "thickness_m": .1,
+         "scanned": {"length_m": 4.35, "height_m": 2.4}}],
+        "floor": [[0, 0], [4.35, 0], [4.35, 1.22], [0, 1.22]]})
+    service._save_room(pid, room)
+    zid = zone(c, pid, room.floor)
+    result = request(c, pid, scope="kitchen", zone_id=zid, walls=["w1"], skus=[FRIDGE, "DEE6BGE", COOK],
+                     dining_required=False, dining_mode="none", island_functions=[], island_shapes=[])
+    assert not result["candidates"]
+    assert any(any(word in p["reason"] for word in ("문", "이격", "통로", "앞"))
+               for p in result["appliance_problems"]), result["appliance_problems"]

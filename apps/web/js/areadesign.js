@@ -1,7 +1,7 @@
 // 영역 ID가 하우니 초안의 경계다. 배치·설치 판정과 적용은 서버가 계산한다.
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const copy=v=>JSON.parse(JSON.stringify(v));
-const fields=['kitchenCheckAnswers','viewed_skus','preserve_finishes','scope','wall_id','wall_range_mm','walls','skus','existing','wanted','needs','construction','priority','finish','skipped','budget_krw','pickMode','reference_id','style_label','clear','no_appliances','interests','selected_finishes','island_functions','island_seating','island_shapes','dining_mode','dining_seats','display_tall','hood_style','needs_wall','design_profile_id','design_profile_label'];
+const fields=['kitchenCheckAnswers','viewed_skus','preserve_finishes','scope','wall_id','wall_range_mm','walls','skus','existing','wanted','needs','construction','priority','finish','skipped','budget_krw','pickMode','reference_id','style_label','clear','no_appliances','interests','selected_finishes','island_functions','island_seating','island_shapes','dining_mode','dining_seats','dining_mode_edited','dining_seats_edited','display_tall','hood_style','needs_wall','design_profile_id','design_profile_label'];
 const defaults={kitchenCheckAnswers:{},viewed_skus:[],preserve_finishes:[],scope:null,wall_id:null,wall_range_mm:null,walls:null,skus:[],existing:{},wanted:[],needs:null,construction:null,priority:null,finish:[],skipped:[],budget_krw:null,pickMode:null,reference_id:null,style_label:null,clear:[],no_appliances:false,interests:[],selected_finishes:{},island_functions:['storage','sink','cooktop','mixed'],island_seating:0,island_shapes:null,dining_mode:'separate',dining_seats:2,display_tall:'prefer',hood_style:'hidden',needs_wall:false,design_profile_id:null,design_profile_label:null};
 const snapshot=fs=>Object.fromEntries(fields.filter(k=>fs[k]!==undefined).map(k=>[k,copy(fs[k])]));
 export const validDesignZones=zones=>(zones||[]).filter(z=>z.zone_id&&z.polygon_m?.length>=3&&z.polygon_m.every(p=>p.length===2&&p.every(Number.isFinite)));
@@ -36,7 +36,7 @@ export function selectDesignZone(fs,zone){
  if(!validDesignZones([zone]).length)return false;
  if(fs.zone?.zone_id===zone.zone_id&&JSON.stringify(fs.zone.polygon_m)===JSON.stringify(zone.polygon_m))return false;
  const drafts={...(fs.areaDrafts||{})};if(fs.zone?.zone_id)drafts[fs.zone.zone_id]=snapshot(fs);
- Object.assign(fs,copy(defaults),copy(drafts[zone.zone_id]||{}));
+ Object.assign(fs,copy(defaults),{dining_mode_edited:false,dining_seats_edited:false},copy(drafts[zone.zone_id]||{}));
  fs.areaDrafts=drafts;fs.areaFirst=true;fs.legacyWall=false;fs.zone=copy(zone);
  fs.scope=zone.purpose==='kitchen'?'kitchen':'space';fs.wall_id=null;fs.wall_range_mm=null;
  fs.regionEpoch=(fs.regionEpoch||0)+1;fs.draftRev=(fs.draftRev||0)+1;
@@ -44,7 +44,7 @@ export function selectDesignZone(fs,zone){
 }
 export function clearDesignZone(fs){
  const regions={...(fs.areaDrafts||{})};if(fs.zone?.zone_id)regions[fs.zone.zone_id]=snapshot(fs);
- Object.assign(fs,copy(defaults),{zone:null,areaDrafts:regions,regionEpoch:(fs.regionEpoch||0)+1,draftRev:(fs.draftRev||0)+1});
+ Object.assign(fs,copy(defaults),{zone:null,areaDrafts:regions,dining_mode_edited:false,dining_seats_edited:false,regionEpoch:(fs.regionEpoch||0)+1,draftRev:(fs.draftRev||0)+1});
  fs.touched={...(fs.touched||{}),zone:fs.draftRev,scope:fs.draftRev};reset(fs);
 }
 export function areaDraftOf(fs){
@@ -114,6 +114,7 @@ export function applianceChoiceMode(choice){
 }
 export function areaChatQuestion(summary){
  if(!summary?.zone_id)return '어느 공간을 꾸밀까요?';
+ if(summary.asked==='finish_profiles')return '이 영역에 적용할 색·마감 조합을 골라 주세요.';
  if(!summary.no_appliances&&['recommend','manual'].includes(summary.appliance_mode))return `${zoneName({name:summary.zone_name,purpose:summary.zone_purpose})}에 놓을 가전을 골라보세요`;
  if(summary.asked==='priority'&&!summary.priority)return '수납과 동선 중 어느 쪽이 더 중요해요?';
  if(summary.asked==='finish'&&!summary.finish?.length)return '이 영역의 색·마감은 어떻게 할까요?';
@@ -121,6 +122,7 @@ export function areaChatQuestion(summary){
  return summary.interests?.length?'더 바꾸고 싶은 항목이 있나요?':'무엇을 바꾸고 싶으세요?';
 }
 export function areaChatChoices(summary){
+ if(summary?.asked==='finish_profiles')return [{label:'색·마감 보기',action:'finish-profiles'}];
  if(summary?.zone_purpose==='kitchen'&&!summary.no_appliances&&['recommend','manual'].includes(summary.appliance_mode))return [{label:'추천 목록 보기',action:'appliances',mode:'recommend'},{label:'직접 모델 고르기',action:'appliances',mode:'manual'},...(summary.skus?.length?[{label:'배치안 보기',say:'미리보기 만들어줘'}]:[])];
  if(summary.asked==='priority'&&!summary.priority)return [{label:'수납',say:'수납이 더 중요해요'},{label:'동선',say:'동선이 더 중요해요'},{label:'나중에',say:'나중에 확인할게요'}];
  if(summary.asked==='finish'&&!summary.finish?.length)return [{label:'왼쪽에서 마감 고르기',action:'finishes'},{label:'현재 마감 유지',say:'마감은 나중에 확인할게요'}];
