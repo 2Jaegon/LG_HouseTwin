@@ -96,3 +96,42 @@ def test_item_budget_goes_through_the_api_and_keeps_other_items(env):
     cook, dish = [g for g in got["groups"] if g["requested"]]
     assert cook["skus"] and dish["skus"] == [] and "식기세척기 예산 10만 원" in dish["empty"]["why"]
     assert "식기세척기 예산 10만 원" in d2["message"]
+def test_guided_kitchen_waits_only_for_remaining_conditions(env):
+    svc, c, pid, zone = env
+    url = f"/api/projects/{pid}/assist"
+    draft = {"area_first": True, "guided_kitchen": True, "guide_survey": True,
+             "zone_id": zone["zone_id"], "zone_purpose": "kitchen", "scope": "kitchen", "appliance_mode": "recommend"}
+
+    def answer(prompt):
+        res = c.post(url, json={"prompt": prompt, "design": draft})
+        assert res.status_code == 200, res.text
+        got = res.json()
+        draft.update({k: v for k, v in got["patch"].items() if k in {
+            "needs", "people_count", "guide_budget_done", "guide_fit", "guide_fit_done",
+        }})
+        return got
+
+    first = answer("네 식구고 냉장고랑 식기세척기를 살 거야. 냉장고는 기존 장에 넣을 거야")
+    assert first["patch"]["people_count"] == 4
+    assert first["patch"]["guide_fit"] == "cabinet"
+    assert first.get("catalog_result") is None
+    budget = answer("전체 500만 원")
+    assert budget["patch"]["needs"]["budget_scope"] == "total"
+    assert budget.get("catalog_result") is None
+    done = answer("실측 필요")
+    assert done["patch"]["guide_fit_done"] is True
+    assert [g["category"] for g in done["catalog_result"]["groups"] if g["requested"]] == ["refrigerator", "dishwasher"]
+    assert answer("모던하게 바꿔 줘")["patch"]["finish_only"] is True
+
+
+def test_guided_owned_dimensions_do_not_invent_a_placement(env):
+    svc, c, pid, zone = env
+    res = c.post(f"/api/projects/{pid}/owned", json={
+        "category": "refrigerator", "zone_id": zone["zone_id"], "dimensions_mm": [780, 1830, 700],
+    })
+    assert res.status_code == 201, res.text
+    item = res.json()["owned"][-1]
+    assert item["size_m"] == [0.78, 1.83, 0.7]
+    assert item["confirmed_zone_id"] == zone["zone_id"]
+    assert item["keep"] is True and item["place"] is None
+    assert svc.get_home(pid)["owned"][-1] == item

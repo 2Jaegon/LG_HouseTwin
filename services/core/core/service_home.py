@@ -271,6 +271,35 @@ class HomeMixin:
         return self.get_home(pid)
 
     # ---- 보유 가전 ----
+    def register_owned(self, pid: str, body: dict) -> dict:
+        """고객이 확인한 보유 가전을 추가한다. 위치를 찍기 전에는 몸체를 배치하지 않는다."""
+        p = self.get_project(pid)
+        h = self._home(p)
+        zone = self._zone_model(pid, body["zone_id"])
+        cat, model = body["category"], (body.get("model") or "").strip() or None
+        if cat not in self._cats():
+            raise self._bad("알 수 없는 가전 종류예요")
+        if len(h["owned"]) >= OWNED_MAX:
+            raise self._bad(f"보유 가전은 {OWNED_MAX}대까지 등록할 수 있어요")
+        product = None
+        if model:
+            from .catalog_query import normalize_query
+            code = normalize_query(model)
+            if code:
+                product = next((x for x in self.catalog.products if normalize_query(x.sku) == code), None)
+            if product and product.category != cat:
+                raise self._bad("선택한 종류와 모델의 품목이 달라요")
+        dimensions = body.get("dimensions_mm")
+        if not product and not dimensions:
+            raise self._bad("카탈로그에서 모델을 찾지 못했어요. 가로·높이·깊이 실측값을 넣어 주세요")
+        sku = product.sku if product else None
+        size, known = ([mm / 1000 for mm in dimensions], True) if dimensions else self._owned_size(cat, sku)
+        h["owned"].append({"id": self.db.next_id("own"), "category": cat, "sku": sku, "model": model,
+                           "size_m": size, "dims_known": known, "keep": True, "place": None, "plan_place": None,
+                           "confirmed_zone_id": zone.zone_id, "dims_source": "measured" if dimensions else "catalog"})
+        self._home_store(p, h)
+        return self.get_home(pid)
+
     def _owned_size(self, cat: str, sku: str | None) -> tuple[list[float], bool]:
         """모델을 알면 카탈로그 치수, 모르면 그 종류 카탈로그 치수의 가운데 값 (dims_known=False)."""
         if sku:

@@ -21,9 +21,11 @@ def kitchen_check(pid, zone, room, scene, request, category, clear=()):
     picked = request["existing"]
     confirmed = [p for p in placements if picked.get(p["placement_id"], {}).get("sku") == p["sku"]]
     to_move = [p for p in confirmed if picked[p["placement_id"]]["mode"] == "move"]
-    # A keep pin is an explicit, located entry in the project's existing appliances.
+    # A keep pin or a customer-confirmed item in this area counts as existing.
+    # An unplaced item still needs an on-site position before checking collisions.
     owned = [o for o in (scene.get("home") or {}).get("owned", []) if o.get("keep")]
-    located = [o for o in owned if inside((o.get("place") or {}).get("center_xz"))]
+    located = [o for o in owned if inside((o.get("place") or {}).get("center_xz")) or
+               not o.get("place") and o.get("confirmed_zone_id") == zone["zone_id"]]
     hidden = set(scene.get("hidden_objects") or ()) | set(clear or ())
     poses = scene.get("object_poses") or {}
     scans = [
@@ -40,7 +42,7 @@ def kitchen_check(pid, zone, room, scene, request, category, clear=()):
             continue
         scan_ids = sorted((o.object_id, o.category) for o in scans if o.category in relevant)
         owned_ids = sorted((o["id"], o.get("sku") or "", o["category"]) for o in owned
-                           if o["category"] in relevant and (o in located or not o.get("place")))
+                           if o["category"] in relevant and (o in located or not (o.get("place") or o.get("confirmed_zone_id"))))
         # Any existing appliance removed, replaced or moved out of the zone invalidates a receipt.
         basis_data = [pid, zone["zone_id"], zone["polygon_m"], key, scan_ids, owned_ids,
                       sorted((p["placement_id"], p["sku"], p["placement_id"] in picked)

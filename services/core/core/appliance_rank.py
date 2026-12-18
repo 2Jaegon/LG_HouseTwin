@@ -170,7 +170,7 @@ def _installation_checks(p):
     return checks
 
 
-def _rank_category(products, cat, needs, people, available, side):
+def _rank_category(products, cat, needs, people, available, side, installation_doc):
     budget, cap = needs.get("budget_krw"), (needs.get("caps") or {}).get(cat)
     unit_cap, qty = (needs.get("unit_caps") or {}).get(cat), _quantity(needs, cat)
     each = budget and needs.get("budget_scope") != "total"
@@ -220,6 +220,11 @@ def _rank_category(products, cat, needs, people, available, side):
         elif each and line:
             reasons.append(f"예산 {_man(budget)} 안")
         sort = needs.get("sort")
+        evidence = installation_doc(p) if installation_doc else None
+        if evidence:
+            reasons.insert(0, evidence)
+        if installation_doc and not sort:
+            key = [not evidence, *key]
         price_key = price if price is not None else math.inf
         volume = math.prod(getattr(p.product_dims_mm, axis) for axis in "whd") if body_fit is not None else None
         order = ([price_key] if sort == "price_asc" else [-(price or 0)] if sort == "price_desc" else
@@ -283,7 +288,7 @@ def _combo(lists, budget):
     return states[min(states)][1] if states else None
 
 
-def rank_appliances(products, context, walls, needs=None) -> dict:
+def rank_appliances(products, context, walls, needs=None, *, installation_doc=None) -> dict:
     """전체 카탈로그 조회·추천. 설치 적합 판정이나 저장·선택을 하지 않는다."""
     products, needs = list(products), dict(needs or {})
     metadata = category_metadata(products)
@@ -303,7 +308,7 @@ def rank_appliances(products, context, walls, needs=None) -> dict:
     kitchen = context.get("kitchen") or {}
     side = min(kitchen.get("width_mm") or math.inf, kitchen.get("depth_mm") or math.inf) if walls else math.inf
     people = (context.get("household") or {}).get("minimum_people")
-    ranked = {c: _rank_category(products, c, needs if c in wanted or not wanted else {}, people, available, side) for c in cats}
+    ranked = {c: _rank_category(products, c, needs if c in wanted or not wanted else {}, people, available, side, installation_doc) for c in cats}
     if exact_query:
         for rows, _ in ranked.values():
             rows.sort(key=lambda row: row["sku"] not in exact_query)  # 정확 SKU만 우선, 나머지 사용자 정렬은 유지

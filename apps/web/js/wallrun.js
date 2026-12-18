@@ -13,6 +13,7 @@ import { revealPane } from "./panetabs.js";
 import { mergeApplianceSeeds } from "./applianceentry.js";
 import { applyPatch, applyCatalogResponse, adoptCatalogComparison, designAppsHtml, designPanelHtml, designPrefsHtml, designSummary, displayedDesignSkus, draftOf, existingAppliances, restoreDraft, setExisting, touch, selectDesignZone, designZoneAt, designRegionToken, chooseApplianceMode, addDesignSku } from "./designdraft.js";
 import { loadRecommendations, recommendationKey } from "./kitchenrecommendations.js";
+import { guidedKitchen, surveyStep, ownedSubmission } from "./hauniguided.js";
 import { acceptKitchenAnswer, kitchenCheckRequest, kitchenQuestions, syncKitchenCheck, wireKitchenCheck } from "./kitchencheck.js";
 import { designWallOverlaps, candidateDesignSpec, designProfileRequest, designProfileKey, changeDesignFinish, chooseDesignProfile, designProfileForZone } from './areadesign.js';
 import { wireReferenceGallery } from "./referencegallery.js";
@@ -590,6 +591,11 @@ export function openRunEditor(mount, ctx, start = {}) {
       return existingAppliances(ctx.placed(), ctx.room.objects || [], { category: ctx.category, polygon: wall ? null : fs?.zone?.polygon_m,
         inside: wall ? (xz) => nearWalls(ctx.room, xz).some((n) => n.w.wall_id === wall && n.d < 0.9) : null });
     },
+    peopleCount: () => {
+      const prof=ctx.homeProfile?.();
+      return Number(prof?.people_count || String(prof?.people||'').match(/\d+/)?.[0]) || null;
+    },
+    registeredOwned: () => (ctx.homeOwned?.() || []).filter(o => (o.place?.zone_id || o.confirmed_zone_id) === st.flow?.zone?.zone_id),
     designApps: (manual) => st.flow ? designAppsHtml(st.flow, flowH, manual) : "",
     designPrefs: () => st.flow ? designPrefsHtml(st.flow)+designProfilesHtml(st.flow) : "",
     placed: () => ctx.placed().filter((p) => !p.cab && ["refrigerator", "kimchi_refrigerator", "freezer"].includes(ctx.category(p.sku))).map((p) => {
@@ -609,6 +615,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     fs.busy = true; fs.error = null; render();
     const req = planRequest(fs);
     const kitchenCheck = kitchenCheckRequest(fs);
+    let first = null;
     if (kitchenCheck) fs.kitchenCheckStarted = true;
     try {
       const body = kitchenCheck ? { ...req, kitchen_check: kitchenCheck } : req;
@@ -625,6 +632,10 @@ export function openRunEditor(mount, ctx, start = {}) {
         }
       }
       fs.plans = r; fs.moreOpen = false;
+      if(guidedKitchen(fs)&&fs.guide_auto_create){
+        fs.guide_auto_create=false;
+        first=r.candidates.find(c=>c.can_preview!==false&&c.assessment?.installation?.status!=='blocked')?.id||null;
+      }
       fs.area = { auto: r.walls_auto || r.walls_allowed || [], allowed: r.walls_allowed || [], items: r.items || [] };
       console.info("[배치안]", req, `전체 ${r.candidates.length}개 · 일부 ${r.partial.length}개 · 시도 ${r.tried}개`, r.excluded); // 개발 로그: 막힌 까닭
     } catch (e) {
@@ -632,6 +643,10 @@ export function openRunEditor(mount, ctx, start = {}) {
         ? "집 정보를 볼 수 있는 로그인·공유 권한을 확인해 주세요" : `선택 조건을 확인해 주세요: ${e.message || e}`;
     }
     finally { if (fs.requestSeq === seq) fs.busy = false; render(); }
+    if(first&&!closed&&st.flow===fs&&fs.requestSeq===seq){
+      await flowPreview(first);
+      if(!closed&&st.flow===fs&&fs.previewId===first)mount.querySelector('.pfl-card.on')?.scrollIntoView?.({block:'nearest'});
+    }
   };
   const flowPreview = async (id) => {
     const fs = st.flow, c = findPlan(fs, id);
@@ -797,6 +812,63 @@ export function openRunEditor(mount, ctx, start = {}) {
     if(mode==='recommend'&&fs.recommendationError)fs.recommendation_key=null;
     render();focusAppliances();return true;
   };
+  const prepareAppliances = mode => {
+    const fs=st.flow;
+    if(!guidedKitchen(fs||{})||closed||st.writing||fs.busy)return false;
+    flowOff();
+    invalidateFlow(fs);
+    fs.guide_survey=mode==='recommend';
+    fs.asked=null;
+    if(mode==='recommend'||mode==='manual'){
+      if(mode==='manual'&&!fs.pickMode)fs.cat='';
+      const opened=openAppliances(mode);
+      if(opened&&mode==='recommend'&&surveyStep(designSummary(fs,[],flowH.peopleCount())))ctx.showDesignChat?.();
+      else if(opened)ctx.showDesignPanel?.();
+      return opened;
+    }
+    fs.pickMode=mode==='reset'?null:mode;
+    fs.no_appliances=mode==='none';
+    if(mode==='keep')for(const item of flowH.existingList().target)setExisting(fs,item,true,'keep');
+    touch(fs,'pickMode');touch(fs,'no_appliances');touch(fs,'existing');
+    st.hdTab='apps';
+    render();
+    ctx.showDesignPanel?.();
+    return true;
+  };
+  const completeAppliances = () => {
+    const fs=st.flow;
+    if(!guidedKitchen(fs||{})||!planReady(fs)||fs.busy)return;
+    st.hdTab='preview';fs.guide_auto_create=true;
+    render();ctx.showDesignPanel?.();
+    void flowRun();
+  };
+  const skipGuideAnswer = field => {
+    const fs=st.flow;
+    if(!guidedKitchen(fs||{}))return;
+    const key=field==='fit'?'guide_fit_done':'guide_budget_done';
+    fs[key]=true;touch(fs,key);render();
+  };
+  const showDesignFinishes = () => {
+    if(!st.flow?.hauni||closed)return;
+    st.hdTab='wish';
+    render();
+    mount.querySelector('[data-panel-section="design-profiles"], [data-panel-section="wishes"]')?.scrollIntoView?.({block:'nearest'});
+    ctx.showDesignPanel?.();
+  };
+  const registerExistingAppliance = async form => {
+    const fs=st.flow;
+    if(!guidedKitchen(fs||{})||fs.guideOwnedBusy||closed)return;
+    const token=designRegionToken(fs);
+    try{
+      const body=ownedSubmission({...Object.fromEntries(new FormData(form)),zone_id:fs.zone.zone_id});
+      fs.guideOwnedError=null;fs.guideOwnedBusy=true;
+      form.querySelector('[type="submit"]').disabled=true;
+      const home=await ctx.api(`/api/projects/${ctx.pid}/owned`,{method:'POST',body:JSON.stringify(body)});
+      ctx.homeChanged?.(home);
+      if(st.flow===fs&&designRegionToken(fs)===token){fs.guideOwnedForm=null;invalidateFlow(fs);}
+    }catch(e){if(st.flow===fs)fs.guideOwnedError=e.message;}
+    finally{fs.guideOwnedBusy=false;if(st.flow===fs&&!closed)render();}
+  };
   const answerKitchenCheck = (key, action) => {
     const fs = st.flow;
     if (!fs || fs.busy || closed) return;
@@ -814,6 +886,7 @@ export function openRunEditor(mount, ctx, start = {}) {
   const previewArea=async action=>{
     const fs=st.flow;if(!fs?.areaFirst||!fs.zone||st.writing)return;
     flowOff();fs.areaAction=action;fs.areaError=null;fs.areaBusy=true;
+    if(guidedKitchen(fs))st.hdTab='preview';
     const token=designRegionToken(fs),seq=++fs.requestSeq,req=areaRequest(fs);render();
     try{
       const r=await ctx.api(`/api/projects/${ctx.pid}/design/area/preview`,{method:'POST',body:JSON.stringify(req)});
@@ -895,7 +968,8 @@ export function openRunEditor(mount, ctx, start = {}) {
     if (fs.scope === "wall" && fs.wall_id && !fs.wallRangeError) wallRangeLoad(fs);
     if (fs.scope === "kitchen" && fs.zone?.zone_id && !fs.no_appliances && !fs.contextError) contextLoad(fs);
     if (locationReady(fs) && fs.scope!=='space' && !fs.referenceError) referenceLoad(fs);
-    if(locationReady(fs)&&!fs.catalogComparison&&!fs.no_appliances&&(fs.scope!=='space'||fs.pickMode))loadRecommendations(fs,ctx.api,ctx.pid,{
+    if(locationReady(fs)&&!fs.catalogComparison&&!fs.no_appliances&&(fs.scope!=='space'||fs.pickMode)
+      &&(!guidedKitchen(fs)||fs.pickMode==='recommend'&&!surveyStep(designSummary(fs,[],flowH.peopleCount()))))loadRecommendations(fs,ctx.api,ctx.pid,{
       profile:ctx.homeProfile?.(),current:()=>st.flow===fs&&!closed&&fs.recommendation_key===recommendationKey(fs,ctx.homeProfile?.()),
       context:value=>{const preview=!!fs.previewId;if(applyHouseholdContext(fs,value)&&preview)ctx.restore();},
       changed:()=>{if(st.flow===fs)render();},
@@ -914,6 +988,13 @@ export function openRunEditor(mount, ctx, start = {}) {
     });
     mount.querySelector("[data-ka-retry]")?.addEventListener("click", () => { fs.zoneError = null; zoneLoad(fs); });
     mount.querySelectorAll('[data-hd-zone]').forEach(b=>b.addEventListener('click',()=>chooseZone(b.dataset.hdZone)));
+    mount.querySelectorAll('[data-hd-prepare]').forEach(b=>b.addEventListener('click',()=>prepareAppliances(b.dataset.hdPrepare)));
+    mount.querySelector('[data-hd-complete]')?.addEventListener('click',completeAppliances);
+    mount.querySelector('[data-hd-show-survey]')?.addEventListener('click',()=>ctx.showDesignChat?.());
+    mount.querySelector('[data-hd-show-finishes]')?.addEventListener('click',showDesignFinishes);
+    const ownedForm=mount.querySelector('[data-hd-owned-form]');
+    ownedForm?.addEventListener('input',()=>{fs.guideOwnedForm=Object.fromEntries(new FormData(ownedForm));});
+    ownedForm?.addEventListener('submit',e=>{e.preventDefault();void registerExistingAppliance(e.currentTarget);});
     mount.querySelector('[data-hd-mark-area]')?.addEventListener('click',()=>ctx.markAreas?.());
     mount.querySelector('[data-hd-wall-pick]')?.addEventListener('click',()=>{fs.pickingBaseWall=!fs.pickingBaseWall;render();});
     mount.querySelectorAll('[data-hd-interest]').forEach(b=>b.addEventListener('click',()=>{flowOff();invalidateFlow(fs);const id=b.dataset.hdInterest;fs.interests=(fs.interests||[]).includes(id)?fs.interests.filter(x=>x!==id):[...(fs.interests||[]),id];touch(fs,'interests');render();}));
@@ -1679,7 +1760,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     picking: () => st.picking,
     // 하우니와 설계하기: 채팅이 쓰는 초안 창구
     hauni: () => !!st.flow?.hauni,
-    designSummary: () => st.flow?.hauni?designSummary(st.flow,displayedDesignSkus(mount)):null,
+    designSummary: () => st.flow?.hauni?designSummary(st.flow,displayedDesignSkus(mount),flowH.peopleCount()):null,
     draftRev: () => st.flow?.draftRev || 0,
     regionToken:()=>st.flow?designRegionToken(st.flow):null,
     selectZone:chooseZone,
@@ -1694,12 +1775,12 @@ export function openRunEditor(mount, ctx, start = {}) {
       if(zone){chooseZone(zone.zone_id);return true;}
       fs.zonePickError='이 위치의 영역이 명확하지 않아요. 왼쪽에서 영역을 고르거나 영역을 표시해 주세요';render();return true;
     },
-    showDesignFinishes: () => {
-      if (!st.flow?.hauni || closed) return;
-      st.hdTab = 'wish';
-      render();
-      mount.querySelector('[data-panel-section="design-profiles"]')?.scrollIntoView?.({block:'nearest'});
-    },
+    showDesignFinishes,
+    prepareAppliances,
+    designPlanState: () => st.flow?.plans ? (st.flow.plans.candidates?.length ? 'ready' : 'review') : null,
+    showDesignPlan: () => {st.hdTab='preview';render();ctx.showDesignPanel?.();},
+    completeAppliances,
+    skipGuideAnswer,
     asked: (key) => { if (st.flow?.hauni&&!st.writing) {st.flow.asked = key || null;ctx.drafted?.();} },
     applyPatch: (patch, sentRev, sentRegion) => {
       const fs = st.flow;

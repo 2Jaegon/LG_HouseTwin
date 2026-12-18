@@ -1,4 +1,5 @@
 // 마감 조합 고르기. 견본 색은 마감 항목의 미리보기 근사색이다 (사진 픽셀 색을 원색으로 쓰지 않는다).
+import { styleThumbnail, styleThumbnailHtml } from './stylesthumbnail.js';
 // 관찰 상태(사진에서 확인 · 추정 · 확인 불가)와 배색 해석은 서버 데이터 그대로 보여 준다.
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const list = x => Array.isArray(x) ? x : [];
@@ -21,6 +22,12 @@ function swatches(pal, index, labels=false) {
   }).join('');
 }
 
+function materials(pal, index) {
+  const keys = [pal.groups?.lower?.front, pal.groups?.island?.front, pal.groups?.counter?.top];
+  const labels = [...new Set(keys.map(k => index[k]?.label).filter(Boolean))];
+  return labels.length ? `<small class="ai-style-materials">${esc(labels.join(' · '))}</small>` : '';
+}
+
 function observedRows(pal) {
   return list(pal.observed).map(o => `<li><span>${esc(PART_KO[o.part] || o.part)}</span><em class="pal-st st-${esc(o.status)}">${esc(STATUS_KO[o.status] || '확인 불가')}</em></li>`).join('');
 }
@@ -34,7 +41,7 @@ export function paletteCardsHtml(palettes, currentId, finishes) {
   const index = finishIndex(finishes);
   const cards = list(palettes).map(pal => {
     const on = pal.palette_id === currentId;
-    return `<div class="pal-card${on ? ' on' : ''}"><button type="button" class="pal-pick" data-pal="${esc(pal.palette_id)}" aria-pressed="${on}"><span class="pal-sws">${swatches(pal, index)}</span><b>${esc(pal.label)}</b></button>`
+    return `<div class="pal-card${on ? ' on' : ''}"><button type="button" class="pal-pick" data-pal="${esc(pal.palette_id)}" aria-pressed="${on}">${styleThumbnailHtml(styleThumbnail(pal.palette_id))}<b>${esc(pal.label)}</b>${materials(pal,index)}<span class="pal-sws">${swatches(pal, index)}</span></button>`
       + `<details class="pal-more"><summary>부위별 관찰</summary><ul class="pal-obs">${observedRows(pal)}</ul>${pal.principles?.length ? `<ul class="pal-why">${principleRows(pal)}</ul>` : ''}</details></div>`;
   }).join('');
   return `<div class="pal-list" role="group" aria-label="마감 조합">${cards}</div><p class="hint-sm">색은 미리보기 근사예요. 마감만 바뀌고 장 위치·치수·판정은 그대로예요.</p>`;
@@ -50,7 +57,7 @@ export function profileCardsHtml(profiles,currentId,finishes){
   const cards=list(profiles).filter(p=>p?.profile_id&&p.ready_for_preview!==false).map(p=>{
     const on=p.profile_id===currentId;
     const required=list(p.scope_constraints?.requires_any_visible_groups).map(g=>GROUP_KO[g]).filter(Boolean);
-    return `<div class="pal-card${on?' on':''}"><button type="button" class="pal-pick" data-design-profile="${esc(p.profile_id)}" aria-pressed="${on}"><span class="pal-sws dp-sws">${swatches(p,index,true)}</span><b>${esc(p.label)}</b></button>${list(p.matched_styles).length?`<p class="hint-sm">스타일 참고: ${list(p.matched_styles).map(s=>esc(s.label||s.id)).join(" · ")}</p>`:""}${required.length?`<p class="hint-sm">${esc(required.join(' 또는 '))}이 있는 배치에서 적용할 수 있어요.</p>`:''}</div>`;
+    return `<div class="pal-card${on?' on':''}"><button type="button" class="pal-pick" data-design-profile="${esc(p.profile_id)}" aria-pressed="${on}">${styleThumbnailHtml(styleThumbnail(p.profile_id))}<b>${esc(p.label)}</b>${materials(p,index)}<span class="pal-sws dp-sws">${swatches(p,index,true)}</span></button>${list(p.matched_styles).length?`<p class="hint-sm">스타일 참고: ${list(p.matched_styles).map(s=>esc(s.label||s.id)).join(" · ")}</p>`:""}${required.length?`<p class="hint-sm">${esc(required.join(' 또는 '))}이 있는 배치에서 적용할 수 있어요.</p>`:''}</div>`;
   }).join('');
   return `<div class="pal-list" role="group" aria-label="색·마감 프로필">${cards}</div>${cards?'<p class="hint-sm">색은 자체 마감 견본의 근사예요. 적용할 때 설치·통로·문 열림을 다시 확인해요.</p>':''}`;
 }

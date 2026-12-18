@@ -2,8 +2,8 @@
 // 칸 안 단추 연결은 그대로 두고 보이는 칸만 바꾼다. 설명 문장은 칸 제목의 title로 옮긴다
 import { paneTabs, wirePaneTabs } from "./panetabs.js";
 
-export const HD_TABS = [["space", "공간"], ["apps", "가전"], ["site", "기존 가구", "치우기로 고른 가구만 숨기고 나머지는 그대로 둬요"], ["wish", "구성", "공사 범위·먼저 볼 것·색·마감"], ["preview", "미리보기", "미리보기는 집을 바꾸지 않아요"]];
-const BY_SECTION = { location: "space", scope: "space", appliances: "apps", "model-picker": "apps", site: "site", preferences: "site",
+export const HD_TABS = [["space", "공간"], ["apps", "가전"], ["wish", "설계 조건"], ["preview", "미리보기", "미리보기는 집을 바꾸지 않아요"]];
+const BY_SECTION = { location: "space", scope: "space", appliances: "apps", "model-picker": "apps", site: "wish", preferences: "wish",
   reference: "wish", wishes: "wish", "design-profiles": "wish", "area-finishes": "wish", interests: "wish", results: "preview" };
 
 /** 칸 하나가 들어갈 탭. c: {section, preview, browse}, prev: 바로 앞 칸의 탭 */

@@ -135,17 +135,25 @@ class PlanMixin:
         return {**copy.deepcopy(p["scene_state"].get("kitchen",{}).get("planning_site") or {}),
                 "wall_options":self._planning_wall_options(room,p)}
 
-    def _ranked_rows(self,context,walls,needs):
+    def _installation_doc(self, product):
+        from recommender.cooktop_install import documented_built_in_conditions
+        from recommender.door_clearance import door_front_requirement
+        if product.category == "cooktop" and product.install_type == "built_in":
+            return "공식 타공·하부 설치 치수 확인" if documented_built_in_conditions(product.sku) else None
+        requirement = door_front_requirement(product, self.cab_rules.get(product.sku))
+        return "공식 문 열림 공간 자료 확인" if requirement["confirmed"] else None
+
+    def _ranked_rows(self,context,walls,needs,prefer_install_docs=False):
         """요청 품목 순서 → 품목 안 적합도 순 (core/appliance_rank.py). 행은 그룹 순서대로 펼친다."""
         from .appliance_rank import rank_appliances
         products = self.catalog.products if needs is not None else [p for p in self.catalog.products if p.on_sale and not p.demo_only]
-        out=rank_appliances(products,context,walls,needs)
+        out=rank_appliances(products,context,walls,needs,installation_doc=self._installation_doc if prefer_install_docs else None)
         label="인원수 기반 추천" if context["household"].get("minimum_people") else "공간 기준 추천"
         rows=[{**out["rows"][sku],"label":label,"status":out["rows"][sku].get("install", "check")}
               for g in out["groups"] for sku in g["skus"]]
         return rows,{k:v for k,v in out.items() if k != "rows"}
 
-    def assembly_recommendations(self,pid,scope="kitchen",zone_id=None,wall_id=None,wall_range_mm=None,before_area=False,space=None,needs=None,comparison_people_count=None):
+    def assembly_recommendations(self,pid,scope="kitchen",zone_id=None,wall_id=None,wall_range_mm=None,before_area=False,space=None,needs=None,comparison_people_count=None,prefer_install_docs=False):
         from .service import Invalid
         from .kitchen_context import planning_context,recommend_space_appliances
         p,room=self.get_project(pid),self.get_room(pid)
@@ -161,7 +169,7 @@ class PlanMixin:
                     raise Invalid("비교할 가구원 수는 1~12명으로 입력해 주세요")
                 context["household"].update(people_count=comparison_people_count, minimum_people=comparison_people_count,
                     label=f"{comparison_people_count}인 비교", confirmed_count=False, source="hypothetical")
-            rows, extra = self._ranked_rows(context,[],needs)
+            rows, extra = self._ranked_rows(context,[],needs,prefer_install_docs)
             data = {"stage":"catalog_conversation","context":context,"needs":needs,
                     "products":[self.catalog.get(row["sku"]).model_dump(mode="json") for row in rows]}
             revision = hashlib.sha256(json.dumps(data,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
@@ -1096,6 +1104,13 @@ class PlanMixin:
                             "다른 벽·주방 전체 범위 또는 제품 조합을 비교해 주세요",
                             "가구·설비 수정이 필요한지 확인한 뒤 다시 계산해 주세요"],
             })
+        if selected and kitchen_confirmation is not None:
+            from .ai_products import CATEGORY_KO
+            registered = {o.get("sku") or o.get("model") or CATEGORY_KO.get(o["category"], "가전")
+                          for o in (p0["scene_state"].get("home") or {}).get("owned", [])
+                          if o.get("confirmed_zone_id") == selected["zone_id"] and o.get("keep") and not o.get("place")}
+            for candidate in chosen + part + work + cleared + dining_alternatives:
+                candidate["site_checks"] = [f"등록한 기존 {label}의 현재 위치 실측 필요" for label in sorted(registered)]
         blocks = {}
         for c in cleared:
             for x in c["clears"]:
@@ -1292,7 +1307,7 @@ class PlanMixin:
         from recommender import plan_select
         res = c["_res"]
         facts = plan_select.facts(c)
-        checks = sorted({i["label"] for r in res["reports"] for i in r["issues"] if i["level"] == "check"}
+        checks = sorted(set(c.get("site_checks", [])) | {i["label"] for r in res["reports"] for i in r["issues"] if i["level"] == "check"}
                         | {f"{f['label']}: {f['summary']}" for r in res["reports"] for f in r["fit"] if f["verdict"] in ("unknown", "conditional")})
         function=(c["spec"].get("island_function"))
         name=LAYOUT_KO[c["layout"]]+(" · "+{"storage":"작업·수납형","sink":"싱크·식기세척기형","cooktop":"인덕션형","mixed":"싱크·인덕션 복합형"}[function] if function else "")
