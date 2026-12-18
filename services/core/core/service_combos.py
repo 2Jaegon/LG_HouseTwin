@@ -311,7 +311,7 @@ class ComboMixin:
         requested = transient or patch.get("needs") is not None or patch.get("people_count") or patch.get("recommend") or patch.get("manual")
         if not requested:
             return out
-        if not transient and guided_question({**design, **patch}):
+        if not transient and (patch.get("needs_wall") or guided_question({**design, **patch})):
             return out
         if needs is None:
             needs = {"wanted": patch.get("categories") or design.get("categories") or []}

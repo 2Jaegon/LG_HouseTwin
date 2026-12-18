@@ -24,6 +24,12 @@ CONSTRUCTION_KO = {"keep": "기존 설비 그대로", "furniture": "가구 변�
 PRIORITY_KO = {"storage": "수납", "flow": "동선"}
 
 WALL = re.compile(r"(벽\s*(한|하나|1)\s*(면|쪽|개)?|한\s*(쪽|면)\s*벽|이\s*벽|그\s*벽|벽\s*만|한쪽\s*벽)")
+SPECIFIC_WALL = re.compile(
+    r"(?<![가-힣])(?:이|그|저|왼쪽|오른쪽|좌측|우측|위쪽|아래쪽|정면|맞은편|반대편|창가(?:\s*쪽)?|창문\s*쪽|입구\s*쪽)\s*벽"
+    r"|\d{1,3}\s*번\s*벽|벽\s*\d{1,3}(?:\s*번|(?=$|[^\w]|[에는의을를과도]))"
+    r"|기준\s*벽(?:을|은)?\s*(?:선택|변경|바꾸|바꿔|골라)"
+)
+WALL_PICK_GUIDANCE = "선택한 영역에 닿은 실제 벽을 도면에서 골라 주세요."
 KITCHEN = re.compile(r"(주방|부엌|키친)\s*(전체|전부|다|모두|통째)|전체\s*(주방|부엌)")
 UTILITIES = re.compile(r"(전기|급배수|배관|수도|콘센트|배수).{0,12}(옮|이동|변경|바꾸|바꿔|검토|공사)")
 NO_WORK = re.compile(r"싫|안\s*(하|할|해|옮|바꾸|바꿀)|않|없이|말고|못\s*(하|해)")  # 설비 말 바로 뒤의 '하기 싫다·안 한다' → 그대로 쓴다
@@ -218,7 +224,12 @@ def read_design_turn(text: str, draft: dict | None = None, reader=None, *, produ
                     patch["guide_fit_done"] = False
             if unknown and step == "budget":
                 patch["guide_budget_done"] = True
-            return {"patch": patch, "ask": None, "message": "가전 추천 조건에 반영했어요."}
+            if d.get("area_first") and d.get("zone_purpose") == "kitchen" and SPECIFIC_WALL.search(text_value):
+                patch["needs_wall"] = True
+            message = "가전 추천 조건에 반영했어요."
+            if patch.get("needs_wall"):
+                message += " " + WALL_PICK_GUIDANCE
+            return {"patch": patch, "ask": None, "message": message}
     if d.get("area_first") and _move_categories(text):
         return read_area_turn(text, d, reader, products=products)
     if is_catalog and intent in ("lookup", "compare", "hypothetical"):
@@ -371,6 +382,9 @@ def read_area_turn(text: str, draft: dict, reader=None, *, products=()) -> dict:
         msg = "영역 표시하기에서 꾸밀 공간을 먼저 표시해 주세요." if not zones else "도면에서 꾸밀 영역 한 곳을 선택해 주세요."
         return {"patch": patch, "ask": ask, "message": f"어느 공간을 꾸밀까요? {msg}", "ambiguous": ambiguous}
     purpose = area_kind(selected)
+    needs_wall = purpose == "kitchen" and bool(SPECIFIC_WALL.search(t))
+    if needs_wall:
+        patch["needs_wall"] = True
     if explicit:
         patch.update(zone_id=selected["zone_id"], zone_name=area_label(selected), zone_purpose=selected.get("purpose"))
         if purpose == "kitchen":
@@ -385,25 +399,23 @@ def read_area_turn(text: str, draft: dict, reader=None, *, products=()) -> dict:
         catalog_request = ((product_context or categories_named(t)) and not APPLIANCE_KEEP.search(t)
                            or rule.get("recommend") or rule.get("manual")
                            or rule.get("budget_krw"))
-        if move or (style_words and not catalog_request and not LAYOUT_REQUEST.search(t)):
+        if move or (style_words and not catalog_request and not needs_wall and not LAYOUT_REQUEST.search(t)):
             # A finish request only changes the draft's finish settings, even if a
             # generic "show me" or the language reader supplied preview/selection.
-            result = {k: patch[k] for k in ("zone_id", "zone_name", "zone_purpose", "scope", "dining_seats") if k in patch}
+            result = {k: patch[k] for k in ("zone_id", "zone_name", "zone_purpose", "scope", "dining_seats", "needs_wall") if k in patch}
             if style_words:
                 result["finish"] = style_words
             if rule.get("preserve_finishes"):
                 result["preserve_finishes"] = rule["preserve_finishes"]
             if move:
                 result.update(move_existing=move, preview=True)
-                return {"patch": result, "ask": None, "message": "선택한 주방에서 말씀하신 가전의 위치를 바꾸는 배치안을 볼게요."}
+                message = WALL_PICK_GUIDANCE if needs_wall else "선택한 주방에서 말씀하신 가전의 위치를 바꾸는 배치안을 볼게요."
+                return {"patch": result, "ask": None, "message": message}
             result["finish_only"] = True
             question = "이 영역에 적용할 색·마감 조합을 골라 주세요."
             return {"patch": result, "ask": {"key": "finish_profiles", "question": question,
                 "choices": [{"label": "색·마감 보기", "action": "finish-profiles"}]},
                 "message": f"{area_label(selected)}의 색·마감 조건을 정했어요. {question}"}
-    needs_wall = bool(re.search(r"(이|그|저)\s*벽|벽\s*(에|쪽|면)|냉장고장|붙박이|상부장", t))
-    if needs_wall:
-        patch["needs_wall"] = True
     if draft.get("asked") in ("priority", "finish", "interests") and LATER.search(t):
         patch["skipped"] = [draft["asked"]]
     no_apps = re.search(r"가전\s*(없이|없어|안\s*넣|빼고)|가구\s*만|가구\s*(와|랑|·|및)?\s*마감\s*만", t)
@@ -495,7 +507,7 @@ def read_area_turn(text: str, draft: dict, reader=None, *, products=()) -> dict:
     if kept:
         labels = {"sofa": "소파", "tv_storage": "TV장", "storage": "수납장", "lighting": "조명", "finishes": "마감", "bed": "침대", "desk": "책상", "wardrobe": "옷장"}
         msg += f"{'·'.join(labels[k] for k in kept)}은 그대로 유지할게요. "
-    msg += ask["question"] if ask else "왼쪽에서 미리보기를 확인해 주세요. 적용을 눌러야 집이 바뀌어요."
     if needs_wall:
-        msg += " 선택한 영역에 닿은 실제 벽을 왼쪽에서 골라 주세요."
+        return {"patch": patch, "ask": None, "message": WALL_PICK_GUIDANCE, "ambiguous": False}
+    msg += ask["question"] if ask else "왼쪽에서 미리보기를 확인해 주세요. 적용을 눌러야 집이 바뀌어요."
     return {"patch": patch, "ask": ask, "message": msg, "ambiguous": False}

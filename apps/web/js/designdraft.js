@@ -7,7 +7,7 @@ import { addSku, invalidateFlow, locationReady, planSkus, reuseIds, setDining, s
 import { recommendationsHtml } from "./kitchenrecommendations.js";
 import { mergeApplianceSeeds } from "./applianceentry.js";
 import { guidedKitchen, preparedChoices, surveyStep, nextRequested } from "./hauniguided.js";
-import { areaDraftOf, restoreAreaDraft, selectDesignZone, clearDesignZone, designRegionToken, zoneMeasurements, zoneName, changeDesignFinish, areaFinishHtml } from './areadesign.js';
+import { areaDraftOf, restoreAreaDraft, selectDesignZone, clearDesignZone, designRegionToken, zoneMeasurements, zoneName, changeDesignFinish, areaFinishHtml, needsBaseWall } from './areadesign.js';
 export { selectDesignZone, designRegionToken, designZoneAt, designWallOverlaps } from './areadesign.js';
 
 export { planSkus, reuseIds };
@@ -123,7 +123,10 @@ export function applyPatch(fs, patch = {}, sentRev = 0, h = {}) {
     else{for(const a of h.existingList?.().target||[])setExisting(fs,a,true,'keep');if(fs.no_appliances)fs.pickMode='keep';changed.push('existing');}
   }
   if(fs.areaFirst&&patch.interests)set('interests',[...patch.interests]);
-  if(fs.areaFirst&&patch.needs_wall!==undefined)set('needs_wall',!!patch.needs_wall);
+  if(fs.areaFirst&&patch.needs_wall!==undefined){
+    set('needs_wall',!!patch.needs_wall);
+    if(fs.needs_wall&&changed.includes('needs_wall'))invalidateFlow(fs);
+  }
   for(const key of ['guide_budget_done','guide_fit','guide_fit_done']){
     if(patch[key]!==undefined)set(key,patch[key]);
   }
@@ -273,6 +276,13 @@ export function designPanelHtml(fs, h) {
       <button type="reset" class="link">취소</button>
     </form>
   </details>` : '';
+  const wallRequest = needsBaseWall(fs) ? `<div class="hd-check">
+    <p>${fs.pickingBaseWall ? '도면에서 선택 영역에 닿은 벽을 눌러 주세요.' : '요청하신 위치에 사용할 벽을 골라 주세요.'}</p>
+    <div class="chips">
+      ${fs.pickingBaseWall ? '' : '<button type="button" class="chip" data-hd-wall-pick>도면에서 벽 고르기</button>'}
+      <button type="button" class="chip" data-hd-wall-auto>벽 자동으로 검토하기</button>
+    </div>
+  </div>` : '';
   const mine = `<section class="hd-mine" aria-label="내 설계"><header><b>내 설계</b><button type="button" class="link" data-hd-reset>처음부터</button></header><dl>
     ${row("공간", placeText(fs, h))}
     ${peopleEditor ? row("가구원 수", peopleEditor) : ""}
@@ -285,7 +295,7 @@ export function designPanelHtml(fs, h) {
     ${row(guidedKitchen(fs)?"배치 우선순위":"먼저 볼 것", fs.priority ? PRIORITY.find(([k]) => k === fs.priority)[1] : "정하지 않음")}
     ${row("색·마감", fs.design_profile_label?esc(fs.design_profile_label):fs.finish?.length ? esc(fs.finish.join(" · ")) : Object.keys(fs.selected_finishes||{}).length?esc(Object.entries(fs.selected_finishes).map(([kind,v])=>`${kind==='wall'?'벽지':'바닥'} ${h.areaFinishes?.().find(f=>f.id===v.id)?.tones?.find(t=>t.hex===v.tone)?.name||v.tone}`).join(' · ')):"정하지 않음")}
     ${savedNeeds?row("추천 조건",esc(savedNeeds)):fs.budget_krw ? row("예산", won(fs.budget_krw)) : ""}${fs.preserve_finishes?.length?row("그대로 유지",esc(fs.preserve_finishes.map(k=>({countertop:"상판",wall:"벽",floor:"바닥",cabinet:"가구장"}[k]||k)).join(" · "))):""}
-  </dl>${open.length && fs.zone?.zone_id ? `<p class="hd-open">아직 안 정함: ${open.join(" · ")}</p>` : ""}${cs.length ? `<div class="hd-check"><b>확인 필요</b><ul>${cs.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}</section>`;
+  </dl>${wallRequest}${open.length && fs.zone?.zone_id ? `<p class="hd-open">아직 안 정함: ${open.join(" · ")}</p>` : ""}${cs.length ? `<div class="hd-check"><b>확인 필요</b><ul>${cs.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}</section>`;
   return mine + (fs.detail ? detailHtml(fs, h, fs.detail) : "");
 }
 

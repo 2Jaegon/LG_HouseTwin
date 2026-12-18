@@ -118,3 +118,31 @@ test('옛 벽 한 면을 보존해 열되 사용자가 처음부터를 누르면
  assert.equal(fs.scope,'wall');assert.equal(fs.areaFirst,false);
  draft.applyPatch(fs,{reset:true},fs.draftRev||0,h);assert.equal(fs.areaFirst,true);assert.equal(fs.wall_id,null);assert.match(flowHtml(fs,h),/어느 공간을 꾸밀까요/);
 });
+
+
+test('기준 벽은 공간 탭에서 항상 빠지고 특정 벽 요청이 있을 때만 내 설계와 채팅에 표시된다',()=>{
+ const fs=fresh();draft.selectDesignZone(fs,kitchen);
+ const space=()=>area.areaChoiceHtml(fs);
+ const panel=()=>draft.designPanelHtml(fs,h);
+ assert.doesNotMatch(space(),/기준 벽|data-hd-wall-pick/);
+ assert.doesNotMatch(panel(),/data-hd-wall-pick/);
+ assert.equal(area.areaChatChoices(draft.designSummary(fs)).some(c=>c.action==='base-wall'),false);
+ fs.needs_wall=true;
+ assert.doesNotMatch(space(),/기준 벽|data-hd-wall-pick/);
+ assert.match(panel(),/data-hd-wall-pick/);
+ assert.match(area.areaChatQuestion(draft.designSummary(fs)),/벽/);
+ assert.equal(area.areaChatChoices(draft.designSummary(fs))[0].action,'base-wall');
+ fs.needs_wall=false;fs.walls=['w7'];
+ assert.doesNotMatch(panel(),/data-hd-wall-pick/);
+ assert.doesNotMatch(space(),/기준 벽|data-hd-wall-pick/);
+});
+
+test('벽 한 면을 선택하면 기존 벽과 구간 흐름을 사용한다',()=>{
+ const fs=newFlow();
+ setScope(fs,'wall');
+ assert.match(flowHtml(fs,h),/3D에서 꾸밀 벽을 눌러 주세요/);
+ setWall(fs,'w1');setWallRange(fs,[200,2500]);
+ assert.match(flowHtml(fs,h),/aria-label="벽 구간 시작"/);
+ assert.equal(fs.wall_id,'w1');
+ assert.deepEqual(fs.wall_range_mm,[200,2500]);
+});

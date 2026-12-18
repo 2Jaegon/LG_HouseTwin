@@ -68,6 +68,7 @@ const contains=(poly,[x,y])=>{let inside=false;for(let i=0,j=poly.length-1;i<pol
  if((ay>y)!==(by>y)&&x<(bx-ax)*(y-ay)/(by-ay)+ax)inside=!inside;
  }return inside;};
 export function designZoneAt(zones,point){if(!Array.isArray(point))return null;const hits=validDesignZones(zones).filter(z=>contains(z.polygon_m,point));return hits.length===1?hits[0]:null;}
+export const needsBaseWall = fs => !!(fs?.areaFirst && fs.scope === 'kitchen' && fs.zone?.purpose === 'kitchen' && fs.needs_wall);
 export function designWallOverlaps(zone,wall){
  if(!validDesignZones([zone]).length||!wall?.start||!wall?.end)return false;
  const a=wall.start,u=wall.end.map((v,i)=>v-a[i]),length=Math.hypot(...u);if(length<.05)return false;
@@ -95,7 +96,7 @@ export function zoneMeasurements(z){
 }
 export function areaChoiceHtml(fs){
  const zones=validDesignZones(fs.zones),same=z=>zones.filter(x=>zoneName(x)===zoneName(z)).length>1;
- return `<section class="pfl-step" data-panel-section="location"><h4>어느 공간을 꾸밀까요?</h4>${fs.zones===undefined?'<p class="hint-sm">등록 영역을 읽는 중…</p>':zones.length?`<div class="pfl-scopes">${zones.map(z=>`<button type="button" class="pfl-scope${fs.zone?.zone_id===z.zone_id?' on':''}" data-hd-zone="${esc(z.zone_id)}" aria-pressed="${fs.zone?.zone_id===z.zone_id}"><b>${esc(zoneName(z))}</b><small>${same(z)?`도면 왼쪽 ${Math.min(...z.polygon_m.map(p=>p[0])).toFixed(1)} m · 위쪽 ${Math.min(...z.polygon_m.map(p=>p[1])).toFixed(1)} m<br>`:''}${esc(zoneMeasurements(z))}</small></button>`).join('')}</div><p class="hint-sm">도면에서 영역을 눌러도 고를 수 있어요. 한 번에 한 영역만 설계해요.</p>`:''}${fs.zonePickError?`<p role="alert">${esc(fs.zonePickError)}</p>`:''}${fs.zoneError?`<p role="alert">${esc(fs.zoneError)}</p><button data-ka-retry>다시 읽기</button>`:''}<button type="button" class="ghost small" data-hd-mark-area>영역 표시하기</button>${fs.zone?.purpose==='kitchen'?`<button type="button" class="ghost small" data-hd-wall-pick>${fs.pickingBaseWall?'도면에서 기준 벽을 눌러 주세요':fs.walls?.length?'기준 벽 변경 (선택)':'기준 벽 추가 선택 (필요할 때만)'}</button>${fs.needs_wall?'<p>요청한 벽 고정 가구의 기준 벽을 선택 영역 안에서 골라 주세요.</p>':''}`:''}</section>`;
+ return `<section class="pfl-step" data-panel-section="location"><h4>어느 공간을 꾸밀까요?</h4>${fs.zones===undefined?'<p class="hint-sm">등록 영역을 읽는 중…</p>':zones.length?`<div class="pfl-scopes">${zones.map(z=>`<button type="button" class="pfl-scope${fs.zone?.zone_id===z.zone_id?' on':''}" data-hd-zone="${esc(z.zone_id)}" aria-pressed="${fs.zone?.zone_id===z.zone_id}"><b>${esc(zoneName(z))}</b><small>${same(z)?`도면 왼쪽 ${Math.min(...z.polygon_m.map(p=>p[0])).toFixed(1)} m · 위쪽 ${Math.min(...z.polygon_m.map(p=>p[1])).toFixed(1)} m<br>`:''}${esc(zoneMeasurements(z))}</small></button>`).join('')}</div><p class="hint-sm">도면에서 영역을 눌러도 고를 수 있어요. 한 번에 한 영역만 설계해요.</p>`:''}${fs.zonePickError?`<p role="alert">${esc(fs.zonePickError)}</p>`:''}${fs.zoneError?`<p role="alert">${esc(fs.zoneError)}</p><button data-ka-retry>다시 읽기</button>`:''}<button type="button" class="ghost small" data-hd-mark-area>영역 표시하기</button></section>`;
 }
 export function areaFinishHtml(fs,h,{compact=false}={}){
  const finishes=h.areaFinishes?.()||[];
@@ -118,6 +119,7 @@ export function applianceChoiceMode(choice){
 }
 export function areaChatQuestion(summary){
  if(!summary?.zone_id)return '어느 공간을 꾸밀까요?';
+ if(summary.needs_wall && summary.zone_purpose==='kitchen')return '어느 벽에 놓을까요?';
  if(summary.asked==='finish_profiles')return '이 영역에 적용할 색·마감 조합을 골라 주세요.';
  if(summary.guided_kitchen){
   if(!summary.appliance_mode)return '가전을 어떻게 준비할까요?';
@@ -133,6 +135,7 @@ export function areaChatQuestion(summary){
  return summary.interests?.length?'더 바꾸고 싶은 항목이 있나요?':'무엇을 바꾸고 싶으세요?';
 }
 export function areaChatChoices(summary){
+ if(summary?.zone_id && summary.needs_wall && summary.zone_purpose==='kitchen')return [{label:'도면에서 벽 고르기',action:'base-wall'}];
  if(summary?.asked==='finish_profiles')return [{label:'색·마감 보기',action:'finish-profiles'}];
  if(summary?.guided_kitchen){
   if(!summary.appliance_mode)return preparedChoices();
