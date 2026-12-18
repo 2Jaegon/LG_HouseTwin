@@ -28,6 +28,30 @@ test('사진 스타일 선택은 SKU 대수·선택 영역·치울 가구를 보
   assert.deepEqual(fs.skus,['F','F','D']);assert.equal(fs.zone.zone_id,'two');assert.deepEqual(fs.clear,['o1']);
 });
 
+test('채팅 사진은 현재 영역의 수량·유지 조건과 함께 계산하고 등록 스타일을 고르면 해제한다', async()=>{
+  const {selectDesignZone}=await import('../../apps/web/js/areadesign.js');
+  const fs=flow.newFlow({skus:['F','F','D']});
+  Object.assign(fs,{hauni:true,areaFirst:true,construction:'keep',zone:ZONES[1],scope:'kitchen',
+    existing:{old:{sku:'K',mode:'keep'},move:{sku:'C',mode:'move'}},clear:['o1'],
+    selected_finishes:{floor:{id:'floor',tone:'#cccccc'}},preserve_finishes:['countertop']});
+  const old=flow.planRequest(fs);
+  fs.photoDesign={mode:'finish', reference:{referenceId:'photo',materialPreferences:{lower:'#b68b63'}}};
+  const req=flow.planRequest(fs);
+  for(const field of ['zone_id','skus','reuse_ids','construction','clear','dining_required'])
+    assert.deepEqual(req[field],old[field]);
+  assert.deepEqual(req.skus,['F','F','D','C']);
+  assert.deepEqual(req.reuse_ids,['move']);
+  assert.deepEqual(req.area_finishes,fs.selected_finishes);
+  assert.deepEqual(req.preserve_finishes,['countertop']);
+  assert.equal(req.photo_mode,'finish');
+  assert.equal(flow.samePlanRequest(fs,old),false);
+  assert.equal(flow.setReference(fs,IDS[0]),true);
+  assert.equal(flow.planRequest(fs).reference_id,IDS[0]);
+  fs.photoDesign={mode:'layout',reference:{referenceId:'photo'}};
+  assert.equal(selectDesignZone(fs,ZONES[0]),true);
+  assert.equal(flow.planRequest(fs).reference_analysis,undefined);
+});
+
 test('영역 선택 후 사진 네 개를 고르고 실제 후보 spec을 미리보기·적용에 동일하게 보낸다',async()=>{
   const h=await planner();await h.open();
   for(const id of IDS)assert.ok(h.mount.querySelector(`[data-pf-reference="${id}"]`),id);

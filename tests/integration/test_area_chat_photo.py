@@ -1,0 +1,147 @@
+"""Area chat photographs use the selected draft and existing preview endpoints."""
+from collections import Counter
+
+import pytest
+
+from recommender.style_ref import ReferenceAnalysis
+from .test_design_profile_apply import env, geometry
+from .test_kitchen_design_contract import COOK, DW, FRIDGE, kitchen, zone
+
+IMAGE = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+XnXcAAAAASUVORK5CYII="
+SKUS = [FRIDGE, DW, COOK]
+
+
+@pytest.fixture
+def vision(monkeypatch):
+    calls = []
+    def analyze(data, mime, ref_id):
+        calls.append((data, mime))
+        return ReferenceAnalysis.model_validate({
+            "referenceId": ref_id, "title": "오크 장과 석재 상판",
+            "layoutPreferences": {"primary": "island"},
+            "functionalZonePreferences": {"island_role": "prep"},
+            "materialPreferences": {"lower": "#b68b63", "lower_kind": "wood", "counter": "#dddddd",
+                                    "counter_kind": "stone", "floor": "#a78e70"},
+            "confidence": .9,
+        })
+    monkeypatch.setattr("core.ai_reference.analyze", analyze)
+    return calls
+
+
+def assist(client, pid, zid, prompt, **draft):
+    r = client.post(f"/api/projects/{pid}/assist", json={
+        "prompt": prompt, "image": IMAGE,
+        "design": {"area_first": True, "scope": "kitchen", "zone_id": zid, "skus": SKUS, **draft},
+    })
+    assert r.status_code == 200, r.text
+    return r.json()
+
+
+def test_same_photo_on_empty_draft_uses_layout_or_only_materials(kitchen, vision):
+    c, svc, pid = kitchen
+    zid = zone(c, pid, [[0, 0], [6, 0], [6, 4.5], [0, 4.5]])
+    before = svc.get_project(pid)
+    plan_body = {"scope": "kitchen", "zone_id": zid, "skus": SKUS, "reuse_ids": [],
+                 "construction": "keep", "dining_mode": "none", "dining_required": False}
+    plain = c.post(f"/api/projects/{pid}/assembly/plans", json=plan_body).json()["candidates"]
+    for prompt, mode in (("내가 고른 가전으로 사진처럼 배치해 줘", "layout"),
+                         ("사진처럼 배치해도 색만, 배치는 그대로", "finish")):
+        turn = assist(c, pid, zid, prompt)
+        assert turn["type"] == "design_photo" and turn["status"] == "ready"
+        assert (turn["zone_id"], turn["mode"], turn["preview"]) == (zid, mode, "plans")
+        response = c.post(f"/api/projects/{pid}/assembly/plans", json={
+            **plan_body, "photo_mode": mode, "reference_analysis": turn["reference"],
+        })
+        assert response.status_code == 200, response.text
+        plans = response.json()["candidates"]
+        assert plans, response.json().get("note")
+        for candidate in plans:
+            assert Counter(s for _, s in svc._app_skus(candidate["apps"])) == Counter(SKUS)
+            assert candidate["spec"]["zone_id"] == zid
+            if mode == "finish":
+                assert "reference_id" not in candidate["spec"]
+        if mode == "finish":
+            # The same engine, ordering and cabinet choices, with only materials added.
+            def layout(rows):
+                return [(r["layout"], r["spec"]["walls"], r["spec"].get("composition")) for r in rows]
+            assert layout(plans) == layout(plain)
+        candidate = plans[0]
+        preview = c.post(f"/api/projects/{pid}/assembly/candidates/preview", json={
+            "spec": candidate["spec"], "apps": candidate["apps"],
+        })
+        assert preview.status_code == 200 and preview.json()["ok"], preview.text
+        assert Counter(p["sku"] for p in preview.json()["scene_state"]["placements"] if not p.get("cab")) == Counter(SKUS)
+        assert svc.get_project(pid) == before
+    assert len(vision) == 2 and vision[0] == vision[1]
+
+
+def test_finish_photo_in_applied_kitchen_preserves_every_position(env, vision):
+    svc, c, pid, zid, outside = env
+    before = svc.get_project(pid)
+    from core.reference_interior import _floor
+    asm = before["scene_state"]["kitchen_assembly"]
+    old_floor = _floor([[0, 0], [1, 0], [1, 1], [0, 1]], "tile", "#113377")
+    other_floor = _floor([[4, 4.1], [5, 4.1], [5, 4.8], [4, 4.8]], "tile", "#881133")
+    asm["reference_designs"] = {"zone:" + zid: {"zone_id": zid, "parts": old_floor},
+                                "zone:other": {"zone_id": "other", "parts": other_floor}}
+    asm["reference_design"] = {"zone_id": zid, "parts": [*old_floor, *other_floor]}
+    svc._save_project(before)
+    before = svc.get_project(pid)
+    turn = assist(c, pid, zid, "사진 같은 분위기로 바꿔 줘")
+    assert (turn["zone_id"], turn["mode"], turn["preview"]) == (zid, "finish", "finishes")
+    both = assist(c, pid, zid, "사진 같은 분위기로 하고 배치도 바꿔 줘")
+    assert (both["mode"], both["preview"]) == ("layout", "plans")
+    body = {"action": "finishes", "zone_id": zid, "photo_materials": turn["reference"]["materialPreferences"]}
+    preview = c.post(f"/api/projects/{pid}/design/area/preview", json=body)
+    assert preview.status_code == 200 and preview.json()["ok"], preview.text
+    state = preview.json()["scene_state"]
+    assert geometry({"scene_state": state}) == geometry(before)
+    assert state["placements"] != before["scene_state"]["placements"]
+    assert state["room_floors"][zid]
+    assert state["kitchen_assembly"]["reference_design"]["parts"] == other_floor
+    assert next(x for x in state["placements"] if x["placement_id"] == outside) == next(
+        x for x in before["scene_state"]["placements"] if x["placement_id"] == outside)
+    assert svc.get_project(pid) == before
+    apply = c.post(f"/api/projects/{pid}/design/area/apply",
+                   json={**body, "expected_fingerprint": preview.json()["fingerprint"]})
+    assert apply.status_code == 200, apply.text
+    saved = svc.get_project(pid)["scene_state"]
+    assert {k: v for k, v in saved.items() if k != "asm_history"} == {k: v for k, v in state.items() if k != "asm_history"}
+    undone = c.post(f"/api/projects/{pid}/assembly/undo")
+    assert undone.status_code == 200, undone.text
+    restored = svc.get_project(pid)["scene_state"]
+    assert restored["placements"] == before["scene_state"]["placements"]
+    assert restored.get("room_floors") == before["scene_state"].get("room_floors")
+
+
+def test_photo_arrangement_gives_way_to_complete_valid_appliance_plan(kitchen, vision, monkeypatch):
+    c, svc, pid = kitchen
+    zid = zone(c, pid, [[0, 0], [6, 0], [6, 4.5], [0, 4.5]])
+    turn = assist(c, pid, zid, "사진처럼 배치해 줘")
+    check = svc._plan_try
+
+    def layout_does_not_fit(room, p, recipe, apps, rejected=None):
+        if recipe.get("reference"):
+            return None, "사진의 장 구성과 개폐 공간이 겹쳐요"
+        return check(room, p, recipe, apps, rejected)
+    monkeypatch.setattr(svc, "_plan_try", layout_does_not_fit)
+    response = c.post(f"/api/projects/{pid}/assembly/plans", json={
+        "scope": "kitchen", "zone_id": zid, "skus": SKUS, "reuse_ids": [],
+        "construction": "keep", "dining_mode": "none", "photo_mode": "layout", "reference_analysis": turn["reference"],
+    })
+    assert response.status_code == 200, response.text
+    candidate = response.json()["candidates"][0]
+    assert candidate["spec"]["appliance_first"] and candidate["spec"]["photo_materials"]["lower"] == "#b68b63"
+    assert Counter(s for _, s in svc._app_skus(candidate["apps"])) == Counter(SKUS)
+    assert any("아일랜드" in text and "생략" in text for text in candidate["notes"])
+
+
+def test_waits_for_zone_and_keeps_draft_on_unreadable_photo(kitchen, vision, monkeypatch):
+    c, svc, pid = kitchen
+    zid = zone(c, pid, [[0, 0], [6, 0], [6, 4.5], [0, 4.5]])
+    before = svc.get_project(pid)
+    assert assist(c, pid, None, "사진처럼")["status"] == "needs_zone"
+    assert not vision
+    monkeypatch.setattr(svc, "_read_photo", lambda _photo: None)
+    assert assist(c, pid, zid, "사진처럼")["status"] == "unreadable"
+    assert svc.get_project(pid) == before

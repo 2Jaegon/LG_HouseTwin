@@ -392,6 +392,15 @@ class LayoutMixin:
         if island:
             asm["island"] = island
         reference_design = None
+        photo_labels = []
+        photo = spec.get("photo_materials")
+        if photo and spec.get("zone_id") and not spec.get("design_profile_id"):
+            from recommender import style_ref
+            owned_ids = {x["placement_id"] for x in self._candidate_placements(q, spec) if x.get("cab")}
+            zone = self.get_zone(p0["project_id"], spec["zone_id"])
+            members = {group: owned_ids.intersection(ids) for group, ids in self._profile_members(q, zone).items()}
+            _, photo_labels = self._photo_finish_cabinets(q, style_ref.Materials.model_validate(photo), members,
+                                                         spec.get("preserve_finishes") or [])
         from .reference_state import replace_reference_state
         if ref is not None:
             from .reference_interior import build_interior, cabinetry_report
@@ -399,28 +408,34 @@ class LayoutMixin:
             owned=self._candidate_placements(q,spec)
             owned_ids={x["placement_id"] for x in owned if x.get("cab")}
             pal=palette()
-            fin={key:value["id"] for key,value in style_ref.finishes_for(ref,pal).items()}
+            fin={} if photo else {key:value["id"] for key,value in style_ref.finishes_for(ref,pal).items()}
             if fin:self._asm_set_finish(q,fin,placement_ids=owned_ids)
             # 상부·하부·키큰장의 관찰 색이 다르면 해당 장 그룹에만 반영한다.
             for field,kinds in (("upper",{"wall","glass_wall","hood_cab"}),("tall",{"tall","glass_tall","fridge","oven_tall","pantry"})):
                 color=getattr(ref.materialPreferences,field)
                 chosen=style_ref.nearest_finish(color,pal.get("panel",[]),getattr(ref.materialPreferences,field+"_kind"))
                 ids={x["placement_id"] for x in owned if (x.get("cab") or {}).get("kind") in kinds}
-                if chosen and ids:self._asm_set_finish(q,{"front":chosen["id"],"body":chosen["id"]},placement_ids=ids)
+                if not photo and chosen and ids:self._asm_set_finish(q,{"front":chosen["id"],"body":chosen["id"]},placement_ids=ids)
             # 아일랜드를 따로 칠한 사진이면 섬 장에만 (예: 대리석 섬)
             isl=asm.get("island") or {}
             isl_ids=set(isl.get("placement_ids") or ([isl["placement_id"]] if isl.get("placement_id") else []))&owned_ids
             chosen=style_ref.nearest_finish(ref.materialPreferences.island,pal.get("panel",[]),ref.materialPreferences.island_kind)
-            if chosen and isl_ids:self._asm_set_finish(q,{"front":chosen["id"],"body":chosen["id"]},placement_ids=isl_ids)
+            if not photo and chosen and isl_ids:self._asm_set_finish(q,{"front":chosen["id"],"body":chosen["id"]},placement_ids=isl_ids)
             # 레퍼런스의 기본 마감 조합: 부위별 마감을 이 설계안이 만든 장에만 입힌다 (배치·치수는 그대로)
             palette_label=None
-            if ref.paletteId:
+            if ref.paletteId and not photo:
                 from recommender import kitchen_palette
                 kp=kitchen_palette.get(ref.paletteId)
                 self._asm_apply_palette(q,kp,placement_ids=owned_ids)
                 palette_label=kp["label"]
             walls={w["wall_id"]:self._wall_info(room,w["wall_id"],q) for w in spec["walls"]}
-            reference_design=build_interior(room,q["scene_state"],spec,ref,walls)
+            surfaces = ref
+            if photo:
+                materials = {"floor": None}  # Area wall/floor choices and registered floor tones keep precedence.
+                if "wall" in (spec.get("area_finishes") or {}) or "wall" in (spec.get("preserve_finishes") or []):
+                    materials["backsplash"] = None
+                surfaces = ref.model_copy(update={"materialPreferences": ref.materialPreferences.model_copy(update=materials)})
+            reference_design=build_interior(room,q["scene_state"],spec,surfaces,walls)
             report=reference_design["report"]
             actual_cabinets=cabinetry_report(owned,asm.get("runs") or [],prefer_block=ref.tallUnitPreferences.block is True)
             for key in ("applied","unknown","changed"):report[key].extend(actual_cabinets[key])
@@ -471,6 +486,11 @@ class LayoutMixin:
         bad += [f"{f['label']}: {f['summary']}" for r in reps for f in r["fit"] if f["verdict"] == "no_fit"]
         res={"ok": True, "plans": plans, "reports": reps, "blocking": sorted(set(bad)), "island": island}
         if reference_design:res["reference_result"]=reference_design["report"]
+        if photo:
+            report = res.setdefault("reference_result", {"applied": [], "changed": [], "excluded": [], "unknown": []})
+            report["applied"].extend(photo_labels)
+            if (spec.get("area_finishes") or {}).get("floor"):
+                report["applied"].append("선택 영역의 바닥 마감 반영")
         if spec.get("scope") or spec.get("zone_id") or spec.get("island_function"):
             res["assessment"]=self._candidate_assessment(room,q,spec,res)
             res["blocking"]+=res["assessment"]["installation"]["blocked_reasons"]

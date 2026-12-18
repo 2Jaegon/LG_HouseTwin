@@ -5,7 +5,9 @@ import copy
 import hashlib
 import json
 import math
+import re
 
+from recommender import style_ref
 from recommender.runs import frame, preset_cfg, presets, to_s
 from .kitchen_area import check_zone, foot, in_poly, poly_area, polygon_inside
 
@@ -74,6 +76,71 @@ def zone_scene_issues(room, before, after, polygon):
 
 
 class AreaDesignMixin:
+    def _area_photo_turn(self, pid, prompt, photo, draft):
+        p = self.get_project(pid)
+        base = {"type": "design_photo"}
+        zone_id = draft.get("zone_id")
+        selected = next((z for z in self.list_zones(pid) if z["zone_id"] == zone_id), None)
+        if not selected:
+            return {**base, "status": "needs_zone", "message": "사진을 적용할 영역을 골라 주세요."}
+        result = {**base, "zone_id": zone_id, "zone_name": selected.get("name") or
+                  {"kitchen": "주방", "living": "거실", "bedroom": "방"}.get(selected["purpose"], "선택 영역")}
+        kitchen = selected["purpose"] == "kitchen"
+        finish_only = re.search(
+            r"(?:분위기|색(?:상)?|마감|재질)\s*만|(?:배치|위치)(?:는|를|도)?\s*(?:그대로|유지|바꾸지|건드리지)",
+            prompt)
+        mood = re.search(r"(?:사진|이\s*느낌)\s*(?:같은|과\s*같은|의)?\s*분위기", prompt)
+        asks_for_layout = re.search(r"(?:배치|위치)(?:도|를|는)?\s*(?:다시|바꿔|변경|옮겨|해\s*줘)", prompt)
+        layout = kitchen and not (finish_only or (mood and not asks_for_layout))
+        scope = "plans" if layout or (kitchen and not draft.get("no_appliances")
+                and (draft.get("skus") or draft.get("existing"))
+                and not any(self._profile_members(p, selected).values())) else "finishes"
+        data = self._read_photo(photo)
+        if data:
+            ref = style_ref.validate(data)
+            materials = ref.materialPreferences
+            has_finishes = any(getattr(materials, part) for part in ("lower", "upper", "tall", "island", "counter", "floor"))
+            has_layout = (ref.layoutPreferences.primary != "unknown" or ref.layoutPreferences.alternatives
+                          or ref.tallUnitPreferences.block or ref.functionalZonePreferences.island_role not in ("unknown", "none"))
+            if has_finishes or (layout and (has_layout or materials.backsplash)):
+                applied = "배치 구성과 색·마감" if layout else "색·마감"
+                note = f"사진에서 읽은 {applied}을 미리보기에서 확인해 보세요."
+                if not kitchen and not finish_only:
+                    note = "이 공간에서는 사진의 마감만 미리 볼 수 있어요."
+                return {**result, "status": "ready", "mode": "layout" if layout else "finish",
+                        "preview": scope, "reference": ref.model_dump(mode="json"), "message": note}
+        return {**result, "status": "unreadable",
+                "message": "사진에서 적용할 특징을 읽지 못했어요. 사진을 다시 첨부하거나 원하는 색·마감을 글로 알려 주세요."}
+
+    def _photo_finish_cabinets(self, p, material, members, preserve=()):
+        from recommender.cabinet import palette
+        pal = palette()
+        top = style_ref.nearest_finish(material.counter, pal["top"], material.counter_kind)
+        used, labels = set(), []
+        group_names = {"upper": "상부장", "lower": "하부장", "tall": "키큰장", "island": "아일랜드"}
+        for group, ids in members.items():
+            if not ids:
+                continue
+            panel = style_ref.nearest_finish(getattr(material, group), pal["panel"], getattr(material, group + "_kind"))
+            finish = {}
+            if panel and "cabinet" not in preserve:
+                finish.update(front=panel["id"], body=panel["id"])
+                labels.append(f"{group_names[group]} · {panel['label']}")
+            if top and group in ("lower", "island") and "countertop" not in preserve:
+                finish["top"] = top["id"]
+                labels.append(f"{'아일랜드 상판' if group == 'island' else '상판'} · {top['label']}")
+            if finish:
+                self._cab_set_finish(p, ids, finish)
+                used.update(ids)
+        return used, labels
+
+    def _photo_floor(self, material, kind=None):
+        choice = style_ref.nearest_finish(material.floor, [
+            {"id": f.id, "hex": t.hex, "kind": f.texture} for f in self.finishes
+            if f.kind == "floor" for t in f.tones
+        ], kind)
+        return {"id": choice["id"], "tone": choice["hex"]} if choice else None
+
     def _area_design_fingerprint(self, room, p, selected, request):
         from .service_plans import REVISION_SKIP
         from recommender.design_profile import groups
@@ -188,15 +255,32 @@ class AreaDesignMixin:
             q = copy.deepcopy(p)
         else:
             raise Invalid("지원하지 않는 영역 설계예요")
-        count = self._area_design_finishes(q, selected, request.get("finishes"), room=room)
+        finishes = dict(request.get("finishes") or {})
+        material = request.get("photo_materials")
+        preserve = request.get("preserve_finishes") or []
+        photo_ids, photo_labels = set(), []
+        if material:
+            material = style_ref.Materials.model_validate(material)
+            if not finishes.get("floor") and "floor" not in preserve and (floor := self._photo_floor(material, request.get("photo_floor_kind"))):
+                finishes["floor"] = floor
+            if not profile_id and selected["purpose"] == "kitchen":
+                photo_ids, photo_labels = self._photo_finish_cabinets(q, material, self._profile_members(q, selected), preserve)
+                if photo_ids:
+                    assessment = self._profile_rejudge(room, p, q, selected, photo_ids)
+                    if assessment["installation"]["status"] == "check":
+                        issues.append({"code": "installation_check", "level": "check", "label": "바꾼 장의 설치와 문 열림은 현장에서 확인해 주세요"})
+        count = self._area_design_finishes(q, selected, finishes, room=room)
+        if material and finishes.get("floor") and (assembly := self._asm(q)):
+            from .reference_state import clear_reference_floor
+            clear_reference_floor(assembly, selected["zone_id"])
         if profile_id:
             _, ids = self._asm_apply_profile(q, profile_id, selected,
                 preserve_finishes=request.get("preserve_finishes"), preview=True)
             assessment = self._profile_rejudge(room, p, q, selected, ids)
             if assessment["installation"]["status"] == "check":
                 issues.append({"code": "installation_check", "level": "check", "label": "바꾼 장의 설치와 문 열림은 현장에서 확인해 주세요"})
-        if action == "finishes" and not (count or profile_id):
-            raise Invalid("영역에 적용할 벽지·바닥 마감을 골라 주세요")
+        if action == "finishes" and not (count or profile_id or photo_ids):
+            raise Invalid("사진에서 이 영역에 적용할 수 있는 마감을 찾지 못했어요" if material else "영역에 적용할 벽지·바닥 마감을 골라 주세요")
         bad = zone_scene_issues(room, p, q, selected["polygon_m"])
         if bad:
             return {"ok": False, "zone_id": selected["zone_id"], "fingerprint": fingerprint, "issues": bad, "installation_status": "blocked"}
@@ -205,6 +289,8 @@ class AreaDesignMixin:
                "notes": ["기존 가구는 유지해요. 새 TV장만 영역 안에 추가해요."] if preset else []}
         if profile_id:
             out["notes"].append("장 마감과 부위별 선택을 함께 확인해요." if count else "선택한 영역의 장 마감이에요.")
+        if material:
+            out["notes"].extend(["현재 가전·가구의 위치와 치수를 유지한 사진 마감이에요.", *photo_labels])
         if request.get("reference_id"):
             out["notes"].append("이 공간의 레퍼런스 형상 자동 적용은 지원하지 않아요. 등록 가구와 선택 마감만 반영해요.")
         if not commit:

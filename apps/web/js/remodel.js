@@ -617,6 +617,7 @@ export async function customer(pid) {
   let wallMove = null, moveWallHandlers = {}, hoverWallId = null, opGhost = () => {}; // hoverWallId: 3D에서 마우스가 올라간 벽 (옮길 자리 미리 보기). 확장: {id: 고른 벽 또는 null, d: 끄는 거리 m, stop} (아래에서 채운다)
   let hideProbe = () => {}, probeWifi = () => {}; // 와이파이 커서 탐침 (아래에서 채운다)
   let runEd = null, realState = null; // 배치·벽 편집 세션 상태 (포인터 핸들러 TDZ 방지)
+  let botPhoto = null, waitingPhoto = null, photoEpoch = 0;
   let ghost = () => {}, follow = () => {}; // 카탈로그 미리보기 고스트 (아래에서 채운다)
   let routerHint = false; // 공유기 놓기 안내를 3D 위 알약에 띄웠는지
   let armedRouter = false, band = "5", wallMatPick = false, wifiSpots = [], probeAt = null, probeRaf = 0; // 와이파이 도구 상태
@@ -5868,12 +5869,13 @@ export async function customer(pid) {
   }));
   // 사진 한 장으로 꾸미기: 긴 변 1024px JPEG로 줄여서 보낸다 (서버는 AI에 한 번 보내고 버린다)
   const PHOTO_MAX = 1024, PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"];
-  let botPhoto = null; // data URL
   const photoPrev = document.getElementById("botPhotoPrev"), photoIn = document.getElementById("botPhoto");
   const setPhoto = (url) => {
     botPhoto = url;
+    waitingPhoto = null;
+    photoEpoch++;
     photoPrev.hidden = !url;
-    photoPrev.innerHTML = url ? `<img src="${url}" alt="붙인 사진"><span>이 사진 느낌으로 꾸며 볼게요</span><button type="button" class="bot-x" id="botPhotoX" aria-label="사진 빼기">×</button>` : "";
+    photoPrev.innerHTML = url ? `<img src="${url}" alt="붙인 사진"><span data-photo-target>이 사진 느낌으로 꾸며 볼게요</span><button type="button" class="bot-x" id="botPhotoX" aria-label="사진 빼기">×</button>` : "";
     if (url) document.getElementById("botPhotoX").onclick = () => { setPhoto(null); botIn.focus(); };
     botIn.placeholder = url ? "더 하고 싶은 말 (없어도 돼요)" : "예) 주방을 꾸며 줘";
     syncHauniPrompt();
@@ -5937,7 +5939,8 @@ export async function customer(pid) {
     e.preventDefault();
     const prompt = botIn.value.trim(), image = botPhoto;
     if ((!prompt && !image) || botForm.dataset.busy) return;
-    botIn.value = ""; setPhoto(null);
+    botIn.value = "";
+    if (!image || !runEd?.designSummary?.()?.area_first) setPhoto(null);
     // "2번", "2번으로 해 줘": 방금 보여 준 조합 가운데 그 번호를 바로 놓는다
     const no = !image && prompt.match(/^([1-3])\s*번?(\s*(으로|로))?(\s*(해|꾸며|놓아|배치)\S*(\s*(줘|주세요))?)?$/);
     const pickBtn = no && lastCombos?.querySelector(`[data-no="${no[1]}"]`);
@@ -5947,6 +5950,18 @@ export async function customer(pid) {
   };
   function syncHauniPrompt(){
     const summary=runEd?.designSummary?.(),root=document.getElementById('botLog');if(!root)return;
+    if (summary?.area_first) {
+      const label = document.querySelector('[data-photo-target]');
+      if (label) label.textContent = summary.zone_id ? `적용할 공간 · ${zoneName({name:summary.zone_name,purpose:summary.zone_purpose})}` : '적용할 영역을 골라 주세요';
+      if (summary.zone_id && waitingPhoto?.editor === runEd && !botForm.dataset.busy) {
+        const pending = waitingPhoto;
+        waitingPhoto = null;
+        queueMicrotask(() => {
+          if (pending.editor === runEd && pending.epoch === photoEpoch && runEd.designSummary()?.zone_id)
+            void ask(pending.prompt, pending.image, pending.extra, pending.reply);
+        });
+      }
+    }
     const welcome=document.getElementById('botWelcome');if(welcome)welcome.hidden=!!summary;
     const continued=!!(summary?.needs||summary?.skus?.length||summary?.existing||summary?.scope==='wall');
     const designWelcome=document.getElementById('botDesignWelcome');if(designWelcome)designWelcome.hidden=!summary||continued;
@@ -5978,22 +5993,58 @@ export async function customer(pid) {
     panel.querySelector('[data-chat-mark-area]')?.addEventListener('click',()=>{runEd?.cancel();document.getElementById('pinBtn')?.click();});
     botIn.placeholder=!selected?'예) 주방을 꾸며 줘':summary.zone_purpose==='kitchen'?'예) 기존 가전 유지하고 가구와 마감만 바꿔 줘':summary.zone_purpose==='living'?'예) 소파는 유지하고 TV장을 추가하고 싶어':'예) 침대는 유지하고 책상을 고르고 싶어';
   }
-  const ask = async (prompt, image = null, extra = {}) => {
+  const ask = async (prompt, image = null, extra = {}, reply = null) => {
     if (botForm.dataset.busy) return;
     botForm.dataset.busy = "1"; bot.classList.add("thinking");
-    say("me", `${image ? `<img class="msg-photo" src="${image}" alt="붙인 사진">` : ""}${prompt ? esc(prompt) : ""}`);
-    const wait = say("hb", DOTS);
+    if (!reply) say("me", `${image ? `<img class="msg-photo" src="${image}" alt="붙인 사진">` : ""}${prompt ? esc(prompt) : ""}`);
+    const wait = reply || say("hb", DOTS);
+    if (reply) wait.innerHTML = DOTS;
     if(!image&&!runEd?.hauni?.()&&/(꾸며|꾸미|설계|리모델링|냉장고장|TV장|티비장)/i.test(prompt))await openHauniDesign();
     // 하우니와 설계하기 중이면 지금 초안을 같이 보낸다. 답이 늦게 오면 그 사이 왼쪽에서 바꾼 것은 덮지 않는다 (sentRev)
     const ed = runEd?.hauni?.() ? runEd : null, sentRev = ed ? ed.draftRev() : 0,sentRegion=ed?.regionToken?.();
+    const draft = ed?.designSummary?.(), areaPhoto = !!(image && draft?.area_first);
+    const sentPhoto = areaPhoto ? {epoch:photoEpoch, context:ed.photoContext()} : null;
+    const photoCurrent = () => runEd === ed && sentPhoto?.epoch === photoEpoch && ed.photoContext() === sentPhoto.context;
+    const offerPhotoRetry = message => {
+      wait.innerHTML = `<p>${esc(message)}</p><button type="button" class="ghost small" data-hd-retry>다시 시도</button>`;
+      wait.querySelector('[data-hd-retry]').onclick = () => {
+        if (photoCurrent()) void ask(prompt, image, extra, wait);
+        else toast('현재 초안에서 사진 요청을 다시 보내 주세요');
+      };
+    };
     try {
       if(ed?.writing?.()){wait.innerHTML='<p>설계를 적용하고 있어요. 완료된 뒤 다음 요청을 말해 주세요.</p>';return;}
-      if(image&&ed?.designSummary()?.area_first){wait.innerHTML='<p>현재 영역 설계는 사진 해석을 지원하지 않아요. 왼쪽에서 가구·마감을 고르거나 원하는 변경을 말해 주세요.</p>';return;}
-      // 하우니: 꾸미기·분위기를 말하거나 사진을 붙이면 조합, 제품만 물으면 이 집에 맞는 하나 + 대안 (서버가 계산)
-      const d = await post(`/api/projects/${pid}/assist`, { prompt, ...(image ? { image } : {}), kitchen_active: kit.active(), ...(ed && !image ? { design: ed.designSummary() } : {}), ...extra });
+      if (areaPhoto && !draft.zone_id) {
+        waitingPhoto = {editor:ed, prompt, image, extra, epoch:photoEpoch, reply:wait};
+        const choices = (draft.zones || []).map(z => {
+          const region = (zones || []).find(candidate => candidate.zone_id === z.zone_id);
+          const label = region ? designZoneLabel(region, zones) : zoneName(z);
+          return `<button type="button" class="chip" data-photo-zone="${esc(z.zone_id)}">${esc(label)}</button>`;
+        }).join('');
+        wait.innerHTML = `<p>사진을 적용할 영역을 골라 주세요.</p><div class="chips">${choices || '<button type="button" class="chip" data-photo-mark>영역 표시하기</button>'}</div>`;
+        wait.querySelectorAll('[data-photo-zone]').forEach(b=>b.onclick=()=>{if(waitingPhoto?.reply===wait) ed.selectZone(b.dataset.photoZone);});
+        wait.querySelector('[data-photo-mark]')?.addEventListener('click',()=>document.getElementById('pinBtn')?.click());
+        return;
+      }
+      const d = await post(`/api/projects/${pid}/assist`, { prompt, ...(image ? { image } : {}), kitchen_active: kit.active(), ...(draft && (!image || areaPhoto) ? { design: draft } : {}), ...extra });
       if(ed?.writing?.()){wait.innerHTML='<p>현재 설계를 저장 중이어서 대기 중이던 답은 반영하지 않았어요.</p>';return;}
       if(ed&&(runEd!==ed||ed.regionToken?.()!==sentRegion)){wait.innerHTML='<p>설계 영역이 바뀌어 이전 영역의 답은 반영하지 않았어요.</p>';return;}
-      if (d.type === "design_draft" || d.type === "design_mode") {
+      if (areaPhoto) {
+        if (!photoCurrent()) { wait.innerHTML = '<p>사진을 읽는 동안 초안이 바뀌었어요. 현재 선택으로 사진 요청을 다시 보내 주세요.</p>'; return; }
+        if (d.type !== 'design_photo' || d.status !== 'ready' || d.zone_id !== draft.zone_id) {
+          offerPhotoRetry(d.type === 'design_photo' ? d.message : '사진 해석을 받지 못했어요. 다시 시도하거나 글로 알려 주세요.');
+          return;
+        }
+        const preview = ed.previewPhoto(d);
+        if (!preview) { offerPhotoRetry('현재 설계 조건을 확인한 후 사진으로 다시 미리 봐 주세요.'); return; }
+        const message = d.mode === 'layout' && preview === 'finishes' ? '현재 가전 위치를 유지한 채 사진 마감을 미리 보여 드려요. 배치까지 보려면 가전을 담거나 기존 가전의 이동을 허용해 주세요.' : d.message;
+        wait.innerHTML = `<p><strong>적용할 공간 · ${esc(d.zone_name)}</strong></p><p>${esc(message)}</p><button type="button" class="ghost small" data-hd-photo-preview>미리보기 보기</button>`;
+        wait.querySelector('[data-hd-photo-preview]').onclick = () => {
+          if (runEd === ed && ed.regionToken() === sentRegion) setHauniView('mine');
+          else toast('현재 영역에서 사진 요청을 다시 보내 주세요');
+        };
+        setPhoto(null);
+      } else if (d.type === "design_draft" || d.type === "design_mode") {
         let target = ed && runEd === ed ? ed : null, rev = sentRev;
         if (d.type === "design_mode" && !target && (await openHauniDesign())) { target = runEd; rev = runEd.draftRev(); }
         if (!target) { wait.innerHTML = `<p>설계 창이 닫혀 있어 반영하지 않았어요. '하우니와 설계하기'를 다시 열어 주세요.</p>`; return; }
@@ -6071,12 +6122,16 @@ export async function customer(pid) {
         }));
       }
     } catch (err) {
+      if (areaPhoto && photoCurrent()) { offerPhotoRetry('사진을 처리하지 못했어요. 다시 첨부하거나 원하는 마감을 글로 알려 주세요.'); return; }
       wait.innerHTML = ed?'<p>요청을 처리하지 못했어요. 기존 선택은 그대로예요.</p>':'<p>앗, 지금은 해석이 안 됐어요. 잠시 뒤 다시 말해 주세요.</p>';
       if(ed&&runEd===ed&&ed.regionToken?.()===sentRegion){
         wait.insertAdjacentHTML('beforeend','<button type="button" class="ghost small" data-hd-retry>다시 시도</button>');
         wait.querySelector('[data-hd-retry]').onclick=()=>{if(runEd===ed&&ed.regionToken?.()===sentRegion)ask(prompt,image,extra);else toast('영역이 바뀌었어요. 현재 영역에서 다시 요청해 주세요');};
       }
-    } finally { delete botForm.dataset.busy; bot.classList.remove("thinking"); botLog.scrollTop = botLog.scrollHeight; }
+    } finally {
+      delete botForm.dataset.busy; bot.classList.remove("thinking"); botLog.scrollTop = botLog.scrollHeight;
+      if (waitingPhoto) syncHauniPrompt();
+    }
   };
   if (!saved.botSeen) { bot.classList.add("nudge"); saveUiState(pid, { botSeen: true }); }
   // 첫 화면의 '하우니로 시작': 직접 놓지 않고 하우니와 주방을 만든다 (주소에서 start를 지워 새로 고침해도 다시 열리지 않게)

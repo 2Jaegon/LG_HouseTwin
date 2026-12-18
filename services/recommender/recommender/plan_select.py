@@ -76,7 +76,8 @@ def order_key(c: dict, priority: str | None = None, settled: bool = False) -> tu
     groups = _room(c) + _flow(c) if priority == "storage" else _flow(c) + _room(c)
     aesthetics = ((c.get("assessment") or {}).get("aesthetics") or {}).get("score") or 0
     # 냉장고와 김치냉장고는 붙여 두는 쪽을 먼저 본다 (강제는 아님): 보관 구역을 나눈 안은 같은 조건에서 뒤
-    return (*_passage(c), _utility(c) if settled else 0, *groups, bool((c.get("spec") or {}).get("storage_split")),
+    return (*_passage(c), _utility(c) if settled else 0, -c.get("_photo_similarity", 0), *groups,
+            bool((c.get("spec") or {}).get("storage_split")),
             round(_walk(c), 2), -aesthetics, c["id"])
 
 
