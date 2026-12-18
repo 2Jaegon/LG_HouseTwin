@@ -1,9 +1,10 @@
-// LG 빌트인 가상 리모델링 웹앱 (빌드 없음). 화면: 내 집 스캔(#/), 새 스캔(#/new), 방문 신청(#/r), 기사(#/t), 리모델링(#/c/:pid), 내 집(#/me), 관리자(#/admin 방문 신청, #/admin/techs 기사 관리)
+// LG 빌트인 가상 리모델링 웹앱 (빌드 없음). 화면: 내 집 스캔(#/), 새 스캔(#/new), 방문 신청(#/r), 기사(#/t), 리모델링(#/c/:pid), 내 집(#/me), 관리자(#/admin 방문 신청, #/admin/techs 기사 관리), 업체 기준본(#/s/:token)
 // #/ 는 꾸미던 집이 있으면 그 집으로 바로 간다. 방문 신청 같은 화면에 다녀와도 다시 올릴 필요가 없다.
 import { cleanup, lastHome, homeHref } from "./js/core.js";
 import { selfScan, home, technicianHome, technician } from "./js/pages.js";
 import { customer } from "./js/remodel.js";
 import { setupInstall } from "./js/install.js";
+import { rolePage } from "./js/handoverview.js";
 import { mountAccount, myHomes, adminPage, techGate } from "./js/account.js";
 
 function route() {
@@ -12,6 +13,7 @@ function route() {
   const [path] = location.hash.slice(1).split("?");
   const parts = path.split("/").filter(Boolean);
   document.body.dataset.route = parts[0] || "home";
+  if (parts[0] === "s" && parts[1]) return rolePage(parts[1]); // 업체가 받은 기준본 링크 (로그인 없음)
   if (parts[0] === "t") return techGate(() => (parts[1] ? technician(parts[1]) : technicianHome()));
   if (parts[0] === "me") return myHomes();
   if (parts[0] === "admin") return adminPage(parts[1]);

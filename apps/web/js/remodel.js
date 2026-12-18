@@ -52,6 +52,7 @@ import { readLength, fmtMm, cardSpot } from "./measure.js";
 import { mountSiteMeasure, siteBody, wallSpot } from "./sitemeasure.js";
 import { GUIDE_KO, canBuy, flowStepHtml, hauniMeasureText, measureGoal, newTargets, newUtilityWarns, orderStepHtml, spreadTags, toldKey, utilityWarnHtml } from "./installflow.js";
 import { DIM_EDGE_PX, dimChainSvg, openMeasureView, savedText } from "./measureview.js";
+import { openHandover } from "./handoverview.js";
 import { copyOpening, clipSize, clipBody, clipLabel, openingInfo } from "./opclip.js";
 import { pullDistance, snapMove, sashDistance, movedSeg, moveRange, movedWalls, outward, setOutline, fitMove as fitMoveTo, slideOpening, newOpeningAt, openingSpan, lengthEnds, lengthMove, moveNote as sharedMoveNote, mergedText, WIN_STYLES, WIN_PRESETS, wallTopMm, presetMm, presetTitle } from "./wallmove.js";
 import { sectionSvg, wallHeightLimits, opEnds, endsHtml, endsBand, wireEnds, opFromEnds, opFigure } from "./wallsection.js";
@@ -130,6 +131,7 @@ export async function customer(pid) {
               <button class="fbtn" id="saveAsBtn" title="새 이름으로 따로 저장해요 (Ctrl+Shift+S)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v5M12 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2"/><path d="M7 3v6h8V3M15 21l1-3 4.5-4.5a1.4 1.4 0 0 1 2 2L18 20z"/></svg>다른 이름으로 저장</button>
             </div>
           </div>
+          <button class="fbtn" id="handoverBtn" title="설계·설치·이사 담당에게 이 집 기준본 링크를 보내고 확인을 받아요"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M2.5 20a5.5 5.5 0 0 1 11 0M13.5 20a4 4 0 0 1 8 0"/></svg>함께 보기</button>
           <button class="fbtn primary" id="saveBtn" title="지금 열린 집에 덮어써요 (Ctrl+S)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v6h8V3M7 21v-7h10v7"/></svg>저장</button>
         </div>
       </div>
@@ -5422,7 +5424,8 @@ export async function customer(pid) {
       ${known.length ? `<p class="order-all"><span>합계</span><b>${sum.toLocaleString("ko-KR")}원</b></p>` : ""}
       <div class="order-benefits" id="orderBenefits" aria-busy="true"><p class="hint-sm">할인 혜택을 확인하고 있어요…</p></div>
       <p class="order-note">구매는 LGE.COM 제품 페이지에서 해요. 공사 여부와 비용은 현장 확인 뒤 정해져요. 지금 있는 가전(보유 가전)은 합계에 넣지 않았어요.</p>
-      <details class="order-ic"><summary>설치 조건 자세히 · 확인 자료 넣기</summary><div id="orderInstallCheck" aria-live="polite"></div></details><div class="order-actions ir-box" id="irBox"></div>`
+      <details class="order-ic"><summary>설치 조건 자세히 · 확인 자료 넣기</summary><div id="orderInstallCheck" aria-live="polite"></div></details><div class="order-actions ir-box" id="irBox"></div>
+      <div class="order-actions"><button class="btn ghost small" id="orderHandover">설치·시공 담당에게 보내기</button></div>`
       : `<p class="order-sum order-empty">아직 놓은 제품이 없어요.</p><p class="order-note">제품을 3D에 놓으면 설치 검사 결과와 함께 여기서 신청할 수 있어요.</p>`}`;
     orderSheet.setAttribute("aria-modal", "true");
     orderSheet.hidden = false;
@@ -5484,6 +5487,8 @@ export async function customer(pid) {
     // 방문 설치 신청: 놓은 제품과 설치 전 확인 목록을 그대로 기사에게 넘긴다
     const irBox = document.getElementById("irBox");
     if (irBox) installRequestBox(irBox, pid, project, () => refresh(true).then(() => { if (!orderSheet.hidden) openOrder(); }));
+    const ho = document.getElementById("orderHandover");
+    if (ho) ho.onclick = guard(() => { closeOrder(); return openHandover(pid, () => refresh(true)); });
     document.getElementById("orderClose").onclick = closeOrder;
     orderSheet.querySelectorAll("[data-fix]").forEach((b) => (b.onclick = () => { closeOrder(); focusPlacement(b.dataset.fix); }));
     orderSheet.querySelectorAll("[data-measure]").forEach((b) => (b.onclick = () => { closeOrder(); focusMeasure(b.dataset.measure); }));
@@ -6971,6 +6976,7 @@ export async function customer(pid) {
     // 저장 · 불러오기: 로그인을 안 했으면 누를 때 로그인을 안내한다
     const file = mountSaveBar(document.getElementById("savebar"), pid, () => token || project.share_token);
     document.getElementById("saveBtn").onclick = file.save;
+    document.getElementById("handoverBtn").onclick = guard(() => openHandover(pid, () => refresh(true)));
     document.getElementById("saveAsBtn").onclick = file.saveAs;
     document.getElementById("loadBtn").onclick = file.open;
     // 파일 메뉴: 저장만 늘 보이고 나머지는 ⋯를 눌러 펼친다. 고르거나 밖을 누르거나 Esc면 닫힌다

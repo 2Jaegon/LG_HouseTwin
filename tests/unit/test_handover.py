@@ -33,6 +33,15 @@ def test_each_role_gets_its_share():
     assert "store:pl_1:model" in ids("store") and not any("official_criteria" in i for i in ids("installer"))
 
 
+def test_measure_item_asks_only_axes_the_spot_can_take():
+    """뒤 벽만 있고 옆 벽이 없는 자리는 폭을 잴 수 없다: 잰 값 칸도 높이만"""
+    snap = {**SNAP, "products": [{**FRIDGE, "axes": ["h_mm"]}]}
+    m = next(i for i in items_for(snap) if i["kind"] == "measure")
+    assert m["axes"] == ["h_mm"]
+    assert next(i for i in items_for(SNAP) if i["kind"] == "measure")["axes"] == ["w_mm", "h_mm", "d_mm"]
+    assert "axes" not in next(i for i in items_for(SNAP) if i["kind"] == "check")
+
+
 def test_in_cab_product_gets_no_measure_item():
     snap = {**SNAP, "products": [{**DW, "in_cab": True}]}
     assert not any(i["kind"] == "measure" for i in items_for(snap))

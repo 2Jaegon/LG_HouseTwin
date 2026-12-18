@@ -98,6 +98,9 @@ def clean_profile(d: dict) -> dict:
         c = _sub(d["contact"], ("name", "phone", "address"), "연락처")
         out["contact"] = {"name": _text(c.get("name"), 50, "이름"), "phone": _text(c.get("phone"), 50, "전화"),
                           "address": _text(c.get("address"), 200, "주소")}
+    for k in ("access", "cabinet", "contact"):  # 칸을 다 비운 묶음은 없는 것
+        if k in out and all(v is None for v in out[k].values()):
+            out[k] = None
     return out
 
 
@@ -250,7 +253,8 @@ class HandoverMixin:
             roles.append({"role": role, "name": ROLES[role], "suggested": role in order,
                           "link": self._link_out(lk) if lk else None, "counts": counts})
         return {"journey": journey, "profile": h["profile"], "roles": roles,
-                "version": {"n": last["n"], "at": last["at"]} if last else None, "drift": drift, "items": items}
+                "version": {"n": last["n"], "at": last["at"]} if last else None, "drift": drift, "items": items,
+                "products": [{"placement_id": x["placement_id"], "name": x["name"]} for x in (last or {}).get("products", [])]}
 
     @staticmethod
     def _answer_out(a: dict, item: dict | None, h: dict) -> dict:
@@ -287,7 +291,7 @@ class HandoverMixin:
         latest = self._ho_latest(h)
         for it in ic_items:
             it["handover"] = [{"role": a["role"], "role_name": ROLES[a["role"]], "check_type": a.get("check_type"),
-                               "kind": a["kind"], "status": a["status"], "state": item_state(a, by_id.get(a["item_id"])),
+                               "kind": a["kind"], "label": a["label"], "status": a["status"], "state": item_state(a, by_id.get(a["item_id"])),
                                "n": a["n"]}
                               for a in latest.values() if a["placement_id"] == it["placement_id"]]
 
@@ -313,8 +317,8 @@ class HandoverMixin:
         return {"project_name": p.get("name") or "우리 집", "role": role, "role_name": ROLES[role],
                 "version": {"n": last["n"], "at": last["at"]}, "changes": h["versions"][-1]["changes"],
                 "room": last["room"], "zones": last["zones"],
-                "products": [] if role == "office" else [{k: x[k] for k in ("placement_id", "sku", "name", "center_cm", "yaw_deg",
-                                                                            "in_cab", "verdict", "wall_id", "wall_len_cm", "site")}
+                "products": [] if role == "office" else [{k: x[k] for k in ("placement_id", "sku", "name", "center_cm", "yaw_deg", "size_m",
+                                                                            "in_cab", "verdict", "wall_id", "wall_len_cm", "site") if k in x}
                                                          for x in last["products"]],
                 "pins": last["pins"], "items": items, "profile": prof,
                 "contact": h["profile"].get("contact") if lk["with_contact"] else None}
@@ -337,6 +341,9 @@ class HandoverMixin:
             if item["kind"] != "measure":
                 raise _bad("잰 값은 자리 치수 항목에만 넣어요")
             values = {k: _mm(v, "잰 값", 1) for k, v in _sub(values, AXES, "잰 값").items() if v is not None}
+            if set(values) - set(item.get("axes", AXES)):
+                raise _bad("이 자리는 옆 벽이 없어 폭을 잴 수 없어요" if "w_mm" in set(values) - set(item.get("axes", AXES))
+                           else "이 자리에서 잴 수 없는 치수가 들어 있어요")
         a = {"aid": f"ha_{len(h['answers']) + 1}", "lid": lk["lid"], "role": role, "item_id": item_id, "kind": item["kind"],
              "label": item["label"], "placement_id": item["placement_id"], "check_type": item["check_type"],
              "n": last["n"], "sig": item["sig"], "status": status, "values": values or None,

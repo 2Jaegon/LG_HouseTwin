@@ -8,6 +8,8 @@ import {
 } from "./visit.js";
 import { makeViewer } from "./viewer.js";
 import { renderInstallAnswers, readInstallAnswer } from "./installanswers.js";
+import { confirmLine } from "./handover.js";
+import { handoverPanel } from "./handoverview.js";
 import { planView } from "./plan.js";
 import { viewTurnDeg } from "./planmath.js";
 import { wallNames, wallSpan, withZoneNames } from "./wallnames.js";
@@ -575,6 +577,7 @@ export async function installCheck(el, pid) {
       <p class="muted ic-dims">${esc(it.sku)} · ${mm(it.dims_mm.w)} × ${mm(it.dims_mm.h)} × ${mm(it.dims_mm.d)} mm${it.wall_id ? ` · 벽 ${esc(it.wall_id)}` : ""}</p>
       <ul class="ic-checks">${it.checks.map((c) => `<li><span class="badge ${IC_STATUS[c.status][0]}">${IC_STATUS[c.status][1]}</span><span>${esc(c.label)}${c.detail ? ` <em class="muted">${esc(c.detail)}</em>` : ""}</span></li>`).join("")}</ul>
       ${renderInstallAnswers(it)}
+      ${it.handover?.length ? `<ul class="ho-confirm" aria-label="업체 확인">${it.handover.map((h) => `<li>${esc(h.label)}: ${esc(confirmLine(h))}</li>`).join("")}</ul>` : ""}
       ${it.source_url ? `<a class="src-link" href="${esc(it.source_url)}" target="_blank" rel="noopener">LGE.COM에서 가격 보고 구매하기 ↗</a>` : ""}</li>`).join("")}</ul>
     <p class="hint-sm">‘현장 확인’은 스캔으로 알 수 없어서 방문했을 때 보는 항목이에요.</p>`;
   el.querySelectorAll(".install-answer").forEach((form) => form.onsubmit = guard(async (e) => {
@@ -835,6 +838,7 @@ export async function technician(pid) {
       <div class="panel"><h2>3D</h2><div class="viewer" id="viewer"><span class="hud" id="hud"></span></div></div>
     </div>
     <div class="panel" style="margin-top:16px"><h2>설치 전 확인</h2><div id="icBox"></div></div>
+    <div class="panel" style="margin-top:16px"><h2>함께 보는 기준본</h2><div id="hoBox"></div></div>
     <div class="panel" style="margin-top:16px">
       <h2>벽 치수 · 실측 보정 <span class="badge src">선택</span></h2>
       <div class="notice">스캔값만으로도 판정합니다 (스캔 오차 여유 30 mm). 줄자로 잰 값이 있으면 넣어 주세요. 여유 5 mm로 더 촘촘하게 판정하고, 원래 스캔값은 보존됩니다.</div>
@@ -857,6 +861,7 @@ export async function technician(pid) {
     wallTable(document.getElementById("walls"), pid, room, { by: "technician", sel, onChange: load, deg });
     floorplanBox(document.getElementById("fpBox"), pid, p, load);
     installCheck(document.getElementById("icBox"), pid);
+    handoverPanel(document.getElementById("hoBox"), pid);
     viewer.load(apiUrl(`/api/projects/${pid}/files/scene.glb`));
     document.getElementById("hud").textContent = "드래그 회전 · 휠 확대";
   };

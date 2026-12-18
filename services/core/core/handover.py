@@ -19,6 +19,7 @@ ELECTRIC = {"outlet_capacity", "power"}
 PLUMBING = {"water", "drain", "water_pressure"}
 FURNITURE = {"cutout", "installation_kit", "faucet_hole_diameter"}
 INSTALLER = ELECTRIC | PLUMBING | FURNITURE | {"floor_level", "ventilation", "wall_anchor", "top_clearance"}
+AXES = ("w_mm", "h_mm", "d_mm")  # 자리 실측 축 (site_info can 키와 같음)
 PIN_FOR = {t: ("power",) for t in ELECTRIC} | {t: ("water", "drain") for t in PLUMBING}
 
 # 집 항목: 어떤 역할이 보고, 집 정보의 어느 칸에 기대는지
@@ -51,9 +52,10 @@ def snapshot(room: dict, placements: list[dict], ic_items: list[dict], pins: lis
         products.append({
             "placement_id": it["placement_id"], "sku": it["sku"], "name": it.get("name") or it["sku"],
             "center_cm": [_cm(v) for v in x.get("center_xz") or (0, 0)], "yaw_deg": round(math.degrees(x.get("yaw_rad") or 0)) % 360,
-            "in_cab": bool(x.get("in_cab")), "builtin": getattr(prod, "install_type", None) == "built_in",
+            "size_m": x.get("size_m"), "in_cab": bool(x.get("in_cab")), "builtin": getattr(prod, "install_type", None) == "built_in",
             "verdict": x.get("verdict"), "wall_id": it.get("wall_id"), "wall_len_cm": walls.get(it.get("wall_id")),
             "site": site.get("measured"), "measurable": site.get("available", True) and not x.get("in_cab"),
+            "axes": [k for k in AXES if (site.get("can") or {}).get(k, True)],
             "checks": [{"type": c["type"], "label": str(c.get("note") or c["type"]).split(" · ")[0], "status": c["status"]}
                        for c in (it.get("feasibility") or {}).get("checks") or []]})
     return {"products": products,
@@ -68,11 +70,11 @@ def items_for(snap: dict) -> list[dict]:
     out = []
     profile = snap.get("profile") or {}
 
-    def add(roles, key, kind, label, sig_value, placement_id=None, check_type=None):
+    def add(roles, key, kind, label, sig_value, placement_id=None, check_type=None, **extra):
         sig = _sig(sig_value)
         for role in roles:
             out.append({"id": f"{role}:{key}", "role": role, "kind": kind, "label": label,
-                        "placement_id": placement_id, "check_type": check_type, "sig": sig})
+                        "placement_id": placement_id, "check_type": check_type, "sig": sig, **extra})
 
     for p in snap.get("products") or []:
         plid, base = p["placement_id"], [p["sku"], p["center_cm"], p["yaw_deg"], p["in_cab"]]
@@ -92,9 +94,9 @@ def items_for(snap: dict) -> list[dict]:
                 roles.append("furniture")
             pins = [q["at_cm"] for q in snap.get("pins") or [] if q["kind"] in PIN_FOR.get(t, ())]
             add(roles, f"{plid}:{t}", "check", c["label"], [base, pins], plid, t)
-        if p.get("measurable", not p["in_cab"]):
+        if p.get("measurable", not p["in_cab"]) and p.get("axes", AXES):
             add(("furniture",) if p["builtin"] else ("installer",), f"{plid}:measure", "measure", "놓을 자리 폭·높이·깊이",
-                [base, p.get("wall_len_cm"), p.get("site")], plid)
+                [base, p.get("wall_len_cm"), p.get("site")], plid, axes=list(p.get("axes", AXES)))
         add(("store", "designer"), f"{plid}:model", "model", f"모델 {p['sku']}", [base, p.get("verdict")], plid)
     for kind, (roles, keys, label) in HOUSE.items():
         add(roles, f"house:{kind}", kind, label, [profile.get(k) for k in keys])

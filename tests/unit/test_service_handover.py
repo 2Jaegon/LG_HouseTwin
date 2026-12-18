@@ -57,7 +57,8 @@ def mine(v, kind):
 def test_second_link_reuses_version(fridge):
     svc, pid, _ = fridge
     link(svc, pid, "installer"), link(svc, pid, "mover")
-    assert svc.handover_view(pid)["version"]["n"] == 1
+    v = svc.handover_view(pid)
+    assert v["version"]["n"] == 1 and v["products"][0]["placement_id"] and v["products"][0]["name"]
     assert [f.name for f in (svc.pdir(pid) / "handover").iterdir()] == ["v1.json"]
 
 
@@ -151,6 +152,19 @@ def test_apply_after_move_is_refused(fridge):
         svc.apply_handover_measure(pid, aid)
 
 
+def test_value_for_axis_the_spot_cannot_take_is_invalid(fridge, monkeypatch):
+    """옆 벽 없는 자리(폭을 못 잼): 잰 값 칸은 높이·깊이만, 폭을 보내면 거절 (고객이 맞추기를 눌러도 실패하지 않게)"""
+    svc, pid, plid = fridge
+    real = svc.site_info
+    monkeypatch.setattr(svc, "site_info", lambda *a, **k: {**(r := real(*a, **k)), "can": {**r["can"], "w_mm": False}})
+    tok = link(svc, pid, "installer")["token"]
+    item = next(i for i in view(svc, tok)["items"] if i["kind"] == "measure")
+    assert item["axes"] == ["h_mm", "d_mm"]
+    with pytest.raises(Invalid):
+        svc.answer_handover(tok, item["id"], "ok", {"w_mm": 900}, None)
+    svc.answer_handover(tok, item["id"], "ok", {"h_mm": 1800}, None)
+
+
 def test_install_check_shows_who_confirmed(fridge):
     svc, pid, plid = fridge
     before = svc.install_check(pid)["items"][0]["feasibility"]
@@ -160,7 +174,7 @@ def test_install_check_shows_who_confirmed(fridge):
     it = svc.install_check(pid)["items"][0]
     assert it["feasibility"] == before
     assert it["handover"] == [{"role": "installer", "role_name": "설치기사", "check_type": item["check_type"], "kind": "check",
-                               "status": "ok", "state": "ok", "n": 1}]
+                               "label": item["label"], "status": "ok", "state": "ok", "n": 1}]
 
 
 def test_removed_product_answers_are_orphaned_not_crash(fridge):
@@ -183,6 +197,13 @@ def test_profile_validation(home):
     ok = svc.set_handover_profile(pid, {"journey": "remodel", "work_from": "2027-01-10", "drain_h_mm": 120,
                                         "access": {"elevator": "freight", "door_mm": 900}})
     assert ok["journey"] == "remodel" and [r["role"] for r in ok["roles"] if r["suggested"]][:2] == ["designer", "electric"]
+
+
+def test_empty_profile_group_is_dropped(home):
+    """칸을 다 비운 묶음은 없는 것: 업체 화면에 빈 집 정보 탭을 만들지 않는다"""
+    svc, pid = home
+    p = svc.set_handover_profile(pid, {"access": {"elevator": None, "door_mm": None}, "contact": {"name": " "}})["profile"]
+    assert p.get("access") is None and p.get("contact") is None
 
 
 def test_unknown_role_is_invalid(home):
