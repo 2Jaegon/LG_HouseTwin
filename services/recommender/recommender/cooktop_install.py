@@ -112,6 +112,15 @@ def _usable(rule: dict | None) -> bool:
     return bool(rule) and rule.get("value") is not None and rule.get("status") != "확인 필요"
 
 
+def documented_built_in_conditions(sku: str) -> bool:
+    """Exact-model evidence for a built-in countertop and under-counter space."""
+    rules = rules_for(sku) or {}
+    cutout, under = rules.get("countertop_cutout") or {}, rules.get("under_space") or {}
+    fields = [cutout.get("width"), cutout.get("depth"), cutout.get("required_depth_below_top"),
+              under.get("product_bottom_to_support_min")]
+    return all(_usable(rule) and (_src(rule, sku) or {}).get("links") for rule in fields)
+
+
 def _min_item(code, label, rule, used, sku, *, action_low, action_none, surface=None) -> dict:
     """공식 최소값과 견준다."""
     kw = {"rule": rule, "sku": sku, "surface": surface}

@@ -183,6 +183,10 @@ def read_needs(text: str, products=()) -> dict:
             price = _budget(local)
             if price:
                 caps[cat] = price
+    shared = re.search(r"(?:각각?|각 품목마다)\s*" + _NUM + r"\s*대", t)
+    if shared and (n := _n(shared[1])):
+        for cat in buy:
+            quantities.setdefault(cat, n)
     if quantities:
         out["quantities"] = quantities
     budget = _budget(t)

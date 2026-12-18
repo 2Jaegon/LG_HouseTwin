@@ -150,6 +150,19 @@ def _said(patch: dict) -> str:
     return ". ".join(parts) + ("." if parts else "")
 
 
+def guided_question(draft: dict) -> str | None:
+    if not draft.get("guide_survey") or draft.get("zone_purpose") != "kitchen":
+        return None
+    needs = draft.get("needs") or {}
+    if not draft.get("people_count"):
+        return "people"
+    if not needs.get("wanted"):
+        return "products"
+    if not any((draft.get("guide_budget_done"), needs.get("budget_krw"), needs.get("caps"), needs.get("unit_caps"))):
+        return "budget"
+    return draft.get("guide_fit") if not draft.get("guide_fit_done") else None
+
+
 def read_design_turn(text: str, draft: dict | None = None, reader=None, *, products=()) -> dict:
     """draft: 지금 초안 요약 {scope, skus, existing(쓰기로 고른 기존 가전 수), categories, construction, priority, finish,
     skipped, asked(바로 전에 물은 것)}. 돌려줌: {patch, ask, message}. 집은 바꾸지 않는다.
@@ -167,6 +180,45 @@ def read_design_turn(text: str, draft: dict | None = None, reader=None, *, produ
             intent = "lookup"
     is_catalog = bool(said["buy"] or said["drop"] or said.get("query") or said.get("sort") or
                       said.get("budget_krw") or said.get("caps") or said.get("clear_budget"))
+    step = guided_question(d)
+    text_value = text or ""
+    if d.get("guide_survey") and said.get("budget_krw") and not said.get("budget_scope"):
+        said["budget_scope"] = "total"
+    wants_cutout = re.search(r"기존\s*상판|타공", text_value) and "cooktop" in categories_named(text_value)
+    wants_cabinet = re.search(r"기존\s*장|장\s*안쪽", text_value) and "refrigerator" in categories_named(text_value)
+    new_fit = "cutout" if wants_cutout else "cabinet" if wants_cabinet else None
+    if step or (d.get("guide_survey") and new_fit and d.get("zone_purpose") == "kitchen"):
+        need_fit = new_fit or d.get("guide_fit")
+        unknown = bool(re.search(r"미정|아직\s*몰라|정하지\s*않|실측\s*필요", text_value))
+        measured = bool(said.get("dimensions"))
+        if need_fit and not measured:
+            parts = re.search(r"(\d{2,4})\s*(?:mm\s*)?[×xX*]\s*(\d{2,4})(?:\s*(?:mm\s*)?[×xX*]\s*(\d{2,4}))?", text_value)
+            if parts and (need_fit == "cutout" or parts[3]):
+                axes = ("w", "d") if need_fit == "cutout" else ("w", "h", "d")
+                cat = "cooktop" if need_fit == "cutout" else "refrigerator"
+                kind = "cutout" if need_fit == "cutout" else "space"
+                said["dimensions"] = {cat: [{"kind": kind, "axis": axis, "max_mm": int(parts[i])}
+                                            for i, axis in enumerate(axes, 1)]}
+                measured = True
+        if step == "people" and not said.get("people_count") and re.fullmatch(r"(?:[1-9]|1[0-2])", text_value.strip()):
+            said["people_count"] = int(text_value.strip())
+        if (said.get("people_count") or said["buy"] or said.get("owned") or said.get("budget_krw")
+                or said.get("caps") or said.get("unit_caps") or new_fit or measured or unknown):
+            if said.get("budget_krw") and not said.get("budget_scope"):
+                said["budget_scope"] = "total"
+            needs = merge_needs(d.get("needs"), said)
+            patch = {"needs": needs, "categories": needs["wanted"]}
+            if said.get("people_count"):
+                patch["people_count"] = said["people_count"]
+            if need_fit:
+                patch["guide_fit"] = need_fit
+                if measured or unknown and (step in ("cabinet", "cutout") or "실측" in text_value):
+                    patch["guide_fit_done"] = True
+                elif new_fit and new_fit != d.get("guide_fit"):
+                    patch["guide_fit_done"] = False
+            if unknown and step == "budget":
+                patch["guide_budget_done"] = True
+            return {"patch": patch, "ask": None, "message": "가전 추천 조건에 반영했어요."}
     if d.get("area_first") and _move_categories(text):
         return read_area_turn(text, d, reader, products=products)
     if is_catalog and intent in ("lookup", "compare", "hypothetical"):
@@ -324,6 +376,9 @@ def read_area_turn(text: str, draft: dict, reader=None, *, products=()) -> dict:
         if purpose == "kitchen":
             patch["scope"] = "kitchen"
     if purpose == "kitchen":
+        seats = re.search(r"([1-6])\s*(?:인용?|석|명)\s*(?:이|이서)?\s*(?:식사|식탁|좌석)", t)
+        if seats:
+            patch["dining_seats"] = int(seats[1])
         rule = read_patch(t)
         move = _move_categories(t)
         style_words = rule.get("finish") or patch.get("finish")
@@ -333,7 +388,7 @@ def read_area_turn(text: str, draft: dict, reader=None, *, products=()) -> dict:
         if move or (style_words and not catalog_request and not LAYOUT_REQUEST.search(t)):
             # A finish request only changes the draft's finish settings, even if a
             # generic "show me" or the language reader supplied preview/selection.
-            result = {k: patch[k] for k in ("zone_id", "zone_name", "zone_purpose", "scope") if k in patch}
+            result = {k: patch[k] for k in ("zone_id", "zone_name", "zone_purpose", "scope", "dining_seats") if k in patch}
             if style_words:
                 result["finish"] = style_words
             if rule.get("preserve_finishes"):
@@ -362,7 +417,7 @@ def read_area_turn(text: str, draft: dict, reader=None, *, products=()) -> dict:
     said = read_needs(t, products)
     reader_people = patch.pop("people_count", None)
     people = said.get("people_count") or (reader_people if type(reader_people) is int and 1 <= reader_people <= 12 else None)
-    if people:
+    if people and not patch.get("dining_seats"):
         patch["people_count"] = people
     if not (said["buy"] or said["drop"]) and patch.get("categories"):
         said["buy"] = [c for c in patch["categories"] if c in {m["id"] for m in category_metadata(products)}]

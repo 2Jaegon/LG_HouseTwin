@@ -2052,6 +2052,10 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .rg-card b { padding: 7px 8px; font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
 .rg-media { display: block; position: relative; width: 100%; aspect-ratio: 16 / 10; background: #f5f0e9; }
 .rg-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ai-style-media { aspect-ratio: 3 / 2; overflow: hidden; border-radius: 6px; }
+.ai-style-media .rg-badge { background: rgba(30, 25, 22, .84); color: #fff; }
+.ai-style-materials { display: block; font-size: .78rem; text-align: left; line-height: 1.5; color: var(--muted, #625b55); }
+.pal-pick .ai-style-media { min-width: 0; }
 .rg-badge { position: absolute; left: 6px; top: 6px; z-index: 1; padding: 1px 7px; border-radius: 999px; background: var(--lg, #a50034); color: #fff; font-size: 11px; font-weight: 700; }
 /* 마감 조합 카드: 견본은 마감 항목 미리보기 근사색, 관찰 상태는 데이터 그대로 */
 .pal-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
@@ -2588,3 +2592,5 @@ button[aria-busy="true"]::after { content: ""; display: inline-block; width: .85
 .hd-on .hd-detail-img img[hidden] { display:none; }
 /* 대표 카드로 이동할 때 고정된 설계 패널 머리와 간격을 둔다. */
 .hd-on .run-ed [data-hd-top] { scroll-margin-top:80px; }
+.pal-pick:has(.ai-style-media) { border-radius: 10px; }
+.hd-on [data-hd-owned-form] .ka-dims label { grid-template-columns: minmax(0,1fr); }

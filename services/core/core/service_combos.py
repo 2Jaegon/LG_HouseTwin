@@ -299,6 +299,7 @@ class ComboMixin:
     def _needs_answer(self, pid: str, design: dict, out: dict) -> dict:
         """One catalog calculation for chat and the panel; lookup never places or selects."""
         from .catalog_query import category_metadata
+        from .hauni_draft import guided_question
         if out.get("reference_candidates"):
             return out
         patch = out.get("patch") or {}
@@ -309,12 +310,15 @@ class ComboMixin:
         requested = transient or patch.get("needs") is not None or patch.get("people_count") or patch.get("recommend") or patch.get("manual")
         if not requested:
             return out
+        if not transient and guided_question({**design, **patch}):
+            return out
         if needs is None:
             needs = {"wanted": patch.get("categories") or design.get("categories") or []}
         zone_id = patch.get("zone_id") or design.get("zone_id")
         try:
             got = self.assembly_recommendations(pid, scope=design.get("scope") or "kitchen", zone_id=zone_id, needs=needs,
-                comparison_people_count=out.get("candidate_people_count") if transient else None)
+                comparison_people_count=out.get("candidate_people_count") if transient else None,
+                prefer_install_docs=bool(design.get("guided_kitchen") and design.get("guide_survey")))
         except Exception:  # noqa: BLE001 - preserve draft and expose a retry, never pretend it is an empty result
             out["catalog_error"] = {"reason":"request_failed", "message":"추천 목록을 불러오지 못했어요. 다시 시도해 주세요."}
             out["message"] = out["catalog_error"]["message"]

@@ -1,4 +1,4 @@
-// 하우니와 설계하기 판도 위에 탭으로 나눈다: 공간 / 가전 / 기존 가구 / 구성 / 미리보기 (지예 12-17, ui-rules.md 12장)
+// 하우니와 설계하기 판도 위에 탭으로 나눈다: 공간 / 가전 / 설계 조건 / 미리보기 (지예 12-17, ui-rules.md 12장)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -8,14 +8,14 @@ import { revealPane } from '../../apps/web/js/panetabs.js';
 const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
 
 test('탭 이름과 순서', () => {
-  assert.deepEqual(HD_TABS.map(([k, t]) => [k, t]), [['space', '공간'], ['apps', '가전'], ['site', '기존 가구'], ['wish', '구성'], ['preview', '미리보기']]);
+  assert.deepEqual(HD_TABS.map(([k, t]) => [k, t]), [['space', '공간'], ['apps', '가전'], ['wish', '설계 조건'], ['preview', '미리보기']]);
 });
 
 test('단계 칸마다 들어갈 탭', () => {
   assert.equal(hdPaneOf({ section: 'location' }), 'space');
   assert.equal(hdPaneOf({ section: 'appliances' }), 'apps');
   assert.equal(hdPaneOf({ section: 'model-picker' }), 'apps');
-  assert.equal(hdPaneOf({ section: 'site' }), 'site');
+  assert.equal(hdPaneOf({ section: 'site' }), 'wish');
   assert.equal(hdPaneOf({ section: 'reference' }), 'wish');
   assert.equal(hdPaneOf({ section: 'wishes' }), 'wish');
   assert.equal(hdPaneOf({ section: 'design-profiles' }), 'wish');
@@ -25,7 +25,7 @@ test('단계 칸마다 들어갈 탭', () => {
   // 이름 없는 칸: 미리보기·적용 칸, 가전 없이 가구 고르기 칸, 그 밖은 앞 칸을 따른다
   assert.equal(hdPaneOf({ preview: true }, 'wish'), 'preview');
   assert.equal(hdPaneOf({ browse: true }, 'space'), 'apps');
-  assert.equal(hdPaneOf({}, 'site'), 'site');
+  assert.equal(hdPaneOf({}, 'wish'), 'wish');
   assert.equal(hdPaneOf({}), 'space');
 });
 

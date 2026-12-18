@@ -1,11 +1,12 @@
 // 사진은 디자인 방향이다. 실제 반영·설치 판정은 서버의 생성 결과로만 표시한다.
+import { styleThumbnail, styleThumbnailHtml } from './stylesthumbnail.js';
 const esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const list = x => Array.isArray(x) ? x : [];
 export const referenceId = ref => ref?.id || ref?.reference_id || null;
 const text = x => typeof x === 'string' ? x : [x?.label || x?.title, x?.reason || x?.message || x?.why].filter(Boolean).join(': ');
 const imagePath = value => typeof value === 'string' && /^\/?img\/kitchen-references\/[a-zA-Z0-9_-]+\.(?:png|jpe?g|webp)$/.test(value) ? `/${value.replace(/^\//,'')}` : null;
 
-function designSummary(ref) {
+function designSummary(ref, aiExamples) {
   const summary = typeof ref.summary === 'string' ? ref.summary : list(ref.summary).map(text).join(' · ');
   const details = ref.details || ref.detailPreferences || {};
   const choices = [
@@ -15,10 +16,11 @@ function designSummary(ref) {
     {wood:'목재 계열 바닥',tile:'타일 계열 바닥',unknown:'바닥 마감 확인 필요'}[details.floor_kind],
   ].filter(Boolean);
   const colors = list(ref.colors).map(x=>typeof x === 'string' ? x : x?.label || x?.name || '').filter(Boolean);
-  return `<div class="rg-summary"><b>사진에서 참고할 디자인</b>${summary ? `<p>${esc(summary)}</p>` : ''}${colors.length ? `<p>색상: ${esc(colors.join(' · '))}</p>` : ''}${choices.length ? `<p>${esc(choices.join(' · '))}</p>` : ''}${ref.source ? `<small>사진·분석 출처: ${esc(ref.source)}${ref.photo_checked === false ? ' · 사진 확인 필요' : ''}</small>` : ''}</div>`;
+  const generated=aiExamples&&styleThumbnail(referenceId(ref));
+  return `<div class="rg-summary"><b>${generated?'스타일에 반영한 디자인':'사진에서 참고할 디자인'}</b>${summary ? `<p>${esc(summary)}</p>` : ''}${colors.length ? `<p>색상: ${esc(colors.join(' · '))}</p>` : ''}${choices.length ? `<p>${esc(choices.join(' · '))}</p>` : ''}${!generated&&ref.source ? `<small>사진·분석 출처: ${esc(ref.source)}${ref.photo_checked === false ? ' · 사진 확인 필요' : ''}</small>` : ''}</div>`;
 }
 
-export function referenceGalleryHtml(state, {context='plan'}={}) {
+export function referenceGalleryHtml(state, {context='plan',aiExamples=false}={}) {
   const refs = list(state.references || state.refs), selected = state.reference_id || null;
   const attr = context === 'home' ? 'data-ref' : 'data-pf-reference';
   const failed = list(state.referenceImageFailures), busy = !!state.referenceApplying;
@@ -26,11 +28,15 @@ export function referenceGalleryHtml(state, {context='plan'}={}) {
   const options = [{id:'',title:'기본 구성 · 직접 고르기'},...refs];
   const cards = options.map(ref=>{
     const id = referenceId(ref) || '', active = (selected || '') === id, image = !failed.includes(id) && imagePath(ref.image);
+    const generated=aiExamples&&styleThumbnail(id);
     const badge = ref.featured ? '<span class="rg-badge">대표</span>' : '';
-    return `<button type="button" class="rg-card${active ? ' on' : ''}" data-rg-select="${esc(id)}" ${attr}="${esc(id)}" aria-pressed="${active}"${busy ? ' disabled' : ''}><span class="rg-media">${badge}${image ? `<img data-rg-image="${esc(id)}" src="${esc(image)}" alt="" loading="lazy">` : ''}<span class="rg-fallback"${image ? ' hidden' : ''}>${id ? '사진 준비 중' : '내 조건으로 설계'}</span></span><b>${esc(ref.title || '주방 스타일')}</b></button>`;
+    const media=generated&&!failed.includes(id)?styleThumbnailHtml(generated,`data-rg-image="${esc(id)}"`)
+      :`<span class="rg-media">${badge}${image&&!generated ? `<img data-rg-image="${esc(id)}" src="${esc(image)}" alt="" loading="lazy">` : ''}<span class="rg-fallback"${image&&!generated ? ' hidden' : ''}>${id ? '사진 준비 중' : '내 조건으로 설계'}</span></span>`;
+    const labels=list(ref.colors).slice(0,3).map(v=>typeof v==='string'?v:v?.label||v?.name).filter(Boolean);
+    return `<button type="button" class="rg-card${active ? ' on' : ''}" data-rg-select="${esc(id)}" ${attr}="${esc(id)}" aria-pressed="${active}"${busy ? ' disabled' : ''}>${media}<b>${esc(ref.title || '주방 스타일')}</b>${labels.length?`<small class="ai-style-materials">${esc(labels.join(' · '))}</small>`:''}</button>`;
   }).join('');
   const current = refs.find(ref=>referenceId(ref) === selected);
-  return `<section class="reference-gallery" aria-label="주방 사진 스타일"><h4>사진 스타일 고르기 <small>선택 사항</small></h4><p class="hint-sm">사진만으로 치수·설치 조건을 확정하지 않아요. 선택한 영역과 가전은 그대로 유지해요.</p><div class="rg-list">${cards}</div>${state.referencesLoading ? '<p class="hint-sm">사진 스타일을 읽는 중…</p>' : ''}${state.referenceError ? `<p class="pfl-err" role="alert">${esc(state.referenceError)}</p><button class="ghost small" data-rg-retry>사진 목록 다시 읽기</button>` : ''}${current ? designSummary(current) : ''}</section>`;
+  return `<section class="reference-gallery" aria-label="주방 사진 스타일"><h4>사진 스타일 고르기 <small>선택 사항</small></h4><p class="hint-sm">사진만으로 치수·설치 조건을 확정하지 않아요. 선택한 영역과 가전은 그대로 유지해요.</p><div class="rg-list">${cards}</div>${state.referencesLoading ? '<p class="hint-sm">사진 스타일을 읽는 중…</p>' : ''}${state.referenceError ? `<p class="pfl-err" role="alert">${esc(state.referenceError)}</p><button class="ghost small" data-rg-retry>사진 목록 다시 읽기</button>` : ''}${current ? designSummary(current,aiExamples) : ''}</section>`;
 }
 
 export function wireReferenceGallery(root, {select,imageFailed,retry}={}) {

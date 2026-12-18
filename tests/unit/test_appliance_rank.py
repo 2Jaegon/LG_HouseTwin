@@ -178,3 +178,23 @@ def test_explicit_sort_precedes_sale_status_for_information_lookup():
         assert out['rows']['RETIRED']['capabilities']['purchase'] is False
     default=rank_appliances([retired,active],{},[],{'wanted':['dryer']})
     assert default['groups'][0]['skus'][0]=='ACTIVE'
+def test_installation_evidence_prioritizes_eligible_models_and_respects_strict_limits():
+    def evidence(product):
+        return "공식 설치 자료 확인" if product.sku == "R1" else None
+
+    needs = {"wanted": ["refrigerator"]}
+    out = rank_appliances(CATALOG, context(2), WALLS, needs, installation_doc=evidence)
+    assert out["groups"][0]["skus"] == ["R1", "R2"]
+    assert out["rows"]["R1"]["reasons"][0] == "공식 설치 자료 확인"
+    assert out["rows"]["R1"]["install"] == "check"
+    for restricted in ({"caps": {"refrigerator": 2_000_000}}, {"sort": "price_asc"}):
+        out = rank_appliances(CATALOG, context(2), WALLS, {**needs, **restricted}, installation_doc=evidence)
+        assert out["groups"][0]["skus"][0] == "R2"
+
+
+def test_shared_quantity_applies_to_all_requested_categories():
+    from core.appliance_needs import read_needs
+
+    got = read_needs("냉장고는 그대로 쓰고 식기세척기랑 인덕션을 각 두 대 살 거야", CATALOG)
+    assert got["quantities"] == {"dishwasher": 2, "cooktop": 2}
+    assert got["drop"] == ["refrigerator"]

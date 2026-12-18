@@ -912,6 +912,12 @@ class DesignDraftIn(BaseModel):
     """하우니와 설계하기: 왼쪽 설계 패널의 지금 초안 요약 (하우니가 아는 것을 다시 묻지 않게). 저장하지 않는다."""
     model_config = {"extra": "forbid"}
     area_first: bool = False
+    guided_kitchen: bool = False
+    guide_survey: bool = False
+    guide_budget_done: bool = False
+    guide_fit: Optional[Literal["cabinet","cutout"]] = None
+    guide_fit_done: bool = False
+    people_count: Optional[int] = Field(None, ge=1, le=12, strict=True)
     zone_id: Optional[str] = Field(None, max_length=40)
     zone_name: Optional[str] = Field(None, max_length=100)
     zone_purpose: Optional[str] = Field(None, max_length=40)
@@ -932,7 +938,7 @@ class DesignDraftIn(BaseModel):
     finish: list[Annotated[str, Field(max_length=20)]] = Field(default_factory=list, max_length=6)
     skipped: list[Literal["scope", "zone", "interests", "appliances", "construction", "priority", "finish"]] = Field(default_factory=list, max_length=7)
     asked: Optional[Literal["scope", "zone", "interests", "appliances", "appliance_selection", "budget_scope", "construction", "priority",
-                            "finish"]] = None
+                            "finish", "finish_profiles"]] = None
     needs: Optional[NeedsIn] = None  # 대화로 모은 가전 조건 (추천 패널과 같은 것)
 
 
@@ -1695,6 +1701,7 @@ class PlansIn(BaseModel):
 
 
 class RecommendationsIn(BaseModel):
+    prefer_install_docs: bool = Field(False, strict=True)
     comparison_people_count: Optional[int] = Field(None,ge=1,le=12)
     model_config = {"extra":"forbid"}
     needs: Optional[NeedsIn] = None
@@ -2499,6 +2506,15 @@ class OwnedPatch(_Strict):
     keep: Optional[bool] = None
 
 
+class OwnedRegister(_Strict):
+    category: CatalogCategory
+    zone_id: str = Field(min_length=1, max_length=40)
+    model: Optional[str] = Field(None, max_length=100)
+    dimensions_mm: Optional[tuple[Annotated[float, Field(gt=0, le=10000, allow_inf_nan=False)],
+                                  Annotated[float, Field(gt=0, le=10000, allow_inf_nan=False)],
+                                  Annotated[float, Field(gt=0, le=10000, allow_inf_nan=False)]]] = None
+
+
 class RouteIn(_Strict):
     length_m: Optional[float] = Field(default=None, gt=0, le=30, description="직접 잰 실제 호스·배관 경로 길이 (m)")
     note: Optional[str] = Field(default=None, max_length=80)
@@ -2552,6 +2568,11 @@ def home_profile(pid: str, body: HomeProfileIn, s: Service = S):
 @app.post("/api/projects/{pid}/home/skip")
 def home_skip(pid: str, s: Service = S):
     return s.skip_home(pid)
+
+
+@app.post("/api/projects/{pid}/owned", status_code=201)
+def owned_register(pid: str, body: OwnedRegister, s: Service = S):
+    return s.register_owned(pid, body.model_dump())
 
 
 @app.patch("/api/projects/{pid}/owned/{oid}")

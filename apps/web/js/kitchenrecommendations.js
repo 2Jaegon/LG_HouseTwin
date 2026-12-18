@@ -12,7 +12,7 @@ const needsOf=fs=>cloneNeeds(fs.needs);
 export function recommendationRequest(fs) {
   let needs=fs.catalogComparison?cloneNeeds(fs.catalogComparison.needs):needsOf(fs);
   if (fs.recommendationFocus) needs = {...needs, wanted: [fs.recommendationFocus], query: null};
-  return {...(fs.scope==='kitchen'||fs.scope==='space'?{scope:fs.scope,zone_id:fs.zone?.zone_id}:{scope:'wall',wall_id:fs.wall_id,wall_range_mm:fs.wall_range_mm}),...(needs?{needs}:{}),...(fs.catalogComparison?.people_count?{comparison_people_count:fs.catalogComparison.people_count}:{})};
+  return {...(fs.scope==='kitchen'||fs.scope==='space'?{scope:fs.scope,zone_id:fs.zone?.zone_id}:{scope:'wall',wall_id:fs.wall_id,wall_range_mm:fs.wall_range_mm}),...(needs?{needs}:{}),...(fs.guide_survey?{prefer_install_docs:true}:{}),...(fs.catalogComparison?.people_count?{comparison_people_count:fs.catalogComparison.people_count}:{})};
 }
 export const recommendationKey=(fs,profile)=>JSON.stringify([recommendationRequest(fs),fs.zone?.polygon_m,fs.clear,fs.site,profile]);
 export async function loadRecommendations(fs,api,pid,{profile,current=()=>true,changed,context,force=false}={}) {
