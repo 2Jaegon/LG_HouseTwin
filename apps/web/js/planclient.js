@@ -62,8 +62,8 @@ const protectedError = (e) => [401, 403, 422].includes(e?.status);
 /** 최신 POST → 기존 규칙 엔진 POST → 실행 불가능한 조정안. 인증·입력 검사는 우회하지 않는다. */
 export async function requestPlans(api, pid, req, { product = () => null, timeoutMs, allowedWalls = [req.wall_id] } = {}) {
   const baseTimeoutMs=timeoutMs ?? 15000;
-  // 전체 주방의 다중 형태 탐색만 기다린다. 단일 면·구형 대체 계산의 연결 예산은 유지한다.
-  const primaryTimeoutMs=timeoutMs ?? (req.scope==='kitchen'&&req.island_shapes?.length>1?120000:15000);
+  // 주방 전체의 여러 형태나 기존 가구 이동 대안을 계산하는 요청에 더 긴 응답 시간을 준다.
+  const primaryTimeoutMs=timeoutMs ?? (req.scope==='kitchen'&&(req.furniture_review||req.island_shapes?.length>1)?120000:15000);
   let primaryError;
   try {
     const r = await timedPost(api, pid, "/plans", req, primaryTimeoutMs);
@@ -71,10 +71,13 @@ export async function requestPlans(api, pid, req, { product = () => null, timeou
       if (!Array.isArray(r?.kitchen_check?.missing)) throw new Error("가전 확인 결과를 읽지 못했어요. 다시 시도해 주세요");
       if (r.kitchen_check.missing.length) return r;
     }
+    if (req.furniture_review && typeof r?.furniture_search_limited !== "boolean") {
+      throw new Error("가구 검토 결과를 읽지 못했어요. 다시 시도해 주세요");
+    }
     if (!r || !Array.isArray(r.candidates) || !Array.isArray(r.partial)) throw new TypeError("Invalid plan response");
     return complete({ ...r, source: "plans" }, req);
   } catch (e) {
-    if (req.kitchen_check || protectedError(e)) throw e;
+    if (req.kitchen_check || req.furniture_review || protectedError(e)) throw e;
     primaryError = e;
   }
   const selected = selectedApps(req, product);

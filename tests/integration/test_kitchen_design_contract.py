@@ -443,3 +443,138 @@ def test_appliance_first_rejects_a_wall_with_blocked_front_clearance(kitchen):
     assert not result["candidates"]
     assert any(any(word in p["reason"] for word in ("문", "이격", "통로", "앞"))
                for p in result["appliance_problems"]), result["appliance_problems"]
+
+def test_guided_furniture_review_drops_dining_requirement(kitchen):
+    client, service, pid = kitchen
+    zid = zone(client, pid, [[0, 0], [6, 0], [6, 4.5], [0, 4.5]])
+    before = copy.deepcopy(service.get_project(pid)["scene_state"])
+    result = request(client, pid, scope="kitchen", zone_id=zid, skus=[FRIDGE, DW, COOK],
+                     furniture_review=True, dining_mode="island", dining_required=True, island_seating=6)
+    assert result["candidates"], result
+    assert result["partial"] == result["dining_alternatives"] == []
+    assert all(c["spec"]["dining_mode"] == "none" and not c["dining_reservation"] for c in result["candidates"])
+    assert service.get_project(pid)["scene_state"] == before
+
+
+def _add_guided_table(service, pid, *, locked=False):
+    from core.models import RoomObject
+
+    table = RoomObject(object_id="test-table", category="table", position=(3.0, .37, .78),
+                       bbox_m={"w": 2.1, "h": .74, "d": .8})
+    room = service.get_room(pid)
+    service._save_room(pid, room.model_copy(update={"objects": [*room.objects, table]}))
+    if locked:
+        service.set_locked(pid, table.object_id)
+    return table
+
+
+def test_guided_review_moves_furniture_before_suggesting_removal(kitchen):
+    client, service, pid = kitchen
+    table = _add_guided_table(service, pid)
+    zid = zone(client, pid, [[0, 0], [6, 0], [6, 4.5], [0, 4.5]])
+    original = copy.deepcopy(service.get_project(pid)["scene_state"])
+    result = request(client, pid, scope="kitchen", zone_id=zid, skus=[FRIDGE, DW, COOK],
+                     furniture_review=True, walls=["w1"])
+    candidate = next((c for c in result["candidates"] if c.get("furniture_changes", {}).get("moves")), None)
+    assert candidate, (result["note"], result["appliance_problems"], result["clear_plans"])
+    move, = candidate["furniture_changes"]["moves"]
+    assert move["object_id"] == table.object_id and move["yaw_rad"] == table.yaw_rad
+    assert candidate["furniture_changes"]["hide"] == result["clear_plans"] == []
+    assert Counter(candidate["spec"]["requested_skus"]) == Counter([FRIDGE, DW, COOK])
+    url = f"/api/projects/{pid}/assembly/candidates"
+    body = {"spec": candidate["spec"], "apps": candidate["apps"]}
+    preview = client.post(url + "/preview", json=body).json()
+    assert preview["ok"], preview
+    assert preview["scene_state"]["object_poses"][table.object_id]["center_xz"] == move["center_xz"]
+    assert Counter(p["sku"] for p in preview["scene_state"]["placements"] if p["sku"] in {FRIDGE, DW, COOK}) == Counter([FRIDGE, DW, COOK])
+    assert service.get_project(pid)["scene_state"] == original
+
+    tampered = copy.deepcopy(body)
+    tampered["spec"]["furniture_moves"][0]["center_xz"] = [100, 100]
+    invalid = client.post(url + "/apply", json=tampered).json()
+    assert not invalid["ok"] and invalid["issues"][0]["code"] == "furniture_review"
+    assert service.get_project(pid)["scene_state"] == original
+
+    applied = client.post(url + "/apply", json=body).json()
+    assert applied["assembly_result"]["ok"], applied.get("issues")
+    posed = next(o for o in service.get_room(pid).objects if o.object_id == table.object_id)
+    assert [posed.position[0], posed.position[2]] == move["center_xz"]
+    assert client.post(f"/api/projects/{pid}/assembly/undo").status_code == 200
+    assert not service.get_project(pid)["scene_state"].get("object_poses")
+    assert next(o for o in service.get_room(pid).objects if o.object_id == table.object_id) == table
+
+    service.set_locked(pid, table.object_id)
+    outdated = client.post(url + "/apply", json=body).json()
+    assert not outdated["ok"] and outdated["issues"][0]["code"] == "planning_stale"
+
+
+def test_guided_review_does_not_hide_fixed_furniture(kitchen):
+    client, service, pid = kitchen
+    table = _add_guided_table(service, pid, locked=True)
+    zid = zone(client, pid, [[0, 0], [6, 0], [6, 4.5], [0, 4.5]])
+    options = {"scope": "kitchen", "zone_id": zid, "walls": ["w1"], "skus": [FRIDGE, DW, COOK],
+               "furniture_review": True}
+    result = request(client, pid, **options)
+    assert result["candidates"] == result["clear_plans"] == result["partial"] == []
+    assert result["note"]
+    attempt = client.post(f"/api/projects/{pid}/assembly/plans", json={**options, "clear": [table.object_id]})
+    assert attempt.status_code == 422
+
+
+def test_guided_review_only_suggests_hiding_a_proven_placed_obstacle(kitchen):
+    client, service, pid = kitchen
+    service.place_at(pid, "decor:table", [3., .78], yaw_rad=1.5707963267948966,
+                     size_m=[2.1, .74, .8], snap=False)
+    original = copy.deepcopy(service.get_project(pid)["scene_state"])
+    table = next(p for p in original["placements"] if p["sku"] == "decor:table")
+    zid = zone(client, pid, [[0, 0], [6, 0], [6, 2.25], [0, 2.25]])
+    options = {"scope": "kitchen", "zone_id": zid, "walls": ["w1"], "skus": [FRIDGE, DW, COOK],
+               "furniture_review": True}
+    result = request(client, pid, **options)
+    assert result["candidates"] == result["partial"] == []
+    candidate, = result["clear_plans"]
+    assert candidate["furniture_changes"] == {
+        "moves": [], "hide": [{"object_id": table["placement_id"], "label": "식탁"}]}
+    assert candidate["can_apply"]
+    assert Counter(candidate["spec"]["requested_skus"]) == Counter([FRIDGE, DW, COOK])
+    url = f"/api/projects/{pid}/assembly/candidates"
+    body = {"spec": candidate["spec"], "apps": candidate["apps"]}
+    preview = client.post(url + "/preview", json=body).json()
+    assert preview["ok"], preview
+    kept = lambda scene: any(p["placement_id"] == table["placement_id"] for p in scene["placements"])
+    assert not kept(preview["scene_state"])
+    assert service.get_project(pid)["scene_state"] == original
+
+    manual = request(client, pid, **options, clear=[table["placement_id"]])
+    assert manual["candidates"] and not manual["clear_plans"]
+    assert not any(c.get("furniture_changes") for c in manual["candidates"])
+    assert kept(service.get_project(pid)["scene_state"])
+
+    applied = client.post(url + "/apply", json=body).json()
+    assert applied["assembly_result"]["ok"], applied.get("issues")
+    assert not kept(service.get_project(pid)["scene_state"])
+    assert client.post(f"/api/projects/{pid}/assembly/undo").status_code == 200
+    assert kept(service.get_project(pid)["scene_state"])
+
+
+def test_guided_review_keeps_existing_built_in_wall_run(kitchen):
+    client, service, pid = kitchen
+    zid = zone(client, pid, [[0, 0], [6, 0], [6, 4.5], [0, 4.5]])
+    url = f"/api/projects/{pid}/assembly/candidates"
+    first = request(client, pid, scope="kitchen", zone_id=zid, walls=["w1"], skus=[FRIDGE])
+    initial = first["candidates"][0]
+    result = client.post(url + "/apply", json={"spec": initial["spec"], "apps": initial["apps"]}).json()
+    assert result["assembly_result"]["ok"], result.get("issues")
+    before = {p["placement_id"]: (p["sku"], p["center_xz"], p["size_m"])
+              for p in service.get_project(pid)["scene_state"]["placements"]}
+
+    plans = request(client, pid, scope="kitchen", zone_id=zid, walls=["w3"], skus=[DW, COOK],
+                    furniture_review=True)
+    assert plans["candidates"], plans["note"]
+    second = plans["candidates"][0]
+    preview = client.post(url + "/preview", json={"spec": second["spec"], "apps": second["apps"]}).json()
+    assert preview["ok"], preview
+    after = {p["placement_id"]: (p["sku"], p["center_xz"], p["size_m"])
+             for p in preview["scene_state"]["placements"]}
+    assert all(after.get(i) == geometry for i, geometry in before.items())
+    assert not second.get("furniture_changes")

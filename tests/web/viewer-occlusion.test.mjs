@@ -47,7 +47,7 @@ test('one dirty geometry frame refreshes GTAO even in forced lite mode and then 
 });
 function loadEnv(){
   const jobs=[],announced=[];const env={THREE,last:{list:[]},loader:{load(url,done,progress,fail){jobs.push({url,done,fail});}},scene:new THREE.Scene(),model:null,held:null,grid:null,walls:[],shell:null,finishSet:{},alive:true,sceneLoadGeneration:0,
-    center:new THREE.Vector3(),framed:true,keepCam:false,openWalls(){},dressRoom:()=>[],furnish(){},applySun(){},flagLast:[],assetsLoading:false,announceScene:(url,ok)=>announced.push([url,ok]),toast(){},clear:g=>g.clear(),syncRoomVisibility:()=>false,invalidateOcclusion(){},roomEnvDirty:false,warmNeeded:false,queueMicrotask,shaders,renderer:{},cam:{}};
+    center:new THREE.Vector3(),framed:true,keepCam:false,openWalls(){},dressRoom:()=>[],furnish(){},applySun(){},flagLast:[],assetsLoading:false,announceScene:(url,ok)=>announced.push([url,ok]),toast(){},clear:g=>g.clear(),syncRoomVisibility:()=>false,restoreObjectOffsets(){},syncObjectOffsets(){},invalidateOcclusion(){},roomEnvDirty:false,warmNeeded:false,queueMicrotask,shaders,renderer:{},cam:{}};
   env.openingDoors={attach(){}};
   env.api={load:method('load',env)};return {env,jobs,announced};
 }

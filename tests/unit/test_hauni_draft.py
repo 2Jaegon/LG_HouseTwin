@@ -221,3 +221,15 @@ def test_specific_wall_request_survives_active_appliance_survey():
     patch = read_design_turn("오른쪽 벽에 인덕션 놓아 줘", draft)["patch"]
     assert patch["needs_wall"] is True
     assert patch["needs"]["wanted"] == ["cooktop"]
+
+
+
+def test_guided_kitchen_defaults_to_engine_order_and_only_applies_requested_priority():
+    draft = {"area_first": True, "guided_kitchen": True, "scope": "kitchen", "zone_id": "k1",
+             "zones": [{"zone_id": "k1", "purpose": "kitchen", "name": "주방"}],
+             "skus": ["DUB61TBE"], "appliance_mode": "manual"}
+    incidental = read_design_turn("수납장은 지금 그대로 둘게요", draft, reader=lambda *_: {"priority": "storage"})
+    assert "priority" not in incidental["patch"]
+    assert (incidental["ask"] or {}).get("key") != "priority"
+    assert read_design_turn("수납을 우선해 줘", draft)["patch"]["priority"] == "storage"
+    assert read_design_turn("동선을 넓게 해 줘", draft)["patch"]["priority"] == "flow"

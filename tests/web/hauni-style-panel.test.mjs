@@ -14,8 +14,8 @@ test('the style section owns preferences, recommendations, collapsed manual fini
   fs.selected_finishes = {floor:{id:'FLOOR',tone:'#F0F0F0'}};
   const h = {areaFinishes:()=>[{kind:'floor',id:'FLOOR',tones:[{hex:'#F0F0F0',name:'밝은 오크'}]}]};
   const conditions = drafts.designPrefsHtml(fs);
-  assert.match(conditions,/배치 조건.*공사 범위.*배치 우선순위/s);
-  assert.doesNotMatch(conditions,/data-hd-finish|색·마감/);
+  assert.match(conditions,/배치 조건.*공사 범위/s);
+  assert.doesNotMatch(conditions,/data-hd-finish|색·마감|배치 우선순위/);
   const panel = drafts.designStyleHtml(fs,h,'<p data-test-recommendations>추천 결과</p>','');
   assert.match(panel,/스타일·마감.*data-hd-finish="모던"[^>]*aria-pressed="true".*data-test-recommendations.*<details[^>]*><summary>부위별로 바꾸기.*밝은 오크.*data-hd-style-preview/s);
   assert.doesNotMatch(panel,/<details[^>]*\bopen\b/);

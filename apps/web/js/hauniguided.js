@@ -1,5 +1,7 @@
 export const guidedKitchen = fs => !!(fs.hauni && fs.areaFirst && fs.scope === 'kitchen' && fs.zone?.zone_id);
 
+export const usesFurnitureReview = fs => guidedKitchen(fs) && !fs.no_appliances && fs.pickMode !== 'none';
+
 export function preparedChoices() {
   return [
     ['keep', '기존 가전 유지'],

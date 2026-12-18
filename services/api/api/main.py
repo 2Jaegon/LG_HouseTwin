@@ -915,6 +915,7 @@ class DesignDraftIn(BaseModel):
     model_config = {"extra": "forbid"}
     area_first: bool = False
     guided_kitchen: bool = False
+    furniture_review_started: bool = False
     guide_survey: bool = False
     guide_budget_done: bool = False
     guide_fit: Optional[Literal["cabinet","cutout"]] = None
@@ -1587,6 +1588,12 @@ class PlanningOptionsIn(BaseModel):
     hood_style: Optional[Literal["hidden","chimney"]] = None
 
 
+class FurnitureMoveIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    object_id: str = Field(min_length=1, max_length=100)
+    center_xz: tuple[Annotated[float, Field(allow_inf_nan=False)], Annotated[float, Field(allow_inf_nan=False)]]
+
+
 class CandSpecIn(BaseModel):
     model_config = {"extra": "forbid"}
     layout: Literal["straight", "l", "u", "galley", "island", "peninsula", "distributed"]
@@ -1609,6 +1616,10 @@ class CandSpecIn(BaseModel):
     reference_revision: Optional[str] = Field(None, min_length=1, max_length=64)
     clear_objects: list[str] = Field(default_factory=list, max_length=100)  # 적용할 때 숨길 스캔 가구 (주방 영역 '치우기')
     # 주방 영역 (배치안 카드가 그대로 돌려보냄). 서버는 이 값을 믿지 않고 저장된 주방 영역으로 다시 계산한다
+    furniture_review: bool = Field(False, strict=True)
+    keep_objects: list[str] = Field(default_factory=list, max_length=100)
+    furniture_moves: list[FurnitureMoveIn] = Field(default_factory=list, max_length=8)
+    furniture_hide: list[str] = Field(default_factory=list, max_length=8)
     area: Optional[list[list[list[float]]]] = Field(default=None, max_length=8)
     zone_id: Optional[str] = Field(None, max_length=40)
     area_finishes: Optional[AreaFinishesIn] = None  # 선택한 영역에만 적용할 실제 벽지·바닥재
@@ -1709,6 +1720,8 @@ class PlansIn(BaseModel):
     construction: Optional[Literal["keep", "furniture", "utilities"]] = None  # 공사 범위: 설비 유지(keep·furniture)면 공사가 필요한 안은 따로
     priority: Optional[Literal["flow", "storage"]] = None  # 먼저 볼 것: 동선(기본) | 수납·작업대
     reuse_ids: Optional[list[str]] = Field(None, max_length=50)  # 하우니와 설계하기: 장에 넣어도 되는 이미 놓은 가전 (None = 같은 모델 자동)
+    furniture_review: bool = Field(False, strict=True)
+    keep_objects: list[str] = Field(default_factory=list, max_length=100)
     kitchen_check: Optional[KitchenCheckIn] = None  # 하우니 전체 주방에서 실제로 배치안을 만들 때만 보낸다
 
 
@@ -1747,8 +1760,8 @@ def assembly_plans(pid: str, body: PlansIn, s: Service = S):
                                 island_shapes=body.island_shapes,dining_mode=body.dining_mode,dining_seats=body.dining_seats,
                                 display_tall=body.display_tall,hood_style=body.hood_style,reuse_ids=body.reuse_ids,
                                 construction=body.construction,priority=body.priority,
-                                dining_required=body.dining_required,
-                                kitchen_confirmation=body.kitchen_check.model_dump() if body.kitchen_check else None)
+                                dining_required=body.dining_required, furniture_review=body.furniture_review,
+                                keep_objects=body.keep_objects, kitchen_confirmation=body.kitchen_check.model_dump() if body.kitchen_check else None)
     except NotFound:
         raise
     except KeyError:

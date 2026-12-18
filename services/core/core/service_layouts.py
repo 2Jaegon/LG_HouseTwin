@@ -223,10 +223,15 @@ class LayoutMixin:
             if spec.get("reference_revision") and spec["reference_revision"] != style_ref.fingerprint(ref):
                 return {"ok":False,"issues":[{"code":"reference_stale","level":"no","label":"사진 분석·가구 구성이 바뀌었어요. 미리보기를 다시 생성해 주세요"}]},None
         q = copy.deepcopy(p0)
+        if spec.get("furniture_review"):
+            from .service_furniture_review import apply_review
+            room, invalid = apply_review(self, room, q, spec)
+            if invalid:
+                return {"ok": False, "issues": [{"code": "furniture_review", "level": "no", "label": invalid}]}, None
         apps = dict(apps)
         extra = self._take_extra_units(q, spec, apps.pop("extra", None) or [])
         if spec.get("appliance_only"):
-            if spec.get("clear_objects"):
+            if spec.get("clear_objects") and not spec.get("furniture_review"):
                 self._area_check_clear(room, spec["clear_objects"])
                 hidden = self._hidden(q)
                 hidden.extend(i for i in spec["clear_objects"] if i not in hidden)
@@ -240,7 +245,11 @@ class LayoutMixin:
             res["blocking"] = res["assessment"]["installation"]["blocked_reasons"]
             return res, q
         # 새 후보가 기존 아일랜드를 이어 쓰거나 중복 생성하지 않게 소유 부재만 교체한다.
-        if spec.get("scope")=="kitchen" and spec.get("zone_id"):
+        if spec.get("furniture_review"):
+            if (spec.get("island") or spec.get("peninsula")) and (q["scene_state"].get("kitchen_assembly") or {}).get("island"):
+                return {"ok": False, "issues": [{"code": "kept_island", "level": "no",
+                        "label": "기존에 설치된 아일랜드는 제자리에 유지해요"}]}, None
+        elif spec.get("scope")=="kitchen" and spec.get("zone_id"):
             if not self._clear_planned_zone(q,spec["zone_id"],keep_apps=spec.get("reuse_ids") is not None):
                 return {"ok":False,"issues":[{"code":"locked","level":"no","label":"선택 주방의 이전 설계에 잠근 장이 있어요. 잠금을 확인한 뒤 다시 설계해 주세요"}]},None
         elif spec.get("scope")=="kitchen":
@@ -250,7 +259,7 @@ class LayoutMixin:
                 if spec.get("reuse_ids") is not None:
                     self._asm_free_apps(q,gone)
                 self._drop_cabs(q,gone)
-        if spec.get("clear_objects"):  # 주방 영역에서 '치우기'로 고른 스캔 가구: 지우지 않고 숨긴다 (service_area)
+        if spec.get("clear_objects") and not spec.get("furniture_review"):  # 주방 영역에서 '치우기'로 고른 스캔 가구: 지우지 않고 숨긴다 (service_area)
             self._area_check_clear(room, spec["clear_objects"])
             hs = self._hidden(q)
             hs.extend(i for i in spec["clear_objects"] if i not in hs)
@@ -491,10 +500,15 @@ class LayoutMixin:
             report["applied"].extend(photo_labels)
             if (spec.get("area_finishes") or {}).get("floor"):
                 report["applied"].append("선택 영역의 바닥 마감 반영")
+        if spec.get("furniture_moves"):
+            from .service_furniture_review import placed_review_issue
+            blocked = placed_review_issue(self, room, q, spec)
+            if blocked:
+                return {"ok": False, "issues": [{"code": "furniture_review", "level": "no", "label": blocked}]}, None
         if spec.get("scope") or spec.get("zone_id") or spec.get("island_function"):
             res["assessment"]=self._candidate_assessment(room,q,spec,res)
             res["blocking"]+=res["assessment"]["installation"]["blocked_reasons"]
-            if spec.get("appliance_first"):
+            if spec.get("appliance_first") or spec.get("furniture_review"):
                 movement = res["assessment"]["movement"]
                 routes = movement["entry_routes"] + movement["work_routes"]
                 if any(not r["reachable"] or r["min_width_m"] < .9 for r in routes):
@@ -691,6 +705,9 @@ class LayoutMixin:
         self._renumber(q, keep_assembly=bool(spec.get("appliance_only")))
         self._asm_remember(p0, q, finishes=bool(spec.get("area_finishes")))  # 선택 영역 마감도 같은 되돌리기에 포함
         p0["scene_state"] = q["scene_state"]
+        if spec.get("furniture_moves"):
+            from .service_furniture_review import posed_review_room
+            room = posed_review_room(room, p0, spec)
         self._rejudge_all(room, p0)  # 판정 까닭이 미리 보기 이름(new…)이 아니라 실제 이름을 가리키게
         self._save_project(p0)
         out = self._rebuild(pid)
@@ -701,6 +718,12 @@ class LayoutMixin:
         """조합 하나를 사본에 채운다 (저장 안 함). 조건이 바뀌었거나 막히면 bad에 까닭.
         돌려줌: (bad | None, 결과, 사본 프로젝트, 설치 검토, 실제로 쓴 spec). 하우니 설계안(service_design)도 같은 길."""
         spec = copy.deepcopy(spec)
+        furniture_change = spec.get("furniture_moves") or spec.get("furniture_hide")
+        if ((furniture_change and not spec.get("furniture_review")) or
+                (spec.get("furniture_review") and (spec.get("scope") != "kitchen" or not spec.get("conditions_revision")
+                 or spec.get("dining_mode") != "none" or spec.get("island_seating") or spec.get("island_shape") == "dining_recess"))):
+            return [{"code": "furniture_review", "level": "no",
+                     "label": "가구 변경을 적용할 주방 배치안을 다시 생성해 주세요"}], None, None, None, spec
         selected = self._selected_kitchen_zone(p0, spec.get("zone_id")) if spec.get("scope") == "kitchen" and spec.get("zone_id") else None
         if spec.get("scope") == "space":
             selected = self._appliance_zone(room, p0, spec.get("zone_id"))
@@ -744,6 +767,10 @@ class LayoutMixin:
             return res["issues"], res, None, None, spec
         if res["blocking"]:
             return [{"code": "blocked", "level": "no", "label": x} for x in res["blocking"]], res, None, None, spec
+        effective_room = room
+        if spec.get("furniture_moves"):
+            from .service_furniture_review import posed_review_room
+            effective_room = posed_review_room(room, q, spec)
         if spec.get("design_profile_id"):
             from .service import Invalid
             if selected is None:
@@ -753,7 +780,12 @@ class LayoutMixin:
                 owned_ids = {x["placement_id"] for x in self._candidate_placements(q, spec) if x.get("cab")}
                 _, profile_ids = self._asm_apply_profile(q, spec["design_profile_id"], selected, owned_ids,
                     preserve_finishes=spec.get("preserve_finishes"), source_project=p0)
-                res["assessment"] = self._profile_rejudge(room, unpainted, q, selected, profile_ids)
+                res["assessment"] = self._profile_rejudge(effective_room, unpainted, q, selected, profile_ids)
+                if spec.get("furniture_moves"):
+                    from .service_furniture_review import placed_review_issue
+                    issue = placed_review_issue(self, effective_room, q, spec)
+                    if issue:
+                        raise Invalid(issue)
                 res["design_profile_id"] = spec["design_profile_id"]
                 latest = self.get_project(p0["project_id"])
                 if (latest["version"] != p0["version"] or
@@ -769,7 +801,7 @@ class LayoutMixin:
             bad = zone_scene_issues(room, p0, q, selected["polygon_m"])
             if bad:
                 return bad, res, None, None, spec
-        latest_install=self._kitchen_install_review(room,q,spec,placements=self._candidate_placements(q,spec))
+        latest_install=self._kitchen_install_review(effective_room,q,spec,placements=self._candidate_placements(q,spec))
         if apps.get("extra") and not spec.get("design_profile_id"):
             latest_install = res["assessment"]["installation"]
         if latest_install["status"]=="blocked":

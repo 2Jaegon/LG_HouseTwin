@@ -617,6 +617,7 @@ export async function customer(pid) {
   let opClip = null; // 창·문 모드에서 복사한 창·문 (opclip.copyOpening). 창·문 모드를 껐다 켜도 남는다
   let wallMove = null, moveWallHandlers = {}, hoverWallId = null, opGhost = () => {}; // hoverWallId: 3D에서 마우스가 올라간 벽 (옮길 자리 미리 보기). 확장: {id: 고른 벽 또는 null, d: 끄는 거리 m, stop} (아래에서 채운다)
   let hideProbe = () => {}, probeWifi = () => {}; // 와이파이 커서 탐침 (아래에서 채운다)
+  let reviewFurnitureHidden = [];
   let runEd = null, realState = null; // 배치·벽 편집 세션 상태 (포인터 핸들러 TDZ 방지)
   let botPhoto = null, waitingPhoto = null, photoEpoch = 0;
   let ghost = () => {}, follow = () => {}; // 카탈로그 미리보기 고스트 (아래에서 채운다)
@@ -738,6 +739,10 @@ export async function customer(pid) {
       }
       if (!project || !room) return; // 집을 다 받기 전에 누른 것은 넘긴다
       if (aimPick) { aimPick(hit, point); return; } // 하우니 포인터: 고르기만 하고 다른 동작은 하지 않는다
+      if (runEd?.furnitureReviewActive?.()) {
+        if (hit?.type === "object" || hit?.type === "placement") runEd.pickReviewFurniture(hit.id);
+        return;
+      }
       if(curtainArm){curtainArm(hit||{});return;} // 커튼 달 창 고르기: 창이 아니면 패널이 '창문을 골라 주세요'
       if(lightArm&&point){lightArm(point,hit||{});return;}
       if(laundryRealState){laundryPanel?.dispose();laundryPanel=null;}
@@ -1708,6 +1713,44 @@ export async function customer(pid) {
     thumb: (s) => familyOf(s)?.variants.find((v) => v.sku === s)?.thumb || null,
     previous: () => [...currentAppliances().skus], // 예전에 '설계에 담기'로 저장한 선택: 놓은 가전이 아니라 '이전 선택'으로만 보인다
   };
+  const reviewRenderState = (scene, clearIds) => {
+    if (!clearIds.length) return scene;
+    const hidden = new Set([...(scene.hidden_objects || []), ...clearIds]);
+    return { ...scene, hidden_objects: [...hidden], placements: scene.placements.filter(item => !hidden.has(item.placement_id)) };
+  };
+  const reviewObjectScene = (room, poses = {}, base = {}) => {
+    const offsets = {};
+    const objects = room.objects.map(object => {
+      const next = poses[object.object_id]?.center_xz;
+      const [x,y,z] = object.position;
+      if (!next || (base[object.object_id]?.center_xz || [x,z]).every((value, index) => value === next[index])) return object;
+      offsets[object.object_id] = [next[0] - x, next[1] - z];
+      return { ...object, position: [next[0], y, next[1]] };
+    });
+    return { room: Object.keys(offsets).length ? { ...room, objects } : room, offsets };
+  };
+  const reviewableFurniture = (zone) => {
+    if (!zone) return [];
+    const scene = realState || project.scene_state;
+    const fixed = new Set([...(scene.hidden_objects || []), ...(scene.locked || []),
+      ...(room.joined_groups || []).flatMap(group => group.object_ids),
+      ...scene.placements.flatMap(item => [item.on, item.in_cab, item.host_of, item.stack_on].filter(Boolean)),
+      ...(scene.home?.owned || []).filter(item => item.keep || item.locked).flatMap(item => [item.object_id, item.placement_id].filter(Boolean))]);
+    const categories = new Set(["table","chair","sofa","bed","storage","shelf","desk","seat","bookcase","dresser","cabinet","tvstand"]);
+    const fixedDecor = new Set(["decor:sink","decor:basecab","decor:island","decor:hood","decor:islandhood"]);
+    const inside = body => fitsFloor([body], [0,0], [zone.polygon_m]);
+    return [
+      ...room.objects.filter(object => {
+        return categories.has(object.category.toLowerCase()) && !fixed.has(object.object_id) && !object.plan_builtin
+          && !object.lidar?.slot && !object.lidar?.counter_height_m && object.scan_depth_m == null
+          && object.position[1] - object.bbox_m.h / 2 <= 0.12 && inside(bodyOf({ kind: "object", o: object }));
+      }).map(object => ({ id: object.object_id, name: objName(object) || "가구" })),
+      ...scene.placements.filter(item => clearablePl(item) && !fixed.has(item.placement_id) && !fixedDecor.has(item.sku)
+        && ["furniture", "storage"].includes(decorOf(item.sku)?.group) && (item.base_m || 0) <= 0.08
+        && !item.on && !item.hung && !item.float && !item.stack_on && !item.zone_id && inside(colBody(item)))
+        .map(item => ({ id: item.placement_id, name: nameOf(item.sku) })),
+    ];
+  };
   let manualDesignZone=null;
   const setRunScene = (scene) => {
     const key = ss => JSON.stringify([ss.room_finishes || {}, ss.room_floors || {}]);
@@ -1740,6 +1783,12 @@ export async function customer(pid) {
         ...(realState||project.scene_state).placements.filter(p=>designZoneAt([zone],p.center_xz)).map(p=>({id:p.placement_id,sku:p.sku,name:nameOf(p.sku)})),
         ...(room.objects||[]).filter(o=>!(realState||project.scene_state).hidden_objects?.includes(o.object_id)&&designZoneAt([zone],[o.position[0],o.position[2]])).map(o=>({id:o.object_id,name:OBJ[o.category]||o.category})),
       ]:[],
+      reviewableFurniture,
+      previewReviewFurniture: (ids) => {
+        reviewFurnitureHidden = ids;
+        draw();
+      },
+      announceFurnitureReview: (message) => { say("hb", `<p>${esc(message)}</p>`); },
       markAreas:()=>{runEd?.cancel();document.getElementById('pinBtn')?.click();},
       browseArea:(tab,zone)=>{runEd?.cancel();manualDesignZone=zone;setLibTab(tab,{reveal:true});viewer.markKitchenArea(zone?.polygon_m||null);toast(`${zone?zoneName(zone):'선택 영역'} 안에서 직접 배치해 주세요`);},
       drafted:()=>syncHauniPrompt(),
@@ -1758,14 +1807,16 @@ export async function customer(pid) {
       placed: () => (realState || project.scene_state).placements,
       currentScene:()=>project.scene_state,
       version:()=>project.version,
-      preview: (ss) => { setRunScene(ss); draw(); },
-      restore: (end) => { try { if (realState) setRunScene(realState); draw(); } finally { if (end) endRun(); } },
+      preview: (ss) => { reviewFurnitureHidden = []; setRunScene(ss); draw(); },
+      restore: (end) => { try { if (end) reviewFurnitureHidden = []; if (realState) setRunScene(realState); draw(); } finally { if (end) endRun(); } },
       // 모듈 하나를 놓거나 저장할 때마다: 저장된 장면을 원래 장면으로 삼는다 (취소해도 이미 놓은 것은 남는다)
       saved: (resp) => { realState = resp.scene_state; setRunScene(realState); if(Number.isInteger(resp.version))project.version=resp.version;document.dispatchEvent(new Event("lgb:changed")); },
       runs: () => (realState || project.scene_state).cab_runs || [],
       assembly: () => (realState || project.scene_state).kitchen_assembly || null,
       confirmed: async (_resp, msg) => {
         if (realState) project.scene_state = realState;
+        reviewFurnitureHidden = [];
+        viewer.setObjectOffsets({});
         endRun();
         toast(msg || "배치를 확정했어요");
         await refresh(true);
@@ -3018,7 +3069,7 @@ export async function customer(pid) {
     if(lightArm){const placed=e.target.closest('[data-pl]'),object=e.target.closest('[data-obj]');lightArm(p,placed?{type:'placement',id:placed.dataset.pl}:object?{type:'object',id:object.dataset.obj}:{});return;}
     const onOp = e.target.closest("[data-op]"), opHit = onOp && room.openings.find((o) => o.opening_id === onOp.dataset.op);
     const wallHit = opHit ? opHit.wall_id : e.target.closest("[data-wall]")?.dataset.wall; // 문·창을 눌러도 그 벽 (3D와 같게, 벽 고르는 모든 곳)
-    if(runEd){if(wallHit&&runEd.picking())runEd.pickWall(wallHit);else if(runEd.pickZoneAt?.(p))return;return;}
+    if(runEd){if(wallHit&&runEd.picking())runEd.pickWall(wallHit);else if(!runEd.furnitureReviewActive?.())runEd.pickZoneAt?.(p);return;}
     if (wallPicking) { if (wallHit) removeAt(wallHit, opHit?.opening_id, e); return; } // 벽 철거: 평면도에서도 고른다
     if (wallMove) { // 확장: 평면에서도 벽을 눌러 고르고, 누른 채 끌어 옮긴다
       if (!wallHit) return;
@@ -5986,6 +6037,12 @@ export async function customer(pid) {
       return;
     }
     const result=summary.guided_kitchen&&runEd?.designPlanState?.();
+    if (runEd?.furnitureReviewStage?.() && !summary.needs_wall && summary.asked !== 'finish_profiles' && !result) {
+      panel.hidden = true;
+      panel.replaceChildren();
+      botIn.placeholder = '예) 동선을 넓게 해 줘';
+      return;
+    }
     const selected=!!summary.zone_id||summary.scope==='wall',question=summary.scope==='wall'?'벽 한 면 설계를 이어서 볼까요?':summary.asked==='finish_profiles'?areaChatQuestion(summary):result==='ready'?'첫 배치안을 만들었어요. 미리보기에서 확인해 보세요.':result==='review'?'배치 조건을 확인해 주세요.':areaChatQuestion(summary),selection=!summary.no_appliances&&['recommend','manual'].includes(summary.appliance_mode);
     const zs=summary.zones||[],counts=new Map(),options=result&&summary.asked!=='finish_profiles'?[{label:'미리보기 보기',action:'show-plan'}]:areaChatChoices(summary);
     const survey = summary.guided_kitchen && summary.appliance_mode && !summary.needs_wall && !result && summary.asked !== 'finish_profiles' ? surveyStep(summary) : null;
@@ -6182,7 +6239,10 @@ export async function customer(pid) {
     syncOutlines();
     if (!project || !room) return; // 집을 다 받기 전에 3D를 누른 경우
     renderPlanBuiltinReviews();
-    pv = planView(svg, room, { selectedWall: wallMove?.id || undefined, zones: [], placements: project.scene_state.placements, hidden: project.scene_state.hidden_objects, hiddenOpenings: project.scene_state.hidden_openings,
+    const renderScene = reviewRenderState(project.scene_state, reviewFurnitureHidden);
+    const draftRoom = realState && realState !== project.scene_state
+      ? reviewObjectScene(room, renderScene.object_poses, realState.object_poses) : { room, offsets: {} };
+    pv = planView(svg, draftRoom.room, { selectedWall: wallMove?.id || undefined, zones: [], placements: renderScene.placements, hidden: renderScene.hidden_objects, hiddenOpenings: renderScene.hidden_openings,
       selectedPl: selPl, selectedMany: multi.size >= 2 ? [...multi] : [], selectedObj: selObj, overlay: overlay + diningHintSvg(project.scene_state.kitchen_assembly?.dining_reservation), viewDeg: viewTurnDeg(project, room), edgePx: dims?.available ? DIM_EDGE_PX : undefined, northDeg: simOn("daylight") ? project.site?.north_deg ?? 0 : null, hoodCandidates: hoodCands(), pins: homeInfo?.pins });
     svg.classList.toggle("wall-pick", !!(wallMove || wallPicking)); // 벽 고르기: 문짝·여는 호를 눌러도 그 문의 벽 (style.css)
     planView2d?.drawn();
@@ -6193,12 +6253,13 @@ export async function customer(pid) {
     pv.layer.insertAdjacentHTML("beforeend", `<g id="selMarks" class="sel-marks"></g>`);
     drawSelMarks(); renderSelList();
     markOp();
-    viewer.setSceneVisibility?.(project.scene_state);
+    viewer.setSceneVisibility?.(renderScene);
+    viewer.setObjectOffsets(draftRoom.offsets);
     if(catalogDraft?.state())renderCatalogPreview();
     openingDoors?.sync();
     openingDoors?.plan(pv.layer,pv.sw);
-    if (!drag3d) viewer.setPlacements(project.scene_state.placements, selPl);
-    viewer.setAssembly(project.scene_state.kitchen_assembly || null, project.scene_state.placements);
+    if (!drag3d) viewer.setPlacements(renderScene.placements, selPl);
+    viewer.setAssembly(renderScene.kitchen_assembly || null, renderScene.placements);
     viewer.setCeilingLights(project.scene_state.ceiling_lights||[],lightModels);
     viewer.setCurtains(project.scene_state.curtains||[],curtainModels);
     viewer.selectCeilingLight(selectedLightId);

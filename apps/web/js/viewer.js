@@ -1073,6 +1073,22 @@ export function makeViewer(el, handlers = {}) {
     });
     return out;
   };
+  let objectOffsets = {}, objectOffsetsKey = "{}";
+  const objectOffsetOrigins = new Map();
+  const restoreObjectOffsets = () => {
+    for (const [node, position] of objectOffsetOrigins) node.position.copy(position);
+    objectOffsetOrigins.clear();
+  };
+  const syncObjectOffsets = () => {
+    restoreObjectOffsets();
+    for (const [id, [dx, dz]] of Object.entries(objectOffsets)) {
+      for (const node of heldNodes({ kind: "object", id })) {
+        objectOffsetOrigins.set(node, node.position.clone());
+        node.position.x += dx;
+        node.position.z += dz;
+      }
+    }
+  };
   // 평면 yaw → 3D 회전: 제품은 -(yaw - 90°), 스캔 가구는 -yaw (glb.py와 같은 규칙)
   const rotY = (kind, yaw) => (kind === "placement" ? -(yaw - Math.PI / 2) : -yaw);
   // 공유기를 들고 다니면 아래 가구(책상·선반) 윗면에 올라간다. 놓으면 서버가 같은 규칙으로 높이를 저장한다
@@ -2189,6 +2205,7 @@ export function makeViewer(el, handlers = {}) {
       const generation = ++sceneLoadGeneration;
       loader.load(url + (url.includes("?") ? "&" : "?") + "v=" + Date.now(), (g) => {
         if (!alive || generation !== sceneLoadGeneration) { clear(g.scene); return; }
+        restoreObjectOffsets();
         if (model) scene.remove(model);
         if (held?.kind === "object") { held = null; if (grid) grid.visible = false; } // 들고 있던 가구는 새 방으로 바뀜
         model = g.scene;
@@ -2217,11 +2234,14 @@ export function makeViewer(el, handlers = {}) {
         furnish(model, () => {
           if (!alive || model !== mine) return false;
           // furnish는 이 확인 직후 동기적으로 메시를 붙인다. 같은 작업의 마이크로태스크에서 다음 그림 전에 숨김 상태를 적용한다.
-          queueMicrotask(() => { if (alive && model === mine) { syncRoomVisibility(mine); openingDoors.attach(mine); invalidateOcclusion(); } });
+          // 가구 모델은 원본 상자의 위치에서 만든 뒤 임시 이동을 다시 입힌다.
+          restoreObjectOffsets();
+          queueMicrotask(() => { if (alive && model === mine) { syncRoomVisibility(mine); syncObjectOffsets(); openingDoors.attach(mine); invalidateOcclusion(); } });
           return true;
         }, (id) => objectCats[id], (id) => objectColors[id], (id) => objectPartColors[id], (id) => objectLooks[id]);
         syncRoomVisibility(model);
         scene.add(model);
+        syncObjectOffsets();
         shaders.prepare(renderer, scene, cam).then(() => alive && invalidateOcclusion()); // 처음 그릴 때 셰이더 만들기로 화면이 멈추지 않게
         new THREE.Box3().setFromObject(model).getCenter(center);
         if (!framed) { frame(keepCam); framed = true; }
@@ -2230,6 +2250,15 @@ export function makeViewer(el, handlers = {}) {
         if (flagLast[0]) { flagged = null; api.flagWall(...flagLast); }
         announceScene(url, true, () => assetsLoading || shaders.busy); // 만드는 중 화면이 3D가 다 그려지길 기다린다
       }, undefined, () => { if (!alive || generation !== sceneLoadGeneration) return; announceScene(url, false); toast("3D 파일을 불러오지 못했습니다", true); });
+    },
+    /** 미리보기에서만 스캔 가구를 평행 이동한다. 실제 장면을 받으면 원본 좌표에서 다시 시작한다. */
+    setObjectOffsets(offsets) {
+      const key = JSON.stringify(offsets);
+      if (key === objectOffsetsKey) return;
+      objectOffsetsKey = key;
+      objectOffsets = offsets;
+      syncObjectOffsets();
+      invalidateOcclusion();
     },
     /** 서버 GLB를 기다리지 않고 치운 스캔 가구·벽을 숨긴다. 새 GLB와 늦게 온 가구에도 같은 상태를 적용한다. */
     setSceneVisibility(state = {}) {

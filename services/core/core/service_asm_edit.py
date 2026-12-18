@@ -58,6 +58,11 @@ class AsmEditMixin:
         was, now = (set(q["scene_state"].get(HIDDEN) or []) for q in (p_before, p_after))
         if was != now:
             snap["_hidden"] = {"hid": sorted(now - was), "shown": sorted(was - now)}
+        was_poses, now_poses = (q["scene_state"].get("object_poses") or {} for q in (p_before, p_after))
+        touched = {i: copy.deepcopy(was_poses.get(i)) for i in was_poses.keys() | now_poses.keys()
+                   if was_poses.get(i) != now_poses.get(i)}
+        if touched:
+            snap["_object_poses"] = touched
         h["past"] = (h["past"] + [snap])[-HIST_MAX:]
         h["future"] = []
         p_after["scene_state"]["asm_history"] = h
@@ -86,6 +91,20 @@ class AsmEditMixin:
                 ss[HIDDEN] = hs
             else:
                 ss.pop(HIDDEN, None)
+        changes = snap.get("_object_poses") or {}
+        if changes:
+            poses = ss.setdefault("object_poses", {})
+            back["_object_poses"] = {i: copy.deepcopy(poses.get(i)) for i in changes}
+            for i, old in changes.items():
+                if old is None:
+                    poses.pop(i, None)
+                else:
+                    poses[i] = old
+            if not poses:
+                ss.pop("object_poses", None)
+            # get_room reads persisted poses. Rebuild from the unchanged scan
+            # with the restored poses before recomputing installation verdicts.
+            room = self._door_room(p, self._load_room(pid))
         for k, v in (snap.get("_applied") or {}).items():
             if v is not None:
                 ss.setdefault(k, {})["applied"] = v
