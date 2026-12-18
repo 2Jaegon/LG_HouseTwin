@@ -10,7 +10,7 @@ import { makeViewer } from "./viewer.js";
 import { renderInstallAnswers, readInstallAnswer } from "./installanswers.js";
 import { planView } from "./plan.js";
 import { viewTurnDeg } from "./planmath.js";
-import { wallNames, wallSpan } from "./wallnames.js";
+import { wallNames, wallSpan, withZoneNames } from "./wallnames.js";
 import { fmtMm, readLength } from "./measure.js";
 import { openPlanFit, resultSentence } from "./planfit.js";
 import { openLogin } from "./account.js";
@@ -845,7 +845,8 @@ export async function technician(pid) {
   cleanup.push(() => viewer.dispose());
   let sel = null;
   const load = async () => {
-    const [p, room] = await Promise.all([api(`/api/projects/${pid}`), api(`/api/projects/${pid}/room`)]);
+    const [p, raw, zones] = await Promise.all([api(`/api/projects/${pid}`), api(`/api/projects/${pid}/room`), api(`/api/projects/${pid}/zones`).catch(() => [])]);
+    const room = withZoneNames(raw, zones); // 고객 화면 영역 창과 같은 방 번호
     document.getElementById("sub").textContent = `${p.scan.scanned_by === "customer" ? "고객 셀프 스캔" : "기사 스캔"} · 벽 ${room.walls.length} · 문·창 ${room.openings.length} · 가구 ${room.objects.length} · 3D ${p.scene.engine === "blender" ? "Blender" : "치수 박스 미리보기"}`;
     document.getElementById("open").href = `#/c/${pid}?t=${p.share_token}`;
     document.getElementById("copy").onclick = () => navigator.clipboard.writeText(p.customer_url).then(() => toast("고객 링크를 복사했습니다"));

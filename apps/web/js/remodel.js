@@ -6994,8 +6994,12 @@ export async function customer(pid) {
     if (!sku) { toast("왼쪽 목록에서 제품을 하나 골라 3D 바닥을 눌러 보세요"); return; }
     startPlace(sku);
   });
+  let tourWait = 0;
+  cleanup.push(() => clearTimeout(tourWait));
   const runTour = () => {
     if (popupOpen() || fitPending()) { tourLater = runTour; return; } // 다른 창이 떠 있거나 뜰 차례면 닫힌 뒤에
+    // 제품을 들고 놓는 중이면 다 놓은 뒤에 (맞추기 안내를 닫자마자 놓는 중인 화면 위로 1/7이 떴다)
+    if (armed || drag) { clearTimeout(tourWait); tourWait = setTimeout(runTour, 1500); return; }
     if (!project || !room) return;
     // 바닥 넓이(m²): 벽으로 닫힌 방들의 넓이 합 (도면 벽은 끝점을 이어도 다각형이 아니다)
     const area = ROOMS.rooms.reduce((s, r) => s + (r.area_m2 || 0), 0);
