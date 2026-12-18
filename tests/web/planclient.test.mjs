@@ -98,3 +98,26 @@ test("unknown SKUs never become a supposed partial plan containing no selected a
   assert.equal(r.candidates.length + r.partial.length, 0);
   assert.deepEqual(r.adjustments[0].requested_skus, ["UNKNOWN"]);
 });
+
+test("guided furniture review reports request failure without falling back to a different plan", async () => {
+  const calls = [];
+  const review = { ...req, scope: "kitchen", zone_id: "kit", furniture_review: true };
+  const api = async path => {
+    calls.push(path);
+    throw failure(405);
+  };
+  await assert.rejects(requestPlans(api, "p1", review, { product }), e => e.status === 405);
+  assert.deepEqual(calls, ["/api/projects/p1/assembly/plans"]);
+});
+
+test("guided furniture review requires a current response while allowing the missing-appliance question", async () => {
+  const review = { ...req, scope: "kitchen", zone_id: "kit", furniture_review: true };
+  const old = { candidates: [candidate("old")], partial: [] };
+  await assert.rejects(requestPlans(async () => old, "p1", review, { product }), /가구 검토 결과/);
+  await assert.rejects(requestPlans(async () => ({ ...old, furniture_search_limited: "false" }), "p1", review, { product }), /가구 검토 결과/);
+  const current = await requestPlans(async () => ({ ...old, furniture_search_limited: false }), "p1", review, { product });
+  assert.equal(current.furniture_search_limited, false);
+  const pending = { kitchen_check: { missing: [{ key: "cold" }] } };
+  const gated = await requestPlans(async () => pending, "p1", { ...review, kitchen_check: {} }, { product });
+  assert.equal(gated, pending);
+});

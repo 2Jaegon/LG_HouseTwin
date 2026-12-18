@@ -78,6 +78,14 @@ def _first(t: str, pats: dict[str, re.Pattern]) -> str | None:
     return min(hits)[1] if hits else None
 
 
+def _requested_layout_priority(text: str) -> str | None:
+    emphasis = r"우선|먼저|중요|넓게|여유|편하게|넉넉하게|넉넉히|충분히|확보"
+    return _first(text, {
+        "storage": re.compile(r"수납(?:장|공간)?\s*(?:을|은|이|는)?\s*(?:제일\s*)?(?:" + emphasis + ")"),
+        "flow": re.compile(r"(?:동선|움직임|작업\s*공간|통로)\s*(?:을|를|은|이|가|는)?\s*(?:제일\s*)?(?:" + emphasis + ")"),
+    })
+
+
 def read_patch(text: str) -> dict:
     """한 말에서 읽은 조건. 말하지 않은 것은 넣지 않는다."""
     t = (text or "").strip()
@@ -389,8 +397,14 @@ def read_area_turn(text: str, draft: dict, reader=None, *, products=()) -> dict:
         patch.update(zone_id=selected["zone_id"], zone_name=area_label(selected), zone_purpose=selected.get("purpose"))
         if purpose == "kitchen":
             patch["scope"] = "kitchen"
+    guided_layout = purpose == "kitchen" and draft.get("guided_kitchen") and draft.get("scope") != "wall"
+    if guided_layout:
+        patch.pop("priority", None)
+        patch.pop("dining_seats", None)
+        if priority := _requested_layout_priority(t):
+            patch["priority"] = priority
     if purpose == "kitchen":
-        seats = re.search(r"([1-6])\s*(?:인용?|석|명)\s*(?:이|이서)?\s*(?:식사|식탁|좌석)", t)
+        seats = None if guided_layout else re.search(r"([1-6])\s*(?:인용?|석|명)\s*(?:이|이서)?\s*(?:식사|식탁|좌석)", t)
         if seats:
             patch["dining_seats"] = int(seats[1])
         rule = read_patch(t)
@@ -402,7 +416,7 @@ def read_area_turn(text: str, draft: dict, reader=None, *, products=()) -> dict:
         if move or (style_words and not catalog_request and not needs_wall and not LAYOUT_REQUEST.search(t)):
             # A finish request only changes the draft's finish settings, even if a
             # generic "show me" or the language reader supplied preview/selection.
-            result = {k: patch[k] for k in ("zone_id", "zone_name", "zone_purpose", "scope", "dining_seats", "needs_wall") if k in patch}
+            result = {k: patch[k] for k in ("zone_id", "zone_name", "zone_purpose", "scope", "dining_seats", "needs_wall", "priority") if k in patch}
             if style_words:
                 result["finish"] = style_words
             if rule.get("preserve_finishes"):
@@ -491,7 +505,8 @@ def read_area_turn(text: str, draft: dict, reader=None, *, products=()) -> dict:
         ask = {"key": "interests", "question": "무엇을 바꾸고 싶으세요?", "choices": [{"label": a, "say": b} for a, b in names]}
     else:
         ask = None
-        for key in ("priority", "finish"):
+        questions = () if guided_layout and draft.get("furniture_review_started") else ("finish",) if guided_layout else ("priority", "finish")
+        for key in questions:
             if not _known(merged, key):
                 q, opts = QUESTIONS[key]
                 ask = {"key": key, "question": q, "choices": [{"label": a, "say": b} for a, b in opts]}

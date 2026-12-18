@@ -1,0 +1,112 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { runInNewContext } from "node:vm";
+import { flowHtml, newFlow, planRequest, plansHtml } from "../../apps/web/js/planflow.js";
+import { designPrefsHtml, designStyleHtml } from "../../apps/web/js/designdraft.js";
+import { areaDraftOf, restoreAreaDraft } from "../../apps/web/js/areadesign.js";
+
+const zone = { zone_id: "k1", purpose: "kitchen", polygon_m: [[0, 0], [5, 0], [5, 4], [0, 4]] };
+const design = (options = {}) => Object.assign(newFlow(), {
+  hauni: true, areaFirst: true, scope: "kitchen", zone, zones: [zone], pickMode: "manual",
+  skus: ["cold"], furniture_review_started: true,
+  area: { allowed: ["w1"], items: [{ id: "chair", label: "의자" }] }, ...options,
+});
+const h = {
+  nameOf: String, wallNo: String, product: sku => ({ sku }), products: () => [],
+  designPrefs: () => "", areaFinishes: () => [],
+};
+
+test("guided kitchen sends reviewed furniture selection and no dining or seating constraints", () => {
+  const req = planRequest(design({
+    clear: ["chair"], priority: "storage", walls: ["w1"], dining_mode: "island", dining_seats: 6, island_seating: 4,
+  }));
+  assert.equal(req.furniture_review, true);
+  assert.deepEqual(req.clear, ["chair"]);
+  assert.deepEqual(req.walls, ["w1"]);
+  assert.equal(req.priority, "storage");
+  assert.equal(req.dining_mode, "none");
+  assert.ok(!("dining_seats" in req) && !("dining_required" in req) && !("island_seating" in req));
+  assert.ok(!req.island_shapes.includes("dining_recess"));
+});
+
+test("guided Conditions show the 3D draft count and one preview action, without the old selectors", () => {
+  const fs = design({ clear: ["chair"], busy: true });
+  const html = flowHtml(fs, h);
+  assert.equal((html.match(/data-hd-start-preview/g) || []).length, 1);
+  assert.match(html, /data-hd-furniture-undo/);
+  assert.match(html, /치울 가구 1개/);
+  assert.match(html, /role="status">배치안을 계산하고 있어요/);
+  assert.doesNotMatch(html, /data-pf-(clear|wall-toggle|dining-mode|run)|미리보기 만들기/);
+  assert.doesNotMatch(designPrefsHtml(fs), /data-hd-priority/);
+  assert.doesNotMatch(designStyleHtml(fs, h, "", "배치 참고 사진"), /배치 참고 사진/);
+  assert.match(designStyleHtml(design({ pickMode: "none", no_appliances: true, design_profile_id: "x" }), h, "", ""), /data-hd-style-preview/);
+});
+
+test("completion announces once, draft hide is reversible, and Preview starts exactly one calculation", () => {
+  const path = new URL("../../apps/web/js/wallrun.js", import.meta.url);
+  const source = readFileSync(path, "utf8");
+  const section = name => source.slice(source.indexOf(`  const ${name} =`), source.indexOf("\n  };", source.indexOf(`  const ${name} =`)) + 5);
+  const flow = design({ furniture_review_started: false });
+  const st = { flow, hdTab: "apps" }, messages = [], hidden = [];
+  let runs = 0;
+  const env = {
+    st, closed: false, selectionChange: null, usesFurnitureReview: () => true, planReady: () => true,
+    ctx: {
+      reviewableFurniture: () => [{ id: "chair", name: "식탁 의자" }],
+      announceFurnitureReview: message => messages.push(message),
+      previewReviewFurniture: ids => hidden.push([...ids]),
+    },
+    flowOff() {}, invalidateFlow() {}, touch() {}, render: () => env.review.updateFurnitureReviewScene(),
+    flowRun: () => { ++runs; flow.busy = true; },
+  };
+  const names = ["furnitureReviewStage", "furnitureReviewActive", "updateFurnitureReviewScene",
+    "setReviewFurniture", "pickReviewFurniture", "completeAppliances", "startFurniturePreview"];
+  const stage = source.slice(source.indexOf("  let reviewOverlayKey ="), source.indexOf("  const flowRun ="));
+  env.review = runInNewContext(stage + names.slice(-2).map(section).join("\n") + `;({${names.join(",")}})`, env);
+  env.review.completeAppliances();
+  env.review.completeAppliances();
+  assert.equal(st.hdTab, "wish");
+  assert.equal(messages.length, 1);
+  assert.match(messages[0], /3D 화면에서 골라 주세요/);
+  assert.equal(runs, 0);
+  assert.equal(env.review.pickReviewFurniture("another-area"), false);
+  assert.equal(env.review.pickReviewFurniture("chair"), true);
+  assert.deepEqual(Array.from(flow.clear), ["chair"]);
+  assert.deepEqual(hidden.at(-1), ["chair"]);
+  assert.equal(env.review.pickReviewFurniture("chair"), true);
+  assert.deepEqual(Array.from(flow.clear), []);
+  assert.deepEqual(hidden.at(-1), []);
+  assert.equal(env.review.pickReviewFurniture("chair"), true);
+  env.review.startFurniturePreview();
+  env.review.startFurniturePreview();
+  assert.equal(st.hdTab, "preview");
+  assert.equal(runs, 1);
+  assert.deepEqual(Array.from(flow.clear), ["chair"]);
+  assert.deepEqual(hidden.at(-1), []);
+});
+
+test("review state and hidden furniture stay in the matching area draft", () => {
+  const fs = design({ clear: ["chair"] }), restored = newFlow();
+  assert.equal(restoreAreaDraft(restored, areaDraftOf(fs), [zone]), true);
+  assert.equal(restored.furniture_review_started, true);
+  assert.deepEqual(restored.clear, ["chair"]);
+});
+
+test("results name the moved items and require an explicit button to preview extra removals", () => {
+  const candidate = (id, furniture_changes) => ({ id, layout_ko: "일자형", apps: { fridges: [{ sku: "cold" }] }, furniture_changes });
+  const html = plansHtml(design({ plans: {
+    candidates: [candidate("move", { moves: [{ label: "식탁" }] })],
+    clear_plans: [candidate("remove", { hide: [{ label: "수납장" }] })],
+    excluded: [], partial: [], not_placed: [],
+  } }), h);
+  assert.match(html, /식탁 이동/);
+  assert.match(html, /수납장을 치우면 선택한 가전 1대를 모두 넣을 수 있어요/);
+  assert.match(html, /data-pf-review-clear="remove"/);
+  assert.doesNotMatch(html, /data-pf-card="remove"/);
+  const fallback = plansHtml(design({ plans: {
+    candidates: [], clear_plans: [candidate("remove", { hide: [{ label: "수납장" }] })],
+    excluded: [{ layout_ko: "일자형", why: "가구에 걸려요" }], partial: [], not_placed: [], furniture_search_limited: true,
+  } }), h);
+  assert.match(fallback, /가구를 치우면 가능한 안 1개.*data-pf-review-clear="remove".*탐색 한도에 도달했어요.*가구에 걸려요/s);
+});

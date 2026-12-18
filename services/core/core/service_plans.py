@@ -262,7 +262,7 @@ class PlanMixin:
     @staticmethod
     def _keep_existing_runs(spec):
         return (spec.get("scope") == "kitchen" and bool(spec.get("zone_id"))
-                and (spec.get("reuse_ids") is not None or spec.get("appliance_first")))
+                and (spec.get("reuse_ids") is not None or spec.get("appliance_first") or spec.get("furniture_review")))
 
     def _candidate_assessment(self,room,q,spec,res,*,placements=None):
         from collections import Counter
@@ -631,9 +631,16 @@ class PlanMixin:
         from .kitchen_area import wall_spans
 
         q = copy.deepcopy(project)
-        if not self._clear_planned_zone(q, template["zone_id"], keep_apps=template.get("reuse_ids") is not None):
+        if (not template.get("furniture_review")
+                and not self._clear_planned_zone(q, template["zone_id"], keep_apps=template.get("reuse_ids") is not None)):
             return
-        self._hidden(q).extend(template.get("clear_objects") or [])
+        if template.get("furniture_review"):
+            from .service_furniture_review import apply_review
+            room, invalid = apply_review(self, room, q, template)
+            if invalid:
+                return
+        else:
+            self._hidden(q).extend(template.get("clear_objects") or [])
         occupied = {r["wall_id"] for r in self._runs(q)}
         walls = [wid for wid in walls if wid not in occupied]
         fixed = self._fixed_points(room, q, template, [], {})
@@ -775,6 +782,21 @@ class PlanMixin:
             unique = list({(tuple(d["walls"]), d["reason"]): d for d in problems}.values())
             return [], [], unique, limited
 
+        normal, alternatives = [], []
+        for minimum in results.values():
+            best = minimum
+            if dining not in (None, "none"):
+                got, _ = try_candidate({**minimum["spec"], "dining_mode": dining})
+                if got:
+                    best = got
+            omitted_dining = dining not in (None, "none") and best["spec"].get("dining_mode") == "none"
+            output = alternatives if omitted_dining and dining_required else normal
+            best = self._optional_plan_storage(minimum, best, try_candidate)
+            output.append((best, omitted_dining))
+        return normal, alternatives, problems, limited
+
+    def _optional_plan_storage(self, minimum, best, try_candidate):
+        """Fill surplus space without moving the essential appliances and worktop."""
         def storage_variants(got):
             for wid, plan in got["res"]["plans"]:
                 lo, hi = plan["span"]
@@ -793,31 +815,21 @@ class PlanMixin:
                            for x in self._candidate_placements(got["q"], got["spec"]) if not x.get("cab"))
             return modules, units
 
-        normal, alternatives = [], []
-        for minimum in results.values():
-            best = minimum
-            essentials = geometry(minimum)
-            if dining not in (None, "none"):
-                got, _ = try_candidate({**minimum["spec"], "dining_mode": dining})
-                if got:
-                    best = got
-            omitted_dining = dining not in (None, "none") and best["spec"].get("dining_mode") == "none"
-            output = alternatives if omitted_dining and dining_required else normal
-            # Consume one wall's remaining space at a time. The autofill anchor
-            # keeps the appliances fixed and this checks every addition again.
-            complete = set()
-            for wid, settings in storage_variants(minimum):
-                if wid in complete:
-                    continue
-                spec = copy.deepcopy(best["spec"])
-                spec.pop("dining_hint_id", None)
-                next(w for w in spec["walls"] if w["wall_id"] == wid).update(settings)
-                got, _ = try_candidate(spec)
-                if got and geometry(got) == essentials:
-                    best = got
-                    complete.add(wid)
-            output.append((best, omitted_dining))
-        return normal, alternatives, problems, limited
+        essentials = geometry(minimum)
+        # Consume one wall's remaining space at a time. The autofill anchor
+        # keeps the appliances fixed and this checks every addition again.
+        complete = set()
+        for wid, settings in storage_variants(minimum):
+            if wid in complete:
+                continue
+            spec = copy.deepcopy(best["spec"])
+            spec.pop("dining_hint_id", None)
+            next(w for w in spec["walls"] if w["wall_id"] == wid).update(settings)
+            got, _ = try_candidate(spec)
+            if got and geometry(got) == essentials:
+                best = got
+                complete.add(wid)
+        return best
 
     def assembly_plans(self, *args, **kwargs) -> dict:
         token = _ZONES_MEMO.set({})  # 이 요청이 끝날 때까지만 영역을 한 번 읽어 쓴다
@@ -833,7 +845,7 @@ class PlanMixin:
                        reference_id=None,reference_analysis=None,island_shapes=None,dining_mode=None,dining_seats=None,
                        display_tall=None,hood_style=None,reuse_ids=None,construction=None,priority=None,
                        kitchen_confirmation=None,dining_required=None,photo_mode=None,preserve_finishes=None,
-                       area_finishes=None,design_profile_id=None) -> dict:
+                       area_finishes=None,design_profile_id=None,furniture_review=False,keep_objects=None) -> dict:
         """walls_pick: 주방 전체에서 쓸 벽 (없으면 자동). clear: 숨기고 계산할 스캔 가구 (service_area).
         reuse_ids: 장에 넣어도 되는 이미 놓은 가전 (하우니와 설계하기의 '설계 안에서 이동 허용'). None이면 같은 모델을 자동으로 다시 쓴다.
         construction: 공사 범위 keep|furniture|utilities. 설비를 그대로 쓰면 공사가 필요한 안은 work_plans로 빼고, keep이면 기존 장을 바꾸는 안도 앞에 두지 않는다.
@@ -844,6 +856,20 @@ class PlanMixin:
         from recommender import style_ref
         from recommender.kitchen_composition import from_reference
         selected = self._selected_kitchen_zone(p0,zone_id) if scope == "kitchen" else None
+        if furniture_review and not selected:
+            raise Invalid("가구를 검토할 주방 영역을 선택해 주세요")
+        review = {}
+        if furniture_review:
+            from .service_furniture_review import review_items
+            keep_objects = list(dict.fromkeys(keep_objects or []))
+            clear = list(dict.fromkeys(clear or []))
+            eligible = review_items(self, room, p0, selected["polygon_m"], keep_objects)
+            if set(clear).difference(eligible):
+                raise Invalid("현재 영역에서 치울 수 있는 일반 가구를 다시 선택해 주세요")
+            review = {"furniture_review": True, "keep_objects": keep_objects}
+            dining_mode, dining_seats, dining_required, island_seating = "none", None, False, 0
+            if island_shapes is not None:
+                island_shapes = [shape for shape in island_shapes if shape != "dining_recess"]
         check = None
         if selected and kitchen_confirmation is not None:
             check, live_move = kitchen_check(pid, selected, room, p0["scene_state"], kitchen_confirmation, self._cat, clear)
@@ -851,6 +877,8 @@ class PlanMixin:
                 return {"kitchen_check": check}
             skus = [*kitchen_confirmation["new_skus"], *(p["sku"] for p in live_move)]
             reuse_ids = [p["placement_id"] for p in live_move]
+        if furniture_review and reuse_ids is None:
+            reuse_ids = []  # 현재 자리에 있는 동일 SKU도 이동에 동의한 경우에만 사용한다.
         photo = None
         photo_options = {}
         if photo_mode:
@@ -890,7 +918,8 @@ class PlanMixin:
             if scope != "wall" or not all(math.isfinite(x) for x in wall_range_mm) or not 0 <= wall_range_mm[0] < wall_range_mm[1] <= lengths[wall_id]+.1:
                 raise Invalid("사용할 벽 구간을 실제 벽 길이 안에서 선택해 주세요")
         clear = list(dict.fromkeys(clear or []))
-        self._area_check_clear(room, clear)
+        if not furniture_review:
+            self._area_check_clear(room, clear)
         apps, not_placed = self._plan_apps(skus)
         if scope == "space":
             from .plan_eligibility import plan_eligible
@@ -951,8 +980,10 @@ class PlanMixin:
                 spec["zone_id"]=selected["zone_id"]
             if wall_range_mm is not None:
                 spec["wall_range_mm"]=list(wall_range_mm)
-        for spec in specs if clear else []:
-            spec["clear_objects"] = list(clear)
+        for spec in specs:
+            spec.update(review)
+            if clear:
+                spec["clear_objects"] = list(clear)
         area = self._kitchen_area(p0,zone_id) if scope == "kitchen" else []
         if scope == "space":
             area = [selected["polygon_m"]]
@@ -971,10 +1002,10 @@ class PlanMixin:
         # 아일랜드 변형만으로 한도를 다 쓰기 전에 전체 조합 재시도와 부분안 몫을 남긴다.
         trial_limit = MAX_PLAN_ATTEMPTS
         appliance_first = bool(selected and scope == "kitchen" and walls and not not_placed
-                               and (kitchen_confirmation is not None or dining_required is not None or photo is not None))
+                               and (furniture_review or kitchen_confirmation is not None or dining_required is not None or photo is not None))
         reserve = min(8, MAX_PLAN_ATTEMPTS // 12) if selected else 0
         recovery_budget = reserve if dining_mode != "island" else 0
-        partial_budget = reserve if len(self._app_skus(apps)) > 1 and not apps.get("extra") else 0
+        partial_budget = reserve if not furniture_review and len(self._app_skus(apps)) > 1 and not apps.get("extra") else 0
         recovered = False
         if photo_mode == "layout":
             # Spend the search budget on the observed shape as well as the ordinary wall options.
@@ -1039,7 +1070,7 @@ class PlanMixin:
         if not full and appliance_first:
             template = {"scope": "kitchen", "zone_id": selected["zone_id"], "area": area,
                         "requested_skus": list(skus), "conditions_revision": revision, "dining_mode": "none",
-                        "dining_seats": seats, "clear_objects": clear, **photo_options}
+                        "dining_seats": seats, "clear_objects": clear, **photo_options, **review}
             if reuse_ids is not None:
                 template["reuse_ids"] = list(reuse_ids)
             trial_limit = MAX_PLAN_ATTEMPTS
@@ -1068,7 +1099,49 @@ class PlanMixin:
             work.extend(new_work)
             blocked += new_blocked
         cleared = []
-        if scope == "kitchen":  # 스캔 가구를 치우면 되는 안 (기본 안이 서로 다른 형태 3개가 안 될 때만)
+        furniture_limited = False
+        if furniture_review and not full and appliance_first:
+            from .service_furniture_review import review_items, review_search
+            def try_review(spec):
+                nonlocal attempts
+                attempts += 1
+                return self._plan_try(room, p0, spec, apps)
+
+            moving, hiding, furniture_limited = review_search(self, room, p0, template, apps, walls, failed, try_review)
+            if moving or hiding:
+                by_id = review_items(self, room, p0, area[0], keep_objects)
+                got = moving or hiding
+                storage_limit = attempts + APPLIANCE_FIRST_BUDGET // 2
+
+                def try_storage(spec):
+                    if attempts >= storage_limit:
+                        return None, None
+                    return try_review(spec)
+
+                if got["spec"].get("appliance_first"):
+                    got = self._optional_plan_storage(got, got, try_storage)
+                candidate = self._plan_cand(room, got, apps, [], existing, wall_id)
+                moves = [{"object_id": m["object_id"], "label": by_id[m["object_id"]]["label"],
+                          "center_xz": m["center_xz"], "yaw_rad": (by_id[m["object_id"]]["source"]["yaw_rad"]
+                              if by_id[m["object_id"]]["placement"] else by_id[m["object_id"]]["source"].yaw_rad),
+                          "distance_m": round(math.dist(by_id[m["object_id"]]["body"]["xz"], m["center_xz"]), 3)}
+                         for m in got["spec"].get("furniture_moves", [])]
+                hide = [{"object_id": i, "label": by_id[i]["label"]} for i in got["spec"].get("furniture_hide", [])]
+                candidate["furniture_changes"] = {"moves": moves, "hide": hide}
+                if hide:
+                    candidate["clears"] = [{"id": i["object_id"], "label": i["label"]} for i in hide]
+                changed = moves or hide
+                what = self._count_ko([item["label"] for item in changed])
+                action = "옮기면" if moves else "치우면"
+                candidate["notes"].insert(0, f"{what}{self._eul(what)} {action} 선택한 가전 {len(skus)}대를 모두 넣을 수 있어요")
+                viable, _, other_work, other_blocked = self._plan_home(room, p0, [candidate], [], why, construction)
+                if moves:
+                    full.extend(viable)
+                else:
+                    cleared.extend(viable)
+                work.extend(other_work)
+                blocked += other_blocked
+        if scope == "kitchen" and not furniture_review:  # 스캔 가구를 치우면 되는 안 (기본 안이 서로 다른 형태 3개가 안 될 때만)
             have = {c["layout"] for c in full}
             names = {o.object_id: OBJECT_KO.get(o.category, o.category) for o in room.objects}
             for got, need in self._clear_plans(room, p0, [sp for sp, _ in failed], apps, clear, have, try_plan):
@@ -1080,7 +1153,7 @@ class PlanMixin:
             cleared, _, _, blocked_clear = self._plan_home(room, p0, cleared, [], why, "utilities")
             blocked += blocked_clear
         # 전체 배치가 가능한데도 모든 제품 제외 조합을 계산하지 않는다.
-        if not full and not dining_alternatives and not apps.get("extra"):
+        if not furniture_review and not full and not dining_alternatives and not apps.get("extra"):
             trial_limit = MAX_PLAN_ATTEMPTS
             for spec, err in failed:
                 if attempts >= MAX_PLAN_ATTEMPTS:
@@ -1114,7 +1187,7 @@ class PlanMixin:
                 f"고른 가전({names})을 이 {'벽' if scope == 'wall' else '주방'}에 한꺼번에 놓을 자리가 없어요")
             note = (lead
                     + (f". {first}" if first else "") + ". 벽·범위·가전 선택을 바꿔 보세요"
-                    + (". 스캔한 가구를 치우면 되는 안은 아래에 따로 있어요" if cleared else "")
+                    + (". 가구를 치우면 되는 안은 아래에 따로 있어요" if cleared else "")
                     + (". 일부만 넣은 안은 아래에 따로 있어요" if part else ""))
         elif len(chosen) < 3:
             note = "이 공간에서 서로 다른 배치안은 이것뿐이에요. 억지로 더 만들지 않았어요"
@@ -1155,7 +1228,8 @@ class PlanMixin:
                 "not_placed": not_placed, "candidates": [self._plan_out(c) for c in chosen], "top_count": top_count,
                 "conditions": {"construction": construction, "priority": priority}, "conflicts": conflicts,
                 "partial": [{**self._plan_out(c),"can_preview":False,"can_apply":False} for c in part], "tried": base_tried, "note": note,
-                "attempts": attempts, "search_limited": appliance_limited or base_tried < len(specs) or attempts >= MAX_PLAN_ATTEMPTS,
+                "attempts": attempts, "search_limited": furniture_limited or appliance_limited or base_tried < len(specs) or attempts >= MAX_PLAN_ATTEMPTS,
+                **({"furniture_search_limited": furniture_limited} if furniture_review else {}),
                 "appliance_search_limited": appliance_limited,
                 "appliance_problems": appliance_problems[:12] if not chosen else [],
                 "dining_alternatives": [{**self._plan_out(c), "can_apply": False} for c in dining_alternatives],
@@ -1358,6 +1432,7 @@ class PlanMixin:
                 "spec": c["spec"], "apps": c["apps"], "score": c["score"], "checks": checks, "island": c["island"],
                 "unplaced": c["unplaced"], "replaces": c["replaces"], "notes": c["notes"], "clears": c.get("clears", []),
                 "furniture":c.get("furniture",[]),"composition":c.get("composition",[]),
+                **({"furniture_changes": c["furniture_changes"]} if c.get("furniture_changes") else {}),
                 "reference":reference,"reference_result":copy.deepcopy(c.get("reference_result") or {}),
                 "assessment":c.get("assessment"),"can_preview":True,"can_apply":not bool(c["unplaced"]),
                 "pick": c.get("pick"), "facts": facts, "advice": plan_select.advice(facts), "changes": self._plan_changes(c),

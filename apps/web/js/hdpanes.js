@@ -4,7 +4,7 @@ import { paneTabs, wirePaneTabs } from "./panetabs.js";
 
 export const HD_TABS = [["space", "공간"], ["apps", "가전"], ["wish", "설계 조건"], ["preview", "미리보기", "미리보기는 집을 바꾸지 않아요"]];
 const BY_SECTION = { location: "space", scope: "space", appliances: "apps", "model-picker": "apps", site: "wish", preferences: "wish",
-  reference: "wish", wishes: "wish", "design-style": "wish", "design-profiles": "wish", "area-finishes": "wish", interests: "wish", results: "preview" };
+  reference: "wish", wishes: "wish", "design-style": "wish", "furniture-review": "wish", "design-profiles": "wish", "area-finishes": "wish", interests: "wish", results: "preview" };
 
 /** 칸 하나가 들어갈 탭. c: {section, preview, browse}, prev: 바로 앞 칸의 탭 */
 export const hdPaneOf = (c, prev = "space") => BY_SECTION[c.section] || (c.preview ? "preview" : c.browse ? "apps" : prev);
@@ -18,16 +18,19 @@ export const isTip = (t) => t.length >= 18 && !t.includes("…") && !/\S면 /.te
 const tipTo = (host, t) => { if (host) host.title = host.title ? `${host.title} ${t}` : t; };
 
 /** st.hdTab: 고른 탭, st.hdZone: 탭을 고를 때 공간. 공간이 바뀌면 다음 단계 탭으로 간다 */
-export function hauniPanes(mount, st) {
+export function hauniPanes(mount, st, onChange) {
   const pfl = mount.querySelector(".pfl");
   if (!pfl) return;
   const zone = st.flow?.zone?.zone_id || null;
   if (zone !== st.hdZone) { st.hdZone = zone; st.hdTab = null; }
+  const footer = pfl.querySelector(':scope > [data-panel-section="furniture-review"]');
+  if (footer) pfl.after(footer);
   let prev = "space";
   const kids = [...pfl.children].map((el) => {
     const k = hdPaneOf({ section: el.dataset?.panelSection, preview: !!el.querySelector?.("[data-hd-area-apply]") || el.getAttribute?.("role") === "status", browse: !!el.querySelector?.("[data-hd-browse]") }, prev);
     prev = k; return [el, k];
   });
+  if (footer) kids.push([footer, "wish"]);
   const present = HD_TABS.map(([k]) => k).filter((k) => kids.some(([, x]) => x === k));
   if (present.length < 2) return;
   const cur = hdPick(present, st.hdTab, !!zone);
@@ -42,5 +45,6 @@ export function hauniPanes(mount, st) {
     tipTo(head || p.parentElement, t);
     p.remove();
   });
-  wirePaneTabs(mount, (k) => (st.hdTab = k));
+  st.hdTab = cur;
+  wirePaneTabs(mount, (k) => { st.hdTab = k; onChange?.(k); });
 }

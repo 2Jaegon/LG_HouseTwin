@@ -64,7 +64,12 @@ test('하우니 판을 그릴 때 탭을 붙이고, 칸으로 보내는 곳은 �
   const wallrun = read('../../apps/web/js/wallrun.js');
   const remodel = read('../../apps/web/js/remodel.js');
   assert.match(wallrun, /import \{ hauniPanes \} from "\.\/hdpanes\.js"/);
-  assert.match(wallrun, /if \(st\.flow\?\.hauni\) hauniPanes\(mount, st\)/);
+  const panes = read('../../apps/web/js/hdpanes.js');
+  const styles = read('../../apps/web/redesign.css');
+  assert.match(panes, /pfl\.after\(footer\)/);
+  assert.match(panes, /kids\.push\(\[footer, "wish"\]\)/);
+  assert.match(styles, /run-ed:not\(\.folded\) > \[data-panel-section="furniture-review"\] \{\s*position: sticky; bottom: 0/);
+  assert.match(wallrun, /if \(st\.flow\?\.hauni\) hauniPanes\(mount, st, tab=>\{/);
   assert.match(wallrun, /revealPane\(mount\.querySelector\('\[data-panel-section="appliances"\]'\)\)/);
   assert.match(remodel, /revealPane\(detail\)/);
 });

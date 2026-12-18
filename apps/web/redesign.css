@@ -246,6 +246,13 @@
 .studio.hd-on .run-ed .pfl { overflow: visible; flex: none; min-height: auto; padding: 0 0 24px; }
 .studio.hd-on .run-ed .pfl-step { padding-top: 16px; }
 .studio.hd-on .run-ed .pfl-step + .pfl-step { border-top: 1px solid var(--line-soft); margin-top: 16px; }
+.studio.hd-on .run-ed:not(.folded) > [data-panel-section="furniture-review"] {
+  position: sticky; bottom: 0; z-index: 1; margin: 0;
+  padding: 8px 16px 12px; background: var(--sheet); border-top: 1px solid var(--line-soft);
+}
+.studio.hd-on .run-ed > [data-panel-section="furniture-review"] .re-acts {
+  align-items: center; justify-content: space-between;
+}
 .studio.hd-on .run-ed .pfl-step h4 { margin: 0 0 8px; font-size: 15px; font-weight: 700; }
 .studio.hd-on .run-ed :is(p, li, dd, small, label, button) { word-break: keep-all; }
 
