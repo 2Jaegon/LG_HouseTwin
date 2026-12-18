@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import * as area from '../../apps/web/js/areadesign.js';
+import {guidedKitchen} from '../../apps/web/js/hauniguided.js';
 import * as picker from '../../apps/web/js/palettepicker.js';
 import {newFlow,planRequest,samePlanRequest,flowHtml} from '../../apps/web/js/planflow.js';
-import {applyPatch,draftOf,restoreDraft,designPrefsHtml,touch} from '../../apps/web/js/designdraft.js';
+import {applyPatch,draftOf,restoreDraft,designPrefsHtml,designStyleHtml,touch} from '../../apps/web/js/designdraft.js';
 
 const kitchen={zone_id:'k',name:'주방',purpose:'kitchen',polygon_m:[[0,0],[6,0],[6,5],[0,5]]};
 const other={...kitchen,zone_id:'k2',name:'다른 주방'};
@@ -14,7 +15,7 @@ const profile={profile_id:'dp_white_wood',label:'화이트와 우드',groups:{lo
 const make=()=>{const s=Object.assign(newFlow(),{hauni:true,areaFirst:true});area.selectDesignZone(s,kitchen);s.finish=['화이트','우드'];return s;};
 const source=fs.readFileSync(new URL('../../apps/web/js/wallrun.js',import.meta.url),'utf8');
 function actual(name,env){const a=source.indexOf(`  const ${name}=`);assert.ok(a>=0,`${name} runtime handler exists`);const line=source.indexOf('\n',a),b=source.slice(a,line).trim().endsWith(';')?line:source.indexOf('\n  };',a)+5;return vm.runInNewContext(`(()=>{${source.slice(a,b)};return ${name};})()`,env);}
-function env(){const calls=[],e={st:{flow:make(),writing:false,busy:false},closed:false,ctx:{pid:'p',api:async(path,opts)=>{calls.push({path,body:JSON.parse(opts.body)});return {zone_id:'k',profiles:[profile]};},saved:r=>calls.push({saved:r}),applied:()=>calls.push({undo:true}),version:()=>7,assembly:()=>({runs:[{}]}),toast(){}},render(){},flowOff(){},showPreview:ss=>calls.push({draw:ss}),touch(){},designProfileRequest:area.designProfileRequest,designProfileKey:area.designProfileKey,chooseDesignProfile:area.chooseDesignProfile,designRegionToken:area.designRegionToken, calls};return e;}
+function env(){const calls=[],e={st:{flow:make(),writing:false,busy:false},closed:false,ctx:{pid:'p',api:async(path,opts)=>{calls.push({path,body:JSON.parse(opts.body)});return {zone_id:'k',profiles:[profile]};},saved:r=>calls.push({saved:r}),applied:()=>calls.push({undo:true}),version:()=>7,assembly:()=>({runs:[{}]}),toast(){}},render(){},flowOff(){},showPreview:ss=>calls.push({draw:ss}),touch(){},designProfileRequest:area.designProfileRequest,designProfileKey:area.designProfileKey,chooseDesignProfile:area.chooseDesignProfile,designRegionToken:area.designRegionToken,guidedKitchen, calls};return e;}
 
 test('groups-only 프로필은 별도 카드로 표시하고 0/1/3개를 억지로 채우지 않는다',()=>{
  for(const n of [0,1,3]){const profiles=Array.from({length:n},(_,i)=>({...profile,profile_id:`dp_${i}`}));const html=picker.profileCardsHtml(profiles,'dp_0',{panel:[{id:'white',label:'화이트',hex:'#ffffff'},{id:'oak',label:'오크',hex:'#ab8960'}]});assert.equal((html.match(/data-design-profile=/g)||[]).length,n);assert.equal((html.match(/data-pal=/g)||[]).length,0);if(n)assert.match(html,/--sw:#ab8960/);}
@@ -26,7 +27,7 @@ test('프로필 카드는 사진·출처를 읽거나 노출하지 않고 미준
 });
 test('프로필 선택은 원본 대신 초안만 바꾸고 같은 배치안은 유지하며 재검수를 요구한다',()=>{
  const s=make(),plans={candidates:[{candidate_id:'layout1'}]};s.plans=plans;s.previewId='layout1';s.designProfiles=[profile];
- assert.equal(area.chooseDesignProfile(s,profile.profile_id),true);assert.equal(s.design_profile_id,profile.profile_id);assert.equal(s.previewId,null);assert.equal(s.plans,plans);assert.match(s.designProfileNote,/다시|미리/);
+ assert.equal(area.chooseDesignProfile(s,profile.profile_id),true);assert.equal(s.design_profile_id,profile.profile_id);assert.equal(s.previewId,null);assert.equal(s.plans,plans);assert.equal(s.areaPreview,null);
  assert.equal(area.chooseDesignProfile(s,'missing'),false);assert.equal(s.design_profile_id,profile.profile_id);
 });
 test('영역별 프로필 선택과 이름은 저장·복원되며 거실로 넘겨지지 않는다',()=>{
@@ -59,15 +60,29 @@ test('같은 영역의 이전 flow 객체에서 온 응답도 새 초안에 반�
 test('프로필 목록 오류는 저장된 선택을 지우거나 다른 프로필로 바꾸지 않는다',async()=>{
  const e=env();e.st.flow.design_profile_id='dp_saved';e.ctx.api=async()=>{throw Error('잠시 후 다시 시도');};await actual('loadDesignProfiles',e)();assert.equal(e.st.flow.design_profile_id,'dp_saved');assert.match(e.st.flow.designProfilesError,/다시/);assert.equal(e.calls.length,0);
 });
-test('명시적 프로필 적용은 영역·최신 버전을 보내고 한 번의 기존 undo 기록만 만든다',async()=>{
- const e=env();e.st.flow.design_profile_id=profile.profile_id;e.st.flow.status='다시 미리 봐 주세요';const seq=e.st.flow.requestSeq;e.ctx.api=async(path,opts)=>{e.calls.push({path,body:JSON.parse(opts.body)});return {version:8,scene_state:{kitchen_assembly:{zone_id:'k',design_profile_id:profile.profile_id}}};};await actual('applyDesignProfile',e)();assert.deepEqual(e.calls[0].body,{profile_id:profile.profile_id,zone_id:'k',expected_version:7});assert.equal(e.calls[0].path,'/api/projects/p/assembly/palette');assert.equal(e.calls.filter(c=>c.undo).length,1);assert.equal(e.calls.filter(c=>c.saved).length,1);assert.equal(e.calls.filter(c=>c.draw).length,1);assert.equal(e.st.writing,false);assert.equal(e.st.flow.status,null);assert.ok(e.st.flow.requestSeq>seq);
+test('장 마감과 직접 고른 바닥을 같은 미리보기 요청에 담는다',async()=>{
+ const e=env(),s=e.st.flow;s.design_profile_id=profile.profile_id;s.selected_finishes={floor:{id:'floor',tone:'#EEEEEE'}};
+ e.areaRequest=actual('areaRequest',e); e.ctx.api=async(path,opts)=>{e.calls.push({path,body:JSON.parse(opts.body)});return {ok:true,scene_state:{}};};
+ await actual('previewArea',e)('finishes');
+ assert.deepEqual(e.calls[0].body,{zone_id:'k',action:'finishes',design_profile_id:profile.profile_id,finishes:s.selected_finishes});
+ assert.equal(e.calls[0].path,'/api/projects/p/design/area/preview');
+ assert.equal(e.calls.filter(c=>c.saved||c.undo).length,0);
 });
-test('저장 중 중복 적용은 막고 설치조건 실패에는 원본과 undo를 변경하지 않는다',async()=>{
- const e=env();e.st.flow.design_profile_id=profile.profile_id;const apply=actual('applyDesignProfile',e);e.st.writing=true;await apply();assert.equal(e.calls.length,0);e.st.writing=false;e.ctx.api=async()=>{throw Error('아일랜드가 필요해요');};await apply();assert.equal(e.calls.length,0);assert.match(e.st.flow.designProfileError,/아일랜드/);assert.equal(e.st.flow.design_profile_id,profile.profile_id);assert.equal(e.st.writing,false);
+test('미리보기 승인 뒤 한 번만 저장하고 기존 Undo에 함께 기록한다',async()=>{
+ const e=env(),s=e.st.flow;s.design_profile_id=profile.profile_id;
+ s.areaPreview={fingerprint:'FP'};s.areaRequest={zone_id:'k',action:'finishes',design_profile_id:profile.profile_id};
+ const apply=actual('applyArea',e);e.close=()=>{throw Error('색·마감 탭을 닫으면 안 됩니다');};
+ e.st.writing=true;await apply();assert.equal(e.calls.length,0);
+ e.st.writing=false;e.ctx.api=async(path,opts)=>{e.calls.push({path,body:JSON.parse(opts.body)});return {ok:true,scene_state:{}};};
+ await apply();await apply();
+ assert.deepEqual(e.calls[0].body,{...s.areaRequest,expected_fingerprint:'FP'});
+ assert.equal(e.calls[0].path,'/api/projects/p/design/area/apply');
+ assert.equal(e.calls.filter(c=>c.undo).length,1);assert.equal(e.calls.filter(c=>c.saved).length,1);
+ assert.equal(e.st.hdTab,'wish');assert.equal(e.st.writing,false);
 });
 test('가전 없이 꾸미는 주방도 채팅과 같은 finish 칩·프로필 카드를 제공한다',()=>{
- const s=make();s.no_appliances=true;const html=flowHtml(s,{areaFinishes:()=>[],designApps:()=>'',designPrefs:()=>designPrefsHtml(s)+'<section data-panel-section="design-profiles">PROFILE</section>'});
- assert.match(html,/data-hd-finish/);assert.match(html,/design-profiles/);assert.doesNotMatch(html,/data-hd-construction|data-pf-run/);
+ const s=make();s.no_appliances=true;const html=flowHtml(s,{areaFinishes:()=>[],designApps:()=>'',designPrefs:()=>designPrefsHtml(s),designStyle:ref=>designStyleHtml(s,{},'<div data-hd-style-profiles>PROFILE</div>',ref)});
+ assert.match(html,/data-hd-finish/);assert.match(html,/data-hd-style-profiles/);assert.doesNotMatch(html,/data-hd-construction|data-pf-run/);
 });
 test('열린 하우니 패널의 되돌리기는 기존 전역 assembly undo를 한 번 호출한다',async()=>{
  const e=env();let calls=0;e.ctx.assemblyTravel=async redo=>{assert.equal(redo,false);calls++;return true;};
@@ -94,19 +109,31 @@ test('영역별 서버 프로필 복원은 전역 마지막 프로필보다 현�
  const assembly={zone_id:'legacy-zone',design_profile_zone_id:'other',design_profile_id:'dp_other',design_profiles_by_zone:{k:profile.profile_id}};
  assert.equal(area.designProfileForZone(assembly,'k'),profile.profile_id);assert.equal(area.designProfileForZone(assembly,'other'),'dp_other');assert.equal(area.designProfileForZone(assembly,'legacy-zone'),null);assert.equal(area.designProfileForZone(assembly,null),null);
 });
-test('현재 장이 없는 추천도 확인 필요 안내를 보여 주되 프로필을 자동 적용하지 않는다',async()=>{
- const e=env();e.ctx.api=async()=>({zone_id:'k',scope_status:'check',profiles:[profile],notes:['아직 장이 없어요. 배치안에서 확인해 주세요']});await actual('loadDesignProfiles',e)();e.esc=s=>String(s).replace(/</g,'&lt;');e.profileCardsHtml=picker.profileCardsHtml;const html=actual('designProfilesHtml',e)(e.st.flow);assert.match(html,/아직 장이 없어요/);assert.equal(e.st.flow.design_profile_id,null);assert.equal(e.calls.length,0);e.st.flow.design_profile_id=profile.profile_id;assert.doesNotMatch(actual('designProfilesHtml',e)(e.st.flow),/data-hd-profile-apply/);await actual('applyDesignProfile',e)();assert.equal(e.calls.length,0);
- e.st.flow.designProfilesScopeStatus='checked';assert.match(actual('designProfilesHtml',e)(e.st.flow),/data-hd-profile-apply/);
+test('현재 장이 없으면 새 배치를 강제하지 않고 준비된 후보에서만 마감을 미리 본다',()=>{
+ const e=env(),s=e.st.flow;s.designProfilesScopeStatus='check';s.design_profile_id=profile.profile_id;
+ e.previewArea=()=>{throw Error('놓인 장이 없는 경우 기존 장 미리보기 요청은 보낼 수 없어요');};
+ e.flowPreview=id=>e.calls.push(id);
+ const preview=actual('previewStyle',e);
+ preview();assert.equal(e.calls.length,0);assert.match(s.designProfileNote,/먼저 배치안/);
+ s.plans={candidates:[{id:'first'},{id:'selected'}]};s.finishPlanId='selected';
+ preview();assert.deepEqual(e.calls,['selected']);
 });
-test('API가 기존 scene_state와 함께 내부 적용 실패를 돌려줘도 저장·undo를 기록하지 않는다',async()=>{
- const e=env();e.st.flow.design_profile_id=profile.profile_id;e.ctx.api=async()=>({scene_state:{old:true},assembly_result:{ok:false,notes:['장과 통로를 다시 확인해 주세요']}});await actual('applyDesignProfile',e)();assert.equal(e.calls.length,0);assert.match(e.st.flow.designProfileError,/통로/);assert.equal(e.st.flow.design_profile_id,profile.profile_id);
+test('프로필 카드를 선택하면 선택한 부위를 스타일 영역에 보여 주고 원본은 저장하지 않는다',()=>{
+ const e=env(),s=e.st.flow;s.designProfiles=[profile];e.touch=touch;e.esc=String;
+ e.profileCardsHtml=picker.profileCardsHtml;e.profilePartsHtml=picker.profilePartsHtml;
+ e.ctx.finishes={panel:[{id:'white',label:'무광 화이트'},{id:'oak',label:'라이트 오크'}]};
+ e.render=()=>{};
+ actual('selectDesignProfile',e)(profile.profile_id);
+ const panel=actual('designProfilesHtml',e)(s);
+ assert.match(panel,/장 문짝 · 무광 화이트 · 라이트 오크/);
+ assert.match(panel,/상판 · 현재 마감/);
+ const currentGroups=picker.profilePartsHtml(profile,e.ctx.finishes,[],['lower']);
+ assert.match(currentGroups,/장 문짝 · 무광 화이트/);
+ assert.doesNotMatch(currentGroups,/라이트 오크/);
+ assert.match(panel,/data-design-profile="dp_white_wood" aria-pressed="true"/);
+ assert.equal(draftOf(s).regions.k.design_profile_id,profile.profile_id);
+ assert.equal(e.calls.length,0);
 });
-
-
-test('selecting a profile can render and save the active appliance flow without treating guidance as SKU statuses',()=>{const e=env();e.st.flow.designProfiles=[profile];e.touch=touch;e.esc=s=>String(s);e.profileCardsHtml=picker.profileCardsHtml;let rendered='',saved;e.render=()=>{rendered=flowHtml(e.st.flow,{nameOf:s=>s,products:()=>[],designApps:()=>'',designPrefs:()=>actual('designProfilesHtml',e)(e.st.flow)});saved=draftOf(e.st.flow);};assert.doesNotThrow(()=>actual('selectDesignProfile',e)(profile.profile_id));assert.match(rendered,/data-design-profile="dp_white_wood" aria-pressed="true"/);assert.equal(saved.regions.k.design_profile_id,profile.profile_id);assert.equal(e.st.flow.status,null);assert.match(e.st.flow.designProfileNote,/다시|미리/);});
-
-
-
 test('채팅의 마감 전용 요청은 배치안을 다시 실행하지 않고 구성 탭을 연다',()=>{
  const s=make(), plans=s.plans={candidates:[{id:'old'}]};s.skus=['FRIDGE'];
  const r=applyPatch(s,{finish:['모던'],finish_only:true,preview:true},s.draftRev);

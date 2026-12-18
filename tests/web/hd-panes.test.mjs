@@ -18,6 +18,7 @@ test('단계 칸마다 들어갈 탭', () => {
   assert.equal(hdPaneOf({ section: 'site' }), 'wish');
   assert.equal(hdPaneOf({ section: 'reference' }), 'wish');
   assert.equal(hdPaneOf({ section: 'wishes' }), 'wish');
+  assert.equal(hdPaneOf({ section: 'design-style' }), 'wish');
   assert.equal(hdPaneOf({ section: 'design-profiles' }), 'wish');
   assert.equal(hdPaneOf({ section: 'area-finishes' }), 'wish');
   assert.equal(hdPaneOf({ section: 'interests' }), 'wish');

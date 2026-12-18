@@ -28,6 +28,16 @@ function materials(pal, index) {
   return labels.length ? `<small class="ai-style-materials">${esc(labels.join(' · '))}</small>` : '';
 }
 
+export function profilePartsHtml(profile, finishes, preserve=[], members=[]) {
+  if (!profile) return "";
+  const index=finishIndex(finishes), groups=profile.groups||{};
+  const materialsFor=(keys,slot,keep)=>keep?"현재 마감":[...new Set(keys.map(k=>index[groups[k]?.[slot]]?.label).filter(Boolean))].join(" · ")||"현재 마감";
+  const present=group=>!members.length||members.includes(group);
+  const doors=materialsFor(["upper","lower","tall","island"].filter(present),"front",preserve.includes("cabinet"));
+  const tops=materialsFor([["lower","counter"],["island","island_counter"]].filter(([group])=>present(group)).map(([,top])=>top),"top",preserve.includes("countertop"));
+  return `<p class="hd-profile-parts"><span>장 문짝 · ${esc(doors)}</span><span>상판 · ${esc(tops)}</span></p>`;
+}
+
 function observedRows(pal) {
   return list(pal.observed).map(o => `<li><span>${esc(PART_KO[o.part] || o.part)}</span><em class="pal-st st-${esc(o.status)}">${esc(STATUS_KO[o.status] || '확인 불가')}</em></li>`).join('');
 }

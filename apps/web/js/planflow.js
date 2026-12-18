@@ -281,11 +281,14 @@ export function styleHeadHtml(fs) {
   if(fs.areaFirst&&fs.scope!=='kitchen')return '';
  if(fs.hauni&&fs.areaFirst&&!fs.pickMode)return '';
   const body = locationReady(fs) && !fs.ka ? referenceGalleryHtml(fs,{aiExamples:fs.hauni&&fs.areaFirst}) : '<p class="hint-sm">어디를 설계할지 고르면 사진으로 스타일을 바꿀 수 있어요.</p>';
-  return `<details class="pfl-style" data-panel-section="reference"${fs.styleOpen ? " open" : ""}><summary>스타일: <b>${esc(fs.style_label || "정하지 않음")}</b> <span class="pfl-style-change">바꾸기</span></summary>${body}</details>`;
+  return `<details class="pfl-style" data-panel-section="reference"${fs.styleOpen ? " open" : ""}><summary>${fs.hauni&&fs.areaFirst?'배치 참고 사진':'스타일'}: <b>${esc(fs.style_label || "정하지 않음")}</b> <span class="pfl-style-change">바꾸기</span></summary>${body}</details>`;
 }
 
 export function flowHtml(fs, h) {
-  const html=flowBody(fs, h).replace('<div class="pfl">', `<div class="pfl">${styleHeadHtml(fs)}`);
+  const body=flowBody(fs,h), reference=styleHeadHtml(fs);
+  if(fs.hauni&&fs.areaFirst&&fs.scope==='kitchen'&&fs.zone)
+    return body.replace(/<\/div>$/,`${h.designStyle?.(reference)||""}${areaResultHtml(fs)}</div>`);
+  const html=body.replace('<div class="pfl">',`<div class="pfl">${reference}`);
   return fs.areaFirst&&fs.scope==='kitchen'&&fs.pickMode?html.replace(/<\/div>$/,`${areaFinishHtml(fs,h)}${areaResultHtml(fs)}</div>`):html;
 }
 
@@ -333,7 +336,9 @@ function flowBody(fs, h) {
   const unfold=html=>html.replace(/^<details\b[^>]*><summary>[\s\S]*?<\/summary>/,'').replace(/<\/details>$/,'');
   const preferences=fs.hauni&&fs.areaFirst&&!fs.plans?dining:fs.externalAppliances?`<details class="pfl-site" data-panel-section="preferences"><summary>세부 취향 조정 (선택)</summary><p class="hint-sm">기본값으로도 영역과 선택 가전에 맞는 여러 안을 추천해요.</p>${unfold(furniture)}${unfold(island)}</details>`:furniture+island;
   const context = `<section class="pfl-step" data-panel-section="site"><h4>${fs.hauni&&fs.areaFirst?"설계 조건":fs.externalAppliances?"배치 조건 확인":"기존 가구·설비 확인"}</h4>${fs.contextError ? `<p class="pfl-err">${esc(fs.contextError)}</p><button class="ghost small" data-pf-context-retry>기존 가구 다시 읽기</button>` : fs.contextLoading ? '<p class="hint-sm">영역의 벽과 기존 가구를 확인하는 중…</p>' : ""}${structure}${fs.externalAppliances?dining:""}${!fs.hauni||!fs.areaFirst||fs.plans?siteHtml(fs):''}${preferences}</section>`;
-  const run = (fs.hauni ? h.designPrefs?.() || "" : "") + planResultsHtml(fs,h);
+  const finishPreview = fs.hauni && fs.areaFirst && fs.scope === "kitchen" && fs.areaAction === "finishes"
+    && (fs.areaPreview || fs.areaBusy || fs.areaError);
+  const run = (fs.hauni ? h.designPrefs?.() || "" : "") + (finishPreview ? "" : planResultsHtml(fs,h));
   return fs.hauni ? `<div class="pfl">${scope}${selection}${apps}${context}${run}</div>` : `<div class="pfl">${applianceSummary}${scope}${selection}${context}${apps}${run}${manual}</div>`;
 }
 

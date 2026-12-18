@@ -744,8 +744,6 @@ class LayoutMixin:
                 return [{"code": "design_profile_blocked", "level": "no", "label": str(e)}], res, None, None, spec
         if selected:
             from .service_area_design import zone_scene_issues
-            if spec.get("area_finishes") and spec.get("preserve_finishes"):
-                spec["area_finishes"] = {k:v for k,v in spec["area_finishes"].items() if k not in spec["preserve_finishes"]}
             if spec.get("area_finishes"):
                 self._area_design_finishes(q, selected, spec["area_finishes"], room=room)
             bad = zone_scene_issues(room, p0, q, selected["polygon_m"])

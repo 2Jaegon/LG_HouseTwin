@@ -11,13 +11,13 @@ import { capturePanelState, restorePanelState } from "./panelstate.js";
 import { hauniPanes } from "./hdpanes.js";
 import { revealPane } from "./panetabs.js";
 import { mergeApplianceSeeds } from "./applianceentry.js";
-import { applyPatch, applyCatalogResponse, adoptCatalogComparison, designAppsHtml, designPanelHtml, designPrefsHtml, designSummary, displayedDesignSkus, draftOf, existingAppliances, restoreDraft, setExisting, touch, selectDesignZone, designZoneAt, designRegionToken, chooseApplianceMode, addDesignSku } from "./designdraft.js";
+import { applyPatch, applyCatalogResponse, adoptCatalogComparison, designAppsHtml, designPanelHtml, designPrefsHtml, designStyleHtml, designSummary, displayedDesignSkus, draftOf, existingAppliances, restoreDraft, setExisting, touch, selectDesignZone, designZoneAt, designRegionToken, chooseApplianceMode, addDesignSku } from "./designdraft.js";
 import { loadRecommendations, recommendationKey } from "./kitchenrecommendations.js";
 import { guidedKitchen, surveyStep, ownedSubmission } from "./hauniguided.js";
 import { acceptKitchenAnswer, kitchenCheckRequest, kitchenQuestions, syncKitchenCheck, wireKitchenCheck } from "./kitchencheck.js";
 import { designWallOverlaps, candidateDesignSpec, designProfileRequest, designProfileKey, changeDesignFinish, chooseDesignProfile, designProfileForZone } from './areadesign.js';
 import { wireReferenceGallery } from "./referencegallery.js";
-import { paletteCardsHtml, wirePalettePicker, profileCardsHtml } from "./palettepicker.js";
+import { paletteCardsHtml, wirePalettePicker, profileCardsHtml, profilePartsHtml } from "./palettepicker.js";
 import { siteAnswer } from "./kitchensite.js";
 import { requestPlans } from "./planclient.js";
 import { josa, moveOutLabel, nextState, optionNames, placeable, placementErrors, setRows, snapS, swapKinds } from "./wallbuild.js";
@@ -597,7 +597,8 @@ export function openRunEditor(mount, ctx, start = {}) {
     },
     registeredOwned: () => (ctx.homeOwned?.() || []).filter(o => (o.place?.zone_id || o.confirmed_zone_id) === st.flow?.zone?.zone_id),
     designApps: (manual) => st.flow ? designAppsHtml(st.flow, flowH, manual) : "",
-    designPrefs: () => st.flow ? designPrefsHtml(st.flow)+designProfilesHtml(st.flow) : "",
+    designPrefs: () => st.flow ? designPrefsHtml(st.flow) : "",
+    designStyle: reference => st.flow ? designStyleHtml(st.flow,flowH,designProfilesHtml(st.flow),reference) : "",
     placed: () => ctx.placed().filter((p) => !p.cab && ["refrigerator", "kimchi_refrigerator", "freezer"].includes(ctx.category(p.sku))).map((p) => {
       const xz = p.center_xz;
       const near = Array.isArray(xz) && nearWalls(ctx.room, xz)[0];
@@ -658,7 +659,7 @@ export function openRunEditor(mount, ctx, start = {}) {
       const r = await ctx.api(`/api/projects/${ctx.pid}/assembly/candidates/preview`, { method: "POST", body: JSON.stringify({ spec: candidateDesignSpec(fs,c), apps: c.apps }) });
       if (st.flow !== fs || fs.requestSeq !== seq || !samePlanRequest(fs, req)) return;
       if (!r.ok) { flowOff(); invalidateFlow(fs); fs.error = (r.issues || [])[0]?.label || "조건이 바뀌었어요. 배치안을 다시 만들어 주세요"; render(); return; }
-      fs.previewId = id; showPreview(r.scene_state);
+      fs.previewId = id; fs.finishPlanId = id; showPreview(r.scene_state);
       flowStatus(fs, id, c, r.scene_state.placements);
     } catch (e) { if(st.flow === fs && fs.requestSeq === seq){flowOff();invalidateFlow(fs);fs.error=e.message || "미리보기를 다시 확인해 주세요";render();} }
   };
@@ -852,7 +853,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     if(!st.flow?.hauni||closed)return;
     st.hdTab='wish';
     render();
-    mount.querySelector('[data-panel-section="design-profiles"], [data-panel-section="wishes"]')?.scrollIntoView?.({block:'nearest'});
+    mount.querySelector('[data-panel-section="design-style"], [data-panel-section="wishes"]')?.scrollIntoView?.({block:'nearest'});
     ctx.showDesignPanel?.();
   };
   const registerExistingAppliance = async form => {
@@ -882,7 +883,13 @@ export function openRunEditor(mount, ctx, start = {}) {
     render(); // Persist the answer even if the following plan request fails.
     if (!kitchenQuestions(fs).length) flowRun();
   };
-  const areaRequest=fs=>({zone_id:fs.zone?.zone_id,action:fs.areaAction||'finishes',...(fs.reference_id?{reference_id:fs.reference_id}:{}),...(Object.keys(fs.selected_finishes||{}).length?{finishes:fs.selected_finishes}:{})});
+  const areaRequest=fs=>{
+    const action=fs.areaAction||'finishes', styling=guidedKitchen(fs)&&action==='finishes';
+    return {zone_id:fs.zone?.zone_id,action,
+      ...(!styling&&fs.reference_id?{reference_id:fs.reference_id}:{}),
+      ...(styling&&fs.design_profile_id?{design_profile_id:fs.design_profile_id,...(fs.preserve_finishes?.length?{preserve_finishes:fs.preserve_finishes}:{})}:{}),
+      ...(Object.keys(fs.selected_finishes||{}).length?{finishes:fs.selected_finishes}:{})};
+  };
   const previewArea=async action=>{
     const fs=st.flow;if(!fs?.areaFirst||!fs.zone||st.writing)return;
     flowOff();fs.areaAction=action;fs.areaError=null;fs.areaBusy=true;
@@ -896,6 +903,23 @@ export function openRunEditor(mount, ctx, start = {}) {
     }catch(e){if(st.flow===fs&&fs.requestSeq===seq)fs.areaError=e.message||'미리보기를 확인해 주세요';}
     finally{if(st.flow===fs&&fs.requestSeq===seq){fs.areaBusy=false;render();}}
   };
+  const previewStyle=()=>{
+    const fs=st.flow;
+    if(!fs||fs.areaBusy||fs.busy||st.writing)return;
+    if(fs.design_profile_id&&fs.designProfilesScopeStatus==='check'){
+      const options=(fs.plans?.candidates||[]).filter(c=>c.can_preview!==false&&c.assessment?.installation?.status!=='blocked');
+      const candidate=options.find(c=>c.id===fs.finishPlanId)||options[0];
+      if(!candidate){
+        fs.designProfileNote='장 마감까지 함께 보려면 먼저 배치안을 만들거나 영역에 장을 놓아 주세요.';
+        render();
+        return;
+      }
+      st.hdTab='preview';render();
+      void flowPreview(candidate.id);
+      return;
+    }
+    void previewArea('finishes');
+  };
   const applyArea=async()=>{
     const fs=st.flow,p=fs?.areaPreview;if(!p||fs.areaBusy||st.writing)return;
     const token=designRegionToken(fs);fs.areaBusy=true;st.writing=true;render();
@@ -903,22 +927,29 @@ export function openRunEditor(mount, ctx, start = {}) {
       const r=await ctx.api(`/api/projects/${ctx.pid}/design/area/apply`,{method:'POST',body:JSON.stringify({...fs.areaRequest,expected_fingerprint:p.fingerprint})});
       if(st.flow!==fs||closed||designRegionToken(fs)!==token)return;
       if(!r.ok){flowOff();fs.areaError=(r.issues||[]).map(x=>x.label).join(' · ')||'조건이 바뀌었어요. 다시 미리 봐 주세요';return;}
-      fs.areaPreview=null;ctx.saved(r);st.savedAny=true;ctx.applied?.();ctx.toast('선택 영역의 설계를 적용했어요. 되돌리기로 복원할 수 있어요');close();
+      fs.areaPreview=null;ctx.saved(r);st.savedAny=true;ctx.applied?.();ctx.toast('선택 영역의 설계를 적용했어요. 되돌리기로 복원할 수 있어요');
+      if(guidedKitchen(fs)&&fs.areaRequest.action==='finishes')st.hdTab='wish';
+      else close();
     }catch(e){flowOff();fs.areaError=e.message||'최신 조건으로 다시 미리 봐 주세요';}
     finally{st.writing=false;fs.areaBusy=false;if(!closed)render();}
   };
   // 배치안과 색·마감 프로필은 별도 목록이다. 추천 응답만으로 선택하거나 저장하지 않는다.
   const designProfilesHtml=fs=>{
-    if(!designProfileRequest(fs))return '';
-    const list=fs.designProfiles||[],hasAssembly=fs.designProfilesScopeStatus==='checked';
-    const history=ctx.assemblyHistory?.()||{},notes=(fs.designProfilesNotes||[]).map(n=>`<p class="hint-sm">${esc(n)}</p>`).join('');
-    return `<section class="pfl-step" data-panel-section="design-profiles"><h4>색·마감 프로필</h4>${fs.designProfilesLoading?'<p role="status">마감 조합을 찾는 중…</p>':''}${fs.designProfilesError?`<p role="alert">${esc(fs.designProfilesError)}</p><button class="ghost small" data-hd-profile-retry>다시 찾기</button>`:''}${!fs.designProfilesLoading&&!fs.designProfilesError&&!list.length?'<p class="hint-sm">조건에 맞는 조합이 아직 없어요. 색·마감 낱말을 바꿔 보세요.</p>':''}${profileCardsHtml(list,fs.design_profile_id,ctx.finishes)}${notes}${fs.design_profile_id?`<p>선택: ${esc(fs.design_profile_label||'저장한 마감')}</p>${hasAssembly?`<button type="button" class="primary small" data-hd-profile-apply${st.writing?' disabled':''}>이 마감을 선택 영역 장에 적용</button>`:'<p class="hint-sm">다음 배치안 미리보기에 적용할 마감으로 저장했어요.</p>'}`:''}${history.undo?'<button type="button" class="ghost small" data-hd-profile-undo>적용 되돌리기</button>':''}${history.redo?'<button type="button" class="ghost small" data-hd-profile-redo>다시 적용</button>':''}${fs.designProfileError?`<p class="pfl-err" role="alert">${esc(fs.designProfileError)}</p>`:''}${fs.designProfileNote?`<p role="status">${esc(fs.designProfileNote)}</p>`:''}</section>`;
+    const list=fs.designProfiles||[], selected=list.find(p=>p.profile_id===fs.design_profile_id);
+    const history=ctx.assemblyHistory?.()||{};
+    const notes=(fs.designProfilesNotes||[]).map(n=>`<p class="hint-sm">${esc(n)}</p>`).join('');
+    const profiles=designProfileRequest(fs)?`<div data-hd-style-profiles><h5>추천 스타일</h5>${fs.designProfilesLoading?'<p role="status">마감 조합을 찾는 중…</p>':''}${fs.designProfilesError?'<p role="alert">추천을 불러오지 못했어요.</p><button class="ghost small" data-hd-profile-retry>다시 찾기</button>':''}${!fs.designProfilesLoading&&!fs.designProfilesError&&!list.length?'<p class="hint-sm">조건에 맞는 조합이 없어요. 다른 색이나 재질을 골라 보세요.</p>':''}${profileCardsHtml(list,fs.design_profile_id,ctx.finishes)}${notes}</div>`:'';
+    const picked=fs.design_profile_id?`<div class="hd-style-selection"><b>${esc(fs.design_profile_label||'저장한 마감')}</b>${profilePartsHtml(selected,ctx.finishes,fs.preserve_finishes,fs.designProfileMembers)}<button type="button" class="ghost small" data-hd-profile-clear>장 마감 선택 해제</button></div>`:'';
+    return profiles+picked+(history.undo?'<button type="button" class="ghost small" data-hd-profile-undo>적용 되돌리기</button>':'')+
+      (history.redo?'<button type="button" class="ghost small" data-hd-profile-redo>다시 적용</button>':'')+
+      (fs.designProfileError?`<p class="pfl-err" role="alert">${esc(fs.designProfileError)}</p>`:'')+
+      (fs.designProfileNote?`<p role="status">${esc(fs.designProfileNote)}</p>`:'');
   };
   const loadDesignProfiles=async()=>{
     const fs=st.flow,req=fs&&designProfileRequest(fs),key=fs&&designProfileKey(fs);
     if(!req||closed||st.writing||fs.designProfilesKey===key)return;
     const seq=fs.designProfilesSeq=(fs.designProfilesSeq||0)+1;
-    fs.designProfilesKey=key;fs.designProfilesLoading=true;fs.designProfilesError=null;fs.designProfiles=[];fs.designProfilesNotes=[];fs.designProfilesScopeStatus=null;
+    fs.designProfilesKey=key;fs.designProfilesLoading=true;fs.designProfilesError=null;fs.designProfiles=[];fs.designProfilesNotes=[];fs.designProfilesScopeStatus=null;fs.designProfileMembers=[];
     render();
     try{
       const r=await ctx.api(`/api/projects/${ctx.pid}/design-profiles`,{method:'POST',body:JSON.stringify(req)});
@@ -927,6 +958,7 @@ export function openRunEditor(mount, ctx, start = {}) {
       fs.designProfiles=(r.profiles||[]).filter(p=>p?.profile_id&&p.ready_for_preview!==false);
       fs.designProfilesNotes=(r.notes||[]).map(n=>typeof n==='string'?n:n.label).filter(Boolean);
       fs.designProfilesScopeStatus=r.scope_status||null;
+      fs.designProfileMembers=Array.isArray(r.visible_groups)?r.visible_groups:[];
     }catch(e){if(!closed&&st.flow===fs&&designProfileKey(fs)===key&&fs.designProfilesKey===key&&fs.designProfilesSeq===seq)fs.designProfilesError='마감 조합을 불러오지 못했어요. 다시 시도해 주세요';}
     finally{if(!closed&&st.flow===fs&&designProfileKey(fs)===key&&fs.designProfilesKey===key&&fs.designProfilesSeq===seq){fs.designProfilesLoading=false;render();}}
   };
@@ -935,21 +967,6 @@ export function openRunEditor(mount, ctx, start = {}) {
     const p=(fs.designProfiles||[]).find(p=>p.profile_id===id&&p.ready_for_preview!==false);
     if(!p||fs.design_profile_id===id)return;
     flowOff();if(chooseDesignProfile(fs,id)){touch(fs,'design_profile_id');touch(fs,'finish');render();}
-  };
-  const applyDesignProfile=async()=>{
-    const fs=st.flow;if(!fs?.areaFirst||fs.scope!=='kitchen'||!fs.zone?.zone_id||!fs.design_profile_id||fs.designProfilesScopeStatus==='check'||st.writing||st.busy||closed)return;
-    const token=designRegionToken(fs),id=fs.design_profile_id;
-    flowOff();fs.requestSeq=(fs.requestSeq||0)+1;fs.busy=false;st.writing=true;fs.designProfileError=null;fs.designProfileNote=null;render();
-    try{
-      const version=ctx.version?.(),body={profile_id:id,zone_id:fs.zone.zone_id,...(fs.preserve_finishes?.length?{preserve_finishes:fs.preserve_finishes}:{}),...(Number.isInteger(version)?{expected_version:version}:{})};
-      const r=await ctx.api(`/api/projects/${ctx.pid}/assembly/palette`,{method:'POST',body:JSON.stringify(body)});
-      if(closed||st.flow!==fs||designRegionToken(fs)!==token||fs.design_profile_id!==id)return;
-      const notes=(r.notes||r.assembly_result?.notes||[]).map(n=>typeof n==='string'?n:n?.label).filter(Boolean);
-      if(r.ok===false||r.assembly_result?.ok===false||!r.scene_state)throw new Error((r.issues||[]).map(i=>i.label).filter(Boolean).join(' · ')||notes.join(' · ')||'최신 조건으로 적용할 수 없어요');
-      ctx.saved(r);showPreview(r.scene_state);st.savedAny=true;fs.status=null;ctx.applied?.();
-      fs.designProfileNote=['선택 영역 장에 적용했어요. 되돌리기 한 번으로 복원할 수 있어요',...notes].join(' · ');
-    }catch(e){if(st.flow===fs&&!closed)fs.designProfileError=e.message||'설치 조건을 확인한 뒤 다시 적용해 주세요';}
-    finally{st.writing=false;if(!closed)render();ctx.onHist?.();}
   };
   const travelDesignProfile=async redo=>{
     const fs=st.flow;if(!fs?.hauni||st.writing||st.busy||closed||!ctx.assemblyTravel)return;
@@ -999,10 +1016,26 @@ export function openRunEditor(mount, ctx, start = {}) {
     mount.querySelector('[data-hd-wall-pick]')?.addEventListener('click',()=>{fs.pickingBaseWall=!fs.pickingBaseWall;render();});
     mount.querySelectorAll('[data-hd-interest]').forEach(b=>b.addEventListener('click',()=>{flowOff();invalidateFlow(fs);const id=b.dataset.hdInterest;fs.interests=(fs.interests||[]).includes(id)?fs.interests.filter(x=>x!==id):[...(fs.interests||[]),id];touch(fs,'interests');render();}));
     mount.querySelectorAll('[data-hd-browse]').forEach(b=>b.addEventListener('click',()=>ctx.browseArea?.(b.dataset.hdBrowse,fs.zone)));
-    mount.querySelectorAll('[data-hd-area-finish]').forEach(b=>b.addEventListener('click',()=>{flowOff();invalidateFlow(fs);fs.selected_finishes={...(fs.selected_finishes||{}),[b.dataset.kind]:{id:b.dataset.hdAreaFinish,tone:b.dataset.tone}};touch(fs,'selected_finishes');render();}));
+    mount.querySelectorAll('[data-hd-area-finish]').forEach(b=>b.addEventListener('click',()=>{
+      if(st.writing)return;
+      flowOff();
+      if(guidedKitchen(fs)){ fs.requestSeq++;fs.busy=false;fs.areaBusy=false;fs.areaError=null; }
+      else invalidateFlow(fs);
+      const finishes={...(fs.selected_finishes||{})}, kind=b.dataset.kind;
+      if(b.dataset.hdAreaFinish)finishes[kind]={id:b.dataset.hdAreaFinish,tone:b.dataset.tone};
+      else delete finishes[kind];
+      fs.selected_finishes=finishes;
+      touch(fs,'selected_finishes');render();
+    }));
+    mount.querySelector('[data-hd-style-preview]')?.addEventListener('click',previewStyle);
     mount.querySelectorAll('[data-hd-area-preview]').forEach(b=>b.addEventListener('click',()=>previewArea(b.dataset.hdAreaPreview)));
     mount.querySelector('[data-hd-area-apply]')?.addEventListener('click',applyArea);
-    mount.querySelector('[data-hd-area-cancel]')?.addEventListener('click',()=>{flowOff();invalidateFlow(fs);render();});
+    mount.querySelector('[data-hd-area-cancel]')?.addEventListener('click',()=>{
+      flowOff();
+      if(guidedKitchen(fs)){fs.requestSeq++;fs.areaError=null;st.hdTab='wish';}
+      else invalidateFlow(fs);
+      render();
+    });
     mount.querySelector("[data-ka-open]")?.addEventListener("click", () => {
       if (fs.busy) return;
       flowOff(); invalidateFlow(fs); fs.ka = openEdit(ctx.room, fs.zone ? [fs.zone] : [], null, fs.zone?.zone_id); render();
@@ -1102,7 +1135,11 @@ export function openRunEditor(mount, ctx, start = {}) {
     on("[data-hd-priority]", "click", (el) => pick("priority", el.dataset.hdPriority));
     on("[data-hd-finish]", "click", (el) => { if(st.writing)return;flowOff();touch(fs, "finish"); const f = el.dataset.hdFinish, cur = fs.finish || []; changeDesignFinish(fs,cur.includes(f) ? cur.filter((x) => x !== f) : [...cur, f]); fs.skipped = (fs.skipped || []).filter((k) => k !== "finish"); render(); });
     on('[data-design-profile]','click',el=>selectDesignProfile(el.dataset.designProfile));
-    on('[data-hd-profile-apply]','click',()=>applyDesignProfile());
+    on('[data-hd-profile-clear]','click',()=>{
+      if(st.writing)return;
+      flowOff();fs.requestSeq++;fs.areaBusy=false;fs.busy=false;fs.design_profile_id=null;fs.design_profile_label=null;fs.designProfileNote=null;fs.areaError=null;
+      touch(fs,'design_profile_id');touch(fs,'finish');render();
+    });
     on('[data-hd-profile-undo]','click',()=>travelDesignProfile(false));
     on('[data-hd-profile-redo]','click',()=>travelDesignProfile(true));
     on('[data-hd-profile-retry]','click',()=>{if(st.writing)return;fs.designProfilesKey=null;loadDesignProfiles();});
@@ -1794,7 +1831,8 @@ export function openRunEditor(mount, ctx, start = {}) {
       if(r.actions.includes('choose-existing'))st.hdTab='apps';
       render();
       if(r.actions.includes('choose-existing'))ctx.toast('이동할 기존 가전을 왼쪽에서 골라 주세요');
-      if(r.actions.includes('preview')&&fs.areaFirst&&!planSkus(fs).length&&(fs.scope!=='kitchen'||fs.pickMode==='none')){if(fs.zone?.purpose==='living'&&fs.interests?.includes('tv_storage'))previewArea('tv_storage');else if(Object.keys(fs.selected_finishes||{}).length)previewArea('finishes');else ctx.toast('이 공간은 등록된 가구를 골라 직접 배치해 주세요');}
+      if(r.actions.includes('preview')&&guidedKitchen(fs)&&fs.pickMode==='none'&&fs.design_profile_id)previewStyle();
+      else if(r.actions.includes('preview')&&fs.areaFirst&&!planSkus(fs).length&&(fs.scope!=='kitchen'||fs.pickMode==='none')){if(fs.zone?.purpose==='living'&&fs.interests?.includes('tv_storage'))previewArea('tv_storage');else if(Object.keys(fs.selected_finishes||{}).length)previewArea('finishes');else ctx.toast('이 공간은 등록된 가구를 골라 직접 배치해 주세요');}
       else if (r.actions.includes("preview") && planReady(fs)) flowRun();
       return { ...r, ready: planReady(fs) };
     },

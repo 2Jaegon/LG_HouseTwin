@@ -7,7 +7,7 @@ import { addSku, invalidateFlow, locationReady, planSkus, reuseIds, setDining, s
 import { recommendationsHtml } from "./kitchenrecommendations.js";
 import { mergeApplianceSeeds } from "./applianceentry.js";
 import { guidedKitchen, preparedChoices, surveyStep, nextRequested, SURVEY_QUESTIONS } from "./hauniguided.js";
-import { areaDraftOf, restoreAreaDraft, selectDesignZone, clearDesignZone, designRegionToken, zoneMeasurements, zoneName, changeDesignFinish } from './areadesign.js';
+import { areaDraftOf, restoreAreaDraft, selectDesignZone, clearDesignZone, designRegionToken, zoneMeasurements, zoneName, changeDesignFinish, areaFinishHtml } from './areadesign.js';
 export { selectDesignZone, designRegionToken, designZoneAt, designWallOverlaps } from './areadesign.js';
 
 export { planSkus, reuseIds };
@@ -271,7 +271,7 @@ export function designPanelHtml(fs, h) {
     ${fs.interests?.length?row('추가·변경할 항목',esc(fs.interests.map(k=>({sofa:'소파',tv_storage:'TV장',storage:'수납',lighting:'조명',finishes:'마감',bed:'침대',desk:'책상',wardrobe:'옷장'}[k]||k)).join(' · '))):''}
     ${row("새로 살 가전", news.length ? `<ul>${news.map((s) => `<li>${esc(h.nameOf?.(s) || s)} <small>${esc(s)}${productColor(h.info?.(s)||h.product?.(s))?` · ${esc(productColor(h.info?.(s)||h.product?.(s)))}`:""}</small> ${fs.skus.filter((x) => x === s).length}대${Number.isFinite(h.price?.(s)) && h.price(s)>0 ? ` <small>${won(h.price(s))}</small>` : " <small>가격 확인 필요</small>"}</li>`).join("")}</ul><small>${totalText}</small>` : "없음")}
     ${kitchen?row("공사 범위", fs.construction ? CONSTRUCTION.find(([k]) => k === fs.construction)[1] : "정하지 않음"):''}
-    ${row("먼저 볼 것", fs.priority ? PRIORITY.find(([k]) => k === fs.priority)[1] : "정하지 않음")}
+    ${row(guidedKitchen(fs)?"배치 우선순위":"먼저 볼 것", fs.priority ? PRIORITY.find(([k]) => k === fs.priority)[1] : "정하지 않음")}
     ${row("색·마감", fs.design_profile_label?esc(fs.design_profile_label):fs.finish?.length ? esc(fs.finish.join(" · ")) : Object.keys(fs.selected_finishes||{}).length?esc(Object.entries(fs.selected_finishes).map(([kind,v])=>`${kind==='wall'?'벽지':'바닥'} ${h.areaFinishes?.().find(f=>f.id===v.id)?.tones?.find(t=>t.hex===v.tone)?.name||v.tone}`).join(' · ')):"정하지 않음")}
     ${fs.needs?row("추천 조건",esc(needsSummary(fs.needs,c=>categoryLabel(c,fs,h)))):fs.budget_krw ? row("예산", won(fs.budget_krw)) : ""}${fs.preserve_finishes?.length?row("그대로 유지",esc(fs.preserve_finishes.map(k=>({countertop:"상판",wall:"벽",floor:"바닥",cabinet:"가구장"}[k]||k)).join(" · "))):""}
   </dl>${open.length && fs.zone?.zone_id ? `<p class="hd-open">아직 안 정함: ${open.join(" · ")}</p>` : ""}${cs.length ? `<div class="hd-check"><b>확인 필요</b><ul>${cs.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}</section>`;
@@ -386,13 +386,30 @@ export function designAppsHtml(fs, h, manual = "") {
   return `<section class="pfl-step" data-panel-section="appliances" style="scroll-margin-top:80px"><h4>넣을 가전</h4>${compare}${recs}${combination}${guided?(fs.pickMode==='recommend'?controls:''):fs.catalogComparison?`<details><summary>기존 가전·선택 방법</summary>${existing}${modes}</details>`:`${controls}${existing}${modes}`}${manual}${picked}${previous}${actions}</section>`;
 }
 
-/** 원하는 구성: 공사 범위 → 수납·동선 → 색·마감. 하나씩 고르거나 하우니에게 말해도 된다 */
+const choiceChip = (attr, key, label, on) => `<button type="button" class="re-chip${on ? " on" : ""}" ${attr}="${esc(key)}" aria-pressed="${on}">${esc(label)}</button>`;
+const laterChoice = (fs, key) => choiceChip("data-hd-later", key, "나중에", (fs.skipped || []).includes(key));
+
+function finishChoices(fs, choices) {
+  return `<div class="re-chips" role="group" aria-label="색·마감 취향">${choices.map(t => choiceChip("data-hd-finish", t, t, (fs.finish || []).includes(t))).join("")}${laterChoice(fs,"finish")}</div>`;
+}
+
+export function designStyleHtml(fs, h, profiles, reference) {
+  const choices = [...new Set(["모던", ...FINISHES, ...(fs.finish || [])])];
+  const changed = fs.design_profile_id || Object.keys(fs.selected_finishes || {}).length > 0;
+  return `<section class="pfl-step hd-styling" data-panel-section="design-style"><h4>스타일·마감</h4>
+    ${finishChoices(fs,choices)}${profiles || ""}${reference || ""}${areaFinishHtml(fs,h,{compact:true})}
+    ${changed?`<button type="button" class="primary small" data-hd-style-preview${fs.areaBusy||fs.busy?" disabled":""}>마감 미리보기</button>`:""}
+  </section>`;
+}
+
+/** 배치 조건은 공사 범위와 배치 우선순위로 제한한다. 예전 벽 초안은 기존 선택 UI를 유지한다. */
 export function designPrefsHtml(fs) {
-  const chip = (attr, k, t, on) => `<button type="button" class="re-chip${on ? " on" : ""}" ${attr}="${esc(k)}" aria-pressed="${on}">${esc(t)}</button>`;
-  const later = (k) => chip("data-hd-later", k, "나중에", (fs.skipped || []).includes(k));
-  return `<section class="pfl-step" data-panel-section="wishes"><h4>원하는 구성</h4>
-    ${fs.areaFirst&&fs.no_appliances?'':`<p class="pfl-sub"><b>공사 범위</b></p><div class="re-chips">${CONSTRUCTION.map(([k, t]) => chip("data-hd-construction", k, t, (fs.construction || (guidedKitchen(fs)?'keep':null)) === k)).join("")}</div>
-    <p class="pfl-sub"><b>먼저 볼 것</b></p><div class="re-chips">${PRIORITY.map(([k, t]) => chip("data-hd-priority", k, t, fs.priority === k)).join("")}${later("priority")}</div>`}
-    <p class="pfl-sub"><b>색·마감</b></p><div class="re-chips">${FINISHES.map((t) => chip("data-hd-finish", t, t, (fs.finish || []).includes(t))).join("")}${later("finish")}</div>
-    <p class="hint-sm">비교 순서는 설치 제약 → 동선·사용 편의 → 색·마감이에요. 모르는 것은 '확인 필요'로 남겨요.</p></section>`;
+  const guided = guidedKitchen(fs);
+  if (guided && fs.no_appliances) return "";
+  return `<section class="pfl-step" data-panel-section="wishes"><h4>${guided?"배치 조건":"원하는 구성"}</h4>
+    ${fs.areaFirst&&fs.no_appliances?'':`<p class="pfl-sub"><b>공사 범위</b></p><div class="re-chips">${CONSTRUCTION.map(([k, t]) => choiceChip("data-hd-construction", k, t, (fs.construction || (guided?'keep':null)) === k)).join("")}</div>
+    <p class="pfl-sub"><b>${guided?"배치 우선순위":"먼저 볼 것"}</b></p><div class="re-chips">${PRIORITY.map(([k, t]) => choiceChip("data-hd-priority", k, t, fs.priority === k)).join("")}${laterChoice(fs,"priority")}</div>`}
+    ${guided?"":`<p class="pfl-sub"><b>색·마감</b></p>${finishChoices(fs,FINISHES)}
+    <p class="hint-sm">비교 순서는 설치 제약 → 동선·사용 편의 → 색·마감이에요. 모르는 것은 '확인 필요'로 남겨요.</p>`}
+    </section>`;
 }

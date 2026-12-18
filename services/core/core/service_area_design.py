@@ -76,10 +76,13 @@ def zone_scene_issues(room, before, after, polygon):
 class AreaDesignMixin:
     def _area_design_fingerprint(self, room, p, selected, request):
         from .service_plans import REVISION_SKIP
+        from recommender.design_profile import groups
+        profile_id = request.get("design_profile_id")
         data = {"version": 1, "zone": selected, "room": room.model_dump(mode="json"),
                 "scene": {k: v for k, v in p["scene_state"].items() if k not in REVISION_SKIP},
                 "home": p.get("home"), "request": {k: v for k, v in request.items() if k != "expected_fingerprint"},
-                "presets": presets()["by_id"], "finishes": [f.model_dump(mode="json") for f in self.finishes]}
+                "presets": presets()["by_id"], "finishes": [f.model_dump(mode="json") for f in self.finishes],
+                "profile_groups": groups(self._design_profile(profile_id)) if profile_id else None}
         return hashlib.sha256(json.dumps(data, ensure_ascii=False, sort_keys=True, default=str).encode()).hexdigest()
 
     def _area_design_finishes(self, q, selected, finishes, room=None):
@@ -167,10 +170,13 @@ class AreaDesignMixin:
         why = check_zone(room, selected["polygon_m"])
         if why:
             raise Invalid(why)
+        action = request["action"]
+        profile_id = request.get("design_profile_id")
+        if profile_id and (action != "finishes" or selected["purpose"] != "kitchen"):
+            raise Invalid("장 마감 프로필은 주방 영역의 마감 미리보기에서만 쓸 수 있어요")
         fingerprint = self._area_design_fingerprint(room, p, selected, request)
         if commit and request.get("expected_fingerprint") != fingerprint:
             raise Conflict("영역·가구·설비 조건이나 선택이 바뀌었어요. 미리보기를 다시 만들어 주세요")
-        action = request["action"]
         if action == "tv_storage" and selected["purpose"] != "living":
             raise Invalid("TV장 자동 배치는 거실 영역에서만 지원해요. 이 공간은 가구를 골라 직접 배치해 주세요")
         issues, preset = [], None
@@ -183,7 +189,13 @@ class AreaDesignMixin:
         else:
             raise Invalid("지원하지 않는 영역 설계예요")
         count = self._area_design_finishes(q, selected, request.get("finishes"), room=room)
-        if action == "finishes" and not count:
+        if profile_id:
+            _, ids = self._asm_apply_profile(q, profile_id, selected,
+                preserve_finishes=request.get("preserve_finishes"), preview=True)
+            assessment = self._profile_rejudge(room, p, q, selected, ids)
+            if assessment["installation"]["status"] == "check":
+                issues.append({"code": "installation_check", "level": "check", "label": "바꾼 장의 설치와 문 열림은 현장에서 확인해 주세요"})
+        if action == "finishes" and not (count or profile_id):
             raise Invalid("영역에 적용할 벽지·바닥 마감을 골라 주세요")
         bad = zone_scene_issues(room, p, q, selected["polygon_m"])
         if bad:
@@ -191,6 +203,8 @@ class AreaDesignMixin:
         out = {"ok": True, "preview": not commit, "zone_id": selected["zone_id"], "fingerprint": fingerprint,
                "issues": issues, "installation_status": "check" if issues else "ok", "preset": preset,
                "notes": ["기존 가구는 유지해요. 새 TV장만 영역 안에 추가해요."] if preset else []}
+        if profile_id:
+            out["notes"].append("장 마감과 부위별 선택을 함께 확인해요." if count else "선택한 영역의 장 마감이에요.")
         if request.get("reference_id"):
             out["notes"].append("이 공간의 레퍼런스 형상 자동 적용은 지원하지 않아요. 등록 가구와 선택 마감만 반영해요.")
         if not commit:
@@ -198,10 +212,15 @@ class AreaDesignMixin:
         # Generic living runs have new ids, but they do not own the existing
         # kitchen assembly. Renumber the new run without marking that kitchen
         # applied or assigning it another assembly id.
-        kitchen_assembly = q["scene_state"].pop("kitchen_assembly", None)
-        self._renumber(q)
-        if kitchen_assembly is not None:
-            q["scene_state"]["kitchen_assembly"] = kitchen_assembly
+        if action == "tv_storage":
+            self._renumber(q, keep_assembly=True)
+        else:
+            latest = self.get_project(pid)
+            if (latest["version"] != p["version"] or self.get_zone(pid, selected["zone_id"]) != selected
+                    or self.get_room(pid) != room):
+                raise Conflict("영역·가구·설비 조건이 바뀌었어요. 미리보기를 다시 만들어 주세요")
+            if profile_id and not self._asm(p):
+                q["scene_state"]["kitchen_assembly"]["assembly_id"] = self.db.next_id("asm")
         self._asm_remember(p, q, finishes=True)
         p["scene_state"] = q["scene_state"]
         self._save_project(p)
