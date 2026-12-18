@@ -1647,6 +1647,25 @@ def assembly_candidates(pid: str, body: CandsIn, s: Service = S):
     return s.assembly_candidates(pid, body.apps.model_dump() if body.apps else None, body.skus)
 
 
+class KitchenCheckAnswerIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    answer: Literal["skip", "existing", "substitute"]
+    basis: str = Field(pattern=r"^[a-f0-9]{64}$")
+
+
+class KitchenCheckExistingIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    sku: str = Field(min_length=1, max_length=80)
+    mode: Literal["keep", "move"]
+
+
+class KitchenCheckIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    new_skus: list[str] = Field(max_length=12)
+    existing: dict[str, KitchenCheckExistingIn] = Field(default_factory=dict, max_length=50)
+    answers: dict[Literal["refrigerator", "cooking"], KitchenCheckAnswerIn] = Field(default_factory=dict)
+
+
 class PlansIn(BaseModel):
     model_config = {"extra": "forbid"}
     scope: Literal["kitchen", "wall", "space"]
@@ -1667,6 +1686,7 @@ class PlansIn(BaseModel):
     construction: Optional[Literal["keep", "furniture", "utilities"]] = None  # 공사 범위: 설비 유지(keep·furniture)면 공사가 필요한 안은 따로
     priority: Optional[Literal["flow", "storage"]] = None  # 먼저 볼 것: 동선(기본) | 수납·작업대
     reuse_ids: Optional[list[str]] = Field(None, max_length=50)  # 하우니와 설계하기: 장에 넣어도 되는 이미 놓은 가전 (None = 같은 모델 자동)
+    kitchen_check: Optional[KitchenCheckIn] = None  # 하우니 전체 주방에서 실제로 배치안을 만들 때만 보낸다
 
 
 class RecommendationsIn(BaseModel):
@@ -1698,7 +1718,8 @@ def assembly_plans(pid: str, body: PlansIn, s: Service = S):
                                 island_functions=body.island_functions, island_seating=body.island_seating,reference_id=body.reference_id,
                                 island_shapes=body.island_shapes,dining_mode=body.dining_mode,dining_seats=body.dining_seats,
                                 display_tall=body.display_tall,hood_style=body.hood_style,reuse_ids=body.reuse_ids,
-                                construction=body.construction,priority=body.priority)
+                                construction=body.construction,priority=body.priority,
+                                kitchen_confirmation=body.kitchen_check.model_dump() if body.kitchen_check else None)
     except NotFound:
         raise
     except KeyError:

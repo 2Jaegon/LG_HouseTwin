@@ -25,6 +25,7 @@ import { applianceSelection, confirmedApplianceSelection, inlineApplianceEntryHt
 import { cartHtml, cartOf, needsCheck, payPref, priceTagHtml } from "./benefit.js";
 import { nearWalls, openRunEditor } from "./wallrun.js";
 import { APP_CATS } from "./planflow.js";
+import { kitchenCheckHtml, wireKitchenCheck } from "./kitchencheck.js";
 import { designZoneAt, designZoneLabel, zoneName, areaChatChoices, areaChatQuestion, applianceChoiceMode } from './areadesign.js';
 import { rankedFamilies } from "./kitchenrecommendations.js";
 import { comparisonRequest, comparisonZone, openComparisonBrief } from "./comparisonbrief.js";
@@ -1728,6 +1729,7 @@ export async function customer(pid) {
       markAreas:()=>{runEd?.cancel();document.getElementById('pinBtn')?.click();},
       browseArea:(tab,zone)=>{runEd?.cancel();manualDesignZone=zone;setLibTab(tab,{reveal:true});viewer.markKitchenArea(zone?.polygon_m||null);toast(`${zone?zoneName(zone):'선택 영역'} 안에서 직접 배치해 주세요`);},
       drafted:()=>syncHauniPrompt(),
+      showDesignPanel:()=>setHauniView('mine'),
       planned: plannedForFlow, // 집 정보에 있는 구매 예정 가전을 배치안 가전 목록에 미리 담는다
       // 빌트인 카탈로그에서 시작한 직접 설계만 공통 선택을 쓴다. 하우니 초안·기존 장 편집은 최신 흐름 그대로.
       ...(!opts.hauni&&opts.catalogSelection?{selectedSkus:()=>[...currentAppliances().skus],changeAppliances:chooseDesignAppliances}:{}),
@@ -5936,6 +5938,20 @@ export async function customer(pid) {
     // 영역을 고르기 전에는 판의 1단계가 같은 것을 묻는다: 대화에 같은 질문 카드를 또 띄우지 않는다
     if(!summary||summary.area_first&&!summary.zone_id){panel?.remove();if(summary?.area_first)botIn.placeholder='예) 주방은 밝게, 냉장고는 지금 자리에';return;}
     if(!panel){panel=document.createElement('section');panel.id='hdRegionPrompt';panel.className='hd-region-prompt';if(designWelcome)designWelcome.after(panel);else root.prepend(panel);}
+    const questions = runEd?.kitchenQuestions?.() || [];
+    if (questions.length) {
+      const moveToLatest = root.lastElementChild !== panel;
+      panel.innerHTML = kitchenCheckHtml(questions);
+      wireKitchenCheck(panel, (key, action) => runEd?.answerKitchenCheck?.(key, action));
+      if (moveToLatest) {
+        root.append(panel);
+        if (bot.classList.contains('open')) panel.scrollIntoView({block:'nearest'});
+      }
+      return;
+    }
+    if (panel.querySelector('.hd-kitchen-check')) {
+      if (designWelcome) designWelcome.after(panel); else root.prepend(panel);
+    }
     const selected=!!summary.zone_id||summary.scope==='wall',question=summary.scope==='wall'?'벽 한 면 설계를 이어서 볼까요?':areaChatQuestion(summary),selection=!summary.no_appliances&&['recommend','manual'].includes(summary.appliance_mode);
     const zs=summary.zones||[],counts=new Map(),options=areaChatChoices(summary);
     panel.innerHTML=`${continued?`<p class="hint-sm" data-hd-resume-summary>${esc(needsSummary(summary.needs))}${summary.skus?.length?` · 담은 가전 ${summary.skus.length}대 (${esc([...new Set(summary.skus)].join(' · '))})`:''}</p>`:''}<b>${selected&&!selection?`${esc(zoneName({name:summary.zone_name,purpose:summary.zone_purpose}))} · `:''}${esc(question)}</b>${selected?`${summary.zone_purpose==='kitchen'&&summary.skus?.length?`<p class="hint-sm" data-hd-chat-picked>${[...new Set(summary.skus)].map(s=>`${esc(nameOf(s))} ${summary.skus.filter(x=>x===s).length}대`).join(' · ')}</p>`:'<p class="hint-sm">왼쪽 내 설계와 같은 영역을 편집해요.</p>'}<div class="chips">${options.map((o,i)=>`<button type="button" class="chip" data-chat-intent="${i}">${esc(o.label)}</button>`).join('')}</div>`:`<div class="chips">${zs.map(z=>{const key=zoneName(z),n=(counts.get(key)||0)+1;counts.set(key,n);return `<button type="button" class="chip" data-chat-zone="${esc(z.zone_id)}">${esc(key)}${zs.filter(x=>zoneName(x)===key).length>1?` ${n}`:''}</button>`;}).join('')||'<button type="button" class="chip" data-chat-mark-area>영역 표시하기</button>'}</div>`}`;
@@ -5965,6 +5981,10 @@ export async function customer(pid) {
         if (!target) { wait.innerHTML = `<p>설계 창이 닫혀 있어 반영하지 않았어요. '하우니와 설계하기'를 다시 열어 주세요.</p>`; return; }
         if (d.home) homeInfo = d.home; // 대화에서 읽은 가구원 수는 서버가 집 정보에 저장했다. 왼쪽 추천 기준도 같은 값으로
         const r = (target.applyResponse?target.applyResponse(d, rev,ed?sentRegion:undefined):target.applyPatch(d.patch||{}, rev,ed?sentRegion:undefined)) || { kept: [], actions: [] };
+        if (r.ready && r.actions.includes('preview') && target.checksKitchenAppliances?.()) {
+          wait.innerHTML = '<p>주방 배치 전에 선택한 가전을 확인할게요.</p>';
+          return;
+        }
         target.asked(d.ask?.key);
         const responseRegion=target.regionToken?.();
         const KEPT = { scope: "공간", skus: "가전", construction: "공사 범위", priority: "먼저 볼 것", finish: "색·마감", budget_krw: "예산", needs: "품목 조건", reset: "처음부터 다시" };
