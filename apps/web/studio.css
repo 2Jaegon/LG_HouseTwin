@@ -2527,7 +2527,7 @@ button[aria-busy="true"]::after { content: ""; display: inline-block; width: .85
 .catalog-body [hidden] { display: none !important; }
 .catalog-section-title { grid-column: 1 / -1; list-style: none; }
 .catalog-section-title h3 { margin: 0 0 4px; font-size: 14px; }
-.hd-region-prompt { flex: 0 0 auto; position: sticky; top: 0; z-index: 1; padding: 10px; border-radius: 10px; background: var(--warm-grey); }
+.hd-region-prompt { flex: 0 0 auto; padding: 10px; border-radius: 10px; background: var(--warm-grey); }
 .hd-region-prompt b { display: block; margin-bottom: 6px; }
 .hd-people-form { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .hd-people-form input { width: 80px; max-width: 100%; min-height: 38px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--sheet); color: var(--ink); font: inherit; }
