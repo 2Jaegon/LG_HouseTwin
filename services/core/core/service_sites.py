@@ -118,7 +118,7 @@ class SiteMixin:
             x["measure"] = {"need": need, "done": done, "stage": stage(x.get("verdict"), need, done)}
 
     def set_site_measure(self, pid: str, placement_id: str | None = None, w_mm=None, h_mm=None, d_mm=None,
-                         wall_id: str | None = None, at=None) -> dict:
+                         wall_id: str | None = None, at=None, by: str = "customer") -> dict:
         from .service import Invalid, now
 
         vals = {"w_mm": w_mm, "h_mm": h_mm, "d_mm": d_mm}
@@ -126,7 +126,7 @@ class SiteMixin:
             raise Invalid("잰 폭·높이·깊이 가운데 하나는 넣어 주세요")
         p, before, s0, mine, at = self._site_ctx(pid, placement_id, wall_id, at)
         e = {"back": s0.back, "left": s0.left, "right": s0.right, "center": [round(at[0], 4), round(at[1], 4)],
-             **{k: (None if v is None else round(float(v))) for k, v in vals.items()}, "by": "customer", "at": now()}
+             **{k: (None if v is None else round(float(v))) for k, v in vals.items()}, "by": by, "at": now()}
         try:
             after = apply_site(before, e)
         except SiteError as err:

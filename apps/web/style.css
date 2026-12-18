@@ -1033,3 +1033,86 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--lg); }
 .rm-choice { position: fixed; z-index: 96; display: flex; flex-direction: column; min-width: 140px; padding: 6px; background: var(--sheet); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow-float); }
 .rm-choice button { min-height: 44px; padding: 0 14px; border: 0; border-radius: 8px; background: none; color: var(--ink); font: inherit; font-size: var(--t-sm); text-align: left; cursor: pointer; }
 .rm-choice button:is(:hover, :focus-visible) { background: var(--lg-soft, #f6e6eb); color: var(--lg); outline: none; }
+
+/* ---------- 함께 보는 기준본 (handoverview.js) ---------- */
+/* 업체가 여는 화면: 휴대폰 먼저. 머리는 도면 표제란처럼 가는 선 격자 넷 칸, 나머지는 선으로만 나눈 줄 */
+.ho-page { max-width: 720px; margin: 0 auto; padding: 16px 16px 56px; }
+.ho-title { display: grid; grid-template-columns: 1fr 1fr; border: 1.5px solid var(--ink); background: var(--sheet); }
+.ho-title > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 8px 12px; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.ho-title > div:nth-child(2n) { border-right: 0; }
+.ho-title > div:nth-child(n + 3) { border-bottom: 0; }
+.ho-title span { font-size: 12px; color: var(--graphite); }
+.ho-title b { font-size: 16px; overflow-wrap: anywhere; }
+.ho-title .ho-ver { font-size: 28px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+@media (min-width: 560px) {
+  .ho-title { grid-template-columns: 1.6fr 1fr 0.8fr 1fr; }
+  .ho-title > div { border-bottom: 0; }
+  .ho-title > div:nth-child(2n) { border-right: 1px solid var(--ink); }
+  .ho-title > div:last-child { border-right: 0; }
+}
+.ho-changes { margin: 12px 0 0; padding: 10px 14px; background: var(--sheet); border-left: 3px solid var(--lg); }
+.ho-changes h2 { margin: 0 0 4px; font-size: 14px; }
+.ho-changes ul, .ho-ver-line ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6; }
+.ho-tabs { position: sticky; top: var(--topbar); z-index: 2; display: flex; gap: 4px; margin: 14px 0 4px; background: var(--warm-grey); border-bottom: 1px solid var(--line); overflow-x: auto; }
+.ho-tabs button { min-height: 44px; padding: 8px 12px; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--graphite); border-bottom: 2px solid transparent; white-space: nowrap; }
+.ho-tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--lg); font-weight: 700; }
+.ho-tabs small, .ho-dot { display: inline-block; min-width: 18px; padding: 0 5px; border-radius: 9px; background: var(--lg); color: #fff; font-size: 11px; font-weight: 700; text-align: center; }
+.ho-panel { padding-top: 8px; }
+/* 업체는 로그인하지 않고 링크로만 본다: 계정 단추를 감춘다 */
+body[data-route="s"] .top .acct, body[data-route="s"] .top .install-wrap { display: none; }
+.ho-count { margin: 6px 0 2px; font-size: 14px; font-weight: 700; }
+.ho-empty { margin: 16px 0; font-size: 15px; line-height: 1.6; }
+.ho-group h3 { margin: 18px 0 0; padding-bottom: 6px; font-size: 15px; border-bottom: 1px solid var(--ink); }
+.ho-group ul, .ho-list, .ho-roles { margin: 0; padding: 0; list-style: none; }
+.ho-row, .ho-roles > li, .ho-got { padding: 12px 0; border-bottom: 1px solid var(--line-soft); }
+.ho-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ho-label { font-size: 15px; }
+.ho-sub { margin: 4px 0 0; font-size: 13px; color: var(--graphite); line-height: 1.5; }
+.ho-st { flex: none; padding: 2px 8px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.ho-st.s-fit { color: var(--fit); background: var(--fit-bg); }
+.ho-st.s-nofit { color: var(--nofit); background: var(--nofit-bg); }
+.ho-st.s-re { color: var(--lg); background: var(--lg-soft); }
+.ho-st.s-unk { color: var(--unk); background: var(--unk-bg); }
+.ho-act { margin-top: 8px; }
+.ho-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.ho-page .ho-btns button { min-height: 44px; }
+.ho-mm { display: flex; align-items: flex-end; gap: 8px; }
+.ho-mm label { flex: 1; min-width: 0; }
+.ho-mm label, .ho-issue label, .ho-form label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--graphite); }
+.ho-mm input { width: 100%; min-height: 44px; font-size: 16px; font-variant-numeric: tabular-nums; }
+.ho-mm span { padding-bottom: 12px; font-size: 13px; color: var(--graphite); }
+.ho-issue { margin-top: 8px; }
+.ho-issue textarea { width: 100%; font-size: 16px; }
+.ho-issue button { margin-top: 8px; }
+.ho-plan { width: 100%; height: min(70vh, 560px); background: var(--drafting); }
+.ho-pin { stroke: var(--sheet); }
+.ho-pin.k-power, .ho-legend .k-power { fill: var(--sun); background: var(--sun); }
+.ho-pin.k-water, .ho-legend .k-water { fill: var(--wifi); background: var(--wifi); }
+.ho-pin.k-drain, .ho-legend .k-drain { fill: var(--route); background: var(--route); }
+.ho-legend { display: flex; gap: 14px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 13px; }
+.ho-legend i { display: inline-block; width: 10px; height: 10px; margin-right: 5px; border-radius: 50%; }
+.ho-list > li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 10px 0; border-bottom: 1px solid var(--line-soft); font-size: 14px; }
+.ho-list > li span { color: var(--graphite); font-variant-numeric: tabular-nums; }
+.ho-list > li.ho-got { display: block; }
+.ho-facts { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; margin: 12px 0; font-size: 15px; }
+.ho-facts dt { color: var(--graphite); }
+.ho-facts dd { margin: 0; }
+/* 고객 '함께 보기' 창: 치수 재기 창(.mv) 머리를 그대로 쓰고 몸은 한 줄로 */
+.mv.ho .ho-body { flex: 1; min-height: 0; overflow-y: auto; background: var(--sheet); }
+.ho-wrap { max-width: 760px; margin: 0 auto; padding: 12px 16px 40px; }
+.ho-wrap h3 { margin: 20px 0 0; font-size: 14px; color: var(--graphite); }
+.ho-ver-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 0 8px; padding: 6px 0 12px; border-bottom: 1px solid var(--line); font-size: 14px; }
+.ho-ver-line b { font-variant-numeric: tabular-nums; }
+.ho-ver-line details { font-size: 14px; }
+.ho-seg { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }
+.ho-seg button { min-height: 40px; }
+.ho-seg button[aria-pressed="true"] { background: var(--lg); border-color: var(--lg); color: #fff; }
+.ho-tally { font-size: 13px; color: var(--graphite); font-variant-numeric: tabular-nums; }
+.ho-check { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--graphite); white-space: nowrap; }
+.ho-check input { width: auto; flex: none; margin: 0; }
+.ho-roles > li.ho-role { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; }
+.ho-role .ho-btns { margin-top: 0; }
+.ho-form fieldset { margin: 0 0 16px; padding: 0; border: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px 14px; }
+.ho-form legend { margin-bottom: 6px; font-size: 15px; font-weight: 700; color: var(--ink); }
+.ho-form input, .ho-form select { min-height: 40px; }
+.ho-confirm { margin: 6px 0 0; padding-left: 18px; font-size: 13px; color: var(--graphite); line-height: 1.6; }

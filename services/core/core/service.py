@@ -51,6 +51,7 @@ from .models import MeasuredDims, Product, Room, Zone
 from .progress import Progress
 from .zone_square import square_zone
 from .service_addons import AddonMixin
+from .service_handover import HandoverMixin
 from .service_alternatives import AlternativesMixin
 from .service_assembly import AssemblyMixin
 from .service_layouts import LayoutMixin
@@ -194,7 +195,7 @@ PLAN_SCALE_OK = (0.9, 1.1)  # 치수가 적힌 도면: 스캔을 이 배율 밖�
 
 class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin, CatalogPlacementMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin, GroupMixin, SelectionMixin, KitchenMixin,
               AssemblyMixin, LayoutMixin, PlanMixin, AreaMixin, AsmEditMixin, ReferenceMixin, HomeMixin, WallMixin, VisitMixin,
-              AlternativesMixin, SiteMixin, TargetMixin):
+              AlternativesMixin, SiteMixin, TargetMixin, HandoverMixin):
     def __init__(self, storage: Path | None = None, catalog: Catalog | None = None, fit_cfg: FitConfig | None = None,
                  stylist=None, product_reader=None, benefit_client: LgbClient | None = None):
         self.root = Path(storage or config.storage_dir())
@@ -425,6 +426,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         for kind, key in (("save", "save_id"), ("zone", "zone_id")):
             for x in self.db.list(kind, parent=pid):
                 self.db.delete(kind, x[key])
+        self._ho_drop(pid)  # 역할 링크도 같이 끊는다
         self.db.delete("project", pid)
         self.db.audit("project_deleted", user["user_id"] if user else None, {"project_id": pid})
         shutil.rmtree(self.pdir(pid), ignore_errors=True)
@@ -3937,6 +3939,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             if site.get("supported"):
                 item["site"] = site
                 item["feasibility"] = merged_feasibility(item["feasibility"], by_id[item["placement_id"]], site)
+        self._ho_annotate(pid, result["items"])  # 함께 보는 기준본에서 누가 확인했는지 (판정은 그대로)
         return result
 
     def save_install_answer(self, pid: str, placement_id: str, condition_type: str, value=None,
