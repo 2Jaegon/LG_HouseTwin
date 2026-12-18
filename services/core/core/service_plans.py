@@ -832,7 +832,8 @@ class PlanMixin:
                        zone_id=None, wall_range_mm=None, island_functions=None, island_seating=0,
                        reference_id=None,reference_analysis=None,island_shapes=None,dining_mode=None,dining_seats=None,
                        display_tall=None,hood_style=None,reuse_ids=None,construction=None,priority=None,
-                       kitchen_confirmation=None,dining_required=None) -> dict:
+                       kitchen_confirmation=None,dining_required=None,photo_mode=None,preserve_finishes=None,
+                       area_finishes=None,design_profile_id=None) -> dict:
         """walls_pick: 주방 전체에서 쓸 벽 (없으면 자동). clear: 숨기고 계산할 스캔 가구 (service_area).
         reuse_ids: 장에 넣어도 되는 이미 놓은 가전 (하우니와 설계하기의 '설계 안에서 이동 허용'). None이면 같은 모델을 자동으로 다시 쓴다.
         construction: 공사 범위 keep|furniture|utilities. 설비를 그대로 쓰면 공사가 필요한 안은 work_plans로 빼고, keep이면 기존 장을 바꾸는 안도 앞에 두지 않는다.
@@ -850,7 +851,25 @@ class PlanMixin:
                 return {"kitchen_check": check}
             skus = [*kitchen_confirmation["new_skus"], *(p["sku"] for p in live_move)]
             reuse_ids = [p["placement_id"] for p in live_move]
-        ref = self._ref(reference_id,reference_analysis) if reference_id or reference_analysis is not None else None
+        photo = None
+        photo_options = {}
+        if photo_mode:
+            if not selected or not reference_analysis or reference_id:
+                raise Invalid("첨부 사진으로 설계할 주방 영역을 선택해 주세요")
+            photo = self._ref(None, reference_analysis)
+            photo_options = {"photo_materials": photo.materialPreferences.model_dump(mode="json"),
+                             "preserve_finishes": list(preserve_finishes or [])}
+            if design_profile_id:
+                photo_options["design_profile_id"] = design_profile_id
+            finishes = dict(area_finishes or {})
+            if "floor" not in finishes and "floor" not in (preserve_finishes or []):
+                floor = self._photo_floor(photo.materialPreferences, photo.detailPreferences.floor_kind)
+                if floor:
+                    finishes["floor"] = floor
+            if finishes:
+                photo_options["area_finishes"] = finishes
+        ref = (photo if photo_mode == "layout" else None) if photo else (
+            self._ref(reference_id,reference_analysis) if reference_id or reference_analysis is not None else None)
         if scope == "space":
             selected = self._appliance_zone(room, p0, zone_id)
         from .kitchen_context import planning_context
@@ -912,7 +931,7 @@ class PlanMixin:
                 polygon=selected["polygon_m"] if modern else None,shapes=island_shapes,context=planning,dining_mode=dining_mode)
         revision = self._planning_revision(room,p0,selected["zone_id"] if selected else None,skus,scope=scope)
         for spec in specs:
-            spec.update(requested_skus=list(skus),conditions_revision=revision)
+            spec.update(photo_options, requested_skus=list(skus),conditions_revision=revision)
             if reuse_ids is not None:
                 spec["reuse_ids"] = list(reuse_ids)
             if ref:
@@ -952,11 +971,16 @@ class PlanMixin:
         # 아일랜드 변형만으로 한도를 다 쓰기 전에 전체 조합 재시도와 부분안 몫을 남긴다.
         trial_limit = MAX_PLAN_ATTEMPTS
         appliance_first = bool(selected and scope == "kitchen" and walls and not not_placed
-                               and (kitchen_confirmation is not None or dining_required is not None))
+                               and (kitchen_confirmation is not None or dining_required is not None or photo is not None))
         reserve = min(8, MAX_PLAN_ATTEMPTS // 12) if selected else 0
         recovery_budget = reserve if dining_mode != "island" else 0
         partial_budget = reserve if len(self._app_skus(apps)) > 1 and not apps.get("extra") else 0
         recovered = False
+        if photo_mode == "layout":
+            # Spend the search budget on the observed shape as well as the ordinary wall options.
+            lp = photo.layoutPreferences
+            preferred = [sp for sp in specs if sp["layout"] == lp.primary][:3]
+            specs = preferred + [sp for sp in specs if sp not in preferred]
         def recover():
             nonlocal recovered
             recovered = True
@@ -1015,7 +1039,7 @@ class PlanMixin:
         if not full and appliance_first:
             template = {"scope": "kitchen", "zone_id": selected["zone_id"], "area": area,
                         "requested_skus": list(skus), "conditions_revision": revision, "dining_mode": "none",
-                        "dining_seats": seats, "clear_objects": clear}
+                        "dining_seats": seats, "clear_objects": clear, **photo_options}
             if reuse_ids is not None:
                 template["reuse_ids"] = list(reuse_ids)
             trial_limit = MAX_PLAN_ATTEMPTS
@@ -1033,7 +1057,11 @@ class PlanMixin:
                     else:
                         c["notes"].append("가전 공간을 확보하기 위해 추가 키큰장은 생략했어요")
                     if ref:
-                        c["notes"].append("선택한 사진의 가구 구성은 생략했어요")
+                        if (ref.layoutPreferences.primary in ("island", "peninsula")
+                                or ref.functionalZonePreferences.island_role not in ("unknown", "none")):
+                            c["notes"].append("선택 가전의 설치·개폐 공간을 확보하기 위해 사진의 아일랜드·반도 구성을 생략했어요")
+                        else:
+                            c["notes"].append("선택 가전의 설치 공간을 우선해 사진의 추가 가구 구성을 줄였어요")
                     target.append(c)
             full, _, new_work, new_blocked = self._plan_home(room, p0, full, [], why, construction)
             dining_alternatives, _, _, _ = self._plan_home(room, p0, dining_alternatives, [], why, construction)
@@ -1069,6 +1097,12 @@ class PlanMixin:
                 c["score"]["ranking"]="installation_movement_aesthetics"
         if not_placed:
             full=[]  # 지원하지 못한 추가 수량을 누락한 후보를 정상 추천하지 않는다.
+        if photo_mode == "layout":
+            for c in full:
+                c["_photo_similarity"] = style_ref.layout_similarity(photo, c)
+        if photo:
+            for c in full:
+                c["notes"].insert(0, f"선택한 가전 {len(skus)}대 모두 포함")
         chosen, top_count = self._plan_top(full, self._plan_pick(full), priority, construction)
         part = pick(partial, n=2)
         note = None
@@ -1179,7 +1213,9 @@ class PlanMixin:
             notes.append("싱크대의 다른 쪽 옆에 식기세척기를 둔 안이에요")
         if spec.get("storage_split"):
             notes.append("냉장고류를 두 벽에 나눠 둔 안이에요 (한 벽에 다 들어가지 않거나 조리 쪽을 넓게 쓰고 싶을 때)")
-        sid = hashlib.sha1(json.dumps([spec, apps], sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:10]
+        # The same geometry keeps the same deterministic tie-breaker when only painted.
+        recipe = {k: v for k, v in spec.items() if k not in ("photo_materials", "area_finishes", "preserve_finishes", "design_profile_id")} if spec.get("photo_materials") else spec
+        sid = hashlib.sha1(json.dumps([recipe, apps], sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:10]
         from collections import Counter
         from recommender.cabinet import KINDS
         from .service_home import CAT_KO

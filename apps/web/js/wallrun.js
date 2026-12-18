@@ -633,7 +633,7 @@ export function openRunEditor(mount, ctx, start = {}) {
         }
       }
       fs.plans = r; fs.moreOpen = false;
-      if(guidedKitchen(fs)&&fs.guide_auto_create){
+      if((guidedKitchen(fs)||fs.photoDesign)&&fs.guide_auto_create){
         fs.guide_auto_create=false;
         first=r.candidates.find(c=>c.can_preview!==false&&c.assessment?.installation?.status!=='blocked')?.id||null;
       }
@@ -883,18 +883,20 @@ export function openRunEditor(mount, ctx, start = {}) {
     render(); // Persist the answer even if the following plan request fails.
     if (!kitchenQuestions(fs).length) flowRun();
   };
-  const areaRequest=fs=>{
-    const action=fs.areaAction||'finishes', styling=guidedKitchen(fs)&&action==='finishes';
+  const areaRequest=(fs, photo)=>{
+    const action=fs.areaAction||'finishes', styling=(guidedKitchen(fs)||photo)&&action==='finishes';
     return {zone_id:fs.zone?.zone_id,action,
       ...(!styling&&fs.reference_id?{reference_id:fs.reference_id}:{}),
-      ...(styling&&fs.design_profile_id?{design_profile_id:fs.design_profile_id,...(fs.preserve_finishes?.length?{preserve_finishes:fs.preserve_finishes}:{})}:{}),
+      ...(styling&&fs.design_profile_id?{design_profile_id:fs.design_profile_id}:{}),
+      ...(styling&&fs.preserve_finishes?.length?{preserve_finishes:fs.preserve_finishes}:{}),
+      ...(photo?{photo_materials:photo.materialPreferences,photo_floor_kind:photo.detailPreferences?.floor_kind}:{}),
       ...(Object.keys(fs.selected_finishes||{}).length?{finishes:fs.selected_finishes}:{})};
   };
-  const previewArea=async action=>{
+  const previewArea=async (action, photo)=>{
     const fs=st.flow;if(!fs?.areaFirst||!fs.zone||st.writing)return;
     flowOff();fs.areaAction=action;fs.areaError=null;fs.areaBusy=true;
     if(guidedKitchen(fs))st.hdTab='preview';
-    const token=designRegionToken(fs),seq=++fs.requestSeq,req=areaRequest(fs);render();
+    const token=designRegionToken(fs),seq=++fs.requestSeq,req=areaRequest(fs,photo);render();
     try{
       const r=await ctx.api(`/api/projects/${ctx.pid}/design/area/preview`,{method:'POST',body:JSON.stringify(req)});
       if(st.flow!==fs||closed||fs.requestSeq!==seq||designRegionToken(fs)!==token)return;
@@ -902,6 +904,24 @@ export function openRunEditor(mount, ctx, start = {}) {
       fs.areaPreview=r;fs.areaRequest=req;showPreview(r.scene_state);
     }catch(e){if(st.flow===fs&&fs.requestSeq===seq)fs.areaError=e.message||'미리보기를 확인해 주세요';}
     finally{if(st.flow===fs&&fs.requestSeq===seq){fs.areaBusy=false;render();}}
+  };
+  const previewPhoto = response => {
+    const fs = st.flow;
+    if (!fs?.areaFirst || fs.zone?.zone_id !== response.zone_id || st.writing) return false;
+    const usePlans = response.preview === 'plans' && fs.scope === 'kitchen' && planSkus(fs).length && !fs.no_appliances;
+    if (usePlans && !planReady(fs)) return false;
+    flowOff();
+    invalidateFlow(fs);
+    fs.photoDesign = null;
+    st.hdTab = 'preview';
+    if (usePlans) {
+      fs.photoDesign = {mode:response.mode, reference:response.reference};
+      fs.guide_auto_create = true;
+      void flowRun();
+    } else {
+      void previewArea('finishes', response.reference);
+    }
+    return usePlans ? 'plans' : 'finishes';
   };
   const previewStyle=()=>{
     const fs=st.flow;
@@ -1800,6 +1820,8 @@ export function openRunEditor(mount, ctx, start = {}) {
     designSummary: () => st.flow?.hauni?designSummary(st.flow,displayedDesignSkus(mount),flowH.peopleCount()):null,
     draftRev: () => st.flow?.draftRev || 0,
     regionToken:()=>st.flow?designRegionToken(st.flow):null,
+    photoContext:()=>st.flow?JSON.stringify([designRegionToken(st.flow),st.flow.draftRev,draftOf(st.flow)]):null,
+    previewPhoto,
     selectZone:chooseZone,
     openAppliances,
     checksKitchenAppliances: () => !!(st.flow && kitchenCheckRequest(st.flow)),

@@ -30,6 +30,7 @@ from core.progress import job_id
 from core.photoreal import Unavailable
 from core.service_photoreal import TooMany
 from recommender.finder import Conditions
+from recommender.style_ref import Materials, ReferenceAnalysis
 
 WEB_DIR = config.ROOT / "apps" / "web"
 # Windows 레지스트리에 따라 .js가 text/plain으로 잡히면 모듈 스크립트가 안 뜬다. 웹앱 매니페스트도 함께 지정.
@@ -982,6 +983,8 @@ class AreaDesignIn(BaseModel):
     action: Literal["tv_storage", "finishes"]
     reference_id: Optional[str] = Field(None, max_length=64)
     finishes: Optional[AreaFinishesIn] = None
+    photo_materials: Optional[Materials] = None
+    photo_floor_kind: Optional[Literal["wood", "tile", "unknown"]] = None
     design_profile_id: Optional[str] = Field(None, min_length=1, max_length=64)
     preserve_finishes: Optional[list[Literal["countertop", "wall", "floor", "cabinet"]]] = Field(None, max_length=4)
     expected_fingerprint: Optional[str] = Field(None, min_length=1, max_length=64)
@@ -1598,6 +1601,7 @@ class CandSpecIn(BaseModel):
     aisle_mm: Optional[float] = None
     scope: Optional[Literal["kitchen", "wall", "space"]] = None
     reference: Optional[dict] = None
+    photo_materials: Optional[Materials] = None
     reference_id: Optional[str] = Field(None, min_length=1, max_length=40)
     design_profile_id: Optional[str] = Field(None, min_length=1, max_length=60)
     preserve_finishes: list[Literal["countertop","wall","floor","cabinet"]] = Field(default_factory=list,max_length=4)
@@ -1690,6 +1694,11 @@ class PlansIn(BaseModel):
     walls: Optional[list[str]] = Field(None, max_length=40)  # 주방 전체에서 쓸 벽 (없으면 자동)
     clear: list[str] = Field(default_factory=list, max_length=100)  # 치우고 계산할 스캔 가구
     reference_id: Optional[str] = Field(None, min_length=1, max_length=40)
+    reference_analysis: Optional[ReferenceAnalysis] = None
+    photo_mode: Optional[Literal["layout", "finish"]] = None
+    preserve_finishes: list[Literal["countertop", "wall", "floor", "cabinet"]] = Field(default_factory=list, max_length=4)
+    area_finishes: Optional[AreaFinishesIn] = None
+    design_profile_id: Optional[str] = Field(None, min_length=1, max_length=60)
     island_shapes: Optional[list[Literal["rectangle","waterfall","l_return","dining_recess","peninsula"]]] = Field(None,max_length=5)
     dining_mode: Optional[Literal["separate","island","none"]] = None
     dining_seats: Optional[int] = Field(None,ge=1,le=6)
@@ -1730,6 +1739,10 @@ def assembly_plans(pid: str, body: PlansIn, s: Service = S):
         return s.assembly_plans(pid, body.scope, body.wall_id, body.skus, body.walls, body.clear,
                                 zone_id=body.zone_id, wall_range_mm=body.wall_range_mm,
                                 island_functions=body.island_functions, island_seating=body.island_seating,reference_id=body.reference_id,
+                                reference_analysis=body.reference_analysis.model_dump(mode="json") if body.reference_analysis else None,
+                                photo_mode=body.photo_mode,preserve_finishes=body.preserve_finishes,
+                                area_finishes=body.area_finishes.model_dump(exclude_none=True) if body.area_finishes else None,
+                                design_profile_id=body.design_profile_id,
                                 island_shapes=body.island_shapes,dining_mode=body.dining_mode,dining_seats=body.dining_seats,
                                 display_tall=body.display_tall,hood_style=body.hood_style,reuse_ids=body.reuse_ids,
                                 construction=body.construction,priority=body.priority,

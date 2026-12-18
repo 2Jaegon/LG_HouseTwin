@@ -40,7 +40,7 @@ test('같은 요청과 중복 추천 행은 선택 가전·추천 목록을 중�
 test('이전 영역의 늦은 결과는 새 영역이나 기존 선택을 덮지 않는다',async()=>{
  const f=fresh();let done;const pending=loadRecommendations(f,()=>new Promise(r=>{done=r;}),'p');selectDesignZone(f,living);done({recommendations:[{sku:'D'}]});await pending;assert.equal(f.zone.zone_id,'l');assert.deepEqual(f.recommendations,[]);assert.deepEqual(f.skus,[]);
 });
-function actual(file,name,env){const s=fs.readFileSync(new URL(`../../apps/web/js/${file}.js`,import.meta.url),'utf8'),a=s.indexOf(`\n  const ${name} =`)+1,b=s.indexOf('\n  };',a);assert.ok(a>0&&b>a,`${name} entry point`);return vm.runInNewContext(`(()=>{${s.slice(a,b+5)};return ${name};})()`,env);}
+function actual(file,name,env){const s=fs.readFileSync(new URL(`../../apps/web/js/${file}.js`,import.meta.url),'utf8'),a=s.indexOf(`\n  const ${name} =`)+1,b=s.indexOf('\n  };',a);assert.ok(a>0&&b>a,`${name} entry point`);return vm.runInNewContext(`(()=>{${s.slice(a,b+5)};return ${name};})()`,{waitingPhoto:null,photoEpoch:0,...env});}
 function actualOpen(env){env.revealPane??=()=>{};env.focusAppliances=actual('wallrun','focusAppliances',env);return actual('wallrun','openAppliances',env);}
 
 test('whole-kitchen chat preview does not show a second unrelated question while the appliance check runs',async()=>{
@@ -124,6 +124,39 @@ test('과거 안내의 새 가전 추가도 AI 재전송 없이 목록만 열고
  button.onclick();button.onclick();await new Promise(r=>setImmediate(r));assert.equal(calls,1);assert.equal(opened,2);assert.equal(removed,0);assert.equal(messages,count);assert.equal(wait.innerHTML,history);
 });
 
+test('첨부 사진과 현재 영역·가전을 한 요청에 보내며 늦은 응답은 초안을 덮지 않는다',async()=>{
+ const flow=fresh();flow.skus=['R','D','D'];flow.construction='keep';
+ let posted,receive;const wait={innerHTML:'',querySelector:()=>({})},previews=[];
+ const editor={hauni:()=>true,draftRev:()=>flow.draftRev,regionToken:()=>areas.designRegionToken(flow),
+   photoContext:()=>JSON.stringify(draft.draftOf(flow)),designSummary:()=>draft.designSummary(flow),
+   previewPhoto:r=>{previews.push(r);return 'plans';}};
+ const env={pid:'p',botForm:{dataset:{}},bot:{classList:{add(){},remove(){}}},say:()=>wait,
+   esc:String,DOTS:'...',runEd:editor,kit:{active:()=>false},botLog:{},
+   setPhoto(){},post:async(path,body)=>{posted={path,body};return new Promise(r=>{receive=r;});}};
+ const ask=actual('remodel','ask',env);
+ const ready={type:'design_photo',status:'ready',zone_id:'k',zone_name:'주방',mode:'layout',message:'미리보기'};
+ const image='data:image/png;base64,fixture';
+ let complete=ask('사진처럼 배치해 줘',image);
+ assert.equal(posted.path,'/api/projects/p/assist');
+ assert.equal(posted.body.image,image);
+ assert.equal(posted.body.design.zone_id,'k');
+ assert.equal(posted.body.design.construction,'keep');
+ assert.deepEqual(posted.body.design.skus,['R','D','D']);
+ flow.skus.push('R');
+ receive(ready);await complete;
+ assert.match(wait.innerHTML,/초안이 바뀌었어요/);
+ assert.equal(previews.length,0);
+ complete=ask('사진처럼 배치해 줘',image);
+ receive(ready);await complete;
+ assert.match(wait.innerHTML,/적용할 공간 · 주방/);
+ assert.deepEqual(previews,[ready]);
+ complete=ask('사진처럼 배치해 줘',image);
+ selectDesignZone(flow,living);
+ receive(ready);await complete;
+ assert.match(wait.innerHTML,/설계 영역이 바뀌어/);
+ assert.equal(previews.length,1);
+});
+
 test('누락·잘못된 추천 응답은 빈 결과가 아니라 실패·다시 시도로 구분한다',async()=>{
  for(const response of [{},null, {recommendations:{}},{recommendations:[null]},{recommendations:[{sku:''}]},{recommendations:[{sku:'D'}, {sku:12}]}]){
  const f=fresh();f.pickMode='recommend';f.skus=['R'];await loadRecommendations(f,async()=>response,'p');
@@ -133,7 +166,7 @@ test('누락·잘못된 추천 응답은 빈 결과가 아니라 실패·다시 
 test('현재 질문에 들어가는 사용자 영역 이름은 HTML로 해석하지 않는다',()=>{
  const summary={area_first:true,zone_id:'k',zone_name:'<img src=x>& prep',zone_purpose:'kitchen',appliance_mode:'recommend',skus:[],zones:[]};
  const panel={innerHTML:'',querySelectorAll:()=>[],querySelector:()=>null};
- const env={runEd:{designSummary:()=>summary},document:{getElementById:id=>id==='botLog'?{}:id==='hdRegionPrompt'?panel:null},areaChatQuestion,areaChatChoices,zoneName:areas.zoneName,purposeLabel:areas.purposeLabel,esc:s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),botIn:{}};
+ const env={waitingPhoto:null,runEd:{designSummary:()=>summary},document:{querySelector:()=>null,getElementById:id=>id==='botLog'?{}:id==='hdRegionPrompt'?panel:null},areaChatQuestion,areaChatChoices,zoneName:areas.zoneName,purposeLabel:areas.purposeLabel,esc:s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),botIn:{}};
  const code=fs.readFileSync(new URL('../../apps/web/js/remodel.js',import.meta.url),'utf8');const a=code.indexOf('  function syncHauniPrompt(){'),b=code.indexOf('\n  const ask =',a);
  const sync=vm.runInNewContext(`(()=>{${code.slice(a,b)};return syncHauniPrompt;})()`,env);sync();assert.match(panel.innerHTML,/&lt;img src=x&gt;&amp; prep/);assert.doesNotMatch(panel.innerHTML,/<img src=x>/);
 });

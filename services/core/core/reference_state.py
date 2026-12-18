@@ -103,6 +103,21 @@ def _zone_spans(part,walls,areas):
     return merged
 
 
+def clear_reference_floor(assembly: dict, zone_id: str) -> None:
+    """A registered floor finish replaces the photo's decorative floor in this zone."""
+    combined = assembly.get("reference_design")
+    designs = assembly.get("reference_designs") or {}
+    if not combined:
+        return
+    if designs:
+        for item in designs.values():
+            if item.get("zone_id") == zone_id:
+                item["parts"] = [part for part in item.get("parts", []) if part.get("kind") != "reference_floor"]
+        combined["parts"] = deepcopy([part for key in sorted(designs) for part in designs[key].get("parts", [])])
+    elif combined.get("zone_id") == zone_id:
+        combined["parts"] = [part for part in combined.get("parts", []) if part.get("kind") != "reference_floor"]
+
+
 def replace_reference_state(assembly:dict,spec:dict,new_design:dict|None=None,reference:dict|None=None)->dict:
     """assembly를 제자리 갱신하고 반환한다. caller의 recipe/부재와는 mutable 참조를 공유하지 않는다.
 

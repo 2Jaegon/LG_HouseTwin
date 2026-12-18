@@ -72,7 +72,8 @@ export function setIsland(fs, functions, seating = 0) {
 }
 export function setReference(fs, id) {
   const selected = id || null;
-  if (fs.reference_id === selected) return false;
+  if (fs.reference_id === selected && !fs.photoDesign) return false;
+  fs.photoDesign = null;
   fs.reference_id = selected; reset(fs); return true;
 }
 export function setDining(fs,mode,seats=fs.dining_seats,edited=true) {
@@ -144,7 +145,13 @@ export function planRequest(fs) {
   if (fs.scope !== "space") { req.display_tall=fs.display_tall;req.hood_style=fs.hood_style; }
   if (fs.scope === "kitchen" && fs.walls) req.walls = [...fs.walls];
   if (fs.scope === "kitchen" && fs.clear?.length) req.clear = [...fs.clear];
-  if (fs.reference_id) req.reference_id = fs.reference_id;
+  if (fs.photoDesign && fs.scope === "kitchen") {
+    req.photo_mode = fs.photoDesign.mode;
+    req.reference_analysis = fs.photoDesign.reference;
+    if (Object.keys(fs.selected_finishes || {}).length) req.area_finishes = { ...fs.selected_finishes };
+    if (fs.preserve_finishes?.length) req.preserve_finishes = [...fs.preserve_finishes];
+    if (fs.design_profile_id) req.design_profile_id = fs.design_profile_id;
+  } else if (fs.reference_id) req.reference_id = fs.reference_id;
   if (fs.construction || fs.hauni&&fs.areaFirst&&fs.scope==='kitchen') req.construction = fs.construction || "keep";
   if (fs.priority) req.priority = fs.priority; // 먼저 볼 것: 동선 | 수납
   Object.defineProperty(req, "_context", { value: JSON.stringify([fs.zone?.polygon_m, fs.site,fs.areaFirst?fs.selected_finishes:null,fs.areaFirst?fs.design_profile_id:null]) });
@@ -242,7 +249,11 @@ function cardHtml(c, fs, h, partial) {
   const names=[...new Set(fitted)].map(sku=>`${h.nameOf(sku)} · ${fitted.filter(s=>s===sku).length}대`);
   const changed=[...asList(c.changes?.furniture),...asList(c.changes?.utilities),...c.replaces.map(x=>x.label),...c.notes];
   const verified=["pass","ok"].includes(install?.status) && !c.checks.length;
-  const omitted=c.notes.find(note=>typeof note==="string"&&/생략|확보할 수 없어/.test(note));
+  const photo = !!c.spec?.photo_materials;
+  const omitted = c.notes.find(note=>typeof note==="string"&&/아일랜드.*생략/.test(note))
+    || c.notes.find(note=>typeof note==="string"&&/생략|확보할 수 없어/.test(note));
+  const photoFinishes = photo ? asList(c.reference_result?.applied).filter(note=>/^(하부장|상부장|키큰장|아일랜드|상판) · /.test(note)) : [];
+  const photoChanges = photo ? [photoFinishes.slice(0,3).join(" / "), omitted || c.reference_result?.changed?.find(note=>note.startsWith("레이아웃:"))].filter(Boolean) : [];
   const dining=c.dining_reservation;
   const islandShape=c.island?.shape || c.spec?.island_shape;
   const actualSize=c.island?.actual_size_mm;
@@ -251,8 +262,8 @@ function cardHtml(c, fs, h, partial) {
   return `<article class="pfl-card${on ? " on" : ""}${partial ? " part" : ""}" ${previewable ? `data-pf-card="${esc(c.id)}" tabindex="0" role="button" aria-pressed="${on}"` : 'role="group"'}>
     <header>${c.pick ? `<span class="pfl-role"><span class="kit-tag ${c.pick.role === "main" ? "ok" : "check"}">${esc(c.pick.role_ko)}</span>${c.pick.verification === "conditional" ? '<small>조건부 · 설치 전 확인이 남았어요</small>' : c.pick.verification === "checked" && !c.checks.length ?  '<small>설치 조건 확인 완료</small>' : ""}</span>` : ""}<b>${esc(c.layout_ko)}</b><span class="pfl-walls">${esc(walls)}</span></header>
     ${guided?`<div class="pfl-guided-card">
-      <p><b>들어간 가전</b> ${names.length ? names.map(esc).join(", ") : "새로 놓는 가전 없음"}</p>
-      <p><b>달라지는 것</b> ${changed.length ? esc(changed[0]) : esc(c.layout_ko || "주방 구성")}${omitted&&omitted!==changed[0] ? `<br>${esc(omitted)}` : ""}</p>
+      <p><b>들어간 가전</b> ${photo&&!partial&&fitted.length?`선택한 가전 ${fitted.length}대 · `:""}${names.length ? names.map(esc).join(", ") : "새로 놓는 가전 없음"}</p>
+      <p><b>달라지는 것</b> ${photoChanges.length?photoChanges.map(esc).join("<br>"):`${changed.length ? esc(changed[0]) : esc(c.layout_ko || "주방 구성")}${omitted&&omitted!==changed[0] ? `<br>${esc(omitted)}` : ""}`}</p>
       <p><b>설치 전 확인할 것</b> ${blocked?"필수 설치 조건 위반":verified?"현재 확인된 기준 충족":"현장 정보 확인 필요"}${c.checks.length?` · ${c.checks.length}개`:""}</p>
     </div><details class="pfl-assessment"><summary>배치·설치 상세</summary>`:""}
     ${pickHtml(c)}

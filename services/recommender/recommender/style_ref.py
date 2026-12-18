@@ -293,29 +293,29 @@ def finishes_for(ref: ReferenceAnalysis, palette: dict) -> dict:
     return out
 
 
+def layout_similarity(ref: ReferenceAnalysis, candidate: dict) -> float:
+    lp = ref.layoutPreferences
+    want_island = lp.primary == "island" or ref.functionalZonePreferences.island_role not in ("none", "unknown")
+    want_pantry = "pantry" in ref.tallUnitPreferences.contents
+    c = candidate
+    score = 0.5 if c["layout"] == lp.primary else 0.3 if c["layout"] in lp.alternatives else 0.0
+    if want_island and c.get("island"):
+        score += 0.2
+    if want_pantry == bool(c["spec"].get("pantry")):
+        score += 0.1
+    if ref.tallUnitPreferences.block and any("tall" in w["roles"] for w in c["spec"]["walls"]):
+        score += 0.1
+    if c["spec"].get("dropped"):
+        score -= 0.2
+    return score
+
+
 def match(ref: ReferenceAnalysis, cands: list[dict]) -> tuple[dict | None, float]:
     """이 집에서 되는 후보 중 레퍼런스 구조와 가장 맞는 것 (같으면 총점이 높은 것). 돌려줌: (후보, 맞춤 정도 0~1)."""
     if not cands:
         return None, 0.0
-    lp = ref.layoutPreferences
-    want_island = lp.primary == "island" or ref.functionalZonePreferences.island_role not in ("none", "unknown")
-    want_pantry = "pantry" in ref.tallUnitPreferences.contents
-
     def fit(c):
-        s = 0.0
-        if c["layout"] == lp.primary:
-            s += 0.5
-        elif c["layout"] in lp.alternatives:
-            s += 0.3
-        if want_island and c.get("island"):
-            s += 0.2
-        if want_pantry == bool(c["spec"].get("pantry")):
-            s += 0.1
-        if ref.tallUnitPreferences.block and any("tall" in w["roles"] for w in c["spec"]["walls"]):
-            s += 0.1
-        if c["spec"].get("dropped"):
-            s -= 0.2
-        return s
+        return layout_similarity(ref, c)
     if any(c.get("assessment") for c in cands):
         cands=[c for c in cands if (c.get("assessment") or {}).get("installation",{}).get("status")!="blocked"]
         if not cands:

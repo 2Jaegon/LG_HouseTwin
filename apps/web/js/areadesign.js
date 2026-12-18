@@ -10,7 +10,7 @@ Object.assign(defaults,{guide_survey:false,guide_budget_done:false,guide_fit:nul
 const snapshot=fs=>Object.fromEntries(fields.filter(k=>fs[k]!==undefined).map(k=>[k,copy(fs[k])]));
 export const validDesignZones=zones=>(zones||[]).filter(z=>z.zone_id&&z.polygon_m?.length>=3&&z.polygon_m.every(p=>p.length===2&&p.every(Number.isFinite)));
 export const designRegionToken=fs=>JSON.stringify([fs.zone?.zone_id||null,fs.zone?.polygon_m||null,fs.regionEpoch||0,fs.scope==='wall'?[fs.wall_id,fs.wall_range_mm]:null]);
-const reset=fs=>Object.assign(fs,{kitchenCheckSelection:null,kitchenCheckPrompt:null,kitchenCheckStarted:false,recommendationFocus:null,catalogComparison:null,combination:null,plans:null,previewId:null,finishPlanId:null,error:null,busy:false,status:null,areaPreview:null,areaBusy:false,areaError:null,area:null,ka:null,detail:null,site:undefined,siteDirty:false,siteSaving:false,contextKey:null,planning_context:null,recommendation_key:null,recommendations:[],recommendationsLoading:false,pickingBaseWall:false,zonePickError:null,asked:null,guideOwnedForm:null,guideOwnedError:null,recommendation_seq:(fs.recommendation_seq||0)+1,requestSeq:(fs.requestSeq||0)+1,
+const reset=fs=>Object.assign(fs,{photoDesign:null,kitchenCheckSelection:null,kitchenCheckPrompt:null,kitchenCheckStarted:false,recommendationFocus:null,catalogComparison:null,combination:null,plans:null,previewId:null,finishPlanId:null,error:null,busy:false,status:null,areaPreview:null,areaBusy:false,areaError:null,area:null,ka:null,detail:null,site:undefined,siteDirty:false,siteSaving:false,contextKey:null,planning_context:null,recommendation_key:null,recommendations:[],recommendationsLoading:false,pickingBaseWall:false,zonePickError:null,asked:null,guideOwnedForm:null,guideOwnedError:null,recommendation_seq:(fs.recommendation_seq||0)+1,requestSeq:(fs.requestSeq||0)+1,
  siteLoading:false,contextLoading:false,referencesLoading:false,wallRangeLoading:false,zoneLoading:false,siteError:null,contextError:null,referenceError:null,wallRangeError:null,zoneError:null,recommendationError:null,wallOptions:[],designProfiles:[],designProfilesLoading:false,designProfilesError:null,designProfilesKey:null,designProfilesNotes:[],designProfilesScopeStatus:null,designProfileError:null,designProfileNote:null});
 // 영역과 낱말이 바뀐 요청은 이전 추천이나 미리보기를 이어받지 않는다.
 export function designProfileRequest(fs){
@@ -107,7 +107,7 @@ export function areaResultHtml(fs){
 export function candidateDesignSpec(fs,candidate){
  const spec={...candidate.spec};if(!fs.areaFirst||fs.scope!=='kitchen')return spec;
  if(!fs.zone?.zone_id||spec.zone_id!==fs.zone.zone_id)throw new Error('선택 영역이 미리보기와 달라요. 배치안을 다시 만들어 주세요');
- if(Object.keys(fs.selected_finishes||{}).length)spec.area_finishes=copy(fs.selected_finishes);
+ if(Object.keys(fs.selected_finishes||{}).length)spec.area_finishes={...spec.area_finishes,...copy(fs.selected_finishes)};
  if(fs.design_profile_id)spec.design_profile_id=fs.design_profile_id;
  if(fs.preserve_finishes?.length)spec.preserve_finishes=[...fs.preserve_finishes];
  return spec;
