@@ -28,8 +28,8 @@ export function surveyStep(summary) {
 }
 
 export function guidanceChoices(step) {
-  if (step === 'budget') return [{label:'아직 미정',action:'guide-skip',field:'budget'}];
-  if (step === 'cabinet' || step === 'cutout') return [{label:'실측 필요',action:'guide-skip',field:'fit'}];
+  if (step === 'budget') return [{label:'아직 미정',say:'예산은 아직 미정이에요'}];
+  if (step === 'cabinet' || step === 'cutout') return [{label:'실측 필요',say:'실측 필요'}];
   return [];
 }
 

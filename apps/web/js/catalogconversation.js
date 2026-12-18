@@ -5,6 +5,7 @@ export const CATEGORY = {
   tv: "TV", portable_tv: "스탠바이미", air_conditioner: "에어컨", air_purifier: "공기청정기", humidifier: "가습기",
   dehumidifier: "제습기", vacuum: "청소기", massage_chair: "안마의자", plant_grower: "식물재배기",
 };
+const COOKTOP_LABELS = {induction:'인덕션',electric_range:'전기레인지',radiant:'하이라이트',cooktop:'쿡탑'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const cloneValue=v=>v==null?v:JSON.parse(JSON.stringify(v));
 export function cloneNeeds(needs){
@@ -18,6 +19,8 @@ export function catalogCategories(products=[],metadata=[]){
  return [...byId.values()];
 }
 export function categoryLabel(id,fs={},h={}){
+ const cookingLabel = id === 'cooktop' && COOKTOP_LABELS[fs.needs?.prefs?.cooktop_kind];
+ if (cookingLabel) return cookingLabel;
  const meta=fs.category_metadata?.find(m=>m.id===id);
  return meta?.label||h.categoryLabel?.(id)||catalogCategories(h.allProducts?.()||[]).find(m=>m.id===id)?.label||CATEGORY[id]||id;
 }
@@ -52,7 +55,7 @@ export function catalogView(fs){
  const c=fs.catalogComparison;if(!c)return fs;
  return {...fs,needs:c.needs,wanted:c.needs?.wanted||[],pickMode:'recommend',recommendations:c.result.recommendations||[],recommendation_groups:c.result.groups||[],planning_context:c.result.planning_context,category_metadata:c.result.category_metadata,combination:c.result.combination,recommendationsLoading:false,recommendationError:null};
 }
-export function needsSummary(needs,label=id=>CATEGORY[id]||id){
+export function needsSummary(needs,label=id=>categoryLabel(id,{needs})){
  if(!needs)return '';
  const parts=[];if(needs.wanted?.length)parts.push(needs.wanted.map(label).join(' · '));
  if(needs.budget_krw)parts.push(`${needs.budget_scope==='total'?'합산':'품목별'} 예산 ${won(needs.budget_krw)}`);

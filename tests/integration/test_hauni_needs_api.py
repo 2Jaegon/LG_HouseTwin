@@ -71,7 +71,7 @@ def test_chat_and_manual_household_give_the_same_result(env):
     d = say(c, pid, zone, "저희 부부랑 아이 하나예요. 인덕션이랑 식기세척기 사려고요")
     chat = panel(c, pid, zone, d["patch"]["needs"])
     assert c.put(f"/api/projects/{pid}/home/profile", json={"people_count": 3}).status_code == 200
-    manual = panel(c, pid, zone, {"wanted": ["cooktop", "dishwasher"]})
+    manual = panel(c, pid, zone, {"wanted": ["cooktop", "dishwasher"], "prefs": {"cooktop_kind": "induction"}})
     assert [r["sku"] for r in chat["recommendations"]] == [r["sku"] for r in manual["recommendations"]]
 
 
@@ -135,3 +135,28 @@ def test_guided_owned_dimensions_do_not_invent_a_placement(env):
     assert item["confirmed_zone_id"] == zone["zone_id"]
     assert item["keep"] is True and item["place"] is None
     assert svc.get_home(pid)["owned"][-1] == item
+
+
+@pytest.mark.parametrize("money", ["500,0000원", "5,000,000원", "500만 원"])
+def test_guided_budget_answer_and_induction_are_preserved_across_chat_and_panel(env, money):
+    svc, client, pid, zone = env
+    url = f"/api/projects/{pid}/assist"
+    draft = {"area_first": True, "guided_kitchen": True, "guide_survey": True, "people_count": 3,
+             "zone_id": zone["zone_id"], "scope": "kitchen", "appliance_mode": "recommend"}
+    scene_before = svc.get_project(pid)["scene_state"]
+    products = client.post(url, json={"prompt": "냉장고랑 식기세척기랑 인덕션 살거야", "design": draft})
+    assert products.status_code == 200
+    draft["needs"] = products.json()["patch"]["needs"]
+    answer = client.post(url, json={"prompt": money, "design": draft})
+    assert answer.status_code == 200
+    out = answer.json()
+    needs = out["patch"]["needs"]
+    assert (needs["budget_krw"], needs["budget_scope"]) == (5_000_000, "total")
+    assert needs["wanted"] == ["refrigerator", "dishwasher", "cooktop"]
+    assert needs["prefs"]["cooktop_kind"] == "induction"
+    assert out["ask"]["key"] == "appliance_selection"
+    assert "인덕션:" in out["message"] and "전기레인지" not in out["message"]
+    for results in (out["catalog_result"], panel(client, pid, zone, needs)):
+        rows = [row for row in results["recommendations"] if row["category"] == "cooktop"]
+        assert rows and all("인덕션" in row["kind"] and "하이브리드" not in row["kind"] for row in rows)
+    assert svc.get_project(pid)["scene_state"] == scene_before

@@ -155,3 +155,42 @@ test('예산 질문과 버튼을 유지하면서 저장된 가구원 수를 수�
   assert.match(panel.innerHTML, /얼마 정도 생각하세요/);
   assert.doesNotMatch(panel.innerHTML, /data-chat-people data-zone/);
 });
+
+
+test('왼쪽 찾는 가전과 추천 조건은 실제로 말한 조리기기 유형을 표시한다', () => {
+  const zone = {zone_id:'k', name:'주방', purpose:'kitchen', polygon_m:[[0,0],[5,0],[5,4],[0,4]]};
+  const wanted = ['refrigerator','dishwasher','cooktop'];
+  const fs = {hauni:true, areaFirst:true, scope:'kitchen', zone, skus:[], wanted,
+    needs:{wanted, prefs:{cooktop_kind:'induction'}}, category_metadata:[{id:'cooktop',label:'인덕션·전기레인지'}]};
+  const html = designPanelHtml(fs,{peopleCount:()=>3});
+  assert.match(html,/냉장고 · 식기세척기 · 인덕션/);
+  assert.doesNotMatch(html,/전기레인지/);
+  fs.needs.prefs.cooktop_kind = 'electric_range';
+  assert.match(designPanelHtml(fs,{}),/식기세척기 · 전기레인지/);
+});
+
+test('설문 답변 뒤 추천을 답변 말풍선으로 열면 질문 박스를 닫는다', () => {
+  const summary = {zone_id:'k', zone_name:'주방', zone_purpose:'kitchen', area_first:true,
+    guided_kitchen:true, appliance_mode:'recommend', guide_survey:true, people_count:3,
+    needs:{wanted:['cooktop'], budget_krw:5000000}, asked:'appliance_selection'};
+  const panel = {dataset:{},innerHTML:'',replaceChildren(){this.innerHTML='';},
+    querySelector:()=>null,querySelectorAll:()=>[]};
+  const env = {runEd:{designSummary:()=>summary}, waitingPhoto:null, botIn:{},
+    document:{getElementById:id=>id==='botLog'?{}:id==='hdRegionPrompt'?panel:null,querySelector:()=>null},
+    esc:String, surveyStep, areaChatQuestion, areaChatChoices, zoneName:z=>z.name, needsSummary:()=>''};
+  const source = readFileSync(new URL('../../apps/web/js/remodel.js', import.meta.url), 'utf8');
+  const sync = source.slice(source.indexOf('  function syncHauniPrompt(){'), source.indexOf('\n  const ask ='));
+  const render = vm.runInNewContext(sync+'\nsyncHauniPrompt',env);
+  render();
+  assert.equal(panel.hidden,true);
+  assert.equal(panel.innerHTML,'');
+  summary.needs.budget_krw = null;
+  render();
+  assert.equal(panel.hidden,false);
+  assert.match(panel.innerHTML,/얼마 정도 생각하세요/);
+  summary.needs.budget_krw = 5000000;
+  summary.guide_fit = 'cutout';
+  render();
+  assert.equal(panel.hidden,false);
+  assert.match(panel.innerHTML,/타공 가로·깊이/);
+});

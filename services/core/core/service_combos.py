@@ -298,6 +298,7 @@ class ComboMixin:
 
     def _needs_answer(self, pid: str, design: dict, out: dict) -> dict:
         """One catalog calculation for chat and the panel; lookup never places or selects."""
+        from .appliance_needs import COOKTOP_LABELS
         from .catalog_query import category_metadata
         from .hauni_draft import guided_question
         if out.get("reference_candidates"):
@@ -327,6 +328,8 @@ class ComboMixin:
             return out
         out["catalog_result"] = got
         labels = {row["id"]:row["label"] for row in category_metadata(self.catalog.products)}
+        if cooktop_label := COOKTOP_LABELS.get((needs.get("prefs") or {}).get("cooktop_kind")):
+            labels["cooktop"] = cooktop_label
         rows = {r["sku"]:r for r in got["recommendations"]}
         picks, lines = [], []
         for group in got.get("groups") or []:
