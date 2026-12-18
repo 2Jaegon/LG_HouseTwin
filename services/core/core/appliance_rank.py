@@ -13,6 +13,7 @@ from recommender.fit import required_space
 
 from .ai_products import CATEGORY_KO
 from .plan_eligibility import plan_eligible
+from .appliance_needs import COOKTOP_LABELS
 from .catalog_query import category_metadata, model_matches_in_text, normalize_query, query_products
 
 CAT_KO = CATEGORY_KO  # 공용 카탈로그 표시 이름. 하우니 전용 품목 목록을 두지 않는다.
@@ -177,6 +178,9 @@ def _rank_category(products, cat, needs, people, available, side, installation_d
     pool = [p for p in products if p.category == cat and not p.demo_only]
     stats = {"total": len(pool), "fit": 0, "budget": 0, "min_price": None, "dimensions": 0, "specs": 0, "unknown_price": 0}
     rows = []
+    prefs = needs.get("prefs") or {}
+    cooktop_kind = prefs.get("cooktop_kind") if cat == "cooktop" else None
+    heat_type = COOKTOP_LABELS[cooktop_kind] if cooktop_kind in ("induction", "radiant") else None
     for p in pool:
         fit = _fits(p, available, side) if available is not None else None
         if fit is False:
@@ -187,7 +191,10 @@ def _rank_category(products, cat, needs, people, available, side, installation_d
             stats["dimensions"] += 1
             continue
         f = facts(p)
-        prefs = needs.get("prefs") or {}
+        heating = f["kind"] or p.name
+        if heat_type and (heat_type not in heating or "하이브리드" in heating or "하이브리드" in p.name):
+            stats["specs"] += 1
+            continue
         strict = prefs.get("strict") or []
         failed = any(key in strict and prefs.get(key) is not None and (
             (prefs[key] not in f["color_text"] if key == "color" else
@@ -294,6 +301,8 @@ def rank_appliances(products, context, walls, needs=None, *, installation_doc=No
     metadata = category_metadata(products)
     ids = [m["id"] for m in metadata]
     labels = {m["id"]: m["label"] for m in metadata}
+    if cooktop_label := COOKTOP_LABELS.get((needs.get("prefs") or {}).get("cooktop_kind")):
+        labels["cooktop"] = cooktop_label
     wanted = list(dict.fromkeys(needs.get("wanted") or []))
     if query := needs.get("query"):
         products = query_products(products, query=query, global_model_query=True) or model_matches_in_text(query, products)

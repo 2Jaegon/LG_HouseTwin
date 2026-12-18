@@ -9,7 +9,6 @@ from __future__ import annotations
 import re
 from copy import deepcopy
 
-from .ai_products import CATEGORY_WORDS
 from .hauni_intent import _budget
 
 # 품목 이름과 별칭은 전체 카탈로그가 쓰는 공통 사전에서 읽는다.
@@ -46,6 +45,9 @@ _BURNERS = re.compile(r"(\d)\s*구(?!\s*(?:역|청|입|매|성))")
 _SETTINGS = re.compile(r"(\d{1,2})\s*인용")
 _LARGE = re.compile(r"대용량|큰\s*(?:용량|거|걸|것|사이즈|모델)|넉넉")
 _SMALL = re.compile(r"작은|슬림|컴팩트|소형|아담")
+COOKTOP_LABELS = {"induction": "인덕션", "electric_range": "전기레인지", "radiant": "하이라이트", "cooktop": "쿡탑"}
+_COOKTOP_WORDS = {label: kind for kind, label in COOKTOP_LABELS.items()}
+
 COLORS = {"화이트": "화이트", "흰색": "화이트", "하얀": "화이트", "블랙": "블랙", "검정": "블랙", "검은": "블랙", "베이지": "베이지",
           "그레이": "그레이", "회색": "그레이", "실버": "실버", "네이비": "네이비", "핑크": "핑크", "민트": "민트", "그린": "그린"}
 _COLOR = re.compile("|".join(COLORS))
@@ -105,11 +107,14 @@ def _mentions_and_tails(t, products=()):
     return result
 
 
-def _items(t: str, products=()) -> tuple[list[str], list[str], str | None]:
+def _items(t: str, mentions) -> tuple[list[str], list[str], str | None, str | None]:
     buy, drop, focus = [], [], None
-    for _, _, cat, local, tail in _mentions_and_tails(t, products):
+    cooktop_kinds = set()
+    for start, end, cat, local, tail in mentions:
         keep, want = _KEEP.search(tail), _BUY.search(tail)
         owned = keep and (not want or keep.start() < want.start())
+        if cat == "cooktop" and not owned:
+            cooktop_kinds.add(_COOKTOP_WORDS.get(normalize_query(t[start:end]), "cooktop"))
         target, other = (drop, buy) if owned else (buy, drop)
         if cat in other:
             other.remove(cat)
@@ -117,7 +122,8 @@ def _items(t: str, products=()) -> tuple[list[str], list[str], str | None]:
             target.append(cat)
         if not owned and focus is None and _FOCUS.search(local):
             focus = cat
-    return buy, drop, focus
+    cooktop_kind = (next(iter(cooktop_kinds)) if len(cooktop_kinds) == 1 else "cooktop") if "cooktop" in buy else None
+    return buy, drop, focus, cooktop_kind
 
 
 def exact_models_in_text(text, products):
@@ -154,8 +160,8 @@ def model_quantities(text, models):
 def read_needs(text: str, products=()) -> dict:
     """한 발화의 변경분. 상품 선택이나 저장은 하지 않으며 실제 카탈로그의 별칭도 사용한다."""
     t = (text or "").strip()
-    buy, drop, focus = _items(t, products)
     mentions = _mentions_and_tails(t, products)
+    buy, drop, focus, cooktop_kind = _items(t, mentions)
     out: dict = {"buy": buy, "drop": drop, "prefs": {}}
     excluded = [cat for _, _, cat, _, tail in mentions if cat in drop and _EXCLUDE.search(tail)]
     if excluded:
@@ -226,6 +232,8 @@ def read_needs(text: str, products=()) -> dict:
     if dims:
         out["dimensions"] = dims
     prefs = out["prefs"]
+    if cooktop_kind:
+        prefs["cooktop_kind"] = cooktop_kind
     strict = []
     if (m := _POTS.search(t)) and (n := _n(m.group(1))):
         prefs["burners_min"] = n
@@ -273,7 +281,9 @@ def conversation_intent(text: str, read: dict) -> str:
         return "compare"
     if read.get("query"):
         return "lookup"
-    changing = any(read.get(k) for k in ("people_count", "replace", "drop", "focus", "add", "clear_budget", "budget_krw", "caps", "unit_caps", "quantities", "dimensions", "prefs", "sort"))
+    changing = any(read.get(k) for k in ("people_count", "replace", "drop", "focus", "add", "clear_budget", "budget_krw", "caps", "unit_caps", "quantities", "dimensions", "sort"))
+    # 가열 방식은 품목 이름의 일부다. "인덕션 보여줘"는 조회로 남긴다.
+    changing = changing or any(k != "cooktop_kind" for k in (read.get("prefs") or {}))
     if not changing and re.search(r"보여|보고|조회|검색|찾아", t) and not re.search(r"살|사고|구매|교체|바꾸|새로", t):
         return "lookup"
     return "update"
@@ -296,6 +306,10 @@ def merge_needs(prev: dict | None, read: dict) -> dict:
              "budget_krw": p.get("budget_krw"), "budget_scope": p.get("budget_scope"),
              "sort": read.get("sort") or p.get("sort"), "prefs": {**(p.get("prefs") or {}), **(read.get("prefs") or {})},
              "caps": {**(p.get("caps") or {}), **(read.get("caps") or {})}}
+    # 정확 모델 요청은 이번 말에서 지정한 유형만 적용한다.
+    named_cooktop = "cooktop" in buy and read.get("query")
+    if "cooktop" not in wanted or (named_cooktop and not (read.get("prefs") or {}).get("cooktop_kind")):
+        state["prefs"].pop("cooktop_kind", None)
     for key in ("quantities", "unit_caps", "dimensions"):
         if p.get(key) or read.get(key):
             state[key] = {**(p.get(key) or {}), **(read.get(key) or {})}

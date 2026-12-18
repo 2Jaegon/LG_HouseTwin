@@ -123,3 +123,15 @@ def test_budget_said_about_one_item_is_that_items_cap():
     assert s["caps"] == {"dishwasher": 500_000, "cooktop": 300_000}
     s = merge_needs(s, read_needs("전체 예산은 합쳐서 500만 원이야"))
     assert s["budget_krw"] == 5_000_000 and s["budget_scope"] == "total" and len(s["caps"]) == 2
+
+
+def test_exact_cooktop_lookup_does_not_inherit_previous_heating_type():
+    initial = merge_needs(None, read_needs("인덕션 추천해 줘"))
+    assert initial["prefs"]["cooktop_kind"] == "induction"
+    exact = merge_needs(initial, {"buy": ["cooktop"], "query": "BEY3SRBLE"})
+    assert exact["wanted"] == ["cooktop"] and exact["query"] == "BEY3SRBLE"
+    assert "cooktop_kind" not in exact["prefs"]
+    updated = merge_needs(initial, read_needs("전체 예산 500만 원"))
+    assert updated["prefs"]["cooktop_kind"] == "induction"
+    generic = merge_needs(initial, read_needs("전기레인지 보여줘"))
+    assert generic["prefs"]["cooktop_kind"] == "electric_range"

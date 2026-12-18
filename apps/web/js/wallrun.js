@@ -843,12 +843,6 @@ export function openRunEditor(mount, ctx, start = {}) {
     render();ctx.showDesignPanel?.();
     void flowRun();
   };
-  const skipGuideAnswer = field => {
-    const fs=st.flow;
-    if(!guidedKitchen(fs||{}))return;
-    const key=field==='fit'?'guide_fit_done':'guide_budget_done';
-    fs[key]=true;touch(fs,key);render();
-  };
   const showDesignFinishes = () => {
     if(!st.flow?.hauni||closed)return;
     st.hdTab='wish';
@@ -1839,7 +1833,6 @@ export function openRunEditor(mount, ctx, start = {}) {
     designPlanState: () => st.flow?.plans ? (st.flow.plans.candidates?.length ? 'ready' : 'review') : null,
     showDesignPlan: () => {st.hdTab='preview';render();ctx.showDesignPanel?.();},
     completeAppliances,
-    skipGuideAnswer,
     asked: (key) => { if (st.flow?.hauni&&!st.writing) {st.flow.asked = key || null;ctx.drafted?.();} },
     applyPatch: (patch, sentRev, sentRegion) => {
       const fs = st.flow;

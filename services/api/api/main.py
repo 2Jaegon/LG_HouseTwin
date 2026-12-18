@@ -874,6 +874,7 @@ class DesignZoneIn(BaseModel):
 
 class NeedPrefsIn(BaseModel):
     model_config = {"extra":"forbid"}
+    cooktop_kind: Optional[Literal["induction", "electric_range", "radiant", "cooktop"]] = None
     burners_min: Optional[int] = Field(None,ge=1,le=8)
     burners: Optional[int] = Field(None,ge=1,le=8)
     place_settings: Optional[int] = Field(None,ge=1,le=20)

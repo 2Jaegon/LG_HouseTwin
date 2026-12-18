@@ -198,3 +198,13 @@ def test_shared_quantity_applies_to_all_requested_categories():
     got = read_needs("냉장고는 그대로 쓰고 식기세척기랑 인덕션을 각 두 대 살 거야", CATALOG)
     assert got["quantities"] == {"dishwasher": 2, "cooktop": 2}
     assert got["drop"] == ["refrigerator"]
+
+
+def test_induction_excludes_hybrid_radiant_and_unverified_heating_types():
+    other = [P("H1", "cooktop", "하이브리드 인덕션", 100_000, kind="하이브리드"),
+             P("E1", "cooktop", "하이라이트", 110_000),
+             P("U1", "cooktop", "전기레인지 2구", 120_000)]
+    needs = {"wanted": ["cooktop"], "prefs": {"cooktop_kind": "induction"}}
+    assert set(rank_appliances(CATALOG + other, context(), WALLS, needs)["groups"][0]["skus"]) == {"C1", "C3", "CP"}
+    needs["prefs"]["cooktop_kind"] = "electric_range"
+    assert {"E1", "H1"} <= set(rank_appliances(CATALOG + other, context(), WALLS, needs)["groups"][0]["skus"])

@@ -32,6 +32,7 @@ KITCHEN_SLOT_CATS = {"refrigerator", "kimchi_refrigerator", "dishwasher", "cookt
 SKU = re.compile(r"[A-Z][A-Z0-9]{5,}")
 QTY = re.compile(r"(한|하나|두|둘|1|2)\s*대")
 BUDGET = re.compile(r"(\d[\d,]*(?:\.\d+)?)\s*(억|천만|백만|만)(?!들)\s*원?")  # '2 만들어'는 돈이 아니다
+BUDGET_WON = re.compile(r"(?<![\d.,])(\d+(?:,\d+)*)\s*원")
 BUDGET_BARE = re.compile(r"예산\s*(\d[\d,]*)(?!\s*(?:억|천만|백만|만|원))")
 PEOPLE = re.compile(r"(\d{1,2})\s*(인|명)(\s*(?:가족|가구|기준|식구|이서|이)|\s*용\s*(?:에|으로)?\s*맞춰)?")
 UNIT = {"억": 100_000_000, "천만": 10_000_000, "백만": 1_000_000, "만": 10_000}
@@ -61,6 +62,8 @@ def _budget(t: str) -> int | None:
     m = BUDGET.search(t)
     if m:
         return int(float(m.group(1).replace(",", "")) * UNIT[m.group(2)])
+    if m := BUDGET_WON.search(t):
+        return int(m.group(1).replace(",", ""))
     m = BUDGET_BARE.search(t)
     if m:
         v = int(m.group(1).replace(",", ""))
