@@ -6999,7 +6999,7 @@ export async function customer(pid) {
   const runTour = () => {
     if (popupOpen() || fitPending()) { tourLater = runTour; return; } // 다른 창이 떠 있거나 뜰 차례면 닫힌 뒤에
     // 제품을 들고 놓는 중이면 다 놓은 뒤에 (맞추기 안내를 닫자마자 놓는 중인 화면 위로 1/7이 떴다)
-    if (armed || drag) { clearTimeout(tourWait); tourWait = setTimeout(runTour, 1500); return; }
+    if (armed || drag || catalogDraft?.state()) { clearTimeout(tourWait); tourWait = setTimeout(runTour, 1500); return; }
     if (!project || !room) return;
     // 바닥 넓이(m²): 벽으로 닫힌 방들의 넓이 합 (도면 벽은 끝점을 이어도 다각형이 아니다)
     const area = ROOMS.rooms.reduce((s, r) => s + (r.area_m2 || 0), 0);
@@ -7029,7 +7029,8 @@ export async function customer(pid) {
     ];
     startTour(steps, { face: BOT_SVG });
   };
-  document.getElementById("tourBtn").onclick = runTour;
+  // 직접 누르면 들고 있던 제품을 내려놓고 바로 연다 (미루지 않는다)
+  document.getElementById("tourBtn").onclick = () => { if (catalogDraft?.state()) cancelCatalog(); if (armed) { armed = null; ghost(null); setHint(); renderLib(); } runTour(); };
   if (project && !tourSeen()) {
     if (guideState(uiState(pid), homeInfo).show) tourLater = runTour; // 맞추기 카드를 닫으면 그때 연다
     else { const onboardTimer = setTimeout(runTour, 600); cleanup.push(() => clearTimeout(onboardTimer)); }

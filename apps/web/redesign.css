@@ -858,8 +858,8 @@ html body .onb:not(.comparison-brief) .onb-card { border: 1px solid var(--line);
   .studio.walking:not(.app) .canvas > .sim-switches { top: 10px; right: 16px; }
   .studio.walking:not(.app) .view-stack { top: calc(var(--wt-top) + 12px); right: 12px; }
   /* 정보 칸은 도면 칸 아래쪽을 같은 폭으로 채운다 (위에 1px 선) */
-  .studio.walking:not(.app) .canvas .sheet:not(:empty) { left: 0; width: var(--wt-split); bottom: var(--wt-bottom); border-radius: 0; box-shadow: none; border: 0; border-top: 1px solid var(--line); border-right: 1px solid var(--line); padding: 12px 16px 56px; background: var(--sheet); }
-  /* 접기 단추는 정보 칸 아래 비워 둔 줄에 (와이파이 대역 탭 같은 맨 아랫줄을 가리지 않게) */
+  .studio.walking:not(.app) .canvas .sheet:not(:empty) { left: 0; width: var(--wt-split); bottom: var(--wt-bottom); border-radius: 0; box-shadow: none; border: 0; border-top: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 48px solid var(--sheet); padding: 12px 16px; background: var(--sheet); }
+  /* 접기 단추는 정보 칸 아래 띠(border)에: 패딩이면 켠 것이 많아 칸이 스크롤될 때 글이 단추 밑으로 지나간다 */
   .studio.walking:not(.app) .canvas .sheet-fold { left: auto; right: calc(100% - var(--wt-split) + 12px); bottom: calc(var(--wt-bottom) + 12px); box-shadow: none; border: 1px solid var(--line); }
   .studio.walking:not(.app) .canvas:has(.sheet:not(:empty)) .minimap { bottom: calc(var(--wt-bottom) + var(--sheet-h, 0px)); }
 }
