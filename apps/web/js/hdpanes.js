@@ -4,7 +4,7 @@ import { paneTabs, wirePaneTabs } from "./panetabs.js";
 
 export const HD_TABS = [["space", "공간"], ["apps", "가전"], ["wish", "설계 조건"], ["preview", "미리보기", "미리보기는 집을 바꾸지 않아요"]];
 const BY_SECTION = { location: "space", scope: "space", appliances: "apps", "model-picker": "apps", site: "wish", preferences: "wish",
-  reference: "wish", wishes: "wish", "design-profiles": "wish", "area-finishes": "wish", interests: "wish", results: "preview" };
+  reference: "wish", wishes: "wish", "design-style": "wish", "design-profiles": "wish", "area-finishes": "wish", interests: "wish", results: "preview" };
 
 /** 칸 하나가 들어갈 탭. c: {section, preview, browse}, prev: 바로 앞 칸의 탭 */
 export const hdPaneOf = (c, prev = "space") => BY_SECTION[c.section] || (c.preview ? "preview" : c.browse ? "apps" : prev);

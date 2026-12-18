@@ -36,3 +36,24 @@ test('설계 적용을 저장 중이면 늦은 채팅 patch가 영역·초안을
  const fn=vm.runInNewContext(`({${source.slice(a,b)}}).applyPatch`,e);
  const r=fn({zone_id:'l'},0,designRegionToken(e.st.flow));assert.ok(r.kept.includes('saving'));assert.equal(e.st.flow.zone.zone_id,'k');
 });
+test('the 3D room reflects preview floor materials and restores them on cancel',()=>{
+ const code=fs.readFileSync(new URL('../../apps/web/js/remodel.js',import.meta.url),'utf8');
+ const start=code.indexOf('  const setRunScene = ');
+ const end=code.indexOf('\n  };',start)+5;
+ assert.ok(start>=0&&end>start);
+ const base={placements:[],room_floors:{},room_finishes:{}};
+ const room={placements:[],room_floors:{k:{id:'stone',tone:'#E0DFD0'}},room_finishes:{}};
+ const updates=[];
+ const project={scene_state:base};
+ const env={project,pid:'project',viewer:{setFinishes:f=>updates.push(f),load:()=>{}},
+   finishSet:()=>project.scene_state.room_floors,apiUrl:path=>path};
+ const set=vm.runInNewContext(`(()=>{${code.slice(start,end)};return setRunScene;})()`,env);
+ set(room);
+ assert.equal(project.scene_state,room);
+ assert.deepEqual(updates,[room.room_floors]);
+ set({...room,placements:[{sku:'FRIDGE'}]});
+ assert.equal(updates.length,1);
+ set(base);
+ assert.equal(project.scene_state,base);
+ assert.deepEqual(updates,[room.room_floors,{}]);
+});

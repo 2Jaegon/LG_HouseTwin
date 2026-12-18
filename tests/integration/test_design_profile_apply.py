@@ -382,3 +382,43 @@ def test_style_profiles_include_editable_manual_kitchen_cabinets(env):
     assert after[manual["placement_id"]]["cab"]["finish"] != manual["cab"]["finish"]
     assert geometry(apply.json()) == geometry(before)
     assert after[outside] == next(x for x in before["scene_state"]["placements"] if x["placement_id"] == outside)
+
+def test_combined_finish_preview_and_apply_preserve_geometry(env):
+    svc, c, pid, zid, _ = env
+    original = svc.get_project(pid)
+    paper = next(f for f in svc.finishes if f.kind == "wall")
+    floor = next(f for f in svc.finishes if f.kind == "floor")
+    current_wall = {"id": paper.id, "tone": paper.tone(None).hex}
+    original["scene_state"].setdefault("room_finishes", {})[zid] = current_wall
+    cabinet = next(x for x in original["scene_state"]["placements"] if x.get("cab", {}).get("kind") == "base")
+    cabinet["cab"]["finish"]["accent"] = "walnut"
+    svc._save_project(original)
+    before = svc.get_project(pid)
+    direct_floor = {"id": floor.id, "tone": floor.tone(None).hex}
+    body = {"zone_id": zid, "action": "finishes", "design_profile_id": "dp_white_walnut",
+            "finishes": {"floor": direct_floor}, "preserve_finishes": ["floor"]}
+    route = f"/api/projects/{pid}/design/area"
+    response = c.post(f"{route}/preview", json=body)
+    assert response.status_code == 200, response.text
+    preview = response.json()
+    scene = preview["scene_state"]
+    assert scene["room_floors"][zid] == direct_floor
+    assert scene["room_finishes"][zid] == current_wall
+    assert scene["kitchen_assembly"]["design_profiles_by_zone"][zid] == "dp_white_walnut"
+    assert geometry(preview) == geometry(before)
+    assert next(x for x in scene["placements"] if x["placement_id"] == cabinet["placement_id"])["cab"]["finish"]["accent"] == "walnut"
+    assert svc.get_project(pid)["scene_state"] == before["scene_state"]
+    assert any(x["cab"]["finish"].get("front") == "walnut"
+               for x in scene["placements"] if x.get("cab"))
+    apply = c.post(f"{route}/apply", json={**body, "expected_fingerprint": preview["fingerprint"]})
+    assert apply.status_code == 200, apply.text
+    applied = apply.json()["scene_state"]
+    assert applied["placements"] == scene["placements"]
+    assert applied["room_floors"] == scene["room_floors"]
+    assert applied["room_finishes"] == scene["room_finishes"]
+    stale = c.post(f"{route}/apply", json={**body, "expected_fingerprint": preview["fingerprint"]})
+    assert stale.status_code == 409
+    undo = c.post(f"/api/projects/{pid}/assembly/undo").json()["scene_state"]
+    assert undo["placements"] == before["scene_state"]["placements"]
+    assert undo.get("room_floors", {}) == before["scene_state"].get("room_floors", {})
+    assert undo["room_finishes"] == before["scene_state"]["room_finishes"]

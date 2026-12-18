@@ -982,6 +982,8 @@ class AreaDesignIn(BaseModel):
     action: Literal["tv_storage", "finishes"]
     reference_id: Optional[str] = Field(None, max_length=64)
     finishes: Optional[AreaFinishesIn] = None
+    design_profile_id: Optional[str] = Field(None, min_length=1, max_length=64)
+    preserve_finishes: Optional[list[Literal["countertop", "wall", "floor", "cabinet"]]] = Field(None, max_length=4)
     expected_fingerprint: Optional[str] = Field(None, min_length=1, max_length=64)
 
 

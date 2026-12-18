@@ -2594,3 +2594,7 @@ button[aria-busy="true"]::after { content: ""; display: inline-block; width: .85
 .hd-on .run-ed [data-hd-top] { scroll-margin-top:80px; }
 .pal-pick:has(.ai-style-media) { border-radius: 10px; }
 .hd-on [data-hd-owned-form] .ka-dims label { grid-template-columns: minmax(0,1fr); }
+.hd-styling .hd-style-selection { margin: 10px 0; }
+.hd-styling .hd-profile-parts { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 4px 0; font-size: .83rem; }
+.hd-styling [data-hd-style-preview] { margin-top: 8px; }
+.hd-styling .dp-sws { display: none; }

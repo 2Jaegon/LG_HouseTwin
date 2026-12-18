@@ -448,11 +448,12 @@ class AsmEditMixin:
                 continue
             # rank() is the public DTO; never add the raw profile/evidence/reference item.
             rows.append(copy.deepcopy(row))
-        return {"zone_id": zone_id, "profiles": rows,
-                "scope_status": "checked" if any(members.values()) else "check",
+        visible = [group for group, ids in members.items() if ids]
+        return {"zone_id": zone_id, "profiles": rows, "visible_groups": visible,
+                "scope_status": "checked" if visible else "check",
                 "notes": [] if any(members.values()) else ["배치안을 고르면 실제 장 구성에 맞는 마감인지 다시 확인해요"]}
 
-    def _asm_apply_profile(self, p, profile_id, zone, placement_ids=None, preserve_finishes=None, source_project=None):
+    def _asm_apply_profile(self, p, profile_id, zone, placement_ids=None, preserve_finishes=None, source_project=None, *, preview=False):
         profile = self._design_profile(profile_id)
         members = self._profile_members(p, zone)
         if placement_ids is not None:
@@ -468,7 +469,7 @@ class AsmEditMixin:
                 if x["placement_id"] in ids and (x.get("cab", {}).get("parts") or {}).get("door_profile") == "shaker"}
         preserved = self._profile_preserved_finishes(p, source_project or p, zone, ids, preserve_finishes)
         if self._asm(p) is None:
-            p["scene_state"]["kitchen_assembly"] = new_assembly(self.db.next_id("asm"))
+            p["scene_state"]["kitchen_assembly"] = new_assembly("asm_new" if preview else self.db.next_id("asm"))
         counts = self._asm_apply_palette(p, pal, preserve_handles=kept, profile_members=members)
         for placement_id, finish in preserved.items():
             self._cab_set_finish(p, [placement_id], finish)
@@ -625,7 +626,7 @@ class AsmEditMixin:
 
     def _asm_apply_palette(self, p: dict, pal: dict, placement_ids=None, preserve_handles=None, profile_members=None) -> dict[str, int]:
         """그룹별로 마감을 입힌다: 상부·하부·키큰장은 설계안 줄의 장, 섬은 asm.island 장. 그룹에 장이 없으면 0으로 건너뛴다.
-        counter는 하부장 상판, island_counter는 섬 상판으로 간다. 팔레트에 없는 accent는 지운다.
+        counter는 하부장 상판, island_counter는 섬 상판으로 간다. 프로필은 명시한 마감만 바꾼다.
         placement_ids: 이 장들만 (레퍼런스가 벽 하나만 다시 만들 때). 돌려줌: 그룹별 바꾼 장 수."""
         asm = self._asm(p)
         if not asm:
@@ -652,7 +653,7 @@ class AsmEditMixin:
             counts[g] = 0
             for i in members[g] if fin else []:
                 selected = {**fin, "handle": preserve_handles[i]} if preserve_handles and i in preserve_handles else fin
-                counts[g] += self._cab_set_finish(p, [i], selected, drop=("accent",))
+                counts[g] += self._cab_set_finish(p, [i], selected, drop=() if profile_members is not None else ("accent",))
         glass = (groups.get("glass") or {}).get("glass")
         counts["glass"] = 0
         if glass:
