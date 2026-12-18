@@ -31,6 +31,16 @@ KEEP = re.compile(r"(기존\s*)?(설비|배관|급배수|수도|전기)\S*\s*(�
 FURNITURE = re.compile(r"가구\s*(변경|교체)?\s*만|장\s*만\s*(바꾸|바꿔|교체)")
 LATER = re.compile(r"나중에|건너뛰|넘어가|상관\s*없|아무거나|모르겠|몰라|패스|확인\s*필요")
 PREVIEW = re.compile(r"미리\s*보기|배치안|보여\s*줘|보여줘|만들어\s*봐")
+LAYOUT_REQUEST = re.compile(r"배치안|설계안|배치\s*(?:미리|해|바꾸|바꿔|변경|새로)|(?:새|다시)\s*(?:배치|설계)")
+APPLIANCE_MOVE = re.compile(r"(?:위치|자리)(?:도|를|은|는)?\s*(?:바꾸|바꿔|변경|옮)|(?:[을를도]\s*)?옮겨")
+APPLIANCE_KEEP = re.compile(r"(?:위치|자리)(?:도|에|는|를)?\s*(?:유지|그대로)|지금\s*자리|(?:가전|냉장고)[^,.!?]{0,12}(?:유지|그대로)")
+
+
+def _move_categories(text):
+    clauses = re.split(r"[,!.?\n]|(?<=바꾸고)\s+|(?<=옮기고)\s+", text or "")
+    return list(dict.fromkeys(cat for clause in clauses
+                              if APPLIANCE_MOVE.search(clause) and not NO_WORK.search(clause)
+                              for cat in categories_named(clause)))
 RECOMMEND = re.compile(r"추천")
 RESET = re.compile(r"처음부터|초기화|새로\s*설계|다시\s*설계")
 MANUAL = re.compile(r"직접\s*(고를|골라|고르)")
@@ -157,6 +167,8 @@ def read_design_turn(text: str, draft: dict | None = None, reader=None, *, produ
             intent = "lookup"
     is_catalog = bool(said["buy"] or said["drop"] or said.get("query") or said.get("sort") or
                       said.get("budget_krw") or said.get("caps") or said.get("clear_budget"))
+    if d.get("area_first") and _move_categories(text):
+        return read_area_turn(text, d, reader, products=products)
     if is_catalog and intent in ("lookup", "compare", "hypothetical"):
         candidate = merge_needs(d.get("needs"), {**said, "replace": bool(said["buy"]) if intent == "lookup" else said.get("replace", False)})
         if said.get("query"):
@@ -311,6 +323,29 @@ def read_area_turn(text: str, draft: dict, reader=None, *, products=()) -> dict:
         patch.update(zone_id=selected["zone_id"], zone_name=area_label(selected), zone_purpose=selected.get("purpose"))
         if purpose == "kitchen":
             patch["scope"] = "kitchen"
+    if purpose == "kitchen":
+        rule = read_patch(t)
+        move = _move_categories(t)
+        style_words = rule.get("finish") or patch.get("finish")
+        catalog_request = ((product_context or categories_named(t)) and not APPLIANCE_KEEP.search(t)
+                           or rule.get("recommend") or rule.get("manual")
+                           or rule.get("budget_krw"))
+        if move or (style_words and not catalog_request and not LAYOUT_REQUEST.search(t)):
+            # A finish request only changes the draft's finish settings, even if a
+            # generic "show me" or the language reader supplied preview/selection.
+            result = {k: patch[k] for k in ("zone_id", "zone_name", "zone_purpose", "scope") if k in patch}
+            if style_words:
+                result["finish"] = style_words
+            if rule.get("preserve_finishes"):
+                result["preserve_finishes"] = rule["preserve_finishes"]
+            if move:
+                result.update(move_existing=move, preview=True)
+                return {"patch": result, "ask": None, "message": "선택한 주방에서 말씀하신 가전의 위치를 바꾸는 배치안을 볼게요."}
+            result["finish_only"] = True
+            question = "이 영역에 적용할 색·마감 조합을 골라 주세요."
+            return {"patch": result, "ask": {"key": "finish_profiles", "question": question,
+                "choices": [{"label": "색·마감 보기", "action": "finish-profiles"}]},
+                "message": f"{area_label(selected)}의 색·마감 조건을 정했어요. {question}"}
     needs_wall = bool(re.search(r"(이|그|저)\s*벽|벽\s*(에|쪽|면)|냉장고장|붙박이|상부장", t))
     if needs_wall:
         patch["needs_wall"] = True

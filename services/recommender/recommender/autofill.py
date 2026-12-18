@@ -104,7 +104,10 @@ def _plan_side(c: dict, z: dict, a: float, b: float, side: str, ends: dict) -> d
     landing = min(rule("landing_w"), rem) if (talls or c.get("lead")) and rem >= smin else 0.0
     tail = rem - landing
     prep = prep_min
-    if 0.5 < tail < smin:  # 짧은 나머지는 손질 작업대(없으면 첫 작업대)를 넓힌다
+    if c.get("essential_only"):
+        landing = 0.0
+        tail = min(max(0.0, rem), c.get("extra_storage_mm", 0.0))
+    elif 0.5 < tail < smin:  # 짧은 나머지는 손질 작업대(없으면 첫 작업대)를 넓힌다
         if prep_min:
             prep, tail = prep + tail, 0.0
         elif landing:
@@ -137,7 +140,7 @@ def _plan_side(c: dict, z: dict, a: float, b: float, side: str, ends: dict) -> d
         if m["role"] == "filler":
             nb = seq[i + 1] if i + 1 < len(seq) else seq[i - 1]
             m["d"] = nb["d"]
-    x = a
+    x = b - sum(m["w"] for m in seq) if c.get("essential_only") and side == "r" else a
     for m in seq:
         m["s0"] = round(x, 1)
         x += m["w"]
@@ -184,6 +187,8 @@ def _uppers(c: dict, z: dict, base: list[dict], ends: dict, issues: list) -> lis
             holes.append((hs, hs + HOOD_W))
         else:
             issues.append({"code": "hood_window", "level": "check", "label": "조리기기 위가 창이라 후드장을 두지 않았어요. 후드 자리를 따로 정해 주세요"})
+    if c.get("essential_only") and not c.get("optional_uppers"):
+        return out
     segs = []
     for s0, s1 in z["wall"]:
         a, b = max(s0, x0), min(s1, x1)
@@ -273,6 +278,8 @@ def _fill_wall(c: dict) -> dict:
 def fill_wall(c: dict) -> dict:
     """필수 배치를 먼저 해결한 뒤 명시된 가구 구성을 적용한다. 미지정이면 legacy와 동일하다."""
     from .kitchen_composition import compose, normalize_composition, pantry_request
+    if c.get("essential_only"):
+        return _fill_wall(c)
     if normalize_composition(c.get("composition")) is None:
         return _fill_wall(c)
     base = _fill_wall(c)

@@ -159,7 +159,18 @@ export function applyPatch(fs, patch = {}, sentRev = 0, h = {}) {
     if(stale('pickMode')||stale('no_appliances'))kept.push('pickMode');
     else { const mode=patch.manual?'manual':'recommend';if(chooseApplianceMode(fs,mode))changed.push('pickMode');actions.push(mode); }
   }
-  if (patch.preview) actions.push("preview");
+  if (patch.finish_only && fs.areaFirst && !stale('finish')) actions.push('finishes');
+  if (patch.move_existing?.length && fs.areaFirst && !stale('existing') && !stale('no_appliances')) {
+    const targets = h.existingList?.().target || [];
+    const matches = patch.move_existing.map(category => targets.filter(item => h.product?.(item.sku)?.category === category));
+    if (matches.every(items => items.length === 1)) {
+      for (const [item] of matches) setExisting(fs, item, true, 'move');
+      set('no_appliances', false);
+      if (fs.pickMode === 'none') fs.pickMode = null;
+      changed.push('existing');
+    } else actions.push('choose-existing');
+  }
+  if (patch.preview && !patch.finish_only && (!patch.move_existing || changed.includes('existing'))) actions.push("preview");
   if (changed.length) fs.draftRev = (fs.draftRev || 0) + 1;
   return { changed: [...new Set(changed)], kept, actions };
 }

@@ -104,3 +104,13 @@ test('API가 기존 scene_state와 함께 내부 적용 실패를 돌려줘도 �
 
 
 test('selecting a profile can render and save the active appliance flow without treating guidance as SKU statuses',()=>{const e=env();e.st.flow.designProfiles=[profile];e.touch=touch;e.esc=s=>String(s);e.profileCardsHtml=picker.profileCardsHtml;let rendered='',saved;e.render=()=>{rendered=flowHtml(e.st.flow,{nameOf:s=>s,products:()=>[],designApps:()=>'',designPrefs:()=>actual('designProfilesHtml',e)(e.st.flow)});saved=draftOf(e.st.flow);};assert.doesNotThrow(()=>actual('selectDesignProfile',e)(profile.profile_id));assert.match(rendered,/data-design-profile="dp_white_wood" aria-pressed="true"/);assert.equal(saved.regions.k.design_profile_id,profile.profile_id);assert.equal(e.st.flow.status,null);assert.match(e.st.flow.designProfileNote,/다시|미리/);});
+
+
+
+test('채팅의 마감 전용 요청은 배치안을 다시 실행하지 않고 구성 탭을 연다',()=>{
+ const s=make(), plans=s.plans={candidates:[{id:'old'}]};s.skus=['FRIDGE'];
+ const r=applyPatch(s,{finish:['모던'],finish_only:true,preview:true},s.draftRev);
+ assert.deepEqual(r.actions,['finishes']);
+ assert.deepEqual(s.skus,['FRIDGE']);assert.equal(s.plans,plans);
+ assert.deepEqual(s.finish,['모던']);
+});

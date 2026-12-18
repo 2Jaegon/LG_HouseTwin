@@ -1536,6 +1536,9 @@ class CandWallIn(BaseModel):
     lead: bool = False
     dw_first: bool = False  # 식기세척기를 싱크 앞(키큰장 쪽)에
     fridges: Optional[list[Annotated[int, Field(ge=0, lt=12)]]] = Field(None, max_length=12)  # 이 벽이 맡을 냉장고 번호 (보관 구역 분리)
+    span_mm: Optional[list[Annotated[float, Field(ge=0, allow_inf_nan=False)]]] = Field(None, min_length=2, max_length=2)
+    extra_storage_mm: float = Field(0, ge=0, allow_inf_nan=False)
+    optional_uppers: bool = False
 
 
 class PeninsulaIn(BaseModel):
@@ -1574,9 +1577,10 @@ class PlanningOptionsIn(BaseModel):
 
 class CandSpecIn(BaseModel):
     model_config = {"extra": "forbid"}
-    layout: Literal["straight", "l", "u", "galley", "island", "peninsula"]
+    layout: Literal["straight", "l", "u", "galley", "island", "peninsula", "distributed"]
     walls: list[CandWallIn] = Field(max_length=3)
     appliance_only: bool = False
+    appliance_first: bool = False
     island: bool = False
     peninsula: Optional[PeninsulaIn] = None
     pantry: bool = False
@@ -1681,6 +1685,7 @@ class PlansIn(BaseModel):
     island_shapes: Optional[list[Literal["rectangle","waterfall","l_return","dining_recess","peninsula"]]] = Field(None,max_length=5)
     dining_mode: Optional[Literal["separate","island","none"]] = None
     dining_seats: Optional[int] = Field(None,ge=1,le=6)
+    dining_required: Optional[bool] = None  # 미지정은 기존 API와 같이 사용자가 고른 식사 조건
     display_tall: Optional[Literal["off","prefer"]] = None
     hood_style: Optional[Literal["hidden","chimney"]] = None
     construction: Optional[Literal["keep", "furniture", "utilities"]] = None  # 공사 범위: 설비 유지(keep·furniture)면 공사가 필요한 안은 따로
@@ -1719,6 +1724,7 @@ def assembly_plans(pid: str, body: PlansIn, s: Service = S):
                                 island_shapes=body.island_shapes,dining_mode=body.dining_mode,dining_seats=body.dining_seats,
                                 display_tall=body.display_tall,hood_style=body.hood_style,reuse_ids=body.reuse_ids,
                                 construction=body.construction,priority=body.priority,
+                                dining_required=body.dining_required,
                                 kitchen_confirmation=body.kitchen_check.model_dump() if body.kitchen_check else None)
     except NotFound:
         raise
