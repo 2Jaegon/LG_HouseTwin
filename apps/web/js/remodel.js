@@ -27,6 +27,7 @@ import { nearWalls, openRunEditor } from "./wallrun.js";
 import { APP_CATS } from "./planflow.js";
 import { kitchenCheckHtml, wireKitchenCheck } from "./kitchencheck.js";
 import { designZoneAt, designZoneLabel, zoneName, areaChatChoices, areaChatQuestion, applianceChoiceMode } from './areadesign.js';
+import { surveyStep } from './hauniguided.js';
 import { rankedFamilies } from "./kitchenrecommendations.js";
 import { comparisonRequest, comparisonZone, openComparisonBrief } from "./comparisonbrief.js";
 import { gapNotes } from "./gapnote.js";
@@ -5987,11 +5988,34 @@ export async function customer(pid) {
     const result=summary.guided_kitchen&&runEd?.designPlanState?.();
     const selected=!!summary.zone_id||summary.scope==='wall',question=summary.scope==='wall'?'벽 한 면 설계를 이어서 볼까요?':summary.asked==='finish_profiles'?areaChatQuestion(summary):result==='ready'?'첫 배치안을 만들었어요. 미리보기에서 확인해 보세요.':result==='review'?'배치 조건을 확인해 주세요.':areaChatQuestion(summary),selection=!summary.no_appliances&&['recommend','manual'].includes(summary.appliance_mode);
     const zs=summary.zones||[],counts=new Map(),options=result&&summary.asked!=='finish_profiles'?[{label:'미리보기 보기',action:'show-plan'}]:areaChatChoices(summary);
-    panel.innerHTML=`${continued?`<p class="hint-sm" data-hd-resume-summary>${esc(needsSummary(summary.needs))}${summary.skus?.length?` · 담은 가전 ${summary.skus.length}대 (${esc([...new Set(summary.skus)].join(' · '))})`:''}</p>`:''}<b>${selected&&!selection?`${esc(zoneName({name:summary.zone_name,purpose:summary.zone_purpose}))} · `:''}${esc(question)}</b>${selected?`${summary.zone_purpose==='kitchen'&&summary.skus?.length?`<p class="hint-sm" data-hd-chat-picked>${[...new Set(summary.skus)].map(s=>`${esc(nameOf(s))} ${summary.skus.filter(x=>x===s).length}대`).join(' · ')}</p>`:'<p class="hint-sm">왼쪽 내 설계와 같은 영역을 편집해요.</p>'}<div class="chips">${options.map((o,i)=>`<button type="button" class="chip" data-chat-intent="${i}">${esc(o.label)}</button>`).join('')}</div>`:`<div class="chips">${zs.map(z=>{const key=zoneName(z),n=(counts.get(key)||0)+1;counts.set(key,n);return `<button type="button" class="chip" data-chat-zone="${esc(z.zone_id)}">${esc(key)}${zs.filter(x=>zoneName(x)===key).length>1?` ${n}`:''}</button>`;}).join('')||'<button type="button" class="chip" data-chat-mark-area>영역 표시하기</button>'}</div>`}`;
+    const survey = summary.guided_kitchen && summary.appliance_mode && !result && summary.asked !== 'finish_profiles' ? surveyStep(summary) : null;
+    const previousPeople = survey === 'people' && panel.querySelector('[data-chat-people]');
+    const previousCount = previousPeople?.dataset?.zone === summary.zone_id ? previousPeople.querySelector('input') : null;
+    const retainedValue = previousCount?.value || '';
+    const restoreCountFocus = previousCount && document.activeElement === previousCount;
+    const answer = survey === 'people'
+      ? `<form class="hd-people-form" data-chat-people data-zone="${esc(summary.zone_id)}">
+           <input type="number" min="1" max="12" step="1" inputmode="numeric" aria-label="가구원 수" placeholder="예: 5" required>
+           <span aria-hidden="true">명</span><button type="submit" class="chip">확인</button>
+         </form>`
+      : options.length ? `<div class="chips">${options.map((o,i)=>`<button type="button" class="chip" data-chat-intent="${i}">${esc(o.label)}</button>`).join('')}</div>` : '';
+    panel.innerHTML=`${continued?`<p class="hint-sm" data-hd-resume-summary>${esc(needsSummary(summary.needs))}${summary.skus?.length?` · 담은 가전 ${summary.skus.length}대 (${esc([...new Set(summary.skus)].join(' · '))})`:''}</p>`:''}<b>${selected&&!selection?`${esc(zoneName({name:summary.zone_name,purpose:summary.zone_purpose}))} · `:''}${esc(question)}</b>${selected?`${summary.zone_purpose==='kitchen'&&summary.skus?.length?`<p class="hint-sm" data-hd-chat-picked>${[...new Set(summary.skus)].map(s=>`${esc(nameOf(s))} ${summary.skus.filter(x=>x===s).length}대`).join(' · ')}</p>`:'<p class="hint-sm">왼쪽 내 설계와 같은 영역을 편집해요.</p>'}${answer}`:`<div class="chips">${zs.map(z=>{const key=zoneName(z),n=(counts.get(key)||0)+1;counts.set(key,n);return `<button type="button" class="chip" data-chat-zone="${esc(z.zone_id)}">${esc(key)}${zs.filter(x=>zoneName(x)===key).length>1?` ${n}`:''}</button>`;}).join('')||'<button type="button" class="chip" data-chat-mark-area>영역 표시하기</button>'}</div>`}`;
+    if (survey === 'people') {
+      const form = panel.querySelector('[data-chat-people]');
+      const count = form.querySelector('input');
+      count.value = retainedValue;
+      if (restoreCountFocus) count.focus({preventScroll:true});
+      form.onsubmit = e => {
+        e.preventDefault();
+        if (!form.reportValidity()) return;
+        const people = count.valueAsNumber;
+        if (Number.isInteger(people) && people >= 1 && people <= 12) void ask(`${people}명이 같이 살아요`);
+      };
+    }
     panel.querySelectorAll('[data-chat-zone]').forEach(b=>b.onclick=()=>runEd?.selectZone?.(b.dataset.chatZone));
     panel.querySelectorAll('[data-chat-intent]').forEach(b=>b.onclick=()=>{const option=options[+b.dataset.chatIntent],mode=applianceChoiceMode(option);if(mode)showHauniAppliances(mode);else if(option.action==='prepare')runEd?.prepareAppliances(option.mode);else if(option.action==='guide-skip')runEd?.skipGuideAnswer(option.field);else if(option.action==='complete-appliances')runEd?.completeAppliances();else if(option.action==='show-plan')runEd?.showDesignPlan();else if(option.action==='finish-profiles')showHauniDesignFinishes();else if(option.action==='finishes'){showHauniDesignFinishes();const detail=document.querySelector('[data-panel-section="area-finishes"]');if(detail&&!detail.closest('[data-panel-section="design-style"]')){revealPane(detail);detail.open=true;detail.scrollIntoView({block:'nearest'});}}else if(option.action==='browse')runEd?.browseCatalog?.(option.tab);else if(option.say)ask(option.say);});
     panel.querySelector('[data-chat-mark-area]')?.addEventListener('click',()=>{runEd?.cancel();document.getElementById('pinBtn')?.click();});
-    botIn.placeholder=!selected?'예) 주방을 꾸며 줘':summary.zone_purpose==='kitchen'?'예) 기존 가전 유지하고 가구와 마감만 바꿔 줘':summary.zone_purpose==='living'?'예) 소파는 유지하고 TV장을 추가하고 싶어':'예) 침대는 유지하고 책상을 고르고 싶어';
+    botIn.placeholder=!selected?'예) 주방을 꾸며 줘':survey==='products'?'예) 냉장고 1대와 인덕션을 새로 살래요':summary.zone_purpose==='kitchen'?'예) 기존 가전 유지하고 가구와 마감만 바꿔 줘':summary.zone_purpose==='living'?'예) 소파는 유지하고 TV장을 추가하고 싶어':'예) 침대는 유지하고 책상을 고르고 싶어';
   }
   const ask = async (prompt, image = null, extra = {}, reply = null) => {
     if (botForm.dataset.busy) return;

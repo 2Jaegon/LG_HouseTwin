@@ -15,7 +15,7 @@ import os
 
 from recommender.style_ref import ReferenceAnalysis, validate
 
-from .ai_style import CHAT_PROVIDERS, GEMINI_MODEL, chat_client, gemini_keys
+from .ai_style import CHAT_PROVIDERS, GEMINI_MODEL, chat_client, chat_extra, gemini_keys
 
 log = logging.getLogger(__name__)
 PROMPT_VERSION = "ref-v1"
@@ -62,6 +62,26 @@ def status() -> dict:
             "note": "하우니 대화는 규칙 해석이라 사진을 볼 수 없어 사진 분석 모델을 따로 써요"}
 
 
+def _gemini_schema(node):
+    """Gemini의 구조화 출력 문법에서 제약을 줄이고 원래 모델로 후검증한다."""
+    if isinstance(node, list):
+        return [_gemini_schema(item) for item in node]
+    if not isinstance(node, dict):
+        return node
+    annotations = {"title", "default", "minLength", "maxLength", "minItems", "maxItems", "minimum", "maximum"}
+    return {
+        key: {name: _gemini_schema(field) for name, field in value.items()}
+        if key in ("$defs", "properties") else _gemini_schema(value)
+        for key, value in node.items() if key not in annotations
+    }
+
+
+def _gemini_response_format() -> dict:
+    schema = _gemini_schema(ReferenceAnalysis.model_json_schema())
+    schema["properties"].pop("analyzed_by", None)  # 서버가 기록한다.
+    return {"type": "json_schema", "json_schema": {"name": "PhotoReference", "schema": schema}}
+
+
 def analyze(data: bytes, mime: str, ref_id: str, client=None) -> ReferenceAnalysis:
     p = "claude" if client is not None else provider()
     if p is None:
@@ -73,10 +93,17 @@ def analyze(data: bytes, mime: str, ref_id: str, client=None) -> ReferenceAnalys
     try:
         if p in CHAT_PROVIDERS:
             oc = chat_client(p, timeout=float(os.getenv("REF_AI_TIMEOUT_S", 60)), max_retries=1)
-            r = oc.chat.completions.parse(model=model, response_format=ReferenceAnalysis, messages=[
+            gemini = p == "gemini"
+            fmt = _gemini_response_format() if gemini else ReferenceAnalysis
+            r = oc.chat.completions.parse(model=model, response_format=fmt, messages=[
                 {"role": "system", "content": SYSTEM},
-                {"role": "user", "content": [{"type": "text", "text": user}, {"type": "image_url", "image_url": {"url": f"data:{mime};base64,{b64}"}}]}])
-            out = r.choices[0].message.parsed
+                {"role": "user", "content": [{"type": "text", "text": user}, {"type": "image_url", "image_url": {"url": f"data:{mime};base64,{b64}"}}]}],
+                **(chat_extra(p, model) if gemini else {}))
+            message = r.choices[0].message
+            if gemini:
+                out = ReferenceAnalysis.model_validate_json(message.content) if message.content else None
+            else:
+                out = message.parsed
         else:
             if client is None:
                 import anthropic
