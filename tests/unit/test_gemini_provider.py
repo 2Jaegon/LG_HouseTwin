@@ -173,6 +173,51 @@ def test_reference_photo_can_use_gemini(only_gemini):
     assert st["available"] and st["provider"] == "gemini" and st["model"].startswith("gemini")
 
 
+def test_reference_photo_uses_a_simplified_gemini_schema(only_gemini, monkeypatch):
+    import json
+    from core import ai_reference
+
+    sent = {}
+
+    def parse(**kw):
+        sent.update(kw)
+        content = json.dumps({"referenceId": "from-model", "title": "밝은 ㄱ자 주방",
+                              "layoutPreferences": {"primary": "l"},
+                              "materialPreferences": {"lower": "#e5e5e5"}})
+        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=content))])
+
+    client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(parse=parse)))
+    monkeypatch.setattr(ai_reference, "chat_client", lambda *a, **kw: client)
+    result = ai_reference.analyze(b"photo", "image/jpeg", "upload")
+    assert result.referenceId == "upload"
+    assert result.layoutPreferences.primary == "l"
+    assert result.materialPreferences.lower == "#e5e5e5"
+    assert result.analyzed_by["photo_checked"]
+    assert sent["reasoning_effort"] == ai_reference.chat_extra("gemini")["reasoning_effort"]
+    wire = sent["response_format"]["json_schema"]["schema"]
+    assert {"title", "presetRules", "layoutPreferences", "materialPreferences"} <= wire["properties"].keys()
+    assert "analyzed_by" not in wire["properties"]
+    assert '"maxItems"' not in json.dumps(wire)
+    assert '"minimum"' not in json.dumps(wire)
+    assert "maxItems" in ai_reference.ReferenceAnalysis.model_json_schema()["properties"]["unknownFields"]
+
+
+@pytest.mark.parametrize("payload", [
+    '{"referenceId":"photo","title":"사진","materialPreferences":{"lower":"red"}}',
+    '{"referenceId":"photo","title":"사진","roomWidthMm":1200}',
+    '{"referenceId":"photo","title":"사진","colorPalette":[' + ','.join(['"#ffffff"'] * 9) + ']}',
+])
+def test_reference_photo_still_validates_gemini_json(only_gemini, monkeypatch, payload):
+    from core import ai_reference
+
+    completion = SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=payload))])
+    parse = lambda **kw: completion
+    client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(parse=parse)))
+    monkeypatch.setattr(ai_reference, "chat_client", lambda *a, **kw: client)
+    with pytest.raises(ai_reference.RefAIFailed):
+        ai_reference.analyze(b"photo", "image/jpeg", "upload")
+
+
 # 키 여러 개: 한 키가 한도(429)에 걸리면 잠시 쉬게 하고 다음 키로 보낸다
 
 def _spent():
