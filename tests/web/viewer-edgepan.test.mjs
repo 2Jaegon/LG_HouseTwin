@@ -35,7 +35,7 @@ function setup() {
     handlers: { onHoldMove: (h, at) => calls.push({ type: 'held', at: [...at], edgePanning: !!h.edgePanning }),
       block: (h, from, to) => { calls.push({ type: 'block', edgePanning: !!h.edgePanning }); return to; },
       onHover: p => calls.push({ type: 'hover', at: [...p] }) },
-    setCarve() {}, surfaceHit: () => null, stretchAt: () => 0, ringAt: () => false, hoverHit: () => null, wake() {},
+    setCarve() {}, setRowLine() {}, surfaceHit: () => null, stretchAt: () => 0, ringAt: () => false, hoverHit: () => null, wake() {},
     topY: () => 0, rotY: (kind, yaw) => -yaw, calls, setDoors: (w) => w,
   };
   // 바닥 레이 교차 대신 움직인 카메라에 따른 같은 화면점의 바닥 좌표를 준다.

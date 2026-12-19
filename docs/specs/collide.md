@@ -72,7 +72,7 @@
   - `POST /api/projects/{pid}/groups {ids}` 묶기 (두 개 이상)
   - `DELETE /api/projects/{pid}/groups/{gid}` 풀기 (자리·색 그대로)
   - `POST /api/projects/{pid}/groups/{gid}/move {delta_xz, check}` 한꺼번에 옮기기
-  - `POST /api/projects/{pid}/move-many {ids, delta_xz, check}` 묶지 않고 여러 개 고른 것을 한꺼번에 (그룹 이동과 같은 검사, `move_many`)
+  - `POST /api/projects/{pid}/move-many {ids, delta_xz, check}` 묶지 않고 여러 개 고른 것을 한꺼번에 (그룹 이동과 같은 검사, `move_many`). 둘 다 `delta_y`(m)를 주면 벽에 건 것만 같은 만큼 올리고 내린다. 하나라도 바닥·천장에 닿으면 다 같이 거기까지
 - 그룹 이동은 구성원 각자의 실제 상자로 바깥 물체만 검사하고, 하나라도 막히면 다 같이 그 자리에서 멈춘다. 일부만 옮겨져 저장되는 일은 없다.
 - 고정한 가구가 들어 있으면 그룹을 옮기지 않는다 (안내만).
 - 그룹은 평행 이동만 한다. 돌리기 고리·회전 버튼은 그룹일 때 숨긴다. 돌리려면 풀고 하나씩.
@@ -114,6 +114,7 @@
 
 `POST /api/projects/{pid}/selection {op, ids, objects, delta_xz?, turn_rad?, poses?, dry_run?}` (`core/service_select.py`, 서비스 계층 `edit_selection`).
 
+- 상부장처럼 벽에 거는 맞춤장은 여러 개 고를 수 있고(높이·깊이 맞추기) 같이 옮길 수 있다. 돌리기(`op=turn`)는 벽에서 떨어지니 막고 단추도 숨긴다. 벽걸이 TV·에어컨·매단 물건은 여전히 못 고른다.
 - `op=move`: 고른 것(위에 올린 것·장 속 가전·같이 놓은 하부장 포함)을 모두 같은 거리만큼. 간격·방향·바닥 높이 그대로, 하나씩 붙이기(스냅)를 하지 않는다.
 - `op=turn`: 고른 것 전체 바닥 윤곽을 감싸는 사각형의 가운데(`pivot`)를 기준으로 한 묶음으로 돈다. 3D 바닥과 도면에 기준점을 표시한다. 90° 버튼(⟲·⟳)과 R·./, 키(45°, Alt 15°). 도는 길도 조금씩 나눠 검사한다(`collide.turn_sweep`).
 - 막힘 판정은 예전 편집 규칙 그대로: 벽·문 자리, 고르지 않은 가구·가전, 도면 바깥. 구성원끼리는 서로 막지 않고, 스캔 식탁 밑 의자처럼 허용하던 겹침(`tucks`, 처음부터 겹쳐 있던 것)은 그대로 둔다. 문을 막게 되면 막는다.
