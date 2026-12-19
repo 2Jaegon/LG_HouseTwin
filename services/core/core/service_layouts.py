@@ -247,7 +247,12 @@ class LayoutMixin:
                 item.pop("cab_home", None)
                 item["cab_made"] = False
         apps = dict(apps)
-        extra = self._take_extra_units(q, spec, apps.pop("extra", None) or [])
+        remaining = list(apps.pop("extra", None) or [])
+        oven_wall = next((w["wall_id"] for w in spec["walls"] if "tall" in (w.get("roles") or ())), None)
+        oven = next((a for a in remaining if self._built_in_oven(a)), None) if oven_wall else None
+        if oven:
+            remaining.remove(oven)
+        extra = self._take_extra_units(q, spec, remaining)
         if spec.get("appliance_only"):
             if spec.get("clear_objects") and not spec.get("furniture_review"):
                 self._area_check_clear(room, spec["clear_objects"])
@@ -321,7 +326,10 @@ class LayoutMixin:
                     lim=[max(lim[0],fs["limit"][0]),min(lim[1],fs["limit"][1])]
                 fs["limit"] = lim
                 fs["zone_id"] = spec.get("zone_id")
-            out = self._asm_fill(room, q, w["wall_id"], {**apps, "pantry": bool(spec.get("pantry"))}, w.get("tall_side"), False, fs)
+            wall_apps = {**apps, "pantry": bool(spec.get("pantry"))}
+            if oven and w["wall_id"] == oven_wall:
+                wall_apps["oven"] = oven
+            out = self._asm_fill(room, q, w["wall_id"], wall_apps, w.get("tall_side"), False, fs)
             if not out["ok"]:
                 issues = out["plan"]["issues"]
                 if fs.get("limit"):  # 영역이 벽 일부만 덮어 모자란 것인지 알 수 있게
