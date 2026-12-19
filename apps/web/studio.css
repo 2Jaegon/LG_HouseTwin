@@ -1363,6 +1363,7 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .cab-elev .el-svg.arming { cursor: crosshair; }
 .cab-elev .el-ghost rect { fill: rgba(165, 0, 52, .08); stroke: var(--lg-red, #a50034); stroke-width: 8; stroke-dasharray: 28 18; pointer-events: none; }
 .cab-elev .el-ghost text { font-size: .8em; fill: var(--lg-red, #a50034); text-anchor: middle; dominant-baseline: middle; font-weight: 600; pointer-events: none; }
+.cab-elev .el-row { stroke: var(--lg-red, #a50034); stroke-width: 8; pointer-events: none; }
 .cab-elev .el-whole { margin: 0; }
 .el-arm { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13px; }
 .el-arm span { flex: 1 1 100%; color: var(--ink); font-weight: 600; }
@@ -2649,3 +2650,25 @@ button[aria-busy="true"]::after { content: ""; display: inline-block; width: .85
 .hd-styling .hd-profile-parts { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 4px 0; font-size: .83rem; }
 .hd-styling [data-hd-style-preview] { margin-top: 8px; }
 .hd-styling .dp-sws { display: none; }
+
+/* ---------- 붙박이장 디자인 판 (closetdesign.js) ---------- */
+.cd-panel .pane-tabs button { padding-inline: 2px; white-space: nowrap; }
+.cd-panel .cab-page { display: grid; gap: 12px; }
+.cd-panel .cab-page[hidden] { display: none; }
+.cd-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.cd-tile { display: grid; justify-items: center; gap: 6px; min-height: 44px; padding: 10px 4px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--sheet); color: var(--ink); box-shadow: none; font-size: 12.5px; font-weight: 600; }
+.cd-tile svg { width: 60px; height: 71px; display: block; }
+.cd-tile span { line-height: 1.25; word-break: keep-all; }
+.cd-tile:hover { border-color: var(--ink); background: var(--sheet); }
+.cd-tile.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.cd-count { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; }
+.cd-count button { width: 36px; height: 36px; padding: 0; font-size: 18px; line-height: 1; }
+.cd-count b { min-width: 36px; text-align: center; font-variant-numeric: tabular-nums; }
+.cd-count em { margin-left: auto; font-style: normal; font-weight: 500; color: var(--graphite); font-variant-numeric: tabular-nums; }
+.cd-now { margin: 0; font-size: 14px; }
+.cd-panel .tool-row { margin: 0; padding: 0; border: 0; }
+.cd-foot { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.cd-foot:empty { display: none; }
+.cd-foot #closetAll { flex: 1; }
+.cab-sw.k-plaster i { background: radial-gradient(circle at 30% 35%, rgba(255, 255, 255, .35) 0 22%, transparent 45%), radial-gradient(circle at 70% 65%, rgba(0, 0, 0, .07) 0 20%, transparent 42%), var(--sw); }
+@media (pointer: coarse) { .cd-count button, .cd-panel .cab-sw { width: 44px; height: 44px; } }

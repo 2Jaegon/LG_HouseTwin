@@ -335,9 +335,10 @@ body[data-route="home"] .sample b { padding: 0; font-size: 14px; word-break: kee
 .recent .list { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
 .recent .proj { border: 1px solid var(--line); border-radius: 12px; box-shadow: none; }
 .recent .proj:hover { box-shadow: none; border-color: var(--ink); }
-.recent .proj > a { padding: 8px; gap: 0 12px; }
+.recent .proj > a { width: 100%; padding: 8px; gap: 0 12px; }
 .recent .proj > a b { padding: 0 44px 0 0; }
 .recent .proj .sample-img .ic { width: 28px; height: 28px; }
+.home-pic img + .ic { display: none; } /* 그림을 못 받았을 때만 아이콘 */
 .recent .proj-del { top: 50%; right: 8px; transform: translateY(-50%); width: 36px; min-width: 36px; height: 36px; background: none; color: var(--graphite); }
 .recent .proj-del:hover { background: var(--drafting); color: var(--ink); transform: translateY(-50%); }
 .recent .proj-del.ask { width: auto; background: var(--lg); color: #fff; }
@@ -355,6 +356,10 @@ body[data-route="home"] .sample b { padding: 0; font-size: 14px; word-break: kee
   body[data-route="home"] .samples { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   body[data-route="home"] .hero { gap: 24px 40px; padding-top: calc(var(--topbar) + 32px); }
   body[data-route="home"] .recent { padding-top: 24px; }
+  /* 최근에 만든 집은 그림이 먼저다: 카드 폭을 다 쓰는 집 그림 위, 이름과 지우기는 아래 한 줄 */
+  .recent .proj > a { grid-template-columns: minmax(0, 1fr); gap: 0; padding-bottom: 2px; }
+  .recent .proj > a b { padding: 0 44px 0 6px; line-height: 44px; }
+  .recent .proj-del, .recent .proj-del:hover { top: auto; bottom: 6px; transform: none; }
 }
 @media (min-width: 761px) and (max-width: 1100px) {
   body[data-route="home"] .start-box:has(.samples) { grid-template-columns: minmax(0, 1fr); }
@@ -365,6 +370,7 @@ body[data-route="home"] .sample b { padding: 0; font-size: 14px; word-break: kee
   body[data-route="home"] .samples { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   body[data-route="home"] .sample, .recent .proj > a, .homes a { grid-template-columns: 112px minmax(0, 1fr); }
   .recent .list { grid-template-columns: minmax(0, 1fr); }
+  .recent .proj > a { grid-template-columns: 148px minmax(0, 1fr); } /* 집 그림은 샘플 사진보다 자잘해서 조금 더 크게 */
   .hauni-start, .recent .proj-del { min-height: 44px; height: 44px; }
   .recent .proj-del { width: 44px; min-width: 44px; }
   body[data-route="home"] .start-foot .primary { min-height: 44px; }

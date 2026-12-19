@@ -15,10 +15,11 @@ from typing import Iterable
 from core.models import Room
 from core.store import atomic_write_bytes
 from recommender.ceiling_finish import surface_for_state
-from recommender.cabinet import palette
+from recommender.cabinet import finish_tint, palette
 
 from .outline import floor_outline
 from .cabinet_parts import cabinet_layout, counter_holes
+from .closet_design import object_design
 from .plan_builtin_parts import builtin_parts
 from .wall_gaps import corner_fill, slabs_of_walls
 
@@ -118,8 +119,9 @@ def boxes_for_room(room: Room, state: dict | None = None) -> list[dict]:
     joined = {oid: {"band": g.band, "group": i, "top_m": g.top_m} for i, g in enumerate(room.joined_groups) for oid in g.object_ids}
     for ob in room.objects:
         builtin = getattr(ob, "plan_builtin", None)
-        extras = {**({"plan_builtin": builtin.model_dump(),
-                      "builtin_parts": builtin_parts((ob.bbox_m.w, ob.bbox_m.h, ob.bbox_m.d), builtin.door_count)} if builtin else {}),
+        design = object_design(ob, state) if builtin else None
+        extras = {**({"plan_builtin": builtin.model_dump(), "builtin_design": design,
+                      "builtin_parts": builtin_parts((ob.bbox_m.w, ob.bbox_m.h, ob.bbox_m.d), design["doors"], design)} if builtin else {}),
                   **({"joined": joined[ob.object_id]} if ob.object_id in joined else {})}
         boxes.append({"name": ob.object_id, "kind": "object", "center": list(ob.position),
                       "size": [ob.bbox_m.w, ob.bbox_m.h, ob.bbox_m.d], "yaw": ob.yaw_rad, "color": colors["object"],
@@ -177,7 +179,6 @@ def finish_role(cab: dict, role: str, part_name: str = "") -> tuple[str, str | N
 
 def _cabinet_material(cab, role, part_name=""):
     """Palette role rules match cabinet3d.matFor; glass stays transparent."""
-    fin = cab.get("finish") or {}
     if role == "light":
         return {"color":"#FFD6A0", "material":{"opacity":1, "roughness":.4,
                 "metallic":0, "emissive":"#FFD6A0"}}
@@ -191,6 +192,9 @@ def _cabinet_material(cab, role, part_name=""):
         group, selected = finish_role(cab, role, part_name)
         choices = palette()[group]
         f = next((f for f in choices if f["id"] == selected), choices[0])
+        slot = "front" if group == "panel" and role == "front" else group
+        if tone := finish_tint(cab, slot):
+            f = {**f, "hex": tone}
     kind = f["kind"]
     rough = {"gloss": .16, "wood": .62, "stone": .5 if f.get("id") == "ceramic_dark" else .28, "stone_veined": .3,
              "travertine": .55, "metal": .45 if f.get("id") == "black" else .28, "glass": .04, "glass_ribbed": .35}.get(kind, .88)
@@ -235,9 +239,12 @@ def assembly_finish_boxes(state):
                 row = next((q for q in run.get("cabinets") or [] if q.get("tier")=="base" and
                             q.get("s0",0)>=finish["s0"]-.5 and q.get("s0",0)<finish["s1"]-.5 and
                             by_id.get(q.get("placement_id"),{}).get("cab")),{})
+                source = by_id.get(row.get("placement_id"), {}).get("cab") or {}
                 cfg = {"kind":kind,"outer_mm":dict(zip("whd",(s*1000 for s in box["size_m"]))),
                        "parts":{"holes":counter_holes(box,under)} if kind=="counter" else {},
-                       "finish":_plinth_finish(kind,(by_id.get(row.get("placement_id"),{}).get("cab") or {}).get("finish") or {})}
+                       "finish":_plinth_finish(kind, source.get("finish") or {})}
+                if kind == "counter" and (tone := finish_tint(source, "top")):
+                    cfg["finish_tints"] = {"top": {"id": source["finish"]["top"], "hex": tone}}
                 proxy = {**box,"yaw_rad":box.get("yaw_rad",math.pi/2),"sku":"assembly",
                          "placement_id":f"{run.get('run_id',index)}:{'counter' if kind=='counter' else 'plinth'}{n}","cab":cfg}
                 result.extend(_cabinet_part_boxes(proxy,cabinet_layout(cfg)["parts"],"assembly",{"assembly_finish":kind}))

@@ -17,7 +17,7 @@ from typing import Annotated, Literal, Optional
 from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Path, Query, Request, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, FiniteFloat, model_validator
 
@@ -724,6 +724,15 @@ def get_room(pid: str, s: Service = S):
     return room
 
 
+@app.get("/api/projects/{pid}/thumb.svg")
+def home_thumb(pid: str, v: Optional[int] = None, s: Service = S):
+    """카드 그림. 주소의 v(집 버전)가 바뀌면 새로 받으니 브라우저가 오래 들고 있어도 된다"""
+    svg = s.home_thumb(pid)
+    if svg is None:
+        raise HTTPException(404, "그릴 것이 없음")
+    return Response(svg, media_type="image/svg+xml", headers={"Cache-Control": "no-store" if v is None else "private, max-age=86400"})
+
+
 @app.put("/api/projects/{pid}/walls/{wid}/measured")
 def set_measured(pid: str, wid: str, body: MeasureIn, u: Optional[dict] = ME_OPT, s: Service = S):
     # '기사 실측'은 승인된 기사만 적을 수 있다 (기사 실측은 판정 여유를 더 좁게 쓴다)
@@ -1002,7 +1011,7 @@ class AreaFinishesIn(BaseModel):
 class AreaDesignIn(BaseModel):
     model_config = {"extra": "forbid"}
     zone_id: str = Field(min_length=1, max_length=40)
-    action: Literal["tv_storage", "finishes"]
+    action: Literal["tv_storage", "finishes", "cabinet_finishes"]
     reference_id: Optional[str] = Field(None, max_length=64)
     finishes: Optional[AreaFinishesIn] = None
     photo_materials: Optional[Materials] = None
@@ -1306,7 +1315,7 @@ def cabinet_beside(pid: str, plid: str, body: CabBesideIn, s: Service = S):
 
 class CabEvenIn(BaseModel):
     ids: list[str] = Field(..., min_length=2, max_length=40, description="맞출 맞춤장 id들")
-    what: Literal["w", "h"] = Field(..., description="w: 사이를 같은 너비로 채우기, h: 낮은 장 높이를 가장 높은 장에")
+    what: Literal["w", "h", "d"] = Field(..., description="w: 사이를 같은 너비로 채우기, h: 낮은 장은 높이를, 거는 장은 위 끝을 가장 높은 장에, d: 깊이를 가장 깊은 장에 (앞면 한 줄)")
 
 
 @app.post("/api/projects/{pid}/cabinets/even")
@@ -2003,6 +2012,31 @@ def color_object(pid: str, oid: str, body: ObjectColorIn, s: Service = S):
     return s.set_object_color(pid, oid, body.hex, body.part)
 
 
+class ClosetDesignIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    door: Optional[Literal["flat", "slim", "shaker", "rib", "mirror", "glass"]] = None
+    open: Optional[Literal["hinged", "sliding"]] = None
+    handle: Optional[Literal["bar_long", "bar_short", "edge", "groove", "knob", "push"]] = None
+    doors: Optional[int] = Field(None, ge=1, le=64, description="없으면 장 폭에 맞춰")
+    front: Optional[str] = Field(None, max_length=40, description="맞춤장 문 마감 id, 또는 직접 칠한 색 hex_#RRGGBB")
+    metal: Optional[str] = Field(None, max_length=40, description="손잡이·틀 색 id")
+
+
+class ClosetDesignsIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    designs: dict[str, Optional[ClosetDesignIn]] = Field(min_length=1, max_length=64, description="{붙박이장 id: 디자인. null이면 처음 모습}")
+
+
+@app.get("/api/projects/{pid}/closets")
+def closets(pid: str, s: Service = S):
+    return {"closets": s.closets(pid)}
+
+
+@app.put("/api/projects/{pid}/closets")
+def design_closets(pid: str, body: ClosetDesignsIn, s: Service = S):
+    return {"closets": s.set_closet_designs(pid, body.model_dump()["designs"])}
+
+
 @app.put("/api/projects/{pid}/openings/{oid}/hidden")
 def hide_opening(pid: str, oid: str, body: HiddenIn, s: Service = S):
     return s.set_opening_hidden(pid, oid, body.hidden)
@@ -2179,6 +2213,7 @@ class GroupMoveIn(BaseModel):
     model_config = {"extra": "forbid"}
     delta_xz: list[float] = Field(min_length=2, max_length=2, description="그룹 전체를 옮길 거리 (m, 평면 x·y)")
     check: Literal["path", "end"] = Field("path", description="path 경로 전체 검사, end 도착 자리만 (화면이 이미 경로를 본 경우)")
+    delta_y: float = Field(0.0, ge=-5, le=5, description="벽에 건 것만 올리고 내릴 높이 (m)")
 
 
 @app.post("/api/projects/{pid}/groups")
@@ -2193,7 +2228,7 @@ def delete_group(pid: str, gid: str, s: Service = S):
 
 @app.post("/api/projects/{pid}/groups/{gid}/move")
 def move_group(pid: str, gid: str, body: GroupMoveIn, s: Service = S):
-    return s.move_group(pid, gid, body.delta_xz, body.check == "end")
+    return s.move_group(pid, gid, body.delta_xz, body.check == "end", delta_y=body.delta_y)
 
 
 class MoveManyIn(GroupMoveIn):
@@ -2202,7 +2237,7 @@ class MoveManyIn(GroupMoveIn):
 
 @app.post("/api/projects/{pid}/move-many")
 def move_many(pid: str, body: MoveManyIn, s: Service = S):
-    return s.move_many(pid, body.ids, body.delta_xz, body.check == "end")
+    return s.move_many(pid, body.ids, body.delta_xz, body.check == "end", delta_y=body.delta_y)
 
 
 class SelectionPoseIn(BaseModel):

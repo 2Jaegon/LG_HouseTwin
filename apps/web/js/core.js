@@ -61,7 +61,7 @@ export const currentUser = () => authState?.user || null;
 export const authToken = () => authState?.token || null;
 export function setAuth(token, user) {
   // 로그아웃하면 이 브라우저에 남은 '최근에 만든 집'·마지막 집 기억도 지운다 (같은 PC를 여럿이 쓴다)
-  if (!token && authState) { try { localHomes().forEach((h) => localStorage.removeItem(THUMB_KEY(h.pid))); } catch { /* 괜찮다 */ } writeStore(HOMES_KEY, null); writeStore(HOME_KEY, null); }
+  if (!token && authState) { writeStore(HOMES_KEY, null); writeStore(HOME_KEY, null); }
   authState = token ? { token, user } : null;
   try { authState ? localStorage.setItem(AUTH_KEY, JSON.stringify(authState)) : localStorage.removeItem(AUTH_KEY); } catch { /* 저장 못 해도 이번 창에선 로그인 유지 */ }
   [...authListeners].forEach((f) => f(currentUser())); // 사본으로: 듣는 쪽이 새로 그리며 다시 등록해도 끝없이 돌지 않게
@@ -138,9 +138,7 @@ export const rememberHome = (pid, token) => {
   const old = lastHome(), known = localHomes().find((h) => h.pid === pid);
   const tok = token || known?.token || (old?.pid === pid ? old.token : "");
   writeStore(HOME_KEY, { pid, token: tok });
-  const all = [{ pid, token: tok }, ...localHomes().filter((h) => h.pid !== pid)];
-  all.slice(HOMES_MAX).forEach((h) => { try { localStorage.removeItem(`lgb.thumb.${h.pid}`); } catch { /* 괜찮다 */ } });
-  writeStore(HOMES_KEY, all.slice(0, HOMES_MAX));
+  writeStore(HOMES_KEY, [{ pid, token: tok }, ...localHomes().filter((h) => h.pid !== pid)].slice(0, HOMES_MAX));
 };
 /** 이 집의 고객 링크 토큰: 지금 주소의 ?t=, 아니면 이 브라우저가 기억하는 집 */
 export function shareTokenFor(pid) {
@@ -152,12 +150,12 @@ export function shareTokenFor(pid) {
 export const forgetHome = (pid) => {
   if (!pid || lastHome()?.pid === pid) writeStore(HOME_KEY, null);
   if (pid) writeStore(HOMES_KEY, localHomes().filter((h) => h.pid !== pid));
-  if (pid) { try { localStorage.removeItem(THUMB_KEY(pid)); } catch { /* 괜찮다 */ } }
 };
-// 집 미리보기 사진 (이 브라우저에만 둔다). 자리가 모자라면 그냥 넘어간다
-const THUMB_KEY = (pid) => `lgb.thumb.${pid}`;
-export const homeThumb = (pid) => { try { const v = localStorage.getItem(THUMB_KEY(pid)); return v && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(v) ? v : null; } catch { return null; } };
-export const saveHomeThumb = (pid, url) => { try { localStorage.setItem(THUMB_KEY(pid), url); } catch { /* 저장 못 해도 괜찮다 */ } };
+// 집 카드 그림: 서버가 집 데이터로 그린다 (이 브라우저에서 연 적이 없어도 보인다). 못 받으면 뒤의 아이콘이 나온다
+export const ICON_SCAN = `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M12 7.5 16 9.8v4.4L12 16.5 8 14.2V9.8zM12 12v4.5M8 9.8l4 2.2 4-2.2"/></svg>`;
+export const homeThumb = (p) => `<span class="sample-img home-pic"><img src="${esc(apiUrl(`/api/projects/${encodeURIComponent(p.project_id)}/thumb.svg?v=${p.version}`))}" alt="" loading="lazy" decoding="async" draggable="false" onerror="this.remove()">${ICON_SCAN}</span>`;
+// 예전에 이 브라우저에 두던 미리보기 사진을 치운다 (이제 쓰지 않는다)
+try { Object.keys(localStorage).filter((k) => k.startsWith("lgb.thumb.")).forEach((k) => localStorage.removeItem(k)); } catch { /* 괜찮다 */ }
 // 샘플 집은 한 번 만들면 같은 집을 다시 연다 (누를 때마다 새 집이 생기지 않게)
 const SAMPLES_KEY = "lgb.samples";
 export const sampleHome = (name) => { const m = readStore(SAMPLES_KEY); return m && m[name] && typeof m[name].pid === "string" ? m[name] : null; };

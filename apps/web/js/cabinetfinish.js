@@ -13,6 +13,14 @@ export function finishRole(cab, role, partName = "") {
   return { group: "panel", id: fin.body };
 }
 
+export function withSurfaceTint(cab, slot, material) {
+  if (!["front", "top", "side"].includes(slot)) return material;
+  const tint = cab?.finish_tints?.[slot];
+  return tint && tint.id === cab?.finish?.[slot] && tint.id === material?.id
+    && typeof tint.hex === "string" && /^#[0-9a-f]{6}$/i.test(tint.hex)
+    ? { ...material, hex: tint.hex.toUpperCase() } : material;
+}
+
 /** 마감 항목 → 재질 값. map은 cabinet3d.js의 캔버스 무늬 이름 (사진 픽셀 없이 코드로 그린 무늬) */
 export function matSpec(f) {
   const kind = f?.kind, id = f?.id;

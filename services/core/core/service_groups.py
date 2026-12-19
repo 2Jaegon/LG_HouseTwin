@@ -12,7 +12,7 @@ import math
 
 from recommender.collide import body, bodies_from, fits, sweep, fits_floor, floors_from
 from recommender.slot import DOOR_BACK_M as SLOT_HOSTS, slotable
-from recommender.pose import MOUNT_SKUS
+from recommender.pose import MOUNT_SKUS, _nearest_wall, _wall_height
 
 from .decor import DECOR, PREFIX, is_decor, is_flat
 
@@ -176,16 +176,18 @@ class GroupMixin:
         self._save_project(p)
         return self._rebuild(pid)
 
-    def move_group(self, pid: str, group_id: str, delta_xz, end_only: bool = False) -> dict:
+    def move_group(self, pid: str, group_id: str, delta_xz, end_only: bool = False, delta_y: float = 0.0) -> dict:
         """그룹을 delta만큼. 구성원 각자의 실제 형상으로 바깥 물체만 검사하고, 막히면 다 같이 멈춘다."""
         from .service import NotFound
         g = next((g for g in self._groups(self.get_project(pid)) if g["group_id"] == group_id), None)
         if not g:
             raise NotFound(f"그룹 없음: {group_id}")
-        return self.move_many(pid, g["ids"], delta_xz, end_only, what="그룹")
+        return self.move_many(pid, g["ids"], delta_xz, end_only, what="그룹", delta_y=delta_y)
 
-    def move_many(self, pid: str, ids: list[str], delta_xz, end_only: bool = False, what: str = "고른 것") -> dict:
-        """여러 개(그룹이든 Ctrl·Shift로 고른 것이든)를 같은 만큼. 하나라도 막히면 다 같이 그 자리에서 멈춘다."""
+    def move_many(self, pid: str, ids: list[str], delta_xz, end_only: bool = False, what: str = "고른 것",
+                  delta_y: float = 0.0) -> dict:
+        """여러 개(그룹이든 Ctrl·Shift로 고른 것이든)를 같은 만큼. 하나라도 막히면 다 같이 그 자리에서 멈춘다.
+        delta_y: 벽에 건 것만 같은 만큼 올리고 내린다. 하나라도 바닥·천장에 닿으면 다 같이 거기까지 (줄이 흐트러지지 않게)."""
         from .service import Invalid, NotFound
         room, p = self.get_room(pid), self.get_project(pid)
         ids = list(dict.fromkeys(ids))
@@ -197,7 +199,13 @@ class GroupMixin:
             raise Invalid(f"{what} 안에 고정한 가구가 있어요. 고정을 풀어야 같이 옮길 수 있어요")
         members = [pls[i] for i in ids if pls[i].get("size_m")]
         together=self._moving_members(p,ids)
-        movers, obs, delta = [body(x) for x in together if x.get('sku') not in self.FLOOR_STRUCTURES], self._obstacles(room, p, [q['placement_id'] for q in together]), (float(delta_xz[0]), float(delta_xz[1]))
+        hung = [x for x in members if x.get("hung")] if delta_y else []
+        if hung:
+            room_up = min(_wall_height(_nearest_wall(room, tuple(x["center_xz"]))[0]) - (x["base_m"] or 0) - x["size_m"][1] for x in hung)
+            delta_y = max(-min(x["base_m"] or 0 for x in hung), min(float(delta_y), max(0.0, room_up)))
+        up = {x["placement_id"]: delta_y for x in hung}
+        lift = lambda x: {**x, "base_m": (x.get("base_m") or 0) + up[x["placement_id"]]} if x["placement_id"] in up else x  # noqa: E731
+        movers, obs, delta = [body(lift(x)) for x in together if x.get('sku') not in self.FLOOR_STRUCTURES], self._obstacles(room, p, [q['placement_id'] for q in together]), (float(delta_xz[0]), float(delta_xz[1]))
         floors=floors_from(room)
         # 도착 자리만 바닥 안인지 본다. 처음 자리에서 직선으로 바닥 경계를 다시 재면 모서리를 돌아온 자리가 되돌아간다
         if end_only and fits_floor(movers, delta, floors) and fits(movers, delta, obs):
@@ -206,12 +214,13 @@ class GroupMixin:
             r = sweep(movers, delta, obs, floors=floors)
         dx, dz = r["delta"]
         hit = self._thing(room, p, r["hit"]) if r["hit"] else None
-        if abs(dx) > 1e-9 or abs(dz) > 1e-9:
+        if abs(dx) > 1e-9 or abs(dz) > 1e-9 or up:
             moving = set(ids)  # 정수기·하부장 둘 다 같이 옮기면 각자 한 번씩만 (따라가기로 두 번 옮기지 않게)
             for x in members:
                 both = bool({x.get("host_of"), *(q["placement_id"] for q in pls.values() if q.get("host_of") == x["placement_id"])} & moving - {None})
                 self.move_placement(pid, x["placement_id"], [x["center_xz"][0] + dx, x["center_xz"][1] + dz], None,
-                                    snap=False, slot=False, check=False, carry=not both)
+                                    snap=False, slot=False, check=False, carry=not both,
+                                    base_m=round((x["base_m"] or 0) + delta_y, 3) if x["placement_id"] in up else None)
         out = self._rebuild(pid)
         out["moved_xz"] = [dx, dz]
         if hit:

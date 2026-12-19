@@ -49,7 +49,7 @@ import { coveredSkip, quietSkip } from "./framegate.js";
 import { createEdgePan, perspectiveWorldPerPixel } from "./edgepan.js";
 import { createVisibleFloorOrigin } from "./previeworigin.js";
 import { longPress } from "./boxselect.js";
-import { builtWallLook, finishMaterial, dressRoom, furnish, shadowShell, cutWalls, wallUnderRay, wallPieces, piecesGeometry, outlineGeometry, furnitureTemplate, fitFurniture, fitDoor, tintFurniture, glassLook, WIDE_DOOR_M, WIDE_WINDOW_M } from "./room3d.js";
+import { builtWallLook, finishMaterial, dressRoom, furnish, swapCloset, shadowShell, cutWalls, wallUnderRay, wallPieces, piecesGeometry, outlineGeometry, furnitureTemplate, fitFurniture, fitDoor, tintFurniture, glassLook, WIDE_DOOR_M, WIDE_WINDOW_M } from "./room3d.js";
 
 // 가구 모델·무늬를 받는 중인지 (3D를 다 그렸는지 알릴 때 쓴다)
 let assetsLoading = false;
@@ -276,6 +276,7 @@ export function makeViewer(el, handlers = {}) {
   let objectLooks = {};          // 스캔 가구 id → 그릴 모양 (욕실 개수대는 basin)
   let objectColors = {};         // 스캔 가구 id → 고른 색
   let objectPartColors = {};     // 스캔 가구 id → {부위: 색}
+  let closets = {};              // 붙박이장 id → 고른 디자인과 부재 (서버 /closets)
   let model = null, framed = false, keepCam = false, alive = true, walls = [], center = new THREE.Vector3();
   let sceneVisibility = { objects: new Set(), walls: new Set(), openings: new Set() }, sceneVisibilityKey = "";
   const hiddenVisibility = new WeakMap();
@@ -1144,10 +1145,11 @@ export function makeViewer(el, handlers = {}) {
   const placeHeld = () => {
     if (!held) return;
     const top = topY(held.surface, held.xz, held.id);
-    for (const { node, baseY, off, rot } of held.nodes) {
+    const lift = held.surface === "wall" ? held.y - held.nodes[0].baseY : 0;
+    for (const { node, baseY, off, rot, hung } of held.nodes) {
       // 벽에 건 것은 들어 올리지 않고 벽을 따라 그 높이 그대로 움직인다
-      // 그룹으로 든 다른 구성원(off)은 처음 간격·방향 그대로 따라온다
-      node.position.set(held.xz[0] + (off?.[0] || 0), held.surface === "wall" ? held.y : off ? baseY : top ?? baseY, held.xz[1] + (off?.[1] || 0));
+      // 그룹으로 든 다른 구성원(off)은 처음 간격·방향 그대로 따라온다. 높이는 벽에 건 것만 같은 만큼 바뀐다
+      node.position.set(held.xz[0] + (off?.[0] || 0), off ? baseY + (hung ? lift : 0) : held.surface === "wall" ? held.y : top ?? baseY, held.xz[1] + (off?.[1] || 0));
       node.rotation.set(0, off ? rot : rotY(held.kind, held.yaw), 0);
     }
   };
@@ -1484,7 +1486,7 @@ export function makeViewer(el, handlers = {}) {
   // 높이 h인 수평면에서 커서가 가리키는 점. 위에 올린 물건은 잡은 높이의 평면을 따라가야 바닥 먼 곳으로 튀지 않는다
   const planePoint = (e, h) => { setNdc(e); return onPlane(ray.ray.origin.toArray(), ray.ray.direction.toArray(), h); };
   // 벽걸이 제품은 마우스가 가리키는 벽 자리를 따라간다 (계산은 handlers.hangPoint → js/wallmount.js)
-  const wallPoint = (e) => { const p = floorPoint(e, 0.01); return handlers.hangPoint?.(ray.ray.origin.toArray(), ray.ray.direction.toArray(), p) || p; };
+  const wallPoint = (e) => { const p = floorPoint(e, 0.01); return handlers.hangPoint?.(ray.ray.origin.toArray(), ray.ray.direction.toArray(), p, !!e.altKey) || p; };
   // 장 칸에 끼우는 빌트인은 가리킨 장이 선 자리를 따라간다 (비스듬히 보면 장 윗면 너머 바닥은 벽 뒤다)
   const cabPoint = (e) => {
     setNdc(e);
@@ -1650,6 +1652,19 @@ export function makeViewer(el, handlers = {}) {
   scene.add(roomMark);
   const markFill = new THREE.MeshBasicMaterial({ color: "#A50034", transparent: true, opacity: 0.07, depthWrite: false });
   const markLine = new THREE.LineBasicMaterial({ color: "#A50034", transparent: true, opacity: 0.85, depthTest: false });
+  // 거는 장의 높이가 옆 장과 맞은 자리: 두 장에 걸친 가는 줄 {y, a, b} (지예 12-19)
+  const rowLine = new THREE.Mesh(new THREE.BoxGeometry(1, 0.008, 0.008), new THREE.MeshBasicMaterial({ color: "#A50034", transparent: true, opacity: 0.9, depthTest: false }));
+  rowLine.visible = false;
+  rowLine.renderOrder = 20;
+  scene.add(rowLine);
+  const setRowLine = (l) => {
+    rowLine.visible = !!l;
+    if (!l) return;
+    const dx = l.b[0] - l.a[0], dz = l.b[1] - l.a[1];
+    rowLine.scale.x = Math.hypot(dx, dz);
+    rowLine.position.set((l.a[0] + l.b[0]) / 2, l.y, (l.a[1] + l.b[1]) / 2);
+    rowLine.rotation.y = -Math.atan2(dz, dx);
+  };
   let carveKey = null, carveHid = [];
   const setCarve = (c) => {
     const key = c ? JSON.stringify(c) : null;
@@ -2006,7 +2021,8 @@ export function makeViewer(el, handlers = {}) {
         // 누른 자리 그대로 잡는다. 바닥 물건도 바닥이 아니라 누른 점 높이의 평면을 따라간다
         // (바닥 평면을 따라가면 냉장고 위쪽을 잡았을 때 원근 때문에 잡은 점이 커서에서 점점 멀어졌다)
         if (!held.surface && g.hit.y > 0.01) held.plane = g.hit.y;
-        if (held.surface || held.plane) held.grab = grabOffset(held.xz, planePoint({ clientX: down.x, clientY: down.y }, held.plane));
+        if (held.surface === "wall") { setNdc({ clientX: down.x, clientY: down.y }); held.hangGrab = handlers.hangGrab?.(held, ray.ray.origin.toArray(), ray.ray.direction.toArray()) || null; }
+        else if (held.surface || held.plane) held.grab = grabOffset(held.xz, planePoint({ clientX: down.x, clientY: down.y }, held.plane));
       } else ctl.enabled = true;
     }
     if (held && !held.dropping && rotKey && held.surface !== "wall" && !held.group) { // E를 누른 채 마우스를 좌우로: 잡은 물건이 돈다 (Shift는 45°씩)
@@ -2023,7 +2039,8 @@ export function makeViewer(el, handlers = {}) {
     if (held && !held.dropping && held.surface === "wall") {
       // 벽걸이: 가리키는 벽 자리로. 위아래로 움직이면 높이가 바뀐다
       const p = floorPoint(e, 0.01);
-      const m = handlers.hang?.(held, ray.ray.origin.toArray(), ray.ray.direction.toArray(), p);
+      const m = handlers.hang?.(held, ray.ray.origin.toArray(), ray.ray.direction.toArray(), p, !!e.altKey);
+      setRowLine(m?.line || null);
       if (m) { held.yaw = m.yaw; held.y = m.base; held.xz = blockHeld(m.xz); handlers.onHoldMove?.(held, held.xz); }
       return;
     }
@@ -2276,7 +2293,7 @@ export function makeViewer(el, handlers = {}) {
           restoreObjectOffsets();
           queueMicrotask(() => { if (alive && model === mine) { syncRoomVisibility(mine); syncObjectOffsets(); openingDoors.attach(mine); invalidateOcclusion(); } });
           return true;
-        }, (id) => objectCats[id], (id) => objectColors[id], (id) => objectPartColors[id], (id) => objectLooks[id]);
+        }, (id) => objectCats[id], (id) => objectColors[id], (id) => objectPartColors[id], (id) => objectLooks[id], (id) => closets[id]);
         syncRoomVisibility(model);
         scene.add(model);
         syncObjectOffsets();
@@ -2376,14 +2393,17 @@ export function makeViewer(el, handlers = {}) {
       const items = [];
       for (const r of runs) {
         const f = r.finishes || {};
-        const fin = (s0, s1) => {
+        const sourceCab = (s0, s1) => {
           const c = (r.cabinets || []).find((q) => q.tier === "base" && q.s0 >= s0 - 0.5 && q.s0 < s1 - 0.5 && byId.get(q.placement_id)?.cab);
-          return byId.get(c?.placement_id)?.cab?.finish || {};
+          return byId.get(c?.placement_id)?.cab || {};
         };
         // 싱크볼·인덕션 타공 자리는 상판을 비운다 (구멍 없는 상판이 싱크볼을 덮던 것)
         const under = (r.cabinets || []).map((q) => byId.get(q.placement_id)).filter((p) => p?.cab);
-        for (const ct of f.countertops || []) if (ct.box) items.push({ kind: "counter", box: ct.box, finish: fin(ct.s0, ct.s1), holes: counterHoles(ct.box, under) });
-        for (const pl of f.plinths || []) if (pl.box) items.push({ kind: "filler", box: pl.box, finish: fin(pl.s0, pl.s1) });
+        for (const ct of f.countertops || []) if (ct.box) {
+          const cab = sourceCab(ct.s0, ct.s1);
+          items.push({ kind: "counter", box: ct.box, finish: cab.finish || {}, tint: cab.finish_tints?.top, holes: counterHoles(ct.box, under) });
+        }
+        for (const pl of f.plinths || []) if (pl.box) items.push({ kind: "filler", box: pl.box, finish: sourceCab(pl.s0, pl.s1).finish || {} });
       }
       const sig = JSON.stringify({items,reference:asm?.reference_design});
       if (sig === asmSig) return;
@@ -2392,7 +2412,8 @@ export function makeViewer(el, handlers = {}) {
       for (const it of items) {
         const [w, h, d] = it.box.size_m;
         const cab = { kind: it.kind, outer_mm: { w: w * 1000, h: h * 1000, d: d * 1000 }, parts: it.holes?.length ? { holes: it.holes } : {},
-          finish: it.kind === "counter" ? { top: it.finish.top } : { body: it.finish.accent || it.finish.body } }; // 걸레받이: 포인트 마감(accent) 우선
+          finish: it.kind === "counter" ? { top: it.finish.top } : { body: it.finish.accent || it.finish.body },
+          ...(it.tint ? { finish_tints: { top: it.tint } } : {}) }; // 걸레받이: 포인트 마감(accent) 우선
         const m = buildCabinet(cab);
         const g = new THREE.Group();
         g.add(m);
@@ -2553,6 +2574,9 @@ export function makeViewer(el, handlers = {}) {
       const id=root.userData.placementId || root.name;if(!id)return null;
       return {center_xz:[hit.point.x,hit.point.z],base_m:hit.point.y,surface:{kind:'countertop',id}};
     },
+    setRowLine,
+    /** 맞은 높이 줄이 떠 있으면 그 높이 (점검용) */
+    rowLineY: () => (rowLine.visible ? rowLine.position.y : null),
     setGhost(res) {
       last = { ...last, ghost: res };
       if (!res?.size_m) { clear(ghost); setCarve(null); return; }
@@ -2944,7 +2968,7 @@ export function makeViewer(el, handlers = {}) {
       const nodes = heldNodes(item);
       if (!nodes.length) return false;
       // 그룹: 같이 드는 구성원 노드 (처음 간격 off). 형상을 합치지 않고 각자 따로 그린 그대로 옮긴다
-      const more = members.flatMap((m) => heldNodes(m).map((n) => ({ node: n, baseY: n.position.y, orig: n.position.clone(), rot: n.rotation.y,
+      const more = members.flatMap((m) => heldNodes(m).map((n) => ({ node: n, baseY: n.position.y, orig: n.position.clone(), rot: n.rotation.y, hung: m.hung,
         off: [n.position.x - item.xz[0], n.position.z - item.xz[1]] })));
       [...nodes, ...more.map((m) => m.node)].forEach((n) => { if (n.userData.placementId) n.userData.dirty = true; }); // 들어 옮긴 것은 다시 그릴 때 새로 만든다
       held = { ...item, group: members.length > 0, start: [...item.xz], valid: [...item.xz],
@@ -3017,6 +3041,7 @@ export function makeViewer(el, handlers = {}) {
     /** 내려놓기: 마지막 자리를 돌려준다 (저장은 부르는 쪽이) */
     dropHold() {
       stopEdgePan();
+      setRowLine(null);
       if (!held) return null;
       const out = { kind: held.kind, id: held.id, xz: [...held.xz], start: [...held.start], group: held.group, yaw: held.yaw, turned: !!held.turned, baseY: held.surface === "wall" ? held.y : held.surface === "product" ? productTopY(held.xz, held.id) : undefined };
       held.dropping = true;
@@ -3035,7 +3060,7 @@ export function makeViewer(el, handlers = {}) {
       if (!held) return;
       for (const { node, orig, rot } of held.nodes) { node.position.copy(orig); node.rotation.set(0, rot, 0); }
       held = null;
-      setCarve(null);
+      setCarve(null); setRowLine(null);
       if (grid) grid.visible = false;
     },
     /** 들고 있는 물건 바닥 판 색 (판정) */
@@ -3144,27 +3169,6 @@ export function makeViewer(el, handlers = {}) {
       const frame = [ox / W, oy / H, (ox + cw) / W, (oy + ch) / H].map((n) => Math.round(n * 1e4) / 1e4);
       return { image, mask, products: boxes, objects, frame };
     },
-    /** 첫 화면 카드에 쓰는 작은 미리보기 (지금 시점, JPEG). 표시용 선·사람은 빼고 찍는다 */
-    thumb(W = 480, H = 320) { return closedCab(() => this.shootThumb(W, H)); },
-    shootThumb(W, H) {
-      const size = renderer.getSize(new THREE.Vector2()), pr = renderer.getPixelRatio(), aspect = cam.aspect;
-      if (cam.view) cam.view.enabled = false; // 사진은 시트와 상관없이 가운데로
-      const hidden = [];
-      [overlay, kitchenAreaLayer.group, homeEdit.group, diningHintLayer.group, wifiLayer.group, ghost, need, walkersG, starter, grid].forEach((o) => { if (o?.visible) { o.visible = false; hidden.push(o); } });
-      renderer.setPixelRatio(1); composer.setPixelRatio(1);
-      renderer.setSize(W, H, false); composer.setSize(W, H);
-      cam.aspect = W / H; cam.updateProjectionMatrix();
-      try {
-        composer.render();
-        return renderer.domElement.toDataURL("image/jpeg", 0.8);
-      } finally {
-        hidden.forEach((o) => (o.visible = true));
-        renderer.setPixelRatio(pr); composer.setPixelRatio(pr);
-        cam.aspect = aspect; applyInset();
-        renderer.setSize(size.x, size.y); composer.setSize(size.x, size.y);
-        composer.render(); // 크기를 되돌리면 화면이 비니 바로 채워 둔다 (깜빡임 없이)
-      }
-    },
     /** 추천 배치 미리보기: 이 목록대로 놓았을 때의 모습을 한 장 찍는다 (JPEG data URL).
      *  화면에 보이는 장면은 건드리지 않는다: 같은 틱 안에서 바꿔 놓고 찍은 뒤 되돌린다.
      *  focus: 눈여겨볼 자리들 [[x, z], …]. tones: { wall, floor } 색을 잠깐 입혀 본다. */
@@ -3225,6 +3229,16 @@ export function makeViewer(el, handlers = {}) {
     /** 3D에 입힐 실제 벽지·바닥재 { wall?, floor? }. 다음 load부터 반영 */
     setFinishes(f) { finishSet = f || {}; if (last.list.length) api.setPlacements(last.list, last.selectedId); }, // 세운 벽 벽지도 다시
     setObjects(objects, colors, partColors, looks) { objectCats = Object.fromEntries((objects || []).map((o) => [o.object_id, o.category])); objectColors = colors || {}; objectPartColors = partColors || {}; objectLooks = looks || {}; },
+    /** 붙박이장 디자인과 부재 {id: {parts, front, …}}. 달라진 장만 그 자리에서 바꿔 그린다 (집을 다시 불러오지 않는다) */
+    setClosets(next) {
+      const old = closets, boxes = [];
+      closets = next || {};
+      restoreObjectOffsets(); // 잠깐 비켜 둔 자리를 새 장의 제자리로 알지 않게
+      model?.traverse((o) => { if (o.isMesh && closets[o.name] && !o.userData.shared && o.userData.kind === "object") boxes.push(o); });
+      const changed = boxes.filter((b) => JSON.stringify(old[b.name]) !== JSON.stringify(closets[b.name]) && swapCloset(b, closets[b.name]));
+      syncObjectOffsets();
+      if (changed.length) { openingDoors.attach(model); invalidateOcclusion(); }
+    },
     /** 화면에 그린 것 세기 (E2E 확인용) */
     stats() {
       let furniture = 0;
@@ -3571,7 +3585,7 @@ export function makeViewer(el, handlers = {}) {
   };
   // 쉬던 3D를 깨운다: 화면을 바꾸는 것은 모두 이 API를 거치거나(편집기 상태) 손으로 하는 입력이다
   const wake = () => { wakeAt = Math.max(wakeAt, performance.now()); };
-  const READS = /^(\w+Info|toScreen|screenAxes|cameraPose|camera|held|walking|drawnBoxe?s?|doorNode|roomDoors|shownPlates|doorsOf|wallSpot|wallAt|roomPointAt|stats|lightGlow|snapshot|thumb|dispose)$/; // 매 장 부르는 읽기는 깨우지 않는다
+  const READS = /^(\w+Info|toScreen|screenAxes|cameraPose|camera|held|walking|drawnBoxe?s?|doorNode|roomDoors|shownPlates|doorsOf|wallSpot|wallAt|roomPointAt|stats|lightGlow|snapshot|dispose)$/; // 매 장 부르는 읽기는 깨우지 않는다
   for (const k of Object.keys(api)) if (typeof api[k] === "function" && !READS.test(k)) { const f = api[k]; api[k] = function (...a) { wake(); return f.apply(this, a); }; }
   for (const t of ["pointermove", "pointerdown", "pointerup", "wheel", "keydown", "keyup"]) el.addEventListener(t, wake, { capture: true, passive: true });
   document.addEventListener("keydown", wake, { passive: true });

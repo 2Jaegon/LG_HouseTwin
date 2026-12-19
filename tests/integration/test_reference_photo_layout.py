@@ -41,7 +41,7 @@ def test_unknown_island_details_keep_earlier_reference_revision():
     previous_payload["layoutPreferences"] = {
         key: previous_payload["layoutPreferences"][key] for key in ("primary", "alternatives", "confidence")
     }
-    for part in ("side", "island_side", "island_counter", "wall"):
+    for part in ("side", "island_side", "island_counter", "wall", "upper_side", "lower_side", "tall_side"):
         del previous_payload["materialPreferences"][part]
         del previous_payload["materialPreferences"][part + "_kind"]
     previous_json = json.dumps(previous_payload, sort_keys=True, ensure_ascii=False, separators=(",", ":"))

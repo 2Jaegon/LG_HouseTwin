@@ -46,6 +46,7 @@ test("못 고르는 것과 이유 (서버 _sel_refuse와 같은 규칙)", () => 
   assert.match(refuseReason(pl("r", 0, 0, 1, 0.6, { cab: { run: { id: "r1" } } }), chosen), /세트/);
   assert.match(refuseReason(pl("z", 0, 0, 1, 0.6, { zone_id: "z1" }), chosen), /영역/);
   assert.match(refuseReason(pl("h", 0, 0, 1, 0.1, { hung: true }), chosen), /벽에 걸/);
+  assert.equal(refuseReason(pl("u", 0, 0, 1, 0.1, { hung: true, cab: { kind: "wall" } }), chosen), null, "상부장은 여러 개 골라 높이·깊이를 맞춘다 (지예 12-19)");
   assert.match(refuseReason(pl("s", 0, 0, 0.6, 0.6, { stack_on: "x" }), chosen), /적층/);
   assert.match(refuseReason(pl("v", 0, 0, 0.2, 0.2, { on: "table" }), chosen), /같이 골라/);
   assert.equal(refuseReason(pl("v", 0, 0, 0.2, 0.2, { on: "table" }), new Set(["table"])), null);

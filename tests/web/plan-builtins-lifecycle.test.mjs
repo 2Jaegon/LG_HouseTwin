@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import {wirePaneTabs} from '../../apps/web/js/panetabs.js';
+import {closetPanelHtml,nextDesign,sameLook,shareable,wireClosetPanel} from '../../apps/web/js/closetdesign.js';
 
 globalThis.document = {getElementById:()=>null};
 globalThis.window = globalThis;
@@ -26,11 +27,12 @@ test('restored drawing builtin is selectable in 2D again',()=>{
   assert.match(draw(),/붙박이장/);
 });
 
-function objectInspector(o=builtin,history=null){
-  const calls=[],buttons=new Map(),box={innerHTML:'',querySelector(selector){if(!buttons.has(selector))buttons.set(selector,{addEventListener(){}});return buttons.get(selector);}};
+function objectInspector(o=builtin,history=null,closets={}){
+  const calls=[],buttons=new Map(),box={innerHTML:'',closest:()=>null,querySelectorAll:()=>[],querySelector(selector){if(!buttons.has(selector))buttons.set(selector,{addEventListener(){}});return buttons.get(selector);}};
   const line=src.split('\n').find(x=>x.includes('const objName = '));
   const env={OBJ:{storage:'수납장'},ROOMS:{},o,room:{objects:[o]},selObj:o.object_id,project:{scene_state:{hidden_objects:[],object_poses:{}}},box,
-    esc:s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;'),guard:f=>f,viewer:{cancelHold(){}},setHint(){},remember:s=>calls.push(s),put:async(...args)=>calls.push(args),refresh:async()=>{},rotate(){},ROT_STEP:Math.PI/4,pid:'p',utilityWarnHtml:()=>''};
+    esc:s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;'),guard:f=>f,viewer:{cancelHold(){}},setHint(){},remember:s=>calls.push(s),put:async(...args)=>calls.push(args),refresh:async()=>{},rotate(){},ROT_STEP:Math.PI/4,pid:'p',utilityWarnHtml:()=>'',
+    closets,closetTab:'set',cabInfo:{finishes:{}},studio:{classList:{add(){}}},closetPanelHtml,nextDesign,sameLook,shareable,wireClosetPanel};
   env.objName=vm.runInNewContext(`(()=>{${line}\nreturn objName;})()`,env);
   if(history) env.remember=history.remember;
   const start=src.indexOf('    const o = selObj && room.objects.find('),end=src.indexOf('    const mw = measuring?.wall',start);
@@ -49,8 +51,8 @@ test('builtin inspector uses human-readable origin and position while ordinary s
   const o={...builtin,object_id:'cl_private_shape_hash',plan_builtin:{...builtin.plan_builtin,estimated_fields:['position']}};
   const {box}=objectInspector(o);
   assert.match(box.innerHTML,/도면 윤곽 기준/);
-  assert.match(box.innerHTML,/추정 치수: 위치/);
-  assert.doesNotMatch(box.innerHTML,/cl_private_shape_hash|추정 치수: position/);
+  assert.match(box.innerHTML,/추정 치수 위치/);
+  assert.doesNotMatch(box.innerHTML,/cl_private_shape_hash|추정 치수 position/);
   assert.match(objectInspector({...o,plan_builtin:null}).box.innerHTML,/cl_private_shape_hash/);
 });
 
@@ -59,7 +61,7 @@ function undoHistory(mapping={cl1:'drawing-a:one'}){
     document:{getElementById:()=>({})},runEd:null,put:async(...args)=>calls.push(args),guard:f=>f,
     viewer:{cancelHold(){}},selBad:null,selAsk:null,dropNudge(){},toast:s=>toasts.push(s),setHint(){},refresh:async()=>{}};
   const a=src.indexOf('  const UNDO_MAX ='),b=src.indexOf('  const undo = travel(',a);
-  const history=vm.runInNewContext(`(()=>{${src.slice(a,b)};return {remember,applyStep,withSlot,travel,undoStack,redoStack};})()`,env);
+  const history=vm.runInNewContext(`(()=>{${src.slice(a,b)};return {remember,applyStep,withSlot,travel,undoStack,redoStack,saveClosets,closetSaving:()=>closetSaving};})()`,env);
   return {...history,env,calls,toasts};
 }
 
@@ -161,6 +163,53 @@ test('slot grouped hidden builtin undo also follows source, ordinary storage kee
   assert.deepEqual(h.calls.map(c=>c[0]),['/api/projects/p/objects/ordinary/hidden','/api/projects/p/objects/fcl9/hidden']);
 });
 
+const look={door:'flat',open:'hinged',opens:['hinged'],handle:'push',handles:['push'],fits:{flat:['push'],slim:['push'],shaker:['push'],rib:['push'],mirror:['push'],glass:['push']},doors:2,doors_min:2,doors_max:3,
+  front:{id:'w',label:'웜화이트 무광',hex:'#F3EFE7',kind:'matte'},metal:{id:'black',label:'블랙',hex:'#262626',kind:'metal'},custom:false};
+
+test('a drawn closet opens the design panel and still hides through the same undo',async()=>{
+  const h=undoHistory(),{box,buttons}=objectInspector(builtin,h,{cl1:look});
+  assert.match(box.innerHTML,/cd-panel/);
+  assert.match(box.innerHTML,/추정 치수 높이·깊이/);
+  assert.doesNotMatch(box.innerHTML,/cl1/);
+  await buttons.get('#hide').onclick();
+  assert.equal(h.undoStack.at(-1).kind,'objShow');
+});
+
+test('closet design undo follows the source after renumbering and keeps quick picks',async()=>{
+  const h=undoHistory(),shown=[];
+  h.env.editSeq=0; h.env.closets={}; h.env.viewer.setClosets=c=>shown.push(c);
+  h.env.put=async(url,body)=>{h.calls.push([url,body]);return {closets:{now:1}};};
+  h.env.project.scene_state.object_designs={cl1:{door:'rib'}};
+  h.remember(await h.saveClosets({cl1:{door:'shaker'}}));
+  assert.deepEqual({...h.env.project.scene_state.object_designs},{cl1:{door:'shaker'}});
+  assert.equal(shown.length,1);
+  h.env.project.scene_state.plan_builtin_objects={fcl9:'drawing-a:one'};
+  h.env.project.scene_state.object_designs={fcl9:{door:'shaker'}};
+  const inverse=await h.applyStep(h.undoStack.pop());
+  assert.equal(h.calls.at(-1)[0],'/api/projects/p/closets');
+  assert.equal(JSON.stringify(h.calls.at(-1)[1]),'{"designs":{"fcl9":{"door":"rib"}}}');
+  assert.equal(JSON.stringify(inverse.designs),'{"fcl9":{"door":"shaker"}}');
+});
+
+test('quick picks are sent one at a time, and a failed one leaves the later pick alone',async()=>{
+  const h=undoHistory(),waits=[],ss=h.env.project.scene_state;
+  h.env.editSeq=0; h.env.closets={}; h.env.viewer.setClosets=()=>{};
+  h.env.put=(url,body)=>new Promise((yes,no)=>waits.push({body,yes:()=>yes({closets:{}}),no:()=>no(new Error('끊김'))}));
+  const tick=()=>new Promise(r=>setTimeout(r));
+  const a=h.saveClosets({cl1:{door:'shaker'}}),b=h.saveClosets({cl1:{door:'shaker',front:'walnut'}});
+  assert.equal(ss.object_designs.cl1.front,'walnut'); // 답이 오기 전에도 다음 고르기의 바탕이 된다
+  await tick();
+  assert.equal(waits.length,1); assert.ok(h.closetSaving(),'저장하는 동안 읽은 옛 상태로 덮지 않는다');
+  const seq=h.env.editSeq;
+  waits[0].no(); await assert.rejects(a); await tick();
+  assert.equal(ss.object_designs.cl1.front,'walnut');
+  assert.equal(waits.length,2); waits[1].yes();
+  assert.equal(JSON.stringify((await b).designs),'{"cl1":{"door":"shaker"}}');
+  assert.ok(h.env.editSeq>seq); assert.ok(!h.closetSaving());
+  const c=h.saveClosets({cl1:null}); await tick(); waits[2].no(); await assert.rejects(c);
+  assert.equal(ss.object_designs.cl1.front,'walnut'); // 실패하면 그 장만 되돌린다
+});
+
 test('inspector hide enters the same undo history as Delete',async()=>{
   const {buttons,calls}=objectInspector();
   await buttons.get('#hide').onclick();
@@ -190,7 +239,7 @@ test('desktop alternatives-only hiding excludes the builtin inspector body',()=>
   assert.match(rule,/display:\s*none/);
   const {box}=objectInspector();
   assert.match(box.innerHTML,/class="insp-meta"/);
-  assert.match(box.innerHTML,/추정 치수:.*높이.*깊이/);
+  assert.match(box.innerHTML,/추정 치수 높이·깊이/);
 });
 
 test('2D builtin symbol follows evidenced doors while ordinary storage retains its width estimate',()=>{

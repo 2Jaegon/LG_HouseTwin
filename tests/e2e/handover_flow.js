@@ -41,9 +41,11 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
     await page.waitForFunction(() => !!document.getElementById("handoverBtn")?.onclick, null, { timeout: 90000 }); // 편집기가 단추를 이을 때까지
     await page.click("#handoverBtn");
     await page.waitForSelector(".mv.ho [data-journey]");
+    const rows = () => page.$$eval(".mv.ho .ho-role", (xs) => xs.map((x) => x.dataset.role).join());
+    check("처음에는 시공·설치만", (await rows()) === "installer", await rows());
     await page.click('.mv.ho [data-journey="remodel"]');
     await page.waitForSelector('.mv.ho [data-journey="remodel"][aria-pressed="true"]');
-    check("역할은 설계와 시공·설치 둘", (await page.$$eval(".mv.ho .ho-role", (xs) => xs.map((x) => x.dataset.role).join())) === "designer,installer");
+    check("리모델링이면 설계와 시공·설치 둘", (await rows()) === "designer,installer", await rows());
     await page.click('.mv.ho [data-make="installer"]');
     await page.waitForSelector(".mv.ho [data-copy]");
     const hash = await page.getAttribute(".mv.ho [data-copy]", "data-copy");
