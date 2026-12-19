@@ -283,6 +283,8 @@ function cardHtml(c, fs, h, partial) {
   const changed=[...asList(c.changes?.furniture),...asList(c.changes?.utilities),...c.replaces.map(x=>x.label),...c.notes];
   const verified=["pass","ok"].includes(install?.status) && !c.checks.length;
   const photo = !!c.spec?.photo_materials;
+  const photoMaterials = asList(c.photo_match?.materials);
+  const absentSurfaces = photoMaterials.filter(item => !asList(item.finishes).length).map(item => item.label);
   const omitted = c.notes.find(note=>typeof note==="string"&&/아일랜드.*생략/.test(note))
     || c.notes.find(note=>typeof note==="string"&&/생략|확보할 수 없어/.test(note));
   const photoFinishes = photo ? asList(c.reference_result?.applied).filter(note=>/^(하부장|상부장|키큰장|아일랜드|상판) · /.test(note)) : [];
@@ -308,6 +310,7 @@ function cardHtml(c, fs, h, partial) {
     ${assessmentHtml(c.assessment)}
     ${compositionHtml(c.composition)}
     ${referenceResultHtml(c.reference_result)}
+    ${absentSurfaces.length ? `<p class="pfl-note">사진 속 마감 중 이 안에서 확인하지 못한 부위 · ${esc(absentSurfaces.join(", "))}</p>` : ""}
     <ul class="pfl-apps">${appsList(c.apps).map((s) => `<li>${esc(h.nameOf(s))}</li>`).join("")}</ul>
     ${c.unplaced.length ? `<ul class="pfl-un">${c.unplaced.map((u) => `<li><b>${esc(h.nameOf(u.sku))}</b> 빠짐 <small>${esc(u.why)}</small></li>`).join("")}</ul>` : ""}
     ${c.replaces.map((r) => `<p class="pfl-rep">${esc(r.label)}</p>`).join("")}
