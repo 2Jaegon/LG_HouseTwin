@@ -114,3 +114,10 @@ def test_lifting_a_set_stops_for_everyone_at_the_floor(row):
     assert row.post("move-many", {"ids": [a, b], "delta_xz": [0, 0], "delta_y": -0.5}).status_code == 200
     n = row.now()
     assert (n[a]["base_m"], n[b]["base_m"]) == (1.1, 0.0), "줄이 흐트러지지 않게 같은 만큼만"
+
+
+def test_a_cabinet_placed_from_the_list_remembers_the_height_it_hangs_at(row):
+    """장 정보에 기본 높이(1450)가 남아 있으면 나중에 크기를 바꿀 때 그 높이로 튄다."""
+    r = row.post("placements", {"sku": "decor:cab_wall", "center_xz": [row.mid[0], row.mid[1] + 0.175], "yaw_rad": YAW, "base_m": 1.38, "snap": False})
+    x = r.json()["placement"]
+    assert x["base_m"] == 1.38 and x["cab"]["base_mm"] == 1380

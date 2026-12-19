@@ -278,7 +278,7 @@ class CabinetMixin:
         for x in pls:  # 목록에서 그냥 놓은 장(되돌리기·MCP)도 그 종류의 기본 부재로 장이 된다
             k = cab_kind(x.get("sku"))
             if k in KINDS and KINDS[k]["stage"] == 1 and not x.get("cab") and x.get("size_m"):
-                x["cab"] = normalize({"kind": k, "outer_mm": {a: round(v * 1000) for a, v in zip("whd", x["size_m"])}})
+                x["cab"] = normalize({"kind": k, "outer_mm": {a: round(v * 1000) for a, v in zip("whd", x["size_m"])}, **({"base_mm": round(x["base_m"] * 1000)} if x.get("hung") else {})})
         cabs = {x["placement_id"]: x for x in pls if x.get("cab")}
         for y in pls:
             host = cabs.get(y.get("in_cab"))

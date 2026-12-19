@@ -112,6 +112,7 @@ export function hangNear(xz, walls, item, center) {
 // 같은 규칙이 서버 recommender/cabrow.py에 있다 (높이를 안 보내는 길). docs/specs/fit-rules.md '벽에 거는 장 줄 맞추기'
 const ROW_REACH_M = 0.08, SIDE_REACH_M = 0.04; // 이 안이면 옆 장 높이 · 옆 장 끝에 붙는다
 const ROW_PLANE_M = 0.25, NEXT_M = 1;          // 등이 이 안이면 같은 벽 · 깊이를 따를 옆 장까지 거리
+const BACK_M = 0.05; // 옆 장 뒷면이 벽에서 이만큼까지 떨어져 있으면 그 뒷면 줄에 맞춘다
 const SLIP_M = 0.02;                           // 제 높이가 옆 줄과 이만큼 어긋난 것이면 옆 줄이 이긴다
 
 /** 높이 후보 중 가장 가까운 줄에 맞춘 밑면. others: [{y0, y1, hung}] 같은 벽의 장. own 원래 밑면 → {base, y: 맞은 선 높이 또는 null, with: 맞은 장} */
@@ -160,12 +161,14 @@ export function hangRow(r, item, cabs, walls, { hang, band, own = null, follow =
     }
   }
   let d = item.d;
-  if (follow && band === "wall") {
-    const gap = (c) => Math.max(0, c.s0 - half, -half - c.s1);
-    const next = level.filter((c) => c.hung && c.band === band && gap(c) <= NEXT_M).sort((a, b) => gap(a) - gap(b))[0];
-    const under = row.filter((c) => c.band === "base" && !c.hung && c.s0 < half - 1e-3 && c.s1 > -half + 1e-3).sort((a, b) => b.d - a.d)[0];
-    d = (next || under)?.d ?? d;
-    xz = [xz[0] + (n[0] * (d - item.d)) / 2, xz[1] + (n[1] * (d - item.d)) / 2];
+  const gap = (c) => Math.max(0, c.s0 - half, -half - c.s1);
+  const next = level.filter((c) => c.hung && c.band === band && gap(c) <= NEXT_M).sort((a, b) => gap(a) - gap(b))[0];
+  const under = row.filter((c) => c.band === "base" && !c.hung && c.s0 < half - 1e-3 && c.s1 > -half + 1e-3).sort((a, b) => b.d - a.d)[0];
+  const mate = band === "wall" && !free ? next || under : null;
+  if (mate) {
+    if (follow) d = mate.d;
+    const off = back(mate) - here, out = (off > 0 && off <= BACK_M ? off : 0) + (d - item.d) / 2; // 벽에서 조금 뗀 장 옆이면 뒷면도 그 줄에
+    xz = [xz[0] + n[0] * out, xz[1] + n[1] * out];
   }
   const m = fit.y == null ? null : fit.with, front = m && Math.max(d, m.d) - item.d / 2 + 0.01;
   const pt = (s) => [r.xz[0] + u[0] * s + n[0] * front, r.xz[1] + u[1] * s + n[1] * front];

@@ -154,3 +154,12 @@ test("잡은 자리 그대로 따라온다: 장 모서리를 잡고 안 움직�
   const m = hangAtRay(o2, d2, walls, item, C, g);
   assert.ok(near(m.xz[0], 2.2, 1e-6) && near(m.base, 1.45, 1e-6), "20 cm 끌면 20 cm");
 });
+
+test("옆 장이 벽에서 조금 떨어져 있으면 뒷면을 그 장 뒷면 줄에 맞춘다 (앞면이 한 줄)", () => {
+  const off = (c, g) => ({ ...c, xz: [c.xz[0], c.xz[1] + g] });
+  assert.ok(near(row(at(2.5, 1.4), [off(upper("a", 1.5, 1.4), 0.03)]).xz[1], 0.05 + 0.03 + 0.175), "상부장 옆");
+  assert.ok(near(row(at(2.5, 1.4), [off(low("b", 2.5), 0.03)]).xz[1], 0.05 + 0.03 + 0.175), "하부장 위");
+  assert.ok(near(row(at(2.5, 1.4), [off(upper("a", 1.5, 1.4), 0.08)]).xz[1], 0.05 + 0.175), "많이 떨어진 장은 따르지 않는다");
+  assert.ok(near(row(at(2.5, 1.4), [off(upper("a", 1.5, 1.4), -0.02)]).xz[1], 0.05 + 0.175), "벽 속으로는 안 들어간다");
+  assert.ok(near(row(at(2.5, 1.4), [off(upper("a", 1.5, 1.4), 0.03)], { free: true }).xz[1], 0.05 + 0.175), "Alt는 그대로");
+});

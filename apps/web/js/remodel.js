@@ -3469,6 +3469,7 @@ export async function customer(pid) {
     const along = (ds) => [wall.ax.r[0] * ds / 1000, wall.ax.r[1] * ds / 1000];
     const slide = (grp, ids, ds) => saveGroupMove(grp || { ids }, along(ds)); // 세트면 세트째
     const reach = () => Math.max(SNAP_MM, 14 / (svg.getScreenCTM()?.a || 1)); // 그림에서 14 px 안이면 옆 장에 딱 붙인다
+    const rise = () => Math.min(100, reach()); // 긴 벽은 그림이 작아 14 px이 수백 mm다. 높이는 100 mm 안에서만 붙어야 줄에서 뺄 수 있다
     const rowOf = (list) => list.filter((q) => q.cab && (hang(q) || cabKind(q.cab.kind)?.band === "tall")).map((q) => ({ y0: q.y0, y1: q.y1, hung: hang(q) }));
     const rowMark = (y) => { // 맞은 높이 선
       let ln = svg.querySelector(".el-row");
@@ -3498,7 +3499,7 @@ export async function customer(pid) {
         if (!start) return;
         const [px, py] = toMm(e);
         ds = moveBy(m, ids, px - start[0], others);
-        const at = hang(m) ? liftSnap(m.y0, m.y1 - m.y0, py - start[1], wall.H, rowOf(others), { hang: cabKind(m.cab.kind).hang_mm, reach: reach() }) : null;
+        const at = hang(m) ? liftSnap(m.y0, m.y1 - m.y0, py - start[1], wall.H, rowOf(others), { hang: cabKind(m.cab.kind).hang_mm, reach: rise() }) : null;
         const ups = moving.filter(hang); // 세트째면 거는 장이 다 같이 (바닥·천장에 먼저 닿는 장까지만)
         dy = at ? Math.max(-Math.min(...ups.map((q) => q.y0)), Math.min(at.y0 - m.y0, wall.H - Math.max(...ups.map((q) => q.y1)))) : 0;
         rowMark(at && at.y0 - m.y0 === dy ? at.y : null);
@@ -3516,7 +3517,7 @@ export async function customer(pid) {
         } finally { elevBusy = false; }
       };
       el.addEventListener("pointerup", end);
-      el.addEventListener("pointercancel", () => { nodes.forEach((n) => n.removeAttribute("transform")); start = null; elevBusy = false; });
+      el.addEventListener("pointercancel", () => { nodes.forEach((n) => n.removeAttribute("transform")); rowMark(null); start = null; elevBusy = false; });
       el.addEventListener("keydown", (e) => { // 키보드: 좌우 화살표 10 mm (Shift 100 mm)
         const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
         if (!k) return;
@@ -3541,7 +3542,7 @@ export async function customer(pid) {
     // 새 장 놓기 (지예 12-17): 붙이기 단추를 누르면 바로 붙이지 않고 정면도에 미리 보기 장을 띄운다.
     // 마우스를 따라 움직이고(같은 높이의 장과 겹치지 않게), 그림을 누르거나 '여기에 놓기'로 놓는다. 단추를 그림에 끌어 놓아도 된다
     const spec = (v, fit) => { const [kind, style] = String(v).split(":"), k = cabKind(kind); return k && { kind, style, k, w: fit?.w || k.outer_mm.w, h: fit?.h || k.outer_mm.h }; };
-    const baseOf = (sp, yc) => (sp.k.hang_mm ? liftSnap(Math.max(0, yc - sp.h / 2), sp.h, 0, wall.H, rowOf(items), { hang: sp.k.hang_mm, reach: reach(), own: false }) : { y0: 0, y: null });
+    const baseOf = (sp, yc) => (sp.k.hang_mm ? liftSnap(Math.max(0, yc - sp.h / 2), sp.h, 0, wall.H, rowOf(items), { hang: sp.k.hang_mm, reach: rise(), own: false }) : { y0: 0, y: null });
     const place = (v, s0, y0, sku = null, fit = null) => {
       const sp = spec(v, fit);
       if (!sp) return;
