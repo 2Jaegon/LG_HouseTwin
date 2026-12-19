@@ -267,6 +267,7 @@ class PlanMixin:
     def _candidate_assessment(self,room,q,spec,res,*,placements=None):
         from collections import Counter
         from .kitchen_design import movement_review,rank_key
+        from .plan_eligibility import required_cabinet
         from recommender.assembly import ROLE_OF_KIND
         owned=self._candidate_placements(q,spec) if placements is None else placements
         installation=self._kitchen_install_review(room,q,spec,placements=owned)
@@ -276,9 +277,21 @@ class PlanMixin:
         installation["checks"] += [{**copy.deepcopy(x["model_review"]),"code":"model_review","status":"check",
                                     "sku":x["sku"],"placement_id":x["placement_id"]}
                                   for x in owned if (x.get("model_review") or {}).get("state")=="check"]
-        actual=Counter(x["sku"] for x in owned if not x.get("cab") and
-                       (x.get("planned_extra") or self._cat(x.get("sku")) in SLOT_OF_CAT))
+        appliances = [x for x in owned if not x.get("cab") and
+                      (x.get("planned_extra") or self._cat(x["sku"]) in SLOT_OF_CAT
+                       or (x.get("in_cab") and self._built_in_oven(x)))]
+        actual = Counter(x["sku"] for x in appliances)
         blocked=list(res["blocking"])
+        scene_by_id = {x["placement_id"]: x for x in q["scene_state"]["placements"]}
+        for x in appliances:
+            kind = required_cabinet(self._prod(x["sku"]))
+            if self._undersink(x["sku"]):
+                kind = "sink"
+                host_id = (x.get("installation_surface") or {}).get("id")
+            else:
+                host_id = x.get("in_cab")
+            if kind and (scene_by_id.get(host_id, {}).get("cab") or {}).get("kind") != kind:
+                blocked.append(f"{self._label(x)} · 제품에 맞는 전용 장에 설치해야 해요")
         if "requested_skus" in spec and actual != Counter(spec["requested_skus"]):
             blocked.append("선택한 가전 모델과 수량을 모두 배치하지 못했어요")
         blocked += [self._label(x)+": 가구 본체·문 열림·설치 공간이 겹쳐요" for x in owned if x.get("verdict")=="no_fit"]
@@ -412,15 +425,18 @@ class PlanMixin:
         out.extend((k, apps[k]["sku"]) for k in ("dishwasher", "cooktop") if apps.get(k) and apps[k].get("sku"))
         return out + [(f"extra{i}", a["sku"]) for i, a in enumerate(apps.get("extra") or [])]
 
-    @staticmethod
-    def _roles(apps: dict, sink: bool) -> list[str]:
-        return [r for r, on in (("tall", bool(apps.get("fridges"))), ("sink", sink), ("dishwasher", bool(apps.get("dishwasher"))),
+    def _built_in_oven(self, app: dict) -> bool:
+        from .plan_eligibility import required_cabinet
+        return required_cabinet(self._prod(app["sku"])) == "oven_tall"
+
+    def _roles(self, apps: dict, sink: bool) -> list[str]:
+        tall = bool(apps.get("fridges")) or any(self._built_in_oven(a) for a in apps.get("extra") or [])
+        return [r for r, on in (("tall", tall), ("sink", sink), ("dishwasher", bool(apps.get("dishwasher"))),
                                 ("cooktop", bool(apps.get("cooktop")))) if on]
 
-    @classmethod
-    def _fit_roles(cls, spec: dict, apps: dict) -> dict:
+    def _fit_roles(self, spec: dict, apps: dict) -> dict:
         """고르지 않은 가전의 자리는 만들지 않는다 (싱크대는 spec에 있으면 그대로)."""
-        ok = set(cls._roles(apps, sink=True))
+        ok = set(self._roles(apps, sink=True))
         for w in spec["walls"]:
             w["roles"] = [r for r in w["roles"] if r == "sink" or r in ok]
         if not apps.get("fridges"):
@@ -1246,14 +1262,19 @@ class PlanMixin:
         if not_placed:
             full=[]  # 지원하지 못한 추가 수량을 누락한 후보를 정상 추천하지 않는다.
         if photo_mode == "layout":
-            for c in full:
+            for c in full + work + cleared + dining_alternatives:
                 plans = [plan for _, plan in c["_res"]["plans"]]
                 worktops = [plan["finishes"]["countertops"] for plan in plans if plan["finishes"]["countertops"]]
                 c["_reference_joins"] = {
                     "continuous": bool(worktops) and all(len(run) == 1 for run in worktops),
                     "corner": c["layout"] in ("l", "u") and any(wall.get("corner") for wall in c["spec"]["walls"]),
                 }
-                c["_photo_similarity"] = style_ref.layout_similarity(photo, c)
+                layout_match = style_ref.layout_similarity(photo, c)
+                material_rows = c.pop("_photo_materials", [])
+                weight = sum(row["weight"] for row in material_rows)
+                finish_match = sum(row["score"] * row["weight"] for row in material_rows) / weight if weight else 0.
+                c["_photo_match"] = {"score": round(layout_match + .75 * finish_match, 4),
+                                     "materials": material_rows, "layout": round(layout_match, 4)}
         if photo:
             for c in full:
                 c["notes"].insert(0, f"선택한 가전 {len(skus)}대 모두 포함")
@@ -1377,10 +1398,18 @@ class PlanMixin:
         from recommender.cabinet import KINDS
         from .service_home import CAT_KO
         owned = self._candidate_placements(q,spec)
+        photo_materials = []
+        if spec.get("photo_materials") and not spec.get("design_profile_id"):
+            from recommender.style_ref import Materials
+            zone = self._selected_kitchen_zone(q, spec["zone_id"])
+            material = Materials.model_validate(spec["photo_materials"])
+            photo_materials = self._photo_candidate_materials(
+                q, zone, material, spec.get("area_finishes") or {}, spec.get("photo_floor_kind"))
         moved, new = [], []
         for x in owned:  # 장에 넣은 가전: 이미 놓여 있던 것을 옮겼는지(cab_made=False), 새로 놓는지
             cat = self._cat(x.get("sku"))
-            if not x.get("cab") and (cat in SLOT_OF_CAT or x.get("planned_extra")):
+            if not x.get("cab") and (cat in SLOT_OF_CAT or x.get("planned_extra")
+                                     or (x.get("in_cab") and self._built_in_oven(x))):
                 (new if x.get("cab_made", True) else moved).append(f"{CAT_KO.get(cat, '가전')} ({self._plan_name(x['sku'])})")
         furniture=Counter((x["cab"]["kind"],x["cab"]["parts"].get("style", ""),x["cab"].get("preset", ""))
                           for x in owned if x.get("cab"))
@@ -1392,6 +1421,7 @@ class PlanMixin:
                 "pantry": bool(spec.get("pantry")), "blocking": [], "modules": sum(len(pl["modules"]) for _, pl in res["plans"]),
                 "apps": apps, "unplaced": unplaced, "replaces": replaces, "notes": notes, "_m": self._metrics(room, q, res), "_res": res,
                 "_apps": {"moved": moved, "new": new},
+                "_photo_materials": photo_materials,
                 "_extra_placements": [x for x in owned if x.get("planned_extra")],
                 **({"_review_placed": owned} if spec.get("furniture_review") else {}),
                 "_walls": [{"wall_id": wid, "modules": [{"role": m["role"], "tier": m["tier"], "sku": m.get("sku")}
@@ -1447,7 +1477,9 @@ class PlanMixin:
     def _plan_pick(full: list[dict]) -> list[dict]:
         """서로 다른 배치안 최대 4개. 기존 세트를 바꾸는 안만 뽑혔으면 안 바꾸는 안을 하나 넣고, 그 반대도 (둘 다 보여 준다)."""
         if any(c.get("assessment") for c in full):
-            ordered=pick(full,n=len(full))
+            from recommender import plan_select
+            ordered = (sorted(full, key=plan_select.order_key) if any(c.get("_photo_match") for c in full)
+                       else pick(full, n=len(full)))
             # Keep the best representative of each feasible shape/function so a
             # large number of furniture variants cannot hide an entire option.
             representatives={}
@@ -1562,6 +1594,7 @@ class PlanMixin:
                 **({"furniture_changes": c["furniture_changes"]} if c.get("furniture_changes") else {}),
                 **({"rearrangement": c["rearrangement"]} if c.get("rearrangement") else {}),
                 "reference":reference,"reference_result":copy.deepcopy(c.get("reference_result") or {}),
+                **({"photo_match": c["_photo_match"]} if c.get("_photo_match") else {}),
                 "assessment":c.get("assessment"),"can_preview":True,"can_apply":not bool(c["unplaced"]),
                 "pick": c.get("pick"), "facts": facts, "advice": plan_select.advice(facts), "changes": self._plan_changes(c),
                 "dining_reservation":copy.deepcopy(c.get("dining_reservation")),

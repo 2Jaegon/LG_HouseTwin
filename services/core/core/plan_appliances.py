@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import math
 
+from recommender.cabinet import interior
 from recommender.fit import DOOR_CATEGORIES, Verdict, front_space
 from recommender.mount import STANDOFF_M, default_base
 from recommender.pose import (FLOOR_FIRST, ISLAND_HOOD, Pose, _clear, _wall_height, can_sit, floats,
@@ -58,10 +59,14 @@ def _top_spots(service, room, q, prod, inset):
     for top in sorted(service._tops(room, q, prod), key=preference):
         host = hosts.get(top["id"], {})
         if inset:
-            if (host.get("sku") not in service.CABINETS or host["size_m"][1] < h
-                    or host.get("base_m") or top["w"] < w or top["d"] < d):
+            cabinet = host.get("cab") or {}
+            if cabinet.get("kind") != "sink" or host.get("base_m"):
                 continue
-            yield top["center_xz"], top["yaw_rad"] + math.pi/2, None, None
+            opening = interior(cabinet)
+            required = {"w": w, "h": h, "d": d}
+            if any((opening.get(axis) or 0) < size * 1000 for axis, size in required.items()):
+                continue
+            yield top["center_xz"], top["yaw_rad"] + math.pi/2, None, {"kind": "cabinet", "id": top["id"]}
             continue
         if top["w"] < sw or top["d"] < sd or host.get("sku") == "decor:cab_sink":
             continue
@@ -182,6 +187,10 @@ def place_extras(service, room, q, spec, extra):
         prod = service.catalog.get(request["sku"])
         size = product_size(prod)
         inset = service._undersink(prod.sku)
+        if prod.install_type == "built_in" and not inset:
+            issues.append({"code": "appliance_cabinet_required", "level": "no",
+                           "label": f"{prod.sku} · 빌트인 전용 장 또는 지정 설치면을 갖춘 배치가 필요해요"})
+            continue
         tabletop = can_sit(prod) and prod.category in {"water_purifier", "microwave", "oven", "tv", "cooktop"}
         if frames is None and (spec.get("scope") == "wall" or not (inset or tabletop)):
             frames = list(_frames(service, room, q, spec))
@@ -206,7 +215,7 @@ def place_extras(service, room, q, spec, extra):
             if spec.get("scope") == "wall" and not _within_wall(x, frames):
                 continue
             if reserved and (base or 0) < 1.4:
-                reach = max(.6, (front_mm or 0) / 1000) if front_mm or not surface else 0.
+                reach = max(.6, (front_mm or 0) / 1000) if front_mm or inset or not surface else 0.
                 access = foot({**x, "_front_extension_m": reach})
                 if any(overlap(access, poly) for poly in reserved):
                     continue

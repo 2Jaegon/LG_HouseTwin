@@ -166,3 +166,45 @@ def test_one_cabinet_hash_still_edits_only_that_cabinet(svc, pid):
     g = _cab_set(svc, pid)
     out = svc.assist(pid, f"#{_hash(svc, pid, 'placement', g['ids'][1])} 지워 줘")
     assert out["changed"] and set(g["ids"]) - set(_at(svc, pid)) == {g["ids"][1]}
+
+
+@pytest.mark.parametrize("prompt", [
+    "현재 올라와있는 가구와 가전 다 제거해줘",
+    "이 집에 있는 가전이랑 가구를 전부 치워 주세요.",
+])
+def test_main_hauni_clear_scene_previews_then_applies_and_undoes(svc, pid, prompt):
+    chair = _chair(svc, pid)
+    fridge = svc.place_at(pid, "M616GBB0M1", [3.0, 1.0], 0.0, snap=False)["placement"]["placement_id"]
+    before = svc.get_project(pid)
+    room = svc.get_room(pid)
+    proposal = svc.assist(pid, prompt)
+    assert proposal["type"] == "scene_clear"
+    assert svc.get_project(pid) == before
+
+    out = svc.assist(pid, prompt, clear_scene_version=proposal["version"])
+    assert out["type"] == "target_edit" and out["changed"] and out["undo"]
+    state = svc.get_project(pid)["scene_state"]
+    assert not state["placements"]
+    assert {o.object_id for o in room.objects} <= set(state["hidden_objects"])
+    assert svc.get_room(pid).walls == room.walls
+    assert svc.get_room(pid).openings == room.openings
+
+    svc.assembly_undo(pid)
+    state = svc.get_project(pid)["scene_state"]
+    assert {x["placement_id"] for x in state["placements"]} == {chair, fridge}
+    assert state.get("hidden_objects", []) == before["scene_state"].get("hidden_objects", [])
+    svc.assembly_undo(pid, redo=True)
+    assert not svc.get_project(pid)["scene_state"]["placements"]
+
+
+def test_main_hauni_clear_scene_rechecks_a_changed_scene_and_respects_locks(svc, pid):
+    prompt = "가구와 가전 다 제거해줘"
+    old = svc.assist(pid, prompt)
+    chair = _chair(svc, pid)
+    proposal = svc.assist(pid, prompt, clear_scene_version=old["version"])
+    assert proposal["type"] == "scene_clear" and proposal["version"] != old["version"]
+    assert svc.get_project(pid)["scene_state"]["placements"][0]["placement_id"] == chair
+    svc.set_locked(pid, chair)
+    blocked = svc.assist(pid, prompt, clear_scene_version=proposal["version"])
+    assert blocked["type"] == "message" and "고정" in blocked["message"]
+    assert svc.get_project(pid)["scene_state"]["placements"][0]["placement_id"] == chair
