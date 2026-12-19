@@ -48,12 +48,13 @@ const woodTex = (h = false) => canvasTex(h ? "wood_h" : "wood", 512, (g, n) => {
   for (let i = 0; i < 220; i++) {
     const x = r() * n, w = 0.6 + r() * 2.4, a = 0.05 + r() * 0.16;
     g.strokeStyle = `rgba(70,45,25,${a})`; g.lineWidth = w;
-    g.beginPath(); g.moveTo(x, 0);
-    for (let y = 0; y <= n; y += 16) g.lineTo(x + Math.sin(y / (40 + r() * 30) + i) * (2 + r() * 3), y);
+    const turns = 1 + Math.floor(r() * 3), amp = 2 + r() * 4; // 위아래가 이어지게 무늬 높이 안에서 몇 번 딱 맞게 굽는다
+    g.beginPath(); g.moveTo(x + Math.sin(i) * amp, 0);
+    for (let y = 0; y <= n; y += 16) g.lineTo(x + Math.sin((y / n) * 2 * Math.PI * turns + i) * amp, y);
     g.stroke();
   }
-  for (let k = 0; k < 6; k++) { // 옹이 결
-    const cx = r() * n, cy = r() * n;
+  for (let k = 0; k < 2; k++) { // 옹이 결
+    const cx = 30 + r() * (n - 60), cy = 130 + r() * (n - 260); // 무늬 끝에서 잘리지 않게
     for (let j = 1; j < 9; j++) { g.strokeStyle = `rgba(80,50,30,${0.05 + 0.02 * (9 - j)})`; g.beginPath(); g.ellipse(cx, cy, j * 3, j * 14, 0, 0, Math.PI * 2); g.stroke(); }
   }
 });
@@ -113,7 +114,7 @@ const ribTex = () => canvasTex("rib", 256, (g, n) => {
 
 // ---------- 재질 ----------
 const mats = new Map();
-function finishMat(f, role) {
+export function finishMat(f, role) {
   const key = `${role}|${f?.id}|${f?.hex}`;
   if (mats.has(key)) return mats.get(key);
   const hex = f?.hex || "#eeeeee";

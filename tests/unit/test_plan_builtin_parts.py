@@ -62,9 +62,16 @@ def test_door_face_follows_existing_room_object_front_direction(yaw):
     x,z = [sum(p["center"][i] for p in doors)/len(doors) for i in (0,2)]
     world_front = (math.cos(yaw)*x-math.sin(yaw)*z,math.sin(yaw)*x+math.cos(yaw)*z)
     expected = front_of(yaw)
-    assert sum(a*b for a,b in zip(world_front,expected)) > .3
+    assert sum(a*b for a,b in zip(world_front,expected)) > .25  # 문은 손잡이가 나오는 만큼 장 앞면에서 물러난다
 
 
 @pytest.mark.parametrize("size", [(0,2,.6), (2,float('nan'),.6), (2,2,-1)])
 def test_invalid_envelope_has_no_parts(size):
     assert builtin_parts(size,4) == []
+
+
+def test_glb_draws_the_saved_design():
+    state = {"object_designs": {"builtin:test": {"door": "rib", "front": "walnut"}}}
+    extras = next(b for b in boxes_for_room(_room(), state) if b["kind"] == "object")["extras"]
+    assert any(p["key"] == "rib_1" for p in extras["builtin_parts"])
+    assert extras["builtin_design"]["front"]["id"] == "walnut"

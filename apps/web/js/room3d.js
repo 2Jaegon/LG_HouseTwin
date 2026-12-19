@@ -192,9 +192,24 @@ export function tintFurniture(group, look, hex, partColors = null, topHex = null
   });
 }
 
+/** 붙박이장 하나를 새 디자인으로 바꿔 그린다. 자리는 지금 보이는 곳 그대로. 아직 안 그려졌으면 false */
+export function swapCloset(box, closet) {
+  const old = box.parent?.children.find((o) => o.userData.objectId === box.name);
+  if (!old || !closet.parts.length) return false;
+  const now = builtinFurniture(closet.parts, closet);
+  now.position.copy(old.position);
+  now.quaternion.copy(old.quaternion);
+  now.visible = old.visible;
+  now.traverse((o) => { if (o.isMesh) { o.userData.kind = "object"; o.name = box.name; } });
+  Object.assign(now.userData, old.userData);
+  box.parent.add(now);
+  old.removeFromParent();
+  return true;
+}
+
 /** 스캔 가구 상자를 모델로 바꾼다. 상자는 안 보이게 두고 고르기(raycast)에만 쓴다. */
 /** lookFor(id) = 그 가구를 그릴 모양을 따로 정할 때 (욕실 개수대는 세면대 basin). 없으면 종류·크기로 고른다 */
-export function furnish(model, isCurrent, categoryOf = () => null, colorOf = () => null, partColorsOf = () => null, lookFor = () => null) {
+export function furnish(model, isCurrent, categoryOf = () => null, colorOf = () => null, partColorsOf = () => null, lookFor = () => null, closetOf = () => null) {
   const boxes = [];
   let ceiling = 0; // 천장 높이 = 가장 높은 벽
   model.traverse((o) => { if (o.isMesh && o.userData?.kind === "object") boxes.push(o); else if (o.isMesh && o.userData?.kind === "wall") ceiling = Math.max(ceiling, o.scale.y); });
@@ -206,14 +221,14 @@ export function furnish(model, isCurrent, categoryOf = () => null, colorOf = () 
     const look = box.userData.builtin_parts?.length ? "storage" : lookFor(box.name) || lookOf(cat, box.scale.y, { base: box.position.y - box.scale.y / 2, ceiling, width: box.scale.x });
     // 스캔 레인지가 몇 cm 두께면 상판에 얹힌 쿡탑이다: 서 있는 레인지 모델을 눌러 담지 않고 검은 유리판으로
     const flat = cat === "stove" && box.scale.y < COOKTOP_MAX_M;
-    const built = box.userData.builtin_parts;
+    const closet = closetOf(box.name), built = closet?.parts || box.userData.builtin_parts;
     (built?.length ? Promise.resolve({ builtin: built }) : flat ? Promise.resolve({ cooktop: true }) : furnitureTemplate(look)).then((t) => {
       if (!t || !isCurrent()) return;
-      const fitted = t.builtin ? builtinFurniture(t.builtin) : t.cooktop ? cooktop(box.scale) : fitFurniture(t.scene, t.ref, box.scale);
+      const fitted = t.builtin ? builtinFurniture(t.builtin, closet || box.userData.builtin_design) : t.cooktop ? cooktop(box.scale) : fitFurniture(t.scene, t.ref, box.scale);
       if (sharesTop(box.userData.joined, look)) flatTop(fitted);
       fitted.position.set(box.position.x, box.position.y - box.scale.y / 2, box.position.z);
       fitted.quaternion.copy(box.quaternion);
-      tintFurniture(fitted, look, colorOf(box.name), partColorsOf(box.name));
+      if (!t.builtin) tintFurniture(fitted, look, colorOf(box.name), partColorsOf(box.name)); // 붙박이장 마감은 디자인에 들어 있다
       fitted.traverse((o) => { if (o.isMesh) { o.userData.kind = "object"; o.name = box.name; } });
       fitted.userData.objectId = box.name; // 집어 들 때 상자와 같이 움직인다
       box.material.visible = false;   // 그리지는 않고 고르기에만
