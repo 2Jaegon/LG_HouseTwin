@@ -45,3 +45,37 @@ export const verDate = (iso) => { const d = new Date(iso); return `${d.getMonth(
 
 export const JOURNEY = { remodel: "리모델링", move_new: "신축 입주", move_existing: "기존 집 이사" };
 export const ELEVATOR = { passenger: "승객용 승강기", freight: "화물용 승강기", ladder: "사다리차", stairs: "계단" };
+
+/** 고객이 보낸 집을 받는 계정 (서버 service_handover.ACCOUNT와 같다) */
+export const isPro = (u) => u?.role === "designer" || u?.role === "technician";
+
+export const codeText = (code) => `${code.slice(0, 3)} ${code.slice(3)}`;
+
+/** 받은 집 목록. 여는 주소는 역할 링크 그대로 */
+export function inboxHtml(items, esc) {
+  if (!items.length) return `<p class="ho-empty">아직 받은 집이 없어요. 고객에게 내 코드를 알려 주세요.</p>`;
+  return `<ul class="ho-inbox">${items.map((x) => {
+    const left = x.counts.open + x.counts.recheck;
+    return `<li><a href="${esc(x.url_hash)}"><b>${esc(x.project_name)}</b><span>${esc(x.role_name)}, v${x.n}, ${esc(verDate(x.at))}</span>
+      <span class="ho-left${left ? " on" : ""}">${left ? `남은 확인 ${left}${x.counts.recheck ? ` (다시 확인 ${x.counts.recheck})` : ""}` : "모두 봤어요"}</span></a></li>`;
+  }).join("")}</ul>`;
+}
+
+/**
+ * 열어 둔 화면을 서버와 맞춘다: ask()가 준 값이 rev()와 다르면 onNew(). 글을 쓰는 중(busy)이면 다 쓸 때까지 미룬다.
+ * 돌려주는 함수를 부르면 멈춘다.
+ */
+export function follow({ ask, rev, onNew, busy = () => false, onFail = () => {}, hidden = () => document.hidden, every = 3000 }) {
+  let on = true, timer;
+  const tick = async () => {
+    if (!hidden() && !busy()) {
+      try {
+        const r = await ask();
+        if (on && r !== rev() && !busy()) await onNew();
+      } catch (e) { if (on) onFail(e); }
+    }
+    if (on) timer = setTimeout(tick, every);
+  };
+  timer = setTimeout(tick, every);
+  return () => { on = false; clearTimeout(timer); };
+}

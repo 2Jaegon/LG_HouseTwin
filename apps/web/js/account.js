@@ -1,13 +1,15 @@
-// 계정: 로그인 창(고객·기사), 상단 계정 버튼, 내 집 목록, 관리자(방문 신청 배정·기사 관리), 리모델링 저장 막대(자동·수동 저장)
+// 계정: 로그인 창(고객·설계·기사), 상단 계정 버튼, 내 집·받은 집 목록, 관리자(방문 신청 배정·기사 관리), 리모델링 저장 막대(자동·수동 저장)
 import { $app, cleanup, esc, api, post, toast, guard, currentUser, authToken, setAuth, onAuth, CATEGORY, CATEGORY_GROUP, homeThumb } from "./core.js";
 import { josa } from "./josa.js";
 import { VISIT_STATUS, formatPreferred, formatVisitTime, scopeLabel } from "./visit.js";
 import { authHtml, authShell, checkAuth } from "./authview.js";
+import { isPro } from "./handover.js";
+import { receivedHomes } from "./handoverview.js";
 import { needsSurvey, surveyHtml, pickAnswer, paintChips } from "./prefs.js";
 
 // 썸네일이 없는 집 자리 (pages.js와 같은 스캔 아이콘. pages.js가 이 파일을 불러서 거기서 가져오지 않는다)
 const ICON_SCAN = `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M12 7.5 16 9.8v4.4L12 16.5 8 14.2V9.8zM12 12v4.5M8 9.8l4 2.2 4-2.2"/></svg>`;
-const ROLE = { customer: "고객", technician: "기사", admin: "관리자" };
+const ROLE = { customer: "고객", designer: "설계", technician: "기사", admin: "관리자" };
 const TECH_STATUS = { pending: "승인 대기", approved: "승인됨", suspended: "이용 중지", rejected: "거절됨" };
 const timeKo = (iso) => {
   const d = new Date(iso);
@@ -58,6 +60,7 @@ export function openLogin({ role = "customer", mode = "login", reason = "" } = {
       : u.role === "admin" ? "관리자 계정으로 로그인했어요" : `${u.name}님, ${ROLE[u.role]} 계정으로 로그인했어요`);
     done(u);
     if (fresh && needsSurvey(u)) openSurvey();
+    if (isPro(u) && !/^#\/(t|s|c)(\/|$|\?)/.test(location.hash)) location.hash = "#/me"; // 받은 집부터 본다
   };
   // 칸이 있으면 그 칸 바로 아래에 적고 이어 준다(읽어 주는 도구가 어느 칸인지 안다). 없으면 보내기 단추 위
   const showErr = (msg, input) => {
@@ -234,6 +237,7 @@ export async function logout() {
 // ---------- 상단 계정 버튼 ----------
 export function mountAccount(el) {
   const draw = (u) => {
+    el.classList.toggle("on", !!u); // 기준본 화면에서는 로그인한 사람에게만 보인다 (style.css)
     if (!u) {
       el.innerHTML = `<button class="acct-btn" id="acctLogin">로그인</button>`;
       el.querySelector("#acctLogin").onclick = () => openLogin();
@@ -245,7 +249,7 @@ export function mountAccount(el) {
         <span class="acct-role ${u.role}">${ROLE[u.role]}${u.role === "technician" && u.status !== "approved" ? ` · ${TECH_STATUS[u.status]}` : ""}</span></button>
       <div class="acct-menu" role="menu" hidden>
         <p class="acct-mail">${esc(u.email)}</p>
-        <a role="menuitem" href="#/me">${u.role === "customer" ? "내 집" : "내가 맡은 집"}</a>
+        <a role="menuitem" href="#/me">${isPro(u) ? "받은 집" : u.role === "customer" ? "내 집" : "내가 맡은 집"}</a>
         ${isTech(u) ? `<a role="menuitem" href="#/t">기사 화면</a>` : ""}
         ${u.role === "admin" ? `<a role="menuitem" href="#/admin">관리자 화면</a>` : ""}
         ${u.role === "customer" ? `<button role="menuitem" class="acct-prefs">내 관심 설정</button>` : ""}
@@ -270,12 +274,16 @@ export function mountAccount(el) {
 export async function myHomes() {
   const u = currentUser();
   if (!u) return needLogin("내 집", "로그인하면 꾸미던 집을 어느 기기에서든 이어서 볼 수 있어요.");
+  const pro = isPro(u), designer = u.role === "designer";
   $app.innerHTML = `
-    <div class="page-head"><div><h1>${u.role === "customer" ? "내 집" : "내가 맡은 집"}</h1>
+    <div class="page-head"><div><h1>${pro ? "받은 집" : u.role === "customer" ? "내 집" : "내가 맡은 집"}</h1>
       <p class="sub">${esc(u.name)} · ${esc(u.email)} · ${ROLE[u.role]} 계정${u.role === "technician" ? ` (${TECH_STATUS[u.status]})` : ""}</p></div>
-      <a class="btn ghost" href="#/new">새 집 스캔 올리기</a></div>
+      ${designer ? "" : `<a class="btn ghost" href="#/new">새 집 스캔 올리기</a>`}</div>
     ${u.role === "technician" && u.status === "pending" ? `<div class="notice">관리자가 기사 계정을 확인하고 있어요. 승인되면 상담 요청 목록과 스캔 등록을 쓸 수 있어요.</div>` : ""}
-    <ul class="homes" id="homes"><li class="muted">불러오는 중…</li></ul>`;
+    ${pro ? `<section class="ho-received" id="received"><p class="muted">불러오는 중…</p></section>` : ""}
+    ${designer ? "" : `${pro ? "<h2>내가 맡은 집</h2>" : ""}<ul class="homes" id="homes"><li class="muted">불러오는 중…</li></ul>`}`;
+  if (pro) await receivedHomes(document.getElementById("received"));
+  if (designer) return;
   const ps = await api("/api/me/projects");
   const box = document.getElementById("homes");
   // 이름은 사람이 붙인 이름 (내부 번호는 보이지 않는다), 그림은 첫 화면 '최근에 만든 집'과 같은 썸네일

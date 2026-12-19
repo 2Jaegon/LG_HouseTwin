@@ -393,13 +393,15 @@ class HandoverMixin:
                 "pins": last["pins"], "items": items, "profile": prof,
                 "contact": h["profile"].get("contact") if lk["with_contact"] else None}
 
-    def answer_handover(self, token: str, item_id: str, status: str, values: dict | None = None, note: str | None = None) -> dict:
+    def answer_handover(self, token: str, item_id: str, status: str, values: dict | None = None, note: str | None = None,
+                        sig: str | None = None) -> dict:
+        """sig: 업체가 보고 있던 항목의 sig. 그사이 새 기준본이 와서 숫자가 바뀌었으면 받지 않는다."""
         pid = self._ho_link(token)[0]
         with self._ho_lock(pid):
-            return self._answer_locked(token, item_id, status, values, note)
+            return self._answer_locked(token, item_id, status, values, note, sig)
 
-    def _answer_locked(self, token: str, item_id: str, status: str, values: dict | None, note: str | None) -> dict:
-        from .accounts import Forbidden
+    def _answer_locked(self, token: str, item_id: str, status: str, values: dict | None, note: str | None, sig: str | None) -> dict:
+        from .accounts import Conflict, Forbidden
         from .service import NotFound, now
 
         pid, h, lk = self._ho_link(token)  # 잠근 뒤 다시 읽는다
@@ -412,6 +414,8 @@ class HandoverMixin:
         item = next((i for i in last["items"] if i["id"] == item_id), None)
         if item is None:
             raise NotFound("지금 기준본에 없는 항목이에요")
+        if sig is not None and sig != item["sig"]:
+            raise Conflict("그사이 새 기준본이 왔어요. 바뀐 값을 보고 다시 보내 주세요")
         if values is not None:
             if item["kind"] != "measure":
                 raise _bad("잰 값은 자리 치수 항목에만 넣어요")

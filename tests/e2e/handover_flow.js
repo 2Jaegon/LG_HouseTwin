@@ -1,4 +1,4 @@
-// 함께 보는 기준본 한 바퀴: 고객이 설치기사 링크를 만들고, 업체가 휴대폰에서 확인·잰 값을 보내고,
+// 함께 보는 기준본 한 바퀴: 고객이 시공·설치 링크를 만들고, 업체가 휴대폰에서 확인·잰 값을 보내고,
 // 고객 창 확인 현황에 그 답이 보이고, 집을 지우면 링크도 사라지는지.
 //   uv run lgb-api            (다른 창, SHARE_GATE=1이어도 됨)
 //   node tests/e2e/handover_flow.js [http://localhost:8000]
@@ -32,7 +32,7 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
     const placed = await req("POST", `/api/projects/${pid}/placements`, tok, { sku: "DUE6BGE", center_xz: mid });
     check("제품 하나 놓기", placed.status === 200, String(placed.status));
 
-    // 1) 고객: 함께 보기 → 리모델링 → 설치기사 링크 만들기
+    // 1) 고객: 함께 보기 → 리모델링 → 시공·설치 링크 만들기
     const desk = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     await desk.addInitScript(() => { try { localStorage.setItem("lgb.tour.v1", "1"); } catch { /* 안내 건너뛰기 */ } });
     const page = await desk.newPage();
@@ -43,11 +43,11 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
     await page.waitForSelector(".mv.ho [data-journey]");
     await page.click('.mv.ho [data-journey="remodel"]');
     await page.waitForSelector('.mv.ho [data-journey="remodel"][aria-pressed="true"]');
-    check("역할은 설계·시공과 설치기사 둘", (await page.$$eval(".mv.ho .ho-role", (xs) => xs.map((x) => x.dataset.role).join())) === "designer,installer");
+    check("역할은 설계와 시공·설치 둘", (await page.$$eval(".mv.ho .ho-role", (xs) => xs.map((x) => x.dataset.role).join())) === "designer,installer");
     await page.click('.mv.ho [data-make="installer"]');
     await page.waitForSelector(".mv.ho [data-copy]");
     const hash = await page.getAttribute(".mv.ho [data-copy]", "data-copy");
-    check("설치기사 링크가 생김", /^#\/s\/[\w-]{10,}$/.test(hash), hash.slice(0, 6));
+    check("시공·설치 링크가 생김", /^#\/s\/[\w-]{10,}$/.test(hash), hash.slice(0, 6));
     check("기준본 v1", (await page.textContent(".mv.ho .ho-ver-line")).includes("v1"));
 
     // 2) 업체: 로그인 없이 휴대폰에서 연다. 고객 링크 토큰은 없다
@@ -56,7 +56,7 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
     role.on("pageerror", (e) => errors.push(String(e.stack || e)));
     await role.goto(`${BASE}/${hash}`, { waitUntil: "domcontentloaded" });
     await role.waitForSelector(".ho-title");
-    check("표제란에 역할·기준본", (await role.textContent(".ho-title")).includes("설치기사") && (await role.textContent(".ho-ver")) === "v1");
+    check("표제란에 역할·기준본", (await role.textContent(".ho-title")).includes("시공·설치") && (await role.textContent(".ho-ver")) === "v1");
     check("계정 단추를 감춤", !(await role.isVisible(".top .acct")));
     const before = await role.textContent('[data-tab="todo"] small');
     await role.click(".ho-row form.ho-act button[value=ok]");
@@ -76,7 +76,7 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
     // 3) 고객: 확인 현황에 답이 모인다
     await page.click('.mv.ho [data-tab="status"]');
     await page.waitForSelector(".mv.ho .ho-got");
-    check("확인 현황에 업체 답", (await page.textContent(".mv.ho [role=tabpanel]")).includes("설치기사"));
+    check("확인 현황에 업체 답", (await page.textContent(".mv.ho [role=tabpanel]")).includes("시공·설치"));
     if (measure) check("잰 값에 '이 값으로 맞추기'", !!(await page.$(".mv.ho [data-apply]")));
     await page.click("#hoClose");
 

@@ -570,6 +570,7 @@ details > summary { cursor: pointer; font-size: var(--t-sm); font-weight: 600; p
 .acct-ava { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--lg); color: #fff; font-weight: 700; font-size: var(--t-sm); }
 .acct-role { font-size: 11px; font-weight: 600; color: var(--graphite); background: var(--drafting); border-radius: 999px; padding: 1px 8px; }
 .acct-role.technician { color: #1f4f7a; background: #e4eef8; }
+.acct-role.designer { color: #fff; background: var(--lg); }
 .acct-role.admin { color: var(--lg); background: var(--lg-soft); }
 .acct-menu { position: absolute; right: 0; top: calc(100% + 8px); min-width: 210px; padding: 8px; background: var(--sheet); border-radius: 16px; box-shadow: var(--shadow-float); z-index: 30; display: grid; }
 .acct-menu[hidden] { display: none; }
@@ -1058,8 +1059,8 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--lg); }
 .ho-tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--lg); font-weight: 700; }
 .ho-tabs small, .ho-dot { display: inline-block; min-width: 18px; padding: 0 5px; border-radius: 9px; background: var(--lg); color: #fff; font-size: 11px; font-weight: 700; text-align: center; }
 .ho-panel { padding-top: 8px; }
-/* 업체는 로그인하지 않고 링크로만 본다: 계정 단추를 감춘다 */
-body[data-route="s"] .top .acct, body[data-route="s"] .top .install-wrap { display: none; }
+/* 링크로만 보는 업체에게는 로그인 단추를 감춘다. 로그인한 사람은 계정 메뉴로 '받은 집'에 돌아간다 */
+body[data-route="s"] .top .acct:not(.on), body[data-route="s"] .top .install-wrap { display: none; }
 .ho-count { margin: 6px 0 2px; font-size: 14px; font-weight: 700; }
 .ho-empty { margin: 16px 0; font-size: 15px; line-height: 1.6; }
 .ho-group h3 { margin: 18px 0 0; padding-bottom: 6px; font-size: 15px; border-bottom: 1px solid var(--ink); }
@@ -1112,6 +1113,21 @@ body[data-route="s"] .top .acct, body[data-route="s"] .top .install-wrap { displ
 .ho-check input { width: auto; flex: none; margin: 0; }
 .ho-roles > li.ho-role { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; }
 .ho-role .ho-btns { margin-top: 0; }
+.ho-role form input { width: 150px; min-height: 36px; text-transform: uppercase; }
+.ho-role form input::placeholder { text-transform: none; }
+/* 설계·기사 계정의 받은 집 */
+.ho-received { max-width: 720px; margin: 8px 0 32px; }
+.ho-code { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1.5px solid var(--ink); background: var(--sheet); }
+.ho-code span { font-size: 13px; color: var(--graphite); }
+.ho-code b { font-size: 28px; line-height: 1.1; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; }
+.ho-code button { margin-left: auto; }
+.ho-inbox { margin: 8px 0 0; padding: 0; list-style: none; }
+.ho-inbox a { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 14px 4px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.ho-inbox a:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.ho-inbox b { font-size: 17px; overflow-wrap: anywhere; }
+.ho-inbox span { font-size: 14px; color: var(--graphite); font-variant-numeric: tabular-nums; }
+.ho-inbox .ho-left { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+.ho-inbox .ho-left.on { color: var(--lg); font-weight: 700; }
 .ho-form fieldset { margin: 0 0 16px; padding: 0; border: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px 14px; }
 .ho-form legend { margin-bottom: 6px; font-size: 15px; font-weight: 700; color: var(--ink); }
 .ho-form input, .ho-form select { min-height: 40px; }

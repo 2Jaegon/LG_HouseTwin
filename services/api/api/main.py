@@ -2713,6 +2713,7 @@ class HandoverAnswerIn(BaseModel):
     status: Literal["ok", "issue"]
     values: Optional[HoValuesIn] = None
     note: Txt(300) = None
+    sig: Optional[str] = Field(default=None, max_length=20)
 
 
 def handover_reader(pid: str, t: Optional[str] = None, x_share_token: Optional[str] = Header(None),
@@ -2775,7 +2776,7 @@ def handover_role_rev(token: str = Path(max_length=64), s: Service = S):
 @app.post("/api/handover/{token}/answers")
 def handover_answer(body: HandoverAnswerIn, token: str = Path(max_length=64), s: Service = S):
     vals = body.values.model_dump(exclude_none=True) if body.values else None
-    return s.answer_handover(token, body.item_id, body.status, vals or None, body.note)
+    return s.answer_handover(token, body.item_id, body.status, vals or None, body.note, body.sig)
 
 
 class BenefitsEstimateIn(BaseModel):

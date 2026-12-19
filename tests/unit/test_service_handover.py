@@ -4,7 +4,7 @@ import math
 
 import pytest
 
-from core.accounts import Forbidden
+from core.accounts import Conflict, Forbidden
 from core.models import Room, ScannedDims, Wall
 from core.service import Invalid, NotFound, Service
 from core.service_handover import Gone
@@ -391,3 +391,15 @@ def test_rev_changes_on_answer_apply_and_freeze(fridge):
     svc.freeze_handover(pid)
     seen.append(svc.handover_rev(pid))
     assert len(set(seen)) == 4
+
+
+def test_answer_to_numbers_already_replaced_is_refused(fridge):
+    """업체가 v1을 보며 쓰는 사이 고객이 v2를 보냈으면, 못 본 숫자에 확인이 달리지 않는다"""
+    svc, pid, plid = fridge
+    tok = link(svc, pid, "installer")["token"]
+    m, house = mine(view(svc, tok), "measure"), mine(view(svc, tok), "schedule")
+    svc.move_placement(pid, plid, center_xz=(2.6, 1.0), snap=False)
+    svc.freeze_handover(pid)
+    with pytest.raises(Conflict, match="새 기준본"):
+        svc.answer_handover(tok, m["id"], "ok", sig=m["sig"])
+    assert svc.answer_handover(tok, house["id"], "ok", sig=house["sig"])["state"] == "ok"  # 안 바뀐 항목은 그대로 된다

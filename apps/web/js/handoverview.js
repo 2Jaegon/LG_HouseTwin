@@ -1,16 +1,21 @@
-// 함께 보는 기준본 화면 셋 (설계: docs/superpowers/specs/2026-12-19-handover-design.md)
+// 함께 보는 기준본 화면 넷 (설계: docs/superpowers/specs/2026-12-19-handover-design.md)
 // - rolePage(token): 업체가 여는 #/s/<token>. 로그인 없이 자기 몫만 보고 확인을 남긴다. 휴대폰 먼저
-// - openHandover(pid): 고객 '함께 보기' 창. 역할 링크 만들기·끊기, 확인 현황, 집 정보
+// - openHandover(pid): 고객 '함께 보기' 창. 코드나 링크로 보내기·끊기, 확인 현황, 집 정보
+// - receivedHomes(el): 설계·기사 계정의 받은 집 목록과 내 코드
 // - handoverPanel(el, pid): 기사 화면에서 읽기만
-import { $app, LABEL, api, esc, guard, mm, post, put, toast } from "./core.js";
+import { $app, LABEL, api, cleanup, esc, guard, mm, post, put, toast } from "./core.js";
 import { placedSvg, planView } from "./plan.js";
 import { withZoneNames } from "./wallnames.js";
-import { ELEVATOR, JOURNEY, STATE, groupItems, remaining, roleTabs, verDate } from "./handover.js";
+import { ELEVATOR, JOURNEY, STATE, codeText, follow, groupItems, inboxHtml, remaining, roleTabs, verDate } from "./handover.js";
 
 const st = (s) => `<span class="ho-st s-${STATE[s]?.[0] ?? "unk"}">${esc(STATE[s]?.[1] ?? s)}</span>`;
 const AX = [["w_mm", "폭"], ["h_mm", "높이"], ["d_mm", "깊이"]];
 const valuesText = (v) => (v ? AX.filter(([k]) => v[k] != null).map(([k, t]) => `${t} ${mm(v[k])}`).join(", ") + " mm" : "");
 const linkUrl = (hash) => `${location.origin}${location.pathname}${hash}`;
+// 글을 쓰는 중: 칸에 커서가 있거나, 고쳐 놓고 아직 안 보낸 칸이 있다
+const edited = (x) => (x.type === "checkbox" ? x.checked !== x.defaultChecked
+  : x.tagName === "SELECT" ? !!x.value && !x.selectedOptions[0].defaultSelected : x.value !== x.defaultValue);
+const typing = (el) => [...el.querySelectorAll("input, textarea, select")].some((x) => edited(x) || (x === document.activeElement && x.type !== "checkbox"));
 
 // ---------- 업체 화면 ----------
 const FAIL = { 410: "고객이 이 링크를 끊었어요. 새 링크를 고객에게 받아 주세요.", 404: "없는 링크예요. 받은 주소를 다시 확인해 주세요." };
@@ -86,7 +91,10 @@ export async function rolePage(token) {
       for (const [k] of AX) { const n = String(fd.get(k) ?? "").replace(/[^\d]/g, ""); if (n) values[k] = Number(n); }
       const note = String(fd.get("note") ?? "").trim();
       if (status === "issue" && !note) { toast("무엇이 문제인지 적어 주세요", true); return; }
-      const r = await post(`/api/handover/${t}/answers`, { item_id: f.dataset.id, status, values: Object.keys(values).length ? values : null, note: note || null });
+      const body = { item_id: f.dataset.id, status, values: Object.keys(values).length ? values : null, note: note || null, sig: v.items.find((x) => x.id === f.dataset.id).sig };
+      let r;
+      try { r = await post(`/api/handover/${t}/answers`, body); }
+      catch (ex) { if (ex.status === 409) { v = await api(`/api/handover/${t}`); render(); } throw ex; } // 보던 숫자가 바뀌었다: 새 기준본을 보여 주고 다시 묻는다
       v.items = v.items.map((x) => (x.id === r.id ? { ...x, state: r.state, answer: r.answer } : x));
       openIssue = null;
       toast(status === "ok" ? "보냈어요" : "문제를 보냈어요");
@@ -95,6 +103,30 @@ export async function rolePage(token) {
     })));
   };
   render();
+  // 고객이 새 기준본을 보내면 새로고침 없이 바뀐다
+  const stop = follow({ ask: async () => (await api(`/api/handover/${t}/rev`)).rev, rev: () => v.rev, busy: () => typing($app),
+    onNew: async () => {
+      const n = v.version.n, next = await api(`/api/handover/${t}`);
+      if (typing($app) || !$app.querySelector(".ho-page")) return;
+      v = next; render();
+      if (v.version.n !== n) toast(`고객이 새 기준본 v${v.version.n}을 보냈어요`);
+    },
+    onFail: (e) => { if (FAIL[e.status]) { stop(); $app.innerHTML = `<section class="ho-page"><p class="ho-empty">${esc(FAIL[e.status])}</p></section>`; } } });
+  cleanup.push(stop);
+}
+
+/** 설계·기사 계정의 '받은 집'. 고객이 보내면 바로 뜬다 */
+export async function receivedHomes(el) {
+  const ask = () => api("/api/me/handovers");
+  let box = await ask(), next = box;
+  if (!el.isConnected) return;
+  const draw = () => {
+    el.innerHTML = `<div class="ho-code"><span>내 코드</span><b>${esc(codeText(box.code))}</b><button type="button" class="ghost small">복사</button></div>${inboxHtml(box.items, esc)}`;
+    el.querySelector("button").onclick = () => navigator.clipboard.writeText(box.code).then(() => toast("코드를 복사했어요"), () => toast(box.code));
+  };
+  draw();
+  cleanup.push(follow({ ask: async () => JSON.stringify(next = await ask()), rev: () => JSON.stringify(box),
+    onNew: () => { if (next.items.length > box.items.length) toast("새 집을 받았어요"); box = next; draw(); } }));
 }
 
 function drawPlan(svg, v) {
@@ -142,13 +174,23 @@ export async function openHandover(pid, onChange = () => {}) {
   root.setAttribute("aria-modal", "true");
   root.setAttribute("aria-label", "함께 보기");
   document.body.appendChild(root);
-  const close = () => { root.remove(); document.removeEventListener("keydown", onKey); };
+  const close = () => { stop(); root.remove(); document.removeEventListener("keydown", onKey); };
   const onKey = (e) => { if (e.key === "Escape") close(); };
   document.addEventListener("keydown", onKey);
   const reload = async () => { v = await api(`/api/projects/${pid}/handover`); render(); };
+  // 업체가 답을 보내면 새로고침 없이 보인다
+  const stop = follow({ ask: async () => (await api(`/api/projects/${pid}/handover/rev`)).rev, rev: () => v.rev, busy: () => typing(root),
+    onNew: async () => {
+      const next = await api(`/api/projects/${pid}/handover`);
+      if (typing(root)) return;
+      const y = root.querySelector(".ho-body").scrollTop;
+      v = next; render();
+      root.querySelector(".ho-body").scrollTop = y;
+    } });
+  cleanup.push(stop);
 
   const verLine = () => {
-    if (!v.version) return `<p class="ho-ver-line">아직 보낸 기준본이 없어요. 링크를 만들면 지금 집이 v1이 돼요.</p>`;
+    if (!v.version) return `<p class="ho-ver-line">아직 보낸 기준본이 없어요. 보내면 지금 집이 v1이 돼요.</p>`;
     return `<div class="ho-ver-line"><span>보낸 기준본 <b>v${v.version.n}</b> (${esc(verDate(v.version.at))})</span>
       ${v.drift.length ? `<details><summary>그 뒤 바뀐 것 ${v.drift.length}개</summary><ul>${v.drift.map((c) => `<li>${esc(c.label)}</li>`).join("")}</ul></details>
         <button type="button" class="primary small" id="hoFreeze">새 기준본 보내기</button>` : `<span class="muted">그 뒤 바뀐 것 없음</span>`}</div>`;
@@ -157,11 +199,13 @@ export async function openHandover(pid, onChange = () => {}) {
   const roleRow = (r) => {
     const c = r.counts, total = c.open + c.ok + c.issue + c.recheck;
     const tally = r.link ? [`확인 ${c.ok}/${total}`, c.issue ? `문제 ${c.issue}` : "", c.recheck ? `다시 확인 ${c.recheck}` : ""].filter(Boolean).join(", ") : "";
-    return `<li class="ho-role" data-role="${r.role}"><div class="ho-line"><b>${esc(r.name)}</b>${tally ? `<span class="ho-tally">${esc(tally)}</span>` : ""}</div>
+    const byCode = `<form class="ho-btns" data-send="${r.role}"><input name="code" aria-label="${esc(r.name)} 받는 사람 코드" placeholder="받는 사람 코드" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="primary small">보내기</button></form>`;
+    return `<li class="ho-role" data-role="${r.role}"><div class="ho-line"><b>${esc(r.name)}</b>${r.link?.to ? `<span>${esc(r.link.to)}님</span>` : ""}${tally ? `<span class="ho-tally">${esc(tally)}</span>` : ""}</div>
+      ${r.link?.to ? "" : byCode}
       ${r.link ? `<div class="ho-btns"><button type="button" class="ghost small" data-copy="${esc(r.link.url_hash)}">링크 복사</button>
           <button type="button" class="ghost small" data-cut="${esc(r.link.lid)}">끊기</button>
           <span class="muted">${r.link.with_contact ? "연락처 보임" : "연락처 숨김"}</span></div>`
-        : `<div class="ho-btns"><button type="button" class="primary small" data-make="${r.role}">링크 만들기</button>
+        : `<div class="ho-btns"><button type="button" class="ghost small" data-make="${r.role}">링크 만들기</button>
           <label class="ho-check"><input type="checkbox" data-contact="${r.role}"${r.role === "installer" ? " checked" : ""}>연락처 보여 주기</label></div>`}</li>`;
   };
 
@@ -174,7 +218,7 @@ export async function openHandover(pid, onChange = () => {}) {
 
   const status = () => {
     const got = v.items.flatMap((i) => i.answers.map((a) => ({ i, a }))).sort((x, y) => (ORDER[x.a.state] ?? 9) - (ORDER[y.a.state] ?? 9));
-    if (!got.length) return `<p class="ho-empty">아직 받은 확인이 없어요. 링크를 보낸 사람이 확인하면 여기 모여요.</p>`;
+    if (!got.length) return `<p class="ho-empty">아직 받은 확인이 없어요. 받은 사람이 확인하면 여기 모여요.</p>`;
     const name = Object.fromEntries((v.products || []).map((p) => [p.placement_id, p.name]));
     return `<ul class="ho-list">${got.map(({ i, a }) => `<li class="ho-got"><div class="ho-line"><b>${esc(name[i.placement_id] ? `${name[i.placement_id]} ${i.label}` : i.label)}</b>${st(a.state)}</div>
       <p class="ho-sub">${esc(a.role_name)}, v${a.n}${a.revoked ? ", 끊은 링크" : ""}</p>
@@ -221,6 +265,14 @@ export async function openHandover(pid, onChange = () => {}) {
       const lk = await post(`/api/projects/${pid}/handover/links`, { role, with_contact: !!wc });
       await navigator.clipboard?.writeText(linkUrl(lk.url_hash)).catch(() => {});
       toast("링크를 만들고 복사했어요");
+      await reload();
+    })));
+    root.querySelectorAll("[data-send]").forEach((f) => (f.onsubmit = guard(async (e) => {
+      e.preventDefault();
+      const role = f.dataset.send, code = f.elements.code.value.trim();
+      if (!code) { toast("받는 사람 코드를 넣어 주세요", true); return; }
+      const lk = await post(`/api/projects/${pid}/handover/links`, { role, code, with_contact: !!root.querySelector(`[data-contact="${role}"]`)?.checked });
+      toast(`${lk.to}님에게 보냈어요`);
       await reload();
     })));
     root.querySelectorAll("[data-copy]").forEach((b) => (b.onclick = () =>
