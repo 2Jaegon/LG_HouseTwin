@@ -26,7 +26,7 @@ from recommender.fit import FitConfig, Verdict, check_fit
 from recommender.install import install_checklist
 from recommender.feasibility import assess
 from recommender.gaps import fill_width, measure as measure_gaps
-from recommender.pose import SURFACE_MAX_M as PRODUCT_SURFACE_MAX_M, FLOOR_FIRST, HOOD_GAP_M, ISLAND_HOOD, MOUNT_SKUS, _clear, product_size, support_size, WALL_HOOD, floats, is_hood, WALL_LIKE, can_sit, needs_counter, settle_on, surface_under, Pose, check_pose, find_spot, snap_door, snap_to_wall, against_wall
+from recommender.pose import SURFACE_MAX_M as PRODUCT_SURFACE_MAX_M, FLOOR_FIRST, HOOD_GAP_M, ISLAND_HOOD, MOUNT_SKUS, _clear, product_size, support_size, WALL_CABS, WALL_HOOD, floats, is_hood, WALL_LIKE, can_sit, needs_counter, settle_on, surface_under, Pose, check_pose, find_spot, snap_door, snap_to_wall, against_wall
 from sim.regions import REGIONS
 from recommender.mount import REACH_M as MOUNT_REACH_M, WALL, hang, mount_kind
 from recommender.geometry import point_segment_distance
@@ -46,6 +46,7 @@ from .store import Store, atomic_write_text, open_store
 from .decor import MAX_MM as MAX_DECOR_MM, TOP_COLOUR_SKUS, cab_kind, decor_product, is_decor, is_flat
 from .model_datum import drop_m as model_drop_m, env_m as model_env_m, review_for as model_review_for, review_product as model_review_product
 from recommender.cabinet import KINDS as CAB_KINDS
+from recommender.cabrow import row_base_m
 from recommender.cabinet import cavity_floor_mm, envelope_mm as cab_envelope_mm
 from .models import MeasuredDims, Product, Room, Zone
 from .progress import Progress
@@ -2433,6 +2434,10 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         return prod.category == "water_purifier" and (prod.install_type == "built_in" or prod.install_form == "빌트인")
 
     def _judge(self, room: Room, p: dict, prod: Product, pose: Pose, exclude: str | None = None, base_m: float | None = None):
+        if base_m is None and prod.category in WALL_CABS and (size := product_size(prod)):  # 높이를 안 정한 거는 장은 옆 장 줄에 (cabrow.py)
+            row = row_base_m(cab_kind(prod.sku), size, pose.center_xz, pose.yaw_rad, p["scene_state"]["placements"], exclude)
+            if row is not None and (r := self._judge(room, p, prod, pose, exclude, row)).verdict != Verdict.NO_FIT:
+                return r
         # 창은 스캔·도면에서 창이 있던 벽에만 단다 (없앤 창이 있던 벽도 된다). 창을 하나도 못 찾은 집은 따지지 않는다
         window_walls = {o.wall_id for o in room.openings if o.type == "window" and o.wall_id} or None
         shut = set(p["scene_state"].get("hidden_openings") or [])
