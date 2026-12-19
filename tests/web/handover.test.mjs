@@ -1,7 +1,7 @@
 // 함께 보는 기준본 화면 도우미 (apps/web/js/handover.js): 항목 묶기, 남은 수, 역할별 탭, 확인 글
 import test from "node:test";
 import assert from "node:assert/strict";
-import { STATE, groupItems, remaining, counts, roleTabs, confirmLine, verDate, isPro, codeText, inboxHtml, follow } from "../../apps/web/js/handover.js";
+import { STATE, groupItems, remaining, counts, roleTabs, confirmLine, verDate, isPro, codeText, inboxHtml, follow, edited } from "../../apps/web/js/handover.js";
 
 const it = (id, state, placement_id = null, kind = "check") => ({ id, state, placement_id, kind, label: id });
 const products = [{ placement_id: "pl_1", name: "냉장고" }, { placement_id: "pl_2", name: "식기세척기" }];
@@ -82,13 +82,28 @@ test("바뀐 게 있을 때만 다시 그리고, 쓰는 중이면 다 쓸 때까
   assert.equal(drawn, 1, "화면을 떠나면 묻지 않는다");
 });
 
-test("묻는 사이 쓰기 시작하거나 화면을 떠나도 다시 그리지 않고, 실패해도 계속 묻는다", async () => {
+test("묻는 사이 쓰기 시작하면 다시 그리지 않고, 쓰는 중에도 실패해도 묻기는 계속한다", async () => {
   let typing = false, drawn = 0, fails = 0, calls = 0;
   const stop = follow({ ask: async () => { calls += 1; if (calls === 1) throw new Error("끊김"); typing = true; await wait(5); return "2"; }, rev: () => "1",
     busy: () => typing, hidden: () => false, every: 5, onNew: () => { drawn += 1; }, onFail: () => { fails += 1; } });
   await wait(60);
   stop();
   assert.equal(fails, 1);
-  assert.equal(calls, 2);
+  assert.ok(calls > 2, "쓰던 중이어도 끊긴 링크는 알아야 한다");
   assert.equal(drawn, 0);
+});
+
+test("바로 묻기(now)는 기다리지 않고 한 번 묻는다", async () => {
+  let drawn = 0;
+  const stop = follow({ now: true, ask: async () => "1", rev: () => (drawn ? "1" : "null"), hidden: () => false, every: 10000, onNew: () => { drawn += 1; } });
+  await wait(30);
+  stop();
+  assert.equal(drawn, 1);
+});
+
+test("고쳐 놓고 안 보낸 칸: 글, 체크, 고르기(모름으로 되돌린 것도)", () => {
+  const sel = (value, def) => ({ tagName: "SELECT", value, options: ["", "stairs"].map((v) => ({ value: v, defaultSelected: v === def })) });
+  assert.deepEqual([sel("", "stairs"), sel("stairs", "stairs"), sel("", null), sel("stairs", null)].map(edited), [true, false, false, true]);
+  assert.deepEqual([{ value: "9", defaultValue: "" }, { value: "9", defaultValue: "9" }].map(edited), [true, false]);
+  assert.deepEqual([{ type: "checkbox", checked: false, defaultChecked: true }, { type: "checkbox", checked: true, defaultChecked: true }].map(edited), [true, false]);
 });

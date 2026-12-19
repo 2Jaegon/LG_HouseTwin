@@ -60,7 +60,9 @@ export function openLogin({ role = "customer", mode = "login", reason = "" } = {
       : u.role === "admin" ? "관리자 계정으로 로그인했어요" : `${u.name}님, ${ROLE[u.role]} 계정으로 로그인했어요`);
     done(u);
     if (fresh && needsSurvey(u)) openSurvey();
-    if (isPro(u) && !/^#\/(t|s|c)(\/|$|\?)/.test(location.hash)) location.hash = "#/me"; // 받은 집부터 본다
+    // 로그인을 기다리던 화면은 다시 그린다. 설계·기사는 받은 집부터 본다 (보던 집·신청 화면은 그대로)
+    if (/^#\/me/.test(location.hash) || $app.querySelector(".gate")) window.dispatchEvent(new HashChangeEvent("hashchange"));
+    else if (isPro(u) && !/^#\/(t|s|c|r)(\/|$|\?)/.test(location.hash)) location.hash = "#/me";
   };
   // 칸이 있으면 그 칸 바로 아래에 적고 이어 준다(읽어 주는 도구가 어느 칸인지 안다). 없으면 보내기 단추 위
   const showErr = (msg, input) => {
@@ -282,10 +284,12 @@ export async function myHomes() {
     ${u.role === "technician" && u.status === "pending" ? `<div class="notice">관리자가 기사 계정을 확인하고 있어요. 승인되면 상담 요청 목록과 스캔 등록을 쓸 수 있어요.</div>` : ""}
     ${pro ? `<section class="ho-received" id="received"><p class="muted">불러오는 중…</p></section>` : ""}
     ${designer ? "" : `${pro ? "<h2>내가 맡은 집</h2>" : ""}<ul class="homes" id="homes"><li class="muted">불러오는 중…</li></ul>`}`;
-  if (pro) await receivedHomes(document.getElementById("received"));
+  cleanup.push(onAuth((x) => { if (!x) myHomes(); })); // 로그인이 만료되면 멈춘 목록 대신 로그인 안내
+  if (pro) receivedHomes(document.getElementById("received"));
   if (designer) return;
-  const ps = await api("/api/me/projects");
   const box = document.getElementById("homes");
+  let ps;
+  try { ps = await api("/api/me/projects"); } catch (e) { box.innerHTML = `<li class="muted">${esc(e.message)}</li>`; return; }
   // 이름은 사람이 붙인 이름 (내부 번호는 보이지 않는다), 그림은 첫 화면 '최근에 만든 집'과 같은 썸네일
   box.innerHTML = ps.length ? ps.slice().reverse().map((p) => `
     <li><a href="#/c/${esc(p.project_id)}?t=${esc(p.share_token)}">
@@ -300,8 +304,8 @@ export async function myHomes() {
 function needLogin(title, why, role = "customer") {
   $app.innerHTML = `<div class="panel gate"><h1>${esc(title)}</h1><p class="sub">${esc(why)}</p>
     <div class="row"><button class="primary" id="gLogin">로그인</button><button class="ghost" id="gSign">${role === "technician" ? "기사 회원가입" : "회원가입"}</button></div></div>`;
-  document.getElementById("gLogin").onclick = () => openLogin({ role }).then((x) => x && window.dispatchEvent(new HashChangeEvent("hashchange")));
-  document.getElementById("gSign").onclick = () => openLogin({ role, mode: "signup" }).then((x) => x && window.dispatchEvent(new HashChangeEvent("hashchange")));
+  document.getElementById("gLogin").onclick = () => openLogin({ role });
+  document.getElementById("gSign").onclick = () => openLogin({ role, mode: "signup" });
 }
 
 /** 기사 화면 문지기: 승인된 기사·관리자만 통과 */
@@ -319,7 +323,7 @@ export function techGate(render) {
     });
     return;
   }
-  return needLogin("기사 화면", u ? "고객 계정으로는 기사 화면을 쓸 수 없어요. 기사 계정으로 로그인해 주세요." : "상담 요청과 방문 스캔 등록은 승인된 기사 계정으로 로그인해야 볼 수 있어요.", "technician");
+  return needLogin("기사 화면", u ? `${ROLE[u.role]} 계정으로는 기사 화면을 쓸 수 없어요. 기사 계정으로 로그인해 주세요.` : "상담 요청과 방문 스캔 등록은 승인된 기사 계정으로 로그인해야 볼 수 있어요.", "technician");
 }
 
 // ---------- 화면: 관리자 (#/admin 방문 신청, #/admin/techs 기사 관리) ----------

@@ -403,3 +403,92 @@ def test_answer_to_numbers_already_replaced_is_refused(fridge):
     with pytest.raises(Conflict, match="새 기준본"):
         svc.answer_handover(tok, m["id"], "ok", sig=m["sig"])
     assert svc.answer_handover(tok, house["id"], "ok", sig=house["sig"])["state"] == "ok"  # 안 바뀐 항목은 그대로 된다
+
+
+def test_answer_to_item_gone_from_new_version_says_new_version(fridge):
+    """보던 제품이 새 기준본에서 빠졌으면 '없는 항목'이 아니라 새 기준본이 왔다고 알려 화면이 다시 읽게 한다"""
+    svc, pid, plid = fridge
+    tok = link(svc, pid, "installer")["token"]
+    m = mine(view(svc, tok), "measure")
+    svc.delete_placement(pid, plid)
+    svc.freeze_handover(pid)
+    with pytest.raises(Conflict, match="새 기준본"):
+        svc.answer_handover(tok, m["id"], "ok", {"w_mm": 900}, sig=m["sig"])
+
+
+def test_rev_changes_on_profile_send_and_cut(home):
+    """집 정보를 고치거나 보내거나 끊어도 열어 둔 화면이 다시 읽는다"""
+    svc, pid = home
+    u = pro(svc, "technician", "t@example.com", "박시공")
+    lk = link(svc, pid, "installer")
+    seen = [svc.handover_rev(pid)]
+    svc.set_handover_profile(pid, {"move_date": "2027-01-10"})
+    seen.append(svc.handover_rev(pid))
+    link(svc, pid, "installer", code=inbox(svc, u)["code"])
+    seen.append(svc.handover_rev(pid))
+    svc.revoke_handover_link(pid, lk["lid"])
+    seen.append(svc.handover_rev(pid))
+    assert len(set(seen)) == 4
+
+
+def second_home(svc):
+    from api import main
+    return svc.create_project_from_usdz((main.config.ROOT / "data/samples/synthetic_room.usdz").read_bytes(), "둘째 집.usdz")["project_id"]
+
+
+def test_one_broken_home_does_not_hide_the_others(home, monkeypatch):
+    svc, pid = home
+    u = pro(svc)
+    code, other = inbox(svc, u)["code"], second_home(svc)
+    link(svc, other, "designer", code=code)
+    lk = link(svc, pid, "designer", code=code)
+    svc._ho_file(pid, 1).unlink()  # 기준본 파일이 없는 집
+    assert [i["n"] for i in inbox(svc, u)["items"]] == [1]
+    delete = svc.db.delete
+    monkeypatch.setattr(svc.db, "delete", lambda kind, key: None if kind == "handover_inbox" else delete(kind, key))
+    svc.revoke_handover_link(pid, lk["lid"])  # 끊는 사이 서버가 꺼져 목록 줄만 남은 집
+    assert len(svc.db.list("handover_inbox")) == 2 and len(inbox(svc, u)["items"]) == 1
+
+
+def test_deleting_home_while_sending_leaves_nothing(home, monkeypatch):
+    import threading
+    svc, pid = home
+    u = pro(svc)
+    code, tok, freeze = inbox(svc, u)["code"], svc.get_project(pid)["share_token"], svc.freeze_handover
+    t = threading.Thread(target=svc.delete_project, args=(pid, None, tok))
+
+    def slow(p):
+        out = freeze(p)
+        t.start()
+        t.join(0.5)  # 보내는 사이 고객이 집을 지운다
+        return out
+    monkeypatch.setattr(svc, "freeze_handover", slow)
+    link(svc, pid, "designer", code=code)
+    t.join()
+    assert [svc.db.list(k) for k in ("handover", "handover_link", "handover_inbox")] == [[], [], []]
+    with pytest.raises(NotFound):
+        link(svc, pid, "designer", code=code)
+
+
+def test_first_code_does_not_undo_a_suspension(home, monkeypatch):
+    """코드를 처음 만드는 사이 관리자가 이용을 중지하면 그대로 중지다 (계정 문서를 통째로 다시 쓰지 않는다)"""
+    svc, _ = home
+    t = pro(svc, "technician", "t@example.com", "박시공")
+    put = svc.db.put_if_absent
+
+    def race(kind, *a, **k):
+        if kind == "ho_code":
+            svc.accounts.set_technician_status(t["user_id"], "suspended")
+        return put(kind, *a, **k)
+    monkeypatch.setattr(svc.db, "put_if_absent", race)
+    code = svc.accounts.handover_code(t["user_id"])
+    assert svc.accounts.get(t["user_id"])["status"] == "suspended" and svc.accounts.handover_code(t["user_id"]) == code
+
+
+def test_code_of_account_that_became_admin_is_unknown(home):
+    svc, pid = home
+    u = pro(svc)
+    code = inbox(svc, u)["code"]
+    svc.db.put("user", u["user_id"], {**svc.accounts.get(u["user_id"]), "role": "admin"})
+    with pytest.raises(Invalid, match="없는 코드"):
+        link(svc, pid, "designer", code=code)

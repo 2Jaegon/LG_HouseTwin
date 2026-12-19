@@ -62,20 +62,56 @@ export function inboxHtml(items, esc) {
 }
 
 /**
- * 열어 둔 화면을 서버와 맞춘다: ask()가 준 값이 rev()와 다르면 onNew(). 글을 쓰는 중(busy)이면 다 쓸 때까지 미룬다.
- * 돌려주는 함수를 부르면 멈춘다.
+ * 열어 둔 화면을 서버와 맞춘다: ask()가 준 값이 rev()와 다르면 onNew(). 글자를 치는 중(busy)이면 그리기만 미루고 묻기는 계속한다
+ * (끊긴 링크는 쓰던 중이어도 닫혀야 한다). now면 바로 한 번 묻는다. 돌려주는 함수를 부르면 멈춘다.
  */
-export function follow({ ask, rev, onNew, busy = () => false, onFail = () => {}, hidden = () => document.hidden, every = 3000 }) {
+export function follow({ ask, rev, onNew, busy = () => false, onFail = () => {}, hidden = () => document.hidden, every = 3000, now = false }) {
   let on = true, timer;
   const tick = async () => {
-    if (!hidden() && !busy()) {
+    if (!hidden()) {
       try {
         const r = await ask();
         if (on && r !== rev() && !busy()) await onNew();
-      } catch (e) { if (on) onFail(e); }
+      } catch (e) { if (on) await onFail(e); }
     }
     if (on) timer = setTimeout(tick, every);
   };
-  timer = setTimeout(tick, every);
+  timer = setTimeout(tick, now ? 0 : every);
   return () => { on = false; clearTimeout(timer); };
+}
+
+// ---------- 쓰던 값 지키기 ----------
+const FIELDS = "input, textarea, select";
+const fieldKey = (x) => `${x.closest("[data-draft]")?.dataset.draft ?? ""}/${x.name}`;
+/** 고쳐 놓고 아직 안 보낸 칸인지 */
+export const edited = (x) => (x.type === "checkbox" ? x.checked !== x.defaultChecked
+  : x.tagName === "SELECT" ? x.value !== ([...x.options].find((o) => o.defaultSelected) ?? x.options[0])?.value : x.value !== x.defaultValue);
+
+/**
+ * 화면을 통째로 다시 그려도 쓰던 값과 커서가 남게 한다. 칸은 [data-draft] 묶음 이름과 name으로 알아본다.
+ * redraw(el, draw, sent): sent로 시작하는 칸("묶음/" 또는 "묶음/name")은 방금 보낸 것이라 되돌리지 않는다.
+ */
+export function drafts() {
+  const kept = new Map();
+  return (el, draw, sent = null) => {
+    const at = document.activeElement, focus = el.contains(at) && at.matches(FIELDS) ? { key: fieldKey(at), from: at.selectionStart, to: at.selectionEnd } : null;
+    for (const x of el.querySelectorAll(FIELDS)) {
+      const k = fieldKey(x);
+      if (edited(x) && !(sent && k.startsWith(sent))) kept.set(k, x.type === "checkbox" ? x.checked : x.value); else kept.delete(k);
+    }
+    draw();
+    for (const x of el.querySelectorAll(FIELDS)) {
+      const k = fieldKey(x);
+      if (kept.has(k)) x[x.type === "checkbox" ? "checked" : "value"] = kept.get(k);
+      if (focus?.key !== k) continue;
+      x.focus({ preventScroll: true });
+      if (focus.from != null) x.setSelectionRange(focus.from, focus.to);
+    }
+  };
+}
+/** 방금 글자를 쳤나: 한글은 조합 중에 칸이 바뀌면 글자가 깨진다 */
+export function typingIn(el, ms = 2000) {
+  let last = 0;
+  el.addEventListener("input", () => { last = Date.now(); });
+  return () => Date.now() - last < ms;
 }

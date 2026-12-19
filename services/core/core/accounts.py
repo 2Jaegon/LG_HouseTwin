@@ -69,7 +69,7 @@ def _token_id(token: str) -> str:
 
 
 def public(u: dict) -> dict:
-    out = {k: v for k, v in u.items() if k not in ("pw", "google_sub", "sessions_from", "ho_code")}
+    out = {k: v for k, v in u.items() if k not in ("pw", "google_sub", "sessions_from")}
     if u.get("google_sub"):
         out["google"] = True
     return out
@@ -217,13 +217,11 @@ class Accounts:
     def handover_code(self, uid: str) -> str:
         """고객이 기준본을 보낼 때 넣는 여섯 글자. 처음 볼 때 만들고 그 뒤로 그대로다.
         가입 이메일은 본인 확인을 하지 않아서, 이메일로 보내면 남이 먼저 가입해 둔 계정에 연락처가 갈 수 있다."""
-        u = self.get(uid)
-        while not u.get("ho_code"):
+        while not (mine := self.db.get("ho_code_of", uid)):  # 계정 문서에 두면 통째로 다시 쓰다 그사이 바뀐 상태를 되돌린다
             code = "".join(secrets.choice(CODE_CHARS) for _ in range(6))
             if self.db.put_if_absent("ho_code", code, {"user_id": uid}):
-                u["ho_code"] = code
-                self.db.put("user", uid, u)
-        return u["ho_code"]
+                self.db.put_if_absent("ho_code_of", uid, {"code": code})
+        return mine["code"]
 
     def find_by_code(self, code: str) -> dict | None:
         ref = self.db.get("ho_code", re.sub(r"[^A-Z0-9]", "", code.upper()))

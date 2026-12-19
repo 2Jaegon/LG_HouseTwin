@@ -8,13 +8,17 @@
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import json
+import logging
 import re
 import secrets
 import threading
 from collections import defaultdict
 
 from .handover import JOURNEYS, ROLES, changes, item_state, items_for, snapshot
+
+log = logging.getLogger(__name__)
 
 # 집마다 기준본 문서를 읽고-고치고-쓰는 동안 잠근다. 문서 하나에 링크·답이 다 들어 있어, 두 요청이 겹치면
 # 늦게 쓴 쪽이 먼저 쓴 링크·답을 지운다. 이 문서를 쓰는 건 API 한 프로세스뿐이다 (MCP는 안 씀).
@@ -152,7 +156,9 @@ class HandoverMixin:
     @staticmethod
     def _ho_rev(h: dict) -> str:
         """열어 둔 화면이 '바뀐 게 있나'만 가볍게 묻는 값 (handover_view는 집 전체를 다시 계산해 무겁다)"""
-        return f"{len(h['versions'])}.{len(h['answers'])}.{sum(bool(a.get('applied_at')) for a in h['answers'])}"
+        seen = [len(h["versions"]), len(h["answers"]), sum(bool(a.get("applied_at")) for a in h["answers"]),
+                [(x["lid"], x.get("revoked_at"), x.get("to_uid")) for x in h["links"]], h["profile"]]
+        return hashlib.sha256(json.dumps(seen, sort_keys=True).encode()).hexdigest()[:16]
 
     @staticmethod
     def _ho_lock(pid: str) -> threading.RLock:
@@ -175,9 +181,9 @@ class HandoverMixin:
 
     # ---- 고객 ----
     def set_handover_profile(self, pid: str, data: dict) -> dict:
-        self.get_project(pid)
         prof = clean_profile(data)
         with self._ho_lock(pid):
+            self.get_project(pid)
             h = self._ho(pid)
             h["profile"] = prof
             self._ho_save(pid, h)
@@ -210,8 +216,8 @@ class HandoverMixin:
         if role not in ROLES:
             raise _bad("모르는 역할이에요")
         to = self._ho_receiver(role, code) if code is not None else None
-        self.get_project(pid)
         with self._ho_lock(pid):
+            self.get_project(pid)  # 잠근 뒤에 본다: 보내는 사이 지운 집에 링크가 남지 않게
             h = self._ho(pid)
             live = next((x for x in h["links"] if x["role"] == role and not x.get("revoked_at")), None)
             if live:
@@ -235,10 +241,11 @@ class HandoverMixin:
 
     def _ho_receiver(self, role: str, code: str) -> dict:
         u = self.accounts.find_by_code(code)
-        if u is None:
+        kind = ACCOUNT.get(u["role"]) if u else None
+        if kind is None:
             raise _bad("없는 코드예요. 받는 사람의 '받은 집' 화면에 있는 코드를 넣어 주세요")
-        if ACCOUNT.get(u["role"]) != role:
-            raise _bad(f"이 코드는 {ROLES[ACCOUNT[u['role']]]} 계정 코드예요")
+        if kind != role:
+            raise _bad(f"이 코드는 {ROLES[kind]} 계정 코드예요")
         return u
 
     def _ho_send(self, pid: str, lk: dict, to: dict) -> None:
@@ -351,21 +358,30 @@ class HandoverMixin:
     def my_handovers(self, user: dict) -> dict:
         """받은 집 목록과 내 코드. 집을 여는 건 역할 링크 그대로라, 계정에 집 권한이 생기지 않는다."""
         from .accounts import Forbidden
+        from .service import NotFound
 
         if user["role"] not in ACCOUNT:
             raise Forbidden("설계·기사 계정에서만 볼 수 있어요")
         items = []
         for x in self.db.list("handover_inbox", parent=user["user_id"]):
-            pid, h, lk = self._ho_link(x["token"])
-            last, latest = self._ho_last(pid, h), self._ho_latest(h)
-            counts = {s: 0 for s in ("open", "ok", "issue", "recheck")}
-            for it in last["items"]:
-                if it["role"] == lk["role"]:
-                    counts[item_state(latest.get(it["id"]), it)] += 1
-            items.append({"url_hash": f"#/s/{lk['token']}", "project_name": self.get_project(pid).get("name") or "우리 집",
-                          "role_name": ROLES[lk["role"]], "n": last["n"], "at": last["at"], "counts": counts})
+            try:
+                items.append(self._inbox_row(x["token"]))
+            except (Gone, NotFound):  # 끊거나 지운 집
+                continue
+            except Exception:  # 집 하나를 못 읽어도 다른 집은 보여 준다
+                log.exception("받은 집 한 줄을 못 읽음: %s", x["pid"])
         items.sort(key=lambda i: i["at"], reverse=True)
         return {"code": self.accounts.handover_code(user["user_id"]), "items": items}
+
+    def _inbox_row(self, token: str) -> dict:
+        pid, h, lk = self._ho_link(token)
+        last, latest = self._ho_last(pid, h), self._ho_latest(h)
+        counts = {s: 0 for s in ("open", "ok", "issue", "recheck")}
+        for it in last["items"]:
+            if it["role"] == lk["role"]:
+                counts[item_state(latest.get(it["id"]), it)] += 1
+        return {"url_hash": f"#/s/{lk['token']}", "project_name": self.get_project(pid).get("name") or "우리 집",
+                "role_name": ROLES[lk["role"]], "n": last["n"], "at": last["at"], "counts": counts}
 
     # ---- 역할 링크 ----
     def handover_rev_for_token(self, token: str) -> str:
@@ -412,9 +428,9 @@ class HandoverMixin:
             raise _bad("확인했어요·문제 있어요 가운데 골라 주세요")
         last = self._ho_last(pid, h)
         item = next((i for i in last["items"] if i["id"] == item_id), None)
-        if item is None:
+        if item is None and sig is None:
             raise NotFound("지금 기준본에 없는 항목이에요")
-        if sig is not None and sig != item["sig"]:
+        if item is None or sig not in (None, item["sig"]):
             raise Conflict("그사이 새 기준본이 왔어요. 바뀐 값을 보고 다시 보내 주세요")
         if values is not None:
             if item["kind"] != "measure":

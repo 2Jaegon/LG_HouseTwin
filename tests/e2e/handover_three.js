@@ -109,11 +109,11 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
     await tech.waitForFunction(() => document.querySelector(".ho-ver")?.textContent === "v2", null, { timeout: 10000 });
     check("시공 화면이 저절로 v2, 잰 자리는 다시 확인", (await tech.textContent(`.ho-row[data-id="${id}"] .ho-st`)) === "다시 확인" && !!(await tech.$(".ho-changes")));
     await shot(tech, "5-tech-v2");
-    await des.waitForTimeout(4000);
-    check("설계가 쓰던 메모는 그대로", (await des.inputValue(`.ho-row[data-id="${note}"] textarea`)) === "쓰는 중인 메모" && (await des.textContent(".ho-ver")) === "v1");
-    await des.click(`.ho-row[data-id="${note}"] button[value=issue]`);
     await des.waitForFunction(() => document.querySelector(".ho-ver")?.textContent === "v2", null, { timeout: 10000 });
-    check("보내고 나면 설계 화면도 v2", true);
+    check("설계 화면도 v2가 되고 쓰던 메모는 그대로", (await des.inputValue(`.ho-row[data-id="${note}"] textarea`)) === "쓰는 중인 메모");
+    await des.click(`.ho-row[data-id="${note}"] button[value=issue]`);
+    await cust.waitForFunction(() => /쓰는 중인 메모/.test(document.querySelector(".mv.ho [role=tabpanel]")?.textContent), null, { timeout: 10000 });
+    check("설계가 남긴 문제가 고객 화면에 저절로 뜸", true);
 
     // 받은 집으로 돌아가기, 끊기
     await des.click("#acctBtn"); await des.click('.acct-menu a[href="#/me"]');
