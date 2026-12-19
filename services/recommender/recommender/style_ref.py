@@ -305,6 +305,32 @@ def nearest_finish(hex_: str | None, options: list[dict], kind: str | None = Non
     return min(pool, key=lambda o: (far(o) if o.get("hex") else 1e9, o["id"]))
 
 
+def photo_finish_match(color: str | None, kind: str | None, finish: dict) -> float:
+    """관찰된 색과 재질을 함께 비교한다. 색만 관찰됐다면 재질은 추측하지 않는다."""
+    rendered_color = finish.get("hex")
+    actual_kind = finish.get("kind")
+    kind = {"tile": "stone", "steel": "metal", "mirror": "gloss", "glass": "gloss"}.get(kind, kind)
+    material = 1.
+    if kind not in (None, "unknown") and kind != actual_kind:
+        stone = {"stone", "stone_veined", "travertine"}
+        material = .9 if kind in stone and actual_kind in stone else .65
+    if not color:
+        return material if actual_kind else 0.
+    if not rendered_color:
+        return 0.
+    r, q = _rgb(color), _rgb(rendered_color)
+    distance = math.dist(r, q) + abs((max(r) - min(r)) - (max(q) - min(q)))
+    return material * max(0., 1. - distance / 310)
+
+
+def nearest_photo_finish(color: str | None, options: list[dict], kind: str | None = None) -> dict | None:
+    """검은 석재를 밝은 석재로 바꾸는 식의 큰 명도 차이를 피한다."""
+    if not color:
+        return None
+    usable = [option for option in options if option.get("hex")]
+    return min(usable, key=lambda o: (-photo_finish_match(color, kind, o), o["id"]), default=None)
+
+
 def finishes_for(ref: ReferenceAnalysis, palette: dict) -> dict:
     """레퍼런스 색·재질 → 이 집 마감 목록 id. 하부장 색은 도어(front), 상판은 top. 모르면 넣지 않는다."""
     m, out = ref.materialPreferences, {}

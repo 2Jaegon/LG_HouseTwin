@@ -79,6 +79,32 @@ def test_photo_dimensions_use_real_wall_and_preserve_appliances(kitchen):
     assert service.get_project(pid) == baseline
 
 
+def test_photo_plan_builds_and_keeps_cabinets_for_built_in_products(kitchen):
+    client, service, pid = kitchen
+    zid = zone(client, pid, [[0, 0], [6, 0], [6, 4.5], [0, 4.5]])
+    oven, purifier = "DEMO-OV-01", "WU923ACB"
+    skus = [oven, purifier, DW, COOK]
+    result = request(client, pid, scope="kitchen", zone_id=zid, skus=skus, reuse_ids=[],
+                     dining_mode="none", photo_mode="layout", island_shapes=[], island_functions=[],
+                     reference_analysis=_reference(primary="straight").model_dump(mode="json"))
+    assert result["candidates"], result.get("note")
+    card = result["candidates"][0]
+    for action in ("preview", "apply"):
+        response = client.post(f"/api/projects/{pid}/assembly/candidates/{action}",
+                               json={"spec": card["spec"], "apps": card["apps"]})
+        assert response.status_code == 200, response.text
+        state = response.json().get("scene_state") if action == "preview" else service.get_project(pid)["scene_state"]
+        assert state, response.text
+        placements = state["placements"]
+        by_id = {p["placement_id"]: p for p in placements}
+        picked = {p["sku"]: p for p in placements if p["sku"] in skus}
+        assert set(picked) == set(skus)
+        assert by_id[picked[oven]["in_cab"]]["cab"]["kind"] == "oven_tall"
+        assert by_id[picked[purifier]["installation_surface"]["id"]]["cab"]["kind"] == "sink"
+        assert by_id[picked[DW]["in_cab"]]["cab"]["kind"] == "dishwasher"
+        assert by_id[picked[COOK]["in_cab"]]["cab"]["kind"] == "cooktop_base"
+
+
 def test_photo_shrinks_overlong_island_and_keeps_all_selected_appliances(kitchen):
     client, service, pid = kitchen
     zid = zone(client, pid, [[0, 0], [6, 0], [6, 4.5], [0, 4.5]])
@@ -113,3 +139,42 @@ def test_photo_ranking_favors_connected_counters_but_preserves_passage_priority(
     assert plan_select.order_key(open_shape) < plan_select.order_key(connected)
     open_shape["assessment"]["movement"] = {"narrow_count": 1}
     assert plan_select.order_key(connected) < plan_select.order_key(open_shape)
+
+
+def test_photo_prefers_dark_stone_and_the_actual_material_match():
+    dark = {"id": "dark", "hex": "#34302C", "kind": "stone"}
+    white = {"id": "white", "hex": "#E6E1DC", "kind": "stone_veined"}
+    assert style_ref.nearest_photo_finish("#302A26", [dark, white], "stone_veined") == dark
+
+    first = {"id": "first", "_photo_match": {"score": 0.9}, "assessment": {"movement": {"narrow_count": 1}}}
+    second = {"id": "second", "_photo_match": {"score": 0.55}, "assessment": {"movement": {}}}
+    assert plan_select.order_key(first) < plan_select.order_key(second)
+    first["assessment"]["movement"]["unreachable"] = 1
+    assert plan_select.order_key(second) < plan_select.order_key(first)
+
+
+def test_photo_plan_scores_surfaces_that_really_exist(kitchen):
+    client, service, pid = kitchen
+    zid = zone(client, pid, [[0, 0], [6, 0], [6, 4.5], [0, 4.5]])
+    ref = _reference(island_aspect_ratio=3.1, island_length_share=.49, island_alignment="parallel")
+    material = ref.materialPreferences.model_copy(update={"lower": "#DFD3BF",
+        "island_counter": "#322B27", "island_counter_kind": "stone_veined",
+        "island_side": "#322B27", "island_side_kind": "stone_veined"})
+    ref = ref.model_copy(update={"materialPreferences": material})
+    result = request(client, pid, scope="kitchen", zone_id=zid, skus=SKUS, reuse_ids=[], walls=["w1"],
+                     dining_mode="none", photo_mode="layout", island_functions=["storage"],
+                     reference_analysis=ref.model_dump(mode="json"))
+    card = result["candidates"][0]
+    scores = {row["surface"]: row for row in card["photo_match"]["materials"]}
+    assert scores["island_counter"]["finishes"] == ["블랙 결 석재"]
+    rows = [row for row in result["candidates"] if not row["island"]]
+    assert rows and all(next(m for m in row["photo_match"]["materials"]
+                             if m["surface"] == "island_counter")["score"] == 0 for row in rows)
+    assert card["photo_match"]["score"] > rows[0]["photo_match"]["score"]
+    preview = client.post(f"/api/projects/{pid}/assembly/candidates/preview",
+                          json={"spec": card["spec"], "apps": card["apps"]}).json()
+    assert preview["ok"], preview
+    state = preview["scene_state"]
+    ids = state["kitchen_assembly"]["island"]["placement_ids"]
+    assert any(x.get("cab", {}).get("finish", {}).get("top") == "marble_black"
+               for x in state["placements"] if x["placement_id"] in ids)
