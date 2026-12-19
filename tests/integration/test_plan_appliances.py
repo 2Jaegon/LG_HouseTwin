@@ -72,12 +72,24 @@ def test_built_in_purifier_requires_a_real_cabinet_and_cannot_share_it(scene):
     q["scene_state"]["placements"].append({"placement_id": "sink", "sku": "decor:cab_sink",
         "center_xz": [3, .4], "size_m": [.9, .9, .6], "yaw_rad": math.pi/2, "kind": "decor",
         "cab": cfg, "base_m": 0})
+    cramped = copy.deepcopy(q)
+    cramped["scene_state"]["placements"][0]["cab"].update(
+        mode="existing", measured_mm={"w": 100, "h": 100, "d": 100})
+    assert not place_extras(svc, room, cramped, spec, extra)[0]
     placed, issues = place_extras(svc, room, q, spec, extra * 2)
     assert len(placed) == 1, issues
     assert any(x["level"] == "no" for x in issues)
     assert placed[0]["center_xz"] == [3, .4]
     svc._rejudge_all(room, q)
     assert all(x["verdict"] != "no_fit" for x in q["scene_state"]["placements"])
+
+
+def test_general_space_does_not_place_built_in_dishwasher_without_a_cabinet(scene):
+    svc, room, q = scene
+    placed, issues = place_extras(svc, room, q, {"scope": "space", "area": [room.floor]},
+                                  [{"sku": "DUB61TBE"}])
+    assert not placed
+    assert issues[0]["code"] == "appliance_cabinet_required"
 
 
 def test_following_product_must_not_block_first_site(scene, monkeypatch):

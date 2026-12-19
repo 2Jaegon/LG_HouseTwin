@@ -173,8 +173,7 @@ class AreaDesignMixin:
 
         def choose(field, palette_group):
             kind = getattr(material, field + "_kind")
-            return style_ref.nearest_finish(getattr(material, field), pal[palette_group],
-                                            {"steel": "metal"}.get(kind, kind))
+            return style_ref.nearest_photo_finish(getattr(material, field), pal[palette_group], kind)
 
         for group, ids in members.items():
             if not ids:
@@ -198,6 +197,53 @@ class AreaDesignMixin:
                 used.update(ids)
         return used, labels
 
+    def _photo_candidate_materials(self, q, zone, material, area_finishes, floor_kind):
+        """후보에 보이는 실제 장 마감과 적용될 바닥·벽을 사진 관찰값에 대조한다."""
+        from recommender.cabinet import palette
+        pal = {group: {f["id"]: f for f in palette()[group]} for group in ("panel", "top", "side")}
+        cabinets = {x["placement_id"]: x["cab"] for x in q["scene_state"]["placements"] if x.get("cab")}
+        groups = {group: [cabinets[i] for i in ids if cabinets[i]["kind"] not in ("filler", "end_panel")]
+                  for group, ids in self._profile_members(q, zone).items()}
+        rows = []
+
+        def compare(field, label, kind, rendered, weight=1):
+            color = getattr(material, field)
+            if not color and kind in (None, "unknown"):
+                return
+            width = sum(span for _, span in rendered)
+            score = (sum(style_ref.photo_finish_match(color, kind, f) * span for f, span in rendered) / width
+                     if width else 0.)
+            rows.append({"surface": field, "label": label, "score": round(score, 3), "weight": weight,
+                         "finishes": sorted({f["label"] for f, _ in rendered if f})})
+
+        def cabinet_finishes(group, part, source):
+            return [(pal[source].get(c["finish"].get(part), {}), c["outer_mm"]["w"])
+                    for c in groups[group]
+                    if part != "top" or c["kind"] == "counter" or c["parts"].get("counter")]
+
+        for field, label in (("lower", "하부장"), ("upper", "상부장"), ("tall", "키큰장"), ("island", "아일랜드 전면")):
+            compare(field, label, getattr(material, field + "_kind"), cabinet_finishes(field, "front", "panel"))
+        for field, label, group, part in (
+            ("counter", "벽면 상판", "lower", "top"), ("side", "벽면 장 측판", "lower", "side"),
+            ("island_counter", "아일랜드 상판", "island", "top"), ("island_side", "아일랜드 측판", "island", "side"),
+        ):
+            rendered = cabinet_finishes(group, part, part)
+            # 워터폴 측판은 3D에서 상판과 같은 돌로 이어진다.
+            if field == "island_side" and ((q["scene_state"].get("kitchen_assembly") or {}).get("island") or {}).get("shape") == "waterfall":
+                rendered = cabinet_finishes("island", "top", "top")
+            compare(field, label, getattr(material, field + "_kind"), rendered, 2 if group == "island" else 1)
+        for field, label, state_key, kind in (
+            ("wall", "벽", "room_finishes", material.wall_kind),
+            ("floor", "바닥", "room_floors", floor_kind),
+        ):
+            applied = area_finishes.get(field) or (q["scene_state"].get(state_key) or {}).get(zone["zone_id"])
+            rendered = []
+            if applied:
+                finish = self.get_finish(applied["id"])
+                rendered = [({"label": finish.name, "hex": applied.get("tone"), "kind": finish.texture}, 1)]
+            compare(field, label, kind, rendered)
+        return rows
+
     def _photo_area_finishes(self, room, p, selected, material, finishes=None, preserve=(), floor_kind=None):
         """Map visible tones to supported zone surfaces. Keep manual finish choices."""
         wanted = dict(finishes or {})
@@ -210,7 +256,7 @@ class AreaDesignMixin:
                 continue
             if surface == "wall" and not self._zone_wall_can_paint(room, p, selected, zones):
                 continue
-            choice = style_ref.nearest_finish(color, [
+            choice = style_ref.nearest_photo_finish(color, [
                 {"id": f.id, "hex": t.hex, "kind": f.texture} for f in self.finishes
                 if f.kind == surface for t in f.tones
             ], "stone" if kind == "tile" else kind)

@@ -1862,6 +1862,7 @@ export async function customer(pid) {
       homeProfile: () => homeInfo?.profile,
       homeOwned: () => homeInfo?.owned,
       homeChanged: home => {homeInfo=home;},
+      hauniPending: () => Boolean(botForm.dataset.busy),
       areaFinishes:()=>FIN,
       areaExisting:zone=>zone?[
         ...(realState||project.scene_state).placements.filter(p=>designZoneAt([zone],p.center_xz)).map(p=>({id:p.placement_id,sku:p.sku,name:nameOf(p.sku)})),
@@ -6363,6 +6364,18 @@ export async function customer(pid) {
         wait.querySelectorAll("[data-hd-say]").forEach((b) => (b.onclick = () => { if(runEd!==target||target.regionToken?.()!==responseRegion){toast('영역이 바뀌었어요. 현재 영역에서 다시 골라 주세요');return;}const c=d.ask.choices[+b.dataset.hdSay],mode=applianceChoiceMode(c);if(mode)showHauniAppliances(mode);else if(c.action==='finish-profiles')showHauniDesignFinishes();else if(typeof c.say==='string'){wait.querySelector('.chips')?.remove();ask(c.say);} }));
         if(r.actions.includes('catalog'))setHauniView('mine');
         else if(r.actions.includes('recommend')||r.actions.includes('manual'))showHauniAppliances(r.actions.includes('manual')?'manual':'recommend');
+      } else if (d.type === "scene_clear") {
+        wait.innerHTML = `<p>${esc(d.message)}</p><div class="chips"><button type="button" class="chip" data-clear-scene>모두 치우기</button><button type="button" class="chip" data-cancel-clear>취소</button></div>`;
+        wait.querySelector("[data-clear-scene]").onclick = () => {
+          if (runEd?.hauni?.()) {
+            wait.innerHTML = "<p>메인 화면에서 다시 요청해 주세요.</p>";
+            return;
+          }
+          void ask(prompt, null, { clear_scene_version: d.version }, wait);
+        };
+        wait.querySelector("[data-cancel-clear]").onclick = () => {
+          wait.innerHTML = "<p>전체 치우기를 취소했어요.</p>";
+        };
       } else if (d.type === "message") {
         wait.innerHTML = `<p>${esc(d.message)}</p>`;
       } else if (d.type === "target_edit") { // '#번호'로 집은 대상만 고쳤다 (core/service_target.py)
