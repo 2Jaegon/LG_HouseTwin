@@ -13,7 +13,7 @@ import { revealPane } from "./panetabs.js";
 import { mergeApplianceSeeds } from "./applianceentry.js";
 import { applyPatch, applyCatalogResponse, adoptCatalogComparison, designAppsHtml, designPanelHtml, designPrefsHtml, designStyleHtml, designSummary, displayedDesignSkus, draftOf, existingAppliances, restoreDraft, setExisting, touch, selectDesignZone, designZoneAt, designRegionToken, chooseApplianceMode, addDesignSku } from "./designdraft.js";
 import { loadRecommendations, recommendationKey } from "./kitchenrecommendations.js";
-import { guidedKitchen, usesFurnitureReview, surveyStep, ownedSubmission } from "./hauniguided.js";
+import { guidedKitchen, usesFurnitureReview, surveyStep, ownedSubmission, hasKeptAppliances } from "./hauniguided.js";
 import { acceptKitchenAnswer, kitchenCheckRequest, kitchenQuestions, syncKitchenCheck, wireKitchenCheck } from "./kitchencheck.js";
 import { floorZones, designWallOverlaps, needsBaseWall, candidateDesignSpec, designProfileRequest, designProfileKey, changeDesignFinish, chooseDesignProfile, designProfileForZone } from './areadesign.js';
 import { wireReferenceGallery } from "./referencegallery.js";
@@ -596,7 +596,7 @@ export function openRunEditor(mount, ctx, start = {}) {
       const prof=ctx.homeProfile?.();
       return Number(prof?.people_count || String(prof?.people||'').match(/\d+/)?.[0]) || null;
     },
-    registeredOwned: () => (ctx.homeOwned?.() || []).filter(o => (o.place?.zone_id || o.confirmed_zone_id) === st.flow?.zone?.zone_id),
+    registeredOwned: () => st.flow?.keepExisting===false ? [] : (ctx.homeOwned?.() || []).filter(o => o.keep!==false && (o.place?.zone_id || o.confirmed_zone_id) === st.flow?.zone?.zone_id),
     designApps: (manual) => st.flow ? designAppsHtml(st.flow, flowH, manual) : "",
     designPrefs: () => st.flow ? designPrefsHtml(st.flow) : "",
     designStyle: reference => st.flow ? designStyleHtml(st.flow,flowH,designProfilesHtml(st.flow),reference) : "",
@@ -607,7 +607,8 @@ export function openRunEditor(mount, ctx, start = {}) {
     }).filter(Boolean),
   };
   const flowOff = () => { if (st.flow) st.flow.status = null; if (st.flow?.previewId||st.flow?.areaPreview) { st.flow.previewId = null;st.flow.areaPreview=null;ctx.restore(); } };
-  const markArea = () => { const f = floorZones(st.flow); ctx.markZones?.(f.zones, f.picking); ctx.markKitchenArea?.(st.flow?.scope === "kitchen"||st.flow?.areaFirst
+  const pickingDesignZone = () => !!(st.flow?.hauni && st.flow.areaFirst && st.flow.scope !== 'wall' && (!st.flow.zone || st.hdTab === 'space'));
+  const markArea = () => { const f = floorZones(st.flow, pickingDesignZone()); ctx.markZones?.(f.zones, f.picking); ctx.markKitchenArea?.(st.flow?.scope === "kitchen"||st.flow?.areaFirst
     ? st.flow.ka ? editPolygon(st.flow.ka) : st.flow.zone?.polygon_m || null : null); };
   let reviewOverlayKey = "[]";
   const furnitureReviewStage = () => !!(st.flow && usesFurnitureReview(st.flow) && st.flow.furniture_review_started
@@ -829,7 +830,17 @@ export function openRunEditor(mount, ctx, start = {}) {
   const chooseZone = id => {
     const fs=st.flow;if(!fs?.areaFirst||st.writing)return false;
     const zone=(fs.zones||kitchenZones()).find(z=>z.zone_id===id);if(!zone)return false;
-    const next={...fs};flowOff();if(!selectDesignZone(next,zone))return false;st.flow=next;ctx.markWall?.(null);markArea();render();return true;
+    const next={...fs};
+    const changed=selectDesignZone(next,zone);
+    if(!changed&&!pickingDesignZone())return false;
+    if(changed){flowOff();st.flow=next;ctx.markWall?.(null);}
+    if(fs.hauni){
+      st.hdZone=zone.zone_id;
+      st.hdTab=zone.purpose==='kitchen'?'apps':'wish';
+      ctx.showDesignPanel?.();
+    }
+    st.flow.zonePickError=null;
+    render();return true;
   };
   const focusAppliances = () => {
     const fs=st.flow,zone=fs?.zone?.zone_id,epoch=fs?.regionEpoch;
@@ -844,7 +855,9 @@ export function openRunEditor(mount, ctx, start = {}) {
   const openAppliances = (mode='recommend', category=null) => {
     const fs=st.flow;
     if(!fs?.hauni||closed||st.writing||!locationReady(fs)||!['recommend','manual'].includes(mode))return false;
-    flowOff();if(mode==='manual')fs.catalogComparison=null;chooseApplianceMode(fs,mode);fs.detail=null;touch(fs,'pickMode');touch(fs,'no_appliances');
+    if(fs.guideOwnedBusy)return false;
+    flowOff();if(mode==='manual'){fs.catalogComparison=null;fs.guide_survey=false;}
+    chooseApplianceMode(fs,mode);fs.detail=null;st.hdTab='apps';touch(fs,'pickMode');touch(fs,'no_appliances');
     fs.recommendationFocus = category;
     if (category) {
       fs.catalogComparison = null;
@@ -859,21 +872,31 @@ export function openRunEditor(mount, ctx, start = {}) {
   };
   const prepareAppliances = mode => {
     const fs=st.flow;
-    if(!guidedKitchen(fs||{})||closed||st.writing||fs.busy)return false;
+    if(!guidedKitchen(fs||{})||closed||st.writing||fs.busy||fs.guideOwnedBusy)return false;
+    if(!['keep','buy','recommend','manual','none','reset'].includes(mode))return false;
+    if(mode==='buy'&&fs.pickMode==='keep'&&!hasKeptAppliances(fs,flowH.registeredOwned()))return false;
     flowOff();
     invalidateFlow(fs);
     fs.guide_survey=mode==='recommend';
     fs.asked=null;
     if(mode==='recommend'||mode==='manual'){
-      if(mode==='manual'&&!fs.pickMode)fs.cat='';
+      if(mode==='manual'&&(!fs.pickMode||fs.pickMode==='buy'))fs.cat='';
       const opened=openAppliances(mode);
       if(opened&&mode==='recommend'&&surveyStep(designSummary(fs,[],flowH.peopleCount())))ctx.showDesignChat?.();
       else if(opened)ctx.showDesignPanel?.();
       return opened;
     }
+    const previousMode=fs.pickMode;
     fs.pickMode=mode==='reset'?null:mode;
     fs.no_appliances=mode==='none';
-    if(mode==='keep')for(const item of flowH.existingList().target)setExisting(fs,item,true,'keep');
+    if(mode==='keep'){
+      if(fs.keepExisting!==true&&!Object.keys(fs.existing||{}).length)
+        for(const item of flowH.existingList().target)setExisting(fs,item,true,'keep');
+      fs.keepExisting=true;
+    }else if(mode==='buy'&&!previousMode){
+      fs.keepExisting=false;
+      fs.existing={};
+    }
     touch(fs,'pickMode');touch(fs,'no_appliances');touch(fs,'existing');
     st.hdTab='apps';
     render();
@@ -882,7 +905,16 @@ export function openRunEditor(mount, ctx, start = {}) {
   };
   const completeAppliances = () => {
     const fs=st.flow;
-    if(!fs||!usesFurnitureReview(fs)||!planReady(fs)||fs.busy||st.writing)return;
+    if(!fs||!usesFurnitureReview(fs)||fs.busy||st.writing||fs.guideOwnedBusy)return;
+    if(!planReady(fs)){
+      if(fs.pickMode==='keep'&&flowH.registeredOwned().length){
+        fs.pickMode='none';
+        fs.no_appliances=true;
+        touch(fs,'pickMode');touch(fs,'no_appliances');
+        showDesignFinishes();
+      }
+      return;
+    }
     flowOff();
     st.hdTab='wish';
     fs.asked = null;
@@ -912,17 +944,17 @@ export function openRunEditor(mount, ctx, start = {}) {
   };
   const registerExistingAppliance = async form => {
     const fs=st.flow;
-    if(!guidedKitchen(fs||{})||fs.guideOwnedBusy||closed)return;
+    if(!guidedKitchen(fs||{})||fs.pickMode!=='keep'||fs.guideOwnedBusy||st.writing||st.peopleSaving||closed)return;
     const token=designRegionToken(fs);
     try{
       const body=ownedSubmission({...Object.fromEntries(new FormData(form)),zone_id:fs.zone.zone_id});
-      fs.guideOwnedError=null;fs.guideOwnedBusy=true;
+      fs.guideOwnedError=null;fs.guideOwnedBusy=true;st.writing=true;
       form.querySelector('[type="submit"]').disabled=true;
       const home=await ctx.api(`/api/projects/${ctx.pid}/owned`,{method:'POST',body:JSON.stringify(body)});
       ctx.homeChanged?.(home);
       if(st.flow===fs&&designRegionToken(fs)===token){fs.guideOwnedForm=null;invalidateFlow(fs);}
     }catch(e){if(st.flow===fs)fs.guideOwnedError=e.message;}
-    finally{fs.guideOwnedBusy=false;if(st.flow===fs&&!closed)render();}
+    finally{fs.guideOwnedBusy=false;st.writing=false;if(st.flow===fs&&!closed)render();}
   };
   const answerKitchenCheck = (key, action) => {
     const fs = st.flow;
@@ -1610,6 +1642,8 @@ export function openRunEditor(mount, ctx, start = {}) {
     if (st.busy||st.writing) mount.querySelectorAll("input, select, button").forEach((el) => { el.disabled = true; });
     wire();
     if (st.flow?.hauni) hauniPanes(mount, st, tab=>{
+      if(tab==='space')ctx.showDesign3D?.();
+      markArea();
       if (tab !== 'preview' && st.flow.photoDesign?.objectChanges) {
         flowOff();
         invalidateFlow(st.flow);
@@ -2037,7 +2071,14 @@ export function openRunEditor(mount, ctx, start = {}) {
     previewPhoto,
     photoPreviewActive: () => st.hdTab === 'preview' && !!st.flow?.photoDesign,
     photoPreviewSource: () => st.flow?.photoDesign || null,
-    selectZone:chooseZone,
+    pickingDesignZone,
+    showAreaSelection: () => {
+      if(!st.flow?.hauni||!st.flow.areaFirst||st.writing)return;
+      st.hdTab='space';
+      ctx.showDesign3D?.();
+      ctx.showDesignPanel?.();
+      render();
+    },
     zonesReady: () => zoneJob,
     startBaseWallPick,
     openAppliances,
@@ -2046,10 +2087,11 @@ export function openRunEditor(mount, ctx, start = {}) {
     answerKitchenCheck,
     browseCatalog:tab=>{if(!st.writing&&st.flow?.zone)ctx.browseArea?.(tab,st.flow.zone);},
     pickZoneAt:point=>{
-      const fs=st.flow;if(!fs?.areaFirst||st.writing)return false;
+      const fs=st.flow;if(!fs?.areaFirst||st.writing||(fs.hauni&&!pickingDesignZone()))return false;
       const zone=designZoneAt(fs.zones||kitchenZones(),point);
       if(zone){chooseZone(zone.zone_id);return true;}
-      fs.zonePickError='이 위치의 영역이 명확하지 않아요. 왼쪽에서 영역을 고르거나 영역을 표시해 주세요';render();return true;
+      fs.zonePickError='영역 안쪽을 눌러 주세요. 경계가 잘못돼 있다면 영역 수정에서 바꿀 수 있어요.';
+      render();return true;
     },
     showDesignFinishes,
     prepareAppliances,

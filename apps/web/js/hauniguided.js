@@ -2,14 +2,14 @@ export const guidedKitchen = fs => !!(fs.hauni && fs.areaFirst && fs.scope === '
 
 export const usesFurnitureReview = fs => guidedKitchen(fs) && !fs.no_appliances && fs.pickMode !== 'none';
 
-export function preparedChoices() {
-  return [
-    ['keep', '기존 가전 유지'],
-    ['recommend', '우리 집에 맞는 가전 추천'],
-    ['manual', '내가 직접 모델 고르기'],
-    ['none', '가전 없이 가구·마감만'],
-  ].map(([mode, label]) => ({ action: 'prepare', mode, label }));
+export function preparedChoices(mode) {
+  const choices = mode === 'buy'
+    ? [['recommend', '우리 집에 맞는 가전 추천'], ['manual', '내가 직접 모델 고르기']]
+    : [['keep', '유지할 가전이 있어요'], ['buy', '모두 새로 살게요'], ['none', '가전 없이 가구·마감만']];
+  return choices.map(([value, label]) => ({ action: 'prepare', mode: value, label }));
 }
+
+export const hasKeptAppliances = (fs, registered = []) => Object.keys(fs.existing || {}).length > 0 || registered.length > 0;
 
 export const SURVEY_QUESTIONS = {
   people: '함께 사는 분이 몇 명이에요?',

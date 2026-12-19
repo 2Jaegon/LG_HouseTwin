@@ -924,6 +924,7 @@ class DesignDraftIn(BaseModel):
     """하우니와 설계하기: 왼쪽 설계 패널의 지금 초안 요약 (하우니가 아는 것을 다시 묻지 않게). 저장하지 않는다."""
     model_config = {"extra": "forbid"}
     area_first: bool = False
+    zone_picker_3d: bool = False
     guided_kitchen: bool = False
     furniture_review_started: bool = False
     guide_survey: bool = False
@@ -936,7 +937,7 @@ class DesignDraftIn(BaseModel):
     zone_purpose: Optional[str] = Field(None, max_length=40)
     zones: list[DesignZoneIn] = Field(default_factory=list, max_length=100)
     no_appliances: bool = False
-    appliance_mode: Optional[Literal["recommend", "manual", "keep", "none"]] = None
+    appliance_mode: Optional[Literal["recommend", "manual", "keep", "buy", "none"]] = None
     needs_wall: bool = False
     interests: list[Annotated[str, Field(max_length=40)]] = Field(default_factory=list, max_length=20)
     scope: Optional[Literal["kitchen", "wall", "space"]] = None

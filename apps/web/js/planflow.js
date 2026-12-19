@@ -351,7 +351,7 @@ function flowBody(fs, h) {
     return `<div class="pfl">${scope}${apps}${preview}${spaceFlowHtml(fs,h)}</div>`;
   }
   if(fs.areaFirst&&fs.no_appliances)return `<div class="pfl">${scope}${h.designApps?.()||''}${h.designPrefs?.()||''}</div>`;
-  if(fs.hauni&&fs.areaFirst&&fs.scope==='kitchen'&&!fs.pickMode&&!fs.catalogComparison)
+  if(fs.hauni&&fs.areaFirst&&fs.scope==='kitchen'&&(!fs.pickMode||fs.pickMode==='buy')&&!fs.catalogComparison)
     return `<div class="pfl">${scope}${h.designApps?.()||''}${fs.design_profile_id||fs.finish?.length?h.designPrefs?.()||'':''}</div>`;
   const manual = `<p class="pfl-manual"><button class="link" data-pf-manual>배치안 없이 벽 하나를 직접 고칠래요</button></p>`;
   // 하우니와 설계하기: 공간을 정하기 전에도 가전·원하는 구성을 고를 수 있다 (먼저 말한 것은 공간을 고를 때까지 남는다)
