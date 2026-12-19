@@ -121,12 +121,15 @@ export function snapPose(item, walls = [], others = [], center = [0, 0]) {
   if (wall) {
     const all = [...boxes.filter((b) => b.at.solid !== false), ...(item.solids || []).map((o) => ({ at: o, pts: corners(o.xz, axes(o.yaw).u, o.w / 2, o.d / 2), need: side }))];
     const flat = (o) => ({ xz: o.xz, yaw: o.yaw, w: o.w, d: o.d, y0: 0, y1: 1 }), me = flat({ xz: [x, y], yaw, w, d });
-    const clash = all.some((b) => penetration(me, flat(b.at))[0] > CONTACT_M); // 비스듬한 벽은 둘러싼 상자로 보면 안 닿아도 겹쳐 보인다
+    const beside = all.filter((b) => { // 앞뒤로 1 cm까지 걸친 것(두께가 조금 다른 이은 벽 등)은 옆으로 비켜 풀 일이 아니다
+      const lv = b.pts.map((p) => (p[0] - x) * v[0] + (p[1] - y) * v[1]);
+      return Math.max(...lv) >= -d / 2 + 0.01 && Math.min(...lv) <= d / 2 - 0.01;
+    });
+    const clash = beside.some((b) => penetration(me, flat(b.at))[0] > CONTACT_M); // 비스듬한 벽은 둘러싼 상자로 보면 안 닿아도 겹쳐 보인다
     if (clash) for (const k of [1, 0]) {
       const taken = [];
-      for (const b of all) {
-        const lu = b.pts.map((p) => (p[0] - x) * u[0] + (p[1] - y) * u[1]), lv = b.pts.map((p) => (p[0] - x) * v[0] + (p[1] - y) * v[1]);
-        if (Math.max(...lv) < -d / 2 + 0.01 || Math.min(...lv) > d / 2 - 0.01) continue;
+      for (const b of beside) {
+        const lu = b.pts.map((p) => (p[0] - x) * u[0] + (p[1] - y) * u[1]);
         const lo = Math.min(...lu) - w / 2, hi = Math.max(...lu) + w / 2;
         taken.push([lo - b.need * k, hi + b.need * k]);
       }

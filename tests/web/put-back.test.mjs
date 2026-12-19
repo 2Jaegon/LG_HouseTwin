@@ -157,3 +157,9 @@ test('러그는 제자리를 차지한 것이 아니다',()=>{
   const h=drag(e,{id:'cl1',valid:out,yaw:Math.PI/2},line(out,[4.5,2.1]));
   assert.ok(near(h.valid,[4.56,2]),`${h.valid} (${h.hit})`);
 });
+test('앞뒤로 조금 걸친 것 때문에 옆으로 건너뛰지 않는다',()=>{
+  const left=[{xz:[.85,.35],yaw:Math.PI/2,w:.8,d:.6,side:0}],at=(walls,solids=[])=>snapPose({xz:[1.9,.6],yaw:Math.PI/2,w:.8,d:.6,side:0,backOff:0,reach:.6,solids},walls,left,[0,3]).xz[0];
+  const run=t=>[{start:[-3,0],end:[2,0],t:.1},{start:[2,0],end:[5,0],t}];
+  for(const t of [.1,.102,.116])assert.ok(Math.abs(at(run(t))-1.9)<1e-9,`두께 ${t}: ${at(run(t))}`);
+  assert.ok(Math.abs(at(run(.1),[{xz:[1.9,.895],yaw:Math.PI/2,w:.5,d:.5}])-1.9)<1e-9);
+});

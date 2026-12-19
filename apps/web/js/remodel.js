@@ -830,6 +830,7 @@ export async function customer(pid) {
         return to;
       }
       if (h.kind === "object") { const r=blockObjectMove(h.id,yaw,from,to,want,!!h.edgePanning);blockNote(r.hit,r.normal);showHome(h,r.xz);return r.xz; }
+      showHome();
       if (h.kind !== "placement") return to;
       const g = h.group && moveSet(h.id), mate = h.group && !g && pairOf(h.id);
       const r = blockMove(g ? [h.id, ...g.ids.filter((i) => i !== h.id)] : mate ? [h.id, mate] : [h.id], yaw, from, to, h.surface === "wall" ? h.y : undefined, want,!!h.edgePanning);
@@ -3919,12 +3920,12 @@ export async function customer(pid) {
     const walls=snapWalls();
     const others=project.scene_state.placements.filter(p=>p.size_m).map(p=>({
       xz:p.center_xz, yaw:p.yaw_rad, w:p.size_m[0], d:p.size_m[2], side:sideNeed(p.sku),
-      solid:!flatSkus().includes(p.sku) && (p.base_m||0)<(s.base_m||0)+s.size_m[1]-1e-6 && (p.base_m||0)+p.size_m[1]>(s.base_m||0)+1e-6,
+      solid:!flatSkus().includes(s.sku) && !flatSkus().includes(p.sku) && (p.base_m||0)<(s.base_m||0)+s.size_m[1]-1e-6 && (p.base_m||0)+p.size_m[1]>(s.base_m||0)+1e-6,
     }));
     // PC에서 들고 다닐 때와 같은 거리에서 붙는다 (빌트인·맞춤장은 멀리서도, 장·가전은 20 cm 안). 붙지 않는 가구는 바짝 댈 때만
     const reach=snapReach(s.sku) ?? (snappable(s.sku)?SNAP_WALL_M:.06);
     const backOff = (placeClear(s.sku)?.back || 0) / 1000;
-    const r=snapPose({xz:to,yaw,w:s.size_m[0],d:s.size_m[2],reach,side:sideNeed(s.sku),backOff,solids:snapSolids(s.size_m[1])},walls,others,to);
+    const r=snapPose({xz:to,yaw,w:s.size_m[0],d:s.size_m[2],reach,side:sideNeed(s.sku),backOff,solids:flatSkus().includes(s.sku)?[]:snapSolids(s.size_m[1])},walls,others,to);
     return r.wall || (Math.abs(r.yaw-yaw)<1e-6 && Math.hypot(r.xz[0]-to[0],r.xz[1]-to[1])<=reach+.02) ? {xz:r.xz,yaw:r.yaw} : null;
   };
   const moveDraftTo = (s,floor) => { // 미리보기 중 바닥을 누르면 그 자리로 (벽 가까우면 등이 벽을 보게). 설치면이 정해진 제품은 '… 선택'으로

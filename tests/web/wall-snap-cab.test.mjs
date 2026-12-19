@@ -53,7 +53,7 @@ test('장롱은 전처럼 20 cm 안에서만 붙는다',()=>{
 });
 
 test('휴대폰 미리보기에서도 맞춤장·장은 화면 끌기와 같은 거리에서 벽에 붙는다',()=>{
-  const draft=sku=>({catalogDraft:{state:()=>({sku,size_m:[.8,.85,.6],surface:null})},snapWalls:()=>wallPieces(room.walls),snapSolids:()=>[],project,MOUNT_REACH_M:.6});
+  const draft=sku=>({catalogDraft:{state:()=>({sku,size_m:[.8,.85,.6],surface:null})},snapWalls:()=>wallPieces(room.walls),flatSkus:()=>[],snapSolids:()=>[],project,MOUNT_REACH_M:.6});
   const of=sku=>{const e=env(draft(sku));return vm.runInContext(slice('  const snapCatalog =','\n  const moveDraftTo')+';snapCatalog',e);};
   const back=r=>r&&Math.abs(r.xz[1]-(.05+.3))<1e-9; // 등이 아래 벽 면에 닿았나
   assert.ok(back(of('decor:cab_base')([1.5,.05+.3+.4],1.2)),'맞춤장은 40 cm에서도');
