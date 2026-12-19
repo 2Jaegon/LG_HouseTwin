@@ -63,11 +63,13 @@ const ok = (c, s) => { console.log(c ? "  ok" : "FAIL", s); if (!c) fails++; };
   if (await page.locator(`[data-doors="${before - 1}"]:not([disabled])`).count()) { await tap(page, `[data-doors="${before - 1}"]`); ok((await closets())[id].doors === before - 1, `문짝 ${before} → ${before - 1}`); }
   await tap(page, '[data-pane-tab="front"]'); await tap(page, '[data-fpart="front"][data-fin="sage_matte"]');
   ok((await closets())[id].front.id === "sage_matte", "색 세이지"); await shot(page, "3_세이지 쉐이커");
-  // 답을 기다리지 않고 연달아 고르기: 하나도 안 사라진다
+  // 답을 기다리지 않고 연달아 고르기: 하나도 안 사라진다. 운영처럼 저장이 느릴 때를 본다 (이 PC 서버는 너무 빨라 놓친다)
+  await page.route("**/closets", async (r) => { if (r.request().method() === "PUT") await new Promise((f) => setTimeout(f, 300)); await r.continue(); });
   for (const sel of ['[data-door="slim"]', '[data-fin="navy_matte"]', '[data-fpart="metal"][data-fin="steel"]', '[data-door="shaker"]', '[data-fin="sage_matte"]']) { await page.evaluate((q) => document.querySelector(`#insp ${q}`).click(), sel); await page.waitForTimeout(60); }
   await page.waitForTimeout(6000);
   const quick = (await closets())[id];
   ok(quick.door === "shaker" && quick.front.id === "sage_matte" && quick.metal.id === "steel", `빠르게 연달아 골라도 다 남는다 (${quick.door}·${quick.front.id}·${quick.metal.id})`);
+  await page.unroute("**/closets");
   await page.locator('[data-fin="sage_matte"]').focus(); await page.keyboard.press("Tab"); await page.keyboard.press("Enter"); await page.waitForTimeout(2500);
   ok(await page.evaluate(() => !!document.activeElement?.matches('#insp [data-fpart="front"].on')), "키보드로 골라도 초점이 그 자리에 있다");
   await tap(page, '[data-fin="sage_matte"]');

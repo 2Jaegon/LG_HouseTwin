@@ -5529,7 +5529,7 @@ export async function customer(pid) {
         const mine = () => (project.scene_state.object_designs || {})[o.object_id];
         const save = guard(async (designs) => { remember(await saveClosets(designs)); renderInspector(); await refresh(true); });
         wireClosetPanel(box, {
-          tab: (k) => (closetTab = k),
+          tab: (k) => (closetTab = k), busy: () => closetSaving > 0,
           pick: (patch) => save({ [o.object_id]: nextDesign(mine(), patch) }),
           preset: (design) => save({ [o.object_id]: design }),
           all: () => save(Object.fromEntries(all.filter((id) => id !== o.object_id).map((id) => [id, shareable(look)]))),
