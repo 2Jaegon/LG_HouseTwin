@@ -170,6 +170,40 @@ def test_photo_finishes_in_existing_appliance_scene_uses_the_current_arrangement
     assert service.get_project(pid) == before
 
 
+def test_photo_layout_reuses_appliances_attached_to_a_retained_wall_run(kitchen, vision):
+    client, service, pid = kitchen
+    zid = zone(client, pid, [[0, 0], [6, 0], [6, 4.5], [0, 4.5]])
+    apps = {"fridges": [{"sku": FRIDGE}], "dishwasher": {"sku": DW}, "cooktop": {"sku": COOK}}
+    assert service.assembly_autofill(pid, {"wall_id": "w1", "apps": apps}, True)["assembly_result"]["ok"]
+    before = service.get_project(pid)
+    old_units = {p["placement_id"]: p for p in before["scene_state"]["placements"] if p.get("in_cab")}
+    old_cabinets = {p["placement_id"] for p in before["scene_state"]["placements"] if p.get("cab")}
+    old_run = before["scene_state"]["kitchen_assembly"]["runs"][0]["run_id"]
+    turn = assist(client, pid, zid, "이 사진처럼 기존에 고른 가전을 옮겨 줘", skus=[])
+    response = client.post(f"/api/projects/{pid}/assembly/plans", json={
+        "scope": "kitchen", "zone_id": zid, "furniture_review": True, "dining_mode": "none",
+        "skus": SKUS, "construction": "keep", "photo_mode": "layout", "reference_analysis": turn["reference"],
+        "kitchen_check": {"new_skus": [], "answers": {}, "existing": {
+            ident: {"sku": item["sku"], "mode": "move"} for ident, item in old_units.items()
+        }},
+    })
+    assert response.status_code == 200 and response.json()["candidates"], response.text
+    candidate = response.json()["candidates"][0]
+    result = client.post(f"/api/projects/{pid}/assembly/candidates/preview", json={
+        "spec": candidate["spec"], "apps": candidate["apps"],
+    }).json()
+    assert result["ok"], result
+    scene = result["scene_state"]
+    units = {p["placement_id"]: p for p in scene["placements"] if not p.get("cab")}
+    assert Counter(item["sku"] for item in units.values()) == Counter(SKUS)
+    assert set(units) == set(old_units)
+    assert all(item["in_cab"] != old_units[ident]["in_cab"] for ident, item in units.items())
+    assert old_cabinets.issubset({p["placement_id"] for p in scene["placements"] if p.get("cab")})
+    assert not any(slot.get("sku") for run in scene["kitchen_assembly"]["runs"]
+                   if run["run_id"] == old_run for slot in run["slots"])
+    assert service.get_project(pid) == before
+
+
 def test_exact_draft_candidate_accepts_new_photo_surfaces_without_reflow(kitchen):
     client, service, pid = kitchen
     zid = zone(client, pid, [[0, 0], [6, 0], [6, 4.5], [0, 4.5]])
