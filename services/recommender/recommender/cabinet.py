@@ -24,7 +24,7 @@ PART_RANGE: dict[str, tuple] = {
     "counter": THICK,                          # 상판 두께
     "filler_l": (0, 200), "filler_r": (0, 200),  # 벽과 장 사이 틈막이판
     "end_l": THICK, "end_r": THICK,            # 노출 측면 마감판
-    "upper_h": (0, 1200),                      # 냉장고장·TV월 위 수납장 높이 (판 포함)
+    "upper_h": (0, 1600),                      # 냉장고장·가전 키큰장·TV월 위 수납장 높이 (판 포함). 드럼 세탁기(850) 위로 2300까지 채우면 1400쯤
     "toe_kick": (0, 250),                      # 걸레받이 높이
     "toe_recess": (0, 150),                    # 걸레받이가 정면에서 들어간 깊이
     "shelves": (0, 8), "drawers": (0, 6), "doors": (0, 4),
