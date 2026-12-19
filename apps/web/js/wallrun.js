@@ -15,7 +15,7 @@ import { applyPatch, applyCatalogResponse, adoptCatalogComparison, designAppsHtm
 import { loadRecommendations, recommendationKey } from "./kitchenrecommendations.js";
 import { guidedKitchen, usesFurnitureReview, surveyStep, ownedSubmission } from "./hauniguided.js";
 import { acceptKitchenAnswer, kitchenCheckRequest, kitchenQuestions, syncKitchenCheck, wireKitchenCheck } from "./kitchencheck.js";
-import { designWallOverlaps, needsBaseWall, candidateDesignSpec, designProfileRequest, designProfileKey, changeDesignFinish, chooseDesignProfile, designProfileForZone } from './areadesign.js';
+import { floorZones, designWallOverlaps, needsBaseWall, candidateDesignSpec, designProfileRequest, designProfileKey, changeDesignFinish, chooseDesignProfile, designProfileForZone } from './areadesign.js';
 import { wireReferenceGallery } from "./referencegallery.js";
 import { paletteCardsHtml, wirePalettePicker, profileCardsHtml, profilePartsHtml } from "./palettepicker.js";
 import { siteAnswer } from "./kitchensite.js";
@@ -173,6 +173,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     const flow=newFlow({ ...ctx.planned?.(), ...(externalAppliances ? {skus:[...selectedSkus],externalAppliances:true} : {}), ...(ctx.hauni ? {skus:[],externalAppliances:false} : {}) });
     if (ctx.hauni) {
       flow.hauni = true; flow.areaFirst=true;flow.existing = {}; flow.pickMode = null;flow.zones=kitchenZones();
+      if(!flow.zones.length&&ctx.readZones)flow.zones=undefined; // 영역·설비를 안 거친 새 집: 열면서 읽고(없으면 채우고) 그동안 '읽는 중'을 보인다
       const live = new Set(ctx.placed().map(p => p.placement_id));
       restoreDraft(flow, ctx.hauni.load?.(), { zones: kitchenZones(), alive: id => live.has(id) });
       return flow;
@@ -606,8 +607,8 @@ export function openRunEditor(mount, ctx, start = {}) {
     }).filter(Boolean),
   };
   const flowOff = () => { if (st.flow) st.flow.status = null; if (st.flow?.previewId||st.flow?.areaPreview) { st.flow.previewId = null;st.flow.areaPreview=null;ctx.restore(); } };
-  const markArea = () => ctx.markKitchenArea?.(st.flow?.scope === "kitchen"||st.flow?.areaFirst
-    ? st.flow.ka ? editPolygon(st.flow.ka) : st.flow.zone?.polygon_m || null : null);
+  const markArea = () => { const f = floorZones(st.flow); ctx.markZones?.(f.zones, f.picking); ctx.markKitchenArea?.(st.flow?.scope === "kitchen"||st.flow?.areaFirst
+    ? st.flow.ka ? editPolygon(st.flow.ka) : st.flow.zone?.polygon_m || null : null); };
   let reviewOverlayKey = "[]";
   const furnitureReviewStage = () => !!(st.flow && usesFurnitureReview(st.flow) && st.flow.furniture_review_started
     && (st.hdTab === "wish" || st.hdTab === "preview"));
@@ -709,11 +710,15 @@ export function openRunEditor(mount, ctx, start = {}) {
       .forEach((sku) => ctx.modelShown?.(sku).then((m) => { models[sku] = m; show(); }));
   };
   // ---------- 주방 영역 (kitchenarea.js): 그리기·고치기 → 서버 저장(서버도 방 밖·너무 좁음 검사) → 배치안 다시 계산 ----------
-  const zoneLoad = async (fs) => {
+  let zoneJob = null; // 지금 읽는 중인 영역 (하우니가 첫 말을 보내기 전에 기다린다)
+  const zoneLoad = (fs) => {
     if (fs.zones !== undefined || fs.zoneLoading) return;
+    zoneJob = readFlowZones(fs);
+  };
+  const readFlowZones = async (fs) => {
     fs.zoneLoading = true; fs.zoneError = null;
     // 못 읽었을 때 '영역 없음'으로 보면 새로 그린 영역을 또 만든다 (영역 두 개). 까닭을 보이고 다시 읽게 한다
-    try { fs.zones = (await ctx.api(`/api/projects/${ctx.pid}/zones`)).filter(z=>(fs.areaFirst||z.purpose === "kitchen") && z.polygon_m?.length >= 3); fs.zone ??= null; } catch (e) { fs.zoneError = e.message || "연결을 확인해 주세요"; }
+    try { fs.zones = (await (ctx.readZones ? ctx.readZones() : ctx.api(`/api/projects/${ctx.pid}/zones`))).filter(z=>(fs.areaFirst||z.purpose === "kitchen") && z.polygon_m?.length >= 3); fs.zone ??= null; } catch (e) { fs.zoneError = e.message || "연결을 확인해 주세요"; }
     finally { fs.zoneLoading = false; }
     if (st.flow === fs) render();
   };
@@ -1960,6 +1965,7 @@ export function openRunEditor(mount, ctx, start = {}) {
       ++previewEpoch;selectionChange=null;
       if (st.flow) { invalidateFlow(st.flow); st.flow = null; }
       ctx.markKitchenArea?.(null);
+      ctx.markZones?.([], false);
       clearTimeout(timer);
       st.seq++;
       ctx.wallPick(false);
@@ -2003,6 +2009,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     photoPreviewActive: () => st.hdTab === 'preview' && !!st.flow?.photoDesign,
     photoPreviewSource: () => st.flow?.photoDesign || null,
     selectZone:chooseZone,
+    zonesReady: () => zoneJob,
     startBaseWallPick,
     openAppliances,
     checksKitchenAppliances: () => !!(st.flow && kitchenCheckRequest(st.flow)),
