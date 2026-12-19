@@ -2,7 +2,7 @@
 // 규칙: 바깥 윤곽이 사각형 안에 전부 들어온 것만. 가려 안 보이는 것·못 고르는 것은 빼고, 못 고르는 이유는 알려 준다.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normRect, allInside, footprint, boxPick, refuseReason, unitIds, toggle, pivotOf, moveBlocked, turnFootprint, deleteTargets } from "../../apps/web/js/boxselect.js";
+import { normRect, allInside, footprint, boxPick, refuseReason, unitIds, toggle, pivotOf, moveBlocked, turnFootprint, deleteTargets, aimSet } from "../../apps/web/js/boxselect.js";
 
 const UP = Math.PI / 2;
 const near = (a, b, eps = 1e-6) => assert.ok(Math.abs(a - b) <= eps, `${a} ≠ ${b}`);
@@ -125,4 +125,19 @@ test("여러 개 고른 것 지우기: 고른 게 저장한 그룹과 같아도 
   assert.deepEqual(deleteTargets(new Set(["pl_1", "obj_3"]), isPl), { ids: ["pl_1"], objects: ["obj_3"] });
   assert.equal(deleteTargets(new Set(["pl_1"]), isPl), null); // 하나면 원래 지우기
   assert.equal(deleteTargets(new Set(), isPl), null);
+});
+
+// 하우니 포인터 (지예 12-19): 붙이기로 만든 장을 누르면 세트 전체가 대상
+const aimScene = {
+  placements: [{ placement_id: "a", cab: {} }, { placement_id: "b", cab: {} }, { placement_id: "app", in_cab: "a" },
+    { placement_id: "solo", cab: {} }, { placement_id: "c1" }, { placement_id: "c2" }],
+  groups: [{ group_id: "g1", ids: ["a", "b"] }, { group_id: "g2", ids: ["c1", "c2"] }],
+};
+test("aimSet: 붙인 장을 누르면 그 세트", () => {
+  assert.equal(aimSet("a", aimScene).group_id, "g1");
+  assert.equal(aimSet("b", aimScene).group_id, "g1");
+});
+test("aimSet: 혼자인 장·장 안 가전·묶은 의자는 누른 것만", () => {
+  for (const id of ["solo", "app", "c1", "없음"]) assert.equal(aimSet(id, aimScene), null);
+  assert.equal(aimSet("a", { placements: aimScene.placements }), null);
 });
