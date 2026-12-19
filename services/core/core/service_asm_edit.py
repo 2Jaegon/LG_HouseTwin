@@ -13,7 +13,7 @@ from collections import Counter
 
 from recommender import design_profile, kitchen_palette
 from recommender.assembly import doors_for, new_assembly, rule
-from recommender.cabinet import KINDS
+from recommender.cabinet import KINDS, forget_finish_tints
 from recommender.runs import TIERS, layout, presets
 from recommender.autofill import UPPER_PRESET_H
 
@@ -711,6 +711,7 @@ class AsmEditMixin:
                     raise self._invalid(str(e)) from None
                 # Apply only the validated finish. Keep generated parts and their exact geometry.
                 x["cab"]["finish"] = cfg["finish"]
+                forget_finish_tints(x["cab"], (*finish, *drop))
                 n += 1
         return n
 

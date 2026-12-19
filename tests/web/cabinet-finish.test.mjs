@@ -1,6 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { finishRole, matSpec } from "../../apps/web/js/cabinetfinish.js";
+import { finishRole, matSpec, withSurfaceTint } from "../../apps/web/js/cabinetfinish.js";
+
+test("사진에서 읽은 색은 연결된 마감의 지정 부위에서만 쓴다", () => {
+  const finish = { id: "oak_medium", kind: "wood", hex: "#B48357" };
+  const cab = { finish: { front: finish.id, body: finish.id }, finish_tints: { front: { id: finish.id, hex: "#c1b0a1" } } };
+  assert.deepEqual(withSurfaceTint(cab, "front", finish), { ...finish, hex: "#C1B0A1" });
+  assert.equal(withSurfaceTint(cab, "body", finish), finish);
+  assert.equal(withSurfaceTint(cab, "side", finish), finish);
+  assert.equal(withSurfaceTint({ ...cab, finish: { front: "lightoak" } }, "front", finish), finish);
+});
 
 test("새 무늬 종류는 자기 텍스처를 쓴다", () => {
   assert.equal(matSpec({ kind: "stone_veined" }).map, "vein");
