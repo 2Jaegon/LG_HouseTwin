@@ -6,9 +6,13 @@ const esc = value => String(value).replace(/[&<>"']/g, c => ({
 export const needsKitchenCheck = fs => !!(fs.hauni && fs.areaFirst && fs.scope === 'kitchen' &&
   fs.zone?.zone_id && fs.pickMode !== 'none');
 
-export function kitchenCheckRequest(fs) {
+export function kitchenCheckRequest(fs, newSkus = fs.skus) {
   if (!needsKitchenCheck(fs)) return null;
-  return { new_skus: [...fs.skus], existing: fs.existing || {}, answers: fs.kitchenCheckAnswers || {} };
+  const existing = { ...fs.existing };
+  for (const id of fs.photoDesign?.keepIds || []) {
+    if (existing[id]) existing[id] = { ...existing[id], mode: 'keep' };
+  }
+  return { new_skus: [...newSkus], existing, answers: fs.kitchenCheckAnswers || {} };
 }
 
 function selection(fs) {

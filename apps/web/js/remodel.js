@@ -621,7 +621,8 @@ export async function customer(pid) {
   let hideProbe = () => {}, probeWifi = () => {}; // 와이파이 커서 탐침 (아래에서 채운다)
   let reviewFurnitureHidden = [];
   let runEd = null, realState = null; // 배치·벽 편집 세션 상태 (포인터 핸들러 TDZ 방지)
-  let botPhoto = null, waitingPhoto = null, photoEpoch = 0;
+  let botPhoto = null, botPhotoOriginal = null, waitingPhoto = null, photoEpoch = 0, photoLoad = 0;
+  const renderPhotoReferences = new WeakMap();  // Only a live photo design retains its original file.
   let ghost = () => {}, follow = () => {}; // 카탈로그 미리보기 고스트 (아래에서 채운다)
   let routerHint = false; // 공유기 놓기 안내를 3D 위 알약에 띄웠는지
   let armedRouter = false, band = "5", wallMatPick = false, wifiSpots = [], probeAt = null, probeRaf = 0; // 와이파이 도구 상태
@@ -5695,9 +5696,31 @@ export async function customer(pid) {
     selPl = keepSel; draw();
     return shot;
   };
+  const activePhotoRender = () => {
+    if (!realState || project.scene_state === realState || !runEd?.photoPreviewActive?.()) return null;
+    const reference = renderPhotoReferences.get(runEd.photoPreviewSource?.());
+    return reference?.editor === runEd ? reference : null;
+  };
+  const photoRenderInput = async (shot, reference) => {
+    if (!reference) return shot;
+    const scene = project.scene_state;
+    const skus = new Map(scene.placements.map(p => [p.placement_id, p.sku]));
+    const objects = (shot.objects || []).map(item => {
+      const sku = skus.get(item.ref);
+      return sku && /^(decor:)?[A-Za-z0-9_.-]{2,40}$/.test(sku) ? { ...item, sku } : item;
+    });
+    const reference_image = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(new Error("원본 참고 사진을 읽지 못했어요. 사진을 다시 첨부해 주세요."));
+      reader.readAsDataURL(reference.original);
+    });
+    if (project.scene_state !== scene || activePhotoRender() !== reference) return null;
+    return { ...shot, objects, reference_image };
+  };
   document.getElementById("render").onclick = guard(async (e) => {
-    const b = e.currentTarget;
-    if (walking) { // 걸어 보는 중: 들르는 곳마다 실사로 바뀌는 둘러보기를 켜고 끈다
+    const b = e.currentTarget, reference = activePhotoRender();
+    if (walking && !reference) { // 사진 설계가 아니면 둘러보기 실사를 켜고 끈다
       setPhotoOn(!photoOn);
       if (photoOn && !viewer.walkInfo().gliding) { // 들르는 곳이 아니면 가장 가까운 곳으로 가서 보여 준다
         const here = herePos();
@@ -5707,15 +5730,20 @@ export async function customer(pid) {
       }
       return;
     }
-    const shot = takeShot();
+    const scene = project.scene_state, shot = takeShot();
     const label = b.querySelector("span");
     b.disabled = true; b.classList.add("busy"); label.textContent = "만드는 중";
     const waitEl = document.getElementById("renderWait"); // 잠깐 뜨는 알림 대신 끝날 때까지 화면에 남긴다
     waitEl.hidden = false;
     try {
-      const r = await post(`/api/projects/${pid}/photoreal`, shot);
-      showShot(apiUrl(r.url), r.model === "blender" ? "지금 집과 놓은 제품을 치수 그대로 빛을 계산해 그린 이미지예요."
-        : "AI가 만든 참고 이미지예요. LG 제품은 실제 제품 사진을 보고 그렸고 치수·색은 그대로예요.");
+      const body = await photoRenderInput(shot, reference);
+      if (!body) return;
+      const r = await post(`/api/projects/${pid}/photoreal`, body);
+      if (reference && (activePhotoRender() !== reference || project.scene_state !== scene)) return;
+      const caption = r.note || (reference ? "첨부 사진의 재질을 참고해 현재 3D 배치를 실사풍으로 보여 드려요."
+        : r.model === "blender" ? "지금 집과 놓은 제품을 치수 그대로 빛을 계산해 그린 이미지예요."
+          : "AI가 만든 참고 이미지예요. LG 제품은 실제 제품 사진을 보고 그렸고 치수·색은 그대로예요.");
+      showShot(apiUrl(r.url), caption);
     } catch (err) {
       if (err.status !== 503 && err.status !== 429) throw err;
       toast(err.message, true);
@@ -5928,10 +5956,13 @@ export async function customer(pid) {
   // 사진 한 장으로 꾸미기: 긴 변 1024px JPEG로 줄여서 보낸다 (서버는 AI에 한 번 보내고 버린다)
   const PHOTO_MAX = 1024, PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"];
   const photoPrev = document.getElementById("botPhotoPrev"), photoIn = document.getElementById("botPhoto");
-  const setPhoto = (url) => {
+  const setPhoto = (url, original = null) => {
+    photoLoad++;
     botPhoto = url;
+    botPhotoOriginal = original;
     waitingPhoto = null;
     photoEpoch++;
+    delete botForm.dataset.hdPhoto;
     photoPrev.hidden = !url;
     photoPrev.innerHTML = url ? `<img src="${url}" alt="붙인 사진"><span data-photo-target>이 사진 느낌으로 꾸며 볼게요</span><button type="button" class="bot-x" id="botPhotoX" aria-label="사진 빼기">×</button>` : "";
     if (url) document.getElementById("botPhotoX").onclick = () => { setPhoto(null); botIn.focus(); };
@@ -5951,7 +5982,16 @@ export async function customer(pid) {
   };
   const takePhoto = async (file) => {
     if (!file) return;
-    try { setPhoto(await shrinkPhoto(file)); botIn.focus(); } catch (err) { toast(err.message || "사진을 못 읽었어요", true); }
+    const loading = ++photoLoad;
+    photoEpoch++;
+    try {
+      const url = await shrinkPhoto(file);
+      if (loading !== photoLoad) return;
+      setPhoto(url, file);
+      botIn.focus();
+    } catch (err) {
+      if (loading === photoLoad) toast(err.message || "사진을 못 읽었어요", true);
+    }
   };
   photoIn.onchange = () => { takePhoto(photoIn.files[0]); photoIn.value = ""; };
   botIn.addEventListener("paste", (e) => { const f = [...(e.clipboardData?.files || [])].find((x) => x.type.startsWith("image/")); if (f) { e.preventDefault(); takePhoto(f); } });
@@ -6026,10 +6066,16 @@ export async function customer(pid) {
     const quick=document.getElementById('botEx');if(quick)quick.hidden=!!summary?.area_first;
     const panel = document.getElementById('hdRegionPrompt');
     // 영역을 고르기 전에는 설계 패널에서 먼저 공간을 고른다.
-    panel.hidden = !summary || (summary.area_first && !summary.zone_id);
+    const photoContext = document.getElementById('botForm')?.dataset?.hdPhoto;
+    const photoActive = summary?.area_first && !!summary.zone_id && (
+      (photoContext && photoContext === runEd.photoContext?.()) || runEd.photoPreviewActive?.()
+    );
+    const appliancePrep = document.querySelector('#runEd [data-hd-appliance-prep]');
+    if (appliancePrep) appliancePrep.hidden = !!photoActive;
+    panel.hidden = !summary || photoActive || (summary.area_first && !summary.zone_id);
     if (panel.hidden) {
       panel.replaceChildren();
-      if (summary?.area_first) botIn.placeholder = '예) 주방은 밝게, 냉장고는 지금 자리에';
+      if (summary?.area_first && !photoActive) botIn.placeholder = '예) 주방은 밝게, 냉장고는 지금 자리에';
       return;
     }
     const followLatest = root.scrollHeight - root.clientHeight - root.scrollTop <= 12;
@@ -6099,8 +6145,19 @@ export async function customer(pid) {
     // 하우니와 설계하기 중이면 지금 초안을 같이 보낸다. 답이 늦게 오면 그 사이 왼쪽에서 바꾼 것은 덮지 않는다 (sentRev)
     const ed = runEd?.hauni?.() ? runEd : null, sentRev = ed ? ed.draftRev() : 0,sentRegion=ed?.regionToken?.();
     const draft = ed?.designSummary?.(), areaPhoto = !!(image && draft?.area_first);
-    const sentPhoto = areaPhoto ? {epoch:photoEpoch, context:ed.photoContext()} : null;
+    const sentPhoto = areaPhoto ? {
+      epoch: photoEpoch, context: ed.photoContext(),
+      original: ed.photoPreviewSource && image === botPhoto ? botPhotoOriginal : null,
+    } : null;
     const photoCurrent = () => runEd === ed && sentPhoto?.epoch === photoEpoch && ed.photoContext() === sentPhoto.context;
+    let awaitingPhotoChoice = false;
+    if (areaPhoto && draft.zone_id) {
+      botForm.dataset.hdPhoto = sentPhoto.context;
+      syncHauniPrompt();
+    } else if (botForm.dataset.hdPhoto) {
+      delete botForm.dataset.hdPhoto;
+      syncHauniPrompt();
+    }
     const offerPhotoRetry = message => {
       wait.innerHTML = `<p>${esc(message)}</p><button type="button" class="ghost small" data-hd-retry>다시 시도</button>`;
       wait.querySelector('[data-hd-retry]').onclick = () => {
@@ -6127,17 +6184,53 @@ export async function customer(pid) {
       if(ed&&(runEd!==ed||ed.regionToken?.()!==sentRegion)){wait.innerHTML='<p>설계 영역이 바뀌어 이전 영역의 답은 반영하지 않았어요.</p>';return;}
       if (areaPhoto) {
         if (!photoCurrent()) { wait.innerHTML = '<p>사진을 읽는 동안 초안이 바뀌었어요. 현재 선택으로 사진 요청을 다시 보내 주세요.</p>'; return; }
+        if (d.type === 'design_photo' && d.status === 'needs_confirmation' && d.zone_id === draft.zone_id
+            && d.clarification_token && Array.isArray(d.choices) && d.choices.length
+            && d.choices.every(choice => typeof choice?.target_id === 'string' && typeof choice.label === 'string')) {
+          awaitingPhotoChoice = true;
+          wait.innerHTML = `<p>${esc(d.message)}</p><div class="chips">${d.choices.map(choice =>
+            `<button type="button" class="chip" data-hd-photo-choice>${esc(choice.label)}</button>`).join('')}</div>`;
+          wait.querySelectorAll('[data-hd-photo-choice]').forEach((button, index) => {
+            button.onclick = () => {
+              if (photoCurrent()) return ask(prompt, image, {
+                ...extra, photo_confirmation: { token: d.clarification_token, target_id: d.choices[index].target_id },
+              }, wait);
+              wait.innerHTML = '<p>지금 초안이 바뀌었어요. 현재 선택으로 사진 요청을 다시 보내 주세요.</p>';
+              if (botForm.dataset.hdPhoto === sentPhoto.context) delete botForm.dataset.hdPhoto;
+              syncHauniPrompt();
+            };
+          });
+          return;
+        }
         if (d.type !== 'design_photo' || d.status !== 'ready' || d.zone_id !== draft.zone_id) {
           offerPhotoRetry(d.type === 'design_photo' ? d.message : '사진 해석을 받지 못했어요. 다시 시도하거나 글로 알려 주세요.');
           return;
         }
+        if (!['remove_ids','remove_skus','keep_labels','remove_labels'].every(key =>
+          Array.isArray(d.object_changes?.[key]) && d.object_changes[key].every(value => typeof value === 'string'))) {
+          offerPhotoRetry('사진 요청의 유지·제외 내용을 확인하지 못했어요. 다시 시도해 주세요.');
+          return;
+        }
         const preview = ed.previewPhoto(d);
         if (!preview) { offerPhotoRetry('현재 설계 조건을 확인한 후 사진으로 다시 미리 봐 주세요.'); return; }
-        const message = d.mode === 'layout' && preview === 'finishes' ? '현재 가전 위치를 유지한 채 사진 마감을 미리 보여 드려요. 배치까지 보려면 가전을 담거나 기존 가전의 이동을 허용해 주세요.' : d.message;
-        wait.innerHTML = `<p><strong>적용할 공간 · ${esc(d.zone_name)}</strong></p><p>${esc(message)}</p><button type="button" class="ghost small" data-hd-photo-preview>미리보기 보기</button>`;
+        const previewSource = ed.photoPreviewSource?.();
+        if (previewSource && sentPhoto.original) {
+          renderPhotoReferences.set(previewSource, { editor: ed, original: sentPhoto.original });
+        }
+        const message = d.mode === 'layout' && preview === 'finishes' && !d.object_changes?.remove_labels?.length ? '현재 가전 위치를 유지한 채 사진 마감을 미리 보여 드려요. 배치까지 보려면 가전을 담거나 기존 가전의 이동을 허용해 주세요.' : d.message;
+        const canRenderPhoto = previewSource && sentPhoto.original;
+        wait.innerHTML = `<p><strong>적용할 공간 · ${esc(d.zone_name)}</strong></p><p>${esc(message)}</p><div class="chips"><button type="button" class="ghost small" data-hd-photo-preview>미리보기 보기</button>${canRenderPhoto ? '<button type="button" class="ghost small" data-hd-photo-render>실사 미리보기</button>' : ''}</div>`;
         wait.querySelector('[data-hd-photo-preview]').onclick = () => {
           if (runEd === ed && ed.regionToken() === sentRegion) setHauniView('mine');
           else toast('현재 영역에서 사진 요청을 다시 보내 주세요');
+        };
+        if (canRenderPhoto) wait.querySelector('[data-hd-photo-render]').onclick = () => {
+          const renderButton = document.getElementById('render');
+          if (activePhotoRender() !== renderPhotoReferences.get(previewSource)) {
+            toast('이 사진의 3D 미리보기를 먼저 열어 주세요');
+            return;
+          }
+          if (renderButton && !renderButton.disabled) renderButton.click();
         };
         setPhoto(null);
       } else if (d.type === "design_draft" || d.type === "design_mode") {
@@ -6226,7 +6319,8 @@ export async function customer(pid) {
       }
     } finally {
       delete botForm.dataset.busy; bot.classList.remove("thinking"); botLog.scrollTop = botLog.scrollHeight;
-      if (waitingPhoto) syncHauniPrompt();
+      if (areaPhoto && !awaitingPhotoChoice && botForm.dataset.hdPhoto === sentPhoto.context) delete botForm.dataset.hdPhoto;
+      if (areaPhoto || waitingPhoto) syncHauniPrompt();
     }
   };
   if (!saved.botSeen) { bot.classList.add("nudge"); saveUiState(pid, { botSeen: true }); }

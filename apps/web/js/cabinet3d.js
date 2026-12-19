@@ -138,12 +138,12 @@ function finishMat(f, role) {
 }
 const STEEL = { id: "steel_fix", hex: "#C9CBCC", kind: "metal" };
 const SHADOW_GAP = { id: "gap", hex: "#2b2a28", kind: "matte" };
-function matFor(cab, role) {
+function matFor(cab, role, partName) {
   if (role === "light") return finishMat({id:"display_light_proposal",hex:"#FFD6A0",kind:"light"},"light");
   if (role === "frame" && cab.parts?.display) return finishMat({id:"black",hex:"#1F1F1F",kind:"metal"},"frame");
   if (role === "bowl" || role === "faucet" || role === "rod") return finishMat(STEEL, "metal");
   if (role === "gap" || role === "cable") return finishMat(SHADOW_GAP, "gap");
-  const { group, id } = finishRole(cab, role); // front·top·handle·glass·kick(포인트 마감)·몸통
+  const { group, id } = finishRole(cab, role, partName);
   const slot = group === "panel" ? (role === "front" ? "front" : role === "kick" ? "kick" : "body") : group;
   return finishMat(find(group, id), slot);
 }
@@ -169,7 +169,7 @@ export function buildCabinet(cab, { preview = false } = {}) {
     const pose = p.cyl ? cylinderPose(p.cyl) : null; // 관: 두 끝점을 잇는 원통 (추가 부품)
     const geo = pose ? new THREE.CylinderGeometry(pose.radius, pose.radius, pose.length, 16) : new THREE.BoxGeometry(w, h, d);
     if (!pose) scaleUv(geo, w, h, d);
-    let mat = p.role === "addon" ? finishMat({ id: `addon_${p.material}`, hex: ADDON_HEX[p.material] || ADDON_HEX.steel, kind: p.material === "steel" || p.material === "brass" ? "metal" : "matte" }, "addon") : matFor(cab, p.role);
+    let mat = p.role === "addon" ? finishMat({ id: `addon_${p.material}`, hex: ADDON_HEX[p.material] || ADDON_HEX.steel, kind: p.material === "steel" || p.material === "brass" ? "metal" : "matte" }, "addon") : matFor(cab, p.role, p.name);
     if (preview) { mat = mat.clone(); Object.assign(mat, { transparent: true, opacity: Math.min(mat.opacity ?? 1, 0.5), depthWrite: false }); }
     const m = new THREE.Mesh(geo, mat);
     m.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);

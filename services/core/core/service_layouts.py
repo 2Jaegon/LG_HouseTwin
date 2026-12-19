@@ -441,8 +441,10 @@ class LayoutMixin:
             surfaces = ref
             if photo:
                 materials = {"floor": None}  # Area wall/floor choices and registered floor tones keep precedence.
-                if "wall" in (spec.get("area_finishes") or {}) or "wall" in (spec.get("preserve_finishes") or []):
+                if "wall" in (spec.get("preserve_finishes") or []):
                     materials["backsplash"] = None
+                elif photo.get("backsplash"):
+                    materials["backsplash"] = photo["backsplash"]
                 surfaces = ref.model_copy(update={"materialPreferences": ref.materialPreferences.model_copy(update=materials)})
             reference_design=build_interior(room,q["scene_state"],spec,surfaces,walls)
             report=reference_design["report"]
@@ -460,6 +462,9 @@ class LayoutMixin:
             elif lp!="unknown":report["changed"].append("레이아웃: "+style_ref.LAYOUT_KO[lp]+" → "+style_ref.LAYOUT_KO[spec["layout"]]+" (설치·동선 조건을 먼저 비교했어요)")
             if lp in ("island","peninsula") and spec["layout"]!=lp:
                 report["excluded"].append(style_ref.LAYOUT_KO[lp]+": 설치·동선 우선 비교에서 선택되지 않았어요")
+            if photo:
+                for key, notes in style_ref.island_report(ref, island).items():
+                    report[key].extend(notes)
             report["unknown"].extend(ref.unknownFields)
             for key in ("applied","changed","excluded","unknown"):report[key]=list(dict.fromkeys(report[key]))
             report["furniture"]=[{"placement_id":x["placement_id"],"kind":x["cab"]["kind"],"preset":x["cab"].get("preset"),
@@ -498,8 +503,9 @@ class LayoutMixin:
         if photo:
             report = res.setdefault("reference_result", {"applied": [], "changed": [], "excluded": [], "unknown": []})
             report["applied"].extend(photo_labels)
-            if (spec.get("area_finishes") or {}).get("floor"):
-                report["applied"].append("선택 영역의 바닥 마감 반영")
+            for part, label in (("wall", "벽"), ("floor", "바닥")):
+                if (spec.get("area_finishes") or {}).get(part):
+                    report["applied"].append(f"선택 영역의 {label} 마감 반영")
         if spec.get("furniture_moves"):
             from .service_furniture_review import placed_review_issue
             blocked = placed_review_issue(self, room, q, spec)
@@ -508,7 +514,7 @@ class LayoutMixin:
         if spec.get("scope") or spec.get("zone_id") or spec.get("island_function"):
             res["assessment"]=self._candidate_assessment(room,q,spec,res)
             res["blocking"]+=res["assessment"]["installation"]["blocked_reasons"]
-            if spec.get("appliance_first") or spec.get("furniture_review"):
+            if spec.get("appliance_first") or spec.get("furniture_review") or (photo and ref):
                 movement = res["assessment"]["movement"]
                 routes = movement["entry_routes"] + movement["work_routes"]
                 if any(not r["reachable"] or r["min_width_m"] < .9 for r in routes):
@@ -762,6 +768,13 @@ class LayoutMixin:
             area = self._kitchen_area(p0,spec.get("zone_id"))
             if area:
                 spec["area"] = area
+        if selected and spec.get("photo_materials"):
+            from recommender.style_ref import Materials
+            area_finishes = self._photo_area_finishes(room, p0, selected, Materials.model_validate(spec["photo_materials"]),
+                                                      spec.get("area_finishes"), spec.get("preserve_finishes") or (),
+                                                      spec.get("photo_floor_kind"))
+            if area_finishes:
+                spec["area_finishes"] = area_finishes
         res, q = self._try_spec(room, p0, spec, apps)
         if not res["ok"]:
             return res["issues"], res, None, None, spec
@@ -798,6 +811,9 @@ class LayoutMixin:
             from .service_area_design import zone_scene_issues
             if spec.get("area_finishes"):
                 self._area_design_finishes(q, selected, spec["area_finishes"], room=room)
+                if spec.get("photo_materials") and spec["area_finishes"].get("floor") and (assembly := self._asm(q)):
+                    from .reference_state import clear_reference_floor
+                    clear_reference_floor(assembly, selected["zone_id"])
             bad = zone_scene_issues(room, p0, q, selected["polygon_m"])
             if bad:
                 return bad, res, None, None, spec

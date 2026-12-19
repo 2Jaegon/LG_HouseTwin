@@ -160,7 +160,9 @@ def choose(cands: list[dict], priority: str | None = None, limit: int = 3, settl
     main = ok[0]
     first = "수납·작업대를" if priority == "storage" else "동선을"
     fm = facts(main)
-    picked = [(main, "main", [f"{first} 먼저 비교한 순서에서 가장 앞이에요", fm["walk_m"]["text"], fm["storage_l"]["text"] + " · " + fm["prep_mm"]["text"]])]
+    comparison = ("설치·통행을 먼저 검토한 뒤 사진과 가까운 안을 골랐어요" if main.get("_photo_similarity")
+                  else f"{first} 먼저 비교한 순서에서 가장 앞이에요")
+    picked = [(main, "main", [comparison, fm["walk_m"]["text"], fm["storage_l"]["text"] + " · " + fm["prep_mm"]["text"]])]
     used = {arrangement(main)}
 
     def others():

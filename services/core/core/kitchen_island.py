@@ -267,16 +267,38 @@ def _build_shaped(service,room,project,spec,apps,wall_plan):
     maxwall=max((to_s(fr,v)[1] for p in wall_pls for v in foot(p)),default=625)
     cts=plan["finishes"]["countertops"]
     center=sum((max(cts,key=lambda c:c["s1"]-c["s0"])[k] for k in ("s0","s1")))/2 if cts else fr["L"]*500
+    reference = spec.get("reference") if spec.get("photo_materials") is not None else None
+    layout_pref = (reference or {}).get("layoutPreferences") or {}
+    position = layout_pref.get("island_position")
+    alignment = layout_pref.get("island_alignment")
+    base_modules = [m for m in plan.get("modules", ()) if m["tier"] == "base"]
+    run_start = min((m["s0"] for m in base_modules), default=0)
+    run_end = max((m["s0"] + m["w"] for m in base_modules), default=fr["L"] * 1000)
+    run_width = run_end - run_start
+    run_center = (run_start + run_end) / 2
+    # Reuse the prior counter reference unless the photo actually describes placement.
+    if position not in (None, "unknown"):
+        center = run_center
     pen=spec.get("peninsula");candidates=[]
     if pen:
         left=pen["side"]=="l";yaw=fr["yaw"]+(-math.pi/2 if left else math.pi/2)
         s=1000+depth if left else fr["L"]*1000-1000-depth
         candidates=[(from_s(fr,s,50+width/2),yaw,front_min)]
     else:
-        for aisle in dict.fromkeys((front_preferred,front_min)):
-            for off in (0,300,600):
-                for shift in (0,-300,300,-600,600):
-                    candidates.append((from_s(fr,center+shift,maxwall+aisle+bounds[3]+off),fr["yaw"]+math.pi,aisle))
+        shifts = [0, -300, 300, -600, 600]
+        if position in ("offset_start", "offset_end"):
+            target = -1 if position == "offset_start" else 1
+            shifts = [target * 600, target * 300, 0, -target * 300, -target * 600]
+        # Rotate only work/storage islands with no dedicated work-face appliance.
+        # Any new orientation still has to fit its complete body and all use clearances below.
+        directions = [(fr["yaw"] + math.pi, bounds[3])]
+        if alignment == "perpendicular" and function == "storage":
+            directions.insert(0, (fr["yaw"] - math.pi / 2, max(abs(bounds[0]), abs(bounds[2]))))
+        for yaw, wall_offset in directions:
+            for aisle in dict.fromkeys((front_preferred, front_min)):
+                for extra in (0, 300, 600):
+                    for shift in shifts:
+                        candidates.append((from_s(fr, center + shift, maxwall + aisle + wall_offset + extra), yaw, aisle))
     areas=spec.get("area") or room_outlines(room)
     def world(anchor,yaw,r,f):
         return [anchor[0]+(math.sin(yaw)*r+math.cos(yaw)*f)/1000,
@@ -342,7 +364,18 @@ def _build_shaped(service,room,project,spec,apps,wall_plan):
                      "source":GUIDE_URL,"installation_verified":False})
     service._rejudge_all(room,project)
     outline=[world(anchor,yaw,r,f) for r,f in rectangle_union_outline(local_rects)]
+    geometry = {}
+    if reference:
+        body_center = world(anchor, yaw, (bounds[2] + bounds[0]) / 2, (bounds[3] + bounds[1]) / 2)
+        shift = to_s(fr, body_center)[0] - run_center
+        threshold = max(200, min(350, run_width * .045))
+        geometry = {"reference_geometry": {
+            "wall_run_mm": round(run_width),
+            "position": "offset_start" if shift < -threshold else "offset_end" if shift > threshold else "center",
+            "alignment": "parallel" if abs(math.cos(yaw - fr["yaw"])) > .5 else "perpendicular",
+        }}
     return {"placement_id":ids[0],"placement_ids":ids,"function":function,"shape":shape,"variant":spec.get("island_variant") or "standard",
+            **geometry,
             "dining_hint_id":(selected_reservation or {}).get("hint_id"),
             "w":bounds[2]-bounds[0],"d":bounds[3]-bounds[1],"actual_size_mm":[bounds[2]-bounds[0],bounds[3]-bounds[1]],
             "outline_m":outline,"seating_bays":bays,"aisle_mm":aisle,"seating":seating,"peninsula":bool(pen),

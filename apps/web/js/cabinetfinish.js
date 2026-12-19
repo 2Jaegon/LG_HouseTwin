@@ -1,8 +1,10 @@
 // 맞춤장 부위 → 마감, 마감 종류 → 재질 값. THREE 없이 쓰는 순수 함수 (node 테스트, worker glb.finish_role과 같은 규칙).
 
 /** 부재 역할 → {group, id}. 걸레받이(kick)는 포인트 마감(accent)이 있으면 그것, 없으면 몸통 마감 */
-export function finishRole(cab, role) {
+export function finishRole(cab, role, partName = "") {
   const fin = cab?.finish || {};
+  if (fin.side && (partName === "end_panel" || /(?:^|_)(?:side|end)_[lr](?:_void\d+)?$/.test(partName) || partName.startsWith("waterfall_")))
+    return { group: "side", id: fin.side };
   if (role === "glass") return { group: "glass", id: cab?.glass || "clear" };
   if (role === "handle" || role === "frame") return { group: "handle", id: fin.handle === "push" ? "steel" : fin.handle };
   if (role === "top") return { group: "top", id: fin.top };

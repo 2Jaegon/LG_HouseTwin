@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 import struct
 from pathlib import Path
 from typing import Iterable
@@ -154,10 +155,13 @@ def boxes_for_room(room: Room, state: dict | None = None) -> list[dict]:
 STONE_HEX, CABINET_HEX = "#E8E4DC", "#F2F2F0"
 
 
-def finish_role(cab: dict, role: str) -> tuple[str, str | None]:
+def finish_role(cab: dict, role: str, part_name: str = "") -> tuple[str, str | None]:
     """부재 역할 → (마감 그룹, 마감 id). 웹 cabinetfinish.js finishRole과 같은 규칙.
     걸레받이(kick)는 포인트 마감(accent)이 있으면 그것, 없으면 몸통 마감."""
     fin = cab.get("finish") or {}
+    if fin.get("side") and (part_name == "end_panel" or re.search(r"(?:^|_)(?:side|end)_[lr](?:_void\d+)?$", part_name)
+                            or part_name.startswith("waterfall_")):
+        return "side", fin["side"]
     if role == "glass":
         return "glass", cab.get("glass", "clear")
     if role in {"handle", "frame"}:
@@ -171,7 +175,7 @@ def finish_role(cab: dict, role: str) -> tuple[str, str | None]:
     return "panel", fin.get("body")
 
 
-def _cabinet_material(cab, role):
+def _cabinet_material(cab, role, part_name=""):
     """Palette role rules match cabinet3d.matFor; glass stays transparent."""
     fin = cab.get("finish") or {}
     if role == "light":
@@ -184,7 +188,7 @@ def _cabinet_material(cab, role):
     elif role in {"gap", "cable"}:
         f = {"hex": "#2B2A28", "kind": "matte"}
     else:
-        group, selected = finish_role(cab, role)
+        group, selected = finish_role(cab, role, part_name)
         choices = palette()[group]
         f = next((f for f in choices if f["id"] == selected), choices[0])
     kind = f["kind"]
@@ -205,7 +209,7 @@ def _cabinet_part_boxes(pl,parts,prefix,extras,*,default_role="top",part=None):
         out.append({"name":f"{prefix}:{pl.get('placement_id',pl['sku'])}:{p['name']}","kind":"product","part":part or role,
                     "center":[pl["center_xz"][0]+math.cos(q)*x-math.sin(q)*z,(pl.get("base_m") or 0)+y,
                               pl["center_xz"][1]+math.sin(q)*x+math.cos(q)*z],
-                    "size":[(b[i+3]-b[i])/1000 for i in range(3)],"yaw":q,**_cabinet_material(cab,role),
+                    "size":[(b[i+3]-b[i])/1000 for i in range(3)],"yaw":q,**_cabinet_material(cab,role,p["name"]),
                     "extras":{"placement_id":pl.get("placement_id"),**extras,
                               **({"cabinet_role":role,**{k:p[k] for k in ("door","open","hinge","dir") if k in p}}
                                  if prefix=="cabinet" else {})}})

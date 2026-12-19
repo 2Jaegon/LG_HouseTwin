@@ -44,6 +44,21 @@ def variant_options(polygon,household_count=None,house_area_m2=None,dining_mode=
     return out
 
 
+def photo_size_targets(wall_run_mm, aspect, share):
+    """Convert relative cues to optional body sizes bounded by the project furniture range."""
+    if aspect is None and share is None:
+        return []
+    target_width = wall_run_mm * share if share is not None else min(wall_run_mm * .55, 2400)
+    width = min(4200, max(1500, round(target_width / 50) * 50))
+    targets = []
+    for w in (width, max(1500, round(.76 * width / 50) * 50)):
+        depth = round(w / ((aspect or 2.6) * 50)) * 50
+        size = [w, max(700, min(1500, depth))]
+        if size not in targets:
+            targets.append(size)
+    return targets
+
+
 def reservation_polygons(spec):
     value=spec.get("dining_reservation") or {}
     return ([value["table_polygon_m"]] if value.get("table_polygon_m") else [])+list(value.get("clearance_polygons_m") or [])

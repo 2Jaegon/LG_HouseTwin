@@ -14,7 +14,7 @@ SKUS = [FRIDGE, DW, COOK]
 @pytest.fixture
 def vision(monkeypatch):
     calls = []
-    def analyze(data, mime, ref_id):
+    def analyze(data, mime, ref_id, *, request=None):
         calls.append((data, mime))
         return ReferenceAnalysis.model_validate({
             "referenceId": ref_id, "title": "오크 장과 석재 상판",
@@ -142,6 +142,56 @@ def test_waits_for_zone_and_keeps_draft_on_unreadable_photo(kitchen, vision, mon
     before = svc.get_project(pid)
     assert assist(c, pid, None, "사진처럼")["status"] == "needs_zone"
     assert not vision
-    monkeypatch.setattr(svc, "_read_photo", lambda _photo: None)
+    monkeypatch.setattr(svc, "_read_photo", lambda _photo, **_opts: None)
     assert assist(c, pid, zid, "사진처럼")["status"] == "unreadable"
     assert svc.get_project(pid) == before
+
+
+def test_photo_finishes_in_existing_appliance_scene_uses_the_current_arrangement(kitchen, monkeypatch):
+    client, service, pid = kitchen
+    zid = zone(client, pid, [[0, 0], [6, 0], [6, 4.5], [0, 4.5]])
+    service.place_at(pid, FRIDGE, [2.2, 1.2], snap=False, slot=False)
+    before = service.get_project(pid)
+    heard = []
+    def read_photo(photo, *, prompt=None):
+        heard.append(prompt)
+        return {"referenceId": "test", "title": "색만", "materialPreferences": {"floor": "#b68b63"}}
+    monkeypatch.setattr(service, "_read_photo", read_photo)
+    text = "이 사진 느낌으로 하되 배치는 그대로 두고 싶어요."
+    turn = assist(client, pid, zid, text)
+    assert (turn["mode"], turn["preview"]) == ("finish", "finishes")
+    assert heard == [text]
+    response = client.post(f"/api/projects/{pid}/design/area/preview", json={
+        "action": "finishes", "zone_id": zid, "photo_materials": turn["reference"]["materialPreferences"],
+    })
+    assert response.status_code == 200 and response.json()["ok"], response.text
+    assert geometry(response.json()) == geometry(before)
+    assert response.json()["scene_state"]["room_floors"][zid]
+    assert service.get_project(pid) == before
+
+
+def test_exact_draft_candidate_accepts_new_photo_surfaces_without_reflow(kitchen):
+    client, service, pid = kitchen
+    zid = zone(client, pid, [[0, 0], [6, 0], [6, 4.5], [0, 4.5]])
+    before = service.get_project(pid)
+    response = client.post(f"/api/projects/{pid}/assembly/plans", json={
+        "scope": "kitchen", "zone_id": zid, "skus": SKUS, "reuse_ids": [],
+        "construction": "keep", "dining_mode": "none",
+    })
+    assert response.status_code == 200 and response.json()["candidates"], response.text
+    candidate = response.json()["candidates"][0]
+    route = f"/api/projects/{pid}/assembly/candidates/preview"
+    original = client.post(route, json={"spec": candidate["spec"], "apps": candidate["apps"]}).json()
+    recolored = client.post(route, json={"spec": {
+        **candidate["spec"], "photo_materials": {"lower": "#cdae84", "lower_kind": "wood",
+        "counter": "#d5cfc5", "counter_kind": "stone", "side": "#d5cfc5", "side_kind": "stone",
+        "wall": "#d8d1cb", "floor": "#866143"},
+        "photo_floor_kind": "wood",
+    }, "apps": candidate["apps"]}).json()
+    assert original["ok"] and recolored["ok"], recolored
+    assert geometry(recolored) == geometry(original)
+    assert any(p.get("cab", {}).get("finish", {}).get("side") == "stone_lightgreige"
+               for p in recolored["scene_state"]["placements"])
+    assert recolored["scene_state"]["room_finishes"][zid]
+    assert recolored["scene_state"]["room_floors"][zid]
+    assert service.get_project(pid) == before

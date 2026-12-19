@@ -478,12 +478,13 @@ class DesignMixin:
         d = self.design_request(pid, body)
         return {"type": "design", "message": note + self._design_reply(d), "design": d}
 
-    def _read_photo(self, photo: tuple) -> dict | None:
+    def _read_photo(self, photo: tuple, *, prompt: str | None = None) -> dict | None:
         import base64
         from . import ai_reference
         mime, b64 = photo
         try:
-            return ai_reference.analyze(base64.b64decode(b64), mime, "photo").model_dump()
+            context = {"request": prompt} if prompt else {}
+            return ai_reference.analyze(base64.b64decode(b64), mime, "photo", **context).model_dump()
         except (ai_reference.RefAIUnavailable, ai_reference.RefAIFailed, ValueError):
             return None
 

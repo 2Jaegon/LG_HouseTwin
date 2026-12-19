@@ -37,7 +37,8 @@ class FakeImages:
     def edit(self, **kw):
         self.sent = kw
         # AI가 구도는 그대로 두고 벽·바닥 색을 전부 바꿨다고 치자 (제품 자리는 어둡게 남음)
-        src = Image.open(io.BytesIO(kw["image"][1])).convert("RGB")
+        capture = kw["image"][0] if isinstance(kw["image"], list) else kw["image"]
+        src = Image.open(io.BytesIO(capture[1])).convert("RGB")
         out = Image.new("RGB", (W, H), (250, 100, 50))
         out.paste(src.crop((600, 400, 800, 700)).point(lambda v: v + 40), (600, 400))
         b = io.BytesIO()
@@ -79,7 +80,8 @@ def test_photoreal_keeps_lg_product_pixels_and_changes_the_rest(c, svc, pid):
     sent = svc.image_client.sent
     assert "Never add anything" in sent["prompt"] and "Never remove anything" in sent["prompt"]
     # 마스크를 주면 작은 모델이 방을 새로 그려 버려서, 화면 전체를 참고 그림으로만 준다 (구도 유지)
-    assert "mask" not in sent and sent["input_fidelity"] == "high"
+    assert sent["model"] == "gpt-image-2"
+    assert "mask" not in sent and "input_fidelity" not in sent
 
 
 def test_photoreal_needs_a_server_key(c, svc, pid, monkeypatch):
@@ -139,7 +141,9 @@ def test_tiny_product_specks_are_dropped_and_products_get_a_floor_shadow():
     assert out.getpixel((100, 100))[0] == 200    # 먼 곳은 그대로
 
 
-def test_photoreal_retries_without_input_fidelity_for_models_that_do_not_know_it(c, svc, pid):
+def test_photoreal_retries_without_input_fidelity_for_models_that_do_not_know_it(c, svc, pid, monkeypatch):
+    from core import photoreal
+    monkeypatch.setattr(photoreal, "MODELS", ["legacy-configured-model"])
     inner, calls = svc.image_client, []
 
     class Old:
@@ -283,3 +287,124 @@ def test_blender_pictures_have_their_own_limit(c, svc, pid, monkeypatch, blender
     body = {"image": png_url(view), "mask": png_url(mask), "camera": CAM}
     codes = [c.post(f"/api/projects/{pid}/photoreal", json=body).status_code for _ in range(3)]
     assert codes == [200, 200, 503] and len(blender) == 2
+
+
+def test_style_reference_reaches_provider_with_the_view_and_product_mask(c, svc, pid, monkeypatch):
+    from email import policy
+    from email.parser import BytesParser
+
+    import httpx
+    from openai import OpenAI
+
+    view, mask = view_and_mask()
+    photo = Image.new("RGB", (640, 480), (165, 112, 63))
+    original = io.BytesIO()
+    photo.save(original, "WEBP", lossless=True)
+    reference = "data:image/webp;base64," + base64.b64encode(original.getvalue()).decode()
+    product = "G646GBB031"
+    monkeypatch.setattr(svc, "photo_ref", lambda sku: b"official-product" if sku == product else None)
+    svc.photo_checker = lambda *_: []
+    before = c.get(f"/api/projects/{pid}").json()["scene_state"]
+
+    sent = {}
+
+    def edit(request):
+        assert request.url.path == "/v1/images/edits"
+        multipart = BytesParser(policy=policy.default).parsebytes(
+            b"Content-Type: " + request.headers["content-type"].encode() + b"\r\n\r\n" + request.read()
+        )
+        sent["images"] = []
+        sent["fields"] = {part.get_param("name", header="content-disposition")
+                          for part in multipart.iter_parts() if not part.get_filename()}
+        for part in multipart.iter_parts():
+            if part.get_filename():
+                sent["images"].append((part.get_filename(), part.get_payload(decode=True), part.get_content_type()))
+            elif part.get_param("name", header="content-disposition") == "prompt":
+                sent["prompt"] = part.get_content()
+        edited = Image.new("RGB", (W, H), (250, 100, 50))
+        edited.paste((90, 120, 150), (600, 400, 800, 700))
+        return httpx.Response(200, json={"data": [{"b64_json": png_url(edited).split(",", 1)[1]}]})
+
+    with httpx.Client(transport=httpx.MockTransport(edit)) as provider:
+        svc.image_client = OpenAI(api_key="fixture", base_url="https://fixture.invalid/v1", http_client=provider).images
+        response = c.post(f"/api/projects/{pid}/photoreal", json={
+            "image": png_url(view), "mask": png_url(mask), "reference_image": reference,
+            "objects": [{"ref": "draft_1", "box": [0.39, 0.39, 0.52, 0.68], "sku": product}],
+        })
+    assert response.status_code == 200, response.text
+    images = sent["images"]
+    assert [part[0] for part in images] == ["view.png", f"{product}.jpg", "product-mask.png", "style-reference.webp"]
+    assert images[-1][1:] == (original.getvalue(), "image/webp")
+    assert Image.open(io.BytesIO(images[0][1])).tobytes() == view.tobytes()
+    assert Image.open(io.BytesIO(images[-2][1])).getpixel((700, 550)) == 255
+    assert "Image 4" in sent["prompt"] and "style-only" in sent["prompt"]
+    assert "exact support and mounting" in sent["prompt"]
+    assert "input_fidelity" not in sent["fields"]
+    url = response.json()["url"]
+    assert url.startswith("data:image/png;base64,")
+    preview = Image.open(io.BytesIO(base64.b64decode(url.split(",", 1)[1])))
+    assert preview.getpixel((700, 550)) == view.getpixel((700, 550))
+    assert preview.getpixel((595, 550)) == view.getpixel((595, 550))
+    assert preview.getpixel((100, 100)) != view.getpixel((100, 100))
+    assert not list((svc.pdir(pid) / "scene").glob("photoreal*"))
+    assert c.get(f"/api/projects/{pid}").json()["scene_state"] == before
+
+
+def test_style_reference_uses_current_capture_if_the_render_rearranges_objects(c, svc, pid, monkeypatch):
+    view, mask = view_and_mask()
+    review = []
+
+    def rejected(*_):
+        review.append(True)
+        return [{"kind": "moved", "what": "an appliance", "where": "left"}]
+
+    svc.photo_checker = rejected
+    monkeypatch.setattr(svc, "_blender_photo", lambda *_: pytest.fail("Saved scene is not the current preview"))
+    response = c.post(f"/api/projects/{pid}/photoreal", json={
+        "image": png_url(view), "mask": png_url(mask), "reference_image": png_url(view),
+    })
+    assert response.status_code == 200, response.text
+    result = response.json()
+    assert result["model"] == "viewport" and result["note"]
+    assert len(review) == 2
+    preview = Image.open(io.BytesIO(base64.b64decode(result["url"].split(",", 1)[1])))
+    assert preview.tobytes() == view.tobytes()
+
+
+def test_layout_checker_uses_a_supported_vision_model_with_two_images():
+    from types import SimpleNamespace
+    from core import photoreal_check
+
+    def parse(**params):
+        assert params["model"] == "gpt-6-luna"
+        assert params["reasoning_effort"] == "low"
+        content = params["messages"][-1]["content"]
+        assert [item["type"] for item in content] == ["text", "image_url", "image_url"]
+        msg = SimpleNamespace(parsed=photoreal_check.Verdict(problems=[]), refusal=None)
+        return SimpleNamespace(choices=[SimpleNamespace(message=msg)])
+
+    client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(parse=parse)))
+    view, _ = view_and_mask()
+    assert photoreal_check.check(view, view, [], client=client) == []
+
+
+def test_style_reference_crops_a_narrow_hauni_viewport(c, svc, pid):
+    view, mask = view_and_mask()
+    svc.photo_checker = lambda *_: []
+    response = c.post(f"/api/projects/{pid}/photoreal", json={
+        "image": png_url(view), "mask": png_url(mask), "reference_image": png_url(view),
+        "frame": [.38, 0, .62, 1],
+    })
+    assert response.status_code == 200, response.text
+    image = Image.open(io.BytesIO(base64.b64decode(response.json()["url"].split(",", 1)[1])))
+    assert image.size == (round(W * .62) - round(W * .38), H)
+
+
+def test_style_reference_rejects_invalid_original(c, svc, pid):
+    view, mask = view_and_mask()
+    impostor = png_url(view).replace("image/png", "image/webp")
+    response = c.post(f"/api/projects/{pid}/photoreal", json={
+        "image": png_url(view), "mask": png_url(mask), "reference_image": impostor,
+    })
+    assert response.status_code == 422
+    assert svc.image_client.sent is None

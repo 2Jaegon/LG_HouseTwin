@@ -6,7 +6,7 @@ import { bayCardHtml } from "./baycard.js";
 import { appListHtml, wirePickList } from "./cabpick.js";
 import { CATEGORY, esc } from "./core.js";
 import { openEdit, editPolygon, wireEditor } from "./kitchenarea.js";
-import { addSku, applyHouseholdContext, dropSku, findPlan, flowHtml, invalidateFlow, locationReady, newFlow, planReady, planRequest, planSkus, productStatus, replaceAppliances, samePlanRequest, setDining, setFurniturePreferences, setIsland, setIslandShapes, setReference, setScope, setSite, setWall, setWallRange, setZone, toggleClear, toggleWall } from "./planflow.js";
+import { addSku, applyHouseholdContext, dropSku, findPlan, flowHtml, invalidateFlow, locationReady, newFlow, planReady, planRequest, planSkus, photoSkus, productStatus, replaceAppliances, samePlanRequest, setDining, setFurniturePreferences, setIsland, setIslandShapes, setReference, setScope, setSite, setWall, setWallRange, setZone, toggleClear, toggleWall } from "./planflow.js";
 import { capturePanelState, restorePanelState } from "./panelstate.js";
 import { hauniPanes } from "./hdpanes.js";
 import { revealPane } from "./panetabs.js";
@@ -644,14 +644,14 @@ export function openRunEditor(mount, ctx, start = {}) {
     if (usesFurnitureReview(fs)) fs.plans = null;
     render();
     const req = planRequest(fs);
-    const kitchenCheck = kitchenCheckRequest(fs);
+    const kitchenCheck = kitchenCheckRequest(fs, photoSkus(fs));
     let first = null;
     if (kitchenCheck) fs.kitchenCheckStarted = true;
     try {
       const body = kitchenCheck ? { ...req, kitchen_check: kitchenCheck } : req;
       const r = await requestPlans(ctx.api, ctx.pid, body, { product: sku => ({ ...flowH.product(sku), category: ctx.category(sku) }) });
       if (closed || st.flow !== fs || fs.requestSeq !== seq || !samePlanRequest(fs, req)
-          || JSON.stringify(kitchenCheckRequest(fs)) !== JSON.stringify(kitchenCheck)) return;
+          || JSON.stringify(kitchenCheckRequest(fs, photoSkus(fs))) !== JSON.stringify(kitchenCheck)) return;
       if (kitchenCheck) {
         fs.kitchenCheckAnswers = r.kitchen_check.answers || {};
         fs.kitchenCheckPrompt = r.kitchen_check.missing;
@@ -807,9 +807,12 @@ export function openRunEditor(mount, ctx, start = {}) {
       const r = await ctx.api(`/api/projects/${ctx.pid}/assembly/candidates/apply`, { method: "POST", body: JSON.stringify({ spec: candidateDesignSpec(fs,c), apps: c.apps }) });
       if (st.flow !== fs || fs.requestSeq !== seq || !samePlanRequest(fs,req)) { ctx.restore(); return; }
       if (r.ok === false) { flowOff(); invalidateFlow(fs); fs.error=(r.issues || [])[0]?.label || "조건이 바뀌었어요. 배치안을 다시 만들어 주세요"; return; }
+      const photo = fs.photoDesign;
       ctx.saved(r); st.savedAny = true; st.selectionNeedsRecheck=false;
+      if (photo) savePhotoSelection(fs, photo);
       fs.previewId = null; fs.plans = null;
-      if (usesFurnitureReview(fs)) { fs.clear = []; hauni?.save?.(draftOf(fs)); }
+      if (usesFurnitureReview(fs)) fs.clear = [];
+      if (photo || usesFurnitureReview(fs)) hauni?.save?.(draftOf(fs));
       st.flowKeep = fs; st.flow = null; ctx.markWall?.(null);
       if (fs.hauni) { ctx.applied?.(); ctx.toast(`${c.layout_ko} 안을 적용했어요. 되돌리기 한 번이면 적용 전으로 돌아가요`); close(); return; } // 설계 초안은 남는다
       ctx.toast(`${c.layout_ko} 배치안을 적용했어요. 이제 장·가전을 하나씩 고칠 수 있어요`);
@@ -929,20 +932,38 @@ export function openRunEditor(mount, ctx, start = {}) {
     render(); // Persist the answer even if the following plan request fails.
     if (!kitchenQuestions(fs).length) flowRun();
   };
-  const areaRequest=(fs, photo)=>{
+  const savePhotoSelection = (fs, photo) => {
+    const changes = photo.objectChanges;
+    if (changes?.remove_skus?.length) {
+      fs.skus = photoSkus(fs, changes);
+      touch(fs, 'skus');
+    }
+    if (changes?.remove_ids?.length) {
+      const removed = new Set(changes.remove_ids);
+      fs.existing = Object.fromEntries(Object.entries(fs.existing || {}).filter(([id]) => !removed.has(id)));
+      fs.clear = (fs.clear || []).filter(id => !removed.has(id));
+      touch(fs, 'existing');
+      touch(fs, 'clear');
+    }
+    fs.photoDesign = null;
+  };
+  const areaRequest=(fs, photo, changesToken)=>{
     const action=fs.areaAction||'finishes', styling=(guidedKitchen(fs)||photo)&&action==='finishes';
     return {zone_id:fs.zone?.zone_id,action,
       ...(!styling&&fs.reference_id?{reference_id:fs.reference_id}:{}),
-      ...(styling&&fs.design_profile_id?{design_profile_id:fs.design_profile_id}:{}),
+      ...(styling&&!photo&&fs.design_profile_id?{design_profile_id:fs.design_profile_id}:{}),
       ...(styling&&fs.preserve_finishes?.length?{preserve_finishes:fs.preserve_finishes}:{}),
       ...(photo?{photo_materials:photo.materialPreferences,photo_floor_kind:photo.detailPreferences?.floor_kind}:{}),
+      ...(changesToken ? { photo_changes_token: changesToken } : {}),
       ...(Object.keys(fs.selected_finishes||{}).length?{finishes:fs.selected_finishes}:{})};
   };
-  const previewArea=async (action, photo)=>{
+  const previewArea=async (action, photo, changesToken)=>{
     const fs=st.flow;if(!fs?.areaFirst||!fs.zone||st.writing)return;
-    flowOff();fs.areaAction=action;fs.areaError=null;fs.areaBusy=true;
+    flowOff();
+    if (!photo) fs.photoDesign = null;
+    fs.areaAction=action;fs.areaError=null;fs.areaBusy=true;
     if(guidedKitchen(fs))st.hdTab='preview';
-    const token=designRegionToken(fs),seq=++fs.requestSeq,req=areaRequest(fs,photo);render();
+    const token=designRegionToken(fs),seq=++fs.requestSeq,req=areaRequest(fs,photo,changesToken);render();
     try{
       const r=await ctx.api(`/api/projects/${ctx.pid}/design/area/preview`,{method:'POST',body:JSON.stringify(req)});
       if(st.flow!==fs||closed||fs.requestSeq!==seq||designRegionToken(fs)!==token)return;
@@ -954,20 +975,37 @@ export function openRunEditor(mount, ctx, start = {}) {
   const previewPhoto = response => {
     const fs = st.flow;
     if (!fs?.areaFirst || fs.zone?.zone_id !== response.zone_id || st.writing) return false;
-    const usePlans = response.preview === 'plans' && fs.scope === 'kitchen' && planSkus(fs).length && !fs.no_appliances;
-    if (usePlans && !planReady(fs)) return false;
+    const objectChanges = response.object_changes;
+    const changesToken = response.photo_changes_token;
+    if ((objectChanges?.remove_ids?.length || objectChanges?.remove_skus?.length) && !changesToken) return false;
+    const finish = response.mode === 'finish' && !changesToken;
+    const active = finish && fs.previewId ? findPlan(fs, fs.previewId) : null;
+    const exactCandidate = active?.spec?.zone_id === fs.zone?.zone_id ? active : null;
+    const usePlans = response.preview === 'plans' && fs.scope === 'kitchen' && !fs.no_appliances
+      && (planSkus(fs, objectChanges).length || Object.keys(fs.existing || {}).length);
+    const photo = { mode: response.mode, reference: response.reference, preview: usePlans || exactCandidate ? 'plans' : 'finishes',
+      objectChanges, changesToken, keepIds: response.keep_ids || [] };
+    if (!exactCandidate && usePlans && (objectChanges?.remove_ids?.length || !planReady({ ...fs, photoDesign: photo }))) return false;
+    const previousPlans = fs.plans;
     flowOff();
     invalidateFlow(fs);
-    fs.photoDesign = null;
+    fs.photoDesign = photo;
+    fs.kitchenCheckPrompt = null;
     st.hdTab = 'preview';
-    if (usePlans) {
-      fs.photoDesign = {mode:response.mode, reference:response.reference};
+    if (exactCandidate) {
+      const spec = { ...exactCandidate.spec, photo_materials: response.reference.materialPreferences,
+        photo_floor_kind: response.reference.detailPreferences?.floor_kind, area_finishes: { ...fs.selected_finishes } };
+      delete spec.design_profile_id;
+      fs.plans = { ...previousPlans, candidates:[{ ...exactCandidate, spec }], top_count:1,
+        clear_plans:[], partial:[], work_plans:[], dining_alternatives:[], rejected:[], adjustments:[] };
+      void flowPreview(exactCandidate.id, true);
+    } else if (usePlans) {
       fs.guide_auto_create = true;
       void flowRun();
     } else {
-      void previewArea('finishes', response.reference);
+      void previewArea('finishes', response.reference, changesToken);
     }
-    return usePlans ? 'plans' : 'finishes';
+    return photo.preview;
   };
   const previewStyle=()=>{
     const fs=st.flow;
@@ -988,13 +1026,17 @@ export function openRunEditor(mount, ctx, start = {}) {
   };
   const applyArea=async()=>{
     const fs=st.flow,p=fs?.areaPreview;if(!p||fs.areaBusy||st.writing)return;
-    const token=designRegionToken(fs);fs.areaBusy=true;st.writing=true;render();
+    const request = fs.areaRequest, token = designRegionToken(fs);
+    const photo = fs.photoDesign?.preview === 'finishes' && fs.photoDesign.changesToken === request.photo_changes_token ? fs.photoDesign : null;
+    fs.areaBusy=true;st.writing=true;render();
     try{
-      const r=await ctx.api(`/api/projects/${ctx.pid}/design/area/apply`,{method:'POST',body:JSON.stringify({...fs.areaRequest,expected_fingerprint:p.fingerprint})});
+      const r=await ctx.api(`/api/projects/${ctx.pid}/design/area/apply`,{method:'POST',body:JSON.stringify({...request,expected_fingerprint:p.fingerprint})});
       if(st.flow!==fs||closed||designRegionToken(fs)!==token)return;
       if(!r.ok){flowOff();fs.areaError=(r.issues||[]).map(x=>x.label).join(' · ')||'조건이 바뀌었어요. 다시 미리 봐 주세요';return;}
-      fs.areaPreview=null;ctx.saved(r);st.savedAny=true;ctx.applied?.();ctx.toast('선택 영역의 설계를 적용했어요. 되돌리기로 복원할 수 있어요');
-      if(guidedKitchen(fs)&&fs.areaRequest.action==='finishes')st.hdTab='wish';
+      fs.areaPreview=null;ctx.saved(r);st.savedAny=true;
+      if(photo)savePhotoSelection(fs,photo);
+      ctx.applied?.();ctx.toast('선택 영역의 설계를 적용했어요. 되돌리기로 복원할 수 있어요');
+      if(guidedKitchen(fs)&&request.action==='finishes')st.hdTab='wish';
       else close();
     }catch(e){flowOff();fs.areaError=e.message||'최신 조건으로 다시 미리 봐 주세요';}
     finally{st.writing=false;fs.areaBusy=false;if(!closed)render();}
@@ -1155,7 +1197,8 @@ export function openRunEditor(mount, ctx, start = {}) {
     mount.querySelector('[data-hd-area-apply]')?.addEventListener('click',applyArea);
     mount.querySelector('[data-hd-area-cancel]')?.addEventListener('click',()=>{
       flowOff();
-      if(guidedKitchen(fs)){fs.requestSeq++;fs.areaError=null;st.hdTab='wish';}
+      if(fs.photoDesign) { invalidateFlow(fs); fs.photoDesign=null; st.hdTab='wish'; }
+      else if(guidedKitchen(fs)){fs.requestSeq++;fs.areaError=null;st.hdTab='wish';}
       else invalidateFlow(fs);
       render();
     });
@@ -1223,7 +1266,11 @@ export function openRunEditor(mount, ctx, start = {}) {
     });
     mount.querySelectorAll("[data-pf-apply]").forEach((b) => b.addEventListener("click", () => flowApply(b.dataset.pfApply)));
     mount.querySelectorAll("[data-pf-review-clear]").forEach(b=>b.addEventListener("click",()=>flowPreview(b.dataset.pfReviewClear,true)));
-    mount.querySelector("[data-pf-off]")?.addEventListener("click", () => { flowOff(); render(); });
+    mount.querySelector("[data-pf-off]")?.addEventListener("click", () => {
+      flowOff();
+      if (fs.photoDesign?.objectChanges) invalidateFlow(fs);
+      render();
+    });
     mount.querySelector("[data-pf-more]")?.addEventListener("click", () => { fs.moreOpen = !fs.moreOpen; render(); });
     mount.querySelector("[data-pf-manual]")?.addEventListener("click", () => { flowOff(); st.flowKeep = fs; st.flow = null; ctx.markWall?.(null); render(); });
     if (fs.hauni) hauniWire(fs);
@@ -1529,6 +1576,12 @@ export function openRunEditor(mount, ctx, start = {}) {
     if (st.busy||st.writing) mount.querySelectorAll("input, select, button").forEach((el) => { el.disabled = true; });
     wire();
     if (st.flow?.hauni) hauniPanes(mount, st, tab=>{
+      if (tab !== 'preview' && st.flow.photoDesign?.objectChanges) {
+        flowOff();
+        invalidateFlow(st.flow);
+        render();
+        return;
+      }
       if (tab === 'wish' && furnitureReviewActive() && (st.flow.previewId || st.flow.areaPreview || st.flow.reviewPreviewLoading)) {
         if (st.flow.reviewPreviewLoading) { ++st.flow.requestSeq; st.flow.reviewPreviewLoading = false; }
         flowOff();
@@ -1945,8 +1998,10 @@ export function openRunEditor(mount, ctx, start = {}) {
     designSummary: () => st.flow?.hauni?designSummary(st.flow,displayedDesignSkus(mount),flowH.peopleCount()):null,
     draftRev: () => st.flow?.draftRev || 0,
     regionToken:()=>st.flow?designRegionToken(st.flow):null,
-    photoContext:()=>st.flow?JSON.stringify([designRegionToken(st.flow),st.flow.draftRev,draftOf(st.flow)]):null,
+    photoContext:()=>st.flow?JSON.stringify([designRegionToken(st.flow),st.flow.draftRev,st.flow.previewId,draftOf(st.flow)]):null,
     previewPhoto,
+    photoPreviewActive: () => st.hdTab === 'preview' && !!st.flow?.photoDesign,
+    photoPreviewSource: () => st.flow?.photoDesign || null,
     selectZone:chooseZone,
     startBaseWallPick,
     openAppliances,
