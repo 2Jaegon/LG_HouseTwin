@@ -100,6 +100,34 @@ def test_table_moves_and_existing_fridge_keeps_identity_with_new_built_ins(home)
 
 
 @pytest.mark.slow
+def test_useful_rearrangement_beats_a_valid_layout_with_the_table_in_place(tmp_path):
+    table = TABLE.model_copy(update={"position": (3.0, .37, 2.45)})
+    try:
+        client, service, pid, zid = _home(tmp_path, [table, OUTSIDE], ZONE)
+        fridge = _fridge(service, pid)
+        before = copy.deepcopy(service.get_project(pid)["scene_state"])
+        locked = _plans(client, pid, zid, [DW, COOK], [(fridge, "move")], keep_objects=["table"])["candidates"]
+        unlocked = _plans(client, pid, zid, [DW, COOK], [(fridge, "move")])["candidates"]
+        assert locked and unlocked
+        top = unlocked[0]
+        assert top["assessment"]["rank_key"] < locked[0]["assessment"]["rank_key"]
+        assert all(not (c.get("furniture_changes") or {}).get("moves") for c in locked)
+        assert [x["object_id"] for x in top["furniture_changes"]["moves"]] == ["table"]
+        assert not top["furniture_changes"]["hide"]
+        assert any(not (c.get("furniture_changes") or {}).get("moves") for c in unlocked[1:])
+        preview = _preview(client, pid, top)
+        assert preview["ok"]
+        scene = preview["scene_state"]
+        assert set(scene["object_poses"]) == {"table"}
+        units = [p for p in scene["placements"] if not p.get("cab")]
+        assert Counter(p["sku"] for p in units) == Counter([FRIDGE, DW, COOK])
+        assert any(p["placement_id"] == fridge["placement_id"] for p in units)
+        assert service.get_project(pid)["scene_state"] == before
+    finally:
+        main.app.dependency_overrides.clear()
+
+
+@pytest.mark.slow
 def test_kept_table_never_moves_and_reports_why(home):
     client, service, pid, zid = home
     fridge = _fridge(service, pid)

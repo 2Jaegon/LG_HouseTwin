@@ -1607,6 +1607,7 @@ class FurnitureMoveIn(BaseModel):
     model_config = {"extra": "forbid"}
     object_id: str = Field(min_length=1, max_length=100)
     center_xz: tuple[Annotated[float, Field(allow_inf_nan=False)], Annotated[float, Field(allow_inf_nan=False)]]
+    yaw_rad: Optional[float] = Field(default=None, allow_inf_nan=False, ge=-math.tau, le=math.tau)
 
 
 class CandSpecIn(BaseModel):

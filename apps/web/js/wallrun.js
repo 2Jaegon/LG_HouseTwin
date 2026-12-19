@@ -645,14 +645,17 @@ export function openRunEditor(mount, ctx, start = {}) {
     if (usesFurnitureReview(fs)) fs.plans = null;
     render();
     const req = planRequest(fs);
-    const kitchenCheck = kitchenCheckRequest(fs, photoSkus(fs));
+    const reviewKitchenCheck = () => kitchenCheckRequest(fs, photoSkus(fs), usesFurnitureReview(fs)
+      ? flowH.existingList().target.filter(item => ['refrigerator', 'kimchi_refrigerator', 'freezer', 'dishwasher', 'cooktop'].includes(ctx.category(item.sku)))
+      : []);
+    const kitchenCheck = reviewKitchenCheck();
     let first = null;
     if (kitchenCheck) fs.kitchenCheckStarted = true;
     try {
       const body = kitchenCheck ? { ...req, kitchen_check: kitchenCheck } : req;
       const r = await requestPlans(ctx.api, ctx.pid, body, { product: sku => ({ ...flowH.product(sku), category: ctx.category(sku) }) });
       if (closed || st.flow !== fs || fs.requestSeq !== seq || !samePlanRequest(fs, req)
-          || JSON.stringify(kitchenCheckRequest(fs, photoSkus(fs))) !== JSON.stringify(kitchenCheck)) return;
+          || JSON.stringify(reviewKitchenCheck()) !== JSON.stringify(kitchenCheck)) return;
       if (kitchenCheck) {
         fs.kitchenCheckAnswers = r.kitchen_check.answers || {};
         fs.kitchenCheckPrompt = r.kitchen_check.missing;
