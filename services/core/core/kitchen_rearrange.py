@@ -7,6 +7,7 @@ from __future__ import annotations
 from .decor import DECOR, PREFIX
 from .kitchen_area import near_or_in
 from .service_furniture_review import FIXED_DECOR
+from recommender.kitchen_install import CONFIRMED
 
 # 새 자리의 연결을 확인해야 옮길 수 있는 가전. 값: (확인할 현장 항목들, 보류 까닭)
 CONNECTED = {
@@ -25,7 +26,9 @@ def hold_reason(category: str | None, placement: dict, site_checks: dict) -> str
     if placement.get("in_cab"):
         return BUILT_IN
     rule = CONNECTED.get(category or "")
-    if rule and not all((site_checks.get(key) or {}).get("state") == "ok" for key in rule[0]):
+    # 설치 판정(kitchen_install._site)과 같은 기준: 실측·현장 확인값만 확인으로 본다 (스캔 짐작은 아님)
+    if rule and not all((site_checks.get(key) or {}).get("state") == "ok"
+                        and (site_checks.get(key) or {}).get("origin") in CONFIRMED for key in rule[0]):
         return rule[1]
     return None
 
@@ -91,11 +94,9 @@ def summary(service, project, polygon, candidate, *, reused, held, keep, furnitu
 
 
 def with_moves_rank(candidate) -> None:
-    """설치·통로·조리 순서 다음, 걸음 수·미관 앞에 '옮길 기존 물건 수'를 넣는다 (비슷하면 덜 옮기는 안이 앞)."""
+    """'옮길 기존 물건 수'를 표시한다. plan_select.order_key가 설치·통로·동선·수납이 비슷한 안끼리만 덜 옮기는 안을 앞에 둔다.
+    rank_key는 바꾸지 않는다: 일부·공사안과 같은 길이로 비교되기 때문이다."""
     if candidate.get("_rearrange"):
         return
     candidate["_rearrange"] = True
     candidate["_moved"] = len((candidate.get("furniture_changes") or {}).get("moves") or [])
-    rank = (candidate.get("assessment") or {}).get("rank_key")
-    if rank:
-        candidate["assessment"] = {**candidate["assessment"], "rank_key": [*rank[:4], candidate["_moved"], *rank[4:]]}

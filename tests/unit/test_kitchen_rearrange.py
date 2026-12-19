@@ -12,13 +12,19 @@ def _cand(cid, *, status="pass", narrow=0, sequence=0, moves=0, walk=5.0):
                            "rank_key": [0, 0, narrow, sequence, walk, -100]}}
 
 
-def test_similar_plans_put_the_one_moving_fewer_things_first():
+def test_a_clearly_shorter_route_wins_even_if_it_moves_furniture():
+    # 동선(②)이 미관·이동 수보다 앞: 걸음 수 구간이 다르면 비슷한 안이 아니다
     moved, stay = _cand("a", moves=1, walk=3.0), _cand("b", moves=0, walk=6.0)
     for c in (moved, stay):
         with_moves_rank(c)
+    assert sorted([stay, moved], key=plan_select.order_key)[0]["id"] == "a"
+
+
+def test_similar_plans_put_the_one_moving_fewer_things_first():
+    moved, stay = _cand("a", moves=1, walk=5.2), _cand("b", moves=0, walk=5.6)
+    for c in (moved, stay):
+        with_moves_rank(c)
     assert sorted([moved, stay], key=plan_select.order_key)[0]["id"] == "b"
-    assert stay["assessment"]["rank_key"] == [0, 0, 0, 0, 0, 6.0, -100]
-    assert moved["assessment"]["rank_key"][4] == 1
 
 
 def test_a_move_that_opens_the_aisle_outranks_a_narrow_plan():
@@ -28,22 +34,27 @@ def test_a_move_that_opens_the_aisle_outranks_a_narrow_plan():
     assert sorted([stay, moved], key=plan_select.order_key)[0]["id"] == "a"
 
 
-def test_rank_key_is_extended_only_once():
+def test_moves_rank_leaves_the_shared_rank_key_alone():
+    # rank_key는 다른 후보(일부·공사안)와 같은 길이로 비교된다
     c = _cand("a", moves=2)
     with_moves_rank(c)
     with_moves_rank(c)
-    assert len(c["assessment"]["rank_key"]) == 7
+    assert c["_moved"] == 2 and c["assessment"]["rank_key"] == [0, 0, 0, 0, 5.0, -100]
 
 
 def test_ordinary_plans_keep_their_previous_order_key():
     c = _cand("a")
-    assert len(plan_select.order_key(c)) == len(plan_select.order_key({**c, "_rearrange": True, "_moved": 0})) - 2
+    assert len(plan_select.order_key(c)) == len(plan_select.order_key({**c, "_rearrange": True, "_moved": 0})) - 1
 
 
 def test_connected_and_built_in_appliances_wait_for_site_confirmation():
     assert BUILT_IN == hold_reason("refrigerator", {"in_cab": "cab1"}, {})
     assert "급배수" in hold_reason("dishwasher", {}, {})
-    assert hold_reason("dishwasher", {}, {"dishwasher_connections": {"state": "ok"}}) is None
+    assert hold_reason("dishwasher", {}, {"dishwasher_connections": {"state": "ok", "origin": "reported"}}) is None
+    assert hold_reason("dishwasher", {}, {"dishwasher_connections": {"state": "ok", "origin": "measured"}}) is None
+    # 스캔에서 짐작한 값은 확인이 아니다 (설치 판정 kitchen_install.CONFIRMED와 같은 기준)
+    assert hold_reason("dishwasher", {}, {"dishwasher_connections": {"state": "ok", "origin": "scan"}})
+    assert hold_reason("dishwasher", {}, {"dishwasher_connections": {"state": "ok"}})
     assert hold_reason("dishwasher", {}, {"dishwasher_connections": {"state": "unknown"}})
     assert "전원" in hold_reason("cooktop", {}, {})
     assert hold_reason("water_purifier", {}, {"sink_supply": {"state": "ok"}})

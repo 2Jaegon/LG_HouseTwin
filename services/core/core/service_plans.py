@@ -909,20 +909,35 @@ class PlanMixin:
                 island_shapes = [shape for shape in island_shapes if shape != "dining_recess"]
         check = None
         held = {}  # 이동을 허용했어도 연결·분리 확인 전이라 제자리에 두는 기존 가전 {id: 까닭}
+
+        def hold(items):
+            """주방 전체 재배치에서 옮기지 않을 기존 가전을 held에 적고, 옮겨도 되는 것만 돌려준다."""
+            if not furniture_review or photo_mode:
+                return items
+            from .kitchen_rearrange import hold_reason
+            site = ((p0["scene_state"].get("kitchen") or {}).get("planning_site") or {}).get("site_checks") or {}
+            for p in items:
+                why = hold_reason(self._cat(p["sku"]), p, site)
+                if why:
+                    held[p["placement_id"]] = why
+            return [p for p in items if p["placement_id"] not in held]
+
         if selected and kitchen_confirmation is not None:
             check, live_move = kitchen_check(pid, selected, room, p0["scene_state"], kitchen_confirmation, self._cat, clear)
             if check["missing"]:
                 return {"kitchen_check": check}
-            if furniture_review and not photo_mode:
-                from .kitchen_rearrange import hold_reason
-                site = ((p0["scene_state"].get("kitchen") or {}).get("planning_site") or {}).get("site_checks") or {}
-                for p in live_move:
-                    why = hold_reason(self._cat(p["sku"]), p, site)
-                    if why:
-                        held[p["placement_id"]] = why
-                live_move = [p for p in live_move if p["placement_id"] not in held]
+            live_move = hold(live_move)
             skus = [*kitchen_confirmation["new_skus"], *(p["sku"] for p in live_move)]
             reuse_ids = [p["placement_id"] for p in live_move]
+        elif reuse_ids:
+            # 확인 질문 없이 reuse_ids를 바로 받은 경우도 같은 보류 규칙. 보류한 기존 가전은 제자리에 두고 새로 한 대 더 넣지 않는다
+            placed = {p["placement_id"]: p for p in p0["scene_state"].get("placements") or []}
+            hold([placed[i] for i in reuse_ids if i in placed])
+            skus = list(skus)
+            for i in held:
+                if placed[i]["sku"] in skus:
+                    skus.remove(placed[i]["sku"])
+            reuse_ids = [i for i in reuse_ids if i not in held]
         if furniture_review and reuse_ids is None:
             reuse_ids = []  # 현재 자리에 있는 동일 SKU도 이동에 동의한 경우에만 사용한다.
         photo = None

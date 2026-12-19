@@ -76,9 +76,9 @@ def order_key(c: dict, priority: str | None = None, settled: bool = False) -> tu
     groups = _room(c) + _flow(c) if priority == "storage" else _flow(c) + _room(c)
     aesthetics = ((c.get("assessment") or {}).get("aesthetics") or {}).get("score") or 0
     # 냉장고와 김치냉장고는 붙여 두는 쪽을 먼저 본다 (강제는 아님): 보관 구역을 나눈 안은 같은 조건에서 뒤
-    # 주방 전체 재배치: 설치·통로·조리 순서가 같으면 기존 물건을 덜 옮기는 안이 앞 (kitchen_rearrange.with_moves_rank)
-    moved = ((_movement(c).get("sequence_penalty") or 0), c.get("_moved", 0)) if c.get("_rearrange") else ()
-    return (*_passage(c), _utility(c) if settled else 0, *moved, -c.get("_photo_similarity", 0), *groups,
+    # 주방 전체 재배치: 설치·통로·동선(걸음 수 구간)·수납이 비슷하면 기존 물건을 덜 옮기는 안이 앞 (kitchen_rearrange.with_moves_rank)
+    moved = (c.get("_moved", 0),) if c.get("_rearrange") else ()
+    return (*_passage(c), _utility(c) if settled else 0, -c.get("_photo_similarity", 0), *groups, *moved,
             bool((c.get("spec") or {}).get("storage_split")),
             round(_walk(c), 2), -aesthetics, c["id"])
 
