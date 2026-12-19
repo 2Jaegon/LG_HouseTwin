@@ -527,7 +527,8 @@ def test_guided_review_only_suggests_hiding_a_proven_placed_obstacle(kitchen):
                      size_m=[2.1, .74, .8], snap=False)
     original = copy.deepcopy(service.get_project(pid)["scene_state"])
     table = next(p for p in original["placements"] if p["sku"] == "decor:table")
-    zid = zone(client, pid, [[0, 0], [6, 0], [6, 2.25], [0, 2.25]])
+    # 2.1 m 식탁을 90° 돌려도(깊이 2.1 m + 여유) 들어가지 않는 깊이: 치우는 것만 검증되는 장면
+    zid = zone(client, pid, [[0, 0], [6, 0], [6, 2.2], [0, 2.2]])
     options = {"scope": "kitchen", "zone_id": zid, "walls": ["w1"], "skus": [FRIDGE, DW, COOK],
                "furniture_review": True}
     result = request(client, pid, **options)

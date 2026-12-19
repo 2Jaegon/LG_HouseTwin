@@ -1607,6 +1607,7 @@ class FurnitureMoveIn(BaseModel):
     model_config = {"extra": "forbid"}
     object_id: str = Field(min_length=1, max_length=100)
     center_xz: tuple[Annotated[float, Field(allow_inf_nan=False)], Annotated[float, Field(allow_inf_nan=False)]]
+    yaw_rad: Optional[Annotated[float, Field(allow_inf_nan=False, ge=-7, le=7)]] = None  # 90°씩 돌린 방향 (없으면 원래 방향)
 
 
 class CandSpecIn(BaseModel):
