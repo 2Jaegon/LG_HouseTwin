@@ -47,7 +47,7 @@ test("창·문 모드에서는 벽에 색을 입히지 않는다 (벽 고치기�
 
 test("든 창·문은 마우스가 가리키는 벽 자리를 따라오고, 누르면 그 자리에 들어간다", () => {
   assert.match(src, /onSurface: \(\) => \(wallMove\?\.arm \? "wall" :/);
-  assert.match(src, /hangPoint: \(o, d, p\) => \{ if \(wallMove\?\.arm\) \{ opGhost\(o, d\); return p; \}/);
+  assert.match(src, /hangPoint: \(o, d, p, free\) => \{ if \(wallMove\?\.arm\) \{ opGhost\(o, d\); return p; \}/);
   assert.match(src, /newOpeningAt\(/);
   assert.match(src, /placeOpening\(w, wallMove\.ghost\?\.wall === id \? wallMove\.ghost\.off : null\)/);
   assert.match(src, /\.\.\.\(off != null \? \{ offset_m: off \} : \{\}\)/);
