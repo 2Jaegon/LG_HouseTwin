@@ -614,6 +614,7 @@ dialog[open] { animation: dlg-in .18s var(--ease); }
 .auth-switch { text-align: center; margin: 16px 0 0; font-size: var(--t-sm); color: var(--graphite); }
 .auth-switch.sub { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line-soft); font-size: var(--t-xs); }
 .auth-switch a { color: var(--ink); font-weight: 600; }
+.auth-switch a + a { margin-left: 10px; }
 @media (max-width: 720px) {
   dialog.auth { width: min(440px, calc(100vw - 24px)); }
   .auth-grid { grid-template-columns: minmax(0, 1fr); }
@@ -1113,6 +1114,7 @@ body[data-route="s"] .top .acct:not(.on), body[data-route="s"] .top .install-wra
 .ho-check input { width: auto; flex: none; margin: 0; }
 .ho-roles > li.ho-role { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; }
 .ho-role .ho-btns { margin-top: 0; }
+.ho-role .ho-line { flex: 1 1 160px; justify-content: flex-start; }
 .ho-role form input { width: 150px; min-height: 36px; text-transform: uppercase; }
 .ho-role form input::placeholder { text-transform: none; }
 /* 설계·기사 계정의 받은 집 */
