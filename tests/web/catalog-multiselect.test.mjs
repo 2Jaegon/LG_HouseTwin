@@ -39,7 +39,7 @@ test('카탈로그 모델 회전은 기존 다중 선택을 회전시키지 않�
 const placed=(id,x,z,w=.1,d=.1)=>({placement_id:id,sku:'decor:basecab',center_xz:[x,z],size_m:[w,.5,d],yaw_rad:Math.PI/2,base_m:0});
 function collisionEnv(){
   const placements=[placed('moving',0,0),placed('cross',1.6,.4),placed('end',0,1.9)],byId=new Map(placements.map(p=>[p.placement_id,p]));
-  return {project:{scene_state:{placements}},room:{floor:[[-2,-2],[5,-2],[5,5],[-2,5]],walls:[],objects:[],openings:[]},selTemp:()=>({ids:['moving'],objects:[]}),selBodies:()=>[body(placements[0])],selMembers:()=>['moving'],decorList:[],bodiesFrom,floorsFrom,tucks,moveBlocked,plOf:id=>byId.get(id),selObjOf:()=>null,selLabel:id=>id};
+  return {project:{scene_state:{placements}},room:{floor:[[-2,-2],[5,-2],[5,5],[-2,5]],walls:[],objects:[],openings:[]},selTemp:()=>({ids:['moving'],objects:[]}),passOpenings:()=>[],selBodies:()=>[body(placements[0])],selMembers:()=>['moving'],decorList:[],bodiesFrom,floorsFrom,tucks,moveBlocked,plOf:id=>byId.get(id),selObjOf:()=>null,selLabel:id=>id};
 }
 test('그룹 가장자리 이동은 원점에서 보이지 않는 현재 이동 구간의 장애물도 검사한다',()=>{
   const env=collisionEnv(),check=actual('selMoveCheck',env);

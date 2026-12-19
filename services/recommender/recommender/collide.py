@@ -5,7 +5,7 @@
 
 상자(body) = {id, xz: [x, y], yaw, w, d, y0, y1}. 평면에서는 돌린 직사각형, 높이는 y0~y1.
 폭 축 u = (sin yaw, -cos yaw), 깊이 축 v = (cos yaw, sin yaw) — snap.js와 같다.
-- 맞닿음(겹친 깊이 ≤ EPS_M)은 겹침이 아니다. 높이가 겹치지 않으면(상부장 ↔ 하부장) 평면에서 겹쳐도 괜찮다.
+- 맞닿음(겹친 깊이 ≤ CONTACT_M)은 겹침이 아니다. 높이가 겹치지 않으면(상부장 ↔ 하부장) 평면에서 겹쳐도 괜찮다.
 - 처음부터 겹쳐 있던 것(예전에 저장된 자리)은 빼낼 수는 있고 더 깊이 넣을 수는 없다.
 - 막히면 그 자리에서 맞닿은 면을 따라 남은 만큼 미끄러진다 (한 번).
 - 문·트인 곳은 벽이 아니다 (그 위 윗벽만 막는다). 벽 너머로 넘기는 것(moveThrough)은 화면에만 있다: 서버는 도착 자리만 본다.
@@ -14,9 +14,11 @@ from __future__ import annotations
 
 import math
 
-EPS_M = 1e-6       # 이 깊이까지는 맞닿음으로 본다 (부동소수 오차)
+EPS_M = 1e-6       # 부동소수 오차
+CONTACT_M = 2e-4   # 옮길 때 이 깊이까지는 막지 않는다 (저장할 때 0.1 mm로 반올림한 자리끼리 걸리지 않게. 판정은 recommender.pose가 그대로 엄격하게 본다)
 JOIN_M = 0.005     # 바닥 테두리: 이만큼 어긋난 벽 끝은 이어진 것으로 본다 (옮긴 벽은 mm 반올림이라 1 mm 안쪽으로 어긋난다)
 GAP_M = 1e-5       # 막혀 멈출 때는 이만큼 덜 가서 선다 (판정 recommender.pose.overlaps가 맞닿음으로 보게)
+WALL_SLACK_M = 0.002  # 집에 원래 있던 가구가 벽에 이만큼 걸치는 것은 막지 않는다 (도면·스캔 자리의 mm 반올림)
 STEP_M = 0.01      # 경로를 이 간격으로 본다 (가장 얇은 벽·장보다 훨씬 작다)
 MAX_STEPS = 4000
 BISECT = 40
@@ -94,6 +96,11 @@ def _walls(wl: dict, openings) -> list[dict]:
         u = u1
     piece(u, L, 0.0)
     return out
+
+
+def thin_walls(obstacles: list[dict], m: float = WALL_SLACK_M) -> list[dict]:
+    """집에 원래 있던 가구를 옮길 때: 벽 상자를 사방 m만큼 얇게 본다 (칸에 꼭 맞는 붙박이장이 mm 반올림만으로 옆벽에 걸리지 않게)."""
+    return [{**o, "w": max(0.0, o["w"] - 2 * m), "d": max(0.0, o["d"] - 2 * m)} if o.get("key") else o for o in obstacles]
 
 
 def _object(o: dict) -> dict:
@@ -178,16 +185,17 @@ def _near(movers, delta, obstacles):
     return out
 
 
-def _first_hit(movers, base, obstacles, dx, dy, tol=EPS_M):
+def _first_hit(movers, base, obstacles, dx, dy, stop=False, slack=0.0):
     for m in movers:
         for o in obstacles:
             pen, _ = penetration(_at(m, dx, dy), o)
-            if pen > base[(m["id"], o.get("key") or o["id"])] + tol:
+            was = base[(m["id"], o.get("key") or o["id"])]
+            if pen > (was - GAP_M if stop else max(was + EPS_M, slack)):  # 겹친 만큼 더해 주면 조금씩 밀어 파고든다
                 return m, o
     return None
 
 
-def _run(movers, delta, obstacles, base):
+def _run(movers, delta, obstacles, base, slack=0.0):
     """경로를 따라 처음 막히는 자리까지. (갈 수 있는 이동, 막은 것 (mover, obstacle) 또는 None)"""
     L = math.hypot(*delta)
     if L < 1e-9:
@@ -196,12 +204,12 @@ def _run(movers, delta, obstacles, base):
     lo = 0.0
     for i in range(1, n + 1):
         t = i / n
-        hit = _first_hit(movers, base, obstacles, delta[0] * t, delta[1] * t)
+        hit = _first_hit(movers, base, obstacles, delta[0] * t, delta[1] * t, slack=slack)
         if hit:
             hi = t
             for _ in range(BISECT):
                 mid = (lo + hi) / 2
-                h2 = _first_hit(movers, base, obstacles, delta[0] * mid, delta[1] * mid, -GAP_M)
+                h2 = _first_hit(movers, base, obstacles, delta[0] * mid, delta[1] * mid, stop=True)
                 if h2:
                     hi, hit = mid, h2
                 else:
@@ -216,7 +224,7 @@ def fits(movers: list[dict], delta, obstacles: list[dict]) -> bool:
     for m in movers:
         moved = _at(m, float(delta[0]), float(delta[1]))
         for o in obstacles:
-            if penetration(moved, o)[0] > max(0.0, penetration(m, o)[0]) + EPS_M:
+            if penetration(moved, o)[0] > max(penetration(m, o)[0] + EPS_M, CONTACT_M):
                 return False
     return True
 
@@ -247,6 +255,9 @@ def _obstacle_sweep(movers: list[dict], delta, obstacles: list[dict]) -> dict:
             moved = [_at(mm, dx, dy) for mm in movers]
             (sx, sy), _ = _run(moved, (tx, ty), obs, base)
             dx, dy = dx + sx, dy + sy
+    # 반올림만큼 빠듯한 틈 어귀에서 선 것이면 CONTACT_M까지 봐주고 끝까지 간다. 옆 장에 밀어 붙인 것(목표 코앞에서 선 것)은 닿기 전에 선 그대로
+    if math.hypot(delta[0] - dx, delta[1] - dy) > 1e-3 and not _run(movers, delta, obs, base, CONTACT_M)[1]:
+        return {"delta": [_r(delta[0]), _r(delta[1])], "hit": None, "by": None, "normal": None}
     return {"delta": [_r(dx), _r(dy)], "hit": o["id"], "by": m["id"], "normal": [_r(n[0]), _r(n[1])] if n else None}
 
 
