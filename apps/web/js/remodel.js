@@ -9,7 +9,7 @@ import { makeViewer, modelReady, setProductSurfaces } from "./viewer.js";
 import { startEditorViewer, planFallbackHtml } from "./viewerstart.js";
 import { setCabinetKinds } from "./cabinet3d.js";
 import { addonPanelHtml } from "./cabaddons.js";
-import { doorPanelHtml, toggleDoorsNow, wireDoorPanel } from "./doorpanel.js";
+import { doorPanelHtml, tapDoors, toggleDoorsNow, wireDoorPanel } from "./doorpanel.js";
 import { doorSupport } from "./rigs/parts.js";
 import { CAB_PREFIX, cabKindOf, cabinetCandidates, cabinetBadgeReview, cabinetCheckLabel, cabPanelHtml, doorReport, islandPassage, kitchenLibHtml, wireCabPanel } from "./kitchen.js";
 import { capturePanelState, restorePanelState } from "./panelstate.js";
@@ -583,7 +583,7 @@ export async function customer(pid) {
     b.setAttribute("aria-pressed", walking);
     const top = document.getElementById("viewTop"); top.classList.toggle("on", !walking); top.setAttribute("aria-pressed", !walking);
     setHint();
-    if (walking) document.getElementById("hint").textContent = "둘러보기: 마우스로 둘러보고 W A S D로 걸어요 · Esc를 누르면 아래에서 갈 곳을 고를 수 있어요";
+    if (walking) document.getElementById("hint").textContent = "둘러보기: 마우스로 둘러보고 W A S D로 걸어요 · 문·가전은 누르면 열려요 · Esc를 누르면 아래에서 갈 곳을 고를 수 있어요";
   };
   // 작은 도면을 누르면 그 자리로 걸어간다
   minimap.addEventListener("pointerdown", (e) => {
@@ -643,6 +643,8 @@ export async function customer(pid) {
       updateCatalog(pose);
     },
     onPreviewCancel:pose=>updateCatalog(pose),
+    // 걸어 보기에서 가전을 누르면 문·서랍을 여닫는다 (저장하지 않고, 나오면 되돌린다)
+    onWalkTap: (id, part) => { const r = tapDoors(viewer, id, part, prodOf(plOf(id)?.sku)?.category); if (r.message) toast(r.message); return r.used; },
     onWalkStop: () => setTouring(false), // 직접 걷거나 화면을 누르면 이어 보기를 멈춘다
     canDrag: (id) => !curtainArm && !lightArm && !lightRealState && !laundryRealState && !runEd && !kitReal && mode === "move" && !armed && !armedRouter && !armedStart && (id === selPl || plOf(id)?.in_cab === selPl) && !isLocked(id) && !hungId(id),
     // 고른 물건만 누른 채 끌면 잡힌다 (IKEA·Planner 5D처럼 먼저 눌러 고르고 옮긴다). 안 고른 물건 위에서 끌면 화면이 돈다

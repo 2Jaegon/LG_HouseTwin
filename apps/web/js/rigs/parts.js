@@ -11,6 +11,12 @@ export function doorSupport(category, hasRig) {
   return DOOR_CATEGORIES.has(category) ? "pending" : "none";
 }
 
+/** 누른 메시가 속한 문·서랍: 위로 올라가며 처음 만나는 부위 id. 몸통이거나 문 자료가 없으면 null */
+export function partOf(object, parts) {
+  for (let n = object; n; n = n.parent) if (parts?.some((p) => p.id === n.name)) return n.name;
+  return null;
+}
+
 const FIXED = {
   door_main: "문", door_left: "왼쪽 문", door_right: "오른쪽 문",
   door_upper_left: "왼쪽 위 문", door_upper_right: "오른쪽 위 문", door_lower_left: "왼쪽 아래 문", door_lower_right: "오른쪽 아래 문",
