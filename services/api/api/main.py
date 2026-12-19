@@ -586,6 +586,7 @@ class ObjectPoseIn(BaseModel):
     center_xz: list[float] = Field(..., min_length=2, max_length=2)
     yaw_rad: float = 0.0
     size_m: list[float] | None = Field(None, min_length=3, max_length=3, description="[폭, 높이, 깊이] m. 없으면 전에 바꾼 크기 그대로")
+    check: Literal["path", "end"] = Field("path", description="path 경로 전체 검사, end 도착 자리만 (화면이 이미 경로를 본 경우)")
 
 
 class HiddenManyIn(BaseModel):
@@ -716,7 +717,10 @@ def get_room(pid: str, s: Service = S):
     got = s.get_room(pid)
     room = {**got.model_dump(), "outline": s.wall_outline(pid, got)}  # 웹 벽 옮기기 범위가 서버와 같은 테두리에서 멈추게
     # 붙박이장 앞면은 문·트인 곳이 아니다: 웹은 이 목록으로 벽 고치기·문 달기·걸어 보기를 하니 뺀다 (3D 벽 구멍은 glb에 그대로)
+    # 가구가 드나드는 구멍이라는 것은 화면 충돌 계산도 알아야 한다 (빼기만 하면 막힌 벽이 돼 꺼낸 장이 다시 안 들어간다)
+    room["closet_fronts"] = [o for o in room["openings"] if o.get("closet")]
     room["openings"] = [o for o in room["openings"] if not o.get("closet")]
+    room["object_homes"] = s.object_homes(pid)
     return room
 
 
@@ -2371,7 +2375,7 @@ def hide_objects(pid: str, body: HiddenManyIn, s: Service = S):
 
 @app.put("/api/projects/{pid}/objects/{oid}/pose")
 def move_object(pid: str, oid: str, body: ObjectPoseIn, s: Service = S):
-    return s.move_object(pid, oid, body.center_xz, body.yaw_rad, body.size_m)
+    return s.move_object(pid, oid, body.center_xz, body.yaw_rad, body.size_m, body.check)
 
 
 @app.delete("/api/projects/{pid}/objects/{oid}/pose")

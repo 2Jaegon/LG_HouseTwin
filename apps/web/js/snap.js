@@ -3,9 +3,38 @@
 //  - 벽: 벽 가까이 오면 어떻게 돌려 두었든 정면을 방 안으로 돌리고 등을 벽에 붙인다 (가전은 뒤 여유 backOff만큼 띄운다)
 //    다른 방향은 붙인 뒤 회전으로 바꾼다 (12-15 지예: 예전에는 직접 돌린 방향을 지켜 옆면이 붙기도 했다)
 //  - 옆: 나란히 선 가전·장·옆 벽에 가까이 가면 옆면을 맞댄다. 가전이 요구하는 옆 여유(side)는 남긴다
+//  - 벽에 붙은 자리가 옆의 것과 겹치면 가장 가까운 들어갈 자리로 비켜 준다 (장 사이·벽 사이 빈자리에 넣기, 지예 12-19)
 //  - 방 가운데: 옆 가구와 방향이 비슷하면 방향과 등 선(안 되면 앞 선)을 맞춘다
+import { CONTACT_M } from "./collide.js";
 export const SNAP_WALL_M = 0.2, SNAP_SIDE_M = 0.12, SNAP_YAW = (20 * Math.PI) / 180;
 const SQUARE = (5 * Math.PI) / 180;
+const GAP_REACH_M = 0.3; // 빈자리에서 이만큼 비뚤게 대도 그 자리로 넣는다
+// 제자리: 붙박이장은 멀리서도, 소파·의자는 바짝 왔을 때만 (조금만 옮기려는 것을 도로 끌어가지 않게)
+export const HOME_SNAP_M = 0.5, HOME_NEAR_M = 0.12;
+
+/** 꺼낸 가구를 처음 자리 근처로 끌면 그 자리·방향 {xz, yaw, home}. far = 끄는 동안 기억해 두는 것(가장 멀리 간 거리).
+ *  꺼내는 동안에는 붙잡지 않게, 멀리 갔던 거리의 절반 안으로 돌아와야 들어간다 */
+export function homeSnap(home, xz, far, reach = HOME_SNAP_M) {
+  const d = Math.hypot(xz[0] - home.xz[0], xz[1] - home.xz[1]);
+  far.m = Math.max(far.m || 0, d);
+  return far.m > 0.01 && d <= Math.min(reach, far.m / 2) ? { xz: [...home.xz], yaw: home.yaw, home: true } : null;
+}
+
+/** 등을 댈 수 있는 벽 토막 [{start, end, t}]. 가구가 드나드는 구멍(붙박이장 앞)은 뺀다 */
+export function wallPieces(walls, holes = []) {
+  return walls.flatMap((w) => {
+    const L = Math.hypot(w.end[0] - w.start[0], w.end[1] - w.start[1]), out = [];
+    const at = (u) => [w.start[0] + ((w.end[0] - w.start[0]) * u) / L, w.start[1] + ((w.end[1] - w.start[1]) * u) / L];
+    const add = (a, b) => { if (b - a > 1e-6) out.push({ start: at(a), end: at(b), t: w.thickness_m || 0.1 }); };
+    let u = 0;
+    for (const h of holes.filter((o) => o.wall_id === w.wall_id).sort((a, b) => a.offset_m - b.offset_m)) {
+      add(u, Math.min(L, h.offset_m));
+      u = Math.max(u, h.offset_m + h.width_m);
+    }
+    add(u, L);
+    return out;
+  });
+}
 
 // 방향을 정하기 전 스냅은 큰 쪽을 확보하고, 실제 좌우 판정은 서버가 제품 방향으로 검사한다.
 export function lateralPadding(gaps = {}) {
@@ -20,7 +49,8 @@ const corners = (c, ux, hw, hd) => {
   return [[-hw, -hd], [hw, -hd], [hw, hd], [-hw, hd]].map(([a, b]) => [c[0] + ux[0] * a + vx[0] * b, c[1] + ux[1] * a + vx[1] * b]);
 };
 
-/** item {xz, yaw, w, d, side, backOff, reach(벽에 끌려가는 거리, 없으면 SNAP_WALL_M)} · walls [{start, end, t}] · others [{xz, yaw, w, d, side}] · center = 방 가운데 */
+/** item {xz, yaw, w, d, side, backOff, reach(벽에 끌려가는 거리, 없으면 SNAP_WALL_M)} · walls [{start, end, t}] · others [{xz, yaw, w, d, side}] · center = 벽의 어느 쪽에 붙일지 정하는 점
+ *  item.solids [{xz, yaw, w, d}] = 옆면을 맞대지는 않지만 겹치면 비켜야 하는 것 (스캔·도면 가구) */
 export function snapPose(item, walls = [], others = [], center = [0, 0]) {
   let [x, y] = item.xz, yaw = item.yaw;
   const { w, d } = item, side = item.side || 0, backOff = item.backOff || 0;
@@ -86,5 +116,23 @@ export function snapPose(item, walls = [], others = [], center = [0, 0]) {
     if (Math.abs(s) <= SNAP_SIDE_M && (shift === null || Math.abs(s) < Math.abs(shift))) shift = s;
   }
   if (shift !== null) { x += u[0] * shift; y += u[1] * shift; sideHit = true; }
+
+  // 4) 벽에 붙은 자리가 옆의 것과 겹치면 가까운 빈자리로. 옆 여유를 남길 수 있으면 남기고, 안 되면 딱 맞게라도
+  if (wall) {
+    const all = [...boxes, ...(item.solids || []).map((o) => ({ pts: corners(o.xz, axes(o.yaw).u, o.w / 2, o.d / 2), need: 0 }))];
+    for (const k of [1, 0]) {
+      const taken = [], hard = [];
+      for (const b of all) {
+        const lu = b.pts.map((p) => (p[0] - x) * u[0] + (p[1] - y) * u[1]), lv = b.pts.map((p) => (p[0] - x) * v[0] + (p[1] - y) * v[1]);
+        if (Math.max(...lv) < -d / 2 + 0.01 || Math.min(...lv) > d / 2 - 0.01) continue;
+        const lo = Math.min(...lu) - w / 2, hi = Math.max(...lu) + w / 2;
+        hard.push([lo, hi]); taken.push([lo - b.need * k, hi + b.need * k]);
+      }
+      const inside = (s, list) => list.some(([a, b]) => s > a + CONTACT_M && s < b - CONTACT_M);
+      if (!inside(0, hard)) break; // 겹치지 않는다
+      const s = taken.flat().filter((q) => Math.abs(q) <= GAP_REACH_M && !inside(q, taken)).sort((a, b) => Math.abs(a) - Math.abs(b))[0];
+      if (s !== undefined) { x += u[0] * s; y += u[1] * s; sideHit = true; break; }
+    }
+  }
   return { xz: [x, y], yaw, wall, side: sideHit };
 }

@@ -129,6 +129,28 @@ def wall_rect(w: Wall) -> list[g.Pt]:
     return rect(((x0 + x1) / 2, (y0 + y1) / 2), math.atan2(y1 - y0, x1 - x0), L, _thick(w))
 
 
+def wall_obstacles(w: Wall, openings=()) -> list[tuple[list[g.Pt], float]]:
+    """벽이 막는 [바닥 사각형, 밑면 높이]. 붙박이장 앞면 구멍은 가구 자리라 비우고 그 위 윗벽만 남긴다 (문·창은 전처럼 벽으로 본다)."""
+    holes = sorted((o for o in openings if o.closet and o.wall_id == w.wall_id), key=lambda o: o.offset_m)
+    if not holes:
+        return [(wall_rect(w), 0.0)]
+    (x0, y0), (x1, y1) = w.start, w.end
+    L, yaw, out, u = math.hypot(x1 - x0, y1 - y0) or 1e-9, math.atan2(y1 - y0, x1 - x0), [], 0.0
+
+    def piece(a: float, b: float, lo: float) -> None:
+        if b - a > EPS:
+            m = (a + b) / 2 / L
+            out.append((rect((x0 + (x1 - x0) * m, y0 + (y1 - y0) * m), yaw, b - a, _thick(w)), lo))
+    for o in holes:
+        a, b = max(u, o.offset_m), min(L, o.offset_m + o.width_m)
+        if b - a > EPS:
+            piece(u, a, 0.0)
+            piece(a, b, o.sill_m + o.height_m)
+            u = b
+    piece(u, L, 0.0)
+    return out
+
+
 def room_center(room: Room) -> g.Pt:
     if room.floor:
         return g.centroid(room.floor)
@@ -484,8 +506,8 @@ def check_pose(room: Room, product: Product, pose: Pose, cfg: FitConfig | None =
     others = [o for o in others if (o.get("placement_id") or o.get("sku")) not in hidden]
     INF = float("inf")
     # (종류, id, 바닥 사각형, 밑면 높이, 윗면 높이)
-    obstacles: list[tuple[str, str, list[g.Pt], float, float]] = [("wall", w.wall_id, wall_rect(w), 0.0, INF) for w in room.walls
-                                                                   if w.wall_id not in hidden]
+    obstacles: list[tuple[str, str, list[g.Pt], float, float]] = [("wall", w.wall_id, poly, lo, INF) for w in room.walls
+                                                                   if w.wall_id not in hidden for poly, lo in wall_obstacles(w, room.openings)]
     obstacles += [("object", o.object_id, rect((o.position[0], o.position[2]), o.yaw_rad, o.bbox_m.w, o.bbox_m.d),
                    o.position[1] - o.bbox_m.h / 2, o.position[1] + o.bbox_m.h / 2)
                   for o in room.objects if o.object_id not in hidden]

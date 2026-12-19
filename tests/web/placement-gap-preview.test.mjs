@@ -83,7 +83,7 @@ test('카탈로그 미리보기에서 옆에 붙일 때 두 모델 중 더 큰 �
   const {snapPose} = await import('../../apps/web/js/snap.js');
   const state = {sku:fridge, size_m:[.914,1.86,.709]};
   const other = {sku:'decor:basecab', center_xz:[0,0], size_m:[.6,.9,.709], yaw_rad:Math.PI/2};
-  const env = {catalogDraft:{state:()=>state},standingWalls:()=>[],project:{scene_state:{placements:[other]}},
+  const env = {catalogDraft:{state:()=>state},snapWalls:()=>[],snapSolids:()=>[],project:{scene_state:{placements:[other]}},
     snapPose,snapReach:()=>null,snappable:()=>true,SNAP_WALL_M:.2,prodOf:sku=>catalog.find(p=>p.sku===sku),
     sideNeed:sku=>(env.prodOf(sku)?.clearance_mm?.side || 0)/1000, placeClear:sku=>env.prodOf(sku)?.clearance_mm};
   const start=source.indexOf('  const snapCatalog ='), end=source.indexOf('\n  };', start);
@@ -95,7 +95,7 @@ test('카탈로그 미리보기에서 옆에 붙일 때 두 모델 중 더 큰 �
   }
   state.sku=second;
   env.project.scene_state.placements=[];
-  env.standingWalls=()=>[{start:[-2,0],end:[2,0],thickness_m:.1}];
+  env.snapWalls=()=>[{start:[-2,0],end:[2,0],t:.1}];
   const atWall=snap([0,.05+state.size_m[2]/2+.01],Math.PI/2);
   assert.ok(Math.abs((atWall.xz[1]-.05-state.size_m[2]/2)*1000-50)<1e-6);
 });

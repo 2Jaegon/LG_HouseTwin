@@ -8,10 +8,12 @@ import { passable } from "./walk.js";
 import { roomOutline } from "./symbols.js";
 
 export const EPS_M = 1e-6, STEP_M = 0.01;
+export const CONTACT_M = 2e-4; // 옮길 때 이 깊이까지는 막지 않는다 (저장할 때 0.1 mm로 반올림한 자리. collide.py와 같은 값)
 const JOIN_M = 0.005; // 바닥 테두리: 이만큼 어긋난 벽 끝은 이어진 것으로 본다 (옮긴 벽은 mm 반올림이라 1 mm 안쪽으로 어긋난다)
 /** 식탁과 의자는 서로 막지 않는다: 의자는 식탁 밑으로, 식탁은 밑에 넣은 의자 위로 (서버 recommender/collide.tucks와 같다) */
 export const tucks = (a, b) => (a === "table" && b === "chair") || (a === "chair" && b === "table");
 const GAP_M = 1e-5; // 막혀 멈출 때는 이만큼 덜 가서 선다 (판정 pose.overlaps가 맞닿음으로 보게)
+const WALL_SLACK_M = 0.002; // 집에 원래 있던 가구가 벽에 이만큼 걸치는 것은 막지 않는다 (도면·스캔 자리의 mm 반올림)
 const MAX_STEPS = 4000, BISECT = 40, WALL_H_M = 100;
 
 const axes = (yaw) => [[Math.sin(yaw), -Math.cos(yaw)], [Math.cos(yaw), Math.sin(yaw)]];
@@ -80,6 +82,9 @@ export function bodiesFrom(placements, walls, objects, movers, { flat = [], hidd
   return out;
 }
 
+/** 집에 원래 있던 가구를 옮길 때: 벽 상자를 사방 m만큼 얇게 본다 (칸에 꼭 맞는 붙박이장이 mm 반올림만으로 옆벽에 걸리지 않게) */
+export const thinWalls = (obstacles, m = WALL_SLACK_M) => obstacles.map((o) => (o.key ? { ...o, w: Math.max(0, o.w - 2 * m), d: Math.max(0, o.d - 2 * m) } : o));
+
 /** a가 b에 들어간 깊이와 b → a 방향. 음수면 떨어져 있다. 높이가 안 겹치면 [-1, null] */
 export function penetration(a, b) {
   if (Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0) <= EPS_M) return [-1, null];
@@ -109,10 +114,11 @@ function near(movers, delta, obstacles) {
   return out;
 }
 
-function firstHit(movers, base, obstacles, dx, dy, tol = EPS_M) {
+function firstHit(movers, base, obstacles, dx, dy, stop = false) {
   for (const m of movers) for (const o of obstacles) {
     const [pen] = penetration(at(m, dx, dy), o);
-    if (pen > base.get(m.id + "\u0000" + (o.key || o.id)) + tol) return [m, o];
+    const was = base.get(m.id + "\u0000" + (o.key || o.id));
+    if (pen > (stop ? was - GAP_M : Math.max(was + EPS_M, CONTACT_M))) return [m, o]; // 겹친 만큼 더해 주면 조금씩 밀어 파고든다
   }
   return null;
 }
@@ -128,7 +134,7 @@ function run(movers, delta, obstacles, base) {
     if (hit) {
       let hi = t;
       for (let k = 0; k < BISECT; k++) {
-        const mid = (lo + hi) / 2, h2 = firstHit(movers, base, obstacles, delta[0] * mid, delta[1] * mid, -GAP_M);
+        const mid = (lo + hi) / 2, h2 = firstHit(movers, base, obstacles, delta[0] * mid, delta[1] * mid, true);
         if (h2) { hi = mid; hit = h2; } else lo = mid;
       }
       return [[delta[0] * lo, delta[1] * lo], hit];
@@ -299,7 +305,7 @@ export function moveThrough(movers, delta, want, obstacles, lines, { search = tr
   if (far <= PASS_WALL_M || !beyond(want)) return r;
   const free = (d) => fitsFloor(movers,d,floors) && !floorSweep(movers,d,floors) && gap(d) < far && beyond(d) && movers.every((m) => {
     const b = at(m, d[0], d[1]);
-    return indoors(b.xz, lines) && obstacles.every((o) => penetration(b, o)[0] <= EPS_M);
+    return indoors(b.xz, lines) && obstacles.every((o) => penetration(b, o)[0] <= CONTACT_M);
   });
   let spot = free(delta) ? delta : null;
   const reach = far + Math.max(...movers.map((m) => Math.hypot(m.w, m.d))) + PASS_WALL_T_M;

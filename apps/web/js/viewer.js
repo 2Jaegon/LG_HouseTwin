@@ -2001,8 +2001,8 @@ export function makeViewer(el, handlers = {}) {
         const want = held.xz; // 포인터가 정한 자리 (붙기 전). 벽 넘어가기는 이 자리로 잰다
         // 벽·가전 옆에 가까이 가면 착 붙는다 (Alt를 누르고 있으면 붙지 않는다)
         // 벽에 붙으면서 돌아간 방향은 벽에서 떼면 원래대로 돌아온다 (지나가다 붙었다고 방향이 바뀐 채 남지 않게)
-        // 그룹은 붙이지 않는다 (구성원 간격·방향 그대로 평행 이동)
-        const sn = !held.surface && !held.group && !e.altKey && handlers.snap?.(held, held.xz, held.freeYaw ?? held.yaw);
+        // 그룹은 방향을 바꾸지 않고 통째로만 붙는다 (구성원 간격·방향 그대로 평행 이동)
+        const sn = !held.surface && !e.altKey && handlers.snap?.(held, held.xz, held.freeYaw ?? held.yaw);
         setCarve(sn?.carve || null);
         if (sn) { held.freeYaw ??= held.yaw; held.xz = sn.xz; held.yaw = sn.yaw; }
         else if (held.freeYaw !== undefined) { held.yaw = held.freeYaw; held.freeYaw = undefined; }
@@ -2036,7 +2036,7 @@ export function makeViewer(el, handlers = {}) {
         : [dragging.orig[0] + p[0] - dragging.start[0], dragging.orig[1] + p[1] - dragging.start[1]];
       if (!dragging.moved && Math.hypot(e.clientX - down.x, e.clientY - down.y) > CLICK_PX) { dragging.moved = true; startEdgePan(e); }
       if (dragging.moved) {
-        const sn = !dragging.surface && !e.altKey && handlers.snap?.({ kind: "placement", id: dragging.id }, c, undefined);
+        const sn = !dragging.surface && !e.altKey && handlers.snap?.({ kind: "placement", id: dragging.id, valid: dragging.valid || dragging.orig }, c, undefined);
         const at0 = sn ? sn.xz : c;
         const at = handlers.block ? handlers.block({ kind: "placement", id: dragging.id, surface: dragging.surface, edgePanning: !!e.edgePanning }, dragging.valid || dragging.orig, at0, sn ? sn.yaw : undefined, c) : at0;
         dragging.valid = at;

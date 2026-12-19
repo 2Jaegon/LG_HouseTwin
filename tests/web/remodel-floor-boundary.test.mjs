@@ -2,13 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-import {body as colBody,bodiesFrom,moveThrough,wallLines,sweep,fitsFloor,floorsFrom,tucks} from '../../apps/web/js/collide.js';
+import {body as colBody,bodiesFrom,moveThrough,wallLines,sweep,fitsFloor,floorsFrom,tucks,thinWalls} from '../../apps/web/js/collide.js';
 
 const source=fs.readFileSync(new URL('../../apps/web/js/remodel.js',import.meta.url),'utf8').replace(/\r\n/g,'\n');
 const floor=[[0,0],[4,0],[4,3],[0,3]];
 const placed=(id,x,z,extra={})=>({placement_id:id,sku:'decor:table',size_m:[1.2,1,.6],center_xz:[x,z],yaw_rad:Math.PI/2,...extra});
 function fixture(placements=[placed('p',2,1.5)]) {
-  const scope={project:{scene_state:{placements}},room:{floor,walls:[],objects:[],openings:[]},colBody,bodiesFrom,moveThrough,wallLines,sweep,fitsFloor,floorsFrom,tucks,
+  const scope={project:{scene_state:{placements}},room:{floor,walls:[],objects:[],openings:[]},colBody,bodiesFrom,moveThrough,wallLines,sweep,fitsFloor,floorsFrom,tucks,thinWalls,passOpenings:()=>[],objHome:()=>null,atHome:()=>false,
     decorList:[],isDecor:()=>true,slotOf:()=>null,DOOR_BACK_M:{},toast(){},boxRun:null};
   scope.plOf=id=>scope.project.scene_state.placements.find(p=>p.placement_id===id);
   scope.objOf=id=>scope.room.objects.find(o=>o.object_id===id);
@@ -52,6 +52,7 @@ test('실제 평면 그룹 드래그는 클릭한 가구를 기준으로 경계�
   const scope=fixture([placed('p',2,1.5),placed('mate',3,1.5)]),previews=[],saves=[];
   scope.blockMove=actual('blockMove','\n  // 닿은 것을',scope);
   Object.assign(scope,{homeDock:null,wallDraw:null,pv:{toWorld:()=>[9,1.5]},drag:{plid:'p',sku:'decor:table',orig:[2,1.5],start:[2,1.5],yaw:Math.PI/2,set:{ids:['mate','p']}},blockNote(){},ghost(){},svg:{querySelector:()=>null},preview:r=>previews.push(r),isLocked:()=>false,saveGroupMove:(g,d)=>saves.push(d),draw(){}});
+  scope.planDrag=actual('planDrag','',scope);
   const handler=(name,end)=>{const begin=source.indexOf(`svg.${name} = `),last=source.indexOf('\n  };',begin)+5;return vm.runInNewContext('('+source.slice(begin+`svg.${name} = `.length,last).trim().replace(/;$/,'')+')',scope);};
   handler('onpointermove','\n  svg.onpointerup')({});
   assert.ok(previews[0].center_xz[0]>2.39&&previews[0].center_xz[0]<=2.40001);
