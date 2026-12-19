@@ -957,6 +957,8 @@ export function openRunEditor(mount, ctx, start = {}) {
   };
   const areaRequest=(fs, photo, changesToken)=>{
     const action=fs.areaAction||'finishes', styling=(guidedKitchen(fs)||photo)&&action==='finishes';
+    if (action === 'cabinet_finishes') return {zone_id:fs.zone?.zone_id, action, photo_materials:photo?.materialPreferences,
+      ...(fs.preserve_finishes?.length ? {preserve_finishes:fs.preserve_finishes} : {})};
     return {zone_id:fs.zone?.zone_id,action,
       ...(!styling&&fs.reference_id?{reference_id:fs.reference_id}:{}),
       ...(styling&&!photo&&fs.design_profile_id?{design_profile_id:fs.design_profile_id}:{}),
@@ -986,10 +988,11 @@ export function openRunEditor(mount, ctx, start = {}) {
     const objectChanges = response.object_changes;
     const changesToken = response.photo_changes_token;
     if ((objectChanges?.remove_ids?.length || objectChanges?.remove_skus?.length) && !changesToken) return false;
-    const finish = response.mode === 'finish' && !changesToken;
+    const cabinetOnly = response.area_action === 'cabinet_finishes';
+    const finish = response.mode === 'finish' && !changesToken && !cabinetOnly;
     const active = finish && fs.previewId ? findPlan(fs, fs.previewId) : null;
     const exactCandidate = active?.spec?.zone_id === fs.zone?.zone_id ? active : null;
-    const usePlans = response.preview === 'plans' && fs.scope === 'kitchen' && !fs.no_appliances
+    const usePlans = !cabinetOnly && response.preview === 'plans' && fs.scope === 'kitchen' && !fs.no_appliances
       && (planSkus(fs, objectChanges).length || Object.keys(fs.existing || {}).length);
     const photo = { mode: response.mode, reference: response.reference, preview: usePlans || exactCandidate ? 'plans' : 'finishes',
       objectChanges, changesToken, keepIds: response.keep_ids || [] };
@@ -1011,7 +1014,7 @@ export function openRunEditor(mount, ctx, start = {}) {
       fs.guide_auto_create = true;
       void flowRun();
     } else {
-      void previewArea('finishes', response.reference, changesToken);
+      void previewArea(cabinetOnly ? 'cabinet_finishes' : 'finishes', response.reference, changesToken);
     }
     return photo.preview;
   };
@@ -1033,7 +1036,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     void previewArea('finishes');
   };
   const applyArea=async()=>{
-    const fs=st.flow,p=fs?.areaPreview;if(!p||fs.areaBusy||st.writing)return;
+    const fs=st.flow,p=fs?.areaPreview;if(!p||p.can_apply===false||fs.areaBusy||st.writing)return;
     const request = fs.areaRequest, token = designRegionToken(fs);
     const photo = fs.photoDesign?.preview === 'finishes' && fs.photoDesign.changesToken === request.photo_changes_token ? fs.photoDesign : null;
     fs.areaBusy=true;st.writing=true;render();
