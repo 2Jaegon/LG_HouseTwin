@@ -8,11 +8,12 @@ from __future__ import annotations
 
 import math
 
+from recommender.cab_inner import boards, drawer_fronts, regions
+
 PANEL, DOOR, GAP, OVERHANG = 18, 18, 2, 20
 SUPPORTED = frozenset({"counter", "filler", "end_panel", "fridge", "appliance_tall", "dishwasher", "sink", "drawer", "pantry",
                        "glass_wall", "base", "wall", "tall", "glass_tall", "low", "low_wall", "oven_tall",
                        "cooktop_base", "hood_cab"})
-RAILS, HAT_MM, ROD_DROP, ROD = {"hanger", "hanger2", "rail", "rail2"}, 300, 60, 24  # 옷장 안 (시안 값, 제작 규격 아님)
 NEW = frozenset({"base", "wall", "tall", "glass_tall", "low", "low_wall", "oven_tall", "cooktop_base", "hood_cab"})
 
 
@@ -76,10 +77,23 @@ def _grip(cab, out, name, x, y, z, vertical, direction=1):
                                      x + (6 if vertical else 80), y + (80 if vertical else 6), z1]))
 
 
-def _shelves(out, n, x0, x1, y0, y1, zb, zf, pre=""):
-    for i in range(1, int(n) + 1):
-        y = y0 + (y1 - y0) * i / (n + 1)
-        out.append(_bx(f"{pre}shelf{i}", "shelf", [x0, y - 9, zb, x1, y + 9, zf]))
+def _inner(cab, out, key):
+    """안쪽 칸 자리 하나: 세로판·선반·얕은 칸 뒤판·옷봉 (recommender/cab_inner.py, 웹 cabinner.js와 같은 계산)."""
+    region = regions(cab).get(key)
+    out.extend(_bx(b["name"], b["role"], b["box"]) for b in (boards(cab, key, region) if region else ()))
+
+
+def _drawers(cab, out, key, legacy=False):
+    """서랍 자리 하나: 앞판과 손잡이."""
+    region = regions(cab).get(key)
+    if not region:
+        return
+    d = region["dir"]
+    meta = {"door": True} if legacy else {"door": True, "open": "drawer", "dir": d}
+    for f in drawer_fronts(cab, key, region):
+        x0, _, za, x1, y1, zb = f["box"]
+        out.append(_bx(f["name"], "front", f["box"], **meta))
+        _grip(cab, out, f["name"] + "_handle", (x0 + x1) / 2, y1 + 1 - min(60, f["h"] / 2), zb, False, d)
 
 
 def _framed_leaf(cab, out, name, a, b, y0, y1, za, zb, meta, glass):
@@ -97,22 +111,10 @@ def _framed_leaf(cab, out, name, a, b, y0, y1, za, zb, meta, glass):
     return True
 
 
-def _fronts(cab, out, style, x0, x1, y0, y1, zf, *, pre="", n=1, drawers=3,
+def _fronts(cab, out, style, x0, x1, y0, y1, zf, *, pre="", n=1,
             handle_low=False, glass=False, legacy=False, direction=1, horizontal_handle=False):
     za, zb, zh = (zf - DOOR, zf, zf) if direction > 0 else (zf, zf + DOOR, zf + DOOR)
     if style == "open":
-        return
-    if style == "drawer":
-        k = max(1, int(drawers))
-        fraction = .24 if legacy or k >= 3 else .4
-        first = (y1 - y0) * fraction if k > 1 else y1 - y0
-        rest, y = (y1 - y0 - first) / (k - 1) if k > 1 else 0, y1
-        for i in range(k):
-            h, name = first if i == 0 else rest, f"{pre}drawer{i + 1}"
-            meta = {"door": True} if legacy else {"door": True, "open": "drawer", "dir": direction}
-            out.append(_bx(name, "front", [x0, y - h + 1, za, x1, y - 1, zb], **meta))
-            _grip(cab, out, name + "_handle", (x0 + x1) / 2, y - min(60, h / 2), zh, False, direction)
-            y -= h
         return
     if style in {"pullout", "flap"}:
         out.append(_bx(pre + "door1", "front", [x0 + 1, y0, za, x1 - 1, y1, zb],
@@ -212,6 +214,7 @@ def _body(cab):
             for part in out:
                 if part["name"].startswith("door"):
                     part["name"] = "upper_" + part["name"]
+            _inner(cab, out, "up")
         if not fridge and p.get("kick_across"):
             rc = p.get("toe_recess", 50) + OVERHANG
             out.append(_bx("kick", "kick", [xl, 0, d / 2 - rc - PANEL, xr, p.get("toe_kick", 0), d / 2 - rc]))
@@ -231,17 +234,15 @@ def _body(cab):
         r = p.get("toe_recess") or 50
         out.append(_bx("kick", "kick", [xl, 0, zf - r - PANEL, xr, tk, zf - r]))
     fx0, fx1 = -w / 2 + p.get("filler_l", 0) + p.get("end_l", 0) + 1, w / 2 - p.get("filler_r", 0) - p.get("end_r", 0) - 1
-    fy0, fy1, inz = tk + GAP, top - GAP, zf - DOOR - 4
+    fy0, fy1 = tk + GAP, top - GAP
     style = p.get("style") or ("drawer" if kind == "low_wall" else "door")
     def count(width):
         return p.get("doors") or (2 if width > 650 else 1)
     if kind == "wall" and style == "niche" and p.get("niche_h", 0) > 0 and top - p["niche_h"] - 54 >= 120:
-        ny, split = PANEL + p["niche_h"], p.get("niche_dividers", 0)
+        ny = PANEL + p["niche_h"]
         out.append(_bx("niche_separator", "body", [xl, ny, zb + back, xr, ny + PANEL, zf - DOOR]))
-        for i in range(1, int(split) + 1):
-            x = xl + (xr - xl) * i / (split + 1)
-            out.append(_bx(f"niche_divider{i}", "body", [x - PANEL / 2, PANEL, zb + back, x + PANEL / 2, ny, zf - DOOR]))
-        _shelves(out, p.get("shelves", 0), xl, xr, ny + PANEL, top - PANEL, zb + back, inz, "upper_")
+        _inner(cab, out, "niche")
+        _inner(cab, out, "main")
         _fronts(cab, out, "door", fx0, fx1, ny + PANEL + GAP, fy1, zf, pre="upper_", n=count(fx1 - fx0), horizontal_handle=True)
         cavity = [xl, PANEL, zb + back, xr, ny, zf - DOOR]
     elif new and (kind == "oven_tall" or (kind == "tall" and style == "homecafe")):
@@ -249,36 +250,29 @@ def _body(cab):
         nh = min(p.get("niche_h", 0), top - PANEL - ny)
         out.extend([_bx("niche_bottom", "body", [xl, ny - PANEL, zb + back, xr, ny, zf - DOOR]),
                     _bx("niche_top", "body", [xl, ny + nh, zb + back, xr, ny + nh + PANEL, zf - DOOR])])
-        _fronts(cab, out, "drawer" if kind == "oven_tall" else "door", fx0, fx1, fy0, ny - PANEL - GAP, zf,
-                pre="low_", drawers=p.get("drawers") or 2, n=count(w))
-        if kind != "oven_tall":
-            _shelves(out, 1, xl, xr, tk + PANEL, ny - PANEL, zb + back, inz, "low_")
+        if kind == "oven_tall":
+            _drawers(cab, out, "low")
+        else:
+            _fronts(cab, out, "door", fx0, fx1, fy0, ny - PANEL - GAP, zf, pre="low_", n=count(w))
+            _inner(cab, out, "low")
+            _inner(cab, out, "niche")
         if top - PANEL - (ny + nh + PANEL) > 60:
             _fronts(cab, out, "door", fx0, fx1, ny + nh + PANEL + GAP, fy1, zf, pre="up_", n=count(w), handle_low=True)
-            _shelves(out, 1, xl, xr, ny + nh + PANEL, top - PANEL, zb + back, inz, "up_")
+            _inner(cab, out, "up")
         if kind == "oven_tall":
             cavity = [xl, ny, zb + back, xr, ny + nh, zf]
-    elif new and kind == "tall" and style in RAILS:
-        # 옷장: 모자 선반 아래 옷봉, 2단은 아래 옷봉 하나 더. rail·rail2는 문 없는 드레스룸 (웹 cabinet.js와 같다)
-        zb2, y0, y1 = zb + back, tk + PANEL, top - PANEL
-        hat = y1 - HAT_MM if p.get("shelves", 0) > 0 else y1
-        if hat < y1:
-            out.append(_bx("shelf1", "shelf", [xl, hat - PANEL / 2, zb2, xr, hat + PANEL / 2, inz]))
-        zc = (zb2 + inz) / 2
-        ys = [hat - ROD_DROP, y0 + (hat - y0) / 2 - ROD_DROP] if style in {"hanger2", "rail2"} else [hat - ROD_DROP]
-        for i, y in enumerate(ys):
-            out.append(_bx(f"rod{i + 1}", "rod", [xl, y - ROD / 2, zc - ROD / 2, xr, y + ROD / 2, zc + ROD / 2]))
-        _fronts(cab, out, "open" if style.startswith("rail") else "door", fx0, fx1, fy0, fy1, zf, n=count(fx1 - fx0))
     elif kind == "cooktop_base" or kind == "drawer":
-        _fronts(cab, out, "drawer", fx0, fx1, fy0, fy1, zf, drawers=p.get("drawers") or (2 if new else 3), legacy=not new)
+        _drawers(cab, out, "drawers", legacy=not new)
     else:
-        st = ("door" if kind in {"glass_tall", "hood_cab"} else style) if new else "door"
-        if st != "drawer":
-            _shelves(out, 0 if kind == "hood_cab" else p.get("shelves", 0), xl, xr, tk + PANEL,
-                     top - (PANEL if new or not base else 0), zb + back, inz)
-        _fronts(cab, out, st, fx0, fx1, fy0, fy1, zf, n=count(fx1 - fx0) if new else p.get("doors") or 1,
-                drawers=p.get("drawers") or 3, handle_low=kind in {"wall", "glass_wall", "hood_cab"},
-                glass=kind in {"glass_wall", "glass_tall"}, legacy=not new)
+        st = ("door" if kind == "glass_tall" else style) if new else "door"
+        if st == "drawer":
+            _drawers(cab, out, "drawers")
+        else:
+            # 옷장(hanger·rail)은 옷봉까지 안쪽 칸이 그린다. rail·rail2는 문 없는 드레스룸
+            _inner(cab, out, "main")
+            _fronts(cab, out, "open" if st.startswith("rail") else st, fx0, fx1, fy0, fy1, zf,
+                    n=count(fx1 - fx0) if new else p.get("doors") or 1, handle_low=kind in {"wall", "glass_wall"},
+                    glass=kind in {"glass_wall", "glass_tall"}, legacy=not new)
         if kind == "glass_tall" and p.get("display") and p.get("internal_light"):
             for side,x in (("l",xl+5),("r",xr-11)):
                 out.append(_bx("display_light_"+side,"light",[x,tk+30,zf-55,x+6,top-30,zf-49]))

@@ -9,7 +9,8 @@ import subprocess
 import pytest
 
 from core.models import Room
-from recommender.cabinet import KINDS, normalize
+from recommender.cab_inner import regions
+from recommender.cabinet import KINDS, STYLES, normalize
 from recommender.runs import preset_cfg, presets
 from worker.glb import boxes_for_room, write_glb
 
@@ -37,6 +38,13 @@ CASES += [
     ("counter-holes", {"kind": "counter", "outer_mm": {"w": 2000, "h": 30, "d": 650},
                         "parts": {"holes": [[-400, -200, 100, 200], [-100, -250, 400, 240], [500, 400, 550, 500]]}}),
 ]
+# 안쪽 칸을 직접 나눈 장 (12-19): 종류·문짝마다 세로칸 둘, 선반 수 다르게, 얕은 칸 하나
+for _k in KINDS:
+    for _st in STYLES.get(_k, (None,)) if _k not in SPECIAL else ():
+        _c = normalize({"kind": _k, "parts": {"style": _st} if _st else {}})
+        if regions(_c):
+            _in = {key: [{"mm": 170, "cells": [{"mm": 130, "d": 120}, {"mm": None}]}, {"mm": None, "cells": [{"mm": None}] * 3}] for key in regions(_c)}
+            CASES.append((f"inner-{_k}-{_st}", normalize({**_c, "parts": {**_c["parts"], "inner": _in}})))
 
 
 @pytest.fixture(scope="module")

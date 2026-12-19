@@ -10,7 +10,7 @@ import copy
 import math
 import os
 
-from recommender import bay, cab_addons
+from recommender import bay, cab_addons, cab_inner
 from recommender.cabinet import KINDS, cavity_floor_mm, interior, leg_lift_mm, kinds_list, normalize, palette, suggest, with_inside
 from recommender.cabinet_fit import _need, borrow_need, judge, load_rules, size_bay
 from recommender.fronts import door_front_z, handles
@@ -469,6 +469,10 @@ class CabinetMixin:
         for k in ("outer_mm", "parts", "measured_mm", "finish"):
             if patch.get(k) is not None:
                 cur[k] = {**(cur.get(k) or {}), **patch[k]}
+        new = patch.get("parts") or {}
+        if "inner" not in new and (cur.get("parts") or {}).get("inner"):  # 선반·서랍 개수만 새로 정하면 직접 나눈 칸은 푼다
+            drop = {r for k, rs in cab_inner.COUNT_KEYS.items() if k in new for r in rs}
+            cur["parts"]["inner"] = {k: v for k, v in cur["parts"]["inner"].items() if k not in drop}
         for k in ("mode", "glass", "base_mm"):
             if patch.get(k) is not None:
                 cur[k] = patch[k]
@@ -485,6 +489,12 @@ class CabinetMixin:
             if any(abs(got[a] - v) > 0.5 for a, v in want.items()):
                 raise self._invalid("안쪽은 겉 크기 안에서만 바꿀 수 있어요")
         cfg = self._cab_cfg(cur)
+        if new.get("inner") and not patch.get("outer_mm"):  # 방금 넣은 칸 치수는 장 안에 그대로 들어가야 한다 (되돌리기는 겉 크기를 같이 보낸다)
+            try:
+                had = x["cab"]["parts"].get("inner") or {}
+                cab_inner.check(cfg, [k for k, v in (cfg["parts"].get("inner") or {}).items() if v != had.get(k)])
+            except ValueError as e:
+                raise self._invalid(str(e)) from None
         was = (list(x["center_xz"]), x["size_m"][0])
         self._cab_resized(x, cfg)
         if patch.get("center_xz") is not None:  # 3D에서 끝을 끌어 늘인 장: 잡지 않은 끝이 그대로 있게 화면이 계산한 가운데
