@@ -1,6 +1,7 @@
-"""계정: 고객·기사·관리자. 비밀번호는 scrypt로만 저장하고, 로그인 토큰은 해시만 저장한다.
+"""계정: 고객·설계·기사·관리자. 비밀번호는 scrypt로만 저장하고, 로그인 토큰은 해시만 저장한다.
 
 - 고객: 가입하면 바로 쓴다.
+- 설계: 가입하면 바로 쓴다. 집에 대한 권한은 없고, 고객이 보낸 기준본만 본다 (service_handover.my_handovers).
 - 기사: 서비스센터·사번·연락처를 받아 가입하고, 관리자가 승인해야 기사 기능을 쓴다.
 - 관리자: 가입으로는 만들 수 없다. 서버 .env의 ADMIN_EMAIL·ADMIN_PASSWORD로 시작할 때 만든다.
 """
@@ -16,10 +17,11 @@ from datetime import datetime, timedelta, timezone
 from .store import Store
 
 EMAIL_RE = re.compile(r"^[^@\s]{1,64}@[^@\s]{1,190}\.[^@\s]{2,24}$")
-ROLES = ("customer", "technician")
+ROLES = ("customer", "designer", "technician")
 PURPOSES = ("move", "remodel", "appliance", "browse")  # 가입 설문: 이사·입주, 리모델링, 가전 바꾸기, 둘러보기
 TECH_STATUSES = ("pending", "approved", "suspended", "rejected")
 SESSION_DAYS = 30
+CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"  # 받는 사람 코드: 헷갈리는 0·O·1·I·L은 뺀다
 _SCRYPT = dict(n=2**14, r=8, p=1, dklen=32)
 
 
@@ -118,7 +120,7 @@ class Accounts:
         if not EMAIL_RE.match(email):
             raise ValueError("이메일 형식이 아닙니다")
         if role not in ROLES:
-            raise ValueError("가입 유형은 고객 또는 기사만 됩니다")
+            raise ValueError("가입 유형은 고객·설계·기사만 됩니다")
         if not (8 <= len(password) <= 128):
             raise ValueError("비밀번호는 8자 이상 128자 이하")
         if not name.strip():
@@ -170,7 +172,7 @@ class Accounts:
         created = u is None
         if created:
             if role not in ROLES:
-                raise ValueError("가입 유형은 고객 또는 기사만 됩니다")
+                raise ValueError("가입 유형은 고객·설계·기사만 됩니다")
             tech = role == "technician"
             if tech and not all(x and x.strip() for x in (phone, center, employee_no)):
                 raise NeedInfo("기사 가입은 서비스센터·사번·연락처가 필요해요")
@@ -210,6 +212,21 @@ class Accounts:
         u["prefs"] = {"purpose": purpose, "interests": picked}
         self.db.put("user", uid, u)
         return public(u)
+
+    # ---- 받는 사람 코드 (함께 보기) ----
+    def handover_code(self, uid: str) -> str:
+        """고객이 기준본을 보낼 때 넣는 여섯 글자. 처음 볼 때 만들고 그 뒤로 그대로다.
+        가입 이메일은 본인 확인을 하지 않아서, 이메일로 보내면 남이 먼저 가입해 둔 계정에 연락처가 갈 수 있다."""
+        while not (mine := self.db.get("ho_code_of", uid)):  # 계정 문서에 두면 통째로 다시 쓰다 그사이 바뀐 상태를 되돌린다
+            code = "".join(secrets.choice(CODE_CHARS) for _ in range(6))
+            if self.db.put_if_absent("ho_code", code, {"user_id": uid}):
+                self.db.put_if_absent("ho_code_of", uid, {"code": code})
+        return mine["code"]
+
+    def find_by_code(self, code: str) -> dict | None:
+        ref = self.db.get("ho_code", re.sub(r"[^A-Z0-9]", "", code.upper()))
+        u = self.get(ref["user_id"]) if ref else None
+        return u if u and u["status"] not in ("suspended", "rejected") else None
 
     def _issue(self, u: dict) -> str:
         token = secrets.token_urlsafe(32)

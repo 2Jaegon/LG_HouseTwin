@@ -24,7 +24,7 @@ def sigs(snap):
 
 
 def test_each_role_gets_its_share():
-    """역할은 설계·시공과 설치기사 둘. 전기·설비·가구 일은 설계·시공이 챙기고, 설치기사는 설치에 걸리는 것을 다 본다"""
+    """역할은 설계와 시공·설치 둘. 전기·설비·가구 일은 설계가 챙기고, 시공·설치는 설치에 걸리는 것을 다 본다"""
     house = {"house:schedule", "house:access", "house:cabinet"}
     assert set(ROLES) == {"designer", "installer"} == {i["role"] for i in items_for(SNAP)}
     assert ids("designer") == {f"designer:{k}" for k in
