@@ -1894,6 +1894,7 @@ export async function customer(pid) {
       markAreas:()=>{runEd?.cancel();document.getElementById('pinBtn')?.click();},
       browseArea:(tab,zone)=>{runEd?.cancel();manualDesignZone=zone;setLibTab(tab,{reveal:true});viewer.markKitchenArea(zone?.polygon_m||null);toast(`${zone?zoneName(zone):'선택 영역'} 안에서 직접 배치해 주세요`);},
       drafted:()=>syncHauniPrompt(),
+      showDesign3D:()=>{if(studio.dataset.view!=='3d')setView('3d');},
       showDesignPanel:()=>setHauniView('mine'),
       showDesignChat:()=>setHauniView('chat'),
       planned: plannedForFlow, // 집 정보에 있는 구매 예정 가전을 배치안 가전 목록에 미리 담는다
@@ -1982,6 +1983,7 @@ export async function customer(pid) {
     if(catalogDraft?.state()&&!cancelCatalog())return false;
     manualDesignZone=null;
     if (!runEd?.hauni?.() && !(await openRun({}, { hauni: true }))) return false;
+    if(studio.dataset.view!=='3d')setView('3d');
     studio.classList.add("hd-on");
     if (!document.getElementById("hdToggle")) {
       studio.insertAdjacentHTML("beforeend", `<div class="hd-toggle" id="hdToggle" role="group" aria-label="보기 바꾸기"><button type="button" data-hd-view="mine" aria-pressed="true">내 설계</button><button type="button" data-hd-view="chat" aria-pressed="false">하우니</button></div>`);
@@ -3217,7 +3219,7 @@ export async function customer(pid) {
     if(lightArm){const placed=e.target.closest('[data-pl]'),object=e.target.closest('[data-obj]');lightArm(p,placed?{type:'placement',id:placed.dataset.pl}:object?{type:'object',id:object.dataset.obj}:{});return;}
     const onOp = e.target.closest("[data-op]"), opHit = onOp && room.openings.find((o) => o.opening_id === onOp.dataset.op);
     const wallHit = opHit ? opHit.wall_id : e.target.closest("[data-wall]")?.dataset.wall; // 문·창을 눌러도 그 벽 (3D와 같게, 벽 고르는 모든 곳)
-    if(runEd){if(wallHit&&runEd.picking())runEd.pickWall(wallHit);else if(!runEd.furnitureReviewActive?.())runEd.pickZoneAt?.(p);return;}
+    if(runEd){if(wallHit&&runEd.picking())runEd.pickWall(wallHit);else if(!runEd.hauni?.()&&!runEd.furnitureReviewActive?.())runEd.pickZoneAt?.(p);return;}
     if (wallPicking) { if (wallHit) removeAt(wallHit, opHit?.opening_id, e); return; } // 벽 철거: 평면도에서도 고른다
     if (wallMove) { // 확장: 평면에서도 벽을 눌러 고르고, 누른 채 끌어 옮긴다
       if (!wallHit) return;
@@ -6288,10 +6290,10 @@ export async function customer(pid) {
     );
     const appliancePrep = document.querySelector('#runEd [data-hd-appliance-prep]');
     if (appliancePrep) appliancePrep.hidden = !!photoActive;
-    panel.hidden = !summary || photoActive || (summary.area_first && !summary.zone_id);
+    panel.hidden = !summary || !!photoActive || !!(summary.area_first && (!summary.zone_id || runEd?.pickingDesignZone?.()));
     if (panel.hidden) {
       panel.replaceChildren();
-      if (summary?.area_first && !photoActive) botIn.placeholder = '예) 주방은 밝게, 냉장고는 지금 자리에';
+      if (summary?.area_first && !photoActive) botIn.placeholder = '3D 화면에서 꾸밀 영역을 골라 주세요';
       return;
     }
     const followLatest = root.scrollHeight - root.clientHeight - root.scrollTop <= 12;
@@ -6311,7 +6313,7 @@ export async function customer(pid) {
       return;
     }
     const selected=!!summary.zone_id||summary.scope==='wall',question=summary.scope==='wall'?'벽 한 면 설계를 이어서 볼까요?':summary.asked==='finish_profiles'?areaChatQuestion(summary):result==='ready'?'첫 배치안을 만들었어요. 미리보기에서 확인해 보세요.':result==='review'?'배치 조건을 확인해 주세요.':areaChatQuestion(summary),selection=!summary.no_appliances&&['recommend','manual'].includes(summary.appliance_mode);
-    const zs=summary.zones||[],counts=new Map(),options=result&&summary.asked!=='finish_profiles'?[{label:'미리보기 보기',action:'show-plan'}]:areaChatChoices(summary);
+    const options=result&&summary.asked!=='finish_profiles'?[{label:'미리보기 보기',action:'show-plan'}]:areaChatChoices(summary);
     const survey = summary.guided_kitchen && summary.appliance_mode && !summary.needs_wall && !result && summary.asked !== 'finish_profiles' ? surveyStep(summary) : null;
     // 추천으로 넘어가는 버튼은 답변 말풍선에 있다. 답을 마친 설문 박스는 닫는다.
     if (summary.guided_kitchen && summary.guide_survey && !summary.needs_wall && !survey && !result && summary.asked === 'appliance_selection') {
@@ -6332,7 +6334,7 @@ export async function customer(pid) {
          </form>`
       : '';
     const answer = choices + peopleControl;
-    panel.innerHTML=`${continued?`<p class="hint-sm" data-hd-resume-summary>${esc(needsSummary(summary.needs))}${summary.skus?.length?` · 담은 가전 ${summary.skus.length}대 (${esc([...new Set(summary.skus)].join(' · '))})`:''}</p>`:''}<b>${selected&&!selection?`${esc(zoneName({name:summary.zone_name,purpose:summary.zone_purpose}))} · `:''}${esc(question)}</b>${selected?`${summary.zone_purpose==='kitchen'&&summary.skus?.length?`<p class="hint-sm" data-hd-chat-picked>${[...new Set(summary.skus)].map(s=>`${esc(nameOf(s))} ${summary.skus.filter(x=>x===s).length}대`).join(' · ')}</p>`:'<p class="hint-sm">왼쪽 내 설계와 같은 영역을 편집해요.</p>'}${answer}`:`<div class="chips">${zs.map(z=>{const key=zoneName(z),n=(counts.get(key)||0)+1;counts.set(key,n);return `<button type="button" class="chip" data-chat-zone="${esc(z.zone_id)}">${esc(key)}${zs.filter(x=>zoneName(x)===key).length>1?` ${n}`:''}</button>`;}).join('')||'<button type="button" class="chip" data-chat-mark-area>영역 표시하기</button>'}</div>`}`;
+    panel.innerHTML=`${continued?`<p class="hint-sm" data-hd-resume-summary>${esc(needsSummary(summary.needs))}${summary.skus?.length?` · 담은 가전 ${summary.skus.length}대 (${esc([...new Set(summary.skus)].join(' · '))})`:''}</p>`:''}<b>${selected&&!selection?`${esc(zoneName({name:summary.zone_name,purpose:summary.zone_purpose}))} · `:''}${esc(question)}</b>${selected?`${summary.zone_purpose==='kitchen'&&summary.skus?.length?`<p class="hint-sm" data-hd-chat-picked>${[...new Set(summary.skus)].map(s=>`${esc(nameOf(s))} ${summary.skus.filter(x=>x===s).length}대`).join(' · ')}</p>`:'<p class="hint-sm">왼쪽 내 설계와 같은 영역을 편집해요.</p>'}${answer}`:''}`;
     if (showPeopleInput) {
       const form = panel.querySelector('[data-chat-people]');
       const count = form.querySelector('input');
@@ -6346,9 +6348,7 @@ export async function customer(pid) {
       };
     }
     if (followLatest) root.scrollTop = root.scrollHeight;
-    panel.querySelectorAll('[data-chat-zone]').forEach(b=>b.onclick=()=>runEd?.selectZone?.(b.dataset.chatZone));
     panel.querySelectorAll('[data-chat-intent]').forEach(b=>b.onclick=()=>{const option=options[+b.dataset.chatIntent],mode=applianceChoiceMode(option);if(mode)showHauniAppliances(mode);else if(option.action==='prepare')runEd?.prepareAppliances(option.mode);else if(option.action==='complete-appliances')runEd?.completeAppliances();else if(option.action==='base-wall')runEd?.startBaseWallPick();else if(option.action==='show-plan')runEd?.showDesignPlan();else if(option.action==='finish-profiles')showHauniDesignFinishes();else if(option.action==='finishes'){showHauniDesignFinishes();const detail=document.querySelector('[data-panel-section="area-finishes"]');if(detail&&!detail.closest('[data-panel-section="design-style"]')){revealPane(detail);detail.open=true;detail.scrollIntoView({block:'nearest'});}}else if(option.action==='browse')runEd?.browseCatalog?.(option.tab);else if(option.say)ask(option.say);});
-    panel.querySelector('[data-chat-mark-area]')?.addEventListener('click',()=>{runEd?.cancel();document.getElementById('pinBtn')?.click();});
     botIn.placeholder=!selected?'예) 주방을 꾸며 줘':survey==='products'?'예) 냉장고 1대와 인덕션을 새로 살래요':summary.zone_purpose==='kitchen'?'예) 기존 가전 유지하고 가구와 마감만 바꿔 줘':summary.zone_purpose==='living'?'예) 소파는 유지하고 TV장을 추가하고 싶어':'예) 침대는 유지하고 책상을 고르고 싶어';
   }
   const ask = async (prompt, image = null, extra = {}, reply = null) => {
@@ -6385,14 +6385,8 @@ export async function customer(pid) {
       if(ed?.writing?.()){wait.innerHTML='<p>설계를 적용하고 있어요. 완료된 뒤 다음 요청을 말해 주세요.</p>';return;}
       if (areaPhoto && !draft.zone_id) {
         waitingPhoto = {editor:ed, prompt, image, extra, epoch:photoEpoch, reply:wait};
-        const choices = (draft.zones || []).map(z => {
-          const region = (zones || []).find(candidate => candidate.zone_id === z.zone_id);
-          const label = region ? designZoneLabel(region, zones) : zoneName(z);
-          return `<button type="button" class="chip" data-photo-zone="${esc(z.zone_id)}">${esc(label)}</button>`;
-        }).join('');
-        wait.innerHTML = `<p>사진을 적용할 영역을 골라 주세요.</p><div class="chips">${choices || '<button type="button" class="chip" data-photo-mark>영역 표시하기</button>'}</div>`;
-        wait.querySelectorAll('[data-photo-zone]').forEach(b=>b.onclick=()=>{if(waitingPhoto?.reply===wait) ed.selectZone(b.dataset.photoZone);});
-        wait.querySelector('[data-photo-mark]')?.addEventListener('click',()=>document.getElementById('pinBtn')?.click());
+        wait.innerHTML = '<p>3D 화면에서 사진을 적용할 영역을 눌러 주세요.</p>';
+        ed.showAreaSelection?.();
         return;
       }
       const d = await post(`/api/projects/${pid}/assist`, { prompt, ...(image ? { image } : {}), kitchen_active: kit.active(), ...(draft && (!image || areaPhoto) ? { design: draft } : {}), ...extra });
@@ -6453,6 +6447,12 @@ export async function customer(pid) {
         let target = ed && runEd === ed ? ed : null, rev = sentRev;
         if (d.type === "design_mode" && !target && (await openHauniDesign())) { target = runEd; rev = runEd.draftRev(); }
         if (!target) { wait.innerHTML = `<p>설계 창이 닫혀 있어 반영하지 않았어요. '하우니와 설계하기'를 다시 열어 주세요.</p>`; return; }
+        const targetArea=target.designSummary?.();
+        if(targetArea?.zone_picker_3d&&!d.patch?.reset&&Object.hasOwn(d.patch||{},'zone_id')&&d.patch.zone_id!==targetArea.zone_id){
+          target.showAreaSelection?.();
+          wait.innerHTML = '<p>3D 화면에서 바꿀 영역을 눌러 주세요.</p>';
+          return;
+        }
         if (d.home) homeInfo = d.home; // 대화에서 읽은 가구원 수는 서버가 집 정보에 저장했다. 왼쪽 추천 기준도 같은 값으로
         const r = (target.applyResponse?target.applyResponse(d, rev,ed?sentRegion:undefined):target.applyPatch(d.patch||{}, rev,ed?sentRegion:undefined)) || { kept: [], actions: [] };
         if (r.ready && r.actions.includes('preview') && target.checksKitchenAppliances?.()) {
@@ -6460,6 +6460,7 @@ export async function customer(pid) {
           return;
         }
         target.asked(d.ask?.key);
+        if(d.ask?.key==='zone'&&targetArea?.zone_picker_3d)target.showAreaSelection?.();
         const responseRegion=target.regionToken?.();
         const KEPT = { scope: "공간", skus: "가전", construction: "공사 범위", priority: "배치 우선순위", finish: "색·마감", budget_krw: "예산", needs: "품목 조건", reset: "처음부터 다시" };
         const kept = [...new Set(r.kept)].map((k) => KEPT[k]).filter(Boolean);
