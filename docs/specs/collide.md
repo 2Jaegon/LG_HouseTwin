@@ -72,7 +72,7 @@
   - `POST /api/projects/{pid}/groups {ids}` 묶기 (두 개 이상)
   - `DELETE /api/projects/{pid}/groups/{gid}` 풀기 (자리·색 그대로)
   - `POST /api/projects/{pid}/groups/{gid}/move {delta_xz, check}` 한꺼번에 옮기기
-  - `POST /api/projects/{pid}/move-many {ids, delta_xz, check}` 묶지 않고 여러 개 고른 것을 한꺼번에 (그룹 이동과 같은 검사, `move_many`)
+  - `POST /api/projects/{pid}/move-many {ids, delta_xz, check}` 묶지 않고 여러 개 고른 것을 한꺼번에 (그룹 이동과 같은 검사, `move_many`). 둘 다 `delta_y`(m)를 주면 벽에 건 것만 같은 만큼 올리고 내린다. 하나라도 바닥·천장에 닿으면 다 같이 거기까지
 - 그룹 이동은 구성원 각자의 실제 상자로 바깥 물체만 검사하고, 하나라도 막히면 다 같이 그 자리에서 멈춘다. 일부만 옮겨져 저장되는 일은 없다.
 - 고정한 가구가 들어 있으면 그룹을 옮기지 않는다 (안내만).
 - 그룹은 평행 이동만 한다. 돌리기 고리·회전 버튼은 그룹일 때 숨긴다. 돌리려면 풀고 하나씩.
