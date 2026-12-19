@@ -56,7 +56,7 @@ def mine(v, kind):
 
 def test_second_link_reuses_version(fridge):
     svc, pid, _ = fridge
-    link(svc, pid, "installer"), link(svc, pid, "mover")
+    link(svc, pid, "installer"), link(svc, pid, "designer")
     v = svc.handover_view(pid)
     assert v["version"]["n"] == 1 and v["products"][0]["placement_id"] and v["products"][0]["name"]
     assert [f.name for f in (svc.pdir(pid) / "handover").iterdir()] == ["v1.json"]
@@ -72,21 +72,21 @@ def test_link_idempotent_until_revoked(fridge):
 
 def test_empty_home_can_share(home):
     svc, pid = home
-    tok = link(svc, pid, "office")["token"]
-    assert {i["id"] for i in view(svc, tok)["items"]} == {"office:house:schedule", "office:house:access"}
+    tok = link(svc, pid, "designer")["token"]
+    assert {i["id"] for i in view(svc, tok)["items"]} == {"designer:house:schedule", "designer:house:access", "designer:house:cabinet"}
     assert svc.handover_view(pid)["version"]["n"] == 1
 
 
 def test_role_sees_only_its_items_and_no_share_token(fridge):
     svc, pid, _ = fridge
     svc.set_handover_profile(pid, {"journey": "move_existing", "contact": {"name": "김고객", "phone": "010-1234-5678", "address": "서울"}})
-    inst, elec = link(svc, pid, "installer"), link(svc, pid, "electric", with_contact=False)
+    inst, des = link(svc, pid, "installer"), link(svc, pid, "designer")  # 연락처는 설치기사에게만 처음부터 보인다
     v = view(svc, inst["token"])
     assert v["items"] and all(i["role"] == "installer" for i in v["items"])
     dumped = json.dumps(v, ensure_ascii=False)
-    assert svc.get_project(pid)["share_token"] not in dumped and elec["token"] not in dumped
+    assert svc.get_project(pid)["share_token"] not in dumped and des["token"] not in dumped
     assert v["contact"]["phone"] == "010-1234-5678"
-    assert view(svc, elec["token"])["contact"] is None
+    assert view(svc, des["token"])["contact"] is None and "contact" not in view(svc, des["token"])["profile"]
     assert "010-1234-5678" not in json.dumps(svc.get_project(pid), ensure_ascii=False)
 
 
@@ -94,7 +94,7 @@ def test_other_roles_item_is_forbidden(fridge):
     svc, pid, plid = fridge
     tok = link(svc, pid, "installer")["token"]
     with pytest.raises(Forbidden):
-        svc.answer_handover(tok, f"electric:{plid}:outlet_capacity", "ok", None, None)
+        svc.answer_handover(tok, f"designer:{plid}:outlet_capacity", "ok", None, None)
 
 
 def test_revoked_link_is_gone(fridge):
@@ -146,11 +146,11 @@ def test_applied_measure_is_listed_as_change(fridge):
 def test_stale_token_does_not_open_another_roles_link(fridge):
     """링크 기록이 덮어써져 사라져도, 남은 옛 토큰이 다음에 만든 다른 역할 링크로 열리면 안 된다"""
     svc, pid, plid = fridge
-    old = link(svc, pid, "mover")["token"]
+    old = link(svc, pid, "installer")["token"]
     h = svc._ho(pid)
     h["links"] = []  # 동시에 쓴 저장이 링크를 덮어쓴 상황
     svc._ho_save(pid, h)
-    link(svc, pid, "electric")
+    link(svc, pid, "designer")
     with pytest.raises(NotFound):
         svc.handover_for_token(old)
 
@@ -237,7 +237,9 @@ def test_profile_validation(home):
             svc.set_handover_profile(pid, bad)
     ok = svc.set_handover_profile(pid, {"journey": "remodel", "work_from": "2027-01-10", "drain_h_mm": 120,
                                         "access": {"elevator": "freight", "door_mm": 900}})
-    assert ok["journey"] == "remodel" and [r["role"] for r in ok["roles"] if r["suggested"]][:2] == ["designer", "electric"]
+    assert ok["journey"] == "remodel" and [r["role"] for r in ok["roles"] if r["suggested"]] == ["designer", "installer"]
+    moved = svc.set_handover_profile(pid, {"journey": "move_new"})
+    assert [(r["role"], r["suggested"]) for r in moved["roles"]] == [("installer", True), ("designer", False)]
 
 
 def test_empty_profile_group_is_dropped(home):
@@ -245,6 +247,37 @@ def test_empty_profile_group_is_dropped(home):
     svc, pid = home
     p = svc.set_handover_profile(pid, {"access": {"elevator": None, "door_mm": None}, "contact": {"name": " "}})["profile"]
     assert p.get("access") is None and p.get("contact") is None
+
+
+def test_links_of_dropped_roles_close_quietly(fridge):
+    """역할을 줄이기 전에 보낸 링크·답(전기, 관리사무소…): 링크는 닫히고 화면에서 빠지지만, 기록은 지우지 않는다"""
+    svc, pid, plid = fridge
+    tok = link(svc, pid, "installer")["token"]
+    f = svc.pdir(pid) / "handover" / "v1.json"
+    v1 = json.loads(f.read_text(encoding="utf-8"))
+    old = {**mine({"items": v1["items"]}, "check"), "id": f"electric:{plid}:outlet_capacity", "role": "electric"}
+    f.write_text(json.dumps({**v1, "items": [*v1["items"], old]}, ensure_ascii=False), encoding="utf-8")
+    h = svc._ho(pid)
+    h["links"].append({**h["links"][0], "lid": "hl_old", "role": "electric", "token": "old-token"})
+    h["answers"].append({"aid": "ha_old", "lid": "hl_old", "role": "electric", "item_id": old["id"], "kind": "check", "label": old["label"],
+                         "placement_id": plid, "check_type": old["check_type"], "n": 1, "sig": old["sig"], "status": "ok",
+                         "values": None, "note": None, "at": "2026-12-19T00:00:00+00:00", "applied_at": None})
+    svc._ho_save(pid, h)
+    svc.db.put("handover_link", "old-token", {"pid": pid, "lid": "hl_old"}, parent=pid)
+    with pytest.raises(Gone):
+        svc.handover_for_token("old-token")
+    v = svc.handover_view(pid)
+    assert {i["role"] for i in v["items"]} == {"designer", "installer"} and not any(i["answers"] for i in v["items"])
+    assert next(i for i in svc.install_check(pid)["items"] if i["placement_id"] == plid)["handover"] == []
+    svc.answer_handover(tok, mine(view(svc, tok), "measure")["id"], "ok", None, None)
+    assert [a["aid"] for a in svc._ho(pid)["answers"]][0] == "ha_old" and len(svc._ho(pid)["links"]) == 2
+
+
+@pytest.mark.parametrize("role", ["office", "mover", "store", "electric", "plumbing", "furniture"])
+def test_dropped_role_cannot_be_linked(home, role):
+    svc, pid = home
+    with pytest.raises(Invalid):
+        link(svc, pid, role)
 
 
 def test_unknown_role_is_invalid(home):

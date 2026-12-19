@@ -20,14 +20,9 @@ from .handover import JOURNEYS, ROLES, changes, item_state, items_for, snapshot
 # 늦게 쓴 쪽이 먼저 쓴 링크·답을 지운다. 이 문서를 쓰는 건 API 한 프로세스뿐이다 (MCP는 안 씀).
 _LOCKS: dict[str, threading.RLock] = defaultdict(threading.RLock)
 
-CONTACT_DEFAULT = {"installer", "mover", "office", "store"}
-# 역할 화면에 보여 줄 집 정보 칸
-PROFILE_SHARE = {"office": ("journey", "move_date", "work_from", "work_to", "access"),
-                 "mover": ("journey", "move_date", "work_from", "work_to", "access"),
-                 "installer": ("journey", "access", "drain_h_mm", "cabinet"),
-                 "furniture": ("journey", "cabinet", "drain_h_mm"),
-                 "designer": ("journey", "move_date", "work_from", "work_to"),
-                 "electric": ("journey",), "plumbing": ("journey",), "store": ("journey",)}
+CONTACT_DEFAULT = {"installer"}
+# 역할 화면에 보여 줄 집 정보 칸 (연락처는 링크마다 고객이 켠 때만 따로)
+PROFILE_SHARE = ("journey", "move_date", "work_from", "work_to", "access", "cabinet", "drain_h_mm")
 ELEVATORS = ("passenger", "freight", "ladder", "stairs")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 AXES = ("w_mm", "h_mm", "d_mm")
@@ -126,7 +121,9 @@ class HandoverMixin:
     def _ho_last(self, pid: str, h: dict) -> dict | None:
         if not h["versions"]:
             return None
-        return json.loads(self._ho_file(pid, h["versions"][-1]["n"]).read_text(encoding="utf-8"))
+        last = json.loads(self._ho_file(pid, h["versions"][-1]["n"]).read_text(encoding="utf-8"))
+        # 역할을 줄이기 전 기준본·답에는 없어진 역할이 남아 있다. 기록은 두고 읽을 때만 뺀다 (_ho_latest도)
+        return {**last, "items": [i for i in last["items"] if i["role"] in ROLES]}
 
     def _ho_live(self, pid: str, h: dict) -> tuple[dict, dict]:
         """지금 집으로 만든 기준본 몸통과 room(dict)"""
@@ -147,7 +144,8 @@ class HandoverMixin:
         """역할·항목마다 마지막 답 (앞 답은 기록으로 남는다)"""
         out = {}
         for a in h["answers"]:
-            out[a["item_id"]] = a
+            if a["role"] in ROLES:
+                out[a["item_id"]] = a
         return out
 
     @staticmethod
@@ -165,7 +163,7 @@ class HandoverMixin:
         # 색인만 남은 옛 토큰이 같은 번호의 다른 링크를 열지 않게 토큰까지 맞춰 본다
         if lk is None or not secrets.compare_digest(str(lk.get("token")), str(token)):
             raise NotFound("링크가 없어요")
-        if lk.get("revoked_at"):
+        if lk.get("revoked_at") or lk["role"] not in ROLES:
             raise Gone("고객이 링크를 끊었어요")
         return idx["pid"], h, lk
 
@@ -327,14 +325,14 @@ class HandoverMixin:
                 a = latest.get(it["id"])
                 items.append({**it, "state": item_state(a, it),
                               "answer": {k: a.get(k) for k in ("status", "values", "note", "n", "at")} if a else None})
-        prof = {k: h["profile"].get(k) for k in PROFILE_SHARE[role]}
+        prof = {k: h["profile"].get(k) for k in PROFILE_SHARE}
         p = self.get_project(pid)
         return {"project_name": p.get("name") or "우리 집", "role": role, "role_name": ROLES[role],
                 "version": {"n": last["n"], "at": last["at"]}, "changes": h["versions"][-1]["changes"],
                 "room": last["room"], "zones": last["zones"],
-                "products": [] if role == "office" else [{k: x[k] for k in ("placement_id", "sku", "name", "center_cm", "yaw_deg", "size_m",
-                                                                            "in_cab", "verdict", "wall_id", "wall_len_cm", "site") if k in x}
-                                                         for x in last["products"]],
+                "products": [{k: x[k] for k in ("placement_id", "sku", "name", "center_cm", "yaw_deg", "size_m",
+                                                "in_cab", "verdict", "wall_id", "wall_len_cm", "site") if k in x}
+                             for x in last["products"]],
                 "pins": last["pins"], "items": items, "profile": prof,
                 "contact": h["profile"].get("contact") if lk["with_contact"] else None}
 

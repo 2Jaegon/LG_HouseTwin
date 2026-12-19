@@ -43,6 +43,7 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
     await page.waitForSelector(".mv.ho [data-journey]");
     await page.click('.mv.ho [data-journey="remodel"]');
     await page.waitForSelector('.mv.ho [data-journey="remodel"][aria-pressed="true"]');
+    check("역할은 설계·시공과 설치기사 둘", (await page.$$eval(".mv.ho .ho-role", (xs) => xs.map((x) => x.dataset.role).join())) === "designer,installer");
     await page.click('.mv.ho [data-make="installer"]');
     await page.waitForSelector(".mv.ho [data-copy]");
     const hash = await page.getAttribute(".mv.ho [data-copy]", "data-copy");
@@ -64,9 +65,9 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
     const measure = await role.$(".ho-row .ho-mm input");
     if (measure) {
       await measure.fill("1800");
-      const row = await measure.evaluateHandle((x) => x.closest(".ho-row"));
-      await (await row.$("button[value=ok]")).click();
-      await role.waitForFunction((r) => r.querySelector(".ho-sub:last-of-type")?.textContent.includes("1,800"), row);
+      const id = await measure.evaluate((x) => x.closest(".ho-row").dataset.id); // 보내면 줄을 새로 그려서 id로 다시 찾는다
+      await role.click(`.ho-row[data-id="${id}"] button[value=ok]`);
+      await role.waitForFunction((i) => document.querySelector(`.ho-row[data-id="${i}"]`)?.textContent.includes("1,800"), id);
       check("잰 값 보내기", true);
     }
     const wide = await role.evaluate(() => document.documentElement.scrollWidth <= innerWidth);

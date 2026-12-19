@@ -1,7 +1,7 @@
 """함께 보는 기준본: 역할마다 맡는 항목, 바뀌면 다시 확인할 것, 바뀐 것 목록을 코드가 정한다."""
 import math
 
-from core.handover import diff, item_state, items_for, snapshot
+from core.handover import ROLES, diff, item_state, items_for, snapshot
 from core.models import Room, ScannedDims, Wall
 
 FRIDGE = {"placement_id": "pl_1", "sku": "F1", "name": "냉장고", "center_cm": [100, 50], "yaw_deg": 0, "in_cab": False,
@@ -24,13 +24,13 @@ def sigs(snap):
 
 
 def test_each_role_gets_its_share():
-    assert ids("electric") == {"electric:pl_1:outlet_capacity"}
-    assert ids("plumbing") == {"plumbing:pl_2:water"}
-    assert ids("furniture") >= {"furniture:pl_2:cutout", "furniture:pl_2:measure", "furniture:house:cabinet"}
-    assert "installer:pl_1:measure" in ids("installer") and "installer:pl_2:measure" not in ids("installer")
-    assert {"installer:pl_1:carry", "mover:pl_1:carry"} <= ids("installer") | ids("mover")
-    assert ids("office") == {"office:house:schedule", "office:house:access"}
-    assert "store:pl_1:model" in ids("store") and not any("official_criteria" in i for i in ids("installer"))
+    """역할은 설계·시공과 설치기사 둘. 전기·설비·가구 일은 설계·시공이 챙기고, 설치기사는 설치에 걸리는 것을 다 본다"""
+    house = {"house:schedule", "house:access", "house:cabinet"}
+    assert set(ROLES) == {"designer", "installer"} == {i["role"] for i in items_for(SNAP)}
+    assert ids("designer") == {f"designer:{k}" for k in
+                               {"pl_1:outlet_capacity", "pl_1:model", "pl_2:water", "pl_2:cutout", "pl_2:measure", "pl_2:model"} | house}
+    assert ids("installer") == {f"installer:{k}" for k in
+                                {"pl_1:outlet_capacity", "pl_1:carry", "pl_1:measure", "pl_2:water", "pl_2:cutout", "pl_2:measure"} | house}
 
 
 def test_measure_item_asks_only_axes_the_spot_can_take():
@@ -50,7 +50,7 @@ def test_in_cab_product_gets_no_measure_item():
 def test_moving_an_outlet_rechecks_power_only():
     moved = {**SNAP, "pins": [{"pin_id": "pin_1", "kind": "power", "at_cm": [140, 0]}]}
     a, b = sigs(SNAP), sigs(moved)
-    assert {k for k in a if a[k] != b[k]} == {"electric:pl_1:outlet_capacity", "installer:pl_1:outlet_capacity"}
+    assert {k for k in a if a[k] != b[k]} == {"designer:pl_1:outlet_capacity", "installer:pl_1:outlet_capacity"}
 
 
 def test_moving_a_product_rechecks_its_items_not_the_others():

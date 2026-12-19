@@ -2682,7 +2682,7 @@ class HandoverProfileIn(BaseModel):
 
 class HandoverLinkIn(BaseModel):
     model_config = {"extra": "forbid"}
-    role: Literal["designer", "electric", "plumbing", "furniture", "store", "installer", "mover", "office"]
+    role: Literal["designer", "installer"]
     with_contact: Optional[bool] = None
 
 

@@ -85,7 +85,7 @@ def test_revoked_is_410_and_unknown_is_404(home):
 def test_other_role_item_is_403(home):
     c, _, pid, tok = home
     lk = make_link(c, pid, tok)
-    r = c.post(f"/api/handover/{lk['token']}/answers", json={"item_id": "electric:pl_001:power", "status": "ok"})
+    r = c.post(f"/api/handover/{lk['token']}/answers", json={"item_id": "designer:pl_001:power", "status": "ok"})
     assert r.status_code == 403
 
 
