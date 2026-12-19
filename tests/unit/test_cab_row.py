@@ -128,3 +128,10 @@ def test_wall_cabinets_can_be_picked_together_and_keep_their_height(row):
     r = row.post("selection", {"op": "move", "ids": [a, b], "delta_xz": [0.1, 0]})
     assert r.status_code == 200 and r.json()["applied"], r.text[:300]
     assert [row.now()[i]["base_m"] for i in (a, b)] == [1.4, 1.4]
+
+
+def test_wall_cabinets_do_not_turn_away_from_the_wall_in_a_selection(row):
+    up, low = row.put("wall", 0.0, 350, base_mm=1400), row.put("base", 0.0, 600)
+    r = row.post("selection", {"op": "turn", "ids": [up, low], "turn_rad": math.pi / 2})
+    assert r.status_code == 422 and "벽에 건" in r.json()["detail"]
+    assert row.now()[up]["yaw_rad"] == pytest.approx(YAW)

@@ -176,6 +176,8 @@ class SelectionMixin:
         elif op == "turn":
             if turn_rad is None:
                 raise Invalid("turn_rad가 필요해요")
+            if any(self._find_placement(p, i).get("hung") for i in ids):
+                raise Invalid("벽에 건 장은 같이 돌릴 수 없어요. 벽에 건 장을 빼고 돌려 주세요")
             delta, angle = None, float(turn_rad)
         else:
             raise Invalid(f"모르는 op: {op}")

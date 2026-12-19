@@ -1418,7 +1418,9 @@ export async function customer(pid) {
     addEventListener("resize", kick);
     kick();
   }
+  const selHung = () => !!selTemp()?.ids.some(hungId); // 벽에 건 장이 섞이면 돌리지 않는다 (벽에서 떨어진다)
   const turnSel = guard(async (deg) => {
+    if (selHung()) { toast("벽에 건 장은 같이 돌릴 수 없어요. 벽에 건 장을 빼고 돌려 주세요", true); return; }
     const t = selTemp();
     if (!t) return;
     viewer.cancelHold();
@@ -5115,13 +5117,13 @@ export async function customer(pid) {
       const n = multi.size, anyLocked = [...multi].some(isLocked);
       actBar.classList.add("sel-temp"); // 좁은 화면에서는 개수·해제를 목록 머리줄에 맡기고 한 줄로
       actBar.innerHTML = `<span class="act-tag">${n}개 고름</span>`
-        + (anyLocked ? "" : actBtn("actMove", "move", "같이 이동") + actBtn("actRotL", "rotate", "⟲ 90°") + actBtn("actRotR", "rotate", "⟳ 90°"))
+        + (anyLocked ? "" : actBtn("actMove", "move", "같이 이동") + (selHung() ? "" : actBtn("actRotL", "rotate", "⟲ 90°") + actBtn("actRotR", "rotate", "⟳ 90°")))
         + (tmp.ids.length >= 2 && !tmp.objects.length ? actBtn("actGroup", "group", `그룹 만들기 (${n})`) : "")
         + actBtn("actDel", "del", `선택한 ${n}개 삭제`, "danger") + actBtn("actUnsel", "close", "선택 해제");
       if (!anyLocked) {
         document.getElementById("actMove").onclick = () => pickUp(target || { type: "object", id: [...multi].find((i) => !plOf(i)) });
-        document.getElementById("actRotL").onclick = () => turnSel(-90);
-        document.getElementById("actRotR").onclick = () => turnSel(90);
+        document.getElementById("actRotL")?.addEventListener("click", () => turnSel(-90));
+        document.getElementById("actRotR")?.addEventListener("click", () => turnSel(90));
       }
       document.getElementById("actGroup")?.addEventListener("click", () => makeGroup());
       document.getElementById("actDel").onclick = () => removeSel();

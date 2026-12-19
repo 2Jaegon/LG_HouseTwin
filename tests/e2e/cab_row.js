@@ -90,6 +90,6 @@ const back = (x) => mm(x.center_xz[0] - x.size_m[2] / 2), front = (x) => mm(x.ce
     const [b, f] = [await one(base.placement_id), await one(first.placement_id)];
     check("깊이 맞추기: 상부장과 하부장 앞면·뒷면이 한 줄", front(b) === front(f) && back(b) === back(f), `앞 ${front(b)} / ${front(f)}`);
     check("화면 오류 없음", !errors.length, errors.join(" | "));
-  } finally { console.log("시험 집 지움", pid, !!(await call("", null, "DELETE"))); await browser.close(); }
+  } finally { const gone = await fetch(`${api}/api/projects/${pid}`, { method: "DELETE", headers: { "X-Share-Token": tok } }); check("시험 집 지움", gone.status === 204, `${pid} ${gone.status}`); await browser.close(); }
   console.log(failed ? `실패 ${failed}건` : "모두 통과"); process.exit(failed ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });
