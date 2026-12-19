@@ -72,7 +72,7 @@ class SelectionMixin:
             return "벽면 맞춤가구 세트는 세트 편집에서 옮겨 주세요"
         if x.get("zone_id"):
             return "주방 영역에 넣은 제품은 영역에서 바꿔 주세요"
-        if x.get("hung") or x.get("float"):
+        if (x.get("hung") and not x.get("cab")) or x.get("float"):  # 상부장은 여러 개 골라 줄을 맞춘다 (지예 12-19)
             return "벽에 걸거나 매단 물건은 하나씩 옮겨 주세요"
         if x.get("stack_on") or self._laundry_linked(p, x["placement_id"]):
             return "적층 세탁·건조기는 하나씩 옮겨 주세요"

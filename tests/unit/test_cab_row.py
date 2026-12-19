@@ -121,3 +121,10 @@ def test_a_cabinet_placed_from_the_list_remembers_the_height_it_hangs_at(row):
     r = row.post("placements", {"sku": "decor:cab_wall", "center_xz": [row.mid[0], row.mid[1] + 0.175], "yaw_rad": YAW, "base_m": 1.38, "snap": False})
     x = r.json()["placement"]
     assert x["base_m"] == 1.38 and x["cab"]["base_mm"] == 1380
+
+
+def test_wall_cabinets_can_be_picked_together_and_keep_their_height(row):
+    a, b = row.put("wall", -1.0, 350, base_mm=1400), row.put("wall", 0.0, 350, base_mm=1400)
+    r = row.post("selection", {"op": "move", "ids": [a, b], "delta_xz": [0.1, 0]})
+    assert r.status_code == 200 and r.json()["applied"], r.text[:300]
+    assert [row.now()[i]["base_m"] for i in (a, b)] == [1.4, 1.4]
