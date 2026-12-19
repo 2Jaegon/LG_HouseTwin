@@ -1410,6 +1410,7 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .ci-f input:focus { outline: 2px solid var(--lg); outline-offset: 1px; border-color: transparent; }
 .ci-f input:disabled { background: transparent; color: var(--graphite); }
 .ci-fields .ci-f:not(.fixed) input { font-weight: 500; color: var(--graphite); }
+[data-ci-slot] { margin-bottom: 10px; }
 .ci-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .ci-acts button { min-height: 44px; margin: 0; justify-content: center; }
 .cab-kicker { font-size: 13px; font-weight: 600; color: var(--graphite); }

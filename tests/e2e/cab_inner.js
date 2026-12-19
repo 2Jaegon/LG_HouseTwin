@@ -16,7 +16,7 @@ const ok = (c, s) => { console.log(c ? "  ok" : "FAIL", s); if (!c) fails++; };
   const made = await ctx.request.post(`${API}/api/projects`, { multipart: { scanned_by: "customer", file: { name: "home.usdz", mimeType: "application/octet-stream", buffer: fs.readFileSync(path.join(__dirname, "../../data/samples/ugscan_2026-11-18.usdz")) } } });
   const { project_id: PID, share_token: TOKEN } = await made.json();
   const head = { "X-Share-Token": TOKEN || "", "Content-Type": "application/json" };
-  const call = async (method, p, data) => { const r = await ctx.request.fetch(`${API}/api/projects/${PID}${p}`, { method, headers: head, ...(data ? { data } : {}) }); if (!r.ok()) throw Error(`${method} ${p} ${r.status()} ${(await r.text()).slice(0, 200)}`); return r.json().catch(() => null); };
+  const call = async (method, p, data) => { const r = await ctx.request.fetch(`${API}/api/projects/${PID}${p}`, { method, headers: head, maxRetries: 3, ...(data ? { data } : {}) }); if (!r.ok()) throw Error(`${method} ${p} ${r.status()} ${(await r.text()).slice(0, 200)}`); return r.json().catch(() => null); };
   const cab = async (id) => (await call("GET", "")).scene_state.placements.find((q) => q.placement_id === id);
   try {
     await call("PUT", "/objects/hidden", { hidden: true });
@@ -97,6 +97,22 @@ const ok = (c, s) => { console.log(c ? "  ok" : "FAIL", s); if (!c) fails++; };
       await shot(page, `4_${kind}_${p?.style || ""}`);
       await call("DELETE", `/placements/${id}`); await page.waitForTimeout(2500);
     }
+
+    console.log("벽면 세트");
+    let run = null; // 문·창을 안 막는 첫 자리
+    for (const q of room.walls) for (const at of [3000, 2000, 1000, 0]) run ||= await call("POST", "/runs", { wall_id: q.wall_id, absolute: true, rows: { base: [{ kind: "base", parts: { style: "drawer" }, s_mm: at }], wall: [{ kind: "wall", parts: { style: "open" }, s_mm: at }] } }).catch(() => null);
+    const rid = run.run.run.run_id, inRun = async () => (await call("GET", "")).scene_state.placements.filter((q) => q.cab?.run?.id === rid);
+    const top = (await inRun()).find((q) => q.cab.kind === "wall");
+    await page.waitForTimeout(4000);
+    await pick(page, top.placement_id); await page.click("#cabRunEdit"); await page.waitForTimeout(5000);
+    if (!(await page.locator("[data-modpane]").count())) { await page.evaluate(() => { const g = [...document.querySelectorAll(".el-mod")].at(-1); for (const t of ["pointerdown", "pointerup"]) g?.dispatchEvent(new PointerEvent(t, { bubbles: true, pointerId: 1 })); }); await page.waitForTimeout(1500); }
+    ok(await page.locator(".re-props .ci-fig.outer").count() === 1, "세트 편집에도 장 크기 그림이 있다"); await shot(page, "7_세트_치수");
+    await page.click('[data-modpane="inner"]'); await page.waitForTimeout(500);
+    const c0 = await page.locator(".re-props [data-ci-cell]").count();
+    await page.click('.re-props [data-ci-step="cell:1"]'); await page.waitForTimeout(4000);
+    ok(await page.locator(".re-props [data-ci-cell]").count() === c0 + 1, `세트 편집 안쪽 ${c0}칸 → ${c0 + 1}칸`); await shot(page, "8_세트_안쪽");
+    await page.locator(".run-ed button", { hasText: "변경 저장" }).first().click(); await page.waitForTimeout(6000);
+    ok((await inRun()).some((q) => q.cab.parts.inner), "세트를 저장하면 나눈 칸도 저장된다");
 
     console.log("휴대폰");
     const id = (await call("POST", "/cabinets", { kind: "wall", parts: { style: "open" } })).placement.placement_id;

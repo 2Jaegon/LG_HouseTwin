@@ -23,6 +23,28 @@ LG 가전을 고르면 그 모델이 들어갈 **빈 공간을 가진 장**을 �
 - 장을 지우면 안에 넣은 가전도 같이 빠진다. 복사하면 부재·마감은 그대로, 가전은 따라가지 않는다.
 - 목록에서 그냥 놓은 장(되돌리기·MCP)도 그 종류의 기본 부재로 장이 된다.
 
+## 안쪽 칸 (recommender/cab_inner.py, 웹 js/cabinner.js)
+장 바깥 크기는 그대로 두고 속을 몇 칸으로 나눌지, 칸마다 너비·높이·깊이를 얼마로 할지 정한다. 두 파일은 같은 계산이고 `tests/unit/test_worker_cabinet_parts.py`가 부재 자리까지 맞춰 본다.
+
+- 저장: `cab.parts.inner = {"<자리>": [{mm, cells: [{mm, d?}, …]}, …]}`. `mm`가 비면 남는 치수를 똑같이 나눠 갖는다. `d`는 앞에서 잰 칸 깊이, 비우면 끝까지. 없는 자리는 예전처럼 기본 칸으로 그린다.
+- 선반 자리는 큰 칸이 세로 줄(왼쪽부터, 너비), 작은 칸이 그 줄의 칸(위부터, 높이)이다. 사이 판은 18 mm. 얕은 칸은 그 깊이에 9 mm 속 뒷판을 세운다.
+- 서랍 자리는 큰 칸이 서랍 단(위부터, 앞판 높이), 작은 칸이 그 단의 좌우 서랍(너비)이다. `d`는 서랍 통 깊이.
+- 손으로 정하는 칸은 50 mm부터. 선반 자리는 6줄 × 9칸, 서랍은 6단 × 6칸까지. 안 들어가는 값은 화면이 되는 범위를 알려 주고, 서버도 거절한다.
+- 장을 줄여 정한 값이 안 들어가면 저장값은 두고 같은 비율로 줄여 그린다. 다시 키우면 정한 값으로 돌아온다.
+- 선반·서랍 개수(`shelves`·`drawers`·`niche_dividers`)만 새로 보내면 그 자리의 나눈 칸은 지운다. `inner: {}`는 모두 기본으로.
+
+| 장 | 나눌 수 있는 자리 |
+|---|---|
+| 하부장·인덕션 하부장·상부장·팬트리·유리장·낮은 장·싱크 하부장 | 안쪽(`main`). 서랍형이면 서랍(`drawers`), 오픈 칸이 있으면 오픈 칸(`niche`) |
+| 오븐 키큰장 | 오븐 위(`up`)·아래(`low`) |
+| 냉장고장·키큰 가전장 | 위 수납 칸(`up`). 가전 칸은 설치 치수라 나누지 않는다 |
+| TV장 | 양옆(`l`·`r`)·위(`u`)·TV 아래(`m`) |
+| 코너장 | 이 벽 쪽(`main`). 꺾인 속은 문이 닿지 않아 뺀다 |
+| 수납 아일랜드 | 앞(`front`)·뒤(`back`). 양쪽 서랍이면 깊이를 반씩 쓴다 |
+| 식기세척기 자리·후드장·상판·틈막이판·측면 마감판 | 없음 (가전 자리이거나 속이 없다) |
+
+화면: 맞춤장 사이드바 '안쪽' 탭과 벽면 세트 편집의 '안쪽'이 같은 판(`js/cabinnerpanel.js`)을 쓴다. 정면 그림에서 칸을 누르고 개수와 치수를 고친다. 이 탭을 보는 동안만 3D에서 문과 서랍 앞판을 떼고 고른 칸을 칠한다. '치수' 탭은 정면 그림 둘레에서 장 너비·높이·깊이를 고친다.
+
 ## 판정 (recommender/cabinet_fit.py)
 - 기준은 `data/catalog/install_rules.json`에 **모델별로** 적힌 것만 쓴다. 같은 카테고리 다른 모델 값으로 채우지 않는다.
 - 결과: 적합 = 검사 범위의 필수 조건 모두 충족 · 조건부 = 추가 조치 필요 · 불가 = 필수 조건 미충족 · 판정 불가 = 공식 규칙이나 필요한 실측값 없음(외형 비교는 보여 준다).
@@ -56,4 +78,4 @@ LG 가전을 고르면 그 모델이 들어갈 **빈 공간을 가진 장**을 �
 - `POST /api/projects/{pid}/cabinets/finish` `{ids, part, finish}`
 
 ## 테스트
-`tests/unit/test_cabinet.py`, `tests/unit/test_cabinet_fit.py`, `tests/integration/test_cabinet_api.py`, `tests/web/cabinet.test.mjs`, 화면 `tests/e2e/builtin_kitchen.js`.
+`tests/unit/test_cabinet.py`, `tests/unit/test_cabinet_fit.py`, `tests/integration/test_cabinet_api.py`, `tests/web/cabinet.test.mjs`, 화면 `tests/e2e/builtin_kitchen.js`. 안쪽 칸은 `tests/unit/test_cab_inner.py`, `tests/unit/test_cab_inner_api.py`, `tests/web/cab-inner*.test.mjs`, 화면 `tests/e2e/cab_inner.js`.
