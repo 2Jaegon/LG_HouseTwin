@@ -14,7 +14,7 @@ from core.models import Product, Room
 from . import geometry as g
 from .fit import FitConfig
 from .collide import env, span
-from .pose import EPS, WALL_LIKE, Pose, _nearest_wall, _wall_height, product_size, rect, wall_rect, overlaps
+from .pose import EPS, WALL_LIKE, Pose, _nearest_wall, _wall_height, product_size, rect, wall_obstacles, overlaps
 
 BAND_TRIM_M = 0.002   # 띠를 이만큼 줄여서 모서리만 스치는 것(등 뒤 벽 등)은 옆 틈으로 세지 않는다
 OK_TOL_MM = EPS * 1000  # 부동소수 오차만 허용; 표시 반올림을 제조사 설치 여유로 더하지 않는다
@@ -80,7 +80,8 @@ def _clip(poly: Sequence[g.Pt], axis: int, lo: float, hi: float) -> list[g.Pt]:
 def _obstacles(room: Room, others: Iterable[dict], hidden: Iterable[str], base: float, top: float):
     """(종류, id, 바닥 사각형, 옆 가전이 요구하는 옆 여유 mm). 높이가 겹치지 않는 것은 뺀다."""
     hidden = set(hidden)
-    out = [("wall", w.wall_id, wall_rect(w), 0.0) for w in room.walls if w.wall_id not in hidden]
+    out = [("wall", w.wall_id, poly, 0.0) for w in room.walls if w.wall_id not in hidden
+           for poly, lo in wall_obstacles(w, room.openings) if lo < top - EPS]
     for o in room.objects:
         if o.object_id in hidden:
             continue

@@ -18,7 +18,7 @@ function editor() {
     armed: null, selPl: null, selObj: null, drag: null, drag3d: null, hovering: true,
     armedYaw: 0, armedVerdict: 'unknown', mode: 'move', wallPicking: false, wallDraw: null,
     armedRouter: false, armedStart: false, lastHover: [1, 1], catalogDraft: null,
-    hangs: () => false, armedSize: () => [1, 2, 1], snapAt: (_sku, _size, xz, yaw) => ({xz, yaw}),
+    flatSkus: () => ['decor:rug'], hangs: () => false, armedSize: () => [1, 2, 1], snapAt: (_sku, _size, xz, yaw) => ({xz, yaw}),
     slotArg: () => ({slot:false}), syncMode: noop, setHint: noop, renderLib: noop,
     renderInspector: noop, renderDecorLib: noop, guideInfo: null, ghost: noop,
     showGaps: r => shown.push(gapNotes(r?.gaps).map(n => n.text)),
@@ -83,9 +83,9 @@ test('카탈로그 미리보기에서 옆에 붙일 때 두 모델 중 더 큰 �
   const {snapPose} = await import('../../apps/web/js/snap.js');
   const state = {sku:fridge, size_m:[.914,1.86,.709]};
   const other = {sku:'decor:basecab', center_xz:[0,0], size_m:[.6,.9,.709], yaw_rad:Math.PI/2};
-  const env = {catalogDraft:{state:()=>state},standingWalls:()=>[],project:{scene_state:{placements:[other]}},
+  const env = {catalogDraft:{state:()=>state},snapWalls:()=>[],snapSolids:()=>[],project:{scene_state:{placements:[other]}},
     snapPose,snapReach:()=>null,snappable:()=>true,SNAP_WALL_M:.2,prodOf:sku=>catalog.find(p=>p.sku===sku),
-    sideNeed:sku=>(env.prodOf(sku)?.clearance_mm?.side || 0)/1000, placeClear:sku=>env.prodOf(sku)?.clearance_mm};
+    flatSkus: () => [], sideNeed:sku=>(env.prodOf(sku)?.clearance_mm?.side || 0)/1000, placeClear:sku=>env.prodOf(sku)?.clearance_mm};
   const start=source.indexOf('  const snapCatalog ='), end=source.indexOf('\n  };', start);
   const snap=vm.runInNewContext(source.slice(start,end+5)+';snapCatalog',env);
   for(const [sku, neighbor, required] of [[fridge, 'decor:basecab', 4], [second, fridge, 50], [fridge, second, 50]]) {
@@ -95,7 +95,7 @@ test('카탈로그 미리보기에서 옆에 붙일 때 두 모델 중 더 큰 �
   }
   state.sku=second;
   env.project.scene_state.placements=[];
-  env.standingWalls=()=>[{start:[-2,0],end:[2,0],thickness_m:.1}];
+  env.snapWalls=()=>[{start:[-2,0],end:[2,0],t:.1}];
   const atWall=snap([0,.05+state.size_m[2]/2+.01],Math.PI/2);
   assert.ok(Math.abs((atWall.xz[1]-.05-state.size_m[2]/2)*1000-50)<1e-6);
 });
