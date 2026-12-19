@@ -2,7 +2,7 @@ import { needsSummary } from "./catalogconversation.js";
 // 화면: 우리 집 가상 리모델링 (제품 배치, 색·재질, 살아 보기)
 import { ringRadius } from "./rotring.js";
 import { $app, cleanup, LABEL, SOFT_FIT_NOTES, shownVerdict, CLEARANCE_OPEN, clearanceOpen, PURPOSE, USE, CATEGORY, CATEGORY_GROUP, DIM, OBJ, NOTE, esc, safeHex, safeHref, mm, api, apiUrl, post, put, toast, guard,
-  rememberHome, forgetHome, uiState, saveUiState, saveHomeThumb, currentUser } from "./core.js";
+  rememberHome, forgetHome, uiState, saveUiState, currentUser } from "./core.js";
 import { wants } from "./prefs.js";
 import { josa } from "./josa.js";
 import { makeViewer, modelReady, setProductSurfaces } from "./viewer.js";
@@ -913,11 +913,7 @@ export async function customer(pid) {
     setView("plan", false, false);
   }
   const saveCamera = () => { if (viewer.planOnly) return; try { saveUiState(pid, { cam: viewer.camera() }); } catch { /* 이미 닫힌 화면 */ } };
-  // 첫 화면 ‘최근에 만든 집’ 카드에 쓸 미리보기. 3D가 다 뜬 뒤와 화면을 떠날 때 찍는다
-  let thumbT = 0;
-  const saveThumb = () => { if (viewer.planOnly) return; try { if (project && room && !viewer.walking()) saveHomeThumb(pid, viewer.thumb()); } catch { /* 미리보기는 없어도 된다 */ } };
-  const thumbSoon = () => { clearTimeout(thumbT); thumbT = setTimeout(saveThumb, 4000); };
-  cleanup.push(() => clearTimeout(thumbT), saveThumb, saveCamera, () => viewer.dispose()); // 화면을 떠나기 전에 미리보기와 카메라부터 적어 둔다
+  cleanup.push(saveCamera, () => viewer.dispose()); // 화면을 떠나기 전에 카메라부터 적어 둔다
   window.addEventListener("pagehide", saveCamera);
   cleanup.push(() => window.removeEventListener("pagehide", saveCamera));
   const restoredCam = viewer.setCamera(saved.cam);
@@ -7146,7 +7142,6 @@ export async function customer(pid) {
     renderPlanDiff(document.getElementById("diffBar"), { pid, project, room, viewer, put, refresh: () => refresh(true), toast });
     // glb(벽·가구·색)는 바뀌었을 때만 다시 받는다. 놓은 제품은 화면에서 직접 그린다.
     const sceneKey = JSON.stringify([project.scene_state.materials, project.scene_state.finish, project.scene_state.finish_ids, project.scene_state.room_finishes, project.scene_state.room_floors, ROOMS.sides, ROOMS.zone_sides, (zones || []).map((z) => [z.zone_id, z.polygon_m]), FIN.length, project.scene_state.hidden_objects, project.scene_state.hidden_walls, project.scene_state.hidden_openings, project.scene_state.object_colors, project.scene_state.object_part_colors, project.scene_state.object_poses, ROOMS.bath_sinks, room.walls.map((w) => [w.measured, w.start, w.end, w.scanned?.height_m, w.thickness_m]), room.openings]); // 도면으로 벽선·높이·문·창만 바뀌어도 3D를 다시 그린다
-    thumbSoon();
     if (sceneKey !== lastSceneKey) { lastSceneKey = sceneKey; viewer.setObjects(room.objects, project.scene_state.object_colors, project.scene_state.object_part_colors, objectLooks(room.objects, ROOMS.bath_sinks)); viewer.setFinishes(finishSet()); viewer.load(apiUrl(`/api/projects/${pid}/files/scene.glb`)); }
     document.getElementById("hud").textContent = `빈 곳 끌기 회전 · 휠 확대 · 휠 누르고 끌기 이동 · 누르면 고르기 · WASD 카메라 · ${project.scene.engine === "blender" ? "Blender 장면" : "스캔 치수 장면"}`;
   };
