@@ -10,6 +10,17 @@ from .kitchen_area import foot, foot_inside
 from .kitchen_design import island_program
 
 
+def _link_island_appliance(service, project, spec, cabinet_id, sku):
+    from .service_runs import app_keep_home
+
+    allowed = spec.get("reuse_ids") or ()
+    existing = next((p for p in project["scene_state"]["placements"]
+                     if p["placement_id"] in allowed and p["sku"] == sku and not p.get("in_cab") and not p.get("cab")), None)
+    if existing is not None:
+        app_keep_home(existing)
+    service._run_link(project, cabinet_id, {"id": existing["placement_id"]} if existing else {"sku": sku})
+
+
 def build(service, room, project, spec, apps, wall_plan):
     if spec.get("island_shape") or spec.get("island_size_mm"):
         return _build_shaped(service,room,project,spec,apps,wall_plan)
@@ -134,7 +145,7 @@ def build(service, room, project, spec, apps, wall_plan):
         existing.append(x)
         ids.append(ident)
         if sku:
-            service._run_link(project,ident,{"sku":sku})
+            _link_island_appliance(service, project, spec, ident, sku)
             child=next(p for p in existing if p.get("in_cab")==ident)
             child.update(island=True,planning_role=m["role"],utility_moved=m["role"]=="dishwasher")
         pos+=m["w"]
@@ -351,7 +362,7 @@ def _build_shaped(service,room,project,spec,apps,wall_plan):
            "verdict":"unknown","reasons":[],"island":True,"planning_role":module["role"],"utility_moved":module["role"] in ("sink","dishwasher")}
         existing.append(x);ids.append(ident)
         if sku:
-            service._run_link(project,ident,{"sku":sku})
+            _link_island_appliance(service, project, spec, ident, sku)
             child=next(p for p in existing if p.get("in_cab")==ident)
             child.update(island=True,planning_role=module["role"],utility_moved=module["role"]=="dishwasher")
     bays=[]

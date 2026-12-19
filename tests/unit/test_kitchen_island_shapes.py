@@ -95,6 +95,24 @@ def test_build_generates_actual_shape_geometry_and_reports_actual_outer_size(isl
         assert all(b["depth_mm"]>=381 and b["width_mm"]>=610 and b["clear_height_mm"]>=686 for b in result["seating_bays"])
 
 
+def test_island_links_the_existing_dishwasher_selected_for_reuse(island_env):
+    sku = "DUB61TBE"
+    apps = {"dishwasher": {"sku": sku}}
+    assert build(island_env, size=(3000, 1050), island_function="sink", apps=apps)
+    scene = island_env[2]["scene_state"]
+    original = next(x for x in scene["placements"] if x["sku"] == sku)
+    original.pop("in_cab")
+    original["cab_made"] = False
+    original["center_xz"] = [1.0, 5.0]
+    scene["placements"] = [original]
+    result = build(island_env, size=(3000, 1050), island_function="sink", apps=apps,
+                   reuse_ids=[original["placement_id"]])
+    assert result
+    units = [x for x in scene["placements"] if x["sku"] == sku]
+    assert units == [original]
+    assert original["in_cab"] in result["placement_ids"]
+
+
 def test_generous_variant_is_physically_larger_than_compact(island_env):
     service,room,_,wall_plan=island_env
     a=(service,room,{"scene_state":{"placements":[]}},wall_plan)
