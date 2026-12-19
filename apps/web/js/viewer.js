@@ -49,7 +49,7 @@ import { coveredSkip, quietSkip } from "./framegate.js";
 import { createEdgePan, perspectiveWorldPerPixel } from "./edgepan.js";
 import { createVisibleFloorOrigin } from "./previeworigin.js";
 import { longPress } from "./boxselect.js";
-import { builtWallLook, finishMaterial, dressRoom, furnish, shadowShell, cutWalls, wallUnderRay, wallPieces, piecesGeometry, outlineGeometry, furnitureTemplate, fitFurniture, fitDoor, tintFurniture, glassLook, WIDE_DOOR_M, WIDE_WINDOW_M } from "./room3d.js";
+import { builtWallLook, finishMaterial, dressRoom, furnish, swapCloset, shadowShell, cutWalls, wallUnderRay, wallPieces, piecesGeometry, outlineGeometry, furnitureTemplate, fitFurniture, fitDoor, tintFurniture, glassLook, WIDE_DOOR_M, WIDE_WINDOW_M } from "./room3d.js";
 
 // 가구 모델·무늬를 받는 중인지 (3D를 다 그렸는지 알릴 때 쓴다)
 let assetsLoading = false;
@@ -276,6 +276,7 @@ export function makeViewer(el, handlers = {}) {
   let objectLooks = {};          // 스캔 가구 id → 그릴 모양 (욕실 개수대는 basin)
   let objectColors = {};         // 스캔 가구 id → 고른 색
   let objectPartColors = {};     // 스캔 가구 id → {부위: 색}
+  let closets = {};              // 붙박이장 id → 고른 디자인과 부재 (서버 /closets)
   let model = null, framed = false, keepCam = false, alive = true, walls = [], center = new THREE.Vector3();
   let sceneVisibility = { objects: new Set(), walls: new Set(), openings: new Set() }, sceneVisibilityKey = "";
   const hiddenVisibility = new WeakMap();
@@ -2268,7 +2269,7 @@ export function makeViewer(el, handlers = {}) {
           restoreObjectOffsets();
           queueMicrotask(() => { if (alive && model === mine) { syncRoomVisibility(mine); syncObjectOffsets(); openingDoors.attach(mine); invalidateOcclusion(); } });
           return true;
-        }, (id) => objectCats[id], (id) => objectColors[id], (id) => objectPartColors[id], (id) => objectLooks[id]);
+        }, (id) => objectCats[id], (id) => objectColors[id], (id) => objectPartColors[id], (id) => objectLooks[id], (id) => closets[id]);
         syncRoomVisibility(model);
         scene.add(model);
         syncObjectOffsets();
@@ -3193,6 +3194,16 @@ export function makeViewer(el, handlers = {}) {
     /** 3D에 입힐 실제 벽지·바닥재 { wall?, floor? }. 다음 load부터 반영 */
     setFinishes(f) { finishSet = f || {}; if (last.list.length) api.setPlacements(last.list, last.selectedId); }, // 세운 벽 벽지도 다시
     setObjects(objects, colors, partColors, looks) { objectCats = Object.fromEntries((objects || []).map((o) => [o.object_id, o.category])); objectColors = colors || {}; objectPartColors = partColors || {}; objectLooks = looks || {}; },
+    /** 붙박이장 디자인과 부재 {id: {parts, front, …}}. 달라진 장만 그 자리에서 바꿔 그린다 (집을 다시 불러오지 않는다) */
+    setClosets(next) {
+      const old = closets, boxes = [];
+      closets = next || {};
+      restoreObjectOffsets(); // 잠깐 비켜 둔 자리를 새 장의 제자리로 알지 않게
+      model?.traverse((o) => { if (o.isMesh && closets[o.name] && !o.userData.shared && o.userData.kind === "object") boxes.push(o); });
+      const changed = boxes.filter((b) => JSON.stringify(old[b.name]) !== JSON.stringify(closets[b.name]) && swapCloset(b, closets[b.name]));
+      syncObjectOffsets();
+      if (changed.length) { openingDoors.attach(model); invalidateOcclusion(); }
+    },
     /** 화면에 그린 것 세기 (E2E 확인용) */
     stats() {
       let furniture = 0;

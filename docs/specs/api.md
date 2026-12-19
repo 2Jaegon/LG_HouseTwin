@@ -88,6 +88,8 @@
 | DELETE | `/api/projects/{pid}/placements/{plid}` | 빼기 |
 | PUT | `/api/projects/{pid}/objects/{oid}/hidden` | `{hidden}` 기존 가구 치우기 |
 | PUT | `/api/projects/{pid}/objects/{oid}/color` | `{hex}` 스캔한 가구 색 바꾸기 (`null`이면 원래 색) |
+| GET | `/api/projects/{pid}/closets` | 도면 붙박이장마다 `{door, open, opens, handle, handles, fits, doors, doors_min, doors_max, front, metal, custom, parts}`. `parts`는 3D 부재, `custom`은 손님이 고른 적이 있는지 |
+| PUT | `/api/projects/{pid}/closets` | `{designs: {oid: {door?, open?, handle?, doors?, front?, metal?} \| null}}` 장마다 디자인을 통째로 바꾼다. `null`이면 처음 모습. 하나라도 잘못되면 아무것도 안 바꾼다. 답은 GET과 같다 |
 | GET | `/api/samples/{name}` | 샘플 스캔 (`apt_living_kitchen.usdz`, `studio_living.usdz`, `synthetic_room.usdz`, `ugscan_2026-11-18.usdz`) |
 | PUT | `/api/projects/{pid}/openings/{oid}/hidden` | 스캔·도면에서 읽은 문·창 없애기·되돌리기 (`{hidden}`). 잘못 읽은 문도 지운다 |
 | PUT | `/api/projects/{pid}/openings/{oid}/hang` | `{hinge: start·end·both, swing: left·right}` 여닫이문 여는 쪽 정하기. 경첩은 벽 start 쪽 끝·end 쪽 끝·양쪽, 열리는 쪽은 벽 start→end 방향의 왼쪽·오른쪽. 창·미닫이문은 422. 도면을 맞춘 스캔 집은 도면 좌표로 적어 두었다가 도면을 다시 맞춰도 그대로 단다. 편집기에서 문을 누르면 나오는 '안팎 바꾸기'·'경첩 바꾸기' |

@@ -82,6 +82,20 @@ def test_reset_or_missing_builtin_colors_keep_defaults_and_ignore_secondary_door
     assert materials["builtin:a_niche"].color == lin("#ded9cd")
 
 
+def test_chosen_design_paints_doors_handles_and_splits_ribs():
+    o = builtin()
+    o["extras"]["builtin_design"] = {"front": {"hex": "#6E4C34", "kind": "wood"}, "metal": {"hex": "#B79A63", "kind": "metal"}}
+    o["extras"]["builtin_parts"] += [
+        {"key": "handle_1", "size": [.012, .8, .012], "center": [0, 1, .3], "material": "metal"},
+        {"key": "gap", "size": [1, 2.3, .002], "center": [0, 1.2, .27], "material": "gap"},
+        {"key": "rib_1", "size": [.4, 2.3, .007], "center": [0, 1.2, .29], "material": "white", "ribs": 8}]
+    made, materials, lin = render_branch([o])
+    assert materials["builtin:a_white"].color == lin("#6E4C34")
+    assert materials["builtin:a_metal"].color == lin("#B79A63") and materials["builtin:a_metal"].metal > .5
+    assert materials["builtin:a_gap"].color != materials["builtin:a_white"].color
+    assert len([k for k in made if k.startswith("builtin:a:rib_1")]) == 8
+
+
 def opening(kind="opening", closet=False):
     return {"name": "front", "kind": kind, "center": [2, 1.2, 1], "size": [1.2, 2.4, .12],
             "yaw": 0, "extras": {"closet": closet}}
