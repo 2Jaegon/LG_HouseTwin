@@ -11,7 +11,7 @@ import math
 import os
 
 from recommender import bay, cab_addons
-from recommender.cabinet import KINDS, cavity_floor_mm, interior, leg_lift_mm, kinds_list, normalize, palette, suggest, with_inside
+from recommender.cabinet import KINDS, cavity_floor_mm, forget_finish_tints, interior, leg_lift_mm, kinds_list, normalize, palette, suggest, with_inside
 from recommender.cabinet_fit import _need, borrow_need, judge, load_rules, size_bay
 from recommender.fronts import door_front_z, handles
 from recommender.door_clearance import door_front_context, wall_solid_obstacles
@@ -469,6 +469,7 @@ class CabinetMixin:
         for k in ("outer_mm", "parts", "measured_mm", "finish"):
             if patch.get(k) is not None:
                 cur[k] = {**(cur.get(k) or {}), **patch[k]}
+        forget_finish_tints(cur, patch.get("finish") or {})
         for k in ("mode", "glass", "base_mm"):
             if patch.get(k) is not None:
                 cur[k] = patch[k]
@@ -696,7 +697,9 @@ class CabinetMixin:
             if part == "glass":
                 x["cab"] = self._cab_cfg({**x["cab"], "glass": finish}) if "glass" in x["cab"] else x["cab"]
             else:
-                x["cab"] = self._cab_cfg({**x["cab"], "finish": {**x["cab"]["finish"], part: finish}})
+                cfg = {**x["cab"], "finish": {**x["cab"]["finish"], part: finish}}
+                forget_finish_tints(cfg, (part,))
+                x["cab"] = self._cab_cfg(cfg)
         self._save_project(p)
         out = self._rebuild(pid)
         out["placements"] = [self._find_placement(self.get_project(pid), i) for i in ids]

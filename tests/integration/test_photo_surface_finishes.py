@@ -1,3 +1,4 @@
+from copy import deepcopy
 from types import SimpleNamespace
 
 from core import ai_reference
@@ -5,6 +6,74 @@ from recommender.style_ref import ReferenceAnalysis
 from worker.glb import _cabinet_material
 
 from .test_design_profile_apply import env, geometry
+
+
+def test_cabinet_photo_uses_observed_colors_without_touching_the_scene(env):
+    svc, client, pid, zid, outside = env
+    before = svc.get_project(pid)
+    body = {"action": "cabinet_finishes", "zone_id": zid, "photo_materials": {
+        "upper": "#d9c7b6", "upper_kind": "gloss", "upper_side": "#b4a28e", "upper_side_kind": "wood",
+        "lower": "#e1dbcf", "lower_kind": "matte", "counter": "#e8e1d6", "counter_kind": "stone",
+        "island": "#302824", "island_kind": "stone_veined", "island_counter": "#342e2a",
+        "island_counter_kind": "stone_veined", "island_side": "#30281e", "island_side_kind": "stone_veined",
+        "wall": "#080808", "floor": "#ffff00", "backsplash": "#ff00ff",
+    }}
+    route = f"/api/projects/{pid}/design/area"
+    res = client.post(f"{route}/preview", json=body)
+    assert res.status_code == 200, res.text
+    preview = res.json()
+    assert preview["ok"] and preview["can_apply"]
+    upper = next(p["cab"] for p in preview["scene_state"]["placements"]
+                 if p.get("cab", {}).get("kind") == "wall" and p["cab"].get("finish_tints"))
+    island = next(p["cab"] for p in preview["scene_state"]["placements"] if p.get("cab", {}).get("kind") == "island_storage")
+    assert _cabinet_material(upper, "front", "door1")["color"] == "#D9C7B6"
+    assert _cabinet_material(upper, "body", "side_r")["color"] == "#B4A28E"
+    assert _cabinet_material(island, "front", "door1")["color"] == "#302824"
+    assert _cabinet_material(island, "top", "counter")["color"] == "#342E2A"
+    assert _cabinet_material(island, "top", "waterfall_1")["color"] == "#30281E"
+    assert {row["kind"] for row in preview["surface_finishes"] if row["group"] == "island"} == {"stone_veined"}
+    original = {p["placement_id"]: p for p in before["scene_state"]["placements"]}
+    assert any(row["group"] == "lower" and row["slot"] == "front" for row in preview["surface_finishes"])
+    clone = deepcopy(preview["scene_state"])
+    for x in clone["placements"]:
+        if x.get("cab"):
+            old = original[x["placement_id"]]["cab"]
+            if x["placement_id"] == outside:
+                assert x == original[outside]
+            assert x["cab"]["finish"]["body"] == old["finish"]["body"]
+            assert x["cab"]["finish"]["handle"] == old["finish"]["handle"]
+            x["cab"]["finish"] = deepcopy(old["finish"])
+            x["cab"].pop("finish_tints", None)
+    assert clone == before["scene_state"]
+    assert svc.get_project(pid) == before
+    applied = client.post(f"{route}/apply", json={**body, "expected_fingerprint": preview["fingerprint"]})
+    assert applied.status_code == 200, applied.text
+    saved = svc.get_project(pid)
+    assert saved["scene_state"]["placements"] == preview["scene_state"]["placements"]
+    assert geometry(saved) == geometry(before)
+    assert client.post(f"{route}/apply", json={**body, "expected_fingerprint": preview["fingerprint"]}).status_code == 409
+    assert client.post(f"/api/projects/{pid}/assembly/undo").json()["scene_state"]["placements"] == before["scene_state"]["placements"]
+
+
+def test_cabinet_photo_targets_existing_kitchen_cabinet_in_selected_living_area(env, monkeypatch):
+    svc, client, pid, _, outside = env
+    zone = svc.create_zone(pid, "living", [[0, 4], [6, 4], [6, 5], [0, 5]])
+    before = svc.get_project(pid)
+    reference = ReferenceAnalysis(referenceId="photo", title="하부장 사진",
+                                  materialPreferences={"lower": "#b3a593", "lower_kind": "wood"})
+    monkeypatch.setattr(svc, "_read_photo", lambda *_args, **_kwargs: reference.model_dump(mode="json"))
+    draft = {"zone_id": zone["zone_id"]}
+    turn = svc._area_photo_turn(pid, "사진에서 하부장 도어의 색과 재질만 기존 가구에 입혀 줘.", "fixture", draft)
+    assert turn["status"] == "ready" and turn["area_action"] == "cabinet_finishes"
+    assert turn["object_changes"] == {"remove_ids": [], "remove_skus": [], "keep_labels": [], "remove_labels": []}
+    res = client.post(f"/api/projects/{pid}/design/area/preview", json={
+        **draft, "action": turn["area_action"], "photo_materials": turn["reference"]["materialPreferences"],
+    })
+    assert res.status_code == 200, res.text
+    preview = res.json()
+    assert [(s["id"], s["slot"], s["hex"]) for s in preview["surface_finishes"]] == [(outside, "front", "#B3A593")]
+    assert geometry(preview) == geometry(before)
+    assert svc.get_project(pid) == before
 
 
 def test_scoped_photo_finish_uses_separate_surfaces_without_changing_layout(env):

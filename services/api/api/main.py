@@ -1002,7 +1002,7 @@ class AreaFinishesIn(BaseModel):
 class AreaDesignIn(BaseModel):
     model_config = {"extra": "forbid"}
     zone_id: str = Field(min_length=1, max_length=40)
-    action: Literal["tv_storage", "finishes"]
+    action: Literal["tv_storage", "finishes", "cabinet_finishes"]
     reference_id: Optional[str] = Field(None, max_length=64)
     finishes: Optional[AreaFinishesIn] = None
     photo_materials: Optional[Materials] = None
