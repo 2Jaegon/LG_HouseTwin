@@ -87,6 +87,25 @@ def test_gemini_extraction_receives_request_as_visual_context(monkeypatch):
     assert analysis.materialPreferences.wall == "#cecdc4"
 
 
+def test_gemini_observations_survive_invented_preset_rules(monkeypatch):
+    sent = []
+    def parse(**params):
+        sent.append(params)
+        content = ('{"referenceId":"ignored","title":"오크 아일랜드","layoutPreferences":{"primary":"island"},'
+                   '"materialPreferences":{"island":"#cdae84"},"presetRules":{"requiredModules":["tall_appliance_niche"]}}')
+        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=content))])
+
+    client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(parse=parse)))
+    monkeypatch.setattr(ai_reference, "provider", lambda: "gemini")
+    monkeypatch.setattr(ai_reference, "chat_client", lambda *_args, **_kw: client)
+    analysis = ai_reference.analyze(b"photo", "image/jpeg", "original", request="사진처럼 배치해 줘")
+    assert analysis.layoutPreferences.primary == "island"
+    assert analysis.materialPreferences.island == "#cdae84"
+    assert analysis.presetRules is None
+    schema = sent[0]["response_format"]["json_schema"]["schema"]
+    assert "presetRules" not in schema["properties"]
+
+
 def test_photo_uses_only_visible_zone_wall_and_keeps_direct_floor_choice(env):
     svc, client, pid, zid, _ = env
     original = svc.get_project(pid)
