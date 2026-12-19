@@ -269,13 +269,8 @@ def normalize(cfg: dict) -> dict:
     inside = _designed(out)
     if any(v <= 0 for v in inside.values()) and kind not in ("counter", "filler", "end_panel", "cooktop_base"):
         raise ValueError("부재가 장보다 두꺼워 안쪽 공간이 없어요")
-    if "inner" in parts:
-        rs = cab_inner.regions(out)
-        if not rs:
-            raise ValueError(f"{spec['label']}은 안쪽을 나눌 수 없어요")
-        for key, count, n in (("main", "shelves", lambda q: max(len(x["cells"]) for x in q) - 1), ("drawers", "drawers", len)):
-            if key in rs and key in parts["inner"] and count in parts:  # 선반·서랍 개수를 읽는 곳도 맞게
-                parts[count] = n(parts["inner"][key])
+    if "inner" in parts and kind in cab_inner.NONE:
+        raise ValueError(f"{spec['label']}은 안쪽을 나눌 수 없어요")
     if cfg.get("preset"):
         out["preset"] = str(cfg["preset"])
     if cfg.get("dims_by") == "user":  # 프리셋 값을 손으로 바꾼 장 (치수 출처 표시)

@@ -15,8 +15,9 @@ MIN_MM = 50                 # 손으로 정하는 칸의 가장 작은 치수
 MAX_LINES, MAX_CELLS = 6, 9  # 선반 자리: 세로 줄 6, 한 줄에 칸 9 (선반 8). 서랍은 단 6, 한 단에 6
 RAILS = frozenset({"hanger", "hanger2", "rail", "rail2"})
 HAT_MM, ROD_DROP, ROD = 300, 51, 24  # 모자 선반 가운데 높이(천판 아래), 칸 윗면에서 옷봉까지, 옷봉 지름 (시안 값)
-ROD_MIN, ROD2_MIN = 800, 1200  # 직접 나눈 옷장: 이보다 높은 칸에만 옷봉 하나·둘
+ROD_MIN, ROD2_MIN = 600, 1000  # 직접 나눈 옷장: 이보다 높은 칸에만 옷봉 하나·둘
 BOWL_DEEP = 200
+NONE = frozenset({"dishwasher", "hood_cab", "counter", "filler", "end_panel"})  # 가전 자리이거나 속이 없다
 KEYS = frozenset({"main", "drawers", "niche", "low", "up", "l", "r", "m", "u", "front", "back"})
 # 선반·서랍 개수만 새로 받으면 직접 나눈 칸은 버린다
 COUNT_KEYS = {"shelves": ("main", "l", "r"), "drawers": ("drawers", "low", "front", "back"), "niche_dividers": ("niche",)}
@@ -46,7 +47,7 @@ def regions(cab: dict) -> dict[str, dict]:
     xl = -w / 2 + sum(p.get(k, 0) for k in ("filler_l", "end_l", "side_l"))
     xr = w / 2 - sum(p.get(k, 0) for k in ("filler_r", "end_r", "side_r"))
     fx0, fx1 = -w / 2 + p.get("filler_l", 0) + p.get("end_l", 0) + 1, w / 2 - p.get("filler_r", 0) - p.get("end_r", 0) - 1
-    if kind in ("dishwasher", "hood_cab", "counter", "filler", "end_panel"):
+    if kind in NONE:
         return {}
     if kind in ("fridge", "appliance_tall"):
         uh = p.get("upper_h", 0)
@@ -229,6 +230,15 @@ def clean(inner) -> dict:
                 raise ValueError("칸에는 치수와 깊이만 넣을 수 있어요")
             out[key].append({"mm": _mm(ln.get("mm"), "칸 치수"),
                              "cells": [{"mm": _mm(c.get("mm"), "칸 치수"), **({"d": _mm(c["d"], "칸 깊이")} if c.get("d") is not None else {})} for c in cs]})
+    return out
+
+
+def merge_parts(cur: dict | None, new: dict) -> dict:
+    """지금 부재에 새 값을 덮는다. 선반·서랍 개수만 새로 정하면 그 자리를 직접 나눈 칸은 푼다."""
+    out = {**(cur or {}), **new}
+    if out.get("inner") and "inner" not in new:
+        drop = {r for k, rs in COUNT_KEYS.items() if k in new for r in rs}
+        out["inner"] = {k: v for k, v in out["inner"].items() if k not in drop}
     return out
 
 

@@ -1786,7 +1786,7 @@ export async function customer(pid) {
   window.__lgbSelectObj = (id) => { if (!project) return; selPl = null; selObj = id === undefined ? room.objects.find((o) => o.plan_builtin)?.object_id ?? null : id; draw(); renderInspector(); return selObj; };
   const endRun = () => { const hd = studio.classList.contains("hd-on"); runEd = null; realState = null; studio.classList.remove("run-on", "hd-on", "hd-chat"); document.getElementById("hdToggle")?.remove();
     if (hd && document.getElementById("bot")?.classList.contains("open")) document.getElementById("botClose")?.click(); /* 설계 판이 같이 연 대화창도 같이 닫는다 (닫은 뒤 화면은 열기 전과 같게) */
-    viewer.markWall(null); syncHauniPrompt();setHint(); syncUndo(); }; // 모드 표시를 먼저 푼다: 3D 정리가 실패해도 반쪽만 닫히지 않게
+    viewer.setCabInside?.(null); viewer.markWall(null); syncHauniPrompt();setHint(); syncUndo(); }; // 모드 표시를 먼저 푼다: 3D 정리가 실패해도 반쪽만 닫히지 않게
   // 하우니와 설계하기: 설계 초안은 프로젝트마다 하나 (닫았다 열어도 이어 간다. 지우는 건 '처음부터'만)
   const DRAFT_KEY = `lgb-design-draft:${pid}`;
   const hauniDraft = {
@@ -1907,6 +1907,7 @@ export async function customer(pid) {
       currentScene:()=>project.scene_state,
       version:()=>project.version,
       preview: (ss) => { reviewFurnitureHidden = []; setRunScene(ss); draw(); },
+      inside: (id, box) => viewer.setCabInside?.(id, box),
       restore: (end) => { try { if (end) reviewFurnitureHidden = []; if (realState) setRunScene(realState); draw(); } finally { if (end) endRun(); } },
       // 모듈 하나를 놓거나 저장할 때마다: 저장된 장면을 원래 장면으로 삼는다 (취소해도 이미 놓은 것은 남는다)
       saved: (resp) => { realState = resp.scene_state; setRunScene(realState); if(Number.isInteger(resp.version))project.version=resp.version;document.dispatchEvent(new Event("lgb:changed")); },
@@ -5347,7 +5348,7 @@ export async function customer(pid) {
       document.getElementById('chkBox').hidden = true;
       openingDoors.panel(box); renderAct(); return;
     }
-    if (cabPage !== "inner" || !plOf(selPl)?.cab) showInside(null);
+    if (!runEd && (cabPage !== "inner" || !plOf(selPl)?.cab)) showInside(null); // 세트 편집 중에는 wallrun이 정한다
     if (cabPicking && (selPl || selObj || wallMove)) endCabPick(null); // 3D에서 다른 것을 고르면 고르기는 그만
     if (cabPicking) { renderCabPick(box); return; }
     const sel0 = selPl && project.scene_state.placements.find((q) => q.placement_id === selPl);

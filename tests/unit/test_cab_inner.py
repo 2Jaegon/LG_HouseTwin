@@ -1,7 +1,7 @@
 """맞춤장 안쪽 칸 나누기: 칸 수·칸 치수를 직접 정해도 장 바깥 크기는 그대로다 (지예 12-19)."""
 import pytest
 
-from recommender.cab_inner import MIN_MM, boards, cells, check, lines_of, regions, split
+from recommender.cab_inner import MIN_MM, boards, cells, check, lines_of, merge_parts, regions, split
 from recommender.cabinet import KINDS, normalize, STYLES
 
 
@@ -55,7 +55,7 @@ def test_five_spaces_with_one_exact_height_keep_the_outer_size():
     assert c["outer_mm"] == {"w": 800, "h": 700, "d": 350}
     hs = [h for _, h, _ in clear(c, "main")]
     assert hs[0] == 250 and len(set(hs[1:])) == 1 and len(hs) == 5
-    assert c["parts"]["shelves"] == 4
+    assert c["parts"]["shelves"] == 2  # 기본으로 되돌릴 때 쓰는 처음 개수는 그대로
 
 
 def test_columns_have_their_own_shelves():
@@ -158,3 +158,35 @@ def test_양쪽_서랍_아일랜드는_앞뒤_깊이를_반씩_나눈다():
     r = regions(cab)
     assert r["front"]["box"][2] == 0 and r["back"]["box"][5] == 0
     assert r["front"]["box"][5] == -r["back"]["box"][2]
+
+
+@pytest.mark.parametrize("kind,key,parts", [("wall", "main", {"style": "open"}), ("base", "drawers", {"style": "drawer"})])
+def test_나눈_칸을_비우면_처음_칸_수로_돌아온다(kind, key, parts):
+    base = normalize({"kind": kind, "parts": parts})
+    five = normalize({"kind": kind, "parts": {**parts, "inner": {key: [line(*[cell()] * 5)] if key == "main" else [line()] * 5}}})
+    assert len(clear(five, key)) == 5
+    assert clear(normalize({**five, "parts": {**five["parts"], "inner": {}}}), key) == clear(base, key)
+
+
+def test_위_수납장을_나눈_뒤에도_없앨_수_있다():
+    c = normalize({"kind": "fridge", "parts": {"inner": {"up": [line(), line()]}}})
+    gone = normalize({**c, "parts": {**c["parts"], "upper_h": 0}})
+    assert regions(gone) == {}
+    back = normalize({**gone, "parts": {**gone["parts"], "upper_h": c["parts"]["upper_h"]}})
+    assert len(clear(back, "up")) == 2
+
+
+def test_개수만_새로_정하면_그_자리만_푼다():
+    inner = {"main": [line()], "niche": [line()]}
+    assert merge_parts({"shelves": 2, "inner": inner}, {"shelves": 1}) == {"shelves": 1, "inner": {"niche": [line()]}}
+    assert merge_parts({"inner": inner}, {"shelves": 1, "inner": inner})["inner"] == inner
+
+
+@pytest.mark.parametrize("style,h,rods", [("hanger", 1150, 1), ("hanger2", 1500, 2)])
+def test_옷장_칸_깊이만_고쳐도_옷봉은_그대로(style, h, rods):
+    c = normalize({"kind": "tall", "outer_mm": {"w": 600, "h": h, "d": 600}, "parts": {"style": style}})
+    r = regions(c)["main"]
+    n = lambda cfg: sum(b["role"] == "rod" for b in boards(cfg, "main"))  # noqa: E731
+    own = [{"mm": q.get("mm"), "cells": [dict(x) for x in q["cells"]]} for q in r["lines"]]
+    own[0]["cells"][0]["d"] = 300
+    assert n(c) == n(normalize({**c, "parts": {**c["parts"], "inner": {"main": own}}})) == rods

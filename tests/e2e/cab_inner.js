@@ -71,6 +71,11 @@ const ok = (c, s) => { console.log(c ? "  ok" : "FAIL", s); if (!c) fails++; };
     for (let i = 0; i < 6 && (await cab(ids.wall)).cab.parts.inner; i++) { await page.click("#undo"); await settle(page); }
     ok(!(await cab(ids.wall)).cab.parts.inner, "끝까지 되돌리면 처음 세 칸으로");
 
+    await page.click('[data-ci-step="cell:1"]'); await settle(page);
+    await page.click("[data-ci-reset]"); await settle(page);
+    ok(await page.locator("[data-ci-cell]").count() === 3 && (await page.locator("[data-ci-reset]").isDisabled()), "'처음대로'를 누르면 처음 세 칸");
+    for (let i = 0; i < 4 && (await page.locator("#undo").isEnabled()); i++) { await page.click("#undo"); await settle(page); }
+
     console.log("치수 탭");
     await pick(page, ids.wall, "size"); await shot(page, "3_치수탭");
     const wide = () => page.evaluate(() => Number(document.querySelector(".ci-fig.outer .ci-svg").getAttribute("width")) / Number(document.querySelector(".ci-fig.outer .ci-svg").getAttribute("height")));
@@ -113,6 +118,9 @@ const ok = (c, s) => { console.log(c ? "  ok" : "FAIL", s); if (!c) fails++; };
     ok(await page.locator(".re-props [data-ci-cell]").count() === c0 + 1, `세트 편집 안쪽 ${c0}칸 → ${c0 + 1}칸`); await shot(page, "8_세트_안쪽");
     await page.locator(".run-ed button", { hasText: "변경 저장" }).first().click(); await page.waitForTimeout(6000);
     ok((await inRun()).some((q) => q.cab.parts.inner), "세트를 저장하면 나눈 칸도 저장된다");
+    await page.click("#undo"); await page.waitForTimeout(3000);
+    await page.locator(".run-ed button", { hasText: "변경 저장" }).first().click(); await page.waitForTimeout(6000);
+    ok((await inRun()).every((q) => !Object.keys(q.cab.parts.inner || {}).length), "되돌려 저장하면 나누기 전으로");
 
     console.log("휴대폰");
     const id = (await call("POST", "/cabinets", { kind: "wall", parts: { style: "open" } })).placement.placement_id;

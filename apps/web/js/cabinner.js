@@ -6,7 +6,7 @@
 
 const PANEL = 18, DOOR = 18, GAP = 2, OVERHANG = 20, BACK = 9;
 export const MIN_MM = 50, MAX_LINES = 6, MAX_CELLS = 9;
-const RAILS = new Set(["hanger", "hanger2", "rail", "rail2"]), HAT_MM = 300, ROD_DROP = 51, ROD = 24, ROD_MIN = 800, ROD2_MIN = 1200;
+const RAILS = new Set(["hanger", "hanger2", "rail", "rail2"]), HAT_MM = 300, ROD_DROP = 51, ROD = 24, ROD_MIN = 600, ROD2_MIN = 1000;
 const BOWL_DEEP = 200;
 const NONE = new Set(["dishwasher", "hood_cab", "counter", "filler", "end_panel"]);
 const COUNTER = new Set(["base", "cooktop_base", "corner", "sink", "drawer", "island_storage"]);
@@ -198,6 +198,9 @@ export function setCount(region, lines, n, line = null) {
   return out;
 }
 
+/** 칸 수는 두고 모두 같은 크기로. 장이 작아져 다 못 들어가는 칸은 지금 보이는 수만큼만 */
+export const evenly = (region, lines) => settle(region, lines).map((q) => ({ mm: null, cells: q.cells.map(() => ({ mm: null })) }));
+
 /** 고른 칸에 넣을 수 있는 가장 큰 치수 (나머지 칸은 50 mm까지 줄어든다) */
 export function maxSize(region, lines, line = null) {
   const { total, gap, items } = axis(region, lines, line);
@@ -230,4 +233,18 @@ export function withLines(cab, key, lines) {
   const inner = { ...(cab.parts?.inner || {}) };
   if (lines) inner[key] = copy(lines); else delete inner[key];
   return inner;
+}
+
+const flat = (v) => JSON.stringify(v, (_, x) => (x && typeof x === "object" && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).sort(([p], [q]) => (p < q ? -1 : 1))) : x));
+
+/** 예전 장 설정 was로 돌아가려면 지금 저장된 now에 무엇을 덮어야 하나. row는 그때 이미 고쳐 둔 값(먼저다).
+ *  서버는 보낸 부재만 덮으니 그때 없던 안쪽 칸은 비운 값으로 적는다 */
+export function cfgDiff(was, now, keys, row = {}) {
+  const out = {};
+  for (const k of keys) {
+    const one = k === "parts", w = one ? { inner: {}, ...was[k] } : was[k];
+    if (w === undefined || flat(w) === flat(one ? { inner: {}, ...now?.[k] } : now?.[k])) continue;
+    out[k] = w && typeof w === "object" ? { ...w, ...row[k] } : row[k] ?? w;
+  }
+  return out;
 }

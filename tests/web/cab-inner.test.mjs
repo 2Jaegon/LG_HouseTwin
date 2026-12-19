@@ -1,7 +1,7 @@
 // 맞춤장 안쪽 칸 고치기 (지예 12-19): 칸 수·칸 치수를 바꿔도 장 바깥 크기는 그대로, 넣은 숫자는 그대로 들어간다
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cells, linesOf, maxCount, maxSize, regions, setCount, setDepth, setSize, withLines } from '../../apps/web/js/cabinner.js';
+import { cells, cfgDiff, evenly, linesOf, maxCount, maxSize, regions, setCount, setDepth, setSize, withLines } from '../../apps/web/js/cabinner.js';
 import { layout } from '../../apps/web/js/cabinet.js';
 
 const wall = (inner, o = {}) => ({ kind: 'wall', outer_mm: { w: 800, h: 700, d: 350, ...o }, finish: {},
@@ -91,4 +91,20 @@ test('양쪽 서랍 아일랜드는 앞뒤 서랍이 속에서 겹치지 않게 
   assert.equal(front.box[5], -back.box[2]);
   const one = regions({ ...cab, parts: { ...cab.parts, storage: 'front' } }).front;
   assert.ok(one.box[5] - one.box[2] > front.box[5] - front.box[2], '한쪽만이면 끝까지');
+});
+
+test('고르게 나누기는 장을 줄인 뒤에도 들어가는 칸 수로만 나눈다', () => {
+  const cab = wall({ main: [{ mm: null, cells: Array.from({ length: 9 }, () => ({ mm: null })) }] }, { h: 500 });
+  const { r, lines } = main(cab), even = evenly(r, lines);
+  assert.ok(cells(r, even).every((c) => c.h >= 50), '50 mm보다 좁은 칸이 없다');
+  assert.ok(even[0].cells.length > 1);
+});
+
+test('세트를 저장한 뒤 되돌리면 그때와 달라진 설정만 적어 보낸다', () => {
+  const keys = ['kind', 'outer_mm', 'parts'], inner = { main: [{ mm: null, cells: [{ mm: null }] }] };
+  const was = { kind: 'wall', outer_mm: { w: 800, h: 700 }, parts: { shelves: 2 } };
+  assert.deepEqual(cfgDiff(was, { kind: 'wall', outer_mm: { h: 700, w: 800 }, parts: { shelves: 2 } }, keys), {}, '같으면 아무것도 안 적는다');
+  assert.deepEqual(cfgDiff(was, { ...was, parts: { shelves: 2, inner } }, keys), { parts: { shelves: 2, inner: {} } }, '나누기 전이었으면 비운 값');
+  assert.deepEqual(cfgDiff(was, { ...was, outer_mm: { w: 600, h: 700 } }, keys), { outer_mm: { w: 800, h: 700 } }, '바깥 크기도 그때대로');
+  assert.deepEqual(cfgDiff(was, { ...was, parts: { shelves: 1 } }, keys, { parts: { inner } }), { parts: { shelves: 2, inner } }, '그때 이미 고쳐 둔 값이 먼저');
 });

@@ -1,7 +1,7 @@
 // 맞춤장 사이드바의 정면 그림과 '안쪽' 탭 (지예 12-19): 칸을 누르고 칸 수와 너비·높이·깊이를 고친다.
 // 맞춤장 판(kitchen.js)과 벽면 세트(wallrun.js)가 같이 쓴다. 계산은 cabinner.js, 여기는 그리기와 입력만.
 // 보던 자리·고른 칸·저장 전 값은 부르는 쪽이 들고 있는 st {key, line, cell, draft}에 둔다 (판을 다시 그려도 그대로).
-import { cells, linesOf, maxCount, maxDepth, maxSize, MIN_MM, regions, setCount, setDepth, setSize, withLines } from "./cabinner.js";
+import { cells, evenly, linesOf, maxCount, maxDepth, maxSize, MIN_MM, regions, setCount, setDepth, setSize, withLines } from "./cabinner.js";
 import { esc } from "./core.js";
 
 const n0 = (v) => Math.round(v).toLocaleString("ko-KR");
@@ -51,7 +51,7 @@ function frontSvg(cab, sel = null) {
 
 /** '치수' 탭 맨 위: 정면 그림 둘레에 너비·높이·깊이 (창·문 고치기와 같은 모양). attr(축) = 저장을 잇는 쪽이 쓰는 속성 (kitchen.js는 data-ow·oh·od, wallrun.js는 id) */
 export function outerFigHtml(cab, attr = (a) => `data-o${a}`) {
-  const f = (a, label) => `<label class="ci-f">${label}<input type="number" inputmode="numeric" min="1" step="10" data-fig="${a}" ${attr(a)} value="${cab.outer_mm[a]}" aria-label="장 ${label} (mm)"></label>`;
+  const f = (a, label) => `<label class="ci-f">${label}<input type="number" inputmode="numeric" min="10" step="10" data-fig="${a}" ${attr(a)} value="${cab.outer_mm[a]}" aria-label="장 ${label} (mm)"></label>`;
   return `<section class="ci-fig outer" aria-label="장 바깥 크기">${f("w", "너비")}<div class="ci-draw">${frontSvg(cab)}</div><div class="ci-side">${f("h", "높이")}${f("d", "깊이")}</div><p class="ci-unit">단위 mm</p></section>`;
 }
 
@@ -124,10 +124,13 @@ export function wireCabInner(slot, cab, st, on) {
     st.draft = inner;
     draw(); on.view?.();
     clearTimeout(st.timer);
-    st.timer = setTimeout(async () => { // 단추를 잇달아 누르면 마지막 것만 보낸다
+    const send = async () => { // 단추를 잇달아 누르면 마지막 것만 보낸다
       const sent = st.draft;
+      clearTimeout(st.timer); st.flush = null;
       try { await on.save(sent); } finally { if (st.draft === sent) { st.draft = null; on.done?.(); } }
-    }, 250);
+    };
+    st.flush = send; // 벽면 세트의 '저장'처럼 곧바로 내보낼 때
+    st.timer = setTimeout(send, 250);
   };
   const edit = (fn) => {
     const s = innerSel(cab, st), lines = fn(s);
@@ -155,7 +158,7 @@ export function wireCabInner(slot, cab, st, on) {
       if (!ok) { const f = slot.querySelector(`[data-ci-mm="${a}"]`); if (f) f.value = f.defaultValue; on.toast(`${MIN_MM}~${el.max} mm 사이로 넣어 주세요`, true); }
     })));
     const even = slot.querySelector("[data-ci-even]"), reset = slot.querySelector("[data-ci-reset]");
-    if (even) even.onclick = () => edit((s) => s.lines.map((q) => ({ mm: null, cells: q.cells.map(() => ({ mm: null })) })));
+    if (even) even.onclick = () => edit((s) => evenly(s.region, s.lines));
     if (reset) reset.onclick = () => { const s = innerSel(cab, st); save(withLines(s.cab, s.key, null)); };
   };
   wire();

@@ -1274,6 +1274,12 @@ export function makeViewer(el, handlers = {}) {
     });
     wakeAt = performance.now() + 500;
   };
+  const closedCab = (shoot) => { // 사진에는 '안쪽' 탭에서 떼어 둔 문을 달고 찍는다
+    const id = insideId, box = insideBox;
+    if (!id) return shoot();
+    api.setCabInside(null);
+    try { return shoot(); } finally { api.setCabInside(id, box); }
+  };
   const productBox = (p, { selected = false, preview = false } = {}) => {
     const [w, h, d] = p.size_m;
     const g = new THREE.Group();
@@ -3074,7 +3080,8 @@ export function makeViewer(el, handlers = {}) {
     /** 실사로 보기: 지금 시점을 1536x1024로 찍고, 같은 시점에서 LG 제품만 흰색인 마스크도 찍는다.
      *  판정 판·테두리·미리 보기·사람 같은 표시는 빼고 찍는다.
      *  화면에 보이는 LG 제품마다 자리(0~1 상자)도 같이 준다: 서버가 그 제품의 LGE.COM 사진을 이미지 AI에 참고로 보낸다 */
-    snapshot(W = 1536, H = 1024) {
+    snapshot(W = 1536, H = 1024) { return closedCab(() => this.shootScene(W, H)); },
+    shootScene(W, H) {
       const size = renderer.getSize(new THREE.Vector2()), pr = renderer.getPixelRatio(), aspect = cam.aspect;
       if (cam.view) cam.view.enabled = false; // 사진은 시트와 상관없이 가운데로
       const hidden = [];
@@ -3138,7 +3145,8 @@ export function makeViewer(el, handlers = {}) {
       return { image, mask, products: boxes, objects, frame };
     },
     /** 첫 화면 카드에 쓰는 작은 미리보기 (지금 시점, JPEG). 표시용 선·사람은 빼고 찍는다 */
-    thumb(W = 480, H = 320) {
+    thumb(W = 480, H = 320) { return closedCab(() => this.shootThumb(W, H)); },
+    shootThumb(W, H) {
       const size = renderer.getSize(new THREE.Vector2()), pr = renderer.getPixelRatio(), aspect = cam.aspect;
       if (cam.view) cam.view.enabled = false; // 사진은 시트와 상관없이 가운데로
       const hidden = [];

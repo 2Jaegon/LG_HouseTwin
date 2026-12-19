@@ -468,11 +468,8 @@ class CabinetMixin:
         cur = copy.deepcopy(x["cab"])
         for k in ("outer_mm", "parts", "measured_mm", "finish"):
             if patch.get(k) is not None:
-                cur[k] = {**(cur.get(k) or {}), **patch[k]}
+                cur[k] = cab_inner.merge_parts(cur.get(k), patch[k]) if k == "parts" else {**(cur.get(k) or {}), **patch[k]}
         new = patch.get("parts") or {}
-        if "inner" not in new and (cur.get("parts") or {}).get("inner"):  # 선반·서랍 개수만 새로 정하면 직접 나눈 칸은 푼다
-            drop = {r for k, rs in cab_inner.COUNT_KEYS.items() if k in new for r in rs}
-            cur["parts"]["inner"] = {k: v for k, v in cur["parts"]["inner"].items() if k not in drop}
         for k in ("mode", "glass", "base_mm"):
             if patch.get(k) is not None:
                 cur[k] = patch[k]

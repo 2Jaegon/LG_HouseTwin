@@ -5,7 +5,8 @@ import { cloneNeeds, cloneValue, catalogView } from "./catalogconversation.js";
 import { bayCardHtml } from "./baycard.js";
 import { appListHtml, wirePickList } from "./cabpick.js";
 import { CATEGORY, esc } from "./core.js";
-import { cabInnerHtml, innerSel, outerFigHtml, wireCabInner, wireOuterFig } from "./cabinnerpanel.js";
+import { cfgDiff } from "./cabinner.js";
+import { cabInnerHtml, innerBox, innerSel, outerFigHtml, wireCabInner, wireOuterFig } from "./cabinnerpanel.js";
 import { openEdit, editPolygon, wireEditor } from "./kitchenarea.js";
 import { addSku, applyHouseholdContext, dropSku, findPlan, flowHtml, invalidateFlow, locationReady, newFlow, planReady, planRequest, planSkus, photoSkus, productStatus, replaceAppliances, samePlanRequest, setDining, setFurniturePreferences, setIsland, setIslandShapes, setReference, setScope, setSite, setWall, setWallRange, setZone, toggleClear, toggleWall } from "./planflow.js";
 import { capturePanelState, restorePanelState } from "./panelstate.js";
@@ -286,12 +287,17 @@ export function openRunEditor(mount, ctx, start = {}) {
   const histReset = () => { hist.past.length = 0; hist.future.length = 0; hist.saved = core(JSON.parse(snap())); histSync(); };
   const restoreSnap = (txt) => {
     const o = JSON.parse(txt);
-    const alive = new Set(ctx.placed().map((x) => x.placement_id));
-    const back = (m) => (m.id && !alive.has(m.id) && o.cfg?.[m.id] ? { ...o.cfg[m.id], ...m, id: undefined, uid: uid() } : { ...m, uid: uid() });
+    const live = new Map(ctx.placed().map((x) => [x.placement_id, x.cab]));
+    const back = (m) => {
+      const was = m.id && o.cfg?.[m.id];
+      if (was && !live.has(m.id)) return { ...was, ...m, id: undefined, uid: uid() };
+      // 저장한 뒤 되돌리면 그때와 달라진 설정을 적어 보낸다 (안 적은 것은 서버가 지금 저장된 값을 그대로 쓴다)
+      return { ...m, ...(was ? cfgDiff(was, live.get(m.id), CFG_KEYS, m) : {}), uid: uid() };
+    };
     st.rows = { base: (o.rows.base || []).map(back), wall: (o.rows.wall || []).map(back) };
     st.moves = o.moves || {}; st.kitchen = o.kitchen || {};
     st.pending = null; st.sel = null; st.adding = false; st.leaving = false;
-    st.dirty = core(o) !== hist.saved;
+    st.dirty = core(JSON.parse(snap())) !== hist.saved;
     if (st.set && !all().length) st.set.id = null; // 되돌려 빈 벽이 되면 '빈 벽' 칩이 눌린다
     refresh(); render(); histSync();
   };
@@ -349,6 +355,7 @@ export function openRunEditor(mount, ctx, start = {}) {
   // ---------- 저장 ----------
   const save = async (msg) => {
     if (st.busy || !st.wall_id) return null;
+    st.inner?.flush?.(); // 방금 고친 안쪽 칸도 같이
     const errors = saveErrors();
     if (errors.length) { ctx.toast(errors[0], true); return null; }
     st.busy = true; st.writing = true; render();
@@ -372,7 +379,7 @@ export function openRunEditor(mount, ctx, start = {}) {
       if (msg) ctx.toast(msg);
       return r;
     } catch (e) { ctx.toast(e.message, true); return null; }
-    finally { st.busy = false; st.writing = false; refresh(); render(); }
+    finally { st.busy = false; st.writing = false; refresh(); render(); histSync(); } // 저장하는 동안 잠근 되돌리기 단추를 다시 연다
   };
 
   // ---------- 그리기 ----------
@@ -1539,9 +1546,15 @@ export function openRunEditor(mount, ctx, start = {}) {
   const FOLD_IC = (open) => { const toRight = !open; /* 설계 판은 하우니든 아니든 왼쪽 칸: 접기 ‹, 펼치기 › (docs/ui-rules.md 2) */ return `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${toRight ? "m9 6 6 6-6 6" : "m15 6-6 6 6 6"}"/></svg>`; };
   const panelName = () => (st.flow?.hauni ? "하우니와 설계하기" : "벽면 맞춤가구");
   const selectedSummary = () => externalAppliances ? `<section class="re-app" aria-label="선택한 가전 요약"><b>선택한 가전 ${selectedSkus.length}대</b><ul>${[...new Set(selectedSkus)].map(s=>`<li>${esc(ctx.nameOf(s))} · ${esc(s)} · ${selectedSkus.filter(x=>x===s).length}대</li>`).join("")}</ul><button class="ghost small" data-pf-change-appliances>가전 선택 변경</button></section>` : "";
+  const syncInside = () => { // '안쪽'을 보는 동안만 3D에서 그 장의 문을 떼고 고른 칸을 칠한다
+    const q = !st.flow && st.modPane === "inner" && st.sel?.type === "mod" && find(st.sel.uid), c = q && cfgOf(q.m);
+    const box = c ? innerBox(innerCab(q.m, c), innerSt(q.m)) : null;
+    ctx.inside?.(box ? q.m._pid : null, box);
+  };
   const render = () => {
     if (closed) return;
     if (selectionChange) {updateFurnitureReviewScene();mount.hidden=true;return;}
+    syncInside();
     if (st.flow?.hauni) syncKitchenCheck(st.flow);
     const panelState=capturePanelState(mount,panelMemory);
     markArea();
@@ -1765,7 +1778,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     }));
     mount.querySelectorAll("[data-modpane]").forEach((b) => b.addEventListener("click", () => { st.modPane = b.dataset.modpane; render(); }));
     wireOuterFig(mount, innerCab(q.m, c));
-    wireCabInner(mount.querySelector("[data-ci-slot]"), innerCab(q.m, c), innerSt(q.m), { toast: ctx.toast,
+    wireCabInner(mount.querySelector("[data-ci-slot]"), innerCab(q.m, c), innerSt(q.m), { toast: ctx.toast, view: syncInside,
       save: (inner) => patch(q.m.uid, (m) => { m.parts = { ...(m.parts || {}), inner }; }) });
     const setOuter = (k, v) => patch(q.m.uid, (m) => { m.outer_mm = { ...(m.outer_mm || {}), [k]: v }; m.dims_by = "user"; });
     mount.querySelectorAll("[data-w]").forEach((b) => b.addEventListener("click", () => setOuter("w", Number(b.dataset.w))));
