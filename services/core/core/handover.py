@@ -9,11 +9,10 @@ import hashlib
 import json
 import math
 
-ROLES = {"designer": "설계·시공", "electric": "전기 공사", "plumbing": "설비 공사", "furniture": "가구",
-         "store": "LG 매장", "installer": "설치기사", "mover": "이사업체", "office": "관리사무소"}
-_MOVE = ["store", "furniture", "installer", "mover", "office"]
-JOURNEYS = {"remodel": ["designer", "electric", "plumbing", "furniture", "store", "installer", "office"],
-            "move_new": _MOVE, "move_existing": _MOVE}
+# 집 숫자를 보고 일하는 사람만 둔다. 전기·설비·가구 일은 설계·시공이 맡겨 챙기고, 매장은 주문서로 받는다.
+# 관리사무소·이사업체는 날짜와 승강기만 알면 돼서 고객이 직접 전한다.
+ROLES = {"designer": "설계·시공", "installer": "설치기사"}
+JOURNEYS = {"remodel": ["designer", "installer"], "move_new": ["installer"], "move_existing": ["installer"]}
 
 ELECTRIC = {"outlet_capacity", "power"}
 PLUMBING = {"water", "drain", "water_pressure"}
@@ -22,10 +21,10 @@ INSTALLER = ELECTRIC | PLUMBING | FURNITURE | {"floor_level", "ventilation", "wa
 AXES = ("w_mm", "h_mm", "d_mm")  # 자리 실측 축 (site_info can 키와 같음)
 PIN_FOR = {t: ("power",) for t in ELECTRIC} | {t: ("water", "drain") for t in PLUMBING}
 
-# 집 항목: 어떤 역할이 보고, 집 정보의 어느 칸에 기대는지
-HOUSE = {"schedule": (("office", "mover", "designer"), ("journey", "move_date", "work_from", "work_to"), "일정"),
-         "access": (("office", "mover", "installer"), ("access",), "반입 경로·승강기"),
-         "cabinet": (("furniture", "installer"), ("cabinet", "drain_h_mm"), "기존 장 상태")}
+# 집 항목: 집 정보의 어느 칸에 기대는지 (모든 역할이 본다)
+HOUSE = {"schedule": (("journey", "move_date", "work_from", "work_to"), "일정"),
+         "access": (("access",), "반입 경로·승강기"),
+         "cabinet": (("cabinet", "drain_h_mm"), "기존 장 상태")}
 
 
 def _cm(v) -> int:
@@ -81,25 +80,21 @@ def items_for(snap: dict) -> list[dict]:
         for c in p.get("checks") or []:
             t = c["type"]
             if t == "carry":
-                add(("installer", "mover"), f"{plid}:carry", "carry", c["label"], [base, profile.get("access")], plid, t)
+                add(("installer",), f"{plid}:carry", "carry", c["label"], [base, profile.get("access")], plid, t)
                 continue
             if t not in INSTALLER:
                 continue
             roles = ["installer"]
-            if t in ELECTRIC:
-                roles.append("electric")
-            if t in PLUMBING:
-                roles.append("plumbing")
-            if t in FURNITURE and (p["builtin"] or p["in_cab"]):
-                roles.append("furniture")
+            if t in ELECTRIC | PLUMBING or (t in FURNITURE and (p["builtin"] or p["in_cab"])):
+                roles.append("designer")  # 설치 전에 공사로 맞춰 둬야 하는 것
             pins = [q["at_cm"] for q in snap.get("pins") or [] if q["kind"] in PIN_FOR.get(t, ())]
             add(roles, f"{plid}:{t}", "check", c["label"], [base, pins], plid, t)
         if p.get("measurable", not p["in_cab"]) and p.get("axes", AXES):
-            add(("furniture",) if p["builtin"] else ("installer",), f"{plid}:measure", "measure", "놓을 자리 폭·높이·깊이",
+            add(("designer", "installer") if p["builtin"] else ("installer",), f"{plid}:measure", "measure", "놓을 자리 폭·높이·깊이",
                 [base, p.get("wall_len_cm"), p.get("site")], plid, axes=list(p.get("axes", AXES)))
-        add(("store", "designer"), f"{plid}:model", "model", f"모델 {p['sku']}", [base, p.get("verdict")], plid)
-    for kind, (roles, keys, label) in HOUSE.items():
-        add(roles, f"house:{kind}", kind, label, [profile.get(k) for k in keys])
+        add(("designer",), f"{plid}:model", "model", f"모델 {p['sku']}", [base, p.get("verdict")], plid)
+    for kind, (keys, label) in HOUSE.items():
+        add(ROLES, f"house:{kind}", kind, label, [profile.get(k) for k in keys])
     return out
 
 

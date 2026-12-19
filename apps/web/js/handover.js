@@ -26,10 +26,10 @@ export function counts(items) {
   return c;
 }
 
-/** 역할 화면 탭: 확인할 것·평면도는 늘, 제품은 제품을 보는 역할만, 집 정보는 보여 줄 칸이 있을 때만 */
+/** 역할 화면 탭: 확인할 것·평면도는 늘, 제품은 놓은 제품이 있을 때만, 집 정보는 보여 줄 칸이 있을 때만 */
 export function roleTabs(view) {
   const tabs = [["todo", "확인할 것"], ["plan", "평면도"]];
-  if (view.role !== "office" && view.products?.length) tabs.push(["products", "제품"]);
+  if (view.products?.length) tabs.push(["products", "제품"]);
   const keys = Object.entries(view.profile || {}).filter(([k, x]) => k !== "journey" && x != null);
   if (keys.length || view.contact) tabs.push(["home", "집 정보"]);
   return tabs;

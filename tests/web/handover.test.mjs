@@ -23,9 +23,9 @@ test("남은 수는 아직 안 본 것과 다시 확인할 것만", () => {
   assert.deepEqual(counts(xs), { open: 1, ok: 1, issue: 1, recheck: 1 });
 });
 
-test("관리사무소는 제품 탭이 없고, 집 정보가 없으면 집 정보 탭도 없다", () => {
-  assert.deepEqual(roleTabs({ role: "office", products: [], profile: { journey: null, move_date: "2027-01-10" } }).map((t) => t[0]), ["todo", "plan", "home"]);
-  assert.deepEqual(roleTabs({ role: "electric", products, profile: { journey: "remodel", access: null } }).map((t) => t[0]), ["todo", "plan", "products"]);
+test("놓은 제품이 없으면 제품 탭이 없고, 집 정보가 없으면 집 정보 탭도 없다", () => {
+  assert.deepEqual(roleTabs({ role: "designer", products: [], profile: { journey: null, move_date: "2027-01-10" } }).map((t) => t[0]), ["todo", "plan", "home"]);
+  assert.deepEqual(roleTabs({ role: "designer", products, profile: { journey: "remodel", access: null } }).map((t) => t[0]), ["todo", "plan", "products"]);
 });
 
 test("상태 다섯 가지 모두 글자와 색이 있다", () => {
@@ -35,7 +35,7 @@ test("상태 다섯 가지 모두 글자와 색이 있다", () => {
 test("설치 전 확인 줄 옆 글: 누가·어느 기준본", () => {
   assert.equal(confirmLine({ role_name: "설치기사", state: "ok", n: 2 }), "설치기사 확인함 v2");
   assert.equal(confirmLine({ role_name: "설치기사", state: "issue", n: 2 }), "설치기사 문제 있어요 v2");
-  assert.equal(confirmLine({ role_name: "가구", state: "recheck", n: 1 }), "가구 다시 확인 (v1에서 확인)");
+  assert.equal(confirmLine({ role_name: "설계·시공", state: "recheck", n: 1 }), "설계·시공 다시 확인 (v1에서 확인)");
 });
 
 test("기준본 날짜는 몇 월 며칠", () => {

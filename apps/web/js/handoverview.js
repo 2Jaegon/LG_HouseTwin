@@ -162,7 +162,7 @@ export async function openHandover(pid, onChange = () => {}) {
           <button type="button" class="ghost small" data-cut="${esc(r.link.lid)}">끊기</button>
           <span class="muted">${r.link.with_contact ? "연락처 보임" : "연락처 숨김"}</span></div>`
         : `<div class="ho-btns"><button type="button" class="primary small" data-make="${r.role}">링크 만들기</button>
-          <label class="ho-check"><input type="checkbox" data-contact="${r.role}"${["installer", "mover", "office", "store"].includes(r.role) ? " checked" : ""}>연락처 보여 주기</label></div>`}</li>`;
+          <label class="ho-check"><input type="checkbox" data-contact="${r.role}"${r.role === "installer" ? " checked" : ""}>연락처 보여 주기</label></div>`}</li>`;
   };
 
   const send = () => {
