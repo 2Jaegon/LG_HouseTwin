@@ -1070,6 +1070,7 @@ body[data-route="s"] .top .acct:not(.on), body[data-route="s"] .top .install-wra
 .ho-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .ho-label { font-size: 15px; }
 .ho-sub { margin: 4px 0 0; font-size: 13px; color: var(--graphite); line-height: 1.5; }
+.ho-sub.ho-moved { color: var(--lg); }
 .ho-st { flex: none; padding: 2px 8px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; }
 .ho-st.s-fit { color: var(--fit); background: var(--fit-bg); }
 .ho-st.s-nofit { color: var(--nofit); background: var(--nofit-bg); }
