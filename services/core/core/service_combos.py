@@ -382,7 +382,8 @@ class ComboMixin:
 
     def assist(self, pid: str, prompt: str, image: str | None = None, categories: list[str] | None = None,
                life: dict | None = None, budget: int | None = None, kitchen_active: bool = False,
-               design: dict | None = None, photo_confirmation: dict | None = None) -> dict:
+               design: dict | None = None, photo_confirmation: dict | None = None,
+               clear_scene_version: int | None = None) -> dict:
         """하우니 한 번. 꾸미기·분위기를 말하거나 사진을 붙이면 조합 2~3개, 제품만 물으면 이 집에 맞는 하나 + 대안 둘.
         사진은 AI에 한 번 보내고 버린다 (저장하지 않음)."""
         from .service import Invalid
@@ -415,6 +416,9 @@ class ComboMixin:
                 design["needs"] = {**design["needs"], "prefs": {k: v for k, v in (design["needs"].get("prefs") or {}).items() if v is not None}}
             out = {"type": "design_draft", **design_turn(prompt, design, products=self.catalog.products)}
             return self._needs_answer(pid, design, out)
+        if photo is None and design is None and not categories:
+            if (removal := self._clear_scene_turn(pid, prompt, clear_scene_version)) is not None:
+                return removal
         if not categories:  # 주방·거실 꾸미기·모델 고르기·지금 것 고치기는 의도로 먼저 나눈다 (service_design)
             routed = self._hauni_route(pid, prompt, photo, kitchen_active)
             if routed is not None:
