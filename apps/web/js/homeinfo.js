@@ -101,7 +101,7 @@ export function homeEditSvg(s, sw) {
  *  token = 막 만든 집이라 브라우저가 아직 모르는 집 링크 토큰. done은 창이 닫히면 "done"·"skip"으로 풀린다
  *  dock = 편집기 옆 칸에 붙이는 판 (평면도 없이 칸만). 바닥은 본 화면 3D·평면도가 맡는다: 누르기 tap, 끌기 drag·drop, 그림은 onDraw로
  *  넘긴다 ({edit: viewer.setHomeEdit·homeEditSvg, marks: viewer.setHomeMarks}) */
-export function openHomePanel({ pid, room, placements, onChange, first = false, token = null, dock = false, onDraw = null, viewDeg = 0, initial = null }) {
+export function openHomePanel({ pid, room, placements, onChange, first = false, fill = first, onFill = null, token = null, dock = false, onDraw = null, viewDeg = 0, initial = null }) {
   const el = document.createElement("section");
   el.className = first ? "hp hp-first" : dock ? "hp hp-dock" : "hp";
   el.setAttribute("role", dock ? "region" : "dialog");
@@ -131,10 +131,10 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
   const post = (path, body) => api(path, withTok({ method: "POST", body: JSON.stringify(body) }));
   const load = async () => {
     [home, zones] = await Promise.all([api(`/api/projects/${pid}/home`, withTok()), api(`/api/projects/${pid}/zones`, withTok())]);
-    if (first && !zones.length && !filled) { // 처음엔 도면 방 이름(주방·거실·발코니…)으로 영역을 먼저 채워 둔다
+    if (fill && !zones.length && !filled) { // 처음엔 도면 방 이름(주방·거실·발코니…)으로 영역을 먼저 채워 둔다 (안내 카드로 열든 위 도구 단추로 열든)
       filled = true;
       const r = await post(`/api/projects/${pid}/zones/from-rooms`, {}).catch(() => null);
-      if (r?.zones?.length) zones = r.zones;
+      if (r?.zones?.length) { zones = r.zones; onFill?.(); }
       if (pending && el.isConnected) { pending = false; render(); } // 채운 영역은 바로 보인다 (뒤따르는 겹침 정리는 기다리지 않는다)
     }
     if (!tidied && zones.length > 1) { // 예전에 겹친 채 저장된 영역: 창을 열 때 한 번, 나중에 그린 영역 기준으로 정리 (남은 곳은 기타), 둘로 나뉘어 저장된 이어진 기타는 하나로
