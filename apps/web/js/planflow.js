@@ -195,7 +195,9 @@ export function countKo(labels) {
 
 function hasAllSelected(fs, c) {
   const available = appsList(c.apps || {});
-  for (const sku of planSkus(fs)) { const i=available.indexOf(sku); if (i < 0) return false; available.splice(i,1); }
+  const retained = new Set(asList(c.rearrangement?.kept).filter(p => p.kind === 'appliance').map(p => p.id));
+  const needed = [...photoSkus(fs), ...reuseIds(fs).filter(id => !retained.has(id)).map(id => fs.existing[id].sku)];
+  for (const sku of needed) { const i=available.indexOf(sku); if (i < 0) return false; available.splice(i,1); }
   return true;
 }
 const checkText = x => typeof x === "string" ? x : [...new Set([x?.label, x?.reason || x?.why || x?.message].filter(Boolean))].join(": ") || "확인 필요";
@@ -273,13 +275,14 @@ function cardHtml(c, fs, h, partial) {
     + (c.island ? (c.layout === "peninsula" ? " / 반도형 작업대" : " / 아일랜드") : "");
   const guided=fs.hauni&&fs.areaFirst&&fs.scope==="kitchen";
   const fitted=appsList(c.apps);
-  const moved = asList(c.furniture_changes?.moves).map(x => x.label).filter(Boolean);
+  const moved = asList(c.rearrangement?.moved || c.furniture_changes?.moves).map(x => x.label).filter(Boolean);
   const removed = asList(c.furniture_changes?.hide).map(x => x.label).filter(Boolean);
   const consent = usesFurnitureReview(fs) && removed.length > 0;
   const removalLabel = josa(countKo(removed), "을를");
   const furnitureChange = consent ? `${removalLabel} 치우면 선택한 가전 ${planSkus(fs).length}대를 모두 넣을 수 있어요.`
-    : moved.length ? `${countKo(moved)} 이동 · 선택한 가전 ${planSkus(fs).length}대 배치` : "";
-  const names=[...new Set(fitted)].map(sku=>`${h.nameOf(sku)} · ${fitted.filter(s=>s===sku).length}대`);
+    : moved.length ? `${countKo(moved)} 이동` : "";
+  const used = [...fitted, ...asList(c.rearrangement?.kept).filter(x => x.kind === 'appliance').map(x => x.sku)];
+  const names=[...new Set(used)].map(sku=>`${h.nameOf(sku)} · ${used.filter(s=>s===sku).length}대`);
   const changed=[...asList(c.changes?.furniture),...asList(c.changes?.utilities),...c.replaces.map(x=>x.label),...c.notes];
   const verified=["pass","ok"].includes(install?.status) && !c.checks.length;
   const photo = !!c.spec?.photo_materials;
