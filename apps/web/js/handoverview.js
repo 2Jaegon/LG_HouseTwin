@@ -24,13 +24,16 @@ export async function rolePage(token) {
   page.innerHTML = `<p class="muted">불러오는 중…</p>`;
   $app.replaceChildren(page);
   const t = encodeURIComponent(token), load = () => api(`/api/handover/${t}`);
-  let v, seq = 0, stop = () => {}; // seq: 화면을 바꿀 때마다 하나씩. 그 전에 물어 둔 답은 버린다
-  const close = (why) => { seq += 1; stop(); page.innerHTML = `<p class="ho-empty">${esc(why)}</p>`; };
+  let v, seq = 0, closed = false, stop = () => {}; // seq: 화면을 바꿀 때마다 하나씩. 그 전에 물어 둔 답은 버린다
+  const close = (why) => { seq += 1; closed = true; stop(); page.innerHTML = `<p class="ho-empty">${esc(why)}</p>`; };
   try { v = await load(); }
   catch (e) { close(FAIL[e.status] || e.message); return; }
   if (!page.isConnected) return;
   let tab = "todo";
   const openIssues = new Set(), redraw = drafts(), typing = typingIn(page);
+  // 쓰기 시작할 때 보던 sig. 쓰는 사이 화면이 새 기준본으로 바뀌어도, 예전 자리에서 잰 값이 새 자리 값으로 들어가지 않는다
+  const began = new Map(), sigOf = (id) => v.items.find((x) => x.id === id)?.sig;
+  page.addEventListener("input", (e) => { const id = e.target.form?.dataset.id; if (id && !began.has(id)) began.set(id, sigOf(id)); });
 
   const head = () => `
     <header class="ho-title" aria-label="기준본">
@@ -49,6 +52,7 @@ export async function rolePage(token) {
       <div class="ho-line"><span class="ho-label">${esc(x.label)}</span>${st(x.state)}</div>
       ${measure && now?.wall_len_cm ? `<p class="ho-sub">붙은 벽 ${mm(now.wall_len_cm * 10)} mm${now.site ? `, 지금 잰 값 ${esc(valuesText(now.site))}` : ""}</p>` : ""}
       ${a?.note || a?.values ? `<p class="ho-sub">보낸 것: ${esc([valuesText(a.values), a.note].filter(Boolean).join(", "))}</p>` : ""}
+      ${began.has(x.id) && began.get(x.id) !== x.sig ? `<p class="ho-sub ho-moved">쓰는 사이 이 항목의 숫자가 바뀌었어요. 다시 보고 보내 주세요.</p>` : ""}
       <form class="ho-act" data-id="${esc(x.id)}" data-draft="${esc(x.id)}">
         ${measure ? `<div class="ho-mm">${AX.filter(([k]) => (x.axes || AX.map(([a]) => a)).includes(k)).map(([k, t]) => `<label>${t}<input name="${k}" inputmode="numeric" pattern="[0-9]*" maxlength="5" value="${a?.values?.[k] ?? ""}"></label>`).join("")}<span>mm</span></div>` : ""}
         <div class="ho-btns"><button class="primary" name="go" value="ok">${measure ? "잰 값 보내기" : "확인했어요"}</button>
@@ -94,22 +98,22 @@ export async function rolePage(token) {
       for (const [k] of AX) { const n = String(fd.get(k) ?? "").replace(/[^\d]/g, ""); if (n) values[k] = Number(n); }
       const note = String(fd.get("note") ?? "").trim();
       if (status === "issue" && !note) { toast("무엇이 문제인지 적어 주세요", true); return; }
-      const body = { item_id: f.dataset.id, status, values: Object.keys(values).length ? values : null, note: note || null, sig: v.items.find((x) => x.id === f.dataset.id).sig };
+      const body = { item_id: f.dataset.id, status, values: Object.keys(values).length ? values : null, note: note || null, sig: began.get(f.dataset.id) ?? sigOf(f.dataset.id) };
       let r;
       try { r = await post(`/api/handover/${t}/answers`, body); }
       catch (ex) {
         if (FAIL[ex.status]) { close(FAIL[ex.status]); return; }
-        if (ex.status === 409) show(await load()); // 보던 숫자가 바뀌었다: 새 기준본을 보여 주고 다시 묻는다
+        if (ex.status === 409) { began.delete(f.dataset.id); show(await load()); } // 보던 숫자가 바뀌었다: 새 기준본을 보여 주고 다시 묻는다
         throw ex;
       }
-      openIssues.delete(r.id);
+      openIssues.delete(r.id); began.delete(r.id);
       toast(status === "ok" ? "보냈어요" : "문제를 보냈어요");
       show({ ...v, items: v.items.map((x) => (x.id === r.id ? { ...x, state: r.state, answer: r.answer } : x)) }, `${r.id}/`);
       page.querySelector(`.ho-row[data-id="${CSS.escape(r.id)}"]`)?.scrollIntoView({ block: "nearest" });
     })));
   };
   const render = (sent) => redraw(page, draw, sent);
-  const show = (next, sent) => { seq += 1; v = next; render(sent); };
+  const show = (next, sent) => { if (closed) return; seq += 1; v = next; render(sent); };
   render();
   // 고객이 새 기준본을 보내면 새로고침 없이 바뀐다
   stop = follow({ ask: async () => (await api(`/api/handover/${t}/rev`)).rev, rev: () => v.rev, busy: typing,

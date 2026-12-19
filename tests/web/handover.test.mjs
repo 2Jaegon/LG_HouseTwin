@@ -64,6 +64,7 @@ test("받은 집 한 줄: 집 이름, 기준본, 남은 확인과 다시 확인"
 });
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const until = async (ok) => { for (let i = 0; i < 200 && !ok(); i += 1) await wait(10); }; // 느린 PC에서도 기다린다
 
 test("바뀐 게 있을 때만 다시 그리고, 쓰는 중이면 다 쓸 때까지 미룬다", async () => {
   let server = "1", shown = "1", typing = false, drawn = 0;
@@ -75,7 +76,7 @@ test("바뀐 게 있을 때만 다시 그리고, 쓰는 중이면 다 쓸 때까
   await wait(40);
   assert.equal(drawn, 0, "쓰던 글이 지워지면 안 된다");
   typing = false;
-  await wait(40);
+  await until(() => drawn);
   assert.equal(drawn, 1);
   stop(); server = "3";
   await wait(40);
@@ -86,7 +87,7 @@ test("묻는 사이 쓰기 시작하면 다시 그리지 않고, 쓰는 중에�
   let typing = false, drawn = 0, fails = 0, calls = 0;
   const stop = follow({ ask: async () => { calls += 1; if (calls === 1) throw new Error("끊김"); typing = true; await wait(5); return "2"; }, rev: () => "1",
     busy: () => typing, hidden: () => false, every: 5, onNew: () => { drawn += 1; }, onFail: () => { fails += 1; } });
-  await wait(60);
+  await until(() => calls > 2);
   stop();
   assert.equal(fails, 1);
   assert.ok(calls > 2, "쓰던 중이어도 끊긴 링크는 알아야 한다");
@@ -96,7 +97,7 @@ test("묻는 사이 쓰기 시작하면 다시 그리지 않고, 쓰는 중에�
 test("바로 묻기(now)는 기다리지 않고 한 번 묻는다", async () => {
   let drawn = 0;
   const stop = follow({ now: true, ask: async () => "1", rev: () => (drawn ? "1" : "null"), hidden: () => false, every: 10000, onNew: () => { drawn += 1; } });
-  await wait(30);
+  await until(() => drawn);
   stop();
   assert.equal(drawn, 1);
 });

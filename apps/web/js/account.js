@@ -284,7 +284,7 @@ export async function myHomes() {
     ${u.role === "technician" && u.status === "pending" ? `<div class="notice">관리자가 기사 계정을 확인하고 있어요. 승인되면 상담 요청 목록과 스캔 등록을 쓸 수 있어요.</div>` : ""}
     ${pro ? `<section class="ho-received" id="received"><p class="muted">불러오는 중…</p></section>` : ""}
     ${designer ? "" : `${pro ? "<h2>내가 맡은 집</h2>" : ""}<ul class="homes" id="homes"><li class="muted">불러오는 중…</li></ul>`}`;
-  cleanup.push(onAuth((x) => { if (!x) myHomes(); })); // 로그인이 만료되면 멈춘 목록 대신 로그인 안내
+  cleanup.push(onAuth((x) => { if (!x) window.dispatchEvent(new HashChangeEvent("hashchange")); })); // 로그인이 만료되면 멈춘 목록 대신 로그인 안내
   if (pro) receivedHomes(document.getElementById("received"));
   if (designer) return;
   const box = document.getElementById("homes");

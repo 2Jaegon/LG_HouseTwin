@@ -41,7 +41,7 @@ const answered = (b) => ({ ...item(b.item_id.split(":")[1]), state: b.status, an
       const f = path.join(WEB, u.pathname === "/" ? "index.html" : decodeURIComponent(u.pathname));
       return fs.existsSync(f) ? r.fulfill({ contentType: MIME[path.extname(f)] || "application/octet-stream", body: fs.readFileSync(f) }) : r.fulfill({ status: 404, body: "" });
     });
-    try { await p.goto(`https://lgb.test/${hash}`); await fn(p, log); check(`${name}: 화면 오류 없음`, !errors.length, errors[0]); }
+    try { await p.goto(`https://lgb.test/${hash}`, { waitUntil: "domcontentloaded", timeout: 30000 }); await fn(p, log); check(`${name}: 화면 오류 없음`, !errors.length, errors[0]); }
     catch (e) { check(name, false, e.message.split("\n")[0]); }
     await c.close();
   };
@@ -113,6 +113,69 @@ const answered = (b) => ({ ...item(b.item_id.split(":")[1]), state: b.status, an
     check("화면은 v2가 되고 쓰던 글과 커서는 그대로", (await p.inputValue("textarea")) === "배관이 막!힘", await p.inputValue("textarea"));
   });
 
+  // 실제 서버처럼 sig가 다르면 409
+  const sigs = []; let m2 = 1;
+  await run("업체 화면: 재는 사이 자리가 바뀜", { hash: "#/s/A", api: (m, u, b) => {
+    if (m === "POST") { sigs.push(b.sig); return b.sig === `s${m2}` ? answered(b) : [409, { detail: "그사이 새 기준본이 왔어요" }]; }
+    return u.endsWith("/rev") ? { rev: String(m2) } : u === "/api/handover/A" ? role("집A", m2, String(m2), [item("p1", { sig: `s${m2}` }), item("p2")]) : [401, {}]; } }, async (p) => {
+    await p.waitForSelector(".ho-row");
+    const row = (i) => p.locator(".ho-row").nth(i);
+    await row(0).locator("[name=h_mm]").fill("2350"); await row(1).locator("[name=h_mm]").fill("2100");
+    m2 = 2;
+    await p.waitForFunction(() => document.querySelector(".ho-ver")?.textContent === "v2");
+    check("바뀐 줄에만 알림", /숫자가 바뀌었어요/.test(await row(0).textContent()) && !/숫자가 바뀌었어요/.test(await row(1).textContent()));
+    await row(0).locator("button[value=ok]").click();
+    await p.waitForFunction(() => document.querySelector("#toast").className.includes("err"));
+    check("예전 자리에서 잰 값은 새 자리 값으로 들어가지 않음", sigs.join() === "s1" && (await row(0).locator("[name=h_mm]").inputValue()) === "2350", sigs.join());
+    await row(0).locator("button[value=ok]").click();
+    await p.waitForSelector(".ho-row .s-fit");
+    check("알고 다시 보내면 들어감", sigs.join() === "s1,s2", sigs.join());
+  });
+
+  let ime = 1;
+  await run("업체 화면: 한글 조합 중", { hash: "#/s/A", api: (m, u) => (u.endsWith("/rev") ? { rev: String(ime) } : u === "/api/handover/A" ? role("집A", ime, String(ime), [item("p1")]) : [401, {}]) }, async (p) => {
+    await p.waitForSelector(".ho-row"); await p.click("[data-issue]");
+    const cdp = await p.context().newCDPSession(p);
+    await cdp.send("Input.imeSetComposition", { text: "막히", selectionStart: 2, selectionEnd: 2 });
+    ime = 2; await wait(5000);
+    await cdp.send("Input.imeSetComposition", { text: "막힘", selectionStart: 2, selectionEnd: 2 });
+    await cdp.send("Input.insertText", { text: "막힘" });
+    check("조합하던 글자가 깨지지 않음", (await p.inputValue("textarea")) === "막힘", await p.inputValue("textarea"));
+    await p.waitForFunction(() => document.querySelector(".ho-ver")?.textContent === "v2", null, { timeout: 16000 });
+    check("다 쓰면 새 기준본이 뜸", (await p.inputValue("textarea")) === "막힘");
+  });
+
+  let late = 0;
+  await run("업체 화면: 답이 늦게 오는 사이 끊김", { hash: "#/s/A", api: async (m, u, b) => {
+    if (m === "POST") { late = 1; await wait(4500); return answered(b); }
+    return late ? [410, {}] : u.endsWith("/rev") ? { rev: "1" } : u === "/api/handover/A" ? role("집A", 1, "1", [item("p1")]) : [401, {}]; } }, async (p) => {
+    await p.waitForSelector(".ho-row"); await p.click("button[value=ok]");
+    await p.waitForSelector(".ho-empty"); await wait(5000);
+    check("닫힌 화면이 다시 열리지 않음", !(await p.$(".ho-row")));
+  });
+
+  let date = 1;
+  await run("고객 창: 날짜를 치는 사이 답이 옴", { hash: "#/r", api: (m, u) => (u === H ? { ...cust(String(date)), journey: "move_new" } : u === `${H}/rev` ? { rev: String(date) } : [401, {}]) }, async (p) => {
+    await openCust(p); await p.click('[data-tab="info"]'); await p.waitForSelector("#hoInfo");
+    // 연·월·일 차례는 PC 언어마다 달라 화살표로 한 칸씩 채운다. 셋이 다 차야 값이 생긴다
+    await p.focus("[name=move_date]"); await p.keyboard.press("ArrowUp"); await p.keyboard.press("ArrowRight"); await p.keyboard.press("ArrowUp");
+    date = 2; await wait(4500);
+    await p.keyboard.press("ArrowRight"); await p.keyboard.press("ArrowUp");
+    check("반쯤 친 날짜가 지워지지 않음", /^\d{4}-\d\d-\d\d$/.test(await p.inputValue("[name=move_date]")), await p.inputValue("[name=move_date]"));
+  });
+
+  let sending = {};
+  await run("고객 창: 보내는 사이 탭 옮기기", { hash: "#/r", api: async (m, u) => {
+    if (m === "POST") { await wait(1200); sending = { installer: LINK }; return { to: "박시공" }; }
+    if (m === "DELETE") { sending = {}; return [204, null]; }
+    return u === H ? cust(JSON.stringify(sending), sending) : u === `${H}/rev` ? { rev: JSON.stringify(sending) } : [401, {}]; } }, async (p) => {
+    await openCust(p); await p.fill('[data-role="installer"] input[name=code]', "BBB222");
+    await p.click('[data-role="installer"] form button'); await p.click('[data-tab="info"]'); await p.waitForSelector("#hoInfo");
+    await wait(1600);
+    await p.click('[data-tab="send"]'); await p.click("[data-cut]"); await p.waitForSelector('[data-make="installer"]');
+    check("끊은 뒤 예전 코드가 다시 채워지지 않음", (await p.inputValue('[data-role="installer"] input[name=code]')) === "");
+  });
+
   let cut = false;
   const cutApi = (m, u) => (cut ? [410, { detail: "고객이 링크를 끊었어요" }] : u.endsWith("/rev") ? { rev: "1" } : u === "/api/handover/A" ? role("집A", 1, "1", [item("p1")]) : [401, {}]);
   await run("업체 화면: 칸에 커서를 둔 채 끊김", { hash: "#/s/A", api: cutApi }, async (p) => {
@@ -158,9 +221,11 @@ const answered = (b) => ({ ...item(b.item_id.split(":")[1]), state: b.status, an
   await run("로그인이 만료된 기사", { user: TECH, hash: "#/", api: (m, u) => {
     if (u === "/api/auth/login") { ok = true; return { token: "T2", user: TECH }; }
     if (u === "/api/auth/google/config") return { client_id: null };
-    return !ok ? [401, { detail: "로그인이 필요합니다" }] : u === "/api/me/handovers" ? inbox : u === "/api/me/projects" ? [] : TECH; } }, async (p) => {
+    return !ok ? [401, { detail: "로그인이 필요합니다" }] : u === "/api/me/handovers" ? inbox : u === "/api/me/projects" ? [] : TECH; } }, async (p, log) => {
     await p.waitForSelector(".gate");
     check("멈춘 화면 대신 로그인 안내", true);
+    log.length = 0; await wait(3500);
+    check("로그인 안내에서는 받은 집을 묻지 않음", !log.some((x) => x.includes("handovers")));
     await p.click("#acctLogin"); await p.fill("#aEmail", "t@example.com"); await p.fill("#aPw", "pw-123456"); await p.click(".auth-go");
     await p.waitForSelector(".ho-code");
     check("위 단추로 다시 로그인하면 받은 집이 열림", true);

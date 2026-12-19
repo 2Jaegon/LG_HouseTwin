@@ -368,8 +368,8 @@ class HandoverMixin:
                 items.append(self._inbox_row(x["token"]))
             except (Gone, NotFound):  # 끊거나 지운 집
                 continue
-            except Exception:  # 집 하나를 못 읽어도 다른 집은 보여 준다
-                log.exception("받은 집 한 줄을 못 읽음: %s", x["pid"])
+            except Exception as e:  # 집 하나를 못 읽어도 다른 집은 보여 준다
+                log.warning("받은 집 한 줄을 못 읽음: %s (%r)", x["pid"], e)
         items.sort(key=lambda i: i["at"], reverse=True)
         return {"code": self.accounts.handover_code(user["user_id"]), "items": items}
 

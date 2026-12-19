@@ -95,9 +95,11 @@ export function drafts() {
   const kept = new Map();
   return (el, draw, sent = null) => {
     const at = document.activeElement, focus = el.contains(at) && at.matches(FIELDS) ? { key: fieldKey(at), from: at.selectionStart, to: at.selectionEnd } : null;
+    const gone = (k) => sent && k.startsWith(sent);
+    [...kept.keys()].filter(gone).forEach((k) => kept.delete(k)); // 보내는 사이 다른 탭으로 가서 화면에 없는 칸도
     for (const x of el.querySelectorAll(FIELDS)) {
       const k = fieldKey(x);
-      if (edited(x) && !(sent && k.startsWith(sent))) kept.set(k, x.type === "checkbox" ? x.checked : x.value); else kept.delete(k);
+      if (edited(x) && !gone(k)) kept.set(k, x.type === "checkbox" ? x.checked : x.value); else kept.delete(k);
     }
     draw();
     for (const x of el.querySelectorAll(FIELDS)) {
@@ -109,9 +111,14 @@ export function drafts() {
     }
   };
 }
-/** 방금 글자를 쳤나: 한글은 조합 중에 칸이 바뀌면 글자가 깨진다 */
-export function typingIn(el, ms = 2000) {
-  let last = 0;
-  el.addEventListener("input", () => { last = Date.now(); });
-  return () => Date.now() - last < ms;
+/**
+ * 지금 다시 그리면 안 되는 때인가: 방금 글자를 쳤거나, 한글을 조합하는 중이거나, 날짜·목록을 고르는 중.
+ * 한글 조합은 다음 글자를 칠 때까지 열려 있고 날짜 칸은 커서가 남아 있을 수 있어, 10초만 기다리고 그린다.
+ */
+export function typingIn(el) {
+  let until = 0;
+  const hold = (ms) => { until = Date.now() + ms; };
+  el.addEventListener("input", (e) => hold(e.isComposing ? 10000 : 2000));
+  for (const ev of ["focusin", "keydown"]) el.addEventListener(ev, (e) => { if (e.target.matches("select, input[type=date]")) hold(10000); });
+  return () => Date.now() < until;
 }
