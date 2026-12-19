@@ -4,6 +4,7 @@
 import { wallAxes } from "./wallrun.js";
 import { wallChains } from "./wallspan.js";
 import { esc } from "./core.js";
+import { rowBase } from "./wallmount.js";
 
 const NEAR_M = 0.25; // 등이 벽 면에서 이만큼 안이면 그 벽에 붙은 것으로 본다
 const FACING = 0.9; // 장 정면과 벽 면 방향의 cos: 벽에 꽂힌 짧은 토막 벽(수직)은 등을 댄 벽이 아니다
@@ -117,6 +118,14 @@ export function dropAt(items, s, w, y0, h, L, snap = SNAP_MM) {
 
 /** 거는 장 밑면 높이: 바닥과 벽 높이 안, 10 mm 단위 */
 export const liftTo = (y0, h, dy, H) => Math.min(Math.max(Math.round((y0 + dy) / 10) * 10, 0), Math.max(0, H - h));
+
+/** 끌어 올린 거는 장의 밑면: 옆 장 위·아래 끝이 reach 안이면 거기에 딱 맞춘다 (지예 12-19, 3D와 같은 wallmount.js rowBase).
+ * others: 그 벽의 장 [{y0, y1, hung}] (키큰장은 위 끝만). own=false면 새 장이라 제 높이에 붙지 않는다 → {y0, y: 맞은 선 높이 또는 null} */
+export function liftSnap(y0, h, dy, H, others, { hang = null, reach = SNAP_MM, own = true } = {}) {
+  const r = rowBase((y0 + dy) / 1000, h / 1000, others.map((q) => ({ y0: q.y0 / 1000, y1: q.y1 / 1000, hung: q.hung })),
+    { hang: hang == null ? null : hang / 1000, own: own ? y0 / 1000 : null, ceiling: H / 1000, reach: reach / 1000 });
+  return { y0: Math.round(r.base * 1000), y: r.y == null ? null : Math.round(r.y * 1000) };
+}
 
 /** focus: 보여 줄 구간 [a, b] mm (긴 벽은 세트 둘레만 크게). 없으면 벽 전체 */
 export function elevSvg({ wall, items, ops, sel, set = [], labels = {}, focus = null }) {

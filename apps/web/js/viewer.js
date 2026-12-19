@@ -1142,10 +1142,11 @@ export function makeViewer(el, handlers = {}) {
   const placeHeld = () => {
     if (!held) return;
     const top = topY(held.surface, held.xz, held.id);
-    for (const { node, baseY, off, rot } of held.nodes) {
+    const lift = held.surface === "wall" ? held.y - held.nodes[0].baseY : 0;
+    for (const { node, baseY, off, rot, hung } of held.nodes) {
       // 벽에 건 것은 들어 올리지 않고 벽을 따라 그 높이 그대로 움직인다
-      // 그룹으로 든 다른 구성원(off)은 처음 간격·방향 그대로 따라온다
-      node.position.set(held.xz[0] + (off?.[0] || 0), held.surface === "wall" ? held.y : off ? baseY : top ?? baseY, held.xz[1] + (off?.[1] || 0));
+      // 그룹으로 든 다른 구성원(off)은 처음 간격·방향 그대로 따라온다. 높이는 벽에 건 것만 같은 만큼 바뀐다
+      node.position.set(held.xz[0] + (off?.[0] || 0), off ? baseY + (hung ? lift : 0) : held.surface === "wall" ? held.y : top ?? baseY, held.xz[1] + (off?.[1] || 0));
       node.rotation.set(0, off ? rot : rotY(held.kind, held.yaw), 0);
     }
   };
@@ -1458,7 +1459,7 @@ export function makeViewer(el, handlers = {}) {
   // 높이 h인 수평면에서 커서가 가리키는 점. 위에 올린 물건은 잡은 높이의 평면을 따라가야 바닥 먼 곳으로 튀지 않는다
   const planePoint = (e, h) => { setNdc(e); return onPlane(ray.ray.origin.toArray(), ray.ray.direction.toArray(), h); };
   // 벽걸이 제품은 마우스가 가리키는 벽 자리를 따라간다 (계산은 handlers.hangPoint → js/wallmount.js)
-  const wallPoint = (e) => { const p = floorPoint(e, 0.01); return handlers.hangPoint?.(ray.ray.origin.toArray(), ray.ray.direction.toArray(), p) || p; };
+  const wallPoint = (e) => { const p = floorPoint(e, 0.01); return handlers.hangPoint?.(ray.ray.origin.toArray(), ray.ray.direction.toArray(), p, !!e.altKey) || p; };
   // 장 칸에 끼우는 빌트인은 가리킨 장이 선 자리를 따라간다 (비스듬히 보면 장 윗면 너머 바닥은 벽 뒤다)
   const cabPoint = (e) => {
     setNdc(e);
@@ -1624,6 +1625,19 @@ export function makeViewer(el, handlers = {}) {
   scene.add(roomMark);
   const markFill = new THREE.MeshBasicMaterial({ color: "#A50034", transparent: true, opacity: 0.07, depthWrite: false });
   const markLine = new THREE.LineBasicMaterial({ color: "#A50034", transparent: true, opacity: 0.85, depthTest: false });
+  // 거는 장의 높이가 옆 장과 맞은 자리: 두 장에 걸친 가는 줄 {y, a, b} (지예 12-19)
+  const rowLine = new THREE.Mesh(new THREE.BoxGeometry(1, 0.008, 0.008), new THREE.MeshBasicMaterial({ color: "#A50034", transparent: true, opacity: 0.9, depthTest: false }));
+  rowLine.visible = false;
+  rowLine.renderOrder = 20;
+  scene.add(rowLine);
+  const setRowLine = (l) => {
+    rowLine.visible = !!l;
+    if (!l) return;
+    const dx = l.b[0] - l.a[0], dz = l.b[1] - l.a[1];
+    rowLine.scale.x = Math.hypot(dx, dz);
+    rowLine.position.set((l.a[0] + l.b[0]) / 2, l.y, (l.a[1] + l.b[1]) / 2);
+    rowLine.rotation.y = -Math.atan2(dz, dx);
+  };
   let carveKey = null, carveHid = [];
   const setCarve = (c) => {
     const key = c ? JSON.stringify(c) : null;
@@ -1980,7 +1994,8 @@ export function makeViewer(el, handlers = {}) {
         // 누른 자리 그대로 잡는다. 바닥 물건도 바닥이 아니라 누른 점 높이의 평면을 따라간다
         // (바닥 평면을 따라가면 냉장고 위쪽을 잡았을 때 원근 때문에 잡은 점이 커서에서 점점 멀어졌다)
         if (!held.surface && g.hit.y > 0.01) held.plane = g.hit.y;
-        if (held.surface || held.plane) held.grab = grabOffset(held.xz, planePoint({ clientX: down.x, clientY: down.y }, held.plane));
+        if (held.surface === "wall") { setNdc({ clientX: down.x, clientY: down.y }); held.hangGrab = handlers.hangGrab?.(held, ray.ray.origin.toArray(), ray.ray.direction.toArray()) || null; }
+        else if (held.surface || held.plane) held.grab = grabOffset(held.xz, planePoint({ clientX: down.x, clientY: down.y }, held.plane));
       } else ctl.enabled = true;
     }
     if (held && !held.dropping && rotKey && held.surface !== "wall" && !held.group) { // E를 누른 채 마우스를 좌우로: 잡은 물건이 돈다 (Shift는 45°씩)
@@ -1997,7 +2012,8 @@ export function makeViewer(el, handlers = {}) {
     if (held && !held.dropping && held.surface === "wall") {
       // 벽걸이: 가리키는 벽 자리로. 위아래로 움직이면 높이가 바뀐다
       const p = floorPoint(e, 0.01);
-      const m = handlers.hang?.(held, ray.ray.origin.toArray(), ray.ray.direction.toArray(), p);
+      const m = handlers.hang?.(held, ray.ray.origin.toArray(), ray.ray.direction.toArray(), p, !!e.altKey);
+      setRowLine(m?.line || null);
       if (m) { held.yaw = m.yaw; held.y = m.base; held.xz = blockHeld(m.xz); handlers.onHoldMove?.(held, held.xz); }
       return;
     }
@@ -2518,6 +2534,9 @@ export function makeViewer(el, handlers = {}) {
       const id=root.userData.placementId || root.name;if(!id)return null;
       return {center_xz:[hit.point.x,hit.point.z],base_m:hit.point.y,surface:{kind:'countertop',id}};
     },
+    setRowLine,
+    /** 맞은 높이 줄이 떠 있으면 그 높이 (점검용) */
+    rowLineY: () => (rowLine.visible ? rowLine.position.y : null),
     setGhost(res) {
       last = { ...last, ghost: res };
       if (!res?.size_m) { clear(ghost); setCarve(null); return; }
@@ -2908,7 +2927,7 @@ export function makeViewer(el, handlers = {}) {
       const nodes = heldNodes(item);
       if (!nodes.length) return false;
       // 그룹: 같이 드는 구성원 노드 (처음 간격 off). 형상을 합치지 않고 각자 따로 그린 그대로 옮긴다
-      const more = members.flatMap((m) => heldNodes(m).map((n) => ({ node: n, baseY: n.position.y, orig: n.position.clone(), rot: n.rotation.y,
+      const more = members.flatMap((m) => heldNodes(m).map((n) => ({ node: n, baseY: n.position.y, orig: n.position.clone(), rot: n.rotation.y, hung: m.hung,
         off: [n.position.x - item.xz[0], n.position.z - item.xz[1]] })));
       [...nodes, ...more.map((m) => m.node)].forEach((n) => { if (n.userData.placementId) n.userData.dirty = true; }); // 들어 옮긴 것은 다시 그릴 때 새로 만든다
       held = { ...item, group: members.length > 0, start: [...item.xz], valid: [...item.xz],
@@ -2981,6 +3000,7 @@ export function makeViewer(el, handlers = {}) {
     /** 내려놓기: 마지막 자리를 돌려준다 (저장은 부르는 쪽이) */
     dropHold() {
       stopEdgePan();
+      setRowLine(null);
       if (!held) return null;
       const out = { kind: held.kind, id: held.id, xz: [...held.xz], start: [...held.start], group: held.group, yaw: held.yaw, turned: !!held.turned, baseY: held.surface === "wall" ? held.y : held.surface === "product" ? productTopY(held.xz, held.id) : undefined };
       held.dropping = true;
@@ -2999,7 +3019,7 @@ export function makeViewer(el, handlers = {}) {
       if (!held) return;
       for (const { node, orig, rot } of held.nodes) { node.position.copy(orig); node.rotation.set(0, rot, 0); }
       held = null;
-      setCarve(null);
+      setCarve(null); setRowLine(null);
       if (grid) grid.visible = false;
     },
     /** 들고 있는 물건 바닥 판 색 (판정) */

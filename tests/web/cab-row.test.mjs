@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import {hangAtRay,hangNear,hangRow,defaultBase,clampBase} from '../../apps/web/js/wallmount.js';
-import {liftSnap} from '../../apps/web/js/cabelev.js';
+globalThis.document ??= {getElementById:()=>null,dispatchEvent(){}};globalThis.window ??= {}; // wallrun.js가 불러올 때 찾는다
+const {liftSnap}=await import('../../apps/web/js/cabelev.js');
 const source=fs.readFileSync(new URL('../../apps/web/js/remodel.js',import.meta.url),'utf8');
 const slice=(from,to)=>{const a=source.indexOf(from),b=source.indexOf(to,a);assert.ok(a>0&&b>a,`${from} 없음`);return source.slice(a,b);};
 const plain=v=>JSON.parse(JSON.stringify(v));
