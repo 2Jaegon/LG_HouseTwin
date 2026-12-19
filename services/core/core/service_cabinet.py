@@ -617,7 +617,7 @@ class CabinetMixin:
         self._rejudge_all(room, p)
         self._save_project(p)
         out = self._cab_done(pid, placement_id)
-        out["held"] = self._cab_held_note(app, want, cfg) if app else None
+        out["held"] = (self._cab_held_note(app, want, cfg) if app else None) or self._cab_mate_note(cfg, out["placement"]["cab"])
         return out
 
     def _cab_held_note(self, app: dict, want: dict, got: dict) -> str | None:
@@ -625,6 +625,14 @@ class CabinetMixin:
         a0, a1 = interior(want), interior(got)
         cut = [f"{AXES[a]} {a1[a]:,} mm" for a in "whd" if a0[a] != a1[a]]
         return f"{self._label(app)} 설치 규격에 맞게 안쪽 {'·'.join(cut)}를 지켰어요" if cut else None
+
+    @staticmethod
+    def _cab_mate_note(asked: dict, now: dict) -> str | None:
+        """고친 값이 옆 제품 설치 규칙(_cab_mate_rules) 때문에 달라졌으면 알릴 한 줄."""
+        what = [ko for ko, a, b in (("걸레받이 높이", asked["parts"].get("toe_kick"), now["parts"].get("toe_kick")),
+                                    ("문 여는 쪽", asked["parts"].get("hinge"), now["parts"].get("hinge")),
+                                    ("손잡이", asked["finish"]["handle"], now["finish"]["handle"])) if a != b]
+        return f"옆 제품 설치 규칙에 맞게 정했어요: {'·'.join(what)}" if what else None
 
     def _cab_reflow(self, room, p: dict, x: dict, c0, w0: float, fixed: bool = False) -> None:
         """세트 안 장의 폭이 바뀌면 같은 줄(같은 방향·높이가 겹치는) 옆 장을 그만큼 비켜 세운다 (지예 12-17).

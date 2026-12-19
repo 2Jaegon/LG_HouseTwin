@@ -199,3 +199,29 @@ def test_fridge_bay_against_a_side_wall_gets_the_filler_the_guide_asks_for(env):
     now = pls(c, pid)[cab["placement_id"]]
     assert interior(now["cab"])["w"] == 919                      # 필러는 가전 칸 밖이라 안쪽은 그대로
     assert now["center_xz"][0] - now["size_m"][0] / 2 == pytest.approx(0.0225, abs=2e-3)  # 벽 쪽 끝은 그 자리
+
+
+def test_resizing_through_the_placement_also_keeps_the_clearance(env):
+    """크기 칸(placements PATCH size_m)으로 줄여도 같다."""
+    c, home, svc = env
+    pid = home()
+    cab = put(c, pid, "appliance_tall", sku=TOWER)
+    r = c.patch(f"/api/projects/{pid}/placements/{cab['placement_id']}", json={"size_m": [0.6, 2.3, 0.6], "snap": False})
+    assert r.status_code == 200, r.text
+    now = pls(c, pid)[cab["placement_id"]]
+    assert holds(svc, now, TOWER) and now["size_m"][0] == now["cab"]["outer_mm"]["w"] / 1000
+
+
+def test_dragging_a_base_next_to_a_dishwasher_matches_the_toe_kick(env):
+    c, home, _ = env
+    pid = home()
+    dw = put(c, pid, "dishwasher", 1.0, sku="DUE6BGL1E")
+    b = put(c, pid, "base", 2.6)
+    assert b["cab"]["parts"]["toe_kick"] == 80
+    x = dw["center_xz"][0] + (dw["size_m"][0] + b["size_m"][0]) / 2
+    r = c.patch(f"/api/projects/{pid}/placements/{b['placement_id']}", json={"center_xz": [x, b["center_xz"][1]], "snap": False})
+    assert r.status_code == 200, r.text
+    assert pls(c, pid)[b["placement_id"]]["cab"]["parts"]["toe_kick"] == 150
+    # 다시 80으로 낮추면 규칙대로 돌아가고, 화면에 이유를 알린다
+    r = c.patch(f"/api/projects/{pid}/cabinets/{b['placement_id']}", json={"parts": {"toe_kick": 80}}).json()
+    assert r["placement"]["cab"]["parts"]["toe_kick"] == 150 and "걸레받이" in r["held"]
