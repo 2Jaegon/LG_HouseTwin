@@ -22,7 +22,7 @@
 | POST | `/api/projects` | 스캔 업로드 F2·F4 (multipart `file`, `request_id?`, `scanned_by=technician|customer`) → 프로젝트 + `customer_url` |
 | GET | `/api/projects`, `/api/projects/{pid}` | 프로젝트 |
 | GET | `/api/projects/{pid}/version` | 상태 버전 (웹 폴링, 채팅 동기화) |
-| GET | `/api/projects/{pid}/room` | room.json |
+| GET | `/api/projects/{pid}/room` | room.json. 화면용으로 `closet_fronts`(붙박이장 앞면 구멍)와 `object_homes`(가구의 처음 자리 `{center_xz, yaw_rad}`)를 더한다 |
 | PUT/DELETE | `/api/projects/{pid}/walls/{wid}/measured` | 실측 보정 F3 `{length_m?, height_m?, depth_m?}` — scanned 보존 |
 | GET/POST | `/api/projects/{pid}/zones` | 영역 F5 `{purpose, polygon_m, wall_ids?, name?}` |
 | PATCH/DELETE | `/api/projects/{pid}/zones/{zid}` | 영역 수정·삭제 |
