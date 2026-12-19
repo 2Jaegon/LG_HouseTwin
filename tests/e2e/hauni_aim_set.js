@@ -13,7 +13,7 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: "block" });
   await ctx.addInitScript(() => { try { localStorage.setItem("lgb.tour.v1", "1"); } catch { /* 안내만 건너뛴다 */ } });
   const page = await ctx.newPage(), errors = [];
-  page.on("pageerror", (e) => { if (!/isReady/.test(e.message)) errors.push(e.message); }); // isReady: 이 기능 전부터 있는 three.js 오류
+  page.on("pageerror", (e) => { if (!/isReady/.test(e.message) && !/install\.js/.test(e.stack)) errors.push(e.message); }); // isReady: 이 기능 전부터 있는 three.js 오류. install.js: 점검에서 서비스 워커를 막아 나는 오류
   await page.goto(`${BASE}/#/new`, { waitUntil: "domcontentloaded" });
   const API = await page.evaluate(() => window.LGB_API || location.origin);
   let pid, token;
