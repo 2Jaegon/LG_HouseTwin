@@ -2605,6 +2605,12 @@ button[aria-busy="true"]::after { content: ""; display: inline-block; width: .85
 .hd-styling .hd-profile-parts { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 4px 0; font-size: .83rem; }
 .hd-styling [data-hd-style-preview] { margin-top: 8px; }
 .hd-styling .dp-sws { display: none; }
+/* 하우니 주방 전체 재배치: 가구별 '옮겨도 돼요 / 현재 자리 유지'와 결과 카드 네 갈래 */
+.pfl-keep ul { list-style: none; margin: 6px 0; padding: 0; display: grid; gap: 6px; }
+.pfl-keep li { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pfl-keep select { flex: 0 1 auto; max-width: 60%; }
+.pfl-rearrange { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line, #e5e1da); }
+.pfl-rearrange small { display: block; opacity: .75; }
 
 /* ---------- 붙박이장 디자인 판 (closetdesign.js) ---------- */
 .cd-panel .pane-tabs button { padding-inline: 2px; white-space: nowrap; }
