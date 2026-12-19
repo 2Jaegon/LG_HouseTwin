@@ -1,7 +1,8 @@
 """집 안 요소의 해시번호(core/objhash)와 하우니 '#번호' 고치기.
 
 - elements: 놓은 제품·장·꾸미기 가구, 스캔 가구, 문·창, 벽, 영역, 조명, 커튼, 세트, 가진 가전마다 번호.
-- '#번호 + 말': 번호를 실제 id로 풀어 그 대상만 고친다. 놓은 것은 지우기·옮기기·돌리기, 스캔 가구는 치우기·옮기기·돌리기.
+- '#번호 + 말': 번호를 실제 id로 풀어 그 대상만 고친다. 놓은 것은 지우기·옮기기·돌리기, 스캔 가구는 치우기·옮기기·돌리기,
+  세트(붙이기로 만든 장 등)는 통째로 지우기·옮기기.
   나머지(벽·문·창·영역 등)는 무엇인지만 알려 준다 (말로 고치기는 그 화면에서).
 - 놓은 것을 바꾸면 되돌리기 목록(asm_history)에 쌓아 한 번에 되돌린다.
 """
@@ -17,7 +18,7 @@ from .service_groups import OBJECT_KO
 KIND_KO = {"placement": "놓은 것", "object": "스캔 가구", "opening": "문·창", "wall": "벽", "zone": "영역", "light": "조명",
            "curtain": "커튼", "group": "세트", "owned": "가진 가전"}
 OPENING_KO = {"door": "문", "window": "창", "opening": "트인 곳"}
-EDITABLE = ("placement", "object")
+EDITABLE = ("placement", "object", "group")
 
 
 class TargetMixin:
@@ -34,7 +35,8 @@ class TargetMixin:
         rows += [("zone", z["zone_id"], z.get("name") or z["purpose"]) for z in self.list_zones(pid)]
         rows += [("light", x["light_id"], "조명") for x in ss.get("ceiling_lights") or []]
         rows += [("curtain", x["curtain_id"], "커튼") for x in ss.get("curtains") or []]
-        rows += [("group", g["group_id"], "세트") for g in ss.get("groups") or []]
+        cabs = {x["placement_id"] for x in ss["placements"] if x.get("cab")}
+        rows += [("group", g["group_id"], f"{'맞춤장' if cabs.issuperset(g['ids']) else '가구'} {len(g['ids'])}개") for g in ss.get("groups") or []]
         rows += [("owned", o["id"], "가진 가전") for o in self._home(p).get("owned") or []]
         short = shorten({(k, i): fnv1a(f"{k}:{i}") for k, i, _ in rows})
         return [{"kind": k, "id": i, "label": lab, "hash": short[(k, i)]} for k, i, lab in rows]
@@ -83,16 +85,21 @@ class TargetMixin:
         if not done:
             return {**out, "message": " ".join(said + notes)}
         after = self.get_project(pid)
-        undo = any(t["kind"] == "placement" for t in done) or act.action == "remove"
+        undo = any(t["kind"] in ("placement", "group") for t in done) or act.action == "remove"
         if undo:  # 놓은 것·치운 가구는 되돌리기 한 번에 (스캔 가구 옮기기·돌리기는 그 자리 되돌리기로)
             self._asm_remember(before, after)
             self._save_project(after)
         return {**out, "changed": True, "undo": undo, "message": " ".join(said + notes)}
 
     def _target_apply(self, pid: str, t: dict, act) -> str:
+        from .service import Invalid  # 순환 import 피하기
         name = f"#{t['hash']} {t['label']}"
-        if t["kind"] == "placement":
-            x = self._find_placement(self.get_project(pid), t["id"])
+        ids = []
+        if t["kind"] in ("placement", "group"):
+            p = self.get_project(pid)
+            if t["kind"] == "group":
+                ids = next(g["ids"] for g in self._groups(p) if g["group_id"] == t["id"])
+            x = self._find_placement(p, ids[0] if ids else t["id"])  # 세트의 앞·오른쪽은 첫 장 기준
             c, yaw = x["center_xz"], x["yaw_rad"]
             front = (math.cos(yaw), math.sin(yaw))
         else:
@@ -100,12 +107,17 @@ class TargetMixin:
             c, yaw = [o.position[0], o.position[2]], o.yaw_rad
             front = (-math.sin(yaw), math.cos(yaw))  # 스캔 가구 정면 (worker/orient.front_of)
         if act.action == "remove":
+            if ids:
+                self._sel_remove(pid, self.get_room(pid), p, ids, [], False)
+                return f"{name}을(를) 뺐어요."
             if t["kind"] == "placement":
                 self.delete_placement(pid, t["id"])
                 return f"{name}을(를) 뺐어요."
             self.set_object_hidden(pid, t["id"], True)
             return f"{name}을(를) 치웠어요."
         if act.action == "rotate":
+            if ids:  # 화면과 같은 규칙: 그룹은 안 돌린다
+                raise Invalid("세트는 통째로 돌릴 수 없어요")
             yaw2 = yaw + math.radians(act.turn_deg)
             if t["kind"] == "placement":
                 self.move_placement(pid, t["id"], yaw_rad=yaw2)
@@ -115,7 +127,10 @@ class TargetMixin:
         right = (front[1], -front[0])  # 대상 앞에 서서(정면을 마주 보고) 볼 때 오른쪽
         r, f = act.right_cm / 100, act.forward_cm / 100
         to = [c[0] + right[0] * r + front[0] * f, c[1] + right[1] * r + front[1] * f]
-        if t["kind"] == "placement":
+        if ids:
+            d = self.move_group(pid, t["id"], [to[0] - c[0], to[1] - c[1]])["moved_xz"]
+            got = [c[0] + d[0], c[1] + d[1]]
+        elif t["kind"] == "placement":
             self.move_placement(pid, t["id"], center_xz=to, snap=False)
             got = self._find_placement(self.get_project(pid), t["id"])["center_xz"]
         else:

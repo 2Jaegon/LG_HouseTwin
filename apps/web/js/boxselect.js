@@ -62,6 +62,9 @@ export function unitIds(id, placements) {
   return mate ? [x.placement_id, mate.placement_id] : [x.placement_id];
 }
 
+/** 하우니 포인터로 누른 것이 붙이기로 묶인 맞춤장이면 그 세트, 아니면 null (장 안 가전·묶은 가구는 누른 것 그대로) */
+export const aimSet = (id, ss) => (ss.placements.find((q) => q.placement_id === id)?.cab && (ss.groups || []).find((g) => g.ids.includes(id))) || null;
+
 /** 다시 누르면 빼고(묶음이 다 들어 있으면), 아니면 더한다 */
 export function toggle(sel, ids) {
   const out = new Set(sel);
