@@ -19,7 +19,7 @@ export function makeHomeEditLayer(THREE, { label } = {}) {
   const tones = new Map(); // 용도 색 → {fill, edge}
   const toneOf = (hex) => {
     if (!tones.has(hex)) tones.set(hex, {
-      fill: new THREE.MeshBasicMaterial({ color: hex, transparent: true, opacity: 0.26, depthWrite: false, side: THREE.DoubleSide }),
+      fill: new THREE.MeshBasicMaterial({ color: hex, transparent: true, opacity: 0.4, depthWrite: false, side: THREE.DoubleSide }),
       edge: new THREE.MeshBasicMaterial({ color: hex, transparent: true, opacity: 0.95, depthWrite: false }),
     });
     return tones.get(hex);
@@ -64,7 +64,7 @@ export function makeHomeEditLayer(THREE, { label } = {}) {
       });
       if (label && z.name) {
         const c = labelAt(poly);
-        const t = label(zoneName(z), { h: z.sel || tone ? 0.4 : 0.3, bold: !!(z.sel || tone) });
+        const t = label(zoneName(z), { h: tone ? 0.6 : z.sel ? 0.4 : 0.3, bold: !!(z.sel || tone) });
         t.material.depthTest = false; t.renderOrder = 60; t.raycast = () => {};
         t.position.set(c[0], 0.12, c[1]);
         group.add(t);
