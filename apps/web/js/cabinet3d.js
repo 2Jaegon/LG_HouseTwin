@@ -1,6 +1,7 @@
 // 맞춤장 3D: cabinet.js layout의 부재를 상자로 쌓고, 부위별 마감(무광·유광·나뭇결·돌·금속·유리)을 입힌다.
 // 늘이거나 줄이지 않고 부재 자리로 크기를 바꾼다. 가전 모델은 따로 그 자리에 놓인다 (viewer.js).
 import * as THREE from "three";
+import { drawerFronts, regions } from "./cabinner.js";
 import { layout } from "./cabinet.js";
 import { finishRole, matSpec } from "./cabinetfinish.js";
 import { ADDON_HEX, VOLUME_HEX, cylinderPose, motionAt, movesWith } from "./cabaddons.js";
@@ -159,10 +160,27 @@ function scaleUv(geo, w, h, d) {
   uv.needsUpdate = true;
 }
 
+// 안쪽 보기: 문·서랍 앞판과 손잡이를 떼고, 서랍은 칸 깊이만큼의 통으로 그린다 ('안쪽' 탭을 보는 동안만. 저장되는 모양은 그대로)
+function insideParts(cab) {
+  const body = layout(cab).parts.filter((p) => !p.door && !(p.role === "handle" && !/^hood/.test(p.name)));
+  const T = 12, boxes = [];
+  for (const [key, r] of Object.entries(regions(cab))) {
+    if (r.type !== "drawer") continue;
+    for (const f of drawerFronts(cab, key, r)) {
+      const [x0, y0, , x1, y1] = f.box, a = x0 + 12, b = x1 - 12, lo = y0 + 10, hi = y0 + Math.max(40, (y1 - y0) * 0.7), front = r.dir > 0;
+      const zf = front ? r.box[5] : r.box[2], zb = front ? zf - f.d : zf + f.d, z0 = Math.min(zf, zb), z1 = Math.max(zf, zb);
+      const add = (n, box) => boxes.push({ name: `${f.name}_${n}`, role: "shelf", box });
+      add("bottom", [a, lo, z0, b, lo + T, z1]); add("l", [a, lo, z0, a + T, hi, z1]); add("r", [b - T, lo, z0, b, hi, z1]);
+      add("in", [a, lo, z0, b, hi, z0 + T]); add("out", [a, lo, z1 - T, b, hi, z1]);
+    }
+  }
+  return [...body, ...boxes];
+}
+
 /** 장 하나의 3D (단위 m, 바닥 가운데 원점, 정면 +z). 부재마다 메시 하나: userData {cabPart, role} */
-export function buildCabinet(cab, { preview = false } = {}) {
+export function buildCabinet(cab, { preview = false, inside = false } = {}) {
   const g = new THREE.Group();
-  const { parts } = layout(cab);
+  const parts = inside ? insideParts(cab) : layout(cab).parts;
   for (const p of parts) {
     const [x0, y0, z0, x1, y1, z1] = p.box.map((v) => v / 1000);
     const w = Math.max(x1 - x0, 0.001), h = Math.max(y1 - y0, 0.001), d = Math.max(z1 - z0, 0.001);

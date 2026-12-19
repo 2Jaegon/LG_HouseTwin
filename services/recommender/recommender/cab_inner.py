@@ -60,11 +60,13 @@ def regions(cab: dict) -> dict[str, dict]:
         x0, x1 = -w / 2 + (20 if p.get("attach_wall") else 0), w / 2
         cols = max(1, math.floor((x1 - x0) / 600 + .5))
         box = [x0 + PANEL + 1, p.get("toe_kick", 0) + GAP, zf0 + DOOR, x1 - PANEL - 1, top - GAP, zf1 - DOOR]
-        out = {}
+        out, fb, bb = {}, list(box), list(box)
+        if st == "both":  # 앞뒤 서랍이 속에서 부딪히지 않게 가운데에서 나눈다
+            fb[2] = bb[5] = (box[2] + box[5]) / 2
         if st != "back":
-            out["front"] = _drawer(box, zf1, dr, "f", cols, by_col=True)
+            out["front"] = _drawer(fb, zf1, dr, "f", cols, by_col=True)
         if st != "front":
-            out["back"] = _drawer(box, zf0, dr, "b", cols, dir=-1, by_col=True)
+            out["back"] = _drawer(bb, zf0, dr, "b", cols, dir=-1, by_col=True)
         return out
     if kind == "tvwall":
         sw, mh, uh, n = p.get("side_w", 0), p.get("media_h", 0), p.get("upper_h", 0), p.get("shelves", 0)

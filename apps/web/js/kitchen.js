@@ -7,6 +7,8 @@ import { span } from "./collide.js";
 import { esc } from "./core.js";
 import { appListHtml, wirePickList } from "./cabpick.js";
 import { cabinetSection } from "./catalogsections.js";
+import { regions } from "./cabinner.js";
+import { cabInnerHtml, outerFigHtml, wireCabInner, wireOuterFig } from "./cabinnerpanel.js";
 
 export const CAB_PREFIX = "decor:cab_";
 export const cabKindOf = (sku) => (typeof sku === "string" && sku.startsWith(CAB_PREFIX) ? sku.slice(CAB_PREFIX.length) : null);
@@ -215,15 +217,16 @@ export const ATTACH_OPEN = [["base:open", "오픈 하부장"], ["wall:open", "�
 export const ATTACH_KINDS = [["drawer", "서랍장"], ["sink", "싱크장"], ["base", "하부장"], ["tall", "키큰장"], ["pantry", "팬트리장"], ["glass_tall", "유리장"], ["wall", "상부장"]];
 // 빌트인 가전 장: 빈 장으로 붙이고, 제품 탭에서 넣을 제품을 고른다
 export const ATTACH_BUILT = [["fridge", "냉장고장"], ["dishwasher", "식기세척기장"], ["oven_tall", "오븐장"], ["appliance_tall", "세탁·가전장"], ["cooktop_base", "인덕션장"], ["hood_cab", "후드장"]]; // 후드장: 인덕션장 위에 (지예 12-17)
-const CAB_TABS = [["product", "제품"], ["size", "치수"], ["finish", "마감"], ["set", "붙이기"]];
+const CAB_TABS = [["product", "제품"], ["size", "치수"], ["inner", "안쪽"], ["finish", "마감"], ["set", "붙이기"]];
 
 /** 맞춤장 패널. x = 장 배치, app = 안에 넣은 가전 배치, product = 그 가전 카탈로그, kind = 종류 정보,
  *  finishes = 마감 목록, candidates = 넣을 수 있는 가전 [{sku, name, rule}], others = 다른 맞춤장 [{id, label}], report = doorReport 결과,
- *  page = 보여 줄 탭 (product·size·finish·set). 설명 글은 title 툴팁으로 두고 화면에는 숫자와 판정만 */
-export function cabPanelHtml({ x, app, product, kind, finishes, candidates = [], others = [], report = null, pick = [], page = null, side = 1 }) {
+ *  page = 보여 줄 탭 (product·size·inner·finish·set), inner = 안쪽 탭에서 고른 칸 (cabinnerpanel.js). 설명 글은 title 툴팁으로 두고 화면에는 숫자와 판정만 */
+export function cabPanelHtml({ x, app, product, kind, finishes, candidates = [], others = [], report = null, pick = [], page = null, side = 1, inner = {} }) {
   const c = x.cab, host = HOST_KINDS.has(c.kind), existing = c.mode === "existing";
   const parts = PART_ROWS.filter(([k]) => k in c.parts);
-  const counts = COUNT_ROWS.filter(([k]) => k in c.parts);
+  const divides = Object.keys(regions(c)).length > 0;
+  const counts = COUNT_ROWS.filter(([k]) => k in c.parts && !(divides && k !== "doors")); // 선반·서랍 개수는 안쪽 탭에서
   const toggles = TOGGLES.filter(([k]) => k in c.parts);
   const enums = ENUM_ROWS.filter(([k]) => k in c.parts).map(([k, l, o]) => [k, l, k === "style" && kind?.styles?.length ? Object.fromEntries(kind.styles.map((v) => [v, o[v]])) : o]);
   const inside = x.cab_check?.inside_mm;
@@ -237,12 +240,12 @@ export function cabPanelHtml({ x, app, product, kind, finishes, candidates = [],
       ${(finishes[group] || []).map((f) => swatch(f, c.finish[part] === f.id, part)).join("")}</div></div>`).join("")
     + (c.glass ? `<div class="cab-finrow"><span>유리</span><div class="cab-sws" role="radiogroup" aria-label="유리">${(finishes.glass || []).map((f) => swatch(f, c.glass === f.id, "glass")).join("")}</div></div>` : "");
   const many = others.length ? `<div class="cab-many"><span>같이 바꿀 장</span>${others.map((o) => `<label class="chip"><input type="checkbox" data-also="${esc(o.id)}" ${pick.includes(o.id) ? "checked" : ""}>${esc(o.label)}</label>`).join("")}</div>` : "";
-  const tabs = CAB_TABS.filter(([k]) => k !== "product" || host);
+  const tabs = CAB_TABS.filter(([k]) => (k !== "product" || host) && (k !== "inner" || divides));
   const on = tabs.some(([k]) => k === page) ? page : tabs[0][0];
   const pg = (k, body) => tabs.some(([t]) => t === k) ? `<div class="cab-page" role="tabpanel" ${paneAttr(k, on)}>${body}</div>` : "";
   const modeSeg = host ? `<div class="seg2 cab-mode" role="group" aria-label="만드는 방법" title="${existing ? "줄자로 잰 장 안쪽 치수를 그대로 써요. 가전을 바꿔도 장 크기는 그대로예요" : "공식 기준이 있는 가전은 안쪽 권장 치수로 장을 맞춰요. 숫자는 설계값이에요"}"><button data-mode="new" aria-pressed="${!existing}" class="${existing ? "" : "on"}">새 장 설계</button><button data-mode="existing" aria-pressed="${existing}" class="${existing ? "on" : ""}">기존 장에 넣기</button></div>` : "";
   const sizePage = `${modeSeg}
-      <div class="cab-grid">${numIn("ow", c.outer_mm.w, "폭")}${numIn("oh", c.outer_mm.h, "높이")}${numIn("od", c.outer_mm.d, "깊이")}</div>
+      ${outerFigHtml(c)}
       ${host && (existing || app) ? `<p class="cab-sub" title="줄자로 잰 장 안쪽 폭·높이·깊이 셋을 다 넣으면 잰 치수로 최종 판정해요${existing ? "" : ". 넣으면 기존 장으로 바뀌어요"}">장 안쪽 실측</p><form class="cab-measure"><div class="cab-grid">${["w", "h", "d"].map((a) => numIn(`m${a}`, c.measured_mm?.[a], `안쪽 ${{ w: "폭", h: "높이", d: "깊이" }[a]}`, !existing && inside?.[a] != null ? `placeholder="${Math.round(inside[a])}"` : "")).join("")}</div><button class="small" type="submit">잰 값 넣기</button></form>` : ""}
       ${host && !existing && inside ? `<p class="cab-sub" title="가전이 들어가는 칸의 안쪽이에요. 바꾸면 겉 크기(또는 그 칸 높이)가 판재만큼 따라가요">가전 칸 안쪽</p><div class="cab-grid cab-inside">${["w", "h", "d"].map((a) => numIn(`i${a}`, inside[a] ? Math.round(inside[a]) : "", `안쪽 ${{ w: "폭", h: "높이", d: "깊이" }[a]}`)).join("")}</div>` : ""}
       ${host && !existing && app ? `<button class="ghost small cab-fitbtn" id="cabSuggest" title="${rule(app.sku) ? "LG 공식 권장 안쪽 치수로" : "제품 몸체와 설치 여유로"} 장 크기를 다시 잡아요">이 제품에 맞추기</button>` : ""}
@@ -262,12 +265,13 @@ export function cabPanelHtml({ x, app, product, kind, finishes, candidates = [],
     ${paneTabs("맞춤장 편집", tabs, on)}
     ${pg("product", `${appRow}${picker}${doorHtml(report)}${x.cab_check ? foldVerdict(verdictHtml(x.cab_check, c.kind), x.cab_check.verdict !== "fit") : ""}`)}
     ${pg("size", sizePage)}
+    ${pg("inner", `<div data-ci-slot>${divides ? cabInnerHtml(c, inner) : ""}</div>`)}
     ${pg("finish", `${fin}${many}`)}
     ${pg("set", setPage)}
   </div>`;
 }
 
-/** 패널 버튼·입력 연결. on: {close, patch(body), appliance(sku|null, resize), cabOnly(), finish(part, id), also(ids)}
+/** 패널 버튼·입력 연결. on: {close, patch(body), appliance(sku|null, resize), cabOnly(), finish(part, id), also(ids), inner: {st, save, toast, view, done} (cabinnerpanel.js wireCabInner)}
  *  새 장에 다른 제품을 고르면 그 제품 설치 규격대로 장 크기를 다시 잡는다 (지예 12-17 저녁: 장이 제품 규격을 따라야). 기존 장(실측)은 그대로 */
 export function wireCabPanel(box, x, on) {
   box.querySelector("#inspClose")?.addEventListener("click", on.close);
@@ -291,6 +295,8 @@ export function wireCabPanel(box, x, on) {
     if (v !== null && (!Number.isFinite(v) || v < 0)) { el.value = ""; return; }
     on.patch(make(el, v));
   }));
+  wireOuterFig(box, x.cab);
+  if (on.inner) wireCabInner(box.querySelector("[data-ci-slot]"), x.cab, on.inner.st, on.inner);
   bind("[data-ow],[data-oh],[data-od]", (el, v) => ({ outer_mm: { [el.hasAttribute("data-ow") ? "w" : el.hasAttribute("data-oh") ? "h" : "d"]: v } }));
   bind("[data-iw],[data-ih],[data-id]", (el, v) => ({ inside_mm: { [el.hasAttribute("data-iw") ? "w" : el.hasAttribute("data-ih") ? "h" : "d"]: v } })); // 가전 칸 안쪽 (지예 12-17)
   // 장 안쪽 실측은 셋을 한 번에 (칸마다 보내면 느린 서버에서 앞 값이 덮이거나, 다시 그리며 치던 칸이 지워진다)

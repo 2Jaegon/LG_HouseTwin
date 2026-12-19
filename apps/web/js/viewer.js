@@ -885,7 +885,7 @@ export function makeViewer(el, handlers = {}) {
       composer.render();
       return;
     }
-    if (roomEnvDirty && now - lastBusy > ROOM_ENV_REST_MS && now - roomEnvAt > ROOM_ENV_EVERY_MS) bakeRoomEnv(now);
+    if (roomEnvDirty && now - lastBusy > ROOM_ENV_REST_MS && now - roomEnvAt > ROOM_ENV_EVERY_MS) { bakeRoomEnv(now); wakeAt = Math.max(wakeAt, now); } // 찍고 나면 화면 그림이 지워진다. 이 장은 건너뛰지 않고 그린다
     if (fullRun >= 2) fullMs = fullMs ? fullMs * 0.8 + dtMs * 0.2 : dtMs; // 곱게 그린 장이 이어질 때 다음 장까지 걸린 시간
     const moves = !!held || !!dragging || doorsBusy || starter.visible || (walkers.length > 0 && !walkersPaused);
     if (moves || !cam.position.equals(seenPos) || !cam.quaternion.equals(seenQuat)) lastBusy = now;
@@ -1258,6 +1258,22 @@ export function makeViewer(el, handlers = {}) {
     visit(root);return bounds.isEmpty() || !Number.isFinite(bounds.min.y)?0:-bounds.min.y;
   };
   let addonView = { volumes: false, open: 0 };
+  let insideId = null, insideBox = null; // '안쪽' 탭에서 보는 장과 고른 칸 (장 좌표 mm)
+  const drawInsideCell = () => { // 고른 칸을 옅은 상자로. 고르기(raycast)에 걸리지 않는다
+    products.traverse((o) => {
+      if (!o.userData.cab || !o.userData.inside) return;
+      const old = o.getObjectByName("insideCell");
+      if (old) { old.removeFromParent(); old.geometry.dispose(); old.material.dispose(); }
+      if (!insideBox) return;
+      const [x0, y0, z0, x1, y1, z1] = insideBox.map((v) => v / 1000);
+      const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0 - 0.004, y1 - y0 - 0.004, z1 - z0 - 0.004),
+        new THREE.MeshBasicMaterial({ color: 0xa50034, transparent: true, opacity: 0.22, depthWrite: false }));
+      m.name = "insideCell"; m.raycast = () => {}; m.renderOrder = 4; m.userData = { ownMaterial: true };
+      m.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+      o.add(m);
+    });
+    wakeAt = performance.now() + 500;
+  };
   const productBox = (p, { selected = false, preview = false } = {}) => {
     const [w, h, d] = p.size_m;
     const g = new THREE.Group();
@@ -1265,7 +1281,9 @@ export function makeViewer(el, handlers = {}) {
     const cab = cabOf(p); // 빌트인 주방 맞춤장: 모델 파일 없이 부재로 만든다
     const tmpl = cab ? true : p.sku && templates.get(modelKey(p));
     if (cab) {
-      const m = buildCabinet(cab, { preview });
+      const inside = !preview && !!insideId && p.placement_id === insideId;
+      const m = buildCabinet(cab, { preview, inside });
+      m.userData.inside = inside;
       m.traverse((o) => { if (o.isMesh) o.userData.placementId = p.placement_id; });
       if (!preview) setAddonView(m, addonView); // 추가 부품(개발용 데모): 검사 공간 보기·움직임 보기 상태를 다시 그릴 때도 지킨다
       g.add(m);
@@ -2317,7 +2335,7 @@ export function makeViewer(el, handlers = {}) {
         if (!p.size_m) continue;
         const selected = p.placement_id === selectedId;
         // 자리·방향은 열쇠에 넣지 않는다: 옮기거나 돌리기만 했으면 새로 만들지 않고 그 자리로 옮긴다 (방향키·R이 바로 보이게)
-        const key = JSON.stringify([p.placement_id, p.sku, p.size_m, p.verdict, p.hex, p.part_colors, p.top_hex, selected, templates.has(modelKey(p)), p.cab || 0,
+        const key = JSON.stringify([p.placement_id, p.sku, p.size_m, p.verdict, p.hex, p.part_colors, p.top_hex, selected, templates.has(modelKey(p)), p.cab || 0, p.placement_id === insideId,
           p.slot ? [p.slot, templates.has(`decor:${p.slot.look}`)] : 0, builtWallHoles(p, list), wallLookKey(p)]);
         const old = keep.get(key);
         if (old) { keep.delete(key); next.push(old); if (placeBox(old, p)) moved = true; continue; }
@@ -2331,6 +2349,15 @@ export function makeViewer(el, handlers = {}) {
       if (gone.length) { const tmpG = new THREE.Group(); gone.forEach((c) => tmpG.add(c)); clear(tmpG); }
       next.forEach((g) => { if (g.parent !== products) products.add(g); });
       if (changed || moved) invalidateOcclusion();
+      if (insideId && changed) drawInsideCell();
+    },
+    /** 맞춤장 하나를 문·서랍 앞판 없이 보여 주고 고른 칸(box, 장 좌표 mm)을 표시한다. id가 null이면 원래대로 */
+    setCabInside(id, box = null) {
+      if (id === insideId && JSON.stringify(box) === JSON.stringify(insideBox)) return;
+      const swap = id !== insideId;
+      insideId = id; insideBox = box;
+      if (swap && last?.list) this.setPlacements(last.list, last.selectedId);
+      drawInsideCell();
     },
     /** 빌트인 설계안(kitchen_assembly)의 연속 상판·걸레받이를 그린다. 장마다 따로 있던 상판·걸레받이는 cabinet.js가 숨긴다.
      *  마감 색은 그 구간 첫 장의 상판·몸통 마감을 따른다. asm이 없으면 지운다. */

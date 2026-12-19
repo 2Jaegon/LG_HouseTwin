@@ -5,6 +5,7 @@ import { cloneNeeds, cloneValue, catalogView } from "./catalogconversation.js";
 import { bayCardHtml } from "./baycard.js";
 import { appListHtml, wirePickList } from "./cabpick.js";
 import { CATEGORY, esc } from "./core.js";
+import { cabInnerHtml, innerSel, outerFigHtml, wireCabInner, wireOuterFig } from "./cabinnerpanel.js";
 import { openEdit, editPolygon, wireEditor } from "./kitchenarea.js";
 import { addSku, applyHouseholdContext, dropSku, findPlan, flowHtml, invalidateFlow, locationReady, newFlow, planReady, planRequest, planSkus, photoSkus, productStatus, replaceAppliances, samePlanRequest, setDining, setFurniturePreferences, setIsland, setIslandShapes, setReference, setScope, setSite, setWall, setWallRange, setZone, toggleClear, toggleWall } from "./planflow.js";
 import { capturePanelState, restorePanelState } from "./panelstate.js";
@@ -340,6 +341,9 @@ export function openRunEditor(mount, ctx, start = {}) {
   };
   const patch = (u, fn) => change(() => { const q = find(u); if (q) fn(q.m, q); });
   const cfgOf = (m) => st.cabs[m._pid] || null;
+  // 안쪽 칸은 방금 고친 값(m.parts.inner)이 먼저다. 미리보기 응답을 기다리는 동안에도 그림이 되돌아가지 않게
+  const innerCab = (m, c) => (m.parts?.inner ? { ...c, parts: { ...c.parts, inner: m.parts.inner } } : c);
+  const innerSt = (m) => (st.inner?.id === m.uid ? st.inner : (st.inner = { id: m.uid }));
   const saveErrors = () => selectionChange ? ["가전을 선택하는 중이에요"] : st.selectionNeedsRecheck ? ["가전 선택이 바뀌었어요. 선택한 모델과 수량을 모두 배치하고 다시 검증해 주세요"] : st.checking ? ["치수와 설치 조건을 확인하고 있어요"] : st.previewError ? [st.previewError] : placementErrors(st.rep, st.cabs);
 
   // ---------- 저장 ----------
@@ -531,20 +535,25 @@ export function openRunEditor(mount, ctx, start = {}) {
     const fillNote = { on: `장 위 ${n0(mod?.top_fill_mm || 0)} mm는 마감판이에요 (수납 아님)`, need_ceiling: "천장 높이를 확인하면 마감판을 그려요",
       blocked_opening: "위에 창·문이 있어 마감판을 두지 않았어요", above_ceiling: "장이 천장보다 높아요", off: "장 위를 비워 둬요" }[mod?.fill_state] || "";
     const isNew = st.pending === m.uid;
+    const divides = !!innerSel(c), inPane = divides && st.modPane === "inner";
+    const paneSeg = divides ? `<div class="seg2 re-modpane" role="group" aria-label="고칠 것">${[["size", "치수·마감"], ["inner", "안쪽"]].map(([k, v]) => `<button data-modpane="${k}" class="${(k === "inner") === inPane ? "on" : ""}" aria-pressed="${(k === "inner") === inPane}">${v}</button>`).join("")}</div>` : "";
     return `<div class="re-props">
       <div class="re-ph"><div><span class="cab-kicker">${esc(TIER_KO[q.t])}${isNew ? " · 미리보기" : ""}</span><h3>${esc(label)}</h3>
         <small>${pr ? (P.sources[pr.source]?.url ? esc(P.sources[pr.source].label || "") : "") : "직접 만든 장"}</small></div>
         ${isNew ? "" : `<div class="re-acts" role="group" aria-label="장 다루기"><button class="ghost small" data-act="snapl">왼쪽에 붙이기</button><button class="ghost small" data-act="snapr">오른쪽에 붙이기</button><button class="ghost small" data-act="front">옆 장과 앞면 맞추기</button><button class="ghost small danger" data-act="del">삭제</button></div>`}</div>
+      ${paneSeg}
+      ${inPane ? `<div data-ci-slot>${cabInnerHtml(innerCab(m, c), innerSt(m))}</div></div>` : `
       ${isNew ? "" : `<div class="re-row"><span>위치</span>${posHtml(m.s_mm, "rePosSel")}</div>`}
       ${app}
-      ${opts.w?.length ? `<div class="re-row"><span>폭</span>${chips("w", opts.w, c.outer_mm.w)}${num("reW", c.outer_mm.w, "직접")}</div>` : ""}
-      <div class="re-grid re-dims">${opts.w?.length ? "" : num("reW", c.outer_mm.w, "폭")}${num("reH", c.outer_mm.h, "높이")}${num("reD", c.outer_mm.d, "깊이")}${hung ? num("reBase", c.base_mm, "바닥에서 밑면") : ""}</div>
+      ${opts.w?.length ? `<div class="re-row"><span>폭</span>${chips("w", opts.w, c.outer_mm.w)}</div>` : ""}
+      ${outerFigHtml(innerCab(m, c), (a) => `id="re${a.toUpperCase()}"`)}
+      <div class="re-grid re-dims">${hung ? num("reBase", c.base_mm, "바닥에서 밑면") : ""}</div>
       ${fillable ? `<label class="re-tog"><input type="checkbox" id="reFill" ${m.fill !== false ? "checked" : ""}> 천장까지 마감 <small>${esc(fillNote)}</small></label>` : ""}
       <div class="re-grid">${styles}${profile}${hinge}${glass}${mouldedHandles}</div>
       <div class="re-fin"><div class="seg2 re-finpart" role="group" aria-label="색 입힐 곳">${[["front", "도어"], ["body", "몸통"]].map(([k, v]) => `<button data-finpart="${k}" class="${finPart === k ? "on" : ""}" aria-pressed="${finPart === k}">${v}</button>`).join("")}</div>
         ${sw(finPart)}
         <div class="re-finnow"><span>${esc((ctx.finishes.panel || []).find((f) => f.id === c.finish?.[finPart])?.label || "")}</span><button class="ghost small" id="reFinAll">이 색을 이 벽 장 전체에</button></div></div>
-    </div>`;
+    </div>`}`;
   };
   // 가전 기준 맞춤장: 새 장 설계 / 기존 장에 맞추기 + 검토 카드 (규칙이 있는 모델만)
   const bayHtml = (m, c) => {
@@ -1754,6 +1763,10 @@ export function openRunEditor(mount, ctx, start = {}) {
       }
       if (a === "del") change(() => { row.splice(q.i, 1); st.sel = null; });
     }));
+    mount.querySelectorAll("[data-modpane]").forEach((b) => b.addEventListener("click", () => { st.modPane = b.dataset.modpane; render(); }));
+    wireOuterFig(mount, innerCab(q.m, c));
+    wireCabInner(mount.querySelector("[data-ci-slot]"), innerCab(q.m, c), innerSt(q.m), { toast: ctx.toast,
+      save: (inner) => patch(q.m.uid, (m) => { m.parts = { ...(m.parts || {}), inner }; }) });
     const setOuter = (k, v) => patch(q.m.uid, (m) => { m.outer_mm = { ...(m.outer_mm || {}), [k]: v }; m.dims_by = "user"; });
     mount.querySelectorAll("[data-w]").forEach((b) => b.addEventListener("click", () => setOuter("w", Number(b.dataset.w))));
     const bindNum = (id, fn) => $(id)?.addEventListener("change", (e) => {

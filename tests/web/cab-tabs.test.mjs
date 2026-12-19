@@ -10,9 +10,10 @@ const panel = (o={}) => kitchen.cabPanelHtml({x:cab(o.kind), app:null, product:n
 const tabs = (html) => [...html.matchAll(/role="tab"[^>]*data-pane-tab="(\w+)"/g)].map((m)=>m[1]);
 const shown = (html) => [...html.matchAll(/data-pane="(\w+)"(?![^>]*hidden)/g)].map((m)=>m[1]);
 
-test('가전 장은 제품·치수·마감·붙이기 탭, 가전 없는 장은 제품 탭이 없다', () => {
-  assert.deepEqual(tabs(panel()), ['product','size','finish','set']);
-  assert.deepEqual(tabs(panel({kind:'drawer'})), ['size','finish','set']);
+test('가전 장은 제품·치수·안쪽·마감·붙이기 탭, 가전 없는 장은 제품 탭이 없다', () => {
+  assert.deepEqual(tabs(panel()), ['product','size','inner','finish','set']);
+  assert.deepEqual(tabs(panel({kind:'drawer'})), ['size','inner','finish','set']);
+  assert.deepEqual(tabs(panel({kind:'dishwasher'})), ['product','size','finish','set']); // 나눌 칸이 없는 장
 });
 
 test('고른 탭 한 장만 보이고, 없는 탭을 고르면 첫 탭', () => {

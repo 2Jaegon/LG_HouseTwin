@@ -1372,6 +1372,46 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .ad-box summary { cursor: pointer; font-weight: 600; } .ad-row, .ad-view label { display: flex; align-items: center; gap: 6px; margin: 4px 0; }
 .ad-view { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line, #e4e1db); } .ad-legend { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 4px 0 0; }
 .ad-legend i { display: inline-block; width: 10px; height: 10px; margin-right: 4px; border-radius: 2px; vertical-align: -1px; } .ad-note { color: #6b4a00; }
+/* ---- 맞춤장 정면 그림과 안쪽 칸 (cabinnerpanel.js). 창·문 고치기 그림(.op-fig)과 같은 결 ---- */
+.ci { display: flex; flex-direction: column; gap: 12px; }
+.ci-fig { padding: 14px 12px 10px; border-radius: 12px; background: var(--warm-grey); }
+.ci-fig.outer { display: grid; grid-template-columns: minmax(0, 1fr) auto; justify-items: center; align-items: center; gap: 8px 12px; }
+.ci-fig.outer .ci-draw { grid-column: 1; }
+.ci-fig.outer > .ci-f { grid-column: 1; align-items: center; }
+.ci-fig.outer .ci-f input { width: 84px; }
+.ci-side { display: flex; flex-direction: column; gap: 10px; }
+.ci-draw { display: flex; justify-content: center; max-width: 100%; }
+.ci-svg { display: block; max-width: 100%; height: auto; overflow: visible; }
+.ci-unit { margin: 8px 0 0; text-align: center; font-size: 12px; color: var(--graphite); font-variant-numeric: tabular-nums; }
+.ci-fig.outer .ci-unit { grid-column: 1 / -1; justify-self: end; margin: 0; }
+.ci-box { fill: #d9d2c6; stroke: var(--ink); stroke-width: 1.5; }
+.ci-cell { fill: var(--sheet); stroke: none; }
+.ci-cell.off { fill: #ece7de; }
+.ci-cell[data-ci-go] { cursor: pointer; }
+.ci-cell[data-ci-go]:hover { fill: #f6f3ed; }
+.ci-cell.shallow { fill: #f3efe8; }
+.ci-g { cursor: pointer; outline: none; }
+.ci-g:hover .ci-cell { fill: #fdf6f8; }
+.ci-g.on .ci-cell { fill: #fbe9ee; stroke: var(--lg); stroke-width: 2; }
+.ci-g:focus-visible .ci-cell { stroke: var(--ink); stroke-width: 2.5; }
+.ci-g text { text-anchor: middle; font-size: 12px; font-weight: 600; fill: var(--ink); font-variant-numeric: tabular-nums; pointer-events: none; }
+.ci-g text.sub { font-size: 11px; font-weight: 500; fill: var(--graphite); }
+.ci-g.on text { fill: var(--lg); }
+.ci-regions { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+.ci-steps { display: flex; flex-direction: column; gap: 6px; }
+.ci-step { display: grid; grid-template-columns: minmax(0, 1fr) 44px 32px 44px; align-items: center; font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.ci-step b { text-align: center; font-variant-numeric: tabular-nums; }
+.ci-step button { width: 44px; height: 44px; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--sheet); color: var(--ink); font-size: 20px; line-height: 1; box-shadow: none; }
+.ci-step button:hover:not(:disabled) { border-color: var(--ink); background: var(--drafting); }
+.ci-step button:disabled { opacity: .35; cursor: default; }
+.ci-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.ci-f { display: flex; flex-direction: column; gap: 3px; font-size: 12px; font-weight: 600; color: var(--graphite); }
+.ci-f input { width: 100%; margin: 0; padding: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--sheet); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.ci-f input:focus { outline: 2px solid var(--lg); outline-offset: 1px; border-color: transparent; }
+.ci-f input:disabled { background: transparent; color: var(--graphite); }
+.ci-fields .ci-f:not(.fixed) input { font-weight: 500; color: var(--graphite); }
+.ci-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.ci-acts button { min-height: 44px; margin: 0; justify-content: center; }
 .cab-kicker { font-size: 13px; font-weight: 600; color: var(--graphite); }
 .cab-modehint { margin: -4px 0 0; }
 .cab-app { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--drafting); }

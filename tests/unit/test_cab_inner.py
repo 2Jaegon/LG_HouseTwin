@@ -150,3 +150,11 @@ def test_check_says_which_size_does_not_fit(lines, word):
 
 def test_check_accepts_what_fits():
     check(open_wall(inner={"main": [line(cell(250), cell(), mm=300), line(cell(d=200))]}), ["main"])
+
+
+def test_양쪽_서랍_아일랜드는_앞뒤_깊이를_반씩_나눈다():
+    cab = {"kind": "island_storage", "outer_mm": {"w": 1200, "h": 900, "d": 900},
+           "parts": {"counter": 30, "toe_kick": 100, "storage": "both", "drawers": 2}}
+    r = regions(cab)
+    assert r["front"]["box"][2] == 0 and r["back"]["box"][5] == 0
+    assert r["front"]["box"][5] == -r["back"]["box"][2]

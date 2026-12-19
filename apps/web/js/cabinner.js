@@ -35,9 +35,10 @@ export function regions(cab) {
     const st = p.storage || "front", oh = v("overhang"), dr = p.drawers || 3;
     const zf0 = zb + (st === "front" ? oh : OVERHANG), zf1 = d / 2 - (st === "back" ? oh : OVERHANG);
     const x0 = -w / 2 + (p.attach_wall ? 20 : 0), x1 = w / 2, cols = Math.max(1, Math.round((x1 - x0) / 600));
-    const box = [x0 + PANEL + 1, v("toe_kick") + GAP, zf0 + DOOR, x1 - PANEL - 1, top - GAP, zf1 - DOOR], out = {};
-    if (st !== "back") out.front = drawer(box, zf1, dr, { pre: "f", cols, byCol: true });
-    if (st !== "front") out.back = drawer(box, zf0, dr, { pre: "b", cols, dir: -1, byCol: true });
+    const box = [x0 + PANEL + 1, v("toe_kick") + GAP, zf0 + DOOR, x1 - PANEL - 1, top - GAP, zf1 - DOOR], out = {}, fb = [...box], bb = [...box];
+    if (st === "both") fb[2] = bb[5] = (box[2] + box[5]) / 2; // 앞뒤 서랍이 속에서 부딪히지 않게 가운데에서 나눈다
+    if (st !== "back") out.front = drawer(fb, zf1, dr, { pre: "f", cols, byCol: true });
+    if (st !== "front") out.back = drawer(bb, zf0, dr, { pre: "b", cols, dir: -1, byCol: true });
     return out;
   }
   if (kind === "tvwall") {
