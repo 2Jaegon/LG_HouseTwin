@@ -16,7 +16,7 @@ const item = (id, o = {}) => ({ id: `installer:${id}:measure`, role: "installer"
 const role = (name, n, rev, items) => ({ rev, project_name: name, role: "installer", role_name: "시공·설치", version: { n, at: AT }, changes: [], room: { walls: [], openings: [] }, zones: [], products: [], pins: [], items, profile: {}, contact: { phone: "010-1" } });
 const LINK = { lid: "a", token: "t", url_hash: "#/s/t", with_contact: true, to: "박시공" };
 const cust = (rev, links = {}, profile = {}) => ({ rev, journey: "remodel", profile, version: { n: 1, at: AT }, drift: [], items: [], products: [],
-  roles: ["designer", "installer"].map((r) => ({ role: r, name: r, suggested: true, link: links[r] || null, counts: { open: 1, ok: 0, issue: 0, recheck: 0 } })) });
+  roles: ["designer", "installer"].map((r) => ({ role: r, name: r, link: links[r] || null, counts: { open: 1, ok: 0, issue: 0, recheck: 0 } })) });
 const inbox = { code: "K7M4QX", items: [] };
 const answered = (b) => ({ ...item(b.item_id.split(":")[1]), state: b.status, answer: { status: b.status, values: b.values, note: b.note } });
 
@@ -174,6 +174,11 @@ const answered = (b) => ({ ...item(b.item_id.split(":")[1]), state: b.status, an
     await wait(1600);
     await p.click('[data-tab="send"]'); await p.click("[data-cut]"); await p.waitForSelector('[data-make="installer"]');
     check("끊은 뒤 예전 코드가 다시 채워지지 않음", (await p.inputValue('[data-role="installer"] input[name=code]')) === "");
+  });
+
+  await run("고객 창: 이사", { hash: "#/r", api: (m, u) => (u === H ? { ...cust("1"), journey: "move_new", roles: cust("1").roles.slice(1) } : u === `${H}/rev` ? { rev: "1" } : [401, {}]) }, async (p) => {
+    await openCust(p); await p.waitForSelector('[data-role="installer"]');
+    check("이사 집에는 시공·설치 한 줄만, '다른 역할' 없음", (await p.$$(".ho-role")).length === 1 && !(await p.textContent(".mv.ho")).includes("다른 역할"));
   });
 
   let cut = false;

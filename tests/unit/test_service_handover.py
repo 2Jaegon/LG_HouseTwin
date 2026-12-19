@@ -237,9 +237,27 @@ def test_profile_validation(home):
             svc.set_handover_profile(pid, bad)
     ok = svc.set_handover_profile(pid, {"journey": "remodel", "work_from": "2027-01-10", "drain_h_mm": 120,
                                         "access": {"elevator": "freight", "door_mm": 900}})
-    assert ok["journey"] == "remodel" and [r["role"] for r in ok["roles"] if r["suggested"]] == ["designer", "installer"]
+    assert ok["journey"] == "remodel"
+
+
+def test_designer_shows_only_for_remodel(home):
+    """가전만 들이거나 이사할 때는 설치기사가 재고 설치까지 한다. 설계는 공사가 먼저인 리모델링에서만"""
+    svc, pid = home
+    assert [r["role"] for r in svc.handover_view(pid)["roles"]] == ["installer"]
+    for journey, roles in (("remodel", ["designer", "installer"]), ("move_new", ["installer"]),
+                           ("move_existing", ["installer"]), (None, ["installer"])):
+        assert [r["role"] for r in svc.set_handover_profile(pid, {"journey": journey})["roles"]] == roles, journey
+
+
+def test_sent_role_stays_until_cut(home):
+    """이미 보낸 역할은 여정을 바꿔도 남는다: 안 보이면 고객이 끊을 수 없다"""
+    svc, pid = home
+    svc.set_handover_profile(pid, {"journey": "remodel"})
+    lk = link(svc, pid, "designer")
     moved = svc.set_handover_profile(pid, {"journey": "move_new"})
-    assert [(r["role"], r["suggested"]) for r in moved["roles"]] == [("installer", True), ("designer", False)]
+    assert [(r["role"], bool(r["link"])) for r in moved["roles"]] == [("installer", False), ("designer", True)]
+    svc.revoke_handover_link(pid, lk["lid"])
+    assert [r["role"] for r in svc.handover_view(pid)["roles"]] == ["installer"]
 
 
 def test_empty_profile_group_is_dropped(home):
