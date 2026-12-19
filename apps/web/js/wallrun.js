@@ -1322,7 +1322,36 @@ export function openRunEditor(mount, ctx, start = {}) {
       if(!missing.length)return;
       flowOff();touch(fs,"skus");for(const s of missing)addDesignSku(fs,s);render();
     });
-    on("[data-hd-reset]", "click", () => { flowOff(); applyPatch(fs, { reset: true }, fs.draftRev || 0, flowH); touch(fs, "reset"); ctx.markWall?.(null); render(); hauni?.reset?.(); });
+    on("[data-hd-reset]", "click", async button => {
+      if (st.writing || st.peopleSaving || ctx.hauniPending?.()) {
+        ctx.toast?.("진행 중인 작업이 끝나면 다시 눌러 주세요");
+        return;
+      }
+      const profile = ctx.homeProfile?.();
+      if (profile?.people_count != null || (profile?.people && profile.people !== "unknown")) {
+        st.writing = true;
+        button.disabled = true;
+        try {
+          const home = await ctx.api(`/api/projects/${ctx.pid}/home/profile`, {
+            method: "PUT", body: JSON.stringify({ people: "unknown", people_count: null }),
+          });
+          ctx.homeChanged?.(home);
+        } catch (error) {
+          if (!closed) ctx.toast?.(error.message || "가구원 수를 초기화하지 못했어요", true);
+          return;
+        } finally {
+          st.writing = false;
+          button.disabled = false;
+        }
+      }
+      if (closed || st.flow !== fs) return;
+      flowOff();
+      applyPatch(fs, { reset: true }, fs.draftRev || 0, flowH);
+      touch(fs, "reset");
+      ctx.markWall?.(null);
+      render();
+      hauni?.reset?.();
+    });
   };
   // 왼쪽에서 범위·영역·가전·카테고리를 바꾸면 그 항목을 touch로 적는다 (planflow의 기존 버튼들)
   if (hauni) mount.addEventListener("click", (e) => {

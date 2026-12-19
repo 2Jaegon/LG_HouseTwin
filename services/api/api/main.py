@@ -968,13 +968,15 @@ class AssistIn(BaseModel):
     kitchen_active: bool = False  # 하우니 주방 만들기 카드가 열려 있음 (모델 고르는 말만 그 카드로 보낸다)
     design: Optional[DesignDraftIn] = None  # 하우니와 설계하기 모드: 말을 초안 조건으로만 바꾼다 (집은 그대로)
     photo_confirmation: Optional[PhotoConfirmationIn] = None
+    clear_scene_version: Optional[int] = Field(None, ge=0)
 
 
 @app.post("/api/projects/{pid}/assist")
 def assist(pid: str, body: AssistIn, s: Service = S):
     return s.assist(pid, body.prompt, body.image, body.categories, body.life.model_dump() if body.life else None, body.budget,
                     kitchen_active=body.kitchen_active, design=body.design.model_dump() if body.design else None,
-                    photo_confirmation=body.photo_confirmation.model_dump() if body.photo_confirmation else None)
+                    photo_confirmation=body.photo_confirmation.model_dump() if body.photo_confirmation else None,
+                    clear_scene_version=body.clear_scene_version)
 
 
 class DesignApplyIn(BaseModel):
