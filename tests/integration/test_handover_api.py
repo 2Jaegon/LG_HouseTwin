@@ -111,3 +111,35 @@ def test_deleting_home_kills_role_links(home):
     lk = make_link(c, pid, tok)
     assert c.delete(f"/api/projects/{pid}", headers={"X-Share-Token": tok}).status_code == 204
     assert c.get(f"/api/handover/{lk['token']}").status_code == 404
+
+
+def test_three_accounts_share_one_home(home, monkeypatch):
+    """고객이 코드로 보내면 설계·시공 계정의 받은 집에 뜨고, 그 계정으로 집을 고치지는 못한다"""
+    c, _, pid, tok = home
+    monkeypatch.setenv("SHARE_GATE", "1")
+
+    def join(email, role, **kw):
+        r = c.post("/api/auth/signup", json={"email": email, "password": "pw-123456", "name": email[:2], "role": role, **kw})
+        assert r.status_code == 201, r.text
+        return {"Authorization": f"Bearer {r.json()['token']}"}
+
+    des = join("de@example.com", "designer")
+    tech = join("te@example.com", "technician", phone="010-1", center="강남", employee_no="7")
+    cust = join("cu@example.com", "customer")
+    assert c.get("/api/me/handovers").status_code == 401
+    assert c.get("/api/me/handovers", headers=cust).status_code == 403
+    for hd, role in ((des, "designer"), (tech, "installer")):
+        box = c.get("/api/me/handovers", headers=hd).json()
+        assert box["items"] == []
+        assert make_link(c, pid, tok, role, code=box["code"])["to"]
+        it, = c.get("/api/me/handovers", headers=hd).json()["items"]
+        rt = it["url_hash"].removeprefix("#/s/")
+        assert c.get(f"/api/handover/{rt}").json()["role"] == role
+        assert c.get(f"/api/handover/{rt}/rev").json()["rev"]
+        w = c.post(f"/api/projects/{pid}/placements", json={"sku": "DEMO-RF-02", "center_xz": [2, 1]}, headers=hd)
+        assert w.status_code == 403  # 설계 계정도, 승인 전 기사도
+        assert c.get(f"/api/projects/{pid}/handover", headers=hd).status_code == 403
+        assert c.get(f"/api/projects/{pid}/handover/rev", headers=hd).status_code == 403
+    assert c.get(f"/api/projects/{pid}/handover/rev", headers={"X-Share-Token": tok}).json()["rev"]
+    bad = c.post(f"/api/projects/{pid}/handover/links", json={"role": "designer", "code": "x" * 21}, headers={"X-Share-Token": tok})
+    assert bad.status_code == 422

@@ -41,6 +41,24 @@ function obstacleBoxes(rows) {
   }
   return out;
 }
+/** ray가 far(m)보다 가까이에서 지나는 래크·서랍 id, 없으면 null. 철망 래크는 살 사이로 안쪽 몸통이 먼저 맞아 외곽 상자로 본다.
+ *  상자는 제품 기준(root)으로 잰다: 세계 축으로 재면 비스듬히 놓은 제품에서 몸통 밖까지 커진다 */
+export function drawerAt(root, parts, ray, far) {
+  const inv = new THREE.Matrix4(), local = ray.clone(), at = new THREE.Vector3();
+  root.updateWorldMatrix(true, true);
+  local.applyMatrix4(inv.copy(root.matrixWorld).invert());
+  let id = null;
+  for (const part of parts || []) {
+    const node = part.kind === "drawer" && root.getObjectByName(part.id);
+    if (!node) continue;
+    const box = new THREE.Box3();
+    for (const p of allMeshBoxes(node)) box.union(p.box.applyMatrix4(p.node.matrixWorld.clone().premultiply(inv)));
+    if (box.isEmpty() || !local.intersectBox(box, at)) continue;
+    const d = at.applyMatrix4(root.matrixWorld).distanceTo(ray.origin);
+    if (d < far) { far = d; id = part.id; }
+  }
+  return id;
+}
 function materialClone(root) {
   const copies = new Map();
   root.traverse(node => {

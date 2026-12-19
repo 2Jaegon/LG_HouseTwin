@@ -426,8 +426,9 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         for kind, key in (("save", "save_id"), ("zone", "zone_id")):
             for x in self.db.list(kind, parent=pid):
                 self.db.delete(kind, x[key])
-        self._ho_drop(pid)  # 역할 링크도 같이 끊는다
-        self.db.delete("project", pid)
+        with self._ho_lock(pid):  # 역할 링크도 같이 끊는다. 보내는 중이면 다 보낸 뒤에 지운다
+            self._ho_drop(pid)
+            self.db.delete("project", pid)
         self.db.audit("project_deleted", user["user_id"] if user else None, {"project_id": pid})
         shutil.rmtree(self.pdir(pid), ignore_errors=True)
 

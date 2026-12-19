@@ -16,7 +16,7 @@ test("로그인 창에는 고객·기사 고르기가 없고 이메일과 비밀
   assert.deepEqual(names(h), ["email", "password"]);
   assert.equal(title(h), "로그인");
   assert.match(h, /autocomplete="current-password"/);
-  assert.deepEqual(links(h), ["signup:customer", "signup:technician"]); // 가입은 고객이 기본, 기사 가입은 그 아래
+  assert.deepEqual(links(h), ["signup:customer", "signup:designer", "signup:technician"]); // 가입은 고객이 기본, 설계·기사 가입은 그 아래
 });
 
 test("기사 화면에서 연 로그인 창은 '기사 로그인'이고 가입 링크도 기사가 먼저다", () => {
@@ -26,12 +26,21 @@ test("기사 화면에서 연 로그인 창은 '기사 로그인'이고 가입 �
   assert.deepEqual(links(h), ["signup:technician", "signup:customer"]);
 });
 
-test("고객 가입은 이름까지만 묻고, 기사 가입으로 갈 수 있다", () => {
+test("고객 가입은 이름까지만 묻고, 설계·기사 가입으로 갈 수 있다", () => {
   const h = html({ mode: "signup" });
   assert.equal(title(h), "회원가입");
   assert.deepEqual(names(h), ["email", "password", "name"]);
   assert.match(h, /autocomplete="new-password"[^>]*minlength="8"/);
-  assert.deepEqual(links(h), ["login:customer", "signup:technician"]);
+  assert.deepEqual(links(h), ["login:customer", "signup:designer", "signup:technician"]);
+});
+
+test("설계 가입은 고객처럼 이름까지만 묻고 승인 없이 쓴다", () => {
+  const h = html({ mode: "signup", role: "designer" });
+  assert.equal(title(h), "설계 회원가입");
+  assert.deepEqual(names(h), ["email", "password", "name"]);
+  assert.doesNotMatch(h, /승인/);
+  assert.deepEqual(links(h), ["login:designer", "signup:customer"]);
+  assert.equal(title(html({ role: "designer" })), "설계 로그인");
 });
 
 test("기사 가입은 서비스센터·사번·연락처를 더 묻고 승인이 필요하다고 알린다", () => {

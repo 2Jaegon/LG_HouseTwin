@@ -366,6 +366,6 @@ export const clickLocks = (down, up, pointerType) => pointerType === "mouse" && 
 
 /** 걸어 보기 위쪽 안내 글 (짧게). locked = 마우스가 화면에 고정돼 움직이는 대로 둘러보는 중 */
 export function walkHint({ touch = false, locked = false } = {}) {
-  if (touch) return "화면을 끌어서 둘러봐요 · 문을 누르면 열려요";
-  return locked ? "<b>W A S D</b> 걷기 · <b>클릭</b> 문 열고 닫기 · <b>Esc</b> 마우스 풀기" : "<b>화면 누르기</b> 마우스로 둘러보기 · <b>W A S D</b> 걷기 · 문을 누르면 열려요";
+  if (touch) return "화면을 끌어서 둘러봐요 · 문·가전을 누르면 열려요";
+  return locked ? "<b>W A S D</b> 걷기 · <b>클릭</b> 문·가전 열고 닫기 · <b>Esc</b> 마우스 풀기" : "<b>화면 누르기</b> 마우스로 둘러보기 · <b>W A S D</b> 걷기 · 문·가전을 누르면 열려요";
 }
