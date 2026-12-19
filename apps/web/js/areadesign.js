@@ -11,6 +11,11 @@ fields.push(...surveyFields);
 Object.assign(defaults,{guide_survey:false,guide_budget_done:false,guide_fit:null,guide_fit_done:false});
 const snapshot=fs=>Object.fromEntries(fields.filter(k=>fs[k]!==undefined).map(k=>[k,copy(fs[k])]));
 export const validDesignZones=zones=>(zones||[]).filter(z=>z.zone_id&&z.polygon_m?.length>=3&&z.polygon_m.every(p=>p.length===2&&p.every(Number.isFinite)));
+/** 하우니가 바닥(3D·평면도)에 그릴 영역. 공간을 고르는 중이면 모두(picking), 골랐으면 그 영역만. 벽 한 면 설계·영역 편집 중에는 없음 */
+export function floorZones(fs){
+ if(!fs?.areaFirst||fs.ka||fs.scope==='wall')return {zones:[],picking:false};
+ return fs.zone?{zones:[fs.zone],picking:false}:{zones:validDesignZones(fs.zones),picking:true};
+}
 export const designRegionToken=fs=>JSON.stringify([fs.zone?.zone_id||null,fs.zone?.polygon_m||null,fs.regionEpoch||0,fs.scope==='wall'?[fs.wall_id,fs.wall_range_mm]:null]);
 const reset=fs=>Object.assign(fs,{photoDesign:null,reviewPreviewLoading:false,kitchenCheckSelection:null,kitchenCheckPrompt:null,kitchenCheckStarted:false,recommendationFocus:null,catalogComparison:null,combination:null,plans:null,previewId:null,finishPlanId:null,error:null,busy:false,status:null,areaPreview:null,areaBusy:false,areaError:null,area:null,ka:null,detail:null,site:undefined,siteDirty:false,siteSaving:false,contextKey:null,planning_context:null,recommendation_key:null,recommendations:[],recommendationsLoading:false,pickingBaseWall:false,zonePickError:null,asked:null,guideOwnedForm:null,guideOwnedError:null,recommendation_seq:(fs.recommendation_seq||0)+1,requestSeq:(fs.requestSeq||0)+1,
  siteLoading:false,contextLoading:false,referencesLoading:false,wallRangeLoading:false,zoneLoading:false,siteError:null,contextError:null,referenceError:null,wallRangeError:null,zoneError:null,recommendationError:null,wallOptions:[],designProfiles:[],designProfilesLoading:false,designProfilesError:null,designProfilesKey:null,designProfilesNotes:[],designProfilesScopeStatus:null,designProfileError:null,designProfileNote:null});

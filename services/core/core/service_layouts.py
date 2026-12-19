@@ -228,6 +228,24 @@ class LayoutMixin:
             room, invalid = apply_review(self, room, q, spec)
             if invalid:
                 return {"ok": False, "issues": [{"code": "furniture_review", "level": "no", "label": invalid}]}, None
+        released = set()
+        if ref is not None and spec.get("photo_materials") is not None and spec.get("furniture_review") and spec.get("reuse_ids"):
+            # The source cabinets stay in the scene. Release only the appliances the customer allowed to move.
+            from .photo_object_changes import clear_assembly_slots
+            state = q["scene_state"]
+            reuse = set(spec["reuse_ids"])
+            attached = [p for p in state["placements"] if p["placement_id"] in reuse and p.get("in_cab") and not p.get("cab")]
+            released = {p["placement_id"] for p in attached}
+            protected = set(state.get("locked") or ())
+            protected.update(p.get(key) for p in state["placements"] for key in ("on", "stack_on"))
+            if released & protected or any(p.get("locked") for p in attached):
+                return {"ok": False, "issues": [{"code": "reuse_blocked", "level": "no",
+                         "label": "잠겨 있거나 다른 물건을 받치는 가전은 옮길 수 없어요"}]}, None
+            clear_assembly_slots(state, attached)
+            for item in attached:
+                item.pop("in_cab")
+                item.pop("cab_home", None)
+                item["cab_made"] = False
         apps = dict(apps)
         extra = self._take_extra_units(q, spec, apps.pop("extra", None) or [])
         if spec.get("appliance_only"):
@@ -478,6 +496,12 @@ class LayoutMixin:
         else:
             replace_reference_state(asm,spec)
         extra_issues = self._plan_extra_units(room, q, spec, extra) if extra else []
+        if released:
+            used = {p["placement_id"] for p in q["scene_state"]["placements"] if p.get("in_cab")}
+            used.update(p["reuse_placement_id"] for p in q["scene_state"]["placements"] if p.get("reuse_placement_id"))
+            if not released <= used:
+                return {"ok": False, "issues": [{"code": "reuse_blocked", "level": "no",
+                         "label": "옮기기로 한 기존 가전의 새 자리를 모두 확보하지 못했어요"}]}, None
         bad = [i for i in extra_issues if i["level"] == "no"]
         if bad:
             return {"ok": False, "issues": bad}, None

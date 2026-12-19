@@ -35,9 +35,13 @@ def _room(client, pid):
     return client.get(f"/api/projects/{pid}/room").json()
 
 
-def _floor_area(room):
+def _model(room):
     from core.models import Room
-    o = floor_outline(Room.model_validate(room).walls)
+    return Room.model_validate({k: v for k, v in room.items() if k in Room.model_fields})  # 화면에만 주는 값은 뺀다
+
+
+def _floor_area(room):
+    o = floor_outline(_model(room).walls)
     return abs(_area(o)) if o else None
 
 
@@ -220,13 +224,12 @@ def test_cabinet_deepened_to_an_unseen_wall_keeps_its_scanned_front_when_the_pla
         pid = client.post("/api/projects", data={"name": "장 줄"}, files={"file": ("rp.usdz", f, "model/vnd.usdz+zip")}).json()["project_id"]
 
     def gaps(room):
-        from core.models import Room
-        objs = sorted(Room.model_validate(room).objects, key=lambda o: o.bbox_m.h)
+        objs = sorted(_model(room).objects, key=lambda o: o.bbox_m.h)
         island, row = objs[0], objs[-1]
         f = front_of(row.yaw_rad)
         front = tuple(row.position[i] + f[k] * row.bbox_m.d / 2 for k, i in enumerate((0, 2)))
         edge = tuple(island.position[i] - f[k] * island.bbox_m.d / 2 for k, i in enumerate((0, 2)))
-        return row, _gap_behind(row, Room.model_validate(room).walls), (edge[0] - front[0]) * f[0] + (edge[1] - front[1]) * f[1]
+        return row, _gap_behind(row, _model(room).walls), (edge[0] - front[0]) * f[0] + (edge[1] - front[1]) * f[1]
 
     row, back, aisle = gaps(_room(client, pid))
     assert abs(back) < 0.002 and aisle == pytest.approx(1.16, abs=0.002) and row.bbox_m.d == pytest.approx(1.241, abs=0.002)
@@ -325,12 +328,11 @@ def _ring_gap(a, b):
 def test_wall_move_limit_is_the_plan_outline_even_after_older_moves_went_past_it(client):
     """지예 12-16: 벽은 가장 먼 바깥 벽까지가 아니라 도면 밖으로 안 넘어가게. 테두리는 지금 벽이 아니라 도면에서 잡는다.
     도면에 맞춘 집의 도면 테두리는 맞춘 벽 테두리와 같은 자리이고, 예전에 도면 밖으로 밀어 둔 벽은 더 못 나간다"""
-    from core.models import Room
     pid = _project(client)
     _reader(client, _whole_plan())
     assert client.post(f"/api/projects/{pid}/floorplan", files={"file": ("도면.png", PNG_1PX, "image/png")}).json()["floorplan"]["place"]["found"]
     room = _room(client, pid)
-    walls = Room.model_validate({k: v for k, v in room.items() if k != "outline"}).walls
+    walls = _model(room).walls
     assert _ring_gap(room["outline"], floor_outline(walls)) < 0.03 and _ring_gap(floor_outline(walls), room["outline"]) < 0.03
 
     svc = main.app.dependency_overrides[main.get_service]()

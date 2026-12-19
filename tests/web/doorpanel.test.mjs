@@ -2,8 +2,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { doorPanelHtml, interferenceText, wireDoorPanel } from "../../apps/web/js/doorpanel.js";
-import { driveRig, rigParts } from "../../apps/web/js/rigs/parts.js";
+import { doorPanelHtml, interferenceText, tapDoors, wireDoorPanel } from "../../apps/web/js/doorpanel.js";
+import { driveRig, partOf, rigParts } from "../../apps/web/js/rigs/parts.js";
 
 const spec = (sku) => JSON.parse(fs.readFileSync(new URL(`../../apps/web/models/products/rigs/${sku}.json`, import.meta.url), "utf8"));
 const doorsFor = (sku, state = {}) => {
@@ -138,4 +138,43 @@ test("문 자료가 없는 모델은 안 움직이고 '준비 중' 안내만 돌
   const viewer = { doorsOf: () => null, setDoorsOpen: () => { throw new Error("불리면 안 됨"); } };
   assert.match(toggleDoorsNow(viewer, "pl1", "washer"), /준비 중/);
   assert.equal(toggleDoorsNow(viewer, "pl1", "air_purifier"), "");
+});
+
+// 2026-12-19 지예: 걸어 보기에서 가전을 누르면 문·서랍이 열린다. 누른 문·서랍 하나만 움직이고, 몸통을 누르면 모두 함께.
+const node = (name, parent = null) => ({ name, parent });
+test("누른 메시에서 위로 올라가 가장 가까운 문·서랍을 찾는다", () => {
+  const parts = [{ id: "door_left" }, { id: "door_magic_left" }];
+  const left = node("door_left", node("root")), magic = node("door_magic_left", left);
+  assert.equal(partOf(node("glass", node("shell", left)), parts), "door_left");
+  assert.equal(partOf(node("shelf", magic), parts), "door_magic_left");
+  assert.equal(partOf(node("body", node("root")), parts), null);
+  assert.equal(partOf(left, undefined), null);
+});
+
+const walkViewer = (sku) => {
+  const driver = driveRig({ setDoor: (_, v) => v, setDrawer: (_, v) => v, update() {} }, rigParts(spec(sku)));
+  return { driver, doorsOf: () => ({ parts: driver.parts, state: driver.state(), open: driver.anyOpen() }),
+    setDoorPart: (id, part, v) => driver.set(part, v), setDoorsOpen: (id, v) => driver.setAll(v) };
+};
+test("걸어 보기: 누른 문만 끝까지 열리고 다시 누르면 닫힌다", () => {
+  const v = walkViewer("G646GBB021"), max = v.driver.parts.find((p) => p.id === "door_upper_left").max;
+  assert.deepEqual(tapDoors(v, "a", "door_upper_left", "refrigerator"), { used: true, message: "" });
+  assert.equal(v.driver.state().door_upper_left, max);
+  assert.equal(Object.values(v.driver.state()).filter((x) => x > 0).length, 1);
+  tapDoors(v, "a", "door_upper_left", "refrigerator");
+  assert.equal(v.driver.anyOpen(), false);
+});
+test("걸어 보기: 몸통을 누르면 모두 함께 여닫는다", () => {
+  const v = walkViewer("G646GBB021");
+  tapDoors(v, "a", null, "refrigerator");
+  assert.ok(Object.values(v.driver.state()).every((x) => x > 0));
+  tapDoors(v, "a", null, "refrigerator");
+  assert.equal(v.driver.anyOpen(), false);
+});
+test("걸어 보기: 문 자료가 없는 모델은 준비 중이라고 알리고, 문 없는 제품은 누르지 않은 셈", () => {
+  const v = { doorsOf: () => null };
+  const styler = tapDoors(v, "a", null, "styler");
+  assert.equal(styler.used, true);
+  assert.match(styler.message, /준비 중/);
+  assert.deepEqual(tapDoors(v, "a", null, "tv"), { used: false, message: "" });
 });

@@ -258,7 +258,7 @@ class SignupIn(BaseModel):
     email: str = Field(min_length=3, max_length=254)
     password: str = Field(min_length=8, max_length=128)
     name: str = Field(min_length=1, max_length=40)
-    role: str = Field(pattern=r"^(customer|technician)$")
+    role: str = Field(pattern=r"^(customer|designer|technician)$")
     phone: Optional[str] = Field(None, max_length=30)
     center: Optional[str] = Field(None, max_length=60)
     employee_no: Optional[str] = Field(None, max_length=30)
@@ -273,7 +273,7 @@ class LoginIn(BaseModel):
 class GoogleIn(BaseModel):
     model_config = {"extra": "forbid"}
     credential: str = Field(min_length=10, max_length=4096)
-    role: str = Field("customer", pattern=r"^(customer|technician)$")
+    role: str = Field("customer", pattern=r"^(customer|designer|technician)$")
     phone: Optional[str] = Field(None, max_length=30)
     center: Optional[str] = Field(None, max_length=60)
     employee_no: Optional[str] = Field(None, max_length=30)
@@ -586,6 +586,7 @@ class ObjectPoseIn(BaseModel):
     center_xz: list[float] = Field(..., min_length=2, max_length=2)
     yaw_rad: float = 0.0
     size_m: list[float] | None = Field(None, min_length=3, max_length=3, description="[폭, 높이, 깊이] m. 없으면 전에 바꾼 크기 그대로")
+    check: Literal["path", "end"] = Field("path", description="path 경로 전체 검사, end 도착 자리만 (화면이 이미 경로를 본 경우)")
 
 
 class HiddenManyIn(BaseModel):
@@ -716,7 +717,10 @@ def get_room(pid: str, s: Service = S):
     got = s.get_room(pid)
     room = {**got.model_dump(), "outline": s.wall_outline(pid, got)}  # 웹 벽 옮기기 범위가 서버와 같은 테두리에서 멈추게
     # 붙박이장 앞면은 문·트인 곳이 아니다: 웹은 이 목록으로 벽 고치기·문 달기·걸어 보기를 하니 뺀다 (3D 벽 구멍은 glb에 그대로)
+    # 가구가 드나드는 구멍이라는 것은 화면 충돌 계산도 알아야 한다 (빼기만 하면 막힌 벽이 돼 꺼낸 장이 다시 안 들어간다)
+    room["closet_fronts"] = [o for o in room["openings"] if o.get("closet")]
     room["openings"] = [o for o in room["openings"] if not o.get("closet")]
+    room["object_homes"] = s.object_homes(pid)
     return room
 
 
@@ -2373,7 +2377,7 @@ def hide_objects(pid: str, body: HiddenManyIn, s: Service = S):
 
 @app.put("/api/projects/{pid}/objects/{oid}/pose")
 def move_object(pid: str, oid: str, body: ObjectPoseIn, s: Service = S):
-    return s.move_object(pid, oid, body.center_xz, body.yaw_rad, body.size_m)
+    return s.move_object(pid, oid, body.center_xz, body.yaw_rad, body.size_m, body.check)
 
 
 @app.delete("/api/projects/{pid}/objects/{oid}/pose")
@@ -2699,6 +2703,7 @@ class HandoverLinkIn(BaseModel):
     model_config = {"extra": "forbid"}
     role: Literal["designer", "installer"]
     with_contact: Optional[bool] = None
+    code: Optional[str] = Field(default=None, min_length=1, max_length=20)
 
 
 class HoValuesIn(BaseModel):
@@ -2714,15 +2719,29 @@ class HandoverAnswerIn(BaseModel):
     status: Literal["ok", "issue"]
     values: Optional[HoValuesIn] = None
     note: Txt(300) = None
+    sig: Optional[str] = Field(default=None, max_length=20)
 
 
-@app.get("/api/projects/{pid}/handover")
-def handover_view(pid: str, t: Optional[str] = None, x_share_token: Optional[str] = Header(None),
-                  authorization: Optional[str] = Header(None), s: Service = S):
+def handover_reader(pid: str, t: Optional[str] = None, x_share_token: Optional[str] = Header(None),
+                    authorization: Optional[str] = Header(None), s: Service = S) -> None:
     """역할 링크 토큰과 연락처가 들어 있다: 보기(GET)라도 고객 링크나 주인·기사·관리자만"""
     if gate.enabled() and not gate.allowed(s, pid, x_share_token or t, authorization):
         raise Forbidden("이 집의 고객 링크가 아닙니다")
+
+
+@app.get("/api/projects/{pid}/handover", dependencies=[Depends(handover_reader)])
+def handover_view(pid: str, s: Service = S):
     return s.handover_view(pid)
+
+
+@app.get("/api/projects/{pid}/handover/rev", dependencies=[Depends(handover_reader)])
+def handover_rev(pid: str, s: Service = S):
+    return {"rev": s.handover_rev(pid)}
+
+
+@app.get("/api/me/handovers")
+def my_handovers(u: dict = ME, s: Service = S):
+    return s.my_handovers(u)
 
 
 @app.put("/api/projects/{pid}/handover/profile")
@@ -2737,7 +2756,7 @@ def handover_freeze(pid: str, s: Service = S):
 
 @app.post("/api/projects/{pid}/handover/links")
 def handover_link(pid: str, body: HandoverLinkIn, s: Service = S):
-    return s.create_handover_link(pid, body.role, body.with_contact)
+    return s.create_handover_link(pid, body.role, body.with_contact, body.code)
 
 
 @app.delete("/api/projects/{pid}/handover/links/{lid}", status_code=204)
@@ -2755,10 +2774,15 @@ def handover_role_view(token: str = Path(max_length=64), s: Service = S):
     return s.handover_for_token(token)
 
 
+@app.get("/api/handover/{token}/rev")
+def handover_role_rev(token: str = Path(max_length=64), s: Service = S):
+    return {"rev": s.handover_rev_for_token(token)}
+
+
 @app.post("/api/handover/{token}/answers")
 def handover_answer(body: HandoverAnswerIn, token: str = Path(max_length=64), s: Service = S):
     vals = body.values.model_dump(exclude_none=True) if body.values else None
-    return s.answer_handover(token, body.item_id, body.status, vals or None, body.note)
+    return s.answer_handover(token, body.item_id, body.status, vals or None, body.note, body.sig)
 
 
 class BenefitsEstimateIn(BaseModel):

@@ -2,7 +2,7 @@
 import { announceScene } from './sceneready.js';
 
 const commands = `setObjects setFinishes setPlacements setAssembly setCeilingLights selectCeilingLight
-setHoodCandidates setHomeMarks setSceneVisibility setOutlines setOverlay setNeed setTape setGhost
+setHoodCandidates setHomeMarks setHomeEdit setSceneVisibility setOutlines setOverlay setNeed setTape setGhost
 setDoorWarn setDragVerdict setRotateRing setStretch setTurn setWallPick setWalkers pauseWalkers
 setSun setWifiHeat setWifiPins setWifiProbe setRouter routerFollow personFollow markKitchenArea
 markWall flagWall markRoom reframe lookAt cancelHold dropHold hold moveHeld rotateHeld holdVerdict

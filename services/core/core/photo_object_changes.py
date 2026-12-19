@@ -242,7 +242,7 @@ def resolve_photo_targets(service, room, project, zone, skus, intent, turn_bindi
             "has_scene": bool(spatial), "kept_ids": kept_ids}
 
 
-def _clear_photo_assembly_slots(state, removed):
+def clear_assembly_slots(state, removed):
     hosts = {item["in_cab"]: item["sku"] for item in removed if item.get("in_cab")}
     if not hosts:
         return
@@ -274,7 +274,7 @@ def apply_photo_removals(service, room, project, zone, ids):
     if placed:
         removed = [item for item in state["placements"] if item["placement_id"] in placed]
         state["placements"] = [item for item in state["placements"] if item["placement_id"] not in placed]
-        _clear_photo_assembly_slots(state, removed)
+        clear_assembly_slots(state, removed)
         service._tidy_groups(project)
     if scan:
         service._hidden(project).extend(scan)
