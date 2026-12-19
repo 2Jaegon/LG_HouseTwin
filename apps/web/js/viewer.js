@@ -3114,25 +3114,6 @@ export function makeViewer(el, handlers = {}) {
       const frame = [ox / W, oy / H, (ox + cw) / W, (oy + ch) / H].map((n) => Math.round(n * 1e4) / 1e4);
       return { image, mask, products: boxes, objects, frame };
     },
-    /** 첫 화면 카드에 쓰는 작은 미리보기 (지금 시점, JPEG). 표시용 선·사람은 빼고 찍는다 */
-    thumb(W = 480, H = 320) {
-      const size = renderer.getSize(new THREE.Vector2()), pr = renderer.getPixelRatio(), aspect = cam.aspect;
-      if (cam.view) cam.view.enabled = false; // 사진은 시트와 상관없이 가운데로
-      const hidden = [];
-      [overlay, kitchenAreaLayer.group, homeEdit.group, diningHintLayer.group, wifiLayer.group, ghost, need, walkersG, starter, grid].forEach((o) => { if (o?.visible) { o.visible = false; hidden.push(o); } });
-      renderer.setPixelRatio(1); composer.setPixelRatio(1);
-      renderer.setSize(W, H, false); composer.setSize(W, H);
-      cam.aspect = W / H; cam.updateProjectionMatrix();
-      try {
-        composer.render();
-        return renderer.domElement.toDataURL("image/jpeg", 0.8);
-      } finally {
-        hidden.forEach((o) => (o.visible = true));
-        renderer.setPixelRatio(pr); composer.setPixelRatio(pr);
-        cam.aspect = aspect; applyInset();
-        renderer.setSize(size.x, size.y); composer.setSize(size.x, size.y);
-      }
-    },
     /** 추천 배치 미리보기: 이 목록대로 놓았을 때의 모습을 한 장 찍는다 (JPEG data URL).
      *  화면에 보이는 장면은 건드리지 않는다: 같은 틱 안에서 바꿔 놓고 찍은 뒤 되돌린다.
      *  focus: 눈여겨볼 자리들 [[x, z], …]. tones: { wall, floor } 색을 잠깐 입혀 본다. */
@@ -3549,7 +3530,7 @@ export function makeViewer(el, handlers = {}) {
   };
   // 쉬던 3D를 깨운다: 화면을 바꾸는 것은 모두 이 API를 거치거나(편집기 상태) 손으로 하는 입력이다
   const wake = () => { wakeAt = Math.max(wakeAt, performance.now()); };
-  const READS = /^(\w+Info|toScreen|screenAxes|cameraPose|camera|held|walking|drawnBoxe?s?|doorNode|roomDoors|shownPlates|doorsOf|wallSpot|wallAt|roomPointAt|stats|lightGlow|snapshot|thumb|dispose)$/; // 매 장 부르는 읽기는 깨우지 않는다
+  const READS = /^(\w+Info|toScreen|screenAxes|cameraPose|camera|held|walking|drawnBoxe?s?|doorNode|roomDoors|shownPlates|doorsOf|wallSpot|wallAt|roomPointAt|stats|lightGlow|snapshot|dispose)$/; // 매 장 부르는 읽기는 깨우지 않는다
   for (const k of Object.keys(api)) if (typeof api[k] === "function" && !READS.test(k)) { const f = api[k]; api[k] = function (...a) { wake(); return f.apply(this, a); }; }
   for (const t of ["pointermove", "pointerdown", "pointerup", "wheel", "keydown", "keyup"]) el.addEventListener(t, wake, { capture: true, passive: true });
   document.addEventListener("keydown", wake, { passive: true });

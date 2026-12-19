@@ -19,7 +19,7 @@ export function planViewer({ viewTurn = () => 0, announce = announceScene } = {}
     load(url) { announce(url, false); return Promise.resolve(false); },
     camera: () => ({ pos: [0, 4, 6], target: [0, 0, 0] }),
     setCamera: () => false,
-    cameraPose: empty, snapshot: empty, previewShot: empty, thumb: empty,
+    cameraPose: empty, snapshot: empty, previewShot: empty,
     drawnBoxes: () => [], drawnBox: empty, doorsOf: empty, doorNode: empty,
     roomDoors: () => [], lightInfo: empty, lightGlow: empty, routerInfo: empty,
     roomPointAt: empty, wallSpot: empty, toScreen: empty, held: empty,

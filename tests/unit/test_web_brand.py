@@ -63,6 +63,16 @@ def test_home_shows_only_upload_samples_and_recent():
         assert (WEB / "img" / "samples" / f"{f}.webp").exists(), f
 
 
+def test_home_cards_show_server_picture_not_browser_memory():
+    """지예 2026-12-19: 로그인하면 최근에 만든 집 썸네일이 안 보였다. 그림을 그 브라우저에만 두고 로그아웃할 때 지워서였다."""
+    for f in ("pages.js", "account.js"):
+        js = (WEB / "js" / f).read_text(encoding="utf-8")
+        assert "homeThumb(p)" in js, f
+    core = (WEB / "js" / "core.js").read_text(encoding="utf-8")
+    assert "/thumb.svg?v=" in core and "data:image" not in core
+    assert "saveHomeThumb" not in (WEB / "js" / "remodel.js").read_text(encoding="utf-8")
+
+
 def test_remodel_is_simple():
     js = (WEB / "js" / "remodel.js").read_text(encoding="utf-8")
     # 조작키는 버튼으로 여는 별도 창
