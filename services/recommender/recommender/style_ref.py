@@ -20,7 +20,8 @@ REF_DIR = Path(__file__).resolve().parents[3] / "data" / "references"
 LAYOUT_KO = {"straight": "일자형", "l": "ㄱ자형", "u": "ㄷ자형", "galley": "11자형", "island": "아일랜드형", "peninsula": "반도형"}
 Tri = Optional[bool]  # 모르면 None
 Layout = Literal["straight", "l", "u", "galley", "island", "peninsula"]
-Kind = Literal["wood", "matte", "gloss", "mirror", "glass", "stone", "unknown"]
+Kind = Literal["wood", "matte", "gloss", "mirror", "glass", "stone", "stone_veined", "travertine", "plaster", "unknown"]
+SideKind = Literal["wood", "matte", "gloss", "stone", "stone_veined", "travertine", "plaster", "unknown"]
 
 
 def _hex(v):
@@ -98,16 +99,22 @@ class Materials(_M):
     island: Optional[str] = None       # 아일랜드를 하부장과 따로 칠할 때
     island_kind: Kind = "unknown"
     side: Optional[str] = None
-    side_kind: Literal["wood", "matte", "gloss", "stone", "stone_veined", "travertine", "plaster", "unknown"] = "unknown"
+    side_kind: SideKind = "unknown"
+    upper_side: Optional[str] = None
+    upper_side_kind: SideKind = "unknown"
+    lower_side: Optional[str] = None
+    lower_side_kind: SideKind = "unknown"
+    tall_side: Optional[str] = None
+    tall_side_kind: SideKind = "unknown"
     island_side: Optional[str] = None
-    island_side_kind: Literal["wood", "matte", "gloss", "stone", "stone_veined", "travertine", "plaster", "unknown"] = "unknown"
+    island_side_kind: SideKind = "unknown"
     island_counter: Optional[str] = None
     island_counter_kind: Literal["stone", "stone_veined", "travertine", "wood", "steel", "unknown"] = "unknown"
     wall: Optional[str] = None
     wall_kind: Literal["plaster", "fabric", "stone", "paint", "unknown"] = "unknown"
 
     @field_validator("upper", "lower", "tall", "counter", "backsplash", "floor", "island",
-                     "side", "island_side", "island_counter", "wall")
+                     "side", "upper_side", "lower_side", "tall_side", "island_side", "island_counter", "wall")
     @classmethod
     def _v(cls, v):
         return _hex(v)
@@ -231,7 +238,7 @@ def fingerprint(ref: ReferenceAnalysis) -> str:
     for key in ("island_aspect_ratio", "island_length_share", "island_position", "island_alignment"):
         if payload["layoutPreferences"][key] in (None, "unknown"):
             del payload["layoutPreferences"][key]
-    for part in ("side", "island_side", "island_counter", "wall"):
+    for part in ("side", "upper_side", "lower_side", "tall_side", "island_side", "island_counter", "wall"):
         if payload["materialPreferences"][part] is None:
             del payload["materialPreferences"][part]
         if payload["materialPreferences"][part + "_kind"] == "unknown":

@@ -11,8 +11,11 @@ import math
 import os
 
 from recommender import bay, cab_addons
-from recommender.cabinet import KINDS, cavity_floor_mm, interior, leg_lift_mm, kinds_list, normalize, palette, suggest, with_inside
-from recommender.cabinet_fit import _need, borrow_need, judge, load_rules, size_bay
+from recommender.cabinet import (
+    KINDS, PART_RANGE, UPPER_BAYS, cavity_floor_mm, forget_finish_tints, interior, kinds_list,
+    leg_lift_mm, normalize, palette, suggest, with_inside,
+)
+from recommender.cabinet_fit import AXES, _need, borrow_need, hold_bay, judge, load_rules, size_bay
 from recommender.fronts import door_front_z, handles
 from recommender.door_clearance import door_front_context, wall_solid_obstacles
 from recommender.collide import span, body, penetration, EPS_M
@@ -77,6 +80,11 @@ class CabinetMixin:
             if c["kind"] == "tvwall":  # TV 칸은 좌우 키큰 수납 사이 가운데
                 left = right = p.get("side_w", 0)
             du = (left - right) / 2 / 1000 + off_mm / 1000
+            if sku and c["kind"] != "tvwall":  # 좌우 설치 여유가 다른 제품(스타일러 30·40)은 넓은 쪽을 더 비운다 (지예 12-19)
+                cl = self.catalog.get(sku).clearance_mm
+                skew = ((cl.lateral("left") or 0) - (cl.lateral("right") or 0)) / 2
+                slack = max(0.0, (o["w"] - left - right) / 2 - size_m[0] * 500)
+                du += max(-slack, min(slack, skew)) / 1000
             df = (-o["d"] / 2 + p.get("back", 0)) / 1000 + size_m[2] / 2
             if c["kind"] in ("appliance_tall", "oven_tall", "dishwasher") and sku:  # 등 뒤 설치 여유만큼 띄운다 (지예 12-17)
                 df += self._cab_back_gap(self.catalog.get(sku), o["d"] - p.get("back", 0) - size_m[2] * 1000) / 1000
@@ -368,6 +376,99 @@ class CabinetMixin:
         prod = self.catalog.get(sku)
         return suggest(kind, self.cab_rules.get(sku), cfg) or size_bay(cfg, prod, borrow_need(prod, self.catalog.products))
 
+    def _cab_held(self, cfg: dict, sku: str | None) -> dict:
+        """제품이 든 새 장이 그 제품 설치 규격보다 작아지지(식기세척기는 커지지도) 않게 한 설정 (지예 12-19).
+        벽면 세트는 줄 전체를 다시 나누는 규칙이 따로 있고, 기존 장은 잰 값이라 건드리지 않는다."""
+        if not sku or cfg.get("run"):
+            return cfg
+        prod, rule = self.catalog.get(sku), self.cab_rules.get(sku)
+        return hold_bay(cfg, prod, rule, None if rule else borrow_need(prod, self.catalog.products))
+
+    def _cab_beside(self, p: dict, cab: dict) -> dict:
+        """옆 장 {"l"|"r": 배치}: 같은 방향으로 선 가장 가까운 바닥 장 (_bay_ctx가 옆 장으로 보는 범위)."""
+        out: dict = {}
+        for y in p["scene_state"]["placements"]:
+            if y is cab or not y.get("cab") or not y.get("size_m") or y.get("hung") \
+                    or abs(math.remainder(y["yaw_rad"] - cab["yaw_rad"], math.tau)) > SAME_YAW_RAD:
+                continue
+            du, df = self._local(cab, y["center_xz"])
+            gap = abs(du) / 1000 - (y["size_m"][0] + cab["size_m"][0]) / 2
+            if not -0.012 <= gap <= BAY_SIDE_M or abs(df) / 1000 >= (y["size_m"][2] + cab["size_m"][2]) / 2:
+                continue
+            s = "r" if du > 0 else "l"
+            if s not in out or gap < out[s][0]:
+                out[s] = (gap, y)
+        return {s: y for s, (_gap, y) in out.items()}
+
+    def _cab_mate_rules(self, room, p: dict, wall: bool = False) -> None:
+        """나란히 선 장끼리 제품 설치 규칙을 맞춘다 (지예 12-19). 새로 설계하는 장만 고친다 (기존 장·벽면 세트는 그대로).
+        - 식기세척기 옆 하부장: 걸레받이를 그 모델이 받는 높이로 (DU 121~150, DE 100 이하). 이어진 하부장도 같이.
+        - 문을 110° 여는 냉장고 옆 장: 손잡이를 먼 쪽으로(경첩 바꾸기), 안 되면 손잡이 없는 문으로.
+        - wall: 옆 벽에 문이 걸리면 벽 쪽에 틈막이판을 넣는다 (가전 칸은 그대로). 제품을 넣을 때만."""
+        pls = p["scene_state"]["placements"]
+        free = lambda y: y["cab"].get("mode", "new") == "new" and not y["cab"].get("run")  # noqa: E731
+        for app in [y for y in pls if y.get("in_cab")]:
+            cab = next((x for x in pls if x["placement_id"] == app["in_cab"] and x.get("cab")), None)
+            if cab is None or cab["cab"].get("run"):
+                continue
+            rule = self.cab_rules.get(app["sku"])
+            if rule and cab["cab"]["kind"] == "dishwasher":
+                kick = rule.get("toe_kick_mm") or {"nominal": rule["product"]["toe_type_mm"]["v"], "over": 120}
+                bad = lambda t: t > kick["nominal"] or t <= kick.get("over", 0)  # noqa: E731
+                row = [cab]
+                while row:
+                    for y in self._cab_beside(p, row.pop()).values():
+                        c = y["cab"]
+                        if (free(y) and KINDS[c["kind"]].get("band") == "base" and c["kind"] != "dishwasher" and c["parts"].get("toe_kick")
+                                and bad(c["parts"]["toe_kick"]) and c["outer_mm"]["h"] > kick["nominal"] + 200):
+                            y["cab"] = self._cab_cfg({**c, "parts": {**c["parts"], "toe_kick": kick["nominal"]}})
+                            row.append(y)
+            if self._bay_rule(cab, app["sku"]) is None or rule["category"] != "refrigerator":
+                continue
+
+            def short(s):  # 그쪽 문이 110°까지 못 열리면 모자란 mm
+                r = bay.review(rule, self.catalog.get(app["sku"]), cab["cab"], {**self._bay_ctx(p, cab, rule, room), "offset_mm": app.get("cab_off_mm") or 0})
+                it = next((i for gr in r["groups"] for i in gr["items"] if i["code"] == f"door_{s}" and i["verdict"] == "no_fit"), None)
+                return it["need_mm"] - it["have_mm"] if it else 0
+
+            near = self._cab_beside(p, cab)
+            for s, y in near.items():
+                was = y["cab"]
+                if not free(y) or not short(s):
+                    continue
+                if "hinge" in was["parts"]:
+                    y["cab"] = self._cab_cfg({**was, "parts": {**was["parts"], "hinge": "l" if s == "r" else "r"}})
+                if short(s) and was["parts"].get("door_profile") != "shaker":
+                    y["cab"] = self._cab_cfg({**was, "finish": {**was["finish"], "handle": "push"}})
+                if short(s):
+                    y["cab"] = was
+            for s, sign in (("l", -1), ("r", 1)):
+                more = math.ceil(short(s)) if wall and s not in near and free(cab) else 0
+                parts = cab["cab"]["parts"]
+                if not more or parts.get(f"filler_{s}", 0) + more > 200:
+                    continue
+                old = copy.deepcopy(pls)
+                c0, w0 = list(cab["center_xz"]), cab["size_m"][0]
+                o = cab["cab"]["outer_mm"]
+                self._cab_resized(cab, self._cab_cfg({**cab["cab"], "outer_mm": {**o, "w": o["w"] + more},
+                                                      "parts": {**parts, f"filler_{s}": parts.get(f"filler_{s}", 0) + more}}))
+                u, _f = _uf(cab["yaw_rad"])
+                cab["center_xz"] = [c0[i] - sign * u[i] * more / 2000 for i in (0, 1)]  # 벽 쪽 끝은 그 자리
+                self._cab_reflow(room, p, cab, c0, w0, fixed=True)
+                if self._cab_bumps(room, p, old):  # 반대쪽이 막혀 있으면 넣지 않는다 (판정이 이유를 알린다)
+                    for x, q in zip(pls, old):
+                        x.clear()
+                        x.update(q)
+
+    def _cab_bumps(self, room, p: dict, old: list[dict]) -> bool:
+        """old에서 자리·크기가 바뀐 장이 다른 것과 새로 겹치는지."""
+        was = {q["placement_id"]: q for q in old}
+        pls = p["scene_state"]["placements"]
+        moved = [x for x in pls if x.get("cab") and (x["center_xz"] != was[x["placement_id"]]["center_xz"] or x["size_m"] != was[x["placement_id"]]["size_m"])]
+        ids = {x["placement_id"] for x in moved}
+        obs = self._obstacles(room, p, [*ids, *(y["placement_id"] for y in pls if y.get("in_cab") in ids)])
+        return any(penetration(body(x), o)[0] > max(0.0, penetration(body(was[x["placement_id"]]), o)[0]) + EPS_M for x in moved for o in obs)
+
     def _cab_back_gap(self, prod, room_mm: float) -> float:
         """장 안 가전 등 뒤에 남길 여유(mm): 설치 공간 깊이 - 몸체 깊이 (값이 없으면 빌려 온 값), 장 안쪽을 넘지 않게."""
         need = borrow_need(prod, self.catalog.products) or _need(prod)[0]
@@ -434,8 +535,15 @@ class CabinetMixin:
         if glass:
             base["glass"] = glass
         cfg = self._cab_cfg(base)
-        if mode == "new" and sku and not outer_mm:
-            cfg = self._cab_fit(kind, sku, cfg)
+        if mode == "new" and sku:
+            # 옆에 붙이기·정면도처럼 겉 크기를 받아도 부재(위 수납장·가전 칸 높이)는 제품 규격으로 잡는다 (지예 12-19: 붙인 장이 설치 불가)
+            fit = self._cab_fit(kind, sku, cfg)
+            if outer_mm:
+                parts_ = dict(fit["parts"])
+                if kind in UPPER_BAYS:  # 받은 겉 높이와의 차이는 위 수납장이 가진다
+                    parts_["upper_h"] = max(0, min(PART_RANGE["upper_h"][1], parts_["upper_h"] + cfg["outer_mm"]["h"] - fit["outer_mm"]["h"]))
+                fit = self._cab_cfg(self._cab_held({**fit, "outer_mm": {**fit["outer_mm"], **cfg["outer_mm"]}, "parts": parts_}, sku))
+            cfg = fit
         size = [cfg["outer_mm"][a] / 1000 for a in "whd"]
         sku_cab = f"{PREFIX}cab_{kind}"
         base_m = cfg["base_mm"] / 1000 if "base_mm" in cfg else None
@@ -454,9 +562,13 @@ class CabinetMixin:
             rest = [{**g, "ids": [i for i in g["ids"] if i not in ids]} for g in self._groups(p)]
             old = next((g for g in self._groups(p) if join in g["ids"]), None)
             p["scene_state"]["groups"] = [g for g in rest if len(g["ids"]) >= 2] + [{"group_id": old["group_id"] if old else _gid(), "ids": ids}]
-        self._save_project(p)
         if sku:
+            self._save_project(p)
             return self.set_cabinet_appliance(pid, cab_id, sku, resize=False)
+        room = self.get_room(pid)
+        self._cab_mate_rules(room, p)
+        self._rejudge_all(room, p)
+        self._save_project(p)
         return self._cab_done(pid, cab_id)
 
     def set_cabinet(self, pid: str, placement_id: str, patch: dict) -> dict:
@@ -469,6 +581,7 @@ class CabinetMixin:
         for k in ("outer_mm", "parts", "measured_mm", "finish"):
             if patch.get(k) is not None:
                 cur[k] = {**(cur.get(k) or {}), **patch[k]}
+        forget_finish_tints(cur, patch.get("finish") or {})
         for k in ("mode", "glass", "base_mm"):
             if patch.get(k) is not None:
                 cur[k] = patch[k]
@@ -484,20 +597,46 @@ class CabinetMixin:
             got = interior(cur)
             if any(abs(got[a] - v) > 0.5 for a, v in want.items()):
                 raise self._invalid("안쪽은 겉 크기 안에서만 바꿀 수 있어요")
-        cfg = self._cab_cfg(cur)
+        app = next((y for y in p["scene_state"]["placements"] if y.get("in_cab") == placement_id), None)
+        want = self._cab_cfg(cur)
+        # 안쪽 크기가 바뀔 때만 본다: 문짝·마감만 바꾸는데 예전 장 크기가 달라지지 않게
+        cfg = self._cab_cfg(self._cab_held(want, app["sku"])) if app and interior(want) != interior(x["cab"]) else want
         was = (list(x["center_xz"]), x["size_m"][0])
+        size0 = list(x["size_m"])
         self._cab_resized(x, cfg)
         if patch.get("center_xz") is not None:  # 3D에서 끝을 끌어 늘인 장: 잡지 않은 끝이 그대로 있게 화면이 계산한 가운데
-            x["center_xz"] = [float(v) for v in patch["center_xz"]]
+            c = [float(v) for v in patch["center_xz"]]
+            for axis, a, n in zip(_uf(x["yaw_rad"]), "wd", (0, 2)):  # 설치 규격 때문에 덜 바뀐 만큼은 끈 쪽 끝에서만 되돌린다
+                ask, got = want["outer_mm"][a] / 1000, cfg["outer_mm"][a] / 1000
+                by = sum((c[i] - was[0][i]) * axis[i] for i in (0, 1))
+                pulled = 1 if abs(by + (ask - size0[n]) / 2) >= abs(by - (ask - size0[n]) / 2) else -1
+                c = [c[i] + axis[i] * pulled * (got - ask) / 2 for i in (0, 1)]
+            x["center_xz"] = c
         self._cab_reflow(room, p, x, *was, fixed=patch.get("center_xz") is not None)
-        app = next((y for y in p["scene_state"]["placements"] if y.get("in_cab") == placement_id), None)
         if app is not None:  # 장 안 가전도 새 장 자리에
             app["center_xz"], app["yaw_rad"] = self._cab_slot(x, app["size_m"], app["sku"], app.get("cab_off_mm") or 0)
         if "base_mm" in cfg and x.get("hung"):
             x["base_m"] = cfg["base_mm"] / 1000
+        self._cab_mate_rules(room, p)
         self._rejudge_all(room, p)
         self._save_project(p)
-        return self._cab_done(pid, placement_id)
+        out = self._cab_done(pid, placement_id)
+        out["held"] = (self._cab_held_note(app, want, cfg) if app else None) or self._cab_mate_note(cfg, out["placement"]["cab"])
+        return out
+
+    def _cab_held_note(self, app: dict, want: dict, got: dict) -> str | None:
+        """바꾸려던 크기를 설치 규격에서 멈췄으면 화면에 알릴 한 줄."""
+        a0, a1 = interior(want), interior(got)
+        cut = [f"{AXES[a]} {a1[a]:,} mm" for a in "whd" if a0[a] != a1[a]]
+        return f"{self._label(app)} 설치 규격에 맞게 안쪽 {'·'.join(cut)}를 지켰어요" if cut else None
+
+    @staticmethod
+    def _cab_mate_note(asked: dict, now: dict) -> str | None:
+        """고친 값이 옆 제품 설치 규칙(_cab_mate_rules) 때문에 달라졌으면 알릴 한 줄."""
+        what = [ko for ko, a, b in (("걸레받이 높이", asked["parts"].get("toe_kick"), now["parts"].get("toe_kick")),
+                                    ("문 여는 쪽", asked["parts"].get("hinge"), now["parts"].get("hinge")),
+                                    ("손잡이", asked["finish"]["handle"], now["finish"]["handle"])) if a != b]
+        return f"옆 제품 설치 규칙에 맞게 정했어요: {'·'.join(what)}" if what else None
 
     def _cab_reflow(self, room, p: dict, x: dict, c0, w0: float, fixed: bool = False) -> None:
         """세트 안 장의 폭이 바뀌면 같은 줄(같은 방향·높이가 겹치는) 옆 장을 그만큼 비켜 세운다 (지예 12-17).
@@ -590,11 +729,28 @@ class CabinetMixin:
                 if edges[-1][1] - REFLOW_TOUCH_M <= a - hw < edges[-1][1] + 1.0:
                     rs.append(a - hw)
             left, right = max(ls, default=edges[0][0]), min(rs, default=edges[-1][1])  # 가장 가까운 장까지 채운다
-            w = (right - left) / len(xs)
-            for k, x in enumerate(xs):
-                self._cab_resized(x, self._cab_cfg({**x["cab"], "outer_mm": {**x["cab"]["outer_mm"], "w": round(w * 1000)}}))
-                d = left + w * (k + 0.5) - along(x)
+            # 제품이 든 장은 설치 규격 폭을 벗어나면 그 폭을 지키고, 남은 폭을 다른 장이 똑같이 나눈다 (지예 12-19)
+            wide = lambda x, mm: self._cab_held({**x["cab"], "outer_mm": {**x["cab"]["outer_mm"], "w": mm}}, (app_of(x) or {}).get("sku"))["outer_mm"]["w"]  # noqa: E731
+            lock: dict = {}
+            while True:
+                free = [x for x in xs if x["placement_id"] not in lock]
+                if not free:
+                    break
+                w = (right - left - sum(lock.values())) / len(free)
+                more = {x["placement_id"]: wide(x, x["cab"]["outer_mm"]["w"]) / 1000 for x in free if abs(wide(x, w * 1000) - w * 1000) > 0.5}
+                if not more:
+                    break
+                lock.update(more)
+            if (not free and abs(right - left - sum(lock.values())) > 2e-3) or (free and w < 0.1):
+                raise self._invalid("제품 설치 규격을 지키면 같은 너비로 채울 수 없어요. 양옆 장을 옮기거나 고른 장을 바꿔 주세요")
+            at = left
+            for x in xs:
+                xw = lock.get(x["placement_id"], w)
+                self._cab_resized(x, self._cab_cfg({**x["cab"], "outer_mm": {**x["cab"]["outer_mm"], "w": round(xw * 1000)}}))
+                d = at + xw / 2 - along(x)
+                at += xw
                 x["center_xz"] = [x["center_xz"][i] + u[i] * d for i in (0, 1)]
+            self._cab_mate_rules(room, p)
         self._rejudge_all(room, p)
         # 장 안 가전 설치 규격을 깨는 장은 맞추지 않는다 (지예 12-17: 장은 제품 설치 규격을 따른다)
         broke = [x for x in xs if (a := app_of(x)) and a.get("verdict") == "no_fit" and was[x["placement_id"]][3] != "no_fit"]
@@ -606,7 +762,7 @@ class CabinetMixin:
             self._rejudge_all(room, p)
         self._save_project(p)
         out = self._rebuild(pid)
-        out["kept"] = [x["placement_id"] for x in broke]  # 설치 규격 때문에 그대로 둔 장
+        out["kept"] = [x["placement_id"] for x in broke] if what == "h" else list(lock)  # 설치 규격 때문에 그대로 둔 장
         return out
 
     def add_cabinet_beside(self, pid: str, host_id: str, kind: str, side: int = 1, parts: dict | None = None,
@@ -682,6 +838,7 @@ class CabinetMixin:
                         "center_xz": c, "yaw_rad": yaw, "size_m": size, "wall_id": None,
                         "color": opt.color if opt else None, "hex": opt.hex_approx if opt else None,
                         "verdict": "unknown", "reasons": [], "base_m": 0.0, "on": None, "tabletop": False, "in_cab": placement_id})
+            self._cab_mate_rules(room, p, wall=True)
         self._rejudge_all(room, p)
         self._save_project(p)
         return self._cab_done(pid, placement_id)
@@ -696,7 +853,9 @@ class CabinetMixin:
             if part == "glass":
                 x["cab"] = self._cab_cfg({**x["cab"], "glass": finish}) if "glass" in x["cab"] else x["cab"]
             else:
-                x["cab"] = self._cab_cfg({**x["cab"], "finish": {**x["cab"]["finish"], part: finish}})
+                cfg = {**x["cab"], "finish": {**x["cab"]["finish"], part: finish}}
+                forget_finish_tints(cfg, (part,))
+                x["cab"] = self._cab_cfg(cfg)
         self._save_project(p)
         out = self._rebuild(pid)
         out["placements"] = [self._find_placement(self.get_project(pid), i) for i in ids]
