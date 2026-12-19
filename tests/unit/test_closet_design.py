@@ -113,3 +113,9 @@ def test_saved_finish_beats_the_old_colour_and_old_colour_beats_the_default():
 def test_many_rib_doors_stay_a_small_part_list():
     _, parts = make({"door": "rib"}, (3.7, 2.4, .69), 8)
     assert len(parts) < 60 and all(p["ribs"] > 5 for p in keys(parts, "rib_"))
+
+
+@pytest.mark.parametrize("door", list(DOORS))
+def test_very_low_closets_have_no_inside_out_parts(door):
+    _, parts = make({"door": door}, size=(1.0, .1, .4))
+    assert parts and all(min(p["size"]) > 0 for p in parts)

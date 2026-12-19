@@ -55,6 +55,7 @@ function ball(out, lo, hi) {
   for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) quad(out, at(i + 1, j), at(i, j), at(i, j + 1), at(i + 1, j + 1));
 }
 
+// shortcut: 한 번 만든 모양은 화면을 떠날 때까지 둔다. 디자인을 수백 번 바꾸는 쓰임이 생기면 오래된 것부터 버린다
 const shapes = new Map(); // 같은 부재 목록은 한 번만 만든다 (집을 다시 불러올 때마다 새로 만들지 않게)
 function shapeOf(parts) {
   const key = JSON.stringify(parts);

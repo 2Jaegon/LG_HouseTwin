@@ -64,7 +64,7 @@ def builtin_parts(size, door_count=2, design=None):
 
     def leaf(i, x0, x1, z):
         """문 한 짝. z = 이 문의 앞면"""
-        y, body, f = (low, high), (z-t, z), min(FRAME.get(style, .02), (x1-x0)/5)
+        y, body, f = (low, high), (z-t, z), min(FRAME.get(style, .02), (x1-x0)/5, (high-low)/5)
         relief = min(RELIEF, t / 2)
         if style == "flat":
             part(f"door_{i}", (x0, x1), y, body)

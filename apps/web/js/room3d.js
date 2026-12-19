@@ -195,7 +195,7 @@ export function tintFurniture(group, look, hex, partColors = null, topHex = null
 /** 붙박이장 하나를 새 디자인으로 바꿔 그린다. 자리는 지금 보이는 곳 그대로. 아직 안 그려졌으면 false */
 export function swapCloset(box, closet) {
   const old = box.parent?.children.find((o) => o.userData.objectId === box.name);
-  if (!old) return false;
+  if (!old || !closet.parts.length) return false;
   const now = builtinFurniture(closet.parts, closet);
   now.position.copy(old.position);
   now.quaternion.copy(old.quaternion);

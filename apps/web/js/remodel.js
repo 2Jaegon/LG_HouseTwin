@@ -8,7 +8,7 @@ import { josa } from "./josa.js";
 import { makeViewer, modelReady, setProductSurfaces } from "./viewer.js";
 import { startEditorViewer, planFallbackHtml } from "./viewerstart.js";
 import { setCabinetKinds } from "./cabinet3d.js";
-import { closetPanelHtml, nextDesign, sameLook, shareable, wireClosetPanel } from "./closetdesign.js";
+import { closetPanelHtml, focusKey, nextDesign, sameLook, shareable, wireClosetPanel } from "./closetdesign.js";
 import { addonPanelHtml } from "./cabaddons.js";
 import { doorPanelHtml, tapDoors, toggleDoorsNow, wireDoorPanel } from "./doorpanel.js";
 import { doorSupport } from "./rigs/parts.js";
@@ -2778,13 +2778,27 @@ export async function customer(pid) {
   const liveId = (id) => { while (undoIds[id]) id = undoIds[id]; return id; };
   let captureSteps = null; // 묶음 지우기가 단계들을 한데 모을 때
   /** 붙박이장 디자인 저장 {장 id: 디자인 | null}. 3D는 답이 오는 대로 그 장만 바꾸고, 되돌릴 단계를 돌려준다 */
+  let closetQueue = Promise.resolve(), closetSaving = 0; // 저장은 누른 차례대로 하나씩. 그동안 읽은 옛 상태로는 덮지 않는다 (load)
   const saveClosets = async (designs) => {
-    const had = project.scene_state.object_designs || {}, next = { ...had };
-    for (const [id, d] of Object.entries(designs)) if (d) next[id] = d; else delete next[id];
-    project.scene_state.object_designs = next; // 답이 오기 전에 또 눌러도 방금 고른 것 위에 쌓인다
-    try { closets = (await put(`/api/projects/${pid}/closets`, { designs })).closets; } catch (e) { project.scene_state.object_designs = had; throw e; }
-    viewer.setClosets(closets);
-    const before = Object.fromEntries(Object.keys(designs).map((id) => [id, had[id] || null]));
+    const ids = Object.keys(designs), had = project.scene_state.object_designs || {};
+    const before = Object.fromEntries(ids.map((id) => [id, had[id] || null]));
+    const set = (from) => { // 답이 오기 전에 또 눌러도 방금 고른 것 위에 쌓인다
+      const next = { ...project.scene_state.object_designs };
+      for (const [id, d] of Object.entries(from)) if (d) next[id] = d; else delete next[id];
+      project.scene_state.object_designs = next;
+    };
+    set(designs);
+    editSeq++; closetSaving++;
+    const sent = closetQueue.then(() => put(`/api/projects/${pid}/closets`, { designs }));
+    closetQueue = sent.catch(() => {});
+    try {
+      closets = (await sent).closets;
+      viewer.setClosets(closets);
+    } catch (e) { // 그사이 다시 고른 장은 두고, 이번에 못 바꾼 장만 되돌린다
+      const now = project.scene_state.object_designs;
+      set(Object.fromEntries(ids.filter((id) => (now[id] || null) === (designs[id] || null)).map((id) => [id, before[id]])));
+      throw e;
+    } finally { editSeq++; closetSaving--; }
     return sourceStep({ kind: "closet", designs: before });
   };
   const sourceStep = (step) => {
@@ -5160,7 +5174,7 @@ export async function customer(pid) {
     document.getElementById("actCabOnly")?.addEventListener("click", () => removeCabOnly(x));
     document.getElementById("actSize")?.addEventListener("click", () => { sizing = target.id; renderAct(); actBar.querySelector("[data-dim]")?.select(); });
     document.getElementById("actColor")?.addEventListener("click", () => { colouring = target.id; renderAct(); focusDocked("[data-hex], #clDone"); });
-    document.getElementById("actDesign")?.addEventListener("click", () => { closetTab = "set"; renderInspector(); document.querySelector("#insp .cd-tile")?.scrollIntoView({ block: "nearest" }); focusDocked("#insp .cd-tile"); });
+    document.getElementById("actDesign")?.addEventListener("click", () => { closetTab = "set"; renderInspector(); document.querySelector("#insp .cd-tile")?.focus(); });
     document.getElementById("actFill")?.addEventListener("click", () => fitGap(x.placement_id));
     document.getElementById("actHome")?.addEventListener("click", () => putBack(obj.object_id));
     document.getElementById("actFix")?.addEventListener("click", () => fixSel(x.placement_id));
@@ -5449,6 +5463,7 @@ export async function customer(pid) {
         studio.classList.add("cab-sel");
         const all = room.objects.filter((q) => closets[q.object_id] && !(project.scene_state.hidden_objects || []).includes(q.object_id)).map((q) => q.object_id);
         const scroller = box.closest(".side-body"), keep = scroller?.scrollTop || 0;
+        const at = box.contains?.(document.activeElement) ? focusKey(document.activeElement) : "";
         box.innerHTML = closetPanelHtml({ name: objName(o), size: o.bbox_m, d: look, tab: closetTab, finishes: cabInfo.finishes, count: all.length, same: all.every((id) => sameLook(closets[id], look)), spot });
         if (scroller) scroller.scrollTop = keep;
         const mine = () => (project.scene_state.object_designs || {})[o.object_id];
@@ -5461,6 +5476,7 @@ export async function customer(pid) {
           reset: () => save({ [o.object_id]: null }),
           close: () => { selObj = null; draw(); renderInspector(); },
         });
+        if (at) box.querySelector(at)?.focus({ preventScroll: true });
       } else box.innerHTML = `<div class="verdict-strip v-object"><span>${builtin ? "도면에서 만든 가구" : "스캔된 가구"}</span><em>${builtin ? "도면 윤곽 기준" : esc(o.object_id)}${pose?.size_m ? " · 크기 바꿈" : moved ? " · 옮김" : ""}</em></div>
         <h2 class="insp-name">${esc(objName(o) || o.category)}</h2>
         <p class="insp-meta">${o.bbox_m.w.toFixed(2)} × ${o.bbox_m.d.toFixed(2)} m · 높이 ${o.bbox_m.h.toFixed(2)} m</p>
@@ -7146,7 +7162,7 @@ export async function customer(pid) {
     const got = await Promise.all([api(`/api/projects/${pid}`), api(`/api/projects/${pid}/room`), api(`/api/projects/${pid}/zones`),
       api(`/api/projects/${pid}/rooms`).catch(() => ({ rooms: [], sides: {} })), api(`/api/projects/${pid}/home`).catch(() => null),
       api(`/api/projects/${pid}/floorplan/compare`).catch(() => null), api(`/api/projects/${pid}/closets`).catch(() => null)]);
-    if (seen !== editSeq || drag || drag3d || runEd || lightRealState || laundryRealState || curtains?.busy() || inlineAppliances?.state().saving) return; // await 동안 시작한 편집·미리보기는 덮지 않는다
+    if (seen !== editSeq || closetSaving || drag || drag3d || runEd || lightRealState || laundryRealState || curtains?.busy() || inlineAppliances?.state().saving) return; // await 동안 시작한 편집·미리보기는 덮지 않는다
     if (!studio.isConnected) return; // 화면을 떠난 뒤 늦게 온 응답은 그리지 않는다
     version = v;
     [project, room, zones, ROOMS, homeInfo, dims] = got;

@@ -24,11 +24,16 @@ export function nextDesign(saved, patch) {
   if (patch.open && patch.open !== saved?.open) delete next.doors;
   return next;
 }
-/** 다른 장에 나눠 줄 값. 문짝 수는 장마다 폭이 달라서, 예전에 칠한 색은 마감 목록에 없어서 뺀다 */
+/** 다른 장에 나눠 줄 값. 문짝 수는 장마다 폭이 달라서 뺀다 */
 export function shareable(d) {
-  return { door: d.door, open: d.open, ...(d.handle ? { handle: d.handle } : {}), ...(d.front.id.startsWith("hex_") ? {} : { front: d.front.id }), metal: d.metal.id };
+  return { door: d.door, open: d.open, ...(d.handle ? { handle: d.handle } : {}), front: d.front.id, metal: d.metal.id };
 }
-export const sameLook = (a, b) => JSON.stringify(shareable(a)) === JSON.stringify(shareable(b));
+/** 장 a가 이미 look과 같은지. 미닫이를 못 다는 좁은 장은 여는 방식과 손잡이를 빼고 본다 */
+export const sameLook = (a, look) => a.door === look.door && a.front.id === look.front.id && a.metal.id === look.metal.id
+  && (!a.opens.includes(look.open) || (a.open === look.open && a.handle === look.handle));
+/** 판을 다시 그린 뒤 누르던 단추로 초점을 돌려놓을 선택자 */
+export const focusKey = (b) => b.id ? `#${b.id}` : b.dataset.doors ? `[aria-label="${b.getAttribute("aria-label")}"]`
+  : [...b.attributes].filter((a) => a.name.startsWith("data-")).map((a) => `[${a.name}="${a.value}"]`).join("");
 
 const INK = "rgba(38,34,30,.45)";
 /** 문 두 짝 정면 그림 (고른 색·손잡이 그대로) */
@@ -58,9 +63,9 @@ function pull(kind, i, mid, hex) {
   return "";
 }
 
-const tile = (attr, on, art, label, tip = "") => `<button type="button" class="cd-tile${on ? " on" : ""}" ${attr} role="radio" aria-checked="${on}"${tip ? ` title="${esc(tip)}"` : ""}>${art}<span>${esc(label)}</span></button>`;
-const swatch = (f, on, part) => `<button type="button" class="cab-sw k-${esc(f.kind)}${on ? " on" : ""}" data-fpart="${part}" data-fin="${esc(f.id)}" role="radio" aria-checked="${on}" title="${esc(f.label)}" aria-label="${esc(f.label)}" style="--sw:${esc(f.hex)}"><i></i></button>`;
-const tiles = (label, body) => `<div class="cd-tiles" role="radiogroup" aria-label="${label}">${body}</div>`;
+const tile = (attr, on, art, label, tip = "") => `<button type="button" class="cd-tile${on ? " on" : ""}" ${attr} aria-pressed="${on}"${tip ? ` title="${esc(tip)}"` : ""}>${art}<span>${esc(label)}</span></button>`;
+const swatch = (f, on, part) => `<button type="button" class="cab-sw k-${esc(f.kind)}${on ? " on" : ""}" data-fpart="${part}" data-fin="${esc(f.id)}" aria-pressed="${on}" title="${esc(f.label)}" aria-label="${esc(f.label)}" style="--sw:${esc(f.hex)}"><i></i></button>`;
+const tiles = (label, body) => `<div class="cd-tiles" role="group" aria-label="${label}">${body}</div>`;
 
 /** d: 서버가 정한 지금 디자인. count: 집 안 붙박이장 수, same: 모두 같은 디자인인지, spot: 자리 탭 내용 */
 export function closetPanelHtml({ name, size, d, tab, finishes, count = 1, same = false, spot = "" }) {
@@ -70,7 +75,7 @@ export function closetPanelHtml({ name, size, d, tab, finishes, count = 1, same 
   const finOf = (group, id) => finishes[group]?.find((f) => f.id === id) || d[group === "panel" ? "front" : "metal"];
   const slide = d.open === "sliding", leafCm = Math.round((size.w / d.doors) * 100);
   const step = (n, text, label, off) => `<button type="button" class="ghost small" data-doors="${n}" aria-label="${label}"${off ? " disabled" : ""}>${text}</button>`;
-  const openBtn = (k, label) => { const off = !d.opens.includes(k); return `<button type="button" data-open="${k}" class="${d.open === k ? "on" : ""}" aria-pressed="${d.open === k}"${off ? ` disabled title="폭 120 cm가 넘는 장에만 달 수 있어요"` : ""}>${label}</button>`; };
+  const openBtn = (k, label) => { const off = !d.opens.includes(k); return `<button type="button" data-open="${k}" class="${d.open === k ? "on" : ""}" aria-pressed="${d.open === k}"${off ? ` disabled title="폭 120, 높이 160, 깊이 30 cm가 넘는 장에만 달 수 있어요"` : ""}>${label}</button>`; };
   const set = PRESETS.filter((p) => d.opens.includes(p.design.open)).map((p) => {
     const look = { ...p.design, front: finOf("panel", p.design.front), metal: finOf("handle", p.design.metal) };
     return tile(`data-preset="${PRESETS.indexOf(p)}"`, d.door === look.door && d.open === look.open && (d.handle || undefined) === look.handle && d.front.id === look.front.id && d.metal.id === look.metal.id, elevation(look), p.name);
@@ -80,10 +85,10 @@ export function closetPanelHtml({ name, size, d, tab, finishes, count = 1, same 
     ${tiles("문 스타일", Object.entries(DOOR_LABEL).map(([k, l]) => tile(`data-door="${k}"`, d.door === k, elevation({ ...d, door: k, handle: d.fits[k].includes(d.handle) ? d.handle : d.fits[k][0] }), l)).join(""))}`;
   const front = `<p class="cd-now"><b>${esc(d.front.label)}</b></p>${TONES.map(([label, kinds]) => {
     const list = (finishes.panel || []).filter((f) => kinds.includes(f.kind));
-    return list.length ? `<div class="cab-finrow"><span>${label}</span><div class="cab-sws" role="radiogroup" aria-label="${label}">${list.map((f) => swatch(f, f.id === d.front.id, "front")).join("")}</div></div>` : "";
+    return list.length ? `<div class="cab-finrow"><span>${label}</span><div class="cab-sws" role="group" aria-label="${label}">${list.map((f) => swatch(f, f.id === d.front.id, "front")).join("")}</div></div>` : "";
   }).join("")}`;
   const handle = `${slide ? "" : tiles("손잡이", d.handles.map((k) => tile(`data-handle="${k}"`, d.handle === k, elevation({ ...d, handle: k }), HANDLE_LABEL[k], HANDLE_TIP[k])).join(""))}
-    <div class="cab-finrow"><span>${slide ? "문틀 색" : "손잡이 색"}</span><div class="cab-sws" role="radiogroup" aria-label="${slide ? "문틀 색" : "손잡이 색"}">${metals.map((f) => swatch(f, f.id === d.metal.id, "metal")).join("")}</div></div>`;
+    <div class="cab-finrow"><span>${slide ? "문틀 색" : "손잡이 색"}</span><div class="cab-sws" role="group" aria-label="${slide ? "문틀 색" : "손잡이 색"}">${metals.map((f) => swatch(f, f.id === d.metal.id, "metal")).join("")}</div></div>`;
   const foot = `${count > 1 ? `<button type="button" class="ghost small" id="closetAll" title="문짝 수는 장마다 폭에 맞춰요"${same ? " disabled" : ""}>${same ? `붙박이장 ${count}개 모두 같아요` : `붙박이장 ${count}개 모두 같게`}</button>` : ""}
     ${d.custom ? `<button type="button" class="ghost small" id="closetReset">처음 모습</button>` : ""}`;
   return `<div class="cab-panel cd-panel">
@@ -97,7 +102,7 @@ export function closetPanelHtml({ name, size, d, tab, finishes, count = 1, same 
 /** on: {tab(k), pick(patch), preset(design), all(), reset(), close()} */
 export function wireClosetPanel(box, on) {
   wirePaneTabs(box, on.tab);
-  const each = (sel, fn) => box.querySelectorAll(sel).forEach((b) => (b.onclick = () => fn(b.dataset)));
+  const each = (sel, fn) => box.querySelectorAll(sel).forEach((b) => (b.onclick = () => b.classList.contains("on") || fn(b.dataset)));
   each("[data-preset]", (s) => on.preset(PRESETS[s.preset].design));
   each("[data-open]", (s) => on.pick({ open: s.open }));
   each("[data-door]", (s) => on.pick({ door: s.door }));

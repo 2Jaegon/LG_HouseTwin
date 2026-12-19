@@ -5,7 +5,7 @@
 from __future__ import annotations
 
 from recommender.cabinet import palette
-from worker.closet_design import METALS, object_design
+from worker.closet_design import METALS, object_design, painted
 from worker.plan_builtin_parts import builtin_parts
 
 
@@ -28,7 +28,7 @@ class ClosetMixin:
             raise NotFound(f"붙박이장 없음: {', '.join(missing)}")
         fronts = {f["id"] for f in palette()["panel"]}
         for d in filter(None, designs.values()):
-            if d.get("front") is not None and d["front"] not in fronts:
+            if d.get("front") is not None and d["front"] not in fronts and not painted(d["front"]):
                 raise Invalid("모르는 마감이에요")
             if d.get("metal") is not None and d["metal"] not in METALS:
                 raise Invalid("모르는 손잡이 색이에요")

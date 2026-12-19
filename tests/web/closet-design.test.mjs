@@ -1,7 +1,7 @@
 // 붙박이장 디자인 판: 고른 문에 맞는 손잡이만, 지금 고른 것 표시, 글은 이름·숫자만
 import test from "node:test";
 import assert from "node:assert/strict";
-import { PRESETS, closetPanelHtml, elevation, nextDesign, shareable } from "../../apps/web/js/closetdesign.js";
+import { PRESETS, closetPanelHtml, elevation, focusKey, nextDesign, sameLook, shareable } from "../../apps/web/js/closetdesign.js";
 
 const front = { id: "warmwhite_matte", label: "웜화이트 무광", hex: "#F3EFE7", kind: "matte" };
 const metal = { id: "black", label: "블랙", hex: "#262626", kind: "metal" };
@@ -21,7 +21,7 @@ test("탭마다 한 기능: 추천 · 문 · 색 · 손잡이 · 자리", () => 
 test("문 스타일 여섯 가지와 문짝 수를 고르고, 지금 것에 표시가 된다", () => {
   const p = pane(html({ door: "shaker" }), "door");
   assert.equal((p.match(/data-door="/g) || []).length, 6);
-  assert.match(p, /data-door="shaker"[^>]*aria-checked="true"/);
+  assert.match(p, /data-door="shaker"[^>]*aria-pressed="true"/);
   assert.match(p, /4짝/);
   assert.match(p, /data-doors="3"[^>]*disabled/); // 문 한 짝이 너무 넓어지는 수는 못 고른다
   assert.match(p, /data-doors="5"(?![^>]*disabled)/);
@@ -66,7 +66,7 @@ test("여는 방식을 바꾸면 문짝 수는 폭에 맞게 다시 정한다", 
 
 test("모두 같게는 문짝 수를 빼고 나눈다 (장마다 폭이 다르다)", () => {
   assert.deepEqual(shareable({ ...base, custom: true }), { door: "flat", open: "hinged", handle: "bar_long", front: "warmwhite_matte", metal: "black" });
-  assert.equal("front" in shareable({ ...base, front: { id: "hex_#2F5D62", hex: "#2F5D62", kind: "matte" } }), false);
+  assert.equal(shareable({ ...base, front: { id: "hex_#2F5D62", hex: "#2F5D62", kind: "matte" } }).front, "hex_#2F5D62"); // 예전에 칠한 색도 나눠 준다
 });
 
 test("그림은 스타일·손잡이·색마다 다르다", () => {
@@ -85,4 +85,20 @@ test("추천 조합은 실제 있는 마감 id만 쓴다", async () => {
     assert.ok(all.panel.some((f) => f.id === p.design.front), p.name);
     assert.ok(all.handle.some((f) => f.id === p.design.metal), p.name);
   }
+});
+
+test("색이 다르면 같은 디자인이 아니고, 미닫이를 못 다는 좁은 장은 나머지가 같으면 같다", () => {
+  const painted = (hex) => ({ ...base, front: { id: `hex_${hex}`, hex, kind: "matte" } });
+  assert.equal(sameLook(painted("#2F5D62"), painted("#AA3322")), false);
+  assert.equal(sameLook(painted("#2F5D62"), painted("#2F5D62")), true);
+  const slide = { ...base, open: "sliding", handle: null };
+  assert.equal(sameLook({ ...base, opens: ["hinged"] }, slide), true);
+  assert.equal(sameLook(base, slide), false);
+});
+
+test("다시 그린 뒤 돌아갈 단추를 안다: 문짝 수는 값이 바뀌어도 같은 단추", () => {
+  const b = (o) => ({ id: "", dataset: {}, attributes: [], getAttribute: () => null, ...o });
+  assert.equal(focusKey(b({ id: "closetAll" })), "#closetAll");
+  assert.equal(focusKey(b({ dataset: { doors: "5" }, getAttribute: () => "문짝 늘리기" })), '[aria-label="문짝 늘리기"]');
+  assert.equal(focusKey(b({ attributes: [{ name: "class", value: "x" }, { name: "data-fpart", value: "front" }, { name: "data-fin", value: "walnut" }] })), '[data-fpart="front"][data-fin="walnut"]');
 });

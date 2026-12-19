@@ -51,3 +51,11 @@ def test_painting_after_a_design_shows_the_new_paint(closet):
     assert c.put(f"/api/projects/{pid}/objects/fcl1/color", json={"hex": "#2F5D62"}).status_code == 200
     now = c.get(url).json()["closets"]["fcl1"]
     assert now["front"]["hex"] == "#2F5D62" and now["door"] == "rib"
+
+
+def test_a_painted_colour_can_be_shared_with_other_closets(closet):
+    _, c, pid, url = closet
+    r = c.put(url, json={"designs": {"fcl1": {"door": "slim", "front": "hex_#2F5D62"}}})
+    assert r.status_code == 200, r.text
+    assert r.json()["closets"]["fcl1"]["front"]["hex"] == "#2F5D62"
+    assert c.put(url, json={"designs": {"fcl1": {"front": "hex_#2F5D6Z"}}}).status_code in (400, 422)

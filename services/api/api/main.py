@@ -1994,7 +1994,7 @@ class ClosetDesignIn(BaseModel):
     open: Optional[Literal["hinged", "sliding"]] = None
     handle: Optional[Literal["bar_long", "bar_short", "edge", "groove", "knob", "push"]] = None
     doors: Optional[int] = Field(None, ge=1, le=64, description="없으면 장 폭에 맞춰")
-    front: Optional[str] = Field(None, max_length=40, description="맞춤장 문 마감 id")
+    front: Optional[str] = Field(None, max_length=40, description="맞춤장 문 마감 id, 또는 직접 칠한 색 hex_#RRGGBB")
     metal: Optional[str] = Field(None, max_length=40, description="손잡이·틀 색 id")
 
 

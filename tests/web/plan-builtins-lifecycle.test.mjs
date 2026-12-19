@@ -61,7 +61,7 @@ function undoHistory(mapping={cl1:'drawing-a:one'}){
     document:{getElementById:()=>({})},runEd:null,put:async(...args)=>calls.push(args),guard:f=>f,
     viewer:{cancelHold(){}},selBad:null,selAsk:null,dropNudge(){},toast:s=>toasts.push(s),setHint(){},refresh:async()=>{}};
   const a=src.indexOf('  const UNDO_MAX ='),b=src.indexOf('  const undo = travel(',a);
-  const history=vm.runInNewContext(`(()=>{${src.slice(a,b)};return {remember,applyStep,withSlot,travel,undoStack,redoStack,saveClosets};})()`,env);
+  const history=vm.runInNewContext(`(()=>{${src.slice(a,b)};return {remember,applyStep,withSlot,travel,undoStack,redoStack,saveClosets,closetSaving:()=>closetSaving};})()`,env);
   return {...history,env,calls,toasts};
 }
 
@@ -177,7 +177,7 @@ test('a drawn closet opens the design panel and still hides through the same und
 
 test('closet design undo follows the source after renumbering and keeps quick picks',async()=>{
   const h=undoHistory(),shown=[];
-  h.env.closets={}; h.env.viewer.setClosets=c=>shown.push(c);
+  h.env.editSeq=0; h.env.closets={}; h.env.viewer.setClosets=c=>shown.push(c);
   h.env.put=async(url,body)=>{h.calls.push([url,body]);return {closets:{now:1}};};
   h.env.project.scene_state.object_designs={cl1:{door:'rib'}};
   h.remember(await h.saveClosets({cl1:{door:'shaker'}}));
@@ -189,6 +189,25 @@ test('closet design undo follows the source after renumbering and keeps quick pi
   assert.equal(h.calls.at(-1)[0],'/api/projects/p/closets');
   assert.equal(JSON.stringify(h.calls.at(-1)[1]),'{"designs":{"fcl9":{"door":"rib"}}}');
   assert.equal(JSON.stringify(inverse.designs),'{"fcl9":{"door":"shaker"}}');
+});
+
+test('quick picks are sent one at a time, and a failed one leaves the later pick alone',async()=>{
+  const h=undoHistory(),waits=[],ss=h.env.project.scene_state;
+  h.env.editSeq=0; h.env.closets={}; h.env.viewer.setClosets=()=>{};
+  h.env.put=(url,body)=>new Promise((yes,no)=>waits.push({body,yes:()=>yes({closets:{}}),no:()=>no(new Error('끊김'))}));
+  const tick=()=>new Promise(r=>setTimeout(r));
+  const a=h.saveClosets({cl1:{door:'shaker'}}),b=h.saveClosets({cl1:{door:'shaker',front:'walnut'}});
+  assert.equal(ss.object_designs.cl1.front,'walnut'); // 답이 오기 전에도 다음 고르기의 바탕이 된다
+  await tick();
+  assert.equal(waits.length,1); assert.ok(h.closetSaving(),'저장하는 동안 읽은 옛 상태로 덮지 않는다');
+  const seq=h.env.editSeq;
+  waits[0].no(); await assert.rejects(a); await tick();
+  assert.equal(ss.object_designs.cl1.front,'walnut');
+  assert.equal(waits.length,2); waits[1].yes();
+  assert.equal(JSON.stringify((await b).designs),'{"cl1":{"door":"shaker"}}');
+  assert.ok(h.env.editSeq>seq); assert.ok(!h.closetSaving());
+  const c=h.saveClosets({cl1:null}); await tick(); waits[2].no(); await assert.rejects(c);
+  assert.equal(ss.object_designs.cl1.front,'walnut'); // 실패하면 그 장만 되돌린다
 });
 
 test('inspector hide enters the same undo history as Delete',async()=>{

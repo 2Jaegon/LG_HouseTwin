@@ -63,6 +63,14 @@ const ok = (c, s) => { console.log(c ? "  ok" : "FAIL", s); if (!c) fails++; };
   if (await page.locator(`[data-doors="${before - 1}"]:not([disabled])`).count()) { await tap(page, `[data-doors="${before - 1}"]`); ok((await closets())[id].doors === before - 1, `문짝 ${before} → ${before - 1}`); }
   await tap(page, '[data-pane-tab="front"]'); await tap(page, '[data-fpart="front"][data-fin="sage_matte"]');
   ok((await closets())[id].front.id === "sage_matte", "색 세이지"); await shot(page, "3_세이지 쉐이커");
+  // 답을 기다리지 않고 연달아 고르기: 하나도 안 사라진다
+  for (const sel of ['[data-door="slim"]', '[data-fin="navy_matte"]', '[data-fpart="metal"][data-fin="steel"]', '[data-door="shaker"]', '[data-fin="sage_matte"]']) { await page.evaluate((q) => document.querySelector(`#insp ${q}`).click(), sel); await page.waitForTimeout(60); }
+  await page.waitForTimeout(6000);
+  const quick = (await closets())[id];
+  ok(quick.door === "shaker" && quick.front.id === "sage_matte" && quick.metal.id === "steel", `빠르게 연달아 골라도 다 남는다 (${quick.door}·${quick.front.id}·${quick.metal.id})`);
+  await page.locator('[data-fin="sage_matte"]').focus(); await page.keyboard.press("Tab"); await page.keyboard.press("Enter"); await page.waitForTimeout(2500);
+  ok(await page.evaluate(() => !!document.activeElement?.matches('#insp [data-fpart="front"].on')), "키보드로 골라도 초점이 그 자리에 있다");
+  await tap(page, '[data-fin="sage_matte"]');
   if (list.length > 1) {
     await tap(page, "#closetAll");
     const all = Object.values(await closets());
@@ -76,7 +84,7 @@ const ok = (c, s) => { console.log(c ? "  ok" : "FAIL", s); if (!c) fails++; };
   ok((await closets())[id].front.id === "sage_matte", "다시 하기");
   await page.reload({ waitUntil: "domcontentloaded" }); await ready(page);
   await look(page, list[0], 3.1); await page.evaluate((i) => window.__lgbSelectObj(i), id); await page.waitForTimeout(800);
-  ok((await page.locator('[data-fpart="front"][data-fin="sage_matte"]').getAttribute("aria-checked")) === "true", "새로고침해도 그대로"); await shot(page, "4_새로고침");
+  ok((await page.locator('[data-fpart="front"][data-fin="sage_matte"]').getAttribute("aria-pressed")) === "true", "새로고침해도 그대로"); await shot(page, "4_새로고침");
 
   const phone = await open({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   await look(phone, list[0], 4); await phone.evaluate((i) => window.__lgbSelectObj(i), id); await phone.waitForTimeout(1000);

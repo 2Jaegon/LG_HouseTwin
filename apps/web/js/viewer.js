@@ -3193,8 +3193,10 @@ export function makeViewer(el, handlers = {}) {
     setClosets(next) {
       const old = closets, boxes = [];
       closets = next || {};
+      restoreObjectOffsets(); // 잠깐 비켜 둔 자리를 새 장의 제자리로 알지 않게
       model?.traverse((o) => { if (o.isMesh && closets[o.name] && !o.userData.shared && o.userData.kind === "object") boxes.push(o); });
       const changed = boxes.filter((b) => JSON.stringify(old[b.name]) !== JSON.stringify(closets[b.name]) && swapCloset(b, closets[b.name]));
+      syncObjectOffsets();
       if (changed.length) { openingDoors.attach(model); invalidateOcclusion(); }
     },
     /** 화면에 그린 것 세기 (E2E 확인용) */

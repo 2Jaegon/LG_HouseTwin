@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import math
+import re
 
 from recommender.cabinet import palette
 
@@ -30,6 +31,14 @@ def _finish(group: str, fid: str | None) -> dict | None:
     return next((f for f in palette()[group] if f["id"] == fid), None)
 
 
+def painted(fid: str | None) -> dict | None:
+    """마감 목록에 없는 직접 칠한 색 'hex_#RRGGBB'"""
+    if not fid or not re.fullmatch(r"hex_#[0-9A-Fa-f]{6}", fid):
+        return None
+    colour = fid[4:].upper()
+    return {"id": f"hex_{colour}", "label": "고른 색", "hex": colour, "kind": "wood" if colour in OLD_WOODS else "matte"}
+
+
 def _range(w: float, open_: str) -> tuple[int, int]:
     lo, _, hi = LEAF[open_]
     least = max(2 if open_ == "sliding" else 1, math.ceil(w / hi - 1e-6))
@@ -52,11 +61,9 @@ def resolve_design(size, door_count=None, estimated=(), saved: dict | None = Non
     door = saved.get("door") if saved.get("door") in DOORS else "flat"
     handles = [] if open_ == "sliding" else list(DOORS[door])
     handle = saved.get("handle") if saved.get("handle") in handles else (handles[0] if handles else None)
-    old = {"id": f"hex_{colour.upper()}", "label": "고른 색", "hex": colour.upper(),
-           "kind": "wood" if colour.upper() in OLD_WOODS else "matte"} if colour else None
     return {"door": door, "open": open_, "opens": opens, "handle": handle, "handles": handles, "fits": {k: list(v) for k, v in DOORS.items()},
             "doors": min(most, max(least, int(saved.get("doors") or auto))), "doors_min": least, "doors_max": most,
-            "front": _finish("panel", saved.get("front")) or old or _finish("panel", FRONT),
+            "front": _finish("panel", saved.get("front")) or painted(saved.get("front")) or painted(f"hex_{colour}") or _finish("panel", FRONT),
             "metal": _finish("handle", saved.get("metal") if saved.get("metal") in METALS else METALS[0]),
             "custom": bool(saved)}
 
