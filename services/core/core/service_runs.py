@@ -13,7 +13,7 @@ import math
 from contextlib import contextmanager
 from contextvars import ContextVar
 
-from recommender import bay, kitchen_req, niche
+from recommender import bay, cab_inner, kitchen_req, niche
 from recommender.cabinet import KINDS, normalize
 from recommender.pose import Pose, _thick, room_center
 from recommender.areas import is_dress, room_for, wall_side
@@ -177,7 +177,7 @@ class RunMixin:
             raise self._invalid("모듈에 preset이나 kind가 있어야 해요")
         for k in ("outer_mm", "parts", "finish", "measured_mm", "drawing_mm", "scanned_mm"):
             if spec.get(k):
-                cur[k] = {**(cur.get(k) or {}), **spec[k]}
+                cur[k] = cab_inner.merge_parts(cur.get(k), spec[k]) if k == "parts" else {**(cur.get(k) or {}), **spec[k]}
         for k in ("mode", "glass", "base_mm"):
             if spec.get(k) is not None:
                 cur[k] = spec[k]

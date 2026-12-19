@@ -12,6 +12,7 @@ import { closetPanelHtml, focusKey, nextDesign, sameLook, shareable, wireClosetP
 import { addonPanelHtml } from "./cabaddons.js";
 import { doorPanelHtml, tapDoors, toggleDoorsNow, wireDoorPanel } from "./doorpanel.js";
 import { doorSupport } from "./rigs/parts.js";
+import { holdFocus, innerBox } from "./cabinnerpanel.js";
 import { CAB_PREFIX, cabKindOf, cabinetCandidates, cabinetBadgeReview, cabinetCheckLabel, cabPanelHtml, doorReport, islandPassage, kitchenLibHtml, wireCabPanel } from "./kitchen.js";
 import { capturePanelState, restorePanelState } from "./panelstate.js";
 import { cartRows } from "./cart.js";
@@ -1266,7 +1267,8 @@ export async function customer(pid) {
     selList.querySelectorAll("[data-even]").forEach((b) => { b.onclick = () => evenCabs(b.dataset.even); });
   };
   // 고른 맞춤장 맞추기: 너비는 양옆 장 사이를 같은 폭으로, 높이는 상부장 위 끝끼리·붙은 낮은 장끼리 가장 높은 장에, 깊이는 가장 깊은 장에 (서버가 계산)
-  const cabSnap = (ids) => ({ kind: "multi", steps: ids.map(plOf).filter((q) => q?.cab).map((q) => ({ kind: "cabPatch", id: q.placement_id, body: { outer_mm: { ...q.cab.outer_mm }, parts: { ...q.cab.parts }, center_xz: [...q.center_xz], ...(q.hung ? { base_mm: Math.round((q.base_m || 0) * 1000) } : {}) } })) });
+  const partsSnap = (cab) => ({ inner: {}, ...cab.parts }); // 되돌리기에 쓸 부재. 안쪽 칸을 나누기 전이었으면 나눈 칸도 지우게
+  const cabSnap = (ids) => ({ kind: "multi", steps: ids.map(plOf).filter((q) => q?.cab).map((q) => ({ kind: "cabPatch", id: q.placement_id, body: { outer_mm: { ...q.cab.outer_mm }, parts: partsSnap(q.cab), center_xz: [...q.center_xz], ...(q.hung ? { base_mm: Math.round((q.base_m || 0) * 1000) } : {}) } })) });
   const setMates = (ids) => [...new Set(ids.flatMap((i) => [i, ...(groupOf(i)?.ids || [])]))];
   const evenCabs = (what) => cabCall(async () => {
     const ids = [...multi].filter((i) => plOf(i)?.cab), snap = cabSnap(setMates(ids));
@@ -1624,6 +1626,11 @@ export async function customer(pid) {
   let cabFit = null; // {sku, kind, size_m}: 그 가전에 맞춘 장 크기 (서버 /api/cabinet/fit, 미리보기와 놓은 장이 같은 크기)
   let cabAlso = []; // 마감을 같이 바꿀 다른 장
   let cabPage = null, cabSide = 1; // 맞춤장 사이드바에서 보던 탭, 붙일 쪽 (다시 그려도 그대로)
+  let cabInner = { id: null }; // 안쪽 탭에서 고른 칸과 저장 전 값 (cabinnerpanel.js). 다른 장을 고르면 새로
+  const showInside = (x) => { // 안쪽 탭을 보는 동안만 그 장의 문·서랍 앞판을 떼고 고른 칸을 보여 준다
+    const box = x?.cab && cabPage === "inner" && !viewer.planOnly ? innerBox(x.cab, cabInner) : null;
+    viewer.setCabInside?.(box ? x.placement_id : null, box);
+  };
   const doorReports = new Map(); // 장 id → 문 열림 3D 근사 검사 (그릴 때마다 다시)
   let rigSweepCache = null;
   const inspectSelectedRig = (app) => {
@@ -1773,6 +1780,7 @@ export async function customer(pid) {
   window.__lgbOpenPreview = (sku) => beginCatalogPlacement(sku); // 점검용: 배치 미리보기 바로 열기 (PC 목록의 배치하기는 손에 들기라)
   window.__lgbDraftMove = (xz, yaw) => updateCatalog({ center_xz: xz, ...(yaw == null ? {} : { yaw_rad: yaw }) }); // 점검용: 미리보기를 그 자리로
   window.__lgbRoomMarked = () => viewer.roomMarked(); // 점검용: 3D 바닥에 영역·방 테두리가 떠 있나
+  window.__lgbPhoto = () => viewer.snapshot(); // 점검용: 실사에 보내는 사진
   window.__lgbBounds = id => viewer.drawnBox(id);
   window.__lgbDoorNode = (id,part) => viewer.doorNode(id,part);
   window.__lgbLights = () => project?.scene_state.ceiling_lights || [];
@@ -1792,7 +1800,7 @@ export async function customer(pid) {
   window.__lgbSelectObj = (id) => { if (!project) return; selPl = null; selObj = id === undefined ? room.objects.find((o) => o.plan_builtin)?.object_id ?? null : id; draw(); renderInspector(); return selObj; };
   const endRun = () => { const hd = studio.classList.contains("hd-on"); runEd = null; realState = null; studio.classList.remove("run-on", "hd-on", "hd-chat"); document.getElementById("hdToggle")?.remove();
     if (hd && document.getElementById("bot")?.classList.contains("open")) document.getElementById("botClose")?.click(); /* 설계 판이 같이 연 대화창도 같이 닫는다 (닫은 뒤 화면은 열기 전과 같게) */
-    viewer.markWall(null); syncHauniPrompt();setHint(); syncUndo(); }; // 모드 표시를 먼저 푼다: 3D 정리가 실패해도 반쪽만 닫히지 않게
+    viewer.setCabInside?.(null); viewer.markWall(null); syncHauniPrompt();setHint(); syncUndo(); }; // 모드 표시를 먼저 푼다: 3D 정리가 실패해도 반쪽만 닫히지 않게
   // 하우니와 설계하기: 설계 초안은 프로젝트마다 하나 (닫았다 열어도 이어 간다. 지우는 건 '처음부터'만)
   const DRAFT_KEY = `lgb-design-draft:${pid}`;
   const hauniDraft = {
@@ -1915,6 +1923,7 @@ export async function customer(pid) {
       currentScene:()=>project.scene_state,
       version:()=>project.version,
       preview: (ss) => { reviewFurnitureHidden = []; setRunScene(ss); draw(); },
+      inside: (id, box) => viewer.setCabInside?.(id, box),
       restore: (end) => { try { if (end) reviewFurnitureHidden = []; if (realState) setRunScene(realState); draw(); } finally { if (end) endRun(); } },
       // 모듈 하나를 놓거나 저장할 때마다: 저장된 장면을 원래 장면으로 삼는다 (취소해도 이미 놓은 것은 남는다)
       saved: (resp) => { realState = resp.scene_state; setRunScene(realState); if(Number.isInteger(resp.version))project.version=resp.version;document.dispatchEvent(new Event("lgb:changed")); },
@@ -2904,7 +2913,7 @@ export async function customer(pid) {
     if (step.kind === "cabPatch") { // 맞춤장 치수·부재를 그때 값으로
       const x = plOf(id);
       if (!x?.cab) return null;
-      const back = { kind: "cabPatch", id: step.id, body: { outer_mm: { ...x.cab.outer_mm }, parts: { ...x.cab.parts }, ...(step.body.center_xz ? { center_xz: [...x.center_xz] } : {}) } };
+      const back = { kind: "cabPatch", id: step.id, body: { outer_mm: { ...x.cab.outer_mm }, parts: partsSnap(x.cab), ...(step.body.center_xz ? { center_xz: [...x.center_xz] } : {}) } };
       await api(`/api/projects/${pid}/cabinets/${id}`, { method: "PATCH", body: JSON.stringify(step.body) });
       return back;
     }
@@ -3068,7 +3077,7 @@ export async function customer(pid) {
   };
   // 안 맞아도 일단 넣고, 새로 짜는 장이면 그 제품 크기(설치 여유 포함)로 장을 바로 맞춘다 (지예 12-17). 되돌리면 빈 장·그 크기로
   const putInCab = async (cab, sku) => {
-    const before = { kind: "cabPatch", id: cab.placement_id, body: { outer_mm: { ...cab.cab.outer_mm }, parts: { ...cab.cab.parts } } };
+    const before = { kind: "cabPatch", id: cab.placement_id, body: { outer_mm: { ...cab.cab.outer_mm }, parts: partsSnap(cab.cab) } };
     const fill = (resize) => put(`/api/projects/${pid}/cabinets/${cab.placement_id}/appliance`, { sku, resize });
     editSeq++;
     let r = await fill(false), grew = false;
@@ -5278,9 +5287,13 @@ export async function customer(pid) {
     const approximateReport = doorReports.get(x.placement_id) || null;
     const sweep = inspectSelectedRig(app);
     const report = approximateReport && sweep ? {...approximateReport,rigSweep:sweep} : approximateReport;
+    if (cabInner.id !== x.placement_id) cabInner = { id: x.placement_id };
+    const innerSt = cabInner;
+    showInside(x);
     const scroller = box.closest(".side-body"), keep = scroller && scroller.dataset.cab === x.placement_id ? scroller.scrollTop : 0;
     const open = [...box.querySelectorAll("details")].map((d) => d.open);
-    box.innerHTML = cabPanelHtml({ x, app, product, kind: cabKind(x.cab.kind), finishes: cabInfo.finishes, candidates: cabCandidates(x.cab.kind, x.cab.mode), others, report, pick: cabAlso, page: cabPage, side: cabSide });
+    const backFocus = holdFocus(box);
+    box.innerHTML = cabPanelHtml({ x, app, product, kind: cabKind(x.cab.kind), finishes: cabInfo.finishes, candidates: cabCandidates(x.cab.kind, x.cab.mode), others, report, pick: cabAlso, page: cabPage, side: cabSide, inner: cabInner });
     const pageOf = (k) => box.querySelector(`.cab-page[data-pane="${k}"]`);
     if (app && pageOf("product")) { // 문 열어 보기는 판정 카드 위에 (판정은 맨 밑)
       const v = pageOf("product").querySelector(".cab-fold");
@@ -5288,7 +5301,7 @@ export async function customer(pid) {
       wireDoorRow(box, app.placement_id);
     }
     // 검사 치수: 장 본체와 본체 밖 부재(손잡이·천장 마감판·수전), 장에 든 가전은 그 모델과 견준다 (⑥)
-    pageOf("size")?.insertAdjacentHTML("afterbegin", dimsHtml(dimsBasis(x, null, null), cabExtras(x.cab)));
+    pageOf("size")?.querySelector(".ci-fig")?.insertAdjacentHTML("afterend", dimsHtml(dimsBasis(x, null, null), cabExtras(x.cab)));
     // 장 안 가전의 설치 판정 단계 한 줄과 3D 잴 곳 (장 안쪽 폭·높이·깊이, installflow.js)
     if (app?.measure) for (const k of ["product", "size"]) pageOf(k)?.insertAdjacentHTML("afterbegin", flowStepHtml(app.measure, app.verdict));
     // 설비 경고: 장 안 가전은 그 가전 것, 싱크대 장은 장 것 (근처에 표시한 콘센트·급수·배수가 없을 때)
@@ -5305,7 +5318,7 @@ export async function customer(pid) {
     box.querySelector("[data-ad-open]")?.addEventListener("change", (e) => setView({ open: e.target.checked ? 1 : 0 }));
     wireCabPanel(box, x, {
       close: () => { selPl = null; draw(); renderInspector(); renderPlacements(); },
-      patch: (body) => cabCall(async () => { if ((body.outer_mm || body.inside_mm) && groupOf(x.placement_id)) remember(cabSnap(setMates([x.placement_id]))); else rememberPlacement(x.placement_id); const got = await api(`/api/projects/${pid}/cabinets/${x.placement_id}`, { method: "PATCH", body: JSON.stringify(body) }); if (got?.held) toast(got.held); }),
+      patch: (body) => cabCall(async () => { if (body.outer_mm || body.inside_mm || body.parts) remember(cabSnap(body.parts && !body.outer_mm && !body.inside_mm ? [x.placement_id] : setMates([x.placement_id]))); else rememberPlacement(x.placement_id); const got = await api(`/api/projects/${pid}/cabinets/${x.placement_id}`, { method: "PATCH", body: JSON.stringify(body) }); if (got?.held) toast(got.held); }),
       appliance: (sku, resize) => cabCall(() => { // 되돌리면 제품과 장 크기·자리를 세트 옆 장까지 그때대로
         const back = { kind: "cabApp", id: x.placement_id, sku: app?.sku || null };
         remember(resize ? { kind: "multi", steps: [back, ...cabSnap(setMates([x.placement_id])).steps] } : back);
@@ -5315,7 +5328,10 @@ export async function customer(pid) {
       cabOnly: () => removeCabOnly(x),
       finish: (part, finish) => cabCall(() => post(`/api/projects/${pid}/cabinets/finish`, { ids: [x.placement_id, ...cabAlso], part, finish })),
       also: (ids) => { cabAlso = ids; },
-      page: (k) => { cabPage = k; },
+      page: (k) => { cabPage = k; showInside(plOf(x.placement_id)); },
+      inner: { st: innerSt, toast, view: () => { if (selPl === x.placement_id) showInside(plOf(x.placement_id)); },
+        save: (inner) => cabCall(() => { remember(cabSnap([x.placement_id])); return api(`/api/projects/${pid}/cabinets/${x.placement_id}`, { method: "PATCH", body: JSON.stringify({ parts: { inner } }) }); }),
+        done: () => { if (selPl === x.placement_id) renderInspector(); } },
       side: (v) => { cabSide = v; renderInspector(); },
       attach: async (v, side, opener) => { // 정면도가 있으면 그림에서 자리부터 고른다
         if (elevArm) return elevArm(v, opener);
@@ -5351,6 +5367,7 @@ export async function customer(pid) {
       if (keep) box.querySelectorAll("details").forEach((d, i) => { if (open[i] !== undefined) d.open = open[i]; });
       scroller.scrollTop = keep; scroller.dataset.cab = x.placement_id;
     }
+    backFocus();
   };
   // ---- 대안 추천: 불가·조건부 제품을 고르면 같은 자리에 들어가는 같은 종류 제품을 보여 주고, 고르면 서버가 같은 자리에 바꿔 놓는다 ----
   // 오른쪽 칸은 자주 다시 그려지므로(새로고침·할인 불러오기) 불러온 추천을 기억했다가 다시 그릴 때마다 붙인다.
@@ -5414,6 +5431,7 @@ export async function customer(pid) {
       document.getElementById('chkBox').hidden = true;
       openingDoors.panel(box); renderAct(); return;
     }
+    if (!runEd && (cabPage !== "inner" || !plOf(selPl)?.cab)) showInside(null); // 세트 편집 중에는 wallrun이 정한다
     if (cabPicking && (selPl || selObj || wallMove)) endCabPick(null); // 3D에서 다른 것을 고르면 고르기는 그만
     if (cabPicking) { renderCabPick(box); return; }
     const sel0 = selPl && project.scene_state.placements.find((q) => q.placement_id === selPl);

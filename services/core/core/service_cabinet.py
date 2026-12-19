@@ -10,7 +10,7 @@ import copy
 import math
 import os
 
-from recommender import bay, cab_addons
+from recommender import bay, cab_addons, cab_inner
 from recommender.cabinet import (
     KINDS, PART_RANGE, UPPER_BAYS, cavity_floor_mm, forget_finish_tints, interior, kinds_list,
     leg_lift_mm, normalize, palette, suggest, with_inside,
@@ -583,7 +583,8 @@ class CabinetMixin:
         cur = copy.deepcopy(x["cab"])
         for k in ("outer_mm", "parts", "measured_mm", "finish"):
             if patch.get(k) is not None:
-                cur[k] = {**(cur.get(k) or {}), **patch[k]}
+                cur[k] = cab_inner.merge_parts(cur.get(k), patch[k]) if k == "parts" else {**(cur.get(k) or {}), **patch[k]}
+        new = patch.get("parts") or {}
         forget_finish_tints(cur, patch.get("finish") or {})
         for k in ("mode", "glass", "base_mm"):
             if patch.get(k) is not None:
@@ -602,6 +603,12 @@ class CabinetMixin:
                 raise self._invalid("안쪽은 겉 크기 안에서만 바꿀 수 있어요")
         app = next((y for y in p["scene_state"]["placements"] if y.get("in_cab") == placement_id), None)
         want = self._cab_cfg(cur)
+        if new.get("inner") and not patch.get("outer_mm"):  # 방금 넣은 칸 치수는 장 안에 그대로 들어가야 한다 (되돌리기는 겉 크기를 같이 보낸다)
+            try:
+                had = x["cab"]["parts"].get("inner") or {}
+                cab_inner.check(want, [k for k, v in (want["parts"].get("inner") or {}).items() if v != had.get(k)])
+            except ValueError as e:
+                raise self._invalid(str(e)) from None
         # 안쪽 크기가 바뀔 때만 본다: 문짝·마감만 바꾸는데 예전 장 크기가 달라지지 않게
         cfg = self._cab_cfg(self._cab_held(want, app["sku"])) if app and interior(want) != interior(x["cab"]) else want
         was = (list(x["center_xz"]), x["size_m"][0])

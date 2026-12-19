@@ -220,7 +220,7 @@ test('inspector hide enters the same undo history as Delete',async()=>{
 });
 
 test('drawing builtin selection makes its inspector available on desktop',()=>{
-  const classes=new Map(),env={room:{objects:[builtin]},selObj:'cl1',selPl:null,project:{scene_state:{placements:[]}},laundryPanel:null,cabPicking:null,openingDoors:null,wallMove:null,measuring:null,
+  const classes=new Map(),env={room:{objects:[builtin]},selObj:'cl1',selPl:null,project:{scene_state:{placements:[]}},laundryPanel:null,cabPicking:null,openingDoors:null,wallMove:null,measuring:null,cabPage:null,runEd:null,plOf:()=>null,showInside(){},
     studio:{classList:{remove(){},toggle:(k,v)=>classes.set(k,v)}},document:{getElementById:()=>({})},renderAct(){}};
   const a=src.indexOf('  const renderInspector = () => {'),b=src.indexOf('    if (wallMove && !x && !selObj)',a);
   vm.runInNewContext(`(()=>{${src.slice(a,b)}\n};renderInspector();})()`,env);

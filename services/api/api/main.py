@@ -1168,6 +1168,18 @@ class MmBox(BaseModel):
     d: Optional[Mm] = None
 
 
+class InnerCell(BaseModel):
+    model_config = {"extra": "forbid"}
+    mm: Optional[Mm] = Field(None, description="칸 치수. 없으면 남는 만큼 똑같이")
+    d: Optional[Mm] = Field(None, description="칸 깊이 (앞에서부터). 없으면 끝까지")
+
+
+class InnerLine(BaseModel):
+    model_config = {"extra": "forbid"}
+    mm: Optional[Mm] = None
+    cells: list[InnerCell] = Field(min_length=1, max_length=9)
+
+
 class CabParts(BaseModel):
     model_config = {"extra": "forbid"}
     side_l: Optional[Mm] = None
@@ -1208,6 +1220,8 @@ class CabParts(BaseModel):
     vent: Optional[Mm] = None
     cutout_w: Optional[Mm] = None
     cutout_d: Optional[Mm] = None
+    inner: Optional[dict[Annotated[str, Field(max_length=8)], Annotated[list[InnerLine], Field(min_length=1, max_length=6)]]] = Field(
+        None, max_length=4, description="안쪽 칸 나누기. {}이면 기본 칸으로")
 
 
 FinishId = Annotated[str, Field(pattern=r"^[a-z_]{2,30}$")]

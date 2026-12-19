@@ -13,6 +13,8 @@ import math
 import re
 from pathlib import Path
 
+from . import cab_inner
+
 FINISHES_PATH = Path(__file__).resolve().parents[3] / "data" / "finishes" / "cabinet_finishes.json"
 
 # 부재 이름 → (최소, 최대). 두께는 mm, 개수는 개, 켜고 끄는 것은 bool, 고르는 것은 ENUM
@@ -219,6 +221,10 @@ def normalize(cfg: dict) -> dict:
         outer[a] = _int_if(v)
     parts = dict(spec["parts"])
     for k, v in (cfg.get("parts") or {}).items():
+        if k == "inner":  # 안쪽 칸 나누기: 있을 때만 남긴다 (없으면 종류마다 정한 기본 칸)
+            if v := cab_inner.clean(v):
+                parts["inner"] = v
+            continue
         if k not in spec["parts"] and k != "island" and not (k == "door_profile" and kind in DOOR_PROFILE_KINDS):
             raise ValueError(f"{spec['label']}에는 {k} 부재가 없어요")
         lo, hi = PART_RANGE[k]
@@ -290,6 +296,8 @@ def normalize(cfg: dict) -> dict:
     inside = _designed(out)
     if any(v <= 0 for v in inside.values()) and kind not in ("counter", "filler", "end_panel", "cooktop_base"):
         raise ValueError("부재가 장보다 두꺼워 안쪽 공간이 없어요")
+    if "inner" in parts and kind in cab_inner.NONE:
+        raise ValueError(f"{spec['label']}은 안쪽을 나눌 수 없어요")
     if cfg.get("preset"):
         out["preset"] = str(cfg["preset"])
     if cfg.get("dims_by") == "user":  # 프리셋 값을 손으로 바꾼 장 (치수 출처 표시)
