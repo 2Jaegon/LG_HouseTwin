@@ -19,7 +19,7 @@ from recommender.style_ref import ReferenceAnalysis, validate
 from .ai_style import CHAT_PROVIDERS, GEMINI_MODEL, chat_client, chat_extra, gemini_keys
 
 log = logging.getLogger(__name__)
-PROMPT_VERSION = "ref-v3"
+PROMPT_VERSION = "ref-v4"
 SYSTEM = """주방 인테리어 사진 한 장을 보고 구조적 특징을 스키마에 맞춰 적는다. 한국어로 짧게.
 - 보이는 것만 적는다. 안 보이거나 확실하지 않으면 null / unknown으로 두고 unknownFields에 이름을 넣는다.
 - 고객 문장이 함께 있으면 사진에서 찾을 특징의 우선순위에만 쓴다. 문장에 있더라도 사진에서 보이지 않는 특징은 적지 않는다.
@@ -28,6 +28,7 @@ SYSTEM = """주방 인테리어 사진 한 장을 보고 구조적 특징을 스
 - 장 앞선이 이어지는지 wallFill.continuous_front에, 상판과 코너가 이어지는지 counter.continuous와 counter.corner_joined에 기록한다.
 - 치수, 제품 모델명, 급배수 위치, 설치 규격은 적지 않는다. 내부 장 프리셋 이름이나 presetRules도 만들지 않는다.
 - 색은 사진에서 본 대표색을 #rrggbb로. 아일랜드 도어(island), 상판(island_counter), 측판(island_side), 벽면 장 측판(side), 일반 상판(counter), 벽(wall), 바닥(floor), 벽 타일(backsplash)을 나눠 기록한다. 부위별 재질 종류도 보이는 대로 쓴다. 상판 재질이 측판을 따라 바닥까지 이어지면 detailPreferences.end_panel=waterfall로 적는다.
+- 상부장(상판 위 벽에 달린 장), 하부장(상판 아래 줄), 키큰장(바닥부터 높은 장), 아일랜드(벽면 장과 떨어진 작업대)를 먼저 구분한다. 각 그룹에서 도어 전면(upper/lower/tall/island)과 옆 면(upper_side/lower_side/tall_side/island_side)은 서로 다른 관찰값이다. 아일랜드 옆판을 하부장 측판이나 아일랜드 도어로 기록하지 않는다. 부위가 보이지 않으면 다른 부위의 색을 복사하지 않는다.
 - referenceId는 주어진 값을, title은 특징을 한 줄로."""
 
 

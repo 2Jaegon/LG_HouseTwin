@@ -5,7 +5,7 @@ import vm from 'node:vm';
 import { newFlow, planRequest, planSkus, photoSkus } from '../../apps/web/js/planflow.js';
 
 import { kitchenCheckRequest } from '../../apps/web/js/kitchencheck.js';
-import { candidateDesignSpec } from '../../apps/web/js/areadesign.js';
+import { areaResultHtml, candidateDesignSpec } from '../../apps/web/js/areadesign.js';
 const source = file => readFileSync(new URL(`../../apps/web/js/${file}.js`, import.meta.url), 'utf8');
 function actual(file, name, env) {
   const s = source(file);
@@ -76,6 +76,25 @@ test('area preview sends the exact signed changes with photo finishes and does n
   assert.deepEqual(JSON.parse(JSON.stringify(req)),{
     zone_id:'k', action:'finishes', photo_materials:{lower:'#c7a17e'}, photo_changes_token:'signed-photo-changes',
   });
+});
+
+test('cabinet surface photos use the saved furniture even with a layout candidate open', () => {
+  const fs = fixture(), calls = [];
+  fs.previewId = 'layout-candidate';
+  fs.selected_finishes = { floor: { id: 'dark-wood' } };
+  const preview = actual('wallrun', 'previewPhoto', {
+    st: { flow: fs }, flowOff(){}, invalidateFlow(){}, findPlan(){ assert.fail('reuses a layout candidate'); },
+    previewArea: (...args) => calls.push(args),
+  });
+  const reference = { materialPreferences: { upper: '#c7a17e', island_counter: '#222222' } };
+  assert.equal(preview({ ...response, object_changes: null, photo_changes_token: null, area_action: 'cabinet_finishes', reference }), 'finishes');
+  assert.deepEqual(calls, [['cabinet_finishes', reference, null]]);
+  fs.areaAction = 'cabinet_finishes';
+  const req = actual('wallrun', 'areaRequest', { guidedKitchen: () => true })(fs, reference, 'changes');
+  assert.deepEqual(JSON.parse(JSON.stringify(req)), { zone_id: 'k', action: 'cabinet_finishes', photo_materials: reference.materialPreferences });
+  const html = areaResultHtml({ ...fs, areaPreview: { can_apply: false, notes: [] } });
+  assert.match(html, /가구 마감 미리보기/);
+  assert.doesNotMatch(html, /설치 확인 필요|data-hd-area-apply/);
 });
 
 test('ambiguous photo requests show choices and resend the same photo, prompt and target token once selected',async () => {

@@ -10,6 +10,7 @@ from __future__ import annotations
 import copy
 import json
 import math
+import re
 from pathlib import Path
 
 FINISHES_PATH = Path(__file__).resolve().parents[3] / "data" / "finishes" / "cabinet_finishes.json"
@@ -23,7 +24,7 @@ PART_RANGE: dict[str, tuple] = {
     "counter": THICK,                          # 상판 두께
     "filler_l": (0, 200), "filler_r": (0, 200),  # 벽과 장 사이 틈막이판
     "end_l": THICK, "end_r": THICK,            # 노출 측면 마감판
-    "upper_h": (0, 1200),                      # 냉장고장·TV월 위 수납장 높이 (판 포함)
+    "upper_h": (0, 1600),                      # 냉장고장·가전 키큰장·TV월 위 수납장 높이 (판 포함). 드럼 세탁기(850) 위로 2300까지 채우면 1400쯤
     "toe_kick": (0, 250),                      # 걸레받이 높이
     "toe_recess": (0, 150),                    # 걸레받이가 정면에서 들어간 깊이
     "shelves": (0, 8), "drawers": (0, 6), "doors": (0, 4),
@@ -166,6 +167,27 @@ def _ids(group: str) -> set[str]:
     return {f["id"] for f in palette()[group]}
 
 
+def finish_tint(cab: dict, slot: str) -> str | None:
+    """사진에서 읽은 색은 해당 부위에 선택된 마감에만 연결한다."""
+    if slot not in ("front", "top", "side"):
+        return None
+    tints = cab.get("finish_tints")
+    tint = tints.get(slot) if isinstance(tints, dict) else None
+    current = (cab.get("finish") or {}).get(slot)
+    if not isinstance(tint, dict) or not current or tint.get("id") != current:
+        return None
+    color = tint.get("hex")
+    return color.upper() if isinstance(color, str) and re.fullmatch(r"#[0-9A-Fa-f]{6}", color) else None
+
+
+def forget_finish_tints(cab: dict, slots) -> None:
+    """직접 선택한 카탈로그 마감은 예전에 관찰한 사진 색을 덮어쓴다."""
+    if tints := cab.get("finish_tints"):
+        cab["finish_tints"] = {k: v for k, v in tints.items() if k not in slots}
+        if not cab["finish_tints"]:
+            cab.pop("finish_tints")
+
+
 def _num(v, name: str) -> float:
     if isinstance(v, bool) or not isinstance(v, (int, float)):
         raise ValueError(f"{name}는 숫자여야 해요")
@@ -251,6 +273,11 @@ def normalize(cfg: dict) -> dict:
     if parts.get("door_profile") == "shaker" and finish["handle"] not in MOULDED_HANDLES:
         raise ValueError("몰딩 도어 손잡이는 steel, black, brass 중 하나예요")
     out["finish"] = finish
+    tints = {slot: {"id": finish[slot], "hex": color}
+             for slot in ("front", "top", "side")
+             if (color := finish_tint({**cfg, "finish": finish}, slot))}
+    if tints:
+        out["finish_tints"] = tints
     if spec.get("glass"):
         g = cfg.get("glass", "clear")
         if g not in _ids("glass"):
