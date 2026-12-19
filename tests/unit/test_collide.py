@@ -276,3 +276,34 @@ console.log(JSON.stringify(cases.map((c) => sweep(c.movers, c.delta, obs))));
         mine = sweep(c["movers"], tuple(c["delta"]), obs)
         assert g["hit"] == mine["hit"]
         assert g["delta"] == pytest.approx(mine["delta"], abs=1e-6)
+
+
+# ---- 저장할 때 0.1 mm로 반올림한 자리 (지예 12-19: 꺼낸 장을 옆 장 사이로 다시 넣기) ----
+def _tight(short=1e-4, tilt=4e-6):
+    """60 cm 장이 빠진 자리. 양옆 장은 반올림만큼 좁혀 서고 아주 조금 돌아가 있다"""
+    return [b("l", -0.6 + short / 2, yaw=UP + tilt), b("r", 0.6 - short / 2, yaw=UP + tilt)]
+
+
+def test_cabinet_goes_back_into_gap_that_is_short_by_rounding_only():
+    r = sweep([b("a", 0.0, y=1.65)], (0.0, -1.3), _tight())
+    assert r["hit"] is None and r["delta"] == pytest.approx([0.0, -1.3])
+    from recommender.collide import fits
+    assert fits([b("a", 0.0, y=1.65)], (0.0, -1.3), _tight())
+
+
+def test_gap_really_too_narrow_still_blocks():
+    assert sweep([b("a", 0.0, y=1.65)], (0.0, -1.3), _tight(short=2e-3))["hit"]
+
+
+def test_tiny_pushes_do_not_creep_into_neighbour():
+    x = 0.0
+    for _ in range(200):
+        x += sweep([b("a", x)], (1e-4, 0.0), [b("b", 0.6)])["delta"][0]
+    assert x <= 2.1e-4
+
+
+def test_pushing_into_neighbour_never_rests_overlapped():
+    # 포인터가 0.15 mm 파고든 자리를 가리켜도 닿기 직전에 선다 (판정이 '겹침'으로 보지 않게)
+    for over in (5e-5, 1.5e-4, 1.9e-4):
+        r = sweep([b("a", 0.0)], (0.1 + over, 0.0), [b("b", 0.7)])
+        assert penetration(b("a", r["delta"][0]), b("b", 0.7))[0] <= EPS_M

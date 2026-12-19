@@ -3,7 +3,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-import {snapPose,SNAP_WALL_M,lateralPadding} from '../../apps/web/js/snap.js';
+import {snapPose,SNAP_WALL_M,lateralPadding,wallPieces} from '../../apps/web/js/snap.js';
+import {bodiesFrom,fitsFloor,floorsFrom} from '../../apps/web/js/collide.js';
 const source=fs.readFileSync(new URL('../../apps/web/js/remodel.js',import.meta.url),'utf8');
 const slice=(from,to)=>{const a=source.indexOf(from),b=source.indexOf(to,a);assert.ok(a>0&&b>a,`${from} 없음`);return source.slice(a,b);};
 
@@ -32,10 +33,10 @@ test('벽에 거는 장·아일랜드·연속 상판은 바닥 가구처럼 벽�
 });
 
 // 3 m × 3 m 방, 아래 벽(y=0) 두께 0.1
-const room={walls:[{wall_id:'s',start:[0,0],end:[3,0],thickness_m:.1},{wall_id:'e',start:[3,0],end:[3,3],thickness_m:.1},
+const room={objects:[],openings:[],walls:[{wall_id:'s',start:[0,0],end:[3,0],thickness_m:.1},{wall_id:'e',start:[3,0],end:[3,3],thickness_m:.1},
   {wall_id:'n',start:[3,3],end:[0,3],thickness_m:.1},{wall_id:'w',start:[0,3],end:[0,0],thickness_m:.1}]};
 const project={scene_state:{placements:[],hidden_walls:[]}};
-const snapAtOf=e=>(Object.assign(e,{room,project}),vm.runInContext(slice('  const snapAt =','\n  // 벽걸이 제품을 걸 수 있는 벽')+';snapAt',e));
+const snapAtOf=e=>(Object.assign(e,{room,project,wallPieces,bodiesFrom,fitsFloor,floorsFrom,standingWalls:()=>room.walls}),vm.runInContext(slice('  const snapSolids =','\n  // 벽걸이 제품을 걸 수 있는 벽')+';snapAt',e));
 
 test('맞춤장을 벽 가까이 들고 가면 등이 벽 면에 바짝 붙는다 (빌트인 가전처럼 멀리서도)',()=>{
   const e=env(),snapAt=snapAtOf(e);
@@ -52,7 +53,7 @@ test('장롱은 전처럼 20 cm 안에서만 붙는다',()=>{
 });
 
 test('휴대폰 미리보기에서도 맞춤장·장은 화면 끌기와 같은 거리에서 벽에 붙는다',()=>{
-  const draft=sku=>({catalogDraft:{state:()=>({sku,size_m:[.8,.85,.6],surface:null})},standingWalls:()=>room.walls,project,MOUNT_REACH_M:.6});
+  const draft=sku=>({catalogDraft:{state:()=>({sku,size_m:[.8,.85,.6],surface:null})},snapWalls:()=>wallPieces(room.walls),flatSkus:()=>[],snapSolids:()=>[],project,MOUNT_REACH_M:.6});
   const of=sku=>{const e=env(draft(sku));return vm.runInContext(slice('  const snapCatalog =','\n  const moveDraftTo')+';snapCatalog',e);};
   const back=r=>r&&Math.abs(r.xz[1]-(.05+.3))<1e-9; // 등이 아래 벽 면에 닿았나
   assert.ok(back(of('decor:cab_base')([1.5,.05+.3+.4],1.2)),'맞춤장은 40 cm에서도');

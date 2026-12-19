@@ -3392,12 +3392,33 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
 
     OBJ_SIZE_MIN_M, OBJ_SIZE_MAX_M = (0.05, 0.02, 0.05), (8.0, 3.5, 8.0)  # 스캔 가구 폭·높이·깊이 (m)
 
-    def move_object(self, pid: str, object_id: str, center_xz, yaw_rad: float, size_m=None) -> dict:
+    def object_homes(self, pid: str) -> dict:
+        """집에 원래 있던 가구가 처음 있던 자리 {id: {center_xz, yaw_rad}}. 화면이 가까이 끌면 제자리에 넣어 준다. 크기를 바꾼 것과 그 사이 벽이 옮겨 와 안 맞는 것은 뺀다."""
+        from recommender.collide import floors_from
+        p, room = self.get_project(pid), self.get_room(pid)
+        poses = p["scene_state"].get("object_poses") or {}
+        walls, floors = [o for o in self._obstacles(room, p, []) if o.get("key")], floors_from(room)
+        return {o.object_id: {"center_xz": [o.position[0], o.position[2]], "yaw_rad": o.yaw_rad}
+                for o in self._load_room(pid).objects
+                if not (poses.get(o.object_id) or {}).get("size_m") and self._home_open(o, walls, floors)}
+
+    HOME_SLACK_M = 0.05  # 처음부터 벽에 걸쳐 있던 만큼은 봐준다 (스캔 자리 오차)
+
+    def _home_open(self, base, walls: list[dict], floors: list) -> bool:
+        """처음 자리에 지금도 설 수 있는지: 벽을 옮기거나 새로 세워 그 자리를 잘랐으면 아니다."""
+        from recommender.collide import _object, fits_floor, penetration
+        me = _object(base.model_dump())
+        me = {**me, "w": max(0.01, me["w"] - 2 * self.HOME_SLACK_M), "d": max(0.01, me["d"] - 2 * self.HOME_SLACK_M)}
+        return fits_floor([me], (0, 0), floors) and not any(penetration(me, w)[0] > 0 for w in walls)
+
+    def move_object(self, pid: str, object_id: str, center_xz, yaw_rad: float, size_m=None, check: str = "path") -> dict:
         """스캔 가구를 옮기거나 돌리거나 크기를 바꾼다. 스캔 파일은 그대로 두고 scene_state.object_poses에만 적는다.
 
         size_m [폭, 높이, 깊이]를 주면 그 크기로 (바닥 높이는 그대로). 안 주면 전에 바꾼 크기를 그대로 둔다.
-        크기를 바꿀 때는 끝 손잡이로 늘린 자리를 그대로 쓴다 (길 검사 없이 바닥 안에만 들면 된다. 겹침은 판정이 알려 준다)."""
-        from recommender.collide import _object, floors_from, fits_floor, sweep, tucks
+        크기를 바꿀 때는 끝 손잡이로 늘린 자리를 그대로 쓴다 (길 검사 없이 바닥 안에만 들면 된다. 겹침은 판정이 알려 준다).
+        check "end": 화면이 길을 검사해 온 자리라 도착 자리만 본다 (move_placement와 같다).
+        처음 있던 자리로는 길·벽 검사 없이 돌아간다. 원래 벽에 맞닿아 있던 자리라 1 mm만 겹쳐도 못 들어가던 것 (지예 12-19)."""
+        from recommender.collide import _object, fits, floors_from, fits_floor, penetration, sweep, thin_walls, tucks
         raw, p = self._load_room(pid), self.get_project(pid)
         base = next((o for o in raw.objects if o.object_id == object_id), None)
         if base is None:
@@ -3421,16 +3442,30 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         mover['yaw']=float(yaw_rad)+math.pi/2
         floors=floors_from(room)
         delta=[float(center_xz[0])-mover['xz'][0],float(center_xz[1])-mover['xz'][1]]
+        home = False
         if size_m is not None:
             hit = {"delta": delta, "hit": None}
         else:
             cat = {o.object_id: o.category for o in room.objects}
-            obs=[o for o in self._obstacles(room,p,[]) if o['id']!=object_id and not tucks(obj.category, cat.get(o['id']))]
-            hit=sweep([mover],delta,obs,floors=floors)
+            obs=thin_walls([o for o in self._obstacles(room,p,[]) if o['id']!=object_id and not tucks(obj.category, cat.get(o['id']))])
+            turn = float(yaw_rad) - base.yaw_rad
+            home = (size is None and math.dist(center_xz, (base.position[0], base.position[2])) <= 1e-3
+                    and abs(math.atan2(math.sin(turn), math.cos(turn))) <= 1e-3)
+            if home:  # 그 사이 새로 놓거나 옮겨 온 것만 막는다 (벽·그대로 있는 가구와는 처음부터 그 간격이었다)
+                first = _object(base.model_dump())
+                taken = next((o for o in obs if not o.get("key") and (o["id"] in poses or o["id"] not in cat) and penetration(first, o)[0] > 0.002), None)
+                home = taken is None and self._home_open(base, [o for o in obs if o.get("key")], floors)
+            if home or (check == "end" and fits_floor([mover], delta, floors) and fits([mover], delta, obs)):
+                hit = {"delta": delta, "hit": None}
+            else:
+                hit=sweep([mover],delta,obs,floors=floors)
         at=[mover['xz'][0]+hit['delta'][0],mover['xz'][1]+hit['delta'][1]]
-        if not fits_floor([mover],hit['delta'],floors):
+        if not home and not fits_floor([mover],hit['delta'],floors):
             raise Invalid('가구 전체가 도면의 바닥 안에 들어와야 해요')
-        poses[object_id] = {"center_xz": at, "yaw_rad": float(yaw_rad), **({"size_m": size} if size else {})}
+        if home:
+            poses.pop(object_id, None)
+        else:
+            poses[object_id] = {"center_xz": at, "yaw_rad": float(yaw_rad), **({"size_m": size} if size else {})}
         self._save_project(p)
         self._rejudge_all(self.get_room(pid), p)
         self._save_project(p)
