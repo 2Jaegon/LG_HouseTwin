@@ -10,6 +10,18 @@ from . import config
 
 CABINET_CATEGORIES = frozenset({"refrigerator", "kimchi_refrigerator", "freezer", "dishwasher", "cooktop"})
 
+BUILT_IN_CABINET = {
+    "refrigerator": "fridge", "kimchi_refrigerator": "fridge", "freezer": "fridge",
+    "dishwasher": "dishwasher", "cooktop": "cooktop_base", "oven": "oven_tall",
+}
+
+
+def required_cabinet(product) -> str | None:
+    """카탈로그에서 빌트인으로 확인한 제품의 전용 장. 천장 등 다른 설치면은 여기서 다루지 않는다."""
+    if product is not None and product.install_type == "built_in":
+        return BUILT_IN_CABINET.get(product.category)
+    return None
+
 
 @lru_cache(maxsize=1)
 def _eligible_skus():
@@ -26,6 +38,9 @@ def _eligible_skus():
                 continue
             dimensions = product.get("product_dims_mm") or {}
             if not all((dimensions.get(axis) or 0) > 0 for axis in "whd"):
+                continue
+            if product["category"] == "oven" and product.get("install_type") == "built_in":
+                eligible.add(sku)
                 continue
             # 설치 MM·이격·타공·문 열림 값은 카탈로그에 등록된 해당 SKU의 값이다.
             has_dimensions = any(
