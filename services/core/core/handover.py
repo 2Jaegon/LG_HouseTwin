@@ -9,9 +9,9 @@ import hashlib
 import json
 import math
 
-# 집 숫자를 보고 일하는 사람만 둔다. 전기·설비·가구 일은 설계·시공이 맡겨 챙기고, 매장은 주문서로 받는다.
+# 집 숫자를 보고 일하는 사람만 둔다. 전기·설비·가구 일은 설계가 맡겨 챙기고, 매장은 주문서로 받는다.
 # 관리사무소·이사업체는 날짜와 승강기만 알면 돼서 고객이 직접 전한다.
-ROLES = {"designer": "설계·시공", "installer": "설치기사"}
+ROLES = {"designer": "설계", "installer": "시공·설치"}
 JOURNEYS = {"remodel": ["designer", "installer"], "move_new": ["installer"], "move_existing": ["installer"]}
 
 ELECTRIC = {"outlet_capacity", "power"}
