@@ -3132,6 +3132,7 @@ export function makeViewer(el, handlers = {}) {
         renderer.setPixelRatio(pr); composer.setPixelRatio(pr);
         cam.aspect = aspect; applyInset();
         renderer.setSize(size.x, size.y); composer.setSize(size.x, size.y);
+        composer.render(); // 크기를 되돌리면 화면이 비니 바로 채워 둔다 (깜빡임 없이)
       }
       const frame = [ox / W, oy / H, (ox + cw) / W, (oy + ch) / H].map((n) => Math.round(n * 1e4) / 1e4);
       return { image, mask, products: boxes, objects, frame };
@@ -3153,6 +3154,7 @@ export function makeViewer(el, handlers = {}) {
         renderer.setPixelRatio(pr); composer.setPixelRatio(pr);
         cam.aspect = aspect; applyInset();
         renderer.setSize(size.x, size.y); composer.setSize(size.x, size.y);
+        composer.render(); // 크기를 되돌리면 화면이 비니 바로 채워 둔다 (깜빡임 없이)
       }
     },
     /** 추천 배치 미리보기: 이 목록대로 놓았을 때의 모습을 한 장 찍는다 (JPEG data URL).
