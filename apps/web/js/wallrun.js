@@ -6,7 +6,7 @@ import { bayCardHtml } from "./baycard.js";
 import { appListHtml, wirePickList } from "./cabpick.js";
 import { CATEGORY, esc } from "./core.js";
 import { openEdit, editPolygon, wireEditor } from "./kitchenarea.js";
-import { addSku, applyHouseholdContext, dropSku, findPlan, flowHtml, invalidateFlow, locationReady, newFlow, planReady, planRequest, planSkus, photoSkus, productStatus, replaceAppliances, samePlanRequest, setDining, setFurniturePreferences, setIsland, setIslandShapes, setReference, setScope, setSite, setWall, setWallRange, setZone, toggleClear, toggleWall } from "./planflow.js";
+import { addSku, applyHouseholdContext, dropSku, findPlan, flowHtml, invalidateFlow, locationReady, newFlow, planReady, planRequest, planSkus, photoSkus, productStatus, replaceAppliances, samePlanRequest, setDining, setFurniturePreferences, setIsland, setIslandShapes, setReference, setScope, setSite, setWall, setWallRange, setZone, toggleClear, toggleWall, setFurnitureKeep, keepAllExisting, declineClear } from "./planflow.js";
 import { capturePanelState, restorePanelState } from "./panelstate.js";
 import { hauniPanes } from "./hdpanes.js";
 import { revealPane } from "./panetabs.js";
@@ -663,6 +663,7 @@ export function openRunEditor(mount, ctx, start = {}) {
         }
       }
       fs.plans = r; fs.moreOpen = false;
+      fs.furnitureItems = r.furniture_items || [];
       if((guidedKitchen(fs)||fs.photoDesign)&&fs.guide_auto_create){
         fs.guide_auto_create=false;
         first=r.candidates.find(c=>c.can_preview!==false&&c.assessment?.installation?.status!=='blocked')?.id||null;
@@ -1271,6 +1272,19 @@ export function openRunEditor(mount, ctx, start = {}) {
     });
     mount.querySelectorAll("[data-pf-apply]").forEach((b) => b.addEventListener("click", () => flowApply(b.dataset.pfApply)));
     mount.querySelectorAll("[data-pf-review-clear]").forEach(b=>b.addEventListener("click",()=>flowPreview(b.dataset.pfReviewClear,true)));
+    // '그대로 둘게요': 치우는 안을 접고 그 가구를 현재 자리 유지로. 미리보기·저장 장면은 그대로
+    mount.querySelectorAll("[data-pf-review-keep]").forEach(b=>b.addEventListener("click",()=>{ if (declineClear(fs,b.dataset.pfReviewKeep)) { touch(fs,'keepFurniture'); render(); } }));
+    // 가구마다 '옮겨도 돼요 / 현재 자리 유지'. 바뀌면 이전 배치안은 버리고 다시 계산한다
+    mount.querySelectorAll("[data-pf-furniture-keep]").forEach(sel=>sel.addEventListener("change",()=>{
+      flowOff();
+      if (setFurnitureKeep(fs,sel.dataset.pfFurnitureKeep,sel.value==="keep")) touch(fs,'keepFurniture');
+      render();
+    }));
+    mount.querySelector("[data-pf-keep-all]")?.addEventListener("click",()=>{
+      flowOff();
+      if (keepAllExisting(fs)) { touch(fs,'keepFurniture'); touch(fs,'existing'); }
+      render();
+    });
     mount.querySelector("[data-pf-off]")?.addEventListener("click", () => {
       flowOff();
       if (fs.photoDesign?.objectChanges) invalidateFlow(fs);
