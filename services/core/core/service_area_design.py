@@ -76,7 +76,7 @@ def zone_scene_issues(room, before, after, polygon):
 
 class AreaDesignMixin:
     def _area_photo_turn(self, pid, prompt, photo, draft, confirmation=None):
-        from .ai_photo_intent import read_photo_intent
+        from .ai_photo_intent import cabinet_finishes_only, read_photo_intent
         from .photo_object_changes import photo_turn_binding, resolve_photo_targets, seal_photo_token
 
         p = self.get_project(pid)
@@ -88,9 +88,17 @@ class AreaDesignMixin:
         result = {**base, "zone_id": zone_id, "zone_name": selected.get("name") or
                   {"kitchen": "주방", "living": "거실", "bedroom": "방"}.get(selected["purpose"], "선택 영역")}
         kitchen = selected["purpose"] == "kitchen"
+        changes = {"remove_ids": [], "remove_skus": [], "keep_labels": [], "remove_labels": []}
+        if not confirmation and cabinet_finishes_only(prompt):
+            data = self._read_photo(photo, prompt=prompt)
+            if not data:
+                return {**result, "status": "unreadable", "message": "사진 속 가구의 마감을 읽지 못했어요."}
+            ref = style_ref.validate(data)
+            return {**result, "status": "ready", "mode": "finish", "preview": "finishes",
+                    "area_action": "cabinet_finishes", "reference": ref.model_dump(mode="json"), "object_changes": changes,
+                    "message": "사진에서 읽은 도어·상판·측판 마감만 현재 가구에 미리 입혀요."}
         intent = {} if confirmation else read_photo_intent(prompt)
         skus = list(draft.get("skus") or [])
-        changes = {"remove_ids": [], "remove_skus": [], "keep_labels": [], "remove_labels": []}
         token, report = None, []
         preserve_scene = False
         keep_ids = []
@@ -196,6 +204,124 @@ class AreaDesignMixin:
                 self._cab_set_finish(p, ids, finish)
                 used.update(ids)
         return used, labels
+
+    def _area_cabinet_finishes(self, room, project, zone, request, commit):
+        """사진의 가구 표면 세 곳만 칠한다. 배치·설치 판정·벽·바닥은 읽기 전용이다."""
+        from recommender.cabinet import palette
+        from worker.cabinet_parts import cabinet_layout
+        from worker.glb import finish_role
+        from .accounts import Conflict
+        from .service import Invalid
+
+        data = request.get("photo_materials")
+        if not data or request.get("photo_changes_token"):
+            raise Invalid("사진을 첨부해 기존 주방장의 마감만 미리 봐 주세요.")
+        material = style_ref.Materials.model_validate(data)
+        fingerprint = self._area_design_fingerprint(room, project, zone, request)
+        if commit and request.get("expected_fingerprint") != fingerprint:
+            raise Conflict("영역·가구·마감 조건이 바뀌었어요. 미리보기를 다시 만들어 주세요")
+
+        edited = copy.deepcopy(project)
+        state = edited["scene_state"]
+        members = self._profile_members(edited, zone)
+        by_id = {x["placement_id"]: x["cab"] for x in state["placements"] if x.get("cab")}
+        hidden = set(state.get("hidden_objects") or ())
+        assigned = {ident for ids in members.values() for ident in ids}
+        for x in state["placements"]:
+            if ((x.get("cab") or {}).get("kind") == "island_storage" and x["placement_id"] not in hidden
+                    and x.get("planning_zone_id") in (None, zone["zone_id"])
+                    and x["placement_id"] not in assigned and inside_placement(x, zone["polygon_m"])):
+                members["island"].append(x["placement_id"])
+
+        joined_tops = set()
+        for run in (state.get("kitchen_assembly") or {}).get("runs", []):
+            bases = [row for row in run.get("cabinets", []) if row.get("tier") == "base" and row.get("placement_id") in by_id]
+            for top in (run.get("finishes") or {}).get("countertops", []):
+                if top.get("box"):
+                    host = next((row for row in bases if top["s0"] - .5 <= row["s0"] < top["s1"] - .5), None)
+                    if host:
+                        joined_tops.add(host["placement_id"])
+
+        def visible_slots(ident):
+            cab = by_id[ident]
+            # Use the same part names and roles as the renderer, including waterfall panels.
+            layout = cabinet_layout(cab)
+            slots = set()
+            if layout is None and cab["kind"] in ("island_storage", "corner"):
+                # Two models are drawn as full cabinets in cabinet.js and use an export proxy.
+                slots.update(("front", "side"))
+                if (cab.get("parts") or {}).get("counter") and not (cab.get("asm") or {}).get("counter"):
+                    slots.add("top")
+            parts = (layout or {}).get("parts", []) + (cab.get("worktop_extension_parts") or [])
+            sample = {**cab, "finish": {**cab["finish"], "side": "stone_white"}}
+            for part in parts:
+                role = part.get("role", "top")
+                group, _ = finish_role(sample, role, part["name"])
+                if group in ("side", "top"):
+                    slots.add(group)
+                elif role == "front":
+                    slots.add("front")
+            if ident in joined_tops:
+                slots.add("top")
+            return slots
+
+        group_names = {"upper": "상부장", "lower": "하부장", "tall": "키큰장", "island": "아일랜드"}
+        slot_names = {"front": "도어", "top": "상판", "side": "측판"}
+        observations = {
+            "upper": {"front": "upper", "side": "upper_side"},
+            "lower": {"front": "lower", "top": "counter", "side": "lower_side"},
+            "tall": {"front": "tall", "side": "tall_side"},
+            "island": {"front": "island", "top": "island_counter", "side": "island_side"},
+        }
+        notes = ["가구의 위치·회전·치수와 가전 연결을 유지하고 도어·상판·측판만 바꿔요."]
+        surfaces = []
+        changed = False
+        preserve = set(request.get("preserve_finishes") or ())
+        for group, fields in observations.items():
+            slots_by_id = {i: visible_slots(i) for i in members[group]}
+            for slot, field in fields.items():
+                color = getattr(material, field)
+                if not color or ("countertop" if slot == "top" else "cabinet") in preserve:
+                    continue
+                targets = [i for i, slots in slots_by_id.items() if slot in slots]
+                if not targets:
+                    notes.append(f"{group_names[group]} {slot_names[slot]} · 이 영역에 해당 모델 부위 없음")
+                    continue
+                kind = getattr(material, field + "_kind")
+                options = palette()["panel" if slot == "front" else slot]
+                for ident in targets:
+                    cab = by_id[ident]
+                    current = cab["finish"].get(slot)
+                    if kind == "unknown":
+                        finish = next((option for option in options if option["id"] == current), None)
+                        if not finish:
+                            finish = style_ref.nearest_photo_finish(color, options)
+                    else:
+                        catalog_kind = {"tile": "stone", "steel": "metal", "mirror": "gloss", "glass": "gloss"}.get(kind, kind)
+                        finish = style_ref.nearest_finish(color, options, catalog_kind)
+                    if not finish:
+                        continue
+                    tint = {"id": finish["id"], "hex": color.upper()}
+                    tints = cab.setdefault("finish_tints", {})
+                    changed |= current != finish["id"] or tints.get(slot) != tint
+                    cab["finish"][slot], tints[slot] = finish["id"], tint
+                    surfaces.append({"group": group, "slot": slot, "id": ident, "hex": tint["hex"],
+                                     "finish": finish["label"], "kind": finish["kind"]})
+                if any(row["group"] == group and row["slot"] == slot for row in surfaces):
+                    notes.append(f"{group_names[group]} {slot_names[slot]} · {color.upper()}")
+        if not surfaces:
+            notes.append("사진에서 읽은 색과 일치하는 기존 가구 표면을 찾지 못했어요.")
+        out = {"ok": True, "preview": not commit, "zone_id": zone["zone_id"], "fingerprint": fingerprint,
+               "notes": notes, "issues": [], "surface_finishes": surfaces, "can_apply": changed, "scene_state": state}
+        if not commit or not changed:
+            return out
+        if (self.get_project(project["project_id"])["version"] != project["version"]
+                or self.get_zone(project["project_id"], zone["zone_id"]) != zone
+                or self.get_room(project["project_id"]) != room):
+            raise Conflict("영역·가구 조건이 바뀌었어요. 미리보기를 다시 만들어 주세요")
+        self._asm_remember(project, edited)
+        self._save_project(edited)
+        return {**self._rebuild(project["project_id"]), **out}
 
     def _photo_candidate_materials(self, q, zone, material, area_finishes, floor_kind):
         """후보에 보이는 실제 장 마감과 적용될 바닥·벽을 사진 관찰값에 대조한다."""
@@ -363,6 +489,8 @@ class AreaDesignMixin:
         if why:
             raise Invalid(why)
         action = request["action"]
+        if action == "cabinet_finishes":
+            return self._area_cabinet_finishes(room, p, selected, request, commit)
         profile_id = request.get("design_profile_id")
         if profile_id and (action != "finishes" or selected["purpose"] != "kitchen"):
             raise Invalid("장 마감 프로필은 주방 영역의 마감 미리보기에서만 쓸 수 있어요")
