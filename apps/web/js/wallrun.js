@@ -978,15 +978,28 @@ export function openRunEditor(mount, ctx, start = {}) {
     const objectChanges = response.object_changes;
     const changesToken = response.photo_changes_token;
     if ((objectChanges?.remove_ids?.length || objectChanges?.remove_skus?.length) && !changesToken) return false;
-    const usePlans = response.preview === 'plans' && fs.scope === 'kitchen' && planSkus(fs, objectChanges).length && !fs.no_appliances;
-    const photo = { mode: response.mode, reference: response.reference, preview: usePlans ? 'plans' : 'finishes', objectChanges, changesToken };
-    if (usePlans && (objectChanges?.remove_ids?.length || !planReady({ ...fs, photoDesign: photo }))) return false;
+    const finish = response.mode === 'finish' && !changesToken;
+    const active = finish && fs.previewId ? findPlan(fs, fs.previewId) : null;
+    const exactCandidate = active?.spec?.zone_id === fs.zone?.zone_id ? active : null;
+    const usePlans = response.preview === 'plans' && fs.scope === 'kitchen' && !fs.no_appliances
+      && (planSkus(fs, objectChanges).length || Object.keys(fs.existing || {}).length);
+    const photo = { mode: response.mode, reference: response.reference, preview: usePlans || exactCandidate ? 'plans' : 'finishes',
+      objectChanges, changesToken, keepIds: response.keep_ids || [] };
+    if (!exactCandidate && usePlans && (objectChanges?.remove_ids?.length || !planReady({ ...fs, photoDesign: photo }))) return false;
+    const previousPlans = fs.plans;
     flowOff();
     invalidateFlow(fs);
     fs.photoDesign = photo;
     fs.kitchenCheckPrompt = null;
     st.hdTab = 'preview';
-    if (usePlans) {
+    if (exactCandidate) {
+      const spec = { ...exactCandidate.spec, photo_materials: response.reference.materialPreferences,
+        photo_floor_kind: response.reference.detailPreferences?.floor_kind, area_finishes: { ...fs.selected_finishes } };
+      delete spec.design_profile_id;
+      fs.plans = { ...previousPlans, candidates:[{ ...exactCandidate, spec }], top_count:1,
+        clear_plans:[], partial:[], work_plans:[], dining_alternatives:[], rejected:[], adjustments:[] };
+      void flowPreview(exactCandidate.id, true);
+    } else if (usePlans) {
       fs.guide_auto_create = true;
       void flowRun();
     } else {
@@ -1985,9 +1998,10 @@ export function openRunEditor(mount, ctx, start = {}) {
     designSummary: () => st.flow?.hauni?designSummary(st.flow,displayedDesignSkus(mount),flowH.peopleCount()):null,
     draftRev: () => st.flow?.draftRev || 0,
     regionToken:()=>st.flow?designRegionToken(st.flow):null,
-    photoContext:()=>st.flow?JSON.stringify([designRegionToken(st.flow),st.flow.draftRev,draftOf(st.flow)]):null,
+    photoContext:()=>st.flow?JSON.stringify([designRegionToken(st.flow),st.flow.draftRev,st.flow.previewId,draftOf(st.flow)]):null,
     previewPhoto,
     photoPreviewActive: () => st.hdTab === 'preview' && !!st.flow?.photoDesign,
+    photoPreviewSource: () => st.flow?.photoDesign || null,
     selectZone:chooseZone,
     startBaseWallPick,
     openAppliances,

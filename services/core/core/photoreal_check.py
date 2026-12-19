@@ -14,8 +14,11 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from .photoreal import _no_such_model
+
 log = logging.getLogger(__name__)
-CHECK_MODEL = os.getenv("PHOTOREAL_CHECK_MODEL") or os.getenv("STYLE_AI_OPENAI_MODEL", "gpt-5-mini")
+DEFAULT_CHECK_MODEL = "gpt-6-luna"
+CHECK_MODEL = os.getenv("PHOTOREAL_CHECK_MODEL") or os.getenv("STYLE_AI_OPENAI_MODEL") or DEFAULT_CHECK_MODEL
 CHECK_EFFORT = os.getenv("PHOTOREAL_CHECK_EFFORT", "low")
 CHECK_SIDE = 1024  # 견줘 볼 그림 크기 (가로). 작은 공유기도 보일 만큼
 
@@ -73,14 +76,17 @@ def check(view, out, scene_lines: list[str], client=None) -> list[dict] | None:
         {"type": "image_url", "image_url": {"url": _jpeg(view), "detail": "high"}},
         {"type": "image_url", "image_url": {"url": _jpeg(out), "detail": "high"}},
     ]
-    extra = {"reasoning_effort": CHECK_EFFORT} if CHECK_EFFORT and CHECK_MODEL.startswith(("gpt-5", "o")) else {}
-    try:
-        r = client.chat.completions.parse(model=CHECK_MODEL, response_format=Verdict, **extra,
-                                          messages=[{"role": "system", "content": SYSTEM}, {"role": "user", "content": content}])
-        msg = r.choices[0].message
-        if getattr(msg, "refusal", None) or msg.parsed is None:
+    messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": content}]
+    for model in dict.fromkeys((CHECK_MODEL, DEFAULT_CHECK_MODEL)):
+        extra = {"reasoning_effort": CHECK_EFFORT} if CHECK_EFFORT and model.startswith(("gpt-5", "gpt-6", "o")) else {}
+        try:
+            r = client.chat.completions.parse(model=model, response_format=Verdict, messages=messages, **extra)
+            msg = r.choices[0].message
+            if getattr(msg, "refusal", None) or msg.parsed is None:
+                return None
+            return [p.model_dump() for p in msg.parsed.problems]
+        except Exception as e:  # noqa: BLE001 - the caller decides how to display an unverified result
+            if model != DEFAULT_CHECK_MODEL and _no_such_model(e):
+                continue
+            log.warning("실사 견줘 보기 실패: %s", e)
             return None
-        return [p.model_dump() for p in msg.parsed.problems]
-    except Exception as e:  # noqa: BLE001 - 견줘 보기는 덤이다: 못 해도 사진은 낸다
-        log.warning("실사 견줘 보기 실패: %s", e)
-        return None

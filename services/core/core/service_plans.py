@@ -565,6 +565,43 @@ class PlanMixin:
         return self._compose_specs(out)
 
     @staticmethod
+    def _photo_island_specs(defaults, ref, wall_options):
+        """Try photo-sized islands and shorter variants before generic layout templates."""
+        from .island_shapes import photo_size_targets
+
+        pref = ref.layoutPreferences
+        role = {"prep": "storage", "storage": "storage", "sink": "sink", "cooktop": "cooktop"}.get(
+            ref.functionalZonePreferences.island_role, "storage")
+        looks_like_island = pref.primary == "island" or pref.island_aspect_ratio is not None or pref.island_length_share is not None
+        if not looks_like_island:
+            return []
+        spans = {option["wall_id"]: max((hi - lo for lo, hi in option["ranges_mm"]), default=0)
+                 for option in wall_options}
+        wanted_shape = "waterfall" if ref.detailPreferences.end_panel == "waterfall" else "rectangle"
+        seen = set()
+        sized, similar, connected = [], [], []
+        for spec in sorted(defaults, key=lambda row: (row.get("island_shape") != wanted_shape,
+                                                       row.get("island_function") != role,
+                                                       row.get("island_variant") != "compact")):
+            if spec["layout"] == "peninsula":
+                if spec.get("island_variant") == "compact":
+                    connected.append(spec)
+                continue
+            if spec["layout"] != "island" or spec.get("island_shape") not in ("rectangle", "waterfall"):
+                continue
+            wall_id = spec["walls"][0]["wall_id"]
+            if wall_id in seen or not spans.get(wall_id):
+                continue
+            seen.add(wall_id)
+            targets = photo_size_targets(spans[wall_id], pref.island_aspect_ratio, pref.island_length_share)
+            for i, dimensions in enumerate(targets):
+                sized.append((i, {**spec, "island_size_mm": dimensions,
+                                  "island_variant": "standard" if i == 0 else "compact"}))
+            similar.append(spec)
+        sized.sort(key=lambda entry: entry[0])
+        return [spec for _, spec in sized[:12]] + similar[:4] + connected[:4]
+
+    @staticmethod
     def _recovery_specs(failed, wall_options):
         """최초 후보가 모두 막히면 벽 양끝의 여유와 마주 보는 두 벽의 역할을 바꿔 본다."""
         options = {o["wall_id"]: o for o in wall_options}
@@ -889,11 +926,9 @@ class PlanMixin:
                              "preserve_finishes": list(preserve_finishes or [])}
             if design_profile_id:
                 photo_options["design_profile_id"] = design_profile_id
-            finishes = dict(area_finishes or {})
-            if "floor" not in finishes and "floor" not in (preserve_finishes or []):
-                floor = self._photo_floor(photo.materialPreferences, photo.detailPreferences.floor_kind)
-                if floor:
-                    finishes["floor"] = floor
+            photo_options["photo_floor_kind"] = photo.detailPreferences.floor_kind
+            finishes = self._photo_area_finishes(room, p0, selected, photo.materialPreferences, area_finishes,
+                                                preserve_finishes or (), photo.detailPreferences.floor_kind)
             if finishes:
                 photo_options["area_finishes"] = finishes
         ref = (photo if photo_mode == "layout" else None) if photo else (
@@ -955,9 +990,14 @@ class PlanMixin:
                     specs.append({"scope": "wall", "layout": "straight",
                                   "walls": [{"wall_id": wall_id, "roles": ["sink"] if inset else []}]})
         elif selected:
-            modern=island_shapes is not None or dining_mode is not None
+            modern=island_shapes is not None or dining_mode is not None or photo_mode == "layout"
             specs=self._functional_specs(room,p0,specs,walls,apps,island_functions if island_functions is not None else ["storage","sink","cooktop","mixed"],island_seating,
                 polygon=selected["polygon_m"] if modern else None,shapes=island_shapes,context=planning,dining_mode=dining_mode)
+        if photo_mode == "layout":
+            # Extra attempts share the existing limit and preserve the ordinary layout fallbacks.
+            photo_specs = self._photo_island_specs(specs, photo, context["wall_options"])
+            preferred = photo_specs or [sp for sp in specs if sp["layout"] == photo.layoutPreferences.primary][:3]
+            specs = [*preferred, *(sp for sp in specs if sp not in preferred)]
         revision = self._planning_revision(room,p0,selected["zone_id"] if selected else None,skus,scope=scope)
         for spec in specs:
             spec.update(photo_options, requested_skus=list(skus),conditions_revision=revision)
@@ -1007,11 +1047,6 @@ class PlanMixin:
         recovery_budget = reserve if dining_mode != "island" else 0
         partial_budget = reserve if not furniture_review and len(self._app_skus(apps)) > 1 and not apps.get("extra") else 0
         recovered = False
-        if photo_mode == "layout":
-            # Spend the search budget on the observed shape as well as the ordinary wall options.
-            lp = photo.layoutPreferences
-            preferred = [sp for sp in specs if sp["layout"] == lp.primary][:3]
-            specs = preferred + [sp for sp in specs if sp not in preferred]
         def recover():
             nonlocal recovered
             recovered = True
@@ -1172,6 +1207,12 @@ class PlanMixin:
             full=[]  # 지원하지 못한 추가 수량을 누락한 후보를 정상 추천하지 않는다.
         if photo_mode == "layout":
             for c in full:
+                plans = [plan for _, plan in c["_res"]["plans"]]
+                worktops = [plan["finishes"]["countertops"] for plan in plans if plan["finishes"]["countertops"]]
+                c["_reference_joins"] = {
+                    "continuous": bool(worktops) and all(len(run) == 1 for run in worktops),
+                    "corner": c["layout"] in ("l", "u") and any(wall.get("corner") for wall in c["spec"]["walls"]),
+                }
                 c["_photo_similarity"] = style_ref.layout_similarity(photo, c)
         if photo:
             for c in full:
@@ -1288,7 +1329,8 @@ class PlanMixin:
         if spec.get("storage_split"):
             notes.append("냉장고류를 두 벽에 나눠 둔 안이에요 (한 벽에 다 들어가지 않거나 조리 쪽을 넓게 쓰고 싶을 때)")
         # The same geometry keeps the same deterministic tie-breaker when only painted.
-        recipe = {k: v for k, v in spec.items() if k not in ("photo_materials", "area_finishes", "preserve_finishes", "design_profile_id")} if spec.get("photo_materials") else spec
+        paint_fields = {"photo_materials", "photo_floor_kind", "area_finishes", "preserve_finishes", "design_profile_id"}
+        recipe = {k: v for k, v in spec.items() if k not in paint_fields} if spec.get("photo_materials") else spec
         sid = hashlib.sha1(json.dumps([recipe, apps], sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:10]
         from collections import Counter
         from recommender.cabinet import KINDS

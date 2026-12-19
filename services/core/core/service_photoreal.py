@@ -1,6 +1,7 @@
 """실사로 보기 (Service에 섞어 쓴다). 그림 계산은 core.photoreal."""
 from __future__ import annotations
 
+import base64
 import json
 import logging
 import os
@@ -113,7 +114,8 @@ class PhotorealMixin:
         faces = window_facings(self.get_room(p["project_id"]), p["site"]["north_deg"])
         return sun_light(s, when), when.strftime("%H:%M"), faces[0]["label"] if faces else None
 
-    def _photo_items(self, p: dict, products: list[dict] | None, objects: list[dict] | None) -> list[dict]:
+    def _photo_items(self, p: dict, products: list[dict] | None, objects: list[dict] | None,
+                     live_preview: bool = False) -> list[dict]:
         """화면에 보이는 물건 → [{box, what | prod, on_ref, ref}] 크게 보이는 것부터.
         objects(웹이 보낸 화면 속 물건 전부)가 있으면 그것으로, 없으면 예전처럼 LG 제품(products)만"""
         items = []
@@ -147,9 +149,10 @@ class PhotorealMixin:
                         continue
                     items.append({"box": box, "what": SCAN_WORDS.get(o.category, f"a {o.category}"), "ref": o.object_id,
                                   "on": None, "below": o.position[1] - o.bbox_m.h / 2 > 0.05})
-                elif ref in pls:
-                    pl = pls[ref]
-                    sku = pl.get("sku") or ""
+                elif ref in pls or (live_preview and x.get("sku")):
+                    pl = pls.get(ref, {})
+                    sku = x.get("sku") if live_preview else None
+                    sku = sku or pl.get("sku") or ""
                     hung = bool(pl.get("hung"))
                     it = {"box": box, "ref": ref, "on": "wall" if hung else pl.get("on"),
                           "below": not hung and float(pl.get("base_m") or 0) > 0.05}
@@ -167,15 +170,19 @@ class PhotorealMixin:
         items.sort(key=lambda t: -(t["box"][2] - t["box"][0]) * (t["box"][3] - t["box"][1]))
         return items[:MAX_THINGS]
 
-    def _photo_scene(self, p: dict, products: list[dict] | None, objects: list[dict] | None = None):
+    def _photo_scene(self, p: dict, products: list[dict] | None, objects: list[dict] | None = None,
+                     live_preview: bool = False):
         """→ 물건 목록 글 (견줘 볼 때도 쓴다), LG 제품 사진 [(이름, bytes, mime)], LG 제품 화면 자리 (픽셀)"""
         W, H = photoreal.SIZE
-        items = self._photo_items(p, products, objects)
+        items = self._photo_items(p, products, objects, live_preview)
         num = {it["ref"]: i for i, it in enumerate(items, 1) if it.get("ref")}
         seen, lines, refs, boxes = set(), [], [], []
         for i, it in enumerate(items, 1):
             on = it.get("on")
-            on = on if on == "wall" else num.get(on) or ("below" if it.get("below") else None)
+            if live_preview:
+                on = "view"  # An unsaved scene can place an item on different support than its saved version.
+            elif on != "wall":
+                on = num.get(on) or ("below" if it.get("below") else None)
             prod, b = it.get("prod"), it["box"]
             if prod is None:
                 lines.append(thing_words(i, it["what"], b, on))
@@ -214,7 +221,8 @@ class PhotorealMixin:
 
     def photoreal(self, pid: str, image: str, mask: str, spot: str | None = None, camera: dict | None = None,
                   products: list[dict] | None = None, daylight: dict | None = None,
-                  objects: list[dict] | None = None, frame: list[float] | None = None) -> dict:
+                  objects: list[dict] | None = None, frame: list[float] | None = None, *,
+                  reference_image: str | None = None) -> dict:
         """frame = 3:2 판 안에서 화면에 보이던 자리 (0~1). 주면 AI 그림을 그 자리만 잘라 3D 화면 비율 그대로 돌려준다"""
         from .service import Invalid
 
@@ -222,15 +230,30 @@ class PhotorealMixin:
         try:
             view = photoreal.read_image(image, "화면")
             m = photoreal.read_image(mask, "제품 표시")
+            reference = photoreal.read_style_reference(reference_image) if reference_image is not None else None
         except ValueError as e:
             raise Invalid(str(e)) from None
         if spot is not None and not SPOT_RE.match(spot):
             raise Invalid("들르는 곳 이름이 올바르지 않아요")
-        crop = self._frame_px(frame)
+        if spot is not None and reference is not None:
+            raise Invalid("참고 사진은 현재 설계의 실사 미리보기에 사용할 수 있어요")
+        # Two open Hauni panels can make the visible view much narrower than the image board.
+        crop = self._frame_px(frame, min_fraction=.12 if reference is not None else .3)
         if frame is not None and crop is None:
             raise Invalid("화면 자리가 올바르지 않아요")
         t = time.time()
         sun = self._photo_sun(p, daylight)  # 채광 화면의 그 시각 해 (AI 글에도, Blender 빛에도 같은 해)
+        if reference is not None:
+            out, wrong = self._ai_photo(pid, p, view, m, spot, t, camera, products, sun, objects, crop,
+                                        style_reference=reference)
+            # Blender sees the saved project. A rejected draft render must use the actual captured draft.
+            response = {"model": photoreal.MODEL}
+            if wrong:
+                out = view
+                response = {"model": "viewport", "note": "AI 이미지에서 현재 배치를 확인하지 못해 3D 화면을 그대로 보여 드려요."}
+            if crop:
+                out = out.crop(crop)
+            return {**response, "url": "data:image/png;base64," + base64.b64encode(photoreal.png_bytes(out)).decode()}
         try:
             out, wrong = self._ai_photo(pid, p, view, m, spot, t, camera, products, sun, objects, crop)
             model = photoreal.MODEL
@@ -255,13 +278,13 @@ class PhotorealMixin:
         return {"url": f"/api/projects/{pid}/files/photoreal.png?v={int(t)}", "model": model}
 
     @staticmethod
-    def _frame_px(frame) -> tuple[int, int, int, int] | None:
+    def _frame_px(frame, *, min_fraction: float = .3) -> tuple[int, int, int, int] | None:
         """화면 자리 (0~1) → 픽셀 상자. 판 전체거나 너무 작거나 이상하면 None"""
         if frame is None:
             return None
         W, H = photoreal.SIZE
         x0, y0, x1, y1 = (round(v * n) for v, n in zip(frame, (W, H, W, H)))
-        if not (0 <= x0 < x1 <= W and 0 <= y0 < y1 <= H) or x1 - x0 < W * 0.3 or y1 - y0 < H * 0.3:
+        if not (0 <= x0 < x1 <= W and 0 <= y0 < y1 <= H) or x1 - x0 < W * min_fraction or y1 - y0 < H * min_fraction:
             return None
         return x0, y0, x1, y1
 
@@ -273,7 +296,7 @@ class PhotorealMixin:
         return photoreal_check.check if self.image_client is None else None  # 테스트에서 가짜 AI만 끼웠으면 견줘 보지 않는다
 
     def _ai_photo(self, pid: str, p: dict, view, m, spot: str | None, t: float, camera=None, products=None, sun=None,
-                  objects=None, crop=None):
+                  objects=None, crop=None, style_reference=None):
         """→ (사진, 남은 틀린 것). 3D와 견줘 보고 틀린 게 있으면 그걸 짚어 한 번 더 그린다"""
         client = self.image_client or photoreal.default_client()  # 키 없으면 Unavailable
         logs = self.__dict__.setdefault("_photo_log", defaultdict(deque))  # 서버 하나에 하나 (재시작하면 초기화)
@@ -288,11 +311,15 @@ class PhotorealMixin:
             q.append(t)  # 다시 그려도 한 장으로 센다
         st = p["scene_state"]
         fin = st.get("finish_ids") or st.get("room_finishes") or st.get("room_floors")  # 방마다만 칠해도 같게
-        lines, refs, boxes = self._photo_scene(p, products, objects)
+        lines, refs, boxes = self._photo_scene(p, products, objects, live_preview=bool(style_reference))
+        inventory = scene_words(len(lines)) if objects is not None else ""
+        if inventory and style_reference:
+            inventory = ("Image 1 is the inventory. The list identifies visible items; also retain walls, counters, doors "
+                         "and finishing panels even when they are not individually listed.")
         extra = "\n".join(x for x in [
             "Keep the wall and floor colors close to the 3D view." if fin else "",
             sun_words(sun[0], camera, sun[1], sun[2]) if sun else "",
-            scene_words(len(lines)) if objects is not None else "",
+            inventory,
             band_words(crop, photoreal.SIZE) if crop else "",
             *lines] if x)
         check = self._checker()
@@ -303,8 +330,11 @@ class PhotorealMixin:
                 notes: dict = {}
                 out = photoreal.make_photo(view, m, client, "\n".join(x for x in [extra, fix] if x), refs=refs or None,
                                            boxes=boxes or None, notes=notes,
-                                           quality=photoreal.TOUR_QUALITY if spot else photoreal.QUALITY)
+                                           quality=photoreal.TOUR_QUALITY if spot else photoreal.QUALITY,
+                                           style_reference=style_reference)
                 problems = check(view, out, lines) if check else None
+                if style_reference and (notes["align"] < photoreal.ALIGN_MIN or problems is None):
+                    problems = [*(problems or []), {"kind": "walls", "what": "unverified geometry", "where": "whole frame"}]
                 tries.append({"out": out, "ai": notes.pop("ai", None), "notes": notes, "problems": problems or [], "fix": fix})
                 if not problems:
                     break
@@ -321,10 +351,12 @@ class PhotorealMixin:
                             pass
                         if not q:
                             logs.pop(key, None)
-                log.warning("실사 이미지 실패: %s", e)
+                log.warning("실사 이미지 실패: %s", type(e).__name__ if style_reference else e)
                 raise photoreal.Unavailable("지금은 실사 이미지를 못 만들었어요. 잠시 뒤 다시 눌러 주세요") from None
-            log.warning("실사 다시 그리기 실패 (먼저 그린 것을 씀): %s", e)
+            log.warning("실사 다시 그리기 실패 (먼저 그린 것을 씀): %s", type(e).__name__ if style_reference else e)
         best = min(tries, key=lambda x: len(x["problems"]))
+        if style_reference:
+            return best["out"], best["problems"]
         # 결과가 이상할 때 견줘 보려고 AI가 그린 그대로와 판단을 남긴다 (웹에는 안 나감)
         d = self.pdir(pid) / "scene"
         d.mkdir(parents=True, exist_ok=True)

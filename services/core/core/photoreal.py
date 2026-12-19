@@ -5,7 +5,8 @@ LG 제품은 바꾸면 안 된다 (실제 치수·색). 그래서
 2) AI에는 지금 화면 전체를 참고 그림으로 주고 (마스크 없이, 구도·가구 유지)
 3) 받은 그림 위에 제품 자리를 다시 맞춘다. AI가 제품 모양을 지켰으면 AI가 그린 실제 제품 모습(LGE.COM 사진을
    참고로 준다)을 쓰되 색은 3D(카탈로그 색)로 되돌리고, 모양을 바꿨으면 3D 픽셀을 그대로 얹는다
-사진은 프로젝트 scene/photoreal.png 하나만 남긴다 (매번 덮어씀).
+일반 실사는 프로젝트 파일을 갱신한다. 사진 참고 설계의 실사는 현재 장면과 원본을
+이미지 AI에 보내고, 제품 마스크 안의 화면 픽셀을 보존한 뒤 임시 결과를 돌려준다.
 """
 from __future__ import annotations
 
@@ -16,14 +17,15 @@ import os
 import re
 
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image, ImageChops, ImageFilter
 
 SIZE = (1536, 1024)  # 이미지 AI가 받는 가로 크기
 MIN_SIDE = 480
 MAX_BYTES = 8 * 1024 * 1024
-# 키마다 쓸 수 있는 이미지 모델이 다르다 (PC 키는 gpt-image-1이 '없는 모델'). 정해 두지 않았으면 좋은 것부터 차례로 시도하고
-# 처음 된 모델을 기억한다
-MODELS = [m for m in [os.getenv("PHOTOREAL_MODEL")] if m] or ["gpt-image-1.5", "gpt-image-1", "gpt-image-1-mini"]
+MAX_REFERENCE_BYTES = 20 * 1024 * 1024
+MAX_REFERENCE_PIXELS = 50_000_000
+# Try a configured model first, then supported editing models if it is unavailable to this key.
+MODELS = list(dict.fromkeys(m for m in [os.getenv("PHOTOREAL_MODEL"), "gpt-image-2", "gpt-image-2.6-flare"] if m))
 MODEL = MODELS[0]
 QUALITY = os.getenv("PHOTOREAL_QUALITY", "high")  # 한 장 실사는 high (재질·빛이 확실히 낫다)
 TOUR_QUALITY = os.getenv("PHOTOREAL_TOUR_QUALITY", "medium")  # 둘러보기는 곳마다 한 장이라 medium
@@ -36,7 +38,7 @@ Must stay identical (most important):
 - The same camera angle and framing, room shape, walls, doors and windows. Do not zoom, crop, rotate or shift.
   Every inside wall between rooms stays exactly where it is: never merge rooms into one open space.
   The plain background outside the cut-away room stays plain and empty.
-- Only the objects in the OBJECTS list below exist. Each one stays at its place in the first image with the same size,
+- Only the objects that are visible in image 1 exist. Each one stays at its place in the first image with the same size,
   outline and facing, and keeps its type: a bed stays a bed, a chair stays a chair, a table stays a table, a cabinet
   stays a cabinet, an appliance stays that appliance.
 - Never add anything: no new furniture, sofas, beds, chairs, appliances, rugs, plants, lamps, cushions, tableware,
@@ -92,6 +94,33 @@ def read_image(data_url: str, what: str) -> Image.Image:
     if min(img.size) < MIN_SIDE:
         raise ValueError(f"{what}이 너무 작아요")
     return img.convert("RGB").resize(SIZE, Image.LANCZOS)
+
+
+def read_style_reference(data_url: str) -> tuple[str, bytes, str]:
+    """Validate the upload without resizing or re-encoding the original."""
+    match = _DATA_URL.fullmatch(data_url)
+    if not match:
+        raise ValueError("참고 사진을 읽을 수 없어요")
+    try:
+        raw = base64.b64decode(match[2], validate=True)
+    except (binascii.Error, ValueError):
+        raise ValueError("참고 사진을 읽을 수 없어요") from None
+    if len(raw) > MAX_REFERENCE_BYTES:
+        raise ValueError("참고 사진이 너무 커요 (20MB 안)")
+    kind = match[1]
+    try:
+        with Image.open(io.BytesIO(raw)) as img:
+            if img.format != kind.upper() or getattr(img, "is_animated", False):
+                raise ValueError("참고 사진은 JPG, PNG, WebP 정지 이미지여야 해요")
+            if img.width * img.height > MAX_REFERENCE_PIXELS:
+                raise ValueError("참고 사진 해상도가 너무 커요")
+            img.load()
+    except ValueError:
+        raise
+    except (OSError, SyntaxError, Image.DecompressionBombError):
+        raise ValueError("참고 사진을 읽을 수 없어요") from None
+    ext = "jpg" if kind == "jpeg" else kind
+    return (f"style-reference.{ext}", raw, f"image/{kind}")
 
 
 def product_alpha(mask: Image.Image) -> Image.Image:
@@ -253,7 +282,8 @@ def png_bytes(img: Image.Image) -> bytes:
 
 def _no_such_model(e: Exception) -> bool:
     t = str(e).lower()
-    return "does not exist" in t or "model_not_found" in t or "invalid model" in t or "not have access to model" in t
+    return any(hint in t for hint in ("does not exist", "model_not_found", "invalid model",
+                                      "not have access to model", "has been deprecated"))
 
 
 def edit_any_model(client, **kw):
@@ -261,8 +291,9 @@ def edit_any_model(client, **kw):
     global MODEL
     last = None
     for m in list(MODELS):
+        params = {k: v for k, v in kw.items() if k != "input_fidelity"} if m.startswith("gpt-image-2") else kw
         try:
-            r = client.edit(model=m, **kw)
+            r = client.edit(model=m, **params)
         except Exception as e:  # noqa: BLE001 - openai 예외 종류에 묶이지 않게
             if not _no_such_model(e):
                 raise
@@ -277,14 +308,25 @@ def edit_any_model(client, **kw):
 
 
 def make_photo(view: Image.Image, mask: Image.Image, client, extra: str = "", refs=None, boxes=None,
-               notes: dict | None = None, quality: str | None = None) -> Image.Image:
+               notes: dict | None = None, quality: str | None = None,
+               style_reference: tuple[str, bytes, str] | None = None) -> Image.Image:
     """refs = 제품 사진 [(이름, bytes, mime)] (첫 그림 다음에 붙는다), boxes = 제품마다 화면 자리 [x0, y0, x1, y1] (픽셀).
     notes를 주면 AI가 그린 그대로의 그림(ai)과 제품마다 판단(products)을 담아 준다 (결과가 이상할 때 보려고)"""
-    alpha = drop_specks(product_alpha(mask))
+    alpha = product_alpha(mask)
     # 마스크를 주면 작은 모델이 마스크 밖을 새 방으로 다시 그려 버린다 (거실 → 주방 → 빈 방). 마스크 없이 지금 화면 전체를
-    # 참고 그림으로 주고 (input_fidelity high: 구도·가구 유지), 제품 자리는 아래에서 다시 맞춘다
+    # 참조 입력으로 주고 제품 자리는 아래에서 다시 맞춘다.
     first = ("view.png", png_bytes(view), "image/png")
-    kw = {"image": [first, *refs] if refs else first, "prompt": PROMPT.format(extra=extra).strip(),
+    images = [first, *(refs or [])]
+    if style_reference:
+        images.extend([("product-mask.png", png_bytes(mask.convert("L")), "image/png"), style_reference])
+        extra = f"""{extra}
+
+Image {len(images) - 1} maps the LG products from image 1 in white. It does not depict a room
+or define the editable region. Preserve the exact visible product silhouettes, SKU and finish.
+Image {len(images)} is a style-only reference. Borrow material texture, grain and finish for surfaces of the 3D design.
+Use image 1 as the authority for surface boundaries and approved colors. Never import objects, layout, sizes,
+openings, lights, viewpoint or appliance appearance from the style reference."""
+    kw = {"image": images if len(images) > 1 else first, "prompt": PROMPT.format(extra=extra).strip(),
           "size": f"{SIZE[0]}x{SIZE[1]}", "quality": quality or QUALITY, "n": 1}
     try:
         r = edit_any_model(client, input_fidelity="high", **kw)
@@ -298,6 +340,12 @@ def make_photo(view: Image.Image, mask: Image.Image, client, extra: str = "", re
     out, score = align_to_view(view, out)
     if notes is not None:
         notes.update(ai=out, align=round(score, 3), products=[])
+    if style_reference:
+        # Keep the product and fade in the surrounding render beyond its immediate contour.
+        # This also removes a second outline when the edit draws a slightly larger appliance.
+        border = alpha.filter(ImageFilter.MaxFilter(29)).filter(ImageFilter.GaussianBlur(2))
+        return Image.composite(view, out, ImageChops.lighter(alpha, border))
+    alpha = drop_specks(alpha)
     if score < ALIGN_MIN:  # AI가 구도를 너무 바꿨다: 제품을 얹으면 엉뚱한 곳에 떠 보인다
         return out
     out = contact_shadow(out, alpha)

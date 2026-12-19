@@ -159,14 +159,23 @@ def test_photo_quantity_clarification_selects_all_requested_units(kitchen, visio
     assert confirmed["object_changes"]["remove_skus"] == [DW, DW]
 
 
-@pytest.mark.parametrize("intent", [
-    {"keep": ["기존 가구"], "remove": [], "mode": "layout"},
-    {"keep": [], "remove": ["식기세척기"], "mode": "layout"},
-])
-def test_photo_with_existing_scene_does_not_rearrange_objects_after_unresolved_edit(env, vision, monkeypatch, intent):
-    service, client, pid, zid, _ = env
-    monkeypatch.setattr("core.ai_photo_intent.read_photo_intent", lambda text: intent)
+def test_layout_photo_protects_keep_targets_in_the_selected_area(env, vision, monkeypatch):
+    service, client, pid, zid, outside = env
+    kept = service.place_at(pid, "decor:dining_table_round_cluster_s", [1, 2.7], yaw_rad=0, snap=False)["placement"]
+    before = service.get_project(pid)
+    monkeypatch.setattr("core.ai_photo_intent.read_photo_intent",
+                        lambda text: {"keep": ["기존 가구"], "remove": [], "mode": "layout"})
     turn = post_photo(client, pid, zid, "기존 가구를 유지하고 사진처럼 해 줘", [FRIDGE])
+    assert (turn["status"], turn["preview"], turn["mode"]) == ("ready", "plans", "layout")
+    assert kept["placement_id"] in turn["keep_ids"] and outside not in turn["keep_ids"]
+    assert service.get_project(pid) == before
+
+
+def test_photo_with_existing_scene_does_not_rearrange_objects_after_unresolved_edit(env, vision, monkeypatch):
+    service, client, pid, zid, _ = env
+    monkeypatch.setattr("core.ai_photo_intent.read_photo_intent",
+                        lambda text: {"keep": [], "remove": ["식기세척기"], "mode": "layout"})
+    turn = post_photo(client, pid, zid, "식기세척기는 빼고 사진처럼 해 줘", [FRIDGE])
     assert (turn["status"], turn["preview"], turn["mode"]) == ("ready", "finishes", "finish")
 
 

@@ -4,6 +4,7 @@ import test from 'node:test';
 import vm from 'node:vm';
 import { newFlow, planRequest, planSkus, photoSkus } from '../../apps/web/js/planflow.js';
 
+import { kitchenCheckRequest } from '../../apps/web/js/kitchencheck.js';
 import { candidateDesignSpec } from '../../apps/web/js/areadesign.js';
 const source = file => readFileSync(new URL(`../../apps/web/js/${file}.js`, import.meta.url), 'utf8');
 function actual(file, name, env) {
@@ -38,6 +39,21 @@ test('photo plans exclude the targeted pending quantity without changing the sto
   assert.equal(req.design_profile_id,undefined);
   assert.equal(candidateDesignSpec(fs,{spec:{zone_id:'k'}}).design_profile_id,undefined);
   assert.deepEqual(fs.skus,['R','D','D','O']);
+});
+
+test('layout photos protect explicitly retained appliances and furniture from moving or hiding', () => {
+  const fs = fixture();
+  fs.existing.installed.mode = 'move';
+  fs.existing.other = {mode:'move',sku:'O'};
+  fs.clear = ['storage','other-storage'];
+  fs.photoDesign = { mode:'layout', preview:'plans', reference:{}, keepIds:['installed','storage'] };
+  const req = planRequest(fs);
+  assert.deepEqual(req.keep_objects,['installed','storage']);
+  assert.deepEqual(req.reuse_ids,['other']);
+  assert.deepEqual(req.clear,['other-storage']);
+  assert.deepEqual(req.skus,['R','D','D','O','O']);
+  assert.deepEqual(kitchenCheckRequest(fs).existing.installed,{mode:'keep',sku:'D'});
+  assert.equal(fs.existing.installed.mode,'move');
 });
 
 test('area preview sends the exact signed changes with photo finishes and does not update draft selections', () => {
@@ -120,4 +136,30 @@ test('photo request and preview keep the active appliance prompt closed', () => 
   delete form.dataset.hdPhoto;prompt.cleared=false;
   scope.runEd.photoPreviewActive=()=>true;
   sync();assert.equal(prompt.hidden,true);assert.equal(prompt.cleared,true);assert.equal(prep.hidden,true);
+});
+
+
+test('a finish-only photo recolors the exact visible draft candidate without searching a different layout', () => {
+  const fs = fixture(), calls = [];
+  const candidate = {id:'draft-layout',spec:{zone_id:'k',layout:'island',walls:[{wall_id:'w1',roles:['sink']}],
+    design_profile_id:'previous-profile'},apps:{fridges:[{sku:'R'}]},can_preview:true};
+  fs.previewId = candidate.id;
+  fs.plans = {candidates:[candidate,{id:'other'}],partial:[],wall_id:'w1'};
+  const env = {
+    st:{flow:fs,hdTab:'preview'},flowOff(){fs.previewId=null;},
+    invalidateFlow(){fs.plans=null;fs.previewId=null;},planReady:()=>true,planSkus,findPlan:()=>candidate,
+    flowPreview:id=>calls.push(['candidate',id]),previewArea:()=>calls.push(['area']),
+  };
+  const finish = {...response,photo_changes_token:undefined,
+    object_changes:{remove_ids:[],remove_skus:[],keep_labels:[],remove_labels:[]}};
+  assert.equal(actual('wallrun','previewPhoto',env)(finish),'plans');
+  assert.deepEqual(calls,[['candidate',candidate.id]]);
+  assert.equal(fs.plans.candidates.length,1);
+  const recolored = fs.plans.candidates[0];
+  assert.equal(recolored.apps,candidate.apps);
+  assert.equal(recolored.spec.walls,candidate.spec.walls);
+  assert.equal(recolored.spec.layout,'island');
+  assert.equal(recolored.spec.design_profile_id,undefined);
+  assert.equal(recolored.spec.photo_materials.lower,'#c7a17e');
+  assert.equal(candidate.spec.design_profile_id,'previous-profile');
 });

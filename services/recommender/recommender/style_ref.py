@@ -40,6 +40,18 @@ class LayoutPref(_M):
     alternatives: list[Layout] = Field(default_factory=list, max_length=5)  # 사진만으로 하나로 정할 수 없을 때 함께 두는 가설
     confidence: float = Field(0.0, ge=0, le=1)
 
+    # Observed relative to the main cabinet run. These are never survey dimensions.
+    island_aspect_ratio: Optional[float] = Field(None, ge=1, le=8, strict=True)
+    island_length_share: Optional[float] = Field(None, ge=.15, le=.95, strict=True)
+    island_position: Literal["center", "offset_start", "offset_end", "unknown"] = "unknown"
+    island_alignment: Literal["parallel", "perpendicular", "unknown"] = "unknown"
+
+
+    @field_validator("island_position", "island_alignment", mode="before")
+    @classmethod
+    def _island_unknown(cls, value):
+        return "unknown" if value is None else value
+
 
 class WallFill(_M):
     to_ceiling: Tri = None             # 천장까지 이어진 가구 면
@@ -82,11 +94,20 @@ class Materials(_M):
     upper_kind: Kind = "unknown"
     lower_kind: Kind = "unknown"
     tall_kind: Kind = "unknown"
-    counter_kind: Literal["stone", "wood", "steel", "unknown"] = "unknown"
+    counter_kind: Literal["stone", "stone_veined", "travertine", "wood", "steel", "unknown"] = "unknown"
     island: Optional[str] = None       # 아일랜드를 하부장과 따로 칠할 때
     island_kind: Kind = "unknown"
+    side: Optional[str] = None
+    side_kind: Literal["wood", "matte", "gloss", "stone", "stone_veined", "travertine", "plaster", "unknown"] = "unknown"
+    island_side: Optional[str] = None
+    island_side_kind: Literal["wood", "matte", "gloss", "stone", "stone_veined", "travertine", "plaster", "unknown"] = "unknown"
+    island_counter: Optional[str] = None
+    island_counter_kind: Literal["stone", "stone_veined", "travertine", "wood", "steel", "unknown"] = "unknown"
+    wall: Optional[str] = None
+    wall_kind: Literal["plaster", "fabric", "stone", "paint", "unknown"] = "unknown"
 
-    @field_validator("upper", "lower", "tall", "counter", "backsplash", "floor", "island")
+    @field_validator("upper", "lower", "tall", "counter", "backsplash", "floor", "island",
+                     "side", "island_side", "island_counter", "wall")
     @classmethod
     def _v(cls, v):
         return _hex(v)
@@ -205,8 +226,17 @@ def validate(data: dict) -> ReferenceAnalysis:
 
 def fingerprint(ref: ReferenceAnalysis) -> str:
     """사진 관찰·가구 구성 recipe의 변경을 감지한다. 설치 승인 토큰이 아니다."""
-    return hashlib.sha256(json.dumps(ref.model_dump(mode="json"), sort_keys=True, ensure_ascii=False,
-                                     separators=(",", ":")).encode()).hexdigest()
+    payload = ref.model_dump(mode="json")
+    # Keep the revision of older analyses that have no newly supported observations.
+    for key in ("island_aspect_ratio", "island_length_share", "island_position", "island_alignment"):
+        if payload["layoutPreferences"][key] in (None, "unknown"):
+            del payload["layoutPreferences"][key]
+    for part in ("side", "island_side", "island_counter", "wall"):
+        if payload["materialPreferences"][part] is None:
+            del payload["materialPreferences"][part]
+        if payload["materialPreferences"][part + "_kind"] == "unknown":
+            del payload["materialPreferences"][part + "_kind"]
+    return hashlib.sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
 
 
 def builtin() -> list[ReferenceAnalysis]:
@@ -307,7 +337,75 @@ def layout_similarity(ref: ReferenceAnalysis, candidate: dict) -> float:
         score += 0.1
     if c["spec"].get("dropped"):
         score -= 0.2
+    island = c.get("island") or {}
+    if isinstance(island, dict) and island.get("w") and island.get("d"):
+        actual = island.get("reference_geometry") or {}
+        aspect, share = _island_proportions(island)
+        score += .15 * _proportion_match(lp.island_aspect_ratio, aspect)
+        score += .18 * _proportion_match(lp.island_length_share, share)
+        if lp.island_position != "unknown" and lp.island_position == actual.get("position"):
+            score += .07
+        if lp.island_alignment != "unknown" and lp.island_alignment == actual.get("alignment"):
+            score += .07
+        if ref.detailPreferences.end_panel == "waterfall" and island.get("shape") == "waterfall":
+            score += .12
+        if lp.primary == "island" and island.get("peninsula"):
+            score += .15  # A connected working surface can retain this part of the composition.
+        role = {"prep": "storage", "storage": "storage", "sink": "sink", "cooktop": "cooktop"}.get(
+            ref.functionalZonePreferences.island_role)
+        if role and island.get("function") == role:
+            score += .08
+    joins = c.get("_reference_joins") or {}
+    if (ref.counter.continuous or ref.wallFill.continuous_front) and joins.get("continuous"):
+        score += .08
+    if ref.counter.corner_joined and joins.get("corner"):
+        score += .1
     return score
+
+
+def _island_proportions(island: dict) -> tuple[float, float | None]:
+    w, d = island["w"], island["d"]
+    run = (island.get("reference_geometry") or {}).get("wall_run_mm")
+    return max(w, d) / min(w, d), max(w, d) / run if run else None
+
+
+def _proportion_match(observed: float | None, actual: float | None) -> float:
+    if observed is None or not actual:
+        return 0.
+    return max(0., 1. - abs(math.log(actual / observed)))
+
+
+def island_report(ref: ReferenceAnalysis, island: dict | None) -> dict[str, list[str]]:
+    """Report observed cues against measured candidate geometry."""
+    report = {"applied": [], "changed": []}
+    if not island:
+        return report
+    pref = ref.layoutPreferences
+    actual = island.get("reference_geometry") or {}
+    labels = {"center": "가운데", "offset_start": "시작 쪽", "offset_end": "끝 쪽",
+              "parallel": "벽면 장과 나란히", "perpendicular": "벽면 장과 직각"}
+    aspect, share = _island_proportions(island)
+    if pref.island_length_share is not None and share is not None:
+        actual_length = round(max(island["w"], island["d"]))
+        if abs(share / pref.island_length_share - 1) <= .15:
+            report["applied"].append(f"벽면 장에 대한 아일랜드 길이 비율 반영 · {actual_length:,} mm")
+        else:
+            report["changed"].append(f"설치·통로에 맞춰 아일랜드 길이를 {actual_length:,} mm로 조정했어요")
+    if pref.island_aspect_ratio is not None and abs(aspect / pref.island_aspect_ratio - 1) <= .2:
+        report["applied"].append("아일랜드의 길이와 폭 비율 반영")
+    for label, observed, measured in (
+        ("위치", pref.island_position, actual.get("position")),
+        ("방향", pref.island_alignment, actual.get("alignment")),
+    ):
+        if observed == "unknown" or not measured:
+            continue
+        if observed == measured:
+            report["applied"].append(f"아일랜드 {label} · {labels[measured]}")
+        else:
+            report["changed"].append(f"공간에 맞춰 아일랜드 {label} 조정 · {labels[measured]}")
+    if ref.detailPreferences.end_panel == "waterfall" and island.get("shape") == "waterfall":
+        report["applied"].append("상판에서 측면까지 이어지는 마감")
+    return report
 
 
 def match(ref: ReferenceAnalysis, cands: list[dict]) -> tuple[dict | None, float]:

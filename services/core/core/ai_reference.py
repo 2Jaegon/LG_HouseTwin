@@ -10,6 +10,7 @@
 from __future__ import annotations
 
 import base64
+import json
 import logging
 import os
 
@@ -18,12 +19,15 @@ from recommender.style_ref import ReferenceAnalysis, validate
 from .ai_style import CHAT_PROVIDERS, GEMINI_MODEL, chat_client, chat_extra, gemini_keys
 
 log = logging.getLogger(__name__)
-PROMPT_VERSION = "ref-v1"
+PROMPT_VERSION = "ref-v2"
 SYSTEM = """주방 인테리어 사진 한 장을 보고 구조적 특징을 스키마에 맞춰 적는다. 한국어로 짧게.
 - 보이는 것만 적는다. 안 보이거나 확실하지 않으면 null / unknown으로 두고 unknownFields에 이름을 넣는다.
+- 고객 문장이 함께 있으면 사진에서 찾을 특징의 우선순위에만 쓴다. 문장에 있더라도 사진에서 보이지 않는 특징은 적지 않는다.
 - 레이아웃은 사진에 보이는 벽 구성으로 고른다. 하나로 정할 수 없으면 alternatives에 가설을 넣고 confidence를 낮춘다.
+- 아일랜드 끝과 기준 장이 보일 때만 layoutPreferences의 island_aspect_ratio (긴 면/짧은 면, 1~8), island_length_share (아일랜드 긴 면/주요 장 줄 길이, 0.15~0.95), island_position (주요 장 줄 기준 center/offset_start/offset_end), island_alignment (parallel/perpendicular)을 추정한다. 원근이 심하거나 방향이 불명확하면 unknown/null로 둔다. 픽셀·실측값으로 환산하지 않는다.
+- 장 앞선이 이어지는지 wallFill.continuous_front에, 상판과 코너가 이어지는지 counter.continuous와 counter.corner_joined에 기록한다.
 - 치수, 제품 모델명, 급배수 위치, 설치 규격은 적지 않는다 (스키마에도 없다).
-- 색은 사진에서 본 대표색을 #rrggbb로. 재질 종류(wood/matte/gloss/mirror/glass/stone)는 보이는 대로.
+- 색은 사진에서 본 대표색을 #rrggbb로. 아일랜드 도어(island), 상판(island_counter), 측판(island_side), 벽면 장 측판(side), 일반 상판(counter), 벽(wall), 바닥(floor), 벽 타일(backsplash)을 나눠 기록한다. 부위별 재질 종류도 보이는 대로 쓴다. 상판 재질이 측판을 따라 바닥까지 이어지면 detailPreferences.end_panel=waterfall로 적는다.
 - referenceId는 주어진 값을, title은 특징을 한 줄로."""
 
 
@@ -82,7 +86,7 @@ def _gemini_response_format() -> dict:
     return {"type": "json_schema", "json_schema": {"name": "PhotoReference", "schema": schema}}
 
 
-def analyze(data: bytes, mime: str, ref_id: str, client=None) -> ReferenceAnalysis:
+def analyze(data: bytes, mime: str, ref_id: str, client=None, *, request: str | None = None) -> ReferenceAnalysis:
     p = "claude" if client is not None else provider()
     if p is None:
         raise RefAIUnavailable("사진 분석 모델이 설정되지 않았어요 (서버 .env에 API 키 필요). 기본 레퍼런스는 그대로 쓸 수 있어요")
@@ -90,6 +94,8 @@ def analyze(data: bytes, mime: str, ref_id: str, client=None) -> ReferenceAnalys
     model = st["model"] or "claude-opus-5-5"
     b64 = base64.b64encode(data).decode()
     user = f"referenceId: {ref_id}"
+    if request:
+        user += "\n고객 요청(사진에서 볼 특징의 우선순위): " + json.dumps(request[:1000], ensure_ascii=False)
     try:
         if p in CHAT_PROVIDERS:
             oc = chat_client(p, timeout=float(os.getenv("REF_AI_TIMEOUT_S", 60)), max_retries=1)

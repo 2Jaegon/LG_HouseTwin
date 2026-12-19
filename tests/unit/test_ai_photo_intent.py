@@ -31,6 +31,8 @@ def test_no_key_uses_explicit_object_intent_and_photo_scope(reader, prompt):
     ("식세기 두 대는 빼고 냉장고는 유지", {"remove": ["식세기 두 대"], "keep": ["냉장고"], "mode": None}),
     ("사진 같은 분위기로 하고 배치도 바꿔 줘", {"remove": [], "keep": [], "mode": "layout"}),
     ("사진처럼 배치해도 색만, 배치는 그대로", {"remove": [], "keep": [], "mode": "finish"}),
+    ("이 사진 느낌으로 하되 배치는 그대로 두고 싶어요.", {"remove": [], "keep": [], "mode": "finish"}),
+    ("분위기만 말고 이 사진의 배치까지 참고해 줘.", {"remove": [], "keep": [], "mode": "layout"}),
 ])
 def test_rules_do_not_imply_changes(reader, prompt, expected):
     assert reader.read_photo_intent(prompt) == expected

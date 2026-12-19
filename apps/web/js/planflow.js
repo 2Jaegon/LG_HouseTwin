@@ -100,7 +100,9 @@ export function applyHouseholdContext(fs,context) {
 }
 export const locationReady = fs => fs.scope === "kitchen"||fs.areaFirst&&fs.scope==='space' ? !!fs.zone?.zone_id : fs.scope === "wall" && !!fs.wall_id && !!fs.wall_range_mm;
 /** 하우니와 설계하기: '설계 안에서 이동 허용'한 이미 놓은 가전 (designdraft.js). 배치안은 새로 살 가전 + 이 가전으로 만든다 */
-export const reuseIds = fs => Object.entries(fs.existing || {}).filter(([, e]) => e?.mode === "move").map(([id]) => id);
+export const reuseIds = fs => Object.entries(fs.existing || {})
+  .filter(([id, entry]) => entry?.mode === "move" && !fs.photoDesign?.keepIds?.includes(id))
+  .map(([id]) => id);
 export function photoSkus(fs, changes = fs.photoDesign?.objectChanges) {
   const removals = [...(changes?.remove_skus || [])];
   return fs.skus.filter(sku => {
@@ -156,7 +158,10 @@ export function planRequest(fs) {
     if (review) {
       req.furniture_review = true;
       req.dining_mode = 'none';
-      const keepObjects = Object.entries(fs.existing || {}).filter(([, entry]) => entry.mode === 'keep').map(([id]) => id);
+      const keepObjects = [...new Set([
+        ...Object.entries(fs.existing || {}).filter(([, entry]) => entry.mode === 'keep').map(([id]) => id),
+        ...(fs.photoDesign?.keepIds || []),
+      ])];
       if (keepObjects.length) req.keep_objects = keepObjects;
     } else {
       req.island_seating = fs.island_seating;
@@ -167,7 +172,7 @@ export function planRequest(fs) {
   }
   if (fs.scope !== "space") { req.display_tall=fs.display_tall;req.hood_style=fs.hood_style; }
   if (fs.scope === "kitchen" && fs.walls) req.walls = [...fs.walls];
-  if (fs.scope === "kitchen" && fs.clear?.length) req.clear = [...fs.clear];
+  if (fs.scope === "kitchen" && fs.clear?.length) req.clear = fs.clear.filter(id => !fs.photoDesign?.keepIds?.includes(id));
   if (fs.photoDesign && fs.photoDesign.preview !== 'finishes' && fs.scope === "kitchen") {
     req.photo_mode = fs.photoDesign.mode;
     req.reference_analysis = fs.photoDesign.reference;

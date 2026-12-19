@@ -621,7 +621,8 @@ export async function customer(pid) {
   let hideProbe = () => {}, probeWifi = () => {}; // 와이파이 커서 탐침 (아래에서 채운다)
   let reviewFurnitureHidden = [];
   let runEd = null, realState = null; // 배치·벽 편집 세션 상태 (포인터 핸들러 TDZ 방지)
-  let botPhoto = null, waitingPhoto = null, photoEpoch = 0;
+  let botPhoto = null, botPhotoOriginal = null, waitingPhoto = null, photoEpoch = 0, photoLoad = 0;
+  const renderPhotoReferences = new WeakMap();  // Only a live photo design retains its original file.
   let ghost = () => {}, follow = () => {}; // 카탈로그 미리보기 고스트 (아래에서 채운다)
   let routerHint = false; // 공유기 놓기 안내를 3D 위 알약에 띄웠는지
   let armedRouter = false, band = "5", wallMatPick = false, wifiSpots = [], probeAt = null, probeRaf = 0; // 와이파이 도구 상태
@@ -5695,9 +5696,31 @@ export async function customer(pid) {
     selPl = keepSel; draw();
     return shot;
   };
+  const activePhotoRender = () => {
+    if (!realState || project.scene_state === realState || !runEd?.photoPreviewActive?.()) return null;
+    const reference = renderPhotoReferences.get(runEd.photoPreviewSource?.());
+    return reference?.editor === runEd ? reference : null;
+  };
+  const photoRenderInput = async (shot, reference) => {
+    if (!reference) return shot;
+    const scene = project.scene_state;
+    const skus = new Map(scene.placements.map(p => [p.placement_id, p.sku]));
+    const objects = (shot.objects || []).map(item => {
+      const sku = skus.get(item.ref);
+      return sku && /^(decor:)?[A-Za-z0-9_.-]{2,40}$/.test(sku) ? { ...item, sku } : item;
+    });
+    const reference_image = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(new Error("원본 참고 사진을 읽지 못했어요. 사진을 다시 첨부해 주세요."));
+      reader.readAsDataURL(reference.original);
+    });
+    if (project.scene_state !== scene || activePhotoRender() !== reference) return null;
+    return { ...shot, objects, reference_image };
+  };
   document.getElementById("render").onclick = guard(async (e) => {
-    const b = e.currentTarget;
-    if (walking) { // 걸어 보는 중: 들르는 곳마다 실사로 바뀌는 둘러보기를 켜고 끈다
+    const b = e.currentTarget, reference = activePhotoRender();
+    if (walking && !reference) { // 사진 설계가 아니면 둘러보기 실사를 켜고 끈다
       setPhotoOn(!photoOn);
       if (photoOn && !viewer.walkInfo().gliding) { // 들르는 곳이 아니면 가장 가까운 곳으로 가서 보여 준다
         const here = herePos();
@@ -5707,15 +5730,20 @@ export async function customer(pid) {
       }
       return;
     }
-    const shot = takeShot();
+    const scene = project.scene_state, shot = takeShot();
     const label = b.querySelector("span");
     b.disabled = true; b.classList.add("busy"); label.textContent = "만드는 중";
     const waitEl = document.getElementById("renderWait"); // 잠깐 뜨는 알림 대신 끝날 때까지 화면에 남긴다
     waitEl.hidden = false;
     try {
-      const r = await post(`/api/projects/${pid}/photoreal`, shot);
-      showShot(apiUrl(r.url), r.model === "blender" ? "지금 집과 놓은 제품을 치수 그대로 빛을 계산해 그린 이미지예요."
-        : "AI가 만든 참고 이미지예요. LG 제품은 실제 제품 사진을 보고 그렸고 치수·색은 그대로예요.");
+      const body = await photoRenderInput(shot, reference);
+      if (!body) return;
+      const r = await post(`/api/projects/${pid}/photoreal`, body);
+      if (reference && (activePhotoRender() !== reference || project.scene_state !== scene)) return;
+      const caption = r.note || (reference ? "첨부 사진의 재질을 참고해 현재 3D 배치를 실사풍으로 보여 드려요."
+        : r.model === "blender" ? "지금 집과 놓은 제품을 치수 그대로 빛을 계산해 그린 이미지예요."
+          : "AI가 만든 참고 이미지예요. LG 제품은 실제 제품 사진을 보고 그렸고 치수·색은 그대로예요.");
+      showShot(apiUrl(r.url), caption);
     } catch (err) {
       if (err.status !== 503 && err.status !== 429) throw err;
       toast(err.message, true);
@@ -5928,8 +5956,10 @@ export async function customer(pid) {
   // 사진 한 장으로 꾸미기: 긴 변 1024px JPEG로 줄여서 보낸다 (서버는 AI에 한 번 보내고 버린다)
   const PHOTO_MAX = 1024, PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"];
   const photoPrev = document.getElementById("botPhotoPrev"), photoIn = document.getElementById("botPhoto");
-  const setPhoto = (url) => {
+  const setPhoto = (url, original = null) => {
+    photoLoad++;
     botPhoto = url;
+    botPhotoOriginal = original;
     waitingPhoto = null;
     photoEpoch++;
     delete botForm.dataset.hdPhoto;
@@ -5952,7 +5982,16 @@ export async function customer(pid) {
   };
   const takePhoto = async (file) => {
     if (!file) return;
-    try { setPhoto(await shrinkPhoto(file)); botIn.focus(); } catch (err) { toast(err.message || "사진을 못 읽었어요", true); }
+    const loading = ++photoLoad;
+    photoEpoch++;
+    try {
+      const url = await shrinkPhoto(file);
+      if (loading !== photoLoad) return;
+      setPhoto(url, file);
+      botIn.focus();
+    } catch (err) {
+      if (loading === photoLoad) toast(err.message || "사진을 못 읽었어요", true);
+    }
   };
   photoIn.onchange = () => { takePhoto(photoIn.files[0]); photoIn.value = ""; };
   botIn.addEventListener("paste", (e) => { const f = [...(e.clipboardData?.files || [])].find((x) => x.type.startsWith("image/")); if (f) { e.preventDefault(); takePhoto(f); } });
@@ -6106,7 +6145,10 @@ export async function customer(pid) {
     // 하우니와 설계하기 중이면 지금 초안을 같이 보낸다. 답이 늦게 오면 그 사이 왼쪽에서 바꾼 것은 덮지 않는다 (sentRev)
     const ed = runEd?.hauni?.() ? runEd : null, sentRev = ed ? ed.draftRev() : 0,sentRegion=ed?.regionToken?.();
     const draft = ed?.designSummary?.(), areaPhoto = !!(image && draft?.area_first);
-    const sentPhoto = areaPhoto ? {epoch:photoEpoch, context:ed.photoContext()} : null;
+    const sentPhoto = areaPhoto ? {
+      epoch: photoEpoch, context: ed.photoContext(),
+      original: ed.photoPreviewSource && image === botPhoto ? botPhotoOriginal : null,
+    } : null;
     const photoCurrent = () => runEd === ed && sentPhoto?.epoch === photoEpoch && ed.photoContext() === sentPhoto.context;
     let awaitingPhotoChoice = false;
     if (areaPhoto && draft.zone_id) {
@@ -6171,11 +6213,24 @@ export async function customer(pid) {
         }
         const preview = ed.previewPhoto(d);
         if (!preview) { offerPhotoRetry('현재 설계 조건을 확인한 후 사진으로 다시 미리 봐 주세요.'); return; }
+        const previewSource = ed.photoPreviewSource?.();
+        if (previewSource && sentPhoto.original) {
+          renderPhotoReferences.set(previewSource, { editor: ed, original: sentPhoto.original });
+        }
         const message = d.mode === 'layout' && preview === 'finishes' && !d.object_changes?.remove_labels?.length ? '현재 가전 위치를 유지한 채 사진 마감을 미리 보여 드려요. 배치까지 보려면 가전을 담거나 기존 가전의 이동을 허용해 주세요.' : d.message;
-        wait.innerHTML = `<p><strong>적용할 공간 · ${esc(d.zone_name)}</strong></p><p>${esc(message)}</p><button type="button" class="ghost small" data-hd-photo-preview>미리보기 보기</button>`;
+        const canRenderPhoto = previewSource && sentPhoto.original;
+        wait.innerHTML = `<p><strong>적용할 공간 · ${esc(d.zone_name)}</strong></p><p>${esc(message)}</p><div class="chips"><button type="button" class="ghost small" data-hd-photo-preview>미리보기 보기</button>${canRenderPhoto ? '<button type="button" class="ghost small" data-hd-photo-render>실사 미리보기</button>' : ''}</div>`;
         wait.querySelector('[data-hd-photo-preview]').onclick = () => {
           if (runEd === ed && ed.regionToken() === sentRegion) setHauniView('mine');
           else toast('현재 영역에서 사진 요청을 다시 보내 주세요');
+        };
+        if (canRenderPhoto) wait.querySelector('[data-hd-photo-render]').onclick = () => {
+          const renderButton = document.getElementById('render');
+          if (activePhotoRender() !== renderPhotoReferences.get(previewSource)) {
+            toast('이 사진의 3D 미리보기를 먼저 열어 주세요');
+            return;
+          }
+          if (renderButton && !renderButton.disabled) renderButton.click();
         };
         setPhoto(null);
       } else if (d.type === "design_draft" || d.type === "design_mode") {

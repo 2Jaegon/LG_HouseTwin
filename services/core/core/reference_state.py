@@ -118,6 +118,25 @@ def clear_reference_floor(assembly: dict, zone_id: str) -> None:
         combined["parts"] = [part for part in combined.get("parts", []) if part.get("kind") != "reference_floor"]
 
 
+def tint_reference_backsplash(assembly: dict, zone_id: str, color: str) -> bool:
+    """Recolor the backsplash that is already drawn in the selected zone."""
+    combined = assembly.get("reference_design")
+    if not combined:
+        return False
+    designs = assembly.get("reference_designs") or {}
+    changed = False
+    for design in (designs.values() if designs else [combined]):
+        if design.get("zone_id") != zone_id:
+            continue
+        for part in design.get("parts", []):
+            if part.get("kind") == "reference_backsplash":
+                part["color"] = color
+                changed = True
+    if changed and designs:
+        combined["parts"] = deepcopy([part for key in sorted(designs) for part in designs[key].get("parts", [])])
+    return changed
+
+
 def replace_reference_state(assembly:dict,spec:dict,new_design:dict|None=None,reference:dict|None=None)->dict:
     """assembly를 제자리 갱신하고 반환한다. caller의 recipe/부재와는 mutable 참조를 공유하지 않는다.
 

@@ -167,12 +167,14 @@ def resolve_photo_targets(service, room, project, zone, skus, intent, turn_bindi
         decisions = {**claims["decisions"], claims["item"]: claims["choices"][confirmation["target_id"]]}
 
     keep_labels, removed, missing, unavailable, keep_keys = [], {}, [], [], set()
-    keep_generic = False
+    keep_groups = set()
+    appliance_types = {p.category for p in products.values()}
     for term in intent["keep"]:
         if _KEEP_OTHERS.search(term) or normalize_query(term) in {
                     "기존가구", "모든가구", "전체가구", "가구", "기존가전", "모든가전", "전체가전", "가전"}:
-            keep_labels.append("기존 가전" if "가전" in term else "기존 가구")
-            keep_generic = True
+            appliance = "가전" in term
+            keep_labels.append("기존 가전" if appliance else "기존 가구")
+            keep_groups.add(appliance)
         else:
             matching = _matches(term, targets, products)
             keep_keys.update(t.key for t in matching)
@@ -232,10 +234,12 @@ def resolve_photo_targets(service, room, project, zone, skus, intent, turn_bindi
     changes = {"remove_ids": [t.key for t in removed.values() if t.source != "draft"],
                "remove_skus": [t.sku for t in removed.values() if t.source == "draft"],
                "keep_labels": keep_labels, "remove_labels": removed_labels}
+    spatial = [t for t in targets if t.source != "draft"]
+    kept_ids = [t.key for t in spatial if t.key not in removed and (
+        t.key in keep_keys or bool(t.sku or t.category in appliance_types) in keep_groups)]
     return {"status": "resolved", "intent": intent, "changes": changes, "missing": _unique(missing),
-            "unavailable": _unique(unavailable), "preserve_scene": keep_generic or
-            bool(keep_keys & {t.key for t in targets if t.source != "draft"}),
-            "has_scene": any(t.source != "draft" for t in targets)}
+            "unavailable": _unique(unavailable), "preserve_scene": bool(kept_ids),
+            "has_scene": bool(spatial), "kept_ids": kept_ids}
 
 
 def _clear_photo_assembly_slots(state, removed):

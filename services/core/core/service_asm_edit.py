@@ -709,10 +709,8 @@ class AsmEditMixin:
                     cfg = self._cab_cfg(cur)
                 except Exception as e:
                     raise self._invalid(str(e)) from None
-                for k in ("run", "asm", "top_fill_mm", "ceiling_finish", "preset", "over", "dims_by"):
-                    if k in x["cab"]:
-                        cfg[k] = x["cab"][k]
-                x["cab"] = cfg
+                # Apply only the validated finish. Keep generated parts and their exact geometry.
+                x["cab"]["finish"] = cfg["finish"]
                 n += 1
         return n
 

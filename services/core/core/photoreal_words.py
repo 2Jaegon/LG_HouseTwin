@@ -75,6 +75,8 @@ def sun_words(sun: dict | None, camera: dict | None, time: str | None, facing: s
 
 def rest_words(on: int | str | None) -> str:
     """무엇 위에 있는지. on = 그 아래 물건 번호, 'wall'(벽에 건 것), 'below'(화면 밖 가구 위), None(바닥)"""
+    if on == "view":
+        return "Keep its exact support and mounting as seen in image 1."
     if on == "wall":
         return "It hangs on the wall."
     if on == "below":
