@@ -80,7 +80,7 @@ def test_empty_home_can_share(home):
 def test_role_sees_only_its_items_and_no_share_token(fridge):
     svc, pid, _ = fridge
     svc.set_handover_profile(pid, {"journey": "move_existing", "contact": {"name": "김고객", "phone": "010-1234-5678", "address": "서울"}})
-    inst, des = link(svc, pid, "installer"), link(svc, pid, "designer")  # 연락처는 설치기사에게만 처음부터 보인다
+    inst, des = link(svc, pid, "installer"), link(svc, pid, "designer")  # 연락처는 시공·설치에게만 처음부터 보인다
     v = view(svc, inst["token"])
     assert v["items"] and all(i["role"] == "installer" for i in v["items"])
     dumped = json.dumps(v, ensure_ascii=False)
@@ -214,7 +214,7 @@ def test_install_check_shows_who_confirmed(fridge):
     svc.answer_handover(tok, item["id"], "ok", None, None)
     it = svc.install_check(pid)["items"][0]
     assert it["feasibility"] == before
-    assert it["handover"] == [{"role": "installer", "role_name": "설치기사", "check_type": item["check_type"], "kind": "check",
+    assert it["handover"] == [{"role": "installer", "role_name": "시공·설치", "check_type": item["check_type"], "kind": "check",
                                "label": item["label"], "status": "ok", "state": "ok", "n": 1}]
 
 
@@ -292,3 +292,102 @@ def test_deleting_home_drops_links(fridge):
     p = svc.get_project(pid)
     svc.delete_project(pid, None, share_token=p["share_token"])
     assert svc.db.get("handover_link", tok) is None and svc.db.get("handover", pid) is None
+
+
+# ---------- 계정으로 보내기: 받는 사람 코드와 받은 집 ----------
+def pro(svc, role="designer", email="d@example.com", name="김설계"):
+    extra = {"phone": "010-1", "center": "강남", "employee_no": "7"} if role == "technician" else {}
+    return svc.accounts.signup(email, "pw-123456", name, role, **extra)[1]
+
+
+def inbox(svc, u):
+    return svc.my_handovers(u)
+
+
+def test_designer_account_has_no_home_rights(home):
+    from core.accounts import is_approved_tech
+    svc, _ = home
+    u = pro(svc)
+    assert u["role"] == "designer" and u["status"] == "active" and not is_approved_tech(u)
+
+
+def test_code_is_stable_and_only_for_designer_and_technician(home):
+    svc, _ = home
+    u, t = pro(svc), pro(svc, "technician", "t@example.com", "박시공")
+    code = inbox(svc, u)["code"]
+    assert len(code) == 6 and inbox(svc, u)["code"] == code and inbox(svc, t)["code"] != code  # 승인 전 기사도 받는다
+    cust = svc.accounts.signup("c@example.com", "pw-123456", "고객", "customer")[1]
+    with pytest.raises(Forbidden):
+        inbox(svc, cust)
+    assert "ho_code" not in svc.accounts.user_for_token(svc.accounts.login("d@example.com", "pw-123456")[0])
+
+
+def test_send_by_code_lands_in_inbox(fridge):
+    svc, pid, _ = fridge
+    u = pro(svc)
+    code = inbox(svc, u)["code"]
+    lk = link(svc, pid, "designer", code=f" {code[:3].lower()}-{code[3:]} ")  # 띄어 쓰거나 소문자로 적어도 된다
+    assert lk["to"] == "김설계"
+    it, = inbox(svc, u)["items"]
+    assert it["url_hash"] == lk["url_hash"] and it["role_name"] == "설계" and it["n"] == 1
+    assert it["counts"]["open"] == sum(i["role"] == "designer" for i in svc.handover_view(pid)["items"])
+    assert next(r for r in svc.handover_view(pid)["roles"] if r["role"] == "designer")["link"]["to"] == "김설계"
+
+
+def test_inbox_follows_new_version_and_recheck(fridge):
+    svc, pid, plid = fridge
+    u = pro(svc, "technician", "t@example.com", "박시공")
+    tok = link(svc, pid, "installer", code=inbox(svc, u)["code"])["token"]
+    svc.answer_handover(tok, mine(view(svc, tok), "measure")["id"], "ok")
+    svc.move_placement(pid, plid, center_xz=(2.6, 1.0), snap=False)
+    svc.freeze_handover(pid)
+    it, = inbox(svc, u)["items"]
+    assert it["n"] == 2 and it["counts"]["recheck"] == 1
+
+
+def test_code_must_match_role_and_exist(home):
+    svc, pid = home
+    u = pro(svc)
+    code = inbox(svc, u)["code"]
+    with pytest.raises(Invalid, match="설계 계정"):
+        link(svc, pid, "installer", code=code)
+    with pytest.raises(Invalid, match="코드"):
+        link(svc, pid, "designer", code="ZZZZZZ")
+    assert not svc.handover_view(pid)["version"], "틀린 코드로는 기준본도 안 만든다"
+
+
+def test_existing_link_can_be_sent_once(home):
+    svc, pid = home
+    a, b = pro(svc), pro(svc, email="e@example.com", name="이설계")
+    first = link(svc, pid, "designer")
+    assert first["to"] is None
+    assert link(svc, pid, "designer", code=inbox(svc, a)["code"])["token"] == first["token"]
+    with pytest.raises(Invalid, match="먼저 끊"):
+        link(svc, pid, "designer", code=inbox(svc, b)["code"])
+    assert inbox(svc, b)["items"] == []
+
+
+def test_cut_or_deleted_home_leaves_inbox(home):
+    svc, pid = home
+    u = pro(svc)
+    code = inbox(svc, u)["code"]
+    svc.revoke_handover_link(pid, link(svc, pid, "designer", code=code)["lid"])
+    assert inbox(svc, u)["items"] == []
+    link(svc, pid, "designer", code=code)
+    svc.delete_project(pid, None, svc.get_project(pid)["share_token"])
+    assert inbox(svc, u)["items"] == [] and svc.db.list("handover_inbox") == []
+
+
+def test_rev_changes_on_answer_apply_and_freeze(fridge):
+    svc, pid, plid = fridge
+    tok = link(svc, pid, "installer")["token"]
+    seen = [svc.handover_rev(pid)]
+    assert view(svc, tok)["rev"] == svc.handover_view(pid)["rev"] == svc.handover_rev_for_token(tok) == seen[0]
+    m = mine(view(svc, tok), "measure")
+    svc.answer_handover(tok, m["id"], "ok", {"w_mm": 940})
+    seen.append(svc.handover_rev(pid))
+    svc.apply_handover_measure(pid, svc.handover_view(pid)["items"] and next(a["aid"] for i in svc.handover_view(pid)["items"] for a in i["answers"]))
+    seen.append(svc.handover_rev(pid))
+    svc.freeze_handover(pid)
+    seen.append(svc.handover_rev(pid))
+    assert len(set(seen)) == 4

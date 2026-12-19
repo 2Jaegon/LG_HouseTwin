@@ -21,6 +21,7 @@ from .handover import JOURNEYS, ROLES, changes, item_state, items_for, snapshot
 _LOCKS: dict[str, threading.RLock] = defaultdict(threading.RLock)
 
 CONTACT_DEFAULT = {"installer"}
+ACCOUNT = {"designer": "designer", "technician": "installer"}  # 계정 종류 → 받는 역할
 # 역할 화면에 보여 줄 집 정보 칸 (연락처는 링크마다 고객이 켠 때만 따로)
 PROFILE_SHARE = ("journey", "move_date", "work_from", "work_to", "access", "cabinet", "drain_h_mm")
 ELEVATORS = ("passenger", "freight", "ladder", "stairs")
@@ -149,6 +150,11 @@ class HandoverMixin:
         return out
 
     @staticmethod
+    def _ho_rev(h: dict) -> str:
+        """열어 둔 화면이 '바뀐 게 있나'만 가볍게 묻는 값 (handover_view는 집 전체를 다시 계산해 무겁다)"""
+        return f"{len(h['versions'])}.{len(h['answers'])}.{sum(bool(a.get('applied_at')) for a in h['answers'])}"
+
+    @staticmethod
     def _ho_lock(pid: str) -> threading.RLock:
         return _LOCKS[pid]
 
@@ -197,15 +203,23 @@ class HandoverMixin:
             self._ho_save(pid, h)
             return {"n": n, "at": at}
 
-    def create_handover_link(self, pid: str, role: str, with_contact: bool | None = None) -> dict:
+    def create_handover_link(self, pid: str, role: str, with_contact: bool | None = None, code: str | None = None) -> dict:
+        """역할 링크 만들기. code(받는 사람 코드)가 있으면 그 계정의 '받은 집'에도 넣는다. 이미 있는 링크면 그 링크를 쓴다."""
         from .service import now
 
         if role not in ROLES:
             raise _bad("모르는 역할이에요")
+        to = self._ho_receiver(role, code) if code is not None else None
         self.get_project(pid)
         with self._ho_lock(pid):
-            live = next((x for x in self._ho(pid)["links"] if x["role"] == role and not x.get("revoked_at")), None)
+            h = self._ho(pid)
+            live = next((x for x in h["links"] if x["role"] == role and not x.get("revoked_at")), None)
             if live:
+                if to and live.get("to_uid") not in (None, to["user_id"]):
+                    raise _bad(f"이미 {live['to_name']}님에게 보냈어요. 다른 사람에게 보내려면 먼저 끊어 주세요")
+                if to:
+                    self._ho_send(pid, live, to)
+                    self._ho_save(pid, h)
                 return self._link_out(live)
             self.freeze_handover(pid)
             h = self._ho(pid)
@@ -214,13 +228,27 @@ class HandoverMixin:
                   "created_at": now(), "revoked_at": None}
             h["links"].append(lk)
             self.db.put("handover_link", lk["token"], {"pid": pid, "lid": lk["lid"]}, parent=pid)
+            if to:
+                self._ho_send(pid, lk, to)
             self._ho_save(pid, h)
             return self._link_out(lk)
+
+    def _ho_receiver(self, role: str, code: str) -> dict:
+        u = self.accounts.find_by_code(code)
+        if u is None:
+            raise _bad("없는 코드예요. 받는 사람의 '받은 집' 화면에 있는 코드를 넣어 주세요")
+        if ACCOUNT.get(u["role"]) != role:
+            raise _bad(f"이 코드는 {ROLES[ACCOUNT[u['role']]]} 계정 코드예요")
+        return u
+
+    def _ho_send(self, pid: str, lk: dict, to: dict) -> None:
+        lk.update(to_uid=to["user_id"], to_name=to["name"])
+        self.db.put("handover_inbox", lk["token"], {"pid": pid, "token": lk["token"]}, parent=to["user_id"])
 
     @staticmethod
     def _link_out(lk: dict) -> dict:
         return {"lid": lk["lid"], "role": lk["role"], "token": lk["token"], "url_hash": f"#/s/{lk['token']}",
-                "with_contact": lk["with_contact"], "created_at": lk["created_at"]}
+                "with_contact": lk["with_contact"], "created_at": lk["created_at"], "to": lk.get("to_name")}
 
     def revoke_handover_link(self, pid: str, lid: str) -> None:
         from .service import NotFound, now
@@ -232,6 +260,11 @@ class HandoverMixin:
                 raise NotFound(f"링크 없음: {lid}")
             lk["revoked_at"] = lk.get("revoked_at") or now()
             self._ho_save(pid, h)
+            self.db.delete("handover_inbox", lk["token"])
+
+    def handover_rev(self, pid: str) -> str:
+        self.get_project(pid)
+        return self._ho_rev(self._ho(pid))
 
     def handover_view(self, pid: str) -> dict:
         """고객 보기: 역할·링크·마지막 기준본·지금 바뀐 것·항목별 확인. 링크 토큰이 들어 있어 문지기를 거친 사람에게만."""
@@ -264,7 +297,7 @@ class HandoverMixin:
             lk = next((x for x in h["links"] if x["role"] == role and not x.get("revoked_at")), None)
             roles.append({"role": role, "name": ROLES[role], "suggested": role in order,
                           "link": self._link_out(lk) if lk else None, "counts": counts})
-        return {"journey": journey, "profile": h["profile"], "roles": roles,
+        return {"rev": self._ho_rev(h), "journey": journey, "profile": h["profile"], "roles": roles,
                 "version": {"n": last["n"], "at": last["at"]} if last else None, "drift": drift, "items": items,
                 "products": [{"placement_id": x["placement_id"], "name": x["name"]} for x in (last or {}).get("products", [])]}
 
@@ -311,9 +344,33 @@ class HandoverMixin:
     def _ho_drop(self, pid: str) -> None:
         for lk in self._ho(pid)["links"]:
             self.db.delete("handover_link", lk["token"])
+            self.db.delete("handover_inbox", lk["token"])
         self.db.delete("handover", pid)
 
+    # ---- 설계·시공 계정 ----
+    def my_handovers(self, user: dict) -> dict:
+        """받은 집 목록과 내 코드. 집을 여는 건 역할 링크 그대로라, 계정에 집 권한이 생기지 않는다."""
+        from .accounts import Forbidden
+
+        if user["role"] not in ACCOUNT:
+            raise Forbidden("설계·기사 계정에서만 볼 수 있어요")
+        items = []
+        for x in self.db.list("handover_inbox", parent=user["user_id"]):
+            pid, h, lk = self._ho_link(x["token"])
+            last, latest = self._ho_last(pid, h), self._ho_latest(h)
+            counts = {s: 0 for s in ("open", "ok", "issue", "recheck")}
+            for it in last["items"]:
+                if it["role"] == lk["role"]:
+                    counts[item_state(latest.get(it["id"]), it)] += 1
+            items.append({"url_hash": f"#/s/{lk['token']}", "project_name": self.get_project(pid).get("name") or "우리 집",
+                          "role_name": ROLES[lk["role"]], "n": last["n"], "at": last["at"], "counts": counts})
+        items.sort(key=lambda i: i["at"], reverse=True)
+        return {"code": self.accounts.handover_code(user["user_id"]), "items": items}
+
     # ---- 역할 링크 ----
+    def handover_rev_for_token(self, token: str) -> str:
+        return self._ho_rev(self._ho_link(token)[1])
+
     def handover_for_token(self, token: str) -> dict:
         pid, h, lk = self._ho_link(token)
         role = lk["role"]
@@ -327,7 +384,7 @@ class HandoverMixin:
                               "answer": {k: a.get(k) for k in ("status", "values", "note", "n", "at")} if a else None})
         prof = {k: h["profile"].get(k) for k in PROFILE_SHARE}
         p = self.get_project(pid)
-        return {"project_name": p.get("name") or "우리 집", "role": role, "role_name": ROLES[role],
+        return {"rev": self._ho_rev(h), "project_name": p.get("name") or "우리 집", "role": role, "role_name": ROLES[role],
                 "version": {"n": last["n"], "at": last["at"]}, "changes": h["versions"][-1]["changes"],
                 "room": last["room"], "zones": last["zones"],
                 "products": [{k: x[k] for k in ("placement_id", "sku", "name", "center_cm", "yaw_deg", "size_m",
