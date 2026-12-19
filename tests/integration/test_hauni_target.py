@@ -105,3 +105,64 @@ async def test_mcp_room_and_placements_show_the_same_hash(svc, pid):
         pls = _data(await c.call_tool("list_placements", {"project_id": pid}))
     assert next(o for o in room["objects"] if o["object_id"] == "o2")["hash"] == _hash(svc, pid, "object", "o2")
     assert next(x for x in pls if x["placement_id"] == a)["hash"] == _hash(svc, pid, "placement", a)
+
+
+def _cab_set(svc, pid):
+    """붙이기로 만든 장 세트: 서랍장 + 오른쪽 서랍장 + 왼쪽 위 상부장"""
+    a = svc.add_cabinet(pid, "drawer", center_xz=[2.0, 1.6], yaw_rad=0.0, snap=False)["placement"]["placement_id"]
+    svc.add_cabinet_beside(pid, a, "drawer", 1)
+    svc.add_cabinet_beside(pid, a, "wall", -1)
+    (g,) = svc.get_project(pid)["scene_state"]["groups"]
+    assert len(g["ids"]) == 3 and a in g["ids"]
+    return g
+
+
+def _at(svc, pid):
+    return {x["placement_id"]: x["center_xz"] for x in svc.get_project(pid)["scene_state"]["placements"]}
+
+
+def test_set_hash_moves_every_attached_cabinet_together(svc, pid):
+    g = _cab_set(svc, pid)
+    was = _at(svc, pid)
+    out = svc.assist(pid, f"#{_hash(svc, pid, 'group', g['group_id'])} 앞으로 10cm 옮겨 줘")
+    assert out["changed"] and out["undo"] and "맞춤장 3개" in out["message"]
+    now = _at(svc, pid)
+    for i in g["ids"]:  # yaw 0 → 앞은 +x
+        assert now[i] == pytest.approx([was[i][0] + 0.1, was[i][1]], abs=1e-6)
+    svc.assembly_undo(pid)
+    assert {i: _at(svc, pid)[i] for i in g["ids"]} == {i: was[i] for i in g["ids"]}
+
+
+def test_blocked_set_stops_together_and_says_how_far(svc, pid):
+    g = _cab_set(svc, pid)
+    was = _at(svc, pid)
+    out = svc.assist(pid, f"#{_hash(svc, pid, 'group', g['group_id'])} 앞으로 900cm 옮겨 줘")
+    now = _at(svc, pid)
+    moved = [now[i][0] - was[i][0] for i in g["ids"]]
+    assert max(moved) - min(moved) < 1e-6 and moved[0] < 9
+    assert "막혀서" in out["message"]
+
+
+def test_set_hash_removes_the_whole_set_and_undo_brings_the_set_back(svc, pid):
+    g, chair = _cab_set(svc, pid), _chair(svc, pid, (3.6, 2.6))
+    out = svc.assist(pid, f"#{_hash(svc, pid, 'group', g['group_id'])} 지워 줘")
+    assert out["changed"] and out["undo"]
+    assert not set(g["ids"]) & set(_at(svc, pid)) and chair in _at(svc, pid)
+    assert not svc.get_project(pid)["scene_state"]["groups"]
+    svc.assembly_undo(pid)
+    assert set(g["ids"]) <= set(_at(svc, pid))
+    assert svc.get_project(pid)["scene_state"]["groups"] == [g]
+
+
+def test_set_hash_does_not_turn_and_says_why(svc, pid):
+    g = _cab_set(svc, pid)
+    was = svc.get_project(pid)["scene_state"]["placements"]
+    out = svc.assist(pid, f"#{_hash(svc, pid, 'group', g['group_id'])} 돌려 줘")
+    assert not out["changed"] and "세트는 통째로 돌릴 수 없어요" in out["message"]
+    assert svc.get_project(pid)["scene_state"]["placements"] == was
+
+
+def test_one_cabinet_hash_still_edits_only_that_cabinet(svc, pid):
+    g = _cab_set(svc, pid)
+    out = svc.assist(pid, f"#{_hash(svc, pid, 'placement', g['ids'][1])} 지워 줘")
+    assert out["changed"] and set(g["ids"]) - set(_at(svc, pid)) == {g["ids"][1]}
