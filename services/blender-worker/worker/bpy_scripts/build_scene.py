@@ -405,7 +405,7 @@ def build(job):
                 "mirror": ("#e9eeee", .03, 1), "glass": ("#8c6a4a", .08, 0)}
             for part in parts:
                 color, rough, shine = looks[part["material"]]
-                more = {"Transmission Weight": .9} if part["material"] == "glass" else {}
+                more = {"Alpha": .35} if part["material"] == "glass" else {}  # 투과로 두면 속이 까맣게 잠긴다. 웹처럼 비쳐 보이게
                 mat = principled(f"{o['name']}_{part['material']}", lin(color), rough=rough, metal=shine, **more)
                 n, (pw, ph, pd) = part.get("ribs") or 1, part["size"]
                 for i in range(n):  # 세로 살은 살마다 상자 하나 (사이 홈은 폭의 1/5)
