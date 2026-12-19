@@ -22,6 +22,17 @@ export function guideState(ui, home, { scanOnly = false } = {}) {
   return { show, steps, next };
 }
 
+/** 영역이 하나도 없으면 도면 방 이름으로 채운다. 한 번 채운 집(ui.zoneFill)은 다 지워도 다시 채우지 않는다.
+ *  read = 서버 영역 읽기, fill = 채우기({zones}), onFill = 채웠다고 적기. 못 읽으면 던진다 ('영역 없음'과 다르다) */
+export async function zonesOrFill({ zones, ui, read, fill, onFill }) {
+  if (zones?.length) return zones;
+  const now = await read();
+  if (now.length || ui?.zoneFill) return now;
+  const made = (await fill().catch(() => null))?.zones || [];
+  if (made.length) onFill?.();
+  return made;
+}
+
 /** 카드 HTML. 다 끝나면 '다 했어요'로 닫는다 */
 export function guideHtml(g) {
   const all = !g.next;

@@ -44,10 +44,10 @@ import { loadFailInfo } from "./loadfail.js";
 import { floorplanBox, installRequestBox, installCheck } from "./pages.js";
 import { viewTurnDeg } from "./planmath.js";
 import { openPlanFit, resultSentence } from "./planfit.js";
-import { paintPlaces, pickAgain, placedText, roomGroups, spotText } from "./areas.js";
+import { ZONE_HEX, paintPlaces, pickAgain, placedText, roomGroups, spotText } from "./areas.js";
 import { homeMarks, openHomePanel, utilityOrderHtml, utilitySideHtml, wireUtilityOrder } from "./homeinfo.js";
 import { MADE } from "./sceneready.js";
-import { guideHtml, guideState } from "./setupguide.js";
+import { guideHtml, guideState, zonesOrFill } from "./setupguide.js";
 import { readLength, fmtMm, cardSpot } from "./measure.js";
 import { mountSiteMeasure, siteBody, wallSpot } from "./sitemeasure.js";
 import { GUIDE_KO, canBuy, flowStepHtml, hauniMeasureText, measureGoal, newTargets, newUtilityWarns, orderStepHtml, spreadTags, toldKey, utilityWarnHtml } from "./installflow.js";
@@ -921,6 +921,7 @@ export async function customer(pid) {
   let mode = "move", draft = [], dragging = null, version = -1, zoneSel = null, project, room, zones, pv;
   let dims = null; // 도면 치수 대조 (GET floorplan/compare), 평면도 치수줄
   let homeInfo = null, tourLater = null; // 우리 집 정보 (보유 가전·설비 핀)
+  let runZones = { zones: [], picking: false }; // 하우니와 설계하기가 바닥에 보일 영역 (고르는 중이면 모두, 고르면 그 영역)
   let aimPick = null; // 하우니 포인터: 3D에서 누른 대상의 해시번호를 입력란에 넣는 중
   let renderGuide = () => false; // 막 만든 집 첫 맞추기 안내 (아래에서 채운다). 띄웠으면 true
   let finishDesignReady;
@@ -1755,6 +1756,17 @@ export async function customer(pid) {
     ];
   };
   let manualDesignZone=null;
+  // 영역은 공간을 고를 때만 보인다 (12-14): 하우니가 고르는 중이거나 하우니 포인터로 대상을 짚는 중. 3D 바닥과 평면도에 같은 것을 그린다
+  const planZones = () => (aimPick ? zones || [] : runZones.zones).map((z) => ({ ...z, name: zoneName(z) }));
+  const syncZones = () => {
+    const pick = aimPick || runZones.picking ? planZones() : []; // 고른 영역은 3D에서 markKitchenArea가 그린다
+    viewer.setHomeEdit(pick.length ? { zones: pick.map((z) => ({ id: z.zone_id, polygon: z.polygon_m, name: z.name, purpose: z.purpose, hex: ZONE_HEX[z.purpose] || ZONE_HEX.other })) } : null);
+    draw();
+  };
+  // 영역 읽기. 하나도 없으면 도면 방 이름으로 채운다 (편집 중에는 refresh가 쉬므로 여기서 바로 넣는다)
+  const markZoneFill = () => saveUiState(pid, { zoneFill: true });
+  const readZones = async () => (zones = await zonesOrFill({ zones, ui: uiState(pid), read: () => api(`/api/projects/${pid}/zones`),
+    fill: () => post(`/api/projects/${pid}/zones/from-rooms`, {}), onFill: markZoneFill }));
   const setRunScene = (scene) => {
     const key = ss => JSON.stringify([ss.room_finishes || {}, ss.room_floors || {}]);
     const changed = key(project.scene_state) !== key(scene);
@@ -1801,7 +1813,11 @@ export async function customer(pid) {
       // 빌트인 카탈로그에서 시작한 직접 설계만 공통 선택을 쓴다. 하우니 초안·기존 장 편집은 최신 흐름 그대로.
       ...(!opts.hauni&&opts.catalogSelection?{selectedSkus:()=>[...currentAppliances().skus],changeAppliances:chooseDesignAppliances}:{}),
       styleChanged: (style) => { if (style) project.style = style; },
-      initialZone:()=>comparisonZone(homeInfo?.profile,zones), zones: () => zones,
+      initialZone:()=>comparisonZone(homeInfo?.profile,zones), zones: () => zones, readZones,
+      markZones: (list, picking) => {
+        const same = picking === runZones.picking && list.length === runZones.zones.length && list.every((z, i) => z === runZones.zones[i]);
+        if (!same) { runZones = { zones: list, picking }; syncZones(); }
+      },
       hauni: opts.hauni ? hauniDraft : null,
       applied: () => remember({ kind: "asmUndo" }), // 하우니와 설계하기 '이 안 적용': 되돌리기 한 번에 적용 전 주방으로 (서버 asm_history)
       assemblyHistory:()=>({undo:undoStack.at(-1)?.kind==='asmUndo',redo:redoStack.at(-1)?.kind==='asmRedo'}),
@@ -1888,7 +1904,8 @@ export async function customer(pid) {
     }
     openBot(true);
     syncHauniPrompt();
-    return true;
+    await runEd.zonesReady?.(); // 채운 영역까지 있어야 첫 말("주방 꾸며 줘")에 영역이 실린다
+    return !!runEd?.hauni?.();
   };
   // 제품 상세의 '맞춤장 만들기': 이미 놓은 가전이면 그 자리에서 감싸고(새로 놓지 않음), 아니면 벽을 골라 같이 미리 본다
   const presetRoom = (id) => cabPresets?.presets?.find((q) => q.id === id)?.room || "kitchen";
@@ -5519,7 +5536,7 @@ export async function customer(pid) {
     if (furnPick) furnBtn.click();
     selPl = null; selObj = null; armed = null; ghost(null); multi = new Set();
     setPinOn(true); renderInspector(); draw();
-    return openHomePanel({ pid, room, placements: project.scene_state.placements, first, viewDeg: viewTurnDeg(project, room), initial: { home: homeInfo, zones }, onChange: () => refresh(true) }).done
+    return openHomePanel({ pid, room, placements: project.scene_state.placements, first, fill: first || !uiState(pid).zoneFill, onFill: markZoneFill, viewDeg: viewTurnDeg(project, room), initial: { home: homeInfo, zones }, onChange: () => refresh(true) }).done
       .then(() => { setPinOn(false); return refresh(true); });
   };
   pinBtn.onclick = () => openPlanPanel();
@@ -6017,7 +6034,7 @@ export async function customer(pid) {
   const aimEsc = (e) => { if (e.key === "Escape") { e.stopPropagation(); e.preventDefault(); stopAim(); } };
   const stopAim = () => {
     aimPick = null; aimBtn.setAttribute("aria-pressed", "false"); studio.classList.remove("aiming");
-    document.removeEventListener("keydown", aimEsc, true); setHint(); botIn.focus();
+    document.removeEventListener("keydown", aimEsc, true); setHint(); syncZones(); botIn.focus();
   };
   aimBtn.onclick = () => {
     if (aimPick) { stopAim(); return; }
@@ -6032,6 +6049,7 @@ export async function customer(pid) {
       botIn.setRangeText(tag, at, end, "end");
       stopAim();
     };
+    syncZones(); // 빈 바닥을 누르면 그 영역이 대상이라 영역을 보여 준다
   };
   botForm.onsubmit = (e) => {
     e.preventDefault();
@@ -6341,7 +6359,7 @@ export async function customer(pid) {
     const renderScene = reviewRenderState(project.scene_state, reviewFurnitureHidden);
     const draftRoom = realState && realState !== project.scene_state
       ? reviewObjectScene(room, renderScene.object_poses, realState.object_poses) : { room, offsets: {} };
-    pv = planView(svg, draftRoom.room, { selectedWall: wallMove?.id || undefined, zones: [], placements: renderScene.placements, hidden: renderScene.hidden_objects, hiddenOpenings: renderScene.hidden_openings,
+    pv = planView(svg, draftRoom.room, { selectedWall: wallMove?.id || undefined, zones: planZones(), placements: renderScene.placements, hidden: renderScene.hidden_objects, hiddenOpenings: renderScene.hidden_openings,
       selectedPl: selPl, selectedMany: multi.size >= 2 ? [...multi] : [], selectedObj: selObj, overlay: overlay + diningHintSvg(project.scene_state.kitchen_assembly?.dining_reservation), viewDeg: viewTurnDeg(project, room), edgePx: dims?.available ? DIM_EDGE_PX : undefined, northDeg: simOn("daylight") ? project.site?.north_deg ?? 0 : null, hoodCandidates: hoodCands(), pins: homeInfo?.pins });
     svg.classList.toggle("wall-pick", !!(wallMove || wallPicking)); // 벽 고르기: 문짝·여는 호를 눌러도 그 문의 벽 (style.css)
     planView2d?.drawn();
