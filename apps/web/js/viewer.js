@@ -41,7 +41,7 @@ import { makeDoorLayer } from "./door3d.js";
 import { createCurtainLayer } from "./curtain3d.js";
 import { RIG_MAKERS } from "./rigs/handoff.js";
 import { driveRig, partOf, rigParts } from "./rigs/parts.js";
-import { inspectRigSweep as inspectClonedRigSweep, rigSweepStateKey as actualRigSweepStateKey } from "./rigs/sweep.js";
+import { drawerAt, inspectRigSweep as inspectClonedRigSweep, rigSweepStateKey as actualRigSweepStateKey } from "./rigs/sweep.js";
 import { ensureF2, f2Of } from "./furniture2.js";
 import { createF2Controller, f2Parts } from "./rigs/furniture2.js";
 import { sunLevels } from "./sunlight.js";
@@ -665,17 +665,6 @@ export function makeViewer(el, handlers = {}) {
     }
   };
   const doorRay = new THREE.Raycaster(), doorHits = [];
-  /** 철망 래크는 살 사이로 안쪽 몸통이 먼저 맞는다: 그 앞(far보다 가까이)에 있는 래크·서랍의 외곽 상자로 다시 본다 */
-  const openDrawerAt = (r, far) => {
-    let part = null;
-    for (const p of r?.d.parts || []) {
-      const node = p.kind === "drawer" && r.root.getObjectByName(p.id);
-      const q = node && doorRay.ray.intersectBox(new THREE.Box3().setFromObject(node), new THREE.Vector3());
-      const d = q ? q.distanceTo(doorRay.ray.origin) : Infinity;
-      if (d < far) { far = d; part = p.id; }
-    }
-    return part;
-  };
   /** 화면 (x, y)(없으면 가운데 십자)에 보이는 가장 가까운 것이 문이면 { door: opening_id }, 놓은 제품이면 { id, part(누른 문·서랍) }.
    *  손 닿는 거리(DOOR_REACH_M) 안, 벽·가구 뒤는 안 된다 */
   const tapTarget = (x, y) => {
@@ -702,7 +691,7 @@ export function makeViewer(el, handlers = {}) {
     if (!g) return null;
     const pid = g.userData.placementId;
     const rig = rigs.get(pid);
-    return { id: pid, part: partOf(h.object, rig?.d.parts) || openDrawerAt(rig, h.distance) };
+    return { id: pid, part: partOf(h.object, rig?.d.parts) || (rig && drawerAt(rig.root, rig.d.parts, doorRay.ray, h.distance)) };
   };
   /** 누른 방문을 여닫거나, 누른 가전은 편집기에 넘겨 문·서랍을 여닫는다 (지예 12-19). 썼으면 true */
   const tapWalk = (x, y) => {

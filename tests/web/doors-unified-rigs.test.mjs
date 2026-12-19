@@ -89,3 +89,15 @@ for(const sku of Object.keys(RIG_MAKERS))test(`실제 ${sku}: 문·서랍마다 
     for(const p of parts)assert.ok(hit.has(p.id),`${sku}/${p.id}`);
   }finally{controller.dispose();loaded.root.traverse(node=>{node.geometry?.dispose();});}
 });
+
+test('바깥 문을 닫으면 안쪽 매직스페이스도 닫힌 것으로 친다 (다음에 누르면 바로 열린다)',async()=>{
+  const sku='S834MEE111',loaded=await model(sku,readSpec(sku)),parts=rigParts(loaded.spec);
+  const controller=RIG_MAKERS[sku](loaded.root,loaded.spec),driver=driveRig(controller,parts);
+  const [magic,hinge]=Object.entries(loaded.spec.hinges).find(([,h])=>h.parent);
+  try{
+    driver.set(magic,110);driver.set(hinge.parent,90);driver.set(hinge.parent,0);
+    for(let i=0;i<40;i++)driver.update(.05);
+    assert.equal(controller.snapshot().doors[magic],0);
+    assert.equal(driver.state()[magic],0);assert.equal(driver.anyOpen(),false);
+  }finally{controller.dispose();loaded.root.traverse(node=>{node.geometry?.dispose();});}
+});
