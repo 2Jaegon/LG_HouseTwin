@@ -1,7 +1,7 @@
 // 3D에서 영역·설비를 고칠 때 바닥에 그리는 것: 영역 테두리, 고른 영역의 꼭짓점 손잡이, 그리는 중인 점과 선,
 // 붙을 자리 표시. 핀·보유 가전에는 누를 자리(보이지 않는 공)만 둔다 (모양은 viewer.setHomeMarks가 그린다).
 // 손잡이는 userData.mark = "v:<번호>" · "p:<핀 id>" · "o:<보유 가전 id>"로 viewer가 찾아 끌게 한다.
-import { labelAt, zoneName } from "./areas.js";
+import { labelAt, zoneName, zoneRings } from "./areas.js";
 
 const RED = "#a50034", GRAY = "#6b655d";
 
@@ -15,6 +15,14 @@ export function makeHomeEditLayer(THREE, { label } = {}) {
     edgeSel: new THREE.MeshBasicMaterial({ color: RED, transparent: true, opacity: 0.95, depthTest: false, depthWrite: false }),
     dot: new THREE.MeshBasicMaterial({ color: "#ffffff", depthTest: false, depthWrite: false, transparent: true }),
     grip: new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, colorWrite: false }),
+  };
+  const tones = new Map(); // 용도 색 → {fill, edge}
+  const toneOf = (hex) => {
+    if (!tones.has(hex)) tones.set(hex, {
+      fill: new THREE.MeshBasicMaterial({ color: hex, transparent: true, opacity: 0.26, depthWrite: false, side: THREE.DoubleSide }),
+      edge: new THREE.MeshBasicMaterial({ color: hex, transparent: true, opacity: 0.95, depthWrite: false }),
+    });
+    return tones.get(hex);
   };
   const handles = [];
   let key = null;
@@ -35,7 +43,7 @@ export function makeHomeEditLayer(THREE, { label } = {}) {
     group.children.forEach((c) => { c.geometry?.dispose(); if (c.isSprite) { c.material.map?.dispose(); c.material.dispose(); } });
     group.clear();
   };
-  /** state: { zones:[{id, polygon, name, sel}], draft:[[x,z]], snap:{point, close}, marks:[{mark, xz, y}] }. null이면 지운다 */
+  /** state: { zones:[{id, polygon, name, purpose, sel, hex}] (hex = 용도 색으로 칠하기: 하우니 공간 고르기), draft:[[x,z]], snap:{point, close}, marks:[{mark, xz, y}] }. null이면 지운다 */
   const set = (state) => {
     const next = state ? JSON.stringify(state) : null;
     if (next === key) return false;
@@ -46,8 +54,9 @@ export function makeHomeEditLayer(THREE, { label } = {}) {
       const poly = z.polygon;
       if (!poly || poly.length < 3) continue;
       const shape = new THREE.Shape(poly.map(([x, zz]) => new THREE.Vector2(x, -zz)));
-      add(new THREE.ShapeGeometry(shape).rotateX(-Math.PI / 2), z.sel ? mats.fillSel : mats.fill, [0, z.sel ? 0.02 : 0.015, 0], 42);
-      poly.forEach((p, i) => edge(p, poly[(i + 1) % poly.length], z.sel ? mats.edgeSel : mats.edge, 0.026, z.sel ? 0.035 : 0.02));
+      const tone = z.hex && !z.sel ? toneOf(z.hex) : null;
+      add(new THREE.ShapeGeometry(shape).rotateX(-Math.PI / 2), z.sel ? mats.fillSel : tone?.fill || mats.fill, [0, z.sel ? 0.02 : 0.015, 0], 42);
+      zoneRings(poly).forEach((r) => r.forEach((p, i) => edge(p, r[(i + 1) % r.length], z.sel ? mats.edgeSel : tone?.edge || mats.edge, 0.026, z.sel ? 0.035 : tone ? 0.05 : 0.02)));
       if (z.sel) poly.forEach(([x, zz], i) => { // 꼭짓점 손잡이: 누를 자리는 눈에 보이는 점보다 넓게
         ring(x, zz, 0.08, mats.edgeSel, 0.03, 51);
         ring(x, zz, 0.05, mats.dot, 0.032, 52);
@@ -55,7 +64,7 @@ export function makeHomeEditLayer(THREE, { label } = {}) {
       });
       if (label && z.name) {
         const c = labelAt(poly);
-        const t = label(zoneName(z), { h: z.sel ? 0.4 : 0.3, bold: !!z.sel });
+        const t = label(zoneName(z), { h: z.sel || tone ? 0.4 : 0.3, bold: !!(z.sel || tone) });
         t.material.depthTest = false; t.renderOrder = 60; t.raycast = () => {};
         t.position.set(c[0], 0.12, c[1]);
         group.add(t);
