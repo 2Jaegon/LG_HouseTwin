@@ -3878,7 +3878,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         return room, usdz, state
 
     def home_thumb(self, pid: str) -> str | None:
-        """'최근에 만든 집' 카드 그림(SVG). 저장하지 않고 그때그때 그린다 (집 기록·버전은 그대로)"""
+        """'최근에 만든 집' 카드 그림(SVG). 그림은 저장하지 않고 그때그때 그린다"""
         from worker.home_thumb import thumb_svg
 
         room, _, state = self._scene_inputs(pid)

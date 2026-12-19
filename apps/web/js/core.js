@@ -153,7 +153,7 @@ export const forgetHome = (pid) => {
 };
 // 집 카드 그림: 서버가 집 데이터로 그린다 (이 브라우저에서 연 적이 없어도 보인다). 못 받으면 뒤의 아이콘이 나온다
 export const ICON_SCAN = `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M12 7.5 16 9.8v4.4L12 16.5 8 14.2V9.8zM12 12v4.5M8 9.8l4 2.2 4-2.2"/></svg>`;
-export const homeThumb = (p) => `<span class="sample-img home-pic"><img src="${esc(apiUrl(`/api/projects/${encodeURIComponent(p.project_id)}/thumb.svg?v=${p.version}`))}" alt="" decoding="async" draggable="false" onerror="this.remove()">${ICON_SCAN}</span>`;
+export const homeThumb = (p) => `<span class="sample-img home-pic"><img src="${esc(apiUrl(`/api/projects/${encodeURIComponent(p.project_id)}/thumb.svg?v=${p.version}`))}" alt="" loading="lazy" decoding="async" draggable="false" onerror="this.remove()">${ICON_SCAN}</span>`;
 // 예전에 이 브라우저에 두던 미리보기 사진을 치운다 (이제 쓰지 않는다)
 try { Object.keys(localStorage).filter((k) => k.startsWith("lgb.thumb.")).forEach((k) => localStorage.removeItem(k)); } catch { /* 괜찮다 */ }
 // 샘플 집은 한 번 만들면 같은 집을 다시 연다 (누를 때마다 새 집이 생기지 않게)

@@ -729,7 +729,7 @@ def home_thumb(pid: str, v: Optional[int] = None, s: Service = S):
     """카드 그림. 주소의 v(집 버전)가 바뀌면 새로 받으니 브라우저가 오래 들고 있어도 된다"""
     svg = s.home_thumb(pid)
     if svg is None:
-        raise HTTPException(404, "그릴 벽이 없음")
+        raise HTTPException(404, "그릴 것이 없음")
     return Response(svg, media_type="image/svg+xml", headers={"Cache-Control": "no-store" if v is None else "private, max-age=86400"})
 
 

@@ -18,7 +18,7 @@ CUT_M = 1.1                # 자르는 높이
 STEP_M = 0.5               # 비스듬한 벽·가구는 이 길이로 나눠 상자끼리 앞뒤를 가린다
 EL = math.radians(52)      # 내려다보는 각도
 STYLE = (".floor{fill:#e3c79c}.wall{fill:#d9d4ca}.wall2{fill:#bdb6a9}.top{fill:#45403a}.glass{fill:#7fb2d1}"
-         ".thing{fill:#fbf8f2;stroke:#b9ad98;stroke-width:.7;stroke-linejoin:round}.thing2{fill:#d8cfbf}.lg{fill:#c9466c}.lg2{fill:#a50034}")
+         ".thing{fill:#fbf8f2;stroke:#b9ad98;stroke-width:.7;stroke-linejoin:round}.thing2{fill:#d8cfbf}.thing3{fill:#fbf8f2}.lg{fill:#c9466c}.lg2{fill:#a50034}")
 
 
 def _project(x: float, y: float, z: float) -> tuple[float, float]:
@@ -78,9 +78,7 @@ def _far_first(solid: list) -> list:
 
 
 def thumb_svg(room: Room, state: dict | None = None) -> str | None:
-    """집 전체가 들어가게 맞춘 그림. 벽이 없으면 None"""
-    if not room.walls:
-        return None
+    """집 전체가 들어가게 맞춘 그림. 그릴 것이 없으면 None"""
     solid: list[tuple[tuple, list]] = []  # (평면에서 차지하는 x0, x1, z0, z1, [(class, 다각형)])
     tops: list[tuple[str, list]] = []
 
@@ -91,7 +89,8 @@ def thumb_svg(room: Room, state: dict | None = None) -> str | None:
             lid, sides = _box(x, z, piece, depth, yaw, y0, y1)
             c, s = abs(math.cos(yaw)), abs(math.sin(yaw))
             hx, hz = (piece * c + depth * s) / 2, (piece * s + depth * c) / 2
-            faces = [(side2 if right else side, face) for face, right in sides] + ([(top, lid)] if top else [])
+            lid_kind = "thing3" if top == "thing" and piece < length else top  # 나눈 조각마다 테두리를 두르지 않는다
+            faces = [(side2 if right else side, face) for face, right in sides] + ([(lid_kind, lid)] if top else [])
             solid.append(((x - hx, x + hx, z - hz, z + hz), faces))
 
     grow = corner_fill(slabs_of_walls(room.walls))
@@ -133,6 +132,8 @@ def thumb_svg(room: Room, state: dict | None = None) -> str | None:
     shapes = [("floor", [_project(x, 0, z) for x, z in r]) for r in rings]
     shapes += [f for _, faces in _far_first(solid) for f in faces] + tops
 
+    if not shapes:
+        return None
     xs, ys = [x for _, p in shapes for x, _ in p], [y for _, p in shapes for _, y in p]
     x0, y0, wide, tall = min(xs), min(ys), max(xs) - min(xs), max(ys) - min(ys)
     k = min((W - 2 * PAD) / max(wide, 1e-6), (H - 2 * PAD) / max(tall, 1e-6))

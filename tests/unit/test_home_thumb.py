@@ -61,8 +61,21 @@ def test_furniture_and_placed_products_are_drawn():
     assert polys(thumb_svg(house(), {"placements": [fridge]}), "lg")
 
 
-def test_no_walls_no_picture():
+def test_nothing_to_draw_no_picture():
     assert thumb_svg(Room(walls=[])) is None
+    assert thumb_svg(Room(walls=[wall("w", [1, 1], [1, 1])])) is None  # 길이 없는 벽뿐
+
+
+def test_scan_without_walls_still_shows_its_furniture():
+    """벽을 못 읽은 스캔도 가구 자리는 보인다 (실제로 벽 0·가구 26개인 집이 있다)"""
+    sofa = {"object_id": "o1", "category": "sofa", "bbox_m": {"w": 2, "h": 0.8, "d": 0.9}, "position": [2, 0.4, 2], "yaw_rad": 0}
+    assert polys(thumb_svg(Room(walls=[], objects=[sofa])), "thing")
+
+
+def test_furniture_in_a_turned_home_is_not_outlined_piece_by_piece():
+    sofa = {"object_id": "o1", "category": "sofa", "bbox_m": {"w": 2, "h": 0.8, "d": 0.9}, "position": [2, 0.4, 2], "yaw_rad": 0.5}
+    svg = thumb_svg(house(objects=[sofa]))
+    assert not polys(svg, "thing") and len(polys(svg, "thing3")) > 1  # 테두리 없는 조각들이 이어져 한 덩이로 보인다
 
 
 def test_wall_behind_never_covers_the_furniture_in_front_of_it():
