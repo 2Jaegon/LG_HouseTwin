@@ -2,7 +2,7 @@
 // 늘이거나 줄이지 않고 부재 자리로 크기를 바꾼다. 가전 모델은 따로 그 자리에 놓인다 (viewer.js).
 import * as THREE from "three";
 import { layout } from "./cabinet.js";
-import { finishRole, matSpec } from "./cabinetfinish.js";
+import { finishRole, matSpec, withSurfaceTint } from "./cabinetfinish.js";
 import { ADDON_HEX, VOLUME_HEX, cylinderPose, motionAt, movesWith } from "./cabaddons.js";
 
 let palette = { panel: [], top: [], handle: [], glass: [] };
@@ -48,12 +48,13 @@ const woodTex = (h = false) => canvasTex(h ? "wood_h" : "wood", 512, (g, n) => {
   for (let i = 0; i < 220; i++) {
     const x = r() * n, w = 0.6 + r() * 2.4, a = 0.05 + r() * 0.16;
     g.strokeStyle = `rgba(70,45,25,${a})`; g.lineWidth = w;
-    g.beginPath(); g.moveTo(x, 0);
-    for (let y = 0; y <= n; y += 16) g.lineTo(x + Math.sin(y / (40 + r() * 30) + i) * (2 + r() * 3), y);
+    const turns = 1 + Math.floor(r() * 3), amp = 2 + r() * 4; // 위아래가 이어지게 무늬 높이 안에서 몇 번 딱 맞게 굽는다
+    g.beginPath(); g.moveTo(x + Math.sin(i) * amp, 0);
+    for (let y = 0; y <= n; y += 16) g.lineTo(x + Math.sin((y / n) * 2 * Math.PI * turns + i) * amp, y);
     g.stroke();
   }
-  for (let k = 0; k < 6; k++) { // 옹이 결
-    const cx = r() * n, cy = r() * n;
+  for (let k = 0; k < 2; k++) { // 옹이 결
+    const cx = 30 + r() * (n - 60), cy = 130 + r() * (n - 260); // 무늬 끝에서 잘리지 않게
     for (let j = 1; j < 9; j++) { g.strokeStyle = `rgba(80,50,30,${0.05 + 0.02 * (9 - j)})`; g.beginPath(); g.ellipse(cx, cy, j * 3, j * 14, 0, 0, Math.PI * 2); g.stroke(); }
   }
 });
@@ -71,7 +72,7 @@ const stoneTex = () => canvasTex("stone", 512, (g, n) => {
   }
 });
 // 결 대리석: 마감 색 바탕에 결 색(vein_hex)으로 굵고 가는 결이 이어진다. 색을 직접 그려 재질 색은 흰색으로 둔다
-const veinTex = (f) => canvasTex(`vein|${f.id}`, 1024, (g, n) => {
+const veinTex = (f) => canvasTex(`vein|${f.id}|${f.hex}`, 1024, (g, n) => {
   g.fillStyle = f.hex || "#eeeeee"; g.fillRect(0, 0, n, n);
   const r = rng(53), vein = f.vein_hex || "#8e8984";
   const img = g.getImageData(0, 0, n, n);
@@ -113,8 +114,8 @@ const ribTex = () => canvasTex("rib", 256, (g, n) => {
 
 // ---------- 재질 ----------
 const mats = new Map();
-function finishMat(f, role) {
-  const key = `${role}|${f?.id}`;
+export function finishMat(f, role) {
+  const key = `${role}|${f?.id}|${f?.hex}`;
   if (mats.has(key)) return mats.get(key);
   const hex = f?.hex || "#eeeeee";
   const spec = matSpec(f);
@@ -145,7 +146,7 @@ function matFor(cab, role, partName) {
   if (role === "gap" || role === "cable") return finishMat(SHADOW_GAP, "gap");
   const { group, id } = finishRole(cab, role, partName);
   const slot = group === "panel" ? (role === "front" ? "front" : role === "kick" ? "kick" : "body") : group;
-  return finishMat(find(group, id), slot);
+  return finishMat(withSurfaceTint(cab, slot, find(group, id)), slot);
 }
 
 // 상자 면 UV를 실제 크기(m)에 맞춘다: 나뭇결·돌결이 늘어나지 않는다 (0.6 m마다 무늬 한 번)

@@ -121,3 +121,11 @@ test('조각난 벽에서도 w.wall_id는 장이 실제로 기댄 조각', () =>
   assert.equal(elevWall(split, cab('a', 1.1)).w.wall_id, 'N2');
   assert.equal(elevWall(split, cab('a', 3)).w.wall_id, 'N3');
 });
+
+test('새 장이 안 들어가는 좁은 틈에는 겹쳐 놓지 않고 가장 가까운 빈자리로 간다 (12-19: 붙이기에서 옆 장과 겹쳤다)', async () => {
+  const { dropAt } = await import('../../apps/web/js/cabelev.js');
+  const two = [{ s0: 1000, s1: 1800, y0: 1400, y1: 2100 }, { s0: 2000, s1: 2800, y0: 1400, y1: 2100 }]; // 틈 200
+  assert.equal(dropAt(two, 2200, 800, 1400, 700, 6000), 2800);
+  assert.equal(dropAt(two, 1500, 800, 1400, 700, 6000), 200);
+  assert.equal(dropAt(two, 2200, 800, 1400, 700, 3000), 200, '오른쪽 벽에 자리가 없으면 왼쪽');
+});

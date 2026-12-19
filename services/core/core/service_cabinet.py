@@ -11,7 +11,10 @@ import math
 import os
 
 from recommender import bay, cab_addons
-from recommender.cabinet import KINDS, PART_RANGE, UPPER_BAYS, cavity_floor_mm, interior, leg_lift_mm, kinds_list, normalize, palette, suggest, with_inside
+from recommender.cabinet import (
+    KINDS, PART_RANGE, UPPER_BAYS, cavity_floor_mm, forget_finish_tints, interior, kinds_list,
+    leg_lift_mm, normalize, palette, suggest, with_inside,
+)
 from recommender.cabinet_fit import AXES, _need, borrow_need, hold_bay, judge, load_rules, size_bay
 from recommender.fronts import door_front_z, handles
 from recommender.door_clearance import door_front_context, wall_solid_obstacles
@@ -283,7 +286,7 @@ class CabinetMixin:
         for x in pls:  # 목록에서 그냥 놓은 장(되돌리기·MCP)도 그 종류의 기본 부재로 장이 된다
             k = cab_kind(x.get("sku"))
             if k in KINDS and KINDS[k]["stage"] == 1 and not x.get("cab") and x.get("size_m"):
-                x["cab"] = normalize({"kind": k, "outer_mm": {a: round(v * 1000) for a, v in zip("whd", x["size_m"])}})
+                x["cab"] = normalize({"kind": k, "outer_mm": {a: round(v * 1000) for a, v in zip("whd", x["size_m"])}, **({"base_mm": round(x["base_m"] * 1000)} if x.get("hung") else {})})
         cabs = {x["placement_id"]: x for x in pls if x.get("cab")}
         for y in pls:
             host = cabs.get(y.get("in_cab"))
@@ -543,7 +546,8 @@ class CabinetMixin:
             cfg = fit
         size = [cfg["outer_mm"][a] / 1000 for a in "whd"]
         sku_cab = f"{PREFIX}cab_{kind}"
-        base_m = cfg["base_mm"] / 1000 if "base_mm" in cfg else None
+        # 거는 장의 높이를 안 정했으면 비워 둔다: place_at이 옆 장 줄(없으면 기본 높이)에 건다
+        base_m = cfg["base_mm"] / 1000 if "base_mm" in cfg and (base_mm is not None or not KINDS[kind].get("hang")) else None
         if center_xz is None:
             out = self.auto_place(pid, sku_cab, size_m=size)
         else:
@@ -552,6 +556,8 @@ class CabinetMixin:
         p = self.get_project(pid)
         x = self._find_placement(p, cab_id)
         x["cab"] = cfg
+        if KINDS[kind].get("hang"):
+            cfg["base_mm"] = round(x["base_m"] * 1000)
         if kind == "counter" and base_m is not None:
             x["base_m"], x["float"] = base_m, True
         if mates:  # create_group과 같은 규칙: 다른 세트에서는 빼고 새 세트 하나로
@@ -578,6 +584,7 @@ class CabinetMixin:
         for k in ("outer_mm", "parts", "measured_mm", "finish"):
             if patch.get(k) is not None:
                 cur[k] = {**(cur.get(k) or {}), **patch[k]}
+        forget_finish_tints(cur, patch.get("finish") or {})
         for k in ("mode", "glass", "base_mm"):
             if patch.get(k) is not None:
                 cur[k] = patch[k]
@@ -680,7 +687,9 @@ class CabinetMixin:
     def even_cabinets(self, pid: str, ids: list[str], what: str) -> dict:
         """고른 맞춤장 맞추기 (지예 12-17, Ctrl+클릭으로 여럿 고른 뒤).
         w: 양옆 가장 가까운 장(없으면 고른 것 양 끝) 사이를 같은 너비로 나눠 빈틈없이 채운다.
-        h: 바닥에 서는 낮은 장(하부장·싱크·식기세척기…)만, 그중 가장 높은 장 높이로. 키큰장·냉장고장·거는 장은 빠진다. 서로 붙어 있어야 한다."""
+        h: 바닥에 서는 낮은 장(하부장·싱크·식기세척기…)은 그중 가장 높은 장 높이로 (서로 붙어 있어야 한다).
+           벽에 거는 장은 크기는 그대로 두고 위 끝을 가장 높은 장 위 끝에 (지예 12-19). 키큰장·냉장고장은 빠진다.
+        d: 가장 깊은 장 깊이로, 뒷면은 벽에 가장 가까운 장에 맞춰 앞면을 한 줄로 (지예 12-19: 상·하부장 깊이)."""
         room, p = self.get_room(pid), self.get_project(pid)
         ids = list(dict.fromkeys(ids))
         xs = [self._find_placement(p, i) for i in ids]
@@ -695,19 +704,33 @@ class CabinetMixin:
             raise self._invalid("같은 벽 한 줄에 선 장끼리만 맞춰요")
         pls = p["scene_state"]["placements"]
         app_of = lambda x: next((y for y in pls if y.get("in_cab") == x["placement_id"]), None)  # noqa: E731
-        was = {x["placement_id"]: (copy.deepcopy(x["cab"]), list(x["center_xz"]), list(x["size_m"]), (app_of(x) or {}).get("verdict")) for x in xs}
+        was = {x["placement_id"]: (copy.deepcopy(x["cab"]), list(x["center_xz"]), list(x["size_m"]), (app_of(x) or {}).get("verdict"), x.get("base_m"), x.get("verdict")) for x in xs}
+        picked, hung = xs, []
         if what == "h":
-            xs = [x for x in xs if KINDS.get(x["cab"]["kind"], {}).get("band") == "base" and not KINDS[x["cab"]["kind"]].get("hang")]
-        if len(xs) < 2:
-            raise self._invalid("맞출 장을 두 개 이상 골라 주세요" if what == "w" else "높이를 맞출 낮은 장(하부장·싱크·식기세척기)을 두 개 이상 골라 주세요")
+            hung = [x for x in xs if x.get("hung")]
+            xs = [x for x in xs if KINDS.get(x["cab"]["kind"], {}).get("band") == "base" and not x.get("hung")]
+            hung, xs = hung if len(hung) > 1 else [], xs if len(xs) > 1 else []
+        if len(xs) < 2 and not hung:
+            raise self._invalid("높이를 맞출 상부장끼리 또는 낮은 장(하부장·싱크·식기세척기)끼리 두 개 이상 골라 주세요" if what == "h" else "맞출 장을 두 개 이상 골라 주세요")
         xs.sort(key=along)
         edges = [(along(x) - x["size_m"][0] / 2, along(x) + x["size_m"][0] / 2) for x in xs]
         if what == "h":
             if any(abs(edges[k + 1][0] - edges[k][1]) > REFLOW_TOUCH_M for k in range(len(xs) - 1)):
                 raise self._invalid("서로 붙어 있는 장끼리만 높이를 맞춰요")
-            top = max(x["cab"]["outer_mm"]["h"] for x in xs)
+            top = max((x["cab"]["outer_mm"]["h"] for x in xs), default=0)
             for x in xs:
                 self._cab_resized(x, self._cab_cfg({**x["cab"], "outer_mm": {**x["cab"]["outer_mm"], "h": top}}))
+            line = max((x["base_m"] + x["size_m"][1] for x in hung), default=0)
+            for x in hung:
+                x["base_m"] = round(line - x["size_m"][1], 3)
+                x["cab"] = {**x["cab"], "base_mm": round(x["base_m"] * 1000)}
+        elif what == "d":
+            depth = lambda q: sum((q["center_xz"][i] - o[i]) * f[i] for i in (0, 1)) - q["size_m"][2] / 2  # noqa: E731
+            wall, d = min(map(depth, xs)), max(x["cab"]["outer_mm"]["d"] for x in xs)
+            for x in xs:
+                self._cab_resized(x, self._cab_cfg({**x["cab"], "outer_mm": {**x["cab"]["outer_mm"], "d": d}}))
+                gap = wall - depth(x)
+                x["center_xz"] = [x["center_xz"][i] + f[i] * gap for i in (0, 1)]
         else:
             lo = min(span(x, outer=True)[0] for x in xs)
             hi = max(span(x, outer=True)[1] for x in xs)
@@ -749,16 +772,19 @@ class CabinetMixin:
             self._cab_mate_rules(room, p)
         self._rejudge_all(room, p)
         # 장 안 가전 설치 규격을 깨는 장은 맞추지 않는다 (지예 12-17: 장은 제품 설치 규격을 따른다)
-        broke = [x for x in xs if (a := app_of(x)) and a.get("verdict") == "no_fit" and was[x["placement_id"]][3] != "no_fit"]
+        broke = [x for x in picked if (a := app_of(x)) and a.get("verdict") == "no_fit" and was[x["placement_id"]][3] != "no_fit"]
         if broke and what == "w":
             raise self._invalid(f"{self._label(app_of(broke[0]))} 설치 규격에 안 맞는 너비가 돼요. 양옆 장을 옮기거나 고른 장을 바꿔 주세요")
+        # 올리거나 깊게 해서 벽·다른 가구와 겹치게 된 장도 그대로 둔다
+        broke += [x for x in (xs if what == "d" else hung) if x not in broke and x.get("verdict") == "no_fit" and was[x["placement_id"]][5] != "no_fit"]
         for x in broke:
             x["cab"], x["center_xz"], x["size_m"] = was[x["placement_id"]][:3]
+            x["base_m"] = was[x["placement_id"]][4]
         if broke:
             self._rejudge_all(room, p)
         self._save_project(p)
         out = self._rebuild(pid)
-        out["kept"] = [x["placement_id"] for x in broke] if what == "h" else list(lock)  # 설치 규격 때문에 그대로 둔 장
+        out["kept"] = [x["placement_id"] for x in broke] if what != "w" else list(lock)  # 설치 규격이나 겹침 때문에 그대로 둔 장
         return out
 
     def add_cabinet_beside(self, pid: str, host_id: str, kind: str, side: int = 1, parts: dict | None = None,
@@ -849,7 +875,9 @@ class CabinetMixin:
             if part == "glass":
                 x["cab"] = self._cab_cfg({**x["cab"], "glass": finish}) if "glass" in x["cab"] else x["cab"]
             else:
-                x["cab"] = self._cab_cfg({**x["cab"], "finish": {**x["cab"]["finish"], part: finish}})
+                cfg = {**x["cab"], "finish": {**x["cab"]["finish"], part: finish}}
+                forget_finish_tints(cfg, (part,))
+                x["cab"] = self._cab_cfg(cfg)
         self._save_project(p)
         out = self._rebuild(pid)
         out["placements"] = [self._find_placement(self.get_project(pid), i) for i in ids]

@@ -292,9 +292,10 @@ class HandoverMixin:
                                   "placement_id": a["placement_id"], "check_type": a.get("check_type"), "sig": None,
                                   "answers": [self._answer_out(a, None, h)]})
         journey = h["profile"].get("journey")
-        order = JOURNEYS.get(journey) or list(ROLES)
+        order = JOURNEYS.get(journey) or ["installer"]  # 가전은 설치기사가 재고 설치까지 한다. 설계는 공사가 먼저인 리모델링에서만
+        sent = {x["role"] for x in h["links"] if not x.get("revoked_at")}
         roles = []
-        for role in order + [r for r in ROLES if r not in order]:
+        for role in order + [r for r in ROLES if r in sent and r not in order]:  # 이미 보낸 역할은 끊을 수 있게 남긴다
             mine = [i for i in items if i["role"] == role]
             counts = {s: 0 for s in ("open", "ok", "issue", "recheck")}
             for i in mine:
@@ -302,7 +303,7 @@ class HandoverMixin:
                 if s in counts:
                     counts[s] += 1
             lk = next((x for x in h["links"] if x["role"] == role and not x.get("revoked_at")), None)
-            roles.append({"role": role, "name": ROLES[role], "suggested": role in order,
+            roles.append({"role": role, "name": ROLES[role],
                           "link": self._link_out(lk) if lk else None, "counts": counts})
         return {"rev": self._ho_rev(h), "journey": journey, "profile": h["profile"], "roles": roles,
                 "version": {"n": last["n"], "at": last["at"]} if last else None, "drift": drift, "items": items,

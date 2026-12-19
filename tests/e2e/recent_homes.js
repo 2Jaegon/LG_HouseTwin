@@ -41,6 +41,19 @@ const signup = async (email) => (await (await fetch(BASE + "/api/auth/signup", {
   await page.waitForSelector("#projects .proj", { timeout: 20000 }).catch(() => {});
   check("로그인하면 내 집이 보인다", (await names()).length === 1, JSON.stringify(await names()));
 
+  // 이 집을 연 적이 없는 새 브라우저(다른 노트북, 로그아웃했다 다시 로그인)에서도 집 그림이 보인다. PC·휴대폰 둘 다
+  for (const [name, viewport] of [["PC", { width: 1440, height: 900 }], ["휴대폰", { width: 390, height: 844 }]]) {
+    const fresh = await browser.newContext({ viewport });
+    await fresh.addInitScript((x) => { localStorage.setItem("lgb.auth", JSON.stringify(x)); localStorage.setItem("lgb.tour.v1", "1"); }, a);
+    const q = await fresh.newPage();
+    await q.goto(BASE + "/#/new");
+    await q.waitForSelector("#projects .proj", { timeout: 20000 });
+    await q.waitForFunction(() => document.querySelector("#projects .home-pic img")?.complete, null, { timeout: 10000 }).catch(() => {});
+    const pic = await q.evaluate(() => { const i = document.querySelector("#projects .home-pic img"), r = i?.getBoundingClientRect(); return i ? { real: i.naturalWidth, w: Math.round(r.width) } : null; });
+    check(`새 브라우저에서도 집 그림이 보인다 (${name})`, pic?.real > 0 && pic.w >= 140, JSON.stringify(pic));
+    await fresh.close();
+  }
+
   // 로그아웃: 목록이 사라지고 로그인 안내만
   await page.click("#acctBtn");
   await page.click("text=로그아웃");

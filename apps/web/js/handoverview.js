@@ -223,12 +223,8 @@ export async function openHandover(pid, onChange = () => {}) {
           <label class="ho-check"><input type="checkbox" name="contact" data-contact="${r.role}"${r.role === "installer" ? " checked" : ""}>연락처 보여 주기</label></div>`}</li>`;
   };
 
-  const send = () => {
-    const sug = v.roles.filter((r) => r.suggested), rest = v.roles.filter((r) => !r.suggested);
-    return `<div class="ho-seg" role="group" aria-label="이 집에서 하는 일">${Object.entries(JOURNEY).map(([k, t]) => `<button type="button" data-journey="${k}" aria-pressed="${v.journey === k}">${t}</button>`).join("")}</div>
-      <ul class="ho-roles">${sug.map(roleRow).join("")}</ul>
-      ${rest.length ? `<h3>다른 역할</h3><ul class="ho-roles">${rest.map(roleRow).join("")}</ul>` : ""}`;
-  };
+  const send = () => `<div class="ho-seg" role="group" aria-label="이 집에서 하는 일">${Object.entries(JOURNEY).map(([k, t]) => `<button type="button" data-journey="${k}" aria-pressed="${v.journey === k}">${t}</button>`).join("")}</div>
+      <ul class="ho-roles">${v.roles.map(roleRow).join("")}</ul>`;
 
   const status = () => {
     const got = v.items.flatMap((i) => i.answers.map((a) => ({ i, a }))).sort((x, y) => (ORDER[x.a.state] ?? 9) - (ORDER[y.a.state] ?? 9));

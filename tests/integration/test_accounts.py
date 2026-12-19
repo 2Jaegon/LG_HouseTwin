@@ -289,3 +289,24 @@ def test_my_homes_show_save_names_so_save_as_copies_are_told_apart(client):
     home = c.get("/api/me/projects", headers=h).json()[0]
     assert [s["label"] for s in home["saves"]] == ["주방 2안", "화이트 주방"]  # 최근 것부터, 자동 저장은 빼고
     assert all(set(s) == {"save_id", "label", "saved_at"} for s in home["saves"])
+
+
+def test_home_picture_needs_no_earlier_visit_and_follows_changes(client):
+    """카드 그림은 서버가 집 데이터로 그린다: 다시 로그인했거나 다른 컴퓨터여도 보이고, 집을 바꾸면 주소(v)와 그림이 바뀐다."""
+    c = client
+    a = signup(c, "a@example.com")
+    pid, h = upload(c, bearer(a["token"]))["project_id"], bearer(a["token"])
+    before = c.get("/api/me/projects", headers=h).json()[0]
+    first = c.get(f"/api/projects/{pid}/thumb.svg?v={before['version']}")
+    assert first.status_code == 200 and first.headers["content-type"].startswith("image/svg+xml")
+    assert "max-age" in first.headers["cache-control"]
+    assert c.get(f"/api/projects/{pid}/thumb.svg").headers["cache-control"] == "no-store"  # v가 없으면 언제 것인지 모른다
+    # 그림을 그려도 집 기록은 그대로다 (버전이 오르면 열어 둔 화면이 다시 읽는다)
+    assert c.get("/api/me/projects", headers=h).json()[0]["version"] == before["version"]
+    oid = c.get(f"/api/projects/{pid}/room").json()["objects"][0]["object_id"]
+    r = c.put(f"/api/projects/{pid}/objects/{oid}/hidden", json={"hidden": True}, headers=h)
+    assert r.status_code == 200, r.text
+    after = c.get("/api/me/projects", headers=h).json()[0]
+    assert after["version"] > before["version"]
+    assert c.get(f"/api/projects/{pid}/thumb.svg?v={after['version']}").text != first.text
+    assert c.get("/api/projects/p_999/thumb.svg").status_code == 404
