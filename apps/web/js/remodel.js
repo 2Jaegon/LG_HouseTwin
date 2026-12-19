@@ -1767,6 +1767,7 @@ export async function customer(pid) {
   window.__lgbOpenPreview = (sku) => beginCatalogPlacement(sku); // 점검용: 배치 미리보기 바로 열기 (PC 목록의 배치하기는 손에 들기라)
   window.__lgbDraftMove = (xz, yaw) => updateCatalog({ center_xz: xz, ...(yaw == null ? {} : { yaw_rad: yaw }) }); // 점검용: 미리보기를 그 자리로
   window.__lgbRoomMarked = () => viewer.roomMarked(); // 점검용: 3D 바닥에 영역·방 테두리가 떠 있나
+  window.__lgbPhoto = () => viewer.snapshot(); // 점검용: 실사에 보내는 사진
   window.__lgbBounds = id => viewer.drawnBox(id);
   window.__lgbDoorNode = (id,part) => viewer.doorNode(id,part);
   window.__lgbLights = () => project?.scene_state.ceiling_lights || [];

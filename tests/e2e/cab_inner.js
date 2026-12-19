@@ -103,6 +103,21 @@ const ok = (c, s) => { console.log(c ? "  ok" : "FAIL", s); if (!c) fails++; };
       await call("DELETE", `/placements/${id}`); await page.waitForTimeout(2500);
     }
 
+    console.log("사진에는 문을 달고");
+    const shut = (await call("POST", "/cabinets", { kind: "wall", parts: { style: "door" } })).placement.placement_id;
+    await page.waitForTimeout(3000); await pick(page, shut, "inner"); await look(page, shut); await page.waitForTimeout(1500);
+    const photo = () => page.evaluate(async () => { // 실사에 보내는 사진 가운데 절반의 밝기
+      const im = new Image(); im.src = window.__lgbPhoto().image; await im.decode();
+      const c = document.createElement("canvas"); c.width = im.width; c.height = im.height; const g = c.getContext("2d"); g.drawImage(im, 0, 0);
+      const d = g.getImageData(im.width / 4, im.height / 4, im.width / 2, im.height / 2).data, out = []; for (let i = 0; i < d.length; i += 4) out.push((d[i] + d[i + 1] + d[i + 2]) / 3); return out;
+    });
+    const gap = (a, b) => a.reduce((n, v, i) => n + Math.abs(v - b[i]), 0) / a.length;
+    const p1 = await photo(); await page.waitForTimeout(1500); await shot(page, "10_사진뒤_안쪽");
+    await page.click('.cab-panel [data-pane-tab="size"]'); await page.waitForTimeout(2000);
+    const p2 = await photo();
+    ok(gap(p1, p2) < 2, `안쪽 탭을 보고 있어도 실사 사진에는 문이 달려 있다 (밝기 차 ${gap(p1, p2).toFixed(2)})`);
+    await call("DELETE", `/placements/${shut}`); await page.waitForTimeout(2500);
+
     console.log("벽면 세트");
     let run = null; // 문·창을 안 막는 첫 자리
     for (const q of room.walls) for (const at of [3000, 2000, 1000, 0]) run ||= await call("POST", "/runs", { wall_id: q.wall_id, absolute: true, rows: { base: [{ kind: "base", parts: { style: "drawer" }, s_mm: at }], wall: [{ kind: "wall", parts: { style: "open" }, s_mm: at }] } }).catch(() => null);
