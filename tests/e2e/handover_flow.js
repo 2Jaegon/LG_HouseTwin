@@ -79,7 +79,8 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
     await page.click('.mv.ho [data-tab="status"]');
     await page.waitForSelector(".mv.ho .ho-got");
     check("확인 현황에 업체 답", (await page.textContent(".mv.ho [role=tabpanel]")).includes("시공·설치"));
-    if (measure) check("잰 값에 '이 값으로 맞추기'", !!(await page.$(".mv.ho [data-apply]")));
+    // 답은 3초마다 묻는 새로고침으로 하나씩 온다: 앞의 확인만 먼저 떠 있을 수 있다
+    if (measure) check("잰 값에 '이 값으로 맞추기'", await page.waitForSelector(".mv.ho [data-apply]", { timeout: 15000 }).then(() => true, () => false));
     await page.click("#hoClose");
 
     // 4) 역할 링크로는 집을 못 바꾼다 (SHARE_GATE=1일 때만 의미)
