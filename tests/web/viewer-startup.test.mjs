@@ -24,7 +24,7 @@ test('WebGL과 관계없는 프로그램 오류는 숨기지 않는다', () => {
 });
 test('평면 대체 모드는 3D 모델·이미지·문 동작을 만들었다고 보고하지 않는다', () => {
   const v=planViewer();
-  assert.equal(v.planOnly,true);assert.equal(v.thumb(),null);assert.equal(v.snapshot(),null);
+  assert.equal(v.planOnly,true);assert.equal(v.snapshot(),null);
   assert.equal(v.cameraPose(),null);assert.equal(v.previewShot(),null);
   assert.equal(v.drawnBox('x'),null);assert.deepEqual(v.drawnBoxes(),[]);
   assert.equal(v.doorsOf('x'),null);assert.equal(v.setDoorsOpen('x',true),false);

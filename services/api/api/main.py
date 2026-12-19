@@ -17,7 +17,7 @@ from typing import Annotated, Literal, Optional
 from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Path, Query, Request, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, FiniteFloat, model_validator
 
@@ -722,6 +722,15 @@ def get_room(pid: str, s: Service = S):
     room["openings"] = [o for o in room["openings"] if not o.get("closet")]
     room["object_homes"] = s.object_homes(pid)
     return room
+
+
+@app.get("/api/projects/{pid}/thumb.svg")
+def home_thumb(pid: str, v: Optional[int] = None, s: Service = S):
+    """카드 그림. 주소의 v(집 버전)가 바뀌면 새로 받으니 브라우저가 오래 들고 있어도 된다"""
+    svg = s.home_thumb(pid)
+    if svg is None:
+        raise HTTPException(404, "그릴 벽이 없음")
+    return Response(svg, media_type="image/svg+xml", headers={"Cache-Control": "no-store" if v is None else "private, max-age=86400"})
 
 
 @app.put("/api/projects/{pid}/walls/{wid}/measured")
