@@ -1,6 +1,6 @@
 // 로그인·회원가입 창의 화면 내용. DOM 없이 글자만 만든다 (account.js가 넣고 단추를 잇는다). 테스트: tests/web/authview.test.mjs
 // - 로그인에는 고객·기사 고르기가 없다: 서버가 계정으로 안다. 기사 화면에서 열면 제목만 '기사 로그인'.
-// - 가입은 고객이 기본이고, 기사 가입은 아래 작은 링크.
+// - 가입은 고객이 기본이고, 설계·기사 가입은 아래 작은 링크.
 import { josa } from "./josa.js";
 
 const EMAIL = /^[^@\s]{1,64}@[^@\s]{1,190}\.[^@\s]{2,24}$/; // 서버 core/accounts.py EMAIL_RE와 같다
@@ -32,19 +32,21 @@ export function authShell(inner) {
 
 const field = (id, name, label, attrs) => `<label for="${id}">${label}</label><input id="${id}" name="${name}" required ${attrs}>`;
 
-function switches(signup, tech) {
-  const here = tech ? "technician" : "customer", other = tech ? "customer" : "technician";
-  const otherLine = tech ? "고객이신가요?" : "서비스 기사이신가요?";
-  const otherLink = `<a href="#" data-go="signup:${other}">${tech ? "고객으로 가입" : "기사로 가입"}</a>`;
+const WORK = { designer: "설계", technician: "기사" }; // 일하는 사람 계정
+
+function switches(signup, role) {
+  const work = WORK[role];
+  const others = work ? `고객이신가요? <a href="#" data-go="signup:customer">고객으로 가입</a>`
+    : `업체에서 오셨나요? ${Object.entries(WORK).map(([k, t]) => `<a href="#" data-go="signup:${k}">${t}로 가입</a>`).join(" ")}`;
   const first = signup
-    ? `이미 계정이 있나요? <a href="#" data-go="login:${here}">로그인</a>`
-    : `처음이세요? <a href="#" data-go="signup:${here}">${tech ? "기사 회원가입" : "회원가입"}</a>`;
-  return `<p class="auth-switch">${first}</p><p class="auth-switch sub">${otherLine} ${otherLink}</p>`;
+    ? `이미 계정이 있나요? <a href="#" data-go="login:${role}">로그인</a>`
+    : `처음이세요? <a href="#" data-go="signup:${role}">${work ? `${work} 회원가입` : "회원가입"}</a>`;
+  return `<p class="auth-switch">${first}</p><p class="auth-switch sub">${others}</p>`;
 }
 
 export function authHtml({ mode, role, reason = "" }, esc) {
   const signup = mode === "signup", tech = role === "technician";
-  const title = signup ? (tech ? "기사 회원가입" : "회원가입") : (tech ? "기사 로그인" : "로그인");
+  const title = `${WORK[role] ? `${WORK[role]} ` : ""}${signup ? "회원가입" : "로그인"}`;
   return authShell(`
     <h2 id="authH">${title}</h2>
     ${reason ? `<p class="auth-reason">${esc(reason)}</p>` : ""}
@@ -68,5 +70,5 @@ export function authHtml({ mode, role, reason = "" }, esc) {
       <p class="auth-note">관리자가 확인하고 승인하면 상담 요청과 스캔 등록을 쓸 수 있어요.</p>` : ""}
     <p class="auth-err" id="authErr" role="alert" hidden></p>
     <button class="primary auth-go">${signup ? "가입하기" : "로그인"}</button>
-    ${switches(signup, tech)}`);
+    ${switches(signup, role)}`);
 }

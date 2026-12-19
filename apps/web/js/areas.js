@@ -3,6 +3,9 @@
 // 화면에 나오는 차례 그대로. 방·드레스룸은 침실처럼, 식당은 주방처럼, 세탁실은 다용도실처럼 자리를 찾는다 (서버 PARENT)
 export const PURPOSE = { kitchen: "주방", dining: "식당", living: "거실", bedroom: "침실", room: "방", dressroom: "드레스룸", bathroom: "욕실",
   utility: "다용도실", laundry: "세탁실", entrance: "현관", veranda: "베란다", other: "기타" };
+/** 용도별 영역 색. 평면도(style.css .plan .zone.*)와 같은 값이라 3D 바닥과 평면도 색이 맞는다 */
+export const ZONE_HEX = { kitchen: "#a50034", dining: "#c0573a", living: "#2a6fb0", bedroom: "#8a6bb8", room: "#a88fd6", dressroom: "#b0608f", bathroom: "#3aa3c2",
+  utility: "#3f8f8a", laundry: "#2c6e66", entrance: "#b07a3a", veranda: "#8c8a84", other: "#5d8a3a" };
 const PARENT = { room: "bedroom", dressroom: "bedroom", dining: "kitchen", laundry: "utility" };
 /** 추천·비교에서 보는 큰 용도 (방 → 침실, 세탁실 → 다용도실). 서버 recommender/areas.py kind_of와 같다 */
 export const kindOf = (p) => PARENT[p] || p;
