@@ -22,7 +22,15 @@ const back = (x) => mm(x.center_xz[0] - x.size_m[2] / 2), front = (x) => mm(x.ce
   const ready = async () => { await page.waitForSelector("#lib [data-sku]", { timeout: 120000 }); await page.waitForTimeout(7000); await page.keyboard.press("Escape");
     await page.evaluate(() => window.__lgbCam({ pos: [0.6, 2.2, -2], target: [-5.5, 1.3, -2] })); await page.waitForTimeout(1200); };
   const pid = page.url().match(/p_\w+/)[0], tok = decodeURIComponent((page.url().match(/[?&]t=([^&]+)/) || [])[1] || "");
-  const call = async (p, body, method = "POST") => (await fetch(`${api}/api/projects/${pid}${p}`, { method, headers: { "Content-Type": "application/json", "X-Share-Token": tok }, body: body ? JSON.stringify(body) : undefined })).json().catch(() => null);
+  // 운영 서버는 누가 머지하면 몇 초 다시 켜진다: 502·연결 끊김은 다시 부른다 (안 그러면 시험 집이 남는다)
+  const send = async (p, body, method) => {
+    for (let n = 0; ; n++) {
+      const r = await fetch(`${api}/api/projects/${pid}${p}`, { method, headers: { "Content-Type": "application/json", "X-Share-Token": tok }, body: body ? JSON.stringify(body) : undefined }).catch(() => ({ status: 503 }));
+      if (r.status < 502 || n >= 12) return r;
+      await page.waitForTimeout(5000);
+    }
+  };
+  const call = async (p, body, method = "POST") => (await send(p, body, method)).json().catch(() => null);
   const all = async () => (await call("", null, "GET")).scene_state.placements;
   const one = async (id) => (await all()).find((q) => q.placement_id === id);
   const at = (z, y, x = -5.5) => page.evaluate(([x, z, y]) => window.__lgbToScreen([x, z], y), [x, z, y]);
@@ -90,6 +98,6 @@ const back = (x) => mm(x.center_xz[0] - x.size_m[2] / 2), front = (x) => mm(x.ce
     const [b, f] = [await one(base.placement_id), await one(first.placement_id)];
     check("깊이 맞추기: 상부장과 하부장 앞면·뒷면이 한 줄", front(b) === front(f) && back(b) === back(f), `앞 ${front(b)} / ${front(f)}`);
     check("화면 오류 없음", !errors.length, errors.join(" | "));
-  } finally { const gone = await fetch(`${api}/api/projects/${pid}`, { method: "DELETE", headers: { "X-Share-Token": tok } }); check("시험 집 지움", gone.status === 204, `${pid} ${gone.status}`); await browser.close(); }
+  } finally { const gone = await send("", null, "DELETE"); check("시험 집 지움", gone.status === 204, gone.status === 204 ? pid : `${gone.status} ${page.url()}`); await browser.close(); }
   console.log(failed ? `실패 ${failed}건` : "모두 통과"); process.exit(failed ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });
