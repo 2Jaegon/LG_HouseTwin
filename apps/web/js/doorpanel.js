@@ -80,3 +80,11 @@ export function toggleDoorsNow(viewer, id, category) {
   viewer.setDoorsOpen(id, !doors.open);
   return "";
 }
+
+/** 걸어 보기에서 가전을 눌렀을 때 (지예 12-19): 누른 문·서랍(part) 하나만 여닫고, 몸통을 눌렀으면 모두 함께.
+ *  used = 누르기를 썼는지 (문 없는 제품이면 false: 화면을 누른 것으로 친다), message = 알려 줄 문구 */
+export function tapDoors(viewer, id, part, category) {
+  const doors = viewer.doorsOf(id), p = doors?.parts.find((x) => x.id === part);
+  if (p) { viewer.setDoorPart(id, part, doors.state[part] > 0 ? 0 : p.max); return { used: true, message: "" }; }
+  return { used: doorSupport(category, !!doors) !== "none", message: toggleDoorsNow(viewer, id, category) };
+}

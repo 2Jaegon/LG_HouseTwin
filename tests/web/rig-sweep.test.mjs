@@ -315,3 +315,18 @@ test('viewer includes current non-rig product geometry in its cache key', async 
   products.children[0].material.color.set('#ff0000');
   assert.equal(api.rigSweepStateKey(), loaded, 'material-only changes do not need another physical sweep');
 });
+
+// 걸어 보기에서 철망 래크 누르기: 외곽 상자는 제품 기준으로 재야 비스듬히 놓아도 닫힌 몸통 밖으로 나오지 않는다
+test('비스듬히 놓은 제품도 닫힌 옆판을 누르면 서랍이 아니고, 열린 앞에서 누르면 래크다', async () => {
+  const {drawerAt} = await import(await moduleUrl(new URL('js/rigs/sweep.js', WEB)));
+  for (const yaw of [0, Math.PI / 4, 2]) {
+    const root = new THREE.Group(), body = new THREE.Mesh(new THREE.BoxGeometry(.6, .8, .6)), rack = new THREE.Group();
+    rack.name = 'Rack_lower'; rack.add(new THREE.Mesh(new THREE.BoxGeometry(.5, .2, .5)));
+    root.add(body, rack); root.position.set(3, 0, -2); root.rotation.y = yaw; root.updateMatrixWorld(true);
+    const cast = (from, to) => { const a = new THREE.Vector3(...from).applyMatrix4(root.matrixWorld), b = new THREE.Vector3(...to).applyMatrix4(root.matrixWorld); return new THREE.Ray(a, b.sub(a).normalize()); };
+    const parts = [{ id: 'DoorHinge', kind: 'door' }, { id: 'Rack_lower', kind: 'drawer' }];
+    for (const z of [-.28, 0, .28]) assert.equal(drawerAt(root, parts, cast([2, 0, z], [.3, 0, z]), 1.7), null, `${yaw} 옆판 ${z}`);
+    assert.equal(drawerAt(root, parts, cast([0, .05, 2], [0, 0, -.3]), 2.3), 'Rack_lower', `${yaw} 안쪽 벽 앞의 래크`);
+    assert.equal(drawerAt(root, parts, cast([0, .35, 2], [0, .35, -.3]), 2.3), null, `${yaw} 래크 위 빈 곳`);
+  }
+});

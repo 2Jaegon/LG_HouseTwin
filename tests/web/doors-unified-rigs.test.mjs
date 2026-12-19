@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {MeshoptDecoder} from '../../apps/web/vendor/meshopt/meshopt_decoder.module.js';
-import {driveRig,rigParts} from '../../apps/web/js/rigs/parts.js';
+import {driveRig,partOf,rigParts} from '../../apps/web/js/rigs/parts.js';
 
 const WEB=new URL('../../apps/web/',import.meta.url),THREE_URL=new URL('vendor/three/three.module.min.js',WEB).href;
 const rewritten=new Map();
@@ -78,5 +78,26 @@ for(const [sku,make] of Object.entries(RIG_MAKERS))test(`실제 ${sku}: 모두 �
     assert.equal(driver.anyOpen(),false);
     assert.deepEqual([loaded.root.position.toArray(),loaded.root.quaternion.toArray(),loaded.root.scale.toArray()],pose,'실제 배치 변환은 유지');
     assert.deepEqual(JSON.parse(fs.readFileSync(new URL(`models/products/rigs/${sku}.json`,WEB),'utf8')),source,'공식 각도·원본 사양 유지');
+  }finally{controller.dispose();loaded.root.traverse(node=>{node.geometry?.dispose();});}
+});
+
+// 걸어 보기에서 누르기: 실제 모델의 문·서랍 메시를 맞히면 그 부위가 잡혀야 한다 (이름이 어긋나면 늘 모두 열기가 된다)
+for(const sku of Object.keys(RIG_MAKERS))test(`실제 ${sku}: 문·서랍마다 그 부위로 잡히는 면이 있다`,async()=>{
+  const loaded=await model(sku,readSpec(sku)),parts=rigParts(loaded.spec),controller=RIG_MAKERS[sku](loaded.root,loaded.spec),hit=new Set();
+  try{
+    loaded.root.traverse(node=>{if(node.isMesh)hit.add(partOf(node,parts));});
+    for(const p of parts)assert.ok(hit.has(p.id),`${sku}/${p.id}`);
+  }finally{controller.dispose();loaded.root.traverse(node=>{node.geometry?.dispose();});}
+});
+
+test('바깥 문을 닫으면 안쪽 매직스페이스도 닫힌 것으로 친다 (다음에 누르면 바로 열린다)',async()=>{
+  const sku='S834MEE111',loaded=await model(sku,readSpec(sku)),parts=rigParts(loaded.spec);
+  const controller=RIG_MAKERS[sku](loaded.root,loaded.spec),driver=driveRig(controller,parts);
+  const [magic,hinge]=Object.entries(loaded.spec.hinges).find(([,h])=>h.parent);
+  try{
+    driver.set(magic,110);driver.set(hinge.parent,90);driver.set(hinge.parent,0);
+    for(let i=0;i<40;i++)driver.update(.05);
+    assert.equal(controller.snapshot().doors[magic],0);
+    assert.equal(driver.state()[magic],0);assert.equal(driver.anyOpen(),false);
   }finally{controller.dispose();loaded.root.traverse(node=>{node.geometry?.dispose();});}
 });

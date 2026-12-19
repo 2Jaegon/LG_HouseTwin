@@ -11,6 +11,12 @@ export function doorSupport(category, hasRig) {
   return DOOR_CATEGORIES.has(category) ? "pending" : "none";
 }
 
+/** 누른 메시가 속한 문·서랍: 위로 올라가며 처음 만나는 부위 id. 몸통이거나 문 자료가 없으면 null */
+export function partOf(object, parts) {
+  for (let n = object; n; n = n.parent) if (parts?.some((p) => p.id === n.name)) return n.name;
+  return null;
+}
+
 const FIXED = {
   door_main: "문", door_left: "왼쪽 문", door_right: "오른쪽 문",
   door_upper_left: "왼쪽 위 문", door_upper_right: "오른쪽 위 문", door_lower_left: "왼쪽 아래 문", door_lower_right: "오른쪽 아래 문",
@@ -64,7 +70,7 @@ export function rigParts(spec) {
     stops.push({ key: "mid", value: max / 2 }, { key: "full", value: max });
     // DoorHinge는 식기세척기(래크·자동문열림이 있는 아래로 여는 문)와 세탁기·건조기(옆으로 여는 문)가 같이 쓴다
     const label = id === "DoorHinge" && spec.rack_unlock_deg == null && spec.auto_dry_deg == null ? "문" : partLabel(id);
-    return { id, kind: "door", label, max, official: officialDeg != null, officialDeg,
+    return { id, kind: "door", label, max, parentDoor: h.parent ?? null, official: officialDeg != null, officialDeg,
       referenceDeg: h.official_reference_deg ?? main?.official_reference_deg ?? null, stops };
   });
   // 서랍이 붙은 문: 사양의 parent_door, 없으면 이름(위·아래, 왼쪽·오른쪽)으로, 문이 하나면 그 문. 앞으로 빼는 서랍은 문 없음
@@ -129,6 +135,7 @@ export function driveRig(c, parts) {
     if (p.kind === "door") {
       // 서랍이 나올 만큼 안 열리는 문이면 붙은 서랍부터 넣는다 (컨트롤러도 같은 규칙)
       for (const d of parts) if (d.kind === "drawer" && d.door === id && v < d.needDeg && goal[d.id] > 0) closeDrawer(d.id);
+      if (v === 0) for (const d of parts) if (d.parentDoor === id) goal[d.id] = 0; // 바깥 문을 닫으면 안쪽 매직스페이스도 컨트롤러가 닫는다
       goal[id] = v;
       call(() => c.setDoor(id, v, { animate }));
       return v;

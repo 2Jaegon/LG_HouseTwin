@@ -464,3 +464,21 @@ test("문 자리에 선 채 문을 닫으면 문 밖으로 비켜 선다", async
   assert.ok(Math.abs(p[1] - 1.45) < 0.05 && p[0] > 3, "선 쪽(오른쪽)으로 비킨다");
   assert.deepEqual(freeSpot([1.5, 1.45], w), [1.5, 1.45], "막히지 않으면 그대로");
 });
+
+// 2026-12-19 지예: 걸어 보기에서 가전을 누르면 문이 열리게
+test("걸어 보기 안내에 가전도 눌러 연다는 말이 있다", async () => {
+  const { walkHint } = await import("../../apps/web/js/walk.js");
+  for (const o of [{ touch: true }, { locked: true }, {}]) assert.match(walkHint(o), /문·가전/, JSON.stringify(o));
+});
+
+test("누르기는 가장 앞에 보이는 것 하나: 방문이면 방문, 가전이면 편집기에 넘기고, 나오면 문을 들어올 때대로", async () => {
+  const { readFileSync } = await import("node:fs");
+  const read = (f) => readFileSync(new URL(`../../apps/web/js/${f}.js`, import.meta.url), "utf8");
+  const src = read("viewer"), tap = src.slice(src.indexOf("const tapWalk"), src.indexOf("const walkTick"));
+  assert.match(tap, /setDoorOpen\(/);
+  assert.match(tap, /handlers\.onWalkTap\?\.\(/);
+  assert.equal((src.match(/tapWalk\(/g) || []).length, 2, "마우스 고정 중 누르기와 톡 누르기가 같은 함수를 쓴다");
+  const leave = src.slice(src.indexOf("} else if (!world && walk) {"), src.indexOf("walking() { return !!walk; }"));
+  assert.match(leave, /walk\.rigs[\s\S]*restore\(/, "걸어 보기에서 연 가전 문은 나올 때 되돌린다");
+  assert.match(read("remodel"), /onWalkTap:[^\n]*tapDoors\(/);
+});
