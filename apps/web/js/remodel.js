@@ -71,7 +71,7 @@ import { startTour, tourSeen } from "./tour.js";
 import { snapPose, SNAP_WALL_M, SNAP_YAW, lateralPadding, homeSnap, wallPieces, HOME_SNAP_M, HOME_NEAR_M } from "./snap.js";
 import { elevWall, elevItems, elevOpenings, elevSvg, slideTo as elevSlide, liftTo, dropAt, SNAP_MM } from "./cabelev.js";
 import { bodiesFrom, body as colBody, moveThrough, wallLines, sweep, floorsFrom, fitsFloor, tucks, penetration, thinWalls } from "./collide.js";
-import { normRect, boxPick, footprint, bodyOf, cornersOf, refuseReason, unitIds, toggle, pivotOf, moveBlocked, turnFootprint, longPress, deleteTargets } from "./boxselect.js";
+import { normRect, boxPick, footprint, bodyOf, cornersOf, refuseReason, unitIds, toggle, pivotOf, moveBlocked, turnFootprint, longPress, deleteTargets, aimSet } from "./boxselect.js";
 import { slotPose, DOOR_BACK_M } from "./slot.js";
 import { stretchTo, handlesFor, objectHandles, objectItem } from "./stretch.js";
 import { hangAtRay, hangNear, defaultBase, clampBase } from "./wallmount.js";
@@ -743,7 +743,7 @@ export async function customer(pid) {
         return;
       }
       if (!project || !room) return; // 집을 다 받기 전에 누른 것은 넘긴다
-      if (aimPick) { aimPick(hit, point); return; } // 하우니 포인터: 고르기만 하고 다른 동작은 하지 않는다
+      if (aimPick) { aimPick(hit, point, event); return; } // 하우니 포인터: 고르기만 하고 다른 동작은 하지 않는다
       if (runEd?.furnitureReviewActive?.()) {
         if (hit?.type === "object" || hit?.type === "placement") runEd.pickReviewFurniture(hit.id);
         return;
@@ -1774,6 +1774,7 @@ export async function customer(pid) {
   window.__lgbRunPick = (wid) => { if (runEd?.picking()) runEd.pickWall(wid); }; // 3D 벽 클릭과 같은 경로
   window.__lgbCam = (c) => viewer.setCamera(c);
   window.__lgbRoomDoors = () => viewer.roomDoors();
+  window.__lgbMulti = () => [...multi]; // 점검용: 같이 골라진 것 (세트·여러 개)
   window.__lgbSelect = (id) => { if (!project) return; selPl = id; selObj = null; draw(); renderInspector(); };
   window.__lgbSelectObj = (id) => { if (!project) return; selPl = null; selObj = id === undefined ? room.objects.find((o) => o.plan_builtin)?.object_id ?? null : id; draw(); renderInspector(); return selObj; };
   const endRun = () => { const hd = studio.classList.contains("hd-on"); runEd = null; realState = null; studio.classList.remove("run-on", "hd-on", "hd-chat"); document.getElementById("hdToggle")?.remove();
@@ -5675,6 +5676,7 @@ export async function customer(pid) {
   const focusPlacement = (id) => {
     const x = project.scene_state.placements.find((q) => q.placement_id === id);
     if (!x) return;
+    multi = new Set(groupOf(id)?.ids || []); // 3D에서 누를 때와 같이 세트는 세트 전체
     selPl = id; selObj = null; setTab("sel"); draw(); renderInspector(); renderPlacements();
     viewer.lookAt(x.center_xz);
   };
@@ -6134,14 +6136,17 @@ export async function customer(pid) {
     if (aimPick) { stopAim(); return; }
     aimBtn.setAttribute("aria-pressed", "true"); studio.classList.add("aiming");
     document.addEventListener("keydown", aimEsc, true);
-    setHint("하우니에게 알려 줄 대상을 3D에서 누르세요 · Esc 취소");
-    aimPick = (hit, point) => {
-      const t = aimTarget(hit, point), h = t && hashOf(...t);
+    setHint("하우니에게 알려 줄 대상을 3D에서 누르세요 · 붙인 장은 세트로, Ctrl+클릭은 하나만 · Esc 취소");
+    aimPick = (hit, point, e) => {
+      // 붙이기로 묶인 장은 세트 전체. 그냥 누르기와 같이 Ctrl(⌘)을 누르면 그 장 하나만
+      const set = hit?.type === "placement" && !(e?.ctrlKey || e?.metaKey) ? aimSet(hit.id, project.scene_state) : null;
+      const t = set ? ["group", set.group_id] : aimTarget(hit, point), h = t && hashOf(...t);
       if (!h) { setHint("번호를 붙일 대상이 없는 곳이에요. 가구·가전·벽·문을 누르세요 · Esc 취소"); return; }
       const at = botIn.selectionStart ?? botIn.value.length, end = botIn.selectionEnd ?? at;
       const pre = botIn.value.slice(0, at), tag = `${pre && !/\s$/.test(pre) ? " " : ""}#${h} `;
       botIn.setRangeText(tag, at, end, "end");
       stopAim();
+      if (set && !runEd && !kitReal) { multi = new Set(set.ids); selPl = hit.id; selObj = null; draw(); renderInspector(); renderPlacements(); } // 3D에서도 세트가 골라진 게 보이게
     };
     syncZones(); // 빈 바닥을 누르면 그 영역이 대상이라 영역을 보여 준다
   };
