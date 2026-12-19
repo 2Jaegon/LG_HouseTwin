@@ -62,15 +62,14 @@ def test_new_fridge_housing_suggests_inside_and_carries_the_fridge(c, pid):
     assert fr2["center_xz"][0] - fr["center_xz"][0] == pytest.approx(moved["center_xz"][0] - x, abs=1e-6)
 
 
-def test_thicker_side_panel_changes_verdict_and_short_mm(c, pid):
+def test_thicker_side_panel_grows_the_cabinet_not_into_the_bay(c, pid):
+    """측판을 두껍게 하면 가전 칸이 아니라 겉 폭이 그만큼 는다 (지예 12-19: 설치 규격은 지킨다)."""
     cab = c.post(f"/api/projects/{pid}/cabinets", json={"kind": "fridge", "sku": "G646GBB031"}).json()["placement"]
     r = c.patch(f"/api/projects/{pid}/cabinets/{cab['placement_id']}", json={"parts": {"side_l": 25}})
     assert r.status_code == 200, r.text
     after = r.json()["placement"]
-    assert after["cab"]["outer_mm"]["w"] == 958
-    w = after["cab_check"]["axes"][0]
-    assert after["cab_check"]["verdict"] == "no_fit" and w["short_mm"] == 7 and w["have_mm"] == 915
-    assert inside(c, pid, cab["placement_id"])["verdict"] == "no_fit"
+    assert after["cab"]["outer_mm"]["w"] == 965 and after["cab_check"]["axes"][0]["have_mm"] == 922
+    assert after["cab_check"]["verdict"] == "fit" and r.json()["held"]
     back = c.patch(f"/api/projects/{pid}/cabinets/{cab['placement_id']}", json={"parts": {"side_l": 18}}).json()["placement"]
     assert back["cab_check"]["verdict"] == "fit"
 

@@ -1265,7 +1265,7 @@ export async function customer(pid) {
     const r = await post(`/api/projects/${pid}/cabinets/even`, { ids, what });
     remember(snap); // 되돌리면 크기와 자리를 그때대로 (세트 옆 장까지)
     const kept = (r.kept || []).length;
-    toast(what === "w" ? "고른 장을 같은 너비로 맞췄어요" : `붙은 낮은 장 높이를 가장 높은 장에 맞췄어요${kept ? `. ${kept}개는 넣은 제품 설치 규격 때문에 그대로 뒀어요` : ""}`);
+    toast(what === "w" ? (kept ? `제품이 든 장 ${kept}개는 설치 규격 폭을 지키고, 나머지를 같은 너비로 맞췄어요` : "고른 장을 같은 너비로 맞췄어요") : `붙은 낮은 장 높이를 가장 높은 장에 맞췄어요${kept ? `. ${kept}개는 넣은 제품 설치 규격 때문에 그대로 뒀어요` : ""}`);
   });
   // 고른 것이 바뀌면: 하나만 남으면 그것을 하나 고른 상태로, 둘 이상이면 임시 묶음으로
   const selChanged = () => {
@@ -1873,6 +1873,7 @@ export async function customer(pid) {
       homeProfile: () => homeInfo?.profile,
       homeOwned: () => homeInfo?.owned,
       homeChanged: home => {homeInfo=home;},
+      hauniPending: () => Boolean(botForm.dataset.busy),
       areaFinishes:()=>FIN,
       areaExisting:zone=>zone?[
         ...(realState||project.scene_state).placements.filter(p=>designZoneAt([zone],p.center_xz)).map(p=>({id:p.placement_id,sku:p.sku,name:nameOf(p.sku)})),
@@ -4134,7 +4135,8 @@ export async function customer(pid) {
     if (x.cab) { // 맞춤장: 외경을 바꾸고, 잡지 않은 끝이 그대로 있게 가운데도 같이
       remember(groupOf(base.id) ? { kind: "multi", steps: [{ kind: "cabPatch", id: base.id, body: { outer_mm: { ...x.cab.outer_mm }, center_xz: [...base.xz] } }, ...cabSnap(setMates([base.id]).filter((i) => i !== base.id)).steps] }
         : { kind: "cabPatch", id: base.id, body: { outer_mm: { ...x.cab.outer_mm }, center_xz: [...base.xz] } }); // 세트면 비켜 선 옆 장도 되돌린다
-      await api(`/api/projects/${pid}/cabinets/${base.id}`, { method: "PATCH", body: JSON.stringify({ outer_mm: { [axis]: Math.round(r.w * 1000) }, center_xz: r.xz }) });
+      const got = await api(`/api/projects/${pid}/cabinets/${base.id}`, { method: "PATCH", body: JSON.stringify({ outer_mm: { [axis]: Math.round(r.w * 1000) }, center_xz: r.xz }) });
+      if (got?.held) toast(got.held); // 든 제품 설치 규격에서 멈췄을 때
       await refresh(true);
       return;
     }
@@ -5235,7 +5237,7 @@ export async function customer(pid) {
     box.querySelector("[data-ad-open]")?.addEventListener("change", (e) => setView({ open: e.target.checked ? 1 : 0 }));
     wireCabPanel(box, x, {
       close: () => { selPl = null; draw(); renderInspector(); renderPlacements(); },
-      patch: (body) => cabCall(() => { if (body.outer_mm || body.inside_mm || body.parts) remember(cabSnap(body.parts ? [x.placement_id] : setMates([x.placement_id]))); else rememberPlacement(x.placement_id); return api(`/api/projects/${pid}/cabinets/${x.placement_id}`, { method: "PATCH", body: JSON.stringify(body) }); }),
+      patch: (body) => cabCall(async () => { if (body.outer_mm || body.inside_mm || body.parts) remember(cabSnap(body.parts && !body.outer_mm && !body.inside_mm ? [x.placement_id] : setMates([x.placement_id]))); else rememberPlacement(x.placement_id); const got = await api(`/api/projects/${pid}/cabinets/${x.placement_id}`, { method: "PATCH", body: JSON.stringify(body) }); if (got?.held) toast(got.held); }),
       appliance: (sku, resize) => cabCall(() => { // 되돌리면 제품과 장 크기·자리를 세트 옆 장까지 그때대로
         const back = { kind: "cabApp", id: x.placement_id, sku: app?.sku || null };
         remember(resize ? { kind: "multi", steps: [back, ...cabSnap(setMates([x.placement_id])).steps] } : back);
@@ -6384,6 +6386,18 @@ export async function customer(pid) {
         wait.querySelectorAll("[data-hd-say]").forEach((b) => (b.onclick = () => { if(runEd!==target||target.regionToken?.()!==responseRegion){toast('영역이 바뀌었어요. 현재 영역에서 다시 골라 주세요');return;}const c=d.ask.choices[+b.dataset.hdSay],mode=applianceChoiceMode(c);if(mode)showHauniAppliances(mode);else if(c.action==='finish-profiles')showHauniDesignFinishes();else if(typeof c.say==='string'){wait.querySelector('.chips')?.remove();ask(c.say);} }));
         if(r.actions.includes('catalog'))setHauniView('mine');
         else if(r.actions.includes('recommend')||r.actions.includes('manual'))showHauniAppliances(r.actions.includes('manual')?'manual':'recommend');
+      } else if (d.type === "scene_clear") {
+        wait.innerHTML = `<p>${esc(d.message)}</p><div class="chips"><button type="button" class="chip" data-clear-scene>모두 치우기</button><button type="button" class="chip" data-cancel-clear>취소</button></div>`;
+        wait.querySelector("[data-clear-scene]").onclick = () => {
+          if (runEd?.hauni?.()) {
+            wait.innerHTML = "<p>메인 화면에서 다시 요청해 주세요.</p>";
+            return;
+          }
+          void ask(prompt, null, { clear_scene_version: d.version }, wait);
+        };
+        wait.querySelector("[data-cancel-clear]").onclick = () => {
+          wait.innerHTML = "<p>전체 치우기를 취소했어요.</p>";
+        };
       } else if (d.type === "message") {
         wait.innerHTML = `<p>${esc(d.message)}</p>`;
       } else if (d.type === "target_edit") { // '#번호'로 집은 대상만 고쳤다 (core/service_target.py)
