@@ -5,11 +5,29 @@ import { preparedChoices, surveyStep, nextRequested, ownedSubmission } from '../
 import { areaChatQuestion, areaChatChoices } from '../../apps/web/js/areadesign.js';
 import { designAppsHtml, designPanelHtml } from '../../apps/web/js/designdraft.js';
 
-test('the chosen kitchen starts with the same four choices on both sides', () => {
+test('유지 여부를 먼저 고른 뒤 새로 살 가전의 선택 방법이 열린다', () => {
+  const zone = { zone_id: 'k', purpose: 'kitchen', polygon_m: [[0,0],[4,0],[4,4],[0,4]] };
   const summary = { zone_id: 'k', zone_purpose: 'kitchen', guided_kitchen: true };
+  const fs = { hauni:true, areaFirst:true, scope:'kitchen', zone, skus:[] };
+  const modes = stage => areaChatChoices(stage).map(x => x.mode);
   assert.equal(areaChatQuestion(summary), '가전을 어떻게 준비할까요?');
   assert.deepEqual(areaChatChoices(summary), preparedChoices());
-  assert.deepEqual(preparedChoices().map(x => x.mode), ['keep', 'recommend', 'manual', 'none']);
+  assert.deepEqual(modes(summary), ['keep', 'buy', 'none']);
+  assert.doesNotMatch(designAppsHtml(fs, {}), /data-hd-prepare="(?:recommend|manual)"/);
+
+  const existing = designAppsHtml({...fs, pickMode:'keep'}, {});
+  assert.match(existing, /name="model"/);
+  assert.match(existing, /name="w"/);
+  assert.match(existing, /name="h"/);
+  assert.match(existing, /name="d"/);
+  assert.doesNotMatch(existing, /data-hd-prepare="(?:recommend|manual)"/);
+
+  const buying = {...summary, appliance_mode:'buy'};
+  assert.equal(areaChatQuestion(buying), '새로 살 가전을 어떻게 고를까요?');
+  assert.deepEqual(modes(buying), ['recommend', 'manual']);
+  const methods = designAppsHtml({...fs, pickMode:'buy'}, {});
+  assert.match(methods, /data-hd-prepare="recommend"/);
+  assert.match(methods, /data-hd-prepare="manual"/);
 });
 
 test('the survey reuses completed answers and accepts an undecided budget', () => {

@@ -134,7 +134,7 @@ test("'내 설계' 요약은 늘 맨 위에 있고, 상세를 열어도 남는�
   setExisting(fs, { id: "pl_1", sku: "F1" }, true);
   let html = designPanelHtml(fs, h);
   assert.ok(html.startsWith('<section class="hd-mine"'));
-  assert.match(html, /기존 가전/); assert.match(html, /현재 자리 유지/); assert.match(html, /새로 살 가전/);
+  assert.match(html, /유지할 가전/); assert.match(html, /현재 자리 유지/); assert.match(html, /새로 살 가전/);
   assert.match(html, /1,000,000원/); assert.match(html, /전기·급배수 변경은 현장 확인이 필요해요/);
   fs.detail = "C1";
   html = designPanelHtml(fs, h);

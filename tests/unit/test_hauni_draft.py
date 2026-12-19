@@ -233,3 +233,16 @@ def test_guided_kitchen_defaults_to_engine_order_and_only_applies_requested_prio
     assert (incidental["ask"] or {}).get("key") != "priority"
     assert read_design_turn("수납을 우선해 줘", draft)["patch"]["priority"] == "storage"
     assert read_design_turn("동선을 넓게 해 줘", draft)["patch"]["priority"] == "flow"
+
+
+
+def test_area_first_design_waits_for_a_3d_pick_for_start_and_switch():
+    zones = [{"zone_id": "k1", "name": "주방", "purpose": "kitchen"},
+             {"zone_id": "l1", "name": "거실", "purpose": "living"}]
+    draft = {"area_first": True, "zone_picker_3d": True, "zones": zones}
+    for text, current in [("주방을 꾸며 줘", {}), ("거실로 바꿔 줘", {"zone_id": "k1"})]:
+        result = read_design_turn(text, {**draft, **current})
+        assert result["patch"] == {}
+        assert result["ask"]["key"] == "zone"
+        assert result["ask"]["choices"] == []
+        assert "3D" in result["message"]
