@@ -18,6 +18,7 @@ smoked_oak,스모크 오크,wood,#7B6F62,,,,,,,vertical,front|body|accent,availa
 wenge_dark,웬지 다크 (가로 결),wood,#3B3027,,,,,,,horizontal,front|body|accent,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
 charcoal_oak,차콜 오크,wood,#35332F,,,,,,,vertical,front|body|accent,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
 marble_white_panel,결 대리석 도어,stone_veined,#E6E2DC,,,,,,,,front|body|accent,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
+marble_black_panel,블랙 결 석재 전면,stone_veined,#302A26,,,,,,,,front|body|accent,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
 cream_matte,크림 무광,matte,#E8DFCE,,,,,,,,front|body|accent,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
 oak_medium,미디엄 오크,wood,#A8845E,,,,,,,vertical,front|body|accent,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
 smoked_oak_dark,다크 스모크 오크,wood,#4B3B2D,,,,,,,vertical,front|body|accent,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
@@ -27,6 +28,7 @@ stone_warmbeige,웜베이지 스톤,stone,#DCCFBD,,,,,,,,top,available,화면에
 ceramic_dark,다크 세라믹,stone,#3B3936,,,,,,,,top,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
 marble_white,결 대리석 화이트,stone_veined,#ECE9E4,,,,,,,,top,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
 marble_darkvein,짙은 결 대리석,stone_veined,#DCD6D0,,,,,,,,top,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
+marble_black,블랙 결 석재,stone_veined,#302A26,,,,,,,,top,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
 travertine_beige,트래버틴 베이지,travertine,#CFC4B2,,,,,,,,top,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
 stone_lightgreige,라이트그레이지 스톤,stone,#D5CFC5,,,,,,,,top,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
 steel_brushed,브러시드 스테인리스,metal,#B7B5B0,,,,,,,,top,available,화면에서 보기 위한 근사 색. 실제 자재 색·제품이 아님
