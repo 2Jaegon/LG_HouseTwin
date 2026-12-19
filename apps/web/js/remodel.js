@@ -987,6 +987,7 @@ export async function customer(pid) {
   let decorList = [];
   const isDecor = (sku) => typeof sku === "string" && sku.startsWith("decor:");
   const decorOf = (sku) => decorList.find((d) => d.sku === sku);
+  const flatSkus = () => decorList.filter((d) => d.flat).map((d) => d.sku); // 러그처럼 바닥에 까는 것은 아무것도 막지 않는다
   const nameOf = (sku) => prodOf(sku)?.name || decorOf(sku)?.name || sku;
   // 받침 있으면 "을", 없으면 "를" (한글이 아니면 "을(를)")
   const eul = (w) => josa(w, "을");
@@ -1046,8 +1047,9 @@ export async function customer(pid) {
   // 붙는 자리를 벽의 어느 쪽에서 볼지: 지금 서 있는 자리(at) 쪽. 새로 놓는 것은 가리킨 자리가 집 안이면 그쪽, 아니면 집 가운데 쪽
   const snapSide = (xz, at, walls) => at || (fitsFloor([{ xz, yaw: 0, w: 0.01, d: 0.01 }], [0, 0], floorsFrom(room)) ? xz
     : walls.reduce((a, w) => [a[0] + (w.start[0] + w.end[0]) / 2 / walls.length, a[1] + (w.start[1] + w.end[1]) / 2 / walls.length], [0, 0]));
+  // 같이 옮겨 가는 것(장 안 제품·위에 올린 것)은 아직 예전 자리에 있으니 뺀다
   const snapMates = (skip) => project.scene_state.placements
-    .filter((q) => !skip.includes(q.placement_id) && q.size_m && !(q.base_m > 0) && q.sku !== "decor:rug" && !isPurifier(q.sku))
+    .filter((q) => !skip.includes(q.placement_id) && ![q.on, q.in_cab, q.host_of].some((id) => id && skip.includes(id)) && q.size_m && !(q.base_m > 0) && !flatSkus().includes(q.sku) && !isPurifier(q.sku))
     .map((q) => ({ xz: q.center_xz, yaw: q.yaw_rad, w: q.size_m[0], d: q.size_m[2], side: sideNeed(q.sku) }));
   const snapAt = (sku, size, xz, yaw, skipId = null, at = null) => {
     if (!size || !room || !project || !snappable(sku)) return null;
@@ -1071,7 +1073,9 @@ export async function customer(pid) {
     const ends = (ax, i) => [Math.min(...floor.map((q) => along(q, ax) - q.size_m[i] / 2)), Math.max(...floor.map((q) => along(q, ax) + q.size_m[i] / 2))];
     const [u0, u1] = ends(u, 0), [v0, v1] = ends(v, 2), cu = (u0 + u1) / 2, cv = (v0 + v1) / 2;
     const off = [u[0] * cu + v[0] * cv, u[1] * cu + v[1] * cv], walls = snapWalls(); // 끄는 장에서 덩어리 가운데까지
-    const r = snapPose({ xz: [xz[0] + off[0], xz[1] + off[1]], yaw: x.yaw_rad, w: u1 - u0, d: v1 - v0, solids: snapSolids(Math.max(...floor.map((q) => q.size_m[1]))) },
+    // 구성원이 요구하는 뒤·옆 여유. 이미 덩어리 뒤끝보다 앞에 선 만큼은 뺀다
+    const backOff = Math.max(0, ...floor.filter((q) => !isDecor(q.sku)).map((q) => (placeClear(q.sku)?.back || 0) / 1000 + SNAP_MARGIN_M - (along(q, v) - q.size_m[2] / 2 - v0)));
+    const r = snapPose({ xz: [xz[0] + off[0], xz[1] + off[1]], yaw: x.yaw_rad, w: u1 - u0, d: v1 - v0, backOff, side: Math.max(0, ...floor.map((q) => sideNeed(q.sku))), solids: snapSolids(Math.max(...floor.map((q) => q.size_m[1]))) },
       walls, snapMates(g.ids), h.valid);
     if (!(r.wall || r.side) || Math.abs(Math.atan2(Math.sin(r.yaw - x.yaw_rad), Math.cos(r.yaw - x.yaw_rad))) > 1e-3) return null;
     return { xz: [r.xz[0] - off[0], r.xz[1] - off[1]], yaw: x.yaw_rad };
@@ -1471,7 +1475,7 @@ export async function customer(pid) {
   // 평면도에서 끄는 놓은 가구: 3D에서 끌 때처럼 벽·빈자리에 붙이고, 막히면 닿는 자리에서 멈춘다
   const planDrag = (d, p, free) => {
     const target = [d.orig[0] + p[0] - d.start[0], d.orig[1] + p[1] - d.start[1]], x = d.set ? null : plOf(d.plid);
-    const sn = free || d.set ? null : x && snapAt(x.sku, x.size_m, target, d.yaw, d.plid, d.at || d.orig);
+    const sn = free ? null : d.set ? snapSet({ id: d.plid, group: true, valid: d.at || d.orig }, target) : x && snapAt(x.sku, x.size_m, target, d.yaw, d.plid, d.at || d.orig);
     const on = sn && !sn.slot ? sn : null, ids = d.set ? [d.plid, ...d.set.ids.filter((id) => id !== d.plid)] : [d.plid];
     // 붙일 때는 지금 선 자리에서부터 간다 (처음 자리에서 곧장 그으면 옆 장 모서리에 걸린다)
     const r = on ? blockMove(ids, on.yaw, d.at || d.orig, on.xz, undefined, target) : blockMove(ids, d.yaw, d.orig, target);
@@ -1480,13 +1484,13 @@ export async function customer(pid) {
   };
   // 가구가 드나드는 구멍: 문·트인 곳·창과 붙박이장 앞. 장 앞은 화면 문 목록(room.openings)에 없어서 따로 넣는다 (빠지면 막힌 벽이 된다)
   const passOpenings = () => [...room.openings, ...(room.closet_fronts || [])].filter((o) => !(project.scene_state.hidden_openings || []).includes(o.opening_id));
-  // 집에 원래 있던 가구의 제자리 {xz, yaw, taken}. taken = 그 사이 그 자리에 들어온 것의 id. 크기를 바꾼 가구는 제자리가 없다
+  // 집에 원래 있던 가구의 제자리 {xz, yaw, taken}. taken = 그 사이 그 자리에 들어온 것의 id. 크기를 바꾼 가구와 벽을 옮겨 못 들어가게 된 가구는 제자리가 없다
   const homeSpot = (id) => {
     const at = room?.object_homes?.[id], o = objOf(id);
     if (!at || !o || objHidden(id)) return null;
     const ss = project.scene_state, moved = ss.object_poses || {};
     const me = { ...bodiesFrom([], [], [o], [])[0], xz: [...at.center_xz], yaw: at.yaw_rad + Math.PI / 2 };
-    const came = bodiesFrom(ss.placements, [], room.objects.filter((q) => q.object_id !== id && moved[q.object_id] && !tucks(o.category, q.category)), [], { hidden: ss.hidden_objects || [] });
+    const came = bodiesFrom(ss.placements, [], room.objects.filter((q) => q.object_id !== id && moved[q.object_id] && !tucks(o.category, q.category)), [], { flat: flatSkus(), hidden: ss.hidden_objects || [] });
     return { xz: [...at.center_xz], yaw: at.yaw_rad, taken: came.find((b) => penetration(me, b)[0] > 0.002)?.id || null };
   };
   const objHome = (id) => { const h = homeSpot(id); return h && !h.taken ? h : null; };
@@ -1506,9 +1510,8 @@ export async function customer(pid) {
     const home = h && objHome(h.id), id = home && Math.hypot(xz[0] - home.xz[0], xz[1] - home.xz[1]) > 0.05 ? h.id : null;
     if (id === homeMark) return;
     homeMark = id;
-    if (!id) { syncOutlines(); return; }
-    const b = bodiesFrom([], [], [objOf(id)], [])[0];
-    viewer.setOutlines([{ id, xz: home.xz, yaw: home.yaw + Math.PI / 2, w: b.w, d: b.d, h: b.y1 - b.y0, y0: b.y0, tone: "cand" }]);
+    const b = id && bodiesFrom([], [], [objOf(id)], [])[0];
+    viewer.setHomeOutline(id ? { id, xz: home.xz, yaw: home.yaw + Math.PI / 2, w: b.w, d: b.d, h: b.y1 - b.y0, y0: b.y0, tone: "cand" } : null);
   };
   const blockObjectMove = (id, yaw, from, to, want=to,sweepOnly=false) => {
     const object=objOf(id);
@@ -1518,7 +1521,7 @@ export async function customer(pid) {
     mover.xz=[...from];mover.yaw=(yaw??object.yaw_rad??0)+Math.PI/2;
     const ss=project.scene_state;
     const tucked=room.objects.filter(o=>tucks(object.category,o.category)).map(o=>o.object_id); // 식탁·의자는 서로 지나간다
-    const obs=thinWalls(bodiesFrom(ss.placements,room.walls,room.objects,[],{hidden:[id,...tucked,...(ss.hidden_objects||[]),...(ss.hidden_walls||[])],openings:passOpenings()}));
+    const obs=thinWalls(bodiesFrom(ss.placements,room.walls,room.objects,[],{flat:flatSkus(),hidden:[id,...tucked,...(ss.hidden_objects||[]),...(ss.hidden_walls||[])],openings:passOpenings()}));
     const off=p=>[p[0]-from[0],p[1]-from[1]];
     const r=sweepOnly?sweep([mover],off(to),obs,{floors:floorsFrom(room)}):moveThrough([mover],off(to),off(want),obs,wallLines(room.walls,ss.hidden_walls||[],ss.placements),{floors:floorsFrom(room)});
     return {xz:[from[0]+r.delta[0],from[1]+r.delta[1]],hit:r.hit,normal:r.normal};
@@ -3689,7 +3692,7 @@ export async function customer(pid) {
       // 방향키도 같은 검사: 다른 가구·벽에 닿으면 그 자리에서 멈춘다 (돌리기만 할 때는 길이 없다)
       const to = [it.xz[0] + dx, it.xz[1] + dz];
       const home = it.kind === "object" && (dx||dz) ? objHome(it.id) : null, gap = (p) => Math.hypot(p[0]-home.xz[0],p[1]-home.xz[1]);
-      if (home && gap(to) < gap(it.xz) && gap(to) <= HOME_NEAR_M && Math.abs(Math.atan2(Math.sin(it.yaw-home.yaw),Math.cos(it.yaw-home.yaw))) <= SNAP_YAW) { to[0]=home.xz[0];to[1]=home.xz[1];dyaw=home.yaw-it.yaw; } // 제자리 쪽으로 밀어 가까워지면 쏙
+      if (home && Math.hypot(dx,dz) > NUDGE_FINE*1.5 && gap(to) < gap(it.xz) && gap(to) <= NUDGE/2 && Math.abs(Math.atan2(Math.sin(it.yaw-home.yaw),Math.cos(it.yaw-home.yaw))) <= SNAP_YAW) { to[0]=home.xz[0];to[1]=home.xz[1];dyaw=home.yaw-it.yaw; } // 한 번 더 눌러도 못 맞출 만큼 가까우면 쏙. 1 cm씩 옮길 때는 그대로
       const r = dx||dz?(it.kind === "placement"?blockMove([it.id],it.yaw,it.xz,to):blockObjectMove(it.id,it.yaw+dyaw,it.xz,to)):{xz:to,hit:null};
       blockNote(r.hit, r.normal);
       const next={...it,xz:r.xz,yaw:it.yaw+dyaw};
@@ -3824,7 +3827,7 @@ export async function customer(pid) {
   });
   // 여러 개 고른 것·그룹 윤곽 (그룹은 진한 빨강)
   const syncOutlines = () => {
-    if (!viewer || !project || homeMark) return; // 끄는 동안의 제자리 표시는 그대로 둔다
+    if (!viewer || !project) return;
     multi = new Set([...multi].filter((i) => plOf(i) || (selObjOf(i) && !objHidden(i)))); // 지워졌거나 치운 것은 고른 데서 뺀다
     const tmp = selTemp();
     viewer.setPivot?.(tmp && !boxRun ? selPivot(tmp) : null);
@@ -3914,6 +3917,7 @@ export async function customer(pid) {
     const walls=snapWalls();
     const others=project.scene_state.placements.filter(p=>p.size_m).map(p=>({
       xz:p.center_xz, yaw:p.yaw_rad, w:p.size_m[0], d:p.size_m[2], side:sideNeed(p.sku),
+      solid:!flatSkus().includes(p.sku) && (p.base_m||0)<(s.base_m||0)+s.size_m[1]-1e-6 && (p.base_m||0)+p.size_m[1]>(s.base_m||0)+1e-6,
     }));
     // PC에서 들고 다닐 때와 같은 거리에서 붙는다 (빌트인·맞춤장은 멀리서도, 장·가전은 20 cm 안). 붙지 않는 가구는 바짝 댈 때만
     const reach=snapReach(s.sku) ?? (snappable(s.sku)?SNAP_WALL_M:.06);
@@ -5106,7 +5110,7 @@ export async function customer(pid) {
     const canGroup = multi.size >= 2 && !(grp && multi.size === grp.ids.length && [...multi].every((i) => grp.ids.includes(i)));
     actBar.innerHTML = (canGroup ? actBtn("actGroup", "group", `그룹 만들기 (${multi.size})`) : "") + (grp ? `<span class="act-tag">그룹 ${grp.ids.length}개</span>` + actBtn("actUngroup", "ungroup", "그룹 해제") : "")
       + (!locked && x && !grp && !x.in_cab && !x.cab?.run && !x.stack_on && shownVerdict(x.verdict, x.reasons) === "no_fit" && fixable(x.reasons) ? actBtn("actFix", "fix", "맞추기", "primary") : "")
-      + (!locked && obj && (project.scene_state.object_poses || {})[obj.object_id] ? actBtn("actHome", "back", "제자리로", "primary") : "")
+      + (!locked && obj && room.object_homes?.[obj.object_id] && (project.scene_state.object_poses || {})[obj.object_id] ? actBtn("actHome", "back", "제자리로", "primary") : "")
       + (locked ? actBtn("actLock", "unlock", "고정 풀기") : actBtn("actMove", "move", "이동") + (hung || grp ? "" : actBtn("actRot", "rotate", "회전")))
       + (paintable ? actBtn("actColor", "color", "색") : "")
       + (locked ? "" : deco ? (f2 ? "" : actBtn("actSize", "size", "크기 조절")) + (canFill(x.sku) ? actBtn("actFill", "fill", "빈틈 맞춤") : "") : x && !hung ? actBtn("actAlign", "align", "벽에 붙이기") : obj ? actBtn("actSize", "size", "크기 조절") : "")

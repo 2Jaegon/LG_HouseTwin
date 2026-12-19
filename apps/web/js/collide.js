@@ -114,23 +114,23 @@ function near(movers, delta, obstacles) {
   return out;
 }
 
-function firstHit(movers, base, obstacles, dx, dy, stop = false) {
+function firstHit(movers, base, obstacles, dx, dy, stop = false, slack = 0) {
   for (const m of movers) for (const o of obstacles) {
     const [pen] = penetration(at(m, dx, dy), o);
     const was = base.get(m.id + "\u0000" + (o.key || o.id));
-    if (pen > (stop ? was - GAP_M : Math.max(was + EPS_M, CONTACT_M))) return [m, o]; // 겹친 만큼 더해 주면 조금씩 밀어 파고든다
+    if (pen > (stop ? was - GAP_M : Math.max(was + EPS_M, slack))) return [m, o]; // 겹친 만큼 더해 주면 조금씩 밀어 파고든다
   }
   return null;
 }
 
-function run(movers, delta, obstacles, base) {
+function run(movers, delta, obstacles, base, slack = 0) {
   const L = Math.hypot(delta[0], delta[1]);
   if (L < 1e-9) return [[0, 0], null];
   const n = Math.min(MAX_STEPS, Math.max(1, Math.ceil(L / STEP_M)));
   let lo = 0;
   for (let i = 1; i <= n; i++) {
     const t = i / n;
-    let hit = firstHit(movers, base, obstacles, delta[0] * t, delta[1] * t);
+    let hit = firstHit(movers, base, obstacles, delta[0] * t, delta[1] * t, false, slack);
     if (hit) {
       let hi = t;
       for (let k = 0; k < BISECT; k++) {
@@ -162,6 +162,8 @@ function obstacleSweep(movers, delta, obstacles) {
       dx += sx; dy += sy;
     }
   }
+  // 반올림만큼 빠듯한 틈 어귀에서 선 것이면 CONTACT_M까지 봐주고 끝까지 간다. 옆 장에 밀어 붙인 것(목표 코앞에서 선 것)은 닿기 전에 선 그대로
+  if (Math.hypot(delta[0] - dx, delta[1] - dy) > 1e-3 && !run(movers, delta, obs, base, CONTACT_M)[1]) return { delta: [r12(delta[0]), r12(delta[1])], hit: null, by: null, normal: null };
   return { delta: [r12(dx), r12(dy)], hit: o.id, by: m.id, normal: n ? [r12(n[0]), r12(n[1])] : null };
 }
 
@@ -305,7 +307,7 @@ export function moveThrough(movers, delta, want, obstacles, lines, { search = tr
   if (far <= PASS_WALL_M || !beyond(want)) return r;
   const free = (d) => fitsFloor(movers,d,floors) && !floorSweep(movers,d,floors) && gap(d) < far && beyond(d) && movers.every((m) => {
     const b = at(m, d[0], d[1]);
-    return indoors(b.xz, lines) && obstacles.every((o) => penetration(b, o)[0] <= CONTACT_M);
+    return indoors(b.xz, lines) && obstacles.every((o) => penetration(b, o)[0] <= EPS_M);
   });
   let spot = free(delta) ? delta : null;
   const reach = far + Math.max(...movers.map((m) => Math.hypot(m.w, m.d))) + PASS_WALL_T_M;

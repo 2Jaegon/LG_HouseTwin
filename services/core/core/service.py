@@ -3392,10 +3392,23 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
     OBJ_SIZE_MIN_M, OBJ_SIZE_MAX_M = (0.05, 0.02, 0.05), (8.0, 3.5, 8.0)  # 스캔 가구 폭·높이·깊이 (m)
 
     def object_homes(self, pid: str) -> dict:
-        """집에 원래 있던 가구가 처음 있던 자리 {id: {center_xz, yaw_rad}}. 화면이 가까이 끌면 제자리에 넣어 준다. 크기를 바꾼 것은 뺀다 (그 자리에 안 맞을 수 있다)."""
-        poses = self.get_project(pid)["scene_state"].get("object_poses") or {}
+        """집에 원래 있던 가구가 처음 있던 자리 {id: {center_xz, yaw_rad}}. 화면이 가까이 끌면 제자리에 넣어 준다. 크기를 바꾼 것과 그 사이 벽이 옮겨 와 안 맞는 것은 뺀다."""
+        from recommender.collide import floors_from
+        p, room = self.get_project(pid), self.get_room(pid)
+        poses = p["scene_state"].get("object_poses") or {}
+        walls, floors = [o for o in self._obstacles(room, p, []) if o.get("key")], floors_from(room)
         return {o.object_id: {"center_xz": [o.position[0], o.position[2]], "yaw_rad": o.yaw_rad}
-                for o in self._load_room(pid).objects if not (poses.get(o.object_id) or {}).get("size_m")}
+                for o in self._load_room(pid).objects
+                if not (poses.get(o.object_id) or {}).get("size_m") and self._home_open(o, walls, floors)}
+
+    HOME_SLACK_M = 0.05  # 처음부터 벽에 걸쳐 있던 만큼은 봐준다 (스캔 자리 오차)
+
+    def _home_open(self, base, walls: list[dict], floors: list) -> bool:
+        """처음 자리에 지금도 설 수 있는지: 벽을 옮기거나 새로 세워 그 자리를 잘랐으면 아니다."""
+        from recommender.collide import _object, fits_floor, penetration
+        me = _object(base.model_dump())
+        me = {**me, "w": max(0.01, me["w"] - 2 * self.HOME_SLACK_M), "d": max(0.01, me["d"] - 2 * self.HOME_SLACK_M)}
+        return fits_floor([me], (0, 0), floors) and not any(penetration(me, w)[0] > 0 for w in walls)
 
     def move_object(self, pid: str, object_id: str, center_xz, yaw_rad: float, size_m=None, check: str = "path") -> dict:
         """스캔 가구를 옮기거나 돌리거나 크기를 바꾼다. 스캔 파일은 그대로 두고 scene_state.object_poses에만 적는다.
@@ -3440,7 +3453,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             if home:  # 그 사이 새로 놓거나 옮겨 온 것만 막는다 (벽·그대로 있는 가구와는 처음부터 그 간격이었다)
                 first = _object(base.model_dump())
                 taken = next((o for o in obs if not o.get("key") and (o["id"] in poses or o["id"] not in cat) and penetration(first, o)[0] > 0.002), None)
-                home = taken is None
+                home = taken is None and self._home_open(base, [o for o in obs if o.get("key")], floors)
             if home or (check == "end" and fits_floor([mover], delta, floors) and fits([mover], delta, obs)):
                 hit = {"delta": delta, "hit": None}
             else:

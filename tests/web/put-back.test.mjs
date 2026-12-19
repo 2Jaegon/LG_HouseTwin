@@ -43,7 +43,7 @@ const mkRoom=()=>({walls:[wall('s',[0,0],[5,0]),wall('e',[5,0],[5,4]),wall('n',[
 const env=()=>{
   const room=mkRoom(),project={scene_state:{placements:[],hidden_walls:[],hidden_objects:[],hidden_openings:[],object_poses:{}}};
   const e={Math,Set,room,project,bodiesFrom,thinWalls,moveThrough,wallLines,penetration,sweep,fitsFloor,floorsFrom,homeSnap,HOME_SNAP_M,SNAP_WALL_M:.2,tucks:()=>false,
-    objOf:id=>room.objects.find(o=>o.object_id===id),plOf:id=>project.scene_state.placements.find(p=>p.placement_id===id),objHidden:()=>false};
+    objOf:id=>room.objects.find(o=>o.object_id===id),plOf:id=>project.scene_state.placements.find(p=>p.placement_id===id),objHidden:()=>false,flatSkus:()=>['decor:rug']};
   vm.createContext(e);
   vm.runInContext(slice('  const passOpenings =','\n  const poseFitsFloor =')+';Object.assign(globalThis,{objHome,blockObjectMove,snapObject})',e);
   return e;
@@ -102,13 +102,21 @@ test('맞춤장 세트도 통째로 벽 사이 빈자리에 들어간다 (간격
   // 폭 1.2 칸: 양옆에 다른 장, 세트(a·b)는 방 가운데로 꺼내 둔 상태
   const placements=[cab('a',1.2,2),cab('b',1.8,2),cab('l',.6,.35),cab('r',2.4,.35)],g={group_id:'g',ids:['a','b']};
   const room={walls:[wall('s',[0,0],[3,0]),wall('e',[3,0],[3,3]),wall('n',[3,3],[0,3]),wall('w',[0,3],[0,0])],openings:[],objects:[],floors:[[[0,0],[3,0],[3,3],[0,3]]]};
-  const e={Math,Set,room,project:{scene_state:{placements}},snapPose,wallPieces,bodiesFrom,fitsFloor,floorsFrom,standingWalls:()=>room.walls,snappable:()=>true,sideNeed:()=>0,isPurifier:()=>false,
-    isDecor:()=>true,slotAt:()=>null,snapReach:()=>.6,groupOf:()=>g,selTemp:()=>null,plOf:id=>placements.find(p=>p.placement_id===id)};
+  const e={Math,Set,room,project:{scene_state:{placements}},snapPose,wallPieces,bodiesFrom,fitsFloor,floorsFrom,standingWalls:()=>room.walls,snappable:()=>true,sideNeed:()=>0,isPurifier:()=>false,flatSkus:()=>[],SNAP_MARGIN_M:.03,placeClear:sku=>sku==='fridge'?{back:25}:null,
+    isDecor:sku=>sku.startsWith('decor:'),slotAt:()=>null,snapReach:()=>.6,groupOf:()=>g,selTemp:()=>null,plOf:id=>placements.find(p=>p.placement_id===id)};
   vm.createContext(e);
   const fn=vm.runInContext(slice('  const snapSolids =','\n  // 벽걸이 제품을 걸 수 있는 벽')+';snapSet',e);
   const r=fn({id:'a',group:true,valid:[1.35,1.0]},[1.35,.5]);
   assert.ok(near(r.xz,[1.2,.35]),`${r?.xz}`);
   assert.equal(fn({id:'a',group:true,valid:[1.35,2]},[1.35,2]),null,'멀면 붙지 않는다');
+  // 장 안에 든 제품은 아직 예전 자리에 있어도 피할 것이 아니다
+  placements.push({placement_id:'in',sku:'fridge',in_cab:'a',center_xz:[1.45,.35],yaw_rad:Math.PI/2,size_m:[.5,.8,.5],base_m:0});
+  assert.ok(near(fn({id:'a',group:true,valid:[1.35,1.0]},[1.35,.5]).xz,[1.2,.35]));
+  placements.pop();
+  // 묶음에 뒤 여유가 필요한 가전이 있으면 그만큼 벽에서 띄운다
+  placements[1].sku='fridge';
+  assert.ok(near(fn({id:'a',group:true,valid:[1.35,1.0]},[1.35,.5]).xz,[1.2,.405]));
+  placements[1].sku='decor:cab_base';
   placements[1].yaw_rad=0;
   assert.equal(fn({id:'a',group:true,valid:[1.35,1.0]},[1.35,.5]),null,'서로 다른 쪽을 보면 그대로 옮긴다');
 });
@@ -128,4 +136,24 @@ for(const off of [0,.1,-.2])test(`반올림만큼 빠듯한 장 사이에도 ${o
     const sn=snapPose({xz:want,yaw:U,w:.6,d:.6,reach:.6},walls,side,at),to=sn.wall||sn.side?sn.xz:want;
     const r=sweep([box('a',...at)],[to[0]-at[0],to[1]-at[1]],side);at=[at[0]+r.delta[0],at[1]+r.delta[1]];}
   assert.ok(near(at,[0,.35],3e-4),`${at}`);
+});
+
+// ---- 막지 않는 것 때문에 옆으로 비키지 않는다 (검토에서 나온 것) ----
+test('위에 달린 장이나 러그처럼 안 막는 것 옆에서는 비키지 않는다',()=>{
+  const over=[{xz:[.1,.25],yaw:Math.PI/2,w:.9,d:.35,side:0,solid:false}];
+  const r=put(.35,over);
+  assert.ok(Math.abs(r.xz[0]-.35)<1e-9,`${r.xz}`);
+});
+test('비스듬한 벽은 실제로 겹칠 때만 비킨다',()=>{
+  const walls=[...back,{start:[1.2,2.2],end:[3,.4],t:.1}];
+  const r=snapPose({xz:[.8,.6],yaw:Math.PI/2,w:.8,d:.6,side:0,backOff:0,reach:.6},walls,[],[0,3]);
+  assert.ok(Math.abs(r.xz[0]-.8)<1e-9,`${r.xz}`);
+});
+test('러그는 제자리를 차지한 것이 아니다',()=>{
+  const e=env(),out=[2.4,2];
+  e.room.objects[0].position=[out[0],1.1,out[1]];e.project.scene_state.object_poses.cl1={center_xz:out,yaw_rad:Math.PI/2};
+  e.project.scene_state.placements=[{placement_id:'r',sku:'decor:rug',center_xz:[4.5,2],yaw_rad:Math.PI,size_m:[1,.01,1]}];
+  assert.ok(e.objHome('cl1'));
+  const h=drag(e,{id:'cl1',valid:out,yaw:Math.PI/2},line(out,[4.5,2.1]));
+  assert.ok(near(h.valid,[4.56,2]),`${h.valid} (${h.hit})`);
 });

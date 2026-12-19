@@ -111,3 +111,30 @@ def test_chat_move_without_check_still_stops_at_the_wall(home):
     at = _xz(o)
     r = _put(c, pid, o["object_id"], [at[0], at[1] + 1.0], o["yaw_rad"])
     assert r.status_code == 422 or r.json().get("blocked")
+
+
+def test_first_spot_is_no_longer_home_after_the_wall_moved_into_it(home):
+    c, svc, pid = home
+    o = _closet(c, pid)
+    at = _xz(o)
+    _put(c, pid, o["object_id"], [at[0] - 2.0, at[1]], o["yaw_rad"], check="end")
+    room = svc._load_room(pid)
+    far = max(max(w.start[0], w.end[0]) for w in room.walls)
+    for w in room.walls:  # 장 뒤 바깥벽을 50 cm 안으로
+        w.start = (w.start[0] - 0.5 if w.start[0] == far else w.start[0], w.start[1])
+        w.end = (w.end[0] - 0.5 if w.end[0] == far else w.end[0], w.end[1])
+    svc._save_room(pid, room)
+    assert o["object_id"] not in c.get(f"/api/projects/{pid}/room").json()["object_homes"]
+    r = _put(c, pid, o["object_id"], at, o["yaw_rad"], check="end")
+    assert r.status_code == 422 or r.json().get("blocked"), r.text
+
+
+def test_rug_on_the_first_spot_does_not_take_it(home):
+    c, svc, pid = home
+    o = _closet(c, pid)
+    at = _xz(o)
+    _put(c, pid, o["object_id"], [at[0] - 2.0, at[1]], o["yaw_rad"], check="end")
+    r = c.post(f"/api/projects/{pid}/placements", json={"sku": "decor:rug", "center_xz": at, "yaw_rad": o["yaw_rad"], "snap": False, "size_m": [0.6, 0.01, 0.6]})
+    assert r.status_code in (200, 201), r.text
+    assert "blocked" not in _put(c, pid, o["object_id"], at, o["yaw_rad"], check="end").json()
+    assert _xz(_closet(c, pid)) == pytest.approx(at)

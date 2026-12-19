@@ -185,17 +185,17 @@ def _near(movers, delta, obstacles):
     return out
 
 
-def _first_hit(movers, base, obstacles, dx, dy, stop=False):
+def _first_hit(movers, base, obstacles, dx, dy, stop=False, slack=0.0):
     for m in movers:
         for o in obstacles:
             pen, _ = penetration(_at(m, dx, dy), o)
             was = base[(m["id"], o.get("key") or o["id"])]
-            if pen > (was - GAP_M if stop else max(was + EPS_M, CONTACT_M)):  # 겹친 만큼 더해 주면 조금씩 밀어 파고든다
+            if pen > (was - GAP_M if stop else max(was + EPS_M, slack)):  # 겹친 만큼 더해 주면 조금씩 밀어 파고든다
                 return m, o
     return None
 
 
-def _run(movers, delta, obstacles, base):
+def _run(movers, delta, obstacles, base, slack=0.0):
     """경로를 따라 처음 막히는 자리까지. (갈 수 있는 이동, 막은 것 (mover, obstacle) 또는 None)"""
     L = math.hypot(*delta)
     if L < 1e-9:
@@ -204,7 +204,7 @@ def _run(movers, delta, obstacles, base):
     lo = 0.0
     for i in range(1, n + 1):
         t = i / n
-        hit = _first_hit(movers, base, obstacles, delta[0] * t, delta[1] * t)
+        hit = _first_hit(movers, base, obstacles, delta[0] * t, delta[1] * t, slack=slack)
         if hit:
             hi = t
             for _ in range(BISECT):
@@ -255,6 +255,9 @@ def _obstacle_sweep(movers: list[dict], delta, obstacles: list[dict]) -> dict:
             moved = [_at(mm, dx, dy) for mm in movers]
             (sx, sy), _ = _run(moved, (tx, ty), obs, base)
             dx, dy = dx + sx, dy + sy
+    # 반올림만큼 빠듯한 틈 어귀에서 선 것이면 CONTACT_M까지 봐주고 끝까지 간다. 옆 장에 밀어 붙인 것(목표 코앞에서 선 것)은 닿기 전에 선 그대로
+    if math.hypot(delta[0] - dx, delta[1] - dy) > 1e-3 and not _run(movers, delta, obs, base, CONTACT_M)[1]:
+        return {"delta": [_r(delta[0]), _r(delta[1])], "hit": None, "by": None, "normal": None}
     return {"delta": [_r(dx), _r(dy)], "hit": o["id"], "by": m["id"], "normal": [_r(n[0]), _r(n[1])] if n else None}
 
 

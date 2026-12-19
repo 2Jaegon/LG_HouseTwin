@@ -300,3 +300,10 @@ def test_tiny_pushes_do_not_creep_into_neighbour():
     for _ in range(200):
         x += sweep([b("a", x)], (1e-4, 0.0), [b("b", 0.6)])["delta"][0]
     assert x <= 2.1e-4
+
+
+def test_pushing_into_neighbour_never_rests_overlapped():
+    # 포인터가 0.15 mm 파고든 자리를 가리켜도 닿기 직전에 선다 (판정이 '겹침'으로 보지 않게)
+    for over in (5e-5, 1.5e-4, 1.9e-4):
+        r = sweep([b("a", 0.0)], (0.1 + over, 0.0), [b("b", 0.7)])
+        assert penetration(b("a", r["delta"][0]), b("b", 0.7))[0] <= EPS_M

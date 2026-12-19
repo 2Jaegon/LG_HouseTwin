@@ -406,6 +406,8 @@ export function makeViewer(el, handlers = {}) {
   const outlineG = new THREE.Group();
   outlineG.name = "multiOutline";
   scene.add(outlineG);
+  const spotG = new THREE.Group(); // 들고 있는 가구의 제자리
+  scene.add(spotG);
   const outlineMats = { group: new THREE.LineBasicMaterial({ color: 0xa50034, depthTest: false, transparent: true, opacity: 0.95 }),
     pick: new THREE.LineBasicMaterial({ color: 0x4a4a4a, depthTest: false, transparent: true, opacity: 0.9 }),
     // 드래그로 고르는 중인 후보(파랑)와 옮기거나 돌리면 막히는 것(빨강). 선택 모드에서 고른 것은 파랑 진하게
@@ -1145,7 +1147,7 @@ export function makeViewer(el, handlers = {}) {
     // 옮기거나 돌리는 동안에는 위에 뜨는 메뉴가 물건을 가리지 않게 (.canvas.moving-item)
     const busy = !!(held && !held.dropping) || !!ringDrag || !!stretchDrag || !!dragging?.moved;
     if (busy !== wasBusy) { wasBusy = busy; el.closest(".canvas")?.classList.toggle("moving-item", busy); }
-    outlineG.visible = !held;
+    outlineG.visible = !held; spotG.visible = !!held;
     if (!held) return;
     placeHeld();
   }
@@ -2820,8 +2822,9 @@ export function makeViewer(el, handlers = {}) {
       return [r.left + ((v.x + 1) / 2) * r.width, r.top + ((1 - v.y) / 2) * r.height];
     },
     /** 여러 개 고른 가구·그룹 윤곽. boxes = [{xz, yaw, w, h, d, y0, group}] */
-    setOutlines(boxes) {
-      for (const c of [...outlineG.children]) { outlineG.remove(c); c.geometry.dispose(); }
+    setHomeOutline(box) { api.setOutlines(box ? [box] : [], spotG); },
+    setOutlines(boxes, into = outlineG) {
+      for (const c of [...into.children]) { into.remove(c); c.geometry.dispose(); }
       for (const b of boxes || []) {
         const pad = 0.015, g = new THREE.EdgesGeometry(new THREE.BoxGeometry(b.w + pad * 2, b.h + pad * 2, b.d + pad * 2));
         const ln = new THREE.LineSegments(g, outlineMats[b.tone] || (b.group ? outlineMats.group : outlineMats.pick));
@@ -2829,7 +2832,7 @@ export function makeViewer(el, handlers = {}) {
         ln.rotation.y = rotY("placement", b.yaw);
         ln.renderOrder = 10;
         ln.userData.outlineOf = b.id;
-        outlineG.add(ln);
+        into.add(ln);
       }
     },
     /** 여러 개 돌리기 기준점 표시 (xz 또는 null) */
