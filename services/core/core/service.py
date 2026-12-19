@@ -3214,8 +3214,11 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             prod = self._item(x["sku"], size_m)
             d = prod.product_dims_mm
             if x.get("cab"):  # 맞춤장: 외경이 바뀌면 부재는 그대로 두고 안쪽을 다시 계산한다
-                x["cab"] = self._cab_cfg({**x["cab"], "outer_mm": {"w": round(d.w), "h": round(d.h), "d": round(d.d)}})
-            x["size_m"] = [d.w / 1000, d.h / 1000, d.d / 1000]
+                inside = next((y["sku"] for y in p["scene_state"]["placements"] if y.get("in_cab") == placement_id), None)
+                x["cab"] = self._cab_cfg(self._cab_held({**x["cab"], "outer_mm": {"w": round(d.w), "h": round(d.h), "d": round(d.d)}}, inside))
+                x["size_m"] = [x["cab"]["outer_mm"][a] / 1000 for a in "whd"]  # 안에 든 제품 설치 규격보다 작아지지 않는다
+            else:
+                x["size_m"] = [d.w / 1000, d.h / 1000, d.d / 1000]
         if sku is not None and sku != x["sku"] and is_decor(x["sku"]):
             raise Invalid("꾸미기 가구는 다른 것으로 바꿀 수 없어요")
         if sku is not None and sku != x["sku"]:
@@ -3262,6 +3265,8 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
                 y = next((q for q in p["scene_state"]["placements"] if q["placement_id"] == x["host_of"]), None)
                 if y is not None and self._undersink(y["sku"]):
                     self._rigid(y, was, pose, x.get("wall_id"))
+        if x.get("cab") and center_xz is not None:
+            self._cab_mate_rules(room, p)  # 끌어다 옆 장에 붙여도 걸레받이·손잡이 규칙을 맞춘다
         self._rejudge_all(room, p)
         self._assert_floor_changes(room,p,before)
         self._save_project(p)

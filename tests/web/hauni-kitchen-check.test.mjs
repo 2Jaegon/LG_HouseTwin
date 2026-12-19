@@ -29,6 +29,22 @@ test('only whole-kitchen preview with appliances in scope sends check input, eve
   assert.equal(kitchenCheckRequest(fs), null);
 });
 
+test('whole-kitchen rearrangement includes placed models and respects explicit keeps and photo scope', () => {
+  const fs = fresh();
+  fs.pickMode = 'manual';
+  fs.existing = { fixed: { sku: 'COOK', mode: 'keep' } };
+  const placed = [{ id: 'fridge', sku: 'FRIDGE' }, { id: 'fixed', sku: 'COOK' }];
+  assert.deepEqual(kitchenCheckRequest(fs, ['DW'], placed).existing, {
+    fridge: { sku: 'FRIDGE', mode: 'move' },
+    fixed: { sku: 'COOK', mode: 'keep' },
+  });
+  assert.deepEqual(fs.existing, { fixed: { sku: 'COOK', mode: 'keep' } });
+  fs.photoDesign = { keepIds: ['fridge'] };
+  assert.deepEqual(kitchenCheckRequest(fs, ['DW'], placed).existing, fs.existing);
+  fs.pickMode = 'none';
+  assert.equal(kitchenCheckRequest(fs, [], placed), null);
+});
+
 test('one question on both surfaces uses one answer, with independent receipts per area and no stored prompt', () => {
   const fs = fresh();
   fs.kitchenCheckPrompt = [question('refrigerator', 'a'), question('cooking', 'b')];

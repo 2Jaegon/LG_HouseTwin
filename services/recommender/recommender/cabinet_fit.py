@@ -109,6 +109,15 @@ def _need(product: Product) -> tuple[dict, bool]:
     return {"w": need["width"], "h": need["height"], "d": need["depth"]}, not unknown
 
 
+def _bay_need(product: Product, need: dict | None) -> dict:
+    """장 안에 비울 공간: 설치 공간(need: 빌려 온 값). 뚜껑형 김치냉장고는 뚜껑을 여는 높이까지."""
+    need = dict(need or _need(product)[0])
+    lid = product.install_mm.get("lid_open_height")
+    if lid is not None and need["h"] is not None:
+        need["h"] = max(need["h"], lid)
+    return need
+
+
 def _known_rows(peers) -> dict:
     """종류별로 LG 설치 여유를 다 아는 모델들의 (몸체, 설치 공간) mm."""
     rows: dict = {}
@@ -169,8 +178,8 @@ def size_bay(cab: dict, product: Product, need: dict | None = None) -> dict:
     - 식기세척기 자리: 폭만 맞추고, 하부장 줄 높이·깊이는 모자랄 때만 키운다.
     - 오븐·전자레인지 키큰장: 폭을 맞추고, 가전 칸 높이·장 깊이는 모자랄 때만 키운다.
     - TV월: 가운데 TV 칸이 모자랄 때만 키운다. 인덕션 하부장은 공식 타공 치수로만 잡으니 그대로 둔다."""
-    from .cabinet import _side_total, normalize
-    need = need or _need(product)[0]  # need: 여유 값이 없는 모델에 빌려 온 설치 공간 (borrow_need)
+    from .cabinet import PART_RANGE, _side_total, normalize
+    need = _bay_need(product, need)  # need: 여유 값이 없는 모델에 빌려 온 설치 공간 (borrow_need)
     kind = cab["kind"]
     if any(need[a] is None for a in "whd") or kind == "cooktop_base":
         return cab
@@ -193,9 +202,66 @@ def size_bay(cab: dict, product: Product, need: dict | None = None) -> dict:
         o["h"] = max(o["h"], p.get("niche_y", 0) + p["niche_h"])
     else:  # 냉장고장·가전 키큰장 (UPPER_BAYS)
         o = {"w": need["w"] + sides, "d": need["d"] + back, "h": max(o["h"], need["h"])}
-        p["upper_h"] = o["h"] - need["h"]
+        p["upper_h"] = min(o["h"] - need["h"], PART_RANGE["upper_h"][1])  # 아주 낮은 세탁기는 장을 낮춘다
+        o["h"] = need["h"] + p["upper_h"]
     o = {a: _int_mm(v) for a, v in o.items()}
     return normalize({**cab, "outer_mm": o, "parts": p})
+
+
+def _official_range(rule: dict) -> dict:
+    """공식 기준에서 설치할 수 있는 안쪽 범위 {축: (최소, 최대|None)}. 조건부 구간까지 들어간다 (불가만 뺀다)."""
+    if rule.get("schema") == 2:
+        from .bay import _need_text
+        out = {}
+        for a in "whd":
+            ok = [b for b in rule["inner"][a]["bands"] if b["verdict"] in ("fit", "conditional") and "at" not in b]
+            his = [b.get("to_inc", b.get("to")) for b in ok]
+            out[a] = (_need_text(ok)[0], None if None in his else max(his))
+        return out
+    out = {}
+    for a in "whd":
+        ok = [b for b in rule["axes"][a]["bands"] if b["verdict"] != "no_fit"]
+        his = [b.get("hi") for b in ok]
+        out[a] = (min(b["lo"] for b in ok), None if None in his else round(max(his), 1))
+    return out
+
+
+def hold_bay(cab: dict, product: Product, rule: dict | None, need: dict | None = None) -> dict:
+    """새 장의 안쪽이 이 제품 설치 규격(공식 범위, 없으면 몸체 + 설치 여유)을 벗어나면 벗어난 만큼만 되돌린 장 (지예 12-19).
+    벗어나지 않으면 받은 cab을 그대로 돌려준다. 검사·기본값 채우기는 하지 않는다 (부르는 쪽이 normalize).
+    높이는 위 수납장(upper_h)·가전 칸(niche_h)부터 조절하고, 그래도 모자라면 장을 키운다."""
+    from .cabinet import UPPER_BAYS, _designed
+    kind = cab["kind"]
+    if cab.get("mode", "new") != "new" or kind == "cooktop_base":
+        return cab
+    if rule:
+        limits = _official_range(rule)
+    else:
+        need = _bay_need(product, need)
+        limits = {a: (need[a], None) for a in "whd"}
+    have = _designed(cab)
+    diff = {}
+    for a, (lo, hi) in limits.items():
+        if lo is not None and have[a] < lo - 0.05:
+            diff[a] = lo - have[a]
+        elif hi is not None and have[a] > hi + 0.05:
+            diff[a] = hi - have[a]
+    if not diff:
+        return cab
+    o, p = dict(cab["outer_mm"]), dict(cab["parts"])
+    for a, dv in diff.items():
+        if a in "wd":
+            o[a] = _int_mm(o[a] + dv)
+        elif kind == "oven_tall":
+            p["niche_h"] = _int_mm(p.get("niche_h", 0) + dv)
+            o["h"] = max(o["h"], _int_mm(p.get("niche_y", 0) + p["niche_h"]))
+        elif kind in UPPER_BAYS or kind == "tvwall":
+            upper = p.get("upper_h", 0) - dv
+            p["upper_h"] = _int_mm(max(0, upper))
+            o["h"] = _int_mm(o["h"] + max(0, -upper))
+        else:
+            o["h"] = _int_mm(o["h"] + dv)
+    return {**cab, "outer_mm": o, "parts": p}
 
 
 def _int_mm(v: float) -> int | float:
