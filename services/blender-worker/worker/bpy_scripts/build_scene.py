@@ -396,12 +396,23 @@ def build(job):
             root.location, root.rotation_euler = base, (0, 0, -o["yaw"])
             body_color = (state.get("object_colors") or {}).get(o["name"])
             part_colors = (state.get("object_part_colors") or {}).get(o["name"]) or {}
+            design = o["extras"].get("builtin_design") or {}
+            front, metal = design.get("front") or {}, design.get("metal") or {}
+            looks = {  # 재질 이름 → (색, 거칠기, 금속). 웹 planbuiltins.js와 같은 부재를 쓴다
+                "white": (front.get("hex") or body_color or "#eeeae2", .2 if front.get("kind") == "gloss" else .65, 0),
+                "niche": (part_colors.get("niche") or "#ded9cd", .65, 0),
+                "gap": ("#2b2a28", .9, 0), "shade": (front.get("hex") or body_color or "#eeeae2", .9, 0), "metal": (metal.get("hex") or "#b9bbbc", .35, .9),
+                "mirror": ("#e9eeee", .03, 1), "glass": ("#8c6a4a", .08, 0)}
             for part in parts:
-                # 웹 storage 팔레트: 대표색은 white 부재, niche는 내부 칸에만 적용한다.
-                color = (part_colors.get("niche") or "#ded9cd") if part["material"] == "niche" else (body_color or "#eeeae2")
-                mat = principled(f"{o['name']}_{part['material']}", lin(color), rough=.65)
-                member = box(f"{o['name']}:{part['key']}", gl_to_bl(part["center"]), part["size"], 0, mat, coll)
-                member.parent = root
+                color, rough, shine = looks[part["material"]]
+                more = {"Transmission Weight": .9} if part["material"] == "glass" else {}
+                mat = principled(f"{o['name']}_{part['material']}", lin(color), rough=rough, metal=shine, **more)
+                n, (pw, ph, pd) = part.get("ribs") or 1, part["size"]
+                for i in range(n):  # 세로 살은 살마다 상자 하나 (사이 홈은 폭의 1/5)
+                    cx = part["center"][0] + (i + .5 - n / 2) * pw / n
+                    member = box(f"{o['name']}:{part['key']}" + (f":{i}" if n > 1 else ""), gl_to_bl([cx, *part["center"][1:]]),
+                                 (pw / n * (.8 if n > 1 else 1), ph, pd), 0, mat, coll)
+                    member.parent = root
             continue
         t = furn.get(o.get("category"))
         if t:

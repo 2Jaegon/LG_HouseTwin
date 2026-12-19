@@ -61,6 +61,7 @@ from .service_asm_edit import AsmEditMixin
 from .service_reference import ReferenceMixin
 from .service_reflib import RefLibMixin
 from .service_cabinet import CabinetMixin
+from .service_closet import ClosetMixin
 from .service_catalog import CatalogPlacementMixin
 from .service_combos import ComboMixin
 from .service_cooktop import CooktopMixin
@@ -194,7 +195,7 @@ PLAN_SCALE_OK = (0.9, 1.1)  # 치수가 적힌 도면: 스캔을 이 배율 밖�
 
 
 class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin, CatalogPlacementMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin, GroupMixin, SelectionMixin, KitchenMixin,
-              AssemblyMixin, LayoutMixin, PlanMixin, AreaMixin, AsmEditMixin, ReferenceMixin, HomeMixin, WallMixin, VisitMixin,
+              AssemblyMixin, ClosetMixin, LayoutMixin, PlanMixin, AreaMixin, AsmEditMixin, ReferenceMixin, HomeMixin, WallMixin, VisitMixin,
               AlternativesMixin, SiteMixin, TargetMixin, HandoverMixin):
     def __init__(self, storage: Path | None = None, catalog: Catalog | None = None, fit_cfg: FitConfig | None = None,
                  stylist=None, product_reader=None, benefit_client: LgbClient | None = None):
@@ -653,7 +654,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
                 aliases = ((scan.get("plan_builtin_sources") or {}).get(scope) or {}).get("aliases") or {}
         mapped = {oid: f"{scope}:{aliases.get(meta.source_id, meta.source_id)}" for oid, meta in builtins} if scope else {}
         # 생성 번호는 다른 도면에서 재사용될 수 있다. 편집값도 삭제와 같은 원본에만 이어 붙인다.
-        for key in ("object_poses", "object_colors", "object_part_colors"):
+        for key in ("object_poses", "object_colors", "object_part_colors", "object_designs"):
             if key not in ss:
                 continue
             values = ss[key] or {}
@@ -3370,6 +3371,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             colors.pop(object_id, None)
         else:
             colors[object_id] = hex.upper()
+            ((p["scene_state"].get("object_designs") or {}).get(object_id) or {}).pop("front", None)  # 붙박이장은 나중에 칠한 색이 보인다
         self._save_project(p)
         return self.get_project(pid)
 

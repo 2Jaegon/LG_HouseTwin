@@ -19,6 +19,7 @@ from recommender.cabinet import palette
 
 from .outline import floor_outline
 from .cabinet_parts import cabinet_layout, counter_holes
+from .closet_design import object_design
 from .plan_builtin_parts import builtin_parts
 from .wall_gaps import corner_fill, slabs_of_walls
 
@@ -118,8 +119,9 @@ def boxes_for_room(room: Room, state: dict | None = None) -> list[dict]:
     joined = {oid: {"band": g.band, "group": i, "top_m": g.top_m} for i, g in enumerate(room.joined_groups) for oid in g.object_ids}
     for ob in room.objects:
         builtin = getattr(ob, "plan_builtin", None)
-        extras = {**({"plan_builtin": builtin.model_dump(),
-                      "builtin_parts": builtin_parts((ob.bbox_m.w, ob.bbox_m.h, ob.bbox_m.d), builtin.door_count)} if builtin else {}),
+        design = object_design(ob, state) if builtin else None
+        extras = {**({"plan_builtin": builtin.model_dump(), "builtin_design": design,
+                      "builtin_parts": builtin_parts((ob.bbox_m.w, ob.bbox_m.h, ob.bbox_m.d), design["doors"], design)} if builtin else {}),
                   **({"joined": joined[ob.object_id]} if ob.object_id in joined else {})}
         boxes.append({"name": ob.object_id, "kind": "object", "center": list(ob.position),
                       "size": [ob.bbox_m.w, ob.bbox_m.h, ob.bbox_m.d], "yaw": ob.yaw_rad, "color": colors["object"],

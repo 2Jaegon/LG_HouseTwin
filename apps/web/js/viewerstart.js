@@ -1,7 +1,7 @@
 // 3D 시작 실패가 집·카탈로그 로딩을 막지 않게 한다. 평면 도형과 판정은 기존 편집기를 쓴다.
 import { announceScene } from './sceneready.js';
 
-const commands = `setObjects setFinishes setPlacements setAssembly setCeilingLights selectCeilingLight
+const commands = `setObjects setClosets setFinishes setPlacements setAssembly setCeilingLights selectCeilingLight
 setHoodCandidates setHomeMarks setHomeEdit setSceneVisibility setOutlines setOverlay setNeed setTape setGhost
 setDoorWarn setDragVerdict setRotateRing setStretch setTurn setWallPick setWalkers pauseWalkers
 setSun setWifiHeat setWifiPins setWifiProbe setRouter routerFollow personFollow markKitchenArea

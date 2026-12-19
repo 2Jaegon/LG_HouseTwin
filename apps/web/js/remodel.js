@@ -8,6 +8,7 @@ import { josa } from "./josa.js";
 import { makeViewer, modelReady, setProductSurfaces } from "./viewer.js";
 import { startEditorViewer, planFallbackHtml } from "./viewerstart.js";
 import { setCabinetKinds } from "./cabinet3d.js";
+import { closetPanelHtml, nextDesign, sameLook, shareable, wireClosetPanel } from "./closetdesign.js";
 import { addonPanelHtml } from "./cabaddons.js";
 import { doorPanelHtml, tapDoors, toggleDoorsNow, wireDoorPanel } from "./doorpanel.js";
 import { doorSupport } from "./rigs/parts.js";
@@ -2774,8 +2775,22 @@ export async function customer(pid) {
   const undoBtn = document.getElementById("undo");
   const liveId = (id) => { while (undoIds[id]) id = undoIds[id]; return id; };
   let captureSteps = null; // 묶음 지우기가 단계들을 한데 모을 때
+  /** 붙박이장 디자인 저장 {장 id: 디자인 | null}. 3D는 답이 오는 대로 그 장만 바꾸고, 되돌릴 단계를 돌려준다 */
+  const saveClosets = async (designs) => {
+    const had = project.scene_state.object_designs || {}, next = { ...had };
+    for (const [id, d] of Object.entries(designs)) if (d) next[id] = d; else delete next[id];
+    project.scene_state.object_designs = next; // 답이 오기 전에 또 눌러도 방금 고른 것 위에 쌓인다
+    try { closets = (await put(`/api/projects/${pid}/closets`, { designs })).closets; } catch (e) { project.scene_state.object_designs = had; throw e; }
+    viewer.setClosets(closets);
+    const before = Object.fromEntries(Object.keys(designs).map((id) => [id, had[id] || null]));
+    return sourceStep({ kind: "closet", designs: before });
+  };
   const sourceStep = (step) => {
     if (step.kind === "multi") return { ...step, steps: step.steps.map(sourceStep) };
+    if (step.kind === "closet") { // 도면을 다시 읽어 장 번호가 바뀌어도 같은 장에 되돌린다
+      const sources = Object.fromEntries(Object.keys(step.designs).map((id) => [id, step.plan_builtin_sources?.[id] || project.scene_state.plan_builtin_objects?.[id]]).filter(([, source]) => source));
+      return { ...step, plan_builtin_sources: sources };
+    }
     if (step.kind === "selPoses") {
       const sources = Object.fromEntries(Object.keys(step.poses.objects || {}).map(id => [id, step.plan_builtin_sources?.[id] || project.scene_state.plan_builtin_objects?.[id]]).filter(([, source]) => source));
       return Object.keys(sources).length ? { ...step, plan_builtin_sources: sources } : step;
@@ -2904,6 +2919,14 @@ export async function customer(pid) {
       if (!Object.keys(pl).length && !Object.keys(objects).length) return null;
       const r = await post(`/api/projects/${pid}/selection`, { op: "restore", poses: { placements: pl, objects } });
       return sourceStep({ kind: "selPoses", poses: r.before });
+    }
+    if (step.kind === "closet") {
+      const designs = {};
+      for (const [i, design] of Object.entries(step.designs)) {
+        const source = step.plan_builtin_sources?.[i], target = source ? sourceObjectId(source, outcome) : i;
+        if (target) designs[target] = design;
+      }
+      return Object.keys(designs).length ? saveClosets(designs) : null;
     }
     if (step.kind === "objPose") {
       const o = objOf(id), had = (project.scene_state.object_poses || {})[id];
@@ -4932,6 +4955,7 @@ export async function customer(pid) {
     await refresh(true);
   });
   // 색 고르기: 3D 메뉴가 색 점 줄로 바뀐다. 누르면 바로 입혀진다 (놓은 가구도, 스캔한 가구도)
+  let closets = {}, closetTab = "set"; // 도면 붙박이장 디자인 (서버 /closets)과 보던 탭
   let colouring = null;
   const paintOf = (x, o) => (x ? x.sku.slice(x.sku.indexOf(":") + 1) : o ? lookOfObject(o, ceilingOf(room), ROOMS.bath_sinks || []) : null);
   // 설치한 LG 가전의 색: 그 모델에 실제로 있는 색만 (같은 사양에서 색만 다른 모델로 바꾼다)
@@ -5091,7 +5115,7 @@ export async function customer(pid) {
     const deco = x && isDecor(x.sku), hung = x && hangs(x.sku);
     const obj = !x && room.objects.find((q) => q.object_id === selObj);
     const paintable = x && !deco ? lgColours(x).length > 0 : (deco || obj) && partsOf(paintOf(deco ? x : null, obj)).length > 0;
-    if (paintable && colouring === target.id) { colourBar(x || null, obj); return; }
+    if (paintable && !obj?.plan_builtin && colouring === target.id) { colourBar(x || null, obj); return; }
     if (colouring !== target.id) colouring = null;
     // v2 가구(f2)는 카탈로그 motions가 있으면 문 열기 (rigs/furniture2.js), 크기는 S·M·L 모델로만 (늘이지 않음)
     const f2 = x && f2Of(x.sku);
@@ -5115,7 +5139,7 @@ export async function customer(pid) {
       + (!locked && x && !grp && !x.in_cab && !x.cab?.run && !x.stack_on && shownVerdict(x.verdict, x.reasons) === "no_fit" && fixable(x.reasons) ? actBtn("actFix", "fix", "맞추기", "primary") : "")
       + (!locked && obj && room.object_homes?.[obj.object_id] && (project.scene_state.object_poses || {})[obj.object_id] ? actBtn("actHome", "back", "제자리로", "primary") : "")
       + (locked ? actBtn("actLock", "unlock", "고정 풀기") : actBtn("actMove", "move", "이동") + (hung || grp ? "" : actBtn("actRot", "rotate", "회전")))
-      + (paintable ? actBtn("actColor", "color", "색") : "")
+      + (obj?.plan_builtin ? (closets[obj.object_id] ? actBtn("actDesign", "color", "디자인") : "") : paintable ? actBtn("actColor", "color", "색") : "")
       + (locked ? "" : deco ? (f2 ? "" : actBtn("actSize", "size", "크기 조절")) + (canFill(x.sku) ? actBtn("actFill", "fill", "빈틈 맞춤") : "") : x && !hung ? actBtn("actAlign", "align", "벽에 붙이기") : obj ? actBtn("actSize", "size", "크기 조절") : "")
       + (doorKind !== "none" ? actBtn("actDoor", "door", viewer.doorsOf(x.placement_id)?.open ? "문 닫기" : "문 열기") : "")
       + (x && !locked && !deco && !x.in_cab && !x.cab && cabHostKind(prodOf(x.sku)) && cabPresets ? actBtn("actCab", "cab", "맞춤장") : "")
@@ -5134,6 +5158,7 @@ export async function customer(pid) {
     document.getElementById("actCabOnly")?.addEventListener("click", () => removeCabOnly(x));
     document.getElementById("actSize")?.addEventListener("click", () => { sizing = target.id; renderAct(); actBar.querySelector("[data-dim]")?.select(); });
     document.getElementById("actColor")?.addEventListener("click", () => { colouring = target.id; renderAct(); focusDocked("[data-hex], #clDone"); });
+    document.getElementById("actDesign")?.addEventListener("click", () => { closetTab = "set"; renderInspector(); document.querySelector("#insp .cd-tile")?.scrollIntoView({ block: "nearest" }); focusDocked("#insp .cd-tile"); });
     document.getElementById("actFill")?.addEventListener("click", () => fitGap(x.placement_id));
     document.getElementById("actHome")?.addEventListener("click", () => putBack(obj.object_id));
     document.getElementById("actFix")?.addEventListener("click", () => fixSel(x.placement_id));
@@ -5413,13 +5438,31 @@ export async function customer(pid) {
       const pose = (project.scene_state.object_poses || {})[o.object_id], moved = !!pose;
       const builtin = o.plan_builtin, fields = { height_mm: "높이", depth_mm: "깊이", width_mm: "폭", height_m: "높이", depth_m: "깊이", width_m: "폭", height: "높이", depth: "깊이", width: "폭", door_count: "문짝 수", position: "위치" };
       const estimated = (builtin?.estimated_fields || []).map(k => fields[k] || k);
-      const basis = builtin ? `<p class="hint-sm">도면에서 만든 붙박이장 · 문 ${Number(builtin.door_count) || 1}짝${estimated.length ? `<br>추정 치수: ${esc(estimated.join("·"))}. 실제 치수를 확인해 주세요.` : ""}<br>표시된 크기는 외관 기준입니다. 제작·설치 여유는 별도로 확인해 주세요.</p>` : "";
-      box.innerHTML = `<div class="verdict-strip v-object"><span>${builtin ? "도면에서 만든 가구" : "스캔된 가구"}</span><em>${builtin ? "도면 윤곽 기준" : esc(o.object_id)}${pose?.size_m ? " · 크기 바꿈" : moved ? " · 옮김" : ""}</em></div>
-        <h2 class="insp-name">${esc(objName(o) || o.category)}</h2>
-        <p class="insp-meta">${o.bbox_m.w.toFixed(2)} × ${o.bbox_m.d.toFixed(2)} m · 높이 ${o.bbox_m.h.toFixed(2)} m</p>
-        <div class="tool-row">${gone ? "" : `<button class="small ghost" id="orl" title="왼쪽으로 45° (Shift+R)">⟲ 45°</button><button class="small ghost" id="orr" title="오른쪽으로 45° (R)">⟳ 45°</button>`}
+      const basis = builtin && estimated.length ? `<p class="hint-sm" title="도면에서 읽은 겉 크기예요. 만들기 전에 실제 치수와 설치 여유를 확인해 주세요.">추정 치수 ${esc(estimated.join("·"))}</p>` : "";
+      const spot = `<div class="tool-row">${gone ? "" : `<button class="small ghost" id="orl" title="왼쪽으로 45° (Shift+R)">⟲ 45°</button><button class="small ghost" id="orr" title="오른쪽으로 45° (R)">⟳ 45°</button>`}
           ${moved ? `<button class="small ghost" id="oreset" title="스캔한 자리·크기로">원래대로</button>` : ""}<span class="spacer"></span><button class="small danger" id="hide" title="Delete">${gone ? "되돌리기" : "치우기"}</button></div>
         ${basis}${utilityWarnHtml(project.scene_state.object_warn?.[o.object_id])}<p class="hint-sm" title="크기는 '크기 조절'이나 끝 손잡이로 바꿔요. 바꾼 가구는 판정·동선에도 반영되고, 원래 ${builtin ? "도면" : "스캔"}은 그대로 남습니다.">끌거나 '이동'을 눌러 옮겨요</p>`;
+      const look = builtin && !gone && closets[o.object_id];
+      if (look) { // 도면 붙박이장은 디자인을 고르는 판으로 (지예 12-19)
+        studio.classList.add("cab-sel");
+        const all = room.objects.filter((q) => closets[q.object_id] && !(project.scene_state.hidden_objects || []).includes(q.object_id)).map((q) => q.object_id);
+        const scroller = box.closest(".side-body"), keep = scroller?.scrollTop || 0;
+        box.innerHTML = closetPanelHtml({ name: objName(o), size: o.bbox_m, d: look, tab: closetTab, finishes: cabInfo.finishes, count: all.length, same: all.every((id) => sameLook(closets[id], look)), spot });
+        if (scroller) scroller.scrollTop = keep;
+        const mine = () => (project.scene_state.object_designs || {})[o.object_id];
+        const save = guard(async (designs) => { remember(await saveClosets(designs)); renderInspector(); await refresh(true); });
+        wireClosetPanel(box, {
+          tab: (k) => (closetTab = k),
+          pick: (patch) => save({ [o.object_id]: nextDesign(mine(), patch) }),
+          preset: (design) => save({ [o.object_id]: design }),
+          all: () => save(Object.fromEntries(all.filter((id) => id !== o.object_id).map((id) => [id, shareable(look)]))),
+          reset: () => save({ [o.object_id]: null }),
+          close: () => { selObj = null; draw(); renderInspector(); },
+        });
+      } else box.innerHTML = `<div class="verdict-strip v-object"><span>${builtin ? "도면에서 만든 가구" : "스캔된 가구"}</span><em>${builtin ? "도면 윤곽 기준" : esc(o.object_id)}${pose?.size_m ? " · 크기 바꿈" : moved ? " · 옮김" : ""}</em></div>
+        <h2 class="insp-name">${esc(objName(o) || o.category)}</h2>
+        <p class="insp-meta">${o.bbox_m.w.toFixed(2)} × ${o.bbox_m.d.toFixed(2)} m · 높이 ${o.bbox_m.h.toFixed(2)} m</p>
+        ${spot}`;
       box.querySelector("#hide").onclick = guard(async () => {
         viewer.cancelHold(); setHint();
         await put(`/api/projects/${pid}/objects/${o.object_id}/hidden`, { hidden: !gone });
@@ -7084,11 +7127,13 @@ export async function customer(pid) {
     if (!force && v === version) return;
     const got = await Promise.all([api(`/api/projects/${pid}`), api(`/api/projects/${pid}/room`), api(`/api/projects/${pid}/zones`),
       api(`/api/projects/${pid}/rooms`).catch(() => ({ rooms: [], sides: {} })), api(`/api/projects/${pid}/home`).catch(() => null),
-      api(`/api/projects/${pid}/floorplan/compare`).catch(() => null)]);
+      api(`/api/projects/${pid}/floorplan/compare`).catch(() => null), api(`/api/projects/${pid}/closets`).catch(() => null)]);
     if (seen !== editSeq || drag || drag3d || runEd || lightRealState || laundryRealState || curtains?.busy() || inlineAppliances?.state().saving) return; // await 동안 시작한 편집·미리보기는 덮지 않는다
     if (!studio.isConnected) return; // 화면을 떠난 뒤 늦게 온 응답은 그리지 않는다
     version = v;
     [project, room, zones, ROOMS, homeInfo, dims] = got;
+    closets = got[6]?.closets || closets;
+    viewer.setClosets(closets);
     setOutline(room.outline); // 벽 옮기기는 집의 처음 바깥 테두리까지만
     refreshDesignRecommendations();
     inlineAppliances?.sync(applianceSelection(homeInfo?.profile,project.scene_state?.kitchen_assembly));

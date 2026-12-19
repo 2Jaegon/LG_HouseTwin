@@ -1986,6 +1986,31 @@ def color_object(pid: str, oid: str, body: ObjectColorIn, s: Service = S):
     return s.set_object_color(pid, oid, body.hex, body.part)
 
 
+class ClosetDesignIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    door: Optional[Literal["flat", "slim", "shaker", "rib", "mirror", "glass"]] = None
+    open: Optional[Literal["hinged", "sliding"]] = None
+    handle: Optional[Literal["bar_long", "bar_short", "edge", "groove", "knob", "push"]] = None
+    doors: Optional[int] = Field(None, ge=1, le=64, description="없으면 장 폭에 맞춰")
+    front: Optional[str] = Field(None, max_length=40, description="맞춤장 문 마감 id")
+    metal: Optional[str] = Field(None, max_length=40, description="손잡이·틀 색 id")
+
+
+class ClosetDesignsIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    designs: dict[str, Optional[ClosetDesignIn]] = Field(min_length=1, max_length=64, description="{붙박이장 id: 디자인. null이면 처음 모습}")
+
+
+@app.get("/api/projects/{pid}/closets")
+def closets(pid: str, s: Service = S):
+    return {"closets": s.closets(pid)}
+
+
+@app.put("/api/projects/{pid}/closets")
+def design_closets(pid: str, body: ClosetDesignsIn, s: Service = S):
+    return {"closets": s.set_closet_designs(pid, body.model_dump()["designs"])}
+
+
 @app.put("/api/projects/{pid}/openings/{oid}/hidden")
 def hide_opening(pid: str, oid: str, body: HiddenIn, s: Service = S):
     return s.set_opening_hidden(pid, oid, body.hidden)

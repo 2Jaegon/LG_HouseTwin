@@ -862,6 +862,7 @@ export async function technician(pid) {
     floorplanBox(document.getElementById("fpBox"), pid, p, load);
     installCheck(document.getElementById("icBox"), pid);
     handoverPanel(document.getElementById("hoBox"), pid);
+    viewer.setClosets((await api(`/api/projects/${pid}/closets`).catch(() => null))?.closets); // 고객이 고른 붙박이장 디자인대로
     viewer.load(apiUrl(`/api/projects/${pid}/files/scene.glb`));
     document.getElementById("hud").textContent = "드래그 회전 · 휠 확대";
   };

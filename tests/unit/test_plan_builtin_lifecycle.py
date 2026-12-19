@@ -132,6 +132,7 @@ def test_replacing_reference_image_does_not_change_existing_object_origin():
     ("object_poses", {"center_xz": [1, 2], "yaw_rad": .5, "size_m": {"w": 2}}, {"center_xz": [3, 4]}),
     ("object_colors", "#123456", "#abcdef"),
     ("object_part_colors", {"door": "#123456"}, {"body": "#abcdef"}),
+    ("object_designs", {"door": "shaker"}, {"door": "mirror"}),
 ])
 def test_builtin_edits_follow_full_source_when_generated_ids_swap(key, one, two):
     svc, p = Service.__new__(Service), project()
@@ -141,7 +142,7 @@ def test_builtin_edits_follow_full_source_when_generated_ids_swap(key, one, two)
     assert p["scene_state"][key] == {"fcl9": one, "fcl1": two, "ordinary": "keep"}
 
 
-@pytest.mark.parametrize("key", ["object_poses", "object_colors", "object_part_colors"])
+@pytest.mark.parametrize("key", ["object_poses", "object_colors", "object_part_colors", "object_designs"])
 @pytest.mark.parametrize("drawing,source", [("drawing-b", "one"), ("drawing-a", "other-source")])
 def test_reused_builtin_id_cannot_inherit_another_source_edits(key, drawing, source):
     svc, p = Service.__new__(Service), project()
