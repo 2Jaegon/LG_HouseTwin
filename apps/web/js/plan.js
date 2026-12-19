@@ -4,7 +4,7 @@ import { labelAt, zoneRings } from "./areas.js";
 import { furnitureSymbol, hasSymbol, roomOutline } from "./symbols.js";
 import { lookOf } from "./furncolors.js";
 import { doorHang, isSliding, replacedOpenings, slidePanels } from "./walk.js";
-import { isMainWall, roomNames, wallLength, wallNames, wallTitle } from "./wallnames.js";
+import { isMainWall, roomNames, wallLength, wallNames, wallTitle, withZoneNames } from "./wallnames.js";
 
 const inPoly = ([x, y], poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [ax, ay] = poly[i], [bx, by] = poly[j]; if ((ay > y) !== (by > y) && x < ax + ((y - ay) * (bx - ax)) / (by - ay)) c = !c; } return c; };
 const WALL_MIN_PX = 5;   // 멀리서 봐도 벽이 이보다 가늘어지지 않게
@@ -27,6 +27,7 @@ const textW = (text, size) => [...text].reduce((a, c) => a + (KO.test(c) ? 1 : C
  *  opts.labelText(text, kind): 이 그림의 자동 방·벽 이름만 바꾼다. 원본·벽 치수와 다른 화면에는 영향 없음.
  *  돌렸을 때는 집 좌표로 그리는 것들이 <g id="planLayer"> 안에 있다. 뒤에 덧그릴 것은 반환한 layer에 넣는다 */
 export function planView(svg, room, opts = {}) {
+  room = withZoneNames(room, opts.zones); // 벽 이름의 방 번호를 영역 이름에 맞춘다
   const hidden = new Set(opts.hidden || []);
   const removedBuiltins = room.objects.filter(o => o.plan_builtin && hidden.has(o.object_id));
   if (removedBuiltins.length && room.labels?.length) {

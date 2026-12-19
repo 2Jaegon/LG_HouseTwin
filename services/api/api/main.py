@@ -29,6 +29,7 @@ from core.service import Invalid, NotFound, Service
 from core.progress import job_id
 from core.photoreal import Unavailable
 from core.service_photoreal import TooMany
+from core.service_handover import Gone
 from recommender.finder import Conditions
 from recommender.style_ref import Materials, ReferenceAnalysis
 
@@ -143,6 +144,11 @@ async def _auth(_, e):
 @app.exception_handler(Forbidden)
 async def _forbidden(_, e):
     return JSONResponse({"detail": str(e) or "권한이 없습니다"}, status_code=403)
+
+
+@app.exception_handler(Gone)
+async def _gone(_, e):
+    return JSONResponse({"detail": str(e) or "고객이 링크를 끊었어요"}, status_code=410)
 
 
 @app.exception_handler(Unavailable)
@@ -2641,6 +2647,112 @@ def utility_check(pid: str, s: Service = S):
 @app.get("/api/projects/{pid}/install-check")
 def install_check(pid: str, s: Service = S):
     return s.install_check(pid)
+
+
+# ---- 함께 보는 기준본 (docs/superpowers/specs/2026-12-19-handover-design.md) ----
+Mm = Annotated[int, Field(ge=0, le=10000)]
+Txt = lambda n: Optional[Annotated[str, Field(max_length=n)]]  # noqa: E731
+
+
+class HoAccessIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    elevator: Optional[Literal["passenger", "freight", "ladder", "stairs"]] = None
+    door_mm: Optional[Mm] = None
+    note: Txt(200) = None
+
+
+class HoCabinetIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    base_w_mm: Optional[Mm] = None
+    plinth_h_mm: Optional[Mm] = None
+    plinth_material: Txt(40) = None
+    top_material: Txt(40) = None
+    gas_oven: Optional[bool] = None
+
+
+class HoContactIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    name: Txt(50) = None
+    phone: Txt(50) = None
+    address: Txt(200) = None
+
+
+class HandoverProfileIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    journey: Optional[Literal["remodel", "move_new", "move_existing"]] = None
+    move_date: Optional[str] = Field(None, pattern=r"^\d{4}-\d{2}-\d{2}$")
+    work_from: Optional[str] = Field(None, pattern=r"^\d{4}-\d{2}-\d{2}$")
+    work_to: Optional[str] = Field(None, pattern=r"^\d{4}-\d{2}-\d{2}$")
+    access: Optional[HoAccessIn] = None
+    cabinet: Optional[HoCabinetIn] = None
+    drain_h_mm: Optional[Mm] = None
+    contact: Optional[HoContactIn] = None
+
+
+class HandoverLinkIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    role: Literal["designer", "installer"]
+    with_contact: Optional[bool] = None
+
+
+class HoValuesIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    w_mm: Optional[Annotated[int, Field(ge=1, le=10000)]] = None
+    h_mm: Optional[Annotated[int, Field(ge=1, le=10000)]] = None
+    d_mm: Optional[Annotated[int, Field(ge=1, le=10000)]] = None
+
+
+class HandoverAnswerIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    item_id: str = Field(min_length=1, max_length=120)
+    status: Literal["ok", "issue"]
+    values: Optional[HoValuesIn] = None
+    note: Txt(300) = None
+
+
+@app.get("/api/projects/{pid}/handover")
+def handover_view(pid: str, t: Optional[str] = None, x_share_token: Optional[str] = Header(None),
+                  authorization: Optional[str] = Header(None), s: Service = S):
+    """역할 링크 토큰과 연락처가 들어 있다: 보기(GET)라도 고객 링크나 주인·기사·관리자만"""
+    if gate.enabled() and not gate.allowed(s, pid, x_share_token or t, authorization):
+        raise Forbidden("이 집의 고객 링크가 아닙니다")
+    return s.handover_view(pid)
+
+
+@app.put("/api/projects/{pid}/handover/profile")
+def handover_profile(pid: str, body: HandoverProfileIn, s: Service = S):
+    return s.set_handover_profile(pid, body.model_dump(exclude_unset=True))
+
+
+@app.post("/api/projects/{pid}/handover/versions")
+def handover_freeze(pid: str, s: Service = S):
+    return s.freeze_handover(pid)
+
+
+@app.post("/api/projects/{pid}/handover/links")
+def handover_link(pid: str, body: HandoverLinkIn, s: Service = S):
+    return s.create_handover_link(pid, body.role, body.with_contact)
+
+
+@app.delete("/api/projects/{pid}/handover/links/{lid}", status_code=204)
+def handover_unlink(pid: str, lid: str, s: Service = S):
+    s.revoke_handover_link(pid, lid)
+
+
+@app.post("/api/projects/{pid}/handover/answers/{aid}/apply")
+def handover_apply(pid: str, aid: str, s: Service = S):
+    return s.apply_handover_measure(pid, aid)
+
+
+@app.get("/api/handover/{token}")
+def handover_role_view(token: str = Path(max_length=64), s: Service = S):
+    return s.handover_for_token(token)
+
+
+@app.post("/api/handover/{token}/answers")
+def handover_answer(body: HandoverAnswerIn, token: str = Path(max_length=64), s: Service = S):
+    vals = body.values.model_dump(exclude_none=True) if body.values else None
+    return s.answer_handover(token, body.item_id, body.status, vals or None, body.note)
 
 
 class BenefitsEstimateIn(BaseModel):

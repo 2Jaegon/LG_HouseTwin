@@ -85,3 +85,29 @@ test("어디부터 어디까지: 양 끝에서 만나는 벽 이름, 없으면 �
   assert.equal(wallSpan(n.top1), "거실 왼쪽 바깥벽부터 거실·침실 사이 벽까지");
   assert.equal(wallSpan({ ends: [null, "거실 위쪽 바깥벽"] }), "열린 끝부터 거실 위쪽 바깥벽까지");
 });
+
+test("영역 이름이 있으면 벽 이름도 그 영역 이름을 따른다 (영역 창과 치수 재기 창의 방 번호가 같게)", async () => {
+  const { withZoneNames } = await import("../../apps/web/js/wallnames.js");
+  const twin = { ...home, labels: [{ text: "침실", at: [2, 1.5] }, { text: "침실", at: [5.5, 1.5] }] };
+  // 서버는 오른쪽 위부터 번호를 붙인다 (worker.rooms.reading_order): 오른쪽 방이 침실 1
+  const zones = [{ zone_id: "z1", name: "침실 1", polygon_m: [[4, 0], [7, 0], [7, 3], [4, 3]] },
+    { zone_id: "z2", name: "아이방", polygon_m: [[0, 0], [4, 0], [4, 3], [0, 3]] }];
+  const named = withZoneNames(twin, zones);
+  assert.deepEqual(roomNames(named).map((l) => l.text), ["아이방", "침실 1"]);
+  const n = wallNames(named);
+  assert.equal(n.top1.name, "아이방 위쪽 바깥벽");
+  assert.equal(n.top2.name, "침실 1 위쪽 바깥벽");
+  assert.equal(n.mid.name, "아이방·침실 1 사이 벽");
+  assert.equal(withZoneNames(twin, zones), named); // 같은 집·영역이면 같은 결과 (벽 이름 캐시가 살아 있게)
+  assert.equal(withZoneNames(twin, []), twin);
+});
+
+test("영역이 없는 같은 이름 방은 원래 번호를 지키되, 영역이 쓴 번호와 겹치면 빈 번호를 쓴다", async () => {
+  const { withZoneNames } = await import("../../apps/web/js/wallnames.js");
+  const twin = { ...home, labels: [{ text: "침실", at: [2, 1.5] }, { text: "침실", at: [5.5, 1.5] }] };
+  const right = [[4, 0], [7, 0], [7, 3], [4, 3]], left = [[0, 0], [4, 0], [4, 3], [0, 3]];
+  // 오른쪽 방만 영역 '침실 1': 왼쪽 방은 원래 번호 1이 겹치니 2
+  assert.deepEqual(roomNames(withZoneNames(twin, [{ name: "침실 1", polygon_m: right }])).map((l) => l.text), ["침실 2", "침실 1"]);
+  // 왼쪽 방만 영역 '아이방': 오른쪽 방은 원래대로 침실 2
+  assert.deepEqual(roomNames(withZoneNames(twin, [{ name: "아이방", polygon_m: left }])).map((l) => l.text), ["아이방", "침실 2"]);
+});

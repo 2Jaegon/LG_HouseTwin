@@ -1,0 +1,371 @@
+"""함께 보는 기준본: 고객이 집을 기준본으로 고정해 역할별 링크로 보내고, 업체가 자기 몫을 확인한다.
+
+설계: docs/superpowers/specs/2026-12-19-handover-design.md
+- 역할 링크로는 집을 바꾸지 못한다. 잰 값은 고객이 받아들일 때 set_site_measure(by=역할)로 들어간다.
+- 역할 확인은 설치 판정(assess·install_answers)에 쓰지 않는다. 설치 전 확인 줄 옆에 누가 확인했는지만 붙인다.
+- 링크 토큰·연락처는 집 문서 밖(db 'handover')에 둔다. 집 문서는 GET /api/projects/{pid}로 누구나 읽는다.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import re
+import secrets
+import threading
+from collections import defaultdict
+
+from .handover import JOURNEYS, ROLES, changes, item_state, items_for, snapshot
+
+# 집마다 기준본 문서를 읽고-고치고-쓰는 동안 잠근다. 문서 하나에 링크·답이 다 들어 있어, 두 요청이 겹치면
+# 늦게 쓴 쪽이 먼저 쓴 링크·답을 지운다. 이 문서를 쓰는 건 API 한 프로세스뿐이다 (MCP는 안 씀).
+_LOCKS: dict[str, threading.RLock] = defaultdict(threading.RLock)
+
+CONTACT_DEFAULT = {"installer"}
+# 역할 화면에 보여 줄 집 정보 칸 (연락처는 링크마다 고객이 켠 때만 따로)
+PROFILE_SHARE = ("journey", "move_date", "work_from", "work_to", "access", "cabinet", "drain_h_mm")
+ELEVATORS = ("passenger", "freight", "ladder", "stairs")
+DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+AXES = ("w_mm", "h_mm", "d_mm")
+
+
+class Gone(Exception):
+    """고객이 끊은 역할 링크 (410)"""
+
+
+def _bad(msg: str):
+    from .service import Invalid
+    return Invalid(msg)
+
+
+def _text(v, n: int, what: str):
+    if v is None:
+        return None
+    if not isinstance(v, str) or len(v) > n:
+        raise _bad(f"{what}: {n}자 이내 글로 넣어 주세요")
+    return v.strip() or None
+
+
+def _mm(v, what: str, lo: int = 0):
+    if v is None:
+        return None
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or not lo <= v <= 10000:
+        raise _bad(f"{what}: {lo}~10,000 mm로 넣어 주세요")
+    return round(v)
+
+
+def _sub(d, keys: tuple, what: str) -> dict:
+    if d is None:
+        return {}
+    if not isinstance(d, dict) or set(d) - set(keys):
+        raise _bad(f"{what}에 모르는 칸이 있어요")
+    return d
+
+
+def clean_profile(d: dict) -> dict:
+    """집 정보 한 벌. 모르는 칸·범위 밖 값은 거절한다 (나중에 업체 화면에 그대로 나간다)."""
+    d = _sub(d, ("journey", "move_date", "work_from", "work_to", "access", "cabinet", "drain_h_mm", "contact"), "집 정보")
+    out: dict = {}
+    if "journey" in d:
+        if d["journey"] is not None and d["journey"] not in JOURNEYS:
+            raise _bad("리모델링·신축 입주·기존 집 이사 가운데 골라 주세요")
+        out["journey"] = d["journey"]
+    for k in ("move_date", "work_from", "work_to"):
+        if k in d:
+            v = d[k]
+            if v is not None:
+                try:
+                    if not isinstance(v, str) or not DATE.match(v):
+                        raise ValueError
+                    dt.date.fromisoformat(v)
+                except ValueError:
+                    raise _bad("날짜는 2027-01-10 꼴로 넣어 주세요") from None
+            out[k] = v
+    if "drain_h_mm" in d:
+        out["drain_h_mm"] = _mm(d["drain_h_mm"], "배수구 높이")
+    if "access" in d:
+        a = _sub(d["access"], ("elevator", "door_mm", "note"), "반입 경로")
+        if a.get("elevator") is not None and a["elevator"] not in ELEVATORS:
+            raise _bad("승강기는 승객용·화물용·사다리차·계단 가운데 골라 주세요")
+        out["access"] = {"elevator": a.get("elevator"), "door_mm": _mm(a.get("door_mm"), "현관 문 폭"),
+                         "note": _text(a.get("note"), 200, "반입 메모")}
+    if "cabinet" in d:
+        c = _sub(d["cabinet"], ("base_w_mm", "plinth_h_mm", "plinth_material", "top_material", "gas_oven"), "기존 장")
+        if c.get("gas_oven") is not None and not isinstance(c["gas_oven"], bool):
+            raise _bad("빌트인 가스오븐은 있음·없음으로 골라 주세요")
+        out["cabinet"] = {"base_w_mm": _mm(c.get("base_w_mm"), "하부장 폭"), "plinth_h_mm": _mm(c.get("plinth_h_mm"), "걸레받이 높이"),
+                          "plinth_material": _text(c.get("plinth_material"), 40, "걸레받이 재질"),
+                          "top_material": _text(c.get("top_material"), 40, "상판 재질"), "gas_oven": c.get("gas_oven")}
+    if "contact" in d:
+        c = _sub(d["contact"], ("name", "phone", "address"), "연락처")
+        out["contact"] = {"name": _text(c.get("name"), 50, "이름"), "phone": _text(c.get("phone"), 50, "전화"),
+                          "address": _text(c.get("address"), 200, "주소")}
+    for k in ("access", "cabinet", "contact"):  # 칸을 다 비운 묶음은 없는 것
+        if k in out and all(v is None for v in out[k].values()):
+            out[k] = None
+    return out
+
+
+class HandoverMixin:
+    # ---- 저장 ----
+    def _ho(self, pid: str) -> dict:
+        h = self.db.get("handover", pid) or {}
+        return {"profile": h.get("profile") or {}, "versions": h.get("versions") or [],
+                "links": h.get("links") or [], "answers": h.get("answers") or []}
+
+    def _ho_save(self, pid: str, h: dict) -> None:
+        self.db.put("handover", pid, h, parent=pid)
+
+    def _ho_file(self, pid: str, n: int):
+        return self.pdir(pid) / "handover" / f"v{n}.json"
+
+    def _ho_last(self, pid: str, h: dict) -> dict | None:
+        if not h["versions"]:
+            return None
+        last = json.loads(self._ho_file(pid, h["versions"][-1]["n"]).read_text(encoding="utf-8"))
+        # 역할을 줄이기 전 기준본·답에는 없어진 역할이 남아 있다. 기록은 두고 읽을 때만 뺀다 (_ho_latest도)
+        return {**last, "items": [i for i in last["items"] if i["role"] in ROLES]}
+
+    def _ho_live(self, pid: str, h: dict) -> tuple[dict, dict]:
+        """지금 집으로 만든 기준본 몸통과 room(dict)"""
+        p, room = self.get_project(pid), self.get_room(pid)
+        ic = self.install_check(pid)["items"]
+        sites = {}
+        for it in ic:
+            try:
+                sites[it["placement_id"]] = self.site_info(pid, it["placement_id"])
+            except Exception:  # 잴 자리를 못 찾는 제품은 잰 값 항목만 빠진다
+                sites[it["placement_id"]] = {"available": False}
+        rd = room.model_dump(mode="json")
+        snap = snapshot(rd, p["scene_state"]["placements"], ic, self._home(p)["pins"], h["profile"], self.catalog.get, sites)
+        return snap, rd
+
+    @staticmethod
+    def _ho_latest(h: dict) -> dict:
+        """역할·항목마다 마지막 답 (앞 답은 기록으로 남는다)"""
+        out = {}
+        for a in h["answers"]:
+            if a["role"] in ROLES:
+                out[a["item_id"]] = a
+        return out
+
+    @staticmethod
+    def _ho_lock(pid: str) -> threading.RLock:
+        return _LOCKS[pid]
+
+    def _ho_link(self, token: str) -> tuple[str, dict, dict]:
+        from .service import NotFound
+
+        idx = self.db.get("handover_link", str(token or ""))
+        if not idx:
+            raise NotFound("링크가 없어요")
+        h = self._ho(idx["pid"])
+        lk = next((x for x in h["links"] if x["lid"] == idx["lid"]), None)
+        # 색인만 남은 옛 토큰이 같은 번호의 다른 링크를 열지 않게 토큰까지 맞춰 본다
+        if lk is None or not secrets.compare_digest(str(lk.get("token")), str(token)):
+            raise NotFound("링크가 없어요")
+        if lk.get("revoked_at") or lk["role"] not in ROLES:
+            raise Gone("고객이 링크를 끊었어요")
+        return idx["pid"], h, lk
+
+    # ---- 고객 ----
+    def set_handover_profile(self, pid: str, data: dict) -> dict:
+        self.get_project(pid)
+        prof = clean_profile(data)
+        with self._ho_lock(pid):
+            h = self._ho(pid)
+            h["profile"] = prof
+            self._ho_save(pid, h)
+        return self.handover_view(pid)
+
+    def freeze_handover(self, pid: str) -> dict:
+        from .service import now
+
+        with self._ho_lock(pid):
+            snap, rd = self._ho_live(pid, self._ho(pid))
+            h = self._ho(pid)  # 집을 계산하는 사이 들어온 답·링크를 지우지 않게 다시 읽는다
+            last = self._ho_last(pid, h)
+            ch = changes(last, snap)
+            if last is not None and not ch:
+                return {"n": last["n"], "at": last["at"]}
+            n, at = len(h["versions"]) + 1, now()
+            f = self._ho_file(pid, n)
+            f.parent.mkdir(parents=True, exist_ok=True)
+            zones = [{"name": z.get("name"), "polygon_m": z.get("polygon_m")} for z in self.list_zones(pid)]
+            f.write_text(json.dumps({"n": n, "at": at, **snap, "items": items_for(snap), "room": rd, "zones": zones},
+                                    ensure_ascii=False), encoding="utf-8")
+            h["versions"].append({"n": n, "at": at, "changes": ch})
+            self._ho_save(pid, h)
+            return {"n": n, "at": at}
+
+    def create_handover_link(self, pid: str, role: str, with_contact: bool | None = None) -> dict:
+        from .service import now
+
+        if role not in ROLES:
+            raise _bad("모르는 역할이에요")
+        self.get_project(pid)
+        with self._ho_lock(pid):
+            live = next((x for x in self._ho(pid)["links"] if x["role"] == role and not x.get("revoked_at")), None)
+            if live:
+                return self._link_out(live)
+            self.freeze_handover(pid)
+            h = self._ho(pid)
+            lk = {"lid": f"hl_{secrets.token_hex(4)}", "role": role, "token": secrets.token_urlsafe(16),
+                  "with_contact": role in CONTACT_DEFAULT if with_contact is None else bool(with_contact),
+                  "created_at": now(), "revoked_at": None}
+            h["links"].append(lk)
+            self.db.put("handover_link", lk["token"], {"pid": pid, "lid": lk["lid"]}, parent=pid)
+            self._ho_save(pid, h)
+            return self._link_out(lk)
+
+    @staticmethod
+    def _link_out(lk: dict) -> dict:
+        return {"lid": lk["lid"], "role": lk["role"], "token": lk["token"], "url_hash": f"#/s/{lk['token']}",
+                "with_contact": lk["with_contact"], "created_at": lk["created_at"]}
+
+    def revoke_handover_link(self, pid: str, lid: str) -> None:
+        from .service import NotFound, now
+
+        with self._ho_lock(pid):
+            h = self._ho(pid)
+            lk = next((x for x in h["links"] if x["lid"] == lid), None)
+            if lk is None:
+                raise NotFound(f"링크 없음: {lid}")
+            lk["revoked_at"] = lk.get("revoked_at") or now()
+            self._ho_save(pid, h)
+
+    def handover_view(self, pid: str) -> dict:
+        """고객 보기: 역할·링크·마지막 기준본·지금 바뀐 것·항목별 확인. 링크 토큰이 들어 있어 문지기를 거친 사람에게만."""
+        self.get_project(pid)
+        h = self._ho(pid)
+        last = self._ho_last(pid, h)
+        drift = changes(last, self._ho_live(pid, h)[0]) if last else []
+        latest = self._ho_latest(h)
+        items = []
+        if last:
+            for it in last["items"]:
+                a = latest.get(it["id"])
+                items.append({**it, "answers": [self._answer_out(a, it, h)] if a else []})
+            have = {i["id"] for i in last["items"]}
+            for a in latest.values():
+                if a["item_id"] not in have:
+                    items.append({"id": a["item_id"], "role": a["role"], "kind": a["kind"], "label": a["label"],
+                                  "placement_id": a["placement_id"], "check_type": a.get("check_type"), "sig": None,
+                                  "answers": [self._answer_out(a, None, h)]})
+        journey = h["profile"].get("journey")
+        order = JOURNEYS.get(journey) or list(ROLES)
+        roles = []
+        for role in order + [r for r in ROLES if r not in order]:
+            mine = [i for i in items if i["role"] == role]
+            counts = {s: 0 for s in ("open", "ok", "issue", "recheck")}
+            for i in mine:
+                s = i["answers"][0]["state"] if i["answers"] else "open"
+                if s in counts:
+                    counts[s] += 1
+            lk = next((x for x in h["links"] if x["role"] == role and not x.get("revoked_at")), None)
+            roles.append({"role": role, "name": ROLES[role], "suggested": role in order,
+                          "link": self._link_out(lk) if lk else None, "counts": counts})
+        return {"journey": journey, "profile": h["profile"], "roles": roles,
+                "version": {"n": last["n"], "at": last["at"]} if last else None, "drift": drift, "items": items,
+                "products": [{"placement_id": x["placement_id"], "name": x["name"]} for x in (last or {}).get("products", [])]}
+
+    @staticmethod
+    def _answer_out(a: dict, item: dict | None, h: dict) -> dict:
+        lk = next((x for x in h["links"] if x["lid"] == a["lid"]), {})
+        return {"aid": a["aid"], "role": a["role"], "role_name": ROLES[a["role"]], "status": a["status"],
+                "state": item_state(a, item), "values": a.get("values"), "note": a.get("note"), "n": a["n"], "at": a["at"],
+                "revoked": bool(lk.get("revoked_at")), "applied_at": a.get("applied_at")}
+
+    def apply_handover_measure(self, pid: str, aid: str) -> dict:
+        from .service import NotFound, now
+
+        h = self._ho(pid)
+        a = next((x for x in h["answers"] if x["aid"] == aid), None)
+        if a is None:
+            raise NotFound(f"확인 없음: {aid}")
+        if a["kind"] != "measure" or not a.get("values"):
+            raise _bad("잰 값이 들어 있는 확인만 집에 넣을 수 있어요")
+        live = {i["id"]: i for i in items_for(self._ho_live(pid, h)[0])}.get(a["item_id"])
+        if live is None or live["sig"] != a["sig"]:
+            raise _bad("잰 뒤에 제품이나 벽이 바뀌었어요. 지금 자리를 다시 재 달라고 해 주세요")
+        out = self.set_site_measure(pid, a["placement_id"], **a["values"], by=a["role"])
+        with self._ho_lock(pid):
+            h = self._ho(pid)  # set_site_measure가 오래 걸려도 그사이 들어온 답을 지우지 않게 다시 읽는다
+            for x in h["answers"]:
+                if x["aid"] == aid:
+                    x["applied_at"] = now()
+            self._ho_save(pid, h)
+        return out
+
+    def _ho_annotate(self, pid: str, ic_items: list[dict]) -> None:
+        """설치 전 확인 항목마다 누가·어느 기준본에서 확인했는지 (판정은 그대로)"""
+        h = self._ho(pid)
+        last = self._ho_last(pid, h) if h["answers"] else None
+        by_id = {i["id"]: i for i in (last or {}).get("items", [])}
+        latest = self._ho_latest(h)
+        for it in ic_items:
+            it["handover"] = [{"role": a["role"], "role_name": ROLES[a["role"]], "check_type": a.get("check_type"),
+                               "kind": a["kind"], "label": a["label"], "status": a["status"], "state": item_state(a, by_id.get(a["item_id"])),
+                               "n": a["n"]}
+                              for a in latest.values() if a["placement_id"] == it["placement_id"]]
+
+    def _ho_drop(self, pid: str) -> None:
+        for lk in self._ho(pid)["links"]:
+            self.db.delete("handover_link", lk["token"])
+        self.db.delete("handover", pid)
+
+    # ---- 역할 링크 ----
+    def handover_for_token(self, token: str) -> dict:
+        pid, h, lk = self._ho_link(token)
+        role = lk["role"]
+        last = self._ho_last(pid, h)
+        latest = self._ho_latest(h)
+        items = []
+        for it in last["items"]:
+            if it["role"] == role:
+                a = latest.get(it["id"])
+                items.append({**it, "state": item_state(a, it),
+                              "answer": {k: a.get(k) for k in ("status", "values", "note", "n", "at")} if a else None})
+        prof = {k: h["profile"].get(k) for k in PROFILE_SHARE}
+        p = self.get_project(pid)
+        return {"project_name": p.get("name") or "우리 집", "role": role, "role_name": ROLES[role],
+                "version": {"n": last["n"], "at": last["at"]}, "changes": h["versions"][-1]["changes"],
+                "room": last["room"], "zones": last["zones"],
+                "products": [{k: x[k] for k in ("placement_id", "sku", "name", "center_cm", "yaw_deg", "size_m",
+                                                "in_cab", "verdict", "wall_id", "wall_len_cm", "site") if k in x}
+                             for x in last["products"]],
+                "pins": last["pins"], "items": items, "profile": prof,
+                "contact": h["profile"].get("contact") if lk["with_contact"] else None}
+
+    def answer_handover(self, token: str, item_id: str, status: str, values: dict | None = None, note: str | None = None) -> dict:
+        pid = self._ho_link(token)[0]
+        with self._ho_lock(pid):
+            return self._answer_locked(token, item_id, status, values, note)
+
+    def _answer_locked(self, token: str, item_id: str, status: str, values: dict | None, note: str | None) -> dict:
+        from .accounts import Forbidden
+        from .service import NotFound, now
+
+        pid, h, lk = self._ho_link(token)  # 잠근 뒤 다시 읽는다
+        role = lk["role"]
+        if str(item_id).split(":")[0] != role:
+            raise Forbidden("이 링크로 확인할 수 없는 항목이에요")
+        if status not in ("ok", "issue"):
+            raise _bad("확인했어요·문제 있어요 가운데 골라 주세요")
+        last = self._ho_last(pid, h)
+        item = next((i for i in last["items"] if i["id"] == item_id), None)
+        if item is None:
+            raise NotFound("지금 기준본에 없는 항목이에요")
+        if values is not None:
+            if item["kind"] != "measure":
+                raise _bad("잰 값은 자리 치수 항목에만 넣어요")
+            values = {k: _mm(v, "잰 값", 1) for k, v in _sub(values, AXES, "잰 값").items() if v is not None}
+            if set(values) - set(item.get("axes", AXES)):
+                raise _bad("이 자리는 옆 벽이 없어 폭을 잴 수 없어요" if "w_mm" in set(values) - set(item.get("axes", AXES))
+                           else "이 자리에서 잴 수 없는 치수가 들어 있어요")
+        a = {"aid": f"ha_{secrets.token_hex(4)}", "lid": lk["lid"], "role": role, "item_id": item_id, "kind": item["kind"],
+             "label": item["label"], "placement_id": item["placement_id"], "check_type": item["check_type"],
+             "n": last["n"], "sig": item["sig"], "status": status, "values": values or None,
+             "note": _text(note, 300, "메모"), "at": now(), "applied_at": None}
+        h["answers"].append(a)
+        self._ho_save(pid, h)
+        return {**item, "state": item_state(a, item), "answer": {k: a[k] for k in ("status", "values", "note", "n", "at")}}

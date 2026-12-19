@@ -4,7 +4,7 @@ import { api, esc, guard, put, toast } from "./core.js";
 import { distanceMm, fmtMm, readLength, snapGeometry, snapPoint } from "./measure.js";
 import { planView, svgText } from "./plan.js";
 import { viewTurnDeg } from "./planmath.js";
-import { wallLength, wallNames, wallTitle } from "./wallnames.js";
+import { wallLength, wallNames, wallTitle, withZoneNames } from "./wallnames.js";
 
 const SIDE_KO = { top: "위", bottom: "아래", left: "왼쪽", right: "오른쪽" };
 const START_KO = { x: "도면 왼쪽 끝", y: "도면 맨 위" }; // 시작 벽을 모를 때
@@ -122,7 +122,9 @@ const TABS = [["points", "두 점 재기"], ["wall", "벽 길이"], ["compare", 
 /** 치수 재기 창을 연다. onChange(): 줄자 값을 저장하거나 지운 뒤. start = 처음 볼 탭. done은 창이 닫히면 풀린다 */
 export async function openMeasureView(pid, onChange, { start = "points" } = {}) {
   if (document.querySelector(".mv")) return null;
-  const load = () => Promise.all([api(`/api/projects/${pid}`), api(`/api/projects/${pid}/room`), api(`/api/projects/${pid}/floorplan/compare`)]);
+  // 영역 이름을 방 이름표에 입혀 영역 창과 같은 방 번호로 부른다 (영역을 못 읽어도 창은 연다)
+  const load = () => Promise.all([api(`/api/projects/${pid}`), api(`/api/projects/${pid}/room`), api(`/api/projects/${pid}/floorplan/compare`),
+    api(`/api/projects/${pid}/zones`).catch(() => [])]).then(([p, r, o, z]) => [p, withZoneNames(r, z), o]);
   let [project, room, out] = await load();
   const root = document.createElement("div");
   root.className = "mv";
