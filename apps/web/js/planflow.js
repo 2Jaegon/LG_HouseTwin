@@ -212,7 +212,12 @@ export function declineClear(fs, id) {
   return true;
 }
 const metres = n => Number.isFinite(n) ? `${(Math.round(n * 10) / 10).toFixed(1)} m` : "";
-/** 배치안 하나가 기존 물건을 어떻게 다루는지: 옮긴 것 / 제자리 / 새로 넣은 것 / 확인 필요 (서버 kitchen_rearrange.summary) */
+/** 새로 넣은 것: 가전은 하나씩, 새 맞춤장은 '새 맞춤장: 하부장 2개, 상부장'처럼 한 줄로 */
+function addedLabels(added) {
+  const cabs = asList(added).filter(x => x.kind === "built_in").map(x => x.label);
+  return [...asList(added).filter(x => x.kind !== "built_in").map(x => x.label), ...(cabs.length ? [`새 맞춤장: ${countKo(cabs)}`] : [])];
+}
+/** 배치안 하나가 기존 물건을 어떻게 다루는지: 옮긴 것 / 제자리 / 새로 넣은 것 / 확인 필요 (서버 service_plans._review_summary) */
 function rearrangementHtml(r) {
   if (!r) return "";
   const moved = asList(r.moved).map(x => x.kind === "furniture"
@@ -220,7 +225,7 @@ function rearrangementHtml(r) {
     : `${x.label} · 같은 제품 그대로`);
   const kept = asList(r.kept).map(x => `${esc(x.label)}${x.reason ? ` <small>${esc(x.reason)}</small>` : ""}`);
   const row = (label, items, raw = false) => `<p><b>${label}</b> ${items.length ? items.map(x => raw ? x : esc(x)).join("<br>") : "없음"}</p>`;
-  return `<div class="pfl-rearrange">${row("옮긴 기존 물건", moved)}${row("제자리에 둔 물건", kept, true)}${row("새로 넣은 가전·빌트인", asList(r.added).map(x => x.label))}${asList(r.removed).length ? row("치우는 물건", r.removed.map(x => x.label)) : ""}${row("확인 필요", asList(r.checks))}</div>`;
+  return `<div class="pfl-rearrange">${row("옮긴 기존 물건", moved)}${row("제자리에 둔 물건", kept, true)}${row("새로 넣은 가전·빌트인", addedLabels(r.added))}${asList(r.removed).length ? row("치우는 물건", r.removed.map(x => x.label)) : ""}${row("확인 필요", asList(r.checks))}</div>`;
 }
 export const runLabel = (scope) => (scope === "wall" ? "이 벽 배치안 보기" : "주방 전체 배치안 보기");
 export const samePlanRequest = (fs, req) => JSON.stringify(planRequest(fs)) === JSON.stringify(req) && planRequest(fs)._context === req._context;
@@ -233,7 +238,9 @@ export function countKo(labels) {
 
 function hasAllSelected(fs, c) {
   const available = appsList(c.apps || {});
-  for (const sku of planSkus(fs)) { const i=available.indexOf(sku); if (i < 0) return false; available.splice(i,1); }
+  const retained = new Set(asList(c.rearrangement?.kept).filter(p => p.kind === 'appliance').map(p => p.id));
+  const needed = [...photoSkus(fs), ...reuseIds(fs).filter(id => !retained.has(id)).map(id => fs.existing[id].sku)];
+  for (const sku of needed) { const i=available.indexOf(sku); if (i < 0) return false; available.splice(i,1); }
   return true;
 }
 const checkText = x => typeof x === "string" ? x : [...new Set([x?.label, x?.reason || x?.why || x?.message].filter(Boolean))].join(": ") || "확인 필요";
@@ -311,16 +318,19 @@ function cardHtml(c, fs, h, partial) {
     + (c.island ? (c.layout === "peninsula" ? " / 반도형 작업대" : " / 아일랜드") : "");
   const guided=fs.hauni&&fs.areaFirst&&fs.scope==="kitchen";
   const fitted=appsList(c.apps);
-  const moved = asList(c.furniture_changes?.moves).map(x => x.label).filter(Boolean);
+  const moved = asList(c.rearrangement?.moved || c.furniture_changes?.moves).map(x => x.label).filter(Boolean);
   const removed = asList(c.furniture_changes?.hide).map(x => x.label).filter(Boolean);
   const consent = usesFurnitureReview(fs) && removed.length > 0;
   const removalLabel = josa(countKo(removed), "을를");
   const furnitureChange = consent ? `${removalLabel} 치우면 선택한 가전 ${planSkus(fs).length}대를 모두 넣을 수 있어요.`
-    : moved.length ? `${countKo(moved)} 이동 · 선택한 가전 ${planSkus(fs).length}대 배치` : "";
-  const names=[...new Set(fitted)].map(sku=>`${h.nameOf(sku)} · ${fitted.filter(s=>s===sku).length}대`);
+    : moved.length ? `${countKo(moved)} 이동` : "";
+  const used = [...fitted, ...asList(c.rearrangement?.kept).filter(x => x.kind === 'appliance').map(x => x.sku)];
+  const names=[...new Set(used)].map(sku=>`${h.nameOf(sku)} · ${used.filter(s=>s===sku).length}대`);
   const changed=[...asList(c.changes?.furniture),...asList(c.changes?.utilities),...c.replaces.map(x=>x.label),...c.notes];
   const verified=["pass","ok"].includes(install?.status) && !c.checks.length;
   const photo = !!c.spec?.photo_materials;
+  const photoMaterials = asList(c.photo_match?.materials);
+  const absentSurfaces = photoMaterials.filter(item => !asList(item.finishes).length).map(item => item.label);
   const omitted = c.notes.find(note=>typeof note==="string"&&/아일랜드.*생략/.test(note))
     || c.notes.find(note=>typeof note==="string"&&/생략|확보할 수 없어/.test(note));
   const photoFinishes = photo ? asList(c.reference_result?.applied).filter(note=>/^(하부장|상부장|키큰장|아일랜드|상판) · /.test(note)) : [];
@@ -347,6 +357,7 @@ function cardHtml(c, fs, h, partial) {
     ${assessmentHtml(c.assessment)}
     ${compositionHtml(c.composition)}
     ${referenceResultHtml(c.reference_result)}
+    ${absentSurfaces.length ? `<p class="pfl-note">사진 속 마감 중 이 안에서 확인하지 못한 부위 · ${esc(absentSurfaces.join(", "))}</p>` : ""}
     <ul class="pfl-apps">${appsList(c.apps).map((s) => `<li>${esc(h.nameOf(s))}</li>`).join("")}</ul>
     ${c.unplaced.length ? `<ul class="pfl-un">${c.unplaced.map((u) => `<li><b>${esc(h.nameOf(u.sku))}</b> 빠짐 <small>${esc(u.why)}</small></li>`).join("")}</ul>` : ""}
     ${c.replaces.map((r) => `<p class="pfl-rep">${esc(r.label)}</p>`).join("")}

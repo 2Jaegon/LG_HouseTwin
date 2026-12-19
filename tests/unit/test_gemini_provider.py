@@ -195,7 +195,8 @@ def test_reference_photo_uses_a_simplified_gemini_schema(only_gemini, monkeypatc
     assert result.analyzed_by["photo_checked"]
     assert sent["reasoning_effort"] == ai_reference.chat_extra("gemini")["reasoning_effort"]
     wire = sent["response_format"]["json_schema"]["schema"]
-    assert {"title", "presetRules", "layoutPreferences", "materialPreferences"} <= wire["properties"].keys()
+    assert {"title", "layoutPreferences", "materialPreferences"} <= wire["properties"].keys()
+    assert "presetRules" not in wire["properties"]
     assert "analyzed_by" not in wire["properties"]
     assert '"maxItems"' not in json.dumps(wire)
     assert '"minimum"' not in json.dumps(wire)

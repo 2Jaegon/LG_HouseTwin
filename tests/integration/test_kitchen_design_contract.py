@@ -523,8 +523,10 @@ def test_guided_review_does_not_hide_fixed_furniture(kitchen):
 
 def test_guided_review_only_suggests_hiding_a_proven_placed_obstacle(kitchen):
     client, service, pid = kitchen
+    # A 90-degree turn must not create a viable alternative in this fixture.
+    # The table is longer than the full depth of the selected area below.
     service.place_at(pid, "decor:table", [3., .78], yaw_rad=1.5707963267948966,
-                     size_m=[2.1, .74, .8], snap=False)
+                     size_m=[2.5, .74, .8], snap=False)
     original = copy.deepcopy(service.get_project(pid)["scene_state"])
     table = next(p for p in original["placements"] if p["sku"] == "decor:table")
     # 2.1 m 식탁을 90° 돌려도(깊이 2.1 m + 여유) 들어가지 않는 깊이: 치우는 것만 검증되는 장면

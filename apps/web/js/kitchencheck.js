@@ -6,9 +6,14 @@ const esc = value => String(value).replace(/[&<>"']/g, c => ({
 export const needsKitchenCheck = fs => !!(fs.hauni && fs.areaFirst && fs.scope === 'kitchen' &&
   fs.zone?.zone_id && fs.pickMode !== 'none');
 
-export function kitchenCheckRequest(fs, newSkus = fs.skus) {
+export function kitchenCheckRequest(fs, newSkus = fs.skus, placed = []) {
   if (!needsKitchenCheck(fs)) return null;
   const existing = { ...fs.existing };
+  if (!fs.no_appliances && !fs.photoDesign && ['manual', 'recommend'].includes(fs.pickMode)) {
+    for (const {id, sku} of placed) {
+      if (!Object.hasOwn(existing, id)) existing[id] = { sku, mode: 'move' };
+    }
+  }
   for (const id of fs.photoDesign?.keepIds || []) {
     if (existing[id]) existing[id] = { ...existing[id], mode: 'keep' };
   }

@@ -14,35 +14,10 @@ from .service_area_design import inside_placement, object_placement
 SCAN_FURNITURE = frozenset({"table", "chair", "sofa", "bed", "storage", "shelf", "desk", "seat",
                             "bookcase", "dresser", "cabinet", "tvstand"})
 FIXED_DECOR = frozenset({"sink", "basecab", "island", "hood", "islandhood"})
-REVIEW_TRIES = 36
+REVIEW_TRIES = 44
 PROBE_TRIES = 12
 REVIEW_OBJECT_LIMIT = 8
-# 같은 방향을 먼저 본다: 90° 돌린 자리는 이만큼 더 멀리 옮긴 것으로 친다.
-TURN_COST_M = .75
-TABLE_KINDS = frozenset({"table", "desk"})
-
-
-def _turns(b):
-    return (0.,) if abs(b["w"] - b["d"]) < .05 else (0., math.pi / 2)
-
-
-def _turn_of(source_yaw, yaw):
-    """요청한 방향이 원래 방향에서 몇 도 돌린 것인지. 0·90·180°만 허용한다 (그 밖은 None)."""
-    turn = math.remainder(yaw - source_yaw, 2 * math.pi)
-    if abs(abs(turn) - math.pi) < 1e-6:
-        return math.pi
-    return next((t for t in (0., math.pi / 2, -math.pi / 2) if abs(turn - t) < 1e-6), None)
-
-
-def _source_yaw(item):
-    return item["source"]["yaw_rad"] if item["placement"] else item["source"].yaw_rad
-
-
-def _both_sides(item):
-    """식탁·책상은 양쪽 긴 면에 앉을 자리가 있어야 한다 (벽에 붙여 몰아넣지 않는다)."""
-    if item["placement"]:
-        return any(k in (item["source"].get("sku") or "") for k in TABLE_KINDS)
-    return item["source"].category.lower() in TABLE_KINDS
+COMPARE_TRIES = 18
 
 
 def review_items(service, room, project, polygon, keep=()):
@@ -78,13 +53,6 @@ def review_items(service, room, project, polygon, keep=()):
     return items
 
 
-def furniture_items(service, room, project, polygon, keep=()):
-    """이번 주방 재배치에서 옮길 수 있는 일반 가구와 '현재 자리 유지' 여부 (화면의 가구별 선택)."""
-    keep = set(keep)
-    return [{"id": i, "label": item["label"], "keep": i in keep}
-            for i, item in sorted(review_items(service, room, project, polygon).items())]
-
-
 def _entry_areas(room, scene):
     walls = {w.wall_id: w for w in room.walls}
     for o in room.openings:
@@ -107,7 +75,7 @@ def _unobstructed(box, obstacles):
     return all(penetration(box, other)[0] <= EPS_M for other in obstacles)
 
 
-def _legal_destination(b, xz, obstacles, polygon, both_sides=False):
+def _legal_destination(b, xz, obstacles, polygon):
     moved = {**b, "xz": xz}
     if not polygon_inside(_corners(moved), polygon, tol=.002) or not _unobstructed(moved, obstacles):
         return False
@@ -116,29 +84,9 @@ def _legal_destination(b, xz, obstacles, polygon, both_sides=False):
     yaw = b["yaw"]
     dx, dz = math.cos(yaw), math.sin(yaw)
     depth = .60
-    for side in ((1, -1) if both_sides else (1,)):
-        front = {**moved, "xz": [xz[0] + side * dx * (b["d"] + depth) / 2, xz[1] + side * dz * (b["d"] + depth) / 2],
-                 "d": depth, "w": max(.30, min(b["w"], .90)), "y0": 0, "y1": .9}
-        if not (polygon_inside(_corners(front), polygon, tol=.002) and _unobstructed(front, obstacles)):
-            return False
-    return True
-
-
-def _path_clear(b, turned, xz, obstacles, polygon):
-    """원래 방향으로 돌릴 자리까지 밀고, 그 자리에서 돌린 뒤, 돌린 채로 새 자리까지 민다.
-    돌릴 자리는 출발점·도착점·중간점과 두 꺾임점 중 벽·가구에 닿지 않는 첫 곳. 돌리지 않으면 한 번에 민다."""
-    x0, z0 = b["xz"]
-    if turned["yaw"] == b["yaw"]:
-        return not sweep([b], [xz[0] - x0, xz[1] - z0], obstacles, floors=[polygon])["hit"]
-    for p in ((x0, z0), ((x0 + xz[0]) / 2, (z0 + xz[1]) / 2), (x0, xz[1]), (xz[0], z0), tuple(xz)):
-        if sweep([b], [p[0] - x0, p[1] - z0], obstacles, floors=[polygon])["hit"]:
-            continue
-        here = {**turned, "xz": list(p)}
-        if not polygon_inside(_corners(here), polygon, tol=.002) or not _unobstructed(here, obstacles):
-            continue
-        if not sweep([here], [xz[0] - p[0], xz[1] - p[1]], obstacles, floors=[polygon])["hit"]:
-            return True
-    return False
+    front = {**moved, "xz": [xz[0] + dx * (b["d"] + depth) / 2, xz[1] + dz * (b["d"] + depth) / 2],
+             "d": depth, "w": max(.30, min(b["w"], .90)), "y0": 0, "y1": .9}
+    return polygon_inside(_corners(front), polygon, tol=.002) and _unobstructed(front, obstacles)
 
 
 def apply_review(service, room, project, spec):
@@ -169,23 +117,27 @@ def apply_review(service, room, project, spec):
         i, xz = m["object_id"], m["center_xz"]
         item = items[i]
         b = item["body"]
-        yaw = m.get("yaw_rad")
-        yaw = _source_yaw(item) if yaw is None else yaw
-        turn = _turn_of(_source_yaw(item), yaw)
-        if turn is None:
-            return room, f"{item['label']}: 가구 방향은 원래 방향이나 90°씩 돌린 방향만 쓸 수 있어요"
-        turned = {**b, "yaw": b["yaw"] + turn}
+        offset = 0 if item["placement"] else math.pi / 2
+        pose_yaw = m.get("yaw_rad")
+        yaw = b["yaw"] if pose_yaw is None else pose_yaw + offset
+        target = {**b, "yaw": yaw}
         obstacles = [o for o in service._obstacles(room, project, [i]) if o["id"] != i]
-        if (not _legal_destination(turned, xz, obstacles, poly, _both_sides(item))
-                or not _unobstructed({**turned, "xz": xz}, entries)):
+        if not _legal_destination(target, xz, obstacles, poly) or not _unobstructed({**target, "xz": xz}, entries):
             return room, f"{item['label']}: 주방 영역·통로·사용 공간을 확보할 수 없는 자리예요"
-        if not _path_clear(b, turned, xz, obstacles, poly):
+        delta = [xz[j] - b["xz"][j] for j in range(2)]
+        turned = abs(math.remainder(yaw - b["yaw"], math.tau)) >= .001
+        # A turned object's full swept area depends on the order of translating
+        # and turning. Require an unobstructed center corridor and verify the
+        # full final footprint. The plan flags turning space for a site check.
+        width = min(b["w"], b["d"])
+        moving_body = {**b, "w": width, "d": width} if turned else b
+        if sweep([moving_body], delta, obstacles, floors=[poly])["hit"]:
             return room, f"{item['label']}: 옮기는 길에 벽이나 다른 가구가 있어요"
         if item["placement"]:
             item["source"].update(center_xz=list(xz), yaw_rad=yaw, wall_id=None)
         else:
             poses = scene.setdefault("object_poses", {})
-            poses[i] = {**(poses.get(i) or {}), "center_xz": list(xz), "yaw_rad": yaw}
+            poses[i] = {**(poses.get(i) or {}), "center_xz": list(xz), "yaw_rad": yaw - offset}
             room = room.model_copy(update={"objects": [
                 o.posed(poses[i]) if o.object_id == i else o for o in room.objects]})
     return room, None
@@ -208,8 +160,7 @@ def placed_review_issue(service, room, project, spec):
         if not item:
             return "옮긴 가구의 배치 위치를 다시 확인해 주세요"
         obstacles = [o for o in service._obstacles(room, project, [i]) if o["id"] != i]
-        # 적용된 사본에서는 이미 새 방향이다 (apply_review가 돌려 놓았다).
-        if not _legal_destination(item["body"], move["center_xz"], obstacles, poly, _both_sides(item)):
+        if not _legal_destination(item["body"], move["center_xz"], obstacles, poly):
             return f"{item['label']}: 새 장과 함께 사용할 공간을 확보할 수 없어요"
     return None
 
@@ -235,9 +186,87 @@ def _destinations(b, polygon):
                   key=lambda point: (math.dist(point, (x, z)), point))
 
 
-def review_search(service, room, project, template, apps, walls, failed, try_candidate, tries=REVIEW_TRIES):
-    """Find a complete plan first on an unobstructed copy, then verify targeted moves/hides.
-    tries: 시도 한도. 이미 완성안이 있을 때 더 나은 배치를 찾는 탐색은 더 적게 쓴다."""
+def _placements_for(body, polygon, obstacles, access, entries):
+    for yaw in (body["yaw"], math.remainder(body["yaw"] + math.pi / 2, math.tau),
+                math.remainder(body["yaw"] - math.pi / 2, math.tau)):
+        rotated = {**body, "yaw": yaw}
+        for center in _destinations(rotated, polygon):
+            placed = {**rotated, "xz": center}
+            if _legal_destination(rotated, center, obstacles, polygon) and _unobstructed(placed, access + entries):
+                yield (center, yaw)
+
+
+def _candidate_access(service, room, candidate):
+    obstacles = service._obstacles(room, candidate["q"], [])
+    access = []
+    for p in service._candidate_placements(candidate["q"], candidate["spec"]):
+        if not p.get("size_m") or (p.get("base_m") or 0) >= 1.4:
+            continue
+        b = body(p)
+        if b["d"] < .25:
+            continue
+        x, z = b["xz"]
+        step = b["d"] / 2 + .52
+        access.append({**b, "xz": [x + math.cos(b["yaw"]) * step, z + math.sin(b["yaw"]) * step],
+                       "d": 1.04, "y0": 0, "y1": 1.9})
+    return obstacles, access
+
+
+def _spaced_destinations(positions, polygon):
+    # Sample distinct parts of the zone before spending the budget on adjacent grid cells.
+    lower = [min(p[i] for p in polygon) for i in (0, 1)]
+    spans = [max(p[i] for p in polygon) - lower[i] for i in (0, 1)]
+    groups = {}
+    for center, yaw in positions:
+        cell = tuple(min(2, int(3 * (center[i] - lower[i]) / max(spans[i], .01))) for i in (0, 1))
+        groups.setdefault((cell, yaw), (center, yaw))
+    return list(groups.values())
+
+
+def _move_spec(ident, center, collision_yaw, items):
+    offset = 0 if items[ident]["placement"] else math.pi / 2
+    return {"object_id": ident, "center_xz": list(center),
+            "yaw_rad": math.remainder(collision_yaw - offset, math.tau)}
+
+
+def compare_rearrangements(service, room, project, bases, items, try_candidate):
+    """Compare independently validated fixed and moved layouts, without hiding furniture."""
+    if not items:
+        return None
+    entries = list(_entry_areas(room, project["scene_state"]))
+    queues = []
+    for base in bases[:3]:
+        spec = base["spec"]
+        polygon = spec["area"][0]
+        preview = try_candidate(spec)
+        if not preview:
+            continue
+        obstacles, access = _candidate_access(service, room, preview)
+        for ident, item in list(items.items())[:REVIEW_OBJECT_LIMIT]:
+            if ident in (spec.get("clear_objects") or []):
+                continue
+            options = _placements_for(item["body"], polygon, [o for o in obstacles if o["id"] != ident], access, entries)
+            # Try finishing at a wall-side or far-side position as well as short moves.
+            destinations = _spaced_destinations(options, polygon)
+            queues.append(iter([(ident, spec, center, yaw) for center, yaw in destinations]))
+    best = None
+    best_rank = min(c["assessment"]["rank_key"] for c in bases)
+    trials = 0
+    for row in itertools.zip_longest(*queues):
+        for destination in filter(None, row):
+            if trials >= COMPARE_TRIES:
+                return best
+            ident, spec, center, yaw = destination
+            trials += 1
+            result = try_candidate({**spec, "furniture_moves": [_move_spec(ident, center, yaw, items)]})
+            if result and result["res"]["assessment"]["rank_key"] < best_rank:
+                best = result
+                best_rank = result["res"]["assessment"]["rank_key"]
+    return best
+
+
+def review_search(service, room, project, template, apps, walls, failed, try_candidate):
+    """Find a complete plan first on an unobstructed copy, then verify targeted moves/hides."""
     areas = template["area"]
     poly = areas[0]
     all_items = review_items(service, room, project, poly, template.get("keep_objects") or ())
@@ -271,7 +300,7 @@ def review_search(service, room, project, template, apps, walls, failed, try_can
     move_options = {}
     seen = set()
     for probe_no, probe in enumerate(probes):
-        if probe_no == PROBE_TRIES or attempts >= tries // 2:
+        if probe_no == PROBE_TRIES or attempts >= REVIEW_TRIES // 2:
             reached_limit = True
             break
         attempts += 1
@@ -291,7 +320,7 @@ def review_search(service, room, project, template, apps, walls, failed, try_can
             key = repr(base["walls"]), group
             if key in seen:
                 continue
-            if attempts >= tries // 2:
+            if attempts >= REVIEW_TRIES // 2:
                 reached_limit = True
                 break
             seen.add(key)
@@ -304,10 +333,19 @@ def review_search(service, room, project, template, apps, walls, failed, try_can
             _queue_moves(service, room, project, all_items, poly, base, hide, group, move_options)
             break
 
-    # A one-item move always precedes two-item moves. Within the same count
-    # use the shortest total displacement across the shortlisted layouts.
-    for _rank, spec in sorted(move_options.values(), key=lambda row: row[0]):
-        if attempts >= tries:
+    # Try distinct furniture destinations before repeating the same position in
+    # nearly identical cabinet runs. Keep both translated and rotated options.
+    destinations = {}
+    for rank, spec in sorted(move_options.values(), key=lambda row: row[0]):
+        destinations.setdefault(rank[2], []).append(spec)
+    straight, turned = [], []
+    for pairing, specs in destinations.items():
+        bucket = turned if any(yaw != all_items[i]["body"]["yaw"] for i, _, yaw in pairing) else straight
+        bucket.append(iter(specs[:2]))
+    order = [probe for row in itertools.zip_longest(straight, turned) for probe in row if probe is not None]
+    probes = (spec for row in itertools.zip_longest(*order) for spec in row if spec is not None)
+    for spec in probes:
+        if attempts >= REVIEW_TRIES:
             reached_limit = True
             break
         attempts += 1
@@ -320,46 +358,27 @@ def review_search(service, room, project, template, apps, walls, failed, try_can
 def _queue_moves(service, room, project, items, polygon, base, hide, group, queue):
     # Use the verified hide candidate's geometry for inexpensive pruning,
     # including the working aisle on the run-facing side of each new unit.
-    obstacles = service._obstacles(room, hide["q"], [])
-    access = []
-    for p in service._candidate_placements(hide["q"], hide["spec"]):
-        if not p.get("size_m") or (p.get("base_m") or 0) >= 1.4:
-            continue
-        b = body(p)
-        if b["d"] < .25:
-            continue
-        x, z = b["xz"]
-        step = b["d"] / 2 + .52
-        access.append({**b, "xz": [x + math.cos(b["yaw"]) * step, z + math.sin(b["yaw"]) * step],
-                       "d": 1.04, "y0": 0, "y1": 1.9})
+    obstacles, access = _candidate_access(service, room, hide)
     entries = list(_entry_areas(room, project["scene_state"]))
     options = []
     for i in group:
         b = items[i]["body"]
-        possibilities = []
-        for turn in _turns(b):
-            turned = {**b, "yaw": b["yaw"] + turn}
-            possibilities += [(p, turn) for p in _destinations(turned, polygon)
-                              if _legal_destination(turned, p, obstacles, polygon, _both_sides(items[i]))
-                              and _unobstructed({**turned, "xz": p}, access + entries)][:10]
-        possibilities.sort(key=lambda row: (math.dist(b["xz"], row[0]) + TURN_COST_M * bool(row[1]), row))
-        options.append(possibilities[:10])
-
-    def placed(j, q, turn):
-        return {**items[j]["body"], "xz": q, "yaw": items[j]["body"]["yaw"] + turn}
-
+        possibilities = list(_placements_for(b, polygon, obstacles, access, entries))
+        straight = [p for p in possibilities if p[1] == b["yaw"]][:10]
+        turns = _spaced_destinations((p for p in possibilities if p[1] != b["yaw"]), polygon)[:8]
+        options.append(straight + turns)
     beam = [(0., ())]
     for i, positions in zip(group, options):
         current = items[i]["body"]
         beam = sorted(
-            (distance + math.dist(current["xz"], p) + TURN_COST_M * bool(turn), (*pairing, (i, p, turn)))
+            (distance + math.dist(current["xz"], p) + (yaw != current["yaw"]) * .20,
+             (*pairing, (i, p, yaw)))
             for distance, pairing in beam
-            for p, turn in positions
-            if _unobstructed(placed(i, p, turn), [placed(j, q, t) for j, q, t in pairing])
+            for p, yaw in positions
+            if _unobstructed({**current, "xz": p, "yaw": yaw}, [{**items[j]["body"], "xz": q, "yaw": angle}
+                                                                     for j, q, angle in pairing])
         )[:18]
     for distance, pairing in beam:
         rank = len(group), distance, pairing
-        moves = [{"object_id": i, "center_xz": list(p),
-                  **({"yaw_rad": round(math.remainder(_source_yaw(items[i]) + turn, 2 * math.pi), 6)} if turn else {})}
-                 for i, p, turn in pairing]
+        moves = [_move_spec(i, p, yaw, items) for i, p, yaw in pairing]
         queue[repr(base["walls"]), pairing] = (rank, {**base, "furniture_moves": moves})

@@ -1,7 +1,7 @@
 """배치안 고르기·설명 (docs/hauni-flow/LAYOUT_PLAN.md 5-2, 5-5, 5-6). 순수 계산이고 모델 판단을 부르지 않는다.
 
 - 순서: 설치 → 못 가는 곳 → 좁은 곳은 늘 앞. 그 뒤 동선 묶음(작업 순서·걷는 거리)과 수납·작업대 묶음의 순서만
-  고객이 고른 우선에 따라 바뀐다. 색·무늬는 쓰지 않고, 앞선·높이 맞춤은 마지막 동점 처리에만 쓴다.
+  고객이 고른 우선에 따라 바뀐다. 사진 요청은 설치와 접근 가능성을 확인한 뒤 구도·마감으로 순위를 정한다.
 - 걷는 거리 1 m, 수납 50 L, 작업대 300 mm보다 작은 차이는 같은 칸으로 본다. 그래야 뒤 묶음이 순서에 쓰인다 (프로젝트 계획값).
 - 처음에 보이는 것은 최대 3개: 주 추천, 설비 유지안, 편의 개선안(주 추천이 덜 본 쪽이 더 나은 안: 수납 우선안 또는 동선 우선안).
   서로 다른 배치(벽 역할·가전 순서·아일랜드 유무)여야 하고,
@@ -78,7 +78,10 @@ def order_key(c: dict, priority: str | None = None, settled: bool = False) -> tu
     # 냉장고와 김치냉장고는 붙여 두는 쪽을 먼저 본다 (강제는 아님): 보관 구역을 나눈 안은 같은 조건에서 뒤
     # 주방 전체 재배치: 설치·통로·동선(걸음 수 구간)·수납이 비슷하면 기존 물건을 덜 옮기는 안이 앞 (kitchen_rearrange.with_moves_rank)
     moved = (c.get("_moved", 0),) if c.get("_rearrange") else ()
-    return (*_passage(c), _utility(c) if settled else 0, -c.get("_photo_similarity", 0), *groups, *moved,
+    status, unreachable, narrow = _passage(c)
+    photo_match = c.get("_photo_match")
+    return (status, unreachable, 0 if photo_match else narrow, _utility(c) if settled else 0,
+            -photo_match["score"] if photo_match else -c.get("_photo_similarity", 0), narrow, *groups, *moved,
             bool((c.get("spec") or {}).get("storage_split")),
             round(_walk(c), 2), -aesthetics, c["id"])
 
@@ -162,7 +165,8 @@ def choose(cands: list[dict], priority: str | None = None, limit: int = 3, settl
     main = ok[0]
     first = "수납·작업대를" if priority == "storage" else "동선을"
     fm = facts(main)
-    comparison = ("설치·통행을 먼저 검토한 뒤 사진과 가까운 안을 골랐어요" if main.get("_photo_similarity")
+    photo_ranked = bool(main.get("_photo_match"))
+    comparison = ("설치와 접근을 확인한 안 중 사진의 구도와 마감에 가까워요" if photo_ranked or main.get("_photo_similarity")
                   else f"{first} 먼저 비교한 순서에서 가장 앞이에요")
     picked = [(main, "main", [comparison, fm["walk_m"]["text"], fm["storage_l"]["text"] + " · " + fm["prep_mm"]["text"]])]
     used = {arrangement(main)}
@@ -170,7 +174,7 @@ def choose(cands: list[dict], priority: str | None = None, limit: int = 3, settl
     def others():
         return [c for c in ok if arrangement(c) not in used]
     rest = others()
-    if rest:  # 설비 유지안: 주 추천보다 기존 것을 덜 바꾸는 안
+    if rest and not photo_ranked:  # 설비 유지안: 주 추천보다 기존 것을 덜 바꾸는 안
         k = min(rest, key=lambda c: (_change(c), order_key(c, priority, settled)))
         if _change(k) < _change(main):
             picked.append((k, "keep", [_kept(k, main)] + compare(k, main)))
@@ -178,7 +182,7 @@ def choose(cands: list[dict], priority: str | None = None, limit: int = 3, settl
     other_priority = "flow" if priority == "storage" else "storage"
     measure = _flow if priority == "storage" else _room
     better = [c for c in others() if _passage(c) == _passage(main) and any(x < y for x, y in zip(measure(c), measure(main)))]
-    if better and len(picked) < limit:  # 편의 개선안: 설치·통행은 같은 수준이고 다른 쪽(수납·작업대 또는 동선)이 더 나은 안
+    if better and len(picked) < limit and not photo_ranked:  # 편의 개선안: 설치·통행은 같은 수준이고 다른 쪽(수납·작업대 또는 동선)이 더 나은 안
         b = min(better, key=lambda c: order_key(c, other_priority))
         picked.append((b, "better", [("동선이" if priority == "storage" else "수납·작업대가") + " 주 추천보다 나은 안이에요"] + compare(b, main)))
         used.add(arrangement(b))

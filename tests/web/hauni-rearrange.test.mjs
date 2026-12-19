@@ -23,7 +23,7 @@ const rearrangement = {
           { id: "pl_1", kind: "appliance", sku: "cold", label: "기존 냉장고 (디오스)" }],
   kept: [{ id: "pl_2", kind: "appliance", label: "기존 식기세척기", reason: "급배수 연결을 확인하기 전에는 현재 자리에 둬요" },
          { id: "sink", kind: "fixed", label: "싱크대", reason: "고정 설비라 이번 작업에서 옮기지 않아요" }],
-  added: [{ kind: "appliance", sku: "dw", label: "식기세척기" }, { kind: "built_in", label: "새 맞춤장: 하부장 2개" }],
+  added: [{ kind: "appliance", sku: "dw", label: "식기세척기" }, { kind: "built_in", id: "pl_7", label: "하부장" }, { kind: "built_in", id: "pl_8", label: "하부장" }],
   removed: [], checks: ["기존 식기세척기: 급배수 연결 확인 필요"],
 };
 
