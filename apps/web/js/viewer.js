@@ -2359,14 +2359,17 @@ export function makeViewer(el, handlers = {}) {
       const items = [];
       for (const r of runs) {
         const f = r.finishes || {};
-        const fin = (s0, s1) => {
+        const sourceCab = (s0, s1) => {
           const c = (r.cabinets || []).find((q) => q.tier === "base" && q.s0 >= s0 - 0.5 && q.s0 < s1 - 0.5 && byId.get(q.placement_id)?.cab);
-          return byId.get(c?.placement_id)?.cab?.finish || {};
+          return byId.get(c?.placement_id)?.cab || {};
         };
         // 싱크볼·인덕션 타공 자리는 상판을 비운다 (구멍 없는 상판이 싱크볼을 덮던 것)
         const under = (r.cabinets || []).map((q) => byId.get(q.placement_id)).filter((p) => p?.cab);
-        for (const ct of f.countertops || []) if (ct.box) items.push({ kind: "counter", box: ct.box, finish: fin(ct.s0, ct.s1), holes: counterHoles(ct.box, under) });
-        for (const pl of f.plinths || []) if (pl.box) items.push({ kind: "filler", box: pl.box, finish: fin(pl.s0, pl.s1) });
+        for (const ct of f.countertops || []) if (ct.box) {
+          const cab = sourceCab(ct.s0, ct.s1);
+          items.push({ kind: "counter", box: ct.box, finish: cab.finish || {}, tint: cab.finish_tints?.top, holes: counterHoles(ct.box, under) });
+        }
+        for (const pl of f.plinths || []) if (pl.box) items.push({ kind: "filler", box: pl.box, finish: sourceCab(pl.s0, pl.s1).finish || {} });
       }
       const sig = JSON.stringify({items,reference:asm?.reference_design});
       if (sig === asmSig) return;
@@ -2375,7 +2378,8 @@ export function makeViewer(el, handlers = {}) {
       for (const it of items) {
         const [w, h, d] = it.box.size_m;
         const cab = { kind: it.kind, outer_mm: { w: w * 1000, h: h * 1000, d: d * 1000 }, parts: it.holes?.length ? { holes: it.holes } : {},
-          finish: it.kind === "counter" ? { top: it.finish.top } : { body: it.finish.accent || it.finish.body } }; // 걸레받이: 포인트 마감(accent) 우선
+          finish: it.kind === "counter" ? { top: it.finish.top } : { body: it.finish.accent || it.finish.body },
+          ...(it.tint ? { finish_tints: { top: it.tint } } : {}) }; // 걸레받이: 포인트 마감(accent) 우선
         const m = buildCabinet(cab);
         const g = new THREE.Group();
         g.add(m);

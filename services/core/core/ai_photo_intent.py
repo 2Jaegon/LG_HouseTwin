@@ -33,6 +33,7 @@ _FINISH_ONLY = re.compile(
 )
 _MOOD = re.compile(r"(?:사진|이\s*느낌)\s*(?:같은|과\s*같은|의)?\s*분위기")
 _LAYOUT = re.compile(r"(?:배치|위치)(?:까지|도|를|는)?\s*(?:다시|바꿔|변경|옮겨|참고|해\s*줘)")
+_CABINET_SURFACE = re.compile(r"상부장|하부장|아일랜드|키큰장|붙박이장|맞춤장|빌트인\s*장|도어|상판|측판|가구(?:의)?\s*(?:색(?:상)?|재질|마감)")
 _FURNITURE = re.compile(
     r"(?:나머지|기존|다른|모든)\s*(?:가구|가전)|붙박이\s*장|아일랜드|싱크대|팬트리|수납장|장식장|"
     r"유리장|상부장|하부장|키큰장|냉장고장|서랍장|옷장|책장|식탁|의자|탁자|소파|책상|침대|선반"
@@ -105,6 +106,12 @@ def _rules(text: str) -> PhotoIntent:
             choices[action.lastgroup].extend(pending)
         pending = []
     return PhotoIntent(**choices, mode=_rule_mode(text))
+
+
+def cabinet_finishes_only(text: str) -> bool:
+    """명시적으로 기존 가구 표면만 바꾸라는 요청에는 재배치 경로를 열지 않는다."""
+    return bool(_CABINET_SURFACE.search(text) and _FINISH_ONLY.search(text)
+                and not _LAYOUT.search(text) and not _rules(text).remove)
 
 
 def _model_read(text: str, provider: str) -> PhotoIntent | None:

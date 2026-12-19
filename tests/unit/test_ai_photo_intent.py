@@ -19,6 +19,12 @@ def test_no_key_uses_explicit_object_intent_and_photo_scope(reader, prompt):
     assert outcome["keep"] == ["냉장고", "나머지 가구"]
     assert outcome["remove"] == ["식기세척기" if "식기세척기" in prompt else "식세기"]
     assert outcome["mode"] == "finish"
+    assert reader.cabinet_finishes_only(prompt) is False
+
+
+def test_cabinet_surface_path_does_not_override_explicit_removal(reader):
+    assert reader.cabinet_finishes_only("상부장과 아일랜드는 도어 색만 사진처럼 바꿔 줘.")
+    assert not reader.cabinet_finishes_only("식세기는 빼고 상부장 도어 색만 사진처럼 바꿔 줘.")
 
 
 @pytest.mark.parametrize(("prompt", "expected"), [

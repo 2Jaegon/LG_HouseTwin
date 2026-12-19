@@ -37,6 +37,23 @@ def assist(client, pid, zid, prompt, **draft):
     return r.json()
 
 
+def test_photo_cabinet_only_never_generates_a_layout_even_with_appliances_picked(kitchen, vision):
+    c, svc, pid = kitchen
+    zid = zone(c, pid, [[0, 0], [6, 0], [6, 4.5], [0, 4.5]])
+    before = svc.get_project(pid)
+    turn = assist(c, pid, zid, "상부장과 하부장, 아일랜드는 위치랑 치수를 그대로 두고 도어와 상판, 측판의 색이랑 재질만 입혀줘.")
+    assert (turn["status"], turn["preview"], turn["area_action"]) == ("ready", "finishes", "cabinet_finishes")
+    res = c.post(f"/api/projects/{pid}/design/area/preview", json={
+        "zone_id": zid, "action": turn["area_action"], "photo_materials": turn["reference"]["materialPreferences"],
+    })
+    assert res.status_code == 200, res.text
+    preview = res.json()
+    assert preview["ok"] and not preview["can_apply"]
+    assert any("하부장" in text for text in preview["notes"])
+    assert preview["scene_state"] == before["scene_state"]
+    assert svc.get_project(pid) == before
+
+
 def test_same_photo_on_empty_draft_uses_layout_or_only_materials(kitchen, vision):
     c, svc, pid = kitchen
     zid = zone(c, pid, [[0, 0], [6, 0], [6, 4.5], [0, 4.5]])

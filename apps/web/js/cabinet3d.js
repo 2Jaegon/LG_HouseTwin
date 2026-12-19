@@ -2,7 +2,7 @@
 // 늘이거나 줄이지 않고 부재 자리로 크기를 바꾼다. 가전 모델은 따로 그 자리에 놓인다 (viewer.js).
 import * as THREE from "three";
 import { layout } from "./cabinet.js";
-import { finishRole, matSpec } from "./cabinetfinish.js";
+import { finishRole, matSpec, withSurfaceTint } from "./cabinetfinish.js";
 import { ADDON_HEX, VOLUME_HEX, cylinderPose, motionAt, movesWith } from "./cabaddons.js";
 
 let palette = { panel: [], top: [], handle: [], glass: [] };
@@ -71,7 +71,7 @@ const stoneTex = () => canvasTex("stone", 512, (g, n) => {
   }
 });
 // 결 대리석: 마감 색 바탕에 결 색(vein_hex)으로 굵고 가는 결이 이어진다. 색을 직접 그려 재질 색은 흰색으로 둔다
-const veinTex = (f) => canvasTex(`vein|${f.id}`, 1024, (g, n) => {
+const veinTex = (f) => canvasTex(`vein|${f.id}|${f.hex}`, 1024, (g, n) => {
   g.fillStyle = f.hex || "#eeeeee"; g.fillRect(0, 0, n, n);
   const r = rng(53), vein = f.vein_hex || "#8e8984";
   const img = g.getImageData(0, 0, n, n);
@@ -114,7 +114,7 @@ const ribTex = () => canvasTex("rib", 256, (g, n) => {
 // ---------- 재질 ----------
 const mats = new Map();
 function finishMat(f, role) {
-  const key = `${role}|${f?.id}`;
+  const key = `${role}|${f?.id}|${f?.hex}`;
   if (mats.has(key)) return mats.get(key);
   const hex = f?.hex || "#eeeeee";
   const spec = matSpec(f);
@@ -145,7 +145,7 @@ function matFor(cab, role, partName) {
   if (role === "gap" || role === "cable") return finishMat(SHADOW_GAP, "gap");
   const { group, id } = finishRole(cab, role, partName);
   const slot = group === "panel" ? (role === "front" ? "front" : role === "kick" ? "kick" : "body") : group;
-  return finishMat(find(group, id), slot);
+  return finishMat(withSurfaceTint(cab, slot, find(group, id)), slot);
 }
 
 // 상자 면 UV를 실제 크기(m)에 맞춘다: 나뭇결·돌결이 늘어나지 않는다 (0.6 m마다 무늬 한 번)
