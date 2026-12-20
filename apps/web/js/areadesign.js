@@ -114,6 +114,20 @@ export function areaFinishHtml(fs,h,{compact=false}={}){
  const finishes=h.areaFinishes?.()||[];
  return `<details class="${compact?'pfl-site hd-finish-parts':'pfl-step'}" data-panel-section="area-finishes"><summary>${compact?'부위별로 바꾸기':'이 영역 색·마감'}</summary>${['wall','floor'].map(kind=>`<p>${kind==='wall'?'벽지':'바닥'}</p><div class="re-chips">${compact?`<button type="button" class="ghost small" data-hd-area-finish="" data-kind="${kind}" aria-pressed="${!fs.selected_finishes?.[kind]}">현재 ${kind==='wall'?'벽지':'바닥'} 유지</button>`:''}${finishes.filter(f=>f.kind===kind).flatMap(f=>(f.tones||[]).map(t=>`<button type="button" class="ghost small${fs.selected_finishes?.[kind]?.id===f.id&&fs.selected_finishes?.[kind]?.tone===t.hex?' on':''}" data-hd-area-finish="${esc(f.id)}" data-kind="${kind}" data-tone="${esc(t.hex)}" aria-pressed="${fs.selected_finishes?.[kind]?.id===f.id&&fs.selected_finishes?.[kind]?.tone===t.hex}">${esc(t.name||f.label||f.id)}</button>`)).join('')||'<span class="hint-sm">사용 가능한 마감을 읽는 중이에요.</span>'}</div>`).join('')}${!compact&&Object.keys(fs.selected_finishes||{}).length?'<button type="button" class="ghost" data-hd-area-preview="finishes">영역 마감 미리보기</button>':''}<p class="hint-sm">선택한 영역에만 적용해요. 구분해 칠할 수 없는 면은 제한을 알려 드려요.</p></details>`;
 }
+export function photoPinsHtml(src, pins) {
+  if (typeof src !== "string" || !/^data:image\/(?:jpeg|png|webp);base64,[a-z0-9+/=]+$/i.test(src) || !Array.isArray(pins)) return "";
+  const labels = {upper:"상부장 도어", upper_side:"상부장 측판", lower:"하부장 도어", lower_side:"하부장 측판",
+    counter:"조리대 상판", tall:"키큰장 도어", tall_side:"키큰장 측판", island:"아일랜드 도어",
+    island_counter:"아일랜드 상판", island_side:"아일랜드 측판", backsplash:"벽 타일", wall:"벽", floor:"바닥"};
+  const rows = pins.filter(p => p && Object.hasOwn(labels, p.surface) && /^#[0-9a-f]{6}$/i.test(p.hex)
+    && Number.isInteger(p.x) && Number.isInteger(p.y) && Math.min(p.x,p.y)>=0 && Math.max(p.x,p.y)<=1000).slice(0,13);
+  if (!rows.length) return "";
+  return `<details class="bot-photo-pins" open><summary>사진에서 찍은 색 ${rows.length}곳</summary>
+    <div class="bot-photo-map"><img src="${esc(src)}" alt="마감 위치를 표시한 레퍼런스 사진">
+      ${rows.map((p,i)=>`<span aria-hidden="true" title="${labels[p.surface]}" style="--pin-x:${p.x/10}%;--pin-y:${p.y/10}%">${i+1}</span>`).join("")}
+    </div><ol>${rows.map(p=>`<li><i aria-hidden="true" style="--swatch:${p.hex}"></i>${labels[p.surface]} <small>${p.hex.toUpperCase()}</small></li>`).join("")}</ol></details>`;
+}
+
 export function areaResultHtml(fs){
  const p=fs.areaPreview, photo=fs.photoDesign?.preview==='finishes', cabinetOnly=fs.areaAction==='cabinet_finishes';
  const title=cabinetOnly?'가구 마감 미리보기':fs.areaAction==='finishes'?'마감 미리보기':'미리보기';
