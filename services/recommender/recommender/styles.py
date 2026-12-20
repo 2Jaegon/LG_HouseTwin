@@ -47,16 +47,16 @@ _ORDER = sorted(STYLE_WORDS, key=lambda w: -len(w))
 
 
 def style_words(text: str) -> list[str]:
-    """말에 나온 스타일 말 전부, 말한 순서대로 (같은 말은 한 번)."""
-    t, found = text or "", []
-    for w in _ORDER:
-        for m in re.finditer(re.escape(w), t):
-            found.append((m.start(), w))
-        t = t.replace(w, " " * len(w))
-    out: list[str] = []
-    for _, w in sorted(found):
+    """말에 나온 스타일 말 전부, 말한 순서대로 (같은 말은 한 번). 왼쪽부터 가장 긴 말: '북유럽풍'은 북유럽이지 유럽풍이 아니다."""
+    t, i, out = text or "", 0, []
+    while i < len(t):
+        w = next((w for w in _ORDER if t.startswith(w, i)), None)
+        if w is None:
+            i += 1
+            continue
         if w not in out:
             out.append(w)
+        i += len(w)
     return out
 
 
@@ -89,12 +89,15 @@ MAX_AXES = 3
 
 def interpret(words: list[str]) -> dict:
     """스타일 말 → 안마다 쓸 하위 스타일(axes)과 모든 안에 같이 넣을 꾸밈 말(modifiers). 표로만 정한다.
-    - 여러 뜻인 말(유럽풍)이 있으면 그 하위 스타일 하나씩이 안이 된다.
+    - 여러 뜻인 말(유럽풍)이 있으면 그 하위 스타일 하나씩이 안이 된다. 그 안의 한 뜻인 말(클래식)을 같이 말하면 그 하나.
     - 한 뜻인 말뿐이면 첫 말이 중심 스타일, 나머지는 꾸밈 말 (안은 같은 스타일로 레퍼런스·배치만 다르게).
     - 말이 없으면 기본 세 가지."""
     multi = next((STYLE_WORDS[w] for w in words if len(STYLE_WORDS.get(w, ())) > 1), None)
     singles = list(dict.fromkeys(s for w in words if len(STYLE_WORDS.get(w, ())) == 1 for s in STYLE_WORDS[w]))
-    if multi:
+    narrow = [s for s in singles if multi and s in multi]  # '클래식 유럽풍' → 유럽풍 셋 중 클래식 하나
+    if narrow:
+        axes, mods, multi = narrow[:1], [s for s in singles if s not in narrow[:1]], None
+    elif multi:
         axes, mods = list(multi[:MAX_AXES]), [s for s in singles if s not in multi]
     elif singles:
         axes, mods = singles[:1], singles[1:]
