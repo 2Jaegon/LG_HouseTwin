@@ -626,8 +626,14 @@ export function openRunEditor(mount, ctx, start = {}) {
     }).filter(Boolean),
   };
   const flowOff = () => { if (st.flow) st.flow.status = null; if (st.flow?.previewId||st.flow?.areaPreview) { st.flow.previewId = null;st.flow.areaPreview=null;ctx.restore(); } };
+  const cabinetPhotoState = () => {
+    const fs = st.flow;
+    if (fs?.areaAction !== 'cabinet_finishes' || !fs.photoDesign ||
+        !(fs.areaBusy || fs.areaPreview || fs.areaError)) return null;
+    return { preview: fs.areaPreview, busy: fs.areaBusy, writing: st.writing, error: fs.areaError };
+  };
   const pickingDesignZone = () => !!(st.flow?.hauni && st.flow.areaFirst && st.flow.scope !== 'wall' && (!st.flow.zone || st.hdTab === 'space'));
-  const markArea = () => { const f = floorZones(st.flow, pickingDesignZone()); ctx.markZones?.(f.zones, f.picking); ctx.markKitchenArea?.(st.flow?.scope === "kitchen"||st.flow?.areaFirst
+  const markArea = () => { const f = floorZones(st.flow, pickingDesignZone()); ctx.markZones?.(f.zones, f.picking); ctx.markKitchenArea?.(!cabinetPhotoState() && (st.flow?.scope === "kitchen"||st.flow?.areaFirst)
     ? st.flow.ka ? editPolygon(st.flow.ka) : st.flow.zone?.polygon_m || null : null); };
   let reviewOverlayKey = "[]";
   const furnitureReviewStage = () => !!(st.flow && usesFurnitureReview(st.flow) && st.flow.furniture_review_started
@@ -1097,9 +1103,13 @@ export function openRunEditor(mount, ctx, start = {}) {
       if(!r.ok){flowOff();fs.areaError=(r.issues||[]).map(x=>x.label).join(' · ')||'조건이 바뀌었어요. 다시 미리 봐 주세요';return;}
       fs.areaPreview=null;ctx.saved(r);st.savedAny=true;
       if(photo)savePhotoSelection(fs,photo);
-      ctx.applied?.();ctx.toast('선택 영역의 설계를 적용했어요. 되돌리기로 복원할 수 있어요');
-      if(guidedKitchen(fs)&&request.action==='finishes')st.hdTab='wish';
-      else close();
+      ctx.applied?.();
+      if(request.action==='cabinet_finishes')close('사진 마감을 적용했어요');
+      else {
+        ctx.toast('선택 영역의 설계를 적용했어요. 되돌리기로 복원할 수 있어요');
+        if(guidedKitchen(fs)&&request.action==='finishes')st.hdTab='wish';
+        else close();
+      }
     }catch(e){flowOff();fs.areaError=e.message||'최신 조건으로 다시 미리 봐 주세요';}
     finally{st.writing=false;fs.areaBusy=false;if(!closed)render();}
   };
@@ -2058,7 +2068,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     catch(e){finishApplianceChange(token);if(!closed)ctx.toast(e.message||"가전 선택을 완료하지 못했어요",true);}
     return true;
   };
-  const close = () => {
+  const close = message => {
     window.removeEventListener?.("popstate",detailBack);mount.removeEventListener?.("keydown",detailEscape);
     if (closed) return;
     closed = true;
@@ -2076,7 +2086,7 @@ export function openRunEditor(mount, ctx, start = {}) {
       mount.innerHTML = "";
       let miss = [];
       try { miss = st.rep ? required(st.rep).missing : []; } catch { /* 빠진 구성 안내만 못 한다 */ }
-      if (st.savedAny) ctx.confirmed(null, miss.length ? `저장했어요. 아직 없는 필수 구성: ${miss.map((i) => i.label).join(", ")}` : "맞춤가구를 저장했어요");
+      if (st.savedAny) ctx.confirmed(null, message || (miss.length ? `저장했어요. 아직 없는 필수 구성: ${miss.map((i) => i.label).join(", ")}` : "맞춤가구를 저장했어요"));
       else ctx.restore(true);
     }
   };
@@ -2112,8 +2122,11 @@ export function openRunEditor(mount, ctx, start = {}) {
       if (st.flow?.zone?.zone_id !== response.zone_id && !chooseZone(response.zone_id)) return false;
       return previewPhoto(response);
     },
-    photoPreviewActive: () => st.hdTab === 'preview' && !!st.flow?.photoDesign,
+    photoPreviewActive: () => !!cabinetPhotoState() || st.hdTab === 'preview' && !!st.flow?.photoDesign,
     photoPreviewSource: () => st.flow?.photoDesign || null,
+    cabinetPhotoState,
+    applyCabinetPhoto: () => { if (cabinetPhotoState()) return applyArea(); },
+    cancelCabinetPhoto: () => { if (cabinetPhotoState() && !st.writing) close(); },
     pickingDesignZone,
     showAreaSelection: () => {
       if(!st.flow?.hauni||!st.flow.areaFirst||st.writing)return;

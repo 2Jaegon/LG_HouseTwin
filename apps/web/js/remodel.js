@@ -28,7 +28,7 @@ import { cartHtml, cartOf, needsCheck, payPref, priceTagHtml } from "./benefit.j
 import { nearWalls, openRunEditor } from "./wallrun.js";
 import { APP_CATS } from "./planflow.js";
 import { kitchenCheckHtml, wireKitchenCheck } from "./kitchencheck.js";
-import { designZoneAt, designZoneLabel, zoneName, areaChatChoices, areaChatQuestion, applianceChoiceMode, previewObjectPoses, photoPinsHtml } from './areadesign.js';
+import { designZoneAt, designZoneLabel, zoneName, areaChatChoices, areaChatQuestion, applianceChoiceMode, previewObjectPoses, photoPinsHtml, cabinetPhotoControlsHtml } from './areadesign.js';
 import { surveyStep } from './hauniguided.js';
 import { rankedFamilies } from "./kitchenrecommendations.js";
 import { comparisonRequest, comparisonZone, openComparisonBrief } from "./comparisonbrief.js";
@@ -1803,7 +1803,7 @@ export async function customer(pid) {
   window.__lgbMulti = () => [...multi]; // 점검용: 같이 골라진 것 (세트·여러 개)
   window.__lgbSelect = (id) => { if (!project) return; selPl = id; selObj = null; draw(); renderInspector(); };
   window.__lgbSelectObj = (id) => { if (!project) return; selPl = null; selObj = id === undefined ? room.objects.find((o) => o.plan_builtin)?.object_id ?? null : id; draw(); renderInspector(); return selObj; };
-  const endRun = () => { const hd = studio.classList.contains("hd-on"); runEd = null; realState = null; studio.classList.remove("run-on", "hd-on", "hd-chat"); document.getElementById("hdToggle")?.remove();
+  const endRun = () => { const hd = studio.classList.contains("hd-on") && !studio.classList.contains('hd-photo-only'); runEd = null; realState = null; studio.classList.remove("run-on", "hd-on", "hd-chat", "hd-photo-only"); document.getElementById("hdToggle")?.remove();
     if (hd && document.getElementById("bot")?.classList.contains("open")) document.getElementById("botClose")?.click(); /* 설계 판이 같이 연 대화창도 같이 닫는다 (닫은 뒤 화면은 열기 전과 같게) */
     viewer.setCabInside?.(null); viewer.markWall(null); syncHauniPrompt();setHint(); syncUndo(); }; // 모드 표시를 먼저 푼다: 3D 정리가 실패해도 반쪽만 닫히지 않게
   // 하우니와 설계하기: 설계 초안은 프로젝트마다 하나 (닫았다 열어도 이어 간다. 지우는 건 '처음부터'만)
@@ -6088,7 +6088,16 @@ export async function customer(pid) {
   };
   botBtn.onclick = () => openBot(!bot.classList.contains("open"));
   // 하우니와 설계하기 중에는 대화창 X·Esc도 모드 전체를 닫는다 (대화창만 닫으면 오른쪽 칸이 빈 채로 남는다)
-  const closeBot = () => { if (studio.classList.contains("hd-on") && runEd?.requestClose) { runEd.requestClose(); return; } openBot(false); botBtn.focus(); };
+  const closeBot = () => {
+    if (runEd?.cabinetPhotoState?.()) {
+      if (runEd.writing()) return;
+      runEd.cancelCabinetPhoto();
+    } else if (studio.classList.contains('hd-on') && runEd?.requestClose) {
+      runEd.requestClose();
+      return;
+    }
+    openBot(false); botBtn.focus();
+  };
   document.getElementById("botClose").onclick = closeBot;
   bot.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.stopPropagation(); closeBot(); } });
   // 하우니가 해 주는 것을 바로 누를 수 있게: 주방·거실 꾸미기 · 주방 만들기 · 내게 맞는 가전 · 더하면 좋은 것
@@ -6316,6 +6325,23 @@ export async function customer(pid) {
     const designWelcome=document.getElementById('botDesignWelcome');if(designWelcome)designWelcome.hidden=!summary||continued;
     const quick=document.getElementById('botEx');if(quick)quick.hidden=!!summary?.area_first;
     const panel = document.getElementById('hdRegionPrompt');
+    const cabinetPhoto = runEd?.cabinetPhotoState?.();
+    if (cabinetPhoto) {
+      const editor = runEd;
+      studio.classList.add('hd-photo-only');
+      panel.classList.add('hd-photo-actions');
+      panel.hidden = false;
+      panel.innerHTML = cabinetPhotoControlsHtml(cabinetPhoto);
+      const apply = panel.querySelector('[data-photo-finish-apply]');
+      if (apply) apply.onclick = () => editor.applyCabinetPhoto();
+      panel.querySelector('[data-photo-finish-cancel]').onclick = () => editor.cancelCabinetPhoto();
+      botIn.placeholder = '원하는 마감을 말해 주세요';
+      return;
+    }
+    if (panel.classList?.contains('hd-photo-actions')) {
+      studio.classList.remove('hd-photo-only');
+      panel.classList.remove('hd-photo-actions');
+    }
     // 영역을 고르기 전에는 설계 패널에서 먼저 공간을 고른다.
     const photoContext = document.getElementById('botForm')?.dataset?.hdPhoto;
     const photoActive = summary?.area_first && !!summary.zone_id && (
@@ -6440,7 +6466,9 @@ export async function customer(pid) {
           offerPhotoRetry('사진을 입힐 영역을 확인한 뒤 다시 시도해 주세요.');
           return;
         }
-        wait.innerHTML = `<p><strong>적용할 공간 · ${esc(zoneName({name:d.zone_name}))}</strong></p><p>${esc(d.message)}</p>${photoPinsHtml(image, d.reference?.photoPins)}`;
+        wait.innerHTML = d.area_action === 'cabinet_finishes'
+          ? photoPinsHtml(image, d.reference?.photoPins, { compact: true }) || '<p>사진 마감</p>'
+          : `<p><strong>적용할 공간 · ${esc(zoneName({name:d.zone_name}))}</strong></p><p>${esc(d.message)}</p>${photoPinsHtml(image, d.reference?.photoPins)}`;
         return;
       }
       if (d.type === 'furniture_style') { // 상세 가구 고르기·바꾸기 (js/furniturestyle.js, core/service_furniture_style.py)
@@ -6496,6 +6524,11 @@ export async function customer(pid) {
         const previewSource = ed.photoPreviewSource?.();
         if (previewSource && sentPhoto.original) {
           renderPhotoReferences.set(previewSource, { editor: ed, original: sentPhoto.original });
+        }
+        if (d.area_action === 'cabinet_finishes') {
+          wait.innerHTML = photoPinsHtml(image, d.reference?.photoPins, { compact: true }) || '<p>사진 마감</p>';
+          setPhoto(null);
+          return;
         }
         const message = d.mode === 'layout' && preview === 'finishes' && !d.object_changes?.remove_labels?.length ? '현재 가전 위치를 유지한 채 사진 마감을 미리 보여 드려요. 배치까지 보려면 가전을 담거나 기존 가전의 이동을 허용해 주세요.' : d.message;
         const canRenderPhoto = previewSource && sentPhoto.original;

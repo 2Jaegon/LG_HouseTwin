@@ -5,7 +5,7 @@ import vm from 'node:vm';
 import { newFlow, planRequest, planSkus, photoSkus } from '../../apps/web/js/planflow.js';
 
 import { kitchenCheckRequest } from '../../apps/web/js/kitchencheck.js';
-import { areaResultHtml, candidateDesignSpec, photoPinsHtml } from '../../apps/web/js/areadesign.js';
+import { areaResultHtml, cabinetPhotoControlsHtml, candidateDesignSpec, photoPinsHtml } from '../../apps/web/js/areadesign.js';
 const source = file => readFileSync(new URL(`../../apps/web/js/${file}.js`, import.meta.url), 'utf8');
 function actual(file, name, env) {
   const s = source(file);
@@ -30,6 +30,7 @@ test('shows each sampled color at its position on the uploaded photo', () => {
   assert.match(html, /아일랜드 상판/);
   assert.match(html, /#B1845C/);
   assert.doesNotMatch(html, /#EEEEEE/);
+  assert.match(photoPinsHtml(image, pins, { compact: true }), /<details class="bot-photo-pins"><summary>사진 색 보기/);
   assert.equal(photoPinsHtml('about:blank', pins), '');
 });
 const response = {
@@ -104,9 +105,12 @@ test('cabinet surface photos use the saved furniture even with a layout candidat
   fs.areaAction = 'cabinet_finishes';
   const req = actual('wallrun', 'areaRequest', { guidedKitchen: () => true })(fs, reference, 'changes');
   assert.deepEqual(JSON.parse(JSON.stringify(req)), { zone_id: 'k', action: 'cabinet_finishes', photo_materials: reference.materialPreferences });
-  const html = areaResultHtml({ ...fs, areaPreview: { can_apply: false, notes: [] } });
-  assert.match(html, /가구 마감 미리보기/);
-  assert.doesNotMatch(html, /설치 확인 필요|data-hd-area-apply/);
+  const html = areaResultHtml({ ...fs, areaPreview: { can_apply: true, notes: ['아일랜드 도어 · #C7A17E'] } });
+  assert.equal(html, '');
+  fs.areaPreview = { can_apply: true };
+  // The results tab disappears with its last panel. Hauni still owns the visible 3D preview.
+  const state = actual('wallrun', 'cabinetPhotoState', { st: { flow: fs, hdTab: 'apps', writing: false } });
+  assert.equal(state()?.preview, fs.areaPreview);
 });
 
 test('ambiguous photo requests show choices and resend the same photo, prompt and target token once selected',async () => {
@@ -167,6 +171,29 @@ test('photo request and preview keep the active appliance prompt closed', () => 
   delete form.dataset.hdPhoto;prompt.cleared=false;
   scope.runEd.photoPreviewActive=()=>true;
   sync();assert.equal(prompt.hidden,true);assert.equal(prompt.cleared,true);assert.equal(prep.hidden,true);
+
+  const classes = () => { const values = new Set(); return { add: k => values.add(k), remove: k => values.delete(k), contains: k => values.has(k) }; };
+  const apply = {}, cancel = {}, actions = [];
+  prompt.classList = classes();
+  prompt.querySelector = selector => selector.includes('-apply') ? apply : cancel;
+  scope.studio = { classList: classes() };
+  scope.cabinetPhotoControlsHtml = cabinetPhotoControlsHtml;
+  const preview = { can_apply: true, notes: ['아일랜드 도어 · #C7A17E'] };
+  scope.runEd.cabinetPhotoState = () => ({ preview });
+  scope.runEd.applyCabinetPhoto = () => actions.push('apply');
+  scope.runEd.cancelCabinetPhoto = () => actions.push('cancel');
+  sync();
+  assert.equal(prompt.hidden, false);
+  assert.equal(scope.studio.classList.contains('hd-photo-only'), true);
+  assert.match(prompt.innerHTML, />적용<.*>취소</);
+  assert.doesNotMatch(prompt.innerHTML, /아일랜드|미리보기/);
+  apply.onclick();cancel.onclick();
+  assert.deepEqual(actions, ['apply', 'cancel']);
+  assert.match(cabinetPhotoControlsHtml({ preview, busy: true, writing: true }), /data-photo-finish-apply disabled.*data-photo-finish-cancel disabled/);
+  assert.doesNotMatch(cabinetPhotoControlsHtml({ preview: { can_apply: false } }), /data-photo-finish-apply/);
+  scope.runEd.cabinetPhotoState = () => null;
+  sync();
+  assert.equal(scope.studio.classList.contains('hd-photo-only'), false);
 });
 
 
