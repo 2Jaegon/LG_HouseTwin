@@ -126,6 +126,10 @@ def test_photo_furniture_too_replaces_the_sofa_once_preview_cancel_apply_undo(li
     sofa = next(o for o in adds(prop) if o["category"] == "sofa")
     assert fs.variant_of(TRAITS, sofa["sku"]) in {"curved_boucle", "cloud_cream", "crescent_cream"}
     assert "기존 소파 →" in prop["summary"]
+    web = main.config.ROOT / "apps/web"
+    for o in adds(prop):  # 카드 썸네일은 그 상세 모델의 미리보기 그림 (카탈로그 thumbnail), GLB도 실제 파일
+        assert o["thumb"].startswith("models/furniture2/previews/") and (web / o["thumb"]).is_file(), o
+        assert (main.config.ROOT / o["glb"]).is_file(), o  # 특징표의 GLB 경로는 저장소 기준
     assert any(o["category"] == "coffee_table" for o in adds(prop))
     assert all(o["sku"] in CANDIDATE_SKUS for o in adds(prop))
 

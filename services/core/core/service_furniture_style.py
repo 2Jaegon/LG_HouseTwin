@@ -52,13 +52,15 @@ TRIES = 6               # 분류마다 볼 후보 모양 수
 
 
 @lru_cache(maxsize=1)
-def _front_guides() -> dict[str, float]:
-    """카탈로그 clearanceGuideMm.front (m). 문 열림 앞 공간."""
+def _assets() -> dict[str, dict]:
+    """카탈로그에서 sku → 문 열림 앞 공간(clearanceGuideMm.front, m)과 카드 썸네일(웹 경로)."""
     try:
         assets = json.loads(F2_CATALOG.read_text(encoding="utf-8")).get("assets") or []
     except (OSError, ValueError):
         return {}
-    return {f"{PREFIX}{a['id']}": float((a.get("clearanceGuideMm") or {}).get("front") or 0) / 1000 for a in assets}
+    return {f"{PREFIX}{a['id']}": {"front": float((a.get("clearanceGuideMm") or {}).get("front") or 0) / 1000,
+                                   "thumb": f"models/furniture2/{a['thumbnail']}" if a.get("thumbnail") else None}
+            for a in assets}
 
 
 def _front(yaw: float) -> tuple[float, float]:
@@ -349,7 +351,8 @@ class FurnitureStyleMixin:
                 reserved += [(s, cat) for s in self._fs_strips(cat, size, c, yaw)]
                 anchors[cat] = {"center_xz": x["center_xz"], "yaw_rad": yaw, "size_m": x["size_m"]}
                 ops.append({"op": "add", "category": cat, "sku": size["sku"], "variant": r["variant"], "label": r["label"],
-                            "size": size["size"], "glb": size["glb"], "center_xz": x["center_xz"], "yaw_rad": x["yaw_rad"],
+                            "size": size["size"], "glb": size["glb"], "thumb": (_assets().get(size["sku"]) or {}).get("thumb"),
+                            "center_xz": x["center_xz"], "yaw_rad": x["yaw_rad"],
                             "size_m": x["size_m"], "verdict": x["verdict"], "why": r["reasons"], "replaces": t["id"] if t else None})
             r = got[0][0]
             if t:
@@ -568,7 +571,7 @@ class FurnitureStyleMixin:
         if cat in ("storage", "tv_console", "island"):
             forms = set((fs.load()["variants"].get(fs.variant_of(fs.load(), size["sku"]) or "") or {}).get("forms") or ())
             if forms & {"doors", "drawers"}:
-                front = max(front, DOOR_FRONT_M, _front_guides().get(size["sku"], 0.0))
+                front = max(front, DOOR_FRONT_M, (_assets().get(size["sku"]) or {}).get("front", 0.0))
         out = [_strip(c, yaw, w, d, front)] if front else []
         if cat in ("island", "dining_table"):
             out.append(_strip(c, yaw, w, d, USE_FRONT_M[cat], back=True))

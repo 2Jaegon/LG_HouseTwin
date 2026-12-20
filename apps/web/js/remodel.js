@@ -81,6 +81,7 @@ import { partsOf, partOfMaterial, partColours, lookOfObject, objectLooks, ceilin
 import { ensureF2, f2Of, categoriesOf, variantsOf, dimsText, SIZE_LABEL } from "./furniture2.js";
 import { straighten, snapStart } from "./wallsnap.js";
 import { comboCardsHtml, bindComboCards } from "./combos.js";
+import { furnitureCardsHtml, bindFurnitureCards } from "./furniturestyle.js";
 import { fetchProjectBenefits, benefitsBarHtml, compactBenefitHtml, orderBenefitsHtml } from "./benefits.js";
 import { personaHtml, bindPersona, addonsHtml } from "./hauni.js";
 import { kitchenFlow } from "./kitchenplan.js";
@@ -6410,7 +6411,26 @@ export async function customer(pid) {
       const d = await post(`/api/projects/${pid}/assist`, { prompt, ...(image ? { image } : {}), kitchen_active: kit.active(), ...(draft && (!image || areaPhoto) ? { design: draft } : {}), ...extra });
       if(ed?.writing?.()){wait.innerHTML='<p>현재 설계를 저장 중이어서 대기 중이던 답은 반영하지 않았어요.</p>';return;}
       if(ed&&(runEd!==ed||ed.regionToken?.()!==sentRegion)){wait.innerHTML='<p>설계 영역이 바뀌어 이전 영역의 답은 반영하지 않았어요.</p>';return;}
-      if (areaPhoto) {
+      if (d.type === 'furniture_style') { // 상세 가구 고르기·바꾸기 (js/furniturestyle.js, core/service_furniture_style.py)
+        if (d.status === 'needs_zone') { // 영역을 고르면 같은 말(사진 포함)로 이어서 묻는다
+          const target = ed || ((await openHauniDesign()) ? runEd : null);
+          if (!target) { wait.innerHTML = `<p>설계 창을 열지 못했어요. '하우니와 설계하기'를 연 뒤 다시 말해 주세요.</p>`; return; }
+          waitingPhoto = { editor: target, prompt, image, extra, epoch: photoEpoch, reply: wait };
+          wait.innerHTML = `<p>${esc(d.message)}</p>`;
+          target.showAreaSelection?.();
+          return;
+        }
+        wait.innerHTML = furnitureCardsHtml(d);
+        const same = () => !!ed && runEd === ed && ed.regionToken?.() === sentRegion && !ed.writing?.();
+        bindFurnitureCards(wait, d, {
+          pid, post, current: same,
+          say: (text) => { wait.querySelector('.chips')?.remove(); void ask(text, image, extra, wait); },
+          show: (ss) => { if (!same() || !realState) return false; reviewFurnitureHidden = []; setRunScene(ss); draw(); if (studio.dataset.view !== '3d') setView('3d'); return true; },
+          restore: () => { if (realState && runEd === ed) { setRunScene(realState); draw(); } },
+          applied: (resp) => { realState = resp.scene_state; setRunScene(realState); draw(); remember({ kind: 'asmUndo' }); document.dispatchEvent(new Event('lgb:changed')); },
+        });
+        if (areaPhoto && d.status !== 'needs_scope') setPhoto(null);
+      } else if (areaPhoto) {
         if (!photoCurrent()) { wait.innerHTML = '<p>사진을 읽는 동안 초안이 바뀌었어요. 현재 선택으로 사진 요청을 다시 보내 주세요.</p>'; return; }
         if (d.type === 'design_photo' && d.status === 'needs_confirmation' && d.zone_id === draft.zone_id
             && d.clarification_token && Array.isArray(d.choices) && d.choices.length
