@@ -11,7 +11,12 @@ export const furnitureBody = (d, proposal) => ({
   ops: proposal.ops.map((o) => Object.fromEntries(OP_KEYS.filter((k) => o[k] !== undefined && o[k] !== null).map((k) => [k, o[k]]))),
 });
 
-const keptList = (kept) => `<ul class="fs-kept">${kept.map((k) => `<li><b>${esc(k.label)}</b> · ${esc(k.reason)}</li>`).join("")}</ul>`;
+// 같은 이름·까닭(주방 장 넷)은 한 줄로 세어 적는다
+const keptList = (kept) => {
+  const rows = new Map();
+  for (const k of kept) { const key = `${k.label}\n${k.reason}`; rows.set(key, { ...k, n: (rows.get(key)?.n || 0) + 1 }); }
+  return `<ul class="fs-kept">${[...rows.values()].map((k) => `<li><b>${esc(k.label)}${k.n > 1 ? ` ${k.n}개` : ""}</b> · ${esc(k.reason)}</li>`).join("")}</ul>`;
+};
 
 export function furnitureCardsHtml(d) {
   const head = `<p>${esc(d.message)}</p>`;

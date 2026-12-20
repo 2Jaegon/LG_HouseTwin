@@ -15,6 +15,7 @@ import re
 from functools import lru_cache
 
 from recommender import furniture_style as fs
+from recommender.areas import PURPOSES, kind_of
 from recommender.furniture_request import read as read_ask
 from recommender.pose import Pose, can_sit, inside_room, overlaps, rect
 from recommender.styles import STYLES
@@ -29,6 +30,7 @@ from .service_furniture_review import review_items
 # 바꾸고 더하는 차례: 기준 가구(소파·식탁·아일랜드)를 먼저 놓아야 테이블·의자 자리를 정한다
 ORDER = ("sofa", "dining_table", "island", "coffee_table", "armchair", "chair", "tv_console", "storage")
 ANCHORS = {"sofa", "dining_table", "island"}
+SINGLE = {"sofa", "coffee_table", "tv_console", "dining_table", "island"}  # 한 영역에 하나: 기존 것을 둔 채 새것을 더하지 않는다
 CATEGORY_KO = fs.CATEGORY_KO
 SCAN_TO = {"sofa": "sofa", "chair": "chair", "seat": "armchair", "storage": "storage", "shelf": "storage",
            "bookcase": "storage", "dresser": "storage", "cabinet": "storage", "tvstand": "tv_console"}
@@ -119,6 +121,8 @@ class FurnitureStyleMixin:
                     return {"type": "furniture_style", "status": "unreadable", "zone_id": zone["zone_id"],
                             "message": "사진을 읽지 못했어요. 잠시 뒤 다시 보내거나 원하는 스타일을 말로 적어 주세요."}
                 note = "사진을 읽지 못해 말씀하신 스타일로 골랐어요. "
+            elif (want := self._fs_other_room(zone, seen)) is not None:
+                return self._fs_needs_room(pid, zone, want)
         out = self.furniture_style_plan(pid, zone["zone_id"], ask, seen)
         out["message"] = note + out["message"]
         return {"type": "furniture_style", "status": "ready" if out["proposals"] else "none", **out}
@@ -131,6 +135,21 @@ class FurnitureStyleMixin:
             return self.get_zone(pid, zid)
         except NotFound:
             return None
+
+    @staticmethod
+    def _fs_other_room(zone: dict, seen: dict) -> str | None:
+        """주방 사진을 주방이 아닌 영역에(또는 거실 사진을 주방 영역에) 보냈으면 사진의 방. 거실에 아일랜드를 넣지 않게."""
+        want, have = seen.get("room"), kind_of(zone.get("purpose"))
+        if want not in ("kitchen", "living") or have in (None, "other") or (want == "kitchen") == (have == "kitchen"):
+            return None
+        return want
+
+    def _fs_needs_room(self, pid: str, zone: dict, want: str) -> dict:
+        ko = PURPOSES[want]
+        has = any(kind_of(z.get("purpose")) == kind_of(want) for z in self.list_zones(pid))
+        return {"type": "furniture_style", "status": "needs_zone", "zone_id": zone["zone_id"], "want": want,
+                "message": f"{ko} 사진이에요. 3D 화면에서 {ko} 영역을 눌러 주세요. 고르면 이어서 만들게요."
+                           + ("" if has else f" {ko} 영역이 없으면 '영역·설비'에서 먼저 만들어 주세요.")}
 
     @staticmethod
     def _fs_needs_scope(zone: dict) -> dict:
@@ -176,10 +195,29 @@ class FurnitureStyleMixin:
                 "message": self._fs_message(ask, seen, proposals, kept),
                 "unknowns": list((seen or {}).get("unknowns") or [])}
 
+    def _fs_movable(self, room, p: dict, poly) -> dict:
+        """영역 안 움직일 수 있는 가구 (review_items의 거르기 그대로). 영역은 손으로 그린 것이라 가운데가 영역 안이면
+        그 영역 것으로 본다: 뒷면이 영역 변에 딱 붙은 소파를 '영역 밖'으로 보면 기존 소파를 둔 채 하나를 더 넣게 된다."""
+        pts = [tuple(q) for w in room.walls for q in (w.start, w.end)] + [tuple(q) for q in poly]
+        x0, x1 = min(q[0] for q in pts) - 5, max(q[0] for q in pts) + 5
+        z0, z1 = min(q[1] for q in pts) - 5, max(q[1] for q in pts) + 5
+        items = review_items(self, room, p, [[x0, z0], [x1, z0], [x1, z1], [x0, z1]])
+        return {i: it for i, it in items.items()
+                if in_poly(tuple(it["source"]["center_xz"] if it["placement"] else object_placement(it["source"])["center_xz"]), poly)}
+
+    def _fs_present(self, room, scene: dict, poly) -> set[str]:
+        """영역 안에 보이는 가구 분류 (고정한 것 포함, 가운데 기준)."""
+        ss = scene["scene_state"]
+        hidden = set(ss.get("hidden_objects") or [])
+        out = {self._fs_scan_cat(o) for o in room.objects
+               if o.object_id not in hidden and in_poly(tuple(object_placement(o)["center_xz"]), poly)}
+        out |= {self._fs_placement_cat(x) for x in ss["placements"] if x.get("center_xz") and in_poly(tuple(x["center_xz"]), poly)}
+        return out - {None}
+
     def _fs_targets(self, room, p: dict, poly, purpose: str | None = None) -> tuple[list[dict], list[dict]]:
         """영역 안 가구: 바꿀 수 있는 것(targets)과 고정이라 두는 것(kept). 주방의 스캔 장·설비는 주방 설계 몫이라 둔다."""
         ss = p["scene_state"]
-        movable = review_items(self, room, p, poly)
+        movable = self._fs_movable(room, p, poly)
         targets, kept = [], []
         for i, it in movable.items():
             src = it["source"]
@@ -205,11 +243,11 @@ class FurnitureStyleMixin:
                 locked.update(entry[k] for k in ("object_id", "placement_id") if entry.get(k))
         for o in room.objects:
             if o.object_id in locked and o.object_id not in movable and self._fs_scan_cat(o) \
-                    and polygon_inside(foot(object_placement(o)), poly, tol=.02):
+                    and in_poly(tuple(object_placement(o)["center_xz"]), poly):
                 kept.append({"id": o.object_id, "label": self._thing(room, p, o.object_id)["label"], "reason": "고정해 둔 가구라 그대로 둬요"})
         for x in ss["placements"]:
             if x["placement_id"] in locked and self._fs_placement_cat(x) and x.get("size_m") \
-                    and polygon_inside(foot(x), poly, tol=.02):
+                    and in_poly(tuple(x["center_xz"]), poly):
                 kept.append({"id": x["placement_id"], "label": DECOR.get((x.get("sku") or "").removeprefix(PREFIX), {}).get("label", "가구"),
                              "reason": "고정해 둔 가구라 그대로 둬요"})
         return targets, kept
@@ -276,7 +314,7 @@ class FurnitureStyleMixin:
             else:
                 slots.append({"mode": "replace", "cat": cat, "target": t})
         if not only:
-            have = {t["category"] for t in targets}
+            have = {t["category"] for t in targets} | (self._fs_present(room, p, poly) & SINGLE)
             wanted = seen_kinds if seen is not None else DEFAULT_ADDS.get(purpose, ())
             if purpose == "kitchen" and any(x.get("island") and x.get("cab") and polygon_inside(foot(x), poly, tol=.05)
                                             for x in p["scene_state"]["placements"]):
@@ -363,12 +401,14 @@ class FurnitureStyleMixin:
             else:
                 lines.append(self._fs_add_line(cat, r, len(got), anchors))
         changed = {o.get("object_id") or o.get("placement_id") for o in ops}
+        same: dict[str, int] = {}  # 같은 가구 여럿(의자 넷)은 '의자 4개 유지' 한 줄로
         for t in targets:
             if t["id"] not in changed:
                 k = next((k for k in kept if k["id"] == t["id"]), None)
                 if k is None:
                     kept.append({"id": t["id"], "label": t["label"], "reason": "그대로 둬요"})
-                lines.append(f"{t['label']} 유지")
+                same[t["label"]] = same.get(t["label"], 0) + 1
+        lines += [f"{label} {n}개 유지" if n > 1 else f"{label} 유지" for label, n in same.items()]
         key = json.dumps(sorted((o.get("sku") or o.get("object_id") or o.get("placement_id"), *[round(v, 2) for v in o.get("center_xz", [])])
                                 for o in ops), ensure_ascii=False)
         return {"proposal_id": f"fs-{abs(hash(key)) % 10**8}", "title": look["title"], "style": look["style"],
@@ -600,7 +640,7 @@ class FurnitureStyleMixin:
         w, h, d = size["size_m"]
         x = {"center_xz": [c[0], c[1]], "size_m": [w, h, d], "yaw_rad": yaw}
         body = foot(x)
-        if not polygon_inside(body, poly, tol=.02):
+        if not polygon_inside(body, poly, tol=.02, interior_tol=.02):
             return None
         for strip, owner in reserved:
             if cat not in PARTNERS.get(owner, ()) and overlaps(body, strip):
@@ -680,7 +720,12 @@ class FurnitureStyleMixin:
         scene = self._fs_build(room, p, zone, ops, final=True)
         self._asm_remember(before, scene)
         self._save_project(scene)
-        return self._rebuild(pid)
+        out = self._rebuild(pid)
+        # 새로 고친 화면도 되돌리기 한 번을 내주게: 저장 번호를 적어 둔다. 그 뒤 무엇이든 저장하면 번호가 달라져 내주지 않는다
+        p = self.db.get("project", pid)
+        p["scene_state"]["asm_undo_at"] = int(p.get("version", 0)) + 1
+        p = self._save_project(p)
+        return {**out, "scene_state": p["scene_state"], "version": p["version"]}
 
     def _fs_build(self, room, p: dict, zone: dict, ops: list[dict], final: bool) -> dict:
         """ops를 최신 장면에 다시 맞춰 본다. 바꿀 가구가 그 사이 움직였거나 새 자리가 막혔으면 거절 (저장하지 않음)."""
@@ -691,7 +736,7 @@ class FurnitureStyleMixin:
         scene = copy.deepcopy(p)
         ss = scene["scene_state"]
         ss.setdefault("hidden_objects", [])
-        movable = review_items(self, room, p, poly)
+        movable = self._fs_movable(room, p, poly)
         for op in ops:
             kind = op.get("op")
             if kind not in ("hide", "remove", "add"):
@@ -711,6 +756,13 @@ class FurnitureStyleMixin:
                 ss["hidden_objects"].append(i)
             else:
                 ss["placements"] = [x for x in ss["placements"] if x["placement_id"] != i]
+        present, adding = self._fs_present(room, scene, poly), []
+        for op in ops:
+            cat = (traits["variants"].get(fs.variant_of(traits, op.get("sku")) or "") or {}).get("category") if op["op"] == "add" else None
+            if cat in SINGLE and (cat in present or cat in adding):
+                ko = CATEGORY_KO[cat]
+                raise Conflict(f"기존 {ko}를 그대로 두고 새 {ko}를 더할 수 없어요. 제안을 다시 만들어 주세요")
+            adding.append(cat)
         reserved: list[tuple[list, str]] = []
         n = 0
         for op in ops:

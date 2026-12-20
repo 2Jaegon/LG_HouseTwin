@@ -95,3 +95,10 @@ test('a changed region or closed design window never shows a stale preview', asy
   assert.equal((await flow.preview(0)).why, 'stale');
   assert.deepEqual(log, []);
 });
+
+test('the same kept label and reason are listed once with a count', () => {
+  const fixed = { id: 'k', label: '주방 장·설비', reason: '주방 장·설비는 주방 설계에서 바꿔요' };
+  const html = furnitureCardsHtml({ ...d, kept: [1, 2, 3, 4].map((i) => ({ ...fixed, id: `k${i}` })) });
+  assert.equal(html.match(/주방 장·설비는 주방 설계에서 바꿔요/g).length, 1);
+  assert.match(html, /주방 장·설비 4개<\/b>/);
+});

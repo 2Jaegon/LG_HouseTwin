@@ -145,6 +145,8 @@ def test_photo_furniture_too_replaces_the_sofa_once_preview_cancel_apply_undo(li
     assert visible_sofas(svc, pid, saved["scene_state"]) == 1
     assert "sofa1" in saved["scene_state"]["hidden_objects"]
     assert c.get(f"/api/projects/{pid}").json()["scene_state"]["placements"] == saved["scene_state"]["placements"]  # 새로 읽어도 그대로
+    fresh = c.get(f"/api/projects/{pid}").json()  # 새로 고친 화면도 '되돌리기 한 번'을 내줄 수 있게: 적용 뒤 바뀐 게 없다는 표시
+    assert fresh["scene_state"]["asm_undo_at"] == fresh["version"]
 
     r = c.post(f"/api/projects/{pid}/assembly/undo")
     assert r.status_code == 200, r.text
@@ -169,6 +171,7 @@ def test_locked_sofa_is_kept_with_reason(living, seen):
     assert all(o.get("object_id") != "sofa1" for p in out["proposals"] for o in p["ops"])
     kept = {k["id"]: k["reason"] for k in out["kept"]}
     assert "고정" in kept["sofa1"]
+    assert not any(o.get("category") == "sofa" for p in out["proposals"] for o in adds(p))  # 고정한 소파 옆에 소파를 하나 더 두지 않는다
 
 
 def test_no_similar_detailed_model_keeps_the_sofa_and_says_why(living, seen):
@@ -297,3 +300,71 @@ def test_small_kitchen_leaves_the_island_out_and_says_the_passage_is_why(tmp_pat
         assert "통로" in why
     finally:
         main.app.dependency_overrides.clear()
+
+
+def test_undo_mark_goes_stale_once_anything_else_is_saved(living, seen):
+    c, svc, pid, zid = living
+    prop = ask(c, pid, zid, "가구까지 이 느낌으로 바꿔줘", image=IMAGE)["proposals"][0]
+    assert c.post(f"/api/projects/{pid}/design/furniture/apply", json={"zone_id": zid, "ops": prop["ops"]}).status_code == 200
+    svc.place_at(pid, "decor:plant", [.6, .6], 0.0)  # 적용 뒤 다른 것을 놓았다
+    fresh = c.get(f"/api/projects/{pid}").json()
+    assert fresh["scene_state"]["asm_undo_at"] != fresh["version"]  # 새로 고친 뒤 되돌리기로 그 사이 놓은 것을 지우지 않는다
+
+
+def test_sofa_touching_the_zone_edge_is_replaced_not_doubled(living, seen):
+    """실제 편집기에서 찾은 것 (data/samples/apt_living_kitchen 거실): 소파 뒷면이 영역 변에 딱 붙으면
+    '영역 밖'으로 보고 기존 소파를 둔 채 소파를 하나 더 넣었다. 같은 치수로 다시 만든다."""
+    c, svc, pid, _zid = living
+    sofa = {"object_id": "sofa1", "category": "sofa", "bbox_m": {"w": 2.2, "h": .8, "d": .9}, "position": (5.7, .4, 4.1), "yaw_rad": 3.1416}  # 변환기가 준 값 그대로
+    tv = {"object_id": "tv1", "category": "tvstand", "bbox_m": {"w": 1.8, "h": .45, "d": .42}, "position": (5.7, .225, .27), "yaw_rad": 0.0}
+    svc._save_room(pid, _room(w=7.8, d=4.6, objects=[sofa, tv]))
+    z = svc.create_zone(pid, "living", [[4.3, .05], [7.75, .05], [7.75, 4.55], [4.3, 4.55]], replace_overlap=True)
+    out = ask(c, pid, z["zone_id"], "가구까지 이 느낌으로 바꿔줘", image=IMAGE)
+    assert out["proposals"]
+    for prop in out["proposals"]:
+        if any(o["category"] == "sofa" for o in adds(prop)):
+            assert any(o["op"] == "hide" and o["object_id"] == "sofa1" for o in prop["ops"]), prop["summary"]
+    r = c.post(f"/api/projects/{pid}/design/furniture/apply", json={"zone_id": z["zone_id"], "ops": out["proposals"][0]["ops"]})
+    assert r.status_code == 200, r.text
+    assert visible_sofas(svc, pid, svc.get_project(pid)["scene_state"]) == 1
+
+
+def test_apply_refuses_a_second_sofa_next_to_the_old_one(living, seen):
+    c, svc, pid, zid = living
+    prop = ask(c, pid, zid, "가구까지 이 느낌으로 바꿔줘", image=IMAGE)["proposals"][0]
+    ops = [o for o in prop["ops"] if o["op"] != "hide"]  # 기존 소파를 숨기지 않고 새 소파만
+    before = svc.get_project(pid)
+    r = c.post(f"/api/projects/{pid}/design/furniture/apply", json={"zone_id": zid, "ops": ops})
+    assert r.status_code == 409 and "그대로 두고" in r.json()["detail"], r.text
+    assert svc.get_project(pid) == before
+
+
+def test_kitchen_photo_in_the_living_zone_asks_for_the_kitchen_zone(living, seen):
+    """실제 편집기에서 찾은 것: 거실 영역을 고른 채 주방 사진을 보내면 거실에 아일랜드를 넣었다."""
+    c, svc, pid, zid = living
+    seen["value"] = {"room": "kitchen", "objects": [{"kind": "island", "forms": ["handleless"], "materials": ["oak"], "tone": "mid"}],
+                     "relations": {"island": True}, "unknowns": []}
+    before = svc.get_project(pid)
+    out = ask(c, pid, zid, "주방을 이 사진처럼 가구까지 바꿔줘", image=IMAGE)
+    assert out["type"] == "furniture_style" and out["status"] == "needs_zone", out
+    assert out["zone_id"] == zid and out["want"] == "kitchen"
+    assert "주방" in out["message"] and "영역" in out["message"]
+    assert "proposals" not in out
+    assert svc.get_project(pid) == before
+    kitchen = svc.create_zone(pid, "kitchen", [[.05, .05], [2.0, .05], [2.0, 1.5], [.05, 1.5]])
+    again = ask(c, pid, kitchen["zone_id"], "주방을 이 사진처럼 가구까지 바꿔줘", image=IMAGE)
+    assert again["zone_id"] == kitchen["zone_id"] and again["status"] in ("ready", "none")
+
+
+def test_same_kept_items_are_counted_once_in_the_card(living, seen):
+    """실제 편집기에서 찾은 것: 의자 네 개를 두면 요약에 '의자 유지'가 네 번 나왔다."""
+    c, svc, pid, zid = living
+    chairs = [{"object_id": f"ch{i}", "category": "chair", "bbox_m": {"w": .45, "h": .8, "d": .45},
+               "position": (1.0 + .6 * i, .4, 1.0), "yaw_rad": 0.0} for i in range(3)]
+    svc._save_room(pid, _room(objects=[SOFA, TVSTAND, *chairs]))
+    out = ask(c, pid, zid, "소파만 이 사진처럼 바꿔줘", image=IMAGE)
+    assert out["proposals"]
+    for prop in out["proposals"]:
+        lines = prop["summary"].split(" / ")
+        assert len(lines) == len(set(lines)), prop["summary"]
+        assert "의자 3개 유지" in lines, prop["summary"]
