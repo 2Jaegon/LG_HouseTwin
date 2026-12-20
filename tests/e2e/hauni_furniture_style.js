@@ -79,10 +79,15 @@ const sceneKey = (ss) => JSON.stringify([ss.placements.map((x) => [x.placement_i
     return (await res).json();
   };
   // 미리 보기에 더한 모델이 임시 상자가 아니라 GLB로 그려졌는지 (viewer.drawnBoxes는 임시 상자를 빼고 센다)
-  const drawnAsModels = async (skus) => page.waitForFunction((want) => {
-    const got = new Set(document.getElementById("viewer").viewer.drawnBoxes().map((b) => b.sku));
-    return want.every((s) => got.has(s));
-  }, skus, { timeout: 20000 }).then(() => true, () => false);
+  // 걸린 시간도 적는다: PC가 느려 늦게 뜬 것과 끝내 안 뜬 것을 가른다 (다른 기다리기와 같은 60초)
+  const drawnAsModels = async (name, skus) => {
+    const t0 = Date.now();
+    const ok = await page.waitForFunction((want) => {
+      const got = new Set(document.getElementById("viewer").viewer.drawnBoxes().map((b) => b.sku));
+      return want.every((s) => got.has(s));
+    }, skus, { timeout: 60000 }).then(() => true, () => false);
+    check(name, ok, `${((Date.now() - t0) / 1000).toFixed(1)}초 · ${skus.join(",")}`);
+  };
   const lastBubble = () => page.locator("#botLog .msg").last();
   const status = () => lastBubble().locator("[data-fs-status]").textContent();
   const waitStatus = (re) => page.waitForFunction((src) => {
@@ -111,7 +116,7 @@ const sceneKey = (ss) => JSON.stringify([ss.placements.map((x) => [x.placement_i
   await lastBubble().locator("[data-fs-preview]").first().click();
   await waitStatus(/미리 보기예요/);
   const nordicAdds = nordic.proposals[0].ops.filter((o) => o.op === "add").map((o) => o.sku);
-  check("미리 보기는 상세 모델(GLB)로 그린다", await drawnAsModels(nordicAdds), nordicAdds.join(","));
+  await drawnAsModels("미리 보기는 상세 모델(GLB)로 그린다", nordicAdds);
   await page.waitForTimeout(1000);
   await shot("03-nordic-preview");
   check("미리 보기는 저장하지 않는다", sceneKey((await project()).scene_state) === sceneKey(before));
@@ -147,7 +152,7 @@ const sceneKey = (ss) => JSON.stringify([ss.placements.map((x) => [x.placement_i
   await lastBubble().locator("[data-fs-preview]").first().click();
   await waitStatus(/미리 보기예요/);
   const photoAdds = p0.ops.filter((o) => o.op === "add").map((o) => o.sku);
-  check("사진 안 미리 보기도 상세 모델(GLB)로 그린다", await drawnAsModels(photoAdds), photoAdds.join(","));
+  await drawnAsModels("사진 안 미리 보기도 상세 모델(GLB)로 그린다", photoAdds);
   await page.waitForTimeout(1000);
   await shot("07-photo-preview");
   await lastBubble().locator("[data-fs-apply]").click();
@@ -199,7 +204,7 @@ const sceneKey = (ss) => JSON.stringify([ss.placements.map((x) => [x.placement_i
     await lastBubble().locator("[data-fs-preview]").first().click();
     await waitStatus(/미리 보기예요/);
     const kAdds = nz2.proposals[0].ops.filter((o) => o.op === "add").map((o) => o.sku);
-    check("주방 미리 보기도 상세 모델(GLB)로 그린다", await drawnAsModels(kAdds), kAdds.join(","));
+    await drawnAsModels("주방 미리 보기도 상세 모델(GLB)로 그린다", kAdds);
     await page.waitForTimeout(1000);
     await shot("12-kitchen-preview");
     await lastBubble().locator("[data-fs-cancel]").click();
