@@ -107,6 +107,10 @@ test('cabinet surface photos use the saved furniture even with a layout candidat
   assert.deepEqual(JSON.parse(JSON.stringify(req)), { zone_id: 'k', action: 'cabinet_finishes', photo_materials: reference.materialPreferences });
   const html = areaResultHtml({ ...fs, areaPreview: { can_apply: true, notes: ['아일랜드 도어 · #C7A17E'] } });
   assert.equal(html, '');
+  fs.areaPreview = { can_apply: true };
+  // The results tab disappears with its last panel. Hauni still owns the visible 3D preview.
+  const state = actual('wallrun', 'cabinetPhotoState', { st: { flow: fs, hdTab: 'apps', writing: false } });
+  assert.equal(state()?.preview, fs.areaPreview);
 });
 
 test('ambiguous photo requests show choices and resend the same photo, prompt and target token once selected',async () => {
