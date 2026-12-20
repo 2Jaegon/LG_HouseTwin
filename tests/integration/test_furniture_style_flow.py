@@ -226,7 +226,8 @@ def test_new_models_stay_inside_the_zone(living):
 
 
 # ---- 주방: 우드 톤 + 아일랜드 사진 ----
-CABINETS = {"object_id": "cab1", "category": "cabinet", "bbox_m": {"w": 2.6, "h": .9, "d": .6},
+CABINETS = {"object_id": "cab1", "category": "storage",  # RoomPlan은 주방 하부장도 storage로 준다
+            "bbox_m": {"w": 2.6, "h": .9, "d": .6},
             "position": (1.5, .45, .05 + .3 + .02), "yaw_rad": 0.0}  # z = 0 벽 하부장, 앞쪽 +z
 KITCHEN_SEEN = {"room": "kitchen",
                 "objects": [{"kind": "island", "forms": ["handleless", "drawers"], "materials": ["oak"], "tone": "mid"},

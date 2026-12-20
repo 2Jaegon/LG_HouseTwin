@@ -35,7 +35,7 @@ SCAN_TO = {"sofa": "sofa", "chair": "chair", "seat": "armchair", "storage": "sto
 OLD_TO = {"sofa": "sofa", "coffee": "coffee_table", "table": "dining_table", "chair": "chair", "tvstand": "tv_console",
           "storage": "storage", "shelf": "storage", "dresser": "storage", "islandtable": "dining_table"}
 NO_MODEL = {"bed": "침대", "desk": "책상", "wardrobe": "장롱", "tallcab": "키큰장"}
-KITCHEN_FIXED = {"cabinet", "sink", "stove", "oven", "dishwasher", "refrigerator", "washer", "dryer"}  # 주방 영역의 스캔 장·설비
+KITCHEN_FIXED = {"cabinet", "storage", "sink", "stove", "oven", "dishwasher", "refrigerator", "washer", "dryer"}  # 주방 영역의 스캔 장·설비 (RoomPlan은 하부장도 storage)
 SEEN_NO_MODEL = {"pendant": "펜던트 조명"}
 DEFAULT_ADDS = {"living": ("sofa", "coffee_table", "armchair"), "dining": ("dining_table", "chair")}
 LOW_STORAGE_M = .75     # 이보다 낮고 넓은 스캔 수납장은 거실장(TV장)으로 본다
