@@ -93,6 +93,8 @@ class CabinetMixin:
                 if prod.install_type == "freestanding":
                     from recommender.pose import _clear
                     df += _clear(prod)[1]  # 실제 본체도 후면 설치 여유를 남긴다
+                elif c["mode"] == "new" and prod.clearance_mm.back is not None:
+                    df += prod.clearance_mm.back / 1000  # 빌트인 룩도 모델별 후면 설치 여유는 필요하다
             if c["kind"] == "cooktop_base":
                 from recommender.cooktop_install import rules_for
                 rule = rules_for(sku)
