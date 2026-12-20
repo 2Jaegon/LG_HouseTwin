@@ -18,6 +18,7 @@ REVIEW_TRIES = 44
 PROBE_TRIES = 12
 REVIEW_OBJECT_LIMIT = 8
 COMPARE_TRIES = 18
+JOINT_COMPARE_TRIES = 6
 
 
 def review_items(service, room, project, polygon, keep=()):
@@ -47,7 +48,7 @@ def review_items(service, room, project, polygon, keep=()):
         kind = sku.removeprefix(PREFIX)
         d = DECOR.get(kind, {}) if sku.startswith(PREFIX) else {}
         if (i not in locked and d.get("group") in {"furniture", "storage"} and kind not in FIXED_DECOR
-                and not any(p.get(key) for key in ("cab", "on", "hung", "float", "host_of", "in_cab", "stack_on", "zone_id"))
+                and not any(p.get(key) for key in ("cab", "on", "hung", "float", "host_of", "in_cab", "stack_on", "locked"))
                 and (p.get("base_m") or 0) <= .08 and inside_placement(p, polygon)):
             items[i] = {"label": d["label"], "body": body(p), "source": p, "placement": True}
     return items
@@ -235,33 +236,46 @@ def compare_rearrangements(service, room, project, bases, items, try_candidate):
         return None
     entries = list(_entry_areas(room, project["scene_state"]))
     queues = []
-    for base in bases[:3]:
+    joint_queues = []
+    for index, base in enumerate(bases[:3]):
         spec = base["spec"]
         polygon = spec["area"][0]
         preview = try_candidate(spec)
         if not preview:
             continue
         obstacles, access = _candidate_access(service, room, preview)
-        for ident, item in list(items.items())[:REVIEW_OBJECT_LIMIT]:
-            if ident in (spec.get("clear_objects") or []):
-                continue
+        eligible = [ident for ident in items if ident not in (spec.get("clear_objects") or ())]
+        eligible = eligible[:REVIEW_OBJECT_LIMIT]
+        independent = []
+        for ident in eligible:
+            item = items[ident]
             options = _placements_for(item["body"], polygon, [o for o in obstacles if o["id"] != ident], access, entries)
             # Try finishing at a wall-side or far-side position as well as short moves.
             destinations = _spaced_destinations(options, polygon)
-            queues.append(iter([(ident, spec, center, yaw) for center, yaw in destinations]))
+            if destinations:
+                independent.append(ident)
+                queues.append(iter([(ident, spec, center, yaw) for center, yaw in destinations]))
+        if index == 0 and len(eligible) > 1:
+            groups = [eligible]
+            if len(eligible) > 2 and len(independent) > 1:
+                # A large group may include furniture that has no viable new spot.
+                largest = sorted(independent, key=lambda ident: items[ident]["body"]["w"] * items[ident]["body"]["d"],
+                                 reverse=True)
+                groups.append(largest[:2])
+            for group in groups:
+                options = {}
+                _queue_moves(service, room, project, items, polygon, spec, preview, group, options)
+                joint_queues.append(iter(sorted(options.values(), key=lambda entry: entry[0])))
     best = None
     best_rank = min(c["assessment"]["rank_key"] for c in bases)
-    trials = 0
-    for row in itertools.zip_longest(*queues):
-        for destination in filter(None, row):
-            if trials >= COMPARE_TRIES:
-                return best
-            ident, spec, center, yaw = destination
-            trials += 1
-            result = try_candidate({**spec, "furniture_moves": [_move_spec(ident, center, yaw, items)]})
-            if result and result["res"]["assessment"]["rank_key"] < best_rank:
-                best = result
-                best_rank = result["res"]["assessment"]["rank_key"]
+    singles = ({**spec, "furniture_moves": [_move_spec(ident, center, yaw, items)]}
+               for row in itertools.zip_longest(*queues) for ident, spec, center, yaw in filter(None, row))
+    joint = (spec for row in itertools.zip_longest(*joint_queues) for _, spec in filter(None, row))
+    for spec in itertools.chain(itertools.islice(singles, COMPARE_TRIES), itertools.islice(joint, JOINT_COMPARE_TRIES)):
+        result = try_candidate(spec)
+        if result and result["res"]["assessment"]["rank_key"] < best_rank:
+            best = result
+            best_rank = result["res"]["assessment"]["rank_key"]
     return best
 
 
@@ -356,9 +370,10 @@ def review_search(service, room, project, template, apps, walls, failed, try_can
 
 
 def _queue_moves(service, room, project, items, polygon, base, hide, group, queue):
-    # Use the verified hide candidate's geometry for inexpensive pruning,
-    # including the working aisle on the run-facing side of each new unit.
+    # Use the verified layout and sample destinations with this group removed.
+    # The complete candidate still rechecks every move, including its path and final clearance.
     obstacles, access = _candidate_access(service, room, hide)
+    obstacles = [body for body in obstacles if body["id"] not in group]
     entries = list(_entry_areas(room, project["scene_state"]))
     options = []
     for i in group:

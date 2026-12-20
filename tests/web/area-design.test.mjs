@@ -11,6 +11,23 @@ const zones=[kitchen,living,...beds];
 const fresh=()=>Object.assign(newFlow(),{hauni:true,areaFirst:true,zones,existing:{}});
 const h={product:s=>({sku:s,name:s}),nameOf:s=>s,price:()=>null,room:()=>({walls:[]}),wallNo:()=>1,products:()=>[],existing:()=>({target:[],other:[],unverified:[]}),areaFinishes:()=>[]};
 
+test('3D 미리보기와 평면도는 스캔 가구의 이동과 방향을 같은 후보에서 읽는다',()=>{
+ const room={objects:[
+   {object_id:'table',position:[1,.4,2],yaw_rad:0},
+   {object_id:'chair',position:[2,.4,2],yaw_rad:Math.PI/2},
+ ]};
+ const preview=area.previewObjectPoses(room,{
+   table:{center_xz:[3,2],yaw_rad:Math.PI/2},
+   chair:{center_xz:[2,2],yaw_rad:Math.PI},
+ },{});
+ assert.deepEqual(preview.offsets,{table:[2,0,Math.PI/2],chair:[0,0,Math.PI/2]});
+ assert.deepEqual(preview.room.objects.map(o=>[o.position,o.yaw_rad]),[
+   [[3,.4,2],Math.PI/2],
+   [[2,.4,2],Math.PI],
+ ]);
+ assert.equal(room.objects[0].yaw_rad,0);
+ assert.equal(area.previewObjectPoses(room,{},{}).room,room);
+});
 test('첫 화면은 3D 영역 선택을 안내하고 왼쪽에는 영역 수정만 둔다',()=>{
  const html=flowHtml(fresh(),h);
  assert.match(html,/3D 화면에서 꾸밀 영역을 눌러 주세요/);assert.match(html,/data-hd-mark-area>영역 수정/);

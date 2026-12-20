@@ -106,6 +106,17 @@ def _need(product: Product) -> tuple[dict, bool]:
     """몸체 + LG 설치가이드 여유(카탈로그 clearance_mm). 두 번째 값: 여유를 다 알았는지."""
     from .fit import required_space
     need, unknown = required_space(product)
+    if product.category in ("refrigerator", "kimchi_refrigerator"):
+        dims, clearance = product.product_dims_mm, product.clearance_mm
+        sides = sum(clearance.lateral(side) or 0 for side in ("left", "right"))
+        for axis, body, gap in (
+            ("width", dims.w, max(sides, clearance.side_total or 0)),
+            ("height", dims.h, clearance.top),
+            ("depth", dims.d, clearance.back),
+        ):
+            if body is not None and gap is not None:
+                # 카탈로그의 최소 장 내경과 별도로 명시된 설치 여유가 더 크면 둘 다 확보한다.
+                need[axis] = max(need[axis] or 0, body + gap)
     return {"w": need["width"], "h": need["height"], "d": need["depth"]}, not unknown
 
 
