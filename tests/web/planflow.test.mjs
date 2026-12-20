@@ -1,7 +1,7 @@
 // 가전 여러 개 → 범위 → 벽 → 배치안 (apps/web/js/planflow.js). 실행: node --test tests/web/*.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
-import { addSku, dropSku, findPlan, flowHtml, newFlow, planRequest, runLabel, samePlanRequest, setScope, setWall, setWallRange, setZone } from "../../apps/web/js/planflow.js";
+import { addSku, dropSku, findPlan, flowHtml, newFlow, planRequest, plansHtml, runLabel, samePlanRequest, setScope, setWall, setWallRange, setZone } from "../../apps/web/js/planflow.js";
 import { adjustmentDraft } from "../../apps/web/js/planclient.js";
 
 const PRODS = { refrigerator: [{ sku: "F1", name: "냉장고 하나", color: "베이지" }], dishwasher: [{ sku: "D1", name: "식세기", color: null }], kimchi_refrigerator: [], cooktop: [{ sku: "C1", name: "인덕션", color: null }] };
@@ -14,6 +14,29 @@ const chooseKitchen = fs => { setScope(fs,"kitchen"); fs.zones=[zone]; setZone(f
 const chooseWall = (fs,w) => { setWall(fs,w); setWallRange(fs,[0,4000]); };
 const plan = (id, over = {}) => ({ id, layout: "straight", layout_ko: "일자형", island: null, walls: [{ wall_id: "w1", roles: ["tall", "dishwasher", "cooktop"] }],
   apps: { fridges: [{ sku: "F1" }], dishwasher: { sku: "D1" }, cooktop: { sku: "C1" } }, unplaced: [], replaces: [], notes: [], checks: [], ...over });
+
+test("기존 가전 유지와 모델 변경은 따로 미리 보고, 변경한 안만 적용한다", () => {
+  const fs = Object.assign(newFlow({skus: ["D1", "C1"]}), {hauni: true, areaFirst: true, pickMode: "recommend"});
+  chooseKitchen(fs);
+  assert.equal(planRequest(fs).offer_appliance_replacement, true);
+  const keep = plan("keep", {unplaced: [{sku: "D1", why: "벽 길이 부족"}]});
+  const alternate = plan("replace", {apps: {fridges: [{sku: "F2"}], dishwasher: {sku: "D1"}, cooktop: {sku: "C1"}},
+    spec: {replace_appliance: {id: "existing", sku: "F1", with_sku: "F2"}}});
+  fs.plans = {candidates: [], partial: [], appliance_choice: {existing: {label: "기존 냉장고"}, reason: "벽 길이 부족",
+    keep: {candidate: keep}, replacement: {candidate: alternate, sku: "F2", label: "작은 냉장고"}}};
+  assert.match(plansHtml(fs, h), /벽 길이 부족.+대체 모델/s);
+  assert.equal(findPlan(fs, "replace"), null);
+  fs.applianceChoice = "keep";
+  fs.previewId = "keep";
+  assert.equal(findPlan(fs, "keep").can_apply, false);
+  assert.match(plansHtml(fs, h), /D1<\/b> 빠짐/);
+  assert.doesNotMatch(plansHtml(fs, h), /data-pf-apply/);
+  fs.applianceChoice = "replace";
+  fs.previewId = "replace";
+  assert.equal(findPlan(fs, "replace"), alternate);
+  assert.match(plansHtml(fs, h), /data-pf-apply="replace"/);
+  assert.equal(findPlan(fs, "keep"), null);
+});
 
 test("조정안은 선택 모델과 조치를 보여 주며 미리보기·적용 대상으로 찾을 수 없다", () => {
   const fs = newFlow(); addSku(fs, "F1"); setScope(fs, "wall"); chooseWall(fs, "w1");

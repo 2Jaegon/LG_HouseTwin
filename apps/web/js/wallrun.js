@@ -13,7 +13,7 @@ import { capturePanelState, restorePanelState } from "./panelstate.js";
 import { hauniPanes } from "./hdpanes.js";
 import { revealPane } from "./panetabs.js";
 import { mergeApplianceSeeds } from "./applianceentry.js";
-import { applyPatch, applyCatalogResponse, adoptCatalogComparison, designAppsHtml, designPanelHtml, designPrefsHtml, designStyleHtml, designSummary, displayedDesignSkus, draftOf, existingAppliances, restoreDraft, setExisting, touch, selectDesignZone, designZoneAt, designRegionToken, chooseApplianceMode, addDesignSku } from "./designdraft.js";
+import { applyPatch, applyCatalogResponse, adoptCatalogComparison, designAppsHtml, designPanelHtml, designPrefsHtml, designStyleHtml, designSummary, displayedDesignSkus, draftOf, existingAppliances, restoreDraft, setExisting, touch, selectDesignZone, designZoneAt, designRegionToken, chooseApplianceMode, addDesignSku, recommendedExisting } from "./designdraft.js";
 import { loadRecommendations, recommendationKey } from "./kitchenrecommendations.js";
 import { guidedKitchen, usesFurnitureReview, surveyStep, ownedSubmission, hasKeptAppliances } from "./hauniguided.js";
 import { acceptKitchenAnswer, kitchenCheckRequest, kitchenQuestions, syncKitchenCheck, wireKitchenCheck } from "./kitchencheck.js";
@@ -668,6 +668,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     flowOff();
     const seq = fs.requestSeq = (fs.requestSeq || 0) + 1;
     fs.busy = true; fs.error = null;
+    fs.applianceChoice = null;
     if (usesFurnitureReview(fs)) fs.plans = null;
     render();
     const req = planRequest(fs);
@@ -733,9 +734,11 @@ export function openRunEditor(mount, ctx, start = {}) {
     const epoch = previewEpoch, seq = fs.requestSeq;
     const missing = Object.fromEntries([...(fs.plans?.not_placed || []), ...(c.unplaced || [])].map((u) => [u.sku, u.why]));
     const models = Object.fromEntries(previous.filter(x=>["shown","box"].includes(x.state)).map(x=>[x.sku,x.state === "shown" ? "ok" : "fail"]));
-    const show = () => { if (currentPreview(epoch) && st.flow === fs && fs.requestSeq === seq && fs.previewId === id) { fs.status = productStatus(planSkus(fs), placements, missing, models); render(); } };
+    const skus = fs.plans?.appliance_choice
+      ? [...c.spec.requested_skus, ...(c.unplaced || []).map(x => x.sku)] : planSkus(fs);
+    const show = () => { if (currentPreview(epoch) && st.flow === fs && fs.requestSeq === seq && fs.previewId === id) { fs.status = productStatus(skus, placements, missing, models); render(); } };
     show();
-    planSkus(fs).filter((sku) => placements.some((p) => p.sku === sku && !p.cab))
+    skus.filter((sku) => placements.some((p) => p.sku === sku && !p.cab))
       .forEach((sku) => ctx.modelShown?.(sku).then((m) => { models[sku] = m; show(); }));
   };
   // ---------- 주방 영역 (kitchenarea.js): 그리기·고치기 → 서버 저장(서버도 방 밖·너무 좁음 검사) → 배치안 다시 계산 ----------
@@ -1360,6 +1363,14 @@ export function openRunEditor(mount, ctx, start = {}) {
       el.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target === el) { e.preventDefault(); flowPreview(el.dataset.pfCard); } });
     });
     mount.querySelectorAll("[data-pf-apply]").forEach((b) => b.addEventListener("click", () => flowApply(b.dataset.pfApply)));
+    mount.querySelectorAll("[data-pf-appliance-choice]").forEach(b => b.addEventListener("click", () => {
+      const choice = fs.plans?.appliance_choice, selected = b.dataset.pfApplianceChoice;
+      if (!choice || fs.busy || fs.reviewPreviewLoading || st.busy) return;
+      fs.applianceChoice = selected;
+      const candidate = selected === "keep" ? choice.keep.candidate : choice.replacement?.candidate;
+      if (candidate && candidate.id !== fs.previewId) flowPreview(candidate.id);
+      else if (!candidate) { flowOff(); render(); }
+    }));
     mount.querySelectorAll("[data-pf-review-clear]").forEach(b=>b.addEventListener("click",()=>flowPreview(b.dataset.pfReviewClear,true)));
     mount.querySelector("[data-pf-off]")?.addEventListener("click", () => {
       flowOff();
@@ -1385,7 +1396,17 @@ export function openRunEditor(mount, ctx, start = {}) {
     on("[data-hd-adopt]","click",()=>{if(adoptCatalogComparison(fs))render();});
     on("[data-hd-comparison-close]","click",()=>{fs.catalogComparison=null;render();});
     mount.querySelectorAll("[data-hd-product-image]").forEach(img=>{img.addEventListener("error",()=>{img.hidden=true;});if(img.complete&&!img.naturalWidth)img.hidden=true;});
-    on("[data-hd-pick]", "click", (el,e) => { if(e.detail>1||el.disabled)return;el.disabled=true;flowOff(); if(addDesignSku(fs,el.dataset.hdPick))render(); });
+    on("[data-hd-pick]", "click", (el,e) => {
+      if(e.detail>1||el.disabled)return;
+      el.disabled=true;flowOff();
+      const existing = recommendedExisting(fs, flowH, el.dataset.hdPick);
+      if (existing) {
+        setExisting(fs, existing, true, "move");
+        touch(fs, "existing");
+        fs.detail = null;
+        render();
+      } else if (addDesignSku(fs, el.dataset.hdPick)) render();
+    });
     on("[data-hd-pickmode]", "click", (el) => {if(['recommend','manual'].includes(el.dataset.hdPickmode)){openAppliances(el.dataset.hdPickmode);return;}flowOff();invalidateFlow(fs); fs.pickMode = el.dataset.hdPickmode;fs.no_appliances=['none','keep'].includes(fs.pickMode);touch(fs,'no_appliances');if(fs.no_appliances){fs.skus=[];touch(fs,'skus');}if(fs.pickMode==='keep'){for(const a of flowH.existingList().target)setExisting(fs,a,true,'keep');touch(fs,'existing');} touch(fs, "pickMode"); render(); });
     on('[data-hd-category]','click',el=>{fs.cat=el.dataset.hdCategory;touch(fs,'cat');render();mount.querySelector(`[data-hd-rec-category="${fs.cat}"]`)?.scrollIntoView?.({block:'nearest'});});
     const updateNeeds=change=>{fs.catalogComparison=null;fs.needs=cloneNeeds(fs.needs||{});change(fs.needs);fs.budget_krw=fs.needs.budget_krw??null;touch(fs,'needs');fs.recommendation_key=null;render();};
