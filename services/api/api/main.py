@@ -1642,6 +1642,13 @@ class FurnitureMoveIn(BaseModel):
     yaw_rad: Optional[float] = Field(default=None, allow_inf_nan=False, ge=-math.tau, le=math.tau)
 
 
+class ReplacementApplianceIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    id: str = Field(min_length=1, max_length=40)
+    sku: str = Field(min_length=1, max_length=80)
+    with_sku: str = Field(min_length=1, max_length=80)
+
+
 class CandSpecIn(BaseModel):
     model_config = {"extra": "forbid"}
     layout: Literal["straight", "l", "u", "galley", "island", "peninsula", "distributed"]
@@ -1674,6 +1681,8 @@ class CandSpecIn(BaseModel):
     area_finishes: Optional[AreaFinishesIn] = None  # 선택한 영역에만 적용할 실제 벽지·바닥재
     requested_skus: list[str] = Field(default_factory=list, max_length=12)
     reuse_ids: Optional[list[str]] = Field(None, max_length=50)  # 장에 넣어도 되는 이미 놓은 가전 (assembly/plans가 넣는다)
+    replace_appliance: Optional[ReplacementApplianceIn] = None
+    appliance_choice_preview: bool = Field(False, strict=True)
     conditions_revision: Optional[str] = Field(None, max_length=64)
     wall_range_mm: Optional[list[float]] = Field(None, min_length=2, max_length=2)
     island_function: Optional[Literal["storage", "sink", "cooktop", "mixed"]] = None
@@ -1770,6 +1779,7 @@ class PlansIn(BaseModel):
     priority: Optional[Literal["flow", "storage"]] = None  # 먼저 볼 것: 동선(기본) | 수납·작업대
     reuse_ids: Optional[list[str]] = Field(None, max_length=50)  # 하우니와 설계하기: 장에 넣어도 되는 이미 놓은 가전 (None = 같은 모델 자동)
     furniture_review: bool = Field(False, strict=True)
+    offer_appliance_replacement: bool = Field(False, strict=True)
     keep_objects: list[str] = Field(default_factory=list, max_length=100)
     kitchen_check: Optional[KitchenCheckIn] = None  # 하우니 전체 주방에서 실제로 배치안을 만들 때만 보낸다
 
@@ -1811,7 +1821,8 @@ def assembly_plans(pid: str, body: PlansIn, s: Service = S):
                                 display_tall=body.display_tall,hood_style=body.hood_style,reuse_ids=body.reuse_ids,
                                 construction=body.construction,priority=body.priority,
                                 dining_required=body.dining_required, furniture_review=body.furniture_review,
-                                keep_objects=body.keep_objects, kitchen_confirmation=body.kitchen_check.model_dump() if body.kitchen_check else None)
+                                keep_objects=body.keep_objects, kitchen_confirmation=body.kitchen_check.model_dump() if body.kitchen_check else None,
+                                offer_appliance_replacement=body.offer_appliance_replacement)
     except NotFound:
         raise
     except KeyError:

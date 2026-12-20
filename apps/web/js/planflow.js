@@ -157,6 +157,7 @@ export function planRequest(fs) {
       id !== 'dining_recess' || (!review && fs.dining_mode === 'island'));
     if (review) {
       req.furniture_review = true;
+      if (needsKitchenCheck(fs)) req.offer_appliance_replacement = true;
       req.dining_mode = 'none';
       const keepObjects = [...new Set([
         ...Object.entries(fs.existing || {}).filter(([, entry]) => entry.mode === 'keep').map(([id]) => id),
@@ -194,6 +195,8 @@ export function countKo(labels) {
 }
 
 function hasAllSelected(fs, c) {
+  if (c.spec?.replace_appliance) return fs.applianceChoice === "replace" &&
+    c.id === fs.plans?.appliance_choice?.replacement?.candidate?.id;
   const available = appsList(c.apps || {});
   const retained = new Set(asList(c.rearrangement?.kept).filter(p => p.kind === 'appliance').map(p => p.id));
   const needed = [...photoSkus(fs), ...reuseIds(fs).filter(id => !retained.has(id)).map(id => fs.existing[id].sku)];
@@ -445,10 +448,31 @@ export function areaHtml(fs, h) {
     ${a.items.length ? `<p class="pfl-sub"><b>벽 앞 가구${picked ? ` · 치우기로 고른 가구 ${picked}개` : ""}</b> <small>치우기는 지우지 않고 숨겨요. '가구 치우기'에서 다시 보이게 할 수 있어요</small></p><ul class="pfl-list pfl-items">${items}</ul>` : ""}</div>`;
 }
 
+function applianceChoiceHtml(fs, h, choice) {
+  const selected = fs.applianceChoice;
+  const keep = choice.keep.candidate;
+  const alternate = choice.replacement;
+  const blocked = fs.busy || fs.reviewPreviewLoading ? " disabled" : "";
+  const price = Number.isFinite(alternate?.price_krw) ? ` · ${alternate.price_krw.toLocaleString("ko-KR")}원` : "";
+  return `<section class="pfl-conflict" aria-label="기존 가전 유지 또는 변경">
+    <p>기존 가전 <b>${esc(choice.existing.label)}</b> 포함 시 선택한 가전을 모두 넣을 배치안을 찾지 못했어요.</p>
+    <p>${esc(choice.reason)}</p>
+    ${alternate ? `<p><b>대체 모델</b> ${esc(alternate.label)} (${esc(alternate.sku)})${price}<br>이 모델로 바꾼 배치안에는 선택한 가전이 모두 들어가요.</p>` : "<p>전체 가전을 넣을 수 있는 대체 모델을 찾지 못했어요.</p>"}
+    <div class="re-acts">
+      <button type="button" class="ghost small" data-pf-appliance-choice="keep" aria-pressed="${selected === "keep"}"${blocked}>기존 가전 유지</button>
+      ${alternate ? `<button type="button" class="primary small" data-pf-appliance-choice="replace" aria-pressed="${selected === "replace"}"${blocked}>추천 모델로 변경</button>` : ""}
+    </div>
+    ${selected === "keep" && keep ? cardHtml(keep, fs, h, true) : ""}
+    ${selected === "keep" && !keep ? "<p>기존 가전은 현재 자리에 있어요. 함께 설치할 수 있는 배치안을 찾지 못했어요.</p>" : ""}
+    ${selected === "replace" && alternate ? cardHtml(alternate.candidate, fs, h, false) : ""}
+  </section>`;
+}
+
 export function plansHtml(fs, h) {
   if (fs.error) return `<p class="pfl-err">${esc(fs.error)}</p>`;
   const r = fs.plans;
   if (!r) return "";
+  if (r.appliance_choice) return applianceChoiceHtml(fs, h, r.appliance_choice);
   const np = r.not_placed.length ? `<div class="pfl-np"><b>배치하지 않은 모델</b><ul>${r.not_placed.map((x) => `<li>${esc(h.nameOf(x.sku))} <small>${esc(x.why)}</small></li>`).join("")}</ul></div>` : "";
   const k = r.conflicts;
   const conflict = !k ? "" : `<div class="pfl-conflict" role="status"><p class="pfl-msg">${esc(k.message)}</p><p class="pfl-sub"><b>함께 걸린 조건</b></p><ul class="pfl-checks">${asList(k.conditions).map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="pfl-sub"><b>이 중 하나를 바꾸면 돼요</b></p><ul class="pfl-checks">${asList(k.relax).map(x=>`<li>${esc(x.label)} <small>${x.verified ? "계산해 본 방법" : "아직 계산하지 않은 제안"}</small></li>`).join("")}</ul></div>`;
@@ -489,6 +513,13 @@ export function plansHtml(fs, h) {
 /** 카드 id로 카드 찾기 (전체·일부 둘 다) */
 export function findPlan(fs, id) {
   const r = fs.plans;
+  const choice = r?.appliance_choice;
+  if (choice && fs.applianceChoice === "keep" && choice.keep.candidate?.id === id) {
+    return { ...choice.keep.candidate, can_apply: false };
+  }
+  if (choice && fs.applianceChoice === "replace" && choice.replacement?.candidate.id === id) {
+    return choice.replacement.candidate;
+  }
   const c = (r && [...r.candidates, ...(r.clear_plans || []), ...r.partial, ...(r.work_plans || []), ...(r.dining_alternatives || [])].find((c) => c.id === id)) || null;
   return c && ((r.work_plans || []).includes(c) || (r.partial || []).includes(c) || c.unplaced?.length || !hasAllSelected(fs,c) || c.assessment?.installation?.status === "blocked")
     ? { ...c, can_apply: false, ...(c.assessment?.installation?.status === "blocked" ? { can_preview: false } : {}) } : c;

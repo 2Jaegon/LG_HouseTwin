@@ -223,6 +223,11 @@ class LayoutMixin:
             if spec.get("reference_revision") and spec["reference_revision"] != style_ref.fingerprint(ref):
                 return {"ok":False,"issues":[{"code":"reference_stale","level":"no","label":"사진 분석·가구 구성이 바뀌었어요. 미리보기를 다시 생성해 주세요"}]},None
         q = copy.deepcopy(p0)
+        if spec.get("replace_appliance"):
+            from .kitchen_appliance_choice import prepare_replacement
+            if not prepare_replacement(self, q, spec):
+                return {"ok": False, "issues": [{"code": "appliance_replace", "level": "no",
+                         "label": "교체할 가전이나 설치 조건이 바뀌었어요. 배치안을 다시 만들어 주세요"}]}, None
         if spec.get("furniture_review"):
             from .service_furniture_review import apply_review
             room, invalid = apply_review(self, room, q, spec)
@@ -743,6 +748,9 @@ class LayoutMixin:
 
     def assembly_apply_candidate(self, pid: str, spec: dict, apps: dict | None, commit: bool) -> dict:
         """고른 조합을 장면에 적용한다. 미리보기는 사본만, 확정하면 독립 설계안으로 저장한다 (조합이 쓰지 않는 벽의 세트는 그대로)."""
+        if commit and spec.get("appliance_choice_preview"):
+            return {"ok": False, "issues": [{"code": "partial_plan", "level": "no",
+                    "label": "일부 가전만 들어간 안은 비교용 미리보기예요"}]}
         room, p0 = self.get_room(pid), self.get_project(pid)
         apps = apps or self._asm_default_apps()
         bad, res, q, latest_install, spec = self._candidate_scene(room, p0, spec, apps)
