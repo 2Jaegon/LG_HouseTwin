@@ -18,6 +18,7 @@ export const DESIGN_CATS = Object.entries(CATEGORY);
 const CAT_KO = CATEGORY;
 // 카탈로그 가전만 재사용 대상으로 표시한다. 스캔에서만 찾은 물건은 모델 확인이 필요하다.
 const APPLIANCES = new Set(Object.keys(CATEGORY));
+const FREESTANDING_REUSE = new Set(["refrigerator", "kimchi_refrigerator", "freezer"]);
 export const CONSTRUCTION = [["keep", "기존 설비 그대로"], ["furniture", "가구 변경만"], ["utilities", "전기·급배수 변경 검토"]];
 export const PRIORITY = [["storage", "수납"], ["flow", "동선"]];
 export const FINISHES = ["화이트", "우드", "그레이", "베이지", "블랙"];
@@ -31,11 +32,12 @@ export function touch(fs, field) {
   return fs.draftRev;
 }
 
-/** 이미 놓은 가전을 설계에 쓰기(on)·빼기. 쓰면 기본은 '현재 자리 유지'. 같은 모델 여러 대는 놓인 물건(placement)마다 따로 */
+/** 이미 놓은 가전은 물건마다 선택한다. 주방 전체 설계는 이동 가능한 냉장·냉동고의 새 자리도 검토한다. */
 export function setExisting(fs, item, on, mode) {
   const cur = { ...(fs.existing || {}) };
   if (!on) delete cur[item.id];
-  else cur[item.id] = { sku: item.sku, mode: mode || cur[item.id]?.mode || "keep" };
+  else cur[item.id] = { sku: item.sku, mode: mode || cur[item.id]?.mode ||
+    (usesFurnitureReview(fs) && item.canAutoMove ? "move" : "keep") };
   const changed = JSON.stringify(cur) !== JSON.stringify(fs.existing || {});
   fs.existing = cur;
   if (changed) invalidateFlow(fs);
@@ -46,10 +48,23 @@ const inPoly = ([x, y], poly) => { let c = false; for (let i = 0, j = poly.lengt
 
 /** 이미 놓은 가전: 설계 공간 안(target) 먼저, 다른 곳(other)은 따로. 스캔에서만 찾은 가전(모델 미확인)은 unverified.
  *  opts: {polygon?: 주방 영역, inside?(xz): 벽 한 면이면 그 벽 앞인지, category(sku)} */
-export function existingAppliances(placements = [], objects = [], { polygon = null, inside = null, category = () => null } = {}) {
+export function existingAppliances(placements = [], objects = [], {
+  polygon = null, inside = null, category = () => null, scene, zoneId,
+} = {}) {
   const near = (xz) => Array.isArray(xz) && (inside ? inside(xz) : polygon?.length >= 3 ? inPoly(xz, polygon) : false);
+  const locked = new Set(scene?.locked || []);
+  const replacingRuns = new Set((scene?.kitchen_assembly?.runs || [])
+    .filter(run => zoneId && (run.planning_zone_id || run.fill_spec?.zone_id) === zoneId)
+    .map(run => run.run_id));
+  const replacingHosts = new Set(placements.filter(p => p.cab && !p.locked && !locked.has(p.placement_id) &&
+    (replacingRuns.has(p.cab.run) || (zoneId && p.island && p.planning_zone_id === zoneId)))
+    .map(p => p.placement_id));
   const apps = placements.filter((p) => !p.cab && typeof p.sku === "string" && !/^(decor|cab):/.test(p.sku) && APPLIANCES.has(category(p.sku)))
-    .map((p) => ({ id: p.placement_id, sku: p.sku, xz: p.center_xz, in_cab: !!p.in_cab }));
+    .map((p) => ({
+      id: p.placement_id, sku: p.sku, xz: p.center_xz, in_cab: !!p.in_cab,
+      canAutoMove: FREESTANDING_REUSE.has(category(p.sku)) && !locked.has(p.placement_id) &&
+        (!p.in_cab || replacingHosts.has(p.in_cab)) && ![p.locked, p.on, p.stack_on, p.hung, p.host_of].some(Boolean),
+    }));
   return {
     target: apps.filter((a) => near(a.xz)),
     other: apps.filter((a) => !near(a.xz)),
@@ -291,7 +306,7 @@ export function designPanelHtml(fs, h) {
     ${peopleEditor ? row("가구원 수", peopleEditor) : ""}
     ${fs.wanted?.length ? row("찾는 가전", esc(fs.wanted.map((c) => categoryLabel(c,fs,h)).join(" · "))) : ""}
     ${ex.length || registered.length ? row("유지할 가전", `<ul>${ex.map(([, e]) => `<li>${esc(h.nameOf?.(e.sku) || e.sku)} <small>${MODE_KO[e.mode]}</small></li>`).join("")}${registered.map(o => ownedApplianceRow(o, fs, h)).join("")}</ul><small>구매 금액에서 제외돼요.</small>`) : ""}
-    ${furniture.length&&(!guidedKitchen(fs)||fs.furniture_review_started)?row('유지할 가전·가구',`${furniture.length}개 · 현재 자리 유지`):''}
+    ${furniture.length&&(!guidedKitchen(fs)||fs.furniture_review_started)?row('기존 가전·가구',`${furniture.length}개`):''}
     ${fs.interests?.length?row('추가·변경할 항목',esc(fs.interests.map(k=>({sofa:'소파',tv_storage:'TV장',storage:'수납',lighting:'조명',finishes:'마감',bed:'침대',desk:'책상',wardrobe:'옷장'}[k]||k)).join(' · '))):''}
     ${row("새로 살 가전", news.length ? `<ul>${news.map((s) => `<li>${esc(h.nameOf?.(s) || s)} <small>${esc(s)}${productColor(h.info?.(s)||h.product?.(s))?` · ${esc(productColor(h.info?.(s)||h.product?.(s)))}`:""}</small> ${fs.skus.filter((x) => x === s).length}대${Number.isFinite(h.price?.(s)) && h.price(s)>0 ? ` <small>${won(h.price(s))}</small>` : " <small>가격 확인 필요</small>"}</li>`).join("")}</ul><small>${totalText}</small>` : "없음")}
     ${kitchen?row("공사 범위", fs.construction ? CONSTRUCTION.find(([k]) => k === fs.construction)[1] : "정하지 않음"):''}

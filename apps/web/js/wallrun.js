@@ -605,8 +605,11 @@ export function openRunEditor(mount, ctx, start = {}) {
     areaExisting:()=>ctx.areaExisting?.(st.flow?.zone)||[],
     existingList: () => {
       const fs = st.flow, wall = fs?.scope === "wall" && fs.wall_id;
-      return existingAppliances(ctx.placed(), ctx.room.objects || [], { category: ctx.category, polygon: wall ? null : fs?.zone?.polygon_m,
-        inside: wall ? (xz) => nearWalls(ctx.room, xz).some((n) => n.w.wall_id === wall && n.d < 0.9) : null });
+      return existingAppliances(ctx.placed(), ctx.room.objects || [], {
+        category: ctx.category, polygon: wall ? null : fs?.zone?.polygon_m,
+        scene: ctx.currentScene?.({original:true}), zoneId: wall ? null : fs?.zone?.zone_id,
+        inside: wall ? (xz) => nearWalls(ctx.room, xz).some((n) => n.w.wall_id === wall && n.d < 0.9) : null,
+      });
     },
     peopleCount: () => {
       const prof=ctx.homeProfile?.();
@@ -910,7 +913,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     fs.no_appliances=mode==='none';
     if(mode==='keep'){
       if(fs.keepExisting!==true&&!Object.keys(fs.existing||{}).length)
-        for(const item of flowH.existingList().target)setExisting(fs,item,true,'keep');
+        for (const item of flowH.existingList().target) setExisting(fs, item, true);
       fs.keepExisting=true;
     }else if(mode==='buy'&&!previousMode){
       fs.keepExisting=false;
@@ -944,7 +947,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     }
     render();
     ctx.showDesignPanel?.();
-    if (announce) ctx.announceFurnitureReview?.('치울 가구가 있으면 3D 화면에서 골라 주세요. 모두 그대로 두려면 미리보기를 눌러 주세요.');
+    if (announce) ctx.announceFurnitureReview?.('미리보기를 누르면 기존 가전과 가구의 새 자리도 함께 검토해요. 치울 가구가 있으면 3D 화면에서 골라 주세요.');
   };
   const startFurniturePreview = () => {
     const fs = st.flow;
@@ -1357,7 +1360,11 @@ export function openRunEditor(mount, ctx, start = {}) {
     on('[data-hd-needs-scope]','change',el=>updateNeeds(n=>{n.budget_scope=el.value;}));
     on('[data-hd-needs-sort]','change',el=>updateNeeds(n=>{n.sort=el.value||null;}));
     for(const [attr,key] of [['quantity','quantities'],['cap','caps'],['unit','unit_caps']])on(`[data-hd-needs-${attr}]`,'change',el=>updateNeeds(n=>{n[key]||={};const cat=el.getAttribute(`data-hd-needs-${attr}`),v=Number(el.value);if(v>0)n[key][cat]=Math.min(key==='quantities'?12:1000000000,v);else delete n[key][cat];}));
-    on("[data-hd-existing]", "change", (el) => { flowOff(); touch(fs, "existing"); setExisting(fs, { id: el.dataset.hdExisting, sku: el.dataset.sku }, el.checked); render(); });
+    on("[data-hd-existing]", "change", (el) => {
+      const item = flowH.existingList().target.find(a => a.id === el.dataset.hdExisting);
+      if (!item) return;
+      flowOff(); touch(fs, "existing"); setExisting(fs, item, el.checked); render();
+    });
     on("[data-hd-move]", "change", (el) => { flowOff(); touch(fs, "existing"); const e = fs.existing[el.dataset.hdMove]; if (e) setExisting(fs, { id: el.dataset.hdMove, sku: e.sku }, true, el.value); render(); });
     // 공사 범위·먼저 볼 것은 배치안 순서와 앞 3개를 바꾼다: 이미 만든 미리보기는 지우고 다시 만들게 한다
     const pick = (field, value) => { touch(fs, field); fs[field] = fs[field] === value ? null : value; fs.skipped = (fs.skipped || []).filter((k) => k !== field); if (fs.plans && ["construction", "priority"].includes(field)) { flowOff(); invalidateFlow(fs); } render(); };

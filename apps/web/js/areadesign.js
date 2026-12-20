@@ -133,6 +133,25 @@ export function areaResultHtml(fs){
  const title=cabinetOnly?'가구 마감 미리보기':fs.areaAction==='finishes'?'마감 미리보기':'미리보기';
  return `${fs.areaBusy?`<p role="status">${cabinetOnly?'기존 가구의 도어·상판·측판을 확인하는 중…':'선택 영역의 설치·배치를 확인하는 중…'}</p>`:''}${fs.areaError?`<p class="pfl-err" role="alert" data-panel-section="results">${esc(fs.areaError)}</p>`:''}${p?`<section class="pfl-step" data-panel-section="results"><h4>${title}</h4>${(p.notes||[]).map(n=>`<p>${esc(typeof n==='string'?n:n.label)}</p>`).join('')}${cabinetOnly?'':`<p>${p.installation_status==='fit'?'배치 조건 확인':'설치 확인 필요'}</p>`}${p.can_apply===false?'':`<button type="button" class="primary" data-hd-area-apply${fs.areaBusy?' disabled':''}>${cabinetOnly?'이 마감 적용':photo?'이 안 적용':'이 설계 적용'}</button>`}<button type="button" class="ghost" data-hd-area-cancel>취소</button></section>`:''}`;
 }
+/** 배치안의 스캔 가구 자세를 평면도와 3D에 같은 기준으로 적용한다. */
+export function previewObjectPoses(room, poses = {}, base = {}) {
+  const offsets = {};
+  const objects = room.objects.map(object => {
+    const next = poses[object.object_id];
+    if (!next) return object;
+    const previous = base[object.object_id];
+    const [x, y, z] = object.position;
+    const yaw = object.yaw_rad ?? 0;
+    const [oldX, oldZ] = previous?.center_xz || [x, z];
+    const [nextX, nextZ] = next.center_xz || [oldX, oldZ];
+    const nextYaw = next.yaw_rad ?? yaw;
+    if (oldX === nextX && oldZ === nextZ && (previous?.yaw_rad ?? yaw) === nextYaw) return object;
+    offsets[object.object_id] = [nextX - x, nextZ - z, nextYaw - yaw];
+    return { ...object, position: [nextX, y, nextZ], yaw_rad: nextYaw };
+  });
+  return { room: Object.keys(offsets).length ? { ...room, objects } : room, offsets };
+}
+
 export function candidateDesignSpec(fs,candidate){
  const spec={...candidate.spec};if(!fs.areaFirst||fs.scope!=='kitchen')return spec;
  if(!fs.zone?.zone_id||spec.zone_id!==fs.zone.zone_id)throw new Error('선택 영역이 미리보기와 달라요. 배치안을 다시 만들어 주세요');

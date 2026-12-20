@@ -755,13 +755,21 @@ class LayoutMixin:
                     "label": "배치안을 확인하는 동안 집 조건이 바뀌었어요. 다시 미리 봐 주세요"}]}
         if spec.get("scope") and not spec.get("appliance_only"):
             q["scene_state"].setdefault("kitchen", {})["scope"] = "full" if spec["scope"] == "kitchen" else "wall"
+        owned = self._candidate_placements(q, spec) if spec.get("scope") == "kitchen" else None
         self._renumber(q, keep_assembly=bool(spec.get("appliance_only")))
-        self._asm_remember(p0, q, finishes=bool(spec.get("area_finishes")))  # 선택 영역 마감도 같은 되돌리기에 포함
-        p0["scene_state"] = q["scene_state"]
         if spec.get("furniture_moves"):
             from .service_furniture_review import posed_review_room
-            room = posed_review_room(room, p0, spec)
-        self._rejudge_all(room, p0)  # 판정 까닭이 미리 보기 이름(new…)이 아니라 실제 이름을 가리키게
+            room = posed_review_room(room, q, spec)
+        self._rejudge_all(room, q)  # 저장할 자리와 실제 ID로 판정한다
+        if owned is not None:
+            issues = self._planned_appliance_clearance(room, q, owned)
+            issues.extend({"code": "installation_blocked", "level": "no", "ref": x["placement_id"],
+                           "label": f"{self._label(x)} · 최종 자리에서 가구 본체·문 열림·설치 공간이 겹쳐요"}
+                          for x in owned if x.get("verdict") == "no_fit")
+            if issues:
+                return {"ok": False, "issues": issues}
+        self._asm_remember(p0, q, finishes=bool(spec.get("area_finishes")))  # 선택 영역 마감도 같은 되돌리기에 포함
+        p0["scene_state"] = q["scene_state"]
         self._save_project(p0)
         out = self._rebuild(pid)
         out["assembly_result"] = {"ok": True, "spec": spec,"assessment":res.get("assessment"),"installation":latest_install}

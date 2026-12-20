@@ -13,7 +13,7 @@ import math
 from recommender.assembly import (BASE_H, COUNTER_ROLES, ROLE_OF_KIND, SCHEMA_VERSION, doors_for, finishes, migrate, new_assembly, rule,
                                   wall_run)
 from recommender.autofill import fill_wall
-from recommender.cabinet import KINDS, counter_height
+from recommender.cabinet import KINDS, counter_height, interior
 from .decor import PREFIX
 from .service_runs import NEAR_WALL_MM, app_keep_home
 from recommender.runs import TIERS, WALL_GAP_MM, frame, from_s, layout, to_s
@@ -49,6 +49,13 @@ class AssemblyMixin:
         """가전 장 하나의 외경: 모델 공식 기준(_run_cfg → suggest). 측면 마감판을 붙이면 안쪽은 그대로 두고 외경이 커진다."""
         spec = {"preset": preset, **({"app": {"sku": sku}} if sku else {}), **({"parts": parts} if parts else {})}
         cfg = self._run_cfg(spec, None, sku)
+        bay_rule = self._bay_rule({"cab": cfg}, sku) if cfg["kind"] == "fridge" else None
+        if bay_rule:
+            bands = bay_rule["inner"]["w"]["bands"]
+            confirmed = next((b.get("from") for b in bands if b["verdict"] == "fit"), None)
+            # 도어부 기준 권장치만으로는 본체의 측면 방열판까지 여유가 확보되지 않을 수 있다.
+            if confirmed is not None and (short := confirmed - interior(cfg)["w"]) > 0:
+                cfg["outer_mm"]["w"] += short
         # 식기세척기: 연속 상판 아래(하부장 높이 − 상판)가 그 모델 공식 높이 범위(다리 조절 포함) 안이면 하부장과 같은 높이로.
         # 예전엔 권장 820 + 상판으로 850 장을 만들어 상판 아래 60 mm가 비었다. 범위 밖이면 늘리지 않는다
         h = counter_height(cfg, self.cab_rules.get(sku), BASE_H) if sku else None
