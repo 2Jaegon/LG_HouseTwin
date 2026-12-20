@@ -28,7 +28,7 @@ import { cartHtml, cartOf, needsCheck, payPref, priceTagHtml } from "./benefit.j
 import { nearWalls, openRunEditor } from "./wallrun.js";
 import { APP_CATS } from "./planflow.js";
 import { kitchenCheckHtml, wireKitchenCheck } from "./kitchencheck.js";
-import { designZoneAt, designZoneLabel, zoneName, areaChatChoices, areaChatQuestion, applianceChoiceMode } from './areadesign.js';
+import { designZoneAt, designZoneLabel, zoneName, areaChatChoices, areaChatQuestion, applianceChoiceMode, previewObjectPoses } from './areadesign.js';
 import { surveyStep } from './hauniguided.js';
 import { rankedFamilies } from "./kitchenrecommendations.js";
 import { comparisonRequest, comparisonZone, openComparisonBrief } from "./comparisonbrief.js";
@@ -1816,17 +1816,6 @@ export async function customer(pid) {
     const hidden = new Set([...(scene.hidden_objects || []), ...clearIds]);
     return { ...scene, hidden_objects: [...hidden], placements: scene.placements.filter(item => !hidden.has(item.placement_id)) };
   };
-  const reviewObjectScene = (room, poses = {}, base = {}) => {
-    const offsets = {};
-    const objects = room.objects.map(object => {
-      const next = poses[object.object_id]?.center_xz;
-      const [x,y,z] = object.position;
-      if (!next || (base[object.object_id]?.center_xz || [x,z]).every((value, index) => value === next[index])) return object;
-      offsets[object.object_id] = [next[0] - x, next[1] - z];
-      return { ...object, position: [next[0], y, next[1]] };
-    });
-    return { room: Object.keys(offsets).length ? { ...room, objects } : room, offsets };
-  };
   const reviewableFurniture = (zone) => {
     if (!zone) return [];
     const scene = realState || project.scene_state;
@@ -1845,7 +1834,7 @@ export async function customer(pid) {
       }).map(object => ({ id: object.object_id, name: objName(object) || "가구" })),
       ...scene.placements.filter(item => clearablePl(item) && !fixed.has(item.placement_id) && !fixedDecor.has(item.sku)
         && ["furniture", "storage"].includes(decorOf(item.sku)?.group) && (item.base_m || 0) <= 0.08
-        && !item.on && !item.hung && !item.float && !item.stack_on && !item.zone_id && inside(colBody(item)))
+        && !item.locked && !item.on && !item.hung && !item.float && !item.stack_on && inside(colBody(item)))
         .map(item => ({ id: item.placement_id, name: nameOf(item.sku) })),
     ];
   };
@@ -1920,7 +1909,7 @@ export async function customer(pid) {
       assemblyTravel:redo=>travel(redo?redoStack:undoStack,redo?undoStack:redoStack,redo?'다시 적용했어요':'되돌렸어요',true)(),
       builtIn: (sku) => ["built_in", "built_in_look"].includes(prodOf(sku)?.install_type), // 빌트인·빌트인 핏만 맞춤장에 넣는다
       placed: () => (realState || project.scene_state).placements,
-      currentScene:()=>project.scene_state,
+      currentScene:({original=false}={}) => (original && realState) || project.scene_state,
       version:()=>project.version,
       preview: (ss) => { reviewFurnitureHidden = []; setRunScene(ss); draw(); },
       inside: (id, box) => viewer.setCabInside?.(id, box),
@@ -6587,7 +6576,7 @@ export async function customer(pid) {
     renderPlanBuiltinReviews();
     const renderScene = reviewRenderState(project.scene_state, reviewFurnitureHidden);
     const draftRoom = realState && realState !== project.scene_state
-      ? reviewObjectScene(room, renderScene.object_poses, realState.object_poses) : { room, offsets: {} };
+      ? previewObjectPoses(room, renderScene.object_poses, realState.object_poses) : { room, offsets: {} };
     pv = planView(svg, draftRoom.room, { selectedWall: wallMove?.id || undefined, zones: planZones(), placements: renderScene.placements, hidden: renderScene.hidden_objects, hiddenOpenings: renderScene.hidden_openings,
       selectedPl: selPl, selectedMany: multi.size >= 2 ? [...multi] : [], selectedObj: selObj, overlay: overlay + diningHintSvg(project.scene_state.kitchen_assembly?.dining_reservation), viewDeg: viewTurnDeg(project, room), edgePx: dims?.available ? DIM_EDGE_PX : undefined, northDeg: simOn("daylight") ? project.site?.north_deg ?? 0 : null, hoodCandidates: hoodCands(), pins: homeInfo?.pins });
     svg.classList.toggle("wall-pick", !!(wallMove || wallPicking)); // 벽 고르기: 문짝·여는 호를 눌러도 그 문의 벽 (style.css)

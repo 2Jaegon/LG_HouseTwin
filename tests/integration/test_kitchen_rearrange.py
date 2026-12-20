@@ -233,3 +233,43 @@ def test_furniture_turns_when_only_a_rotated_position_keeps_the_aisle(tmp_path):
         assert math.isclose(preview["scene_state"]["object_poses"]["table"]["yaw_rad"], move["yaw_rad"])
     finally:
         main.app.dependency_overrides.clear()
+
+
+def test_room_tag_does_not_fix_an_independent_furniture_placement(home):
+    from core.service_furniture_review import review_items
+
+    _, service, pid, zid = home
+    room = service.get_room(pid)
+    project = service.get_project(pid)
+    sofa = {"placement_id": "sofa", "sku": "decor:sofa", "center_xz": [1.5, 2.6],
+            "size_m": [1.4, .85, .8], "yaw_rad": 0, "zone_id": zid}
+    project["scene_state"]["placements"].extend([
+        sofa,
+        {**sofa, "placement_id": "cabinet", "sku": "decor:basecab", "center_xz": [4.8, 2.6]},
+        {**sofa, "placement_id": "outside_sofa", "center_xz": [1.5, 4.3]},
+    ])
+    assert set(review_items(service, room, project, ZONE)) == {"table", "sofa"}
+    assert set(review_items(service, room, project, ZONE, keep=["sofa"])) == {"table"}
+
+
+def test_compare_searches_joint_moves_even_when_the_original_layout_fits(monkeypatch):
+    from core import service_furniture_review as review
+
+    monkeypatch.setattr(review, "_entry_areas", lambda *_: ())
+    monkeypatch.setattr(review, "_candidate_access", lambda *_: ([], []))
+    monkeypatch.setattr(review, "_placements_for", lambda body, *_: [] if body["id"] == "chair" else [((body["xz"][0], 2.7), 0.)])
+    items = {
+        ident: {"body": {"id": ident, "xz": [x, 2.], "yaw": 0., "w": .5, "d": .5, "y0": 0., "y1": .8},
+                "placement": True}
+        for ident, x in [("table", 2.), ("sofa", 4.), ("chair", 5.)]
+    }
+    base = {"spec": {"area": [ZONE], "walls": []}, "assessment": {"rank_key": (10,)}}
+
+    def check(spec):
+        moves = spec.get("furniture_moves", [])
+        moved = {m["object_id"] for m in moves}
+        rank = (8,) if moved == {"table", "sofa"} else (10,)
+        return {"spec": spec, "res": {"assessment": {"rank_key": rank}}}
+
+    result = review.compare_rearrangements(None, None, {"scene_state": {}}, [base], items, check)
+    assert {m["object_id"] for m in result["spec"]["furniture_moves"]} == {"table", "sofa"}

@@ -10,8 +10,8 @@ export function kitchenCheckRequest(fs, newSkus = fs.skus, placed = []) {
   if (!needsKitchenCheck(fs)) return null;
   const existing = { ...fs.existing };
   if (!fs.no_appliances && !fs.photoDesign && ['manual', 'recommend'].includes(fs.pickMode)) {
-    for (const {id, sku} of placed) {
-      if (!Object.hasOwn(existing, id)) existing[id] = { sku, mode: 'move' };
+    for (const {id, sku, canAutoMove} of placed) {
+      if (!Object.hasOwn(existing, id)) existing[id] = { sku, mode: canAutoMove ? 'move' : 'keep' };
     }
   }
   for (const id of fs.photoDesign?.keepIds || []) {

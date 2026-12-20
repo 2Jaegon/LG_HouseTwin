@@ -5,6 +5,7 @@ import { acceptKitchenAnswer, kitchenCheckHtml, kitchenCheckRequest, kitchenQues
 import { recommendationRequest } from '../../apps/web/js/kitchenrecommendations.js';
 import { requestPlans } from '../../apps/web/js/planclient.js';
 import { planReady } from '../../apps/web/js/planflow.js';
+import { existingAppliances } from '../../apps/web/js/designdraft.js';
 
 const zone = id => ({ zone_id: id, purpose: 'kitchen', polygon_m: [[0, 0], [4, 0], [4, 4], [0, 4]] });
 const question = (key, basis) => ({ key, basis, question: '기존 가전이 있나요?', actions: [
@@ -33,10 +34,16 @@ test('whole-kitchen rearrangement includes placed models and respects explicit k
   const fs = fresh();
   fs.pickMode = 'manual';
   fs.existing = { fixed: { sku: 'COOK', mode: 'keep' } };
-  const placed = [{ id: 'fridge', sku: 'FRIDGE' }, { id: 'fixed', sku: 'COOK' }];
+  const {target:placed} = existingAppliances([
+    { placement_id:'fridge', sku:'FRIDGE', center_xz:[1,1] },
+    { placement_id:'fixed', sku:'COOK', center_xz:[2,1] },
+    { placement_id:'connected', sku:'DW', center_xz:[3,1] },
+  ], [], {polygon:fs.zone.polygon_m,
+    category:sku => ({FRIDGE:'refrigerator', COOK:'cooktop', DW:'dishwasher'})[sku]});
   assert.deepEqual(kitchenCheckRequest(fs, ['DW'], placed).existing, {
     fridge: { sku: 'FRIDGE', mode: 'move' },
     fixed: { sku: 'COOK', mode: 'keep' },
+    connected: { sku: 'DW', mode: 'keep' },
   });
   assert.deepEqual(fs.existing, { fixed: { sku: 'COOK', mode: 'keep' } });
   fs.photoDesign = { keepIds: ['fridge'] };
