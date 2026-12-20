@@ -19,7 +19,7 @@ from recommender import furniture_style as fs
 IMAGE = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+XnXcAAAAASUVORK5CYII="
 TRAITS = fs.load()
 CANDIDATE_SKUS = {s["sku"] for v in TRAITS["variants"].values() for s in v["sizes"]}
-FRIDGE = "M875GBB451"
+FRIDGE = "G646MEE021"
 
 
 def _room(w=6.0, d=4.5, objects=()):
@@ -219,3 +219,76 @@ def test_new_models_stay_inside_the_zone(living):
         for o in adds(p):
             assert polygon_inside(foot(o), poly, tol=.02), o
             assert o["verdict"] in ("fit", "conditional")
+
+
+# ---- 주방: 우드 톤 + 아일랜드 사진 ----
+CABINETS = {"object_id": "cab1", "category": "cabinet", "bbox_m": {"w": 2.6, "h": .9, "d": .6},
+            "position": (1.5, .45, .05 + .3 + .02), "yaw_rad": 0.0}  # z = 0 벽 하부장, 앞쪽 +z
+KITCHEN_SEEN = {"room": "kitchen",
+                "objects": [{"kind": "island", "forms": ["handleless", "drawers"], "materials": ["oak"], "tone": "mid"},
+                            {"kind": "storage", "forms": ["doors"], "materials": ["oak"], "tone": "mid", "proportion": "tall"},
+                            {"kind": "pendant"}, {"kind": "other"}],
+                "relations": {"island": True, "pendant_over_island": True, "tall_cabinet_side": "left"},
+                "unknowns": ["급배수 위치"]}
+
+
+def _kitchen(tmp_path, depth):
+    svc = Service(storage=tmp_path / "st")
+    sample = main.config.ROOT / "data/samples/synthetic_room.usdz"
+    pid = svc.create_project_from_usdz(sample.read_bytes(), "sample.usdz")["project_id"]
+    svc._save_room(pid, _room(w=4.0, d=depth, objects=[CABINETS]))
+    main.app.dependency_overrides[main.get_service] = lambda: svc
+    c = TestClient(main.app)
+    fridge = svc.place_at(pid, FRIDGE, [3.4, .46], 1.5707963, snap=False)["placement"]
+    r = c.post(f"/api/projects/{pid}/zones", json={"purpose": "kitchen", "polygon_m": [[0, 0], [4, 0], [4, depth], [0, depth]]})
+    assert r.status_code == 201, r.text
+    return c, svc, pid, r.json()["zone_id"], fridge
+
+
+@pytest.fixture
+def kitchen_seen(monkeypatch):
+    monkeypatch.setattr("core.ai_furniture.observe", lambda data, mime, *, request=None: copy.deepcopy(KITCHEN_SEEN))
+
+
+def kitchen_ask(c, pid, zid, prompt):
+    r = c.post(f"/api/projects/{pid}/assist", json={"prompt": prompt, "image": IMAGE,
+                                                    "design": {"area_first": True, "scope": "kitchen", "zone_id": zid}})
+    assert r.status_code == 200, r.text
+    return r.json()
+
+
+def test_kitchen_wood_island_photo_places_an_oak_island_with_passages_and_no_appliances(tmp_path, kitchen_seen):
+    c, svc, pid, zid, fridge = _kitchen(tmp_path, 4.2)
+    try:
+        before = svc.get_project(pid)
+        out = kitchen_ask(c, pid, zid, "가구까지 이 느낌으로 바꿔줘")
+        assert out["type"] == "furniture_style" and out["proposals"], out
+        prop = out["proposals"][0]
+        island = next(o for o in adds(prop) if o["category"] == "island")
+        assert fs.variant_of(TRAITS, island["sku"]) in {"oak_linear", "oak_stone", "compact_oak_shelf"}
+        assert any(o["category"] == "storage" and "oak" in TRAITS["variants"][o["variant"]]["materials"] for o in adds(prop))
+        assert all(o["sku"] in CANDIDATE_SKUS for p in out["proposals"] for o in adds(p))   # 가전·기본 상자는 더하지 않는다
+        assert not any(o.get("object_id") == "cab1" for p in out["proposals"] for o in p["ops"])  # 주방 장은 그대로
+        from core.kitchen_area import foot
+        z_front = max(z for _x, z in foot(island))
+        z_back = min(z for _x, z in foot(island))
+        assert z_back - (.05 + .6 + .02) >= .9 - 1e-6 and 4.2 - .05 - z_front >= .9 - 1e-6  # 장 앞·뒤 벽 쪽 통로 0.9 m 이상
+        r = c.post(f"/api/projects/{pid}/design/furniture/preview", json={"zone_id": zid, "ops": prop["ops"]})
+        assert r.status_code == 200, r.text
+        lg = lambda ss: sorted((x["sku"], tuple(x["center_xz"])) for x in ss["placements"] if not x["sku"].startswith("decor:"))  # noqa: E731
+        assert lg(r.json()["scene_state"]) == lg(before["scene_state"]) == [(FRIDGE, tuple(fridge["center_xz"]))]
+        assert any("펜던트" in x for x in prop["left_out"])
+    finally:
+        main.app.dependency_overrides.clear()
+
+
+def test_small_kitchen_leaves_the_island_out_and_says_the_passage_is_why(tmp_path, kitchen_seen):
+    c, svc, pid, zid, _fridge = _kitchen(tmp_path, 2.7)
+    try:
+        out = kitchen_ask(c, pid, zid, "가구까지 이 느낌으로 바꿔줘")
+        assert out["type"] == "furniture_style"
+        assert not any(o["category"] == "island" for p in out["proposals"] for o in adds(p))
+        why = " ".join(x for p in out["proposals"] for x in p["left_out"]) + out["message"]
+        assert "통로" in why
+    finally:
+        main.app.dependency_overrides.clear()

@@ -35,6 +35,8 @@ SCAN_TO = {"sofa": "sofa", "chair": "chair", "seat": "armchair", "storage": "sto
 OLD_TO = {"sofa": "sofa", "coffee": "coffee_table", "table": "dining_table", "chair": "chair", "tvstand": "tv_console",
           "storage": "storage", "shelf": "storage", "dresser": "storage", "islandtable": "dining_table"}
 NO_MODEL = {"bed": "침대", "desk": "책상", "wardrobe": "장롱", "tallcab": "키큰장"}
+KITCHEN_FIXED = {"cabinet", "sink", "stove", "oven", "dishwasher", "refrigerator", "washer", "dryer"}  # 주방 영역의 스캔 장·설비
+SEEN_NO_MODEL = {"pendant": "펜던트 조명"}
 DEFAULT_ADDS = {"living": ("sofa", "coffee_table", "armchair"), "dining": ("dining_table", "chair")}
 LOW_STORAGE_M = .75     # 이보다 낮고 넓은 스캔 수납장은 거실장(TV장)으로 본다
 COFFEE_MAX_H_M = .55    # 스캔 테이블: 이보다 낮으면 소파 테이블, 높으면 식탁
@@ -149,7 +151,7 @@ class FurnitureStyleMixin:
         room, p, zone = self.get_room(pid), self.get_project(pid), self.get_zone(pid, zone_id)
         poly, purpose = zone["polygon_m"], zone.get("purpose")
         traits = fs.load()
-        targets, kept = self._fs_targets(room, p, poly)
+        targets, kept = self._fs_targets(room, p, poly, purpose)
         slots, skipped = self._fs_slots(room, p, poly, targets, purpose, ask, seen)
         kept += skipped
         proposals, keys, not_changed = [], set(), None
@@ -163,19 +165,25 @@ class FurnitureStyleMixin:
         seen_ids = {k["id"] for k in kept}
         kept += [k for k in (not_changed or []) if k["id"] not in seen_ids and all(
             k["id"] not in {o.get("object_id") or o.get("placement_id") for o in pr["ops"]} for pr in proposals)]
+        missing = [f"{SEEN_NO_MODEL[k]}: 상세 모델이 없어 넣지 않았어요"
+                   for k in dict.fromkeys(o["kind"] for o in (seen or {}).get("objects") or []) if k in SEEN_NO_MODEL]
         for pr in proposals:
             pr.pop("key", None)
+            pr["left_out"] += missing
         return {"zone_id": zone_id, "proposals": proposals, "kept": kept, "seen": self._fs_seen_text(seen),
                 "message": self._fs_message(ask, seen, proposals, kept),
                 "unknowns": list((seen or {}).get("unknowns") or [])}
 
-    def _fs_targets(self, room, p: dict, poly) -> tuple[list[dict], list[dict]]:
-        """영역 안 가구: 바꿀 수 있는 것(targets)과 고정이라 두는 것(kept)."""
+    def _fs_targets(self, room, p: dict, poly, purpose: str | None = None) -> tuple[list[dict], list[dict]]:
+        """영역 안 가구: 바꿀 수 있는 것(targets)과 고정이라 두는 것(kept). 주방의 스캔 장·설비는 주방 설계 몫이라 둔다."""
         ss = p["scene_state"]
         movable = review_items(self, room, p, poly)
-        targets = []
+        targets, kept = [], []
         for i, it in movable.items():
             src = it["source"]
+            if purpose == "kitchen" and not it["placement"] and src.category.lower() in KITCHEN_FIXED:
+                kept.append({"id": i, "label": "주방 장·설비", "reason": "주방 장·설비는 주방 설계에서 바꿔요"})
+                continue
             if it["placement"]:
                 cat, variant = self._fs_placement_cat(src), fs.variant_of(fs.load(), src.get("sku"))
                 c, size, yaw = src["center_xz"], src["size_m"], src.get("yaw_rad") or 0.0
@@ -193,7 +201,6 @@ class FurnitureStyleMixin:
         for entry in (ss.get("home") or {}).get("owned") or []:
             if entry.get("keep") or entry.get("locked"):
                 locked.update(entry[k] for k in ("object_id", "placement_id") if entry.get(k))
-        kept = []
         for o in room.objects:
             if o.object_id in locked and o.object_id not in movable and self._fs_scan_cat(o) \
                     and polygon_inside(foot(object_placement(o)), poly, tol=.02):
@@ -330,6 +337,8 @@ class FurnitureStyleMixin:
                 if t:
                     self._fs_put_back(ss, t, removed)
                     kept.append({"id": t["id"], "label": t["label"], "reason": "새 모델이 이 자리에 들어가지 않아 그대로 둬요"})
+                elif cat == "island":
+                    left.append(f"아일랜드: 장 앞과 뒤에 통로 {PASSAGE_M[0]:.1f} m를 남길 자리가 없어 넣지 않았어요")
                 else:
                     left.append(f"{CATEGORY_KO[cat]}: 영역 안에 놓을 자리가 없어 넣지 않았어요")
                 continue
@@ -509,6 +518,14 @@ class FurnitureStyleMixin:
             if x.get("cab") and not x.get("island") and not x.get("hung") and (x.get("base_m") or 0) < .2 \
                     and polygon_inside(foot(x), poly, tol=.1):
                 runs.setdefault(round((x.get("yaw_rad") or 0) % (2 * math.pi), 1), []).append(x)
+        if not runs:  # 맞춤장이 없으면 스캔한 주방 장·설비 줄
+            hidden = set(scene["scene_state"].get("hidden_objects") or [])
+            for o in room.objects:
+                if o.category.lower() in KITCHEN_FIXED and o.object_id not in hidden:
+                    x = object_placement(o)
+                    x["yaw_rad"] = self._fs_facing(room, x["center_xz"], x["yaw_rad"], x["size_m"][2])
+                    if polygon_inside(foot(x), poly, tol=.1):
+                        runs.setdefault(round(x["yaw_rad"] % (2 * math.pi), 1), []).append(x)
         if runs:
             row = max(runs.values(), key=lambda xs: sum(x["size_m"][0] for x in xs))
             yaw = row[0].get("yaw_rad") or 0.0
