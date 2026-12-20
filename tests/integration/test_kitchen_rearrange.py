@@ -71,6 +71,57 @@ def _pose(service, pid, oid):
     return [round(o.position[0], 3), round(o.position[2], 3)], round(o.yaw_rad, 4)
 
 
+def test_appliance_choice_preserves_the_existing_unit_when_all_products_fit(home):
+    client, service, pid, zid = home
+    fridge = _fridge(service, pid)
+    result = _plans(client, pid, zid, [DW, COOK], [(fridge, "move")], offer_appliance_replacement=True)
+    assert result["candidates"]
+    assert result.get("appliance_choice") is None
+    preview = _preview(client, pid, result["candidates"][0])
+    assert preview["ok"]
+    assert any(p["placement_id"] == fridge["placement_id"] and p["sku"] == FRIDGE
+               for p in preview["scene_state"]["placements"])
+
+
+def test_appliance_choice_previews_both_paths_and_only_replaces_on_apply(tmp_path):
+    zone = [[.4, 0], [4.05, 0], [4.05, 3.0], [.4, 3.0]]
+    try:
+        client, service, pid, zid = _home(tmp_path, [], zone)
+        fridge = _fridge(service, pid, (1.0, 1.6))
+        before = copy.deepcopy(service.get_project(pid)["scene_state"])
+        result = _plans(client, pid, zid, [DW, COOK], [(fridge, "move")], offer_appliance_replacement=True,
+                        island_shapes=[], island_functions=[])
+        assert not result["candidates"], result["note"]
+        choice = result.get("appliance_choice")
+        assert choice, (result["excluded"], result["appliance_problems"])
+        assert choice["existing"]["id"] == fridge["placement_id"]
+        assert choice["reason"]
+        keep = choice["keep"]
+        assert len(keep["unplaced"]) == 1 and keep["unplaced"][0]["sku"] in {DW, COOK}
+        kept = _preview(client, pid, keep["candidate"])
+        assert kept["ok"], kept
+        assert any(p["placement_id"] == fridge["placement_id"] for p in kept["scene_state"]["placements"])
+        refused = client.post(f"/api/projects/{pid}/assembly/candidates/apply",
+                              json={"spec": keep["candidate"]["spec"], "apps": keep["candidate"]["apps"]}).json()
+        assert not refused["ok"] and refused["issues"][0]["code"] == "partial_plan"
+        replacement = choice["replacement"]
+        alternative = replacement["candidate"]
+        assert service._modeled_installation(service.catalog.get(replacement["sku"]))
+        preview = _preview(client, pid, alternative)
+        assert preview["ok"], preview
+        planned = {p["sku"] for p in preview["scene_state"]["placements"] if not p.get("cab")}
+        assert {DW, COOK, replacement["sku"]} <= planned and FRIDGE not in planned
+        assert service.get_project(pid)["scene_state"] == before
+        apply = client.post(f"/api/projects/{pid}/assembly/candidates/apply",
+                            json={"spec": alternative["spec"], "apps": alternative["apps"]}).json()
+        assert apply["assembly_result"]["ok"], apply
+        assert client.post(f"/api/projects/{pid}/assembly/undo").status_code == 200
+        restored = service.get_project(pid)["scene_state"]["placements"]
+        assert [(p["placement_id"], p["sku"]) for p in restored] == [(fridge["placement_id"], FRIDGE)]
+    finally:
+        main.app.dependency_overrides.clear()
+
+
 def test_table_moves_and_existing_fridge_keeps_identity_with_new_built_ins(home):
     client, service, pid, zid = home
     fridge = _fridge(service, pid)

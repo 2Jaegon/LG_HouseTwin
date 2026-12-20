@@ -745,6 +745,10 @@ class PlanMixin:
         from .kitchen_area import wall_spans
 
         q = copy.deepcopy(project)
+        if template.get("replace_appliance"):
+            from .kitchen_appliance_choice import prepare_replacement
+            if not prepare_replacement(self, q, template):
+                return
         if (not template.get("furniture_review")
                 and not self._clear_planned_zone(q, template["zone_id"], keep_apps=template.get("reuse_ids") is not None)):
             return
@@ -959,7 +963,8 @@ class PlanMixin:
                        reference_id=None,reference_analysis=None,island_shapes=None,dining_mode=None,dining_seats=None,
                        display_tall=None,hood_style=None,reuse_ids=None,construction=None,priority=None,
                        kitchen_confirmation=None,dining_required=None,photo_mode=None,preserve_finishes=None,
-                       area_finishes=None,design_profile_id=None,furniture_review=False,keep_objects=None) -> dict:
+                       area_finishes=None,design_profile_id=None,furniture_review=False,keep_objects=None,
+                       offer_appliance_replacement=False) -> dict:
         """walls_pick: 주방 전체에서 쓸 벽 (없으면 자동). clear: 숨기고 계산할 스캔 가구 (service_area).
         reuse_ids: 장에 넣어도 되는 이미 놓은 가전 (하우니와 설계하기의 '설계 안에서 이동 허용'). None이면 같은 모델을 자동으로 다시 쓴다.
         construction: 공사 범위 keep|furniture|utilities. 설비를 그대로 쓰면 공사가 필요한 안은 work_plans로 빼고, keep이면 기존 장을 바꾸는 안도 앞에 두지 않는다.
@@ -1381,6 +1386,14 @@ class PlanMixin:
                           if o.get("confirmed_zone_id") == selected["zone_id"] and o.get("keep") and not o.get("place")}
             for candidate in chosen + part + work + cleared + dining_alternatives:
                 candidate["site_checks"] = [f"등록한 기존 {label}의 현재 위치 실측 필요" for label in sorted(registered)]
+        appliance_choice = None
+        if offer_appliance_replacement and furniture_review and appliance_first and check is not None and not chosen and not cleared:
+            from .kitchen_appliance_choice import compare_existing
+            reasons = list(dict.fromkeys([v for v in why.values() if v] + [p["reason"] for p in appliance_problems]))
+            appliance_choice, extra_attempts = compare_existing(
+                self, room, p0, selected, template, walls, skus, existing, wall_id,
+                kitchen_confirmation, construction, reasons, reviewed_furniture, held_existing)
+            attempts += extra_attempts
         blocks = {}
         for c in cleared:
             for x in c["clears"]:
@@ -1395,6 +1408,7 @@ class PlanMixin:
                 **({"furniture_search_limited": furniture_limited, "furniture_items": reviewed_furniture,
                     "held_existing": held_existing} if furniture_review else {}),
                 "appliance_search_limited": appliance_limited,
+                **({"appliance_choice": appliance_choice} if appliance_choice else {}),
                 "appliance_problems": appliance_problems[:12] if not chosen else [],
                 "dining_alternatives": [{**self._plan_out(c), "can_apply": False} for c in dining_alternatives],
                 "adjustments": adjustments,
@@ -1500,6 +1514,9 @@ class PlanMixin:
         moved = [{**row, "id": row["object_id"], "kind": "furniture"} for row in changes.get("moves", [])]
         changed = {p["id"] for p in moved} | {p["object_id"] for p in changes.get("hide", [])}
         changed.update(candidate["spec"].get("clear_objects") or ())
+        replacement = candidate["spec"].get("replace_appliance")
+        if replacement:
+            changed.add(replacement["id"])
         kept = [{**p, "kind": "furniture"} for p in furniture if p["id"] not in changed]
         added = []
         for p in candidate.pop("_review_placed", []):
