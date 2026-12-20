@@ -33,6 +33,23 @@ test('shows each sampled color at its position on the uploaded photo', () => {
   assert.match(photoPinsHtml(image, pins, { compact: true }), /<details class="bot-photo-pins"><summary>사진 색 보기/);
   assert.equal(photoPinsHtml('about:blank', pins), '');
 });
+
+test('a returned photo layout closes the previous budget prompt as soon as its card appears', async () => {
+  const image = 'data:image/webp;base64,YQ==';
+  const reply = { dataset: {} };
+  const design = { plans: [{ plan_id: 'photo-plan' }] };
+  const events = [];
+  const env = {
+    pid: 'p', runEd: null, photoEpoch: 1, waitingPhoto: null, botLog: {}, botForm: { dataset: {} },
+    bot: { classList: { add(){}, remove(){} } }, say: () => reply, esc: String, DOTS: '…',
+    kit: { active: () => false }, post: async () => ({ type: 'design', design }),
+    design: { show: (_, d) => events.push(d.design.plans[0].plan_id) },
+    syncHauniPrompt: () => events.push(reply.dataset.photoDesignResult),
+  };
+  await actual('remodel', 'ask', env)('', image);
+  assert.deepEqual(events, ['photo-plan', '1']);
+});
+
 const response = {
   type: 'design_photo', status: 'ready', zone_id:'k', zone_name:'주방', mode:'finish', preview:'finishes',
   message: '냉장고·기존 가구 유지 / 식기세척기 제외 / 사진의 색·마감 반영',

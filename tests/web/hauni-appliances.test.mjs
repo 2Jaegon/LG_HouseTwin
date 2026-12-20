@@ -71,6 +71,18 @@ test('추천 열기는 같은 초안을 유지하고 왼쪽 상품 영역을 한
  const open=actualOpen({st:{flow:f,writing:false},closed:false,locationReady:()=>true,chooseApplianceMode:draft.chooseApplianceMode,touch:draft.touch,flowOff(){},render(){renders++;},mount:{querySelector:()=>({scrollIntoView(){scrolls++;}})}});
  assert.equal(open('recommend'),true);assert.equal(scrolls,1);assert.equal(renders,1);assert.equal(f.pickMode,'recommend');assert.equal(f.no_appliances,false);assert.deepEqual(f.skus,['R']);assert.deepEqual(f.existing,{old:{sku:'OLD',mode:'keep'}});
 });
+
+test('추천 열기는 미완료 예산 설문을 거치지 않고 가전 카드로 간다',()=>{
+ const f=fresh();Object.assign(f,{guide_survey:true,pickMode:'recommend',needs:{wanted:['dishwasher']},recommendations:[{sku:'D',category:'dishwasher'}]});
+ const helpers={...h,peopleCount:()=>6};
+ assert.doesNotMatch(draft.designAppsHtml(f,helpers),/data-hd-product="D"/);
+ const state={flow:f,folded:true};
+ const open=actualOpen({st:state,closed:false,locationReady:()=>true,chooseApplianceMode:draft.chooseApplianceMode,touch:draft.touch,flowOff(){},render(){},mount:{querySelector:()=>null}});
+ assert.equal(open('recommend'),true);
+ assert.equal(state.folded,false);
+ assert.equal(state.hdTab,'apps');
+ assert.match(draft.designAppsHtml(f,helpers),/data-hd-product="D"/);
+});
 test('좁은 화면의 추천 열기와 채팅 복귀는 기존 보기 전환을 공유한다',()=>{
  const views=[];const show=actual('remodel','showHauniAppliances',{runEd:{openAppliances:mode=>mode==='recommend'},setHauniView:view=>views.push(view)});
  assert.equal(show('recommend'),true);assert.deepEqual(views,['mine']);assert.equal(show('manual'),false);assert.deepEqual(views,['mine']);

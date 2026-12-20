@@ -322,7 +322,8 @@ class ComboMixin:
         try:
             got = self.assembly_recommendations(pid, scope=design.get("scope") or "kitchen", zone_id=zone_id, needs=needs,
                 comparison_people_count=out.get("candidate_people_count") if transient else None,
-                prefer_install_docs=bool(design.get("guided_kitchen") and design.get("guide_survey")))
+                prefer_install_docs=bool(design.get("guided_kitchen") and design.get("guide_survey")),
+                modeled_only=bool(design.get("guided_kitchen")) and not transient)
         except Exception:  # noqa: BLE001 - preserve draft and expose a retry, never pretend it is an empty result
             out["catalog_error"] = {"reason":"request_failed", "message":"추천 목록을 불러오지 못했어요. 다시 시도해 주세요."}
             out["message"] = out["catalog_error"]["message"]

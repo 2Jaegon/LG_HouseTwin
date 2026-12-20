@@ -196,6 +196,10 @@ def read_design_turn(text: str, draft: dict | None = None, reader=None, *, produ
                       said.get("budget_krw") or said.get("caps") or said.get("clear_budget"))
     step = guided_question(d)
     text_value = text or ""
+    if step == "budget" and not said.get("budget_krw"):
+        amount = re.fullmatch(r"\s*(?:[1-9]\d{0,10}|[1-9]\d{0,2}(?:,\d{3}){1,3})\s*", text_value)
+        if amount and (won := int(amount[0].replace(",", ""))) <= 1_000_000_000:
+            said.update(budget_krw=won, budget_scope="total")
     if d.get("guide_survey") and said.get("budget_krw") and not said.get("budget_scope"):
         said["budget_scope"] = "total"
     wants_cutout = re.search(r"기존\s*상판|타공", text_value) and "cooktop" in categories_named(text_value)
@@ -230,7 +234,7 @@ def read_design_turn(text: str, draft: dict | None = None, reader=None, *, produ
                     patch["guide_fit_done"] = True
                 elif new_fit and new_fit != d.get("guide_fit"):
                     patch["guide_fit_done"] = False
-            if unknown and step == "budget":
+            if step == "budget" and (unknown or said.get("budget_krw") or said.get("caps") or said.get("unit_caps")):
                 patch["guide_budget_done"] = True
             if d.get("area_first") and d.get("zone_purpose") == "kitchen" and SPECIFIC_WALL.search(text_value):
                 patch["needs_wall"] = True

@@ -862,6 +862,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     const changed=selectDesignZone(next,zone);
     if(!changed&&!pickingDesignZone())return false;
     if(changed){flowOff();st.flow=next;ctx.markWall?.(null);}
+    if(changed)next.appliancePickerOpen=false;
     if(fs.hauni){
       st.hdZone=zone.zone_id;
       st.hdTab=zone.purpose==='kitchen'?'apps':'wish';
@@ -880,12 +881,13 @@ export function openRunEditor(mount, ctx, start = {}) {
     };
     if(globalThis.requestAnimationFrame)requestAnimationFrame(focus);else focus();
   };
-  const openAppliances = (mode='recommend', category=null) => {
+  const openAppliances = (mode='recommend', category=null, { continueSurvey = false } = {}) => {
     const fs=st.flow;
     if(!fs?.hauni||closed||st.writing||!locationReady(fs)||!['recommend','manual'].includes(mode))return false;
     if(fs.guideOwnedBusy)return false;
+    fs.appliancePickerOpen=!continueSurvey;
     flowOff();if(mode==='manual'){fs.catalogComparison=null;fs.guide_survey=false;}
-    chooseApplianceMode(fs,mode);fs.detail=null;st.hdTab='apps';touch(fs,'pickMode');touch(fs,'no_appliances');
+    chooseApplianceMode(fs,mode);fs.detail=null;st.folded=false;st.hdZone=fs.zone?.zone_id || null;st.hdTab='apps';touch(fs,'pickMode');touch(fs,'no_appliances');
     fs.recommendationFocus = category;
     if (category) {
       fs.catalogComparison = null;
@@ -898,18 +900,39 @@ export function openRunEditor(mount, ctx, start = {}) {
     if(mode==='recommend'&&fs.recommendationError)fs.recommendation_key=null;
     render();focusAppliances();return true;
   };
-  const prepareAppliances = mode => {
+  const prepareAppliances = async mode => {
     const fs=st.flow;
     if(!guidedKitchen(fs||{})||closed||st.writing||fs.busy||fs.guideOwnedBusy)return false;
     if(!['keep','buy','recommend','manual','none','reset'].includes(mode))return false;
     if(mode==='buy'&&fs.pickMode==='keep'&&!hasKeptAppliances(fs,flowH.registeredOwned()))return false;
+    if (mode==='buy' && !fs.pickMode) {
+      flowOff();
+      st.writing=true;
+      render();
+      try {
+        const result=await ctx.api(`/api/projects/${ctx.pid}/objects/scanned-appliances/clear`,{method:'POST'});
+        if (result.scene_state && (result.removed || result.version!==ctx.version?.())) ctx.saved(result);
+        if (result.removed) {
+          ctx.applied?.();
+          ctx.toast(`스캔 가전 ${result.removed}개를 치웠어요. 되돌릴 수 있어요.`);
+        }
+      } catch (error) {
+        ctx.toast(error.message || '스캔 가전을 치우지 못했어요. 다시 시도해 주세요.',true);
+        return false;
+      } finally {
+        st.writing=false;
+        if(!closed)render();
+      }
+      if(closed||st.flow!==fs)return false;
+    }
     flowOff();
     invalidateFlow(fs);
+    fs.appliancePickerOpen=false;
     fs.guide_survey=mode==='recommend';
     fs.asked=null;
     if(mode==='recommend'||mode==='manual'){
       if(mode==='manual'&&(!fs.pickMode||fs.pickMode==='buy'))fs.cat='';
-      const opened=openAppliances(mode);
+      const opened=openAppliances(mode,null,{continueSurvey:mode==='recommend'});
       if(opened&&mode==='recommend'&&surveyStep(designSummary(fs,[],flowH.peopleCount())))ctx.showDesignChat?.();
       else if(opened)ctx.showDesignPanel?.();
       return opened;
@@ -2092,7 +2115,7 @@ export function openRunEditor(mount, ctx, start = {}) {
   };
   // 닫기 X (판 머리·하우니 대화창 X·Esc 공통): 저장 안 한 변경이 있으면 먼저 묻는다
   const askClose = () => {
-    if (closed) return;
+    if (closed || st.writing) return;
     if (onlyProposal() || !(st.dirty || st.pending)) return close();
     if (st.pending && !st.dirty) { dropPending(false); return close(); }
     st.folded = false; st.leaving = true; render();
