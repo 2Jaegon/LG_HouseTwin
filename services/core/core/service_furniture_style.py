@@ -1,0 +1,717 @@
+"""하우니 스타일·사진 → 상세 가구 조합·교체 (docs/hauni-furniture-style/PLAN.md).
+
+말로 꾸미기와 하우니와 설계하기가 같은 길을 쓴다: assist → _furniture_turn → 제안(ops) → 미리 보기 / 적용.
+- 후보는 사용자가 만든 상세 가구(furniture2 특징표)뿐이다. 예전 늘이는 가구, LG 가전은 더하지도 바꾸지도 않는다.
+- 선택한 영역 안의 움직일 수 있는 가구만 바꾼다. 고정한 것, '그대로'라고 한 것, 상세 모델이 없는 종류는 까닭과 함께 둔다.
+- 후보 순서: ① 영역 안·벽·겹침 판정(_judge) ② 문·서랍·앉는 앞 공간과 통로 ③ 사진·요청과 비슷한 정도. 모델을 줄이지 않는다.
+- 미리 보기는 저장하지 않는다. 적용은 최신 장면으로 다시 확인한 뒤 한 번에 저장하고 되돌리기 한 번(asm_history)으로 돌아간다.
+"""
+from __future__ import annotations
+
+import copy
+import json
+import math
+import re
+from functools import lru_cache
+
+from recommender import furniture_style as fs
+from recommender.furniture_request import read as read_ask
+from recommender.pose import Pose, can_sit, inside_room, overlaps, rect
+from recommender.styles import STYLES
+
+from .accounts import Conflict
+from .decor import DECOR, PREFIX, decor_product, is_flat
+from .furniture2 import CATALOG as F2_CATALOG
+from .kitchen_area import foot, in_poly, polygon_inside, room_outlines
+from .service_area_design import object_placement
+from .service_furniture_review import review_items
+
+# 바꾸고 더하는 차례: 기준 가구(소파·식탁·아일랜드)를 먼저 놓아야 테이블·의자 자리를 정한다
+ORDER = ("sofa", "dining_table", "island", "coffee_table", "armchair", "chair", "tv_console", "storage")
+ANCHORS = {"sofa", "dining_table", "island"}
+CATEGORY_KO = fs.CATEGORY_KO
+SCAN_TO = {"sofa": "sofa", "chair": "chair", "seat": "armchair", "storage": "storage", "shelf": "storage",
+           "bookcase": "storage", "dresser": "storage", "cabinet": "storage", "tvstand": "tv_console"}
+OLD_TO = {"sofa": "sofa", "coffee": "coffee_table", "table": "dining_table", "chair": "chair", "tvstand": "tv_console",
+          "storage": "storage", "shelf": "storage", "dresser": "storage", "islandtable": "dining_table"}
+NO_MODEL = {"bed": "침대", "desk": "책상", "wardrobe": "장롱", "tallcab": "키큰장"}
+DEFAULT_ADDS = {"living": ("sofa", "coffee_table", "armchair"), "dining": ("dining_table", "chair")}
+LOW_STORAGE_M = .75     # 이보다 낮고 넓은 스캔 수납장은 거실장(TV장)으로 본다
+COFFEE_MAX_H_M = .55    # 스캔 테이블: 이보다 낮으면 소파 테이블, 높으면 식탁
+USE_FRONT_M = {"sofa": .6, "armchair": .45, "dining_table": .6, "island": .9, "tv_console": .3, "storage": .3}
+DOOR_FRONT_M = .6       # 문·서랍이 있는 장 앞 (카탈로그 clearanceGuideMm.front가 더 크면 그 값)
+TABLE_GAP_M = (.40, .45, .35, .50)  # 소파 앞 낮은 테이블과 소파 사이
+SIDE_GAP_M = .30        # 암체어와 테이블 사이
+SHIFTS_M = (0, .1, -.1, .2, -.2, .3, -.3, .45, -.45, .6, -.6)  # 기존 자리에서 벽을 따라 비켜 보기
+PASSAGE_M = (.9, 1.0, 1.1, 1.2)  # 아일랜드와 장 줄 사이 통로
+PARTNERS = {"sofa": {"coffee_table", "armchair"}, "armchair": {"coffee_table", "sofa"}, "dining_table": {"chair"}}
+ALL_WORDS = re.compile(r"가구\s*(까지|도|를\s*(다|전부|모두)|전부|모두|다\s)")
+TRIES = 6               # 분류마다 볼 후보 모양 수
+
+
+@lru_cache(maxsize=1)
+def _front_guides() -> dict[str, float]:
+    """카탈로그 clearanceGuideMm.front (m). 문 열림 앞 공간."""
+    try:
+        assets = json.loads(F2_CATALOG.read_text(encoding="utf-8")).get("assets") or []
+    except (OSError, ValueError):
+        return {}
+    return {f"{PREFIX}{a['id']}": float((a.get("clearanceGuideMm") or {}).get("front") or 0) / 1000 for a in assets}
+
+
+def _front(yaw: float) -> tuple[float, float]:
+    return math.cos(yaw), math.sin(yaw)
+
+
+def _side(yaw: float) -> tuple[float, float]:
+    return math.sin(yaw), -math.cos(yaw)
+
+
+def _strip(c, yaw, w, d, depth, back=False):
+    """본체 앞(뒤) depth m 띠."""
+    nx, nz = _front(yaw)
+    k = -1 if back else 1
+    m = d / 2 + depth / 2
+    return rect((c[0] + k * nx * m, c[1] + k * nz * m), yaw - math.pi / 2, w, depth)
+
+
+class FurnitureStyleMixin:
+    # ---- 대화에서 들어오는 길 ----
+    def _furniture_turn(self, pid: str, prompt: str, photo: tuple | None, design: dict | None) -> dict | None:
+        """가구를 고르거나 바꾸는 말이면 제안을, 아니면 None (예전 길). 색·마감만은 늘 예전 길."""
+        if "#" in (prompt or ""):
+            return None  # '#번호'로 콕 집은 대상은 _target_turn
+        ask = read_ask(prompt)
+        if ask["scope"] == "finish":
+            return None
+        d = design or {}
+        zone = self._fs_zone(pid, d.get("zone_id"))
+        kitchen = (zone or {}).get("purpose") == "kitchen" or (zone is None and d.get("scope") == "kitchen")
+        styled = bool(ask["style"]["words"])
+        whole = ask["furniture"] and not ask["only"] and ALL_WORDS.search(prompt or "") is not None
+        if photo is not None:
+            if not d.get("area_first"):
+                return None
+            if not (ask["furniture"] or (ask["decorate"] and not kitchen)):
+                if ask["scope"] is None and zone is not None and not kitchen:
+                    return self._fs_needs_scope(zone)
+                return None
+        elif design is None:
+            if not (ask["only"] or (ask["furniture"] and styled)):
+                return None
+        else:
+            if kitchen and not ask["furniture"]:
+                return None  # 주방 스타일 말은 주방 마감·설계 흐름 (service_design)
+            if not (ask["only"] or whole or (styled and (ask["decorate"] or ask["furniture"]))):
+                return None  # '가구만 바꾸고 싶어' 같은 설계 초안 대답은 초안으로
+        if zone is None:
+            return {"type": "furniture_style", "status": "needs_zone",
+                    "message": "3D 화면에서 꾸밀 영역을 눌러 주세요. 고르면 이어서 만들게요."}
+        seen, note = None, ""
+        if photo is not None:
+            seen = self._read_furniture_photo(photo, prompt)
+            if seen is None:
+                if not styled:
+                    return {"type": "furniture_style", "status": "unreadable", "zone_id": zone["zone_id"],
+                            "message": "사진을 읽지 못했어요. 잠시 뒤 다시 보내거나 원하는 스타일을 말로 적어 주세요."}
+                note = "사진을 읽지 못해 말씀하신 스타일로 골랐어요. "
+        out = self.furniture_style_plan(pid, zone["zone_id"], ask, seen)
+        out["message"] = note + out["message"]
+        return {"type": "furniture_style", "status": "ready" if out["proposals"] else "none", **out}
+
+    def _fs_zone(self, pid: str, zid: str | None) -> dict | None:
+        if not zid:
+            return None
+        from .service import NotFound
+        try:
+            return self.get_zone(pid, zid)
+        except NotFound:
+            return None
+
+    @staticmethod
+    def _fs_needs_scope(zone: dict) -> dict:
+        return {"type": "furniture_style", "status": "needs_scope", "zone_id": zone["zone_id"],
+                "message": "사진에서 색만 가져올까요, 가구까지 바꿀까요?",
+                "choices": [{"label": "색만 바꾸기", "say": "사진처럼 색만 바꿔줘"},
+                            {"label": "가구까지 바꾸기", "say": "사진처럼 가구까지 바꿔줘"}]}
+
+    def _read_furniture_photo(self, photo: tuple, prompt: str | None) -> dict | None:
+        import base64
+        from . import ai_furniture
+        mime, b64 = photo
+        try:
+            return ai_furniture.validate(ai_furniture.observe(base64.b64decode(b64), mime, request=prompt))
+        except (ai_furniture.FurnitureAIUnavailable, ai_furniture.FurnitureAIFailed, ValueError):
+            return None
+
+    # ---- 제안 만들기 ----
+    def furniture_style_plan(self, pid: str, zone_id: str, ask: dict, seen: dict | None = None) -> dict:
+        room, p, zone = self.get_room(pid), self.get_project(pid), self.get_zone(pid, zone_id)
+        poly, purpose = zone["polygon_m"], zone.get("purpose")
+        traits = fs.load()
+        targets, kept = self._fs_targets(room, p, poly)
+        slots, skipped = self._fs_slots(room, p, poly, targets, purpose, ask, seen)
+        kept += skipped
+        proposals, keys, not_changed = [], set(), None
+        for look in self._fs_looks(ask, seen):
+            prop = self._fs_compose(room, p, poly, slots, targets, look, seen, traits, ask)
+            changed = {o.get("object_id") or o.get("placement_id") for o in prop["ops"] if o["op"] in ("hide", "remove")}
+            not_changed = prop["kept"] if not_changed is None else [k for k in not_changed if k["id"] not in changed]
+            if prop["ops"] and prop["key"] not in keys:
+                keys.add(prop["key"])
+                proposals.append(prop)
+        seen_ids = {k["id"] for k in kept}
+        kept += [k for k in (not_changed or []) if k["id"] not in seen_ids and all(
+            k["id"] not in {o.get("object_id") or o.get("placement_id") for o in pr["ops"]} for pr in proposals)]
+        for pr in proposals:
+            pr.pop("key", None)
+        return {"zone_id": zone_id, "proposals": proposals, "kept": kept, "seen": self._fs_seen_text(seen),
+                "message": self._fs_message(ask, seen, proposals, kept),
+                "unknowns": list((seen or {}).get("unknowns") or [])}
+
+    def _fs_targets(self, room, p: dict, poly) -> tuple[list[dict], list[dict]]:
+        """영역 안 가구: 바꿀 수 있는 것(targets)과 고정이라 두는 것(kept)."""
+        ss = p["scene_state"]
+        movable = review_items(self, room, p, poly)
+        targets = []
+        for i, it in movable.items():
+            src = it["source"]
+            if it["placement"]:
+                cat, variant = self._fs_placement_cat(src), fs.variant_of(fs.load(), src.get("sku"))
+                c, size, yaw = src["center_xz"], src["size_m"], src.get("yaw_rad") or 0.0
+                raw = {"center_xz": list(c), "yaw_rad": yaw}
+            else:
+                cat, variant = self._fs_scan_cat(src), None
+                q = object_placement(src)
+                c, size, yaw = q["center_xz"], q["size_m"], q["yaw_rad"]
+                raw = {"center_xz": [round(c[0], 4), round(c[1], 4)], "yaw_rad": round(yaw, 6)}
+                yaw = self._fs_facing(room, c, yaw, size[2])
+            targets.append({"id": i, "placement": it["placement"], "category": cat, "label": CATEGORY_KO.get(cat) or it["label"],
+                            "variant": variant, "center_xz": list(c), "yaw_rad": yaw, "size_m": list(size), "expect": raw,
+                            "no_model": self._fs_no_model(src, it["placement"])})
+        locked = set(ss.get("locked") or ())
+        for entry in (ss.get("home") or {}).get("owned") or []:
+            if entry.get("keep") or entry.get("locked"):
+                locked.update(entry[k] for k in ("object_id", "placement_id") if entry.get(k))
+        kept = []
+        for o in room.objects:
+            if o.object_id in locked and o.object_id not in movable and self._fs_scan_cat(o) \
+                    and polygon_inside(foot(object_placement(o)), poly, tol=.02):
+                kept.append({"id": o.object_id, "label": self._thing(room, p, o.object_id)["label"], "reason": "고정해 둔 가구라 그대로 둬요"})
+        for x in ss["placements"]:
+            if x["placement_id"] in locked and self._fs_placement_cat(x) and x.get("size_m") \
+                    and polygon_inside(foot(x), poly, tol=.02):
+                kept.append({"id": x["placement_id"], "label": DECOR.get((x.get("sku") or "").removeprefix(PREFIX), {}).get("label", "가구"),
+                             "reason": "고정해 둔 가구라 그대로 둬요"})
+        return targets, kept
+
+    @staticmethod
+    def _fs_scan_cat(o) -> str | None:
+        c = o.category.lower()
+        if c == "table":
+            return "coffee_table" if o.bbox_m.h < COFFEE_MAX_H_M else "dining_table"
+        if c == "storage" and o.bbox_m.h <= LOW_STORAGE_M and o.bbox_m.w >= 1.0:
+            return "tv_console"
+        return SCAN_TO.get(c)
+
+    @staticmethod
+    def _fs_placement_cat(x: dict) -> str | None:
+        sku = x.get("sku") or ""
+        if not sku.startswith(PREFIX):
+            return None
+        kind = sku.removeprefix(PREFIX)
+        d = DECOR.get(kind) or {}
+        return d.get("v2_category") if d.get("line") == "v2" else OLD_TO.get(kind)
+
+    @staticmethod
+    def _fs_no_model(src, placement: bool) -> str | None:
+        kind = (src.get("sku") or "").removeprefix(PREFIX) if placement else src.category.lower()
+        return NO_MODEL.get(kind)
+
+    @staticmethod
+    def _fs_facing(room, c, yaw: float, d: float) -> float:
+        """스캔 가구 앞쪽: 등이 가까운 벽을 향하게 (스캔 방향이 뒤집혀 있으면 돌린다)."""
+        from recommender import geometry as g
+        nx, nz = _front(yaw)
+        segs = [(tuple(w.start), tuple(w.end)) for w in room.walls]
+        if not segs:
+            return yaw
+        near = lambda q: min(g.point_segment_distance(q, a, b) for a, b in segs)  # noqa: E731
+        back, front = near((c[0] - nx * d / 2, c[1] - nz * d / 2)), near((c[0] + nx * d / 2, c[1] + nz * d / 2))
+        return yaw + math.pi if front + .05 < back else yaw
+
+    def _fs_slots(self, room, p, poly, targets, purpose, ask, seen) -> tuple[list[dict], list[dict]]:
+        """바꿀 자리(replace)와 더할 자리(add). 더하는 것은 사진에 보인 것, 사진이 없으면 그 공간의 기본 몇 가지."""
+        slots, kept = [], []
+        seen_kinds = [o["kind"] for o in (seen or {}).get("objects") or [] if o["kind"] in ORDER]
+        keep, only = set(ask["keep"]), set(ask["only"])
+        if "table" in keep:
+            keep |= {"coffee_table", "dining_table"}
+        if "table" in only:
+            only |= {"coffee_table"} if purpose == "living" else {"dining_table"}
+        for t in targets:
+            cat = t["category"]
+            why = None
+            if t["no_model"]:
+                why = f"{t['no_model']}은 상세 모델이 없어 그대로 둬요"
+            elif cat is None:
+                why = "바꿀 상세 모델이 없는 종류라 그대로 둬요"
+            elif cat in keep:
+                why = "말씀대로 그대로 둬요"
+            elif only and cat not in only:
+                why = "말씀하신 가구만 바꿔요"
+            elif seen is not None and not only and cat not in seen_kinds:
+                why = "사진에 없는 가구라 그대로 둬요"
+            if why:
+                kept.append({"id": t["id"], "label": t["label"], "reason": why})
+            else:
+                slots.append({"mode": "replace", "cat": cat, "target": t})
+        if not only:
+            have = {t["category"] for t in targets}
+            wanted = seen_kinds if seen is not None else DEFAULT_ADDS.get(purpose, ())
+            if purpose == "kitchen" and any(x.get("island") and x.get("cab") and polygon_inside(foot(x), poly, tol=.05)
+                                            for x in p["scene_state"]["placements"]):
+                wanted = [c for c in wanted if c != "island"]  # 주방 설계에 아일랜드가 이미 있다
+            for cat in dict.fromkeys(wanted):
+                if cat not in have and cat not in keep:
+                    slots.append({"mode": "add", "cat": cat})
+        slots.sort(key=lambda s: ORDER.index(s["cat"]))
+        return slots, kept
+
+    @staticmethod
+    def _fs_looks(ask: dict, seen: dict | None) -> list[dict]:
+        """안마다 볼 스타일. 유럽풍처럼 넓은 말은 하위 스타일 하나씩, 한 스타일·사진은 1순위와 다른 안."""
+        st = ask["style"]
+        one = st["axes"][0] if st["words"] and not st["spread"] else None
+        if seen is not None:
+            return [{"style": one, "title": "사진 느낌", "alt": 0}, {"style": one, "title": "사진 느낌 · 다른 안", "alt": 1}]
+        if st["words"] and st["spread"]:
+            return [{"style": a, "title": STYLES[a]["label"], "alt": 0} for a in st["axes"]]
+        if one:
+            label = STYLES[one]["label"]
+            return [{"style": one, "title": label, "alt": 0}, {"style": one, "title": f"{label} · 다른 안", "alt": 1}]
+        return [{"style": None, "title": "비슷한 크기", "alt": 0}, {"style": None, "title": "다른 모양", "alt": 1}]
+
+    @staticmethod
+    def _fs_seen_for(seen: dict | None, cat: str) -> dict | None:
+        return next((o for o in (seen or {}).get("objects") or [] if o["kind"] == cat), None)
+
+    def _fs_compose(self, room, p, poly, slots, targets, look, seen, traits, ask) -> dict:
+        scene = copy.deepcopy(p)
+        ss = scene["scene_state"]
+        ss.setdefault("hidden_objects", [])
+        ops, lines, kept, left = [], [], [], []
+        anchors = {}  # 분류 → 지금 자리 (새 모델 또는 그대로 둔 기존 가구)
+        for t in targets:
+            if t["category"]:
+                anchors.setdefault(t["category"], t)
+        reserved: list[tuple[list, str]] = []
+        n = 0
+        for slot in slots:
+            cat, t = slot["cat"], slot.get("target")
+            w = fs.want(style=look["style"], seen=self._fs_seen_for(seen, cat))
+            ranked = fs.rank(traits, cat, w, exclude={t["variant"]} if t and t.get("variant") else ())
+            if t and not w["style"] and not w["photo"]:  # 단서가 없으면 기존 가구와 폭·깊이가 비슷한 모델부터
+                ranked.sort(key=lambda r_: min(abs(s_["size_m"][0] - t["size_m"][0]) + abs(s_["size_m"][2] - t["size_m"][2])
+                                               for s_ in fs.sizes(traits, r_["variant"])))
+            if look["alt"] and len(ranked) > 1 and (cat in ANCHORS or (cat == "coffee_table" and seen is None)):
+                fam = lambda v: re.sub(r"_(left|right)$", "", v)  # noqa: E731  좌·우만 다른 것은 같은 모양
+                k = next((i for i, r_ in enumerate(ranked) if fam(r_["variant"]) != fam(ranked[0]["variant"])), 1)
+                ranked = ranked[k:] + ranked[:k]
+            if not ranked:
+                if t:
+                    kept.append({"id": t["id"], "label": t["label"], "reason": "비슷한 상세 모델이 없어 그대로 둬요"})
+                else:
+                    left.append(f"{CATEGORY_KO[cat]}: 비슷한 상세 모델이 없어요")
+                continue
+            removed = self._fs_take_out(ss, t) if t else None
+            got = self._fs_find(room, scene, poly, slot, ranked, traits, anchors, reserved, ask)
+            if got is None:
+                if t:
+                    self._fs_put_back(ss, t, removed)
+                    kept.append({"id": t["id"], "label": t["label"], "reason": "새 모델이 이 자리에 들어가지 않아 그대로 둬요"})
+                else:
+                    left.append(f"{CATEGORY_KO[cat]}: 영역 안에 놓을 자리가 없어 넣지 않았어요")
+                continue
+            for r, size, c, yaw, res in got:
+                n += 1
+                x = self._fs_new(f"fs-{n}", size, c, yaw, res)
+                ss["placements"].append(x)
+                reserved += [(s, cat) for s in self._fs_strips(cat, size, c, yaw)]
+                anchors[cat] = {"center_xz": x["center_xz"], "yaw_rad": yaw, "size_m": x["size_m"]}
+                ops.append({"op": "add", "category": cat, "sku": size["sku"], "variant": r["variant"], "label": r["label"],
+                            "size": size["size"], "glb": size["glb"], "center_xz": x["center_xz"], "yaw_rad": x["yaw_rad"],
+                            "size_m": x["size_m"], "verdict": x["verdict"], "why": r["reasons"], "replaces": t["id"] if t else None})
+            r = got[0][0]
+            if t:
+                ops.insert(len(ops) - len(got), {"op": "remove", "placement_id": t["id"], "expect": t["expect"]} if t["placement"]
+                           else {"op": "hide", "object_id": t["id"], "expect": t["expect"]})
+                moved = math.dist(got[0][2], self._fs_back_line(t, got[0][1]["size_m"][2])) > .05
+                lines.append(f"기존 {CATEGORY_KO[cat]} → {r['label']}" + (" (자리 조정)" if moved else ""))
+            else:
+                lines.append(self._fs_add_line(cat, r, len(got), anchors))
+        changed = {o.get("object_id") or o.get("placement_id") for o in ops}
+        for t in targets:
+            if t["id"] not in changed:
+                k = next((k for k in kept if k["id"] == t["id"]), None)
+                if k is None:
+                    kept.append({"id": t["id"], "label": t["label"], "reason": "그대로 둬요"})
+                lines.append(f"{t['label']} 유지")
+        key = json.dumps(sorted((o.get("sku") or o.get("object_id") or o.get("placement_id"), *[round(v, 2) for v in o.get("center_xz", [])])
+                                for o in ops), ensure_ascii=False)
+        return {"proposal_id": f"fs-{abs(hash(key)) % 10**8}", "title": look["title"], "style": look["style"],
+                "summary": " / ".join(lines), "ops": ops, "kept": kept, "left_out": left, "key": key}
+
+    @staticmethod
+    def _fs_take_out(ss: dict, t: dict) -> dict | None:
+        """판정을 보려고 기존 가구를 장면에서 뺀다. 놓은 가구면 뺀 항목을 돌려준다 (못 바꾸면 되살린다)."""
+        if not t["placement"]:
+            ss["hidden_objects"].append(t["id"])
+            return None
+        out = next(x for x in ss["placements"] if x["placement_id"] == t["id"])
+        ss["placements"] = [x for x in ss["placements"] if x["placement_id"] != t["id"]]
+        return out
+
+    @staticmethod
+    def _fs_put_back(ss: dict, t: dict, removed: dict | None) -> None:
+        if removed is not None:
+            ss["placements"].append(removed)
+        else:
+            ss["hidden_objects"].remove(t["id"])
+
+    @staticmethod
+    def _fs_back_line(t: dict, d: float) -> tuple[float, float]:
+        (cx, cz), yaw, d0 = t["center_xz"], t["yaw_rad"], t["size_m"][2]
+        nx, nz = _front(yaw)
+        return cx - nx * d0 / 2 + nx * d / 2, cz - nz * d0 / 2 + nz * d / 2
+
+    def _fs_find(self, room, scene, poly, slot, ranked, traits, anchors, reserved, ask):
+        """비슷한 순으로 모양·크기·자리를 보고 처음 맞는 것. 의자는 식탁 둘레 여러 개. 없으면 None."""
+        cat, t = slot["cat"], slot.get("target")
+        for r in ranked[:TRIES]:
+            for size in self._fs_size_order(traits, r["variant"], t):
+                if cat == "chair":
+                    seats = self._fs_chairs(room, scene, poly, size, anchors.get("dining_table"), reserved)
+                    if len(seats) >= 2:
+                        return [(r, size, c, yaw, res) for c, yaw, res in seats]
+                    continue
+                maybe = None  # 스캔 여유가 빠듯한(conditional) 자리는 맞는(fit) 자리가 없을 때만
+                for c, yaw in self._fs_poses(room, scene, poly, cat, t, size, anchors, ask):
+                    res = self._fs_fits(room, scene, poly, cat, size, c, yaw, reserved)
+                    if res is not None and res.verdict.value == "fit":
+                        return [(r, size, c, yaw, res)]
+                    if res is not None and maybe is None:
+                        maybe = [(r, size, c, yaw, res)]
+                if maybe:
+                    return maybe
+        return None
+
+    @staticmethod
+    def _fs_size_order(traits: dict, variant: str, t: dict | None) -> list[dict]:
+        sz = fs.sizes(traits, variant)
+        if t:  # 바꾸기: 기존 가구 폭에 가까운 크기부터
+            return sorted(sz, key=lambda s: abs(s["size_m"][0] - t["size_m"][0]))
+        mid = {"m": 0, "s": 1, "l": 2}
+        return sorted(sz, key=lambda s: mid.get(s.get("size"), 3))
+
+    def _fs_poses(self, room, scene, poly, cat, t, size, anchors, ask):
+        w, _h, d = size["size_m"]
+        margin = self.fit_cfg.margin_scanned_mm / 1000 + .005
+        if t:
+            bx, bz = self._fs_back_line(t, d)
+            ux, uz = _side(t["yaw_rad"])
+            nx, nz = _front(t["yaw_rad"])
+            for s in SHIFTS_M:
+                for push in (0.0, margin):
+                    yield (bx + ux * s + nx * push, bz + uz * s + nz * push), t["yaw_rad"]
+            if ask["rearrange"]:
+                yield from self._fs_wall_poses(room, scene, poly, w, d, self._fs_face_point(cat, anchors), margin)
+            return
+        if cat == "coffee_table" and anchors.get("sofa"):
+            a = anchors["sofa"]
+            nx, nz = _front(a["yaw_rad"])
+            for gap in TABLE_GAP_M:
+                m = a["size_m"][2] / 2 + gap + d / 2
+                yield (a["center_xz"][0] + nx * m, a["center_xz"][1] + nz * m), a["yaw_rad"]
+            return
+        if cat == "armchair" and (anchors.get("coffee_table") or anchors.get("sofa")):
+            a = anchors.get("coffee_table") or anchors["sofa"]
+            ux, uz = _side(a["yaw_rad"])
+            for k in (1, -1):
+                m = a["size_m"][0] / 2 + SIDE_GAP_M + d / 2
+                c = (a["center_xz"][0] + ux * k * m, a["center_xz"][1] + uz * k * m)
+                yield c, math.atan2(a["center_xz"][1] - c[1], a["center_xz"][0] - c[0])
+            return
+        if cat == "island":
+            yield from self._fs_island_poses(room, scene, poly, d)
+            return
+        if cat in ("dining_table", "coffee_table", "armchair"):
+            yield from self._fs_middle_poses(poly)
+            return
+        yield from self._fs_wall_poses(room, scene, poly, w, d, self._fs_face_point(cat, anchors), margin)
+
+    @staticmethod
+    def _fs_face_point(cat: str, anchors: dict):
+        """소파는 TV장(없으면 방 가운데)을, TV장은 소파를 보게."""
+        other = {"sofa": "tv_console", "tv_console": "sofa"}.get(cat)
+        a = anchors.get(other) if other else None
+        return tuple(a["center_xz"]) if a else None
+
+    @staticmethod
+    def _fs_wall_poses(room, scene, poly, w, d, face=None, margin=.035, step=.25):
+        gone = set(scene["scene_state"].get("hidden_walls") or [])
+        out = []
+        for wl in room.walls:
+            if wl.wall_id in gone:
+                continue
+            (ax, az), (bx, bz) = wl.start, wl.end
+            L = math.hypot(bx - ax, bz - az)
+            if L < w:
+                continue
+            ux, uz = (bx - ax) / L, (bz - az) / L
+            nx, nz = -uz, ux
+            mx, mz = (ax + bx) / 2, (az + bz) / 2
+            if not inside_room(room, (mx + nx * .3, mz + nz * .3)):
+                nx, nz = -nx, -nz
+            off = (wl.thickness_m or .1) / 2 + d / 2 + margin
+            yaw = math.atan2(nz, nx)
+            k = int((L - w) / step)
+            for i in range(k + 1):
+                t_ = w / 2 + i * step
+                c = (ax + ux * t_ + nx * off, az + uz * t_ + nz * off)
+                if not in_poly(c, poly):
+                    continue
+                look = 0.0
+                if face is not None:
+                    fx, fz = face[0] - c[0], face[1] - c[1]
+                    look = (fx * nx + fz * nz) / (math.hypot(fx, fz) or 1)
+                out.append((-look, -L, abs(t_ - L / 2), c, yaw))
+        for *_k, c, yaw in sorted(out, key=lambda q: q[:3]):
+            yield c, yaw
+
+    @staticmethod
+    def _fs_middle_poses(poly, step=.25):
+        xs, zs = [q[0] for q in poly], [q[1] for q in poly]
+        cx, cz = sum(xs) / len(xs), sum(zs) / len(zs)
+        long_x = (max(xs) - min(xs)) >= (max(zs) - min(zs))
+        yaws = (math.pi / 2, 0.0) if long_x else (0.0, math.pi / 2)  # 긴 쪽으로 폭을 둔다
+        cands = sorted(((cx + i * step, cz + j * step) for i in range(-10, 11) for j in range(-10, 11)),
+                       key=lambda q: (q[0] - cx) ** 2 + (q[1] - cz) ** 2)
+        for c in cands:
+            if in_poly(c, poly):
+                for yaw in yaws:
+                    yield c, yaw
+
+    def _fs_island_poses(self, room, scene, poly, d):
+        """주방 장 줄(하부장) 앞에 통로를 두고 나란히. 장 줄이 없으면 영역 가운데."""
+        runs: dict[float, list[dict]] = {}
+        for x in scene["scene_state"]["placements"]:
+            if x.get("cab") and not x.get("island") and not x.get("hung") and (x.get("base_m") or 0) < .2 \
+                    and polygon_inside(foot(x), poly, tol=.1):
+                runs.setdefault(round((x.get("yaw_rad") or 0) % (2 * math.pi), 1), []).append(x)
+        if runs:
+            row = max(runs.values(), key=lambda xs: sum(x["size_m"][0] for x in xs))
+            yaw = row[0].get("yaw_rad") or 0.0
+            nx, nz = _front(yaw)
+            ux, uz = _side(yaw)
+            ox, oz = row[0]["center_xz"]
+            front = max((x["center_xz"][0] - ox) * nx + (x["center_xz"][1] - oz) * nz + x["size_m"][2] / 2 for x in row)
+            along = sum((x["center_xz"][0] - ox) * ux + (x["center_xz"][1] - oz) * uz for x in row) / len(row)
+            for passage in PASSAGE_M:
+                m = front + passage + d / 2
+                yield (ox + ux * along + nx * m, oz + uz * along + nz * m), yaw + math.pi
+            return
+        yield from self._fs_middle_poses(poly)
+
+    def _fs_chairs(self, room, scene, poly, size, table, reserved) -> list:
+        """식탁 긴 쪽 둘레 의자 자리 (식탁을 보게). 들어가는 자리만, 둘 이상일 때만 쓴다."""
+        if not table:
+            return []
+        w, _h, d = size["size_m"]
+        tw, td = table["size_m"][0], table["size_m"][2]
+        nx, nz = _front(table["yaw_rad"])
+        ux, uz = _side(table["yaw_rad"])
+        offsets = (-tw / 4, tw / 4) if tw >= 1.4 else (0.0,)
+        out, tmp = [], copy.deepcopy(scene)
+        for k in (1, -1):
+            m = td / 2 + .05 + d / 2
+            for s in offsets:
+                c = (table["center_xz"][0] + nx * k * m + ux * s, table["center_xz"][1] + nz * k * m + uz * s)
+                yaw = math.atan2(table["center_xz"][1] - c[1], table["center_xz"][0] - c[0])
+                res = self._fs_fits(room, tmp, poly, "chair", size, c, yaw, reserved)
+                if res is not None:
+                    out.append((c, yaw, res))
+                    tmp["scene_state"]["placements"].append(self._fs_new("fs-chair", size, c, yaw, res))
+        return out
+
+    def _fs_strips(self, cat: str, size: dict, c, yaw: float) -> list[list]:
+        """쓰는 공간: 앉는 앞, 문·서랍 여는 앞, 아일랜드 양쪽 통로, 식탁 양쪽 의자 빼는 자리."""
+        w, _h, d = size["size_m"]
+        front = USE_FRONT_M.get(cat, 0.0)
+        if cat in ("storage", "tv_console", "island"):
+            forms = set((fs.load()["variants"].get(fs.variant_of(fs.load(), size["sku"]) or "") or {}).get("forms") or ())
+            if forms & {"doors", "drawers"}:
+                front = max(front, DOOR_FRONT_M, _front_guides().get(size["sku"], 0.0))
+        out = [_strip(c, yaw, w, d, front)] if front else []
+        if cat in ("island", "dining_table"):
+            out.append(_strip(c, yaw, w, d, USE_FRONT_M[cat], back=True))
+        return out
+
+    def _fs_obstacles(self, room, scene, allow=()) -> list[list]:
+        ss = scene["scene_state"]
+        hidden = set(ss.get("hidden_objects") or [])
+        out = []
+        for o in room.objects:
+            if o.object_id in hidden or o.position[1] - o.bbox_m.h / 2 > 1.2:  # 벽에 높이 단 것은 바닥 공간을 막지 않는다
+                continue
+            if allow and self._fs_scan_cat(o) in allow:
+                continue
+            out.append(foot(object_placement(o)))
+        for x in ss["placements"]:
+            if not x.get("size_m") or is_flat(x.get("sku")) or x.get("hung") or (x.get("base_m") or 0) > 1.2:
+                continue
+            if allow and self._fs_placement_cat(x) in allow:
+                continue
+            out.append(foot(x))
+        return out
+
+    def _fs_fits(self, room, scene, poly, cat, size, c, yaw, reserved):
+        """① 영역 안 ② 남이 쓰는 공간을 막지 않고 내 쓰는 공간이 비어 있음 ③ 벽·겹침·문 판정(_judge). 맞으면 판정 결과."""
+        w, h, d = size["size_m"]
+        x = {"center_xz": [c[0], c[1]], "size_m": [w, h, d], "yaw_rad": yaw}
+        body = foot(x)
+        if not polygon_inside(body, poly, tol=.02):
+            return None
+        for strip, owner in reserved:
+            if cat not in PARTNERS.get(owner, ()) and overlaps(body, strip):
+                return None
+        strips = self._fs_strips(cat, size, c, yaw)
+        if strips:
+            outlines = room_outlines(room)
+            blocks = self._fs_obstacles(room, scene, PARTNERS.get(cat, ()))
+            for s in strips:
+                if outlines and not any(polygon_inside(s, o, tol=.02) for o in outlines):
+                    return None
+                if any(overlaps(s, b) for b in blocks):
+                    return None
+        res = self._judge(room, scene, decor_product(size["sku"], size["size_m"]), Pose((c[0], c[1]), yaw))
+        return res if res.verdict.value in ("fit", "conditional") else None
+
+    @staticmethod
+    def _fs_new(pid: str, size: dict, c, yaw: float, res) -> dict:
+        prod = decor_product(size["sku"], size["size_m"])
+        return {"placement_id": pid, "sku": size["sku"], "zone_id": None,
+                "center_xz": [round(c[0], 4), round(c[1], 4)], "yaw_rad": round(yaw, 6),
+                "size_m": [round(v, 4) for v in (res.size_m or size["size_m"])], "wall_id": None, "color": None, "hex": None,
+                "verdict": res.verdict.value, "reasons": res.reasons, "base_m": round(res.base_m or 0.0, 3), "on": res.on,
+                "tabletop": can_sit(prod), "kind": "decor"}
+
+    @staticmethod
+    def _fs_add_line(cat: str, r: dict, count: int, anchors: dict) -> str:
+        if cat == "coffee_table" and anchors.get("sofa"):
+            return f"소파 앞에 {r['label']} 배치"
+        if cat == "chair":
+            return f"식탁 둘레에 {r['label']} {count}개"
+        if cat == "armchair":
+            return f"테이블 옆에 {r['label']}"
+        return f"{r['label']} 추가"
+
+    @staticmethod
+    def _fs_seen_text(seen: dict | None) -> str | None:
+        if not seen:
+            return None
+        parts = []
+        for o in seen.get("objects") or []:
+            if o["kind"] not in CATEGORY_KO:
+                continue
+            words = [fs.KO.get(f) for f in o.get("forms") or []][:2] + [fs.KO.get(m) for m in o.get("materials") or []][:1]
+            parts.append(" ".join(x for x in words if x) + f" {CATEGORY_KO[o['kind']]}")
+        return ", ".join(p.strip() for p in parts) or None
+
+    def _fs_message(self, ask, seen, proposals, kept) -> str:
+        st = ask["style"]
+        if seen is not None:
+            head = f"사진에서 본 {self._fs_seen_text(seen) or '가구'}에 맞춰"
+        elif st["words"] and st["spread"]:
+            head = f"‘{st['words'][0]}’을 {' · '.join(STYLES[a]['label'] for a in st['axes'])}로 나눠"
+        elif st["words"]:
+            head = f"{STYLES[st['axes'][0]]['label']} 느낌으로"
+        else:
+            head = "지금 가구와 비슷한 크기로"
+        if proposals:
+            msg = f"{head} 이 영역에 맞는 상세 가구 조합 {len(proposals)}안을 만들었어요. 카드를 누르면 지금 집 3D에 미리 보여요."
+        else:
+            msg = "바꿀 수 있는 상세 가구 조합을 만들지 못했어요."
+            if kept:
+                msg += " " + " / ".join(f"{k['label']}: {k['reason']}" for k in kept[:3])
+        if seen is not None:
+            msg += " 정확한 치수·가려진 부분은 사진만으로 정하지 않았어요."
+        return msg
+
+    # ---- 미리 보기 · 적용 ----
+    def furniture_style_preview(self, pid: str, zone_id: str, ops: list[dict]) -> dict:
+        room, p, zone = self.get_room(pid), self.get_project(pid), self.get_zone(pid, zone_id)
+        scene = self._fs_build(room, p, zone, ops, final=False)
+        return {"ok": True, "zone_id": zone_id, "scene_state": scene["scene_state"]}
+
+    def furniture_style_apply(self, pid: str, zone_id: str, ops: list[dict]) -> dict:
+        room, p, zone = self.get_room(pid), self.get_project(pid), self.get_zone(pid, zone_id)
+        before = copy.deepcopy(p)
+        scene = self._fs_build(room, p, zone, ops, final=True)
+        self._asm_remember(before, scene)
+        self._save_project(scene)
+        return self._rebuild(pid)
+
+    def _fs_build(self, room, p: dict, zone: dict, ops: list[dict], final: bool) -> dict:
+        """ops를 최신 장면에 다시 맞춰 본다. 바꿀 가구가 그 사이 움직였거나 새 자리가 막혔으면 거절 (저장하지 않음)."""
+        from .service import Invalid
+        traits, poly = fs.load(), zone["polygon_m"]
+        if not ops or len(ops) > 24:
+            raise Invalid("바꿀 내용이 없어요")
+        scene = copy.deepcopy(p)
+        ss = scene["scene_state"]
+        ss.setdefault("hidden_objects", [])
+        movable = review_items(self, room, p, poly)
+        for op in ops:
+            kind = op.get("op")
+            if kind not in ("hide", "remove", "add"):
+                raise Invalid("알 수 없는 바꾸기")
+            if kind == "add":
+                continue
+            i = op.get("object_id") if kind == "hide" else op.get("placement_id")
+            it = movable.get(i)
+            if it is None or it["placement"] != (kind == "remove"):
+                raise Conflict("바꿀 가구가 그 사이 바뀌었거나 이 영역에서 바꿀 수 없어요. 제안을 다시 만들어 주세요")
+            now = it["source"] if it["placement"] else object_placement(it["source"])
+            exp = op.get("expect") or {}
+            if exp and (math.dist(now["center_xz"], exp.get("center_xz", now["center_xz"])) > .01
+                        or abs((now.get("yaw_rad") or 0) - (exp.get("yaw_rad") if exp.get("yaw_rad") is not None else now.get("yaw_rad") or 0)) > .01):
+                raise Conflict("바꿀 가구가 그 사이 옮겨졌어요. 제안을 다시 만들어 주세요")
+            if kind == "hide":
+                ss["hidden_objects"].append(i)
+            else:
+                ss["placements"] = [x for x in ss["placements"] if x["placement_id"] != i]
+        reserved: list[tuple[list, str]] = []
+        n = 0
+        for op in ops:
+            if op["op"] != "add":
+                continue
+            size = fs.size_of(traits, op.get("sku"))
+            if size is None:
+                raise Invalid("상세 가구 후보만 놓을 수 있어요 (가전·기본 가구는 이 길로 더하지 않아요)")
+            cat = traits["variants"][fs.variant_of(traits, op["sku"])]["category"]
+            try:
+                c = (float(op["center_xz"][0]), float(op["center_xz"][1]))
+                yaw = float(op.get("yaw_rad") or 0.0)
+            except (KeyError, TypeError, ValueError, IndexError):
+                raise Invalid("자리 값이 올바르지 않아요") from None
+            if not all(math.isfinite(v) for v in (*c, yaw)):
+                raise Invalid("자리 값이 올바르지 않아요")
+            res = self._fs_fits(room, scene, poly, cat, size, c, yaw, reserved)
+            if res is None:
+                raise Conflict(f"{size.get('sku', '').removeprefix(PREFIX)} 자리에 그 사이 다른 물건이 생겼거나 영역을 벗어나요. 제안을 다시 만들어 주세요")
+            n += 1
+            ss["placements"].append(self._fs_new(self.db.next_id("pl") if final else f"fs-preview-{n}", size, c, yaw, res))
+            reserved += [(s, cat) for s in self._fs_strips(cat, size, c, yaw)]
+        self._rejudge_all(room, scene)
+        return scene

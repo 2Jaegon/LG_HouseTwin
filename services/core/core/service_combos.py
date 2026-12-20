@@ -397,6 +397,8 @@ class ComboMixin:
                 raise Invalid(str(e)) from None
         if not prompt and not photo:
             raise Invalid("원하는 것을 적거나 사진을 붙여 주세요")
+        if (furn := self._furniture_turn(pid, prompt, photo, design)) is not None:  # 상세 가구 고르기·바꾸기 (service_furniture_style)
+            return furn
         if photo is not None and design is not None and design.get("area_first"):
             return self._area_photo_turn(pid, prompt, photo, design, photo_confirmation)
         if photo is None and (aimed := self._target_turn(pid, prompt)) is not None:  # '#번호'로 콕 집은 대상만 고친다

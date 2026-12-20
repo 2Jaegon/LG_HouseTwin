@@ -130,3 +130,15 @@ def sizes(traits: dict, variant: str) -> list[dict]:
 
 def label(traits: dict, variant: str) -> str:
     return traits["variants"][variant]["label"]
+
+
+def variant_of(traits: dict, sku: str | None) -> str | None:
+    """decor:<id> → 그 크기가 속한 모양 이름. 후보가 아니면 None (예전 늘이는 가구, LG 가전)."""
+    return next((k for k, v in (traits.get("variants") or {}).items() for s in v["sizes"] if s["sku"] == sku), None)
+
+
+def size_of(traits: dict, sku: str) -> dict | None:
+    """decor:<id> → 그 크기 한 줄 (size_m 포함). 후보가 아니면 None."""
+    v = variant_of(traits, sku)
+    return next((s for s in sizes(traits, v) if s["sku"] == sku), None) if v else None
+

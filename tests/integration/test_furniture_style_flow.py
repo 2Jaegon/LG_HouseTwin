@@ -1,0 +1,221 @@
+"""하우니 스타일·사진 → 상세 가구 조합·교체 (docs/hauni-furniture-style/PLAN.md).
+
+6 x 4.5 m 거실: 뒤 벽(z = 4.5)에 스캔 소파, 앞 벽(z = 0)에 스캔 거실장. 사진 읽기는 core.ai_furniture.observe를 바꿔 끼운다.
+- 클래식 유럽풍과 북유럽풍은 다른 모델 id를 고른다. 유럽풍은 하위 스타일마다 다른 안.
+- 사진 + '가구까지' → 기존 소파를 숨기고 비슷한 상세 소파 하나. '색만'은 이 흐름으로 오지 않는다.
+- 고정한 소파, 비슷한 모델이 없는 소파는 그대로 두고 까닭을 말한다. 가전은 더하거나 바꾸지 않는다.
+- 미리 보기는 저장하지 않고, 적용은 최신 장면으로 다시 확인한 뒤 저장, 되돌리기 한 번에 모두 돌아간다.
+"""
+import copy
+
+import pytest
+from fastapi.testclient import TestClient
+
+from api import main
+from core.models import Room
+from core.service import Service
+from recommender import furniture_style as fs
+
+IMAGE = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+XnXcAAAAASUVORK5CYII="
+TRAITS = fs.load()
+CANDIDATE_SKUS = {s["sku"] for v in TRAITS["variants"].values() for s in v["sizes"]}
+FRIDGE = "M875GBB451"
+
+
+def _room(w=6.0, d=4.5, objects=()):
+    pts = [([0, 0], [w, 0]), ([w, 0], [w, d]), ([w, d], [0, d]), ([0, d], [0, 0])]
+    return Room.model_validate({
+        "walls": [{"wall_id": f"w{i + 1}", "start": a, "end": b, "thickness_m": .1,
+                   "scanned": {"length_m": abs(b[0] - a[0]) + abs(b[1] - a[1]), "height_m": 2.4}}
+                  for i, (a, b) in enumerate(pts)],
+        "floor": [[0, 0], [w, 0], [w, d], [0, d]], "objects": list(objects)})
+
+
+SOFA = {"object_id": "sofa1", "category": "sofa", "bbox_m": {"w": 2.2, "h": .85, "d": .95},
+        "position": (3.0, .425, 4.5 - .05 - .475 - .02), "yaw_rad": -3.14159265}  # 앞쪽 -z (방 가운데)
+TVSTAND = {"object_id": "tv1", "category": "storage", "bbox_m": {"w": 1.6, "h": .45, "d": .4},
+           "position": (3.0, .225, .05 + .2 + .02), "yaw_rad": 0.0}
+
+
+@pytest.fixture
+def living(tmp_path):
+    svc = Service(storage=tmp_path / "st")
+    sample = main.config.ROOT / "data/samples/synthetic_room.usdz"
+    pid = svc.create_project_from_usdz(sample.read_bytes(), "sample.usdz")["project_id"]
+    svc._save_room(pid, _room(objects=[SOFA, TVSTAND]))
+    main.app.dependency_overrides[main.get_service] = lambda: svc
+    c = TestClient(main.app)
+    r = c.post(f"/api/projects/{pid}/zones", json={"purpose": "living", "polygon_m": [[0, 0], [6, 0], [6, 4.5], [0, 4.5]]})
+    assert r.status_code == 201, r.text
+    try:
+        yield c, svc, pid, r.json()["zone_id"]
+    finally:
+        main.app.dependency_overrides.clear()
+
+
+@pytest.fixture
+def seen(monkeypatch):
+    """사진 읽기 대신: 밝은 곡선 부클레 소파 + 그 앞 원형 오크 테이블."""
+    got = {"value": {
+        "room": "living",
+        "objects": [{"kind": "sofa", "forms": ["curved"], "materials": ["boucle"], "tone": "light", "color": "cream"},
+                    {"kind": "coffee_table", "forms": ["round"], "materials": ["oak"], "tone": "mid"}],
+        "relations": {"sofa_faces": "tv", "table_in_front_of_sofa": True},
+        "unknowns": ["정확한 치수"]}}
+    calls = []
+
+    def observe(data, mime, *, request=None):
+        calls.append(request)
+        return copy.deepcopy(got["value"])
+    monkeypatch.setattr("core.ai_furniture.observe", observe)
+    got["calls"] = calls
+    return got
+
+
+def ask(c, pid, zid, prompt, image=None, **draft):
+    body = {"prompt": prompt, "design": {"area_first": True, "scope": "space", "zone_id": zid, **draft}}
+    if image:
+        body["image"] = image
+    r = c.post(f"/api/projects/{pid}/assist", json=body)
+    assert r.status_code == 200, r.text
+    return r.json()
+
+
+def adds(proposal):
+    return [o for o in proposal["ops"] if o["op"] == "add"]
+
+
+def visible_sofas(svc, pid, scene):
+    room = svc.get_room(pid)
+    hidden = set(scene.get("hidden_objects") or [])
+    scanned = [o for o in room.objects if o.category == "sofa" and o.object_id not in hidden]
+    placed = [x for x in scene["placements"]
+              if TRAITS["variants"].get(fs.variant_of(TRAITS, x["sku"]) or "", {}).get("category") == "sofa"]
+    return len(scanned) + len(placed)
+
+
+def test_classic_and_nordic_pick_different_model_ids(living):
+    c, svc, pid, zid = living
+    before = svc.get_project(pid)
+    a, b = ask(c, pid, zid, "클래식 유럽풍으로 꾸며줘"), ask(c, pid, zid, "북유럽풍으로 꾸며줘")
+    assert a["type"] == b["type"] == "furniture_style"
+    assert a["proposals"] and b["proposals"]
+    sa = {o["sku"] for p in a["proposals"] for o in adds(p)}
+    sb = {o["sku"] for p in b["proposals"] for o in adds(p)}
+    assert sa and sb and sa.isdisjoint(sb)
+    assert sa | sb <= CANDIDATE_SKUS
+    assert svc.get_project(pid) == before  # 제안은 저장하지 않는다
+
+
+def test_wide_style_word_gives_visibly_different_proposals(living):
+    c, svc, pid, zid = living
+    out = ask(c, pid, zid, "유럽풍으로 꾸며줘")
+    styles = [p["style"] for p in out["proposals"]]
+    assert len(out["proposals"]) >= 2 and len(set(styles)) == len(styles)
+    sofas = [o["sku"] for p in out["proposals"] for o in adds(p) if o["category"] == "sofa"]
+    assert len(set(sofas)) == len(sofas) >= 2
+
+
+def test_photo_furniture_too_replaces_the_sofa_once_preview_cancel_apply_undo(living, seen):
+    c, svc, pid, zid = living
+    before = svc.get_project(pid)
+    out = ask(c, pid, zid, "가구까지 이 느낌으로 바꿔줘", image=IMAGE)
+    assert out["type"] == "furniture_style" and seen["calls"]
+    prop = out["proposals"][0]
+    assert any(o["op"] == "hide" and o["object_id"] == "sofa1" for o in prop["ops"])
+    sofa = next(o for o in adds(prop) if o["category"] == "sofa")
+    assert fs.variant_of(TRAITS, sofa["sku"]) in {"curved_boucle", "cloud_cream", "crescent_cream"}
+    assert "기존 소파 →" in prop["summary"]
+    assert any(o["category"] == "coffee_table" for o in adds(prop))
+    assert all(o["sku"] in CANDIDATE_SKUS for o in adds(prop))
+
+    r = c.post(f"/api/projects/{pid}/design/furniture/preview", json={"zone_id": zid, "ops": prop["ops"]})
+    assert r.status_code == 200, r.text
+    scene = r.json()["scene_state"]
+    assert visible_sofas(svc, pid, scene) == 1
+    assert svc.get_project(pid) == before  # 미리 보기는 저장하지 않는다 (취소 = 아무것도 안 함)
+
+    r = c.post(f"/api/projects/{pid}/design/furniture/apply", json={"zone_id": zid, "ops": prop["ops"]})
+    assert r.status_code == 200, r.text
+    saved = svc.get_project(pid)
+    assert visible_sofas(svc, pid, saved["scene_state"]) == 1
+    assert "sofa1" in saved["scene_state"]["hidden_objects"]
+    assert c.get(f"/api/projects/{pid}").json()["scene_state"]["placements"] == saved["scene_state"]["placements"]  # 새로 읽어도 그대로
+
+    r = c.post(f"/api/projects/{pid}/assembly/undo")
+    assert r.status_code == 200, r.text
+    back = svc.get_project(pid)["scene_state"]
+    assert "sofa1" not in back["hidden_objects"]
+    assert [x["placement_id"] for x in back["placements"]] == [x["placement_id"] for x in before["scene_state"]["placements"]]
+    assert visible_sofas(svc, pid, back) == 1
+
+
+def test_photo_color_only_does_not_go_to_furniture(living, seen):
+    c, svc, pid, zid = living
+    out = c.post(f"/api/projects/{pid}/assist", json={"prompt": "색만 바꿔줘", "image": IMAGE,
+                                                      "design": {"area_first": True, "scope": "space", "zone_id": zid}}).json()
+    assert out.get("type") != "furniture_style"
+    assert not seen["calls"]
+
+
+def test_locked_sofa_is_kept_with_reason(living, seen):
+    c, svc, pid, zid = living
+    svc.set_locked(pid, "sofa1")
+    out = ask(c, pid, zid, "가구까지 이 느낌으로 바꿔줘", image=IMAGE)
+    assert all(o.get("object_id") != "sofa1" for p in out["proposals"] for o in p["ops"])
+    kept = {k["id"]: k["reason"] for k in out["kept"]}
+    assert "고정" in kept["sofa1"]
+
+
+def test_no_similar_detailed_model_keeps_the_sofa_and_says_why(living, seen):
+    c, svc, pid, zid = living
+    seen["value"]["objects"] = [{"kind": "sofa", "forms": ["quilted"], "materials": ["leather"], "tone": "light", "color": "white"}]
+    out = ask(c, pid, zid, "소파만 이 사진처럼 바꿔줘", image=IMAGE)
+    assert out["type"] == "furniture_style"
+    assert not any(o["op"] == "hide" for p in out["proposals"] for o in p["ops"])
+    kept = {k["id"]: k["reason"] for k in out["kept"]}
+    assert "비슷한 상세 모델이 없어" in kept["sofa1"]
+
+
+def test_keep_word_wins_over_the_photo(living, seen):
+    c, svc, pid, zid = living
+    out = ask(c, pid, zid, "소파는 그대로 두고 이 사진 분위기로 가구 바꿔줘", image=IMAGE)
+    assert all(o.get("object_id") != "sofa1" and o.get("category") != "sofa" for p in out["proposals"] for o in p["ops"])
+    assert "말씀대로" in {k["id"]: k["reason"] for k in out["kept"]}["sofa1"]
+
+
+def test_needs_zone_before_building(living):
+    c, svc, pid, zid = living
+    r = c.post(f"/api/projects/{pid}/assist", json={"prompt": "소파만 바꿔줘", "design": {"area_first": True, "scope": "space"}})
+    assert r.status_code == 200, r.text
+    assert r.json()["type"] == "furniture_style" and r.json()["status"] == "needs_zone"
+
+
+def test_apply_rechecks_the_latest_scene(living):
+    c, svc, pid, zid = living
+    prop = ask(c, pid, zid, "북유럽풍으로 꾸며줘")["proposals"][0]
+    sofa = next(o for o in adds(prop) if o["category"] == "sofa")
+    svc.place_at(pid, "decor:plant", sofa["center_xz"], 0.0, snap=False)  # 그 사이 새 소파 자리에 다른 물건
+    before = svc.get_project(pid)
+    r = c.post(f"/api/projects/{pid}/design/furniture/apply", json={"zone_id": zid, "ops": prop["ops"]})
+    assert r.status_code in (409, 422), r.text
+    assert svc.get_project(pid) == before
+
+
+def test_ops_cannot_add_appliances_or_basic_boxes(living):
+    c, svc, pid, zid = living
+    for sku in (FRIDGE, "decor:sofa"):
+        ops = [{"op": "add", "category": "sofa", "sku": sku, "center_xz": [3, 2], "yaw_rad": 0, "size_m": [2, .8, .9]}]
+        r = c.post(f"/api/projects/{pid}/design/furniture/preview", json={"zone_id": zid, "ops": ops})
+        assert r.status_code == 422, r.text
+
+
+def test_new_models_stay_inside_the_zone(living):
+    c, svc, pid, zid = living
+    out = ask(c, pid, zid, "북유럽풍으로 꾸며줘")
+    from core.kitchen_area import foot, polygon_inside
+    poly = svc.get_zone(pid, zid)["polygon_m"]
+    for p in out["proposals"]:
+        for o in adds(p):
+            assert polygon_inside(foot(o), poly, tol=.02), o
+            assert o["verdict"] in ("fit", "conditional")
