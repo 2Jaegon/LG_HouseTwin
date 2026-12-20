@@ -44,6 +44,72 @@ def test_purifier_with_fridge_survives_preview_and_apply(kitchen):
     assert not unit["on"].startswith("new")
 
 
+@pytest.mark.parametrize("skus", [
+    ["M616GBB0M1"], ["Z484GBB172"], ["G646GBB341"], ["M616GBB0M1", "Z484GBB172", "DEE6BGE"],
+])
+def test_hauni_fridge_bay_clears_editor_installation_gaps(kitchen, skus):
+    c, svc, pid, zid = kitchen
+    url = f"/api/projects/{pid}"
+    scene = svc.get_project(pid)["scene_state"]
+    result = c.post(url + "/assembly/plans", json={
+        "scope": "kitchen", "zone_id": zid, "skus": skus, "island_functions": []
+    }).json()
+    first = result["candidates"][0]
+    body = {key: first[key] for key in ("spec", "apps")}
+    preview = c.post(url + "/assembly/candidates/preview", json=body).json()
+    assert preview["ok"], preview.get("issues")
+    assert svc.get_project(pid)["scene_state"] == scene
+    pending = {x["sku"]: x for x in preview["scene_state"]["placements"] if x["sku"] in skus}
+    assert set(pending) == set(skus)
+
+    applied = c.post(url + "/assembly/candidates/apply", json=body).json()
+    assert applied["assembly_result"]["ok"]
+    placed = svc.get_project(pid)["scene_state"]["placements"]
+    for sku in skus:
+        unit, = [x for x in placed if x["sku"] == sku]
+        assert unit["center_xz"] == pending[sku]["center_xz"]
+        assert unit["size_m"] == pending[sku]["size_m"]
+        host = next(x for x in placed if x["placement_id"] == unit["in_cab"])
+        assert host["cab"]["kind"] == ("dishwasher" if sku == "DEE6BGE" else "fridge")
+        if sku == "G646GBB341":
+            from recommender.cabinet import interior
+            assert interior(host["cab"])["w"] >= 925  # 커버까지 포함한 공식 단독 설치 기준
+        check = c.post(url + "/pose-check", json={
+            **{key: unit[key] for key in ("sku", "placement_id", "center_xz", "yaw_rad", "size_m")},
+            "snap": False,
+        }).json()
+        assert not {axis: g for axis, g in check["gaps"].items() if g["ok"] is False}
+        assert unit["verdict"] != "no_fit"
+
+
+def test_apply_rejects_installation_gap_introduced_by_final_cabinet_sync(kitchen, monkeypatch):
+    c, svc, pid, zid = kitchen
+    url = f"/api/projects/{pid}/assembly"
+    sku = "M616GBB0M1"
+    before = svc.get_project(pid)
+    first = c.post(url + "/plans", json={
+        "scope": "kitchen", "zone_id": zid, "skus": [sku], "island_functions": [],
+    }).json()["candidates"][0]
+    body = {key: first[key] for key in ("spec", "apps")}
+    assert c.post(url + "/candidates/preview", json=body).json()["ok"]
+
+    slot = svc._cab_slot
+
+    def moved_slot(host, size_m, model=None, offset=0):
+        center, yaw = slot(host, size_m, model, offset)
+        if model == sku and not host["placement_id"].startswith("new"):
+            center[1] -= 0.020
+        return center, yaw
+
+    monkeypatch.setattr(svc, "_cab_slot", moved_slot)
+    apply = c.post(url + "/candidates/apply", json=body).json()
+    assert apply["ok"] is False
+    assert any(i["code"] == "appliance_clearance" and "뒤" in i["label"] for i in apply["issues"])
+    after = svc.get_project(pid)
+    assert after["version"] == before["version"]
+    assert after["scene_state"] == before["scene_state"]
+
+
 def test_space_plan_keeps_quantity_rechecks_conditions_and_preserves_kitchen(kitchen):
     c, svc, pid, _ = kitchen
     sku = next(p.sku for p in svc.catalog.products if p.category == "washer")
