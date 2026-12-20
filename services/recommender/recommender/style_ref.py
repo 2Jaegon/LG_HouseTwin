@@ -36,6 +36,29 @@ class _M(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
+PhotoSpace = Literal["kitchen", "other", "not_room", "unknown"]
+PhotoSurface = Literal["upper", "upper_side", "lower", "lower_side", "counter", "tall", "tall_side",
+                       "island", "island_counter", "island_side", "backsplash", "wall", "floor"]
+PinMaterial = Literal["wood", "matte", "gloss", "mirror", "glass", "stone", "stone_veined",
+                      "travertine", "plaster", "steel", "tile", "fabric", "paint", "unknown"]
+
+
+class PhotoPoint(_M):
+    surface: PhotoSurface
+    x: int = Field(ge=0, le=1000)
+    y: int = Field(ge=0, le=1000)
+    kind: PinMaterial = "unknown"
+
+
+class PhotoPin(PhotoPoint):
+    hex: str
+
+    @field_validator("hex")
+    @classmethod
+    def _color(cls, v):
+        return _hex(v)
+
+
 class LayoutPref(_M):
     primary: Literal["straight", "l", "u", "galley", "island", "peninsula", "unknown"] = "unknown"
     alternatives: list[Layout] = Field(default_factory=list, max_length=5)  # 사진만으로 하나로 정할 수 없을 때 함께 두는 가설
@@ -211,6 +234,8 @@ class ReferenceAnalysis(_M):
     paletteId: Optional[str] = Field(None, max_length=60)  # 기본 마감 조합 (data/finishes/kitchen_palettes.json)
     featured: Optional[int] = Field(None, ge=1, le=99)    # 목록 맨 앞 대표 (작을수록 앞)
     presetRules: Optional[PresetRules] = None
+    photoSpace: PhotoSpace | None = None
+    photoPins: list[PhotoPin] = Field(default_factory=list, max_length=13)
 
     @field_validator("colorPalette")
     @classmethod
@@ -234,6 +259,9 @@ def validate(data: dict) -> ReferenceAnalysis:
 def fingerprint(ref: ReferenceAnalysis) -> str:
     """사진 관찰·가구 구성 recipe의 변경을 감지한다. 설치 승인 토큰이 아니다."""
     payload = ref.model_dump(mode="json")
+    # The sample coordinates and room label are evidence; the sampled colors already affect the recipe.
+    payload.pop("photoSpace")
+    payload.pop("photoPins")
     # Keep the revision of older analyses that have no newly supported observations.
     for key in ("island_aspect_ratio", "island_length_share", "island_position", "island_alignment"):
         if payload["layoutPreferences"][key] in (None, "unknown"):

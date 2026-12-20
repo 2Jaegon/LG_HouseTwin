@@ -771,6 +771,13 @@ button.bot-photo { border: 0; background: none; padding: 0; font: inherit; }
 .bot-photo-prev img { width: 44px; height: 44px; object-fit: cover; border-radius: 8px; }
 .bot-photo-prev span { flex: 1; }
 .bot-photo-prev .bot-x { position: static; }
+.bot-photo-pins { margin: 8px 0; }
+.bot-photo-pins summary { cursor: pointer; font-weight: 600; }
+.bot-photo-map { position: relative; margin-top: 8px; }
+.bot-photo-map img { display: block; width: 100%; height: auto; max-height: none; border-radius: 8px; }
+.bot-photo-map span { position: absolute; left: var(--pin-x); top: var(--pin-y); transform: translate(-50%, -50%); display: grid; place-items: center; width: 20px; height: 20px; border: 1px solid white; border-radius: 50%; background: #272320; color: white; font-size: 11px; }
+.bot-photo-pins ol { padding-left: 22px; margin: 8px 0; }
+.bot-photo-pins li i { display: inline-block; margin-right: 5px; width: 12px; height: 12px; border: 1px solid #777; border-radius: 3px; background: var(--swatch); vertical-align: middle; }
 .bot-log .msg-photo { display: block; max-width: 180px; max-height: 140px; margin: 0 0 6px auto; border-radius: 10px; object-fit: cover; }
 
 /* 실사로 보기 */

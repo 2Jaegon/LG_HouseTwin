@@ -166,7 +166,9 @@ class DesignMixin:
                  if c.get("can_preview", True) and (c.get("assessment") or {}).get("installation", {}).get("status") != "blocked"]
         ok = [c for c in cands if c["layout"] in rule["allowed"]]
         order = {k: i for i, k in enumerate(rule["prefer"])}
-        ok.sort(key=lambda c: (c["layout"] in used_layouts, order.get(c["layout"], len(order))))  # 안정 정렬: 같으면 엔진 순서
+        photo_layout = (photo.get("layoutPreferences") or {}).get("primary") if photo else None
+        ok.sort(key=lambda c: (bool(photo_layout and c["layout"] != photo_layout),
+                               c["layout"] in used_layouts, order.get(c["layout"], len(order))))
         if not ok:
             why = [f"{rule['why']} 맞는 형태를 이 집에서 만들지 못했어요"] if cands else (got.get("note") and [got["note"]] or ["이 집에 들어가는 주방 배치를 만들지 못했어요"])
             return {"space": "kitchen", "status": "blocked", "reasons": why, "apps": []}
@@ -451,6 +453,18 @@ class DesignMixin:
         if photo is None and wants_design_mode(prompt):  # "빌트인 주방 설계해줘" → 하우니와 설계하기 모드 (같은 초안)
             return {"type": "design_mode", **design_turn(prompt)}
         req = read_request(prompt, kitchen_active=kitchen_active, has_design=self._has_design(p))
+        if photo is not None and ("kitchen" in req.spaces or
+                                  (not req.spaces and not ROOM_WORD.search(prompt) and not any(w in prompt for w in OTHER_ROOMS))):
+            from . import ai_reference
+            data = self._read_photo(photo, prompt=prompt, pins=True)
+            if data and data.get("photoSpace") == "not_room":
+                return {"type": "message", "message": "꾸미고 싶은 방이나 주방 사진을 붙여 주세요."}
+            if data and data.get("photoSpace") == "kitchen":
+                if not data.get("photoPins"):
+                    return {"type": "photo_retry", "message": "가구 표면에 색을 잴 위치를 찾지 못했어요. 장 앞면이 잘 보이는 사진으로 다시 시도해 주세요."}
+                return self._pinned_kitchen_turn(pid, p, req, prompt, data)
+            if "kitchen" in req.spaces or (data is None and ai_reference.provider()):
+                return {"type": "photo_retry", "message": "주방 사진에서 마감을 읽지 못했어요. 사진을 다시 시도해 주세요."}
         if photo is None and req.intent == "pick_model":
             out = self.kitchen_say(pid, prompt)
             return {"type": "kitchen", "message": out["reply"], "kitchen": out["state"]}
@@ -478,13 +492,30 @@ class DesignMixin:
         d = self.design_request(pid, body)
         return {"type": "design", "message": note + self._design_reply(d), "design": d}
 
-    def _read_photo(self, photo: tuple, *, prompt: str | None = None) -> dict | None:
+    def _pinned_kitchen_turn(self, pid, project, req, prompt, data):
+        from .ai_photo_intent import cabinet_finishes_only
+
+        zones = self.list_zones(pid)
+        occupied = [zone for zone in zones if any(self._photo_cabinet_members(project, zone).values())]
+        keep = not prompt or cabinet_finishes_only(prompt) or (occupied and "배치" not in prompt and "새로" not in prompt)
+        if keep and len(occupied) == 1:
+            return self._cabinet_photo_turn(occupied[0], data)
+        if keep and (occupied or cabinet_finishes_only(prompt)):
+            return {"type": "photo_pick_area", "photo_pins": data["photoPins"],
+                    "message": "장 마감을 바꿀 공간을 하우니와 설계하기에서 골라 주세요."}
+        body = {"spaces": ["kitchen"], "budget_krw": req.budget_krw, "categories": req.categories,
+                "style_words": req.style_words, "people_count": req.people_count, "photo_ref": data}
+        design = self.design_request(pid, body)
+        return {"type": "design", "message": self._design_reply(design), "design": design, "photo_pins": data["photoPins"]}
+
+    def _read_photo(self, photo: tuple, *, prompt: str | None = None, pins: bool = False) -> dict | None:
         import base64
         from . import ai_reference
         mime, b64 = photo
         try:
             context = {"request": prompt} if prompt else {}
-            return ai_reference.analyze(base64.b64decode(b64), mime, "photo", **context).model_dump()
+            analyze = ai_reference.analyze_pins if pins else ai_reference.analyze
+            return analyze(base64.b64decode(b64), mime, "photo", **context).model_dump()
         except (ai_reference.RefAIUnavailable, ai_reference.RefAIFailed, ValueError):
             return None
 

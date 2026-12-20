@@ -429,7 +429,22 @@ class LayoutMixin:
         reference_design = None
         photo_labels = []
         photo = spec.get("photo_materials")
-        if photo and spec.get("zone_id") and not spec.get("design_profile_id"):
+        pinned = bool(ref and ref.photoPins)
+        if pinned and not spec.get("design_profile_id"):
+            from recommender import kitchen_palette
+            isl = asm.get("island") or {}
+            island_ids = set(isl.get("placement_ids") or [isl.get("placement_id")])
+            members = {group: [] for group in kitchen_palette.CAB_GROUPS}
+            for x in self._candidate_placements(q, spec):
+                cab = x.get("cab")
+                if not cab or cab["kind"] in ("filler", "end_panel"):
+                    continue
+                ident = x["placement_id"]
+                group = "island" if ident in island_ids else kitchen_palette.group_of(cab["kind"], None, cab["outer_mm"]["h"])
+                members[group].append(ident)
+            material = style_ref.Materials.model_validate(photo) if photo else ref.materialPreferences
+            _, photo_labels = self._photo_finish_cabinets(q, material, members, spec.get("preserve_finishes") or [], pin_colors=True)
+        elif photo and spec.get("zone_id") and not spec.get("design_profile_id"):
             from recommender import style_ref
             owned_ids = {x["placement_id"] for x in self._candidate_placements(q, spec) if x.get("cab")}
             zone = self.get_zone(p0["project_id"], spec["zone_id"])
@@ -443,19 +458,19 @@ class LayoutMixin:
             owned=self._candidate_placements(q,spec)
             owned_ids={x["placement_id"] for x in owned if x.get("cab")}
             pal=palette()
-            fin={} if photo else {key:value["id"] for key,value in style_ref.finishes_for(ref,pal).items()}
+            fin={} if photo or pinned else {key:value["id"] for key,value in style_ref.finishes_for(ref,pal).items()}
             if fin:self._asm_set_finish(q,fin,placement_ids=owned_ids)
             # 상부·하부·키큰장의 관찰 색이 다르면 해당 장 그룹에만 반영한다.
             for field,kinds in (("upper",{"wall","glass_wall","hood_cab"}),("tall",{"tall","glass_tall","fridge","oven_tall","pantry"})):
                 color=getattr(ref.materialPreferences,field)
                 chosen=style_ref.nearest_finish(color,pal.get("panel",[]),getattr(ref.materialPreferences,field+"_kind"))
                 ids={x["placement_id"] for x in owned if (x.get("cab") or {}).get("kind") in kinds}
-                if not photo and chosen and ids:self._asm_set_finish(q,{"front":chosen["id"],"body":chosen["id"]},placement_ids=ids)
+                if not (photo or pinned) and chosen and ids:self._asm_set_finish(q,{"front":chosen["id"],"body":chosen["id"]},placement_ids=ids)
             # 아일랜드를 따로 칠한 사진이면 섬 장에만 (예: 대리석 섬)
             isl=asm.get("island") or {}
             isl_ids=set(isl.get("placement_ids") or ([isl["placement_id"]] if isl.get("placement_id") else []))&owned_ids
             chosen=style_ref.nearest_finish(ref.materialPreferences.island,pal.get("panel",[]),ref.materialPreferences.island_kind)
-            if not photo and chosen and isl_ids:self._asm_set_finish(q,{"front":chosen["id"],"body":chosen["id"]},placement_ids=isl_ids)
+            if not (photo or pinned) and chosen and isl_ids:self._asm_set_finish(q,{"front":chosen["id"],"body":chosen["id"]},placement_ids=isl_ids)
             # 레퍼런스의 기본 마감 조합: 부위별 마감을 이 설계안이 만든 장에만 입힌다 (배치·치수는 그대로)
             palette_label=None
             if ref.paletteId and not photo:
