@@ -628,7 +628,7 @@ export function openRunEditor(mount, ctx, start = {}) {
   const flowOff = () => { if (st.flow) st.flow.status = null; if (st.flow?.previewId||st.flow?.areaPreview) { st.flow.previewId = null;st.flow.areaPreview=null;ctx.restore(); } };
   const cabinetPhotoState = () => {
     const fs = st.flow;
-    if (st.hdTab !== 'preview' || fs?.areaAction !== 'cabinet_finishes' || !fs.photoDesign ||
+    if (fs?.areaAction !== 'cabinet_finishes' || !fs.photoDesign ||
         !(fs.areaBusy || fs.areaPreview || fs.areaError)) return null;
     return { preview: fs.areaPreview, busy: fs.areaBusy, writing: st.writing, error: fs.areaError };
   };
@@ -2122,7 +2122,7 @@ export function openRunEditor(mount, ctx, start = {}) {
       if (st.flow?.zone?.zone_id !== response.zone_id && !chooseZone(response.zone_id)) return false;
       return previewPhoto(response);
     },
-    photoPreviewActive: () => st.hdTab === 'preview' && !!st.flow?.photoDesign,
+    photoPreviewActive: () => !!cabinetPhotoState() || st.hdTab === 'preview' && !!st.flow?.photoDesign,
     photoPreviewSource: () => st.flow?.photoDesign || null,
     cabinetPhotoState,
     applyCabinetPhoto: () => { if (cabinetPhotoState()) return applyArea(); },
