@@ -86,3 +86,22 @@ test('안 옮긴 자동 자리는 검사 없이 자동 배치로 확정하고, �
   d.begin(item);d.suggest(spot);d.update({center_xz:[2,2]});assert.equal(d.state().auto,null);await d.confirm();
   assert.equal(writes.length,1);assert.equal(checks.length,1);assert.equal(autos.length,1);
 });
+
+test('장 삽입은 명시 허용된 설치 경고를 유지하며 일반 미리보기의 불가는 막는다',async()=>{
+  const diagnostic={verdict:'no_fit',can_place:true,cabinet_id:'cab',reasons:[{verdict:'no_fit',label:'문 앞 공간 부족'}]};
+  const cabinet=setup({check:async()=>diagnostic});
+  cabinet.d.begin({...item, requiredSurface:"countertop"});
+  assert.equal((await cabinet.d.validate()).verdict,'no_fit');
+  await cabinet.d.confirm();
+  assert.equal(cabinet.writes[0].cabinet_id,undefined); // 일반 배치 쓰기 계약에는 장 검사 키를 넘기지 않는다
+
+  const ordinary=setup({check:async()=>({...diagnostic,cabinet_id:undefined})});
+  ordinary.d.begin(item);
+  await assert.rejects(ordinary.d.confirm(),/문 앞 공간 부족/);
+  assert.equal(ordinary.writes.length,0);
+
+  const blocked=setup({check:async()=>({...diagnostic,can_place:false})});
+  blocked.d.begin(item);
+  await assert.rejects(blocked.d.confirm(),/문 앞 공간 부족/);
+  assert.equal(blocked.writes.length,0);
+});

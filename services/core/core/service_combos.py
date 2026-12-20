@@ -124,7 +124,8 @@ class ComboMixin:
 
     # ---- 만들기 ----
     def make_combos(self, pid: str, categories: list[str] | None = None, budget: int | None = None, prompt: str = "",
-                    zone_id: str | None = None, image: tuple[str, str] | None = None, said=None, keep=None) -> dict:
+                    zone_id: str | None = None, image: tuple[str, str] | None = None, said=None, keep=None,
+                    require_photo: bool = False) -> dict:
         """keep: {종류: (제품 options) -> bool}. 생활 이야기로 정한 용량 범위를 조합에서도 지키게 한다."""
         from .service import Invalid
 
@@ -158,6 +159,8 @@ class ComboMixin:
         if image and ideas and ideas.not_a_room:
             return {"engine": "ai", "not_a_room": True, "combos": []}
         engine, seen = "ai", (ideas.seen if image and ideas else None)
+        if require_photo and not seen:
+            return {"photo_unreadable": True, "combos": []}
         if not ideas or not ideas.ideas:
             ideas, engine = rule_ideas(prompt, purpose), "rules"
         auto = not cats  # 가전을 안 골랐으면 그 공간에 흔히 두는 LG 가전을 넣는다 (가구만 주지 않게)
@@ -454,7 +457,9 @@ class ComboMixin:
                     msg += f" 비교해 볼 {head} {len(items) - 1}개도 같이 둘게요."
             return {"type": "products", "message": msg, "items": items, "engine": got["engine"]}
         out = self.make_combos(pid, [want.category] if want and want.category else [], want.price_max if want else None,
-                               prompt, image=photo, said=want)
+                               prompt, image=photo, said=want, require_photo=bool(photo and not prompt))
+        if out.get("photo_unreadable"):
+            return {"type": "photo_retry", "message": "사진에서 공간과 마감을 읽지 못했어요. 같은 사진으로 다시 시도할 수 있어요."}
         if out.get("not_a_room"):
             return {"type": "message", "message": "방 사진이 아닌 것 같아요. 이런 느낌으로 살고 싶은 방 사진을 붙여 주세요.", "engine": "ai"}
         n = len(out["combos"])

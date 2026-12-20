@@ -1,9 +1,4 @@
-"""놓은 자리에서 옆·뒤·위로 남는 틈 재기 (docs/specs/fit-rules.md '남는 틈').
-
-빌트인은 옆 몇 mm, 위 몇 mm가 남는지가 설치를 가른다. 판정(check_pose)과 같은 장애물(벽·스캔 가구·다른 배치)을 쓰고,
-본체 옆면에서 폭 방향으로, 등에서 뒤로 가장 가까운 것까지의 거리를 mm로 돌려준다.
-필요한 값(need_mm)은 카탈로그 clearance_mm에 있는 것만 쓴다. 없으면 None (판단하지 않는다).
-"""
+"""놓은 자리의 본체 이격, 문 앞 개폐 여유와 통행 공간을 제품 좌표와 mm로 잰다."""
 from __future__ import annotations
 
 import math
@@ -12,9 +7,10 @@ from typing import Iterable, Optional, Sequence
 from core.models import Product, Room
 
 from . import geometry as g
-from .fit import FitConfig
+from .door_clearance import door_front_context, wall_solid_obstacles
+from .fit import DOOR_CATEGORIES, FitConfig, front_space, opens_upward
 from .collide import env, span
-from .pose import EPS, WALL_LIKE, Pose, _nearest_wall, _wall_height, product_size, rect, wall_obstacles, overlaps
+from .pose import EPS, WALL_LIKE, Pose, _clear, _nearest_wall, _side_clear, _wall_height, product_size, rect, wall_obstacles, overlaps
 
 BAND_TRIM_M = 0.002   # 띠를 이만큼 줄여서 모서리만 스치는 것(등 뒤 벽 등)은 옆 틈으로 세지 않는다
 OK_TOL_MM = EPS * 1000  # 부동소수 오차만 허용; 표시 반올림을 제조사 설치 여유로 더하지 않는다
@@ -23,7 +19,6 @@ OK_TOL_MM = EPS * 1000  # 부동소수 오차만 허용; 표시 반올림을 제
 def nearest_wall_distance(room, center_xz, yaw_rad, size_m, base_m=0, *, hidden_walls=(), hidden_openings=(),
                           placements=(), hidden_placements=()):
     """제품 외곽과 실제 벽·가벽 solid 사이 최단 3D 거리. 일반 가구는 벽이 아니다."""
-    from .door_clearance import wall_solid_obstacles
     width, height, depth = size_m
     body = rect(tuple(center_xz), yaw_rad-math.pi/2, width, depth)
     distances, complete = [], True
@@ -77,11 +72,12 @@ def _clip(poly: Sequence[g.Pt], axis: int, lo: float, hi: float) -> list[g.Pt]:
     return list(poly)
 
 
-def _obstacles(room: Room, others: Iterable[dict], hidden: Iterable[str], base: float, top: float):
+def _obstacles(room: Room, others: Iterable[dict], hidden: Iterable[str], base: float, top: float, hidden_openings):
     """(종류, id, 바닥 사각형, 옆 가전이 요구하는 옆 여유 mm). 높이가 겹치지 않는 것은 뺀다."""
     hidden = set(hidden)
+    openings = [o for o in room.openings if o.opening_id not in hidden_openings]
     out = [("wall", w.wall_id, poly, 0.0) for w in room.walls if w.wall_id not in hidden
-           for poly, lo in wall_obstacles(w, room.openings) if lo < top - EPS]
+           for poly, lo in wall_obstacles(w, openings) if lo < top - EPS]
     for o in room.objects:
         if o.object_id in hidden:
             continue
@@ -130,18 +126,83 @@ def _above(room: Room, footprint, top: float, others: Iterable[dict], hidden: se
     return candidates
 
 
-def measure(room: Room, product: Product, pose: Pose, cfg: FitConfig | None = None, others: Iterable[dict] = (),
-            hidden: Iterable[str] = (), base: float = 0.0) -> dict:
-    """왼쪽·오른쪽·뒤·위 틈. 왼쪽 = 폭 축의 음(-) 방향 (정면에서 봤을 때가 아니라 판정 사각형의 u 축 기준).
+def front_clearances(room: Room, product: Product, pose: Pose, cfg: FitConfig, others=(), hidden=(), base=0.0,
+                     *, front_requirement=None, excluded_ids=(), hidden_openings=()) -> dict:
+    """제품 앞면부터 가장 가까운 장애물을 재고 개폐와 사람 통로를 따로 비교한다."""
+    size = product_size(product)
+    if size is None or product.category not in DOOR_CATEGORIES:
+        return {}
+    need, assumed = front_space(product, cfg, front_requirement)
+    upward = opens_upward(product)
+    if upward and cfg.passage_mm <= 0:
+        return {}
+    hidden = set(hidden)
+    walls = wall_solid_obstacles(room, hidden, hidden_openings)
+    objects = []
+    for ob in room.objects:
+        if ob.object_id in hidden:
+            continue
+        pos, bbox = ob.position, ob.bbox_m
+        objects.append({"id": ob.object_id, "poly": rect((pos[0], pos[2]), ob.yaw_rad, bbox.w, bbox.d),
+                        "y0": pos[1] - bbox.h / 2, "y1": pos[1] + bbox.h / 2})
+    placements = [o for o in others if (o.get("placement_id") or o.get("sku")) not in hidden]
+    app = {"size_m": size, "center_xz": pose.center_xz, "yaw_rad": pose.yaw_rad, "base_m": base}
+    context = door_front_context(app, [*walls, *objects, *placements], excluded_ids)
+    hit = next(iter(context["front"]), None)
+    distance = hit["dist_mm"] if hit else None
+    ref = hit["id"] if hit else None
+    kind = ("wall" if any(w["id"] == ref for w in walls) else
+            "object" if any(o["id"] == ref for o in objects) else "placement") if hit else None
+    forward = (math.cos(pose.yaw_rad), math.sin(pose.yaw_rad))
 
-    각 항목: mm(틈), need_mm(필요한 값, 없으면 None), ok, kind·ref(막고 있는 것), line(그릴 선의 양 끝 [본체 쪽, 막는 쪽]).
-    """
+    def point(offset_mm):
+        reach = size[2] / 2 + offset_mm / 1000
+        return [c + f * reach for c, f in zip(pose.center_xz, forward)]
+
+    def entry(start, actual, required, basis):
+        line = None if distance is None or actual is None else [point(start), point(distance)]
+        result = {**_entry(actual, required, kind, ref, line), "basis": basis}
+        if actual is not None and required is not None:
+            result["ok"] = actual + 1e-6 >= required
+            if result["ok"] is False and required - result["mm"] < 0.1:
+                result["mm"] = round(actual, 6)
+        if result["ok"] is True and not context["front_checked"]:
+            result["ok"] = None
+        return result
+
+    out = {}
+    if not upward:
+        basis = "unknown" if need is None else "assumed" if assumed else "official"
+        out["front"] = entry(0, distance, need, basis)
+        if need is not None and not assumed:
+            out["front"]["source"] = (front_requirement or {}).get("source") or {"url": product.source_url}
+    if cfg.passage_mm > 0:
+        start = need or 0
+        remaining = None if distance is None or distance < start - 1e-6 else max(0, distance - start)
+        out["passage"] = entry(start, remaining, cfg.passage_mm, "design")
+        out["passage"]["after_opening"] = need is not None
+    return out
+
+
+def measure(room: Room, product: Product, pose: Pose, cfg: FitConfig | None = None, others: Iterable[dict] = (),
+            hidden: Iterable[str] = (), base: float = 0.0, *,
+            front_requirement=None, excluded_ids=(), hidden_openings=(), include_front=True) -> dict:
+    """좌우는 가전 정면에서 본 방향이다. excluded_ids는 전방 시야에서만 뺀다."""
     size = product_size(product)
     if size is None:
         return {}
     w, h, d = size
     others, hidden = tuple(others), set(hidden)
     c = product.clearance_mm
+    required, dims = product.required_space_mm, product.product_dims_mm
+    side_needs = _side_clear(product) if required.w is None or required.w >= dims.w else (c.lateral("left"), c.lateral("right"))
+    _, back_need, top_need, unknown = _clear(product)
+    # 작은 장 치수는 설치 규칙에 쓰이지만, 다른 기준면의 몸체와 빼서 공식 이격 0 mm로 보여 주지 않는다.
+    back_known = "뒤" not in unknown and (c.back is not None or required.d is None or required.d >= dims.d)
+    top_known = "위" not in unknown and (c.top is not None or required.h is None or required.h >= dims.h)
+    back_need = back_need * 1000 if back_known else None
+    top_need = top_need * 1000 if top_known else None
+    hidden_openings = set(hidden_openings)
     ux, uy = math.cos(pose.yaw_rad - math.pi / 2), math.sin(pose.yaw_rad - math.pi / 2)
     vx, vy = -uy, ux
     cx, cy = pose.center_xz
@@ -152,7 +213,8 @@ def measure(room: Room, product: Product, pose: Pose, cfg: FitConfig | None = No
     def world(u: float, v: float) -> g.Pt:
         return (cx + ux * u + vx * v, cy + uy * u + vy * v)
 
-    obs = [(k, ref, [local(p) for p in poly], side) for k, ref, poly, side in _obstacles(room, others, hidden, base, base + h)]
+    obs = [(k, ref, [local(p) for p in poly], side)
+           for k, ref, poly, side in _obstacles(room, others, hidden, base, base + h, hidden_openings)]
 
     def nearest(axis: int, sign: int, half: float, band_half: float):
         """axis 방향(sign)으로 본체 면(half)에서 가장 가까운 것. 띠 = 다른 축의 본체 범위."""
@@ -180,8 +242,7 @@ def measure(room: Room, product: Product, pose: Pose, cfg: FitConfig | None = No
 
     out = {}
     side_mm = {}
-    for name, sign in (("left", -1), ("right", 1)):
-        own_side = c.lateral(name)
+    for name, sign, own_side in zip(("left", "right"), (-1, 1), side_needs):
         hit = nearest(0, sign, w / 2, d / 2)
         if hit is None:
             side_mm[name] = None
@@ -203,16 +264,22 @@ def measure(room: Room, product: Product, pose: Pose, cfg: FitConfig | None = No
         else:
             out["side_any"] = _entry(None, c.side_total)
     hit = nearest(1, -1, d / 2, w / 2)
-    out["back"] = (_entry(None, c.back) if hit is None else
-                   _entry(hit[0] * 1000, c.back, hit[1], hit[2], [world(0, -d / 2), world(0, -d / 2 - hit[0])], hit[4]))
+    out["back"] = (_entry(None, back_need) if hit is None else
+                   _entry(hit[0] * 1000, back_need, hit[1], hit[2], [world(0, -d / 2), world(0, -d / 2 - hit[0])], hit[4]))
     above = _above(room, rect(pose.center_xz, pose.yaw_rad - math.pi / 2, w, d), base + h, others, hidden)
-    if room.walls:
-        wall, _ = _nearest_wall(room, pose.center_xz)
+    visible_walls = [wall for wall in room.walls if wall.wall_id not in hidden]
+    if visible_walls:
+        visible = room.model_copy(update={"walls": visible_walls})
+        wall, _ = _nearest_wall(visible, pose.center_xz)
         if _wall_height(wall) > 0:
-            above.append((_wall_height(wall) - (base + h), "ceiling", wall.wall_id))
+            above.append((max(0, _wall_height(wall) - (base + h)), "ceiling", wall.wall_id))
     nearest_top = min(above, key=lambda x: x[0], default=None)
-    out["top"] = (_entry(None, c.top) if nearest_top is None else
-                  _entry(nearest_top[0] * 1000, c.top, nearest_top[1], nearest_top[2]))
+    out["top"] = (_entry(None, top_need) if nearest_top is None else
+                  _entry(nearest_top[0] * 1000, top_need, nearest_top[1], nearest_top[2]))
+    if include_front:
+        out.update(front_clearances(room, product, pose, cfg or FitConfig(), others, hidden, base,
+                                   front_requirement=front_requirement, excluded_ids=excluded_ids,
+                                   hidden_openings=hidden_openings))
     return out
 
 

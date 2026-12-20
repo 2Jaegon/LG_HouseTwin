@@ -264,6 +264,27 @@ class PlanMixin:
         return (spec.get("scope") == "kitchen" and bool(spec.get("zone_id"))
                 and (spec.get("reuse_ids") is not None or spec.get("appliance_first") or spec.get("furniture_review")))
 
+    def _planned_appliance_clearance(self, room, p, placements):
+        """편집기에서 보는 실제 장 부재·이웃 제품·벽과의 설치 이격."""
+        from recommender.pose import Pose
+
+        axes = {"left": "왼쪽", "right": "오른쪽", "side_any": "한쪽", "back": "뒤", "top": "위"}
+        issues = []
+        for app in placements:
+            if app.get("cab") or not self._cat(app["sku"]):
+                continue
+            prod = self.catalog.get(app["sku"])
+            pose = Pose(tuple(app["center_xz"]), app["yaw_rad"])
+            # 문과 통로는 각 가전의 배치 판정과 장 설치 검사에서 본다.
+            gaps = self._gaps(room, p, prod, pose, app["placement_id"], app.get("base_m") or 0, include_front=False)
+            for axis, gap in gaps.items():
+                if gap["ok"] is not False:
+                    continue
+                missing_mm = round(gap["need_mm"] - gap["mm"], 1)
+                issues.append({"code": "appliance_clearance", "level": "no", "ref": app["placement_id"],
+                               "label": f"{self._label(app)} · {axes[axis]} 설치 여유 {missing_mm:g} mm 부족"})
+        return issues
+
     def _candidate_assessment(self,room,q,spec,res,*,placements=None):
         from collections import Counter
         from .kitchen_design import movement_review,rank_key
@@ -282,6 +303,8 @@ class PlanMixin:
                        or (x.get("in_cab") and self._built_in_oven(x)))]
         actual = Counter(x["sku"] for x in appliances)
         blocked=list(res["blocking"])
+        if spec.get("scope") == "kitchen":
+            blocked.extend(i["label"] for i in self._planned_appliance_clearance(room, q, appliances))
         scene_by_id = {x["placement_id"]: x for x in q["scene_state"]["placements"]}
         for x in appliances:
             kind = required_cabinet(self._prod(x["sku"]))

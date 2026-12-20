@@ -10,7 +10,7 @@ import pytest
 from core.models import Clearance, Dims, Product, Room, ScannedDims, Wall
 from recommender.fit import FitConfig
 from recommender.gaps import fill_width, measure, slide_fix
-from recommender.pose import Pose
+from recommender.pose import Pose, check_pose
 
 UP = math.pi / 2
 CFG = FitConfig(margin_scanned_mm=30, margin_measured_mm=5)
@@ -157,3 +157,84 @@ def test_slide_fix_does_not_shrink_below_the_smallest_width_allowed():
     g = measure(room(), _cab_item(1300), Pose((1.604, 0.4), UP), CFG, others=[FRIDGE_PL, B_CAB])
     out = slide_fix(g, 1.3, stretch=True, min_w=0.65)
     assert out["w"] is None and out["short_mm"] == pytest.approx(700, abs=0.1)
+
+@pytest.mark.parametrize("center,free_mm", [((2.0, 2.185), 350), ((2.0, 2.385), 150)])
+def test_door_shortage_changes_with_same_washer_position(center, free_mm):
+    p = item(w=700, h=990, d=830, install="freestanding").model_copy(
+        update={"category": "washer", "door_swing_mm": 580}
+    )
+    pose = Pose(center, UP)
+    report = measure(room(), p, pose, CFG)
+    assert report["front"]["mm"] == free_mm
+    assert report["front"]["need_mm"] == 580
+    assert report["front"]["basis"] == "official"
+    assert report["front"]["ok"] is False
+    assert report["passage"]["ok"] is None
+    from recommender.pose import check_pose
+    reason = next(r for r in check_pose(room(), p, pose, CFG).reasons if r["code"] == "front_blocked")
+    assert (reason["have_mm"], reason["need_mm"], reason["short_mm"]) == (free_mm, 580, 580 - free_mm)
+
+
+def test_exact_builtin_front_rule_and_pedestrian_depth_are_independent():
+    p = item(w=598, h=815, d=567, sku="DUE6BGE", install="built_in").model_copy(update={"category": "dishwasher"})
+    from recommender.cabinet_fit import load_rules
+    from recommender.door_clearance import door_front_requirement
+    from recommender.pose import check_pose
+
+    requirement = door_front_requirement(p, load_rules().get(p.sku))
+    # Door has 10 mm spare. Only 10 mm remains for a person; that has its own design criterion.
+    result = measure(room(), p, Pose((2.0, 2.0665), UP), CFG, front_requirement=requirement)
+    assert (result["front"]["mm"], result["front"]["need_mm"], result["front"]["ok"]) == (600, 590, True)
+    assert (result["passage"]["mm"], result["passage"]["need_mm"], result["passage"]["basis"]) == (10, 600, "design")
+    pose = Pose((2.0, 2.3165), UP)
+    reason = next(r for r in check_pose(room(), p, pose, CFG, front_requirement=requirement).reasons
+                  if r["code"] == "front_blocked")
+    assert (reason["have_mm"], reason["need_mm"], reason["short_mm"]) == (350, 590, 240)
+    assert reason["source"]["reference_plane"] == "product_front"
+    unknown = measure(room(), p, pose, CFG)["front"]
+    assert unknown["basis"] == "unknown" and unknown["need_mm"] is None and unknown["ok"] is None
+
+
+def test_appliance_facing_an_opening_measures_to_the_next_real_obstacle():
+    from core.models import Opening
+    r = room()
+    r.openings.append(Opening(opening_id="opening", wall_id="w3", type="opening", offset_m=1.4,
+                              width_m=1.2, height_m=2.2))
+    p = item(w=700, h=990, d=830, install="freestanding").model_copy(
+        update={"category": "washer", "door_swing_mm": 580}
+    )
+    pose = Pose((2, 2.185), UP)
+    assert measure(r, p, pose, CFG)["front"]["mm"] is None
+    assert measure(r, p, pose, CFG, hidden_openings={"opening"})["front"]["mm"] == 350
+    from recommender.pose import check_pose
+    assert "front_blocked" not in {reason["code"] for reason in check_pose(r, p, pose, CFG).reasons}
+
+
+def test_upward_and_missing_door_dimensions_do_not_look_official():
+    p = item(install="freestanding")
+    position = Pose((2, 2), UP)
+    assert measure(room(), p, position, CFG)["front"]["basis"] == "assumed"
+    top_loader = p.model_copy(update={"category": "washer", "options": {"kind": "통돌이"}})
+    gaps = measure(room(), top_loader, position, CFG)
+    assert "front" not in gaps and gaps["passage"]["basis"] == "design"
+
+
+def test_rotation_preserves_product_left_and_right_with_asymmetric_requirements():
+    p = item().model_copy(update={"clearance_mm": Clearance(left=30, right=40, back=40, top=25)})
+    pose = Pose((0.365, 1.5), UP)
+    first = measure(room(), p, pose, CFG)
+    turned = measure(room(), p, Pose(pose.center_xz, pose.yaw_rad + math.pi), CFG)
+    assert (first["left"]["mm"], first["left"]["need_mm"], first["left"]["ref"]) == (15, 30, "w4")
+    assert (turned["right"]["mm"], turned["right"]["need_mm"], turned["right"]["ref"]) == (15, 40, "w4")
+
+
+def test_model_render_envelope_does_not_shift_official_door_reference_plane():
+    p = item(w=700, h=990, d=830, install="freestanding").model_copy(
+        update={"category": "washer", "door_swing_mm": 580}
+    )
+    visual = p.model_copy(update={"product_dims_mm": Dims(w=720, h=990, d=1030)})
+    original = Pose((2, 2.185), UP)
+    shifted = Pose((2, 2.285), UP)
+    result = check_pose(room(), visual, shifted, CFG, front_body=(p, original))
+    reason = next(row for row in result.reasons if row["code"] == "front_blocked")
+    assert (reason["have_mm"], reason["need_mm"], reason["short_mm"]) == (350, 580, 230)

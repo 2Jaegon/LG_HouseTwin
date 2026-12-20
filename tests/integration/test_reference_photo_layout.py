@@ -38,6 +38,8 @@ def test_unknown_island_details_keep_earlier_reference_revision():
     assert ref.layoutPreferences.island_position == "unknown"
     assert ref.layoutPreferences.island_alignment == "unknown"
     previous_payload = ref.model_dump(mode="json")
+    previous_payload.pop("photoSpace")
+    previous_payload.pop("photoPins")
     previous_payload["layoutPreferences"] = {
         key: previous_payload["layoutPreferences"][key] for key in ("primary", "alternatives", "confidence")
     }
@@ -77,6 +79,34 @@ def test_photo_dimensions_use_real_wall_and_preserve_appliances(kitchen):
     preview_products = [p["sku"] for p in response.json()["scene_state"]["placements"] if p["sku"] in SKUS]
     assert Counter(preview_products) == Counter(SKUS)
     assert service.get_project(pid) == baseline
+
+
+def test_generated_island_keeps_separate_photo_pin_colors(kitchen):
+    client, service, pid = kitchen
+    zid = zone(client, pid, [[0, 0], [6, 0], [6, 4.5], [0, 4.5]])
+    base = _reference().model_dump(mode="json")
+    base["photoSpace"] = "kitchen"
+    base["photoPins"] = [
+        {"surface": "island", "x": 610, "y": 699, "kind": "wood", "hex": "#9c755e"},
+        {"surface": "island_counter", "x": 480, "y": 510, "kind": "stone", "hex": "#dcd3c1"},
+        {"surface": "island_side", "x": 383, "y": 720, "kind": "stone", "hex": "#b1a99b"},
+    ]
+    base["materialPreferences"] = {key: value for p in base["photoPins"]
+                                   for key, value in ((p["surface"], p["hex"]), (p["surface"] + "_kind", p["kind"]))}
+    result = request(client, pid, scope="kitchen", zone_id=zid, skus=SKUS, reuse_ids=[],
+                     construction="keep", dining_mode="none", photo_mode="layout",
+                     island_functions=["storage"], reference_analysis=base)
+    card = next(card for card in result["candidates"] if card["layout"] == "island")
+    r = client.post(f"/api/projects/{pid}/assembly/candidates/preview", json={"spec": card["spec"], "apps": card["apps"]})
+    assert r.status_code == 200 and r.json()["ok"], r.text
+    state = r.json()["scene_state"]
+    island = state["kitchen_assembly"]["island"]
+    ids = set(island.get("placement_ids") or [island["placement_id"]])
+    tints = [x["cab"]["finish_tints"] for x in state["placements"] if x["placement_id"] in ids]
+    assert tints
+    assert {slot: tints[0][slot]["hex"] for slot in ("front", "top", "side")} == {
+        "front": "#9C755E", "top": "#DCD3C1", "side": "#B1A99B",
+    }
 
 
 def test_photo_plan_builds_and_keeps_cabinets_for_built_in_products(kitchen):

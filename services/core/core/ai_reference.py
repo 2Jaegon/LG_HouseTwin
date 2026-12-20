@@ -86,7 +86,112 @@ def _gemini_response_format() -> dict:
     properties = schema["properties"]
     properties.pop("analyzed_by", None)  # 서버가 기록한다.
     properties.pop("presetRules", None)  # 프리셋은 등록한 레퍼런스에서만 온다.
+    properties.pop("photoSpace", None)
+    properties.pop("photoPins", None)
+    schema.get("$defs", {}).pop("PhotoPin", None)
     return {"type": "json_schema", "json_schema": {"name": "PhotoReference", "schema": schema}}
+
+
+def analyze_pins(data: bytes, mime: str, ref_id: str, *, request: str | None = None) -> ReferenceAnalysis:
+    """Use the vision model for surface locations. Measure the colors in the uploaded image."""
+    from io import BytesIO
+    from statistics import median_low
+    from typing import Literal, get_args
+
+    from PIL import Image, ImageOps
+    from pydantic import BaseModel, ConfigDict, Field
+    from recommender.style_ref import Materials, PhotoPin, PhotoPoint, PhotoSpace
+
+    class PinScan(BaseModel):
+        model_config = ConfigDict(extra="forbid")
+        space: PhotoSpace
+        layout: Literal["straight", "l", "u", "galley", "island", "peninsula", "unknown"]
+        island_alignment: Literal["parallel", "perpendicular", "unknown"] = "unknown"
+        island_end: Literal["waterfall", "panel", "unknown"] = "unknown"
+        pins: list[PhotoPoint] = Field(max_length=13)
+
+    p = provider()
+    if p is None:
+        raise RefAIUnavailable("사진 분석 모델이 설정되지 않았어요.")
+    model = _model(p)
+    system = """주방 레퍼런스 사진에서 색을 잴 핀만 찾으세요.
+space: 실제 주방 사진이면 kitchen, 다른 방은 other, 방 사진이 아니면 not_room, 판단이 어려우면 unknown.
+layout: 사진의 주방 구성. 아일랜드 작업대가 있으면 island. 확실하지 않으면 unknown.
+island_alignment: 아일랜드가 벽면 장과 나란하면 parallel, 직각이면 perpendicular.
+island_end: 상판과 같은 재질이 끝판을 타고 흘러내리면 waterfall, 일반 측판이면 panel. 안 보이면 unknown.
+핀의 x와 y는 사진 왼쪽 위가 (0, 0), 오른쪽 아래가 (1000, 1000)인 정수 좌표입니다.
+상부장 도어 upper, 상부장 옆면 upper_side, 하부장 도어 lower, 하부장 옆면 lower_side,
+벽면 조리대 counter, 키큰장 도어 tall, 키큰장 옆면 tall_side를 구분하세요.
+아일랜드 도어 island, 윗면 island_counter, 끝판 island_side는 각각 따로 찍으세요.
+벽 wall, 벽 타일 backsplash, 바닥 floor도 명확하게 보이면 찍으세요.
+표면당 하나, 모서리·손잡이·가전·반사광·짙은 그림자에서 떨어진 대표 위치에 찍으세요.
+사진에서 보이는 면만 찍으세요. 색 이름이나 HEX 값은 쓰지 말고 재질만 고르세요.
+재질이 불명확하면 unknown. 다른 방이나 주방장을 볼 수 없는 사진이면 pins는 빈 목록입니다."""
+    user = "보이는 주방 면의 핀 좌표를 반환해 주세요."
+    if request:
+        user += "\n사진에서 먼저 볼 부위: " + json.dumps(request[:500], ensure_ascii=False)
+    try:
+        with Image.open(BytesIO(data)) as uploaded:
+            if uploaded.width * uploaded.height > 20_000_000:
+                raise ValueError("image is too large")
+            pixels = ImageOps.exif_transpose(uploaded).convert("RGBA")
+        small = pixels.convert("RGB")
+        small.thumbnail((1200, 1200))
+        encoded = BytesIO()
+        small.save(encoded, format="JPEG", quality=88)
+        b64 = base64.b64encode(encoded.getvalue()).decode()
+        if p in CHAT_PROVIDERS:
+            oc = chat_client(p, timeout=22, max_retries=0)
+            fmt = ({"type": "json_schema", "json_schema": {"name": "KitchenPhotoPins", "schema": _gemini_schema(PinScan.model_json_schema())}}
+                   if p == "gemini" else PinScan)
+            r = oc.chat.completions.parse(model=model, response_format=fmt, messages=[
+                {"role": "system", "content": system},
+                {"role": "user", "content": [{"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64}"}},
+                                            {"type": "text", "text": user}]}], **chat_extra(p, model))
+            message = r.choices[0].message
+            scan = PinScan.model_validate_json(message.content) if p == "gemini" else message.parsed
+        else:
+            import anthropic
+            client = anthropic.Anthropic(timeout=28, max_retries=0)
+            r = client.beta.messages.parse(model=model, max_tokens=1000, system=system, output_format=PinScan,
+                                           messages=[{"role": "user", "content": [
+                                               {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": b64}},
+                                               {"type": "text", "text": user}]}])
+            scan = getattr(r, "parsed_output", None)
+    except Exception as e:
+        log.warning("주방 사진 핀 분석 실패 (%s): %s", p, type(e).__name__)
+        raise RefAIFailed("사진의 가구 표면을 확인하지 못했어요.") from None
+    if scan is None:
+        raise RefAIFailed("사진 분석 결과가 비어 있어요.")
+
+    materials, points, locations = {}, [], set()
+    width, height = pixels.size
+    pixel = pixels.load()
+    radius = max(1, min(8, round(min(width, height) * .006)))
+    for pin in scan.pins if scan.space == "kitchen" else ():
+        x, y = round(pin.x / 1000 * (width - 1)), round(pin.y / 1000 * (height - 1))
+        if pin.surface in materials or (x, y) in locations:
+            continue
+        neighbors = (pixel[px, py] for py in range(max(0, y - radius), min(height, y + radius + 1))
+                     for px in range(max(0, x - radius), min(width, x + radius + 1)))
+        colors = [q[:3] for q in neighbors if q[3] >= 192]
+        if not colors:
+            continue
+        color = "#" + "".join(f"{median_low(channel):02x}" for channel in zip(*colors))
+        points.append(PhotoPin(**pin.model_dump(), hex=color))
+        locations.add((x, y))
+        materials[pin.surface] = color
+        field = Materials.model_fields.get(pin.surface + "_kind")
+        if field and pin.kind in get_args(field.annotation):
+            materials[pin.surface + "_kind"] = pin.kind
+    floor_kind = next((pin.kind for pin in points if pin.surface == "floor" and pin.kind in ("wood", "tile")), "unknown")
+    return ReferenceAnalysis(referenceId=ref_id, title="붙인 주방 사진", photoSpace=scan.space, photoPins=points,
+                             materialPreferences=Materials.model_validate(materials),
+                             colorPalette=list(dict.fromkeys(pin.hex for pin in points))[:8],
+                             layoutPreferences={"primary": scan.layout, "island_alignment": scan.island_alignment},
+                             detailPreferences={"floor_kind": floor_kind, "end_panel": scan.island_end},
+                             analyzed_by={"source": "사진 핀", "model": getattr(r, "model", None) or model,
+                                          "prompt_version": "pins-v1", "photo_checked": True})
 
 
 def analyze(data: bytes, mime: str, ref_id: str, client=None, *, request: str | None = None) -> ReferenceAnalysis:

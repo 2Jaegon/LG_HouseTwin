@@ -451,7 +451,8 @@ def replaced_openings(room: Room, placements: Iterable[dict]) -> set[str]:
 
 def check_pose(room: Room, product: Product, pose: Pose, cfg: FitConfig | None = None,
                others: Iterable[dict] = (), hidden: Iterable[str] = (), host: Optional[dict] = None,
-               base_m: Optional[float] = None, window_walls: Optional[Iterable[str]] = None) -> PoseResult:
+               base_m: Optional[float] = None, window_walls: Optional[Iterable[str]] = None, *,
+               front_requirement: dict | None = None, front_body: tuple[Product, Pose] | None = None) -> PoseResult:
     """window_walls: 스캔·도면에서 창이 있던 벽 id들. 주면 창·유리문은 그 벽에만 달 수 있다 (가벽은 따지지 않는다).
     host: 올려 둘 가구 윗면(surface_under 결과). 주면 그 높이에서 판정한다: 그 가구와는 겹쳐도 되고,
     키가 그 윗면보다 낮은 바닥 물건은 걸리지 않는다. 윗면 밖으로 나오면 불가.
@@ -461,8 +462,8 @@ def check_pose(room: Room, product: Product, pose: Pose, cfg: FitConfig | None =
     reasons: list[dict] = []
     verdicts: list[Verdict] = []
 
-    def add(code: str, v: Verdict, ref: str | None = None, label: str | None = None):
-        reasons.append({"code": code, "label": label or LABELS[code], "ref": ref, "verdict": v.value})
+    def add(code: str, v: Verdict, ref: str | None = None, label: str | None = None, **values):
+        reasons.append({"code": code, "label": label or LABELS[code], "ref": ref, "verdict": v.value, **values})
         verdicts.append(v)
 
     if size is None:
@@ -484,15 +485,18 @@ def check_pose(room: Room, product: Product, pose: Pose, cfg: FitConfig | None =
     F = rect(c, yaw, w_m, d_m)
     R = rect(c, yaw, w_m, d_m, left=left, right=right, back=back)
     M = rect(c, yaw, w_m, d_m, left=left + margin, right=right + margin, back=back + margin, front=margin)
-    front_mm, front_assumed = front_space(product, cfg)
-    # 문 열림 공간: 본체 앞면부터 문 열림 깊이만큼 (본체 폭)
-    D = None if front_mm is None else rect(c, yaw, w_m, d_m, back=-d_m, front=front_mm / 1000)
-    # 통행 공간: 문 열림 공간(빌트인은 본체 앞면) 앞으로 사람이 지나갈 통로. 일반 기준값이라 걸려도 조건부
+    # 공식 문 앞 기준면은 렌더 외곽 보정과 별도로 원래 제품 치수와 배치점을 쓴다.
+    front_product, front_pose = front_body or (product, pose)
+    fw, _, fd = product_size(front_product) or size
+    fc, fyaw = front_pose.center_xz, front_pose.yaw_rad - math.pi / 2
+    front_mm, front_assumed = front_space(front_product, cfg, front_requirement)
+    D = None if front_mm is None else rect(fc, fyaw, fw, fd, back=-fd, front=front_mm / 1000)
+    # 개폐량을 모를 때는 닫힌 제품 앞부터 통행을 본다. 일반 통행 기준이라 걸려도 조건부다.
     P = None
-    if product.category in DOOR_CATEGORIES and cfg.passage_mm > 0:
+    if front_product.category in DOOR_CATEGORIES and cfg.passage_mm > 0:
         start = (front_mm or 0) / 1000
-        P = rect(c, yaw, w_m, d_m, back=-(d_m + start), front=start + cfg.passage_mm / 1000)
-    passage_ref = None
+        P = rect(fc, fyaw, fw, fd, back=-(fd + start), front=start + cfg.passage_mm / 1000)
+    front_candidate = passage_candidate = False
 
     mounted = product.category in MOUNTED
     # 문 앞을 막을 일이 없는 것: 벽에 다는 문·창, 벽에 건 제품·후드, 바닥에 까는 러그
@@ -580,16 +584,36 @@ def check_pose(room: Room, product: Product, pose: Pose, cfg: FitConfig | None =
         elif overlaps(R, poly):
             add("clearance_blocked", Verdict.NO_FIT, ref)
         elif D is not None and overlaps(D, poly):
-            add("front_blocked", Verdict.NO_FIT, ref, label=DOOR_BLOCKED_LABEL if mounted else None)
+            if product.category in DOOR_CATEGORIES:
+                front_candidate = True
+            else:
+                add("front_blocked", Verdict.NO_FIT, ref, label=DOOR_BLOCKED_LABEL if mounted else None)
         elif overlaps(M, poly):
             add("tight", Verdict.CONDITIONAL, ref)
-        elif P is not None and passage_ref is None and overlaps(P, poly):
-            passage_ref = ref
+        elif P is not None and overlaps(P, poly):
+            passage_candidate = True
     if mounted and not on_wall:
         add("not_on_wall", Verdict.NO_FIT, label=None if product.sku == DOOR_SKU else WINDOW_OFF_WALL_LABEL)
-    if passage_ref is not None and not any(r["code"] == "front_blocked" for r in reasons):
-        add("passage_narrow", Verdict.CONDITIONAL, passage_ref,
-            label=f"문을 열었을 때 앞 통로가 {cfg.passage_mm:.0f} mm보다 좁음")
+    if front_candidate or passage_candidate:
+        from .gaps import front_clearances
+        spaces = front_clearances(room, front_product, front_pose, cfg, others, hidden, base,
+                                  front_requirement=front_requirement, excluded_ids={host_id})
+        front = spaces.get("front", {})
+        passage = spaces.get("passage", {})
+        if front.get("ok") is False:
+            have, need = front["mm"], front["need_mm"]
+            short = round(need - have, 6)
+            assumed = "가정 " if front_assumed else ""
+            add("front_blocked", Verdict.NO_FIT, front["ref"], have_mm=have, need_mm=need,
+                short_mm=short, basis=front["basis"], source=front.get("source"),
+                label=f"문 앞 공간이 {short:g} mm 부족해요 (현재 {have:g} / {assumed}필요 {need:g} mm)")
+        elif passage.get("ok") is False:
+            have, need = passage["mm"], passage["need_mm"]
+            short = round(need - have, 6)
+            word = "문을 열었을 때 통로" if passage["after_opening"] else "제품 앞 통로"
+            add("passage_narrow", Verdict.CONDITIONAL, passage["ref"], have_mm=have, need_mm=need,
+                short_mm=short, basis="design",
+                label=f"{word}가 {short:g} mm 좁아요 (현재 {have:g} / 일반 기준 {need:g} mm)")
 
     # 천장: 가장 가까운 벽 높이 (후드는 천장에 닿게 다는 것이라 보지 않는다)
     if room.walls and not hood:
@@ -657,7 +681,7 @@ def check_pose(room: Room, product: Product, pose: Pose, cfg: FitConfig | None =
     if product.clearance_mm.side_total is not None:
         # 사각형 R에는 좌우 각각의 여유만 넣는다. 편측 조건은 실제 틈을 별도로 비교한다.
         from .gaps import measure
-        side_gaps = measure(room, product, pose, cfg, others, hidden, base)
+        side_gaps = measure(room, product, pose, cfg, others, hidden, base, include_front=False)
         side_gap = side_gaps.get("side_any") or {}
         if side_gap.get("ok") is False:
             add("side_clearance_blocked", Verdict.NO_FIT, side_gap.get("ref"),
@@ -679,7 +703,8 @@ def check_pose(room: Room, product: Product, pose: Pose, cfg: FitConfig | None =
     from .motion_space import check_motion_space
     for check in check_motion_space(room, product, pose, others=others, hidden=hidden, base=base):
         state = Verdict(check["verdict"])
-        add(check["code"], state, check.get("ref"), label=check["label"])
+        details = {k: v for k, v in check.items() if k not in {"code", "verdict", "ref", "label"}}
+        add(check["code"], state, check.get("ref"), label=check["label"], **details)
     v = worst(verdicts) if verdicts else Verdict.FIT
     return PoseResult(v, pose, reasons, F, R, (w_m, h_m, d_m), base, host_id)
 

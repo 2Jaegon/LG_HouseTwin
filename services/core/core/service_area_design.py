@@ -89,14 +89,12 @@ class AreaDesignMixin:
                   {"kitchen": "주방", "living": "거실", "bedroom": "방"}.get(selected["purpose"], "선택 영역")}
         kitchen = selected["purpose"] == "kitchen"
         changes = {"remove_ids": [], "remove_skus": [], "keep_labels": [], "remove_labels": []}
-        if not confirmation and cabinet_finishes_only(prompt):
-            data = self._read_photo(photo, prompt=prompt)
-            if not data:
-                return {**result, "status": "unreadable", "message": "사진 속 가구의 마감을 읽지 못했어요."}
-            ref = style_ref.validate(data)
-            return {**result, "status": "ready", "mode": "finish", "preview": "finishes",
-                    "area_action": "cabinet_finishes", "reference": ref.model_dump(mode="json"), "object_changes": changes,
-                    "message": "사진에서 읽은 도어·상판·측판 마감만 현재 가구에 미리 입혀요."}
+        cabinet_only = not confirmation and cabinet_finishes_only(prompt)
+        use_pins = cabinet_only or kitchen or not prompt
+        pinned = self._read_photo(photo, prompt=prompt, pins=True) if use_pins else None
+        if cabinet_only or (not prompt and pinned and pinned.get("photoSpace") == "kitchen"
+                            and any(self._photo_cabinet_members(p, selected).values())):
+            return self._cabinet_photo_turn(selected, pinned)
         intent = {} if confirmation else read_photo_intent(prompt)
         skus = list(draft.get("skus") or [])
         token, report = None, []
@@ -137,12 +135,13 @@ class AreaDesignMixin:
         scope = "plans" if not preserve_scene and not pending_empty and (layout or needs_arrangement) else "finishes"
         if scope == "finishes" and token:
             layout = False
-        data = self._read_photo(photo, prompt=prompt)
+        data = pinned if use_pins else self._read_photo(photo, prompt=prompt)
         if data:
             ref = style_ref.validate(data)
             materials = ref.materialPreferences
             has_finishes = any(getattr(materials, part) for part in (
-                "lower", "upper", "tall", "island", "counter", "side", "island_counter", "island_side", "wall", "floor"))
+                "lower", "upper", "tall", "island", "counter", "side", "upper_side", "lower_side", "tall_side",
+                "island_counter", "island_side", "wall", "floor"))
             geometry = ref.layoutPreferences
             has_layout = (geometry.primary != "unknown" or geometry.alternatives or geometry.island_aspect_ratio
                           or geometry.island_length_share or ref.tallUnitPreferences.block
@@ -162,6 +161,18 @@ class AreaDesignMixin:
         return {**result, "status": "unreadable",
                 "message": "사진에서 적용할 특징을 읽지 못했어요. 사진을 다시 첨부하거나 원하는 색·마감을 글로 알려 주세요."}
 
+    @staticmethod
+    def _cabinet_photo_turn(zone, data):
+        out = {"type": "design_photo", "zone_id": zone["zone_id"],
+               "zone_name": zone.get("name") or ("주방" if zone["purpose"] == "kitchen" else "선택 영역")}
+        if not data or (data.get("photoSpace") and not data.get("photoPins")):
+            return {**out, "status": "unreadable", "message": "사진 속 가구 마감을 읽지 못했어요. 같은 사진으로 다시 시도할 수 있어요."}
+        ref = style_ref.validate(data)
+        return {**out, "status": "ready", "mode": "finish", "preview": "finishes", "area_action": "cabinet_finishes",
+                "reference": ref.model_dump(mode="json"),
+                "object_changes": {"remove_ids": [], "remove_skus": [], "keep_labels": [], "remove_labels": []},
+                "message": "사진에서 찍은 핀의 색으로 기존 장의 도어·상판·측판을 미리 보여 드려요."}
+
     def _has_kitchen_arrangement(self, room, project, zone):
         polygon = zone["polygon_m"]
         state = project["scene_state"]
@@ -173,37 +184,62 @@ class AreaDesignMixin:
                    (obj.plan_builtin or obj.category in {"sink", "stove", "refrigerator", "dishwasher", "oven"})
                    and inside_placement(object_placement(obj), polygon) for obj in room.objects)
 
-    def _photo_finish_cabinets(self, p, material, members, preserve=()):
+    def _photo_finish_cabinets(self, p, material, members, preserve=(), *, pin_colors=False):
         from recommender.cabinet import palette
         pal = palette()
         used, labels = set(), []
+        by_id = {x["placement_id"]: x["cab"] for x in p["scene_state"]["placements"] if x.get("cab")} if pin_colors else {}
         group_names = {"upper": "상부장", "lower": "하부장", "tall": "키큰장", "island": "아일랜드"}
 
         def choose(field, palette_group):
             kind = getattr(material, field + "_kind")
-            return style_ref.nearest_photo_finish(getattr(material, field), pal[palette_group], kind)
+            color = getattr(material, field)
+            if pin_colors:
+                kind = {"mirror": "gloss", "glass": "gloss", "steel": "metal"}.get(kind, kind)
+                return style_ref.nearest_finish(color, pal[palette_group], kind)
+            return style_ref.nearest_photo_finish(color, pal[palette_group], kind)
 
         for group, ids in members.items():
             if not ids:
                 continue
             island = group == "island"
-            finish = {}
+            finish, sampled = {}, {}
             if "cabinet" not in preserve:
                 if panel := choose(group, "panel"):
                     finish.update(front=panel["id"], body=panel["id"])
+                    sampled["front"] = getattr(material, group)
                     labels.append(f"{group_names[group]} 도어 · {panel['label']}")
-                if side := choose("island_side" if island else "side", "side"):
+                side_field = group + "_side" if pin_colors or island else "side"
+                if side := choose(side_field, "side"):
                     finish["side"] = side["id"]
+                    sampled["side"] = getattr(material, side_field)
                     labels.append(f"{group_names[group]} 측판 · {side['label']}")
             if group in ("lower", "island") and "countertop" not in preserve:
-                top_field = "island_counter" if island and material.island_counter else "counter"
+                top_field = "island_counter" if island and (pin_colors or material.island_counter) else "counter"
                 if top := choose(top_field, "top"):
                     finish["top"] = top["id"]
+                    sampled["top"] = getattr(material, top_field)
                     labels.append(f"{'아일랜드 상판' if island else '상판'} · {top['label']}")
             if finish:
                 self._cab_set_finish(p, ids, finish)
+                if pin_colors:
+                    for ident in ids:
+                        by_id[ident].setdefault("finish_tints", {}).update(
+                            {slot: {"id": finish[slot], "hex": color.upper()} for slot, color in sampled.items()})
                 used.update(ids)
         return used, labels
+
+    def _photo_cabinet_members(self, project, zone):
+        state = project["scene_state"]
+        members = self._profile_members(project, zone)
+        hidden = set(state.get("hidden_objects") or ())
+        assigned = {ident for ids in members.values() for ident in ids}
+        for x in state["placements"]:
+            if ((x.get("cab") or {}).get("kind") == "island_storage" and x["placement_id"] not in hidden
+                    and x.get("planning_zone_id") in (None, zone["zone_id"])
+                    and x["placement_id"] not in assigned and inside_placement(x, zone["polygon_m"])):
+                members["island"].append(x["placement_id"])
+        return members
 
     def _area_cabinet_finishes(self, room, project, zone, request, commit):
         """사진의 가구 표면 세 곳만 칠한다. 배치·설치 판정·벽·바닥은 읽기 전용이다."""
@@ -223,15 +259,8 @@ class AreaDesignMixin:
 
         edited = copy.deepcopy(project)
         state = edited["scene_state"]
-        members = self._profile_members(edited, zone)
+        members = self._photo_cabinet_members(edited, zone)
         by_id = {x["placement_id"]: x["cab"] for x in state["placements"] if x.get("cab")}
-        hidden = set(state.get("hidden_objects") or ())
-        assigned = {ident for ids in members.values() for ident in ids}
-        for x in state["placements"]:
-            if ((x.get("cab") or {}).get("kind") == "island_storage" and x["placement_id"] not in hidden
-                    and x.get("planning_zone_id") in (None, zone["zone_id"])
-                    and x["placement_id"] not in assigned and inside_placement(x, zone["polygon_m"])):
-                members["island"].append(x["placement_id"])
 
         joined_tops = set()
         for run in (state.get("kitchen_assembly") or {}).get("runs", []):

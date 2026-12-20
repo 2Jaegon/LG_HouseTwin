@@ -532,6 +532,7 @@ class PoseIn(BaseModel):
     yaw_rad: float = 0.0
     snap: bool = True
     placement_id: Optional[str] = None
+    cabinet_id: Optional[str] = None
     size_m: Optional[list[float]] = Field(None, min_length=3, max_length=3, description="꾸미기 가구 크기 (m, 폭·높이·깊이)")
     base_m: Optional[float] = Field(None, ge=0, le=10, description="벽걸이 제품을 거는 높이 (바닥에서 밑면까지, m)")
     slot: bool = Field(True, description="빌트인을 가까운 장 줄에 끼워 넣기 (겹친 장은 칸을 내준다)")
@@ -2211,6 +2212,8 @@ def suggest(pid: str, body: SuggestIn, s: Service = S):
 @app.post("/api/projects/{pid}/pose-check")
 def pose_check(pid: str, body: PoseIn, s: Service = S):
     exact = {"strict": True, "installation_surface": body.installation_surface.model_dump() if body.installation_surface else None} if body.strict else {}
+    if body.cabinet_id is not None:
+        exact["cabinet_id"] = body.cabinet_id
     return s.pose_check(pid, body.sku, body.center_xz, body.yaw_rad, body.snap, body.placement_id, body.size_m, body.base_m, body.slot,
                         **exact)
 

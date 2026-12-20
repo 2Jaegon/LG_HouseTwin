@@ -429,7 +429,22 @@ class LayoutMixin:
         reference_design = None
         photo_labels = []
         photo = spec.get("photo_materials")
-        if photo and spec.get("zone_id") and not spec.get("design_profile_id"):
+        pinned = bool(ref and ref.photoPins)
+        if pinned and not spec.get("design_profile_id"):
+            from recommender import kitchen_palette
+            isl = asm.get("island") or {}
+            island_ids = set(isl.get("placement_ids") or [isl.get("placement_id")])
+            members = {group: [] for group in kitchen_palette.CAB_GROUPS}
+            for x in self._candidate_placements(q, spec):
+                cab = x.get("cab")
+                if not cab or cab["kind"] in ("filler", "end_panel"):
+                    continue
+                ident = x["placement_id"]
+                group = "island" if ident in island_ids else kitchen_palette.group_of(cab["kind"], None, cab["outer_mm"]["h"])
+                members[group].append(ident)
+            material = style_ref.Materials.model_validate(photo) if photo else ref.materialPreferences
+            _, photo_labels = self._photo_finish_cabinets(q, material, members, spec.get("preserve_finishes") or [], pin_colors=True)
+        elif photo and spec.get("zone_id") and not spec.get("design_profile_id"):
             from recommender import style_ref
             owned_ids = {x["placement_id"] for x in self._candidate_placements(q, spec) if x.get("cab")}
             zone = self.get_zone(p0["project_id"], spec["zone_id"])
@@ -443,19 +458,19 @@ class LayoutMixin:
             owned=self._candidate_placements(q,spec)
             owned_ids={x["placement_id"] for x in owned if x.get("cab")}
             pal=palette()
-            fin={} if photo else {key:value["id"] for key,value in style_ref.finishes_for(ref,pal).items()}
+            fin={} if photo or pinned else {key:value["id"] for key,value in style_ref.finishes_for(ref,pal).items()}
             if fin:self._asm_set_finish(q,fin,placement_ids=owned_ids)
             # 상부·하부·키큰장의 관찰 색이 다르면 해당 장 그룹에만 반영한다.
             for field,kinds in (("upper",{"wall","glass_wall","hood_cab"}),("tall",{"tall","glass_tall","fridge","oven_tall","pantry"})):
                 color=getattr(ref.materialPreferences,field)
                 chosen=style_ref.nearest_finish(color,pal.get("panel",[]),getattr(ref.materialPreferences,field+"_kind"))
                 ids={x["placement_id"] for x in owned if (x.get("cab") or {}).get("kind") in kinds}
-                if not photo and chosen and ids:self._asm_set_finish(q,{"front":chosen["id"],"body":chosen["id"]},placement_ids=ids)
+                if not (photo or pinned) and chosen and ids:self._asm_set_finish(q,{"front":chosen["id"],"body":chosen["id"]},placement_ids=ids)
             # 아일랜드를 따로 칠한 사진이면 섬 장에만 (예: 대리석 섬)
             isl=asm.get("island") or {}
             isl_ids=set(isl.get("placement_ids") or ([isl["placement_id"]] if isl.get("placement_id") else []))&owned_ids
             chosen=style_ref.nearest_finish(ref.materialPreferences.island,pal.get("panel",[]),ref.materialPreferences.island_kind)
-            if not photo and chosen and isl_ids:self._asm_set_finish(q,{"front":chosen["id"],"body":chosen["id"]},placement_ids=isl_ids)
+            if not (photo or pinned) and chosen and isl_ids:self._asm_set_finish(q,{"front":chosen["id"],"body":chosen["id"]},placement_ids=isl_ids)
             # 레퍼런스의 기본 마감 조합: 부위별 마감을 이 설계안이 만든 장에만 입힌다 (배치·치수는 그대로)
             palette_label=None
             if ref.paletteId and not photo:
@@ -740,13 +755,21 @@ class LayoutMixin:
                     "label": "배치안을 확인하는 동안 집 조건이 바뀌었어요. 다시 미리 봐 주세요"}]}
         if spec.get("scope") and not spec.get("appliance_only"):
             q["scene_state"].setdefault("kitchen", {})["scope"] = "full" if spec["scope"] == "kitchen" else "wall"
+        owned = self._candidate_placements(q, spec) if spec.get("scope") == "kitchen" else None
         self._renumber(q, keep_assembly=bool(spec.get("appliance_only")))
-        self._asm_remember(p0, q, finishes=bool(spec.get("area_finishes")))  # 선택 영역 마감도 같은 되돌리기에 포함
-        p0["scene_state"] = q["scene_state"]
         if spec.get("furniture_moves"):
             from .service_furniture_review import posed_review_room
-            room = posed_review_room(room, p0, spec)
-        self._rejudge_all(room, p0)  # 판정 까닭이 미리 보기 이름(new…)이 아니라 실제 이름을 가리키게
+            room = posed_review_room(room, q, spec)
+        self._rejudge_all(room, q)  # 저장할 자리와 실제 ID로 판정한다
+        if owned is not None:
+            issues = self._planned_appliance_clearance(room, q, owned)
+            issues.extend({"code": "installation_blocked", "level": "no", "ref": x["placement_id"],
+                           "label": f"{self._label(x)} · 최종 자리에서 가구 본체·문 열림·설치 공간이 겹쳐요"}
+                          for x in owned if x.get("verdict") == "no_fit")
+            if issues:
+                return {"ok": False, "issues": issues}
+        self._asm_remember(p0, q, finishes=bool(spec.get("area_finishes")))  # 선택 영역 마감도 같은 되돌리기에 포함
+        p0["scene_state"] = q["scene_state"]
         self._save_project(p0)
         out = self._rebuild(pid)
         out["assembly_result"] = {"ok": True, "spec": spec,"assessment":res.get("assessment"),"installation":latest_install}

@@ -170,7 +170,9 @@ class CatalogPlacementMixin:
         visual, shift = review_product(prod)
         checked = Pose((pose.center_xz[0]+math.cos(yaw_rad)*shift, pose.center_xz[1]+math.sin(yaw_rad)*shift), pose.yaw_rad, pose.wall_id) if shift else pose
         result = check_pose(check_room, visual, checked, self.fit_cfg, others=[] if flat else self._others(p, exclude), hidden=hidden,
-                            host=host, base_m=base_m, window_walls={o.wall_id for o in check_room.openings if o.type == "window" and o.wall_id} or None)
+                            host=host, base_m=base_m,
+                            window_walls={o.wall_id for o in check_room.openings if o.type == "window" and o.wall_id} or None,
+                            front_requirement=self._front_requirement(prod), front_body=(prod, pose))
         result = self._model_pose_result(prod, result, shift)
         if base_m is not None and floats(prod) and abs(base_m-result.base_m) > 1e-6:
             add("installation_height_invalid", "선택한 높이가 바닥·천장 설치 범위를 벗어나요")
@@ -225,7 +227,8 @@ class CatalogPlacementMixin:
         out["base_m"] = r.base_m
         if r.size_m:
             out.update(self._catalog_model_metadata(prod, r.size_m, r.base_m))
-        out["gaps"] = self._gaps(room, p, prod, r.pose, exclude, r.base_m)
+        out["gaps"] = self._gaps(room, p, prod, r.pose, exclude, r.base_m, support_id=r.on)
+        out["placement_checks"] = self._placement_checks(room, p, prod, r, exclude)
         return out
 
     def _catalog_place(self, pid, p, room, prod, center_xz, yaw_rad, color, base_m, installation_surface):
