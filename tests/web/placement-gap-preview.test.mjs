@@ -20,7 +20,7 @@ function editor() {
     armedRouter: false, armedStart: false, lastHover: [1, 1], catalogDraft: null,
     flatSkus: () => ['decor:rug'], hangs: () => false, armedSize: () => [1, 2, 1], snapAt: (_sku, _size, xz, yaw) => ({xz, yaw}),
     slotArg: () => ({slot:false}), syncMode: noop, setHint: noop, renderLib: noop,
-    renderInspector: noop, renderDecorLib: noop, guideInfo: null, ghost: noop,
+    renderAct: noop, renderInspector: noop, renderDecorLib: noop, guideInfo: null, ghost: noop,
     showGaps: r => shown.push(gapNotes(r?.gaps).map(n => n.text)),
     showFollow: (_xz, _yaw, _size, verdict, sku) => models.push({sku, verdict}),
     post: (_url, args) => new Promise(resolve => pending.push({args, resolve})),
@@ -48,7 +48,7 @@ test('제품 교체 중 늦게 온 냉장고 판정을 새 모델에 칠하지 �
   assert.ok(models.every(m => m.verdict === 'unknown'));
   assert.equal(pending[1].args.sku, second);
   await respond(1, 9, 4);
-  assert.deepEqual(shown.at(-1).sort(), ['위 가구와 11 mm 더 띄워야 해요', '옆 제품과 46 mm 더 띄워야 해요'].sort());
+  assert.deepEqual(shown.at(-1).sort(), ['위 가구와 11 mm 더 띄워야 해요 (현재 9 / 필요 20 mm)', '오른쪽 제품과 46 mm 더 띄워야 해요 (현재 4 / 필요 50 mm)'].sort());
   ui.arm(noRule);
   assert.deepEqual(shown.at(-1), []);
   await respond(2, 0, 0);
@@ -98,4 +98,40 @@ test('카탈로그 미리보기에서 옆에 붙일 때 두 모델 중 더 큰 �
   env.snapWalls=()=>[{start:[-2,0],end:[2,0],t:.1}];
   const atWall=snap([0,.05+state.size_m[2]/2+.01],Math.PI/2);
   assert.ok(Math.abs((atWall.xz[1]-.05-state.size_m[2]/2)*1000-50)<1e-6);
+});
+
+test('맞춤장을 골라도 내부 가전의 최종 높이와 모델로 경고를 검사한다', async () => {
+  const {ctx, ui, pending, respond, shown} = editor();
+  ctx.selPl = 'cab';
+  ctx.project.scene_state.placements.push(
+    {placement_id:'cab', sku:'decor:cab_fridge', center_xz:[1,1], yaw_rad:0, cab:{}},
+    {placement_id:'app', sku:fridge, center_xz:[1.2,1], yaw_rad:0, base_m:.05, size_m:[1,2,1], in_cab:'cab'},
+  );
+  const sync = ui.syncNeed();
+  assert.equal(pending[0].args.placement_id, 'app');
+  assert.equal(pending[0].args.cabinet_id, 'cab');
+  assert.equal(pending[0].args.base_m, .05);
+  await respond(0, 9, 1);
+  await sync;
+  assert.deepEqual(shown.at(-1), ['오른쪽 제품과 3 mm 더 띄워야 해요 (현재 1 / 필요 4 mm)']);
+});
+
+test('저장 제품을 다른 자리로 갔다 돌아와도 첫 검사 응답을 되살리지 않는다', async () => {
+  const {ctx, ui, respond, shown} = editor();
+  ctx.selPl = 'saved';
+  const item = {placement_id:'saved', sku:fridge, center_xz:[1,1], yaw_rad:0, size_m:[1,2,1]};
+  ctx.project.scene_state.placements.push(item);
+  const before = ui.syncNeed();
+  item.center_xz = [2,1];
+  const moved = ui.syncNeed();
+  item.center_xz = [1,1];
+  const now = ui.syncNeed();
+  await respond(0, 9, 1);
+  await before;
+  await respond(1, 9, 2);
+  await moved;
+  assert.deepEqual(shown.at(-1), []);
+  await respond(2, 9, 3);
+  await now;
+  assert.deepEqual(shown.at(-1), ['오른쪽 제품과 1 mm 더 띄워야 해요 (현재 3 / 필요 4 mm)']);
 });

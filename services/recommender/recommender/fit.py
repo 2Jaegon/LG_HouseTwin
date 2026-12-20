@@ -156,20 +156,20 @@ def opens_upward(p: Product) -> bool:
     return lid is not None and math.isfinite(lid) and p.product_dims_mm.h is not None and lid > p.product_dims_mm.h
 
 
-def front_space(p: Product, cfg: FitConfig) -> tuple[Optional[float], bool]:
-    """일반 가전의 앞쪽 문 열림 공간(mm). 빌트인·빌트인 핏이거나 문이 없으면 None.
-    두 번째 값: LGE.COM 값이 없어 기본값(FIT_FRONT_DEFAULT_MM)을 가정했는지."""
-    if p.install_type != "freestanding":
-        return None, False
-    # 상향 뚜껑의 높이를 몰라도 전방 여닫이 문으로 바꾸어 검사하지 않는다.
+def front_space(p: Product, cfg: FitConfig, front_requirement: dict | None = None) -> tuple[Optional[float], bool]:
+    """공식 모델 기준, 공식 개방 스펙, 일반 독립형 가정 순으로 문 앞 필요량(mm)을 고른다."""
     if opens_upward(p):
+        return None, False
+    if front_requirement and front_requirement.get("confirmed") is True and front_requirement.get("mm"):
+        return front_requirement["mm"], False
+    if p.install_type != "freestanding":
         return None, False
     opened = p.install_mm.get("open_depth")
     if opened is not None and math.isfinite(opened) and p.product_dims_mm.d is not None and opened > p.product_dims_mm.d:
         return opened-p.product_dims_mm.d, False
     if p.door_swing_mm is not None:
         return p.door_swing_mm, False
-    if p.category in DOOR_CATEGORIES:
+    if p.category in DOOR_CATEGORIES and cfg.front_default_mm > 0:
         return cfg.front_default_mm, True
     return None, False
 

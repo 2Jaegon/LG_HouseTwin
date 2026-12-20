@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import math
 
+from . import geometry as g
 from .collide import env, span
 from .fit import opens_upward
 
@@ -33,9 +34,12 @@ def check_motion_space(room, product, pose, *, others=(), hidden=(), base=0.0):
     hidden = set(hidden)
 
     def block(ref, height):
+        have = round(max(0, height-base)*1000, 1)
+        short = round(lid-have, 1)
         checks.append({"code": "lid_open_height", "ref": ref, "verdict": "no_fit",
-                       "need_mm": lid, "have_mm": round((height-base)*1000, 1),
-                       "label": f"뚜껑 개방 높이 {lid:g} mm를 확보할 수 없어요"})
+                       "need_mm": lid, "have_mm": have, "short_mm": short,
+                       "direction": "top", "basis": "official",
+                       "label": f"뚜껑을 열 위 공간이 {short:g} mm 부족해요 (현재 {have:g} / 필요 {lid:g} mm)"})
 
     visible = room.model_copy(update={"walls": [x for x in room.walls if x.wall_id not in hidden]})
     if visible.walls and lid:
@@ -71,18 +75,35 @@ def check_motion_space(room, product, pose, *, others=(), hidden=(), base=0.0):
     if envelope:
         right = values.get("opening_right")
         if right in (0, 1):
+            from .gaps import _clip
             extra = max(0, ow/1000-w)
-            opened = rect(pose.center_xz, pose.yaw_rad-math.pi/2, w, d,
-                          left=extra if right == 0 else 0, right=extra if right == 1 else 0,
-                          front=max(0, od/1000-d))
+            forward = max(0, od/1000-d)
+            angle = pose.yaw_rad
+            u, f = (math.sin(angle), -math.cos(angle)), (math.cos(angle), math.sin(angle))
+            opened = rect(pose.center_xz, angle-math.pi/2, w, d,
+                          left=extra if right == 0 else 0, right=extra if right == 1 else 0, front=forward)
             for ob in obstacles:
                 if any(key not in ob for key in ("y0", "y1", "poly")):
                     checks.append({"code": "open_geometry_unknown", "ref": ob.get("id"), "verdict": "conditional",
                                    "label": "벽·장애물 치수가 없어 개방 공간을 모두 확인할 수 없어요"})
                     continue
                 if ob["y1"] > base+EPS and ob["y0"] < base+h-EPS and overlaps(opened, ob["poly"]):
-                    checks.append({"code": "open_envelope", "ref": ob["id"], "verdict": "no_fit",
-                                   "label": f"공식 열린 외곽 {ow:g} × {od:g} mm 확보 범위에 장애물이 있어요"})
+                    check = {"code": "open_envelope", "ref": ob["id"], "verdict": "no_fit", "basis": "official",
+                             "label": f"공식 열린 외곽 {ow:g} × {od:g} mm 확보 범위에 장애물이 있어요"}
+                    local = [(g.dot(delta, u), g.dot(delta, f))
+                             for delta in (g.sub(q, pose.center_xz) for q in ob["poly"])]
+                    strip = _clip(local, 1, -d/2, d/2+forward)
+                    sign = 1 if right else -1
+                    lateral = [sign*q[0] for q in strip]
+                    if extra > EPS and lateral and max(lateral) > w/2+EPS:
+                        have = round(max(0, min(lateral)-w/2)*1000, 1)
+                        need = round(extra*1000, 1)
+                        if have < need:
+                            short = round(need-have, 1)
+                            direction, label = ("right", "오른쪽") if right else ("left", "왼쪽")
+                            check.update(direction=direction, have_mm=have, need_mm=need, short_mm=short,
+                                         label=f"문을 열 {label} 공간이 {short:g} mm 부족해요 (현재 {have:g} / 필요 {need:g} mm)")
+                    checks.append(check)
         checks.append({"code": "open_path_unknown", "verdict": "conditional",
                        "label": "열린 전체 외곽과 숨은 힌지·서랍의 실제 이동 경로는 별도로 확인해 주세요"})
     return checks
