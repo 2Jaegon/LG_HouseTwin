@@ -2108,6 +2108,10 @@ export function openRunEditor(mount, ctx, start = {}) {
     regionToken:()=>st.flow?designRegionToken(st.flow):null,
     photoContext:()=>st.flow?JSON.stringify([designRegionToken(st.flow),st.flow.draftRev,st.flow.previewId,draftOf(st.flow)]):null,
     previewPhoto,
+    previewPhotoInZone: response => {
+      if (st.flow?.zone?.zone_id !== response.zone_id && !chooseZone(response.zone_id)) return false;
+      return previewPhoto(response);
+    },
     photoPreviewActive: () => st.hdTab === 'preview' && !!st.flow?.photoDesign,
     photoPreviewSource: () => st.flow?.photoDesign || null,
     pickingDesignZone,

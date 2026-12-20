@@ -5,7 +5,7 @@ import vm from 'node:vm';
 import { newFlow, planRequest, planSkus, photoSkus } from '../../apps/web/js/planflow.js';
 
 import { kitchenCheckRequest } from '../../apps/web/js/kitchencheck.js';
-import { areaResultHtml, candidateDesignSpec } from '../../apps/web/js/areadesign.js';
+import { areaResultHtml, candidateDesignSpec, photoPinsHtml } from '../../apps/web/js/areadesign.js';
 const source = file => readFileSync(new URL(`../../apps/web/js/${file}.js`, import.meta.url), 'utf8');
 function actual(file, name, env) {
   const s = source(file);
@@ -20,6 +20,18 @@ const fixture = () => {
     zone: { zone_id: 'k' }, skus: ['R','D','D','O'], existing: { installed: { mode: 'keep', sku: 'D' } } });
   return fs;
 };
+test('shows each sampled color at its position on the uploaded photo', () => {
+  const image = 'data:image/png;base64,YQ==';
+  const pins = [{surface:'island_counter', x:300, y:520, hex:'#E9E3D5'},
+    {surface:'island_side', x:420, y:760, hex:'#B1845C'}, {surface:'floor', x:1001, y:800, hex:'#EEEEEE'}];
+  const html = photoPinsHtml(image, pins);
+  assert.match(html, /사진에서 찍은 색 2곳/);
+  assert.match(html, /--pin-x:30%;--pin-y:52%/);
+  assert.match(html, /아일랜드 상판/);
+  assert.match(html, /#B1845C/);
+  assert.doesNotMatch(html, /#EEEEEE/);
+  assert.equal(photoPinsHtml('about:blank', pins), '');
+});
 const response = {
   type: 'design_photo', status: 'ready', zone_id:'k', zone_name:'주방', mode:'finish', preview:'finishes',
   message: '냉장고·기존 가구 유지 / 식기세척기 제외 / 사진의 색·마감 반영',
