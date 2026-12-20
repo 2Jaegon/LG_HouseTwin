@@ -47,7 +47,6 @@ export function furnitureCardsHtml(d) {
 // deps: post(url, body), pid, show(scene_state) → 보였으면 true, restore(), applied(응답), current() → 같은 영역·같은 설계 창이면 true
 export function furnitureFlow(d, deps) {
   let shown = null, busy = false, done = false;
-  const base = `/api/projects/${deps.pid}/design/furniture`;
   const drop = () => { if (shown !== null) { shown = null; deps.restore(); } };
   return {
     get shown() { return shown; },
@@ -57,7 +56,7 @@ export function furnitureFlow(d, deps) {
       if (!deps.current()) { drop(); return { ok: false, why: "stale" }; }
       busy = true;
       try {
-        const r = await deps.post(`${base}/preview`, furnitureBody(d, d.proposals[n]));
+        const r = await deps.post(`/api/projects/${deps.pid}/design/furniture/preview`, furnitureBody(d, d.proposals[n]));
         if (!deps.current() || !deps.show(r.scene_state)) { drop(); return { ok: false, why: "stale" }; }
         shown = n;
         return { ok: true };
@@ -76,7 +75,7 @@ export function furnitureFlow(d, deps) {
       if (!deps.current()) { drop(); return { ok: false, why: "stale" }; }
       busy = true;
       try {
-        const r = await deps.post(`${base}/apply`, furnitureBody(d, d.proposals[shown]));
+        const r = await deps.post(`/api/projects/${deps.pid}/design/furniture/apply`, furnitureBody(d, d.proposals[shown]));
         shown = null; done = true;
         deps.applied(r);
         return { ok: true };
