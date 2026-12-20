@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import copy
 import json
+from collections import Counter
 import math
 import re
 from functools import lru_cache
@@ -205,14 +206,18 @@ class FurnitureStyleMixin:
         return {i: it for i, it in items.items()
                 if in_poly(tuple(it["source"]["center_xz"] if it["placement"] else object_placement(it["source"])["center_xz"]), poly)}
 
-    def _fs_present(self, room, scene: dict, poly) -> set[str]:
-        """영역 안에 보이는 가구 분류 (고정한 것 포함, 가운데 기준)."""
+    def _fs_counts(self, room, scene: dict, poly) -> Counter:
+        """영역 안에 보이는 가구 분류별 개수 (고정한 것 포함, 가운데 기준)."""
         ss = scene["scene_state"]
         hidden = set(ss.get("hidden_objects") or [])
-        out = {self._fs_scan_cat(o) for o in room.objects
-               if o.object_id not in hidden and in_poly(tuple(object_placement(o)["center_xz"]), poly)}
-        out |= {self._fs_placement_cat(x) for x in ss["placements"] if x.get("center_xz") and in_poly(tuple(x["center_xz"]), poly)}
-        return out - {None}
+        out = Counter(self._fs_scan_cat(o) for o in room.objects
+                      if o.object_id not in hidden and in_poly(tuple(object_placement(o)["center_xz"]), poly))
+        out.update(self._fs_placement_cat(x) for x in ss["placements"] if x.get("center_xz") and in_poly(tuple(x["center_xz"]), poly))
+        out.pop(None, None)
+        return out
+
+    def _fs_present(self, room, scene: dict, poly) -> set[str]:
+        return set(self._fs_counts(room, scene, poly))
 
     def _fs_targets(self, room, p: dict, poly, purpose: str | None = None) -> tuple[list[dict], list[dict]]:
         """영역 안 가구: 바꿀 수 있는 것(targets)과 고정이라 두는 것(kept). 주방의 스캔 장·설비는 주방 설계 몫이라 둔다."""
@@ -311,8 +316,10 @@ class FurnitureStyleMixin:
                 why = "사진에 없는 가구라 그대로 둬요"
             if why:
                 kept.append({"id": t["id"], "label": t["label"], "reason": why})
+            elif cat == "chair" and (group := next((s for s in slots if s["cat"] == "chair" and s["mode"] == "replace"), None)):
+                group["group"].append(t)  # 의자는 식탁 둘레에 한꺼번에 다시 놓는다 (하나씩 바꾸면 남은 옛 의자와 겹친다)
             else:
-                slots.append({"mode": "replace", "cat": cat, "target": t})
+                slots.append({"mode": "replace", "cat": cat, "target": t, "group": [t]})
         if not only:
             have = {t["category"] for t in targets} | (self._fs_present(room, p, poly) & SINGLE)
             wanted = seen_kinds if seen is not None else DEFAULT_ADDS.get(purpose, ())
@@ -367,19 +374,20 @@ class FurnitureStyleMixin:
                 ranked = ranked[k:] + ranked[:k]
             if not ranked:
                 if t:
-                    kept.append({"id": t["id"], "label": t["label"], "reason": "비슷한 상세 모델이 없어 그대로 둬요"})
+                    kept += [{"id": g["id"], "label": g["label"], "reason": "비슷한 상세 모델이 없어 그대로 둬요"} for g in slot["group"]]
                 else:
                     left.append(f"{CATEGORY_KO[cat]}: 비슷한 상세 모델이 없어요")
                 continue
-            removed = self._fs_take_out(ss, t) if t else None
+            group = slot.get("group") or []
+            removed = [(g, self._fs_take_out(ss, g)) for g in group]
             got = self._fs_find(room, scene, poly, slot, ranked, traits, anchors, reserved, ask)
             if got is None:
-                if t:
-                    self._fs_put_back(ss, t, removed)
-                    kept.append({"id": t["id"], "label": t["label"], "reason": "새 모델이 이 자리에 들어가지 않아 그대로 둬요"})
-                elif cat == "island":
+                for g, out in removed:
+                    self._fs_put_back(ss, g, out)
+                    kept.append({"id": g["id"], "label": g["label"], "reason": "새 모델이 이 자리에 들어가지 않아 그대로 둬요"})
+                if not t and cat == "island":
                     left.append(f"아일랜드: 장 앞과 뒤에 통로 {PASSAGE_M[0]:.1f} m를 남길 자리가 없어 넣지 않았어요")
-                else:
+                elif not t:
                     left.append(f"{CATEGORY_KO[cat]}: 영역 안에 놓을 자리가 없어 넣지 않았어요")
                 continue
             for r, size, c, yaw, res in got:
@@ -393,7 +401,12 @@ class FurnitureStyleMixin:
                             "center_xz": x["center_xz"], "yaw_rad": x["yaw_rad"],
                             "size_m": x["size_m"], "verdict": x["verdict"], "why": r["reasons"], "replaces": t["id"] if t else None})
             r = got[0][0]
-            if t:
+            if len(group) > 1:
+                for g in group:
+                    ops.insert(len(ops) - len(got), {"op": "remove", "placement_id": g["id"], "expect": g["expect"]} if g["placement"]
+                               else {"op": "hide", "object_id": g["id"], "expect": g["expect"]})
+                lines.append(f"기존 {CATEGORY_KO[cat]} {len(group)}개 → {r['label']} {len(got)}개")
+            elif t:
                 ops.insert(len(ops) - len(got), {"op": "remove", "placement_id": t["id"], "expect": t["expect"]} if t["placement"]
                            else {"op": "hide", "object_id": t["id"], "expect": t["expect"]})
                 moved = math.dist(got[0][2], self._fs_back_line(t, got[0][1]["size_m"][2])) > .05
@@ -597,7 +610,7 @@ class FurnitureStyleMixin:
             m = td / 2 + .05 + d / 2
             for s in offsets:
                 c = (table["center_xz"][0] + nx * k * m + ux * s, table["center_xz"][1] + nz * k * m + uz * s)
-                yaw = math.atan2(table["center_xz"][1] - c[1], table["center_xz"][0] - c[0])
+                yaw = math.atan2(-nz * k, -nx * k)  # 식탁 긴 변을 똑바로 본다 (가운데 점을 보면 옆자리 의자가 비스듬해 모서리에 걸린다)
                 res = self._fs_fits(room, tmp, poly, "chair", size, c, yaw, reserved)
                 if res is not None:
                     out.append((c, yaw, res))
@@ -737,6 +750,9 @@ class FurnitureStyleMixin:
         ss = scene["scene_state"]
         ss.setdefault("hidden_objects", [])
         movable = self._fs_movable(room, p, poly)
+        # 제안이 바꿀 수 있었던 가구만 (바꿀 상세 모델이 있는 종류, 주방 장·설비와 고정한 가구는 빼고)
+        open_ = {t["id"] for t in self._fs_targets(room, p, poly, zone.get("purpose"))[0] if t["category"] and not t["no_model"]}
+        done, taken = set(), Counter()
         for op in ops:
             kind = op.get("op")
             if kind not in ("hide", "remove", "add"):
@@ -744,25 +760,36 @@ class FurnitureStyleMixin:
             if kind == "add":
                 continue
             i = op.get("object_id") if kind == "hide" else op.get("placement_id")
+            if i in done:
+                raise Invalid("같은 가구를 두 번 바꿀 수 없어요")
+            done.add(i)
             it = movable.get(i)
-            if it is None or it["placement"] != (kind == "remove"):
+            if it is None or i not in open_ or it["placement"] != (kind == "remove"):
                 raise Conflict("바꿀 가구가 그 사이 바뀌었거나 이 영역에서 바꿀 수 없어요. 제안을 다시 만들어 주세요")
             now = it["source"] if it["placement"] else object_placement(it["source"])
             exp = op.get("expect") or {}
-            if exp and (math.dist(now["center_xz"], exp.get("center_xz", now["center_xz"])) > .01
-                        or abs((now.get("yaw_rad") or 0) - (exp.get("yaw_rad") if exp.get("yaw_rad") is not None else now.get("yaw_rad") or 0)) > .01):
+            if not isinstance(exp.get("center_xz"), (list, tuple)) or len(exp["center_xz"]) != 2:
+                raise Invalid("바꿀 가구의 지금 자리(expect)가 필요해요")
+            try:
+                off = math.dist(now["center_xz"], [float(v) for v in exp["center_xz"]])
+                turn = abs((now.get("yaw_rad") or 0) - float(exp.get("yaw_rad") if exp.get("yaw_rad") is not None else now.get("yaw_rad") or 0))
+            except (TypeError, ValueError):
+                raise Invalid("바꿀 가구의 지금 자리(expect)가 올바르지 않아요") from None
+            if off > .01 or turn > .01:
                 raise Conflict("바꿀 가구가 그 사이 옮겨졌어요. 제안을 다시 만들어 주세요")
+            taken[self._fs_placement_cat(it["source"]) if it["placement"] else self._fs_scan_cat(it["source"])] += 1
             if kind == "hide":
                 ss["hidden_objects"].append(i)
             else:
                 ss["placements"] = [x for x in ss["placements"] if x["placement_id"] != i]
-        present, adding = self._fs_present(room, scene, poly), []
-        for op in ops:
-            cat = (traits["variants"].get(fs.variant_of(traits, op.get("sku")) or "") or {}).get("category") if op["op"] == "add" else None
-            if cat in SINGLE and (cat in present or cat in adding):
+        # 한 영역에 하나인 종류(소파·테이블·TV장·식탁·아일랜드)는 뺀 만큼만, 없던 것은 하나만 더한다
+        left = self._fs_counts(room, scene, poly)
+        adding = Counter((traits["variants"].get(fs.variant_of(traits, op.get("sku")) or "") or {}).get("category")
+                         for op in ops if op["op"] == "add")
+        for cat, n in adding.items():
+            if cat in SINGLE and n > (taken[cat] if left[cat] else max(taken[cat], 1)):
                 ko = CATEGORY_KO[cat]
                 raise Conflict(f"기존 {ko}를 그대로 두고 새 {ko}를 더할 수 없어요. 제안을 다시 만들어 주세요")
-            adding.append(cat)
         reserved: list[tuple[list, str]] = []
         n = 0
         for op in ops:

@@ -368,3 +368,71 @@ def test_same_kept_items_are_counted_once_in_the_card(living, seen):
         lines = prop["summary"].split(" / ")
         assert len(lines) == len(set(lines)), prop["summary"]
         assert "의자 3개 유지" in lines, prop["summary"]
+
+
+def test_two_sofas_in_one_zone_can_both_be_replaced(living, seen):
+    """검토에서 찾은 것: 소파 둘을 각각 바꾸는 안을 '소파를 하나 더 둔다'로 보고 미리 보기·적용이 모두 409였다."""
+    c, svc, pid, zid = living
+    second = {"object_id": "sofa2", "category": "sofa", "bbox_m": {"w": 1.6, "h": .8, "d": .9},
+              "position": (1.4, .4, 2.0), "yaw_rad": 0.0}
+    svc._save_room(pid, _room(objects=[SOFA, TVSTAND, second]))
+    out = ask(c, pid, zid, "가구까지 이 느낌으로 바꿔줘", image=IMAGE)
+    assert out["proposals"]
+    for prop in out["proposals"]:
+        sofa_adds = sum(o["category"] == "sofa" for o in adds(prop))
+        sofa_hides = sum(o["op"] == "hide" and o["object_id"] in ("sofa1", "sofa2") for o in prop["ops"])
+        assert sofa_adds <= sofa_hides, prop["summary"]
+        r = c.post(f"/api/projects/{pid}/design/furniture/preview", json={"zone_id": zid, "ops": prop["ops"]})
+        assert r.status_code == 200, (prop["summary"], r.text)
+    assert any(sum(o["op"] == "hide" for o in p["ops"]) == 2 for p in out["proposals"]), [p["summary"] for p in out["proposals"]]
+
+
+def _dining(tmp_path):
+    svc = Service(storage=tmp_path / "st")
+    pid = svc.create_project_from_usdz((main.config.ROOT / "data/samples/synthetic_room.usdz").read_bytes(), "sample.usdz")["project_id"]
+    table = {"object_id": "tb1", "category": "table", "bbox_m": {"w": 1.4, "h": .74, "d": .8}, "position": (3.0, .37, 2.25), "yaw_rad": 0.0}
+    chairs = [{"object_id": f"ch{i}", "category": "chair", "bbox_m": {"w": .45, "h": .8, "d": .45},
+               "position": (x, .4, z), "yaw_rad": yaw} for i, (x, z, yaw) in
+              enumerate([(2.65, 1.55, 0.0), (3.35, 1.55, 0.0), (2.65, 2.95, 3.1416), (3.35, 2.95, 3.1416)])]
+    svc._save_room(pid, _room(objects=[table, *chairs]))
+    main.app.dependency_overrides[main.get_service] = lambda: svc
+    c = TestClient(main.app)
+    zid = c.post(f"/api/projects/{pid}/zones", json={"purpose": "dining", "polygon_m": [[0, 0], [6, 0], [6, 4.5], [0, 4.5]]}).json()["zone_id"]
+    return c, svc, pid, zid
+
+
+def test_old_chairs_are_replaced_together_around_the_table(tmp_path):
+    """검토에서 찾은 것: 의자를 하나씩 바꾸려 해서 남은 옛 의자와 겹치거나, 옛 의자마다 새 의자를 여럿 더했다."""
+    c, svc, pid, zid = _dining(tmp_path)
+    try:
+        out = ask(c, pid, zid, "북유럽풍으로 가구까지 바꿔줘")
+        assert out["type"] == "furniture_style" and out["proposals"], out.get("message")
+        olds = {f"ch{i}" for i in range(4)}
+        swapped = [p for p in out["proposals"] if any(o["category"] == "chair" for o in adds(p))]
+        assert swapped, [p["summary"] for p in out["proposals"]]
+        for prop in swapped:
+            hidden = {o["object_id"] for o in prop["ops"] if o["op"] == "hide"}
+            assert olds <= hidden, prop["summary"]
+            assert 2 <= sum(o["category"] == "chair" for o in adds(prop)) <= 4, prop["summary"]
+            assert "의자 4개" in prop["summary"], prop["summary"]
+        r = c.post(f"/api/projects/{pid}/design/furniture/apply", json={"zone_id": zid, "ops": swapped[0]["ops"]})
+        assert r.status_code == 200, r.text
+    finally:
+        main.app.dependency_overrides.clear()
+
+
+def test_apply_only_takes_what_the_planner_could_propose(living, seen):
+    """검토에서 찾은 것: 지금 자리(expect) 없이 보내거나, 같은 가구를 두 번 보내거나, 바꿀 수 없는 가구를 숨겨도 받았다."""
+    c, svc, pid, zid = living
+    prop = ask(c, pid, zid, "가구까지 이 느낌으로 바꿔줘", image=IMAGE)["proposals"][0]
+    hide = next(o for o in prop["ops"] if o["op"] == "hide")
+    before = svc.get_project(pid)
+    no_expect = [{k: v for k, v in o.items() if k != "expect"} for o in prop["ops"]]
+    twice = [hide, *prop["ops"]]
+    lamp = {"object_id": "lamp1", "category": "lamp", "bbox_m": {"w": .4, "h": 1.5, "d": .4}, "position": (5.5, .75, 1.0), "yaw_rad": 0.0}
+    svc._save_room(pid, _room(objects=[SOFA, TVSTAND, lamp]))
+    not_ours = [{"op": "hide", "object_id": "lamp1", "expect": {"center_xz": [5.5, 1.0], "yaw_rad": 1.5708}}, *[o for o in prop["ops"] if o["op"] == "add"]]
+    for ops in (no_expect, twice, not_ours):
+        r = c.post(f"/api/projects/{pid}/design/furniture/apply", json={"zone_id": zid, "ops": ops})
+        assert r.status_code in (409, 422), r.text
+    assert svc.get_project(pid)["scene_state"] == before["scene_state"]
