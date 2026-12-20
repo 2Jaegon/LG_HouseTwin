@@ -2482,6 +2482,7 @@ button[aria-busy="true"]::after { content: ""; display: inline-block; width: .85
 .studio.run-on.hd-on .bot { display: flex !important; top: calc(var(--topbar) + 60px); right: 10px; bottom: 10px; }
 .studio.hd-on .bot .bot-panel { width: min(410px, calc(32vw - 10px)); max-height: calc(100dvh - var(--topbar) - 80px); height: calc(100dvh - var(--topbar) - 80px); }
 .studio.hd-on .bot:not(.open) .bot-panel { display: none; }
+.studio.hd-photo-only .run-ed, .studio.hd-photo-only .hd-toggle { display: none; }
 .hd-toggle { display: none; }
 .hd-mine { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; background: var(--sheet, #fff); }
 .hd-mine header, .hd-detail header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
@@ -2525,6 +2526,9 @@ button[aria-busy="true"]::after { content: ""; display: inline-block; width: .85
   .studio.hd-on.hd-chat .run-ed { display: none; }
   .studio.hd-on.hd-chat .bot { top: calc(var(--topbar) + 56px); left: 6px; right: 6px; bottom: 6px; }
   .studio.hd-on.hd-chat .bot .bot-panel { width: 100%; height: 100%; max-height: none; }
+  .studio.run-on.hd-on.hd-photo-only .stage { grid-template-columns: 0 minmax(0, 1fr); margin-bottom: calc(min(42dvh, 340px) + 12px); }
+  .studio.run-on.hd-on.hd-photo-only .bot { display: flex !important; top: auto; left: 6px; right: 6px; bottom: 6px; }
+  .studio.hd-on.hd-photo-only .bot .bot-panel { width: 100%; height: min(42dvh, 340px); }
 }
 
 /* 카탈로그의 상단 분류·설계 진입은 고정하고 목록만 아래에서 스크롤한다. */
@@ -2583,6 +2587,9 @@ button[aria-busy="true"]::after { content: ""; display: inline-block; width: .85
 .catalog-section-title h3 { margin: 0 0 4px; font-size: 14px; }
 .hd-region-prompt { flex: 0 0 auto; padding: 10px; border-radius: 10px; background: var(--warm-grey); }
 .hd-region-prompt b { display: block; margin-bottom: 6px; }
+.hd-region-prompt.hd-photo-actions { background: transparent; padding: 0; }
+.hd-photo-actions .chips { justify-content: flex-end; }
+.hd-photo-actions p { margin: 0 0 6px; }
 .hd-people-editor summary { display: flex; align-items: center; gap: 8px; cursor: pointer; }
 .hd-people-editor summary::-webkit-details-marker { display: none; }
 .hd-people-editor summary span { color: var(--graphite); text-decoration: underline; }

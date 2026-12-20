@@ -114,7 +114,7 @@ export function areaFinishHtml(fs,h,{compact=false}={}){
  const finishes=h.areaFinishes?.()||[];
  return `<details class="${compact?'pfl-site hd-finish-parts':'pfl-step'}" data-panel-section="area-finishes"><summary>${compact?'부위별로 바꾸기':'이 영역 색·마감'}</summary>${['wall','floor'].map(kind=>`<p>${kind==='wall'?'벽지':'바닥'}</p><div class="re-chips">${compact?`<button type="button" class="ghost small" data-hd-area-finish="" data-kind="${kind}" aria-pressed="${!fs.selected_finishes?.[kind]}">현재 ${kind==='wall'?'벽지':'바닥'} 유지</button>`:''}${finishes.filter(f=>f.kind===kind).flatMap(f=>(f.tones||[]).map(t=>`<button type="button" class="ghost small${fs.selected_finishes?.[kind]?.id===f.id&&fs.selected_finishes?.[kind]?.tone===t.hex?' on':''}" data-hd-area-finish="${esc(f.id)}" data-kind="${kind}" data-tone="${esc(t.hex)}" aria-pressed="${fs.selected_finishes?.[kind]?.id===f.id&&fs.selected_finishes?.[kind]?.tone===t.hex}">${esc(t.name||f.label||f.id)}</button>`)).join('')||'<span class="hint-sm">사용 가능한 마감을 읽는 중이에요.</span>'}</div>`).join('')}${!compact&&Object.keys(fs.selected_finishes||{}).length?'<button type="button" class="ghost" data-hd-area-preview="finishes">영역 마감 미리보기</button>':''}<p class="hint-sm">선택한 영역에만 적용해요. 구분해 칠할 수 없는 면은 제한을 알려 드려요.</p></details>`;
 }
-export function photoPinsHtml(src, pins) {
+export function photoPinsHtml(src, pins, { compact = false } = {}) {
   if (typeof src !== "string" || !/^data:image\/(?:jpeg|png|webp);base64,[a-z0-9+/=]+$/i.test(src) || !Array.isArray(pins)) return "";
   const labels = {upper:"상부장 도어", upper_side:"상부장 측판", lower:"하부장 도어", lower_side:"하부장 측판",
     counter:"조리대 상판", tall:"키큰장 도어", tall_side:"키큰장 측판", island:"아일랜드 도어",
@@ -122,16 +122,25 @@ export function photoPinsHtml(src, pins) {
   const rows = pins.filter(p => p && Object.hasOwn(labels, p.surface) && /^#[0-9a-f]{6}$/i.test(p.hex)
     && Number.isInteger(p.x) && Number.isInteger(p.y) && Math.min(p.x,p.y)>=0 && Math.max(p.x,p.y)<=1000).slice(0,13);
   if (!rows.length) return "";
-  return `<details class="bot-photo-pins" open><summary>사진에서 찍은 색 ${rows.length}곳</summary>
+  return `<details class="bot-photo-pins"${compact ? '' : ' open'}><summary>${compact ? '사진 색 보기' : `사진에서 찍은 색 ${rows.length}곳`}</summary>
     <div class="bot-photo-map"><img src="${esc(src)}" alt="마감 위치를 표시한 레퍼런스 사진">
       ${rows.map((p,i)=>`<span aria-hidden="true" title="${labels[p.surface]}" style="--pin-x:${p.x/10}%;--pin-y:${p.y/10}%">${i+1}</span>`).join("")}
     </div><ol>${rows.map(p=>`<li><i aria-hidden="true" style="--swatch:${p.hex}"></i>${labels[p.surface]} <small>${p.hex.toUpperCase()}</small></li>`).join("")}</ol></details>`;
 }
 
 export function areaResultHtml(fs){
- const p=fs.areaPreview, photo=fs.photoDesign?.preview==='finishes', cabinetOnly=fs.areaAction==='cabinet_finishes';
- const title=cabinetOnly?'가구 마감 미리보기':fs.areaAction==='finishes'?'마감 미리보기':'미리보기';
- return `${fs.areaBusy?`<p role="status">${cabinetOnly?'기존 가구의 도어·상판·측판을 확인하는 중…':'선택 영역의 설치·배치를 확인하는 중…'}</p>`:''}${fs.areaError?`<p class="pfl-err" role="alert" data-panel-section="results">${esc(fs.areaError)}</p>`:''}${p?`<section class="pfl-step" data-panel-section="results"><h4>${title}</h4>${(p.notes||[]).map(n=>`<p>${esc(typeof n==='string'?n:n.label)}</p>`).join('')}${cabinetOnly?'':`<p>${p.installation_status==='fit'?'배치 조건 확인':'설치 확인 필요'}</p>`}${p.can_apply===false?'':`<button type="button" class="primary" data-hd-area-apply${fs.areaBusy?' disabled':''}>${cabinetOnly?'이 마감 적용':photo?'이 안 적용':'이 설계 적용'}</button>`}<button type="button" class="ghost" data-hd-area-cancel>취소</button></section>`:''}`;
+ if(fs.areaAction==='cabinet_finishes')return '';
+ const p=fs.areaPreview, photo=fs.photoDesign?.preview==='finishes';
+ const title=fs.areaAction==='finishes'?'마감 미리보기':'미리보기';
+ return `${fs.areaBusy?'<p role="status">선택 영역의 설치·배치를 확인하는 중…</p>':''}${fs.areaError?`<p class="pfl-err" role="alert" data-panel-section="results">${esc(fs.areaError)}</p>`:''}${p?`<section class="pfl-step" data-panel-section="results"><h4>${title}</h4>${(p.notes||[]).map(n=>`<p>${esc(typeof n==='string'?n:n.label)}</p>`).join('')}<p>${p.installation_status==='fit'?'배치 조건 확인':'설치 확인 필요'}</p>${p.can_apply===false?'':`<button type="button" class="primary" data-hd-area-apply${fs.areaBusy?' disabled':''}>${photo?'이 안 적용':'이 설계 적용'}</button>`}<button type="button" class="ghost" data-hd-area-cancel>취소</button></section>`:''}`;
+}
+
+export function cabinetPhotoControlsHtml({ preview, busy, writing, error }) {
+ const notice = error ? `<p role="alert">${esc(error)}</p>`
+  : busy ? `<p role="status">${writing ? '저장 중…' : '사진 마감 입히는 중…'}</p>`
+  : preview?.can_apply === false ? '<p role="status">바꿀 마감이 없어요.</p>' : '';
+ const apply = preview && preview.can_apply !== false ? `<button type="button" class="primary small" data-photo-finish-apply${busy ? ' disabled' : ''}>적용</button>` : '';
+ return `${notice}<div class="chips">${apply}<button type="button" class="ghost small" data-photo-finish-cancel${writing ? ' disabled' : ''}>${preview?.can_apply === false || error ? '닫기' : '취소'}</button></div>`;
 }
 /** 배치안의 스캔 가구 자세를 평면도와 3D에 같은 기준으로 적용한다. */
 export function previewObjectPoses(room, poses = {}, base = {}) {
