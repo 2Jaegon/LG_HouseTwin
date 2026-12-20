@@ -53,6 +53,20 @@ def test_household_size_ranks_fridge_capacity_without_making_it_a_filter():
     assert any("400" in r and "L" in r for r in why)
 
 
+def test_recommendation_prioritizes_only_eligible_placed_models():
+    result = rank_appliances(CATALOG, context(2), WALLS, {"wanted": ["refrigerator", "dishwasher"]},
+                             eligibility=lambda p: "검증됨" if p.sku in ("R1", "R2") else None,
+                             preferred_skus={"R1", "D12"})
+    assert result["groups"][0]["skus"] == ["R1", "R2"]
+    assert result["groups"][1]["empty"]["code"] == "model_installation_missing"
+    assert "D12" not in result["rows"]
+    mixed = rank_appliances(CATALOG, context(2), WALLS,
+                            {"wanted": ["refrigerator", "dishwasher"], "budget_krw": 2_000_000, "budget_scope": "total"},
+                            eligibility=lambda p: "검증됨" if p.sku in ("R1", "R2") else None, preferred_skus={"R1"})
+    assert mixed["groups"][0]["skus"] == ["R2"]
+    assert mixed["combination"]["items"] == []
+
+
 def test_cooktop_reason_uses_burner_count_from_the_model_for_pot_habit():
     out = rank_appliances(CATALOG, context(4), WALLS, {"wanted": ["cooktop"], "prefs": {"burners_min": 3}})
     assert out["groups"][0]["skus"][0] == "C3"

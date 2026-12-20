@@ -5,7 +5,7 @@ export const usesFurnitureReview = fs => guidedKitchen(fs) && !fs.no_appliances 
 export function preparedChoices(mode) {
   const choices = mode === 'buy'
     ? [['recommend', '우리 집에 맞는 가전 추천'], ['manual', '내가 직접 모델 고르기']]
-    : [['keep', '유지할 가전이 있어요'], ['buy', '모두 새로 살게요'], ['none', '가전 없이 가구·마감만']];
+    : [['keep', '유지할 가전이 있어요'], ['buy', '모두 새로 살게요']];
   return choices.map(([value, label]) => ({ action: 'prepare', mode: value, label }));
 }
 
@@ -20,7 +20,7 @@ export const SURVEY_QUESTIONS = {
 };
 
 export function surveyStep(summary) {
-  if (!summary?.guide_survey) return null;
+  if (!summary?.guide_survey || summary.appliance_picker_open) return null;
   if (!summary.people_count) return 'people';
   if (!summary.needs?.wanted?.length) return 'products';
   if (!summary.guide_budget_done && !summary.needs?.budget_krw &&

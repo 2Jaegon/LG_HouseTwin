@@ -12,7 +12,7 @@ test('유지 여부를 먼저 고른 뒤 새로 살 가전의 선택 방법이 �
   const modes = stage => areaChatChoices(stage).map(x => x.mode);
   assert.equal(areaChatQuestion(summary), '가전을 어떻게 준비할까요?');
   assert.deepEqual(areaChatChoices(summary), preparedChoices());
-  assert.deepEqual(modes(summary), ['keep', 'buy', 'none']);
+  assert.deepEqual(modes(summary), ['keep', 'buy']);
   assert.doesNotMatch(designAppsHtml(fs, {}), /data-hd-prepare="(?:recommend|manual)"/);
 
   const existing = designAppsHtml({...fs, pickMode:'keep'}, {});
@@ -142,17 +142,27 @@ test('사용자 메시지와 답변은 현재 질문 바로 앞에 쌓인다', (
 test('가구원 수가 저장되면 왼쪽 내 설계에서 수정하고 채팅에는 예산 질문만 표시한다', () => {
   const summary = {zone_id:'k', zone_name:'주방', zone_purpose:'kitchen', guided_kitchen:true,
     appliance_mode:'recommend', guide_survey:true, people_count:4, needs:{wanted:['dishwasher']}};
-  const panel = {dataset:{}, innerHTML:'', querySelector:()=>null, querySelectorAll:()=>[]};
+  const panel = {dataset:{}, innerHTML:'', replaceChildren(){this.innerHTML='';}, querySelector:()=>null, querySelectorAll:()=>[]};
   const env = {runEd:{designSummary:()=>summary},
     document:{getElementById:id=>id==='botLog'?{}:id==='hdRegionPrompt'?panel:null,querySelector:()=>null},
     waitingPhoto:null, botIn:{}, esc:String, surveyStep, areaChatQuestion, areaChatChoices, zoneName:z=>z.name,
     needsSummary:()=>''};
   const source = readFileSync(new URL('../../apps/web/js/remodel.js', import.meta.url), 'utf8');
   const sync = source.slice(source.indexOf('  function syncHauniPrompt(){'), source.indexOf('\n  const ask ='));
-  vm.runInNewContext(sync+'\nsyncHauniPrompt()',env);
+  const render = vm.runInNewContext(sync+'\nsyncHauniPrompt',env);
+  render();
   assert.match(panel.innerHTML, /얼마 정도 생각하세요/);
   assert.match(panel.innerHTML, /아직 미정/);
   assert.doesNotMatch(panel.innerHTML, /가구원 수 수정|data-chat-people/);
+
+  panel.previousElementSibling = { dataset: { photoDesignResult: '1' } };
+  render();
+  assert.equal(panel.hidden, true);
+  assert.equal(panel.innerHTML, '');
+  panel.previousElementSibling = { dataset: {} };
+  render();
+  assert.equal(panel.hidden, false);
+  assert.match(panel.innerHTML, /얼마 정도 생각하세요/);
 
   const zone = {zone_id:'k', name:'주방', purpose:'kitchen', polygon_m:[[0,0],[5,0],[5,4],[0,4]]};
   const fs = {hauni:true, areaFirst:true, scope:'kitchen', zone, skus:[], needs:summary.needs};
@@ -191,6 +201,9 @@ test('설문 답변 뒤 추천을 답변 말풍선으로 열면 질문 박스를
   assert.equal(panel.hidden,true);
   assert.equal(panel.innerHTML,'');
   summary.needs.budget_krw = null;
+  render();
+  assert.equal(panel.hidden,true);
+  summary.asked = null;
   render();
   assert.equal(panel.hidden,false);
   assert.match(panel.innerHTML,/얼마 정도 생각하세요/);

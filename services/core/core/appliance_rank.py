@@ -171,17 +171,21 @@ def _installation_checks(p):
     return checks
 
 
-def _rank_category(products, cat, needs, people, available, side, installation_doc):
+def _rank_category(products, cat, needs, people, available, side, installation_doc, eligibility, preferred_skus):
     budget, cap = needs.get("budget_krw"), (needs.get("caps") or {}).get(cat)
     unit_cap, qty = (needs.get("unit_caps") or {}).get(cat), _quantity(needs, cat)
     each = budget and needs.get("budget_scope") != "total"
     pool = [p for p in products if p.category == cat and not p.demo_only]
-    stats = {"total": len(pool), "fit": 0, "budget": 0, "min_price": None, "dimensions": 0, "specs": 0, "unknown_price": 0}
+    stats = {"total": len(pool), "modeled": 0, "fit": 0, "budget": 0, "min_price": None, "dimensions": 0, "specs": 0, "unknown_price": 0}
     rows = []
     prefs = needs.get("prefs") or {}
     cooktop_kind = prefs.get("cooktop_kind") if cat == "cooktop" else None
     heat_type = COOKTOP_LABELS[cooktop_kind] if cooktop_kind in ("induction", "radiant") else None
     for p in pool:
+        modeled = eligibility(p) if eligibility else None
+        if eligibility and not modeled:
+            continue
+        stats["modeled"] += 1
         fit = _fits(p, available, side) if available is not None else None
         if fit is False:
             continue
@@ -230,6 +234,12 @@ def _rank_category(products, cat, needs, people, available, side, installation_d
         evidence = installation_doc(p) if installation_doc else None
         if evidence:
             reasons.insert(0, evidence)
+        if modeled:
+            reasons.insert(0, modeled)
+        if p.sku in preferred_skus:
+            reasons.insert(0, "이 집에 이미 배치한 모델")
+        if preferred_skus and not sort:
+            key = [p.sku not in preferred_skus, *key]
         if installation_doc and not sort:
             key = [not evidence, *key]
         price_key = price if price is not None else math.inf
@@ -262,6 +272,8 @@ def _empty(cat, stats, needs, available, label=None):
     name = label or CAT_KO.get(cat, cat)
     if not stats["total"]:
         return {"code": "unregistered", "why": f"등록된 {name} 모델이 없어요", "adjust": ["모델번호를 확인하거나 다른 품목을 골라 주세요"]}
+    if not stats["modeled"]:
+        return {"code": "model_installation_missing", "why": f"3D 모델과 설치 기준을 모두 확인한 {name} 모델이 없어요", "adjust": []}
     if not stats["fit"]:
         code = "dimensions" if stats["dimensions"] else "specs" if stats["specs"] else "space"
         return {"code": code, "why": f"말씀하신 {'치수' if code == 'dimensions' else '사양' if code == 'specs' else '공간'} 안의 {name} 모델이 없어요",
@@ -295,7 +307,7 @@ def _combo(lists, budget):
     return states[min(states)][1] if states else None
 
 
-def rank_appliances(products, context, walls, needs=None, *, installation_doc=None) -> dict:
+def rank_appliances(products, context, walls, needs=None, *, installation_doc=None, eligibility=None, preferred_skus=()) -> dict:
     """전체 카탈로그 조회·추천. 설치 적합 판정이나 저장·선택을 하지 않는다."""
     products, needs = list(products), dict(needs or {})
     metadata = category_metadata(products)
@@ -317,7 +329,9 @@ def rank_appliances(products, context, walls, needs=None, *, installation_doc=No
     kitchen = context.get("kitchen") or {}
     side = min(kitchen.get("width_mm") or math.inf, kitchen.get("depth_mm") or math.inf) if walls else math.inf
     people = (context.get("household") or {}).get("minimum_people")
-    ranked = {c: _rank_category(products, c, needs if c in wanted or not wanted else {}, people, available, side, installation_doc) for c in cats}
+    preferred_skus = set(preferred_skus)
+    ranked = {c: _rank_category(products, c, needs if c in wanted or not wanted else {}, people, available, side,
+                                installation_doc, eligibility, preferred_skus) for c in cats}
     if exact_query:
         for rows, _ in ranked.values():
             rows.sort(key=lambda row: row["sku"] not in exact_query)  # 정확 SKU만 우선, 나머지 사용자 정렬은 유지
@@ -342,7 +356,11 @@ def rank_appliances(products, context, walls, needs=None, *, installation_doc=No
                            "deficit_krw": max(0, minimum - budget) if minimum is not None else None,
                            "minimum_total_krw": minimum, "price_complete": minimum is not None}
             for c in wanted:
-                ranked[c] = ([], {**ranked[c][1], "budget": 0})
+                rows, stats = ranked[c]
+                # In guided selection, a missing category or over-budget combination can
+                # still leave individually affordable verified models to compare.
+                individual = [r for r in rows if r["line_total_krw"] is not None and r["line_total_krw"] <= budget] if eligibility else []
+                ranked[c] = (individual, {**stats, "budget": len(individual)})
     elif budget and len(wanted) > 1 and scope is None:
         total_tops = [r["sku"] for r in combo] if combo else [None] * len(wanted)
         each_tops = [ranked[c][0][0]["sku"] if ranked[c][0] else None for c in wanted]

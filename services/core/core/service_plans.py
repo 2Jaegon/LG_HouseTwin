@@ -16,6 +16,7 @@ import hashlib
 import itertools
 import json
 import math
+from functools import lru_cache
 
 from recommender.areas import kind_of
 from recommender.layout_score import pick, score
@@ -27,6 +28,20 @@ from .kitchen_check import kitchen_check
 from .service_groups import OBJECT_KO
 from .service_layouts import LAYOUT_KO
 from .service_runs import plan_wall_cache
+from .config import ROOT
+
+
+@lru_cache(maxsize=1)
+def _appliance_model_inventory():
+    directory = ROOT / "apps/web/models/products"
+    try:
+        models = json.loads((directory / "index.json").read_text(encoding="utf-8"))["models"]
+    except (OSError, ValueError, KeyError):
+        return frozenset(), frozenset()
+    bodies = {sku for sku, model in models.items() if model.get("file") and (directory / model["file"]).is_file()}
+    interactive = {sku for sku in bodies if models[sku].get("layout") == "handoff" and models[sku].get("rig")
+                   and (directory / models[sku]["rig"]).is_file()}
+    return frozenset(bodies), frozenset(interactive)
 
 # 미리보기 만들기 한 요청 안에서 읽은 영역 (pid → list_zones). 배치안을 백 번 넘게 따져 볼 때마다 DB를 다시 읽지 않게
 _ZONES_MEMO: contextvars.ContextVar[dict | None] = contextvars.ContextVar("plan_zones_memo", default=None)
@@ -143,21 +158,40 @@ class PlanMixin:
         requirement = door_front_requirement(product, self.cab_rules.get(product.sku))
         return "공식 문 열림 공간 자료 확인" if requirement["confirmed"] else None
 
-    def _ranked_rows(self,context,walls,needs,prefer_install_docs=False):
+    def _modeled_installation(self, product):
+        bodies, interactive = _appliance_model_inventory()
+        if product.sku not in bodies or not product.on_sale or not all(
+                getattr(product.product_dims_mm, axis) for axis in "whd"):
+            return None
+        if product.category == "cooktop":
+            return self._installation_doc(product)
+        if product.sku not in interactive:
+            return None
+        if product.category == "dishwasher":
+            return "3D 문 열림 · 공식 설치 치수 확인" if self._installation_doc(product) else None
+        gap, space, size = product.clearance_mm, product.required_space_mm, product.product_dims_mm
+        envelope = lambda axis: getattr(space, axis) is not None and getattr(size, axis) is not None and getattr(space, axis) > getattr(size, axis)
+        lateral = (gap.lateral("left") is not None and gap.lateral("right") is not None) or gap.side_total is not None
+        if (lateral or envelope("w")) and (gap.top is not None or envelope("h")) and (gap.back is not None or envelope("d")):
+            return "3D 문 열림 · 등록된 설치 이격 확인"
+        return None
+
+    def _ranked_rows(self,context,walls,needs,prefer_install_docs=False,*,modeled_only=False,preferred_skus=()):
         """요청 품목 순서 → 품목 안 적합도 순 (core/appliance_rank.py). 행은 그룹 순서대로 펼친다."""
         from .appliance_rank import rank_appliances
         products = self.catalog.products if needs is not None else [p for p in self.catalog.products if p.on_sale and not p.demo_only]
-        out=rank_appliances(products,context,walls,needs,installation_doc=self._installation_doc if prefer_install_docs else None)
+        out=rank_appliances(products,context,walls,needs,installation_doc=self._installation_doc if prefer_install_docs else None,
+                            eligibility=self._modeled_installation if modeled_only else None, preferred_skus=preferred_skus)
         label="인원수 기반 추천" if context["household"].get("minimum_people") else "공간 기준 추천"
         rows=[{**out["rows"][sku],"label":label,"status":out["rows"][sku].get("install", "check")}
               for g in out["groups"] for sku in g["skus"]]
         return rows,{k:v for k,v in out.items() if k != "rows"}
 
-    def assembly_recommendations(self,pid,scope="kitchen",zone_id=None,wall_id=None,wall_range_mm=None,before_area=False,space=None,needs=None,comparison_people_count=None,prefer_install_docs=False):
+    def assembly_recommendations(self,pid,scope="kitchen",zone_id=None,wall_id=None,wall_range_mm=None,before_area=False,space=None,needs=None,comparison_people_count=None,prefer_install_docs=False,modeled_only=False):
         from .service import Invalid
         from .kitchen_context import planning_context,recommend_space_appliances
         p,room=self.get_project(pid),self.get_room(pid)
-        if needs is not None:
+        if needs is not None or modeled_only:
             # Product exploration is independent of automatic layout support and
             # the currently visible room. Only explicit dimensions constrain it.
             # The chosen region supplies context without inventing a house area.
@@ -169,7 +203,11 @@ class PlanMixin:
                     raise Invalid("비교할 가구원 수는 1~12명으로 입력해 주세요")
                 context["household"].update(people_count=comparison_people_count, minimum_people=comparison_people_count,
                     label=f"{comparison_people_count}인 비교", confirmed_count=False, source="hypothetical")
-            rows, extra = self._ranked_rows(context,[],needs,prefer_install_docs)
+            scene = p["scene_state"]
+            hidden = set(scene.get("hidden_objects") or [])
+            placed = {x["sku"] for x in scene["placements"] if not x.get("cab") and x["placement_id"] not in hidden}
+            rows, extra = self._ranked_rows(context,[],needs,prefer_install_docs,modeled_only=modeled_only,
+                                           preferred_skus=placed if modeled_only else ())
             data = {"stage":"catalog_conversation","context":context,"needs":needs,
                     "products":[self.catalog.get(row["sku"]).model_dump(mode="json") for row in rows]}
             revision = hashlib.sha256(json.dumps(data,sort_keys=True,ensure_ascii=False).encode()).hexdigest()

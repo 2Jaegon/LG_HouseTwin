@@ -164,6 +164,29 @@ class HomeMixin:
                                  "why": f"스캔한 {near} 자리라서 급배수가 근처에 있을 것 같아요 (추정)"})
         return {"owned": owned, "pins": pins}
 
+    def clear_scanned_appliances(self, pid: str) -> dict:
+        """Hide the scan's appliances as one undoable scene change."""
+        room = self._load_room(pid)
+        before = self.get_project(pid)
+        hidden = set(before["scene_state"].get("hidden_objects") or [])
+        categories = SCAN_TO_CAT.keys() | KITCHEN_CATS | LAUNDRY_CATS | {p.category for p in self.catalog.products}
+        categories |= {"washerDryer", "range", "hood", "kimchi"}
+        ids = sorted({obj.object_id for obj in room.objects if obj.category in categories and not obj.plan_builtin} - hidden)
+        if room.source == "floorplan_image" or not ids:
+            return {"removed": 0, "version": before["version"], "scene_state": before["scene_state"]}
+        after = copy.deepcopy(before)
+        self._hidden(after).extend(ids)
+        self._tidy_groups(after)
+        self._rejudge_all(self.get_room(pid), after)
+        self._asm_remember(before, after)
+        if self.get_project(pid)["version"] != before["version"]:
+            from .accounts import Conflict
+            raise Conflict("그 사이 장면이 바뀌었어요. 가전 준비 방법을 다시 선택해 주세요")
+        self._save_project(after)
+        self._rebuild(pid)
+        saved = self.get_project(pid)
+        return {"removed": len(ids), "version": saved["version"], "scene_state": saved["scene_state"]}
+
     # ---- 온보딩 ----
     def _cats(self) -> set[str]:
         return {x.category for x in self.catalog.products} | set(U._table()["categories"])

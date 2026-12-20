@@ -939,6 +939,7 @@ class DesignDraftIn(BaseModel):
     furniture_review_started: bool = False
     guide_survey: bool = False
     guide_budget_done: bool = False
+    appliance_picker_open: bool = False
     guide_fit: Optional[Literal["cabinet","cutout"]] = None
     guide_fit_done: bool = False
     people_count: Optional[int] = Field(None, ge=1, le=12, strict=True)
@@ -1775,6 +1776,7 @@ class PlansIn(BaseModel):
 
 class RecommendationsIn(BaseModel):
     prefer_install_docs: bool = Field(False, strict=True)
+    modeled_only: bool = Field(False, strict=True)
     comparison_people_count: Optional[int] = Field(None,ge=1,le=12)
     model_config = {"extra":"forbid"}
     needs: Optional[NeedsIn] = None
@@ -2427,6 +2429,11 @@ def regions():
 @app.put("/api/projects/{pid}/objects/hidden")
 def hide_objects(pid: str, body: HiddenManyIn, s: Service = S):
     return s.set_objects_hidden(pid, body.hidden, body.object_ids)
+
+
+@app.post("/api/projects/{pid}/objects/scanned-appliances/clear")
+def clear_scanned_appliances(pid: str, s: Service = S):
+    return s.clear_scanned_appliances(pid)
 
 
 @app.put("/api/projects/{pid}/objects/{oid}/pose")
