@@ -2204,7 +2204,15 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             out.append({**x, "side_mm": side or 0, **({"clearance_mm": clearance} if clearance else {})})
         return out
 
-    def _gaps(self, room: Room, p: dict, prod: Product, pose: Pose, exclude: str | None, base: float) -> dict:
+    def _front_requirement(self, prod: Product) -> dict | None:
+        if prod.category != "dishwasher":
+            return None
+        from recommender.door_clearance import door_front_requirement
+
+        return door_front_requirement(prod, self.cab_rules.get(prod.sku))
+
+    def _gaps(self, room: Room, p: dict, prod: Product, pose: Pose, exclude: str | None, base: float,
+              *, support_id: str | None = None, cabinet_id: str | None = None, include_front: bool = True) -> dict:
         if is_flat(prod.sku):
             return {}
         others = self._gap_others(p, exclude)
@@ -2213,7 +2221,13 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             others = [x for x in others if x.get("sku") not in self.CABINETS]
         elif prod.sku in self.CABINETS:
             others = [x for x in others if not self._inset(x.get("sku"))]
-        return measure_gaps(room, prod, pose, self.fit_cfg, others=others, hidden=self._blocked_off(p), base=base)
+        return measure_gaps(
+            room, prod, pose, self.fit_cfg, others=others, hidden=self._blocked_off(p), base=base,
+            front_requirement=self._front_requirement(prod) if include_front else None,
+            excluded_ids=tuple(x for x in (support_id, cabinet_id) if x),
+            hidden_openings=p["scene_state"].get("hidden_openings") or (),
+            include_front=include_front,
+        )
 
     def place_clearances(self) -> dict:
         """벽에 붙일 때 띄울 여유(mm) {sku: {side, back, top}}. 카탈로그 값과 다른 모델만. 판정은 카탈로그 값 그대로 본다.
@@ -2460,7 +2474,8 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         if self._site_entries(p) and (site := site_at(room, self._site_entries(p), pose.center_xz)):
             cfg = replace(cfg, margin_scanned_mm=cfg.margin_measured_mm)  # 줄자로 잰 자리: 실측 여유로 본다
         result = check_pose(room, visual, checked_pose, cfg, others=others, hidden=self._blocked_off(p), host=host, base_m=base_m,
-                            window_walls=window_walls)
+                            window_walls=window_walls, front_requirement=self._front_requirement(prod),
+                            front_body=(prod, pose))
         if site:
             result.reasons.append({"code": "site_measured", "label": site_label(site), "ref": site.get("back"), "verdict": "fit"})
         result = self._floor_result(room,p,prod,self._laundry_cap(p,exclude,self._model_pose_result(prod, result, shift)),exclude)
@@ -2734,13 +2749,22 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
 
     def pose_check(self, pid: str, sku: str, center_xz, yaw_rad: float = 0.0, snap: bool = True,
                    placement_id: str | None = None, size_m=None, base_m: float | None = None, slot: bool = True,
-                   strict: bool = False, installation_surface: dict | None = None) -> dict:
+                   strict: bool = False, installation_surface: dict | None = None,
+                   cabinet_id: str | None = None) -> dict:
         """저장하지 않고 판정만 (끌어서 옮기는 중 미리 보기)."""
         prod, room, p = self._item(sku, size_m), self.get_room(pid), self.get_project(pid)
+        if cabinet_id is not None:
+            return self._cabinet_pose_preview(room, p, prod, cabinet_id, placement_id)
+        cur = next((y for y in p["scene_state"]["placements"] if y.get("placement_id") == placement_id), None) if placement_id else None
+        if cur and cur.get("in_cab"):
+            if (cur["sku"] == sku and math.dist(center_xz, cur["center_xz"]) < 1e-6
+                    and abs(math.remainder(yaw_rad - cur["yaw_rad"], math.tau)) < 1e-6):
+                return self._cabinet_pose_preview(room, p, prod, cur["in_cab"], placement_id)
+            p = self._scratch(p)
+            self._find_placement(p, placement_id).pop("in_cab")
         if strict:
             return self._catalog_preview(room, p, prod, center_xz, yaw_rad, base_m, installation_surface, placement_id)
         pose = self._settle(room, p, prod, self._pose(room, prod, center_xz, yaw_rad, snap, p), placement_id)
-        cur = next((y for y in p["scene_state"]["placements"] if y.get("placement_id") == placement_id), None) if placement_id else None
         still = cur is not None and math.dist(pose.center_xz, cur["center_xz"]) < 1e-3  # 제자리 판정은 지금 자리 그대로
         bay = self._slot(room, p, prod, pose, placement_id) if slot and not still else None
         if bay:  # 장 칸에 끼운 모습으로 판정한다 (장은 저장할 때 자른다)
@@ -2751,7 +2775,8 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             base_m = cur.get("base_m") if cur.get("hung") else None
         r = self._judge(room, p, prod, pose, placement_id, base_m=base_m)
         out = r.to_dict()
-        out["gaps"] = self._gaps(room, p, prod, pose, placement_id, r.base_m)
+        out["gaps"] = self._gaps(room, p, prod, r.pose, placement_id, r.base_m, support_id=r.on)
+        out["placement_checks"] = self._placement_checks(room, p, prod, r, placement_id)
         return out
 
     def place_at(self, pid: str, sku: str, center_xz, yaw_rad: float = 0.0, snap: bool = True,

@@ -1302,6 +1302,7 @@ body:has(.studio) .onb :is(p, label, legend, .onb-chip) { word-break: keep-all; 
 .act-bar:has(.draft-info) { gap: 8px; padding: 8px 8px 8px 16px; }
 .act-bar .draft-info { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; max-width: 300px; margin-right: 4px; }
 .act-bar .draft-status { font-size: 14px; font-weight: 700; line-height: 1.35; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.act-bar .draft-warnings { display: grid; gap: 2px; max-height: 7em; overflow-y: auto; overflow-wrap: anywhere; color: var(--ink); line-height: 1.4; font-size: 12px; }
 .act-bar .draft-name { font-size: 12px; line-height: 1.35; color: var(--graphite); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .act-bar:has(.draft-info) > button { flex: none; height: 36px; min-height: 36px; }
 @media (max-width: 900px) {
