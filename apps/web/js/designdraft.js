@@ -86,6 +86,7 @@ export function displayedDesignSkus(root){
 export function designSummary(fs,displayedSkus=[],people=null) {
   const guided = guidedKitchen(fs);
   return { ...(guided?{guided_kitchen:true,guide_survey:!!fs.guide_survey,guide_budget_done:!!fs.guide_budget_done,
+    appliance_picker_open:!!fs.appliancePickerOpen,
     guide_fit:fs.guide_fit||null,guide_fit_done:!!fs.guide_fit_done,people_count:people||null,
     furniture_review_started:usesFurnitureReview(fs)&&!!fs.furniture_review_started}:{}),
     ...(fs.areaFirst?{area_first:true,zone_picker_3d:!!fs.hauni,zone_id:fs.zone?.zone_id||null,zone_name:fs.zone?zoneName(fs.zone):null,zone_purpose:fs.zone?.purpose||null,zones:(fs.zones||[]).map(z=>({zone_id:z.zone_id,name:z.name||'',purpose:z.purpose})),no_appliances:!!fs.no_appliances,appliance_mode:fs.catalogComparison?"recommend":fs.pickMode||null,needs_wall:!!fs.needs_wall,interests:[...(fs.interests||[])]}:{}),scope: fs.scope || null, skus: [...fs.skus], existing: Object.keys(fs.existing || {}).length, categories: [...(fs.wanted || [])],
@@ -112,7 +113,7 @@ function resetDraft(fs) {
   setScope(fs, null);
   if(fs.hauni){fs.areaFirst=true;fs.legacyWall=false;}
   Object.assign(fs, { skus: [], existing: {}, wanted: [], needs: null, construction: null, priority: null, finish: [], skipped: [], budget_krw: null,
-    detail: null, pickMode: null, keepExisting: null, asked: null, zone: undefined,areaDrafts:{},kitchenCheckAnswers:{},kitchenCheckPrompt:null,kitchenCheckSelection:null,kitchenCheckStarted:false,recommendationFocus:null,regionEpoch:(fs.regionEpoch||0)+1,design_profile_id:null,design_profile_label:null,designProfiles:[],designProfilesKey:null,designProfilesLoading:false,designProfilesError:null,designProfilesNotes:[],designProfilesScopeStatus:null,designProfileError:null,designProfileNote:null });
+    detail: null, pickMode: null, keepExisting: null, asked: null, appliancePickerOpen:false, zone: undefined,areaDrafts:{},kitchenCheckAnswers:{},kitchenCheckPrompt:null,kitchenCheckSelection:null,kitchenCheckStarted:false,recommendationFocus:null,regionEpoch:(fs.regionEpoch||0)+1,design_profile_id:null,design_profile_label:null,designProfiles:[],designProfilesKey:null,designProfilesLoading:false,designProfilesError:null,designProfilesNotes:[],designProfilesScopeStatus:null,designProfileError:null,designProfileNote:null });
   invalidateFlow(fs);
 }
 

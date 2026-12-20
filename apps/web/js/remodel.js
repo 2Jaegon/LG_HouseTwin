@@ -1855,7 +1855,7 @@ export async function customer(pid) {
   const readZones = async () => (zones = await zonesOrFill({ zones, ui: uiState(pid), read: () => api(`/api/projects/${pid}/zones`),
     fill: () => post(`/api/projects/${pid}/zones/from-rooms`, {}), onFill: markZoneFill }));
   const setRunScene = (scene) => {
-    const key = ss => JSON.stringify([ss.room_finishes || {}, ss.room_floors || {}]);
+    const key = ss => JSON.stringify([ss.room_finishes || {}, ss.room_floors || {}, ss.hidden_objects || []]);
     const changed = key(project.scene_state) !== key(scene);
     project.scene_state = scene;
     if (changed) {
@@ -6372,8 +6372,13 @@ export async function customer(pid) {
     const selected=!!summary.zone_id||summary.scope==='wall',question=summary.scope==='wall'?'벽 한 면 설계를 이어서 볼까요?':summary.asked==='finish_profiles'?areaChatQuestion(summary):result==='ready'?'첫 배치안을 만들었어요. 미리보기에서 확인해 보세요.':result==='review'?'배치 조건을 확인해 주세요.':areaChatQuestion(summary),selection=!summary.no_appliances&&['recommend','manual'].includes(summary.appliance_mode);
     const options=result&&summary.asked!=='finish_profiles'?[{label:'미리보기 보기',action:'show-plan'}]:areaChatChoices(summary);
     const survey = summary.guided_kitchen && summary.appliance_mode && !summary.needs_wall && !result && summary.asked !== 'finish_profiles' ? surveyStep(summary) : null;
+    if (survey === 'budget' && panel.previousElementSibling?.dataset?.photoDesignResult) {
+      panel.hidden = true;
+      panel.replaceChildren();
+      return;
+    }
     // 추천으로 넘어가는 버튼은 답변 말풍선에 있다. 답을 마친 설문 박스는 닫는다.
-    if (summary.guided_kitchen && summary.guide_survey && !summary.needs_wall && !survey && !result && summary.asked === 'appliance_selection') {
+    if (summary.guided_kitchen && summary.guide_survey && !summary.needs_wall && (!survey || survey === 'budget') && !result && summary.asked === 'appliance_selection') {
       panel.hidden = true;
       panel.replaceChildren();
       botIn.placeholder = '예) 더 저렴한 모델도 보여줘';
@@ -6578,6 +6583,10 @@ export async function customer(pid) {
       } else if (d.type === "design") {
         design.show(wait, d);
         if (image && d.photo_pins?.length) wait.insertAdjacentHTML("afterbegin", photoPinsHtml(image, d.photo_pins));
+        if (image && d.design?.plans?.length) {
+          wait.dataset.photoDesignResult = '1';
+          syncHauniPrompt();
+        }
       } else if (d.type === "edit") {
         design.edit(wait, d);
       } else if (d.type === "combos") {
