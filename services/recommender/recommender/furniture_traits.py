@@ -106,12 +106,13 @@ def forms(category: str, nodes: list[str], label: str) -> set[str]:
             out.add("legs_visible")
     label = label or ""
     out.update(form for keys, form in _LABEL_FORMS if any(k in label for k in keys))
-    if category in _TABLES:
-        if any(k in label for k in ("원형", "드럼")):
+    if category in _TABLES:  # 상판 모양은 근거(부품·이름)가 있을 때만 적는다
+        low = " ".join(n.lower() for n in nodes)
+        if any(k in label for k in ("원형", "드럼")) or "round_top" in low or "circular" in low:
             out.add("round")
-        if any(k in label for k in ("타원", "캡슐")):
+        if any(k in label for k in ("타원", "캡슐")) or "stadium" in low or "oval_top" in low:
             out.add("oval")
-        if not out & {"round", "oval", "curved"}:
+        if "슬랩" in label or "rectangle" in low:
             out.add("rectangular")
     if "chaise" in out and "· 좌" in label:
         out.add("chaise_left")
