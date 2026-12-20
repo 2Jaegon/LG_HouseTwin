@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
+import {Object3D, Quaternion, Vector3} from '../../apps/web/vendor/three/three.module.min.js';
+import {previewObjectPoses} from '../../apps/web/js/areadesign.js';
 
 const read = file => readFile(new URL('../../apps/web/js/'+file, import.meta.url), 'utf8');
 const remodel = await read('remodel.js');
@@ -32,31 +34,47 @@ test('3D review clicks consume the hit before any area switching or editing', ()
   assert.match(remodel.slice(review,route), /"object"[^\n]+"placement"[^\n]+pickReviewFurniture/);
 });
 
-test('scan previews translate only the moved object in 2D from the saved posed room', () => {
+test('scan previews transform only the moved object from the saved posed room', () => {
   const base = {table:{center_xz:[2,3],yaw_rad:1},other:{center_xz:[0,1],yaw_rad:2}};
-  const poses = {...base,table:{center_xz:[5,1],yaw_rad:1}};
-  const room = {objects:[{object_id:'table',position:[2,.5,3]}, {object_id:'other',position:[0,.7,1]}]};
-  const preview = vm.runInNewContext(extract(remodel,'reviewObjectScene')+';reviewObjectScene');
-  const result = preview(room,poses,base);
-  assert.deepEqual(plain(result.offsets),{table:[3,-2]});
-  assert.deepEqual(plain(result.room.objects[0].position),[5,.5,1]);
+  const poses = {...base,table:{center_xz:[5,1],yaw_rad:2}};
+  const room = {objects:[
+    {object_id:'table',position:[2,.5,3],yaw_rad:1},
+    {object_id:'other',position:[0,.7,1],yaw_rad:2},
+  ]};
+  const result = previewObjectPoses(room,poses,base);
+  assert.deepEqual(result.offsets,{table:[3,-2,1]});
+  assert.deepEqual(result.room.objects[0].position,[5,.5,1]);
+  assert.equal(result.room.objects[0].yaw_rad,2);
   assert.equal(result.room.objects[1],room.objects[1]);
   assert.deepEqual(room.objects[0].position,[2,.5,3]);
-  assert.equal(preview(room,base,base).room,room);
+  assert.equal(room.objects[0].yaw_rad,1);
+  assert.equal(previewObjectPoses(room,base,base).room,room);
 });
 
-test('3D preview movement restores original nodes and also applies to a late furniture mesh', () => {
-  const nodeAt = (x,y,z) => ({position:{x,y,z,clone(){return {...this};},copy(old){Object.assign(this,old);}}});
-  const nodes = [nodeAt(2,.3,3)], objectOffsetOrigins = new Map();
+test('3D preview restores original poses and transforms a late furniture mesh once', () => {
+  const nodeAt = (y) => {
+    const node = new Object3D();
+    node.position.set(2,y,3);
+    node.rotation.y = -.2;
+    return node;
+  };
+  const nodes = [nodeAt(.3)], objectOffsetOrigins = new Map();
+  const objectOffsetUp = new Vector3(0,1,0);
+  const initialOrientation = nodes[0].quaternion.clone();
+  const nextOrientation = new Quaternion().setFromAxisAngle(objectOffsetUp,-.2-Math.PI/2);
   const sync = vm.runInNewContext(extract(viewer,'restoreObjectOffsets')+'\n'+extract(viewer,'syncObjectOffsets')+';({syncObjectOffsets,restoreObjectOffsets})', {
-    objectOffsetOrigins, objectOffsets:{table:[3,-2]}, heldNodes:item=>item.id==='table'?nodes:[],
+    objectOffsetOrigins, objectOffsetUp, objectOffsets:{table:[3,-2,Math.PI/2]},
+    heldNodes:item=>item.id==='table'?nodes:[],
   });
   sync.syncObjectOffsets();
-  assert.deepEqual([nodes[0].position.x,nodes[0].position.y,nodes[0].position.z],[5,.3,1]);
+  assert.deepEqual(nodes[0].position.toArray(),[5,.3,1]);
+  assert.ok(nodes[0].quaternion.angleTo(nextOrientation) < 1e-6);
   sync.restoreObjectOffsets();
-  assert.deepEqual([nodes[0].position.x,nodes[0].position.z],[2,3]);
-  nodes.push(nodeAt(2,.1,3));
+  assert.deepEqual(nodes[0].position.toArray(),[2,.3,3]);
+  assert.ok(nodes[0].quaternion.angleTo(initialOrientation) < 1e-6);
+  nodes.push(nodeAt(.1));
   sync.syncObjectOffsets();
   sync.syncObjectOffsets();
-  assert.deepEqual(nodes.map(n=>[n.position.x,n.position.z]),[[5,1],[5,1]]);
+  assert.deepEqual(nodes.map(n=>n.position.toArray()),[[5,.3,1],[5,.1,1]]);
+  assert.ok(nodes.every(n=>n.quaternion.angleTo(nextOrientation) < 1e-6));
 });

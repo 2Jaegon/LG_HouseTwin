@@ -1089,17 +1089,22 @@ export function makeViewer(el, handlers = {}) {
   };
   let objectOffsets = {}, objectOffsetsKey = "{}";
   const objectOffsetOrigins = new Map();
+  const objectOffsetUp = new THREE.Vector3(0, 1, 0);
   const restoreObjectOffsets = () => {
-    for (const [node, position] of objectOffsetOrigins) node.position.copy(position);
+    for (const [node, {position, orientation}] of objectOffsetOrigins) {
+      node.position.copy(position);
+      node.quaternion.copy(orientation);
+    }
     objectOffsetOrigins.clear();
   };
   const syncObjectOffsets = () => {
     restoreObjectOffsets();
-    for (const [id, [dx, dz]] of Object.entries(objectOffsets)) {
+    for (const [id, [dx, dz, yaw]] of Object.entries(objectOffsets)) {
       for (const node of heldNodes({ kind: "object", id })) {
-        objectOffsetOrigins.set(node, node.position.clone());
+        objectOffsetOrigins.set(node, {position: node.position.clone(), orientation: node.quaternion.clone()});
         node.position.x += dx;
         node.position.z += dz;
+        if (yaw) node.rotateOnWorldAxis(objectOffsetUp, -yaw);
       }
     }
   };
@@ -2306,7 +2311,7 @@ export function makeViewer(el, handlers = {}) {
         announceScene(url, true, () => assetsLoading || shaders.busy); // 만드는 중 화면이 3D가 다 그려지길 기다린다
       }, undefined, () => { if (!alive || generation !== sceneLoadGeneration) return; announceScene(url, false); toast("3D 파일을 불러오지 못했습니다", true); });
     },
-    /** 미리보기에서만 스캔 가구를 평행 이동한다. 실제 장면을 받으면 원본 좌표에서 다시 시작한다. */
+    /** 미리보기에서만 스캔 가구의 위치와 방향을 바꾼다. 실제 장면을 받으면 원래 자세를 복원한다. */
     setObjectOffsets(offsets) {
       const key = JSON.stringify(offsets);
       if (key === objectOffsetsKey) return;

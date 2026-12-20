@@ -400,6 +400,7 @@ function furnitureReviewHtml(fs) {
   if (!fs.furniture_review_started) return "";
   const count = fs.clear?.length || 0;
   return `<section class="pfl-step" data-panel-section="furniture-review" aria-label="기존 가구 확인">
+    <p>옮길 수 있는 기존 가전과 가구를 함께 배치해요.</p>
     ${count ? `<div class="re-acts"><span>치울 가구 ${count}개</span><button type="button" class="link" data-hd-furniture-undo aria-label="마지막으로 고른 가구 되돌리기">되돌리기</button></div>` : ""}
     <button type="button" class="primary" data-hd-start-preview${!planReady(fs)||fs.busy ? " disabled" : ""}>미리보기</button>
     </section>`;
