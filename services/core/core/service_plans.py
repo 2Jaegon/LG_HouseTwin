@@ -275,7 +275,9 @@ class PlanMixin:
                 continue
             prod = self.catalog.get(app["sku"])
             pose = Pose(tuple(app["center_xz"]), app["yaw_rad"])
-            for axis, gap in self._gaps(room, p, prod, pose, app["placement_id"], app.get("base_m") or 0).items():
+            # 문과 통로는 각 가전의 배치 판정과 장 설치 검사에서 본다.
+            gaps = self._gaps(room, p, prod, pose, app["placement_id"], app.get("base_m") or 0, include_front=False)
+            for axis, gap in gaps.items():
                 if gap["ok"] is not False:
                     continue
                 missing_mm = round(gap["need_mm"] - gap["mm"], 1)
