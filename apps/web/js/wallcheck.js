@@ -273,7 +273,7 @@ function mount(pid, token, data, resolve, again) {
   const renderCard = () => {
     const card = $("wcCard");
     const w = mode === "expand" && selWall(), o = mode === "expand" && selOpening();
-    card.hidden = !w && !o;
+    card.hidden = !w && !o; card.dataset.orig = w ? `wc:${w.id}` : o ? `wco:${o.id}` : "-"; // 처음 값 기억 범위 (origval.js)
     if (!w && !o) { card.innerHTML = ""; return; }
     if (w) {
       const ws = movable(), L = Math.hypot(w.end[0] - w.start[0], w.end[1] - w.start[1]);

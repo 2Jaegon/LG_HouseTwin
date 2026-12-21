@@ -29,7 +29,7 @@ function setup() {
   const calls = [];
   const env = { THREE, createEdgePan, perspectiveWorldPerPixel, alive: true, walk: null, cam, ctl: { target: new THREE.Vector3(), enabled: false },
     edgePan: createEdgePan(), edgePointer: null, externalEdgeDrag: false, camGlide: null, held: null, dragging: null, down: null, grabbing: null,catalogDrag:null,catalogPreview:null,
-    stretchDrag: null, edgeDrag: null, ringDrag: null, lightDrag: null, opDrag: null, wallDrag: null, markDrag: null, boxDrag: null, rotKey: false, wallHoverMode: false, model: null,
+    stretchDrag: null, insideDrag: null, edgeDrag: null, ringDrag: null, lightDrag: null, opDrag: null, wallDrag: null, markDrag: null, boxDrag: null, rotKey: false, wallHoverMode: false, model: null,
     GRAB_PX: 6, CLICK_PX: 6, SPIN_RAD_PER_PX: .012, SNAP_RAD: Math.PI / 4,
     renderer: { domElement: { style: {}, getBoundingClientRect: () => rect, clientHeight: 600 }, shadowMap: { needsUpdate: false } },
     handlers: { onHoldMove: (h, at) => calls.push({ type: 'held', at: [...at], edgePanning: !!h.edgePanning }),
@@ -133,7 +133,7 @@ test('외부 새 가구 드래그도 명시적으로 시작한 동안에만 hove
 });
 
 test('회전·치수 조절·걷기 모드와 내려놓는 상태에서는 자동 이동을 즉시 종료한다', () => {
-  for (const [key, value] of [['rotKey', true], ['ringDrag', {}], ['stretchDrag', {}], ['walk', {}], ['lightDrag', {}]]) {
+  for (const [key, value] of [['rotKey', true], ['ringDrag', {}], ['stretchDrag', {}], ['insideDrag', {}], ['walk', {}], ['lightDrag', {}]]) {
     const e = setup(); e.held = heldGroup(); e.startEdgePan(pointer()); e[key] = value; e.edgePanTick(.016); assert.equal(e.edgePan.active(), false, key);
   }
   const e = setup(); e.held = { ...heldGroup(), dropping: true }; e.startEdgePan(pointer()); e.edgePanTick(.016); assert.equal(e.edgePan.active(), false);

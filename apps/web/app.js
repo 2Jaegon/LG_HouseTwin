@@ -8,6 +8,7 @@ import { setupInstall } from "./js/install.js";
 import { rolePage } from "./js/handoverview.js";
 import { isPro } from "./js/handover.js";
 import { mountAccount, myHomes, adminPage, techGate } from "./js/account.js";
+import { watchOrig } from "./js/origval.js";
 
 function route() {
   // 한 화면의 정리 함수가 실패해도 나머지(저장 막대 타이머 등)는 꼭 정리한다
@@ -29,4 +30,5 @@ function route() {
 window.addEventListener("hashchange", route);
 route();
 setupInstall();
+watchOrig(); // 고치기 칸마다 처음 값 (data-orig 범위 안의 숫자 칸)
 mountAccount(document.getElementById("acct"));

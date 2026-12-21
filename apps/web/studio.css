@@ -2833,3 +2833,9 @@ button[aria-busy="true"]::after { content: ""; display: inline-block; width: .85
 .sp-opts .chip.sp-rec { border-color: var(--lg); }
 .sp-opts .chip.on { background: var(--lg-soft); border-color: var(--lg); color: var(--lg-deep); }
 @media (pointer: coarse) { .sp-style, .sp-opts .chip { min-height: 44px; } }
+
+/* 고치기 칸 밑 처음 값 (origval.js): 늘 조용히 보이고, 바뀌면 LG 색으로 "원래 600 → 650" */
+.orig-was { display: block; margin-top: 2px; font-size: 10.5px; line-height: 14px; font-style: normal; font-weight: 400; color: var(--graphite); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0; }
+.orig-was.changed { color: var(--lg); font-weight: 600; }
+.cab-num:has(> .orig-was) > i { bottom: 24px; } /* mm 글자는 입력 칸 안에 그대로 */
+.sz-row:has(.orig-was) { align-items: flex-start; }

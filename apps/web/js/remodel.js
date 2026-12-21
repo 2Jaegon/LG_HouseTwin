@@ -13,7 +13,7 @@ import { closetPanelHtml, focusKey, nextDesign, sameLook, shareable, wireClosetP
 import { addonPanelHtml } from "./cabaddons.js";
 import { doorPanelHtml, tapDoors, toggleDoorsNow, wireDoorPanel } from "./doorpanel.js";
 import { doorSupport } from "./rigs/parts.js";
-import { holdFocus, innerBox } from "./cabinnerpanel.js";
+import { holdFocus, innerAxes, innerBox } from "./cabinnerpanel.js";
 import { CAB_PREFIX, cabKindOf, cabinetCandidates, cabinetBadgeReview, cabinetCheckLabel, cabPanelHtml, doorReport, islandPassage, kitchenLibHtml, wireCabPanel } from "./kitchen.js";
 import { capturePanelState, restorePanelState } from "./panelstate.js";
 import { cartRows } from "./cart.js";
@@ -1645,7 +1645,7 @@ export async function customer(pid) {
   let cabInner = { id: null }; // 안쪽 탭에서 고른 칸과 저장 전 값 (cabinnerpanel.js). 다른 장을 고르면 새로
   const showInside = (x) => { // 안쪽 탭을 보는 동안만 그 장의 문·서랍 앞판을 떼고 고른 칸을 보여 준다
     const box = x?.cab && cabPage === "inner" && !viewer.planOnly ? innerBox(x.cab, cabInner) : null;
-    viewer.setCabInside?.(box ? x.placement_id : null, box);
+    viewer.setCabInside?.(box ? x.placement_id : null, box, box ? innerAxes(x.cab, cabInner) : null, (a, v, done) => cabInner.axis?.(a, v, done)); // 축 손잡이를 끌면 안쪽 탭이 고친다
   };
   const doorReports = new Map(); // 장 id → 문 열림 3D 근사 검사 (그릴 때마다 다시)
   let rigSweepCache = null;
@@ -1945,7 +1945,7 @@ export async function customer(pid) {
       currentScene:({original=false}={}) => (original && realState) || project.scene_state,
       version:()=>project.version,
       preview: (ss) => { markReviewFurniture(null); setRunScene(ss); draw(); },
-      inside: (id, box) => viewer.setCabInside?.(id, box),
+      inside: (id, box, axes, onAxis) => viewer.setCabInside?.(id, box, axes, onAxis),
       restore: (end) => { try { if (end) markReviewFurniture(null); if (realState) setRunScene(realState); draw(); } finally { if (end) endRun(); } },
       // 모듈 하나를 놓거나 저장할 때마다: 저장된 장면을 원래 장면으로 삼는다 (취소해도 이미 놓은 것은 남는다)
       saved: (resp) => { realState = resp.scene_state; setRunScene(realState); if(Number.isInteger(resp.version))project.version=resp.version;document.dispatchEvent(new Event("lgb:changed")); },
@@ -4622,7 +4622,7 @@ export async function customer(pid) {
         ? `<h3 class="op-sub">창 종류</h3><div class="sz-presets" role="group" aria-label="창 종류">${WIN_STYLES.map(([k, t]) => `<button class="chip${k === style ? " on" : ""}" data-wm-style="${k}" aria-pressed="${k === style}">${t}</button>`).join("")}</div>`
         : `<div id="opDesign" class="op-design"></div>`}</div>`;
       const info = openingInfo(sel, door ? opSaved(sel.opening_id) : null, openingDoors?.modelName);
-      selHtml = `<section class="wm-sec op-sel" aria-label="고른 ${name}">
+      selHtml = `<section class="wm-sec op-sel" aria-label="고른 ${name}" data-orig="op:${esc(sel.opening_id)}">
           <dl class="op-info">${info.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
           <div class="seg2 op-tabs" role="tablist" aria-label="고른 ${name} 고치기" style="--n:3">${[["pos", "위치 조정", "3D에서 가운데를 잡고 끌면 자리가 바뀌어요. 다른 벽 위로 끌어 놓으면 그 벽으로 가요. 테두리의 점을 끌면 크기가 바뀌어요."], ["design", "디자인"], ["add", "더 넣기", "다른 창·문을 벽에 더 넣어요"]].map(([k, t, tip]) => `<button type="button" role="tab" id="opTab-${k}" data-op-tab="${k}" class="${k === tab ? "on" : ""}" aria-selected="${k === tab}"${tip ? ` title="${esc(tip)}"` : ""}>${t}</button>`).join("")}</div>
           ${tab === "add" ? addHtml("") : `${tab === "design" ? designHtml : posHtml}
@@ -4677,7 +4677,7 @@ export async function customer(pid) {
   };
   const ceilSecHtml = (cur) => {
     const b = ceilInfo?.base, v = b?.mm > 0 ? Math.round(b.mm) : "";
-    return `<section class="wm-sec" ${paneAttr("ceil", cur)} aria-label="천장 높이">
+    return `<section class="wm-sec" ${paneAttr("ceil", cur)} aria-label="천장 높이" data-orig="ceil">
       <p class="wm-meta" title="${esc(CEIL_TIP)}">${ceilInfo ? esc(ceilingLine(b)) : "천장 높이 읽는 중"}</p>
       <div class="sz-row"><label class="sz-f"><input type="number" inputmode="numeric" id="wmCeil" min="1800" max="4000" step="10" value="${v}" placeholder="2400" aria-label="천장 높이 (mm)"></label><span class="sz-unit">mm</span><button class="primary small" id="wmCeilGo">저장</button></div>
       ${v && !b.confirmed ? `<div class="sz-presets"><button class="chip" id="wmCeilOk" title="스캔한 높이가 맞으면 확인해 둬요">${mm(v)} mm가 맞아요</button></div>` : ""}</section>`;
@@ -4790,13 +4790,13 @@ export async function customer(pid) {
         <div class="wm-head"><h2 class="insp-name">${title}</h2><span>${planBtn}<button class="ghost small" id="wmClose" aria-label="${title} 그만">닫기</button></span></div>
         <p class="wm-meta">길이 ${mm(L * 1000)} · 높이 ${mm(H * 1000)} · 두께 ${mm((w.thickness_m || 0.1) * 1000)} mm${ops ? ` · 문·창 ${ops}개` : ""}</p>
         ${paneTabs("벽 고치기", [["move", "옮기기", "벽을 누른 채 끌거나, 맞추고 싶은 나란한 벽을 누르면 그 줄까지 옮겨요. 닿은 벽은 따라 늘고 줄어요."], ["size", "길이·높이", "3D에서 벽 테두리의 동그라미를 잡고 끌어도 바뀌어요"], ["remove", "철거", "3D에서 이 벽을 없애 봐요. Ctrl+Z로 다시 세워요."], ["ceil", "천장", CEIL_TIP]], wtab)}
-        <section class="wm-sec" ${paneAttr("size", wtab)} aria-label="길이·높이">
+        <section class="wm-sec" ${paneAttr("size", wtab)} aria-label="길이·높이" data-orig="wall:${esc(w.wall_id)}">
           <div class="ws-box"><div id="wsBox"></div></div>
           <div>${lenE.a || lenE.b ? endsHtml("len", "길이", [Math.min(0, lenE.a?.lo ?? 0), Math.max(Lmm, lenE.b?.hi ?? Lmm)], [0, Lmm], { keys: ["a", "b"], only: !lenE.a ? "b" : !lenE.b ? "a" : null, names: ["시작 쪽 끝", "끝 쪽 끝"] }) : ""}
           ${wsRow("h", "", wallHeightLimits(), Math.round(H * 1000), "벽 높이")}
           <div class="sz-presets"><button class="chip" data-wm-h="900">난간벽 900</button><button class="chip" data-wm-h="1200">허리벽 1,200</button><button class="chip" data-wm-h="${ceilInfo?.base?.mm || top}">천장까지 ${mm(ceilInfo?.base?.mm || top)}</button></div></div>
           </section>
-        <section class="wm-sec" ${paneAttr("move", wtab)} aria-label="옮기기">
+        <section class="wm-sec" ${paneAttr("move", wtab)} aria-label="옮기기" data-orig="wall:${esc(w.wall_id)}">
           <input type="range" class="wm-range" id="wmR" min="${Math.round(rng.min * 1000)}" max="${Math.round(rng.max * 1000)}" step="10" value="${Math.round((wallMove.d || 0) * 1000)}" aria-label="옮길 거리 (왼쪽 안쪽, 오른쪽 바깥쪽)">
           <div class="sz-row"><label class="sz-f"><input type="number" inputmode="numeric" id="wmD" step="10" min="${Math.round(rng.min * 1000)}" max="${Math.round(rng.max * 1000)}" value="${Math.round((wallMove.d || 0) * 1000)}" aria-label="바깥쪽으로 옮길 거리 (mm, 안쪽은 -)"></label><span class="sz-unit">mm</span><button class="primary small" id="wmGo">옮기기</button></div>
           <div class="sz-presets"><button class="chip" data-wm-step="-100">안쪽 100</button><button class="chip" data-wm-step="100">바깥쪽 100</button>${sash && sash <= rng.max + 0.001 ? `<button class="chip" id="wmSash" title="나란한 바깥 벽까지 밀어 하나로 합쳐요">새시까지 ${mm(sash * 1000)}</button>` : ""}</div>
@@ -5058,7 +5058,7 @@ export async function customer(pid) {
     actBar.classList.add("sizing");
     actBar.innerHTML = `${presets.length ? `<div class="sz-presets" role="group" aria-label="실제 제품 치수">${presets.map((p, i) =>
       `<button class="chip${same(p) ? " on" : ""}" data-preset="${i}" title="${mm(p.size_mm.w)} × ${mm(p.size_mm.h)} × ${mm(p.size_mm.d)} mm (폭 × 높이 × 깊이)">${esc(p.label)}</button>`).join("")}</div>` : ""}
-      <div class="sz-row">${dims.map((k) => `<label class="sz-f">${names[k]}<input type="number" inputmode="numeric" data-dim="${k}" min="${lo[k]}" max="${hi[k]}" step="10" value="${cur[k]}" aria-label="${names[k]} (mm)"></label>`).join("")}
+      <div class="sz-row" data-orig="${esc(x ? `pl:${x.placement_id}` : `obj:${o.object_id}`)}">${dims.map((k) => `<label class="sz-f">${names[k]}<input type="number" inputmode="numeric" data-dim="${k}" min="${lo[k]}" max="${hi[k]}" step="10" value="${cur[k]}" aria-label="${names[k]} (mm)"></label>`).join("")}
         <span class="sz-unit">mm</span><button class="primary small" id="szDone">완료</button></div>`;
     const apply = (v) => (x ? resizePlacement(x.placement_id, [v.w / 1000, v.h / 1000, v.d / 1000]) : resizeObject(o.object_id, [v.w / 1000, v.h / 1000, v.d / 1000]));
     actBar.querySelectorAll("[data-dim]").forEach((inp) => {

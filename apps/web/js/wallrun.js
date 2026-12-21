@@ -6,7 +6,7 @@ import { bayCardHtml } from "./baycard.js";
 import { appListHtml, wirePickList } from "./cabpick.js";
 import { CATEGORY, esc } from "./core.js";
 import { cfgDiff } from "./cabinner.js";
-import { cabInnerHtml, innerBox, innerSel, outerFigHtml, wireCabInner, wireOuterFig } from "./cabinnerpanel.js";
+import { cabInnerHtml, innerAxes, innerBox, innerSel, outerFigHtml, wireCabInner, wireOuterFig } from "./cabinnerpanel.js";
 import { openEdit, editPolygon, wireEditor } from "./kitchenarea.js";
 import { addSku, applyHouseholdContext, dropSku, findPlan, flowHtml, invalidateFlow, locationReady, needsRemovalSelection, newFlow, planReady, planRequest, planSkus, photoSkus, productStatus, replaceAppliances, samePlanRequest, setDining, setFurniturePreferences, setIsland, setIslandShapes, setReference, setScope, setSite, setWall, setWallRange, setZone, toggleClear, toggleWall } from "./planflow.js";
 import { capturePanelState, restorePanelState } from "./panelstate.js";
@@ -480,7 +480,7 @@ export function openRunEditor(mount, ctx, start = {}) {
   const pendHtml = () => {
     const q = st.pending && find(st.pending);
     if (!q) return "";
-    return `<div class="re-pend" role="group" aria-label="놓을 자리 미리보기">
+    return `<div class="re-pend" role="group" aria-label="놓을 자리 미리보기" data-orig="mod:${esc(q.m.uid)}">
       ${posHtml(q.m.s_mm, "rePos")}
       <button class="primary small" id="rePlace" ${st.busy || q.m.s_mm == null || saveErrors().length ? "disabled" : ""}>${st.checking ? "치수 확인 중…" : "이 장 적용"}</button>
       <button class="ghost small" id="rePendCancel">취소</button>
@@ -495,7 +495,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     const s = st.moves[f.id] ?? f.s0;
     const above = st.rep.modules.some((m) => m.y0 >= f.h - 50 && Math.min(m.s1, f.s1) - Math.max(m.s0, f.s0) > 100);
     const items = (f.check.items || []).map((i) => `<li class="v-${i.verdict}"><span>${esc(i.label)}<small>${esc(i.note || "")}${i.action ? ` · ${esc(i.action)}` : ""}</small></span><b>${i.have_mm != null ? `${n0(i.have_mm)} mm · ` : ""}${VERDICT_KO[i.verdict] || i.verdict_ko}</b></li>`).join("");
-    return `<div class="re-props"><div class="re-ph"><div><span class="cab-kicker">${f.in_cab ? "냉장고장 안 냉장고" : "벽에 둔 냉장고"}</span><h3>${esc(f.label)}</h3>
+    return `<div class="re-props" data-orig="fr:${esc(f.id)}"><div class="re-ph"><div><span class="cab-kicker">${f.in_cab ? "냉장고장 안 냉장고" : "벽에 둔 냉장고"}</span><h3>${esc(f.label)}</h3>
       <small>냉장고만 옮겨요. 장과 위 수납장은 그대로 두고 여유·문 결과만 다시 봐요</small></div></div>
       <div class="re-row"><span>위치</span>${posHtml(s, "reFrPos")}</div>
       <div class="re-results"><ul>${items}</ul></div>
@@ -543,7 +543,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     const isNew = st.pending === m.uid;
     const divides = !!innerSel(c), inPane = divides && st.modPane === "inner";
     const paneSeg = divides ? `<div class="seg2 re-modpane" role="group" aria-label="고칠 것">${[["size", "치수·마감"], ["inner", "안쪽"]].map(([k, v]) => `<button data-modpane="${k}" class="${(k === "inner") === inPane ? "on" : ""}" aria-pressed="${(k === "inner") === inPane}">${v}</button>`).join("")}</div>` : "";
-    return `<div class="re-props">
+    return `<div class="re-props" data-orig="mod:${esc(m.uid)}">
       <div class="re-ph"><div><span class="cab-kicker">${esc(TIER_KO[q.t])}${isNew ? " · 미리보기" : ""}</span><h3>${esc(label)}</h3>
         <small>${pr ? (P.sources[pr.source]?.url ? esc(P.sources[pr.source].label || "") : "") : "직접 만든 장"}</small></div>
         ${isNew ? "" : `<div class="re-acts" role="group" aria-label="장 다루기"><button class="ghost small" data-act="snapl">왼쪽에 붙이기</button><button class="ghost small" data-act="snapr">오른쪽에 붙이기</button><button class="ghost small" data-act="front">옆 장과 앞면 맞추기</button><button class="ghost small danger" data-act="del">삭제</button></div>`}</div>
@@ -1746,7 +1746,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     const cab = q && ar.cabinets.find((c) => c.placement_id === q.m._pid);
     const host = cab && ["fridge", "dishwasher", "cooktop_base", "oven_tall"].includes(cab.kind);
     const kinds = cab && swapKinds(P.presets, ctx.kinds, cab); // 키큰장은 키큰장끼리(팬트리 ↔ 유리장), 하부장은 하부장끼리
-    const mod = !cab ? "" : cab.type === "filler" ? `<p class="hint-sm">틈막이판은 옆 장·벽에 맞춰 자동으로 정해져요</p>` : `<div class="re-asm-mod"><h4>고른 장 <small>${esc(ROLE_KO[cab.type] || cab.type)} · ${n0(cab.w)} mm${cab.locked ? " · 잠김" : ""}</small></h4>
+    const mod = !cab ? "" : cab.type === "filler" ? `<p class="hint-sm">틈막이판은 옆 장·벽에 맞춰 자동으로 정해져요</p>` : `<div class="re-asm-mod" data-orig="asm:${esc(cab.placement_id)}"><h4>고른 장 <small>${esc(ROLE_KO[cab.type] || cab.type)} · ${n0(cab.w)} mm${cab.locked ? " · 잠김" : ""}</small></h4>
       ${host ? `<p class="hint-sm">가전 장 폭은 가전 모델 기준으로 정해져요. 위에서 가전을 바꿔 주세요</p>` : `
       <label class="re-sel"><span>폭 (mm)</span><input type="number" id="reAsmW" value="${Math.round(cab.w)}" min="${Math.round(cab.min_w)}" max="${Math.round(cab.max_w)}" step="10" ${cab.locked ? "disabled" : ""}><button class="ghost small" id="reAsmWOk" ${cab.locked ? "disabled" : ""}>폭 바꾸기</button></label>
       <label class="re-sel"><span>종류</span><select id="reAsmKind" ${cab.locked ? "disabled" : ""}><option value="">바꿀 종류 고르기</option>${kinds.filter((p) => p.id !== cab.preset).map((p) => `<option value="${esc(p.id)}">${esc(p.label)}</option>`).join("")}</select></label>
@@ -1807,7 +1807,8 @@ export function openRunEditor(mount, ctx, start = {}) {
   const syncInside = () => { // '안쪽'을 보는 동안만 3D에서 그 장의 문을 떼고 고른 칸을 칠한다
     const q = !st.flow && st.modPane === "inner" && st.sel?.type === "mod" && find(st.sel.uid), c = q && cfgOf(q.m);
     const box = c ? innerBox(innerCab(q.m, c), innerSt(q.m)) : null;
-    ctx.inside?.(box ? q.m._pid : null, box);
+    const ist = box && innerSt(q.m);
+    ctx.inside?.(box ? q.m._pid : null, box, box ? innerAxes(innerCab(q.m, c), ist) : null, (a, v, done) => ist?.axis?.(a, v, done)); // 축 손잡이를 끌면 안쪽 탭이 고친다
   };
   const render = () => {
     if (closed) return;
