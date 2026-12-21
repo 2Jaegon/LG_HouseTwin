@@ -32,11 +32,16 @@ def motion_applicable(product, row=None):
 
 
 @lru_cache(maxsize=256)
-def _digest(path):
+def _digests(path):
+    """파일 해시. 리그(.json)는 글 파일이라 체크아웃마다 줄 끝이 다르다(Windows CRLF, 리눅스 LF): 어느 쪽으로 적혔어도 같은 파일로 본다."""
     try:
-        return hashlib.sha256(path.read_bytes()).hexdigest()
+        data = path.read_bytes()
     except OSError:
-        return None
+        return frozenset()
+    if path.suffix == ".json":
+        lf = data.replace(b"\r\n", b"\n")
+        return frozenset(hashlib.sha256(x).hexdigest() for x in (lf, lf.replace(b"\n", b"\r\n")))
+    return frozenset({hashlib.sha256(data).hexdigest()})
 
 
 def _verified_row(sku, row, index):
@@ -48,7 +53,7 @@ def _verified_row(sku, row, index):
             return False
         root = PRODUCT_INDEX.parent.resolve()
         asset = (root / name).resolve()
-        if not asset.is_relative_to(root) or _digest(asset) != hashes[key]:
+        if not asset.is_relative_to(root) or hashes[key] not in _digests(asset):
             return False
     return True
 

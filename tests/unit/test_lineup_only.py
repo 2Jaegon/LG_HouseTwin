@@ -77,7 +77,8 @@ def test_without_lineup_file_everything_is_listed():
 
 
 def test_families_follow_the_handed_over_grouping():
-    fams = [f for f in catalog().families() if any(v["listed"] for v in f["variants"])]
+    # 화면에 내놓는 묶음(visible_families): 철회한 모델은 놓아 둔 집을 열 때만 쓰여 여기 섞이지 않는다
+    fams = [f for f in catalog().visible_families() if any(v["listed"] for v in f["variants"])]
     by_first = {}
     for f in fams:
         groups = {MODELS[v["sku"]]["family_id"] for v in f["variants"]}

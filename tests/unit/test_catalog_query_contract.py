@@ -24,9 +24,13 @@ def test_every_registered_exact_sku_is_the_first_result(real_catalog):
     wrong = []
     for p in real_catalog.products:
         found = real_catalog.search(query=p.sku)
-        if not found or found[0].sku != p.sku:
+        if p.withdrawn:  # 철회한 모델은 새로 고르는 검색에 나오지 않는다. 놓아 둔 집은 get으로 연다
+            if any(x.sku == p.sku for x in found) or real_catalog.get(p.sku) is not p:
+                wrong.append((p.sku, "withdrawn"))
+        elif not found or found[0].sku != p.sku:
             wrong.append((p.sku, found[0].sku if found else None))
     assert wrong == []
+    assert any(p.withdrawn for p in real_catalog.products)
 
 
 def test_exact_model_normalizes_case_and_spacing(real_catalog):

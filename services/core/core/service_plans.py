@@ -372,11 +372,11 @@ class PlanMixin:
         geometry = models()
         scene = {x["placement_id"]: x for x in state["placements"]}
         chosen = {x["placement_id"] for x in placements}
-        hidden = set(self._hidden(p))
+        hidden = set(state.get("hidden_objects") or ())  # _hidden은 받은 집에 빈 목록을 써넣는다: 판정은 받은 것을 바꾸지 않는다
         subjects = []
         for app in scene.values():
             ident = app["placement_id"]
-            model = geometry.get(app["sku"])
+            model = geometry.get(app.get("sku"))
             if ident in hidden or app.get("cab") or (ident not in chosen and not model):
                 continue
             prod = self._prod(app["sku"])
@@ -402,7 +402,8 @@ class PlanMixin:
             rows += operation_checks(app, model, obstacles, floors, self.fit_cfg.passage_mm, against=against,
                                      blocked_parts=external_hits, mount_interference=mount_hits)
             for check in rows:
-                if selected and check["status"] == "check" and check["code"] in {
+                # 공개 목록(검증한 모델)만 내놓을 때는 자료 없는 모델이 끼면 후보에서 뺀다. 전체 카탈로그에서는 확인 항목으로만 남긴다
+                if selected and self.catalog.public_only and check["status"] == "check" and check["code"] in {
                     "appliance_motion_unconfirmed", "appliance_operation_unconfirmed",
                 }:
                     check["exclude_from_candidate"] = True
