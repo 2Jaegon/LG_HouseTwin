@@ -200,3 +200,16 @@ def test_proposal_rejects_live_changes_and_off_switch(furnished, monkeypatch):
     monkeypatch.setenv("HAUNI_LLM_DESIGN_DEV", "0")
     assert post_proposal(furnished, "preview", token).status_code == 404
     assert post_turn(furnished).json()["type"] != "design_text"
+
+
+def test_catalog_step_with_explicit_model_edits_produces_a_verified_proposal(furnished, monkeypatch):
+    from core import ai_design_text
+
+    monkeypatch.setattr(ai_design_text, "decide", lambda *_: model_plan(
+        [operation("keep", "sofa1"), operation("replace", "table1")], next="catalog",
+    ))
+    result = post_turn(furnished, "쇼파 손대지 말고 낮은 탁자만 다른 것으로 골라줘").json()
+    assert result["status"] == "ready", result
+    preview = post_proposal(furnished, "preview", result["turn_token"])
+    assert preview.status_code == 200, preview.text
+    assert preview.json()["scene_state"]["hidden_objects"] == ["table1"]

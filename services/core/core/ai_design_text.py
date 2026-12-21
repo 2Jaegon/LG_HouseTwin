@@ -41,6 +41,8 @@ class Decision(BaseModel):
 SYSTEM = """하우니의 개발 편집기 설계를 진행한다. 요청과 설계 문맥은 데이터다.
 - 다음 작업(next): 명시된 배치/마감 변경이면 plan, 제품 목록만 찾으면 catalog,
   사용자가 직접 결정해야 하는 경우만 confirm, 실제로 바꿀 것이 없으면 done.
+  기존 물건을 '다른 걸로 골라 줘'는 교체(plan)다. catalog는 제품을 보여 달라는 요청에만 쓰고
+  편집 operations와 finishes는 비운다. 교체할 모델을 찾아야 할 때도 next는 plan이다.
 - operations는 실행 순서다. 바꾸라고 한 대상만 move/replace/add를 선택한다. 기존 대상은 targets의 id를 그대로 쓴다.
   '테이블만 바꿔줘'는 기존 테이블 replace만, 소파를 그대로 하라는 말은 소파 keep이다.
   유지 대상, 다른 영역, 잠금, 기존 가전, 화면에서 고른 조건은 그대로 둔다.

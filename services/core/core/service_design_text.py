@@ -142,7 +142,11 @@ class DesignTextMixin:
         if decision.next == "done":
             return _reply("done", zone_id, "지금 설계를 유지할게요.", trace)
         if decision.next == "catalog":
-            return self._text_catalog(zone_id, prompt, decision, catalog_categories, trace)
+            if not decision.finishes and not any(op.action != "keep" for op in decision.operations):
+                return self._text_catalog(zone_id, prompt, decision, catalog_categories, trace)
+            # A catalog step with model-selected edits means selecting assets
+            # for a proposal. Generation still performs scope and fit checks.
+            LOG.info("design_text task trace=%s work=catalog_then_plan", trace)
         return self._text_plan(pid, zone_id, version, prompt, draft, draft_keep, previous, targets,
                                catalog_categories, context, decision, trace)
 
