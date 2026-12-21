@@ -1,7 +1,7 @@
 """도면 벽 확인: 잘못 읽은 벽을 지우고 빠진 벽을 그린다 (worker/wall_edit.py)."""
 import pytest
 
-from core.models import Opening, Room, ScannedDims, Wall
+from core.models import MeasuredDims, Opening, Room, ScannedDims, Wall
 from worker.tidy import NoRoom
 from worker.wall_edit import edit_openings, edit_walls, log_edit, log_hang, replay
 
@@ -55,6 +55,24 @@ def test_wall_touching_nothing_takes_the_house_default():
     room = house()
     after, [wid] = edit_walls(room, set(), [((1.0, 1.0), (2.0, 1.0))])
     assert after.wall(wid).thickness_m == 0.2 and after.wall(wid).scanned.height_m == 2.4
+
+
+def test_wall_touching_nothing_takes_the_house_ceiling_not_a_railing():
+    # 난간이 많아도 집 높이(천장까지 닿는 벽)로 세운다
+    room = house(wall("w5", (0, 1), (1, 1), h=1.0), wall("w6", (3, 1), (4, 1), h=1.0), wall("w7", (0, 2), (1, 2), h=1.0),
+                 wall("w8", (3, 2), (4, 2), h=1.0), wall("w9", (0, 2.5), (1, 2.5), h=1.0))
+    for w in room.walls[:4]:
+        w.scanned.height_m = 2.6
+    after, [wid] = edit_walls(room, set(), [((1.8, 1.5), (2.2, 1.5))])
+    assert after.wall(wid).scanned.height_m == 2.6
+
+
+def test_new_wall_follows_the_measured_house_height():
+    room = house()
+    room = room.model_copy(update={"walls": [w.model_copy(update={"measured": MeasuredDims(height_m=2.55)}) for w in room.walls]})
+    after, [wid] = edit_walls(room, set(), [((1.0, 1.0), (2.0, 1.0))])
+    after2, [wid2] = edit_walls(room, set(), [((2.0, 0.0), (2.0, 3.0))])
+    assert after.wall(wid).scanned.height_m == 2.55 and after2.wall(wid2).scanned.height_m == 2.55
 
 
 def test_door_crossed_by_a_new_wall_moves_aside():
