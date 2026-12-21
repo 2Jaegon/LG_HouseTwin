@@ -11,7 +11,7 @@ test('compact specification uses registered capacity, door form and burner count
  assert.equal(cards.productSpecs({category:'cooktop',name:'LG 인덕션 3구',install_type:'built_in',options:{kind:'인덕션'}}),'빌트인 · 3구');
  assert.equal(cards.productSpecs({category:'cooktop',name:'LG 인덕션'}),'');
 });
-test('photo cards use exact SKU official photo, never a rendered or other-colour thumbnail',()=>{
+test('photo cards prefer the official image and carry the exact SKU fallback',()=>{
  const h={photo:s=>s==='DUE6BGE'?'https://www.lge.co.kr/beige.jpg':null,thumb:()=>'/img/other-green.webp'};
  const html=cards.productCard(dishwasher,state(),h);
  assert.match(html,/src="https:\/\/www.lge.co.kr\/beige.jpg"/);
@@ -19,6 +19,11 @@ test('photo cards use exact SKU official photo, never a rendered or other-colour
  assert.match(html,/DUE6BGE · 네이처 베이지/);assert.match(html,/>설계에 추가<\/button>/);
  assert.doesNotMatch(html,/other-green/);
  assert.doesNotMatch(cards.productCard({...dishwasher,sku:'UNKNOWN'},state(),h),/<img/);
+ const fallback={thumb:sku=>`img/products/${sku}.webp`};
+ assert.match(cards.productCard(dishwasher,state(),fallback),/src="img\/products\/DUE6BGE.webp"/);
+ assert.match(cards.productCard(dishwasher,state(),{...h,...fallback}),/data-hd-image-fallback="img\/products\/DUE6BGE.webp"/);
+ const row={...dishwasher,sku:'Q405MEE133',capabilities:{model_3d:true}};
+ assert.match(cards.productCard(row,state()),/src="img\/products\/Q405MEE133.webp"/);
 });
 test('detail shares the exact photo and same-size error placeholder; opening does not select',()=>{
  const f=state();f.detail='DUE6BGE';const before=structuredClone(f);

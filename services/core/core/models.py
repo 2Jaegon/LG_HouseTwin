@@ -287,4 +287,4 @@ class Product(_Strict):
     @property
     def on_sale(self) -> bool:
         """목록·추천에 나와도 되는 제품: 내놓는 모델이고 LGE.COM에서 지금 파는 것 (가상 데이터는 늘 나온다)."""
-        return self.purchase_eligible and (self.demo_only or (self.listed and self.sale_status in ("ACTIVE", "SOLD_OUT")))
+        return not self.withdrawn and self.purchase_eligible and (self.demo_only or (self.listed and self.sale_status in ("ACTIVE", "SOLD_OUT")))

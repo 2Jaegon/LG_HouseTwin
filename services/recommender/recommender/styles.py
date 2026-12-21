@@ -35,6 +35,8 @@ STYLE_WORDS: dict[str, tuple[str, ...]] = {
     "시크": ("dark",),
     "그레이": ("modern",),
     "베이지": ("natural",),
+    "따뜻한": ("natural",),
+    "아늑한": ("natural",),
     "호텔": ("hotel",),
     "럭셔리": ("hotel",),
     "고급": ("hotel",),

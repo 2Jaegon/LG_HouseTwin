@@ -655,6 +655,9 @@ class LayoutMixin:
         """이 집에 맞는 기본 조합(최대 4개). 하우니·LLM 없이 규칙으로. 저장하지 않는다.
         skus(고객이 고른 가전)가 있으면 그 모델로 만들고, 조합에 못 넣는 것은 not_placed에 까닭과 같이."""
         room, p0 = self.get_room(pid), self.get_project(pid)
+        requested = skus or [sku for _, sku in self._app_skus(apps or {})]
+        if hidden := self._hidden_new_models(p0, requested, ()):
+            raise self._invalid(f"새로 고를 수 없는 모델이에요: {' · '.join(hidden)}")
         not_placed: list[dict] = []
         if skus:
             apps, not_placed = self._plan_apps(skus)
@@ -770,19 +773,22 @@ class LayoutMixin:
                     "label": "배치안을 확인하는 동안 집 조건이 바뀌었어요. 다시 미리 봐 주세요"}]}
         if spec.get("scope") and not spec.get("appliance_only"):
             q["scene_state"].setdefault("kitchen", {})["scope"] = "full" if spec["scope"] == "kitchen" else "wall"
-        owned = self._candidate_placements(q, spec) if spec.get("scope") == "kitchen" else None
+        owned = self._candidate_placements(q, spec) if spec.get("scope") else []
         self._renumber(q, keep_assembly=bool(spec.get("appliance_only")))
         if spec.get("furniture_moves"):
             from .service_furniture_review import posed_review_room
             room = posed_review_room(room, q, spec)
         self._rejudge_all(room, q)  # 저장할 자리와 실제 ID로 판정한다
-        if owned is not None:
-            issues = self._planned_appliance_clearance(room, q, owned)
+        operation = self._planned_appliance_motion(room, q, owned,
+                                                   moved_objects=[m["object_id"] for m in spec.get("furniture_moves") or ()]) if owned else []
+        issues = [{**c, "level": "no"} for c in self._appliance_operation_exclusions(operation)]
+        if spec.get("scope") == "kitchen":
+            issues.extend(self._planned_appliance_clearance(room, q, owned))
             issues.extend({"code": "installation_blocked", "level": "no", "ref": x["placement_id"],
                            "label": f"{self._label(x)} · 최종 자리에서 가구 본체·문 열림·설치 공간이 겹쳐요"}
                           for x in owned if x.get("verdict") == "no_fit")
-            if issues:
-                return {"ok": False, "issues": issues}
+        if issues:
+            return {"ok": False, "issues": issues}
         self._asm_remember(p0, q, finishes=bool(spec.get("area_finishes")))  # 선택 영역 마감도 같은 되돌리기에 포함
         p0["scene_state"] = q["scene_state"]
         self._save_project(p0)
@@ -794,6 +800,9 @@ class LayoutMixin:
         """조합 하나를 사본에 채운다 (저장 안 함). 조건이 바뀌었거나 막히면 bad에 까닭.
         돌려줌: (bad | None, 결과, 사본 프로젝트, 설치 검토, 실제로 쓴 spec). 하우니 설계안(service_design)도 같은 길."""
         spec = copy.deepcopy(spec)
+        if hidden := self._hidden_new_models(p0, [sku for _, sku in self._app_skus(apps)], spec.get("reuse_ids")):
+            return [{"code": "catalog_hidden", "level": "no",
+                     "label": f"새로 고를 수 없는 모델이에요: {', '.join(hidden)}"}], None, None, None, spec
         furniture_change = spec.get("furniture_moves") or spec.get("furniture_hide")
         if ((furniture_change and not spec.get("furniture_review")) or
                 (spec.get("furniture_review") and (spec.get("scope") != "kitchen" or not spec.get("conditions_revision")
@@ -849,7 +858,12 @@ class LayoutMixin:
         if not res["ok"]:
             return res["issues"], res, None, None, spec
         if res["blocking"]:
-            return [{"code": "blocked", "level": "no", "label": x} for x in res["blocking"]], res, None, None, spec
+            checks = ((res.get("assessment") or {}).get("installation") or {}).get("checks") or []
+            structured = [{**c, "level": "no"} for c in self._appliance_operation_exclusions(checks)]
+            labels = {c["label"] for c in structured}
+            issues = structured + [{"code": "blocked", "level": "no", "label": label}
+                                   for label in res["blocking"] if label not in labels]
+            return issues, res, None, None, spec
         effective_room = room
         if spec.get("furniture_moves"):
             from .service_furniture_review import posed_review_room

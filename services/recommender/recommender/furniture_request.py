@@ -25,6 +25,7 @@ CATEGORY_WORDS: tuple[tuple[str, str], ...] = tuple(sorted((
     ("tv 수납장", "tv_console"), ("티비 수납장", "tv_console"), ("tv 선반", "tv_console"),
     ("수납장", "storage"), ("장식장", "storage"), ("사이드보드", "storage"), ("책장", "storage"), ("서랍장", "storage"),
     ("아일랜드", "island"),
+    ("펜던트 조명", "light"), ("플로어 스탠드", "light"), ("조명", "light"),
     ("소파", "sofa"), ("쇼파", "sofa"), ("카우치", "sofa"),
     ("의자", "chair"), ("체어", "chair"),
     ("테이블", "table"),

@@ -119,7 +119,8 @@ class LightMixin:
         for x in candidates:
             w,h,d=x['size_m'];row=(x.get('yaw_rad') or 0)-math.pi/2;base=(x.get('base_m') or 0)*1000
             sku=x.get('sku') or '';cab=x.get('cab') or {};category=sku[5:] if sku.startswith('scan:') else 'island' if (cab.get('parts') or {}).get('island') else None
-            if sku.startswith('decor:'):label=(DECOR.get(sku[6:]) or {}).get('label') or '맞춤가구'
+            decor=DECOR.get(sku[6:],{}) if sku.startswith('decor:') else {}
+            if sku.startswith('decor:'):label=decor.get('label') or '맞춤가구'
             elif sku.startswith('scan:'):
                 from .service_groups import OBJECT_KO
                 label=OBJECT_KO.get(category,'기존 가구')
@@ -128,7 +129,7 @@ class LightMixin:
                 except KeyError:label='가전'
             box={'id':x['placement_id'],'label':label,'sku':sku,'category':category,'c':list(x['center_xz']),'yaw':row,'w':w,'d':d,'z0_mm':base,'z1_mm':base+h*1000}
             boxes.append(box)
-            if sku in ('decor:table','decor:islandtable','decor:island','decor:storage','decor:tvstand','decor:console','scan:table','scan:storage') or cab:
+            if sku in ('decor:table','decor:islandtable','decor:island','decor:storage','decor:tvstand','decor:console','scan:table','scan:storage') or cab or decor.get('v2_category') in ('dining_table','island'):
                 supports.append({**box,'kind':'surface','height_mm':base+h*1000})
             if base>0 and (cab or sku in ('decor:shelf','decor:wallcab')):
                 supports.append({**box,'kind':'underside','height_mm':base})

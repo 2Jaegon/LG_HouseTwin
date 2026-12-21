@@ -6,6 +6,7 @@ import pytest
 os.environ["CATALOG_INCLUDE_DEMO"] = "1"
 # 판정·추천 규칙 테스트는 카탈로그 전체로 본다. 내놓는 모델만 거르는 것은 test_lineup_only.py에서 따로 확인한다
 os.environ["CATALOG_LINEUP"] = "all"
+os.environ["CATALOG_VISIBILITY"] = "all"
 # 집을 바꾸는 API의 링크 확인(api/gate.py)은 test_share_gate.py에서 켜고 본다. 다른 테스트는 예전처럼 끈다
 os.environ.setdefault("SHARE_GATE", "0")
 # 테스트는 운영 DB(Supabase)를 절대 쓰지 않는다. .env보다 먼저 비워 둔다 (config는 setdefault로 읽음)

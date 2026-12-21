@@ -53,6 +53,24 @@ def test_household_size_ranks_fridge_capacity_without_making_it_a_filter():
     assert any("400" in r and "L" in r for r in why)
 
 
+def test_guided_premium_compares_price_after_household_and_physical_fit():
+    models = [
+        P("MATCH", "refrigerator", "냉장고 (550L)", 2_500_000, w=730, capacity_l=550),
+        P("PREMIUM", "refrigerator", "냉장고 (640L)", 3_500_000, w=750, capacity_l=640),
+        P("OVERSIZED", "refrigerator", "냉장고 (640L)", 5_500_000, w=1350, capacity_l=640),
+        P("PICKED", "refrigerator", "냉장고 (412L)", 800_000, w=690, capacity_l=412),
+    ]
+    needs = {"wanted": ["refrigerator"]}
+    walls = [{"ranges_mm": [[0, 1000]]}]
+    options = {"premium_when_unbudgeted": True, "preferred_skus": {"PICKED"}}
+    out = rank_appliances(models, context(3), walls, needs, **options)
+    assert out["groups"][0]["skus"] == ["PREMIUM", "MATCH", "PICKED"]
+    assert any("예산 미정" in reason for reason in out["rows"]["PREMIUM"]["reasons"])
+    capped = rank_appliances(models, context(3), walls, {**needs, "caps": {"refrigerator": 3_000_000}}, **options)
+    assert "PREMIUM" not in capped["rows"]
+    assert tops(rank_appliances(models, context(3), walls, {**needs, "sort": "price_asc"}, **options)) == ["PICKED"]
+
+
 def test_recommendation_prioritizes_only_eligible_placed_models():
     result = rank_appliances(CATALOG, context(2), WALLS, {"wanted": ["refrigerator", "dishwasher"]},
                              eligibility=lambda p: "검증됨" if p.sku in ("R1", "R2") else None,

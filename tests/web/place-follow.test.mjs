@@ -10,7 +10,7 @@ function constant(name,env){const a=source.indexOf(`  const ${name} =`),b=source
 const placeEnv=(hover,surface=null,extra={})=>{
   const seen=[];
   const env={seen,globalThis:{matchMedia:()=>({matches:hover})},catalogRequiredSurface:()=>surface,manualDesignZone:null,armedSize:()=>[.6,.8,.6],
-    catalogDraft:{state:()=>null},cancelCatalog:()=>true,toast:m=>seen.push(['toast',m]),
+    prodOf:()=>null,catalogDraft:{state:()=>null},cancelCatalog:()=>true,toast:m=>seen.push(['toast',m]),
     arm:sku=>seen.push(['arm',sku]),beginCatalogPlacement:(sku,size,opts)=>seen.push(['draft',sku,size,opts?.auto,...(opts?.follow?['follow']:[])]),...extra};
   return env;
 };
@@ -86,6 +86,11 @@ test('치수가 없는 제품은 들지 않고 알린다',()=>{
   const env=placeEnv(true,null,{armedSize:()=>null});constant('startPlace',env)('X');
   assert.equal(env.seen.length,1);assert.equal(env.seen[0][0],'toast');
 });
+test('숨긴 제품은 새 배치로 시작할 수 없다',()=>{
+  const env=placeEnv(true,null,{prodOf:()=>({withdrawn:true})});
+  constant('startPlace',env)('MLJ39ER');
+  assert.deepEqual(env.seen,[['toast','기존 설계에서 유지하는 모델이에요']]);
+});
 test('미리보기를 고치던 중 배치하기를 누르면 미리보기를 거두고 든다',()=>{
   let cancelled=0;
   const env=placeEnv(true,null,{catalogDraft:{state:()=>({sku:'old'})},cancelCatalog:()=>{cancelled++;return true;}});
@@ -96,7 +101,7 @@ test('미리보기를 고치던 중 배치하기를 누르면 미리보기를 �
 test('목록·상세·가구 타일·추천 카드·하우니 넣어 보기·첫 안내의 배치하기는 모두 startPlace로 (12-16 지예: 같은 기능은 다 같게)',()=>{
   assert.match(source,/#lib \[data-place\]"\)\.forEach\(\(b\) => \(b\.onclick = \(e\) => \{ e\.stopPropagation\(\); startPlace\(b\.dataset\.place\)/);
   assert.match(source,/startPlace\(b\.dataset\.decor\)/);
-  const pd=source.slice(source.indexOf('if (sized) place.onclick'),source.indexOf('const pdCab'));
+  const pd=source.slice(source.indexOf('if (sized && place) place.onclick'),source.indexOf('const pdCab'));
   assert.match(pd,/startPlace\(sku\)/);
   assert.match(source,/\[data-splace\]"\)\.forEach\(\(b\) => \(b\.onclick = \(\) => \{ startPlace\(b\.dataset\.splace\)/);
   const tries=[...source.matchAll(/\[data-try\]"\)\.forEach\(\(b\) => \(b\.onclick = \(\) => \{([\s\S]*?)\}\)\);/g)].map(m=>m[1]);

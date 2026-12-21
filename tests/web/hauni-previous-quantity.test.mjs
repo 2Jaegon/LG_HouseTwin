@@ -5,6 +5,7 @@ import vm from 'node:vm';
 import {mergeApplianceSeeds} from '../../apps/web/js/applianceentry.js';
 import {newFlow,addSku} from '../../apps/web/js/planflow.js';
 import {designAppsHtml,addDesignSku} from '../../apps/web/js/designdraft.js';
+import {bindProductImages} from '../../apps/web/js/catalogconversation.js';
 
 const source=fs.readFileSync(new URL('../../apps/web/js/wallrun.js',import.meta.url),'utf8').replace(/\r\n/g,'\n');
 const begin=source.indexOf('const hauniWire = '),end=source.indexOf('\n  // 왼쪽에서 범위',begin);
@@ -12,7 +13,7 @@ function previousClick(selected,previous){
   const flow=newFlow({});flow.hauni=true;flow.skus=[...selected];flow.existing={keep:{sku:'F',mode:'keep'}};flow.finish=['화이트'];
   let handler;const errors=[];
   const scope={mount:{querySelectorAll:s=>s==='[data-hd-prev]'?[{addEventListener:(_ev,fn)=>{handler=fn;}}]:[]},
-    hauni:{previous:()=>previous},mergeApplianceSeeds,addSku,addDesignSku,flowOff(){},touch(){},render(){},ctx:{toast:m=>errors.push(m)}};
+    hauni:{previous:()=>previous},bindProductImages,mergeApplianceSeeds,addSku,addDesignSku,flowOff(){},touch(){},render(){},ctx:{toast:m=>errors.push(m)}};
   const wire=vm.runInNewContext('('+source.slice(begin+'const hauniWire = '.length,end).trim().replace(/;$/,'')+')',scope);
   wire(flow);return {flow,errors,click:()=>handler()};
 }

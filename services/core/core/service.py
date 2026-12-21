@@ -134,7 +134,7 @@ def _validate_usdz_zip(path: Path) -> None:
 
 # ---------------- 카탈로그 ----------------
 class Catalog:
-    def __init__(self, paths: list[Path], lineup: Path | None = None):
+    def __init__(self, paths: list[Path], lineup: Path | None = None, *, public_skus: set[str] | None = None):
         self.products: list[Product] = []
         for p in paths:
             if not p.exists():
@@ -147,12 +147,15 @@ class Catalog:
             data = json.loads(lineup.read_text(encoding="utf-8"))
             models, withdrawn = data["models"], data.get("withdrawn", {})
             for p in self.products:
-                m = models.get(p.sku)
                 p.withdrawn = p.sku in withdrawn
-                p.listed = p.demo_only or m is not None
+                m = models.get(p.sku) or withdrawn.get(p.sku)
+                p.listed = not p.withdrawn and (p.demo_only or p.sku in models)
                 if m:
                     p.lineup_family, p.lineup_note = m.get("family_id"), m.get("note")
         for p in self.products:
+            if public_skus is not None:
+                p.withdrawn = p.sku not in public_skus
+                p.listed = not p.withdrawn
             if not p.purchase_eligible:
                 p.listed = False
 
@@ -165,7 +168,7 @@ class Catalog:
     def search(self, category: str | None = None, zone: str | None = None, query: str | None = None,
                install_type: str | None = None, *, global_model_query: bool = False) -> list[Product]:
         from .catalog_query import query_products
-        return query_products(self.products, query, category, zone, install_type,
+        return query_products((p for p in self.products if not p.withdrawn), query, category, zone, install_type,
                               global_model_query=global_model_query)
 
     def families(self) -> list[dict]:
@@ -178,19 +181,35 @@ class Catalog:
                 if p.lineup_family:  # 전달받은 묶음은 그쪽 제품군대로 묶는다 (치수가 같아도 모양이 다른 모델이 있다)
                     shapes[p.sku] = "lineup:" + p.lineup_family
             self._families = families([p.model_dump() for p in self.products], shapes)
-            # 제품 사진: 우리 3D 모델을 Blender로 렌더한 것 (웹 기준 상대 경로, 없으면 None)
-            photos = config.ROOT / "apps" / "web" / "img" / "products"
-            from .service_photoreal import _photo_refs
-            official_photos = _photo_refs()  # 실제 제품 사진: 같은 SKU만 연결. 렌더 thumb는 기존 화면용으로 유지.
             for f in self._families:
                 for v in f["variants"]:
                     v["tabletop"] = can_sit(self.get(v["sku"]))  # 식탁·아일랜드 위에 올려 둘 수 있는 가전
                     v["slot"] = slotable(self.get(v["sku"]))  # 하부장·키큰장 칸에 끼워 넣는 빌트인
                     v["mount"] = mount_kind(self.get(v["sku"]))  # 벽에 걸거나(wall) 붙여(flush·builtin) 설치하는 제품
-                    v["thumb"] = next((f"img/{d}/{v['sku']}.webp" for d in ("products", "demo")  # demo: 시연용 가상 제품 (demo_showcase.json)
-                                       if (photos.with_name(d) / f"{v['sku']}.webp").exists()), None)
-                    v["photo_url"] = official_photos.get(v["sku"])
+                    v.update(self.product_media(v["sku"]))
         return self._families
+
+    @staticmethod
+    def product_media(sku: str) -> dict:
+        from .service_photoreal import _photo_refs
+
+        web = config.ROOT / "apps/web"
+        thumb = next((f"img/{d}/{sku}.webp" for d in ("products", "demo")
+                      if (web / f"img/{d}/{sku}.webp").is_file()), None)
+        local = f"img/official-products/{sku}.webp"
+        return {"thumb": thumb, "photo_url": local if (web / local).is_file() else _photo_refs().get(sku)}
+
+    def visible_families(self) -> list[dict]:
+        from recommender.variants import family_name
+
+        visible = {p.sku for p in self.products if not p.withdrawn}
+        result = []
+        for family in self.families():
+            variants = [v for v in family["variants"] if v["sku"] in visible]
+            if variants:
+                result.append({**family, "family_id": variants[0]["sku"],
+                               "name": family_name([v["name"] for v in variants]), "variants": variants})
+        return result
 
     def family_of(self, sku: str) -> dict:
         self.get(sku)
@@ -209,7 +228,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         self.root = Path(storage or config.storage_dir())
         self.root.mkdir(parents=True, exist_ok=True)
         self.db = open_store(self.root)
-        self.catalog = catalog or Catalog(config.catalog_paths(), config.catalog_lineup())
+        self.catalog = catalog or Catalog(config.catalog_paths(), config.catalog_lineup(), public_skus=config.catalog_public_skus())
         self.fit_cfg = fit_cfg or FitConfig.from_env()
         self.finishes = load_finishes(config.ROOT / "data" / "finishes" / "finishes.json")
         self.stylist = stylist or interpret_style  # (prompt, catalog_brief) -> StyleIntent
@@ -2396,7 +2415,16 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
                 p = dict(p)
                 p.pop("share_token", None)
                 p.pop("customer_url", None)
-        return p
+        placed_skus = {x.get("sku") for x in p["scene_state"]["placements"]}
+        placed_catalog = []
+        for product in self.catalog.products:
+            if not product.withdrawn or product.sku not in placed_skus:
+                continue
+            family = self.catalog.family_of(product.sku)
+            variant = next(v for v in family["variants"] if v["sku"] == product.sku)
+            placed_catalog.append({"product": product.model_dump(),
+                                   "family": {**family, "family_id": product.sku, "name": product.name, "variants": [variant]}})
+        return {**p, "placed_catalog": placed_catalog} if placed_catalog else p
 
     @staticmethod
     def _scratch(p: dict) -> dict:
@@ -4044,7 +4072,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         if reviewed and cond.sort == "recommended":
             res["items"].sort(key=lambda x:(FIND_ORDER.index(x["fit"]["verdict"]) if x.get("fit") else 0,
                                             find_slack(x["fit"]) if x.get("fit") and x["fit"]["verdict"] != "no_fit" else 0))
-        fam_of = {v["sku"]: (f, v) for f in self.catalog.families() for v in f["variants"]}
+        fam_of = {v["sku"]: (f, v) for f in self.catalog.visible_families() for v in f["variants"]}
         seen, items = set(), []
         for it in res["items"]:
             f, v = fam_of[it["product"]["sku"]]

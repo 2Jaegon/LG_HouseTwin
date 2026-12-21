@@ -1042,10 +1042,11 @@ def area_design_apply(pid: str, body: AreaDesignApplyIn, s: Service = S):
 
 class FurnitureOpIn(BaseModel):
     model_config = {"extra": "ignore"}  # 제안 카드의 설명 칸(label, why 등)은 받아도 쓰지 않는다
-    op: Literal["hide", "remove", "add"]
+    op: Literal["hide", "remove", "add", "light"]
     object_id: Optional[str] = Field(None, max_length=80)
     placement_id: Optional[str] = Field(None, max_length=80)
     sku: Optional[str] = Field(None, max_length=120)
+    model: Optional[str] = Field(None, max_length=40)
     center_xz: Optional[list[float]] = Field(None, min_length=2, max_length=2)
     yaw_rad: Optional[float] = None
     expect: Optional[dict] = None
@@ -3116,11 +3117,9 @@ def project_find(pid: str, zone_id: Optional[str] = None, cond: Conditions = Dep
 
 @app.get("/api/catalog/families")
 def catalog_families(s: Service = S):
-    fams = s.catalog.families()
-    for f in fams:
-        for v in f["variants"]:
-            v["benefit"] = s.benefit(v["sku"], v.get("price_krw"))
-    return fams
+    return [{**family, "variants": [{**v, "benefit": s.benefit(v["sku"], v.get("price_krw"))}
+                                    for v in family["variants"]]}
+            for family in s.catalog.visible_families()]
 
 
 @app.get("/api/catalog/benefits")
@@ -3133,7 +3132,7 @@ def catalog_benefits(s: Service = S):
 def catalog(category: Optional[str] = None, zone: Optional[str] = None, q: Optional[str] = None, s: Service = S):
     from core.catalog_query import category_metadata
     from core.plan_eligibility import plan_eligible
-    metadata = {row["id"]: row for row in category_metadata(s.catalog.products)}
+    metadata = {row["id"]: row for row in category_metadata(s.catalog.search())}
     place = s.place_clearances()  # 벽에 붙이는 여유와 공식 판정 데이터는 구분한다.
     return [{**p.model_dump(), "category_label": metadata.get(p.category, {}).get("label", p.category),
              "capabilities": {**(p.model_dump().get("capabilities") or {}), "auto_layout": plan_eligible(p.sku)},
