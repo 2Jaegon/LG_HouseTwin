@@ -16,10 +16,11 @@ export function questionHtml(q, step, total) {
     <button type="button" class="chip ghost" data-ag-auto>알아서 해 줘</button></div>`;
 }
 
-/** 단계 차례로: 커서가 at으로 가서 누르고 act를 한다. skip()하면 남은 움직임 없이 act만. alive()가 false면 멈춘다 */
+/** 단계 차례로: 커서가 at으로 가서 누르고 act를 한다. say는 커서 옆에 지금 하는 일. skip()하면 남은 움직임 없이 act만. alive()가 false면 멈춘다 */
 export async function runSteps(steps, { cursor, alive = () => true }) {
   for (const s of steps) {
     if (!alive()) throw new Error("cancelled");
+    if (s.say) cursor.say?.(s.say);
     const at = cursor.skipped ? null : await s.at?.();
     if (at) { await cursor.moveTo(at); await cursor.click(); }
     await s.act?.();
@@ -32,13 +33,14 @@ export function createCursor(doc = document) {
   const el = doc.createElement("div");
   el.className = "ag-cursor";
   el.setAttribute("aria-hidden", "true");
-  el.innerHTML = `<svg viewBox="0 0 24 24" class="ag-arrow"><path d="M4 2.5 19.5 13l-7 1.4 3.9 7.2-2.6 1.4-3.9-7.3L4 20.4z"/></svg><span class="ag-tag">하우니</span>`;
+  el.innerHTML = `<svg viewBox="0 0 24 24" class="ag-arrow"><path d="M4 2.5 19.5 13l-7 1.4 3.9 7.2-2.6 1.4-3.9-7.3L4 20.4z"/></svg><span class="ag-tag"><b>하우니</b><span class="ag-do"></span></span>`;
   let x = innerWidth * 0.7, y = innerHeight * 0.75;
   const c = {
     skipped: false,
     show() { if (!el.isConnected) doc.body.append(el); el.style.transform = `translate(${x}px,${y}px)`; el.classList.add("on"); },
     hide() { el.classList.remove("on"); setTimeout(() => el.remove(), 300); },
     skip() { c.skipped = true; el.classList.remove("on"); },
+    say(text) { const d = el.querySelector?.(".ag-do"); if (d) d.textContent = text || ""; },
     async moveTo(at) {
       const r = at?.getBoundingClientRect?.();
       const [nx, ny] = r ? [r.left + r.width / 2, r.top + r.height / 2] : at;
@@ -198,26 +200,60 @@ export function agentFlow(deps) {
   }
 
   async function cabShow(box, at, ans) {
-    box.insertAdjacentHTML("beforeend", `<p class="ag-go">맞춤장을 계산해서 설계 창에 띄울게요.</p>`);
+    box.insertAdjacentHTML("beforeend", `<p class="ag-go">맞춤장을 계산하고 있어요.</p>`);
     deps.scroll?.();
     const plan = await deps.cabPlan(at.wall_id, at.toward_xz, ans);
     cab = { ...(cab?.wall_id === at.wall_id ? cab : {}), ...at, toward_xz: plan.inward_xz || at.toward_xz, answers: plan.answers };
     const session = () => deps.setCab({ wall_id: cab.wall_id, toward_xz: cab.toward_xz, label: cab.label || "", prompt: cab.prompt || "", answers: cab.answers });
-    if (!plan.rows.base.length && !plan.rows.wall.length) { session(); box.insertAdjacentHTML("beforeend", `<p>${esc(plan.message)}</p><p class="bot-sub">다른 모델이나 채우기로 말해 주면 다시 짤게요.</p>`); return; }
+    if (!plan.rows.base.length && !plan.rows.wall.length) { session(); cabStuck(box, plan); return; } // 둘 자리가 없으면 설계 창을 열지 않는다
+    box.insertAdjacentHTML("beforeend", `<p class="ag-go">설계 창에서 장을 하나씩 놓을게요. 화면을 누르거나 Esc를 누르면 바로 끝나요.</p>`);
+    deps.scroll?.();
     acting = true;
     let opened = false;
-    try { opened = await deps.openPlan(plan); } finally { acting = false; }
+    try { opened = await cabBuild(plan); } finally { acting = false; }
     session(); // 설계 창을 연 뒤에: 창을 새로 열면 예전 창과 함께 예전 맞춤장 대화도 끝난다
     if (!opened) { box.insertAdjacentHTML("beforeend", "<p>설계 창을 열지 못했어요. 벽을 다시 골라 말해 주세요.</p>"); return; }
-    cabCard(box, plan);
+    cabCard(box, plan, deps.planBlock?.() || null);
   }
 
-  // 띄운 안: 숫자·판정만 줄로, 고칠 것은 칩으로 (말로도 된다)
-  function cabCard(box, plan) {
+  // 커서가 벽을 눌러 빈 설계 창을 열고, 장을 한 줄 순서(하부 → 상부)로 하나씩 놓은 뒤 판정을 본다.
+  // 놓기는 실제로 설계 창에 장을 하나씩 더한다 (되돌리기는 여기 들어오기 전 모습으로 한 번)
+  async function cabBuild(plan) {
+    const rows = [...plan.rows.base.map((r) => ["base", r]), ...plan.rows.wall.map((r) => ["wall", r])];
+    const upTo = (n) => ({ ...plan, rows: { base: rows.slice(0, n).filter(([t]) => t === "base").map(([, r]) => r), wall: rows.slice(0, n).filter(([t]) => t === "wall").map(([, r]) => r) } });
+    let opened = false;
+    try {
+      await withCursor((cursor) => runSteps([
+        { say: "벽 고르기", at: () => deps.wallScreen(plan.wall_id), act: async () => { opened = await deps.openPlan(upTo(0)); if (!opened) throw new Error("cancelled"); }, after: 450 },
+        ...rows.map((_, i) => {
+          const spot = plan.spots?.[i];
+          return { say: `${spot?.label || "장"} 놓기 ${i + 1}/${rows.length}`, at: () => (spot ? deps.screenAt(spot) : null), act: () => deps.stepPlan(upTo(i + 1)), after: 260 };
+        }),
+        { say: "판정 확인", at: () => deps.verdictBox(), act: () => deps.planReady(), after: 500 },
+      ], { cursor, alive: deps.alive }));
+    } catch (e) { if (e.message !== "cancelled" || opened) throw e; }
+    return opened;
+  }
+
+  // 둘 자리가 없다: 까닭과 함께, 걸린 가구를 치우고 다시 짜거나 다른 벽을 고르게 한다
+  function cabStuck(box, plan) {
+    const el = document.createElement("div");
+    el.className = "ag-cab";
+    const clear = (plan.blockers || []).slice(0, 2);
+    el.innerHTML = `<p>${esc(plan.message)}</p><div class="chips ag-chips">${clear.map((b) => `<button type="button" class="chip ag-rec" data-cab="clear" data-id="${esc(b.id)}">${esc(b.label)} 치우고 다시 짜기</button>`).join("")}<button type="button" class="chip" data-cab="wall">다른 벽 고르기</button></div>
+      <p class="bot-sub">다른 모델이나 채우기로 말해 주어도 다시 짤게요.</p>`;
+    box.append(el);
+    deps.scroll?.();
+    cabChips(el, null);
+  }
+
+  // 띄운 안: 숫자·판정만 줄로, 고칠 것은 칩으로 (말로도 된다). block: 설계 창이 저장을 막은 까닭 (있으면 저장 칩 대신 까닭)
+  function cabCard(box, plan, block) {
     const cats = plan.apps_info || [];
     const more = (cab.options?.more || []).filter((c) => !cats.some((a) => a.category === c.id));
     const chips = [
-      `<button type="button" class="chip ag-rec" data-cab="save">이대로 저장</button>`,
+      block ? "" : `<button type="button" class="chip ag-rec" data-cab="save">이대로 저장</button>`,
+      ...(plan.blockers || []).slice(0, 1).map((b) => `<button type="button" class="chip" data-cab="clear" data-id="${esc(b.id)}">${esc(b.label)} 치우고 다시 짜기</button>`),
       ...cats.filter((a) => a.more_models !== false).map((a) => `<button type="button" class="chip" data-cab="say" data-say="다른 ${esc(a.label)} 보여 줘">다른 ${esc(a.label)}</button>`),
       cab.options?.fill ? `<button type="button" class="chip" data-cab="fill">채우기 바꾸기</button>` : "",
       cab.options?.finish ? `<button type="button" class="chip" data-cab="finish">문 색 바꾸기</button>` : "",
@@ -227,17 +263,27 @@ export function agentFlow(deps) {
     const el = document.createElement("div");
     el.className = "ag-cab";
     el.innerHTML = `<p>${esc(plan.message)}</p>${plan.summary.length ? `<ul class="ag-sum">${plan.summary.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}
+      ${block ? `<p class="ag-no">아직 저장할 수 없어요. ${esc(block)}</p>` : ""}
       <div class="chips ag-chips">${chips}</div><p class="bot-sub">말로도 고쳐요. 예) 상부장 빼 줘 · 냉장고 오른쪽으로 · 문 색 우드로</p>`;
     box.append(el);
     deps.scroll?.();
-    const wall = plan.wall_id;
+    cabChips(el, plan.wall_id);
+  }
+
+  // 칩 누르기. wall: 띄운 안이 있는 벽 (설계 창이 닫혔으면 다시 고르게). 없으면 아직 띄운 안이 없다
+  function cabChips(el, wall) {
     el.querySelectorAll("[data-cab]").forEach((b) => (b.onclick = async () => {
       if (acting) return;
-      if (!deps.editing(wall)) { el.querySelector(".chips")?.remove(); el.insertAdjacentHTML("beforeend", "<p>설계 창이 닫혔어요. 벽을 다시 골라 말해 주세요.</p>"); return; }
       const k = b.dataset.cab;
+      if (k === "wall") { // 포인터를 켜고 하던 말(벽 번호 뺀)을 입력란에 남긴다: 다른 벽을 누르면 번호가 앞에 들어간다
+        deps.otherWall((cab.prompt || "").replace(/#[0-9a-f]{4,8}(?![0-9a-z])/gi, "").replace(/\s+/g, " ").trim());
+        return;
+      }
+      if (wall && !deps.editing(wall)) { el.querySelector(".chips")?.remove(); el.insertAdjacentHTML("beforeend", "<p>설계 창이 닫혔어요. 벽을 다시 골라 말해 주세요.</p>"); return; }
       el.querySelector(".chips")?.remove();
       try {
         if (k === "save") await cabSave(el);
+        else if (k === "clear") { await deps.clearObjects([b.dataset.id]); await cabShow(el, cab, cab.answers); }
         else if (k === "say") deps.say(b.dataset.say);
         else { // 채우기·문 색: 그 질문만 다시 묻고 다시 계산
           const { picked, answer } = answerer(el);

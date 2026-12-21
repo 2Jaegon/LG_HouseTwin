@@ -236,3 +236,47 @@ def test_a_bay_that_cannot_go_anywhere_on_the_wall_is_not_planned(svc, house):
     plan = svc.cab_plan(pid, wid, KITCHEN_SIDE, {"apps": ["G646GBB341"], "fill": "tall", "at": "left"})
     assert not plan["rows"]["base"], plan["summary"]
     assert "천장" in plan["message"], plan["message"]
+
+
+def test_plan_tells_where_each_cabinet_goes_so_the_cursor_can_place_them_one_by_one(svc, house):
+    # 하우니 커서가 장을 하나씩 놓는 자리: 장 줄 순서대로 3D 가운데 (방 안)
+    from recommender.pose import inside_room
+    pid, wid = house
+    plan = svc.cab_plan(pid, wid, KITCHEN_SIDE, {"apps": ["G646GBB341"], "fill": "base_wall", "at": "left"})
+    room = svc.get_room(pid)
+    rows = [(t, r) for t in ("base", "wall") for r in plan["rows"][t]]
+    assert len(plan["spots"]) == len(rows) > 2
+    for (t, r), s in zip(rows, plan["spots"]):
+        assert s["tier"] == t and s["label"]
+        assert inside_room(room, tuple(s["xz"])), s
+        assert s["y"] > (1.0 if t == "wall" else 0)
+    assert plan["spots"][0]["label"].startswith("냉장고")
+
+
+def test_when_every_cabinet_is_dropped_hauni_says_there_is_no_room_instead_of_an_empty_plan(svc, house):
+    # 가전 없이 장만 짜는데 장이 모두 '안 됨'으로 빠지면 '…에 로 짰어요' 같은 빈 안 대신 자리가 없다고 말한다
+    pid, wid = house
+    p = svc.get_project(pid)
+    p["scene_state"]["kitchen"] = {"ceiling_mm": 1700}
+    svc._save_project(p)
+    plan = svc.cab_plan(pid, wid, KITCHEN_SIDE, {"apps": [], "fill": "tall"})
+    assert not plan["rows"]["base"] and not plan["rows"]["wall"]
+    assert "자리가 없어요" in plan["message"] and "짰어요" not in plan["message"], plan["message"]
+
+
+def test_a_long_wall_split_by_a_room_wall_is_planned_only_in_the_clicked_room(svc, house):
+    # 바깥 긴 벽 가운데를 방 사이 벽이 막으면: 누른 방 쪽 구간에만 짠다 (예전엔 칸막이를 건너뛰고 옆 방까지 이어 짰다)
+    pid, _ = house
+    room = svc.get_room(pid)
+    long = max((w for w in room.walls if abs(w.start[1] - w.end[1]) < 0.05), key=lambda w: abs(w.end[0] - w.start[0]))
+    z = long.start[1]
+    inz = z + (0.4 if z < 1.8 else -0.4)
+    kit = svc.cab_plan(pid, long.wall_id, [4.0, inz], {"apps": ["G646GBB341"], "fill": "tall", "at": "left"})
+    xs = [s["xz"][0] for s in kit["spots"]]
+    assert xs and min(xs) > 2.6, (kit["message"], xs)
+    assert kit["room"] == "kitchen"
+    assert _hard(svc, pid, long.wall_id, kit) == []
+    bed = svc.cab_plan(pid, long.wall_id, [1.2, inz], {"apps": [], "fill": "tall"})
+    xs = [s["xz"][0] for s in bed["spots"]]
+    assert xs and max(xs) < 2.6, (bed["message"], xs)
+    assert bed["room"] == "bedroom"

@@ -16,8 +16,8 @@ import re
 from recommender import bay
 from recommender.areas import PURPOSES, SIDE_RANK, is_dress, room_for, wall_side, wall_sides
 from recommender.cabinet import palette
-from recommender.pose import inside_room
-from recommender.runs import TIERS, _gaps, band, frame, josa, layout, pack_wall, presets
+from recommender.pose import _thick, inside_room
+from recommender.runs import TIERS, _gaps, band, frame, josa, layout, pack_wall, presets, to_s
 
 from .ai_products import CATEGORY_KO
 from .cab_talk import read_cab, says_anything
@@ -52,6 +52,7 @@ LOW_BAYS = ("bay_dishwasher", "bay_cooktop")  # 상판 높이 가전 칸 (부엌
 MAX_APPS = 3
 MAX_MODELS = 3
 MAX_TRIES = 4  # 걸린 자리를 빼고 다시 짜는 횟수
+SEG_TOUCH_MM, SEG_REACH_MM, SEG_END_MM = 150, 300, 150  # 긴 벽을 나누는 방 사이 벽: 벽 면에서 이만큼 안에 닿고 이만큼 넘게 뻗음, 끝 모서리 벽은 뺌
 THING_TOP_MM = 2000  # 벽 앞 물건 중 이보다 낮게 시작하는 것만 장 자리를 막는다 (벽걸이 TV 위쪽 등은 안 막음)
 
 
@@ -90,7 +91,17 @@ class CabAgentMixin:
         inward = list(side["inward"]) if side else [round(v, 4) for v in wall["inward_hint"]]
         wall["inward_hint"] = tuple(inward)
         fr = frame(wall)
+        seg = self._cab_segment(room, wall, fr, toward) if toward is not None else None
+        if seg:  # 방 사이 벽이 가로막은 긴 벽: 누른 방 구간만. 영역·장 정면도 그 구간으로 다시 본다
+            a, b = seg
+            at = lambda s_mm, d=0.0: [round(fr["origin"][i] + fr["r"][i] * s_mm / 1000 + fr["v"][i] * (fr["face"] + d), 4) for i in (0, 1)]  # noqa: E731
+            sub = wall_side(at(a), at(b), zones, at(min(max(to_s(fr, toward)[0], a), b), 0.4))
+            if sub:
+                side, inward = sub, list(sub["inward"])
         lay = layout(wall, {"start_mm": {"base": 0, "wall": 0}, "rows": {"base": [], "wall": []}}, {})
+        if seg:
+            for t in TIERS:
+                lay["usage"][t]["free"] = [(max(x, seg[0]), min(y, seg[1])) for x, y in lay["usage"][t]["free"] if min(y, seg[1]) - max(x, seg[0]) > 1]
         skip = {m["id"] for t in TIERS for m in run["rows"][t]} if run else set()
         skip |= {y["placement_id"] for y in p["scene_state"]["placements"] if y.get("in_cab") in skip}
         for x in self._wall_things(p, fr, lay, skip):  # 벽 앞 가구·가전은 자리를 차지한다
@@ -100,6 +111,33 @@ class CabAgentMixin:
         gaps = _gaps(lay, "tall")
         return {"wall": wall, "run": run, "side": side, "room": _side_room(side) if side else None, "inward": inward,
                 "lay": lay, "ceiling": (wall.get("ceiling") or {}).get("mm"), "gap": max((b - a for a, b in gaps), default=0.0)}
+
+    @staticmethod
+    def _cab_segment(room, wall: dict, fr: dict, toward) -> tuple[float, float] | None:
+        """누른 자리(toward)가 든 벽 구간 [a, b] mm. 장 쪽으로 뻗은 다른 벽(방 사이 벽, T자)이 긴 벽을 나눈다.
+        양 끝 모서리 벽은 inset이 이미 뺐으니 보지 않는다. 나누는 벽이 없으면 None"""
+        L = fr["L"] * 1000
+        cuts = []
+        for o in room.walls:
+            if o.wall_id in wall["wall_ids"]:
+                continue
+            (s0, d0), (s1, d1) = to_s(fr, tuple(o.start)), to_s(fr, tuple(o.end))
+            if min(d0, d1) > SEG_TOUCH_MM or max(d0, d1) < SEG_REACH_MM:  # 이 벽에 닿아 장 쪽으로 뻗은 벽만
+                continue
+            if abs(d1 - d0) > 1:  # 장 깊이 띠(0 ~ SEG_REACH) 안에서 차지하는 자리
+                ss = [s0 + (s1 - s0) * (min(max(d, min(d0, d1)), max(d0, d1)) - d0) / (d1 - d0) for d in (0.0, SEG_REACH_MM)]
+            else:
+                ss = [s0, s1]
+            half = _thick(o) * 500
+            lo, hi = min(ss) - half, max(ss) + half
+            if hi > SEG_END_MM and lo < L - SEG_END_MM:
+                cuts.append((lo, hi))
+        if not cuts:
+            return None
+        sc = to_s(fr, toward)[0]
+        a = max((hi for lo, hi in cuts if hi <= sc), default=0.0)
+        b = min((lo for lo, hi in cuts if lo >= sc), default=L)
+        return (max(a, 0.0), min(b, L)) if b > a else None
 
     # ---- 모델 ----
     def _cab_bay(self, sku: str) -> dict | None:
@@ -317,21 +355,36 @@ class CabAgentMixin:
         rows = res["rows"]
         known = {o.object_id for o in room.objects}
         out["blockers"] = [{"id": r, "label": self._thing(room, p, r)["label"]} for r in blockers if r in known]
-        if rep is None or (fixed and not any(m.get("app") for m in rows["base"])):
-            names = "·".join(dict.fromkeys(_ko(self._cat(f["app"]["sku"])) for f in fixed)) or "장"
-            because = (self.AUTO_WHY.get(why["code"]) or why["label"]) if why else res["reason"] or ""
-            out["message"] = (f"이 벽에는 {names} 칸을 둘 자리가 없어요. {because}".strip(" .") + "." if fixed
-                              else res["reason"] or "채울 장이 없어요. 가전이나 수납장을 골라 주세요.")
+        if rep is None or not (rows["base"] or rows["wall"]) or (fixed and not any(m.get("app") for m in rows["base"])):
+            names = "·".join(dict.fromkeys(_ko(self._cat(f["app"]["sku"])) for f in fixed))
+            # 까닭 첫 문장만: 치우기·다른 벽은 대화 칩이 맡는다
+            because = (self.AUTO_WHY.get(why["code"], "").split(". ")[0] or why["label"]) if why else res["reason"] or ""
+            out["rows"] = {"base": [], "wall": []}  # 장만 남은 안도 띄우지 않는다 (말한 가전이 빠진 안)
+            out["message"] = f"이 벽에는 {f'{names} 칸을' if names else '장을'} 둘 자리가 없어요. {because}".strip(" .") + "."
             out["blocked"] = {"code": why["code"] if why else None}
             return out
         out["rows"] = rows
         out["summary"] = self._cab_summary(rep, rows, fill, pal.get(finish), dropped)
+        out["spots"] = self._cab_spots(rep, rows)
         if pad:
             out["summary"].insert(1, f"문이 열리게 벽 쪽에 틈막이판 {pad:,} mm")
         n_app = sum(1 for m in rows["base"] if m.get("app"))
         n_cab = len(rows["base"]) - n_app + len(rows["wall"])
         bits = [f"가전 칸 {n_app}개" if n_app else None, f"{FILLS[fill]['label']} {n_cab}칸" if n_cab else None]
         out["message"] = f"{_where(side)}에 {josa(' + '.join(b for b in bits if b), ('으로', '로'))} 짰어요."  # 끝이 '칸'·'개'라 ㄹ 받침은 없다
+        return out
+
+    def _cab_spots(self, rep: dict, rows: dict) -> list[dict]:
+        """하우니 커서가 장을 하나씩 놓을 3D 자리: 장 줄 순서(하부 → 상부)대로 {tier, xz, y(m), label}"""
+        out = []
+        for t in TIERS:
+            for r in rows[t]:
+                m = next((m for m in rep["modules"] if m["tier"] == t and abs(m["s0"] - r["s_mm"]) < 1), None)
+                if m is None:
+                    continue
+                sku = (r.get("app") or {}).get("sku")
+                out.append({"tier": t, "xz": m["center_xz"], "y": round(m["y0"] / 1000 + 0.45, 2),
+                            "label": f"{_ko(self._cat(sku))} 칸" if sku else m["label"]})
         return out
 
     @staticmethod
