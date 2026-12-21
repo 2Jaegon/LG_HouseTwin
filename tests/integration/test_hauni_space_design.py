@@ -143,3 +143,48 @@ def test_space_design_api(svc, house, monkeypatch):
         assert c.post(f"/api/projects/{pid}/space-design", json={"wall_id": "w3", "style": "x" * 31}).status_code == 422
     finally:
         main.app.dependency_overrides.clear()
+
+
+def test_clearing_takes_cabinets_on_that_wall_with_their_appliances_and_other_kitchen_appliances(svc, house):
+    # 지예 집처럼 그 벽에 이미 냉장고 장(장 안 냉장고)이 있고, 주방 다른 곳에 김치냉장고가 서 있으면 모두 치운다.
+    # 장을 뺄 때 장 안 가전이 원래 자리로 되돌아가 남지 않게 한다 (영역 없는 집은 집 안 주방 가전 전부)
+    pid, fridge = house
+    cab = svc.add_cabinet(pid, "fridge", sku="G646GBB341", center_xz=[1.0, 3.2], yaw_rad=math.pi)["placement"]["placement_id"]
+    kimchi = svc.place_at(pid, "Z330MEEF11", [4.7, 0.6], 0.0)["placement"]["placement_id"]
+    table = "o3"  # 방 가운데 식탁: 주방 벽 앞이 아니라 치울 목록에 없다 (식탁 자리는 설계안 식사 공간이 따로 정한다)
+    before = svc.get_project(pid)["scene_state"]
+    out = svc.space_design(pid, {"space": "kitchen", "wall_id": "w3", "style": "modern", "clear": True, "fill": False})
+    assert out["ok"] is True, out
+    gone = {c["id"] for c in out["cleared"]}
+    assert {fridge, cab, kimchi} <= gone
+    ss = svc.get_project(pid)["scene_state"]
+    old = {x["placement_id"] for x in before["placements"]}
+    assert not old & {x["placement_id"] for x in ss["placements"]}  # 예전 장·장 안 가전·가전 하나도 안 남음
+    assert not [x for x in ss["placements"] if x.get("sku") in ("G646GBB341", "Z330MEEF11")]  # fill=False: 가전 없음
+    assert table not in gone
+    svc.assembly_undo(pid)
+    back = svc.get_project(pid)["scene_state"]
+    assert sorted(x["placement_id"] for x in back["placements"]) == sorted(old)
+    assert next(x for x in back["placements"] if x["sku"] == "G646GBB341" and x.get("in_cab"))["in_cab"] == cab
+
+
+def test_kitchen_sentence_routes_to_space_design_even_with_a_cabinet_talk_open(svc, house):
+    # 예전 길(그 벽 맞춤장 질문)이 열린 채로 같은 말을 해도 공간 꾸미기로 받는다
+    pid, _ = house
+    h = _hash(svc, pid, "wall", "w3")
+    svc.target_reader = lambda text, targets: (TargetEdit(action="cabinet"), "gemini")
+    first = svc.assist(pid, f"#{h} 이 벽에 맞춤장 짜 줘", aim_at={h: [2.6, 3.3]})
+    cab = {"wall_id": "w3", "toward_xz": [2.6, 3.3], "answers": {}} if first.get("type") != "space_design" else None
+    out = svc.assist(pid, SENT.format(h=h), aim_at={h: [2.6, 3.3]}, cab=cab)
+    assert out["type"] == "space_design", out
+
+
+def test_with_a_kitchen_zone_only_things_in_that_zone_are_cleared(svc, house):
+    pid, fridge = house
+    svc.create_zone(pid, "kitchen", [[0, 1.2], [5.2, 1.2], [5.2, 3.6], [0, 3.6]], name="주방")
+    kimchi = svc.place_at(pid, "Z330MEEF11", [4.7, 0.6], 0.0)["placement"]["placement_id"]  # 주방 영역 밖
+    out = svc.space_design(pid, {"space": "kitchen", "wall_id": "w3", "style": "modern", "clear": True, "fill": False})
+    assert out["ok"] is True, out
+    gone = {c["id"] for c in out["cleared"]}
+    assert fridge in gone and kimchi not in gone
+    assert kimchi in {x["placement_id"] for x in svc.get_project(pid)["scene_state"]["placements"]}

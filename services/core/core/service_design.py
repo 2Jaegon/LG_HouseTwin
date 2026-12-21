@@ -318,8 +318,9 @@ class DesignMixin:
         skus = [a["sku"] for a in apps]
         space = self._space(room, p) if "kitchen" in spaces else {"kitchen_wall": None, "clear": []}
         if "kitchen" in spaces and req.get("wall_id"):  # 포인터로 고른 벽을 주방 벽으로 (하우니 공간 꾸미기)
-            space = {**space, "kitchen_wall": req["wall_id"],
-                     "clear": [o.object_id for o in self._clear_objs(room, p, req["wall_id"])], "forced": True}
+            # 먼저 치운 경우(공간 꾸미기 '치우고')는 더 철거할 것이 없다. 영역 밖 물건을 철거 목록에 올려 막히지 않게
+            clear = req["clear_ids"] if req.get("clear_ids") is not None else [o.object_id for o in self._clear_objs(room, p, req["wall_id"])]
+            space = {**space, "kitchen_wall": req["wall_id"], "clear": clear, "forced": True}
         tags = style_tags()
         photo = req.get("photo_ref")  # 붙인 사진 분석 (레퍼런스 찾기를 대신한다)
         if photo:

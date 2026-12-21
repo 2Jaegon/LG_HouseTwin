@@ -2,7 +2,7 @@
 
 포인터로 벽을 고르고 "주방 꾸며 줘"라고 하면, 그 벽 하나에 맞춤장을 묻는 대신 주방 전체를 꾸민다.
 1) 스타일: 말에 있으면 그대로, '추천대로'면 추천 스타일, 아니면 카드로 하나 고르게 한다 (_space_turn)
-2) 치우기: '제거·치워'라고 했으면 그 벽 앞에 놓인 가전·가구와 스캔 가구를 치운다
+2) 치우기: '제거·치워'라고 했으면 그 벽이 든 주방 영역(없으면 그 벽 앞과 ㄱ자 팔)의 가구·가전·맞춤장과 스캔 가구를 치운다
 3) 꾸미기: 하우니 설계안(service_design)을 그 벽으로 만들어 장·마감을 깐다. 가전 칸은 '추천대로'면 추천 가전을 넣고,
    아니면 비워 둔다. 빈 칸마다 넣을 가전 후보를 돌려줘 하우니 카드에서 바로 넣게 한다 (PUT /cabinets/{id}/appliance)
 치우기와 꾸미기는 되돌리기 한 번에 되돌린다. 꾸미지 못하면 치운 것도 되돌리고 까닭만 알린다.
@@ -18,14 +18,17 @@ from recommender.styles import STYLES, interpret, pick_reference
 
 from .hauni_intent import read_space
 from .service_design import style_tags
+from .kitchen_area import near_or_in
 from .service_area import FRONT_M, _box, _seg_box_dist
 from .service_groups import OBJECT_KO
-from .service_kitchen import SLOTS
+from .service_home import KITCHEN_CATS
+from .service_kitchen import ARM_M, SLOTS
 
 SPACE_STYLES = ("modern", "natural", "white", "dark")  # 카드에 보여 줄 스타일 (말로는 다른 스타일도 된다)
 FIXTURES = {"stairs", "fireplace", "toilet", "bathtub"}
 BAY_SLOTS = {"fridge": ("refrigerator", "kimchi"), "dishwasher": ("dishwasher",), "cooktop_base": ("cooktop",)}
 MAX_OPTIONS = 4
+ZONE_TOL_M = 0.3  # 벽 가운데가 영역 테두리에서 이만큼 안이면 그 영역의 벽 (벽 두께 반 + 그린 오차)
 
 
 class SpaceMixin:
@@ -54,36 +57,67 @@ class SpaceMixin:
         img = style_ref.describe(self._ref(ref, None)).get("image") if ref else None
         return {"id": style, "label": st["label"], "palette": list(st["palette"][:4]), "image": img, "recommended": recommended}
 
-    # ---- 치울 것: 고른 벽 앞(FRONT_M)에 놓인 가전·가구, 스캔 가구 (맞춤장·벽·문은 그대로) ----
-    def _space_clear_list(self, room, p: dict, wall_id: str) -> list[dict]:
+    # ---- 치울 것: 고른 벽이 든 영역 안의 가구·가전·맞춤장(장 안 가전까지)과 스캔 가구. 벽·문·창·칸막이는 그대로 ----
+    def _space_region(self, pid: str, room, p: dict, wall_id: str):
+        """(영역, 안인지 보는 함수). 고른 벽이 든 영역(주방 영역 먼저). 영역이 없으면 그 벽 앞(FRONT_M)과
+        ㄱ자 다른 팔(ARM_M 안 옆 벽 앞) — 철거 목록(_clear_objs)과 같은 기준"""
         info = self._wall_info(room, wall_id, p)
-        near = lambda b: _seg_box_dist(info["start"], info["end"], b) <= FRONT_M  # noqa: E731
+        mid = ((info["start"][0] + info["end"][0]) / 2, (info["start"][1] + info["end"][1]) / 2)
+        zones = [z for z in self.list_zones(pid) if len(z.get("polygon_m") or []) >= 3 and near_or_in(mid, z["polygon_m"], ZONE_TOL_M)]
+        zone = next((z for z in zones if z.get("purpose") == "kitchen"), zones[0] if zones else None)
+        if zone:
+            return zone, lambda b: near_or_in(((b[0] + b[2]) / 2, (b[1] + b[3]) / 2), zone["polygon_m"], ZONE_TOL_M)
+        hidden = set(self._blocked_off(p))
+        segs = [(w["start"], w["end"]) for w in (self._wall_info(room, x.wall_id, p) for x in room.walls if x.wall_id not in hidden)]
+
+        def inside(b):
+            d = _seg_box_dist(info["start"], info["end"], b)
+            return d <= FRONT_M or (d <= ARM_M and any(_seg_box_dist(a, c, b) <= FRONT_M for a, c in segs))
+        return None, inside
+
+    def _space_clear_list(self, pid: str, room, p: dict, wall_id: str) -> list[dict]:
+        zone, inside = self._space_region(pid, room, p, wall_id)
+        ss = p["scene_state"]
         keep = self.FLOOR_STRUCTURES | {"decor:partition"}
-        out = []
-        for x in p["scene_state"]["placements"]:
-            if x.get("sku") in keep or x.get("cab") or x.get("in_cab") or x.get("host_of"):
-                continue  # 장은 설계안이 그 벽 세트를 통째로 바꾼다
-            if near(_box(x["center_xz"][0], x["center_xz"][1], x["size_m"][0], x["size_m"][2], x["yaw_rad"])):
-                out.append({"kind": "placement", "id": x["placement_id"], "label": self._thing_label(x),
-                            "xz": list(x["center_xz"]), "y": round(x["size_m"][1] / 2 + (x.get("base_m") or 0), 3)})
+        locked = set(ss.get("locked") or [])
+
+        def kitchen_app(x):  # 영역이 없는 집은 주방 가전을 어디 있든 치운다 (새 주방과 냉장고가 둘이 되지 않게)
+            prod = None if str(x.get("sku", "")).startswith("decor:") else self.catalog.get(x["sku"])
+            return zone is None and prod is not None and prod.category in KITCHEN_CATS
+
+        pick = {x["placement_id"] for x in ss["placements"]
+                if x.get("sku") not in keep and not x.get("in_cab") and not x.get("host_of") and x["placement_id"] not in locked
+                and (inside(_box(x["center_xz"][0], x["center_xz"][1], x["size_m"][0], x["size_m"][2], x["yaw_rad"])) or kitchen_app(x))}
+        for r in self._runs(p):  # 세트는 통째로 (반쯤 남은 세트가 되지 않게)
+            ids = {row["id"] for t in r.get("rows", {}).values() for row in t}
+            if ids & pick and not ids & locked:
+                pick |= ids
+        pick |= {x["placement_id"] for x in ss["placements"] if x.get("in_cab") in pick or x.get("host_of") in pick}
+        out = [{"kind": "placement", "id": x["placement_id"], "label": self._thing_label(x), "xz": list(x["center_xz"]),
+                "y": round(x["size_m"][1] / 2 + (x.get("base_m") or 0), 3), "inside": bool(x.get("in_cab") or x.get("host_of"))}
+               for x in ss["placements"] if x["placement_id"] in pick]
         hidden = set(self._blocked_off(p))
         for o in room.objects:
-            if o.object_id in hidden or o.category in FIXTURES:
+            if o.object_id in hidden or o.object_id in locked or o.category in FIXTURES:
                 continue
-            if near(self._obj_box(o)) or o in self._clear_objs(room, p, wall_id):
+            if inside(self._obj_box(o)):
                 out.append({"kind": "object", "id": o.object_id, "label": OBJECT_KO.get(o.category, "기존 가구"),
-                            "xz": [o.position[0], o.position[2]], "y": round(o.bbox_m.h / 2, 3)})
+                            "xz": [o.position[0], o.position[2]], "y": round(o.bbox_m.h / 2, 3), "inside": False})
         return out
 
-    @staticmethod
-    def _space_cleared(p: dict, items: list[dict]) -> dict:
+    def _space_cleared(self, p: dict, items: list[dict]) -> dict:
+        """치운 장면 (장 안 가전은 원래 자리로 되돌리지 않고 장과 같이 뺀다)"""
         q = copy.deepcopy(p)
+        ss = q["scene_state"]
         gone = {i["id"] for i in items if i["kind"] == "placement"}
-        q["scene_state"]["placements"] = [x for x in q["scene_state"]["placements"] if x["placement_id"] not in gone]
-        hid = q["scene_state"].setdefault("hidden_objects", [])
+        ss["placements"] = [x for x in ss["placements"] if x["placement_id"] not in gone]
+        runs = {r["run_id"] for r in self._runs(q) if {row["id"] for t in r.get("rows", {}).values() for row in t} & gone}
+        ss["cab_runs"] = [r for r in self._runs(q) if r["run_id"] not in runs]
+        if runs and ss.get("kitchen_assembly"):
+            ss["kitchen_assembly"]["runs"] = [r for r in ss["kitchen_assembly"].get("runs", []) if r["run_id"] not in runs]
+        hid = ss.setdefault("hidden_objects", [])
         hid.extend(i["id"] for i in items if i["kind"] == "object" and i["id"] not in hid)
-        if "locked" in q["scene_state"]:
-            q["scene_state"]["locked"] = [i for i in q["scene_state"]["locked"] if i not in gone]
+        self._tidy_groups(q)
         return q
 
     def _space_restore(self, pid: str, p0: dict) -> None:
@@ -104,11 +138,12 @@ class SpaceMixin:
         if not any(w.wall_id == wall_id for w in room.walls):
             raise Invalid("고른 벽을 이 집에서 못 찾았어요. 벽을 다시 골라 주세요")
         locked = set(p0["scene_state"].get("locked") or [])
-        cleared = [i for i in self._space_clear_list(room, p0, wall_id) if i["id"] not in locked] if clear else []
+        cleared = [i for i in self._space_clear_list(pid, room, p0, wall_id) if i["id"] not in locked] if clear else []
         if cleared:
             self._save_project(self._space_cleared(p0, cleared))
         try:
-            d = self.design_request(pid, {"spaces": ["kitchen"], "style_words": [STYLES[style]["label"]], "wall_id": wall_id})
+            d = self.design_request(pid, {"spaces": ["kitchen"], "style_words": [STYLES[style]["label"]], "wall_id": wall_id,
+                                          **({"clear_ids": []} if clear else {})})
             plan = next((pl for pl in d["plans"] if pl.get("can_apply") and pl["style"] == style), None) \
                 or next((pl for pl in d["plans"] if pl.get("can_apply")), None)
             if plan is None:
@@ -116,7 +151,7 @@ class SpaceMixin:
                     self._space_restore(pid, p0)
                 why = list(dict.fromkeys(x for pl in d["plans"] for x in pl.get("left_out") or []))[:3]
                 return {"ok": False, "reasons": why or ["이 벽에는 주방을 놓을 자리를 찾지 못했어요"],
-                        "would_clear": [] if clear else [i["label"] for i in self._space_clear_list(room, p0, wall_id)][:4]}
+                        "would_clear": [] if clear else [i["label"] for i in self._space_clear_list(pid, room, p0, wall_id)][:4]}
             self.design_apply(pid, plan["plan_id"], confirm=True, before=p0, empty_bays=not fill)
         except Exception:
             if cleared:
