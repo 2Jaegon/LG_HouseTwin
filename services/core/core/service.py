@@ -84,6 +84,7 @@ from .service_cabagent import CabAgentMixin
 from .service_walls import WallMixin, unpaint_built_walls
 from .service_sites import SiteMixin
 from .service_target import TargetMixin
+from .service_space import SpaceMixin
 from .service_furniture_style import FurnitureStyleMixin
 from .service_agent import AgentMixin
 from .service_paint import PaintMixin
@@ -225,7 +226,7 @@ PLAN_SCALE_OK = (0.9, 1.1)  # 치수가 적힌 도면: 스캔을 이 배율 밖�
 
 class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin, CatalogPlacementMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin, GroupMixin, SelectionMixin, KitchenMixin,
               AssemblyMixin, ClosetMixin, LayoutMixin, PlanMixin, AreaMixin, AsmEditMixin, ReferenceMixin, HomeMixin, WallMixin, VisitMixin,
-              AlternativesMixin, SiteMixin, TargetMixin, HandoverMixin, AgentMixin, CabAgentMixin, PaintMixin, FurnitureStyleMixin):
+              AlternativesMixin, SiteMixin, TargetMixin, HandoverMixin, AgentMixin, CabAgentMixin, PaintMixin, FurnitureStyleMixin, SpaceMixin):
     def __init__(self, storage: Path | None = None, catalog: Catalog | None = None, fit_cfg: FitConfig | None = None,
                  stylist=None, product_reader=None, benefit_client: LgbClient | None = None):
         self.root = Path(storage or config.storage_dir())
