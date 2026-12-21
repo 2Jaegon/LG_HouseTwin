@@ -27,6 +27,13 @@ test("측판을 두껍게 하면 외경은 그대로, 측판 자리가 바뀌고
   assert.equal(L.cavity[3] - L.cavity[0], 958 - 25 - 18 - 20);
 });
 
+test("틈막이판은 앞판 한 장이 아니라 벽까지 깊이를 채운다 (위·아래에서 속이 비어 보이지 않게, 지예 12-22)", () => {
+  const L = layout(fridgeCab({ filler_l: 93 }));
+  const f = part(L, "filler_l").box;
+  assert.deepEqual([f[0], f[2], f[3], f[5]], [-479, -360, -386, 360]);
+  assert.deepEqual(part(L, "side_l").box.slice(0, 1), [-386]);
+});
+
 test("식기세척기 자리: 상판 아래 비어 있고, 걸레받이를 앞까지 이으면 판이 생긴다", () => {
   const L = layout(dwCab());
   assert.deepEqual(L.cavity, [-300, 0, -300, 300, 820, 300]);
