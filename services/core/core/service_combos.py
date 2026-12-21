@@ -423,6 +423,8 @@ class ComboMixin:
         if photo is None and design is None and not categories:
             if (removal := self._clear_scene_turn(pid, prompt, clear_scene_version)) is not None:
                 return removal
+        if photo is None and not categories and (act := self._agent_turn(pid, prompt, kitchen_active)) is not None:  # '냉장고 넣어 줘': 하우니가 직접 놓는다 (service_agent)
+            return act
         if not categories:  # 주방·거실 꾸미기·모델 고르기·지금 것 고치기는 의도로 먼저 나눈다 (service_design)
             routed = self._hauni_route(pid, prompt, photo, kitchen_active)
             if routed is not None:
