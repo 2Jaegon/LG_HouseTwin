@@ -69,7 +69,7 @@ export async function technicianHome() {
   const now = new Date();
   const minDt = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}T00:00`;
 
-  const whenCol = (r, n) => { const [d, t] = splitWhen(r); return `<div class="job-when"><b>${esc(d)}</b>${t ? `<span>${esc(t)}</span>` : ""}<small class="muted">${esc(n ?? r.request_id)}</small></div>`; };
+  const whenCol = (r, n) => { const [d, t] = splitWhen(r); return `<div class="job-when"><b>${esc(d)}</b>${t ? `<span${r.visit_at ? "" : ' class="wish"'}>${esc(t)}</span>` : ""}<small class="muted">${esc(n ?? r.request_id)}</small></div>`; };
   // 상태(끝난 방문·설치 신청은 묶음 이름이 상태라 뺀다)와 범위
   const tags = (r) => {
     const st = r.kind !== "install" && !DONE.includes(r.status) && VISIT_STATUS[r.status], scope = scopeLabel(r.scope);
@@ -85,8 +85,8 @@ export async function technicianHome() {
       <div class="job-act">
         <label class="sr-only" for="at-${esc(r.request_id)}">방문 시간</label>
         <input type="datetime-local" id="at-${esc(r.request_id)}" min="${minDt}" value="${esc(r.visit_at || "")}">
-        <button type="button" class="small" data-at="${esc(r.request_id)}">${r.visit_at ? "시간 바꾸기" : "시간 확정"}</button>
-        <button type="button" class="primary small" data-pick-rid="${esc(r.request_id)}" title="다녀와서 찍은 스캔을 이 신청으로 올려요">스캔 올리기</button>
+        <button type="button" class="small${r.visit_at ? "" : " primary"}" data-at="${esc(r.request_id)}">${r.visit_at ? "시간 바꾸기" : "시간 확정"}</button>
+        <button type="button" class="small${r.visit_at ? " primary" : " ghost"}" data-pick-rid="${esc(r.request_id)}" title="다녀와서 찍은 스캔을 이 신청으로 올려요">스캔 올리기</button>
       </div></li>`).join("");
   const doneHtml = L.done.map((r) => `
     <li class="job done">${whenCol(r)}${who(r)}
@@ -130,8 +130,8 @@ export async function technicianHome() {
       </div>
       <label for="file">USDZ</label>
       <div class="drop" id="drop" role="button" tabindex="0" title="UGScan RoomPlan 모드로 내보낸 USDZ 파일">파일을 끌어다 놓거나 <u>선택</u><input type="file" id="file" accept=".usdz,.usd,.usda,.usdc,.zip" hidden></div>
-      <label for="fp" title="같이 올리면 스캔한 벽 길이를 도면 치수로 맞춰요">도면 <span class="muted">(선택)</span></label>
-      <input type="file" id="fp" accept="${PLAN_ACCEPT}">
+      <p class="scan-label" title="같이 올리면 스캔한 벽 길이를 도면 치수로 맞춰요">도면 <span class="muted">(선택)</span></p>
+      <label class="drop drop-sm" id="fpDrop"><span id="fpName">도면 이미지·PDF 고르기</span><input type="file" id="fp" accept="${PLAN_ACCEPT}" hidden></label>
       <div class="row scan-sample">
         <a class="muted" href="${apiUrl("/api/samples/synthetic_room.usdz")}">합성 샘플 USDZ 받기</a>
         <span class="spacer"></span>
@@ -175,6 +175,8 @@ export async function technicianHome() {
       location.hash = `#/t/${p.project_id}`;
     } catch (e) { drop.textContent = "다시 시도하세요"; throw e; }
   });
+  const fpIn = document.getElementById("fp");
+  fpIn.onchange = () => { document.getElementById("fpName").textContent = fpIn.files[0]?.name || "도면 이미지·PDF 고르기"; };
   drop.onclick = () => file.click();
   drop.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); file.click(); } };
   file.onchange = () => file.files[0] && send(file.files[0], file.files[0].name);

@@ -493,6 +493,7 @@ body[data-route="t"] #app > * { max-width: 1080px; } /* 머리·탭·판이 같�
 .job-when b { display: block; font-size: var(--t-sm); font-weight: 600; }
 .job-when span { display: block; margin-top: 2px; font-size: 20px; font-weight: 700; line-height: 1.25; font-variant-numeric: tabular-nums; }
 .job-when small { display: block; margin-top: 4px; font-size: 11px; }
+.job-when span.wish { font-size: 16px; font-weight: 600; color: var(--graphite); }
 .job.done .job-when span { font-size: var(--t-sm); font-weight: 500; color: var(--graphite); }
 .job-who p { margin: 0 0 4px; font-size: var(--t-sm); word-break: keep-all; }
 .job-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
@@ -512,6 +513,8 @@ button.link:hover { background: none; color: var(--lg-deep); }
 .scan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
 .scan-grid label { margin-top: 0; }
 .scan-sample { margin-top: 18px; gap: 8px; }
+.scan-label { margin: 10px 0 4px; font-size: var(--t-xs); color: var(--graphite); }
+.drop.drop-sm { display: block; padding: 12px; font-size: var(--t-sm); }
 
 /* 한 집 */
 .tech-view { align-items: start; }
@@ -527,6 +530,7 @@ button.link:hover { background: none; color: var(--lg-deep); }
   .job { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 14px 16px; }
   .job-when { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
   .job-when span { margin: 0; font-size: 16px; }
+  .tech-tabs button[role="tab"] { padding: 0 10px; font-size: 14px; }
   .job-when small { margin: 0 0 0 auto; }
   .job-act { justify-content: stretch; max-width: none; }
   .job-act > button, .job-act > .btn { flex: 1 1 0; min-height: 44px; }
