@@ -120,3 +120,38 @@ test("룸스캔이 맞붙었다고 한 하부장 묶음만 상판을 이음매 �
   assert.equal(sharesTop({ band: "lower", group: 0 }, "sink"), false); // 개수대 상판은 구멍 난 네 조각 그대로
   assert.equal(sharesTop(undefined, "basecab"), false);
 });
+
+test("바닥에 놓인 작은 수납장·의자·테이블(가로·깊이·높이 모두 60 cm 이하)은 가구 모델 없이 스캔 상자 그대로(box) 그린다", async () => {
+  const { lookOf, lookOfObject, partsOf } = await import("../../apps/web/js/furncolors.js");
+  const at = (width, depth, base = 0) => ({ base, width, depth, ceiling: 2.4 });
+  assert.equal(lookOf("storage", 0.546, at(0.421, 0.453)), "box"); // 실제 스캔: 수납장으로 잡힌 상자
+  assert.equal(lookOf("chair", 0.502, at(0.456, 0.432)), "box");   // 실제 스캔: 의자로 잡힌 상자
+  assert.equal(lookOf("table", 0.4, at(0.5, 0.5)), "box");
+  assert.equal(lookOf("storage", 0.6, at(0.6, 0.6)), "box");       // 딱 60 cm까지
+  // 하나라도 60 cm를 넘으면 지금처럼 가구 모델
+  assert.equal(lookOf("storage", 0.85, at(0.6, 0.58)), "basecab"); // 주방 하부장
+  assert.equal(lookOf("storage", 0.5, at(0.9, 0.4)), "basecab");   // 낮고 넓은 장
+  assert.equal(lookOf("storage", 0.5, at(0.4, 0.61)), "basecab");
+  assert.equal(lookOf("chair", 0.85, at(0.45, 0.45)), "chair");
+  // 벽에 걸린 작은 장은 상자가 아니다
+  assert.equal(lookOf("storage", 0.5, at(0.5, 0.35, 1.5)), "tallcab");
+  // 다른 종류는 작아도 그대로
+  assert.equal(lookOf("sofa", 0.5, at(0.5, 0.5)), "sofa");
+  assert.equal(lookOf("washer_dryer", 0.5, at(0.5, 0.5)), "washer_dryer");
+  // 가로·깊이를 모르면 판단하지 않는다 (예전 호출 그대로)
+  assert.equal(lookOf("storage", 0.5), "basecab");
+  assert.equal(lookOf("chair", 0.5, { base: 0, width: 0.45 }), "chair");
+  // room.json 물체로도 같다. 도면 붙박이장은 작아도 장이다
+  const o = { object_id: "o1", category: "storage", bbox_m: { w: 0.421, h: 0.546, d: 0.453 }, position: [0, 0.273, 0] };
+  assert.equal(lookOfObject(o, 2.4), "box");
+  assert.equal(lookOfObject({ ...o, plan_builtin: { door_count: 2 } }, 2.4), "storage");
+  assert.deepEqual(partsOf("box"), []); // 칠할 부품이 없어 색 고르기는 안 뜬다
+});
+
+test("2D 평면도에서 상자는 가구 기호 없이 사각형으로 그린다", async () => {
+  const { isScanBox } = await import("../../apps/web/js/furncolors.js");
+  assert.equal(isScanBox({ category: "storage", bbox_m: { w: 0.421, h: 0.546, d: 0.453 }, position: [0, 0.273, 0] }), true);
+  assert.equal(isScanBox({ category: "storage", bbox_m: { w: 0.6, h: 0.85, d: 0.58 }, position: [0, 0.425, 0] }), false);
+  assert.equal(isScanBox({ category: "storage", bbox_m: { w: 0.5, h: 0.5, d: 0.35 }, position: [0, 1.75, 0] }), false); // 벽에 걸림
+  assert.equal(isScanBox({ category: "storage", bbox_m: { w: 0.4, h: 0.4, d: 0.4 }, position: [0, 0.2, 0], plan_builtin: {} }), false);
+});

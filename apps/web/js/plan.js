@@ -2,7 +2,7 @@
 import { esc, OBJ, PURPOSE } from "./core.js";
 import { labelAt, zoneRings } from "./areas.js";
 import { furnitureSymbol, hasSymbol, roomOutline } from "./symbols.js";
-import { lookOf } from "./furncolors.js";
+import { lookOf, isScanBox } from "./furncolors.js";
 import { doorHang, isSliding, replacedOpenings, slidePanels } from "./walk.js";
 import { isMainWall, roomNames, wallLength, wallNames, wallTitle, withZoneNames } from "./wallnames.js";
 import { cornerGrow, endGrow, slab, slabOfPlacement } from "./wallcorner.js";
@@ -87,7 +87,7 @@ export function planView(svg, room, opts = {}) {
     const deg = (o.yaw_rad * 180) / Math.PI;
     const picked = opts.selectedObj === o.object_id || (opts.selectedMany || []).includes(o.object_id); // 여러 개 고른 스캔 가구도
     const cls = `obj${hidden.has(o.object_id) ? " gone" : ""}${picked ? " sel" : ""}`;
-    const kind = lookOf(o.category, o.bbox_m.h), drawn = hasSymbol(kind) && !hidden.has(o.object_id);
+    const kind = isScanBox(o) ? "box" : lookOf(o.category, o.bbox_m.h), drawn = hasSymbol(kind) && !hidden.has(o.object_id);
     html += `<rect class="${cls}${drawn ? " has-sym" : ""}" data-obj="${esc(o.object_id)}" x="${x - o.bbox_m.w / 2}" y="${zz - o.bbox_m.d / 2}" width="${o.bbox_m.w}" height="${o.bbox_m.d}" transform="rotate(${deg} ${x} ${zz})" stroke-width="${sw(1)}"/>`;
     if (drawn) html += symbolAt(kind, x, zz, deg, o.bbox_m.w, o.bbox_m.d, picked ? " sel" : "", o.plan_builtin ? { doorCount: o.plan_builtin.door_count } : undefined);
     else if (!hidden.has(o.object_id)) {
