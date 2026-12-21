@@ -124,10 +124,13 @@ def _plan_side(c: dict, z: dict, a: float, b: float, side: str, ends: dict) -> d
             issues.append({"code": "dead_space", "level": "info", "label": f"{round(G)} mm는 수납장을 두기에 좁아 비워 둬요"})
         return out
     seq += storage(landing)
-    seq += core
-    if cook:
-        seq += storage(prep, "prep") if core else []
-        seq.append(cook)
+    if cook and core and c.get("cooktop_first"):
+        seq += [cook, *storage(prep, "prep"), *core]
+    else:
+        seq += core
+        if cook:
+            seq += storage(prep, "prep") if core else []
+            seq.append(cook)
     seq += storage(tail)
     if tail_fill:
         seq.append(_mod(f"fl_base_{far}", "base", "filler", None, "filler", fw, BASE_H, 20))

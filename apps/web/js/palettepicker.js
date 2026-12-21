@@ -6,6 +6,8 @@ const list = x => Array.isArray(x) ? x : [];
 
 const GROUP_KO = {upper: '상부장', lower: '하부장', tall: '키큰장', island: '아일랜드', counter: '상판', island_counter: '아일랜드 상판'};
 const PART_KO = {...GROUP_KO, backsplash: '작업벽', glass: '유리', handle: '손잡이', accent: '포인트', floor: '바닥', end_panel: '측판'};
+const COLOR_TAG_KO = {white: '화이트', black: '다크 톤', gray: '그레이', beige: '베이지', green: '그린', blue: '네이비',
+  wood_look: '우드', stone_look: '스톤', bright_mood: '밝은 분위기', warm_mood: '따뜻한 분위기'};
 const STATUS_KO = {photo: '사진에서 확인', estimate: '추정', unknown: '확인 불가'};
 
 function finishIndex(finishes) {
@@ -67,7 +69,10 @@ export function profileCardsHtml(profiles,currentId,finishes){
   const cards=list(profiles).filter(p=>p?.profile_id&&p.ready_for_preview!==false).map(p=>{
     const on=p.profile_id===currentId;
     const required=list(p.scope_constraints?.requires_any_visible_groups).map(g=>GROUP_KO[g]).filter(Boolean);
-    return `<div class="pal-card${on?' on':''}"><button type="button" class="pal-pick" data-design-profile="${esc(p.profile_id)}" aria-pressed="${on}">${styleThumbnailHtml(styleThumbnail(p.profile_id))}<b>${esc(p.label)}</b>${materials(p,index)}<span class="pal-sws dp-sws">${swatches(p,index,true)}</span></button>${list(p.matched_styles).length?`<p class="hint-sm">스타일 참고: ${list(p.matched_styles).map(s=>esc(s.label||s.id)).join(" · ")}</p>`:""}${required.length?`<p class="hint-sm">${esc(required.join(' 또는 '))}이 있는 배치에서 적용할 수 있어요.</p>`:''}</div>`;
+    const tags = list(p.style_tags).length
+      ? [...new Set([...p.style_tags, ...list(p.tags).map(tag=>COLOR_TAG_KO[tag]).filter(Boolean)])] : [];
+    const tagHtml = tags.length ? `<span class="dp-tags">${tags.map(tag=>`<span>${esc(tag)}</span>`).join('')}</span>` : '';
+    return `<div class="pal-card${on?' on':''}"><button type="button" class="pal-pick" data-design-profile="${esc(p.profile_id)}" aria-pressed="${on}">${styleThumbnailHtml(styleThumbnail(p.profile_id), '', tags.length ? '3D 마감 견본' : undefined)}<b>${esc(p.label)}</b>${materials(p,index)}${tagHtml}<span class="pal-sws dp-sws">${swatches(p,index,true)}</span></button>${list(p.matched_styles).length?`<p class="hint-sm">스타일 참고: ${list(p.matched_styles).map(s=>esc(s.label||s.id)).join(" · ")}</p>`:""}${required.length?`<p class="hint-sm">${esc(required.join(' 또는 '))}이 있는 배치에서 적용할 수 있어요.</p>`:''}</div>`;
   }).join('');
   return `<div class="pal-list" role="group" aria-label="색·마감 프로필">${cards}</div>${cards?'<p class="hint-sm">색은 자체 마감 견본의 근사예요. 적용할 때 설치·통로·문 열림을 다시 확인해요.</p>':''}`;
 }

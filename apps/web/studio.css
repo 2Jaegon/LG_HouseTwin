@@ -2137,6 +2137,8 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .pal-st.st-interp { background: #e8e6f3; }
 .rg-fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 8px; color: var(--graphite); font-size: 11px; }
 .rg-media img[hidden], .rg-fallback[hidden] { display: none; }
+.rg-swatches { position: absolute; inset: 0; display: flex; }
+.rg-swatches > span { flex: 1; }
 .rg-summary { padding: 9px 10px; border-radius: 10px; background: #fbf7f2; font-size: 12px; }
 .rg-summary p { margin: 5px 0; font-size: 12px; line-height: 1.5; }
 .rg-summary small { color: var(--graphite); }
@@ -2687,6 +2689,9 @@ button[aria-busy="true"]::after { content: ""; display: inline-block; width: .85
 .cd-foot #closetAll { flex: 1; }
 .cab-sw.k-plaster i { background: radial-gradient(circle at 30% 35%, rgba(255, 255, 255, .35) 0 22%, transparent 45%), radial-gradient(circle at 70% 65%, rgba(0, 0, 0, .07) 0 20%, transparent 42%), var(--sw); }
 @media (pointer: coarse) { .cd-count button, .cd-panel .cab-sw { width: 44px; height: 44px; } }
+
+.dp-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.dp-tags > span { border: 1px solid #e5ded4; border-radius: 999px; padding: 2px 6px; font-size: 11px; color: var(--graphite); }
 
 /* 하우니가 직접 하기 (hauniact.js): 화면을 누르는 가상 커서와 한 번에 하나씩 묻는 질문 */
 .ag-cursor { position: fixed; left: 0; top: 0; z-index: 9000; pointer-events: none; opacity: 0; transition: opacity .2s; }

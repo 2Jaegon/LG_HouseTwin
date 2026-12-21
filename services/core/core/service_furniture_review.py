@@ -237,7 +237,17 @@ def compare_rearrangements(service, room, project, bases, items, try_candidate):
     entries = list(_entry_areas(room, project["scene_state"]))
     queues = []
     joint_queues = []
-    for index, base in enumerate(bases[:3]):
+    review_bases = bases[:3]
+    if len(review_bases) == 3:
+        from recommender.kitchen_layout_patterns import uses_cooktop_first
+
+        # 한 작업 순서의 변형이 검토 자리를 모두 차지해도 다른 순서를 한 번 비교한다.
+        first_order = uses_cooktop_first(review_bases[0]["spec"])
+        if all(uses_cooktop_first(base["spec"]) == first_order for base in review_bases[1:]):
+            alternate = next((base for base in bases[3:] if uses_cooktop_first(base["spec"]) != first_order), None)
+            if alternate is not None:
+                review_bases[-1] = alternate
+    for index, base in enumerate(review_bases):
         spec = base["spec"]
         polygon = spec["area"][0]
         preview = try_candidate(spec)

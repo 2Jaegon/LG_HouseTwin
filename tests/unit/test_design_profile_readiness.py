@@ -28,7 +28,7 @@ def test_readiness_flag_must_be_boolean():
 def test_unsubstantiated_navy_remains_unavailable():
     navy=next(p for p in dp.profiles() if p['profile_id']=='dp_navy_white')
     assert navy.get('ready_for_preview') is False
-    assert dp.rank(['네이비','밝은','따뜻한'])==[]
+    assert [p['profile_id'] for p in dp.rank(['네이비','밝은','따뜻한'])] == ['dp_apt_navy_white_u']
 
 
 def test_rank_response_whitelists_fields_even_with_private_metadata(monkeypatch):

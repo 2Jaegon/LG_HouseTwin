@@ -218,3 +218,19 @@ test('맞춤장 지우기는 고른 장을 서버에 보낸 뒤에 선택을 푼
   assert.deepEqual(sent, [{action: 'delete', extra: {mode: 'gap'}, sel: {type: 'mod', uid: 'u1'}}]);
   assert.equal(st.sel, null);
 });
+
+test('a reviewed reference without a distributable photo shows its colour swatches', async () => {
+  const { referenceGalleryHtml } = await import('../../apps/web/js/referencegallery.js');
+  const html = referenceGalleryHtml({
+    references: [{
+      id: 'ref_apt_test', title: '웜화이트 11자', photo_checked: true,
+      colors: ['#e5e0d5', '#f0ebe2', 'url(https://invalid.example/x)'],
+      evidence: ['맞은편에 냉장고장이 보여요'],
+    }],
+    reference_id: 'ref_apt_test',
+  });
+  assert.match(html, /class="rg-swatches"/);
+  assert.match(html, /background:#e5e0d5/);
+  assert.match(html, /맞은편에 냉장고장이 보여요/);
+  assert.doesNotMatch(html, /사진 준비 중|background:url/);
+});

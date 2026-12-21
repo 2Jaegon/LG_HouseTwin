@@ -17,7 +17,8 @@ function designSummary(ref, aiExamples) {
   ].filter(Boolean);
   const colors = list(ref.colors).map(x=>typeof x === 'string' ? x : x?.label || x?.name || '').filter(Boolean);
   const generated=aiExamples&&styleThumbnail(referenceId(ref));
-  return `<div class="rg-summary"><b>${generated?'스타일에 반영한 디자인':'사진에서 참고할 디자인'}</b>${summary ? `<p>${esc(summary)}</p>` : ''}${colors.length ? `<p>색상: ${esc(colors.join(' · '))}</p>` : ''}${choices.length ? `<p>${esc(choices.join(' · '))}</p>` : ''}${!generated&&ref.source ? `<small>사진·분석 출처: ${esc(ref.source)}${ref.photo_checked === false ? ' · 사진 확인 필요' : ''}</small>` : ''}</div>`;
+  const observations = ref.photo_checked && !ref.image ? list(ref.evidence) : [];
+  return `<div class="rg-summary"><b>${generated?'스타일에 반영한 디자인':'사진에서 참고할 디자인'}</b>${summary ? `<p>${esc(summary)}</p>` : ''}${colors.length ? `<p>색상: ${esc(colors.join(' · '))}</p>` : ''}${choices.length ? `<p>${esc(choices.join(' · '))}</p>` : ''}${observations.map(item=>`<p>${esc(text(item))}</p>`).join('')}${!generated&&ref.source ? `<small>사진·분석 출처: ${esc(ref.source)}${ref.photo_checked === false ? ' · 사진 확인 필요' : ''}</small>` : ''}</div>`;
 }
 
 export function referenceGalleryHtml(state, {context='plan',aiExamples=false}={}) {
@@ -30,8 +31,13 @@ export function referenceGalleryHtml(state, {context='plan',aiExamples=false}={}
     const id = referenceId(ref) || '', active = (selected || '') === id, image = !failed.includes(id) && imagePath(ref.image);
     const generated=aiExamples&&styleThumbnail(id);
     const badge = ref.featured ? '<span class="rg-badge">대표</span>' : '';
-    const media=generated&&!failed.includes(id)?styleThumbnailHtml(generated,`data-rg-image="${esc(id)}"`)
-      :`<span class="rg-media">${badge}${image&&!generated ? `<img data-rg-image="${esc(id)}" src="${esc(image)}" alt="" loading="lazy">` : ''}<span class="rg-fallback"${image&&!generated ? ' hidden' : ''}>${id ? '사진 준비 중' : '내 조건으로 설계'}</span></span>`;
+    const colors = ref.photo_checked && !ref.image && !generated
+      ? list(ref.colors).filter(v=>typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v)).slice(0, 4) : [];
+    const swatches = colors.length ? `<span class="rg-swatches" aria-hidden="true">${colors.map(color=>`<span style="background:${color}"></span>`).join('')}</span>` : '';
+    const poster = image&&!generated ? `<img data-rg-image="${esc(id)}" src="${esc(image)}" alt="" loading="lazy">` : '';
+    const fallback = `<span class="rg-fallback"${poster ? ' hidden' : ''}>${id ? '사진 준비 중' : '내 조건으로 설계'}</span>`;
+    const media = generated&&!failed.includes(id) ? styleThumbnailHtml(generated, `data-rg-image="${esc(id)}"`)
+      : `<span class="rg-media">${badge}${swatches || poster + fallback}</span>`;
     const labels=list(ref.colors).slice(0,3).map(v=>typeof v==='string'?v:v?.label||v?.name).filter(Boolean);
     return `<button type="button" class="rg-card${active ? ' on' : ''}" data-rg-select="${esc(id)}" ${attr}="${esc(id)}" aria-pressed="${active}"${busy ? ' disabled' : ''}>${media}<b>${esc(ref.title || '주방 스타일')}</b>${labels.length?`<small class="ai-style-materials">${esc(labels.join(' · '))}</small>`:''}</button>`;
   }).join('');

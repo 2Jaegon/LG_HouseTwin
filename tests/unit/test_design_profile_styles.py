@@ -9,8 +9,8 @@ from recommender import style_ref
 
 @pytest.mark.parametrize('word', ['북유럽풍', '북유럽 느낌', '스칸디처럼'])
 def test_registered_nordic_style_returns_only_profiles_with_linked_references(word):
-    found = dp.rank([word])
-    assert {p['profile_id'] for p in found} == {'dp_k06', 'dp_k07'}
+    found = dp.rank([word], limit=20)
+    assert {'dp_k06', 'dp_k07', 'dp_apt_lightoak_open_island'} <= {p['profile_id'] for p in found}
     assert all('nordic' in p['matched'] for p in found)
     assert all(p['matched_styles'] == [{'id': 'nordic', 'label': '북유럽'}] for p in found)
 
@@ -24,7 +24,7 @@ def test_generic_color_profiles_are_not_promoted_to_a_named_style(monkeypatch):
 
 def test_named_style_keeps_explicit_color_constraint_and_does_not_pad_results():
     assert dp.rank(['북유럽풍', '블랙']) == []
-    assert len(dp.rank(['북유럽 느낌'], limit=3)) == 2
+    assert all(p['matched_styles'] == [{'id': 'nordic', 'label': '북유럽'}] for p in dp.rank(['북유럽 느낌']))
     assert dp.rank(['우주선처럼']) == []
 
 

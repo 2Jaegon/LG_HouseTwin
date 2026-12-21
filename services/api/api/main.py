@@ -1608,6 +1608,7 @@ class CandWallIn(BaseModel):
     reserve: dict[Literal["l", "r"], float] = Field(default_factory=dict)
     lead: bool = False
     dw_first: bool = False  # 식기세척기를 싱크 앞(키큰장 쪽)에
+    cooktop_first: bool | None = None
     fridges: Optional[list[Annotated[int, Field(ge=0, lt=12)]]] = Field(None, max_length=12)  # 이 벽이 맡을 냉장고 번호 (보관 구역 분리)
     span_mm: Optional[list[Annotated[float, Field(ge=0, allow_inf_nan=False)]]] = Field(None, min_length=2, max_length=2)
     extra_storage_mm: float = Field(0, ge=0, allow_inf_nan=False)

@@ -84,6 +84,14 @@ def _touches(wall, poly) -> bool:
     return False
 
 
+def _galley_has_storage_wall(spec: dict) -> bool:
+    """한 벽은 냉장고·키큰장 전용이고, 맞은편은 세척·조리에 함께 쓰는 11자형."""
+    if spec.get("layout") != "galley" or spec.get("appliance_first"):
+        return False
+    roles = [set(w["roles"]) for w in spec["walls"]]
+    return {"tall"} in roles and any({"sink", "cooktop"} <= wall for wall in roles)
+
+
 class PlanMixin:
     def _selected_kitchen_zone(self, p, zone_id=None):
         from .service import Invalid
@@ -561,9 +569,12 @@ class PlanMixin:
         seen, out = set(), []
         # 1800mm 휴리스틱으로 제외된 벽도 실제 선택 제품·싱크 구성으로 검사한다.
         # 공식 제품 치수·문/장애물·설치 조건은 _try_spec에서 그대로 검사한다.
+        roles = self._roles(apps, sink=True)
         compact = [{"layout": "straight", "walls": [{"wall_id": wid,
-                    "roles": self._roles(apps, sink=True), "tall_side": side}]} for wid in walls for side in ("l", "r")]
-        for spec in self._layout_specs(room, self._free_copy(p0, walls)) + compact:
+                    "roles": roles, "tall_side": side}]} for wid in walls for side in ("l", "r")]
+        layouts = self._layout_specs(room, self._free_copy(p0, walls),
+                                     include_galley_storage_wall="tall" in roles and "cooktop" in roles)
+        for spec in layouts + compact:
             ws = [w["wall_id"] for w in spec["walls"]]
             if (wall_id and wall_id not in ws) or not set(ws) <= set(walls):
                 continue
@@ -572,7 +583,9 @@ class PlanMixin:
             if k not in seen:
                 seen.add(k)
                 out.append(spec)
-        return self._compose_specs(out)
+        from recommender.kitchen_layout_patterns import cook_first_variants
+        out = sorted(out, key=_galley_has_storage_wall)
+        return self._compose_specs(out + cook_first_variants(out))
 
     def _plan_try(self, room, p0: dict, spec: dict, apps: dict, rejected=None) -> tuple[dict | None, str | None]:
         spec = copy.deepcopy(spec)
@@ -1038,6 +1051,9 @@ class PlanMixin:
                 photo_options["area_finishes"] = finishes
         ref = (photo if photo_mode == "layout" else None) if photo else (
             self._ref(reference_id,reference_analysis) if reference_id or reference_analysis is not None else None)
+        layout_reference = ref if photo_mode == "layout" or (
+            scope == "kitchen" and reference_id and ref.analyzed_by.get("case_type") == "curated_kitchen_photo"
+        ) else None
         if scope == "space":
             selected = self._appliance_zone(room, p0, zone_id)
         from .kitchen_context import planning_context
@@ -1096,13 +1112,18 @@ class PlanMixin:
                     specs.append({"scope": "wall", "layout": "straight",
                                   "walls": [{"wall_id": wall_id, "roles": ["sink"] if inset else []}]})
         elif selected:
-            modern=island_shapes is not None or dining_mode is not None or photo_mode == "layout"
+            modern = island_shapes is not None or dining_mode is not None or layout_reference is not None
             specs=self._functional_specs(room,p0,specs,walls,apps,island_functions if island_functions is not None else ["storage","sink","cooktop","mixed"],island_seating,
                 polygon=selected["polygon_m"] if modern else None,shapes=island_shapes,context=planning,dining_mode=dining_mode)
-        if photo_mode == "layout":
+        if layout_reference is not None:
             # Extra attempts share the existing limit and preserve the ordinary layout fallbacks.
-            photo_specs = self._photo_island_specs(specs, photo, context["wall_options"])
-            preferred = photo_specs or [sp for sp in specs if sp["layout"] == photo.layoutPreferences.primary][:3]
+            photo_specs = self._photo_island_specs(specs, layout_reference, context["wall_options"])
+            matching = (spec for spec in specs if spec["layout"] == layout_reference.layoutPreferences.primary)
+            preferred = photo_specs or sorted(
+                matching, key=lambda spec: style_ref.layout_similarity(
+                    layout_reference, {"layout": spec["layout"], "spec": spec}),
+                reverse=True,
+            )[:3]
             specs = [*preferred, *(sp for sp in specs if sp not in preferred)]
         revision = self._planning_revision(room,p0,selected["zone_id"] if selected else None,skus,scope=scope)
         for spec in specs:
@@ -1327,7 +1348,11 @@ class PlanMixin:
                 c["score"]["ranking"]="installation_movement_aesthetics"
         if not_placed:
             full=[]  # 지원하지 못한 추가 수량을 누락한 후보를 정상 추천하지 않는다.
-        if photo_mode == "layout":
+        if scope == "kitchen":
+            from recommender.kitchen_layout_patterns import match
+            for candidate in full + work + cleared + dining_alternatives:
+                candidate["layout_reference"] = match(candidate)
+        if layout_reference is not None:
             for c in full + work + cleared + dining_alternatives:
                 plans = [plan for _, plan in c["_res"]["plans"]]
                 worktops = [plan["finishes"]["countertops"] for plan in plans if plan["finishes"]["countertops"]]
@@ -1335,7 +1360,7 @@ class PlanMixin:
                     "continuous": bool(worktops) and all(len(run) == 1 for run in worktops),
                     "corner": c["layout"] in ("l", "u") and any(wall.get("corner") for wall in c["spec"]["walls"]),
                 }
-                layout_match = style_ref.layout_similarity(photo, c)
+                layout_match = style_ref.layout_similarity(layout_reference, c)
                 material_rows = c.pop("_photo_materials", [])
                 weight = sum(row["weight"] for row in material_rows)
                 finish_match = sum(row["score"] * row["weight"] for row in material_rows) / weight if weight else 0.
@@ -1562,7 +1587,10 @@ class PlanMixin:
             # large number of furniture variants cannot hide an entire option.
             representatives={}
             for c in ordered:
-                representatives.setdefault((c["layout"],c["spec"].get("island_function"),c["spec"].get("island_shape")),c["id"])
+                spec = c["spec"]
+                shape = (c["layout"], spec.get("island_function"), spec.get("island_shape"),
+                         _galley_has_storage_wall(spec))
+                representatives.setdefault(shape, c["id"])
             maximum=24 if any(c["spec"].get("island_shape") for c in full) else 16
             ids=set(list(representatives.values())[:maximum])
             for variant in ("generous","standard","compact"):
@@ -1591,7 +1619,10 @@ class PlanMixin:
         pool = pick(full, n=len(full)) if any(c.get("assessment") for c in full) else list(chosen)
         prefer = [c for c in pool if not c["replaces"]] if construction == "keep" else pool  # 그대로 두기로 했으면 기존 장을 바꾸는 안은 뒤로
         settled = construction in ("keep", "furniture")  # 설비를 그대로 쓰기로 했으면 표시한 기존 설비를 쓰는 안을 먼저
-        ordered, n = plan_select.choose(prefer or pool, priority, settled=settled)
+        eligible = prefer or pool
+        # Keep the default recommendations when they fit; the storage-wall galley is an additional option.
+        primary = [c for c in eligible if c.get("_photo_match") or not _galley_has_storage_wall(c["spec"])]
+        ordered, n = plan_select.choose(primary or eligible, priority, settled=settled)
         top = ordered[:n]
         shown, keep = {c["id"] for c in top}, {c["id"] for c in chosen}
         rest = sorted((c for c in pool if c["id"] in keep and c["id"] not in shown), key=lambda c: plan_select.order_key(c, priority, settled))
@@ -1615,7 +1646,8 @@ class PlanMixin:
         for spec in specs if n >= 2 else []:
             tall = [w for w in spec["walls"] if "tall" in w["roles"]]
             rest = [w for w in spec["walls"] if "tall" not in w["roles"]]
-            if spec["layout"] not in ("l", "galley") or spec.get("pantry") or len(tall) != 1 or len(rest) != 1 or len(out) >= MAX_SPLIT_SPECS:
+            if (spec["layout"] not in ("l", "galley") or spec.get("pantry") or _galley_has_storage_wall(spec)
+                    or len(tall) != 1 or len(rest) != 1 or len(out) >= MAX_SPLIT_SPECS):
                 continue
             s = copy.deepcopy(spec)
             a, b = (next(w for w in s["walls"] if ("tall" in w["roles"]) == want) for want in (True, False))
@@ -1624,8 +1656,12 @@ class PlanMixin:
             b["tall_side"] = {"l": "r", "r": "l"}.get(corner, b.get("tall_side"))
             s["storage_split"] = True
             add(s)
+        from recommender.kitchen_layout_patterns import uses_cooktop_first
+
         flips = 0
-        for c in sorted(full, key=lambda c: plan_select.order_key(c, priority)) if apps.get("dishwasher") else []:
+        for c in sorted(full, key=lambda c: (_galley_has_storage_wall(c["spec"]),
+                                             uses_cooktop_first(c["spec"]),
+                                             plan_select.order_key(c, priority))) if apps.get("dishwasher") else []:
             s = copy.deepcopy(c["spec"])
             w = next((w for w in s["walls"] if {"sink", "dishwasher"} <= set(w["roles"]) and not w.get("dw_first")), None)
             if w is None or flips >= MAX_DW_FLIPS:
@@ -1658,6 +1694,7 @@ class PlanMixin:
                         | {f"{f['label']}: {f['summary']}" for r in res["reports"] for f in r["fit"] if f["verdict"] in ("unknown", "conditional")})
         function=(c["spec"].get("island_function"))
         name=LAYOUT_KO[c["layout"]]+(" · "+{"storage":"작업·수납형","sink":"싱크·식기세척기형","cooktop":"인덕션형","mixed":"싱크·인덕션 복합형"}[function] if function else "")
+        name += " · 맞은편 가전장" if _galley_has_storage_wall(c["spec"]) else ""
         name += " · 보관 구역 분리" if c["spec"].get("storage_split") else ""
         if c["spec"].get("appliance_only"):
             name = "선택 가전 배치"
@@ -1672,6 +1709,7 @@ class PlanMixin:
                 **({"furniture_changes": c["furniture_changes"]} if c.get("furniture_changes") else {}),
                 **({"rearrangement": c["rearrangement"]} if c.get("rearrangement") else {}),
                 "reference":reference,"reference_result":copy.deepcopy(c.get("reference_result") or {}),
+                **({"layout_reference": c["layout_reference"]} if c.get("layout_reference") else {}),
                 **({"photo_match": c["_photo_match"]} if c.get("_photo_match") else {}),
                 "assessment":c.get("assessment"),"can_preview":True,"can_apply":not bool(c["unplaced"]),
                 "pick": c.get("pick"), "facts": facts, "advice": plan_select.advice(facts), "changes": self._plan_changes(c),

@@ -1,0 +1,193 @@
+{
+  "patterns": [
+    {
+      "id": "straight_wash_first",
+      "label": "약수하이츠·목동 사례 · 싱크를 키큰장 쪽에",
+      "layout": "straight",
+      "runs": [
+        [
+          "tall",
+          "sink",
+          "prep",
+          "cooktop"
+        ]
+      ],
+      "sources": [
+        "ref_apt_yaksu_softwhite_straight",
+        "hanssem_24071"
+      ]
+    },
+    {
+      "id": "straight_cook_first",
+      "label": "대방 사례 응용 · 조리기기부터 싱크까지 이어진 작업대",
+      "layout": "straight",
+      "runs": [
+        [
+          "tall",
+          "cooktop",
+          "prep",
+          "sink",
+          "dishwasher"
+        ]
+      ],
+      "sources": [
+        "ref_apt_daebang_white_galley"
+      ]
+    },
+    {
+      "id": "straight_sink_dishwasher",
+      "label": "개봉 사례 · 식기세척기와 싱크가 인접한 일자 작업면",
+      "layout": "straight",
+      "runs": [
+        [
+          "dishwasher",
+          "sink",
+          "prep",
+          "cooktop"
+        ]
+      ],
+      "sources": [
+        "gaebong_223601616800"
+      ]
+    },
+    {
+      "id": "galley_wash_cook_together",
+      "label": "대방 사례 · 세척·조리 한쪽, 냉장고장 맞은편",
+      "layout": "galley",
+      "runs": [
+        [
+          "cooktop",
+          "prep",
+          "sink",
+          "dishwasher"
+        ],
+        [
+          "tall"
+        ]
+      ],
+      "sources": [
+        "ref_apt_daebang_white_galley"
+      ]
+    },
+    {
+      "id": "galley_appliance_storage",
+      "label": "개봉 사례 · 일자 작업대와 맞은편 냉장고장",
+      "layout": "galley",
+      "runs": [
+        [
+          "dishwasher",
+          "sink",
+          "prep",
+          "cooktop"
+        ],
+        [
+          "tall"
+        ]
+      ],
+      "sources": [
+        "gaebong_223601616800"
+      ]
+    },
+    {
+      "id": "galley_split_cooking",
+      "label": "등촌 사례 · 싱크와 조리기기가 마주 보는 배치",
+      "layout": "galley",
+      "runs": [
+        [
+          "sink"
+        ],
+        [
+          "cooktop"
+        ]
+      ],
+      "sources": [
+        "ref_apt_deungchon_sand_galley"
+      ]
+    },
+    {
+      "id": "l_corner_worktop",
+      "label": "은행마을 사례 · 코너를 사이에 둔 세척과 조리",
+      "layout": "l",
+      "runs": [
+        [
+          "sink"
+        ],
+        [
+          "cooktop"
+        ]
+      ],
+      "sources": [
+        "ref_apt_eunhaeng_milkwhite_l"
+      ]
+    },
+    {
+      "id": "u_wrapped_worktop",
+      "label": "둔촌·네이비 사례 · 세 면을 이어 쓰는 주방",
+      "layout": "u",
+      "runs": [
+        [
+          "tall"
+        ],
+        [
+          "sink"
+        ],
+        [
+          "cooktop"
+        ]
+      ],
+      "sources": [
+        "ref_apt_dunchon_cream_u",
+        "ref_apt_navy_white_u"
+      ]
+    },
+    {
+      "id": "peninsula_worktop",
+      "label": "둔촌 사례 응용 · 식탁 쪽에 붙인 보조 작업대",
+      "layout": "peninsula",
+      "runs": [
+        [
+          "sink"
+        ]
+      ],
+      "island_function": "storage",
+      "sources": [
+        "ref_apt_dunchon_cream_u"
+      ]
+    },
+    {
+      "id": "island_cooktop",
+      "label": "동탄·라이트오크 사례 · 대면형 아일랜드에서 조리",
+      "layout": "island",
+      "runs": [
+        [
+          "sink"
+        ]
+      ],
+      "island_function": "cooktop",
+      "sources": [
+        "ref_apt_dongtan_dark_stone_island",
+        "ref_apt_lightoak_open_island"
+      ]
+    },
+    {
+      "id": "island_storage",
+      "label": "목동 사례 응용 · 벽면 조리와 별도 아일랜드",
+      "layout": "island",
+      "runs": [
+        [
+          "tall",
+          "cooktop"
+        ]
+      ],
+      "island_function": "storage",
+      "sources": [
+        "hanssem_31482"
+      ]
+    }
+  ],
+  "sources": {
+    "hanssem_24071": "https://mall.hanssem.com/homeIdeaMain/contents/homeIdeaDetail.do?seq=24071",
+    "gaebong_223601616800": "https://blog.naver.com/lee357241/223601616800",
+    "hanssem_31482": "https://mall.hanssem.com/homeIdeaMain/contents/homeIdeaDetail.do?seq=31482"
+  }
+}

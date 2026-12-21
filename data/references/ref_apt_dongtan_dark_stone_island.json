@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "referenceId": "ref_apt_dongtan_dark_stone_island",
+  "title": "다크 우드 아일랜드 · 무늬 석재와 빌트인 가전장",
+  "analyzed_by": {
+    "source": "오늘의집 · 동탄 더레이크시티부영 33평",
+    "photo_checked": true,
+    "case_type": "curated_kitchen_photo",
+    "evidence": [
+      "거실을 향한 독립 아일랜드에 쿡탑이 보여요",
+      "맞은편 키큰장에 냉장고장이 붙고 별도 보조주방이 있어요",
+      "짙은 우드 전면과 결이 강한 석재 상판·옆면 조합"
+    ]
+  },
+  "layoutPreferences": {
+    "primary": "island",
+    "alternatives": [
+      "galley",
+      "peninsula"
+    ],
+    "confidence": 0.95,
+    "island_alignment": "parallel"
+  },
+  "wallFill": {
+    "to_ceiling": true,
+    "continuous_front": true,
+    "appliances_integrated": true
+  },
+  "tallUnitPreferences": {
+    "block": true,
+    "position": "side_wall",
+    "contents": [
+      "fridge",
+      "storage"
+    ]
+  },
+  "cabinetRules": {
+    "upper": "to_ceiling",
+    "lower": "mixed",
+    "door_style": "flat",
+    "handle": "groove"
+  },
+  "appliancePreferences": [
+    "fridge",
+    "dishwasher",
+    "oven",
+    "sink",
+    "cooktop"
+  ],
+  "functionalZonePreferences": {
+    "island_role": "cooktop"
+  },
+  "counter": {},
+  "materialPreferences": {
+    "upper": "#453a32",
+    "upper_kind": "wood",
+    "lower": "#aa9a89",
+    "lower_kind": "matte",
+    "tall": "#493b30",
+    "tall_kind": "wood",
+    "counter": "#b5aca1",
+    "counter_kind": "stone_veined",
+    "island": "#aaa39b",
+    "island_kind": "stone_veined",
+    "island_counter": "#b1a99e",
+    "island_counter_kind": "stone_veined",
+    "island_side": "#aaa39b",
+    "island_side_kind": "stone_veined",
+    "floor": "#ddd0bf",
+    "backsplash": "#aaa39b"
+  },
+  "colorPalette": [
+    "#453a32",
+    "#b1a99e",
+    "#ddd0bf"
+  ],
+  "finishPreferences": {
+    "matte": true,
+    "notes": [
+      "사진에서 관찰한 색을 미리보기용 근삿값으로 기록했어요"
+    ]
+  },
+  "detailPreferences": {
+    "appliance_niche": true,
+    "end_panel": "waterfall",
+    "floor_kind": "tile"
+  },
+  "confidence": 0.95,
+  "unknownFields": [
+    "dimensions",
+    "appliance_models",
+    "utilities",
+    "material_product_names"
+  ]
+}

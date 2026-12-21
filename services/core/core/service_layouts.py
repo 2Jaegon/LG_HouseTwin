@@ -103,7 +103,7 @@ class LayoutMixin:
         return any(b - a >= MIN_SPAN_MM for a, b in zones(ctx)["base"])
 
     # ---- 후보 ----
-    def _layout_specs(self, room, p: dict) -> list[dict]:
+    def _layout_specs(self, room, p: dict, *, include_galley_storage_wall: bool = False) -> list[dict]:
         geo = self._walls_geo(room, p)
         usable = {w for w in geo if self._span_ok(room, p, w)}
         res = round(WALL_GAP_MM + BASE_D_MM + _d("counter_overhang"))  # 옆 벽 장이 코너에서 차지하는 길이 (상판 앞 끝까지)
@@ -138,6 +138,13 @@ class LayoutMixin:
                 specs.append({"layout": "galley", "aisle_mm": round(aisle), "walls": [
                     {"wall_id": a, "roles": ["tall", "sink", "dishwasher"], "tall_side": None},
                     {"wall_id": b, "roles": ["cooktop"], "tall_side": None, "lead": True}]})
+                if include_galley_storage_wall:
+                    # 한쪽에 세척·조리대를 이어 두고, 맞은편에 냉장고와 키큰 수납을 놓는 11자형.
+                    for work_wall, storage_wall in ((a, b), (b, a)):
+                        specs.append({"layout": "galley", "aisle_mm": round(aisle), "walls": [
+                            {"wall_id": work_wall, "roles": ["sink", "dishwasher", "cooktop"], "tall_side": None},
+                            {"wall_id": storage_wall, "roles": ["tall"], "tall_side": None},
+                        ]})
             need = BASE_D_MM + WALL_GAP_MM + _d("counter_overhang") + 2 * _d("island_aisle_min") + _d("island_d")
             if dist >= need:
                 for x in (a, b):
@@ -301,7 +308,7 @@ class LayoutMixin:
             if w["wall_id"] in protected_walls:
                 return {"ok": False, "issues": [{"code": "kept_run", "level": "no",
                         "label": "이 벽의 기존 맞춤가구를 유지해야 해서 새 장 세트를 추가할 수 없어요"}]}, None
-            fs = {k: w[k] for k in ("roles", "corner", "lead", "reserve", "dw_first", "fridges") if w.get(k) is not None}
+            fs = {k: w[k] for k in ("roles", "corner", "lead", "reserve", "dw_first", "fridges", "cooktop_first") if w.get(k) is not None}
             if spec.get("appliance_first"):
                 fs.update(essential_only=True, extra_storage_mm=w.get("extra_storage_mm", 0),
                           optional_uppers=w.get("optional_uppers", False))
