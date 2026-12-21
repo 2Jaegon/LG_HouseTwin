@@ -39,6 +39,26 @@ def test_tabletop_purifier_uses_actual_counter_and_is_repeatable(scene):
     assert all(x["verdict"] != "no_fit" for x in placed)
 
 
+@pytest.mark.parametrize(("top_m", "fits"), [(.85945, True), (.8498, False)])
+def test_scanned_surface_keeps_exact_support_height_for_oven(scene, top_m, fits):
+    from core.models import RoomObject
+
+    svc, room, q = scene
+    table = RoomObject(object_id="scan-table", category="table", position=[3., top_m - .4, 3.],
+                       bbox_m={"w": 1.7, "h": .8, "d": 1.})
+    room = room.model_copy(update={"objects": [table]})
+    spec = {"scope": "kitchen", "walls": [{"wall_id": "w1"}], "area": [room.floor]}
+    placed, issues = place_extras(svc, room, q, spec, [{"sku": "ML39BW"}])
+    assert bool(placed) is fits, issues
+    if fits:
+        oven, = placed
+        svc._rejudge_all(room, q)
+        assert oven["on"] == table.object_id
+        assert oven["base_m"] == pytest.approx(top_m, abs=1e-6)
+        assert oven["verdict"] != "no_fit", oven["reasons"]
+        assert not svc._planned_appliance_clearance(room, q, [oven])
+
+
 def test_free_product_stays_in_selected_polygon_and_respects_dining(scene):
     svc, room, q = scene
     prod = next(p for p in svc.catalog.products if p.category == "washer" and product_size(p))

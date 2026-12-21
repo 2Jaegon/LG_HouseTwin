@@ -106,6 +106,38 @@ def test_preview_and_apply_reject_stale_selected_zone_without_saving(kitchen):
         assert service.get_project(pid)["scene_state"] == before
 
 
+def test_kitchen_excludes_cabinet_appliance_that_penetrates_wall(kitchen, monkeypatch):
+    c, service, pid = kitchen
+    zid = zone(c, pid, [[0, 0], [6, 0], [6, 4.5], [0, 4.5]])
+    options = {"scope": "kitchen", "zone_id": zid, "walls": ["w1"], "skus": [DW],
+               "island_functions": [], "island_shapes": []}
+    clean = request(c, pid, **options)
+    candidate = next(x for x in clean["candidates"] if x["layout"] == "straight")
+    body = {"spec": candidate["spec"], "apps": candidate["apps"]}
+    before = service.get_project(pid)["scene_state"]
+    original = service._cab_slot
+    intrusion_m = 0.
+
+    def against_wall(cab, size_m, sku=None, off_mm=0):
+        center, yaw = original(cab, size_m, sku, off_mm)
+        if sku == DW:
+            # w1 is 100 mm thick. 50 mm is its inner face in this room.
+            center[1] = .05 + size_m[2] / 2 - intrusion_m
+        return center, yaw
+
+    monkeypatch.setattr(service, "_cab_slot", against_wall)
+    url = f"/api/projects/{pid}/assembly/candidates"
+    contact = c.post(f"{url}/preview", json=body).json()
+    assert contact["ok"], contact
+    intrusion_m = .001
+    for action in ("preview", "apply"):
+        blocked = c.post(f"{url}/{action}", json=body).json()
+        assert not blocked["ok"], blocked
+        assert any("3D 외곽이 벽과 겹쳐요" in i["label"] for i in blocked["issues"]), blocked
+    assert not request(c, pid, **options)["candidates"]
+    assert service.get_project(pid)["scene_state"] == before
+
+
 def test_run_spec_preserves_explicit_unknown_ceiling():
     body = main.RunIn(wall_id="w1", kitchen={"ceiling_mm": None})
     assert "ceiling_mm" in main._run_spec(body)["kitchen"]

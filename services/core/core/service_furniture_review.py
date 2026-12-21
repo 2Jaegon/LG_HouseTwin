@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import copy
 import itertools
+import json
 import math
 
 from recommender.collide import EPS_M, _corners, _object, body, penetration, sweep
@@ -316,8 +317,19 @@ def review_search(service, room, project, template, apps, walls, failed, try_can
     capped = len(eligible) > REVIEW_OBJECT_LIMIT
     eligible = eligible[:REVIEW_OBJECT_LIMIT]
     hidden_template = {**template, "furniture_hide": eligible}
-    probes = itertools.chain(service._essential_specs(room, project, hidden_template, apps, walls),
-                             ({**sp, "furniture_hide": eligible} for sp, _ in failed))
+    islands = sorted((sp for sp, _ in failed if sp.get("island")),
+                     key=lambda sp: (sum(len(w["roles"]) for w in sp["walls"]),
+                                     sp.get("island_shape") != "rectangle",
+                                     math.prod(sp.get("island_size_mm") or (0, 0))))
+    island_groups = {}
+    for sp in islands:
+        key = tuple(w["wall_id"] for w in sp["walls"]), sp.get("island_function")
+        island_groups.setdefault(key, []).append({**sp, "furniture_hide": eligible})
+    # Try different functions and walls before another size or an identical wall-only run.
+    island_probes = (sp for row in itertools.zip_longest(*island_groups.values()) for sp in row if sp is not None)
+    wall_probes = itertools.chain(service._essential_specs(room, project, hidden_template, apps, walls),
+                                  ({**sp, "furniture_hide": eligible} for sp, _ in failed if not sp.get("island")))
+    probes = (sp for row in itertools.zip_longest(island_probes, wall_probes) for sp in row if sp is not None)
     attempts = 0
     best_hide = None
     reached_limit = capped
@@ -337,11 +349,14 @@ def review_search(service, room, project, template, apps, walls, failed, try_can
             if (p.get("base_m") or 0) < 1.4 and p.get("size_m"):
                 cab = body(p)
                 spaces.append({**cab, "w": cab["w"] + .5, "d": cab["d"] + 1.8})
-        blocked = [i for i in eligible if not _unobstructed(all_items[i]["body"], spaces)] or eligible
         base = {k: v for k, v in probe.items() if k != "furniture_hide"}
-        groups = itertools.chain(((i,) for i in blocked), itertools.combinations(blocked, 2), (tuple(blocked),))
-        for group in groups:
-            key = repr(base["walls"]), group
+        layout_key = json.dumps(base, sort_keys=True)
+        removed, hide = eligible, vacant
+        # Restore furniture outside the planned work space first. The already
+        # validated full layout remains available if a smaller set cannot fit.
+        for ident in sorted(eligible, key=lambda i: not _unobstructed(all_items[i]["body"], spaces)):
+            group = tuple(i for i in removed if i != ident)
+            key = layout_key, group
             if key in seen:
                 continue
             if attempts >= REVIEW_TRIES // 2:
@@ -349,13 +364,14 @@ def review_search(service, room, project, template, apps, walls, failed, try_can
                 break
             seen.add(key)
             attempts += 1
-            hide, _ = try_candidate({**base, "furniture_hide": list(group)})
-            if not hide:
-                continue
-            if not best_hide or len(group) < len(best_hide["spec"]["furniture_hide"]):
-                best_hide = hide
-            _queue_moves(service, room, project, all_items, poly, base, hide, group, move_options)
-            break
+            narrower, _ = try_candidate({**base, "furniture_hide": list(group)})
+            if narrower:
+                removed, hide = group, narrower
+        if not removed:
+            return hide, best_hide, reached_limit
+        if not best_hide or len(removed) < len(best_hide["spec"]["furniture_hide"]):
+            best_hide = hide
+        _queue_moves(service, room, project, all_items, poly, base, hide, removed, move_options)
 
     # Try distinct furniture destinations before repeating the same position in
     # nearly identical cabinet runs. Keep both translated and rotated options.
@@ -403,7 +419,8 @@ def _queue_moves(service, room, project, items, polygon, base, hide, group, queu
             if _unobstructed({**current, "xz": p, "yaw": yaw}, [{**items[j]["body"], "xz": q, "yaw": angle}
                                                                      for j, q, angle in pairing])
         )[:18]
+    layout_key = json.dumps(base, sort_keys=True)
     for distance, pairing in beam:
         rank = len(group), distance, pairing
         moves = [_move_spec(i, p, yaw, items) for i, p, yaw in pairing]
-        queue[repr(base["walls"]), pairing] = (rank, {**base, "furniture_moves": moves})
+        queue[layout_key, pairing] = (rank, {**base, "furniture_moves": moves})
