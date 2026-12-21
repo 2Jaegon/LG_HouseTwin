@@ -1526,6 +1526,9 @@ export function makeViewer(el, handlers = {}) {
       for(let node=h.object;node;node=node.parent)if(!node.visible)return false;
       return true;
     });
+    // 하우니 포인터: 벽도 고른다. 앞에 놓인 물건이 더 가까우면 그 물건, 문·창 구멍을 누르면 그 문·창
+    const aimed = aimWalls && model && aimWall(hit);
+    if (aimed) return { type: "wall", id: chainId(aimed.w.name), opening: aimed.at.opening };
     if (!hit) return null;
     let o = hit.object;
     for(let node=o;node;node=node.parent)if(node===ghost && catalogPreview)return {type:'preview',id:'catalog-preview'};
@@ -1542,6 +1545,14 @@ export function makeViewer(el, handlers = {}) {
     if (o.userData.placementId) return { type: "placement", id: o.userData.placementId, mat, y };
     return { type: "object", id: o.name, mat, y };
   };
+  // 포인터가 가리키는 벽 (물건이 벽보다 앞이면 null). 이어진 벽 토막은 맞춤가구 벽 고르기와 같은 한 벽(chainId)
+  const aimWall = (hit) => {
+    const at = {}, w = wallUnderRay(model, ray.ray, handlers.openingWall, at, wallSeen());
+    if (!w) return null;
+    const d = ray.intersectObject(w, false)[0]?.distance;
+    return !hit || (d != null && d < hit.distance) ? { w, at } : null;
+  };
+  const chainId = (name) => wallChainInfo().byId.get(name)?.wall_id || name;
   // 치우기에서 마우스가 올라간 스캔 가구·창. top = ✕를 띄울 자리(위쪽 가운데)
   const hoverHit = (e) => {
     setNdc(e);
@@ -1837,6 +1848,7 @@ export function makeViewer(el, handlers = {}) {
     if (g.moved) handlers.onEdgeDrop?.(edgeInfo.key, g.k);
   };
   let wallPick = false; // 벽 철거: 벽을 눌러 고르는 중
+  let aimWalls = false, aimHoverAt = 0; // 하우니 포인터: 물건과 함께 벽도 고른다 (setAimWalls)
   let wallHoverMode = false, wallChainMode = false, hovered = []; // 커서가 올라간 벽을 옅게. wallChainMode: 맞춤가구처럼 이어진 벽면 전체를 한 번에 고른다
   let chainCache = null;
   const wallChainInfo = () => {
@@ -1875,7 +1887,8 @@ export function makeViewer(el, handlers = {}) {
     if (hovered.length === next.length && hovered.every((m, i) => m === next[i])) return;
     hovered.forEach((m) => wallGlow(m, 0));
     hovered = next;
-    hovered.forEach((m) => wallGlow(m, wallHoverMode ? 0.26 : 0.22, wallHoverMode ? "#4f8a5b" : undefined));
+    const soft = wallHoverMode || aimWalls;
+    hovered.forEach((m) => wallGlow(m, soft ? 0.26 : 0.22, soft ? "#4f8a5b" : undefined));
   };
   let look = null, lookFrom = null; // 마우스가 풀려 있을 때(Esc 뒤, 터치) 끌어서 둘러보기. lookFrom = 누른 자리
   const cancelBox = () => { if (!boxDrag) return; boxDrag = null; ctl.enabled = true; handlers.onBoxCancel?.(); };
@@ -2006,6 +2019,12 @@ export function makeViewer(el, handlers = {}) {
       const w = wallUnderRay(model, ray.ray, handlers.openingWall, null, wallSeen()), name = w?.name;
       hoverWall(w);
       handlers.onWallHover?.(name ? (wallChainMode ? wallChainInfo().byId.get(name)?.wall_id || name : name) : null);
+    } else if (aimWalls && !wallPick && model && !e.buttons && performance.now() - aimHoverAt > 60) {
+      aimHoverAt = performance.now(); // 누르면 골라질 벽만 옅게 (앞에 물건이 있으면 안 칠한다)
+      const h = pick(e);
+      let w = null;
+      if (h?.type === "wall") model.traverse((o) => { if (!w && o.isMesh && o.userData?.kind === "wall" && o.visible && chainId(o.name) === h.id) w = o; });
+      hoverWall(w);
     }
     if (edgeDrag) { moveEdge(e); return; }
     if (stretchDrag) { moveStretch(e); return; }
@@ -3265,6 +3284,11 @@ export function makeViewer(el, handlers = {}) {
     /** 벽 고르기 켜기/끄기. tint: true = 모든 벽을 붉게(철거), false = 그대로(길이 재기), "hover" = 커서가 올라간 이어진 벽면 전체를 옅게(맞춤가구 벽 고르기),
      *  "one" = 커서가 올라간 벽 하나만 옅게(벽 고치기).
      *  켜면 클릭이 벽({type:"wall", id})을 맞히고, 벽 위에서 커서가 바뀐다 */
+    /** 하우니 포인터: 켜면 클릭이 물건과 함께 벽({type:"wall", id: 이어진 한 벽})도 맞히고, 가리킨 벽을 옅게 칠한다 */
+    setAimWalls(on) {
+      aimWalls = !!on;
+      if (!wallPick) { wallChainMode = aimWalls; hoverWall(null); }
+    },
     setWallPick(on, tint = true) {
       wallPick = !!on;
       wallHoverMode = !!on && (tint === "hover" || tint === "one");

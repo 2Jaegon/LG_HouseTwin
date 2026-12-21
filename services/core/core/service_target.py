@@ -3,6 +3,7 @@
 - elements: 놓은 제품·장·꾸미기 가구, 스캔 가구, 문·창, 벽, 영역, 조명, 커튼, 세트, 가진 가전마다 번호.
 - '#번호 + 말': 번호를 실제 id로 풀어 그 대상만 고친다. 놓은 것은 지우기·옮기기·돌리기, 스캔 가구는 치우기·옮기기·돌리기,
   세트(붙이기로 만든 장 등)는 통째로 지우기·옮기기.
+  벽(또는 문·창이 달린 벽)에 맞춤장을 말하면 그 벽의 맞춤장 편집기를 열라고 화면에 알린다(open_run).
   나머지(벽·문·창·영역 등)는 무엇인지만 알려 준다 (말로 고치기는 그 화면에서).
 - 놓은 것을 바꾸면 되돌리기 목록(asm_history)에 쌓아 한 번에 되돌린다.
 """
@@ -40,7 +41,7 @@ class TargetMixin:
         rows = [("placement", x["placement_id"], self._target_label(room, p, x)) for x in ss["placements"]]
         rows += [("object", o.object_id, OBJECT_KO.get(o.category, "기존 가구")) for o in room.objects]
         rows += [("opening", o.opening_id, OPENING_KO.get(o.type, "문·창")) for o in room.openings]
-        rows += [("wall", w.wall_id, "벽") for w in room.walls]
+        rows += [("wall", w.wall_id, f"벽 {i}") for i, w in enumerate(room.walls, 1)]  # 맞춤가구 편집기의 벽 번호와 같게
         rows += [("zone", z["zone_id"], z.get("name") or z["purpose"]) for z in self.list_zones(pid)]
         rows += [("light", x["light_id"], "조명") for x in ss.get("ceiling_lights") or []]
         rows += [("curtain", x["curtain_id"], "커튼") for x in ss.get("curtains") or []]
@@ -117,9 +118,14 @@ class TargetMixin:
         act, engine = self.target_reader(prompt, targets)
         out["engine"] = engine
         name = lambda t: f"#{t['hash']} {t['label']}"  # noqa: E731
+        if act.action == "cabinet":
+            cab = self._target_cabinet(pid, targets, name)
+            return {**out, **cab, "message": " ".join([cab["message"], *notes])}
         if act.action == "none":
             what = ", ".join(f"{name(t)}({KIND_KO[t['kind']]})" for t in targets)
             tip = " 지우기·옮기기·돌리기를 말해 주세요. 예) 왼쪽으로 30cm 옮겨 줘" if any(t["kind"] in EDITABLE for t in targets) else ""
+            if not tip and any(t["kind"] in ("wall", "opening") for t in targets):
+                tip = " 이 벽에 맞춤장을 짜려면 말해 주세요. 예) 맞춤장 설계해 줘"
             return {**out, "message": " ".join([f"{what}예요.{tip}", *notes])}
         if act.action == "move" and not (act.right_cm or act.forward_cm):
             return {**out, "message": "어느 쪽으로 몇 cm 옮길까요? 예) 왼쪽으로 30cm 옮겨 줘"}
@@ -142,6 +148,15 @@ class TargetMixin:
             self._asm_remember(before, after)
             self._save_project(after)
         return {**out, "changed": True, "undo": undo, "message": " ".join(said + notes)}
+
+    def _target_cabinet(self, pid: str, targets: list[dict], name) -> dict:
+        """맞춤장 설계: 고른 벽(문·창이면 그 문·창이 달린 벽). 장은 만들지 않고 화면이 그 벽 편집기를 연다"""
+        ops = {o.opening_id: o.wall_id for o in self.get_room(pid).openings}
+        t = next((t for t in targets if t["kind"] == "wall" or (t["kind"] == "opening" and ops.get(t["id"]))), None)
+        if t is None:
+            return {"message": "맞춤장은 벽에 짜요. 포인터로 벽을 골라 주세요."}
+        wall_id = t["id"] if t["kind"] == "wall" else ops[t["id"]]
+        return {"open_run": {"wall_id": wall_id}, "message": f"{name(t)}{'' if t['kind'] == 'wall' else '이 달린 벽'}에 맞춤장 설계를 열게요."}
 
     def _target_apply(self, pid: str, t: dict, act) -> str:
         from .service import Invalid  # 순환 import 피하기
