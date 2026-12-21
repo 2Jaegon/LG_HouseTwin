@@ -109,14 +109,21 @@ test('영역별 서버 프로필 복원은 전역 마지막 프로필보다 현�
  const assembly={zone_id:'legacy-zone',design_profile_zone_id:'other',design_profile_id:'dp_other',design_profiles_by_zone:{k:profile.profile_id}};
  assert.equal(area.designProfileForZone(assembly,'k'),profile.profile_id);assert.equal(area.designProfileForZone(assembly,'other'),'dp_other');assert.equal(area.designProfileForZone(assembly,'legacy-zone'),null);assert.equal(area.designProfileForZone(assembly,null),null);
 });
-test('현재 장이 없으면 새 배치를 강제하지 않고 준비된 후보에서만 마감을 미리 본다',()=>{
+test('현재 장이 없으면 새 배치를 강제하지 않고 준비된 후보에서만 마감을 미리 본다',async()=>{
  const e=env(),s=e.st.flow;s.designProfilesScopeStatus='check';s.design_profile_id=profile.profile_id;
  e.previewArea=()=>{throw Error('놓인 장이 없는 경우 기존 장 미리보기 요청은 보낼 수 없어요');};
- e.flowPreview=id=>e.calls.push(id);
+ e.flowPreview=id=>e.calls.push(id);let reloads=0;e.loadDesignProfiles=async()=>{reloads++;};
  const preview=actual('previewStyle',e);
- preview();assert.equal(e.calls.length,0);assert.match(s.designProfileNote,/먼저 배치안/);
+ await preview();assert.equal(e.calls.length,0);assert.equal(reloads,1);assert.match(s.designProfileNote,/먼저 배치안/);
  s.plans={candidates:[{id:'first'},{id:'selected'}]};s.finishPlanId='selected';
- preview();assert.deepEqual(e.calls,['selected']);
+ await preview();assert.deepEqual(e.calls,['selected']);
+});
+test('프로필을 받은 뒤에 장을 놓았으면 다시 확인하고 장 마감까지 미리 본다',async()=>{
+ const e=env(),s=e.st.flow;s.designProfilesScopeStatus='check';s.design_profile_id=profile.profile_id;s.designProfilesKey='old';
+ const areas=[];e.previewArea=a=>areas.push(a);e.flowPreview=id=>e.calls.push(id);
+ e.loadDesignProfiles=async()=>{assert.equal(s.designProfilesKey,null);s.designProfilesScopeStatus='checked';};
+ await actual('previewStyle',e)();
+ assert.deepEqual(areas,['finishes']);assert.equal(s.designProfileNote??null,null);
 });
 test('프로필 카드를 선택하면 선택한 부위를 스타일 영역에 보여 주고 원본은 저장하지 않는다',()=>{
  const e=env(),s=e.st.flow;s.designProfiles=[profile];e.touch=touch;e.esc=String;
@@ -156,11 +163,11 @@ test('curated style gallery displays the rendered finish sample and its tags', a
  assert.match(rendered, /<span>네이비<\/span>/);
  assert.match(rendered, /aria-pressed="true"/);
 });
-test('장이 없어도 고른 벽지·바닥은 마감 미리보기에 보이고 장 마감은 빼고 요청한다',()=>{
+test('장이 없어도 고른 벽지·바닥은 마감 미리보기에 보이고 장 마감은 빼고 요청한다',async()=>{
  const e=env(),s=e.st.flow;s.designProfilesScopeStatus='check';s.design_profile_id=profile.profile_id;
  s.selected_finishes={wall:{id:'paper',tone:'#C0704F'}};
- const areas=[];e.previewArea=a=>areas.push(a);e.flowPreview=id=>e.calls.push(id);
- actual('previewStyle',e)();
+ const areas=[];e.previewArea=a=>areas.push(a);e.flowPreview=id=>e.calls.push(id);e.loadDesignProfiles=async()=>{};
+ await actual('previewStyle',e)();
  assert.deepEqual(areas,['finishes']);assert.match(s.designProfileNote,/먼저 배치안/);
  e.guidedKitchen=()=>true;
  const req=actual('areaRequest',e)(s);
