@@ -50,6 +50,7 @@ import { coveredSkip, quietSkip } from "./framegate.js";
 import { createEdgePan, perspectiveWorldPerPixel } from "./edgepan.js";
 import { createVisibleFloorOrigin } from "./previeworigin.js";
 import { longPress } from "./boxselect.js";
+import { endGrow, slab, slabOfPlacement } from "./wallcorner.js";
 import { builtWallLook, finishMaterial, dressRoom, furnish, swapCloset, shadowShell, cutWalls, wallUnderRay, wallPieces, piecesGeometry, outlineGeometry, furnitureTemplate, fitFurniture, fitDoor, tintFurniture, glassLook, WIDE_DOOR_M, WIDE_WINDOW_M } from "./room3d.js";
 
 // 가구 모델·무늬를 받는 중인지 (3D를 다 그렸는지 알릴 때 쓴다)
@@ -1222,6 +1223,21 @@ export function makeViewer(el, handlers = {}) {
     }
     return out;
   };
+  // 직접 그린 벽 끝이 집 벽·다른 그린 벽 몸 안(ㄱ·T자)이면 그 벽 먼 쪽 면까지 3D 모양만 늘인다 (꼭짓점이 파여 보이지 않게, 지예 12-21).
+  // 그린 길이(size_m)는 그대로. 서버 worker/glb.py와 같은 규칙 (wallcorner.endGrow)
+  const builtGrow = (p, list) => {
+    if (p.sku !== WALL_SKU || !p.size_m) return [0, 0];
+    const own = slabOfPlacement(p), others = [], seen = new Map(), at = new THREE.Vector3(), q = new THREE.Quaternion(), u = new THREE.Vector3();
+    if (!own) return [0, 0];
+    model?.traverse((o) => { if (o.isMesh && o.userData?.kind === "wall" && o.name && (seen.get(o.name)?.scale.x ?? -1) < o.scale.x) seen.set(o.name, o); });
+    for (const o of seen.values()) {
+      o.getWorldPosition(at); u.set(1, 0, 0).applyQuaternion(o.getWorldQuaternion(q));
+      const L = o.scale.x;
+      others.push(slab(o.name, [at.x - u.x * L / 2, at.z - u.z * L / 2], [at.x + u.x * L / 2, at.z + u.z * L / 2], o.scale.z / 2, o.scale.y));
+    }
+    for (const x of list || []) if (x !== p && x.sku === WALL_SKU && x.size_m) others.push(slabOfPlacement(x));
+    return endGrow(own, others).map((v) => +v.toFixed(4));
+  };
   const holeWall = (m, [w, h], holes) => {
     m.updateMatrixWorld(true);
     m.traverse((o) => {
@@ -1292,7 +1308,9 @@ export function makeViewer(el, handlers = {}) {
       g.add(m);
     } else if (tmpl) {
       // Blender로 만든 제품 모델 (models/products/<sku>.glb, 바닥 가운데 원점, 정면 +Z). 꾸미기 가구는 크기에 맞춰 늘린다
-      const m = tmpl.decor ? (p.sku === DOOR_SKU ? fitDoor : fitFurniture)(tmpl.scene, tmpl.ref, new THREE.Vector3(w, h, d)) : tmpl.f2 ? f2Model(tmpl, w, h, d) : tmpl.clone(true);
+      const [g0, g1] = preview ? [0, 0] : builtGrow(p, last.list), wl = w + g0 + g1, shift = (g1 - g0) / 2; // 그린 벽 꼭짓점 (builtGrow)
+      const m = tmpl.decor ? (p.sku === DOOR_SKU ? fitDoor : fitFurniture)(tmpl.scene, tmpl.ref, new THREE.Vector3(wl, h, d)) : tmpl.f2 ? f2Model(tmpl, w, h, d) : tmpl.clone(true);
+      m.position.x += shift;
       m.traverse((o) => {
         if (!o.isMesh) return;
         o.userData.shared = true;
@@ -1316,14 +1334,14 @@ export function makeViewer(el, handlers = {}) {
       });
       if (tmpl.decor && !preview) tintFurniture(m, p.sku.slice(p.sku.indexOf(":") + 1), p.hex, p.part_colors, p.top_hex); // 고른 가구 색 (부위별)
       const wallLook = p.sku === WALL_SKU && !preview ? builtWallLook(finishSet, p) : null; // 세운 벽도 방·집 벽지 (지예 12-17)
-      if (wallLook) m.traverse((o) => { if (o.isMesh && o.name === "wall") { o.material.dispose(); o.material = finishMaterial(wallLook.finish, wallLook.tone, w, h); } });
+      if (wallLook) m.traverse((o) => { if (o.isMesh && o.name === "wall") { o.material.dispose(); o.material = finishMaterial(wallLook.finish, wallLook.tone, wl, h); } });
       if (!preview) bindRig(m, p, g);
       // 스펙보다 깊은 모델(env_m.front, 서버 model_datum.env_m): 가운데가 원점이라 그대로면 등이 벽 속으로 들어간다. 등을 본체 등에 맞춘다
       if (!tmpl.decor && p.env_m?.front) m.position.z += p.env_m.front / 2;
       g.add(m);
       if (p.sku === DOOR_SKU) g.add(...doorExtras(m, p, { selected, preview }));
       const holes = preview ? [] : builtWallHoles(p, last.list);
-      if (holes.length) holeWall(m, p.size_m, holes);
+      if (holes.length) holeWall(m, [wl, h], holes.map(([u0, u1, v0, v1]) => [u0 - shift, u1 - shift, v0, v1]));
     } else {
       if (p.sku) requestModel(modelKey(p));
       const body = new THREE.Mesh(
@@ -2383,7 +2401,7 @@ export function makeViewer(el, handlers = {}) {
         const selected = p.placement_id === selectedId;
         // 자리·방향은 열쇠에 넣지 않는다: 옮기거나 돌리기만 했으면 새로 만들지 않고 그 자리로 옮긴다 (방향키·R이 바로 보이게)
         const key = JSON.stringify([p.placement_id, p.sku, p.size_m, p.verdict, p.hex, p.part_colors, p.top_hex, selected, templates.has(modelKey(p)), p.cab || 0, p.placement_id === insideId,
-          p.slot ? [p.slot, templates.has(`decor:${p.slot.look}`)] : 0, builtWallHoles(p, list), wallLookKey(p)]);
+          p.slot ? [p.slot, templates.has(`decor:${p.slot.look}`)] : 0, builtWallHoles(p, list), builtGrow(p, list), wallLookKey(p)]);
         const old = keep.get(key);
         if (old) { keep.delete(key); next.push(old); if (placeBox(old, p)) moved = true; continue; }
         const g = productBox(p, { selected });

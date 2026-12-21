@@ -117,10 +117,8 @@ def test_our_home_has_no_gap_where_walls_meet(name):
     assert gaps == [], gaps
     slabs = slabs_of_boxes(boxes_for_room(home))
     assert [g for g in end_gaps(slabs) if g["gap_m"] > GAP_M] == []
-    # 스캔 집 벽은 잰 그대로 둔다: w2가 w9 바깥 면에 19 mm 못 미치게 찍힌 모서리 한 곳은 스캔 그대로다
-    notches = corner_notches(slabs, GAP_M)
-    assert [n for n in notches if n["size_m"] > (0.02 if name == "house-scan" else 0)] == []
-    assert len(notches) <= (1 if name == "house-scan" else 0)
+    # 스캔 집도 꼭짓점이 비지 않는다 (w2가 w9 바깥 면에 19 mm 못 미친 곳은 w2를 그만큼 늘여 메운다)
+    assert corner_notches(slabs, GAP_M) == []
 
 
 def _home(name):
@@ -157,15 +155,38 @@ def test_merging_the_scan_keeps_every_plan_wall_length():
     assert {i: round(abs(plan[i] - merged[i]), 4) for i in plan if abs(plan[i] - merged[i]) > 0.010} == {}
 
 
-def test_scanned_walls_that_butt_at_a_face_keep_their_measured_length():
+def test_scanned_walls_that_butt_at_a_face_grow_only_the_wall_that_falls_short():
     # 우리 집 스캔 w2·w9·w10: 스캔은 벽 끝이 상대 벽 면에 닿게 잰다 (가운데 줄 끝이 만나지 않는다). w10은 2 cm 조각.
-    # 모서리 메우기가 w9를 양쪽으로 0.159 m씩 늘여 6.800 m 벽이 3D에서 7.118 m가 됐다
+    # 예전 모서리 메우기는 w9를 양쪽으로 0.159 m씩 늘여 6.800 m 벽이 3D에서 7.118 m가 됐다.
+    # w2가 w9 바깥 면에 19 mm 못 미쳐 꼭짓점이 파여 보였다 (지예 12-21: 딱 직각으로): 덜 늘여도 되는 w2만 그만큼 늘인다
     r = room(W("w2", (-5.6003, -1.172), (-5.5972, -6.7424), 0.16, 2.3133),
              W("w9", (-5.5183, -6.6722), (1.2814, -6.7457), 0.1795, 2.3133),
              W("w10", (1.3605, -6.6559), (1.3605, -6.6755), 0.16, 2.21))
     boxes = {b["name"]: b for b in boxes_for_room(r) if b["kind"] == "wall"}
-    for w in r.walls:
-        assert boxes[w.wall_id]["size"][0] == pytest.approx(math.dist(w.start, w.end), abs=1e-6), w.wall_id
+    more = {w.wall_id: boxes[w.wall_id]["size"][0] - math.dist(w.start, w.end) for w in r.walls}
+    assert more["w9"] == pytest.approx(0, abs=1e-6) and more["w10"] == pytest.approx(0, abs=1e-6)
+    assert 0.015 < more["w2"] < 0.022
+    assert corner_notches(slabs_of_boxes(boxes.values()), GAP_M) == []
+
+
+def test_corner_left_by_a_moved_wall_is_filled():
+    # 벽을 옮기고 나면 두 벽 가운데 줄 끝이 한 점에서 안 만난다 (우리 집 w17을 0.3 m 옮긴 뒤 w28·w52, 9 cm 파임)
+    r = room(W("w28", (10.97, 0.207), (14.52, 0.207), 0.28, 1.2), W("w52", (10.97, 0.3), (10.97, 0.661), 0.2))
+    slabs = slabs_of_boxes(boxes_for_room(r))
+    assert corner_notches(slabs, GAP_M) == []
+    boxes = {b["name"]: b["size"][0] for b in boxes_for_room(r) if b["kind"] == "wall"}
+    assert boxes["w28"] - 3.55 <= 0.1 + 1e-6 and boxes["w52"] - 0.361 <= 0.093 + 0.14 + 1e-6
+
+
+def test_drawn_walls_meeting_in_an_l_fill_the_outer_corner():
+    # 직접 그린 벽(decor:wall) 둘이 ㄱ자로 만나면 바깥 귀퉁이가 비어 보였다 (지예 12-21). 그린 길이(size_m)는 그대로 두고 3D 상자만 늘인다
+    r = room(W("w1", (0, 0), (6, 0)))
+    a = {"placement_id": "a", "sku": "decor:wall", "center_xz": [2, 3], "yaw_rad": math.pi / 2, "size_m": [2.0, 2.4, 0.1]}
+    b = {"placement_id": "b", "sku": "decor:wall", "center_xz": [3, 4], "yaw_rad": math.pi, "size_m": [2.0, 2.4, 0.1]}
+    boxes = [x for x in boxes_for_room(r, {"placements": [a, b]}) if x["kind"] == "product"]
+    walls = [{**x, "kind": "wall", "name": f"p{i}"} for i, x in enumerate(boxes)]
+    assert corner_notches(slabs_of_boxes(walls), GAP_M) == []
+    assert a["size_m"] == [2.0, 2.4, 0.1]
 
 
 def test_wall_is_not_stretched_past_a_short_wall_that_does_not_span_the_corner():
@@ -177,12 +198,12 @@ def test_wall_is_not_stretched_past_a_short_wall_that_does_not_span_the_corner()
 
 @pytest.mark.parametrize("name", ["house-plan", "house-merged", "house-scan"])
 def test_our_home_3d_walls_grow_only_by_the_corner_square(name):
-    # 3D 벽 상자는 room.json 벽보다 모서리마다 상대 벽 두께의 반까지만 길다. 스캔 집은 잰 길이 그대로
+    # 3D 벽 상자는 room.json 벽보다 모서리마다 상대 벽 두께의 반까지만 길다. 스캔 집은 못 미친 만큼(2 cm 안)만
     home = _home(name)
     half = max((w.thickness_m or 0.1) for w in home.walls) / 2
     boxes = {b["name"]: b["size"][0] for b in boxes_for_room(home) if b["kind"] == "wall"}
     more = {w.wall_id: round(boxes[w.wall_id] - math.dist(w.start, w.end), 4) for w in home.walls}
-    limit = 0.0 if name == "house-scan" else 2 * half
+    limit = 0.02 if name == "house-scan" else 2 * half
     assert {i: d for i, d in more.items() if d > limit + 0.006} == {}
 
 
