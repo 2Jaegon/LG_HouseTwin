@@ -2756,6 +2756,20 @@ def owned_register(pid: str, body: OwnedRegister, s: Service = S):
     return s.register_owned(pid, body.model_dump())
 
 
+class OwnedFromScan(_Strict):
+    object_id: str = Field(min_length=1, max_length=80)
+
+
+@app.post("/api/projects/{pid}/owned/from-scan", status_code=201)
+def owned_from_scan(pid: str, body: OwnedFromScan, s: Service = S):
+    return s.own_scanned(pid, body.object_id)
+
+
+@app.delete("/api/projects/{pid}/owned/{oid}")
+def owned_delete(pid: str, oid: str, s: Service = S):
+    return s.delete_owned(pid, oid)
+
+
 @app.patch("/api/projects/{pid}/owned/{oid}")
 def owned_patch(pid: str, oid: str, body: OwnedPatch, s: Service = S):
     return s.patch_owned(pid, oid, body.model_dump(exclude_unset=True))
