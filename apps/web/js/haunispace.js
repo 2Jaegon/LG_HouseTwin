@@ -57,10 +57,10 @@ const shortName = (n) => { const t = String(n || "").replace(/^(?:(?:LG|디오�
 
 /** 가전 칸 하나: 지금 든 것(없으면 빈 칸)·판정과 넣을 후보 칩. got = 이 카드에서 넣은 결과 {sku, verdict, reason} */
 export function bayHtml(b, got = null) {
-  const now = got?.sku ?? b.sku;
-  const tag = got?.verdict ? `<span class="sp-v v-${esc(got.verdict)}">${esc(VERDICT_KO[got.verdict] || got.verdict)}</span>`
+  const now = got?.sku ?? b.sku, verdict = got ? got.verdict : now === b.sku ? b.verdict : null;
+  const tag = verdict ? `<span class="sp-v v-${esc(verdict)}">${esc(VERDICT_KO[verdict] || verdict)}</span>`
     : got?.busy ? '<span class="sp-v sp-empty">넣는 중</span>'
-      : now ? `<span class="sp-v">${esc(now)}</span>` : '<span class="sp-v sp-empty">빈 칸</span>';
+      : now ? `<span class="sp-v v-unknown">${esc(now)}</span>` : '<span class="sp-v sp-empty">빈 칸</span>';
   return `<div class="sp-bay"><p><b>${esc(b.label)}</b><span class="sp-w">${Number(b.w_mm).toLocaleString("ko-KR")} mm</span>${tag}</p>
     ${got?.reason ? `<p class="sp-why">${esc(got.reason)}</p>` : ""}
     <div class="chips sp-opts">${(b.options || []).map((o) => `<button type="button" class="chip${o.recommended ? " sp-rec" : ""}${o.sku === now ? " on" : ""}" data-sp="bay" data-id="${esc(b.id)}" data-sku="${esc(o.sku)}" title="${esc(o.name)}" aria-pressed="${o.sku === now}">${esc(shortName(o.name))}${o.recommended ? "<small>추천</small>" : ""}<em>${esc(o.sku)}</em></button>`).join("")}</div></div>`;

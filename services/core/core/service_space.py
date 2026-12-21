@@ -208,6 +208,7 @@ class SpaceMixin:
                              "official": c["install"]["status"] == "official", "recommended": c["sku"] == rec})
             out.append({"id": x["placement_id"], "kind": kind, "slot": slots[0], "label": f"{SLOTS[slots[0]]['label']} 칸",
                         "w_mm": round(x["cab"]["outer_mm"]["w"]), "sku": app["sku"] if app else None,
+                        "verdict": (app.get("verdict") or "unknown") if app else None,
                         "options": opts[:MAX_OPTIONS], "xz": list(x["center_xz"]),
                         "y": round(x["size_m"][1] / 2 + (x.get("base_m") or 0), 3)})
         return out

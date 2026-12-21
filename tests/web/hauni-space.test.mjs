@@ -184,3 +184,9 @@ test('새 공간 카드가 뜨면 예전 카드는 막는다 (되돌린 뒤 예�
   await press(b.children[0], 'bay', { id: 'pl_6', sku: 'G646' });
   assert.ok(calls.some((c) => c[0] === 'setBay'));
 });
+
+test('추천대로 넣은 칸은 모델 대신 판정을 보인다 (판정 없이 초록 칸에 모델 코드만 떠서 맞는다는 뜻으로 읽혔다)', () => {
+  const h = bayHtml({ id: 'pl_6', label: '냉장고 칸', w_mm: 979, sku: 'G646', verdict: 'conditional', options: [{ sku: 'G646', name: '냉장고', recommended: true }] });
+  assert.match(h, /v-conditional/);
+  assert.match(h, /조건부/);
+});
