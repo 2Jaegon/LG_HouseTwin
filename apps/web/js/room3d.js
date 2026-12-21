@@ -517,6 +517,24 @@ export function wallUnderRay(model, ray, openingWall = null, out = null, seen = 
   return near ? wallOf(h.object) : best;
 }
 
+/** 광선이 dist(m)보다 앞에서 보이는 벽 면에 막히는가: 누른 물건이 벽 건너편이면 고르지 않는다 (지예 12-22).
+ *  뚫은 문·창 구멍은 지나가고, 숨긴 벽과 seen(벽)이 false인 흐린 벽은 안 막는다.
+ *  벽에 바짝 붙거나 조금 박힌 물건(벽 앞면 뒤 5 cm 안)은 가린 것으로 안 친다 */
+const BLOCK_SLACK_M = 0.05, blockHits = [];
+export function wallBlocks(model, ray, dist, seen = null) {
+  const drawn = (o) => [].concat(o.material).some((m) => m && m.visible !== false && m.colorWrite !== false); // 그림자만 내는 벽 조각 등은 안 막는다
+  const shown = (o) => { if (!drawn(o)) return false; for (let n = o; n && n !== model; n = n.parent) if (!n.visible) return false; return true; };
+  let blocked = false;
+  wallCaster.ray.copy(ray);
+  model?.traverse((o) => {
+    if (blocked || !o.isMesh || o.userData?.kind !== "wall" || !shown(o) || (seen && !seen(o))) return;
+    blockHits.length = 0;
+    o.raycast(wallCaster, blockHits);
+    blocked = blockHits.some((h) => h.distance < dist - BLOCK_SLACK_M);
+  });
+  return blocked;
+}
+
 export function shadowShell(model, extra = []) {
   const g = new THREE.Group();
   g.name = "shadowShell";
