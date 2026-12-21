@@ -126,7 +126,16 @@ export function runOf(objects, id, ceilingM = 0) {
 /** at = { base: 바닥에서 밑면(m), ceiling: 천장 높이(m, 모르면 0), width: 폭(m) }.
  *  벽에 걸린 장(밑면이 허리 높이 위)과 천장까지 닿는 장은 가운데 칸이 없는 민문 장이다: 좁으면 한 칸(tallcab), 넓으면 문 두 짝(wardrobe) */
 const FULL_GAP_M = 0.1, ONE_DOOR_MAX_M = 0.8;
+/** 상자로 그릴 스캔 물체: 바닥에 놓였고 가로·깊이·높이가 모두 BOX_MAX_M 이하인 수납장·의자·테이블.
+ *  RoomPlan에는 상자 종류가 없어 이런 것을 수납장·의자로 내보낸다 (룸스캔 앱의 '상자일 수 있음'과 같은 크기 기준).
+ *  모양 이름 box에는 가구 모델이 없어 스캔한 상자가 잰 치수 그대로 보인다. 가로·깊이를 모르면 상자로 보지 않는다 */
+const BOX_MAX_M = 0.6, BOX_FLOOR_M = 0.15, BOX_CATS = new Set(["storage", "chair", "table"]);
+const boxLike = (category, w, h, d, base) => BOX_CATS.has(category) && w > 0 && d > 0 && Math.max(w, h, d) <= BOX_MAX_M && Math.abs(base || 0) <= BOX_FLOOR_M;
+/** room.json 스캔 물체가 상자로 그려지는지 (도면 붙박이장은 작아도 장이다) */
+export const isScanBox = (o) => !o.plan_builtin && boxLike(o.category, o.bbox_m.w, o.bbox_m.h, o.bbox_m.d, o.position[1] - o.bbox_m.h / 2);
+/** at에 depth(깊이 m)까지 주면 작은 상자(box)를 먼저 가린다 */
 export function lookOf(category, heightM, at = {}) {
+  if (boxLike(category, at.width, heightM, at.depth, at.base)) return "box";
   if (category !== "storage") return category;
   const base = at.base || 0, flat = (at.width || 0) > ONE_DOOR_MAX_M ? "wardrobe" : "tallcab";
   if (base >= COUNTER_MAX_M) return flat;
@@ -135,7 +144,7 @@ export function lookOf(category, heightM, at = {}) {
 }
 /** 스캔 가구 하나가 그려지는 모델 이름. ceilingM = 천장 높이 (ceilingOf) */
 export const lookOfObject = (o, ceilingM = 0, bathSinks = []) => (o.plan_builtin ? "storage" : o.category === "sink" && bathSinks.includes(o.object_id) ? "basin"
-  : lookOf(o.category, o.bbox_m.h, { base: o.position[1] - o.bbox_m.h / 2, ceiling: ceilingM, width: o.bbox_m.w }));
+  : lookOf(o.category, o.bbox_m.h, { base: o.position[1] - o.bbox_m.h / 2, ceiling: ceilingM, width: o.bbox_m.w, depth: o.bbox_m.d }));
 /** 개수대마다 그릴 모양: 욕실 안(서버 rooms의 bath_sinks)이면 세면대(basin), 아니면 싱크대. {object_id: 모양} */
 export const objectLooks = (objects, bathSinks = []) =>
   Object.fromEntries((objects || []).filter((o) => o.plan_builtin || o.category === "sink").map((o) => [o.object_id, o.plan_builtin ? "storage" : bathSinks.includes(o.object_id) ? "basin" : "sink"]));
