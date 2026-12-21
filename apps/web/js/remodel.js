@@ -629,7 +629,6 @@ export async function customer(pid) {
   let wallMove = null, moveWallHandlers = {}, hoverWallId = null, opGhost = () => {}; // hoverWallId: 3D에서 마우스가 올라간 벽 (옮길 자리 미리 보기). 확장: {id: 고른 벽 또는 null, d: 끄는 거리 m, stop} (아래에서 채운다)
   let hideProbe = () => {}, probeWifi = () => {}; // 와이파이 커서 탐침 (아래에서 채운다)
   let reviewFurnitureIds = null;
-  let suggestedFurnitureIds = [];
   let runEd = null, realState = null; // 배치·벽 편집 세션 상태 (포인터 핸들러 TDZ 방지)
   let botPhoto = null, botPhotoOriginal = null, waitingPhoto = null, photoEpoch = 0, photoLoad = 0;
   const renderPhotoReferences = new WeakMap();  // Only a live photo design retains its original file.
@@ -1824,13 +1823,24 @@ export async function customer(pid) {
     thumb: (s) => familyOf(s)?.variants.find((v) => v.sku === s)?.thumb || null,
     previous: () => [...currentAppliances().skus], // 예전에 '설계에 담기'로 저장한 선택: 놓은 가전이 아니라 '이전 선택'으로만 보인다
   };
-  const markReviewFurniture = (ids, suggested = []) => {
+  const markReviewFurniture = (ids, selecting = false) => {
+    const updateScene = ids?.length || reviewFurnitureIds?.length;
     reviewFurnitureIds = ids;
-    suggestedFurnitureIds = suggested;
     const status = document.getElementById("reviewFurnitureStatus");
-    status.hidden = ids === null;
-    status.textContent = ids === null ? "" : `치울 가구 ${ids.length}개 선택${suggested.some(id => !ids.includes(id)) ? " · 빨간 테두리에서 선택" : ""}`;
-    syncOutlines();
+    status.hidden = !selecting || !ids?.length;
+    status.textContent = status.hidden ? "" : `가구 ${ids.length}개 치웠어요`;
+    if (updateScene) draw();
+    else syncOutlines();
+    syncUndo();
+  };
+  const furnitureReviewScene = scene => {
+    if (!reviewFurnitureIds?.length) return scene;
+    const cleared = new Set(reviewFurnitureIds);
+    return {
+      ...scene,
+      placements: scene.placements.filter(item => !cleared.has(item.placement_id)),
+      hidden_objects: [...new Set([...(scene.hidden_objects || []), ...cleared])],
+    };
   };
   const reviewableFurniture = (zone) => {
     if (!zone) return [];
@@ -3944,12 +3954,7 @@ export async function customer(pid) {
     if (!viewer || !project) return;
     if (reviewFurnitureIds !== null) {
       viewer.setPivot?.(null);
-      const ids = new Set([...reviewFurnitureIds, ...suggestedFurnitureIds]);
-      viewer.setOutlines([...ids].flatMap(id => {
-        const x = plOf(id), o = selObjOf(id);
-        const b = x ? bodyOf({ kind: "placement", x }) : o && bodyOf({ kind: "object", o });
-        return b ? [{ id, xz: b.xz, yaw: b.yaw, w: b.w, d: b.d, h: b.y1 - b.y0, y0: b.y0, tone: reviewFurnitureIds.includes(id) ? "sel" : "bad" }] : [];
-      }));
+      viewer.setOutlines([]);
       return;
     }
     multi = new Set([...multi].filter((i) => plOf(i) || (selObjOf(i) && !objHidden(i)))); // 지워졌거나 치운 것은 고른 데서 뺀다
@@ -6469,9 +6474,17 @@ export async function customer(pid) {
       return;
     }
     const result=summary.guided_kitchen&&runEd?.designPlanState?.();
-    if (runEd?.furnitureReviewStage?.() && !summary.needs_wall && summary.asked !== 'finish_profiles' && !result) {
-      panel.hidden = true;
-      panel.replaceChildren();
+    const confirmFurniture = runEd?.canFinishFurnitureReview?.();
+    if (confirmFurniture || (runEd?.furnitureReviewStage?.() && !summary.needs_wall && summary.asked !== 'finish_profiles' && !result)) {
+      panel.hidden = !confirmFurniture;
+      if (!confirmFurniture) panel.replaceChildren();
+      else if (!panel.querySelector('[data-chat-furniture-done]')) {
+        panel.innerHTML = '<div class="chips"><button type="button" class="chip" data-chat-furniture-done>다 했어요.</button></div>';
+        panel.querySelector('[data-chat-furniture-done]').onclick = () => {
+          if (runEd?.finishFurnitureReview?.()) say('me', '다 했어요.');
+        };
+        if (followLatest) root.scrollTop = root.scrollHeight;
+      }
       botIn.placeholder = '예) 동선을 넓게 해 줘';
       return;
     }
@@ -6790,7 +6803,7 @@ export async function customer(pid) {
     syncOutlines();
     if (!project || !room) return; // 집을 다 받기 전에 3D를 누른 경우
     renderPlanBuiltinReviews();
-    const renderScene = project.scene_state;
+    const renderScene = furnitureReviewScene(project.scene_state);
     const draftRoom = realState && realState !== project.scene_state
       ? previewObjectPoses(room, renderScene.object_poses, realState.object_poses) : { room, offsets: {} };
     pv = planView(svg, draftRoom.room, { selectedWall: wallMove?.id || undefined, zones: planZones(), placements: renderScene.placements, hidden: renderScene.hidden_objects, hiddenOpenings: renderScene.hidden_openings,

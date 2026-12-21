@@ -59,29 +59,38 @@ test("completion announces once, 3D selection is reversible, and Preview starts 
     flowOff() {}, invalidateFlow() {}, touch() {}, render: () => env.review.updateFurnitureReviewScene(),
     flowRun: () => { ++runs; flow.busy = true; },
   };
-  const names = ["furnitureReviewStage", "furnitureReviewActive", "updateFurnitureReviewScene",
-    "setReviewFurniture", "pickReviewFurniture", "completeAppliances", "startFurniturePreview"];
+  const names = ["furnitureReviewStage", "furnitureReviewActive", "canFinishFurnitureReview", "updateFurnitureReviewScene",
+    "setReviewFurniture", "pickReviewFurniture", "undoReviewFurniture", "completeAppliances", "startFurniturePreview", "finishFurnitureReview"];
   const stage = source.slice(source.indexOf("  let reviewOverlayKey ="), source.indexOf("  const flowRun ="));
-  env.review = runInNewContext(stage + names.slice(-2).map(section).join("\n") + `;({${names.join(",")}})`, env);
+  env.review = runInNewContext(stage + names.slice(-3).map(section).join("\n") + `;({${names.join(",")}})`, env);
   env.review.completeAppliances();
   env.review.completeAppliances();
   assert.equal(st.hdTab, "wish");
   assert.equal(messages.length, 1);
   assert.deepEqual(messages, ["3D 화면에서 치울 가구를 선택해 주세요."]);
   assert.equal(runs, 0);
+  assert.equal(env.review.finishFurnitureReview(), false);
   assert.equal(env.review.pickReviewFurniture("another-area"), false);
   assert.equal(env.review.pickReviewFurniture("chair"), true);
   assert.deepEqual(Array.from(flow.clear), ["chair"]);
   assert.deepEqual(hidden.at(-1), ["chair"]);
-  assert.equal(env.review.pickReviewFurniture("chair"), true);
+  assert.equal(env.review.canFinishFurnitureReview(), true);
+  assert.equal(env.review.pickReviewFurniture("chair"), false);
+  assert.equal(env.review.undoReviewFurniture(), true);
   assert.deepEqual(Array.from(flow.clear), []);
   assert.deepEqual(hidden.at(-1), []);
+  assert.equal(env.review.undoReviewFurniture(), false);
+  assert.equal(env.review.finishFurnitureReview(), false);
   assert.equal(env.review.pickReviewFurniture("chair"), true);
-  env.review.startFurniturePreview();
+  assert.equal(env.review.finishFurnitureReview(), true);
+  assert.equal(env.review.finishFurnitureReview(), false);
   env.review.startFurniturePreview();
   assert.equal(st.hdTab, "preview");
   assert.equal(runs, 1);
   assert.deepEqual(Array.from(flow.clear), ["chair"]);
+  assert.deepEqual(hidden.at(-1), ["chair"]);
+  flow.previewId = "candidate";
+  env.review.updateFurnitureReviewScene();
   assert.equal(hidden.at(-1), null);
 });
 
