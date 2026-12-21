@@ -2646,14 +2646,15 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             top = o.position[1] + o.bbox_m.h / 2
             if o.category in scanned and o.object_id not in hidden and top <= PRODUCT_SURFACE_MAX_M:
                 out.append({"id": o.object_id, "center_xz": (o.position[0], o.position[2]), "yaw_rad": o.yaw_rad,
-                            "w": o.bbox_m.w, "d": o.bbox_m.d, "top_m": round(top, 3)})
+                            "w": o.bbox_m.w, "d": o.bbox_m.d, "top_m": top})
         return out
 
     @staticmethod
     def _seat(x: dict, r) -> None:
         """판정 결과의 높이를 배치에 적는다 (웹 3D·렌더·와이파이가 이 값을 쓴다)."""
         x["verdict"], x["reasons"] = r.verdict.value, r.reasons
-        x["base_m"], x["on"] = round(r.base_m, 3), r.on
+        # Keep the support height used by the geometry check when the product rests on a surface.
+        x["base_m"], x["on"] = r.base_m if r.on else round(r.base_m, 3), r.on
 
     def _on_top(self, room: Room, p: dict, prod: Product, exclude: str | None = None, where=None):
         """올려 두는 가전: 놓여 있는 가구 윗면에서 빈자리를 찾는다 (넓은 윗면부터, 가운데에서 가까운 곳). 없으면 None."""
