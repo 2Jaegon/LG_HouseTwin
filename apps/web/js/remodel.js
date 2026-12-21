@@ -35,7 +35,7 @@ import { comparisonRequest, comparisonZone, openComparisonBrief } from "./compar
 import { placementWarnings } from "./gapnote.js";
 import { energyBadge } from "./energy.js";
 import { materialLabel } from "./surface.js";
-import { buildWorld, flipHang, hangOf } from "./walk.js";
+import { buildWorld, flipHang, hangOf, houseHeight } from "./walk.js";
 import { planZoom } from "./planzoom.js";
 import { IC, openWallCheck } from "./wallcheck.js";
 import { tourStops, findPath, lookYaw, nearestStop, nearFree } from "./stops.js";
@@ -2721,9 +2721,9 @@ export async function customer(pid) {
     if (wallDraw) { // 가벽: 시작점 전에는 기둥 하나, 시작점을 찍은 뒤에는 시작점부터 마우스까지 벽
       const a = wallDraw.start;
       p = wallAt(p);
-      if (!a) { showFollow(p, Math.PI / 2, [WALL_T, WALL_H, WALL_T], "fit", "decor:wall"); return; }
+      if (!a) { showFollow(p, Math.PI / 2, [WALL_T, wallH(), WALL_T], "fit", "decor:wall"); return; }
       const len = Math.hypot(p[0] - a[0], p[1] - a[1]), ang = Math.atan2(p[1] - a[1], p[0] - a[0]);
-      showFollow([(a[0] + p[0]) / 2, (a[1] + p[1]) / 2], ang + Math.PI / 2, [Math.max(len, WALL_T), WALL_H, WALL_T], len < WALL_MIN ? "no_fit" : "fit", "decor:wall");
+      showFollow([(a[0] + p[0]) / 2, (a[1] + p[1]) / 2], ang + Math.PI / 2, [Math.max(len, WALL_T), wallH(), WALL_T], len < WALL_MIN ? "no_fit" : "fit", "decor:wall");
       return;
     }
     if (!armed) return;
@@ -4396,7 +4396,8 @@ export async function customer(pid) {
     await refresh(true);
   });
   // 벽 추가: 바닥에서 시작점과 끝점을 차례로 누르면 그 사이에 가벽을 세운다
-  const WALL_H = 2.4, WALL_T = 0.1, WALL_MIN = 0.3;
+  const WALL_T = 0.1, WALL_MIN = 0.3;
+  const wallH = () => houseHeight(room.walls || []); // 새 벽은 지금 집 높이로 (바꾼 벽 높이·잰 높이까지 따른다)
   const setWallDraw = (on) => {
     if (on && wallMove) moveWallHandlers.set(false);
     wallDraw = on ? {} : null;
@@ -4408,14 +4409,13 @@ export async function customer(pid) {
     if (!wallDraw.start) { wallDraw.start = p; setHint("끝점을 누르세요 · Shift를 누르고 있으면 반듯하게 맞춰져요 · Ctrl+Z 시작점 다시 · Esc 취소"); return; }
     const [a, b] = [wallDraw.start, p], len = Math.hypot(b[0] - a[0], b[1] - a[1]);
     if (len < WALL_MIN) { toast("벽이 너무 짧아요. 30 cm 넘게 떨어진 곳을 눌러 주세요", true); return; }
-    const ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
     setWallDraw(false);
-    const r = await post(`/api/projects/${pid}/placements`, {
-      sku: "decor:wall", center_xz: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], yaw_rad: ang + Math.PI / 2, snap: false, size_m: [len, WALL_H, WALL_T] });
-    remember({ kind: "remove", id: r.placement.placement_id });
-    selPl = r.placement.placement_id; selObj = null;
-    toast(`벽을 세웠어요 (길이 ${mm(len * 1000)} mm). '크기 조절'에서 mm로 바꿀 수 있어요`);
+    // 집 벽(room.walls)으로 세운다: 평면도에 보이고 벽 고치기로 고른다 (지예 12-21: 가벽 배치로 세우면 둘 다 안 됐다). 높이는 서버가 옆 벽·지금 집 높이로
+    const r = await wallOp("add", { start: a, end: b });
     await refresh(true);
+    moveWallHandlers.set(true);
+    moveWallHandlers.pick(r.wall_id);
+    toast(`벽을 세웠어요 (길이 ${mm(len * 1000)} mm, 높이 ${mm(r.height_m * 1000)} mm). 끌어 옮기거나 높이를 바꿀 수 있어요`);
   });
   // 확장 (발코니 확장): 벽을 골라 수직으로 끌거나 mm로 옮긴다. 닿은 벽이 늘고 주는 것·새시와 합치기는 서버가 한다
   // (worker/wall_edit.move_wall). 같은 카드에서 벽 높이를 바꾸고 이 벽에 창을 낸다. 되돌리기는 서버에 남긴 그 전 집으로
