@@ -55,7 +55,8 @@ def test_small_scribe_and_low_or_unknown_ceiling_do_not_invent_storage():
 
 @pytest.mark.parametrize("kind", ["fridge", "oven_tall", "hood_cab"])
 def test_appliance_storage_preserves_verified_voids_and_separate_unknown_air_path(kind):
-    cab = normalize({"kind": kind})
+    # 냉장고는 위 수납장 없이 칸이 윗면까지 열린 경우만 공기 길이 천장 수납장으로 간다 (위 수납장이 있으면 test_ceiling_finish)
+    cab = normalize({"kind": kind, **({"parts": {"upper_h": 0}} if kind == "fridge" else {})})
     h, w, d = (cab["outer_mm"][a] for a in "hwd")
     void = [-w/5, h, -d/2, w/5, 3100, d/2]
     cab["installation_voids_mm"] = [void]

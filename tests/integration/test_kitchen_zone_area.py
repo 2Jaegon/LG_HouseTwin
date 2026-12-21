@@ -22,7 +22,7 @@ _mod = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_mod)
 SPACES = _mod.SPACES
 
-FRIDGE, DW, COOK = "G646MEE021", "DUB61TBE", "BEI3HRBLE"
+FRIDGE, DW, COOK = "G646GBB341", "DUB61TBE", "BEI3HRBLE"
 TOL = 0.02  # 계산 오차 (설치 공차 아님)
 
 
@@ -93,9 +93,10 @@ def test_zone_with_no_area_is_refused(env):
     assert flat.status_code == 422, flat.text
 
 
-def test_area_on_part_of_a_wall_keeps_every_cabinet_inside(env):
+def test_area_on_part_of_a_wall_keeps_every_cabinet_inside(env, monkeypatch):
     c, home = env
-    pid = home("wide")  # 6.0 × 4.5
+    monkeypatch.setitem(SPACES, "partial_wall", _mod.rect(6000, 4500, []))
+    pid = home("partial_wall")
     box = (2.0, 0.0, 6.0, 3.0)  # 실제 장과 사용 공간이 함께 들어가는 부분 구간: 아래 벽 4 m + 오른쪽 벽 3 m
     assert zone(c, pid, [[box[0], box[1]], [box[2], box[1]], [box[2], box[3]], [box[0], box[3]]]).status_code == 201
     r = plans(c, pid, "w1", [FRIDGE, DW, COOK])
@@ -120,7 +121,8 @@ def test_area_on_second_wall_segment_stays_inside_after_refit(env, monkeypatch):
     c, home = env
     pid = home("split_wide")
     original_room = c.get(f"/api/projects/{pid}/room").json()
-    polygon = [[2.6, 0], [6, 0], [6, 2.4], [2.6, 2.4]]
+    box = (2.0, 0.0, 6.0, 3.0)
+    polygon = [[box[0], box[1]], [box[2], box[1]], [box[2], box[3]], [box[0], box[3]]]
     zid = zone(c, pid, polygon).json()["zone_id"]
     result = plans(c, pid, "w2", [FRIDGE, DW, COOK])
     shown = result["candidates"] + result["partial"]
@@ -129,7 +131,7 @@ def test_area_on_second_wall_segment_stays_inside_after_refit(env, monkeypatch):
     assert all(w["wall_id"] != "w2" for cand in shown for w in cand["walls"])
     for placement in preview(c, pid, candidate)["scene_state"]["placements"]:
         if designed(placement):
-            assert all(inside(pt, (2.6, 0, 6, 2.4)) for pt in corners(placement))
+            assert all(inside(pt, box) for pt in corners(placement))
     apply(c, pid, candidate)
     svc = main.app.dependency_overrides[main.get_service]()
     state = svc.get_project(pid)["scene_state"]
@@ -196,13 +198,10 @@ def apply(c, pid, cand):
     return r.json()
 
 
-def test_refit_follows_the_zone_as_it_is_now(env):
+def test_refit_follows_the_zone_as_it_is_now(env, monkeypatch):
     """영역을 고친 뒤 '새 규칙으로 다시 맞추기'는 저장할 때의 영역이 아니라 지금 영역으로 채운다."""
     c, home = env
-    pid = home("wide")
-    zid = zone(c, pid, [[0, 0], [6, 0], [6, 1.8], [0, 1.8]]).json()["zone_id"]  # 아래 벽 한 줄과 필수 사용 공간
-    r = plans(c, pid, "w1", [FRIDGE, DW, COOK])
-    apply(c, pid, (r["candidates"] + r["partial"])[0])  # 이 집에서는 장이 벽 오른쪽 끝(6 m)까지 간다
+    pid, zid, _ = _wall_area_design(c, home, monkeypatch)
     box = (0.0, 0.0, 4.6, 1.8)  # 오른쪽 끝을 잘라 장이 옮겨져야 한다
     assert c.patch(f"/api/projects/{pid}/zones/{zid}", json={"polygon_m": [[0, 0], [4.6, 0], [4.6, 1.8], [0, 1.8]]}).status_code == 200
     out = c.post(f"/api/projects/{pid}/assembly/refit/preview").json()

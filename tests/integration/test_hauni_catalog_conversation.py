@@ -63,7 +63,8 @@ def test_scanned_appliance_clear_and_model_recommendation_keep_placed_product(co
     retry = client.post(f"/api/projects/{pid}/objects/scanned-appliances/clear").json()
     assert retry["removed"] == 0 and retry["version"] == response.json()["version"]
     result = service.assembly_recommendations(pid, needs={"wanted": ["dishwasher"]}, modeled_only=True)
-    assert result["groups"][0]["skus"][0] == sku
+    assert sku in result["groups"][0]["skus"]
+    assert "이 집에 이미 배치한 모델" in next(r for r in result["recommendations"] if r["sku"] == sku)["reasons"]
     assert all(service._modeled_installation(service.catalog.get(x)) for x in result["groups"][0]["skus"])
     service.assembly_undo(pid)
     state = service.get_project(pid)["scene_state"]

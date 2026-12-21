@@ -57,7 +57,9 @@ const remodel = readFileSync(new URL('../../apps/web/js/remodel.js', import.meta
 function editorFunction(name, env) {
   const start = remodel.indexOf(`\n  const ${name} =`);
   const end = remodel.indexOf('\n  };', start);
-  return vm.runInNewContext(`${remodel.slice(start, end + 5)};${name}`, env);
+  return vm.runInNewContext(`${remodel.slice(start, end + 5)};${name}`, {
+    scopeOf: async () => ({ ok: true }), isOutOfScope: reply => reply?.type === 'out_of_scope', ...env,
+  });
 }
 
 test('a main typed design request goes to the model before any legacy automatic opening', async () => {

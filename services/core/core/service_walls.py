@@ -9,7 +9,7 @@ from __future__ import annotations
 import json
 import math
 
-from worker.tidy import NoRoom, resize_opening
+from worker.tidy import GAP_M, NoRoom, resize_opening
 from worker.wall_edit import edit_openings, edit_walls, log_edit, log_hang, move_wall, moved_points, moved_ring, opening_span, set_wall_height
 
 MIN_NEW_WALL_M = 0.2
@@ -29,6 +29,21 @@ def unpaint_built_walls(st: dict, poly=None) -> None:
         if x.get("sku") == "decor:wall" and x.get("center_xz") and (not poly or len(poly) < 3 or _inside(tuple(x["center_xz"]), [tuple(q) for q in poly])):
             x.pop("hex", None)
             x.pop("part_colors", None)
+
+
+def hidden_aside(room, p: dict):
+    """지운 문·창(hidden_openings)은 벽으로 메운 자리라, 문·창을 넣고 옮길 자리를 셀 때 뺀다. (보이는 것만 남긴 집, 지운 문·창)"""
+    gone = set(p["scene_state"].get("hidden_openings") or [])
+    return (room.model_copy(update={"openings": [o for o in room.openings if o.opening_id not in gone]}),
+            [o for o in room.openings if o.opening_id in gone])
+
+
+def hidden_back(fixed, hidden: list, changed: set[str]):
+    """지운 문·창을 되돌리기용으로 다시 넣는다. 새로 넣거나 옮긴 문·창(changed)이 그 자리를 차지했으면(틈 GAP_M 안) 뺀다:
+    지운 것은 숨긴 채라 화면엔 안 보이고, 남겨 두면 다음 정리(tidy)에서 새 것을 밀어낸다 (지예 12-22)"""
+    new = [o for o in fixed.openings if o.opening_id in changed]
+    clash = lambda h, o: o.wall_id == h.wall_id and min(o.offset_m + o.width_m, h.offset_m + h.width_m) - max(o.offset_m, h.offset_m) > -GAP_M + 1e-6  # noqa: E731
+    return fixed.model_copy(update={"openings": fixed.openings + [h for h in hidden if not any(clash(h, o) for o in new)]})
 
 
 class WallMixin:
@@ -480,8 +495,9 @@ class WallMixin:
         w = self._wall_or_404(room, wall_id)
         L = math.dist(w.start, w.end)
         off = (L - width_m) / 2 if offset_m is None else offset_m
+        live, hidden = hidden_aside(room, p)
         try:
-            fixed, [oid] = edit_openings(room, put=[(wall_id, kind, off, width_m)])
+            fixed, [oid] = edit_openings(live, put=[(wall_id, kind, off, width_m)])
             if height_m is not None or sill_m is not None or style:
                 fixed = resize_opening(fixed, oid, None, height_m, sill_m, style)
             if kind == "door" and (operation or hinge or swing):
@@ -492,4 +508,4 @@ class WallMixin:
         except ValueError:
             raise Invalid("창 아래 높이와 창 높이를 더한 값이 천장보다 낮게 적어 주세요")
         self._push_wall_undo(pid, p, room)
-        return self._wall_saved(pid, p, fixed, {"opening_id": oid})
+        return self._wall_saved(pid, p, hidden_back(fixed, hidden, {oid}), {"opening_id": oid})

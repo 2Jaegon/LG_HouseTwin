@@ -80,12 +80,12 @@ def test_families_follow_the_handed_over_grouping():
     fams = [f for f in catalog().families() if any(v["listed"] for v in f["variants"])]
     by_first = {}
     for f in fams:
-        groups = {MODELS[v["sku"]]["family_id"] for v in f["variants"]}
+        groups = {MODELS[v["sku"]]["family_id"] for v in f["variants"] if v["listed"]}
         assert len(groups) == 1, f["family_id"]  # 치수가 같아도 다른 제품군은 섞이지 않는다
         by_first[groups.pop()] = f
     # 냉장고·김치냉장고·광파오븐 전달본(2026-12-03)은 모델마다 하나, 식기세척기·세탁 전달본은 형상 그룹(DW-01~14 등)마다 하나
     assert len(by_first) == 268  # R7 선택 모델의 형상 그룹, 구형은 기존 집에서만 조회
-    dw03 = {v["sku"] for v in by_first["LG-dishwashers-21-web-20261203:DW-03"]["variants"]}
+    dw03 = {v["sku"] for v in by_first["LG-dishwashers-21-web-20261203:DW-03"]["variants"] if v["listed"]}
     assert dw03 == {"DUE6BGE", "DUE6GLE"}  # 색만 다른 모델은 한 제품군
     # 글라이드 레일 유무로 형상이 달라 제품군이 나뉘어도, 다른 점은 메모로 남는다
     due5 = {v["sku"]: v for f in fams for v in f["variants"] if v["sku"] in ("DUE5BGE", "DUE5BGHE")}

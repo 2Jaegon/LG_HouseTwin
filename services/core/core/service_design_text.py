@@ -10,7 +10,7 @@ import time
 from recommender import furniture_style as furniture_catalog
 from recommender.furniture_style import CATEGORY_KO as FURNITURE_CATEGORIES
 
-from . import ai_design_text
+from . import ai_design_text, hauni_scope
 from .accounts import Conflict
 
 LOG = logging.getLogger(__name__)
@@ -105,6 +105,8 @@ class DesignTextMixin:
         if not prompt:
             raise Invalid("원하는 것을 적어 주세요")
         project = self.get_project(pid)
+        if blocked := hauni_scope.check(prompt):
+            return blocked
         zone_id = draft.get("zone_id")
         if not zone_id:
             return _reply("needs_zone", None, "설계할 영역을 먼저 골라 주세요.", trace)

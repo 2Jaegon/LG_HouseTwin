@@ -10,7 +10,7 @@ import time
 from recommender.areas import kind_of
 from recommender.furniture_style import STYLE_KO
 
-from . import ai_main_hauni, hauni_main_scene as scene
+from . import ai_main_hauni, hauni_main_scene as scene, hauni_scope
 from .accounts import Conflict
 from .combos import parse_photo
 
@@ -123,6 +123,8 @@ class MainHauniMixin:
             raise Invalid("하우니에게 요청할 내용을 적거나 사진을 붙여 주세요")
         trace = secrets.token_hex(8)
         project = self.get_project(pid)
+        if blocked := hauni_scope.check(prompt):
+            return blocked
         version = project["version"]
         zones = {z["zone_id"]: {"zone_id": z["zone_id"], "purpose": z["purpose"],
                                 "name": z.get("name") or z["purpose"]} for z in self.list_zones(pid)}

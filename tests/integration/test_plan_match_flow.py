@@ -217,3 +217,34 @@ def test_homes_saved_before_the_mark_are_judged_from_what_was_read(tmp_path):
     assert h.svc.floorplan_place(h.pid)["dims_checked"] is False
     done = h.svc.set_floorplan_place(h.pid, 0.0, 0.5, 1.0, 1.0)["floorplan"]
     assert done["applied"]["size"] == "scan"
+
+
+def test_plan_compass_north_turns_into_the_scan_frame(tmp_path):
+    """스캔은 도면에서 90° 돌아 있다(도면 = R(90)·스캔 + t). 도면 방위표 30°는 스캔 좌표에서 300°다.
+    사람이 도면 위 자리를 다시 놓으면 그 자리로 다시 돌리고, 직접 돌린 나침반은 건드리지 않는다."""
+    class North(Home):
+        def __init__(self, tmp_path):
+            orig = plan_read
+            globals_reader = lambda data, content_type, name: orig().model_copy(update={"north_deg": 30.0, "north_checked": True})
+            self.svc = Service(storage=tmp_path / "store")
+            self.svc.plan_reader = globals_reader
+            sample = main.config.ROOT / "data" / "samples" / "synthetic_room.usdz"
+            self.pid = self.svc.create_project_from_usdz(sample.read_bytes(), "room.usdz")["project_id"]
+            self.scan = moved(living(), 90, (7.3, -2.1))
+            self.svc._save_room(self.pid, self.scan)
+            self.svc.set_floorplan(self.pid, PNG, "도면.png")
+            self.fp = self.svc.apply_floorplan(self.pid)["floorplan"]
+
+    h = North(tmp_path)
+    assert h.fp["place"]["found"]
+    site = h.svc.get_project(h.pid)["site"]
+    assert site["north_basis"] == "plan"
+    assert abs(((site["north_deg"] - (30 - h.fp["place"]["rot_deg"])) + 180) % 360 - 180) < 0.01
+    assert abs(((site["north_deg"] - 300) + 180) % 360 - 180) < 2
+    # 사람이 자리를 0°로 다시 놓으면 북쪽도 30°로
+    h.svc.set_floorplan_place(h.pid, 0.0, 1.0, 0.0, 0.0)
+    assert h.svc.get_project(h.pid)["site"]["north_deg"] == 30.0
+    # 직접 돌린 나침반이 이긴다
+    h.svc.set_site(h.pid, north_deg=200)
+    h.svc.set_floorplan_place(h.pid, auto=True)
+    assert h.svc.get_project(h.pid)["site"] == {**h.svc.get_project(h.pid)["site"], "north_deg": 200.0, "north_basis": "manual"}

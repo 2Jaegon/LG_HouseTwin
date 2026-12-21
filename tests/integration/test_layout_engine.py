@@ -3,7 +3,7 @@
 - 고른 조건(공사 범위·우선)이 결과에 반영된다.
 - 처음에 보이는 것은 최대 3개이고 역할 이름이 붙는다. 나머지는 지우지 않고 뒤에 둔다.
 - 설계에 넣지 않고 그 자리에 둔 냉장고도 동선의 작업 지점이다.
-- 식기세척기를 싱크 반대쪽에 둔 안, 김치냉장고를 다른 벽으로 나눈 안이 후보에 있다.
+- 식기세척기를 싱크 반대쪽에 둔 안, 냉장고 두 대를 다른 벽으로 나눈 안이 후보에 있다.
 - 안마다 계산값(사실)과 바뀌는 것 네 가지를 적고, 안이 없으면 함께 만족할 수 없는 조건을 알려 준다.
 """
 import importlib.util
@@ -17,7 +17,7 @@ from fastapi.testclient import TestClient
 _spec = importlib.util.spec_from_file_location("layout_eval", Path(__file__).parents[2] / "scripts" / "layout_eval.py")
 ev = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(ev)
-F, K, DW, COOK = ev.F, ev.K, ev.DW, ev.COOK
+F, DW, COOK = ev.F, ev.DW, ev.COOK
 
 
 @pytest.fixture(scope="module")
@@ -141,17 +141,17 @@ def test_dishwasher_is_tried_on_both_sides_of_the_sink(env):
 
 def test_second_tall_appliance_can_go_to_another_wall(env):
     c, _, plans_of = env
-    pid, r = plans_of("square", [F, K, DW, COOK])
+    pid, r = plans_of("square", [F, F, DW, COOK])
     split = [x for x in r["candidates"] if x["spec"].get("storage_split")]
     assert split, r.get("note")
     x = split[0]
     talls = {w["wall_id"]: [m["sku"] for m in w["modules"] if m["role"] == "tall" and m.get("sku")] for w in x["walls"]}
-    assert sorted(s for v in talls.values() for s in v) == sorted([F, K]) and sum(bool(v) for v in talls.values()) == 2
+    assert sorted(s for v in talls.values() for s in v) == [F, F] and sum(bool(v) for v in talls.values()) == 2
     assert "보관 구역 분리" in x["layout_ko"]
     ap = c.post(f"/api/projects/{pid}/assembly/candidates/preview", json={"spec": x["spec"], "apps": x["apps"]})
     assert ap.status_code == 200, ap.text
     placed = [p["sku"] for p in ap.json()["scene_state"]["placements"] if not p.get("cab") and p.get("sku")]
-    assert sorted(placed) == sorted([F, K, DW, COOK])
+    assert sorted(placed) == sorted([F, F, DW, COOK])
 
 
 def test_no_plan_names_the_conditions_that_clash(env):

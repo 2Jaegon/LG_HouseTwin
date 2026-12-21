@@ -24,3 +24,12 @@ export function ceilingGeometry(THREE, outer, holes = []) {
   geometry.rotateX(-Math.PI/2);
   return geometry;
 }
+
+// 집 천장 높이는 벽 고치기 > 천장 한 곳에서만 고친다 (지예 12-22). 조명·커튼·맞춤장 판은 이 한 줄과 바꾸러 가는 단추만
+const CEIL_SRC = { measured: "실측", reported: "직접 입력", scan: "스캔", mixed: "스캔·실측" };
+export const CEIL_TIP = "천장 높이는 벽 고치기 > 천장에서 바꿔요. 조명·커튼·맞춤장 천장 마감이 모두 이 값을 써요";
+/** GET /ceiling 의 base → "천장 2,600 mm · 스캔 (확인 전)" */
+export function ceilingLine(base) {
+  if (!(base?.mm > 0)) return "천장 높이 모름";
+  return `천장 ${Math.round(base.mm).toLocaleString("ko-KR")} mm · ${CEIL_SRC[base.src] || "스캔"}${base.confirmed ? "" : " (확인 전)"}`;
+}

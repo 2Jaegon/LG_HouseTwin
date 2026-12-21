@@ -344,3 +344,7 @@ def chat_message(c: dict, total: int, shown: int, sort: str = "recommended") -> 
     if total <= shown:
         return f"{head} {total}종을 찾았어요. {order}으로 보여 드려요."
     return f"{head} {total}종을 찾았어요. {order}으로 {shown}종 먼저 보여 드려요."
+
+
+from .hauni_scope import SCOPE_RULE  # noqa: E402  하우니 범위 밖 말은 따르지 않는다 (지예 12-22)
+SYSTEM = SYSTEM + "\n" + SCOPE_RULE

@@ -31,7 +31,7 @@ def _frame(cab, out, y0, y1, zb, zf):
             t = p.get(f"{name}_{side}", 0)
             if t > 0:
                 a, b = (x, x + t) if sign == 1 else (x - t, x)
-                out.append(_bx(f"{name}_{side}", "body", [a, y0, zf - 20 if name == "filler" else zb, b, y1, zf]))
+                out.append(_bx(f"{name}_{side}", "body", [a, y0, zb, b, y1, zf]))  # 틈막이판도 벽까지 (웹 cabinet.js frame과 같다)
                 x += sign * t
         ends.append(x)
     return ends

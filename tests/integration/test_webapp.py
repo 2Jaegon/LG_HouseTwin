@@ -63,7 +63,8 @@ def test_remodel_has_undo_and_install_check():
     assert 'id="undo"' in remodel and "e.ctrlKey || e.metaKey" in remodel and "undo()" in remodel
     # 설치 전 확인: 기사 화면은 전체 목록, 고객 화면은 안 되는 제품만 이유·고칠 방법과 함께 (누르면 그 제품으로)
     assert "export async function installCheck" in pages and "/install-check" in pages
-    assert 'id="icBox"' in pages and 'id="chkBox"' in remodel and "focusPlacement" in remodel
+    tech = (WEB / "js" / "techpages.js").read_text(encoding="utf-8")  # 기사 화면은 탭으로 나눠 techpages.js
+    assert 'id="icBox"' in tech and 'id="chkBox"' in remodel and "focusPlacement" in remodel
 
 
 def test_remodel_has_install_request_and_before_view():

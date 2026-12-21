@@ -92,3 +92,31 @@ def test_people_and_budget_forms():
 def test_same_sentence_same_reading():
     t = "유럽풍으로 주방이랑 거실 꾸며줘, 700만 원"
     assert read_request(t) == read_request(t)
+
+
+# ---- 포인터로 고른 벽·영역 + '주방 꾸며 줘' (지예 12-22) ----
+import pytest  # noqa: E402
+from core.hauni_intent import read_space  # noqa: E402
+
+
+@pytest.mark.parametrize("text,clear,fill", [
+    ("해당 벽을 포함해서 주방 꾸미고 싶어. 현재 배치되어 있는 오브젝트는 제거하고 모두 너의 추천대로 배치해줘", True, True),
+    ("이 벽으로 주방 꾸며 줘", False, False),
+    ("여기에 주방 만들어 줘. 있는 가구는 다 치우고", True, False),
+    ("주방 새로 설계해 줘, 알아서 해", False, True),
+    ("이 벽 포함해서 부엌 리모델링 해 줘 가전까지 다 넣어서", False, True),
+])
+def test_read_space_kitchen(text, clear, fill):
+    got = read_space(text)
+    assert got is not None and got["space"] == "kitchen"
+    assert (got["clear"], got["fill"]) == (clear, fill)
+
+
+@pytest.mark.parametrize("text", ["이 벽에 맞춤장 설계해 줘", "이거 지워 줘", "벽지 바꿔 줘", "주방 벽 쪽으로 30cm 옮겨 줘",
+                                  "냉장고 넣어 줘"])
+def test_read_space_ignores_other_asks(text):
+    assert read_space(text) is None
+
+
+def test_read_space_keeps_style_words():
+    assert read_space("화이트 톤으로 주방 꾸며 줘")["style_words"] == ["화이트"]

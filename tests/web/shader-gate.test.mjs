@@ -33,3 +33,9 @@ test("compileAsync가 없는 three에서는 바로 그린다", async () => {
   await gate.prepare({}, {}, {});
   assert.equal(gate.busy, false);
 });
+
+test("방 모델만 준비하고 빛·그림자는 장면 기준 (놓은 제품은 다시 그리며 바로 지워져 준비 중에 오류가 났다)", async () => {
+  const gate = shaderGate(), seen = [];
+  await gate.prepare({ compileAsync: (s, c, t) => { seen.push([s, c, t]); return Promise.resolve(); } }, "model", "cam", "scene");
+  assert.deepEqual(seen, [["model", "cam", "scene"]]);
+});

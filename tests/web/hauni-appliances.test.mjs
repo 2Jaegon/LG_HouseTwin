@@ -40,7 +40,7 @@ test('같은 요청과 중복 추천 행은 선택 가전·추천 목록을 중�
 test('이전 영역의 늦은 결과는 새 영역이나 기존 선택을 덮지 않는다',async()=>{
  const f=fresh();let done;const pending=loadRecommendations(f,()=>new Promise(r=>{done=r;}),'p');selectDesignZone(f,living);done({recommendations:[{sku:'D'}]});await pending;assert.equal(f.zone.zone_id,'l');assert.deepEqual(f.recommendations,[]);assert.deepEqual(f.skus,[]);
 });
-function actual(file,name,env){const s=fs.readFileSync(new URL(`../../apps/web/js/${file}.js`,import.meta.url),'utf8'),a=s.indexOf(`\n  const ${name} =`)+1,b=s.indexOf('\n  };',a);assert.ok(a>0&&b>a,`${name} entry point`);return vm.runInNewContext(`(()=>{${s.slice(a,b+5)};return ${name};})()`,{waitingPhoto:null,photoEpoch:0,aimAt:{},cabSession:null,...env});}
+function actual(file,name,env){const s=fs.readFileSync(new URL(`../../apps/web/js/${file}.js`,import.meta.url),'utf8'),a=s.indexOf(`\n  const ${name} =`)+1,b=s.indexOf('\n  };',a);assert.ok(a>0&&b>a,`${name} entry point`);return vm.runInNewContext(`(()=>{${s.slice(a,b+5)};return ${name};})()`,{waitingPhoto:null,photoEpoch:0,aimAt:{},cabSession:null,scopeOf:()=>null,isOutOfScope:()=>false,showScope(){},...env});}
 function actualOpen(env){env.revealPane??=()=>{};env.focusAppliances=actual('wallrun','focusAppliances',env);return actual('wallrun','openAppliances',env);}
 
 test('whole-kitchen chat preview does not show a second unrelated question while the appliance check runs',async()=>{
@@ -100,17 +100,25 @@ test('assist 요청 실패는 현재 선택을 보존하고 같은 영역에서�
 test('typed area design carries the previous turn and existing choices while photo and survey requests use the legacy body', async () => {
  const flow = fresh();
  const requests = [];
+ const kitchenStyles = [];
+ let designTextEnabled = true;
  const wait = { innerHTML: '', dataset: {}, querySelector: () => ({}) };
  const editor = {
   hauni: () => true, draftRev: () => flow.draftRev, regionToken: () => flow.zone.zone_id,
   designSummary: () => draft.designSummary(flow), photoContext: () => 'photo-context',
   designTextExisting: () => [{ id: 'old', mode: 'keep' }],
+  kitchenStyleActive: () => true,
+  requestKitchenStyle: async (prompt, image) => {
+   kitchenStyles.push({ prompt, image });
+   return { status: 'ready', label: '기존 주방 마감' };
+  },
  };
  const env = {
   pid: 'p', project: { version: 1 }, studio: { isConnected: true }, botForm: { dataset: {} },
   bot: { classList: { add() {}, remove() {} } }, say: () => wait, esc: String, DOTS: '…',
-  runEd: editor, syncHauniPrompt() {}, kit: { active: () => false }, botLog: {},
+  runEd: editor, syncHauniPrompt() {}, kit: { active: () => false }, botLog: {}, botPhoto: null,
   designTextTurn: { token: 'previous-receipt', current: () => true },
+  scopeOf: () => ({ ok: true, design_text_enabled: designTextEnabled }),
   post: async (_url, body) => {
    requests.push(body);
    return body.design_text ? { type: 'design_text', status: 'retry', message: '다시 시도해 주세요.' }
@@ -122,11 +130,15 @@ test('typed area design carries the previous turn and existing choices while pho
  assert.equal(requests.at(-1).design_text.previous_turn, 'previous-receipt');
  assert.equal(requests.at(-1).design_text.existing[0].mode, 'keep');
  assert.match(wait.innerHTML, /data-hd-retry/);
+ assert.deepEqual(kitchenStyles, []);
  await ask('기존 가전 유지');
- assert.equal(requests.at(-1).design_text, undefined);
+ assert.deepEqual(kitchenStyles.at(-1), { prompt: '기존 가전 유지', image: null });
  await ask('사진처럼 꾸며줘', 'data:image/png;base64,fixture', {}, null, editor);
- assert.equal(requests.at(-1).design_text, undefined);
- assert.equal(requests.at(-1).image, 'data:image/png;base64,fixture');
+ assert.deepEqual(kitchenStyles.at(-1), { prompt: '사진처럼 꾸며줘', image: 'data:image/png;base64,fixture' });
+ designTextEnabled = false;
+ await ask('화이트 우드로 바꿔줘', null, {}, null, editor);
+ assert.deepEqual(kitchenStyles.at(-1), { prompt: '화이트 우드로 바꿔줘', image: null });
+ assert.equal(requests.length, 1);
  assert.equal(flow.existing.old.mode, 'keep');
 });
 test('상세는 알려진 설치 치수만 표시하고 미확인 조건을 적합으로 바꾸지 않는다',()=>{

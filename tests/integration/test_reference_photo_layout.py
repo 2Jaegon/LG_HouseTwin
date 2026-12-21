@@ -112,9 +112,7 @@ def test_generated_island_keeps_separate_photo_pin_colors(kitchen):
 def test_photo_plan_builds_and_keeps_cabinets_for_built_in_products(kitchen):
     client, service, pid = kitchen
     zid = zone(client, pid, [[0, 0], [6, 0], [6, 4.5], [0, 4.5]])
-    oven, purifier = "DEMO-OV-01", "WU923ACB"
-    skus = [oven, purifier, DW, COOK]
-    result = request(client, pid, scope="kitchen", zone_id=zid, skus=skus, reuse_ids=[],
+    result = request(client, pid, scope="kitchen", zone_id=zid, skus=SKUS, reuse_ids=[],
                      dining_mode="none", photo_mode="layout", island_shapes=[], island_functions=[],
                      reference_analysis=_reference(primary="straight").model_dump(mode="json"))
     assert result["candidates"], result.get("note")
@@ -127,12 +125,24 @@ def test_photo_plan_builds_and_keeps_cabinets_for_built_in_products(kitchen):
         assert state, response.text
         placements = state["placements"]
         by_id = {p["placement_id"]: p for p in placements}
-        picked = {p["sku"]: p for p in placements if p["sku"] in skus}
-        assert set(picked) == set(skus)
-        assert by_id[picked[oven]["in_cab"]]["cab"]["kind"] == "oven_tall"
-        assert by_id[picked[purifier]["installation_surface"]["id"]]["cab"]["kind"] == "sink"
+        picked = {p["sku"]: p for p in placements if p["sku"] in SKUS}
+        assert set(picked) == set(SKUS)
+        assert by_id[picked[FRIDGE]["in_cab"]]["cab"]["kind"] == "fridge"
         assert by_id[picked[DW]["in_cab"]]["cab"]["kind"] == "dishwasher"
         assert by_id[picked[COOK]["in_cab"]]["cab"]["kind"] == "cooktop_base"
+
+
+def test_photo_plan_cannot_approve_built_in_oven_without_motion_evidence(kitchen):
+    client, service, pid = kitchen
+    zid = zone(client, pid, [[0, 0], [6, 0], [6, 4.5], [0, 4.5]])
+    oven = "DEMO-OV-01"
+    skus = [oven, DW, COOK]
+    result = request(client, pid, scope="kitchen", zone_id=zid, skus=skus, reuse_ids=[],
+                     dining_mode="none", photo_mode="layout", island_shapes=[], island_functions=[],
+                     reference_analysis=_reference(primary="straight").model_dump(mode="json"))
+    assert not result["candidates"]
+    assert Counter(sku for _, sku in service._app_skus(result["apps"])) == Counter(skus)
+    assert oven in result["note"] and "이동을 확인할 자료가 없어요" in result["note"]
 
 
 def test_photo_shrinks_overlong_island_and_keeps_all_selected_appliances(kitchen):

@@ -23,6 +23,7 @@ from .ai_products import CATEGORY_KO, categories_named, categories_requested, ru
 from .combos import (PLAN_KO, PURPOSE_CATS, PURPOSE_KO, Idea, ask_ideas, detect_purpose, label_of, parse_photo, room_brief,
                      rule_ideas, slot_sku)
 from .decor import decor_product, is_decor
+from .hauni_scope import check as scope_check
 from .objhash import tokens
 from .models import Product, StyleTags
 
@@ -395,6 +396,9 @@ class ComboMixin:
         from .service import Invalid
 
         prompt = (prompt or "").strip()
+        self.get_project(pid)
+        if (blocked := scope_check(prompt)) is not None:  # 서버·키·다른 고객 정보·집과 상관없는 말 (core/hauni_scope.py)
+            return blocked
         photo = None
         if image:
             try:

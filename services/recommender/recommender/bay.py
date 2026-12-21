@@ -30,8 +30,16 @@ def is_bay_rule(rule: dict | None) -> bool:
 
 
 def propose_inner(rule: dict) -> dict:
-    """새 장 설계에서 제안하는 안쪽 치수 (규칙의 propose)."""
-    return {a: rule["inner"][a]["propose"] for a in "whd"}
+    """새 장 설계에서 제안하는 안쪽 치수: 규칙의 propose. 그 값이 적합 구간이 아니면(조건부: 도면·본체 기준이 다름) 그보다 큰
+    첫 적합 값으로 올린다. 새로 짜는 장이 처음부터 '더 띄워야 해요'가 뜨지 않게 (지예 12-22, G646GBB341 919 → 925)."""
+    out = {}
+    for a in "whd":
+        ax = rule["inner"][a]
+        p, b = ax["propose"], _band(ax["bands"], ax["propose"])
+        if b is not None and b["verdict"] != "fit":
+            p = min((x["from"] for x in ax["bands"] if x["verdict"] == "fit" and x.get("from", 0) > p), default=p)
+        out[a] = p
+    return out
 
 
 def _v(x):
@@ -243,6 +251,17 @@ def _front_items(rule: dict, cfg: dict, g: dict, ctx: dict, d_item: dict) -> lis
                            else "상판이 있는 하부장과 키큰 가전장은 앞면 줄이 원래 달라요. 하부장 깊이를 바꿀지 정해 주세요" if cross
                            else "'앞면 맞추기'를 누르면 옆 장 깊이를 맞춰 미리 보여 줘요", recheck="앞면을 맞추면 문 열림을 다시 봐요"))
     return out
+
+
+def fridge_wall_filler(rule: dict, cfg: dict) -> dict[str, int]:
+    """Minimum filler outside a centred appliance bay when its hinge faces a wall."""
+    door = rule["product"].get("door")
+    if not door:
+        return {}
+    gap = geometry(rule, cfg)["gap_mm"]
+    need = door["side_clear_mm"]
+    return {side: max(0, math.ceil(need - gap[side] - _side(cfg["parts"], side)))
+            for side in {leaf["hinge"] for leaf in door["leaves"]}}
 
 
 def _fridge_doors(rule: dict, cfg: dict, g: dict, ctx: dict) -> list[dict]:

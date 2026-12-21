@@ -33,10 +33,12 @@ def motion_applicable(product, row=None):
 
 @lru_cache(maxsize=256)
 def _digest(path):
+    """리그 JSON은 줄 끝을 LF로 맞춰 잰다. 윈도우 PC는 CRLF로, 운영 서버는 LF로 받아서 해시가 갈렸다. glb는 그대로"""
     try:
-        return hashlib.sha256(path.read_bytes()).hexdigest()
+        raw = path.read_bytes()
     except OSError:
         return None
+    return hashlib.sha256(raw.replace(b"\r\n", b"\n") if path.suffix == ".json" else raw).hexdigest()
 
 
 def _verified_row(sku, row, index):
