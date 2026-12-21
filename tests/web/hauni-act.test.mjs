@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 globalThis.document ??= { getElementById: () => null, querySelector: () => null, addEventListener: () => {} };
 globalThis.window ??= {};
-const { recommended, questionHtml, runSteps, agentFlow } = await import('../../apps/web/js/hauniact.js');
+const { recommended, questionHtml, runSteps, agentFlow, cursorRun } = await import('../../apps/web/js/hauniact.js');
 
 const q = { key: 'sku', question: '어떤 모델로 할까요?', choices: [
   { id: 'A', label: '디오스 식기세척기', sub: '폭 600 mm', recommended: false },
@@ -231,5 +231,27 @@ test('커서가 끝나면 대화창은 시작할 때 그대로: 계산 중에 X�
       assert.equal(opens[0], false, '커서가 움직이는 동안은 닫는다');
       assert.equal(on.size, 0, '건너뛰기 손잡이가 남지 않는다');
     }
+  } finally { globalThis.addEventListener = addE; globalThis.removeEventListener = removeE; }
+});
+
+test('커서 여러 개: 이름표가 따로, 근거는 둘째 줄, 화면을 누르면 모두 건너뛴다, 대화창을 열어 둔 채로도 (12-22 지예)', async () => {
+  const addE = globalThis.addEventListener, removeE = globalThis.removeEventListener;
+  try {
+    cabEnv();
+    const on = new Map();
+    globalThis.addEventListener = (t, f) => on.set(t, f);
+    globalThis.removeEventListener = (t) => on.delete(t);
+    const opens = [];
+    let got = null;
+    await cursorRun({ openBot: (o) => opens.push(o), botOpen: () => true }, async (cs) => {
+      got = cs;
+      cs[0].say('싱크 하부장 2/6', '인덕션 1.4 m (작업 삼각형 한 변 1.2~2.7 m)');
+      on.get('pointerdown')({ type: 'pointerdown', stopPropagation() {}, preventDefault() {} });
+    }, { names: ['하부장', '상부장'], keepBot: true });
+    assert.deepEqual(got.map((c) => c.name), ['하부장', '상부장']);
+    assert.ok(got.every((c) => c.skipped));
+    assert.equal(got[0].why, '인덕션 1.4 m (작업 삼각형 한 변 1.2~2.7 m)');
+    assert.ok(!opens.includes(false), '대화창을 닫지 않는다');
+    assert.equal(on.size, 0);
   } finally { globalThis.addEventListener = addE; globalThis.removeEventListener = removeE; }
 });

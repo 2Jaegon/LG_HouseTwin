@@ -14,7 +14,9 @@ import copy
 import math
 
 from recommender import style_ref
+from recommender.assembly import rule
 from recommender.cabinet import KINDS
+from recommender.layout_score import triangle
 from recommender.styles import STYLES, interpret, pick_reference
 
 from .hauni_intent import read_space
@@ -37,6 +39,133 @@ def _face(x: dict) -> list[float]:
     """커서가 누를 자리: 장 앞면 가운데 (3 cm 안쪽). 몸 가운데는 위에서 보면 상판·옆 장에 가린다. 앞 = (cos yaw, sin yaw)"""
     a, d = x.get("yaw_rad") or 0.0, x["size_m"][2] / 2 - 0.03
     return [round(x["center_xz"][0] + math.cos(a) * d, 4), round(x["center_xz"][1] + math.sin(a) * d, 4)]
+
+def _mm(v: float) -> str:
+    return f"{round(v):,} mm"
+
+
+def _m(v_mm: float) -> str:
+    return f"{v_mm / 1000:.1f} m"
+
+
+def _stand(x: dict) -> tuple[float, float]:
+    """작업 삼각형 꼭짓점: 장 앞 450 mm에 선 자리 (설계안 동선 검토 service_plans의 작업 자리와 같게)"""
+    a, d = x.get("yaw_rad") or 0.0, x["size_m"][2] / 2 + 0.45
+    return x["center_xz"][0] + math.cos(a) * d, x["center_xz"][1] + math.sin(a) * d
+
+
+def _along(room, x: dict) -> tuple[str | None, float, float]:
+    """장이 붙은 벽과 그 벽 시작점에서 잰 장의 좌우 끝 (m)"""
+    wid = ((x.get("cab") or {}).get("run") or {}).get("wall_ids", [None])[0]
+    w = next((q for q in room.walls if q.wall_id == wid), None)
+    if w is None:
+        return None, 0.0, 0.0
+    dx, dz = w.end[0] - w.start[0], w.end[1] - w.start[1]
+    n = math.hypot(dx, dz) or 1.0
+    t = ((x["center_xz"][0] - w.start[0]) * dx + (x["center_xz"][1] - w.start[1]) * dz) / n
+    return wid, t - x["size_m"][0] / 2, t + x["size_m"][0] / 2
+
+
+def _covered_windows(room, x: dict) -> list:
+    """이 장이 앞을 가리는 창 (벽을 따라 겹치고 높이도 겹치는 것)"""
+    wid, a, b = _along(room, x)
+    y0 = x.get("base_m") or 0.0
+    y1 = y0 + x["size_m"][1]
+    return [o for o in room.openings if o.type == "window" and o.wall_id == wid
+            and min(b, o.offset_m + o.width_m) - max(a, o.offset_m) > 0.01
+            and min(y1, (o.sill_m or 0) + (o.height_m or 0)) - max(y0, o.sill_m or 0) > 0.01]
+
+
+def _seg_dist(p, a, b) -> float:
+    dx, dz = b[0] - a[0], b[1] - a[1]
+    t = max(0.0, min(1.0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dz) / ((dx * dx + dz * dz) or 1.0)))
+    return math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dz)
+
+
+def space_reasons(room, placements: list[dict], runs: list[dict], tri: dict | None = None) -> tuple[dict[str, str], list[dict]]:
+    """장마다 놓은 근거 한 줄과 주방 전체 근거 (모두 코드가 잰 숫자. 기준값은 data/rules/builtin_layout.json).
+    tri: 설계안을 고른 점수의 작업 삼각형 {legs_mm}. 없으면(예전에 저장해 둔 안) 같은 계산(layout_score.triangle)으로 잰다"""
+    cabs = [x for x in placements if x.get("cab")]
+    kind = lambda x: x["cab"].get("kind")
+    first = lambda k: next((x for x in cabs if kind(x) == k), None)
+    fridge, sink, cook = first("fridge"), first("sink"), first("cooktop_base")
+    row_of = {row["id"]: (r["run_id"], i, len(t)) for r in runs for tier, t in (r.get("rows") or {}).items() if tier == "base"
+              for i, row in enumerate(t)}
+    lo, hi, tot = rule("triangle_leg_min"), rule("triangle_leg_max"), rule("triangle_total_max")
+    leg_txt = f"작업 삼각형 한 변 {lo / 1000:g}~{hi / 1000:g} m"
+    basis, why = [], {}
+    if fridge and sink and cook and not tri:
+        tri = triangle({"fridge": [v * 1000 for v in _stand(fridge)], "sink": [v * 1000 for v in _stand(sink)], "cooktop": [v * 1000 for v in _stand(cook)]})
+    leg = dict(zip(("fridge_sink", "sink_cook", "cook_fridge"), tri["legs_mm"])) if tri else {}
+    if leg:
+        names = (("냉장고", "싱크", "fridge_sink"), ("싱크", "인덕션", "sink_cook"), ("인덕션", "냉장고", "cook_fridge"))
+        basis.append({"id": "triangle", "label": f"작업 삼각형 (한 변 {lo / 1000:g}~{hi / 1000:g} m, 합 {tot / 1000:g} m 이하)",
+                      "value": " · ".join(f"{a}–{b} {_m(leg[k])}" for a, b, k in names),
+                      "ok": all(lo <= d <= hi for d in leg.values()) and sum(leg.values()) <= tot, "kind": "권장"})
+    prep = None
+    if sink and cook and row_of.get(sink["placement_id"], (0,))[0] == row_of.get(cook["placement_id"], (1,))[0]:
+        gap = math.hypot(sink["center_xz"][0] - cook["center_xz"][0], sink["center_xz"][1] - cook["center_xz"][1]) \
+            - (sink["size_m"][0] + cook["size_m"][0]) / 2
+        prep = gap * 1000
+        basis.append({"id": "prep", "label": f"싱크와 인덕션 사이 손질 작업대 ({_mm(rule('prep_min_w'))} 이상)",
+                      "value": _mm(prep), "ok": prep >= rule("prep_min_w") - 1, "kind": "권장"})
+    at_end = None
+    if fridge and fridge["placement_id"] in row_of:
+        _, i, n = row_of[fridge["placement_id"]]
+        at_end = i in (0, n - 1)
+        basis.append({"id": "tall_end", "label": "키큰 가전장은 줄 끝 (작업대가 끊기지 않게)", "value": "끝" if at_end else "가운데",
+                      "ok": at_end, "kind": "권장"})
+    uppers = [x for x in cabs if (x["cab"].get("run") or {}).get("tier") == "wall"]
+    if uppers:
+        bad = [x for x in uppers if _covered_windows(room, x)]
+        wins = {o.opening_id for o in room.openings if o.type == "window"
+                and o.wall_id in {(x["cab"].get("run") or {}).get("wall_ids", [None])[0] for x in uppers}}
+        basis.append({"id": "upper_window", "label": "창을 가리는 상부장 없음",
+                      "value": f"창 {len(wins)}곳 앞 비움" if wins and not bad else "가리는 장 없음" if not bad else f"{len(bad)}개가 창을 가림",
+                      "ok": not bad, "kind": "제약"})
+    side_walls = [(w.start, w.end) for w in room.walls]
+    for x in cabs:
+        k, o = kind(x), x["cab"].get("outer_mm") or {}
+        w, h = o.get("w") or x["size_m"][0] * 1000, o.get("h") or x["size_m"][1] * 1000
+        if k == "sink":
+            near = [f"{b} {_m(leg[key])}" for b, key in (("인덕션", "sink_cook"), ("냉장고", "fridge_sink")) if key in leg]
+            t = ("창 앞 · " if any(o2.type == "window" and o2.wall_id == _along(room, x)[0] and
+                                   min(_along(room, x)[2], o2.offset_m + o2.width_m) - max(_along(room, x)[1], o2.offset_m) > 0.05
+                                   for o2 in room.openings) else "")
+            why[x["placement_id"]] = t + (f"{' · '.join(near)} ({leg_txt})" if near else f"싱크 {_mm(w)}")
+        elif k == "cooktop_base":
+            why[x["placement_id"]] = (f"싱크와 사이 작업대 {_mm(prep)} (손질 작업대 {rule('prep_min_w'):,.0f} 이상)" if prep is not None
+                                      else f"싱크 {_m(leg['sink_cook'])} ({leg_txt})" if leg else f"인덕션 칸 {_mm(w)}")
+        elif k == "fridge":
+            why[x["placement_id"]] = ("키큰 가전장은 줄 끝 · " if at_end else "") + f"칸 폭 {_mm(w)}"
+        elif k == "filler":
+            mine = _along(room, x)[0]
+            wall_side = any(_seg_dist(x["center_xz"], a, b) <= x["size_m"][0] / 2 + 0.12
+                            for (a, b), wq in zip(side_walls, room.walls) if wq.wall_id != mine)
+            why[x["placement_id"]] = (f"옆 벽과 {_mm(w)} 틈막이판 (문·손잡이가 벽에 닿지 않게)" if wall_side
+                                      else f"{_mm(w)} 틈막이판 (옆 장과 맞닿는 틈)")
+        elif k == "hood_cab":
+            below = cook and math.hypot(cook["center_xz"][0] - x["center_xz"][0], cook["center_xz"][1] - x["center_xz"][1]) < 0.15
+            why[x["placement_id"]] = ("인덕션 바로 위 · " if below else "") + f"밑면 {_mm((x.get('base_m') or 0) * 1000)}"
+        elif k == "wall":
+            why[x["placement_id"]] = f"밑면 {_mm((x.get('base_m') or 0) * 1000)} · 높이 {_mm(h)}"
+        elif k == "tall":
+            nxt = fridge and fridge["placement_id"] in row_of and x["placement_id"] in row_of \
+                and row_of[x["placement_id"]][0] == row_of[fridge["placement_id"]][0] \
+                and abs(row_of[x["placement_id"]][1] - row_of[fridge["placement_id"]][1]) == 1
+            why[x["placement_id"]] = ("냉장고 옆 키큰 수납 (냉장고와 붙임) · " if nxt else "") + f"폭 {_mm(w)}"
+        elif k == "base":
+            why[x["placement_id"]] = f"수납 {_mm(w)} ({rule('storage_min_w'):,.0f}~{rule('storage_max_w'):,.0f} mm 안)"
+        else:
+            why[x["placement_id"]] = f"폭 {_mm(w)}"
+    return why, basis
+
+
+def _aim_y(x: dict) -> float:
+    """커서가 누를 높이: 몸 가운데. 바닥부터 열린 가전 칸(냉장고장·가전 키큰장)은 비어 있으면 가운데를 누르면 칸 너머 벽이 눌려서 위 수납장 가운데"""
+    up = ((x.get("cab") or {}).get("parts") or {}).get("upper_h") if x.get("cab", {}).get("kind") in ("fridge", "appliance_tall") else 0
+    return (x.get("base_m") or 0) + (x["size_m"][1] - up / 2000 if up else x["size_m"][1] / 2)
+
 
 class SpaceMixin:
     # ---- 하우니 한 마디 → 공간 꾸미기 카드 ----
@@ -92,16 +221,28 @@ class SpaceMixin:
             prod = None if str(x.get("sku", "")).startswith("decor:") else self.catalog.get(x["sku"])
             return zone is None and prod is not None and prod.category in KITCHEN_CATS
 
-        pick = {x["placement_id"] for x in ss["placements"]
-                if x.get("sku") not in keep and not x.get("in_cab") and not x.get("host_of") and x["placement_id"] not in locked
-                and (inside(_box(x["center_xz"][0], x["center_xz"][1], x["size_m"][0], x["size_m"][2], x["yaw_rad"])) or kitchen_app(x))}
+        here = "새 주방 영역 안" if zone else "새 주방 자리 앞"
+        why = {}
+        for x in ss["placements"]:
+            if x.get("sku") in keep or x.get("in_cab") or x.get("host_of") or x["placement_id"] in locked:
+                continue
+            if inside(_box(x["center_xz"][0], x["center_xz"][1], x["size_m"][0], x["size_m"][2], x["yaw_rad"])):
+                why[x["placement_id"]] = here
+            elif kitchen_app(x):
+                why[x["placement_id"]] = "새 주방에 같은 가전이 둘이 되지 않게"
+        pick = set(why)
         for r in self._runs(p):  # 세트는 통째로 (반쯤 남은 세트가 되지 않게)
             ids = {row["id"] for t in r.get("rows", {}).values() for row in t}
             if ids & pick and not ids & locked:
+                why.update({i: "붙여 둔 세트째" for i in ids - pick})
                 pick |= ids
-        pick |= {x["placement_id"] for x in ss["placements"] if x.get("in_cab") in pick or x.get("host_of") in pick}
+        for x in ss["placements"]:
+            if x.get("in_cab") in pick or x.get("host_of") in pick:
+                pick.add(x["placement_id"])
+                why[x["placement_id"]] = "장과 같이"
         out = [{"kind": "placement", "id": x["placement_id"], "label": self._thing_label(x), "xz": list(x["center_xz"]),
-                "y": round(x["size_m"][1] / 2 + (x.get("base_m") or 0), 3), "inside": bool(x.get("in_cab") or x.get("host_of"))}
+                "y": round(x["size_m"][1] / 2 + (x.get("base_m") or 0), 3), "inside": bool(x.get("in_cab") or x.get("host_of")),
+                "why": why[x["placement_id"]]}
                for x in ss["placements"] if x["placement_id"] in pick]
         hidden = set(self._blocked_off(p))
         for o in room.objects:
@@ -109,7 +250,7 @@ class SpaceMixin:
                 continue
             if inside(self._obj_box(o)):
                 out.append({"kind": "object", "id": o.object_id, "label": OBJECT_KO.get(o.category, "기존 가구"),
-                            "xz": [o.position[0], o.position[2]], "y": round(o.bbox_m.h / 2, 3), "inside": False})
+                            "xz": [o.position[0], o.position[2]], "y": round(o.bbox_m.h / 2, 3), "inside": False, "why": here})
         return out
 
     def _space_cleared(self, p: dict, items: list[dict]) -> dict:
@@ -169,6 +310,7 @@ class SpaceMixin:
         bays = self._space_bays(p, {a["category"]: a["sku"] for a in k.get("apps") or []})
         ss = p["scene_state"]
         mods = [x for x in ss["placements"] if x.get("cab")]
+        why, basis = space_reasons(room, ss["placements"], self._runs(p), k.get("triangle"))
         fin = plan.get("finishes") or {}
         summary = [{"k": "배치", "v": f"{k['layout_ko']} · {', '.join(self._space_wall_name(room, w) for w in k['walls'])}"},
                    {"k": "스타일", "v": STYLES[plan["style"]]["label"]},
@@ -178,8 +320,12 @@ class SpaceMixin:
                 "layout_ko": k["layout_ko"], "walls": k["walls"], "summary": summary, "bays": bays,
                 "modules": [{"id": x["placement_id"], "label": self._thing_label(x), "xz": _face(x),
                              "front": [round(math.cos(x.get("yaw_rad") or 0.0), 4), round(math.sin(x.get("yaw_rad") or 0.0), 4)],
-                             "y": round(x["size_m"][1] / 2 + (x.get("base_m") or 0), 3)}
+                             "y": round(_aim_y(x), 3),
+                             "lane": "upper" if (x["cab"].get("run") or {}).get("tier") == "wall" else "base",
+                             "why": why.get(x["placement_id"], ""),
+                             "key": x["cab"].get("kind") not in ("base", "wall")}  # 설계 규칙으로 자리를 정한 장 (커서가 따로 세운다)
                             for x in sorted(mods, key=lambda x: ((x.get("base_m") or 0) > 0.5, x["placement_id"]))],
+                "basis": basis,
                 "notes": [k["bent"]] if k.get("bent") else [],  # 설계안이 뺀 팬트리 같은 건 여기서 안 물은 것이라 카드에 안 띄운다
                 "scene_state": ss, "version": p["version"]}
 

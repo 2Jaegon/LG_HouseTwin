@@ -1,10 +1,12 @@
 // 하우니로 공간 꾸미기 (12-22 지예): 포인터로 고른 벽에 "주방 꾸며 줘" → 스타일 하나 고르기 → 서버가 치우고 장·마감을 깐다
-// (core/service_space.py) → 커서가 치운 것을 하나씩 빼고 장을 하나씩 세워 보여 준다 → 빈 가전 칸마다 넣을 가전을 이 카드에서 고른다.
+// (core/service_space.py) → 커서 둘이 치운 것을 빼고 하부장·상부장을 동시에 세워 보여 준다 (이름표에 서버가 잰 근거 한 줄)
+// → 빈 가전 칸마다 넣을 가전을 이 카드에서 고른다 ('추천대로'면 커서가 추천 칩을 직접 누른다).
 // 계산·판정·저장은 서버가 한다. 여기는 카드와 보여 주기만 (되돌리기 한 번이면 꾸미기 전으로).
 import { esc } from "./core.js";
 import { cursorRun, runSteps } from "./hauniact.js";
 
-const MAX_CLEAR = 8, MAX_BUILD = 12; // 단계가 많으면 묶는다 (한 단계마다 3D를 다시 그린다)
+const MAX = { clear: 8, base: 8, upper: 6 }; // 단계가 많으면 묶는다 (한 단계마다 3D를 다시 그린다)
+const LANES = ["하부장", "상부장"]; // 커서 둘이 동시에: 아래 줄(하부장·키큰장·틈막이판)과 위 줄(상부장·후드장)
 const SPACE_KO = { kitchen: "주방" };
 const VERDICT_KO = { fit: "적합", conditional: "조건부", no_fit: "안 맞아요", unknown: "판정 불가" };
 const HEX = /^#[0-9a-f]{3,8}$/i;
@@ -15,33 +17,50 @@ const groups = (xs, most) => {
   return out;
 };
 
-/** 보여 줄 장면 차례: 치우기(장 안 가전은 장과 같이) → 장 하나씩(장 안 가전 같이) → 마지막에 서버 장면 그대로(마감·식탁).
- *  at: 커서가 가리킬 곳 (물건 가운데 높이). 처음 장면은 바꾸지 않는다 */
-export function stagesOf(ss0, out) {
-  const fin = out.scene_state, steps = [];
-  const gone = new Set(), hid = [...(ss0.hidden_objects || [])];
-  let pls = ss0.placements;
-  const tops = groups((out.cleared || []).filter((c) => !c.inside), MAX_CLEAR);
-  tops.forEach((g, i) => {
-    for (const c of g) {
-      if (c.kind === "object") { if (!hid.includes(c.id)) hid.push(c.id); } else gone.add(c.id);
-    }
-    pls = ss0.placements.filter((x) => !gone.has(x.placement_id) && !gone.has(x.in_cab) && !gone.has(x.host_of));
-    steps.push({ kind: "clear", at: { xz: g[0].xz, y: g[0].y }, say: `${g[0].label} 치우기 ${i + 1}/${tops.length}`,
-      ss: { ...ss0, placements: pls, hidden_objects: [...hid] } });
-  });
-  const ids0 = new Set(ss0.placements.map((x) => x.placement_id)), have = new Set(fin.placements.map((x) => x.placement_id));
-  const kept = fin.placements.filter((x) => ids0.has(x.placement_id));
-  const shown = new Set(), mods = groups((out.modules || []).filter((m) => have.has(m.id)), MAX_BUILD);
-  mods.forEach((g, i) => {
-    g.forEach((m) => shown.add(m.id));
-    const add = fin.placements.filter((x) => !ids0.has(x.placement_id) && (shown.has(x.placement_id) || shown.has(x.in_cab) || shown.has(x.host_of)));
-    steps.push({ kind: "build", at: { xz: g[0].xz, y: g[0].y }, say: `${g[0].label} ${i + 1}/${mods.length}`,
-      ss: { ...ss0, placements: [...kept, ...add], hidden_objects: [...hid] } });
-  });
-  steps.push({ kind: "finish", at: null, say: "마감", ss: fin });
-  return steps;
+// 설계 규칙으로 자리를 정한 장(key: 싱크·인덕션·냉장고 칸·후드장·틈막이판)은 따로, 그 사이 수납장만 묶는다 (근거가 묶음에 가려지지 않게)
+const keyGroups = (xs, most) => {
+  const out = [], free = xs.filter((x) => !x.key).length, slots = Math.max(1, most - xs.filter((x) => x.key).length);
+  const k = Math.max(1, Math.ceil(free / slots));
+  let run = [];
+  for (const x of xs) {
+    if (x.key) { if (run.length) out.push(run); run = []; out.push([x]); continue; }
+    run.push(x);
+    if (run.length >= k) { out.push(run); run = []; }
+  }
+  if (run.length) out.push(run);
+  return out;
+};
+
+const lane = (items, most, say, key = false) => (key ? keyGroups : groups)(items, most).map((g, i, all) =>
+  ({ ids: g.map((x) => x.id), kind: g[0].kind, at: { xz: g[0].xz, y: g[0].y }, say: say(g[0], i + 1, all.length), why: g[0].why || "" }));
+
+/** 커서 일감: 치울 것(장 안 가전은 장과 같이 빠지니 빼고), 하부장 줄, 상부장 줄. 단계마다 커서가 가리킬 곳(at: 물건 가운데 높이)과
+ *  서버가 잰 근거 한 줄(why). 장면은 sceneOf가 만든다 */
+export function lanesOf(ss0, out) {
+  const have = new Set(out.scene_state.placements.map((x) => x.placement_id));
+  const mods = (out.modules || []).filter((m) => have.has(m.id));
+  return {
+    clear: lane((out.cleared || []).filter((c) => !c.inside), MAX.clear, (c, i, n) => `${c.label} 치우기 ${i}/${n}`),
+    base: lane(mods.filter((m) => m.lane !== "upper"), MAX.base, (m, i, n) => `${m.label} ${i}/${n}`, true),
+    upper: lane(mods.filter((m) => m.lane === "upper"), MAX.upper, (m, i, n) => `${m.label} ${i}/${n}`, true),
+  };
 }
+
+/** 지금까지 한 일로 그릴 장면. 치우는 동안: 처음 장면에서 뺀 것만 (장을 빼면 장 안 가전도 같이). 세우는 동안: 남긴 것 + 세운 장(장 안 가전 같이).
+ *  마감·식탁은 마지막에 서버 장면 그대로 그린다. 처음 장면은 바꾸지 않는다 */
+export function sceneOf(ss0, out, { gone, hid, shown, building }) {
+  const hidden_objects = [...new Set([...(ss0.hidden_objects || []), ...hid])];
+  if (!building) {
+    return { ...ss0, hidden_objects, placements: ss0.placements.filter((x) => !gone.has(x.placement_id) && !gone.has(x.in_cab) && !gone.has(x.host_of)) };
+  }
+  const ids0 = new Set(ss0.placements.map((x) => x.placement_id));
+  return { ...ss0, hidden_objects, placements: out.scene_state.placements.filter((x) => ids0.has(x.placement_id)
+    || shown.has(x.placement_id) || shown.has(x.in_cab) || shown.has(x.host_of)) };
+}
+
+/** 설계 근거: 작업 삼각형·손질 작업대·키큰장 자리·창 앞 상부장. 숫자는 서버가 잰 그대로, 권장과 다르면 표시 */
+export const basisHtml = (rows) => rows?.length ? `<details class="sp-basis"><summary>설계 근거 ${rows.length}가지</summary><ul>${rows.map((r) =>
+  `<li class="${r.ok ? "ok" : "no"}"><span>${esc(r.label)}</span><b>${esc(r.value)}</b>${r.ok ? "" : "<em>권장과 달라요</em>"}</li>`).join("")}</ul></details>` : "";
 
 const swatch = (palette) => `<span class="sp-sw" aria-hidden="true">${(palette || []).slice(0, 4).map((h) => `<i style="background:${HEX.test(h) ? h : "transparent"}"></i>`).join("")}</span>`;
 
@@ -70,7 +89,7 @@ export function bayHtml(b, got = null) {
  *  frame(wall_id) 그 벽이 보이게 (시점이 멈출 때까지), screenOf(xz, y) 화면 좌표(안 보이면 null), remember() 되돌리기 한 번,
  *  refresh() 저장된 장면 다시 읽기, setBay(id, sku) → {verdict, reason}, otherWall(), openBot·botOpen·alive·scroll (커서) */
 export function spaceFlow(deps) {
-  let busy = false, live = null; // live: 지금 카드. 예전 카드의 칸은 되돌렸거나 다시 꾸며 없어졌을 수 있다
+  let busy = false, live = null, pending = null; // live: 지금 카드. 예전 카드의 칸은 되돌렸거나 다시 꾸며 없어졌을 수 있다
 
   async function start(box, d) {
     if (busy) { box.innerHTML = "<p>지금 꾸미는 중이에요. 끝난 뒤 다시 말해 주세요.</p>"; return; }
@@ -91,7 +110,7 @@ export function spaceFlow(deps) {
       if (k === "retry") { st.intent.clear = true; return build(st, render); }
       if (k === "restyle") { st.phase = "style"; st.ask = "어떤 스타일로 다시 꾸밀까요?"; render(); return; }
       if (k === "wall") { deps.otherWall?.(); return; }
-      if (k === "bay") return setBay(st, render, b.dataset.id, b.dataset.sku);
+      if (k === "bay") return (pending = setBay(st, render, b.dataset.id, b.dataset.sku));
     };
     if (st.phase === "working") return build(st, render);
     render();
@@ -111,7 +130,7 @@ export function spaceFlow(deps) {
     const o = st.out;
     const bays = o.bays || [];
     const empty = bays.filter((b) => !(st.got[b.id]?.sku ?? b.sku)).length;
-    return `${head}${look}${summaryHtml(o.summary)}${(o.notes || []).slice(0, 2).map((n) => `<p class="sp-note">${esc(n)}</p>`).join("")}
+    return `${head}${look}${summaryHtml(o.summary)}${basisHtml(o.basis)}${(o.notes || []).slice(0, 2).map((n) => `<p class="sp-note">${esc(n)}</p>`).join("")}
       ${bays.length ? `<p class="sp-q">${empty ? `빈 칸 ${empty}곳에 넣을 가전을 골라요` : "가전 칸"}</p>${bays.map((b) => bayHtml(b, st.got[b.id])).join("")}` : ""}
       <div class="chips ag-chips">${st.styles?.length ? '<button type="button" class="chip" data-sp="restyle">다른 스타일로</button>' : ""}</div>
       <p class="bot-sub">되돌리기 한 번이면 꾸미기 전으로 돌아가요</p>`;
@@ -121,18 +140,38 @@ export function spaceFlow(deps) {
     busy = true;
     st.phase = "working"; st.fail = null; st.got = {};
     render();
+    deps.hold(true); // 서버가 저장한 새 장면을 다시 읽기가 먼저 그리지 않게, 부르기 전에 멈춘다 (안 그러면 커서가 누르기도 전에 치울 것이 사라진다)
+    let held = true;
     try {
       const ss0 = deps.state();
-      const res = await deps.design({ space: st.intent.space, wall_id: st.intent.wall_id, style: st.style.id, clear: !!st.intent.clear, fill: !!st.intent.fill });
+      // '추천대로'여도 칸은 비워 두고 꾸민 뒤, 커서가 이 카드의 추천 칩을 직접 눌러 넣는다 (사람이 누르는 것과 같은 길·같은 판정)
+      const res = await deps.design({ space: st.intent.space, wall_id: st.intent.wall_id, style: st.style.id, clear: !!st.intent.clear, fill: false });
       if (!res?.ok) { st.phase = "failed"; st.fail = res || {}; return; }
       deps.remember();
       st.out = res; st.style = res.style || st.style;
+      held = false; // 이제 play가 풀고 저장된 장면으로 맞춘다
       await play(st, ss0, res);
       st.phase = "done";
     } catch (e) {
       if (e.message === "cancelled") { st.phase = st.out ? "done" : "failed"; st.fail ??= { reasons: ["화면을 떠나 멈췄어요"] }; }
       else { st.phase = st.out ? "done" : "failed"; st.fail = { reasons: [e.message || "꾸미지 못했어요"], would_clear: [] }; }
-    } finally { busy = false; render(); }
+    } finally { if (held) deps.hold(false); busy = false; render(); }
+    if (st.phase === "done" && st.intent.fill && deps.alive()) await fillBays(st, render);
+  }
+
+  // 빈 칸마다 추천 칩을 커서가 누른다. 누르면 카드가 받아 setBay로 넣는다.
+  // 대화창을 X로 닫아 두었으면 열지 않고 커서 없이 넣기만 한다 (칩이 안 보이면 커서가 갈 곳도 없다)
+  async function fillBays(st, render) {
+    const todo = (st.out.bays || []).map((b) => [b, (b.options || []).find((o) => o.recommended)]).filter(([b, o]) => o && !(st.got[b.id]?.sku ?? b.sku));
+    if (!todo.length) return;
+    if (!deps.botOpen?.()) { for (const [b, o] of todo) await setBay(st, render, b.id, o.sku); return; }
+    const chip = (b, o) => live?.querySelector(`[data-sp="bay"][data-id="${b.id.replace(/"/g, "")}"][data-sku="${o.sku.replace(/"/g, "")}"]`);
+    await cursorRun(deps, (cursor) => runSteps(todo.map(([b, o], i) => ({
+      say: `${b.label} ${i + 1}/${todo.length}`, why: `${shortName(o.name)} · 추천 모델 · 칸 폭 ${Number(b.w_mm).toLocaleString("ko-KR")} mm`,
+      at: () => { const c = chip(b, o); c?.scrollIntoView?.({ block: "nearest" }); return c || null; },
+      act: async () => { chip(b, o)?.click(); await pending; },
+      after: 250,
+    })), { cursor, alive: deps.alive }), { keepBot: true }).catch(() => {});
   }
 
   // 시점에 담을 자리: 놓을 장 + 그 근처에서 치울 것 (영역이 없으면 집 반대편 주방 가전까지 치우는데, 그것까지 담으면 너무 멀어진다)
@@ -148,16 +187,34 @@ export function spaceFlow(deps) {
     return n > 1e-6 ? [s[0] / n, s[1] / n] : null;
   };
 
-  // 서버는 이미 저장했다. 다시 읽기를 멈추고 단계 장면을 차례로 그린 뒤 저장된 장면으로 맞춘다 (건너뛰면 마지막 장면만)
+  // 서버는 이미 저장했다. 다시 읽기를 멈춘 채로 커서 둘이 먼저 같이 치운 뒤 하부장·상부장을 동시에 세워 그린다.
+  // 끝나면 저장된 장면으로 맞춘다 (건너뛰면 남은 일은 그리지 않고 마지막 장면만)
   async function play(st, ss0, res) {
-    const stages = stagesOf(ss0, res);
-    deps.hold(true);
-    try {
-      await cursorRun(deps, (cursor) => runSteps([
-        { say: "꾸밀 자리 보기", act: () => deps.frame(st.intent.wall_id, framePts(res), frameDir(res)) },
-        ...stages.map((s, i) => ({ say: s.say, at: s.at ? () => deps.screenOf(s.at.xz, s.at.y) : null,
-          act: () => (cursor.skipped && i < stages.length - 1 ? null : deps.show(s.ss)), after: s.kind === "finish" ? 300 : 160 })),
-      ], { cursor, alive: deps.alive }));
+    const L = lanesOf(ss0, res), done = { gone: new Set(), hid: new Set(), shown: new Set(), building: false };
+    const mark = (s) => {
+      if (s.kind === "object") s.ids.forEach((id) => done.hid.add(id));
+      else if (done.building) s.ids.forEach((id) => done.shown.add(id));
+      else s.ids.forEach((id) => done.gone.add(id));
+    };
+    const step = (cursor, s) => ({ say: s.say, why: s.why, at: s.at ? () => deps.screenOf(s.at.xz, s.at.y) : null,
+      act: () => { mark(s); if (!cursor.skipped) deps.show(sceneOf(ss0, res, done)); }, after: 160 });
+    // 한 손이 멈추면 다른 손도 다음 단계에서 멈춘다 (alive). 실패는 둘 다 끝난 뒤 하나만 알린다
+    const both = async (jobs) => { const r = await Promise.allSettled(jobs); const bad = r.find((x) => x.status === "rejected"); if (bad) throw bad.reason; };
+    try { // 다시 읽기는 build가 꾸미기를 부르기 전에 멈춰 두었다
+      await cursorRun(deps, async (cs) => {
+        cs[0].say("꾸밀 자리 보기", `${res.layout_ko || ""} ${(res.walls || []).length ? `벽 ${res.walls.length}면` : ""}`.trim());
+        await deps.frame(st.intent.wall_id, framePts(res), frameDir(res));
+        if (L.clear.length) {
+          cs.forEach((c) => c.tag("치우기"));
+          await both(cs.map((c, k) => runSteps(L.clear.filter((_, i) => i % cs.length === k).map((s) => step(c, s)), { cursor: c, alive: deps.alive })));
+          cs.forEach((c, k) => c.tag(LANES[k]));
+        }
+        done.building = true;
+        await both([L.base, L.upper].map((ss, k) => runSteps(ss.map((s) => step(cs[k], s)), { cursor: cs[k], alive: deps.alive })));
+        cs.forEach((c) => c.say("마감", ""));
+        deps.show(res.scene_state);
+        if (!cs[0].skipped) await new Promise((r) => setTimeout(r, 300));
+      }, { names: LANES });
     } finally { deps.hold(false); await deps.refresh(); }
   }
 

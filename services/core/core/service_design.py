@@ -189,7 +189,8 @@ class DesignMixin:
                 "bent": bent and f"고른 벽에 맞춰 {c['layout_ko']}으로 했어요 (평수 기준: {bent})",
                 "layout_ko": c["layout_ko"], "wall_id": c["walls"][0]["wall_id"], "walls": [w["wall_id"] for w in c["walls"]],
                 "spec": c["spec"], "apps_spec": c["apps"], "clears": c.get("clears") or [], "unplaced": c.get("unplaced") or [],
-                "reference_result": c.get("reference_result") or {}, "why": (c.get("score") or {}).get("why") or {}}
+                "reference_result": c.get("reference_result") or {}, "why": (c.get("score") or {}).get("why") or {},
+                "triangle": (c.get("score") or {}).get("triangle")}  # 이 안을 고른 동선 점수의 작업 삼각형 (하우니 카드도 이 값을 보인다)
 
     # ---- 한 안: 거실 TV 벽 ----
     def _tv_wall(self, room, p: dict) -> tuple[str | None, list[str], tuple | None]:
