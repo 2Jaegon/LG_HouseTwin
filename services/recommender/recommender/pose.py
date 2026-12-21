@@ -241,6 +241,8 @@ def clearance_unknown_label(missing: tuple[str, ...]) -> str:
 TABLETOP = frozenset({"water_purifier", "microwave", "oven", "humidifier", "air_purifier", "plant_grower", "tv",
                       "wine_cellar", "refrigerator"})  # 와인셀러·냉장고는 크기 제한에 걸려 미니만 올라간다
 FLOOR_FIRST = frozenset({"wine_cellar", "refrigerator"})  # 알맞은 자리에 놓기는 바닥부터 찾는다 (책상 위는 손으로 올릴 때)
+# 벽 쪽에 빈 데가 없으면 방 가운데 빈 바닥에 서도 되는 가전 (선·배관 없이 혼자 서는 것). 알맞은 자리에 놓기가 여기까지 찾는다
+OPEN_FLOOR = frozenset({"portable_tv", "air_purifier", "humidifier", "dehumidifier", "massage_chair"})
 TABLETOP_MAX_MM = (700, 650, 700)  # 폭·높이·깊이가 이보다 작아야 올린다 (TV는 크기와 상관없이 거실장 위에)
 SURFACE_MAX_M = 1.2                # 이보다 높은 윗면에는 올리지 않는다 (손이 닿는 조리대·식탁 높이까지)
 
