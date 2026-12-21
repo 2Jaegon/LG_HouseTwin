@@ -5,6 +5,7 @@ import { furnitureSymbol, hasSymbol, roomOutline } from "./symbols.js";
 import { lookOf } from "./furncolors.js";
 import { doorHang, isSliding, replacedOpenings, slidePanels } from "./walk.js";
 import { isMainWall, roomNames, wallLength, wallNames, wallTitle, withZoneNames } from "./wallnames.js";
+import { cornerGrow, endGrow, slab, slabOfPlacement } from "./wallcorner.js";
 
 const inPoly = ([x, y], poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [ax, ay] = poly[i], [bx, by] = poly[j]; if ((ay > y) !== (by > y) && x < ax + ((y - ay) * (bx - ax)) / (by - ay)) c = !c; } return c; };
 const WALL_MIN_PX = 5;   // 멀리서 봐도 벽이 이보다 가늘어지지 않게
@@ -105,9 +106,12 @@ export function planView(svg, room, opts = {}) {
     roomText += T(r.at[0], r.at[1], size, esc(r.text), `class="room-name" text-anchor="middle" dominant-baseline="middle"`, `pointer-events:none;stroke-width:${size * 250}px`);
     wrote(r.at[0], r.at[1], size, r.text);
   }
+  const drawnHalf = (w) => Math.max(w.thickness_m || 0.1, sw(WALL_MIN_PX)) / 2; // 멀리서 굵게 그린 벽도 그 굵기로 꼭짓점을 채운다
+  const wallSlabs = room.walls.map((w) => slab(w.wall_id, w.start, w.end, drawnHalf(w), w.measured?.height_m || w.scanned?.height_m || 0));
+  const grow = cornerGrow(wallSlabs);
   for (const w of room.walls) {
     const sel = opts.selectedWall === w.wall_id ? " sel" : "";
-    const [a, b] = wallSpan(w, room.walls);
+    const [a, b] = wallSpan(w, grow[w.wall_id]);
     html += `<line class="wall${w.measured ? " measured" : ""}${sel}" data-wall="${w.wall_id}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" style="stroke-width:${Math.max(w.thickness_m || 0.1, sw(WALL_MIN_PX))}px;stroke-linecap:butt;cursor:pointer"/>`;
   }
   for (const b of room.beams || []) { // 보: 천장 밑에 있는 것이라 벽 선이 아니라 양쪽 면 점선 두 줄 (밑은 통로)
@@ -149,7 +153,11 @@ export function planView(svg, room, opts = {}) {
   }
   if (doors) doors += `</g>`;
   html += wallLabels(room.walls, { sw, V, W, deg, view, lines, busy, names }) + doors + roomText; // 방 이름은 선 위에 (흰 테두리)
-  for (const p of opts.placements || []) html += placedSvg(p, sw, opts.selectedPl === p.placement_id || (opts.selectedMany || []).includes(p.placement_id));
+  const drawn = (opts.placements || []).filter((p) => p.sku === "decor:wall" && p.size_m).map(slabOfPlacement).filter(Boolean);
+  for (const p of opts.placements || []) {
+    const own = p.sku === "decor:wall" && drawn.find((s) => s.id === p.placement_id);
+    html += placedSvg(p, sw, opts.selectedPl === p.placement_id || (opts.selectedMany || []).includes(p.placement_id), false, own ? endGrow(own, [...wallSlabs, ...drawn]) : [0, 0]);
+  }
   for (const c of opts.hoodCandidates || []) {  // 후드 후보 (미확정): 점선 테두리와 이름표만. 인덕션을 가리지 않게 속은 비운다
     const [w, , d] = c.size_m, [x, y] = c.center_xz, deg = ((c.yaw_rad - Math.PI / 2) * 180) / Math.PI;
     html += `<g class="hood-cand" data-cand="${esc(c.id)}"><rect transform="rotate(${deg} ${x} ${y})" x="${x - w / 2}" y="${y - d / 2}" width="${w}" height="${d}" rx="0.02" style="stroke-width:${sw(1.5)}px;stroke-dasharray:${sw(5)} ${sw(4)}"/>
@@ -216,14 +224,10 @@ function wireWallTip(svg, tip, selected) {
   svg.addEventListener("pointerout", (e) => { if (e.target?.dataset?.wall && e.pointerType !== "touch") show(null); });
 }
 
-/** 벽 선을 그릴 양 끝. 3D 벽 상자와 같다 (worker/wall_gaps.corner_fill): 벽은 잰 끝에서 끝나고,
- *  다른 벽과 가운데 줄 끝이 한 점에서 만나는 모서리(도면 벽)만 상대 벽 두께 반만큼 늘여 귀퉁이를 채운다 */
-const MEET_M = 0.005;
-function wallSpan(w, walls) {
-  const dx = w.end[0] - w.start[0], dy = w.end[1] - w.start[1], L = Math.hypot(dx, dy) || 1;
-  const grow = (p) => Math.max(0, ...walls.filter((o) => o !== w && [o.start, o.end].some((q) => Math.hypot(q[0] - p[0], q[1] - p[1]) < MEET_M))
-    .map((o) => (o.thickness_m || 0.1) / 2));
-  const g0 = grow(w.start), g1 = grow(w.end), r = (v) => +v.toFixed(4);
+/** 벽 선을 그릴 양 끝. 3D 벽 상자와 같다 (wallcorner.cornerGrow = worker/wall_gaps.corner_fill): 벽은 잰 끝에서 끝나고,
+ *  ㄱ자 모서리는 한쪽 벽을 상대 벽 바깥 면까지 늘여 귀퉁이를 채운다. g = [start 쪽, end 쪽] 늘일 길이 */
+function wallSpan(w, [g0, g1] = [0, 0]) {
+  const dx = w.end[0] - w.start[0], dy = w.end[1] - w.start[1], L = Math.hypot(dx, dy) || 1, r = (v) => +v.toFixed(4);
   return [[r(w.start[0] - (dx / L) * g0), r(w.start[1] - (dy / L) * g0)], [r(w.end[0] + (dx / L) * g1), r(w.end[1] + (dy / L) * g1)]];
 }
 
@@ -315,7 +319,7 @@ function crosses(l, b, gap) {
 }
 
 // 배치 제품 사각형 (yaw = 정면 방향, 폭 축 = yaw - 90°). 정면 쪽 변에 굵은 선
-export function placedSvg(p, sw, selected = false, ghost = false) {
+export function placedSvg(p, sw, selected = false, ghost = false, [g0, g1] = [0, 0]) { // g: 직접 그린 벽을 꼭짓점까지 늘일 길이 (wallcorner.endGrow)
   const [w_, , d_] = p.size_m;
   const deg = ((p.yaw_rad - Math.PI / 2) * 180) / Math.PI;
   const [x, y] = p.center_xz;
@@ -323,7 +327,7 @@ export function placedSvg(p, sw, selected = false, ghost = false) {
   const kind = String(p.sku || "").startsWith("decor:") ? p.sku.slice(6) : "";
   if (kind === "wall" || kind === "partition") // 세운 벽은 벽처럼 채워 그린다
     return `<g class="placed built v-${v}${selected ? " sel" : ""}${ghost ? " ghost" : ""}" ${p.placement_id ? `data-pl="${esc(p.placement_id)}"` : ""} transform="rotate(${deg} ${x} ${y})">
-    <rect x="${x - w_ / 2}" y="${y - d_ / 2}" width="${w_}" height="${d_}" style="stroke-width:${sw(1)}px"/></g>`;
+    <rect x="${x - w_ / 2 - g0}" y="${y - d_ / 2}" width="${w_ + g0 + g1}" height="${d_}" style="stroke-width:${sw(1)}px"/></g>`;
   if (hasSymbol(kind)) // 가구는 기호로, 판정 색은 바깥 테두리로만
     return `<g class="placed furn v-${v}${selected ? " sel" : ""}${ghost ? " ghost" : ""}" ${p.placement_id ? `data-pl="${esc(p.placement_id)}"` : ""} transform="rotate(${deg} ${x} ${y})">
     <rect x="${x - w_ / 2}" y="${y - d_ / 2}" width="${w_}" height="${d_}" rx="0.03" style="stroke-width:${sw(selected ? 2 : 1)}px"/>
