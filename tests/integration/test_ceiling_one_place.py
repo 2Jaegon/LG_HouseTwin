@@ -52,3 +52,11 @@ def test_old_kitchen_ceiling_shows_as_house_ceiling(home):
     svc.db.put("project", pid, p)
     base = c.get(f"/api/projects/{pid}/ceiling").json()["base"]
     assert base["mm"] == 2380 and base["confirmed"] is True
+
+
+def test_run_save_with_kitchen_ceiling_moves_house_ceiling(home):
+    c, svc, pid = home
+    spec = {"wall_id": "w0", "absolute": True, "kitchen": {"ceiling_mm": 2420}, "rows": {"base": [{"preset": "tall_pantry", "s_mm": 500}]}}
+    assert c.post(f"/api/projects/{pid}/runs", json=spec).status_code == 200
+    base = c.get(f"/api/projects/{pid}/ceiling").json()["base"]
+    assert base["mm"] == 2420 and base["confirmed"] is True

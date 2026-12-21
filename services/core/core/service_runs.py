@@ -91,10 +91,14 @@ class RunMixin:
             if k.get(key) is not None:
                 kk[key] = k[key]
         if "ceiling_mm" in k:
+            # 집 천장 높이(ceiling.base, 벽 고치기 > 천장)와 한 값으로 둔다: 조명·커튼과 맞춤장이 다른 천장을 쓰지 않게
+            ceil = p["scene_state"].setdefault("ceiling", {})
             if k["ceiling_mm"] is None:
                 kk.pop("ceiling_mm", None)
+                ceil.pop("base", None)
             else:
                 kk["ceiling_mm"] = round(k["ceiling_mm"])
+                ceil["base"] = {"mm": kk["ceiling_mm"], "ok": True, "confirmed": True, "src": "reported"}
 
     def _wall_span(self, room, wall_id: str, p: dict | None = None) -> dict:
         """New runs use the whole face. Saved runs retain their original member set/origin."""
