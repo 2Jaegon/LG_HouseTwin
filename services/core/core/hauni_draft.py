@@ -181,9 +181,11 @@ def read_design_turn(text: str, draft: dict | None = None, reader=None, *, produ
     """draft: 지금 초안 요약 {scope, skus, existing(쓰기로 고른 기존 가전 수), categories, construction, priority, finish,
     skipped, asked(바로 전에 물은 것)}. 돌려줌: {patch, ask, message}. 집은 바꾸지 않는다.
     reader(text, asked) → patch: 말을 읽는 방법 (없으면 규칙 read_patch). patch의 later는 '방금 질문은 나중에'라는 뜻이다."""
+    d = dict(draft or {})
+    if d.get("area_first") and d.get("guided_kitchen") and d.get("furniture_review_started") and d.get("asked") == "construction":
+        return read_area_turn(text, d, reader, products=products)
     said = read_needs(text, products)
     intent = conversation_intent(text, said)
-    d = dict(draft or {})
     # 실제 보여준 후보 순서와 이력만 지시어의 근거로 쓴다. 없으면 임의 모델을 고르지 않는다.
     reference = resolve_product_reference(text, d, products)
     if reference.get("ambiguous"):
@@ -418,6 +420,18 @@ def read_area_turn(text: str, draft: dict, reader=None, *, products=()) -> dict:
         if seats:
             patch["dining_seats"] = int(seats[1])
         rule = read_patch(t)
+        if guided_layout and draft.get("furniture_review_started") and draft.get("asked") == "construction":
+            construction = rule.get("construction") or patch.get("construction")
+            if construction not in CONSTRUCTION_KO:
+                question, choices = QUESTIONS["construction"]
+                return {"patch": {}, "ask": {"key": "construction", "question": question,
+                    "choices": [{"label": label, "say": say} for label, say in choices]}, "message": question}
+            result = {"construction": construction}
+            if styles := rule.get("finish") or patch.get("finish"):
+                result["finish"] = styles
+            question = "이 영역에 적용할 색·마감 조합을 골라 주세요."
+            return {"patch": result, "ask": {"key": "finish_profiles", "question": question,
+                "choices": []}, "message": _said(result)}
         move = _move_categories(t)
         style_words = rule.get("finish") or patch.get("finish")
         catalog_request = ((product_context or categories_named(t)) and not APPLIANCE_KEEP.search(t)

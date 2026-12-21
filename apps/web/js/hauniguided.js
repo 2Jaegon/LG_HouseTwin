@@ -2,6 +2,9 @@ export const guidedKitchen = fs => !!(fs.hauni && fs.areaFirst && fs.scope === '
 
 export const usesFurnitureReview = fs => guidedKitchen(fs) && !fs.no_appliances && fs.pickMode !== 'none';
 
+export const furnitureReviewStep = fs => usesFurnitureReview(fs) && fs.furniture_review_started
+  ? fs.furniture_review_step || 'furniture' : null;
+
 export function preparedChoices(mode) {
   const choices = mode === 'buy'
     ? [['recommend', '우리 집에 맞는 가전 추천'], ['manual', '내가 직접 모델 고르기']]
