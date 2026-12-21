@@ -3556,6 +3556,9 @@ export function makeViewer(el, handlers = {}) {
     },
     /** 배치 하나의 화면 외곽 (검사 치수 칸이 견준다). 아직 안 그렸으면 null */
     drawnBox(id) { return api.drawnBoxes().find((b) => b.placement_id === id) || null; },
+    /** 점검용: 지금 그린 제품 밑면 높이와 따라오는 미리 보기 상자 자리 (끄는 동안 윗면에 올라탔는지) */
+    nodeY: (id) => products.children.find((c) => c.userData.placementId === id)?.position.y ?? null,
+    ghostPos: () => (ghost.visible && ghost.children[0] ? ghost.children[0].position.toArray() : null),
     /** 그리기 상태 (점검용): 곱게 그린 한 장에 걸리는 시간(ms), 가볍게 그린 장 수 */
     renderInfo() { return { fullMs: Math.round(fullMs), liteFrames, warmCount, skipped, occlusionDirty, occlusionFrames }; },
     /** 느린 PC에서 움직일 때 쓰는 가벼운 그리기를 계속 켜 둔다 (점검용) */
