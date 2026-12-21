@@ -497,7 +497,7 @@ def test_unrequested_main_capabilities_do_not_run_other_tools(living, monkeypatc
     _, service, pid, _ = living
     monkeypatch.setattr(ai_main_hauni, "decide", lambda *_: model_decision("unsupported"))
     before = service.get_project(pid)
-    reply = ask(living, "내일 제주도 여행 계획 좀 짜줘").json()
+    reply = ask(living, "현관 출입문을 직접 열어 줘").json()
     assert reply["status"] == "unsupported"
     assert execute(living, reply["turn_token"]).status_code == 409
     assert service.get_project(pid) == before
