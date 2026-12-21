@@ -15,7 +15,9 @@ def test_demo_publication_filters_all_new_choices_and_keeps_existing_media(tmp_p
     assert len(service.catalog.products) > 1200
     hidden = {"MLJ39EWO", "Q405MEE133", "W1213GG"}
     approved = config.catalog_public_skus()
-    assert len(approved) == 54 and hidden.isdisjoint(approved)
+    island_appliances = {"S836MDS002", "ML39BW", "BEI3HRBLE", "DUB61TBE"}
+    assert len(approved) == 55 and hidden.isdisjoint(approved)
+    assert island_appliances <= approved
     assert {p.sku for p in service.catalog.search()} == approved
     assert all(service.catalog.get(sku).withdrawn for sku in hidden)
 
