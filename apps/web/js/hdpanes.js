@@ -1,6 +1,7 @@
 // 하우니와 설계하기 판 탭 (지예 12-17, ui-rules.md 12장). 단계 칸(.pfl 바로 아래 칸)을 그린 뒤 탭 칸으로 묶는다.
 // 칸 안 단추 연결은 그대로 두고 보이는 칸만 바꾼다. 설명 문장은 칸 제목의 title로 옮긴다
 import { paneTabs, wirePaneTabs } from "./panetabs.js";
+import { furnitureReviewStep } from "./hauniguided.js";
 
 export const HD_TABS = [["space", "공간"], ["apps", "가전"], ["wish", "설계 조건"], ["preview", "미리보기", "미리보기는 집을 바꾸지 않아요"]];
 const BY_SECTION = { location: "space", scope: "space", appliances: "apps", "model-picker": "apps", site: "wish", preferences: "wish",
@@ -33,7 +34,7 @@ export function hauniPanes(mount, st, onChange) {
   if (footer) kids.push([footer, "wish"]);
   const present = HD_TABS.map(([k]) => k).filter((k) => kids.some(([, x]) => x === k));
   if (present.length < 2) return;
-  const cur = hdPick(present, st.hdTab, !!zone);
+  const cur = hdPick(present, st.hdTab || (st.flow && furnitureReviewStep(st.flow) ? "wish" : null), !!zone);
   kids.forEach(([el, k]) => { el.dataset.pane = k; el.hidden = k !== cur; });
   pfl.classList.add("hd-panes");
   pfl.insertAdjacentHTML("beforebegin", paneTabs("하우니와 설계하기", HD_TABS.filter(([k]) => present.includes(k)), cur));

@@ -32,6 +32,24 @@ def test_construction_scope_never_assumes_moving_utilities():
     assert "construction" not in read_design_turn("주방 전체 설계해 줘")["patch"]
 
 
+@pytest.mark.parametrize("answer, scope", [
+    ("기존 설비 그대로", "keep"),
+    ("가구만 바꿔 줘", "furniture"),
+    ("전기 급배수 변경 검토", "utilities"),
+])
+def test_guided_construction_answer_keeps_four_appliances_and_moves_to_finishes(answer, scope):
+    zone = {"zone_id": "k1", "purpose": "kitchen", "name": "우리 주방"}
+    draft = {"area_first": True, "guided_kitchen": True, "furniture_review_started": True,
+             "zone_id": "k1", "zone_purpose": "kitchen", "zones": [zone], "scope": "kitchen",
+             "skus": ["S836MDS002", "ML39BW", "BEI3HRBLE", "DUB61TBE"], "asked": "construction"}
+    turn = read_design_turn(answer, draft)
+    assert turn["patch"] == {"construction": scope}
+    assert turn["ask"]["key"] == "finish_profiles"
+    unanswered = read_design_turn("미리보기 만들어 줘", draft)
+    assert unanswered["patch"] == {}
+    assert unanswered["ask"]["key"] == "construction"
+
+
 def test_priority_finish_budget_and_actions():
     p = read_design_turn("수납이 제일 중요하고 화이트 톤에 예산 500만 원")["patch"]
     assert p["priority"] == "storage" and "화이트" in p["finish"] and p["budget_krw"] == 5_000_000

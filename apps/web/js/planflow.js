@@ -1,5 +1,5 @@
 import { CATEGORY, catalogCategories, catalogMatches, catalogView, productCard } from "./catalogconversation.js";
-import { usesFurnitureReview } from "./hauniguided.js";
+import { usesFurnitureReview, furnitureReviewStep } from "./hauniguided.js";
 import { josa } from "./wallbuild.js";
 import { kitchenCheckHtml, kitchenQuestions, needsKitchenCheck } from "./kitchencheck.js";
 import { skusOf as appsList } from "./planclient.js";
@@ -477,15 +477,19 @@ function flowBody(fs, h) {
 }
 
 function furnitureReviewHtml(fs) {
-  if (!fs.furniture_review_started) return "";
-  return `<section class="pfl-step" data-panel-section="furniture-review" aria-label="배치 미리보기">
-    <button type="button" class="primary" data-hd-start-preview${!planReady(fs)||fs.busy ? " disabled" : ""}>미리보기</button>
+  const step = furnitureReviewStep(fs);
+  if (!step || step === "construction") return "";
+  const selecting = step === "furniture";
+  return `<section class="pfl-step" data-panel-section="furniture-review">
+    <button type="button" class="primary" ${selecting ? "data-hd-furniture-complete" : "data-hd-start-preview"}${!planReady(fs)||fs.busy ? " disabled" : ""}>${selecting ? "가구 선택 완료" : "미리보기"}</button>
     </section>`;
 }
 
 function planResultsHtml(fs,h) {
   const questions = kitchenQuestions(fs);
   if (usesFurnitureReview(fs)) {
+    const step = furnitureReviewStep(fs);
+    if ((step === "furniture" || step === "construction") && !fs.plans && !fs.busy) return "";
     const pending = fs.busy || fs.reviewPreviewLoading ? '<p role="status">배치안을 계산하고 있어요.</p>' : "";
     const guidance = !pending && !fs.plans && !fs.error && !questions.length && !fs.areaPreview && !fs.areaBusy
       ? '<p class="hint-sm">설계 조건에서 미리보기를 누르면 배치안을 볼 수 있어요.</p>' : "";
