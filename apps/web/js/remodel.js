@@ -85,6 +85,7 @@ import { fetchProjectBenefits, benefitsBarHtml, compactBenefitHtml, orderBenefit
 import { personaHtml, bindPersona, addonsHtml } from "./hauni.js";
 import { kitchenFlow } from "./kitchenplan.js";
 import { designFlow } from "./designplan.js";
+import { agentFlow } from "./hauniact.js";
 import { wifiClient } from "./wifi/client.js";
 import { ANTENNA_UP_M } from "./wifi/scene.js";
 import { contourLabels } from "./wifi/contours.js";
@@ -6090,6 +6091,29 @@ export async function customer(pid) {
     else botClosed?.();
   };
   botBtn.onclick = () => openBot(!bot.classList.contains("open"));
+  // ---- 하우니가 직접 놓기 (hauniact.js): 지금 집에서 갈리는 것만 묻고, 가상 커서로 목록에서 찾아 3D 자리에 놓는다 ----
+  const shown = (el) => { const r = el?.getBoundingClientRect(); return r && r.width && r.height ? el : null; };
+  const agent = agentFlow({
+    alive: () => studio.isConnected, openBot, name: nameOf,
+    scroll: () => { botLog.scrollTop = botLog.scrollHeight; },
+    spots: (sku, replace) => post(`/api/projects/${pid}/agent-spots`, { sku, replace }),
+    libTab: () => shown(document.querySelector('#libTabs [data-tab="lg"]')),
+    openCatalog: () => { if (libTab !== "lg") setLibTab("lg", { reveal: true }); else openLib(true); },
+    searchBox: () => shown(qEl),
+    search: (t) => { const was = qEl.value; qEl.value = t; renderLib(); return was; },
+    card: (sku) => shown(document.querySelector(`#lib li.prod[data-sku="${CSS.escape(sku)}"]`) || document.querySelector("#lib li.prod")),
+    spotScreen: async (xz) => { viewer.lookAt?.(xz); await new Promise((ok) => setTimeout(ok, 500)); return viewer.toScreen(xz); },
+    placed: (id) => { const x = plOf(id); return x ? viewer.toScreen(x.center_xz) : null; },
+    remove: async (id) => { rememberRemoval(id); await api(`/api/projects/${pid}/placements/${id}`, { method: "DELETE" }); if (selPl === id) selPl = null; await refresh(true); },
+    place: async (sku, s) => {
+      const r = await post(`/api/projects/${pid}/placements`, { sku, center_xz: s.pose.center_xz, yaw_rad: s.pose.yaw_rad, snap: false, ...(s.base_m ? { base_m: s.base_m } : {}) });
+      remember(withSlot({ kind: "remove", id: r.placement.placement_id }, r));
+      selPl = r.placement.placement_id; selObj = null; await refresh(true); renderInspector();
+      return r.placement;
+    },
+    // 뺀 것·놓은 것을 되돌리기 한 번에 (놓은 것부터 빼고 원래 것을 다시 놓게 거꾸로)
+    batch: async (fn) => { const steps = []; captureSteps = steps; try { await fn(); } finally { captureSteps = null; if (steps.length) remember({ kind: "multi", steps: steps.reverse() }); } },
+  });
   // 하우니와 설계하기 중에는 대화창 X·Esc도 모드 전체를 닫는다 (대화창만 닫으면 오른쪽 칸이 빈 채로 남는다)
   const closeBot = () => {
     if (runEd?.cabinetPhotoState?.()) {
@@ -6579,6 +6603,8 @@ export async function customer(pid) {
         wait.querySelector("[data-cancel-clear]").onclick = () => {
           wait.innerHTML = "<p>전체 치우기를 취소했어요.</p>";
         };
+      } else if (d.type === "agent") { // '냉장고 넣어 줘': 묻는 동안에도 다른 말은 받게 기다리지 않는다
+        void agent.start(wait, d);
       } else if (d.type === "message") {
         wait.innerHTML = `<p>${esc(d.message)}</p>`;
       } else if (d.type === "target_edit") { // '#번호'로 집은 대상만 고쳤다 (core/service_target.py)
