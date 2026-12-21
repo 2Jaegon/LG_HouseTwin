@@ -114,7 +114,7 @@ const CATS_CLIP_PX = 72; // 품목 칩 두 줄 높이 (studio.css .cat-row .cat-
 export async function customer(pid) {
   const token = new URLSearchParams(location.hash.split("?")[1] || "").get("t");
   const saved = uiState(pid); // 다른 화면에 다녀와도 보던 그대로
-  let lighting=null,lightModels=[],lightArm=null,lightHover=null,lightAt=null,lightRealState=null,selectedLightId=null;
+  let lighting=null,lightModels=[],lightArm=null,lightHover=null,lightAt=null,lightHint='',lightPlane=null,lightRealState=null,selectedLightId=null;
   let curtains=null,curtainModels=[],curtainArm=null; // 이중 커튼 패널(curtain.js)·창 고르기 중이면 고른 창을 넘길 함수
   let laundryPanel=null,laundryRealState=null;
   function previewStyle(){studio.classList.toggle('scene-preview',!!(lightRealState||laundryRealState));}
@@ -670,7 +670,7 @@ export async function customer(pid) {
       renderAct();
     },
     // 공유기는 책상·선반 윗면에도, 전자레인지·정수기 같은 작은 가전은 식탁·아일랜드·하부장 윗면에도 놓인다
-    onSurface: () => (wallMove?.arm ? "wall" : armedRouter ? "router" : armed && hangs(armed) ? "wall" : armed && tabletop(armed) ? "product" : armed && slotOf(armed) ? "slot" : false),
+    onSurface: () => (wallMove?.arm ? "wall" : armedRouter ? "router" : armed && hangs(armed) ? "wall" : armed && tabletop(armed) ? "product" : armed && slotOf(armed) ? "slot" : lightArm && lightPlane != null ? lightPlane : false), // 든 조명은 그 높이 평면
     slots: (sku) => slotOf(sku),
     // 벽걸이 제품: 마우스가 가리키는 벽 자리 (놓기 전 미리 보기 / 들고 옮길 때)
     hangPoint: (o, d, p, free) => { if (wallMove?.arm) { opGhost(o, d); return p; } lastHang = armed && hangs(armed) ? hangPose(armed, armedSize(armed), o, d, p, cabKindOf(armed) ? null : lastHang?.base, { follow: true, free }) : null; return lastHang?.xz || p; },
@@ -5196,6 +5196,12 @@ export async function customer(pid) {
       document.getElementById("actCancel").onclick = () => { armed = null; cabSku = null; cabFit = null; ghost(null); setHint(); renderLib(); };
       return;
     }
+    if (lightArm) { // 든 조명: 어디를 누르면 되는지(못 놓는 까닭 포함)와 취소
+      showRing(null); actBar.hidden = false;
+      actBar.innerHTML = `<span class="act-tag" title="${esc(lightHint)}">${esc(lightHint)}</span><button class="ghost small" id="actCancel">취소</button>`;
+      document.getElementById("actCancel").onclick = () => lighting?.cancelHold();
+      return;
+    }
     const target = x ? { type: "placement", id: x.placement_id } : selObj ? { type: "object", id: selObj } : null;
     actBar.hidden = !target;
     const locked = target && isLocked(target.id);
@@ -7497,9 +7503,9 @@ export async function customer(pid) {
       onModels:rows=>{lightModels=rows;draw();},onPlace:k=>{decorPick=k;saveUiState(pid,{decorPick:k});renderDecorLib();},restore:()=>{restoreLightPreview();viewer.setCeilingLights(project.scene_state.ceiling_lights||[],lightModels);}, // 끌다 놓은 자리가 안 되면 제자리로
       onSelect:id=>{selectedLightId=id;selPl=null;selObj=null;multi=new Set();draw();renderInspector();},
       // 조명도 다른 제품처럼 마우스를 따라오다 누른 자리에 놓인다 (12-21 지예). Esc·오른쪽 클릭 취소
-      arm:(fn,o={})=>{if(!cancelCatalog())return;openingDoors?.close();curtains?.select(null);arm(null);viewer.cancelHold();lightArm=fn;lightHover=o.hover||null;setHint(o.hint||'조명을 놓을 곳을 누르세요 · Esc 취소');},
-      disarm:()=>{lightArm=null;lightHover=null;setHint();},
-      hint:t=>{if(lightArm)setHint(t);},
+      arm:(fn,o={})=>{if(!cancelCatalog())return;openingDoors?.close();curtains?.select(null);arm(null);viewer.cancelHold();lightArm=fn;lightHover=o.hover||null;lightPlane=o.plane_m??null;lightHint=o.hint||'조명을 놓을 곳을 누르세요 · Esc 취소';setHint(lightHint);},
+      disarm:()=>{lightArm=null;lightHover=null;lightPlane=null;lightHint='';setHint();},
+      hint:t=>{if(lightArm){lightHint=t;setHint(t);}},
       ghost:l=>{const real=project.scene_state.ceiling_lights||[];viewer.setCeilingLights(l?[...real.filter(x=>x.light_id!==l.light_id),l]:real,lightModels);},
       ghostMove:(id,xz)=>viewer.moveCeilingLight?.(id,xz),
       onScene:async response=>{

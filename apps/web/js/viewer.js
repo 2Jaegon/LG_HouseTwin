@@ -1508,7 +1508,8 @@ export function makeViewer(el, handlers = {}) {
     const hit = ray.intersectObjects([...products.children.filter((c) => c.userData.sku in DOOR_BACK_M), carveG], true).find((h) => h.object.isMesh);
     return hit ? [hit.point.x, hit.point.z] : null;
   };
-  const pointFor = (e) => { const sf = handlers.onSurface?.(); return sf === "wall" ? wallPoint(e) : sf === "slot" ? cabPoint(e) || floorPoint(e) : sf ? surfacePoint(e, sf === true ? "router" : sf) : floorPoint(e); };
+  // 숫자면 그 높이(m) 평면에서 가리킨 자리 (든 조명: 천장·벽등 높이)
+  const pointFor = (e) => { const sf = handlers.onSurface?.(); return typeof sf === "number" ? planePoint(e, sf) || floorPoint(e) : sf === "wall" ? wallPoint(e) : sf === "slot" ? cabPoint(e) || floorPoint(e) : sf ? surfacePoint(e, sf === true ? "router" : sf) : floorPoint(e); };
   // 반투명한 면(창 유리 등, 벽은 이제 안 흐림)은 내려다볼 때는 그 너머를 누른 것으로 치고, 눈높이로 볼 때는 그 벽을 누른 것으로 친다.
   // 벽 고르기(철거·벽 고치기·맞춤가구)와 빈 곳 누르기가 모두 이것으로 본다: 보이는 대로 골라진다
   const wallSeen = () => {

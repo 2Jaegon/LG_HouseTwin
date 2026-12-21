@@ -210,7 +210,7 @@ const tick=(ms=0)=>new Promise(r=>setTimeout(r,ms));
 test('조명 타일을 누르면 마우스를 따라오고 누른 자리에 바로 놓인다',async()=>{
   const {mountLighting}=await ui(),x=holder(),handle=mountLighting(x.host,x.ctx);await handle.ready;
   x.host.querySelector('[data-light-model="dome1"]').handlers.click();
-  assert.equal(typeof x.opts?.hover,'function','따라오기');assert.match(x.opts.hint,/천장/);
+  assert.equal(typeof x.opts?.hover,'function','따라오기');assert.equal(x.opts.plane_m,2.6,'천장 높이에서 가리킴');assert.match(x.opts.hint,/천장/);
   x.opts.hover([1,1],{});await tick(200);
   assert.equal(x.requests.at(-1).body.dry_run,true);assert.ok(x.ghosts.at(-1),'유령 조명');
   await x.armFn([2,2],{});
@@ -232,7 +232,7 @@ test('벽등은 가까운 벽에 붙고, 테이블 램프는 아래 있는 가�
   const api=x.ctx.api;x.ctx.api=async(p,o)=>p.endsWith('/ceiling')&&!o?.method?{base:{mm:2600},mounts:{walls:[{id:'w1',a:[0,0],b:[4,0],inward:[0,1],thickness_m:.2}],supports:[{id:'obj:t1',kind:'surface',c:[2,2],yaw:0,w:1.2,d:.8,label:'식탁'}]}}:api(p,o);
   await handle.ready;await handle.refreshContext();
   x.host.querySelector('[data-light-model="sconce1"]').handlers.click();await x.armFn([1.5,.4],{});
-  let b=x.requests.at(-1).body;assert.equal(b.wall_id,'w1');assert.ok(Math.abs(b.center_xz[1]-.1)<1e-9);assert.ok(Math.abs(b.center_xz[0]-1.5)<1e-9);
+  let b=x.requests.at(-1).body;assert.equal(b.wall_id,'w1');assert.equal(b.height_mm,1600,'벽등 처음 높이');assert.ok(Math.abs(b.center_xz[1]-.1)<1e-9);assert.ok(Math.abs(b.center_xz[0]-1.5)<1e-9);
   x.host.querySelector('[data-light-model="table1"]').handlers.click();await x.armFn([2.3,2.1],{});
   b=x.requests.at(-1).body;assert.equal(b.support_id,'obj:t1');
   handle.dispose();
