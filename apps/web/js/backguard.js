@@ -31,6 +31,7 @@ export function stayOnBack({ win = window, doc = document, KeyEvent = globalThis
     if (b) b.click();
     else doc.body.dispatchEvent(new KeyEvent("keydown", { key: "Escape", bubbles: true }));
   };
+  if (win.navigator?.userActivation?.hasBeenActive) arm(); // 막 '3D로 만들기'를 누른 같은 문서: 바로 막아도 크롬이 건너뛰지 않는다
   win.addEventListener("pointerdown", arm, true);
   win.addEventListener("keydown", arm, true);
   win.addEventListener("popstate", onPop);

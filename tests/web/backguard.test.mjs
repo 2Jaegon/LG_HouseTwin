@@ -74,3 +74,13 @@ test('a page state pushed above the guard (product detail) is left to its owner'
   back(); // 이제 막아 둔 항목이 빠진다 → 창 닫기
   assert.equal(hp.clicks, 1);
 });
+
+test('a page already pressed (just made the house) is guarded right away', () => {
+  const { win, back } = fakeWindow();
+  win.navigator = { userActivation: { hasBeenActive: true } };
+  const hp = btn();
+  stayOnBack({ win, doc: fakeDoc({ '#hpClose': [hp] }), KeyEvent: class { constructor(t, o) { this.key = o.key; } } });
+  assert.equal(win.history.length, 2);
+  back();
+  assert.equal(hp.clicks, 1);
+});
