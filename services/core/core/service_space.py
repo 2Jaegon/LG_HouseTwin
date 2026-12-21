@@ -40,6 +40,9 @@ def _face(x: dict) -> list[float]:
     a, d = x.get("yaw_rad") or 0.0, x["size_m"][2] / 2 - 0.03
     return [round(x["center_xz"][0] + math.cos(a) * d, 4), round(x["center_xz"][1] + math.sin(a) * d, 4)]
 
+TALL_BLOCK = {"fridge", "appliance_tall", "oven_tall", "tall", "filler"}  # 키큰장 블록과 그 끝 틈막이판 (RULES.md tall_block_at_end)
+
+
 def _mm(v: float) -> str:
     return f"{round(v):,} mm"
 
@@ -89,6 +92,7 @@ def space_reasons(room, placements: list[dict], runs: list[dict], tri: dict | No
     kind = lambda x: x["cab"].get("kind")
     first = lambda k: next((x for x in cabs if kind(x) == k), None)
     fridge, sink, cook = first("fridge"), first("sink"), first("cooktop_base")
+    by = {x["placement_id"]: x for x in cabs}
     row_of = {row["id"]: (r["run_id"], i, len(t)) for r in runs for tier, t in (r.get("rows") or {}).items() if tier == "base"
               for i, row in enumerate(t)}
     lo, hi, tot = rule("triangle_leg_min"), rule("triangle_leg_max"), rule("triangle_total_max")
@@ -111,8 +115,10 @@ def space_reasons(room, placements: list[dict], runs: list[dict], tri: dict | No
                       "value": _mm(prep), "ok": prep >= rule("prep_min_w") - 1, "kind": "권장"})
     at_end = None
     if fridge and fridge["placement_id"] in row_of:
-        _, i, n = row_of[fridge["placement_id"]]
-        at_end = i in (0, n - 1)
+        rid, i, _ = row_of[fridge["placement_id"]]
+        row = [kind(by[r["id"]]) if r["id"] in by else None for r in next(r for r in runs if r["run_id"] == rid)["rows"]["base"]]
+        # 줄 끝까지 키큰 블록(키큰장·가전 키큰장)과 틈막이판만 있으면 끝 (냉장고 옆 팬트리, 옆 벽 틈막이판)
+        at_end = any(all(k in TALL_BLOCK for k in side) for side in (row[:i], row[i + 1:]))
         basis.append({"id": "tall_end", "label": "키큰 가전장은 줄 끝 (작업대가 끊기지 않게)", "value": "끝" if at_end else "가운데",
                       "ok": at_end, "kind": "권장"})
     uppers = [x for x in cabs if (x["cab"].get("run") or {}).get("tier") == "wall"]
@@ -138,6 +144,10 @@ def space_reasons(room, placements: list[dict], runs: list[dict], tri: dict | No
                                       else f"싱크 {_m(leg['sink_cook'])} ({leg_txt})" if leg else f"인덕션 칸 {_mm(w)}")
         elif k == "fridge":
             why[x["placement_id"]] = ("키큰 가전장은 줄 끝 · " if at_end else "") + f"칸 폭 {_mm(w)}"
+        elif k == "filler" and fridge and w > rule("side_wall_filler_w") and x["placement_id"] in row_of \
+                and row_of.get(fridge["placement_id"], (None,))[0] == row_of[x["placement_id"]][0] \
+                and abs(row_of[x["placement_id"]][1] - row_of[fridge["placement_id"]][1]) == 1:
+            why[x["placement_id"]] = f"냉장고 문이 열리게 {_mm(w)} 띄운 틈막이판"
         elif k == "filler":
             mine = _along(room, x)[0]
             wall_side = any(_seg_dist(x["center_xz"], a, b) <= x["size_m"][0] / 2 + 0.12
