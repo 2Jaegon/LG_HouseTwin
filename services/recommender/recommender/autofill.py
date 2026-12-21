@@ -77,7 +77,9 @@ def _plan_side(c: dict, z: dict, a: float, b: float, side: str, ends: dict) -> d
     # dw_first면 식기세척기를 싱크 앞(키큰장 쪽)에 둔다: 식세기 좌우를 둘 다 비교하려고 (service_plans)
     seq = []
     if ends[near] == "wall":
-        seq.append(_mod(f"fl_base_{near}", "base", "filler", None, "filler", fw, talls[0]["h"] if talls else BASE_H, 20))
+        first = talls[0] if talls else {}
+        filler = max(fw, first.get("wall_filler_mm", {}).get(near, 0))
+        seq.append(_mod(f"fl_base_{near}", "base", "filler", None, "filler", filler, first.get("h", BASE_H), 20))
     dmax = max((t["d"] for t in talls), default=0)
     hosts_h = [t["h"] for t in talls if t["kind"] in ("fridge", "oven_tall")]
     hh = max(hosts_h) if hosts_h else None

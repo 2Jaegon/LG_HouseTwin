@@ -372,12 +372,14 @@ class PlanMixin:
         geometry = models()
         scene = {x["placement_id"]: x for x in state["placements"]}
         chosen = {x["placement_id"] for x in placements}
-        hidden = set(self._hidden(p))
+        hidden = set(state.get("hidden_objects") or ())
         subjects = []
         for app in scene.values():
             ident = app["placement_id"]
+            if ident in hidden or app.get("cab"):
+                continue
             model = geometry.get(app["sku"])
-            if ident in hidden or app.get("cab") or (ident not in chosen and not model):
+            if ident not in chosen and not model:
                 continue
             prod = self._prod(app["sku"])
             if prod and motion_applicable(prod, model):

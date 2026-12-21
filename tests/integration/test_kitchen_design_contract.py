@@ -9,7 +9,7 @@ from api import main
 from core.models import Room
 from core.service import Service
 
-FRIDGE, KIMCHI, DW, COOK = "G646MEE021", "Z386MEE221", "DUB61TBE", "BEI3HRBLE"
+FRIDGE, KIMCHI, DW, COOK = "G646GBB341", "Z386MEE221", "DUB61TBE", "BEI3HRBLE"
 
 
 @pytest.fixture

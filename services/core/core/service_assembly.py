@@ -38,11 +38,15 @@ class AssemblyMixin:
         return a
 
     def _asm_default_apps(self) -> dict:
-        """고른 가전이 없을 때: 카탈로그 후보 맨 앞 모델(공식 기준 있는 모델 먼저). 추천 제품으로 표시하고 바꿀 수 있다."""
+        """고른 가전이 없을 때는 개폐 검증이 가능한 모델 중 카탈로그의 우선순위를 따른다."""
+        from recommender.appliance_motion import models, motion_applicable
+
+        motion = models()
         out = {}
         for key, (slot, _pre) in APP_SLOTS.items():
-            c = self._candidates(slot)
-            out[key] = {"sku": c[0]["sku"], "recommended": True} if c else None
+            verified = next((c["sku"] for c in self._candidates(slot)
+                             if c["sku"] in motion or not motion_applicable(self.catalog.get(c["sku"]))), None)
+            out[key] = {"sku": verified, "recommended": True} if verified else None
         return {"fridges": [out["fridge"]] if out["fridge"] else [], "dishwasher": out["dishwasher"], "cooktop": out["cooktop"]}
 
     def _asm_item(self, key: str, preset: str, sku: str | None, recommended: bool, parts: dict | None = None) -> dict:
@@ -64,6 +68,10 @@ class AssemblyMixin:
         o = cfg["outer_mm"]
         item = {"key": key, "preset": preset, "kind": cfg["kind"], "w": o["w"], "h": o["h"], "d": o["d"], "sku": sku,
                 "recommended": recommended}
+        if bay_rule:
+            from recommender.bay import fridge_wall_filler
+
+            item["wall_filler_mm"] = fridge_wall_filler(bay_rule, cfg)
         if sku and cfg["kind"] == "cooktop_base":
             cm = self.catalog.get(sku).cutout_mm
             if cm.w and cm.d:

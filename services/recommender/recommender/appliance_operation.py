@@ -64,6 +64,7 @@ def _projection(polygons, lo, hi):
 def _lane(floors, solids, x0, x1, radius, front):
     lo, hi = x0 - radius, x1 + radius
     end = _floor_section(floors, lo, hi, front)
+    within_floor = end > front + EPS
     before = [(a, b, solid) for solid, poly in solids for a, b in _projection([poly], lo, hi)]
     start = front
     stopper = None
@@ -79,11 +80,11 @@ def _lane(floors, solids, x0, x1, radius, front):
                 stopper = min((solid for a, _, solid in before if abs(a-initial) <= EPS),
                               key=lambda solid: solid["id"])
             break
-    return lo, hi, min(start, end), end, stopper
+    return lo, hi, min(start, end), end, stopper, within_floor
 
 
 def _open_ranges(lane, opened):
-    lo, hi, start, end, _ = lane
+    lo, hi, start, end, _, _ = lane
     occupied = _union((max(start, a), min(end, b)) for a, b in _projection(opened, lo, hi))
     clear, edge = [], start
     for a, b in occupied:
@@ -118,7 +119,7 @@ def _crossing(lanes, opened, radius):
 def _work_depth(lanes, opened):
     best = 0.
     stopper = None
-    for index, (lo, hi, start, end, solid) in enumerate(lanes):
+    for index, (lo, hi, start, end, solid, _) in enumerate(lanes):
         # 같은 자리에 열린 문이 있으면 그 끝에서 앞쪽으로 서고, 빈 반대쪽 자리도 검사한다.
         edge = max([start, *(b for a, b in _projection(opened, lo, hi) if a < end and b > start)])
         if index == 0 or end-edge > best:
@@ -179,6 +180,11 @@ def operation_checks(app, row, obstacles, floors, passage_mm, *, against=None, b
         work = [_lane(local_floor, polys, x, x, work_width/2, front) for x in points]
         pass_radius = passage_mm / 2000
         cross = [_lane(local_floor, polys, a, b, pass_radius, front) for a, b in zip(points, points[1:])] if pass_radius > 0 else []
+        # Trim only the aisle ends outside the floor. Missing floor between
+        # usable lanes and solid obstacles still block the crossing.
+        usable = [i for i, lane in enumerate(cross) if lane[5]]
+        if usable:
+            cross = cross[usable[0]:usable[-1] + 1]
         return work, cross, pass_radius
 
     work, cross, radius = lanes(solids)

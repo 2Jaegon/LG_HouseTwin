@@ -10,7 +10,7 @@ from core.service import Service
 from fastapi.testclient import TestClient
 
 APT = main.config.ROOT / "data" / "samples" / "apt_living_kitchen.usdz"
-SKUS = ["G646MEE021", "DUB61TBE", "BEI3HRBLE"]  # 냉장고 · 식기세척기 · 인덕션
+SKUS = ["G646GBB341", "DUB61TBE", "BEI3HRBLE"]  # 냉장고 · 식기세척기 · 인덕션
 KITCHEN_STORAGE = {"o1", "o2", "o3", "o4"}  # 예시 집 벽 1 앞 주방 수납장 (스캔)
 
 

@@ -80,6 +80,17 @@ def test_tall_side_right_mirrors_block():
     assert base[-2]["key"] == "fridge1" and base[-1]["role"] == "filler"
 
 
+@pytest.mark.parametrize(("side", "filler_end", "required"), [("l", 0, 100), ("r", -1, 110)])
+def test_fridge_at_wall_keeps_the_requested_hinge_clearance(side, filler_end, required):
+    fridge = {**FRIDGE, "wall_filler_mm": {"l": 100, "r": 110}}
+    p = fill_wall(ctx(tall=[fridge], tall_side=side))
+    assert p["ok"], p["issues"]
+    base = row(p)
+    assert base[filler_end]["role"] == "filler"
+    assert base[filler_end]["w"] == required
+    assert next(m for m in base if m["key"] == "fridge1")["w"] == FRIDGE["w"]
+
+
 @pytest.mark.parametrize("side", ["l", "r"])
 def test_authored_wall_roles_keep_wall_start_to_end_order(side):
     plan = fill_wall(ctx(tall_side=side, base_order=["sink", "cooktop", "dishwasher"]))

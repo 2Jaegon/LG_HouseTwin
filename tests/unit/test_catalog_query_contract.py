@@ -21,9 +21,11 @@ def product(sku="CHECK-A", category="water_purifier", **changes):
 
 
 def test_every_registered_exact_sku_is_the_first_result(real_catalog):
+    from core.catalog_query import query_products
+
     wrong = []
     for p in real_catalog.products:
-        found = real_catalog.search(query=p.sku)
+        found = query_products(real_catalog.products, p.sku)
         if not found or found[0].sku != p.sku:
             wrong.append((p.sku, found[0].sku if found else None))
     assert wrong == []
