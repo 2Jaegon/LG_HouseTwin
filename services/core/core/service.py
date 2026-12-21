@@ -1765,10 +1765,33 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             seen[pid] = key
             if self._tidy_auto_zones(pid, p, zones):
                 zones = self.db.list("zone", parent=pid)
+            if self._unsliver_zones(pid, zones):
+                zones = self.db.list("zone", parent=pid)
             if self._number_zones(pid, zones):
                 zones = self.db.list("zone", parent=pid)
             seen[pid] = tuple((z["zone_id"], z.get("name"), len(z.get("polygon_m") or [])) for z in zones)
         return zones
+
+    def _unsliver_zones(self, pid: str, zones: list[dict]) -> bool:
+        """12-21 전에 겹친 영역을 자르면 옆 영역 테두리를 따라 1~2 cm 실오라기가 붙은 채 저장됐다 (core.zone_clip.unsliver).
+        그 기타를 고르면 옆 주방 테두리까지 같이 골라져 보였다. 실오라기만 떼어 다시 저장한다. 바꾼 게 있으면 True"""
+        from recommender.fit import zone_walls
+
+        from .kitchen_area import poly_area
+        from .zone_clip import unsliver
+        changed, room = False, None
+        for z in zones:
+            poly = z.get("polygon_m") or []
+            new = unsliver(poly) if len(poly) >= 3 else None
+            if new is None or abs(poly_area(new) - poly_area(poly)) > 0.05 * poly_area(poly):
+                continue
+            room = room or self.get_room(pid)
+            zz = Zone(zone_id=z["zone_id"], purpose=z["purpose"], polygon_m=new)
+            self.db.put("zone", z["zone_id"], {**z, "polygon_m": zz.polygon_m, "wall_ids": z.get("wall_ids") or [],
+                                               "auto_wall_ids": [w.wall_id for w in zone_walls(room, zz, self.fit_cfg)]},
+                        parent=pid)
+            changed = True
+        return changed
 
     NUMBERED_PURPOSES = ("bedroom", "room", "bathroom")
 
