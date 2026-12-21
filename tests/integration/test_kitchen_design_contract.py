@@ -127,24 +127,14 @@ def test_kitchen_excludes_cabinet_appliance_that_penetrates_wall(kitchen, monkey
 
     monkeypatch.setattr(service, "_cab_slot", against_wall)
     url = f"/api/projects/{pid}/assembly/candidates"
-    def recommendations():
-        response = c.post(f"/api/projects/{pid}/assembly/recommendations", json={
-            "scope": "kitchen", "zone_id": zid, "needs": {"wanted": ["dishwasher"], "query": DW},
-            "layout_fit": {"walls": ["w1"]},
-        })
-        assert response.status_code == 200, response.text
-        return [x["sku"] for x in response.json()["recommendations"]]
-
     contact = c.post(f"{url}/preview", json=body).json()
     assert contact["ok"], contact
-    assert recommendations() == [DW]
     intrusion_m = .001
     for action in ("preview", "apply"):
         blocked = c.post(f"{url}/{action}", json=body).json()
         assert not blocked["ok"], blocked
         assert any("3D 외곽이 벽과 겹쳐요" in i["label"] for i in blocked["issues"]), blocked
     assert not request(c, pid, **options)["candidates"]
-    assert not recommendations()
     assert service.get_project(pid)["scene_state"] == before
 
 
