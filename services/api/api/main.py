@@ -1040,6 +1040,35 @@ def area_design_apply(pid: str, body: AreaDesignApplyIn, s: Service = S):
     return s.area_design(pid, body.model_dump(exclude_none=True), commit=True)
 
 
+class FurnitureOpIn(BaseModel):
+    model_config = {"extra": "ignore"}  # 제안 카드의 설명 칸(label, why 등)은 받아도 쓰지 않는다
+    op: Literal["hide", "remove", "add"]
+    object_id: Optional[str] = Field(None, max_length=80)
+    placement_id: Optional[str] = Field(None, max_length=80)
+    sku: Optional[str] = Field(None, max_length=120)
+    center_xz: Optional[list[float]] = Field(None, min_length=2, max_length=2)
+    yaw_rad: Optional[float] = None
+    expect: Optional[dict] = None
+
+
+class FurnitureStyleIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    zone_id: str = Field(min_length=1, max_length=40)
+    ops: list[FurnitureOpIn] = Field(min_length=1, max_length=24)
+
+
+@app.post("/api/projects/{pid}/design/furniture/preview")
+def furniture_style_preview(pid: str, body: FurnitureStyleIn, s: Service = S):
+    """하우니 가구 제안 미리 보기: 저장하지 않고 바뀐 장면만 돌려준다 (core/service_furniture_style.py)."""
+    return s.furniture_style_preview(pid, body.zone_id, [o.model_dump(exclude_none=True) for o in body.ops])
+
+
+@app.post("/api/projects/{pid}/design/furniture/apply")
+def furniture_style_apply(pid: str, body: FurnitureStyleIn, s: Service = S):
+    """'이 안 적용': 최신 장면으로 다시 확인하고 저장. 되돌리기 한 번(/assembly/undo)에 모두 돌아간다."""
+    return s.furniture_style_apply(pid, body.zone_id, [o.model_dump(exclude_none=True) for o in body.ops])
+
+
 class DesignStyleIn(BaseModel):
     # 스타일만, 사진만(그 사진의 첫 스타일), 또는 둘 다
     style: Optional[Literal["french_classic", "nordic", "mediterranean", "modern", "minimal", "natural", "white", "dark", "hotel",

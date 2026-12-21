@@ -1,0 +1,5025 @@
+{
+ "_note": "tools/furniture/style_traits.py가 만든다. 손으로 고치지 않는다. 규칙은 recommender/furniture_traits.py.",
+ "source": {
+  "catalog": "apps/web/models/furniture2/catalog.json",
+  "collections": [
+   "HouseTwin Furniture Web v2",
+   "HouseTwin Furniture Web v2 · living reference add-on"
+  ],
+  "added_commit": "33cdc351",
+  "units": {
+   "catalog": "mm",
+   "glb": "m"
+  },
+  "up_axis": "Y",
+  "front_axis": "+Z",
+  "origin": "floor footprint center",
+  "dimensions_verified": false
+ },
+ "not_candidates": [
+  {
+   "what": "apps/web/models/furniture/*.glb (decor:sofa, decor:table …)",
+   "reason": "스캔 크기에 맞춰 늘이는 단순 모델"
+  },
+  {
+   "what": "스캔 가구 대체 상자",
+   "reason": "상세 모델이 아님"
+  }
+ ],
+ "variants": {
+  "bar_slim": {
+   "category": "chair",
+   "label": "슬림 메탈 바 체어",
+   "sizes": [
+    {
+     "id": "chair_bar_slim_s",
+     "sku": "decor:chair_bar_slim_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/chair_bar_slim_s/chair_bar_slim_s.glb",
+     "mm": {
+      "w": 414.85,
+      "d": 444.91,
+      "h": 829.58
+     },
+     "seats": 1
+    },
+    {
+     "id": "chair_bar_slim_m",
+     "sku": "decor:chair_bar_slim_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/chair_bar_slim_m/chair_bar_slim_m.glb",
+     "mm": {
+      "w": 444.86,
+      "d": 474.92,
+      "h": 879.51
+     },
+     "seats": 1
+    },
+    {
+     "id": "chair_bar_slim_l",
+     "sku": "decor:chair_bar_slim_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/chair_bar_slim_l/chair_bar_slim_l.glb",
+     "mm": {
+      "w": 474.87,
+      "d": 504.92,
+      "h": 929.44
+     },
+     "seats": 1
+    }
+   ],
+   "material_slots": [
+    "chrome",
+    "fabric",
+    "legs"
+   ],
+   "dimension_source": "사진을 참고한 배치용 추정 치수",
+   "materials": [
+    "metal",
+    "fabric"
+   ],
+   "material_share": {
+    "metal": 0.627,
+    "fabric": 0.373
+   },
+   "color": {
+    "hex": "#6B6F71",
+    "family": "grey",
+    "body_hex": "#92938E",
+    "lum": 0.574,
+    "tone": "mid"
+   },
+   "forms": [
+    "curved",
+    "legs_visible",
+    "slim"
+   ],
+   "style_scores": {
+    "nordic": 0.0,
+    "french_classic": -0.5,
+    "modern": 1,
+    "minimal": 0,
+    "natural": 0,
+    "mediterranean": 0.5,
+    "white": 0,
+    "dark": 0,
+    "hotel": 0.25,
+    "vintage": 0
+   },
+   "style_tags": [],
+   "evidence": {
+    "materials": "materialSlots chrome, fabric, legs / GLB 겉넓이 metal 63%, fabric 37%",
+    "color": "GLB metal 재질 평균색 #6B6F71, 겉모습 전체 평균 #92938E (밝기 0.574)",
+    "forms": "부품 Back_support, Black_bar_seat, Curved_back_rail, Foot_rest, Splayed_leg, Upholstered_seat / 카탈로그 이름 '슬림 메탈 바 체어'"
+   }
+  },
+  "black_curve": {
+   "category": "chair",
+   "label": "블랙 곡선 프레임 의자",
+   "sizes": [
+    {
+     "id": "chair_black_curve_s",
+     "sku": "decor:chair_black_curve_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/chair_black_curve_s/chair_black_curve_s.glb",
+     "mm": {
+      "w": 477.58,
+      "d": 514.87,
+      "h": 743.76
+     },
+     "seats": 1
+    },
+    {
+     "id": "chair_black_curve_m",
+     "sku": "decor:chair_black_curve_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/chair_black_curve_m/chair_black_curve_m.glb",
+     "mm": {
+      "w": 505.18,
+      "d": 544.87,
+      "h": 773.76
+     },
+     "seats": 1
+    },
+    {
+     "id": "chair_black_curve_l",
+     "sku": "decor:chair_black_curve_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/chair_black_curve_l/chair_black_curve_l.glb",
+     "mm": {
+      "w": 534.78,
+      "d": 574.87,
+      "h": 803.76
+     },
+     "seats": 1
+    }
+   ],
+   "material_slots": [
+    "fabric",
+    "legs"
+   ],
+   "dimension_source": "사진을 참고한 배치용 추정 치수",
+   "materials": [
+    "fabric",
+    "metal"
+   ],
+   "material_share": {
+    "fabric": 0.673,
+    "metal": 0.327
+   },
+   "color": {
+    "hex": "#D4CFBF",
+    "family": "cream",
+    "body_hex": "#9A978D",
+    "lum": 0.592,
+    "tone": "mid"
+   },
+   "forms": [
+    "curved",
+    "legs_visible"
+   ],
+   "style_scores": {
+    "nordic": 1.5,
+    "french_classic": 0.5,
+    "modern": 1,
+    "minimal": 0.5,
+    "natural": 0.5,
+    "mediterranean": 0.5,
+    "white": 1.5,
+    "dark": 0,
+    "hotel": 0.25,
+    "vintage": 0
+   },
+   "style_tags": [],
+   "evidence": {
+    "materials": "materialSlots fabric, legs / GLB 겉넓이 fabric 67%, metal 33%",
+    "color": "GLB fabric 재질 평균색 #D4CFBF, 겉모습 전체 평균 #9A978D (밝기 0.592)",
+    "forms": "부품 Back_support, Curved_back_rail, Splayed_leg, Upholstered_seat / 카탈로그 이름 '블랙 곡선 프레임 의자'"
+   }
+  },
+  "boucle_mustard": {
+   "category": "armchair",
+   "label": "머스터드 부클레 라운지체어",
+   "sizes": [
+    {
+     "id": "armchair_boucle_mustard_s",
+     "sku": "decor:armchair_boucle_mustard_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/armchair_boucle_mustard_s/armchair_boucle_mustard_s.glb",
+     "mm": {
+      "w": 787.6,
+      "d": 722.78,
+      "h": 698.4
+     },
+     "seats": 1
+    },
+    {
+     "id": "armchair_boucle_mustard_m",
+     "sku": "decor:armchair_boucle_mustard_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/armchair_boucle_mustard_m/armchair_boucle_mustard_m.glb",
+     "mm": {
+      "w": 848.4,
+      "d": 772.88,
+      "h": 737.2
+     },
+     "seats": 1
+    },
+    {
+     "id": "armchair_boucle_mustard_l",
+     "sku": "decor:armchair_boucle_mustard_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/armchair_boucle_mustard_l/armchair_boucle_mustard_l.glb",
+     "mm": {
+      "w": 909.2,
+      "d": 822.97,
+      "h": 776.0
+     },
+     "seats": 1
+    }
+   ],
+   "material_slots": [
+    "fabric.001",
+    "legs"
+   ],
+   "dimension_source": "사진을 참고한 배치용 추정 치수",
+   "materials": [
+    "fabric",
+    "metal"
+   ],
+   "material_share": {
+    "fabric": 0.936,
+    "metal": 0.064
+   },
+   "color": {
+    "hex": "#734D0E",
+    "family": "mustard",
+    "body_hex": "#6E4A10",
+    "lum": 0.304,
+    "tone": "dark"
+   },
+   "forms": [
+    "legs_visible"
+   ],
+   "style_scores": {
+    "nordic": 1.0,
+    "french_classic": 0,
+    "modern": 0,
+    "minimal": 0,
+    "natural": 0,
+    "mediterranean": 0,
+    "white": 0,
+    "dark": 1,
+    "hotel": 0,
+    "vintage": 2
+   },
+   "style_tags": [
+    "vintage"
+   ],
+   "evidence": {
+    "materials": "materialSlots fabric.001, legs / GLB 겉넓이 fabric 94%, metal 6%",
+    "color": "GLB fabric 재질 평균색 #734D0E, 겉모습 전체 평균 #6E4A10 (밝기 0.304)",
+    "forms": "부품 Black_blade_foot, Continuous_boucle_wrap, Round_boucle_seat, Round_upholstered_base / 카탈로그 이름 '머스터드 부클레 라운지체어'"
+   }
+  },
+  "camel_modular_left": {
+   "category": "sofa",
+   "label": "카멜 가죽 모듈 카우치 · 좌",
+   "sizes": [
+    {
+     "id": "sofa_camel_modular_left_s",
+     "sku": "decor:sofa_camel_modular_left_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/sofa_camel_modular_left_s/sofa_camel_modular_left_s.glb",
+     "mm": {
+      "w": 2245.0,
+      "d": 1527.5,
+      "h": 811.21
+     },
+     "seats": 3
+    },
+    {
+     "id": "sofa_camel_modular_left_m",
+     "sku": "decor:sofa_camel_modular_left_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/sofa_camel_modular_left_m/sofa_camel_modular_left_m.glb",
+     "mm": {
+      "w": 3045.0,
+      "d": 1727.5,
+      "h": 833.22
+     },
+     "seats": 4
+    },
+    {
+     "id": "sofa_camel_modular_left_l",
+     "sku": "decor:sofa_camel_modular_left_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/sofa_camel_modular_left_l/sofa_camel_modular_left_l.glb",
+     "mm": {
+      "w": 3945.0,
+      "d": 1927.5,
+      "h": 863.16
+     },
+     "seats": 6
+    }
+   ],
+   "material_slots": [
+    "chrome",
+    "leather.001",
+    "seam.001"
+   ],
+   "dimension_source": "사진을 참고한 배치용 추정 치수",
+   "materials": [
+    "leather",
+    "metal"
+   ],
+   "material_share": {
+    "leather": 0.992,
+    "metal": 0.008
+   },
+   "color": {
+    "hex": "#5C381F",
+    "family": "cognac",
+    "body_hex": "#5D3921",
+    "lum": 0.247,
+    "tone": "dark"
+   },
+   "forms": [
+    "chaise",
+    "chaise_left",
+    "legs_visible",
+    "modular",
+    "straight"
+   ],
+   "style_scores": {
+    "nordic": 0.0,
+    "french_classic": 1.0,
+    "modern": 1.0,
+    "minimal": 0.5,
+    "natural": 0,
+    "mediterranean": 0,
+    "white": 0,
+    "dark": 1,
+    "hotel": 1,
+    "vintage": 2.0
+   },
+   "style_tags": [
+    "vintage"
+   ],
+   "evidence": {
+    "materials": "materialSlots chrome, leather.001, seam.001 / GLB 겉넓이 leather 99%, metal 1%",
+    "color": "GLB leather 재질 평균색 #5C381F, 겉모습 전체 평균 #5D3921 (밝기 0.247)",
+    "forms": "부품 Arm_upholstered_foundation, Back_cushion, Back_shell, Camel_loose_pillow, Cushion_edge, Individual_module_base, Module_chrome_foot, Sitting_cushion, Upholstered_arm / 카탈로그 이름 '카멜 가죽 모듈 카우치 · 좌'"
+   }
+  },
+  "camel_modular_right": {
+   "category": "sofa",
+   "label": "카멜 가죽 모듈 카우치 · 우",
+   "sizes": [
+    {
+     "id": "sofa_camel_modular_right_s",
+     "sku": "decor:sofa_camel_modular_right_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/sofa_camel_modular_right_s/sofa_camel_modular_right_s.glb",
+     "mm": {
+      "w": 2245.0,
+      "d": 1527.5,
+      "h": 811.21
+     },
+     "seats": 3
+    },
+    {
+     "id": "sofa_camel_modular_right_m",
+     "sku": "decor:sofa_camel_modular_right_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/sofa_camel_modular_right_m/sofa_camel_modular_right_m.glb",
+     "mm": {
+      "w": 3045.0,
+      "d": 1727.5,
+      "h": 833.22
+     },
+     "seats": 4
+    },
+    {
+     "id": "sofa_camel_modular_right_l",
+     "sku": "decor:sofa_camel_modular_right_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/sofa_camel_modular_right_l/sofa_camel_modular_right_l.glb",
+     "mm": {
+      "w": 3945.0,
+      "d": 1927.5,
+      "h": 863.16
+     },
+     "seats": 6
+    }
+   ],
+   "material_slots": [
+    "chrome",
+    "leather.001",
+    "seam.001"
+   ],
+   "dimension_source": "사진을 참고한 배치용 추정 치수",
+   "materials": [
+    "leather",
+    "metal"
+   ],
+   "material_share": {
+    "leather": 0.992,
+    "metal": 0.008
+   },
+   "color": {
+    "hex": "#5C381F",
+    "family": "cognac",
+    "body_hex": "#5D3921",
+    "lum": 0.247,
+    "tone": "dark"
+   },
+   "forms": [
+    "chaise",
+    "chaise_right",
+    "legs_visible",
+    "modular",
+    "straight"
+   ],
+   "style_scores": {
+    "nordic": 0.0,
+    "french_classic": 1.0,
+    "modern": 1.0,
+    "minimal": 0.5,
+    "natural": 0,
+    "mediterranean": 0,
+    "white": 0,
+    "dark": 1,
+    "hotel": 1,
+    "vintage": 2.0
+   },
+   "style_tags": [
+    "vintage"
+   ],
+   "evidence": {
+    "materials": "materialSlots chrome, leather.001, seam.001 / GLB 겉넓이 leather 99%, metal 1%",
+    "color": "GLB leather 재질 평균색 #5C381F, 겉모습 전체 평균 #5D3921 (밝기 0.247)",
+    "forms": "부품 Arm_upholstered_foundation, Back_cushion, Back_shell, Camel_loose_pillow, Cushion_edge, Individual_module_base, Module_chrome_foot, Sitting_cushion, Upholstered_arm / 카탈로그 이름 '카멜 가죽 모듈 카우치 · 우'"
+   }
+  },
+  "capsule_white": {
+   "category": "coffee_table",
+   "label": "화이트 캡슐 소파 테이블",
+   "sizes": [
+    {
+     "id": "coffee_table_capsule_white_s",
+     "sku": "decor:coffee_table_capsule_white_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/coffee_table_capsule_white_s/coffee_table_capsule_white_s.glb",
+     "mm": {
+      "w": 899.66,
+      "d": 420.0,
+      "h": 330.0
+     },
+     "seats": null
+    },
+    {
+     "id": "coffee_table_capsule_white_m",
+     "sku": "decor:coffee_table_capsule_white_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/coffee_table_capsule_white_m/coffee_table_capsule_white_m.glb",
+     "mm": {
+      "w": 1199.59,
+      "d": 500.0,
+      "h": 350.0
+     },
+     "seats": null
+    },
+    {
+     "id": "coffee_table_capsule_white_l",
+     "sku": "decor:coffee_table_capsule_white_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/coffee_table_capsule_white_l/coffee_table_capsule_white_l.glb",
+     "mm": {
+      "w": 1499.53,
+      "d": 580.0,
+      "h": 370.0
+     },
+     "seats": null
+    }
+   ],
+   "material_slots": [
+    "finish"
+   ],
+   "dimension_source": "사진을 참고한 배치용 추정 치수",
+   "materials": [
+    "painted"
+   ],
+   "material_share": {
+    "painted": 1.0
+   },
+   "color": {
+    "hex": "#EEECE5",
+    "family": "white",
+    "body_hex": "#EEECE5",
+    "lum": 0.925,
+    "tone": "light"
+   },
+   "forms": [
+    "legs_visible",
+    "oval"
+   ],
+   "style_scores": {
+    "nordic": 2.0,
+    "french_classic": 1,
+    "modern": 1.0,
+    "minimal": 2,
+    "natural": 0,
+    "mediterranean": 0,
+    "white": 2.5,
+    "dark": 0,
+    "hotel": 0,
+    "vintage": 0
+   },
+   "style_tags": [
+    "white",
+    "minimal",
+    "nordic"
+   ],
+   "evidence": {
+    "materials": "materialSlots finish / GLB 겉넓이 painted 100%",
+    "color": "GLB painted 재질 평균색 #EEECE5, 겉모습 전체 평균 #EEECE5 (밝기 0.925)",
+    "forms": "부품 Rounded_slab_leg, Stadium_white_top / 카탈로그 이름 '화이트 캡슐 소파 테이블'"
+   }
+  },
+  "cloud_cream": {
+   "category": "sofa",
+   "label": "클라우드 모듈 소파",
+   "sizes": [
+    {
+     "id": "sofa_cloud_cream_s",
+     "sku": "decor:sofa_cloud_cream_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/sofa_cloud_cream_s/sofa_cloud_cream_s.glb",
+     "mm": {
+      "w": 2100.0,
+      "d": 970.0,
+      "h": 772.99
+     },
+     "seats": 2
+    },
+    {
+     "id": "sofa_cloud_cream_m",
+     "sku": "decor:sofa_cloud_cream_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/sofa_cloud_cream_m/sofa_cloud_cream_m.glb",
+     "mm": {
+      "w": 2800.0,
+      "d": 1020.0,
+      "h": 772.99
+     },
+     "seats": 3
+    },
+    {
+     "id": "sofa_cloud_cream_l",
+     "sku": "decor:sofa_cloud_cream_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/sofa_cloud_cream_l/sofa_cloud_cream_l.glb",
+     "mm": {
+      "w": 3500.0,
+      "d": 1070.0,
+      "h": 772.99
+     },
+     "seats": 4
+    }
+   ],
+   "material_slots": [
+    "fabric"
+   ],
+   "dimension_source": "사진을 참고한 배치용 추정 치수",
+   "materials": [
+    "fabric"
+   ],
+   "material_share": {
+    "fabric": 1.0
+   },
+   "color": {
+    "hex": "#C9BFA8",
+    "family": "cream",
+    "body_hex": "#C9BFA8",
+    "lum": 0.751,
+    "tone": "light"
+   },
+   "forms": [
+    "curved",
+    "modular",
+    "rounded_arm"
+   ],
+   "style_scores": {
+    "nordic": 2.0,
+    "french_classic": 1.0,
+    "modern": 0,
+    "minimal": 0.5,
+    "natural": 0.5,
+    "mediterranean": 0.5,
+    "white": 2.0,
+    "dark": 0,
+    "hotel": 0,
+    "vintage": 0
+   },
+   "style_tags": [
+    "nordic",
+    "white"
+   ],
+   "evidence": {
+    "materials": "materialSlots fabric / GLB 겉넓이 fabric 100%",
+    "color": "GLB fabric 재질 평균색 #C9BFA8, 겉모습 전체 평균 #C9BFA8 (밝기 0.751)",
+    "forms": "부품 Back_shell, Cloud_module_base, Cloud_recessed_foundation, Cloud_seat_lobe, Loose_back_cushion, Loose_pillow, Rounded_arm / 카탈로그 이름 '클라우드 모듈 소파'"
+   }
+  },
+  "cognac_headrest": {
+   "category": "sofa",
+   "label": "코냑 가죽 헤드레스트 소파",
+   "sizes": [
+    {
+     "id": "sofa_cognac_headrest_s",
+     "sku": "decor:sofa_cognac_headrest_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/sofa_cognac_headrest_s/sofa_cognac_headrest_s.glb",
+     "mm": {
+      "w": 1959.6,
+      "d": 1001.9,
+      "h": 901.9
+     },
+     "seats": 2
+    },
+    {
+     "id": "sofa_cognac_headrest_m",
+     "sku": "decor:sofa_cognac_headrest_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/sofa_cognac_headrest_m/sofa_cognac_headrest_m.glb",
+     "mm": {
+      "w": 2719.6,
+      "d": 1001.9,
+      "h": 901.9
+     },
+     "seats": 3
+    },
+    {
+     "id": "sofa_cognac_headrest_l",
+     "sku": "decor:sofa_cognac_headrest_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/sofa_cognac_headrest_l/sofa_cognac_headrest_l.glb",
+     "mm": {
+      "w": 3479.6,
+      "d": 1001.9,
+      "h": 901.9
+     },
+     "seats": 4
+    }
+   ],
+   "material_slots": [
+    "leather_cognac",
+    "leg_metal"
+   ],
+   "dimension_source": "사진 기반 추정 (실측 아님): 사진 속 크기를 아는 물건과 비율 비교 + 기획 추정",
+   "materials": [
+    "leather",
+    "metal"
+   ],
+   "material_share": {
+    "leather": 0.997,
+    "metal": 0.003
+   },
+   "color": {
+    "hex": "#8C5536",
+    "family": "cognac",
+    "body_hex": "#8C5536",
+    "lum": 0.37,
+    "tone": "mid"
+   },
+   "forms": [
+    "headrest",
+    "legs_visible",
+    "straight"
+   ],
+   "style_scores": {
+    "nordic": 0.0,
+    "french_classic": 1.0,
+    "modern": 1.0,
+    "minimal": 0.5,
+    "natural": 0,
+    "mediterranean": 0,
+    "white": 0,
+    "dark": 0,
+    "hotel": 1,
+    "vintage": 2.0
+   },
+   "style_tags": [
+    "vintage"
+   ],
+   "evidence": {
+    "materials": "materialSlots leather_cognac, leg_metal / GLB 겉넓이 leather 100%, metal 0%",
+    "color": "GLB leather 재질 평균색 #8C5536, 겉모습 전체 평균 #8C5536 (밝기 0.37)",
+    "forms": "부품 Body_leather, Legs / 카탈로그 이름 '코냑 가죽 헤드레스트 소파'"
+   }
+  },
+  "cognac_lounge_module": {
+   "category": "armchair",
+   "label": "코냑 가죽 라운지 모듈",
+   "sizes": [
+    {
+     "id": "armchair_cognac_lounge_module_s",
+     "sku": "decor:armchair_cognac_lounge_module_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/armchair_cognac_lounge_module_s/armchair_cognac_lounge_module_s.glb",
+     "mm": {
+      "w": 805.7,
+      "d": 1007.6,
+      "h": 722.3
+     },
+     "seats": 1
+    },
+    {
+     "id": "armchair_cognac_lounge_module_m",
+     "sku": "decor:armchair_cognac_lounge_module_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/armchair_cognac_lounge_module_m/armchair_cognac_lounge_module_m.glb",
+     "mm": {
+      "w": 905.7,
+      "d": 1057.6,
+      "h": 722.3
+     },
+     "seats": 1
+    },
+    {
+     "id": "armchair_cognac_lounge_module_l",
+     "sku": "decor:armchair_cognac_lounge_module_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/armchair_cognac_lounge_module_l/armchair_cognac_lounge_module_l.glb",
+     "mm": {
+      "w": 1005.7,
+      "d": 1107.6,
+      "h": 722.3
+     },
+     "seats": 1
+    }
+   ],
+   "material_slots": [
+    "leather_cognac",
+    "leg_metal"
+   ],
+   "dimension_source": "사진 기반 추정 (실측 아님): 사진 속 크기를 아는 물건과 비율 비교 + 기획 추정",
+   "materials": [
+    "leather",
+    "metal"
+   ],
+   "material_share": {
+    "leather": 0.995,
+    "metal": 0.005
+   },
+   "color": {
+    "hex": "#8C5536",
+    "family": "cognac",
+    "body_hex": "#8C5536",
+    "lum": 0.37,
+    "tone": "mid"
+   },
+   "forms": [
+    "legs_visible",
+    "modular"
+   ],
+   "style_scores": {
+    "nordic": -0.5,
+    "french_classic": 1.0,
+    "modern": 0.5,
+    "minimal": 0,
+    "natural": 0,
+    "mediterranean": 0,
+    "white": 0,
+    "dark": 0,
+    "hotel": 1,
+    "vintage": 2.0
+   },
+   "style_tags": [
+    "vintage"
+   ],
+   "evidence": {
+    "materials": "materialSlots leather_cognac, leg_metal / GLB 겉넓이 leather 100%, metal 0%",
+    "color": "GLB leather 재질 평균색 #8C5536, 겉모습 전체 평균 #8C5536 (밝기 0.37)",
+    "forms": "부품 Body_leather, Legs / 카탈로그 이름 '코냑 가죽 라운지 모듈'"
+   }
+  },
+  "cognac_slim": {
+   "category": "sofa",
+   "label": "코냑 가죽 슬림 소파",
+   "sizes": [
+    {
+     "id": "sofa_cognac_slim_s",
+     "sku": "decor:sofa_cognac_slim_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/sofa_cognac_slim_s/sofa_cognac_slim_s.glb",
+     "mm": {
+      "w": 1795.0,
+      "d": 857.5,
+      "h": 763.36
+     },
+     "seats": 2
+    },
+    {
+     "id": "sofa_cognac_slim_m",
+     "sku": "decor:sofa_cognac_slim_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/sofa_cognac_slim_m/sofa_cognac_slim_m.glb",
+     "mm": {
+      "w": 2395.0,
+      "d": 907.5,
+      "h": 793.3
+     },
+     "seats": 3
+    },
+    {
+     "id": "sofa_cognac_slim_l",
+     "sku": "decor:sofa_cognac_slim_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/sofa_cognac_slim_l/sofa_cognac_slim_l.glb",
+     "mm": {
+      "w": 2995.0,
+      "d": 957.5,
+      "h": 823.24
+     },
+     "seats": 4
+    }
+   ],
+   "material_slots": [
+    "leather.001",
+    "legs",
+    "seam.001"
+   ],
+   "dimension_source": "사진을 참고한 배치용 추정 치수",
+   "materials": [
+    "leather",
+    "metal"
+   ],
+   "material_share": {
+    "leather": 0.991,
+    "metal": 0.009
+   },
+   "color": {
+    "hex": "#471B09",
+    "family": "brown",
+    "body_hex": "#471B09",
+    "lum": 0.137,
+    "tone": "dark"
+   },
+   "forms": [
+    "legs_visible",
+    "modular",
+    "slim",
+    "straight"
+   ],
+   "style_scores": {
+    "nordic": 0.0,
+    "french_classic": 0.5,
+    "modern": 1.0,
+    "minimal": 0.5,
+    "natural": 0,
+    "mediterranean": 0,
+    "white": 0,
+    "dark": 2,
+    "hotel": 1,
+    "vintage": 1.0
+   },
+   "style_tags": [
+    "dark"
+   ],
+   "evidence": {
+    "materials": "materialSlots leather.001, legs, seam.001 / GLB 겉넓이 leather 99%, metal 1%",
+    "color": "GLB leather 재질 평균색 #471B09, 겉모습 전체 평균 #471B09 (밝기 0.137)",
+    "forms": "부품 Arm_upholstered_foundation, Back_cushion, Back_shell, Cushion_edge, Individual_module_base, Module_chrome_foot, Sitting_cushion, Upholstered_arm / 카탈로그 이름 '코냑 가죽 슬림 소파'"
+   }
+  },
+  "compact_oak_shelf": {
+   "category": "island",
+   "label": "화이트 오크 · 오픈 엔드 아일랜드",
+   "sizes": [
+    {
+     "id": "island_compact_oak_shelf_s",
+     "sku": "decor:island_compact_oak_shelf_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/island_compact_oak_shelf_s/island_compact_oak_shelf_s.glb",
+     "mm": {
+      "w": 1000.0,
+      "d": 669.0,
+      "h": 900.0
+     },
+     "seats": null
+    },
+    {
+     "id": "island_compact_oak_shelf_m",
+     "sku": "decor:island_compact_oak_shelf_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/island_compact_oak_shelf_m/island_compact_oak_shelf_m.glb",
+     "mm": {
+      "w": 1400.0,
+      "d": 769.0,
+      "h": 900.0
+     },
+     "seats": null
+    },
+    {
+     "id": "island_compact_oak_shelf_l",
+     "sku": "decor:island_compact_oak_shelf_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/island_compact_oak_shelf_l/island_compact_oak_shelf_l.glb",
+     "mm": {
+      "w": 1800.0,
+      "d": 869.0,
+      "h": 900.0
+     },
+     "seats": null
+    }
+   ],
+   "material_slots": [
+    "finish",
+    "interior",
+    "wood.001"
+   ],
+   "dimension_source": "사진을 참고한 배치용 추정 치수",
+   "materials": [
+    "oak",
+    "painted"
+   ],
+   "material_share": {
+    "oak": 0.844,
+    "painted": 0.156
+   },
+   "color": {
+    "hex": "#BDA887",
+    "family": "oak",
+    "body_hex": "#C5B396",
+    "lum": 0.709,
+    "tone": "light"
+   },
+   "forms": [
+    "handleless",
+    "open_shelf",
+    "plinth",
+    "straight"
+   ],
+   "style_scores": {
+    "nordic": 3.5,
+    "french_classic": 0,
+    "modern": 1.5,
+    "minimal": 3.0,
+    "natural": 1.5,
+    "mediterranean": 0.5,
+    "white": 0.5,
+    "dark": 0,
+    "hotel": 0,
+    "vintage": 0
+   },
+   "style_tags": [
+    "nordic",
+    "minimal"
+   ],
+   "evidence": {
+    "materials": "materialSlots finish, interior, wood.001 / GLB 겉넓이 oak 84%, painted 16%",
+    "color": "GLB oak 재질 평균색 #BDA887, 겉모습 전체 평균 #C5B396 (밝기 0.709)",
+    "forms": "부품 Handleless_oak_front, Oak_cabinet_body, Open_end_back, Open_end_shelf, Open_end_side, Recessed_plinth, White_oak_worktop / 카탈로그 이름 '화이트 오크 · 오픈 엔드 아일랜드'"
+   }
+  },
+  "crescent_cream": {
+   "category": "sofa",
+   "label": "베이지 초승달 곡선 소파",
+   "sizes": [
+    {
+     "id": "sofa_crescent_cream_s",
+     "sku": "decor:sofa_crescent_cream_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/sofa_crescent_cream_s/sofa_crescent_cream_s.glb",
+     "mm": {
+      "w": 1869.2,
+      "d": 991.9,
+      "h": 740.0
+     },
+     "seats": 2
+    },
+    {
+     "id": "sofa_crescent_cream_m",
+     "sku": "decor:sofa_crescent_cream_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/sofa_crescent_cream_m/sofa_crescent_cream_m.glb",
+     "mm": {
+      "w": 2433.2,
+      "d": 1065.1,
+      "h": 740.0
+     },
+     "seats": 3
+    },
+    {
+     "id": "sofa_crescent_cream_l",
+     "sku": "decor:sofa_crescent_cream_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/sofa_crescent_cream_l/sofa_crescent_cream_l.glb",
+     "mm": {
+      "w": 3010.3,
+      "d": 1169.3,
+      "h": 740.0
+     },
+     "seats": 4
+    }
+   ],
+   "material_slots": [
+    "velvet_sand"
+   ],
+   "dimension_source": "사진 기반 추정 (실측 아님): 사진 속 크기를 아는 물건과 비율 비교 + 기획 추정",
+   "materials": [
+    "velvet"
+   ],
+   "material_share": {
+    "velvet": 1.0
+   },
+   "color": {
+    "hex": "#937E62",
+    "family": "beige",
+    "body_hex": "#937E62",
+    "lum": 0.504,
+    "tone": "mid"
+   },
+   "forms": [
+    "curved"
+   ],
+   "style_scores": {
+    "nordic": -0.5,
+    "french_classic": 2.0,
+    "modern": -0.5,
+    "minimal": 0,
+    "natural": 0.5,
+    "mediterranean": 1.5,
+    "white": 0,
+    "dark": 0,
+    "hotel": 1,
+    "vintage": 0
+   },
+   "style_tags": [
+    "french_classic"
+   ],
+   "evidence": {
+    "materials": "materialSlots velvet_sand / GLB 겉넓이 velvet 100%",
+    "color": "GLB velvet 재질 평균색 #937E62, 겉모습 전체 평균 #937E62 (밝기 0.504)",
+    "forms": "부품 Body_fabric / 카탈로그 이름 '베이지 초승달 곡선 소파'"
+   }
+  },
+  "curved_boucle": {
+   "category": "sofa",
+   "label": "크림 부클레 곡선 소파",
+   "sizes": [
+    {
+     "id": "sofa_curved_boucle_s",
+     "sku": "decor:sofa_curved_boucle_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/sofa_curved_boucle_s/sofa_curved_boucle_s.glb",
+     "mm": {
+      "w": 2485.5,
+      "d": 1136.17,
+      "h": 803.24
+     },
+     "seats": 3
+    },
+    {
+     "id": "sofa_curved_boucle_m",
+     "sku": "decor:sofa_curved_boucle_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/sofa_curved_boucle_m/sofa_curved_boucle_m.glb",
+     "mm": {
+      "w": 3251.92,
+      "d": 1272.3,
+      "h": 803.24
+     },
+     "seats": 4
+    },
+    {
+     "id": "sofa_curved_boucle_l",
+     "sku": "decor:sofa_curved_boucle_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/sofa_curved_boucle_l/sofa_curved_boucle_l.glb",
+     "mm": {
+      "w": 4118.33,
+      "d": 1392.73,
+      "h": 803.24
+     },
+     "seats": 6
+    }
+   ],
+   "material_slots": [
+    "fabric.001"
+   ],
+   "dimension_source": "사진을 참고한 배치용 추정 치수",
+   "materials": [
+    "fabric"
+   ],
+   "material_share": {
+    "fabric": 1.0
+   },
+   "color": {
+    "hex": "#D1C9B3",
+    "family": "cream",
+    "body_hex": "#D1C9B3",
+    "lum": 0.789,
+    "tone": "light"
+   },
+   "forms": [
+    "curved",
+    "modular"
+   ],
+   "style_scores": {
+    "nordic": 2.0,
+    "french_classic": 0.5,
+    "modern": 0,
+    "minimal": 0.5,
+    "natural": 0.5,
+    "mediterranean": 0.5,
+    "white": 2.0,
+    "dark": 0,
+    "hotel": 0,
+    "vintage": 0
+   },
+   "style_tags": [
+    "nordic",
+    "white"
+   ],
+   "evidence": {
+    "materials": "materialSlots fabric.001 / GLB 겉넓이 fabric 100%",
+    "color": "GLB fabric 재질 평균색 #D1C9B3, 겉모습 전체 평균 #D1C9B3 (밝기 0.789)",
+    "forms": "부품 Boucle_loose_pillow, Curved_back, Curved_module_base, Curved_seat, Curved_wrap_arm / 카탈로그 이름 '크림 부클레 곡선 소파'"
+   }
+  },
+  "dark_bar": {
+   "category": "island",
+   "label": "다크 우드 바 아일랜드",
+   "sizes": [
+    {
+     "id": "island_dark_bar_s",
+     "sku": "decor:island_dark_bar_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/island_dark_bar_s/island_dark_bar_s.glb",
+     "mm": {
+      "w": 1400.0,
+      "d": 750.0,
+      "h": 900.0
+     },
+     "seats": null
+    },
+    {
+     "id": "island_dark_bar_m",
+     "sku": "decor:island_dark_bar_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/island_dark_bar_m/island_dark_bar_m.glb",
+     "mm": {
+      "w": 1900.0,
+      "d": 850.0,
+      "h": 900.0
+     },
+     "seats": null
+    },
+    {
+     "id": "island_dark_bar_l",
+     "sku": "decor:island_dark_bar_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/island_dark_bar_l/island_dark_bar_l.glb",
+     "mm": {
+      "w": 2400.0,
+      "d": 950.0,
+      "h": 900.0
+     },
+     "seats": null
+    }
+   ],
+   "material_slots": [
+    "dark_wood"
+   ],
+   "dimension_source": "사진을 참고한 배치용 추정 치수",
+   "materials": [
+    "dark_wood"
+   ],
+   "material_share": {
+    "dark_wood": 1.0
+   },
+   "color": {
+    "hex": "#0E0C09",
+    "family": "black",
+    "body_hex": "#0E0C09",
+    "lum": 0.048,
+    "tone": "dark"
+   },
+   "forms": [
+    "drawers",
+    "handleless",
+    "plinth",
+    "straight"
+   ],
+   "style_scores": {
+    "nordic": -2.0,
+    "french_classic": -1,
+    "modern": 3.0,
+    "minimal": 2.0,
+    "natural": 0,
+    "mediterranean": 0,
+    "white": 0,
+    "dark": 3,
+    "hotel": 0,
+    "vintage": 0
+   },
+   "style_tags": [
+    "dark",
+    "modern",
+    "minimal"
+   ],
+   "evidence": {
+    "materials": "materialSlots dark_wood / GLB 겉넓이 dark_wood 100%",
+    "color": "GLB dark_wood 재질 평균색 #0E0C09, 겉모습 전체 평균 #0E0C09 (밝기 0.048)",
+    "forms": "부품 Bar_end_panel, Cabinet_body, Continuous_worktop, Drawer_0_0, Drawer_0_1, Drawer_1_0, Drawer_1_1, Drawer_2_0, Drawer_2_1, Finger_pull_reveal, Recessed_toe_kick / 카탈로그 이름 '다크 우드 바 아일랜드'"
+   }
+  },
+  "dark_plinth": {
+   "category": "tv_console",
+   "label": "다크 우드 로우 TV장",
+   "sizes": [
+    {
+     "id": "tv_console_dark_plinth_s",
+     "sku": "decor:tv_console_dark_plinth_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/tv_console_dark_plinth_s/tv_console_dark_plinth_s.glb",
+     "mm": {
+      "w": 1800.0,
+      "d": 394.5,
+      "h": 240.0
+     },
+     "seats": null
+    },
+    {
+     "id": "tv_console_dark_plinth_m",
+     "sku": "decor:tv_console_dark_plinth_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/tv_console_dark_plinth_m/tv_console_dark_plinth_m.glb",
+     "mm": {
+      "w": 2400.0,
+      "d": 434.5,
+      "h": 260.0
+     },
+     "seats": null
+    },
+    {
+     "id": "tv_console_dark_plinth_l",
+     "sku": "decor:tv_console_dark_plinth_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/tv_console_dark_plinth_l/tv_console_dark_plinth_l.glb",
+     "mm": {
+      "w": 3000.0,
+      "d": 464.5,
+      "h": 280.0
+     },
+     "seats": null
+    }
+   ],
+   "material_slots": [
+    "dark_wood",
+    "interior"
+   ],
+   "dimension_source": "사진을 참고한 배치용 추정 치수",
+   "materials": [
+    "dark_wood"
+   ],
+   "material_share": {
+    "dark_wood": 1.0
+   },
+   "color": {
+    "hex": "#0E0C09",
+    "family": "black",
+    "body_hex": "#0E0C09",
+    "lum": 0.048,
+    "tone": "dark"
+   },
+   "forms": [
+    "doors",
+    "low",
+    "plinth",
+    "straight"
+   ],
+   "style_scores": {
+    "nordic": -2.0,
+    "french_classic": -1,
+    "modern": 2.5,
+    "minimal": 1.0,
+    "natural": 0,
+    "mediterranean": 0,
+    "white": 0,
+    "dark": 3,
+    "hotel": 0,
+    "vintage": 0
+   },
+   "style_tags": [
+    "dark",
+    "modern"
+   ],
+   "evidence": {
+    "materials": "materialSlots dark_wood, interior / GLB 겉넓이 dark_wood 100%",
+    "color": "GLB dark_wood 재질 평균색 #0E0C09, 겉모습 전체 평균 #0E0C09 (밝기 0.048)",
+    "forms": "부품 Bay_divider, Cabinet_back, Cabinet_horizontal, Cabinet_side, Door_00, Door_00_panel, Door_01, Door_01_panel, Door_02, Door_02_panel, Door_03, Door_03_panel … / 카탈로그 이름 '다크 우드 로우 TV장'"
+   }
+  },
+  "drum_round_cream": {
+   "category": "coffee_table",
+   "label": "크림 드럼 원형 테이블",
+   "sizes": [
+    {
+     "id": "coffee_table_drum_round_cream_s",
+     "sku": "decor:coffee_table_drum_round_cream_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/coffee_table_drum_round_cream_s/coffee_table_drum_round_cream_s.glb",
+     "mm": {
+      "w": 800.0,
+      "d": 800.0,
+      "h": 380.0
+     },
+     "seats": null
+    },
+    {
+     "id": "coffee_table_drum_round_cream_m",
+     "sku": "decor:coffee_table_drum_round_cream_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/coffee_table_drum_round_cream_m/coffee_table_drum_round_cream_m.glb",
+     "mm": {
+      "w": 950.0,
+      "d": 950.0,
+      "h": 380.0
+     },
+     "seats": null
+    },
+    {
+     "id": "coffee_table_drum_round_cream_l",
+     "sku": "decor:coffee_table_drum_round_cream_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/coffee_table_drum_round_cream_l/coffee_table_drum_round_cream_l.glb",
+     "mm": {
+      "w": 1100.0,
+      "d": 1100.0,
+      "h": 380.0
+     },
+     "seats": null
+    }
+   ],
+   "material_slots": [
+    "microcement_cream"
+   ],
+   "dimension_source": "사진 기반 추정 (실측 아님): 사진 속 크기를 아는 물건과 비율 비교 + 기획 추정",
+   "materials": [
+    "stone"
+   ],
+   "material_share": {
+    "stone": 1.0
+   },
+   "color": {
+    "hex": "#BFB8A8",
+    "family": "cream",
+    "body_hex": "#BFB8A8",
+    "lum": 0.723,
+    "tone": "light"
+   },
+   "forms": [
+    "pedestal",
+    "round"
+   ],
+   "style_scores": {
+    "nordic": 2.0,
+    "french_classic": 1.5,
+    "modern": 0,
+    "minimal": 0.5,
+    "natural": 1.5,
+    "mediterranean": 2.0,
+    "white": 2.0,
+    "dark": 0,
+    "hotel": 0,
+    "vintage": 0
+   },
+   "style_tags": [
+    "mediterranean",
+    "nordic",
+    "white"
+   ],
+   "evidence": {
+    "materials": "materialSlots microcement_cream / GLB 겉넓이 stone 100%",
+    "color": "GLB stone 재질 평균색 #BFB8A8, 겉모습 전체 평균 #BFB8A8 (밝기 0.723)",
+    "forms": "부품 Pedestal, Table / 카탈로그 이름 '크림 드럼 원형 테이블'"
+   }
+  },
+  "fluted_walnut": {
+   "category": "tv_console",
+   "label": "월넛 세로홈 TV장",
+   "sizes": [
+    {
+     "id": "tv_console_fluted_walnut_s",
+     "sku": "decor:tv_console_fluted_walnut_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/tv_console_fluted_walnut_s/tv_console_fluted_walnut_s.glb",
+     "mm": {
+      "w": 1400.0,
+      "d": 420.0,
+      "h": 480.0
+     },
+     "seats": null
+    },
+    {
+     "id": "tv_console_fluted_walnut_m",
+     "sku": "decor:tv_console_fluted_walnut_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/tv_console_fluted_walnut_m/tv_console_fluted_walnut_m.glb",
+     "mm": {
+      "w": 1800.0,
+      "d": 420.0,
+      "h": 480.0
+     },
+     "seats": null
+    },
+    {
+     "id": "tv_console_fluted_walnut_l",
+     "sku": "decor:tv_console_fluted_walnut_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/tv_console_fluted_walnut_l/tv_console_fluted_walnut_l.glb",
+     "mm": {
+      "w": 2200.0,
+      "d": 420.0,
+      "h": 480.0
+     },
+     "seats": null
+    }
+   ],
+   "material_slots": [
+    "metal_black",
+    "walnut_warm"
+   ],
+   "dimension_source": "사진 기반 추정 (실측 아님): 사진 속 크기를 아는 물건과 비율 비교 + 기획 추정",
+   "materials": [
+    "walnut",
+    "metal"
+   ],
+   "material_share": {
+    "walnut": 0.929,
+    "metal": 0.071
+   },
+   "color": {
+    "hex": "#73482D",
+    "family": "walnut",
+    "body_hex": "#6D452C",
+    "lum": 0.297,
+    "tone": "dark"
+   },
+   "forms": [
+    "doors",
+    "fluted",
+    "straight"
+   ],
+   "style_scores": {
+    "nordic": -0.5,
+    "french_classic": 3,
+    "modern": 0.5,
+    "minimal": 0.0,
+    "natural": 0,
+    "mediterranean": 0,
+    "white": 0,
+    "dark": 2.5,
+    "hotel": 0.5,
+    "vintage": 0.5
+   },
+   "style_tags": [
+    "french_classic",
+    "dark"
+   ],
+   "evidence": {
+    "materials": "materialSlots metal_black, walnut_warm / GLB 겉넓이 walnut 93%, metal 7%",
+    "color": "GLB walnut 재질 평균색 #73482D, 겉모습 전체 평균 #6D452C (밝기 0.297)",
+    "forms": "부품 Base_metal, Body_horizontal, Body_vertical, Door_00, Door_00_panel, Door_01, Door_01_panel / 카탈로그 이름 '월넛 세로홈 TV장'"
+   }
+  },
+  "glass_chrome": {
+   "category": "coffee_table",
+   "label": "크롬 프레임 유리 테이블",
+   "sizes": [
+    {
+     "id": "coffee_table_glass_chrome_s",
+     "sku": "decor:coffee_table_glass_chrome_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/coffee_table_glass_chrome_s/coffee_table_glass_chrome_s.glb",
+     "mm": {
+      "w": 786.0,
+      "d": 486.0,
+      "h": 368.0
+     },
+     "seats": null
+    },
+    {
+     "id": "coffee_table_glass_chrome_m",
+     "sku": "decor:coffee_table_glass_chrome_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/coffee_table_glass_chrome_m/coffee_table_glass_chrome_m.glb",
+     "mm": {
+      "w": 986.0,
+      "d": 586.0,
+      "h": 388.0
+     },
+     "seats": null
+    },
+    {
+     "id": "coffee_table_glass_chrome_l",
+     "sku": "decor:coffee_table_glass_chrome_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/coffee_table_glass_chrome_l/coffee_table_glass_chrome_l.glb",
+     "mm": {
+      "w": 1186.0,
+      "d": 686.0,
+      "h": 408.0
+     },
+     "seats": null
+    }
+   ],
+   "material_slots": [
+    "chrome",
+    "glass"
+   ],
+   "dimension_source": "사진을 참고한 배치용 추정 치수",
+   "materials": [
+    "glass",
+    "metal"
+   ],
+   "material_share": {
+    "glass": 0.84,
+    "metal": 0.16
+   },
+   "color": {
+    "hex": "#F3FAFA",
+    "family": "clear",
+    "body_hex": "#EDF4F4",
+    "lum": 0.951,
+    "tone": "light"
+   },
+   "forms": [
+    "rectangular"
+   ],
+   "style_scores": {
+    "nordic": 0,
+    "french_classic": -1.5,
+    "modern": 3,
+    "minimal": 0,
+    "natural": 0,
+    "mediterranean": 0,
+    "white": 0.5,
+    "dark": 0,
+    "hotel": 0.25,
+    "vintage": 0
+   },
+   "style_tags": [
+    "modern"
+   ],
+   "evidence": {
+    "materials": "materialSlots chrome, glass / GLB 겉넓이 glass 84%, metal 16%",
+    "color": "GLB glass 재질 평균색 #F3FAFA, 겉모습 전체 평균 #EDF4F4 (밝기 0.951)",
+    "forms": "부품 Chrome_post, Chrome_rectangle, Glass_lower_shelf, Glass_top / 카탈로그 이름 '크롬 프레임 유리 테이블'"
+   }
+  },
+  "glass_sled": {
+   "category": "coffee_table",
+   "label": "유리 상판 · 크롬 썰매 다리",
+   "sizes": [
+    {
+     "id": "coffee_table_glass_sled_s",
+     "sku": "decor:coffee_table_glass_sled_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/coffee_table_glass_sled_s/coffee_table_glass_sled_s.glb",
+     "mm": {
+      "w": 800.0,
+      "d": 500.0,
+      "h": 338.55
+     },
+     "seats": null
+    },
+    {
+     "id": "coffee_table_glass_sled_m",
+     "sku": "decor:coffee_table_glass_sled_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/coffee_table_glass_sled_m/coffee_table_glass_sled_m.glb",
+     "mm": {
+      "w": 1100.0,
+      "d": 650.0,
+      "h": 368.55
+     },
+     "seats": null
+    },
+    {
+     "id": "coffee_table_glass_sled_l",
+     "sku": "decor:coffee_table_glass_sled_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/coffee_table_glass_sled_l/coffee_table_glass_sled_l.glb",
+     "mm": {
+      "w": 1400.0,
+      "d": 750.0,
+      "h": 388.55
+     },
+     "seats": null
+    }
+   ],
+   "material_slots": [
+    "chrome",
+    "glass"
+   ],
+   "dimension_source": "사진을 참고한 배치용 추정 치수",
+   "materials": [
+    "glass",
+    "metal"
+   ],
+   "material_share": {
+    "glass": 0.868,
+    "metal": 0.132
+   },
+   "color": {
+    "hex": "#F3FAFA",
+    "family": "clear",
+    "body_hex": "#EEF5F5",
+    "lum": 0.955,
+    "tone": "light"
+   },
+   "forms": [],
+   "style_scores": {
+    "nordic": 0,
+    "french_classic": -1.5,
+    "modern": 2,
+    "minimal": 0,
+    "natural": 0,
+    "mediterranean": 0,
+    "white": 0.5,
+    "dark": 0,
+    "hotel": 0,
+    "vintage": 0
+   },
+   "style_tags": [
+    "modern"
+   ],
+   "evidence": {
+    "materials": "materialSlots chrome, glass / GLB 겉넓이 glass 87%, metal 13%",
+    "color": "GLB glass 재질 평균색 #F3FAFA, 겉모습 전체 평균 #EEF5F5 (밝기 0.955)",
+    "forms": "부품 Clear_glass_top, Continuous_chrome_sled / 카탈로그 이름 '유리 상판 · 크롬 썰매 다리'"
+   }
+  },
+  "ivory_box_modular": {
+   "category": "sofa",
+   "label": "아이보리 박스 모듈 소파",
+   "sizes": [
+    {
+     "id": "sofa_ivory_box_modular_s",
+     "sku": "decor:sofa_ivory_box_modular_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/sofa_ivory_box_modular_s/sofa_ivory_box_modular_s.glb",
+     "mm": {
+      "w": 1895.0,
+      "d": 827.5,
+      "h": 763.32
+     },
+     "seats": 2
+    },
+    {
+     "id": "sofa_ivory_box_modular_m",
+     "sku": "decor:sofa_ivory_box_modular_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/sofa_ivory_box_modular_m/sofa_ivory_box_modular_m.glb",
+     "mm": {
+      "w": 2545.0,
+      "d": 877.5,
+      "h": 783.28
+     },
+     "seats": 3
+    },
+    {
+     "id": "sofa_ivory_box_modular_l",
+     "sku": "decor:sofa_ivory_box_modular_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/sofa_ivory_box_modular_l/sofa_ivory_box_modular_l.glb",
+     "mm": {
+      "w": 3195.0,
+      "d": 927.5,
+      "h": 803.24
+     },
+     "seats": 4
+    }
+   ],
+   "material_slots": [
+    "fabric",
+    "legs",
+    "seam"
+   ],
+   "dimension_source": "사진을 참고한 배치용 추정 치수",
+   "materials": [
+    "fabric",
+    "metal"
+   ],
+   "material_share": {
+    "fabric": 0.995,
+    "metal": 0.005
+   },
+   "color": {
+    "hex": "#D4CFBF",
+    "family": "cream",
+    "body_hex": "#D3CEBE",
+    "lum": 0.807,
+    "tone": "light"
+   },
+   "forms": [
+    "boxy",
+    "legs_visible",
+    "modular",
+    "straight"
+   ],
+   "style_scores": {
+    "nordic": 3.0,
+    "french_classic": 0,
+    "modern": 0.5,
+    "minimal": 2.0,
+    "natural": 0.5,
+    "mediterranean": 0,
+    "white": 2.0,
+    "dark": 0,
+    "hotel": 0,
+    "vintage": 0
+   },
+   "style_tags": [
+    "nordic",
+    "minimal",
+    "white"
+   ],
+   "evidence": {
+    "materials": "materialSlots fabric, legs, seam / GLB 겉넓이 fabric 100%, metal 0%",
+    "color": "GLB fabric 재질 평균색 #D4CFBF, 겉모습 전체 평균 #D3CEBE (밝기 0.807)",
+    "forms": "부품 Arm_upholstered_foundation, Back_cushion, Back_shell, Cushion_edge, Individual_module_base, Module_chrome_foot, Sitting_cushion, Upholstered_arm / 카탈로그 이름 '아이보리 박스 모듈 소파'"
+   }
+  },
+  "leather_chaise_left": {
+   "category": "sofa",
+   "label": "블랙 가죽 카우치 · 좌",
+   "sizes": [
+    {
+     "id": "sofa_leather_chaise_left_s",
+     "sku": "decor:sofa_leather_chaise_left_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/sofa_leather_chaise_left_s/sofa_leather_chaise_left_s.glb",
+     "mm": {
+      "w": 2600.0,
+      "d": 1670.0,
+      "h": 862.99
+     },
+     "seats": 2
+    },
+    {
+     "id": "sofa_leather_chaise_left_m",
+     "sku": "decor:sofa_leather_chaise_left_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/sofa_leather_chaise_left_m/sofa_leather_chaise_left_m.glb",
+     "mm": {
+      "w": 3100.0,
+      "d": 1820.0,
+      "h": 862.99
+     },
+     "seats": 3
+    },
+    {
+     "id": "sofa_leather_chaise_left_l",
+     "sku": "decor:sofa_leather_chaise_left_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/sofa_leather_chaise_left_l/sofa_leather_chaise_left_l.glb",
+     "mm": {
+      "w": 3600.0,
+      "d": 1970.0,
+      "h": 862.99
+     },
+     "seats": 4
+    }
+   ],
+   "material_slots": [
+    "chrome",
+    "leather",
+    "seam"
+   ],
+   "dimension_source": "사진을 참고한 배치용 추정 치수",
+   "materials": [
+    "leather",
+    "metal"
+   ],
+   "material_share": {
+    "leather": 0.99,
+    "metal": 0.01
+   },
+   "color": {
+    "hex": "#060607",
+    "family": "black",
+    "body_hex": "#080809",
+    "lum": 0.032,
+    "tone": "dark"
+   },
+   "forms": [
+    "chaise",
+    "chaise_left",
+    "legs_visible",
+    "rounded_arm",
+    "straight"
+   ],
+   "style_scores": {
+    "nordic": -1.0,
+    "french_classic": 0.0,
+    "modern": 2.5,
+    "minimal": 0.5,
+    "natural": 0,
+    "mediterranean": 0,
+    "white": 0,
+    "dark": 3,
+    "hotel": 1,
+    "vintage": 0.5
+   },
+   "style_tags": [
+    "dark",
+    "modern"
+   ],
+   "evidence": {
+    "materials": "materialSlots chrome, leather, seam / GLB 겉넓이 leather 99%, metal 1%",
+    "color": "GLB leather 재질 평균색 #060607, 겉모습 전체 평균 #080809 (밝기 0.032)",
+    "forms": "부품 Back_shell, Chaise_extension_base, Chaise_foot, Exposed_base_rail, Loose_back_cushion, Loose_pillow, Rounded_arm, Seat_cushion, Seat_piping, Sofa_foot, Upholstered_base / 카탈로그 이름 '블랙 가죽 카우치 · 좌'"
+   }
+  },
+  "leather_chaise_right": {
+   "category": "sofa",
+   "label": "블랙 가죽 카우치 · 우",
+   "sizes": [
+    {
+     "id": "sofa_leather_chaise_right_s",
+     "sku": "decor:sofa_leather_chaise_right_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/sofa_leather_chaise_right_s/sofa_leather_chaise_right_s.glb",
+     "mm": {
+      "w": 2600.0,
+      "d": 1670.0,
+      "h": 862.99
+     },
+     "seats": 2
+    },
+    {
+     "id": "sofa_leather_chaise_right_m",
+     "sku": "decor:sofa_leather_chaise_right_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/sofa_leather_chaise_right_m/sofa_leather_chaise_right_m.glb",
+     "mm": {
+      "w": 3100.0,
+      "d": 1820.0,
+      "h": 862.99
+     },
+     "seats": 3
+    },
+    {
+     "id": "sofa_leather_chaise_right_l",
+     "sku": "decor:sofa_leather_chaise_right_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/sofa_leather_chaise_right_l/sofa_leather_chaise_right_l.glb",
+     "mm": {
+      "w": 3600.0,
+      "d": 1970.0,
+      "h": 862.99
+     },
+     "seats": 4
+    }
+   ],
+   "material_slots": [
+    "chrome",
+    "leather",
+    "seam"
+   ],
+   "dimension_source": "사진을 참고한 배치용 추정 치수",
+   "materials": [
+    "leather",
+    "metal"
+   ],
+   "material_share": {
+    "leather": 0.99,
+    "metal": 0.01
+   },
+   "color": {
+    "hex": "#060607",
+    "family": "black",
+    "body_hex": "#080809",
+    "lum": 0.032,
+    "tone": "dark"
+   },
+   "forms": [
+    "chaise",
+    "chaise_right",
+    "legs_visible",
+    "rounded_arm",
+    "straight"
+   ],
+   "style_scores": {
+    "nordic": -1.0,
+    "french_classic": 0.0,
+    "modern": 2.5,
+    "minimal": 0.5,
+    "natural": 0,
+    "mediterranean": 0,
+    "white": 0,
+    "dark": 3,
+    "hotel": 1,
+    "vintage": 0.5
+   },
+   "style_tags": [
+    "dark",
+    "modern"
+   ],
+   "evidence": {
+    "materials": "materialSlots chrome, leather, seam / GLB 겉넓이 leather 99%, metal 1%",
+    "color": "GLB leather 재질 평균색 #060607, 겉모습 전체 평균 #080809 (밝기 0.032)",
+    "forms": "부품 Back_shell, Chaise_extension_base, Chaise_foot, Exposed_base_rail, Loose_back_cushion, Loose_pillow, Rounded_arm, Seat_cushion, Seat_piping, Sofa_foot, Upholstered_base / 카탈로그 이름 '블랙 가죽 카우치 · 우'"
+   }
+  },
+  "marble_organic_walnut": {
+   "category": "coffee_table",
+   "label": "트래버틴 유기형 월넛 다리 테이블",
+   "sizes": [
+    {
+     "id": "coffee_table_marble_organic_walnut_s",
+     "sku": "decor:coffee_table_marble_organic_walnut_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/coffee_table_marble_organic_walnut_s/coffee_table_marble_organic_walnut_s.glb",
+     "mm": {
+      "w": 900.0,
+      "d": 474.6,
+      "h": 400.0
+     },
+     "seats": null
+    },
+    {
+     "id": "coffee_table_marble_organic_walnut_m",
+     "sku": "decor:coffee_table_marble_organic_walnut_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/coffee_table_marble_organic_walnut_m/coffee_table_marble_organic_walnut_m.glb",
+     "mm": {
+      "w": 1050.0,
+      "d": 569.5,
+      "h": 400.0
+     },
+     "seats": null
+    },
+    {
+     "id": "coffee_table_marble_organic_walnut_l",
+     "sku": "decor:coffee_table_marble_organic_walnut_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/coffee_table_marble_organic_walnut_l/coffee_table_marble_organic_walnut_l.glb",
+     "mm": {
+      "w": 1250.0,
+      "d": 664.5,
+      "h": 400.0
+     },
+     "seats": null
+    }
+   ],
+   "material_slots": [
+    "travertine_grey",
+    "walnut_mid"
+   ],
+   "dimension_source": "사진 기반 추정 (실측 아님): 사진 속 크기를 아는 물건과 비율 비교 + 기획 추정",
+   "materials": [
+    "stone",
+    "walnut"
+   ],
+   "material_share": {
+    "stone": 0.558,
+    "walnut": 0.442
+   },
+   "color": {
+    "hex": "#7B7873",
+    "family": "grey",
+    "body_hex": "#706155",
+    "lum": 0.39,
+    "tone": "mid"
+   },
+   "forms": [
+    "curved",
+    "legs_visible"
+   ],
+   "style_scores": {
+    "nordic": -0.5,
+    "french_classic": 3.0,
+    "modern": 0,
+    "minimal": 0,
+    "natural": 1,
+    "mediterranean": 2.0,
+    "white": 0,
+    "dark": 1.5,
+    "hotel": 0.5,
+    "vintage": 0.5
+   },
+   "style_tags": [
+    "french_classic",
+    "mediterranean"
+   ],
+   "evidence": {
+    "materials": "materialSlots travertine_grey, walnut_mid / GLB 겉넓이 stone 56%, walnut 44%",
+    "color": "GLB stone 재질 평균색 #7B7873, 겉모습 전체 평균 #706155 (밝기 0.39)",
+    "forms": "부품 Legs_walnut, Top_stone / 카탈로그 이름 '트래버틴 유기형 월넛 다리 테이블'"
+   }
+  },
+  "marble_waterfall": {
+   "category": "island",
+   "label": "마블 워터폴 아일랜드",
+   "sizes": [
+    {
+     "id": "island_marble_waterfall_s",
+     "sku": "decor:island_marble_waterfall_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/island_marble_waterfall_s/island_marble_waterfall_s.glb",
+     "mm": {
+      "w": 1400.0,
+      "d": 757.0,
+      "h": 900.0
+     },
+     "seats": null
+    },
+    {
+     "id": "island_marble_waterfall_m",
+     "sku": "decor:island_marble_waterfall_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/island_marble_waterfall_m/island_marble_waterfall_m.glb",
+     "mm": {
+      "w": 1900.0,
+      "d": 857.0,
+      "h": 900.0
+     },
+     "seats": null
+    },
+    {
+     "id": "island_marble_waterfall_l",
+     "sku": "decor:island_marble_waterfall_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/island_marble_waterfall_l/island_marble_waterfall_l.glb",
+     "mm": {
+      "w": 2400.0,
+      "d": 957.0,
+      "h": 900.0
+     },
+     "seats": null
+    }
+   ],
+   "material_slots": [
+    "dark_wood",
+    "finish",
+    "interior",
+    "marble"
+   ],
+   "dimension_source": "사진을 참고한 배치용 추정 치수",
+   "materials": [
+    "painted",
+    "marble",
+    "dark_wood"
+   ],
+   "material_share": {
+    "painted": 0.58,
+    "marble": 0.415,
+    "dark_wood": 0.005
+   },
+   "color": {
+    "hex": "#EEECE5",
+    "family": "white",
+    "body_hex": "#E3E0D5",
+    "lum": 0.878,
+    "tone": "light"
+   },
+   "forms": [
+    "drawers",
+    "handleless",
+    "plinth",
+    "straight",
+    "waterfall"
+   ],
+   "style_scores": {
+    "nordic": 1.0,
+    "french_classic": 2,
+    "modern": 2.5,
+    "minimal": 4.0,
+    "natural": 0,
+    "mediterranean": 0,
+    "white": 2.5,
+    "dark": 0,
+    "hotel": 2.5,
+    "vintage": 0
+   },
+   "style_tags": [
+    "minimal",
+    "hotel",
+    "modern",
+    "white",
+    "french_classic"
+   ],
+   "evidence": {
+    "materials": "materialSlots dark_wood, finish, interior, marble / GLB 겉넓이 painted 58%, marble 42%, dark_wood 0%",
+    "color": "GLB painted 재질 평균색 #EEECE5, 겉모습 전체 평균 #E3E0D5 (밝기 0.878)",
+    "forms": "부품 Cabinet_body, Continuous_worktop, Drawer_0_0, Drawer_0_1, Drawer_1_0, Drawer_1_1, Drawer_2_0, Drawer_2_1, Finger_pull_reveal, Recessed_toe_kick, Waterfall_end / 카탈로그 이름 '마블 워터폴 아일랜드'"
+   }
+  },
+  "metal_modular_white": {
+   "category": "storage",
+   "label": "화이트 메탈 모듈 수납장",
+   "sizes": [
+    {
+     "id": "storage_metal_modular_white_s",
+     "sku": "decor:storage_metal_modular_white_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/storage_metal_modular_white_s/storage_metal_modular_white_s.glb",
+     "mm": {
+      "w": 1551.6,
+      "d": 399.8,
+      "h": 992.5
+     },
+     "seats": null
+    },
+    {
+     "id": "storage_metal_modular_white_m",
+     "sku": "decor:storage_metal_modular_white_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/storage_metal_modular_white_m/storage_metal_modular_white_m.glb",
+     "mm": {
+      "w": 2328.6,
+      "d": 399.8,
+      "h": 992.5
+     },
+     "seats": null
+    },
+    {
+     "id": "storage_metal_modular_white_l",
+     "sku": "decor:storage_metal_modular_white_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/storage_metal_modular_white_l/storage_metal_modular_white_l.glb",
+     "mm": {
+      "w": 3105.6,
+      "d": 399.8,
+      "h": 992.5
+     },
+     "seats": null
+    }
+   ],
+   "material_slots": [
+    "chrome",
+    "finish"
+   ],
+   "dimension_source": "사진 기반 추정 (실측 아님): 사진 속 크기를 아는 물건과 비율 비교 + 기획 추정",
+   "materials": [
+    "painted",
+    "metal"
+   ],
+   "material_share": {
+    "painted": 0.864,
+    "metal": 0.136
+   },
+   "color": {
+    "hex": "#E6E5E0",
+    "family": "white",
+    "body_hex": "#E7E6E1",
+    "lum": 0.901,
+    "tone": "light"
+   },
+   "forms": [
+    "doors",
+    "modular",
+    "straight"
+   ],
+   "style_scores": {
+    "nordic": 2.0,
+    "french_classic": 0,
+    "modern": 1.5,
+    "minimal": 2.5,
+    "natural": 0,
+    "mediterranean": 0,
+    "white": 2.5,
+    "dark": 0,
+    "hotel": 0,
+    "vintage": 0
+   },
+   "style_tags": [
+    "minimal",
+    "white",
+    "nordic"
+   ],
+   "evidence": {
+    "materials": "materialSlots chrome, finish / GLB 겉넓이 painted 86%, metal 14%",
+    "color": "GLB painted 재질 평균색 #E6E5E0, 겉모습 전체 평균 #E7E6E1 (밝기 0.901)",
+    "forms": "부품 Body_panels, Door_00, Door_00_axis, Door_00_knob, Door_00_panel, Door_01, Door_01_axis, Door_01_knob, Door_01_panel, Door_02, Door_02_axis, Door_02_knob … / 카탈로그 이름 '화이트 메탈 모듈 수납장'"
+   }
+  },
+  "modular_chaise_left": {
+   "category": "sofa",
+   "label": "패브릭 모듈 카우치 · 좌",
+   "sizes": [
+    {
+     "id": "sofa_modular_chaise_left_s",
+     "sku": "decor:sofa_modular_chaise_left_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/sofa_modular_chaise_left_s/sofa_modular_chaise_left_s.glb",
+     "mm": {
+      "w": 2500.0,
+      "d": 1620.0,
+      "h": 862.99
+     },
+     "seats": 2
+    },
+    {
+     "id": "sofa_modular_chaise_left_m",
+     "sku": "decor:sofa_modular_chaise_left_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/sofa_modular_chaise_left_m/sofa_modular_chaise_left_m.glb",
+     "mm": {
+      "w": 3100.0,
+      "d": 1820.0,
+      "h": 880.0
+     },
+     "seats": 3
+    },
+    {
+     "id": "sofa_modular_chaise_left_l",
+     "sku": "decor:sofa_modular_chaise_left_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/sofa_modular_chaise_left_l/sofa_modular_chaise_left_l.glb",
+     "mm": {
+      "w": 3700.0,
+      "d": 2020.0,
+      "h": 900.0
+     },
+     "seats": 4
+    }
+   ],
+   "material_slots": [
+    "fabric",
+    "legs",
+    "seam"
+   ],
+   "dimension_source": "사진을 참고한 배치용 추정 치수",
+   "materials": [
+    "fabric",
+    "metal"
+   ],
+   "material_share": {
+    "fabric": 0.999,
+    "metal": 0.001
+   },
+   "color": {
+    "hex": "#D4CFBF",
+    "family": "cream",
+    "body_hex": "#D4CFBF",
+    "lum": 0.811,
+    "tone": "light"
+   },
+   "forms": [
+    "chaise",
+    "chaise_left",
+    "legs_visible",
+    "modular",
+    "rounded_arm",
+    "straight"
+   ],
+   "style_scores": {
+    "nordic": 3.0,
+    "french_classic": 0.5,
+    "modern": 0.5,
+    "minimal": 1.0,
+    "natural": 0.5,
+    "mediterranean": 0,
+    "white": 2.0,
+    "dark": 0,
+    "hotel": 0,
+    "vintage": 0
+   },
+   "style_tags": [
+    "nordic",
+    "white"
+   ],
+   "evidence": {
+    "materials": "materialSlots fabric, legs, seam / GLB 겉넓이 fabric 100%, metal 0%",
+    "color": "GLB fabric 재질 평균색 #D4CFBF, 겉모습 전체 평균 #D4CFBF (밝기 0.811)",
+    "forms": "부품 Back_shell, Chaise_extension_base, Chaise_foot, Loose_back_cushion, Loose_pillow, Rounded_arm, Seat_cushion, Seat_piping, Sofa_foot, Upholstered_base / 카탈로그 이름 '패브릭 모듈 카우치 · 좌'"
+   }
+  },
+  "modular_chaise_right": {
+   "category": "sofa",
+   "label": "패브릭 모듈 카우치 · 우",
+   "sizes": [
+    {
+     "id": "sofa_modular_chaise_right_s",
+     "sku": "decor:sofa_modular_chaise_right_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/sofa_modular_chaise_right_s/sofa_modular_chaise_right_s.glb",
+     "mm": {
+      "w": 2500.0,
+      "d": 1620.0,
+      "h": 862.99
+     },
+     "seats": 2
+    },
+    {
+     "id": "sofa_modular_chaise_right_m",
+     "sku": "decor:sofa_modular_chaise_right_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/sofa_modular_chaise_right_m/sofa_modular_chaise_right_m.glb",
+     "mm": {
+      "w": 3100.0,
+      "d": 1820.0,
+      "h": 880.0
+     },
+     "seats": 3
+    },
+    {
+     "id": "sofa_modular_chaise_right_l",
+     "sku": "decor:sofa_modular_chaise_right_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/sofa_modular_chaise_right_l/sofa_modular_chaise_right_l.glb",
+     "mm": {
+      "w": 3700.0,
+      "d": 2020.0,
+      "h": 900.0
+     },
+     "seats": 4
+    }
+   ],
+   "material_slots": [
+    "fabric",
+    "legs",
+    "seam"
+   ],
+   "dimension_source": "사진을 참고한 배치용 추정 치수",
+   "materials": [
+    "fabric",
+    "metal"
+   ],
+   "material_share": {
+    "fabric": 0.999,
+    "metal": 0.001
+   },
+   "color": {
+    "hex": "#D4CFBF",
+    "family": "cream",
+    "body_hex": "#D4CFBF",
+    "lum": 0.811,
+    "tone": "light"
+   },
+   "forms": [
+    "chaise",
+    "chaise_right",
+    "legs_visible",
+    "modular",
+    "rounded_arm",
+    "straight"
+   ],
+   "style_scores": {
+    "nordic": 3.0,
+    "french_classic": 0.5,
+    "modern": 0.5,
+    "minimal": 1.0,
+    "natural": 0.5,
+    "mediterranean": 0,
+    "white": 2.0,
+    "dark": 0,
+    "hotel": 0,
+    "vintage": 0
+   },
+   "style_tags": [
+    "nordic",
+    "white"
+   ],
+   "evidence": {
+    "materials": "materialSlots fabric, legs, seam / GLB 겉넓이 fabric 100%, metal 0%",
+    "color": "GLB fabric 재질 평균색 #D4CFBF, 겉모습 전체 평균 #D4CFBF (밝기 0.811)",
+    "forms": "부품 Back_shell, Chaise_extension_base, Chaise_foot, Loose_back_cushion, Loose_pillow, Rounded_arm, Seat_cushion, Seat_piping, Sofa_foot, Upholstered_base / 카탈로그 이름 '패브릭 모듈 카우치 · 우'"
+   }
+  },
+  "oak_linear": {
+   "category": "island",
+   "label": "오크 롱 아일랜드",
+   "sizes": [
+    {
+     "id": "island_oak_linear_s",
+     "sku": "decor:island_oak_linear_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/island_oak_linear_s/island_oak_linear_s.glb",
+     "mm": {
+      "w": 1800.0,
+      "d": 700.0,
+      "h": 900.0
+     },
+     "seats": null
+    },
+    {
+     "id": "island_oak_linear_m",
+     "sku": "decor:island_oak_linear_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/island_oak_linear_m/island_oak_linear_m.glb",
+     "mm": {
+      "w": 2400.0,
+      "d": 800.0,
+      "h": 900.0
+     },
+     "seats": null
+    },
+    {
+     "id": "island_oak_linear_l",
+     "sku": "decor:island_oak_linear_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/island_oak_linear_l/island_oak_linear_l.glb",
+     "mm": {
+      "w": 3000.0,
+      "d": 900.0,
+      "h": 900.0
+     },
+     "seats": null
+    }
+   ],
+   "material_slots": [
+    "dark_wood",
+    "finish",
+    "interior",
+    "wood"
+   ],
+   "dimension_source": "사진을 참고한 배치용 추정 치수",
+   "materials": [
+    "oak",
+    "painted",
+    "dark_wood"
+   ],
+   "material_share": {
+    "oak": 0.757,
+    "painted": 0.237,
+    "dark_wood": 0.006
+   },
+   "color": {
+    "hex": "#9E6E40",
+    "family": "oak",
+    "body_hex": "#B08B67",
+    "lum": 0.566,
+    "tone": "mid"
+   },
+   "forms": [
+    "drawers",
+    "handleless",
+    "plinth",
+    "straight"
+   ],
+   "style_scores": {
+    "nordic": 2.5,
+    "french_classic": 0,
+    "modern": 1.5,
+    "minimal": 3.0,
+    "natural": 1.5,
+    "mediterranean": 0.5,
+    "white": 0,
+    "dark": 0,
+    "hotel": 0,
+    "vintage": 0
+   },
+   "style_tags": [
+    "minimal",
+    "nordic"
+   ],
+   "evidence": {
+    "materials": "materialSlots dark_wood, finish, interior, wood / GLB 겉넓이 oak 76%, painted 24%, dark_wood 1%",
+    "color": "GLB oak 재질 평균색 #9E6E40, 겉모습 전체 평균 #B08B67 (밝기 0.566)",
+    "forms": "부품 Cabinet_body, Continuous_worktop, Drawer_0_0, Drawer_0_1, Drawer_1_0, Drawer_1_1, Drawer_2_0, Drawer_2_1, Drawer_3_0, Drawer_3_1, Finger_pull_reveal, Recessed_toe_kick / 카탈로그 이름 '오크 롱 아일랜드'"
+   }
+  },
+  "oak_stone": {
+   "category": "island",
+   "label": "오크 · 화이트 상판 아일랜드",
+   "sizes": [
+    {
+     "id": "island_oak_stone_s",
+     "sku": "decor:island_oak_stone_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/island_oak_stone_s/island_oak_stone_s.glb",
+     "mm": {
+      "w": 1400.0,
+      "d": 750.0,
+      "h": 900.0
+     },
+     "seats": null
+    },
+    {
+     "id": "island_oak_stone_m",
+     "sku": "decor:island_oak_stone_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/island_oak_stone_m/island_oak_stone_m.glb",
+     "mm": {
+      "w": 1900.0,
+      "d": 850.0,
+      "h": 900.0
+     },
+     "seats": null
+    },
+    {
+     "id": "island_oak_stone_l",
+     "sku": "decor:island_oak_stone_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/island_oak_stone_l/island_oak_stone_l.glb",
+     "mm": {
+      "w": 2400.0,
+      "d": 950.0,
+      "h": 900.0
+     },
+     "seats": null
+    }
+   ],
+   "material_slots": [
+    "dark_wood",
+    "finish",
+    "interior",
+    "wood"
+   ],
+   "dimension_source": "사진을 참고한 배치용 추정 치수",
+   "materials": [
+    "oak",
+    "painted",
+    "dark_wood"
+   ],
+   "material_share": {
+    "oak": 0.754,
+    "painted": 0.24,
+    "dark_wood": 0.006
+   },
+   "color": {
+    "hex": "#9E6E40",
+    "family": "oak",
+    "body_hex": "#B08C67",
+    "lum": 0.569,
+    "tone": "mid"
+   },
+   "forms": [
+    "drawers",
+    "handleless",
+    "plinth",
+    "straight"
+   ],
+   "style_scores": {
+    "nordic": 2.5,
+    "french_classic": 0,
+    "modern": 1.5,
+    "minimal": 3.0,
+    "natural": 1.5,
+    "mediterranean": 0.5,
+    "white": 0,
+    "dark": 0,
+    "hotel": 0,
+    "vintage": 0
+   },
+   "style_tags": [
+    "minimal",
+    "nordic"
+   ],
+   "evidence": {
+    "materials": "materialSlots dark_wood, finish, interior, wood / GLB 겉넓이 oak 75%, painted 24%, dark_wood 1%",
+    "color": "GLB oak 재질 평균색 #9E6E40, 겉모습 전체 평균 #B08C67 (밝기 0.569)",
+    "forms": "부품 Cabinet_body, Continuous_worktop, Drawer_0_0, Drawer_0_1, Drawer_1_0, Drawer_1_1, Drawer_2_0, Drawer_2_1, Finger_pull_reveal, Recessed_toe_kick / 카탈로그 이름 '오크 · 화이트 상판 아일랜드'"
+   }
+  },
+  "oval_walnut": {
+   "category": "dining_table",
+   "label": "타원 식탁 · 월넛 조형 다리",
+   "sizes": [
+    {
+     "id": "dining_table_oval_walnut_s",
+     "sku": "decor:dining_table_oval_walnut_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/dining_table_oval_walnut_s/dining_table_oval_walnut_s.glb",
+     "mm": {
+      "w": 1400.0,
+      "d": 800.0,
+      "h": 755.1
+     },
+     "seats": 4
+    },
+    {
+     "id": "dining_table_oval_walnut_m",
+     "sku": "decor:dining_table_oval_walnut_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/dining_table_oval_walnut_m/dining_table_oval_walnut_m.glb",
+     "mm": {
+      "w": 1800.0,
+      "d": 900.0,
+      "h": 760.39
+     },
+     "seats": 6
+    },
+    {
+     "id": "dining_table_oval_walnut_l",
+     "sku": "decor:dining_table_oval_walnut_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/dining_table_oval_walnut_l/dining_table_oval_walnut_l.glb",
+     "mm": {
+      "w": 2200.0,
+      "d": 1000.0,
+      "h": 765.68
+     },
+     "seats": 8
+    }
+   ],
+   "material_slots": [
+    "stone",
+    "wood"
+   ],
+   "dimension_source": "사진을 참고한 배치용 추정 치수",
+   "materials": [
+    "walnut",
+    "stone"
+   ],
+   "material_share": {
+    "walnut": 0.553,
+    "stone": 0.447
+   },
+   "color": {
+    "hex": "#4A200E",
+    "family": "walnut",
+    "body_hex": "#755A46",
+    "lum": 0.37,
+    "tone": "mid"
+   },
+   "forms": [
+    "oval",
+    "pedestal",
+    "sculpted"
+   ],
+   "style_scores": {
+    "nordic": -1,
+    "french_classic": 5.0,
+    "modern": 0,
+    "minimal": 0,
+    "natural": 1,
+    "mediterranean": 1.5,
+    "white": 0,
+    "dark": 1.5,
+    "hotel": 0.5,
+    "vintage": 0.5
+   },
+   "style_tags": [
+    "french_classic"
+   ],
+   "evidence": {
+    "materials": "materialSlots stone, wood / GLB 겉넓이 walnut 55%, stone 45%",
+    "color": "GLB walnut 재질 평균색 #4A200E, 겉모습 전체 평균 #755A46 (밝기 0.37)",
+    "forms": "부품 Sculpted_walnut_pedestal, Thin_rounded_top, Walnut_base_bridge / 카탈로그 이름 '타원 식탁 · 월넛 조형 다리'"
+   }
+  },
+  "pebble_boucle_white": {
+   "category": "armchair",
+   "label": "화이트 부클레 조약돌 체어",
+   "sizes": [
+    {
+     "id": "armchair_pebble_boucle_white_s",
+     "sku": "decor:armchair_pebble_boucle_white_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/armchair_pebble_boucle_white_s/armchair_pebble_boucle_white_s.glb",
+     "mm": {
+      "w": 799.6,
+      "d": 819.8,
+      "h": 640.0
+     },
+     "seats": 1
+    },
+    {
+     "id": "armchair_pebble_boucle_white_m",
+     "sku": "decor:armchair_pebble_boucle_white_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/armchair_pebble_boucle_white_m/armchair_pebble_boucle_white_m.glb",
+     "mm": {
+      "w": 899.6,
+      "d": 819.8,
+      "h": 640.0
+     },
+     "seats": 1
+    },
+    {
+     "id": "armchair_pebble_boucle_white_l",
+     "sku": "decor:armchair_pebble_boucle_white_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/armchair_pebble_boucle_white_l/armchair_pebble_boucle_white_l.glb",
+     "mm": {
+      "w": 999.6,
+      "d": 819.7,
+      "h": 640.0
+     },
+     "seats": 1
+    }
+   ],
+   "material_slots": [
+    "boucle_white"
+   ],
+   "dimension_source": "사진 기반 추정 (실측 아님): 사진 속 크기를 아는 물건과 비율 비교 + 기획 추정",
+   "materials": [
+    "boucle"
+   ],
+   "material_share": {
+    "boucle": 1.0
+   },
+   "color": {
+    "hex": "#D7D4CE",
+    "family": "white",
+    "body_hex": "#D7D4CE",
+    "lum": 0.832,
+    "tone": "light"
+   },
+   "forms": [
+    "curved"
+   ],
+   "style_scores": {
+    "nordic": 2.5,
+    "french_classic": 0.5,
+    "modern": 0.5,
+    "minimal": 1,
+    "natural": 0.5,
+    "mediterranean": 0.5,
+    "white": 2.5,
+    "dark": 0,
+    "hotel": 0,
+    "vintage": 0
+   },
+   "style_tags": [
+    "nordic",
+    "white"
+   ],
+   "evidence": {
+    "materials": "materialSlots boucle_white / GLB 겉넓이 boucle 100%",
+    "color": "GLB boucle 재질 평균색 #D7D4CE, 겉모습 전체 평균 #D7D4CE (밝기 0.832)",
+    "forms": "부품 Back_fabric, Seat_fabric / 카탈로그 이름 '화이트 부클레 조약돌 체어'"
+   }
+  },
+  "pleated_low_grey": {
+   "category": "armchair",
+   "label": "회색 주름 로우 라운지체어",
+   "sizes": [
+    {
+     "id": "armchair_pleated_low_grey_s",
+     "sku": "decor:armchair_pleated_low_grey_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/armchair_pleated_low_grey_s/armchair_pleated_low_grey_s.glb",
+     "mm": {
+      "w": 800.0,
+      "d": 972.1,
+      "h": 716.2
+     },
+     "seats": 1
+    },
+    {
+     "id": "armchair_pleated_low_grey_m",
+     "sku": "decor:armchair_pleated_low_grey_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/armchair_pleated_low_grey_m/armchair_pleated_low_grey_m.glb",
+     "mm": {
+      "w": 870.0,
+      "d": 972.1,
+      "h": 717.7
+     },
+     "seats": 1
+    },
+    {
+     "id": "armchair_pleated_low_grey_l",
+     "sku": "decor:armchair_pleated_low_grey_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/armchair_pleated_low_grey_l/armchair_pleated_low_grey_l.glb",
+     "mm": {
+      "w": 950.0,
+      "d": 972.1,
+      "h": 719.7
+     },
+     "seats": 1
+    }
+   ],
+   "material_slots": [
+    "fabric_grey"
+   ],
+   "dimension_source": "사진 기반 추정 (실측 아님): 사진 속 크기를 아는 물건과 비율 비교 + 기획 추정",
+   "materials": [
+    "fabric"
+   ],
+   "material_share": {
+    "fabric": 1.0
+   },
+   "color": {
+    "hex": "#7D766E",
+    "family": "grey",
+    "body_hex": "#7D766E",
+    "lum": 0.466,
+    "tone": "mid"
+   },
+   "forms": [
+    "low",
+    "pleated"
+   ],
+   "style_scores": {
+    "nordic": 0.5,
+    "french_classic": 0,
+    "modern": 0,
+    "minimal": 0,
+    "natural": 0,
+    "mediterranean": 0,
+    "white": 0,
+    "dark": 0,
+    "hotel": 0,
+    "vintage": 0
+   },
+   "style_tags": [],
+   "evidence": {
+    "materials": "materialSlots fabric_grey / GLB 겉넓이 fabric 100%",
+    "color": "GLB fabric 재질 평균색 #7D766E, 겉모습 전체 평균 #7D766E (밝기 0.466)",
+    "forms": "부품 Body_fabric / 카탈로그 이름 '회색 주름 로우 라운지체어'"
+   }
+  },
+  "quilted_chaise_left": {
+   "category": "sofa",
+   "label": "아이보리 퀼팅 카우치 · 좌",
+   "sizes": [
+    {
+     "id": "sofa_quilted_chaise_left_s",
+     "sku": "decor:sofa_quilted_chaise_left_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/sofa_quilted_chaise_left_s/sofa_quilted_chaise_left_s.glb",
+     "mm": {
+      "w": 2245.0,
+      "d": 1477.5,
+      "h": 698.3
+     },
+     "seats": 3
+    },
+    {
+     "id": "sofa_quilted_chaise_left_m",
+     "sku": "decor:sofa_quilted_chaise_left_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/sofa_quilted_chaise_left_m/sofa_quilted_chaise_left_m.glb",
+     "mm": {
+      "w": 3045.0,
+      "d": 1677.5,
+      "h": 728.24
+     },
+     "seats": 4
+    },
+    {
+     "id": "sofa_quilted_chaise_left_l",
+     "sku": "decor:sofa_quilted_chaise_left_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/sofa_quilted_chaise_left_l/sofa_quilted_chaise_left_l.glb",
+     "mm": {
+      "w": 3945.0,
+      "d": 1877.5,
+      "h": 758.18
+     },
+     "seats": 6
+    }
+   ],
+   "material_slots": [
+    "fabric",
+    "seam"
+   ],
+   "dimension_source": "사진을 참고한 배치용 추정 치수",
+   "materials": [
+    "fabric"
+   ],
+   "material_share": {
+    "fabric": 1.0
+   },
+   "color": {
+    "hex": "#D4CFBF",
+    "family": "cream",
+    "body_hex": "#D4CFBF",
+    "lum": 0.811,
+    "tone": "light"
+   },
+   "forms": [
+    "chaise",
+    "chaise_left",
+    "modular",
+    "quilted",
+    "straight"
+   ],
+   "style_scores": {
+    "nordic": 1.5,
+    "french_classic": 2,
+    "modern": -0.5,
+    "minimal": 0.0,
+    "natural": 0.5,
+    "mediterranean": 0,
+    "white": 2.0,
+    "dark": 0,
+    "hotel": 0,
+    "vintage": 0
+   },
+   "style_tags": [
+    "french_classic",
+    "white"
+   ],
+   "evidence": {
+    "materials": "materialSlots fabric, seam / GLB 겉넓이 fabric 100%",
+    "color": "GLB fabric 재질 평균색 #D4CFBF, 겉모습 전체 평균 #D4CFBF (밝기 0.811)",
+    "forms": "부품 Arm_upholstered_foundation, Back_cushion, Back_shell, Individual_module_base, Quilt_back_channel, Quilt_seat_channel, Single_ivory_pillow, Sitting_cushion, Upholstered_arm / 카탈로그 이름 '아이보리 퀼팅 카우치 · 좌'"
+   }
+  },
+  "quilted_chaise_right": {
+   "category": "sofa",
+   "label": "아이보리 퀼팅 카우치 · 우",
+   "sizes": [
+    {
+     "id": "sofa_quilted_chaise_right_s",
+     "sku": "decor:sofa_quilted_chaise_right_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/sofa_quilted_chaise_right_s/sofa_quilted_chaise_right_s.glb",
+     "mm": {
+      "w": 2245.0,
+      "d": 1477.5,
+      "h": 698.3
+     },
+     "seats": 3
+    },
+    {
+     "id": "sofa_quilted_chaise_right_m",
+     "sku": "decor:sofa_quilted_chaise_right_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/sofa_quilted_chaise_right_m/sofa_quilted_chaise_right_m.glb",
+     "mm": {
+      "w": 3045.0,
+      "d": 1677.5,
+      "h": 728.24
+     },
+     "seats": 4
+    },
+    {
+     "id": "sofa_quilted_chaise_right_l",
+     "sku": "decor:sofa_quilted_chaise_right_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/sofa_quilted_chaise_right_l/sofa_quilted_chaise_right_l.glb",
+     "mm": {
+      "w": 3945.0,
+      "d": 1877.5,
+      "h": 758.18
+     },
+     "seats": 6
+    }
+   ],
+   "material_slots": [
+    "fabric",
+    "seam"
+   ],
+   "dimension_source": "사진을 참고한 배치용 추정 치수",
+   "materials": [
+    "fabric"
+   ],
+   "material_share": {
+    "fabric": 1.0
+   },
+   "color": {
+    "hex": "#D4CFBF",
+    "family": "cream",
+    "body_hex": "#D4CFBF",
+    "lum": 0.811,
+    "tone": "light"
+   },
+   "forms": [
+    "chaise",
+    "chaise_right",
+    "modular",
+    "quilted",
+    "straight"
+   ],
+   "style_scores": {
+    "nordic": 1.5,
+    "french_classic": 2,
+    "modern": -0.5,
+    "minimal": 0.0,
+    "natural": 0.5,
+    "mediterranean": 0,
+    "white": 2.0,
+    "dark": 0,
+    "hotel": 0,
+    "vintage": 0
+   },
+   "style_tags": [
+    "french_classic",
+    "white"
+   ],
+   "evidence": {
+    "materials": "materialSlots fabric, seam / GLB 겉넓이 fabric 100%",
+    "color": "GLB fabric 재질 평균색 #D4CFBF, 겉모습 전체 평균 #D4CFBF (밝기 0.811)",
+    "forms": "부품 Arm_upholstered_foundation, Back_cushion, Back_shell, Individual_module_base, Quilt_back_channel, Quilt_seat_channel, Single_ivory_pillow, Sitting_cushion, Upholstered_arm / 카탈로그 이름 '아이보리 퀼팅 카우치 · 우'"
+   }
+  },
+  "ring_pouf_brown": {
+   "category": "armchair",
+   "label": "브라운 링 푸프",
+   "sizes": [
+    {
+     "id": "armchair_ring_pouf_brown_s",
+     "sku": "decor:armchair_ring_pouf_brown_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/armchair_ring_pouf_brown_s/armchair_ring_pouf_brown_s.glb",
+     "mm": {
+      "w": 360.0,
+      "d": 360.0,
+      "h": 456.0
+     },
+     "seats": 1
+    },
+    {
+     "id": "armchair_ring_pouf_brown_m",
+     "sku": "decor:armchair_ring_pouf_brown_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/armchair_ring_pouf_brown_m/armchair_ring_pouf_brown_m.glb",
+     "mm": {
+      "w": 420.0,
+      "d": 420.0,
+      "h": 456.0
+     },
+     "seats": 1
+    },
+    {
+     "id": "armchair_ring_pouf_brown_l",
+     "sku": "decor:armchair_ring_pouf_brown_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/armchair_ring_pouf_brown_l/armchair_ring_pouf_brown_l.glb",
+     "mm": {
+      "w": 500.0,
+      "d": 500.0,
+      "h": 456.0
+     },
+     "seats": 1
+    }
+   ],
+   "material_slots": [
+    "boucle_brown"
+   ],
+   "dimension_source": "사진 기반 추정 (실측 아님): 사진 속 크기를 아는 물건과 비율 비교 + 기획 추정",
+   "materials": [
+    "boucle"
+   ],
+   "material_share": {
+    "boucle": 1.0
+   },
+   "color": {
+    "hex": "#483932",
+    "family": "brown",
+    "body_hex": "#483932",
+    "lum": 0.234,
+    "tone": "dark"
+   },
+   "forms": [],
+   "style_scores": {
+    "nordic": 1.0,
+    "french_classic": 0,
+    "modern": 0,
+    "minimal": 0,
+    "natural": 0.5,
+    "mediterranean": 0,
+    "white": 0,
+    "dark": 2,
+    "hotel": 0,
+    "vintage": 0.5
+   },
+   "style_tags": [
+    "dark"
+   ],
+   "evidence": {
+    "materials": "materialSlots boucle_brown / GLB 겉넓이 boucle 100%",
+    "color": "GLB boucle 재질 평균색 #483932, 겉모습 전체 평균 #483932 (밝기 0.234)",
+    "forms": "부품 Body_fabric / 카탈로그 이름 '브라운 링 푸프'"
+   }
+  },
+  "round_cluster": {
+   "category": "dining_table",
+   "label": "원형 세라믹 · 클러스터 다리",
+   "sizes": [
+    {
+     "id": "dining_table_round_cluster_s",
+     "sku": "decor:dining_table_round_cluster_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/dining_table_round_cluster_s/dining_table_round_cluster_s.glb",
+     "mm": {
+      "w": 900.0,
+      "d": 900.0,
+      "h": 740.0
+     },
+     "seats": 2
+    },
+    {
+     "id": "dining_table_round_cluster_m",
+     "sku": "decor:dining_table_round_cluster_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/dining_table_round_cluster_m/dining_table_round_cluster_m.glb",
+     "mm": {
+      "w": 1100.0,
+      "d": 1100.0,
+      "h": 740.0
+     },
+     "seats": 4
+    },
+    {
+     "id": "dining_table_round_cluster_l",
+     "sku": "decor:dining_table_round_cluster_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/dining_table_round_cluster_l/dining_table_round_cluster_l.glb",
+     "mm": {
+      "w": 1300.0,
+      "d": 1300.0,
+      "h": 740.0
+     },
+     "seats": 6
+    }
+   ],
+   "material_slots": [
+    "finish",
+    "legs"
+   ],
+   "dimension_source": "사진을 참고한 배치용 추정 치수",
+   "materials": [
+    "painted",
+    "metal"
+   ],
+   "material_share": {
+    "painted": 0.525,
+    "metal": 0.475
+   },
+   "color": {
+    "hex": "#EEECE5",
+    "family": "white",
+    "body_hex": "#8D8E8B",
+    "lum": 0.555,
+    "tone": "mid"
+   },
+   "forms": [
+    "pedestal",
+    "round"
+   ],
+   "style_scores": {
+    "nordic": 1.0,
+    "french_classic": 1,
+    "modern": 2.0,
+    "minimal": 2,
+    "natural": 0,
+    "mediterranean": 0.5,
+    "white": 2,
+    "dark": 0,
+    "hotel": 0.25,
+    "vintage": 0
+   },
+   "style_tags": [
+    "minimal",
+    "modern",
+    "white"
+   ],
+   "evidence": {
+    "materials": "materialSlots finish, legs / GLB 겉넓이 painted 52%, metal 48%",
+    "color": "GLB painted 재질 평균색 #EEECE5, 겉모습 전체 평균 #8D8E8B (밝기 0.555)",
+    "forms": "부품 Cluster_column, Thin_rounded_top / 카탈로그 이름 '원형 세라믹 · 클러스터 다리'"
+   }
+  },
+  "round_cross_black": {
+   "category": "coffee_table",
+   "label": "블랙 원형 · 십자 다리",
+   "sizes": [
+    {
+     "id": "coffee_table_round_cross_black_s",
+     "sku": "decor:coffee_table_round_cross_black_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/coffee_table_round_cross_black_s/coffee_table_round_cross_black_s.glb",
+     "mm": {
+      "w": 700.0,
+      "d": 700.0,
+      "h": 340.0
+     },
+     "seats": null
+    },
+    {
+     "id": "coffee_table_round_cross_black_m",
+     "sku": "decor:coffee_table_round_cross_black_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/coffee_table_round_cross_black_m/coffee_table_round_cross_black_m.glb",
+     "mm": {
+      "w": 900.0,
+      "d": 900.0,
+      "h": 360.0
+     },
+     "seats": null
+    },
+    {
+     "id": "coffee_table_round_cross_black_l",
+     "sku": "decor:coffee_table_round_cross_black_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/coffee_table_round_cross_black_l/coffee_table_round_cross_black_l.glb",
+     "mm": {
+      "w": 1100.0,
+      "d": 1100.0,
+      "h": 380.0
+     },
+     "seats": null
+    }
+   ],
+   "material_slots": [
+    "dark_wood"
+   ],
+   "dimension_source": "사진을 참고한 배치용 추정 치수",
+   "materials": [
+    "dark_wood"
+   ],
+   "material_share": {
+    "dark_wood": 1.0
+   },
+   "color": {
+    "hex": "#0E0C09",
+    "family": "black",
+    "body_hex": "#0E0C09",
+    "lum": 0.048,
+    "tone": "dark"
+   },
+   "forms": [
+    "cross_base",
+    "round"
+   ],
+   "style_scores": {
+    "nordic": -2.0,
+    "french_classic": -1,
+    "modern": 2.0,
+    "minimal": 0,
+    "natural": 0,
+    "mediterranean": 0.5,
+    "white": 0,
+    "dark": 3,
+    "hotel": 0,
+    "vintage": 0
+   },
+   "style_tags": [
+    "dark",
+    "modern"
+   ],
+   "evidence": {
+    "materials": "materialSlots dark_wood / GLB 겉넓이 dark_wood 100%",
+    "color": "GLB dark_wood 재질 평균색 #0E0C09, 겉모습 전체 평균 #0E0C09 (밝기 0.048)",
+    "forms": "부품 Black_circular_top, Cross_blade_base / 카탈로그 이름 '블랙 원형 · 십자 다리'"
+   }
+  },
+  "round_four_star": {
+   "category": "dining_table",
+   "label": "원형 식탁 · 4방향 스타 받침",
+   "sizes": [
+    {
+     "id": "dining_table_round_four_star_s",
+     "sku": "decor:dining_table_round_four_star_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/dining_table_round_four_star_s/dining_table_round_four_star_s.glb",
+     "mm": {
+      "w": 850.0,
+      "d": 850.0,
+      "h": 739.87
+     },
+     "seats": 2
+    },
+    {
+     "id": "dining_table_round_four_star_m",
+     "sku": "decor:dining_table_round_four_star_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/dining_table_round_four_star_m/dining_table_round_four_star_m.glb",
+     "mm": {
+      "w": 1100.0,
+      "d": 1100.0,
+      "h": 739.92
+     },
+     "seats": 4
+    },
+    {
+     "id": "dining_table_round_four_star_l",
+     "sku": "decor:dining_table_round_four_star_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/dining_table_round_four_star_l/dining_table_round_four_star_l.glb",
+     "mm": {
+      "w": 1400.0,
+      "d": 1400.0,
+      "h": 739.95
+     },
+     "seats": 6
+    }
+   ],
+   "material_slots": [
+    "chrome",
+    "finish",
+    "legs"
+   ],
+   "dimension_source": "사진을 참고한 배치용 추정 치수",
+   "materials": [
+    "metal",
+    "painted"
+   ],
+   "material_share": {
+    "metal": 0.539,
+    "painted": 0.461
+   },
+   "color": {
+    "hex": "#313436",
+    "family": "grey",
+    "body_hex": "#888987",
+    "lum": 0.536,
+    "tone": "mid"
+   },
+   "forms": [
+    "legs_visible",
+    "pedestal",
+    "round"
+   ],
+   "style_scores": {
+    "nordic": 0.0,
+    "french_classic": 0,
+    "modern": 1.5,
+    "minimal": 1,
+    "natural": 0,
+    "mediterranean": 0.5,
+    "white": 0,
+    "dark": 0,
+    "hotel": 0.25,
+    "vintage": 0
+   },
+   "style_tags": [],
+   "evidence": {
+    "materials": "materialSlots chrome, finish, legs / GLB 겉넓이 metal 54%, painted 46%",
+    "color": "GLB metal 재질 평균색 #313436, 겉모습 전체 평균 #888987 (밝기 0.536)",
+    "forms": "부품 Black_tabletop_edge, Central_chrome_stem, Four_star_foot, White_round_top / 카탈로그 이름 '원형 식탁 · 4방향 스타 받침'"
+   }
+  },
+  "round_oak_fin": {
+   "category": "coffee_table",
+   "label": "원형 오크 판다리 테이블",
+   "sizes": [
+    {
+     "id": "coffee_table_round_oak_fin_s",
+     "sku": "decor:coffee_table_round_oak_fin_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/coffee_table_round_oak_fin_s/coffee_table_round_oak_fin_s.glb",
+     "mm": {
+      "w": 700.0,
+      "d": 700.0,
+      "h": 400.0
+     },
+     "seats": null
+    },
+    {
+     "id": "coffee_table_round_oak_fin_m",
+     "sku": "decor:coffee_table_round_oak_fin_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/coffee_table_round_oak_fin_m/coffee_table_round_oak_fin_m.glb",
+     "mm": {
+      "w": 800.0,
+      "d": 800.0,
+      "h": 400.0
+     },
+     "seats": null
+    },
+    {
+     "id": "coffee_table_round_oak_fin_l",
+     "sku": "decor:coffee_table_round_oak_fin_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/coffee_table_round_oak_fin_l/coffee_table_round_oak_fin_l.glb",
+     "mm": {
+      "w": 950.0,
+      "d": 950.0,
+      "h": 400.0
+     },
+     "seats": null
+    }
+   ],
+   "material_slots": [
+    "oak_natural"
+   ],
+   "dimension_source": "사진 기반 추정 (실측 아님): 사진 속 크기를 아는 물건과 비율 비교 + 기획 추정",
+   "materials": [
+    "oak"
+   ],
+   "material_share": {
+    "oak": 1.0
+   },
+   "color": {
+    "hex": "#82664C",
+    "family": "oak",
+    "body_hex": "#82664C",
+    "lum": 0.416,
+    "tone": "mid"
+   },
+   "forms": [
+    "legs_visible",
+    "round"
+   ],
+   "style_scores": {
+    "nordic": 3.0,
+    "french_classic": 0,
+    "modern": -0.5,
+    "minimal": 0,
+    "natural": 1.5,
+    "mediterranean": 1.0,
+    "white": 0,
+    "dark": 0,
+    "hotel": 0,
+    "vintage": 0
+   },
+   "style_tags": [
+    "nordic"
+   ],
+   "evidence": {
+    "materials": "materialSlots oak_natural / GLB 겉넓이 oak 100%",
+    "color": "GLB oak 재질 평균색 #82664C, 겉모습 전체 평균 #82664C (밝기 0.416)",
+    "forms": "부품 Legs, Top / 카탈로그 이름 '원형 오크 판다리 테이블'"
+   }
+  },
+  "sculpted_cantilever": {
+   "category": "chair",
+   "label": "블랙 쉘 캔틸레버 의자",
+   "sizes": [
+    {
+     "id": "chair_sculpted_cantilever_s",
+     "sku": "decor:chair_sculpted_cantilever_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/chair_sculpted_cantilever_s/chair_sculpted_cantilever_s.glb",
+     "mm": {
+      "w": 470.0,
+      "d": 510.86,
+      "h": 800.54
+     },
+     "seats": 1
+    },
+    {
+     "id": "chair_sculpted_cantilever_m",
+     "sku": "decor:chair_sculpted_cantilever_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/chair_sculpted_cantilever_m/chair_sculpted_cantilever_m.glb",
+     "mm": {
+      "w": 510.0,
+      "d": 547.01,
+      "h": 830.41
+     },
+     "seats": 1
+    },
+    {
+     "id": "chair_sculpted_cantilever_l",
+     "sku": "decor:chair_sculpted_cantilever_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/chair_sculpted_cantilever_l/chair_sculpted_cantilever_l.glb",
+     "mm": {
+      "w": 550.0,
+      "d": 583.15,
+      "h": 860.29
+     },
+     "seats": 1
+    }
+   ],
+   "material_slots": [
+    "legs"
+   ],
+   "dimension_source": "사진을 참고한 배치용 추정 치수",
+   "materials": [
+    "metal"
+   ],
+   "material_share": {
+    "metal": 1.0
+   },
+   "color": {
+    "hex": "#222527",
+    "family": "black",
+    "body_hex": "#222527",
+    "lum": 0.143,
+    "tone": "dark"
+   },
+   "forms": [
+    "cantilever"
+   ],
+   "style_scores": {
+    "nordic": -2,
+    "french_classic": -2,
+    "modern": 3.5,
+    "minimal": 0,
+    "natural": 0,
+    "mediterranean": 0,
+    "white": 0,
+    "dark": 3,
+    "hotel": 0.25,
+    "vintage": 0
+   },
+   "style_tags": [
+    "modern",
+    "dark"
+   ],
+   "evidence": {
+    "materials": "materialSlots legs / GLB 겉넓이 metal 100%",
+    "color": "GLB metal 재질 평균색 #222527, 겉모습 전체 평균 #222527 (밝기 0.143)",
+    "forms": "부품 Black_cantilever_blade, Black_molded_back, Black_shell_seat, Broad_floor_sled / 카탈로그 이름 '블랙 쉘 캔틸레버 의자'"
+   }
+  },
+  "sculpted_pedestal": {
+   "category": "chair",
+   "label": "크림 조형 페데스털 의자",
+   "sizes": [
+    {
+     "id": "chair_sculpted_pedestal_s",
+     "sku": "decor:chair_sculpted_pedestal_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/chair_sculpted_pedestal_s/chair_sculpted_pedestal_s.glb",
+     "mm": {
+      "w": 520.0,
+      "d": 518.55,
+      "h": 794.77
+     },
+     "seats": 1
+    },
+    {
+     "id": "chair_sculpted_pedestal_m",
+     "sku": "decor:chair_sculpted_pedestal_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/chair_sculpted_pedestal_m/chair_sculpted_pedestal_m.glb",
+     "mm": {
+      "w": 570.0,
+      "d": 560.94,
+      "h": 824.68
+     },
+     "seats": 1
+    },
+    {
+     "id": "chair_sculpted_pedestal_l",
+     "sku": "decor:chair_sculpted_pedestal_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/chair_sculpted_pedestal_l/chair_sculpted_pedestal_l.glb",
+     "mm": {
+      "w": 620.0,
+      "d": 603.34,
+      "h": 854.58
+     },
+     "seats": 1
+    }
+   ],
+   "material_slots": [
+    "finish"
+   ],
+   "dimension_source": "사진을 참고한 배치용 추정 치수",
+   "materials": [
+    "painted"
+   ],
+   "material_share": {
+    "painted": 1.0
+   },
+   "color": {
+    "hex": "#EEECE5",
+    "family": "white",
+    "body_hex": "#EEECE5",
+    "lum": 0.925,
+    "tone": "light"
+   },
+   "forms": [
+    "pedestal",
+    "sculpted"
+   ],
+   "style_scores": {
+    "nordic": 1.5,
+    "french_classic": 1.5,
+    "modern": 1.0,
+    "minimal": 2,
+    "natural": 0,
+    "mediterranean": 0,
+    "white": 2.5,
+    "dark": 0,
+    "hotel": 0,
+    "vintage": 0
+   },
+   "style_tags": [
+    "white",
+    "minimal"
+   ],
+   "evidence": {
+    "materials": "materialSlots finish / GLB 겉넓이 painted 100%",
+    "color": "GLB painted 재질 평균색 #EEECE5, 겉모습 전체 평균 #EEECE5 (밝기 0.925)",
+    "forms": "부품 Cream_molded_back, Cream_molded_seat, Sculpted_pedestal_base / 카탈로그 이름 '크림 조형 페데스털 의자'"
+   }
+  },
+  "sculpted_white": {
+   "category": "sofa",
+   "label": "라운드 암 소파",
+   "sizes": [
+    {
+     "id": "sofa_sculpted_white_s",
+     "sku": "decor:sofa_sculpted_white_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/sofa_sculpted_white_s/sofa_sculpted_white_s.glb",
+     "mm": {
+      "w": 2000.0,
+      "d": 922.5,
+      "h": 862.99
+     },
+     "seats": 2
+    },
+    {
+     "id": "sofa_sculpted_white_m",
+     "sku": "decor:sofa_sculpted_white_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/sofa_sculpted_white_m/sofa_sculpted_white_m.glb",
+     "mm": {
+      "w": 2700.0,
+      "d": 972.5,
+      "h": 862.99
+     },
+     "seats": 3
+    },
+    {
+     "id": "sofa_sculpted_white_l",
+     "sku": "decor:sofa_sculpted_white_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/sofa_sculpted_white_l/sofa_sculpted_white_l.glb",
+     "mm": {
+      "w": 3300.0,
+      "d": 1022.5,
+      "h": 862.99
+     },
+     "seats": 4
+    }
+   ],
+   "material_slots": [
+    "fabric",
+    "legs",
+    "seam"
+   ],
+   "dimension_source": "사진을 참고한 배치용 추정 치수",
+   "materials": [
+    "fabric",
+    "metal"
+   ],
+   "material_share": {
+    "fabric": 0.998,
+    "metal": 0.002
+   },
+   "color": {
+    "hex": "#D4CFBF",
+    "family": "cream",
+    "body_hex": "#D4CFBF",
+    "lum": 0.811,
+    "tone": "light"
+   },
+   "forms": [
+    "legs_visible",
+    "rounded_arm",
+    "straight"
+   ],
+   "style_scores": {
+    "nordic": 3.0,
+    "french_classic": 0.5,
+    "modern": 0.5,
+    "minimal": 1.0,
+    "natural": 0.5,
+    "mediterranean": 0,
+    "white": 2.0,
+    "dark": 0,
+    "hotel": 0,
+    "vintage": 0
+   },
+   "style_tags": [
+    "nordic",
+    "white"
+   ],
+   "evidence": {
+    "materials": "materialSlots fabric, legs, seam / GLB 겉넓이 fabric 100%, metal 0%",
+    "color": "GLB fabric 재질 평균색 #D4CFBF, 겉모습 전체 평균 #D4CFBF (밝기 0.811)",
+    "forms": "부품 Back_shell, Loose_back_cushion, Loose_pillow, Rounded_arm, Seat_cushion, Seat_piping, Sofa_foot, Upholstered_base / 카탈로그 이름 '라운드 암 소파'"
+   }
+  },
+  "sculptural_pair": {
+   "category": "coffee_table",
+   "label": "화이트 조형 네스팅 테이블",
+   "sizes": [
+    {
+     "id": "coffee_table_sculptural_pair_s",
+     "sku": "decor:coffee_table_sculptural_pair_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/coffee_table_sculptural_pair_s/coffee_table_sculptural_pair_s.glb",
+     "mm": {
+      "w": 1000.0,
+      "d": 620.0,
+      "h": 480.0
+     },
+     "seats": null
+    },
+    {
+     "id": "coffee_table_sculptural_pair_m",
+     "sku": "decor:coffee_table_sculptural_pair_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/coffee_table_sculptural_pair_m/coffee_table_sculptural_pair_m.glb",
+     "mm": {
+      "w": 1200.0,
+      "d": 720.0,
+      "h": 500.0
+     },
+     "seats": null
+    },
+    {
+     "id": "coffee_table_sculptural_pair_l",
+     "sku": "decor:coffee_table_sculptural_pair_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/coffee_table_sculptural_pair_l/coffee_table_sculptural_pair_l.glb",
+     "mm": {
+      "w": 1400.0,
+      "d": 820.0,
+      "h": 520.0
+     },
+     "seats": null
+    }
+   ],
+   "material_slots": [
+    "finish"
+   ],
+   "dimension_source": "사진을 참고한 배치용 추정 치수",
+   "materials": [
+    "painted"
+   ],
+   "material_share": {
+    "painted": 1.0
+   },
+   "color": {
+    "hex": "#EEECE5",
+    "family": "white",
+    "body_hex": "#EEECE5",
+    "lum": 0.925,
+    "tone": "light"
+   },
+   "forms": [
+    "legs_visible",
+    "nesting",
+    "oval",
+    "round",
+    "sculpted"
+   ],
+   "style_scores": {
+    "nordic": 2.5,
+    "french_classic": 1.5,
+    "modern": 1.0,
+    "minimal": 2,
+    "natural": 0,
+    "mediterranean": 0.5,
+    "white": 2.5,
+    "dark": 0,
+    "hotel": 0,
+    "vintage": 0
+   },
+   "style_tags": [
+    "nordic",
+    "white",
+    "minimal"
+   ],
+   "evidence": {
+    "materials": "materialSlots finish / GLB 겉넓이 painted 100%",
+    "color": "GLB painted 재질 평균색 #EEECE5, 겉모습 전체 평균 #EEECE5 (밝기 0.925)",
+    "forms": "부품 Cradle_foot, High_round_top, Hollow_C_cradle, Low_oval_top, Side_table_disc_foot, Side_table_stem / 카탈로그 이름 '화이트 조형 네스팅 테이블'"
+   }
+  },
+  "slim_cream": {
+   "category": "sofa",
+   "label": "슬림 크림 소파",
+   "sizes": [
+    {
+     "id": "sofa_slim_cream_s",
+     "sku": "decor:sofa_slim_cream_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/sofa_slim_cream_s/sofa_slim_cream_s.glb",
+     "mm": {
+      "w": 1900.0,
+      "d": 852.5,
+      "h": 790.0
+     },
+     "seats": 2
+    },
+    {
+     "id": "sofa_slim_cream_m",
+     "sku": "decor:sofa_slim_cream_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/sofa_slim_cream_m/sofa_slim_cream_m.glb",
+     "mm": {
+      "w": 2500.0,
+      "d": 902.5,
+      "h": 810.0
+     },
+     "seats": 3
+    },
+    {
+     "id": "sofa_slim_cream_l",
+     "sku": "decor:sofa_slim_cream_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/sofa_slim_cream_l/sofa_slim_cream_l.glb",
+     "mm": {
+      "w": 3100.0,
+      "d": 952.5,
+      "h": 830.0
+     },
+     "seats": 4
+    }
+   ],
+   "material_slots": [
+    "chrome",
+    "fabric",
+    "seam"
+   ],
+   "dimension_source": "사진을 참고한 배치용 추정 치수",
+   "materials": [
+    "fabric",
+    "metal"
+   ],
+   "material_share": {
+    "fabric": 0.985,
+    "metal": 0.015
+   },
+   "color": {
+    "hex": "#D4CFBF",
+    "family": "cream",
+    "body_hex": "#D4CFBF",
+    "lum": 0.811,
+    "tone": "light"
+   },
+   "forms": [
+    "legs_visible",
+    "rounded_arm",
+    "slim",
+    "straight"
+   ],
+   "style_scores": {
+    "nordic": 3.0,
+    "french_classic": 0.5,
+    "modern": 0.5,
+    "minimal": 1.0,
+    "natural": 0.5,
+    "mediterranean": 0,
+    "white": 2.0,
+    "dark": 0,
+    "hotel": 0,
+    "vintage": 0
+   },
+   "style_tags": [
+    "nordic",
+    "white"
+   ],
+   "evidence": {
+    "materials": "materialSlots chrome, fabric, seam / GLB 겉넓이 fabric 98%, metal 2%",
+    "color": "GLB fabric 재질 평균색 #D4CFBF, 겉모습 전체 평균 #D4CFBF (밝기 0.811)",
+    "forms": "부품 Back_shell, Exposed_base_rail, Loose_back_cushion, Rounded_arm, Seat_cushion, Seat_piping, Sofa_foot, Upholstered_base / 카탈로그 이름 '슬림 크림 소파'"
+   }
+  },
+  "slim_round_side": {
+   "category": "coffee_table",
+   "label": "슬림 원형 사이드 테이블",
+   "sizes": [
+    {
+     "id": "coffee_table_slim_round_side_s",
+     "sku": "decor:coffee_table_slim_round_side_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/coffee_table_slim_round_side_s/coffee_table_slim_round_side_s.glb",
+     "mm": {
+      "w": 350.0,
+      "d": 350.0,
+      "h": 560.0
+     },
+     "seats": null
+    },
+    {
+     "id": "coffee_table_slim_round_side_m",
+     "sku": "decor:coffee_table_slim_round_side_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/coffee_table_slim_round_side_m/coffee_table_slim_round_side_m.glb",
+     "mm": {
+      "w": 400.0,
+      "d": 400.0,
+      "h": 560.0
+     },
+     "seats": null
+    },
+    {
+     "id": "coffee_table_slim_round_side_l",
+     "sku": "decor:coffee_table_slim_round_side_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/coffee_table_slim_round_side_l/coffee_table_slim_round_side_l.glb",
+     "mm": {
+      "w": 480.0,
+      "d": 480.0,
+      "h": 560.0
+     },
+     "seats": null
+    }
+   ],
+   "material_slots": [
+    "powder_beige"
+   ],
+   "dimension_source": "사진 기반 추정 (실측 아님): 사진 속 크기를 아는 물건과 비율 비교 + 기획 추정",
+   "materials": [
+    "painted"
+   ],
+   "material_share": {
+    "painted": 1.0
+   },
+   "color": {
+    "hex": "#C7BEB0",
+    "family": "cream",
+    "body_hex": "#C7BEB0",
+    "lum": 0.749,
+    "tone": "light"
+   },
+   "forms": [
+    "round",
+    "slim"
+   ],
+   "style_scores": {
+    "nordic": 2.0,
+    "french_classic": 0,
+    "modern": 0.5,
+    "minimal": 1.5,
+    "natural": 0.5,
+    "mediterranean": 0.5,
+    "white": 2.0,
+    "dark": 0,
+    "hotel": 0,
+    "vintage": 0
+   },
+   "style_tags": [
+    "nordic",
+    "white"
+   ],
+   "evidence": {
+    "materials": "materialSlots powder_beige / GLB 겉넓이 painted 100%",
+    "color": "GLB painted 재질 평균색 #C7BEB0, 겉모습 전체 평균 #C7BEB0 (밝기 0.749)",
+    "forms": "부품 Table / 카탈로그 이름 '슬림 원형 사이드 테이블'"
+   }
+  },
+  "stone_waterfall": {
+   "category": "island",
+   "label": "웜 스톤 워터폴 아일랜드",
+   "sizes": [
+    {
+     "id": "island_stone_waterfall_s",
+     "sku": "decor:island_stone_waterfall_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/island_stone_waterfall_s/island_stone_waterfall_s.glb",
+     "mm": {
+      "w": 1200.0,
+      "d": 657.0,
+      "h": 900.0
+     },
+     "seats": null
+    },
+    {
+     "id": "island_stone_waterfall_m",
+     "sku": "decor:island_stone_waterfall_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/island_stone_waterfall_m/island_stone_waterfall_m.glb",
+     "mm": {
+      "w": 1600.0,
+      "d": 757.0,
+      "h": 900.0
+     },
+     "seats": null
+    },
+    {
+     "id": "island_stone_waterfall_l",
+     "sku": "decor:island_stone_waterfall_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/island_stone_waterfall_l/island_stone_waterfall_l.glb",
+     "mm": {
+      "w": 2000.0,
+      "d": 857.0,
+      "h": 900.0
+     },
+     "seats": null
+    }
+   ],
+   "material_slots": [
+    "dark_wood",
+    "finish",
+    "interior",
+    "stone"
+   ],
+   "dimension_source": "사진을 참고한 배치용 추정 치수",
+   "materials": [
+    "painted",
+    "stone",
+    "dark_wood"
+   ],
+   "material_share": {
+    "painted": 0.588,
+    "stone": 0.408,
+    "dark_wood": 0.005
+   },
+   "color": {
+    "hex": "#EEECE5",
+    "family": "white",
+    "body_hex": "#D2CCC0",
+    "lum": 0.802,
+    "tone": "light"
+   },
+   "forms": [
+    "drawers",
+    "handleless",
+    "plinth",
+    "straight",
+    "waterfall"
+   ],
+   "style_scores": {
+    "nordic": 2.0,
+    "french_classic": 0.5,
+    "modern": 2.5,
+    "minimal": 4.0,
+    "natural": 1,
+    "mediterranean": 1.5,
+    "white": 2.5,
+    "dark": 0,
+    "hotel": 0.5,
+    "vintage": 0
+   },
+   "style_tags": [
+    "minimal",
+    "modern",
+    "white",
+    "nordic"
+   ],
+   "evidence": {
+    "materials": "materialSlots dark_wood, finish, interior, stone / GLB 겉넓이 painted 59%, stone 41%, dark_wood 0%",
+    "color": "GLB painted 재질 평균색 #EEECE5, 겉모습 전체 평균 #D2CCC0 (밝기 0.802)",
+    "forms": "부품 Cabinet_body, Continuous_worktop, Drawer_0_0, Drawer_0_1, Drawer_1_0, Drawer_1_1, Finger_pull_reveal, Recessed_toe_kick, Waterfall_end / 카탈로그 이름 '웜 스톤 워터폴 아일랜드'"
+   }
+  },
+  "string_modular": {
+   "category": "storage",
+   "label": "와이어 모듈 선반장",
+   "sizes": [
+    {
+     "id": "storage_string_modular_s",
+     "sku": "decor:storage_string_modular_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/storage_string_modular_s/storage_string_modular_s.glb",
+     "mm": {
+      "w": 796.0,
+      "d": 339.0,
+      "h": 1691.0
+     },
+     "seats": null
+    },
+    {
+     "id": "storage_string_modular_m",
+     "sku": "decor:storage_string_modular_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/storage_string_modular_m/storage_string_modular_m.glb",
+     "mm": {
+      "w": 1196.0,
+      "d": 379.0,
+      "h": 1891.0
+     },
+     "seats": null
+    },
+    {
+     "id": "storage_string_modular_l",
+     "sku": "decor:storage_string_modular_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/storage_string_modular_l/storage_string_modular_l.glb",
+     "mm": {
+      "w": 1596.0,
+      "d": 419.0,
+      "h": 2091.0
+     },
+     "seats": null
+    }
+   ],
+   "material_slots": [
+    "chrome",
+    "finish.001",
+    "legs"
+   ],
+   "dimension_source": "사진을 참고한 배치용 추정 치수",
+   "materials": [
+    "painted",
+    "metal"
+   ],
+   "material_share": {
+    "painted": 0.925,
+    "metal": 0.075
+   },
+   "color": {
+    "hex": "#CCC9BD",
+    "family": "cream",
+    "body_hex": "#CCCABF",
+    "lum": 0.791,
+    "tone": "light"
+   },
+   "forms": [
+    "doors",
+    "drawers",
+    "handleless",
+    "modular",
+    "open_shelf",
+    "straight",
+    "wire"
+   ],
+   "style_scores": {
+    "nordic": 2.0,
+    "french_classic": 0,
+    "modern": 1.5,
+    "minimal": 3.0,
+    "natural": 0.5,
+    "mediterranean": 0,
+    "white": 2.0,
+    "dark": 0,
+    "hotel": 0,
+    "vintage": 0
+   },
+   "style_tags": [
+    "minimal",
+    "nordic",
+    "white"
+   ],
+   "evidence": {
+    "materials": "materialSlots chrome, finish.001, legs / GLB 겉넓이 painted 92%, metal 8%",
+    "color": "GLB painted 재질 평균색 #CCC9BD, 겉모습 전체 평균 #CCCABF (밝기 0.791)",
+    "forms": "부품 Cabinet_back, Cabinet_end, Cabinet_horizontal, Lower_drawer_0, Lower_drawer_0_panel, Lower_drawer_1, Lower_drawer_1_panel, Open_display_shelf, Round_finger_pull, Sliding_upper_0, Sliding_upper_0_panel, Sliding_upper_1 … / 카탈로그 이름 '와이어 모듈 선반장'"
+   }
+  },
+  "tall_oak": {
+   "category": "storage",
+   "label": "내추럴 오크 키큰장",
+   "sizes": [
+    {
+     "id": "storage_tall_oak_s",
+     "sku": "decor:storage_tall_oak_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/storage_tall_oak_s/storage_tall_oak_s.glb",
+     "mm": {
+      "w": 900.0,
+      "d": 564.5,
+      "h": 2100.0
+     },
+     "seats": null
+    },
+    {
+     "id": "storage_tall_oak_m",
+     "sku": "decor:storage_tall_oak_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/storage_tall_oak_m/storage_tall_oak_m.glb",
+     "mm": {
+      "w": 1350.0,
+      "d": 594.5,
+      "h": 2300.0
+     },
+     "seats": null
+    },
+    {
+     "id": "storage_tall_oak_l",
+     "sku": "decor:storage_tall_oak_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/storage_tall_oak_l/storage_tall_oak_l.glb",
+     "mm": {
+      "w": 1800.0,
+      "d": 614.5,
+      "h": 2400.0
+     },
+     "seats": null
+    }
+   ],
+   "material_slots": [
+    "interior",
+    "wood"
+   ],
+   "dimension_source": "사진을 참고한 배치용 추정 치수",
+   "materials": [
+    "oak"
+   ],
+   "material_share": {
+    "oak": 1.0
+   },
+   "color": {
+    "hex": "#9E6E40",
+    "family": "oak",
+    "body_hex": "#9E6E40",
+    "lum": 0.458,
+    "tone": "mid"
+   },
+   "forms": [
+    "doors",
+    "plinth",
+    "straight"
+   ],
+   "style_scores": {
+    "nordic": 2.5,
+    "french_classic": 0,
+    "modern": 0.5,
+    "minimal": 1.0,
+    "natural": 1.5,
+    "mediterranean": 0.5,
+    "white": 0,
+    "dark": 0,
+    "hotel": 0,
+    "vintage": 0
+   },
+   "style_tags": [
+    "nordic"
+   ],
+   "evidence": {
+    "materials": "materialSlots interior, wood / GLB 겉넓이 oak 100%",
+    "color": "GLB oak 재질 평균색 #9E6E40, 겉모습 전체 평균 #9E6E40 (밝기 0.458)",
+    "forms": "부품 Bay_divider, Cabinet_back, Cabinet_horizontal, Cabinet_side, Door_00, Door_00_panel, Door_01, Door_01_panel, Internal_shelf, Recessed_plinth / 카탈로그 이름 '내추럴 오크 키큰장'"
+   }
+  },
+  "tall_white": {
+   "category": "storage",
+   "label": "화이트 플러시 수납장",
+   "sizes": [
+    {
+     "id": "storage_tall_white_s",
+     "sku": "decor:storage_tall_white_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/storage_tall_white_s/storage_tall_white_s.glb",
+     "mm": {
+      "w": 900.0,
+      "d": 564.5,
+      "h": 2100.0
+     },
+     "seats": null
+    },
+    {
+     "id": "storage_tall_white_m",
+     "sku": "decor:storage_tall_white_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/storage_tall_white_m/storage_tall_white_m.glb",
+     "mm": {
+      "w": 1350.0,
+      "d": 594.5,
+      "h": 2300.0
+     },
+     "seats": null
+    },
+    {
+     "id": "storage_tall_white_l",
+     "sku": "decor:storage_tall_white_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/storage_tall_white_l/storage_tall_white_l.glb",
+     "mm": {
+      "w": 1800.0,
+      "d": 614.5,
+      "h": 2400.0
+     },
+     "seats": null
+    }
+   ],
+   "material_slots": [
+    "finish",
+    "interior"
+   ],
+   "dimension_source": "사진을 참고한 배치용 추정 치수",
+   "materials": [
+    "painted"
+   ],
+   "material_share": {
+    "painted": 1.0
+   },
+   "color": {
+    "hex": "#EEECE5",
+    "family": "white",
+    "body_hex": "#EEECE5",
+    "lum": 0.925,
+    "tone": "light"
+   },
+   "forms": [
+    "doors",
+    "flush",
+    "plinth",
+    "straight"
+   ],
+   "style_scores": {
+    "nordic": 2.0,
+    "french_classic": 0,
+    "modern": 2.0,
+    "minimal": 4.0,
+    "natural": 0,
+    "mediterranean": 0,
+    "white": 2.5,
+    "dark": 0,
+    "hotel": 0,
+    "vintage": 0
+   },
+   "style_tags": [
+    "minimal",
+    "white",
+    "modern",
+    "nordic"
+   ],
+   "evidence": {
+    "materials": "materialSlots finish, interior / GLB 겉넓이 painted 100%",
+    "color": "GLB painted 재질 평균색 #EEECE5, 겉모습 전체 평균 #EEECE5 (밝기 0.925)",
+    "forms": "부품 Bay_divider, Cabinet_back, Cabinet_horizontal, Cabinet_side, Door_00, Door_00_panel, Door_01, Door_01_panel, Internal_shelf, Recessed_plinth / 카탈로그 이름 '화이트 플러시 수납장'"
+   }
+  },
+  "travertine_slab": {
+   "category": "coffee_table",
+   "label": "트래버틴 슬랩 테이블",
+   "sizes": [
+    {
+     "id": "coffee_table_travertine_slab_s",
+     "sku": "decor:coffee_table_travertine_slab_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/coffee_table_travertine_slab_s/coffee_table_travertine_slab_s.glb",
+     "mm": {
+      "w": 900.0,
+      "d": 500.0,
+      "h": 320.0
+     },
+     "seats": null
+    },
+    {
+     "id": "coffee_table_travertine_slab_m",
+     "sku": "decor:coffee_table_travertine_slab_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/coffee_table_travertine_slab_m/coffee_table_travertine_slab_m.glb",
+     "mm": {
+      "w": 1200.0,
+      "d": 650.0,
+      "h": 340.0
+     },
+     "seats": null
+    },
+    {
+     "id": "coffee_table_travertine_slab_l",
+     "sku": "decor:coffee_table_travertine_slab_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/coffee_table_travertine_slab_l/coffee_table_travertine_slab_l.glb",
+     "mm": {
+      "w": 1500.0,
+      "d": 750.0,
+      "h": 360.0
+     },
+     "seats": null
+    }
+   ],
+   "material_slots": [
+    "stone.001"
+   ],
+   "dimension_source": "사진을 참고한 배치용 추정 치수",
+   "materials": [
+    "stone"
+   ],
+   "material_share": {
+    "stone": 1.0
+   },
+   "color": {
+    "hex": "#A18763",
+    "family": "beige",
+    "body_hex": "#A18763",
+    "lum": 0.541,
+    "tone": "mid"
+   },
+   "forms": [
+    "pedestal",
+    "rectangular"
+   ],
+   "style_scores": {
+    "nordic": 0,
+    "french_classic": 1.5,
+    "modern": 0,
+    "minimal": 0,
+    "natural": 1.5,
+    "mediterranean": 2.5,
+    "white": 0,
+    "dark": 0,
+    "hotel": 0,
+    "vintage": 0
+   },
+   "style_tags": [
+    "mediterranean"
+   ],
+   "evidence": {
+    "materials": "materialSlots stone.001 / GLB 겉넓이 stone 100%",
+    "color": "GLB stone 재질 평균색 #A18763, 겉모습 전체 평균 #A18763 (밝기 0.541)",
+    "forms": "부품 Monolithic_stone_pedestal, Thick_travertine_slab / 카탈로그 이름 '트래버틴 슬랩 테이블'"
+   }
+  },
+  "walnut_arm": {
+   "category": "chair",
+   "label": "월넛 암체어",
+   "sizes": [
+    {
+     "id": "chair_walnut_arm_s",
+     "sku": "decor:chair_walnut_arm_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/chair_walnut_arm_s/chair_walnut_arm_s.glb",
+     "mm": {
+      "w": 534.37,
+      "d": 554.31,
+      "h": 774.69
+     },
+     "seats": 1
+    },
+    {
+     "id": "chair_walnut_arm_m",
+     "sku": "decor:chair_walnut_arm_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/chair_walnut_arm_m/chair_walnut_arm_m.glb",
+     "mm": {
+      "w": 574.37,
+      "d": 584.31,
+      "h": 794.69
+     },
+     "seats": 1
+    },
+    {
+     "id": "chair_walnut_arm_l",
+     "sku": "decor:chair_walnut_arm_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/chair_walnut_arm_l/chair_walnut_arm_l.glb",
+     "mm": {
+      "w": 614.37,
+      "d": 614.31,
+      "h": 814.69
+     },
+     "seats": 1
+    }
+   ],
+   "material_slots": [
+    "fabric",
+    "wood"
+   ],
+   "dimension_source": "사진을 참고한 배치용 추정 치수",
+   "materials": [
+    "fabric",
+    "walnut"
+   ],
+   "material_share": {
+    "fabric": 0.592,
+    "walnut": 0.408
+   },
+   "color": {
+    "hex": "#D4CFBF",
+    "family": "cream",
+    "body_hex": "#9C8877",
+    "lum": 0.545,
+    "tone": "mid"
+   },
+   "forms": [
+    "legs_visible"
+   ],
+   "style_scores": {
+    "nordic": 0.5,
+    "french_classic": 2,
+    "modern": 0,
+    "minimal": 0.5,
+    "natural": 0.5,
+    "mediterranean": 0,
+    "white": 1.5,
+    "dark": 1.5,
+    "hotel": 0.5,
+    "vintage": 0.5
+   },
+   "style_tags": [
+    "french_classic"
+   ],
+   "evidence": {
+    "materials": "materialSlots fabric, wood / GLB 겉넓이 fabric 59%, walnut 41%",
+    "color": "GLB fabric 재질 평균색 #D4CFBF, 겉모습 전체 평균 #9C8877 (밝기 0.545)",
+    "forms": "부품 Arm_front_support, Cream_back_pad, Splayed_leg, Timber_arm, Timber_back_upright, Upholstered_seat, Walnut_back_rail / 카탈로그 이름 '월넛 암체어'"
+   }
+  },
+  "walnut_block_sideboard": {
+   "category": "storage",
+   "label": "월넛 블록 다리 사이드보드",
+   "sizes": [
+    {
+     "id": "storage_walnut_block_sideboard_s",
+     "sku": "decor:storage_walnut_block_sideboard_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/storage_walnut_block_sideboard_s/storage_walnut_block_sideboard_s.glb",
+     "mm": {
+      "w": 836.0,
+      "d": 420.0,
+      "h": 800.0
+     },
+     "seats": null
+    },
+    {
+     "id": "storage_walnut_block_sideboard_m",
+     "sku": "decor:storage_walnut_block_sideboard_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/storage_walnut_block_sideboard_m/storage_walnut_block_sideboard_m.glb",
+     "mm": {
+      "w": 1236.0,
+      "d": 420.0,
+      "h": 800.0
+     },
+     "seats": null
+    },
+    {
+     "id": "storage_walnut_block_sideboard_l",
+     "sku": "decor:storage_walnut_block_sideboard_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/storage_walnut_block_sideboard_l/storage_walnut_block_sideboard_l.glb",
+     "mm": {
+      "w": 1636.0,
+      "d": 420.0,
+      "h": 800.0
+     },
+     "seats": null
+    }
+   ],
+   "material_slots": [
+    "walnut_mid"
+   ],
+   "dimension_source": "사진 기반 추정 (실측 아님): 사진 속 크기를 아는 물건과 비율 비교 + 기획 추정",
+   "materials": [
+    "walnut"
+   ],
+   "material_share": {
+    "walnut": 1.0
+   },
+   "color": {
+    "hex": "#624330",
+    "family": "walnut",
+    "body_hex": "#624330",
+    "lum": 0.283,
+    "tone": "dark"
+   },
+   "forms": [
+    "doors",
+    "legs_visible",
+    "sideboard",
+    "straight"
+   ],
+   "style_scores": {
+    "nordic": 0.0,
+    "french_classic": 2,
+    "modern": 0.5,
+    "minimal": 0.5,
+    "natural": 0,
+    "mediterranean": 0,
+    "white": 0,
+    "dark": 2.5,
+    "hotel": 0.5,
+    "vintage": 0.5
+   },
+   "style_tags": [
+    "dark",
+    "french_classic"
+   ],
+   "evidence": {
+    "materials": "materialSlots walnut_mid / GLB 겉넓이 walnut 100%",
+    "color": "GLB walnut 재질 평균색 #624330, 겉모습 전체 평균 #624330 (밝기 0.283)",
+    "forms": "부품 Body_horizontal, Body_vertical, Door_00, Door_00_panel, Door_01, Door_01_panel, Legs_block / 카탈로그 이름 '월넛 블록 다리 사이드보드'"
+   }
+  },
+  "walnut_frame_2door": {
+   "category": "storage",
+   "label": "월넛 테두리 2도어 장",
+   "sizes": [
+    {
+     "id": "storage_walnut_frame_2door_s",
+     "sku": "decor:storage_walnut_frame_2door_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/storage_walnut_frame_2door_s/storage_walnut_frame_2door_s.glb",
+     "mm": {
+      "w": 900.0,
+      "d": 400.0,
+      "h": 650.0
+     },
+     "seats": null
+    },
+    {
+     "id": "storage_walnut_frame_2door_m",
+     "sku": "decor:storage_walnut_frame_2door_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/storage_walnut_frame_2door_m/storage_walnut_frame_2door_m.glb",
+     "mm": {
+      "w": 1200.0,
+      "d": 400.0,
+      "h": 650.0
+     },
+     "seats": null
+    },
+    {
+     "id": "storage_walnut_frame_2door_l",
+     "sku": "decor:storage_walnut_frame_2door_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/storage_walnut_frame_2door_l/storage_walnut_frame_2door_l.glb",
+     "mm": {
+      "w": 1600.0,
+      "d": 400.0,
+      "h": 650.0
+     },
+     "seats": null
+    }
+   ],
+   "material_slots": [
+    "walnut_mid"
+   ],
+   "dimension_source": "사진 기반 추정 (실측 아님): 사진 속 크기를 아는 물건과 비율 비교 + 기획 추정",
+   "materials": [
+    "walnut"
+   ],
+   "material_share": {
+    "walnut": 1.0
+   },
+   "color": {
+    "hex": "#624330",
+    "family": "walnut",
+    "body_hex": "#624330",
+    "lum": 0.283,
+    "tone": "dark"
+   },
+   "forms": [
+    "doors",
+    "framed",
+    "straight"
+   ],
+   "style_scores": {
+    "nordic": -0.5,
+    "french_classic": 3,
+    "modern": 0.5,
+    "minimal": 0.5,
+    "natural": 0,
+    "mediterranean": 0,
+    "white": 0,
+    "dark": 2.5,
+    "hotel": 0.5,
+    "vintage": 0.5
+   },
+   "style_tags": [
+    "french_classic",
+    "dark"
+   ],
+   "evidence": {
+    "materials": "materialSlots walnut_mid / GLB 겉넓이 walnut 100%",
+    "color": "GLB walnut 재질 평균색 #624330, 겉모습 전체 평균 #624330 (밝기 0.283)",
+    "forms": "부품 Body_horizontal, Body_vertical, Door_00, Door_00_panel, Door_01, Door_01_panel / 카탈로그 이름 '월넛 테두리 2도어 장'"
+   }
+  },
+  "walnut_organic_pair": {
+   "category": "coffee_table",
+   "label": "월넛 오가닉 네스팅 테이블",
+   "sizes": [
+    {
+     "id": "coffee_table_walnut_organic_pair_s",
+     "sku": "decor:coffee_table_walnut_organic_pair_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/coffee_table_walnut_organic_pair_s/coffee_table_walnut_organic_pair_s.glb",
+     "mm": {
+      "w": 983.43,
+      "d": 617.07,
+      "h": 352.33
+     },
+     "seats": null
+    },
+    {
+     "id": "coffee_table_walnut_organic_pair_m",
+     "sku": "decor:coffee_table_walnut_organic_pair_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/coffee_table_walnut_organic_pair_m/coffee_table_walnut_organic_pair_m.glb",
+     "mm": {
+      "w": 1264.4,
+      "d": 759.47,
+      "h": 383.02
+     },
+     "seats": null
+    },
+    {
+     "id": "coffee_table_walnut_organic_pair_l",
+     "sku": "decor:coffee_table_walnut_organic_pair_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/coffee_table_walnut_organic_pair_l/coffee_table_walnut_organic_pair_l.glb",
+     "mm": {
+      "w": 1545.38,
+      "d": 901.87,
+      "h": 413.59
+     },
+     "seats": null
+    }
+   ],
+   "material_slots": [
+    "finish",
+    "wood.001"
+   ],
+   "dimension_source": "사진을 참고한 배치용 추정 치수",
+   "materials": [
+    "walnut",
+    "painted"
+   ],
+   "material_share": {
+    "walnut": 0.73,
+    "painted": 0.27
+   },
+   "color": {
+    "hex": "#472113",
+    "family": "walnut",
+    "body_hex": "#74584C",
+    "lum": 0.365,
+    "tone": "mid"
+   },
+   "forms": [
+    "curved",
+    "legs_visible",
+    "nesting"
+   ],
+   "style_scores": {
+    "nordic": -0.5,
+    "french_classic": 2.5,
+    "modern": 0.5,
+    "minimal": 1,
+    "natural": 0,
+    "mediterranean": 0.5,
+    "white": 0,
+    "dark": 1.5,
+    "hotel": 0.5,
+    "vintage": 0.5
+   },
+   "style_tags": [
+    "french_classic"
+   ],
+   "evidence": {
+    "materials": "materialSlots finish, wood.001 / GLB 겉넓이 walnut 73%, painted 27%",
+    "color": "GLB walnut 재질 평균색 #472113, 겉모습 전체 평균 #74584C (밝기 0.365)",
+    "forms": "부품 Organic_top_0, Organic_top_1, Tapered_walnut_leg / 카탈로그 이름 '월넛 오가닉 네스팅 테이블'"
+   }
+  },
+  "walnut_pedestal_pair": {
+   "category": "coffee_table",
+   "label": "월넛 원뿔 받침 테이블 2개 세트",
+   "sizes": [
+    {
+     "id": "coffee_table_walnut_pedestal_pair_s",
+     "sku": "decor:coffee_table_walnut_pedestal_pair_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/coffee_table_walnut_pedestal_pair_s/coffee_table_walnut_pedestal_pair_s.glb",
+     "mm": {
+      "w": 888.9,
+      "d": 672.0,
+      "h": 440.0
+     },
+     "seats": null
+    },
+    {
+     "id": "coffee_table_walnut_pedestal_pair_m",
+     "sku": "decor:coffee_table_walnut_pedestal_pair_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/coffee_table_walnut_pedestal_pair_m/coffee_table_walnut_pedestal_pair_m.glb",
+     "mm": {
+      "w": 1179.6,
+      "d": 893.8,
+      "h": 440.0
+     },
+     "seats": null
+    },
+    {
+     "id": "coffee_table_walnut_pedestal_pair_l",
+     "sku": "decor:coffee_table_walnut_pedestal_pair_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/coffee_table_walnut_pedestal_pair_l/coffee_table_walnut_pedestal_pair_l.glb",
+     "mm": {
+      "w": 1341.2,
+      "d": 1018.7,
+      "h": 440.0
+     },
+     "seats": null
+    }
+   ],
+   "material_slots": [
+    "walnut_espresso"
+   ],
+   "dimension_source": "사진 기반 추정 (실측 아님): 사진 속 크기를 아는 물건과 비율 비교 + 기획 추정",
+   "materials": [
+    "walnut"
+   ],
+   "material_share": {
+    "walnut": 1.0
+   },
+   "color": {
+    "hex": "#3A2419",
+    "family": "walnut",
+    "body_hex": "#3A2419",
+    "lum": 0.156,
+    "tone": "dark"
+   },
+   "forms": [
+    "pedestal"
+   ],
+   "style_scores": {
+    "nordic": -1,
+    "french_classic": 3,
+    "modern": 0,
+    "minimal": 0,
+    "natural": 0,
+    "mediterranean": 0,
+    "white": 0,
+    "dark": 2.5,
+    "hotel": 0.5,
+    "vintage": 0.5
+   },
+   "style_tags": [
+    "french_classic",
+    "dark"
+   ],
+   "evidence": {
+    "materials": "materialSlots walnut_espresso / GLB 겉넓이 walnut 100%",
+    "color": "GLB walnut 재질 평균색 #3A2419, 겉모습 전체 평균 #3A2419 (밝기 0.156)",
+    "forms": "부품 TableA_base, TableA_top, TableB_base, TableB_top / 카탈로그 이름 '월넛 원뿔 받침 테이블 2개 세트'"
+   }
+  },
+  "wave_side_brown": {
+   "category": "coffee_table",
+   "label": "브라운 물결 리본 사이드 테이블",
+   "sizes": [
+    {
+     "id": "coffee_table_wave_side_brown_s",
+     "sku": "decor:coffee_table_wave_side_brown_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/coffee_table_wave_side_brown_s/coffee_table_wave_side_brown_s.glb",
+     "mm": {
+      "w": 350.0,
+      "d": 300.0,
+      "h": 515.0
+     },
+     "seats": null
+    },
+    {
+     "id": "coffee_table_wave_side_brown_m",
+     "sku": "decor:coffee_table_wave_side_brown_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/coffee_table_wave_side_brown_m/coffee_table_wave_side_brown_m.glb",
+     "mm": {
+      "w": 420.0,
+      "d": 300.0,
+      "h": 515.0
+     },
+     "seats": null
+    },
+    {
+     "id": "coffee_table_wave_side_brown_l",
+     "sku": "decor:coffee_table_wave_side_brown_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/coffee_table_wave_side_brown_l/coffee_table_wave_side_brown_l.glb",
+     "mm": {
+      "w": 500.0,
+      "d": 300.0,
+      "h": 515.0
+     },
+     "seats": null
+    }
+   ],
+   "material_slots": [
+    "lacquer_brown"
+   ],
+   "dimension_source": "사진 기반 추정 (실측 아님): 사진 속 크기를 아는 물건과 비율 비교 + 기획 추정",
+   "materials": [
+    "lacquer"
+   ],
+   "material_share": {
+    "lacquer": 1.0
+   },
+   "color": {
+    "hex": "#5E4D43",
+    "family": "brown",
+    "body_hex": "#5E4D43",
+    "lum": 0.313,
+    "tone": "dark"
+   },
+   "forms": [
+    "curved"
+   ],
+   "style_scores": {
+    "nordic": 0,
+    "french_classic": 0.5,
+    "modern": 0,
+    "minimal": 0,
+    "natural": 0,
+    "mediterranean": 0.5,
+    "white": 0,
+    "dark": 2,
+    "hotel": 0,
+    "vintage": 0.5
+   },
+   "style_tags": [
+    "dark"
+   ],
+   "evidence": {
+    "materials": "materialSlots lacquer_brown / GLB 겉넓이 lacquer 100%",
+    "color": "GLB lacquer 재질 평균색 #5E4D43, 겉모습 전체 평균 #5E4D43 (밝기 0.313)",
+    "forms": "부품 Ribbon / 카탈로그 이름 '브라운 물결 리본 사이드 테이블'"
+   }
+  },
+  "wishbone_oak": {
+   "category": "chair",
+   "label": "오크 위시본 의자",
+   "sizes": [
+    {
+     "id": "chair_wishbone_oak_s",
+     "sku": "decor:chair_wishbone_oak_s",
+     "size": "s",
+     "glb": "apps/web/models/furniture2/models/chair_wishbone_oak_s/chair_wishbone_oak_s.glb",
+     "mm": {
+      "w": 515.98,
+      "d": 528.96,
+      "h": 747.03
+     },
+     "seats": 1
+    },
+    {
+     "id": "chair_wishbone_oak_m",
+     "sku": "decor:chair_wishbone_oak_m",
+     "size": "m",
+     "glb": "apps/web/models/furniture2/models/chair_wishbone_oak_m/chair_wishbone_oak_m.glb",
+     "mm": {
+      "w": 562.98,
+      "d": 568.96,
+      "h": 777.03
+     },
+     "seats": 1
+    },
+    {
+     "id": "chair_wishbone_oak_l",
+     "sku": "decor:chair_wishbone_oak_l",
+     "size": "l",
+     "glb": "apps/web/models/furniture2/models/chair_wishbone_oak_l/chair_wishbone_oak_l.glb",
+     "mm": {
+      "w": 609.98,
+      "d": 608.96,
+      "h": 807.03
+     },
+     "seats": 1
+    }
+   ],
+   "material_slots": [
+    "fabric.001",
+    "wood.001"
+   ],
+   "dimension_source": "사진을 참고한 배치용 추정 치수",
+   "materials": [
+    "oak",
+    "fabric"
+   ],
+   "material_share": {
+    "oak": 0.525,
+    "fabric": 0.475
+   },
+   "color": {
+    "hex": "#A17040",
+    "family": "oak",
+    "body_hex": "#734826",
+    "lum": 0.309,
+    "tone": "dark"
+   },
+   "forms": [
+    "curved",
+    "legs_visible",
+    "wishbone"
+   ],
+   "style_scores": {
+    "nordic": 4.0,
+    "french_classic": 0.5,
+    "modern": -0.5,
+    "minimal": 0,
+    "natural": 1.5,
+    "mediterranean": 1.0,
+    "white": 0,
+    "dark": 1,
+    "hotel": 0,
+    "vintage": 0.5
+   },
+   "style_tags": [
+    "nordic"
+   ],
+   "evidence": {
+    "materials": "materialSlots fabric.001, wood.001 / GLB 겉넓이 oak 52%, fabric 48%",
+    "color": "GLB oak 재질 평균색 #A17040, 겉모습 전체 평균 #734826 (밝기 0.309)",
+    "forms": "부품 Cognac_leather_seat, Curved_oak_top_rail, Oak_back_post, Oak_splayed_leg, Seat_side_rail, Wishbone_branch / 카탈로그 이름 '오크 위시본 의자'"
+   }
+  }
+ },
+ "excluded": [
+  {
+   "id": "tv_console_floating_white_s",
+   "variant": "floating_white",
+   "reason": "벽걸이(mounting=wall): 서버가 아직 놓지 못함 (core/furniture2.py)"
+  },
+  {
+   "id": "tv_console_floating_white_m",
+   "variant": "floating_white",
+   "reason": "벽걸이(mounting=wall): 서버가 아직 놓지 못함 (core/furniture2.py)"
+  },
+  {
+   "id": "tv_console_floating_white_l",
+   "variant": "floating_white",
+   "reason": "벽걸이(mounting=wall): 서버가 아직 놓지 못함 (core/furniture2.py)"
+  },
+  {
+   "id": "cupboard_upper_shelf_white_s",
+   "variant": "upper_shelf_white",
+   "reason": "벽걸이(mounting=wall): 서버가 아직 놓지 못함 (core/furniture2.py)"
+  },
+  {
+   "id": "cupboard_upper_shelf_white_m",
+   "variant": "upper_shelf_white",
+   "reason": "벽걸이(mounting=wall): 서버가 아직 놓지 못함 (core/furniture2.py)"
+  },
+  {
+   "id": "cupboard_upper_shelf_white_l",
+   "variant": "upper_shelf_white",
+   "reason": "벽걸이(mounting=wall): 서버가 아직 놓지 못함 (core/furniture2.py)"
+  }
+ ]
+}
