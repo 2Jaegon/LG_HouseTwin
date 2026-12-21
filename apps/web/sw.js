@@ -16,7 +16,7 @@ const SHELL = [
   "./js/glass.js",
   "./js/comparisonbrief.js",
   "./js/pendant.js", "./js/pendant3d.js", "./js/curtain.js", "./js/curtain3d.js", "./js/laundrypanel.js", "./js/rigs/laundry-r6-models.js",
-  "./js/visit.js", "./js/wallnames.js", "./js/measureview.js", "./js/handover.js", "./js/handoverview.js",
+  "./js/visit.js", "./js/wallcorner.js", "./js/wallnames.js", "./js/measureview.js", "./js/handover.js", "./js/handoverview.js",
   "./js/panelstate.js", "./js/kitchenrecommendations.js", "./js/dininghint3d.js",
   "./js/referencegallery.js", "./js/referenceinterior3d.js", "./js/palettepicker.js",
   "./js/kitchensite.js", "./js/ceiling.js", "./js/sitemeasure.js", "./js/installflow.js",
