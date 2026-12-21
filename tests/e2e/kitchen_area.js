@@ -8,7 +8,7 @@ const path = require("path");
 const fs = require("fs");
 
 const [BASE = "http://localhost:8000", SHOTS = ""] = process.argv.slice(2);
-const SKUS = ["G646MEE021", "DUB61TBE", "BEI3HRBLE"];
+const SKUS = ["G646SVV031", "DUB61TBE", "BEI3HRBLE"];
 let failed = 0;
 const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok ? "PASS" : "FAIL"}  ${name}${info ? "  · " + info : ""}`); };
 

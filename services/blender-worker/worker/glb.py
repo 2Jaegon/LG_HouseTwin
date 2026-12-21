@@ -21,7 +21,10 @@ from .outline import floor_outline
 from .cabinet_parts import cabinet_layout, counter_holes
 from .closet_design import object_design
 from .plan_builtin_parts import builtin_parts
-from .wall_gaps import corner_fill, slabs_of_walls
+from .wall_gaps import corner_fill, end_grow, slab_of_placement, slabs_of_walls
+
+# 벽 상자 규칙(꼭짓점 메우기 등)을 바꾸면 올린다. 예전 규칙으로 만든 집의 scene.glb는 열 때 다시 만든다 (Service.scene_file)
+RULES = 2
 
 DEFAULT_COLORS = {
     "wall": "#EDEBE7", "floor": "#C9B8A0", "door": "#8A6A4F", "window": "#9EC9E6",
@@ -127,14 +130,21 @@ def boxes_for_room(room: Room, state: dict | None = None) -> list[dict]:
                       "size": [ob.bbox_m.w, ob.bbox_m.h, ob.bbox_m.d], "yaw": ob.yaw_rad, "color": colors["object"],
                       "category": "basin" if ob.object_id in basins else ob.category,
                       **({"extras": extras} if extras else {})})
+    drawn = [slab_of_placement(pl) for pl in state.get("placements") or [] if pl.get("sku") == "decor:wall" and pl.get("size_m")]
+    meet = slabs_of_walls(room.walls) + drawn  # 직접 그린 벽 끝이 다른 벽 몸 안이면 그 벽 먼 쪽 면까지 상자만 늘인다 (꼭짓점)
     for pl in state.get("placements") or []:
         w_, h_, d_ = pl["size_m"]
+        cx, cz = pl["center_xz"]
+        if pl.get("sku") == "decor:wall":
+            s = slab_of_placement(pl)
+            g0, g1 = end_grow(s, [o for o in meet if o is not s and o != s])
+            w_, cx, cz = w_ + g0 + g1, cx + s.ux * (g1 - g0) / 2, cz + s.uy * (g1 - g0) / 2
         body = cabinet_layout(pl["cab"]) if pl.get("cab") else None
         if body is not None:
             boxes.extend(_cabinet_part_boxes(pl, body["parts"], "cabinet", {}))
         else:
             boxes.append({"name": f"product:{pl['sku']}", "kind": "product",
-                      "center": [pl["center_xz"][0], (pl.get("base_m") or 0.0) + h_ / 2, pl["center_xz"][1]], "size": [w_, h_, d_],
+                      "center": [cx, (pl.get("base_m") or 0.0) + h_ / 2, cz], "size": [w_, h_, d_],
                       # placement yaw는 벽 안쪽 법선 방향 → 제품 정면 축과 맞추기 위해 90° 보정
                       "yaw": pl["yaw_rad"] - math.pi / 2, "color": pl.get("hex") or colors["product"],
                       **({"extras": {"cabinet_fallback": True, "placement_id": pl.get("placement_id")}} if pl.get("cab") else {})})

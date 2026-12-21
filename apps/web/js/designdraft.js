@@ -450,7 +450,7 @@ function finishChoices(fs, choices) {
 }
 
 export function designStyleHtml(fs, h, profiles, reference) {
-  const choices = [...new Set(["모던", ...FINISHES, ...(fs.finish || [])])];
+  const choices = [...new Set(["모던", ...FINISHES, "네이비", "내추럴", ...(fs.finish || [])])];
   const changed = fs.design_profile_id || Object.keys(fs.selected_finishes || {}).length > 0;
   return `<section class="pfl-step hd-styling" data-panel-section="design-style"><h4>스타일·마감</h4>
     ${finishChoices(fs,choices)}${profiles || ""}${guidedKitchen(fs)?"":reference || ""}${areaFinishHtml(fs,h,{compact:true})}

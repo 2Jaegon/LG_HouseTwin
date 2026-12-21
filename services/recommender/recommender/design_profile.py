@@ -40,6 +40,8 @@ def validate(p: dict) -> dict:
         fail("ready_for_preview는 참/거짓이어야 해요")
     if not p.get("tags") or (unknown := set(p["tags"]) - set(TAGS)):
         fail(f"모르는 꼬리표예요 {sorted(unknown) if p.get('tags') else '(없음)'}")
+    if set(p.get("styles") or []) - set(styles.STYLES):
+        fail("모르는 스타일이에요")
     if p.get("palette_id"):
         kitchen_palette.get(p["palette_id"])  # 없으면 ValueError
         return p
@@ -92,7 +94,7 @@ def _requested_styles(words: list[str]) -> list[str]:
     return list(dict.fromkeys(axis for name in named for axis in styles.STYLE_WORDS[name]))
 
 
-def _palette_styles() -> dict[str, set[str]]:
+def _palette_styles(references) -> dict[str, set[str]]:
     """Join reviewed references to palettes explicitly; never infer from an id or colour.
 
     Reference/photo identifiers stay inside this function and are not public results.
@@ -103,7 +105,7 @@ def _palette_styles() -> dict[str, set[str]]:
     except (OSError, ValueError, KeyError):
         return {}
     result = {}
-    for ref in style_ref.builtin():
+    for ref in references:
         meta = tags.get(ref.referenceId) or {}
         if not ref.paletteId or not ref.analyzed_by.get("photo_checked") or meta.get("space") != "kitchen":
             continue
@@ -122,13 +124,17 @@ def rank(words: list[str], limit: int = 3) -> list[dict]:
     순서: 말한 색이 맞는 수 → 맞은 꼬리표 수 → 말하지 않은 색이 적은 것 → 목록 순서."""
     want = tags_for(words)
     requested_styles = _requested_styles(words)
-    palette_styles = _palette_styles() if requested_styles else {}
+    references = style_ref.builtin() if requested_styles else []
+    palette_styles = _palette_styles(references) if requested_styles else {}
+    reviewed = {ref.referenceId for ref in references if ref.analyzed_by.get("photo_checked")}
     requested_colors = set(want) & set(COLORS)
     scored = []
     for n, p in enumerate(profiles()):
         if p.get("ready_for_preview") is False:
             continue
-        matched_styles = [axis for axis in requested_styles if axis in palette_styles.get(p.get("palette_id"), set())]
+        direct_styles = p.get("styles", ()) if p.get("reference_id") in reviewed else ()
+        profile_styles = palette_styles.get(p.get("palette_id"), set()) | set(direct_styles)
+        matched_styles = [axis for axis in requested_styles if axis in profile_styles]
         if requested_styles and not matched_styles:
             continue
         matched = [t for t in want if t in p["tags"]]
@@ -137,7 +143,8 @@ def rank(words: list[str], limit: int = 3) -> list[dict]:
         if matched or matched_styles:
             color = sum(t in COLORS for t in matched)
             extra = sum(t in COLORS and t not in want for t in p["tags"])
-            scored.append(((-len(matched_styles), -color, -len(matched), extra, n), p, matched, matched_styles))
+            scored.append(((-len(matched_styles), -color, -len(matched), extra, not p.get("reference_id"), n),
+                           p, matched, matched_styles))
     out, seen = [], set()
     for _, p, matched, matched_styles in sorted(scored, key=lambda x: x[0]):
         g = groups(p)
@@ -147,6 +154,7 @@ def rank(words: list[str], limit: int = 3) -> list[dict]:
         label = p.get("label") or kitchen_palette.get(p["palette_id"])["label"]
         out.append({"profile_id": p["profile_id"], "label": label, "palette_id": p.get("palette_id"), "tags": list(p["tags"]),
                     "matched": list(dict.fromkeys([*matched, *matched_styles])), "groups": g,
+                    **({"style_tags": [styles.STYLES[axis]["label"] for axis in p["styles"]]} if p.get("styles") else {}),
                     **({"matched_styles": [{"id": axis, "label": styles.STYLES[axis]["label"]} for axis in matched_styles]}
                        if matched_styles else {})})
         if len(out) == limit:

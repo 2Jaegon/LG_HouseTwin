@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "referenceId": "ref_apt_jeonju_wood_cream",
+  "title": "따뜻한 우드와 크림 · 양쪽 키큰장과 창 쪽 작업대",
+  "analyzed_by": {
+    "source": "LX Z:IN · 전주 장동 호반베르디움 39평",
+    "photo_checked": true,
+    "case_type": "curated_kitchen_photo",
+    "evidence": [
+      "양쪽에 우드 톤 수납과 키큰장 면이 보여요",
+      "창 쪽에는 크림 상부장과 하부장을 썼어요",
+      "정면 사진에서 앞 작업대의 벽 연결 여부는 확인하기 어려워요"
+    ]
+  },
+  "layoutPreferences": {
+    "primary": "unknown",
+    "alternatives": [
+      "galley",
+      "peninsula",
+      "island"
+    ],
+    "confidence": 0.55
+  },
+  "wallFill": {
+    "to_ceiling": true,
+    "continuous_front": true
+  },
+  "tallUnitPreferences": {
+    "block": true,
+    "position": "side_wall",
+    "contents": [
+      "fridge",
+      "storage"
+    ]
+  },
+  "cabinetRules": {
+    "upper": "to_ceiling",
+    "lower": "mixed",
+    "door_style": "flat",
+    "handle": "groove"
+  },
+  "appliancePreferences": [
+    "fridge"
+  ],
+  "functionalZonePreferences": {
+    "island_role": "unknown"
+  },
+  "counter": {},
+  "materialPreferences": {
+    "upper": "#e6ddc9",
+    "upper_kind": "matte",
+    "lower": "#dbd1bb",
+    "lower_kind": "matte",
+    "tall": "#8c7352",
+    "tall_kind": "wood",
+    "counter": "#ece3d1",
+    "counter_kind": "stone",
+    "floor": "#ccc0a9"
+  },
+  "colorPalette": [
+    "#8c7352",
+    "#dbd1bb",
+    "#ece3d1"
+  ],
+  "finishPreferences": {
+    "matte": true,
+    "indirect_light": true,
+    "notes": [
+      "사진에서 관찰한 색을 미리보기용 근삿값으로 기록했어요"
+    ]
+  },
+  "detailPreferences": {
+    "appliance_niche": true
+  },
+  "confidence": 0.55,
+  "unknownFields": [
+    "dimensions",
+    "appliance_models",
+    "utilities",
+    "material_product_names"
+  ]
+}

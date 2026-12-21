@@ -91,6 +91,44 @@ def test_unknown_hash_and_wall_are_told_not_guessed(svc, pid):
     assert len(svc.get_room(pid).walls) == 4
 
 
+def test_wall_hash_with_cabinet_words_opens_cabinet_design_on_that_wall(svc, pid):
+    h = _hash(svc, pid, "wall", "w1")
+    out = svc.assist(pid, f"#{h} 이 벽에 맞춤장 설계해 줘")
+    assert out["type"] == "target_edit" and not out["changed"]
+    assert out["open_run"] == {"wall_id": "w1"} and "맞춤장" in out["message"]
+    assert svc.get_project(pid)["scene_state"]["placements"] == []  # 설계 창만 연다. 장은 화면에서 놓는다
+
+
+def test_opening_hash_with_cabinet_words_designs_on_its_wall(svc, pid):
+    op = next(o for o in svc.get_room(pid).openings if o.opening_id == "d1")
+    out = svc.assist(pid, f"#{_hash(svc, pid, 'opening', 'd1')} 붙박이장 짜 줘")
+    assert out["open_run"] == {"wall_id": op.wall_id}
+
+
+def test_cabinet_words_on_furniture_far_from_walls_ask_for_a_wall(svc, pid):
+    out = svc.assist(pid, f"#{_hash(svc, pid, 'object', 'o3')} 맞춤장 설계해 줘")  # 방 가운데 탁자
+    assert "open_run" not in out and not out["changed"] and "벽" in out["message"]
+
+
+def test_cabinet_words_on_scanned_furniture_use_the_wall_behind_it(svc, pid):
+    # 벽 앞 가구를 포인터로 누르고 맞춤장을 말해도 그 가구가 기댄 벽에 연다 (지예 12-21: 다시 벽을 고르라고 나옴)
+    out = svc.assist(pid, f"#{_hash(svc, pid, 'object', 'o1')} 여기에 맞춤장 넣고 싶어")  # w1 앞 수납장
+    assert out["open_run"] == {"wall_id": "w1"} and "맞춤장" in out["message"]
+    out = svc.assist(pid, f"#{_hash(svc, pid, 'object', 'o2')} 맞춤장 설계해 줘")  # w3 앞 소파 (앞이 -z)
+    assert out["open_run"] == {"wall_id": "w3"}
+
+
+def test_cabinet_words_on_a_placement_use_the_wall_behind_it(svc, pid):
+    pl = svc.place_at(pid, "decor:chair", [4.8, 1.8], math.pi, snap=False)["placement"]["placement_id"]  # 앞이 -x, 등이 w2
+    out = svc.assist(pid, f"#{_hash(svc, pid, 'placement', pl)} 맞춤장 설계해 줘")
+    assert out["open_run"] == {"wall_id": "w2"}
+
+
+def test_bare_wall_hash_mentions_cabinet_design(svc, pid):
+    out = svc.assist(pid, f"#{_hash(svc, pid, 'wall', 'w1')}")
+    assert "open_run" not in out and "맞춤장" in out["message"]
+
+
 def test_hash_without_action_says_what_it_is(svc, pid):
     h = _hash(svc, pid, "object", "o2")
     out = svc.assist(pid, f"#{h} 이건 뭐야")

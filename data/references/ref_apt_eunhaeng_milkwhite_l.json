@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "referenceId": "ref_apt_eunhaeng_milkwhite_l",
+  "title": "밀크화이트 ㄱ자 · 창 아래 싱크와 가전 오픈장",
+  "analyzed_by": {
+    "source": "오늘의집 · 고양 은행마을 SK뷰",
+    "photo_checked": true,
+    "case_type": "curated_kitchen_photo",
+    "evidence": [
+      "창 아래 싱크와 옆 벽 쿡탑이 ㄱ자로 연결돼요",
+      "맞은편 냉장고장 옆에 소형 가전 수납이 있어요",
+      "밀크화이트 문, 짙은 타일 벽, 따뜻한 우드 바닥이 보여요"
+    ]
+  },
+  "layoutPreferences": {
+    "primary": "l",
+    "alternatives": [
+      "straight",
+      "u"
+    ],
+    "confidence": 0.95
+  },
+  "wallFill": {},
+  "tallUnitPreferences": {
+    "block": true,
+    "position": "side_wall",
+    "contents": [
+      "fridge",
+      "storage"
+    ]
+  },
+  "cabinetRules": {
+    "upper": "to_ceiling",
+    "lower": "mixed",
+    "door_style": "flat",
+    "handle": "groove"
+  },
+  "appliancePreferences": [
+    "fridge",
+    "sink",
+    "cooktop",
+    "hood"
+  ],
+  "functionalZonePreferences": {
+    "sink_at_window": true,
+    "cooktop_own_wall": true,
+    "island_role": "none"
+  },
+  "counter": {
+    "continuous": true,
+    "corner_joined": true
+  },
+  "materialPreferences": {
+    "upper": "#ece7df",
+    "upper_kind": "matte",
+    "lower": "#eae4d7",
+    "lower_kind": "matte",
+    "tall": "#ece7df",
+    "tall_kind": "matte",
+    "counter": "#efebe4",
+    "counter_kind": "stone",
+    "backsplash": "#817870",
+    "floor": "#ad7753"
+  },
+  "colorPalette": [
+    "#eae4d7",
+    "#817870",
+    "#ad7753"
+  ],
+  "finishPreferences": {
+    "matte": true,
+    "indirect_light": true,
+    "notes": [
+      "사진에서 관찰한 색을 미리보기용 근삿값으로 기록했어요"
+    ]
+  },
+  "detailPreferences": {
+    "appliance_niche": true,
+    "floor_kind": "wood"
+  },
+  "confidence": 0.95,
+  "unknownFields": [
+    "dimensions",
+    "appliance_models",
+    "utilities",
+    "material_product_names"
+  ]
+}

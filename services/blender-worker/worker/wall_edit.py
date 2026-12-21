@@ -1,7 +1,7 @@
 """도면 벽 확인: 고객이 잘못 읽힌 벽을 지우고 빠진 벽을 그린 대로 room.json을 고친다 (docs/specs/api.md '벽 확인').
 
 새 벽의 두께·높이는 옆 벽을 따른다. 이어 그린 벽은 그 벽과 똑같이, 가로로 새로 막는 벽은 닿는 벽 가운데
-가장 얇은 두께(칸막이)와 가장 높은 높이로 세운다.
+가장 얇은 두께(칸막이)와 가장 높은 높이로, 아무 데도 안 닿은 벽은 지금 집 높이로 세운다. 높이는 잰 값이 먼저다.
 스캔 + 도면 집은 도면을 다시 맞추면 벽을 새로 만들기 때문에, 고친 것을 도면 좌표로 적어 두고(log_edit) 다시 적용한다(replay).
 """
 from __future__ import annotations
@@ -11,6 +11,7 @@ import re
 from statistics import median
 
 from core.models import Opening, Room, ScannedDims, Wall
+from recommender.planfit import LOW_WALL_GAP_M
 
 from .outline import floor_outline
 from .tidy import NoRoom, tidy_openings
@@ -49,16 +50,55 @@ def _continues(w: Wall, a, b) -> bool:
     return all(_off(p, w.start, w.end)[1] <= SAME_LINE_M for p in (a, b))
 
 
+SNAP_M = 0.25        # 새 벽 끝이 다른 벽 가운데 줄에서 이 안이면 그 줄 위로 붙인다 (웹 wallsnap.js REACH_M과 같은 값)
+SNAP_SIN = 0.5       # 이만큼은 꺾여 만나는 벽에만 붙인다 (나란히 그린 벽은 그대로)
+
+
+def _snap(p, other, walls: list[Wall]):
+    """손으로 찍은 새 벽 끝 p를 가까운 벽 가운데 줄 위로(벽 끝 가까이면 그 끝점으로) 옮긴다.
+    몇 cm 떠 있으면 ㄱ·T자 모서리에 세로 홈이 남았다 (지예 12-21). other: 새 벽 반대쪽 끝"""
+    L = math.dist(p, other)
+    if L < 1e-6:
+        return p
+    ux, uy = (other[0] - p[0]) / L, (other[1] - p[1]) / L
+    best, gap = p, SNAP_M
+    for w in walls:
+        ex, ey = w.end[0] - w.start[0], w.end[1] - w.start[1]
+        l2 = ex * ex + ey * ey
+        if not l2 or abs(ux * ey - uy * ex) / math.sqrt(l2) < SNAP_SIN:
+            continue
+        t = max(0.0, min(1.0, ((p[0] - w.start[0]) * ex + (p[1] - w.start[1]) * ey) / l2))
+        q = (round(w.start[0] + ex * t, 3), round(w.start[1] + ey * t, 3))
+        if (d := math.dist(p, q)) < gap:
+            best, gap = q, d
+    return best
+
+
+def _snapped(p, other, walls: list[Wall]):
+    """p를 옆 벽에 붙이고, 옆으로 옮긴 만큼 반대쪽 끝도 옮겨 그린 방향(반듯함)을 지킨다"""
+    q = _snap(p, other, walls)
+    L = math.dist(p, other)
+    if q == p or L < 1e-6:
+        return p, other
+    ux, uy = (other[0] - p[0]) / L, (other[1] - p[1]) / L
+    dx, dy = q[0] - p[0], q[1] - p[1]
+    along = dx * ux + dy * uy
+    sx, sy = dx - along * ux, dy - along * uy
+    return q, (round(other[0] + sx, 3), round(other[1] + sy, 3))
+
+
 def _dims(walls: list[Wall], a, b) -> tuple[float, float]:
     touching = [w for w in walls if _near(a, w) or _near(b, w)]
     same = next((w for w in touching if _continues(w, a, b)), None)
     if same is not None:
-        return same.thickness_m or DEFAULT_T, same.scanned.height_m
+        return same.thickness_m or DEFAULT_T, _height(same)
     if touching:
-        return min(w.thickness_m or DEFAULT_T for w in touching), max(w.scanned.height_m for w in touching)
+        return min(w.thickness_m or DEFAULT_T for w in touching), max(_height(w) for w in touching)
     if not walls:
         return DEFAULT_T, DEFAULT_H
-    return median(w.thickness_m or DEFAULT_T for w in walls), median(w.scanned.height_m for w in walls)
+    # 아무 데도 안 닿은 벽은 지금 집 높이(천장까지 닿는 벽 중 가장 낮은 높이, 난간·허리벽 빼고. walk.js ceilingHeight와 같은 규칙)
+    hs = [_height(w) for w in walls]
+    return median(w.thickness_m or DEFAULT_T for w in walls), min(h for h in hs if h >= max(hs) - LOW_WALL_GAP_M)
 
 
 def edit_walls(room: Room, remove: set[str], add: list[Seg], unseen: bool = False) -> tuple[Room, list[str]]:
@@ -72,6 +112,9 @@ def edit_walls(room: Room, remove: set[str], add: list[Seg], unseen: bool = Fals
     new = []
     for a, b in add:
         a, b = (round(float(a[0]), 3), round(float(a[1]), 3)), (round(float(b[0]), 3), round(float(b[1]), 3))
+        was = a
+        a, b = _snapped(a, b, keep + new)
+        b, a = _snapped(b, a, keep + new) if a == was else (_snap(b, a, keep + new), a)  # 붙인 끝은 다시 안 옮긴다
         n += 1
         while f"w{n}" in taken:
             n += 1

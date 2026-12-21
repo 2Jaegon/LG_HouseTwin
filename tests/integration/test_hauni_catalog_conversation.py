@@ -164,7 +164,7 @@ def test_registered_query_filtered_by_budget_is_not_reported_as_unregistered(con
 def test_every_actual_catalog_sku_through_design_api(conversation, batch):
     client, service, pid = conversation
     failures = []
-    products = [p for p in service.catalog.products if not p.demo_only]
+    products = [p for p in service.catalog.products if not p.demo_only and not p.withdrawn]
     # Independent projects per batch let xdist share the real HTTP checks without
     # concurrent mutations or omitting any catalog SKU.
     for product in products[batch::16]:
@@ -341,3 +341,14 @@ def test_wall_and_furniture_only_requests_bypass(conversation):
         r = client.post(f"/api/projects/{pid}/assembly/plans", json=plan)
         assert r.status_code == 200, r.text
         assert "kitchen_check" not in r.json()
+
+
+@pytest.mark.parametrize("prompt", ["G646GBB031 보고 싶어", "G646GBB031 담아줘", "냉장고 추천해 줘", "워시타워 보여줘"])
+def test_withdrawn_models_never_appear_or_get_picked_in_conversation(conversation, prompt):
+    """감사에서 뺀 모델(lineup.json의 withdrawn)은 모델명을 정확히 말해도 조회·선택되지 않는다."""
+    _, service, _ = conversation
+    withdrawn = {p.sku for p in service.catalog.products if p.withdrawn}
+    assert len(withdrawn) == 29
+    got = assist(conversation, prompt, draft(needs=None))
+    shown = {row["sku"] for row in (got.get("catalog_result") or {}).get("recommendations", [])}
+    assert not withdrawn & (shown | set((got.get("patch") or {}).get("skus") or []) | set(got.get("reference_candidates") or []))

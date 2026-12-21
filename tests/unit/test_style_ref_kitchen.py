@@ -12,7 +12,7 @@ def k1():
 
 
 def test_old_references_still_validate_with_defaults():
-    old = [r for r in style_ref.builtin() if not r.referenceId.startswith("ref_k")]
+    old = [r for r in style_ref.builtin() if not r.referenceId.startswith(("ref_k", "ref_apt_"))]
     assert len(old) == 9
     for r in old:
         assert r.paletteId is None and r.presetRules is None and r.featured is None

@@ -36,7 +36,8 @@ def test_families_endpoint_groups_real_products(c):
     fr = next(f for f in real if f["family_id"] == "G646GBB031")
     assert [v["sku"] for v in fr["variants"]][:3] == ["G646GBB031", "G646MEE021", "G646SVV031"]
     # 색마다 그 색으로 렌더한 제품 사진이 있다 (카드에서 사진을 눌러 고른다)
-    shown = json.loads((Path(__file__).resolve().parents[2] / "data/catalog/lineup.json").read_text(encoding="utf-8"))["models"]
+    lineup = json.loads((Path(__file__).resolve().parents[2] / "data/catalog/lineup.json").read_text(encoding="utf-8"))
+    shown = {**lineup["models"], **lineup["withdrawn"]}  # 새로 고르는 목록에서 뺀 모델도 사진은 남긴다
     legacy=set(json.loads((Path(__file__).resolve().parents[2]/'data/models/laundry-r7-2026-12-09.json').read_text(encoding='utf-8'))['retired_from_new_selection'])
     assert all(v["thumb"] == (f"img/products/{v['sku']}.webp" if v["sku"] in set(shown)|{'RG20GN'}|legacy else None) for f in real for v in f["variants"])
 

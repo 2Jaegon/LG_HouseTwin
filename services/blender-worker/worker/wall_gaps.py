@@ -103,30 +103,66 @@ def _corners(slabs: list[Slab]):
                     yield a, i, b, j, c, x, ta, tb, k
 
 
+def _sliver(a: Slab, b: Slab) -> bool:
+    """상대 벽 두께보다 짧은 조각(스캔 w10 2 cm)은 끝이 한 점에서 안 만나면 모서리를 이루지 않는다"""
+    return a.length < 2 * b.half or b.length < 2 * a.half
+
+
 def corner_notches(slabs: list[Slab], tol: float = 0.005) -> list[dict]:
     """ㄱ자 모서리 바깥 귀퉁이가 어느 벽에도 덮이지 않은 자리. size_m = 귀퉁이에서 가장 가까운 벽까지"""
     out = []
-    for a, i, b, j, _c, x, _ta, _tb, _k in _corners(slabs):
+    for a, i, b, j, _c, x, ta, tb, _k in _corners(slabs):
+        if (abs(ta) > MEET_M or abs(tb) > MEET_M) and _sliver(a, b):
+            continue
         d = min(o.dist(x) for o in slabs)
         if d > tol:
             out.append({"walls": (a.id, b.id), "size_m": round(d, 4), "at": (round(x[0], 3), round(x[1], 3))})
     return out
 
 
+def end_grow(s: Slab, others: list[Slab]) -> tuple[float, float]:
+    """직접 그린 벽(decor:wall)의 끝이 다른 벽 몸 안에 있으면(ㄱ·T자) 그 벽 먼 쪽 면까지 늘일 길이 (start 쪽, end 쪽).
+    3D 상자만 늘이고 그린 길이(size_m)는 그대로 둔다. 웹 wallcorner.js endGrow와 같은 규칙"""
+    out = [0.0, 0.0]
+    for e in (0, 1):
+        p = s.end(e)
+        dx, dy = (-s.ux, -s.uy) if e == 0 else (s.ux, s.uy)
+        for o in others:
+            nd = -o.uy * dx + o.ux * dy  # 끝에서 바깥으로 갈 때 o를 가로지르는 정도 (sin)
+            if o.id == s.id or abs(nd) < SQUARE or o.dist(p) > TOUCH_M:
+                continue
+            out[e] = max(out[e], (math.copysign(o.half, nd) - o.local(p)[1]) / nd)
+    return out[0], out[1]
+
+
+def slab_of_placement(p: dict) -> Slab:
+    """직접 그린 벽 배치: center_xz, yaw_rad(벽 정면 = 벽 방향 + 90°), size_m (길이, 높이, 두께)"""
+    L, H, T = p["size_m"]
+    a = p["yaw_rad"] - math.pi / 2
+    ux, uy = math.cos(a), math.sin(a)
+    return Slab(p.get("placement_id") or "", p["center_xz"][0] - ux * L / 2, p["center_xz"][1] - uy * L / 2, ux, uy, L, T / 2, H)
+
+
 def corner_fill(slabs: list[Slab]) -> dict[str, tuple[float, float]]:
     """빈 귀퉁이마다 한쪽 벽을 상대 벽 바깥 면까지 늘인다: {벽 id: (start 쪽으로 늘일 m, end 쪽으로 늘일 m)}.
     높은 벽, 그다음 두꺼운 벽을 늘인다 (귀퉁이가 천장까지 찬다).
-    두 벽 가운데 줄 끝이 한 점에서 만나는 모서리만 메운다 (도면 벽). 늘이는 길이는 상대 벽 두께의 반이다.
-    스캔 벽은 끝이 상대 벽 면에 닿게 잰 것이라 가운데 줄 끝이 만나지 않는다: 잰 길이 그대로 둔다.
-    벽 끝 옆을 스치는 짧은 조각처럼 끝이 서로 만나지 않는 벽 쪽으로는 늘이지 않는다"""
+    두 벽 가운데 줄 끝이 한 점에서 만나는 모서리(도면 벽)는 상대 벽 두께의 반만큼 늘인다.
+    끝이 한 점에서 안 만나는 모서리(스캔 벽, 옮긴 벽)는 상대 벽 바깥 면까지 덜 늘여도 되는 벽을 그만큼만 늘인다:
+    잰 길이를 크게 바꾸지 않고 꼭짓점을 직각으로 채운다 (예전엔 이런 모서리를 비워 두어 파여 보였다)"""
     grow: dict[str, list[float]] = {}
     for a, i, b, j, _c, x, ta, tb, k in _corners(slabs):
-        if abs(ta) > MEET_M or abs(tb) > MEET_M:
-            continue
         if min(o.dist(x) for o in slabs) <= TOUCH_M:
             continue
-        first = (a.height, a.half) >= (b.height, b.half)
-        s, e, more = (a, i, ta + b.half * k) if first else (b, j, tb + a.half * k)
+        ea, eb = ta + b.half * k, tb + a.half * k
+        if abs(ta) <= MEET_M and abs(tb) <= MEET_M:
+            first = (a.height, a.half) >= (b.height, b.half)
+        elif _sliver(a, b):
+            continue
+        else:
+            first = (ea, -a.half) <= (eb, -b.half)
+        s, e, more = (a, i, ea) if first else (b, j, eb)
+        if more <= TOUCH_M:
+            continue
         g = grow.setdefault(s.id, [0.0, 0.0])
         g[e] = max(g[e], more)
     return {k: (v[0], v[1]) for k, v in grow.items()}

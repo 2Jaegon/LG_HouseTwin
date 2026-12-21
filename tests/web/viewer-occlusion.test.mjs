@@ -21,7 +21,7 @@ function constant(name,env){
 const placement={placement_id:'cab',sku:'test',center_xz:[0,0],size_m:[1,1,1],yaw_rad:0};
 function placementsEnv(){
   const env={THREE,insideId:null,last:{list:[],selectedId:null},roomEnvDirty:false,warmSig:'',warmNeeded:false,templates:new Map(),products:new THREE.Group(),dragging:null,held:null,
-    setCarve(){},openWalls(){},builtWallHoles:()=>[],wallLookKey:()=>'',modelKey:p=>p.sku,productBox:p=>{const g=new THREE.Group();g.userData.placementId=p.placement_id;return g;},clear:g=>g.clear(),renderer:{shadowMap:{needsUpdate:false}},occlusionDirty:false};
+    setCarve(){},openWalls(){},builtWallHoles:()=>[],builtGrow:()=>[0,0],wallLookKey:()=>'',modelKey:p=>p.sku,productBox:p=>{const g=new THREE.Group();g.userData.placementId=p.placement_id;return g;},clear:g=>g.clear(),renderer:{shadowMap:{needsUpdate:false}},occlusionDirty:false};
   env.invalidateOcclusion=()=>{env.renderer.shadowMap.needsUpdate=true;env.occlusionDirty=true;};
   env.placeBox=constant('placeBox',env);const box=env.productBox;env.productBox=p=>{const g=box(p);env.placeBox(g,p);return g;}; // 실제 productBox처럼 처음부터 그 자리에
   return env;

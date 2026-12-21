@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "referenceId": "ref_apt_lightoak_open_island",
+  "title": "라이트 우드 대면형 · 상부장 없는 독립 아일랜드",
+  "analyzed_by": {
+    "source": "오늘의집 · 대면형 주방 시공 사례",
+    "photo_checked": true,
+    "case_type": "curated_kitchen_photo",
+    "evidence": [
+      "거실을 향하는 독립 아일랜드에 쿡탑이 보여요",
+      "창 바로 앞에 싱크가 있고 상부장은 비웠어요",
+      "라이트 우드 도어와 밝은 세라믹 느낌 상판 조합"
+    ]
+  },
+  "layoutPreferences": {
+    "primary": "island",
+    "alternatives": [
+      "peninsula",
+      "galley"
+    ],
+    "confidence": 0.95,
+    "island_alignment": "parallel"
+  },
+  "wallFill": {
+    "appliances_integrated": true
+  },
+  "tallUnitPreferences": {
+    "block": true,
+    "position": "side_wall",
+    "contents": [
+      "fridge",
+      "storage"
+    ]
+  },
+  "cabinetRules": {
+    "upper": "none",
+    "lower": "drawers",
+    "door_style": "flat",
+    "handle": "groove"
+  },
+  "appliancePreferences": [
+    "fridge",
+    "sink",
+    "cooktop"
+  ],
+  "functionalZonePreferences": {
+    "sink_at_window": true,
+    "island_role": "cooktop"
+  },
+  "counter": {},
+  "materialPreferences": {
+    "lower": "#b4936c",
+    "lower_kind": "wood",
+    "tall": "#b99d78",
+    "tall_kind": "wood",
+    "counter": "#f1e8d8",
+    "counter_kind": "stone",
+    "island": "#b4936c",
+    "island_kind": "wood",
+    "island_counter": "#f1e8d8",
+    "island_counter_kind": "stone",
+    "floor": "#d5c1a7"
+  },
+  "colorPalette": [
+    "#b4936c",
+    "#f1e8d8",
+    "#d5c1a7"
+  ],
+  "finishPreferences": {
+    "matte": true,
+    "indirect_light": true,
+    "notes": [
+      "사진에서 관찰한 색을 미리보기용 근삿값으로 기록했어요"
+    ]
+  },
+  "detailPreferences": {
+    "end_panel": "panel",
+    "appliance_niche": true
+  },
+  "confidence": 0.95,
+  "unknownFields": [
+    "dimensions",
+    "appliance_models",
+    "utilities",
+    "material_product_names"
+  ]
+}

@@ -51,7 +51,8 @@ def test_each_model_uses_the_exact_r7_bytes_once_with_compatible_motion(model):
 def test_new_selection_has_only_r7_models_and_existing_legacy_products_stay_readable():
     cats={'washer','dryer','wash_tower'}
     catalog=Catalog([ROOT/'data/catalog/products.json'],ROOT/'data/catalog/lineup.json')
-    expected={m['sku'] for m in FIX['models']} - {'RG20GN'}
+    withdrawn=set(read(ROOT/'data/catalog/lineup.json')['withdrawn'])  # 2026-12-20 감사에서 뺀 세탁기·워시타워
+    expected={m['sku'] for m in FIX['models']} - {'RG20GN'} - withdrawn
     assert {p.sku for p in catalog.products if p.listed and p.category in cats}==expected
     assert len(FIX['retired'])==44
     for sku in FIX['retired']:
@@ -85,5 +86,5 @@ def test_product_facts_and_non_laundry_models_and_choices_are_unchanged():
     assert canonical([{k:v for k,v in p.items() if not (p['sku'] in guided and k in guide)} for p in products])==base['products_without_setup_guide_sha256']
     assert canonical({k:v for k,v in INDEX.items() if k not in ids})==base['non_laundry_index_sha256']
     assert canonical({k:v for k,v in before_all_model_envelope_reviews(HANDOFF).items() if k not in ids})==base['non_laundry_handoff_sha256']
-    lineup=read(ROOT/'data/catalog/lineup.json')['models']
+    lineup=read(ROOT/'data/catalog/lineup.json');lineup={**lineup['models'],**lineup['withdrawn']}
     assert canonical({k:v for k,v in lineup.items() if cats.get(k) not in {'washer','dryer','wash_tower'}})==base['non_laundry_lineup_sha256']

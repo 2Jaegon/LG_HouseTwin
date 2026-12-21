@@ -111,6 +111,7 @@ class AssemblyMixin:
                "ends": {s: "corner" if s in corner else "open" if lim and (lim[0] > LIMIT_END_MM if s == "l" else lim[1] < L - LIMIT_END_MM)
                         else "wall" if fr["left" if s == "l" else "right"] > 0 else "open" for s in ("l", "r")},
                "corner_mm": corner, "lead": bool(spec.get("lead")), "dw_first": bool(spec.get("dw_first")),
+               "cooktop_first": bool(spec.get("cooktop_first")),
                "ceiling": {"mm": ceil.get("mm"), "ok": bool(ceil.get("ok")), "confirmed": ceil.get("confirmed", True)}, "tall": talls, "base": base, "tall_side": tall_side}
         if spec.get("composition") is not None:
             ctx["composition"] = copy.deepcopy(spec["composition"])

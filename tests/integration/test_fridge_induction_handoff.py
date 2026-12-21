@@ -38,7 +38,8 @@ INDUCTIONS = {
 }
 INDUCTION_PACKAGE = "HouseTwin-LG-Induction-v01"
 CATALOG = {p["sku"]: p for p in json.loads((ROOT / "data/catalog/products.json").read_text(encoding="utf-8"))["products"]}
-LINEUP = json.loads((ROOT / "data/catalog/lineup.json").read_text(encoding="utf-8"))["models"]
+_LINEUP_FILE = json.loads((ROOT / "data/catalog/lineup.json").read_text(encoding="utf-8"))
+LINEUP = {**_LINEUP_FILE["models"], **_LINEUP_FILE["withdrawn"]}  # 새로 고르는 목록에서 뺀 모델도 저장된 집에서 쓰니 3D 자산은 같이 검사한다
 ADAPTER = ROOT / "apps/web/js/rigs/handoff.js"
 
 
@@ -52,8 +53,8 @@ def handoff():
     return json.loads((MODELS / "handoff.json").read_text(encoding="utf-8"))["models"]
 
 
-def test_all_bundle_fridges_are_on_sale_and_shown():
-    """묶음의 27개 모두 2026-12-03 LGE.COM에서 판매 중이라 목록에 나온다. 카탈로그에 없던 3개는 제품 페이지 값으로 넣었다."""
+def test_all_bundle_fridges_are_on_sale_and_registered():
+    """묶음의 27개 모두 2026-12-03 LGE.COM에서 판매 중이다. 감사에서 뺀 모델은 lineup.json의 withdrawn에 있다. 카탈로그에 없던 3개는 제품 페이지 값으로 넣었다."""
     for sku, full in FRIDGES.items():
         p = CATALOG[sku]
         assert p["sale_status"] == "ACTIVE" and p["price_krw"], sku

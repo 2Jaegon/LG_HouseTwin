@@ -412,3 +412,17 @@ def test_fitting_a_drawing_to_a_scan_readies_the_wall_check_picture(client, tmp_
     # 도면만 올린 집처럼 스캔에 도면을 붙일 때도 늘인 그림을 미리 만들어 둔다 (처음 열 때 4~5초 기다리지 않게)
     pid = _scan_plan_home(client, _drawing())
     assert list((tmp_path / "projects" / pid / "plan").glob("floorplan_fit_*.png"))
+
+
+def test_wall_drawn_in_3d_survives_fitting_the_drawing_to_the_scan_again(client):
+    # 3D 벽 고치기 '새 벽 그리기'(POST /walls/add)도 도면 고친 기록에 남아 도면을 다시 맞춰도 그대로다
+    with open(SAMPLE, "rb") as f:
+        pid = client.post("/api/projects", files={"file": ("room.usdz", f)}).json()["project_id"]
+    _reader(client, _whole_plan())
+    fp = client.post(f"/api/projects/{pid}/floorplan", files={"file": ("도면.png", PNG_1PX, "image/png")}).json()["floorplan"]
+    r = client.post(f"/api/projects/{pid}/walls/add", json={"start": [1.0, 0.0], "end": [1.0, 2.0]})
+    assert r.status_code == 200, r.text
+    place = {k: fp["place"][k] for k in ("rot_deg", "scale", "tx", "ty")}
+    assert client.put(f"/api/projects/{pid}/floorplan/place", json=place).status_code == 200
+    walls = _room(client, pid)["walls"]
+    assert any(abs(w["start"][0] - 1.0) < 0.1 and abs(w["end"][0] - 1.0) < 0.1 for w in walls)

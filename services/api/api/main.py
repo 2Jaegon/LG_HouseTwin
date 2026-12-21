@@ -835,6 +835,7 @@ class FinishIn(BaseModel):
     finish_id: str = Field(min_length=1, max_length=64)
     tone: Optional[str] = Field(default=None, pattern=r"^#[0-9A-Fa-f]{6}$")
     room_id: Optional[str] = Field(default=None, max_length=32)
+    remember: bool = False  # 되돌리기 한 번에 칠하기 전으로 (asm_history)
 
 
 class AiStyleIn(BaseModel):
@@ -850,7 +851,7 @@ def finishes(s: Service = S):
 
 @app.post("/api/projects/{pid}/finishes")
 def apply_finish(pid: str, body: FinishIn, s: Service = S):
-    return s.apply_finish(pid, body.finish_id, body.tone, body.room_id)
+    return s.apply_finish(pid, body.finish_id, body.tone, body.room_id, body.remember)
 
 
 @app.get("/api/projects/{pid}/rooms")
@@ -1159,6 +1160,18 @@ def auto_place(pid: str, body: AutoPlaceIn, s: Service = S):
 def auto_spot(pid: str, body: AutoPlaceIn, s: Service = S):
     """배치하기 미리 보기 자리: auto-place가 놓을 자리를 저장 없이."""
     return s.auto_spot(pid, body.sku, body.size_m)
+
+
+class AgentSpotsIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    sku: str
+    replace: list[str] = Field(default_factory=list, max_length=20)
+
+
+@app.post("/api/projects/{pid}/agent-spots")
+def agent_spots(pid: str, body: AgentSpotsIn, s: Service = S):
+    """하우니가 직접 놓을 때 고를 자리(영역마다 하나)와 색. 저장하지 않는다."""
+    return s.agent_spots(pid, body.sku, body.replace)
 
 
 class AlignSpotIn(BaseModel):
@@ -1624,6 +1637,7 @@ class CandWallIn(BaseModel):
     reserve: dict[Literal["l", "r"], float] = Field(default_factory=dict)
     lead: bool = False
     dw_first: bool = False  # 식기세척기를 싱크 앞(키큰장 쪽)에
+    cooktop_first: bool | None = None
     fridges: Optional[list[Annotated[int, Field(ge=0, lt=12)]]] = Field(None, max_length=12)  # 이 벽이 맡을 냉장고 번호 (보관 구역 분리)
     span_mm: Optional[list[Annotated[float, Field(ge=0, allow_inf_nan=False)]]] = Field(None, min_length=2, max_length=2)
     extra_storage_mm: float = Field(0, ge=0, allow_inf_nan=False)
@@ -2143,6 +2157,18 @@ async def wall_height(pid: str, wid: str, body: WallHeightIn, s: Service = S):
 async def add_wall_opening(pid: str, wid: str, body: WallOpeningAddIn, s: Service = S):
     return await run_in_threadpool(s.add_wall_opening, pid, wid, body.type, body.width_m, body.height_m, body.sill_m, body.style, body.offset_m,
                                    body.operation, body.hinge, body.swing)
+
+
+class WallAddIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    start: Annotated[list[float], Field(min_length=2, max_length=2)]
+    end: Annotated[list[float], Field(min_length=2, max_length=2)]
+
+
+@app.post("/api/projects/{pid}/walls/add")
+async def add_wall(pid: str, body: WallAddIn, s: Service = S):
+    """3D 벽 고치기 '새 벽 그리기': 진짜 벽으로 세운다 (평면도·벽 고치기에 보임). 높이는 옆 벽이나 지금 집 높이"""
+    return await run_in_threadpool(s.add_wall, pid, body.start, body.end)
 
 
 @app.post("/api/projects/{pid}/walls/undo")
@@ -3035,7 +3061,7 @@ def project_file(pid: str, name: str, s: Service = S):
     if name not in allowed:
         raise HTTPException(404)
     s.get_project(pid)
-    p = s.pdir(pid) / allowed[name]
+    p = s.scene_file(pid) if name == "scene.glb" else s.pdir(pid) / allowed[name]
     if not p.exists():
         raise HTTPException(404, "아직 생성되지 않음")
     return FileResponse(p, headers={"Cache-Control": "no-store"})

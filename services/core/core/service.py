@@ -84,6 +84,8 @@ from .service_walls import WallMixin, unpaint_built_walls
 from .service_sites import SiteMixin
 from .service_target import TargetMixin
 from .service_furniture_style import FurnitureStyleMixin
+from .service_agent import AgentMixin
+from .service_paint import PaintMixin
 from .service_visits import VisitMixin
 from .store import Store
 
@@ -142,9 +144,11 @@ class Catalog:
             self.products += [Product.model_validate(x) for x in items]
         # 내놓는 모델 목록이 있으면 거기 적힌 것만 목록·추천에 나온다. 나머지는 전에 놓아 둔 집을 열 수 있게 남겨만 둔다
         if lineup and lineup.exists():
-            models = json.loads(lineup.read_text(encoding="utf-8"))["models"]
+            data = json.loads(lineup.read_text(encoding="utf-8"))
+            models, withdrawn = data["models"], data.get("withdrawn", {})
             for p in self.products:
                 m = models.get(p.sku)
+                p.withdrawn = p.sku in withdrawn
                 p.listed = p.demo_only or m is not None
                 if m:
                     p.lineup_family, p.lineup_note = m.get("family_id"), m.get("note")
@@ -198,7 +202,7 @@ PLAN_SCALE_OK = (0.9, 1.1)  # 치수가 적힌 도면: 스캔을 이 배율 밖�
 
 class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin, CatalogPlacementMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin, GroupMixin, SelectionMixin, KitchenMixin,
               AssemblyMixin, ClosetMixin, LayoutMixin, PlanMixin, AreaMixin, AsmEditMixin, ReferenceMixin, HomeMixin, WallMixin, VisitMixin,
-              AlternativesMixin, SiteMixin, TargetMixin, HandoverMixin, FurnitureStyleMixin):
+              AlternativesMixin, SiteMixin, TargetMixin, HandoverMixin, AgentMixin, PaintMixin, FurnitureStyleMixin):
     def __init__(self, storage: Path | None = None, catalog: Catalog | None = None, fit_cfg: FitConfig | None = None,
                  stylist=None, product_reader=None, benefit_client: LgbClient | None = None):
         self.root = Path(storage or config.storage_dir())
@@ -1764,10 +1768,33 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             seen[pid] = key
             if self._tidy_auto_zones(pid, p, zones):
                 zones = self.db.list("zone", parent=pid)
+            if self._unsliver_zones(pid, zones):
+                zones = self.db.list("zone", parent=pid)
             if self._number_zones(pid, zones):
                 zones = self.db.list("zone", parent=pid)
             seen[pid] = tuple((z["zone_id"], z.get("name"), len(z.get("polygon_m") or [])) for z in zones)
         return zones
+
+    def _unsliver_zones(self, pid: str, zones: list[dict]) -> bool:
+        """12-21 전에 겹친 영역을 자르면 옆 영역 테두리를 따라 1~2 cm 실오라기가 붙은 채 저장됐다 (core.zone_clip.unsliver).
+        그 기타를 고르면 옆 주방 테두리까지 같이 골라져 보였다. 실오라기만 떼어 다시 저장한다. 바꾼 게 있으면 True"""
+        from recommender.fit import zone_walls
+
+        from .kitchen_area import poly_area
+        from .zone_clip import unsliver
+        changed, room = False, None
+        for z in zones:
+            poly = z.get("polygon_m") or []
+            new = unsliver(poly) if len(poly) >= 3 else None
+            if new is None or abs(poly_area(new) - poly_area(poly)) > 0.05 * poly_area(poly):
+                continue
+            room = room or self.get_room(pid)
+            zz = Zone(zone_id=z["zone_id"], purpose=z["purpose"], polygon_m=new)
+            self.db.put("zone", z["zone_id"], {**z, "polygon_m": zz.polygon_m, "wall_ids": z.get("wall_ids") or [],
+                                               "auto_wall_ids": [w.wall_id for w in zone_walls(room, zz, self.fit_cfg)]},
+                        parent=pid)
+            changed = True
+        return changed
 
     NUMBERED_PURPOSES = ("bedroom", "room", "bathroom")
 
@@ -2015,10 +2042,12 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             memo[pid] = (time.monotonic(), basins)
         return [o for o in sinks if o.object_id not in basins]
 
-    def apply_finish(self, pid: str, finish_id: str, tone: str | None = None, room_id: str | None = None) -> dict:
+    def apply_finish(self, pid: str, finish_id: str, tone: str | None = None, room_id: str | None = None,
+                     remember: bool = False) -> dict:
         """실제 벽지·바닥재를 집 전체(벽·바닥) 또는 방·그린 영역 하나에 적용. 3D 색은 그 톤(근사색), 질감은 웹이 finish_ids로 그린다.
         room_id(방 또는 영역 id)가 있으면 벽지는 그곳 벽면만(scene_state.room_finishes), 바닥재는 그곳 바닥만(room_floors).
-        집 전체로 칠하면 방마다 칠한 것은 지운다."""
+        집 전체로 칠하면 방마다 칠한 것은 지운다.
+        remember면 칠하기 전 마감을 되돌리기 목록(asm_history)에 쌓는다: 웹 되돌리기 한 번에 원래 벽지·세운 벽 색으로."""
         f = self.get_finish(finish_id)
         try:
             t = f.tone(tone)
@@ -2026,6 +2055,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             raise Invalid(str(e)) from None
         p = self.get_project(pid)
         st = p["scene_state"]
+        before = copy.deepcopy(p) if remember else None
         if room_id:
             shapes = {r["room_id"]: r["polygon"] for r in self.rooms(pid)["rooms"]} | {z["zone_id"]: z.get("polygon_m") for z in self.list_zones(pid)}
             if room_id not in shapes:
@@ -2034,6 +2064,8 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             st.setdefault(key, {})[room_id] = {"id": f.id, "tone": t.hex}
             if f.kind == "wall":
                 unpaint_built_walls(st, shapes[room_id])
+            if before:
+                self._asm_remember(before, p, finishes=True)
             self._save_project(p)
             return self._rebuild(pid)
         st.setdefault("finish_ids", {})[f.kind] = {"id": f.id, "tone": t.hex}
@@ -2044,6 +2076,8 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             st.pop("room_finishes", None)  # 집 전체로 칠하면 방마다 칠한 것도 같이 바뀐다
         else:
             st.pop("room_floors", None)
+        if before:
+            self._asm_remember(before, p, finishes=True)
         self._save_project(p)
         return self._rebuild(pid)
 
@@ -3283,6 +3317,11 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             was = (tuple(x["center_xz"]), x["yaw_rad"])
             x["center_xz"], x["yaw_rad"], x["wall_id"] = list(pose.center_xz), pose.yaw_rad, pose.wall_id
             x["zone_id"] = None  # 옮긴 순간부터 자유 배치
+            if x.get("catalog_strict") and center_xz is not None and can_sit(prod) and not floats(prod):
+                # 확정 배치도 끌어 옮기면 그 자리 윗면(없으면 바닥)으로. 판정은 적어 둔 받침·높이로 하니 여기서 같이 바꾼다
+                host = surface_under(pose.center_xz, self._tops(room, p, prod, placement_id))
+                x["base_m"], x["on"] = (host["top_m"], host["id"]) if host else (0.0, None)
+                x["installation_surface"] = {"kind": "countertop", "id": host["id"]} if host else None
             if self._inset(x["sku"]):  # 같이 놓은 하부장도 따라온다 (같은 장 그대로, 놓인 모양 그대로)
                 cab = next((y for y in p["scene_state"]["placements"] if y.get("host_of") == placement_id), None)
                 if cab is not None and self._undersink(x["sku"]):  # 정수기 하부장은 같은 장 그대로 따라온다
@@ -3922,7 +3961,18 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         room, _, state = self._scene_inputs(pid)
         return thumb_svg(room, state)
 
+    def scene_file(self, pid: str) -> Path:
+        """웹 3D 파일. 예전 벽 규칙으로 만든 집(배포 전에 만든 집)이면 지금 규칙으로 다시 만든다 (지예 12-21)"""
+        from worker.glb import RULES
+
+        p = self.get_project(pid)
+        out = self.pdir(pid) / "scene" / "scene.glb"
+        if p.get("scene") and p["scene"].get("rules") != RULES and out.exists():
+            self._rebuild(pid)
+        return out
+
     def _rebuild(self, pid: str, render: bool = False, sun: dict | None = None) -> dict:
+        from worker.glb import RULES
         from worker.runner import build_scene
 
         room, usdz, state = self._scene_inputs(pid, sun)
@@ -3930,7 +3980,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         p = self.db.get("project", pid)
         p["scene"] = {"glb": str(res["glb"].relative_to(self.root)),
                       "png": str(res["png"].relative_to(self.root)) if res.get("png") else (p.get("scene") or {}).get("png"),
-                      "engine": res["engine"], "built_at": now()}
+                      "engine": res["engine"], "built_at": now(), "rules": RULES}
         self._save_project(p)
         return {"project_id": pid, "scene": p["scene"], "scene_state": p["scene_state"],
                 "png_path": str(self.root / p["scene"]["png"]) if p["scene"].get("png") else None}

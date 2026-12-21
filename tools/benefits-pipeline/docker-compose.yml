@@ -1,0 +1,143 @@
+# LG 혜택 파이프라인 로컬 실행 스택
+#   (저장소 루트에서)
+#   cp .env.example .env   (OPENAI_API_KEY 등 채우기)
+#   docker compose up -d
+#   → n8n: http://localhost:5679  (처음 접속 시 관리자 계정 생성)
+#
+# n8n-init 이 시작할 때마다 워크플로우 3개와 자격증명 2개(Postgres, OpenAI)를 다시 import 하고 활성화한다.
+# 워크플로우는 $env 를 쓰지 않는다. 바꿀 값은 각 워크플로우의 "설정" 노드에 있다.
+# Postgres 스키마/시드는 볼륨이 비어 있을 때(최초 1회)만 적용된다.
+name: lgb
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: lgb
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lgb-local}
+      POSTGRES_DB: lgb
+      TZ: Asia/Seoul
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/001_schema.sql:/docker-entrypoint-initdb.d/001_schema.sql:ro
+      - ./db/002_seed.sql:/docker-entrypoint-initdb.d/002_seed.sql:ro
+      - ./db/003_cost_saving.sql:/docker-entrypoint-initdb.d/003_cost_saving.sql:ro
+      - ./db/004_service_readiness.sql:/docker-entrypoint-initdb.d/004_service_readiness.sql:ro
+      - ./db/005_backfill_products.sql:/docker-entrypoint-initdb.d/005_backfill_products.sql:ro
+      - ./db/006_target_sections.sql:/docker-entrypoint-initdb.d/006_target_sections.sql:ro
+      - ./db/007_infra_retry.sql:/docker-entrypoint-initdb.d/007_infra_retry.sql:ro
+      - ./db/008_detail_links.sql:/docker-entrypoint-initdb.d/008_detail_links.sql:ro
+      - ./db/009_auto_publish.sql:/docker-entrypoint-initdb.d/009_auto_publish.sql:ro
+      - ./db/010_verification.sql:/docker-entrypoint-initdb.d/010_verification.sql:ro
+      - ./db/011_no_guessing.sql:/docker-entrypoint-initdb.d/011_no_guessing.sql:ro
+      - ./db/012_rule_cards.sql:/docker-entrypoint-initdb.d/012_rule_cards.sql:ro
+      - ./db/013_qa_labels.sql:/docker-entrypoint-initdb.d/013_qa_labels.sql:ro
+      - ./db/014_bundle_pairs.sql:/docker-entrypoint-initdb.d/014_bundle_pairs.sql:ro
+      - ./db/015_qa_error_type.sql:/docker-entrypoint-initdb.d/015_qa_error_type.sql:ro
+      - ./db/016_bundle_main_price.sql:/docker-entrypoint-initdb.d/016_bundle_main_price.sql:ro
+      - ./db/017_collection_reliability.sql:/docker-entrypoint-initdb.d/017_collection_reliability.sql:ro
+      - ./db/018_health_alert.sql:/docker-entrypoint-initdb.d/018_health_alert.sql:ro
+      - ./db/019_refetch_from_last_render.sql:/docker-entrypoint-initdb.d/019_refetch_from_last_render.sql:ro
+      - ./db/020_auto_reapply.sql:/docker-entrypoint-initdb.d/020_auto_reapply.sql:ro
+      - ./db/021_llm_billing_health.sql:/docker-entrypoint-initdb.d/021_llm_billing_health.sql:ro
+      - ./db/022_discovery_health.sql:/docker-entrypoint-initdb.d/022_discovery_health.sql:ro
+      - ./db/023_faster_refresh.sql:/docker-entrypoint-initdb.d/023_faster_refresh.sql:ro
+      - ./db/024_fill_values.sql:/docker-entrypoint-initdb.d/024_fill_values.sql:ro
+      - ./db/025_discovery_retry.sql:/docker-entrypoint-initdb.d/025_discovery_retry.sql:ro
+      - ./db/026_coverage.sql:/docker-entrypoint-initdb.d/026_coverage.sql:ro
+      - ./db/027_image_text.sql:/docker-entrypoint-initdb.d/027_image_text.sql:ro
+      - ./db/028_stage2_accuracy.sql:/docker-entrypoint-initdb.d/028_stage2_accuracy.sql:ro
+      - ./db/029_stage3_hygiene.sql:/docker-entrypoint-initdb.d/029_stage3_hygiene.sql:ro
+      - ./db/030_self_verify.sql:/docker-entrypoint-initdb.d/030_self_verify.sql:ro
+      - ./db/031_self_verify_cleanup.sql:/docker-entrypoint-initdb.d/031_self_verify_cleanup.sql:ro
+      - ./db/032_sheets_sync.sql:/docker-entrypoint-initdb.d/032_sheets_sync.sql:ro
+      - ./db/033_page_title.sql:/docker-entrypoint-initdb.d/033_page_title.sql:ro
+      - ./db/034_pending_cleanup.sql:/docker-entrypoint-initdb.d/034_pending_cleanup.sql:ro
+      - ./db/035_products_latest_priced.sql:/docker-entrypoint-initdb.d/035_products_latest_priced.sql:ro
+      - ./db/036_pdp_daily.sql:/docker-entrypoint-initdb.d/036_pdp_daily.sql:ro
+      - ./db/037_model_payment_benefits.sql:/docker-entrypoint-initdb.d/037_model_payment_benefits.sql:ro
+      - ./db/038_exclude_non_lg.sql:/docker-entrypoint-initdb.d/038_exclude_non_lg.sql:ro
+    networks:
+      default:
+        aliases: [lgb-postgres]
+    ports:
+      - "127.0.0.1:${LGB_PG_PORT:-55433}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lgb -d lgb"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  browserless:
+    image: ghcr.io/browserless/chromium:v2.24.3
+    shm_size: "1gb"
+    environment:
+      TOKEN: ${BROWSERLESS_TOKEN:-lgb-local-token}
+      CONCURRENT: "2"
+      QUEUED: "50"
+      TIMEOUT: "150000"
+    healthcheck:
+      # 브라우저 프로세스가 죽어도 컨테이너는 Up 으로 남는 경우가 있어(11/23 13:09 발생) 실제 응답으로 검사한다
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/json/version?token='+process.env.TOKEN).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+    networks:
+      default:
+        aliases: [lgb-browserless]
+    restart: unless-stopped
+
+  n8n-init:
+    image: n8nio/n8n:2.31.7
+    entrypoint: ["/bin/sh", "/lgb/docker/init.sh"]
+    environment: &n8nenv
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:?.env 에 N8N_ENCRYPTION_KEY 를 넣어 주세요}
+      GENERIC_TIMEZONE: Asia/Seoul
+      TZ: Asia/Seoul
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+      N8N_SECURE_COOKIE: "false"
+      N8N_PORT: "5678"
+      WEBHOOK_URL: http://localhost:${LGB_N8N_PORT:-5679}/
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_PERSONALIZATION_ENABLED: "false"
+      # init 이 워크플로우 "설정" 노드의 검토 링크 주소를 이 값으로 바꾼다
+      LGB_REVIEW_BASE_URL: http://localhost:${LGB_N8N_PORT:-5679}
+      # init.sh 가 자격증명을 만들 때만 쓰는 값
+      LGB_PG_HOST: postgres
+      LGB_PG_USER: lgb
+      LGB_PG_PASSWORD: ${POSTGRES_PASSWORD:-lgb-local}
+      LGB_PG_DB: lgb
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      LGB_API_KEY: ${LGB_API_KEY:-}
+      LGB_ACTIVATE_SCHEDULES: ${LGB_ACTIVATE_SCHEDULES:-true}
+    volumes:
+      - n8ndata:/home/node/.n8n
+      - ./n8n/workflows:/lgb/n8n/workflows:ro
+      - ./docker:/lgb/docker:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  n8n:
+    image: n8nio/n8n:2.31.7
+    environment:
+      <<: *n8nenv
+      # 자격증명 생성용 값은 본 서버에는 넘기지 않는다 (키는 n8n 자격증명에 암호화되어 들어간다)
+      OPENAI_API_KEY: ""
+      LGB_PG_PASSWORD: ""
+    ports:
+      - "127.0.0.1:${LGB_N8N_PORT:-5679}:5678"
+    volumes:
+      - n8ndata:/home/node/.n8n
+    depends_on:
+      n8n-init:
+        condition: service_completed_successfully
+      browserless:
+        condition: service_started
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  n8ndata:

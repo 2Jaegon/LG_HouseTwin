@@ -101,7 +101,8 @@ def test_unrelated_products_and_shared_files_are_preserved_and_replaced_files_ar
                 else:result[sku]=old
         return result
     for key,path in (('index',MODELS/'index.json'),('lineup',ROOT/'data/catalog/lineup.json'),('companions',MODELS/'companions.json')):
-        assert canonical({k:v for k,v in before_laundry(key,read(path)['models']).items() if k not in TARGET})==baseline[f'{key}_untargeted_sha256']
+        data=read(path)
+        assert canonical({k:v for k,v in before_laundry(key,{**data['models'],**data.get('withdrawn',{})}).items() if k not in TARGET})==baseline[f'{key}_untargeted_sha256']
     tv={m['sku'] for m in FIXTURE['models'] if m['category']=='tv'}
     old=laundry['previous_metadata']['catalog']
     catalog=[old.get(p['sku'],p) for p in before_jiyeon_installation_updates(read(ROOT/'data/catalog/products.json')['products'])]

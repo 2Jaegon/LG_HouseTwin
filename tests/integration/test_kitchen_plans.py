@@ -184,7 +184,7 @@ def test_empty_template_search_still_tries_the_selected_wall(env, monkeypatch):
     c, home = env
     pid = home("wide")
     svc = main.app.dependency_overrides[main.get_service]()
-    monkeypatch.setattr(svc, "_layout_specs", lambda *args: [])
+    monkeypatch.setattr(svc, "_layout_specs", lambda *args, **kwargs: [])
     r = plans(c, pid, "kitchen", "w1", [FRIDGE])
     assert r["candidates"], r
     assert all(x["walls"][0]["wall_id"] == "w1" for x in r["candidates"])
