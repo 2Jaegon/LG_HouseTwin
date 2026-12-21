@@ -115,7 +115,7 @@ class AssemblyMixin:
                "ceiling": {"mm": ceil.get("mm"), "ok": bool(ceil.get("ok")), "confirmed": ceil.get("confirmed", True)}, "tall": talls, "base": base, "tall_side": tall_side}
         if spec.get("composition") is not None:
             ctx["composition"] = copy.deepcopy(spec["composition"])
-        for key in ("essential_only", "extra_storage_mm", "optional_uppers"):
+        for key in ("essential_only", "extra_storage_mm", "optional_uppers", "base_order"):
             if key in spec:
                 ctx[key] = spec[key]
         return ctx, wall

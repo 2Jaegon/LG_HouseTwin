@@ -6680,6 +6680,50 @@ export async function customer(pid) {
     };
     try {
       if(ed?.writing?.()){wait.innerHTML='<p>설계를 적용하고 있어요. 완료된 뒤 다음 요청을 말해 주세요.</p>';return;}
+      if (ed?.kitchenStyleActive?.() && (image || prompt && !cabTalk && !marks.length)) {
+        const styleCurrent = image ? photoCurrent
+          : () => runEd === ed && ed.regionToken() === sentRegion && ed.draftRev() === sentRev;
+        let styleImage = image;
+        const original = sentPhoto?.original;
+        // Send small originals unchanged. The photo-specific samples depend on its exact bytes.
+        if (original && original.size <= 2_200_000 && /^image\/(jpeg|png|webp)$/.test(original.type)) {
+          styleImage = await new Promise(resolve => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result || image);
+            reader.onerror = () => resolve(image);
+            reader.onabort = () => resolve(image);
+            reader.readAsDataURL(original);
+          });
+        }
+        if (!styleCurrent()) {
+          wait.innerHTML = '<p>설계 조건이 바뀌었어요. 현재 마감에서 다시 요청해 주세요.</p>';
+          return;
+        }
+        const style = await ed.requestKitchenStyle(prompt, styleImage, styleCurrent);
+        if (style.status === 'ready') {
+          if (style.design_intent === 'finish_only') {
+            const message = style.preview ? `가전·가구를 제자리에 두고 ‘${style.label}’ 마감만 입혔어요. 3D에서 확인하고 적용해 주세요.` : style.message;
+            wait.innerHTML = `<p>${esc(message)}</p><button type="button" class="ghost small" data-hd-change-layout>배치도 바꾸기</button>`;
+            wait.querySelector('[data-hd-change-layout]').onclick = () => {
+              if (runEd !== ed || ed.regionToken() !== sentRegion || !ed.kitchenStyleActive()) {
+                toast('현재 주방 마감 단계에서 배치 변경을 요청해 주세요');
+                return;
+              }
+              void ask(image ? '가전·가구 배치까지 이 사진처럼 다시 짜 줘' : '이 스타일로 가전·가구 배치도 다시 짜 줘');
+            };
+          } else {
+            wait.innerHTML = `<p>‘${esc(style.label)}’ 마감을 골랐어요. ${style.preview
+              ? '선택한 가전으로 배치안을 만들고 있어요.'
+              : '왼쪽에서 마감을 바꾸거나 미리보기를 눌러 주세요.'}</p>`;
+          }
+          if (image && image === botPhoto && sentPhoto.epoch === photoEpoch) setPhoto(null);
+        } else if (image && style.status === 'retry' && photoCurrent()) {
+          offerPhotoRetry(style.message);
+        } else {
+          wait.innerHTML = `<p>${esc(style.message)}</p>`;
+        }
+        return;
+      }
       if (areaPhoto && !draft.zone_id) {
         waitingPhoto = {editor:ed, prompt, image, extra, epoch:photoEpoch, reply:wait};
         wait.innerHTML = '<p>3D 화면에서 사진을 적용할 영역을 눌러 주세요.</p>';

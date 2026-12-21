@@ -178,7 +178,8 @@ def _build_shaped(service,room,project,spec,apps,wall_plan):
         moved=function in (("sink","mixed") if role=="dishwasher" else ("cooktop","mixed"))
         if moved and apps.get(role):items[role]=service._asm_item(role,pre,apps[role]["sku"],False)
     program=island_program(function,items,spec.get("island_seating") or 0,shape=shape,
-                           target_size_mm=spec.get("island_size_mm"),variant=spec.get("island_variant"))
+                           target_size_mm=spec.get("island_size_mm"),variant=spec.get("island_variant"),
+                           role_order=spec.get("island_order"))
     width=program["w"];seating=program["seating"];templates=[];front_min=1067;front_preferred=1067
 
     def config(module,deep=False):
@@ -291,7 +292,20 @@ def _build_shaped(service,room,project,spec,apps,wall_plan):
     if position not in (None, "unknown"):
         center = run_center
     pen=spec.get("peninsula");candidates=[]
-    if pen:
+    authored_center = spec.get("island_center_m")
+    if authored_center is not None:
+        # Modules use the work-face edge as their anchor. Position their actual
+        # outline around the proposed center, including rear and end panels.
+        yaw = fr["yaw"] + (math.pi if spec["island_alignment"] == "parallel" else -math.pi / 2)
+        r = (bounds[0] + bounds[2]) / 2000
+        f = (bounds[1] + bounds[3]) / 2000
+        anchor = [authored_center[0] - math.sin(yaw) * r - math.cos(yaw) * f,
+                  authored_center[1] + math.cos(yaw) * r - math.sin(yaw) * f]
+        edge = min(to_s(fr, (anchor[0] + (math.sin(yaw) * x + math.cos(yaw) * z) / 1000,
+                             anchor[1] + (-math.cos(yaw) * x + math.sin(yaw) * z) / 1000))[1]
+                   for x in (bounds[0], bounds[2]) for z in (bounds[1], bounds[3]))
+        candidates = [(anchor, yaw, round(max(0, edge - maxwall)))]
+    elif pen:
         left=pen["side"]=="l";yaw=fr["yaw"]+(-math.pi/2 if left else math.pi/2)
         s=1000+depth if left else fr["L"]*1000-1000-depth
         candidates=[(from_s(fr,s,50+width/2),yaw,front_min)]
@@ -324,6 +338,12 @@ def _build_shaped(service,room,project,spec,apps,wall_plan):
         anchor,yaw,aisle=candidates[index]
         bodies=[polygon(anchor,yaw,r) for r in local_rects]
         if areas and not all(any(polygon_inside(poly,a) for a in areas) for poly in bodies):return None
+        if any(overlaps(poly,ob) for poly in bodies for ob in obstacles):return None
+        if authored_center is not None and spec.get("movement_priority") == "advisory":
+            # The shared appliance validator still checks official operating
+            # clearance, including the swept doors. Only walking space is advisory.
+            base_cache[index] = (bodies, [])
+            return base_cache[index]
         clears=[]
         for r,t in zip(local_rects,templates):
             back=program["seating_clearance_mm"] if seating else 1000
@@ -334,7 +354,6 @@ def _build_shaped(service,room,project,spec,apps,wall_plan):
             else:clear=[r[0]-1000,r[1]-back,r[2]+1000,r[3]+front_min]
             clears.append(polygon(anchor,yaw,clear))
         if areas and not all(any(polygon_inside(poly,a) for a in areas) for poly in clears):return None
-        if any(overlaps(poly,ob) for poly in bodies for ob in obstacles):return None
         if any(overlaps(poly,ob) for poly in clears for ob in (detached if pen else obstacles)):return None
         base_cache[index]=(bodies,clears)
         return base_cache[index]

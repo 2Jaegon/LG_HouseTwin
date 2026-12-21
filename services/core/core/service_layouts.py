@@ -221,6 +221,12 @@ class LayoutMixin:
     def _try_spec(self, room, p0: dict, spec: dict, apps: dict) -> tuple[dict, dict | None]:
         """후보 하나를 사본에 채워 본다. 돌려줌: (결과, 사본 프로젝트 | 실패면 None). spec의 tall_side는 실제 고른 쪽으로 채운다.
         spec.scope(범위 → 벽 → 가전 흐름)가 있으면 이전 설계안을 통째로 빼지 않는다: 쓰는 벽의 세트만 새로 채우고 나머지 벽은 그대로."""
+        from .kitchen_vision_geometry import authored_problem
+
+        problem = authored_problem(self, room, p0, spec, apps)
+        if problem:
+            return {"ok": False, "issues": [problem]}, None
+        movement_advisory = spec.get("movement_priority") == "advisory"
         if spec.get("dining_mode")=="island" and not (spec.get("island") or spec.get("peninsula")):
             return {"ok":False,"issues":[{"code":"dining_seating","level":"no","label":"아일랜드에서 식사하려면 요청한 좌석을 갖춘 아일랜드·반도형 안이 필요해요"}]},None
         ref = None
@@ -308,7 +314,7 @@ class LayoutMixin:
             if w["wall_id"] in protected_walls:
                 return {"ok": False, "issues": [{"code": "kept_run", "level": "no",
                         "label": "이 벽의 기존 맞춤가구를 유지해야 해서 새 장 세트를 추가할 수 없어요"}]}, None
-            fs = {k: w[k] for k in ("roles", "corner", "lead", "reserve", "dw_first", "fridges", "cooktop_first") if w.get(k) is not None}
+            fs = {k: w[k] for k in ("roles", "corner", "lead", "reserve", "dw_first", "fridges", "cooktop_first", "base_order") if w.get(k) is not None}
             if spec.get("appliance_first"):
                 fs.update(essential_only=True, extra_storage_mm=w.get("extra_storage_mm", 0),
                           optional_uppers=w.get("optional_uppers", False))
@@ -320,14 +326,14 @@ class LayoutMixin:
                 fs["limit"] = spec["wall_range_mm"]
                 fs["range_source"] = "wall"
             if areas:
-                if w.get("span_mm") is not None and spec.get("appliance_first"):
+                if w.get("span_mm") is not None and (spec.get("appliance_first") or movement_advisory):
                     from recommender.runs import to_s
                     from .kitchen_area import wall_spans
                     from .service_plans import ZONE_TOUCH_M
                     fr = frame(self._wall_info(room, w["wall_id"], q))
                     lo, hi = w["span_mm"]
                     possible = wall_spans(fr, to_s, areas, fr["L"] * 1000, ZONE_TOUCH_M)
-                    lim = next(([max(a, lo), min(b, hi)] for a, b in possible
+                    lim = next((([a, b] if movement_advisory else [max(a, lo), min(b, hi)]) for a, b in possible
                                 if a <= lo + .2 and lo < hi and hi <= b + .2), None)
                 else:
                     lim = self._area_limit(room, q, w["wall_id"], areas)
@@ -390,7 +396,10 @@ class LayoutMixin:
                         dining=reservation
                         break
             if island is None:
-                return {"ok":False,"issues":[{"code":"island_blocked","level":"no","label":"선택 기능의 본체·작업대·사방 통로·문 열림을 영역 안에 확보할 수 없어요"}]},None
+                reason = ("아일랜드의 본체·작업대·문 열림 공간을 확보할 수 없어요"
+                          if spec.get("movement_priority") == "advisory"
+                          else "선택 기능의 본체·작업대·사방 통로·문 열림을 영역 안에 확보할 수 없어요")
+                return {"ok": False, "issues": [{"code": "island_blocked", "level": "no", "label": reason}]}, None
         elif spec.get("island"):
             island = self._asm_island(room, q, plans[0])
             if island is None:
@@ -404,7 +413,8 @@ class LayoutMixin:
             from .kitchen_area import foot_inside
             owned=self._candidate_placements(q,spec)
             out = [x for x in owned if x.get("center_xz") and x.get("size_m") and
-                   not foot_inside(x, areas,required_front_m=(.6 if (x.get("base_m") or 0)<1.4 and not x.get("in_cab") else 0))]
+                   not foot_inside(x, areas, required_front_m=(.6 if not movement_advisory and
+                       (x.get("base_m") or 0)<1.4 and not x.get("in_cab") else 0))]
             if out:
                 if spec.get("appliance_first"):
                     names = ", ".join(dict.fromkeys(self._label(x) for x in out))
@@ -573,7 +583,7 @@ class LayoutMixin:
         if spec.get("scope") or spec.get("zone_id") or spec.get("island_function"):
             res["assessment"]=self._candidate_assessment(room,q,spec,res)
             res["blocking"]+=res["assessment"]["installation"]["blocked_reasons"]
-            if spec.get("appliance_first") or spec.get("furniture_review") or (photo and ref):
+            if not movement_advisory and (spec.get("appliance_first") or spec.get("furniture_review") or (photo and ref)):
                 movement = res["assessment"]["movement"]
                 routes = movement["entry_routes"] + movement["work_routes"]
                 if any(not r["reachable"] or r["min_width_m"] < .9 for r in routes):
@@ -857,6 +867,14 @@ class LayoutMixin:
         res, q = self._try_spec(room, p0, spec, apps)
         if not res["ok"]:
             return res["issues"], res, None, None, spec
+        if spec["layout"] == "l" and spec.get("movement_priority") == "advisory":
+            from .kitchen_vision_geometry import l_counter_gap
+
+            gap = l_counter_gap(q["scene_state"], {w["wall_id"] for w in spec["walls"]})
+            if gap is None or gap > .05:
+                distance = f" · 두 상판 사이 {gap*1000:,.0f} mm" if gap is not None else ""
+                return [{"code": "l_counter_gap", "level": "no",
+                         "label": "직각 두 벽의 상판이 같은 코너에서 이어져야 해요" + distance}], res, None, None, spec
         if res["blocking"]:
             checks = ((res.get("assessment") or {}).get("installation") or {}).get("checks") or []
             structured = [{**c, "level": "no"} for c in self._appliance_operation_exclusions(checks)]
@@ -876,8 +894,11 @@ class LayoutMixin:
             try:
                 owned_ids = {x["placement_id"] for x in self._candidate_placements(q, spec) if x.get("cab")}
                 _, profile_ids = self._asm_apply_profile(q, spec["design_profile_id"], selected, owned_ids,
-                    preserve_finishes=spec.get("preserve_finishes"), source_project=p0)
-                res["assessment"] = self._profile_rejudge(effective_room, unpainted, q, selected, profile_ids)
+                    preserve_finishes=spec.get("preserve_finishes"), source_project=p0, finish_ids=spec)
+                res["assessment"] = self._profile_rejudge(
+                    effective_room, unpainted, q, selected, profile_ids,
+                    movement_advisory=spec.get("movement_priority") == "advisory",
+                )
                 if spec.get("furniture_moves"):
                     from .service_furniture_review import placed_review_issue
                     issue = placed_review_issue(self, effective_room, q, spec)

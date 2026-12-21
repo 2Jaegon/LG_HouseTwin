@@ -1079,7 +1079,7 @@ class PlanMixin:
                        display_tall=None,hood_style=None,reuse_ids=None,construction=None,priority=None,
                        kitchen_confirmation=None,dining_required=None,photo_mode=None,preserve_finishes=None,
                        area_finishes=None,design_profile_id=None,furniture_review=False,keep_objects=None,
-                       offer_appliance_replacement=False) -> dict:
+                       offer_appliance_replacement=False, ai_kitchen=None) -> dict:
         """walls_pick: 주방 전체에서 쓸 벽 (없으면 자동). clear: 숨기고 계산할 스캔 가구 (service_area).
         reuse_ids: 장에 넣어도 되는 이미 놓은 가전 (하우니와 설계하기의 '설계 안에서 이동 허용'). None이면 같은 모델을 자동으로 다시 쓴다.
         construction: 공사 범위 keep|furniture|utilities. 설비를 그대로 쓰면 공사가 필요한 안은 work_plans로 빼고, keep이면 기존 장을 바꾸는 안도 앞에 두지 않는다.
@@ -1092,6 +1092,8 @@ class PlanMixin:
         selected = self._selected_kitchen_zone(p0,zone_id) if scope == "kitchen" else None
         if furniture_review and not selected:
             raise Invalid("가구를 검토할 주방 영역을 선택해 주세요")
+        if ai_kitchen is not None and (not furniture_review or not selected or photo_mode):
+            raise Invalid("하우니의 주방 마감 단계에서 AI 배치를 시작해 주세요")
         review = {}
         held_existing = []
         reviewed_furniture = []
@@ -1219,6 +1221,26 @@ class PlanMixin:
                     **({"furniture_items": reviewed_furniture, "held_existing": held_existing} if furniture_review else {})}
         existing = self._wall_existing(p0, replacing_zone=selected["zone_id"] if selected and scope == "kitchen"
                                        and reuse_ids is not None else None)
+        if ai_kitchen is not None:
+            revision = self._planning_revision(room, p0, selected["zone_id"], skus, scope=scope)
+            base_spec = {**review, "scope": "kitchen", "zone_id": selected["zone_id"],
+                         "area": self._kitchen_area(p0, selected["zone_id"]), "requested_skus": list(skus),
+                         "conditions_revision": revision, "clear_objects": list(clear),
+                         "reuse_ids": list(reuse_ids or ()), "dining_mode": "none",
+                         "preserve_finishes": list(preserve_finishes or ())}
+            if area_finishes:
+                base_spec["area_finishes"] = area_finishes
+            ai_context = {**context, "wall_options": [w for w in context["wall_options"] if w["wall_id"] in walls],
+                          "walls_allowed": walls, "walls_auto": auto, "walls_from": how, "clear": clear,
+                          "items": self._area_items(room, p0, walls, clear, {}),
+                          "furniture_items": reviewed_furniture, "held_existing": held_existing}
+            return self._kitchen_vision_plans(
+                room, p0, context=ai_context, options=ai_kitchen, base_spec=base_spec, apps=apps,
+                existing=existing, start_wall=wall_id, skus=skus, not_placed=not_placed, construction=construction,
+                priority=priority, allowed_islands=set(island_functions if island_functions is not None
+                                                       else ("storage", "sink", "cooktop", "mixed")),
+                allowed_shapes=set(island_shapes if island_shapes is not None else ("rectangle", "waterfall", "l_return")),
+            )
         specs = []
         if scope != "space" and self._app_skus(apps):
             specs = self._plan_specs(room, p0, scope, None if selected or scope=="kitchen" and walls_pick is not None else wall_id, apps, walls)

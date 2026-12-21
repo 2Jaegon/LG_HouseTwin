@@ -437,3 +437,120 @@ def test_finish_preview_paints_hauni_tall_and_filler_cabinets(env, kind):
     assert response.status_code == 200, response.text
     after = next(x for x in response.json()["scene_state"]["placements"] if x["placement_id"] == cab["placement_id"])
     assert after["cab"]["finish"] != cab["cab"]["finish"]
+
+
+def test_area_island_finish_uses_separate_materials_and_keeps_geometry(env):
+    svc, c, pid, zid, _ = env
+    before = svc.get_project(pid)
+    island_id = before["scene_state"]["kitchen_assembly"]["island"]["placement_id"]
+    route = f"/api/projects/{pid}/design/area"
+    request = {"zone_id": zid, "action": "finishes", "design_profile_id": "dp_white_walnut"}
+    base = c.post(f"{route}/preview", json=request)
+    assert base.status_code == 200, base.text
+
+    request.update(island_front_id="sage_matte", island_top_id="stone_warmbeige")
+    response = c.post(f"{route}/preview", json=request)
+    assert response.status_code == 200, response.text
+    preview = response.json()
+    assert preview["ok"]
+    assert geometry(preview) == geometry(before)
+    assert svc.get_project(pid) == before
+    expected = {x["placement_id"]: x for x in base.json()["scene_state"]["placements"]}
+    actual = {x["placement_id"]: x for x in preview["scene_state"]["placements"]}
+    assert {i: x for i, x in actual.items() if i != island_id} == {
+        i: x for i, x in expected.items() if i != island_id}
+    assert actual[island_id]["cab"]["finish"] == {
+        **expected[island_id]["cab"]["finish"],
+        "front": "sage_matte", "body": "sage_matte", "top": "stone_warmbeige",
+    }
+
+    stale = c.post(f"{route}/apply", json={
+        **request, "island_top_id": "stone_white", "expected_fingerprint": preview["fingerprint"]})
+    assert stale.status_code == 409, stale.text
+    applied = c.post(f"{route}/apply", json={**request, "expected_fingerprint": preview["fingerprint"]})
+    assert applied.status_code == 200, applied.text
+    assert applied.json()["scene_state"]["placements"] == preview["scene_state"]["placements"]
+    assert svc.get_project(pid)["scene_state"]["placements"] == preview["scene_state"]["placements"]
+
+
+@pytest.mark.parametrize("overrides", [
+    {"island_top_id": "sage_matte"},
+    {"island_front_id": "stone_warmbeige"},
+    {"base_top_id": "sage_matte"},
+    {"base_front_id": "stone_warmbeige"},
+])
+def test_area_finish_rejects_wrong_material_slots_atomically(env, overrides):
+    svc, c, pid, zid, _ = env
+    before = svc.get_project(pid)
+    response = c.post(f"/api/projects/{pid}/design/area/preview", json={
+        "zone_id": zid, "action": "finishes", "design_profile_id": "dp_white_walnut", **overrides})
+    assert response.status_code == 422, response.text
+    assert "등록 마감" in response.json()["detail"]
+    assert svc.get_project(pid) == before
+
+
+@pytest.mark.parametrize("island", [False, True])
+def test_candidate_applies_island_materials_only_to_its_island(env, island):
+    svc, c, pid, zid, _ = env
+    before = svc.get_project(pid)
+    asm = before["scene_state"]["kitchen_assembly"]
+    old_island = asm.pop("island")["placement_id"]
+    before["scene_state"]["placements"] = [
+        x for x in before["scene_state"]["placements"] if x["placement_id"] != old_island]
+    svc._save_project(before)
+    before = svc.get_project(pid)
+    wall = asm["runs"][0]["wall_id"]
+    route = f"/api/projects/{pid}/assembly/candidates"
+    body = {"spec": {
+        "layout": "island" if island else "straight", "island": island,
+        "scope": "kitchen", "zone_id": zid, "design_profile_id": "dp_apt_lightoak_open_island",
+        "walls": [{"wall_id": wall, "roles": ["sink"]}],
+    }, "apps": {"fridges": [], "dishwasher": None, "cooktop": None}}
+    if island:
+        body["spec"].update(island_function="storage", island_shape="rectangle",
+            island_size_mm=[1600, 800], island_variant="compact")
+    plain = c.post(f"{route}/preview", json=body)
+    body["spec"].update(island_front_id="sage_matte", island_top_id="stone_white")
+    result = c.post(f"{route}/preview", json=body)
+    assert plain.status_code == 200 and plain.json()["ok"], plain.text
+    assert result.status_code == 200 and result.json()["ok"], result.text
+    preview = result.json()
+    island_asm = preview["scene_state"]["kitchen_assembly"].get("island") or {}
+    assert bool(island_asm) is island
+    island_ids = set(island_asm.get("placement_ids") or [island_asm["placement_id"]]) if island else set()
+    assert geometry(preview) == geometry(plain.json())
+    plain_cabs = {x["placement_id"]: x["cab"]["finish"] for x in plain.json()["scene_state"]["placements"] if x.get("cab")}
+    new_cabs = {x["placement_id"]: x["cab"]["finish"] for x in preview["scene_state"]["placements"] if x.get("cab")}
+    assert new_cabs == {
+        i: {**f, "front": "sage_matte", "body": "sage_matte", "top": "stone_white"} if i in island_ids else f
+        for i, f in plain_cabs.items()
+    }
+    assert svc.get_project(pid) == before
+    if island:
+        applied = c.post(f"{route}/apply", json=body)
+        assert applied.status_code == 200 and applied.json()["assembly_result"]["ok"], applied.text
+        new_asm = applied.json()["scene_state"]["kitchen_assembly"]["island"]
+        new_ids = set(new_asm.get("placement_ids") or [new_asm["placement_id"]])
+        saved = [x["cab"]["finish"] for x in svc.get_project(pid)["scene_state"]["placements"] if x["placement_id"] in new_ids]
+        assert saved and all(f["front"] == f["body"] == "sage_matte" and f["top"] == "stone_white" for f in saved)
+
+
+def test_area_base_finishes_remain_scoped_to_lower_wall_run(env):
+    svc, c, pid, zid, _ = env
+    before = svc.get_project(pid)
+    route = f"/api/projects/{pid}/design/area/preview"
+    body = {"zone_id": zid, "action": "finishes", "design_profile_id": "dp_white_walnut"}
+    plain = c.post(route, json=body)
+    assert plain.status_code == 200, plain.text
+    styled = c.post(route, json={**body, "base_front_id": "sage_matte", "base_top_id": "stone_warmbeige"})
+    assert styled.status_code == 200, styled.text
+    assert styled.json()["ok"]
+    lower = set(svc._profile_members(before, svc.get_zone(pid, zid))["lower"])
+    assert lower
+    defaults = {x["placement_id"]: x["cab"]["finish"] for x in plain.json()["scene_state"]["placements"] if x.get("cab")}
+    material = {x["placement_id"]: x["cab"]["finish"] for x in styled.json()["scene_state"]["placements"] if x.get("cab")}
+    assert material == {
+        i: {**f, "front": "sage_matte", "body": "sage_matte", "top": "stone_warmbeige"} if i in lower else f
+        for i, f in defaults.items()
+    }
+    assert geometry(styled.json()) == geometry(before)
