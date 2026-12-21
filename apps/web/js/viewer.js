@@ -1399,6 +1399,7 @@ export function makeViewer(el, handlers = {}) {
     if (!(spec && make) && !motions?.length) return;
     try {
       const c = spec && make ? make(m, spec) : createF2Controller(m, motions);
+      m.traverse((o) => { o.userData.rest = { p: o.position.clone(), q: o.quaternion.clone() }; }); // 문을 닫은 처음 자세: 화면 모델 크기는 이 자세로 잰다 (drawnBoxes)
       // 문 위치·경첩 궤적은 전달본 컨트롤러가 정한다 (옆판을 파고들지 않게 안쪽으로 비켜 여는 모델도 있다). 판정에는 쓰지 않는다
       const r = { c, d: driveRig(c, spec && make ? rigParts(spec) : f2Parts(motions)),
         root: m, spec: spec && make ? spec : null, make, template: spec && make ? templates.get(modelKey(p)) : null };
@@ -3594,18 +3595,20 @@ export function makeViewer(el, handlers = {}) {
         g.updateMatrixWorld(true);
         inv.copy(g.matrixWorld).invert();
         const box = new THREE.Box3();
-        const walk = (o) => {
+        // 문·서랍이 있는 모델은 열어 둔 채여도 닫은 처음 자세(userData.rest)로 잰다: 연 문까지 재면 겹침 검사 외곽과 다르다고 잘못 나온다
+        const rigged = !!g.userData.rig;
+        const walk = (o, pw) => {
           if (!o.visible || o.isLineSegments || o.userData.verdictPlate || o.userData.cover) return;
           if (o.userData.reserved || o.userData.addon || o.name === "reservedVolumes") return; // 추가 부품·검사 공간(개발용 데모)은 장 외곽이 아니다
+          const rest = rigged && o.userData.rest;
+          const world = new THREE.Matrix4().multiplyMatrices(pw, rest ? restM.compose(rest.p, rest.q, o.scale) : o.matrix);
           if (o.isMesh && o.geometry) {
             if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
-            const rest = o.userData.rest; // '움직임 보기'로 빼 둔 서랍 앞판은 닫힌 자리로 잰다
-            const world = rest ? restM.compose(rest.p, rest.q, o.scale).premultiply(o.parent.matrixWorld) : o.matrixWorld;
             box.union(part.copy(o.geometry.boundingBox).applyMatrix4(m.multiplyMatrices(inv, world)));
           }
-          o.children.forEach(walk);
+          o.children.forEach((k) => walk(k, world));
         };
-        g.children.forEach(walk);
+        g.children.forEach((k) => walk(k, g.matrixWorld));
         if (box.isEmpty()) continue;
         const r = (v) => +v.toFixed(4);
         out.push({ placement_id: g.userData.placementId, sku: g.userData.sku, w: r(box.max.x - box.min.x), h: r(box.max.y - box.min.y), d: r(box.max.z - box.min.z),
