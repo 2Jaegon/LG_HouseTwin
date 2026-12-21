@@ -397,7 +397,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         """
         from worker.plan_room import room_from_plan
 
-        from .plan_read import PlanReadError, read_plan_cached
+        from .plan_read import PlanReadError
 
         ext = Path(filename).suffix.lower()
         if ext not in self.FLOORPLAN_TYPES:
@@ -412,7 +412,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         stage = on_stage or (lambda _: None)
         stage("read")
         try:
-            plan = (reader or self.plan_reader or read_plan_cached)(data, self.FLOORPLAN_TYPES[ext], Path(filename).name)
+            plan = (reader or self.plan_reader or self._plan_read_cached)(data, self.FLOORPLAN_TYPES[ext], Path(filename).name)
             room = room_from_plan(plan)
         except (PlanReadError, ValueError, OverflowError) as e:
             raise Invalid(str(e)) from e
@@ -928,6 +928,11 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
 
     # ---- 도면 (선택) ----
     plan_reader = None  # 도면 읽는 함수를 바꿔 끼울 때 (테스트). 없으면 core.plan_read.read_plan_cached
+
+    def _plan_read_cached(self, data: bytes, content_type: str, filename: str):
+        """AI가 읽은 도면을 storage/plan_cache에도 둔다. 서버를 다시 켜도 같은 도면은 바로 만든다"""
+        from .plan_read import read_plan_cached
+        return read_plan_cached(data, content_type, filename, cache_dir=self.root / "plan_cache")
     FLOORPLAN_TYPES = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".jfif": "image/jpeg",
                        ".webp": "image/webp", ".pdf": "application/pdf"}
 
@@ -974,14 +979,14 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         from worker.plan_place import scan_faces
         from worker.plan_room import PlanRead, room_from_plan
 
-        from .plan_read import PlanReadError, read_plan_cached
+        from .plan_read import PlanReadError
 
         p = self.get_project(pid)
         fp = p.get("floorplan")
         if not fp or p["scan"].get("source") == "floorplan_image":
             return p
         try:
-            read = (reader or self.plan_reader or read_plan_cached)((self.root / fp["file"]).read_bytes(), fp["content_type"], fp["name"])
+            read = (reader or self.plan_reader or self._plan_read_cached)((self.root / fp["file"]).read_bytes(), fp["content_type"], fp["name"])
             plan = room_from_plan(read)
         except (PlanReadError, ValueError, OverflowError) as e:  # 무한대 같은 이상한 좌표도 못 읽은 것으로
             p["floorplan"] = {**fp, "applied": None, "place": None, "note": str(e)}

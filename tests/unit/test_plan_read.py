@@ -286,3 +286,57 @@ def test_ai_balcony_window_answer_is_accepted_by_tiles():
     from worker.plan_merge import TileOpening
 
     assert TileOpening(type="balcony_window", x1=0, y1=0, x2=10, y2=0).type == "balcony_window"
+
+
+def test_same_plan_is_not_read_again_after_restart(monkeypatch, tmp_path):
+    """서버를 다시 켜면 메모리 캐시가 비어 같은 도면도 AI에 다시 묻느라 2~5분 걸렸다 (2026-12-21 운영, 하루 25번 재시작).
+    읽은 결과를 디스크에도 두고 다시 켠 뒤에는 거기서 꺼낸다"""
+    from core import plan_read
+
+    plan_read.READ_CACHE.clear()
+    calls = []
+    monkeypatch.setattr(plan_read, "read_plan", lambda data, *a, **k: calls.append(data) or box())
+    first = plan_read.read_plan_cached(b"plan-a", "image/png", "a.png", cache_dir=tmp_path)
+    plan_read.READ_CACHE.clear()  # 다시 켬
+    again = plan_read.read_plan_cached(b"plan-a", "image/png", "a.png", cache_dir=tmp_path)
+    assert first == again == box() and calls == [b"plan-a"]
+    monkeypatch.setenv("PLAN_AI_GEMINI_MODEL", "다른-모델")  # 읽는 설정이 바뀌면 새로 읽는다
+    plan_read.read_plan_cached(b"plan-a", "image/png", "a.png", cache_dir=tmp_path)
+    assert calls == [b"plan-a", b"plan-a"]
+
+
+def test_unreadable_plans_are_not_kept_on_disk(monkeypatch, tmp_path):
+    from core import plan_read
+
+    plan_read.READ_CACHE.clear()
+    monkeypatch.setattr(plan_read, "read_plan", lambda *a, **k: PlanRead(readable=False, reason="사진", scale_from="none"))
+    plan_read.read_plan_cached(b"p", "image/png", cache_dir=tmp_path)
+    assert not list(tmp_path.glob("*"))
+
+
+def test_broken_cache_file_is_read_again(monkeypatch, tmp_path):
+    from core import plan_read
+
+    plan_read.READ_CACHE.clear()
+    calls = []
+    monkeypatch.setattr(plan_read, "read_plan", lambda data, *a, **k: calls.append(data) or box())
+    plan_read.read_plan_cached(b"plan-a", "image/png", cache_dir=tmp_path)
+    for f in tmp_path.glob("*.json"):
+        f.write_text("{깨짐", encoding="utf-8")
+    plan_read.READ_CACHE.clear()
+    assert plan_read.read_plan_cached(b"plan-a", "image/png", cache_dir=tmp_path) == box()
+    assert calls == [b"plan-a", b"plan-a"]
+
+
+def test_service_keeps_plan_reading_in_storage(monkeypatch, tmp_path):
+    """집 만들기는 storage/plan_cache에 둔 읽기를 쓴다. 서버를 새로 띄운 것처럼 Service를 다시 만들어도 AI에 다시 묻지 않는다"""
+    from core import plan_read
+    from core.service import Service
+
+    plan_read.READ_CACHE.clear()
+    calls = []
+    monkeypatch.setattr(plan_read, "read_plan", lambda data, *a, **k: calls.append(data) or box())
+    Service(storage=tmp_path).create_project_from_plan(b"\x89PNG\r\n\x1a\n", "a.png")
+    plan_read.READ_CACHE.clear()
+    Service(storage=tmp_path).create_project_from_plan(b"\x89PNG\r\n\x1a\n", "a.png")
+    assert len(calls) == 1 and list((tmp_path / "plan_cache").glob("*.json"))
