@@ -134,7 +134,7 @@ def _known_rows(peers) -> dict:
     rows: dict = {}
     for q in peers:
         qd = q.product_dims_mm
-        if None in (qd.w, qd.h, qd.d):
+        if q.demo_only or None in (qd.w, qd.h, qd.d):  # 가상 제품의 값은 실제 모델에 빌려주지 않는다
             continue
         qn, known = _need(q)
         if known and None not in qn.values():

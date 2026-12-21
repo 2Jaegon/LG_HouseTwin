@@ -1,0 +1,33 @@
+{
+ "_note": "시연용 가상 제품 모델을 다시 만드는 표. blender -b -P services/blender-worker/worker/bpy_scripts/build_models.py -- --plan data/models/demo-showcase.plan.json --out <빈 폴더> --sku DEMO-WM-01 로 만든 뒤, 파일 이름에 sha256 앞 6자를 붙여 apps/web/models/demo에 두고 index.json을 맞춘다.",
+ "build": [
+  {
+   "file": "DEMO-WM-01-demo.glb",
+   "sku": "DEMO-WM-01",
+   "feature": "demo",
+   "arch": "drum",
+   "params": {
+    "bulge": 24,
+    "door": 0.74,
+    "door_z": 0.45,
+    "panel": 0.15,
+    "drawer": false,
+    "kick": 0.06
+   },
+   "dims": {
+    "w": 284,
+    "h": 487,
+    "d": 329
+   },
+   "hex": "#F1F0EC",
+   "feel": null
+  }
+ ],
+ "index": {
+  "DEMO-WM-01": {
+   "file": "DEMO-WM-01-demo.glb",
+   "layout": "drum"
+  }
+ },
+ "missing": []
+}

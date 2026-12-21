@@ -1,0 +1,15 @@
+{
+ "_note": "시연용 가상 제품(data/catalog/demo_showcase.json)의 화면 모델. 전달받은 제품 모델 목록(models/products/index.json)과 따로 둔다. 화면은 두 목록을 함께 읽는다 (js/viewer.js). 만드는 법: data/models/demo-showcase.plan.json",
+ "models": {
+  "DEMO-WM-01": {
+   "file": "DEMO-WM-01-demo-d8e1f2.glb",
+   "layout": "drum",
+   "bbox_mm": {
+    "w": 284,
+    "h": 487,
+    "d": 329
+   },
+   "asset_sha256": "d8e1f2d3bfcf9cac8cce253906c98ed1040dbd8f90fc3e96ba05f337d45b933c"
+  }
+ }
+}
