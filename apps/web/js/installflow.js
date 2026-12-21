@@ -93,3 +93,8 @@ export function spreadTags(pts, h = 26) {
     return y;
   });
 }
+
+/** 설비 경고 알림 한 줄. 방금 놓은 제품(placed = {id, text})의 경고면 '놓았어요' 뒤에 붙인다 (알림 칸이 하나라 덮이면 안 놓인 줄 안다) */
+export function utilityToast(placed, r, name) {
+  return placed?.id === r.id ? `${placed.text} · ${r.line}` : `${name}: ${r.line}`;
+}
