@@ -141,3 +141,18 @@ test('채팅의 마감 전용 요청은 배치안을 다시 실행하지 않고 
  assert.deepEqual(s.skus,['FRIDGE']);assert.equal(s.plans,plans);
  assert.deepEqual(s.finish,['모던']);
 });
+
+
+test('curated style gallery displays the rendered finish sample and its tags', async () => {
+ const { profileCardsHtml } = await import('../../apps/web/js/palettepicker.js');
+ const rendered = profileCardsHtml([{
+   profile_id:'dp_apt_navy_white_u', label:'네이비 하부장 · 웜화이트 상부장',
+   style_tags:['모던','다크'], tags:['blue','white','stone_look'],
+   groups:{ lower:{front:'navy_matte'} },
+ }], 'dp_apt_navy_white_u', {panel:[{id:'navy_matte',label:'네이비 무광',hex:'#2F3D52',kind:'matte'}]});
+ assert.match(rendered, /dp_apt_navy_white_u\.webp/);
+ assert.match(rendered, /3D 마감 견본/);
+ assert.match(rendered, /class="dp-tags"/);
+ assert.match(rendered, /<span>네이비<\/span>/);
+ assert.match(rendered, /aria-pressed="true"/);
+});

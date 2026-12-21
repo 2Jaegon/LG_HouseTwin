@@ -11,14 +11,32 @@ const zones=[kitchen,living,...beds];
 const fresh=()=>Object.assign(newFlow(),{hauni:true,areaFirst:true,zones,existing:{}});
 const h={product:s=>({sku:s,name:s}),nameOf:s=>s,price:()=>null,room:()=>({walls:[]}),wallNo:()=>1,products:()=>[],existing:()=>({target:[],other:[],unverified:[]}),areaFinishes:()=>[]};
 
-test('첫 질문은 등록 영역 ID를 고르며 기존 범위 버튼·가전 필수 질문은 없다',()=>{
+test('3D 미리보기와 평면도는 스캔 가구의 이동과 방향을 같은 후보에서 읽는다',()=>{
+ const room={objects:[
+   {object_id:'table',position:[1,.4,2],yaw_rad:0},
+   {object_id:'chair',position:[2,.4,2],yaw_rad:Math.PI/2},
+ ]};
+ const preview=area.previewObjectPoses(room,{
+   table:{center_xz:[3,2],yaw_rad:Math.PI/2},
+   chair:{center_xz:[2,2],yaw_rad:Math.PI},
+ },{});
+ assert.deepEqual(preview.offsets,{table:[2,0,Math.PI/2],chair:[0,0,Math.PI/2]});
+ assert.deepEqual(preview.room.objects.map(o=>[o.position,o.yaw_rad]),[
+   [[3,.4,2],Math.PI/2],
+   [[2,.4,2],Math.PI],
+ ]);
+ assert.equal(room.objects[0].yaw_rad,0);
+ assert.equal(area.previewObjectPoses(room,{},{}).room,room);
+});
+test('첫 화면은 3D 영역 선택을 안내하고 왼쪽에는 영역 수정만 둔다',()=>{
  const html=flowHtml(fresh(),h);
- assert.match(html,/어느 공간을 꾸밀까요/);assert.match(html,/data-hd-zone="b1"/);assert.match(html,/data-hd-zone="b2"/);
+ assert.match(html,/3D 화면에서 꾸밀 영역을 눌러 주세요/);assert.match(html,/data-hd-mark-area>영역 수정/);
+ assert.doesNotMatch(html,/data-hd-zone=/);
  assert.doesNotMatch(html,/주방 전체 꾸미기|벽 한 면 꾸미기|넣을 가전을 골라/);
 });
-test('선택 영역이 없으면 집 전체로 해석하지 않고 영역 표시하기로 연결한다',()=>{
+test('등록 영역이 없으면 집 전체로 해석하지 않고 영역 수정으로 연결한다',()=>{
  const fs=fresh();fs.zones=[];const html=flowHtml(fs,h);
- assert.match(html,/영역 표시하기/);assert.equal(fs.scope,null);assert.equal(fs.zone,undefined);
+ assert.match(html,/data-hd-mark-area>영역 수정/);assert.equal(fs.scope,null);assert.equal(fs.zone,undefined);
 });
 test('영역 전환은 가전·벽·추천·미리보기를 넘기지 않고 돌아오면 그 영역 초안을 복원한다',()=>{
  assert.equal(typeof draft.selectDesignZone,'function');const fs=fresh();
@@ -116,7 +134,7 @@ test('채팅의 동명 방 선택은 내부 ID 대신 도면 위치가 다른 �
 test('옛 벽 한 면을 보존해 열되 사용자가 처음부터를 누르면 새 영역 선택으로 시작한다',()=>{
  const fs=fresh();draft.restoreDraft(fs,{v:1,scope:'wall',wall_id:'w2',wall_range_mm:[200,2600],skus:['D']},{zones});
  assert.equal(fs.scope,'wall');assert.equal(fs.areaFirst,false);
- draft.applyPatch(fs,{reset:true},fs.draftRev||0,h);assert.equal(fs.areaFirst,true);assert.equal(fs.wall_id,null);assert.match(flowHtml(fs,h),/어느 공간을 꾸밀까요/);
+ draft.applyPatch(fs,{reset:true},fs.draftRev||0,h);assert.equal(fs.areaFirst,true);assert.equal(fs.wall_id,null);assert.match(flowHtml(fs,h),/3D 화면에서 꾸밀 영역을 눌러 주세요/);
 });
 
 

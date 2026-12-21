@@ -1,7 +1,7 @@
 """도면 벽 확인: 잘못 읽은 벽을 지우고 빠진 벽을 그린다 (worker/wall_edit.py)."""
 import pytest
 
-from core.models import Opening, Room, ScannedDims, Wall
+from core.models import MeasuredDims, Opening, Room, ScannedDims, Wall
 from worker.tidy import NoRoom
 from worker.wall_edit import edit_openings, edit_walls, log_edit, log_hang, replay
 
@@ -55,6 +55,24 @@ def test_wall_touching_nothing_takes_the_house_default():
     room = house()
     after, [wid] = edit_walls(room, set(), [((1.0, 1.0), (2.0, 1.0))])
     assert after.wall(wid).thickness_m == 0.2 and after.wall(wid).scanned.height_m == 2.4
+
+
+def test_wall_touching_nothing_takes_the_house_ceiling_not_a_railing():
+    # 난간이 많아도 집 높이(천장까지 닿는 벽)로 세운다
+    room = house(wall("w5", (0, 1), (1, 1), h=1.0), wall("w6", (3, 1), (4, 1), h=1.0), wall("w7", (0, 2), (1, 2), h=1.0),
+                 wall("w8", (3, 2), (4, 2), h=1.0), wall("w9", (0, 2.5), (1, 2.5), h=1.0))
+    for w in room.walls[:4]:
+        w.scanned.height_m = 2.6
+    after, [wid] = edit_walls(room, set(), [((1.8, 1.5), (2.2, 1.5))])
+    assert after.wall(wid).scanned.height_m == 2.6
+
+
+def test_new_wall_follows_the_measured_house_height():
+    room = house()
+    room = room.model_copy(update={"walls": [w.model_copy(update={"measured": MeasuredDims(height_m=2.55)}) for w in room.walls]})
+    after, [wid] = edit_walls(room, set(), [((1.0, 1.0), (2.0, 1.0))])
+    after2, [wid2] = edit_walls(room, set(), [((2.0, 0.0), (2.0, 3.0))])
+    assert after.wall(wid).scanned.height_m == 2.55 and after2.wall(wid2).scanned.height_m == 2.55
 
 
 def test_door_crossed_by_a_new_wall_moves_aside():
@@ -225,3 +243,39 @@ def test_new_window_replaces_a_door_and_neighbours_stay():
     room = house(openings=[door("d1", "w1", 1.0), window("win2", "w1", 2.6, 1.0)])
     after, [oid] = edit_openings(room, put=[("w1", "window", 0.9, 1.2)])
     assert {o.opening_id for o in after.openings} == {oid, "win2"}  # 겹친 문만 바뀌고 옆 창은 그대로
+
+
+def _glb_corners(room):
+    from worker.glb import boxes_for_room
+    from worker.wall_gaps import corner_notches, end_gaps, slabs_of_boxes
+
+    slabs = slabs_of_boxes(boxes_for_room(room))
+    return corner_notches(slabs), end_gaps(slabs, 0.3)
+
+
+def test_new_wall_drawn_a_little_off_another_wall_is_set_onto_it():
+    # 3D에서 손으로 찍은 벽 끝은 옆 벽에 딱 안 맞는다. 몇 cm 떠 있으면 모서리에 세로 홈이 생겼다 (지예 12-21)
+    after, [wid] = edit_walls(house(), set(), [((1.0, 0.13), (1.0, 2.0))])
+    assert after.wall(wid).start == (1.0, 0.0)
+    assert _glb_corners(after) == ([], [])
+
+
+def test_two_new_walls_drawn_into_an_l_by_hand_meet_with_a_square_corner():
+    after, [a, b] = edit_walls(house(), set(), [((1.0, 1.0), (3.0, 1.0)), ((3.07, 1.05), (3.07, 2.5))])
+    assert after.wall(b).start == after.wall(a).end
+    assert after.wall(b).end == (3.0, 2.5)  # 붙인 만큼 옆으로 같이 옮겨 반듯함은 그대로
+    assert _glb_corners(after) == ([], [])
+
+
+def test_new_wall_alongside_another_wall_is_not_bent_onto_it():
+    # 나란히 붙여 그린 벽은 옆 벽 줄로 끌려가지 않는다
+    after, [wid] = edit_walls(house(), set(), [((1.0, 0.2), (3.0, 0.2))])
+    assert after.wall(wid).start == (1.0, 0.2) and after.wall(wid).end == (3.0, 0.2)
+
+
+def test_new_wall_between_two_walls_stays_on_both():
+    # 양쪽 끝을 다 붙여도 먼저 붙인 끝이 다시 떨어지지 않는다
+    after, [wid] = edit_walls(house(), set(), [((2.04, 0.12), (1.97, 2.9))])
+    w = after.wall(wid)
+    assert w.start[1] == 0.0 and w.end[1] == 3.0
+    assert _glb_corners(after) == ([], [])

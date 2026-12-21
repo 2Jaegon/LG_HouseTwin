@@ -6,8 +6,8 @@ const { chromium } = require("playwright");
 const path = require("path");
 
 const [BASE = "http://localhost:8000", PID_K, PID_W, PID_T, PID_X, SHOTS = ""] = process.argv.slice(2);
-const SKUS = ["G646MEE021", "DUB61TBE", "BEI3HRBLE"]; // 냉장고 · 식기세척기 · 인덕션
-const TINY = ["G646MEE021", "Z386MEE221", "DUB61TBE", "BEI3HRBLE"];
+const SKUS = ["G646SVV031", "DUB61TBE", "BEI3HRBLE"]; // 냉장고 · 식기세척기 · 인덕션
+const TINY = ["G646SVV031", "Z386MEE221", "DUB61TBE", "BEI3HRBLE"];
 let failed = 0;
 const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok ? "PASS" : "FAIL"}  ${name}${info ? "  · " + info : ""}`); };
 

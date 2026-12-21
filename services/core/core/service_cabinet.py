@@ -10,7 +10,7 @@ import copy
 import math
 import os
 
-from recommender import bay, cab_addons
+from recommender import bay, cab_addons, cab_inner
 from recommender.cabinet import (
     KINDS, PART_RANGE, UPPER_BAYS, cavity_floor_mm, forget_finish_tints, interior, kinds_list,
     leg_lift_mm, normalize, palette, suggest, with_inside,
@@ -93,6 +93,8 @@ class CabinetMixin:
                 if prod.install_type == "freestanding":
                     from recommender.pose import _clear
                     df += _clear(prod)[1]  # 실제 본체도 후면 설치 여유를 남긴다
+                elif c["mode"] == "new" and prod.clearance_mm.back is not None:
+                    df += prod.clearance_mm.back / 1000  # 빌트인 룩도 모델별 후면 설치 여유는 필요하다
             if c["kind"] == "cooktop_base":
                 from recommender.cooktop_install import rules_for
                 rule = rules_for(sku)
@@ -543,6 +545,12 @@ class CabinetMixin:
                 if kind in UPPER_BAYS:  # 받은 겉 높이와의 차이는 위 수납장이 가진다
                     parts_["upper_h"] = max(0, min(PART_RANGE["upper_h"][1], parts_["upper_h"] + cfg["outer_mm"]["h"] - fit["outer_mm"]["h"]))
                 fit = self._cab_cfg(self._cab_held({**fit, "outer_mm": {**fit["outer_mm"], **cfg["outer_mm"]}, "parts": parts_}, sku))
+                if join and center_xz is not None:  # 키운 만큼 기준 장 반대쪽·앞으로 (붙은 옆면·뒷면은 그대로. 리허설 12-21: 오븐장이 김치냉장고장과 겹침)
+                    host = self._find_placement(p0, join)
+                    u, f = _uf(yaw_rad)
+                    side = 1 if sum((center_xz[i] - host["center_xz"][i]) * u[i] for i in (0, 1)) >= 0 else -1
+                    dw, dd = ((fit["outer_mm"][a] - cfg["outer_mm"][a]) / 2000 for a in "wd")
+                    center_xz = [center_xz[i] + u[i] * side * dw + f[i] * dd for i in (0, 1)]
             cfg = fit
         size = [cfg["outer_mm"][a] / 1000 for a in "whd"]
         sku_cab = f"{PREFIX}cab_{kind}"
@@ -583,7 +591,8 @@ class CabinetMixin:
         cur = copy.deepcopy(x["cab"])
         for k in ("outer_mm", "parts", "measured_mm", "finish"):
             if patch.get(k) is not None:
-                cur[k] = {**(cur.get(k) or {}), **patch[k]}
+                cur[k] = cab_inner.merge_parts(cur.get(k), patch[k]) if k == "parts" else {**(cur.get(k) or {}), **patch[k]}
+        new = patch.get("parts") or {}
         forget_finish_tints(cur, patch.get("finish") or {})
         for k in ("mode", "glass", "base_mm"):
             if patch.get(k) is not None:
@@ -602,6 +611,12 @@ class CabinetMixin:
                 raise self._invalid("안쪽은 겉 크기 안에서만 바꿀 수 있어요")
         app = next((y for y in p["scene_state"]["placements"] if y.get("in_cab") == placement_id), None)
         want = self._cab_cfg(cur)
+        if new.get("inner") and not patch.get("outer_mm"):  # 방금 넣은 칸 치수는 장 안에 그대로 들어가야 한다 (되돌리기는 겉 크기를 같이 보낸다)
+            try:
+                had = x["cab"]["parts"].get("inner") or {}
+                cab_inner.check(want, [k for k, v in (want["parts"].get("inner") or {}).items() if v != had.get(k)])
+            except ValueError as e:
+                raise self._invalid(str(e)) from None
         # 안쪽 크기가 바뀔 때만 본다: 문짝·마감만 바꾸는데 예전 장 크기가 달라지지 않게
         cfg = self._cab_cfg(self._cab_held(want, app["sku"])) if app and interior(want) != interior(x["cab"]) else want
         was = (list(x["center_xz"]), x["size_m"][0])
@@ -830,37 +845,93 @@ class CabinetMixin:
                                dict(host["cab"].get("finish") or {}), None, snap=False, join=host_id)
         return self._cab_done(pid, out["placement"]["placement_id"])
 
-    def set_cabinet_appliance(self, pid: str, placement_id: str, sku: str | None, resize: bool = False) -> dict:
-        """장에 가전을 넣거나 바꾸거나 뺀다(sku=None). 기존 장은 크기를 그대로 두고,
-        새 장은 resize=True일 때만 그 모델에 맞춰 다시 잡는다 (공식 권장 안쪽 치수, 없으면 몸체 + 설치 여유)."""
-        room, p = self.get_room(pid), self.get_project(pid)
-        cab = self._find_placement(p, placement_id)
-        if not cab.get("cab"):
-            raise self._invalid("맞춤장이 아니에요")
+    def _cabinet_appliance_candidate(self, room, p, cab, sku, resize, new_id):
+        placement_id = cab["placement_id"]
         kind = cab["cab"]["kind"]
         pls = p["scene_state"]["placements"]
         old = next((y for y in pls if y.get("in_cab") == placement_id), None)
         if old is not None:
             pls.remove(old)
-        if sku:
-            prod = self._cab_category_ok(kind, sku)
-            if resize and cab["cab"]["mode"] == "new":
-                cfg = self._cab_fit(kind, sku, cab["cab"])
-                if cfg:
-                    was = (list(cab["center_xz"]), cab["size_m"][0])
-                    self._cab_resized(cab, cfg)
-                    self._cab_reflow(room, p, cab, *was)  # 세트 옆 장도 바뀐 폭만큼 따라 붙는다
-            d = prod.product_dims_mm
-            if d.w is None or d.h is None or d.d is None:
-                raise self._invalid("제품 치수 정보가 없어 넣을 수 없어요")
-            opt = self._color_option(prod, None)
-            size = [d.w / 1000, d.h / 1000, d.d / 1000]  # 가전 모델은 늘이거나 줄이지 않는다
-            c, yaw = self._cab_slot(cab, size, sku)
-            pls.append({"placement_id": old["placement_id"] if old else self.db.next_id("pl"), "sku": sku, "zone_id": None,
-                        "center_xz": c, "yaw_rad": yaw, "size_m": size, "wall_id": None,
-                        "color": opt.color if opt else None, "hex": opt.hex_approx if opt else None,
-                        "verdict": "unknown", "reasons": [], "base_m": 0.0, "on": None, "tabletop": False, "in_cab": placement_id})
-            self._cab_mate_rules(room, p, wall=True)
+        if not sku:
+            return None
+        prod = self._cab_category_ok(kind, sku)
+        if resize and cab["cab"]["mode"] == "new":
+            cfg = self._cab_fit(kind, sku, cab["cab"])
+            if cfg:
+                was = (list(cab["center_xz"]), cab["size_m"][0])
+                self._cab_resized(cab, cfg)
+                self._cab_reflow(room, p, cab, *was)
+        d = prod.product_dims_mm
+        if d.w is None or d.h is None or d.d is None:
+            raise self._invalid("제품 치수 정보가 없어 넣을 수 없어요")
+        opt = self._color_option(prod, None)
+        size = [d.w / 1000, d.h / 1000, d.d / 1000]
+        center, yaw = self._cab_slot(cab, size, sku)
+        candidate = {"placement_id": old["placement_id"] if old else new_id(), "sku": sku, "zone_id": None,
+                     "center_xz": center, "yaw_rad": yaw, "size_m": size, "wall_id": None,
+                     "color": opt.color if opt else None, "hex": opt.hex_approx if opt else None,
+                     "verdict": "unknown", "reasons": [], "base_m": 0.0, "on": None, "tabletop": False, "in_cab": placement_id}
+        pls.append(candidate)
+        self._cab_mate_rules(room, p, wall=True)
+        return candidate
+
+    def _cabinet_pose_preview(self, room, p, prod, cabinet_id, selected_id=None):
+        """같은 장 넣기 규칙으로 사본을 검사한다. 기존 장도 진단을 보며 넣을 수 있다."""
+        from recommender.fit import Verdict
+        from recommender.pose import Pose, PoseResult
+
+        shadow = copy.deepcopy(p)
+        cab = self._find_placement(shadow, cabinet_id)
+        if not cab.get("cab"):
+            raise self._invalid("맞춤장이 아니에요")
+        app = next((x for x in shadow["scene_state"]["placements"]
+                    if x.get("in_cab") == cabinet_id and x["placement_id"] == selected_id and x["sku"] == prod.sku), None)
+
+        def judged(app):
+            pose = Pose(tuple(app["center_xz"]), app["yaw_rad"])
+            result = PoseResult(Verdict(app["verdict"]), pose, app["reasons"], size_m=app["size_m"], base_m=app["base_m"])
+            return pose, self._appliance_site_pose(room, shadow, prod, result, app["placement_id"])
+
+        fresh = app is None
+        if fresh:
+            app = self._cabinet_appliance_candidate(room, shadow, cab, prod.sku, False, lambda: "__cabinet_preview__")
+        self._cabinets_sync(shadow, room)
+        pose, result = judged(app)
+        # 새 장은 장 판정만이 아니라 LGE.COM 설치 여유(광파오븐 옆 100 mm 등)가 모자라도 제품 규격대로 키운다 (넣기 화면 putInCab과 같은 규칙)
+        if fresh and cab["cab"]["mode"] == "new" and Verdict.NO_FIT in (Verdict(cab["cab_check"]["verdict"]), result.verdict):
+            app = self._cabinet_appliance_candidate(room, shadow, cab, prod.sku, True, lambda: "__cabinet_preview__")
+            self._cabinets_sync(shadow, room)
+            pose, result = judged(app)
+        report = cab["cab_check"]
+        gaps = self._gaps(room, shadow, prod, pose, app["placement_id"], app["base_m"], cabinet_id=cabinet_id)
+        checks = self._placement_checks(room, shadow, prod, result, app["placement_id"])
+        checks.extend({
+            **axis, "code": f"cabinet_{axis['axis']}",
+            "status": "blocked" if axis["verdict"] == "no_fit" else "check", "detail": axis.get("note", ""),
+        } for axis in report.get("axes", []) if axis.get("verdict") != "fit")
+        geometry = {item["code"]: item for group in (report.get("review") or {}).get("groups", [])
+                    for item in group["items"]}
+        for item in report.get("checks", []):
+            if item.get("status") in ("ok", "na"):
+                continue
+            detail = geometry.get(item["code"], {})
+            have, need = item.get("have_mm", detail.get("have_mm")), item.get("need_mm", detail.get("need_mm"))
+            check = {**item, "have_mm": have, "need_mm": need}
+            if have is not None and need is not None and "short_mm" not in check:
+                check["short_mm"] = max(0, round(need - have, 1))
+            checks.append(check)
+        return {"sku": prod.sku, "cabinet_id": cabinet_id, "cabinet_check": report, "can_place": True,
+                "verdict": result.verdict.value, "reasons": result.reasons, "gaps": gaps, "placement_checks": checks,
+                "pose": {"center_xz": app["center_xz"], "yaw_rad": pose.yaw_rad, "wall_id": None},
+                "base_m": app["base_m"], "size_m": app["size_m"]}
+
+    def set_cabinet_appliance(self, pid: str, placement_id: str, sku: str | None, resize: bool = False) -> dict:
+        """장에 가전을 넣거나 바꾸거나 뺀다. 기존 장은 크기를 그대로 둔다."""
+        room, p = self.get_room(pid), self.get_project(pid)
+        cab = self._find_placement(p, placement_id)
+        if not cab.get("cab"):
+            raise self._invalid("맞춤장이 아니에요")
+        self._cabinet_appliance_candidate(room, p, cab, sku, resize, lambda: self.db.next_id("pl"))
         self._rejudge_all(room, p)
         self._save_project(p)
         return self._cab_done(pid, placement_id)

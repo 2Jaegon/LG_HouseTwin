@@ -12,6 +12,7 @@ import { closetPanelHtml, focusKey, nextDesign, sameLook, shareable, wireClosetP
 import { addonPanelHtml } from "./cabaddons.js";
 import { doorPanelHtml, tapDoors, toggleDoorsNow, wireDoorPanel } from "./doorpanel.js";
 import { doorSupport } from "./rigs/parts.js";
+import { holdFocus, innerBox } from "./cabinnerpanel.js";
 import { CAB_PREFIX, cabKindOf, cabinetCandidates, cabinetBadgeReview, cabinetCheckLabel, cabPanelHtml, doorReport, islandPassage, kitchenLibHtml, wireCabPanel } from "./kitchen.js";
 import { capturePanelState, restorePanelState } from "./panelstate.js";
 import { cartRows } from "./cart.js";
@@ -21,20 +22,20 @@ import { DECOR_PICKS, mountLighting } from "./pendant.js";
 import { mountCurtains } from "./curtain.js";
 import { mountLaundryPanel } from "./laundrypanel.js";
 import { mountDoors } from "./doors.js";
-import { createPlacementDraft, FLOOR_PROMPT } from "./placementdraft.js";
+import { blocksPlacement, createPlacementDraft, FLOOR_PROMPT } from "./placementdraft.js";
 import { applianceSelection, confirmedApplianceSelection, inlineApplianceEntryHtml, inlineApplianceCardHtml, createInlineApplianceSelection, plannedApplianceProfile, planningEntryStart } from "./applianceentry.js";
 import { cartHtml, cartOf, needsCheck, payPref, priceTagHtml } from "./benefit.js";
 import { nearWalls, openRunEditor } from "./wallrun.js";
 import { APP_CATS } from "./planflow.js";
 import { kitchenCheckHtml, wireKitchenCheck } from "./kitchencheck.js";
-import { designZoneAt, designZoneLabel, zoneName, areaChatChoices, areaChatQuestion, applianceChoiceMode } from './areadesign.js';
+import { designZoneAt, designZoneLabel, zoneName, areaChatChoices, areaChatQuestion, applianceChoiceMode, previewObjectPoses, photoPinsHtml, cabinetPhotoControlsHtml } from './areadesign.js';
 import { surveyStep } from './hauniguided.js';
 import { rankedFamilies } from "./kitchenrecommendations.js";
 import { comparisonRequest, comparisonZone, openComparisonBrief } from "./comparisonbrief.js";
-import { gapNotes } from "./gapnote.js";
+import { placementWarnings } from "./gapnote.js";
 import { energyBadge } from "./energy.js";
 import { materialLabel } from "./surface.js";
-import { buildWorld, flipHang, hangOf } from "./walk.js";
+import { buildWorld, flipHang, hangOf, houseHeight } from "./walk.js";
 import { planZoom } from "./planzoom.js";
 import { IC, openWallCheck } from "./wallcheck.js";
 import { tourStops, findPath, lookYaw, nearestStop, nearFree } from "./stops.js";
@@ -45,7 +46,7 @@ import { loadFailInfo } from "./loadfail.js";
 import { floorplanBox, installRequestBox, installCheck } from "./pages.js";
 import { viewTurnDeg } from "./planmath.js";
 import { openPlanFit, resultSentence } from "./planfit.js";
-import { ZONE_HEX, paintPlaces, pickAgain, placedText, roomGroups, spotText } from "./areas.js";
+import { ZONE_HEX, paintPickAt, paintPlaces, placedText, roomGroups, spotText, wallNear } from "./areas.js";
 import { homeMarks, openHomePanel, utilityOrderHtml, utilitySideHtml, wireUtilityOrder } from "./homeinfo.js";
 import { MADE } from "./sceneready.js";
 import { guideHtml, guideState, zonesOrFill } from "./setupguide.js";
@@ -80,10 +81,12 @@ import { partsOf, partOfMaterial, partColours, lookOfObject, objectLooks, ceilin
 import { ensureF2, f2Of, categoriesOf, variantsOf, dimsText, SIZE_LABEL } from "./furniture2.js";
 import { straighten, snapStart } from "./wallsnap.js";
 import { comboCardsHtml, bindComboCards } from "./combos.js";
+import { furnitureCardsHtml, bindFurnitureCards } from "./furniturestyle.js";
 import { fetchProjectBenefits, benefitsBarHtml, compactBenefitHtml, orderBenefitsHtml } from "./benefits.js";
 import { personaHtml, bindPersona, addonsHtml } from "./hauni.js";
 import { kitchenFlow } from "./kitchenplan.js";
 import { designFlow } from "./designplan.js";
+import { agentFlow } from "./hauniact.js";
 import { wifiClient } from "./wifi/client.js";
 import { ANTENNA_UP_M } from "./wifi/scene.js";
 import { contourLabels } from "./wifi/contours.js";
@@ -782,12 +785,12 @@ export async function customer(pid) {
       // 장 안 제품을 누르면 그 제품을 고른다 (문 열어 보기·상세). 끌면 장과 같이 움직인다 (onGrab의 cabHost, 지예 12-17)
       if (wallPicking) { if (hit?.type === "wall") removeAt(hit.id, hit.opening, event); return; }
       if (wallMatPick) { if (hit?.type === "wall") chooseWallMat(hit.id); return; }
-      if (roomPicking() && !armed && !viewer.held() && hit?.type !== "placement" && hit?.type !== "object") { // 벽지 탭: 바닥·벽을 누르면 그 방을 칠할 곳으로
-        const r = roomAt(viewer.roomPointAt(event));
-        if (r) { pickPaintRoom(pickAgain(paintRoom, r.room_id)); return; } // 고른 방을 다시 누르면 푼다
-        if (paintRoom) pickPaintRoom(null); // 방 밖을 누르면 푼다
-      }
+      // 들고 있는 것(공유기·동선 출발 자리·제품·벽 그리기)이 먼저다. 벽지 탭이 열려 있어도 (평면도 클릭과 같은 순서, 시연 리허설 12-21)
       if (point && floorAction(point)) return;
+      if (roomPicking() && !armed && !viewer.held() && !(event?.ctrlKey || event?.metaKey || event?.shiftKey)) { // 벽지 탭: 바닥·벽(세운 벽·스캔 벽)·가구·문 어디를 눌러도 그 자리 영역(방) 전체를 칠할 곳으로
+        const id = paintPickAt(hit?.xz || viewer.roomPointAt(event), PL().places, paintRoom); // 고른 곳을 다시 누르거나 밖을 누르면 푼다
+        if (id !== undefined) { pickPaintRoom(id); return; }
+      }
       if (hit?.type === "router") { if (mode === "move" && !armed) setHint("공유기를 누른 채 끌면 옮겨져요"); return; } // 누르기만으로는 들지 않는다 (지예 12-16: 옮기기는 잡고 끌기)
       if (hit?.type === "placement" || hit?.type === "object") { // 누른 곳(등받이·헤드·상판)을 기억해 두면 색 버튼이 그 부위부터 연다
         const same = hit.id === (hit.type === "placement" ? selPl : selObj), key = partHit(hit);
@@ -1266,7 +1269,8 @@ export async function customer(pid) {
     selList.querySelectorAll("[data-even]").forEach((b) => { b.onclick = () => evenCabs(b.dataset.even); });
   };
   // 고른 맞춤장 맞추기: 너비는 양옆 장 사이를 같은 폭으로, 높이는 상부장 위 끝끼리·붙은 낮은 장끼리 가장 높은 장에, 깊이는 가장 깊은 장에 (서버가 계산)
-  const cabSnap = (ids) => ({ kind: "multi", steps: ids.map(plOf).filter((q) => q?.cab).map((q) => ({ kind: "cabPatch", id: q.placement_id, body: { outer_mm: { ...q.cab.outer_mm }, parts: { ...q.cab.parts }, center_xz: [...q.center_xz], ...(q.hung ? { base_mm: Math.round((q.base_m || 0) * 1000) } : {}) } })) });
+  const partsSnap = (cab) => ({ inner: {}, ...cab.parts }); // 되돌리기에 쓸 부재. 안쪽 칸을 나누기 전이었으면 나눈 칸도 지우게
+  const cabSnap = (ids) => ({ kind: "multi", steps: ids.map(plOf).filter((q) => q?.cab).map((q) => ({ kind: "cabPatch", id: q.placement_id, body: { outer_mm: { ...q.cab.outer_mm }, parts: partsSnap(q.cab), center_xz: [...q.center_xz], ...(q.hung ? { base_mm: Math.round((q.base_m || 0) * 1000) } : {}) } })) });
   const setMates = (ids) => [...new Set(ids.flatMap((i) => [i, ...(groupOf(i)?.ids || [])]))];
   const evenCabs = (what) => cabCall(async () => {
     const ids = [...multi].filter((i) => plOf(i)?.cab), snap = cabSnap(setMates(ids));
@@ -1624,6 +1628,11 @@ export async function customer(pid) {
   let cabFit = null; // {sku, kind, size_m}: 그 가전에 맞춘 장 크기 (서버 /api/cabinet/fit, 미리보기와 놓은 장이 같은 크기)
   let cabAlso = []; // 마감을 같이 바꿀 다른 장
   let cabPage = null, cabSide = 1; // 맞춤장 사이드바에서 보던 탭, 붙일 쪽 (다시 그려도 그대로)
+  let cabInner = { id: null }; // 안쪽 탭에서 고른 칸과 저장 전 값 (cabinnerpanel.js). 다른 장을 고르면 새로
+  const showInside = (x) => { // 안쪽 탭을 보는 동안만 그 장의 문·서랍 앞판을 떼고 고른 칸을 보여 준다
+    const box = x?.cab && cabPage === "inner" && !viewer.planOnly ? innerBox(x.cab, cabInner) : null;
+    viewer.setCabInside?.(box ? x.placement_id : null, box);
+  };
   const doorReports = new Map(); // 장 id → 문 열림 3D 근사 검사 (그릴 때마다 다시)
   let rigSweepCache = null;
   const inspectSelectedRig = (app) => {
@@ -1639,7 +1648,11 @@ export async function customer(pid) {
       const hit=part.first_collision;
       if(!hit)continue;
       const ob=ss.placements.find(x=>x.placement_id===hit.obstacle);
-      hit.obstacle_label=ob?.cab ? cabKind(ob.cab.kind)?.label : ob ? nameOf(ob.sku) : room.walls.find(w=>w.wall_id===hit.obstacle)?.name || hit.obstacle;
+      const scanned = room.objects.find(o => o.object_id === hit.obstacle);
+      const wall = room.walls.find(w => w.wall_id === hit.obstacle);
+      hit.obstacle_label = (ob?.cab ? cabKind(ob.cab.kind)?.label : ob ? nameOf(ob.sku) : null)
+        || scanned?.label || scanned?.category_ko || (scanned ? "스캔한 가구" : null)
+        || wall?.name || (wall ? "벽" : hit.obstacle);
     }
     rigSweepCache=motionKey===null ? null : {key,report};
     return report;
@@ -1773,6 +1786,7 @@ export async function customer(pid) {
   window.__lgbOpenPreview = (sku) => beginCatalogPlacement(sku); // 점검용: 배치 미리보기 바로 열기 (PC 목록의 배치하기는 손에 들기라)
   window.__lgbDraftMove = (xz, yaw) => updateCatalog({ center_xz: xz, ...(yaw == null ? {} : { yaw_rad: yaw }) }); // 점검용: 미리보기를 그 자리로
   window.__lgbRoomMarked = () => viewer.roomMarked(); // 점검용: 3D 바닥에 영역·방 테두리가 떠 있나
+  window.__lgbPhoto = () => viewer.snapshot(); // 점검용: 실사에 보내는 사진
   window.__lgbBounds = id => viewer.drawnBox(id);
   window.__lgbDoorNode = (id,part) => viewer.doorNode(id,part);
   window.__lgbLights = () => project?.scene_state.ceiling_lights || [];
@@ -1790,9 +1804,9 @@ export async function customer(pid) {
   window.__lgbMulti = () => [...multi]; // 점검용: 같이 골라진 것 (세트·여러 개)
   window.__lgbSelect = (id) => { if (!project) return; selPl = id; selObj = null; draw(); renderInspector(); };
   window.__lgbSelectObj = (id) => { if (!project) return; selPl = null; selObj = id === undefined ? room.objects.find((o) => o.plan_builtin)?.object_id ?? null : id; draw(); renderInspector(); return selObj; };
-  const endRun = () => { const hd = studio.classList.contains("hd-on"); runEd = null; realState = null; studio.classList.remove("run-on", "hd-on", "hd-chat"); document.getElementById("hdToggle")?.remove();
+  const endRun = () => { const hd = studio.classList.contains("hd-on") && !studio.classList.contains('hd-photo-only'); runEd = null; realState = null; studio.classList.remove("run-on", "hd-on", "hd-chat", "hd-photo-only"); document.getElementById("hdToggle")?.remove();
     if (hd && document.getElementById("bot")?.classList.contains("open")) document.getElementById("botClose")?.click(); /* 설계 판이 같이 연 대화창도 같이 닫는다 (닫은 뒤 화면은 열기 전과 같게) */
-    viewer.markWall(null); syncHauniPrompt();setHint(); syncUndo(); }; // 모드 표시를 먼저 푼다: 3D 정리가 실패해도 반쪽만 닫히지 않게
+    viewer.setCabInside?.(null); viewer.markWall(null); syncHauniPrompt();setHint(); syncUndo(); }; // 모드 표시를 먼저 푼다: 3D 정리가 실패해도 반쪽만 닫히지 않게
   // 하우니와 설계하기: 설계 초안은 프로젝트마다 하나 (닫았다 열어도 이어 간다. 지우는 건 '처음부터'만)
   const DRAFT_KEY = `lgb-design-draft:${pid}`;
   const hauniDraft = {
@@ -1807,17 +1821,6 @@ export async function customer(pid) {
     if (!clearIds.length) return scene;
     const hidden = new Set([...(scene.hidden_objects || []), ...clearIds]);
     return { ...scene, hidden_objects: [...hidden], placements: scene.placements.filter(item => !hidden.has(item.placement_id)) };
-  };
-  const reviewObjectScene = (room, poses = {}, base = {}) => {
-    const offsets = {};
-    const objects = room.objects.map(object => {
-      const next = poses[object.object_id]?.center_xz;
-      const [x,y,z] = object.position;
-      if (!next || (base[object.object_id]?.center_xz || [x,z]).every((value, index) => value === next[index])) return object;
-      offsets[object.object_id] = [next[0] - x, next[1] - z];
-      return { ...object, position: [next[0], y, next[1]] };
-    });
-    return { room: Object.keys(offsets).length ? { ...room, objects } : room, offsets };
   };
   const reviewableFurniture = (zone) => {
     if (!zone) return [];
@@ -1837,7 +1840,7 @@ export async function customer(pid) {
       }).map(object => ({ id: object.object_id, name: objName(object) || "가구" })),
       ...scene.placements.filter(item => clearablePl(item) && !fixed.has(item.placement_id) && !fixedDecor.has(item.sku)
         && ["furniture", "storage"].includes(decorOf(item.sku)?.group) && (item.base_m || 0) <= 0.08
-        && !item.on && !item.hung && !item.float && !item.stack_on && !item.zone_id && inside(colBody(item)))
+        && !item.locked && !item.on && !item.hung && !item.float && !item.stack_on && inside(colBody(item)))
         .map(item => ({ id: item.placement_id, name: nameOf(item.sku) })),
     ];
   };
@@ -1854,7 +1857,7 @@ export async function customer(pid) {
   const readZones = async () => (zones = await zonesOrFill({ zones, ui: uiState(pid), read: () => api(`/api/projects/${pid}/zones`),
     fill: () => post(`/api/projects/${pid}/zones/from-rooms`, {}), onFill: markZoneFill }));
   const setRunScene = (scene) => {
-    const key = ss => JSON.stringify([ss.room_finishes || {}, ss.room_floors || {}]);
+    const key = ss => JSON.stringify([ss.room_finishes || {}, ss.room_floors || {}, ss.hidden_objects || []]);
     const changed = key(project.scene_state) !== key(scene);
     project.scene_state = scene;
     if (changed) {
@@ -1894,6 +1897,7 @@ export async function customer(pid) {
       markAreas:()=>{runEd?.cancel();document.getElementById('pinBtn')?.click();},
       browseArea:(tab,zone)=>{runEd?.cancel();manualDesignZone=zone;setLibTab(tab,{reveal:true});viewer.markKitchenArea(zone?.polygon_m||null);toast(`${zone?zoneName(zone):'선택 영역'} 안에서 직접 배치해 주세요`);},
       drafted:()=>syncHauniPrompt(),
+      showDesign3D:()=>{if(studio.dataset.view!=='3d')setView('3d');},
       showDesignPanel:()=>setHauniView('mine'),
       showDesignChat:()=>setHauniView('chat'),
       planned: plannedForFlow, // 집 정보에 있는 구매 예정 가전을 배치안 가전 목록에 미리 담는다
@@ -1911,9 +1915,10 @@ export async function customer(pid) {
       assemblyTravel:redo=>travel(redo?redoStack:undoStack,redo?undoStack:redoStack,redo?'다시 적용했어요':'되돌렸어요',true)(),
       builtIn: (sku) => ["built_in", "built_in_look"].includes(prodOf(sku)?.install_type), // 빌트인·빌트인 핏만 맞춤장에 넣는다
       placed: () => (realState || project.scene_state).placements,
-      currentScene:()=>project.scene_state,
+      currentScene:({original=false}={}) => (original && realState) || project.scene_state,
       version:()=>project.version,
       preview: (ss) => { reviewFurnitureHidden = []; setRunScene(ss); draw(); },
+      inside: (id, box) => viewer.setCabInside?.(id, box),
       restore: (end) => { try { if (end) reviewFurnitureHidden = []; if (realState) setRunScene(realState); draw(); } finally { if (end) endRun(); } },
       // 모듈 하나를 놓거나 저장할 때마다: 저장된 장면을 원래 장면으로 삼는다 (취소해도 이미 놓은 것은 남는다)
       saved: (resp) => { realState = resp.scene_state; setRunScene(realState); if(Number.isInteger(resp.version))project.version=resp.version;document.dispatchEvent(new Event("lgb:changed")); },
@@ -1982,6 +1987,7 @@ export async function customer(pid) {
     if(catalogDraft?.state()&&!cancelCatalog())return false;
     manualDesignZone=null;
     if (!runEd?.hauni?.() && !(await openRun({}, { hauni: true }))) return false;
+    if(studio.dataset.view!=='3d')setView('3d');
     studio.classList.add("hd-on");
     if (!document.getElementById("hdToggle")) {
       studio.insertAdjacentHTML("beforeend", `<div class="hd-toggle" id="hdToggle" role="group" aria-label="보기 바꾸기"><button type="button" data-hd-view="mine" aria-pressed="true">내 설계</button><button type="button" data-hd-view="chat" aria-pressed="false">하우니</button></div>`);
@@ -2094,7 +2100,6 @@ export async function customer(pid) {
     return out;
   };
   const inPoly = ([x, y], poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [ax, ay] = poly[i], [bx, by] = poly[j]; if ((ay > y) !== (by > y) && x < ax + ((y - ay) * (bx - ax)) / (by - ay)) c = !c; } return c; };
-  const roomAt = (p) => (p ? PL().places.filter((r) => inPoly(p, r.polygon)).sort((a, b) => a.area_m2 - b.area_m2)[0] || null : null);
   const manyPlaces = () => { const { places, zoned } = PL(); return places.length > (zoned ? 0 : 1); }; // 영역은 하나만 그려도 '집 전체'와 나눠 칠한다
   const roomPicking = () => libTab === "finish" && manyPlaces();
   // 영역은 평소 3D에 그리지 않는다. 영역·설비 창을 열었을 때만 그 창이 그린다 (지예 12-14. 빈 바닥을 누르면 영역을 띄우던 것은 뺐다)
@@ -2717,9 +2722,9 @@ export async function customer(pid) {
     if (wallDraw) { // 가벽: 시작점 전에는 기둥 하나, 시작점을 찍은 뒤에는 시작점부터 마우스까지 벽
       const a = wallDraw.start;
       p = wallAt(p);
-      if (!a) { showFollow(p, Math.PI / 2, [WALL_T, WALL_H, WALL_T], "fit", "decor:wall"); return; }
+      if (!a) { showFollow(p, Math.PI / 2, [WALL_T, wallH(), WALL_T], "fit", "decor:wall"); return; }
       const len = Math.hypot(p[0] - a[0], p[1] - a[1]), ang = Math.atan2(p[1] - a[1], p[0] - a[0]);
-      showFollow([(a[0] + p[0]) / 2, (a[1] + p[1]) / 2], ang + Math.PI / 2, [Math.max(len, WALL_T), WALL_H, WALL_T], len < WALL_MIN ? "no_fit" : "fit", "decor:wall");
+      showFollow([(a[0] + p[0]) / 2, (a[1] + p[1]) / 2], ang + Math.PI / 2, [Math.max(len, WALL_T), wallH(), WALL_T], len < WALL_MIN ? "no_fit" : "fit", "decor:wall");
       return;
     }
     if (!armed) return;
@@ -2902,7 +2907,7 @@ export async function customer(pid) {
     if (step.kind === "cabPatch") { // 맞춤장 치수·부재를 그때 값으로
       const x = plOf(id);
       if (!x?.cab) return null;
-      const back = { kind: "cabPatch", id: step.id, body: { outer_mm: { ...x.cab.outer_mm }, parts: { ...x.cab.parts }, ...(step.body.center_xz ? { center_xz: [...x.center_xz] } : {}) } };
+      const back = { kind: "cabPatch", id: step.id, body: { outer_mm: { ...x.cab.outer_mm }, parts: partsSnap(x.cab), ...(step.body.center_xz ? { center_xz: [...x.center_xz] } : {}) } };
       await api(`/api/projects/${pid}/cabinets/${id}`, { method: "PATCH", body: JSON.stringify(step.body) });
       return back;
     }
@@ -3044,8 +3049,21 @@ export async function customer(pid) {
     const body = { kind: cabKindOf(sku), ...(at ? { center_xz: at.xz, yaw_rad: at.yaw } : {}), ...(cabSku ? { sku: cabSku } : {}), ...(at && asShown && (!cabSku || cabFit?.sku === cabSku) ? { snap: false } : {}),
       ...(at?.base != null ? { base_mm: Math.round(at.base * 1000) } : {}), ...(at?.d != null && !cabSku ? { outer_mm: { d: Math.round(at.d * 1000) } } : {}) };
     editSeq++; // 그사이 읽던 옛 상태가 새 장을 지우고 선택을 풀지 않게
-    const r = await post(`/api/projects/${pid}/cabinets`, body);
+    let r = await post(`/api/projects/${pid}/cabinets`, body);
     editSeq++;
+    // 다른 장·가전 위에 놓였으면 맞추기로 가까운 빈 자리로 옮기고, 그런 자리가 없으면 놓지 않고 그대로 들고 있는다
+    // (시연 리허설 12-21: 오븐장을 ㄷ자 주방 위에 놓아 하부장·필러·상부장까지 같이 '안 들어가요'가 됐다)
+    if (at && (r.placement.reasons || []).some((x) => x.code === "overlaps_placement" && x.verdict === "no_fit")) {
+      const id = r.placement.placement_id;
+      try {
+        r = await post(`/api/projects/${pid}/placements/${id}/fix`, { stretch: false });
+        r.placement = r.placement || r.scene_state?.placements?.find((q) => q.placement_id === id);
+      } catch (e) {
+        await applyStep({ kind: "remove", id });
+        await refresh(true);
+        throw new Error("다른 장·가전과 겹쳐서 놓지 않았어요. 빈 곳을 눌러 주세요");
+      }
+    }
     remember({ kind: "remove", id: r.placement.placement_id });
     selPl = r.placement.placement_id; selObj = null; armed = null; cabSku = null; cabFit = null; lastHang = null; ghost(null); setTab("sel");
     const chk = r.placement.cab_check;
@@ -3066,11 +3084,13 @@ export async function customer(pid) {
   };
   // 안 맞아도 일단 넣고, 새로 짜는 장이면 그 제품 크기(설치 여유 포함)로 장을 바로 맞춘다 (지예 12-17). 되돌리면 빈 장·그 크기로
   const putInCab = async (cab, sku) => {
-    const before = { kind: "cabPatch", id: cab.placement_id, body: { outer_mm: { ...cab.cab.outer_mm }, parts: { ...cab.cab.parts } } };
+    const before = { kind: "cabPatch", id: cab.placement_id, body: { outer_mm: { ...cab.cab.outer_mm }, parts: partsSnap(cab.cab) } };
     const fill = (resize) => put(`/api/projects/${pid}/cabinets/${cab.placement_id}/appliance`, { sku, resize });
     editSeq++;
     let r = await fill(false), grew = false;
-    if (r.placement?.cab_check?.verdict === "no_fit" && cab.cab.mode === "new") { r = await fill(true); grew = true; }
+    // 장 판정만이 아니라 가전 판정(LGE.COM 설치 여유)이 '안 들어가요'여도 새 장은 제품 규격대로 키운다 (미리보기 _cabinet_pose_preview와 같은 규칙)
+    const inside = r.scene_state?.placements?.find((q) => q.in_cab === cab.placement_id);
+    if ((r.placement?.cab_check?.verdict === "no_fit" || inside?.verdict === "no_fit") && cab.cab.mode === "new") { r = await fill(true); grew = true; }
     editSeq++;
     remember(grew ? { kind: "multi", steps: [{ kind: "cabApp", id: cab.placement_id, sku: null }, before] } : { kind: "cabApp", id: cab.placement_id, sku: null });
     armed = null; cabSku = null; cabFit = null; lastHang = null; ghost(null); showGaps(null);
@@ -3217,7 +3237,15 @@ export async function customer(pid) {
     if(lightArm){const placed=e.target.closest('[data-pl]'),object=e.target.closest('[data-obj]');lightArm(p,placed?{type:'placement',id:placed.dataset.pl}:object?{type:'object',id:object.dataset.obj}:{});return;}
     const onOp = e.target.closest("[data-op]"), opHit = onOp && room.openings.find((o) => o.opening_id === onOp.dataset.op);
     const wallHit = opHit ? opHit.wall_id : e.target.closest("[data-wall]")?.dataset.wall; // 문·창을 눌러도 그 벽 (3D와 같게, 벽 고르는 모든 곳)
-    if(runEd){if(wallHit&&runEd.picking())runEd.pickWall(wallHit);else if(!runEd.furnitureReviewActive?.())runEd.pickZoneAt?.(p);return;}
+    if (aimPick) { // 하우니 포인터: 평면도에서도 3D와 같이 놓은 것·가구·문·창·벽·영역을 고른다
+      const pl = e.target.closest("[data-pl]"), ob = e.target.closest("[data-obj]");
+      // 평면도 벽 선은 얇다: 벽 면에서 10 px 안을 눌러도 그 벽 (안 그러면 벽 옆 영역이 골라졌다, 12-21 지예 '거실 벽 → 침실 4')
+      const q = pv.toWorld(e, 0.001), r = pv.toWorld({ clientX: e.clientX + 10, clientY: e.clientY }, 0.001);
+      const near = !pl && !ob && !opHit && !wallHit && wallNear(room.walls, q, Math.hypot(r[0] - q[0], r[1] - q[1]));
+      aimPick(pl ? { type: "placement", id: pl.dataset.pl } : ob ? { type: "object", id: ob.dataset.obj } : opHit ? { type: "opening", id: opHit.opening_id } : (wallHit || near) ? { type: "wall", id: wallHit || near } : null, p, e);
+      return;
+    }
+    if(runEd){if(wallHit&&runEd.picking())runEd.pickWall(wallHit);else if(!runEd.hauni?.()&&!runEd.furnitureReviewActive?.())runEd.pickZoneAt?.(p);return;}
     if (wallPicking) { if (wallHit) removeAt(wallHit, opHit?.opening_id, e); return; } // 벽 철거: 평면도에서도 고른다
     if (wallMove) { // 확장: 평면에서도 벽을 눌러 고르고, 누른 채 끌어 옮긴다
       if (!wallHit) return;
@@ -3230,6 +3258,7 @@ export async function customer(pid) {
     }
     if (mode === "move") {
       if (floorAction(p)) return;
+      if (roomPicking() && !e.ctrlKey && !e.metaKey && !e.shiftKey) { const id = paintPickAt(p, PL().places, paintRoom); if (id !== undefined) { pickPaintRoom(id); return; } } // 벽지 탭: 평면도도 누른 영역 전체 (3D와 같게)
       const g = e.target.closest("[data-pl]"), og = !g && e.target.closest("[data-obj]");
       const hitId = g ? cabHost({ type: "placement", id: g.dataset.pl }).id : og ? og.dataset.obj : null, hitKind = g ? "placement" : "object";
       if (hitId && selTemp() && multi.has(hitId) && !armed && !e.ctrlKey && !e.metaKey && !e.shiftKey) { // 고른 것 여러 개 중 하나를 끌면 같이 (놓을 때 한 번에 검사)
@@ -3959,8 +3988,9 @@ export async function customer(pid) {
   const renderCatalogPreview = () => {
     const s=catalogDraft?.state();
     if(!s){viewer.setPlacementPreview?.(null);return;}
-    const geo=catalogGeometry(s),verdict=!geo.okay?'no_fit':s.checked?.verdict || 'unknown';
-    const res=s.pose?{sku:s.sku,size_m:s.size_m,pose:s.pose,base_m:s.base_m || 0,hex:s.hex,verdict,floor_preview:!s.surface,drop_m:s.checked?.drop_m,env_m:s.checked?.env_m,cab:s.checked?.cab}:null;
+    const checked = s.checked, inCabinet = !!checked?.cabinet_id;
+    const geo=catalogGeometry(s),verdict=!geo.okay&&!inCabinet?'no_fit':checked?.verdict || 'unknown';
+    const res=s.pose?{sku:s.sku,size_m:inCabinet && checked.size_m ? checked.size_m : s.size_m,pose:inCabinet && checked.pose ? checked.pose : s.pose,base_m:inCabinet ? checked.base_m || 0 : s.base_m || 0,hex:s.hex,verdict,floor_preview:!s.surface && !inCabinet,drop_m:s.checked?.drop_m,env_m:s.checked?.env_m,cab:s.checked?.cab,tabletop:tabletop(s.sku) && !s.requiredSurface && !inCabinet}:null; // tabletop: 끌면 장·탁자 윗면을 따라 오르내린다
     viewer.setPlacementPreview?.(res);
     const el=document.getElementById('ghost');
     if(el&&pv)el.innerHTML=res?placedSvg({center_xz:s.pose.center_xz,yaw_rad:s.pose.yaw_rad,size_m:s.size_m,verdict},pv.sw,false,true):'';
@@ -4068,18 +4098,21 @@ export async function customer(pid) {
     return catalogDraft.confirm().catch(e=>{toast(e.message,true);if(catalogDraft.state()){catalogSurfacePick=kind;setHint(FOLLOW_HINT[kind]);}});
   };
   const renderCatalogActions = s => {
-    const geometry=catalogGeometry(s),needs=s.requiredSurface&&!s.surface;
+    const checked=s.checked, inCabinet=!!checked?.cabinet_id;
+    const geometry=catalogGeometry(s),needs=s.requiredSurface&&!s.surface&&!inCabinet;
     const label={countertop:'상판',wall:'벽',ceiling:'천장',opening:'기존 개구부'}[s.requiredSurface];
-    const checked=s.checked,reasons=checked?.reasons || [],reason=s.moved?(reasons.find(r=>r.verdict==='no_fit') || reasons.find(r=>r.verdict==='conditional' || r.verdict==='unknown'))?.label:null;
-    const status=(catalogFollow&&catalogSurfacePick&&!s.pose?FOLLOW_HINT[catalogSurfacePick]:null) || s.error || (s.auto?spotText(s.auto.area,s.auto.how):null) || geometry.label || (needs?`${label} 설치면을 선택해 주세요`:checked?.verdict==='no_fit'?'이 위치에는 배치할 수 없어요':checked&&checked.verdict!=='fit'?'설치 확인 필요':s.moved?'위치를 정한 뒤 설치 조건을 함께 확인해요':'원하는 위치로 옮겨 주세요');
+    const warnings = placementWarnings(checked);
+    const reasons=checked?.reasons || [],reason=s.moved&&!warnings.length?(reasons.find(r=>r.verdict==='no_fit') || reasons.find(r=>r.verdict==='conditional' || r.verdict==='unknown'))?.label:null;
+    const status=(catalogFollow&&catalogSurfacePick&&!s.pose?FOLLOW_HINT[catalogSurfacePick]:null) || s.error || (s.auto?spotText(s.auto.area,s.auto.how):null) || (!inCabinet && geometry.label) || (needs?`${label} 설치면을 선택해 주세요`:blocksPlacement(checked)?'이 위치에는 배치할 수 없어요':checked&&checked.verdict!=='fit'?'설치 확인 필요':s.moved?'위치를 정한 뒤 설치 조건을 함께 확인해요':'원하는 위치로 옮겨 주세요');
     actBar.hidden=false;actBar.classList.remove('sizing','colouring');
     // 어디에 어떻게 놓을지가 먼저 읽히게: 위 줄은 자리 한 줄(굵게), 아래는 제품 이름
-    actBar.innerHTML=`<span class="draft-info"><b class="draft-status">${esc(status)}${reason?' · '+esc(reason):''}</b><span class="draft-name">${esc(nameOf(s.sku))}</span></span>
+    actBar.innerHTML=`<span class="draft-info"><b class="draft-status">${esc(status)}${reason?' · '+esc(reason):''}</b><span class="draft-name">${esc(nameOf(s.sku))}</span>
+      ${warnings.length ? `<span class="draft-warnings">${warnings.map(w => `<span>${esc(w.text)}</span>`).join("")}</span>` : ""}</span>
       <button class="ghost small" id="draftRotate" ${s.saving?'disabled':''}>회전</button>
       ${s.requiredSurface && s.requiredSurface!=='wall'?`<button class="ghost small" id="draftSurface" ${s.saving?'disabled':''}>${esc(label)} 선택</button>`:''}
       <button class="ghost small" id="draftAlign" ${s.saving?'disabled':''}>벽에 붙이기</button>
-      ${s.pose&&!needs&&((checked?.verdict==='no_fit'&&fixable(checked.reasons))||geometry.label===OVERLAP_TEXT)?`<button class="ghost small" id="draftFix" ${s.saving?'disabled':''}>맞추기</button>`:''}
-      <button class="primary small" id="draftConfirm" ${s.saving||!s.pose||!geometry.okay||needs||checked?.verdict==='no_fit'||checked?.can_place===false?'disabled':''}>${s.saving?'확인 중…':'배치 확정'}</button>
+      ${s.pose&&!needs&&!inCabinet&&((checked?.verdict==='no_fit'&&fixable(checked.reasons))||geometry.label===OVERLAP_TEXT)?`<button class="ghost small" id="draftFix" ${s.saving?'disabled':''}>맞추기</button>`:''}
+      <button class="primary small" id="draftConfirm" ${s.saving||!s.pose||(!geometry.okay&&!inCabinet)||needs||blocksPlacement(checked)?'disabled':''}>${s.saving?'확인 중…':'배치 확정'}</button>
       <button class="ghost small" id="draftCancel" ${s.committing?'disabled':''}>취소</button>`;
     document.getElementById('draftCancel').onclick=cancelCatalog;
     document.getElementById('draftRotate').onclick=()=>s.pose&&rotateCatalog(ROT_STEP);
@@ -4118,13 +4151,18 @@ export async function customer(pid) {
       selPl=r.placement.placement_id;selObj=null;setTab('sel');refresh(true).then(()=>renderInspector()).catch(e=>toast(e.message,true));return r;
     },
     check:async s=>{
-      if(s.pose&&emptyCabAt(s.sku,s.pose.center_xz))return {verdict:'fit',reason:'놓으면 맞춤장 안에 넣어요'};
+      const cabinet = s.pose && emptyCabAt(s.sku, s.pose.center_xz);
+      if (cabinet) return post(`/api/projects/${pid}/pose-check`, { ...catalogArgs(s), cabinet_id: cabinet.placement_id });
       const geo=catalogGeometry(s);if(!geo.okay)return {verdict:'no_fit',reason:geo.label};
       return post(`/api/projects/${pid}/pose-check`,catalogArgs(s));
     },
-    commit:async body=>{
+    commit:async (body, s, checked)=>{
       if(cabKindOf(body.sku)&&cabSku)return placeCab(body.sku,{xz:body.center_xz,yaw:body.yaw_rad,...(hangs(body.sku)?{base:body.base_m}:{})},true);
-      const into=emptyCabAt(body.sku,body.center_xz);if(into)return putInCab(into,body.sku); // 빈 맞춤장 위면 장 안에
+      if (checked?.cabinet_id) {
+        const into = emptyCabAt(body.sku, body.center_xz);
+        if (into?.placement_id !== checked.cabinet_id) throw new Error("맞춤장 상태가 바뀌었어요. 지금 자리를 다시 확인해 주세요");
+        return putInCab(into, body.sku);
+      }
       const r=await post(`/api/projects/${pid}/placements`,body);
       remember(withSlot({kind:'remove',id:r.placement.placement_id},r));
       selPl=r.placement.placement_id;selObj=null;setTab('sel');refresh(true).then(()=>renderInspector()).catch(e=>toast(e.message,true));return r;
@@ -4378,7 +4416,8 @@ export async function customer(pid) {
     await refresh(true);
   });
   // 벽 추가: 바닥에서 시작점과 끝점을 차례로 누르면 그 사이에 가벽을 세운다
-  const WALL_H = 2.4, WALL_T = 0.1, WALL_MIN = 0.3;
+  const WALL_T = 0.1, WALL_MIN = 0.3;
+  const wallH = () => houseHeight(room.walls || []); // 새 벽은 지금 집 높이로 (바꾼 벽 높이·잰 높이까지 따른다)
   const setWallDraw = (on) => {
     if (on && wallMove) moveWallHandlers.set(false);
     wallDraw = on ? {} : null;
@@ -4390,14 +4429,13 @@ export async function customer(pid) {
     if (!wallDraw.start) { wallDraw.start = p; setHint("끝점을 누르세요 · Shift를 누르고 있으면 반듯하게 맞춰져요 · Ctrl+Z 시작점 다시 · Esc 취소"); return; }
     const [a, b] = [wallDraw.start, p], len = Math.hypot(b[0] - a[0], b[1] - a[1]);
     if (len < WALL_MIN) { toast("벽이 너무 짧아요. 30 cm 넘게 떨어진 곳을 눌러 주세요", true); return; }
-    const ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
     setWallDraw(false);
-    const r = await post(`/api/projects/${pid}/placements`, {
-      sku: "decor:wall", center_xz: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], yaw_rad: ang + Math.PI / 2, snap: false, size_m: [len, WALL_H, WALL_T] });
-    remember({ kind: "remove", id: r.placement.placement_id });
-    selPl = r.placement.placement_id; selObj = null;
-    toast(`벽을 세웠어요 (길이 ${mm(len * 1000)} mm). '크기 조절'에서 mm로 바꿀 수 있어요`);
+    // 집 벽(room.walls)으로 세운다: 평면도에 보이고 벽 고치기로 고른다 (지예 12-21: 가벽 배치로 세우면 둘 다 안 됐다). 높이는 서버가 옆 벽·지금 집 높이로
+    const r = await wallOp("add", { start: a, end: b });
     await refresh(true);
+    moveWallHandlers.set(true);
+    moveWallHandlers.pick(r.wall_id);
+    toast(`벽을 세웠어요 (길이 ${mm(len * 1000)} mm, 높이 ${mm(r.height_m * 1000)} mm). 끌어 옮기거나 높이를 바꿀 수 있어요`);
   });
   // 확장 (발코니 확장): 벽을 골라 수직으로 끌거나 mm로 옮긴다. 닿은 벽이 늘고 주는 것·새시와 합치기는 서버가 한다
   // (worker/wall_edit.move_wall). 같은 카드에서 벽 높이를 바꾸고 이 벽에 창을 낸다. 되돌리기는 서버에 남긴 그 전 집으로
@@ -4826,11 +4864,11 @@ export async function customer(pid) {
   };
   // 제품 옆에 붙어 있던 메뉴를 3D 아래 가운데로 되돌린다. 자리(left/top)를 남겨 두면 들고 있을 때
   // 메뉴가 그 자리부터 아래까지 길게 늘어나 바닥 클릭을 가로채서 물건이 안 놓였다.
-  // ---- 남는 틈: 숫자는 띄우지 않는다. 설치 여유가 모자란 곳에만 그 자리에 한 문장 (gapnote.js). 잘 들어가면 초록 테두리뿐 ----
+  // ---- 설치 여유가 모자란 방향에 현재 거리와 모델 기준을 표시한다 ----
   const gapBox = document.getElementById("gapTags");
   let gapInfo = null, guideInfo = null; // guideInfo: 실측 대상 가전의 '잴 곳' (installflow.js)
   const drawTags = () => {
-    gapBox.innerHTML = (gapInfo || []).map((t) => `<span class="gap-tag bad">${esc(t.text)}</span>`).join("")
+    gapBox.innerHTML = (gapInfo || []).map((t) => `<span class="gap-tag ${t.status === "check" ? "review" : "bad"}"><b>${esc(t.headline)}</b> <small>${esc(t.detail)}</small></span>`).join("")
       + (guideInfo || []).map((t) => `<span class="gap-tag measure">${esc(t.text)}</span>`).join("");
   };
   const showGuide = (s) => {
@@ -4842,10 +4880,13 @@ export async function customer(pid) {
   const showGaps = (r) => {
     const g = r?.gaps, size = r?.size_m;
     gapInfo = null;
-    if (g && size) {
+    if (g && size && r.pose) {
       const base = r.base_m || 0, c = r.pose.center_xz;
       const mid = (ln) => [(ln[0][0] + ln[1][0]) / 2, (ln[0][1] + ln[1][1]) / 2];
-      const tags = gapNotes(g).map((n) => ({ text: n.text, xz: n.line ? mid(n.line) : c,
+      const warnings = placementWarnings(r);
+      const onModel = warnings.filter(n => n.line || n.detail);
+      const visible = onModel.length || catalogDraft?.state() ? onModel : warnings.slice(0, 1);
+      const tags = visible.map(n => ({ ...n, xz: n.line ? mid(n.line) : c,
         y: base + (n.key === "top" ? size[1] + 0.1 : n.key === "back" ? size[1] : Math.min(size[1] * 0.55, 1.0)) }));
       if (tags.length) gapInfo = tags;
     }
@@ -4857,8 +4898,8 @@ export async function customer(pid) {
     gapBox.hidden = off;
     if (off) return;
     const r = canvasEl.getBoundingClientRect();
-    const pts = tags.map((t) => { const [x, y] = viewer.toScreen(t.xz, t.y); return { x, y, w: t.text.length * 13 + 24 }; });
-    const ys = spreadTags(pts); // 멀리서 보면 폭·높이 글자가 한자리에 모인다: 겹치면 아래로 비킨다
+    const pts = tags.map((t) => { const [x, y] = viewer.toScreen(t.xz, t.y); return { x, y, w: Math.max((t.headline || t.text).length, t.detail?.length || 0) * 13 + 24 }; });
+    const ys = spreadTags(pts, gapInfo?.length ? 42 : 26); // 멀리서 보면 폭·높이 글자가 한자리에 모인다: 겹치면 아래로 비킨다
     [...gapBox.children].forEach((el, i) => {
       if (!tags[i]) return;
       el.style.transform = `translate(${Math.round(pts[i].x - r.left)}px, ${Math.round(ys[i] - r.top)}px) translate(-50%, -50%)`;
@@ -5105,26 +5146,34 @@ export async function customer(pid) {
     fitBadge.hidden = !x || walking;
     if (x) {
       // 안 들어가거나 현장 점검이 필요하면 이유와 해결 안내까지 한 줄로 보여 준다
-      const review = cabinetBadgeReview(x, shownVerdict(x.verdict, x.reasons));
+      const checked = needCheck?.selection === x.placement_id ? needCheck.result : null;
+      const current = checked ? { ...x, verdict: checked.verdict, reasons: checked.reasons || x.reasons } : x;
+      const warnings = placementWarnings(checked);
+      const review = x.cab ? cabinetBadgeReview(x, shownVerdict(x.verdict, x.reasons))
+        : { verdict: shownVerdict(current.verdict, current.reasons), summary: null };
       const sv = review.verdict;
       const r = sv === "no_fit"
-        ? badReasons(x)[0]
-        : (sv === "conditional" ? (x.reasons || []).find((q) => q.verdict === "conditional" && !SOFT_FIT_NOTES.has(q.code)) : null);
+        ? badReasons(current)[0]
+        : (sv === "conditional" ? (current.reasons || []).find((q) => q.verdict === "conditional" && !SOFT_FIT_NOTES.has(q.code)) : null);
       fitBadge.className = `fit-badge v-${sv}`;
       const doorShut = x.sku === DOOR_SKU && r?.code === "front_blocked"; // 문은 열리는지부터 말해 준다
       const blocksDoor = r?.code === "door_blocked";
       const head = x.sku === DOOR_SKU && !r ? "문이 잘 열려요" : doorShut ? "문이 안 열려요" : blocksDoor ? DOOR_SHUT : BADGE[sv] || BADGE.unknown;
       const why = doorShut ? "앞에 문짝만큼 비워 주세요. R로 돌리면 반대쪽으로 열려요" : blocksDoor ? FIX.door_blocked : r ? `${r.label} · ${FIX[r.code] || "다른 자리로 옮겨 보세요"}` : "";
       // 안 들어가면 까닭을 한 줄 더 (툴팁은 휴대폰에서 안 보인다). 고치는 건 아래 '맞추기'
-      fitBadge.innerHTML = `<b>${esc(head)}</b>${sv === "no_fit" && r && !doorShut && !blocksDoor ? `<span>${esc(r.label)}</span>` : ""}`; fitBadge.title = review.summary || why;
-      const open = sv === "fit" && x.sku !== DOOR_SKU ? clearanceOpen(x.reasons) : null; // 이격 자료 없음: 초록 '가능' 대신 확인 필요
-      if (open) {
+      const precise = warnings.find(w => w.status === "blocked") || warnings[0];
+      const detail = precise?.text || (sv === "no_fit" && r && !doorShut && !blocksDoor ? r.label : "");
+      fitBadge.innerHTML = `<b>${esc(head)}</b>${detail ? `<span>${esc(detail)}</span>` : ""}`;
+      fitBadge.title = review.summary || why;
+      if (warnings.length) fitBadge.title = warnings.map(w => w.text).join("\n");
+      const open = sv === "fit" && x.sku !== DOOR_SKU ? clearanceOpen(current.reasons) : null; // 이격 자료 없음: 초록 '가능' 대신 확인 필요
+      if (open && !precise) {
         fitBadge.className = "fit-badge v-conditional";
         fitBadge.innerHTML = `<b>${esc(CLEARANCE_OPEN.head)}</b>`; fitBadge.title = `${CLEARANCE_OPEN.why} · ${open.label}`;
       }
       // 인덕션은 자리가 맞아도 설치 조건이 남아 있으면 초록으로 말하지 않는다
       const cook = x.verdict !== "no_fit" && project.scene_state.cooktops?.[x.placement_id]?.review;
-      if (cook && cook.verdict !== "candidate") {
+      if (!precise && cook && cook.verdict !== "candidate") {
         fitBadge.className = `fit-badge v-${cook.verdict === "fail" ? "no_fit" : "unknown"}`;
         fitBadge.innerHTML = `<b>놓을 자리는 괜찮아요</b>`; fitBadge.title = `설치 조건은 ${cook.verdict_ko}`;
       }
@@ -5276,9 +5325,13 @@ export async function customer(pid) {
     const approximateReport = doorReports.get(x.placement_id) || null;
     const sweep = inspectSelectedRig(app);
     const report = approximateReport && sweep ? {...approximateReport,rigSweep:sweep} : approximateReport;
+    if (cabInner.id !== x.placement_id) cabInner = { id: x.placement_id };
+    const innerSt = cabInner;
+    showInside(x);
     const scroller = box.closest(".side-body"), keep = scroller && scroller.dataset.cab === x.placement_id ? scroller.scrollTop : 0;
     const open = [...box.querySelectorAll("details")].map((d) => d.open);
-    box.innerHTML = cabPanelHtml({ x, app, product, kind: cabKind(x.cab.kind), finishes: cabInfo.finishes, candidates: cabCandidates(x.cab.kind, x.cab.mode), others, report, pick: cabAlso, page: cabPage, side: cabSide });
+    const backFocus = holdFocus(box);
+    box.innerHTML = cabPanelHtml({ x, app, product, kind: cabKind(x.cab.kind), finishes: cabInfo.finishes, candidates: cabCandidates(x.cab.kind, x.cab.mode), others, report, pick: cabAlso, page: cabPage, side: cabSide, inner: cabInner });
     const pageOf = (k) => box.querySelector(`.cab-page[data-pane="${k}"]`);
     if (app && pageOf("product")) { // 문 열어 보기는 판정 카드 위에 (판정은 맨 밑)
       const v = pageOf("product").querySelector(".cab-fold");
@@ -5286,7 +5339,7 @@ export async function customer(pid) {
       wireDoorRow(box, app.placement_id);
     }
     // 검사 치수: 장 본체와 본체 밖 부재(손잡이·천장 마감판·수전), 장에 든 가전은 그 모델과 견준다 (⑥)
-    pageOf("size")?.insertAdjacentHTML("afterbegin", dimsHtml(dimsBasis(x, null, null), cabExtras(x.cab)));
+    pageOf("size")?.querySelector(".ci-fig")?.insertAdjacentHTML("afterend", dimsHtml(dimsBasis(x, null, null), cabExtras(x.cab)));
     // 장 안 가전의 설치 판정 단계 한 줄과 3D 잴 곳 (장 안쪽 폭·높이·깊이, installflow.js)
     if (app?.measure) for (const k of ["product", "size"]) pageOf(k)?.insertAdjacentHTML("afterbegin", flowStepHtml(app.measure, app.verdict));
     // 설비 경고: 장 안 가전은 그 가전 것, 싱크대 장은 장 것 (근처에 표시한 콘센트·급수·배수가 없을 때)
@@ -5303,7 +5356,7 @@ export async function customer(pid) {
     box.querySelector("[data-ad-open]")?.addEventListener("change", (e) => setView({ open: e.target.checked ? 1 : 0 }));
     wireCabPanel(box, x, {
       close: () => { selPl = null; draw(); renderInspector(); renderPlacements(); },
-      patch: (body) => cabCall(async () => { if ((body.outer_mm || body.inside_mm) && groupOf(x.placement_id)) remember(cabSnap(setMates([x.placement_id]))); else rememberPlacement(x.placement_id); const got = await api(`/api/projects/${pid}/cabinets/${x.placement_id}`, { method: "PATCH", body: JSON.stringify(body) }); if (got?.held) toast(got.held); }),
+      patch: (body) => cabCall(async () => { if (body.outer_mm || body.inside_mm || body.parts) remember(cabSnap(body.parts && !body.outer_mm && !body.inside_mm ? [x.placement_id] : setMates([x.placement_id]))); else rememberPlacement(x.placement_id); const got = await api(`/api/projects/${pid}/cabinets/${x.placement_id}`, { method: "PATCH", body: JSON.stringify(body) }); if (got?.held) toast(got.held); }),
       appliance: (sku, resize) => cabCall(() => { // 되돌리면 제품과 장 크기·자리를 세트 옆 장까지 그때대로
         const back = { kind: "cabApp", id: x.placement_id, sku: app?.sku || null };
         remember(resize ? { kind: "multi", steps: [back, ...cabSnap(setMates([x.placement_id])).steps] } : back);
@@ -5313,7 +5366,10 @@ export async function customer(pid) {
       cabOnly: () => removeCabOnly(x),
       finish: (part, finish) => cabCall(() => post(`/api/projects/${pid}/cabinets/finish`, { ids: [x.placement_id, ...cabAlso], part, finish })),
       also: (ids) => { cabAlso = ids; },
-      page: (k) => { cabPage = k; },
+      page: (k) => { cabPage = k; showInside(plOf(x.placement_id)); },
+      inner: { st: innerSt, toast, view: () => { if (selPl === x.placement_id) showInside(plOf(x.placement_id)); },
+        save: (inner) => cabCall(() => { remember(cabSnap([x.placement_id])); return api(`/api/projects/${pid}/cabinets/${x.placement_id}`, { method: "PATCH", body: JSON.stringify({ parts: { inner } }) }); }),
+        done: () => { if (selPl === x.placement_id) renderInspector(); } },
       side: (v) => { cabSide = v; renderInspector(); },
       attach: async (v, side, opener) => { // 정면도가 있으면 그림에서 자리부터 고른다
         if (elevArm) return elevArm(v, opener);
@@ -5349,6 +5405,7 @@ export async function customer(pid) {
       if (keep) box.querySelectorAll("details").forEach((d, i) => { if (open[i] !== undefined) d.open = open[i]; });
       scroller.scrollTop = keep; scroller.dataset.cab = x.placement_id;
     }
+    backFocus();
   };
   // ---- 대안 추천: 불가·조건부 제품을 고르면 같은 자리에 들어가는 같은 종류 제품을 보여 주고, 고르면 서버가 같은 자리에 바꿔 놓는다 ----
   // 오른쪽 칸은 자주 다시 그려지므로(새로고침·할인 불러오기) 불러온 추천을 기억했다가 다시 그릴 때마다 붙인다.
@@ -5412,6 +5469,7 @@ export async function customer(pid) {
       document.getElementById('chkBox').hidden = true;
       openingDoors.panel(box); renderAct(); return;
     }
+    if (!runEd && (cabPage !== "inner" || !plOf(selPl)?.cab)) showInside(null); // 세트 편집 중에는 wallrun이 정한다
     if (cabPicking && (selPl || selObj || wallMove)) endCabPick(null); // 3D에서 다른 것을 고르면 고르기는 그만
     if (cabPicking) { renderCabPick(box); return; }
     const sel0 = selPl && project.scene_state.placements.find((q) => q.placement_id === selPl);
@@ -5450,7 +5508,7 @@ export async function customer(pid) {
         ${utilityWarnHtml(x.utility_warn)}
         ${altButtonHtml(x)}
         <div class="insp-benefit" id="inspBenefit"></div>
-        ${project.scene_state.cooktops?.[x.placement_id] && x.verdict !== "no_fit" ? "" : fitCardHtml(x)}
+        <div id="placementFitCard" data-placement-id="${esc(x.placement_id)}">${project.scene_state.cooktops?.[x.placement_id] && x.verdict !== "no_fit" && needCheck?.selection !== x.placement_id ? "" : fitCardHtml(x, null, needCheck?.selection === x.placement_id ? needCheck.result : null)}</div>
         ${dimsHtml(dimsBasis(x, p, viewer.drawnBox?.(x.placement_id)))}
         <p class="insp-links"><button class="linklike" id="inspDetail">제품 상세</button>${safeHref(p.source_url) && !p.demo_only ? `<a href="${esc(safeHref(p.source_url))}" target="_blank" rel="noopener">LGE.COM에서 보기 ↗</a>` : ""}</p></div>
         <div class="insp-pane" ${paneAttr("site", itab)}><div id="siteBox"></div></div>
@@ -5509,7 +5567,7 @@ export async function customer(pid) {
         const mine = () => (project.scene_state.object_designs || {})[o.object_id];
         const save = guard(async (designs) => { remember(await saveClosets(designs)); renderInspector(); await refresh(true); });
         wireClosetPanel(box, {
-          tab: (k) => (closetTab = k),
+          tab: (k) => (closetTab = k), busy: () => closetSaving > 0,
           pick: (patch) => save({ [o.object_id]: nextDesign(mine(), patch) }),
           preset: (design) => save({ [o.object_id]: design }),
           all: () => save(Object.fromEntries(all.filter((id) => id !== o.object_id).map((id) => [id, shareable(look)]))),
@@ -5973,7 +6031,7 @@ export async function customer(pid) {
     // 칠할 곳: 집 전체 / 영역(없으면 방) 하나. 같은 종류(침실 1·2·3)는 한 묶음으로. 칩에는 그곳 벽지 색을 작게
     const groups = many ? roomGroups(places, zones || []) : [];
     const chip = (i, cls = "chip") => { const on = i.room_id === paintRoom, tone = painted[i.room_id]?.tone || floored[i.room_id]?.tone; return `<button class="${cls}${on ? " on" : ""}" data-room="${esc(i.room_id)}" role="radio" aria-checked="${on}" title="${esc(i.name)}">${tone ? `<i class="room-dot" style="background:${esc(tone)}"></i>` : ""}${esc(i.short)}</button>`; };
-    const where = many ? `<div class="room-pick" role="radiogroup" aria-label="칠할 곳" title="3D에서 ${zoned ? "영역" : "방"}을 눌러도 골라져요">
+    const where = many ? `<div class="room-pick" role="radiogroup" aria-label="칠할 곳" title="3D나 평면도에서 ${zoned ? "영역" : "방"} 안 아무 곳(벽·가구 포함)을 눌러도 그 ${zoned ? "영역" : "방"} 전체가 골라져요">
         <button class="chip${paintRoom ? "" : " on"}" data-room="" role="radio" aria-checked="${!paintRoom}">집 전체</button>
         ${groups.map((g) => (g.items.length === 1 ? chip(g.items[0]) : `<span class="room-seg" role="group" aria-label="${esc(g.label)}"><span class="room-seg-l">${esc(g.label)}</span>${g.items.map((i) => chip(i, "room-seg-b")).join("")}</span>`)).join("")}
       </div>${paintRoom ? `<p class="room-tip" title="다시 누르거나 Esc로 풀어요">${esc(roomLabel(paintRoom))} 벽과 바닥만 칠해요</p>` : ""}` : "";
@@ -5982,16 +6040,18 @@ export async function customer(pid) {
       <div class="fin-sws" role="radiogroup" aria-label="${title} 색깔">${FIN.filter((f) => f.kind === kind).flatMap((f) => f.tones.map((t) => finChip(f, t))).join("")}</div></section>`).join("");
     wirePaneTabs(box, (k) => (finTab = k));
     box.querySelectorAll("[data-room]").forEach((b) => (b.onclick = () => pickPaintRoom(b.dataset.room || null)));
-    box.querySelectorAll("[data-fin]").forEach((b) => (b.onclick = guard(async () => {
-      const f = finById(b.dataset.fin), rid = paintRoom;
-      await post(`/api/projects/${pid}/finishes`, { finish_id: f.id, tone: b.dataset.tone, ...(rid ? { room_id: rid } : {}) });
-      const name = rid && roomLabel(rid);
-      const what = f.kind === "wall" ? "벽지" : "바닥";
-      toast(name ? `${name} ${what} 색을 바꿨어요` : many ? `집 전체 ${what} 색을 바꿨어요` : `${what} 색을 바꿨어요`);
-      await refresh(true);
-    })));
+    box.querySelectorAll("[data-fin]").forEach((b) => (b.onclick = guard(() => paintFinish(b.dataset.fin, b.dataset.tone, paintRoom))));
     markPaintRoom();
   }
+  // 벽지·바닥 칠하기 (색 칩과 하우니가 같이 쓴다): 되돌리기 한 번에 칠하기 전으로 (서버 asm_history)
+  const paintFinish = async (fid, tone, rid) => {
+    const f = finById(fid);
+    await post(`/api/projects/${pid}/finishes`, { finish_id: f.id, tone, remember: true, ...(rid ? { room_id: rid } : {}) });
+    remember({ kind: "asmUndo" });
+    const name = rid && roomLabel(rid), what = f.kind === "wall" ? "벽지" : "바닥";
+    toast(name ? `${name} ${what} 색을 바꿨어요` : manyPlaces() ? `집 전체 ${what} 색을 바꿨어요` : `${what} 색을 바꿨어요`);
+    await refresh(true);
+  };
   // 칠할 곳 이름: 영역 이름, 영역이 없으면 방 이름 (roomGroups)
   const roomLabel = (rid) => roomGroups(PL().places, zones || []).flatMap((g) => g.items).find((i) => i.room_id === rid)?.name || "";
   const pickPaintRoom = (rid) => {
@@ -6053,8 +6113,49 @@ export async function customer(pid) {
     else botClosed?.();
   };
   botBtn.onclick = () => openBot(!bot.classList.contains("open"));
+  // ---- 하우니가 직접 놓기 (hauniact.js): 지금 집에서 갈리는 것만 묻고, 가상 커서로 목록에서 찾아 3D 자리에 놓는다 ----
+  const shown = (el) => { const r = el?.getBoundingClientRect(); return r && r.width && r.height ? el : null; };
+  const agent = agentFlow({
+    alive: () => studio.isConnected, openBot, name: nameOf,
+    scroll: () => { botLog.scrollTop = botLog.scrollHeight; },
+    spots: (sku, replace) => post(`/api/projects/${pid}/agent-spots`, { sku, replace }),
+    libTab: () => shown(document.querySelector('#libTabs [data-tab="lg"]')),
+    openCatalog: () => { if (libTab !== "lg") setLibTab("lg", { reveal: true }); else openLib(true); },
+    searchBox: () => shown(qEl),
+    search: (t) => { const was = qEl.value; qEl.value = t; renderLib(); return was; },
+    card: (sku) => shown(document.querySelector(`#lib li.prod[data-sku="${CSS.escape(sku)}"]`) || document.querySelector("#lib li.prod")),
+    spotScreen: async (xz) => { viewer.lookAt?.(xz); await new Promise((ok) => setTimeout(ok, 500)); return viewer.toScreen(xz); },
+    placed: (id) => { const x = plOf(id); return x ? viewer.toScreen(x.center_xz) : null; },
+    remove: async (id) => { rememberRemoval(id); await api(`/api/projects/${pid}/placements/${id}`, { method: "DELETE" }); if (selPl === id) selPl = null; await refresh(true); },
+    place: async (sku, s) => {
+      const r = await post(`/api/projects/${pid}/placements`, { sku, center_xz: s.pose.center_xz, yaw_rad: s.pose.yaw_rad, snap: false, ...(s.base_m ? { base_m: s.base_m } : {}) });
+      remember(withSlot({ kind: "remove", id: r.placement.placement_id }, r));
+      selPl = r.placement.placement_id; selObj = null; await refresh(true); renderInspector();
+      return r.placement;
+    },
+    // 뺀 것·놓은 것을 되돌리기 한 번에 (놓은 것부터 빼고 원래 것을 다시 놓게 거꾸로)
+    // 벽지 칠하기 (포인터로 고른 벽·영역): 벽지·바닥 탭 → 칠할 곳 → 벽지/바닥 → 색
+    finishTab: () => shown(document.querySelector('#libTabs [data-tab="finish"]')),
+    openFinish: () => { if (libTab !== "finish") setLibTab("finish", { reveal: true }); else openLib(true); },
+    placeChip: (rid) => shown(document.querySelector(`#decorLib [data-room="${CSS.escape(rid)}"]`)),
+    pickPlace: (rid) => { if (paintRoom !== rid && PL().places.some((r) => r.room_id === rid)) pickPaintRoom(rid); },
+    kindTab: (kind) => shown(document.querySelector(`#decorLib [data-pane-tab="${kind}"]`)),
+    showKind: (kind) => { if (finTab !== kind) document.querySelector(`#decorLib [data-pane-tab="${kind}"]`)?.click(); },
+    swatch: (fid, hex) => shown(document.querySelector(`#decorLib [data-fin="${CSS.escape(fid)}"][data-tone="${CSS.escape(hex)}"]`)),
+    paint: (fid, hex, rid) => paintFinish(fid, hex, rid),
+    batch: async (fn) => { const steps = []; captureSteps = steps; try { await fn(); } finally { captureSteps = null; if (steps.length) remember({ kind: "multi", steps: steps.reverse() }); } },
+  });
   // 하우니와 설계하기 중에는 대화창 X·Esc도 모드 전체를 닫는다 (대화창만 닫으면 오른쪽 칸이 빈 채로 남는다)
-  const closeBot = () => { if (studio.classList.contains("hd-on") && runEd?.requestClose) { runEd.requestClose(); return; } openBot(false); botBtn.focus(); };
+  const closeBot = () => {
+    if (runEd?.cabinetPhotoState?.()) {
+      if (runEd.writing()) return;
+      runEd.cancelCabinetPhoto();
+    } else if (studio.classList.contains('hd-on') && runEd?.requestClose) {
+      runEd.requestClose();
+      return;
+    }
+    openBot(false); botBtn.focus();
+  };
   document.getElementById("botClose").onclick = closeBot;
   bot.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.stopPropagation(); closeBot(); } });
   // 하우니가 해 주는 것을 바로 누를 수 있게: 주방·거실 꾸미기 · 주방 만들기 · 내게 맞는 가전 · 더하면 좋은 것
@@ -6220,22 +6321,24 @@ export async function customer(pid) {
     ...(homeInfo?.owned || []).map((o) => ["owned", o.id]),
   ]).get(`${kind}:${id}`);
   const aimTarget = (hit, point) => {
-    if (hit?.type === "placement" || hit?.type === "object" || hit?.type === "light" || hit?.type === "curtain") return [hit.type, hit.id];
+    if (hit?.type === "placement" || hit?.type === "object" || hit?.type === "light" || hit?.type === "curtain" || hit?.type === "opening") return [hit.type, hit.id];
     if (hit?.type === "wall") return hit.opening ? ["opening", hit.opening] : ["wall", hit.id];
     const z = point && (zones || []).filter((q) => inPoly(point, q.polygon_m)).sort((a, b) => Math.abs(polyArea(a.polygon_m)) - Math.abs(polyArea(b.polygon_m)))[0];
     return z ? ["zone", z.zone_id] : null;
   };
+  const aimLabel = (kind, id) => kind === "zone" ? zoneName((zones || []).find((z) => z.zone_id === id) || {}) || "영역"
+    : kind === "placement" ? nameOf(plOf(id)?.sku) || "놓은 것" : ({ wall: "벽", opening: "문·창", object: "가구", group: "세트", light: "조명", curtain: "커튼", owned: "가진 가전" })[kind] || "";
   const polyArea = (poly) => poly.reduce((a, [x, y], i) => { const [u, v] = poly[(i + 1) % poly.length]; return a + x * v - u * y; }, 0) / 2;
   const aimEsc = (e) => { if (e.key === "Escape") { e.stopPropagation(); e.preventDefault(); stopAim(); } };
   const stopAim = () => {
-    aimPick = null; aimBtn.setAttribute("aria-pressed", "false"); studio.classList.remove("aiming");
+    aimPick = null; aimBtn.setAttribute("aria-pressed", "false"); studio.classList.remove("aiming"); viewer.setAimWalls(false);
     document.removeEventListener("keydown", aimEsc, true); setHint(); syncZones(); botIn.focus();
   };
   aimBtn.onclick = () => {
     if (aimPick) { stopAim(); return; }
-    aimBtn.setAttribute("aria-pressed", "true"); studio.classList.add("aiming");
+    aimBtn.setAttribute("aria-pressed", "true"); studio.classList.add("aiming"); viewer.setAimWalls(true);
     document.addEventListener("keydown", aimEsc, true);
-    setHint("하우니에게 알려 줄 대상을 3D에서 누르세요 · 붙인 장은 세트로, Ctrl+클릭은 하나만 · Esc 취소");
+    setHint("하우니에게 알려 줄 대상을 누르세요 · 벽도 골라져요 · 붙인 장은 세트로, Ctrl+클릭은 하나만 · Esc 취소");
     aimPick = (hit, point, e) => {
       // 붙이기로 묶인 장은 세트 전체. 그냥 누르기와 같이 Ctrl(⌘)을 누르면 그 장 하나만
       const set = hit?.type === "placement" && !(e?.ctrlKey || e?.metaKey) ? aimSet(hit.id, project.scene_state) : null;
@@ -6245,9 +6348,17 @@ export async function customer(pid) {
       const pre = botIn.value.slice(0, at), tag = `${pre && !/\s$/.test(pre) ? " " : ""}#${h} `;
       botIn.setRangeText(tag, at, end, "end");
       stopAim();
+      toast(`#${h} ${aimLabel(...t)} 골랐어요`); // 보내기 전에 무엇이 골라졌는지 (벽을 눌렀는데 옆 영역이 잡히면 바로 보이게)
       if (set && !runEd && !kitReal) { multi = new Set(set.ids); selPl = hit.id; selObj = null; draw(); renderInspector(); renderPlacements(); } // 3D에서도 세트가 골라진 게 보이게
     };
     syncZones(); // 빈 바닥을 누르면 그 영역이 대상이라 영역을 보여 준다
+  };
+  // 포인터로 고른 벽에 맞춤장 설계 열기. 열린 설계 창에 저장 안 한 변경이 있으면 버리지 않고 그 창의 '저장하지 않은 변경' 물음을 띄운다
+  const aimRun = (wid, wait) => {
+    if (runEd?.picking?.() && !runEd.hauni?.()) { runEd.pickWall(wid); return; }
+    if (runEd?.dirty?.()) { runEd.requestClose(); wait.innerHTML = "<p>설계 창에 저장하지 않은 변경이 있어요. 저장하거나 닫은 뒤 다시 말해 주세요.</p>"; return; }
+    if (studio.dataset.view !== "3d") setView("3d");
+    void openRun({ wall_id: wid });
   };
   botForm.onsubmit = (e) => {
     e.preventDefault();
@@ -6267,11 +6378,12 @@ export async function customer(pid) {
     if (summary?.area_first) {
       const label = document.querySelector('[data-photo-target]');
       if (label) label.textContent = summary.zone_id ? `적용할 공간 · ${zoneName({name:summary.zone_name,purpose:summary.zone_purpose})}` : '적용할 영역을 골라 주세요';
-      if (summary.zone_id && waitingPhoto?.editor === runEd && !botForm.dataset.busy) {
+      if (summary.zone_id && summary.zone_id !== waitingPhoto?.notZone && waitingPhoto?.editor === runEd && !botForm.dataset.busy) {
         const pending = waitingPhoto;
         waitingPhoto = null;
         queueMicrotask(() => {
-          if (pending.editor === runEd && pending.epoch === photoEpoch && runEd.designSummary()?.zone_id)
+          const zid = runEd?.designSummary()?.zone_id;
+          if (pending.editor === runEd && pending.epoch === photoEpoch && zid && zid !== pending.notZone)
             void ask(pending.prompt, pending.image, pending.extra, pending.reply);
         });
       }
@@ -6281,6 +6393,23 @@ export async function customer(pid) {
     const designWelcome=document.getElementById('botDesignWelcome');if(designWelcome)designWelcome.hidden=!summary||continued;
     const quick=document.getElementById('botEx');if(quick)quick.hidden=!!summary?.area_first;
     const panel = document.getElementById('hdRegionPrompt');
+    const cabinetPhoto = runEd?.cabinetPhotoState?.();
+    if (cabinetPhoto) {
+      const editor = runEd;
+      studio.classList.add('hd-photo-only');
+      panel.classList.add('hd-photo-actions');
+      panel.hidden = false;
+      panel.innerHTML = cabinetPhotoControlsHtml(cabinetPhoto);
+      const apply = panel.querySelector('[data-photo-finish-apply]');
+      if (apply) apply.onclick = () => editor.applyCabinetPhoto();
+      panel.querySelector('[data-photo-finish-cancel]').onclick = () => editor.cancelCabinetPhoto();
+      botIn.placeholder = '원하는 마감을 말해 주세요';
+      return;
+    }
+    if (panel.classList?.contains('hd-photo-actions')) {
+      studio.classList.remove('hd-photo-only');
+      panel.classList.remove('hd-photo-actions');
+    }
     // 영역을 고르기 전에는 설계 패널에서 먼저 공간을 고른다.
     const photoContext = document.getElementById('botForm')?.dataset?.hdPhoto;
     const photoActive = summary?.area_first && !!summary.zone_id && (
@@ -6288,10 +6417,10 @@ export async function customer(pid) {
     );
     const appliancePrep = document.querySelector('#runEd [data-hd-appliance-prep]');
     if (appliancePrep) appliancePrep.hidden = !!photoActive;
-    panel.hidden = !summary || photoActive || (summary.area_first && !summary.zone_id);
+    panel.hidden = !summary || !!photoActive || !!(summary.area_first && (!summary.zone_id || runEd?.pickingDesignZone?.()));
     if (panel.hidden) {
       panel.replaceChildren();
-      if (summary?.area_first && !photoActive) botIn.placeholder = '예) 주방은 밝게, 냉장고는 지금 자리에';
+      if (summary?.area_first && !photoActive) botIn.placeholder = '3D 화면에서 꾸밀 영역을 골라 주세요';
       return;
     }
     const followLatest = root.scrollHeight - root.clientHeight - root.scrollTop <= 12;
@@ -6311,10 +6440,15 @@ export async function customer(pid) {
       return;
     }
     const selected=!!summary.zone_id||summary.scope==='wall',question=summary.scope==='wall'?'벽 한 면 설계를 이어서 볼까요?':summary.asked==='finish_profiles'?areaChatQuestion(summary):result==='ready'?'첫 배치안을 만들었어요. 미리보기에서 확인해 보세요.':result==='review'?'배치 조건을 확인해 주세요.':areaChatQuestion(summary),selection=!summary.no_appliances&&['recommend','manual'].includes(summary.appliance_mode);
-    const zs=summary.zones||[],counts=new Map(),options=result&&summary.asked!=='finish_profiles'?[{label:'미리보기 보기',action:'show-plan'}]:areaChatChoices(summary);
+    const options=result&&summary.asked!=='finish_profiles'?[{label:'미리보기 보기',action:'show-plan'}]:areaChatChoices(summary);
     const survey = summary.guided_kitchen && summary.appliance_mode && !summary.needs_wall && !result && summary.asked !== 'finish_profiles' ? surveyStep(summary) : null;
+    if (survey === 'budget' && panel.previousElementSibling?.dataset?.photoDesignResult) {
+      panel.hidden = true;
+      panel.replaceChildren();
+      return;
+    }
     // 추천으로 넘어가는 버튼은 답변 말풍선에 있다. 답을 마친 설문 박스는 닫는다.
-    if (summary.guided_kitchen && summary.guide_survey && !summary.needs_wall && !survey && !result && summary.asked === 'appliance_selection') {
+    if (summary.guided_kitchen && summary.guide_survey && !summary.needs_wall && (!survey || survey === 'budget') && !result && summary.asked === 'appliance_selection') {
       panel.hidden = true;
       panel.replaceChildren();
       botIn.placeholder = '예) 더 저렴한 모델도 보여줘';
@@ -6332,7 +6466,7 @@ export async function customer(pid) {
          </form>`
       : '';
     const answer = choices + peopleControl;
-    panel.innerHTML=`${continued?`<p class="hint-sm" data-hd-resume-summary>${esc(needsSummary(summary.needs))}${summary.skus?.length?` · 담은 가전 ${summary.skus.length}대 (${esc([...new Set(summary.skus)].join(' · '))})`:''}</p>`:''}<b>${selected&&!selection?`${esc(zoneName({name:summary.zone_name,purpose:summary.zone_purpose}))} · `:''}${esc(question)}</b>${selected?`${summary.zone_purpose==='kitchen'&&summary.skus?.length?`<p class="hint-sm" data-hd-chat-picked>${[...new Set(summary.skus)].map(s=>`${esc(nameOf(s))} ${summary.skus.filter(x=>x===s).length}대`).join(' · ')}</p>`:'<p class="hint-sm">왼쪽 내 설계와 같은 영역을 편집해요.</p>'}${answer}`:`<div class="chips">${zs.map(z=>{const key=zoneName(z),n=(counts.get(key)||0)+1;counts.set(key,n);return `<button type="button" class="chip" data-chat-zone="${esc(z.zone_id)}">${esc(key)}${zs.filter(x=>zoneName(x)===key).length>1?` ${n}`:''}</button>`;}).join('')||'<button type="button" class="chip" data-chat-mark-area>영역 표시하기</button>'}</div>`}`;
+    panel.innerHTML=`${continued?`<p class="hint-sm" data-hd-resume-summary>${esc(needsSummary(summary.needs))}${summary.skus?.length?` · 담은 가전 ${summary.skus.length}대 (${esc([...new Set(summary.skus)].join(' · '))})`:''}</p>`:''}<b>${selected&&!selection?`${esc(zoneName({name:summary.zone_name,purpose:summary.zone_purpose}))} · `:''}${esc(question)}</b>${selected?`${summary.zone_purpose==='kitchen'&&summary.skus?.length?`<p class="hint-sm" data-hd-chat-picked>${[...new Set(summary.skus)].map(s=>`${esc(nameOf(s))} ${summary.skus.filter(x=>x===s).length}대`).join(' · ')}</p>`:'<p class="hint-sm">왼쪽 내 설계와 같은 영역을 편집해요.</p>'}${answer}`:''}`;
     if (showPeopleInput) {
       const form = panel.querySelector('[data-chat-people]');
       const count = form.querySelector('input');
@@ -6346,9 +6480,7 @@ export async function customer(pid) {
       };
     }
     if (followLatest) root.scrollTop = root.scrollHeight;
-    panel.querySelectorAll('[data-chat-zone]').forEach(b=>b.onclick=()=>runEd?.selectZone?.(b.dataset.chatZone));
     panel.querySelectorAll('[data-chat-intent]').forEach(b=>b.onclick=()=>{const option=options[+b.dataset.chatIntent],mode=applianceChoiceMode(option);if(mode)showHauniAppliances(mode);else if(option.action==='prepare')runEd?.prepareAppliances(option.mode);else if(option.action==='complete-appliances')runEd?.completeAppliances();else if(option.action==='base-wall')runEd?.startBaseWallPick();else if(option.action==='show-plan')runEd?.showDesignPlan();else if(option.action==='finish-profiles')showHauniDesignFinishes();else if(option.action==='finishes'){showHauniDesignFinishes();const detail=document.querySelector('[data-panel-section="area-finishes"]');if(detail&&!detail.closest('[data-panel-section="design-style"]')){revealPane(detail);detail.open=true;detail.scrollIntoView({block:'nearest'});}}else if(option.action==='browse')runEd?.browseCatalog?.(option.tab);else if(option.say)ask(option.say);});
-    panel.querySelector('[data-chat-mark-area]')?.addEventListener('click',()=>{runEd?.cancel();document.getElementById('pinBtn')?.click();});
     botIn.placeholder=!selected?'예) 주방을 꾸며 줘':survey==='products'?'예) 냉장고 1대와 인덕션을 새로 살래요':summary.zone_purpose==='kitchen'?'예) 기존 가전 유지하고 가구와 마감만 바꿔 줘':summary.zone_purpose==='living'?'예) 소파는 유지하고 TV장을 추가하고 싶어':'예) 침대는 유지하고 책상을 고르고 싶어';
   }
   const ask = async (prompt, image = null, extra = {}, reply = null) => {
@@ -6361,6 +6493,7 @@ export async function customer(pid) {
     // 하우니와 설계하기 중이면 지금 초안을 같이 보낸다. 답이 늦게 오면 그 사이 왼쪽에서 바꾼 것은 덮지 않는다 (sentRev)
     const ed = runEd?.hauni?.() ? runEd : null, sentRev = ed ? ed.draftRev() : 0,sentRegion=ed?.regionToken?.();
     const draft = ed?.designSummary?.(), areaPhoto = !!(image && draft?.area_first);
+    const requestPhotoEpoch = photoEpoch;
     const sentPhoto = areaPhoto ? {
       epoch: photoEpoch, context: ed.photoContext(),
       original: ed.photoPreviewSource && image === botPhoto ? botPhotoOriginal : null,
@@ -6377,7 +6510,7 @@ export async function customer(pid) {
     const offerPhotoRetry = message => {
       wait.innerHTML = `<p>${esc(message)}</p><button type="button" class="ghost small" data-hd-retry>다시 시도</button>`;
       wait.querySelector('[data-hd-retry]').onclick = () => {
-        if (photoCurrent()) void ask(prompt, image, extra, wait);
+        if (areaPhoto ? photoCurrent() : requestPhotoEpoch === photoEpoch) void ask(prompt, image, extra, wait);
         else toast('현재 초안에서 사진 요청을 다시 보내 주세요');
       };
     };
@@ -6385,20 +6518,52 @@ export async function customer(pid) {
       if(ed?.writing?.()){wait.innerHTML='<p>설계를 적용하고 있어요. 완료된 뒤 다음 요청을 말해 주세요.</p>';return;}
       if (areaPhoto && !draft.zone_id) {
         waitingPhoto = {editor:ed, prompt, image, extra, epoch:photoEpoch, reply:wait};
-        const choices = (draft.zones || []).map(z => {
-          const region = (zones || []).find(candidate => candidate.zone_id === z.zone_id);
-          const label = region ? designZoneLabel(region, zones) : zoneName(z);
-          return `<button type="button" class="chip" data-photo-zone="${esc(z.zone_id)}">${esc(label)}</button>`;
-        }).join('');
-        wait.innerHTML = `<p>사진을 적용할 영역을 골라 주세요.</p><div class="chips">${choices || '<button type="button" class="chip" data-photo-mark>영역 표시하기</button>'}</div>`;
-        wait.querySelectorAll('[data-photo-zone]').forEach(b=>b.onclick=()=>{if(waitingPhoto?.reply===wait) ed.selectZone(b.dataset.photoZone);});
-        wait.querySelector('[data-photo-mark]')?.addEventListener('click',()=>document.getElementById('pinBtn')?.click());
+        wait.innerHTML = '<p>3D 화면에서 사진을 적용할 영역을 눌러 주세요.</p>';
+        ed.showAreaSelection?.();
         return;
       }
       const d = await post(`/api/projects/${pid}/assist`, { prompt, ...(image ? { image } : {}), kitchen_active: kit.active(), ...(draft && (!image || areaPhoto) ? { design: draft } : {}), ...extra });
       if(ed?.writing?.()){wait.innerHTML='<p>현재 설계를 저장 중이어서 대기 중이던 답은 반영하지 않았어요.</p>';return;}
       if(ed&&(runEd!==ed||ed.regionToken?.()!==sentRegion)){wait.innerHTML='<p>설계 영역이 바뀌어 이전 영역의 답은 반영하지 않았어요.</p>';return;}
-      if (areaPhoto) {
+      if (image && !areaPhoto && d.type === 'photo_retry') { offerPhotoRetry(d.message); return; }
+      if (image && !areaPhoto && d.type === 'photo_pick_area') {
+        wait.innerHTML = `<p>${esc(d.message)}</p>${photoPinsHtml(image, d.photo_pins)}<button type="button" class="ghost small" data-pick-photo-area>공간 고르기</button>`;
+        wait.querySelector('[data-pick-photo-area]').onclick = async () => {
+          if (await openHauniDesign()) { setPhoto(image); runEd?.showAreaSelection?.(); }
+        };
+        return;
+      }
+      if (image && !areaPhoto && d.type === 'design_photo' && d.status === 'ready') {
+        if (requestPhotoEpoch !== photoEpoch || !(await openHauniDesign()) ||
+            requestPhotoEpoch !== photoEpoch || !runEd?.previewPhotoInZone?.(d)) {
+          offerPhotoRetry('사진을 입힐 영역을 확인한 뒤 다시 시도해 주세요.');
+          return;
+        }
+        wait.innerHTML = d.area_action === 'cabinet_finishes'
+          ? photoPinsHtml(image, d.reference?.photoPins, { compact: true }) || '<p>사진 마감</p>'
+          : `<p><strong>적용할 공간 · ${esc(zoneName({name:d.zone_name}))}</strong></p><p>${esc(d.message)}</p>${photoPinsHtml(image, d.reference?.photoPins)}`;
+        return;
+      }
+      if (d.type === 'furniture_style') { // 상세 가구 고르기·바꾸기 (js/furniturestyle.js, core/service_furniture_style.py)
+        if (d.status === 'needs_zone') { // 영역을 고르면 같은 말(사진 포함)로 이어서 묻는다. 사진과 다른 방(d.zone_id)을 다시 고르면 기다린다
+          const target = ed || ((await openHauniDesign()) ? runEd : null);
+          if (!target) { wait.innerHTML = `<p>설계 창을 열지 못했어요. '하우니와 설계하기'를 연 뒤 다시 말해 주세요.</p>`; return; }
+          waitingPhoto = { editor: target, prompt, image, extra, epoch: photoEpoch, reply: wait, notZone: d.zone_id || null };
+          wait.innerHTML = `<p>${esc(d.message)}</p>`;
+          target.showAreaSelection?.();
+          return;
+        }
+        wait.innerHTML = furnitureCardsHtml(d);
+        const same = () => !!ed && runEd === ed && ed.regionToken?.() === sentRegion && !ed.writing?.();
+        bindFurnitureCards(wait, d, {
+          pid, post, current: same,
+          say: (text) => { wait.querySelector('.chips')?.remove(); void ask(text, image, extra, wait); },
+          show: (ss) => { if (!same() || !realState) return false; reviewFurnitureHidden = []; setRunScene(ss); draw(); if (studio.dataset.view !== '3d') setView('3d'); return true; },
+          restore: () => { if (realState && runEd === ed) { setRunScene(realState); draw(); } },
+          applied: (resp) => { realState = resp.scene_state; setRunScene(realState); if (Number.isInteger(resp.version)) project.version = resp.version; draw(); remember({ kind: 'asmUndo' }); document.dispatchEvent(new Event('lgb:changed')); },
+        });
+        if (areaPhoto && d.status !== 'needs_scope') setPhoto(null);
+      } else if (areaPhoto) {
         if (!photoCurrent()) { wait.innerHTML = '<p>사진을 읽는 동안 초안이 바뀌었어요. 현재 선택으로 사진 요청을 다시 보내 주세요.</p>'; return; }
         if (d.type === 'design_photo' && d.status === 'needs_confirmation' && d.zone_id === draft.zone_id
             && d.clarification_token && Array.isArray(d.choices) && d.choices.length
@@ -6433,9 +6598,15 @@ export async function customer(pid) {
         if (previewSource && sentPhoto.original) {
           renderPhotoReferences.set(previewSource, { editor: ed, original: sentPhoto.original });
         }
+        if (d.area_action === 'cabinet_finishes') {
+          wait.innerHTML = photoPinsHtml(image, d.reference?.photoPins, { compact: true }) || '<p>사진 마감</p>';
+          setPhoto(null);
+          return;
+        }
         const message = d.mode === 'layout' && preview === 'finishes' && !d.object_changes?.remove_labels?.length ? '현재 가전 위치를 유지한 채 사진 마감을 미리 보여 드려요. 배치까지 보려면 가전을 담거나 기존 가전의 이동을 허용해 주세요.' : d.message;
         const canRenderPhoto = previewSource && sentPhoto.original;
-        wait.innerHTML = `<p><strong>적용할 공간 · ${esc(d.zone_name)}</strong></p><p>${esc(message)}</p><div class="chips"><button type="button" class="ghost small" data-hd-photo-preview>미리보기 보기</button>${canRenderPhoto ? '<button type="button" class="ghost small" data-hd-photo-render>실사 미리보기</button>' : ''}</div>`;
+        const pins = d.reference?.photoPins?.length ? photoPinsHtml(image, d.reference.photoPins) : "";
+        wait.innerHTML = `<p><strong>적용할 공간 · ${esc(d.zone_name)}</strong></p><p>${esc(message)}</p>${pins}<div class="chips"><button type="button" class="ghost small" data-hd-photo-preview>미리보기 보기</button>${canRenderPhoto ? '<button type="button" class="ghost small" data-hd-photo-render>실사 미리보기</button>' : ''}</div>`;
         wait.querySelector('[data-hd-photo-preview]').onclick = () => {
           if (runEd === ed && ed.regionToken() === sentRegion) setHauniView('mine');
           else toast('현재 영역에서 사진 요청을 다시 보내 주세요');
@@ -6453,6 +6624,12 @@ export async function customer(pid) {
         let target = ed && runEd === ed ? ed : null, rev = sentRev;
         if (d.type === "design_mode" && !target && (await openHauniDesign())) { target = runEd; rev = runEd.draftRev(); }
         if (!target) { wait.innerHTML = `<p>설계 창이 닫혀 있어 반영하지 않았어요. '하우니와 설계하기'를 다시 열어 주세요.</p>`; return; }
+        const targetArea=target.designSummary?.();
+        if(targetArea?.zone_picker_3d&&!d.patch?.reset&&Object.hasOwn(d.patch||{},'zone_id')&&d.patch.zone_id!==targetArea.zone_id){
+          target.showAreaSelection?.();
+          wait.innerHTML = '<p>3D 화면에서 바꿀 영역을 눌러 주세요.</p>';
+          return;
+        }
         if (d.home) homeInfo = d.home; // 대화에서 읽은 가구원 수는 서버가 집 정보에 저장했다. 왼쪽 추천 기준도 같은 값으로
         const r = (target.applyResponse?target.applyResponse(d, rev,ed?sentRegion:undefined):target.applyPatch(d.patch||{}, rev,ed?sentRegion:undefined)) || { kept: [], actions: [] };
         if (r.ready && r.actions.includes('preview') && target.checksKitchenAppliances?.()) {
@@ -6460,6 +6637,7 @@ export async function customer(pid) {
           return;
         }
         target.asked(d.ask?.key);
+        if(d.ask?.key==='zone'&&targetArea?.zone_picker_3d)target.showAreaSelection?.();
         const responseRegion=target.regionToken?.();
         const KEPT = { scope: "공간", skus: "가전", construction: "공사 범위", priority: "배치 우선순위", finish: "색·마감", budget_krw: "예산", needs: "품목 조건", reset: "처음부터 다시" };
         const kept = [...new Set(r.kept)].map((k) => KEPT[k]).filter(Boolean);
@@ -6479,11 +6657,14 @@ export async function customer(pid) {
         wait.querySelector("[data-cancel-clear]").onclick = () => {
           wait.innerHTML = "<p>전체 치우기를 취소했어요.</p>";
         };
+      } else if (d.type === "agent") { // '냉장고 넣어 줘': 묻는 동안에도 다른 말은 받게 기다리지 않는다
+        void agent.start(wait, d);
       } else if (d.type === "message") {
         wait.innerHTML = `<p>${esc(d.message)}</p>`;
       } else if (d.type === "target_edit") { // '#번호'로 집은 대상만 고쳤다 (core/service_target.py)
         wait.innerHTML = `<p>${esc(d.message)}</p>`;
         if (d.changed) { if (d.undo) remember({ kind: "asmUndo" }); await refresh(true); }
+        if (d.open_run) aimRun(d.open_run.wall_id, wait); // '#벽 맞춤장 설계해 줘': 그 벽의 맞춤가구 편집기 (제품 상세 '맞춤장 만들기'와 같은 길)
       } else if (d.type === "kitchen") {
         // 주방 만들기 중 모델·품목 이야기: 카드로 고른 것과 같은 상태로 (서버가 말 → 고른 상태로만 바꿨다)
         wait.remove();
@@ -6493,6 +6674,11 @@ export async function customer(pid) {
         wait.querySelectorAll("[data-choice]").forEach((b) => (b.onclick = () => { wait.querySelector(".chips")?.remove(); ask(d.choices[+b.dataset.choice].say); }));
       } else if (d.type === "design") {
         design.show(wait, d);
+        if (image && d.photo_pins?.length) wait.insertAdjacentHTML("afterbegin", photoPinsHtml(image, d.photo_pins));
+        if (image && d.design?.plans?.length) {
+          wait.dataset.photoDesignResult = '1';
+          syncHauniPrompt();
+        }
       } else if (d.type === "edit") {
         design.edit(wait, d);
       } else if (d.type === "combos") {
@@ -6568,7 +6754,7 @@ export async function customer(pid) {
     renderPlanBuiltinReviews();
     const renderScene = reviewRenderState(project.scene_state, reviewFurnitureHidden);
     const draftRoom = realState && realState !== project.scene_state
-      ? reviewObjectScene(room, renderScene.object_poses, realState.object_poses) : { room, offsets: {} };
+      ? previewObjectPoses(room, renderScene.object_poses, realState.object_poses) : { room, offsets: {} };
     pv = planView(svg, draftRoom.room, { selectedWall: wallMove?.id || undefined, zones: planZones(), placements: renderScene.placements, hidden: renderScene.hidden_objects, hiddenOpenings: renderScene.hidden_openings,
       selectedPl: selPl, selectedMany: multi.size >= 2 ? [...multi] : [], selectedObj: selObj, overlay: overlay + diningHintSvg(project.scene_state.kitchen_assembly?.dining_reservation), viewDeg: viewTurnDeg(project, room), edgePx: dims?.available ? DIM_EDGE_PX : undefined, northDeg: simOn("daylight") ? project.site?.north_deg ?? 0 : null, hoodCandidates: hoodCands(), pins: homeInfo?.pins });
     svg.classList.toggle("wall-pick", !!(wallMove || wallPicking)); // 벽 고르기: 문짝·여는 호를 눌러도 그 문의 벽 (style.css)
@@ -6647,28 +6833,51 @@ export async function customer(pid) {
     viewer.setDoorWarn(warn);
   };
   // 고른 제품이 차지하는 공간(본체 + 문 여는 공간)을 3D 바닥에 표시. 판정과 같은 계산(pose-check)을 그대로 쓴다
-  let needKey = "";
+  let needKey = "", needCheck = null, needRevision = 0;
   const syncNeed = async () => {
-    const x = project.scene_state.placements.find((q) => q.placement_id === selPl);
-    const key = x ? `${version}|${x.placement_id}|${x.sku}|${x.center_xz}|${x.yaw_rad}|${x.base_m || 0}|${x.size_m}|${project.scene_state.placements.length}` : "";
+    const placements = project.scene_state.placements;
+    const selected = placements.find(q => q.placement_id === selPl);
+    const x = selected?.cab ? placements.find(q => q.in_cab === selPl) || selected : selected;
+    const interacting = () => armed || drag || drag3d || viewer.held() || catalogDraft?.state();
+    if (interacting()) return;
+    const key = x ? JSON.stringify([version, selPl, x.placement_id, x.sku, x.center_xz, x.yaw_rad,
+      x.base_m, x.size_m, x.in_cab, x.installation_surface, placements.length]) : "";
     if (key === needKey) return;
+    const revision = ++needRevision;
     needKey = key;
-    document.getElementById("needTag").hidden = true;
-    if (!x) {
-      viewer.setNeed(null); guideInfo = null;
-      if (!armed && !catalogDraft?.state()) showGaps(null);
-      return;
+    needCheck = null;
+    const oldCard = document.getElementById("placementFitCard");
+    if (x && oldCard?.dataset?.placementId === selPl) {
+      const cook = project.scene_state.cooktops?.[x.placement_id];
+      oldCard.innerHTML = cook && x.verdict !== "no_fit" ? "" : fitCardHtml(x);
     }
+    document.getElementById("needTag").hidden = true;
+    viewer.setNeed(null);
     showGaps(null);
+    if (!x) { guideInfo = null; return; }
+
+    const selection = selPl;
     try {
-      const r = await post(`/api/projects/${pid}/pose-check`, { sku: x.sku, center_xz: x.center_xz, yaw_rad: x.yaw_rad, snap: false, placement_id: x.placement_id, size_m: x.size_m });
-      if (needKey !== key || selPl !== x.placement_id || armed || drag || drag3d || viewer.held() || catalogDraft?.state()) return;
+      const r = await post(`/api/projects/${pid}/pose-check`, { sku: x.sku, center_xz: x.center_xz,
+        yaw_rad: x.yaw_rad, base_m: x.base_m || 0, snap: false, placement_id: x.placement_id, size_m: x.size_m,
+        ...(x.in_cab ? { cabinet_id: x.in_cab, strict: true } : {}),
+        ...(x.installation_surface ? { installation_surface: x.installation_surface, strict: true } : {}) });
+      if (!studio.isConnected || revision !== needRevision || needKey !== key || selPl !== selection) return;
+      if (interacting()) { needKey = ""; return; }
       showGaps(r);
-      // 가구·소품은 문 열 공간이 없으니 필요 공간 점선은 없다 (본체와 같아서 겹쳐 보이기만 한다)
-      if (x.kind === "decor") { viewer.setNeed(null); return; }
-      viewer.setNeed(r.required, r.base_m || 0);
-      document.getElementById("needTag").hidden = true; // 점선 범례 글은 띄우지 않는다 (화면을 가볍게)
-    } catch { if (needKey === key) viewer.setNeed(null); }
+      if (x.kind !== "decor") viewer.setNeed(r.required, r.base_m || 0);
+      if (x.kind !== "decor" && !x.cab) {
+        needCheck = { selection, result: r };
+        renderAct();
+        const card = document.getElementById("placementFitCard");
+        if (card?.dataset?.placementId === selection) {
+          const cook = project.scene_state.cooktops?.[x.placement_id];
+          card.innerHTML = cook && x.verdict !== "no_fit" && !placementWarnings(r).length ? "" : fitCardHtml(x, null, r);
+        }
+      }
+    } catch {
+      if (revision === needRevision && needKey === key) { needKey = ""; viewer.setNeed(null); }
+    }
   };
   const overlays = { wifi: "", flow: "" }, planOnly = { wifi: "", flow: "" };
   // plan: 평면도에만 그릴 것 (3D 바닥에는 따로 그리는 와이파이 히트맵)
@@ -7206,6 +7415,8 @@ export async function customer(pid) {
     if (!studio.isConnected) return; // 화면을 떠난 뒤 늦게 온 응답은 그리지 않는다
     version = v;
     [project, room, zones, ROOMS, homeInfo, dims] = got;
+    // 하우니 가구 제안을 적용한 뒤 새로 고쳤고 그 사이 저장된 것이 없으면 되돌리기 한 번을 그대로 내준다 (서버 asm_undo_at = 그때 저장 번호)
+    if (!undoStack.length && project.scene_state?.asm_history?.past?.length && project.scene_state.asm_undo_at === project.version) { undoStack.push({ kind: "asmUndo" }); syncUndo(); }
     closets = got[6]?.closets || closets;
     viewer.setClosets(closets);
     setOutline(room.outline); // 벽 옮기기는 집의 처음 바깥 테두리까지만

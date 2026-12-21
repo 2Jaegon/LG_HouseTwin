@@ -29,6 +29,28 @@ test("고른 기존 가전은 기본으로 그 자리 유지이고, 설계에는
   assert.deepEqual(fs.existing, {});
 });
 
+test("주방 설계에서 유지할 독립형 가전은 기본으로 재배치 후보에 넣는다", () => {
+  const fs = hauniFlow();
+  fs.areaFirst = true; setScope(fs, "kitchen"); setZone(fs, zone); fs.pickMode = "keep";
+  const placements = [
+    { placement_id: "fridge", sku: "F1", center_xz: [1, 1] },
+    { placement_id: "built_in", sku: "F2", center_xz: [2, 1], in_cab: "cabinet" },
+    { placement_id: "fixed", sku: "F2", center_xz: [3, 1], locked: true },
+    { placement_id: "cook", sku: "C1", center_xz: [3, 2] },
+    { placement_id: "planned_fridge", sku: "F2", center_xz: [1, 2], in_cab: "planned_cabinet" },
+    { placement_id: "planned_cabinet", sku: "cab:fridge", center_xz: [1, 2], cab: {run:"auto_run"} },
+    { placement_id: "locked_in_scene", sku: "F2", center_xz: [2, 2] },
+  ];
+  const scene = {locked:["locked_in_scene"], kitchen_assembly:{runs:[{run_id:"auto_run",planning_zone_id:"z1"}]}};
+  const {target} = existingAppliances(placements, [], {polygon:zone.polygon_m, category:h.category, scene, zoneId:zone.zone_id});
+  target.forEach(item => setExisting(fs, item, true));
+  assert.deepEqual(reuseIds(fs), ["fridge", "planned_fridge"]);
+  assert.deepEqual(planSkus(fs), ["F1", "F2"]);
+  setExisting(fs, target[0], true, "keep");
+  setExisting(fs, target[0], true);
+  assert.deepEqual(reuseIds(fs), ["planned_fridge"]);
+});
+
 test("같은 모델 두 대는 놓인 물건마다 따로 고른다", () => {
   const fs = hauniFlow();
   setExisting(fs, { id: "pl_1", sku: "F1" }, true, "move");
@@ -134,7 +156,7 @@ test("'내 설계' 요약은 늘 맨 위에 있고, 상세를 열어도 남는�
   setExisting(fs, { id: "pl_1", sku: "F1" }, true);
   let html = designPanelHtml(fs, h);
   assert.ok(html.startsWith('<section class="hd-mine"'));
-  assert.match(html, /기존 가전/); assert.match(html, /현재 자리 유지/); assert.match(html, /새로 살 가전/);
+  assert.match(html, /유지할 가전/); assert.match(html, /현재 자리 유지/); assert.match(html, /새로 살 가전/);
   assert.match(html, /1,000,000원/); assert.match(html, /전기·급배수 변경은 현장 확인이 필요해요/);
   fs.detail = "C1";
   html = designPanelHtml(fs, h);

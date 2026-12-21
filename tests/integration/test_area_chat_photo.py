@@ -25,6 +25,7 @@ def vision(monkeypatch):
             "confidence": .9,
         })
     monkeypatch.setattr("core.ai_reference.analyze", analyze)
+    monkeypatch.setattr("core.ai_reference.analyze_pins", analyze)
     return calls
 
 
@@ -170,14 +171,14 @@ def test_photo_finishes_in_existing_appliance_scene_uses_the_current_arrangement
     service.place_at(pid, FRIDGE, [2.2, 1.2], snap=False, slot=False)
     before = service.get_project(pid)
     heard = []
-    def read_photo(photo, *, prompt=None):
-        heard.append(prompt)
+    def read_photo(photo, *, prompt=None, pins=False):
+        heard.append((prompt, pins))
         return {"referenceId": "test", "title": "색만", "materialPreferences": {"floor": "#b68b63"}}
     monkeypatch.setattr(service, "_read_photo", read_photo)
     text = "이 사진 느낌으로 하되 배치는 그대로 두고 싶어요."
     turn = assist(client, pid, zid, text)
     assert (turn["mode"], turn["preview"]) == ("finish", "finishes")
-    assert heard == [text]
+    assert heard == [(text, True)]
     response = client.post(f"/api/projects/{pid}/design/area/preview", json={
         "action": "finishes", "zone_id": zid, "photo_materials": turn["reference"]["materialPreferences"],
     })

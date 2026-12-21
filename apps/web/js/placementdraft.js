@@ -1,5 +1,7 @@
 // 카탈로그 직접 배치만 쓰는 트랜잭션. 프로젝트는 commit에서 한 번만 변경한다.
 export const FLOOR_PROMPT='바닥이 보이도록 화면을 돌리거나 배치할 바닥을 선택해 주세요';
+export const blocksPlacement = check => check?.can_place === false ||
+  (check?.verdict === 'no_fit' && !(check.cabinet_id && check.can_place === true));
 const copy=value=>value==null?value:structuredClone(value);
 export function createPlacementDraft({check,commit,commitAuto=null,onChange=()=>{}}) {
   let current=null,generation=0,revision=0,pending=null;
@@ -48,16 +50,17 @@ export function createPlacementDraft({check,commit,commitAuto=null,onChange=()=>
           const saved=await commitAuto(s);
           if(generation===g){current=null;generation++;notify();}return saved;
         }
-        if(s.requiredSurface && (!s.surface || s.surface.kind!==s.requiredSurface)) throw new Error('이 제품에 필요한 설치면을 먼저 선택해 주세요');
+        const missingSurface=s.requiredSurface && s.surface?.kind!==s.requiredSurface;
         if(current){current.saving=true;notify();}
         const result=await check(s);
         if(!same(g,r))throw new Error('배치 미리보기가 바뀌었어요. 현재 모델을 확인해 주세요');
+        if(missingSurface && !result?.cabinet_id) throw new Error('이 제품에 필요한 설치면을 먼저 선택해 주세요');
         current.checked=result;
-        if(result?.verdict==='no_fit' || result?.can_place===false) throw new Error(result.reasons?.find(x=>x.verdict==='no_fit' || x.code==='overlap')?.label || result.reason || '이 위치에는 배치할 수 없어요');
+        if(blocksPlacement(result)) throw new Error(result.reasons?.find(x=>x.verdict==='no_fit' || x.code==='overlap')?.label || result.reason || '이 위치에는 배치할 수 없어요');
         task.phase='commit';current.committing=true;notify();
         const body={sku:s.sku,center_xz:s.pose.center_xz,yaw_rad:s.pose.yaw_rad,base_m:s.base_m || 0,snap:false,slot:false,strict:true,
           ...(s.size_override?{size_m:s.size_override}:{}),...(s.surface?{installation_surface:s.surface}:{}),...(s.color?{color:s.color}:{})};
-        const saved=await commit(body,s);
+        const saved=await commit(body,s,result);
         if(generation===g){current=null;generation++;notify();}return saved;
       })().catch(error=>{
         if(same(g,r)){current.error=error.message;current.saving=false;current.committing=false;notify();}throw error;

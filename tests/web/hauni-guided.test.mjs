@@ -5,11 +5,29 @@ import { preparedChoices, surveyStep, nextRequested, ownedSubmission } from '../
 import { areaChatQuestion, areaChatChoices } from '../../apps/web/js/areadesign.js';
 import { designAppsHtml, designPanelHtml } from '../../apps/web/js/designdraft.js';
 
-test('the chosen kitchen starts with the same four choices on both sides', () => {
+test('유지 여부를 먼저 고른 뒤 새로 살 가전의 선택 방법이 열린다', () => {
+  const zone = { zone_id: 'k', purpose: 'kitchen', polygon_m: [[0,0],[4,0],[4,4],[0,4]] };
   const summary = { zone_id: 'k', zone_purpose: 'kitchen', guided_kitchen: true };
+  const fs = { hauni:true, areaFirst:true, scope:'kitchen', zone, skus:[] };
+  const modes = stage => areaChatChoices(stage).map(x => x.mode);
   assert.equal(areaChatQuestion(summary), '가전을 어떻게 준비할까요?');
   assert.deepEqual(areaChatChoices(summary), preparedChoices());
-  assert.deepEqual(preparedChoices().map(x => x.mode), ['keep', 'recommend', 'manual', 'none']);
+  assert.deepEqual(modes(summary), ['keep', 'buy']);
+  assert.doesNotMatch(designAppsHtml(fs, {}), /data-hd-prepare="(?:recommend|manual)"/);
+
+  const existing = designAppsHtml({...fs, pickMode:'keep'}, {});
+  assert.match(existing, /name="model"/);
+  assert.match(existing, /name="w"/);
+  assert.match(existing, /name="h"/);
+  assert.match(existing, /name="d"/);
+  assert.doesNotMatch(existing, /data-hd-prepare="(?:recommend|manual)"/);
+
+  const buying = {...summary, appliance_mode:'buy'};
+  assert.equal(areaChatQuestion(buying), '새로 살 가전을 어떻게 고를까요?');
+  assert.deepEqual(modes(buying), ['recommend', 'manual']);
+  const methods = designAppsHtml({...fs, pickMode:'buy'}, {});
+  assert.match(methods, /data-hd-prepare="recommend"/);
+  assert.match(methods, /data-hd-prepare="manual"/);
 });
 
 test('the survey reuses completed answers and accepts an undecided budget', () => {
@@ -81,13 +99,21 @@ test('existing appliances can be recorded with an exact model or all three measu
 import { readFileSync, readdirSync } from 'node:fs';
 import { styleThumbnail, styleThumbnailHtml } from '../../apps/web/js/stylesthumbnail.js';
 
-test('every active finish profile and built-in style resolves to a 3:2 WebP', () => {
+test('active finish profiles and built-in references provide a thumbnail or reviewed swatches', () => {
   const root = new URL('../../', import.meta.url);
   const store = JSON.parse(readFileSync(new URL('data/finishes/design_profiles.json', root), 'utf8'));
-  const refs = readdirSync(new URL('data/references/', root)).filter(f => /^ref_.*\.json$/.test(f));
+  const folder = new URL('data/references/', root);
+  const refs = readdirSync(folder).filter(f => /^ref_.*\.json$/.test(f))
+    .map(f => JSON.parse(readFileSync(new URL(f, folder), 'utf8')));
+  const swatchRefs = refs.filter(r => r.analyzed_by?.case_type === 'curated_kitchen_photo');
+  for (const ref of swatchRefs) {
+    assert.equal(ref.analyzed_by.photo_checked, true, ref.referenceId);
+    assert.equal(styleThumbnail(ref.referenceId), null, ref.referenceId);
+    assert.ok(ref.colorPalette.length >= 3 && ref.colorPalette.every(c => /^#[0-9a-f]{6}$/i.test(c)), ref.referenceId);
+  }
   const ids = [
     ...store.profiles.filter(p => p.ready_for_preview).map(p => p.profile_id),
-    ...refs.map(f => f.slice(0, -5)),
+    ...refs.filter(ref => !swatchRefs.includes(ref)).map(ref => ref.referenceId),
   ];
   for (const id of ids) {
     const image = styleThumbnail(id);
@@ -124,17 +150,27 @@ test('사용자 메시지와 답변은 현재 질문 바로 앞에 쌓인다', (
 test('가구원 수가 저장되면 왼쪽 내 설계에서 수정하고 채팅에는 예산 질문만 표시한다', () => {
   const summary = {zone_id:'k', zone_name:'주방', zone_purpose:'kitchen', guided_kitchen:true,
     appliance_mode:'recommend', guide_survey:true, people_count:4, needs:{wanted:['dishwasher']}};
-  const panel = {dataset:{}, innerHTML:'', querySelector:()=>null, querySelectorAll:()=>[]};
+  const panel = {dataset:{}, innerHTML:'', replaceChildren(){this.innerHTML='';}, querySelector:()=>null, querySelectorAll:()=>[]};
   const env = {runEd:{designSummary:()=>summary},
     document:{getElementById:id=>id==='botLog'?{}:id==='hdRegionPrompt'?panel:null,querySelector:()=>null},
     waitingPhoto:null, botIn:{}, esc:String, surveyStep, areaChatQuestion, areaChatChoices, zoneName:z=>z.name,
     needsSummary:()=>''};
   const source = readFileSync(new URL('../../apps/web/js/remodel.js', import.meta.url), 'utf8');
   const sync = source.slice(source.indexOf('  function syncHauniPrompt(){'), source.indexOf('\n  const ask ='));
-  vm.runInNewContext(sync+'\nsyncHauniPrompt()',env);
+  const render = vm.runInNewContext(sync+'\nsyncHauniPrompt',env);
+  render();
   assert.match(panel.innerHTML, /얼마 정도 생각하세요/);
   assert.match(panel.innerHTML, /아직 미정/);
   assert.doesNotMatch(panel.innerHTML, /가구원 수 수정|data-chat-people/);
+
+  panel.previousElementSibling = { dataset: { photoDesignResult: '1' } };
+  render();
+  assert.equal(panel.hidden, true);
+  assert.equal(panel.innerHTML, '');
+  panel.previousElementSibling = { dataset: {} };
+  render();
+  assert.equal(panel.hidden, false);
+  assert.match(panel.innerHTML, /얼마 정도 생각하세요/);
 
   const zone = {zone_id:'k', name:'주방', purpose:'kitchen', polygon_m:[[0,0],[5,0],[5,4],[0,4]]};
   const fs = {hauni:true, areaFirst:true, scope:'kitchen', zone, skus:[], needs:summary.needs};
@@ -173,6 +209,9 @@ test('설문 답변 뒤 추천을 답변 말풍선으로 열면 질문 박스를
   assert.equal(panel.hidden,true);
   assert.equal(panel.innerHTML,'');
   summary.needs.budget_krw = null;
+  render();
+  assert.equal(panel.hidden,true);
+  summary.asked = null;
   render();
   assert.equal(panel.hidden,false);
   assert.match(panel.innerHTML,/얼마 정도 생각하세요/);

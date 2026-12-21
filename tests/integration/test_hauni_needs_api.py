@@ -115,7 +115,8 @@ def test_guided_kitchen_waits_only_for_remaining_conditions(env):
     assert first["patch"]["people_count"] == 4
     assert first["patch"]["guide_fit"] == "cabinet"
     assert first.get("catalog_result") is None
-    budget = answer("전체 500만 원")
+    budget = answer("500,0000")
+    assert budget["patch"]["needs"]["budget_krw"] == 5_000_000
     assert budget["patch"]["needs"]["budget_scope"] == "total"
     assert budget.get("catalog_result") is None
     done = answer("실측 필요")
@@ -137,7 +138,7 @@ def test_guided_owned_dimensions_do_not_invent_a_placement(env):
     assert svc.get_home(pid)["owned"][-1] == item
 
 
-@pytest.mark.parametrize("money", ["500,0000원", "5,000,000원", "500만 원"])
+@pytest.mark.parametrize("money", ["500,0000", "5000000", "500,0000원", "5,000,000원", "500만 원"])
 def test_guided_budget_answer_and_induction_are_preserved_across_chat_and_panel(env, money):
     svc, client, pid, zone = env
     url = f"/api/projects/{pid}/assist"

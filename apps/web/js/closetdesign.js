@@ -102,7 +102,7 @@ export function closetPanelHtml({ name, size, d, tab, finishes, count = 1, same 
 /** on: {tab(k), pick(patch), preset(design), all(), reset(), close()} */
 export function wireClosetPanel(box, on) {
   wirePaneTabs(box, on.tab);
-  const each = (sel, fn) => box.querySelectorAll(sel).forEach((b) => (b.onclick = () => b.classList.contains("on") || fn(b.dataset)));
+  const each = (sel, fn) => box.querySelectorAll(sel).forEach((b) => (b.onclick = () => (b.classList.contains("on") && !on.busy?.()) || fn(b.dataset))); // 저장 중에는 표시가 옛것이라 다시 받는다
   each("[data-preset]", (s) => on.preset(PRESETS[s.preset].design));
   each("[data-open]", (s) => on.pick({ open: s.open }));
   each("[data-door]", (s) => on.pick({ door: s.door }));

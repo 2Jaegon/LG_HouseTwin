@@ -17,7 +17,8 @@ KIMCHI = ["K135LW123", "K220S111", "K225MB131", "Z135MEE123", "Z225MEE151", "Z33
           "Z495GBB261", "Z495GBB271"]
 RELISTED = ["K135LW123", "K220S111", "K225MB131", "Z135MEE123", "Z225MEE151", "Z490MPSF11"]
 CATALOG = {p["sku"]: p for p in json.loads((ROOT / "data/catalog/products.json").read_text(encoding="utf-8"))["products"]}
-LINEUP = json.loads((ROOT / "data/catalog/lineup.json").read_text(encoding="utf-8"))["models"]
+_LINEUP_FILE = json.loads((ROOT / "data/catalog/lineup.json").read_text(encoding="utf-8"))
+LINEUP = {**_LINEUP_FILE["models"], **_LINEUP_FILE["withdrawn"]}  # 새로 고르는 목록에서 뺀 모델도 저장된 집에서 쓰니 3D 자산은 같이 검사한다
 ADAPTER = ROOT / "apps/web/js/rigs/handoff.js"
 
 

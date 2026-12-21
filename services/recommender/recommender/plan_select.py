@@ -83,7 +83,7 @@ def order_key(c: dict, priority: str | None = None, settled: bool = False) -> tu
     return (status, unreachable, 0 if photo_match else narrow, _utility(c) if settled else 0,
             -photo_match["score"] if photo_match else -c.get("_photo_similarity", 0), narrow, *groups, *moved,
             bool((c.get("spec") or {}).get("storage_split")),
-            round(_walk(c), 2), -aesthetics, c["id"])
+            round(_walk(c), 2), -(c.get("layout_reference") or {}).get("score", 0), -aesthetics, c["id"])
 
 
 def _utility(c: dict) -> int:
@@ -186,6 +186,20 @@ def choose(cands: list[dict], priority: str | None = None, limit: int = 3, settl
         b = min(better, key=lambda c: order_key(c, other_priority))
         picked.append((b, "better", [("동선이" if priority == "storage" else "수납·작업대가") + " 주 추천보다 나은 안이에요"] + compare(b, main)))
         used.add(arrangement(b))
+    if main["layout"] == "straight" and len(picked) < limit and not photo_ranked:
+        wall = (main.get("spec") or {}).get("walls") or []
+        if len(wall) == 1 and {"sink", "cooktop"} <= set(wall[0]["roles"]):
+            def alternate_order(c):
+                other = (c.get("spec") or {}).get("walls") or []
+                return (c["layout"] == "straight" and len(other) == 1 and other[0]["wall_id"] == wall[0]["wall_id"]
+                        and bool(other[0].get("cooktop_first")) != bool(wall[0].get("cooktop_first"))
+                        and _passage(c) == _passage(main))
+
+            if not any(alternate_order(c) for c, _, _ in picked[1:]):
+                alternative = next((c for c in others() if alternate_order(c)), None)
+                if alternative:
+                    picked.append((alternative, "other", ["같은 벽에서 세척과 조리 위치를 바꾼 안이에요"] + compare(alternative, main)))
+                    used.add(arrangement(alternative))
     for c in ok:  # 남은 자리는 서로 다른 배치로 (같은 배치의 수납만 다른 안은 넣지 않는다)
         if len(picked) >= limit:
             break

@@ -1,0 +1,17 @@
+{
+  "name": "lg-benefits",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "LG전자 가전 할인혜택 수집·검증 n8n 파이프라인",
+  "scripts": {
+    "build": "node n8n/build.mjs",
+    "test": "vitest run",
+    "deploy": "node n8n/build.mjs && node n8n/deploy.mjs",
+    "export:sheets": "node n8n/tools/export-sheets.mjs",
+    "infra:up": "docker compose --env-file .env -f docker/local-n8n.compose.yml up -d"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.0"
+  }
+}

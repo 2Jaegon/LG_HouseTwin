@@ -532,6 +532,7 @@ class PoseIn(BaseModel):
     yaw_rad: float = 0.0
     snap: bool = True
     placement_id: Optional[str] = None
+    cabinet_id: Optional[str] = None
     size_m: Optional[list[float]] = Field(None, min_length=3, max_length=3, description="꾸미기 가구 크기 (m, 폭·높이·깊이)")
     base_m: Optional[float] = Field(None, ge=0, le=10, description="벽걸이 제품을 거는 높이 (바닥에서 밑면까지, m)")
     slot: bool = Field(True, description="빌트인을 가까운 장 줄에 끼워 넣기 (겹친 장은 칸을 내준다)")
@@ -834,6 +835,7 @@ class FinishIn(BaseModel):
     finish_id: str = Field(min_length=1, max_length=64)
     tone: Optional[str] = Field(default=None, pattern=r"^#[0-9A-Fa-f]{6}$")
     room_id: Optional[str] = Field(default=None, max_length=32)
+    remember: bool = False  # 되돌리기 한 번에 칠하기 전으로 (asm_history)
 
 
 class AiStyleIn(BaseModel):
@@ -849,7 +851,7 @@ def finishes(s: Service = S):
 
 @app.post("/api/projects/{pid}/finishes")
 def apply_finish(pid: str, body: FinishIn, s: Service = S):
-    return s.apply_finish(pid, body.finish_id, body.tone, body.room_id)
+    return s.apply_finish(pid, body.finish_id, body.tone, body.room_id, body.remember)
 
 
 @app.get("/api/projects/{pid}/rooms")
@@ -933,10 +935,12 @@ class DesignDraftIn(BaseModel):
     """하우니와 설계하기: 왼쪽 설계 패널의 지금 초안 요약 (하우니가 아는 것을 다시 묻지 않게). 저장하지 않는다."""
     model_config = {"extra": "forbid"}
     area_first: bool = False
+    zone_picker_3d: bool = False
     guided_kitchen: bool = False
     furniture_review_started: bool = False
     guide_survey: bool = False
     guide_budget_done: bool = False
+    appliance_picker_open: bool = False
     guide_fit: Optional[Literal["cabinet","cutout"]] = None
     guide_fit_done: bool = False
     people_count: Optional[int] = Field(None, ge=1, le=12, strict=True)
@@ -945,7 +949,7 @@ class DesignDraftIn(BaseModel):
     zone_purpose: Optional[str] = Field(None, max_length=40)
     zones: list[DesignZoneIn] = Field(default_factory=list, max_length=100)
     no_appliances: bool = False
-    appliance_mode: Optional[Literal["recommend", "manual", "keep", "none"]] = None
+    appliance_mode: Optional[Literal["recommend", "manual", "keep", "buy", "none"]] = None
     needs_wall: bool = False
     interests: list[Annotated[str, Field(max_length=40)]] = Field(default_factory=list, max_length=20)
     scope: Optional[Literal["kitchen", "wall", "space"]] = None
@@ -1034,6 +1038,35 @@ def area_design_preview(pid: str, body: AreaDesignIn, s: Service = S):
 @app.post("/api/projects/{pid}/design/area/apply")
 def area_design_apply(pid: str, body: AreaDesignApplyIn, s: Service = S):
     return s.area_design(pid, body.model_dump(exclude_none=True), commit=True)
+
+
+class FurnitureOpIn(BaseModel):
+    model_config = {"extra": "ignore"}  # 제안 카드의 설명 칸(label, why 등)은 받아도 쓰지 않는다
+    op: Literal["hide", "remove", "add"]
+    object_id: Optional[str] = Field(None, max_length=80)
+    placement_id: Optional[str] = Field(None, max_length=80)
+    sku: Optional[str] = Field(None, max_length=120)
+    center_xz: Optional[list[float]] = Field(None, min_length=2, max_length=2)
+    yaw_rad: Optional[float] = None
+    expect: Optional[dict] = None
+
+
+class FurnitureStyleIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    zone_id: str = Field(min_length=1, max_length=40)
+    ops: list[FurnitureOpIn] = Field(min_length=1, max_length=24)
+
+
+@app.post("/api/projects/{pid}/design/furniture/preview")
+def furniture_style_preview(pid: str, body: FurnitureStyleIn, s: Service = S):
+    """하우니 가구 제안 미리 보기: 저장하지 않고 바뀐 장면만 돌려준다 (core/service_furniture_style.py)."""
+    return s.furniture_style_preview(pid, body.zone_id, [o.model_dump(exclude_none=True) for o in body.ops])
+
+
+@app.post("/api/projects/{pid}/design/furniture/apply")
+def furniture_style_apply(pid: str, body: FurnitureStyleIn, s: Service = S):
+    """'이 안 적용': 최신 장면으로 다시 확인하고 저장. 되돌리기 한 번(/assembly/undo)에 모두 돌아간다."""
+    return s.furniture_style_apply(pid, body.zone_id, [o.model_dump(exclude_none=True) for o in body.ops])
 
 
 class DesignStyleIn(BaseModel):
@@ -1129,6 +1162,18 @@ def auto_spot(pid: str, body: AutoPlaceIn, s: Service = S):
     return s.auto_spot(pid, body.sku, body.size_m)
 
 
+class AgentSpotsIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    sku: str
+    replace: list[str] = Field(default_factory=list, max_length=20)
+
+
+@app.post("/api/projects/{pid}/agent-spots")
+def agent_spots(pid: str, body: AgentSpotsIn, s: Service = S):
+    """하우니가 직접 놓을 때 고를 자리(영역마다 하나)와 색. 저장하지 않는다."""
+    return s.agent_spots(pid, body.sku, body.replace)
+
+
 class AlignSpotIn(BaseModel):
     model_config = {"extra": "forbid"}
     sku: str
@@ -1165,6 +1210,18 @@ class MmBox(BaseModel):
     w: Optional[Mm] = None
     h: Optional[Mm] = None
     d: Optional[Mm] = None
+
+
+class InnerCell(BaseModel):
+    model_config = {"extra": "forbid"}
+    mm: Optional[Mm] = Field(None, description="칸 치수. 없으면 남는 만큼 똑같이")
+    d: Optional[Mm] = Field(None, description="칸 깊이 (앞에서부터). 없으면 끝까지")
+
+
+class InnerLine(BaseModel):
+    model_config = {"extra": "forbid"}
+    mm: Optional[Mm] = None
+    cells: list[InnerCell] = Field(min_length=1, max_length=9)
 
 
 class CabParts(BaseModel):
@@ -1207,6 +1264,8 @@ class CabParts(BaseModel):
     vent: Optional[Mm] = None
     cutout_w: Optional[Mm] = None
     cutout_d: Optional[Mm] = None
+    inner: Optional[dict[Annotated[str, Field(max_length=8)], Annotated[list[InnerLine], Field(min_length=1, max_length=6)]]] = Field(
+        None, max_length=4, description="안쪽 칸 나누기. {}이면 기본 칸으로")
 
 
 FinishId = Annotated[str, Field(pattern=r"^[a-z_]{2,30}$")]
@@ -1578,6 +1637,7 @@ class CandWallIn(BaseModel):
     reserve: dict[Literal["l", "r"], float] = Field(default_factory=dict)
     lead: bool = False
     dw_first: bool = False  # 식기세척기를 싱크 앞(키큰장 쪽)에
+    cooktop_first: bool | None = None
     fridges: Optional[list[Annotated[int, Field(ge=0, lt=12)]]] = Field(None, max_length=12)  # 이 벽이 맡을 냉장고 번호 (보관 구역 분리)
     span_mm: Optional[list[Annotated[float, Field(ge=0, allow_inf_nan=False)]]] = Field(None, min_length=2, max_length=2)
     extra_storage_mm: float = Field(0, ge=0, allow_inf_nan=False)
@@ -1625,6 +1685,13 @@ class FurnitureMoveIn(BaseModel):
     yaw_rad: Optional[float] = Field(default=None, allow_inf_nan=False, ge=-math.tau, le=math.tau)
 
 
+class ReplacementApplianceIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    id: str = Field(min_length=1, max_length=40)
+    sku: str = Field(min_length=1, max_length=80)
+    with_sku: str = Field(min_length=1, max_length=80)
+
+
 class CandSpecIn(BaseModel):
     model_config = {"extra": "forbid"}
     layout: Literal["straight", "l", "u", "galley", "island", "peninsula", "distributed"]
@@ -1657,6 +1724,8 @@ class CandSpecIn(BaseModel):
     area_finishes: Optional[AreaFinishesIn] = None  # 선택한 영역에만 적용할 실제 벽지·바닥재
     requested_skus: list[str] = Field(default_factory=list, max_length=12)
     reuse_ids: Optional[list[str]] = Field(None, max_length=50)  # 장에 넣어도 되는 이미 놓은 가전 (assembly/plans가 넣는다)
+    replace_appliance: Optional[ReplacementApplianceIn] = None
+    appliance_choice_preview: bool = Field(False, strict=True)
     conditions_revision: Optional[str] = Field(None, max_length=64)
     wall_range_mm: Optional[list[float]] = Field(None, min_length=2, max_length=2)
     island_function: Optional[Literal["storage", "sink", "cooktop", "mixed"]] = None
@@ -1753,12 +1822,14 @@ class PlansIn(BaseModel):
     priority: Optional[Literal["flow", "storage"]] = None  # 먼저 볼 것: 동선(기본) | 수납·작업대
     reuse_ids: Optional[list[str]] = Field(None, max_length=50)  # 하우니와 설계하기: 장에 넣어도 되는 이미 놓은 가전 (None = 같은 모델 자동)
     furniture_review: bool = Field(False, strict=True)
+    offer_appliance_replacement: bool = Field(False, strict=True)
     keep_objects: list[str] = Field(default_factory=list, max_length=100)
     kitchen_check: Optional[KitchenCheckIn] = None  # 하우니 전체 주방에서 실제로 배치안을 만들 때만 보낸다
 
 
 class RecommendationsIn(BaseModel):
     prefer_install_docs: bool = Field(False, strict=True)
+    modeled_only: bool = Field(False, strict=True)
     comparison_people_count: Optional[int] = Field(None,ge=1,le=12)
     model_config = {"extra":"forbid"}
     needs: Optional[NeedsIn] = None
@@ -1793,7 +1864,8 @@ def assembly_plans(pid: str, body: PlansIn, s: Service = S):
                                 display_tall=body.display_tall,hood_style=body.hood_style,reuse_ids=body.reuse_ids,
                                 construction=body.construction,priority=body.priority,
                                 dining_required=body.dining_required, furniture_review=body.furniture_review,
-                                keep_objects=body.keep_objects, kitchen_confirmation=body.kitchen_check.model_dump() if body.kitchen_check else None)
+                                keep_objects=body.keep_objects, kitchen_confirmation=body.kitchen_check.model_dump() if body.kitchen_check else None,
+                                offer_appliance_replacement=body.offer_appliance_replacement)
     except NotFound:
         raise
     except KeyError:
@@ -2087,6 +2159,18 @@ async def add_wall_opening(pid: str, wid: str, body: WallOpeningAddIn, s: Servic
                                    body.operation, body.hinge, body.swing)
 
 
+class WallAddIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    start: Annotated[list[float], Field(min_length=2, max_length=2)]
+    end: Annotated[list[float], Field(min_length=2, max_length=2)]
+
+
+@app.post("/api/projects/{pid}/walls/add")
+async def add_wall(pid: str, body: WallAddIn, s: Service = S):
+    """3D 벽 고치기 '새 벽 그리기': 진짜 벽으로 세운다 (평면도·벽 고치기에 보임). 높이는 옆 벽이나 지금 집 높이"""
+    return await run_in_threadpool(s.add_wall, pid, body.start, body.end)
+
+
 @app.post("/api/projects/{pid}/walls/undo")
 async def undo_wall_change(pid: str, s: Service = S):
     """가장 최근의 벽 옮기기·벽 높이·벽에 창 넣기를 되돌린다"""
@@ -2167,6 +2251,8 @@ def suggest(pid: str, body: SuggestIn, s: Service = S):
 @app.post("/api/projects/{pid}/pose-check")
 def pose_check(pid: str, body: PoseIn, s: Service = S):
     exact = {"strict": True, "installation_surface": body.installation_surface.model_dump() if body.installation_surface else None} if body.strict else {}
+    if body.cabinet_id is not None:
+        exact["cabinet_id"] = body.cabinet_id
     return s.pose_check(pid, body.sku, body.center_xz, body.yaw_rad, body.snap, body.placement_id, body.size_m, body.base_m, body.slot,
                         **exact)
 
@@ -2409,6 +2495,11 @@ def regions():
 @app.put("/api/projects/{pid}/objects/hidden")
 def hide_objects(pid: str, body: HiddenManyIn, s: Service = S):
     return s.set_objects_hidden(pid, body.hidden, body.object_ids)
+
+
+@app.post("/api/projects/{pid}/objects/scanned-appliances/clear")
+def clear_scanned_appliances(pid: str, s: Service = S):
+    return s.clear_scanned_appliances(pid)
 
 
 @app.put("/api/projects/{pid}/objects/{oid}/pose")
@@ -2970,7 +3061,7 @@ def project_file(pid: str, name: str, s: Service = S):
     if name not in allowed:
         raise HTTPException(404)
     s.get_project(pid)
-    p = s.pdir(pid) / allowed[name]
+    p = s.scene_file(pid) if name == "scene.glb" else s.pdir(pid) / allowed[name]
     if not p.exists():
         raise HTTPException(404, "아직 생성되지 않음")
     return FileResponse(p, headers={"Cache-Control": "no-store"})

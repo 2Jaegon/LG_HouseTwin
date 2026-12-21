@@ -124,7 +124,8 @@ class ComboMixin:
 
     # ---- 만들기 ----
     def make_combos(self, pid: str, categories: list[str] | None = None, budget: int | None = None, prompt: str = "",
-                    zone_id: str | None = None, image: tuple[str, str] | None = None, said=None, keep=None) -> dict:
+                    zone_id: str | None = None, image: tuple[str, str] | None = None, said=None, keep=None,
+                    require_photo: bool = False) -> dict:
         """keep: {종류: (제품 options) -> bool}. 생활 이야기로 정한 용량 범위를 조합에서도 지키게 한다."""
         from .service import Invalid
 
@@ -158,6 +159,8 @@ class ComboMixin:
         if image and ideas and ideas.not_a_room:
             return {"engine": "ai", "not_a_room": True, "combos": []}
         engine, seen = "ai", (ideas.seen if image and ideas else None)
+        if require_photo and not seen:
+            return {"photo_unreadable": True, "combos": []}
         if not ideas or not ideas.ideas:
             ideas, engine = rule_ideas(prompt, purpose), "rules"
         auto = not cats  # 가전을 안 골랐으면 그 공간에 흔히 두는 LG 가전을 넣는다 (가구만 주지 않게)
@@ -319,7 +322,8 @@ class ComboMixin:
         try:
             got = self.assembly_recommendations(pid, scope=design.get("scope") or "kitchen", zone_id=zone_id, needs=needs,
                 comparison_people_count=out.get("candidate_people_count") if transient else None,
-                prefer_install_docs=bool(design.get("guided_kitchen") and design.get("guide_survey")))
+                prefer_install_docs=bool(design.get("guided_kitchen") and design.get("guide_survey")),
+                modeled_only=bool(design.get("guided_kitchen")) and not transient)
         except Exception:  # noqa: BLE001 - preserve draft and expose a retry, never pretend it is an empty result
             out["catalog_error"] = {"reason":"request_failed", "message":"추천 목록을 불러오지 못했어요. 다시 시도해 주세요."}
             out["message"] = out["catalog_error"]["message"]
@@ -397,6 +401,8 @@ class ComboMixin:
                 raise Invalid(str(e)) from None
         if not prompt and not photo:
             raise Invalid("원하는 것을 적거나 사진을 붙여 주세요")
+        if (furn := self._furniture_turn(pid, prompt, photo, design)) is not None:  # 상세 가구 고르기·바꾸기 (service_furniture_style)
+            return furn
         if photo is not None and design is not None and design.get("area_first"):
             return self._area_photo_turn(pid, prompt, photo, design, photo_confirmation)
         if photo is None and (aimed := self._target_turn(pid, prompt)) is not None:  # '#번호'로 콕 집은 대상만 고친다
@@ -414,11 +420,13 @@ class ComboMixin:
                 design["zone_purpose"] = selected["purpose"] if selected else None
             if design.get("needs"):
                 design["needs"] = {**design["needs"], "prefs": {k: v for k, v in (design["needs"].get("prefs") or {}).items() if v is not None}}
-            out = {"type": "design_draft", **design_turn(prompt, design, products=self.catalog.products)}
+            out = {"type": "design_draft", **design_turn(prompt, design, products=[p for p in self.catalog.products if not p.withdrawn])}
             return self._needs_answer(pid, design, out)
         if photo is None and design is None and not categories:
             if (removal := self._clear_scene_turn(pid, prompt, clear_scene_version)) is not None:
                 return removal
+        if photo is None and not categories and (act := self._agent_turn(pid, prompt, kitchen_active)) is not None:  # '냉장고 넣어 줘': 하우니가 직접 놓는다 (service_agent)
+            return act
         if not categories:  # 주방·거실 꾸미기·모델 고르기·지금 것 고치기는 의도로 먼저 나눈다 (service_design)
             routed = self._hauni_route(pid, prompt, photo, kitchen_active)
             if routed is not None:
@@ -452,7 +460,9 @@ class ComboMixin:
                     msg += f" 비교해 볼 {head} {len(items) - 1}개도 같이 둘게요."
             return {"type": "products", "message": msg, "items": items, "engine": got["engine"]}
         out = self.make_combos(pid, [want.category] if want and want.category else [], want.price_max if want else None,
-                               prompt, image=photo, said=want)
+                               prompt, image=photo, said=want, require_photo=bool(photo and not prompt))
+        if out.get("photo_unreadable"):
+            return {"type": "photo_retry", "message": "사진에서 공간과 마감을 읽지 못했어요. 같은 사진으로 다시 시도할 수 있어요."}
         if out.get("not_a_room"):
             return {"type": "message", "message": "방 사진이 아닌 것 같아요. 이런 느낌으로 살고 싶은 방 사진을 붙여 주세요.", "engine": "ai"}
         n = len(out["combos"])

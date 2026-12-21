@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import math
+from itertools import chain
 
 from recommender.cabinet import interior
 from recommender.fit import DOOR_CATEGORIES, Verdict, front_space
@@ -76,6 +77,20 @@ def _top_spots(service, room, q, prod, inset):
         for offset in (0, -reach, reach, -reach/2, reach/2):
             at = (top["center_xz"][0] + dx*offset, top["center_xz"][1] + dz*offset)
             yield at, a + math.pi/2, top["top_m"], {"kind": "countertop", "id": top["id"]}
+
+
+def _forward_spots(service, room, q, prod):
+    """상판 가운데에서는 뒤 이격이 모자랄 때 볼 자리: 상판 뒤끝에서 뒤 이격만큼 앞으로 당기되 앞끝은 넘지 않는다."""
+    size, rear = support_size(prod), _clear(prod)[1]
+    if not size or not rear:
+        return
+    need = rear + service.fit_cfg.margin_scanned_mm / 1000
+    depths = {t["id"]: t["d"] for t in service._tops(room, q, prod)}
+    for at, yaw, base, surface in _top_spots(service, room, q, prod, False):
+        spare = (depths[surface["id"]] - size[1]) / 2  # 가운데에 놓았을 때 뒤(=앞)에 남는 상판
+        push = min(need - spare, spare)
+        if push > 1e-6:
+            yield (at[0] + math.cos(yaw) * push, at[1] + math.sin(yaw) * push), yaw, base, surface
 
 
 def _spots(service, room, q, spec, frames, prod, inset, tabletop):
@@ -195,16 +210,18 @@ def place_extras(service, room, q, spec, extra):
         if frames is None and (spec.get("scope") == "wall" or not (inset or tabletop)):
             frames = list(_frames(service, room, q, spec))
         spots = _spots(service, room, q, spec, frames or [], prod, inset, tabletop) if size else ()
+        # 가운데 자리를 다 본 뒤에만 당긴 자리를 본다. 검사 한도는 따로 세어 하부장이 많아도 당긴 자리까지 간다
+        forward = _forward_spots(service, room, q, prod) if size and tabletop and not inset else ()
         front_mm, _ = front_space(prod, service.fit_cfg)
         if front_mm is None and prod.category in DOOR_CATEGORIES:
             front_mm = prod.door_swing_mm or service.fit_cfg.front_default_mm
         metadata = service._catalog_model_metadata(prod, size, 0) if size else {}
         problem = None
-        attempts = reverse = 0
+        attempts, reverse = [0, 0], 0
         seen = set()
-        for at, yaw, base, surface in spots:
+        for group, (at, yaw, base, surface) in chain(((0, s) for s in spots), ((1, s) for s in forward)):
             key = (tuple(at), yaw, base, (surface or {}).get("id"))
-            if key in seen or attempts >= MAX_POSE_CHECKS or reverse >= MAX_REVERSE_CHECKS:
+            if key in seen or attempts[group] >= MAX_POSE_CHECKS or reverse >= MAX_REVERSE_CHECKS:
                 continue
             seen.add(key)
             x = {"placement_id": f"new_extra_{index}", "sku": prod.sku, "zone_id": None,
@@ -221,7 +238,7 @@ def place_extras(service, room, q, spec, extra):
                     continue
             if not inset and _occupied(x, base or 0., ss["placements"], surface):
                 continue
-            attempts += 1
+            attempts[group] += 1
             # 하부장 안에 매립하는 정수기는 기존 판정에서만 해당 장과 겹침을 허용한다.
             r = (service._judge(room, q, prod, Pose(tuple(at), yaw)) if inset else
                  service._catalog_pose_result(room, q, prod, at, yaw, base, surface))

@@ -103,7 +103,7 @@ class LayoutMixin:
         return any(b - a >= MIN_SPAN_MM for a, b in zones(ctx)["base"])
 
     # ---- 후보 ----
-    def _layout_specs(self, room, p: dict) -> list[dict]:
+    def _layout_specs(self, room, p: dict, *, include_galley_storage_wall: bool = False) -> list[dict]:
         geo = self._walls_geo(room, p)
         usable = {w for w in geo if self._span_ok(room, p, w)}
         res = round(WALL_GAP_MM + BASE_D_MM + _d("counter_overhang"))  # 옆 벽 장이 코너에서 차지하는 길이 (상판 앞 끝까지)
@@ -138,6 +138,13 @@ class LayoutMixin:
                 specs.append({"layout": "galley", "aisle_mm": round(aisle), "walls": [
                     {"wall_id": a, "roles": ["tall", "sink", "dishwasher"], "tall_side": None},
                     {"wall_id": b, "roles": ["cooktop"], "tall_side": None, "lead": True}]})
+                if include_galley_storage_wall:
+                    # 한쪽에 세척·조리대를 이어 두고, 맞은편에 냉장고와 키큰 수납을 놓는 11자형.
+                    for work_wall, storage_wall in ((a, b), (b, a)):
+                        specs.append({"layout": "galley", "aisle_mm": round(aisle), "walls": [
+                            {"wall_id": work_wall, "roles": ["sink", "dishwasher", "cooktop"], "tall_side": None},
+                            {"wall_id": storage_wall, "roles": ["tall"], "tall_side": None},
+                        ]})
             need = BASE_D_MM + WALL_GAP_MM + _d("counter_overhang") + 2 * _d("island_aisle_min") + _d("island_d")
             if dist >= need:
                 for x in (a, b):
@@ -223,6 +230,11 @@ class LayoutMixin:
             if spec.get("reference_revision") and spec["reference_revision"] != style_ref.fingerprint(ref):
                 return {"ok":False,"issues":[{"code":"reference_stale","level":"no","label":"사진 분석·가구 구성이 바뀌었어요. 미리보기를 다시 생성해 주세요"}]},None
         q = copy.deepcopy(p0)
+        if spec.get("replace_appliance"):
+            from .kitchen_appliance_choice import prepare_replacement
+            if not prepare_replacement(self, q, spec):
+                return {"ok": False, "issues": [{"code": "appliance_replace", "level": "no",
+                         "label": "교체할 가전이나 설치 조건이 바뀌었어요. 배치안을 다시 만들어 주세요"}]}, None
         if spec.get("furniture_review"):
             from .service_furniture_review import apply_review
             room, invalid = apply_review(self, room, q, spec)
@@ -296,7 +308,7 @@ class LayoutMixin:
             if w["wall_id"] in protected_walls:
                 return {"ok": False, "issues": [{"code": "kept_run", "level": "no",
                         "label": "이 벽의 기존 맞춤가구를 유지해야 해서 새 장 세트를 추가할 수 없어요"}]}, None
-            fs = {k: w[k] for k in ("roles", "corner", "lead", "reserve", "dw_first", "fridges") if w.get(k) is not None}
+            fs = {k: w[k] for k in ("roles", "corner", "lead", "reserve", "dw_first", "fridges", "cooktop_first") if w.get(k) is not None}
             if spec.get("appliance_first"):
                 fs.update(essential_only=True, extra_storage_mm=w.get("extra_storage_mm", 0),
                           optional_uppers=w.get("optional_uppers", False))
@@ -429,7 +441,22 @@ class LayoutMixin:
         reference_design = None
         photo_labels = []
         photo = spec.get("photo_materials")
-        if photo and spec.get("zone_id") and not spec.get("design_profile_id"):
+        pinned = bool(ref and ref.photoPins)
+        if pinned and not spec.get("design_profile_id"):
+            from recommender import kitchen_palette
+            isl = asm.get("island") or {}
+            island_ids = set(isl.get("placement_ids") or [isl.get("placement_id")])
+            members = {group: [] for group in kitchen_palette.CAB_GROUPS}
+            for x in self._candidate_placements(q, spec):
+                cab = x.get("cab")
+                if not cab or cab["kind"] in ("filler", "end_panel"):
+                    continue
+                ident = x["placement_id"]
+                group = "island" if ident in island_ids else kitchen_palette.group_of(cab["kind"], None, cab["outer_mm"]["h"])
+                members[group].append(ident)
+            material = style_ref.Materials.model_validate(photo) if photo else ref.materialPreferences
+            _, photo_labels = self._photo_finish_cabinets(q, material, members, spec.get("preserve_finishes") or [], pin_colors=True)
+        elif photo and spec.get("zone_id") and not spec.get("design_profile_id"):
             from recommender import style_ref
             owned_ids = {x["placement_id"] for x in self._candidate_placements(q, spec) if x.get("cab")}
             zone = self.get_zone(p0["project_id"], spec["zone_id"])
@@ -443,19 +470,19 @@ class LayoutMixin:
             owned=self._candidate_placements(q,spec)
             owned_ids={x["placement_id"] for x in owned if x.get("cab")}
             pal=palette()
-            fin={} if photo else {key:value["id"] for key,value in style_ref.finishes_for(ref,pal).items()}
+            fin={} if photo or pinned else {key:value["id"] for key,value in style_ref.finishes_for(ref,pal).items()}
             if fin:self._asm_set_finish(q,fin,placement_ids=owned_ids)
             # 상부·하부·키큰장의 관찰 색이 다르면 해당 장 그룹에만 반영한다.
             for field,kinds in (("upper",{"wall","glass_wall","hood_cab"}),("tall",{"tall","glass_tall","fridge","oven_tall","pantry"})):
                 color=getattr(ref.materialPreferences,field)
                 chosen=style_ref.nearest_finish(color,pal.get("panel",[]),getattr(ref.materialPreferences,field+"_kind"))
                 ids={x["placement_id"] for x in owned if (x.get("cab") or {}).get("kind") in kinds}
-                if not photo and chosen and ids:self._asm_set_finish(q,{"front":chosen["id"],"body":chosen["id"]},placement_ids=ids)
+                if not (photo or pinned) and chosen and ids:self._asm_set_finish(q,{"front":chosen["id"],"body":chosen["id"]},placement_ids=ids)
             # 아일랜드를 따로 칠한 사진이면 섬 장에만 (예: 대리석 섬)
             isl=asm.get("island") or {}
             isl_ids=set(isl.get("placement_ids") or ([isl["placement_id"]] if isl.get("placement_id") else []))&owned_ids
             chosen=style_ref.nearest_finish(ref.materialPreferences.island,pal.get("panel",[]),ref.materialPreferences.island_kind)
-            if not photo and chosen and isl_ids:self._asm_set_finish(q,{"front":chosen["id"],"body":chosen["id"]},placement_ids=isl_ids)
+            if not (photo or pinned) and chosen and isl_ids:self._asm_set_finish(q,{"front":chosen["id"],"body":chosen["id"]},placement_ids=isl_ids)
             # 레퍼런스의 기본 마감 조합: 부위별 마감을 이 설계안이 만든 장에만 입힌다 (배치·치수는 그대로)
             palette_label=None
             if ref.paletteId and not photo:
@@ -728,6 +755,9 @@ class LayoutMixin:
 
     def assembly_apply_candidate(self, pid: str, spec: dict, apps: dict | None, commit: bool) -> dict:
         """고른 조합을 장면에 적용한다. 미리보기는 사본만, 확정하면 독립 설계안으로 저장한다 (조합이 쓰지 않는 벽의 세트는 그대로)."""
+        if commit and spec.get("appliance_choice_preview"):
+            return {"ok": False, "issues": [{"code": "partial_plan", "level": "no",
+                    "label": "일부 가전만 들어간 안은 비교용 미리보기예요"}]}
         room, p0 = self.get_room(pid), self.get_project(pid)
         apps = apps or self._asm_default_apps()
         bad, res, q, latest_install, spec = self._candidate_scene(room, p0, spec, apps)
@@ -740,13 +770,21 @@ class LayoutMixin:
                     "label": "배치안을 확인하는 동안 집 조건이 바뀌었어요. 다시 미리 봐 주세요"}]}
         if spec.get("scope") and not spec.get("appliance_only"):
             q["scene_state"].setdefault("kitchen", {})["scope"] = "full" if spec["scope"] == "kitchen" else "wall"
+        owned = self._candidate_placements(q, spec) if spec.get("scope") == "kitchen" else None
         self._renumber(q, keep_assembly=bool(spec.get("appliance_only")))
-        self._asm_remember(p0, q, finishes=bool(spec.get("area_finishes")))  # 선택 영역 마감도 같은 되돌리기에 포함
-        p0["scene_state"] = q["scene_state"]
         if spec.get("furniture_moves"):
             from .service_furniture_review import posed_review_room
-            room = posed_review_room(room, p0, spec)
-        self._rejudge_all(room, p0)  # 판정 까닭이 미리 보기 이름(new…)이 아니라 실제 이름을 가리키게
+            room = posed_review_room(room, q, spec)
+        self._rejudge_all(room, q)  # 저장할 자리와 실제 ID로 판정한다
+        if owned is not None:
+            issues = self._planned_appliance_clearance(room, q, owned)
+            issues.extend({"code": "installation_blocked", "level": "no", "ref": x["placement_id"],
+                           "label": f"{self._label(x)} · 최종 자리에서 가구 본체·문 열림·설치 공간이 겹쳐요"}
+                          for x in owned if x.get("verdict") == "no_fit")
+            if issues:
+                return {"ok": False, "issues": issues}
+        self._asm_remember(p0, q, finishes=bool(spec.get("area_finishes")))  # 선택 영역 마감도 같은 되돌리기에 포함
+        p0["scene_state"] = q["scene_state"]
         self._save_project(p0)
         out = self._rebuild(pid)
         out["assembly_result"] = {"ok": True, "spec": spec,"assessment":res.get("assessment"),"installation":latest_install}

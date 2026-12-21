@@ -69,8 +69,9 @@ def bbox_mm(gltf: dict) -> dict:
             "y0": lo[1] * 1000, "cx": (hi[0] + lo[0]) * 500, "cz": (hi[2] + lo[2]) * 500}
 
 
-LINEUP = json.loads((ROOT / "data/catalog/lineup.json").read_text(encoding="utf-8"))["models"]
-SHOWN = [p for p in CATALOG if p["sku"] in LINEUP]  # 화면에 내놓는 모델. 직접 만든 모델은 archive/own-models-2026-11-24에 따로 둔다
+_LINEUP_FILE = json.loads((ROOT / "data/catalog/lineup.json").read_text(encoding="utf-8"))
+LINEUP = {**_LINEUP_FILE["models"], **_LINEUP_FILE["withdrawn"]}  # 새로 고르는 목록에서 뺀 모델도 저장된 집에서 쓰니 3D 자산은 같이 검사한다
+SHOWN = [p for p in CATALOG if p["sku"] in LINEUP]  # 화면에 내놓는 모델과 감사에서 뺀 모델. 직접 만든 모델은 archive/own-models-2026-11-24에 따로 둔다
 MAX_TOTAL_MB = 210  # 묶음 원본은 1.5 GB다. 저장소에는 줄인 것만 둔다. 문 열리는 냉장고 27개(약 55 MB)·식기세척기 21개(약 22 MB)·김치냉장고 20개(약 33 MB)·광파오븐 14개(약 27 MB)는 부품을 합치지 않아 크다
 MAX_UPLOADED_MB = 10  # 첨부 80 SKU/50 GLB를 형상·색상·재질 축소 없이 추가한 별도 예산
 MAX_LAUNDRY_MB = 55  # R6의 실제 56모델·두 문 구조를 유지한 추가 스트리밍 자산

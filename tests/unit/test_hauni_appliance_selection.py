@@ -3,12 +3,23 @@ import copy
 
 import pytest
 
-from core.hauni_draft import read_design_turn
+from core.hauni_draft import guided_question, read_design_turn
 
 
 def kitchen_draft(**extra):
     return {"area_first": True, "zone_id": "k", "scope": "kitchen", "skus": [], "existing": 0,
             "zones": [{"zone_id": "k", "name": "kitchen", "purpose": "kitchen"}], **extra}
+
+
+def test_guided_total_budget_accepts_formatted_won_without_a_unit():
+    draft = kitchen_draft(zone_purpose="kitchen", guided_kitchen=True, guide_survey=True,
+                          people_count=6, needs={"wanted": ["dishwasher", "refrigerator"]})
+    assert guided_question(draft) == "budget"
+    patch = read_design_turn("5,000,000", draft)["patch"]
+    assert patch["needs"]["budget_krw"] == 5_000_000
+    assert patch["needs"]["budget_scope"] == "total"
+    assert patch["guide_budget_done"] is True
+    assert guided_question({**draft, **patch}) is None
 
 
 @pytest.mark.parametrize("prompt", ["새 가전을 추천해 줘", "새 가전 추가", "식기세척기 추천해 줘"])

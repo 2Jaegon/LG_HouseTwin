@@ -216,7 +216,7 @@ def test_server_passes_the_photo_to_the_real_ai_call(c, svc, pid, monkeypatch):
     monkeypatch.setenv("OPENAI_API_KEY", "test")
     monkeypatch.setattr(openai, "OpenAI", Fake)
     svc.ideator = ask_ideas
-    d = c.post(f"/api/projects/{pid}/assist", json={"prompt": "", "image": PHOTO}).json()
+    d = c.post(f"/api/projects/{pid}/assist", json={"prompt": "이 사진처럼 침실을 꾸며 줘", "image": PHOTO}).json()
     assert d["engine"] == "ai" and d["seen"] == "밝은 우드"
     assert sent["messages"][1]["content"][1]["image_url"]["url"].endswith(PNG)
 
@@ -264,3 +264,25 @@ def test_combo_says_which_appliance_went_elsewhere_when_the_kitchen_is_full(svc,
     for cb in r.json()["combos"]:
         if any(i["kind"] == "lg" for i in cb["items"]):
             assert {"name": "냉장고", "area": "주방"} in cb["away"]
+def test_kitchen_photo_without_text_uses_its_sampled_cabinet_colors(c, svc, pid, monkeypatch):
+    from recommender.style_ref import ReferenceAnalysis
+
+    ref = ReferenceAnalysis(referenceId="photo", title="나무 아일랜드 주방",
+                            photoSpace="kitchen", materialPreferences={"island": "#956d4d"},
+                            photoPins=[{"surface": "island", "x": 620, "y": 615, "kind": "wood", "hex": "#956d4d"}])
+    monkeypatch.setattr("core.ai_reference.analyze_pins", lambda *_args, **_kw: ref)
+    monkeypatch.setattr(svc, "design_request", lambda pid, body: {"request": body})
+    monkeypatch.setattr(svc, "_design_reply", lambda _: "주방 미리보기")
+    d = c.post(f"/api/projects/{pid}/assist", json={"prompt": "", "image": PHOTO}).json()
+    assert d["type"] == "design"
+    assert d["photo_pins"] == ref.model_dump(mode="json")["photoPins"]
+    assert d["design"]["request"]["spaces"] == ["kitchen"]
+    assert d["design"]["request"]["photo_ref"]["materialPreferences"]["island"] == "#956d4d"
+
+
+def test_unreadable_photo_without_text_offers_retry_and_keeps_saved_scene(c, svc, pid):
+    svc.ideator = lambda brief, *, image=None: None
+    before = svc.get_project(pid)
+    d = c.post(f"/api/projects/{pid}/assist", json={"prompt": "", "image": PHOTO}).json()
+    assert d["type"] == "photo_retry"
+    assert svc.get_project(pid) == before

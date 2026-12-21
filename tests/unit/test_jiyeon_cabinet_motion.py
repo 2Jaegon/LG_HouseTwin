@@ -64,7 +64,8 @@ def test_top_lid_does_not_invent_a_front_swing():
 def test_lid_open_height_is_blocked_by_shelf_50mm_above_body():
     result = check_pose(room(), lid(), Pose((2, 1), math.pi/2), others=[shelf(.95)])
     assert result.verdict.value == "no_fit"
-    assert any(r["code"] == "lid_open_height" and r["ref"] == "shelf" for r in result.reasons)
+    reason = next(r for r in result.reasons if r["code"] == "lid_open_height" and r["ref"] == "shelf")
+    assert (reason["have_mm"], reason["need_mm"], reason["short_mm"], reason["basis"]) == (950, 1448, 498, "official")
 
 
 def test_low_furniture_in_front_does_not_block_upward_lid():
@@ -97,7 +98,8 @@ def test_full_opened_width_detects_obstacle_outside_closed_body():
     side = {"placement_id":"side", "sku":"decor:cab_tall", "center_xz":[2.5,1.3],
             "yaw_rad":math.pi/2, "size_m":[.1,1,.1]}
     result = check_pose(room(), small_fridge(), Pose((2,1),math.pi/2), others=[side])
-    assert any(r["code"] == "open_envelope" and r["ref"] == "side" for r in result.reasons)
+    reason = next(r for r in result.reasons if r["code"] == "open_envelope" and r["ref"] == "side")
+    assert (reason["direction"], reason["have_mm"], reason["need_mm"], reason["short_mm"]) == ("right", 228.5, 407, 178.5)
     assert result.verdict.value == "no_fit"
 
 

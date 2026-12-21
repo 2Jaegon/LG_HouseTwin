@@ -71,6 +71,57 @@ def _pose(service, pid, oid):
     return [round(o.position[0], 3), round(o.position[2], 3)], round(o.yaw_rad, 4)
 
 
+def test_appliance_choice_preserves_the_existing_unit_when_all_products_fit(home):
+    client, service, pid, zid = home
+    fridge = _fridge(service, pid)
+    result = _plans(client, pid, zid, [DW, COOK], [(fridge, "move")], offer_appliance_replacement=True)
+    assert result["candidates"]
+    assert result.get("appliance_choice") is None
+    preview = _preview(client, pid, result["candidates"][0])
+    assert preview["ok"]
+    assert any(p["placement_id"] == fridge["placement_id"] and p["sku"] == FRIDGE
+               for p in preview["scene_state"]["placements"])
+
+
+def test_appliance_choice_previews_both_paths_and_only_replaces_on_apply(tmp_path):
+    zone = [[.4, 0], [4.05, 0], [4.05, 3.0], [.4, 3.0]]
+    try:
+        client, service, pid, zid = _home(tmp_path, [], zone)
+        fridge = _fridge(service, pid, (1.0, 1.6))
+        before = copy.deepcopy(service.get_project(pid)["scene_state"])
+        result = _plans(client, pid, zid, [DW, COOK], [(fridge, "move")], offer_appliance_replacement=True,
+                        island_shapes=[], island_functions=[])
+        assert not result["candidates"], result["note"]
+        choice = result.get("appliance_choice")
+        assert choice, (result["excluded"], result["appliance_problems"])
+        assert choice["existing"]["id"] == fridge["placement_id"]
+        assert choice["reason"]
+        keep = choice["keep"]
+        assert len(keep["unplaced"]) == 1 and keep["unplaced"][0]["sku"] in {DW, COOK}
+        kept = _preview(client, pid, keep["candidate"])
+        assert kept["ok"], kept
+        assert any(p["placement_id"] == fridge["placement_id"] for p in kept["scene_state"]["placements"])
+        refused = client.post(f"/api/projects/{pid}/assembly/candidates/apply",
+                              json={"spec": keep["candidate"]["spec"], "apps": keep["candidate"]["apps"]}).json()
+        assert not refused["ok"] and refused["issues"][0]["code"] == "partial_plan"
+        replacement = choice["replacement"]
+        alternative = replacement["candidate"]
+        assert service._modeled_installation(service.catalog.get(replacement["sku"]))
+        preview = _preview(client, pid, alternative)
+        assert preview["ok"], preview
+        planned = {p["sku"] for p in preview["scene_state"]["placements"] if not p.get("cab")}
+        assert {DW, COOK, replacement["sku"]} <= planned and FRIDGE not in planned
+        assert service.get_project(pid)["scene_state"] == before
+        apply = client.post(f"/api/projects/{pid}/assembly/candidates/apply",
+                            json={"spec": alternative["spec"], "apps": alternative["apps"]}).json()
+        assert apply["assembly_result"]["ok"], apply
+        assert client.post(f"/api/projects/{pid}/assembly/undo").status_code == 200
+        restored = service.get_project(pid)["scene_state"]["placements"]
+        assert [(p["placement_id"], p["sku"]) for p in restored] == [(fridge["placement_id"], FRIDGE)]
+    finally:
+        main.app.dependency_overrides.clear()
+
+
 def test_table_moves_and_existing_fridge_keeps_identity_with_new_built_ins(home):
     client, service, pid, zid = home
     fridge = _fridge(service, pid)
@@ -247,3 +298,43 @@ def test_furniture_turns_when_only_a_rotated_position_keeps_the_aisle(tmp_path):
         assert math.isclose(preview["scene_state"]["object_poses"]["table"]["yaw_rad"], move["yaw_rad"])
     finally:
         main.app.dependency_overrides.clear()
+
+
+def test_room_tag_does_not_fix_an_independent_furniture_placement(home):
+    from core.service_furniture_review import review_items
+
+    _, service, pid, zid = home
+    room = service.get_room(pid)
+    project = service.get_project(pid)
+    sofa = {"placement_id": "sofa", "sku": "decor:sofa", "center_xz": [1.5, 2.6],
+            "size_m": [1.4, .85, .8], "yaw_rad": 0, "zone_id": zid}
+    project["scene_state"]["placements"].extend([
+        sofa,
+        {**sofa, "placement_id": "cabinet", "sku": "decor:basecab", "center_xz": [4.8, 2.6]},
+        {**sofa, "placement_id": "outside_sofa", "center_xz": [1.5, 4.3]},
+    ])
+    assert set(review_items(service, room, project, ZONE)) == {"table", "sofa"}
+    assert set(review_items(service, room, project, ZONE, keep=["sofa"])) == {"table"}
+
+
+def test_compare_searches_joint_moves_even_when_the_original_layout_fits(monkeypatch):
+    from core import service_furniture_review as review
+
+    monkeypatch.setattr(review, "_entry_areas", lambda *_: ())
+    monkeypatch.setattr(review, "_candidate_access", lambda *_: ([], []))
+    monkeypatch.setattr(review, "_placements_for", lambda body, *_: [] if body["id"] == "chair" else [((body["xz"][0], 2.7), 0.)])
+    items = {
+        ident: {"body": {"id": ident, "xz": [x, 2.], "yaw": 0., "w": .5, "d": .5, "y0": 0., "y1": .8},
+                "placement": True}
+        for ident, x in [("table", 2.), ("sofa", 4.), ("chair", 5.)]
+    }
+    base = {"spec": {"area": [ZONE], "walls": []}, "assessment": {"rank_key": (10,)}}
+
+    def check(spec):
+        moves = spec.get("furniture_moves", [])
+        moved = {m["object_id"] for m in moves}
+        rank = (8,) if moved == {"table", "sofa"} else (10,)
+        return {"spec": spec, "res": {"assessment": {"rank_key": rank}}}
+
+    result = review.compare_rearrangements(None, None, {"scene_state": {}}, [base], items, check)
+    assert {m["object_id"] for m in result["spec"]["furniture_moves"]} == {"table", "sofa"}

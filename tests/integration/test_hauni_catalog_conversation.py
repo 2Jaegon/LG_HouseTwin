@@ -42,6 +42,35 @@ def draft(**changes):
                       "budget_scope": "total", "sort": "price_asc", "prefs": {}, "caps": {}}, **changes}
 
 
+def test_scanned_appliance_clear_and_model_recommendation_keep_placed_product(conversation):
+    client, service, pid = conversation
+    room = service._load_room(pid)
+    template = room.objects[0]
+    room.objects.extend([template.model_copy(update={"object_id": "scan-fridge", "category": "refrigerator"}),
+                         template.model_copy(update={"object_id": "scan-tv", "category": "television"})])
+    service._save_room(pid, room)
+    recommendation = service.assembly_recommendations(pid, needs={"wanted": ["dishwasher"]}, modeled_only=True)
+    group = recommendation["groups"][0]["skus"]
+    assert len(group) >= 2
+    sku = group[-1]
+    placed = service.place_at(pid, sku, [1.25, 1.2], 0.0, snap=False)["placement"]
+    response = client.post(f"/api/projects/{pid}/objects/scanned-appliances/clear")
+    assert response.status_code == 200
+    state = response.json()["scene_state"]
+    assert response.json()["removed"] == 2
+    assert set(state["hidden_objects"]) == {"scan-fridge", "scan-tv"}
+    assert [x["placement_id"] for x in state["placements"]] == [placed["placement_id"]]
+    retry = client.post(f"/api/projects/{pid}/objects/scanned-appliances/clear").json()
+    assert retry["removed"] == 0 and retry["version"] == response.json()["version"]
+    result = service.assembly_recommendations(pid, needs={"wanted": ["dishwasher"]}, modeled_only=True)
+    assert result["groups"][0]["skus"][0] == sku
+    assert all(service._modeled_installation(service.catalog.get(x)) for x in result["groups"][0]["skus"])
+    service.assembly_undo(pid)
+    state = service.get_project(pid)["scene_state"]
+    assert not state["hidden_objects"]
+    assert [x["placement_id"] for x in state["placements"]] == [placed["placement_id"]]
+
+
 def assist(conversation, prompt, state=None):
     client, service, pid = conversation
     before = copy.deepcopy(service.get_project(pid))
@@ -135,7 +164,7 @@ def test_registered_query_filtered_by_budget_is_not_reported_as_unregistered(con
 def test_every_actual_catalog_sku_through_design_api(conversation, batch):
     client, service, pid = conversation
     failures = []
-    products = [p for p in service.catalog.products if not p.demo_only]
+    products = [p for p in service.catalog.products if not p.demo_only and not p.withdrawn]
     # Independent projects per batch let xdist share the real HTTP checks without
     # concurrent mutations or omitting any catalog SKU.
     for product in products[batch::16]:
@@ -312,3 +341,14 @@ def test_wall_and_furniture_only_requests_bypass(conversation):
         r = client.post(f"/api/projects/{pid}/assembly/plans", json=plan)
         assert r.status_code == 200, r.text
         assert "kitchen_check" not in r.json()
+
+
+@pytest.mark.parametrize("prompt", ["G646GBB031 보고 싶어", "G646GBB031 담아줘", "냉장고 추천해 줘", "워시타워 보여줘"])
+def test_withdrawn_models_never_appear_or_get_picked_in_conversation(conversation, prompt):
+    """감사에서 뺀 모델(lineup.json의 withdrawn)은 모델명을 정확히 말해도 조회·선택되지 않는다."""
+    _, service, _ = conversation
+    withdrawn = {p.sku for p in service.catalog.products if p.withdrawn}
+    assert len(withdrawn) == 29
+    got = assist(conversation, prompt, draft(needs=None))
+    shown = {row["sku"] for row in (got.get("catalog_result") or {}).get("recommendations", [])}
+    assert not withdrawn & (shown | set((got.get("patch") or {}).get("skus") or []) | set(got.get("reference_candidates") or []))

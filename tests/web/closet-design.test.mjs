@@ -1,7 +1,7 @@
 // 붙박이장 디자인 판: 고른 문에 맞는 손잡이만, 지금 고른 것 표시, 글은 이름·숫자만
 import test from "node:test";
 import assert from "node:assert/strict";
-import { PRESETS, closetPanelHtml, elevation, focusKey, nextDesign, sameLook, shareable } from "../../apps/web/js/closetdesign.js";
+import { PRESETS, closetPanelHtml, elevation, focusKey, nextDesign, sameLook, shareable, wireClosetPanel } from "../../apps/web/js/closetdesign.js";
 
 const front = { id: "warmwhite_matte", label: "웜화이트 무광", hex: "#F3EFE7", kind: "matte" };
 const metal = { id: "black", label: "블랙", hex: "#262626", kind: "metal" };
@@ -101,4 +101,16 @@ test("다시 그린 뒤 돌아갈 단추를 안다: 문짝 수는 값이 바뀌�
   assert.equal(focusKey(b({ id: "closetAll" })), "#closetAll");
   assert.equal(focusKey(b({ dataset: { doors: "5" }, getAttribute: () => "문짝 늘리기" })), '[aria-label="문짝 늘리기"]');
   assert.equal(focusKey(b({ attributes: [{ name: "class", value: "x" }, { name: "data-fpart", value: "front" }, { name: "data-fin", value: "walnut" }] })), '[data-fpart="front"][data-fin="walnut"]');
+});
+
+// 답이 오기 전까지 화면의 '고른 것' 표시는 옛것이다. 세이지 → 네이비 → 세이지를 빠르게 누르면 마지막 세이지가 빠졌다
+test("저장하는 동안에는 골라져 보이는 것도 다시 고를 수 있다", () => {
+  const tile = { dataset: { fpart: "front", fin: "sage_matte" }, classList: { contains: (k) => k === "on" } };
+  const box = { querySelectorAll: (q) => (q === "[data-fpart]" ? [tile] : []), querySelector: (q) => (q === "#inspClose" ? {} : null) };
+  const picks = []; let saving = false;
+  wireClosetPanel(box, { tab() {}, pick: (p) => picks.push(p), busy: () => saving });
+  tile.onclick();
+  assert.deepEqual(picks, []); // 쉬고 있을 때는 이미 고른 것이라 저장하지 않는다
+  saving = true; tile.onclick();
+  assert.deepEqual(picks, [{ front: "sage_matte" }]);
 });

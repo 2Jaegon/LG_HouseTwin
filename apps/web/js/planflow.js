@@ -157,6 +157,7 @@ export function planRequest(fs) {
       id !== 'dining_recess' || (!review && fs.dining_mode === 'island'));
     if (review) {
       req.furniture_review = true;
+      if (needsKitchenCheck(fs)) req.offer_appliance_replacement = true;
       req.dining_mode = 'none';
       const keepObjects = [...new Set([
         ...Object.entries(fs.existing || {}).filter(([, entry]) => entry.mode === 'keep').map(([id]) => id),
@@ -237,6 +238,8 @@ export function countKo(labels) {
 }
 
 function hasAllSelected(fs, c) {
+  if (c.spec?.replace_appliance) return fs.applianceChoice === "replace" &&
+    c.id === fs.plans?.appliance_choice?.replacement?.candidate?.id;
   const available = appsList(c.apps || {});
   const retained = new Set(asList(c.rearrangement?.kept).filter(p => p.kind === 'appliance').map(p => p.id));
   const needed = [...photoSkus(fs), ...reuseIds(fs).filter(id => !retained.has(id)).map(id => fs.existing[id].sku)];
@@ -340,8 +343,14 @@ function cardHtml(c, fs, h, partial) {
   const actualSize=c.island?.actual_size_mm;
   const actualKnown=Array.isArray(actualSize)&&actualSize.length===2&&actualSize.every(n=>Number.isFinite(n)&&n>0);
   const islandSize=actualKnown?actualSize:c.spec?.island_size_mm;
+  const roleLabels = {tall:"키큰장", sink:"싱크", dishwasher:"식기세척기", prep:"손질대", cooktop:"조리기기"};
+  const workOrder = c.layout === "straight"
+    ? asList(c.walls?.[0]?.modules).filter(m=>m.tier==="base" && roleLabels[m.role])
+        .map(m=>roleLabels[m.role]).filter((label,i,items)=>label!==items[i-1]).join(" → ")
+    : "";
   return `<article class="pfl-card${on ? " on" : ""}${partial ? " part" : ""}" ${previewable && !consent ? `data-pf-card="${esc(c.id)}" tabindex="0" role="button" aria-pressed="${on}"` : 'role="group"'}>
     <header>${c.pick ? `<span class="pfl-role"><span class="kit-tag ${c.pick.role === "main" ? "ok" : "check"}">${esc(c.pick.role_ko)}</span>${c.pick.verification === "conditional" ? '<small>조건부 · 설치 전 확인이 남았어요</small>' : c.pick.verification === "checked" && !c.checks.length ?  '<small>설치 조건 확인 완료</small>' : ""}</span>` : ""}<b>${esc(c.layout_ko)}</b><span class="pfl-walls">${esc(walls)}</span></header>
+    ${workOrder ? `<p class="pfl-note"><b>가전·작업대 순서</b> ${esc(workOrder)}</p>` : ""}
     ${guided?`<div class="pfl-guided-card">
       <p><b>들어간 가전</b> ${photo&&!partial&&fitted.length?`선택한 가전 ${fitted.length}대 · `:""}${names.length ? names.map(esc).join(", ") : "새로 놓는 가전 없음"}</p>
       <p><b>달라지는 것</b> ${[furnitureChange,...(photoChanges.length ? photoChanges : [!furnitureChange && (changed[0] || c.layout_ko || "주방 구성"), omitted!==changed[0] ? omitted : null])].filter(Boolean).map(esc).join("<br>")}</p>
@@ -349,6 +358,7 @@ function cardHtml(c, fs, h, partial) {
       ${rearrangementHtml(c.rearrangement)}
     </div><details class="pfl-assessment"><summary>배치·설치 상세</summary>`:""}
     ${pickHtml(c)}
+    ${c.layout_reference ? `<p class="pfl-note"><b>참고 배치</b> ${esc(c.layout_reference.label)}</p>` : ""}
     ${islandShape ? `<p class="pfl-note">${esc(ISLAND_SHAPES.find(([id])=>id===islandShape)?.[1]||islandShape)} · ${{compact:'컴팩트',standard:'표준',generous:'여유형'}[c.spec?.island_variant]||'치수 확인 필요'}${islandSize?.length===2?` · ${actualKnown?'생성 치수':'설계 목표'} ${islandSize.map(n=>Number.isFinite(n)?n.toLocaleString('ko-KR'):'?').join(' × ')} mm`:''}</p>` : ''}
     ${dining&&['separate','island'].includes(dining.mode)?`<p class="pfl-note">${dining.mode==='island'?'식탁 겸용 아일랜드':'별도 식사 자리'}${Number.isInteger(dining.seats)?` · ${dining.seats}석`:''}${dining.dimensions_mm?.length===2?` · ${dining.dimensions_mm.map(n=>Number.isFinite(n)?n.toLocaleString('ko-KR'):'?').join(' × ')} mm`:''} · ${dining.confirmed===true?'확인한 예약 공간':'임시 예약 · 현장 확인 필요'}</p>`:''}
     ${furnitureHtml(c.furniture)}
@@ -398,7 +408,7 @@ function flowBody(fs, h) {
     return `<div class="pfl">${scope}${apps}${preview}${spaceFlowHtml(fs,h)}</div>`;
   }
   if(fs.areaFirst&&fs.no_appliances)return `<div class="pfl">${scope}${h.designApps?.()||''}${h.designPrefs?.()||''}</div>`;
-  if(fs.hauni&&fs.areaFirst&&fs.scope==='kitchen'&&!fs.pickMode&&!fs.catalogComparison)
+  if(fs.hauni&&fs.areaFirst&&fs.scope==='kitchen'&&(!fs.pickMode||fs.pickMode==='buy')&&!fs.catalogComparison)
     return `<div class="pfl">${scope}${h.designApps?.()||''}${fs.design_profile_id||fs.finish?.length?h.designPrefs?.()||'':''}</div>`;
   const manual = `<p class="pfl-manual"><button class="link" data-pf-manual>배치안 없이 벽 하나를 직접 고칠래요</button></p>`;
   // 하우니와 설계하기: 공간을 정하기 전에도 가전·원하는 구성을 고를 수 있다 (먼저 말한 것은 공간을 고를 때까지 남는다)
@@ -447,6 +457,7 @@ function furnitureReviewHtml(fs) {
   const keep = new Set(fs.keepFurniture || []);
   const places = items.length ? `<div class="pfl-keep" aria-label="기존 가구 자리"><p><b>기존 가구 자리</b> <small>옮겨도 되는 가구는 새 장과 함께 자리를 다시 잡아요</small></p><ul>${items.map(x => `<li><span>${esc(x.label)}</span><select data-pf-furniture-keep="${esc(x.id)}" aria-label="${esc(x.label)} 자리"><option value="move"${keep.has(x.id) ? "" : " selected"}>옮겨도 돼요</option><option value="keep"${keep.has(x.id) ? " selected" : ""}>현재 자리 유지</option></select></li>`).join("")}</ul><button type="button" class="link" data-pf-keep-all>기존 물건 모두 현재 자리 유지</button></div>` : "";
   return `<section class="pfl-step" data-panel-section="furniture-review" aria-label="기존 가구 확인">
+    <p>옮길 수 있는 기존 가전과 가구를 함께 배치해요.</p>
     ${places}
     ${count ? `<div class="re-acts"><span>치울 가구 ${count}개</span><button type="button" class="link" data-hd-furniture-undo aria-label="마지막으로 고른 가구 되돌리기">되돌리기</button></div>` : ""}
     <button type="button" class="primary" data-hd-start-preview${!planReady(fs)||fs.busy ? " disabled" : ""}>미리보기</button>
@@ -468,7 +479,7 @@ function planResultsHtml(fs,h) {
 
 /** 직접 고르기: 종류 칩 + 모델 검색 + 넣기 (예전 패널의 가전 목록 그대로) */
 export function manualPicker(fs, h) {
-  const all=h.allProducts?.()||h.products(null), categories=catalogCategories(all,fs.category_metadata||[]);
+  const all=(h.allProducts?.()||h.products(null)).filter(p=>!p.withdrawn), categories=catalogCategories(all,fs.category_metadata||[]);
   const list=catalogMatches(all,fs.q,fs.cat);
   const limit=fs.manualLimit||30;
   return `<section class="pfl-step pfl-manual-pick" data-panel-section="model-picker"><h4>모델 직접 고르기</h4><div class="hd-catalog-tools"><details data-hd-categories><summary>품목 · ${esc(categories.find(c=>c.id===fs.cat)?.label||"전체")} <small>변경</small></summary><div class="re-chips" role="tablist" aria-label="가전 품목"><button type="button" class="re-chip${!fs.cat?' on':''}" data-pf-cat="" role="tab" aria-selected="${!fs.cat}">전체</button>${categories.map(({id,label})=>`<button type="button" class="re-chip${fs.cat===id?' on':''}" data-pf-cat="${esc(id)}" role="tab" aria-selected="${fs.cat===id}">${esc(label)}</button>`).join('')}</div></details>
@@ -492,10 +503,31 @@ export function areaHtml(fs, h) {
     ${a.items.length ? `<p class="pfl-sub"><b>벽 앞 가구${picked ? ` · 치우기로 고른 가구 ${picked}개` : ""}</b> <small>치우기는 지우지 않고 숨겨요. '가구 치우기'에서 다시 보이게 할 수 있어요</small></p><ul class="pfl-list pfl-items">${items}</ul>` : ""}</div>`;
 }
 
+function applianceChoiceHtml(fs, h, choice) {
+  const selected = fs.applianceChoice;
+  const keep = choice.keep.candidate;
+  const alternate = choice.replacement;
+  const blocked = fs.busy || fs.reviewPreviewLoading ? " disabled" : "";
+  const price = Number.isFinite(alternate?.price_krw) ? ` · ${alternate.price_krw.toLocaleString("ko-KR")}원` : "";
+  return `<section class="pfl-conflict" aria-label="기존 가전 유지 또는 변경">
+    <p>기존 가전 <b>${esc(choice.existing.label)}</b> 포함 시 선택한 가전을 모두 넣을 배치안을 찾지 못했어요.</p>
+    <p>${esc(choice.reason)}</p>
+    ${alternate ? `<p><b>대체 모델</b> ${esc(alternate.label)} (${esc(alternate.sku)})${price}<br>이 모델로 바꾼 배치안에는 선택한 가전이 모두 들어가요.</p>` : "<p>전체 가전을 넣을 수 있는 대체 모델을 찾지 못했어요.</p>"}
+    <div class="re-acts">
+      <button type="button" class="ghost small" data-pf-appliance-choice="keep" aria-pressed="${selected === "keep"}"${blocked}>기존 가전 유지</button>
+      ${alternate ? `<button type="button" class="primary small" data-pf-appliance-choice="replace" aria-pressed="${selected === "replace"}"${blocked}>추천 모델로 변경</button>` : ""}
+    </div>
+    ${selected === "keep" && keep ? cardHtml(keep, fs, h, true) : ""}
+    ${selected === "keep" && !keep ? "<p>기존 가전은 현재 자리에 있어요. 함께 설치할 수 있는 배치안을 찾지 못했어요.</p>" : ""}
+    ${selected === "replace" && alternate ? cardHtml(alternate.candidate, fs, h, false) : ""}
+  </section>`;
+}
+
 export function plansHtml(fs, h) {
   if (fs.error) return `<p class="pfl-err">${esc(fs.error)}</p>`;
   const r = fs.plans;
   if (!r) return "";
+  if (r.appliance_choice) return applianceChoiceHtml(fs, h, r.appliance_choice);
   const np = r.not_placed.length ? `<div class="pfl-np"><b>배치하지 않은 모델</b><ul>${r.not_placed.map((x) => `<li>${esc(h.nameOf(x.sku))} <small>${esc(x.why)}</small></li>`).join("")}</ul></div>` : "";
   const k = r.conflicts;
   const conflict = !k ? "" : `<div class="pfl-conflict" role="status"><p class="pfl-msg">${esc(k.message)}</p><p class="pfl-sub"><b>함께 걸린 조건</b></p><ul class="pfl-checks">${asList(k.conditions).map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="pfl-sub"><b>이 중 하나를 바꾸면 돼요</b></p><ul class="pfl-checks">${asList(k.relax).map(x=>`<li>${esc(x.label)} <small>${x.verified ? "계산해 본 방법" : "아직 계산하지 않은 제안"}</small></li>`).join("")}</ul></div>`;
@@ -539,6 +571,13 @@ export function plansHtml(fs, h) {
 /** 카드 id로 카드 찾기 (전체·일부 둘 다) */
 export function findPlan(fs, id) {
   const r = fs.plans;
+  const choice = r?.appliance_choice;
+  if (choice && fs.applianceChoice === "keep" && choice.keep.candidate?.id === id) {
+    return { ...choice.keep.candidate, can_apply: false };
+  }
+  if (choice && fs.applianceChoice === "replace" && choice.replacement?.candidate.id === id) {
+    return choice.replacement.candidate;
+  }
   const c = (r && [...r.candidates, ...(r.clear_plans || []), ...r.partial, ...(r.work_plans || []), ...(r.dining_alternatives || [])].find((c) => c.id === id)) || null;
   return c && ((r.work_plans || []).includes(c) || (r.partial || []).includes(c) || c.unplaced?.length || !hasAllSelected(fs,c) || c.assessment?.installation?.status === "blocked")
     ? { ...c, can_apply: false, ...(c.assessment?.installation?.status === "blocked" ? { can_preview: false } : {}) } : c;

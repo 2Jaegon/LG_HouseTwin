@@ -47,3 +47,20 @@ def test_europe_plans_get_three_different_photo_references():
         used.add(r)
         got.append(r)
     assert len(set(got)) == 3
+
+
+def test_nordic_word_is_not_read_as_europe():
+    """'북유럽풍' 안의 '유럽풍'을 따로 읽지 않는다 (왼쪽부터 가장 긴 말)."""
+    assert style_words("북유럽풍으로 꾸며줘") == ["북유럽"]
+    r = interpret(style_words("북유럽풍으로 꾸며줘"))
+    assert r["axes"] == ["nordic"] and not r["spread"]
+
+
+def test_specific_word_narrows_a_wide_word():
+    """'클래식 유럽풍'은 유럽풍 셋 중 클래식 하나. 다시 묻거나 셋으로 나누지 않는다."""
+    r = interpret(style_words("클래식 유럽풍으로 꾸며줘"))
+    assert r["axes"] == ["french_classic"] and not r["spread"]
+    r = interpret(style_words("유럽풍인데 지중해 느낌으로"))
+    assert r["axes"] == ["mediterranean"] and not r["spread"]
+    r = interpret(style_words("모던한 유럽풍"))  # 유럽풍 셋에 없는 말은 예전처럼 꾸밈 말
+    assert r["axes"] == ["french_classic", "nordic", "mediterranean"] and r["modifiers"] == ["modern"]

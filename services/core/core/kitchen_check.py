@@ -17,7 +17,9 @@ def kitchen_check(pid, zone, room, scene, request, category, clear=()):
         return xz is not None and near_or_in(xz, zone["polygon_m"], 0)
 
     # Presence alone is not a choice. Compare the confirmed SKU with the live placement.
-    placements = [p for p in scene.get("placements", []) if not p.get("cab") and inside(p.get("center_xz"))]
+    hidden = set(scene.get("hidden_objects") or ()) | set(clear or ())
+    placements = [p for p in scene.get("placements", []) if p["placement_id"] not in hidden
+                  and not p.get("cab") and inside(p.get("center_xz"))]
     picked = request["existing"]
     confirmed = [p for p in placements if picked.get(p["placement_id"], {}).get("sku") == p["sku"]]
     to_move = [p for p in confirmed if picked[p["placement_id"]]["mode"] == "move"]
@@ -26,7 +28,6 @@ def kitchen_check(pid, zone, room, scene, request, category, clear=()):
     owned = [o for o in (scene.get("home") or {}).get("owned", []) if o.get("keep")]
     located = [o for o in owned if inside((o.get("place") or {}).get("center_xz")) or
                not o.get("place") and o.get("confirmed_zone_id") == zone["zone_id"]]
-    hidden = set(scene.get("hidden_objects") or ()) | set(clear or ())
     poses = scene.get("object_poses") or {}
     scans = [
         o for o in room.objects if o.object_id not in hidden

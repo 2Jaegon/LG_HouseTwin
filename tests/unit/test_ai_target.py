@@ -14,6 +14,15 @@ from core.ai_target import read_target, rule_target
     ("#866c2 왼쪽으로 45도 돌려", ("rotate", 0, 0, -45)),
     ("#866c2 반대로 돌려", ("rotate", 0, 0, 180)),
     ("#866c2 이건 뭐야?", ("none", 0, 0, 0)),
+    ("#866c2 이 벽에 맞춤장 설계해 줘", ("cabinet", 0, 0, 0)),
+    ("#866c2에 붙박이장 짜 줘", ("cabinet", 0, 0, 0)),
+    ("#866c2 수납장 만들어 줘", ("cabinet", 0, 0, 0)),
+    ("#866c2 맞춤가구 붙여 줘", ("cabinet", 0, 0, 0)),
+    ("#866c2 장 짜 줘", ("cabinet", 0, 0, 0)),
+    ("#866c2 여기에 맞춤장 넣고 싶어", ("cabinet", 0, 0, 0)),
+    ("#866c2 이 벽에 붙박이장 두고 싶어요", ("cabinet", 0, 0, 0)),
+    ("#866c2 맞춤장 왼쪽으로 30cm 옮겨 줘", ("move", -30, 0, 0)),
+    ("#866c2 수납장 돌려 줘", ("rotate", 0, 0, 90)),
 ])
 def test_rule_target(text, want):
     r = rule_target(text)

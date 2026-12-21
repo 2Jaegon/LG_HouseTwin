@@ -23,6 +23,8 @@ test('고르기 전에는 모든 영역, 고르면 그 영역만, 벽 한 면 �
   const fs = { areaFirst: true, zones: [kitchen, living, { zone_id: 'bad', polygon_m: [[0, 0]] }] };
   assert.deepEqual([ids(floorZones(fs).zones), floorZones(fs).picking], [['k', 'l'], true]);
   assert.deepEqual([ids(floorZones({ ...fs, zone: living }).zones), floorZones({ ...fs, zone: living }).picking], [['l'], false]);
+  const reselect = floorZones({ ...fs, zone: living }, true);
+  assert.deepEqual([ids(reselect.zones), reselect.picking], [['k', 'l'], true]);
   assert.deepEqual(floorZones({ ...fs, scope: 'wall' }), { zones: [], picking: false });
   assert.deepEqual(floorZones({ ...fs, ka: {} }), { zones: [], picking: false });
   assert.deepEqual(floorZones({ zones: [kitchen] }), { zones: [], picking: false });
@@ -61,11 +63,12 @@ async function hauni({ zones = [], made = [kitchen, living] } = {}) {
   return h;
 }
 
-test('영역 없는 새 집에서 하우니를 열면 채운 영역이 목록에 나오고 바닥에 모두 그려진다', async () => {
+test('하우니의 왼쪽 공간에는 영역 수정만 두고 새로 채운 영역은 3D 바닥에 그린다', async () => {
   const h = await hauni();
   assert.match(h.first, /등록 영역을 읽는 중/);
   await h.editor.zonesReady();
-  assert.match(h.mount.innerHTML, /data-hd-zone="k"/); assert.match(h.mount.innerHTML, /data-hd-zone="l"/);
+  assert.doesNotMatch(h.mount.innerHTML, /data-hd-zone=/);
+  assert.match(h.mount.innerHTML, /data-hd-mark-area>영역 수정/);
   assert.deepEqual(h.marks.at(-1), [['k', 'l'], true]);
   assert.deepEqual(ids(h.editor.designSummary().zones), ['k', 'l']);
   assert.equal(h.reads, 1);
@@ -84,14 +87,16 @@ test('이미 영역이 있으면 다시 읽지 않고 바로 그리고, 고르�
   assert.deepEqual(h.marks.at(-1), [[], false]);
 });
 
-test('방 이름을 몰라 못 채운 집은 한 번만 묻고 영역 표시하기를 남긴다. 못 읽으면 까닭과 다시 읽기', async () => {
+test('영역이 없거나 읽기 실패일 때도 왼쪽 공간에는 영역 수정만 남긴다', async () => {
   const none = await hauni({ made: [] });
   await none.editor.zonesReady(); await pause();
   assert.equal(none.reads, 1); assert.match(none.mount.innerHTML, /data-hd-mark-area/); assert.doesNotMatch(none.mount.innerHTML, /읽는 중/);
   none.editor.cancel();
   const bad = await hauni({ made: Error('연결이 끊겼어요') });
   await bad.editor.zonesReady();
-  assert.match(bad.mount.innerHTML, /연결이 끊겼어요/); assert.match(bad.mount.innerHTML, /data-ka-retry/);
+  assert.match(bad.mount.innerHTML, /연결이 끊겼어요/);
+  assert.doesNotMatch(bad.mount.innerHTML, /data-ka-retry/);
+  assert.match(bad.mount.innerHTML, /data-hd-mark-area>영역 수정/);
   bad.editor.cancel();
 });
 
@@ -116,6 +121,7 @@ test('편집기: 영역 읽기·채우기와 바닥 표시를 하우니 판에 �
   const src = read('js/remodel.js');
   assert.match(src, /readZones,/); assert.match(src, /markZones:/); assert.match(src, /zones: planZones\(\)/);
   assert.match(src, /await runEd\.zonesReady\?\.\(\)/);
+  assert.match(src, /!runEd\.hauni\?\.\(\).*runEd\.pickZoneAt\?\.\(p\)/);
   assert.match(read('js/viewerstart.js'), /setHomeEdit/);
   assert.match(read('js/homeinfo.js'), /if \(fill && !zones\.length && !filled\)/); // 위 도구 단추로 처음 열어도 채운다
 });

@@ -466,7 +466,7 @@ class AsmEditMixin:
         if zone is None:
             raise self._invalid("디자인 프로필을 적용할 주방 영역을 선택해 주세요")
         members = self._profile_members(p, zone)
-        ranked = design_profile.rank(words, limit=3)
+        ranked = design_profile.rank(words, limit=len(design_profile.profiles()))
         rows = []
         for row in ranked:
             profile = self._design_profile(row["profile_id"])
@@ -474,6 +474,8 @@ class AsmEditMixin:
                 continue
             # rank() is the public DTO; never add the raw profile/evidence/reference item.
             rows.append(copy.deepcopy(row))
+            if len(rows) == 3:
+                break
         visible = [group for group, ids in members.items() if ids]
         return {"zone_id": zone_id, "profiles": rows, "visible_groups": visible,
                 "scope_status": "checked" if visible else "check",

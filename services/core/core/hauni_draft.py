@@ -196,6 +196,10 @@ def read_design_turn(text: str, draft: dict | None = None, reader=None, *, produ
                       said.get("budget_krw") or said.get("caps") or said.get("clear_budget"))
     step = guided_question(d)
     text_value = text or ""
+    if step == "budget" and not said.get("budget_krw"):
+        amount = re.fullmatch(r"\s*[1-9][0-9]*(?:,[0-9]+)*\s*", text_value)
+        if amount and (won := int(amount[0].replace(",", ""))) <= 1_000_000_000:
+            said.update(budget_krw=won, budget_scope="total")
     if d.get("guide_survey") and said.get("budget_krw") and not said.get("budget_scope"):
         said["budget_scope"] = "total"
     wants_cutout = re.search(r"기존\s*상판|타공", text_value) and "cooktop" in categories_named(text_value)
@@ -230,7 +234,7 @@ def read_design_turn(text: str, draft: dict | None = None, reader=None, *, produ
                     patch["guide_fit_done"] = True
                 elif new_fit and new_fit != d.get("guide_fit"):
                     patch["guide_fit_done"] = False
-            if unknown and step == "budget":
+            if step == "budget" and (unknown or said.get("budget_krw") or said.get("caps") or said.get("unit_caps")):
                 patch["guide_budget_done"] = True
             if d.get("area_first") and d.get("zone_purpose") == "kitchen" and SPECIFIC_WALL.search(text_value):
                 patch["needs_wall"] = True
@@ -375,6 +379,12 @@ def read_area_turn(text: str, draft: dict, reader=None, *, products=()) -> dict:
     explicit = len(matched) == 1 and not ambiguous
     selected_id = matched[0]["zone_id"] if explicit else draft.get("zone_id") if not ambiguous and not matched else None
     selected = next((z for z in zones if z["zone_id"] == selected_id), None)
+    three_d_only = draft.get("zone_picker_3d")
+    if three_d_only and (not selected or selected_id != draft.get("zone_id")):
+        message = ("3D 화면에서 꾸밀 영역을 눌러 주세요." if zones else
+                   "왼쪽 영역 수정에서 꾸밀 공간을 먼저 표시해 주세요.")
+        patch = {"reset": True} if RESET.search(t) else {}
+        return {"patch": patch, "ask": {"key": "zone", "question": message, "choices": []}, "message": message}
     typed = reader and t and t not in _AREA_SAYS and not _AREA_ZONE_SAY.fullmatch(t)
     patch = dict(reader(t, draft.get("asked"))) if typed else read_patch(t)  # 말 읽기: LLM(core/ai_design.py) 또는 규칙
     patch.pop("scope", None)
@@ -393,7 +403,7 @@ def read_area_turn(text: str, draft: dict, reader=None, *, products=()) -> dict:
     needs_wall = purpose == "kitchen" and bool(SPECIFIC_WALL.search(t))
     if needs_wall:
         patch["needs_wall"] = True
-    if explicit:
+    if explicit and not three_d_only:
         patch.update(zone_id=selected["zone_id"], zone_name=area_label(selected), zone_purpose=selected.get("purpose"))
         if purpose == "kitchen":
             patch["scope"] = "kitchen"

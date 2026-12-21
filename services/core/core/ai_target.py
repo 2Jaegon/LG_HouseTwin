@@ -1,4 +1,4 @@
-"""하우니에 '#번호'로 집은 대상을 어떻게 고칠지 읽는다: 지우기 · 옮기기 · 돌리기.
+"""하우니에 '#번호'로 집은 대상을 어떻게 고칠지 읽는다: 지우기 · 옮기기 · 돌리기 · 그 벽에 맞춤장 설계.
 
 AI는 말을 동작 하나와 숫자로만 옮긴다. 어디로 옮길지·막히는지는 서비스(service_target)가 계산한다.
 키가 없거나 실패하면 같은 것을 규칙으로 읽는다.
@@ -20,14 +20,16 @@ log = logging.getLogger(__name__)
 
 class TargetEdit(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    action: Literal["remove", "move", "rotate", "none"] = Field(description="지우기·옮기기·돌리기. 셋 다 아니면 none")
+    action: Literal["remove", "move", "rotate", "cabinet", "none"] = Field(
+        description="지우기·옮기기·돌리기·맞춤장 설계(cabinet). 모두 아니면 none")
     right_cm: float = Field(0, ge=-1000, le=1000, description="대상 앞에 서서 볼 때 오른쪽 +, 왼쪽 - (cm)")
     forward_cm: float = Field(0, ge=-1000, le=1000, description="대상 앞쪽 +, 뒤쪽(등 쪽) - (cm)")
     turn_deg: float = Field(0, ge=-360, le=360, description="위에서 볼 때 시계 방향 +, 반시계 - (도)")
 
 
 SYSTEM = """고객이 집 3D 화면에서 고른 대상(#번호)을 어떻게 바꿀지 말한다. 대상 정보는 아래에 있다.
-말을 동작 하나로만 옮겨라: remove(지우기·빼기·치우기), move(옮기기), rotate(돌리기), 그 밖은 none.
+말을 동작 하나로만 옮겨라: remove(지우기·빼기·치우기), move(옮기기), rotate(돌리기),
+cabinet(그 자리에 맞춤장·수납장·붙박이장을 설계하거나 만들기), 그 밖은 none.
 move는 말한 거리만 cm로. 왼쪽·오른쪽은 대상 앞에 서서 볼 때 기준. 거리를 말하지 않았으면 0.
 rotate는 말한 각도. 각도를 말하지 않았으면 90, 반대로·뒤로 돌리면 180, 왼쪽(반시계)으로 돌리면 음수.
 짐작하지 마라."""
@@ -37,6 +39,8 @@ ROTATE = re.compile(r"돌려|돌리|회전")
 DEG = re.compile(r"(\d+(?:\.\d+)?)\s*도")
 DIST = re.compile(r"(\d+(?:\.\d+)?)\s*(cm|센티|센치|mm|밀리|m|미터)", re.I)
 UNIT_CM = {"cm": 1, "센티": 1, "센치": 1, "mm": 0.1, "밀리": 0.1, "m": 100, "미터": 100}
+# 맞춤장 설계: 장 이름과 만들기 말이 함께 있을 때만 ("맞춤장 왼쪽으로 옮겨"는 옮기기)
+CABINET = re.compile(r"(맞춤\s*(장|가구)|수납장|붙박이|빌트인|(^|\s)장)(?=.*(설계|짜|만들|넣|달아|붙여|놓|배치|두고|원해|싶))")
 MOVE = re.compile(r"옮겨|옮기|이동|밀어|당겨|붙여|쪽으로")
 
 
@@ -44,6 +48,8 @@ def rule_target(text: str) -> TargetEdit:
     t = re.sub(r"#[0-9a-f]{4,8}", " ", text or "", flags=re.I)
     if REMOVE.search(t):
         return TargetEdit(action="remove")
+    if CABINET.search(t):
+        return TargetEdit(action="cabinet")
     if ROTATE.search(t):
         m = DEG.search(t)
         deg = float(m.group(1)) if m else (180.0 if re.search(r"반대|뒤로|거꾸로", t) else 90.0)
