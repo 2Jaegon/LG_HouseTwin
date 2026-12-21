@@ -67,7 +67,7 @@ export function createCursor(doc = document) {
 }
 
 /** 대화 → 질문 → 커서로 놓기. deps는 remodel.js가 넘긴다:
- *  post, toast, openBot(open), alive(), spots(sku, replace) 자리·색,
+ *  post, toast, openBot(open), botOpen() 대화창이 열려 있는지, alive(), spots(sku, replace) 자리·색,
  *  libTab() 목록 탭 단추, openCatalog(), searchBox(), search(text) 목록 거르기 → 이전 값, card(sku) 목록 카드,
  *  spotScreen(xz) 3D 자리의 화면 좌표(보이게 돌린 뒤), placed(id) 화면 좌표, remove(id), place(sku, spot) → 배치, batch(fn) 되돌리기 한 번,
  *  name(sku) 제품 이름.
@@ -312,12 +312,13 @@ export function agentFlow(deps) {
     // 건너뛰기만 한다: 그 누름·Esc가 아래 화면(3D 고르기·창 닫기)까지 가지 않게
     const skip = (e) => { if (e.type === "pointerdown" || e.key === "Escape") { e.stopPropagation(); e.preventDefault(); cursor.skip(); } };
     addEventListener("pointerdown", skip, true); addEventListener("keydown", skip, true);
+    const wasOpen = deps.botOpen?.() ?? true; // 계산하는 동안 X로 닫았으면 끝난 뒤에도 닫아 둔다
     deps.openBot(false); // 휴대폰에서는 대화창이 3D를 가린다
     cursor.show();
     try { await fn(cursor); } finally {
       removeEventListener("pointerdown", skip, true); removeEventListener("keydown", skip, true);
       cursor.hide();
-      deps.openBot(true);
+      if (wasOpen) deps.openBot(true);
     }
   }
 

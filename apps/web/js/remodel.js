@@ -6205,7 +6205,7 @@ export async function customer(pid) {
   // ---- 하우니가 직접 놓기 (hauniact.js): 지금 집에서 갈리는 것만 묻고, 가상 커서로 목록에서 찾아 3D 자리에 놓는다 ----
   const shown = (el) => { const r = el?.getBoundingClientRect(); return r && r.width && r.height ? el : null; };
   const agent = agentFlow({
-    alive: () => studio.isConnected, openBot, name: nameOf,
+    alive: () => studio.isConnected, openBot, botOpen: () => bot.classList.contains("open"), name: nameOf,
     scroll: () => { botLog.scrollTop = botLog.scrollHeight; },
     spots: (sku, replace) => post(`/api/projects/${pid}/agent-spots`, { sku, replace }),
     libTab: () => shown(document.querySelector('#libTabs [data-tab="lg"]')),
@@ -6482,14 +6482,14 @@ export async function customer(pid) {
     };
     syncZones(); // 빈 바닥을 누르면 그 영역이 대상이라 영역을 보여 준다
   };
-  // 하우니가 짠 맞춤장을 설계 창에 띄운다. 같은 벽을 여는 중이면 그 창에 바로, 아니면 그 벽으로 연다 (대화창은 닫지 않는다)
+  // 하우니가 짠 맞춤장을 설계 창에 띄운다. 같은 벽을 여는 중이면 그 창에 바로, 아니면 그 벽으로 연다
+  // (대화창은 커서가 끝난 뒤 hauniact가 열려 있던 대로 되돌린다. 계산 중에 닫았으면 닫힌 채로)
   // 열린 설계 창에 저장 안 한 다른 변경이 있으면 버리지 않고 그 창의 '저장하지 않은 변경' 물음을 띄운다
   const openCabPlan = async (plan) => {
     if (runEd?.wallId?.() === plan.wall_id && runEd.applyPlan(plan)) return true;
     if (runEd?.dirty?.()) { runEd.requestClose(); return false; }
     if (studio.dataset.view !== "3d") setView("3d");
     const ok = await openRun({ wall_id: plan.wall_id, toward_xz: plan.inward_xz, room: plan.room, plan });
-    if (ok) openBot(true);
     return !!ok && runEd?.wallId?.() === plan.wall_id;
   };
   botForm.onsubmit = (e) => {
