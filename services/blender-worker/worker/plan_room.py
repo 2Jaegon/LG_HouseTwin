@@ -121,6 +121,9 @@ class PlanRead(BaseModel):
     dim_values: SkipJsonSchema[dict[str, list[list[float]]]] = Field(default_factory=dict)  # AI가 읽은 치수 숫자
     spaces: SkipJsonSchema[list[PlanSpace]] = Field(default_factory=list)  # 칸마다 방 이름 (worker/plan_spaces.py)
     symbols: SkipJsonSchema[list[PlanSymbol]] = Field(default_factory=list)  # 욕조·변기·세면대 기호 (worker/plan_symbols.py)
+    # 도면 방위표(N 화살표)의 방향: 그림 위쪽에서 북쪽까지 시계 방향 각도. 방위표가 없으면 None (core/plan_read.read_north)
+    north_deg: SkipJsonSchema[float | None] = None
+    north_checked: SkipJsonSchema[bool] = False  # 방위표를 물어봤는지 (예전 캐시는 False → 방위표만 다시 묻는다)
 
 
 def _straighten(w: PlanWall) -> PlanWall:
