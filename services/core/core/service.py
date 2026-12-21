@@ -186,7 +186,8 @@ class Catalog:
                     v["tabletop"] = can_sit(self.get(v["sku"]))  # 식탁·아일랜드 위에 올려 둘 수 있는 가전
                     v["slot"] = slotable(self.get(v["sku"]))  # 하부장·키큰장 칸에 끼워 넣는 빌트인
                     v["mount"] = mount_kind(self.get(v["sku"]))  # 벽에 걸거나(wall) 붙여(flush·builtin) 설치하는 제품
-                    v["thumb"] = f"img/products/{v['sku']}.webp" if (photos / f"{v['sku']}.webp").exists() else None
+                    v["thumb"] = next((f"img/{d}/{v['sku']}.webp" for d in ("products", "demo")  # demo: 시연용 가상 제품 (demo_showcase.json)
+                                       if (photos.with_name(d) / f"{v['sku']}.webp").exists()), None)
                     v["photo_url"] = official_photos.get(v["sku"])
         return self._families
 

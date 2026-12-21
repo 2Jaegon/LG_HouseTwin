@@ -58,7 +58,7 @@ uv run python -m worker.converter X.usdz  # USDZ → room.json 출력
 
 ## 금지 사항
 - 카탈로그(`data/catalog/products.json`)에 LGE.COM에서 확인하지 않은 값을 넣지 않는다. 모르면 `null`. 모든 항목에 `source_url`, `source_checked_at`. 출처는 `docs/catalog-sources.md`에 기록.
-- `demo_fixture.json`은 가상 데이터다. 발표 화면에서 실제 제품처럼 보이게 하지 않는다(웹에 "가상" 배지가 뜬다).
+- `demo_fixture.json`과 `demo_showcase.json`은 가상 데이터다. 발표 화면에서 실제 제품처럼 보이게 하지 않는다(웹에 "가상" 배지가 뜬다). `demo_showcase.json`은 설정과 상관없이 배포 서버에도 늘 나오니 시연에 쓸 것만 두고, 시연이 끝나면 비운다.
 - 서버가 팀원의 Claude/ChatGPT **구독 로그인(OAuth 토큰)으로 LLM을 호출하는 코드**를 만들지 않는다 (기획 §7).
 - 시연 경로에 임의 Python/Blender 코드 실행 도구를 넣지 않는다.
 - 공개 주소로 MCP를 열 때 `MCP_HTTP_TOKEN` 없이 열지 않는다 (서버가 시작을 거부함).

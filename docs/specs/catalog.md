@@ -1,6 +1,7 @@
 # 카탈로그 스펙 (기획 §8.4)
 
 - 실데이터: `data/catalog/products.json` · 가상 데이터: `data/catalog/demo_fixture.json` (`demo_only: true`, 이름 앞 `[가상]`)
+- 시연용 가상 데이터: `data/catalog/demo_showcase.json`. `CATALOG_INCLUDE_DEMO`와 상관없이 늘 읽어서 배포 서버 목록에도 '가상' 배지와 함께 나온다. 화면 모델은 `apps/web/models/demo/`, 카드 사진은 `apps/web/img/demo/`에 따로 둔다 (전달받은 제품 모델·사진 폴더와 섞지 않는다). 가상 제품의 설치 여유는 실제 모델에 빌려주지 않는다 (`cabinet_fit._known_rows`)
 - 스키마: `core.models.Product` (정의에 없는 필드 거부). 치수 mm.
 - 규칙
   1. 값은 **LGE.COM 제품 페이지에 적힌 것만** 옮긴다. 확인 못한 값은 `null`. 추정·다른 모델 값 차용 금지.

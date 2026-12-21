@@ -41,7 +41,8 @@ def storage_dir() -> Path:
 
 
 def catalog_paths() -> list[Path]:
-    paths = [ROOT / "data" / "catalog" / "products.json"]
+    # demo_showcase.json: 시연에 쓰는 가상 제품. 배포 서버에서도 '가상' 배지를 달고 늘 나온다 (demo_fixture.json은 켰을 때만)
+    paths = [ROOT / "data" / "catalog" / "products.json", ROOT / "data" / "catalog" / "demo_showcase.json"]
     if os.getenv("CATALOG_INCLUDE_DEMO", "0") == "1":
         paths.append(ROOT / "data" / "catalog" / "demo_fixture.json")
     return paths

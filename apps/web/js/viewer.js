@@ -20,6 +20,7 @@ import { onPlane, grabOffset } from "./surfmove.js";
 import { PRODUCT_SURFACE_MAX_M, SCANNED_TOPS, hostAt, placementTops, topAt } from "./stacktops.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { coversCase, finishPart, materialLabel, surfaceKind, surfaceLook } from "./surface.js";
+import { MODEL_INDEXES, mergeModelIndex } from "./modelindex.js";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { GTAOPass } from "three/addons/postprocessing/GTAOPass.js";
@@ -167,7 +168,8 @@ function loadModel(sku) {
     pending.set(sku, job);
     return job;
   }
-  modelIndex ??= fetch(MODEL_DIR + "index.json").then((r) => (r.ok ? r.json() : { models: {} })).catch(() => ({ models: {} }));
+  // 전달받은 제품 모델 목록 + 시연용 가상 제품 모델 목록 (modelindex.js)
+  modelIndex ??= Promise.all(MODEL_INDEXES.map((u) => fetch(u).then((r) => (r.ok ? r.json() : { models: {} })).catch(() => ({ models: {} })))).then(([idx, demo]) => mergeModelIndex(idx, demo));
   // 본체와 떨어져 같이 놓이는 부품 (정수기 파우셋 등). offset_m = 본체 바닥 가운데 기준 [x, 위, 앞]
   companionIndex ??= fetch(MODEL_DIR + "companions.json").then((r) => (r.ok ? r.json() : { models: {} })).catch(() => ({ models: {} }));
   const job = Promise.all([modelIndex, companionIndex]).then(([idx, comps]) => {

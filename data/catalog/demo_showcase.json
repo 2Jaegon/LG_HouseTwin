@@ -1,0 +1,46 @@
+{
+  "_note": "⚠️ 시연용 가상 데이터. LGE.COM 실제 제품 값이 아니다. demo_fixture.json과 달리 CATALOG_INCLUDE_DEMO와 상관없이 늘 읽어서 배포 서버 목록에도 '가상' 배지와 함께 나온다. 시연이 끝나면 products를 비운다. 치수는 시연에 쓰는 실제 상자를 잰 값이고, 이격·문 열림 0은 상자라서 둔 가상 값이다.",
+  "products": [
+    {
+      "sku": "DEMO-WM-01",
+      "name": "[가상] 시연용 미니 세탁기",
+      "category": "washer",
+      "zone_fit": [
+        "utility"
+      ],
+      "install_type": "freestanding",
+      "product_dims_mm": {
+        "w": 284,
+        "h": 487,
+        "d": 329
+      },
+      "required_space_mm": {
+        "w": null,
+        "h": null,
+        "d": null
+      },
+      "clearance_mm": {
+        "side": 0,
+        "top": 0,
+        "back": 0
+      },
+      "door_swing_mm": 0,
+      "spec_notes": [
+        "크기 (WxHxD) 284 x 487 x 329: 시연용 상자 실측",
+        "이격·문 열림 0: 문이 없는 상자라서 둔 가상 값. LG 설치 기준이 아니다"
+      ],
+      "cmf_options": [
+        {
+          "color": "화이트",
+          "material": null,
+          "finish": "matte",
+          "hex_approx": "#F1F0EC"
+        }
+      ],
+      "source_url": null,
+      "source_checked_at": null,
+      "model_3d": null,
+      "demo_only": true
+    }
+  ]
+}
