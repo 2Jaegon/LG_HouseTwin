@@ -32,11 +32,12 @@ export function shaderGate(maxMs = 3000) {
   let n = 0;
   return {
     get busy() { return n > 0; },
-    prepare(renderer, scene, camera) {
+    /** obj만 준비하고 빛·그림자는 target 장면 기준. 놓은 제품까지 넣으면 그 사이 다시 그려 지운 재질에서 three가 오류를 내고 멈춘다 */
+    prepare(renderer, obj, camera, target = obj) {
       if (!renderer?.compileAsync) return Promise.resolve();
       n += 1;
       let job, timer;
-      try { job = Promise.resolve(renderer.compileAsync(scene, camera, scene)).catch(() => {}); } catch { job = Promise.resolve(); }
+      try { job = Promise.resolve(renderer.compileAsync(obj, camera, target)).catch(() => {}); } catch { job = Promise.resolve(); }
       return Promise.race([job, new Promise((r) => (timer = setTimeout(r, maxMs)))]).then(() => { clearTimeout(timer); n -= 1; });
     },
   };

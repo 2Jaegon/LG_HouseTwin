@@ -121,6 +121,22 @@ def test_align_front_then_pantry_handle_blocks_door(c, pid):
     assert pantry["cab"]["outer_mm"]["d"] == 720
 
 
+def test_align_front_deepens_the_fridge_bay_to_a_deeper_kimchi_bay(c, pid):
+    # 냉장고장 옆에 더 깊은 김치냉장고 칸(787)을 붙이면 김치냉장고가 67 mm 튀어나왔다. '앞면 맞추기'는 얕은 가전 칸을 깊은 쪽에 맞춘다
+    # (가전 칸끼리는 얕게 줄일 수 없다: 김치냉장고 몸체가 737) (지예 12-22)
+    fr = placed_fridge(c, pid)
+    rows = {"base": [{"preset": "bay_fridge", "app": {"id": fr["placement_id"]}}, {"preset": "bay_fridge", "app": {"sku": "Z330MEEF11"}}], "wall": []}
+    body = {"wall_id": fr["wall_id"], "room": "kitchen", "rows": rows, "anchor_app": fr["placement_id"]}
+    r = c.post(f"/api/projects/{pid}/runs/preview", json={**body, "align_front": True})
+    assert r.status_code == 200, r.text
+    cabs = [x for x in r.json()["scene_state"]["placements"] if (x.get("cab") or {}).get("kind") == "fridge"]
+    assert sorted(x["cab"]["outer_mm"]["d"] for x in cabs) == [787, 787]
+    cab, _ = bay_of(r.json()["scene_state"])
+    items = {i["code"]: i for g in cab["cab_check"]["review"]["groups"] for i in g["items"]}
+    assert items["front_r"]["verdict"] == "fit" and items["front_line"]["verdict"] == "fit"
+    assert any("앞면" in n for n in r.json()["notes"])
+
+
 def test_existing_cabinet_measured_values_survive_appliance_change(c, pid):
     fr = placed_fridge(c, pid)
     rows = {"base": [{"preset": "bay_fridge", "mode": "existing", "measured_mm": {"w": 925, "h": 1880, "d": None},

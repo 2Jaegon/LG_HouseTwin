@@ -121,3 +121,20 @@ def read_request(text: str, *, kitchen_active: bool = False, has_design: bool = 
     if design:
         return out("design_request")
     return out("other")
+
+
+# ---- 포인터로 고른 벽·영역에 '주방 꾸며 줘' (지예 12-22): 그 벽 하나 맞춤장이 아니라 공간 꾸미기 ----
+SPACE_MAKE = re.compile(r"꾸미|꾸며|꾸밀|만들|설계|리모델링|리모델|인테리어|새로\s*짜|배치해")
+SPACE_CLEAR = re.compile(r"제거|치우|치워|비우|비워|없애|지우|지워|철거")
+SPACE_FILL = re.compile(r"추천대로|추천해\s*준\s*대로|알아서|맡길|맡겨|(?:모두|전부|다)\s*(?:너|네|니)|네가\s*골라|가전까지")
+SPACE_NOT = re.compile(r"맞춤\s*장|수납장|붙박이|벽지|바닥재|옮겨|돌려")
+
+
+def read_space(text: str) -> dict | None:
+    """'주방 꾸며 줘'·'주방 만들어 줘' → {space, clear(있던 것 치우기), fill(가전까지 추천대로), style_words}. 아니면 None.
+    맞춤장·벽지·옮기기 말은 각자 길로 (None)."""
+    t = " ".join((text or "").split())
+    if "kitchen" not in _spaces(t) or not SPACE_MAKE.search(t) or SPACE_NOT.search(t):
+        return None
+    return {"space": "kitchen", "clear": bool(SPACE_CLEAR.search(t)), "fill": bool(SPACE_FILL.search(t)),
+            "style_words": style_words(t)}
