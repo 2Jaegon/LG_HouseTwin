@@ -226,7 +226,7 @@ function rearrangementHtml(r) {
     : `${x.label} · 같은 제품 그대로`);
   const kept = asList(r.kept).map(x => `${esc(x.label)}${x.reason ? ` <small>${esc(x.reason)}</small>` : ""}`);
   const row = (label, items, raw = false) => `<p><b>${label}</b> ${items.length ? items.map(x => raw ? x : esc(x)).join("<br>") : "없음"}</p>`;
-  return `<div class="pfl-rearrange">${row("옮긴 기존 물건", moved)}${row("제자리에 둔 물건", kept, true)}${row("새로 넣은 가전·빌트인", addedLabels(r.added))}${asList(r.removed).length ? row("치우는 물건", r.removed.map(x => x.label)) : ""}${row("확인 필요", asList(r.checks))}</div>`;
+  return `<div class="pfl-rearrange">${row("옮긴 기존 물건", moved)}${row("제자리에 둔 물건", kept, true)}${row("새로 넣은 가전·빌트인", addedLabels(r.added))}${asList(r.removed).length ? row("치우는 물건", r.removed.map(x => x.label)) : ""}${asList(r.checks).length ? row("확인 필요", r.checks) : ""}</div>`;
 }
 export const runLabel = (scope) => (scope === "wall" ? "이 벽 배치안 보기" : "주방 전체 배치안 보기");
 export const samePlanRequest = (fs, req) => JSON.stringify(planRequest(fs)) === JSON.stringify(req) && planRequest(fs)._context === req._context;

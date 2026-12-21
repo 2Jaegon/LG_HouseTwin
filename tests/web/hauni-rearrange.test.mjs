@@ -44,6 +44,14 @@ test("result card separates moved, kept, newly added and to-check items", () => 
   assert.match(html, /새 맞춤장: 하부장 2개/);
 });
 
+test("the card never says nothing needs checking while install checks remain", () => {
+  const fs = design();
+  fs.plans = plans([card({ checks: ["인덕션 전용 회로"], rearrangement: { ...rearrangement, checks: [] } })]);
+  const html = plansHtml(fs, h);
+  assert.match(html, /설치 전 확인할 것<\/b> 현장 정보 확인 필요 · 1개/);
+  assert.doesNotMatch(html, /<b>확인 필요<\/b> 없음/);
+});
+
 test("a removal-only plan asks 'show removal' or 'keep it' and keeping it changes nothing saved", () => {
   const clearing = card({ id: "c1", furniture_changes: { moves: [], hide: [{ object_id: "table", label: "식탁" }] },
                           clears: [{ id: "table", label: "식탁" }] });
