@@ -376,6 +376,89 @@ def test_photo_finish_recovers_surface_selection_when_model_omits_it(
     assert service.get_project(pid) == before
 
 
+def _photo_floor(tone):
+    from recommender.style_ref import DetailPreferences, Materials, ReferenceAnalysis
+
+    return ReferenceAnalysis(
+        referenceId="photo", title="검수용 마감",
+        materialPreferences=Materials(floor=tone),
+        detailPreferences=DetailPreferences(floor_kind="wood"),
+    ).model_dump()
+
+
+def test_repeat_photo_keeps_first_preview_finishes_after_service_restart(living, monkeypatch):
+    from core import ai_main_hauni
+    from core.service import Service
+    from core.service_main_hauni import PHOTO_FINISH_KIND
+
+    client, service, pid, _ = living
+    prompt = "이 사진처럼 전체 분위기 바꿔줘"
+    before = service.get_project(pid)
+    monkeypatch.setattr(service, "_read_photo", lambda *_, **__: _photo_floor("#E5DCC3"))
+    monkeypatch.setattr(ai_main_hauni, "decide", lambda *_: model_decision(
+        "current_style", current_edit={"surfaces": ["floor"]},
+    ))
+    first = client.post(f"/api/projects/{pid}/assist", json={
+        "prompt": prompt, "image": IMAGE, "main_chat": {},
+    }).json()
+    assert first["status"] == "preview"
+    assert service.get_project(pid) == before
+    assert execute(living, first["turn_token"]).json()["changed"]
+    service.assembly_undo(pid)
+    placed = service.place_at(pid, "decor:chair", [1.3, 1.3], snap=False, slot=False)["placement"]
+    current = service.get_project(pid)
+
+    reopened = Service(storage=service.root)
+
+    def unexpected_model(*_, **__):
+        pytest.fail("the same photo and request called a model again after reopening the service")
+
+    monkeypatch.setattr(reopened, "_read_photo", unexpected_model)
+    monkeypatch.setattr(ai_main_hauni, "decide", unexpected_model)
+    repeated = reopened.main_chat_turn(pid, f"  {prompt}  ", {}, image=IMAGE)
+    assert repeated["status"] == "preview"
+    assert repeated["scene_state"]["finish_ids"] == first["scene_state"]["finish_ids"]
+    assert repeated["turn_token"] != first["turn_token"]
+    assert placed in repeated["scene_state"]["placements"]
+    assert reopened.get_project(pid) == current
+    recipe, = reopened.db.list(PHOTO_FINISH_KIND, parent=pid)
+    assert set(recipe) == {"zone_id", "style", "surfaces", "reference_analysis"}
+    assert set(recipe["reference_analysis"]) == {"referenceId", "title", "materialPreferences", "detailPreferences"}
+    reopened.delete_project(pid, None, share_token=current["share_token"])
+    assert reopened.db.list(PHOTO_FINISH_KIND, parent=pid) == []
+
+
+def test_concurrent_photo_previews_use_the_first_saved_finish_recipe(living, monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+
+    from core import ai_main_hauni
+
+    _, service, pid, _ = living
+    before = service.get_project(pid)
+    ready = Barrier(2, timeout=10)
+    tones = iter(["#E5DCC3", "#5C3A20"])
+
+    def observe(*_, **__):
+        tone = next(tones)
+        ready.wait()
+        return _photo_floor(tone)
+
+    monkeypatch.setattr(service, "_read_photo", observe)
+    monkeypatch.setattr(ai_main_hauni, "decide", lambda *_: model_decision(
+        "current_style", current_edit={"surfaces": ["floor"]},
+    ))
+
+    def run():
+        return service.main_chat_turn(pid, "이 사진처럼 바닥만 바꿔줘", {}, image=IMAGE)
+
+    with ThreadPoolExecutor(max_workers=2) as jobs:
+        first, second = [job.result() for job in (jobs.submit(run), jobs.submit(run))]
+    assert first["status"] == second["status"] == "preview"
+    assert first["scene_state"]["finish_ids"] == second["scene_state"]["finish_ids"]
+    assert service.get_project(pid) == before
+
+
 def test_photo_handoff_carries_style_and_keeps_confirmed_appliances(living, monkeypatch):
     from core import ai_main_hauni
 

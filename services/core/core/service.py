@@ -70,7 +70,7 @@ from .service_combos import ComboMixin
 from .service_cooktop import CooktopMixin
 from .service_design import DesignMixin
 from .service_design_text import DesignTextMixin
-from .service_main_hauni import MainHauniMixin
+from .service_main_hauni import PHOTO_FINISH_KIND, MainHauniMixin
 from .service_area_design import AreaDesignMixin
 from .service_doors import DoorMixin
 from .service_fix import FixMixin
@@ -467,6 +467,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         with self._ho_lock(pid):  # 역할 링크도 같이 끊는다. 보내는 중이면 다 보낸 뒤에 지운다
             self._ho_drop(pid)
             self.db.delete("project", pid)
+            self.db.delete_by_parent(PHOTO_FINISH_KIND, pid)
         self.db.audit("project_deleted", user["user_id"] if user else None, {"project_id": pid})
         shutil.rmtree(self.pdir(pid), ignore_errors=True)
 
