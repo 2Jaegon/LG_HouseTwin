@@ -16,7 +16,7 @@ import { CEIL_TIP } from "./ceiling.js";
 import { mergeApplianceSeeds } from "./applianceentry.js";
 import { CONSTRUCTION, applyPatch, applyCatalogResponse, adoptCatalogComparison, designAppsHtml, designPanelHtml, designPrefsHtml, designStyleHtml, designSummary, displayedDesignSkus, draftOf, existingAppliances, restoreDraft, setExisting, touch, selectDesignZone, designZoneAt, designRegionToken, chooseApplianceMode, addDesignSku, recommendedExisting } from "./designdraft.js";
 import { loadRecommendations, recommendationKey } from "./kitchenrecommendations.js";
-import { guidedKitchen, usesFurnitureReview, furnitureReviewStep, surveyStep, ownedSubmission, hasKeptAppliances } from "./hauniguided.js";
+import { guidedKitchen, usesFurnitureReview, furnitureReviewStep, surveyStep, ownedSubmission, hasKeptAppliances, safeHandoffStage } from "./hauniguided.js";
 import { acceptKitchenAnswer, kitchenCheckRequest, kitchenQuestions, syncKitchenCheck, wireKitchenCheck } from "./kitchencheck.js";
 import { floorZones, designWallOverlaps, needsBaseWall, candidateDesignSpec, designProfileRequest, designProfileKey, changeDesignFinish, chooseDesignProfile, designProfileForZone, clearKitchenStyleSuggestion } from './areadesign.js';
 import { wireReferenceGallery } from "./referencegallery.js";
@@ -869,6 +869,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     } catch (e) { flowOff(); invalidateFlow(fs); fs.error=e.message || "최신 조건으로 배치안을 다시 만들어 주세요"; ctx.toast(fs.error,true); }
     finally { st.busy = false; st.writing=false; if (!closed) render(); }
   };
+  let pendingAreaHandoff = null;
   const chooseZone = id => {
     const fs=st.flow;if(!fs?.areaFirst||st.writing)return false;
     const zone=(fs.zones||kitchenZones()).find(z=>z.zone_id===id);if(!zone)return false;
@@ -883,6 +884,11 @@ export function openRunEditor(mount, ctx, start = {}) {
       ctx.showDesignPanel?.();
     }
     st.flow.zonePickError=null;
+    if (pendingAreaHandoff) {
+      const { patch, shared } = pendingAreaHandoff;
+      pendingAreaHandoff = null;
+      return !!resumeDesignHandoff({ zone_id: id, stage: 'area', patch }, shared);
+    }
     render();return true;
   };
   const focusAppliances = () => {
@@ -1022,6 +1028,50 @@ export function openRunEditor(mount, ctx, start = {}) {
     mount.querySelector(`[data-panel-section="${section}"]`)?.scrollIntoView?.({block:'start'});
   };
   const showDesignFinishes = (showPanel = true) => showReviewSection("design-style", showPanel);
+  const showAreaSelection = () => {
+    if (!st.flow?.hauni || !st.flow.areaFirst || st.writing) return;
+    st.hdTab = 'space';
+    ctx.showDesign3D?.();
+    ctx.showDesignPanel?.();
+    render();
+  };
+  const resumeDesignHandoff = ({ zone_id, stage, patch = {}, select_new_area = false }, shared) => {
+    if (!st.flow?.hauni || closed || st.writing) return false;
+    if (zone_id && st.flow.zone?.zone_id !== zone_id && !chooseZone(zone_id)) return false;
+    const fs = st.flow;
+    if (!fs.zone || (select_new_area && !zone_id && stage === 'area')) {
+      pendingAreaHandoff = Object.keys(patch).length ? { patch, shared } : null;
+      showAreaSelection();
+      return 'area';
+    }
+    const fromShared = zone_id && shared?.zone_id === fs.zone.zone_id && guidedKitchen(fs) && shared.skus.every(flowH.product)
+      && !fs.no_appliances && fs.pickMode !== 'keep' && !Object.keys(fs.existing || {}).length
+      && (!fs.skus.length || JSON.stringify([...fs.skus].sort()) === JSON.stringify([...shared.skus].sort()));
+    if (fromShared && !fs.skus.length) {
+      for (const sku of shared.skus) addSku(fs, sku);
+      if (fs.skus.length) { fs.pickMode ||= 'manual'; touch(fs, 'skus'); touch(fs, 'pickMode'); }
+    }
+    applyPatch(fs, { construction: patch.construction, priority: patch.priority, finish: patch.finish }, fs.draftRev, flowH);
+    const ready = planReady(fs);
+    const registered = fs.pickMode === 'keep' ? flowH.registeredOwned() : [];
+    const kept = fs.keepExisting && (registered.length || flowH.existingList().target.some(item => fs.existing?.[item.id]));
+    if (guidedKitchen(fs) && kept && registered.length && !ready && !fs.needs_wall && !fs.no_appliances) {
+      completeAppliances();
+      return 'finish';
+    }
+    const confirmed = fs.furniture_review_started || kept || (fromShared && fs.skus.length === shared.skus.length);
+    const next = safeHandoffStage(fs, stage, ready, confirmed);
+    st.hdZone = fs.zone.zone_id;
+    if (next === 'wall') startBaseWallPick();
+    else if (next === 'appliances') { st.hdTab = 'apps'; render(); ctx.showDesignPanel?.(); }
+    else if (next === 'furniture' && guidedKitchen(fs) && !fs.furniture_review_started) completeAppliances();
+    else if (next === 'furniture') showReviewSection(guidedKitchen(fs) ? 'furniture-review' : 'interests');
+    else if (next === 'construction') showReviewSection('wishes');
+    else if (next === 'preview') startFurniturePreview();
+    else if (guidedKitchen(fs)) showDesignFinishes();
+    else showReviewSection('area-finishes');
+    return next;
+  };
   const kitchenStyleActive = () => Boolean(st.flow && guidedKitchen(st.flow)
     && (furnitureReviewStep(st.flow) === 'finish' || st.flow.pickMode === 'none' || st.flow.no_appliances)
     && (st.hdTab === 'wish' || st.hdTab === 'preview'));
@@ -2332,6 +2382,9 @@ export function openRunEditor(mount, ctx, start = {}) {
       if (step === "construction" || step === "finish") summary.asked = step;
       return summary;
     },
+    designTextExisting: () => flowH.existingList().target
+      .filter(({ id }) => ['keep', 'move'].includes(st.flow?.existing?.[id]?.mode))
+      .slice(0, 50).map(({ id }) => ({ id, mode: st.flow.existing[id].mode })),
     draftRev: () => st.flow?.draftRev || 0,
     regionToken:()=>st.flow?designRegionToken(st.flow):null,
     photoContext:()=>st.flow?JSON.stringify([designRegionToken(st.flow),st.flow.draftRev,st.flow.previewId,draftOf(st.flow)]):null,
@@ -2346,13 +2399,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     applyCabinetPhoto: () => { if (cabinetPhotoState()) return applyArea(); },
     cancelCabinetPhoto: () => { if (cabinetPhotoState() && !st.writing) close(); },
     pickingDesignZone,
-    showAreaSelection: () => {
-      if(!st.flow?.hauni||!st.flow.areaFirst||st.writing)return;
-      st.hdTab='space';
-      ctx.showDesign3D?.();
-      ctx.showDesignPanel?.();
-      render();
-    },
+    showAreaSelection, resumeDesignHandoff,
     zonesReady: () => zoneJob,
     startBaseWallPick,
     openAppliances,

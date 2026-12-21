@@ -30,8 +30,8 @@ test('영역 설계에서 연 카탈로그 드래그도 바로 저장하지 않�
  const fn=vm.runInNewContext(source.slice(a,b+7)+';placeAt',env);await fn('decor:chair',[3,4]);
  assert.equal(seen[0][0],'preview');assert.deepEqual(JSON.parse(JSON.stringify(seen[1][1].center_xz)),[3,4]);
 });
-test('하우니 설계로 들어갈 때 미확정 카탈로그 모델을 남기지 않는다',async()=>{
+test('하우니 설계로 들어갈 때 미확정 카탈로그 모델과 메인 포인터 대상을 넘기지 않는다',async()=>{
  let cancelled=0, switched=null;
- const e={catalogDraft:{state:()=>({sku:'decor:chair'})},cancelCatalog:()=>{cancelled++;return true;},manualDesignZone:{zone_id:'k'},runEd:{hauni:()=>true},studio:{dataset:{view:"2d"},classList:{add(){}}},setView:view=>{switched=view;},document:{getElementById:()=>({})},openBot(){},syncHauniPrompt(){}};
- await constant('openHauniDesign',e)();assert.equal(cancelled,1);assert.equal(e.manualDesignZone,null);assert.equal(switched,'3d');
+ const e={catalogDraft:{state:()=>({sku:'decor:chair'})},cancelCatalog:()=>{cancelled++;return true;},manualDesignZone:{zone_id:'k'},mainFocus:{hash:'1234'},setMainFocus:focus=>{e.mainFocus=focus;},runEd:{hauni:()=>true},studio:{dataset:{view:"2d"},classList:{add(){}}},setView:view=>{switched=view;},document:{getElementById:()=>({})},openBot(){},syncHauniPrompt(){}};
+ await constant('openHauniDesign',e)();assert.equal(cancelled,1);assert.equal(e.manualDesignZone,null);assert.equal(e.mainFocus,null);assert.equal(switched,'3d');
 });

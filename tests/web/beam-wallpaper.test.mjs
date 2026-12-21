@@ -13,7 +13,8 @@ registerHooks({
 });
 globalThis.document ??= { getElementById: () => null };
 globalThis.window ??= globalThis;
-const { paintedRoomAt } = await import("../../apps/web/js/room3d.js");
+const { paintedRoomAt, dressRoom } = await import("../../apps/web/js/room3d.js");
+const THREE = await import("three");
 
 const F = { id: "w1" };
 const rooms = {
@@ -47,4 +48,25 @@ test("방 테두리에 세운 벽(창 자리 메움)은 안쪽 방 벽지", () =
 
 test("세운 벽에 직접 고른 색이 있으면 그 색 그대로", () => {
   assert.equal(builtWallLook({ rooms }, wall([3, 2], { hex: "#FF0000" })), null);
+});
+
+test("한 벽에 직접 고른 색은 그 벽의 기존 벽지 질감을 유지하고 다른 벽에는 적용하지 않는다", () => {
+  document.createElement = () => ({ getContext: () => ({
+    createImageData: (w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }), putImageData() {},
+  }) });
+  const meshes = ["chosen", "other"].map(name => {
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: 0xffffff }));
+    mesh.name = name;
+    mesh.scale.set(2, 2.3, .1);
+    mesh.userData.kind = "wall";
+    return mesh;
+  });
+  const group = new THREE.Group();
+  group.add(...meshes);
+  const painted = { finish: { id: "registered-paint", texture: "paint" }, tone: "#112233" };
+  dressRoom(group, { rooms: { room: painted }, sides: { chosen: { left: [[0, 1, "room"]] }, other: { left: [[0, 1, "room"]] } },
+    wallColors: { chosen: "#994455" } });
+  assert.deepEqual(meshes.map(m => m.material.color.getHexString()), ["994455", "112233"]);
+  assert.ok(meshes[0].material.map);
+  assert.equal(painted.tone, "#112233");
 });

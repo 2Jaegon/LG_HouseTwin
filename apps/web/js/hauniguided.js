@@ -5,6 +5,51 @@ export const usesFurnitureReview = fs => guidedKitchen(fs) && !fs.no_appliances 
 export const furnitureReviewStep = fs => usesFurnitureReview(fs) && fs.furniture_review_started
   ? fs.furniture_review_step || 'furniture' : null;
 
+// 메인 하우니의 설계 맥락은 프로젝트에 이미 저장한 영역과 선택에서 읽는다.
+export function mainChatDrafts(saved, zones, shared, inventory = () => ({})) {
+  const regions = saved?.v === 2 ? saved.regions || {} : saved?.zone_id ? { [saved.zone_id]: saved } : {};
+  const active = zones.some(z => z.zone_id === saved?.zone_id) ? saved.zone_id : shared?.zone_id;
+  return zones.filter(({ zone_id }) => zone_id === active || zone_id === shared?.zone_id || regions[zone_id])
+    .sort((a, b) => Number(b.zone_id === active) - Number(a.zone_id === active)).slice(0, 30)
+    .map(zone => {
+      const { zone_id } = zone;
+      const row = regions[zone_id] || {};
+      const { placed = [], owned = [] } = inventory(zone);
+      const keepExisting = row.pickMode === 'keep' || row.keepExisting === true;
+      const existing = [...new Set([
+        ...placed.filter(id => ['keep', 'move'].includes(row.existing?.[id]?.mode)),
+        ...(keepExisting ? owned : []),
+      ])].filter(id => typeof id === 'string' && id && id.length <= 80).slice(0, 50);
+      const skus = (Array.isArray(row.skus) ? row.skus : []).filter(s => typeof s === 'string' && s && s.length <= 40).slice(0, 12);
+      const fromShared = zone_id === shared?.zone_id && !row.no_appliances && row.pickMode !== 'keep'
+        && !Object.keys(row.existing || {}).length
+        && (!skus.length || JSON.stringify([...skus].sort()) === JSON.stringify([...shared.skus].sort()));
+      return {
+        zone_id, active: zone_id === active, skus: fromShared && !skus.length ? [...shared.skus] : skus,
+        appliances_confirmed: !!(row.furniture_review_started || row.no_appliances || fromShared || (keepExisting && existing.length)),
+        ...(existing.length ? { existing_ids: existing } : {}),
+        ...(row.furniture_review_started ? { furniture_review_started: true } : {}),
+        ...(['furniture', 'construction', 'finish'].includes(row.furniture_review_step) ? { furniture_review_step: row.furniture_review_step } : {}),
+        ...(['keep', 'furniture', 'utilities'].includes(row.construction) ? { construction: row.construction } : {}),
+        ...(['storage', 'flow'].includes(row.priority) ? { priority: row.priority } : {}),
+        ...(Array.isArray(row.finish) && row.finish.length ? { finish: row.finish.filter(s => typeof s === 'string' && s.length <= 20).slice(0, 6) } : {}),
+        ...(row.no_appliances ? { no_appliances: true } : {}),
+      };
+    });
+}
+
+export function safeHandoffStage(fs, requested, ready, confirmed) {
+  if (!fs.zone?.zone_id) return 'area';
+  if (fs.zone.purpose !== 'kitchen') return requested === 'finish' ? 'finish' : 'furniture';
+  if (fs.needs_wall) return 'wall';
+  if (fs.no_appliances) return 'finish';
+  if (!ready || !confirmed) return 'appliances';
+  const step = furnitureReviewStep(fs);
+  if (!step || step === 'furniture') return 'furniture';
+  if (!fs.construction) return 'construction';
+  return step === 'finish' && requested === 'preview' ? 'preview' : 'finish';
+}
+
 export function preparedChoices(mode) {
   const choices = mode === 'buy'
     ? [['recommend', '우리 집에 맞는 가전 추천'], ['manual', '내가 직접 모델 고르기']]

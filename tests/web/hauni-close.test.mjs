@@ -18,23 +18,25 @@ function runEndRun({ markWallThrows = false } = {}) {
   const studio = { classList: classes(['studio', 'run-on', 'hd-on', 'hd-chat']) };
   const removed = [];
   const botOpen = { classList: classes(['bot', 'open']) };
+  let designTextCleared = false;
   const scope = {
-    studio, runEd: {}, realState: {},
-    viewer: { markWall: () => { if (markWallThrows) throw new TypeError("Cannot read properties of undefined (reading 'update')"); } },
+    studio, runEd: {}, realState: {}, clearDesignTextTurn: () => { designTextCleared = true; },
+    viewer: { setCabInside: () => {}, markWall: () => { if (markWallThrows) throw new TypeError("Cannot read properties of undefined (reading 'update')"); } },
     document: { getElementById: (id) => (id === 'bot' ? botOpen : id === 'hdToggle' ? { remove: () => removed.push(id) } : id === 'botClose' ? { click: () => botOpen.classList.remove('open') } : null) },
     syncHauniPrompt: () => {}, setHint: () => {}, syncUndo: () => {},
   };
   const src = lineOf(remodel, 'const endRun = () =>').replace('const endRun', 'endRun');
   try { vm.runInNewContext(`var endRun;${src}\nendRun();`, scope); } catch { /* 3D 쪽 오류가 나도 */ }
-  return { studio, removed, botOpen, scope };
+  return { studio, removed, botOpen, scope, designTextCleared };
 }
 
 test('설계 판을 닫으면 3D 표시 정리가 실패해도 하우니 모드 표시는 모두 풀린다', () => {
-  const { studio, removed, botOpen, scope } = runEndRun({ markWallThrows: true });
+  const { studio, removed, botOpen, scope, designTextCleared } = runEndRun({ markWallThrows: true });
   for (const c of ['run-on', 'hd-on', 'hd-chat']) assert.equal(studio.classList.has(c), false, c);
   assert.deepEqual(removed, ['hdToggle']);
   assert.equal(botOpen.classList.has('open'), false, '같이 연 대화창도 닫힌다');
   assert.equal(scope.runEd, null);
+  assert.equal(designTextCleared, true);
 });
 
 test('설계 판 restore는 다시 그리기가 실패해도 모드를 끝낸다', () => {
