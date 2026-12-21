@@ -171,7 +171,7 @@ test('3D에서 가구를 골랐을 때만 채팅에서 선택을 완료한다', 
   chosen = true;
   render();
   assert.equal(panel.hidden,false);
-  assert.match(panel.innerHTML,/data-chat-furniture-done>다 골랐어요/);
+  assert.match(panel.innerHTML,/data-chat-furniture-done>다 했어요\./);
   chosen = false;
   render();
   assert.equal(panel.hidden,true);
@@ -181,7 +181,7 @@ test('3D에서 가구를 골랐을 때만 채팅에서 선택을 완료한다', 
   button.onclick();
   assert.equal(panel.hidden,true);
   assert.equal(runs,1);
-  assert.deepEqual(messages,[['me','다 골랐어요']]);
+  assert.deepEqual(messages,[['me','다 했어요.']]);
 });
 
 test('가구원 수가 저장되면 왼쪽 내 설계에서 수정하고 채팅에는 예산 질문만 표시한다', () => {

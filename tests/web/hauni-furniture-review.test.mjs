@@ -60,7 +60,7 @@ test("completion announces once, 3D selection is reversible, and Preview starts 
     flowRun: () => { ++runs; flow.busy = true; },
   };
   const names = ["furnitureReviewStage", "furnitureReviewActive", "canFinishFurnitureReview", "updateFurnitureReviewScene",
-    "setReviewFurniture", "pickReviewFurniture", "completeAppliances", "startFurniturePreview", "finishFurnitureReview"];
+    "setReviewFurniture", "pickReviewFurniture", "undoReviewFurniture", "completeAppliances", "startFurniturePreview", "finishFurnitureReview"];
   const stage = source.slice(source.indexOf("  let reviewOverlayKey ="), source.indexOf("  const flowRun ="));
   env.review = runInNewContext(stage + names.slice(-3).map(section).join("\n") + `;({${names.join(",")}})`, env);
   env.review.completeAppliances();
@@ -75,9 +75,11 @@ test("completion announces once, 3D selection is reversible, and Preview starts 
   assert.deepEqual(Array.from(flow.clear), ["chair"]);
   assert.deepEqual(hidden.at(-1), ["chair"]);
   assert.equal(env.review.canFinishFurnitureReview(), true);
-  assert.equal(env.review.pickReviewFurniture("chair"), true);
+  assert.equal(env.review.pickReviewFurniture("chair"), false);
+  assert.equal(env.review.undoReviewFurniture(), true);
   assert.deepEqual(Array.from(flow.clear), []);
   assert.deepEqual(hidden.at(-1), []);
+  assert.equal(env.review.undoReviewFurniture(), false);
   assert.equal(env.review.finishFurnitureReview(), false);
   assert.equal(env.review.pickReviewFurniture("chair"), true);
   assert.equal(env.review.finishFurnitureReview(), true);
@@ -86,6 +88,9 @@ test("completion announces once, 3D selection is reversible, and Preview starts 
   assert.equal(st.hdTab, "preview");
   assert.equal(runs, 1);
   assert.deepEqual(Array.from(flow.clear), ["chair"]);
+  assert.deepEqual(hidden.at(-1), ["chair"]);
+  flow.previewId = "candidate";
+  env.review.updateFurnitureReviewScene();
   assert.equal(hidden.at(-1), null);
 });
 

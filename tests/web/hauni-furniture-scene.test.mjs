@@ -4,7 +4,6 @@ import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
 import {Object3D, Quaternion, Vector3} from '../../apps/web/vendor/three/three.module.min.js';
 import {previewObjectPoses} from '../../apps/web/js/areadesign.js';
-import {bodyOf} from '../../apps/web/js/boxselect.js';
 
 const read = file => readFile(new URL('../../apps/web/js/'+file, import.meta.url), 'utf8');
 const remodel = await read('remodel.js');
@@ -16,21 +15,29 @@ const extract = (source, name) => {
 };
 const plain = value => JSON.parse(JSON.stringify(value));
 
-test('3D review outlines chosen and suggested furniture while leaving both models in the saved scene', () => {
+test('3D review hides placed and scanned furniture without outlines or saved scene changes', () => {
   const table = {placement_id:'table',center_xz:[2,3],yaw_rad:0,base_m:0,size_m:[1,.75,.8]};
   const chair = {object_id:'chair',position:[3,.45,3],yaw_rad:0,bbox_m:{w:.5,h:.9,d:.5}};
-  const state = {placements:[table],hidden_objects:[]};
-  let outlines;
+  const state = {placements:[table],hidden_objects:['already-hidden']};
+  let outlines, rendered;
   const status = {};
-  const update = vm.runInNewContext(`let reviewFurnitureIds = null, suggestedFurnitureIds = [];\n${extract(remodel,'syncOutlines')}\n${extract(remodel,'markReviewFurniture')};markReviewFurniture`, {
+  const update = vm.runInNewContext(`let reviewFurnitureIds = null;\n${extract(remodel,'syncOutlines')}\n${extract(remodel,'markReviewFurniture')}\n${extract(remodel,'furnitureReviewScene')};\nconst draw = () => { syncOutlines(); render(furnitureReviewScene(project.scene_state)); }; markReviewFurniture`, {
     document:{getElementById:()=>status}, viewer:{setOutlines: value=>{ outlines=value; }}, project:{scene_state:state},
-    plOf:id=>state.placements.find(item=>item.placement_id===id), selObjOf:id=>id===chair.object_id ? chair : null, bodyOf,
+    render:value=>{rendered=value;}, syncUndo(){},
+    multi:new Set(), selTemp:()=>null, boxRun:null, groupOf:()=>null, selPl:null,
   });
-  update(['table'],['table','chair']);
-  assert.deepEqual(plain(outlines.map(({id,tone})=>[id,tone])), [['table','sel'],['chair','bad']]);
+  update(['table',chair.object_id],true);
+  assert.deepEqual(plain(outlines),[]);
+  assert.deepEqual(plain(rendered.placements),[]);
+  assert.ok(rendered.hidden_objects.includes(chair.object_id));
   assert.equal(status.hidden,false);
-  assert.match(status.textContent,/치울 가구 1개 선택/);
-  assert.deepEqual(state,{placements:[table],hidden_objects:[]});
+  assert.match(status.textContent,/가구 2개 치웠어요/);
+  update(['table'],true);
+  assert.deepEqual(plain(rendered.hidden_objects.filter(id=>id!=='table')),['already-hidden']);
+  update(null);
+  assert.equal(status.hidden,true);
+  assert.equal(rendered,state);
+  assert.deepEqual(state,{placements:[table],hidden_objects:['already-hidden']});
 });
 
 test('3D review clicks consume the hit before any area switching or editing', () => {
