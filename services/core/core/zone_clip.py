@@ -13,6 +13,7 @@ MIN_OVERLAP_M2 = 0.05  # 이보다 덜 겹치면(꼭짓점 붙이기 오차, 맞
 MIN_PIECE_M2 = 0.3  # 이보다 작거나
 MIN_SIDE_M = 0.3  # 이보다 좁은 남은 조각은 버린다
 STEP_M = 0.05  # 비스듬한 변 둘레 칸 크기
+SLIVER_M = 0.04  # 두 영역 테두리가 mm~cm 어긋나 생긴 이보다 얇은 줄은 남은 곳으로 치지 않는다
 
 
 def _edges(poly):
@@ -61,6 +62,33 @@ def _groups(cells: set) -> list[set]:
                     todo.append(n)
         out.append(g)
     return out
+
+
+def _slivers(cells: set, xs, ys) -> set:
+    """가로나 세로로 이어진 폭이 SLIVER_M보다 얇은 칸들. 새 영역이 벽 축에 맞춰 살짝 돌아가 있으면
+    기존 테두리와 새 테두리 사이에 1~2 cm 실오라기가 남아, 남은 영역이 새 영역 둘레를 따라 돌았다 (12-21)"""
+    out = set()
+    for axis, ticks in ((0, xs), (1, ys)):
+        lines = defaultdict(list)
+        for c in cells:
+            lines[c[1 - axis]].append(c[axis])
+        for k, idx in lines.items():
+            idx.sort()
+            start = 0
+            for n in range(1, len(idx) + 1):
+                if n < len(idx) and idx[n] == idx[n - 1] + 1:
+                    continue
+                if ticks[idx[n - 1] + 1] - ticks[idx[start]] < SLIVER_M:
+                    out |= {(i, k) if axis == 0 else (k, i) for i in idx[start:n]}
+                start = n
+    return out
+
+
+def _without_slivers(cells: set, xs, ys) -> set:
+    cells = set(cells)
+    while bad := _slivers(cells, xs, ys):  # 줄을 빼면 그 끝이 또 얇아질 수 있어 더 없을 때까지
+        cells -= bad
+    return cells
 
 
 def _loops(g: set):
@@ -246,7 +274,7 @@ def clip(old, new):
     if gone < MIN_OVERLAP_M2:
         return None
     out = []
-    for g in _groups(keep):
+    for g in _groups(_without_slivers(keep, xs, ys)):
         for loop in _rings(g):
             piece = _straight([(xs[i], ys[j]) for i, j in loop])
             if slanted:
@@ -279,6 +307,29 @@ def union(polys):
     cells = {(i, j) for i, (x0, x1) in enumerate(zip(xs, xs[1:])) for j, (y0, y1) in enumerate(zip(ys, ys[1:]))
              if any(in_poly(((x0 + x1) / 2, (y0 + y1) / 2), q) for q in ps)}
     groups = _groups(cells)
+    rings = _rings(groups[0]) if len(groups) == 1 else []
+    if len(rings) != 1:
+        return None
+    piece = _straight([(xs[i], ys[j]) for i, j in rings[0]])
+    if slanted:
+        piece = _simplify(piece, STEP_M * 0.6)
+    return [(round(x, 4), round(y, 4)) for x, y in _turn(piece, t)]
+
+
+def unsliver(poly):
+    """예전에 실오라기(SLIVER_M보다 얇은 줄)가 붙은 채 저장된 영역 모양에서 그것만 뗀 모양. 뗄 게 없거나
+    떼고 나서 한 덩어리가 아니면 None (그대로 둔다)"""
+    t = _angle(poly)
+    a = _turn(poly, -t)
+    lo_x, hi_x = min(p[0] for p in a), max(p[0] for p in a)
+    lo_y, hi_y = min(p[1] for p in a), max(p[1] for p in a)
+    slanted = [e for e in _edges(a) if abs(e[0][0] - e[1][0]) > 1e-4 and abs(e[0][1] - e[1][1]) > 1e-4]
+    xs, ys = _ticks(0, (a,), slanted, lo_x, hi_x), _ticks(1, (a,), slanted, lo_y, hi_y)
+    cells = {(i, j) for i, (x0, x1) in enumerate(zip(xs, xs[1:])) for j, (y0, y1) in enumerate(zip(ys, ys[1:]))
+             if in_poly(((x0 + x1) / 2, (y0 + y1) / 2), a)}
+    if not _slivers(cells, xs, ys):
+        return None
+    groups = _groups(_without_slivers(cells, xs, ys))
     rings = _rings(groups[0]) if len(groups) == 1 else []
     if len(rings) != 1:
         return None

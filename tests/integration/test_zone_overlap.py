@@ -221,3 +221,22 @@ def test_tidy_joins_other_pieces_split_before_the_fix(env):
     assert pl["zone_id"] == a["zone_id"]  # 지운 조각에 놓인 제품은 합친 영역으로
     v = svc.get_project(pid)["version"]
     assert not svc.tidy_zone_overlaps(pid)["changed"] and svc.get_project(pid)["version"] == v
+
+
+def test_saved_other_with_hairline_around_kitchen_is_cleaned_when_zones_are_read(env):
+    # 12-21 전에 잘린 '기타'는 옆 주방 테두리를 따라 1~2 cm 실오라기가 붙은 채 저장됐다.
+    # 그래서 기타를 고르면(영역·설비 창, 하우니 공간 고르기) 주방 테두리까지 같이 골라져 보였다. 읽을 때 떼어 낸다
+    svc, pid = env
+    kitchen = svc.create_zone(pid, "kitchen", box(3, 0, 8, 4.5), name="주방")
+    hall = svc.create_zone(pid, "other", box(0, 0, 3, 4.5), name="기타")
+    broken = [[0, 0], [7.99, 0], [8.0, 2.0], [8.01, 0.01], [3, 0.012], [3, 4.5], [0, 4.5]]
+    svc.db.put("zone", hall["zone_id"], {**svc.get_zone(pid, hall["zone_id"]), "polygon_m": broken}, parent=pid)
+    zones = {z["zone_id"]: z for z in svc.list_zones(pid)}
+    poly = zones[hall["zone_id"]]["polygon_m"]
+    assert max(p[0] for p in poly) <= 3.01  # 주방 쪽으로 뻗은 꼭짓점이 없다
+    assert poly_area(poly) == pytest.approx(3 * 4.5, abs=0.05)
+    assert zones[kitchen["zone_id"]]["polygon_m"] == svc.get_zone(pid, kitchen["zone_id"])["polygon_m"]
+    v = svc.get_project(pid)["version"]
+    svc.__dict__.pop("_tidy_seen", None)
+    svc.list_zones(pid)
+    assert svc.get_project(pid)["version"] == v  # 정리할 게 없으면 집을 바꾸지 않는다
