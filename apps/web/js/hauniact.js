@@ -81,19 +81,19 @@ export function answered(q, choice, step, total, note = "") {
 /** 커서를 띄우고 fn(cursor)을 한다. 화면을 누르거나 Esc면 움직임을 건너뛰고 일만 마친다.
  *  deps: openBot(open), botOpen() — 계산하는 동안 X로 닫은 대화창은 끝난 뒤에도 닫아 둔다.
  *  opt.names: 커서 여러 개를 띄우고 fn(커서 배열)을 한다 (하부장·상부장을 동시에 세우기).
- *  opt.keepBot: 대화창 안 단추를 누르는 일이라 대화창을 닫지 않고 열어 둔다 */
+ *  opt.keepBot: 대화창 안 단추를 누르는 일이라 대화창을 건드리지 않는다 (열려 있으면 연 채로, 닫아 두었으면 닫힌 채로) */
 export async function cursorRun(deps, fn, opt = {}) {
   const cursors = (opt.names || [null]).map((name, i) => createCursor(document, name || "하우니", i));
   // 건너뛰기만 한다: 그 누름·Esc가 아래 화면(3D 고르기·창 닫기)까지 가지 않게
   const skip = (e) => { if (e.type === "pointerdown" || e.key === "Escape") { e.stopPropagation(); e.preventDefault(); cursors.forEach((c) => c.skip()); } };
   addEventListener("pointerdown", skip, true); addEventListener("keydown", skip, true);
   const wasOpen = deps.botOpen?.() ?? true;
-  deps.openBot(!!opt.keepBot); // 휴대폰에서는 대화창이 3D를 가린다
+  if (!opt.keepBot) deps.openBot(false); // 휴대폰에서는 대화창이 3D를 가린다
   cursors.forEach((c) => c.show());
   try { await fn(opt.names ? cursors : cursors[0]); } finally {
     removeEventListener("pointerdown", skip, true); removeEventListener("keydown", skip, true);
     cursors.forEach((c) => c.hide());
-    if (wasOpen || opt.keepBot) deps.openBot(true);
+    if (wasOpen && !opt.keepBot) deps.openBot(true);
   }
 }
 

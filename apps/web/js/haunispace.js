@@ -156,13 +156,15 @@ export function spaceFlow(deps) {
       if (e.message === "cancelled") { st.phase = st.out ? "done" : "failed"; st.fail ??= { reasons: ["화면을 떠나 멈췄어요"] }; }
       else { st.phase = st.out ? "done" : "failed"; st.fail = { reasons: [e.message || "꾸미지 못했어요"], would_clear: [] }; }
     } finally { if (held) deps.hold(false); busy = false; render(); }
-    if (st.phase === "done" && st.intent.fill && deps.alive()) await fillBays(st);
+    if (st.phase === "done" && st.intent.fill && deps.alive()) await fillBays(st, render);
   }
 
-  // 빈 칸마다 추천 칩을 커서가 누른다. 누르면 카드가 받아 setBay로 넣는다 (대화창은 열어 둔 채)
-  async function fillBays(st) {
+  // 빈 칸마다 추천 칩을 커서가 누른다. 누르면 카드가 받아 setBay로 넣는다.
+  // 대화창을 X로 닫아 두었으면 열지 않고 커서 없이 넣기만 한다 (칩이 안 보이면 커서가 갈 곳도 없다)
+  async function fillBays(st, render) {
     const todo = (st.out.bays || []).map((b) => [b, (b.options || []).find((o) => o.recommended)]).filter(([b, o]) => o && !(st.got[b.id]?.sku ?? b.sku));
     if (!todo.length) return;
+    if (!deps.botOpen?.()) { for (const [b, o] of todo) await setBay(st, render, b.id, o.sku); return; }
     const chip = (b, o) => live?.querySelector(`[data-sp="bay"][data-id="${b.id.replace(/"/g, "")}"][data-sku="${o.sku.replace(/"/g, "")}"]`);
     await cursorRun(deps, (cursor) => runSteps(todo.map(([b, o], i) => ({
       say: `${b.label} ${i + 1}/${todo.length}`, why: `${shortName(o.name)} · 추천 모델 · 칸 폭 ${Number(b.w_mm).toLocaleString("ko-KR")} mm`,

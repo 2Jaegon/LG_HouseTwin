@@ -860,15 +860,3 @@ function plainOpening(o, trim) {
   piece(FRAME_W, s.y, s.x / 2 - FRAME_W / 2, 0);
   return out;
 }
-
-/** 고를 수 있는 놓은 물건 면 → 그 물건 id. 리그 달린 가전은 그룹에만 id가 있어 면에서 위로 따라가 찾는다 (보이는 것만) */
-export function placementMeshes(root) {
-  const out = new Map();
-  root.traverseVisible((o) => {
-    if (!o.isMesh) return;
-    let p = o;
-    while (p && p !== root && !p.userData?.placementId) p = p.parent;
-    if (p?.userData?.placementId) out.set(o, p.userData.placementId);
-  });
-  return out;
-}

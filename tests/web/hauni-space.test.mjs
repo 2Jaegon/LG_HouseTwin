@@ -198,6 +198,21 @@ test('"추천대로"면 스타일을 묻지 않고 바로 꾸미고, 가전은 �
   assert.match(box.children[0].innerHTML, /적합/);
 });
 
+test('"추천대로"인데 대화창을 X로 닫아 두었으면 다시 열지 않고, 커서 없이 추천 가전만 칸마다 넣는다', async () => {
+  env();
+  const calls = [], opens = [];
+  const bays = [{ id: 'pl_6', label: '냉장고 칸', w_mm: 997, sku: null, options: [{ sku: 'G646', name: '냉장고', recommended: true }] },
+    { id: 'pl_7', label: '인덕션 칸', w_mm: 800, sku: null, options: [{ sku: 'BEI3', name: '인덕션', recommended: true }] }];
+  const flow = spaceFlow(deps(calls, { ...out, style: { id: 'modern', label: '모던', palette: [] }, summary: [], bays, notes: [] },
+    { openBot: (o) => opens.push(o), botOpen: () => false }));
+  const box = node();
+  await flow.start(box, { type: 'space_design', step: 'build', message: '', style: { id: 'modern', label: '모던', palette: [] },
+    intent: { space: 'kitchen', wall_id: 'w3', label: '#a 벽 3', clear: true, fill: true } });
+  assert.ok(!opens.includes(true), '닫아 둔 대화창은 열지 않는다');
+  assert.deepEqual(calls.filter((c) => c[0] === 'setBay'), [['setBay', 'pl_6', 'G646'], ['setBay', 'pl_7', 'BEI3']]);
+  assert.match(box.children[0].innerHTML, /적합/);
+});
+
 test('못 꾸미면 까닭과 함께 치우고 다시 꾸미기·다른 벽 고르기 (아무것도 안 바꿨으니 되돌리기는 남기지 않는다)', async () => {
   env();
   const calls = [];

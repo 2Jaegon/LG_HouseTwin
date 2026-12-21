@@ -226,3 +226,21 @@ def test_every_module_says_which_hand_builds_it_and_the_rule_it_follows(svc, hou
     assert basis["prep"]["value"] == "600 mm" and basis["prep"]["ok"]
     assert basis["triangle"]["value"] == "냉장고–싱크 2.7 m · 싱크–인덕션 1.4 m · 인덕션–냉장고 1.3 m" and basis["triangle"]["ok"]
     assert basis["tall_end"]["ok"] and basis["upper_window"]["ok"]
+
+
+def test_work_triangle_on_the_card_is_the_one_the_design_engine_scored(svc, house):
+    # 카드의 작업 삼각형은 설계안을 고른 점수(layout_score)가 잰 그 세 변이다. 따로 다시 재면 카드와 고른 까닭이 어긋날 수 있다
+    pid, _ = house
+    got = {}
+    orig = svc.design_request
+
+    def spy(p, req):
+        got["d"] = orig(p, req)
+        return got["d"]
+
+    svc.design_request = spy
+    out = svc.space_design(pid, {"space": "kitchen", "wall_id": "w3", "style": "modern", "clear": True, "fill": False})
+    k = next(x for pl in got["d"]["plans"] if pl["plan_id"] == out["plan_id"] for x in pl["parts"] if x["space"] == "kitchen")
+    legs = k["triangle"]["legs_mm"]
+    tri = next(b for b in out["basis"] if b["id"] == "triangle")
+    assert tri["value"] == f"냉장고–싱크 {legs[0] / 1000:.1f} m · 싱크–인덕션 {legs[1] / 1000:.1f} m · 인덕션–냉장고 {legs[2] / 1000:.1f} m"

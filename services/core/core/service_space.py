@@ -16,6 +16,7 @@ import math
 from recommender import style_ref
 from recommender.assembly import rule
 from recommender.cabinet import KINDS
+from recommender.layout_score import triangle
 from recommender.styles import STYLES, interpret, pick_reference
 
 from .hauni_intent import read_space
@@ -81,8 +82,9 @@ def _seg_dist(p, a, b) -> float:
     return math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dz)
 
 
-def space_reasons(room, placements: list[dict], runs: list[dict]) -> tuple[dict[str, str], list[dict]]:
-    """장마다 놓은 근거 한 줄과 주방 전체 근거 (모두 코드가 잰 숫자. 기준값은 data/rules/builtin_layout.json)"""
+def space_reasons(room, placements: list[dict], runs: list[dict], tri: dict | None = None) -> tuple[dict[str, str], list[dict]]:
+    """장마다 놓은 근거 한 줄과 주방 전체 근거 (모두 코드가 잰 숫자. 기준값은 data/rules/builtin_layout.json).
+    tri: 설계안을 고른 점수의 작업 삼각형 {legs_mm}. 없으면(예전에 저장해 둔 안) 같은 계산(layout_score.triangle)으로 잰다"""
     cabs = [x for x in placements if x.get("cab")]
     kind = lambda x: x["cab"].get("kind")
     first = lambda k: next((x for x in cabs if kind(x) == k), None)
@@ -91,13 +93,15 @@ def space_reasons(room, placements: list[dict], runs: list[dict]) -> tuple[dict[
               for i, row in enumerate(t)}
     lo, hi, tot = rule("triangle_leg_min"), rule("triangle_leg_max"), rule("triangle_total_max")
     leg_txt = f"작업 삼각형 한 변 {lo / 1000:g}~{hi / 1000:g} m"
-    dist = lambda p, q: math.hypot(_stand(p)[0] - _stand(q)[0], _stand(p)[1] - _stand(q)[1]) * 1000
     basis, why = [], {}
-    if fridge and sink and cook:
-        legs = [("냉장고", "싱크", dist(fridge, sink)), ("싱크", "인덕션", dist(sink, cook)), ("인덕션", "냉장고", dist(cook, fridge))]
+    if fridge and sink and cook and not tri:
+        tri = triangle({"fridge": [v * 1000 for v in _stand(fridge)], "sink": [v * 1000 for v in _stand(sink)], "cooktop": [v * 1000 for v in _stand(cook)]})
+    leg = dict(zip(("fridge_sink", "sink_cook", "cook_fridge"), tri["legs_mm"])) if tri else {}
+    if leg:
+        names = (("냉장고", "싱크", "fridge_sink"), ("싱크", "인덕션", "sink_cook"), ("인덕션", "냉장고", "cook_fridge"))
         basis.append({"id": "triangle", "label": f"작업 삼각형 (한 변 {lo / 1000:g}~{hi / 1000:g} m, 합 {tot / 1000:g} m 이하)",
-                      "value": " · ".join(f"{a}–{b} {_m(d)}" for a, b, d in legs),
-                      "ok": all(lo <= d <= hi for *_, d in legs) and sum(d for *_, d in legs) <= tot, "kind": "권장"})
+                      "value": " · ".join(f"{a}–{b} {_m(leg[k])}" for a, b, k in names),
+                      "ok": all(lo <= d <= hi for d in leg.values()) and sum(leg.values()) <= tot, "kind": "권장"})
     prep = None
     if sink and cook and row_of.get(sink["placement_id"], (0,))[0] == row_of.get(cook["placement_id"], (1,))[0]:
         gap = math.hypot(sink["center_xz"][0] - cook["center_xz"][0], sink["center_xz"][1] - cook["center_xz"][1]) \
@@ -124,14 +128,14 @@ def space_reasons(room, placements: list[dict], runs: list[dict]) -> tuple[dict[
         k, o = kind(x), x["cab"].get("outer_mm") or {}
         w, h = o.get("w") or x["size_m"][0] * 1000, o.get("h") or x["size_m"][1] * 1000
         if k == "sink":
-            near = [f"{b} {_m(d)}" for a, b, d in ((None, "인덕션", dist(x, cook) if cook else None), (None, "냉장고", dist(x, fridge) if fridge else None)) if d]
+            near = [f"{b} {_m(leg[key])}" for b, key in (("인덕션", "sink_cook"), ("냉장고", "fridge_sink")) if key in leg]
             t = ("창 앞 · " if any(o2.type == "window" and o2.wall_id == _along(room, x)[0] and
                                    min(_along(room, x)[2], o2.offset_m + o2.width_m) - max(_along(room, x)[1], o2.offset_m) > 0.05
                                    for o2 in room.openings) else "")
             why[x["placement_id"]] = t + (f"{' · '.join(near)} ({leg_txt})" if near else f"싱크 {_mm(w)}")
         elif k == "cooktop_base":
             why[x["placement_id"]] = (f"싱크와 사이 작업대 {_mm(prep)} (손질 작업대 {rule('prep_min_w'):,.0f} 이상)" if prep is not None
-                                      else f"싱크 {_m(dist(x, sink))} ({leg_txt})" if sink else f"인덕션 칸 {_mm(w)}")
+                                      else f"싱크 {_m(leg['sink_cook'])} ({leg_txt})" if leg else f"인덕션 칸 {_mm(w)}")
         elif k == "fridge":
             why[x["placement_id"]] = ("키큰 가전장은 줄 끝 · " if at_end else "") + f"칸 폭 {_mm(w)}"
         elif k == "filler":
@@ -306,7 +310,7 @@ class SpaceMixin:
         bays = self._space_bays(p, {a["category"]: a["sku"] for a in k.get("apps") or []})
         ss = p["scene_state"]
         mods = [x for x in ss["placements"] if x.get("cab")]
-        why, basis = space_reasons(room, ss["placements"], self._runs(p))
+        why, basis = space_reasons(room, ss["placements"], self._runs(p), k.get("triangle"))
         fin = plan.get("finishes") or {}
         summary = [{"k": "배치", "v": f"{k['layout_ko']} · {', '.join(self._space_wall_name(room, w) for w in k['walls'])}"},
                    {"k": "스타일", "v": STYLES[plan["style"]]["label"]},
