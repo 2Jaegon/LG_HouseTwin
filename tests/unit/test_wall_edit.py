@@ -243,3 +243,30 @@ def test_new_window_replaces_a_door_and_neighbours_stay():
     room = house(openings=[door("d1", "w1", 1.0), window("win2", "w1", 2.6, 1.0)])
     after, [oid] = edit_openings(room, put=[("w1", "window", 0.9, 1.2)])
     assert {o.opening_id for o in after.openings} == {oid, "win2"}  # 겹친 문만 바뀌고 옆 창은 그대로
+
+
+def _glb_corners(room):
+    from worker.glb import boxes_for_room
+    from worker.wall_gaps import corner_notches, end_gaps, slabs_of_boxes
+
+    slabs = slabs_of_boxes(boxes_for_room(room))
+    return corner_notches(slabs), end_gaps(slabs, 0.3)
+
+
+def test_new_wall_drawn_a_little_off_another_wall_is_set_onto_it():
+    # 3D에서 손으로 찍은 벽 끝은 옆 벽에 딱 안 맞는다. 몇 cm 떠 있으면 모서리에 세로 홈이 생겼다 (지예 12-21)
+    after, [wid] = edit_walls(house(), set(), [((1.0, 0.13), (1.0, 2.0))])
+    assert after.wall(wid).start == (1.0, 0.0)
+    assert _glb_corners(after) == ([], [])
+
+
+def test_two_new_walls_drawn_into_an_l_by_hand_meet_with_a_square_corner():
+    after, [a, b] = edit_walls(house(), set(), [((1.0, 1.0), (3.0, 1.0)), ((3.07, 1.05), (3.07, 2.5))])
+    assert after.wall(b).start == after.wall(a).end
+    assert _glb_corners(after) == ([], [])
+
+
+def test_new_wall_alongside_another_wall_is_not_bent_onto_it():
+    # 나란히 붙여 그린 벽은 옆 벽 줄로 끌려가지 않는다
+    after, [wid] = edit_walls(house(), set(), [((1.0, 0.2), (3.0, 0.2))])
+    assert after.wall(wid).start == (1.0, 0.2) and after.wall(wid).end == (3.0, 0.2)

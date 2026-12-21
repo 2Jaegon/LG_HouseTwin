@@ -3952,7 +3952,18 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         room, _, state = self._scene_inputs(pid)
         return thumb_svg(room, state)
 
+    def scene_file(self, pid: str) -> Path:
+        """웹 3D 파일. 예전 벽 규칙으로 만든 집(배포 전에 만든 집)이면 지금 규칙으로 다시 만든다 (지예 12-21)"""
+        from worker.glb import RULES
+
+        p = self.get_project(pid)
+        out = self.pdir(pid) / "scene" / "scene.glb"
+        if p.get("scene") and p["scene"].get("rules") != RULES and out.exists():
+            self._rebuild(pid)
+        return out
+
     def _rebuild(self, pid: str, render: bool = False, sun: dict | None = None) -> dict:
+        from worker.glb import RULES
         from worker.runner import build_scene
 
         room, usdz, state = self._scene_inputs(pid, sun)
@@ -3960,7 +3971,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         p = self.db.get("project", pid)
         p["scene"] = {"glb": str(res["glb"].relative_to(self.root)),
                       "png": str(res["png"].relative_to(self.root)) if res.get("png") else (p.get("scene") or {}).get("png"),
-                      "engine": res["engine"], "built_at": now()}
+                      "engine": res["engine"], "built_at": now(), "rules": RULES}
         self._save_project(p)
         return {"project_id": pid, "scene": p["scene"], "scene_state": p["scene_state"],
                 "png_path": str(self.root / p["scene"]["png"]) if p["scene"].get("png") else None}
