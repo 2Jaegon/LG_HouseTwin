@@ -3,7 +3,8 @@
 - elements: 놓은 제품·장·꾸미기 가구, 스캔 가구, 문·창, 벽, 영역, 조명, 커튼, 세트, 가진 가전마다 번호.
 - '#번호 + 말': 번호를 실제 id로 풀어 그 대상만 고친다. 놓은 것은 지우기·옮기기·돌리기, 스캔 가구는 치우기·옮기기·돌리기,
   세트(붙이기로 만든 장 등)는 통째로 지우기·옮기기.
-  벽(또는 문·창이 달린 벽)에 맞춤장을 말하면 그 벽의 맞춤장 편집기를 열라고 화면에 알린다(open_run).
+  벽(또는 문·창이 달린 벽, 벽 앞 가구가 기댄 벽)에 맞춤장을 말하면 하우니가 그 벽에 짤 맞춤장을 묻고 계산한다(service_cabagent).
+  aim: {번호: 누른 점} 포인터로 누른 쪽 (벽 양쪽이 다 공간이면 누른 쪽에 짠다).
   나머지(벽·문·창·영역 등)는 무엇인지만 알려 준다 (말로 고치기는 그 화면에서).
 - 놓은 것을 바꾸면 되돌리기 목록(asm_history)에 쌓아 한 번에 되돌린다.
 """
@@ -102,7 +103,7 @@ class TargetMixin:
         return {"type": "target_edit", "changed": True, "undo": True,
                 "message": f"가구와 가전 {count}개를 치웠어요. 되돌리기로 한 번에 복구할 수 있어요."}
 
-    def _target_turn(self, pid: str, prompt: str) -> dict | None:
+    def _target_turn(self, pid: str, prompt: str, aim: dict | None = None) -> dict | None:
         """'#번호'가 있으면 그 대상 고치기. 없으면 None (예전 하우니 길)"""
         toks = tokens(prompt)
         if not toks:
@@ -122,7 +123,7 @@ class TargetMixin:
         out["engine"] = engine
         name = lambda t: f"#{t['hash']} {t['label']}"  # noqa: E731
         if act.action == "cabinet":
-            cab = self._target_cabinet(pid, targets, name)
+            cab = self._target_cabinet(pid, prompt, targets, name, aim or {})
             return {**out, **cab, "message": " ".join([cab["message"], *notes])}
         if act.action == "none":
             what = ", ".join(f"{name(t)}({KIND_KO[t['kind']]})" for t in targets)
@@ -152,22 +153,24 @@ class TargetMixin:
             self._save_project(after)
         return {**out, "changed": True, "undo": undo, "message": " ".join(said + notes)}
 
-    def _target_cabinet(self, pid: str, targets: list[dict], name) -> dict:
-        """맞춤장 설계: 고른 벽(문·창이면 그 문·창이 달린 벽). 장은 만들지 않고 화면이 그 벽 편집기를 연다"""
+    def _target_cabinet(self, pid: str, prompt: str, targets: list[dict], name, aim: dict) -> dict:
+        """맞춤장 설계: 고른 벽(문·창이면 그 문·창이 달린 벽, 벽 앞 가구면 기댄 벽)에 하우니가 짤 맞춤장을 묻는다.
+        누른 쪽: 포인터로 누른 점(aim), 가구는 그 가구 자리. 장은 만들지 않는다 (계산은 cab_plan, 저장은 화면에서)."""
         ops = {o.opening_id: o.wall_id for o in self.get_room(pid).openings}
+        at = lambda t: next((v for k, v in aim.items() if t["hash"].startswith(k) or k.startswith(t["hash"])), None)  # noqa: E731
         t = next((t for t in targets if t["kind"] == "wall" or (t["kind"] == "opening" and ops.get(t["id"]))), None)
         if t is not None:
             wall_id = t["id"] if t["kind"] == "wall" else ops[t["id"]]
-            return {"open_run": {"wall_id": wall_id}, "message": f"{name(t)}{'' if t['kind'] == 'wall' else '이 달린 벽'}에 맞춤장 설계를 열게요."}
+            return self._cab_agent(pid, wall_id, prompt, at(t), name(t) if t["kind"] == "wall" else f"{name(t)}이 달린 벽")
         # 벽 앞 가구·제품을 누른 경우: 그것이 등을 댄 벽 (벽 앞에 놓인 것을 누르면 포인터가 그것을 집는다)
         for t in targets:
-            w = self._wall_behind(pid, t)
-            if w is not None:
-                return {"open_run": {"wall_id": w}, "message": f"{name(t)} 뒤 벽에 맞춤장 설계를 열게요."}
+            got = self._wall_behind(pid, t)
+            if got is not None:
+                return self._cab_agent(pid, got[0], prompt, got[1], f"{name(t)} 뒤 벽")
         return {"message": "맞춤장은 벽에 짜요. 포인터로 벽이나 벽 앞 가구를 골라 주세요."}
 
-    def _wall_behind(self, pid: str, t: dict) -> str | None:
-        """가구·제품·세트가 등을 댄 벽 id. 등 뒤 벽이 뒷면에서 BEHIND_M 넘게 떨어져 있으면 None"""
+    def _wall_behind(self, pid: str, t: dict) -> tuple[str, list[float]] | None:
+        """가구·제품·세트가 등을 댄 (벽 id, 그 가구 자리 = 벽의 어느 쪽인지). 등 뒤 벽이 뒷면에서 BEHIND_M 넘게 떨어져 있으면 None"""
         from recommender import geometry as g
         from recommender.site import behind_wall
         room = self.get_room(pid)
@@ -187,7 +190,7 @@ class TargetMixin:
         w = behind_wall(room, at, yaw)
         if w is None or g.point_segment_distance(at, tuple(w.start), tuple(w.end)) > depth / 2 + (w.thickness_m or 0) / 2 + BEHIND_M:
             return None
-        return w.wall_id
+        return w.wall_id, [at[0], at[1]]
 
     def _target_apply(self, pid: str, t: dict, act) -> str:
         from .service import Invalid  # 순환 import 피하기

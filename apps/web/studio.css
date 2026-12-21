@@ -2729,4 +2729,9 @@ button[aria-busy="true"]::after { content: ""; display: inline-block; width: .85
 .ag-chips .chip small { margin-left: 5px; font-size: 10.5px; font-weight: 600; color: var(--lg); }
 .ag-dot { display: inline-block; width: 10px; height: 10px; margin-right: 5px; border-radius: 50%; border: 1px solid var(--line); vertical-align: -1px; }
 .ag-go { font-weight: 600; }
+/* 하우니 맞춤장: 띄운 안을 숫자·판정 줄로 (자세한 이유는 설계 창) */
+.ag-cab { margin-top: 6px; padding-top: 8px; border-top: 1px solid var(--line); }
+.ag-sum { margin: 6px 0 8px; padding: 0; list-style: none; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.ag-sum li { padding: 2px 0; color: var(--ink); }
+.ag-sum li + li { border-top: 1px dashed var(--line); }
 @media (prefers-reduced-motion: reduce) { .ag-ring { animation: none; opacity: 0; } .ag-cursor, .ag-arrow { transition: none; } }

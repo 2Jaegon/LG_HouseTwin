@@ -23,6 +23,7 @@ from .ai_products import CATEGORY_KO, categories_named, categories_requested, ru
 from .combos import (PLAN_KO, PURPOSE_CATS, PURPOSE_KO, Idea, ask_ideas, detect_purpose, label_of, parse_photo, room_brief,
                      rule_ideas, slot_sku)
 from .decor import decor_product, is_decor
+from .objhash import tokens
 from .models import Product, StyleTags
 
 MAX_CATEGORIES = 6
@@ -387,9 +388,10 @@ class ComboMixin:
     def assist(self, pid: str, prompt: str, image: str | None = None, categories: list[str] | None = None,
                life: dict | None = None, budget: int | None = None, kitchen_active: bool = False,
                design: dict | None = None, photo_confirmation: dict | None = None,
-               clear_scene_version: int | None = None) -> dict:
+               clear_scene_version: int | None = None, aim_at: dict | None = None, cab: dict | None = None) -> dict:
         """하우니 한 번. 꾸미기·분위기를 말하거나 사진을 붙이면 조합 2~3개, 제품만 물으면 이 집에 맞는 하나 + 대안 둘.
-        사진은 AI에 한 번 보내고 버린다 (저장하지 않음)."""
+        사진은 AI에 한 번 보내고 버린다 (저장하지 않음).
+        aim_at: {번호: 포인터로 누른 점}. cab: 하우니와 짜는 중인 맞춤장 (그 대화의 말이면 그 장을 고친다, service_cabagent)."""
         from .service import Invalid
 
         prompt = (prompt or "").strip()
@@ -401,11 +403,13 @@ class ComboMixin:
                 raise Invalid(str(e)) from None
         if not prompt and not photo:
             raise Invalid("원하는 것을 적거나 사진을 붙여 주세요")
+        if cab and photo is None and not tokens(prompt) and (follow := self._cab_followup(pid, prompt, cab)) is not None:
+            return follow  # '상부장 빼 줘'·'저장해 줘': 하우니와 짜는 맞춤장을 이어서 고친다
         if (furn := self._furniture_turn(pid, prompt, photo, design)) is not None:  # 상세 가구 고르기·바꾸기 (service_furniture_style)
             return furn
         if photo is not None and design is not None and design.get("area_first"):
             return self._area_photo_turn(pid, prompt, photo, design, photo_confirmation)
-        if photo is None and (aimed := self._target_turn(pid, prompt)) is not None:  # '#번호'로 콕 집은 대상만 고친다
+        if photo is None and (aimed := self._target_turn(pid, prompt, aim_at)) is not None:  # '#번호'로 콕 집은 대상만 고친다
             return aimed
         if design is not None and photo is None:  # 하우니와 설계하기: 말은 왼쪽 초안의 조건으로만 (core/hauni_draft.py)
             self.get_project(pid)

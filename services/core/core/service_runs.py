@@ -143,7 +143,10 @@ class RunMixin:
                     continue
                 q = min((tuple(o.start), tuple(o.end)), key=lambda e: math.dist(p, e))
                 if math.dist(p, q) > CORNER_M:
-                    continue
+                    # T자: 옆 벽이 끝점을 가로지르면(방 사이 벽이 바깥벽 가운데서 만남) 그 벽 위 가장 가까운 점으로
+                    q = _foot(p, tuple(o.start), tuple(o.end), u)
+                    if q is None or math.dist(p, q) > CORNER_M:
+                        continue
                 along = sign * ((q[0] - p[0]) * u[0] + (q[1] - p[1]) * u[1])  # 끝점에서 안쪽으로 얼마나 들어와 있나
                 best = max(best, along + _thick(o) / 2 + CORNER_GAP_M)
             return best
@@ -793,18 +796,20 @@ class RunMixin:
         self._save_project(p)
         return self._rebuild(pid)
 
-    def run_set(self, pid: str, wall_id: str, set_id: str | None = None) -> dict:
+    def run_set(self, pid: str, wall_id: str, set_id: str | None = None, toward=None) -> dict:
         """빈 벽에 놓아 볼 방 세트 (저장 안 함). 벽 한쪽의 영역으로 방(침실·현관·세탁실·거실)과 장 정면을 정한다.
+        toward: 누른 쪽 점 (벽 양쪽이 다 영역일 때 누른 쪽, 지예 12-21 '주방에서 골랐는데 방 벽으로'). 없으면 SIDE_RANK 순.
         돌려줌: {room, zone, inward_xz, set_id, sets, rows, span, reason}. 주방·영역 없는 벽·이미 세트가 있는 벽은 rows가 비어 있다."""
         room, p = self.get_room(pid), self.get_project(pid)
         wall = self._wall_info(room, wall_id, p)
         if any(wall["wall_id"] in r.get("wall_ids", [r["wall_id"]]) for r in self._runs(p)):
             raise self._invalid("이 벽에는 이미 맞춤가구가 있어요")
-        side = wall_side(wall["start"], wall["end"], self.list_zones(pid))
+        side = wall_side(wall["start"], wall["end"], self.list_zones(pid), toward)
         kind = room_for(side["purpose"], side["name"]) if side else None
         sets = sets_for(kind)
-        out = {"room": kind, "zone": {k: side[k] for k in ("zone_id", "purpose", "name")} if side else None,
-               "inward_xz": side["inward"] if side and sets else None,  # 주방(세트 없음)은 예전처럼 집 가운데 쪽
+        out = {"room": kind, "zone": {k: side[k] for k in ("zone_id", "purpose", "name")} if side and side["zone_id"] else None,
+               # 주방(세트 없음)은 예전처럼 집 가운데 쪽. 누른 쪽을 알면 세트가 없어도 그 쪽
+               "inward_xz": side["inward"] if side and (sets or toward is not None) else None,
                "sets": [{"id": s["id"], "label": s["label"]} for s in sets],
                "set_id": None, "rows": {"base": [], "wall": []}, "span": None, "reason": None}
         if set_id is None:
@@ -869,6 +874,18 @@ def _fresh(base: str, used) -> str:
     while f"{base}_{i}" in used:
         i += 1
     return f"{base}_{i}"
+
+
+def _foot(p, a, b, u) -> tuple | None:
+    """점 p에서 선분 a-b에 내린 수선의 발. 선분 안에 떨어지고 a-b가 방향 u와 거의 직각(60° 넘게)일 때만, 아니면 None."""
+    dx, dz = b[0] - a[0], b[1] - a[1]
+    L2 = dx * dx + dz * dz
+    if L2 < 1e-12:
+        return None
+    if abs(dx * u[0] + dz * u[1]) > 0.5 * math.sqrt(L2):  # 나란한 벽은 가로지르는 벽이 아니다
+        return None
+    t = ((p[0] - a[0]) * dx + (p[1] - a[1]) * dz) / L2
+    return (a[0] + dx * t, a[1] + dz * t) if 0 < t < 1 else None
 
 
 def _cut(seg: tuple, hole: tuple) -> list[list[float]]:

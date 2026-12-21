@@ -472,6 +472,51 @@ def fit_set(lay: dict, set_id: str, ceiling_mm: float | None) -> dict:
     return {"rows": {"base": mods, "wall": []}, "span": [round(a), round(b)], "reason": None}
 
 
+def _upper_h(pr: dict, ceiling_mm: float | None) -> float:
+    """상부장 높이: 놓는 높이(base_mm) + 몸체가 천장 아래(CEIL_GAP_MM)에 드는 가장 큰 것. 천장을 모르면 기본 몸체."""
+    hs = sorted(pr.get("options", {}).get("h") or [pr["body_mm"]["h"]])
+    if not ceiling_mm:
+        return pr["body_mm"]["h"]
+    ok = [h for h in hs if pr.get("base_mm", 0) + h + CEIL_GAP_MM <= ceiling_mm]
+    return ok[-1] if ok else hs[0]
+
+
+def pack_wall(lay: dict, fixed: list[dict], stretch: list[str], ceiling_mm: float | None, at: str = "left",
+              upper: str | None = None) -> dict:
+    """하우니 맞춤장 (지예 12-21): 가전 칸(fixed)을 가장 긴 빈 구간의 한쪽 끝(at: left|right)에 차례로 붙이고,
+    남은 폭은 stretch 프리셋을 폭 옵션 조합으로 채운다. upper가 있으면 채운 장 위에 같은 폭으로 상부장.
+    fixed: [{preset, w(그 모델로 잰 칸 폭), _low(상판 높이 칸이면 True: 위에 상부장), ...(app 등 그대로 실을 값)}].
+    가전 칸 크기는 서버가 모델로 다시 재니 outer_mm은 안 싣는다.
+    돌려줌: {rows: {base, wall}, span, reason} (fit_set과 같은 꼴)."""
+    by = presets()["by_id"]
+    gaps = _gaps(lay, "tall")
+    empty = {"rows": {"base": [], "wall": []}, "span": None}
+    if not gaps:
+        return {**empty, "reason": "이 벽에는 문·창·가구를 피해 장을 둘 빈 자리가 없어요"}
+    a, b = max(gaps, key=lambda g: g[1] - g[0])
+    need = sum(f["w"] for f in fixed)
+    if need > b - a + 0.5:
+        return {**empty, "reason": f"가전 칸에 {round(need):,} mm가 필요한데 빈 벽이 {round(b - a):,} mm예요"}
+    mods = [{k: v for k, v in f.items() if k not in ("w", "_low")} | {"_w": f["w"], "_up": bool(f.get("_low"))} for f in fixed]
+    if stretch:
+        pr0 = by[stretch[0]]
+        for i, w in enumerate(_fill(max(0.0, b - a - need), _widths(pr0))):
+            pr = by[stretch[i % len(stretch)]]
+            mods.append({"preset": pr["id"], "outer_mm": {"w": w, "h": _pick_h(pr, ceiling_mm)}, "_w": w, "_up": band(preset_cfg(pr["id"])) == "base"})
+    if at == "right":
+        mods.reverse()
+    s = a if at != "right" else b - sum(m["_w"] for m in mods)
+    walls = []
+    for m in mods:
+        m["s_mm"] = round(s, 1)
+        if upper and m.pop("_up"):  # 상부장은 하부장·상판 높이 가전 칸 위에만 (키큰장·냉장고장 위는 안 됨)
+            pu = by[upper]
+            walls.append({"preset": upper, "outer_mm": {"w": m["_w"], "h": _upper_h(pu, ceiling_mm)}, "s_mm": m["s_mm"]})
+        m.pop("_up", None)
+        s += m.pop("_w")
+    return {"rows": {"base": mods, "wall": walls}, "span": [round(a), round(b)], "reason": None}
+
+
 def first_fit(lay: dict, band_: str, w: float) -> float | None:
     """새 모듈을 처음 보여 줄 자리: 그 높이 구간에서 비어 있고 문·통로(상부는 창도)를 피한 가장 왼쪽. 없으면 None (자리를 지어내지 않는다)."""
     spots = fit_spots(lay, band_, w)

@@ -272,3 +272,64 @@ def test_bay_without_public_dims_does_not_say_it_fits():
 def test_wall_between_hall_and_small_room_faces_the_room():
     room = {**BED, "zone_id": "z9", "purpose": "room", "name": "작은방"}
     assert wall_side((0.0, 0.0), (3.0, 0.0), [HALL, room])["zone_id"] == "z9"
+
+
+# ---- 누른 쪽 (하우니 포인터·맞춤가구 벽 고르기, 지예 12-21 '주방에서 골랐는데 방 벽으로') ----
+
+KIT = {"zone_id": "z3", "purpose": "kitchen", "name": "주방", "polygon_m": [[0, -4], [3, -4], [3, 0], [0, 0]]}
+
+
+def test_wall_between_kitchen_and_room_takes_the_side_that_was_clicked():
+    assert wall_side((0.0, 0.0), (3.0, 0.0), [BED, KIT])["purpose"] == "bedroom"  # 모르면 예전 순위
+    kit = wall_side((0.0, 0.0), (3.0, 0.0), [BED, KIT], toward=(1.5, -0.25))
+    assert kit["zone_id"] == "z3" and kit["inward"][1] < 0
+    bed = wall_side((3.0, 0.0), (0.0, 0.0), [BED, KIT], toward=(1.5, 0.25))  # 벽 방향이 거꾸로여도
+    assert bed["zone_id"] == "z1" and bed["inward"][1] > 0
+
+
+def test_clicked_side_without_a_zone_still_faces_that_way():
+    side = wall_side((0.0, 0.0), (3.0, 0.0), [BED], toward=(1.5, -0.25))
+    assert side["zone_id"] is None and side["purpose"] is None and side["inward"][1] < 0
+
+
+def test_point_on_the_wall_line_does_not_pick_a_side():
+    assert wall_side((0.0, 0.0), (3.0, 0.0), [BED, KIT], toward=(1.5, 0.005))["purpose"] == "bedroom"
+
+
+# ---- 하우니 맞춤장: 가전 칸을 한쪽 끝에, 남은 벽은 고른 장으로 (pack_wall) ----
+
+LONG = {**WALL, "end": (4.0, 0.0)}
+
+
+def test_pack_puts_the_appliance_bay_at_the_left_end_and_fills_the_rest():
+    from recommender.runs import pack_wall
+    out = pack_wall(empty_lay(LONG), [{"preset": "bay_fridge", "w": 958, "app": {"sku": "X"}}], ["tall_pantry"], 2400)
+    base = out["rows"]["base"]
+    assert base[0] == {"preset": "bay_fridge", "s_mm": 0.0, "app": {"sku": "X"}}  # 가전 칸 크기는 서버가 그 모델로 다시 잰다
+    rest = base[1:]
+    assert rest and all(m["preset"] == "tall_pantry" for m in rest)
+    assert rest[0]["s_mm"] == 958 and sum(m["outer_mm"]["w"] for m in rest) <= 4000 - 958
+    assert out["rows"]["wall"] == [] and out["reason"] is None
+
+
+def test_pack_at_the_right_end_and_upper_cabinets_over_the_base_row():
+    from recommender.runs import pack_wall
+    out = pack_wall(empty_lay(LONG), [{"preset": "bay_fridge", "w": 958}], ["base_drawer3", "base_door"], 2400, at="right", upper="wall_door")
+    base, wall = out["rows"]["base"], out["rows"]["wall"]
+    fr = base[-1]
+    assert fr["preset"] == "bay_fridge" and fr["s_mm"] == pytest.approx(4000 - 958)
+    assert all(m["s_mm"] + m["outer_mm"]["w"] <= fr["s_mm"] + 0.5 for m in base[:-1])
+    assert [(m["s_mm"], m["outer_mm"]["w"]) for m in wall] == [(m["s_mm"], m["outer_mm"]["w"]) for m in base[:-1]]
+    assert all(m["preset"] == "wall_door" and 1500 + m["outer_mm"]["h"] + 10 <= 2400 for m in wall)
+
+
+def test_pack_says_why_when_the_bays_do_not_fit():
+    from recommender.runs import pack_wall
+    out = pack_wall(empty_lay(), [{"preset": "bay_fridge", "w": 2000}, {"preset": "bay_oven", "w": 1200}], ["tall_pantry"], 2400)
+    assert out["rows"]["base"] == [] and "3,200" in out["reason"]
+
+
+def test_pack_with_nothing_to_fill_keeps_only_the_bays():
+    from recommender.runs import pack_wall
+    out = pack_wall(empty_lay(LONG), [{"preset": "bay_fridge", "w": 958}], [], 2400)
+    assert [m["preset"] for m in out["rows"]["base"]] == ["bay_fridge"]

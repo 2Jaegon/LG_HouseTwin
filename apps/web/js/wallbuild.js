@@ -102,6 +102,7 @@ export function placementErrors(rep, cabs = {}) {
 /** 방 세트(/runs/set) 응답 → 편집기 장 줄. 저장 전이라 id 없이, 자리·크기는 서버가 정한 그대로 */
 export function setRows(res, uid) {
   const out = { base: [], wall: [] };
-  for (const t of ["base", "wall"]) for (const m of res?.rows?.[t] || []) out[t].push({ uid: uid(), preset: m.preset, outer_mm: m.outer_mm, ...(m.parts ? { parts: m.parts } : {}), s_mm: m.s_mm, fill: true });
+  // app: 장에 넣을 가전(하우니 맞춤장의 가전 칸), finish: 문 색. 없으면 프리셋 그대로
+  for (const t of ["base", "wall"]) for (const m of res?.rows?.[t] || []) out[t].push({ uid: uid(), preset: m.preset, ...(m.outer_mm ? { outer_mm: m.outer_mm } : {}), ...(m.parts ? { parts: m.parts } : {}), ...(m.app ? { app: m.app } : {}), ...(m.finish ? { finish: m.finish } : {}), s_mm: m.s_mm, fill: true });
   return out;
 }

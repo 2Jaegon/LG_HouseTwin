@@ -1,0 +1,372 @@
+"""하우니 맞춤장 짜기 (지예 12-21). 포인터로 고른 벽에 '냉장고를 포함한 맞춤장 설계해 줘'라고 하면
+
+1) 벽의 어느 쪽(주방·방)인지: 누른 쪽 점(toward) → 말한 공간('주방 쪽에') → 한쪽만 영역이면 그쪽 → 그래도 모르면 묻는다.
+2) 정할 것만 하나씩 묻는다 (_cab_agent): 넣을 가전 모델, 더 넣을 가전, 남은 벽 채우기, 문 색, 가전 칸 자리. 말한 것은 묻지 않는다.
+3) 답으로 장을 계산한다 (cab_plan): 가전 칸을 빈 벽 한쪽 끝에 붙이고 남은 폭을 고른 장으로 채운다(recommender.runs.pack_wall).
+   놓아 보고(미리보기) '안 됨'인 수납장은 뺀다. 저장은 하지 않는다. 화면이 맞춤장 편집기에 띄우고 고객이 저장한다.
+4) 만든 뒤 '상부장 빼 줘'·'우드로'·'다른 냉장고'·'저장해 줘' 같은 말로 이어서 고친다 (_cab_followup).
+
+질문·추천·치수·판정은 모두 코드가 계산한다. 말 읽기는 규칙(core/cab_talk.py)이다.
+"""
+from __future__ import annotations
+
+import copy
+import re
+
+from recommender import bay
+from recommender.areas import PURPOSES, SIDE_RANK, is_dress, room_for, wall_side, wall_sides
+from recommender.cabinet import palette
+from recommender.runs import TIERS, _gaps, band, frame, josa, layout, pack_wall, presets
+
+from .ai_products import CATEGORY_KO
+from .cab_talk import read_cab, says_anything
+from .service_runs import _cut
+
+# 가전 종류 → 그 가전을 넣는 장 (cabinet_presets.json)
+BAY_FOR = {"refrigerator": "bay_fridge", "kimchi_refrigerator": "bay_fridge", "freezer": "bay_fridge",
+           "oven": "bay_oven", "microwave": "bay_oven", "dishwasher": "bay_dishwasher", "cooktop": "bay_cooktop",
+           "styler": "bay_styler", "shoe_care": "bay_shoecare",
+           "wash_tower": "bay_laundry", "washer": "bay_laundry", "dryer": "bay_laundry", "washer_dryer": "bay_laundry"}
+# 그 방에서 같이 넣자고 권할 가전 (앞의 것이 추천)
+ROOM_APPS = {"kitchen": ["refrigerator", "kimchi_refrigerator", "oven", "dishwasher"], "bedroom": ["styler"],
+             "utility": ["wash_tower", "washer", "dryer"], "entrance": ["shoe_care"], "living": []}
+OTHER_APPS = ["refrigerator", "kimchi_refrigerator", "oven", "dishwasher", "styler"]
+# 남은 벽 채우기: 늘리는 장(폭 옵션으로 채움) + 그 위 상부장
+FILLS = {
+    "tall": {"label": "키큰 수납장", "stretch": ["tall_pantry"], "upper": None, "sub": "가전 칸 옆을 천장까지 팬트리로"},
+    "base_wall": {"label": "하부장 + 상부장", "stretch": ["base_door", "base_drawer3"], "upper": "wall_door", "sub": "상판 있는 하부장과 그 위 상부장"},
+    "base": {"label": "하부장만", "stretch": ["base_door", "base_drawer3"], "upper": None, "sub": "위는 비워 두기"},
+    "none": {"label": "가전 칸만", "stretch": [], "upper": None, "sub": "수납장 없이 가전 칸만"},
+    "wardrobe": {"label": "붙박이장", "stretch": ["wardrobe_hang", "wardrobe_double", "wardrobe_shelf"], "upper": None},
+    "dressroom": {"label": "드레스룸", "stretch": ["dress_rail", "dress_rail2", "dress_shelf"], "upper": None},
+    "shoes": {"label": "신발장", "stretch": ["shoe_tall"], "upper": None},
+    "laundry": {"label": "세탁실 키큰장", "stretch": ["laundry_tall"], "upper": None},
+    "storage": {"label": "수납 벽면", "stretch": ["living_tall_door", "living_bookshelf", "living_glass"], "upper": None},
+}
+ROOM_FILLS = {"kitchen": ["tall", "base_wall", "base", "none"], "bedroom": ["wardrobe", "dressroom", "none"],
+              "entrance": ["shoes", "none"], "utility": ["laundry", "none"], "living": ["storage", "tall", "none"],
+              None: ["tall", "base_wall", "base", "none"]}
+FINISHES = ["warmwhite_matte", "greige_matte", "lightoak", "walnut", "charcoal_matte"]
+LOW_BAYS = ("bay_dishwasher", "bay_cooktop")  # 상판 높이 가전 칸 (부엌이면 하부장과 같이 두는 편이 맞다)
+MAX_APPS = 3
+MAX_MODELS = 3
+THING_TOP_MM = 2000  # 벽 앞 물건 중 이보다 낮게 시작하는 것만 장 자리를 막는다 (벽걸이 TV 위쪽 등은 안 막음)
+
+
+def _ko(cat: str) -> str:
+    return CATEGORY_KO.get(cat, "가전")
+
+
+def _side_room(s: dict) -> str | None:
+    return room_for(s["purpose"], s["name"]) if s.get("zone_id") else None
+
+
+def _zone_ko(side: dict) -> str:
+    """영역 이름 (이름을 안 붙인 영역은 용도 id가 이름이라 우리말 용도로)"""
+    nm = side.get("name")
+    return nm if nm and nm != side.get("purpose") else PURPOSES.get(side.get("purpose"), "공간")
+
+
+def _where(side: dict | None) -> str:
+    return f"{_zone_ko(side)} 쪽" if side and side.get("zone_id") else "이 벽"
+
+
+class CabAgentMixin:
+    # ---- 공간: 벽·쪽·빈 자리 ----
+    def _cab_space(self, room, p: dict, wall_id: str, toward) -> dict:
+        """벽 정보·쪽·방·장 정면 점·빈 자리(layout). 이미 세트가 있는 벽은 그 세트 쪽 그대로 (한 벽에 세트 하나)."""
+        wall = self._wall_info(room, wall_id, p)
+        run = next((r for r in self._runs(p) if wall["wall_id"] in r.get("wall_ids", [r["wall_id"]])), None)
+        zones = self.list_zones(p["project_id"])
+        if run is not None and run.get("inward_xz"):
+            toward = run["inward_xz"]
+        side = wall_side(wall["start"], wall["end"], zones, toward)
+        inward = list(side["inward"]) if side else [round(v, 4) for v in wall["inward_hint"]]
+        wall["inward_hint"] = tuple(inward)
+        fr = frame(wall)
+        lay = layout(wall, {"start_mm": {"base": 0, "wall": 0}, "rows": {"base": [], "wall": []}}, {})
+        skip = {m["id"] for t in TIERS for m in run["rows"][t]} if run else set()
+        skip |= {y["placement_id"] for y in p["scene_state"]["placements"] if y.get("in_cab") in skip}
+        for x in self._wall_things(p, fr, lay, skip):  # 벽 앞 가구·가전은 자리를 차지한다
+            if x["y0"] < THING_TOP_MM:
+                for t in TIERS:
+                    lay["usage"][t]["free"] = [seg for a, b in lay["usage"][t]["free"] for seg in _cut((a, b), (x["s0"], x["s1"]))]
+        gaps = _gaps(lay, "tall")
+        return {"wall": wall, "run": run, "side": side, "room": _side_room(side) if side else None, "inward": inward,
+                "lay": lay, "ceiling": (wall.get("ceiling") or {}).get("mm"), "gap": max((b - a for a, b in gaps), default=0.0)}
+
+    # ---- 모델 ----
+    def _cab_bay(self, sku: str) -> dict | None:
+        """모델 → {preset, w, h, rule}: 그 모델을 넣는 장 칸 크기 (공식 설치 기준이 있으면 그 치수, 없으면 몸체 + 설치 여유)"""
+        prod = self.catalog.get(sku)
+        pre = BAY_FOR.get(prod.category)
+        if not pre:
+            return None
+        try:
+            cfg = self._run_cfg({"preset": pre, "app": {"sku": sku}}, None)
+        except Exception:  # noqa: BLE001 - 이 장에 못 넣는 모델 (종류·치수 정보 없음)
+            return None
+        o = cfg.get("outer_mm") or {}
+        if not o.get("w"):
+            return None
+        return {"preset": pre, "w": float(o["w"]), "h": float(o.get("h") or 0), "low": band(cfg) == "base",
+                "rule": bay.is_bay_rule(self.cab_rules.get(sku))}
+
+    def _cab_models(self, cat: str, sp: dict, memo: dict | None = None) -> list[dict]:
+        """이 벽 빈 자리에 칸이 들어가는 모델 (MAX_MODELS개, 첫 번째가 추천). 빌트인이 있는 종류는 빌트인만 (편집기 목록과 같은 규칙)."""
+        if memo is not None and cat in memo:
+            return memo[cat]
+        live = [p for p in self.catalog.products if p.category == cat and p.on_sale and not p.demo_only and p.product_dims_mm.w]
+        if not live:  # 가상 데이터만 있는 종류 (시험 카탈로그)
+            live = [p for p in self.catalog.products if p.category == cat and p.on_sale and p.product_dims_mm.w]
+        built = [p for p in live if (p.install_type or "").startswith("built_in")]
+        out = []
+        for prod in built or live:
+            b = self._cab_bay(prod.sku)
+            if b is None or b["w"] > sp["gap"] + 0.5 or (sp["ceiling"] and b["h"] > sp["ceiling"]):
+                continue
+            out.append({"id": prod.sku, "sku": prod.sku, "label": re.sub(r"^LG\s*", "", prod.name), "width_mm": round(b["w"]),
+                        "rule": b["rule"], "price_krw": prod.price_krw,
+                        # 칩에는 숫자만, 모델 코드·설치 기준은 툴팁
+                        "meta": " · ".join(x for x in (f"칸 폭 {round(b['w']):,}",
+                                                       f"{prod.price_krw // 10_000:,}만 원" if prod.price_krw else None) if x),
+                        "sub": f"{prod.sku} · {'LG 설치 기준 있음' if b['rule'] else '설치 기준 확인 필요'}"})
+        out.sort(key=lambda c: not c["rule"])  # 공식 설치 기준이 있는 모델 먼저 (그 안에서는 카탈로그 순서)
+        out = out[:MAX_MODELS]
+        for i, c in enumerate(out):
+            c["recommended"] = i == 0
+        if memo is not None:
+            memo[cat] = out
+        return out
+
+    def _cab_model_q(self, cat: str, models: list[dict], when: dict | None = None) -> dict:
+        q = {"key": f"model:{cat}", "category": cat, "question": f"{josa(_ko(cat), '은는')} 어떤 모델로 넣을까요?",
+             "choices": models, "one": "이 벽에 들어가는 모델이 하나예요"}
+        return {**q, "when": when} if when else q
+
+    # ---- 1차: 묻기 ----
+    def _cab_agent(self, pid: str, wall_id: str, prompt: str, toward=None, label: str = "") -> dict:
+        """맞춤장을 짜기 전에 정할 것만 하나씩 묻는다. 돌려줌: {type: agent, action: cabinet, message, cab, questions}"""
+        room, p = self.get_room(pid), self.get_project(pid)
+        said = read_cab(prompt)
+        wall = self._wall_info(room, wall_id, p)
+        has_run = any(wall["wall_id"] in r.get("wall_ids", [r["wall_id"]]) for r in self._runs(p))
+        if toward is None and not has_run:
+            zoned = [s for s in wall_sides(wall["start"], wall["end"], self.list_zones(pid)) if s["zone_id"]]
+            named = [s for s in zoned if _side_room(s) in said["spaces"]]
+            if len(named) == 1:
+                toward = named[0]["inward"]
+            elif len(zoned) == 2 and zoned[0]["zone_id"] != zoned[1]["zone_id"]:
+                return self._cab_side_q(wall, zoned, said, prompt, label)
+        sp = self._cab_space(room, p, wall_id, toward)
+        kind, memo = sp["room"], {}
+        hostable = [c for c in said["apps"] if c in BAY_FOR][:MAX_APPS]
+        notes = [f"{josa(_ko(c), '은는')} 장에 넣는 칸이 없어 뺐어요." for c in said["apps"] if c not in BAY_FOR]
+        questions, apps_said = [], []
+        for c in hostable:
+            models = self._cab_models(c, sp, memo)
+            if models:
+                apps_said.append(c)
+                questions.append(self._cab_model_q(c, models))
+            else:
+                notes.append(f"이 벽 빈 자리({round(sp['gap']):,} mm)에 들어가는 {josa(_ko(c), '이가')} 없어요.")
+        offer = [c for c in (ROOM_APPS.get(kind, OTHER_APPS) if kind else OTHER_APPS)
+                 if c not in apps_said and c not in said["drop"] and self._cab_models(c, sp, memo)]
+        none = {"id": "none", "label": "없어요" if apps_said else "장만 짜기", "recommended": False}
+        key = "more" if apps_said else "apps"
+        if offer:
+            choices = [{"id": c, "label": _ko(c), "recommended": False} for c in offer] + [none]
+            (none if apps_said or kind != "kitchen" else choices[0])["recommended"] = True
+            questions.append({"key": key, "question": "같이 넣을 가전이 더 있나요?" if apps_said else "장에 넣을 가전이 있나요?",
+                              "choices": choices})
+            questions += [self._cab_model_q(c, self._cab_models(c, sp, memo), {key: [c]}) for c in offer]
+        fills = ROOM_FILLS.get(kind, ROOM_FILLS[None])
+        fill = said["fill"] if said["fill"] in FILLS else None
+        rec = self._cab_default_fill(kind, sp, [BAY_FOR[c] for c in apps_said])
+        fill_q = {"key": "fill", "question": "가전 칸 옆 남은 벽은 어떻게 채울까요?" if apps_said or offer else "남은 벽은 어떻게 채울까요?",
+                  "choices": [{"id": f, "label": FILLS[f]["label"], "sub": FILLS[f].get("sub"), "recommended": f == rec} for f in fills]}
+        pal = {x["id"]: x for x in palette()["panel"]}
+        finish_q = {"key": "finish", "question": "문 색은 어떻게 할까요?",
+                    "choices": [{"id": f, "label": pal[f]["label"], "hex": pal[f]["hex"], "recommended": i == 0} for i, f in enumerate(FINISHES)]}
+        if fill is None:
+            questions.append(fill_q)
+        if said["finish"] is None:
+            questions.append(finish_q)
+        if said["at"] is None and (apps_said or offer):
+            q = {"key": "at", "question": "가전 칸은 어느 끝에 둘까요? (벽을 바라볼 때)",
+                 "choices": [{"id": "left", "label": "왼쪽 끝", "recommended": True}, {"id": "right", "label": "오른쪽 끝", "recommended": False}]}
+            questions.append(q if apps_said else {**q, "when": {"apps": offer}})
+        if sp["run"] is not None:
+            notes.append("이 벽에 있던 맞춤장은 저장할 때 새 안으로 바뀌어요.")
+        side = sp["side"]
+        cab = {"wall_id": sp["wall"]["wall_id"], "toward_xz": sp["inward"], "room": kind, "label": label, "prompt": prompt,
+               "zone": {k: side[k] for k in ("zone_id", "purpose", "name")} if side and side.get("zone_id") else None,
+               "said": {"apps": apps_said, "fill": fill, "finish": said["finish"], "at": said["at"]},
+               "answers": {"apps": [], "fill": fill, "finish": said["finish"], "at": said["at"]}}
+        what = f"{'·'.join(_ko(c) for c in apps_said)} 칸을 넣고 " if apps_said else ""
+        head = f"{label + ' ' if label else ''}{_where(side)}에 맞춤장을 짤게요. {what}빈 벽 {round(sp['gap']):,} mm를 채워요."
+        ask = " 정할 것만 하나씩 물을게요." if questions else ""
+        # 띄운 뒤 고치기 칩이 다시 묻는 질문 (채우기·문 색)과 더 넣을 수 있는 가전
+        options = {"fill": fill_q, "finish": finish_q, "more": [{"id": c, "label": _ko(c)} for c in offer]}
+        return {"type": "agent", "action": "cabinet", "step": "ask", "cab": cab, "questions": questions, "options": options,
+                "message": " ".join([head + ask, *notes])}
+
+    def _cab_side_q(self, wall: dict, zoned: list[dict], said: dict, prompt: str, label: str) -> dict:
+        """벽 양쪽이 다 공간이고 누른 쪽도 말한 공간도 없으면: 어느 쪽에 짤지 먼저 묻는다 (답하면 그 쪽으로 다시 묻기 시작)"""
+        want = {c for c in said["apps"]}
+        rank = lambda s: (not (want & set(ROOM_APPS.get(_side_room(s)) or [])),  # noqa: E731 - 말한 가전을 두는 방 먼저
+                          SIDE_RANK.index(r) if (r := _side_room(s)) in SIDE_RANK else len(SIDE_RANK))
+        sides = sorted(zoned, key=rank)
+        choices = [{"id": f"side{s['sign']}", "label": _zone_ko(s), "purpose": s["purpose"],
+                    "toward_xz": s["inward"], "recommended": i == 0} for i, s in enumerate(sides)]
+        cab = {"wall_id": wall["wall_id"], "toward_xz": None, "room": None, "label": label, "prompt": prompt, "zone": None,
+               "said": {"apps": [], "fill": None, "finish": None, "at": None}, "answers": {}}
+        return {"type": "agent", "action": "cabinet", "step": "side", "cab": cab,
+                "questions": [{"key": "side", "question": "벽 양쪽이 다 공간이에요. 어느 쪽에 짤까요?", "choices": choices}],
+                "message": f"{label + ' ' if label else ''}벽은 {' · '.join(c['label'] for c in choices)} 사이에 있어요."}
+
+    def _cab_default_fill(self, kind: str | None, sp: dict, bays: list[str]) -> str:
+        fills = ROOM_FILLS.get(kind, ROOM_FILLS[None])
+        if kind == "bedroom" and sp["side"] and is_dress(sp["side"].get("name")):
+            return "dressroom"
+        if "base_wall" in fills and any(b in LOW_BAYS for b in bays):
+            return "base_wall"
+        return fills[0]
+
+    # ---- 2차: 계산 ----
+    def cab_plan(self, pid: str, wall_id: str, toward, answers: dict | None) -> dict:
+        """답으로 맞춤장 안을 계산한다 (저장 안 함). 가전 칸은 빈 벽 한쪽 끝, 남은 폭은 고른 장, 문 색은 모든 장 앞면에.
+        놓아 보고 '안 됨'인 수납장은 뺀다 (가전 칸은 남기고 판정을 알린다).
+        돌려줌: {wall_id, room, zone, inward_xz, run_id, rows: {base, wall}, answers, summary: [줄], message}"""
+        from .service import Invalid
+
+        room, p = self.get_room(pid), self.get_project(pid)
+        sp = self._cab_space(room, p, wall_id, toward)
+        a = dict(answers or {})
+        fixed = []
+        for sku in list(dict.fromkeys(a.get("apps") or []))[:MAX_APPS]:
+            b = self._cab_bay(sku)
+            if b is None:
+                raise Invalid(f"{sku}는 맞춤장 칸에 넣을 수 없는 제품이에요")
+            fixed.append({"preset": b["preset"], "w": b["w"], "app": {"sku": sku}, "_low": b["low"]})
+        kind = sp["room"]
+        fill = a.get("fill") if a.get("fill") in FILLS else self._cab_default_fill(kind, sp, [f["preset"] for f in fixed])
+        pal = {x["id"]: x for x in palette()["panel"]}
+        finish = a.get("finish") if a.get("finish") in pal else None
+        at = a.get("at") if a.get("at") in ("left", "right") else "left"
+        a.update(fill=fill, finish=finish, at=at, apps=[f["app"]["sku"] for f in fixed])
+        res = pack_wall(sp["lay"], fixed, FILLS[fill]["stretch"], sp["ceiling"], at, FILLS[fill]["upper"])
+        side = sp["side"]
+        out = {"wall_id": sp["wall"]["wall_id"], "room": kind, "inward_xz": sp["inward"], "run_id": (sp["run"] or {}).get("run_id"),
+               "zone": {k: side[k] for k in ("zone_id", "purpose", "name")} if side and side.get("zone_id") else None,
+               "answers": a, "rows": res["rows"], "summary": [], "message": res["reason"] or "",
+               "apps_info": [{"sku": f["app"]["sku"], "category": c, "label": _ko(c)} for f in fixed if (c := self._cat(f["app"]["sku"]))]}
+        rows = res["rows"]
+        if not rows["base"] and not rows["wall"]:
+            out["message"] = res["reason"] or "채울 장이 없어요. 가전이나 수납장을 골라 주세요."
+            return out
+        if finish:
+            for t in TIERS:
+                for m in rows[t]:
+                    m["finish"] = {"front": finish}
+        rep, dropped = self._cab_try(room, p, sp, kind, rows)
+        out["rows"] = rows
+        out["summary"] = self._cab_summary(rep, rows, fill, pal.get(finish), dropped)
+        n_app = sum(1 for m in rows["base"] if m.get("app"))
+        n_cab = len(rows["base"]) - n_app + len(rows["wall"])
+        bits = [f"가전 칸 {n_app}개" if n_app else None, f"{FILLS[fill]['label']} {n_cab}칸" if n_cab else None]
+        out["message"] = f"{_where(side)}에 {' + '.join(b for b in bits if b)}로 짰어요."
+        return out
+
+    def _cab_try(self, room, p: dict, sp: dict, kind: str | None, rows: dict) -> tuple[dict, int]:
+        """사본에 놓아 본다. '안 됨'인 수납장(가전 칸 말고)은 빼고 한 번 더 놓아 본다. 돌려줌: (보고, 뺀 칸 수)"""
+        spec = {"wall_id": sp["wall"]["wall_id"], "absolute": True, "room": kind, "inward_xz": sp["inward"], "rows": rows}
+        if sp["run"] is not None:
+            spec["run_id"] = sp["run"]["run_id"]
+        rep = self._run_apply(room, copy.deepcopy(p), spec, commit=False)
+        bad = {(i["tier"], round(i["s_mm"])) for i in rep["issues"] if i["level"] == "no" and i.get("tier") and i.get("s_mm") is not None}
+        dropped = 0
+        for t in TIERS:
+            keep = [m for m in rows[t] if m.get("app") or (t, round(m["s_mm"])) not in bad]
+            dropped += len(rows[t]) - len(keep)
+            rows[t][:] = keep
+        if dropped:
+            rep = self._run_apply(room, copy.deepcopy(p), spec, commit=False)
+        return rep, dropped
+
+    def _cab_summary(self, rep: dict, rows: dict, fill: str, fin: dict | None, dropped: int) -> list[str]:
+        """대화에 남길 줄: 숫자·판정만 (자세한 이유는 편집기·툴팁에서)"""
+        lines = []
+        mods = {m["id"]: m for m in rep["modules"]}
+        for f in rep["fit"]:
+            m = mods.get(f["id"]) or {}
+            sku = (m.get("app") or {}).get("sku")
+            name = _ko(self._cat(sku)) if sku else f["label"]
+            w = m.get("w") or (m.get("s1", 0) - m.get("s0", 0))
+            lines.append(f"{name} 칸 · 폭 {round(w):,} mm · {f['verdict_ko']}")
+        base = [m for m in rows["base"] if not m.get("app")]
+        if base:
+            lines.append(f"{FILLS[fill]['label']} {len(base)}칸 · {round(sum(m['outer_mm']['w'] for m in base)):,} mm")
+        if rows["wall"]:
+            lines.append(f"상부장 {len(rows['wall'])}칸 · {round(sum(m['outer_mm']['w'] for m in rows['wall'])):,} mm")
+        if fin:
+            lines.append(f"문 색 {fin['label']}")
+        if dropped:
+            lines.append(f"놓을 수 없는 장 {dropped}칸은 뺐어요")
+        no = [i for i in rep["issues"] if i["level"] == "no"]
+        lines += [f"안 됨: {i['label']}" for i in no[:2]]
+        return lines
+
+    # ---- 만든 뒤: 이어서 고치기 ----
+    def _cab_followup(self, pid: str, prompt: str, cab: dict) -> dict | None:
+        """맞춤장 대화 중 말. 맞춤장과 상관없는 말이면 None (예전 하우니 길).
+        step: save(지금 안 저장) | ask(새 가전·다른 모델 묻기) | edit(답 바꿔 다시 계산) | ask(처음부터, restart)"""
+        said = read_cab(prompt)
+        if not says_anything(said):
+            return None
+        base = {"type": "agent", "action": "cabinet"}
+        if said["restart"]:
+            again = self._cab_agent(pid, cab["wall_id"], cab.get("prompt") or prompt, cab.get("toward_xz"), cab.get("label") or "")
+            return {**again, "restart": True}
+        ans = dict(cab.get("answers") or {})
+        skus = list(ans.get("apps") or [])
+        cats = {s: self._cat(s) for s in skus}
+        changed = []
+        if said["drop"]:
+            gone = [s for s in skus if cats[s] in said["drop"]]
+            skus = [s for s in skus if s not in gone]
+            changed += [f"{josa(_ko(cats[s]), '을를')} 뺐어요" for s in gone]
+        for k, word in (("fill", "채우기"), ("finish", "문 색"), ("at", "가전 칸 자리")):
+            if said[k] is not None and (k != "fill" or said[k] in FILLS):
+                ans[k] = said[k]
+                changed.append(f"{word}를 바꿨어요")
+        ans["apps"] = skus
+        cab = {**cab, "answers": ans}
+        new = [c for c in said["apps"] if c in BAY_FOR and c not in cats.values()]
+        other = said["other_model"]
+        if other == "any":
+            other = next((cats[s] for s in skus if cats[s]), None)
+        ask = list(dict.fromkeys(([other] if other else []) + new))
+        if ask:
+            room, p = self.get_room(pid), self.get_project(pid)
+            sp = self._cab_space(room, p, cab["wall_id"], cab.get("toward_xz"))
+            qs = []
+            for c in ask:
+                models = self._cab_models(c, sp)
+                if c == other:  # 다른 모델: 지금 것은 빼고 보여 준다 (없으면 지금 것도)
+                    models = [m for m in models if m["sku"] not in skus] or models
+                    for i, m in enumerate(models):
+                        m["recommended"] = i == 0
+                if models:
+                    qs.append({**self._cab_model_q(c, models), "replace": [s for s in skus if cats.get(s) == c]})
+            if qs:
+                return {**base, "step": "ask", "cab": cab, "answers": ans, "questions": qs,
+                        "message": "어떤 모델로 넣을지 골라 주세요." if not changed else " ".join(changed) + " 이어서 모델을 골라 주세요."}
+            return {**base, "step": "edit", "cab": cab, "answers": ans,
+                    "message": " ".join(changed + [f"이 벽에 들어가는 {'·'.join(_ko(c) for c in ask)} 모델이 더 없어요."])}
+        if changed:
+            return {**base, "step": "edit", "cab": cab, "answers": ans, "message": " ".join(changed)}
+        if said["save"]:
+            return {**base, "step": "save", "cab": cab, "answers": ans, "message": "지금 안으로 저장할게요."}
+        return None
+
