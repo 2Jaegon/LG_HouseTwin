@@ -1,7 +1,7 @@
 // 설치 판정 흐름 화면 문구: 한 문장, 숫자 나열 없음, 단계마다 할 일 하나
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { stageLine, flowStepHtml, orderStepHtml, canBuy, newTargets, hauniMeasureText, basisKo, utilityWarnHtml, newUtilityWarns } from "../../apps/web/js/installflow.js";
+import { stageLine, flowStepHtml, orderStepHtml, canBuy, newTargets, hauniMeasureText, basisKo, utilityWarnHtml, utilityWarnAct, newUtilityWarns } from "../../apps/web/js/installflow.js";
 
 const M = (stage, need = null, done = false) => ({ stage, need, done });
 
@@ -109,4 +109,14 @@ test("설비 경고 알림: 처음 한 번만, 문장이 바뀌면 다시", () =
   const seen = new Set(first.map((r) => r.key));
   assert.equal(newUtilityWarns(pls, { o_tub: ["급수·배수 없음"] }, seen).length, 0);
   assert.deepEqual(newUtilityWarns([{ placement_id: "pl_1", utility_warn: ["배수 없음"] }], {}, seen).map((r) => r.line), ["배수 없음"]);
+});
+
+test("설비 경고 줄: 짧은 판정 + 그 설비 찍기 단추, 긴 문장은 툴팁", () => {
+  const none = utilityWarnAct("근처에 표시된 콘센트·급수가 없어요. 영역·설비 창에서 찍어 두거나 현장에서 확인해 주세요");
+  assert.deepEqual(none, { kind: "power", short: "콘센트·급수 표시 없음", label: "콘센트 찍기" });
+  assert.deepEqual(utilityWarnAct("근처 배수는 신설·이설 후보뿐이라 공사가 필요해요"), { kind: "drain", short: "배수 신설 필요", label: "배수 보기" });
+  assert.equal(utilityWarnAct("무엇인가"), null);
+  const h = utilityWarnHtml(["근처에 표시된 콘센트가 없어요. 영역·설비 창에서 찍어 두거나 현장에서 확인해 주세요"]);
+  assert.ok(h.includes('data-pin-kind="power"') && h.includes(">콘센트 찍기<") && h.includes(">콘센트 표시 없음<"));
+  assert.ok(h.includes('title="근처에 표시된 콘센트가 없어요.'));
 });

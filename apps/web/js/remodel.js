@@ -52,7 +52,7 @@ import { MADE } from "./sceneready.js";
 import { guideHtml, guideState, zonesOrFill } from "./setupguide.js";
 import { readLength, fmtMm, cardSpot } from "./measure.js";
 import { mountSiteMeasure, siteBody, wallSpot } from "./sitemeasure.js";
-import { GUIDE_KO, canBuy, flowStepHtml, hauniMeasureText, measureGoal, newTargets, newUtilityWarns, orderStepHtml, spreadTags, toldKey, utilityWarnHtml } from "./installflow.js";
+import { GUIDE_KO, canBuy, flowStepHtml, hauniMeasureText, measureGoal, newTargets, newUtilityWarns, orderStepHtml, spreadTags, toldKey, utilityWarnAct, utilityWarnHtml } from "./installflow.js";
 import { DIM_EDGE_PX, dimChainSvg, openMeasureView, savedText } from "./measureview.js";
 import { openHandover } from "./handoverview.js";
 import { copyOpening, clipSize, clipBody, clipLabel, openingInfo } from "./opclip.js";
@@ -5783,7 +5783,7 @@ export async function customer(pid) {
   // 평면도 창이 화면을 덮으니 그동안 벽·문·가구는 고를 수 없다. first면 도면 방 이름으로 영역을 미리 채운다 (막 만든 집 안내)
   const pinBtn = document.getElementById("pinBtn");
   const setPinOn = (on) => { pinBtn.classList.toggle("on", on); pinBtn.setAttribute("aria-pressed", String(on)); };
-  const openPlanPanel = (first = false) => {
+  const openPlanPanel = (first = false, tab = null) => {
     if (!room) return Promise.resolve();
     if (wallMove) moveWallHandlers.set(false);
     if (measuring) setMeasuring(false);
@@ -5793,10 +5793,12 @@ export async function customer(pid) {
     if (furnPick) furnBtn.click();
     selPl = null; selObj = null; armed = null; ghost(null); multi = new Set();
     setPinOn(true); renderInspector(); draw();
-    return openHomePanel({ pid, room, placements: project.scene_state.placements, first, fill: first || !uiState(pid).zoneFill, onFill: markZoneFill, viewDeg: viewTurnDeg(project, room), initial: { home: homeInfo, zones }, onChange: () => refresh(true) }).done
+    return openHomePanel({ pid, room, placements: project.scene_state.placements, first, fill: first || !uiState(pid).zoneFill, onFill: markZoneFill, viewDeg: viewTurnDeg(project, room), initial: { home: homeInfo, zones }, tab, onChange: () => refresh(true) }).done
       .then(() => { setPinOn(false); return refresh(true); });
   };
   pinBtn.onclick = () => openPlanPanel();
+  // 판정 카드의 설비 경고 줄 '콘센트 찍기'(installflow.js utilityWarnHtml): 영역·설비 창을 그 설비 탭으로 바로 연다
+  studio.addEventListener("click", (e) => { const b = e.target.closest?.("[data-pin-kind]"); if (b && studio.contains(b)) openPlanPanel(false, b.dataset.pinKind); });
   // ---- 막 만든 집 첫 맞추기 안내 (setupguide.js): 벽 수정 → 영역·설비 (지예 12-15, 우리 집 질문은 12-17에 뺐다) ----
   // 예전엔 '3D로 만들기' 뒤 본 화면 전에 창 세 개를 띄웠다. 이제 3D를 먼저 보여 주고 이 카드에서 하나씩 연다
   const guideBox = document.createElement("aside");
@@ -6237,7 +6239,8 @@ export async function customer(pid) {
     saveUiState(pid, { utilityTold: [...told].slice(-80) });
     const r = fresh[fresh.length - 1], pl = project.scene_state.placements.find((x) => x.placement_id === r.id);
     const o = !pl && room?.objects.find((q) => q.object_id === r.id);
-    toast(`${pl ? nameOf(pl.sku) : o ? objName(o) || o.category : "놓은 것"}: ${r.line}`);
+    const a = utilityWarnAct(r.line); // 알림에서 바로 찍으러 간다 (어디서 찍는지 찾지 않게)
+    toast(`${pl ? nameOf(pl.sku) : o ? objName(o) || o.category : "놓은 것"}: ${a ? a.short : r.line}`, false, a ? { label: a.label, run: () => openPlanPanel(false, a.kind) } : null);
   };
   const checkMeasure = () => {
     const told = new Set(uiState(pid).measureTold || []);
