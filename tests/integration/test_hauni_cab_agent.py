@@ -1,0 +1,173 @@
+"""하우니 포인터로 고른 벽에 맞춤장 짜기 (지예 12-21).
+
+- 주방과 침실이 같이 쓰는 벽을 주방 쪽에서 누르면 주방 쪽에 짠다 (예전엔 침실 붙박이장이 나왔다).
+- '냉장고를 포함한'처럼 말한 조건이 장에 들어간다. 정할 것은 하나씩 묻고(선택지·추천), 답으로 장을 계산한다.
+- 만든 뒤에도 '상부장 빼 줘'·'화이트로'·'저장해 줘'처럼 이어서 고친다.
+"""
+import pytest
+
+from core import config
+from core.service import Service
+
+USDZ = (config.ROOT / "data" / "samples" / "synthetic_room.usdz").read_bytes()
+KITCHEN_SIDE, BED_SIDE = [2.9, 1.8], [2.3, 1.8]
+
+
+@pytest.fixture()
+def svc(tmp_path, monkeypatch):
+    monkeypatch.setenv("USE_BLENDER", "0")
+    return Service(storage=tmp_path)
+
+
+@pytest.fixture()
+def house(svc):
+    """5.2 × 3.6 m 방 가운데(x 2.6)에 벽을 세워 왼쪽 침실, 오른쪽 주방"""
+    pid = svc.create_project_from_usdz(USDZ)["project_id"]
+    svc.set_objects_hidden(pid, True)
+    wid = svc.add_wall(pid, [2.6, 0.05], [2.6, 3.55])["wall_id"]
+    for z in svc.list_zones(pid):
+        svc.delete_zone(pid, z["zone_id"])
+    svc.create_zone(pid, "bedroom", [[0.05, 0.05], [2.55, 0.05], [2.55, 3.55], [0.05, 3.55]], name="침실 2")
+    svc.create_zone(pid, "kitchen", [[2.65, 0.05], [5.15, 0.05], [5.15, 3.55], [2.65, 3.55]])
+    return pid, wid
+
+
+def _hash(svc, pid, kind, id_):
+    return next(e["hash"] for e in svc.elements(pid) if (e["kind"], e["id"]) == (kind, id_))
+
+
+def _q(out, key):
+    return next((q for q in out["questions"] if q["key"] == key), None)
+
+
+def test_run_set_takes_the_clicked_side(svc, house):
+    pid, wid = house
+    assert svc.run_set(pid, wid)["room"] == "bedroom"  # 누른 쪽을 모르면 예전 그대로
+    kit = svc.run_set(pid, wid, toward=KITCHEN_SIDE)
+    assert kit["room"] == "kitchen" and kit["rows"] == {"base": [], "wall": []}
+    assert kit["inward_xz"][0] > 2.6  # 주방은 세트가 없어도 장 정면은 누른 쪽
+
+
+def test_pointer_on_the_kitchen_side_with_fridge_words_asks_then_plans_on_the_kitchen_side(svc, house):
+    pid, wid = house
+    h = _hash(svc, pid, "wall", wid)
+    out = svc.assist(pid, f"#{h} 냉장고를 포함한 맞춤장 설계해 줘", aim_at={h: KITCHEN_SIDE})
+    assert out["type"] == "agent" and out["action"] == "cabinet"
+    cab = out["cab"]
+    assert cab["wall_id"] == wid and cab["room"] == "kitchen" and cab["zone"]["purpose"] == "kitchen"
+    assert cab["toward_xz"][0] > 2.6 and cab["said"]["apps"] == ["refrigerator"]
+    assert _q(out, "side") is None  # 누른 쪽을 알면 묻지 않는다
+    model = _q(out, "model:refrigerator")
+    assert model and model["choices"] and all(c["sku"] for c in model["choices"])
+    assert sum(c["recommended"] for c in model["choices"]) == 1
+    fill = _q(out, "fill")
+    assert [c["id"] for c in fill["choices"]][:3] == ["tall", "base_wall", "base"]
+    assert _q(out, "finish")["choices"][0]["hex"]
+    assert svc.get_project(pid)["scene_state"]["placements"] == []  # 묻는 동안 집은 그대로
+
+    sku = model["choices"][0]["sku"]
+    plan = svc.cab_plan(pid, wid, cab["toward_xz"], {"apps": [sku], "fill": "tall", "finish": "lightoak"})
+    base = plan["rows"]["base"]
+    assert base[0]["preset"] == "bay_fridge" and base[0]["app"] == {"sku": sku}
+    assert all(m["finish"] == {"front": "lightoak"} for m in base)
+    assert any(m["preset"] == "tall_pantry" for m in base[1:])
+    assert plan["room"] == "kitchen" and plan["inward_xz"][0] > 2.6
+    assert not any(m["preset"].startswith("wardrobe") for m in base)
+    rep = svc.preview_run(pid, {"wall_id": wid, "absolute": True, "room": plan["room"], "inward_xz": plan["inward_xz"], "rows": plan["rows"]})
+    cabs = [x for x in rep["scene_state"]["placements"] if x.get("cab")]
+    assert cabs and all(x["center_xz"][0] > 2.6 for x in cabs)  # 장이 모두 주방 쪽
+    assert plan["summary"] and any("냉장고" in line for line in plan["summary"])
+    assert plan["message"].endswith("칸으로 짰어요.")
+    assert svc.get_project(pid)["scene_state"]["placements"] == []  # 계산만 한다. 저장은 화면에서
+
+
+def test_without_a_side_the_space_named_in_words_wins_and_otherwise_it_asks(svc, house):
+    pid, wid = house
+    h = _hash(svc, pid, "wall", wid)
+    out = svc.assist(pid, f"#{h} 주방 쪽에 냉장고장 짜 줘")
+    assert out["cab"]["room"] == "kitchen" and _q(out, "side") is None
+    out = svc.assist(pid, f"#{h} 맞춤장 설계해 줘")
+    side = _q(out, "side")
+    assert side and {c["purpose"] for c in side["choices"]} == {"kitchen", "bedroom"}
+    assert all(c["toward_xz"] for c in side["choices"])
+
+
+def test_base_fill_puts_upper_cabinets_over_the_base_row(svc, house):
+    pid, wid = house
+    out = svc.assist(pid, f"#{_hash(svc, pid, 'wall', wid)} 냉장고 넣은 맞춤장 짜 줘", aim_at={_hash(svc, pid, 'wall', wid): KITCHEN_SIDE})
+    sku = _q(out, "model:refrigerator")["choices"][0]["sku"]
+    plan = svc.cab_plan(pid, wid, out["cab"]["toward_xz"], {"apps": [sku], "fill": "base_wall"})
+    base = [m for m in plan["rows"]["base"] if m["preset"] != "bay_fridge"]
+    assert base and plan["rows"]["wall"]
+    assert {m["s_mm"] for m in plan["rows"]["wall"]} <= {m["s_mm"] for m in base}
+    assert any(line.startswith("하부장 ") for line in plan["summary"]) and any(line.startswith("상부장 ") for line in plan["summary"])
+    right = svc.cab_plan(pid, wid, out["cab"]["toward_xz"], {"apps": [sku], "fill": "base_wall", "at": "right"})
+    fr = next(m for m in right["rows"]["base"] if m["preset"] == "bay_fridge")
+    assert fr["s_mm"] > max(m["s_mm"] for m in right["rows"]["base"] if m["preset"] != "bay_fridge")
+
+
+def test_follow_up_words_change_the_answers_and_save_is_a_step(svc, house):
+    pid, wid = house
+    h = _hash(svc, pid, "wall", wid)
+    out = svc.assist(pid, f"#{h} 냉장고를 포함한 맞춤장 설계해 줘", aim_at={h: KITCHEN_SIDE})
+    sku = _q(out, "model:refrigerator")["choices"][0]["sku"]
+    cab = {**out["cab"], "answers": {"apps": [sku], "fill": "base_wall", "finish": "warmwhite_matte", "at": "left"}}
+    edit = svc.assist(pid, "상부장은 빼 줘", cab=cab)
+    assert edit["type"] == "agent" and edit["step"] == "edit" and edit["answers"]["fill"] == "base"
+    assert edit["answers"]["apps"] == [sku]
+    edit = svc.assist(pid, "문 색은 우드로 바꿔 줘", cab=cab)
+    assert edit["answers"]["finish"] == "lightoak" and "문 색을 바꿨어요" in edit["message"]
+    edit = svc.assist(pid, "냉장고를 오른쪽 끝으로", cab=cab)
+    assert edit["answers"]["at"] == "right"
+    other = svc.assist(pid, "다른 냉장고로 보여 줘", cab=cab)
+    assert other["step"] == "ask" and other["questions"][0]["key"] == "model:refrigerator"
+    assert svc.assist(pid, "좋아요 이대로 저장해 줘", cab=cab)["step"] == "save"
+    # 맞춤장과 상관없는 말은 예전 길로 (대화가 맞춤장에 갇히지 않게)
+    assert svc.assist(pid, "안녕", cab=cab).get("step") is None
+
+
+def test_a_wall_meeting_the_outer_wall_in_a_t_keeps_cabinets_off_the_cross_wall(svc, house):
+    # 주방·방 사이 벽은 바깥벽과 T자로 만난다. 끝점이 옆 벽 가운데선 위라 예전엔 끝 장이 바깥벽을 뚫었다 (붙박이장도 같은 일)
+    pid, wid = house
+    info = svc._wall_info(svc.get_room(pid), wid, svc.get_project(pid))
+    assert info["inset_start_m"] >= 0.05 and info["inset_end_m"] >= 0.05  # 바깥벽 두께 반 + 여유
+    h = _hash(svc, pid, "wall", wid)
+    out = svc.assist(pid, f"#{h} 냉장고를 포함한 맞춤장 설계해 줘", aim_at={h: KITCHEN_SIDE})
+    sku = _q(out, "model:refrigerator")["choices"][0]["sku"]
+    for at in ("left", "right"):
+        plan = svc.cab_plan(pid, wid, out["cab"]["toward_xz"], {"apps": [sku], "fill": "tall", "at": at})
+        assert not any("뚫고" in line for line in plan["summary"]), plan["summary"]
+    assert svc.run_set(pid, wid)["reason"] is None  # 침실 쪽 붙박이장도 끝 칸을 빼지 않는다
+
+
+def test_fridge_bay_at_a_wall_end_moves_off_the_wall_so_its_door_opens(svc, house):
+    # 냉장고 칸을 벽 끝에 바짝 붙이면 문이 110° 열리다 옆 벽에 걸려 '불가'였다 (bay.py door_l·door_r).
+    # 걸리는 만큼 띄워 짜고, 얼마나 띄웠는지 줄로 알린다
+    pid, wid = house
+    h = _hash(svc, pid, "wall", wid)
+    out = svc.assist(pid, f"#{h} 냉장고를 포함한 맞춤장 설계해 줘", aim_at={h: KITCHEN_SIDE})
+    sku = _q(out, "model:refrigerator")["choices"][0]["sku"]
+    for at in ("left", "right"):
+        plan = svc.cab_plan(pid, wid, out["cab"]["toward_xz"], {"apps": [sku], "fill": "tall", "at": at})
+        fr = next(m for m in plan["rows"]["base"] if m.get("app"))
+        rep = svc.preview_run(pid, {"wall_id": wid, "absolute": True, "room": plan["room"], "inward_xz": plan["inward_xz"], "rows": plan["rows"]})
+        bay = next(m for m in rep["modules"] if (m.get("app") or {}).get("sku") == sku)
+        doors = [i for g in (bay.get("bay") or {}).get("groups", []) for i in g["items"] if i["code"] in ("door_l", "door_r")]
+        assert doors and all(i["verdict"] == "fit" for i in doors), (at, [(i["code"], i["verdict"], i["note"]) for i in doors])
+        assert any("띄웠어요" in line for line in plan["summary"]), plan["summary"]
+        assert fr["s_mm"] > 0 if at == "left" else True
+
+
+def test_other_model_when_only_one_fits_says_so_instead_of_an_empty_question(svc, house, monkeypatch):
+    # 벽에 들어가는 냉장고가 하나뿐이면 '다른 냉장고'는 빈 질문이 아니라 말로 알리고, 카드에도 그 칩을 안 띄운다
+    pid, wid = house
+    h = _hash(svc, pid, "wall", wid)
+    out = svc.assist(pid, f"#{h} 냉장고를 포함한 맞춤장 설계해 줘", aim_at={h: KITCHEN_SIDE})
+    only = _q(out, "model:refrigerator")["choices"][:1]
+    monkeypatch.setattr(svc, "_cab_models", lambda cat, sp, *a, **k: [dict(m) for m in only] if cat == "refrigerator" else [])
+    sku = only[0]["sku"]
+    cab = {**out["cab"], "answers": {"apps": [sku], "fill": "tall", "finish": None, "at": "left"}}
+    other = svc.assist(pid, "다른 냉장고로 보여 줘", cab=cab)
+    assert other["type"] == "message" and "다른 냉장고 모델이 없어요" in other["message"]
+    plan = svc.cab_plan(pid, wid, cab["toward_xz"], cab["answers"])
+    assert plan["apps_info"] == [{"sku": sku, "category": "refrigerator", "label": "냉장고", "more_models": False}]

@@ -1527,9 +1527,9 @@ export function makeViewer(el, handlers = {}) {
     if (model && !wallPick) model.traverse((o) => { if (o.isMesh && o.visible && !o.userData.shared && !o.userData.replaced && !o.userData.closet && ['door','window','opening'].includes(o.userData?.kind)) targets.push(o); });
     if (wallPick && model) {
       // 벽 철거 고르기: 벽만 맞힌다. 문·창·트인 곳 구멍을 눌러도 그 벽, 문·창 상자는 handlers.openingWall로 그 벽 (room3d.wallUnderRay)
-      const at = {}, name = wallUnderRay(model, ray.ray, handlers.openingWall, at, wallSeen())?.name;
+      const at = {}, w = wallUnderRay(model, ray.ray, handlers.openingWall, at, wallSeen()), name = w?.name;
       if (at.opening && handlers.openingDrag?.(at.opening)) return { type: "opening", id: at.opening }; // 벽 고치기에서 고른 창·문은 잡아 끈다
-      return name ? { type: "wall", id: wallChainMode ? wallChainInfo().byId.get(name)?.wall_id || name : name, opening: at.opening } : null;
+      return name ? { type: "wall", id: wallChainMode ? wallChainInfo().byId.get(name)?.wall_id || name : name, opening: at.opening, xz: wallSide(w) } : null;
     }
     // 면만 맞힌다: 고른 물건의 테두리 선은 1 m 밖에서도 맞은 것으로 쳐서, 옆 물건을 눌러도 고른 물건이 다시 잡혔다
     const hit = ray.intersectObjects(targets, true).find((h) => {
@@ -1539,7 +1539,7 @@ export function makeViewer(el, handlers = {}) {
     });
     // 하우니 포인터: 벽도 고른다. 앞에 놓인 물건이 더 가까우면 그 물건, 문·창 구멍을 누르면 그 문·창
     const aimed = aimWalls && model && aimWall(hit);
-    if (aimed) return { type: "wall", id: chainId(aimed.w.name), opening: aimed.at.opening };
+    if (aimed) return { type: "wall", id: chainId(aimed.w.name), opening: aimed.at.opening, xz: wallSide(aimed.w) };
     if (!hit) return null;
     let o = hit.object;
     for(let node=o;node;node=node.parent)if(node===ghost && catalogPreview)return {type:'preview',id:'catalog-preview'};
@@ -1557,6 +1557,12 @@ export function makeViewer(el, handlers = {}) {
     const y = hit.point.y; // 누른 점 높이: 끌면 이 높이 평면을 따라가야 누른 점이 커서에 붙어 있다
     if (o.userData.placementId) return { type: "placement", id: o.userData.placementId, mat, y, xz };
     return { type: "object", id: o.name, mat, y, xz };
+  };
+  // 벽을 누른 쪽: 맞은 벽 면에서 0.25 m 보는 쪽으로 당긴 점 (주방·방이 같이 쓰는 벽에서 어느 쪽인지, 지예 12-21).
+  // 벽 뒤 바닥점(floorPoint)은 벽 너머라 쓰면 안 된다. 면을 못 맞히면(문 구멍 등) 카메라 자리
+  const wallSide = (w) => {
+    const h = ray.intersectObject(w, false)[0], rd = ray.ray.direction, rh = Math.hypot(rd.x, rd.z) || 1;
+    return h ? [h.point.x - (rd.x / rh) * 0.25, h.point.z - (rd.z / rh) * 0.25] : [cam.position.x, cam.position.z];
   };
   // 하우니 포인터: 누르면 골라질 벽만 옅게 (앞에 물건이 있으면 안 칠한다)
   const aimHover = (e) => {

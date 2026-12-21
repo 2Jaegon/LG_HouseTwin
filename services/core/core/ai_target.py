@@ -40,7 +40,8 @@ DEG = re.compile(r"(\d+(?:\.\d+)?)\s*도")
 DIST = re.compile(r"(\d+(?:\.\d+)?)\s*(cm|센티|센치|mm|밀리|m|미터)", re.I)
 UNIT_CM = {"cm": 1, "센티": 1, "센치": 1, "mm": 0.1, "밀리": 0.1, "m": 100, "미터": 100}
 # 맞춤장 설계: 장 이름과 만들기 말이 함께 있을 때만 ("맞춤장 왼쪽으로 옮겨"는 옮기기)
-CABINET = re.compile(r"(맞춤\s*(장|가구)|수납장|붙박이|빌트인|(^|\s)장)(?=.*(설계|짜|만들|넣|달아|붙여|놓|배치|두고|원해|싶))")
+CABINET = re.compile(r"(맞춤\s*(장|가구)|수납장|붙박이|빌트인|(^|\s)장|(냉장고|오븐|가전|키\s*큰|팬트리|신발|스타일러|세탁기|워시타워)\s*장)"
+                     r"(?=.*(설계|짜|만들|넣|달아|붙여|놓|배치|두고|원해|싶))")
 MOVE = re.compile(r"옮겨|옮기|이동|밀어|당겨|붙여|쪽으로")
 
 
@@ -68,6 +69,10 @@ def read_target(text: str, targets: list[dict], *, client=None) -> tuple[TargetE
     provider = pick_provider() if client is None else "openai"
     if provider not in CHAT_PROVIDERS:
         return rule_target(text), "rules"
+    t = re.sub(r"#[0-9a-f]{4,8}", " ", text or "", flags=re.I)
+    if (rule := rule_target(text)).action == "cabinet" and not MOVE.search(t) and not ROTATE.search(t):
+        # 장 이름 + 짜기 말(옮기기·돌리기 말 없이)은 뜻이 하나다. AI가 none으로 읽어 맞춤장 대화가 안 열리지 않게
+        return rule, "rules"
     try:
         if client is None:
             client = chat_client(provider, timeout=float(os.getenv("STYLE_AI_TIMEOUT_S", "40")), max_retries=1)

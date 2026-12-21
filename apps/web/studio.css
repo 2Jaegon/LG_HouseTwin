@@ -2494,6 +2494,10 @@ button[aria-busy="true"]::after { content: ""; display: inline-block; width: .85
 .studio.run-on.hd-on .bot { display: flex !important; top: calc(var(--topbar) + 60px); right: 10px; bottom: 10px; }
 .studio.hd-on .bot .bot-panel { width: min(410px, calc(32vw - 10px)); max-height: calc(100dvh - var(--topbar) - 80px); height: calc(100dvh - var(--topbar) - 80px); }
 .studio.hd-on .bot:not(.open) .bot-panel { display: none; }
+/* 하우니가 짠 맞춤장을 설계 창에 띄운 동안: 대화창을 숨기지 않고 오른쪽에 둔다 (만족할 때까지 이어서 고친다, 지예 12-21) */
+.studio.run-on.cab-talk:not(.hd-on) .bot { display: flex !important; top: calc(var(--topbar) + 60px); right: 10px; bottom: 10px; }
+.studio.run-on.cab-talk:not(.hd-on) .bot.open .bot-panel { width: min(380px, 30vw); height: calc(100dvh - var(--topbar) - 80px); max-height: none; }
+.studio.run-on.cab-talk:not(.hd-on) .bot.open :is(.bot-btn, .bot-hint) { display: none !important; }
 .studio.hd-photo-only .run-ed, .studio.hd-photo-only .hd-toggle { display: none; }
 .hd-toggle { display: none; }
 .hd-mine { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; background: var(--sheet, #fff); }
@@ -2729,4 +2733,9 @@ button[aria-busy="true"]::after { content: ""; display: inline-block; width: .85
 .ag-chips .chip small { margin-left: 5px; font-size: 10.5px; font-weight: 600; color: var(--lg); }
 .ag-dot { display: inline-block; width: 10px; height: 10px; margin-right: 5px; border-radius: 50%; border: 1px solid var(--line); vertical-align: -1px; }
 .ag-go { font-weight: 600; }
+/* 하우니 맞춤장: 띄운 안을 숫자·판정 줄로 (자세한 이유는 설계 창) */
+.ag-cab { margin-top: 6px; padding-top: 8px; border-top: 1px solid var(--line); }
+.ag-sum { margin: 6px 0 8px; padding: 0; list-style: none; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.ag-sum li { padding: 2px 0; color: var(--ink); }
+.ag-sum li + li { border-top: 1px dashed var(--line); }
 @media (prefers-reduced-motion: reduce) { .ag-ring { animation: none; opacity: 0; } .ag-cursor, .ag-arrow { transition: none; } }
