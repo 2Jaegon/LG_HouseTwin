@@ -1080,7 +1080,7 @@ export function openRunEditor(mount, ctx, start = {}) {
       ...(fs.preserve_finishes?.length ? {preserve_finishes:fs.preserve_finishes} : {})};
     return {zone_id:fs.zone?.zone_id,action,
       ...(!styling&&fs.reference_id?{reference_id:fs.reference_id}:{}),
-      ...(styling&&!photo&&fs.design_profile_id?{design_profile_id:fs.design_profile_id}:{}),
+      ...(styling&&!photo&&fs.design_profile_id&&fs.designProfilesScopeStatus!=='check'?{design_profile_id:fs.design_profile_id}:{}), // 놓인 장이 없으면 서버가 장 마감을 거절한다
       ...(styling&&fs.preserve_finishes?.length?{preserve_finishes:fs.preserve_finishes}:{}),
       ...(photo?{photo_materials:photo.materialPreferences,photo_floor_kind:photo.detailPreferences?.floor_kind}:{}),
       ...(changesToken ? { photo_changes_token: changesToken } : {}),
@@ -1145,7 +1145,8 @@ export function openRunEditor(mount, ctx, start = {}) {
       const candidate=options.find(c=>c.id===fs.finishPlanId)||options[0];
       if(!candidate){
         fs.designProfileNote='장 마감까지 함께 보려면 먼저 배치안을 만들거나 영역에 장을 놓아 주세요.';
-        render();
+        if(Object.keys(fs.selected_finishes||{}).length)void previewArea('finishes'); // 고른 벽지·바닥은 장이 없어도 보여 준다
+        else render();
         return;
       }
       st.hdTab='preview';render();

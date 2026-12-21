@@ -156,3 +156,15 @@ test('curated style gallery displays the rendered finish sample and its tags', a
  assert.match(rendered, /<span>네이비<\/span>/);
  assert.match(rendered, /aria-pressed="true"/);
 });
+test('장이 없어도 고른 벽지·바닥은 마감 미리보기에 보이고 장 마감은 빼고 요청한다',()=>{
+ const e=env(),s=e.st.flow;s.designProfilesScopeStatus='check';s.design_profile_id=profile.profile_id;
+ s.selected_finishes={wall:{id:'paper',tone:'#C0704F'}};
+ const areas=[];e.previewArea=a=>areas.push(a);e.flowPreview=id=>e.calls.push(id);
+ actual('previewStyle',e)();
+ assert.deepEqual(areas,['finishes']);assert.match(s.designProfileNote,/먼저 배치안/);
+ e.guidedKitchen=()=>true;
+ const req=actual('areaRequest',e)(s);
+ assert.equal(req.design_profile_id,undefined);assert.deepEqual(req.finishes,s.selected_finishes);
+ s.designProfilesScopeStatus='checked';
+ assert.equal(actual('areaRequest',e)(s).design_profile_id,profile.profile_id);
+});

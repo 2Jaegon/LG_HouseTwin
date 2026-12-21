@@ -422,3 +422,18 @@ def test_combined_finish_preview_and_apply_preserve_geometry(env):
     assert undo["placements"] == before["scene_state"]["placements"]
     assert undo.get("room_floors", {}) == before["scene_state"].get("room_floors", {})
     assert undo["room_finishes"] == before["scene_state"]["room_finishes"]
+
+
+@pytest.mark.parametrize("kind", ["tall", "appliance_tall", "filler"])
+def test_finish_preview_paints_hauni_tall_and_filler_cabinets(env, kind):
+    # 하우니가 놓는 키큰장·가전 키큰장·틈막이판도 주방 장이다. 마감 미리보기에서 빠지면 3D가 그대로다.
+    svc, c, pid, zid, _ = env
+    h = 2100 if kind != "filler" else 900
+    w = 600 if kind != "filler" else 60
+    cab = svc.add_cabinet(pid, kind, center_xz=[5.5, 3.3], yaw_rad=0,
+        outer_mm={"w": w, "h": h, "d": 600})["placement"]
+    response = c.post(f"/api/projects/{pid}/design/area/preview", json={
+        "zone_id": zid, "action": "finishes", "design_profile_id": "dp_white_walnut"})
+    assert response.status_code == 200, response.text
+    after = next(x for x in response.json()["scene_state"]["placements"] if x["placement_id"] == cab["placement_id"])
+    assert after["cab"]["finish"] != cab["cab"]["finish"]
