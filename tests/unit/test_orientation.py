@@ -101,3 +101,23 @@ def test_geocode_uses_injected_fetch_and_rejects_bad_input():
         geocode("없는 주소", fetch=lambda u, h: "[]")
     with pytest.raises(GeocodeError):
         geocode("x" * 300, fetch=fetch)
+
+
+def test_only_plan_compass_or_hand_set_north_counts_as_known():
+    # 주소는 해 위치만 알려 준다. 집이 어느 쪽을 보는지는 도면 방위표나 직접 돌린 나침반으로만 안다
+    from sim.orientation import north_known
+
+    assert north_known({"north_deg": 30, "north_basis": "plan"})
+    assert north_known({"north_deg": 30, "north_basis": "manual"})
+    assert not north_known({"north_deg": 30, "north_basis": "main_window_south"})
+    assert not north_known({"north_deg": 30, "north_basis": "building_footprint"})
+    assert not north_known({"north_basis": "plan"}) and not north_known({}) and not north_known(None)
+
+
+def test_plan_north_turns_with_the_scan_place():
+    # 도면 = R(rot) · 스캔 이면 스캔 좌표의 북쪽은 rot만큼 덜 돈다
+    from sim.orientation import plan_north_to_room
+
+    assert plan_north_to_room(30, 0) == 30
+    assert plan_north_to_room(30, 90) == 300
+    assert plan_north_to_room(350, -20) == 10

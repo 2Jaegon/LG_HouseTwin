@@ -1066,6 +1066,16 @@ details[open] > summary > .fbox-arrow { transform: rotate(225deg) translate(-2px
 .studio.app .toolbar .icon-btn[data-l] { min-width: 34px; height: 34px; }
 .sim-line.warn { color: var(--lg-red, #A50034); }
 .sim-line + .sim-line, .facing + .sim-line { margin-top: 4px; }
+/* 채광 북쪽: 사이드바엔 숫자만 (설명은 툴팁), 평면 나침반은 끌어 돌린다 */
+.north-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.north-line > p { flex: 1; min-width: 0; }
+.north-line + .sim-line { margin-top: 4px; }
+.north-line .north-num { flex: none; display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--graphite); cursor: help; }
+.north-line .north-num input { width: 56px; height: 32px; margin: 0; padding: 0 6px; text-align: right; font-variant-numeric: tabular-nums; }
+.sim-line.north-unknown { color: var(--ink); cursor: help; }
+.plan .compass { cursor: grab; touch-action: none; }
+.plan .compass.turning { cursor: grabbing; }
+.plan .compass.unknown path { fill: var(--graphite); }
 
 /* 물건 옆에 뜨는 조작 메뉴는 작게: 물건과 틈 숫자를 가리지 않는다 */
 .act-bar.near:not(.sizing) { gap: 0; padding: 4px; border-radius: 14px; }

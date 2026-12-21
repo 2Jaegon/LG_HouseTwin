@@ -4,6 +4,7 @@ import { ringRadius } from "./rotring.js";
 import { $app, cleanup, LABEL, SOFT_FIT_NOTES, shownVerdict, CLEARANCE_OPEN, clearanceOpen, PURPOSE, USE, CATEGORY, CATEGORY_GROUP, DIM, OBJ, NOTE, esc, safeHex, safeHref, mm, api, apiUrl, post, put, toast, guard,
   rememberHome, forgetHome, uiState, saveUiState, currentUser } from "./core.js";
 import { wants } from "./prefs.js";
+import { compassNorth, northInfo } from "./north.js";
 import { josa } from "./josa.js";
 import { makeViewer, modelReady, setProductSurfaces } from "./viewer.js";
 import { startEditorViewer, planFallbackHtml } from "./viewerstart.js";
@@ -7017,7 +7018,7 @@ export async function customer(pid) {
     const draftRoom = realState && realState !== project.scene_state
       ? previewObjectPoses(room, renderScene.object_poses, realState.object_poses) : { room, offsets: {} };
     pv = planView(svg, draftRoom.room, { selectedWall: wallMove?.id || undefined, zones: planZones(), placements: renderScene.placements, hidden: renderScene.hidden_objects, hiddenOpenings: renderScene.hidden_openings,
-      selectedPl: selPl, selectedMany: multi.size >= 2 ? [...multi] : [], selectedObj: selObj, overlay: overlay + diningHintSvg(project.scene_state.kitchen_assembly?.dining_reservation), viewDeg: viewTurnDeg(project, room), edgePx: dims?.available ? DIM_EDGE_PX : undefined, northDeg: simOn("daylight") ? project.site?.north_deg ?? 0 : null, hoodCandidates: hoodCands(), pins: homeInfo?.pins });
+      selectedPl: selPl, selectedMany: multi.size >= 2 ? [...multi] : [], selectedObj: selObj, overlay: overlay + diningHintSvg(project.scene_state.kitchen_assembly?.dining_reservation), viewDeg: viewTurnDeg(project, room), edgePx: dims?.available ? DIM_EDGE_PX : undefined, northDeg: simOn("daylight") ? project.site?.north_deg ?? 0 : null, northKnown: northInfo(project.site).known, hoodCandidates: hoodCands(), pins: homeInfo?.pins });
     svg.classList.toggle("wall-pick", !!(wallMove || wallPicking)); // 벽 고르기: 문짝·여는 호를 눌러도 그 문의 벽 (style.css)
     planView2d?.drawn();
     drawDraft();
@@ -7184,7 +7185,7 @@ export async function customer(pid) {
   const runDaylight = async () => {
     const box = resOf("daylight");
     if (!box) return;
-    if (project.site?.north_deg == null) { viewer.setSun(null); box.innerHTML = `<p class="sim-line">창이 없는 방이라 방향을 알 수 없어요. 주소를 넣으면 건물 방향으로 알려 드려요.</p>`; return; }
+    if (project.site?.north_deg == null) { viewer.setSun(null); box.innerHTML = `<p class="sim-line">창이 없어 방향을 짐작할 수 없어요. 평면의 나침반을 돌리거나 북쪽 각도를 적어 주세요.</p>`; return; }
     const pathKey = JSON.stringify([simState.date, project.site]);
     const needPath = sunPath.key !== pathKey;
     const d = await api(`/api/projects/${pid}/sim/daylight?date=${simState.date}&time=${simState.time}&heatmap=false&path=${needPath}`);
@@ -7198,11 +7199,21 @@ export async function customer(pid) {
     // 적은 곳을 지도에서 못 찾아 동네까지만 찾았으면 어디 기준인지 한 줄로 알려 준다
     const near = project.site?.approx ? `<p class="sim-line">${esc(project.site.area || String(project.site.address || "").split(",")[0])} 근처 기준이에요</p>` : "";
     // 향 한 줄 아래에 시간 바: 끌면 그 시각의 볕으로 바로 바뀐다
-    box.innerHTML = (!main ? "" : project.site?.address ? `<p class="facing"><b>${esc(main.label)}</b> 집이에요</p>`
-      : `<p class="facing guess">지금은 큰 창을 남쪽으로 봤어요</p>`) + near + `
+    // 집 방향은 도면 방위표나 직접 맞춘 나침반으로만 확정한다. 주소는 해 위치만 바꾼다
+    // 향(또는 방위 미정 한 줄) 오른쪽에 북쪽 각도 숫자만. 설명은 툴팁으로
+    const nf = northInfo(project.site);
+    box.innerHTML = `<div class="north-line">${!nf.known ? `<p class="sim-line north-unknown" title="${esc(nf.tip)}">${esc(nf.line)}</p>`
+      : `<p class="facing">${main ? `<b>${esc(main.label)}</b> 집이에요` : ""}</p>`}
+      <label class="north-num" title="${esc(nf.tip)}">북 <input type="number" id="northDeg" min="0" max="359" step="1" inputmode="numeric" value="${nf.deg ?? ""}" aria-label="북쪽 각도 (평면 위쪽에서 시계 방향)">°</label></div>` + near + `
       <div class="time-bar"><span class="tb-end">${timeKo(lo)}</span>
         <input type="range" id="sunTime" min="${lo}" max="${hi}" step="10" value="${Math.round(simMin / 10) * 10}" aria-label="시각" aria-valuetext="${timeKo(simMin)}">
         <span class="tb-end">${timeKo(hi)}</span><b class="tb-now" id="sunNow">${timeKo(simMin)}</b></div>`;
+    // 북쪽 숫자: 고치면 직접 맞춘 북쪽으로 저장한다 (평면 나침반을 끌어 돌려도 같은 값)
+    document.getElementById("northDeg").onchange = guard(async (e) => {
+      const v = Number(e.target.value);
+      if (e.target.value === "" || !Number.isFinite(v)) return;
+      await setNorth(((Math.round(v) % 360) + 360) % 360);
+    });
     const bar = document.getElementById("sunTime");
     const paint = () => bar.style.setProperty("--p", `${((bar.value - lo) / Math.max(1, hi - lo)) * 100}%`);
     paint();
@@ -7213,15 +7224,42 @@ export async function customer(pid) {
       paint();
     };
   };
-  // 채광: 주소만 넣으면 어느 향인지 한 줄로 알려 주고, 그 아래 시간 바로 하루 볕을 본다
+  // 북쪽을 직접 맞춘다 (평면 나침반·숫자칸). 채광·실사·렌더·하우니가 모두 이 값을 쓴다
+  const setNorth = async (deg) => {
+    project = await put(`/api/projects/${pid}/site`, { north_deg: deg });
+    sunPath = { key: null, pts: null };
+    draw(); await daylightCtl();
+  };
+  // 평면(또는 미니맵) 나침반을 끌어 돌리면 북쪽이 그쪽으로. 다른 평면 누름(고르기·옮기기)보다 먼저 잡는다
+  svg.addEventListener("pointerdown", (e) => {
+    const g = e.target.closest?.(".compass");
+    if (!g || !simOn("daylight") || walking) return;
+    e.stopPropagation(); e.preventDefault();
+    const ring = g.querySelector("circle").getBoundingClientRect();
+    const cx = ring.left + ring.width / 2, cy = ring.top + ring.height / 2, view = Number(g.dataset.view) || 0;
+    const at = (ev) => compassNorth(cx, cy, ev.clientX, ev.clientY, view);
+    const turn = (deg) => g.setAttribute("transform", `rotate(${deg + view} ${g.dataset.cx} ${g.dataset.cy})`);
+    let deg = null;
+    const move = (ev) => { deg = at(ev); turn(deg); const n = document.getElementById("northDeg"); if (n) n.value = deg; };
+    const up = (ev) => {
+      svg.removeEventListener("pointermove", move); svg.removeEventListener("pointerup", up); svg.removeEventListener("pointercancel", up);
+      g.classList.remove("turning");
+      if (ev.type === "pointerup") { deg = at(ev); guard(() => setNorth(deg))(); }
+      else draw();
+    };
+    g.classList.add("turning");
+    svg.setPointerCapture?.(e.pointerId);
+    svg.addEventListener("pointermove", move); svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", up);
+  }, true);
+  // 채광: 주소는 해 위치만, 집 방향은 도면 방위표·평면 나침반으로. 그 아래 시간 바로 하루 볕을 본다
   const daylightCtl = async () => {
-    // 스캔에는 나침반이 없다 → 북쪽을 안 정했으면 가장 큰 창이 남쪽을 본다고 보고 먼저 잡아 준다 (주소를 넣으면 건물 방향으로 바뀐다)
+    // 스캔에는 나침반이 없다 → 북쪽을 안 정했으면 가장 큰 창이 남쪽을 본다고 보고 임시로 잡는다 ('방위 미정'으로 알린다)
     if (project.site?.north_deg == null) { try { project = await put(`/api/projects/${pid}/site`, { auto_north: true }); draw(); } catch { /* 창이 없으면 안내문 */ } }
     const site = project.site || {}, ctl = ctlOf("daylight");
     if (!ctl) return;
     ctl.innerHTML = `
       <div class="sim-row">
-        <input type="search" id="addr" placeholder="우리 집 주소 (넣으면 실제 방향으로 맞춰요)" value="${esc(addrTyped ?? site.address ?? "")}" maxlength="200" autocomplete="street-address" aria-label="우리 집 주소">
+        <input type="search" id="addr" placeholder="우리 집 주소 (해 위치를 맞춰요)" value="${esc(addrTyped ?? site.address ?? "")}" maxlength="200" autocomplete="street-address" aria-label="우리 집 주소">
         <button class="small primary" id="addrGo">찾기</button>
       </div>`;
     // 주소 → 위도·경도 (서버가 찾는다). 건물 방향을 알면 북쪽도 같이 잡힌다

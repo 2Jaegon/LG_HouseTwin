@@ -429,6 +429,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         self.db.put("project", pid, self._new_project(pid, name, scan, user))
         p = self.set_floorplan(pid, data, filename)  # 읽은 도면은 그대로 붙여 둔다 (도면·실측 창에서 다시 볼 수 있게)
         self._sync_plan_builtin_objects(p, room, from_plan=True)
+        self._north_from_plan(p, plan.north_deg)  # 도면만으로 만든 집은 도면 좌표 그대로다
         self._save_project(p)
         (d / "plan" / "read.json").write_text(plan.model_dump_json(), encoding="utf-8")  # 도면 치수 대조에 쓴다
         stage("scene")
@@ -993,6 +994,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             plan = room_from_plan(read)
         except (PlanReadError, ValueError, OverflowError) as e:  # 무한대 같은 이상한 좌표도 못 읽은 것으로
             p["floorplan"] = {**fp, "applied": None, "place": None, "note": str(e)}
+            self._north_from_plan(p, None)  # 못 읽은 도면의 방위표는 쓰지 않는다
             if self._back_to_scan(pid, p):  # 전에 맞춘 도면이 있었으면 그 벽선·문·창·길이를 스캔 그대로 되돌린다
                 self._save_project(p)
                 self._rebuild(pid)
@@ -1263,10 +1265,39 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             ss.pop("plan_builtin_replaced_scan_ids", None)
             ss.pop("plan_builtin_scan_replacements", None)
         self._capture_plan_builtin_hidden(p)
+        self._north_from_plan(p, self._plan_north(pid), pl)
         self._rejudge_all(self.get_room(pid), p)
         self._save_project(p)
         self._rebuild(pid)
         return self.get_project(pid)
+
+    def _plan_north(self, pid: str) -> float | None:
+        """도면에서 읽은 방위표 방향 (도면 좌표). 없거나 못 읽었으면 None"""
+        from worker.plan_room import PlanRead
+
+        f = self.pdir(pid) / "plan" / "read.json"
+        try:
+            return PlanRead.model_validate_json(f.read_text(encoding="utf-8")).north_deg if f.exists() else None
+        except ValueError:
+            return None
+
+    def _north_from_plan(self, p: dict, plan_north: float | None, place=None) -> None:
+        """도면 방위표로 채광 북쪽을 정한다. 직접 돌린 나침반(manual)은 건드리지 않는다.
+
+        place: 스캔한 집이면 스캔이 도면의 어디에 놓였는지 (도면 = R(rot) · 스캔). 자리를 못 찾았으면 돌릴 수 없어 정하지 않는다."""
+        from sim.orientation import plan_north_to_room
+
+        site = dict(p.get("site") or {"region": "서울", **REGIONS["서울"]})
+        if site.get("north_basis") == "manual":
+            return
+        if plan_north is not None and (place is None or place.found):
+            site.update(north_deg=plan_north_to_room(plan_north, place.rot_deg if place is not None else 0.0), north_basis="plan")
+        elif site.get("north_basis") == "plan":  # 방위표 없는 도면으로 바꿨거나 자리를 잃었으면 예전 도면 북쪽을 지운다
+            site.pop("north_deg", None)
+            site.pop("north_basis", None)
+        else:
+            return
+        p["site"] = site
 
     def _remap_walls(self, p: dict, wall_map: dict) -> None:
         """스캔 벽을 가리키던 놓은 제품·영역·숨긴 벽을 같은 자리 도면 벽으로 옮겨 적는다"""
@@ -3612,8 +3643,9 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
                  address: str | None = None, auto_north: bool = False) -> dict:
         """north_deg: 평면도 위쪽에서 북쪽까지 시계 방향 각도. region: 시·도 (채광용 위도·경도).
         address: 주소로 위도·경도를 찾고, 건물 외곽선이 있으면 그 방향으로 북쪽도 잡는다.
-        auto_north: 북쪽을 추정한다 (가장 큰 창이 남쪽을 본다고 가정). 스캔에는 나침반 정보가 없다."""
-        from sim.orientation import estimate_north
+        auto_north: 북쪽을 추정한다 (가장 큰 창이 남쪽을 본다고 가정). 스캔에는 나침반 정보가 없다.
+        도면 방위표(plan)나 직접 돌린 나침반(manual)으로 정한 북쪽은 주소·추정이 덮어쓰지 않는다 (주소는 해 위치만)."""
+        from sim.orientation import estimate_north, north_known
 
         p = self.get_project(pid)
         site = dict(p.get("site") or {"region": "서울", **REGIONS["서울"]})
@@ -3635,7 +3667,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             near = min(REGIONS, key=lambda k: (REGIONS[k]["lat"] - g["lat"]) ** 2 + (REGIONS[k]["lon"] - g["lon"]) ** 2)
             site.update(region=near, lat=g["lat"], lon=g["lon"], address=g["address"], axis_deg=g["axis_deg"], approx=g["approx"], area=g["area"])
             auto_north = True
-        if auto_north and north_deg is None:
+        if auto_north and north_deg is None and not north_known(site):
             est = estimate_north(self.get_room(pid), site.get("axis_deg"))
             if est:
                 site.update(north_deg=est["north_deg"], north_basis=est["basis"])
@@ -3669,7 +3701,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         """그 시각 해(3D 빛 방향·색·세기)와 볕 드는 자리. heatmap=False면 하루 직사광 격자를 건너뛴다(시간 슬라이더용).
         path=True면 하루 해 경로(5분 간격)도 준다: 화면이 시각 사이를 이어 그려 채광이 부드럽게 바뀐다."""
         from sim.daylight import daily_sun_hours, sun_light, sun_patches, sun_path
-        from sim.orientation import window_facings
+        from sim.orientation import UNKNOWN_NORTH_NOTE, north_known, window_facings
 
         p = self.get_project(pid)
         s, d, when = self._sun_site(p, day, time)
@@ -3683,7 +3715,9 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
                 "patches": [{**x, "polygon": [[round(a, 3), round(b, 3)] for a, b in x["polygon"]]} for x in sun_patches(room, s, when)],
                 "path": sun_path(s, d) if path else None,
                 "facings": window_facings(room, site["north_deg"]),
-                "daily": daily, "assumptions": notes + [f"위치: {site['region']} (위도 {site['lat']}, 경도 {site['lon']})"]}
+                "daily": daily, "north_known": north_known(site),
+                "assumptions": notes + [f"위치: {site['region']} (위도 {site['lat']}, 경도 {site['lon']})"]
+                + ([] if north_known(site) else [UNKNOWN_NORTH_NOTE])}
 
     # ---- 제품 자리에서 살아 보기: 채광·와이파이를 결과 문장으로 ----
     SUN_SHY = ("refrigerator", "kimchi_refrigerator", "wine_cellar", "freezer")  # 직사광을 피해 설치하는 제품
@@ -3700,7 +3734,9 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         pls = [x for x in p["scene_state"]["placements"] if x.get("placement_id") and not is_decor(x["sku"])]
         items = {x["placement_id"]: {} for x in pls}
         day = day or _date.today().isoformat()
-        estimated = False
+        from sim.orientation import north_known
+
+        estimated = not north_known(p.get("site"))
         sp = p
         if (p.get("site") or {}).get("north_deg") is None:
             # 북쪽을 아직 안 정했으면 저장하지 않고 추정값으로 계산한다 (가장 큰 창이 남쪽을 본다고 가정)
@@ -3708,7 +3744,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             est = estimate_north(room, (p.get("site") or {}).get("axis_deg"))
             if est:
                 base = {"region": "서울", **REGIONS["서울"], **(p.get("site") or {})}
-                sp, estimated = {**p, "site": {**base, "north_deg": est["north_deg"]}}, True
+                sp = {**p, "site": {**base, "north_deg": est["north_deg"]}}
         try:
             site, d, _ = self._sun_site(sp, day, None)
         except Invalid as e:
