@@ -197,7 +197,7 @@ def read_design_turn(text: str, draft: dict | None = None, reader=None, *, produ
     step = guided_question(d)
     text_value = text or ""
     if step == "budget" and not said.get("budget_krw"):
-        amount = re.fullmatch(r"\s*(?:[1-9]\d{0,10}|[1-9]\d{0,2}(?:,\d{3}){1,3})\s*", text_value)
+        amount = re.fullmatch(r"\s*[1-9][0-9]*(?:,[0-9]+)*\s*", text_value)
         if amount and (won := int(amount[0].replace(",", ""))) <= 1_000_000_000:
             said.update(budget_krw=won, budget_scope="total")
     if d.get("guide_survey") and said.get("budget_krw") and not said.get("budget_scope"):
