@@ -139,6 +139,16 @@ test("포켓 안내 글이 새 규칙과 맞다 (확인 전에도 열어 본다)
   assert.doesNotMatch(doors, /다 채우기 전에는 '설치 보류'예요/);
 });
 
+test("창·문 자리 계산은 모두 지운 창·문을 뺀 목록으로 (지예 12-22: 지운 창 자리에 새 창이 안 놓였다)", () => {
+  assert.match(src, /const liveOps = \(\) => shownOpenings\(room\.openings, project\.scene_state\.hidden_openings\)/);
+  for (const f of ["newOpeningAt", "slideOpening", "openingSpan"]) {
+    const calls = src.split(`${f}(`).slice(1);
+    assert.ok(calls.length, f);
+    for (const c of calls) assert.doesNotMatch(c.slice(0, c.indexOf(";")), /room\.openings/, f);
+  }
+  assert.match(src.slice(src.indexOf("const opPick = (id, opId) =>"), src.indexOf("let opFrame = null")), /if \(opId && liveOps\(\)\.some/); // 지운 창을 눌러 고르지 않는다
+});
+
 test("창·문을 끌다가 다른 벽 위에 놓으면 그 벽으로 옮긴다 (지예 12-16: 옆벽 문이 앞뒤로만 움직였다)", () => {
   const viewer = read("viewer.js");
   assert.match(viewer, /const opHop = \(e\) =>/);
