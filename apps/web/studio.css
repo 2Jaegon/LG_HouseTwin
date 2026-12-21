@@ -2362,6 +2362,16 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .wm .sz-presets { display: flex; flex-wrap: wrap; gap: 6px; }
 .wm .sz-presets .chip { min-height: 32px; padding: 5px 11px; font-size: 12.5px; background: var(--warm-grey); border-color: transparent; }
 .wm .sz-presets .chip.on { background: var(--lg); border-color: var(--lg); color: #fff; } /* 고른 창 종류·든 창·문이 눌린 채로 보이게 */
+/* 넣을 창·문 버튼: 위에 선 그림, 아래 이름 (지예 12-22). 그림은 Hairline 방식: 선만, 창·문 테두리만 진하게 */
+.wm .sz-presets:has(.op-tile) { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); }
+.wm .sz-presets .op-tile { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 6px 7px; border-radius: 10px; line-height: 1.2; }
+.op-tile .op-ic { width: 66px; height: 50px; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.op-tile .op-ic path, .op-tile .op-ic circle { vector-effect: non-scaling-stroke; }
+.op-tile .op-ic .oi-s { stroke-opacity: .55; }
+.op-tile .op-ic .oi-c { stroke-opacity: .28; }
+.op-tile .op-ic circle.oi-h { fill: currentColor; stroke: none; }
+.op-tile .op-ic .oi-f { fill: var(--warm-grey); }
+.op-tile.on .op-ic .oi-f { fill: var(--lg); }
 /* 창·문 모드 고른 창·문: 위에 '위치 조정'·'디자인' 탭, 문 그림 위에 폭·옆에 높이 칸 (지예 12-16 스케치), 맨 아래 삭제 */
 .wm .op-sel { border-top: 0; padding-top: 0; }
 .wm .op-tabs { margin: 0 0 14px; }
