@@ -867,7 +867,7 @@ class LayoutMixin:
         res, q = self._try_spec(room, p0, spec, apps)
         if not res["ok"]:
             return res["issues"], res, None, None, spec
-        if spec["layout"] == "l" and spec.get("movement_priority") == "advisory":
+        if spec.get("movement_priority") == "advisory" and spec.get("layout") == "l":
             from .kitchen_vision_geometry import l_counter_gap
 
             gap = l_counter_gap(q["scene_state"], {w["wall_id"] for w in spec["walls"]})
