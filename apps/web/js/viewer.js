@@ -2867,6 +2867,8 @@ export function makeViewer(el, handlers = {}) {
       return Promise.resolve(pending).then(() => { if (alive && generation === lightSetGeneration) updateLightOcclusion(lights); });
     },
     selectCeilingLight(id){lightingLayer.select(id);},
+    /** 든 조명 미리보기를 가리킨 자리로 옮겨 보인다 (저장 안 함) */
+    moveCeilingLight(id,xz){lightingLayer.moveTo(id,xz);},
     lightInfo(id){return lightingLayer.info(id);},
     /** 이중 커튼 (scene_state.curtains, /api/curtains/models). 이미 있는 커튼은 저장값 쪽으로 천천히 움직인다 */
     setCurtains(curtains, models) { return Promise.resolve(curtainLayer.set(curtains, models)).then(() => { warmNeeded = true; }); },

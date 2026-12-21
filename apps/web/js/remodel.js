@@ -114,7 +114,7 @@ const CATS_CLIP_PX = 72; // 품목 칩 두 줄 높이 (studio.css .cat-row .cat-
 export async function customer(pid) {
   const token = new URLSearchParams(location.hash.split("?")[1] || "").get("t");
   const saved = uiState(pid); // 다른 화면에 다녀와도 보던 그대로
-  let lighting=null,lightModels=[],lightArm=null,lightRealState=null,selectedLightId=null;
+  let lighting=null,lightModels=[],lightArm=null,lightHover=null,lightAt=null,lightRealState=null,selectedLightId=null;
   let curtains=null,curtainModels=[],curtainArm=null; // 이중 커튼 패널(curtain.js)·창 고르기 중이면 고른 창을 넘길 함수
   let laundryPanel=null,laundryRealState=null;
   function previewStyle(){studio.classList.toggle('scene-preview',!!(lightRealState||laundryRealState));}
@@ -684,7 +684,7 @@ export async function customer(pid) {
       if (Math.cos(r.yaw - x.yaw_rad) < 0.996) return null; // 묶음은 돌지 않으니 같은 쪽을 보는 벽에서만
       return selTemp() ? { ...r, base: x.base_m || 0, line: null } : r; // 잠깐 여러 개 고른 것은 바닥에서만 옮긴다 (높이는 그대로)
     },
-    onHover: (p) => { hovering = true; follow(p); probeWifi(p); moveWallHandlers.hover?.(p); },
+    onHover: (p) => { hovering = true; lightAt = p; follow(p); probeWifi(p); moveWallHandlers.hover?.(p); },
     onWallHover: (id) => { hoverWallId = id; }, // 바로 뒤 onHover가 이 벽으로 옮길 자리를 미리 보여 준다
     // 확장: 고른 벽을 누른 채 끌면 따라오고, 놓으면 옮긴다
     wallDrag: (id) => wallMove?.kind === "wall" && wallMove.id === id,
@@ -719,8 +719,8 @@ export async function customer(pid) {
       const op = op0, off = dt == null ? null : slideShow(id, dt, o);
       if (op && off != null && Math.abs(off - op.offset_m) >= 0.001) slideTo(op, off); else viewer.setOpeningPreview(null);
     },
-    wantHoverHit: () => furnPick,
-    onHoverHit: (h) => furnHover(h),
+    wantHoverHit: () => furnPick || !!lightHover,
+    onHoverHit: (h) => { if (lightHover && lightAt) lightHover(lightAt, h || {}); if (furnPick) furnHover(h); }, // 든 조명은 가리킨 벽·가구까지 읽어 따라온다
     onLeave: () => { hovering = false; leaveProbe(); hoverWallId = null; moveWallHandlers.hover?.(null); if (wallMove?.arm) opGhost(); },
     // 문 열리는 모델이 늦게 도착했으면, 고른 그 제품(또는 그것을 넣은 장) 패널을 다시 그려 '문 열어 보기'를 띄운다
     onRig: (id) => { if(laundryRealState)return; const x = selPl && project?.scene_state.placements.find((q) => q.placement_id === selPl); if (x && (x.placement_id === id || (x.cab && project.scene_state.placements.some((q) => q.placement_id === id && q.in_cab === x.placement_id)))) renderInspector(); },
@@ -2713,6 +2713,7 @@ export async function customer(pid) {
   const onRightClick = (e) => {
     const d = rightDown; rightDown = null;
     if (catalogFollow && d && Math.hypot(e.clientX - d[0], e.clientY - d[1]) <= 6) { e.preventDefault(); cancelCatalog(); return; } // 따라오던 상판 제품도 오른쪽 클릭으로 취소
+    if (lightArm && d && Math.hypot(e.clientX - d[0], e.clientY - d[1]) <= 6) { e.preventDefault(); lighting?.cancelHold(); return; } // 든 조명도
     if (!armed || !d || Math.hypot(e.clientX - d[0], e.clientY - d[1]) > 6) return;
     e.preventDefault(); armed = null; ghost(null); setHint(); renderLib(); renderDecorLib();
   };
@@ -3863,6 +3864,7 @@ export async function customer(pid) {
       return;
     }
     if (k === "g" && (e.ctrlKey || e.metaKey) && !runEd) { e.preventDefault(); if (e.shiftKey) ungroupSel(); else makeGroup(); return; } // Ctrl+G 묶기 · Ctrl+Shift+G 풀기
+    if (k === "Escape" && lightArm) { lighting?.cancelHold(); return; } // 든 조명 내려놓기
     if (k === "Escape" && wallMatPick) { setWallMatPick(false); return; }
     if (k === "Escape" && paintRoom && roomPicking() && !multi.size && !armed && !armedStart && !armedRouter && !wallPicking && !measuring && !wallDraw && !wallMove && !viewer.held()) { pickPaintRoom(null); return; } // 다른 할 일이 없을 때만 고른 방을 푼다
     if (k === "Escape" && boxRun) { viewer.cancelHold(); viewer.cancelBoxSelection?.(); boxCancel(); return; } // 끄던 사각형만 거둔다
@@ -7494,8 +7496,12 @@ export async function customer(pid) {
       pid,api,toast,getScene:()=>project.scene_state,
       onModels:rows=>{lightModels=rows;draw();},onPlace:k=>{decorPick=k;saveUiState(pid,{decorPick:k});renderDecorLib();},restore:()=>{restoreLightPreview();viewer.setCeilingLights(project.scene_state.ceiling_lights||[],lightModels);}, // 끌다 놓은 자리가 안 되면 제자리로
       onSelect:id=>{selectedLightId=id;selPl=null;selObj=null;multi=new Set();draw();renderInspector();},
-      arm:fn=>{if(!cancelCatalog())return;openingDoors?.close();curtains?.select(null);arm(null);viewer.cancelHold();lightArm=fn;setHint('조명을 달 위치 또는 실제 벽·가구 면을 눌러 주세요');},
-      disarm:()=>{lightArm=null;setHint();},
+      // 조명도 다른 제품처럼 마우스를 따라오다 누른 자리에 놓인다 (12-21 지예). Esc·오른쪽 클릭 취소
+      arm:(fn,o={})=>{if(!cancelCatalog())return;openingDoors?.close();curtains?.select(null);arm(null);viewer.cancelHold();lightArm=fn;lightHover=o.hover||null;setHint(o.hint||'조명을 놓을 곳을 누르세요 · Esc 취소');},
+      disarm:()=>{lightArm=null;lightHover=null;setHint();},
+      hint:t=>{if(lightArm)setHint(t);},
+      ghost:l=>{const real=project.scene_state.ceiling_lights||[];viewer.setCeilingLights(l?[...real.filter(x=>x.light_id!==l.light_id),l]:real,lightModels);},
+      ghostMove:(id,xz)=>viewer.moveCeilingLight?.(id,xz),
       onScene:async response=>{
         if(response.applied){lightRealState=null;selectedLightId=response.light?.light_id||null;project.scene_state=response.scene_state;previewStyle();draw();await refresh(true);}
         else if(response.scene_state){lightRealState ||= project.scene_state;project.scene_state=response.scene_state;previewStyle();draw();}
