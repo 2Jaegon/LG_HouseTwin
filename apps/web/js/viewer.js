@@ -1545,6 +1545,15 @@ export function makeViewer(el, handlers = {}) {
     if (o.userData.placementId) return { type: "placement", id: o.userData.placementId, mat, y };
     return { type: "object", id: o.name, mat, y };
   };
+  // 하우니 포인터: 누르면 골라질 벽만 옅게 (앞에 물건이 있으면 안 칠한다)
+  const aimHover = (e) => {
+    if (!aimWalls || wallPick || wallHoverMode || !model || e.buttons || performance.now() - aimHoverAt < 60) return;
+    aimHoverAt = performance.now();
+    const h = pick(e);
+    let w = null;
+    if (h?.type === "wall") model.traverse((o) => { if (!w && o.isMesh && o.userData?.kind === "wall" && o.visible && chainId(o.name) === h.id) w = o; });
+    hoverWall(w);
+  };
   // 포인터가 가리키는 벽 (물건이 벽보다 앞이면 null). 이어진 벽 토막은 맞춤가구 벽 고르기와 같은 한 벽(chainId)
   const aimWall = (hit) => {
     const at = {}, w = wallUnderRay(model, ray.ray, handlers.openingWall, at, wallSeen());
@@ -2019,12 +2028,6 @@ export function makeViewer(el, handlers = {}) {
       const w = wallUnderRay(model, ray.ray, handlers.openingWall, null, wallSeen()), name = w?.name;
       hoverWall(w);
       handlers.onWallHover?.(name ? (wallChainMode ? wallChainInfo().byId.get(name)?.wall_id || name : name) : null);
-    } else if (aimWalls && !wallPick && model && !e.buttons && performance.now() - aimHoverAt > 60) {
-      aimHoverAt = performance.now(); // 누르면 골라질 벽만 옅게 (앞에 물건이 있으면 안 칠한다)
-      const h = pick(e);
-      let w = null;
-      if (h?.type === "wall") model.traverse((o) => { if (!w && o.isMesh && o.userData?.kind === "wall" && o.visible && chainId(o.name) === h.id) w = o; });
-      hoverWall(w);
     }
     if (edgeDrag) { moveEdge(e); return; }
     if (stretchDrag) { moveStretch(e); return; }
@@ -2194,6 +2197,7 @@ export function makeViewer(el, handlers = {}) {
   dom.style.touchAction = "none";
   el.addEventListener("pointerdown", onDown, { capture: true }); // OrbitControls보다 먼저
   dom.addEventListener("pointermove", onMove);
+  dom.addEventListener("pointermove", aimHover);
   dom.addEventListener("pointerup", onUp);
   dom.addEventListener('pointercancel',cancelPreviewDrag);
   dom.addEventListener('lostpointercapture',cancelPreviewDrag);
