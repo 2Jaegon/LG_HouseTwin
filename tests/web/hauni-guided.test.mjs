@@ -147,6 +147,43 @@ test('사용자 메시지와 답변은 현재 질문 바로 앞에 쌓인다', (
   assert.equal(botLog.scrollTop, 400);
 });
 
+test('3D에서 가구를 골랐을 때만 채팅에서 선택을 완료한다', () => {
+  const summary = {zone_id:'k', zone_name:'주방', zone_purpose:'kitchen', area_first:true, guided_kitchen:true};
+  const button = {}, messages = [], root = {scrollTop:0, scrollHeight:400, clientHeight:400};
+  const panel = {innerHTML:'', replaceChildren(){this.innerHTML='';},
+    querySelector:selector=>selector==='[data-chat-furniture-done]' && panel.innerHTML.includes('data-chat-furniture-done') ? button : null};
+  let chosen = false, runs = 0;
+  const env = {runEd:{designSummary:()=>summary, furnitureReviewStage:()=>true,
+    canFinishFurnitureReview:()=>chosen, finishFurnitureReview:()=>{
+      if (!chosen) return false;
+      chosen = false;
+      runs++;
+      render();
+      return true;
+    }}, waitingPhoto:null, botIn:{}, zoneName:z=>z.name, say:(speaker,text)=>messages.push([speaker,text]),
+    document:{getElementById:id=>id==='botLog'?root:id==='hdRegionPrompt'?panel:null, querySelector:()=>null}};
+  const source = readFileSync(new URL('../../apps/web/js/remodel.js', import.meta.url), 'utf8');
+  const sync = source.slice(source.indexOf('  function syncHauniPrompt(){'), source.indexOf('\n  const ask ='));
+  const render = vm.runInNewContext(sync+'\nsyncHauniPrompt',env);
+
+  render();
+  assert.equal(panel.hidden,true);
+  chosen = true;
+  render();
+  assert.equal(panel.hidden,false);
+  assert.match(panel.innerHTML,/data-chat-furniture-done>다 골랐어요/);
+  chosen = false;
+  render();
+  assert.equal(panel.hidden,true);
+  chosen = true;
+  render();
+  button.onclick();
+  button.onclick();
+  assert.equal(panel.hidden,true);
+  assert.equal(runs,1);
+  assert.deepEqual(messages,[['me','다 골랐어요']]);
+});
+
 test('가구원 수가 저장되면 왼쪽 내 설계에서 수정하고 채팅에는 예산 질문만 표시한다', () => {
   const summary = {zone_id:'k', zone_name:'주방', zone_purpose:'kitchen', guided_kitchen:true,
     appliance_mode:'recommend', guide_survey:true, people_count:4, needs:{wanted:['dishwasher']}};

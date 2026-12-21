@@ -6469,9 +6469,17 @@ export async function customer(pid) {
       return;
     }
     const result=summary.guided_kitchen&&runEd?.designPlanState?.();
-    if (runEd?.furnitureReviewStage?.() && !summary.needs_wall && summary.asked !== 'finish_profiles' && !result) {
-      panel.hidden = true;
-      panel.replaceChildren();
+    const confirmFurniture = runEd?.canFinishFurnitureReview?.();
+    if (confirmFurniture || (runEd?.furnitureReviewStage?.() && !summary.needs_wall && summary.asked !== 'finish_profiles' && !result)) {
+      panel.hidden = !confirmFurniture;
+      if (!confirmFurniture) panel.replaceChildren();
+      else if (!panel.querySelector('[data-chat-furniture-done]')) {
+        panel.innerHTML = '<div class="chips"><button type="button" class="chip" data-chat-furniture-done>다 골랐어요</button></div>';
+        panel.querySelector('[data-chat-furniture-done]').onclick = () => {
+          if (runEd?.finishFurnitureReview?.()) say('me', '다 골랐어요');
+        };
+        if (followLatest) root.scrollTop = root.scrollHeight;
+      }
       botIn.placeholder = '예) 동선을 넓게 해 줘';
       return;
     }

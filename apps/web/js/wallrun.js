@@ -640,6 +640,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     && (st.hdTab === "wish" || st.hdTab === "preview"));
   const furnitureReviewActive = () => !!(furnitureReviewStage() && st.hdTab === "wish" && !closed && !selectionChange
     && !st.flow.pickingBaseWall && !st.flow.busy && !st.flow.areaBusy && !st.busy && !st.writing && !st.folded);
+  const canFinishFurnitureReview = () => furnitureReviewActive() && !!st.flow.clear?.length && planReady(st.flow);
   const updateFurnitureReviewScene = () => {
     const ids = furnitureReviewActive() ? st.flow.clear : null;
     const suggested = ids && st.reviewSuggestion?.flow === st.flow ? st.reviewSuggestion.ids : [];
@@ -991,6 +992,12 @@ export function openRunEditor(mount, ctx, start = {}) {
     fs.guide_auto_create = true;
     updateFurnitureReviewScene();
     void flowRun();
+  };
+  const finishFurnitureReview = () => {
+    if (!canFinishFurnitureReview()) return false;
+    startFurniturePreview();
+    ctx.showDesignPanel?.();
+    return true;
   };
   const showDesignFinishes = () => {
     if(!st.flow?.hauni||closed)return;
@@ -2213,6 +2220,8 @@ export function openRunEditor(mount, ctx, start = {}) {
     completeAppliances,
     furnitureReviewStage,
     furnitureReviewActive,
+    canFinishFurnitureReview,
+    finishFurnitureReview,
     pickReviewFurniture,
     asked: (key) => { if (st.flow?.hauni&&!st.writing) {st.flow.asked = key || null;ctx.drafted?.();} },
     applyPatch: (patch, sentRev, sentRegion) => {
