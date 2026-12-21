@@ -154,7 +154,9 @@ class Catalog:
                     p.lineup_family, p.lineup_note = m.get("family_id"), m.get("note")
         for p in self.products:
             if public_skus is not None:
-                p.withdrawn = p.sku not in public_skus
+                # Keep the labeled, manual showroom prop outside the real-product allowlist.
+                showcase_washer = p.sku == "DEMO-WM-01" and p.demo_only and not p.withdrawn
+                p.withdrawn = p.sku not in public_skus and not showcase_washer
                 p.listed = not p.withdrawn
             if not p.purchase_eligible:
                 p.listed = False

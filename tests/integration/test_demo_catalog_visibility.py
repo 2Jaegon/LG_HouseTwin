@@ -11,14 +11,20 @@ from core.service import Service
 
 def test_demo_publication_filters_all_new_choices_and_keeps_existing_media(tmp_path, monkeypatch):
     monkeypatch.setenv("CATALOG_VISIBILITY", "demo")
+    monkeypatch.setenv("CATALOG_INCLUDE_DEMO", "0")
     service = Service(storage=tmp_path / "app")
     assert len(service.catalog.products) > 1200
     hidden = {"MLJ39EWO", "Q405MEE133", "W1213GG"}
     approved = config.catalog_public_skus()
+    showcase = "DEMO-WM-01"
     island_appliances = {"S836MDS002", "ML39BW", "BEI3HRBLE", "DUB61TBE"}
     assert len(approved) == 55 and hidden.isdisjoint(approved)
     assert island_appliances <= approved
-    assert {p.sku for p in service.catalog.search()} == approved
+    assert showcase not in approved
+    assert {p.sku for p in service.catalog.search()} == approved | {showcase}
+    prop = service.catalog.get(showcase)
+    assert prop.demo_only and not prop.withdrawn and prop.listed
+    assert prop.source_url is None and prop.price_krw is None
     assert all(service.catalog.get(sku).withdrawn for sku in hidden)
 
     pid = "photos-and-visibility"
@@ -34,9 +40,11 @@ def test_demo_publication_filters_all_new_choices_and_keeps_existing_media(tmp_p
     monkeypatch.setitem(main.app.dependency_overrides, main.get_service, lambda: service)
     with TestClient(main.app) as client:
         families = client.get("/api/catalog/families").json()
-        assert {v["sku"] for f in families for v in f["variants"]} == approved
-        assert all(v["photo_url"] == f"img/official-products/{v['sku']}.webp"
-                   for f in families for v in f["variants"])
+        variants = {v["sku"]: v for f in families for v in f["variants"]}
+        assert set(variants) == approved | {showcase}
+        assert variants[showcase]["thumb"] == f"img/demo/{showcase}.webp"
+        assert variants[showcase]["photo_url"] is None
+        assert all(variants[sku]["photo_url"] == f"img/official-products/{sku}.webp" for sku in approved)
         assert client.get("/api/catalog", params={"q": "Q405MEE133"}).json() == []
         opened = client.get(f"/api/projects/{pid}").json()
         assert {x["sku"] for x in opened["scene_state"]["placements"]} == hidden
@@ -48,6 +56,11 @@ def test_demo_publication_filters_all_new_choices_and_keeps_existing_media(tmp_p
             res = client.post(f"/api/projects/{pid}/assembly/plans",
                               json={"scope": "wall", "wall_id": wall_id, "skus": [sku]})
             assert res.status_code == 422 and "새로 고를 수 없는 모델" in res.json()["detail"]
+        placed = client.post(f"/api/projects/{pid}/placements", json={
+            "sku": showcase, "center_xz": [2.0, 2.0], "snap": False,
+        })
+        placed.raise_for_status()
+        assert placed.json()["placement"]["sku"] == showcase
 
 
 def test_guided_three_person_recommendation_accepts_official_bay_rule(tmp_path, monkeypatch):
