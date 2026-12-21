@@ -285,11 +285,16 @@ def test_main_photo_failure_keeps_project_and_does_not_call_legacy(living, monke
     assert service.get_project(pid) == before
 
 
-def test_main_photo_proposes_current_finish_without_using_guided_photo(living, monkeypatch):
+@pytest.mark.parametrize(("prompt", "whole_house"), [
+    ("이 사진처럼 전체 분위기만 바꿔줘", True),
+    ("거실 벽지만 이 사진처럼 바꿔줘", False),
+])
+def test_main_photo_proposes_current_finish_without_using_guided_photo(living, monkeypatch, prompt, whole_house):
     from core import ai_main_hauni
 
     client, service, pid, zone = living
     before = service.get_project(pid)
+    scoped_zone = None if whole_house else zone
     reference = {"colorPalette": ["#f6f5f1"], "materialPreferences": {"wall": {"hex": "#f6f5f1"}},
                  "confidence": .9}
     monkeypatch.setattr(service, "_read_photo", lambda *_, **kw: reference)
@@ -297,17 +302,19 @@ def test_main_photo_proposes_current_finish_without_using_guided_photo(living, m
     def decide(context, trace):
         assert context["reference_appearance"]["colorPalette"] == ["#f6f5f1"]
         assert "data:image" not in repr(context)
-        return model_decision("current_style", zone_id=zone, current_edit={"surfaces": ["wall"]})
+        assert context["drafts"][0]["active"] and context["drafts"][0]["zone_id"] == zone
+        return model_decision("current_style", zone_id=scoped_zone, current_edit={"surfaces": ["wall"]})
 
     def build(candidate_pid, action, payload, *, version, commit=False):
         assert (candidate_pid, action, version, commit) == (pid, "current_style", before["version"], False)
-        assert payload == {"style": None, "surfaces": ["wall"], "zone_id": zone, "reference_analysis": reference}
+        assert payload == {"style": None, "surfaces": ["wall"], "zone_id": scoped_zone, "reference_analysis": reference}
         return {"can_apply": True, "scene_state": before["scene_state"], "message": "마감 미리보기"}
 
     monkeypatch.setattr(ai_main_hauni, "decide", decide)
     monkeypatch.setattr(service, "_main_current_edit", build, raising=False)
     result = client.post(f"/api/projects/{pid}/assist", json={
-        "prompt": "", "image": IMAGE, "main_chat": {},
+        "prompt": prompt, "image": IMAGE,
+        "main_chat": {"drafts": [{"zone_id": zone, "active": True}]},
     })
     assert result.status_code == 200, result.text
     assert result.json()["status"] == "preview"

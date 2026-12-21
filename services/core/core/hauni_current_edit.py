@@ -6,11 +6,13 @@ import hashlib
 import json
 
 from recommender import household, kitchen_palette, style_ref
+from recommender.areas import kind_of
 from recommender.cabinet import KINDS, counter_height, palette as cabinet_palette
 from recommender.pose import overlaps
 from recommender.styles import STYLES, pick_reference
 
 from .accounts import Conflict
+from .combos import PURPOSE_KO
 from .hauni_scoped_furniture import attached_ids, locked_ids, utilities_for, validate_survivors
 from .kitchen_area import foot, foot_inside, in_poly
 from .kitchen_context import planning_context, recommend_appliances
@@ -152,7 +154,14 @@ def _style(svc, room, after, payload, zone):
             unknowns.append("참고 사진에서 방문 마감은 확인하지 못해 기존 색을 유지했어요.")
 
     label = "참고 사진 분위기" if observed else "화이트 우드" if axis == "white_wood" else STYLES[axis]["label"]
-    message = f"{label} 마감을 지금 배치에 입혔어요. 3D에서 확인해 주세요." if changes else "선택한 마감에서 바꿀 수 있는 곳이 없어요."
+    scope = "집 전체"
+    if zone:
+        purpose = zone["purpose"]
+        scope = zone.get("name") or purpose
+        if scope == purpose:
+            scope = PURPOSE_KO.get(kind_of(purpose), "선택한 영역")
+    message = (f"{scope}에 {label} 마감을 미리 입혔어요. 3D에서 확인해 주세요."
+               if changes else "선택한 마감에서 바꿀 수 있는 곳이 없어요.")
     return changes, unknowns, message
 
 

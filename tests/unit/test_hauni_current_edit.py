@@ -44,6 +44,7 @@ def test_white_wood_changes_only_live_surfaces_and_undoes(furnished):
     req = {"style": "white_wood"}
     out = svc._main_current_edit(pid, "current_style", req, version=version)
     assert out["can_apply"] and not out["changed"], out
+    assert "집 전체" in out["message"]
     preview = out["scene_state"]
     assert sorted(preview["finish_ids"]) == ["floor", "wall"]
     assert preview["materials"]["door"]
@@ -55,6 +56,19 @@ def test_white_wood_changes_only_live_surfaces_and_undoes(furnished):
     assert _positions(svc.get_project(pid)["scene_state"]) == _positions(preview)
     svc.assembly_undo(pid)
     assert "finish_ids" not in svc.get_project(pid)["scene_state"]
+
+
+@pytest.mark.parametrize(("name", "label"), [(None, "주방"), ("가족 주방", "가족 주방")])
+def test_current_style_preview_names_the_selected_area(furnished, name, label):
+    svc, pid, _, _ = furnished
+    zone = svc.create_zone(pid, "kitchen", [[0, 0], [4, 0], [4, 4], [0, 4]], name=name)
+    before = svc.get_project(pid)
+    out = svc._main_current_edit(pid, "current_style",
+                                {"style": "white_wood", "zone_id": zone["zone_id"], "surfaces": ["cabinet"]},
+                                version=before["version"])
+    assert out["can_apply"], out
+    assert out["message"].startswith(f"{label}에 ")
+    assert svc.get_project(pid) == before
 
 
 def test_wall_only_keeps_old_floor_and_cabinets(furnished):
