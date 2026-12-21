@@ -81,6 +81,7 @@ import { partsOf, partOfMaterial, partColours, lookOfObject, objectLooks, ceilin
 import { ensureF2, f2Of, categoriesOf, variantsOf, dimsText, SIZE_LABEL } from "./furniture2.js";
 import { straighten, snapStart } from "./wallsnap.js";
 import { comboCardsHtml, bindComboCards } from "./combos.js";
+import { furnitureCardsHtml, bindFurnitureCards } from "./furniturestyle.js";
 import { fetchProjectBenefits, benefitsBarHtml, compactBenefitHtml, orderBenefitsHtml } from "./benefits.js";
 import { personaHtml, bindPersona, addonsHtml } from "./hauni.js";
 import { kitchenFlow } from "./kitchenplan.js";
@@ -6377,11 +6378,12 @@ export async function customer(pid) {
     if (summary?.area_first) {
       const label = document.querySelector('[data-photo-target]');
       if (label) label.textContent = summary.zone_id ? `적용할 공간 · ${zoneName({name:summary.zone_name,purpose:summary.zone_purpose})}` : '적용할 영역을 골라 주세요';
-      if (summary.zone_id && waitingPhoto?.editor === runEd && !botForm.dataset.busy) {
+      if (summary.zone_id && summary.zone_id !== waitingPhoto?.notZone && waitingPhoto?.editor === runEd && !botForm.dataset.busy) {
         const pending = waitingPhoto;
         waitingPhoto = null;
         queueMicrotask(() => {
-          if (pending.editor === runEd && pending.epoch === photoEpoch && runEd.designSummary()?.zone_id)
+          const zid = runEd?.designSummary()?.zone_id;
+          if (pending.editor === runEd && pending.epoch === photoEpoch && zid && zid !== pending.notZone)
             void ask(pending.prompt, pending.image, pending.extra, pending.reply);
         });
       }
@@ -6542,7 +6544,26 @@ export async function customer(pid) {
           : `<p><strong>적용할 공간 · ${esc(zoneName({name:d.zone_name}))}</strong></p><p>${esc(d.message)}</p>${photoPinsHtml(image, d.reference?.photoPins)}`;
         return;
       }
-      if (areaPhoto) {
+      if (d.type === 'furniture_style') { // 상세 가구 고르기·바꾸기 (js/furniturestyle.js, core/service_furniture_style.py)
+        if (d.status === 'needs_zone') { // 영역을 고르면 같은 말(사진 포함)로 이어서 묻는다. 사진과 다른 방(d.zone_id)을 다시 고르면 기다린다
+          const target = ed || ((await openHauniDesign()) ? runEd : null);
+          if (!target) { wait.innerHTML = `<p>설계 창을 열지 못했어요. '하우니와 설계하기'를 연 뒤 다시 말해 주세요.</p>`; return; }
+          waitingPhoto = { editor: target, prompt, image, extra, epoch: photoEpoch, reply: wait, notZone: d.zone_id || null };
+          wait.innerHTML = `<p>${esc(d.message)}</p>`;
+          target.showAreaSelection?.();
+          return;
+        }
+        wait.innerHTML = furnitureCardsHtml(d);
+        const same = () => !!ed && runEd === ed && ed.regionToken?.() === sentRegion && !ed.writing?.();
+        bindFurnitureCards(wait, d, {
+          pid, post, current: same,
+          say: (text) => { wait.querySelector('.chips')?.remove(); void ask(text, image, extra, wait); },
+          show: (ss) => { if (!same() || !realState) return false; reviewFurnitureHidden = []; setRunScene(ss); draw(); if (studio.dataset.view !== '3d') setView('3d'); return true; },
+          restore: () => { if (realState && runEd === ed) { setRunScene(realState); draw(); } },
+          applied: (resp) => { realState = resp.scene_state; setRunScene(realState); if (Number.isInteger(resp.version)) project.version = resp.version; draw(); remember({ kind: 'asmUndo' }); document.dispatchEvent(new Event('lgb:changed')); },
+        });
+        if (areaPhoto && d.status !== 'needs_scope') setPhoto(null);
+      } else if (areaPhoto) {
         if (!photoCurrent()) { wait.innerHTML = '<p>사진을 읽는 동안 초안이 바뀌었어요. 현재 선택으로 사진 요청을 다시 보내 주세요.</p>'; return; }
         if (d.type === 'design_photo' && d.status === 'needs_confirmation' && d.zone_id === draft.zone_id
             && d.clarification_token && Array.isArray(d.choices) && d.choices.length
@@ -7394,6 +7415,8 @@ export async function customer(pid) {
     if (!studio.isConnected) return; // 화면을 떠난 뒤 늦게 온 응답은 그리지 않는다
     version = v;
     [project, room, zones, ROOMS, homeInfo, dims] = got;
+    // 하우니 가구 제안을 적용한 뒤 새로 고쳤고 그 사이 저장된 것이 없으면 되돌리기 한 번을 그대로 내준다 (서버 asm_undo_at = 그때 저장 번호)
+    if (!undoStack.length && project.scene_state?.asm_history?.past?.length && project.scene_state.asm_undo_at === project.version) { undoStack.push({ kind: "asmUndo" }); syncUndo(); }
     closets = got[6]?.closets || closets;
     viewer.setClosets(closets);
     setOutline(room.outline); // 벽 옮기기는 집의 처음 바깥 테두리까지만
