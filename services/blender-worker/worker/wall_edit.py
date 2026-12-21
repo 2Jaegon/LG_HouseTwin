@@ -74,6 +74,19 @@ def _snap(p, other, walls: list[Wall]):
     return best
 
 
+def _snapped(p, other, walls: list[Wall]):
+    """p를 옆 벽에 붙이고, 옆으로 옮긴 만큼 반대쪽 끝도 옮겨 그린 방향(반듯함)을 지킨다"""
+    q = _snap(p, other, walls)
+    L = math.dist(p, other)
+    if q == p or L < 1e-6:
+        return p, other
+    ux, uy = (other[0] - p[0]) / L, (other[1] - p[1]) / L
+    dx, dy = q[0] - p[0], q[1] - p[1]
+    along = dx * ux + dy * uy
+    sx, sy = dx - along * ux, dy - along * uy
+    return q, (round(other[0] + sx, 3), round(other[1] + sy, 3))
+
+
 def _dims(walls: list[Wall], a, b) -> tuple[float, float]:
     touching = [w for w in walls if _near(a, w) or _near(b, w)]
     same = next((w for w in touching if _continues(w, a, b)), None)
@@ -99,7 +112,9 @@ def edit_walls(room: Room, remove: set[str], add: list[Seg], unseen: bool = Fals
     new = []
     for a, b in add:
         a, b = (round(float(a[0]), 3), round(float(a[1]), 3)), (round(float(b[0]), 3), round(float(b[1]), 3))
-        a, b = _snap(a, b, keep + new), _snap(b, a, keep + new)
+        was = a
+        a, b = _snapped(a, b, keep + new)
+        b, a = _snapped(b, a, keep + new) if a == was else (_snap(b, a, keep + new), a)  # 붙인 끝은 다시 안 옮긴다
         n += 1
         while f"w{n}" in taken:
             n += 1
