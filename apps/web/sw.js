@@ -7,7 +7,7 @@ const VERSION = "lgb-shell-v508"; // v507: 지운 창·문 자리에 새 창·�
 const SHELL = [
   "./js/kitchencheck.js",
   "./js/catalogconversation.js",
-  "./js/planbuiltins.js", "./js/closetdesign.js",
+  "./js/planbuiltins.js", "./js/north.js", "./js/closetdesign.js",
   "./js/installanswers.js", "./js/rigs/sweep.js", "./js/cabpick.js", "./js/opclip.js", "./js/opicons.js", "./js/panetabs.js", "./js/hdpanes.js", "./js/techpages.js",
   "./js/editorheader.js", "./js/backguard.js", "./js/objhash.js",
   "./js/homepanelview.js",
