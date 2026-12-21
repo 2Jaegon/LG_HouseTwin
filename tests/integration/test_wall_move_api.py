@@ -274,3 +274,23 @@ def test_pasted_door_keeps_its_size_and_how_it_opens(c, pid, svc):
     o = next(o for o in room(c, pid)["openings"] if o["opening_id"] == r.json()["opening_id"])
     assert (o["wall_id"], o["offset_m"], o["width_m"], o["height_m"]) == ("w1", 1.0, 1.2, 2.0)
     assert (o["operation"], o["hinge"], o["swing"]) == ("sliding", "both", "left")
+
+
+def test_drawn_wall_is_a_real_wall_at_the_house_height_and_undo_takes_it_away(c, pid):
+    # 3D '새 벽 그리기': 도면 없는 스캔 집에서도 진짜 벽(room.walls)으로 세워 평면도·벽 고치기에서 보이고 골라진다
+    for w in room(c, pid)["walls"]:
+        assert c.put(f"/api/projects/{pid}/walls/{w['wall_id']}/height", json={"height_m": 2.7}).status_code == 200
+    xs = [q[0] for w in room(c, pid)["walls"] for q in (w["start"], w["end"])]
+    ys = [q[1] for w in room(c, pid)["walls"] for q in (w["start"], w["end"])]
+    cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+    r = c.post(f"/api/projects/{pid}/walls/add", json={"start": [cx - 0.4, cy], "end": [cx + 0.4, cy]})
+    assert r.status_code == 200, r.text
+    wid = r.json()["wall_id"]
+    assert wall_of(c, pid, wid)["scanned"]["height_m"] == 2.7
+    c.post(f"/api/projects/{pid}/walls/undo")
+    assert all(w["wall_id"] != wid for w in room(c, pid)["walls"])
+
+
+def test_drawn_wall_must_be_long_enough(c, pid):
+    r = c.post(f"/api/projects/{pid}/walls/add", json={"start": [1.0, 1.0], "end": [1.05, 1.0]})
+    assert r.status_code == 422 and "cm" in r.text

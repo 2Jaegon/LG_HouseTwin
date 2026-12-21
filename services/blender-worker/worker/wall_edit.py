@@ -1,7 +1,7 @@
 """도면 벽 확인: 고객이 잘못 읽힌 벽을 지우고 빠진 벽을 그린 대로 room.json을 고친다 (docs/specs/api.md '벽 확인').
 
 새 벽의 두께·높이는 옆 벽을 따른다. 이어 그린 벽은 그 벽과 똑같이, 가로로 새로 막는 벽은 닿는 벽 가운데
-가장 얇은 두께(칸막이)와 가장 높은 높이로 세운다.
+가장 얇은 두께(칸막이)와 가장 높은 높이로, 아무 데도 안 닿은 벽은 지금 집 높이로 세운다. 높이는 잰 값이 먼저다.
 스캔 + 도면 집은 도면을 다시 맞추면 벽을 새로 만들기 때문에, 고친 것을 도면 좌표로 적어 두고(log_edit) 다시 적용한다(replay).
 """
 from __future__ import annotations
@@ -11,6 +11,7 @@ import re
 from statistics import median
 
 from core.models import Opening, Room, ScannedDims, Wall
+from recommender.planfit import LOW_WALL_GAP_M
 
 from .outline import floor_outline
 from .tidy import NoRoom, tidy_openings
@@ -53,12 +54,14 @@ def _dims(walls: list[Wall], a, b) -> tuple[float, float]:
     touching = [w for w in walls if _near(a, w) or _near(b, w)]
     same = next((w for w in touching if _continues(w, a, b)), None)
     if same is not None:
-        return same.thickness_m or DEFAULT_T, same.scanned.height_m
+        return same.thickness_m or DEFAULT_T, _height(same)
     if touching:
-        return min(w.thickness_m or DEFAULT_T for w in touching), max(w.scanned.height_m for w in touching)
+        return min(w.thickness_m or DEFAULT_T for w in touching), max(_height(w) for w in touching)
     if not walls:
         return DEFAULT_T, DEFAULT_H
-    return median(w.thickness_m or DEFAULT_T for w in walls), median(w.scanned.height_m for w in walls)
+    # 아무 데도 안 닿은 벽은 지금 집 높이(천장까지 닿는 벽 중 가장 낮은 높이, 난간·허리벽 빼고. walk.js ceilingHeight와 같은 규칙)
+    hs = [_height(w) for w in walls]
+    return median(w.thickness_m or DEFAULT_T for w in walls), min(h for h in hs if h >= max(hs) - LOW_WALL_GAP_M)
 
 
 def edit_walls(room: Room, remove: set[str], add: list[Seg], unseen: bool = False) -> tuple[Room, list[str]]:

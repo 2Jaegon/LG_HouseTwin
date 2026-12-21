@@ -2116,6 +2116,18 @@ async def add_wall_opening(pid: str, wid: str, body: WallOpeningAddIn, s: Servic
                                    body.operation, body.hinge, body.swing)
 
 
+class WallAddIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    start: Annotated[list[float], Field(min_length=2, max_length=2)]
+    end: Annotated[list[float], Field(min_length=2, max_length=2)]
+
+
+@app.post("/api/projects/{pid}/walls/add")
+async def add_wall(pid: str, body: WallAddIn, s: Service = S):
+    """3D 벽 고치기 '새 벽 그리기': 진짜 벽으로 세운다 (평면도·벽 고치기에 보임). 높이는 옆 벽이나 지금 집 높이"""
+    return await run_in_threadpool(s.add_wall, pid, body.start, body.end)
+
+
 @app.post("/api/projects/{pid}/walls/undo")
 async def undo_wall_change(pid: str, s: Service = S):
     """가장 최근의 벽 옮기기·벽 높이·벽에 창 넣기를 되돌린다"""
