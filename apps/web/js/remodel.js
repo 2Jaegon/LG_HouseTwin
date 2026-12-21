@@ -3048,8 +3048,21 @@ export async function customer(pid) {
     const body = { kind: cabKindOf(sku), ...(at ? { center_xz: at.xz, yaw_rad: at.yaw } : {}), ...(cabSku ? { sku: cabSku } : {}), ...(at && asShown && (!cabSku || cabFit?.sku === cabSku) ? { snap: false } : {}),
       ...(at?.base != null ? { base_mm: Math.round(at.base * 1000) } : {}), ...(at?.d != null && !cabSku ? { outer_mm: { d: Math.round(at.d * 1000) } } : {}) };
     editSeq++; // 그사이 읽던 옛 상태가 새 장을 지우고 선택을 풀지 않게
-    const r = await post(`/api/projects/${pid}/cabinets`, body);
+    let r = await post(`/api/projects/${pid}/cabinets`, body);
     editSeq++;
+    // 다른 장·가전 위에 놓였으면 맞추기로 가까운 빈 자리로 옮기고, 그런 자리가 없으면 놓지 않고 그대로 들고 있는다
+    // (시연 리허설 12-21: 오븐장을 ㄷ자 주방 위에 놓아 하부장·필러·상부장까지 같이 '안 들어가요'가 됐다)
+    if (at && (r.placement.reasons || []).some((x) => x.code === "overlaps_placement" && x.verdict === "no_fit")) {
+      const id = r.placement.placement_id;
+      try {
+        r = await post(`/api/projects/${pid}/placements/${id}/fix`, { stretch: false });
+        r.placement = r.placement || r.scene_state?.placements?.find((q) => q.placement_id === id);
+      } catch (e) {
+        await applyStep({ kind: "remove", id });
+        await refresh(true);
+        throw new Error("다른 장·가전과 겹쳐서 놓지 않았어요. 빈 곳을 눌러 주세요");
+      }
+    }
     remember({ kind: "remove", id: r.placement.placement_id });
     selPl = r.placement.placement_id; selObj = null; armed = null; cabSku = null; cabFit = null; lastHang = null; ghost(null); setTab("sel");
     const chk = r.placement.cab_check;
