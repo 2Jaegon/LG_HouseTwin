@@ -683,7 +683,7 @@ def check_pose(room: Room, product: Product, pose: Pose, cfg: FitConfig | None =
     if product.clearance_mm.side_total is not None:
         # 사각형 R에는 좌우 각각의 여유만 넣는다. 편측 조건은 실제 틈을 별도로 비교한다.
         from .gaps import measure
-        side_gaps = measure(room, product, pose, cfg, others, hidden, base, include_front=False)
+        side_gaps = measure(room, product, pose, cfg, others, [*hidden, *([host["id"]] if host else [])], base, include_front=False)
         side_gap = side_gaps.get("side_any") or {}
         if side_gap.get("ok") is False:
             add("side_clearance_blocked", Verdict.NO_FIT, side_gap.get("ref"),

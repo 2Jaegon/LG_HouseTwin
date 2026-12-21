@@ -57,5 +57,14 @@ def catalog_lineup() -> Path | None:
     return p if p.is_absolute() else ROOT / p
 
 
+def catalog_public_skus() -> set[str] | None:
+    """시연에 공개할 모델. 전체 카탈로그는 저장된 집과 검증에 사용한다."""
+    if os.getenv("CATALOG_VISIBILITY", "demo").strip() == "all":
+        return None
+    import json
+
+    return set(json.loads((ROOT / "data/catalog/demo_visible_skus.json").read_text(encoding="utf-8"))["models"])
+
+
 def public_base_url() -> str:
     return os.getenv("PUBLIC_BASE_URL", f"http://localhost:{os.getenv('API_PORT', '8000')}").rstrip("/")

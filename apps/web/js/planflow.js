@@ -251,14 +251,61 @@ function compositionHtml(composition) {
   const sources = [...new Map(reports.flatMap(r=>asList(r.sources)).map(s=>[typeof s === "string" ? s : s?.url || s?.label || JSON.stringify(s),s])).values()];
   return `<details class="pfl-assessment pfl-composition"><summary>가구 구성 반영·디자인 참고</summary>${group("요청한 가구 구성",requested)}${group("반영한 구성",reasons("applied"))}${group("생략한 구성과 이유",reasons("skipped"))}${sources.length ? `<p><b>디자인 참고 자료</b></p><p class="hint-sm">가구 구성의 참고 자료예요. 제조사 설치 기준과 별도로 봐 주세요.</p><ul class="pfl-checks">${sources.map(s=>`<li>${sourceLink(s)}</li>`).join("")}</ul>` : ""}</details>`;
 }
+const OPERATION_REASONS = [
+  ["개폐 간섭", ["appliance_motion_wall", "appliance_motion_obstacle"]],
+  ["문 앞 개폐 공간 부족", ["front_blocked"]],
+  ["앞 작업 공간 부족", ["appliance_work_space"]],
+  ["열었을 때 통로 부족", ["appliance_open_passage", "passage_narrow"]],
+  ["본체 설치 이격", ["appliance_clearance"]],
+  ["개폐·사용 공간 확인 필요", ["appliance_motion_unconfirmed", "appliance_operation_unconfirmed"]],
+];
+const DIRECTIONS = {left:"왼쪽", right:"오른쪽", front:"앞쪽", rear:"뒤쪽", back:"뒤쪽", top:"위쪽", above:"위쪽", below:"아래쪽", side_any:"좌우 중 한쪽"};
+const OBSTACLE_KINDS = {wall:"벽", cabinet:"장", appliance:"가전", island:"아일랜드", object:"가구", placement:"배치 물체"};
+const operationExcluded = check => check?.status === "blocked" || check?.exclude_from_candidate === true;
+const hasOperationExclusion = install => asList(install?.checks).some(check =>
+  operationExcluded(check) && OPERATION_REASONS.some(([,codes]) => codes.includes(check.code)));
+const installationExcluded = install => install?.status === "blocked"
+  || asList(install?.checks).some(check => check?.exclude_from_candidate === true);
+
+function operationReasonText(check) {
+  const direction = DIRECTIONS[check.direction];
+  const obstacle = check.obstacle_name || check.obstacle_label
+    || check.obstacle_id || check.ref || OBSTACLE_KINDS[check.obstacle_kind];
+  const numbers = [
+    Number.isFinite(check.have_mm) ? `현재 ${metric(check.have_mm," mm")}` : null,
+    Number.isFinite(check.need_mm) ? `필요 ${metric(check.need_mm," mm")}` : null,
+    Number.isFinite(check.short_mm) && check.short_mm > 0 ? `${metric(check.short_mm," mm")} 부족` : null,
+    Number.isFinite(check.overlap_mm) && check.overlap_mm > 0 ? `개폐 경로 최대 겹침 ${metric(check.overlap_mm," mm")}` : null,
+  ].filter(Boolean);
+  if (!direction && !obstacle && !check.part_label && !numbers.length) {
+    const label = check.detail || checkText(check);
+    return check.sku && !label.includes(check.sku) ? `${check.sku} · ${label}` : label;
+  }
+  return [check.sku, check.part_label, direction && `제품 기준 ${direction}`, obstacle,
+    check.assumes_open && "완전 개방 가정", ...numbers].filter(Boolean).join(" · ");
+}
+
 function installationHtml(install) {
   if (!install) return "";
-  const blocked = install.status === "blocked", checks = install.checks || [];
-  const reasons = (install.blocked_reasons || []).length ? install.blocked_reasons : checks.filter(x=>x?.status === "blocked").map(checkText);
-  const remaining = blocked && reasons.length ? checks.filter(x=>x?.status !== "blocked") : checks;
+  const blocked = installationExcluded(install), checks = asList(install.checks);
+  const failed = checks.filter(operationExcluded);
+  const reasons = asList(install.blocked_reasons).length ? install.blocked_reasons : failed.map(checkText);
+  const remaining = blocked && reasons.length ? checks.filter(check => !operationExcluded(check)) : checks;
   const pending = remaining.filter(x=>!["pass","ok","blocked"].includes(x?.status)).length;
-  const badge = `<p><span class="kit-tag ${blocked ? "no" : install.status === "check" ? "check" : "ok"}">${blocked ? "설치불가" : install.status === "check" ? "확인 필요" : "설치 조건 통과"}</span></p>`;
-  const critical = blocked && reasons.length ? `<ul class="pfl-un">${reasons.map(x=>`<li>${esc(checkText(x))}</li>`).join("")}</ul>` : "";
+  const held = failed.length > 0 && failed.every(check=>check.status !== "blocked");
+  const state = blocked && !held ? "설치불가" : blocked || install.status === "check" ? "확인 필요" : "설치 조건 통과";
+  const badge = `<p><span class="kit-tag ${state === "설치불가" ? "no" : state === "확인 필요" ? "check" : "ok"}">${state}</span></p>`;
+  const classified = new Set();
+  const list = (items, formatter) => items.length ? `<ul class="pfl-un">${items.map(x=>`<li>${esc(formatter(x))}</li>`).join("")}</ul>` : "";
+  const sections = blocked ? OPERATION_REASONS.map(([title,codes]) => {
+    const rows = failed.filter(check=>codes.includes(check.code));
+    for (const row of rows) {
+      for (const summary of [row.label, row.detail, checkText(row)]) if (summary) classified.add(summary);
+    }
+    const lines = [...new Set(rows.map(operationReasonText))];
+    return lines.length ? `<p><b>${title}</b></p>${list(lines, x=>x)}` : "";
+  }).join("") : "";
+  const critical = blocked ? sections + list(reasons.filter(x=>!classified.has(checkText(x))), checkText) : "";
   const detail = `<details class="pfl-assessment pfl-install"><summary>설치 판정 상세 (확인 필요 ${pending}개)</summary>${remaining.length ? `<ul class="pfl-checks">${remaining.map(x=>`<li>${esc(checkText(x))}</li>`).join("")}</ul>` : `<p>${checks.length ? "나머지 확인 항목이 없어요" : install.status === "pass" ? "추가 확인 항목이 없어요" : "세부 확인 항목을 아직 받지 못했어요"}</p>`}</details>`;
   return badge + critical + detail;
 }
@@ -292,11 +339,12 @@ function cardHtml(c, fs, h, partial) {
   c = {walls:[],apps:{},unplaced:[],replaces:[],notes:[],checks:[],...c};
   const on = fs.previewId === c.id;
   const install = c.assessment?.installation;
-  const blocked = install?.status === "blocked";
+  const blocked = installationExcluded(install);
   const previewable = c.can_preview !== false && !blocked, applicable = c.can_apply !== false && !partial && !blocked && !c.unplaced?.length && hasAllSelected(fs,c);
   const walls = (c.walls || []).map((w) => `벽 ${h.wallNo(w.wall_id)}: ${(w.roles || []).map((r) => ROLE_KO[r]).join("·") || "수납장"}`).join(" / ")
     + (c.island ? (c.layout === "peninsula" ? " / 반도형 작업대" : " / 아일랜드") : "");
   const guided=fs.hauni&&fs.areaFirst&&fs.scope==="kitchen";
+  const showExclusion = guided && hasOperationExclusion(install);
   const fitted=appsList(c.apps);
   const moved = asList(c.rearrangement?.moved || c.furniture_changes?.moves).map(x => x.label).filter(Boolean);
   const removed = asList(c.furniture_changes?.hide).map(x => x.label).filter(Boolean);
@@ -334,13 +382,13 @@ function cardHtml(c, fs, h, partial) {
       <p><b>달라지는 것</b> ${[furnitureChange,...(photoChanges.length ? photoChanges : [!furnitureChange && (changed[0] || c.layout_ko || "주방 구성"), omitted!==changed[0] ? omitted : null])].filter(Boolean).map(esc).join("<br>")}</p>
       <p><b>설치 전 확인할 것</b> ${blocked?"필수 설치 조건 위반":verified?"현재 확인된 기준 충족":"현장 정보 확인 필요"}${c.checks.length?` · ${c.checks.length}개`:""}</p>
       ${rearrangementHtml(c.rearrangement)}
-    </div><details class="pfl-assessment"><summary>배치·설치 상세</summary>`:""}
+    </div>${showExclusion ? installationHtml(install) : ""}<details class="pfl-assessment"><summary>배치·설치 상세</summary>`:""}
     ${pickHtml(c)}
     ${c.layout_reference ? `<p class="pfl-note"><b>참고 배치</b> ${esc(c.layout_reference.label)}</p>` : ""}
     ${islandShape ? `<p class="pfl-note">${esc(ISLAND_SHAPES.find(([id])=>id===islandShape)?.[1]||islandShape)} · ${{compact:'컴팩트',standard:'표준',generous:'여유형'}[c.spec?.island_variant]||'치수 확인 필요'}${islandSize?.length===2?` · ${actualKnown?'생성 치수':'설계 목표'} ${islandSize.map(n=>Number.isFinite(n)?n.toLocaleString('ko-KR'):'?').join(' × ')} mm`:''}</p>` : ''}
     ${dining&&['separate','island'].includes(dining.mode)?`<p class="pfl-note">${dining.mode==='island'?'식탁 겸용 아일랜드':'별도 식사 자리'}${Number.isInteger(dining.seats)?` · ${dining.seats}석`:''}${dining.dimensions_mm?.length===2?` · ${dining.dimensions_mm.map(n=>Number.isFinite(n)?n.toLocaleString('ko-KR'):'?').join(' × ')} mm`:''} · ${dining.confirmed===true?'확인한 예약 공간':'임시 예약 · 현장 확인 필요'}</p>`:''}
     ${furnitureHtml(c.furniture)}
-    ${installationHtml(install)}
+    ${showExclusion ? "" : installationHtml(install)}
     ${c.assessment?.construction_review?.length ? `<p class="pfl-note">공사 검토: ${esc(c.assessment.construction_review.map(checkText).join(" · "))}</p>` : c.assessment?.construction_review === true ? '<p class="pfl-note">공사 검토가 필요해요</p>' : ""}
     ${assessmentHtml(c.assessment)}
     ${compositionHtml(c.composition)}
@@ -476,8 +524,9 @@ export function areaHtml(fs, h) {
 
 function applianceChoiceHtml(fs, h, choice) {
   const selected = fs.applianceChoice;
-  const keep = choice.keep.candidate;
-  const alternate = choice.replacement;
+  const keepCandidate = choice.keep.candidate, replacement = choice.replacement;
+  const keep = installationExcluded(keepCandidate?.assessment?.installation) ? null : keepCandidate;
+  const alternate = installationExcluded(replacement?.candidate?.assessment?.installation) ? null : replacement;
   const blocked = fs.busy || fs.reviewPreviewLoading ? " disabled" : "";
   const price = Number.isFinite(alternate?.price_krw) ? ` · ${alternate.price_krw.toLocaleString("ko-KR")}원` : "";
   return `<section class="pfl-conflict" aria-label="기존 가전 유지 또는 변경">
@@ -494,25 +543,36 @@ function applianceChoiceHtml(fs, h, choice) {
   </section>`;
 }
 
+function rejectedPlansHtml(candidates, fs, h, open) {
+  const unique = [...new Map(candidates.map(c=>[c.id || c, c])).values()];
+  if (!unique.length) return "";
+  const title = unique.some(c=>hasOperationExclusion(c.assessment?.installation)) ? "배치 조건으로 제외한 안" : "설치불가로 제외한 안";
+  return `<details class="pfl-part"${open ? " open" : ""}><summary>${title} ${unique.length}개</summary>${unique.map(c=>cardHtml({...c,can_preview:false,can_apply:false},fs,h,false)).join("")}</details>`;
+}
+
 export function plansHtml(fs, h) {
   if (fs.error) return `<p class="pfl-err">${esc(fs.error)}</p>`;
   const r = fs.plans;
   if (!r) return "";
-  if (r.appliance_choice) return applianceChoiceHtml(fs, h, r.appliance_choice);
+  if (r.appliance_choice) {
+    const choice = r.appliance_choice;
+    const failed = [choice.keep.candidate, choice.replacement?.candidate].filter(c=>installationExcluded(c?.assessment?.installation));
+    return applianceChoiceHtml(fs,h,choice) + rejectedPlansHtml([...asList(r.rejected), ...failed],fs,h,true);
+  }
   const np = r.not_placed.length ? `<div class="pfl-np"><b>배치하지 않은 모델</b><ul>${r.not_placed.map((x) => `<li>${esc(h.nameOf(x.sku))} <small>${esc(x.why)}</small></li>`).join("")}</ul></div>` : "";
   const k = r.conflicts;
   const conflict = !k ? "" : `<div class="pfl-conflict" role="status"><p class="pfl-msg">${esc(k.message)}</p><p class="pfl-sub"><b>함께 걸린 조건</b></p><ul class="pfl-checks">${asList(k.conditions).map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="pfl-sub"><b>이 중 하나를 바꾸면 돼요</b></p><ul class="pfl-checks">${asList(k.relax).map(x=>`<li>${esc(x.label)} <small>${x.verified ? "계산해 본 방법" : "아직 계산하지 않은 제안"}</small></li>`).join("")}</ul></div>`;
   const note = r.note && !k ? `<p class="pfl-msg">${esc(r.note)}</p>` : "";
   const review = usesFurnitureReview(fs);
   const cp = asList(r.clear_plans);
-  const normal = r.candidates.filter(c=>c.assessment?.installation?.status !== "blocked");
+  const normal = r.candidates.filter(c=>!installationExcluded(c.assessment?.installation));
   const completeCount = normal.length + (review ? cp.length : 0);
   const exList = `<ul class="pfl-ex">${r.excluded.map((x) => `<li><b>${esc(x.layout_ko)}</b> ${esc(x.why)}</li>`).join("")}</ul>`;
   const oneWall = r.scope === "kitchen" && r.source === "legacy";
   const ex = !r.excluded.length ? "" : !completeCount || oneWall ? exList
     : `<details class="pfl-part pfl-exd"><summary>뺀 형태 ${r.excluded.length}개 <small>왜 안 되는지 보기</small></summary>${exList}</details>`;
   const draft = oneWall ? `<p class="pfl-draft"><span class="kit-tag check">주방 전체 검토 미완료 · 한 면 초안</span> 주방 전체 배치안을 계산하지 못해 벽 한 면에만 놓은 초안이에요. 다른 벽·형태는 아직 보지 않았어요.</p>` : r.scope === "kitchen" && r.source === "review" ? `<p class="pfl-draft"><span class="kit-tag check">주방 전체 검토 미완료 · 연결 확인 필요</span>계산 결과를 받지 못했어요. 연결을 확인한 뒤 다시 계산해 주세요. 아래 조정안은 실제로 생성된 배치가 아니에요.</p>` : "";
-  const rejected = [...r.candidates.filter(c=>c.assessment?.installation?.status === "blocked"), ...(Array.isArray(r.rejected) ? r.rejected : [])];
+  const rejected = [...r.candidates.filter(c=>installationExcluded(c.assessment?.installation)), ...asList(r.rejected)];
   // 처음에는 가장 좋은 2~3개만 (서버 top_count). 나머지는 '더 보기'를 눌러야 펼친다. 미리 보는 안이 접힌 쪽에 있으면 펼쳐 둔다
   const first = Number.isInteger(r.top_count) ? normal.slice(0, r.top_count) : normal;
   const more = normal.slice(first.length);
@@ -534,7 +594,7 @@ export function plansHtml(fs, h) {
     <ul class="pfl-un">${(c.blocking || []).map(s => `<li>${esc(s)}</li>`).join("")}</ul>
     <ol>${(c.actions || []).map(s => `<li>${esc(s)}</li>`).join("")}</ol></article>`).join("");
   const head = `<p class="pfl-count">배치안 ${completeCount}개${review && cp.length ? ` · 가구를 치우면 가능한 안 ${cp.length}개` : ""}${more.length ? ` · 먼저 ${first.length}개` : ""}${adjustments ? ` · 조정안 ${r.adjustments.length}개` : ""}${r.scope === "kitchen" ? ` · 쓸 수 있는 벽 ${r.walls_allowed.map((w) => h.wallNo(w)).join("·")}${r.walls_from === "zone" ? " (그린 주방 영역)" : r.walls_from === "picked" ? " (직접 고른 벽)" : ""}` : ""}</p>`;
-  return `${head}<p class="hint-sm">${order} 순서로 비교해요. 설치불가 안은 추천에서 제외해요.${review ? " 비슷한 안이면 기존 물건을 덜 옮기는 안이 앞이에요." : ""}</p>${review ? clearPart : ""}${draft}${np}${conflict}${note}${searchLimit}${ex}<div class="pfl-cards">${cards}</div>${review ? "" : dining}${problems}${rejected.length ? `<details class="pfl-part"${normal.length ? "" : " open"}><summary>설치불가로 제외한 안 ${rejected.length}개</summary>${rejected.map(c=>cardHtml({...c,can_preview:false,can_apply:false},fs,h,false)).join("")}</details>` : ""}${review ? "" : clearPart}${part}${work}${adjustments}`;
+  return `${head}<p class="hint-sm">${order} 순서로 비교해요. 필수 배치 조건을 충족하지 못한 안은 제외해요.${review ? " 비슷한 안이면 기존 물건을 덜 옮기는 안이 앞이에요." : ""}</p>${review ? clearPart : ""}${draft}${np}${conflict}${note}${searchLimit}${ex}<div class="pfl-cards">${cards}</div>${review ? "" : dining}${problems}${rejectedPlansHtml(rejected,fs,h,!normal.length)}${review ? "" : clearPart}${part}${work}${adjustments}`;
 }
 
 /** 카드 id로 카드 찾기 (전체·일부 둘 다) */
@@ -542,14 +602,14 @@ export function findPlan(fs, id) {
   const r = fs.plans;
   const choice = r?.appliance_choice;
   if (choice && fs.applianceChoice === "keep" && choice.keep.candidate?.id === id) {
-    return { ...choice.keep.candidate, can_apply: false };
+    return installationExcluded(choice.keep.candidate.assessment?.installation) ? null : { ...choice.keep.candidate, can_apply: false };
   }
   if (choice && fs.applianceChoice === "replace" && choice.replacement?.candidate.id === id) {
-    return choice.replacement.candidate;
+    return installationExcluded(choice.replacement.candidate.assessment?.installation) ? null : choice.replacement.candidate;
   }
   const c = (r && [...r.candidates, ...(r.clear_plans || []), ...r.partial, ...(r.work_plans || []), ...(r.dining_alternatives || [])].find((c) => c.id === id)) || null;
-  return c && ((r.work_plans || []).includes(c) || (r.partial || []).includes(c) || c.unplaced?.length || !hasAllSelected(fs,c) || c.assessment?.installation?.status === "blocked")
-    ? { ...c, can_apply: false, ...(c.assessment?.installation?.status === "blocked" ? { can_preview: false } : {}) } : c;
+  return c && ((r.work_plans || []).includes(c) || (r.partial || []).includes(c) || c.unplaced?.length || !hasAllSelected(fs,c) || installationExcluded(c.assessment?.installation))
+    ? { ...c, can_apply: false, ...(installationExcluded(c.assessment?.installation) ? { can_preview: false } : {}) } : c;
 }
 
 const STATE_KO = {

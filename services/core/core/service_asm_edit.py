@@ -67,6 +67,11 @@ class AsmEditMixin:
         if old_groups != new_groups:
             snap["_groups"] = True
             snap["groups"] = copy.deepcopy(old_groups)
+        old_lights = {x["light_id"] for x in p_before["scene_state"].get("ceiling_lights") or []}
+        added_lights = [x["light_id"] for x in p_after["scene_state"].get("ceiling_lights") or []
+                        if x["light_id"] not in old_lights]
+        if added_lights:
+            snap["_lights"] = {"remove": added_lights, "add": []}
         h["past"] = (h["past"] + [snap])[-HIST_MAX:]
         h["future"] = []
         p_after["scene_state"]["asm_history"] = h
@@ -85,6 +90,12 @@ class AsmEditMixin:
             back["groups"] = copy.deepcopy(ss.get("groups"))
         if snap.get("_hidden"):
             back["_hidden"] = {"hid": snap["_hidden"]["shown"], "shown": snap["_hidden"]["hid"]}
+        if lights := snap.get("_lights"):
+            remove = set(lights["remove"])
+            existing = ss.get("ceiling_lights") or []
+            back["_lights"] = {"remove": [x["light_id"] for x in lights["add"]],
+                               "add": [copy.deepcopy(x) for x in existing if x["light_id"] in remove]}
+            ss["ceiling_lights"] = [x for x in existing if x["light_id"] not in remove] + copy.deepcopy(lights["add"])
         h[dst] = (h[dst] + [back])[-HIST_MAX:]
         for k in self._asm_keys(f for f in EXTRA_KEYS if snap.get(f)):
             if snap.get(k) is None:

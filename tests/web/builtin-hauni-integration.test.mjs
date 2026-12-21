@@ -9,7 +9,7 @@ function openActual(opts={}) {
   const selected=['A','A','B','C'];
   const scope={cabPresets:{},project:{scene_state:{placements:[]}},room:{walls:[]},planningEntryStart:s=>s,
     runEd:null,walking:false,studio:{classList:{add(){}}},renderInspector(){},document:{getElementById:()=>({})},
-    pid:'qa',cabInfo:{finishes:[],kinds:[]},palInfo:{},api(){},toast(){},nameOf:s=>s,cabCandidates(){},reviewableFurniture:()=>[],markReviewFurniture(){},
+    pid:'qa',cabInfo:{finishes:[],kinds:[]},palInfo:{},api(){},toast(){},nameOf:s=>s,prodOf:()=>null,cabCandidates(){},reviewableFurniture:()=>[],markReviewFurniture(){},
     plannedForFlow:()=>({skus:selected}),currentAppliances:()=>({skus:[...selected]}),chooseDesignAppliances:()=>selected,
     hauniDraft:{load:()=>({scope:'wall',wall_id:'w1',skus:['DRAFT'],existing:{keep:{sku:'F',mode:'keep'}}})},
     closeDock(){},openRunEditor:(_mount,c)=>{ctx=c;return {};},syncUndo(){},readZones(){},syncZones(){},runZones:null};

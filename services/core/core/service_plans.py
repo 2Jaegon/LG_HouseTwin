@@ -177,6 +177,15 @@ class PlanMixin:
             return None
         if product.category == "dishwasher":
             return "3D 문 열림 · 공식 설치 치수 확인" if self._installation_doc(product) else None
+        if product.category == "refrigerator" and product.install_type == "built_in_look":
+            from recommender.bay import is_bay_rule
+
+            rule = self.cab_rules.get(product.sku)
+            if (is_bay_rule(rule) and rule.get("mode") == "solo"
+                    and rule.get("source_url", "").startswith("https://www.lge.co.kr/")
+                    and all((rule.get("inner", {}).get(axis) or {}).get("src") == "guide"
+                            and (rule["inner"][axis].get("propose") or 0) > 0 for axis in "whd")):
+                return "3D 문 열림 · LG 공식 단독 설치 장 도면 확인"
         gap, space, size = product.clearance_mm, product.required_space_mm, product.product_dims_mm
         envelope = lambda axis: getattr(space, axis) is not None and getattr(size, axis) is not None and getattr(space, axis) > getattr(size, axis)
         lateral = (gap.lateral("left") is not None and gap.lateral("right") is not None) or gap.side_total is not None
@@ -189,9 +198,10 @@ class PlanMixin:
         from .appliance_rank import rank_appliances
         products = [p for p in self.catalog.products if not p.withdrawn and (needs is not None or p.on_sale and not p.demo_only)]
         out=rank_appliances(products,context,walls,needs,installation_doc=self._installation_doc if prefer_install_docs else None,
-                            eligibility=self._modeled_installation if modeled_only else None, preferred_skus=preferred_skus)
+                            eligibility=self._modeled_installation if modeled_only else None, preferred_skus=preferred_skus,
+                            premium_when_unbudgeted=modeled_only)
         label="인원수 기반 추천" if context["household"].get("minimum_people") else "공간 기준 추천"
-        rows=[{**out["rows"][sku],"label":label,"status":out["rows"][sku].get("install", "check")}
+        rows=[{**out["rows"][sku],**self.catalog.product_media(sku),"label":label,"status":out["rows"][sku].get("install", "check")}
               for g in out["groups"] for sku in g["skus"]]
         return rows,{k:v for k,v in out.items() if k != "rows"}
 
@@ -214,13 +224,14 @@ class PlanMixin:
             scene = p["scene_state"]
             hidden = set(scene.get("hidden_objects") or [])
             placed = {x["sku"] for x in scene["placements"] if not x.get("cab") and x["placement_id"] not in hidden}
-            rows, extra = self._ranked_rows(context,[],needs,prefer_install_docs,modeled_only=modeled_only,
+            walls = self._planning_wall_options(room, p, selected) if modeled_only and selected and scope == "kitchen" else []
+            rows, extra = self._ranked_rows(context,walls,needs,prefer_install_docs,modeled_only=modeled_only,
                                            preferred_skus=placed if modeled_only else ())
             data = {"stage":"catalog_conversation","context":context,"needs":needs,
                     "products":[self.catalog.get(row["sku"]).model_dump(mode="json") for row in rows]}
             revision = hashlib.sha256(json.dumps(data,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
             return {"planning_context":context,"recommendations":rows,"revision":revision,
-                    "category_metadata":category_metadata(self.catalog.products),**extra}
+                    "category_metadata":category_metadata(self.catalog.search()),**extra}
         if scope == "space":
             from .kitchen_area import check_zone
             from .service_home import COMPARISON_SPACES
@@ -343,9 +354,64 @@ class PlanMixin:
                 if gap["ok"] is not False:
                     continue
                 missing_mm = round(gap["need_mm"] - gap["mm"], 1)
-                issues.append({"code": "appliance_clearance", "level": "no", "ref": app["placement_id"],
+                issues.append({"code": "appliance_clearance", "level": "no", "status": "blocked",
+                               "sku": prod.sku, "placement_id": app["placement_id"], "direction": axis,
+                               "ref": gap["ref"], "obstacle_id": gap["ref"], "obstacle_kind": gap["kind"],
+                               "have_mm": gap["mm"], "need_mm": gap["need_mm"], "short_mm": missing_mm,
                                "label": f"{self._label(app)} · {axes[axis]} 설치 여유 {missing_mm:g} mm 부족"})
         return issues
+
+
+    def _planned_appliance_motion(self, room, p, placements, *, moved_objects=()):
+        from recommender.appliance_motion import models, motion_applicable, motion_checks, scene_obstacles
+        from recommender.appliance_operation import operation_checks
+        from .decor import is_flat
+        from .kitchen_area import room_outlines
+
+        state = p["scene_state"]
+        geometry = models()
+        scene = {x["placement_id"]: x for x in state["placements"]}
+        chosen = {x["placement_id"] for x in placements}
+        hidden = set(self._hidden(p))
+        subjects = []
+        for app in scene.values():
+            ident = app["placement_id"]
+            model = geometry.get(app["sku"])
+            if ident in hidden or app.get("cab") or (ident not in chosen and not model):
+                continue
+            prod = self._prod(app["sku"])
+            if prod and motion_applicable(prod, model):
+                subjects.append((app, prod, model))
+        if not subjects:
+            return []
+
+        changed = chosen.union(moved_objects)
+        changed.update(run["id"] for x in placements if (run := (x.get("cab") or {}).get("run")))
+        obstacles = scene_obstacles(room, state, self._thing_label, self._cat, hidden=hidden,
+                                    flat={x["sku"] for x in scene.values() if is_flat(x["sku"])},
+                                    owned=self._owned_obstacles(p))
+        floors = room_outlines(room)
+        checks = []
+        for app, prod, model in subjects:
+            selected = app["placement_id"] in chosen
+            against = None if selected else changed
+            rows = motion_checks(app, prod, obstacles, model, against=against)
+            hits = [r for r in rows if r["status"] == "blocked" and r.get("part_id")]
+            mount_hits = {r["part_id"] for r in hits if app.get("in_cab") == r.get("obstacle_id")}
+            external_hits = {r["part_id"] for r in hits if r.get("obstacle_id") != app.get("in_cab")}
+            rows += operation_checks(app, model, obstacles, floors, self.fit_cfg.passage_mm, against=against,
+                                     blocked_parts=external_hits, mount_interference=mount_hits)
+            for check in rows:
+                if selected and check["status"] == "check" and check["code"] in {
+                    "appliance_motion_unconfirmed", "appliance_operation_unconfirmed",
+                }:
+                    check["exclude_from_candidate"] = True
+            checks.extend(rows)
+        return checks
+
+    @staticmethod
+    def _appliance_operation_exclusions(checks):
+        return [c for c in checks if c["status"] == "blocked" or c.get("exclude_from_candidate")]
 
     def _candidate_assessment(self,room,q,spec,res,*,placements=None):
         from collections import Counter
@@ -365,8 +431,14 @@ class PlanMixin:
                        or (x.get("in_cab") and self._built_in_oven(x)))]
         actual = Counter(x["sku"] for x in appliances)
         blocked=list(res["blocking"])
+        operation = self._planned_appliance_motion(room, q, owned,
+                                                   moved_objects=[m["object_id"] for m in spec.get("furniture_moves") or ()])
+        installation["checks"].extend(operation)
+        blocked.extend(c["label"] for c in self._appliance_operation_exclusions(operation))
         if spec.get("scope") == "kitchen":
-            blocked.extend(i["label"] for i in self._planned_appliance_clearance(room, q, appliances))
+            clearance = self._planned_appliance_clearance(room, q, appliances)
+            installation["checks"].extend(clearance)
+            blocked.extend(i["label"] for i in clearance)
         scene_by_id = {x["placement_id"]: x for x in q["scene_state"]["placements"]}
         for x in appliances:
             kind = required_cabinet(self._prod(x["sku"]))
@@ -480,6 +552,14 @@ class PlanMixin:
         return out
 
     # ---- 고른 가전 ----
+    def _hidden_new_models(self, project, skus, reuse_ids):
+        from collections import Counter
+
+        reused = set(reuse_ids or ())
+        retained = Counter(x["sku"] for x in project["scene_state"]["placements"] if x["placement_id"] in reused)
+        hidden = Counter(sku for sku in skus if (p := self._prod(sku)) and p.withdrawn)
+        return hidden - retained
+
     def _plan_apps(self, skus: list[str]) -> tuple[dict, list[dict]]:
         """가전장 전용 슬롯과 설치면을 직접 찾는 제품을 나눈다. 같은 모델도 수량을 유지한다."""
         from .plan_eligibility import plan_eligible
@@ -607,7 +687,13 @@ class PlanMixin:
         spec = copy.deepcopy(spec)
         res, q = self._try_spec(room, p0, spec, apps)
         if not res["ok"]:
-            return None, (res.get("issues") or [{}])[0].get("label")
+            issues = res.get("issues") or []
+            measured = [i for i in issues if i.get("sku") and i.get("status") == "blocked"]
+            if measured and rejected is not None:
+                rejected.append({"spec": spec, "layout": spec["layout"], "layout_ko": LAYOUT_KO[spec["layout"]],
+                                 "assessment": {"installation": {"status": "blocked", "checks": measured}},
+                                 "can_preview": False, "can_apply": False, "blocking": [i["label"] for i in issues]})
+            return None, issues[0]["label"] if issues else None
         if res["blocking"]:
             if rejected is not None:
                 rejected.append({"spec":spec,"layout":spec["layout"],"layout_ko":LAYOUT_KO[spec["layout"]],
@@ -1108,6 +1194,8 @@ class PlanMixin:
         clear = list(dict.fromkeys(clear or []))
         if not furniture_review:
             self._area_check_clear(room, clear)
+        if hidden := self._hidden_new_models(p0, skus, reuse_ids):
+            raise Invalid(f"새로 고를 수 없는 모델이에요: {', '.join(hidden)}")
         apps, not_placed = self._plan_apps(skus)
         if scope == "space":
             from .plan_eligibility import plan_eligible

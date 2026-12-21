@@ -1,4 +1,4 @@
-import { CATEGORY, cloneNeeds, cloneValue, catalogCategories, categoryLabel, productCard, productColor, productPhoto, catalogView, needsSummary } from "./catalogconversation.js";
+import { CATEGORY, cloneNeeds, cloneValue, catalogCategories, categoryLabel, productCard, productColor, productImageHtml, catalogView, needsSummary } from "./catalogconversation.js";
 // 하우니와 설계하기: 왼쪽 설계 패널과 하우니 채팅이 같이 고치는 설계 초안 하나 (planflow.js의 흐름 상태 fs에 붙인다).
 // 공간 → 가전(기존·새로) → 원하는 구성(공사 범위·수납/동선·색) → 미리보기. 배치·판정·가격 계산은 서버와 기존 코드가 한다.
 // 채팅 답이 늦게 오면, 그 사이 왼쪽에서 바꾼 항목은 덮지 않는다 (touch로 고친 시점을 적어 둔다).
@@ -329,7 +329,6 @@ export function designPanelHtml(fs, h) {
 function detailHtml(fs, h, sku) {
   const p = h.info?.(sku) || h.product?.(sku) || { sku, name: sku };
   const rec = (fs.recommendations || []).find((r) => r.sku === sku);
-  const thumb = productPhoto(p,h);
   const install = { built_in: "빌트인", built_in_look: "빌트인 핏", freestanding: "일반 설치" }[p.install_type] || "확인 필요";
   const reason = (rec?.reasons || []).map((r) => (typeof r === "string" ? r : r.label || r.reason || "")).filter(Boolean).join(" · ");
   const status = rec?.installation_status || rec?.status;
@@ -338,7 +337,7 @@ function detailHtml(fs, h, sku) {
   const n = fs.skus.filter((s) => s === sku).length;
   const existing = recommendedExisting(fs, h, sku);
   return `<section class="hd-detail" aria-label="가전 상세" style="scroll-margin-top:80px"><header><b>가전 상세</b><button type="button" class="ghost small" data-hd-detail-close>닫기</button></header>
-    <div class="hd-detail-img"><span>이미지 준비 중</span>${thumb ? `<img src="${esc(thumb)}" alt="${esc(p.name)} ${esc(color)}" loading="lazy" decoding="async" data-hd-product-image>` : ""}</div>
+    <div class="hd-detail-img">${productImageHtml(p,h)}</div>
     <h3>${esc(p.name)}</h3><p class="hint-sm">${esc(sku)}${color ? ` · ${esc(color)}` : ""}</p>
     <dl><div><dt>치수</dt><dd>${productSize(p)}</dd></div>
       <div><dt>설치 방식</dt><dd>${install}</dd></div>

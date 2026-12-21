@@ -171,9 +171,11 @@ def _installation_checks(p):
     return checks
 
 
-def _rank_category(products, cat, needs, people, available, side, installation_doc, eligibility, preferred_skus):
+def _rank_category(products, cat, needs, people, available, side, installation_doc, eligibility, preferred_skus,
+                   premium_when_unbudgeted=False, compact=False):
     budget, cap = needs.get("budget_krw"), (needs.get("caps") or {}).get(cat)
     unit_cap, qty = (needs.get("unit_caps") or {}).get(cat), _quantity(needs, cat)
+    premium = premium_when_unbudgeted and not (budget or cap or unit_cap or needs.get("sort") or needs.get("query"))
     each = budget and needs.get("budget_scope") != "total"
     pool = [p for p in products if p.category == cat and not p.demo_only]
     stats = {"total": len(pool), "modeled": 0, "fit": 0, "budget": 0, "min_price": None, "dimensions": 0, "specs": 0, "unknown_price": 0}
@@ -186,7 +188,7 @@ def _rank_category(products, cat, needs, people, available, side, installation_d
         if eligibility and not modeled:
             continue
         stats["modeled"] += 1
-        fit = _fits(p, available, side) if available is not None else None
+        fit = _fits(p, available, side) if available is not None or math.isfinite(side) else None
         if fit is False:
             continue
         limits = [*(needs.get("dimensions") or {}).get("*", []), *(needs.get("dimensions") or {}).get(cat, [])]
@@ -238,11 +240,17 @@ def _rank_category(products, cat, needs, people, available, side, installation_d
             reasons.insert(0, modeled)
         if p.sku in preferred_skus:
             reasons.insert(0, "이 집에 이미 배치한 모델")
-        if preferred_skus and not sort:
+        if preferred_skus and not sort and not premium:
             key = [p.sku not in preferred_skus, *key]
-        if installation_doc and not sort:
+        if installation_doc and not sort and not premium:
             key = [not evidence, *key]
-        price_key = price if price is not None else math.inf
+        if premium:
+            footprint = p.product_dims_mm.w * p.product_dims_mm.d if body_fit is not None else math.inf
+            key = [body_fit is not True, *key, not bool(evidence) if installation_doc else False,
+                   footprint // 100_000 if compact and math.isfinite(footprint) else 0]
+            if price is not None:
+                reasons.insert(0, "예산 미정 · 공간과 사양이 비슷한 모델 중 높은 가격대 우선")
+        price_key = (-price if premium else price) if price is not None else math.inf
         volume = math.prod(getattr(p.product_dims_mm, axis) for axis in "whd") if body_fit is not None else None
         order = ([price_key] if sort == "price_asc" else [-(price or 0)] if sort == "price_desc" else
                  [volume if volume is not None else math.inf] if sort == "size_asc" else
@@ -307,7 +315,8 @@ def _combo(lists, budget):
     return states[min(states)][1] if states else None
 
 
-def rank_appliances(products, context, walls, needs=None, *, installation_doc=None, eligibility=None, preferred_skus=()) -> dict:
+def rank_appliances(products, context, walls, needs=None, *, installation_doc=None, eligibility=None, preferred_skus=(),
+                    premium_when_unbudgeted=False) -> dict:
     """전체 카탈로그 조회·추천. 설치 적합 판정이나 저장·선택을 하지 않는다."""
     products, needs = list(products), dict(needs or {})
     metadata = category_metadata(products)
@@ -327,11 +336,17 @@ def rank_appliances(products, context, walls, needs=None, *, installation_doc=No
     widths = [b - a for w in walls for a, b in w.get("ranges_mm", [])]
     available = max(widths, default=None)
     kitchen = context.get("kitchen") or {}
-    side = min(kitchen.get("width_mm") or math.inf, kitchen.get("depth_mm") or math.inf) if walls else math.inf
+    # The shorter bounding-box side is not the operating depth at each wall.
+    # Guided recommendations use real wall spans; the planner checks depth per pose.
+    side = min(kitchen.get("width_mm") or math.inf, kitchen.get("depth_mm") or math.inf) if walls and not premium_when_unbudgeted else math.inf
+    house = context.get("house") or {}
+    compact = bool((kitchen.get("area_m2") or math.inf) < 12
+                   or house.get("confirmed") and (house.get("area_m2") or math.inf) < 60)
     people = (context.get("household") or {}).get("minimum_people")
     preferred_skus = set(preferred_skus)
     ranked = {c: _rank_category(products, c, needs if c in wanted or not wanted else {}, people, available, side,
-                                installation_doc, eligibility, preferred_skus) for c in cats}
+                                installation_doc, eligibility, preferred_skus,
+                                premium_when_unbudgeted and c in wanted, compact) for c in cats}
     if exact_query:
         for rows, _ in ranked.values():
             rows.sort(key=lambda row: row["sku"] not in exact_query)  # 정확 SKU만 우선, 나머지 사용자 정렬은 유지
