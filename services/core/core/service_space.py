@@ -11,6 +11,7 @@
 from __future__ import annotations
 
 import copy
+import math
 
 from recommender import style_ref
 from recommender.cabinet import KINDS
@@ -30,6 +31,12 @@ BAY_SLOTS = {"fridge": ("refrigerator", "kimchi"), "dishwasher": ("dishwasher",)
 MAX_OPTIONS = 4
 ZONE_TOL_M = 0.3  # 벽 가운데가 영역 테두리에서 이만큼 안이면 그 영역의 벽 (벽 두께 반 + 그린 오차)
 
+
+
+def _face(x: dict) -> list[float]:
+    """커서가 누를 자리: 장 앞면 가운데 (3 cm 안쪽). 몸 가운데는 위에서 보면 상판·옆 장에 가린다. 앞 = (cos yaw, sin yaw)"""
+    a, d = x.get("yaw_rad") or 0.0, x["size_m"][2] / 2 - 0.03
+    return [round(x["center_xz"][0] + math.cos(a) * d, 4), round(x["center_xz"][1] + math.sin(a) * d, 4)]
 
 class SpaceMixin:
     # ---- 하우니 한 마디 → 공간 꾸미기 카드 ----
@@ -169,7 +176,8 @@ class SpaceMixin:
                      if fin else [])]  # 가전 칸은 카드 아래 칸 목록이 보여 준다 (고를 때마다 바뀐다)
         return {"ok": True, "cleared": cleared, "style": self._style_card(plan["style"], True), "plan_id": plan["plan_id"],
                 "layout_ko": k["layout_ko"], "walls": k["walls"], "summary": summary, "bays": bays,
-                "modules": [{"id": x["placement_id"], "label": self._thing_label(x), "xz": list(x["center_xz"]),
+                "modules": [{"id": x["placement_id"], "label": self._thing_label(x), "xz": _face(x),
+                             "front": [round(math.cos(x.get("yaw_rad") or 0.0), 4), round(math.sin(x.get("yaw_rad") or 0.0), 4)],
                              "y": round(x["size_m"][1] / 2 + (x.get("base_m") or 0), 3)}
                             for x in sorted(mods, key=lambda x: ((x.get("base_m") or 0) > 0.5, x["placement_id"]))],
                 "notes": [k["bent"]] if k.get("bent") else [],  # 설계안이 뺀 팬트리 같은 건 여기서 안 물은 것이라 카드에 안 띄운다

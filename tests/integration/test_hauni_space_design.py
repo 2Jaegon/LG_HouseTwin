@@ -86,6 +86,14 @@ def test_space_design_clears_the_kitchen_wall_and_fills_it_on_that_wall(svc, hou
     assert {x["sku"] for x in apps} >= {"G646GBB341"}  # '추천대로': 가전 칸에 추천 가전까지
     assert out["bays"] and all(b["sku"] for b in out["bays"])
     assert out["style"]["id"] == "modern" and out["summary"]
+    # 커서가 누를 자리는 장 앞면 가운데 (장 몸 가운데를 가리키면 위에서 본 시점에선 상판·옆 장에 가려졌다)
+    by_id = {x["placement_id"]: x for x in ss["placements"]}
+    for m in out["modules"]:
+        x = by_id[m["id"]]
+        f = (math.cos(x["yaw_rad"]), math.sin(x["yaw_rad"]))
+        ahead = (m["xz"][0] - x["center_xz"][0]) * f[0] + (m["xz"][1] - x["center_xz"][1]) * f[1]
+        assert abs(ahead - (x["size_m"][2] / 2 - 0.03)) < 1e-3, (m, x["size_m"])
+        assert abs(m["front"][0] - f[0]) < 1e-3 and abs(m["front"][1] - f[1]) < 1e-3  # 시점을 장 앞쪽에서 잡게
 
 
 def test_space_design_without_fill_leaves_appliance_bays_empty_with_choices(svc, house):

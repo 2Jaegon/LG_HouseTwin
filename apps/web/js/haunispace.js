@@ -135,13 +135,26 @@ export function spaceFlow(deps) {
     } finally { busy = false; render(); }
   }
 
+  // 시점에 담을 자리: 놓을 장 + 그 근처에서 치울 것 (영역이 없으면 집 반대편 주방 가전까지 치우는데, 그것까지 담으면 너무 멀어진다)
+  const framePts = (res) => {
+    const mods = (res.modules || []).map((m) => m.xz);
+    const near = (p) => !mods.length || mods.some((q) => Math.hypot(p[0] - q[0], p[1] - q[1]) < 2.5);
+    return [...mods, ...(res.cleared || []).map((c) => c.xz).filter(near)];
+  };
+
+  // 보는 쪽: 장 앞면들이 보는 방향의 평균 (ㄱ자면 모서리 맞은편). 줄 옆에서 보면 앞 장이 뒤 장을 가려 커서가 엉뚱한 장을 누른다
+  const frameDir = (res) => {
+    const s = (res.modules || []).reduce((a, m) => [a[0] + (m.front?.[0] || 0), a[1] + (m.front?.[1] || 0)], [0, 0]), n = Math.hypot(...s);
+    return n > 1e-6 ? [s[0] / n, s[1] / n] : null;
+  };
+
   // 서버는 이미 저장했다. 다시 읽기를 멈추고 단계 장면을 차례로 그린 뒤 저장된 장면으로 맞춘다 (건너뛰면 마지막 장면만)
   async function play(st, ss0, res) {
     const stages = stagesOf(ss0, res);
     deps.hold(true);
     try {
       await cursorRun(deps, (cursor) => runSteps([
-        { say: "꾸밀 자리 보기", act: () => deps.frame(st.intent.wall_id, [...(res.cleared || []), ...(res.modules || [])].map((x) => x.xz)) },
+        { say: "꾸밀 자리 보기", act: () => deps.frame(st.intent.wall_id, framePts(res), frameDir(res)) },
         ...stages.map((s, i) => ({ say: s.say, at: s.at ? () => deps.screenOf(s.at.xz, s.at.y) : null,
           act: () => (cursor.skipped && i < stages.length - 1 ? null : deps.show(s.ss)), after: s.kind === "finish" ? 300 : 160 })),
       ], { cursor, alive: deps.alive }));

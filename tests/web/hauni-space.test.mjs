@@ -16,7 +16,7 @@ const out = {
     { kind: 'placement', id: 'pl_2', label: '냉장고 칸', xz: [2, 3], y: 1.1, inside: false },
     { kind: 'placement', id: 'pl_3', label: '냉장고', xz: [2, 3], y: 0.9, inside: true },
     { kind: 'object', id: 'o2', label: '소파', xz: [3, 2.9], y: 0.4, inside: false }],
-  modules: [{ id: 'pl_5', label: '하부장', xz: [1, 3.3], y: 0.45 }, { id: 'pl_6', label: '냉장고 칸', xz: [2, 3.3], y: 1.1 }],
+  modules: [{ id: 'pl_5', label: '하부장', xz: [1, 3.3], y: 0.45, front: [0, 1] }, { id: 'pl_6', label: '냉장고 칸', xz: [2, 3.3], y: 1.1, front: [0, 1] }],
 };
 
 test('단계: 치운 것 하나씩(장 안 가전은 장과 같이) → 장 하나씩(장 안 가전 같이) → 마지막에 마감·식탁까지 서버 장면 그대로', () => {
@@ -94,7 +94,7 @@ const deps = (calls, res, over = {}) => ({
   state: () => ss0,
   design: async (body) => { calls.push(['design', body]); return res; },
   hold: (on) => calls.push(['hold', on]),
-  frame: async (w, pts) => calls.push(['frame', w, pts]),
+  frame: async (w, pts, dir) => calls.push(['frame', w, pts, dir]),
   screenOf: async (xz) => { calls.push(['screenOf', xz]); return [5, 5]; },
   show: (ss) => calls.push(['show', ss.placements.length]),
   remember: () => calls.push(['remember']),
@@ -129,6 +129,8 @@ test('스타일을 고르면 그 스타일로 꾸미고, 치우기·장 놓기�
   const fr = calls.find((c) => c[0] === 'frame');
   assert.equal(fr[1], 'w3');
   assert.ok(fr[2].length >= out.modules.length && fr[2].every((p) => p.length === 2));
+  // 장 앞면들이 보는 쪽에서 본다 (줄 옆에서 보면 앞 장이 뒤 장을 가렸다)
+  assert.ok(Math.abs(Math.hypot(...fr[3]) - 1) < 1e-9 && fr[3][1] > 0.99, String(fr[3]));
   assert.match(card.innerHTML, /<dt>배치<\/dt>/);
   assert.match(card.innerHTML, /빈 칸/);
   // 칸에서 가전을 고르면 그 칸에 넣고 판정을 그 줄에 보인다

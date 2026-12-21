@@ -1814,6 +1814,7 @@ export async function customer(pid) {
   window.__lgbCam = (c) => viewer.setCamera(c);
   window.__lgbRoomDoors = () => viewer.roomDoors();
   window.__lgbMulti = () => [...multi]; // 점검용: 같이 골라진 것 (세트·여러 개)
+  window.__lgbHitAt = (x, y) => viewer.hitAt?.(x, y); // 점검용: 화면 한 점에 보이는 것 (하우니 커서가 누른 자리)
   window.__lgbSelect = (id) => { if (!project) return; selPl = id; selObj = null; draw(); renderInspector(); };
   window.__lgbSelectObj = (id) => { if (!project) return; selPl = null; selObj = id === undefined ? room.objects.find((o) => o.plan_builtin)?.object_id ?? null : id; draw(); renderInspector(); return selObj; };
   const endRun = () => { const hd = studio.classList.contains("hd-on") && !studio.classList.contains('hd-photo-only'); runEd = null; cabSession = null; studio.classList.remove("cab-talk"); realState = null; studio.classList.remove("run-on", "hd-on", "hd-chat", "hd-photo-only"); document.getElementById("hdToggle")?.remove();
@@ -6283,9 +6284,9 @@ export async function customer(pid) {
     state: () => project.scene_state,
     design: (body) => post(`/api/projects/${pid}/space-design`, body),
     hold: (on) => { spaceHold = on; },
-    frame: async (wid, pts) => { // 치울 것과 놓을 장이 다 보이게 한 번만 옮긴다 (단계마다 돌리면 어지럽다)
+    frame: async (wid, pts, dir) => { // 치울 것과 놓을 장이 다 보이게, 장 앞쪽에서 한 번만 옮긴다 (단계마다 돌리면 어지럽다)
       const w = room?.walls.find((q) => q.wall_id === wid);
-      if (pts?.length && viewer.lookAtAll) { viewer.lookAtAll(pts); await settle(); } else if (w) await lookSettled([(w.start[0] + w.end[0]) / 2, (w.start[1] + w.end[1]) / 2]);
+      if (pts?.length && viewer.lookAtAll) { viewer.lookAtAll(pts, dir); await settle(); } else if (w) await lookSettled([(w.start[0] + w.end[0]) / 2, (w.start[1] + w.end[1]) / 2]);
     },
     screenOf: (xz, y) => screenOf(xz, y, false), // 단계마다 시점을 돌리지 않는다 (벽을 한 번 보여 준 그대로)
     show: (ss) => { selPl = null; selObj = null; multi = new Set(); project.scene_state = ss; draw(); },
@@ -6682,7 +6683,9 @@ export async function customer(pid) {
     const aim = Object.fromEntries(marks.filter((h) => aimAt[h]).slice(0, 8).map((h) => [h, aimAt[h]]));
     const cabNow = !image && cabSession && (!runEd || runEd.wallId?.() === cabSession.wall_id) ? cabSession : null;
     const cabTalk = cabNow || (marks.length && /(맞춤\s*(장|가구)|수납장|붙박이장|(냉장고|오븐|가전|키\s*큰|팬트리|신발|스타일러|세탁기|워시타워|TV|티비)\s*장)/i.test(prompt));
-    if(!image&&!runEd?.hauni?.()&&!cabTalk&&/(꾸며|꾸미|설계|리모델링|냉장고장|TV장|티비장)/i.test(prompt))await openHauniDesign();
+    // 포인터로 고른 벽에 '주방 꾸며 줘'는 하우니가 대화 카드로 꾸민다(haunispace.js): 설계 창을 먼저 열면 '꾸밀 영역을 눌러 주세요'가 같이 떴다
+    const spaceTalk = !image && marks.some((h) => aimAt[h]) && /(주방|부엌|키친)/.test(prompt);
+    if(!image&&!runEd?.hauni?.()&&!cabTalk&&!spaceTalk&&/(꾸며|꾸미|설계|리모델링|냉장고장|TV장|티비장)/i.test(prompt))await openHauniDesign();
     // 하우니와 설계하기 중이면 지금 초안을 같이 보낸다. 답이 늦게 오면 그 사이 왼쪽에서 바꾼 것은 덮지 않는다 (sentRev)
     const ed = runEd?.hauni?.() ? runEd : null, sentRev = ed ? ed.draftRev() : 0,sentRegion=ed?.regionToken?.();
     const draft = ed?.designSummary?.(), areaPhoto = !!(image && draft?.area_first);

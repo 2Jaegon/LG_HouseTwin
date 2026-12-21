@@ -922,7 +922,7 @@ export function makeViewer(el, handlers = {}) {
       if (camGlide) {
         const k = Math.min(1, dt * 4);
         ctl.target.lerp(camGlide.target, k); cam.position.lerp(camGlide.pos, k);
-        if (ctl.target.distanceTo(camGlide.target) < 0.01) camGlide = null;
+        if (ctl.target.distanceTo(camGlide.target) < 0.01 && cam.position.distanceTo(camGlide.pos) < 0.01) camGlide = null; // 물러나기만 할 때도 다 간 뒤 멈춘다
       }
       camVel = ease(camVel, wantVelocity(camKeys), dt);
       if (isMoving(camVel)) { api.panCamera(camVel[0] * dt, camVel[1] * dt); api.orbitCamera(camVel[2] * dt); }
@@ -2943,23 +2943,31 @@ export function makeViewer(el, handlers = {}) {
       }
       return null;
     },
-    /** 3D 점의 화면 좌표. strict면 카메라 뒤나 화면 가장자리 밖은 null (하우니 커서가 엉뚱한 곳을 가리키지 않게) */
+    /** 3D 점의 화면 좌표. strict면 카메라 뒤·화면 가장자리 밖·벽에 가린 곳은 null (하우니 커서가 안 보이는 곳을 누르지 않게) */
     toScreen([x, z], y = 0, strict = false) {
       cam.updateMatrixWorld(); // 방금 옮긴 시점도 그리기 전에 바로 반영
-      const v = new THREE.Vector3(x, y, z).project(cam), r = dom.getBoundingClientRect();
+      const p = new THREE.Vector3(x, y, z), v = p.clone().project(cam), r = dom.getBoundingClientRect();
       if (strict && (v.z > 1 || Math.abs(v.x) > 0.94 || Math.abs(v.y) > 0.94)) return null;
+      if (strict && model) { const d = p.clone().sub(cam.position), len = d.length(); if (len > 1e-6 && wallBlocks(model, new THREE.Ray(cam.position.clone(), d.divideScalar(len)), len, wallSeen())) return null; }
       return [r.left + ((v.x + 1) / 2) * r.width, r.top + ((1 - v.y) / 2) * r.height];
     },
-    /** 여러 점이 다 보이게: 지금 보는 방향 그대로 가운데를 보고, 다 들어올 만큼 물러나거나 다가간다 (하우니가 꾸미는 자리 전체) */
-    lookAtAll(xzs) {
+    /** 여러 점이 다 보이게: 가운데를 보고, 다 들어올 만큼 물러나거나 다가간다 (하우니가 꾸미는 자리 전체).
+     *  dir [x, z]: 그 쪽에서 본다 (장 앞면들이 보는 방향). 높이 각은 지금 것을 35~55°로 */
+    lookAtAll(xzs, dir = null) {
       const ps = (xzs || []).filter((p) => Number.isFinite(p?.[0]) && Number.isFinite(p?.[1]));
       if (walk || !ps.length) return;
       const cx = ps.reduce((s, p) => s + p[0], 0) / ps.length, cz = ps.reduce((s, p) => s + p[1], 0) / ps.length;
       const r = Math.max(1.3, ...ps.map((p) => Math.hypot(p[0] - cx, p[1] - cz))); // 1.3: 장 높이(2.3 m)도 들어오게
       const need = (r * 1.2) / (Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) * Math.min(1, cam.aspect));
       const target = new THREE.Vector3(cx, 0.9, cz), off = cam.position.clone().sub(ctl.target);
+      if (dir && Number.isFinite(dir[0]) && Number.isFinite(dir[1]) && Math.hypot(dir[0], dir[1]) > 1e-6) {
+        const el = THREE.MathUtils.clamp(Math.asin(off.y / Math.max(0.01, off.length())), THREE.MathUtils.degToRad(35), THREE.MathUtils.degToRad(55)), h = Math.hypot(dir[0], dir[1]); // 앞 벽 너머로 장 아랫단까지 보이게
+        off.set((dir[0] / h) * Math.cos(el), Math.sin(el), (dir[1] / h) * Math.cos(el));
+      }
       camGlide = { target, pos: target.clone().add(off.multiplyScalar(need / Math.max(0.01, off.length()))) };
     },
+    /** 화면 (x, y)에 보이는 가구·놓은 제품 (벽 너머는 null). 하우니 커서가 누른 자리 점검용 */
+    hitAt: (x, y) => hoverHit({ clientX: x, clientY: y }),
     /** lookAt으로 시점을 옮기는 중인지 (다 옮긴 뒤에 화면 좌표를 재야 맞는다) */
     gliding: () => !!camGlide,
     /** 여러 개 고른 가구·그룹 윤곽. boxes = [{xz, yaw, w, h, d, y0, group}] */
