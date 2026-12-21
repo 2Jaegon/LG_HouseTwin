@@ -1029,7 +1029,7 @@ class MainChatIn(BaseModel):
 
     drafts: list[MainChatDraftIn] = Field(default_factory=list, max_length=40)
     previous_turn: Optional[str] = Field(None, min_length=1, max_length=64)
-    current_combo_count: int = Field(0, ge=0, le=3)
+    focus_hash: Optional[str] = Field(None, pattern=r"^[0-9a-f]{4,8}$")
 
 
 class AssistIn(BaseModel):
@@ -1054,8 +1054,7 @@ class AssistIn(BaseModel):
 def assist(pid: str, body: AssistIn, s: Service = S):
     if (body.main_chat is not None and body.design is None and not body.image
             and body.photo_confirmation is None and body.categories is None and body.clear_scene_version is None):
-        return s.main_chat_turn(pid, body.prompt, body.main_chat.model_dump(),
-                                aim_at=body.aim_at, cab=body.cab.model_dump() if body.cab else None)
+        return s.main_chat_turn(pid, body.prompt, body.main_chat.model_dump())
     if (body.design_text is not None and body.design is not None and body.design.area_first
             and body.image is None and body.photo_confirmation is None and design_text_enabled()):
         return s.design_text_turn(pid, body.prompt, body.design.model_dump(), body.design_text.model_dump())

@@ -603,7 +603,7 @@ export function builtWallLook(finishes, p) {
 export { finishMaterial };
 
 /** 바닥 마루, 벽 걸레받이, 창 유리·창틀, 문 나무·문틀. 반환: 컷어웨이(앞쪽 벽 흐리게)에 넣을 메시들
- *  finishes = { wall?: 마감재, floor?: 마감재, rooms?: {room_id: {finish, tone}}, sides?: {wall_id: {left, right}}, floors?: {id: {finish, tone, polygon}} }
+ *  finishes = { wall?: 마감재, wallColors?: {wall_id: 색}, floor?: 마감재, rooms?: {room_id: {finish, tone}}, sides?: {wall_id: {left, right}}, floors?: {id: {finish, tone, polygon}} }
  *  (마감재 = data/finishes의 항목. rooms·sides는 방·영역마다 칠한 벽지: GET /rooms, floors는 방·영역마다 깐 바닥재)
  *  문·창 모델은 늦게 온다: 오면 later(메시들)로 알려 준다 (컷어웨이에 넣게) */
 export function dressRoom(model, finishes = {}, isCurrent = () => true, later = () => {}) {
@@ -633,8 +633,13 @@ export function dressRoom(model, finishes = {}, isCurrent = () => true, later = 
     } else if (kind === "wall") {
       const old = o.material, keep = { transparent: old.transparent, opacity: old.opacity, depthWrite: old.depthWrite };
       // 방마다 벽지: 벽 면을 방 경계에서 잘라 구간마다 그 방 벽지를 바른다 (앞면 +z = 벽 start→end의 왼쪽)
+      const tone = finishes.wallColors?.[o.name];
+      if (tone) old.color.set(tone);
       const whole = finishes.wall ? { finish: finishes.wall, tone: old.color } : null;
-      const look = (rid) => (rid && finishes.rooms?.[rid]) || whole;
+      const look = (rid) => {
+        const finish = (rid && finishes.rooms?.[rid]) || whole;
+        return finish && tone ? { ...finish, tone } : finish;
+      };
       const key = (f) => (f ? `${f.finish.id}|${new THREE.Color(f.tone).getHexString()}` : "");
       const side = finishes.rooms ? finishes.sides?.[o.name] : null;
       const at = (segs, t) => (Array.isArray(segs) ? segs : []).find(([a, b]) => t >= a - 1e-6 && t <= b + 1e-6)?.[2];

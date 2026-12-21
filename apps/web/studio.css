@@ -769,6 +769,7 @@ button.ghost:hover, .btn.ghost:hover { background: var(--warm-grey); border-colo
 
 /* 하우니 사진 첨부 */
 .bot-photo { display: grid; place-items: center; width: 40px; flex: none; border-radius: 10px; color: var(--ink-2, #555); cursor: pointer; }
+.studio:not(.hd-on) :is(.bot-photo-attach, #botPhotoPrev) { display: none; }
 .bot-photo:hover, .bot-photo:focus-within { background: var(--drafting); color: var(--ink); }
 .bot-photo svg { width: 22px; height: 22px; }
 .bot-photo .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

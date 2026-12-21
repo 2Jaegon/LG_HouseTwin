@@ -64,7 +64,8 @@ test('a main typed design request goes to the model before any legacy automatic 
   const requests = [], replies = [], wait = { innerHTML: '' };
   const ask = editorFunction('ask', {
     botForm: { dataset: {} }, bot: { classList: { add() {}, remove() {} } }, botLog: {},
-    aimAt: {}, runEd: null, cabSession: null, mainApplying: false, mainPreviousTurn: 'previous', mainTurnNumber: 1,
+    aimAt: {}, runEd: null, cabSession: { wall_id: 'w1' }, mainFocus: { hash: '1ac0b' },
+    mainApplying: false, mainPreviousTurn: 'previous', mainTurnNumber: 1,
     say: () => wait, esc: String, DOTS: '…', project: { version: 5 }, studio: { isConnected: true }, photoEpoch: 0,
     readMainContext: () => ({ drafts: [{ zone_id: 'kitchen', appliances_confirmed: true }] }),
     kit: { active: () => false }, lastCombos: null, pid: 'copy', waitingPhoto: null,
@@ -74,8 +75,66 @@ test('a main typed design request goes to the model before any legacy automatic 
   });
   await ask('주방을 리모델링 설계하고 싶어요', null, {}, null, null, true);
   assert.equal(requests[0].main_chat.previous_turn, 'previous');
+  assert.equal(requests[0].main_chat.focus_hash, '1ac0b');
+  assert.equal(requests[0].main_chat.current_combo_count, undefined);
+  assert.equal(requests[0].cab, undefined);
   assert.equal(requests[0].main_chat.drafts[0].appliances_confirmed, true);
   assert.equal(replies[0].stage, 'construction');
+});
+
+test('the main arrow selects one individual placement without inserting a house hash into the text', () => {
+  const env = {
+    aimPick: null, mainApplying: false, botPhoto: null, runEd: null,
+    aimBtn: { setAttribute() {} }, studio: { classList: { add() {} } }, viewer: { setAimWalls() {} },
+    document: { addEventListener() {} }, aimEsc() {}, setHint() {}, syncZones() {}, stopAim() {},
+    aimSet: () => assert.fail('the main pointer must not select a group'),
+    aimTarget: hit => [hit.type, hit.id], hashOf: (kind, id) => `${kind}-${id}`,
+    aimLabel: () => '놓은 의자', setMainFocus: focus => { env.focus = focus; },
+  };
+  const start = remodel.indexOf('\n  aimBtn.onclick =');
+  const end = remodel.indexOf('\n  };', start);
+  vm.runInNewContext(remodel.slice(start, end + 5), env);
+  env.aimBtn.onclick();
+  env.aimPick({ type: 'placement', id: 'chair-in-group' });
+  assert.equal(env.focus.hash, 'placement-chair-in-group');
+  assert.equal(env.focus.label, '놓은 의자');
+});
+
+test('reference photos from file, paste or drop are accepted only in the design editor', async () => {
+  const shown = [], messages = [];
+  const file = { name: 'reference.jpg' };
+  const env = {
+    runEd: null, photoLoad: 0, photoEpoch: 0, toast: m => messages.push(m),
+    shrinkPhoto: async () => 'data:image/jpeg;base64,fixture', setPhoto: (url, original) => shown.push([url, original]),
+    botIn: { focus() {} },
+  };
+  const take = editorFunction('takePhoto', env);
+  await take(file);
+  assert.match(messages[0], /하우니와 설계하기/);
+  assert.deepEqual(shown, []);
+  env.runEd = { hauni: () => true };
+  await take(file);
+  assert.deepEqual(shown, [['data:image/jpeg;base64,fixture', file]]);
+});
+
+test('main product search presents verified capacity and opens detail without a placement action', async () => {
+  const button = { dataset: { mainProduct: 'R600' } }, opened = [];
+  const wait = { innerHTML: '', querySelectorAll: selector => selector === '[data-main-product]' ? [button] : [] };
+  const ask = editorFunction('ask', {
+    botForm: { dataset: {} }, bot: { classList: { add() {}, remove() {} } }, botLog: {},
+    aimAt: {}, runEd: null, mainFocus: null, mainApplying: false, mainPreviousTurn: null, mainTurnNumber: 0,
+    say: () => wait, esc: String, DOTS: '…', project: { version: 5 }, studio: { isConnected: true }, photoEpoch: 0,
+    readMainContext: () => ({ drafts: [] }), kit: { active: () => false }, pid: 'copy', waitingPhoto: null,
+    post: async () => ({ type: 'products', message: '카탈로그에서 찾았어요.', items: [
+      { product: { sku: 'R600', name: '냉장고', options: { capacity_l: 601 } } },
+    ] }),
+    OPT_SHORT: editorFunction('OPT_SHORT', {}), openDetail: sku => opened.push(sku),
+  });
+  await ask('600리터대 냉장고 찾기', null, {}, null, null, true);
+  assert.match(wait.innerHTML, /R600 · 601L/);
+  assert.doesNotMatch(wait.innerHTML, /넣어 보기|data-try/);
+  button.onclick();
+  assert.deepEqual(opened, ['R600']);
 });
 
 test('main edit only posts the server receipt after the explicit confirmation button', async () => {
@@ -96,4 +155,13 @@ test('main edit only posts the server receipt after the explicit confirmation bu
   await show(wait, result, { current: () => true });
   await buttons['[data-main-apply]'].onclick();
   assert.deepEqual(calls, [['/api/projects/copy/assist/main/apply', 'verified-receipt'], 'asmUndo', 'refresh']);
+});
+
+test('blocked main edits report the preserved target and the actual reason', async () => {
+  const show = editorFunction('showMainReply', { esc: String });
+  const wait = { innerHTML: '', dataset: {} };
+  await show(wait, { status: 'blocked', message: '치울 수 있는 물건이 없어요.',
+    warnings: [{ label: '거실 소파', reason: '잠겨 있어요.' }] }, {});
+  assert.match(wait.innerHTML, /거실 소파 · 잠겨 있어요/);
+  assert.doesNotMatch(wait.innerHTML, /\[object Object\]|data-main-apply/);
 });

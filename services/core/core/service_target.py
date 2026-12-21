@@ -65,9 +65,6 @@ class TargetMixin:
         match = CLEAR_SCENE.fullmatch(prompt)
         if not match or not (match["all_before"] or match["all_after"]):
             return None
-        return self._clear_scene(pid, confirmed_version)
-
-    def _clear_scene(self, pid, confirmed_version=None, *, checked_version=False):
         room, before = self.get_room(pid), self.get_project(pid)
         state = before["scene_state"]
         structures = self.FLOOR_STRUCTURES | {"decor:partition"}
@@ -101,7 +98,7 @@ class TargetMixin:
         self._tidy_groups(after)
         self._rejudge_all(room, after)
         self._asm_remember(before, after)
-        self._save_project(after, expected_version=version if checked_version else None)
+        self._save_project(after)
         self._rebuild(pid)
         return {"type": "target_edit", "changed": True, "undo": True,
                 "message": f"가구와 가전 {count}개를 치웠어요. 되돌리기로 한 번에 복구할 수 있어요."}

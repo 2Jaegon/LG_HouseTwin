@@ -40,24 +40,19 @@ class AgentMixin:
         cats = categories_requested(prompt)
         if len(cats) != 1:
             return None
-        mode = "replace" if SWAP.search(prompt) else "add" if ADD.search(prompt) else None
-        return self.agent_plan(pid, cats[0], rule_based_products(prompt), mode=mode)
-
-    def agent_plan(self, pid, cat, intent, *, mode=None, sku=None, targets=None):
-        """Build the existing appliance choice card from validated conditions."""
+        cat = cats[0]
         p, room = self.get_project(pid), self.get_room(pid)
         same = [x["placement_id"] for x in p["scene_state"]["placements"]
-                if not x.get("cab") and self._agent_category(x.get("sku")) == cat
-                and (targets is None or x["placement_id"] in targets)]
+                if not x.get("cab") and self._agent_category(x.get("sku")) == cat]
         questions = []
-        if same and mode is None:
+        if same and not ADD.search(prompt) and not SWAP.search(prompt):
             questions.append({
                 "key": "replace", "targets": same,
                 "question": f"있는 {josa(CATEGORY_KO.get(cat, '가전'), '을를')} 바꿀까요, 하나 더 놓을까요?",
                 "choices": [{"id": "replace", "label": "바꾸기", "recommended": True},
                             {"id": "add", "label": "하나 더", "recommended": False}]})
-        replace = same if mode == "replace" else []
-        models = self._agent_models(room, p, intent, cat, sku=sku)
+        replace = same if same and SWAP.search(prompt) else []
+        models = self._agent_models(room, p, prompt, cat)
         if not models:
             return {"type": "message", "message": f"이 집에 들어가는 {josa(CATEGORY_KO.get(cat, '제품'), '을를')} 찾지 못했어요. 가구를 치우거나 다른 조건으로 말해 주세요."}
         questions.append({"key": "sku", "question": "어떤 모델로 할까요?", "choices": models})
@@ -72,14 +67,11 @@ class AgentMixin:
         except Exception:  # 꾸미기 가구·빠진 제품
             return None
 
-    def _agent_models(self, room, p: dict, said, cat: str, *, sku=None) -> list[dict]:
+    def _agent_models(self, room, p: dict, prompt: str, cat: str) -> list[dict]:
         """말한 조건에 맞고 이 집 어딘가에 들어가는 모델 3개. 첫 번째가 추천."""
+        said = rule_based_products(prompt)
         conds = {**said.conditions(), "category": cat}
-        if sku:
-            prod = self.catalog.get(sku)
-            found = [{"product": prod.model_dump(), "family_name": prod.name}]
-        else:
-            found = self.find(Conditions(**conds, sort=said.sort, limit=12), p["project_id"])["items"]
+        found = self.find(Conditions(**conds, sort=said.sort, limit=12), p["project_id"])["items"]
         out = []
         for it in found:
             prod = self.catalog.get(it["product"]["sku"])

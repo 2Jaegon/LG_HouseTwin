@@ -16,6 +16,13 @@ from .service_furniture_review import FIXED_DECOR, SCAN_FURNITURE, _entry_areas
 from .service_home import SCAN_TO_CAT
 
 LABELS = {"move": "이동", "rotate": "회전", "remove": "치우기"}
+WALL_COLORS = {
+    "white": "웜 화이트 톤", "cream": "크림 톤", "beige": "웜 베이지 톤",
+    "gray": "라이트 그레이 톤", "blue": "스카이 블루 톤", "navy": "네이비 톤",
+    "green": "세이지 그린 톤", "mint": "민트 톤", "pink": "블러시 핑크 톤",
+    "yellow": "버터 옐로 톤", "terracotta": "테라코타 톤", "charcoal": "차콜 톤",
+}
+LOOSE_SCAN_APPLIANCES = {"refrigerator", "washer", "washer_dryer", "dryer", "television"}
 
 
 def _key(row):
@@ -38,6 +45,11 @@ def inventory(svc, pid, *, room=None, project=None):
     project = project if project is not None else svc.get_project(pid)
     state = project["scene_state"]
     locked, attached = locked_ids(state), attached_ids(state)
+    router = state.get("router") or {}
+    if router.get("center_xz"):
+        _, support = svc._surface_under(project, tuple(router["center_xz"]))
+        if support:
+            attached.add(support)
     hidden = {"object": set(state.get("hidden_objects") or ()), "wall": set(state.get("hidden_walls") or ()),
               "opening": set(state.get("hidden_openings") or ())}
     hidden["opening"].update(o.opening_id for o in room.openings if o.wall_id in hidden["wall"])
@@ -48,13 +60,13 @@ def inventory(svc, pid, *, room=None, project=None):
     lights = {x["light_id"]: x for x in state.get("ceiling_lights") or ()}
     joined = {ident for group in room.joined_groups for ident in group.object_ids}
     groups = {g["group_id"]: g["ids"] for g in state.get("groups") or ()}
-    group_members = {i for ids in groups.values() for i in ids}
     rows = []
     for raw in svc.elements(pid):
         kind, ident = _key(raw)
         placement, obj = placements.get(ident) if kind == "placement" else None, objects.get(ident) if kind == "object" else None
         visible = ident not in hidden.get(kind, ())
-        editable = furniture = appliance = False
+        editable = removable = furniture = appliance = False
+        wall_surface = kind == "wall"
         center = declared = None
         category = kind
         if placement:
@@ -65,19 +77,23 @@ def inventory(svc, pid, *, room=None, project=None):
             category = prod.category if prod else svc._fs_placement_cat(placement) or sku.removeprefix(PREFIX)
             appliance = prod is not None
             furniture = item.get("group") in {"furniture", "storage"}
+            wall_surface = sku in {"decor:wall", "decor:partition"}
             independent = not any(placement.get(k) for k in DEPENDENT) and not placement.get("installation_surface")
-            stand_alone = prod is None or (prod.install_type == "freestanding" and svc._catalog_surface_kind(prod) is None)
-            editable = bool((furniture or appliance) and stand_alone and independent and placement.get("size_m")
-                            and sku.removeprefix(PREFIX) not in FIXED_DECOR and not placement.get("cab")
-                            and not svc._sel_refuse(project, placement, {ident}))
+            stand_alone = prod is None or (prod.install_type != "built_in" and svc._catalog_surface_kind(prod) is None)
+            removable = bool((furniture or appliance) and stand_alone and independent and placement.get("size_m")
+                             and sku.removeprefix(PREFIX) not in FIXED_DECOR and not placement.get("cab")
+                             and not svc._sel_refuse(project, placement, {ident}))
+            editable = removable and (prod is None or prod.install_type == "freestanding")
         if obj is not None:
             center = obj.position[0], obj.position[2]
             appliance = obj.category in APPLIANCE_OBJECTS | SCAN_TO_CAT.keys()
             category = svc._fs_scan_cat(obj) or SCAN_TO_CAT.get(obj.category, obj.category)
             furniture = obj.category in SCAN_FURNITURE and not appliance
-            editable = (furniture and not obj.plan_builtin and obj.scan_depth_m is None and
-                        not (obj.lidar and (obj.lidar.slot or obj.lidar.counter_height_m)) and
-                        obj.position[1] - obj.bbox_m.h / 2 <= .12 and ident not in joined)
+            loose = (not obj.plan_builtin and obj.scan_depth_m is None and
+                     not (obj.lidar and (obj.lidar.slot or obj.lidar.counter_height_m)) and
+                     obj.position[1] - obj.bbox_m.h / 2 <= .12 and ident not in joined)
+            editable = furniture and loose
+            removable = loose and (furniture or obj.category in LOOSE_SCAN_APPLIANCES)
         if kind == "owned" and (row := owned.get(ident)):
             appliance, category = True, row["category"]
             center = (row.get("place") or {}).get("center_xz")
@@ -87,19 +103,23 @@ def inventory(svc, pid, *, room=None, project=None):
         if kind == "zone":
             declared = ident
             category = next((z["purpose"] for z in zones if z["zone_id"] == ident), kind)
-        protected = ident in attached
-        editable = bool(editable and visible and ident not in locked and not protected)
+        protected = ident in attached or bool(placement and any(placement.get(k) for k in DEPENDENT))
+        available = visible and ident not in locked and not protected
+        editable, removable = bool(editable and available), bool(removable and available)
         zone = _zone(zones, center, declared)
         rows.append({**raw, "ref": f"{kind}:{ident}", "category": category,
                      "zone_id": zone.get("zone_id"), "zone_name": zone.get("name") or zone.get("purpose"),
                      "locked": ident in locked, "visible": visible, "appliance": appliance, "furniture": furniture,
-                     "editable": editable, "bulk_removable": editable and furniture and ident not in group_members})
+                     "editable": editable, "removable": removable, "bulk_removable": removable and (furniture or appliance),
+                     "wall_surface": wall_surface, "connected": protected})
     by_key = {_key(row): row for row in rows}
     for row in rows:
         if row["kind"] == "group":
             members = [by_key.get(("placement", i), {}) for i in groups.get(row["id"], ())]
             row["locked"] = any(m.get("locked") for m in members)
             row["editable"] = bool(members and all(m.get("editable") for m in members))
+            row["removable"] = bool(members and all(m.get("removable") for m in members))
+            row["members"] = [m["ref"] for m in members if m]
     return rows
 
 
@@ -116,11 +136,44 @@ def explicit_targets(prompt, rows):
     return found, miss
 
 
-def bulk_targets(rows, zone_id=None):
-    return [_key(r) for r in rows if r["bulk_removable"] and (zone_id is None or zone_id == r["zone_id"])]
+def _bulk_scope(rows, zone_id, scope):
+    from .service import Invalid
+
+    if scope not in {"furniture", "appliances", "both"}:
+        raise Invalid("가구나 가전 중 치울 범위를 골라 주세요")
+    return [r for r in rows if r["visible"] and r["kind"] in {"object", "placement"} and
+            (zone_id is None or zone_id == r["zone_id"]) and
+            ((scope in {"furniture", "both"} and r["furniture"]) or (scope in {"appliances", "both"} and r["appliance"]))]
 
 
-def _units(svc, room, project, rows, action):
+def bulk_targets(rows, zone_id=None, *, scope="furniture"):
+    scoped = {r["ref"]: r for r in _bulk_scope(rows, zone_id, scope) if r["bulk_removable"]}
+    for group in (r for r in rows if r["kind"] == "group"):
+        members = set(group["members"])
+        if not members <= scoped.keys():
+            for member in members & scoped.keys():
+                del scoped[member]
+    return [_key(r) for r in scoped.values()]
+
+
+def bulk_skipped(rows, zone_id=None, *, scope="furniture"):
+    eligible = set(bulk_targets(rows, zone_id, scope=scope))
+    skipped = []
+    for r in _bulk_scope(rows, zone_id, scope):
+        if _key(r) in eligible:
+            continue
+        reason = "고정 구조물이거나 설치 위치가 정해져 있어요"
+        if r["locked"]:
+            reason = "잠금 상태"
+        elif r["connected"]:
+            reason = "다른 가구·가전이나 설비와 연결돼 있어요"
+        elif r["bulk_removable"]:
+            reason = "같은 세트에 함께 치울 수 없는 대상이 있어요"
+        skipped.append({"ref": r["ref"], "label": r["label"], "reason": reason})
+    return skipped
+
+
+def _units(svc, room, project, rows, action, bulk=False):
     from .service import Invalid
 
     groups = {g["group_id"]: g["ids"] for g in project["scene_state"].get("groups") or []}
@@ -129,7 +182,7 @@ def _units(svc, room, project, rows, action):
         kind, ident = _key(row)
         if row["locked"]:
             raise Invalid(f'{row["label"]}의 잠금을 먼저 확인해 주세요')
-        if not row["editable"]:
+        if not row["removable" if action == "remove" else "editable"]:
             raise Invalid(f'{row["label"]}은(는) 고정 구조물이거나 다른 가구·가전과 연결돼 있어요')
         if kind == "object":
             objects.append(ident)
@@ -139,7 +192,43 @@ def _units(svc, room, project, rows, action):
             ids.extend(groups[ident])
         elif kind == "placement":
             ids.append(ident)
-    return svc._sel_units(room, project, list(dict.fromkeys(ids)), objects)
+    ids = list(dict.fromkeys(ids))
+    if bulk and len(ids) + len(objects) > svc.SEL_MAX:
+        selections = [(i, True) for i in ids] + [(o, False) for o in objects]
+        kept_ids, kept_objects = [], []
+        for first in range(0, len(selections), svc.SEL_MAX):
+            batch = selections[first:first + svc.SEL_MAX]
+            good_ids, good_objects = svc._sel_units(room, project, [i for i, placed in batch if placed],
+                                                    [i for i, placed in batch if not placed])
+            kept_ids.extend(good_ids)
+            kept_objects.extend(good_objects)
+        return kept_ids, kept_objects
+    return svc._sel_units(room, project, ids, objects)
+
+
+def _wall_finish(svc, after, rows, color):
+    from .service import Invalid
+
+    if len(rows) != 1 or not rows[0]["wall_surface"]:
+        raise Invalid("색을 바꿀 벽 하나를 화면에서 골라 주세요")
+    row = rows[0]
+    if row["locked"]:
+        raise Invalid("고른 벽의 잠금을 먼저 확인해 주세요")
+    if color not in WALL_COLORS:
+        raise Invalid("고른 벽을 어떤 색으로 칠할까요?")
+    tone_name = WALL_COLORS[color]
+    paint = svc.get_finish("w_paint_colours")
+    tone = next((t for t in paint.tones if t.name == tone_name), None)
+    if tone is None:
+        tone = next((t for f in svc.finishes if f.kind == "wall" for t in f.tones if t.name == tone_name), None)
+    if tone is None:
+        raise Invalid("그 색은 벽 마감 목록에서 찾을 수 없어요")
+    if row["kind"] == "wall":
+        after["scene_state"].setdefault("wall_colors", {})[row["id"]] = tone.hex
+    else:
+        placement = svc._find_placement(after, row["id"])
+        placement["hex"] = tone.hex
+    return {"label": tone.name, "hex": tone.hex}
 
 
 def _movement(svc, room, before, after, ids, objects, action, right_cm, forward_cm, turn_deg):
@@ -201,14 +290,16 @@ def _movement(svc, room, before, after, ids, objects, action, right_cm, forward_
     return blocked + more, warnings
 
 
-def operate(svc, pid, action, target_ids, *, version=None, commit=False, right_cm=0, forward_cm=0, turn_deg=0):
+def operate(svc, pid, action, target_ids, *, version=None, commit=False, right_cm=0, forward_cm=0, turn_deg=0,
+            wall_color=None, bulk=False):
     from .service import Invalid
 
     room, before = svc.get_room(pid), svc.get_project(pid)
     revision = before["version"]
     if (commit and version is None) or (version is not None and version != revision):
         raise Conflict("그 사이 집이 바뀌었어요. 대상을 다시 확인해 주세요")
-    by_key = {_key(row): row for row in inventory(svc, pid, room=room, project=before) if row["visible"]}
+    current = inventory(svc, pid, room=room, project=before)
+    by_key = {_key(row): row for row in current if row["visible"]}
     keys = list(dict.fromkeys(tuple(k) for k in target_ids))
     if not keys or any(k not in by_key for k in keys):
         raise Invalid("이 집에서 현재 선택할 수 있는 대상을 확인해 주세요")
@@ -218,10 +309,32 @@ def operate(svc, pid, action, target_ids, *, version=None, commit=False, right_c
             "applied": False, "changed": False, "undo": False, "blocked": [], "warnings": []}
     if action == "details":
         return {**head, "message": f"{labels}이에요."}
-    if action not in LABELS:
-        raise Invalid("이 편집기에서 지원하는 작업을 선택해 주세요")
-    ids, objects = _units(svc, room, before, rows, action)
     after = copy.deepcopy(before)
+    if action == "wall_paint":
+        finish = _wall_finish(svc, after, rows, wall_color)
+        head["finish"] = finish
+        if before["scene_state"] == after["scene_state"]:
+            return {**head, "ok": False, "message": f"{labels}에 이미 그 색이 적용되어 있어요."}
+        summary = f'{labels} · {finish["label"]}'
+        if not commit:
+            return {**head, "message": f"{summary}으로 칠할까요?"}
+        svc._asm_remember(before, after, finishes=True)
+        svc._save_project(after, expected_version=revision)
+        svc._rebuild(pid)
+        return {**head, "applied": True, "changed": True, "undo": True, "message": f"{summary}으로 칠했어요."}
+    if action not in LABELS or (bulk and action != "remove"):
+        raise Invalid("이 편집기에서 지원하는 작업을 선택해 주세요")
+    if bulk:
+        eligible = set(bulk_targets(current, scope="both"))
+        refs = {r["ref"] for r in rows}
+        split_group = any(refs & set(r["members"]) and not set(r["members"]) <= refs
+                          for r in current if r["kind"] == "group")
+        if not set(keys) <= eligible or split_group:
+            raise Invalid("치울 가구·가전의 잠금이나 연결 상태를 다시 확인해 주세요")
+        nouns = "가구와 가전" if any(r["furniture"] for r in rows) and any(r["appliance"] for r in rows) else (
+            "가전" if any(r["appliance"] for r in rows) else "가구")
+        labels = f"{nouns} {len(rows)}개"
+    ids, objects = _units(svc, room, before, rows, action, bulk)
     if action == "remove":
         preview = svc._sel_remove(pid, room, before, ids, objects, dry_run=True)
         if preview["affected"]:

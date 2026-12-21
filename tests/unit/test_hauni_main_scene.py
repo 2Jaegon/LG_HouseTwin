@@ -97,3 +97,85 @@ def test_move_and_rotate_use_existing_sweep_and_server_units(scene):
     assert svc.get_project(pid)["scene_state"]["object_poses"]["sofa"]["yaw_rad"] == pytest.approx(math.pi / 4)
     svc.assembly_undo(pid)
     assert svc.get_project(pid)["scene_state"]["object_poses"]["sofa"]["yaw_rad"] == pytest.approx(0)
+
+
+def test_bulk_scope_keeps_locked_and_connected_items_and_respects_zone(scene):
+    from core.hauni_main_scene import bulk_skipped, bulk_targets, inventory, operate
+
+    svc, pid, zone, fridge, table = scene
+    svc.set_locked(pid, "seat")
+    rows = inventory(svc, pid)
+    assert bulk_targets(rows, zone, scope="appliances") == []
+    assert bulk_targets(rows, scope="appliances") == [("placement", fridge)]
+    assert set(bulk_targets(rows, scope="both")) == {
+        ("object", "sofa"), ("placement", table), ("placement", fridge)}
+    assert ("object", "built_in") not in bulk_targets(rows, scope="both")
+    assert any(item["ref"] == "object:seat" and "잠금" in item["reason"]
+               for item in bulk_skipped(rows, scope="both"))
+    before = svc.get_project(pid)
+    applied = operate(svc, pid, "remove", bulk_targets(rows, scope="appliances"), bulk=True,
+                      version=before["version"], commit=True)
+    assert applied["applied"]
+    after = svc.get_project(pid)["scene_state"]
+    assert [x["placement_id"] for x in after["placements"]] == [table]
+    assert not after.get("hidden_objects")
+
+
+def test_named_wall_tone_changes_one_wall_without_editing_room_geometry(scene):
+    from core.hauni_main_scene import WALL_COLORS, inventory, operate
+
+    svc, pid, _, _, _ = scene
+    root = svc.get_project(pid)
+    root["scene_state"]["wall_colors"] = {"w1": "#333333"}
+    svc._save_project(root)
+    before = svc.get_project(pid)
+    target = [("wall", "w0")]
+    assert next(row for row in inventory(svc, pid) if row["ref"] == "wall:w0")["wall_surface"]
+    with pytest.raises(Invalid, match="색"):
+        operate(svc, pid, "wall_paint", target)
+    with pytest.raises(Invalid, match="색"):
+        operate(svc, pid, "wall_paint", target, wall_color="#012345")
+    proposal = operate(svc, pid, "wall_paint", target, wall_color="blue", version=before["version"])
+    assert proposal["finish"]["label"] == WALL_COLORS["blue"]
+    assert proposal["finish"]["hex"] in {tone.hex for f in svc.finishes if f.kind == "wall" for tone in f.tones}
+    assert svc.get_project(pid) == before
+    room_before = svc.get_room(pid)
+    applied = operate(svc, pid, "wall_paint", target, wall_color="blue", version=before["version"], commit=True)
+    scene_after = svc.get_project(pid)["scene_state"]
+    assert applied["changed"] and applied["undo"]
+    assert scene_after["wall_colors"] == {"w0": proposal["finish"]["hex"], "w1": "#333333"}
+    assert scene_after["placements"] == before["scene_state"]["placements"]
+    assert svc.get_room(pid) == room_before
+    svc.assembly_undo(pid)
+    assert svc.get_project(pid)["scene_state"]["wall_colors"] == {"w1": "#333333"}
+
+
+def test_whole_loose_group_can_be_cleared_but_its_locked_partner_prevents_it(scene):
+    from core.hauni_main_scene import bulk_targets, inventory, operate
+
+    svc, pid, zone, _, table = scene
+    chair = svc.place_at(pid, "decor:chair", [4.7, 1.8], snap=False, slot=False)["placement"]["placement_id"]
+    svc.create_group(pid, [table, chair])
+    rows = inventory(svc, pid)
+    assert {("placement", table), ("placement", chair)} <= set(bulk_targets(rows, zone))
+    with pytest.raises(Invalid, match="연결"):
+        operate(svc, pid, "remove", [("placement", table)], bulk=True)
+    svc.set_locked(pid, chair)
+    assert not ({("placement", table), ("placement", chair)} & set(bulk_targets(inventory(svc, pid), zone)))
+
+
+def test_placed_partition_uses_existing_hex_field_for_wall_color(scene):
+    from core.hauni_main_scene import inventory, operate
+
+    svc, pid, _, _, _ = scene
+    partition = svc.place_at(pid, "decor:partition", [6, 2.3], snap=False, slot=False)["placement"]["placement_id"]
+    before = svc.get_project(pid)
+    assert next(row for row in inventory(svc, pid) if row["id"] == partition)["wall_surface"]
+    result = operate(svc, pid, "wall_paint", [("placement", partition)], wall_color="cream",
+                     version=before["version"], commit=True)
+    stored = svc.get_project(pid)["scene_state"]
+    assert next(p for p in stored["placements"] if p["placement_id"] == partition)["hex"] == result["finish"]["hex"]
+    assert "wall_colors" not in stored
+    svc.assembly_undo(pid)
+    restored = svc.get_project(pid)["scene_state"]["placements"]
+    assert restored == before["scene_state"]["placements"]

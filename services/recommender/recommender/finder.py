@@ -83,6 +83,8 @@ class Conditions:
     sort: str = "recommended"         # recommended | size | price
     limit: Optional[int] = None
     screen_inches: Optional[int] = None  # TV의 판매 규격(예: 65형), 본체나 설치 공간의 폭이 아니다
+    capacity_min_exclusive: bool = False
+    capacity_max_exclusive: bool = False
 
 
 def space_fit(p: Product, space: dict, cfg: FitConfig) -> Optional[dict]:
@@ -128,7 +130,11 @@ def _matches(p: Product, c: Conditions) -> bool:
         return False
     if c.capacity_min is not None or c.capacity_max is not None:
         cap = _capacity(p)
-        if cap is None or (c.capacity_min is not None and cap < c.capacity_min) or (c.capacity_max is not None and cap > c.capacity_max):
+        if cap is None:
+            return False
+        if c.capacity_min is not None and (cap < c.capacity_min or c.capacity_min_exclusive and cap == c.capacity_min):
+            return False
+        if c.capacity_max is not None and (cap > c.capacity_max or c.capacity_max_exclusive and cap == c.capacity_max):
             return False
     if c.color and product_color_group(p) != c.color:
         return False

@@ -2,21 +2,18 @@
 from __future__ import annotations
 
 import logging
-import math
 import secrets
 import time
 
 from recommender.areas import kind_of
-from recommender.cabinet import palette
 from recommender.furniture_style import STYLE_KO
 
 from . import ai_main_hauni, hauni_main_scene as scene
 from .accounts import Conflict
-from .ai_life import to_life
 from .ai_products import ProductIntent
 
 LOG = logging.getLogger(__name__)
-EDIT_ACTIONS = {"remove", "move", "rotate", "clear_scene", "undo"}
+EDIT_ACTIONS = {"remove", "move", "rotate", "bulk_remove", "wall_paint", "undo"}
 TOKEN_AGE_S = 20 * 60
 MAX_TURNS = 128
 
@@ -79,7 +76,8 @@ class MainHauniMixin:
 
     def _main_remember(self, pid, version, trace, decision, result, command):
         token = secrets.token_urlsafe(24)
-        context = {"action": decision.action, "targets": decision.targets, "zone_id": result.get("zone_id"),
+        refs = [row["ref"] for row in result.get("targets", []) if "ref" in row]
+        context = {"action": decision.action, "targets": refs or decision.targets, "zone_id": result.get("zone_id"),
                    "stage": result.get("stage"), "catalog_category": decision.catalog.category if decision.catalog else None}
         with self._main_chat_lock:
             turns = self._main_chat_turns
@@ -89,7 +87,7 @@ class MainHauniMixin:
                 turns.popitem(last=False)
         return {**result, "turn_token": token}
 
-    def main_chat_turn(self, pid, prompt, chat, *, aim_at=None, cab=None):
+    def main_chat_turn(self, pid, prompt, chat):
         from .service import Invalid
 
         if not (prompt := prompt.strip()):
@@ -102,6 +100,10 @@ class MainHauniMixin:
         targets = scene.inventory(self, pid, project=project)
         by_ref = {t["ref"]: t for t in targets}
         explicit, missing = scene.explicit_targets(prompt, targets)
+        pointer = chat.get("focus_hash")
+        focus = explicit[0] if len(explicit) == 1 else next(
+            (t for t in targets if t["hash"] == pointer and t["visible"]), None,
+        )
         previous = self._main_read(chat.get("previous_turn"), pid, version)
         valid_skus = {prod.sku for prod in self.catalog.products}
         known_existing = {t["id"]: t["zone_id"] for t in targets if t["appliance"] or t["kind"] == "owned"}
@@ -118,9 +120,8 @@ class MainHauniMixin:
             "targets": [{k: v for k, v in row.items() if k not in {"id", "hash"}} for row in targets if row["visible"]],
             "explicit_targets": [t["ref"] for t in explicit],
             "unresolved_pointer": bool(missing), "previous": previous["context"] if previous else None,
-            "cabinet": {"wall_id": cab["wall_id"], "answers": cab["answers"]} if cab else None,
-            "cabinet_finishes": [f["id"] for f in palette()["panel"]],
-            "combo_count": chat.get("current_combo_count", 0),
+            "focused_target": {k: v for k, v in focus.items() if k not in {"id", "hash"}} if focus else None,
+            "wall_colors": scene.WALL_COLORS,
             "can_undo": bool((project["scene_state"].get("asm_history") or {}).get("past")),
         }
         try:
@@ -136,7 +137,9 @@ class MainHauniMixin:
         zone = zones.get(decision.zone_id)
         action = decision.action
         command = None
-        if action == "design":
+        if action == "design" and decision.use_focus and focus:
+            result = reply("clarify", f'{focus["label"]}에서 어떤 부분을 바꿀까요?', trace, targets=[focus])
+        elif action == "design":
             draft = drafts.get(decision.zone_id, {})
             if zone is None and (not decision.design or decision.design.stage != "area"):
                 active = [d for d in drafts.values() if d.get("active")]
@@ -145,54 +148,79 @@ class MainHauniMixin:
                     zone = zones[draft["zone_id"]]
             result = design_handoff(decision, zone, draft, trace)
         elif action in EDIT_ACTIONS | {"details"}:
-            result, command = self._main_edit(pid, version, trace, decision, targets, by_ref, explicit, missing, context)
-        elif action in {"catalog", "place", "life"}:
-            result = self._main_products(pid, prompt, trace, decision, targets)
-        elif action == "cabinet":
-            result = self._main_cabinet(pid, prompt, trace, decision, by_ref, explicit, aim_at, cab)
-        elif action == "combo" and decision.combo and decision.combo <= context["combo_count"]:
-            result = reply("combo_selection", "이 조합을 확인해 주세요.", trace, combo=decision.combo)
+            result, command = self._main_edit(pid, version, trace, decision, targets, by_ref, explicit, missing,
+                                              focus, context)
+        elif action == "catalog":
+            result = self._main_products(pid, prompt, trace, decision)
+        elif action == "clarify":
+            choices = [{"label": by_ref[ref]["label"], "target": ref}
+                       for ref in decision.targets if ref in by_ref and by_ref[ref]["visible"]]
+            result = reply("clarify", decision.message or "어느 대상인지 이름이나 위치를 알려 주세요.",
+                           trace, choices=choices)
         else:
-            choices = [{"label": by_ref[ref]["label"], "target": ref} for ref in decision.targets if ref in by_ref]
-            result = reply("clarify" if action == "clarify" else "reply",
-                           decision.message or "어떻게 도와드릴까요?", trace, choices=choices)
+            result = reply("unsupported", "메인 하우니에서는 현재 배치 편집, 가구·가전 치우기, "
+                           "가리킨 대상 수정, 제품 찾기를 도와드려요.", trace)
         LOG.info("main_hauni outcome trace=%s action=%s result=%s", trace, action, result.get("status") or result["type"])
         return self._main_remember(pid, version, trace, decision, result, command)
 
-    def _main_edit(self, pid, version, trace, decision, targets, by_ref, explicit, missing, context):
+    def _main_edit(self, pid, version, trace, decision, targets, by_ref, explicit, missing, focus, context):
         from .service import Invalid
 
         action, zone = decision.action, decision.zone_id
         if action == "undo":
             if not context["can_undo"]:
                 return reply("reply", "되돌릴 설계 작업이 없어요.", trace), None
-            return reply("edit_confirmation", "최근 설계 작업을 되돌릴까요?", trace, targets=[], edit_action=action), {"action": action}
-        if action == "clear_scene":
-            result = self._clear_scene(pid)
-            if result["type"] != "scene_clear":
-                return reply("blocked", result["message"], trace), None
-            return reply("edit_confirmation", result["message"], trace, targets=[], edit_action=action), {"action": action}
-        if missing or any(ref not in by_ref for ref in decision.targets):
-            return reply("clarify", "현재 장면에서 대상을 찾지 못했어요. 가구 이름이나 영역을 다시 말씀해 주세요.", trace), None
+            return reply("edit_confirmation", "최근 설계 작업을 되돌릴까요?", trace,
+                         targets=[], edit_action=action), {"action": action}
+        if missing or len(explicit) > 1:
+            return reply("clarify", "현재 화면에서 바꿀 대상 하나를 짚어 주세요.", trace), None
+
         refs = list(dict.fromkeys(decision.targets))
-        if explicit and not set(refs) <= {t["ref"] for t in explicit}:
-            return reply("clarify", "화면에서 가리킨 대상을 다시 확인해 주세요.", trace), None
-        if action == "remove" and decision.furniture in ("zone", "all") and not explicit:
-            if decision.furniture == "zone" and not zone:
-                return reply("clarify", "어느 영역의 가구를 모두 치울까요?", trace), None
-            picks = scene.bulk_targets(targets, zone if decision.furniture == "zone" else None)
+        pointed = bool(explicit or decision.use_focus)
+        if pointed:
+            if not focus and (previous := context.get("previous")):
+                candidates = previous.get("targets", [])
+                if len(candidates) == 1:
+                    focus = by_ref.get(candidates[0])
+            if action == "bulk_remove" or not focus or not focus["visible"] or (refs and refs != [focus["ref"]]):
+                return reply("clarify", "화살표로 가리킨 대상 하나를 확인해 주세요.", trace), None
+            refs = [focus["ref"]]
+
+        skipped = []
+        if action == "bulk_remove":
+            if not decision.bulk_scope:
+                return reply("clarify", "가구만, 가전만, 아니면 둘 다 치울까요?", trace), None
+            picks = scene.bulk_targets(targets, zone, scope=decision.bulk_scope)
+            skipped = scene.bulk_skipped(targets, zone, scope=decision.bulk_scope)
+            if not picks:
+                message = "선택한 범위에서 바로 치울 수 있는 대상이 없어요."
+                return reply("blocked", message, trace, warnings=skipped), None
         else:
-            picks = [(by_ref[ref]["kind"], by_ref[ref]["id"]) for ref in refs if not zone or by_ref[ref]["zone_id"] == zone]
-            if len(picks) != len(refs):
+            chosen = [by_ref[ref] for ref in refs if ref in by_ref and by_ref[ref]["visible"]]
+            if len(chosen) != len(refs) or (zone and any(t["zone_id"] not in (zone, None) for t in chosen)):
                 return reply("clarify", "선택한 영역 안에 있는 대상을 말씀해 주세요.", trace), None
-        if not picks:
-            return reply("clarify", "어느 물건인지 이름이나 위치를 말씀해 주세요.", trace), None
+            picks = [(t["kind"], t["id"]) for t in chosen]
+            if not picks:
+                return reply("clarify", "어느 물건인지 이름이나 위치를 말씀해 주세요.", trace), None
+            if action == "wall_paint":
+                if len(chosen) != 1 or not (chosen[0]["kind"] == "wall" or chosen[0].get("wall_surface")):
+                    return reply("clarify", "마감할 벽 하나를 화살표로 짚어 주세요.", trace), None
+                if not decision.wall_color:
+                    wall = chosen[0]
+                    return reply("clarify", f'{wall["label"]}을 골랐어요. 새 벽 마감은 어떤 색으로 할까요?',
+                                 trace, targets=chosen), None
         if ((action == "move" and not (decision.right_cm or decision.forward_cm))
                 or (action == "rotate" and not decision.turn_deg)):
             message = "어느 방향으로 몇 cm 옮길까요?" if action == "move" else "어느 방향으로 몇 도 돌릴까요?"
             return reply("clarify", message, trace), None
-        command = {"action": action, "target_ids": picks, "right_cm": decision.right_cm or 0,
-                   "forward_cm": decision.forward_cm or 0, "turn_deg": decision.turn_deg or 0}
+
+        command = {"action": "remove" if action == "bulk_remove" else action, "target_ids": picks,
+                   "right_cm": decision.right_cm or 0, "forward_cm": decision.forward_cm or 0,
+                   "turn_deg": decision.turn_deg or 0}
+        if action == "wall_paint":
+            command["wall_color"] = decision.wall_color
+        if action == "bulk_remove":
+            command["bulk"] = True
         try:
             preview = scene.operate(self, pid, version=version, **command)
         except (Invalid, Conflict) as error:
@@ -200,19 +228,14 @@ class MainHauniMixin:
         if action == "details" or not preview["ok"]:
             return reply("reply" if preview["ok"] else "blocked", preview["message"], trace, targets=preview["targets"]), None
         return reply("edit_confirmation", preview["message"], trace, targets=preview["targets"],
-                     warnings=preview["warnings"], edit_action=action), command
+                     warnings=preview["warnings"] + skipped, edit_action=action,
+                     **({"finish": preview["finish"]} if action == "wall_paint" else {})), command
 
-    def _main_products(self, pid, prompt, trace, decision, targets):
+    def _main_products(self, pid, prompt, trace, decision):
         intent = decision.catalog or ProductIntent(wants_products=True, also_style=False)
         intent.engine = "llm"
         category = intent.category
-        if decision.action == "life":
-            if decision.life:
-                return self.life_recommend(pid, to_life(decision.life), [category] if category else [],
-                                           intent.price_max)
-            return reply("clarify", "가구원 수나 생활 조건을 알려 주시면 맞는 가전을 찾아볼게요.", trace)
         if query := decision.query:
-            # Product IDs are either copied literally from this request or absent.
             if query.casefold() not in prompt.casefold():
                 return reply("clarify", "조회할 제품의 모델명을 알려 주세요.", trace)
             products = [p for p in self.catalog.search(category=category, query=query, global_model_query=True)
@@ -220,46 +243,11 @@ class MainHauniMixin:
             if not products:
                 return reply("blocked", "판매 중인 카탈로그에서 해당 모델을 확인하지 못했어요.", trace)
             prod = products[0]
-            if decision.action == "place":
-                return self._main_place_product(pid, trace, decision, targets, prod.category, intent, sku=prod.sku)
             item = {"product": prod.model_dump(), "family_name": prod.name}
             return {"type": "products", "items": [item], "message": "카탈로그에서 확인한 모델이에요."}
         if not category:
             return reply("clarify", "어떤 종류의 가전을 찾아볼까요?", trace)
-        if decision.action == "place":
-            return self._main_place_product(pid, trace, decision, targets, category, intent)
         return {"type": "products", **self._chat_products(pid, decision.zone_id, intent)}
-
-    def _main_place_product(self, pid, trace, decision, targets, category, intent, *, sku=None):
-        existing = [t for t in targets if t["kind"] == "placement" and t["appliance"] and t["category"] == category
-                    and (not decision.zone_id or t["zone_id"] == decision.zone_id)
-                    and (not decision.targets or t["ref"] in decision.targets)]
-        if decision.placement == "replace" and len(existing) != 1 or decision.placement is None and len(existing) > 1:
-            choices = [{"label": t["label"], "target": t["ref"]} for t in existing]
-            return reply("clarify", "바꿀 기존 가전 하나를 골라 주세요.", trace, choices=choices)
-        if decision.placement != "add" and existing and not all(t["editable"] for t in existing):
-            return reply("blocked", "기존 가전은 잠금이나 설치 연결을 확인한 뒤 바꿀 수 있어요.", trace)
-        return self.agent_plan(pid, category, intent, mode=decision.placement, sku=sku,
-                               targets=[t["id"] for t in existing])
-
-    def _main_cabinet(self, pid, prompt, trace, decision, by_ref, explicit, aim_at, cab):
-        if not decision.cabinet:
-            return reply("clarify", "맞춤장을 어느 벽에 두거나 무엇을 바꿀지 알려 주세요.", trace)
-        intent = {**decision.cabinet.model_dump(), "spaces": []}
-        if decision.zone_id:
-            intent["spaces"] = [kind_of(self.get_zone(pid, decision.zone_id)["purpose"])]
-        if intent["finish"] and intent["finish"] not in {f["id"] for f in palette()["panel"]}:
-            return reply("clarify", "현재 맞춤장 화면에서 제공하는 문 색을 골라 주세요.", trace)
-        if cab and not decision.targets:
-            result = self._cab_followup(pid, prompt, cab, intent=intent)
-            return result or reply("clarify", "열어 둔 맞춤장에서 바꿀 내용을 말씀해 주세요.", trace)
-        rows = [by_ref[r] for r in decision.targets if r in by_ref and by_ref[r]["kind"] == "wall"]
-        if len(rows) != 1 or explicit and rows[0] not in explicit:
-            return reply("clarify", "맞춤장을 짤 벽 하나를 화면에서 골라 주세요.", trace)
-        wall = rows[0]
-        toward = (aim_at or {}).get(wall["hash"])
-        toward = toward if toward and all(math.isfinite(v) for v in toward) else None
-        return self._cab_agent(pid, wall["id"], prompt, toward, wall["label"], intent=intent)
 
     def main_chat_apply(self, pid, token):
         with self._main_chat_lock:
@@ -268,9 +256,7 @@ class MainHauniMixin:
             if not pending or not pending["command"]:
                 raise Conflict("요청이 만료되었거나 장면이 바뀌었어요. 현재 화면에서 다시 요청해 주세요")
             command = pending["command"]
-            if command["action"] == "clear_scene":
-                result = self._clear_scene(pid, version, checked_version=True)
-            elif command["action"] == "undo":
+            if command["action"] == "undo":
                 self.assembly_undo(pid, expected_version=version)
                 result = {"type": "target_edit", "changed": True, "undo": False,
                           "message": "최근 설계 작업을 되돌렸어요."}

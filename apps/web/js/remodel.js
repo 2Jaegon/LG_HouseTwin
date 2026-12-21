@@ -86,7 +86,6 @@ import { straighten, snapStart } from "./wallsnap.js";
 import { comboCardsHtml, bindComboCards } from "./combos.js";
 import { furnitureCardsHtml, bindFurnitureCards } from "./furniturestyle.js";
 import { fetchProjectBenefits, benefitsBarHtml, compactBenefitHtml, orderBenefitsHtml } from "./benefits.js";
-import { personaHtml, bindPersona, addonsHtml } from "./hauni.js";
 import { kitchenFlow } from "./kitchenplan.js";
 import { designFlow } from "./designplan.js";
 import { agentFlow } from "./hauniact.js";
@@ -635,6 +634,7 @@ export async function customer(pid) {
   let botPhoto = null, botPhotoOriginal = null, waitingPhoto = null, photoEpoch = 0, photoLoad = 0;
   let designTextTurn = null;
   let mainPreviousTurn = null, mainTurnNumber = 0, mainApplying = false;
+  let mainFocus = null;
   const renderPhotoReferences = new WeakMap();  // Only a live photo design retains its original file.
   let ghost = () => {}, follow = () => {}; // 카탈로그 미리보기 고스트 (아래에서 채운다)
   let routerHint = false; // 공유기 놓기 안내를 3D 위 알약에 띄웠는지
@@ -1884,7 +1884,7 @@ export async function customer(pid) {
   const readZones = async () => (zones = await zonesOrFill({ zones, ui: uiState(pid), read: () => api(`/api/projects/${pid}/zones`),
     fill: () => post(`/api/projects/${pid}/zones/from-rooms`, {}), onFill: markZoneFill }));
   const setRunScene = (scene) => {
-    const key = ss => JSON.stringify([ss.room_finishes || {}, ss.room_floors || {}, ss.hidden_objects || []]);
+    const key = ss => JSON.stringify([ss.room_finishes || {}, ss.room_floors || {}, ss.hidden_objects || [], ss.wall_colors || {}]);
     const changed = key(project.scene_state) !== key(scene);
     project.scene_state = scene;
     if (changed) {
@@ -2016,6 +2016,7 @@ export async function customer(pid) {
     if(catalogDraft?.state()&&!cancelCatalog())return false;
     manualDesignZone=null;
     if (!runEd?.hauni?.() && !(await openRun({}, { hauni: true }))) return false;
+    if (mainFocus) setMainFocus(null);
     if(studio.dataset.view!=='3d')setView('3d');
     studio.classList.add("hd-on");
     if (!document.getElementById("hdToggle")) {
@@ -2119,6 +2120,7 @@ export async function customer(pid) {
   const roomFloor = () => project?.scene_state.room_floors || {};
   const finishSet = () => {
     const out = Object.fromEntries(["wall", "floor"].map((k) => [k, finById(curFinish(k)?.id)]).filter(([, f]) => f));
+    if (project?.scene_state.wall_colors) out.wallColors = project.scene_state.wall_colors;
     if (out.wall) out.wallTone = curFinish("wall").tone; // 세운 벽(decor:wall)에 바를 집 전체 벽지 톤
     const { places, sides } = PL(), shape = (rid) => places.find((q) => q.room_id === rid)?.polygon;
     const looks = (m) => Object.entries(m).map(([rid, v]) => [rid, finById(v.id) ? { finish: finById(v.id), tone: v.tone } : null]).filter(([rid, v]) => v && shape(rid));
@@ -6155,13 +6157,11 @@ export async function customer(pid) {
   });
   kitBar.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.stopPropagation(); kit.cancel(); design.cancel(); } });
   window.__lgbKit = () => ({ previewing: kit.previewing() || design.previewing(), real: !!kitReal });
-  let botClosed = null; // 대화창을 닫았을 때 할 일 (못 건넨 제안 띄우기)
   const openBot = (open) => {
     bot.classList.toggle("open", open);
     botBtn.setAttribute("aria-expanded", open);
     document.getElementById("botPanel").hidden = !open;
     if (open) { botIn.focus(); bot.classList.remove("nudge"); document.getElementById("botHint").hidden = true; }
-    else botClosed?.();
   };
   botBtn.onclick = () => openBot(!bot.classList.contains("open"));
   // ---- 하우니가 직접 놓기 (hauniact.js): 지금 집에서 갈리는 것만 묻고, 가상 커서로 목록에서 찾아 3D 자리에 놓는다 ----
@@ -6225,9 +6225,7 @@ export async function customer(pid) {
   };
   document.getElementById("botClose").onclick = closeBot;
   bot.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.stopPropagation(); closeBot(); } });
-  // 하우니가 해 주는 것을 바로 누를 수 있게: 주방·거실 꾸미기 · 주방 만들기 · 내게 맞는 가전 · 더하면 좋은 것
-  document.getElementById("botEx").innerHTML = `<button class="chip" data-act="design">공간 골라 꾸미기</button>
-    <button class="chip" data-act="persona">내게 맞는 가전</button><button class="chip" data-act="addons">뭘 더할까?</button>`;
+  document.querySelector('#botEx [data-act="design"]').onclick = () => void openHauniDesign();
   document.querySelectorAll("[data-say]").forEach((b) => (b.onclick = () => { botIn.value = b.dataset.say; botForm.requestSubmit(); }));
   const DOTS = `<span class="dots" aria-label="생각하는 중"><i></i><i></i><i></i></span>`;
   // 추천 배치 미리보기: 조합을 놓았을 때의 모습을 3D에서 한 장 찍는다 (화면은 그대로)
@@ -6240,49 +6238,8 @@ export async function customer(pid) {
     bindComboCards(box, pid, () => refresh(true), { combos: d.combos, shoot: shootCombo });
     if (d.combos?.length) lastCombos = box;
   };
-  // ---- 더하면 좋은 것: 꾸며 놓은 집을 보고 하우니가 먼저 권한다 ----
   const hint = document.getElementById("botHint");
-  let addonItems = [], addonKey = "", addonTimer = 0, hintFor = null, waiting = null; // waiting = 대화창이 열려 있어 아직 못 건넨 말
-  const passed = new Set(); // 이번에 닫은 제안은 다시 띄우지 않는다
-  const addonThumb = (it) => (it.kind === "decor" ? `img/decor/${it.sku.slice(6)}.webp` : familyOf(it.sku)?.variants.find((v) => v.sku === it.sku)?.thumb || null);
-  const showHint = (it) => {
-    hintFor = it?.id || null;
-    hint.hidden = !it || !!catalogDraft?.state();
-    if (it) hint.querySelector("span").textContent = it.text;
-  };
-  const showAddons = (box, items) => {
-    if (!items.length) { box.innerHTML = `<p>${project.scene_state.placements.length ? "지금은 더 권할 게 없어요. 잘 꾸미셨어요!" : "가구나 가전을 먼저 놓아 보세요. 놓인 것을 보고 어울리는 것을 권해 드릴게요."}</p>`; return; }
-    box.innerHTML = `<p>지금 꾸민 집에는 이걸 더하면 좋아요.</p>${addonsHtml(items, addonThumb)}`;
-    box.querySelectorAll("[data-addon]").forEach((b) => (b.onclick = guard(async () => {
-      b.disabled = true; b.textContent = "놓는 중…";
-      try {
-        const r = await post(`/api/projects/${pid}/addons/${b.dataset.addon}/apply`, {});
-        r.added.forEach((id) => remember({ kind: "remove", id }));
-        b.textContent = "더했어요";
-        toast(`${r.addon.name}${eul(r.addon.name)} 더했어요`);
-        addonKey = "";
-        await refresh(true);
-        const at = project.scene_state.placements.find((x) => x.placement_id === r.added[0]);
-        if (at) viewer.lookAt(at.center_xz);
-      } catch (err) { b.disabled = false; b.textContent = "더하기"; throw err; }
-    })));
-  };
-  const checkAddons = () => {
-    const key = JSON.stringify(project.scene_state.placements.map((x) => [x.placement_id, x.sku]));
-    if (key === addonKey) return;
-    const first = !addonKey;
-    addonKey = key;
-    clearTimeout(addonTimer);
-    addonTimer = setTimeout(async () => {
-      try { addonItems = (await api(`/api/projects/${pid}/addons`)).items; } catch { return; }
-      const top = addonItems.find((it) => !passed.has(it.id));
-      // 처음 열었을 때는 조용히 있고, 무언가 놓거나 뺀 뒤에만 말을 건다
-      if (waiting?.measure) return; // 실측 알림이 먼저 (설치 판정 흐름)
-      waiting = !first && top ? top : null;
-      showHint(bot.classList.contains("open") ? null : waiting);
-    }, 1500);
-  };
-  botClosed = () => { if (waiting && !passed.has(waiting.id) && addonItems.some((it) => it.id === waiting.id)) showHint(waiting); };
+  let pendingMeasure = null;
   // ---- 실측 대상 알림 (installflow.js): 놓은 가전이 장 안·빌트인·벽 사이·바짝 붙은 자리면 하우니가 한 번 알리고, 누르면 그 가전과 잴 곳으로 ----
   const tellMeasure = (x) => {
     const m = x.measure, text = hauniMeasureText(CATEGORY[prodOf(x.sku)?.category] || "이 가전", m);
@@ -6310,30 +6267,17 @@ export async function customer(pid) {
     saveUiState(pid, { measureTold: [...told].slice(-50) });
     const x = fresh[fresh.length - 1], text = tellMeasure(x);
     if (bot.classList.contains("open")) return;
-    waiting = { id: `measure:${x.placement_id}`, text: `${text} 잴 곳을 알려 드릴게요.`, measure: x.placement_id };
-    showHint(waiting);
+    pendingMeasure = x.placement_id;
+    hint.hidden = !!catalogDraft?.state();
+    hint.querySelector('span').textContent = `${text} 잴 곳을 알려 드릴게요.`;
   };
+  const dismissMeasureHint = () => { pendingMeasure = null; hint.hidden = true; };
   hint.querySelector("[data-open]").onclick = () => {
-    const go = waiting?.measure;
-    showHint(null); waiting = null;
-    if (go) { focusMeasure(go); return; } // 실측 알림: 하우니 말은 대화에 남기고 바로 그 가전과 3D 잴 곳으로
-    openBot(true);
-    showAddons(say("hb", ""), addonItems);
+    const target = pendingMeasure;
+    dismissMeasureHint();
+    if (target) focusMeasure(target);
   };
-  hint.querySelector("[data-pass]").onclick = () => { if (hintFor) passed.add(hintFor); waiting = null; showHint(null); };
-  document.querySelectorAll("#botEx [data-act]").forEach((b) => (b.onclick = async () => {
-    if (b.dataset.act === "design") {
-      if (await openHauniDesign()) syncHauniPrompt();
-    } else if (b.dataset.act === "persona") {
-      const box = say("hb", personaHtml(homeInfo?.profile?.people));
-      bindPersona(box, (text, budget) => ask(text, null, budget ? { budget } : {}));
-    } else {
-      const box = say("hb", DOTS);
-      try { addonItems = (await api(`/api/projects/${pid}/addons`)).items; showAddons(box, addonItems); }
-      catch { box.innerHTML = `<p>앗, 지금은 못 살펴봤어요. 잠시 뒤 다시 눌러 주세요.</p>`; }
-    }
-    botLog.scrollTop = botLog.scrollHeight;
-  }));
+  hint.querySelector("[data-pass]").onclick = dismissMeasureHint;
   // 사진 한 장으로 꾸미기: 긴 변 1024px JPEG로 줄여서 보낸다 (서버는 AI에 한 번 보내고 버린다)
   const PHOTO_MAX = 1024, PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"];
   const photoPrev = document.getElementById("botPhotoPrev"), photoIn = document.getElementById("botPhoto");
@@ -6346,8 +6290,11 @@ export async function customer(pid) {
     delete botForm.dataset.hdPhoto;
     photoPrev.hidden = !url;
     photoPrev.innerHTML = url ? `<img src="${url}" alt="붙인 사진"><span data-photo-target>이 사진 느낌으로 꾸며 볼게요</span><button type="button" class="bot-x" id="botPhotoX" aria-label="사진 빼기">×</button>` : "";
-    if (url) document.getElementById("botPhotoX").onclick = () => { setPhoto(null); botIn.focus(); };
-    botIn.placeholder = url ? "더 하고 싶은 말 (없어도 돼요)" : "예) 주방을 꾸며 줘";
+    if (url) {
+      if (mainFocus) setMainFocus(null);
+      document.getElementById("botPhotoX").onclick = () => { setPhoto(null); botIn.focus(); };
+    }
+    botIn.placeholder = url ? "더 하고 싶은 말 (없어도 돼요)" : "예) 거실 의자를 오른쪽으로 30cm 옮겨 줘";
     syncHauniPrompt();
   };
   const shrinkPhoto = async (file) => {
@@ -6363,11 +6310,13 @@ export async function customer(pid) {
   };
   const takePhoto = async (file) => {
     if (!file) return;
+    const editor = runEd;
+    if (!editor?.hauni?.()) { toast('참고사진은 하우니와 설계하기에서 붙일 수 있어요'); return; }
     const loading = ++photoLoad;
     photoEpoch++;
     try {
       const url = await shrinkPhoto(file);
-      if (loading !== photoLoad) return;
+      if (loading !== photoLoad || runEd !== editor) return;
       setPhoto(url, file);
       botIn.focus();
     } catch (err) {
@@ -6378,9 +6327,15 @@ export async function customer(pid) {
   botIn.addEventListener("paste", (e) => { const f = [...(e.clipboardData?.files || [])].find((x) => x.type.startsWith("image/")); if (f) { e.preventDefault(); takePhoto(f); } });
   document.getElementById("botPanel").addEventListener("dragover", (e) => e.preventDefault());
   document.getElementById("botPanel").addEventListener("drop", (e) => { const f = e.dataTransfer?.files?.[0]; if (f) { e.preventDefault(); takePhoto(f); } });
-  // 하우니 포인터: 단추를 누르고 3D에서 대상을 누르면 그 대상의 해시번호(#a3f9c)를 입력란 커서 자리에 넣는다.
-  // 번호는 서버(core/objhash.py)와 같은 규칙으로 id에서 계산한다. 서버는 그 번호의 대상만 고친다
+  // 메인 하우니의 포인터는 한 대상을 다음 대화에 넘긴다. 기존 사진·설계 포인터는 입력란에 번호를 넣는다.
   const aimBtn = document.getElementById("botAim");
+  const aimSelection = document.getElementById('botAimSelection');
+  const setMainFocus = focus => {
+    mainFocus = focus;
+    aimSelection.hidden = !focus;
+    aimSelection.querySelector('span').textContent = focus ? `선택한 대상 · ${focus.label}` : '';
+  };
+  aimSelection.querySelector('button').onclick = () => { setMainFocus(null); botIn.focus(); };
   const hashOf = (kind, id) => houseHashes([
     ...project.scene_state.placements.map((x) => ["placement", x.placement_id]), ...room.objects.map((o) => ["object", o.object_id]),
     ...room.openings.map((o) => ["opening", o.opening_id]), ...room.walls.map((w) => ["wall", w.wall_id]),
@@ -6404,15 +6359,26 @@ export async function customer(pid) {
   };
   aimBtn.onclick = () => {
     if (aimPick) { stopAim(); return; }
+    if (mainApplying) { toast('변경이 끝난 뒤 대상을 골라 주세요'); return; }
+    const single = !runEd?.hauni?.();
     aimBtn.setAttribute("aria-pressed", "true"); studio.classList.add("aiming"); viewer.setAimWalls(true);
     document.addEventListener("keydown", aimEsc, true);
-    setHint("하우니에게 알려 줄 대상을 누르세요 · 벽도 골라져요 · 붙인 장은 세트로, Ctrl+클릭은 하나만 · Esc 취소");
+    setHint(single ? '하우니에게 알려 줄 물건이나 벽을 하나 누르세요 · Esc 취소'
+      : '하우니에게 알려 줄 대상을 누르세요 · 벽도 골라져요 · 붙인 장은 세트로, Ctrl+클릭은 하나만 · Esc 취소');
     aimPick = (hit, point, e) => {
       // 붙이기로 묶인 장은 세트 전체. 그냥 누르기와 같이 Ctrl(⌘)을 누르면 그 장 하나만
-      const set = hit?.type === "placement" && !(e?.ctrlKey || e?.metaKey) ? aimSet(hit.id, project.scene_state) : null;
+      const set = !single && hit?.type === "placement" && !(e?.ctrlKey || e?.metaKey) ? aimSet(hit.id, project.scene_state) : null;
       const t = set ? ["group", set.group_id] : aimTarget(hit, point), h = t && hashOf(...t);
-      if (!h) { setHint("번호를 붙일 대상이 없는 곳이에요. 가구·가전·벽·문을 누르세요 · Esc 취소"); return; }
+      if (!h) { setHint('선택할 대상이 없는 곳이에요. 가구·가전·벽·문을 누르세요 · Esc 취소'); return; }
       const xz = t[0] === "wall" || t[0] === "opening" ? hit?.xz || point || null : null; // 벽을 누른 쪽 (3D는 벽 면 앞, 평면도는 누른 점)
+      if (single) {
+        const object = t[0] === 'object' && room.objects.find(o => o.object_id === t[1]);
+        const wallNumber = t[0] === 'wall' && room.walls.findIndex(w => w.wall_id === t[1]) + 1;
+        const label = (object && objName(object)) || (wallNumber ? `벽 ${wallNumber}` : aimLabel(...t));
+        setMainFocus({ hash: h, label, point: xz });
+        stopAim();
+        return;
+      }
       if (xz) aimAt[h] = xz; else delete aimAt[h];
       const sideZone = xz && aimTarget(null, xz);
       const at = botIn.selectionStart ?? botIn.value.length, end = botIn.selectionEnd ?? at;
@@ -6436,7 +6402,7 @@ export async function customer(pid) {
   };
   botForm.onsubmit = (e) => {
     e.preventDefault();
-    const prompt = botIn.value.trim(), image = botPhoto;
+    const prompt = botIn.value.trim(), image = runEd?.hauni?.() ? botPhoto : null;
     if ((!prompt && !image) || botForm.dataset.busy) return;
     if (mainApplying) { toast('하우니가 변경을 적용하고 있어요. 잠시 뒤 다시 보내 주세요'); return; }
     if (designTextTurn?.flow?.busy) { toast('미리보기 또는 적용을 마친 뒤 다시 보내 주세요'); return; }
@@ -6622,9 +6588,10 @@ export async function customer(pid) {
     });
     return { shared, drafts: mainChatDrafts(saved, available, shared, inventory) };
   };
-  const showMainReply = async (wait, d, { current, retry }) => {
+  const showMainReply = async (wait, d, { current, retry, clearFocus }) => {
     wait.dataset.mainHauni = d.status;
     const head = `<p>${esc(d.message).replace(/\n/g, '<br>')}</p>`;
+    const warnings = (d.warnings || []).map(w => typeof w === 'string' ? w : [w.label, w.reason || w.message].filter(Boolean).join(' · '));
     wait.innerHTML = head;
     if (d.status === 'retry') {
       wait.insertAdjacentHTML('beforeend', '<button type="button" class="ghost small" data-main-retry>다시 시도</button>');
@@ -6640,6 +6607,7 @@ export async function customer(pid) {
       if (!stage) {
         wait.innerHTML += '<p>지금 설계를 열지 못했어요. 영역을 확인해 주세요.</p>';
       } else {
+        clearFocus?.();
         wait.dataset.mainStage = stage;
         if (stage !== d.stage) {
           const note = {
@@ -6652,24 +6620,26 @@ export async function customer(pid) {
       }
       return;
     }
-    if (d.status === 'combo_selection') {
-      const card = Number.isInteger(d.combo) && lastCombos?.querySelector(`[data-no="${d.combo}"]`);
-      if (!card) return;
-      wait.insertAdjacentHTML('beforeend', '<button type="button" class="ghost small" data-main-combo>배치안 보기</button>');
-      wait.querySelector('[data-main-combo]').onclick = () => { card.scrollIntoView({ block: 'nearest' }); card.focus(); };
-      return;
-    }
     if (d.status === 'clarify' && d.choices?.length) {
       wait.innerHTML += `<ul class="fs-kept">${d.choices.map(choice => `<li>${esc(choice.label)}</li>`).join('')}</ul>`;
       return;
     }
+    if (d.status === 'blocked' && warnings.length) {
+      wait.innerHTML += `<ul class="fs-kept">${warnings.map(line => `<li>${esc(line)}</li>`).join('')}</ul>`;
+      return;
+    }
     if (d.status !== 'edit_confirmation' || !d.turn_token) return;
     const turn = mainTurnNumber, action = d.edit_action;
-    const label = { remove: '이 가구 치우기', undo: '이 작업 되돌리기', clear_scene: '모두 치우기' }[action] || '이 변경 적용';
-    const details = [...(d.targets || []).map(target => target.label), ...(d.warnings || []).map(w => w.message || w)];
+    const label = { remove: '이 가구 치우기', bulk_remove: '가구·가전 치우기', wall_paint: '이 벽에 적용', undo: '이 작업 되돌리기', clear_scene: '모두 치우기' }[action] || '이 변경 적용';
+    const details = [...(d.targets || []).map(target => target.label), ...warnings];
+    if (d.finish?.label) details.push(d.finish.label);
     if (details.length) wait.innerHTML += `<ul class="fs-kept">${details.map(line => `<li>${esc(line)}</li>`).join('')}</ul>`;
     wait.innerHTML += `<div class="chips"><button type="button" class="primary small" data-main-apply>${label}</button><button type="button" class="ghost small" data-main-cancel>취소</button></div>`;
-    wait.querySelector('[data-main-cancel]').onclick = () => { if (!mainApplying) wait.innerHTML = '<p>변경을 취소했어요.</p>'; };
+    wait.querySelector('[data-main-cancel]').onclick = () => {
+      if (mainApplying) return;
+      clearFocus?.();
+      wait.innerHTML = '<p>변경을 취소했어요.</p>';
+    };
     const apply = wait.querySelector('[data-main-apply]');
     apply.onclick = async () => {
       if (botForm.dataset.busy || mainApplying) return;
@@ -6682,6 +6652,7 @@ export async function customer(pid) {
       apply.disabled = true;
       try {
         const result = await post(`/api/projects/${pid}/assist/main/apply`, { token: d.turn_token });
+        clearFocus?.();
         wait.innerHTML = `<p>${esc(result.message)}</p>`;
         if (result.changed) {
           if (result.undo) remember({ kind: 'asmUndo' });
@@ -6705,7 +6676,9 @@ export async function customer(pid) {
     // 포인터로 고른 벽에 맞춤장('#벽 냉장고장 짜 줘')이나 짜던 맞춤장 고치기는 하우니가 묻고 짠다: 설계 모드를 열면 그 창이 대화창을 닫는다
     const marks = [...prompt.matchAll(/#([0-9a-f]{4,8})(?![0-9a-z])/gi)].map((m) => m[1].toLowerCase());
     const aim = Object.fromEntries(marks.filter((h) => aimAt[h]).slice(0, 8).map((h) => [h, aimAt[h]]));
-    const cabNow = !image && cabSession && (!runEd || runEd.wallId?.() === cabSession.wall_id) ? cabSession : null;
+    const focus = modelFirst ? mainFocus : null;
+    if (focus?.point) aim[focus.hash] = focus.point;
+    const cabNow = !modelFirst && !image && cabSession && (!runEd || runEd.wallId?.() === cabSession.wall_id) ? cabSession : null;
     if (!modelFirst && !image && !runEd?.hauni?.()) {
       const cabTalk = cabNow || (marks.length && /(맞춤\s*(장|가구)|수납장|붙박이장|(냉장고|오븐|가전|키\s*큰|팬트리|신발|스타일러|세탁기|워시타워|TV|티비)\s*장)/i.test(prompt));
       if (!cabTalk && /(꾸며|꾸미|설계|리모델링|냉장고장|TV장|티비장)/i.test(prompt)) await openHauniDesign();
@@ -6716,7 +6689,8 @@ export async function customer(pid) {
     const designText = !!(ed && ed === textEditor && prompt && !image && draft?.area_first);
     const sentVersion = designText ? project?.version : null;
     const mainEditor = modelFirst ? runEd : null, mainVersion = modelFirst ? project.version : null;
-    const mainCurrent = () => studio.isConnected && runEd === mainEditor && project.version === mainVersion;
+    const mainCurrent = () => studio.isConnected && runEd === mainEditor && project.version === mainVersion && mainFocus === focus;
+    const clearMainFocus = () => { if (focus && mainFocus === focus) setMainFocus(null); };
     const textCurrent = () => studio.isConnected && runEd === ed && ed.regionToken() === sentRegion
       && ed.draftRev() === sentRev && project.version === sentVersion;
     const requestPhotoEpoch = photoEpoch;
@@ -6757,7 +6731,7 @@ export async function customer(pid) {
       const mainOptions = modelFirst ? { main_chat: {
         previous_turn: mainPreviousTurn,
         drafts: readMainContext().drafts,
-        current_combo_count: Math.min(3, lastCombos?.querySelectorAll('[data-no]').length || 0),
+        ...(focus ? { focus_hash: focus.hash } : {}),
       } } : {};
       const d = await post(`/api/projects/${pid}/assist`, { prompt, ...(image ? { image } : {}), kitchen_active: kit.active(), ...(draft && (!image || areaPhoto) ? { design: draft } : {}), ...(Object.keys(aim).length ? { aim_at: aim } : {}), ...(cabNow && !marks.length ? { cab: cabNow } : {}), ...extra, ...textOptions, ...mainOptions });
       if (modelFirst) {
@@ -6765,12 +6739,17 @@ export async function customer(pid) {
         if (d.status !== 'retry') mainTurnNumber++;
         if (typeof d.turn_token === 'string') mainPreviousTurn = d.turn_token;
         if (d.type === 'main_hauni') {
-          await showMainReply(wait, d, { current: mainCurrent, retry: () => {
+          await showMainReply(wait, d, { current: mainCurrent, clearFocus: clearMainFocus, retry: () => {
             if (mainCurrent()) void ask(prompt, null, extra, wait, null, true);
             else toast('편집 상태가 바뀌었어요. 현재 상태에서 다시 요청해 주세요');
           } });
           return;
         }
+        if (d.type !== 'products') {
+          wait.innerHTML = '<p>지금 요청은 메인 하우니에서 처리할 수 없어요.</p>';
+          return;
+        }
+        clearMainFocus();
       }
       if(ed?.writing?.()){wait.innerHTML='<p>현재 설계를 저장 중이어서 대기 중이던 답은 반영하지 않았어요.</p>';return;}
       if(ed&&(runEd!==ed||ed.regionToken?.()!==sentRegion)){wait.innerHTML='<p>설계 영역이 바뀌어 이전 영역의 답은 반영하지 않았어요.</p>';return;}
@@ -7029,9 +7008,15 @@ export async function customer(pid) {
         const [best, ...alt] = d.items || [];
         const row = (it, big) => `<li class="${big ? "best" : ""}"><span class="ph">${it.thumb ? `<img src="${esc(it.thumb)}" alt="" loading="lazy">` : ""}</span>
           <span class="nm"><b>${esc(it.family_name || it.product.name)}</b>${it.product.price_krw ? `<small>${priceTagHtml(it.product.price_krw, prodOf(it.product.sku)?.benefit)}</small>` : ""}
+          ${modelFirst ? `<small>${[it.product.sku, OPT_SHORT(it.product)].filter(Boolean).map(esc).join(' · ')}</small>` : ''}
           ${big && it.reasons?.length ? `<small>${esc(it.reasons.slice(0, 2).join(" · "))}</small>` : ""}</span>
-          <button class="small ${big ? "primary" : "ghost"}" data-try="${esc(it.product.sku)}">넣어 보기</button></li>`;
+          ${modelFirst ? `<button type="button" class="ghost small" data-main-product="${esc(it.product.sku)}">제품 상세</button>`
+            : `<button class="small ${big ? "primary" : "ghost"}" data-try="${esc(it.product.sku)}">넣어 보기</button>`}</li>`;
         wait.innerHTML = `<p>${esc(d.message)}</p>${best ? `<ul class="bot-prods">${row(best, true)}${alt.map((it) => row(it, false)).join("")}</ul>` : ""}`;
+        if (modelFirst) {
+          wait.querySelectorAll('[data-main-product]').forEach(button => { button.onclick = () => openDetail(button.dataset.mainProduct); });
+          return;
+        }
         wait.querySelectorAll("[data-try]").forEach((b) => (b.onclick = () => {
           const sku = b.dataset.try;
           if (!prodOf(sku)) return;
@@ -7060,13 +7045,12 @@ export async function customer(pid) {
     }
   };
   if (!saved.botSeen) { bot.classList.add("nudge"); saveUiState(pid, { botSeen: true }); }
-  // 첫 화면의 '하우니로 시작': 직접 놓지 않고 하우니와 주방을 만든다 (주소에서 start를 지워 새로 고침해도 다시 열리지 않게)
+  // 첫 화면의 '하우니로 시작'은 저장된 하우니 설계로 연다.
   const startQ = new URLSearchParams(location.hash.split("?")[1] || "");
   if (startQ.get("start") === "hauni") {
     startQ.delete("start");
     history.replaceState(null, "", `${location.hash.split("?")[0]}${startQ.size ? `?${startQ}` : ""}`);
-    openBot(true);
-    kit.start();
+    void openHauniDesign();
   }
   api("/api/finishes").then((r) => { FIN = r.finishes; renderFinishes(); lastSceneKey = null; refresh(true).catch(() => {}); }).catch(() => {});
 
@@ -7768,7 +7752,6 @@ export async function customer(pid) {
     renderPlacements();
     renderFinishes();
     scheduleSuggest();
-    checkAddons();
     checkMeasure();
     checkUtility();
     floorplanBox(document.getElementById("fpBox"), pid, project, () => refresh(true));
@@ -7781,7 +7764,7 @@ export async function customer(pid) {
     renderMeasured();
     renderPlanDiff(document.getElementById("diffBar"), { pid, project, room, viewer, put, refresh: () => refresh(true), toast });
     // glb(벽·가구·색)는 바뀌었을 때만 다시 받는다. 놓은 제품은 화면에서 직접 그린다.
-    const sceneKey = JSON.stringify([project.scene_state.materials, project.scene_state.finish, project.scene_state.finish_ids, project.scene_state.room_finishes, project.scene_state.room_floors, ROOMS.sides, ROOMS.zone_sides, (zones || []).map((z) => [z.zone_id, z.polygon_m]), FIN.length, project.scene_state.hidden_objects, project.scene_state.hidden_walls, project.scene_state.hidden_openings, project.scene_state.object_colors, project.scene_state.object_part_colors, project.scene_state.object_poses, ROOMS.bath_sinks, room.walls.map((w) => [w.measured, w.start, w.end, w.scanned?.height_m, w.thickness_m]), room.openings]); // 도면으로 벽선·높이·문·창만 바뀌어도 3D를 다시 그린다
+    const sceneKey = JSON.stringify([project.scene_state.materials, project.scene_state.finish, project.scene_state.finish_ids, project.scene_state.room_finishes, project.scene_state.room_floors, project.scene_state.wall_colors, ROOMS.sides, ROOMS.zone_sides, (zones || []).map((z) => [z.zone_id, z.polygon_m]), FIN.length, project.scene_state.hidden_objects, project.scene_state.hidden_walls, project.scene_state.hidden_openings, project.scene_state.object_colors, project.scene_state.object_part_colors, project.scene_state.object_poses, ROOMS.bath_sinks, room.walls.map((w) => [w.measured, w.start, w.end, w.scanned?.height_m, w.thickness_m]), room.openings]); // 도면으로 벽선·높이·문·창만 바뀌어도 3D를 다시 그린다
     if (sceneKey !== lastSceneKey) { lastSceneKey = sceneKey; viewer.setObjects(room.objects, project.scene_state.object_colors, project.scene_state.object_part_colors, objectLooks(room.objects, ROOMS.bath_sinks)); viewer.setFinishes(finishSet()); viewer.load(apiUrl(`/api/projects/${pid}/files/scene.glb`)); }
     document.getElementById("hud").textContent = `빈 곳 끌기 회전 · 휠 확대 · 휠 누르고 끌기 이동 · 누르면 고르기 · WASD 카메라 · ${project.scene.engine === "blender" ? "Blender 장면" : "스캔 치수 장면"}`;
   };
@@ -7928,16 +7911,17 @@ function botHtml() {
         <button class="bot-x" id="botClose" aria-label="닫기">×</button></header>
       <div class="bot-log" id="botLog" aria-live="polite">
         <div class="msg hb" id="botDesignWelcome" hidden><p>어느 공간부터 꾸며 볼까요?</p></div>
-        <div class="msg hb" id="botWelcome"><p>어떻게 살고 싶은지 말해 주세요. 이 집에 맞는 배치 세 가지를 보여 드려요.<br>번호를 고르면 가구와 LG 가전, 벽지까지 한 번에 놓아요.<br>방 사진을 붙여도 돼요.</p></div>
+        <div class="msg hb" id="botWelcome"><p>놓인 물건을 옮기거나 치우고, LG 제품을 찾을 수 있어요.</p></div>
         <section id="hdRegionPrompt" class="hd-region-prompt" hidden></section>
       </div>
-      <div class="chips bot-ex" id="botEx"></div>
+      <div class="chips bot-ex" id="botEx"><button type="button" class="chip" data-act="design">하우니와 설계하기</button></div>
+      <div class="bot-photo-prev" id="botAimSelection" hidden><span aria-live="polite"></span><button type="button" class="bot-x" aria-label="대상 선택 해제">×</button></div>
       <div class="bot-photo-prev" id="botPhotoPrev" hidden></div>
-      <form class="bot-form" id="botForm"><label class="bot-photo" title="사진 붙이기"><input type="file" id="botPhoto" accept="image/jpeg,image/png,image/webp" hidden>
+      <form class="bot-form" id="botForm"><label class="bot-photo bot-photo-attach" title="사진 붙이기"><input type="file" id="botPhoto" accept="image/jpeg,image/png,image/webp" hidden>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-          <span class="sr">사진 붙이기</span></label><button type="button" class="bot-photo bot-aim" id="botAim" aria-pressed="false" title="3D에서 대상 골라 번호 넣기">
+          <span class="sr">사진 붙이기</span></label><button type="button" class="bot-photo bot-aim" id="botAim" aria-pressed="false" title="화면에서 대상 고르기">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l12 6.5-5.2 1.6L10.5 18z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-          <span class="sr">3D에서 대상 골라 번호 넣기</span></button><input id="botIn" maxlength="500" autocomplete="off" placeholder="예) 화이트 우드 주방, 식기세척기 넣어서 500만 원 안" aria-label="하우니에게 말하기">
+          <span class="sr">화면에서 대상 고르기</span></button><input id="botIn" maxlength="500" autocomplete="off" placeholder="예) 거실 의자를 오른쪽으로 30cm 옮겨 줘" aria-label="하우니에게 말하기">
         <button class="primary" aria-label="보내기">보내기</button></form>
     </section>
     <div class="bot-hint" id="botHint" hidden><button class="bot-hint-main" data-open title="하우니 제안 보기"><span></span><b>보기</b></button><button class="bot-x" data-pass aria-label="제안 닫기">×</button></div>

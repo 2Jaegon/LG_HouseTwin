@@ -75,9 +75,7 @@ class LifeMixin:
 
     def life_pick(self, pid: str, text: str, budget: int | None = None) -> dict:
         life, engine = self.life_reader(text)
-        return self.life_recommend(pid, life, _said_categories(text), budget, engine)
-
-    def life_recommend(self, pid, life, want, budget=None, engine="llm"):
+        want = _said_categories(text)
         todo = [n for n in needs(life) if not want or n.category in want]
         picked, pools, missing = [], [], []
         for n in todo:
