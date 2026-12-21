@@ -197,8 +197,8 @@ def test_fridge_bay_against_a_side_wall_gets_the_filler_the_guide_asks_for(env):
     app = app_in(c, pid, cab)
     assert app["verdict"] != "no_fit", why(app)
     now = pls(c, pid)[cab["placement_id"]]
-    assert interior(now["cab"])["w"] == 919                      # 필러는 가전 칸 밖이라 안쪽은 그대로
-    assert now["center_xz"][0] - now["size_m"][0] / 2 == pytest.approx(0.0225, abs=2e-3)  # 벽 쪽 끝은 그 자리
+    assert interior(now["cab"])["w"] == 925                      # 필러는 가전 칸 밖이라 안쪽은 그대로
+    assert now["center_xz"][0] - now["size_m"][0] / 2 == pytest.approx(0.0195, abs=2e-3)  # 벽 쪽 끝은 그 자리 (0.5 − 겉 폭 961 / 2)
 
 
 def test_resizing_through_the_placement_also_keeps_the_clearance(env):
@@ -225,3 +225,32 @@ def test_dragging_a_base_next_to_a_dishwasher_matches_the_toe_kick(env):
     # 다시 80으로 낮추면 규칙대로 돌아가고, 화면에 이유를 알린다
     r = c.patch(f"/api/projects/{pid}/cabinets/{b['placement_id']}", json={"parts": {"toe_kick": 80}}).json()
     assert r["placement"]["cab"]["parts"]["toe_kick"] == 150 and "걸레받이" in r["held"]
+
+
+def test_auto_cabinet_is_not_tighter_than_the_side_gap_check(env):
+    """G646GBB341 장을 안쪽 919로 만들어 본체 양옆이 2.5 mm였다: 옆 틈 검사(4 mm)가 만들자마자 걸렸다 (태보 12-22)."""
+    c, home, _ = env
+    pid = home()
+    app = app_in(c, pid, put(c, pid, "fridge", sku="G646GBB341"))
+    check = c.post(f"/api/projects/{pid}/pose-check", json={
+        **{key: app[key] for key in ("sku", "placement_id", "center_xz", "yaw_rad", "size_m")}, "snap": False}).json()
+    assert not {side: g for side, g in check["gaps"].items() if g["ok"] is False}
+
+
+def test_no_model_gets_an_auto_cabinet_narrower_than_its_side_clearance(env):
+    """어떤 모델이든 자동으로 만든 장 안쪽 폭은 본체 + 왼쪽·오른쪽 설치 여유보다 좁지 않다."""
+    from recommender.cabinet import KINDS
+    _, _, svc = env
+    tight = []
+    for prod in svc.catalog.products:
+        body, gap = prod.product_dims_mm.w, prod.clearance_mm
+        sides = [gap.lateral(s) for s in ("left", "right")]
+        if body is None or all(v is None for v in sides):
+            continue
+        for kind, spec in KINDS.items():
+            if spec["stage"] != 1 or prod.category not in spec.get("host", ()):
+                continue
+            inside = svc.cabinet_fit_size(kind, prod.sku)["inside_mm"]["w"]
+            if inside < body + sum(v or 0 for v in sides) - 0.05:
+                tight.append((kind, prod.sku, inside))
+    assert not tight

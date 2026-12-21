@@ -1,5 +1,5 @@
 // 가전 기준 맞춤장 화면 점검 (docs/specs/appliance-bay.md 완료 조건):
-// 1. 놓은 G646GBB341 상세 → '맞춤장 만들기': 냉장고는 하나, 장 안쪽 919, 문 앞면이 장 앞면에, 검토 카드(배치 검토용)
+// 1. 놓은 G646GBB341 상세 → '맞춤장 만들기': 냉장고는 하나, 장 안쪽 925, 문 앞면이 장 앞면에, 검토 카드(배치 검토용)
 // 2. 오른쪽에 팬트리 → 앞면 120 mm 차이 → '앞면 맞추기 미리 보기' → 앞면은 맞지만 팬트리 손잡이가 문 열림을 막는다고 알린다
 // 3. 취소하면 원래 배치 그대로. 다시 열어 확정하고 새로고침해도 장·연결·치수가 남는다
 //   uv run lgb-api            (다른 창)
@@ -70,7 +70,7 @@ const check = (name, ok, info = "") => {
   const cab = pls.find((x) => x.cab?.kind === "fridge");
   check("미리보기: 냉장고는 하나, 원래 냉장고가 장 안", pls.filter((x) => x.sku === FRIDGE).length === 1 && pls.find((x) => x.placement_id === fr.placement_id)?.in_cab === cab?.placement_id);
   const rv = cab?.cab_check?.review;
-  check("장 안쪽은 공식 조건 919 × 1869 × 720 (외형 + 8 아님)", rv && rv.geometry.inner_mm.w === 919 && rv.geometry.inner_mm.h === 1869 && rv.geometry.inner_mm.d === 720, JSON.stringify(rv?.geometry.inner_mm));
+  check("장 안쪽은 공식 '적합' 시작값 925 × 1869 × 720", rv && rv.geometry.inner_mm.w === 925 && rv.geometry.inner_mm.h === 1869 && rv.geometry.inner_mm.d === 720, JSON.stringify(rv?.geometry.inner_mm));
   check("닫힌 문 앞면이 장 앞면에", rv?.geometry.front_off_mm === 0);
   await selectFridgeModule();
   const card = await page.$eval(".re-props .bay-card", (e) => e.textContent).catch(() => "");

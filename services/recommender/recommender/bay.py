@@ -459,11 +459,22 @@ def review(rule: dict, product, cfg: dict, ctx: dict | None = None) -> dict:
             "sources": rule["sources"], "moved_mm": moved, "checked_at": rule["checked_at"]}
 
 
+def design_inner(rule: dict) -> dict:
+    """새 장을 짤 때 잡는 안쪽 치수: 제안값이 '적합' 구간 밖이면 적합 구간이 시작하는 값을 쓴다.
+    G646GBB341 제안 폭 919(도어부 기준)는 본체 양옆이 2.5 mm라 옆 여유 4 mm에 모자란다. 925부터 적합이다."""
+    out = propose_inner(rule)
+    for a, v in out.items():
+        bands = rule["inner"][a]["bands"]
+        if (_band(bands, v) or {}).get("verdict") != "fit":
+            out[a] = next((b["from"] for b in bands if b["verdict"] == "fit" and "from" in b), v)
+    return out
+
+
 def propose_outer(rule: dict, cfg: dict) -> dict:
     """새 장 설계: 제안 안쪽 치수 + 판재 = 외경 (필러·마감판도 칸 바깥이라 안쪽은 그대로)."""
     p = cfg["parts"]
-    want = propose_inner(rule)
-    top = p.get("upper_h", 0) if cfg["kind"] == "fridge" else p.get("counter", 0)
+    want = design_inner(rule)
+    top =p.get("upper_h", 0) if cfg["kind"] == "fridge" else p.get("counter", 0)
     return {"w": _v(want["w"] + _side(p, "l") + _side(p, "r")), "h": _v(want["h"] + top), "d": _v(want["d"] + p.get("back", 0))}
 
 

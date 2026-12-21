@@ -69,6 +69,19 @@ def test_fridge_inner_width_is_from_door_drawing_not_outline_plus_8():
     assert g["center_off_mm"] == 0
 
 
+def test_new_cabinet_is_designed_where_the_rule_first_says_fit(cat):
+    """새 장은 '적합' 구간이 시작하는 치수로 짠다 (태보 12-22).
+    제안 폭 919는 '기준면 확인 필요' 구간이고 본체 양옆이 2.5 mm라, 만들자마자 '4 mm 띄워야 해요'가 떴다."""
+    from recommender.cabinet import interior, suggest
+    cab = suggest("fridge", FR)
+    assert {a: interior(cab)[a] for a in "whd"} == {"w": 925, "h": 1869, "d": 720}
+    assert item(bay.review(FR, cat.get("G646GBB341"), cab, {}), "w")["verdict"] == "fit"
+    assert bay.geometry(FR, cab)["gap_body_mm"] == {"l": 5.5, "r": 5.5}   # 본체 옆 여유 4 mm 이상
+    # 제안값이 이미 적합 구간이면 그대로다 (식기세척기 600 초과 ~ 605 이하)
+    dw = suggest("dishwasher", DW)
+    assert {a: interior(dw)[a] for a in "whd"} == {"w": 603, "h": 818, "d": 610}
+
+
 # ---------- 냉장고: 정렬 가능 / 깊이 부족 / 문 막힘 ----------
 def test_fridge_aligned_case(cat):
     """정렬 가능한 경우: 문 앞면이 장 앞면과 옆 키큰장 문 앞면에 맞는다."""
