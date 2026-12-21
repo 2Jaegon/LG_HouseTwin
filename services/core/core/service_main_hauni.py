@@ -1,6 +1,8 @@
 """Ground model-selected main chat actions in the live editor."""
 from __future__ import annotations
 
+import hashlib
+import json
 import logging
 import secrets
 import time
@@ -18,10 +20,28 @@ EDIT_ACTIONS = POINT_ACTIONS | {"bulk_remove", "undo"}
 CURRENT_ACTIONS = {"current_style", "add_dishwasher", "resize_dining"}
 TOKEN_AGE_S = 20 * 60
 MAX_TURNS = 128
+PHOTO_FINISH_KIND = "main_photo_finish"
 
 
 def reply(status, message, trace, **kwargs):
     return {"type": "main_hauni", "status": status, "message": message, "trace_id": trace, **kwargs}
+
+
+def _photo_finish_key(pid, prompt, photo):
+    image_hash = hashlib.sha256(photo[1].encode("ascii")).hexdigest()
+    return hashlib.sha256(json.dumps([pid, prompt, photo[0], image_hash]).encode()).hexdigest()
+
+
+def _photo_finish_recipe(payload):
+    recipe = {**{k: payload[k] for k in ("style", "surfaces")}, "zone_id": payload.get("zone_id") or None}
+    if ref := payload.get("reference_analysis"):
+        # Keep only the observations used by the finishes tool.
+        recipe["reference_analysis"] = {
+            "referenceId": "photo", "title": "참고 사진",
+            "materialPreferences": ref.get("materialPreferences") or {},
+            "detailPreferences": {"floor_kind": (ref.get("detailPreferences") or {}).get("floor_kind", "unknown")},
+        }
+    return recipe
 
 
 def current_stage(zone, draft):
@@ -79,11 +99,14 @@ class MainHauniMixin:
                 return turn
         return None
 
-    def _main_remember(self, pid, version, trace, decision, result, command):
+    def _main_remember(self, pid, version, trace, action, result, command, *, targets=(), catalog_category=None):
+        LOG.info("main_hauni outcome trace=%s action=%s result=%s items=%d warnings=%d", trace, action,
+                 result.get("status") or result["type"], len(result.get("items", result.get("targets", []))),
+                 len(result.get("warnings", [])))
         token = secrets.token_urlsafe(24)
         refs = [row["ref"] for row in result.get("targets", []) if "ref" in row]
-        context = {"action": decision.action, "targets": refs or decision.targets, "zone_id": result.get("zone_id"),
-                   "stage": result.get("stage"), "catalog_category": decision.catalog.category if decision.catalog else None}
+        context = {"action": action, "targets": refs or list(targets), "zone_id": result.get("zone_id"),
+                   "stage": result.get("stage"), "catalog_category": catalog_category}
         with self._main_chat_lock:
             turns = self._main_chat_turns
             turns[token] = {"pid": pid, "version": version, "trace": trace, "context": context,
@@ -101,20 +124,24 @@ class MainHauniMixin:
         trace = secrets.token_hex(8)
         project = self.get_project(pid)
         version = project["version"]
-        reference = None
+        zones = {z["zone_id"]: {"zone_id": z["zone_id"], "purpose": z["purpose"],
+                                "name": z.get("name") or z["purpose"]} for z in self.list_zones(pid)}
+        reference = photo_key = None
         if image:
             try:
                 photo = parse_photo(image)
             except ValueError as error:
                 raise Invalid(str(error)) from None
+            if not chat.get("focus_hash"):
+                photo_key = _photo_finish_key(pid, prompt, photo)
+                if recipe := self.db.get(PHOTO_FINISH_KIND, photo_key):
+                    return self._main_reuse_photo_finish(pid, version, trace, zones, recipe)
             reference = self._read_photo(photo, prompt=prompt)
             LOG.info("main_hauni model trace=%s phase=photo model=%s result=%s", trace,
                      ((reference or {}).get("analyzed_by") or {}).get("model", "-"),
                      "ok" if reference else "failed")
             if not reference:
                 return reply("retry", "사진을 읽지 못했어요. 현재 화면에서 다시 시도해 주세요.", trace)
-        zones = {z["zone_id"]: {"zone_id": z["zone_id"], "purpose": z["purpose"],
-                                "name": z.get("name") or z["purpose"]} for z in self.list_zones(pid)}
         targets = scene.inventory(self, pid, project=project)
         by_ref = {t["ref"]: t for t in targets}
         explicit, missing = scene.explicit_targets(prompt, targets)
@@ -183,14 +210,30 @@ class MainHauniMixin:
         else:
             result = reply("unsupported", "메인 하우니에서는 현재 배치 편집, 가구·가전 치우기, "
                            "가리킨 대상 수정, 제품 찾기를 도와드려요.", trace)
-        LOG.info("main_hauni outcome trace=%s action=%s result=%s items=%d warnings=%d", trace, action,
-                 result.get("status") or result["type"], len(result.get("items", result.get("targets", []))),
-                 len(result.get("warnings", [])))
-        return self._main_remember(pid, version, trace, decision, result, command)
+        if photo_key and action == "current_style" and command:
+            recipe = _photo_finish_recipe(command["payload"])
+            if not self.db.put_if_absent(PHOTO_FINISH_KIND, photo_key, recipe, parent=pid):
+                # Concurrent requests must return the same first successful recipe.
+                winner = self.db.get(PHOTO_FINISH_KIND, photo_key)
+                if winner is None:
+                    return reply("retry", "집 상태가 바뀌었어요. 다시 시도해 주세요.", trace)
+                return self._main_reuse_photo_finish(pid, version, trace, zones, winner)
+            if self.db.get("project", pid) is None:
+                self.db.delete(PHOTO_FINISH_KIND, photo_key)
+                return reply("retry", "집 상태가 바뀌었어요. 다시 시도해 주세요.", trace)
+            LOG.info("main_hauni photo_finish trace=%s result=recorded", trace)
+        return self._main_remember(pid, version, trace, action, result, command, targets=decision.targets,
+                                   catalog_category=decision.catalog.category if decision.catalog else None)
+
+    def _main_reuse_photo_finish(self, pid, version, trace, zones, recipe):
+        if recipe["zone_id"] is not None and recipe["zone_id"] not in zones:
+            return reply("clarify", "같은 마감을 적용할 영역을 다시 골라 주세요.", trace)
+        LOG.info("main_hauni photo_finish trace=%s result=reused", trace)
+        action = "current_style"
+        result, command = self._main_current_preview(pid, version, trace, action, dict(recipe))
+        return self._main_remember(pid, version, trace, action, result, command)
 
     def _main_current(self, pid, version, trace, decision, reference, prompt):
-        from .service import Invalid
-
         action = decision.action
         edit = decision.current_edit
         payload = {"zone_id": decision.zone_id}
@@ -218,6 +261,11 @@ class MainHauniMixin:
             return reply("clarify", "몇 명이 쓸 식탁으로 바꿀까요?", trace), None
         else:
             payload["people_count"] = edit.people_count
+        return self._main_current_preview(pid, version, trace, action, payload)
+
+    def _main_current_preview(self, pid, version, trace, action, payload):
+        from .service import Invalid
+
         try:
             candidate = self._main_current_edit(pid, action, payload, version=version)
         except (Conflict, Invalid) as error:
