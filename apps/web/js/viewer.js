@@ -52,7 +52,7 @@ import { createEdgePan, nearOffset, perspectiveWorldPerPixel } from "./edgepan.j
 import { createVisibleFloorOrigin } from "./previeworigin.js";
 import { longPress } from "./boxselect.js";
 import { endGrow, slab, slabOfPlacement } from "./wallcorner.js";
-import { builtWallLook, finishMaterial, dressRoom, furnish, swapCloset, shadowShell, cutWalls, wallUnderRay, wallPieces, piecesGeometry, outlineGeometry, furnitureTemplate, fitFurniture, fitDoor, tintFurniture, glassLook, WIDE_DOOR_M, WIDE_WINDOW_M } from "./room3d.js";
+import { builtWallLook, finishMaterial, dressRoom, furnish, swapCloset, shadowShell, cutWalls, wallUnderRay, wallBlocks, wallPieces, piecesGeometry, outlineGeometry, furnitureTemplate, fitFurniture, fitDoor, tintFurniture, glassLook, WIDE_DOOR_M, WIDE_WINDOW_M } from "./room3d.js";
 
 // 가구 모델·무늬를 받는 중인지 (3D를 다 그렸는지 알릴 때 쓴다)
 let assetsLoading = false;
@@ -1533,11 +1533,12 @@ export function makeViewer(el, handlers = {}) {
       return name ? { type: "wall", id: wallChainMode ? wallChainInfo().byId.get(name)?.wall_id || name : name, opening: at.opening, xz: wallSide(w) } : null;
     }
     // 면만 맞힌다: 고른 물건의 테두리 선은 1 m 밖에서도 맞은 것으로 쳐서, 옆 물건을 눌러도 고른 물건이 다시 잡혔다
-    const hit = ray.intersectObjects(targets, true).find((h) => {
+    let hit = ray.intersectObjects(targets, true).find((h) => {
       if(!h.object.isMesh)return false;
       for(let node=h.object;node;node=node.parent)if(!node.visible)return false;
       return true;
     });
+    if (hit && model && wallBlocks(model, ray.ray, hit.distance, wallSeen())) hit = null; // 벽에 가려진 건너편 물건은 안 골라진다 (지예 12-22)
     // 하우니 포인터: 벽도 고른다. 앞에 놓인 물건이 더 가까우면 그 물건, 문·창 구멍을 누르면 그 문·창
     const aimed = aimWalls && model && aimWall(hit);
     if (aimed) return { type: "wall", id: chainId(aimed.w.name), opening: aimed.at.opening, xz: wallSide(aimed.w) };
@@ -1588,7 +1589,7 @@ export function makeViewer(el, handlers = {}) {
     const targets = [];
     model?.traverse((o) => { if (o.isMesh && o.visible && !o.userData.shared && !o.userData.replaced && (o.userData?.kind === "object" || o.userData?.kind === "window")) targets.push(o); });
     products.traverse((o) => { if (o.isMesh && o.visible && o.userData.placementId) targets.push(o); }); // 놓은 가구도 (치울 수 있는지는 화면이 정한다)
-    const o = ray.intersectObjects(targets, false)[0]?.object;
+    const h = ray.intersectObjects(targets, false)[0], o = h && !(model && wallBlocks(model, ray.ray, h.distance, wallSeen())) ? h.object : null; // 벽 건너편은 ✕ 안 띄움
     if (o?.userData.placementId) return { type: "placement", id: o.userData.placementId };
     return o ? { type: o.userData.kind, id: o.name, top: [o.position.x, o.position.y + o.scale.y / 2, o.position.z] } : null;
   };
