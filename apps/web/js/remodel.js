@@ -3970,7 +3970,7 @@ export async function customer(pid) {
     if(!s){viewer.setPlacementPreview?.(null);return;}
     const checked = s.checked, inCabinet = !!checked?.cabinet_id;
     const geo=catalogGeometry(s),verdict=!geo.okay&&!inCabinet?'no_fit':checked?.verdict || 'unknown';
-    const res=s.pose?{sku:s.sku,size_m:inCabinet && checked.size_m ? checked.size_m : s.size_m,pose:inCabinet && checked.pose ? checked.pose : s.pose,base_m:inCabinet ? checked.base_m || 0 : s.base_m || 0,hex:s.hex,verdict,floor_preview:!s.surface && !inCabinet,drop_m:s.checked?.drop_m,env_m:s.checked?.env_m,cab:s.checked?.cab}:null;
+    const res=s.pose?{sku:s.sku,size_m:inCabinet && checked.size_m ? checked.size_m : s.size_m,pose:inCabinet && checked.pose ? checked.pose : s.pose,base_m:inCabinet ? checked.base_m || 0 : s.base_m || 0,hex:s.hex,verdict,floor_preview:!s.surface && !inCabinet,drop_m:s.checked?.drop_m,env_m:s.checked?.env_m,cab:s.checked?.cab,tabletop:tabletop(s.sku) && !s.requiredSurface && !inCabinet}:null; // tabletop: 끌면 장·탁자 윗면을 따라 오르내린다
     viewer.setPlacementPreview?.(res);
     const el=document.getElementById('ghost');
     if(el&&pv)el.innerHTML=res?placedSvg({center_xz:s.pose.center_xz,yaw_rad:s.pose.yaw_rad,size_m:s.size_m,verdict},pv.sw,false,true):'';
