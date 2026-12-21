@@ -82,9 +82,10 @@ from .service_laundry import LaundryMixin
 from .service_photoreal import PhotorealMixin
 from .service_runs import RunMixin, app_out
 from .service_cabagent import CabAgentMixin
-from .service_walls import WallMixin, unpaint_built_walls
+from .service_walls import WallMixin, hidden_aside, hidden_back, unpaint_built_walls
 from .service_sites import SiteMixin
 from .service_target import TargetMixin
+from .service_space import SpaceMixin
 from .service_furniture_style import FurnitureStyleMixin
 from .service_agent import AgentMixin
 from .service_paint import PaintMixin
@@ -227,7 +228,7 @@ PLAN_SCALE_OK = (0.9, 1.1)  # 치수가 적힌 도면: 스캔을 이 배율 밖�
 class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin, CatalogPlacementMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin, GroupMixin, SelectionMixin, KitchenMixin,
               AssemblyMixin, ClosetMixin, LayoutMixin, PlanMixin, AreaMixin, AsmEditMixin, ReferenceMixin, HomeMixin, WallMixin, VisitMixin,
               AlternativesMixin, SiteMixin, TargetMixin, HandoverMixin, AgentMixin, CabAgentMixin, PaintMixin, FurnitureStyleMixin,
-              KitchenVisionMixin):
+              SpaceMixin, KitchenVisionMixin):
     def __init__(self, storage: Path | None = None, catalog: Catalog | None = None, fit_cfg: FitConfig | None = None,
                  stylist=None, product_reader=None, benefit_client: LgbClient | None = None):
         self.root = Path(storage or config.storage_dir())
@@ -3141,9 +3142,9 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
     def set_opening_hidden(self, pid: str, opening_id: str, hidden: bool = True) -> dict:
         """스캔·도면에서 읽은 문·창을 없앤다(벽으로 메운다). 잘못 읽은 문도 지울 수 있다. 되돌리면 다시 생긴다."""
         room, p = self.get_room(pid), self.get_project(pid)
-        if not any(o.opening_id == opening_id for o in room.openings):
-            raise NotFound(f"문·창 없음: {opening_id}")
         hs = p["scene_state"].setdefault("hidden_openings", [])
+        if not any(o.opening_id == opening_id for o in room.openings) and (hidden or opening_id not in hs):
+            raise NotFound(f"문·창 없음: {opening_id}")  # 지운 뒤 그 자리를 새 문·창이 차지해 빠진 것은 되살리기만 받는다 (되살릴 것 없이 목록에서 뺀다)
         if hidden and opening_id not in hs:
             hs.append(opening_id)
         if not hidden and opening_id in hs:
@@ -3165,8 +3166,9 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         if op is None:
             raise NotFound(f"문·창 없음: {opening_id}")
         name = "창" if op.type == "window" else "문"
+        live, hidden = hidden_aside(room, p)  # 지운 문·창 자리로도 옮기고 넓힌다
         try:
-            fixed = resize_opening(room, opening_id, width_m, height_m, sill_m, style, offset_m, wall_id)
+            fixed = hidden_back(resize_opening(live, opening_id, width_m, height_m, sill_m, style, offset_m, wall_id), hidden, {opening_id})
         except KeyError:
             raise NotFound(f"벽 없음: {wall_id}")
         except NoRoom:

@@ -173,6 +173,9 @@ class DesignMixin:
         cands = [c for c in got.get("candidates") or []
                  if c.get("can_preview", True) and (c.get("assessment") or {}).get("installation", {}).get("status") != "blocked"]
         ok = [c for c in cands if c["layout"] in rule["allowed"]]
+        bent = None
+        if not ok and cands and space.get("forced"):  # 고른 벽에서 평수 기준 형태가 안 나오면 나오는 형태로, 그렇다고 알린다
+            ok, bent = cands, rule["why"]
         order = {k: i for i, k in enumerate(rule["prefer"])}
         photo_layout = (photo.get("layoutPreferences") or {}).get("primary") if photo else None
         ok.sort(key=lambda c: (bool(photo_layout and c["layout"] != photo_layout),
@@ -183,6 +186,7 @@ class DesignMixin:
         c = ok[0]
         inst = (c.get("assessment") or {}).get("installation") or {}
         return {"space": "kitchen", "status": "check" if inst.get("status") == "check" else "ok", "layout": c["layout"],
+                "bent": bent and f"고른 벽에 맞춰 {c['layout_ko']}으로 했어요 (평수 기준: {bent})",
                 "layout_ko": c["layout_ko"], "wall_id": c["walls"][0]["wall_id"], "walls": [w["wall_id"] for w in c["walls"]],
                 "spec": c["spec"], "apps_spec": c["apps"], "clears": c.get("clears") or [], "unplaced": c.get("unplaced") or [],
                 "reference_result": c.get("reference_result") or {}, "why": (c.get("score") or {}).get("why") or {}}
@@ -317,6 +321,10 @@ class DesignMixin:
                                      if "kitchen" in spaces else ([], [], []))
         skus = [a["sku"] for a in apps]
         space = self._space(room, p) if "kitchen" in spaces else {"kitchen_wall": None, "clear": []}
+        if "kitchen" in spaces and req.get("wall_id"):  # 포인터로 고른 벽을 주방 벽으로 (하우니 공간 꾸미기)
+            # 먼저 치운 경우(공간 꾸미기 '치우고')는 더 철거할 것이 없다. 영역 밖 물건을 철거 목록에 올려 막히지 않게
+            clear = req["clear_ids"] if req.get("clear_ids") is not None else [o.object_id for o in self._clear_objs(room, p, req["wall_id"])]
+            space = {**space, "kitchen_wall": req["wall_id"], "clear": clear, "forced": True}
         tags = style_tags()
         photo = req.get("photo_ref")  # 붙인 사진 분석 (레퍼런스 찾기를 대신한다)
         if photo:
@@ -608,7 +616,9 @@ class DesignMixin:
         return {"preview": True, "plan": plan, "scene_state": q["scene_state"], "notes": notes,
                 "direct_cabinets": self._direct_cabinets(p, plan)}
 
-    def design_apply(self, pid: str, plan_id: str, confirm: bool = False) -> dict:
+    def design_apply(self, pid: str, plan_id: str, confirm: bool = False, before: dict | None = None,
+                     empty_bays: bool = False) -> dict:
+        """before: 되돌리기로 돌아갈 장면 (하우니 공간 꾸미기가 먼저 치운 것까지 한 번에). empty_bays: 가전 칸을 비워 둔다"""
         from .accounts import Conflict
         from .service import Invalid
         p0 = self.get_project(pid)
@@ -618,13 +628,17 @@ class DesignMixin:
         p0, plan, q, notes = self._design_ready(pid, plan_id)
         if q is None:
             raise Invalid(" · ".join(notes) or "지금 집에서는 이 안을 놓을 수 없어요. 다시 만들어 주세요")
+        if plan.get("can_apply") is False:  # 주방을 못 놓은 안에 식탁·마감만 들어가 '꾸미다 만' 집이 되지 않게
+            raise Invalid(" · ".join(plan.get("left_out") or []) or "이 안은 지금 집에 놓을 수 없어요")
+        if empty_bays:
+            q["scene_state"]["placements"] = [x for x in q["scene_state"]["placements"] if not x.get("in_cab")]
         for r in q["scene_state"].get("cab_runs") or []:
             if r["run_id"].startswith("run_new"):
                 r["by_hauni"] = True
         if any(x["space"] == "kitchen" and x["status"] != "blocked" for x in plan["parts"]):
             q["scene_state"].setdefault("kitchen", {})["scope"] = "full"
         self._renumber(q)
-        self._asm_remember(p0, q, finishes=True)  # 장·가전·철거·벽지·바닥을 되돌리기 한 번에
+        self._asm_remember(before or p0, q, finishes=True)  # 장·가전·철거·벽지·바닥을 되돌리기 한 번에
         saved = copy.deepcopy(p0["scene_state"].get(KEY) or {})
         saved["applied"] = plan["plan_id"]
         q["scene_state"][KEY] = saved

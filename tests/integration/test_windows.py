@@ -152,6 +152,64 @@ def test_opening_slides_along_its_wall(c, pid):
     assert c.put(f"/api/projects/{pid}/openings/win1/size", json={"offset_m": -1}).status_code == 422
 
 
+def _ops(c, pid):
+    return {o["opening_id"]: o for o in c.get(f"/api/projects/{pid}/room").json()["openings"]}
+
+
+@pytest.mark.parametrize("kind", ["window", "door"])
+def test_new_opening_goes_right_where_a_removed_window_was(c, pid, kind):
+    # 지예 12-22: 지운 창 자리에 다른 창이 안 놓였다. 지운 창은 벽으로 메운 자리라 비어 있는 것으로 본다
+    win = _ops(c, pid)["win1"]
+    c.put(f"/api/projects/{pid}/openings/win1/hidden", json={"hidden": True})
+    at = round(win["offset_m"] + win["width_m"] - 0.6 - 0.02, 3)  # 지운 창 오른쪽 끝에 붙여 좁게 (겹침이 커서 바뀌는 길이 아니어도)
+    for off in (win["offset_m"], at):
+        r = c.post(f"/api/projects/{pid}/walls/{win['wall_id']}/openings", json={"type": kind, "width_m": 0.9 if kind == "door" else 0.6, "offset_m": off})
+        assert r.status_code == 200, r.text
+        assert _ops(c, pid)[r.json()["opening_id"]]["offset_m"] == pytest.approx(off, abs=1e-3)
+        c.post(f"/api/projects/{pid}/walls/undo")
+
+
+def test_new_window_beside_a_removed_window_is_not_pushed_away(c, pid):
+    win = _ops(c, pid)["win1"]
+    c.put(f"/api/projects/{pid}/openings/win1/hidden", json={"hidden": True})
+    at = round(win["offset_m"] + win["width_m"] - 0.03, 3)  # 지운 창과 3 cm만 겹친다
+    r = c.post(f"/api/projects/{pid}/walls/{win['wall_id']}/openings", json={"type": "window", "width_m": 0.6, "offset_m": at})
+    assert r.status_code == 200, r.text
+    assert _ops(c, pid)[r.json()["opening_id"]]["offset_m"] == pytest.approx(at, abs=1e-3)
+
+
+def test_window_can_be_moved_and_widened_into_a_removed_windows_place(c, pid):
+    win = _ops(c, pid)["win1"]
+    r = c.post(f"/api/projects/{pid}/walls/{win['wall_id']}/openings", json={"type": "window", "width_m": 0.6, "offset_m": 0.1})
+    assert r.status_code == 200, r.text
+    new = r.json()["opening_id"]
+    c.put(f"/api/projects/{pid}/openings/win1/hidden", json={"hidden": True})
+    r = c.put(f"/api/projects/{pid}/openings/{new}/size", json={"offset_m": win["offset_m"] + 0.5})
+    assert r.status_code == 200, r.text
+    assert _ops(c, pid)[new]["offset_m"] == pytest.approx(win["offset_m"] + 0.5, abs=1e-3)
+    r = c.put(f"/api/projects/{pid}/openings/{new}/size", json={"width_m": 2.0})
+    assert r.status_code == 200, r.text
+    assert _ops(c, pid)[new]["width_m"] == pytest.approx(2.0, abs=1e-3)
+    # 지운 창 자리를 새 창이 차지해 지운 창은 빠졌다. '지운 것 되돌리기'는 오류 없이 목록에서만 뺀다
+    assert "win1" not in _ops(c, pid)
+    assert c.put(f"/api/projects/{pid}/openings/win1/hidden", json={"hidden": False}).status_code == 200
+    assert state(c, pid)["hidden_openings"] == [] and "win1" not in _ops(c, pid)
+
+
+def test_window_dragged_from_another_wall_lands_on_a_removed_windows_place(c, pid):
+    room = c.get(f"/api/projects/{pid}/room").json()
+    win = next(o for o in room["openings"] if o["opening_id"] == "win1")
+    busy = {o["wall_id"] for o in room["openings"]}
+    other = max((w for w in room["walls"] if w["wall_id"] not in busy),
+                key=lambda w: ((w["end"][0] - w["start"][0]) ** 2 + (w["end"][1] - w["start"][1]) ** 2))
+    new = c.post(f"/api/projects/{pid}/walls/{other['wall_id']}/openings", json={"type": "window", "width_m": 1.2, "offset_m": 0.3}).json()["opening_id"]
+    c.put(f"/api/projects/{pid}/openings/win1/hidden", json={"hidden": True})
+    r = c.put(f"/api/projects/{pid}/openings/{new}/size", json={"wall_id": win["wall_id"], "offset_m": win["offset_m"] + 0.4})
+    assert r.status_code == 200, r.text
+    got = _ops(c, pid)[new]
+    assert (got["wall_id"], got["offset_m"]) == (win["wall_id"], pytest.approx(win["offset_m"] + 0.4, abs=1e-3))
+
+
 def test_dragged_window_can_land_on_another_wall_and_go_back(c, pid):
     # 지예 12-16: 끌다가 다른 벽에 놓으면 그 벽으로. 되돌리기는 같은 길로 원래 벽·자리를 보낸다
     room = c.get(f"/api/projects/{pid}/room").json()

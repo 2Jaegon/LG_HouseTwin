@@ -214,3 +214,22 @@ test('맞춤장: 둘 자리가 없으면 설계 창을 열지 않고, 걸린 가
   await b2.children.at(-1).querySelectorAll('[data-cab]').at(-1).onclick();
   assert.deepEqual(calls.at(-1), ['otherWall', '냉장고를 포함한 맞춤장']);
 });
+
+test('커서가 끝나면 대화창은 시작할 때 그대로: 계산 중에 X로 닫은 대화창은 다시 열지 않는다, 건너뛰기 손잡이는 뗀다', async () => {
+  const addE = globalThis.addEventListener, removeE = globalThis.removeEventListener;
+  try {
+    for (const open of [true, false]) {
+      cabEnv();
+      const on = new Set();
+      globalThis.addEventListener = (t, f) => on.add(`${t}:${f}`);
+      globalThis.removeEventListener = (t, f) => on.delete(`${t}:${f}`);
+      let isOpen = open;
+      const opens = [];
+      const flow = agentFlow(cabDeps([], cabPlanOk(), { botOpen: () => isOpen, openBot: (o) => { isOpen = o; opens.push(o); } }));
+      await flow.start(cabNode(), { action: 'cabinet', step: 'edit', message: '다시 짤게요.', cab: { wall_id: 'w5', toward_xz: [3.5, 2], prompt: '#866c2 맞춤장', answers: {} }, answers: { apps: ['G646'] } });
+      assert.equal(isOpen, open, open ? '열려 있던 대화창은 다시 연다' : '닫아 둔 대화창은 닫힌 채로');
+      assert.equal(opens[0], false, '커서가 움직이는 동안은 닫는다');
+      assert.equal(on.size, 0, '건너뛰기 손잡이가 남지 않는다');
+    }
+  } finally { globalThis.addEventListener = addE; globalThis.removeEventListener = removeE; }
+});

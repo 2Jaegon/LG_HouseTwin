@@ -565,7 +565,25 @@ class RunMixin:
                 if not 0 <= j < len(ids):
                     continue
                 o = cfgs[ids[j]]
-                if band(o) != want_band or KINDS[o["kind"]].get("host") or o["outer_mm"]["d"] == c["outer_mm"]["d"]:
+                if band(o) != want_band or o["outer_mm"]["d"] == c["outer_mm"]["d"]:
+                    continue
+                if KINDS[o["kind"]].get("host"):
+                    # 가전 칸끼리(냉장고장 + 김치냉장고장): 얕은 칸을 깊은 칸에 맞춘다. 가전 칸은 몸체보다 얕게 줄일 수 없다 (지예 12-22)
+                    if want_band != "tall":
+                        continue
+                    k = i if o["outer_mm"]["d"] > c["outer_mm"]["d"] else j
+                    x, d = cfgs[ids[k]], max(o["outer_mm"]["d"], c["outer_mm"]["d"])
+                    if x.get("mode") == "existing":
+                        notes.append(f"{self._cab_label(x)}은 실측한 기존 장이라 깊이를 그대로 뒀어요")
+                        continue
+                    old_d = x["outer_mm"]["d"]
+                    try:
+                        cfgs[ids[k]] = self._cab_cfg({**copy.deepcopy(x), "outer_mm": {**x["outer_mm"], "d": d}})
+                    except Exception:
+                        notes.append(f"{self._cab_label(x)} 깊이를 {d:,} mm로 바꿀 수 없어 그대로 뒀어요")
+                        continue
+                    c = cfgs[mid]
+                    notes.append(f"{self._cab_label(x)} 깊이를 {old_d:,} → {d:,} mm로 바꿔 옆 가전 칸과 앞면을 맞췄어요")
                     continue
                 label = self._cab_label(o)
                 if o.get("mode") == "existing":

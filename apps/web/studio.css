@@ -2362,6 +2362,16 @@ body:has(.studio.app :is(.order-sheet, .pd-modal):not([hidden])) .bot { display:
 .wm .sz-presets { display: flex; flex-wrap: wrap; gap: 6px; }
 .wm .sz-presets .chip { min-height: 32px; padding: 5px 11px; font-size: 12.5px; background: var(--warm-grey); border-color: transparent; }
 .wm .sz-presets .chip.on { background: var(--lg); border-color: var(--lg); color: #fff; } /* 고른 창 종류·든 창·문이 눌린 채로 보이게 */
+/* 넣을 창·문 버튼: 위에 선 그림, 아래 이름 (지예 12-22). 그림은 Hairline 방식: 선만, 창·문 테두리만 진하게 */
+.wm .sz-presets:has(.op-tile) { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); }
+.wm .sz-presets .op-tile { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 6px 7px; border-radius: 10px; line-height: 1.2; }
+.op-tile .op-ic { width: 66px; height: 50px; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.op-tile .op-ic path, .op-tile .op-ic circle { vector-effect: non-scaling-stroke; }
+.op-tile .op-ic .oi-s { stroke-opacity: .55; }
+.op-tile .op-ic .oi-c { stroke-opacity: .28; }
+.op-tile .op-ic circle.oi-h { fill: currentColor; stroke: none; }
+.op-tile .op-ic .oi-f { fill: var(--warm-grey); }
+.op-tile.on .op-ic .oi-f { fill: var(--lg); }
 /* 창·문 모드 고른 창·문: 위에 '위치 조정'·'디자인' 탭, 문 그림 위에 폭·옆에 높이 칸 (지예 12-16 스케치), 맨 아래 삭제 */
 .wm .op-sel { border-top: 0; padding-top: 0; }
 .wm .op-tabs { margin: 0 0 14px; }
@@ -2495,8 +2505,13 @@ button[aria-busy="true"]::after { content: ""; display: inline-block; width: .85
 .studio.hd-on .bot .bot-panel { width: min(410px, calc(32vw - 10px)); max-height: calc(100dvh - var(--topbar) - 80px); height: calc(100dvh - var(--topbar) - 80px); }
 .studio.hd-on .bot:not(.open) .bot-panel { display: none; }
 /* 하우니가 짠 맞춤장을 설계 창에 띄운 동안: 대화창을 숨기지 않고 오른쪽에 둔다 (만족할 때까지 이어서 고친다, 지예 12-21) */
-.studio.run-on.cab-talk:not(.hd-on) .bot { display: flex !important; top: calc(var(--topbar) + 60px); right: 10px; bottom: 10px; }
-.studio.run-on.cab-talk:not(.hd-on) .bot.open .bot-panel { width: min(380px, 30vw); height: calc(100dvh - var(--topbar) - 80px); max-height: none; }
+/* 닫으면 하우니 단추는 원래 자리(오른쪽 아래)로. 오른쪽 칸 자리는 열린 대화창만 쓴다 */
+.studio.run-on.cab-talk:not(.hd-on) .bot { display: flex !important; }
+/* 폰은 30vw 칸이 너무 좁아 X가 화면 밖으로 나간다: 오른쪽 칸은 넓은 화면만, 폰은 평소 앱 대화창 크기 */
+@media (min-width: 901px) {
+  .studio.run-on.cab-talk:not(.hd-on) .bot.open { top: calc(var(--topbar) + 60px); right: 10px; bottom: 10px; }
+  .studio.run-on.cab-talk:not(.hd-on) .bot.open .bot-panel { width: min(380px, 30vw); height: calc(100dvh - var(--topbar) - 80px); max-height: none; }
+}
 .studio.run-on.cab-talk:not(.hd-on) .bot.open :is(.bot-btn, .bot-hint) { display: none !important; }
 .studio.hd-photo-only .run-ed, .studio.hd-photo-only .hd-toggle { display: none; }
 .hd-toggle { display: none; }
@@ -2742,4 +2757,54 @@ button[aria-busy="true"]::after { content: ""; display: inline-block; width: .85
 .ag-sum { margin: 6px 0 8px; padding: 0; list-style: none; font-size: 12.5px; font-variant-numeric: tabular-nums; }
 .ag-sum li { padding: 2px 0; color: var(--ink); }
 .ag-sum li + li { border-top: 1px dashed var(--line); }
+/* 답한 질문은 한 줄 꼬리표로 접는다 (질문 글은 툴팁). 되묻는 동안 대화가 길어지지 않게 */
+.ag-ask.ag-done { display: inline; }
+.ag-a { display: inline-flex; align-items: baseline; gap: 4px; margin: 4px 4px 0 0; padding: 2px 8px 2px 4px; border: 1px solid var(--line); border-radius: 999px; font-size: 12.5px; color: var(--ink); }
+.ag-a .ag-step { min-width: 0; margin: 0; padding: 0 4px; border-radius: 999px; background: var(--line); font-size: 10.5px; }
+.ag-a b { font-weight: 600; }
+.ag-a small { color: var(--graphite); font-size: 11px; }
+.ag-go small, .sp-go small { margin-left: 6px; font-weight: 400; font-size: 11.5px; color: var(--graphite); }
 @media (prefers-reduced-motion: reduce) { .ag-ring { animation: none; opacity: 0; } .ag-cursor, .ag-arrow { transition: none; } }
+
+/* 하우니로 공간 꾸미기 (haunispace.js): 고른 벽 꼬리표 → 스타일 타일 → 요약 줄 → 빈 가전 칸. 글은 숫자·판정만 */
+.sp-card { display: grid; gap: 8px; }
+.sp-card.sp-old { opacity: .55; }
+.sp-card p { margin: 0; }
+.sp-intent { display: flex; flex-wrap: wrap; gap: 4px; }
+.sp-intent span { padding: 1px 8px; border: 1px solid var(--line); border-radius: 999px; font-size: 11.5px; color: var(--graphite); font-variant-numeric: tabular-nums; }
+.sp-intent span:first-child { border-color: var(--ink); color: var(--ink); font-weight: 600; }
+.sp-q { font-weight: 600; }
+.sp-styles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.sp-style { display: grid; gap: 5px; align-content: start; min-height: 64px; padding: 6px 7px 7px; border: 1px solid var(--line); border-radius: 10px; background: #fff;
+  font: inherit; color: var(--ink); text-align: left; cursor: pointer; }
+.sp-style:hover { border-color: var(--graphite); }
+.sp-style:focus-visible, .sp-opts .chip:focus-visible { outline: 2px solid var(--lg); outline-offset: 2px; }
+.sp-style.sp-rec { border-color: var(--lg); }
+.sp-style b { font-size: 13px; }
+.sp-style small { justify-self: start; font-size: 10.5px; font-weight: 600; color: var(--lg); }
+.sp-sw { display: flex; height: 20px; border-radius: 5px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(29, 28, 26, .08); }
+.sp-sw i { flex: 1; }
+.sp-look { display: flex; align-items: center; gap: 8px; }
+.sp-look .sp-sw { width: 64px; height: 14px; }
+.sp-go { color: var(--ink); font-weight: 600; }
+.sp-sum { display: grid; margin: 0; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.sp-sum div { display: grid; grid-template-columns: 52px 1fr; gap: 8px; padding: 3px 0; border-top: 1px dashed var(--line); }
+.sp-sum div:first-child { border-top: 0; }
+.sp-sum dt { color: var(--graphite); }
+.sp-sum dd { margin: 0; color: var(--ink); }
+.sp-note { font-size: 11.5px; color: var(--graphite); }
+.sp-bay { padding-top: 8px; border-top: 1px solid var(--line); }
+.sp-bay > p { display: flex; align-items: baseline; gap: 6px; margin-bottom: 6px; }
+.sp-w { font-size: 12px; color: var(--graphite); font-variant-numeric: tabular-nums; }
+.sp-v { margin-left: auto; padding: 1px 8px; border-radius: 999px; background: var(--fit-bg); color: var(--fit); font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+.sp-v.sp-empty { background: none; border: 1px dashed var(--graphite); color: var(--graphite); font-weight: 500; }
+.sp-v.v-conditional { background: var(--cond-bg); color: var(--cond); }
+.sp-v.v-no_fit { background: var(--nofit-bg); color: var(--nofit); }
+.sp-v.v-unknown { background: none; border: 1px solid var(--line); color: var(--graphite); }
+.sp-why { margin: -2px 0 6px !important; font-size: 12px; color: var(--graphite); }
+.sp-opts .chip { height: auto; min-height: 36px; max-width: 100%; white-space: normal; text-align: left; }
+.sp-opts .chip em { display: block; font-style: normal; font-size: 11px; color: var(--graphite); font-variant-numeric: tabular-nums; }
+.sp-opts .chip small { margin-left: 4px; font-size: 10.5px; font-weight: 600; color: var(--lg); }
+.sp-opts .chip.sp-rec { border-color: var(--lg); }
+.sp-opts .chip.on { background: var(--lg-soft); border-color: var(--lg); color: var(--lg-deep); }
+@media (pointer: coarse) { .sp-style, .sp-opts .chip { min-height: 44px; } }

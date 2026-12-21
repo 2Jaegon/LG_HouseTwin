@@ -2294,6 +2294,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     if (onlyProposal() || !(st.dirty || st.pending)) return close();
     if (st.pending && !st.dirty) { dropPending(false); return close(); }
     st.folded = false; st.leaving = true; render();
+    mount.scrollTop = 0; mount.querySelector("#reLeaveSave")?.focus(); // 판을 내려 둔 채 X를 눌러도 물음이 보이게 (머리 바로 아래)
   };
 
   const wid0 = start.wall_id || start.run?.wall_id;

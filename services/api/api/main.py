@@ -1032,6 +1032,21 @@ def agent_cabinet(pid: str, body: CabPlanIn, s: Service = S):
     return s.cab_plan(pid, body.wall_id, body.toward_xz, body.answers.model_dump())
 
 
+class SpaceDesignIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    space: Literal["kitchen"] = "kitchen"
+    wall_id: str = Field(max_length=40)
+    style: str = Field(max_length=30)
+    clear: bool = False  # 고른 벽 앞 가구·가전을 치우고
+    fill: bool = False   # 가전 칸에 추천 가전까지 (아니면 비워 둔다)
+
+
+@app.post("/api/projects/{pid}/space-design")
+def space_design(pid: str, body: SpaceDesignIn, s: Service = S):
+    """하우니로 공간 꾸미기: 치우기 + 스타일 장·마감 + 가전 칸 (되돌리기 한 번). 못 꾸미면 ok=false, 아무것도 안 바뀜"""
+    return s.space_design(pid, body.model_dump())
+
+
 class DesignApplyIn(BaseModel):
     confirm: bool = False  # 직접 놓은 장을 바꾸게 되면 한 번 묻고, 고객이 '바꾸기'를 누르면 true
 

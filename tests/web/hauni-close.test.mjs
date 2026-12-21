@@ -63,3 +63,14 @@ test('설계 판 머리: 접기 다음 맨 끝에 닫기 X 하나, 화면 읽기
   assert.match(head, /id="reCancel"[^>]*aria-label="[^"]*닫기"/);
   assert.match(wallrun, /requestClose: askClose/, '바깥 X도 같은 닫기 확인을 쓴다');
 });
+
+test('설계 판 X: 저장 안 한 변경 물음은 판을 아래로 내려 둔 채 눌러도 보이게 맨 위로 올리고 저장하고 닫기에 포커스', () => {
+  let focused = null;
+  const st = { writing: false, dirty: true, pending: null, folded: true, leaving: false };
+  const mount = { scrollTop: 480, querySelector: (s) => (s === '#reLeaveSave' ? { focus: () => { focused = s; } } : null) };
+  const scope = { closed: false, st, mount, onlyProposal: () => false, render: () => {}, close: () => assert.fail('묻지 않고 닫으면 안 된다'), dropPending: () => {} };
+  vm.runInNewContext(`${lineOf(wallrun, 'const askClose = () =>')}\naskClose();`, scope);
+  assert.equal(st.leaving, true, '저장 안 한 변경은 그대로 묻는다');
+  assert.equal(mount.scrollTop, 0, '물음 줄이 판 맨 위(머리 바로 아래)에 보인다');
+  assert.equal(focused, '#reLeaveSave');
+});

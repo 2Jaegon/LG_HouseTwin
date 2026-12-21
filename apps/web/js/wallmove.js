@@ -301,6 +301,12 @@ function freeSpans(op, walls, openings) {
   return free;
 }
 
+/** 화면에 있는 문·창만: 지운 것(hidden_openings)은 벽으로 메운 자리라 넣고 옮길 자리를 셀 때 빈 칸으로 본다 (서버 hidden_aside와 같다) */
+export function shownOpenings(openings, hidden) {
+  const gone = new Set(hidden || []);
+  return gone.size ? openings.filter((o) => !gone.has(o.opening_id)) : openings;
+}
+
 /** 창·문이 지금 있는 빈 칸 [a, b] m: 양 끝을 넓힐 수 있는 끝 (옆 문·창을 건너뛰지 않는다) */
 export function openingSpan(op, walls, openings) {
   const free = freeSpans(op, walls, openings), mid = op.offset_m + op.width_m / 2;
