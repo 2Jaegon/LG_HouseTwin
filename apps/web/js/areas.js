@@ -178,6 +178,14 @@ export function areaAt(p, zones = [], rooms = []) {
   return r ? { key: `room:${r.room_id}`, name: r.name, polygon: r.polygon } : null;
 }
 
+/** 벽지·바닥 탭에서 p를 눌렀을 때 칠할 곳 (3D·평면도 공통): 그 자리가 든 곳 전체(겹치면 작은 것), 이미 고른 곳이면 푼다(null).
+ *  밖을 누르면 고른 게 있을 때 null(풀기), 없으면 undefined(할 일 없음) */
+export function paintPickAt(p, places = [], cur = null) {
+  const r = p && places.filter((q) => inPoly(p, q.polygon)).sort((a, b) => a.area_m2 - b.area_m2)[0];
+  if (r) return pickAgain(cur, r.room_id);
+  return cur ? null : undefined;
+}
+
 /** 벽지·바닥을 칠할 곳. 영역을 그렸으면 그린 영역 그대로(벽면은 zone_sides), 없으면 벽으로 닫힌 방(GET /rooms의 rooms·sides).
  *  돌려줌 { places: [{room_id, name, polygon, area_m2, purpose?}], sides, zoned } (영역이면 room_id = zone_id) */
 export function paintPlaces(rs = {}, zones = []) {

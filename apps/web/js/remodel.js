@@ -46,7 +46,7 @@ import { loadFailInfo } from "./loadfail.js";
 import { floorplanBox, installRequestBox, installCheck } from "./pages.js";
 import { viewTurnDeg } from "./planmath.js";
 import { openPlanFit, resultSentence } from "./planfit.js";
-import { ZONE_HEX, paintPlaces, pickAgain, placedText, roomGroups, spotText } from "./areas.js";
+import { ZONE_HEX, paintPickAt, paintPlaces, placedText, roomGroups, spotText } from "./areas.js";
 import { homeMarks, openHomePanel, utilityOrderHtml, utilitySideHtml, wireUtilityOrder } from "./homeinfo.js";
 import { MADE } from "./sceneready.js";
 import { guideHtml, guideState, zonesOrFill } from "./setupguide.js";
@@ -783,10 +783,9 @@ export async function customer(pid) {
       // 장 안 제품을 누르면 그 제품을 고른다 (문 열어 보기·상세). 끌면 장과 같이 움직인다 (onGrab의 cabHost, 지예 12-17)
       if (wallPicking) { if (hit?.type === "wall") removeAt(hit.id, hit.opening, event); return; }
       if (wallMatPick) { if (hit?.type === "wall") chooseWallMat(hit.id); return; }
-      if (roomPicking() && !armed && !viewer.held() && hit?.type !== "placement" && hit?.type !== "object") { // 벽지 탭: 바닥·벽을 누르면 그 방을 칠할 곳으로
-        const r = roomAt(viewer.roomPointAt(event));
-        if (r) { pickPaintRoom(pickAgain(paintRoom, r.room_id)); return; } // 고른 방을 다시 누르면 푼다
-        if (paintRoom) pickPaintRoom(null); // 방 밖을 누르면 푼다
+      if (roomPicking() && !armed && !viewer.held() && !(event?.ctrlKey || event?.metaKey || event?.shiftKey)) { // 벽지 탭: 바닥·벽(세운 벽·스캔 벽)·가구·문 어디를 눌러도 그 자리 영역(방) 전체를 칠할 곳으로
+        const id = paintPickAt(hit?.xz || viewer.roomPointAt(event), PL().places, paintRoom); // 고른 곳을 다시 누르거나 밖을 누르면 푼다
+        if (id !== undefined) { pickPaintRoom(id); return; }
       }
       if (point && floorAction(point)) return;
       if (hit?.type === "router") { if (mode === "move" && !armed) setHint("공유기를 누른 채 끌면 옮겨져요"); return; } // 누르기만으로는 들지 않는다 (지예 12-16: 옮기기는 잡고 끌기)
@@ -2098,7 +2097,6 @@ export async function customer(pid) {
     return out;
   };
   const inPoly = ([x, y], poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [ax, ay] = poly[i], [bx, by] = poly[j]; if ((ay > y) !== (by > y) && x < ax + ((y - ay) * (bx - ax)) / (by - ay)) c = !c; } return c; };
-  const roomAt = (p) => (p ? PL().places.filter((r) => inPoly(p, r.polygon)).sort((a, b) => a.area_m2 - b.area_m2)[0] || null : null);
   const manyPlaces = () => { const { places, zoned } = PL(); return places.length > (zoned ? 0 : 1); }; // 영역은 하나만 그려도 '집 전체'와 나눠 칠한다
   const roomPicking = () => libTab === "finish" && manyPlaces();
   // 영역은 평소 3D에 그리지 않는다. 영역·설비 창을 열었을 때만 그 창이 그린다 (지예 12-14. 빈 바닥을 누르면 영역을 띄우던 것은 뺐다)
@@ -3239,6 +3237,7 @@ export async function customer(pid) {
     }
     if (mode === "move") {
       if (floorAction(p)) return;
+      if (roomPicking() && !e.ctrlKey && !e.metaKey && !e.shiftKey) { const id = paintPickAt(p, PL().places, paintRoom); if (id !== undefined) { pickPaintRoom(id); return; } } // 벽지 탭: 평면도도 누른 영역 전체 (3D와 같게)
       const g = e.target.closest("[data-pl]"), og = !g && e.target.closest("[data-obj]");
       const hitId = g ? cabHost({ type: "placement", id: g.dataset.pl }).id : og ? og.dataset.obj : null, hitKind = g ? "placement" : "object";
       if (hitId && selTemp() && multi.has(hitId) && !armed && !e.ctrlKey && !e.metaKey && !e.shiftKey) { // 고른 것 여러 개 중 하나를 끌면 같이 (놓을 때 한 번에 검사)
@@ -6011,7 +6010,7 @@ export async function customer(pid) {
     // 칠할 곳: 집 전체 / 영역(없으면 방) 하나. 같은 종류(침실 1·2·3)는 한 묶음으로. 칩에는 그곳 벽지 색을 작게
     const groups = many ? roomGroups(places, zones || []) : [];
     const chip = (i, cls = "chip") => { const on = i.room_id === paintRoom, tone = painted[i.room_id]?.tone || floored[i.room_id]?.tone; return `<button class="${cls}${on ? " on" : ""}" data-room="${esc(i.room_id)}" role="radio" aria-checked="${on}" title="${esc(i.name)}">${tone ? `<i class="room-dot" style="background:${esc(tone)}"></i>` : ""}${esc(i.short)}</button>`; };
-    const where = many ? `<div class="room-pick" role="radiogroup" aria-label="칠할 곳" title="3D에서 ${zoned ? "영역" : "방"}을 눌러도 골라져요">
+    const where = many ? `<div class="room-pick" role="radiogroup" aria-label="칠할 곳" title="3D나 평면도에서 ${zoned ? "영역" : "방"} 안 아무 곳(벽·가구 포함)을 눌러도 그 ${zoned ? "영역" : "방"} 전체가 골라져요">
         <button class="chip${paintRoom ? "" : " on"}" data-room="" role="radio" aria-checked="${!paintRoom}">집 전체</button>
         ${groups.map((g) => (g.items.length === 1 ? chip(g.items[0]) : `<span class="room-seg" role="group" aria-label="${esc(g.label)}"><span class="room-seg-l">${esc(g.label)}</span>${g.items.map((i) => chip(i, "room-seg-b")).join("")}</span>`)).join("")}
       </div>${paintRoom ? `<p class="room-tip" title="다시 누르거나 Esc로 풀어요">${esc(roomLabel(paintRoom))} 벽과 바닥만 칠해요</p>` : ""}` : "";
