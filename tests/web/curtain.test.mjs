@@ -31,7 +31,7 @@ test('state badges, limited and relink', async () => {
   for (const b of relink.match(/<button[^>]*data-ct="[^"]+"[^>]*>/g)) assert.match(b, / disabled/);
   assert.match(relink, /다시 연결/); assert.match(relink, /data-ct-relink/);
   const ceiling = curtainPanelHtml({curtain: curtain({geometry_state: 'need_ceiling', rail: null, panels: null}), model: spec, windows});
-  assert.match(ceiling, /천장 높이 입력 필요/); assert.match(ceiling, /data-ct-ceiling/);
+  assert.match(ceiling, /천장 높이 입력 필요/); assert.match(ceiling, /data-ct-ceiling-edit/); assert.doesNotMatch(ceiling, /<input[^>]*data-ct-ceiling/);
   const ok = curtainPanelHtml({curtain: curtain(), model: spec, windows});
   assert.match(ok, /웹 배치 가능/); assert.doesNotMatch(ok, /data-ct="[^"]+"[^>]* disabled/);
   for (const st of STATES) {

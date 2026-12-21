@@ -135,10 +135,10 @@ const check = (name, ok, info = "") => {
   // ---- 2. 냉장고 → 위 수납장 → 옆 팬트리 ----
   await otherWall(FWALL.wall_id);
   check("냉장고가 정면도에 보인다 (장이 아니라 냉장고로)", !!(await page.$(`.el-fr[data-fid="${fid}"]`)) && (await mods()).length === 0);
-  // 천장 높이 확인 (스캔 값 그대로 / 없으면 2,400 입력)
-  if (!(await page.$("#reCeilOk"))) { await page.$eval("#reCeilEdit", (b) => b.click()); await wait(400); }
-  if (await page.$("#reCeilOk")) await click("#reCeilOk");
-  else if (await page.$("#reCeilIn")) await setNum("#reCeilIn", 2400);
+  // 천장 높이 확인: 벽 고치기 > 천장과 같은 저장(PUT /ceiling). 맞춤장 편집기에서는 고치지 않는다 (지예 12-22)
+  const setCeil = async (mm) => { await api(`/api/projects/${pid}/ceiling`, { base_mm: mm, base_source: "reported", base_confirmed: true }, "PUT"); await otherWall(sinkWall.wall_id); await otherWall(FWALL.wall_id); };
+  check("맞춤장 편집기에는 천장 높이 입력 칸이 없다", !(await page.$("#reCeilIn")) && !(await page.$("#reCeilOk")));
+  await setCeil(2400);
   const ceil = await page.evaluate(() => { const t = document.querySelector(".el-ceil text")?.textContent || ""; return Number(t.replace(/[^\d]/g, "")) || null; });
   check("천장 높이를 확인하면 정면도에 천장선", !!ceil, `${ceil} mm`);
   await tap(`.el-fr[data-fid="${fid}"]`);
@@ -182,20 +182,19 @@ const check = (name, ok, info = "") => {
     `냉장고 ${fr0.center_xz.map((v) => v.toFixed(2))} → ${fr1.center_xz.map((v) => v.toFixed(2))}`);
   check("냉장고 크기는 줄이지 않는다", JSON.stringify(fr0.size_m) === JSON.stringify(fr1.size_m));
   await shot("run_fridge_moved.png");
-  // 냉장고 위 공간이 모자라면: 위 수납장을 지우고 천장을 2,000 mm로 두면 추가가 거절된다
+  // 냉장고 위 공간이 모자라면: 천장을 2,000 mm로 두고 위 수납장을 지운 뒤 다시 넣으면 추가가 거절된다
+  await setCeil(2000);
   const overMid = await page.evaluate(() => [...document.querySelectorAll(".el-mod")].find((g) => g.getAttribute("aria-label").startsWith("냉장고 위"))?.dataset.mid);
   await tap(`.el-mod[data-mid="${overMid}"]`);
   await click('[data-act="del"]');
-  await page.$eval("#reCeilEdit", (b) => b.click()).catch(() => {}); await wait(300);
-  await setNum("#reCeilIn", 2000);
   await tap(`.el-fr[data-fid="${fid}"]`);
   await click("#reOverAdd");
   await wait(800);
   const toast = await page.evaluate(() => document.getElementById("toast")?.textContent || document.body.innerText.match(/냉장고 위 공간이[^\n]*/)?.[0] || "");
   m = await mods();
   check("냉장고 위 공간이 모자라면 수납장을 넣지 않고 까닭을 알린다", !m.some((x) => x.label.startsWith("냉장고 위")) && /냉장고 위 공간/.test(toast), toast.slice(0, 70));
-  // 천장은 다시 원래대로, 위 수납장 삭제는 저장하지 않는다
-  await setNum("#reCeilIn", ceil).catch(() => {});
+  // 천장은 다시 원래대로 (위 수납장 삭제는 저장하지 않는다)
+  await api(`/api/projects/${pid}/ceiling`, { base_mm: ceil, base_source: "reported", base_confirmed: true }, "PUT");
 
   // ---- 4. 필수 목록: 지우기 · 유지 · 저장 후 새로고침 ----
   // 저장 안 한 변경(위 수납장 삭제)은 버리고 닫는다

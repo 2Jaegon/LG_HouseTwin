@@ -126,11 +126,14 @@ test('놓은 뒤 판에서 같은 조명을 하나 더 들 수 있다',async()=>
   assert.equal(last.body.model,'floor1');assert.deepEqual(last.body.center_xz,[3,1]);assert.equal(last.body.dry_run,false);
   handle.dispose();
 });
-test('saving ceiling information preserves the already loaded real mounting surfaces',async()=>{
-  const {mountLighting}=await ui(),x=controller(),handle=mountLighting(x.host,x.ctx);await handle.ready;
-  x.host.querySelector('[data-light-model="table1"]').handlers.click();await x.arm([2,2],{});assert.match(x.host.innerHTML,/실제 식탁/);
-  x.host.querySelector('[data-light-ceiling]').value='2700';x.host.querySelector('[data-light-ceiling-source]').value='measured';x.host.querySelector('[data-light-ceiling-confirmed]').checked=true;
-  await x.host.querySelector('[data-light-ceiling-save]').handlers.click();assert.match(x.host.innerHTML,/실제 식탁/);handle.dispose();
+test('lighting panel only shows the ceiling height and sends the edit to the wall editor',async()=>{
+  const {mountLighting}=await ui(),x=controller();let asked=0;x.ctx.editCeiling=()=>{asked++;};
+  const handle=mountLighting(x.host,x.ctx);await handle.ready;
+  assert.equal(x.host.querySelector('[data-light-ceiling]'),null,'천장 높이 입력 칸은 조명 판에 없다');
+  assert.equal(x.host.querySelector('[data-light-ceiling-save]'),null);
+  assert.match(x.host.innerHTML,/천장 [\d,]+ mm|천장 높이 모름/);
+  x.host.querySelector('[data-light-ceiling-edit]').handlers.click();assert.equal(asked,1);
+  assert.equal(x.requests.filter(r=>r.method==='PUT').length,0,'조명 판은 천장을 저장하지 않는다');handle.dispose();
 });
 test('an in-flight apply keeps its generation when stale model, field and cancel handlers fire',async()=>{
   const {mountLighting}=await ui(),x=controller(),handle=mountLighting(x.host,x.ctx);await handle.ready;

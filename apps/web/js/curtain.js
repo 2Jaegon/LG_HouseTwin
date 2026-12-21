@@ -1,6 +1,7 @@
 // 이중 커튼 패널: 창만 골라 달고, 열기·닫기 두 버튼으로 여닫고, 겉 색만 바꾼다. 판정·치수는 서버가 정한다.
 // 웹에 놓을 수 있는지(geometry_state)와 실제 시공 가능(installation_state, 늘 확인 전)을 나눠 보여 준다.
 import {capturePanelState, restorePanelState} from './panelstate.js';
+import {CEIL_TIP} from './ceiling.js';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const STATE = {ok: '웹 배치 가능', limited: '완전 개방 어려움', conflict: '간섭 있음', relink: '다시 연결 필요',
@@ -55,7 +56,7 @@ export function curtainPanelHtml({curtain = null, model = null, windows = [], pe
   const issues = issueLines(curtain).map((i) => `<li class="ct-issue ${i.level}">${esc(i.text)}</li>`).join('');
   const relink = `<div class="ct-relink"${st === 'relink' ? ' data-ct-attention' : ''}><label>${st === 'relink' ? '다시 연결할 창' : '다른 창으로 옮기기'}<select data-ct-relink-to><option value="">창을 골라 주세요</option>${windowOptions(windows.filter((x) => !x.curtain_id || x.curtain_id === curtain.curtain_id), key(curtain.target), false)}</select></label><button class="btn ghost" data-ct-relink>다시 연결</button></div>`;
   const ceiling = st === 'need_ceiling'
-    ? `<div class="ct-ceiling"><label>천장 높이 (mm)<input type="number" step="any" min="1" data-ct-ceiling placeholder="예: 2400"></label><button class="btn" data-ct-ceiling-save>천장 높이 저장</button></div>` : '';
+    ? `<div class="ct-ceiling"><button class="btn" data-ct-ceiling-edit title="${esc(CEIL_TIP)}">천장 높이 넣기</button></div>` : '';  // 천장 높이는 벽 고치기에서만 (지예 12-22)
   return `<section class="ct-panel" aria-label="이중 커튼 편집"><h3>이중 커튼 · ${esc(w?.label || '연결한 창 없음')}</h3>
     <p class="ct-badges"><span class="ct-badge ${esc(st)}">${esc(STATE[st] || st)}</span> <span class="ct-badge check">시공 확인 전</span></p>
     ${drawable ? `<p class="hint-sm">속 ${pct(curtain.inner_open)} 열림 · 겉 ${pct(curtain.outer_open)} 열림</p>` : ''}
@@ -134,12 +135,7 @@ export function mountCurtains(host, ctx) {
     });
     on('[data-ct-pick]', 'click', (el) => { selected = el.dataset.ctPick; pending = null; stopArm(); ctx.viewer?.selectCurtain?.(selected); render(); });
     on('[data-ct-close]', 'click', () => { selected = null; ctx.viewer?.selectCurtain?.(null); render(); });
-    on('[data-ct-ceiling-save]', 'click', async () => {
-      const mm = Number(host.querySelector('[data-ct-ceiling]')?.value);
-      if (!Number.isFinite(mm) || mm <= 0) { ctx.toast?.('천장 높이를 mm로 입력해 주세요', true); return; }
-      try { const r = await req('/ceiling', 'PUT', {base_mm: mm, base_source: 'reported', base_confirmed: true}); await apply({applied: true, scene_state: r.scene_state}); render(); }
-      catch (e) { fail(e); }
-    });
+    on('[data-ct-ceiling-edit]', 'click', () => ctx.editCeiling?.());
   }
   function render() {
     if (disposed) return;

@@ -12,6 +12,7 @@ import { addSku, applyHouseholdContext, dropSku, findPlan, flowHtml, invalidateF
 import { capturePanelState, restorePanelState } from "./panelstate.js";
 import { hauniPanes } from "./hdpanes.js";
 import { revealPane } from "./panetabs.js";
+import { CEIL_TIP } from "./ceiling.js";
 import { mergeApplianceSeeds } from "./applianceentry.js";
 import { CONSTRUCTION, applyPatch, applyCatalogResponse, adoptCatalogComparison, designAppsHtml, designPanelHtml, designPrefsHtml, designStyleHtml, designSummary, displayedDesignSkus, draftOf, existingAppliances, restoreDraft, setExisting, touch, selectDesignZone, designZoneAt, designRegionToken, chooseApplianceMode, addDesignSku, recommendedExisting } from "./designdraft.js";
 import { loadRecommendations, recommendationKey } from "./kitchenrecommendations.js";
@@ -443,17 +444,13 @@ export function openRunEditor(mount, ctx, start = {}) {
   };
   const ceilHtml = (rep) => {
     const c = rep.kitchen.ceiling;
-    // 천장까지 마감할 장이 있을 때만 묻는다 (싱크대만 있는 벽에서는 안 띄운다)
-    // 스캔 높이로 먼저 마감한 경우(confirmed false)에도 확인 전 값이라고 보여 주고 바꿀 수 있게 한다
+    // 천장까지 마감할 장이 있을 때만 알린다 (싱크대만 있는 벽에서는 안 띄운다). 스캔 높이로 먼저 마감했으면 확인 전이라고만
+    // 천장 높이는 벽 고치기에서만 고친다 (지예 12-22). 여기는 숫자와 바꾸러 가는 단추만
     const scanOnly = c.ok && c.confirmed === false && rep.modules.some((m) => m.fill_state === "on");
-    if (!st.ceilEdit && !scanOnly && (c.ok || !rep.modules.some((m) => m.fill_state === "need_ceiling"))) return "";
-    const say = scanOnly ? "스캔한 천장 높이로 천장까지 마감했어요. 보·단차가 있으면 바꿔 주세요"
-      : c.ok ? "천장 높이를 바꿔요" : "천장까지 마감하려면 천장 높이를 넣어 주세요";
-    return `<div class="re-ceil" role="group" aria-label="천장 높이">
-      <span>${say}${c.suggest_mm ? ` <small>${c.src === "입력" ? "스캔" : esc(c.src || "스캔")} ${n0(c.suggest_mm)} mm</small>` : ""}</span>
-      ${c.suggest_mm && (!c.ok || scanOnly) ? `<button class="ghost small" id="reCeilOk">${n0(c.suggest_mm)} mm가 맞아요</button>` : ""}
-      <label class="cab-num"><span>직접 입력</span><input type="number" inputmode="numeric" min="1800" max="4000" step="10" id="reCeilIn" placeholder="${c.mm ? n0(c.mm).replace(/,/g, "") : "2400"}"><i>mm</i></label>
-      ${st.ceilEdit ? `<button class="ghost small" id="reCeilClose">닫기</button>` : ""}</div>`;
+    if (!scanOnly && (c.ok || !rep.modules.some((m) => m.fill_state === "need_ceiling"))) return "";
+    return `<div class="re-ceil" role="group" aria-label="천장 높이" title="${esc(CEIL_TIP)}">
+      <span>${c.ok ? `천장 ${n0(c.mm)} mm · 스캔 (확인 전)` : "천장 높이 모름 · 천장 마감 없음"}</span>
+      <button class="ghost small" id="reCeilGo">${c.ok ? "천장 높이 확인" : "천장 높이 넣기"}</button></div>`;
   };
   const resultHtml = (rep) => {
     const frs = (rep.fridges || []).map((f) => `<li class="v-${f.check.verdict}" data-gofr="${esc(f.id)}"><span>${esc(f.label)} 자리<small>${esc(f.check.summary)}</small></span><b>${VERDICT_KO[f.check.verdict] || f.check.verdict_ko}</b></li>`);
@@ -1759,7 +1756,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     // 머리 한 줄은 판 이름 + 닫기·접기만. 이 벽에서 하는 일(배치안·다른 벽·천장·저장)은 그 아래 한 줄 (docs/ui-rules.md 3)
     mount.innerHTML = `<div class="re-head"><div><h2>${st.flow?.hauni ? "하우니와 설계하기" : st.flow ? (st.flow?.areaFirst ? "공간 설계" : "배치안 만들기") : st.wall_id ? `벽면 맞춤가구 · 벽 ${wn}` : "벽면 맞춤가구"}${st.dirty ? ` <small class="re-dirty">저장 안 됨</small>` : ""}</h2></div>
         <div class="re-headbtn"><button class="ghost re-fold" id="reFold" aria-expanded="true" aria-label="패널 접기" title="패널 접기 (3D를 넓게)">${FOLD_IC(true)}</button><button class="ghost small" id="reCancel" aria-label="${panelName()} 닫기" title="닫기">닫기</button></div></div>
-        ${st.wall_id && !st.flow ? `<div class="re-wallbar">${`<button class="ghost small" id="rePlans">배치안</button><button class="ghost small" id="reWall">다른 벽</button>`}${rep ? `<button class="ghost small" id="reCeilEdit">${rep.kitchen.ceiling.ok ? `천장 ${n0(rep.kitchen.ceiling.mm)} mm` : "천장 높이"}</button>` : ""}<button class="${st.pending ? "ghost" : "primary"} small" id="reOk" ${!st.dirty || st.pending || st.busy || saveErrors().length ? "disabled" : ""}>변경 저장</button></div>` : ""}
+        ${st.wall_id && !st.flow ? `<div class="re-wallbar">${`<button class="ghost small" id="rePlans">배치안</button><button class="ghost small" id="reWall">다른 벽</button>`}${rep ? `<button class="ghost small" id="reCeilEdit" title="${esc(CEIL_TIP)}">${rep.kitchen.ceiling.ok ? `천장 ${n0(rep.kitchen.ceiling.mm)} mm` : "천장 높이"}</button>` : ""}<button class="${st.pending ? "ghost" : "primary"} small" id="reOk" ${!st.dirty || st.pending || st.busy || saveErrors().length ? "disabled" : ""}>변경 저장</button></div>` : ""}
       ${leaveHtml()}
       ${!st.flow && st.wall_id ? setHtml() : ""}
       ${!st.flow ? selectedSummary() : ""}
@@ -1861,10 +1858,10 @@ export function openRunEditor(mount, ctx, start = {}) {
       st.wall_id = null; st.run_id = null; st.rows = { base: [], wall: [] }; st.sel = null; st.rep = null; st.adding = false;
       ctx.restore(); render();
     });
-    $("#reCeilEdit")?.addEventListener("click", () => { st.ceilEdit = true; render(); });
-    $("#reCeilClose")?.addEventListener("click", () => { st.ceilEdit = false; render(); });
-    $("#reCeilOk")?.addEventListener("click", () => change(() => { st.kitchen.ceiling_mm = st.rep.kitchen.ceiling.suggest_mm; }));
-    $("#reCeilIn")?.addEventListener("change", (e) => { const v = num(e.target); if (v == null || v < 1800 || v > 4000) { ctx.toast("천장 높이는 1,800~4,000 mm로 넣어 주세요", true); return; } change(() => { st.kitchen.ceiling_mm = v; st.ceilEdit = false; }); });
+    // 천장 높이는 벽 고치기 > 천장에서. 바꾼 장이 있으면 먼저 저장하게 한다 (편집기를 닫으면 사라지니까)
+    const goCeil = () => { if (st.dirty) { ctx.toast("바꾼 장을 먼저 저장한 뒤 천장 높이를 바꿔 주세요", true); return; } ctx.editCeiling?.(); };
+    $("#reCeilEdit")?.addEventListener("click", goCeil);
+    $("#reCeilGo")?.addEventListener("click", goCeil);
     $("#reKeepSink")?.addEventListener("change", (e) => change(() => { st.kitchen.keep_sink = e.target.checked; }));
     mount.querySelectorAll("[data-need]").forEach((b) => b.addEventListener("click", () => startAdd(b.dataset.need)));
     const toggleAdd = () => { st.adding = !st.adding; if (st.adding) st.sel = st.pending ? st.sel : null; render(); };
