@@ -30,9 +30,12 @@ def wants_action(prompt: str) -> bool:
 
 
 class AgentMixin:
-    def _agent_turn(self, pid: str, prompt: str) -> dict | None:
-        """놓아 달라는 말이고 가전 종류가 하나면 질문 목록. 아니면 None (다른 길로)."""
-        if not wants_action(prompt):
+    def _agent_turn(self, pid: str, prompt: str, kitchen_active: bool = False) -> dict | None:
+        """놓아 달라는 말이고 가전 종류가 하나면 질문 목록. 아니면 None (다른 길로).
+        하우니 설계안을 적용한 집·주방 만들기 중에는 그쪽 대화가 고친다 ('지금 배치를 고칠까요, 새 안을 만들까요?')."""
+        if kitchen_active or not wants_action(prompt):
+            return None
+        if self._has_design(self.get_project(pid)):
             return None
         cats = categories_requested(prompt)
         if len(cats) != 1:
