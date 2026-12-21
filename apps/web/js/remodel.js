@@ -98,6 +98,7 @@ import { colorAt, diffColorAt } from "./wifi/palette.js";
 import { paneTabs, paneAttr, wirePaneTabs, revealPane } from "./panetabs.js";
 import { ceilingLine, CEIL_TIP } from "./ceiling.js";
 import { houseHashes } from "./objhash.js";
+import { isOutOfScope, scopeCardHtml } from "./hauniscope.js";
 import { ENCLOSURE, WIDTHS_MHZ, DEFAULT_WIDTH_MHZ, MATERIALS as WIFI_MATERIALS, WALL_CHOICES as WIFI_WALL_CHOICES } from "./wifi/materials.js";
 import { CAUSES as WIFI_CAUSES, MODES as WIFI_MODES, RANGES as WIFI_RANGES, labelText as wifiLabel, legendHtml as wifiLegend, summarize as wifiSummary,
   summaryHtml as wifiSumHtml, probeHtml as wifiProbeHtml, probeBadges as wifiBadges, mbpsValue } from "./wifi/ui.js";
@@ -6675,12 +6676,25 @@ export async function customer(pid) {
     panel.querySelectorAll('[data-chat-intent]').forEach(b=>b.onclick=()=>{const option=options[+b.dataset.chatIntent],mode=applianceChoiceMode(option);if(mode)showHauniAppliances(mode);else if(option.action==='prepare')runEd?.prepareAppliances(option.mode);else if(option.action==='complete-appliances')runEd?.completeAppliances();else if(option.action==='base-wall')runEd?.startBaseWallPick();else if(option.action==='show-plan')runEd?.showDesignPlan();else if(option.action==='finish-profiles')showHauniDesignFinishes();else if(option.action==='finishes'){showHauniDesignFinishes();const detail=document.querySelector('[data-panel-section="area-finishes"]');if(detail&&!detail.closest('[data-panel-section="design-style"]')){revealPane(detail);detail.open=true;detail.scrollIntoView({block:'nearest'});}}else if(option.action==='browse')runEd?.browseCatalog?.(option.tab);else if(option.say)ask(option.say);});
     botIn.placeholder=!selected?'예) 주방을 꾸며 줘':survey==='products'?'예) 냉장고 1대와 인덕션을 새로 살래요':summary.zone_purpose==='kitchen'?'예) 기존 가전 유지하고 가구와 마감만 바꿔 줘':summary.zone_purpose==='living'?'예) 소파는 유지하고 TV장을 추가하고 싶어':'예) 침대는 유지하고 책상을 고르고 싶어';
   }
+  const scopeOf = (prompt) => post("/api/hauni/scope", { prompt }).catch(() => null); // 범위 밖이면 out_of_scope (규칙만, AI 안 부름)
+  const showScope = (box, d) => { // 범위 밖 질문 안내 카드 (js/hauniscope.js). 칩을 누르면 그 말로 다시 묻는다
+    box.innerHTML = scopeCardHtml(d);
+    box.querySelectorAll("[data-scope-say]").forEach((b) => (b.onclick = () => { if (!botForm.dataset.busy) void ask(b.dataset.scopeSay); }));
+  };
   const ask = async (prompt, image = null, extra = {}, reply = null) => {
     if (botForm.dataset.busy) return;
     botForm.dataset.busy = "1"; bot.classList.add("thinking");
     if (!reply) say("me", `${image ? `<img class="msg-photo" src="${image}" alt="붙인 사진">` : ""}${prompt ? esc(prompt) : ""}`);
     const wait = reply || say("hb", DOTS);
     if (reply) wait.innerHTML = DOTS;
+    // 서버·키·다른 고객 정보·집과 상관없는 말은 어느 길(설계 창·맞춤장·마감·/assist)로도 보내지 않는다 (core/hauni_scope.py)
+    let scope = prompt ? scopeOf(prompt) : null;
+    if (scope?.then) scope = await scope;
+    if (isOutOfScope(scope)) {
+      showScope(wait, scope);
+      delete botForm.dataset.busy; bot.classList.remove("thinking"); botLog.scrollTop = botLog.scrollHeight;
+      return;
+    }
     // 포인터로 고른 벽에 맞춤장('#벽 냉장고장 짜 줘')이나 짜던 맞춤장 고치기는 하우니가 묻고 짠다: 설계 모드를 열면 그 창이 대화창을 닫는다
     const marks = [...prompt.matchAll(/#([0-9a-f]{4,8})(?![0-9a-z])/gi)].map((m) => m[1].toLowerCase());
     const aim = Object.fromEntries(marks.filter((h) => aimAt[h]).slice(0, 8).map((h) => [h, aimAt[h]]));
@@ -6768,6 +6782,7 @@ export async function customer(pid) {
       const d = await post(`/api/projects/${pid}/assist`, { prompt, ...(image ? { image } : {}), kitchen_active: kit.active(), ...(draft && (!image || areaPhoto) ? { design: draft } : {}), ...(Object.keys(aim).length ? { aim_at: aim } : {}), ...(cabNow && !marks.length ? { cab: cabNow } : {}), ...extra });
       if(ed?.writing?.()){wait.innerHTML='<p>현재 설계를 저장 중이어서 대기 중이던 답은 반영하지 않았어요.</p>';return;}
       if(ed&&(runEd!==ed||ed.regionToken?.()!==sentRegion)){wait.innerHTML='<p>설계 영역이 바뀌어 이전 영역의 답은 반영하지 않았어요.</p>';return;}
+      if (isOutOfScope(d)) { showScope(wait, d); return; }
       if (image && !areaPhoto && d.type === 'photo_retry') { offerPhotoRetry(d.message); return; }
       if (image && !areaPhoto && d.type === 'photo_pick_area') {
         wait.innerHTML = `<p>${esc(d.message)}</p>${photoPinsHtml(image, d.photo_pins)}<button type="button" class="ghost small" data-pick-photo-area>공간 고르기</button>`;

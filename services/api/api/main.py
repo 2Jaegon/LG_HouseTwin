@@ -1009,6 +1009,18 @@ class AssistIn(BaseModel):
     cab: Optional[CabSessionIn] = None  # 하우니와 짜는 중인 맞춤장 (이어서 고치는 말)
 
 
+class ScopeIn(BaseModel):
+    prompt: str = Field(default="", max_length=2000)
+
+
+@app.post("/api/hauni/scope")
+def hauni_scope(body: ScopeIn):
+    """하우니에게 한 말이 범위 밖(서버·키·다른 고객 정보·집과 상관없는 말)인지 규칙으로만 본다. 집은 안 바뀐다"""
+    from core.hauni_scope import check
+    blocked = check(body.prompt)
+    return {"ok": False, **blocked} if blocked else {"ok": True}
+
+
 @app.post("/api/projects/{pid}/assist")
 def assist(pid: str, body: AssistIn, s: Service = S):
     return s.assist(pid, body.prompt, body.image, body.categories, body.life.model_dump() if body.life else None, body.budget,

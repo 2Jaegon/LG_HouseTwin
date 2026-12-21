@@ -92,3 +92,7 @@ def read_life(text: str, *, client=None) -> tuple[Life, str]:
     except Exception as e:  # noqa: BLE001 - 키·네트워크·한도: 규칙으로 계속
         log.warning("생활 이야기 해석 실패 → 규칙: %s", e)
         return to_life(rule_life(text)), "rules"
+
+
+from .hauni_scope import SCOPE_RULE  # noqa: E402  하우니 범위 밖 말은 따르지 않는다 (지예 12-22)
+SYSTEM = SYSTEM + "\n" + SCOPE_RULE

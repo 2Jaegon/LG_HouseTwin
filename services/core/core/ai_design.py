@@ -128,3 +128,7 @@ def design_turn(text: str, draft: dict | None = None, *, client=None, products=(
         return patch
     out = read_design_turn(text, draft, reader=reader, products=products)
     return {**out, "engine": how[0] if how else "rules"}  # 영역 흐름의 버튼은 reader를 부르지 않는다
+
+
+from .hauni_scope import SCOPE_RULE  # noqa: E402  하우니 범위 밖 말은 따르지 않는다 (지예 12-22)
+SYSTEM = SYSTEM + "\n" + SCOPE_RULE

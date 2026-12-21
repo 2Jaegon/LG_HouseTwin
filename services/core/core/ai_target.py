@@ -88,3 +88,7 @@ def read_target(text: str, targets: list[dict], *, client=None) -> tuple[TargetE
     except Exception as e:  # noqa: BLE001 - 키·네트워크·한도: 규칙으로 계속
         log.warning("대상 고치기 해석 실패 → 규칙: %s", e)
         return rule_target(text), "rules"
+
+
+from .hauni_scope import SCOPE_RULE  # noqa: E402  하우니 범위 밖 말은 따르지 않는다 (지예 12-22)
+SYSTEM = SYSTEM + "\n" + SCOPE_RULE

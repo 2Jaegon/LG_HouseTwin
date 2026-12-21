@@ -756,6 +756,12 @@ button.ghost:hover, .btn.ghost:hover { background: var(--warm-grey); border-colo
 .combo footer .primary { margin-left: auto; }
 .combo-clear { margin-top: 10px; width: 100%; }
 .bot-log .combo-list { margin-top: 8px; }
+/* 하우니 범위 밖 질문 안내 (js/hauniscope.js): 짧은 카드 + 이렇게 물어보세요 칩 */
+.scope-card { border: 1px solid var(--line); border-left: 3px solid var(--cond); border-radius: 10px; padding: 10px 12px; background: var(--sheet); }
+.scope-card .scope-title { display: block; color: var(--ink); font-size: 13px; margin-bottom: 4px; }
+.scope-card p { margin: 0 0 8px; color: var(--graphite); font-size: 13px; line-height: 1.5; }
+.scope-card small { display: block; margin-bottom: 4px; font-size: 12px; }
+.scope-card .chips .chip { font-size: 12px; }
 /* 하우니 가구 제안 카드 (js/furniturestyle.js): 고른 상세 가구 썸네일, 그대로 둔 까닭 */
 .fs-list { grid-template-columns: minmax(0, 1fr); }
 .fs-thumbs { list-style: none; margin: 8px 0 4px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(64px, 76px)); gap: 8px; }

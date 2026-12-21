@@ -12,6 +12,7 @@ function actual(file, name, env) {
   const start = s.indexOf(`\n  const ${name} =`) >= 0 ? s.indexOf(`\n  const ${name} =`) : s.indexOf(`\n  const ${name}=`);
   const end = s.indexOf('\n  };', start);
   assert.ok(start >= 0 && end > start, name);
+  for (const [k, v] of Object.entries({ scopeOf: () => null, isOutOfScope: () => false, showScope() {} })) if (!(k in env)) env[k] = v; // 하우니 범위 밖 안내 (hauniscope.js)
   return vm.runInNewContext(`(${s.slice(s.indexOf('=',start)+1,end+4)})`, env);
 }
 const fixture = () => {

@@ -2127,6 +2127,9 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         if len(prompt) > 500:
             raise Invalid("500자 안으로 적어 주세요")
         self.get_project(pid)
+        from .hauni_scope import check as scope_check
+        if (blocked := scope_check(prompt)) is not None:  # 하우니 범위 밖 말은 AI에 보내지 않는다
+            return blocked
         with ThreadPoolExecutor(max_workers=2) as pool:   # 두 해석을 같이 보내 기다리는 시간을 줄인다
             want_f = pool.submit(self.product_reader, prompt)
             style_f = pool.submit(self.stylist, prompt, catalog_brief=self.finishes_brief())
