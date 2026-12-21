@@ -7107,12 +7107,20 @@ export async function customer(pid) {
     const near = project.site?.approx ? `<p class="sim-line">${esc(project.site.area || String(project.site.address || "").split(",")[0])} 근처 기준이에요</p>` : "";
     // 향 한 줄 아래에 시간 바: 끌면 그 시각의 볕으로 바로 바뀐다
     // 집 방향은 도면 방위표나 직접 맞춘 나침반으로만 확정한다. 주소는 해 위치만 바꾼다
+    // 향(또는 방위 미정 한 줄) 오른쪽에 북쪽 각도 숫자만. 설명은 툴팁으로
     const nf = northInfo(project.site);
-    box.innerHTML = (!nf.known ? `<p class="sim-line north-unknown" title="${esc(nf.tip)}">${esc(nf.line)}</p>`
-      : main ? `<p class="facing"><b>${esc(main.label)}</b> 집이에요</p>` : "") + near + `
+    box.innerHTML = `<div class="north-line">${!nf.known ? `<p class="sim-line north-unknown" title="${esc(nf.tip)}">${esc(nf.line)}</p>`
+      : `<p class="facing">${main ? `<b>${esc(main.label)}</b> 집이에요` : ""}</p>`}
+      <label class="north-num" title="${esc(nf.tip)}">북 <input type="number" id="northDeg" min="0" max="359" step="1" inputmode="numeric" value="${nf.deg ?? ""}" aria-label="북쪽 각도 (평면 위쪽에서 시계 방향)">°</label></div>` + near + `
       <div class="time-bar"><span class="tb-end">${timeKo(lo)}</span>
         <input type="range" id="sunTime" min="${lo}" max="${hi}" step="10" value="${Math.round(simMin / 10) * 10}" aria-label="시각" aria-valuetext="${timeKo(simMin)}">
         <span class="tb-end">${timeKo(hi)}</span><b class="tb-now" id="sunNow">${timeKo(simMin)}</b></div>`;
+    // 북쪽 숫자: 고치면 직접 맞춘 북쪽으로 저장한다 (평면 나침반을 끌어 돌려도 같은 값)
+    document.getElementById("northDeg").onchange = guard(async (e) => {
+      const v = Number(e.target.value);
+      if (e.target.value === "" || !Number.isFinite(v)) return;
+      await setNorth(((Math.round(v) % 360) + 360) % 360);
+    });
     const bar = document.getElementById("sunTime");
     const paint = () => bar.style.setProperty("--p", `${((bar.value - lo) / Math.max(1, hi - lo)) * 100}%`);
     paint();
@@ -7160,7 +7168,6 @@ export async function customer(pid) {
       <div class="sim-row">
         <input type="search" id="addr" placeholder="우리 집 주소 (해 위치를 맞춰요)" value="${esc(addrTyped ?? site.address ?? "")}" maxlength="200" autocomplete="street-address" aria-label="우리 집 주소">
         <button class="small primary" id="addrGo">찾기</button>
-        <label class="north-num" title="${esc(northInfo(site).tip)}">북 <input type="number" id="northDeg" min="0" max="359" step="1" inputmode="numeric" value="${northInfo(site).deg ?? ""}" aria-label="북쪽 각도 (평면 위쪽에서 시계 방향)">°</label>
       </div>`;
     // 주소 → 위도·경도 (서버가 찾는다). 건물 방향을 알면 북쪽도 같이 잡힌다
     const findAddr = guard(async () => {
@@ -7179,12 +7186,6 @@ export async function customer(pid) {
       } finally { const x = document.getElementById("addrGo"); if (x) { x.disabled = false; x.textContent = "찾기"; } }
     });
     document.getElementById("addrGo").onclick = findAddr;
-    // 북쪽 숫자: 고치면 직접 맞춘 북쪽으로 저장한다 (평면 나침반을 끌어 돌려도 같은 값)
-    document.getElementById("northDeg").onchange = guard(async (e) => {
-      const v = Number(e.target.value);
-      if (e.target.value === "" || !Number.isFinite(v)) return;
-      await setNorth(((Math.round(v) % 360) + 360) % 360);
-    });
     document.getElementById("addr").onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); findAddr(); } };
     if (project.site?.north_deg == null) draw();
     await runDaylight();
