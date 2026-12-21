@@ -16,6 +16,10 @@ def patterns() -> tuple[dict, ...]:
     return tuple(rows)
 
 
+def uses_cooktop_first(spec: dict) -> bool:
+    return any(wall.get("cooktop_first") for wall in spec.get("walls", ()))
+
+
 def cook_first_variants(specs: list[dict]) -> list[dict]:
     """사진의 작업 순서를 현재 템플릿에 적용한 뒤 일반 배치 검증을 거친다."""
     layouts = {

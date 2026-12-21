@@ -10,7 +10,7 @@ PAL = {"panel": [{"id": "walnut", "label": "월넛", "hex": "#6E4C34", "kind": "
 
 def test_builtin_references_pass_schema():
     refs = builtin()
-    old = [r for r in refs if not r.referenceId.startswith("ref_k")]  # 주방 사진 묶음(ref_kNN)은 test_style_ref_kitchen.py
+    old = [r for r in refs if not r.referenceId.startswith(("ref_k", "ref_apt_"))]
     assert [r.referenceId for r in old[:5]] == ["ref_1", "ref_2", "ref_3", "ref_4", "ref_5"]
     assert len(old) == 9
     assert {r.referenceId for r in old[5:]} == {"ref_softwhite_display","ref_white_vertical","ref_white_integrated","ref_warmivory_u"}

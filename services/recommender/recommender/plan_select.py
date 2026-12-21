@@ -81,7 +81,7 @@ def order_key(c: dict, priority: str | None = None, settled: bool = False) -> tu
     return (status, unreachable, 0 if photo_match else narrow, _utility(c) if settled else 0,
             -photo_match["score"] if photo_match else -c.get("_photo_similarity", 0), narrow, *groups,
             bool((c.get("spec") or {}).get("storage_split")),
-            -(c.get("layout_reference") or {}).get("score", 0), round(_walk(c), 2), -aesthetics, c["id"])
+            round(_walk(c), 2), -(c.get("layout_reference") or {}).get("score", 0), -aesthetics, c["id"])
 
 
 def _utility(c: dict) -> int:

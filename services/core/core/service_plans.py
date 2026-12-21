@@ -86,7 +86,7 @@ def _touches(wall, poly) -> bool:
 
 def _galley_has_storage_wall(spec: dict) -> bool:
     """한 벽은 냉장고·키큰장 전용이고, 맞은편은 세척·조리에 함께 쓰는 11자형."""
-    if spec["layout"] != "galley" or spec.get("appliance_first"):
+    if spec.get("layout") != "galley" or spec.get("appliance_first"):
         return False
     roles = [set(w["roles"]) for w in spec["walls"]]
     return {"tall"} in roles and any({"sink", "cooktop"} <= wall for wall in roles)
@@ -1656,8 +1656,11 @@ class PlanMixin:
             b["tall_side"] = {"l": "r", "r": "l"}.get(corner, b.get("tall_side"))
             s["storage_split"] = True
             add(s)
+        from recommender.kitchen_layout_patterns import uses_cooktop_first
+
         flips = 0
         for c in sorted(full, key=lambda c: (_galley_has_storage_wall(c["spec"]),
+                                             uses_cooktop_first(c["spec"]),
                                              plan_select.order_key(c, priority))) if apps.get("dishwasher") else []:
             s = copy.deepcopy(c["spec"])
             w = next((w for w in s["walls"] if {"sink", "dishwasher"} <= set(w["roles"]) and not w.get("dw_first")), None)
