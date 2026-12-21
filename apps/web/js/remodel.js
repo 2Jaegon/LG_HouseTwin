@@ -52,7 +52,7 @@ import { MADE } from "./sceneready.js";
 import { guideHtml, guideState, zonesOrFill } from "./setupguide.js";
 import { readLength, fmtMm, cardSpot } from "./measure.js";
 import { mountSiteMeasure, siteBody, wallSpot } from "./sitemeasure.js";
-import { GUIDE_KO, canBuy, flowStepHtml, hauniMeasureText, measureGoal, newTargets, newUtilityWarns, orderStepHtml, spreadTags, toldKey, utilityWarnAct, utilityWarnHtml } from "./installflow.js";
+import { GUIDE_KO, canBuy, flowStepHtml, hauniMeasureText, measureGoal, newTargets, newUtilityWarns, orderStepHtml, spreadTags, toldKey, utilityToast, utilityWarnAct, utilityWarnHtml } from "./installflow.js";
 import { DIM_EDGE_PX, dimChainSvg, openMeasureView, savedText } from "./measureview.js";
 import { openHandover } from "./handoverview.js";
 import { copyOpening, clipSize, clipBody, clipLabel, openingInfo } from "./opclip.js";
@@ -3072,7 +3072,7 @@ export async function customer(pid) {
     remember({ kind: "remove", id: r.placement.placement_id });
     selPl = r.placement.placement_id; selObj = null; armed = null; cabSku = null; cabFit = null; lastHang = null; ghost(null); setTab("sel");
     const chk = r.placement.cab_check;
-    toast(chk ? `${nameOf(sku)}: ${cabinetCheckLabel(chk)} ${{ fit: "적합", conditional: "조건부", no_fit: "불가", unknown: "판정 불가" }[chk.verdict]}` : `${nameOf(sku)}${eul(nameOf(sku))} 놓았어요`);
+    placedToast(r.placement.placement_id, chk ? `${nameOf(sku)}: ${cabinetCheckLabel(chk)} ${{ fit: "적합", conditional: "조건부", no_fit: "불가", unknown: "판정 불가" }[chk.verdict]}` : `${nameOf(sku)}${eul(nameOf(sku))} 놓았어요`);
     setHint(); renderLib(); renderDecorLib();
     await refresh(true);
     return r;
@@ -3126,7 +3126,7 @@ export async function customer(pid) {
       const r = await post(`/api/projects/${pid}/placements`, h ? { sku, center_xz: h.xz, yaw_rad: h.yaw, snap: false, base_m: h.base } : { sku, center_xz: p, yaw_rad: yaw0 });
       remember({ kind: "remove", id: r.placement.placement_id });
       selPl = r.placement.placement_id; selObj = null; armed = null; lastHang = null; ghost(null); setTab("sel");
-      toast(`${nameOf(sku)}: ${LABEL[r.placement.verdict]}`);
+      placedToast(r.placement.placement_id, `${nameOf(sku)}: ${LABEL[r.placement.verdict]}`);
       setHint(); renderLib();
       await refresh(true);
       return;
@@ -3142,7 +3142,7 @@ export async function customer(pid) {
     }
     remember(withSlot({ kind: "remove", id: r.placement.placement_id }, r));
     selPl = r.placement.placement_id; selObj = null; armed = null; ghost(null); setTab("sel");
-    toast(`${nameOf(sku)}: ${LABEL[r.placement.verdict]}`);
+    placedToast(r.placement.placement_id, `${nameOf(sku)}: ${LABEL[r.placement.verdict]}`);
     setHint(); renderLib();
     await refresh(true);
   });
@@ -3953,16 +3953,21 @@ export async function customer(pid) {
   // 3D 위: 고른 제품의 판정 한 줄, 아래 조작 버튼 (키보드 없이 다 되게)
   const actBar = document.getElementById("actBar"), fitBadge = document.getElementById("fitBadge");
   const BADGE = { fit: "배치가 가능합니다!", conditional: "현장 확인이 필요해요", no_fit: "이 자리에는 안 들어가요", unknown: "판정할 정보가 부족해요" };
+  // 알맞은 자리에 놓기는 방 전체를 보던 먼 시점에서 누르니, 놓인 자리로 갈 때 이만큼(m)까지 다가간다
+  const LOOK_NEAR_M = 4.5;
+  // 방금 놓은 제품의 '놓았어요'를 기억해, 바로 뒤 설비 경고 알림이 덮어도 같이 보이게 한다 (checkUtility)
+  let lastPlaced = null;
+  const placedToast = (id, text) => { lastPlaced = { id, text }; toast(text); };
   const autoPlace = guard(async (sku, size_m = null) => {
-    if (cabKindOf(sku)) { const r = await placeCab(sku, null); viewer.lookAt(r.placement.center_xz); return; }
+    if (cabKindOf(sku)) { const r = await placeCab(sku, null); viewer.lookAt(r.placement.center_xz, LOOK_NEAR_M); return; }
     toast(`${nameOf(sku)} 놓을 자리를 찾고 있어요…`); // 목록이 닫혀 누른 버튼이 안 보이니, 기다리는 동안 알림으로
     const r = await post(`/api/projects/${pid}/auto-place`, { sku, ...(size_m ? { size_m } : {}) });
     remember(withSlot({ kind: "remove", id: r.placement.placement_id }, r));
     selPl = r.placement.placement_id; selObj = null; armed = null; ghost(null);
-    toast(placedText(`${nameOf(sku)}${eul(nameOf(sku))}`, r.area)); // 'OO에 놓았어요' · 'OO 영역에 자리가 없어 다른 곳에…'
+    placedToast(r.placement.placement_id, placedText(`${nameOf(sku)}${eul(nameOf(sku))}`, r.area)); // 'OO에 놓았어요' · 'OO 영역에 자리가 없어 다른 곳에…'
     setHint(); renderLib();
     await refresh(true);
-    viewer.lookAt(r.placement.center_xz); // 놓인 자리로 시점을 옮겨서 어디 놓였는지 바로 보이게
+    viewer.lookAt(r.placement.center_xz, LOOK_NEAR_M); // 놓인 자리로 시점을 옮기고 다가가서 어디 놓였는지 바로 보이게
   });
   const catalogBody = s => s?.pose && colBody({placement_id:'catalog-preview',sku:s.sku,center_xz:s.pose.center_xz,
     yaw_rad:s.pose.yaw_rad,size_m:s.size_m,base_m:s.base_m || 0});
@@ -4152,7 +4157,7 @@ export async function customer(pid) {
       if(cabKindOf(s.sku)&&cabSku)return placeCab(s.sku,null); // 제품을 고른 장: 장과 그 제품을 같이
       const r=await post(`/api/projects/${pid}/auto-place`,{sku:s.sku,...(s.size_override?{size_m:s.size_override}:{}),...(s.color?{color:s.color}:{})});
       remember(withSlot({kind:'remove',id:r.placement.placement_id},r));
-      toast(placedText(`${nameOf(s.sku)}${eul(nameOf(s.sku))}`,r.area));
+      placedToast(r.placement.placement_id,placedText(`${nameOf(s.sku)}${eul(nameOf(s.sku))}`,r.area));
       selPl=r.placement.placement_id;selObj=null;setTab('sel');refresh(true).then(()=>renderInspector()).catch(e=>toast(e.message,true));return r;
     },
     check:async s=>{
@@ -6240,7 +6245,7 @@ export async function customer(pid) {
     const r = fresh[fresh.length - 1], pl = project.scene_state.placements.find((x) => x.placement_id === r.id);
     const o = !pl && room?.objects.find((q) => q.object_id === r.id);
     const a = utilityWarnAct(r.line); // 알림에서 바로 찍으러 간다 (어디서 찍는지 찾지 않게)
-    toast(`${pl ? nameOf(pl.sku) : o ? objName(o) || o.category : "놓은 것"}: ${a ? a.short : r.line}`, false, a ? { label: a.label, run: () => openPlanPanel(false, a.kind) } : null);
+    toast(utilityToast(lastPlaced, { ...r, line: a ? a.short : r.line }, pl ? nameOf(pl.sku) : o ? objName(o) || o.category : "놓은 것"), false, a ? { label: a.label, run: () => openPlanPanel(false, a.kind) } : null);
   };
   const checkMeasure = () => {
     const told = new Set(uiState(pid).measureTold || []);

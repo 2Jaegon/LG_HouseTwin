@@ -26,7 +26,7 @@ from recommender.fit import FitConfig, Verdict, check_fit
 from recommender.install import install_checklist
 from recommender.feasibility import assess
 from recommender.gaps import fill_width, measure as measure_gaps
-from recommender.pose import SURFACE_MAX_M as PRODUCT_SURFACE_MAX_M, FLOOR_FIRST, HOOD_GAP_M, ISLAND_HOOD, MOUNT_SKUS, _clear, product_size, support_size, WALL_CABS, WALL_HOOD, floats, is_hood, WALL_LIKE, can_sit, needs_counter, settle_on, surface_under, Pose, check_pose, find_spot, snap_door, snap_to_wall, against_wall
+from recommender.pose import SURFACE_MAX_M as PRODUCT_SURFACE_MAX_M, FLOOR_FIRST, OPEN_FLOOR, HOOD_GAP_M, ISLAND_HOOD, MOUNT_SKUS, _clear, product_size, support_size, WALL_CABS, WALL_HOOD, floats, is_hood, WALL_LIKE, can_sit, needs_counter, settle_on, surface_under, Pose, check_pose, find_spot, snap_door, snap_to_wall, against_wall
 from sim.regions import REGIONS
 from recommender.mount import REACH_M as MOUNT_REACH_M, WALL, hang, mount_kind
 from recommender.geometry import point_segment_distance
@@ -2970,7 +2970,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         r = (self._spot(room, p, prod, where=where) if floor_first else None) or self._on_top(room, p, prod, where=where)
         if r is None and needs_counter(prod):  # 조리대가 없으면 하부장 자리를 찾아 그 위에 (place_at이 하부장을 같이 놓는다)
             r = self._spot(room, p, decor_product("decor:basecab", self.SINK_CABINET_M), where=where)
-        r = r or self._spot(room, p, prod, where=where) or (self._middle(room, p, prod, where=where) if is_decor(sku) else None)
+        r = r or self._spot(room, p, prod, where=where) or (self._middle(room, p, prod, where=where) if is_decor(sku) or prod.category in OPEN_FLOOR else None)
         if (r is None or self._slot(room, p, prod, r.pose) is None) and (bay := self._bay(room, p, prod, where=where)):
             r = bay  # 장 줄 옆에 빈자리가 없으면 장 한 칸을 내어 그 안에
         return r
