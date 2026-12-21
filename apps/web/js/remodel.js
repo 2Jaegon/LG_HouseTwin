@@ -63,6 +63,7 @@ import { askRemove, removeItems } from "./rmchoice.js";
 import { liftAbove } from "./floatclear.js";
 import { mountSaveBar } from "./account.js";
 import { mountEditorHeader } from "./editorheader.js";
+import { stayOnBack } from "./backguard.js";
 import { fitCardHtml, VERDICT_LABEL } from "./guide.js";
 import { altButtonHtml, altPanelHtml, wantsAlternatives } from "./alternatives.js";
 import { cabExtras, dimsBasis, dimsHtml } from "./dimsbasis.js";
@@ -320,6 +321,10 @@ export async function customer(pid) {
   const covered = () => !!studio.closest("[inert]");
   let libLater = false;
   cleanup.push(mountEditorHeader(studio));
+  // 뒤로 가기(마우스 옆 단추·트랙패드 밀기 포함)는 열린 창만 닫고 편집기에 남는다. 트랙패드 밀기로 페이지를 넘기지도 않게
+  cleanup.push(stayOnBack());
+  document.documentElement.style.overscrollBehaviorX = "none";
+  cleanup.push(() => { document.documentElement.style.overscrollBehaviorX = ""; });
   // 앱(폰·작은 창): 3D를 꽉 채우고, 제품은 아래 서랍, 고른 제품은 아래 카드로. 덜 쓰는 버튼은 숨긴다
   const appMq = matchMedia(`(max-width: ${APP_MAX_W}px)`);
   const libMore = document.getElementById("libMore");

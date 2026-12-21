@@ -72,6 +72,9 @@
 .hp-legend .s-candidate::before { border-style: dashed; background: #fff; }
 .hp-own rect { fill: #d8d3cb; stroke: #6b655d; }
 .hp-own.keep rect { fill: #c9c3b9; }
+.hp-scan { cursor: pointer; }
+.hp-scan rect { fill: rgba(165, 0, 52, .08); stroke: var(--lg, #a50034); }
+.hp-scan:hover rect { fill: rgba(165, 0, 52, .18); }
 .hp-own.sel rect { stroke: var(--lg); }
 .hp-own text, .hp-pin text { pointer-events: none; fill: var(--ink); }
 .hp-own, .hp-pin { cursor: grab; }

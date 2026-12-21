@@ -129,6 +129,14 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
   // 막 만든 집은 링크 토큰을 직접 붙여 보낸다 (makeflow.js)
   const withTok = (opt = {}) => (token ? { ...opt, headers: { ...(opt.headers || {}), "x-share-token": token } } : opt);
   const post = (path, body) => api(path, withTok({ method: "POST", body: JSON.stringify(body) }));
+  // 스캔에서 찾은 가전 중 아직 기존 가전이 아닌 것 (같은 종류의 위치 모르는 기존 가전이 있으면 그쪽 '이 가전이 우리 집…' 단추가 맡는다)
+  const scanOwn = () => (home?.suggestions?.owned || []).filter((c) => !home.owned.some((o) => !o.place && o.category === c.category));
+  const ownScan = guard(async (objectId) => {
+    const r = await post(`/api/projects/${pid}/owned/from-scan`, { object_id: objectId });
+    hist.push({ type: "owned", id: r.item.id }); // 되돌리면 지운다
+    sel = { type: "owned", id: r.item.id }; tab = "owned";
+    await changed();
+  });
   const load = async () => {
     [home, zones] = await Promise.all([api(`/api/projects/${pid}/home`, withTok()), api(`/api/projects/${pid}/zones`, withTok())]);
     if (fill && !zones.length && !filled) { // 처음엔 도면 방 이름(주방·거실·발코니…)으로 영역을 먼저 채워 둔다 (안내 카드로 열든 위 도구 단추로 열든)
@@ -214,6 +222,11 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
         + P.map((p, i) => { const q = P[(i + 1) % n]; return `<circle class="hp-vmid" data-vmid="${i}" cx="${(p[0] + q[0]) / 2}" cy="${(p[1] + q[1]) / 2}" r="${sw(5)}" style="stroke-width:${sw(1.5)}px"/>`; }).join("")
         + P.map((p, i) => `<circle class="hp-vtx${i === vsel ? " on" : ""}" data-vtx="${i}" cx="${p[0]}" cy="${p[1]}" r="${sw(i === vsel ? 9 : 7)}" style="stroke-width:${sw(2)}px"/>`).join("") + "</g>";
     }
+    if (tab === "owned") for (const c of scanOwn()) { // 스캔 가전: 누르면 기존 가전이 된다
+      const [w, , d] = c.size_m, [x, y] = c.center_xz, deg = ((c.yaw_rad - Math.PI / 2) * 180) / Math.PI;
+      h += `<g class="hp-own hp-scan" data-scan="${esc(c.object_id)}" role="button" aria-label="기존 가전으로: 스캔한 ${esc(catKo(c.category))}">
+        <rect transform="rotate(${deg} ${x} ${y})" x="${x - w / 2}" y="${y - d / 2}" width="${w}" height="${d}" style="stroke-width:${sw(1.5)}px;stroke-dasharray:${sw(5)} ${sw(3)}"/></g>`; // 이름은 밑 도면 그림에 이미 있다
+    }
     for (const o of home.owned.filter((q) => q.place)) {
       const [w, , d] = o.size_m, [x, y] = o.place.center_xz, deg = ((o.place.yaw_rad - Math.PI / 2) * 180) / Math.PI;
       const on = sel?.type === "owned" && sel.id === o.id;
@@ -267,7 +280,7 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
       : `<p class="hint-sm">아직 찍은 ${PIN_KIND[kind]}가 없어요. 모르는 곳은 비워 둬도 돼요.</p>`}`;
   };
   const detail = () => {
-    if (!sel) return tab === "zone" ? "" : `<p class="hint-sm">${tab === "owned" ? "가전을 누르면 유지·이동 여부와 위치를 고쳐요." : "핀을 누르면 높이·경로를 적고 옮기거나 지워요."}</p>`;
+    if (!sel) return tab === "zone" ? "" : `<p class="hint-sm">${tab === "owned" ? `가전을 누르면 유지·이동 여부와 위치를 고쳐요.${scanOwn().length ? ` 점선으로 그린 가전은 스캔에서 찾은 것이라, 누르면 기존 가전이 돼요.` : ""}` : "핀을 누르면 높이·경로를 적고 옮기거나 지워요."}</p>`;
     if (sel.type === "zone") {
       const z = zones.find((q) => q.zone_id === sel.id);
       if (!z) return "";
@@ -285,7 +298,8 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
         <p class="hint-sm">${o.keep ? "자동 배치가 이 가전을 옮기거나 지우지 않아요. 문 여닫이·겹침 판정은 그대로 해요." : "배치안이 이 자리를 쓰면 '옮겨야 해요'로 알려 드려요."}</p>
         ${o.place ? `<label class="hp-chk"><input type="checkbox" id="hpApprox"${o.place.precision === "approx" ? " checked" : ""}> 대략 위치예요</label>
           <input id="hpApproxLabel" maxlength="40" aria-label="대략 위치 설명" placeholder="예: 냉장고장 왼쪽 칸" value="${esc(o.place.approx_label || "")}"${o.place.precision === "approx" ? "" : " hidden"}>
-          <div class="row"><button type="button" class="small ghost" id="hpRot">90° 돌리기</button><button type="button" class="small ghost" id="hpUnplace">위치 지우기</button></div>` : ""}`;
+          <div class="row"><button type="button" class="small ghost" id="hpRot">90° 돌리기</button><button type="button" class="small ghost" id="hpUnplace">위치 지우기</button></div>` : ""}
+        <button type="button" class="small ghost danger" id="hpOwnDel">기존 가전에서 빼기</button>`;
     }
     const p = home.pins.find((q) => q.pin_id === sel.id);
     if (!p) return "";
@@ -307,7 +321,8 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
     const s = home.suggestions || { owned: [], pins: [] };
     const own = s.owned.filter((c) => home.owned.some((o) => !o.place && o.category === c.category));
     const pins = s.pins.filter((c) => !home.pins.some((p) => p.kind === c.kind && Math.hypot(p.xz[0] - c.xz[0], p.xz[1] - c.xz[1]) < 0.5));
-    const ownB = tab === "owned" ? own.map((c, i) => `<button type="button" class="small ghost" data-sugg-own="${i}">이 ${esc(catKo(c.category))}가 우리 집 ${esc(catKo(c.category))}예요</button>`) : [];
+    const ownB = tab === "owned" ? [...own.map((c, i) => `<button type="button" class="small ghost" data-sugg-own="${i}">이 ${esc(catKo(c.category))}가 우리 집 ${esc(catKo(c.category))}예요</button>`),
+      ...scanOwn().map((c) => `<button type="button" class="small ghost" data-scan-own="${esc(c.object_id)}">기존 가전으로: 스캔한 ${esc(catKo(c.category))}</button>`)] : [];
     const pinB = pins.map((c, i) => (c.kind === tab ? `<button type="button" class="small ghost" data-sugg-pin="${i}">${esc(c.near || "싱크대")} 근처 ${PIN_KIND[c.kind]} (추정)으로 표시</button>` : "")).filter(Boolean);
     if (!ownB.length && !pinB.length) return "";
     return `<div class="hp-sugg"><h4>스캔에서 찾은 후보 <span class="muted">맞으면 눌러 주세요</span></h4>${ownB.join("")}${pinB.join("")}</div>`;
@@ -405,6 +420,7 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
       sel = { type: "owned", id: o.id };
       await changed();
     })));
+    el.querySelectorAll("[data-scan-own]").forEach((b) => (b.onclick = () => ownScan(b.dataset.scanOwn)));
     el.querySelectorAll("[data-sugg-pin]").forEach((b) => (b.onclick = guard(async () => {
       const c = sPin[+b.dataset.suggPin];
       const r = await post(`/api/projects/${pid}/pins`, { kind: c.kind, status: "estimated", source: "scan", xz: c.xz, ...(c.space ? { space: c.space } : {}) });
@@ -501,6 +517,7 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
       if (ap) { ap.onchange = savePrec; al.onchange = savePrec; }
       q("#hpRot")?.addEventListener("click", guard(async () => { await editOwned(o, { place: placeBody(o.place, { yaw_rad: o.place.yaw_rad + Math.PI / 2, host_id: null }) }); await changed(); }));
       q("#hpUnplace")?.addEventListener("click", guard(async () => { await editOwned(o, { place: null }); await changed(); }));
+      q("#hpOwnDel")?.addEventListener("click", guard(async () => { await api(`/api/projects/${pid}/owned/${o.id}`, withTok({ method: "DELETE" })); sel = null; await changed(); }));
       return;
     }
     if (sel?.type !== "pin") return;
@@ -589,6 +606,8 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
         svg.setPointerCapture(e.pointerId);
         return;
       }
+      const sc = tool === "select" && !placing && e.target.closest("[data-scan]");
+      if (sc) { ownScan(sc.dataset.scan); return; }
       const g = e.target.closest("[data-pin],[data-own]");
       const zg = !g && tool === "select" && !placing && e.target.closest("[data-zone]");
       press = !g && tool === "select" && !placing ? { zone: zg ? zg.dataset.zone : null } : null; // 영역·빈 곳: 끌지 않고 떼면(onpointerup) 고르거나 푼다
@@ -691,6 +710,7 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
     : snapZonePoint(raw, { walls: room.walls, zones, draft, tol: SNAP_M, free });
   const markList = () => [
     ...home.pins.map((p) => ({ mark: `p:${p.pin_id}`, xz: p.xz, y: p.height_m ?? 0.3, sel: sel?.type === "pin" && sel.id === p.pin_id })),
+    ...(tab === "owned" ? scanOwn().map((c) => ({ mark: `s:${c.object_id}`, xz: c.center_xz, y: c.size_m[1] / 2, r: Math.max(0.15, Math.min(c.size_m[0], c.size_m[2]) / 2), sel: false })) : []),
     ...home.owned.filter((o) => o.place).map((o) => ({ mark: `o:${o.id}`, xz: o.place.center_xz, y: o.size_m[1] / 2, r: Math.max(0.15, Math.min(o.size_m[0], o.size_m[2]) / 2), sel: sel?.type === "owned" && sel.id === o.id })),
   ];
   const draw3d = () => {
@@ -704,12 +724,13 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
     const snap = tool === "zone" && hoverAt ? snap3d(hoverAt, hoverFree) : null;
     onDraw?.({ edit: { zones: zs, draft, snap: snap && { point: snap.point, close: !!snap.close }, marks: markList(), placing: !!placing || tool !== "select", saved: zones }, marks: homeMarks(view) });
   };
-  const markSel = (m) => (m[0] === "p" ? { type: "pin", id: m.slice(2) } : m[0] === "o" ? { type: "owned", id: m.slice(2) } : null);
+  const markSel = (m) => (m[0] === "p" ? { type: "pin", id: m.slice(2) } : m[0] === "o" ? { type: "owned", id: m.slice(2) } : m[0] === "s" ? { type: "scan", id: m.slice(2) } : null);
   /** 3D 바닥을 눌렀다. mark = 누른 손잡이(없으면 null). 고르기 도구면 핀·가전·영역을 고르고, 아니면 찍는다 */
   const tap = guard(async (at, e = {}, mark = null) => {
     if (!home || !at) return;
     if (tool === "select" && !placing) {
       const near = mark ? markSel(mark) : (() => { const m = nearestMark(markList(), at, 0.25); return m && markSel(m.mark); })();
+      if (near?.type === "scan") { await ownScan(near.id); return; }
       if (near) { sel = sel?.id === near.id ? null : near; render(); return; }
       if (mark?.[0] === "v") return; // 고른 영역의 꼭짓점을 누르기만 한 것
       const hit = [...zones].reverse().find((z) => inPoly(at, z.polygon_m));
@@ -719,7 +740,7 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
   });
   const hover = (at, free = false) => { if (tool !== "zone") return; hoverAt = at; hoverFree = free; draw3d(); };
   /** 손잡이를 끌 수 있나: 고른 영역의 꼭짓점, 고르기 도구일 때 핀·보유 가전 */
-  const canDrag = (mark) => tool === "select" && !placing && (mark[0] === "v" ? !!selZone() : true);
+  const canDrag = (mark) => tool === "select" && !placing && mark[0] !== "s" && (mark[0] === "v" ? !!selZone() : true);
   const dragMark = (mark, at, o = {}) => {
     if (!at) return;
     if (mark[0] === "v") {

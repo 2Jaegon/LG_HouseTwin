@@ -547,3 +547,48 @@ def test_zone_place_product_also_warns(env):
     out = svc.place_product(pid, z["zone_id"], FRIDGE)
     x = next(q for q in out["scene_state"]["placements"] if q["sku"] == FRIDGE)
     assert any(w.startswith(NO_POWER) for w in x["utility_warn"])
+
+
+# ---- 스캔에서 찾은 가전을 기존 가전으로 (영역·설비 '기존 가전' 탭) ----
+def _with_scanned_oven(svc, pid):
+    from core.models import BBox, RoomObject
+    room = svc._load_room(pid)
+    xs = [v for w in room.walls for v in (w.start[0], w.end[0])]
+    zs = [v for w in room.walls for v in (w.start[1], w.end[1])]
+    at = ((min(xs) + max(xs)) / 2, (min(zs) + max(zs)) / 2)
+    room.objects.append(RoomObject(object_id="scan_oven", category="oven", bbox_m=BBox(w=0.6, h=0.6, d=0.55),
+                                   position=(at[0], 0.9, at[1]), yaw_rad=0.0))
+    svc._save_room(pid, room)
+    return [round(at[0], 4), round(at[1], 4)]
+
+
+def test_scanned_appliance_becomes_owned_where_it_stands(env):
+    """설문을 뺀 뒤로 기존 가전 목록이 늘 비어 있었다. 스캔 오븐을 누르면 그 자리·크기 그대로 '기존 오븐'이 된다."""
+    c, home, svc = env
+    pid = home()
+    at = _with_scanned_oven(svc, pid)
+    assert [s["object_id"] for s in get_home(c, pid)["suggestions"]["owned"]] == ["scan_oven"]
+    r = c.post(f"/api/projects/{pid}/owned/from-scan", json={"object_id": "scan_oven"})
+    assert r.status_code == 201, r.text
+    item = r.json()["item"]
+    assert item["category"] == "oven" and item["keep"] is True and item["object_id"] == "scan_oven"
+    assert item["place"]["center_xz"] == at and item["place"]["source"] == "scan" and item["place"]["precision"] == "exact"
+    assert item["size_m"] == [0.6, 0.6, 0.55] and item["dims_known"] is True
+    h = get_home(c, pid)
+    assert [o["id"] for o in h["owned"]] == [item["id"]]
+    assert h["suggestions"]["owned"] == []  # 한 번 고른 스캔 가전은 다시 후보로 안 뜬다
+    again = c.post(f"/api/projects/{pid}/owned/from-scan", json={"object_id": "scan_oven"})
+    assert again.status_code == 201 and again.json()["item"]["id"] == item["id"]  # 두 번 눌러도 하나
+    assert c.post(f"/api/projects/{pid}/owned/from-scan", json={"object_id": "nope"}).status_code == 404
+
+
+def test_owned_appliance_can_be_removed_and_scan_suggests_it_again(env):
+    """기존 가전으로 잘못 고른 것은 지운다 (창의 되돌리기도 이 요청을 쓴다)."""
+    c, home, svc = env
+    pid = home()
+    _with_scanned_oven(svc, pid)
+    oid = c.post(f"/api/projects/{pid}/owned/from-scan", json={"object_id": "scan_oven"}).json()["item"]["id"]
+    assert c.delete(f"/api/projects/{pid}/owned/{oid}").status_code == 200
+    h = get_home(c, pid)
+    assert h["owned"] == [] and [s["object_id"] for s in h["suggestions"]["owned"]] == ["scan_oven"]
+    assert c.delete(f"/api/projects/{pid}/owned/{oid}").status_code == 404
