@@ -532,12 +532,16 @@ export function plansHtml(fs, h) {
   const k = r.conflicts;
   const conflict = !k ? "" : `<div class="pfl-conflict" role="status"><p class="pfl-msg">${esc(k.message)}</p><p class="pfl-sub"><b>함께 걸린 조건</b></p><ul class="pfl-checks">${asList(k.conditions).map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="pfl-sub"><b>이 중 하나를 바꾸면 돼요</b></p><ul class="pfl-checks">${asList(k.relax).map(x=>`<li>${esc(x.label)} <small>${x.verified ? "계산해 본 방법" : "아직 계산하지 않은 제안"}</small></li>`).join("")}</ul></div>`;
   const note = r.note && !k ? `<p class="pfl-msg">${esc(r.note)}</p>` : "";
+  const review = usesFurnitureReview(fs);
+  const declined = asList(r.clear_plans).filter(c => asList(fs.declinedClears).includes(c.id));
+  const cp = asList(r.clear_plans).filter(c => !declined.includes(c));
+  const normal = r.candidates.filter(c=>c.assessment?.installation?.status !== "blocked");
+  const completeCount = normal.length + (review ? cp.length : 0);
   const exList = `<ul class="pfl-ex">${r.excluded.map((x) => `<li><b>${esc(x.layout_ko)}</b> ${esc(x.why)}</li>`).join("")}</ul>`;
   const oneWall = r.scope === "kitchen" && r.source === "legacy";
-  const ex = !r.excluded.length ? "" : !r.candidates.length || oneWall ? exList
+  const ex = !r.excluded.length ? "" : !completeCount || oneWall ? exList
     : `<details class="pfl-part pfl-exd"><summary>뺀 형태 ${r.excluded.length}개 <small>왜 안 되는지 보기</small></summary>${exList}</details>`;
   const draft = oneWall ? `<p class="pfl-draft"><span class="kit-tag check">주방 전체 검토 미완료 · 한 면 초안</span> 주방 전체 배치안을 계산하지 못해 벽 한 면에만 놓은 초안이에요. 다른 벽·형태는 아직 보지 않았어요.</p>` : r.scope === "kitchen" && r.source === "review" ? `<p class="pfl-draft"><span class="kit-tag check">주방 전체 검토 미완료 · 연결 확인 필요</span>계산 결과를 받지 못했어요. 연결을 확인한 뒤 다시 계산해 주세요. 아래 조정안은 실제로 생성된 배치가 아니에요.</p>` : "";
-  const normal = r.candidates.filter(c=>c.assessment?.installation?.status !== "blocked");
   const rejected = [...r.candidates.filter(c=>c.assessment?.installation?.status === "blocked"), ...(Array.isArray(r.rejected) ? r.rejected : [])];
   // 처음에는 가장 좋은 2~3개만 (서버 top_count). 나머지는 '더 보기'를 눌러야 펼친다. 미리 보는 안이 접힌 쪽에 있으면 펼쳐 둔다
   const first = Number.isInteger(r.top_count) ? normal.slice(0, r.top_count) : normal;
@@ -547,16 +551,13 @@ export function plansHtml(fs, h) {
     + (more.length ? `<button class="ghost small pfl-more" data-pf-more aria-expanded="${open}">${open ? "다른 안 접기" : `다른 안 ${more.length}개 더 보기`}</button>${open ? more.map((c) => cardHtml(c, fs, h, false)).join("") : ""}` : "");
   const order = (r.conditions?.priority === "storage" ? "설치 → 통행 → 수납·작업대 → 동선" : "설치 → 통행 → 동선 → 수납·작업대") + " → 미관(앞선·높이 맞춤)";
   const part = r.partial.length ? `<details class="pfl-part"${r.candidates.length ? "" : " open"}><summary>일부 가전만 넣은 안 ${r.partial.length}개 <small>고른 가전이 다 들어가지 않아요</small></summary>${r.partial.map((c) => cardHtml(c, fs, h, true)).join("")}</details>` : "";
-  const review = usesFurnitureReview(fs);
-  const declined = asList(r.clear_plans).filter(c => asList(fs.declinedClears).includes(c.id));
-  const cp = asList(r.clear_plans).filter(c => !declined.includes(c));
   const kept = declined.flatMap(c => asList(c.furniture_changes?.hide).map(x => x.label));
   const keptNote = review && kept.length ? `<p class="pfl-msg" role="status">${esc(josa(countKo([...new Set(kept)]), "을를"))} 그대로 두면 선택한 가전을 모두 넣는 완성안이 없어요. 아래 걸린 조건을 확인해 주세요. 미리보기는 집을 바꾸지 않았어요.</p>` : "";
   const clearPart = cp.length ? `<details class="pfl-part pfl-clear"${(review ? normal : r.candidates).length ? "" : " open"}><summary>치우면 되는 안 ${cp.length}개 <small>${review ? "치울 가구를 확인해 주세요" : "벽 앞 스캔 가구를 숨기고 놓아요"}</small></summary>${cp.map((c) => cardHtml(c, fs, h, false)).join("")}</details>` : "";
   const work = (r.work_plans || []).length ? `<details class="pfl-part"${r.candidates.length ? "" : " open"}><summary>공사 검토안 ${r.work_plans.length}개</summary>${r.work_plans.map(c => cardHtml({ ...c, can_apply: false }, fs, h, false)).join("")}</details>` : "";
   const dining = r.dining_alternatives?.length ? `<details class="pfl-part" open><summary>식사 자리를 바꾸면 가능한 안</summary>${r.dining_alternatives.map(c => cardHtml({...c,can_apply:false},fs,h,false)).join("")}<button type="button" class="ghost small" data-pf-dining-relax>식사 자리를 다른 공간으로 옮겨 다시 계산</button></details>` : "";
   const problems = r.appliance_problems?.length ? `<details class="pfl-part"><summary>가전 우선 탐색에서 걸린 조건</summary><ul>${r.appliance_problems.map(p=>`<li>벽 ${esc(p.walls.map(w=>h.wallNo(w)).join('·'))} · ${esc(p.skus.join(' · '))}<br>${esc(p.reason)}</li>`).join('')}</ul></details>` : "";
-  const searchLimit = !normal.length && (r.appliance_search_limited || r.furniture_search_limited)
+  const searchLimit = !completeCount && (r.appliance_search_limited || r.furniture_search_limited)
     ? '<p role="status">탐색 한도에 도달했어요. 아직 보지 못한 조합이 있어요.</p>' : '';
   const adjustments = (r.adjustments || []).map(c => `<article class="pfl-card part" role="group" aria-label="조건 조정안">
     <header><b>${esc(c.layout_ko)}</b><span class="kit-tag check">배치 위치 미확정 · 조정 필요</span></header>
@@ -564,7 +565,7 @@ export function plansHtml(fs, h) {
     <ol class="pfl-apps">${(c.requested_skus || []).map(s => `<li>${esc(h.nameOf(s))}</li>`).join("")}</ol>
     <ul class="pfl-un">${(c.blocking || []).map(s => `<li>${esc(s)}</li>`).join("")}</ul>
     <ol>${(c.actions || []).map(s => `<li>${esc(s)}</li>`).join("")}</ol></article>`).join("");
-  const head = `<p class="pfl-count">배치안 ${normal.length}개${review && cp.length ? ` · 가구를 치우면 가능한 안 ${cp.length}개` : ""}${more.length ? ` · 먼저 ${first.length}개` : ""}${adjustments ? ` · 조정안 ${r.adjustments.length}개` : ""}${r.scope === "kitchen" ? ` · 쓸 수 있는 벽 ${r.walls_allowed.map((w) => h.wallNo(w)).join("·")}${r.walls_from === "zone" ? " (그린 주방 영역)" : r.walls_from === "picked" ? " (직접 고른 벽)" : ""}` : ""}</p>`;
+  const head = `<p class="pfl-count">배치안 ${completeCount}개${review && cp.length ? ` · 가구를 치우면 가능한 안 ${cp.length}개` : ""}${more.length ? ` · 먼저 ${first.length}개` : ""}${adjustments ? ` · 조정안 ${r.adjustments.length}개` : ""}${r.scope === "kitchen" ? ` · 쓸 수 있는 벽 ${r.walls_allowed.map((w) => h.wallNo(w)).join("·")}${r.walls_from === "zone" ? " (그린 주방 영역)" : r.walls_from === "picked" ? " (직접 고른 벽)" : ""}` : ""}</p>`;
   return `${head}<p class="hint-sm">${order} 순서로 비교해요. 설치불가 안은 추천에서 제외해요.${review ? " 비슷한 안이면 기존 물건을 덜 옮기는 안이 앞이에요." : ""}</p>${keptNote}${review ? clearPart : ""}${draft}${np}${conflict}${note}${searchLimit}${ex}<div class="pfl-cards">${cards}</div>${review ? "" : dining}${problems}${rejected.length ? `<details class="pfl-part"${normal.length ? "" : " open"}><summary>설치불가로 제외한 안 ${rejected.length}개</summary>${rejected.map(c=>cardHtml({...c,can_preview:false,can_apply:false},fs,h,false)).join("")}</details>` : ""}${review ? "" : clearPart}${part}${work}${adjustments}`;
 }
 

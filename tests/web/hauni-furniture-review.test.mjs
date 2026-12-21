@@ -100,6 +100,7 @@ test("results name the moved items and require an explicit button to preview ext
     clear_plans: [candidate("remove", { hide: [{ label: "수납장" }] })],
     excluded: [], partial: [], not_placed: [],
   } }), h);
+  assert.match(html, /배치안 2개 · 가구를 치우면 가능한 안 1개/);
   assert.match(html, /식탁 이동/);
   assert.match(html, /수납장을 치우면 선택한 가전 1대를 모두 넣을 수 있어요/);
   assert.match(html, /data-pf-review-clear="remove"/);
@@ -108,5 +109,10 @@ test("results name the moved items and require an explicit button to preview ext
     candidates: [], clear_plans: [candidate("remove", { hide: [{ label: "수납장" }] })],
     excluded: [{ layout_ko: "일자형", why: "가구에 걸려요" }], partial: [], not_placed: [], furniture_search_limited: true,
   } }), h);
-  assert.match(fallback, /가구를 치우면 가능한 안 1개.*data-pf-review-clear="remove".*탐색 한도에 도달했어요.*가구에 걸려요/s);
+  assert.match(fallback, /배치안 1개 · 가구를 치우면 가능한 안 1개.*data-pf-review-clear="remove".*가구에 걸려요/s);
+  assert.doesNotMatch(fallback, /탐색 한도에 도달했어요/);
+  const empty = plansHtml(design({ plans: {
+    candidates: [], clear_plans: [], excluded: [], partial: [], not_placed: [], furniture_search_limited: true,
+  } }), h);
+  assert.match(empty, /배치안 0개.*탐색 한도에 도달했어요/s);
 });

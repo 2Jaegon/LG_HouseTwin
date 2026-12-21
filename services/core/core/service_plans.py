@@ -311,13 +311,29 @@ class PlanMixin:
                 and (spec.get("reuse_ids") is not None or spec.get("appliance_first") or spec.get("furniture_review")))
 
     def _planned_appliance_clearance(self, room, p, placements):
-        """편집기에서 보는 실제 장 부재·이웃 제품·벽과의 설치 이격."""
-        from recommender.pose import Pose
+        """실제 벽과 3D 외곽의 충돌, 장 부재·이웃 제품과의 설치 이격."""
+        from recommender.collide import span
+        from recommender.door_clearance import wall_solid_obstacles
+        from recommender.pose import EPS, WALL_LIKE, Pose, overlaps
+        from .kitchen_area import foot
 
         axes = {"left": "왼쪽", "right": "오른쪽", "side_any": "한쪽", "back": "뒤", "top": "위"}
+        scene = p["scene_state"]
+        walls = [(wall["poly"], wall["y0"], wall["y1"])
+                 for wall in wall_solid_obstacles(room, scene.get("hidden_walls") or (), scene.get("hidden_openings") or ())
+                 if wall.get("poly")]
+        hidden = set(scene.get("hidden_objects") or ())
+        walls.extend((foot(x), *span(x, outer=True)) for x in scene["placements"]
+                     if x.get("sku") in WALL_LIKE and x["placement_id"] not in hidden)
         issues = []
         for app in placements:
             if app.get("cab") or not self._cat(app["sku"]):
+                continue
+            footprint = foot(app)
+            bottom, top = span(app, outer=True)
+            if any(y1 > bottom + EPS and y0 < top - EPS and overlaps(footprint, poly) for poly, y0, y1 in walls):
+                issues.append({"code": "hits_wall", "level": "no", "ref": app["placement_id"],
+                               "label": f"{self._label(app)} · 3D 외곽이 벽과 겹쳐요"})
                 continue
             prod = self.catalog.get(app["sku"])
             pose = Pose(tuple(app["center_xz"]), app["yaw_rad"])
@@ -1321,15 +1337,16 @@ class PlanMixin:
                 if hide:
                     candidate["clears"] = [{"id": i["object_id"], "label": i["label"]} for i in hide]
                 changed = moves or hide
-                what = self._count_ko([item["label"] for item in changed])
-                action = "옮기면" if moves else "치우면"
-                text = f"{what}{self._eul(what)} 옮긴 배치예요" if full else f"{what}{self._eul(what)} {action} 선택한 가전 {len(skus)}대를 모두 넣을 수 있어요"
-                candidate["notes"].insert(0, text)
+                if changed:
+                    what = self._count_ko([item["label"] for item in changed])
+                    action = "옮기면" if moves else "치우면"
+                    text = f"{what}{self._eul(what)} 옮긴 배치예요" if full else f"{what}{self._eul(what)} {action} 선택한 가전 {len(skus)}대를 모두 넣을 수 있어요"
+                    candidate["notes"].insert(0, text)
                 viable, _, other_work, other_blocked = self._plan_home(room, p0, [candidate], [], why, construction)
-                if moves:
-                    full.extend(viable)
-                else:
+                if hide:
                     cleared.extend(viable)
+                else:
+                    full.extend(viable)
                 work.extend(other_work)
                 blocked += other_blocked
         if scope == "kitchen" and not furniture_review:  # 스캔 가구를 치우면 되는 안 (기본 안이 서로 다른 형태 3개가 안 될 때만)
@@ -1393,7 +1410,9 @@ class PlanMixin:
         chosen, top_count = self._plan_top(full, self._plan_pick(full), priority, construction)
         part = pick(partial, n=2)
         note = None
-        if not chosen:
+        if not chosen and cleared and furniture_review:
+            note = f"기존 가구를 치우면 선택한 가전 {len(skus)}대를 모두 넣을 수 있어요."
+        elif not chosen:
             names = ", ".join(self._plan_name(s) for _, s in self._app_skus(apps)) or ", ".join(skus)
             first = next((v for v in why.values() if v), None)
             lead = "탐색 한도 안에서 모든 가전을 놓을 안을 찾지 못했어요" if appliance_limited else (
@@ -1408,7 +1427,7 @@ class PlanMixin:
         if work:
             note = (note + ". " if note else "") + f"기존 연결점을 그대로 쓴다고 하셔서, 공사가 필요한 안 {len(work)}개는 기본 추천에서 뺐어요"
         conflicts = None
-        if not chosen:  # 안이 없을 때: 함께는 만족할 수 없는 조건과, 이미 계산해 본 '하나를 바꾸면 되는 길'
+        if not chosen and not (cleared and furniture_review):
             conflicts = plan_select.conflicts(
                 scope=scope, appliances=[self._plan_name(s) for s in skus], why=[v for v in why.values() if v],
                 partial=[[self._plan_name(x["sku"]) for x in c["unplaced"]] for c in part], work=len(work), cleared=len(cleared),
