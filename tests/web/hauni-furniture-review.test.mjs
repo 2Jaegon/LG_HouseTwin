@@ -30,12 +30,11 @@ test("guided kitchen sends reviewed furniture selection and no dining or seating
   assert.ok(!req.island_shapes.includes("dining_recess"));
 });
 
-test("guided Conditions show the 3D draft count and one preview action, without the old selectors", () => {
-  const fs = design({ clear: ["chair"], busy: true });
+test("guided Conditions offer one preview action and leave furniture selection to the 3D model", () => {
+  const fs = design({ clear: ["chair"], busy: true, furnitureItems: [{ id: "table", label: "식탁" }] });
   const html = flowHtml(fs, h);
   assert.equal((html.match(/data-hd-start-preview/g) || []).length, 1);
-  assert.match(html, /data-hd-furniture-undo/);
-  assert.match(html, /치울 가구 1개/);
+  assert.doesNotMatch(html, /data-hd-furniture-undo|치울 가구 1개|data-pf-furniture-keep|data-pf-keep-all|옮겨도 돼요/);
   assert.match(html, /role="status">배치안을 계산하고 있어요/);
   assert.doesNotMatch(html, /data-pf-(clear|wall-toggle|dining-mode|run)|미리보기 만들기/);
   assert.doesNotMatch(designPrefsHtml(fs), /data-hd-priority/);
@@ -43,7 +42,7 @@ test("guided Conditions show the 3D draft count and one preview action, without 
   assert.match(designStyleHtml(design({ pickMode: "none", no_appliances: true, design_profile_id: "x" }), h, "", ""), /data-hd-style-preview/);
 });
 
-test("completion announces once, draft hide is reversible, and Preview starts exactly one calculation", () => {
+test("completion announces once, 3D selection is reversible, and Preview starts exactly one calculation", () => {
   const path = new URL("../../apps/web/js/wallrun.js", import.meta.url);
   const source = readFileSync(path, "utf8");
   const section = name => source.slice(source.indexOf(`  const ${name} =`), source.indexOf("\n  };", source.indexOf(`  const ${name} =`)) + 5);
@@ -55,7 +54,7 @@ test("completion announces once, draft hide is reversible, and Preview starts ex
     ctx: {
       reviewableFurniture: () => [{ id: "chair", name: "식탁 의자" }],
       announceFurnitureReview: message => messages.push(message),
-      previewReviewFurniture: ids => hidden.push([...ids]),
+      markReviewFurniture: ids => hidden.push(ids === null ? null : [...ids]),
     },
     flowOff() {}, invalidateFlow() {}, touch() {}, render: () => env.review.updateFurnitureReviewScene(),
     flowRun: () => { ++runs; flow.busy = true; },
@@ -68,7 +67,7 @@ test("completion announces once, draft hide is reversible, and Preview starts ex
   env.review.completeAppliances();
   assert.equal(st.hdTab, "wish");
   assert.equal(messages.length, 1);
-  assert.match(messages[0], /3D 화면에서 골라 주세요/);
+  assert.deepEqual(messages, ["3D 화면에서 치울 가구를 선택해 주세요."]);
   assert.equal(runs, 0);
   assert.equal(env.review.pickReviewFurniture("another-area"), false);
   assert.equal(env.review.pickReviewFurniture("chair"), true);
@@ -83,7 +82,7 @@ test("completion announces once, draft hide is reversible, and Preview starts ex
   assert.equal(st.hdTab, "preview");
   assert.equal(runs, 1);
   assert.deepEqual(Array.from(flow.clear), ["chair"]);
-  assert.deepEqual(hidden.at(-1), []);
+  assert.equal(hidden.at(-1), null);
 });
 
 test("review state and hidden furniture stay in the matching area draft", () => {

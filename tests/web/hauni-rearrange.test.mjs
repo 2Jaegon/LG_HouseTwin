@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { declineClear, flowHtml, keepAllExisting, newFlow, planRequest, plansHtml, setFurnitureKeep } from "../../apps/web/js/planflow.js";
+import { newFlow, planRequest, plansHtml } from "../../apps/web/js/planflow.js";
 
 const zone = { zone_id: "k1", purpose: "kitchen", polygon_m: [[0, 0], [5, 0], [5, 4], [0, 4]] };
 const design = (options = {}) => Object.assign(newFlow(), {
@@ -27,9 +27,9 @@ const rearrangement = {
   removed: [], checks: ["기존 식기세척기: 급배수 연결 확인 필요"],
 };
 
-test("guided request keeps the furniture the customer pinned in place", () => {
-  const fs = design({ keepFurniture: ["table"], existing: { pl_9: { sku: "cold", mode: "keep" } } });
-  assert.deepEqual(planRequest(fs).keep_objects.sort(), ["pl_9", "table"]);
+test("guided request still honors the customer's existing appliance choice", () => {
+  const fs = design({ existing: { pl_9: { sku: "cold", mode: "keep" } } });
+  assert.deepEqual(planRequest(fs).keep_objects, ["pl_9"]);
   assert.ok(!("keep_objects" in planRequest(design())));
 });
 
@@ -52,53 +52,26 @@ test("the card never says nothing needs checking while install checks remain", (
   assert.doesNotMatch(html, /<b>확인 필요<\/b> 없음/);
 });
 
-test("a removal-only plan asks 'show removal' or 'keep it' and keeping it changes nothing saved", () => {
+test("a removal-only plan can be previewed but must be confirmed by selecting the required furniture in 3D before applying", () => {
   const clearing = card({ id: "c1", furniture_changes: { moves: [], hide: [{ object_id: "table", label: "식탁" }] },
                           clears: [{ id: "table", label: "식탁" }] });
   const fs = design();
   fs.plans = plans([], { clear_plans: [clearing], note: "선택한 가전을 모두 놓을 배치안을 찾지 못했어요" });
   let html = plansHtml(fs, h);
   assert.match(html, /data-pf-review-clear="c1"[^>]*>치우는 안 보기/);
-  assert.match(html, /data-pf-review-keep="c1"[^>]*>그대로 둘게요/);
-  const before = fs.plans;
-  assert.equal(declineClear(fs, "c1"), true);
-  assert.equal(fs.plans, before, "결과는 그대로, 저장 요청 없음");
-  assert.deepEqual(fs.keepFurniture, ["table"]);
+  assert.match(html, /data-pf-select-furniture/);
+  assert.doesNotMatch(html, /data-pf-review-keep/);
+  fs.previewId = "c1";
   html = plansHtml(fs, h);
-  assert.doesNotMatch(html, /data-pf-review-clear="c1"/);
-  assert.match(html, /식탁을 그대로 두면 선택한 가전을 모두 넣는 완성안이 없어요/);
-  assert.match(html, /선택한 가전을 모두 놓을 배치안을 찾지 못했어요/);
-  assert.equal(declineClear(fs, "missing"), false);
+  assert.match(html, /data-pf-select-furniture/);
+  assert.doesNotMatch(html, /data-pf-apply/);
+  fs.clear = ["table"];
+  html = plansHtml(fs, h);
+  assert.match(html, /data-pf-apply="c1"/);
 });
 
-test("furniture review lists movable furniture with a keep-in-place choice for each and for everything", () => {
-  const fs = design({ existing: { pl_1: { sku: "cold", mode: "move" } },
-                      furnitureItems: [{ id: "table", label: "식탁" }, { id: "chair", label: "의자" }] });
-  const html = flowHtml(fs, h);
-  assert.match(html, /data-pf-furniture-keep="table"/);
-  assert.match(html, /옮겨도 돼요/);
-  assert.match(html, /현재 자리 유지/);
-  assert.match(html, /data-pf-keep-all/);
-
-  fs.plans = plans([card()]);
-  assert.equal(setFurnitureKeep(fs, "table", true), true);
-  assert.deepEqual(fs.keepFurniture, ["table"]);
-  assert.equal(fs.plans, null, "조건이 바뀌면 이전 배치안은 쓰지 않는다");
-  assert.equal(setFurnitureKeep(fs, "table", true), false);
-  assert.equal(setFurnitureKeep(fs, "nope", true), false);
-  setFurnitureKeep(fs, "table", false);
-  assert.deepEqual(fs.keepFurniture, []);
-
-  assert.equal(keepAllExisting(fs), true);
-  assert.deepEqual(fs.keepFurniture.sort(), ["chair", "table"]);
-  assert.equal(fs.existing.pl_1.mode, "keep");
-  assert.equal(keepAllExisting(fs), false);
-});
-
-test("wallrun wires keep choices and remembers the latest movable furniture list", () => {
+test("wallrun opens 3D selection from the conditional card and guards apply", () => {
   const source = readFileSync(new URL("../../apps/web/js/wallrun.js", import.meta.url), "utf8");
-  assert.match(source, /data-pf-review-keep/);
-  assert.match(source, /data-pf-furniture-keep/);
-  assert.match(source, /data-pf-keep-all/);
-  assert.match(source, /fs\.furnitureItems = r\.furniture_items/);
+  assert.match(source, /data-pf-select-furniture[\s\S]*?ctx\.showDesign3D/);
+  assert.match(source, /const flowApply[\s\S]*?fs\.previewId !== id \|\| needsRemovalSelection\(fs, c\)/);
 });
