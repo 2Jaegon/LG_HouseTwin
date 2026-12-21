@@ -880,18 +880,23 @@ class CabinetMixin:
             raise self._invalid("맞춤장이 아니에요")
         app = next((x for x in shadow["scene_state"]["placements"]
                     if x.get("in_cab") == cabinet_id and x["placement_id"] == selected_id and x["sku"] == prod.sku), None)
-        if app is None:
+
+        def judged(app):
+            pose = Pose(tuple(app["center_xz"]), app["yaw_rad"])
+            result = PoseResult(Verdict(app["verdict"]), pose, app["reasons"], size_m=app["size_m"], base_m=app["base_m"])
+            return pose, self._appliance_site_pose(room, shadow, prod, result, app["placement_id"])
+
+        fresh = app is None
+        if fresh:
             app = self._cabinet_appliance_candidate(room, shadow, cab, prod.sku, False, lambda: "__cabinet_preview__")
+        self._cabinets_sync(shadow, room)
+        pose, result = judged(app)
+        # 새 장은 장 판정만이 아니라 LGE.COM 설치 여유(광파오븐 옆 100 mm 등)가 모자라도 제품 규격대로 키운다 (넣기 화면 putInCab과 같은 규칙)
+        if fresh and cab["cab"]["mode"] == "new" and Verdict.NO_FIT in (Verdict(cab["cab_check"]["verdict"]), result.verdict):
+            app = self._cabinet_appliance_candidate(room, shadow, cab, prod.sku, True, lambda: "__cabinet_preview__")
             self._cabinets_sync(shadow, room)
-            if cab["cab"]["mode"] == "new" and cab["cab_check"]["verdict"] == "no_fit":
-                app = self._cabinet_appliance_candidate(room, shadow, cab, prod.sku, True, lambda: "__cabinet_preview__")
-                self._cabinets_sync(shadow, room)
-        else:
-            self._cabinets_sync(shadow, room)
+            pose, result = judged(app)
         report = cab["cab_check"]
-        pose = Pose(tuple(app["center_xz"]), app["yaw_rad"])
-        result = PoseResult(Verdict(app["verdict"]), pose, app["reasons"], size_m=app["size_m"], base_m=app["base_m"])
-        result = self._appliance_site_pose(room, shadow, prod, result, app["placement_id"])
         gaps = self._gaps(room, shadow, prod, pose, app["placement_id"], app["base_m"], cabinet_id=cabinet_id)
         checks = self._placement_checks(room, shadow, prod, result, app["placement_id"])
         checks.extend({
