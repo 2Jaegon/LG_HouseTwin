@@ -32,7 +32,8 @@ function frame(cab, out, y0, y1, zBack, zFront) {
     const fill = P(cab, `filler_${s}`), end = P(cab, `end_${s}`), panel = P(cab, `side_${s}`);
     const at = (x0, t) => (sign < 0 ? [x0, x0 + t] : [x0 - t, x0]);
     let x = sign < 0 ? xl : xr;
-    if (fill > 0) { const [a, b] = at(x, fill); out.push(bx(`filler_${s}`, "body", [a, y0, zFront - 20, b, y1, zFront])); x += sign < 0 ? fill : -fill; }
+    // 틈막이판은 벽까지 깊이를 채운다: 앞판 한 장이면 위·아래에서 뒤가 빈 홈으로 보인다 (지예 12-22)
+    if (fill > 0) { const [a, b] = at(x, fill); out.push(bx(`filler_${s}`, "body", [a, y0, zBack, b, y1, zFront])); x += sign < 0 ? fill : -fill; }
     if (end > 0) { const [a, b] = at(x, end); out.push(bx(`end_${s}`, "body", [a, y0, zBack, b, y1, zFront])); x += sign < 0 ? end : -end; }
     if (panel > 0) { const [a, b] = at(x, panel); out.push(bx(`side_${s}`, "body", [a, y0, zBack, b, y1, zFront])); x += sign < 0 ? panel : -panel; }
     return x;

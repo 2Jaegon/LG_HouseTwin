@@ -69,8 +69,8 @@ def test_wrap_keeps_one_fridge_inner_from_rule_and_flush_front(c, pid):
     assert app["placement_id"] == fr["placement_id"] and app["size_m"] == pytest.approx([0.914, 1.86, 0.709])  # 크기는 그대로
     chk = cab["cab_check"]
     rv = chk["review"]
-    assert rv["model"] == "G646GBB341" and rv["geometry"]["inner_mm"] == {"w": 919, "h": 1869, "d": 720}
-    assert cab["cab"]["outer_mm"] == {"w": 955, "h": 2269, "d": 720}   # 919 + 18 + 18 · 1869 + 위 400
+    assert rv["model"] == "G646GBB341" and rv["geometry"]["inner_mm"] == {"w": 925, "h": 1869, "d": 720}
+    assert cab["cab"]["outer_mm"] == {"w": 961, "h": 2269, "d": 720}   # 925(도면·본체 둘 다 적합) + 18 + 18 · 1869 + 위 400
     # 3D 자리 = 판정 그림 값: 가운데, 닫힌 도어 앞면이 장 앞면과 같다
     du, df = local(app, cab)
     assert du == pytest.approx(0, abs=0.5)
@@ -93,14 +93,14 @@ def test_confirm_and_reload_keeps_dims_link_and_finish(c, pid):
     again = c.get(f"/api/projects/{pid}/runs/{rid}").json()
     mod = next(m for m in again["modules"] if m["kind"] == "fridge")
     assert mod["app"]["id"] == fr["placement_id"] and mod["app"]["cab_made"] is False
-    assert mod["bay"]["geometry"]["inner_mm"]["w"] == 919
+    assert mod["bay"]["geometry"]["inner_mm"]["w"] == 925
     # 장 마감을 바꿔도 연결·치수가 그대로
     cab = next(x for x in pls(c, pid) if x["placement_id"] == mod["id"])
     r = c.patch(f"/api/projects/{pid}/cabinets/{cab['placement_id']}", json={"finish": rows_fin})
     assert r.status_code == 200, r.text
     cab2, app2 = bay_of(c.get(f"/api/projects/{pid}").json()["scene_state"])
     assert cab2["cab"]["finish"]["front"] == "sage_matte" and app2["placement_id"] == fr["placement_id"]
-    assert cab2["cab"]["outer_mm"]["w"] == 955
+    assert cab2["cab"]["outer_mm"]["w"] == 961
 
 
 def test_align_front_then_pantry_handle_blocks_door(c, pid):

@@ -197,8 +197,8 @@ def test_fridge_bay_against_a_side_wall_gets_the_filler_the_guide_asks_for(env):
     app = app_in(c, pid, cab)
     assert app["verdict"] != "no_fit", why(app)
     now = pls(c, pid)[cab["placement_id"]]
-    assert interior(now["cab"])["w"] == 919                      # 필러는 가전 칸 밖이라 안쪽은 그대로
-    assert now["center_xz"][0] - now["size_m"][0] / 2 == pytest.approx(0.0225, abs=2e-3)  # 벽 쪽 끝은 그 자리
+    assert interior(now["cab"])["w"] == 925                      # 필러는 가전 칸 밖이라 안쪽은 그대로
+    assert now["center_xz"][0] - now["size_m"][0] / 2 == pytest.approx(0.5 - 0.961 / 2, abs=2e-3)  # 벽 쪽 끝은 그 자리
 
 
 def test_resizing_through_the_placement_also_keeps_the_clearance(env):

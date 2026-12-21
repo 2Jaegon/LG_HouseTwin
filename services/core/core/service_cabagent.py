@@ -156,7 +156,7 @@ class CabAgentMixin:
         o = cfg.get("outer_mm") or {}
         if not o.get("w"):
             return None
-        return {"preset": pre, "w": float(o["w"]), "h": float(o.get("h") or 0), "low": band(cfg) == "base",
+        return {"preset": pre, "w": float(o["w"]), "h": float(o.get("h") or 0), "d": float(o.get("d") or 0), "low": band(cfg) == "base",
                 "rule": bay.is_bay_rule(self.cab_rules.get(sku))}
 
     def _cab_models(self, cat: str, sp: dict, memo: dict | None = None) -> list[dict]:
@@ -291,12 +291,17 @@ class CabAgentMixin:
         room, p = self.get_room(pid), self.get_project(pid)
         sp = self._cab_space(room, p, wall_id, toward)
         a = dict(answers or {})
-        fixed = []
+        fixed, tall = [], []
         for sku in list(dict.fromkeys(a.get("apps") or []))[:MAX_APPS]:
             b = self._cab_bay(sku)
             if b is None:
                 raise Invalid(f"{sku}는 맞춤장 칸에 넣을 수 없는 제품이에요")
             fixed.append({"preset": b["preset"], "w": b["w"], "app": {"sku": sku}, "_low": b["low"]})
+            if not b["low"]:
+                tall.append((b["h"], b["d"]))
+        # 냉장고장 같은 키큰 가전 칸이 있으면 옆 키큰장을 그 칸의 깊이·높이로 짠다: 앞면·윗면·천장 마감이 한 줄
+        # (지예 12-22 '옆 장 문이 120 mm 뒤'). shortcut: 키큰 가전 칸이 여럿이면 가장 높은·깊은 값 하나, 서로 다른 칸끼리는 안 맞춘다
+        line = (max(h for h, _ in tall), max(d for _, d in tall)) if tall else None
         kind = sp["room"]
         fill = a.get("fill") if a.get("fill") in FILLS else self._cab_default_fill(kind, sp, [f["preset"] for f in fixed])
         pal = {x["id"]: x for x in palette()["panel"]}
@@ -321,25 +326,28 @@ class CabAgentMixin:
             res = pack_wall(lay, fx, FILLS[fill]["stretch"], sp["ceiling"], at, FILLS[fill]["upper"])
             if not res["rows"]["base"] and not res["rows"]["wall"]:
                 return res, None, [], 0
+            for m in res["rows"]["base"] if line else []:
+                if not m.get("app") and band(presets()["by_id"][m["preset"]]) == "tall":
+                    m["outer_mm"] = {**m["outer_mm"], "h": line[0], "d": line[1]}
             paint(res["rows"])
             rep, cuts, dropped = self._cab_try(room, p, sp, kind, res["rows"])
             return res, rep, cuts, dropped
 
         # 놓아 보고 '안 됨'(가구·제품·벽·문 열림·방 밖)인 자리는 빈 자리에서 빼고 다시 짠다. 가전 칸이 들어갈 자리가 없으면 짜지 않는다 (지예 12-22
-        # '설치가 불가능한데 그냥 설치'). 끝에 붙인 가전 칸의 문이 110° 열리다 옆 벽에 걸리면 벽 쪽에 틈막이판을 넣는다 (bay.py door_l·door_r).
+        # '설치가 불가능한데 그냥 설치'). 가전 칸의 문이 110° 열리다 옆 벽이나 옆 장 손잡이에 걸리면 그쪽에 틈막이판을 넣는다 (bay.py door_l·door_r).
         # 빈 틈으로 띄우면 냉장고 옆면이 드러나고 장이 벽과 어긋나 보인다 (지예 12-22). 한 장짜리 냉장고장의 _cab_mate_rules와 같은 방식
-        lay, why, blockers, pad = copy.deepcopy(sp["lay"]), None, {}, 0
+        lay, why, blockers, pads = copy.deepcopy(sp["lay"]), None, {}, {}
         for _ in range(MAX_TRIES):
             res, rep, cuts, dropped = attempt(lay, fixed)
             if rep is None:
                 break
-            pad, pad_sku = self._cab_door_pad(rep, at)
-            if pad:
-                side_k = f"filler_{'r' if at == 'right' else 'l'}"
-                padded = [{**f, "w": f["w"] + pad, "parts": {side_k: pad}} if f["app"]["sku"] == pad_sku else f for f in fixed]
+            pads = self._cab_door_pads(rep)
+            if pads:
+                padded = [{**f, "w": f["w"] + sum(mm for mm, _ in pads[k].values()), "parts": {s: mm for s, (mm, _) in pads[k].items()}}
+                          if (k := f["app"]["sku"]) in pads else f for f in fixed]
                 res2, rep2, cuts2, dropped2 = attempt(lay, padded)
                 if rep2 is None:
-                    pad = 0
+                    pads = {}
                 else:
                     res, rep, cuts, dropped = res2, rep2, cuts2, dropped2
             why = next((c for c in cuts if c["app"]), None) or why or next(iter(cuts), None)  # 말할 까닭: 가전 칸 것이 먼저
@@ -369,8 +377,8 @@ class CabAgentMixin:
         out["rows"] = rows
         out["summary"] = self._cab_summary(rep, rows, fill, pal.get(finish), dropped)
         out["spots"] = self._cab_spots(rep, rows)
-        if pad:
-            out["summary"].insert(1, f"문이 열리게 벽 쪽에 틈막이판 {pad:,} mm")
+        for mm, what in sorted({v for x in pads.values() for v in x.values()}, reverse=True):
+            out["summary"].insert(1, f"문이 열리게 {what} 쪽에 틈막이판 {mm:,} mm")
         n_app = sum(1 for m in rows["base"] if m.get("app"))
         n_cab = len(rows["base"]) - n_app + len(rows["wall"])
         bits = [f"가전 칸 {n_app}개" if n_app else None, f"{FILLS[fill]['label']} {n_cab}칸" if n_cab else None]
@@ -391,17 +399,20 @@ class CabAgentMixin:
         return out
 
     @staticmethod
-    def _cab_door_pad(rep: dict, at: str) -> tuple[int, str | None]:
-        """끝(at)에 붙인 가전 칸의 그 쪽 문이 벽에 걸리면 (벽 쪽에 더 넣을 mm, 그 칸 가전 sku). 없으면 (0, None). 판정은 bay.py가 한 것 그대로"""
-        side = "r" if at == "right" else "l"
-        mods = [m for m in rep["modules"] if m.get("tier", "base") == "base"]
-        if not mods:
-            return 0, None
-        end = max(mods, key=lambda m: m["s1"]) if at == "right" else min(mods, key=lambda m: m["s0"])
-        items = [i for g in (end.get("bay") or {}).get("groups", []) for i in g["items"]]
-        bad = next((i for i in items if i["code"] == f"door_{side}" and i["verdict"] == "no_fit" and "벽에" in (i.get("note") or "")
-                    and i.get("need_mm") is not None and i.get("have_mm") is not None), None)
-        return (int(-(-(bad["need_mm"] - bad["have_mm"]) // 1)), (end.get("app") or {}).get("sku")) if bad else (0, None)
+    def _cab_door_pads(rep: dict) -> dict[str, dict[str, tuple[int, str]]]:
+        """가전 칸 문이 110° 열리다 옆 벽·옆 장(앞으로 나온 몸·손잡이)에 걸리면 그쪽에 더 넣을 틈막이판.
+        돌려줌: {가전 sku: {"filler_l"|"filler_r": (mm, "벽"|"옆 장")}}. 판정은 bay.py가 한 것 그대로"""
+        out: dict = {}
+        for m in rep["modules"]:
+            sku = (m.get("app") or {}).get("sku")
+            if m.get("tier", "base") != "base" or not sku:
+                continue
+            for i in (i for g in (m.get("bay") or {}).get("groups", []) for i in g["items"]):
+                if i["code"] in ("door_l", "door_r") and i["verdict"] == "no_fit" and i.get("need_mm") is not None \
+                        and i.get("have_mm") is not None:
+                    what = "벽" if "벽에" in (i.get("note") or "") else "옆 장"
+                    out.setdefault(sku, {})[f"filler_{i['code'][-1]}"] = (int(-(-(i["need_mm"] - i["have_mm"]) // 1)), what)
+        return out
 
     def _cab_try(self, room, p: dict, sp: dict, kind: str | None, rows: dict) -> tuple[dict, list[dict], int]:
         """사본에 놓아 본다. '안 됨'인 수납장(가전 칸 말고)은 빼고 한 번 더 놓아 본다.
