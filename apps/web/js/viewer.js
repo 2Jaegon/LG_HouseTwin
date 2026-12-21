@@ -17,6 +17,7 @@ import { reachOf, HANDLE_OUT_M } from "./stretch.js";
 import { alongWallMm } from "./wallsection.js";
 import { DOOR_BACK_M } from "./slot.js";
 import { onPlane, grabOffset } from "./surfmove.js";
+import { PRODUCT_SURFACE_MAX_M, SCANNED_TOPS, hostAt, placementTops, topAt } from "./stacktops.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { coversCase, finishPart, materialLabel, surfaceKind, surfaceLook } from "./surface.js";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
@@ -63,9 +64,6 @@ const CLICK_PX = 6; // 이 이하로 움직이면 클릭으로 본다
 const SURFACE_MAX_M = 2.2; // 공유기를 올릴 수 있는 가장 높은 윗면 (선반 꼭대기까지). 서버 Service.SURFACE_MAX_M과 같게
 const NOT_SURFACE = new Set(["decor:wall", "decor:partition", "decor:rug", "decor:plant", "decor:lamp"]); // 서버 NOT_SURFACE와 같게
 // 작은 가전(전자레인지·정수기 등)을 올려 둘 수 있는 가구와 높이. 서버 Service.HOSTS, pose.SURFACE_MAX_M과 같게
-const PRODUCT_HOSTS = new Set(["decor:table", "decor:coffee", "decor:desk", "decor:dresser", "decor:basecab", "decor:island", "decor:islandtable", "decor:tvstand"]);
-const PRODUCT_SURFACE_MAX_M = 1.2;
-const SCANNED_TOPS = new Set(["table", "storage"]);
 const skuOf = (o) => { while (o && !o.userData?.sku) o = o.parent; return o?.userData?.sku; };
 const GHOST_NEAR_M = 0.8; // 미리 보기 상자가 카메라와 이만큼 가까우면 그리지 않는다
 // 바닥 텍스처용 SVG에는 페이지 CSS가 안 먹으므로 오버레이 스타일을 같이 넣는다 (style.css의 .plan 오버레이와 같은 색)
@@ -1121,24 +1119,16 @@ export function makeViewer(el, handlers = {}) {
   // 올려 두는 가전이 그 자리에서 올라설 윗면 높이 (없으면 바닥 0). 서버와 같은 규칙: 물건 가운데가 윗면 안에 있으면 올라간다
   const tmpP = new THREE.Vector3();
   const productTops = (skipId) => {
-    const out = [];
-    for (const p of last.list) {
-      if (!p.size_m || p.placement_id === skipId || !PRODUCT_HOSTS.has(p.sku) || p.size_m[1] > PRODUCT_SURFACE_MAX_M) continue;
-      const yaw = (p.yaw_rad ?? Math.PI / 2) - Math.PI / 2;
-      out.push({ has: ([x, z]) => {
-        const dx = x - p.center_xz[0], dz = z - p.center_xz[1];
-        return Math.abs(dx * Math.cos(yaw) + dz * Math.sin(yaw)) <= p.size_m[0] / 2 && Math.abs(-dx * Math.sin(yaw) + dz * Math.cos(yaw)) <= p.size_m[2] / 2;
-      }, top: p.size_m[1] });
-    }
+    const out = placementTops(last.list, skipId); // 놓은 가구·맞춤 하부장·식기세척기 위 상판 (js/stacktops.js)
     model?.traverse((o) => { // 스캔한 탁자·수납장 (고르기용 단위 상자: 크기 = scale)
       if (!o.isMesh || o.userData.kind !== "object" || o.userData.shared || !o.visible) return;
       if (!SCANNED_TOPS.has(o.userData.category || objectCats[o.name])) return;
       const top = o.position.y + o.scale.y / 2;
-      if (top <= PRODUCT_SURFACE_MAX_M) out.push({ has: ([x, z]) => { o.worldToLocal(tmpP.set(x, o.position.y, z)); return Math.abs(tmpP.x) <= 0.5 && Math.abs(tmpP.z) <= 0.5; }, top });
+      if (top <= PRODUCT_SURFACE_MAX_M) out.push({ id: o.name, has: ([x, z]) => { o.worldToLocal(tmpP.set(x, o.position.y, z)); return Math.abs(tmpP.x) <= 0.5 && Math.abs(tmpP.z) <= 0.5; }, top });
     });
     return out;
   };
-  const productTopY = (xz, skipId) => productTops(skipId).reduce((m, t) => (t.top > m && t.has(xz) ? t.top : m), 0);
+  const productTopY = (xz, skipId) => topAt(productTops(skipId), xz);
   const topY = (surface, xz, skipId) => (surface === "router" ? surfaceY(xz) : surface === "product" ? productTopY(xz, skipId) : null);
   // 들고 있는 것(그룹이면 구성원 모두)을 마지막으로 갈 수 있던 자리에서 to까지 옮길 때 실제로 갈 수 있는 자리
   const blockHeld = (to, want = to) => {
@@ -1473,8 +1463,8 @@ export function makeViewer(el, handlers = {}) {
   const surfaceHit = (e, surface, skipId) => {
     setNdc(e);
     const max = surface === "product" ? PRODUCT_SURFACE_MAX_M : SURFACE_MAX_M;
-    const ok = (sku) => (surface === "product" ? PRODUCT_HOSTS.has(sku) : !NOT_SURFACE.has(sku));
-    const targets = products.children.filter((c) => c.userData.placementId !== skipId && ok(c.userData.sku));
+    const hosts = surface === "product" ? new Set(placementTops(last.list, skipId).map((t) => t.id)) : null; // 서버가 받침으로 보는 것만
+    const targets = products.children.filter((c) => c.userData.placementId !== skipId && (hosts ? hosts.has(c.userData.placementId) : !NOT_SURFACE.has(c.userData.sku)));
     if (surface === "product" && model) model.traverse((o) => {
       if (o.isMesh && o.userData.kind === "object" && !o.userData.shared && o.visible && SCANNED_TOPS.has(o.userData.category || objectCats[o.name])) targets.push(o);
     });
@@ -1979,13 +1969,16 @@ export function makeViewer(el, handlers = {}) {
       if(catalogDrag.pointerId!=null && e.pointerId!==catalogDrag.pointerId)return;
       if(!catalogDrag.moved && Math.hypot(e.clientX-down.x,e.clientY-down.y)>CLICK_PX){catalogDrag.moved=true;api.edgeDrag(true,e);}
       if(catalogDrag.moved){
-        const base=catalogPreview.base_m || 0,p=planePoint(e,base);
+        // 올려 두는 가전: 커서가 가리키는 장·탁자 윗면으로 올라가고, 벗어나면 바닥으로 (화면 높이 = 확정 때 보낼 받침·높이)
+        const tt=catalogPreview.tabletop,up=tt?surfaceHit(e,"product",null):null;
+        const base=catalogPreview.base_m || 0,p=up?[up.x,up.z]:tt?floorPoint(e,0.01):planePoint(e,base);
         if(p){
-          const wanted=[p[0]+catalogDrag.grab[0],p[1]+catalogDrag.grab[1]];
-          const sn=e.altKey?null:handlers.previewSnap?.(wanted,catalogPreview.pose.yaw_rad); // 벽에 붙는 자리는 방향도 준다 (등이 벽)
+          const wanted=tt?p:[p[0]+catalogDrag.grab[0],p[1]+catalogDrag.grab[1]];
+          const sn=e.altKey||tt?null:handlers.previewSnap?.(wanted,catalogPreview.pose.yaw_rad); // 벽에 붙는 자리는 방향도 준다 (등이 벽)
           const target=sn?.xz || wanted,yaw=sn?.yaw ?? catalogPreview.pose.yaw_rad;
-          const at=handlers.previewBlock?.(catalogPreview.pose.center_xz,target,yaw,base) || target;
-          handlers.onPreviewMove?.({center_xz:at,yaw_rad:yaw,base_m:base},wanted);
+          const host=tt?hostAt(productTops(null),target):null,y=tt?host?.top ?? 0:base;
+          const at=handlers.previewBlock?.(catalogPreview.pose.center_xz,target,yaw,y) || target;
+          handlers.onPreviewMove?.({center_xz:at,yaw_rad:yaw,base_m:y,...(tt?{surface:host?{kind:'countertop',id:host.id}:null}:{})},wanted);
         }
       }
       return;
@@ -2055,6 +2048,7 @@ export function makeViewer(el, handlers = {}) {
       // 바닥에서 들고 책상 윗면을 가리키면 그 윗면으로 올라탄다 (전에는 바닥 평면만 따라가서 책상 뒤 바닥으로 갔다)
       const up = held.surface && held.surface !== "wall" ? surfaceHit(e, held.surface, held.id) : null;
       if (up && Math.abs(up.y - held.plane) > 0.01) { held.plane = up.y; held.grab = [0, 0]; }
+      else if (!up && held.surface === "product" && held.plane > 0.01) { held.plane = 0; held.grab = [0, 0]; } // 윗면을 벗어나면 바닥을 따라간다
       const q = (held.surface || held.plane) && planePoint(e, held.plane) || floorPoint(e, 0.01);
       if (q) {
         held.xz = [q[0] + held.grab[0], q[1] + held.grab[1]];
