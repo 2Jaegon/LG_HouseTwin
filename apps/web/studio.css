@@ -2692,3 +2692,24 @@ button[aria-busy="true"]::after { content: ""; display: inline-block; width: .85
 
 .dp-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
 .dp-tags > span { border: 1px solid #e5ded4; border-radius: 999px; padding: 2px 6px; font-size: 11px; color: var(--graphite); }
+
+/* 하우니가 직접 하기 (hauniact.js): 화면을 누르는 가상 커서와 한 번에 하나씩 묻는 질문 */
+.ag-cursor { position: fixed; left: 0; top: 0; z-index: 9000; pointer-events: none; opacity: 0; transition: opacity .2s; }
+.ag-cursor.on { opacity: 1; }
+.ag-arrow { display: block; width: 26px; height: 26px; margin: -3px 0 0 -4px; fill: var(--lg); stroke: #fff; stroke-width: 1.6; stroke-linejoin: round;
+  filter: drop-shadow(0 2px 3px rgba(29, 28, 26, .35)); transition: transform .12s; transform-origin: 4px 3px; }
+.ag-cursor.press .ag-arrow { transform: scale(.82); }
+.ag-tag { position: absolute; left: 18px; top: 20px; padding: 2px 7px; border-radius: 9px; background: var(--ink); color: #fff; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.ag-ring { position: fixed; left: -14px; top: -14px; width: 28px; height: 28px; z-index: 8999; pointer-events: none; border-radius: 50%;
+  border: 2px solid var(--lg); animation: ag-ring .45s ease-out forwards; }
+@keyframes ag-ring { from { scale: .4; opacity: .9; } to { scale: 1.6; opacity: 0; } }
+.ag-q, .ag-a { margin: 8px 0 4px; }
+.ag-a { color: var(--graphite); }
+.ag-step { display: inline-block; min-width: 26px; margin-right: 6px; color: var(--graphite); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.ag-chips .chip { white-space: normal; text-align: left; height: auto; max-width: 100%; }
+.ag-chips .chip em { display: block; font-style: normal; font-size: 11.5px; color: var(--graphite); font-variant-numeric: tabular-nums; }
+.ag-chips .chip.ag-rec { border-color: var(--lg); background: var(--lg-soft); color: var(--lg-deep); }
+.ag-chips .chip small { margin-left: 5px; font-size: 10.5px; font-weight: 600; color: var(--lg); }
+.ag-dot { display: inline-block; width: 10px; height: 10px; margin-right: 5px; border-radius: 50%; border: 1px solid var(--line); vertical-align: -1px; }
+.ag-go { font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .ag-ring { animation: none; opacity: 0; } .ag-cursor, .ag-arrow { transition: none; } }

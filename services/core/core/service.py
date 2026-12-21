@@ -83,6 +83,8 @@ from .service_runs import RunMixin, app_out
 from .service_walls import WallMixin, unpaint_built_walls
 from .service_sites import SiteMixin
 from .service_target import TargetMixin
+from .service_agent import AgentMixin
+from .service_paint import PaintMixin
 from .service_visits import VisitMixin
 from .store import Store
 
@@ -199,7 +201,7 @@ PLAN_SCALE_OK = (0.9, 1.1)  # 치수가 적힌 도면: 스캔을 이 배율 밖�
 
 class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin, CatalogPlacementMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin, GroupMixin, SelectionMixin, KitchenMixin,
               AssemblyMixin, ClosetMixin, LayoutMixin, PlanMixin, AreaMixin, AsmEditMixin, ReferenceMixin, HomeMixin, WallMixin, VisitMixin,
-              AlternativesMixin, SiteMixin, TargetMixin, HandoverMixin):
+              AlternativesMixin, SiteMixin, TargetMixin, HandoverMixin, AgentMixin, PaintMixin):
     def __init__(self, storage: Path | None = None, catalog: Catalog | None = None, fit_cfg: FitConfig | None = None,
                  stylist=None, product_reader=None, benefit_client: LgbClient | None = None):
         self.root = Path(storage or config.storage_dir())
@@ -2039,10 +2041,12 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             memo[pid] = (time.monotonic(), basins)
         return [o for o in sinks if o.object_id not in basins]
 
-    def apply_finish(self, pid: str, finish_id: str, tone: str | None = None, room_id: str | None = None) -> dict:
+    def apply_finish(self, pid: str, finish_id: str, tone: str | None = None, room_id: str | None = None,
+                     remember: bool = False) -> dict:
         """실제 벽지·바닥재를 집 전체(벽·바닥) 또는 방·그린 영역 하나에 적용. 3D 색은 그 톤(근사색), 질감은 웹이 finish_ids로 그린다.
         room_id(방 또는 영역 id)가 있으면 벽지는 그곳 벽면만(scene_state.room_finishes), 바닥재는 그곳 바닥만(room_floors).
-        집 전체로 칠하면 방마다 칠한 것은 지운다."""
+        집 전체로 칠하면 방마다 칠한 것은 지운다.
+        remember면 칠하기 전 마감을 되돌리기 목록(asm_history)에 쌓는다: 웹 되돌리기 한 번에 원래 벽지·세운 벽 색으로."""
         f = self.get_finish(finish_id)
         try:
             t = f.tone(tone)
@@ -2050,6 +2054,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             raise Invalid(str(e)) from None
         p = self.get_project(pid)
         st = p["scene_state"]
+        before = copy.deepcopy(p) if remember else None
         if room_id:
             shapes = {r["room_id"]: r["polygon"] for r in self.rooms(pid)["rooms"]} | {z["zone_id"]: z.get("polygon_m") for z in self.list_zones(pid)}
             if room_id not in shapes:
@@ -2058,6 +2063,8 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             st.setdefault(key, {})[room_id] = {"id": f.id, "tone": t.hex}
             if f.kind == "wall":
                 unpaint_built_walls(st, shapes[room_id])
+            if before:
+                self._asm_remember(before, p, finishes=True)
             self._save_project(p)
             return self._rebuild(pid)
         st.setdefault("finish_ids", {})[f.kind] = {"id": f.id, "tone": t.hex}
@@ -2068,6 +2075,8 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             st.pop("room_finishes", None)  # 집 전체로 칠하면 방마다 칠한 것도 같이 바뀐다
         else:
             st.pop("room_floors", None)
+        if before:
+            self._asm_remember(before, p, finishes=True)
         self._save_project(p)
         return self._rebuild(pid)
 

@@ -835,6 +835,7 @@ class FinishIn(BaseModel):
     finish_id: str = Field(min_length=1, max_length=64)
     tone: Optional[str] = Field(default=None, pattern=r"^#[0-9A-Fa-f]{6}$")
     room_id: Optional[str] = Field(default=None, max_length=32)
+    remember: bool = False  # 되돌리기 한 번에 칠하기 전으로 (asm_history)
 
 
 class AiStyleIn(BaseModel):
@@ -850,7 +851,7 @@ def finishes(s: Service = S):
 
 @app.post("/api/projects/{pid}/finishes")
 def apply_finish(pid: str, body: FinishIn, s: Service = S):
-    return s.apply_finish(pid, body.finish_id, body.tone, body.room_id)
+    return s.apply_finish(pid, body.finish_id, body.tone, body.room_id, body.remember)
 
 
 @app.get("/api/projects/{pid}/rooms")
@@ -1130,6 +1131,18 @@ def auto_place(pid: str, body: AutoPlaceIn, s: Service = S):
 def auto_spot(pid: str, body: AutoPlaceIn, s: Service = S):
     """배치하기 미리 보기 자리: auto-place가 놓을 자리를 저장 없이."""
     return s.auto_spot(pid, body.sku, body.size_m)
+
+
+class AgentSpotsIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    sku: str
+    replace: list[str] = Field(default_factory=list, max_length=20)
+
+
+@app.post("/api/projects/{pid}/agent-spots")
+def agent_spots(pid: str, body: AgentSpotsIn, s: Service = S):
+    """하우니가 직접 놓을 때 고를 자리(영역마다 하나)와 색. 저장하지 않는다."""
+    return s.agent_spots(pid, body.sku, body.replace)
 
 
 class AlignSpotIn(BaseModel):

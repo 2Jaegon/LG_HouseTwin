@@ -545,6 +545,12 @@ class CabinetMixin:
                 if kind in UPPER_BAYS:  # 받은 겉 높이와의 차이는 위 수납장이 가진다
                     parts_["upper_h"] = max(0, min(PART_RANGE["upper_h"][1], parts_["upper_h"] + cfg["outer_mm"]["h"] - fit["outer_mm"]["h"]))
                 fit = self._cab_cfg(self._cab_held({**fit, "outer_mm": {**fit["outer_mm"], **cfg["outer_mm"]}, "parts": parts_}, sku))
+                if join and center_xz is not None:  # 키운 만큼 기준 장 반대쪽·앞으로 (붙은 옆면·뒷면은 그대로. 리허설 12-21: 오븐장이 김치냉장고장과 겹침)
+                    host = self._find_placement(p0, join)
+                    u, f = _uf(yaw_rad)
+                    side = 1 if sum((center_xz[i] - host["center_xz"][i]) * u[i] for i in (0, 1)) >= 0 else -1
+                    dw, dd = ((fit["outer_mm"][a] - cfg["outer_mm"][a]) / 2000 for a in "wd")
+                    center_xz = [center_xz[i] + u[i] * side * dw + f[i] * dd for i in (0, 1)]
             cfg = fit
         size = [cfg["outer_mm"][a] / 1000 for a in "whd"]
         sku_cab = f"{PREFIX}cab_{kind}"
@@ -880,18 +886,23 @@ class CabinetMixin:
             raise self._invalid("맞춤장이 아니에요")
         app = next((x for x in shadow["scene_state"]["placements"]
                     if x.get("in_cab") == cabinet_id and x["placement_id"] == selected_id and x["sku"] == prod.sku), None)
-        if app is None:
+
+        def judged(app):
+            pose = Pose(tuple(app["center_xz"]), app["yaw_rad"])
+            result = PoseResult(Verdict(app["verdict"]), pose, app["reasons"], size_m=app["size_m"], base_m=app["base_m"])
+            return pose, self._appliance_site_pose(room, shadow, prod, result, app["placement_id"])
+
+        fresh = app is None
+        if fresh:
             app = self._cabinet_appliance_candidate(room, shadow, cab, prod.sku, False, lambda: "__cabinet_preview__")
+        self._cabinets_sync(shadow, room)
+        pose, result = judged(app)
+        # 새 장은 장 판정만이 아니라 LGE.COM 설치 여유(광파오븐 옆 100 mm 등)가 모자라도 제품 규격대로 키운다 (넣기 화면 putInCab과 같은 규칙)
+        if fresh and cab["cab"]["mode"] == "new" and Verdict.NO_FIT in (Verdict(cab["cab_check"]["verdict"]), result.verdict):
+            app = self._cabinet_appliance_candidate(room, shadow, cab, prod.sku, True, lambda: "__cabinet_preview__")
             self._cabinets_sync(shadow, room)
-            if cab["cab"]["mode"] == "new" and cab["cab_check"]["verdict"] == "no_fit":
-                app = self._cabinet_appliance_candidate(room, shadow, cab, prod.sku, True, lambda: "__cabinet_preview__")
-                self._cabinets_sync(shadow, room)
-        else:
-            self._cabinets_sync(shadow, room)
+            pose, result = judged(app)
         report = cab["cab_check"]
-        pose = Pose(tuple(app["center_xz"]), app["yaw_rad"])
-        result = PoseResult(Verdict(app["verdict"]), pose, app["reasons"], size_m=app["size_m"], base_m=app["base_m"])
-        result = self._appliance_site_pose(room, shadow, prod, result, app["placement_id"])
         gaps = self._gaps(room, shadow, prod, pose, app["placement_id"], app["base_m"], cabinet_id=cabinet_id)
         checks = self._placement_checks(room, shadow, prod, result, app["placement_id"])
         checks.extend({

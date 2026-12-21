@@ -263,6 +263,7 @@ def test_new_wall_drawn_a_little_off_another_wall_is_set_onto_it():
 def test_two_new_walls_drawn_into_an_l_by_hand_meet_with_a_square_corner():
     after, [a, b] = edit_walls(house(), set(), [((1.0, 1.0), (3.0, 1.0)), ((3.07, 1.05), (3.07, 2.5))])
     assert after.wall(b).start == after.wall(a).end
+    assert after.wall(b).end == (3.0, 2.5)  # 붙인 만큼 옆으로 같이 옮겨 반듯함은 그대로
     assert _glb_corners(after) == ([], [])
 
 
@@ -270,3 +271,11 @@ def test_new_wall_alongside_another_wall_is_not_bent_onto_it():
     # 나란히 붙여 그린 벽은 옆 벽 줄로 끌려가지 않는다
     after, [wid] = edit_walls(house(), set(), [((1.0, 0.2), (3.0, 0.2))])
     assert after.wall(wid).start == (1.0, 0.2) and after.wall(wid).end == (3.0, 0.2)
+
+
+def test_new_wall_between_two_walls_stays_on_both():
+    # 양쪽 끝을 다 붙여도 먼저 붙인 끝이 다시 떨어지지 않는다
+    after, [wid] = edit_walls(house(), set(), [((2.04, 0.12), (1.97, 2.9))])
+    w = after.wall(wid)
+    assert w.start[1] == 0.0 and w.end[1] == 3.0
+    assert _glb_corners(after) == ([], [])
