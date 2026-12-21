@@ -171,3 +171,87 @@ def test_preexisting_clearance_failure_does_not_block_unrelated_addition(scene, 
     monkeypatch.setattr(svc, "_judge", preexisting_failure)
     placed, issues = place_extras(svc, room, q, spec, [{"sku": prod.sku}])
     assert len(placed) == 1, issues
+
+
+OVENS_32L = ["MLJ32ERS", "MLJ32EWSO", "MLJ32HRS", "MLJ32HWS", "MLJ32MRS", "MLJ32PWSO"]
+OVENS_39L = ["ML39BW", "MLJ39ER", "MLJ39EW", "MLJ39EWO", "MLJ39HW", "MLJ39KR", "MLJ39PR", "MLJ39WW"]
+KITCHEN = {"scope": "kitchen", "walls": [{"wall_id": "w1"}]}
+WALL_FACE = .05  # 벽 중심선에서 안쪽 면까지 (m)
+
+
+def _counter(q, depth, x=3., ident="prep", width=1.6, far=False):
+    """등이 벽면에 닿은 하부장. far=True면 맞은편 벽(z=7)을 등지고 정면이 반대로 간다."""
+    z = WALL_FACE + depth / 2
+    q["scene_state"]["placements"].append({"placement_id": ident, "sku": "decor:basecab",
+        "center_xz": [x, 7 - z if far else z], "size_m": [width, .85, depth],
+        "yaw_rad": -math.pi/2 if far else math.pi/2, "kind": "decor"})
+
+
+def _rear_and_front(x, depth, far=False):
+    """오븐 등에서 벽면까지, 오븐 앞면에서 상판 앞끝까지 (mm)."""
+    z = 7 - x["center_xz"][1] if far else x["center_xz"][1]
+    half = x["size_m"][2] / 2
+    return (z - half - WALL_FACE) * 1000, (WALL_FACE + depth - z - half) * 1000
+
+
+@pytest.mark.parametrize("sku", OVENS_32L)
+def test_oven_moves_forward_on_standard_counter_to_keep_rear_clearance(scene, sku):
+    svc, room, q = scene
+    _counter(q, .6)
+    placed, issues = place_extras(svc, room, q, {**KITCHEN, "area": [room.floor]}, [{"sku": sku}])
+    assert len(placed) == 1, issues
+    rear, front = _rear_and_front(placed[0], .6)
+    assert rear >= 100 and front >= -.1
+    assert placed[0]["on"] == "prep"
+    svc._rejudge_all(room, q)
+    assert placed[0]["verdict"] != "no_fit"
+
+
+@pytest.mark.parametrize("sku", OVENS_39L)
+def test_deep_oven_is_still_rejected_when_counter_cannot_keep_rear_clearance(scene, sku):
+    svc, room, q = scene
+    _counter(q, .6)  # 앞끝까지 당겨도 뒤가 77 mm뿐이다
+    placed, issues = place_extras(svc, room, q, {**KITCHEN, "area": [room.floor]}, [{"sku": sku}])
+    assert not placed and any(x["level"] == "no" for x in issues)
+
+
+@pytest.mark.parametrize("sku,short,enough", [("MLJ32ERS", .579, .581), ("MLJ39EW", .622, .624)])
+def test_oven_counter_depth_boundary(scene, sku, short, enough):
+    svc, room, q = scene
+    other = copy.deepcopy(q)
+    spec = {**KITCHEN, "area": [room.floor]}
+    _counter(q, short)
+    assert not place_extras(svc, room, q, spec, [{"sku": sku}])[0]
+    _counter(other, enough)
+    placed, issues = place_extras(svc, room, other, spec, [{"sku": sku}])
+    assert len(placed) == 1, issues
+
+
+def test_oven_stays_centered_when_center_already_keeps_clearance(scene):
+    svc, room, q = scene
+    _counter(q, .8)
+    placed, issues = place_extras(svc, room, q, {**KITCHEN, "area": [room.floor]}, [{"sku": "MLJ39EW"}])
+    assert len(placed) == 1, issues
+    assert placed[0]["center_xz"] == pytest.approx([3, WALL_FACE + .4])
+
+
+def test_forward_spot_follows_counter_front_on_opposite_wall(scene):
+    svc, _, q = scene
+    room = Room.model_validate({"walls": [{"wall_id": "w2", "start": [8, 7], "end": [0, 7],
+        "scanned": {"length_m": 8, "height_m": 2.6}}], "floor": [[0, 0], [8, 0], [8, 7], [0, 7]]})
+    _counter(q, .6, far=True)
+    placed, issues = place_extras(svc, room, q, {"scope": "kitchen", "walls": [{"wall_id": "w2"}], "area": [room.floor]},
+                                  [{"sku": "MLJ32ERS"}])
+    assert len(placed) == 1, issues
+    rear, front = _rear_and_front(placed[0], .6, far=True)
+    assert rear >= 100 and front >= -.1
+
+
+def test_forward_spots_are_reached_when_many_counters_fail_at_center(scene):
+    svc, room, q = scene
+    for i in range(8):  # 가운데 자리만 세도 검사 한도(24회)를 넘는다
+        _counter(q, .6, x=.9 + i * .85, ident=f"c{i}", width=.8)
+    placed, issues = place_extras(svc, room, q, {**KITCHEN, "area": [room.floor]}, [{"sku": "MLJ32ERS"}])
+    assert len(placed) == 1, issues
+    rear, front = _rear_and_front(placed[0], .6)
+    assert rear >= 100 and front >= -.1

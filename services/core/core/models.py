@@ -276,6 +276,7 @@ class Product(_Strict):
     demo_only: bool = False  # True면 LGE.COM 값이 아닌 시연·테스트용 가상 데이터
     # 화면에 내놓는 모델인지. 카탈로그 파일에는 없고, 불러올 때 data/catalog/lineup.json을 보고 정한다 (core.service.Catalog)
     listed: bool = True
+    withdrawn: bool = False  # 결함이 나와 내놓지 않는 모델 (lineup.json의 withdrawn). 조회에도 안 나오고, 저장된 집에서만 열린다
     lineup_family: Optional[str] = None  # 전달받은 묶음의 제품군. 같은 제품군은 목록에서 한 줄로 묶는다
     lineup_note: Optional[str] = None  # 색이 같은데 구성이 다른 모델을 가르는 말 (예: 상단 글라이드 레일 있음)
 
