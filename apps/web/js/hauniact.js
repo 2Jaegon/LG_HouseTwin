@@ -66,6 +66,28 @@ export function createCursor(doc = document) {
   return c;
 }
 
+/** 답한 질문은 한 줄 꼬리표로 (질문 글은 툴팁): 되묻는 동안 대화창이 길어지지 않게 (12-22 지예) */
+export function answered(q, choice, step, total, note = "") {
+  return `<span class="ag-a" title="${esc(q.question)}"><span class="ag-step">${step}/${total}</span><b>${esc(choice.label)}</b>${note ? `<small>${esc(note)}</small>` : ""}</span>`;
+}
+
+/** 커서를 띄우고 fn(cursor)을 한다. 화면을 누르거나 Esc면 움직임을 건너뛰고 일만 마친다.
+ *  deps: openBot(open), botOpen() — 계산하는 동안 X로 닫은 대화창은 끝난 뒤에도 닫아 둔다 */
+export async function cursorRun(deps, fn) {
+  const cursor = createCursor();
+  // 건너뛰기만 한다: 그 누름·Esc가 아래 화면(3D 고르기·창 닫기)까지 가지 않게
+  const skip = (e) => { if (e.type === "pointerdown" || e.key === "Escape") { e.stopPropagation(); e.preventDefault(); cursor.skip(); } };
+  addEventListener("pointerdown", skip, true); addEventListener("keydown", skip, true);
+  const wasOpen = deps.botOpen?.() ?? true;
+  deps.openBot(false); // 휴대폰에서는 대화창이 3D를 가린다
+  cursor.show();
+  try { await fn(cursor); } finally {
+    removeEventListener("pointerdown", skip, true); removeEventListener("keydown", skip, true);
+    cursor.hide();
+    if (wasOpen) deps.openBot(true);
+  }
+}
+
 /** 대화 → 질문 → 커서로 놓기. deps는 remodel.js가 넘긴다:
  *  post, toast, openBot(open), botOpen() 대화창이 열려 있는지, alive(), spots(sku, replace) 자리·색,
  *  libTab() 목록 탭 단추, openCatalog(), searchBox(), search(text) 목록 거르기 → 이전 값, card(sku) 목록 카드,
@@ -81,10 +103,11 @@ export function agentFlow(deps) {
     slot.innerHTML = questionHtml(q, step, total);
     box.append(slot);
     deps.scroll?.();
-    drop = () => { slot.innerHTML = '<p class="ag-a">새 요청으로 넘어갔어요.</p>'; no(new Error("cancelled")); };
+    drop = () => { slot.innerHTML = '<p class="bot-sub">새 요청으로 넘어갔어요.</p>'; no(new Error("cancelled")); };
     const done = (choice, auto) => {
       drop = null;
-      slot.innerHTML = `<p class="ag-a"><span class="ag-step">${step}/${total}</span>${esc(q.question)} <b>${esc(choice.label)}</b></p>`;
+      slot.className = "ag-ask ag-done";
+      slot.innerHTML = answered(q, choice, step, total);
       ok({ choice, auto });
     };
     slot.querySelectorAll("[data-ag]").forEach((b) => (b.onclick = () => done(q.choices[+b.dataset.ag], false)));
@@ -98,7 +121,7 @@ export function agentFlow(deps) {
     const answer = async (q, step, total) => {
       if (auto || q.choices.length === 1) {
         picked[q.key] = recommended(q);
-        box.insertAdjacentHTML("beforeend", `<p class="ag-a"><span class="ag-step">${step}/${total}</span>${esc(q.question)} <b>${esc(picked[q.key].label)}</b>${q.choices.length === 1 ? ` · ${esc(q.one || "하나만 맞아요")}` : ""}</p>`);
+        box.insertAdjacentHTML("beforeend", answered(q, picked[q.key], step, total, q.choices.length === 1 ? q.one || "하나만 맞아요" : ""));
         return;
       }
       const r = await ask(box, q, step, total);
@@ -138,7 +161,7 @@ export function agentFlow(deps) {
     box.querySelectorAll(".ag-step").forEach((s) => (s.textContent = s.textContent.replace(/\/\d+$/, `/${total}`)));
     for (const q of second) await answer(q, ++n, total);
     const sku = picked.color?.sku || sku0, spot = picked.spot;
-    box.insertAdjacentHTML("beforeend", `<p class="ag-go">이제 ${esc(spot.label)}에 놓을게요. 화면을 누르면 바로 끝나요.</p>`);
+    box.insertAdjacentHTML("beforeend", `<p class="ag-go">${esc(spot.label)}에 놓아요<small>화면을 누르면 건너뛰어요</small></p>`);
     deps.scroll?.();
     acting = true;
     await act(sku, spot, replace);
@@ -152,7 +175,7 @@ export function agentFlow(deps) {
     let n = 0;
     for (const q of d.questions) await answer(q, ++n, total);
     const place = picked.place, tone = picked.tone, what = d.kind === "floor" ? "바닥" : "벽지";
-    box.insertAdjacentHTML("beforeend", `<p class="ag-go">이제 ${esc(place.label)} ${what}를 ${esc(tone.label)} 색으로 칠할게요. 화면을 누르면 바로 끝나요.</p>`);
+    box.insertAdjacentHTML("beforeend", `<p class="ag-go">${esc(place.label)} ${what} · ${esc(tone.label)}<small>화면을 누르면 건너뛰어요</small></p>`);
     deps.scroll?.();
     acting = true;
     await withCursor((cursor) => runSteps([
@@ -200,13 +223,13 @@ export function agentFlow(deps) {
   }
 
   async function cabShow(box, at, ans) {
-    box.insertAdjacentHTML("beforeend", `<p class="ag-go">맞춤장을 계산하고 있어요.</p>`);
+    box.insertAdjacentHTML("beforeend", `<p class="ag-go">맞춤장 계산 중</p>`);
     deps.scroll?.();
     const plan = await deps.cabPlan(at.wall_id, at.toward_xz, ans);
     cab = { ...(cab?.wall_id === at.wall_id ? cab : {}), ...at, toward_xz: plan.inward_xz || at.toward_xz, answers: plan.answers };
     const session = () => deps.setCab({ wall_id: cab.wall_id, toward_xz: cab.toward_xz, label: cab.label || "", prompt: cab.prompt || "", answers: cab.answers });
     if (!plan.rows.base.length && !plan.rows.wall.length) { session(); cabStuck(box, plan); return; } // 둘 자리가 없으면 설계 창을 열지 않는다
-    box.insertAdjacentHTML("beforeend", `<p class="ag-go">설계 창에서 장을 하나씩 놓을게요. 화면을 누르거나 Esc를 누르면 바로 끝나요.</p>`);
+    box.insertAdjacentHTML("beforeend", `<p class="ag-go">장을 하나씩 놓아요<small>화면을 누르거나 Esc면 건너뛰어요</small></p>`);
     deps.scroll?.();
     acting = true;
     let opened = false;
@@ -264,7 +287,7 @@ export function agentFlow(deps) {
     el.className = "ag-cab";
     el.innerHTML = `<p>${esc(plan.message)}</p>${plan.summary.length ? `<ul class="ag-sum">${plan.summary.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}
       ${block ? `<p class="ag-no">아직 저장할 수 없어요. ${esc(block)}</p>` : ""}
-      <div class="chips ag-chips">${chips}</div><p class="bot-sub">말로도 고쳐요. 예) 상부장 빼 줘 · 냉장고 오른쪽으로 · 문 색 우드로</p>`;
+      <div class="chips ag-chips">${chips}</div><p class="bot-sub">말로도 고쳐요 (예: 상부장 빼 줘)</p>`;
     box.append(el);
     deps.scroll?.();
     cabChips(el, plan.wall_id);
@@ -306,21 +329,7 @@ export function agentFlow(deps) {
     deps.scroll?.();
   }
 
-  // 커서를 띄우고 fn(cursor)을 한다. 화면을 누르거나 Esc면 움직임을 건너뛰고 일만 마친다
-  async function withCursor(fn) {
-    const cursor = createCursor();
-    // 건너뛰기만 한다: 그 누름·Esc가 아래 화면(3D 고르기·창 닫기)까지 가지 않게
-    const skip = (e) => { if (e.type === "pointerdown" || e.key === "Escape") { e.stopPropagation(); e.preventDefault(); cursor.skip(); } };
-    addEventListener("pointerdown", skip, true); addEventListener("keydown", skip, true);
-    const wasOpen = deps.botOpen?.() ?? true; // 계산하는 동안 X로 닫았으면 끝난 뒤에도 닫아 둔다
-    deps.openBot(false); // 휴대폰에서는 대화창이 3D를 가린다
-    cursor.show();
-    try { await fn(cursor); } finally {
-      removeEventListener("pointerdown", skip, true); removeEventListener("keydown", skip, true);
-      cursor.hide();
-      if (wasOpen) deps.openBot(true);
-    }
-  }
+  const withCursor = (fn) => cursorRun(deps, fn);
 
   async function act(sku, spot, replace) {
     let before = null;

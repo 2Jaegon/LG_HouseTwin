@@ -43,13 +43,13 @@ class SpaceMixin:
             style = interpret(said["style_words"])["axes"][0]
         intent = {"space": said["space"], "wall_id": wall["id"], "label": f"#{wall['hash']} {wall['label']}",
                   "clear": said["clear"], "fill": said["fill"]}
-        out = {"type": "space_design", "intent": intent, "targets": targets}
+        rec = style or interpret([])["axes"][0]
+        styles = [self._style_card(s, s == rec) for s in dict.fromkeys([*SPACE_STYLES, rec])]  # 다른 스타일로 다시 꾸밀 때도 쓴다
+        out = {"type": "space_design", "intent": intent, "targets": targets, "styles": styles}
         if style:
             return {**out, "step": "build", "style": self._style_card(style, True),
                     "message": f"{STYLES[style]['label']} 스타일로 주방을 꾸밀게요"}
-        rec = interpret([])["axes"][0]
-        return {**out, "step": "style", "message": "어떤 스타일로 꾸밀까요?",
-                "styles": [self._style_card(s, s == rec) for s in SPACE_STYLES]}
+        return {**out, "step": "style", "message": "어떤 스타일로 꾸밀까요?"}
 
     def _style_card(self, style: str, recommended: bool) -> dict:
         st = STYLES[style]
@@ -166,15 +166,13 @@ class SpaceMixin:
         summary = [{"k": "배치", "v": f"{k['layout_ko']} · {', '.join(self._space_wall_name(room, w) for w in k['walls'])}"},
                    {"k": "스타일", "v": STYLES[plan["style"]]["label"]},
                    *([{"k": "마감", "v": " · ".join(f"{'벽지' if kk == 'wall' else '바닥'} {v['tone_name']}" for kk, v in fin.items())}]
-                     if fin else []),
-                   {"k": "가전 칸", "v": " · ".join(f"{b['label']} {b['sku'] or '빈 칸'}" for b in bays)
-                    or "없음"}]
+                     if fin else [])]  # 가전 칸은 카드 아래 칸 목록이 보여 준다 (고를 때마다 바뀐다)
         return {"ok": True, "cleared": cleared, "style": self._style_card(plan["style"], True), "plan_id": plan["plan_id"],
                 "layout_ko": k["layout_ko"], "walls": k["walls"], "summary": summary, "bays": bays,
                 "modules": [{"id": x["placement_id"], "label": self._thing_label(x), "xz": list(x["center_xz"]),
                              "y": round(x["size_m"][1] / 2 + (x.get("base_m") or 0), 3)}
                             for x in sorted(mods, key=lambda x: ((x.get("base_m") or 0) > 0.5, x["placement_id"]))],
-                "notes": [n for n in [k.get("bent"), *(plan.get("left_out") or [])] if n][:3],
+                "notes": [k["bent"]] if k.get("bent") else [],  # 설계안이 뺀 팬트리 같은 건 여기서 안 물은 것이라 카드에 안 띄운다
                 "scene_state": ss, "version": p["version"]}
 
     def _space_wall_name(self, room, wall_id: str) -> str:

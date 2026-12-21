@@ -2349,7 +2349,7 @@ export function makeViewer(el, handlers = {}) {
         syncRoomVisibility(model);
         scene.add(model);
         syncObjectOffsets();
-        shaders.prepare(renderer, scene, cam).then(() => alive && invalidateOcclusion()); // 처음 그릴 때 셰이더 만들기로 화면이 멈추지 않게
+        shaders.prepare(renderer, model, cam, scene).then(() => alive && invalidateOcclusion()); // 처음 그릴 때 셰이더 만들기로 화면이 멈추지 않게 (방만: 제품은 다시 그리며 지워진다)
         new THREE.Box3().setFromObject(model).getCenter(center);
         if (!framed) { frame(keepCam); framed = true; }
         applySun();
@@ -2942,10 +2942,25 @@ export function makeViewer(el, handlers = {}) {
       }
       return null;
     },
-    toScreen([x, z], y = 0) {
+    /** 3D 점의 화면 좌표. strict면 카메라 뒤나 화면 가장자리 밖은 null (하우니 커서가 엉뚱한 곳을 가리키지 않게) */
+    toScreen([x, z], y = 0, strict = false) {
+      cam.updateMatrixWorld(); // 방금 옮긴 시점도 그리기 전에 바로 반영
       const v = new THREE.Vector3(x, y, z).project(cam), r = dom.getBoundingClientRect();
+      if (strict && (v.z > 1 || Math.abs(v.x) > 0.94 || Math.abs(v.y) > 0.94)) return null;
       return [r.left + ((v.x + 1) / 2) * r.width, r.top + ((1 - v.y) / 2) * r.height];
     },
+    /** 여러 점이 다 보이게: 지금 보는 방향 그대로 가운데를 보고, 다 들어올 만큼 물러나거나 다가간다 (하우니가 꾸미는 자리 전체) */
+    lookAtAll(xzs) {
+      const ps = (xzs || []).filter((p) => Number.isFinite(p?.[0]) && Number.isFinite(p?.[1]));
+      if (walk || !ps.length) return;
+      const cx = ps.reduce((s, p) => s + p[0], 0) / ps.length, cz = ps.reduce((s, p) => s + p[1], 0) / ps.length;
+      const r = Math.max(1.3, ...ps.map((p) => Math.hypot(p[0] - cx, p[1] - cz))); // 1.3: 장 높이(2.3 m)도 들어오게
+      const need = (r * 1.2) / (Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) * Math.min(1, cam.aspect));
+      const target = new THREE.Vector3(cx, 0.9, cz), off = cam.position.clone().sub(ctl.target);
+      camGlide = { target, pos: target.clone().add(off.multiplyScalar(need / Math.max(0.01, off.length()))) };
+    },
+    /** lookAt으로 시점을 옮기는 중인지 (다 옮긴 뒤에 화면 좌표를 재야 맞는다) */
+    gliding: () => !!camGlide,
     /** 여러 개 고른 가구·그룹 윤곽. boxes = [{xz, yaw, w, h, d, y0, group}] */
     setHomeOutline(box) { api.setOutlines(box ? [box] : [], spotG); },
     setOutlines(boxes, into = outlineG) {
