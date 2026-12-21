@@ -150,11 +150,11 @@ def test_legacy_palette_contract(env):
 def test_candidate_profile_preview_is_unsaved_and_apply_matches(env):
     svc, c, pid, zid, _ = env
     before = svc.get_project(pid)
-    wid = before["scene_state"]["kitchen_assembly"]["runs"][0]["wall_id"]
-    body = {"spec": {"layout": "straight", "scope": "kitchen", "zone_id": zid,
-        "walls": [{"wall_id": wid, "roles": ["tall", "sink"]}], "design_profile_id": "dp_white_lightoak",
-        "requested_skus": ["G646GBB341"]},
-        "apps": {"fridges": [{"sku": "G646GBB341"}], "dishwasher": None, "cooktop": None}}
+    plans = svc.assembly_plans(pid, "kitchen", None, ["G646GBB341"], zone_id=zid,
+                               design_profile_id="dp_white_lightoak")
+    assert plans["candidates"], plans.get("note")
+    candidate = plans["candidates"][0]
+    body = {"spec": {**candidate["spec"], "design_profile_id": "dp_white_lightoak"}, "apps": candidate["apps"]}
     r = c.post(f"/api/projects/{pid}/assembly/candidates/preview", json=body)
     assert r.status_code == 200 and r.json()["ok"], r.text
     preview = r.json()
