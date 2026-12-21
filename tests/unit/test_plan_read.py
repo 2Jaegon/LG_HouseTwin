@@ -340,3 +340,66 @@ def test_service_keeps_plan_reading_in_storage(monkeypatch, tmp_path):
     plan_read.READ_CACHE.clear()
     Service(storage=tmp_path).create_project_from_plan(b"\x89PNG\r\n\x1a\n", "a.png")
     assert len(calls) == 1 and list((tmp_path / "plan_cache").glob("*.json"))
+
+
+class NorthAI(FakeOpenAI):
+    """방위표 질문(NorthRead)에는 north로, 나머지는 도면으로 답한다"""
+
+    def __init__(self, north, boom_north=False):
+        super().__init__()
+        self.formats, self._north, self._boom_north = [], north, boom_north
+
+    def _parse(self, **kw):
+        fmt = kw["response_format"].__name__
+        self.formats.append(fmt)
+        if fmt == "NorthRead":
+            if self._boom_north:
+                raise RuntimeError("timeout")
+            return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(parsed=self._north, refusal=None))])
+        return super()._parse(**kw)
+
+
+def test_plan_compass_is_read_as_north_from_the_top():
+    from core.plan_read import NorthRead
+
+    c = NorthAI(NorthRead(has_compass=True, north_deg=-30))
+    out = read_plan(b"\x89PNG", "image/png", "a.png", client=c, provider="openai", with_north=True)
+    assert out.north_deg == 330 and out.north_checked
+    assert "NorthRead" in c.formats
+
+
+def test_plan_without_compass_leaves_north_unknown():
+    from core.plan_read import NorthRead
+
+    for north in (NorthRead(has_compass=False, north_deg=0), None):
+        out = read_plan(b"\x89PNG", "image/png", client=NorthAI(north), provider="openai", with_north=True)
+        assert out.north_deg is None and out.north_checked
+    # 방위표 묻기가 실패해도 도면은 만든다. 다음에 다시 물을 수 있게 확인 안 함으로 둔다
+    out = read_plan(b"\x89PNG", "image/png", client=NorthAI(None, boom_north=True), provider="openai", with_north=True)
+    assert out.walls and out.north_deg is None and not out.north_checked
+
+
+def test_plain_read_does_not_ask_for_the_compass():
+    c = NorthAI(None)
+    read_plan(b"\x89PNG", "image/png", client=c, provider="openai")
+    assert "NorthRead" not in c.formats
+
+
+def test_cached_plan_read_before_compass_support_asks_only_the_compass(monkeypatch, tmp_path):
+    from core import plan_read
+
+    plan_read.READ_CACHE.clear()
+    calls, norths = [], []
+    monkeypatch.setattr(plan_read, "read_plan", lambda data, *a, **k: calls.append(k.get("with_north")) or box())
+    monkeypatch.setattr(plan_read, "read_north", lambda data, *a, **k: norths.append(data) or (45.0, True))
+    first = plan_read.read_plan_cached(b"plan-n", "image/png", cache_dir=tmp_path)
+    assert calls == [True] and norths == []  # 새로 읽을 때는 read_plan이 방위표까지 묻는다
+    # 방위표를 묻기 전 캐시: 방위표만 한 번 묻고 다시 적는다
+    plan_read.READ_CACHE.clear()
+    for f in tmp_path.glob("*.json"):
+        f.write_text(box().model_dump_json(), encoding="utf-8")
+    again = plan_read.read_plan_cached(b"plan-n", "image/png", cache_dir=tmp_path)
+    assert calls == [True] and norths == [b"plan-n"] and again.north_deg == 45.0 and again.north_checked
+    plan_read.read_plan_cached(b"plan-n", "image/png", cache_dir=tmp_path)
+    assert norths == [b"plan-n"]
+    assert first.walls
