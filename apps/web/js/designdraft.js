@@ -6,7 +6,7 @@ import { CATEGORY, cloneNeeds, cloneValue, catalogCategories, categoryLabel, pro
 import { addSku, invalidateFlow, locationReady, planSkus, reuseIds, setDining, setScope, setWall, setWallRange, setZone } from "./planflow.js";
 import { recommendationsHtml } from "./kitchenrecommendations.js";
 import { mergeApplianceSeeds } from "./applianceentry.js";
-import { guidedKitchen, usesFurnitureReview, preparedChoices, surveyStep, nextRequested, hasKeptAppliances } from "./hauniguided.js";
+import { guidedKitchen, usesFurnitureReview, furnitureReviewStep, preparedChoices, surveyStep, nextRequested, hasKeptAppliances } from "./hauniguided.js";
 import { areaDraftOf, restoreAreaDraft, selectDesignZone, clearDesignZone, designRegionToken, zoneMeasurements, zoneName, changeDesignFinish, areaFinishHtml, needsBaseWall } from './areadesign.js';
 export { selectDesignZone, designRegionToken, designZoneAt, designWallOverlaps } from './areadesign.js';
 
@@ -138,7 +138,8 @@ export function applyPatch(fs, patch = {}, sentRev = 0, h = {}) {
   }
   if(fs.areaFirst&&Object.hasOwn(patch,'zone_id')){const zone=(h.zones?.()||fs.zones||[]).find(z=>z.zone_id===patch.zone_id);if(stale('zone'))kept.push('zone');else if(patch.zone_id===null){clearDesignZone(fs);changed.push('zone');}else if(zone&&selectDesignZone(fs,zone))changed.push('zone');}
   if (patch.scope&&!fs.areaFirst) { if (stale("scope")) kept.push("scope"); else if (setScope(fs, patch.scope)) changed.push("scope"); }
-  if(fs.areaFirst&&patch.no_appliances!==undefined){
+  const confirmingScope = furnitureReviewStep(fs) === "construction" && CONSTRUCTION.some(([key]) => key === patch.construction);
+  if(fs.areaFirst&&patch.no_appliances!==undefined&&!confirmingScope){
     if(stale('no_appliances')||stale('pickMode'))kept.push('no_appliances');
     else{set('no_appliances',!!patch.no_appliances);if(patch.no_appliances&&!stale('skus')){fs.skus=[];fs.pickMode='none';changed.push('skus');}else if(!patch.no_appliances&&fs.pickMode==='none')fs.pickMode='recommend';}
   }
@@ -189,6 +190,12 @@ export function applyPatch(fs, patch = {}, sentRev = 0, h = {}) {
   }
   for (const f of ["construction", "priority", "budget_krw"]) if (patch[f] != null && !(f==="budget_krw"&&patch.needs&&Object.hasOwn(patch.needs,"budget_krw"))) set(f, patch[f]);
   if (fs.plans && changed.some((f) => f === "construction" || f === "priority")) invalidateFlow(fs); // 순서와 앞 3개가 달라지니 다시 만든다
+  if (confirmingScope && !stale("construction")) {
+    fs.furniture_review_step = "finish";
+    fs.skipped = (fs.skipped || []).filter(key => key !== "construction");
+    changed.push("furniture_review_step");
+    actions.push("review-finishes");
+  }
   if(patch.preserve_finishes&&!stale("finish"))set("preserve_finishes",[...patch.preserve_finishes]);
   if (patch.finish?.length) { if(stale('finish'))kept.push('finish');else if(changeDesignFinish(fs,patch.finish))changed.push('finish'); }
   if (patch.skipped?.length) fs.skipped = [...new Set([...(fs.skipped || []), ...patch.skipped])];
@@ -449,20 +456,22 @@ function finishChoices(fs, choices) {
 }
 
 export function designStyleHtml(fs, h, profiles, reference) {
+  const step = furnitureReviewStep(fs);
+  if (step === "furniture" || step === "construction") return "";
   const choices = [...new Set(["모던", ...FINISHES, "네이비", "내추럴", ...(fs.finish || [])])];
   const changed = fs.design_profile_id || Object.keys(fs.selected_finishes || {}).length > 0;
   return `<section class="pfl-step hd-styling" data-panel-section="design-style"><h4>스타일·마감</h4>
     ${finishChoices(fs,choices)}${profiles || ""}${guidedKitchen(fs)?"":reference || ""}${areaFinishHtml(fs,h,{compact:true})}
-    ${changed&&(!usesFurnitureReview(fs)||!fs.furniture_review_started||fs.asked==='finish_profiles')?`<button type="button" class="primary small" data-hd-style-preview${fs.areaBusy||fs.busy?" disabled":""}>마감 미리보기</button>`:""}
+    ${changed&&(!usesFurnitureReview(fs)||!fs.furniture_review_started||step==="finish"||fs.asked==='finish_profiles')?`<button type="button" class="primary small" data-hd-style-preview${fs.areaBusy||fs.busy?" disabled":""}>마감 미리보기</button>`:""}
   </section>`;
 }
 
 /** 주방 전체 안내에서는 공사 범위만 직접 고른다. */
 export function designPrefsHtml(fs) {
   const guided = guidedKitchen(fs);
-  if (guided && fs.no_appliances) return "";
+  if ((guided && fs.no_appliances) || furnitureReviewStep(fs) === "furniture") return "";
   return `<section class="pfl-step" data-panel-section="wishes"><h4>${guided?"배치 조건":"원하는 구성"}</h4>
-    ${fs.areaFirst&&fs.no_appliances?'':`<p class="pfl-sub"><b>공사 범위</b></p><div class="re-chips">${CONSTRUCTION.map(([k, t]) => choiceChip("data-hd-construction", k, t, (fs.construction || (guided?'keep':null)) === k)).join("")}</div>
+    ${fs.areaFirst&&fs.no_appliances?'':`<p class="pfl-sub"><b>공사 범위</b></p><div class="re-chips" role="group" aria-label="공사 범위">${CONSTRUCTION.map(([k, t]) => choiceChip("data-hd-construction", k, t, fs.construction === k)).join("")}</div>
     ${usesFurnitureReview(fs)?"":`<p class="pfl-sub"><b>${guided?"배치 우선순위":"먼저 볼 것"}</b></p><div class="re-chips">${PRIORITY.map(([k, t]) => choiceChip("data-hd-priority", k, t, fs.priority === k)).join("")}${laterChoice(fs,"priority")}</div>`}`}
     ${guided?"":`<p class="pfl-sub"><b>색·마감</b></p>${finishChoices(fs,FINISHES)}
     <p class="hint-sm">비교 순서는 설치 제약 → 동선·사용 편의 → 색·마감이에요. 모르는 것은 '확인 필요'로 남겨요.</p>`}

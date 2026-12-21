@@ -27,6 +27,7 @@ import { applianceSelection, confirmedApplianceSelection, inlineApplianceEntryHt
 import { cartHtml, cartOf, needsCheck, payPref, priceTagHtml } from "./benefit.js";
 import { nearWalls, openRunEditor } from "./wallrun.js";
 import { APP_CATS } from "./planflow.js";
+import { CONSTRUCTION } from "./designdraft.js";
 import { kitchenCheckHtml, wireKitchenCheck } from "./kitchencheck.js";
 import { designZoneAt, designZoneLabel, zoneName, areaChatChoices, areaChatQuestion, applianceChoiceMode, previewObjectPoses, photoPinsHtml, cabinetPhotoControlsHtml } from './areadesign.js';
 import { surveyStep } from './hauniguided.js';
@@ -6474,6 +6475,25 @@ export async function customer(pid) {
       return;
     }
     const result=summary.guided_kitchen&&runEd?.designPlanState?.();
+    const reviewStep = runEd?.reviewConditionStep?.();
+    if (reviewStep === 'construction' || reviewStep === 'finish') {
+      if (reviewStep === 'construction') {
+        panel.innerHTML = `<b>공사 범위를 골라 주세요.</b><div class="chips">${CONSTRUCTION.map(([key, label]) =>
+          `<button type="button" class="chip" data-chat-construction="${key}">${label}</button>`).join('')}</div>`;
+        panel.querySelectorAll('[data-chat-construction]').forEach(button => {
+          button.onclick = () => {
+            if (runEd?.chooseReviewConstruction?.(button.dataset.chatConstruction, false)) say('me', button.textContent);
+          };
+        });
+        botIn.placeholder = '예) 가구만 바꿔 줘';
+      } else {
+        panel.innerHTML = '<b>스타일·마감을 골라 주세요.</b><div class="chips"><button type="button" class="chip" data-chat-review-finishes>왼쪽에서 마감 고르기</button></div>';
+        panel.querySelector('[data-chat-review-finishes]').onclick = showHauniDesignFinishes;
+        botIn.placeholder = '예) 모던한 화이트에 우드';
+      }
+      if (followLatest) root.scrollTop = root.scrollHeight;
+      return;
+    }
     const confirmFurniture = runEd?.canFinishFurnitureReview?.();
     if (confirmFurniture || (runEd?.furnitureReviewStage?.() && !summary.needs_wall && summary.asked !== 'finish_profiles' && !result)) {
       panel.hidden = !confirmFurniture;
