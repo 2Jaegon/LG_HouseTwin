@@ -179,7 +179,7 @@ class PlanMixin:
     def _ranked_rows(self,context,walls,needs,prefer_install_docs=False,*,modeled_only=False,preferred_skus=()):
         """요청 품목 순서 → 품목 안 적합도 순 (core/appliance_rank.py). 행은 그룹 순서대로 펼친다."""
         from .appliance_rank import rank_appliances
-        products = self.catalog.products if needs is not None else [p for p in self.catalog.products if p.on_sale and not p.demo_only]
+        products = [p for p in self.catalog.products if not p.withdrawn and (needs is not None or p.on_sale and not p.demo_only)]
         out=rank_appliances(products,context,walls,needs,installation_doc=self._installation_doc if prefer_install_docs else None,
                             eligibility=self._modeled_installation if modeled_only else None, preferred_skus=preferred_skus)
         label="인원수 기반 추천" if context["household"].get("minimum_people") else "공간 기준 추천"

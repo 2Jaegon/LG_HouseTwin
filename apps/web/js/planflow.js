@@ -424,7 +424,7 @@ function planResultsHtml(fs,h) {
 
 /** 직접 고르기: 종류 칩 + 모델 검색 + 넣기 (예전 패널의 가전 목록 그대로) */
 export function manualPicker(fs, h) {
-  const all=h.allProducts?.()||h.products(null), categories=catalogCategories(all,fs.category_metadata||[]);
+  const all=(h.allProducts?.()||h.products(null)).filter(p=>!p.withdrawn), categories=catalogCategories(all,fs.category_metadata||[]);
   const list=catalogMatches(all,fs.q,fs.cat);
   const limit=fs.manualLimit||30;
   return `<section class="pfl-step pfl-manual-pick" data-panel-section="model-picker"><h4>모델 직접 고르기</h4><div class="hd-catalog-tools"><details data-hd-categories><summary>품목 · ${esc(categories.find(c=>c.id===fs.cat)?.label||"전체")} <small>변경</small></summary><div class="re-chips" role="tablist" aria-label="가전 품목"><button type="button" class="re-chip${!fs.cat?' on':''}" data-pf-cat="" role="tab" aria-selected="${!fs.cat}">전체</button>${categories.map(({id,label})=>`<button type="button" class="re-chip${fs.cat===id?' on':''}" data-pf-cat="${esc(id)}" role="tab" aria-selected="${fs.cat===id}">${esc(label)}</button>`).join('')}</div></details>
