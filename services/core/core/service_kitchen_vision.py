@@ -14,6 +14,7 @@ from recommender.runs import frame
 
 from . import ai_kitchen_vision as vision
 from .decor import is_flat
+from .hauni_scope import check as scope_check
 from .kitchen_design import island_program
 from .kitchen_vision_geometry import (
     ISLAND_ROLES, PHOTO_FINISH_FEATURES, PHOTO_LAYOUT_FEATURES, align_fridge_door, authored_issues,
@@ -96,6 +97,8 @@ def corner_pairs(walls):
 class KitchenVisionMixin:
     def kitchen_vision_style(self, pid, zone_id, prompt, image):
         project = self.get_project(pid)
+        if (blocked := scope_check(prompt)) is not None:  # 하우니 범위 밖 말은 AI에 보내지 않는다 (core/hauni_scope.py)
+            return {**blocked, "status": "out_of_scope"}
         zone = self._selected_kitchen_zone(project, zone_id)
         if zone is None:
             raise self._invalid("마감을 고를 주방 영역을 선택해 주세요")
