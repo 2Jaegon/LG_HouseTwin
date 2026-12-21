@@ -4,6 +4,7 @@ import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
 import {Object3D, Quaternion, Vector3} from '../../apps/web/vendor/three/three.module.min.js';
 import {previewObjectPoses} from '../../apps/web/js/areadesign.js';
+import {bodyOf} from '../../apps/web/js/boxselect.js';
 
 const read = file => readFile(new URL('../../apps/web/js/'+file, import.meta.url), 'utf8');
 const remodel = await read('remodel.js');
@@ -15,15 +16,21 @@ const extract = (source, name) => {
 };
 const plain = value => JSON.parse(JSON.stringify(value));
 
-test('temporary furniture selection filters rendering without changing the saved scene', () => {
-  const state = {placements:[{placement_id:'table'},{placement_id:'fridge'}], hidden_objects:['old']};
-  const overlay = vm.runInNewContext(extract(remodel,'reviewRenderState')+';reviewRenderState');
-  assert.deepEqual(plain(overlay(state,['table','chair','old'])), {
-    placements:[{placement_id:'fridge'}], hidden_objects:['old','table','chair'],
+test('3D review outlines chosen and suggested furniture while leaving both models in the saved scene', () => {
+  const table = {placement_id:'table',center_xz:[2,3],yaw_rad:0,base_m:0,size_m:[1,.75,.8]};
+  const chair = {object_id:'chair',position:[3,.45,3],yaw_rad:0,bbox_m:{w:.5,h:.9,d:.5}};
+  const state = {placements:[table],hidden_objects:[]};
+  let outlines;
+  const status = {};
+  const update = vm.runInNewContext(`let reviewFurnitureIds = null, suggestedFurnitureIds = [];\n${extract(remodel,'syncOutlines')}\n${extract(remodel,'markReviewFurniture')};markReviewFurniture`, {
+    document:{getElementById:()=>status}, viewer:{setOutlines: value=>{ outlines=value; }}, project:{scene_state:state},
+    plOf:id=>state.placements.find(item=>item.placement_id===id), selObjOf:id=>id===chair.object_id ? chair : null, bodyOf,
   });
-  assert.equal(state.placements.length,2);
-  assert.deepEqual(state.hidden_objects,['old']);
-  assert.equal(overlay(state,[]),state);
+  update(['table'],['table','chair']);
+  assert.deepEqual(plain(outlines.map(({id,tone})=>[id,tone])), [['table','sel'],['chair','bad']]);
+  assert.equal(status.hidden,false);
+  assert.match(status.textContent,/치울 가구 1개 선택/);
+  assert.deepEqual(state,{placements:[table],hidden_objects:[]});
 });
 
 test('3D review clicks consume the hit before any area switching or editing', () => {

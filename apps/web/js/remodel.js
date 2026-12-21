@@ -237,7 +237,7 @@ export async function customer(pid) {
               <button type="button" data-pzoom="fit" aria-label="집 전체 보기" title="집 전체 보기 (오른쪽 단추로 끌면 옮겨 봐요)">${IC.fit}</button>
             </div>
             <button class="pip-swap" data-swap="plan" title="평면도를 크게 보기">평면도 보기</button></div>
-          <div class="pane view-pane"><div class="viewer" id="viewer"><span class="hud" id="hud"></span></div><div class="kit-bar" id="kitBar" role="region" aria-label="하우니 주방 미리 보기" hidden></div><img class="tour-photo" id="tourPhoto" alt="지금 선 곳의 실사 이미지" hidden>
+          <div class="pane view-pane"><div class="viewer" id="viewer"><span class="hud" id="hud"></span></div><div class="review-furniture-status" id="reviewFurnitureStatus" role="status" hidden></div><div class="kit-bar" id="kitBar" role="region" aria-label="하우니 주방 미리 보기" hidden></div><img class="tour-photo" id="tourPhoto" alt="지금 선 곳의 실사 이미지" hidden>
             <button class="pip-swap" data-swap="3d" title="3D를 크게 보기">3D 보기</button>
             <div class="view-stack" role="group" aria-label="보기 바꾸기">
               <button class="vbtn on" id="viewTop" aria-pressed="true" title="위에서 내려다봐요"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg><span>위에서</span></button>
@@ -628,7 +628,8 @@ export async function customer(pid) {
   let opClip = null; // 창·문 모드에서 복사한 창·문 (opclip.copyOpening). 창·문 모드를 껐다 켜도 남는다
   let wallMove = null, moveWallHandlers = {}, hoverWallId = null, opGhost = () => {}; // hoverWallId: 3D에서 마우스가 올라간 벽 (옮길 자리 미리 보기). 확장: {id: 고른 벽 또는 null, d: 끄는 거리 m, stop} (아래에서 채운다)
   let hideProbe = () => {}, probeWifi = () => {}; // 와이파이 커서 탐침 (아래에서 채운다)
-  let reviewFurnitureHidden = [];
+  let reviewFurnitureIds = null;
+  let suggestedFurnitureIds = [];
   let runEd = null, realState = null; // 배치·벽 편집 세션 상태 (포인터 핸들러 TDZ 방지)
   let botPhoto = null, botPhotoOriginal = null, waitingPhoto = null, photoEpoch = 0, photoLoad = 0;
   const renderPhotoReferences = new WeakMap();  // Only a live photo design retains its original file.
@@ -1823,10 +1824,13 @@ export async function customer(pid) {
     thumb: (s) => familyOf(s)?.variants.find((v) => v.sku === s)?.thumb || null,
     previous: () => [...currentAppliances().skus], // 예전에 '설계에 담기'로 저장한 선택: 놓은 가전이 아니라 '이전 선택'으로만 보인다
   };
-  const reviewRenderState = (scene, clearIds) => {
-    if (!clearIds.length) return scene;
-    const hidden = new Set([...(scene.hidden_objects || []), ...clearIds]);
-    return { ...scene, hidden_objects: [...hidden], placements: scene.placements.filter(item => !hidden.has(item.placement_id)) };
+  const markReviewFurniture = (ids, suggested = []) => {
+    reviewFurnitureIds = ids;
+    suggestedFurnitureIds = suggested;
+    const status = document.getElementById("reviewFurnitureStatus");
+    status.hidden = ids === null;
+    status.textContent = ids === null ? "" : `치울 가구 ${ids.length}개 선택${suggested.some(id => !ids.includes(id)) ? " · 빨간 테두리에서 선택" : ""}`;
+    syncOutlines();
   };
   const reviewableFurniture = (zone) => {
     if (!zone) return [];
@@ -1895,10 +1899,7 @@ export async function customer(pid) {
         ...(room.objects||[]).filter(o=>!(realState||project.scene_state).hidden_objects?.includes(o.object_id)&&designZoneAt([zone],[o.position[0],o.position[2]])).map(o=>({id:o.object_id,name:OBJ[o.category]||o.category})),
       ]:[],
       reviewableFurniture,
-      previewReviewFurniture: (ids) => {
-        reviewFurnitureHidden = ids;
-        draw();
-      },
+      markReviewFurniture,
       announceFurnitureReview: (message) => { say("hb", `<p>${esc(message)}</p>`); },
       markAreas:()=>{runEd?.cancel();document.getElementById('pinBtn')?.click();},
       browseArea:(tab,zone)=>{runEd?.cancel();manualDesignZone=zone;setLibTab(tab,{reveal:true});viewer.markKitchenArea(zone?.polygon_m||null);toast(`${zone?zoneName(zone):'선택 영역'} 안에서 직접 배치해 주세요`);},
@@ -1923,16 +1924,16 @@ export async function customer(pid) {
       placed: () => (realState || project.scene_state).placements,
       currentScene:({original=false}={}) => (original && realState) || project.scene_state,
       version:()=>project.version,
-      preview: (ss) => { reviewFurnitureHidden = []; setRunScene(ss); draw(); },
+      preview: (ss) => { markReviewFurniture(null); setRunScene(ss); draw(); },
       inside: (id, box) => viewer.setCabInside?.(id, box),
-      restore: (end) => { try { if (end) reviewFurnitureHidden = []; if (realState) setRunScene(realState); draw(); } finally { if (end) endRun(); } },
+      restore: (end) => { try { if (end) markReviewFurniture(null); if (realState) setRunScene(realState); draw(); } finally { if (end) endRun(); } },
       // 모듈 하나를 놓거나 저장할 때마다: 저장된 장면을 원래 장면으로 삼는다 (취소해도 이미 놓은 것은 남는다)
       saved: (resp) => { realState = resp.scene_state; setRunScene(realState); if(Number.isInteger(resp.version))project.version=resp.version;document.dispatchEvent(new Event("lgb:changed")); },
       runs: () => (realState || project.scene_state).cab_runs || [],
       assembly: () => (realState || project.scene_state).kitchen_assembly || null,
       confirmed: async (_resp, msg) => {
         if (realState) project.scene_state = realState;
-        reviewFurnitureHidden = [];
+        markReviewFurniture(null);
         viewer.setObjectOffsets({});
         endRun();
         toast(msg || "배치를 확정했어요");
@@ -3941,6 +3942,16 @@ export async function customer(pid) {
   // 여러 개 고른 것·그룹 윤곽 (그룹은 진한 빨강)
   const syncOutlines = () => {
     if (!viewer || !project) return;
+    if (reviewFurnitureIds !== null) {
+      viewer.setPivot?.(null);
+      const ids = new Set([...reviewFurnitureIds, ...suggestedFurnitureIds]);
+      viewer.setOutlines([...ids].flatMap(id => {
+        const x = plOf(id), o = selObjOf(id);
+        const b = x ? bodyOf({ kind: "placement", x }) : o && bodyOf({ kind: "object", o });
+        return b ? [{ id, xz: b.xz, yaw: b.yaw, w: b.w, d: b.d, h: b.y1 - b.y0, y0: b.y0, tone: reviewFurnitureIds.includes(id) ? "sel" : "bad" }] : [];
+      }));
+      return;
+    }
     multi = new Set([...multi].filter((i) => plOf(i) || (selObjOf(i) && !objHidden(i)))); // 지워졌거나 치운 것은 고른 데서 뺀다
     const tmp = selTemp();
     viewer.setPivot?.(tmp && !boxRun ? selPivot(tmp) : null);
@@ -6585,7 +6596,7 @@ export async function customer(pid) {
         bindFurnitureCards(wait, d, {
           pid, post, current: same,
           say: (text) => { wait.querySelector('.chips')?.remove(); void ask(text, image, extra, wait); },
-          show: (ss) => { if (!same() || !realState) return false; reviewFurnitureHidden = []; setRunScene(ss); draw(); if (studio.dataset.view !== '3d') setView('3d'); return true; },
+          show: (ss) => { if (!same() || !realState) return false; markReviewFurniture(null); setRunScene(ss); draw(); if (studio.dataset.view !== '3d') setView('3d'); return true; },
           restore: () => { if (realState && runEd === editor) { setRunScene(realState); draw(); } },
           applied: (resp) => { realState = resp.scene_state; setRunScene(realState); if (Number.isInteger(resp.version)) project.version = resp.version; draw(); remember({ kind: 'asmUndo' }); document.dispatchEvent(new Event('lgb:changed')); },
         });
@@ -6779,7 +6790,7 @@ export async function customer(pid) {
     syncOutlines();
     if (!project || !room) return; // 집을 다 받기 전에 3D를 누른 경우
     renderPlanBuiltinReviews();
-    const renderScene = reviewRenderState(project.scene_state, reviewFurnitureHidden);
+    const renderScene = project.scene_state;
     const draftRoom = realState && realState !== project.scene_state
       ? previewObjectPoses(room, renderScene.object_poses, realState.object_poses) : { room, offsets: {} };
     pv = planView(svg, draftRoom.room, { selectedWall: wallMove?.id || undefined, zones: planZones(), placements: renderScene.placements, hidden: renderScene.hidden_objects, hiddenOpenings: renderScene.hidden_openings,
