@@ -309,7 +309,8 @@ export function agentFlow(deps) {
   // 커서를 띄우고 fn(cursor)을 한다. 화면을 누르거나 Esc면 움직임을 건너뛰고 일만 마친다
   async function withCursor(fn) {
     const cursor = createCursor();
-    const skip = (e) => { if (e.type === "pointerdown" || e.key === "Escape") cursor.skip(); };
+    // 건너뛰기만 한다: 그 누름·Esc가 아래 화면(3D 고르기·창 닫기)까지 가지 않게
+    const skip = (e) => { if (e.type === "pointerdown" || e.key === "Escape") { e.stopPropagation(); e.preventDefault(); cursor.skip(); } };
     addEventListener("pointerdown", skip, true); addEventListener("keydown", skip, true);
     deps.openBot(false); // 휴대폰에서는 대화창이 3D를 가린다
     cursor.show();
