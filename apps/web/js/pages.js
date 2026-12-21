@@ -6,13 +6,9 @@ import {
   formatKoPhone, buildVisitDays, formatVisitTime,
   checkVisitRequest, toRequestPayload, readLocalVisits, saveLocalVisit,
 } from "./visit.js";
-import { makeViewer } from "./viewer.js";
 import { renderInstallAnswers, readInstallAnswer } from "./installanswers.js";
 import { confirmLine } from "./handover.js";
-import { handoverPanel } from "./handoverview.js";
-import { planView } from "./plan.js";
-import { viewTurnDeg } from "./planmath.js";
-import { wallNames, wallSpan, withZoneNames } from "./wallnames.js";
+import { wallNames, wallSpan } from "./wallnames.js";
 import { fmtMm, readLength } from "./measure.js";
 import { openPlanFit, resultSentence } from "./planfit.js";
 import { openLogin } from "./account.js";
@@ -629,17 +625,18 @@ export const BY = { technician: "기사", customer: "고객", floorplan: "도면
  *  deg = 평면도를 돌려 그린 각도: 이름의 방향 말(위·왼쪽…)이 평면도와 같게 */
 export function wallTable(tbody, pid, room, { by, sel, onChange, deg = 0 }) {
   const names = wallNames(room, deg), mmOf = (m) => (m == null ? "" : Math.round(m * 1000));
-  const field = (name, m, extra = "") => `<td><input class="mono" name="${name}" inputmode="numeric" autocomplete="off" size="7" ${extra || `value="${mmOf(m)}"`}></td>`;
+  const LABEL = { length_m: "실측 길이", height_m: "실측 높이", depth_m: "앞 깊이" };
+  const field = (name, m, extra = "") => `<td data-label="${LABEL[name]}"><input class="mono" name="${name}" inputmode="numeric" autocomplete="off" size="7" aria-label="${LABEL[name]} (mm)" ${extra || `value="${mmOf(m)}"`}></td>`;
   tbody.innerHTML = room.walls.map((w) => { const n = names[w.wall_id];
     return `
-    <tr data-row="${w.wall_id}" ${sel === w.wall_id ? 'style="background:var(--lg-soft)"' : ""}>
-      <td><b>${esc(n?.name ?? w.wall_id)}</b> <span class="muted mono">${esc(w.wall_id)}</span>${w.measured?.by ? ` <span class="badge src">${w.measured.by === "floorplan" ? "도면 치수" : w.measured.by === "reference" ? "잰 벽 기준" : `${BY[w.measured.by] || esc(w.measured.by)} 실측`}</span>` : ""}
+    <tr data-row="${w.wall_id}"${sel === w.wall_id ? ' class="on"' : ""}>
+      <td class="wall-name"><b>${esc(n?.name ?? w.wall_id)}</b> <span class="muted mono">${esc(w.wall_id)}</span>${w.measured?.by ? ` <span class="badge src">${w.measured.by === "floorplan" ? "도면 치수" : w.measured.by === "reference" ? "잰 벽 기준" : `${BY[w.measured.by] || esc(w.measured.by)} 실측`}</span>` : ""}
         ${n ? `<br><small class="muted">${esc(wallSpan(n))}</small>` : ""}</td>
-      <td class="mono">${fmtMm(w.scanned.length_m)}</td><td class="mono">${fmtMm(w.scanned.height_m)}</td>
+      <td class="mono" data-label="스캔 길이">${fmtMm(w.scanned.length_m)}</td><td class="mono" data-label="스캔 높이">${fmtMm(w.scanned.height_m)}</td>
       ${field("length_m", w.measured?.length_m, w.measured?.by === "reference" ? `placeholder="${mmOf(w.measured.length_m)}"` : "")}
       ${field("height_m", w.measured?.height_m)}
       ${field("depth_m", w.measured?.depth_m)}
-      <td class="row"><button class="small" data-save="${w.wall_id}">저장</button>${w.measured && w.measured.by !== "reference" ? `<button class="small ghost" data-clear="${w.wall_id}">초기화</button>` : ""}</td></tr>`; }).join("");
+      <td class="wall-act"><button class="small" data-save="${w.wall_id}">저장</button>${w.measured && w.measured.by !== "reference" ? `<button class="small ghost" data-clear="${w.wall_id}">초기화</button>` : ""}</td></tr>`; }).join("");
   const near = (w, name) => (name === "length_m" ? w.scanned.length_m : name === "height_m" ? w.scanned.height_m : 0);
   tbody.querySelectorAll("[data-save]").forEach((b) => (b.onclick = guard(async () => {
     const w = room.walls.find((x) => x.wall_id === b.dataset.save), body = { by };
@@ -660,7 +657,7 @@ export function wallTable(tbody, pid, room, { by, sel, onChange, deg = 0 }) {
   })));
 }
 
-export const WALL_HEAD = `<thead><tr><th>벽</th><th>스캔 길이 (mm)</th><th>스캔 높이 (mm)</th><th>실측 길이 (mm)</th><th>실측 높이 (mm)</th><th>벽 앞 깊이 (mm)</th><th></th></tr></thead>`;
+export const WALL_HEAD = `<thead><tr><th>벽</th><th>스캔 길이</th><th>스캔 높이</th><th>실측 길이</th><th>실측 높이</th><th title="벽 앞에 가구·턱이 있으면 그 깊이">앞 깊이</th><th><span class="sr-only">저장</span></th></tr></thead>`;
 
 /** token: 방금 만든 집처럼 아직 주소에 링크가 없을 때 그 집 링크 토큰 (집을 바꾸는 요청은 링크를 가진 사람만) */
 export async function uploadFloorplan(pid, f, token) {
@@ -708,162 +705,4 @@ export function floorplanBox(el, pid, project, onChange) {
   const del = el.querySelector("#fpDel");
   if (del) del.onclick = guard(async () => { await api(`/api/projects/${pid}/floorplan`, { method: "DELETE" }); onChange(); });
 }
-
-// ---------- 화면: 기사 ----------
-export async function technicianHome() {
-  const reqs = await api("/api/requests");
-  const me = currentUser();
-  const ridParam = new URLSearchParams(location.hash.split("?")[1] || "").get("rid") || "";
-  const visits = reqs.filter((r) => r.kind !== "install");
-  const open = visits.filter((r) => ["requested", "assigned", "scheduled"].includes(r.status));
-  const mine = open.filter((r) => r.technician_id && r.technician_id === me?.user_id)
-    .sort((a, b) => String(a.visit_at || a.preferred_date || "").localeCompare(String(b.visit_at || b.preferred_date || "")));
-  const isAdmin = me?.role === "admin";
-  const free = open.filter((r) => !r.technician_id).reverse();
-  const installs = reqs.filter((r) => r.kind === "install").reverse();
-  const now = new Date();
-  const minDt = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}T00:00`;
-
-  const who = (r) => `<p><b>${esc(r.customer.name)}</b> · <a href="tel:${esc(r.customer.contact)}">${esc(r.customer.contact)}</a></p>
-    <p class="muted">${esc(r.address)} · <a href="https://map.naver.com/p/search/${encodeURIComponent(r.address)}" target="_blank" rel="noopener">지도</a></p>
-    ${r.scope ? `<p class="muted">${esc(scopeLabel(r.scope))}</p>` : ""}
-    ${r.note ? `<p class="tech-req-note">${esc(r.note)}</p>` : ""}`;
-  const mineHtml = mine.map((r) => `
-    <li class="tech-req" data-rid="${esc(r.request_id)}">
-      <div class="tech-req-top"><span class="badge ${VISIT_STATUS[r.status].tone}">${VISIT_STATUS[r.status].label}</span>
-        <b>${esc(r.visit_at ? formatVisitTime(r.visit_at) : `희망 ${formatPreferred(r)}`)}</b><span class="muted">${esc(r.request_id)}</span></div>
-      ${who(r)}
-      <div class="row tech-req-act">
-        <label class="sr-only" for="at-${esc(r.request_id)}">방문 시간</label>
-        <input type="datetime-local" id="at-${esc(r.request_id)}" min="${minDt}" value="${esc(r.visit_at || "")}">
-        <button type="button" class="small" data-at="${esc(r.request_id)}">${r.visit_at ? "시간 바꾸기" : "시간 확정"}</button>
-        <span class="spacer"></span>
-        <button type="button" class="primary small" data-pick-rid="${esc(r.request_id)}">스캔 등록</button>
-      </div>
-    </li>`).join("");
-  const freeHtml = free.map((r) => `
-    <li class="tech-req">
-      <div class="tech-req-top"><b>희망 ${esc(formatPreferred(r))}</b><span class="muted">${esc(r.request_id)}</span></div>
-      ${who(r)}
-      ${isAdmin ? "" : `<div class="row"><button type="button" class="small" data-take="${esc(r.request_id)}">내가 맡기</button></div>`}
-    </li>`).join("");
-
-  $app.innerHTML = `
-    <h1>기사 화면</h1>
-    <div class="tech-home">
-      <section class="panel">
-        <h2>내 배정 <span class="badge ${mine.length ? "fit" : "src"}">${mine.length}건</span></h2>
-        ${mine.length ? `<ul class="tech-reqs">${mineHtml}</ul>` : `<p class="muted">맡은 방문이 없어요. 관리자가 배정하거나 아래에서 직접 맡을 수 있어요.</p>`}
-      </section>
-      ${free.length ? `<section class="panel">
-        <h2>맡을 사람이 없는 신청 <span class="badge conditional">${free.length}건</span></h2>
-        <ul class="tech-reqs">${freeHtml}</ul></section>` : ""}
-      <section class="panel" id="scanBox">
-        <h2>스캔 등록</h2>
-        <p class="sub">UGScan RoomPlan 모드로 내보낸 USDZ 파일을 올리면 3D 공간과 벽 치수가 만들어져요.</p>
-        <label for="rid">방문 신청</label>
-        <select id="rid"><option value="">(신청 없이 등록)</option>${(isAdmin ? open : [...mine, ...free]).map((r) => `<option value="${esc(r.request_id)}"${r.request_id === ridParam ? " selected" : ""}>${esc(r.request_id)} · ${esc(r.customer.name)} · ${esc(r.address || "")}</option>`).join("")}</select>
-        <label for="by">스캔한 사람</label>
-        <select id="by"><option value="technician">서비스센터 기사</option><option value="customer">고객 셀프 스캔 (L1)</option></select>
-        <label>USDZ 파일</label>
-        <div class="drop" id="drop">파일을 끌어다 놓거나 <u>선택</u>하세요<input type="file" id="file" accept=".usdz,.usd,.usda,.usdc,.zip" hidden></div>
-        <label for="fp">도면 (선택) — 같이 올리면 스캔한 벽 길이를 도면 치수로 맞춥니다</label>
-        <input type="file" id="fp" accept="${PLAN_ACCEPT}">
-        <div class="row" style="margin-top:12px">
-          <a class="muted" href="${apiUrl("/api/samples/synthetic_room.usdz")}">합성 샘플 USDZ 받기</a>
-          <span class="spacer"></span>
-          <button class="ghost" id="useSample">합성 샘플로 등록</button>
-        </div>
-      </section>
-    </div>`;
-  const ridEl = document.getElementById("rid");
-  if (ridParam && [...ridEl.options].some((o) => o.value === ridParam)) ridEl.value = ridParam;
-  const patch = (rid, body) => api(`/api/requests/${encodeURIComponent(rid)}`, { method: "PATCH", body: JSON.stringify(body) });
-  document.querySelectorAll("[data-take]").forEach((b) => (b.onclick = guard(async () => {
-    b.disabled = true;
-    try { await patch(b.dataset.take, { technician_id: me.user_id }); toast(`${b.dataset.take} 신청을 맡았어요. 고객에게 전화해 시간을 정해 주세요`); }
-    finally { technicianHome(); }
-  })));
-  document.querySelectorAll("[data-at]").forEach((b) => (b.onclick = guard(async () => {
-    const v = document.getElementById(`at-${b.dataset.at}`).value;
-    if (!v) { toast("방문 시간을 먼저 골라 주세요", true); return; }
-    const r = await patch(b.dataset.at, { visit_at: v });
-    toast(`방문 시간을 정했어요: ${formatVisitTime(r.visit_at)}`);
-    technicianHome();
-  })));
-  document.querySelectorAll("[data-pick-rid]").forEach((btn) => (btn.onclick = () => {
-    ridEl.value = btn.dataset.pickRid;
-    document.getElementById("scanBox").scrollIntoView({ behavior: "smooth", block: "start" });
-    toast(`${btn.dataset.pickRid} 신청을 골랐어요. USDZ 파일을 올려 주세요`);
-  }));
-  const drop = document.getElementById("drop"), file = document.getElementById("file");
-  const send = guard(async (blob, name) => {
-    drop.textContent = "변환 중… (USDZ → room.json → 3D)";
-    const fd = new FormData();
-    fd.append("file", blob, name);
-    fd.append("request_id", ridEl.value);
-    fd.append("scanned_by", document.getElementById("by").value);
-    try {
-      const p = await api("/api/projects", { method: "POST", body: fd });
-      const fp = document.getElementById("fp").files[0];
-      if (fp) await uploadFloorplan(p.project_id, fp, p.share_token);
-      toast(`${p.project_id} 생성 완료`);
-      location.hash = `#/t/${p.project_id}`;
-    } catch (e) { drop.textContent = "다시 시도하세요"; throw e; }
-  });
-  drop.onclick = () => file.click();
-  file.onchange = () => file.files[0] && send(file.files[0], file.files[0].name);
-  drop.ondragover = (e) => { e.preventDefault(); drop.classList.add("over"); };
-  drop.ondragleave = () => drop.classList.remove("over");
-  drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove("over"); const f = e.dataTransfer.files[0]; if (f) send(f, f.name); };
-  document.getElementById("useSample").onclick = guard(async () => {
-    const b = await (await fetch(apiUrl("/api/samples/synthetic_room.usdz"))).blob();
-    send(b, "synthetic_room.usdz");
-  });
-  // 고객이 놓아 본 제품으로 넣은 방문 설치 신청: 눌러서 그 집의 설치 전 확인으로 간다
-  if (installs.length) $app.insertAdjacentHTML("beforeend", `
-    <div class="panel" style="max-width:640px;margin-top:16px"><h2>방문 설치 신청</h2>
-      <ul class="list">${installs.map((r) => `<li><a class="proj" href="#/t/${esc(r.project_id)}"><b>${esc(r.request_id)} · ${esc(r.customer.name)}</b>
-        <span class="muted">제품 ${r.summary.products}개${r.summary.blocked ? ` · 안 들어감 ${r.summary.blocked}` : ""}${r.summary.check ? ` · 확인 필요 ${r.summary.check}` : ""}${r.preferred_at ? ` · 희망 ${esc(r.preferred_at.slice(0, 16).replace("T", " "))}` : ""}</span></a></li>`).join("")}</ul></div>`);
-}
-
-export async function technician(pid) {
-  $app.innerHTML = `
-    <div class="row"><div><h1>기사 화면 · ${esc(pid)}</h1><p class="sub" id="sub"></p></div><span class="spacer"></span>
-      <button class="ghost" id="copy">고객 링크 복사</button><a class="btn" id="open">고객 화면 열기</a></div>
-    <div class="grid2">
-      <div class="panel"><h2>평면도</h2><svg class="plan" id="plan"></svg>
-        <p class="muted" style="font-size:12px;margin:6px 0 0">초록 벽 = 실측 입력됨. 벽을 누르면 아래 표에서 선택됩니다.</p></div>
-      <div class="panel"><h2>3D</h2><div class="viewer" id="viewer"><span class="hud" id="hud"></span></div></div>
-    </div>
-    <div class="panel" style="margin-top:16px"><h2>설치 전 확인</h2><div id="icBox"></div></div>
-    <div class="panel" style="margin-top:16px"><h2>함께 보는 기준본</h2><div id="hoBox"></div></div>
-    <div class="panel" style="margin-top:16px">
-      <h2>벽 치수 · 실측 보정 <span class="badge src">선택</span></h2>
-      <div class="notice">스캔값만으로도 판정합니다 (스캔 오차 여유 30 mm). 줄자로 잰 값이 있으면 넣어 주세요. 여유 5 mm로 더 촘촘하게 판정하고, 원래 스캔값은 보존됩니다.</div>
-      <table>${WALL_HEAD}<tbody id="walls"></tbody></table>
-    </div>
-    <div class="panel" style="margin-top:16px"><h2>도면 <span class="badge src">선택</span></h2><div id="fpBox"></div></div>`;
-  const viewer = makeViewer(document.getElementById("viewer"));
-  cleanup.push(() => viewer.dispose());
-  let sel = null;
-  const load = async () => {
-    const [p, raw, zones] = await Promise.all([api(`/api/projects/${pid}`), api(`/api/projects/${pid}/room`), api(`/api/projects/${pid}/zones`).catch(() => [])]);
-    const room = withZoneNames(raw, zones); // 고객 화면 영역 창과 같은 방 번호
-    document.getElementById("sub").textContent = `${p.scan.scanned_by === "customer" ? "고객 셀프 스캔" : "기사 스캔"} · 벽 ${room.walls.length} · 문·창 ${room.openings.length} · 가구 ${room.objects.length} · 3D ${p.scene.engine === "blender" ? "Blender" : "치수 박스 미리보기"}`;
-    document.getElementById("open").href = `#/c/${pid}?t=${p.share_token}`;
-    document.getElementById("copy").onclick = () => navigator.clipboard.writeText(p.customer_url).then(() => toast("고객 링크를 복사했습니다"));
-    const svg = document.getElementById("plan");
-    const deg = viewTurnDeg(p, room);
-    planView(svg, room, { selectedWall: sel, viewDeg: deg });
-    svg.onclick = (e) => { const w = e.target.dataset?.wall; if (w) { sel = w; load(); document.querySelector(`[data-row="${w}"] input`)?.focus(); } };
-    wallTable(document.getElementById("walls"), pid, room, { by: "technician", sel, onChange: load, deg });
-    floorplanBox(document.getElementById("fpBox"), pid, p, load);
-    installCheck(document.getElementById("icBox"), pid);
-    handoverPanel(document.getElementById("hoBox"), pid);
-    viewer.setClosets((await api(`/api/projects/${pid}/closets`).catch(() => null))?.closets); // 고객이 고른 붙박이장 디자인대로
-    viewer.load(apiUrl(`/api/projects/${pid}/files/scene.glb`));
-    document.getElementById("hud").textContent = "드래그 회전 · 휠 확대";
-  };
-  await guard(load)();
-}
+// 기사 화면(#/t)은 techpages.js
