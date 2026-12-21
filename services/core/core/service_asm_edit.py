@@ -80,8 +80,12 @@ class AsmEditMixin:
         h["future"] = []
         p_after["scene_state"]["asm_history"] = h
 
-    def assembly_undo(self, pid: str, redo: bool = False) -> dict:
+    def assembly_undo(self, pid: str, redo: bool = False, *, expected_version=None) -> dict:
         room, p = self.get_room(pid), self.get_project(pid)
+        if expected_version is not None and p["version"] != expected_version:
+            from .accounts import Conflict
+
+            raise Conflict("그 사이 집이 바뀌었어요. 되돌릴 작업을 다시 확인해 주세요")
         ss = p["scene_state"]
         h = ss.get("asm_history") or {"past": [], "future": []}
         src, dst = ("future", "past") if redo else ("past", "future")
@@ -136,7 +140,7 @@ class AsmEditMixin:
             p["style"] = snap["_style"]
         ss["asm_history"] = h
         self._rejudge_all(room, p)
-        self._save_project(p)
+        self._save_project(p, expected_version=expected_version)
         out = self._rebuild(pid)
         out["history"] = {"undo": len(h["past"]), "redo": len(h["future"])}
         return out

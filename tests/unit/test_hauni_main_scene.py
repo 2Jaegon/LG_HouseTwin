@@ -1,0 +1,99 @@
+"""Main chat scene actions obtain targets and placements from the editor service."""
+import math
+
+import pytest
+
+from core import config
+from core.accounts import Conflict
+from core.models import Room
+from core.service import Invalid, Service
+
+
+@pytest.fixture
+def scene(tmp_path):
+    svc = Service(storage=tmp_path / "storage")
+    data = (config.ROOT / "data/samples/synthetic_room.usdz").read_bytes()
+    pid = svc.create_project_from_usdz(data, "sample.usdz")["project_id"]
+    floor = [[0, 0], [8, 0], [8, 5], [0, 5]]
+
+    def obj(ident, category, x, z, *, fixed=False):
+        return {"object_id": ident, "category": category, "bbox_m": {"w": .6, "h": .8, "d": .6},
+                "position": [x, .4, z], "yaw_rad": 0, **({"scan_depth_m": .6} if fixed else {})}
+
+    svc._save_room(pid, Room.model_validate({
+        "floor": floor,
+        "walls": [{"wall_id": f"w{i}", "start": a, "end": b, "thickness_m": .1,
+                   "scanned": {"length_m": abs(b[0] - a[0]) + abs(b[1] - a[1]), "height_m": 2.6}}
+                  for i, (a, b) in enumerate(zip(floor, floor[1:] + floor[:1]))],
+        "objects": [obj("sofa", "sofa", 2, 2), obj("seat", "chair", 3, 2),
+                    obj("built_in", "storage", 6, 3, fixed=True)],
+    }))
+    zone = svc.create_zone(pid, "living", [[0, 0], [5.8, 0], [5.8, 5], [0, 5]])["zone_id"]
+    fridge = svc.place_at(pid, "G646MEE021", [7, 1.5], snap=False, slot=False)["placement"]["placement_id"]
+    table = svc.place_at(pid, "decor:table", [4, 3], snap=False, slot=False)["placement"]["placement_id"]
+    return svc, pid, zone, fridge, table
+
+
+def test_hash_and_bulk_targets_use_current_inventory(scene):
+    from core.hauni_main_scene import bulk_targets, explicit_targets, inventory, operate
+
+    svc, pid, zone, fridge, table = scene
+    svc.set_locked(pid, "seat")
+    rows = inventory(svc, pid)
+    sofa = next(row for row in rows if row["id"] == "sofa")
+    assert sofa["zone_id"] == zone and sofa["category"] == "sofa"
+    targets, missing = explicit_targets(f"#{sofa['hash']}를 가려줘", rows)
+    assert targets == [sofa] and not missing
+    assert set(bulk_targets(rows)) == {("object", "sofa"), ("placement", table)}
+    before = svc.get_project(pid)
+    preview = operate(svc, pid, "remove", bulk_targets(rows))
+    assert not preview["applied"] and svc.get_project(pid) == before
+    change = operate(svc, pid, "remove", bulk_targets(rows), version=before["version"], commit=True)
+    assert change["applied"] and change["undo"]
+    after = svc.get_project(pid)["scene_state"]
+    assert [p["placement_id"] for p in after["placements"]] == [fridge]
+    assert after["hidden_objects"] == ["sofa"]
+    svc.assembly_undo(pid)
+    restored = svc.get_project(pid)["scene_state"]
+    assert table in {p["placement_id"] for p in restored["placements"]}
+    assert "sofa" not in restored.get("hidden_objects", [])
+
+
+def test_dependency_and_stale_preview_never_mutate(scene):
+    from core.hauni_main_scene import inventory, operate
+
+    svc, pid, _, fridge, table = scene
+    before = svc.get_project(pid)
+    svc.set_locked(pid, "seat")
+    with pytest.raises(Conflict):
+        operate(svc, pid, "remove", [("object", "sofa")], version=before["version"], commit=True)
+    p = svc.get_project(pid)
+    next(x for x in p["scene_state"]["placements"] if x["placement_id"] == fridge)["on"] = table
+    svc._save_project(p)
+    rows = inventory(svc, pid)
+    assert not next(row for row in rows if row["id"] == table)["editable"]
+    current = svc.get_project(pid)
+    with pytest.raises(Invalid):
+        operate(svc, pid, "remove", [("placement", table)], version=current["version"], commit=True)
+    assert svc.get_project(pid) == current
+
+
+def test_move_and_rotate_use_existing_sweep_and_server_units(scene):
+    from core.hauni_main_scene import operate
+
+    svc, pid, _, _, _ = scene
+    before = svc.get_project(pid)
+    assert not operate(svc, pid, "move", [("object", "sofa")], right_cm=100)["ok"]
+    with pytest.raises(Invalid):
+        operate(svc, pid, "move", [("object", "sofa")], right_cm=float("inf"))
+    assert svc.get_project(pid) == before
+    to = operate(svc, pid, "move", [("object", "sofa")], version=before["version"],
+                 right_cm=-30, commit=True)
+    assert to["applied"]
+    assert svc.get_project(pid)["scene_state"]["object_poses"]["sofa"]["center_xz"] == pytest.approx([1.7, 2])
+    turn = operate(svc, pid, "rotate", [("object", "sofa")], version=svc.get_project(pid)["version"],
+                   turn_deg=45, commit=True)
+    assert turn["applied"]
+    assert svc.get_project(pid)["scene_state"]["object_poses"]["sofa"]["yaw_rad"] == pytest.approx(math.pi / 4)
+    svc.assembly_undo(pid)
+    assert svc.get_project(pid)["scene_state"]["object_poses"]["sofa"]["yaw_rad"] == pytest.approx(0)

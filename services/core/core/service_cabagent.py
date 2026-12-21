@@ -145,10 +145,10 @@ class CabAgentMixin:
         return {**q, "when": when} if when else q
 
     # ---- 1차: 묻기 ----
-    def _cab_agent(self, pid: str, wall_id: str, prompt: str, toward=None, label: str = "") -> dict:
+    def _cab_agent(self, pid: str, wall_id: str, prompt: str, toward=None, label: str = "", *, intent=None) -> dict:
         """맞춤장을 짜기 전에 정할 것만 하나씩 묻는다. 돌려줌: {type: agent, action: cabinet, message, cab, questions}"""
         room, p = self.get_room(pid), self.get_project(pid)
-        said = read_cab(prompt)
+        said = read_cab(prompt) if intent is None else intent
         wall = self._wall_info(room, wall_id, p)
         has_run = any(wall["wall_id"] in r.get("wall_ids", [r["wall_id"]]) for r in self._runs(p))
         if toward is None and not has_run:
@@ -349,15 +349,16 @@ class CabAgentMixin:
         return lines
 
     # ---- 만든 뒤: 이어서 고치기 ----
-    def _cab_followup(self, pid: str, prompt: str, cab: dict) -> dict | None:
+    def _cab_followup(self, pid: str, prompt: str, cab: dict, *, intent=None) -> dict | None:
         """맞춤장 대화 중 말. 맞춤장과 상관없는 말이면 None (예전 하우니 길).
         step: save(지금 안 저장) | ask(새 가전·다른 모델 묻기) | edit(답 바꿔 다시 계산) | ask(처음부터, restart)"""
-        said = read_cab(prompt)
+        said = read_cab(prompt) if intent is None else intent
         if not says_anything(said):
             return None
         base = {"type": "agent", "action": "cabinet"}
         if said["restart"]:
-            again = self._cab_agent(pid, cab["wall_id"], cab.get("prompt") or prompt, cab.get("toward_xz"), cab.get("label") or "")
+            again = self._cab_agent(pid, cab["wall_id"], cab.get("prompt") or prompt, cab.get("toward_xz"),
+                                    cab.get("label") or "", intent=intent)
             return {**again, "restart": True}
         ans = dict(cab.get("answers") or {})
         skus = list(ans.get("apps") or [])

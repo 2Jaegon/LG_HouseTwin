@@ -23,14 +23,15 @@ import { mountCurtains } from "./curtain.js";
 import { mountLaundryPanel } from "./laundrypanel.js";
 import { mountDoors } from "./doors.js";
 import { blocksPlacement, createPlacementDraft, FLOOR_PROMPT } from "./placementdraft.js";
-import { applianceSelection, confirmedApplianceSelection, inlineApplianceEntryHtml, inlineApplianceCardHtml, createInlineApplianceSelection, plannedApplianceProfile, planningEntryStart } from "./applianceentry.js";
+import { applianceSelection, confirmedApplianceSelection, inlineApplianceEntryHtml, inlineApplianceCardHtml, createInlineApplianceSelection, plannedApplianceProfile, planningEntryStart, hasConfirmedAppliances } from "./applianceentry.js";
 import { cartHtml, cartOf, needsCheck, payPref, priceTagHtml } from "./benefit.js";
 import { nearWalls, openRunEditor } from "./wallrun.js";
 import { APP_CATS } from "./planflow.js";
 import { CONSTRUCTION } from "./designdraft.js";
 import { kitchenCheckHtml, wireKitchenCheck } from "./kitchencheck.js";
 import { designZoneAt, designZoneLabel, zoneName, areaChatChoices, areaChatQuestion, applianceChoiceMode, previewObjectPoses, photoPinsHtml, cabinetPhotoControlsHtml } from './areadesign.js';
-import { surveyStep } from './hauniguided.js';
+import { existingAppliances } from './designdraft.js';
+import { surveyStep, mainChatDrafts } from './hauniguided.js';
 import { rankedFamilies } from "./kitchenrecommendations.js";
 import { comparisonRequest, comparisonZone, openComparisonBrief } from "./comparisonbrief.js";
 import { placementWarnings } from "./gapnote.js";
@@ -633,6 +634,7 @@ export async function customer(pid) {
   let runEd = null, realState = null; // 배치·벽 편집 세션 상태 (포인터 핸들러 TDZ 방지)
   let botPhoto = null, botPhotoOriginal = null, waitingPhoto = null, photoEpoch = 0, photoLoad = 0;
   let designTextTurn = null;
+  let mainPreviousTurn = null, mainTurnNumber = 0, mainApplying = false;
   const renderPhotoReferences = new WeakMap();  // Only a live photo design retains its original file.
   let ghost = () => {}, follow = () => {}; // 카탈로그 미리보기 고스트 (아래에서 채운다)
   let routerHint = false; // 공유기 놓기 안내를 3D 위 알약에 띄웠는지
@@ -1986,6 +1988,7 @@ export async function customer(pid) {
   let runEntering = null;
   const openRun=(start={},opts={})=>{
     if(runEntering)return runEntering;
+    if (mainApplying) { toast('하우니가 변경을 적용하고 있어요. 적용이 끝난 뒤 설계를 열어 주세요'); return Promise.resolve(false); }
     if(start.anchor_app){const app=(realState||project.scene_state).placements.find(p=>p.placement_id===start.anchor_app);if(app?.sku)start={...start,rows:{...start.rows,base:(start.rows?.base||[]).map(m=>m.app?.id===start.anchor_app?{...m,app:{...m.app,sku:app.sku}}:m)}};}
     runEntering=(async()=>{
       if(!await designReady||!studio.isConnected)return false;
@@ -6435,15 +6438,18 @@ export async function customer(pid) {
     e.preventDefault();
     const prompt = botIn.value.trim(), image = botPhoto;
     if ((!prompt && !image) || botForm.dataset.busy) return;
+    if (mainApplying) { toast('하우니가 변경을 적용하고 있어요. 잠시 뒤 다시 보내 주세요'); return; }
     if (designTextTurn?.flow?.busy) { toast('미리보기 또는 적용을 마친 뒤 다시 보내 주세요'); return; }
+    const textEditor = !image && runEd?.hauni?.() ? runEd : null;
+    const mainInput = !!(prompt && !image && !textEditor);
     botIn.value = "";
     if (!image || !runEd?.designSummary?.()?.area_first) setPhoto(null);
     // "2번", "2번으로 해 줘": 방금 보여 준 조합 가운데 그 번호를 바로 놓는다
-    const no = !image && prompt.match(/^([1-3])\s*번?(\s*(으로|로))?(\s*(해|꾸며|놓아|배치)\S*(\s*(줘|주세요))?)?$/);
+    const no = !mainInput && !image && prompt.match(/^([1-3])\s*번?(\s*(으로|로))?(\s*(해|꾸며|놓아|배치)\S*(\s*(줘|주세요))?)?$/);
     const pickBtn = no && lastCombos?.querySelector(`[data-no="${no[1]}"]`);
     if (pickBtn) { say("me", esc(prompt)); pickBtn.click(); say("hb", `<p>${no[1]}번 배치로 놓을게요.</p>`); return; }
     // 모델 고르기·꾸미기·지금 것 고치기는 서버가 의도로 나눈다 (core/hauni_intent.py). 스타일·예산 말이 '모델 고르기'로 새지 않게
-    ask(prompt, image, {}, null, !image && runEd?.hauni?.() ? runEd : null);
+    ask(prompt, image, {}, null, textEditor, mainInput);
   };
   function restoreDesignTextScene(turn) {
     if (turn.scene && runEd === turn.editor && realState && project.scene_state === turn.scene) {
@@ -6600,8 +6606,98 @@ export async function customer(pid) {
     panel.querySelectorAll('[data-chat-intent]').forEach(b=>b.onclick=()=>{const option=options[+b.dataset.chatIntent],mode=applianceChoiceMode(option);if(mode)showHauniAppliances(mode);else if(option.action==='prepare')runEd?.prepareAppliances(option.mode);else if(option.action==='complete-appliances')runEd?.completeAppliances();else if(option.action==='base-wall')runEd?.startBaseWallPick();else if(option.action==='show-plan')runEd?.showDesignPlan();else if(option.action==='finish-profiles')showHauniDesignFinishes();else if(option.action==='finishes'){showHauniDesignFinishes();const detail=document.querySelector('[data-panel-section="area-finishes"]');if(detail&&!detail.closest('[data-panel-section="design-style"]')){revealPane(detail);detail.open=true;detail.scrollIntoView({block:'nearest'});}}else if(option.action==='browse')runEd?.browseCatalog?.(option.tab);else if(option.say)ask(option.say);});
     botIn.placeholder=!selected?'예) 주방을 꾸며 줘':survey==='products'?'예) 냉장고 1대와 인덕션을 새로 살래요':summary.zone_purpose==='kitchen'?'예) 기존 가전 유지하고 가구와 마감만 바꿔 줘':summary.zone_purpose==='living'?'예) 소파는 유지하고 TV장을 추가하고 싶어':'예) 침대는 유지하고 책상을 고르고 싶어';
   }
-  const ask = async (prompt, image = null, extra = {}, reply = null, textEditor = null) => {
-    if (botForm.dataset.busy || (textEditor && designTextTurn?.flow?.busy)) return;
+  const readMainContext = () => {
+    const saved = hauniDraft.load(), selection = currentAppliances();
+    const available = zones || [];
+    const zone = comparisonZone(homeInfo?.profile || {}, available) || available.find(z => z.zone_id === saved?.zone_id);
+    const shared = zone?.purpose === 'kitchen' && hasConfirmedAppliances(selection)
+      ? { zone_id: zone.zone_id, skus: [...selection.skus] } : null;
+    const scene = realState || project.scene_state;
+    const inventory = ({ zone_id, polygon_m }) => ({
+      placed: existingAppliances(scene.placements, [], {
+        category: sku => prodOf(sku)?.category, polygon: polygon_m, scene, zoneId: zone_id,
+      }).target.map(item => item.id),
+      owned: (homeInfo?.owned || []).filter(item => item.keep !== false
+        && (item.place?.zone_id || item.confirmed_zone_id) === zone_id).map(item => item.id),
+    });
+    return { shared, drafts: mainChatDrafts(saved, available, shared, inventory) };
+  };
+  const showMainReply = async (wait, d, { current, retry }) => {
+    wait.dataset.mainHauni = d.status;
+    const head = `<p>${esc(d.message).replace(/\n/g, '<br>')}</p>`;
+    wait.innerHTML = head;
+    if (d.status === 'retry') {
+      wait.insertAdjacentHTML('beforeend', '<button type="button" class="ghost small" data-main-retry>다시 시도</button>');
+      wait.querySelector('[data-main-retry]').onclick = retry;
+      return;
+    }
+    if (d.status === 'design_handoff') {
+      if (runEd?.dirty?.()) {
+        wait.innerHTML += '<p>열린 편집기의 변경을 저장하거나 닫은 뒤 설계를 이어가 주세요.</p>';
+        return;
+      }
+      const stage = await openHauniDesign() && runEd?.resumeDesignHandoff(d, readMainContext().shared);
+      if (!stage) {
+        wait.innerHTML += '<p>지금 설계를 열지 못했어요. 영역을 확인해 주세요.</p>';
+      } else {
+        wait.dataset.mainStage = stage;
+        if (stage !== d.stage) {
+          const note = {
+            area: '설계할 영역을 골라 주세요.', wall: '선택한 영역에서 먼저 기준 벽을 골라 주세요.',
+            appliances: '이 영역에 쓸 가전 선택을 이어갈게요.', furniture: '기존 가구를 검토하는 단계에서 이어갈게요.',
+            construction: '가전 선택을 이어받았어요. 공사 범위를 확인해 주세요.', finish: '이어서 스타일과 마감을 고를게요.',
+          }[stage];
+          if (note) wait.innerHTML = `<p>${note}</p>`;
+        }
+      }
+      return;
+    }
+    if (d.status === 'combo_selection') {
+      const card = Number.isInteger(d.combo) && lastCombos?.querySelector(`[data-no="${d.combo}"]`);
+      if (!card) return;
+      wait.insertAdjacentHTML('beforeend', '<button type="button" class="ghost small" data-main-combo>배치안 보기</button>');
+      wait.querySelector('[data-main-combo]').onclick = () => { card.scrollIntoView({ block: 'nearest' }); card.focus(); };
+      return;
+    }
+    if (d.status === 'clarify' && d.choices?.length) {
+      wait.innerHTML += `<ul class="fs-kept">${d.choices.map(choice => `<li>${esc(choice.label)}</li>`).join('')}</ul>`;
+      return;
+    }
+    if (d.status !== 'edit_confirmation' || !d.turn_token) return;
+    const turn = mainTurnNumber, action = d.edit_action;
+    const label = { remove: '이 가구 치우기', undo: '이 작업 되돌리기', clear_scene: '모두 치우기' }[action] || '이 변경 적용';
+    const details = [...(d.targets || []).map(target => target.label), ...(d.warnings || []).map(w => w.message || w)];
+    if (details.length) wait.innerHTML += `<ul class="fs-kept">${details.map(line => `<li>${esc(line)}</li>`).join('')}</ul>`;
+    wait.innerHTML += `<div class="chips"><button type="button" class="primary small" data-main-apply>${label}</button><button type="button" class="ghost small" data-main-cancel>취소</button></div>`;
+    wait.querySelector('[data-main-cancel]').onclick = () => { if (!mainApplying) wait.innerHTML = '<p>변경을 취소했어요.</p>'; };
+    const apply = wait.querySelector('[data-main-apply]');
+    apply.onclick = async () => {
+      if (botForm.dataset.busy || mainApplying) return;
+      if (!current() || turn !== mainTurnNumber) {
+        wait.innerHTML = '<p>편집 상태가 바뀌었어요. 변경할 내용을 다시 말씀해 주세요.</p>';
+        return;
+      }
+      if (runEd) { toast('열린 편집기를 닫고 변경할 내용을 다시 말씀해 주세요'); return; }
+      mainApplying = true;
+      apply.disabled = true;
+      try {
+        const result = await post(`/api/projects/${pid}/assist/main/apply`, { token: d.turn_token });
+        wait.innerHTML = `<p>${esc(result.message)}</p>`;
+        if (result.changed) {
+          if (result.undo) remember({ kind: 'asmUndo' });
+          else if (action === 'undo' && undoStack.at(-1)?.kind === 'asmUndo') {
+            undoStack.pop(); redoStack.push({ kind: 'asmRedo' }); syncUndo();
+          }
+          await refresh(true);
+        }
+      } catch {
+        wait.innerHTML = '<p>변경을 적용하지 못했어요. 현재 편집기에서 다시 요청해 주세요.</p>';
+      } finally { mainApplying = false; }
+    };
+  };
+  const ask = async (prompt, image = null, extra = {}, reply = null, textEditor = null, mainInput = false) => {
+    const modelFirst = !!(mainInput && prompt && !image && !runEd?.hauni?.());
+    if (botForm.dataset.busy || (textEditor && designTextTurn?.flow?.busy) || (modelFirst && mainApplying)) return;
     botForm.dataset.busy = "1"; bot.classList.add("thinking");
     if (!reply) say("me", `${image ? `<img class="msg-photo" src="${image}" alt="붙인 사진">` : ""}${prompt ? esc(prompt) : ""}`);
     const wait = reply || say("hb", DOTS);
@@ -6610,13 +6706,17 @@ export async function customer(pid) {
     const marks = [...prompt.matchAll(/#([0-9a-f]{4,8})(?![0-9a-z])/gi)].map((m) => m[1].toLowerCase());
     const aim = Object.fromEntries(marks.filter((h) => aimAt[h]).slice(0, 8).map((h) => [h, aimAt[h]]));
     const cabNow = !image && cabSession && (!runEd || runEd.wallId?.() === cabSession.wall_id) ? cabSession : null;
-    const cabTalk = cabNow || (marks.length && /(맞춤\s*(장|가구)|수납장|붙박이장|(냉장고|오븐|가전|키\s*큰|팬트리|신발|스타일러|세탁기|워시타워|TV|티비)\s*장)/i.test(prompt));
-    if(!image&&!runEd?.hauni?.()&&!cabTalk&&/(꾸며|꾸미|설계|리모델링|냉장고장|TV장|티비장)/i.test(prompt))await openHauniDesign();
+    if (!modelFirst && !image && !runEd?.hauni?.()) {
+      const cabTalk = cabNow || (marks.length && /(맞춤\s*(장|가구)|수납장|붙박이장|(냉장고|오븐|가전|키\s*큰|팬트리|신발|스타일러|세탁기|워시타워|TV|티비)\s*장)/i.test(prompt));
+      if (!cabTalk && /(꾸며|꾸미|설계|리모델링|냉장고장|TV장|티비장)/i.test(prompt)) await openHauniDesign();
+    }
     // 하우니와 설계하기 중이면 지금 초안을 같이 보낸다. 답이 늦게 오면 그 사이 왼쪽에서 바꾼 것은 덮지 않는다 (sentRev)
     const ed = runEd?.hauni?.() ? runEd : null, sentRev = ed ? ed.draftRev() : 0,sentRegion=ed?.regionToken?.();
     const draft = ed?.designSummary?.(), areaPhoto = !!(image && draft?.area_first);
     const designText = !!(ed && ed === textEditor && prompt && !image && draft?.area_first);
     const sentVersion = designText ? project?.version : null;
+    const mainEditor = modelFirst ? runEd : null, mainVersion = modelFirst ? project.version : null;
+    const mainCurrent = () => studio.isConnected && runEd === mainEditor && project.version === mainVersion;
     const textCurrent = () => studio.isConnected && runEd === ed && ed.regionToken() === sentRegion
       && ed.draftRev() === sentRev && project.version === sentVersion;
     const requestPhotoEpoch = photoEpoch;
@@ -6654,7 +6754,24 @@ export async function customer(pid) {
           existing: ed.designTextExisting(),
         },
       } : {};
-      const d = await post(`/api/projects/${pid}/assist`, { prompt, ...(image ? { image } : {}), kitchen_active: kit.active(), ...(draft && (!image || areaPhoto) ? { design: draft } : {}), ...(Object.keys(aim).length ? { aim_at: aim } : {}), ...(cabNow && !marks.length ? { cab: cabNow } : {}), ...extra, ...textOptions });
+      const mainOptions = modelFirst ? { main_chat: {
+        previous_turn: mainPreviousTurn,
+        drafts: readMainContext().drafts,
+        current_combo_count: Math.min(3, lastCombos?.querySelectorAll('[data-no]').length || 0),
+      } } : {};
+      const d = await post(`/api/projects/${pid}/assist`, { prompt, ...(image ? { image } : {}), kitchen_active: kit.active(), ...(draft && (!image || areaPhoto) ? { design: draft } : {}), ...(Object.keys(aim).length ? { aim_at: aim } : {}), ...(cabNow && !marks.length ? { cab: cabNow } : {}), ...extra, ...textOptions, ...mainOptions });
+      if (modelFirst) {
+        if (!mainCurrent()) { wait.innerHTML = '<p>편집 상태가 바뀌었어요. 현재 상태에서 다시 요청해 주세요.</p>'; return; }
+        if (d.status !== 'retry') mainTurnNumber++;
+        if (typeof d.turn_token === 'string') mainPreviousTurn = d.turn_token;
+        if (d.type === 'main_hauni') {
+          await showMainReply(wait, d, { current: mainCurrent, retry: () => {
+            if (mainCurrent()) void ask(prompt, null, extra, wait, null, true);
+            else toast('편집 상태가 바뀌었어요. 현재 상태에서 다시 요청해 주세요');
+          } });
+          return;
+        }
+      }
       if(ed?.writing?.()){wait.innerHTML='<p>현재 설계를 저장 중이어서 대기 중이던 답은 반영하지 않았어요.</p>';return;}
       if(ed&&(runEd!==ed||ed.regionToken?.()!==sentRegion)){wait.innerHTML='<p>설계 영역이 바뀌어 이전 영역의 답은 반영하지 않았어요.</p>';return;}
       if (designText && d.type !== 'design_text') clearDesignTextTurn();
@@ -6925,6 +7042,12 @@ export async function customer(pid) {
       }
     } catch (err) {
       if (areaPhoto && photoCurrent()) { offerPhotoRetry('사진을 처리하지 못했어요. 다시 첨부하거나 원하는 마감을 글로 알려 주세요.'); return; }
+      if (modelFirst && mainCurrent()) {
+        await showMainReply(wait, { status: 'retry', message: '하우니가 요청을 처리하지 못했어요. 다시 시도해 주세요.' }, {
+          current: mainCurrent, retry: () => { if (mainCurrent()) void ask(prompt, null, extra, wait, null, true); },
+        });
+        return;
+      }
       wait.innerHTML = ed?'<p>요청을 처리하지 못했어요. 기존 선택은 그대로예요.</p>':'<p>앗, 지금은 해석이 안 됐어요. 잠시 뒤 다시 말해 주세요.</p>';
       if(ed&&runEd===ed&&ed.regionToken?.()===sentRegion){
         wait.insertAdjacentHTML('beforeend','<button type="button" class="ghost small" data-hd-retry>다시 시도</button>');
