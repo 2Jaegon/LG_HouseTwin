@@ -73,6 +73,11 @@ def _hash(obj) -> str:
 
 
 class DesignMixin:
+    def _main_current_edit(self, pid: str, action: str, payload: dict, *, version: int, commit: bool = False) -> dict:
+        from .hauni_current_edit import current_edit
+
+        return current_edit(self, pid, action, payload, version, commit)
+
     # ---- 해석: 말 → 스타일·공간·인원·평수 ----
     def _design_interpret(self, p: dict, words: list[str]) -> dict:
         if words:
@@ -123,20 +128,28 @@ class DesignMixin:
             notes.append(f"살 주방 가전을 몰라 {ro('·'.join(SLOTS[CAT_SLOT[c]]['label'] for c in cats))} 골랐어요")
         fixed = {x["category"]: x["sku"] for x in planned if x.get("sku")}
         ranked = recommend_appliances(self.catalog.products, planning_context(room, p, None), [])
-        options = {}  # 품목마다 후보: 온보딩에서 고른 모델 하나, 아니면 패널 추천 순서에서 공식 설치 기준 있는 것 먼저 4개
+        price = lambda sku: self.catalog.get(sku).price_krw or 0  # noqa: E731
+        options = {}
         for cat in cats:
             if fixed.get(cat):
                 options[cat] = [fixed[cat]]
                 continue
-            rows = [r["sku"] for r in ranked if r["category"] == cat]
-            options[cat] = ([x for x in rows if self.cab_rules.get(x)] + [x for x in rows if not self.cab_rules.get(x)])[:4]
+            rows = [r["sku"] for r in ranked if r["category"] == cat and self._has_kitchen_motion_evidence(r["sku"])]
+            if cat == "cooktop":
+                rows = [sku for sku in rows if self.catalog.get(sku).install_type == "built_in"]
+            if cat in ("refrigerator", "kimchi_refrigerator"):
+                rows = [sku for sku in rows if self.catalog.get(sku).install_type in ("built_in", "built_in_look")]
+            options[cat] = sorted(rows, key=lambda sku: not self.cab_rules.get(sku))[:4]
+            if budget:
+                cheapest = min((sku for sku in rows if price(sku)), key=price, default=None)
+                if cheapest and cheapest not in options[cat]:
+                    options[cat].append(cheapest)
             if not options[cat]:
                 left.append(f"{josa(SLOTS[CAT_SLOT[cat]]['label'], '은는')} 이 집에 맞는 모델이 없어 뺐어요")
                 del options[cat]
-        price = lambda sku: self.catalog.get(sku).price_krw or 0  # noqa: E731
         pick = {c: v[0] for c, v in options.items()}
         if budget and sum(price(x) for x in pick.values()) > budget:
-            # 예산 안에서 추천 순서를 가장 덜 내려가는 조합 (품목 4개까지라 다 따져 본다)
+            # 각 품목의 상위 후보와 최저가를 비교해 예산 안에서 추천 순서를 가장 덜 내려간다.
             from itertools import product as each
             cs = list(options)
             fits = [combo for combo in each(*(range(len(options[c])) for c in cs))
@@ -165,6 +178,9 @@ class DesignMixin:
         cands = [c for c in got.get("candidates") or []
                  if c.get("can_preview", True) and (c.get("assessment") or {}).get("installation", {}).get("status") != "blocked"]
         ok = [c for c in cands if c["layout"] in rule["allowed"]]
+        bent = None
+        if not ok and cands and space.get("forced"):  # 고른 벽에서 평수 기준 형태가 안 나오면 나오는 형태로, 그렇다고 알린다
+            ok, bent = cands, rule["why"]
         order = {k: i for i, k in enumerate(rule["prefer"])}
         photo_layout = (photo.get("layoutPreferences") or {}).get("primary") if photo else None
         ok.sort(key=lambda c: (bool(photo_layout and c["layout"] != photo_layout),
@@ -175,9 +191,11 @@ class DesignMixin:
         c = ok[0]
         inst = (c.get("assessment") or {}).get("installation") or {}
         return {"space": "kitchen", "status": "check" if inst.get("status") == "check" else "ok", "layout": c["layout"],
+                "bent": bent and f"고른 벽에 맞춰 {c['layout_ko']}으로 했어요 (평수 기준: {bent})",
                 "layout_ko": c["layout_ko"], "wall_id": c["walls"][0]["wall_id"], "walls": [w["wall_id"] for w in c["walls"]],
                 "spec": c["spec"], "apps_spec": c["apps"], "clears": c.get("clears") or [], "unplaced": c.get("unplaced") or [],
-                "reference_result": c.get("reference_result") or {}, "why": (c.get("score") or {}).get("why") or {}}
+                "reference_result": c.get("reference_result") or {}, "why": (c.get("score") or {}).get("why") or {},
+                "triangle": (c.get("score") or {}).get("triangle")}  # 이 안을 고른 동선 점수의 작업 삼각형 (하우니 카드도 이 값을 보인다)
 
     # ---- 한 안: 거실 TV 벽 ----
     def _tv_wall(self, room, p: dict) -> tuple[str | None, list[str], tuple | None]:
@@ -309,6 +327,10 @@ class DesignMixin:
                                      if "kitchen" in spaces else ([], [], []))
         skus = [a["sku"] for a in apps]
         space = self._space(room, p) if "kitchen" in spaces else {"kitchen_wall": None, "clear": []}
+        if "kitchen" in spaces and req.get("wall_id"):  # 포인터로 고른 벽을 주방 벽으로 (하우니 공간 꾸미기)
+            # 먼저 치운 경우(공간 꾸미기 '치우고')는 더 철거할 것이 없다. 영역 밖 물건을 철거 목록에 올려 막히지 않게
+            clear = req["clear_ids"] if req.get("clear_ids") is not None else [o.object_id for o in self._clear_objs(room, p, req["wall_id"])]
+            space = {**space, "kitchen_wall": req["wall_id"], "clear": clear, "forced": True}
         tags = style_tags()
         photo = req.get("photo_ref")  # 붙인 사진 분석 (레퍼런스 찾기를 대신한다)
         if photo:
@@ -600,7 +622,9 @@ class DesignMixin:
         return {"preview": True, "plan": plan, "scene_state": q["scene_state"], "notes": notes,
                 "direct_cabinets": self._direct_cabinets(p, plan)}
 
-    def design_apply(self, pid: str, plan_id: str, confirm: bool = False) -> dict:
+    def design_apply(self, pid: str, plan_id: str, confirm: bool = False, before: dict | None = None,
+                     empty_bays: bool = False) -> dict:
+        """before: 되돌리기로 돌아갈 장면 (하우니 공간 꾸미기가 먼저 치운 것까지 한 번에). empty_bays: 가전 칸을 비워 둔다"""
         from .accounts import Conflict
         from .service import Invalid
         p0 = self.get_project(pid)
@@ -610,13 +634,17 @@ class DesignMixin:
         p0, plan, q, notes = self._design_ready(pid, plan_id)
         if q is None:
             raise Invalid(" · ".join(notes) or "지금 집에서는 이 안을 놓을 수 없어요. 다시 만들어 주세요")
+        if plan.get("can_apply") is False:  # 주방을 못 놓은 안에 식탁·마감만 들어가 '꾸미다 만' 집이 되지 않게
+            raise Invalid(" · ".join(plan.get("left_out") or []) or "이 안은 지금 집에 놓을 수 없어요")
+        if empty_bays:
+            q["scene_state"]["placements"] = [x for x in q["scene_state"]["placements"] if not x.get("in_cab")]
         for r in q["scene_state"].get("cab_runs") or []:
             if r["run_id"].startswith("run_new"):
                 r["by_hauni"] = True
         if any(x["space"] == "kitchen" and x["status"] != "blocked" for x in plan["parts"]):
             q["scene_state"].setdefault("kitchen", {})["scope"] = "full"
         self._renumber(q)
-        self._asm_remember(p0, q, finishes=True)  # 장·가전·철거·벽지·바닥을 되돌리기 한 번에
+        self._asm_remember(before or p0, q, finishes=True)  # 장·가전·철거·벽지·바닥을 되돌리기 한 번에
         saved = copy.deepcopy(p0["scene_state"].get(KEY) or {})
         saved["applied"] = plan["plan_id"]
         q["scene_state"][KEY] = saved

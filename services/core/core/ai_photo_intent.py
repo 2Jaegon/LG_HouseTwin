@@ -178,3 +178,7 @@ def read_photo_intent(text: str) -> dict:
     except Exception as exc:
         log.warning("사진 요청 문장 해석 실패 → 규칙: %s", type(exc).__name__)
     return rules.model_dump()
+
+
+from .hauni_scope import SCOPE_RULE  # noqa: E402  하우니 범위 밖 말은 따르지 않는다 (지예 12-22)
+_SYSTEM = _SYSTEM + "\n" + SCOPE_RULE

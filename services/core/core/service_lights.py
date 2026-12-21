@@ -42,6 +42,10 @@ class LightMixin:
 
     def _ceiling_data(self,p,room=None):
         data=copy.deepcopy(p['scene_state'].get('ceiling') or {})
+        legacy=(p['scene_state'].get('kitchen') or {}).get('ceiling_mm')
+        if 'base' not in data and legacy and not (p['scene_state'].get('kitchen_assembly') or {}).get('zone_id'):
+            # 예전 맞춤장 편집기에서 넣은 천장 높이: 집 천장 높이로 보여 준다 (설계안 주방 영역이 있으면 그 영역 높이라 집 전체로 넓히지 않는다)
+            data['base']={'mm':legacy,'ok':True,'confirmed':True,'src':'reported'}
         if 'base' not in data:
             walls=list(room.walls) if room else []
             measured=[w.measured.height_m for w in walls if w.measured and w.measured.height_m]
@@ -90,9 +94,21 @@ class LightMixin:
                               'source':str(z.get('source') or 'reported')[:40],'confirmed':z.get('confirmed') is True})
             if len({x['id'] for x in clean})!=len(clean):raise _invalid('천장 구역 id가 겹쳐요')
             data['zones']=clean
-        p['scene_state']['ceiling']={**data,'zones':[z for z in data['zones'] if not z.get('derived')]};self._sync_lights(p)
+        p['scene_state']['ceiling']={**data,'zones':[z for z in data['zones'] if not z.get('derived')]}
+        if 'base_mm' in body:self._kitchen_ceiling(room,p,data['base'])
+        self._sync_lights(p)
         saved=self._save_project(p)
         return {**data,'project':saved,'scene_state':saved['scene_state']}
+
+    def _kitchen_ceiling(self,room,p,base):
+        """천장 높이는 한 곳(벽 고치기)에서만 고친다. 맞춤장 마감판·후드가 읽는 kitchen.ceiling_mm도 같은 값으로 맞추고 장을 다시 늘어놓는다."""
+        kitchen=p['scene_state'].setdefault('kitchen',{})
+        if base.get('confirmed') and base.get('mm'):kitchen['ceiling_mm']=round(base['mm'])
+        else:kitchen.pop('ceiling_mm',None)
+        if p['scene_state'].get('cab_runs'):
+            if self._asm(p):self._asm_fit_ceiling(room,p)
+            else:self._runs_sync(room,p)
+            self._asm_refresh(room,p)
 
     def _light_env(self,p,room,skip=None):
         scene=p['scene_state'];boxes=[];supports=[];walls=[];mount_walls=[];doors=[];checks=[]

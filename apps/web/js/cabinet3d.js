@@ -42,21 +42,43 @@ function canvasTex(key, size, draw, colour = true) {
 }
 const rng = (seed) => () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 // 세로로 흐르는 나뭇결 (밝은 회색 바탕이라 재질 색과 곱해진다). 가로 결은 같은 무늬를 90° 돌려 그린다
-const woodTex = (h = false) => canvasTex(h ? "wood_h" : "wood", 512, (g, n) => {
-  if (h) { g.translate(n, 0); g.rotate(Math.PI / 2); }
-  g.fillStyle = "#efefef"; g.fillRect(0, 0, n, n);
+const grainAngle = grain => grain === "h" ? Math.PI / 2 : grain === "diag" ? Math.PI / 4 : 0;
+const orientGrain = (g, n, grain) => {
+  g.translate(n/2, n/2); g.rotate(grainAngle(grain)); g.translate(-n/2, -n/2);
+};
+const woodTex = (grain, f) => canvasTex(`wood|${grain}|${f.pattern}|${f.hex}|${f.grain_hex}`, 512, (g, n) => {
+  const {pattern} = f;
+  const luminance = hex => {
+    const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i+2), 16));
+    return .2126*r + .7152*g + .0722*b;
+  };
+  const contrast = f.grain_hex ? Math.max(.08, Math.min(.42, 1 - luminance(f.grain_hex) / Math.max(1, luminance(f.hex)))) : .20;
+  g.fillStyle = f.grain_hex ? "#fcfcfc" : "#efefef"; g.fillRect(0, 0, n, n);
+  orientGrain(g, n, grain);
   const r = rng(7);
+  const range = grain === "diag" ? .25 * n : 0;
+  const stroke = pattern === "fine" ? .65 : pattern === "bold" ? 1.55 : 1;
   for (let i = 0; i < 220; i++) {
-    const x = r() * n, w = 0.6 + r() * 2.4, a = 0.05 + r() * 0.16;
+    const x = r() * (n + 2*range) - range, w = (0.6 + r() * 2.4) * stroke, a = contrast * (.25 + r() * .8);
     g.strokeStyle = `rgba(70,45,25,${a})`; g.lineWidth = w;
     const turns = 1 + Math.floor(r() * 3), amp = 2 + r() * 4; // 위아래가 이어지게 무늬 높이 안에서 몇 번 딱 맞게 굽는다
-    g.beginPath(); g.moveTo(x + Math.sin(i) * amp, 0);
-    for (let y = 0; y <= n; y += 16) g.lineTo(x + Math.sin((y / n) * 2 * Math.PI * turns + i) * amp, y);
+    g.beginPath(); g.moveTo(x + Math.sin(i) * amp, -range);
+    for (let y = -range; y <= n + range; y += 16) g.lineTo(x + Math.sin((y / n) * 2 * Math.PI * turns + i) * amp, y);
     g.stroke();
   }
-  for (let k = 0; k < 2; k++) { // 옹이 결
+  for (let k = 0; k < (pattern === "fine" ? 0 : 2); k++) { // 옹이 결
     const cx = 30 + r() * (n - 60), cy = 130 + r() * (n - 260); // 무늬 끝에서 잘리지 않게
     for (let j = 1; j < 9; j++) { g.strokeStyle = `rgba(80,50,30,${0.05 + 0.02 * (9 - j)})`; g.beginPath(); g.ellipse(cx, cy, j * 3, j * 14, 0, 0, Math.PI * 2); g.stroke(); }
+  }
+});
+const brushTex = (grain) => canvasTex(`brushed|${grain}`, 512, (g, n) => {
+  g.fillStyle = "#f5f5f5"; g.fillRect(0, 0, n, n);
+  orientGrain(g, n, grain);
+  const r = rng(23);
+  for (let i = 0; i < 470; i++) {
+    const x = -n / 4 + r() * n * 1.5;
+    g.fillStyle = `rgba(55,59,62,${.025 + r() * .11})`;
+    g.fillRect(x, -n/4, .35 + r(), n*1.5);
   }
 });
 // 돌결: 고운 알갱이 + 옅은 물결 무늬
@@ -73,16 +95,18 @@ const stoneTex = () => canvasTex("stone", 512, (g, n) => {
   }
 });
 // 결 대리석: 마감 색 바탕에 결 색(vein_hex)으로 굵고 가는 결이 이어진다. 색을 직접 그려 재질 색은 흰색으로 둔다
-const veinTex = (f) => canvasTex(`vein|${f.id}|${f.hex}`, 1024, (g, n) => {
+const veinTex = (f) => canvasTex(`vein|${f.id}|${f.hex}|${f.vein_hex}|${f.grain}|${f.pattern}`, 1024, (g, n) => {
   g.fillStyle = f.hex || "#eeeeee"; g.fillRect(0, 0, n, n);
   const r = rng(53), vein = f.vein_hex || "#8e8984";
   const img = g.getImageData(0, 0, n, n);
   for (let i = 0; i < img.data.length; i += 4) { const d = (r() - 0.5) * 8; img.data[i] += d; img.data[i + 1] += d; img.data[i + 2] += d; }
   g.putImageData(img, 0, 0);
+  orientGrain(g, n, f.grain);
   g.strokeStyle = vein; g.lineCap = "round";
+  const stroke = f.pattern === "fine" ? .55 : f.pattern === "bold" ? 1.65 : 1;
   for (let k = 0; k < 14; k++) {
     const main = k < 4;
-    g.globalAlpha = main ? 0.55 + r() * 0.3 : 0.18 + r() * 0.22; g.lineWidth = main ? 1.6 + r() * 2.4 : 0.5 + r() * 1.1;
+    g.globalAlpha = main ? 0.55 + r() * 0.3 : 0.18 + r() * 0.22; g.lineWidth = (main ? 1.6 + r() * 2.4 : 0.5 + r() * 1.1) * stroke;
     let x = r() * n, y = r() * n * 0.3 - n * 0.1; g.beginPath(); g.moveTo(x, y);
     while (y < n * 1.1) { x += (r() - 0.45) * 46; y += 14 + r() * 30; g.lineTo(x, y); }
     g.stroke();
@@ -107,7 +131,9 @@ const plasterTex = () => canvasTex("plaster", 512, (g, n) => {
     g.fillStyle = grd; g.fillRect(x - rad, y - rad, rad * 2, rad * 2);
   }
 });
-const TEX = { wood: () => woodTex(), wood_h: () => woodTex(true), stone: () => stoneTex(), travertine: () => travTex(), plaster: () => plasterTex(), rib: () => ribTex() };
+const TEX = { wood: f => woodTex(f.grain || "v", f), wood_h: f => woodTex("h", f),
+  brushed: f => brushTex(f.grain || "h"), stone: () => stoneTex(), travertine: () => travTex(),
+  plaster: () => plasterTex(), rib: () => ribTex() };
 // 골유리: 세로 골 (밝고 어두운 줄)
 const ribTex = () => canvasTex("rib", 256, (g, n) => {
   for (let x = 0; x < n; x++) { const v = 200 + 55 * Math.sin((x / n) * Math.PI * 2 * 16); g.fillStyle = `rgb(${v},${v},${v})`; g.fillRect(x, 0, 1, n); }
@@ -116,11 +142,11 @@ const ribTex = () => canvasTex("rib", 256, (g, n) => {
 // ---------- 재질 ----------
 const mats = new Map();
 export function finishMat(f, role) {
-  const key = `${role}|${f?.id}|${f?.hex}`;
+  const key = `${role}|${f?.id}|${f?.hex}|${f?.grain}|${f?.pattern}|${f?.vein_hex}|${f?.grain_hex}|${f?.sampled}`;
   if (mats.has(key)) return mats.get(key);
   const hex = f?.hex || "#eeeeee";
   const spec = matSpec(f);
-  const map = spec.map === "vein" ? veinTex(f) : spec.map ? TEX[spec.map]() : null;
+  const map = spec.map === "vein" ? veinTex(f) : spec.map ? TEX[spec.map](f) : null;
   const base = { color: spec.map === "vein" ? "#ffffff" : hex, roughness: spec.roughness, metalness: spec.metalness, ...(map ? { map } : {}) };
   let m;
   if (spec.transparent) {
@@ -129,7 +155,10 @@ export function finishMat(f, role) {
     m = new THREE.MeshStandardMaterial({ ...base, emissive: hex, emissiveIntensity: 0.65 });
   } else if (spec.type === "physical") {
     const gloss = f?.kind === "gloss";
-    m = new THREE.MeshPhysicalMaterial({ ...base, clearcoat: spec.clearcoat, clearcoatRoughness: gloss ? 0.06 : 0.2, envMapIntensity: gloss ? 1.0 : 0.7 });
+    const brush = spec.anisotropy ? { anisotropy: spec.anisotropy,
+      anisotropyRotation: grainAngle(f.grain || "h"), ...(map ? { roughnessMap: map } : {}) } : {};
+    m = new THREE.MeshPhysicalMaterial({ ...base, ...brush, clearcoat: spec.clearcoat,
+      clearcoatRoughness: gloss ? 0.06 : 0.2, envMapIntensity: spec.anisotropy ? 1.2 : gloss ? 1.0 : 0.7 });
   } else {
     m = new THREE.MeshStandardMaterial({ ...base, envMapIntensity: spec.metalness > 0.5 ? 1 : f?.kind === "metal" ? 1 : f?.kind === "wood" ? 0.4 : 0.25 });
   }

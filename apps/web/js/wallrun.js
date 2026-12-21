@@ -12,12 +12,13 @@ import { addSku, applyHouseholdContext, dropSku, findPlan, flowHtml, invalidateF
 import { capturePanelState, restorePanelState } from "./panelstate.js";
 import { hauniPanes } from "./hdpanes.js";
 import { revealPane } from "./panetabs.js";
+import { CEIL_TIP } from "./ceiling.js";
 import { mergeApplianceSeeds } from "./applianceentry.js";
 import { CONSTRUCTION, applyPatch, applyCatalogResponse, adoptCatalogComparison, designAppsHtml, designPanelHtml, designPrefsHtml, designStyleHtml, designSummary, displayedDesignSkus, draftOf, existingAppliances, restoreDraft, setExisting, touch, selectDesignZone, designZoneAt, designRegionToken, chooseApplianceMode, addDesignSku, recommendedExisting } from "./designdraft.js";
 import { loadRecommendations, recommendationKey } from "./kitchenrecommendations.js";
-import { guidedKitchen, usesFurnitureReview, furnitureReviewStep, surveyStep, ownedSubmission, hasKeptAppliances } from "./hauniguided.js";
+import { guidedKitchen, usesFurnitureReview, furnitureReviewStep, surveyStep, ownedSubmission, hasKeptAppliances, safeHandoffStage } from "./hauniguided.js";
 import { acceptKitchenAnswer, kitchenCheckRequest, kitchenQuestions, syncKitchenCheck, wireKitchenCheck } from "./kitchencheck.js";
-import { floorZones, designWallOverlaps, needsBaseWall, candidateDesignSpec, designProfileRequest, designProfileKey, changeDesignFinish, chooseDesignProfile, designProfileForZone } from './areadesign.js';
+import { floorZones, designWallOverlaps, needsBaseWall, candidateDesignSpec, designProfileRequest, designProfileKey, changeDesignFinish, chooseDesignProfile, designProfileForZone, clearKitchenStyleSuggestion } from './areadesign.js';
 import { wireReferenceGallery } from "./referencegallery.js";
 import { paletteCardsHtml, wirePalettePicker, profileCardsHtml, profilePartsHtml } from "./palettepicker.js";
 import { siteAnswer } from "./kitchensite.js";
@@ -443,17 +444,13 @@ export function openRunEditor(mount, ctx, start = {}) {
   };
   const ceilHtml = (rep) => {
     const c = rep.kitchen.ceiling;
-    // 천장까지 마감할 장이 있을 때만 묻는다 (싱크대만 있는 벽에서는 안 띄운다)
-    // 스캔 높이로 먼저 마감한 경우(confirmed false)에도 확인 전 값이라고 보여 주고 바꿀 수 있게 한다
+    // 천장까지 마감할 장이 있을 때만 알린다 (싱크대만 있는 벽에서는 안 띄운다). 스캔 높이로 먼저 마감했으면 확인 전이라고만
+    // 천장 높이는 벽 고치기에서만 고친다 (지예 12-22). 여기는 숫자와 바꾸러 가는 단추만
     const scanOnly = c.ok && c.confirmed === false && rep.modules.some((m) => m.fill_state === "on");
-    if (!st.ceilEdit && !scanOnly && (c.ok || !rep.modules.some((m) => m.fill_state === "need_ceiling"))) return "";
-    const say = scanOnly ? "스캔한 천장 높이로 천장까지 마감했어요. 보·단차가 있으면 바꿔 주세요"
-      : c.ok ? "천장 높이를 바꿔요" : "천장까지 마감하려면 천장 높이를 넣어 주세요";
-    return `<div class="re-ceil" role="group" aria-label="천장 높이">
-      <span>${say}${c.suggest_mm ? ` <small>${c.src === "입력" ? "스캔" : esc(c.src || "스캔")} ${n0(c.suggest_mm)} mm</small>` : ""}</span>
-      ${c.suggest_mm && (!c.ok || scanOnly) ? `<button class="ghost small" id="reCeilOk">${n0(c.suggest_mm)} mm가 맞아요</button>` : ""}
-      <label class="cab-num"><span>직접 입력</span><input type="number" inputmode="numeric" min="1800" max="4000" step="10" id="reCeilIn" placeholder="${c.mm ? n0(c.mm).replace(/,/g, "") : "2400"}"><i>mm</i></label>
-      ${st.ceilEdit ? `<button class="ghost small" id="reCeilClose">닫기</button>` : ""}</div>`;
+    if (!scanOnly && (c.ok || !rep.modules.some((m) => m.fill_state === "need_ceiling"))) return "";
+    return `<div class="re-ceil" role="group" aria-label="천장 높이" title="${esc(CEIL_TIP)}">
+      <span>${c.ok ? `천장 ${n0(c.mm)} mm · 스캔 (확인 전)` : "천장 높이 모름 · 천장 마감 없음"}</span>
+      <button class="ghost small" id="reCeilGo">${c.ok ? "천장 높이 확인" : "천장 높이 넣기"}</button></div>`;
   };
   const resultHtml = (rep) => {
     const frs = (rep.fridges || []).map((f) => `<li class="v-${f.check.verdict}" data-gofr="${esc(f.id)}"><span>${esc(f.label)} 자리<small>${esc(f.check.summary)}</small></span><b>${VERDICT_KO[f.check.verdict] || f.check.verdict_ko}</b></li>`);
@@ -649,7 +646,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     const reviewingConditions = furnitureReviewStage() && furnitureReviewStep(st.flow) !== "furniture" && st.hdTab === "wish";
     const waitingForPreview = furnitureReviewStage() && (reviewingConditions || st.hdTab === "preview") && !closed && !selectionChange
       && !st.flow.previewId && !st.flow.areaPreview;
-    const ids = selecting || waitingForPreview ? st.flow.clear : null;
+    const ids = (selecting || waitingForPreview && !st.flow.kitchen_finish_only) ? st.flow.clear : null;
     const key = JSON.stringify([ids, selecting]);
     if (key === reviewOverlayKey) return;
     reviewOverlayKey = key;
@@ -678,7 +675,7 @@ export function openRunEditor(mount, ctx, start = {}) {
   };
   const flowRun = async () => {
     const fs = st.flow;
-    if (!fs || !planReady(fs) || fs.busy) return;
+    if (!fs || (fs.kitchen_finish_only && guidedKitchen(fs)) || !planReady(fs) || fs.busy) return;
     flowOff();
     const seq = fs.requestSeq = (fs.requestSeq || 0) + 1;
     fs.busy = true; fs.error = null;
@@ -712,7 +709,7 @@ export function openRunEditor(mount, ctx, start = {}) {
         first=r.candidates.find(c=>c.can_preview!==false&&c.assessment?.installation?.status!=='blocked')?.id||null;
       }
       fs.area = { auto: r.walls_auto || r.walls_allowed || [], allowed: r.walls_allowed || [], items: r.items || [] };
-      console.info("[배치안]", req, `전체 ${r.candidates.length}개 · 일부 ${r.partial.length}개 · 시도 ${r.tried}개`, r.excluded); // 개발 로그: 막힌 까닭
+      console.info("[배치안]", `전체 ${r.candidates.length}개 · 일부 ${r.partial.length}개 · 시도 ${r.tried}개`, r.excluded);
     } catch (e) {
       if (st.flow === fs && fs.requestSeq === seq) fs.error = [401, 403].includes(e.status)
         ? "집 정보를 볼 수 있는 로그인·공유 권한을 확인해 주세요" : `선택 조건을 확인해 주세요: ${e.message || e}`;
@@ -872,6 +869,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     } catch (e) { flowOff(); invalidateFlow(fs); fs.error=e.message || "최신 조건으로 배치안을 다시 만들어 주세요"; ctx.toast(fs.error,true); }
     finally { st.busy = false; st.writing=false; if (!closed) render(); }
   };
+  let pendingAreaHandoff = null;
   const chooseZone = id => {
     const fs=st.flow;if(!fs?.areaFirst||st.writing)return false;
     const zone=(fs.zones||kitchenZones()).find(z=>z.zone_id===id);if(!zone)return false;
@@ -886,6 +884,11 @@ export function openRunEditor(mount, ctx, start = {}) {
       ctx.showDesignPanel?.();
     }
     st.flow.zonePickError=null;
+    if (pendingAreaHandoff) {
+      const { patch, shared } = pendingAreaHandoff;
+      pendingAreaHandoff = null;
+      return !!resumeDesignHandoff({ zone_id: id, stage: 'area', patch }, shared);
+    }
     render();return true;
   };
   const focusAppliances = () => {
@@ -999,7 +1002,7 @@ export function openRunEditor(mount, ctx, start = {}) {
   };
   const startFurniturePreview = () => {
     const fs = st.flow;
-    if (!fs || !usesFurnitureReview(fs) || !planReady(fs) || fs.busy || st.writing) return;
+    if (!fs || fs.kitchen_finish_only || !usesFurnitureReview(fs) || !planReady(fs) || fs.busy || st.writing) return;
     const step = furnitureReviewStep(fs);
     if (step === "furniture" || step === "construction") {
       showReviewSection(step === "construction" ? "wishes" : "furniture-review");
@@ -1025,6 +1028,106 @@ export function openRunEditor(mount, ctx, start = {}) {
     mount.querySelector(`[data-panel-section="${section}"]`)?.scrollIntoView?.({block:'start'});
   };
   const showDesignFinishes = (showPanel = true) => showReviewSection("design-style", showPanel);
+  const showAreaSelection = () => {
+    if (!st.flow?.hauni || !st.flow.areaFirst || st.writing) return;
+    st.hdTab = 'space';
+    ctx.showDesign3D?.();
+    ctx.showDesignPanel?.();
+    render();
+  };
+  const resumeDesignHandoff = ({ zone_id, stage, patch = {}, select_new_area = false }, shared) => {
+    if (!st.flow?.hauni || closed || st.writing) return false;
+    if (zone_id && st.flow.zone?.zone_id !== zone_id && !chooseZone(zone_id)) return false;
+    const fs = st.flow;
+    if (!fs.zone || (select_new_area && !zone_id && stage === 'area')) {
+      pendingAreaHandoff = Object.keys(patch).length ? { patch, shared } : null;
+      showAreaSelection();
+      return 'area';
+    }
+    const fromShared = zone_id && shared?.zone_id === fs.zone.zone_id && guidedKitchen(fs) && shared.skus.every(flowH.product)
+      && !fs.no_appliances && fs.pickMode !== 'keep' && !Object.keys(fs.existing || {}).length
+      && (!fs.skus.length || JSON.stringify([...fs.skus].sort()) === JSON.stringify([...shared.skus].sort()));
+    if (fromShared && !fs.skus.length) {
+      for (const sku of shared.skus) addSku(fs, sku);
+      if (fs.skus.length) { fs.pickMode ||= 'manual'; touch(fs, 'skus'); touch(fs, 'pickMode'); }
+    }
+    applyPatch(fs, { construction: patch.construction, priority: patch.priority, finish: patch.finish }, fs.draftRev, flowH);
+    const ready = planReady(fs);
+    const registered = fs.pickMode === 'keep' ? flowH.registeredOwned() : [];
+    const kept = fs.keepExisting && (registered.length || flowH.existingList().target.some(item => fs.existing?.[item.id]));
+    if (guidedKitchen(fs) && kept && registered.length && !ready && !fs.needs_wall && !fs.no_appliances) {
+      completeAppliances();
+      return 'finish';
+    }
+    const confirmed = fs.furniture_review_started || kept || (fromShared && fs.skus.length === shared.skus.length);
+    const next = safeHandoffStage(fs, stage, ready, confirmed);
+    st.hdZone = fs.zone.zone_id;
+    if (next === 'wall') startBaseWallPick();
+    else if (next === 'appliances') { st.hdTab = 'apps'; render(); ctx.showDesignPanel?.(); }
+    else if (next === 'furniture' && guidedKitchen(fs) && !fs.furniture_review_started) completeAppliances();
+    else if (next === 'furniture') showReviewSection(guidedKitchen(fs) ? 'furniture-review' : 'interests');
+    else if (next === 'construction') showReviewSection('wishes');
+    else if (next === 'preview') startFurniturePreview();
+    else if (guidedKitchen(fs)) showDesignFinishes();
+    else showReviewSection('area-finishes');
+    return next;
+  };
+  const kitchenStyleActive = () => Boolean(st.flow && guidedKitchen(st.flow)
+    && (furnitureReviewStep(st.flow) === 'finish' || st.flow.pickMode === 'none' || st.flow.no_appliances)
+    && (st.hdTab === 'wish' || st.hdTab === 'preview'));
+  const requestKitchenStyle=async(prompt,image=null,isCurrent=()=>true)=>{
+    const fs=st.flow;
+    if(!kitchenStyleActive()||fs.busy||fs.areaBusy||st.writing){
+      return {status:'retry',message:'현재 미리보기를 마친 뒤 다시 요청해 주세요.'};
+    }
+    const zoneId=fs.zone.zone_id,region=designRegionToken(fs),rev=fs.draftRev,seq=fs.requestSeq,version=ctx.version?.();
+    const referenceImage=image||fs.aiKitchenStyle?.image;
+    const r=await ctx.api(`/api/projects/${ctx.pid}/assembly/ai-style`,{
+      method:'POST',body:JSON.stringify({zone_id:zoneId,prompt,...(referenceImage?{image:referenceImage}:{})}),
+    });
+    if(closed||st.flow!==fs||!kitchenStyleActive()||st.writing||!isCurrent()
+       ||designRegionToken(fs)!==region||fs.draftRev!==rev||fs.requestSeq!==seq||ctx.version?.()!==version){
+      return {status:'stale',message:'설계 조건이 바뀌었어요. 현재 마감에서 다시 요청해 주세요.'};
+    }
+    if(typeof r?.profile_id!=='string'||!r.profile_id||(r.status&&r.status!=='ready')||(r.zone_id&&r.zone_id!==zoneId)){
+      return {status:'retry',message:r?.message||'마감 조합을 고르지 못했어요. 다르게 설명하거나 직접 골라 주세요.'};
+    }
+    const finishOnly=r.design_intent==='finish_only';
+    if(finishOnly&&fs.previewId){
+      return {status:'needs_layout_apply',message:'지금 보고 있는 배치안에 마감만 바꾸려면 먼저 3D 미리보기에서 이 안을 적용해 주세요.'};
+    }
+    flowOff();
+    invalidateFlow(fs);
+    fs.photoDesign=null;
+    const words=Array.isArray(r.words)?r.words.filter(word=>typeof word==='string'&&word.trim()).slice(0,8):[];
+    if(words.length)changeDesignFinish(fs,words);
+    fs.design_profile_id=r.profile_id;
+    fs.design_profile_label=r.label||'하우니가 고른 마감';
+    fs.kitchen_finish_only=finishOnly;
+    const materialKeys=['base_front_id','base_top_id','island_front_id','island_top_id','photo_finish_samples'];
+    fs.kitchen_photo_finishes=finishOnly?Object.fromEntries(materialKeys
+      .filter(key=>r.reference_analysis?.[key]).map(key=>[key,r.reference_analysis[key]])):null;
+    fs.aiKitchenStyle={
+      ...(prompt?{prompt}:{}),
+      ...(referenceImage?{image:referenceImage}:{}),
+      ...(r.reference_analysis?{reference_analysis:r.reference_analysis}:{}),
+    };
+    touch(fs,'finish');
+    touch(fs,'design_profile_id');
+    if(finishOnly){
+      const label=fs.design_profile_label;
+      const result=await previewArea('finishes');
+      if(!result)return {status:'stale',message:'설계 조건이 바뀌었어요. 현재 마감에서 다시 요청해 주세요.'};
+      if(result.ok)ctx.showDesign3D?.();
+      return {status:'ready',label,design_intent:'finish_only',preview:result.ok,message:result.message};
+    }
+    if(referenceImage&&usesFurnitureReview(fs)&&planReady(fs)){
+      startFurniturePreview();
+      return {status:'ready',label:fs.design_profile_label,preview:true};
+    }
+    showDesignFinishes();
+    return {status:'ready',label:fs.design_profile_label};
+  };
   const chooseReviewConstruction = (key, showPanel = true) => {
     const fs = st.flow;
     const step = fs && furnitureReviewStep(fs);
@@ -1079,11 +1182,13 @@ export function openRunEditor(mount, ctx, start = {}) {
   };
   const areaRequest=(fs, photo, changesToken)=>{
     const action=fs.areaAction||'finishes', styling=(guidedKitchen(fs)||photo)&&action==='finishes';
+    const profileId=styling&&!photo&&fs.designProfilesScopeStatus!=='check'?fs.design_profile_id:null;
     if (action === 'cabinet_finishes') return {zone_id:fs.zone?.zone_id, action, photo_materials:photo?.materialPreferences,
       ...(fs.preserve_finishes?.length ? {preserve_finishes:fs.preserve_finishes} : {})};
     return {zone_id:fs.zone?.zone_id,action,
       ...(!styling&&fs.reference_id?{reference_id:fs.reference_id}:{}),
-      ...(styling&&!photo&&fs.design_profile_id?{design_profile_id:fs.design_profile_id}:{}),
+      ...(profileId?{design_profile_id:profileId}:{}),
+      ...(profileId&&fs.kitchen_finish_only?fs.kitchen_photo_finishes:{}),
       ...(styling&&fs.preserve_finishes?.length?{preserve_finishes:fs.preserve_finishes}:{}),
       ...(photo?{photo_materials:photo.materialPreferences,photo_floor_kind:photo.detailPreferences?.floor_kind}:{}),
       ...(changesToken ? { photo_changes_token: changesToken } : {}),
@@ -1095,13 +1200,22 @@ export function openRunEditor(mount, ctx, start = {}) {
     if (!photo) fs.photoDesign = null;
     fs.areaAction=action;fs.areaError=null;fs.areaBusy=true;
     if(guidedKitchen(fs))st.hdTab='preview';
-    const token=designRegionToken(fs),seq=++fs.requestSeq,req=areaRequest(fs,photo,changesToken);render();
+    const token=designRegionToken(fs),seq=++fs.requestSeq,version=ctx.version?.(),req=areaRequest(fs,photo,changesToken);render();
+    const current=()=>st.flow===fs&&!closed&&fs.requestSeq===seq&&designRegionToken(fs)===token&&ctx.version?.()===version;
     try{
       const r=await ctx.api(`/api/projects/${ctx.pid}/design/area/preview`,{method:'POST',body:JSON.stringify(req)});
-      if(st.flow!==fs||closed||fs.requestSeq!==seq||designRegionToken(fs)!==token)return;
-      if(!r.ok){fs.areaError=(r.issues||[]).map(x=>x.label).join(' · ')||'이 영역에 배치할 수 없어요';return;}
+      if(!current())return;
+      if(!r.ok){
+        fs.areaError=(r.issues||[]).map(x=>x.label).join(' · ')||(action==='finishes'?'이 영역에 마감을 적용할 수 없어요':'이 영역에 배치할 수 없어요');
+        return {ok:false,message:fs.areaError};
+      }
       fs.areaPreview=r;fs.areaRequest=req;showPreview(r.scene_state);
-    }catch(e){if(st.flow===fs&&fs.requestSeq===seq)fs.areaError=e.message||'미리보기를 확인해 주세요';}
+      return {ok:true};
+    }catch(e){
+      if(!current())return;
+      fs.areaError=e.message||'미리보기를 확인해 주세요';
+      return {ok:false,message:fs.areaError};
+    }
     finally{if(st.flow===fs&&fs.requestSeq===seq){fs.areaBusy=false;render();}}
   };
   const previewPhoto = response => {
@@ -1140,15 +1254,27 @@ export function openRunEditor(mount, ctx, start = {}) {
     }
     return photo.preview;
   };
-  const previewStyle=()=>{
+  const previewStyle=async(recheck=true)=>{
     const fs=st.flow;
     if(!fs||fs.areaBusy||fs.busy||st.writing)return;
+    if(fs.kitchen_finish_only)return previewArea('finishes');
+    if(fs.furniture_review_step==='finish'&&usesFurnitureReview(fs)){
+      startFurniturePreview();
+      return;
+    }
     if(fs.design_profile_id&&fs.designProfilesScopeStatus==='check'){
       const options=(fs.plans?.candidates||[]).filter(c=>c.can_preview!==false&&c.assessment?.installation?.status!=='blocked');
       const candidate=options.find(c=>c.id===fs.finishPlanId)||options[0];
+      if(!candidate&&recheck){
+        // 프로필을 받은 뒤에 장을 놓았을 수 있다: 장이 있는지 서버에 다시 묻고 판단한다
+        fs.designProfilesKey=null;await loadDesignProfiles();
+        if(st.flow!==fs||closed)return;
+        if(fs.designProfilesScopeStatus!=='check')return previewStyle(false);
+      }
       if(!candidate){
         fs.designProfileNote='장 마감까지 함께 보려면 먼저 배치안을 만들거나 영역에 장을 놓아 주세요.';
-        render();
+        if(Object.keys(fs.selected_finishes||{}).length)void previewArea('finishes'); // 고른 벽지·바닥은 장이 없어도 보여 준다
+        else render();
         return;
       }
       st.hdTab='preview';render();
@@ -1482,6 +1608,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     on('[data-hd-profile-clear]','click',()=>{
       if(st.writing)return;
       flowOff();fs.requestSeq++;fs.areaBusy=false;fs.busy=false;fs.design_profile_id=null;fs.design_profile_label=null;fs.designProfileNote=null;fs.areaError=null;
+      clearKitchenStyleSuggestion(fs);
       touch(fs,'design_profile_id');touch(fs,'finish');render();
     });
     on('[data-hd-profile-undo]','click',()=>travelDesignProfile(false));
@@ -1759,7 +1886,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     // 머리 한 줄은 판 이름 + 닫기·접기만. 이 벽에서 하는 일(배치안·다른 벽·천장·저장)은 그 아래 한 줄 (docs/ui-rules.md 3)
     mount.innerHTML = `<div class="re-head"><div><h2>${st.flow?.hauni ? "하우니와 설계하기" : st.flow ? (st.flow?.areaFirst ? "공간 설계" : "배치안 만들기") : st.wall_id ? `벽면 맞춤가구 · 벽 ${wn}` : "벽면 맞춤가구"}${st.dirty ? ` <small class="re-dirty">저장 안 됨</small>` : ""}</h2></div>
         <div class="re-headbtn"><button class="ghost re-fold" id="reFold" aria-expanded="true" aria-label="패널 접기" title="패널 접기 (3D를 넓게)">${FOLD_IC(true)}</button><button class="ghost small" id="reCancel" aria-label="${panelName()} 닫기" title="닫기">닫기</button></div></div>
-        ${st.wall_id && !st.flow ? `<div class="re-wallbar">${`<button class="ghost small" id="rePlans">배치안</button><button class="ghost small" id="reWall">다른 벽</button>`}${rep ? `<button class="ghost small" id="reCeilEdit">${rep.kitchen.ceiling.ok ? `천장 ${n0(rep.kitchen.ceiling.mm)} mm` : "천장 높이"}</button>` : ""}<button class="${st.pending ? "ghost" : "primary"} small" id="reOk" ${!st.dirty || st.pending || st.busy || saveErrors().length ? "disabled" : ""}>변경 저장</button></div>` : ""}
+        ${st.wall_id && !st.flow ? `<div class="re-wallbar">${`<button class="ghost small" id="rePlans">배치안</button><button class="ghost small" id="reWall">다른 벽</button>`}${rep ? `<button class="ghost small" id="reCeilEdit" title="${esc(CEIL_TIP)}">${rep.kitchen.ceiling.ok ? `천장 ${n0(rep.kitchen.ceiling.mm)} mm` : "천장 높이"}</button>` : ""}<button class="${st.pending ? "ghost" : "primary"} small" id="reOk" ${!st.dirty || st.pending || st.busy || saveErrors().length ? "disabled" : ""}>변경 저장</button></div>` : ""}
       ${leaveHtml()}
       ${!st.flow && st.wall_id ? setHtml() : ""}
       ${!st.flow ? selectedSummary() : ""}
@@ -1861,10 +1988,10 @@ export function openRunEditor(mount, ctx, start = {}) {
       st.wall_id = null; st.run_id = null; st.rows = { base: [], wall: [] }; st.sel = null; st.rep = null; st.adding = false;
       ctx.restore(); render();
     });
-    $("#reCeilEdit")?.addEventListener("click", () => { st.ceilEdit = true; render(); });
-    $("#reCeilClose")?.addEventListener("click", () => { st.ceilEdit = false; render(); });
-    $("#reCeilOk")?.addEventListener("click", () => change(() => { st.kitchen.ceiling_mm = st.rep.kitchen.ceiling.suggest_mm; }));
-    $("#reCeilIn")?.addEventListener("change", (e) => { const v = num(e.target); if (v == null || v < 1800 || v > 4000) { ctx.toast("천장 높이는 1,800~4,000 mm로 넣어 주세요", true); return; } change(() => { st.kitchen.ceiling_mm = v; st.ceilEdit = false; }); });
+    // 천장 높이는 벽 고치기 > 천장에서. 바꾼 장이 있으면 먼저 저장하게 한다 (편집기를 닫으면 사라지니까)
+    const goCeil = () => { if (st.dirty) { ctx.toast("바꾼 장을 먼저 저장한 뒤 천장 높이를 바꿔 주세요", true); return; } ctx.editCeiling?.(); };
+    $("#reCeilEdit")?.addEventListener("click", goCeil);
+    $("#reCeilGo")?.addEventListener("click", goCeil);
     $("#reKeepSink")?.addEventListener("change", (e) => change(() => { st.kitchen.keep_sink = e.target.checked; }));
     mount.querySelectorAll("[data-need]").forEach((b) => b.addEventListener("click", () => startAdd(b.dataset.need)));
     const toggleAdd = () => { st.adding = !st.adding; if (st.adding) st.sel = st.pending ? st.sel : null; render(); };
@@ -2217,6 +2344,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     if (onlyProposal() || !(st.dirty || st.pending)) return close();
     if (st.pending && !st.dirty) { dropPending(false); return close(); }
     st.folded = false; st.leaving = true; render();
+    mount.scrollTop = 0; mount.querySelector("#reLeaveSave")?.focus(); // 판을 내려 둔 채 X를 눌러도 물음이 보이게 (머리 바로 아래)
   };
 
   const wid0 = start.wall_id || start.run?.wall_id;
@@ -2253,6 +2381,9 @@ export function openRunEditor(mount, ctx, start = {}) {
       if (step === "construction" || step === "finish") summary.asked = step;
       return summary;
     },
+    designTextExisting: () => flowH.existingList().target
+      .filter(({ id }) => ['keep', 'move'].includes(st.flow?.existing?.[id]?.mode))
+      .slice(0, 50).map(({ id }) => ({ id, mode: st.flow.existing[id].mode })),
     draftRev: () => st.flow?.draftRev || 0,
     regionToken:()=>st.flow?designRegionToken(st.flow):null,
     photoContext:()=>st.flow?JSON.stringify([designRegionToken(st.flow),st.flow.draftRev,st.flow.previewId,draftOf(st.flow)]):null,
@@ -2267,13 +2398,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     applyCabinetPhoto: () => { if (cabinetPhotoState()) return applyArea(); },
     cancelCabinetPhoto: () => { if (cabinetPhotoState() && !st.writing) close(); },
     pickingDesignZone,
-    showAreaSelection: () => {
-      if(!st.flow?.hauni||!st.flow.areaFirst||st.writing)return;
-      st.hdTab='space';
-      ctx.showDesign3D?.();
-      ctx.showDesignPanel?.();
-      render();
-    },
+    showAreaSelection, resumeDesignHandoff,
     zonesReady: () => zoneJob,
     startBaseWallPick,
     openAppliances,
@@ -2289,6 +2414,8 @@ export function openRunEditor(mount, ctx, start = {}) {
       render();return true;
     },
     showDesignFinishes,
+    kitchenStyleActive,
+    requestKitchenStyle,
     prepareAppliances,
     designPlanState: () => st.flow?.plans ? (st.flow.plans.candidates?.length ? 'ready' : 'review') : null,
     showDesignPlan: () => {st.hdTab='preview';render();ctx.showDesignPanel?.();},

@@ -13,7 +13,7 @@ import math
 from recommender.assembly import (BASE_H, COUNTER_ROLES, ROLE_OF_KIND, SCHEMA_VERSION, doors_for, finishes, migrate, new_assembly, rule,
                                   wall_run)
 from recommender.autofill import fill_wall
-from recommender.cabinet import KINDS, counter_height
+from recommender.cabinet import KINDS, counter_height, interior
 from .decor import PREFIX
 from .service_runs import NEAR_WALL_MM, app_keep_home
 from recommender.runs import TIERS, WALL_GAP_MM, frame, from_s, layout, to_s
@@ -37,18 +37,31 @@ class AssemblyMixin:
         p["scene_state"]["kitchen_assembly"] = a
         return a
 
+    def _has_kitchen_motion_evidence(self, sku: str) -> bool:
+        """새 추천에 필요한 가전 개폐 자료가 있거나 개폐 검사가 필요 없는 제품이다."""
+        from recommender.appliance_motion import models, motion_applicable
+
+        return sku in models() or not motion_applicable(self.catalog.get(sku))
+
     def _asm_default_apps(self) -> dict:
-        """고른 가전이 없을 때: 카탈로그 후보 맨 앞 모델(공식 기준 있는 모델 먼저). 추천 제품으로 표시하고 바꿀 수 있다."""
+        """고른 가전이 없을 때는 개폐 검증이 가능한 모델 중 카탈로그의 우선순위를 따른다."""
         out = {}
         for key, (slot, _pre) in APP_SLOTS.items():
-            c = self._candidates(slot)
-            out[key] = {"sku": c[0]["sku"], "recommended": True} if c else None
+            verified = next((c["sku"] for c in self._candidates(slot) if self._has_kitchen_motion_evidence(c["sku"])), None)
+            out[key] = {"sku": verified, "recommended": True} if verified else None
         return {"fridges": [out["fridge"]] if out["fridge"] else [], "dishwasher": out["dishwasher"], "cooktop": out["cooktop"]}
 
     def _asm_item(self, key: str, preset: str, sku: str | None, recommended: bool, parts: dict | None = None) -> dict:
         """가전 장 하나의 외경: 모델 공식 기준(_run_cfg → suggest). 측면 마감판을 붙이면 안쪽은 그대로 두고 외경이 커진다."""
         spec = {"preset": preset, **({"app": {"sku": sku}} if sku else {}), **({"parts": parts} if parts else {})}
         cfg = self._run_cfg(spec, None, sku)
+        bay_rule = self._bay_rule({"cab": cfg}, sku) if cfg["kind"] == "fridge" else None
+        if bay_rule:
+            bands = bay_rule["inner"]["w"]["bands"]
+            confirmed = next((b.get("from") for b in bands if b["verdict"] == "fit"), None)
+            # 도어부 기준 권장치만으로는 본체의 측면 방열판까지 여유가 확보되지 않을 수 있다.
+            if confirmed is not None and (short := confirmed - interior(cfg)["w"]) > 0:
+                cfg["outer_mm"]["w"] += short
         # 식기세척기: 연속 상판 아래(하부장 높이 − 상판)가 그 모델 공식 높이 범위(다리 조절 포함) 안이면 하부장과 같은 높이로.
         # 예전엔 권장 820 + 상판으로 850 장을 만들어 상판 아래 60 mm가 비었다. 범위 밖이면 늘리지 않는다
         h = counter_height(cfg, self.cab_rules.get(sku), BASE_H) if sku else None
@@ -57,6 +70,10 @@ class AssemblyMixin:
         o = cfg["outer_mm"]
         item = {"key": key, "preset": preset, "kind": cfg["kind"], "w": o["w"], "h": o["h"], "d": o["d"], "sku": sku,
                 "recommended": recommended}
+        if bay_rule:
+            from recommender.bay import fridge_wall_filler
+
+            item["wall_filler_mm"] = fridge_wall_filler(bay_rule, cfg)
         if sku and cfg["kind"] == "cooktop_base":
             cm = self.catalog.get(sku).cutout_mm
             if cm.w and cm.d:
@@ -74,9 +91,9 @@ class AssemblyMixin:
         wall = self._wall_info(room, wall_id, p)
         fr = frame(wall)
         lay = layout(wall, {"start_mm": {"base": 0, "wall": 0}, "rows": {}}, {})
-        obstacles = [{"s0": x["s0"], "s1": x["s1"], "y0": x["y0"], "y1": x["y1"]}
-                     for x in self._wall_things(p, fr, lay, skip) if x.get("in_cab") not in skip
-                     and x["id"] not in (spec.get("reuse_ids") or ())]  # 새 장으로 옮길 가전은 제 자리를 막지 않는다
+        things = [x for x in self._wall_things(p, fr, lay, skip) if x.get("in_cab") not in skip
+                  and x["id"] not in (spec.get("reuse_ids") or ())]
+        obstacles = self._asm_obstacles(p, fr, things)
         obstacles += self._scan_things(room, p, fr, lay["length_mm"])
         ceil = wall.get("ceiling") or {}
         talls = [self._asm_item(f"fridge{i + 1}", "bay_fridge", f.get("sku"), bool(f.get("recommended")), ends.get(f"fridge{i + 1}"))
@@ -108,10 +125,31 @@ class AssemblyMixin:
                "ceiling": {"mm": ceil.get("mm"), "ok": bool(ceil.get("ok")), "confirmed": ceil.get("confirmed", True)}, "tall": talls, "base": base, "tall_side": tall_side}
         if spec.get("composition") is not None:
             ctx["composition"] = copy.deepcopy(spec["composition"])
-        for key in ("essential_only", "extra_storage_mm", "optional_uppers"):
+        for key in ("essential_only", "extra_storage_mm", "optional_uppers", "base_order"):
             if key in spec:
                 ctx[key] = spec[key]
         return ctx, wall
+
+    def _asm_obstacles(self, p, fr, things):
+        """기존 코너 냉장고 앞을 가로지르는 새 장은 문이 열린 뒤에도 사용할 자리를 남긴다."""
+        from recommender.appliance_motion import models
+
+        placed = {x["placement_id"]: x for x in p["scene_state"]["placements"]}
+        obstacles = []
+        for thing in things:
+            span = {k: thing[k] for k in ("s0", "s1", "y0", "y1")}
+            if thing.get("in_cab") and thing["kind"] == "fridge":
+                appliance = placed[thing["id"]]
+                yaw = appliance["yaw_rad"]
+                if abs(math.cos(yaw - fr["yaw"])) < .35 and (row := models().get(thing["sku"])) and row["parts"]:
+                    front = max(part["bounds"][3] for part in row["parts"]) + self.fit_cfg.passage_mm
+                    front += ((appliance.get("env_m") or {}).get("front") or 0) * 500
+                    center = appliance["center_xz"]
+                    s, _ = to_s(fr, [center[0] + math.cos(yaw) * front / 1000,
+                                     center[1] + math.sin(yaw) * front / 1000])
+                    span.update(s0=min(span["s0"], s), s1=max(span["s1"], s))
+            obstacles.append(span)
+        return obstacles
 
     def _scan_things(self, room, p: dict, fr: dict, L: float) -> list[dict]:
         """이 벽에 붙은 스캔 가구(숨기지 않은 것)도 빈 자리에서 뺀다. 예전엔 무시하고 채운 뒤 겹침 판정에서 막혀서,

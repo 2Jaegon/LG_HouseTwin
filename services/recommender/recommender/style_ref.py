@@ -59,6 +59,27 @@ class PhotoPin(PhotoPoint):
         return _hex(v)
 
 
+CabinetPhotoSurface = Literal["upper", "upper_side", "lower", "lower_side", "counter",
+                              "tall", "tall_side", "island", "island_counter", "island_side"]
+
+
+class CabinetPhotoPoint(PhotoPoint):
+    surface: CabinetPhotoSurface
+    grain: Literal["h", "v", "diag"] | None = None
+    pattern: Literal["fine", "medium", "bold"] | None = None
+
+
+class CabinetPhotoSample(CabinetPhotoPoint):
+    hex: str
+    detail_hex: str | None = None
+    albedo_hex: str | None = None
+
+    @field_validator("hex", "detail_hex", "albedo_hex")
+    @classmethod
+    def _color(cls, value):
+        return _hex(value)
+
+
 class LayoutPref(_M):
     primary: Literal["straight", "l", "u", "galley", "island", "peninsula", "unknown"] = "unknown"
     alternatives: list[Layout] = Field(default_factory=list, max_length=5)  # 사진만으로 하나로 정할 수 없을 때 함께 두는 가설

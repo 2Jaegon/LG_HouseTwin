@@ -287,3 +287,7 @@ def rule_based_style(prompt: str) -> StyleIntent:
                     wall_texture=wall, floor_texture=floor or "wood")
     s.engine = "rules"
     return s
+
+
+from .hauni_scope import SCOPE_RULE  # noqa: E402  하우니 범위 밖 말은 따르지 않는다 (지예 12-22)
+SYSTEM = SYSTEM + "\n" + SCOPE_RULE

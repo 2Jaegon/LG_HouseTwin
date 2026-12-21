@@ -6,7 +6,7 @@ import math
 from .kitchen_area import foot, room_outlines, near_or_in
 
 
-def island_program(function, items, seating=0, *, target_size_mm=None,shape=None,variant=None):
+def island_program(function, items, seating=0, *, target_size_mm=None,shape=None,variant=None,role_order=None):
     """가전장 폭은 공식 치수 그대로, 작업·내려놓기 모듈만 더한다 (mm)."""
     def storage(role,width):
         return {"role":role,"w":width,"d":600,"preset":"base_drawer3","h":910}
@@ -19,6 +19,9 @@ def island_program(function, items, seating=0, *, target_size_mm=None,shape=None
     if function in ("cooktop","mixed") and items.get("cooktop"):
         modules.append({"role":"cooktop","preset":"bay_cooktop",**items["cooktop"]})
     modules.append(storage("landing",300))
+    if function == "mixed" and role_order == "cooktop_then_sink":
+        # Keep the wash pair adjacent when the photo calls for the opposite order.
+        modules.reverse()
     explicit=shape is not None or target_size_mm is not None
     if shape=="dining_recess" and not seating:
         seating=2  # 형태를 직접 고른 경우의 표시용 기본값. 실측/사진에서 읽은 수가 아니다.

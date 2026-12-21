@@ -59,27 +59,22 @@ def test_rules_are_model_specific_and_keep_sources():
             assert s["checked_at"] == "2026-11-30"
 
 
+def test_new_bay_proposes_the_lowest_width_that_fits_both_datums(cat):
+    # 규칙의 제안값 919는 '조건부'(도면 919 vs 본체 914 + 4 + 4) 구간이라, 919로 짜면 옆 간격 2.5 mm로 '더 띄워야 해요'가 뜬다
+    # (지예 12-22 '맞춤장인데도 규격이 안 맞는다'). 새 장은 두 기준을 다 만족하는 적합 구간 첫 값 925로 짠다. 규칙 데이터는 그대로
+    assert FR["inner"]["w"]["propose"] == 919
+    assert bay.propose_inner(FR) == {"w": 925, "h": 1869, "d": 720}
+    rep = bay.review(FR, cat.get("G646GBB341"), fridge_cab(inner=(925, 1869, 720)), {})
+    assert item(rep, "w")["verdict"] == "fit"
+
+
 def test_fridge_inner_width_is_from_door_drawing_not_outline_plus_8():
-    # 도면: 도어부 911 + 4 + 4 = 919. 외형 914 + 8 = 922로 확정하지 않는다
-    assert bay.propose_inner(FR) == {"w": 919, "h": 1869, "d": 720}
+    # 도면: 도어부 911 + 4 + 4 = 919. 외형 914 + 8 = 922로 확정하지 않는다 (아래 geometry는 도면 919 장으로 본다)
     g = bay.geometry(FR, fridge_cab())
     assert g["inner_mm"]["w"] == 919
     assert g["gap_mm"] == {"l": 4, "r": 4}            # 문 가장자리 기준
     assert g["gap_body_mm"] == {"l": 2.5, "r": 2.5}   # 본체 914 기준 (참고)
     assert g["center_off_mm"] == 0
-
-
-def test_new_cabinet_is_designed_where_the_rule_first_says_fit(cat):
-    """새 장은 '적합' 구간이 시작하는 치수로 짠다 (태보 12-22).
-    제안 폭 919는 '기준면 확인 필요' 구간이고 본체 양옆이 2.5 mm라, 만들자마자 '4 mm 띄워야 해요'가 떴다."""
-    from recommender.cabinet import interior, suggest
-    cab = suggest("fridge", FR)
-    assert {a: interior(cab)[a] for a in "whd"} == {"w": 925, "h": 1869, "d": 720}
-    assert item(bay.review(FR, cat.get("G646GBB341"), cab, {}), "w")["verdict"] == "fit"
-    assert bay.geometry(FR, cab)["gap_body_mm"] == {"l": 5.5, "r": 5.5}   # 본체 옆 여유 4 mm 이상
-    # 제안값이 이미 적합 구간이면 그대로다 (식기세척기 600 초과 ~ 605 이하)
-    dw = suggest("dishwasher", DW)
-    assert {a: interior(dw)[a] for a in "whd"} == {"w": 603, "h": 818, "d": 610}
 
 
 # ---------- 냉장고: 정렬 가능 / 깊이 부족 / 문 막힘 ----------

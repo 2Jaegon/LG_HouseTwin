@@ -171,9 +171,11 @@ export function planView(svg, room, opts = {}) {
       ${T(x, y, sw(8), { power: "콘", water: "급", drain: "배" }[p.kind] || "", `text-anchor="middle" dominant-baseline="central"`)}</g>`;
   }
   let corner = ""; // 나침반·축척: 화면 모서리에 똑바로
-  if (opts.northDeg != null) {  // 나침반: 평면도 오른쪽 위 (북쪽은 집 좌표 각도라 화면을 돌린 만큼 같이 돈다)
-    const r = sw(18), cx = view[2] - sw(26), cy = view[1] + sw(26);
-    corner += `<g class="compass" transform="rotate(${opts.northDeg + deg} ${cx} ${cy})"><circle cx="${cx}" cy="${cy}" r="${r}" style="stroke-width:${sw(1)}px"/>
+  if (opts.northDeg != null) {  // 나침반: 평면도 왼쪽 위 (북쪽은 집 좌표 각도라 화면을 돌린 만큼 같이 돈다). 끌어 돌리면 북쪽을 맞춘다
+    // 오른쪽 위는 미니맵의 '크게' 단추가 가린다
+    const r = sw(18), cx = view[0] + sw(26), cy = view[1] + sw(30);
+    // 방위를 아직 모르면(도면 방위표도, 직접 맞춘 적도 없으면) 테두리를 점선으로
+    corner += `<g class="compass${opts.northKnown === false ? " unknown" : ""}" data-cx="${cx}" data-cy="${cy}" data-view="${deg}" transform="rotate(${opts.northDeg + deg} ${cx} ${cy})"><circle cx="${cx}" cy="${cy}" r="${r}" style="stroke-width:${sw(1)}px${opts.northKnown === false ? `;stroke-dasharray:${sw(3)} ${sw(2)}` : ""}"/>
       <path d="M ${cx} ${cy - r * 0.85} L ${cx + r * 0.32} ${cy + r * 0.2} L ${cx} ${cy} L ${cx - r * 0.32} ${cy + r * 0.2} Z"/>
       ${svgText(cx, cy - r - sw(4), sw(11), "N", `text-anchor="middle"`, "font-weight:700")}</g>`;
   }

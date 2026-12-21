@@ -91,10 +91,14 @@ class RunMixin:
             if k.get(key) is not None:
                 kk[key] = k[key]
         if "ceiling_mm" in k:
+            # 집 천장 높이(ceiling.base, 벽 고치기 > 천장)와 한 값으로 둔다: 조명·커튼과 맞춤장이 다른 천장을 쓰지 않게
+            ceil = p["scene_state"].setdefault("ceiling", {})
             if k["ceiling_mm"] is None:
                 kk.pop("ceiling_mm", None)
+                ceil.pop("base", None)
             else:
                 kk["ceiling_mm"] = round(k["ceiling_mm"])
+                ceil["base"] = {"mm": kk["ceiling_mm"], "ok": True, "confirmed": True, "src": "reported"}
 
     def _wall_span(self, room, wall_id: str, p: dict | None = None) -> dict:
         """New runs use the whole face. Saved runs retain their original member set/origin."""
@@ -211,7 +215,7 @@ class RunMixin:
         return cfg
 
     # ---- 세트 적용 ----
-    def _run_apply(self, room, p: dict, spec: dict, commit: bool) -> dict:
+    def _run_apply(self, room, p: dict, spec: dict, commit: bool, *, temporary_app_ids: bool = False) -> dict:
         runs = self._runs(p)
         rid = spec.get("run_id")
         old_run = next((r for r in runs if r["run_id"] == rid), None) if rid else None
@@ -299,7 +303,7 @@ class RunMixin:
             notes += self._run_anchor(room, run, cfgs, wall, apps, by_id.get(anchor))
         self._run_place(room, p, run, cfgs, wall)
         for mid, app in apps.items():
-            self._run_link(p, mid, app)
+            self._run_link(p, mid, app, temporary_id=temporary_app_ids and not commit)
         self._auto_judge(room, p, fr, run, cfgs, cands)
         self._rejudge_all(room, p)
         notes += self._run_moved(p, apps, before)
@@ -364,27 +368,28 @@ class RunMixin:
 
     def _wall_things(self, p: dict, fr: dict, lay: dict, skip: set) -> list[dict]:
         """이 벽 앞에 놓인 것(세트 밖): 냉장고·다른 장·가구. 정면도에 그대로 보여 주고 빈 자리에서 뺀다."""
+        from recommender.collide import span
+        from .kitchen_area import foot
+
         out = []
         # '현재 위치 유지'로 찍은 보유 가전도 그 자리를 차지한다 (배치안이 옮기거나 덮지 않게)
         for y in p["scene_state"]["placements"] + self._owned_obstacles(p):
             if y["placement_id"] in skip or not y.get("size_m") or y.get("sku") in ("decor:window", "decor:door", "decor:rug"):
                 continue
-            sc, off = to_s(fr, y["center_xz"])
-            turn = abs(((y["yaw_rad"] - fr["yaw"] + math.pi) % (2 * math.pi)) - math.pi)
-            w, h, d = (v * 1000 for v in y["size_m"])
-            if turn > math.pi / 4 and turn < 3 * math.pi / 4:
-                w, d = d, w
-            if off - d / 2 > NEAR_WALL_MM or off < 0 or sc + w / 2 < 0 or sc - w / 2 > lay["length_mm"]:
+            _, off = to_s(fr, y["center_xz"])
+            along, depth = zip(*(to_s(fr, point) for point in foot(y)))
+            start, end = min(along), max(along)
+            if min(depth) > NEAR_WALL_MM or off < 0 or end < 0 or start > lay["length_mm"]:
                 continue
+            low, high = span(y, outer=True)
+            bounds = {"s0": round(start, 1), "s1": round(end, 1),
+                      "y0": round(low * 1000), "y1": round(high * 1000), "front_mm": round(max(depth), 1)}
             if y.get("owned"):
                 out.append({"id": y["placement_id"], "sku": y["sku"], "label": f"기존 {CAT_KO.get(y['sku'][6:], '가전')} (그대로 둠)",
-                            "s0": round(sc - w / 2, 1), "s1": round(sc + w / 2, 1), "y0": 0, "y1": round(h),
-                            "front_mm": round(off + d / 2, 1), "kind": "thing", "in_cab": None})
+                            **bounds, "kind": "thing", "in_cab": None})
                 continue
             cat = None if str(y["sku"]).startswith(PREFIX) else self._cat(y["sku"])
-            y0 = round((y.get("base_m") or 0) * 1000)
-            out.append({"id": y["placement_id"], "sku": y["sku"], "label": self._thing_label(y), "s0": round(sc - w / 2, 1), "s1": round(sc + w / 2, 1),
-                        "y0": y0, "y1": round(y0 + h), "front_mm": round(off + d / 2, 1),
+            out.append({"id": y["placement_id"], "sku": y["sku"], "label": self._thing_label(y), **bounds,
                         "kind": "fridge" if cat in FRIDGE_CATS else "cab" if y.get("cab") else "app" if cat else "thing",
                         "in_cab": y.get("in_cab")})
         return out
@@ -561,7 +566,25 @@ class RunMixin:
                 if not 0 <= j < len(ids):
                     continue
                 o = cfgs[ids[j]]
-                if band(o) != want_band or KINDS[o["kind"]].get("host") or o["outer_mm"]["d"] == c["outer_mm"]["d"]:
+                if band(o) != want_band or o["outer_mm"]["d"] == c["outer_mm"]["d"]:
+                    continue
+                if KINDS[o["kind"]].get("host"):
+                    # 가전 칸끼리(냉장고장 + 김치냉장고장): 얕은 칸을 깊은 칸에 맞춘다. 가전 칸은 몸체보다 얕게 줄일 수 없다 (지예 12-22)
+                    if want_band != "tall":
+                        continue
+                    k = i if o["outer_mm"]["d"] > c["outer_mm"]["d"] else j
+                    x, d = cfgs[ids[k]], max(o["outer_mm"]["d"], c["outer_mm"]["d"])
+                    if x.get("mode") == "existing":
+                        notes.append(f"{self._cab_label(x)}은 실측한 기존 장이라 깊이를 그대로 뒀어요")
+                        continue
+                    old_d = x["outer_mm"]["d"]
+                    try:
+                        cfgs[ids[k]] = self._cab_cfg({**copy.deepcopy(x), "outer_mm": {**x["outer_mm"], "d": d}})
+                    except Exception:
+                        notes.append(f"{self._cab_label(x)} 깊이를 {d:,} mm로 바꿀 수 없어 그대로 뒀어요")
+                        continue
+                    c = cfgs[mid]
+                    notes.append(f"{self._cab_label(x)} 깊이를 {old_d:,} → {d:,} mm로 바꿔 옆 가전 칸과 앞면을 맞췄어요")
                     continue
                 label = self._cab_label(o)
                 if o.get("mode") == "existing":
@@ -619,7 +642,7 @@ class RunMixin:
                 x.pop("hung", None)
         return lay
 
-    def _run_link(self, p: dict, cab_id: str, app: dict | None) -> None:
+    def _run_link(self, p: dict, cab_id: str, app: dict | None, *, temporary_id: bool = False) -> None:
         """장에 가전: {id} = 이미 놓은 가전을 연결, {sku} = 그 모델을 새로 넣기, None = 빼기."""
         pls = p["scene_state"]["placements"]
         cab = next(x for x in pls if x["placement_id"] == cab_id)
@@ -645,7 +668,11 @@ class RunMixin:
             opt = self._color_option(prod, None)
             size = [d.w / 1000, d.h / 1000, d.d / 1000]
             c, yaw = self._cab_slot(cab, size, app["sku"])
-            pls.append({"placement_id": self.db.next_id("pl") if not cab_id.startswith("new") else f"{cab_id}_app", "sku": app["sku"],
+            if temporary_id:
+                app_id = _fresh(f"new_{cab_id}_app", {x["placement_id"] for x in pls})
+            else:
+                app_id = f"{cab_id}_app" if cab_id.startswith("new") else self.db.next_id("pl")
+            pls.append({"placement_id": app_id, "sku": app["sku"],
                         "zone_id": None, "center_xz": c, "yaw_rad": yaw, "size_m": size, "wall_id": None,
                         "color": opt.color if opt else None, "hex": opt.hex_approx if opt else None, "verdict": "unknown",
                         "reasons": [], "base_m": 0.0, "on": None, "tabletop": False, "in_cab": cab_id, "cab_made": True})

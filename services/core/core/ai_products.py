@@ -318,7 +318,14 @@ def _range(lo, hi, fmt) -> Optional[str]:
 
 
 def condition_labels(c: dict) -> list[str]:
-    out = [_range(c.get("capacity_min"), c.get("capacity_max"), lambda v: f"{v:g}L"), c.get("color"),
+    lo, hi = c.get("capacity_min"), c.get("capacity_max")
+    if c.get("capacity_min_exclusive") or c.get("capacity_max_exclusive"):
+        lo_text = f"{lo:g}L {'초과' if c.get('capacity_min_exclusive') else '이상'}" if lo is not None else ""
+        hi_text = f"{hi:g}L {'미만' if c.get('capacity_max_exclusive') else '이하'}" if hi is not None else ""
+        capacity = " · ".join(filter(None, (lo_text, hi_text)))
+    else:
+        capacity = _range(lo, hi, lambda v: f"{v:g}L")
+    out = [capacity, c.get("color"),
            {"built_in": "빌트인", "freestanding": "일반형"}.get(c.get("install"))]
     out += [f"{ko} {c[k]:g}mm 안" for k, ko in (("space_w", "폭"), ("space_h", "높이"), ("space_d", "깊이")) if k in c]
     if c.get("screen_inches"):
@@ -337,3 +344,7 @@ def chat_message(c: dict, total: int, shown: int, sort: str = "recommended") -> 
     if total <= shown:
         return f"{head} {total}종을 찾았어요. {order}으로 보여 드려요."
     return f"{head} {total}종을 찾았어요. {order}으로 {shown}종 먼저 보여 드려요."
+
+
+from .hauni_scope import SCOPE_RULE  # noqa: E402  하우니 범위 밖 말은 따르지 않는다 (지예 12-22)
+SYSTEM = SYSTEM + "\n" + SCOPE_RULE

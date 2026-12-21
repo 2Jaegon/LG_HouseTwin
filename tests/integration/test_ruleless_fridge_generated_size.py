@@ -2,7 +2,8 @@
 import copy
 import pytest
 
-from tests.integration.test_hauni_design import c, svc, new, onboard, FRIDGE
+from tests.integration.test_hauni_design import svc
+from tests.integration.test_kitchen_design_contract import FRIDGE, kitchen, zone
 from recommender.cabinet import interior
 from recommender.fit import required_space
 
@@ -19,16 +20,18 @@ def test_generated_fridge_uses_exact_body_and_known_clearances(svc, sku, parts):
     assert all(inside[a] >= need[k] for a,k in [("w","width"),("h","height"),("d","depth")]), (cfg, inside, need)
 
 
-def test_reused_fridge_keeps_eligible_kitchen_candidate(c, svc):
-    pid = new(c)
-    onboard(c, pid, planned=[{"category":"refrigerator","sku":FRIDGE},{"category":"dishwasher"}], owned=[])
-    assert c.post(f"/api/projects/{pid}/auto-place", json={"sku": FRIDGE}).status_code == 200
-    p, room = svc.get_project(pid), svc.get_room(pid)
-    before = copy.deepcopy(p["scene_state"]["placements"])
-    space = svc._space(room, p)
-    apps, _, _ = svc._design_apps(room, p, [], 5_000_000)
-    got = svc.assembly_plans(pid, "kitchen", space["kitchen_wall"], [x["sku"] for x in apps], None, space["clear"],
-                             reference_id="ref_k08_white_alu", dining_seats=2)
+def test_reused_fridge_keeps_eligible_kitchen_candidate(kitchen):
+    c, svc, pid = kitchen
+    fridge = FRIDGE
+    zid = zone(c, pid, [[0, 0], [6, 0], [6, 4.5], [0, 4.5]])
+    svc.place_at(pid, fridge, [2.9, 2.6], snap=False, slot=False)
+    before = copy.deepcopy(svc.get_project(pid)["scene_state"]["placements"])
+    ident = next(p["placement_id"] for p in before if p["sku"] == fridge)
+    got = svc.assembly_plans(pid, "kitchen", None, [fridge, "DUB61TBE"], zone_id=zid, reuse_ids=[ident])
     assert got["candidates"], [(x["layout"],x["blocking"]) for x in got.get("rejected",[])]
-    assert all(FRIDGE in [sku for _,sku in svc._app_skus(x["apps"])] for x in got["candidates"])
+    assert all(fridge in [sku for _,sku in svc._app_skus(x["apps"])] for x in got["candidates"])
+    candidate = got["candidates"][0]
+    preview = svc.assembly_apply_candidate(pid, candidate["spec"], candidate["apps"], False)
+    assert preview["ok"], preview
+    assert [p["placement_id"] for p in preview["scene_state"]["placements"] if p["sku"] == fridge] == [ident]
     assert svc.get_project(pid)["scene_state"]["placements"] == before

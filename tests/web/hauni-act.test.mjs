@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 globalThis.document ??= { getElementById: () => null, querySelector: () => null, addEventListener: () => {} };
 globalThis.window ??= {};
-const { recommended, questionHtml, runSteps, agentFlow } = await import('../../apps/web/js/hauniact.js');
+const { recommended, questionHtml, runSteps, agentFlow, cursorRun } = await import('../../apps/web/js/hauniact.js');
 
 const q = { key: 'sku', question: '어떤 모델로 할까요?', choices: [
   { id: 'A', label: '디오스 식기세척기', sub: '폭 600 mm', recommended: false },
@@ -213,4 +213,45 @@ test('맞춤장: 둘 자리가 없으면 설계 창을 열지 않고, 걸린 가
     cab: { wall_id: 'w5', toward_xz: [3.5, 2], prompt: '#866c2 냉장고를 포함한 맞춤장', answers: {} }, answers: {} });
   await b2.children.at(-1).querySelectorAll('[data-cab]').at(-1).onclick();
   assert.deepEqual(calls.at(-1), ['otherWall', '냉장고를 포함한 맞춤장']);
+});
+
+test('커서가 끝나면 대화창은 시작할 때 그대로: 계산 중에 X로 닫은 대화창은 다시 열지 않는다, 건너뛰기 손잡이는 뗀다', async () => {
+  const addE = globalThis.addEventListener, removeE = globalThis.removeEventListener;
+  try {
+    for (const open of [true, false]) {
+      cabEnv();
+      const on = new Set();
+      globalThis.addEventListener = (t, f) => on.add(`${t}:${f}`);
+      globalThis.removeEventListener = (t, f) => on.delete(`${t}:${f}`);
+      let isOpen = open;
+      const opens = [];
+      const flow = agentFlow(cabDeps([], cabPlanOk(), { botOpen: () => isOpen, openBot: (o) => { isOpen = o; opens.push(o); } }));
+      await flow.start(cabNode(), { action: 'cabinet', step: 'edit', message: '다시 짤게요.', cab: { wall_id: 'w5', toward_xz: [3.5, 2], prompt: '#866c2 맞춤장', answers: {} }, answers: { apps: ['G646'] } });
+      assert.equal(isOpen, open, open ? '열려 있던 대화창은 다시 연다' : '닫아 둔 대화창은 닫힌 채로');
+      assert.equal(opens[0], false, '커서가 움직이는 동안은 닫는다');
+      assert.equal(on.size, 0, '건너뛰기 손잡이가 남지 않는다');
+    }
+  } finally { globalThis.addEventListener = addE; globalThis.removeEventListener = removeE; }
+});
+
+test('커서 여러 개: 이름표가 따로, 근거는 둘째 줄, 화면을 누르면 모두 건너뛴다, 대화창을 열어 둔 채로도 (12-22 지예)', async () => {
+  const addE = globalThis.addEventListener, removeE = globalThis.removeEventListener;
+  try {
+    cabEnv();
+    const on = new Map();
+    globalThis.addEventListener = (t, f) => on.set(t, f);
+    globalThis.removeEventListener = (t) => on.delete(t);
+    const opens = [];
+    let got = null;
+    await cursorRun({ openBot: (o) => opens.push(o), botOpen: () => true }, async (cs) => {
+      got = cs;
+      cs[0].say('싱크 하부장 2/6', '인덕션 1.4 m (작업 삼각형 한 변 1.2~2.7 m)');
+      on.get('pointerdown')({ type: 'pointerdown', stopPropagation() {}, preventDefault() {} });
+    }, { names: ['하부장', '상부장'], keepBot: true });
+    assert.deepEqual(got.map((c) => c.name), ['하부장', '상부장']);
+    assert.ok(got.every((c) => c.skipped));
+    assert.equal(got[0].why, '인덕션 1.4 m (작업 삼각형 한 변 1.2~2.7 m)');
+    assert.ok(!opens.includes(false), '대화창을 닫지 않는다');
+    assert.equal(on.size, 0);
+  } finally { globalThis.addEventListener = addE; globalThis.removeEventListener = removeE; }
 });

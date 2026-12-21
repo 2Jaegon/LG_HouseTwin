@@ -11,7 +11,7 @@ from __future__ import annotations
 import copy
 from collections import Counter
 
-from recommender import design_profile, kitchen_palette
+from recommender import cabinet, design_profile, kitchen_palette
 from recommender.assembly import doors_for, new_assembly, rule
 from recommender.cabinet import KINDS, forget_finish_tints
 from recommender.runs import TIERS, layout, presets
@@ -21,7 +21,14 @@ HIST_MAX = 10
 KITCHEN_MANUAL_KINDS = frozenset({
     "fridge", "dishwasher", "sink", "drawer", "base", "wall", "pantry", "glass_wall",
     "glass_tall", "corner", "oven_tall", "cooktop_base", "hood_cab",
+    "tall", "appliance_tall", "filler",  # 하우니가 주방 벽에 놓는 키큰장·가전장·틈막이판
 })
+PROFILE_FINISH_SLOTS = {
+    "base_front_id": ("panel", "lower", "lower", ("front", "body"), "벽 하부장"),
+    "base_top_id": ("top", "lower", "counter", ("top",), "벽 상판"),
+    "island_front_id": ("panel", "island", "island", ("front", "body"), "아일랜드 하부장"),
+    "island_top_id": ("top", "island", "island_counter", ("top",), "아일랜드 상판"),
+}
 STATE_KEYS = ("placements", "cab_runs", "kitchen_assembly", "kitchen")
 # 하우니 설계안(service_design)은 벽지·바닥도 바꾼다. 그 적용을 되돌릴 때만 마감까지 되돌린다
 # (패널에서 장만 고친 것을 되돌릴 때 그 사이 따로 바꾼 벽지까지 돌아가지 않게). 집 스타일(project.style)도 이때만
@@ -50,7 +57,8 @@ class AsmEditMixin:
             snap["_style"] = copy.deepcopy(p.get("style"))
         return snap
 
-    def _asm_remember(self, p_before: dict, p_after: dict, finishes: bool = False, home: bool = False) -> None:
+    def _asm_remember(self, p_before: dict, p_after: dict, finishes: bool = False, home: bool = False,
+                      *, replace_lights: bool = False) -> None:
         """설계안 작업을 저장할 때: 바꾸기 전 장면을 되돌리기 목록에 쌓고 다시 하기 목록은 비운다.
         숨긴 가구는 이 작업이 숨기거나 꺼낸 것만 적어 둔다 (그 뒤 따로 치운 가구는 되돌려도 그대로)."""
         h = copy.deepcopy(p_before["scene_state"].get("asm_history") or {"past": [], "future": []})
@@ -67,17 +75,24 @@ class AsmEditMixin:
         if old_groups != new_groups:
             snap["_groups"] = True
             snap["groups"] = copy.deepcopy(old_groups)
-        old_lights = {x["light_id"] for x in p_before["scene_state"].get("ceiling_lights") or []}
-        added_lights = [x["light_id"] for x in p_after["scene_state"].get("ceiling_lights") or []
-                        if x["light_id"] not in old_lights]
-        if added_lights:
-            snap["_lights"] = {"remove": added_lights, "add": []}
+        old_lights, new_lights = ({x["light_id"]: x for x in q["scene_state"].get("ceiling_lights") or []}
+                                  for q in (p_before, p_after))
+        removed = [i for i, x in new_lights.items() if i not in old_lights or
+                   (replace_lights and old_lights.get(i) != x)]
+        restored = [copy.deepcopy(x) for i, x in old_lights.items()
+                    if replace_lights and new_lights.get(i) != x]
+        if removed or restored:
+            snap["_lights"] = {"remove": removed, "add": restored}
         h["past"] = (h["past"] + [snap])[-HIST_MAX:]
         h["future"] = []
         p_after["scene_state"]["asm_history"] = h
 
-    def assembly_undo(self, pid: str, redo: bool = False) -> dict:
+    def assembly_undo(self, pid: str, redo: bool = False, *, expected_version=None) -> dict:
         room, p = self.get_room(pid), self.get_project(pid)
+        if expected_version is not None and p["version"] != expected_version:
+            from .accounts import Conflict
+
+            raise Conflict("그 사이 집이 바뀌었어요. 되돌릴 작업을 다시 확인해 주세요")
         ss = p["scene_state"]
         h = ss.get("asm_history") or {"past": [], "future": []}
         src, dst = ("future", "past") if redo else ("past", "future")
@@ -132,7 +147,7 @@ class AsmEditMixin:
             p["style"] = snap["_style"]
         ss["asm_history"] = h
         self._rejudge_all(room, p)
-        self._save_project(p)
+        self._save_project(p, expected_version=expected_version)
         out = self._rebuild(pid)
         out["history"] = {"undo": len(h["past"]), "redo": len(h["future"])}
         return out
@@ -492,7 +507,8 @@ class AsmEditMixin:
                 "scope_status": "checked" if visible else "check",
                 "notes": [] if any(members.values()) else ["배치안을 고르면 실제 장 구성에 맞는 마감인지 다시 확인해요"]}
 
-    def _asm_apply_profile(self, p, profile_id, zone, placement_ids=None, preserve_finishes=None, source_project=None, *, preview=False):
+    def _asm_apply_profile(self, p, profile_id, zone, placement_ids=None, preserve_finishes=None,
+                           source_project=None, *, preview=False, finish_ids=None):
         profile = self._design_profile(profile_id)
         members = self._profile_members(p, zone)
         if placement_ids is not None:
@@ -503,6 +519,16 @@ class AsmEditMixin:
         if not self._profile_scope(profile, members):
             raise self._invalid("이 프로필에 필요한 아일랜드·키큰장 구성이 선택한 영역에 없어요")
         pal = {"groups": copy.deepcopy(design_profile.groups(profile)), "palette_id": profile.get("palette_id")}
+        if finish_ids:
+            for key, (category, member, group, slots, label) in PROFILE_FINISH_SLOTS.items():
+                finish_id = finish_ids.get(key)
+                if not finish_id:
+                    continue
+                if not any(row["id"] == finish_id for row in cabinet.palette()[category]):
+                    raise self._invalid(f"{label}에 적용할 수 있는 등록 마감을 선택해 주세요")
+                if members[member]:
+                    pal["groups"].setdefault(group, {}).update(dict.fromkeys(slots, finish_id))
+                    pal["palette_id"] = None
         # Moulded fronts support only projecting hardware. Preserve that validated selection.
         kept = {x["placement_id"]: x["cab"]["finish"].get("handle") for x in p["scene_state"]["placements"]
                 if x["placement_id"] in ids and (x.get("cab", {}).get("parts") or {}).get("door_profile") == "shaker"}
@@ -512,12 +538,46 @@ class AsmEditMixin:
         counts = self._asm_apply_palette(p, pal, preserve_handles=kept, profile_members=members)
         for placement_id, finish in preserved.items():
             self._cab_set_finish(p, [placement_id], finish)
+        if finish_ids and finish_ids.get("photo_finish_samples"):
+            self._apply_profile_photo_samples(p, members, finish_ids["photo_finish_samples"], preserve_finishes or ())
         asm = self._asm(p)
         asm["preserve_finishes"] = list(preserve_finishes or [])
         asm["design_profile_id"] = profile_id
         asm["design_profile_zone_id"] = zone["zone_id"]
         asm.setdefault("design_profiles_by_zone", {})[zone["zone_id"]] = profile_id
         return counts, ids
+
+    def _apply_profile_photo_samples(self, project, members, samples, preserve):
+        from recommender.style_ref import nearest_finish
+
+        slots = {
+            "upper": ("upper", "front"), "upper_side": ("upper", "side"),
+            "lower": ("lower", "front"), "lower_side": ("lower", "side"), "counter": ("lower", "top"),
+            "tall": ("tall", "front"), "tall_side": ("tall", "side"),
+            "island": ("island", "front"), "island_side": ("island", "side"), "island_counter": ("island", "top"),
+        }
+        by_id = {p["placement_id"]: p["cab"] for p in project["scene_state"]["placements"] if p.get("cab")}
+        palette = cabinet.palette()
+        for sample in {s["surface"]: s for s in samples}.values():
+            group, slot = slots[sample["surface"]]
+            if ("countertop" if slot == "top" else "cabinet") in preserve or not members[group]:
+                continue
+            family = "panel" if slot == "front" else slot
+            kind = {"steel": "metal", "glass": "gloss", "mirror": "gloss", "tile": "stone"}.get(sample["kind"], sample["kind"])
+            options = palette[family]
+            finish = None if kind == "unknown" else nearest_finish(sample["hex"], options, kind)
+            for ident in members[group]:
+                cab = by_id[ident]
+                own = finish or next((row for row in options if row["id"] == cab["finish"].get(slot)), None)
+                if own is None:
+                    continue
+                slots_to_paint = [slot, "body"] if slot == "front" else [slot]
+                self._cab_set_finish(project, [ident], dict.fromkeys(slots_to_paint, own["id"]))
+                render_color = sample.get("albedo_hex") if sample["kind"] == "steel" and own["kind"] == "metal" else None
+                tint = {"id": own["id"], "hex": (render_color or sample["hex"]).upper()}
+                if own["kind"] in ("wood", "stone_veined", "metal"):
+                    tint.update({key: sample[key] for key in ("grain", "pattern", "detail_hex") if sample.get(key)})
+                cab.setdefault("finish_tints", {}).update({name: dict(tint) for name in slots_to_paint})
 
     def _profile_preserved_finishes(self, p, source, zone, ids, preserve):
         """Keep actual registered materials. Never invent the color of an unmeasured surface."""
@@ -573,7 +633,7 @@ class AsmEditMixin:
         owned = [x for x in p["scene_state"]["placements"] if x["placement_id"] in ids or x.get("in_cab") in ids]
         return self._candidate_assessment(room, p, spec, {"reports": reports, "blocking": []}, placements=owned)
 
-    def _profile_rejudge(self, room, before, p, zone, ids):
+    def _profile_rejudge(self, room, before, p, zone, ids, *, movement_advisory=False):
         """Recompute handle envelopes before the existing collision, door and walking-path checks."""
         baseline = copy.deepcopy(before)
         # _rejudge_all judges in placement order: every other object's envelope must already
@@ -602,9 +662,9 @@ class AsmEditMixin:
             if x.get("verdict") == "no_fit" and (old.get(x["placement_id"], {}).get("verdict") != "no_fit" or
                     x.get("reasons") != old.get(x["placement_id"], {}).get("reasons")):
                 newly_blocked.extend(r.get("label", "설치 공간 충돌") for r in x.get("reasons", []))
-        for key in ("unreachable", "operation_unreachable", "narrow_count", "operation_narrow_count"):
-            if now["movement"].get(key, 0) > was["movement"].get(key, 0):
-                newly_blocked.append("손잡이 변경으로 통로·문 열림·작업 지점의 이동 공간이 줄어요")
+        movement_keys = ("unreachable", "operation_unreachable", "narrow_count", "operation_narrow_count")
+        if not movement_advisory and any(now["movement"].get(key, 0) > was["movement"].get(key, 0) for key in movement_keys):
+            newly_blocked.append("손잡이 변경으로 통로·문 열림·작업 지점의 이동 공간이 줄어요")
         # Installed doors use the continuous Leaf/handle sweep, separately from floor/aisle
         # judgement. Check it before _save_project could silently clamp a saved open state.
         self._sync_doors(baseline, room)
@@ -625,7 +685,8 @@ class AsmEditMixin:
                 p["scene_state"]["placements"][i] = copy.deepcopy(unchanged[x["placement_id"]])
         return now
 
-    def assembly_palette(self, pid: str, palette_id: str | None = None, *, profile_id=None, zone_id=None, expected_version=None, preserve_finishes=None) -> dict:
+    def assembly_palette(self, pid: str, palette_id: str | None = None, *, profile_id=None, zone_id=None,
+                         expected_version=None, preserve_finishes=None, finish_ids=None) -> dict:
         """마감 조합을 설계안에 한 번에 입힌다. 장 위치·치수·부재·판정은 그대로, 마감만 바뀐다 (되돌리기 가능)."""
         if bool(palette_id) == bool(profile_id):
             raise self._invalid("마감 조합 또는 디자인 프로필 하나만 선택해 주세요")
@@ -636,8 +697,11 @@ class AsmEditMixin:
             if expected_version is not None and expected_version != p0.get("version"):
                 raise self._invalid("프로젝트 조건이 바뀌었어요. 새로 확인해 주세요")
             zone = self._selected_kitchen_zone(p0, zone_id)
+            if zone is None:
+                raise self._invalid("마감을 바꿀 주방 영역을 선택해 주세요")
             p = copy.deepcopy(p0)
-            counts, ids = self._asm_apply_profile(p, profile_id, zone, preserve_finishes=preserve_finishes)
+            counts, ids = self._asm_apply_profile(p, profile_id, zone, preserve_finishes=preserve_finishes,
+                                                 finish_ids=finish_ids)
             assessment = self._profile_rejudge(room, p0, p, zone, ids)
             latest = self.get_project(pid)
             if (latest["version"] != p0["version"] or
@@ -650,6 +714,8 @@ class AsmEditMixin:
             out["assembly_result"].update(design_profile_id=profile_id, assessment=assessment)
             out["palette_counts"] = counts
             return out
+        if any((finish_ids or {}).get(k) for k in PROFILE_FINISH_SLOTS):
+            raise self._invalid("부위별 마감을 적용할 디자인 프로필을 선택해 주세요")
         if preserve_finishes:
             raise self._invalid("부분 마감 유지는 선택 영역의 디자인 프로필에서 적용해 주세요")
         try:

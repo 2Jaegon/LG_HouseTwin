@@ -159,6 +159,44 @@ class SpaceRead(BaseModel):
     cells: list[SpaceCell] = Field(default_factory=list)
 
 
+NORTH_SYSTEM = """집 평면도에 그려진 방위표(나침반)만 찾는다. 벽이나 방은 보지 않는다.
+
+- 방위표는 'N' 글자(또는 '북')가 붙은 화살표나 나침반 기호다. 그런 기호가 또렷하게 보일 때만 has_compass=true로 한다.
+- 화살표가 가리키는 북쪽이 그림 위쪽에서 시계 방향으로 몇 도인지 north_deg에 적는다 (위쪽 0, 오른쪽 90, 아래쪽 180, 왼쪽 270).
+- 방위표가 없거나, 'N' 없는 화살표·치수선·문 호뿐이면 has_compass=false, north_deg=0으로 한다. 집 모양이나 창 위치로 짐작하지 않는다."""
+NORTH_ASK = "이 도면에 방위표(N 화살표)가 있나요? 있으면 북쪽이 그림 위쪽에서 시계 방향으로 몇 도인지 적어 주세요."
+
+
+class NorthRead(BaseModel):
+    has_compass: bool = Field(description="N 글자가 붙은 방위표가 또렷하게 보이면 true")
+    north_deg: float = Field(0, description="그림 위쪽에서 북쪽까지 시계 방향 각도 (방위표가 없으면 0)")
+
+
+def _ask_north(client, provider: str, part: dict) -> tuple[float | None, bool]:
+    """(북쪽 각도 또는 None, 물어봤는지). 실패하면 (None, False): 도면은 그대로 만들고 다음에 다시 묻는다"""
+    try:
+        got = _ask(client, provider, NORTH_SYSTEM, [part, {"type": "text", "text": NORTH_ASK}], schema=NorthRead)
+    except Exception as e:  # noqa: BLE001 - 방위표는 덤이다
+        log.warning("도면 방위표 읽기 실패 (%s): %s", provider, e)
+        return None, False
+    if not isinstance(got, NorthRead) or not got.has_compass or not math.isfinite(got.north_deg):
+        return None, True
+    return round(got.north_deg % 360, 1) % 360, True
+
+
+def read_north(data: bytes, content_type: str, filename: str = "floorplan", client=None, provider: str | None = None) -> tuple[float | None, bool]:
+    """도면 방위표만 묻는다 (방위표를 묻기 전에 읽어 둔 캐시용). 키가 없으면 (None, False)"""
+    provider = provider or pick_provider()
+    if provider is None:
+        return None, False
+    try:
+        client = client or _new_client(provider)
+    except Exception as e:  # noqa: BLE001
+        log.warning("도면 방위표 읽기 준비 실패 (%s): %s", provider, e)
+        return None, False
+    return _ask_north(client, provider, _image_parts(data, content_type, filename, provider)[0])
+
+
 class PlanReadError(Exception):
     """도면을 읽지 못한 이유를 사용자에게 그대로 보여 준다."""
 
@@ -640,21 +678,33 @@ def _from_pixels_inner(data: bytes, content_type: str, filename: str, client, pr
     return res.plan.model_copy(update={"notes": res.warnings, "dim_values": values, "spaces": spaces, "builtins": builtins})
 
 
-def read_plan(data: bytes, content_type: str, filename: str = "floorplan", client=None, provider: str | None = None) -> PlanRead:
+def read_plan(data: bytes, content_type: str, filename: str = "floorplan", client=None, provider: str | None = None,
+              with_north: bool = False) -> PlanRead:
+    """with_north: 도면 방위표(N 화살표)도 읽어 north_deg에 적는다 (채광 북쪽)"""
     provider = provider or pick_provider()
     if provider is None:
         raise PlanReadError("도면을 읽는 기능이 아직 켜져 있지 않아요. 스캔 파일로 만들어 주세요")
-    content = _image_parts(data, content_type, filename, provider)
     try:
-        if client is None:
-            if provider in CHAT_PROVIDERS:
-                client = chat_client(provider, timeout=TIMEOUT_S, max_retries=0)
-            else:
-                import anthropic
-                client = anthropic.Anthropic(timeout=TIMEOUT_S, max_retries=0)
+        client = client or _new_client(provider)
     except Exception as e:
         log.warning("도면 읽기 준비 실패 (%s): %s", provider, e)
         raise PlanReadError("도면을 읽다가 멈췄어요. 잠시 뒤에 다시 올려 주세요") from e
+    out = _read_plan(data, content_type, filename, client, provider)
+    if with_north and out.readable and out.walls:
+        n, checked = _ask_north(client, provider, _image_parts(data, content_type, filename, provider)[0])
+        out = out.model_copy(update={"north_deg": n, "north_checked": checked})
+    return out
+
+
+def _new_client(provider: str):
+    if provider in CHAT_PROVIDERS:
+        return chat_client(provider, timeout=TIMEOUT_S, max_retries=0)
+    import anthropic
+    return anthropic.Anthropic(timeout=TIMEOUT_S, max_retries=0)
+
+
+def _read_plan(data: bytes, content_type: str, filename: str, client, provider: str) -> PlanRead:
+    content = _image_parts(data, content_type, filename, provider)
     asked: dict = {}
 
     def whole() -> PlanRead | None:
@@ -696,6 +746,11 @@ def read_plan(data: bytes, content_type: str, filename: str = "floorplan", clien
 
 
 READ_CACHE: OrderedDict[str, PlanRead] = OrderedDict()
+
+
+def _with_north(out: PlanRead, data: bytes, content_type: str, filename: str) -> PlanRead:
+    n, checked = read_north(data, content_type, filename)
+    return out.model_copy(update={"north_deg": n, "north_checked": checked})
 READ_CACHE_MAX = 32
 
 
@@ -711,6 +766,8 @@ def read_plan_cached(data: bytes, content_type: str, filename: str = "floorplan"
         "PLAN_PIXELS"))
     if key in READ_CACHE:
         READ_CACHE.move_to_end(key)
+        if not READ_CACHE[key].north_checked:  # 방위표를 묻기 전에 읽어 둔 도면: 방위표만 묻는다
+            READ_CACHE[key] = _with_north(READ_CACHE[key], data, content_type, filename)
         return READ_CACHE[key].model_copy(deep=True)
     disk = Path(cache_dir) / f"{hashlib.sha256(key.encode()).hexdigest()}.json" if cache_dir else None
     out = None
@@ -721,7 +778,10 @@ def read_plan_cached(data: bytes, content_type: str, filename: str = "floorplan"
             log.warning("도면 읽기 캐시 파일을 못 읽어 새로 읽어요 (%s): %s", disk.name, e)
     fresh = out is None
     if fresh:
-        out = read_plan(data, content_type, filename)
+        out = read_plan(data, content_type, filename, with_north=True)
+    elif not out.north_checked:
+        out = _with_north(out, data, content_type, filename)
+        fresh = out.north_checked  # 물어봤으면 디스크에도 다시 적는다
     if out.readable and out.walls and NAMES_FAILED_NOTE not in out.notes:  # 혼잡으로 못 읽은 방 이름은 다음에 다시 묻는다
         READ_CACHE[key] = out.model_copy(deep=True)
         while len(READ_CACHE) > READ_CACHE_MAX:

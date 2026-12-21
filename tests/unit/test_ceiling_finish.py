@@ -83,7 +83,8 @@ def test_functional_island_marker_survives_normalization_and_never_fills():
 
 @pytest.mark.parametrize("kind", ["fridge", "oven_tall", "hood_cab"])
 def test_appliance_finish_stays_open_for_air_and_service_and_does_not_verify_installation(kind):
-    p = finish(cabinet(kind))
+    # 냉장고는 위 수납장 없이 칸이 장 윗면까지 열려 있을 때만 (위 수납장이 있으면 아래 테스트)
+    p = finish(cabinet(kind, parts={"upper_h": 0}) if kind == "fridge" else cabinet(kind))
     assert p["parts"] and all(x.get("removable") for x in p["parts"])
     # 옛 전면 슬랫의 50% 개방률은 제조사 기준이 아니었다. 새 수납 부재는 분리된 공기/덕트 통로를 비운다.
     assert p["design_voids_mm"]
@@ -91,6 +92,21 @@ def test_appliance_finish_stays_open_for_air_and_service_and_does_not_verify_ins
     assert p["ventilation"]["state"] == "unknown"
     assert p["installation_verified"] is False
     assert any(x["code"] == "finish_ventilation" and x["status"] == "check" for x in p["checks"])
+
+
+def test_fridge_bay_with_storage_above_gets_a_closed_ceiling_box():
+    # 냉장고 위에 수납장이 있으면 천장 수납장은 냉장고 공기 길에 있지 않다. 예전엔 앞 위·아래 40 mm와 뒤 80 mm를 비워
+    # 위에서 보면 가로 틈과 뒤 틈이 보였다 (지예 12-22)
+    cab = cabinet("fridge")
+    assert cab["parts"]["upper_h"] > 0
+    p = finish(cab)
+    assert p["design_voids_mm"] == [] and p["ventilation"]["state"] == "not_applicable"
+    assert not any(x["code"] == "finish_ventilation" for x in p["checks"])
+    h, d, gap = cab["outer_mm"]["h"], cab["outer_mm"]["d"], p["height_mm"]
+    doors = [x for x in p["parts"] if x.get("door")]
+    assert doors and all(x["box"][1] == h + 2 and x["box"][4] == h + gap - 2 for x in doors)
+    body = [x for x in p["parts"] if x["role"] == "body"]
+    assert min(x["box"][2] for x in body) == -d / 2 and any(x["name"].endswith("_back") for x in body)
 
 
 def test_reserved_manufacturer_ventilation_and_service_spaces_are_not_closed():

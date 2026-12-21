@@ -15,6 +15,8 @@ import secrets
 import shutil
 import time
 import zipfile
+from collections import OrderedDict
+from threading import RLock
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -67,6 +69,10 @@ from .service_catalog import CatalogPlacementMixin
 from .service_combos import ComboMixin
 from .service_cooktop import CooktopMixin
 from .service_design import DesignMixin
+from .service_design_text import DesignTextMixin
+from .service_main_hauni import PHOTO_FINISH_KIND, MainHauniMixin
+
+from .service_kitchen_vision import KitchenVisionMixin
 from .service_area_design import AreaDesignMixin
 from .service_doors import DoorMixin
 from .service_fix import FixMixin
@@ -81,9 +87,10 @@ from .service_laundry import LaundryMixin
 from .service_photoreal import PhotorealMixin
 from .service_runs import RunMixin, app_out
 from .service_cabagent import CabAgentMixin
-from .service_walls import WallMixin, unpaint_built_walls
+from .service_walls import WallMixin, hidden_aside, hidden_back, unpaint_built_walls
 from .service_sites import SiteMixin
 from .service_target import TargetMixin
+from .service_space import SpaceMixin
 from .service_furniture_style import FurnitureStyleMixin
 from .service_agent import AgentMixin
 from .service_paint import PaintMixin
@@ -225,7 +232,8 @@ PLAN_SCALE_OK = (0.9, 1.1)  # 치수가 적힌 도면: 스캔을 이 배율 밖�
 
 class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin, CatalogPlacementMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin, GroupMixin, SelectionMixin, KitchenMixin,
               AssemblyMixin, ClosetMixin, LayoutMixin, PlanMixin, AreaMixin, AsmEditMixin, ReferenceMixin, HomeMixin, WallMixin, VisitMixin,
-              AlternativesMixin, SiteMixin, TargetMixin, HandoverMixin, AgentMixin, CabAgentMixin, PaintMixin, FurnitureStyleMixin):
+              AlternativesMixin, SiteMixin, TargetMixin, HandoverMixin, AgentMixin, CabAgentMixin, PaintMixin, FurnitureStyleMixin,
+              SpaceMixin, KitchenVisionMixin, DesignTextMixin, MainHauniMixin):
     def __init__(self, storage: Path | None = None, catalog: Catalog | None = None, fit_cfg: FitConfig | None = None,
                  stylist=None, product_reader=None, benefit_client: LgbClient | None = None):
         self.root = Path(storage or config.storage_dir())
@@ -238,6 +246,10 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         self.product_reader = product_reader or interpret_products  # (prompt) -> ProductIntent
         self.benefit_client = benefit_client or LgbClient()
         self.accounts = Accounts(self.db)
+        self._design_proposals = OrderedDict()
+        self._design_proposals_lock = RLock()
+        self._main_chat_turns = OrderedDict()
+        self._main_chat_lock = RLock()
         self.progress = Progress()  # 3D로 만드는 동안의 단계 (화면 게이지용)
 
     # ---- 경로 ----
@@ -426,6 +438,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         self.db.put("project", pid, self._new_project(pid, name, scan, user))
         p = self.set_floorplan(pid, data, filename)  # 읽은 도면은 그대로 붙여 둔다 (도면·실측 창에서 다시 볼 수 있게)
         self._sync_plan_builtin_objects(p, room, from_plan=True)
+        self._north_from_plan(p, plan.north_deg)  # 도면만으로 만든 집은 도면 좌표 그대로다
         self._save_project(p)
         (d / "plan" / "read.json").write_text(plan.model_dump_json(), encoding="utf-8")  # 도면 치수 대조에 쓴다
         stage("scene")
@@ -459,6 +472,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         with self._ho_lock(pid):  # 역할 링크도 같이 끊는다. 보내는 중이면 다 보낸 뒤에 지운다
             self._ho_drop(pid)
             self.db.delete("project", pid)
+            self.db.delete_by_parent(PHOTO_FINISH_KIND, pid)
         self.db.audit("project_deleted", user["user_id"] if user else None, {"project_id": pid})
         shutil.rmtree(self.pdir(pid), ignore_errors=True)
 
@@ -591,7 +605,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             if h is not None:
                 y["base_m"] = round((h.get("base_m") or 0) + cavity_floor_mm(h["cab"]) / 1000, 3)
 
-    def _save_project(self, p: dict) -> dict:
+    def _save_project(self, p: dict, *, expected_version: int | None = None) -> dict:
         p = {k: v for k, v in p.items() if k not in ("customer_url", "technician_url")}
         self._capture_plan_builtin_hidden(p)
         self._model_review_placements(p)
@@ -604,7 +618,11 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         self._tidy_groups(p)  # 지운 가구는 그룹에서도 뺀다
         p["version"] = int(p.get("version", 0)) + 1
         p["updated_at"] = now()
-        self.db.put("project", p["project_id"], p)
+        pid = p["project_id"]
+        if expected_version is None:
+            self.db.put("project", pid, p)
+        elif not self.db.replace_project_version(pid, p, expected_version):
+            raise Conflict("그 사이 집이 바뀌었어요. 새 상태에서 다시 요청해 주세요")
         return p
 
     @staticmethod
@@ -990,6 +1008,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             plan = room_from_plan(read)
         except (PlanReadError, ValueError, OverflowError) as e:  # 무한대 같은 이상한 좌표도 못 읽은 것으로
             p["floorplan"] = {**fp, "applied": None, "place": None, "note": str(e)}
+            self._north_from_plan(p, None)  # 못 읽은 도면의 방위표는 쓰지 않는다
             if self._back_to_scan(pid, p):  # 전에 맞춘 도면이 있었으면 그 벽선·문·창·길이를 스캔 그대로 되돌린다
                 self._save_project(p)
                 self._rebuild(pid)
@@ -1260,10 +1279,39 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             ss.pop("plan_builtin_replaced_scan_ids", None)
             ss.pop("plan_builtin_scan_replacements", None)
         self._capture_plan_builtin_hidden(p)
+        self._north_from_plan(p, self._plan_north(pid), pl)
         self._rejudge_all(self.get_room(pid), p)
         self._save_project(p)
         self._rebuild(pid)
         return self.get_project(pid)
+
+    def _plan_north(self, pid: str) -> float | None:
+        """도면에서 읽은 방위표 방향 (도면 좌표). 없거나 못 읽었으면 None"""
+        from worker.plan_room import PlanRead
+
+        f = self.pdir(pid) / "plan" / "read.json"
+        try:
+            return PlanRead.model_validate_json(f.read_text(encoding="utf-8")).north_deg if f.exists() else None
+        except ValueError:
+            return None
+
+    def _north_from_plan(self, p: dict, plan_north: float | None, place=None) -> None:
+        """도면 방위표로 채광 북쪽을 정한다. 직접 돌린 나침반(manual)은 건드리지 않는다.
+
+        place: 스캔한 집이면 스캔이 도면의 어디에 놓였는지 (도면 = R(rot) · 스캔). 자리를 못 찾았으면 돌릴 수 없어 정하지 않는다."""
+        from sim.orientation import plan_north_to_room
+
+        site = dict(p.get("site") or {"region": "서울", **REGIONS["서울"]})
+        if site.get("north_basis") == "manual":
+            return
+        if plan_north is not None and (place is None or place.found):
+            site.update(north_deg=plan_north_to_room(plan_north, place.rot_deg if place is not None else 0.0), north_basis="plan")
+        elif site.get("north_basis") == "plan":  # 방위표 없는 도면으로 바꿨거나 자리를 잃었으면 예전 도면 북쪽을 지운다
+            site.pop("north_deg", None)
+            site.pop("north_basis", None)
+        else:
+            return
+        p["site"] = site
 
     def _remap_walls(self, p: dict, wall_map: dict) -> None:
         """스캔 벽을 가리키던 놓은 제품·영역·숨긴 벽을 같은 자리 도면 벽으로 옮겨 적는다"""
@@ -2124,6 +2172,9 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         if len(prompt) > 500:
             raise Invalid("500자 안으로 적어 주세요")
         self.get_project(pid)
+        from .hauni_scope import check as scope_check
+        if (blocked := scope_check(prompt)) is not None:  # 하우니 범위 밖 말은 AI에 보내지 않는다
+            return blocked
         with ThreadPoolExecutor(max_workers=2) as pool:   # 두 해석을 같이 보내 기다리는 시간을 줄인다
             want_f = pool.submit(self.product_reader, prompt)
             style_f = pool.submit(self.stylist, prompt, catalog_brief=self.finishes_brief())
@@ -2157,11 +2208,12 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
 
     CHAT_PRODUCTS = 5
 
-    def _chat_products(self, pid: str, zone_id: str | None, want) -> dict:
+    def _chat_products(self, pid: str, zone_id: str | None, want, *, verified_space=False, sku=None) -> dict:
         """대화에서 읽은 조건으로 찾기. 놓을 자리 치수를 말했으면 거기 들어가는 것만 고른다."""
         conds = want.conditions()
         typed = any(k in conds for k in ("space_w", "space_h", "space_d"))
-        res = self.find(Conditions(**conds, fits_only=typed, sort=want.sort, limit=self.CHAT_PRODUCTS), pid, zone_id)
+        res = self.find(Conditions(**conds, fits_only=typed, verified_space=verified_space and typed,
+                                   sku=sku, sort=want.sort, limit=self.CHAT_PRODUCTS), pid, zone_id)
         return {"engine": want.engine, "conditions": conds, "sort": want.sort, "items": res["items"], "total": res["total"],
                 "zone_id": res["zone_id"], "message": chat_message(conds, res["total"], len(res["items"]), want.sort)}
 
@@ -3139,9 +3191,9 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
     def set_opening_hidden(self, pid: str, opening_id: str, hidden: bool = True) -> dict:
         """스캔·도면에서 읽은 문·창을 없앤다(벽으로 메운다). 잘못 읽은 문도 지울 수 있다. 되돌리면 다시 생긴다."""
         room, p = self.get_room(pid), self.get_project(pid)
-        if not any(o.opening_id == opening_id for o in room.openings):
-            raise NotFound(f"문·창 없음: {opening_id}")
         hs = p["scene_state"].setdefault("hidden_openings", [])
+        if not any(o.opening_id == opening_id for o in room.openings) and (hidden or opening_id not in hs):
+            raise NotFound(f"문·창 없음: {opening_id}")  # 지운 뒤 그 자리를 새 문·창이 차지해 빠진 것은 되살리기만 받는다 (되살릴 것 없이 목록에서 뺀다)
         if hidden and opening_id not in hs:
             hs.append(opening_id)
         if not hidden and opening_id in hs:
@@ -3163,8 +3215,9 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         if op is None:
             raise NotFound(f"문·창 없음: {opening_id}")
         name = "창" if op.type == "window" else "문"
+        live, hidden = hidden_aside(room, p)  # 지운 문·창 자리로도 옮기고 넓힌다
         try:
-            fixed = resize_opening(room, opening_id, width_m, height_m, sill_m, style, offset_m, wall_id)
+            fixed = hidden_back(resize_opening(live, opening_id, width_m, height_m, sill_m, style, offset_m, wall_id), hidden, {opening_id})
         except KeyError:
             raise NotFound(f"벽 없음: {wall_id}")
         except NoRoom:
@@ -3605,8 +3658,9 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
                  address: str | None = None, auto_north: bool = False) -> dict:
         """north_deg: 평면도 위쪽에서 북쪽까지 시계 방향 각도. region: 시·도 (채광용 위도·경도).
         address: 주소로 위도·경도를 찾고, 건물 외곽선이 있으면 그 방향으로 북쪽도 잡는다.
-        auto_north: 북쪽을 추정한다 (가장 큰 창이 남쪽을 본다고 가정). 스캔에는 나침반 정보가 없다."""
-        from sim.orientation import estimate_north
+        auto_north: 북쪽을 추정한다 (가장 큰 창이 남쪽을 본다고 가정). 스캔에는 나침반 정보가 없다.
+        도면 방위표(plan)나 직접 돌린 나침반(manual)으로 정한 북쪽은 주소·추정이 덮어쓰지 않는다 (주소는 해 위치만)."""
+        from sim.orientation import estimate_north, north_known
 
         p = self.get_project(pid)
         site = dict(p.get("site") or {"region": "서울", **REGIONS["서울"]})
@@ -3628,7 +3682,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             near = min(REGIONS, key=lambda k: (REGIONS[k]["lat"] - g["lat"]) ** 2 + (REGIONS[k]["lon"] - g["lon"]) ** 2)
             site.update(region=near, lat=g["lat"], lon=g["lon"], address=g["address"], axis_deg=g["axis_deg"], approx=g["approx"], area=g["area"])
             auto_north = True
-        if auto_north and north_deg is None:
+        if auto_north and north_deg is None and not north_known(site):
             est = estimate_north(self.get_room(pid), site.get("axis_deg"))
             if est:
                 site.update(north_deg=est["north_deg"], north_basis=est["basis"])
@@ -3662,7 +3716,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         """그 시각 해(3D 빛 방향·색·세기)와 볕 드는 자리. heatmap=False면 하루 직사광 격자를 건너뛴다(시간 슬라이더용).
         path=True면 하루 해 경로(5분 간격)도 준다: 화면이 시각 사이를 이어 그려 채광이 부드럽게 바뀐다."""
         from sim.daylight import daily_sun_hours, sun_light, sun_patches, sun_path
-        from sim.orientation import window_facings
+        from sim.orientation import UNKNOWN_NORTH_NOTE, north_known, window_facings
 
         p = self.get_project(pid)
         s, d, when = self._sun_site(p, day, time)
@@ -3676,7 +3730,9 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
                 "patches": [{**x, "polygon": [[round(a, 3), round(b, 3)] for a, b in x["polygon"]]} for x in sun_patches(room, s, when)],
                 "path": sun_path(s, d) if path else None,
                 "facings": window_facings(room, site["north_deg"]),
-                "daily": daily, "assumptions": notes + [f"위치: {site['region']} (위도 {site['lat']}, 경도 {site['lon']})"]}
+                "daily": daily, "north_known": north_known(site),
+                "assumptions": notes + [f"위치: {site['region']} (위도 {site['lat']}, 경도 {site['lon']})"]
+                + ([] if north_known(site) else [UNKNOWN_NORTH_NOTE])}
 
     # ---- 제품 자리에서 살아 보기: 채광·와이파이를 결과 문장으로 ----
     SUN_SHY = ("refrigerator", "kimchi_refrigerator", "wine_cellar", "freezer")  # 직사광을 피해 설치하는 제품
@@ -3693,7 +3749,9 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         pls = [x for x in p["scene_state"]["placements"] if x.get("placement_id") and not is_decor(x["sku"])]
         items = {x["placement_id"]: {} for x in pls}
         day = day or _date.today().isoformat()
-        estimated = False
+        from sim.orientation import north_known
+
+        estimated = not north_known(p.get("site"))
         sp = p
         if (p.get("site") or {}).get("north_deg") is None:
             # 북쪽을 아직 안 정했으면 저장하지 않고 추정값으로 계산한다 (가장 큰 창이 남쪽을 본다고 가정)
@@ -3701,7 +3759,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             est = estimate_north(room, (p.get("site") or {}).get("axis_deg"))
             if est:
                 base = {"region": "서울", **REGIONS["서울"], **(p.get("site") or {})}
-                sp, estimated = {**p, "site": {**base, "north_deg": est["north_deg"]}}, True
+                sp = {**p, "site": {**base, "north_deg": est["north_deg"]}}
         try:
             site, d, _ = self._sun_site(sp, day, None)
         except Invalid as e:
@@ -4064,12 +4122,13 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
                 def zone_fit(p: Product):
                     z = next((z for z in zones if z.purpose in p.zone_fit or kind_of(z.purpose) in p.zone_fit), None)
                     return self._model_fit(room, z, self.catalog.get(p.sku)).to_dict() if z else None
-        visual = [model_review_product(p)[0] for p in self.catalog.products]
-        res = find_products(visual, replace(cond, limit=None), self.fit_cfg, zone_fit)
+        products = (self.catalog.products if cond.verified_space else
+                    [model_review_product(p)[0] for p in self.catalog.products])
+        res = find_products(products, replace(cond, limit=None), self.fit_cfg, zone_fit)
         reviewed = False
         for item in res["items"]:
             prod = self.catalog.get(item["product"]["sku"])
-            review = model_review_for(prod.sku)
+            review = model_review_for(prod.sku) if not cond.verified_space else None
             if review is not None:
                 reviewed = True
                 item["product"] = prod.model_dump()

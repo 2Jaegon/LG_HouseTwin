@@ -1,0 +1,216 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+import * as guided from '../../apps/web/js/hauniguided.js';
+
+const kitchen = { zone_id: 'kitchen', purpose: 'kitchen' };
+const living = { zone_id: 'living', purpose: 'living' };
+
+test('main chat carries each valid saved region including confirmed appliance quantities and design conditions', () => {
+  const saved = { v: 2, zone_id: kitchen.zone_id, regions: {
+    kitchen: { skus: ['R', 'R'], furniture_review_started: true, furniture_review_step: 'construction', priority: 'flow' },
+    living: { no_appliances: true, finish: ['밝은 원목'] },
+    deleted: { skus: ['D'] },
+  } };
+  const rows = guided.mainChatDrafts(saved, [kitchen, living], { zone_id: 'kitchen', skus: ['M'] });
+  assert.deepEqual(rows, [
+    { zone_id: 'kitchen', active: true, skus: ['R', 'R'], appliances_confirmed: true, furniture_review_started: true, furniture_review_step: 'construction', priority: 'flow' },
+    { zone_id: 'living', active: false, skus: [], appliances_confirmed: true, no_appliances: true, finish: ['밝은 원목'] },
+  ]);
+  assert.deepEqual(saved.regions.kitchen.skus, ['R', 'R']);
+});
+
+test('confirmed shared appliance selection stays in its identified region', () => {
+  const shared = { zone_id: kitchen.zone_id, skus: ['R'] };
+  const rows = guided.mainChatDrafts({ v: 2, zone_id: 'living', regions: {} }, [kitchen, living], shared);
+  assert.deepEqual(rows[0], { zone_id: 'living', active: true, skus: [], appliances_confirmed: false });
+  assert.deepEqual(rows[1], { zone_id: 'kitchen', active: false, skus: ['R'], appliances_confirmed: true });
+});
+
+test('a kept-appliance-only region carries live saved placements and registered owned IDs', () => {
+  const saved = { v: 2, zone_id: kitchen.zone_id, regions: {
+    kitchen: { pickMode: 'keep', keepExisting: true, existing: { left: { mode: 'keep' }, deleted: { mode: 'keep' } } },
+  } };
+  const rows = guided.mainChatDrafts(saved, [kitchen, living], null, () => ({ placed: ['left', 'other'], owned: ['owned'] }));
+  assert.deepEqual(rows, [{ zone_id: 'kitchen', active: true, skus: [], appliances_confirmed: true, existing_ids: ['left', 'owned'] }]);
+});
+
+test('handoff advances to the saved construction stage rather than repeating confirmed appliance selection', () => {
+  const flow = { zone: kitchen, hauni: true, areaFirst: true, scope: 'kitchen', furniture_review_started: true, furniture_review_step: 'construction' };
+  assert.equal(guided.safeHandoffStage(flow, 'appliances', true, true), 'construction');
+  assert.equal(guided.safeHandoffStage(flow, 'preview', true, true), 'construction');
+  assert.equal(guided.safeHandoffStage({ ...flow, construction: 'furniture', furniture_review_step: 'finish' }, 'preview', true, true), 'preview');
+});
+
+test('handoff uses the existing required stage when the requested stage would skip an unconfirmed dependency', () => {
+  const flow = { zone: kitchen, hauni: true, areaFirst: true, scope: 'kitchen' };
+  assert.equal(guided.safeHandoffStage(flow, 'preview', false, false), 'appliances');
+  assert.equal(guided.safeHandoffStage({ ...flow, needs_wall: true }, 'preview', true, true), 'wall');
+  assert.equal(guided.safeHandoffStage({ ...flow, zone: null }, 'preview', false, false), 'area');
+  assert.equal(guided.safeHandoffStage(flow, 'appliances', true, true), 'furniture');
+  assert.equal(guided.safeHandoffStage({ ...flow, zone: living }, 'finish', false, false), 'finish');
+});
+
+const remodel = readFileSync(new URL('../../apps/web/js/remodel.js', import.meta.url), 'utf8');
+
+function editorFunction(name, env) {
+  const start = remodel.indexOf(`\n  const ${name} =`);
+  const end = remodel.indexOf('\n  };', start);
+  return vm.runInNewContext(`${remodel.slice(start, end + 5)};${name}`, {
+    scopeOf: async () => ({ ok: true }), isOutOfScope: reply => reply?.type === 'out_of_scope', ...env,
+  });
+}
+
+test('a main typed design request goes to the model before any legacy automatic opening', async () => {
+  const requests = [], replies = [], wait = { innerHTML: '' };
+  const ask = editorFunction('ask', {
+    botForm: { dataset: {} }, bot: { classList: { add() {}, remove() {} } }, botLog: {},
+    aimAt: {}, runEd: null, cabSession: { wall_id: 'w1' }, mainFocus: { hash: '1ac0b' },
+    mainApplying: false, mainPreviousTurn: 'previous', mainTurnNumber: 1,
+    say: () => wait, esc: String, DOTS: '…', project: { version: 5 }, studio: { isConnected: true }, photoEpoch: 0,
+    readMainContext: () => ({ drafts: [{ zone_id: 'kitchen', appliances_confirmed: true }] }),
+    kit: { active: () => false }, lastCombos: null, pid: 'copy', waitingPhoto: null,
+    openHauniDesign: () => assert.fail('legacy keyword route bypassed the model'),
+    clearMainPreview() {},
+    post: async (_url, body) => { requests.push(body); return { type: 'main_hauni', status: 'design_handoff', stage: 'construction' }; },
+    showMainReply: async (_wait, reply) => replies.push(reply),
+  });
+  await ask('#1ac0b 주방을 리모델링 설계하고 싶어요', null, {}, null, null, true);
+  assert.equal(requests[0].main_chat.previous_turn, 'previous');
+  assert.equal(requests[0].main_chat.focus_hash, '1ac0b');
+  assert.equal(requests[0].main_chat.current_combo_count, undefined);
+  assert.equal(requests[0].cab, undefined);
+  assert.equal(requests[0].main_chat.drafts[0].appliances_confirmed, true);
+  assert.equal(replies[0].stage, 'construction');
+});
+
+test('the main arrow inserts one actual house number for a placed item and skips scanned furniture', () => {
+  const input = { value: '오른쪽으로 30cm 옮겨 줘', selectionStart: 0, selectionEnd: 0,
+    setRangeText(text, from, to) { this.value = this.value.slice(0, from) + text + this.value.slice(to); } };
+  const env = {
+    aimPick: null, mainApplying: false, botPhoto: null, runEd: null,
+    mainFocus: null, botIn: input, plOf: id => ({ sku: 'decor:chair', placement_id: id }), prodOf: () => null,
+    homeInfo: { owned: [{ placement_id: 'owned-appliance' }] },
+    decorOf: () => ({ group: 'furniture' }),
+    aimBtn: { setAttribute() {} }, studio: { classList: { add() {} } }, viewer: { setAimWalls() {} },
+    document: { addEventListener() {} }, aimEsc() {}, setHint() {}, syncZones() {}, stopAim() {},
+    aimSet: () => assert.fail('the main pointer must not select a group'),
+    aimTarget: hit => [hit.type, hit.id], hashOf: () => '1ac0b',
+    aimLabel: () => '놓은 의자', setMainFocus: focus => { env.mainFocus = focus; },
+  };
+  const start = remodel.indexOf('\n  aimBtn.onclick =');
+  const end = remodel.indexOf('\n  };', start);
+  vm.runInNewContext(remodel.slice(start, end + 5), env);
+  env.aimBtn.onclick();
+  env.aimPick({ type: 'object', id: 'scanned-chair' });
+  assert.doesNotMatch(input.value, /#/);
+  env.aimPick({ type: 'placement', id: 'owned-appliance' });
+  assert.doesNotMatch(input.value, /#/);
+  env.aimPick({ type: 'placement', id: 'chair-in-group' });
+  assert.equal(env.mainFocus.hash, '1ac0b');
+  assert.equal(env.mainFocus.label, '놓은 의자');
+  assert.equal(input.value, '#1ac0b 오른쪽으로 30cm 옮겨 줘');
+});
+
+test('the main editor and the design editor both accept existing photo attachment sources', async () => {
+  const shown = [], messages = [];
+  const file = { name: 'reference.jpg' };
+  const env = {
+    runEd: null, photoLoad: 0, photoEpoch: 0, toast: m => messages.push(m),
+    shrinkPhoto: async () => 'data:image/jpeg;base64,fixture', setPhoto: (url, original) => shown.push([url, original]),
+    botIn: { focus() {} },
+  };
+  const take = editorFunction('takePhoto', env);
+  await take(file);
+  assert.deepEqual(messages, []);
+  assert.deepEqual(shown, [['data:image/jpeg;base64,fixture', file]]);
+  env.runEd = { hauni: () => true };
+  await take(file);
+  assert.equal(shown.length, 2);
+});
+
+test('main photo-only input reaches the main model without the design parser', async () => {
+  const requests = [], wait = { innerHTML: '' };
+  const ask = editorFunction('ask', {
+    botForm: { dataset: {} }, bot: { classList: { add() {}, remove() {} } }, botLog: {},
+    aimAt: {}, runEd: null, mainFocus: null, mainApplying: false, mainPreviousTurn: null, mainTurnNumber: 0,
+    say: () => wait, esc: String, DOTS: '…', project: { version: 5 }, studio: { isConnected: true }, photoEpoch: 1,
+    readMainContext: () => ({ drafts: [] }), kit: { active: () => false }, pid: 'copy', waitingPhoto: null,
+    post: async (_url, request) => { requests.push(request); return { type: 'main_hauni', status: 'preview' }; },
+    showMainReply: async () => {}, clearMainPreview() {},
+  });
+  const photo = 'data:image/jpeg;base64,fixture';
+  await ask('', photo, {}, null, null, true);
+  assert.equal(requests[0].image, photo);
+  assert.equal(requests[0].prompt, '');
+  assert.equal(requests[0].main_chat.previous_turn, null);
+  assert.equal(requests[0].design, undefined);
+});
+
+test('main product search presents verified capacity and opens detail without a placement action', async () => {
+  const button = { dataset: { mainProduct: 'R600' } }, opened = [];
+  const wait = { innerHTML: '', querySelectorAll: selector => selector === '[data-main-product]' ? [button] : [] };
+  const ask = editorFunction('ask', {
+    botForm: { dataset: {} }, bot: { classList: { add() {}, remove() {} } }, botLog: {},
+    aimAt: {}, runEd: null, mainFocus: null, mainApplying: false, mainPreviousTurn: null, mainTurnNumber: 0,
+    say: () => wait, esc: String, DOTS: '…', project: { version: 5 }, studio: { isConnected: true }, photoEpoch: 0,
+    readMainContext: () => ({ drafts: [] }), kit: { active: () => false }, pid: 'copy', waitingPhoto: null,
+    post: async () => ({ type: 'products', message: '카탈로그에서 찾았어요.', items: [
+      { product: { sku: 'R600', name: '냉장고', options: { capacity_l: 601 } } },
+    ] }),
+    OPT_SHORT: editorFunction('OPT_SHORT', {}), openDetail: sku => opened.push(sku), clearMainPreview() {},
+  });
+  await ask('600리터대 냉장고 찾기', null, {}, null, null, true);
+  assert.match(wait.innerHTML, /R600 · 601L/);
+  assert.doesNotMatch(wait.innerHTML, /넣어 보기|data-try/);
+  button.onclick();
+  assert.deepEqual(opened, ['R600']);
+});
+
+test('main edit only posts the server receipt after the explicit confirmation button', async () => {
+  const calls = [];
+  const buttons = { '[data-main-apply]': {}, '[data-main-cancel]': {} };
+  const show = editorFunction('showMainReply', {
+    esc: String, pid: 'copy', runEd: null, mainTurnNumber: 1, mainApplying: false, botForm: { dataset: {} },
+    post: async (route, body) => { calls.push([route, body.token]); return { changed: true, undo: true, message: '치웠어요.' }; },
+    remember: item => calls.push(item.kind), refresh: async () => calls.push('refresh'),
+  });
+  const wait = { innerHTML: '', dataset: {}, querySelector: selector => buttons[selector] };
+  const result = { status: 'edit_confirmation', message: '소파를 치울까요?', edit_action: 'remove',
+    turn_token: 'verified-receipt', targets: [{ label: '거실 소파' }] };
+  await show(wait, result, { current: () => true });
+  assert.match(wait.innerHTML, /거실 소파/);
+  buttons['[data-main-cancel]'].onclick();
+  assert.deepEqual(calls, []);
+  await show(wait, result, { current: () => true });
+  await buttons['[data-main-apply]'].onclick();
+  assert.deepEqual(calls, [['/api/projects/copy/assist/main/apply', 'verified-receipt'], 'asmUndo', 'refresh']);
+});
+
+test('blocked main edits report the preserved target and the actual reason', async () => {
+  const show = editorFunction('showMainReply', { esc: String });
+  const wait = { innerHTML: '', dataset: {} };
+  await show(wait, { status: 'blocked', message: '치울 수 있는 물건이 없어요.',
+    warnings: [{ label: '거실 소파', reason: '잠겨 있어요.' }] }, {});
+  assert.match(wait.innerHTML, /거실 소파 · 잠겨 있어요/);
+  assert.doesNotMatch(wait.innerHTML, /\[object Object\]|data-main-apply/);
+});
+
+test('a main 3D preview displays a transient scene and cancels without writing', async () => {
+  const shown = [], dismissed = [], posts = [];
+  const scene = { placements: [{ placement_id: 'selected' }] };
+  const buttons = { '[data-main-apply]': {}, '[data-main-cancel]': {} };
+  const show = editorFunction('showMainReply', {
+    esc: String, mainTurnNumber: 1, mainApplying: false,
+    showMainPreview: (_box, candidate) => { shown.push(candidate); return true; },
+    clearMainPreview: box => dismissed.push(box), post: (...args) => posts.push(args),
+  });
+  const wait = { innerHTML: '', dataset: {}, querySelector: selector => buttons[selector] };
+  await show(wait, { status: 'preview', message: '미리보기', scene_state: scene, turn_token: 'server' }, { current: () => true });
+  assert.deepEqual(shown, [scene]);
+  assert.match(wait.innerHTML, /이대로 바꾸기/);
+  buttons['[data-main-cancel]'].onclick();
+  assert.deepEqual(dismissed, [wait]);
+  assert.deepEqual(posts, []);
+});

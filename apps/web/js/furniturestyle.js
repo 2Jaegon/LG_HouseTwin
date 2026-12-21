@@ -19,7 +19,10 @@ const keptList = (kept) => {
 };
 
 export function furnitureCardsHtml(d) {
-  const head = `<p>${esc(d.message)}</p>`;
+  const unknowns = d.type === "design_text" && d.unknowns?.length
+    ? `<p class="bot-sub">확인 필요</p><ul class="fs-kept">${d.unknowns.map(line => `<li>${esc(line)}</li>`).join("")}</ul>` : "";
+  const message = esc(d.message);
+  const head = `<p>${d.type === "design_text" ? message.replace(/\n/g, "<br>") : message}</p>${unknowns}`;
   if (d.status === "needs_scope")
     return head + `<div class="chips">${(d.choices || []).map((c, i) => `<button type="button" class="chip" data-fs-say="${i}">${esc(c.label)}</button>`).join("")}</div>`;
   const kept = d.kept || [];
@@ -28,7 +31,7 @@ export function furnitureCardsHtml(d) {
   const shared = new Set(kept.map((k) => k.id));
   const cards = d.proposals.map((p, n) => {
     const adds = new Map();
-    for (const op of p.ops) {
+    for (const op of p.ops || []) {
       if (op.op !== "add" && op.op !== "light") continue;
       const key = op.sku || op.model || op.label;
       adds.set(key, { ...op, quantity: (adds.get(key)?.quantity || 0) + 1 });
@@ -53,15 +56,20 @@ export function furnitureCardsHtml(d) {
 export function furnitureFlow(d, deps) {
   let shown = null, busy = false, done = false;
   const drop = () => { if (shown !== null) { shown = null; deps.restore(); } };
+  const text = d.type === "design_text";
+  const request = (action, n) => deps.post(`/api/projects/${deps.pid}/design/${text ? "text" : "furniture"}/${action}`,
+    text ? { token: d.proposals[n].token } : furnitureBody(d, d.proposals[n]));
+  const unavailable = () => busy || deps.available?.() === false;
   return {
     get shown() { return shown; },
     get done() { return done; },
+    get busy() { return busy; },
     async preview(n) {
-      if (busy || done) return { ok: false, why: "busy" };
+      if (unavailable() || done) return { ok: false, why: "busy" };
       if (!deps.current()) { drop(); return { ok: false, why: "stale" }; }
       busy = true;
       try {
-        const r = await deps.post(`/api/projects/${deps.pid}/design/furniture/preview`, furnitureBody(d, d.proposals[n]));
+        const r = await request("preview", n);
         if (!deps.current() || !deps.show(r.scene_state)) { drop(); return { ok: false, why: "stale" }; }
         shown = n;
         return { ok: true };
@@ -71,16 +79,17 @@ export function furnitureFlow(d, deps) {
       } finally { busy = false; }
     },
     cancel() {
-      if (busy || shown === null) return false;
+      if (unavailable() || shown === null) return false;
       drop();
+      deps.cancelled?.();
       return true;
     },
     async apply() {
-      if (busy || done || shown === null) return { ok: false, why: shown === null ? "none" : "busy" };
+      if (unavailable() || done || shown === null) return { ok: false, why: shown === null ? "none" : "busy" };
       if (!deps.current()) { drop(); return { ok: false, why: "stale" }; }
       busy = true;
       try {
-        const r = await deps.post(`/api/projects/${deps.pid}/design/furniture/apply`, furnitureBody(d, d.proposals[shown]));
+        const r = await request("apply", shown);
         shown = null; done = true;
         deps.applied(r);
         return { ok: true };
@@ -110,6 +119,7 @@ export function bindFurnitureCards(box, d, deps) {
     if (flow.done) box.querySelectorAll("[data-fs-preview],[data-fs-apply],[data-fs-cancel]").forEach((b) => (b.disabled = true));
   };
   box.querySelectorAll("[data-fs-preview]").forEach((b) => (b.onclick = async () => {
+    if (deps.available?.() === false) return;
     note("3D에 불러오는 중…");
     const r = await flow.preview(+b.dataset.fsPreview);
     if (r.why !== "busy") note(r.ok ? "미리 보기예요. 아직 저장하지 않았어요." : failText(r, "미리 보기를"));
@@ -117,11 +127,12 @@ export function bindFurnitureCards(box, d, deps) {
   }));
   const apply = box.querySelector("[data-fs-apply]"), cancel = box.querySelector("[data-fs-cancel]");
   if (apply) apply.onclick = async () => {
+    if (deps.available?.() === false) return;
     note("적용하는 중…");
     const r = await flow.apply();
-    if (r.why !== "busy") note(r.ok ? "적용했어요. 되돌리기 한 번에 이전 가구로 돌아가요." : failText(r, "적용하지"));
+    if (r.why !== "busy") note(r.ok ? (d.type === "design_text" ? "적용했어요. 되돌리기 한 번이면 이전 설계로 돌아가요." : "적용했어요. 되돌리기 한 번에 이전 가구로 돌아가요.") : failText(r, "적용하지"));
     mark();
   };
-  if (cancel) cancel.onclick = () => { if (flow.cancel()) note("미리 보기를 취소했어요. 원래 가구로 돌렸어요."); mark(); };
+  if (cancel) cancel.onclick = () => { if (flow.cancel()) note(d.type === "design_text" ? "미리 보기를 취소했어요." : "미리 보기를 취소했어요. 원래 가구로 돌렸어요."); mark(); };
   return flow;
 }

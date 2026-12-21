@@ -85,7 +85,8 @@ def plan_finish(cab: dict, ceiling: dict, *, enabled: bool = True, blocked_openi
         out["checks"].append({"code": "ceiling_unconfirmed", "status": "check", "label": "천장 높이와 출처를 현장에서 확인해 주세요"})
     if gap <= .5:
         return out
-    vented = cab["kind"] in APPLIANCE_KINDS
+    # 냉장고 위에 수납장(upper_h)이 있으면 천장 수납장은 냉장고 공기 길에 있지 않다: 통로를 비우면 위에서 틈으로만 보인다 (지예 12-22)
+    vented = cab["kind"] in APPLIANCE_KINDS and not (cab["kind"] == "fridge" and (cab.get("parts") or {}).get("upper_h", 0) > 0)
     zb, zf = -d / 2, d / 2
     if vented:
         # 공식 공간과 구분한 프로젝트 제안. 실제 개방면적·덕트 규격은 모델 자료로 별도 검증한다.

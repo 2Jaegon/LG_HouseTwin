@@ -26,12 +26,13 @@ from core.decor import decor_items
 from core import google_auth
 from core.accounts import AuthError, Conflict, Forbidden, NeedInfo, is_approved_tech
 from core.service import Invalid, NotFound, Service
+from core.service_design_text import enabled as design_text_enabled
 from core.progress import job_id
 from core.photoreal import Unavailable
 from core.service_photoreal import TooMany
 from core.service_handover import Gone
 from recommender.finder import Conditions
-from recommender.style_ref import Materials, ReferenceAnalysis
+from recommender.style_ref import CabinetPhotoSample, Materials, ReferenceAnalysis
 
 WEB_DIR = config.ROOT / "apps" / "web"
 # Windows 레지스트리에 따라 .js가 text/plain으로 잡히면 모듈 스크립트가 안 뜬다. 웹앱 매니페스트도 함께 지정.
@@ -974,6 +975,20 @@ class PhotoConfirmationIn(BaseModel):
     target_id: str = Field(min_length=1, max_length=120)
 
 
+class ExistingDesignTextIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    id: str = Field(min_length=1, max_length=80)
+    mode: Literal["keep", "move"]
+
+
+class DesignTextIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    previous_turn: Optional[str] = Field(None, min_length=1, max_length=64)
+    existing: list[ExistingDesignTextIn] = Field(default_factory=list, max_length=50)
+
+
 class CabAnswersIn(BaseModel):
     """하우니와 짜는 맞춤장의 답 (core/service_cabagent.py)"""
     model_config = {"extra": "ignore"}
@@ -993,6 +1008,30 @@ class CabSessionIn(BaseModel):
     answers: CabAnswersIn = Field(default_factory=CabAnswersIn)
 
 
+class MainChatDraftIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    zone_id: str = Field(min_length=1, max_length=40)
+    active: bool = False
+    skus: list[Annotated[str, Field(min_length=1, max_length=80)]] = Field(default_factory=list, max_length=20)
+    existing_ids: list[Annotated[str, Field(min_length=1, max_length=80)]] = Field(default_factory=list, max_length=50)
+    appliances_confirmed: bool = False
+    furniture_review_started: bool = False
+    furniture_review_step: Optional[Literal["furniture", "construction", "finish"]] = None
+    construction: Optional[Literal["keep", "furniture", "utilities"]] = None
+    priority: Optional[Literal["storage", "flow"]] = None
+    finish: list[Annotated[str, Field(max_length=20)]] = Field(default_factory=list, max_length=6)
+    no_appliances: bool = False
+
+
+class MainChatIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    drafts: list[MainChatDraftIn] = Field(default_factory=list, max_length=40)
+    previous_turn: Optional[str] = Field(None, min_length=1, max_length=64)
+    focus_hash: Optional[str] = Field(None, pattern=r"^[0-9a-f]{4,8}$")
+
+
 class AssistIn(BaseModel):
     prompt: str = Field("", max_length=500)
     image: Optional[str] = Field(None, max_length=7_500_000)  # 하우니에 붙인 사진 (data URL, 5MB 안). 저장하지 않는다
@@ -1003,14 +1042,34 @@ class AssistIn(BaseModel):
     budget: Optional[int] = Field(None, ge=100_000, le=100_000_000)  # 생활에 맞는 가전을 고를 때 지킬 LG 가전 합계
     kitchen_active: bool = False  # 하우니 주방 만들기 카드가 열려 있음 (모델 고르는 말만 그 카드로 보낸다)
     design: Optional[DesignDraftIn] = None  # 하우니와 설계하기 모드: 말을 초안 조건으로만 바꾼다 (집은 그대로)
+    design_text: Optional[DesignTextIn] = None
+    main_chat: Optional[MainChatIn] = None
     photo_confirmation: Optional[PhotoConfirmationIn] = None
     clear_scene_version: Optional[int] = Field(None, ge=0)
     aim_at: Optional[dict[str, tuple[float, float]]] = Field(None, max_length=8)  # {#번호: 포인터로 누른 점 [x, z]}
     cab: Optional[CabSessionIn] = None  # 하우니와 짜는 중인 맞춤장 (이어서 고치는 말)
 
 
+class ScopeIn(BaseModel):
+    prompt: str = Field(default="", max_length=2000)
+
+
+@app.post("/api/hauni/scope")
+def hauni_scope(body: ScopeIn):
+    """하우니에게 한 말이 범위 밖(서버·키·다른 고객 정보·집과 상관없는 말)인지 규칙으로만 본다. 집은 안 바뀐다"""
+    from core.hauni_scope import check
+    blocked = check(body.prompt)
+    return {"ok": False, **blocked} if blocked else {"ok": True, "design_text_enabled": design_text_enabled()}
+
+
 @app.post("/api/projects/{pid}/assist")
 def assist(pid: str, body: AssistIn, s: Service = S):
+    if (body.main_chat is not None and body.design is None
+            and body.photo_confirmation is None and body.categories is None and body.clear_scene_version is None):
+        return s.main_chat_turn(pid, body.prompt, body.main_chat.model_dump(), image=body.image)
+    if (body.design_text is not None and body.design is not None and body.design.area_first
+            and body.image is None and body.photo_confirmation is None and design_text_enabled()):
+        return s.design_text_turn(pid, body.prompt, body.design.model_dump(), body.design_text.model_dump())
     return s.assist(pid, body.prompt, body.image, body.categories, body.life.model_dump() if body.life else None, body.budget,
                     kitchen_active=body.kitchen_active, design=body.design.model_dump() if body.design else None,
                     photo_confirmation=body.photo_confirmation.model_dump() if body.photo_confirmation else None,
@@ -1032,6 +1091,42 @@ def agent_cabinet(pid: str, body: CabPlanIn, s: Service = S):
     return s.cab_plan(pid, body.wall_id, body.toward_xz, body.answers.model_dump())
 
 
+class DesignTextProposalIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    token: str = Field(min_length=1, max_length=64)
+
+
+@app.post("/api/projects/{pid}/assist/main/apply")
+def main_chat_apply(pid: str, body: DesignTextProposalIn, s: Service = S):
+    return s.main_chat_apply(pid, body.token)
+
+
+@app.post("/api/projects/{pid}/design/text/preview")
+def design_text_preview(pid: str, body: DesignTextProposalIn, s: Service = S):
+    return s.design_text_proposal(pid, body.token, apply=False)
+
+
+@app.post("/api/projects/{pid}/design/text/apply")
+def design_text_apply(pid: str, body: DesignTextProposalIn, s: Service = S):
+    return s.design_text_proposal(pid, body.token, apply=True)
+
+
+class SpaceDesignIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    space: Literal["kitchen"] = "kitchen"
+    wall_id: str = Field(max_length=40)
+    style: str = Field(max_length=30)
+    clear: bool = False  # 고른 벽 앞 가구·가전을 치우고
+    fill: bool = False   # 가전 칸에 추천 가전까지 (아니면 비워 둔다)
+
+
+@app.post("/api/projects/{pid}/space-design")
+def space_design(pid: str, body: SpaceDesignIn, s: Service = S):
+    """하우니로 공간 꾸미기: 치우기 + 스타일 장·마감 + 가전 칸 (되돌리기 한 번). 못 꾸미면 ok=false, 아무것도 안 바뀜"""
+    return s.space_design(pid, body.model_dump())
+
+
 class DesignApplyIn(BaseModel):
     confirm: bool = False  # 직접 놓은 장을 바꾸게 되면 한 번 묻고, 고객이 '바꾸기'를 누르면 true
 
@@ -1048,7 +1143,15 @@ class AreaFinishesIn(BaseModel):
     floor: Optional[AreaFinishIn] = None
 
 
-class AreaDesignIn(BaseModel):
+class ProfileFinishIdsIn(BaseModel):
+    base_front_id: Optional[str] = Field(None, min_length=1, max_length=40)
+    base_top_id: Optional[str] = Field(None, min_length=1, max_length=40)
+    island_front_id: Optional[str] = Field(None, min_length=1, max_length=40)
+    island_top_id: Optional[str] = Field(None, min_length=1, max_length=40)
+    photo_finish_samples: Optional[list[CabinetPhotoSample]] = Field(None, max_length=10)
+
+
+class AreaDesignIn(ProfileFinishIdsIn):
     model_config = {"extra": "forbid"}
     zone_id: str = Field(min_length=1, max_length=40)
     action: Literal["tv_storage", "finishes", "cabinet_finishes"]
@@ -1680,6 +1783,7 @@ class CandWallIn(BaseModel):
     span_mm: Optional[list[Annotated[float, Field(ge=0, allow_inf_nan=False)]]] = Field(None, min_length=2, max_length=2)
     extra_storage_mm: float = Field(0, ge=0, allow_inf_nan=False)
     optional_uppers: bool = False
+    base_order: Optional[list[Literal["sink", "dishwasher", "cooktop"]]] = Field(None, max_length=3)
 
 
 class PeninsulaIn(BaseModel):
@@ -1730,7 +1834,7 @@ class ReplacementApplianceIn(BaseModel):
     with_sku: str = Field(min_length=1, max_length=80)
 
 
-class CandSpecIn(BaseModel):
+class CandSpecIn(ProfileFinishIdsIn):
     model_config = {"extra": "forbid"}
     layout: Literal["straight", "l", "u", "galley", "island", "peninsula", "distributed"]
     walls: list[CandWallIn] = Field(max_length=3)
@@ -1771,6 +1875,10 @@ class CandSpecIn(BaseModel):
     island_shape: Optional[Literal["rectangle","waterfall","l_return","dining_recess","peninsula"]] = None
     island_variant: Optional[Literal["compact","standard","generous"]] = None
     island_size_mm: Optional[list[Annotated[float, Field(gt=0, le=10000, allow_inf_nan=False)]]] = Field(None,min_length=2,max_length=2)
+    island_center_m: Optional[tuple[Annotated[float, Field(allow_inf_nan=False)], Annotated[float, Field(allow_inf_nan=False)]]] = None
+    island_alignment: Optional[Literal["parallel", "perpendicular"]] = None
+    island_order: Optional[Literal["sink_then_cooktop", "cooktop_then_sink"]] = None
+    movement_priority: Optional[Literal["advisory"]] = None
     dining_mode: Optional[Literal["separate","island","none"]] = None
     dining_seats: Optional[int] = Field(None,ge=1,le=6)
     dining_hint_id: Optional[str] = Field(None,max_length=40)
@@ -1779,6 +1887,9 @@ class CandSpecIn(BaseModel):
 
     @model_validator(mode="after")
     def validate_scope(self):
+        if not self.design_profile_id and any((
+                self.base_front_id, self.base_top_id, self.island_front_id, self.island_top_id, self.photo_finish_samples)):
+            raise ValueError("부위별 마감을 적용할 디자인 프로필을 선택해 주세요")
         if self.scope == "space" and (not self.zone_id or self.walls or not self.appliance_only):
             raise ValueError("가전을 배치할 영역 한 곳을 선택해 주세요")
         if self.scope != "space" and not self.walls:
@@ -1833,6 +1944,37 @@ class KitchenCheckIn(BaseModel):
     answers: dict[Literal["refrigerator", "cooking"], KitchenCheckAnswerIn] = Field(default_factory=dict)
 
 
+KitchenVisionImage = Annotated[str, Field(max_length=3_000_000, pattern=r"^data:image/(jpeg|png|webp);base64,")]
+
+
+class KitchenVisionBriefIn(ProfileFinishIdsIn):
+    model_config = {"extra": "forbid"}
+    summary: str = Field(max_length=400)
+    design_intent: Optional[Literal["finish_only", "layout"]] = None
+    shape: Optional[Literal["straight", "l", "u", "galley", "island", "peninsula"]] = None
+    sink: Optional[Literal["wall", "island"]] = None
+    cooktop: Optional[Literal["wall", "island"]] = None
+    wall_order: Optional[Literal["sink_then_cooktop", "cooktop_then_sink"]] = None
+    island_order: Optional[Literal["sink_then_cooktop", "cooktop_then_sink"]] = None
+    island_direction: Optional[Literal["parallel", "perpendicular"]] = None
+
+
+class KitchenVisionIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    profile_id: Optional[str] = Field(None, max_length=60)
+    words: list[Annotated[str, Field(max_length=40)]] = Field(default_factory=list, max_length=12)
+    prompt: Optional[str] = Field(None, max_length=1000)
+    image: Optional[KitchenVisionImage] = None
+    reference_analysis: Optional[KitchenVisionBriefIn] = None
+
+
+class KitchenVisionStyleIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    zone_id: str = Field(min_length=1, max_length=40)
+    prompt: str = Field(default="", max_length=1000)
+    image: Optional[KitchenVisionImage] = None
+
+
 class PlansIn(BaseModel):
     model_config = {"extra": "forbid"}
     scope: Literal["kitchen", "wall", "space"]
@@ -1863,6 +2005,7 @@ class PlansIn(BaseModel):
     offer_appliance_replacement: bool = Field(False, strict=True)
     keep_objects: list[str] = Field(default_factory=list, max_length=100)
     kitchen_check: Optional[KitchenCheckIn] = None  # 하우니 전체 주방에서 실제로 배치안을 만들 때만 보낸다
+    ai_kitchen: Optional[KitchenVisionIn] = None
 
 
 class RecommendationsIn(BaseModel):
@@ -1903,11 +2046,17 @@ def assembly_plans(pid: str, body: PlansIn, s: Service = S):
                                 construction=body.construction,priority=body.priority,
                                 dining_required=body.dining_required, furniture_review=body.furniture_review,
                                 keep_objects=body.keep_objects, kitchen_confirmation=body.kitchen_check.model_dump() if body.kitchen_check else None,
-                                offer_appliance_replacement=body.offer_appliance_replacement)
+                                offer_appliance_replacement=body.offer_appliance_replacement,
+                                ai_kitchen=body.ai_kitchen.model_dump() if body.ai_kitchen is not None else None)
     except NotFound:
         raise
     except KeyError:
         raise HTTPException(404, f"벽 없음: {body.wall_id}")
+
+
+@app.post("/api/projects/{pid}/assembly/ai-style")
+def assembly_ai_style(pid: str, body: KitchenVisionStyleIn, s: Service = S):
+    return s.kitchen_vision_style(pid, body.zone_id, body.prompt, body.image)
 
 
 class SiteCheckIn(BaseModel):
@@ -1964,7 +2113,7 @@ class AsmFinishIn(BaseModel):
     handle: Optional[str] = Field(None, max_length=40)
 
 
-class AsmPaletteIn(BaseModel):
+class AsmPaletteIn(ProfileFinishIdsIn):
     model_config = {"extra": "forbid"}
     palette_id: Optional[str] = Field(None, min_length=1, max_length=60)
     profile_id: Optional[str] = Field(None, min_length=1, max_length=60)
@@ -2054,7 +2203,8 @@ def list_kitchen_palettes(s: Service = S):
 @app.post("/api/projects/{pid}/assembly/palette")
 def asm_palette(pid: str, body: AsmPaletteIn, s: Service = S):
     return s.assembly_palette(pid, body.palette_id, profile_id=body.profile_id,
-                              zone_id=body.zone_id, expected_version=body.expected_version, preserve_finishes=body.preserve_finishes)
+                              zone_id=body.zone_id, expected_version=body.expected_version,
+                              preserve_finishes=body.preserve_finishes, finish_ids=body.model_dump(exclude_none=True))
 
 
 @app.post("/api/projects/{pid}/design-profiles")

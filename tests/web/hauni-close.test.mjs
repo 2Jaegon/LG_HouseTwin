@@ -18,23 +18,25 @@ function runEndRun({ markWallThrows = false } = {}) {
   const studio = { classList: classes(['studio', 'run-on', 'hd-on', 'hd-chat']) };
   const removed = [];
   const botOpen = { classList: classes(['bot', 'open']) };
+  let designTextCleared = false;
   const scope = {
-    studio, runEd: {}, realState: {},
-    viewer: { markWall: () => { if (markWallThrows) throw new TypeError("Cannot read properties of undefined (reading 'update')"); } },
+    studio, runEd: {}, realState: {}, clearDesignTextTurn: () => { designTextCleared = true; },
+    viewer: { setCabInside: () => {}, markWall: () => { if (markWallThrows) throw new TypeError("Cannot read properties of undefined (reading 'update')"); } },
     document: { getElementById: (id) => (id === 'bot' ? botOpen : id === 'hdToggle' ? { remove: () => removed.push(id) } : id === 'botClose' ? { click: () => botOpen.classList.remove('open') } : null) },
     syncHauniPrompt: () => {}, setHint: () => {}, syncUndo: () => {},
   };
   const src = lineOf(remodel, 'const endRun = () =>').replace('const endRun', 'endRun');
   try { vm.runInNewContext(`var endRun;${src}\nendRun();`, scope); } catch { /* 3D 쪽 오류가 나도 */ }
-  return { studio, removed, botOpen, scope };
+  return { studio, removed, botOpen, scope, designTextCleared };
 }
 
 test('설계 판을 닫으면 3D 표시 정리가 실패해도 하우니 모드 표시는 모두 풀린다', () => {
-  const { studio, removed, botOpen, scope } = runEndRun({ markWallThrows: true });
+  const { studio, removed, botOpen, scope, designTextCleared } = runEndRun({ markWallThrows: true });
   for (const c of ['run-on', 'hd-on', 'hd-chat']) assert.equal(studio.classList.has(c), false, c);
   assert.deepEqual(removed, ['hdToggle']);
   assert.equal(botOpen.classList.has('open'), false, '같이 연 대화창도 닫힌다');
   assert.equal(scope.runEd, null);
+  assert.equal(designTextCleared, true);
 });
 
 test('설계 판 restore는 다시 그리기가 실패해도 모드를 끝낸다', () => {
@@ -62,4 +64,15 @@ test('설계 판 머리: 접기 다음 맨 끝에 닫기 X 하나, 화면 읽기
   assert.ok(head.indexOf('id="reFold"') < head.indexOf('id="reCancel"'), 'X가 맨 끝');
   assert.match(head, /id="reCancel"[^>]*aria-label="[^"]*닫기"/);
   assert.match(wallrun, /requestClose: askClose/, '바깥 X도 같은 닫기 확인을 쓴다');
+});
+
+test('설계 판 X: 저장 안 한 변경 물음은 판을 아래로 내려 둔 채 눌러도 보이게 맨 위로 올리고 저장하고 닫기에 포커스', () => {
+  let focused = null;
+  const st = { writing: false, dirty: true, pending: null, folded: true, leaving: false };
+  const mount = { scrollTop: 480, querySelector: (s) => (s === '#reLeaveSave' ? { focus: () => { focused = s; } } : null) };
+  const scope = { closed: false, st, mount, onlyProposal: () => false, render: () => {}, close: () => assert.fail('묻지 않고 닫으면 안 된다'), dropPending: () => {} };
+  vm.runInNewContext(`${lineOf(wallrun, 'const askClose = () =>')}\naskClose();`, scope);
+  assert.equal(st.leaving, true, '저장 안 한 변경은 그대로 묻는다');
+  assert.equal(mount.scrollTop, 0, '물음 줄이 판 맨 위(머리 바로 아래)에 보인다');
+  assert.equal(focused, '#reLeaveSave');
 });

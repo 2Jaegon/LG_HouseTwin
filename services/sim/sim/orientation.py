@@ -1,10 +1,11 @@
 """집 방향: 창이 어느 쪽(남향·북향…)을 보는지, 북쪽을 모를 때의 추정.
 
 north_deg = 평면도 위쪽(-y)에서 북쪽까지 시계 방향 각도. 북쪽 벡터 n = (sin, -cos), 동쪽 e = (cos, sin).
-스캔(RoomPlan USDZ)에는 나침반 정보가 없다. 그래서 북쪽은
-  1) 주소로 찾은 건물 외곽선의 변 방향(있으면)에 맞추고,
-  2) 그중 가장 큰 창이 남쪽에 가장 가깝게 오는 방향을 고른다 (국내 주택은 주 채광면을 남쪽에 두는 경우가 많다).
-추정이므로 화면에서 직접 고칠 수 있어야 한다.
+스캔(RoomPlan USDZ)에는 나침반 정보가 없고, 주소는 해 위치(위도·경도)만 알려 준다.
+집이 어느 쪽을 보는지는 두 가지로만 안다 (north_known):
+  - plan: 도면에 그려진 방위표(N 화살표)를 도면 읽을 때 같이 읽었다
+  - manual: 평면·미니맵의 나침반을 직접 돌렸다 (항상 이긴다)
+둘 다 없으면 가장 큰 창이 남쪽을 본다고 보고(건물 외곽선을 알면 그 변에 맞춰) 추정만 하고, 화면은 '방위 미정'이라고 알린다.
 """
 from __future__ import annotations
 
@@ -15,6 +16,20 @@ from core.models import Room
 from recommender.pose import _inward
 
 DIRS = ["북", "북동", "동", "남동", "남", "남서", "서", "북서"]
+
+
+KNOWN_BASES = ("plan", "manual")
+UNKNOWN_NORTH_NOTE = "집 방위(북쪽)는 아직 몰라요: 가장 큰 창이 남쪽을 본다고 보고 계산했어요. 도면 방위표나 평면 나침반으로 정하면 정확해져요"  # 이 둘만 확정. 나머지(main_window_south·building_footprint)는 추정
+
+
+def north_known(site: dict | None) -> bool:
+    """북쪽을 도면 방위표나 직접 돌린 나침반으로 정했는지"""
+    return bool(site) and site.get("north_deg") is not None and site.get("north_basis") in KNOWN_BASES
+
+
+def plan_north_to_room(plan_north_deg: float, rot_deg: float) -> float:
+    """도면 좌표의 북쪽 → 스캔 좌표의 북쪽. 도면 = R(rot) · 스캔 이고 R(φ)는 방위각을 φ만큼 돌린다"""
+    return round((plan_north_deg - rot_deg) % 360, 3) % 360
 
 
 def bearing_label(deg: float) -> str:

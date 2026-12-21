@@ -47,6 +47,117 @@ test('선택 프로필은 후보 spec에만 들어가고 늦은 배치 미리보
  assert.throws(()=>area.candidateDesignSpec(s,{spec:{zone_id:'other'}}),/영역/);
  const legacy={areaFirst:false,scope:'wall',design_profile_id:profile.profile_id};assert.deepEqual(area.candidateDesignSpec(legacy,{spec:{wall_id:'w'}}),{wall_id:'w'});
 });
+test('검토가 끝난 주방 미리보기만 LLM에 현재 마감과 사진을 보낸다',()=>{
+ const s=make(), image='data:image/jpeg;base64,cGhvdG8=';
+ Object.assign(s,{skus:['FRIDGE','COOK','DW'],furniture_review_started:true,furniture_review_step:'construction',
+   construction:'utilities',clear:['chair'],design_profile_id:profile.profile_id});
+ assert.equal(planRequest(s).ai_kitchen,undefined);
+ s.furniture_review_step='finish';
+ let req=planRequest(s);
+ assert.deepEqual(req.ai_kitchen,{profile_id:profile.profile_id,words:['화이트','우드']});
+ assert.deepEqual(req.skus,['FRIDGE','COOK','DW']);
+ assert.deepEqual(req.clear,['chair']);
+ assert.equal(req.construction,'utilities');
+ s.aiKitchenStyle={prompt:'아일랜드에 쿡탑을 넣어 줘',image,reference_analysis:{summary:'오프화이트 상판'}};
+ assert.equal(samePlanRequest(s,req),false);
+ req=planRequest(s);
+ assert.deepEqual(req.ai_kitchen,{profile_id:profile.profile_id,words:['화이트','우드'],...s.aiKitchenStyle});
+ assert.doesNotMatch(JSON.stringify(draftOf(s)),/base64|오프화이트 상판/);
+ assert.equal(area.candidateDesignSpec(s,{spec:{zone_id:'k',design_profile_id:'validated-profile'}}).design_profile_id,'validated-profile');
+ s.designProfiles=[{...profile,profile_id:'other'}];s.plans={candidates:[{id:'before'}]};
+ assert.equal(area.chooseDesignProfile(s,'other'),true);assert.equal(s.plans,null);
+ assert.deepEqual(planRequest(s).ai_kitchen,{profile_id:'other',words:['화이트','우드']});
+ s.photoDesign={mode:'layout',reference:{},preview:'plans'};
+ assert.equal(planRequest(s).ai_kitchen,undefined);
+});
+test('마감 단계 채팅은 전용 경로를 쓰고, 사진으로 고르면 배치 미리보기를 시작한다',async()=>{
+ const e=env(),s=e.st.flow,image='data:image/jpeg;base64,cGhvdG8=';
+ Object.assign(e,{kitchenStyleActive:()=>true,invalidateFlow:s=>{s.plans=null;},changeDesignFinish:area.changeDesignFinish,
+   usesFurnitureReview:()=>true,planReady:()=>true,startFurniturePreview:()=>e.calls.push('preview'),showDesignFinishes:()=>e.calls.push('manual')});
+ e.ctx.api=async(path,opts)=>{e.calls.push({path,body:JSON.parse(opts.body)});return {
+   profile_id:profile.profile_id,label:profile.label,words:['베이지'],reference_analysis:{summary:'무광 베이지'},
+ };};
+ s.skus=['FRIDGE','COOK','DW'];s.clear=['chair'];
+ const style=actual('requestKitchenStyle',e);
+ const text=await style('모던한 베이지');
+ assert.equal(text.status,'ready');
+ assert.deepEqual(e.calls[0],{path:'/api/projects/p/assembly/ai-style',body:{zone_id:'k',prompt:'모던한 베이지'}});
+ assert.equal(e.calls[1],'manual');
+ await style('이런 느낌으로 해줘',image);
+ assert.equal(e.calls[2].body.image,image);
+ assert.equal(e.calls[3],'preview');
+ assert.deepEqual(s.skus,['FRIDGE','COOK','DW']);assert.deepEqual(s.clear,['chair']);
+ assert.equal(s.design_profile_id,profile.profile_id);assert.equal(s.aiKitchenStyle.image,image);
+});
+test('채팅 답을 기다리던 중 수동으로 마감을 고르면 늦게 온 모델 선택을 버린다',async()=>{
+ const e=env(),s=e.st.flow;let reply;
+ Object.assign(e,{kitchenStyleActive:()=>true,invalidateFlow(){},changeDesignFinish:area.changeDesignFinish,
+   startFurniturePreview:()=>assert.fail('오래된 답은 미리보기를 시작하지 않음'),showDesignFinishes(){}});
+ e.ctx.api=()=>new Promise(resolve=>{reply=resolve;});
+ const pending=actual('requestKitchenStyle',e)('베이지');
+ area.changeDesignFinish(s,['화이트']);s.designProfiles=[profile];area.chooseDesignProfile(s,profile.profile_id);
+ reply({profile_id:'other',words:['베이지']});
+ assert.equal((await pending).status,'stale');
+ assert.equal(s.design_profile_id,profile.profile_id);
+});
+test('사진의 분위기만 바꿀 때는 가전과 치울 가구 초안을 보존하고 마감만 요청한다',async()=>{
+ const e=env(),s=e.st.flow,image='data:image/jpeg;base64,cGhvdG8=';
+ Object.assign(s,{skus:['FRIDGE','COOK','DW'],clear:['chair'],furniture_review_started:true,furniture_review_step:'finish',construction:'utilities'});
+ Object.assign(e,{kitchenStyleActive:()=>true,invalidateFlow:s=>{s.plans=null;},changeDesignFinish:area.changeDesignFinish,
+   startFurniturePreview:()=>assert.fail('마감만 바꿀 때는 배치하지 않음'),showDesignFinishes() {}});
+ e.areaRequest=actual('areaRequest',e);e.previewArea=actual('previewArea',e);
+ e.ctx.api=async(path,opts)=>{
+  e.calls.push({path,body:JSON.parse(opts.body)});
+  return path.endsWith('/ai-style')
+    ? {profile_id:profile.profile_id,label:profile.label,words:['베이지'],design_intent:'finish_only',
+        reference_analysis:{design_intent:'finish_only',base_front_id:'cream',base_top_id:'white-stone',island_front_id:'oak',island_top_id:'ivory'}}
+    : {ok:true,scene_state:{placements:[{placement_id:'existing'}]}};
+ };
+ const result=await actual('requestKitchenStyle',e)('가전이랑 가구는 그대로 두고 마감만 이 사진처럼',image);
+ assert.equal(result.design_intent,'finish_only');assert.equal(result.preview,true);
+ assert.deepEqual(s.skus,['FRIDGE','COOK','DW']);assert.deepEqual(s.clear,['chair']);
+ assert.deepEqual(e.calls[1],{path:'/api/projects/p/design/area/preview',body:{zone_id:'k',action:'finishes',
+   design_profile_id:profile.profile_id,base_front_id:'cream',base_top_id:'white-stone',island_front_id:'oak',island_top_id:'ivory'}});
+ assert.equal(planRequest(s).ai_kitchen,undefined);
+ assert.doesNotMatch(JSON.stringify(draftOf(s)),/base64/);
+ const restored=Object.assign(newFlow(),{hauni:true});restoreDraft(restored,draftOf(s),{zones:[kitchen,other]});
+ assert.equal(restored.kitchen_finish_only,true);
+ area.changeDesignFinish(restored,['화이트']);
+ assert.equal(restored.kitchen_finish_only,true);
+ assert.equal(restored.kitchen_photo_finishes,null);
+ area.selectDesignZone(restored,other);
+ assert.equal(restored.kitchen_finish_only,false);
+});
+test('마감 전용 미리보기 실패는 배치를 시작하지 않고 적용할 장 안내를 표시한다',async()=>{
+ const e=env(),s=e.st.flow;
+ Object.assign(s,{kitchen_finish_only:true,furniture_review_started:true,furniture_review_step:'finish',skus:['FRIDGE']});
+ Object.assign(e,{usesFurnitureReview:()=>true,startFurniturePreview:()=>assert.fail('새 배치 시작 금지')});
+ e.areaRequest=actual('areaRequest',e);e.previewArea=actual('previewArea',e);
+ s.design_profile_id=profile.profile_id;
+ e.ctx.api=async()=>{throw Error('선택한 영역 안에 마감을 적용할 빌트인 장이 없어요');};
+ await actual('previewStyle',e)();
+ assert.match(s.areaError,/적용할 빌트인 장이 없어요/);
+ assert.equal(s.areaPreview,null);
+ const html=flowHtml(s,{areaFinishes:()=>[],designApps:()=>'',designPrefs:()=>'',designStyle:()=>''});
+ assert.doesNotMatch(html,/data-hd-start-preview|배치안을 볼 수 있어요/);
+});
+test('배치까지 바꾸라는 다음 요청은 앞서 첨부한 사진과 같은 가전으로 배치를 시작한다',async()=>{
+ const e=env(),s=e.st.flow,image='data:image/jpeg;base64,cGhvdG8=';
+ const brief={design_intent:'layout',shape:'island',sink:'island',cooktop:'wall',island_front_id:'oak'};
+ Object.assign(s,{kitchen_finish_only:true,aiKitchenStyle:{image},furniture_review_started:true,furniture_review_step:'finish',skus:['FRIDGE','COOK','DW']});
+ Object.assign(e,{kitchenStyleActive:()=>true,invalidateFlow:s=>{s.plans=null;},changeDesignFinish:area.changeDesignFinish,
+   usesFurnitureReview:()=>true,planReady:()=>true,startFurniturePreview:()=>e.calls.push('layout')});
+ e.ctx.api=async(path,opts)=>{
+  e.calls.push({path,body:JSON.parse(opts.body)});
+  return {profile_id:profile.profile_id,design_intent:'layout',reference_analysis:brief};
+ };
+ assert.equal((await actual('requestKitchenStyle',e)('배치까지 사진처럼 다시 해 줘')).preview,true);
+ assert.equal(e.calls[0].body.image,image);
+ assert.equal(e.calls[1],'layout');
+ assert.equal(s.kitchen_finish_only,false);
+ assert.deepEqual(planRequest(s).skus,['FRIDGE','COOK','DW']);
+ assert.deepEqual(planRequest(s).ai_kitchen.reference_analysis,brief);
+});
 test('프로필 요청은 선택 영역과 finish 낱말을 보내고 선택·원본 저장을 자동 실행하지 않는다',async()=>{
  const e=env();await actual('loadDesignProfiles',e)();assert.equal(e.calls.length,1);assert.equal(e.calls[0].path,'/api/projects/p/design-profiles');assert.deepEqual(e.calls[0].body,{zone_id:'k',words:['화이트','우드']});assert.equal(e.st.flow.designProfiles.length,1);assert.equal(e.st.flow.design_profile_id,null);
  await actual('loadDesignProfiles',e)();assert.equal(e.calls.length,1);
@@ -109,14 +220,21 @@ test('영역별 서버 프로필 복원은 전역 마지막 프로필보다 현�
  const assembly={zone_id:'legacy-zone',design_profile_zone_id:'other',design_profile_id:'dp_other',design_profiles_by_zone:{k:profile.profile_id}};
  assert.equal(area.designProfileForZone(assembly,'k'),profile.profile_id);assert.equal(area.designProfileForZone(assembly,'other'),'dp_other');assert.equal(area.designProfileForZone(assembly,'legacy-zone'),null);assert.equal(area.designProfileForZone(assembly,null),null);
 });
-test('현재 장이 없으면 새 배치를 강제하지 않고 준비된 후보에서만 마감을 미리 본다',()=>{
+test('현재 장이 없으면 새 배치를 강제하지 않고 준비된 후보에서만 마감을 미리 본다',async()=>{
  const e=env(),s=e.st.flow;s.designProfilesScopeStatus='check';s.design_profile_id=profile.profile_id;
  e.previewArea=()=>{throw Error('놓인 장이 없는 경우 기존 장 미리보기 요청은 보낼 수 없어요');};
- e.flowPreview=id=>e.calls.push(id);
+ e.flowPreview=id=>e.calls.push(id);let reloads=0;e.loadDesignProfiles=async()=>{reloads++;};
  const preview=actual('previewStyle',e);
- preview();assert.equal(e.calls.length,0);assert.match(s.designProfileNote,/먼저 배치안/);
+ await preview();assert.equal(e.calls.length,0);assert.equal(reloads,1);assert.match(s.designProfileNote,/먼저 배치안/);
  s.plans={candidates:[{id:'first'},{id:'selected'}]};s.finishPlanId='selected';
- preview();assert.deepEqual(e.calls,['selected']);
+ await preview();assert.deepEqual(e.calls,['selected']);
+});
+test('프로필을 받은 뒤에 장을 놓았으면 다시 확인하고 장 마감까지 미리 본다',async()=>{
+ const e=env(),s=e.st.flow;s.designProfilesScopeStatus='check';s.design_profile_id=profile.profile_id;s.designProfilesKey='old';
+ const areas=[];e.previewArea=a=>areas.push(a);e.flowPreview=id=>e.calls.push(id);
+ e.loadDesignProfiles=async()=>{assert.equal(s.designProfilesKey,null);s.designProfilesScopeStatus='checked';};
+ await actual('previewStyle',e)();
+ assert.deepEqual(areas,['finishes']);assert.equal(s.designProfileNote??null,null);
 });
 test('프로필 카드를 선택하면 선택한 부위를 스타일 영역에 보여 주고 원본은 저장하지 않는다',()=>{
  const e=env(),s=e.st.flow;s.designProfiles=[profile];e.touch=touch;e.esc=String;
@@ -155,4 +273,16 @@ test('curated style gallery displays the rendered finish sample and its tags', a
  assert.match(rendered, /class="dp-tags"/);
  assert.match(rendered, /<span>네이비<\/span>/);
  assert.match(rendered, /aria-pressed="true"/);
+});
+test('장이 없어도 고른 벽지·바닥은 마감 미리보기에 보이고 장 마감은 빼고 요청한다',async()=>{
+ const e=env(),s=e.st.flow;s.designProfilesScopeStatus='check';s.design_profile_id=profile.profile_id;
+ s.selected_finishes={wall:{id:'paper',tone:'#C0704F'}};
+ const areas=[];e.previewArea=a=>areas.push(a);e.flowPreview=id=>e.calls.push(id);e.loadDesignProfiles=async()=>{};
+ await actual('previewStyle',e)();
+ assert.deepEqual(areas,['finishes']);assert.match(s.designProfileNote,/먼저 배치안/);
+ e.guidedKitchen=()=>true;
+ const req=actual('areaRequest',e)(s);
+ assert.equal(req.design_profile_id,undefined);assert.deepEqual(req.finishes,s.selected_finishes);
+ s.designProfilesScopeStatus='checked';
+ assert.equal(actual('areaRequest',e)(s).design_profile_id,profile.profile_id);
 });

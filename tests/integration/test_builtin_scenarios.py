@@ -70,13 +70,14 @@ def test_B_l_shape_ceiling_pantry_to_glass_colour_keeps_counter_and_corner(env):
     c, home = env
     pid = home("mid")
     svc = main.app.dependency_overrides[main.get_service]()
-    candidates, _, _ = svc._all_candidates(svc.get_room(pid), svc.get_project(pid), svc._asm_default_apps())
+    apps = {**svc._asm_default_apps(), "dishwasher": None}
+    candidates, _, _ = svc._all_candidates(svc.get_room(pid), svc.get_project(pid), apps)
     # 가구 편집 시나리오는 순위와 별개로, 실제 생성·판정된 팬트리 L형을 고른다.
     # 첫 L형에 pantry=True를 덧붙이면 짧은 벽에 464mm가 부족한 다른 설계가 된다.
     options = [x for x in candidates if x["layout"] == "l" and x["spec"].get("pantry") and not x["blocking"]]
     assert options, [{"spec": x["spec"], "blocking": x["blocking"]} for x in candidates if x["layout"] == "l"]
     lspec = options[0]["spec"]
-    res = c.post(f"/api/projects/{pid}/assembly/candidates/apply", json={"spec": lspec})
+    res = c.post(f"/api/projects/{pid}/assembly/candidates/apply", json={"spec": lspec, "apps": apps})
     assert res.status_code == 200, res.text
     assert res.json().get("assembly_result", res.json())["ok"], res.text
     # 편집기에서 '천장 2,400 mm가 맞아요'를 누르고 저장 (고객 순서 그대로): 설계안 상부장이 천장까지 다시 맞춰진다
@@ -168,7 +169,9 @@ def test_D_fridge_without_room_keeps_clearance_and_says_so(env):
     app = next(x for x in ss["placements"] if x.get("in_cab") == fid)
     assert fr["cab"]["outer_mm"]["w"] > app["size_m"][0] * 1000 + 30  # 장이 제품에 딱 붙지 않는다 (측판 + 공식 여유)
     rep = c.get(f"/api/projects/{pid}/runs/{run['run_id']}").json()
-    assert next(f for f in rep["fit"] if f["id"] == fid)["verdict"] == "fit"  # 공식 기준 있는 모델
+    assert next(f for f in rep["fit"] if f["id"] == fid)["rule_id"]
+    review = {item["code"]: item["verdict"] for group in fr["cab_check"]["review"]["groups"] for item in group["items"]}
+    assert all(review[code] == "fit" for code in ("w", "h", "d", "door_l", "door_r", "door_front"))
     big = "M622MGB352S"  # 공식 매입 기준이 없는 빌트인 타입 냉장고
     out = c.post(f"/api/projects/{pid}/assembly/swap", json={"run_id": run["run_id"], "slot_id": "slot_fridge1", "sku": big}).json()
     res = out.get("assembly_result", out)

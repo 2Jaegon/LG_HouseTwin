@@ -30,8 +30,16 @@ def is_bay_rule(rule: dict | None) -> bool:
 
 
 def propose_inner(rule: dict) -> dict:
-    """새 장 설계에서 제안하는 안쪽 치수 (규칙의 propose)."""
-    return {a: rule["inner"][a]["propose"] for a in "whd"}
+    """새 장 설계에서 제안하는 안쪽 치수: 규칙의 propose. 그 값이 적합 구간이 아니면(조건부: 도면·본체 기준이 다름) 그보다 큰
+    첫 적합 값으로 올린다. 새로 짜는 장이 처음부터 '더 띄워야 해요'가 뜨지 않게 (지예 12-22, G646GBB341 919 → 925)."""
+    out = {}
+    for a in "whd":
+        ax = rule["inner"][a]
+        p, b = ax["propose"], _band(ax["bands"], ax["propose"])
+        if b is not None and b["verdict"] != "fit":
+            p = min((x["from"] for x in ax["bands"] if x["verdict"] == "fit" and x.get("from", 0) > p), default=p)
+        out[a] = p
+    return out
 
 
 def _v(x):
@@ -243,6 +251,17 @@ def _front_items(rule: dict, cfg: dict, g: dict, ctx: dict, d_item: dict) -> lis
                            else "상판이 있는 하부장과 키큰 가전장은 앞면 줄이 원래 달라요. 하부장 깊이를 바꿀지 정해 주세요" if cross
                            else "'앞면 맞추기'를 누르면 옆 장 깊이를 맞춰 미리 보여 줘요", recheck="앞면을 맞추면 문 열림을 다시 봐요"))
     return out
+
+
+def fridge_wall_filler(rule: dict, cfg: dict) -> dict[str, int]:
+    """Minimum filler outside a centred appliance bay when its hinge faces a wall."""
+    door = rule["product"].get("door")
+    if not door:
+        return {}
+    gap = geometry(rule, cfg)["gap_mm"]
+    need = door["side_clear_mm"]
+    return {side: max(0, math.ceil(need - gap[side] - _side(cfg["parts"], side)))
+            for side in {leaf["hinge"] for leaf in door["leaves"]}}
 
 
 def _fridge_doors(rule: dict, cfg: dict, g: dict, ctx: dict) -> list[dict]:
@@ -459,22 +478,11 @@ def review(rule: dict, product, cfg: dict, ctx: dict | None = None) -> dict:
             "sources": rule["sources"], "moved_mm": moved, "checked_at": rule["checked_at"]}
 
 
-def design_inner(rule: dict) -> dict:
-    """새 장을 짤 때 잡는 안쪽 치수: 제안값이 '적합' 구간 밖이면 적합 구간이 시작하는 값을 쓴다.
-    G646GBB341 제안 폭 919(도어부 기준)는 본체 양옆이 2.5 mm라 옆 여유 4 mm에 모자란다. 925부터 적합이다."""
-    out = propose_inner(rule)
-    for a, v in out.items():
-        bands = rule["inner"][a]["bands"]
-        if (_band(bands, v) or {}).get("verdict") != "fit":
-            out[a] = next((b["from"] for b in bands if b["verdict"] == "fit" and "from" in b), v)
-    return out
-
-
 def propose_outer(rule: dict, cfg: dict) -> dict:
     """새 장 설계: 제안 안쪽 치수 + 판재 = 외경 (필러·마감판도 칸 바깥이라 안쪽은 그대로)."""
     p = cfg["parts"]
-    want = design_inner(rule)
-    top =p.get("upper_h", 0) if cfg["kind"] == "fridge" else p.get("counter", 0)
+    want = propose_inner(rule)
+    top = p.get("upper_h", 0) if cfg["kind"] == "fridge" else p.get("counter", 0)
     return {"w": _v(want["w"] + _side(p, "l") + _side(p, "r")), "h": _v(want["h"] + top), "d": _v(want["d"] + p.get("back", 0))}
 
 

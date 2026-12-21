@@ -80,6 +80,25 @@ def test_tall_side_right_mirrors_block():
     assert base[-2]["key"] == "fridge1" and base[-1]["role"] == "filler"
 
 
+@pytest.mark.parametrize(("side", "filler_end", "required"), [("l", 0, 100), ("r", -1, 110)])
+def test_fridge_at_wall_keeps_the_requested_hinge_clearance(side, filler_end, required):
+    fridge = {**FRIDGE, "wall_filler_mm": {"l": 100, "r": 110}}
+    p = fill_wall(ctx(tall=[fridge], tall_side=side))
+    assert p["ok"], p["issues"]
+    base = row(p)
+    assert base[filler_end]["role"] == "filler"
+    assert base[filler_end]["w"] == required
+    assert next(m for m in base if m["key"] == "fridge1")["w"] == FRIDGE["w"]
+
+
+@pytest.mark.parametrize("side", ["l", "r"])
+def test_authored_wall_roles_keep_wall_start_to_end_order(side):
+    plan = fill_wall(ctx(tall_side=side, base_order=["sink", "cooktop", "dishwasher"]))
+    assert plan["ok"], plan["issues"]
+    assert [m["key"] for m in row(plan) if m["key"] in ("sink", "dw", "cook")] == ["sink", "cook", "dw"]
+    assert sum(m["w"] for m in row(plan) if m["role"] == "prep") >= rule("prep_min_w")
+
+
 def test_door_splits_wall_and_is_never_blocked():
     door = {"id": "d1", "type": "door", "s0": 900, "s1": 1800, "y0": 0, "y1": 2100}
     p = fill_wall(ctx(length=6000, openings=[door]))
