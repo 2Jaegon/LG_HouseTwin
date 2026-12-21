@@ -2,7 +2,9 @@ import { needsSummary } from "./catalogconversation.js";
 // 화면: 우리 집 가상 리모델링 (제품 배치, 색·재질, 살아 보기)
 import { ringRadius } from "./rotring.js";
 import { $app, cleanup, LABEL, SOFT_FIT_NOTES, shownVerdict, CLEARANCE_OPEN, clearanceOpen, PURPOSE, USE, CATEGORY, CATEGORY_GROUP, DIM, OBJ, NOTE, esc, safeHex, safeHref, mm, api, apiUrl, post, put, toast, guard,
-  rememberHome, forgetHome, uiState, saveUiState, currentUser } from "./core.js";
+  rememberHome, forgetHome, uiState, saveUiState, currentUser, onAuth } from "./core.js";
+import { scanCandidates, ownedCandidates, itemFromScan, itemFromOwned, customItem, mineRows, sizeText, mergeItems, loadLocal, saveLocal,
+  CUSTOM_KINDS, skuOf } from "./belongings.js";
 import { wants } from "./prefs.js";
 import { compassNorth, northInfo } from "./north.js";
 import { josa } from "./josa.js";
@@ -979,6 +981,7 @@ export async function customer(pid) {
   const hangs = (sku) => mountOf(sku) === "wall" || !!decorOf(sku)?.hang; // 벽걸이 제품과 벽 후드
   const hungId = (id) => hangs(project?.scene_state.placements.find((q) => q.placement_id === id)?.sku);
   let lastHang = null; // 벽걸이 제품을 들고 있을 때 마지막으로 가리킨 벽 자리 {xz, yaw, base, wall}
+  let mineItems = currentUser() ? [] : loadLocal(), armedMine = null; // 내 짐 (아래 renderMine)
   let armed = null, selPl = null, selObj = null, drag = null, cat = typeof saved.cat === "string" ? saved.cat : "", catalog = [];
   const sims = new Set(); // 켜 둔 살아 보기 (채광·와이파이·동선을 같이 켤 수 있다)
   let openingDoors = null;
@@ -1132,6 +1135,7 @@ export async function customer(pid) {
     return near ? { ...near, base: base != null ? clampBase(base, item.h, near.h) : defaultBase(HOOD_SKUS.has(sku) ? "hood" : prodOf(sku)?.category, item.h, near.h) } : null;
   };
   const sizeArgs = (x) => (isDecor(x?.sku) && x.size_m ? { size_m: [...x.size_m] } : {});
+  const mineArg = (x) => (x?.mine_id ? { mine: { id: x.mine_id, label: x.label || "내 짐" } } : {}); // 되돌려 다시 놓아도 같은 짐
   const lgOnly = (pls) => pls.filter((x) => !isDecor(x.sku));
   const HINT = {
     move: "제품이나 가구를 누르면 고를 수 있어요. Shift를 누른 채(휴대폰은 빈 곳을 길게 누른 뒤) 끌면 여러 개를 한 번에 골라요",
@@ -1178,7 +1182,7 @@ export async function customer(pid) {
   let selBad = null;   // 옮기기·돌리기 미리 보기에서 막힌 것 {blocked: [{id, label, reason}], warnings, shift: [dx, dz] | null, turn: {pivot, ang} | null}
   const selObjOf = (id) => room?.objects.find((o) => o.object_id === id);
   const objHidden = (id) => (project?.scene_state.hidden_objects || []).includes(id);
-  const baseLabel = (id) => { const x = plOf(id); if (x) return decorOf(x.sku)?.name || prodOf(x.sku)?.name || "가구"; const o = selObjOf(id); return (o && objName(o)) || "기존 가구"; };
+  const baseLabel = (id) => { const x = plOf(id); if (x) return x.label || decorOf(x.sku)?.name || prodOf(x.sku)?.name || "가구"; const o = selObjOf(id); return (o && objName(o)) || "기존 가구"; };
   // 같은 이름이 여럿이면 번호를 붙인다 (의자 1·의자 2…). 목록·막힌 이유·지우기 확인에서 같은 번호
   const selLabel = (id) => {
     const name = baseLabel(id);
@@ -1586,7 +1590,7 @@ export async function customer(pid) {
     if (lastBlock === hit) return;
     lastBlock = hit;
     const x = plOf(hit), o = !x && room.objects.find((q) => q.object_id === hit);
-    const name = hit==='__floor__'?'도면 바깥 경계':x ? (decorOf(x.sku)?.name || prodOf(x.sku)?.name || "가구") : o ? objName(o) || "기존 가구" : "벽";
+    const name = hit==='__floor__'?'도면 바깥 경계':x ? (x.label || decorOf(x.sku)?.name || prodOf(x.sku)?.name || "가구") : o ? objName(o) || "기존 가구" : "벽";
     let side = "";
     if (normal && viewer) { // 닿은 쪽 = 빼내는 쪽의 반대. 지금 화면 기준으로 말한다
       const { fwd, right } = viewer.screenAxes(), dx = -normal[0], dz = -normal[1];
@@ -2202,7 +2206,131 @@ export async function customer(pid) {
     }));
     box.querySelector('[data-cart-go]')?.addEventListener('click',()=>setLibTab('lg',{reveal:true}));
   };
-  const syncCartTab = () => { const b=document.querySelector('#catalogDesignEntry [data-tab="cart"]'),n=inlineAppliances?.state().skus.length || 0; if(b)b.textContent=n?`담은 것 ${n}`:'담은 것'; };
+  const syncCartTab = () => { const b=document.querySelector('#catalogDesignEntry [data-tab="cart"]'),n=inlineAppliances?.state().skus.length || 0; if(b)b.textContent=n?`담은 것 ${n}`:'담은 것'; syncMineTab(); }; // 옆 '내 짐' 단추 숫자도 같이
+  // ---- 내 짐 (belongings.js): 스캔에서 찾은 가구·가전, 보유 가전, 치수로 만든 모의 가전을 모아 다른 집에도 놓는다 ----
+  // 로그인하면 계정에, 아니면 이 브라우저에 둔다. 로그인하면 이 브라우저에 담아 둔 것을 계정으로 옮기고 브라우저 쪽은 비운다
+  // (같은 브라우저를 다른 사람이 써도 짐이 남의 계정으로 섞이지 않게). 놓기는 다른 가구처럼 startPlace: 마우스를 따라오다 누르면 놓인다
+  // 든 것이 내 짐이면 armedMine = {id, label, size_m, sku}: 짐 크기 그대로 따라오고, 놓으면 어떤 짐인지 남긴다 (변수는 armed 옆에)
+  function heldMine(sku) { return armedMine && armedMine.sku === sku ? armedMine : null; }
+  function syncMineTab() { const b = document.querySelector('#catalogDesignEntry [data-tab="mine"]'); if (b) b.textContent = mineItems.length ? `내 짐 ${mineItems.length}` : "내 짐"; }
+  const mineSave = async (items) => {
+    const before = mineItems;
+    mineItems = items;
+    syncMineTab(); if (libTab === "mine") renderDecorLib();
+    if (!currentUser()) { saveLocal(undefined, items); return; }
+    try { await put("/api/me/belongings", { items }); }
+    catch (e) { mineItems = before; syncMineTab(); if (libTab === "mine") renderDecorLib(); toast(`내 짐을 저장하지 못했어요. 잠시 뒤 다시 해 주세요 (${e.message})`, true); }
+  };
+  const mineLoad = async () => {
+    if (!currentUser()) mineItems = loadLocal();
+    else {
+      try {
+        const got = (await api("/api/me/belongings")).items || [], guest = loadLocal();
+        mineItems = mergeItems(got, guest);
+        if (guest.length) { await put("/api/me/belongings", { items: mineItems }); saveLocal(undefined, []); } // 로그인 전에 담은 것도 계정으로
+      } catch { /* 계정 목록을 못 읽으면 지금 목록 그대로 둔다 */ }
+    }
+    if (!studio.isConnected) return;
+    syncMineTab(); if (libTab === "mine") renderDecorLib();
+  };
+  mineLoad();
+  cleanup.push(onAuth(() => { if (studio.isConnected) mineLoad(); }));
+  const mineHome = () => ({ pid, home: project?.name || "" });
+  // 짐 앞모습 비율 (폭 × 높이)을 같은 축척으로: 냉장고는 길쭉하게, 식탁은 납작하게 보인다
+  function mineBox(s) { const k = 36 / Math.max(2, s[0], s[1]); return `<i class="mine-box" aria-hidden="true"><b style="width:${Math.max(4, Math.round(s[0] * k))}px;height:${Math.max(3, Math.round(s[1] * k))}px"></b></i>`; }
+  const placeMine = (item) => {
+    const sku = skuOf(item);
+    if (!decorOf(sku)) { toast("이 짐 모양을 아직 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요", true); return; }
+    openLib(false);
+    startPlace(sku, { id: item.id, label: item.label, size_m: [...item.size_m], sku }); // 다른 가구와 같은 길: PC는 마우스를 따라오다 누르면 놓인다
+    if (armed === sku) setHint(`${item.label}${eul(item.label)} 놓을 곳을 누르세요 · R 회전 · Esc 취소`);
+  };
+  function renderMine(box) {
+    const MINE_NOTE = { scan: "스캔한 자리", away: "치움", placed: "이 집에 놓음" };
+    if (!project || !room) { box.innerHTML = `<p class="cart-empty">집을 불러오는 중이에요</p>`; return; }
+    const ss = project.scene_state, hidden = ss.hidden_objects || [];
+    const rows = mineRows(mineItems, { pid, placements: ss.placements, hidden });
+    const scans = scanCandidates(room.objects, { pid, items: mineItems, hidden, joined: (room.joined_groups || []).flatMap((g) => g.object_ids || []) }), owned = ownedCandidates(homeInfo?.owned || [], { pid, items: mineItems });
+    const fresh = [...scans.filter((c) => !c.taken), ...owned.filter((c) => !c.taken)];
+    const from = (it) => (it.kind === "custom" ? "직접 만듦" : it.from?.pid === pid ? "이 집" : it.from?.home ? `${it.from.home}에서` : "다른 집에서");
+    const act = (r) => {
+      const id = esc(r.item.id);
+      if (r.state === "scan") return `<button class="ghost small" data-mine-away="${id}" title="이 집에서 치워요. 짐 목록에는 남아요">치우기</button>`;
+      if (r.state === "placed") return `<button class="ghost small" data-mine-see="${id}">보기</button><button class="ghost small" data-mine-away="${id}" title="이 집에서 빼요. 짐 목록에는 남아요">치우기</button>`;
+      return `${r.state === "away" ? `<button class="ghost small" data-mine-back="${id}" title="스캔한 자리로 되돌려요">제자리</button>` : ""}<button class="primary small" data-mine-place="${id}" title="마우스를 따라오다 누르는 곳에 놓여요">놓기</button>`;
+    };
+    const head = (t, n, tip, extra = "") => `<div class="mine-head"><h3 title="${esc(tip)}">${t} <span class="count">${n}</span></h3>${extra}</div>`;
+    box.innerHTML = `<section class="mine" aria-label="내 짐">
+      ${head("내 짐", mineItems.length, currentUser() ? "담은 가구·가전이에요. 계정에 저장돼서 다른 집을 열어도 그대로 있어요" : "담은 가구·가전이에요. 로그인하지 않으면 이 브라우저에만 저장돼요")}
+      ${rows.length ? `<ul class="cart-list" aria-label="내 짐 목록">${rows.map((r) => `<li class="cart-row mine-row${heldMine(skuOf(r.item))?.id === r.item.id ? " armed" : ""}">${mineBox(r.item.size_m)}
+        <span class="cart-nm"><b>${esc(r.item.label)}</b><small>${sizeText(r.item.size_m)} · ${esc(MINE_NOTE[r.state] || from(r.item))}</small></span>
+        <span class="cart-act">${act(r)}<button class="ghost small mine-x" data-mine-drop="${esc(r.item.id)}" title="내 짐에서 빼기" aria-label="${esc(r.item.label)} 내 짐에서 빼기">✕</button></span></li>`).join("")}</ul>`
+        : `<p class="cart-empty">아직 담은 짐이 없어요</p>`}
+      ${scans.length || owned.length ? head("이 집에서 찾은 것", fresh.length, "스캔에서 찾은 가구·가전과 우리 집 정보에 적은 보유 가전이에요. 담으면 다른 집에도 놓을 수 있어요",
+        fresh.length > 1 ? `<button class="ghost small" data-mine-all>모두 담기</button>` : "") : ""}
+      ${fresh.length ? `<ul class="cart-list" aria-label="담을 수 있는 것">${fresh.map((c) => `<li class="cart-row">${mineBox(c.size_m)}
+        <span class="cart-nm"><b>${esc(c.label)}</b><small>${sizeText(c.size_m)} · ${c.owned_id ? "보유 가전" : c.hidden ? "치움" : "스캔"}</small></span>
+        <span class="cart-act"><button class="ghost small" data-mine-take="${esc(c.object_id || c.owned_id)}" data-mine-src="${c.owned_id ? "owned" : "scan"}">담기</button></span></li>`).join("")}</ul>`
+        : scans.length || owned.length ? `<p class="cart-empty">이 집 물건은 모두 담았어요</p>` : ""}
+      <details class="mine-new"><summary title="사려는 다른 회사 가전처럼 모델이 없는 것도 치수만 넣으면 만들어요">모의 가전 만들기</summary>
+        <form class="mine-form" novalidate>
+          <label class="mine-f mine-wide">종류<select name="kind">${CUSTOM_KINDS.map((k) => `<option value="${k.key}">${esc(k.label)}</option>`).join("")}</select></label>
+          <label class="mine-f mine-wide">이름<input name="label" maxlength="40" placeholder="비우면 종류 이름" autocomplete="off"></label>
+          ${[["w", "가로"], ["h", "높이"], ["d", "깊이"]].map(([k, t]) => `<label class="mine-f">${t}<span class="won-in"><input name="${k}" inputmode="numeric" autocomplete="off" aria-label="${t} (mm)"><i>mm</i></span></label>`).join("")}
+          <p class="mine-err" role="alert" hidden></p>
+          <div class="mine-go"><button type="submit" class="ghost small" value="keep">만들기</button><button type="submit" class="primary small" value="place">만들고 놓기</button></div>
+        </form></details>
+    </section>`;
+    const find = (id) => mineItems.find((x) => x.id === id);
+    box.querySelectorAll("[data-mine-place]").forEach((b) => (b.onclick = () => { const it = find(b.dataset.minePlace); if (it) placeMine(it); }));
+    box.querySelectorAll("[data-mine-see]").forEach((b) => (b.onclick = () => {
+      const x = ss.placements.find((q) => q.mine_id === b.dataset.mineSee); if (!x) return;
+      selPl = x.placement_id; selObj = null; viewer.lookAt?.(x.center_xz); setTab("sel"); renderInspector(); draw();
+    }));
+    box.querySelectorAll("[data-mine-away]").forEach((b) => (b.onclick = guard(async () => {
+      const it = find(b.dataset.mineAway); if (!it) return;
+      b.disabled = true;
+      const pl = ss.placements.filter((q) => q.mine_id === it.id);
+      if (pl.length) { // 이 집에 놓은 짐: 빼기 (되돌리기로 다시 놓인다)
+        for (const x of pl) { rememberRemoval(x.placement_id); await api(`/api/projects/${pid}/placements/${x.placement_id}`, { method: "DELETE" }); if (selPl === x.placement_id) selPl = null; }
+      } else { // 이 집 스캔 물건: 숨기기 (가구 치우기와 같다)
+        remember({ kind: "objShow", id: it.from.object_id });
+        await put(`/api/projects/${pid}/objects/${it.from.object_id}/hidden`, { hidden: true });
+        if (selObj === it.from.object_id) selObj = null;
+      }
+      toast(`${it.label}${eul(it.label)} 치웠어요. 내 짐에는 남아 있어요`);
+      await refresh(true);
+    })));
+    box.querySelectorAll("[data-mine-back]").forEach((b) => (b.onclick = guard(async () => {
+      const it = find(b.dataset.mineBack); if (!it?.from?.object_id) return;
+      b.disabled = true;
+      remember({ kind: "objHide", id: it.from.object_id });
+      await put(`/api/projects/${pid}/objects/${it.from.object_id}/hidden`, { hidden: false });
+      await refresh(true);
+    })));
+    box.querySelectorAll("[data-mine-drop]").forEach((b) => (b.onclick = () => {
+      const it = find(b.dataset.mineDrop); if (!it) return;
+      if (!confirm(`'${it.label}'${eul(it.label)} 내 짐에서 뺄까요? 집에 놓은 것은 그대로 있어요`)) return;
+      mineSave(mineItems.filter((x) => x.id !== it.id));
+    }));
+    const take = (c) => (c.owned_id ? itemFromOwned(c, mineHome()) : itemFromScan(c, mineHome()));
+    box.querySelectorAll("[data-mine-take]").forEach((b) => (b.onclick = () => {
+      const c = (b.dataset.mineSrc === "owned" ? owned.find((x) => x.owned_id === b.dataset.mineTake) : scans.find((x) => x.object_id === b.dataset.mineTake));
+      if (c) { mineSave([...mineItems, take(c)]); toast(`${c.label}${eul(c.label)} 내 짐에 담았어요`); }
+    }));
+    box.querySelector("[data-mine-all]")?.addEventListener("click", () => { mineSave([...mineItems, ...fresh.map(take)]); toast(`${fresh.length}개를 내 짐에 담았어요`); });
+    const form = box.querySelector(".mine-form");
+    form.onkeydown = (e) => e.stopPropagation(); // 치수를 적는 동안 R·Delete 같은 편집 단축키가 돌지 않게
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      const f = new FormData(form), r = customItem({ kind: f.get("kind"), label: f.get("label"), w: f.get("w"), h: f.get("h"), d: f.get("d") });
+      const err = form.querySelector(".mine-err");
+      if (!r.ok) { err.textContent = r.error; err.hidden = false; return; } // 적은 값은 그대로 두고 틀린 것만 알린다
+      mineSave([...mineItems, r.item]);
+      toast(`${r.item.label}${eul(r.item.label)} 만들었어요 (${sizeText(r.item.size_m)})`);
+      if (e.submitter?.value === "place") placeMine(r.item);
+    };
+  }
   function renderDecorLib() {
     const box = document.getElementById("decorLib");
     syncCartTab();
@@ -2214,6 +2342,7 @@ export async function customer(pid) {
     renderDesignEntry();
     if (libTab === "finish") { renderFinishes(); return; }
     if (libTab === "cart") { renderCart(box); return; }
+    if (libTab === "mine") { renderMine(box); return; }
     syncLightView();
     const groups = libTab === "all" ? [...SECTION.filter(([g])=>['furniture','storage'].includes(g)),...SECTION.filter(([g])=>!['furniture','storage'].includes(g))] : libTab === "furniture" ? SECTION.filter(([g])=>['furniture','storage'].includes(g)&&(furnitureGroup==='all'||furnitureGroup===g)) : SECTION.filter(([g]) => g === libTab && !(g === "decor" && decorPick && decorPick !== "items"));
     const legacyBuiltins=decorList.filter(d=>decorLibraryGroup(d)==='builtin'&&d.listed!==false&&!d.v2).map(tileHtml).join('');
@@ -2714,6 +2843,7 @@ export async function customer(pid) {
   // 자리는 서버를 기다리지 않고 바로 옮기고, 들어가는지 색만 서버 판정이 오면 바꾼다. 누르면 그 자리에 놓인다
   let armedYaw = Math.PI / 2, armedVerdict = "unknown", lastHover = null;
   const armedSize = (sku) => {
+    if (heldMine(sku)) return heldMine(sku).size_m;
     if (cabFit && cabSku === cabFit.sku && cabKindOf(sku) === cabFit.kind) return cabFit.size_m;
     const d = isDecor(sku) ? decorOf(sku)?.size_mm : prodOf(sku)?.product_dims_mm;
     return d?.w && d?.h && d?.d ? [d.w / 1000, d.h / 1000, d.d / 1000] : null;
@@ -2774,7 +2904,7 @@ export async function customer(pid) {
       return;
     }
     const a = snapAt(armed, size, p, armedYaw) || { xz: p, yaw: armedYaw };
-    preview({ sku: armed, center_xz: a.xz, yaw_rad: a.yaw, snap: false, slot: !!a.slot }, (r) => { // 판정 색과 남는 틈
+    preview({ sku: armed, center_xz: a.xz, yaw_rad: a.yaw, snap: false, slot: !!a.slot, ...(size && armed.startsWith("decor:") ? { size_m: size } : {}) }, (r) => { // 가구는 든 크기 그대로 (내 짐은 짐 크기) // 판정 색과 남는 틈
       if (!armed || !hovering) return;
       armedVerdict = r.verdict;
       showFollow(r.pose.center_xz, r.pose.yaw_rad, size || r.size_m, armedVerdict, armed, r.base_m || 0, a.carve);
@@ -2892,7 +3022,7 @@ export async function customer(pid) {
   const rememberRemoval = (plid) => {
     const x = project.scene_state.placements.find((q) => q.placement_id === plid);
     if (x?.cab) { remember(cabAddStep(x)); return; }
-    if (x && !x.zone_id) remember({ kind: "add", id: plid, body: { sku: x.sku, center_xz: [...x.center_xz], yaw_rad: x.yaw_rad, snap: false, slot: false, ...sizeArgs(x), ...(x.hung ? { base_m: x.base_m || 0 } : {}), ...(x.color ? { color: x.color } : {}) } });
+    if (x && !x.zone_id) remember({ kind: "add", id: plid, body: { sku: x.sku, center_xz: [...x.center_xz], yaw_rad: x.yaw_rad, snap: false, slot: false, ...sizeArgs(x), ...mineArg(x), ...(x.hung ? { base_m: x.base_m || 0 } : {}), ...(x.color ? { color: x.color } : {}) } });
   };
   // 단계 하나를 되돌리고, 그 반대 단계를 돌려준다 (되돌리기 ↔ 다시 실행)
   const sourceObjectId = (source, outcome) => {
@@ -2952,7 +3082,7 @@ export async function customer(pid) {
       await api(`/api/projects/${pid}/placements/${id}`, { method: "DELETE" });
       if (selPl === id) selPl = null;
       if (back) return back;
-      return x && { kind: "add", id, body: { sku: x.sku, center_xz: [...x.center_xz], yaw_rad: x.yaw_rad, snap: false, slot: false, ...sizeArgs(x), ...(x.hung ? { base_m: x.base_m || 0 } : {}), ...(x.color ? { color: x.color } : {}) }, ...(isDecor(x.sku) && x.hex ? { hex: x.hex } : {}), ...(isDecor(x.sku) && x.part_colors ? { parts: { ...x.part_colors } } : {}), ...(x.top_hex ? { top_hex: x.top_hex } : {}) };
+      return x && { kind: "add", id, body: { sku: x.sku, center_xz: [...x.center_xz], yaw_rad: x.yaw_rad, snap: false, slot: false, ...sizeArgs(x), ...mineArg(x), ...(x.hung ? { base_m: x.base_m || 0 } : {}), ...(x.color ? { color: x.color } : {}) }, ...(isDecor(x.sku) && x.hex ? { hex: x.hex } : {}), ...(isDecor(x.sku) && x.part_colors ? { parts: { ...x.part_colors } } : {}), ...(x.top_hex ? { top_hex: x.top_hex } : {}) };
     }
     if (step.kind === "site") { // 자리 실측: 그때 잰 값으로 (없었으면 지우기)
       const site = (opt) => (step.wall ? api(`/api/projects/${pid}/walls/${step.wall}/site?x=${step.at[0]}&y=${step.at[1]}`, opt)
@@ -3157,8 +3287,9 @@ export async function customer(pid) {
       return;
     }
     const sn = snapAt(sku, armedSize(sku), p, yaw0); // 미리 보기에서 붙어 있던 그 자리에 놓는다
+    const mine = heldMine(sku), mineBody = mine ? { size_m: mine.size_m, mine: { id: mine.id, label: mine.label } } : {};
     // 붙은 자리든 아니든 미리 보기에 보이던 자리 그대로 놓는다 (서버가 다시 벽에 붙이면 본 자리와 달라진다)
-    const r = await post(`/api/projects/${pid}/placements`, sn ? { sku, center_xz: sn.xz, yaw_rad: sn.yaw, snap: false, slot: !!sn.slot } : { sku, center_xz: p, yaw_rad: yaw0, snap: false, slot: false });
+    const r = await post(`/api/projects/${pid}/placements`, sn ? { sku, center_xz: sn.xz, yaw_rad: sn.yaw, snap: false, slot: !!sn.slot, ...mineBody } : { sku, center_xz: p, yaw_rad: yaw0, snap: false, slot: false, ...mineBody });
     if (shutsDoor(r.placement)) { // 놓지 않고 그대로 들고 있게 한다
       await applyStep(withSlot({ kind: "remove", id: r.placement.placement_id }, r));
       toast(`${DOOR_SHUT}. 문 앞을 비워 주세요`);
@@ -3166,8 +3297,8 @@ export async function customer(pid) {
       return;
     }
     remember(withSlot({ kind: "remove", id: r.placement.placement_id }, r));
-    selPl = r.placement.placement_id; selObj = null; armed = null; ghost(null); setTab("sel");
-    placedToast(r.placement.placement_id, `${nameOf(sku)}: ${LABEL[r.placement.verdict]}`);
+    selPl = r.placement.placement_id; selObj = null; armed = null; armedMine = null; ghost(null); setTab("sel");
+    placedToast(r.placement.placement_id, `${mine ? mine.label : nameOf(sku)}: ${LABEL[r.placement.verdict]}`);
     setHint(); renderLib();
     await refresh(true);
   });
@@ -3990,12 +4121,15 @@ export async function customer(pid) {
   let lastPlaced = null;
   const placedToast = (id, text) => { lastPlaced = { id, text }; toast(text); };
   const autoPlace = guard(async (sku, size_m = null) => {
+    const mine = heldMine(sku), nm = mine ? mine.label : nameOf(sku); // 든 것이 내 짐이면 짐 크기·이름·번호 그대로
+    if (mine) size_m = mine.size_m;
     if (cabKindOf(sku)) { const r = await placeCab(sku, null); viewer.lookAt(r.placement.center_xz, LOOK_NEAR_M); return; }
-    toast(`${nameOf(sku)} 놓을 자리를 찾고 있어요…`); // 목록이 닫혀 누른 버튼이 안 보이니, 기다리는 동안 알림으로
-    const r = await post(`/api/projects/${pid}/auto-place`, { sku, ...(size_m ? { size_m } : {}) });
+    toast(`${nm} 놓을 자리를 찾고 있어요…`); // 목록이 닫혀 누른 버튼이 안 보이니, 기다리는 동안 알림으로
+    const r = await post(`/api/projects/${pid}/auto-place`, { sku, ...(size_m ? { size_m } : {}), ...(mine ? { mine: { id: mine.id, label: mine.label } } : {}) });
+    if (mine) armedMine = null;
     remember(withSlot({ kind: "remove", id: r.placement.placement_id }, r));
     selPl = r.placement.placement_id; selObj = null; armed = null; ghost(null);
-    placedToast(r.placement.placement_id, placedText(`${nameOf(sku)}${eul(nameOf(sku))}`, r.area)); // 'OO에 놓았어요' · 'OO 영역에 자리가 없어 다른 곳에…'
+    placedToast(r.placement.placement_id, placedText(`${nm}${eul(nm)}`, r.area)); // 'OO에 놓았어요' · 'OO 영역에 자리가 없어 다른 곳에…'
     setHint(); renderLib();
     await refresh(true);
     viewer.lookAt(r.placement.center_xz, LOOK_NEAR_M); // 놓인 자리로 시점을 옮기고 다가가서 어디 놓였는지 바로 보이게
@@ -4117,7 +4251,8 @@ export async function customer(pid) {
   };
   // 배치하기 (12-15 지예): 추천 자리에 바로 놓지 않는다. PC는 제품이 마우스를 따라오다 누른 자리에 놓이고, 놓은 뒤에는 끌어서 옮긴다.
   // 휴대폰은 화면 가운데에서 시작해 바닥을 누른 곳으로 옮긴다. 상판·천장·문 자리처럼 설치면을 골라야 하는 제품과 영역 설계는 미리보기로
-  const startPlace = (sku) => {
+  const startPlace = (sku, mine = null) => { // mine: 내 짐을 들 때 {id, label, size_m, sku} (그 밖의 제품은 늘 비운다)
+    armedMine = mine;
     if (prodOf(sku)?.withdrawn) { toast("기존 설계에서 유지하는 모델이에요", true); return; }
     if(!armedSize(sku)){toast('치수가 없어 놓을 수 없어요',true);return;}
     const hover=globalThis.matchMedia?.('(hover: hover)').matches ?? true,surface=catalogRequiredSurface(sku);
@@ -4205,7 +4340,9 @@ export async function customer(pid) {
         if (into?.placement_id !== checked.cabinet_id) throw new Error("맞춤장 상태가 바뀌었어요. 지금 자리를 다시 확인해 주세요");
         return putInCab(into, body.sku);
       }
-      const r=await post(`/api/projects/${pid}/placements`,body);
+      const mine=heldMine(body.sku); // 터치 화면에서 든 내 짐도 짐 크기·번호 그대로
+      const r=await post(`/api/projects/${pid}/placements`,mine?{...body,size_m:mine.size_m,mine:{id:mine.id,label:mine.label}}:body);
+      if(mine)armedMine=null;
       remember(withSlot({kind:'remove',id:r.placement.placement_id},r));
       selPl=r.placement.placement_id;selObj=null;setTab('sel');refresh(true).then(()=>renderInspector()).catch(e=>toast(e.message,true));return r;
     },
@@ -5270,7 +5407,7 @@ export async function customer(pid) {
     if (armed) {
       showRing(null);
       actBar.hidden = false;
-      actBar.innerHTML = `<span class="act-tag">${esc(nameOf(armed))}</span>
+      actBar.innerHTML = `<span class="act-tag">${esc(heldMine(armed)?.label || nameOf(armed))}</span>
         <button class="primary small" id="actAuto">알맞은 자리에 놓기</button><button class="ghost small" id="actCancel">취소</button>`;
       document.getElementById("actAuto").onclick = () => autoPlace(armed);
       document.getElementById("actCancel").onclick = () => { armed = null; cabSku = null; cabFit = null; ghost(null); setHint(); renderLib(); };
@@ -5517,7 +5654,7 @@ export async function customer(pid) {
         altShown = null;
         // 되돌리기: 새 제품을 지우고 원래 제품을 원래 자리에 다시 놓는다
         remember({ kind: "multi", steps: [{ kind: "remove", id: r.placement.placement_id },
-          { kind: "add", id: x.placement_id, body: { sku: x.sku, center_xz: [...x.center_xz], yaw_rad: x.yaw_rad, snap: false, slot: false, ...sizeArgs(x), ...(x.hung ? { base_m: x.base_m || 0 } : {}), ...(x.color ? { color: x.color } : {}) } }] });
+          { kind: "add", id: x.placement_id, body: { sku: x.sku, center_xz: [...x.center_xz], yaw_rad: x.yaw_rad, snap: false, slot: false, ...sizeArgs(x), ...mineArg(x), ...(x.hung ? { base_m: x.base_m || 0 } : {}), ...(x.color ? { color: x.color } : {}) } }] });
         selPl = r.placement.placement_id;
         toast(r.placement.verdict === "fit" ? "같은 자리에 바꿔 놓았어요" : "바꿔 놓았어요. 남은 설치 전 확인을 봐 주세요");
         await refresh(true);

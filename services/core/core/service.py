@@ -2889,7 +2889,10 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
 
     def place_at(self, pid: str, sku: str, center_xz, yaw_rad: float = 0.0, snap: bool = True,
                  color: str | None = None, wall_id: str | None = None, size_m=None, base_m: float | None = None,
-                 slot: bool = True, strict: bool = False, installation_surface: dict | None = None) -> dict:
+                 slot: bool = True, strict: bool = False, installation_surface: dict | None = None,
+                 mine: dict | None = None) -> dict:
+        if mine and not is_decor(sku):
+            raise Invalid("내 짐은 가구 모양으로만 놓을 수 있어요")
         prod, room, p = self._item(sku, size_m), self.get_room(pid), self.get_project(pid)
         if strict:
             return self._catalog_place(pid, p, room, prod, center_xz, yaw_rad, color, base_m, installation_surface)
@@ -2914,6 +2917,8 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             x["float" if prod.category == ISLAND_HOOD else "hung"] = True
         if is_decor(sku):
             x["kind"] = "decor"  # 꾸미기 가구: 주문·설치 신청에 넣지 않는다
+        if mine:  # 내 짐: 어떤 짐인지와 이름을 남겨 짐 목록에 '이 집에 놓음'으로 보인다
+            x["mine_id"], x["label"] = mine["id"], mine["label"]
         p["scene_state"]["placements"].append(x)
         if self._undersink(sku) or (needs_counter(prod) and not r.on):  # 인덕션을 조리대 없는 곳에 놓으면 하부장을 같이
             self._add_sink_cabinet(room, p, x)
@@ -3045,7 +3050,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             r = bay  # 장 줄 옆에 빈자리가 없으면 장 한 칸을 내어 그 안에
         return r
 
-    def auto_place(self, pid: str, sku: str, color: str | None = None, size_m=None) -> dict:
+    def auto_place(self, pid: str, sku: str, color: str | None = None, size_m=None, mine: dict | None = None) -> dict:
         """벽을 따라 가장 잘 들어가는 자리를 찾아 놓는다 (러그는 방 가운데). 어디에도 안 들어가면 Invalid."""
         prod, room, p = self._item(sku, size_m), self.get_room(pid), self.get_project(pid)
         if is_hood(prod):  # 후드: 후드 없는 인덕션이 있으면 그 후보 자리에 단다 (목록에서 고른 것이 곧 확정)
@@ -3056,7 +3061,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         if r is None:
             raise Invalid("이 집에서 들어가는 자리를 못 찾았어요. 가구를 치우거나 다른 크기를 골라 보세요")
         out = self.place_at(pid, sku, list(r.pose.center_xz), r.pose.yaw_rad, snap=False, color=color,
-                            wall_id=r.pose.wall_id, size_m=size_m)
+                            wall_id=r.pose.wall_id, size_m=size_m, mine=mine)
         out["area"] = self._area_note(region, first)  # 화면이 'OO에 놓았어요'·'OO 영역에 자리가 없어…'를 고른다
         return out
 
