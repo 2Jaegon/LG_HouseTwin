@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 const source=fs.readFileSync(new URL('../../apps/web/js/remodel.js',import.meta.url),'utf8');
-const armFor=(module,env)=>vm.runInNewContext('({'+source.split(`=${module}(`)[1].match(/arm:fn=>\{[^\n]+/)[0]+'})',env).arm;
+const armFor=(module,env)=>vm.runInNewContext('({'+source.split(`=${module}(`)[1].match(/arm:(?:fn|\(fn,o={}\))=>\{[^\n]+/)[0]+'})',env).arm;
 for(const module of ['mountLighting','mountCurtains']){
   test(`${module}로 전환하면 카탈로그 미리보기·문 패널을 끝내고 설치면을 고른다`,()=>{
     const calls=[],env={cancelCatalog:()=>{calls.push('cancel');return true;},openingDoors:{close:()=>calls.push('closeDoor')},arm:()=>calls.push('arm'),viewer:{cancelHold(){},setWindowPick(){}},
