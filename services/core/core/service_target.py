@@ -21,6 +21,7 @@ KIND_KO = {"placement": "놓은 것", "object": "스캔 가구", "opening": "문
            "curtain": "커튼", "group": "세트", "owned": "가진 가전"}
 OPENING_KO = {"door": "문", "window": "창", "opening": "트인 곳"}
 EDITABLE = ("placement", "object", "group")
+BEHIND_M = 0.5  # 맞춤장: 가구 뒷면과 등 뒤 벽 사이가 이 안이면 그 벽에 기댄 것
 CLEAR_SCENE = re.compile(
     r"(?:(?:이 집에|집에|현재|지금|기존)\s*)*"
     r"(?:(?:올라와|놓여|배치돼|배치되어)\s*)?(?:있는\s*)?"
@@ -153,10 +154,38 @@ class TargetMixin:
         """맞춤장 설계: 고른 벽(문·창이면 그 문·창이 달린 벽). 장은 만들지 않고 화면이 그 벽 편집기를 연다"""
         ops = {o.opening_id: o.wall_id for o in self.get_room(pid).openings}
         t = next((t for t in targets if t["kind"] == "wall" or (t["kind"] == "opening" and ops.get(t["id"]))), None)
-        if t is None:
-            return {"message": "맞춤장은 벽에 짜요. 포인터로 벽을 골라 주세요."}
-        wall_id = t["id"] if t["kind"] == "wall" else ops[t["id"]]
-        return {"open_run": {"wall_id": wall_id}, "message": f"{name(t)}{'' if t['kind'] == 'wall' else '이 달린 벽'}에 맞춤장 설계를 열게요."}
+        if t is not None:
+            wall_id = t["id"] if t["kind"] == "wall" else ops[t["id"]]
+            return {"open_run": {"wall_id": wall_id}, "message": f"{name(t)}{'' if t['kind'] == 'wall' else '이 달린 벽'}에 맞춤장 설계를 열게요."}
+        # 벽 앞 가구·제품을 누른 경우: 그것이 등을 댄 벽 (벽 앞에 놓인 것을 누르면 포인터가 그것을 집는다)
+        for t in targets:
+            w = self._wall_behind(pid, t)
+            if w is not None:
+                return {"open_run": {"wall_id": w}, "message": f"{name(t)} 뒤 벽에 맞춤장 설계를 열게요."}
+        return {"message": "맞춤장은 벽에 짜요. 포인터로 벽이나 벽 앞 가구를 골라 주세요."}
+
+    def _wall_behind(self, pid: str, t: dict) -> str | None:
+        """가구·제품·세트가 등을 댄 벽 id. 등 뒤 벽이 뒷면에서 BEHIND_M 넘게 떨어져 있으면 None"""
+        from recommender import geometry as g
+        from recommender.site import behind_wall
+        room = self.get_room(pid)
+        if t["kind"] == "object":
+            o = next((o for o in room.objects if o.object_id == t["id"]), None)
+            if o is None:
+                return None
+            # 스캔 가구 정면은 (-sin, cos) (worker/orient.front_of) → 제품과 같은 (cos, sin) 각으로
+            at, yaw, depth = (o.position[0], o.position[2]), math.atan2(math.cos(o.yaw_rad), -math.sin(o.yaw_rad)), o.bbox_m.d
+        elif t["kind"] in ("placement", "group"):
+            p = self.get_project(pid)
+            pl_id = next(g_["ids"][0] for g_ in self._groups(p) if g_["group_id"] == t["id"]) if t["kind"] == "group" else t["id"]
+            x = self._find_placement(p, pl_id)
+            at, yaw, depth = tuple(x["center_xz"]), x["yaw_rad"], (x.get("size_m") or [0, 0, 0.6])[2]
+        else:
+            return None
+        w = behind_wall(room, at, yaw)
+        if w is None or g.point_segment_distance(at, tuple(w.start), tuple(w.end)) > depth / 2 + (w.thickness_m or 0) / 2 + BEHIND_M:
+            return None
+        return w.wall_id
 
     def _target_apply(self, pid: str, t: dict, act) -> str:
         from .service import Invalid  # 순환 import 피하기
