@@ -21,6 +21,7 @@ HIST_MAX = 10
 KITCHEN_MANUAL_KINDS = frozenset({
     "fridge", "dishwasher", "sink", "drawer", "base", "wall", "pantry", "glass_wall",
     "glass_tall", "corner", "oven_tall", "cooktop_base", "hood_cab",
+    "tall", "appliance_tall", "filler",  # 하우니가 주방 벽에 놓는 키큰장·가전장·틈막이판
 })
 STATE_KEYS = ("placements", "cab_runs", "kitchen_assembly", "kitchen")
 # 하우니 설계안(service_design)은 벽지·바닥도 바꾼다. 그 적용을 되돌릴 때만 마감까지 되돌린다
