@@ -311,3 +311,28 @@ def test_base_cabinets_beside_a_fridge_bay_keep_counter_depth(svc, house):
     plan = svc.cab_plan(pid, wid, KITCHEN_SIDE, {"apps": ["G646GBB341"], "fill": "base"})
     base = [m for m in plan["rows"]["base"] if not m.get("app")]
     assert base and all((m.get("outer_mm") or {}).get("d") in (None, 600) for m in base)
+
+
+def test_a_deeper_kimchi_bay_pulls_the_whole_tall_run_to_its_depth_and_height(svc, house):
+    # 냉장고장 옆에 김치냉장고 칸을 더하면 김치냉장고 칸(787)이 냉장고 칸(720)보다 67 mm 튀어나오고 윗면도 31 mm 높았다
+    # (지예 12-22 '그냥 추가만 하면 어쩌자는 거야'). 가장 깊은·높은 칸에 냉장고 칸까지 맞춘다 (위 수납장 높이로)
+    pid, wid = house
+    plan = svc.cab_plan(pid, wid, KITCHEN_SIDE, {"apps": ["G646GBB341", "Z330MEEF11"], "fill": "tall"})
+    assert sum(1 for m in plan["rows"]["base"] if m.get("app")) == 2, plan["message"]
+    svc.confirm_run(pid, {"wall_id": plan["wall_id"], "absolute": True, "room": plan["room"],
+                          "inward_xz": plan["inward_xz"], "rows": plan["rows"]})
+    pl = svc.get_project(pid)["scene_state"]["placements"]
+    cabs = [y for y in pl if y.get("cab")]
+    assert len({y["cab"]["outer_mm"]["d"] for y in cabs}) == 1, [y["cab"]["outer_mm"] for y in cabs]
+    assert len({(y["cab"].get("base_mm") or 0) + y["cab"]["outer_mm"]["h"] for y in cabs}) == 1
+    fr = next(y for y in cabs if (y["cab"].get("app") or {}).get("sku") == "G646GBB341" or y["cab"]["kind"] == "fridge"
+              and any(a.get("in_cab") == y["placement_id"] and a["sku"] == "G646GBB341" for a in pl))
+    inner = fr["cab"]["outer_mm"]["h"] - fr["cab"]["parts"]["upper_h"]
+    assert inner == 1869  # 냉장고 칸 안쪽 높이는 그대로, 위 수납장만 커진다
+    # 두 가전 문 앞면이 한 줄 (벽에서 같은 거리)
+    apps = [a for a in pl if a.get("sku") in ("G646GBB341", "Z330MEEF11")]
+    fronts = [round((a["center_xz"][0] + a["size_m"][2] / 2) * 1000) for a in apps]
+    assert max(fronts) - min(fronts) <= 5, fronts
+    for a in apps:
+        r = svc.pose_check(pid, a["sku"], a["center_xz"], a["yaw_rad"], placement_id=a["placement_id"])
+        assert all(g.get("ok") is not False for g in r["gaps"].values()), (a["sku"], r["gaps"])
