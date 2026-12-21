@@ -98,10 +98,12 @@ test('평면도에서 하우니 영역을 누르면 가구 드래그 대신 같�
 });
 test('평면도에서 하우니 포인터로 벽·문·가구를 누르면 그 대상을 포인터에 넘기고 다른 편집으로 가지 않는다',()=>{
  const begin=source.indexOf('svg.onpointerdown = (e) => {'),end=source.indexOf('\n  svg.onpointermove',begin),picked=[];
- const scope={homeDock:null,pv:{toWorld:()=>[6,5]},curtainArm:null,lightArm:null,room:{openings:[{opening_id:'d1',wall_id:'w2'}]},aimPick:(h,p)=>picked.push([h,p]),
+ let near=null; // 평면도 벽 선 옆을 누른 것: 가까운 벽 (areas.wallNear)
+ const scope={homeDock:null,pv:{toWorld:()=>[6,5]},curtainArm:null,lightArm:null,room:{openings:[{opening_id:'d1',wall_id:'w2'}],walls:[]},aimPick:(h,p)=>picked.push([h,p]),wallNear:()=>near,
    runEd:{picking:()=>true,pickWall:()=>{throw Error('설계 창까지 전달됨');}},svg:{},floorAction:()=>{throw Error('기존 편집까지 전달됨');}};
  const fn=vm.runInNewContext('('+source.slice(begin+'svg.onpointerdown = '.length,end).trim().replace(/;$/,'')+')',scope);
  const at=(sel,data)=>({target:{closest:s=>s===sel?{dataset:data}:null}});
  fn(at('[data-wall]',{wall:'w1'}));fn(at('[data-op]',{op:'d1'}));fn(at('[data-pl]',{pl:'p1'}));fn({target:{closest:()=>null}});
- assert.deepEqual(JSON.parse(JSON.stringify(picked)),[[{type:'wall',id:'w1'},[6,5]],[{type:'opening',id:'d1'},[6,5]],[{type:'placement',id:'p1'},[6,5]],[null,[6,5]]]);
+ near='w9';fn({target:{closest:()=>null}});
+ assert.deepEqual(JSON.parse(JSON.stringify(picked)),[[{type:'wall',id:'w1'},[6,5]],[{type:'opening',id:'d1'},[6,5]],[{type:'placement',id:'p1'},[6,5]],[null,[6,5]],[{type:'wall',id:'w9'},[6,5]]]);
 });

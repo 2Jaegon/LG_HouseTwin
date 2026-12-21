@@ -116,6 +116,8 @@ class TargetMixin:
         out = {"type": "target_edit", "targets": targets, "changed": False, "undo": False}
         if not targets:
             return {**out, "message": " ".join(notes), "engine": "rules"}
+        if (paint := self._paint_turn(pid, prompt, targets)) is not None:  # 벽·영역 + '벽지 바꿔 줘': 하우니가 직접 칠한다 (service_paint)
+            return {**paint, "message": " ".join([paint["message"], *notes])}
         act, engine = self.target_reader(prompt, targets)
         out["engine"] = engine
         name = lambda t: f"#{t['hash']} {t['label']}"  # noqa: E731

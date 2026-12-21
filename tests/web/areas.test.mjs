@@ -208,3 +208,13 @@ test("squareZone: 벽 방향에서 조금 어긋난 모서리는 직각, 일부�
   const rot = squareZone([[1, 1], [4, 1], [4.03, 3], [1, 3]].map(r), walls.map((w) => ({ start: r(w.start), end: r(w.end) })));
   for (let i = 0; i < 4; i++) assert.ok(Math.abs(ang(rot, i) - 90) < 1e-4);
 });
+
+test('평면도 벽 고르기 여유: 벽 면에서 여유 안이면 그 벽, 벗어나면 없음, 둘이면 가까운 벽', async () => {
+  const { wallNear } = await import('../../apps/web/js/areas.js');
+  const walls = [{ wall_id: 'w1', start: [0, 0], end: [4, 0], thickness_m: 0.2 }, { wall_id: 'w2', start: [0, 0.5], end: [4, 0.5], thickness_m: 0.2 }];
+  assert.equal(wallNear(walls, [2, 0.15], 0.1), 'w1');   // 면(0.1)에서 5 cm
+  assert.equal(wallNear(walls, [2, 0.32], 0.1), 'w2');   // w2 면(0.4)에서 8 cm, w1 면에서 22 cm
+  assert.equal(wallNear(walls, [2, 0.25], 0.1), null);   // 둘 다 15 cm: 여유 밖이면 영역
+  assert.equal(wallNear(walls, [6, 0], 0.1), null);       // 벽 끝 밖
+  assert.equal(wallNear(walls, [2, -0.5], 0.1), null);
+});

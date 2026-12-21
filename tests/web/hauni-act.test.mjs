@@ -75,3 +75,31 @@ test('답 안 한 질문은 새 요청이 오면 버린다', async () => {
   assert.match(a.children[0].innerHTML, /새 요청으로 넘어갔어요/);
   assert.equal(b.children.length, 1); // 새 요청은 첫 질문을 띄웠다
 });
+
+// 포인터로 고른 벽·영역 "벽지 바꿔 줘": 칠할 곳·색이 하나뿐이면 묻지 않고, 탭 → 칠할 곳 → 벽지 → 색 차례로 칠한다
+test('벽지 칠하기: 탭·칠할 곳·벽지·색 차례로 누르고 고른 곳·색으로 칠한다', async () => {
+  const node = () => ({ innerHTML: '', className: '', style: {}, children: [], classList: { add() {}, remove() {} }, isConnected: false,
+    setAttribute() {}, remove() {}, append(c) { this.children.push(c); }, insertAdjacentHTML(_, h) { this.innerHTML += h; }, querySelectorAll: () => [], querySelector: () => ({}) });
+  globalThis.document.createElement = node;
+  globalThis.document.body = node();
+  globalThis.matchMedia = () => ({ matches: true }); // 움직임 줄이기: 커서는 바로 간다
+  globalThis.addEventListener ??= () => {}; globalThis.removeEventListener ??= () => {};
+  globalThis.innerWidth ??= 1024; globalThis.innerHeight ??= 768;
+  const calls = [];
+  const rec = (name, ret = null) => (...a) => { calls.push([name, ...a]); return ret; };
+  const flow = agentFlow({
+    openBot: () => {}, alive: () => true,
+    finishTab: rec('finishTab', [1, 1]), openFinish: rec('openFinish'), placeChip: rec('placeChip'), pickPlace: rec('pickPlace'),
+    kindTab: rec('kindTab', [2, 2]), showKind: rec('showKind'), swatch: rec('swatch', [3, 3]), paint: async (...a) => { calls.push(['paint', ...a]); },
+  });
+  const box = node();
+  await flow.start(box, { action: 'paint', kind: 'wall', message: '거실 벽지를 칠할게요.', questions: [
+    { key: 'place', question: '어디를 칠할까요?', one: '고른 곳', choices: [{ id: 'z_013', label: '거실', recommended: true }] },
+    { key: 'tone', question: '벽지 색은요?', choices: [{ id: 'w1:#AEB9C2', finish_id: 'w1', hex: '#AEB9C2', label: '직물 더스티 블루', recommended: true }] },
+  ] });
+  assert.deepEqual(calls.map((c) => c[0]), ['finishTab', 'openFinish', 'placeChip', 'pickPlace', 'kindTab', 'showKind', 'swatch', 'paint']);
+  assert.deepEqual(calls.at(-1), ['paint', 'w1', '#AEB9C2', 'z_013']);
+  assert.deepEqual(calls.find((c) => c[0] === 'showKind'), ['showKind', 'wall']);
+  assert.match(box.innerHTML, /고른 곳/);
+  assert.match(box.innerHTML, /거실 벽지를 칠했어요/);
+});

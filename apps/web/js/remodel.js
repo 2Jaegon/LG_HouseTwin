@@ -46,7 +46,7 @@ import { loadFailInfo } from "./loadfail.js";
 import { floorplanBox, installRequestBox, installCheck } from "./pages.js";
 import { viewTurnDeg } from "./planmath.js";
 import { openPlanFit, resultSentence } from "./planfit.js";
-import { ZONE_HEX, paintPickAt, paintPlaces, placedText, roomGroups, spotText } from "./areas.js";
+import { ZONE_HEX, paintPickAt, paintPlaces, placedText, roomGroups, spotText, wallNear } from "./areas.js";
 import { homeMarks, openHomePanel, utilityOrderHtml, utilitySideHtml, wireUtilityOrder } from "./homeinfo.js";
 import { MADE } from "./sceneready.js";
 import { guideHtml, guideState, zonesOrFill } from "./setupguide.js";
@@ -3238,7 +3238,10 @@ export async function customer(pid) {
     const wallHit = opHit ? opHit.wall_id : e.target.closest("[data-wall]")?.dataset.wall; // 문·창을 눌러도 그 벽 (3D와 같게, 벽 고르는 모든 곳)
     if (aimPick) { // 하우니 포인터: 평면도에서도 3D와 같이 놓은 것·가구·문·창·벽·영역을 고른다
       const pl = e.target.closest("[data-pl]"), ob = e.target.closest("[data-obj]");
-      aimPick(pl ? { type: "placement", id: pl.dataset.pl } : ob ? { type: "object", id: ob.dataset.obj } : opHit ? { type: "opening", id: opHit.opening_id } : wallHit ? { type: "wall", id: wallHit } : null, p, e);
+      // 평면도 벽 선은 얇다: 벽 면에서 10 px 안을 눌러도 그 벽 (안 그러면 벽 옆 영역이 골라졌다, 12-21 지예 '거실 벽 → 침실 4')
+      const q = pv.toWorld(e, 0.001), r = pv.toWorld({ clientX: e.clientX + 10, clientY: e.clientY }, 0.001);
+      const near = !pl && !ob && !opHit && !wallHit && wallNear(room.walls, q, Math.hypot(r[0] - q[0], r[1] - q[1]));
+      aimPick(pl ? { type: "placement", id: pl.dataset.pl } : ob ? { type: "object", id: ob.dataset.obj } : opHit ? { type: "opening", id: opHit.opening_id } : (wallHit || near) ? { type: "wall", id: wallHit || near } : null, p, e);
       return;
     }
     if(runEd){if(wallHit&&runEd.picking())runEd.pickWall(wallHit);else if(!runEd.hauni?.()&&!runEd.furnitureReviewActive?.())runEd.pickZoneAt?.(p);return;}
@@ -6036,16 +6039,18 @@ export async function customer(pid) {
       <div class="fin-sws" role="radiogroup" aria-label="${title} 색깔">${FIN.filter((f) => f.kind === kind).flatMap((f) => f.tones.map((t) => finChip(f, t))).join("")}</div></section>`).join("");
     wirePaneTabs(box, (k) => (finTab = k));
     box.querySelectorAll("[data-room]").forEach((b) => (b.onclick = () => pickPaintRoom(b.dataset.room || null)));
-    box.querySelectorAll("[data-fin]").forEach((b) => (b.onclick = guard(async () => {
-      const f = finById(b.dataset.fin), rid = paintRoom;
-      await post(`/api/projects/${pid}/finishes`, { finish_id: f.id, tone: b.dataset.tone, ...(rid ? { room_id: rid } : {}) });
-      const name = rid && roomLabel(rid);
-      const what = f.kind === "wall" ? "벽지" : "바닥";
-      toast(name ? `${name} ${what} 색을 바꿨어요` : many ? `집 전체 ${what} 색을 바꿨어요` : `${what} 색을 바꿨어요`);
-      await refresh(true);
-    })));
+    box.querySelectorAll("[data-fin]").forEach((b) => (b.onclick = guard(() => paintFinish(b.dataset.fin, b.dataset.tone, paintRoom))));
     markPaintRoom();
   }
+  // 벽지·바닥 칠하기 (색 칩과 하우니가 같이 쓴다): 되돌리기 한 번에 칠하기 전으로 (서버 asm_history)
+  const paintFinish = async (fid, tone, rid) => {
+    const f = finById(fid);
+    await post(`/api/projects/${pid}/finishes`, { finish_id: f.id, tone, remember: true, ...(rid ? { room_id: rid } : {}) });
+    remember({ kind: "asmUndo" });
+    const name = rid && roomLabel(rid), what = f.kind === "wall" ? "벽지" : "바닥";
+    toast(name ? `${name} ${what} 색을 바꿨어요` : manyPlaces() ? `집 전체 ${what} 색을 바꿨어요` : `${what} 색을 바꿨어요`);
+    await refresh(true);
+  };
   // 칠할 곳 이름: 영역 이름, 영역이 없으면 방 이름 (roomGroups)
   const roomLabel = (rid) => roomGroups(PL().places, zones || []).flatMap((g) => g.items).find((i) => i.room_id === rid)?.name || "";
   const pickPaintRoom = (rid) => {
@@ -6128,6 +6133,15 @@ export async function customer(pid) {
       return r.placement;
     },
     // 뺀 것·놓은 것을 되돌리기 한 번에 (놓은 것부터 빼고 원래 것을 다시 놓게 거꾸로)
+    // 벽지 칠하기 (포인터로 고른 벽·영역): 벽지·바닥 탭 → 칠할 곳 → 벽지/바닥 → 색
+    finishTab: () => shown(document.querySelector('#libTabs [data-tab="finish"]')),
+    openFinish: () => { if (libTab !== "finish") setLibTab("finish", { reveal: true }); else openLib(true); },
+    placeChip: (rid) => shown(document.querySelector(`#decorLib [data-room="${CSS.escape(rid)}"]`)),
+    pickPlace: (rid) => { if (paintRoom !== rid && PL().places.some((r) => r.room_id === rid)) pickPaintRoom(rid); },
+    kindTab: (kind) => shown(document.querySelector(`#decorLib [data-pane-tab="${kind}"]`)),
+    showKind: (kind) => { if (finTab !== kind) document.querySelector(`#decorLib [data-pane-tab="${kind}"]`)?.click(); },
+    swatch: (fid, hex) => shown(document.querySelector(`#decorLib [data-fin="${CSS.escape(fid)}"][data-tone="${CSS.escape(hex)}"]`)),
+    paint: (fid, hex, rid) => paintFinish(fid, hex, rid),
     batch: async (fn) => { const steps = []; captureSteps = steps; try { await fn(); } finally { captureSteps = null; if (steps.length) remember({ kind: "multi", steps: steps.reverse() }); } },
   });
   // 하우니와 설계하기 중에는 대화창 X·Esc도 모드 전체를 닫는다 (대화창만 닫으면 오른쪽 칸이 빈 채로 남는다)
@@ -6311,6 +6325,8 @@ export async function customer(pid) {
     const z = point && (zones || []).filter((q) => inPoly(point, q.polygon_m)).sort((a, b) => Math.abs(polyArea(a.polygon_m)) - Math.abs(polyArea(b.polygon_m)))[0];
     return z ? ["zone", z.zone_id] : null;
   };
+  const aimLabel = (kind, id) => kind === "zone" ? zoneName((zones || []).find((z) => z.zone_id === id) || {}) || "영역"
+    : kind === "placement" ? nameOf(plOf(id)?.sku) || "놓은 것" : ({ wall: "벽", opening: "문·창", object: "가구", group: "세트", light: "조명", curtain: "커튼", owned: "가진 가전" })[kind] || "";
   const polyArea = (poly) => poly.reduce((a, [x, y], i) => { const [u, v] = poly[(i + 1) % poly.length]; return a + x * v - u * y; }, 0) / 2;
   const aimEsc = (e) => { if (e.key === "Escape") { e.stopPropagation(); e.preventDefault(); stopAim(); } };
   const stopAim = () => {
@@ -6331,6 +6347,7 @@ export async function customer(pid) {
       const pre = botIn.value.slice(0, at), tag = `${pre && !/\s$/.test(pre) ? " " : ""}#${h} `;
       botIn.setRangeText(tag, at, end, "end");
       stopAim();
+      toast(`#${h} ${aimLabel(...t)} 골랐어요`); // 보내기 전에 무엇이 골라졌는지 (벽을 눌렀는데 옆 영역이 잡히면 바로 보이게)
       if (set && !runEd && !kitReal) { multi = new Set(set.ids); selPl = hit.id; selObj = null; draw(); renderInspector(); renderPlacements(); } // 3D에서도 세트가 골라진 게 보이게
     };
     syncZones(); // 빈 바닥을 누르면 그 영역이 대상이라 영역을 보여 준다

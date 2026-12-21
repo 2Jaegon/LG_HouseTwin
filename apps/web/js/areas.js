@@ -231,3 +231,15 @@ export function roomGroups(rooms, zones = []) {
     return { ...g, items: g.items.map((i) => ({ ...i, short: same ? i.name.slice(g.label.length).trim() : i.name })) };
   });
 }
+
+/** 평면도에서 p 가까이(벽 면에서 tol m 안) 있는 벽 id, 없으면 null. 평면도 벽 선은 얇아서 벽 옆을 누르면 옆 영역이 골라졌다 (하우니 포인터, 12-21) */
+export function wallNear(walls = [], p, tol) {
+  let best = null, bd = Infinity;
+  for (const w of walls) {
+    const [ax, ay] = w.start, [bx, by] = w.end, dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy || 1;
+    const t = Math.max(0, Math.min(1, ((p[0] - ax) * dx + (p[1] - ay) * dy) / L2));
+    const d = Math.hypot(p[0] - ax - t * dx, p[1] - ay - t * dy) - (w.thickness_m || 0.1) / 2;
+    if (d <= tol && d < bd) { bd = d; best = w.wall_id; }
+  }
+  return best;
+}
