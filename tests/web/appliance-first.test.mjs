@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { placementErrors } from '../../apps/web/js/wallbuild.js';
+import { installBlock, placementErrors } from '../../apps/web/js/wallbuild.js';
 import { newFlow, addSku, setScope, setWall, setWallRange, flowHtml } from '../../apps/web/js/planflow.js';
 
 const report = () => ({ wall: { length_mm: 3000 }, kitchen: { ceiling: { mm: 2400, ok: true } }, issues: [], modules: [{ id: 'c1', label: '위 수납장', s0: 100, s1: 800, y0: 1900 }] });
@@ -107,4 +107,15 @@ test('editor waits for latest preview, blocks oversized apply, and keeps failed 
   assert.equal(writes.length, 0);
   assert.equal(looks.length, 1); // editing a cabinet must not move the camera again
   editor.cancel();
+});
+
+// 하우니가 저장하기 전: '안 됨' 줄뿐 아니라 가전 칸 판정 '불가'(문이 벽에 걸림 등)도 설치할 수 없다 (지예 12-22: 안 되는데 설치됨)
+test('install block: an appliance bay judged no_fit cannot be saved even without a no-level issue', () => {
+  const r = report();
+  r.fit = [{ id: 'c1', label: '냉장고·김치냉장고장', verdict: 'no_fit', summary: '문을 110°까지 열면 벽에 걸려요' }];
+  assert.equal(installBlock(r, cabs()), '냉장고·김치냉장고장: 문을 110°까지 열면 벽에 걸려요');
+  r.fit[0].verdict = 'conditional';
+  assert.equal(installBlock(r, cabs()), null);
+  const c = cabs(); c.c1.outer_mm.h = 5000; // 다른 '안 됨'이 먼저
+  assert.match(installBlock(report(), c), /천장/);
 });
