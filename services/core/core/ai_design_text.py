@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import json
+import logging
 import os
+import re
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -74,8 +76,6 @@ class ModelFailed(RuntimeError):
 
 def decide(context: dict, trace_id: str, *, retry: bool = False):
     """Model selection uses the existing provider settings. Failure stays a failure."""
-    import logging
-
     log = logging.getLogger(__name__)
     provider = ai_style.pick_provider()
     if provider is None:
@@ -85,10 +85,10 @@ def decide(context: dict, trace_id: str, *, retry: bool = False):
     schema = RetryDecision if retry else Decision
     system = RETRY_SYSTEM if retry else SYSTEM
     user = [{"role": "user", "content": json.dumps(context, ensure_ascii=False)}]
-    timeout = float(os.getenv("HAUNI_DESIGN_TEXT_TIMEOUT_S", "20"))
     log.info("design_text model trace=%s provider=%s model=%s phase=%s", trace_id, provider, model,
              "retry" if retry else "decision")
     try:
+        timeout = float(os.getenv("HAUNI_DESIGN_TEXT_TIMEOUT_S", "20"))
         if provider == "claude":
             import anthropic
 
@@ -114,5 +114,6 @@ def decide(context: dict, trace_id: str, *, retry: bool = False):
     except Exception as error:
         log.warning("design_text model trace=%s result=failed error=%s", trace_id, type(error).__name__)
         raise ModelFailed from None
-    log.info("design_text model trace=%s result=ok model=%s", trace_id, response.model)
+    used_model = response.model if re.fullmatch(r"[A-Za-z0-9._:-]{1,100}", response.model or "") else model
+    log.info("design_text model trace=%s result=ok model=%s", trace_id, used_model)
     return result

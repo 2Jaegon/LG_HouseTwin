@@ -25,8 +25,9 @@ QUESTIONS = {
 }
 DRAFT_KEYS = ("scope", "construction", "priority", "finish", "preserve_finishes", "appliance_mode",
               "no_appliances", "categories", "asked")
-RETRYABLE_BLOCKERS = {"no_fit", "no_candidate", "area_boundary", "walkway", "use_space",
-                      "seat_space", "collision", "door_swing", "wall_collision", "outside_floor"}
+FIXED_BLOCKERS = {"locked", "protected_target", "requires_installation_choice", "dims_unknown",
+                  "invalid_target", "multiple_actions", "ambiguous_target", "existing_single",
+                  "finish_conflict", "finish_missing"}
 FINISH_STYLES = {"white": "white", "beige": "natural", "gray": "modern", "wood": "nordic", "dark": "dark"}
 
 
@@ -51,7 +52,7 @@ def _finish_plan(service, decision, draft, previous):
 
 def _operations(decision, targets, previous, draft_keep):
     by_id = {row["id"]: row for row in targets}
-    result = [op for op in previous.get("operations", [])]
+    result = [dict(op) for op in previous.get("operations", [])]
     for op in decision.operations:
         saved = op.model_dump()
         if op.action not in ("replace", "add"):
@@ -180,9 +181,11 @@ class DesignTextMixin:
         operations, confirmation = _operations(decision, targets, source, draft_keep)
         if confirmation:
             return _reply("confirmation", zone_id, QUESTIONS[confirmation], trace)
-        if any(op["action"] in ("move", "replace", "add") and op["category"] in categories
-               for op in operations) and draft.get("no_appliances"):
-            return _reply("confirmation", zone_id, QUESTIONS["exclude_appliance"], trace)
+        purchases = [op for op in operations if op["action"] in ("replace", "add") and op["category"] in categories]
+        needs = draft.get("needs") or {}
+        if purchases and (draft.get("no_appliances") or draft.get("appliance_mode") == "none"
+                          or any(op["category"] in needs.get("excluded", []) for op in purchases)):
+            return _reply("confirmation", zone_id, "기존 초안에서 제외한 가전이에요. 설계 조건에서 포함할 가전을 골라 주세요.", trace)
 
         # Product IDs are literal user text (or a still-valid prior choice) and must be in the matching catalog category.
         inherited = {op["product_id"] for op in source.get("operations", [])}
@@ -199,6 +202,29 @@ class DesignTextMixin:
                     return _reply("blocked", zone_id, "카탈로그에서 해당 제품을 확인할 수 없어요.", trace)
                 op["product_id"] = canonical
 
+        # Apply the same catalog filters as the design panel to already-confirmed appliance conditions.
+        # The retry receives the same candidate set, even when the first placement fails.
+        confirmed = {k: v for k, v in needs.items() if v}
+        confirmed["prefs"] = {k: v for k, v in (needs.get("prefs") or {}).items() if v}
+        has_filters = any(confirmed.get(k) for k in ("budget_krw", "dimensions", "unit_caps", "caps", "query", "prefs"))
+        prices = {}
+        if purchases and has_filters:
+            wanted = list(dict.fromkeys(op["category"] for op in purchases))
+            recommendations = self.assembly_recommendations(
+                pid, scope=draft.get("scope") or "space", zone_id=zone_id, needs={**confirmed, "wanted": wanted},
+            )
+            if recommendations.get("budget_question"):
+                return _reply("confirmation", zone_id, "저장된 예산이 전체 금액인지 가전 한 대당 금액인지 정해 주세요.", trace)
+            rows = recommendations["recommendations"]
+            prices = {row["sku"]: row.get("price_krw") for row in rows}
+            for op in purchases:
+                allowed = [row["sku"] for row in rows if row.get("category") == op["category"]]
+                if not allowed or op["product_id"] and op["product_id"] not in allowed:
+                    group = next((item for item in recommendations.get("groups", [])
+                                  if item["category"] == op["category"]), {})
+                    message = (group.get("empty") or {}).get("why") or "선택하신 모델이 초안의 가전 조건과 맞지 않아요."
+                    return _reply("blocked", zone_id, message, trace)
+                op["candidate_product_ids"] = allowed
         style = decision.style or source.get("style")
         priority = decision.priority or source.get("priority") or draft.get("priority")
         finishes = _finish_plan(self, decision, draft, source)
@@ -211,7 +237,7 @@ class DesignTextMixin:
         if not result["proposals"]:
             # The retry can broaden only positions/sizes of the same allowed operations.
             blockers = result.get("blockers", [])
-            if blockers and {b["code"] for b in blockers} <= RETRYABLE_BLOCKERS and priority != "compact":
+            if blockers and not any(b["code"] in FIXED_BLOCKERS for b in blockers) and priority != "compact":
                 try:
                     retry = ai_design_text.decide({
                         **context, "decision": decision.model_dump(), "blockers": blockers,
@@ -232,12 +258,19 @@ class DesignTextMixin:
         if self.get_project(pid)["version"] != version:
             return _reply("retry", zone_id, "그 사이 집이 바뀌었어요. 새 상태에서 다시 시도해 주세요.", trace)
         proposed = proposals[0]
+        if purchases and needs.get("budget_krw") and needs.get("budget_scope") == "total":
+            costs = [prices.get(op["sku"]) for op in proposed["ops"] if op["op"] == "appliance" and not op.get("move")]
+            if any(cost is None for cost in costs):
+                return _reply("blocked", zone_id, "가격이 미확인인 모델이 있어 합산 예산을 검증할 수 없어요.", trace)
+            if sum(costs) > needs["budget_krw"]:
+                return _reply("blocked", zone_id, "검증한 배치의 가전 합계가 초안의 합산 예산을 넘어요.", trace)
         token = secrets.token_urlsafe(24)
         with self._design_proposals_lock:
             cache = self._design_proposals
             cache[token] = {"pid": pid, "zone_id": zone_id, "version": version,
                             "expires": time.monotonic() + LEASE_S, "trace": trace,
-                            "operations": operations, "style": style, "priority": priority, "finishes": finishes,
+                            "operations": [{k: v for k, v in op.items() if k != "candidate_product_ids"} for op in operations],
+                            "style": style, "priority": priority, "finishes": finishes,
                             "ops": proposed["ops"]}
             while len(cache) > MAX_PROPOSALS:
                 cache.popitem(last=False)
