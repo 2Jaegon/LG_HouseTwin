@@ -70,7 +70,7 @@ class ApplianceInstallMixin:
             facts = {'mode': 'stacked', 'lower': lower.get('sku'), 'upper': upper.get('sku'),
                      'kit': (answers.get('installation_kit') or {}).get('value') or upper.get('stack_kit')}
         gaps = self._gaps(room, p, prod, Pose(tuple(placement['center_xz']), placement.get('yaw_rad', 0)), ident,
-                          placement.get('base_m') or 0, include_front=False)
+                          placement.get('base_m') or 0, support_id=placement.get('on'), include_front=False)
         profile = load_site_conditions()['models'][prod.sku]
         if profile.get('guidance', {}).get('wall_distance_mm') is not None:
             from recommender.gaps import nearest_wall_distance
