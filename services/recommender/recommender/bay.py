@@ -30,8 +30,16 @@ def is_bay_rule(rule: dict | None) -> bool:
 
 
 def propose_inner(rule: dict) -> dict:
-    """새 장 설계에서 제안하는 안쪽 치수 (규칙의 propose)."""
-    return {a: rule["inner"][a]["propose"] for a in "whd"}
+    """새 장 설계에서 제안하는 안쪽 치수: 규칙의 propose. 그 값이 적합 구간이 아니면(조건부: 도면·본체 기준이 다름) 그보다 큰
+    첫 적합 값으로 올린다. 새로 짜는 장이 처음부터 '더 띄워야 해요'가 뜨지 않게 (지예 12-22, G646GBB341 919 → 925)."""
+    out = {}
+    for a in "whd":
+        ax = rule["inner"][a]
+        p, b = ax["propose"], _band(ax["bands"], ax["propose"])
+        if b is not None and b["verdict"] != "fit":
+            p = min((x["from"] for x in ax["bands"] if x["verdict"] == "fit" and x.get("from", 0) > p), default=p)
+        out[a] = p
+    return out
 
 
 def _v(x):

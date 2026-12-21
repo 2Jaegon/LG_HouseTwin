@@ -59,9 +59,17 @@ def test_rules_are_model_specific_and_keep_sources():
             assert s["checked_at"] == "2026-11-30"
 
 
+def test_new_bay_proposes_the_lowest_width_that_fits_both_datums(cat):
+    # 규칙의 제안값 919는 '조건부'(도면 919 vs 본체 914 + 4 + 4) 구간이라, 919로 짜면 옆 간격 2.5 mm로 '더 띄워야 해요'가 뜬다
+    # (지예 12-22 '맞춤장인데도 규격이 안 맞는다'). 새 장은 두 기준을 다 만족하는 적합 구간 첫 값 925로 짠다. 규칙 데이터는 그대로
+    assert FR["inner"]["w"]["propose"] == 919
+    assert bay.propose_inner(FR) == {"w": 925, "h": 1869, "d": 720}
+    rep = bay.review(FR, cat.get("G646GBB341"), fridge_cab(inner=(925, 1869, 720)), {})
+    assert item(rep, "w")["verdict"] == "fit"
+
+
 def test_fridge_inner_width_is_from_door_drawing_not_outline_plus_8():
-    # 도면: 도어부 911 + 4 + 4 = 919. 외형 914 + 8 = 922로 확정하지 않는다
-    assert bay.propose_inner(FR) == {"w": 919, "h": 1869, "d": 720}
+    # 도면: 도어부 911 + 4 + 4 = 919. 외형 914 + 8 = 922로 확정하지 않는다 (아래 geometry는 도면 919 장으로 본다)
     g = bay.geometry(FR, fridge_cab())
     assert g["inner_mm"]["w"] == 919
     assert g["gap_mm"] == {"l": 4, "r": 4}            # 문 가장자리 기준

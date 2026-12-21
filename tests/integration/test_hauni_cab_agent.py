@@ -283,3 +283,31 @@ def test_a_long_wall_split_by_a_room_wall_is_planned_only_in_the_clicked_room(sv
     near = svc.cab_plan(pid, long.wall_id, [2.63, inz], {"apps": [], "fill": "tall"})  # 칸막이 바로 옆(벽 두께 안)을 눌러도 가까운 쪽 방만
     xs = [s["xz"][0] for s in near["spots"]]
     assert xs and min(xs) > 2.6, (near["message"], xs)
+
+
+@pytest.mark.parametrize("at", ["left", "right"])
+def test_hauni_fridge_bay_meets_the_install_spec_and_lines_up_with_the_tall_run(svc, house, at):
+    # 하우니가 짠 냉장고 칸: 옆 간격 2.5 mm(본체 기준 4 mm 필요)로 '더 띄워야 해요', 옆 키큰장 문이 120 mm 뒤,
+    # 냉장고 칸 윗면과 키큰장 윗면이 11 mm 어긋났다 (지예 12-22 '맞춤장인데도 규격이 안 맞는다')
+    pid, wid = house
+    plan = svc.cab_plan(pid, wid, KITCHEN_SIDE, {"apps": ["G646GBB341"], "fill": "tall", "at": at})
+    assert any(m.get("app") for m in plan["rows"]["base"]) and len(plan["rows"]["base"]) > 1, plan["message"]
+    svc.confirm_run(pid, {"wall_id": plan["wall_id"], "absolute": True, "room": plan["room"],
+                          "inward_xz": plan["inward_xz"], "rows": plan["rows"]})
+    pl = svc.get_project(pid)["scene_state"]["placements"]
+    fridge = next(y for y in pl if y.get("sku") == "G646GBB341")
+    r = svc.pose_check(pid, fridge["sku"], fridge["center_xz"], fridge["yaw_rad"], placement_id=fridge["placement_id"])
+    assert r["gaps"]["left"]["ok"] is not False and r["gaps"]["right"]["ok"] is not False, r["gaps"]
+    left = [c["code"] for c in r["placement_checks"] if c.get("status") not in ("ok", "fit", "na")]
+    assert not {"cabinet_w", "front_l", "front_r"} & set(left), left
+    cabs = [y["cab"] for y in pl if y.get("cab")]
+    assert len({c["outer_mm"]["d"] for c in cabs}) == 1  # 앞면이 한 줄
+    assert len({(c.get("base_mm") or 0) + c["outer_mm"]["h"] for c in cabs}) == 1  # 윗면이 한 줄
+
+
+def test_base_cabinets_beside_a_fridge_bay_keep_counter_depth(svc, house):
+    # 하부장은 상판 깊이 그대로 (냉장고 칸 깊이로 키우지 않는다)
+    pid, wid = house
+    plan = svc.cab_plan(pid, wid, KITCHEN_SIDE, {"apps": ["G646GBB341"], "fill": "base"})
+    base = [m for m in plan["rows"]["base"] if not m.get("app")]
+    assert base and all((m.get("outer_mm") or {}).get("d") in (None, 600) for m in base)
