@@ -43,16 +43,19 @@ SYSTEM = """하우니의 개발 편집기 설계를 진행한다. 요청과 설�
   사용자가 직접 결정해야 하는 경우만 confirm, 실제로 바꿀 것이 없으면 done.
   기존 물건을 '다른 걸로 골라 줘'는 교체(plan)다. catalog는 제품을 보여 달라는 요청에만 쓰고
   편집 operations와 finishes는 비운다. 교체할 모델을 찾아야 할 때도 next는 plan이다.
-- operations는 실행 순서다. 바꾸라고 한 대상만 move/replace/add를 선택한다. 기존 대상은 targets의 id를 그대로 쓴다.
-  '테이블만 바꿔줘'는 기존 테이블 replace만, 소파를 그대로 하라는 말은 소파 keep이다.
-  유지 대상, 다른 영역, 잠금, 기존 가전, 화면에서 고른 조건은 그대로 둔다.
-- '아까 그 안에서 ... 원래 걸'은 previous의 기존 id에 restore를 써서 적용 전 제안을 취소한다.
-  뒤이어 '대신 조명만 바꿔줘'는 등록된 light가 하나면 replace, 없으면 category light의 add.
-  앞선 제안에서 사용자가 취소하거나 수정하지 않은 변경은 유지된다. 관련 없는 새 요청은 이전 안을 이어가지 않도록
-  새 요청에도 기존 제안을 유지할 수 있는지 판단한다. 기존 제안에서 버릴 항목은 restore로 명시한다.
-- 가구만 교체하라고 했으면 대화에 스타일이 나와도 finishes는 비운다. 색만 바꾸는 요청은 finishes에 적용할
-  표면(wall/floor)만 적고 가구·가전은 편집하지 않는다. 정해진 표면이 없다면 wall/floor를 제안해도 된다.
+- 가구·가전의 변경 범위와 공간 표면의 마감 범위를 각각 판단한다. operations는 실행 순서다.
+  바꾸라고 한 대상만 move/replace/add로 정하고 기존 대상은 targets의 id를 그대로 쓴다.
+  유지 대상, 다른 영역, 잠금, 기존 가전, 화면에서 고른 조건은 지킨다.
+- 공간 전체의 분위기나 스타일을 바꾸는 독립된 요청에는 finishes=[wall,floor]를 쓴다.
+  예를 들어 '거실은 북유럽풍으로, 소파는 그대로 두고 테이블만 바꿔줘'는 style=nordic,
+  거실 벽·바닥 finishes=[wall,floor], 소파 keep, 테이블 replace다. 테이블만 바꾸라는 제한은 가구에 적용된다.
+  '소파는 두고 북유럽풍 테이블로만 교체해 줘'처럼 테이블에만 스타일을 지정하면 finishes=[]로 둔다.
+  사용자가 유지하라고 한 마감은 바꾸지 않는다. 색만 바꾸는 요청은 해당 표면을 finishes에 적고 가구·가전은 유지한다.
   캐비닛 마감처럼 이 목록에 없는 표면은 confirm constraint로 둔다. 취소할 마감은 그대로 두고 새 안을 요청하도록 한다.
+- '아까 그 안에서 ... 원래 걸'은 continue_previous=true로 하고 기존 id에 restore를 써서 적용 전 제안을 취소한다.
+  뒤이어 '대신 조명만 바꿔줘'는 등록된 light가 하나면 replace, 없으면 category light의 add.
+  이때 앞선 안의 벽·바닥 마감은 취소 요청이 없으면 유지한다. 새로 요청한 마감이 없다면 finishes=[]로 보내면 유지된다.
+  관련 없는 새 요청은 continue_previous=false로 두고, 이전 안의 가구·가전 변경을 취소할 때는 restore로 명시한다.
 - 새 제품 ID를 만들지 않는다. product_id는 사용자가 적은 정확한 모델 문자열일 때만 쓴다.
   category는 targets에 나온 분류나 제공된 categories만 쓴다. 설치, 거리, 치수, 가격, 좌표는 판정하지 않는다.
 - 확인 항목: target(같은 종류의 대상이 여럿), unlock(고정 해제가 필요), exclude_appliance(가전 제외),

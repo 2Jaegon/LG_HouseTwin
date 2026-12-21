@@ -83,7 +83,7 @@ def furnished(living, monkeypatch):
     return client, service, pid, zone
 
 
-def test_two_turns_replace_only_table_then_restore_it_and_change_light(furnished, monkeypatch, caplog):
+def test_two_turns_keep_room_finishes_when_restoring_table_and_replacing_light(furnished, monkeypatch, caplog):
     from core import ai_design_text
 
     _, service, pid, zone = furnished
@@ -95,8 +95,10 @@ def test_two_turns_replace_only_table_then_restore_it_and_change_light(furnished
         if len(calls) == 1:
             assert {"sofa1", "table1"} <= {r["id"] for r in context["targets"]}
             assert context["zone"]["id"] == zone
-            return model_plan([operation("keep", "sofa1"), operation("replace", "table1")])
+            return model_plan([operation("keep", "sofa1"), operation("replace", "table1")],
+                              finishes=["wall", "floor"])
         assert context["previous"]["operations"][1]["target_id"] == "table1"
+        assert set(context["previous"]["finishes"]) == {"wall", "floor"}
         return model_plan([operation("restore", "table1"), operation("add", category="light")],
                           continue_previous=True, style=None)
 
@@ -108,7 +110,12 @@ def test_two_turns_replace_only_table_then_restore_it_and_change_light(furnished
         assert first["status"] == "ready", first
         r1 = post_proposal(furnished, "preview", first["turn_token"])
         assert r1.status_code == 200, r1.text
-        assert r1.json()["scene_state"]["hidden_objects"] == ["table1"]
+        first_preview = r1.json()["scene_state"]
+        assert first_preview["hidden_objects"] == ["table1"]
+        for kind, key in (("wall", "room_finishes"), ("floor", "room_floors")):
+            assert set(first_preview[key]) == {zone}
+            ranked = service._design_finishes("nordic", [])[kind]
+            assert first_preview[key][zone] == {"id": ranked["id"], "tone": ranked["tone"]}
         assert service.get_project(pid) == before
 
         second = post_turn(furnished, SECOND, first["turn_token"]).json()
@@ -121,12 +128,16 @@ def test_two_turns_replace_only_table_then_restore_it_and_change_light(furnished
         assert not preview["hidden_objects"]
         assert preview["placements"] == before["scene_state"]["placements"]
         assert len(preview["ceiling_lights"]) == 1
+        assert preview["room_finishes"] == first_preview["room_finishes"]
+        assert preview["room_floors"] == first_preview["room_floors"]
         assert service.get_project(pid) == before
 
         applied = post_proposal(furnished, "apply", token)
         assert applied.status_code == 200, applied.text
         saved = service.get_project(pid)["scene_state"]
         assert len(saved["ceiling_lights"]) == 1
+        assert saved["room_finishes"] == first_preview["room_finishes"]
+        assert saved["room_floors"] == first_preview["room_floors"]
         assert service.list_zones(pid) == zones
         assert not saved["hidden_objects"]
         assert post_proposal(furnished, "apply", token).status_code == 409
@@ -212,4 +223,7 @@ def test_catalog_step_with_explicit_model_edits_produces_a_verified_proposal(fur
     assert result["status"] == "ready", result
     preview = post_proposal(furnished, "preview", result["turn_token"])
     assert preview.status_code == 200, preview.text
-    assert preview.json()["scene_state"]["hidden_objects"] == ["table1"]
+    scene = preview.json()["scene_state"]
+    assert scene["hidden_objects"] == ["table1"]
+    assert not scene.get("room_finishes")
+    assert not scene.get("room_floors")

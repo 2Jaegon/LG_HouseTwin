@@ -135,8 +135,8 @@ class DesignTextMixin:
             decision = ai_design_text.decide(context, trace)
         except ai_design_text.ModelFailed:
             return _reply("retry", zone_id, "하우니가 설계 요청을 읽지 못했어요. 다시 시도해 주세요.", trace)
-        LOG.info("design_text task trace=%s work=%s actions=%s", trace, decision.next,
-                 ",".join(op.action for op in decision.operations))
+        LOG.info("design_text task trace=%s work=%s actions=%s finishes=%s", trace, decision.next,
+                 ",".join(op.action for op in decision.operations), ",".join(decision.finishes))
         if decision.next == "confirm":
             return _reply("confirmation", zone_id, QUESTIONS[decision.confirm or "constraint"], trace)
         if decision.next == "done":
