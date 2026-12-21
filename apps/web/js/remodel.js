@@ -6193,6 +6193,26 @@ export async function customer(pid) {
     cabPlan: (wall_id, toward_xz, answers) => post(`/api/projects/${pid}/agent-cabinet`, { wall_id, ...(toward_xz ? { toward_xz } : {}), answers }),
     setCab: (c) => { cabSession = c; studio.classList.toggle("cab-talk", !!c && !!runEd); }, // 설계 창 옆에 대화창을 남긴다
     openPlan: (plan) => openCabPlan(plan),
+    // 커서가 장을 하나씩 놓는 자리: 벽 가운데(눈높이)·장 가운데. 벽은 한 번 돌려 보고, 장은 카메라를 그대로 둔다
+    wallScreen: async (wid) => { const w = room?.walls.find((q) => q.wall_id === wid); if (!w) return null; const xz = [(w.start[0] + w.end[0]) / 2, (w.start[1] + w.end[1]) / 2]; viewer.lookAt?.(xz); await new Promise((ok) => setTimeout(ok, 500)); return viewer.toScreen(xz, 1.2); },
+    screenAt: async (spot) => { // 화면 밖이면 그 자리로 돌려 본다 (커서가 보이는 곳에서 놓게)
+      const r = document.getElementById("viewer").getBoundingClientRect(), inView = ([x, y]) => x > r.left + 24 && x < r.right - 24 && y > r.top + 24 && y < r.bottom - 24;
+      let at = viewer.toScreen(spot.xz, spot.y);
+      if (!inView(at)) { viewer.lookAt?.(spot.xz); await new Promise((ok) => setTimeout(ok, 450)); at = viewer.toScreen(spot.xz, spot.y); }
+      return inView(at) ? at : null;
+    },
+    stepPlan: (plan) => runEd?.applyPlan?.(plan, { step: true }),
+    verdictBox: async () => { // 판정 줄('들어가요?')을 설계 창에서 보이게 올린 뒤 가리킨다
+      const el = shown(document.querySelector("#runEd .re-results section:nth-of-type(2)")) || shown(document.querySelector("#runEd .re-results"));
+      if (!el) return null;
+      el.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      await new Promise((ok) => setTimeout(ok, 400));
+      return el;
+    },
+    planReady: () => runEd?.ready?.(),
+    planBlock: () => runEd?.saveBlock?.() || null,
+    clearObjects: async (ids) => { for (const id of ids) { remember({ kind: "objShow", id }); await put(`/api/projects/${pid}/objects/${id}/hidden`, { hidden: true }); } await refresh(true); },
+    otherWall: (text) => { openBot(true); botIn.value = text ? ` ${text}` : ""; botIn.focus(); botIn.setSelectionRange(0, 0); if (aimBtn.getAttribute("aria-pressed") !== "true") aimBtn.click(); },
     editing: (wid) => runEd?.wallId?.() === wid,
     say: (text) => void ask(text),
     saveButton: () => shown(document.getElementById("reOk")),

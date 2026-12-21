@@ -482,12 +482,11 @@ def _upper_h(pr: dict, ceiling_mm: float | None) -> float:
 
 
 def pack_wall(lay: dict, fixed: list[dict], stretch: list[str], ceiling_mm: float | None, at: str = "left",
-              upper: str | None = None, pad: float = 0) -> dict:
+              upper: str | None = None) -> dict:
     """하우니 맞춤장 (지예 12-21): 가전 칸(fixed)을 가장 긴 빈 구간의 한쪽 끝(at: left|right)에 차례로 붙이고,
     남은 폭은 stretch 프리셋을 폭 옵션 조합으로 채운다. upper가 있으면 채운 장 위에 같은 폭으로 상부장.
     fixed: [{preset, w(그 모델로 잰 칸 폭), _low(상판 높이 칸이면 True: 위에 상부장), ...(app 등 그대로 실을 값)}].
     가전 칸 크기는 서버가 모델로 다시 재니 outer_mm은 안 싣는다.
-    pad: 가전 칸 쪽 끝을 벽에서 띄울 거리 (냉장고 문이 110° 열리게, bay.py door_l·door_r).
     돌려줌: {rows: {base, wall}, span, reason} (fit_set과 같은 꼴)."""
     by = presets()["by_id"]
     gaps = _gaps(lay, "tall")
@@ -495,10 +494,6 @@ def pack_wall(lay: dict, fixed: list[dict], stretch: list[str], ceiling_mm: floa
     if not gaps:
         return {**empty, "reason": "이 벽에는 문·창·가구를 피해 장을 둘 빈 자리가 없어요"}
     a, b = max(gaps, key=lambda g: g[1] - g[0])
-    if at == "right":
-        b -= pad
-    else:
-        a += pad
     need = sum(f["w"] for f in fixed)
     if need > b - a + 0.5:
         return {**empty, "reason": f"가전 칸에 {round(need):,} mm가 필요한데 빈 벽이 {round(b - a):,} mm예요"}

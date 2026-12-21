@@ -22,7 +22,7 @@ import { wireReferenceGallery } from "./referencegallery.js";
 import { paletteCardsHtml, wirePalettePicker, profileCardsHtml, profilePartsHtml } from "./palettepicker.js";
 import { siteAnswer } from "./kitchensite.js";
 import { requestPlans } from "./planclient.js";
-import { josa, moveOutLabel, nextState, optionNames, placeable, placementErrors, setRows, snapS, swapKinds } from "./wallbuild.js";
+import { installBlock, josa, moveOutLabel, nextState, optionNames, placeable, placementErrors, setRows, snapS, swapKinds } from "./wallbuild.js";
 
 const TIERS = ["base", "wall"];
 const TIER_KO = { base: "하부·키큰장", wall: "상부장" };
@@ -2076,10 +2076,10 @@ export function openRunEditor(mount, ctx, start = {}) {
     else if (fresh) await roomSet(null); // 침실·현관·세탁실·거실 영역 벽: 그 방 기본 세트를 저장 안 한 채로 놓아 본다
     refresh(); render();
   };
-  /** 하우니 맞춤장 안을 저장 안 한 장 줄로 놓는다 (되돌리기 한 번이면 그 전 모습) */
-  const putPlan = (plan) => {
+  /** 하우니 맞춤장 안을 저장 안 한 장 줄로 놓는다 (되돌리기 한 번이면 그 전 모습). step: 커서가 장을 하나씩 더하는 중 (그 사이 모습은 쌓지 않는다) */
+  const putPlan = (plan, step = false) => {
     if (st.pending) dropPending(false);
-    if (all().length) remember();
+    if (!step && all().length) remember();
     st.set = null; st.room = plan.room || st.room; st.inward = plan.run_id ? null : plan.inward_xz || st.inward; st.palRoom = ROOM_KO[st.room] ? st.room : st.palRoom;
     if (plan.inward_xz) st.toward = plan.inward_xz;
     st.rows = setRows(plan, uid); st.sel = null; st.adding = false; st.moves = {};
@@ -2235,13 +2235,14 @@ export function openRunEditor(mount, ctx, start = {}) {
     picking: () => st.picking,
     // 하우니 맞춤장 (hauniact.js cabRun): 짠 안을 이 편집기에 놓고, 저장은 '변경 저장' 단추로
     wallId: () => (closed ? null : st.wall_id),
-    applyPlan: (plan) => {
+    applyPlan: (plan, { step = false } = {}) => {
       if (closed || selectionChange || st.writing || st.flow || plan.wall_id !== st.wall_id) return false;
-      putPlan(plan); refresh(); render(); histSync();
+      putPlan(plan, step); refresh(); render(); histSync();
       return true;
     },
     ready: async () => { for (let i = 0; i < 100 && !closed && (st.checking || st.busy || st.loadingWall); i++) await new Promise((r) => setTimeout(r, 100)); return !closed; },
-    saveBlock: () => (closed ? "설계 창이 닫혔어요" : !st.dirty && !st.pending ? null : saveErrors()[0] || null),
+    // 하우니가 저장하기 전: 저장을 막는 까닭에 더해 가전 칸 판정 '불가'도 (설치할 수 없는 안은 저장하지 않는다)
+    saveBlock: () => (closed ? "설계 창이 닫혔어요" : !st.dirty && !st.pending ? null : saveErrors()[0] || installBlock(st.rep, st.cabs)),
     saveNow: () => save("저장했어요"),
     // 하우니와 설계하기: 채팅이 쓰는 초안 창구
     hauni: () => !!st.flow?.hauni,

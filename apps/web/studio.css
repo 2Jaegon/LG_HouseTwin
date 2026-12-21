@@ -2721,6 +2721,9 @@ button[aria-busy="true"]::after { content: ""; display: inline-block; width: .85
   filter: drop-shadow(0 2px 3px rgba(29, 28, 26, .35)); transition: transform .12s; transform-origin: 4px 3px; }
 .ag-cursor.press .ag-arrow { transform: scale(.82); }
 .ag-tag { position: absolute; left: 18px; top: 20px; padding: 2px 7px; border-radius: 9px; background: var(--ink); color: #fff; font-size: 11px; font-weight: 600; white-space: nowrap; }
+/* 지금 하는 일 (맞춤장: '냉장고 칸 놓기 1/3'): 브라우저를 대신 조작하듯 무엇을 누르는지 보인다 */
+.ag-do { margin-left: 6px; padding-left: 6px; border-left: 1px solid rgba(255, 255, 255, .35); font-weight: 500; color: rgba(255, 255, 255, .88); font-variant-numeric: tabular-nums; }
+.ag-do:empty { display: none; }
 .ag-ring { position: fixed; left: -14px; top: -14px; width: 28px; height: 28px; z-index: 8999; pointer-events: none; border-radius: 50%;
   border: 2px solid var(--lg); animation: ag-ring .45s ease-out forwards; }
 @keyframes ag-ring { from { scale: .4; opacity: .9; } to { scale: 1.6; opacity: 0; } }
@@ -2733,6 +2736,7 @@ button[aria-busy="true"]::after { content: ""; display: inline-block; width: .85
 .ag-chips .chip small { margin-left: 5px; font-size: 10.5px; font-weight: 600; color: var(--lg); }
 .ag-dot { display: inline-block; width: 10px; height: 10px; margin-right: 5px; border-radius: 50%; border: 1px solid var(--line); vertical-align: -1px; }
 .ag-go { font-weight: 600; }
+.ag-no { margin: 6px 0; padding: 6px 9px; border-radius: 8px; background: var(--nofit-bg); color: var(--nofit); font-size: 12.5px; }
 /* 하우니 맞춤장: 띄운 안을 숫자·판정 줄로 (자세한 이유는 설계 창) */
 .ag-cab { margin-top: 6px; padding-top: 8px; border-top: 1px solid var(--line); }
 .ag-sum { margin: 6px 0 8px; padding: 0; list-style: none; font-size: 12.5px; font-variant-numeric: tabular-nums; }
