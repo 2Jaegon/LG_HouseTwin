@@ -77,6 +77,7 @@ def test_pointer_on_the_kitchen_side_with_fridge_words_asks_then_plans_on_the_ki
     cabs = [x for x in rep["scene_state"]["placements"] if x.get("cab")]
     assert cabs and all(x["center_xz"][0] > 2.6 for x in cabs)  # 장이 모두 주방 쪽
     assert plan["summary"] and any("냉장고" in line for line in plan["summary"])
+    assert plan["message"].endswith("칸으로 짰어요.")
     assert svc.get_project(pid)["scene_state"]["placements"] == []  # 계산만 한다. 저장은 화면에서
 
 
@@ -114,7 +115,7 @@ def test_follow_up_words_change_the_answers_and_save_is_a_step(svc, house):
     assert edit["type"] == "agent" and edit["step"] == "edit" and edit["answers"]["fill"] == "base"
     assert edit["answers"]["apps"] == [sku]
     edit = svc.assist(pid, "문 색은 우드로 바꿔 줘", cab=cab)
-    assert edit["answers"]["finish"] == "lightoak"
+    assert edit["answers"]["finish"] == "lightoak" and "문 색을 바꿨어요" in edit["message"]
     edit = svc.assist(pid, "냉장고를 오른쪽 끝으로", cab=cab)
     assert edit["answers"]["at"] == "right"
     other = svc.assist(pid, "다른 냉장고로 보여 줘", cab=cab)
@@ -136,3 +137,21 @@ def test_a_wall_meeting_the_outer_wall_in_a_t_keeps_cabinets_off_the_cross_wall(
         plan = svc.cab_plan(pid, wid, out["cab"]["toward_xz"], {"apps": [sku], "fill": "tall", "at": at})
         assert not any("뚫고" in line for line in plan["summary"]), plan["summary"]
     assert svc.run_set(pid, wid)["reason"] is None  # 침실 쪽 붙박이장도 끝 칸을 빼지 않는다
+
+
+def test_fridge_bay_at_a_wall_end_moves_off_the_wall_so_its_door_opens(svc, house):
+    # 냉장고 칸을 벽 끝에 바짝 붙이면 문이 110° 열리다 옆 벽에 걸려 '불가'였다 (bay.py door_l·door_r).
+    # 걸리는 만큼 띄워 짜고, 얼마나 띄웠는지 줄로 알린다
+    pid, wid = house
+    h = _hash(svc, pid, "wall", wid)
+    out = svc.assist(pid, f"#{h} 냉장고를 포함한 맞춤장 설계해 줘", aim_at={h: KITCHEN_SIDE})
+    sku = _q(out, "model:refrigerator")["choices"][0]["sku"]
+    for at in ("left", "right"):
+        plan = svc.cab_plan(pid, wid, out["cab"]["toward_xz"], {"apps": [sku], "fill": "tall", "at": at})
+        fr = next(m for m in plan["rows"]["base"] if m.get("app"))
+        rep = svc.preview_run(pid, {"wall_id": wid, "absolute": True, "room": plan["room"], "inward_xz": plan["inward_xz"], "rows": plan["rows"]})
+        bay = next(m for m in rep["modules"] if (m.get("app") or {}).get("sku") == sku)
+        doors = [i for g in (bay.get("bay") or {}).get("groups", []) for i in g["items"] if i["code"] in ("door_l", "door_r")]
+        assert doors and all(i["verdict"] == "fit" for i in doors), (at, [(i["code"], i["verdict"], i["note"]) for i in doors])
+        assert any("띄웠어요" in line for line in plan["summary"]), plan["summary"]
+        assert fr["s_mm"] > 0 if at == "left" else True

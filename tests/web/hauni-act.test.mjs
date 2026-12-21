@@ -103,3 +103,42 @@ test('벽지 칠하기: 탭·칠할 곳·벽지·색 차례로 누르고 고른 
   assert.match(box.innerHTML, /고른 곳/);
   assert.match(box.innerHTML, /거실 벽지를 칠했어요/);
 });
+
+// 포인터로 고른 벽 "#벽 냉장고를 포함한 맞춤장": 묻고(고를 게 하나면 바로) → 서버가 짠 안 → 설계 창에 띄우고, 대화는 이어 간다
+test('맞춤장 짜기: 답을 모아 짜고 설계 창에 띄운 뒤 그 맞춤장으로 대화를 이어 간다', async () => {
+  const node = () => ({ innerHTML: '', className: '', style: {}, children: [], classList: { add() {}, remove() {} }, isConnected: false,
+    setAttribute() {}, remove() {}, append(c) { this.children.push(c); }, insertAdjacentHTML(_, h) { this.innerHTML += h; }, querySelectorAll: () => [], querySelector: () => ({}) });
+  globalThis.document.createElement = node;
+  globalThis.document.querySelectorAll = () => [];
+  const calls = [];
+  const plan = { wall_id: 'w5', room: 'kitchen', inward_xz: [3.6, 2], run_id: null, answers: { apps: ['G646'], fill: 'tall', finish: 'lightoak', at: 'left' },
+    rows: { base: [{ preset: 'bay_fridge', app: { sku: 'G646' }, s_mm: 70 }], wall: [] }, summary: ['냉장고 칸 · 폭 955 mm · 맞아요'], message: '주방 쪽에 짰어요.',
+    apps_info: [{ sku: 'G646', category: 'refrigerator', label: '냉장고' }] };
+  const flow = agentFlow({
+    alive: () => true,
+    cabPlan: async (...a) => { calls.push(['cabPlan', ...a]); return plan; },
+    openPlan: async (p) => { calls.push(['openPlan', p.wall_id]); return true; },
+    setCab: (c) => calls.push(['setCab', c]),
+  });
+  const one = (key, c) => ({ key, question: key, choices: [{ ...c, recommended: true }] });
+  const box = node();
+  await flow.start(box, { action: 'cabinet', step: 'ask', message: '주방 쪽 벽에 짤게요.',
+    cab: { wall_id: 'w5', toward_xz: [3.5, 2], prompt: '#866c2 냉장고를 포함한 맞춤장', label: '벽', answers: { apps: [] } },
+    options: { fill: one('fill', { id: 'tall', label: '키큰장' }), finish: one('finish', { id: 'lightoak', label: '라이트 오크' }), more: [{ id: 'oven', label: '오븐' }] },
+    questions: [
+      one('model:refrigerator', { id: 'G646', sku: 'G646', label: '오브제 냉장고' }),
+      one('more', { id: 'none', label: '없어요' }),
+      { ...one('model:oven', { id: 'O1', sku: 'O1', label: '광파오븐' }), when: { more: ['oven'] } }, // 오븐을 안 골랐으니 묻지 않는다
+      one('fill', { id: 'tall', label: '키큰장' }), one('finish', { id: 'lightoak', label: '라이트 오크' }), one('at', { id: 'left', label: '왼쪽 끝' }),
+    ] });
+  const cp = calls.find((c) => c[0] === 'cabPlan');
+  assert.deepEqual(cp.slice(1), ['w5', [3.5, 2], { apps: ['G646'], fill: 'tall', finish: 'lightoak', at: 'left' }]);
+  assert.deepEqual(calls.map((c) => c[0]), ['cabPlan', 'openPlan', 'setCab']); // 창을 연 뒤에 대화를 이어 받는다
+  assert.deepEqual(calls.at(-1)[1], { wall_id: 'w5', toward_xz: [3.6, 2], label: '벽', prompt: '#866c2 냉장고를 포함한 맞춤장', answers: plan.answers });
+  assert.doesNotMatch(box.innerHTML, /광파오븐/);
+  assert.match(box.innerHTML, /\/5</); // 오븐 모델은 안 물어서 다섯 개
+  const card = box.children.at(-1);
+  assert.match(card.innerHTML, /냉장고 칸 · 폭 955 mm/);
+  assert.match(card.innerHTML, /이대로 저장/);
+  assert.match(card.innerHTML, /\+ 오븐/);
+});

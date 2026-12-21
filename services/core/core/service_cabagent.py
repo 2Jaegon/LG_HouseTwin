@@ -204,7 +204,8 @@ class CabAgentMixin:
                "said": {"apps": apps_said, "fill": fill, "finish": said["finish"], "at": said["at"]},
                "answers": {"apps": [], "fill": fill, "finish": said["finish"], "at": said["at"]}}
         what = f"{'·'.join(_ko(c) for c in apps_said)} 칸을 넣고 " if apps_said else ""
-        head = f"{label + ' ' if label else ''}{_where(side)}에 맞춤장을 짤게요. {what}빈 벽 {round(sp['gap']):,} mm를 채워요."
+        spot = _where(side) if not label else f"{label}의 {_where(side)}" if side and side.get("zone_id") else label
+        head = f"{spot}에 맞춤장을 짤게요. {what}빈 벽 {round(sp['gap']):,} mm를 채워요."
         ask = " 정할 것만 하나씩 물을게요." if questions else ""
         # 띄운 뒤 고치기 칩이 다시 묻는 질문 (채우기·문 색)과 더 넣을 수 있는 가전
         options = {"fill": fill_q, "finish": finish_q, "more": [{"id": c, "label": _ko(c)} for c in offer]}
@@ -265,18 +266,45 @@ class CabAgentMixin:
         if not rows["base"] and not rows["wall"]:
             out["message"] = res["reason"] or "채울 장이 없어요. 가전이나 수납장을 골라 주세요."
             return out
-        if finish:
-            for t in TIERS:
-                for m in rows[t]:
-                    m["finish"] = {"front": finish}
+        def paint(rows):
+            if finish:
+                for t in TIERS:
+                    for m in rows[t]:
+                        m["finish"] = {"front": finish}
+        paint(rows)
         rep, dropped = self._cab_try(room, p, sp, kind, rows)
+        # 끝에 붙인 가전 칸의 문이 110° 열리다 옆 벽에 걸리면 걸리는 만큼 띄워 다시 짠다 (bay.py door_l·door_r '벽에 걸려요')
+        pad = self._cab_door_pad(rep, at)
+        if pad:
+            res2 = pack_wall(sp["lay"], fixed, FILLS[fill]["stretch"], sp["ceiling"], at, FILLS[fill]["upper"], pad=pad)
+            if res2["rows"]["base"]:
+                rows = res2["rows"]
+                paint(rows)
+                rep, dropped = self._cab_try(room, p, sp, kind, rows)
+            else:
+                pad = 0
         out["rows"] = rows
         out["summary"] = self._cab_summary(rep, rows, fill, pal.get(finish), dropped)
+        if pad:
+            out["summary"].insert(1, f"냉장고 문이 열리게 벽에서 {pad:,} mm 띄웠어요")
         n_app = sum(1 for m in rows["base"] if m.get("app"))
         n_cab = len(rows["base"]) - n_app + len(rows["wall"])
         bits = [f"가전 칸 {n_app}개" if n_app else None, f"{FILLS[fill]['label']} {n_cab}칸" if n_cab else None]
-        out["message"] = f"{_where(side)}에 {' + '.join(b for b in bits if b)}로 짰어요."
+        out["message"] = f"{_where(side)}에 {josa(' + '.join(b for b in bits if b), ('으로', '로'))} 짰어요."  # 끝이 '칸'·'개'라 ㄹ 받침은 없다
         return out
+
+    @staticmethod
+    def _cab_door_pad(rep: dict, at: str) -> int:
+        """끝(at)에 붙인 가전 칸의 그 쪽 문이 벽에 걸리면 더 띄울 mm (없으면 0). 판정은 bay.py가 한 것 그대로"""
+        side = "r" if at == "right" else "l"
+        mods = [m for m in rep["modules"] if m.get("tier", "base") == "base"]
+        if not mods:
+            return 0
+        end = max(mods, key=lambda m: m["s1"]) if at == "right" else min(mods, key=lambda m: m["s0"])
+        items = [i for g in (end.get("bay") or {}).get("groups", []) for i in g["items"]]
+        bad = next((i for i in items if i["code"] == f"door_{side}" and i["verdict"] == "no_fit" and "벽에" in (i.get("note") or "")
+                    and i.get("need_mm") is not None and i.get("have_mm") is not None), None)
+        return int(-(-(bad["need_mm"] - bad["have_mm"]) // 1)) if bad else 0
 
     def _cab_try(self, room, p: dict, sp: dict, kind: str | None, rows: dict) -> tuple[dict, int]:
         """사본에 놓아 본다. '안 됨'인 수납장(가전 칸 말고)은 빼고 한 번 더 놓아 본다. 돌려줌: (보고, 뺀 칸 수)"""
@@ -339,7 +367,7 @@ class CabAgentMixin:
         for k, word in (("fill", "채우기"), ("finish", "문 색"), ("at", "가전 칸 자리")):
             if said[k] is not None and (k != "fill" or said[k] in FILLS):
                 ans[k] = said[k]
-                changed.append(f"{word}를 바꿨어요")
+                changed.append(f"{josa(word, '을를')} 바꿨어요")
         ans["apps"] = skus
         cab = {**cab, "answers": ans}
         new = [c for c in said["apps"] if c in BAY_FOR and c not in cats.values()]

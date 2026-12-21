@@ -202,11 +202,12 @@ export function agentFlow(deps) {
     deps.scroll?.();
     const plan = await deps.cabPlan(at.wall_id, at.toward_xz, ans);
     cab = { ...(cab?.wall_id === at.wall_id ? cab : {}), ...at, toward_xz: plan.inward_xz || at.toward_xz, answers: plan.answers };
-    deps.setCab({ wall_id: cab.wall_id, toward_xz: cab.toward_xz, label: cab.label || "", prompt: cab.prompt || "", answers: cab.answers });
-    if (!plan.rows.base.length && !plan.rows.wall.length) { box.insertAdjacentHTML("beforeend", `<p>${esc(plan.message)}</p>`); return; }
+    const session = () => deps.setCab({ wall_id: cab.wall_id, toward_xz: cab.toward_xz, label: cab.label || "", prompt: cab.prompt || "", answers: cab.answers });
+    if (!plan.rows.base.length && !plan.rows.wall.length) { session(); box.insertAdjacentHTML("beforeend", `<p>${esc(plan.message)}</p><p class="bot-sub">다른 모델이나 채우기로 말해 주면 다시 짤게요.</p>`); return; }
     acting = true;
     let opened = false;
     try { opened = await deps.openPlan(plan); } finally { acting = false; }
+    session(); // 설계 창을 연 뒤에: 창을 새로 열면 예전 창과 함께 예전 맞춤장 대화도 끝난다
     if (!opened) { box.insertAdjacentHTML("beforeend", "<p>설계 창을 열지 못했어요. 벽을 다시 골라 말해 주세요.</p>"); return; }
     cabCard(box, plan);
   }
@@ -222,6 +223,7 @@ export function agentFlow(deps) {
       cab.options?.finish ? `<button type="button" class="chip" data-cab="finish">문 색 바꾸기</button>` : "",
       ...more.map((c) => `<button type="button" class="chip ghost" data-cab="say" data-say="${esc(c.label)}도 넣어 줘">+ ${esc(c.label)}</button>`),
     ].join("");
+    document.querySelectorAll(".ag-cab .ag-chips").forEach((x) => x.remove()); // 예전 안의 칩은 치운다 (지금 안만 고친다)
     const el = document.createElement("div");
     el.className = "ag-cab";
     el.innerHTML = `<p>${esc(plan.message)}</p>${plan.summary.length ? `<ul class="ag-sum">${plan.summary.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}

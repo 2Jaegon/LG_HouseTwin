@@ -333,3 +333,25 @@ def test_pack_with_nothing_to_fill_keeps_only_the_bays():
     from recommender.runs import pack_wall
     out = pack_wall(empty_lay(LONG), [{"preset": "bay_fridge", "w": 958}], [], 2400)
     assert [m["preset"] for m in out["rows"]["base"]] == ["bay_fridge"]
+
+
+def test_pack_leaves_room_between_the_corner_and_the_bay_when_asked():
+    # 냉장고 문이 110° 열리려면 옆 벽과 떨어져야 한다 (bay.py door_l·door_r). 그만큼 띄우고 남은 장을 줄인다
+    from recommender.runs import pack_wall
+    left = pack_wall(empty_lay(LONG), [{"preset": "bay_fridge", "w": 958}], ["tall_pantry"], 2400, pad=93)
+    assert left["rows"]["base"][0]["s_mm"] == 93 and left["rows"]["base"][1]["s_mm"] == 93 + 958
+    assert max(m["s_mm"] + m.get("outer_mm", {"w": 958})["w"] for m in left["rows"]["base"]) <= 4000 + 0.5
+    right = pack_wall(empty_lay(LONG), [{"preset": "bay_fridge", "w": 958}], ["tall_pantry"], 2400, at="right", pad=93)
+    assert right["rows"]["base"][-1]["s_mm"] == pytest.approx(4000 - 93 - 958)
+    assert pack_wall(empty_lay(), [{"preset": "bay_fridge", "w": 2950}], [], 2400, pad=93)["reason"]  # 띄울 자리까지 모자라면 이유
+
+
+def test_pack_puts_upper_cabinets_over_counter_height_bays_but_not_over_tall_ones():
+    from recommender.runs import pack_wall
+    out = pack_wall(empty_lay(LONG), [{"preset": "bay_fridge", "w": 958}, {"preset": "bay_dishwasher", "w": 600, "_low": True}],
+                    ["base_door"], 2400, upper="wall_door")
+    base, wall = out["rows"]["base"], out["rows"]["wall"]
+    assert all("_low" not in m and "_up" not in m for m in base)
+    dw = next(m for m in base if m["preset"] == "bay_dishwasher")
+    assert any(w["s_mm"] == dw["s_mm"] for w in wall)  # 식기세척기 칸 위에는 상부장
+    assert not any(w["s_mm"] == base[0]["s_mm"] for w in wall)  # 냉장고 칸 위에는 없다
