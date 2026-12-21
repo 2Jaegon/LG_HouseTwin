@@ -316,9 +316,23 @@ def union(polys):
     return [(round(x, 4), round(y, 4)) for x, y in _turn(piece, t)]
 
 
+def _doubles_back(poly) -> bool:
+    """거의 왔던 길로 되돌아가는(170° 넘게 꺾는) 꼭짓점이 있는지. 구멍으로 가는 다리 끝은 같은 점을 두 번 지나니 뺀다"""
+    pts = [tuple(p) for p in poly]
+    for i, b in enumerate(pts):
+        a, c = pts[i - 1], pts[(i + 1) % len(pts)]
+        u, v = (b[0] - a[0], b[1] - a[1]), (c[0] - b[0], c[1] - b[1])
+        lu, lv = math.hypot(*u), math.hypot(*v)
+        if lu > 1e-9 and lv > 1e-9 and pts.count(b) == 1 and (u[0] * v[0] + u[1] * v[1]) / (lu * lv) < -0.985:
+            return True
+    return False
+
+
 def unsliver(poly):
     """예전에 실오라기(SLIVER_M보다 얇은 줄)가 붙은 채 저장된 영역 모양에서 그것만 뗀 모양. 뗄 게 없거나
-    떼고 나서 한 덩어리가 아니면 None (그대로 둔다)"""
+    떼고 나서 한 덩어리가 아니면 None (그대로 둔다). 실오라기는 늘 되짚어 가는 꼭짓점을 남기니 그런 점이 없으면 칸을 나눠 보지 않는다"""
+    if not _doubles_back(poly):
+        return None
     t = _angle(poly)
     a = _turn(poly, -t)
     lo_x, hi_x = min(p[0] for p in a), max(p[0] for p in a)
