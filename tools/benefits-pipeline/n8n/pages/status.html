@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LG 가전 혜택 현황</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --panel: #fff; --text: #1d2330; --muted: #6b7280; --line: #e5e7eb; --soft: #f1f3f6;
+    --accent: #2f5bd3; --accent-soft: #e8eefc; --ok: #13804b; --ok-soft: #e3f4ea; --warn: #b45309; --warn-soft: #fdf1e1;
+    --bad: #c62828; --bad-soft: #fde8e8; --chip: #eef0f4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12151b; --panel: #1a1e26; --text: #e7eaf0; --muted: #9aa3b2; --line: #2a303b; --soft: #222833;
+      --accent: #7ea2ff; --accent-soft: #1f2a44; --ok: #5bd38f; --ok-soft: #173225; --warn: #f2b25c; --warn-soft: #3a2a14;
+      --bad: #ff7b7b; --bad-soft: #3b1c1c; --chip: #262c37;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.55 "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 20px 16px 60px; }
+  header h1 { font-size: 22px; margin: 0; letter-spacing: -0.3px; }
+  header .sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 10px; margin: 16px 0 12px; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .stat span { color: var(--muted); font-size: 12px; }
+  .stat b { display: block; font-size: 20px; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .stat.alert b { color: var(--bad); }
+  details.errors { background: var(--bad-soft); border-radius: 10px; padding: 8px 12px; margin-bottom: 12px; font-size: 13px; }
+  details.errors summary { cursor: pointer; color: var(--bad); font-weight: 600; }
+  details.errors li { word-break: break-all; margin: 4px 0; }
+
+  .toolbar { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; border-bottom: 1px solid var(--line); }
+  .tabs { display: flex; background: var(--panel); border: 1px solid var(--line); border-radius: 9px; padding: 3px; }
+  .tabs button { border: 0; background: none; color: var(--muted); padding: 6px 12px; border-radius: 7px; font: inherit; cursor: pointer; }
+  .tabs button.on { background: var(--accent); color: #fff; font-weight: 600; }
+  .toolbar input[type=search], .toolbar select { font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
+  .toolbar input[type=search] { flex: 1 1 200px; min-width: 160px; }
+  .toolbar label { color: var(--muted); font-size: 13px; display: flex; align-items: center; gap: 4px; cursor: pointer; }
+  .count { color: var(--muted); font-size: 13px; margin-left: auto; }
+
+  table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-top: 12px; }
+  th { text-align: left; font-size: 12px; font-weight: 600; color: var(--muted); background: var(--soft); padding: 9px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td { padding: 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr.row { cursor: pointer; }
+  tr.row:hover td { background: var(--soft); }
+  tr.row.open td { background: var(--accent-soft); border-bottom-color: transparent; }
+  .title { font-weight: 600; font-size: 14.5px; }
+  .summary { color: var(--muted); font-size: 12.5px; margin-top: 3px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .chip { background: var(--chip); border-radius: 999px; padding: 1px 8px; font-size: 12px; white-space: nowrap; }
+  .chip.ch { background: var(--accent-soft); color: var(--accent); }
+  .chip.cat { background: transparent; border: 1px solid var(--line); color: var(--muted); }
+  .method { margin: 0; padding: 0; list-style: none; }
+  .method li { position: relative; padding-left: 12px; margin-bottom: 3px; font-size: 13px; }
+  .method li::before { content: ""; position: absolute; left: 2px; top: 9px; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+  .method .more { color: var(--muted); font-size: 12px; padding-left: 12px; }
+  .ttext { font-size: 12.5px; line-height: 1.45; max-width: 260px; }
+  .mcount { font-size: 11.5px; color: var(--accent); margin-top: 5px; font-weight: 600; }
+  .series { font-size: 12px; color: var(--muted); margin-top: 5px; }
+  .series.no, p.no { color: var(--bad); }
+  .reqs { margin: 0; padding: 0; list-style: none; font-size: 12.5px; max-width: 280px; }
+  .reqs li { margin-bottom: 3px; }
+  .reqs .rtype { display: inline-block; font-size: 11px; color: var(--accent); background: var(--accent-soft); border-radius: 5px; padding: 0 5px; margin-right: 5px; }
+  .reqs .more { color: var(--muted); }
+  .max { font-weight: 700; font-size: 15px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .cond { font-size: 13px; color: var(--text); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; max-width: 260px; }
+  .period { white-space: nowrap; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .dday { display: inline-block; margin-top: 3px; font-size: 11.5px; padding: 0 6px; border-radius: 6px; background: var(--chip); }
+  .dday.soon { background: var(--warn-soft); color: var(--warn); }
+  .dday.over { background: var(--bad-soft); color: var(--bad); }
+  .ev { white-space: nowrap; font-size: 12.5px; padding: 2px 8px; border-radius: 6px; font-variant-numeric: tabular-nums; }
+  .ev.good { background: var(--ok-soft); color: var(--ok); }
+  .ev.part { background: var(--warn-soft); color: var(--warn); }
+  .ev.none { background: var(--chip); color: var(--muted); }
+  .links { display: flex; flex-direction: column; gap: 4px; white-space: nowrap; font-size: 13px; }
+  .btn { display: inline-block; background: var(--accent); color: #fff !important; padding: 4px 10px; border-radius: 7px; font-weight: 600; font-size: 12.5px; text-align: center; }
+  .btn:hover { text-decoration: none; filter: brightness(1.08); }
+
+  tr.detail td { background: var(--accent-soft); padding: 0 12px 16px; }
+  .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+  .box { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .box h4 { margin: 0 0 6px; font-size: 12.5px; color: var(--muted); font-weight: 600; }
+  .box p { margin: 0; white-space: pre-wrap; font-size: 13px; }
+  .box ul { margin: 0; padding-left: 18px; font-size: 13px; }
+  .box.warn { border-color: var(--warn); }
+  .box.wide { grid-column: 1 / -1; }
+  table.offers, table.evtab { border: 0; border-radius: 0; margin: 0; background: transparent; }
+  table.offers th, table.offers td, table.evtab th, table.evtab td { padding: 5px 8px; font-size: 12.5px; background: transparent; }
+  .ok { color: var(--ok); } .no { color: var(--bad); }
+  .badge { display: inline-block; font-size: 11px; border-radius: 5px; padding: 0 6px; margin: 4px 4px 0 0; }
+  .badge.dup { background: var(--chip); color: var(--muted); }
+  .badge.warn { background: var(--warn-soft); color: var(--warn); }
+  .badge.conf-high { background: var(--ok-soft); color: var(--ok); }
+  .badge.conf-medium { background: var(--accent-soft); color: var(--accent); }
+  .badge.conf-low { background: var(--bad-soft); color: var(--bad); }
+  .skips { color: var(--muted); font-size: 12.5px; margin: -4px 0 10px; }
+  .empty { text-align: center; color: var(--muted); padding: 40px 0; }
+
+  @media (max-width: 860px) {
+    .stats { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .stat { padding: 7px 9px; }
+    .stat b { font-size: 16px; }
+    .toolbar { position: static; }
+    thead { display: none; }
+    table.main, table.main tbody, table.main tr, table.main td { display: block; width: 100%; }
+    table.main tr.row { border-bottom: 1px solid var(--line); padding: 8px 0; }
+    table.main td { border: 0; padding: 4px 12px; }
+    table.main td[data-label]::before { content: attr(data-label); display: block; color: var(--muted); font-size: 11.5px; }
+    .cond { max-width: none; }
+    .links { flex-direction: row; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>LG 가전 혜택 현황</h1>
+    <div class="sub" id="sub"></div>
+  </header>
+  <div class="stats" id="stats"></div>
+  <div class="skips" id="health"></div>
+  <div class="skips" id="skips"></div>
+  <div id="errors"></div>
+
+  <div class="toolbar">
+    <div class="tabs" id="tabs"></div>
+    <input type="search" id="q" placeholder="혜택명·카드사·조건 검색">
+    <select id="product"><option value="">대상 가전 전체</option></select>
+    <select id="channel"><option value="">채널 전체</option></select>
+    <select id="category"><option value="">종류 전체</option></select>
+    <select id="failReason" style="display:none"><option value="">대기 사유 전체</option></select>
+    <label><input type="checkbox" id="weak"> 근거 부족만</label>
+    <span class="count" id="count"></span>
+  </div>
+
+  <table class="main">
+    <thead><tr>
+      <th>혜택</th><th>대상 제품</th><th>할인 방식</th><th>최대 혜택</th><th>받는 조건</th><th>기간</th><th>근거</th><th></th>
+    </tr></thead>
+    <tbody id="list"></tbody>
+  </table>
+</div>
+
+<script>
+const DATA = /*__DATA__*/null;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const state = { tab: "published", open: null };
+
+// 상단 통계
+const q = DATA.stats.queue || {};
+$("sub").textContent = DATA.stats.now + " 기준 · 새로고침하면 갱신 · 행을 누르면 상세가 열립니다";
+const stat = (label, n, alert) => '<div class="stat' + (alert ? " alert" : "") + '"><span>' + label + "</span><b>" + Number(n || 0).toLocaleString("ko-KR") + "</b></div>";
+$("stats").innerHTML =
+  stat("검증 통과", DATA.published.length) + stat("검증 대기", DATA.pending.length) +
+  stat("수집 대기", q.pending) + stat("처리 중", q.processing) + stat("수집 완료", q.done) + stat("수집 오류", q.error, q.error > 0) +
+  stat("오늘 LLM 토큰", DATA.stats.tokens_today) + stat("수집 상품(모델)", DATA.stats.products);
+const SKIP = { llm: "OpenAI 추출", same_content: "내용 동일", same_facts: "숫자 동일", evidence_still_present: "근거 그대로", no_benefit_numbers: "숫자 없음",
+  not_benefit_article: "혜택 아닌 기사", daily_budget: "예산 초과 미룸", fail: "실패", save: "저장", touch: "확인" };
+// 수집 상태 (lgb.collection_health): Slack 알림이 없어도 여기서 이상을 본다
+const hl = DATA.stats.health;
+if (hl) {
+  const hm = (t) => (t ? new Date(t).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }) : "없음");
+  $("health").innerHTML = '<b style="color:var(--' + (hl.status === "ok" ? "ok" : "bad") + ')">수집 상태: ' + (hl.status === "ok" ? "정상" : "확인 필요") + "</b> · " +
+    ["마지막 성공 " + hm(hl.last_success_at), "24시간 실패 " + hl.errors_24h + "/" + hl.runs_24h, "6시간 넘게 밀림 " + hl.overdue_pages,
+     "멈춤·포기 " + hl.stuck_pages, "예산으로 미룸 " + hl.deferred_pages, "아직 안 읽은 페이지 " + hl.never_fetched_pages]
+      .concat(["발견 " + hm(hl.discover_last_at) + (hl.discover_found != null ? " (" + hl.discover_found + "건)" : "")])
+      .concat(hl.llm_billing ? ["OpenAI 크레딧 소진 — 충전 필요"] : [])
+      .concat(hl.discover_problem ? [{ no_links: "발견 0건 — 허브 링크 추출 확인 필요", hub_failed: "일부 허브 발견 실패", stale: "발견이 30시간 넘게 안 돎" }[hl.discover_problem] || hl.discover_problem] : [])
+      .map(esc).join(" · ");
+}
+const sk = DATA.stats.skips_today || {};
+$("skips").textContent = Object.keys(sk).length ? "오늘 처리: " + Object.entries(sk).map(([k, n]) => (SKIP[k] || k) + " " + n).join(" · ") : "";
+if ((DATA.stats.errors || []).length) {
+  $("errors").innerHTML = '<details class="errors"><summary>최근 수집 오류 ' + DATA.stats.errors.length + "건 (자동 재시도)</summary><ul>" +
+    DATA.stats.errors.map((e) => "<li>" + esc(e.url) + "<br><span style='color:var(--muted)'>" + esc(e.err) + "</span></li>").join("") + "</ul></details>";
+}
+
+// 필터 선택지
+function fillSelect(id, values) {
+  const el = $(id);
+  [...new Set(values)].filter(Boolean).sort((a, b) => a.localeCompare(b, "ko")).forEach((v) => {
+    const o = document.createElement("option"); o.value = v; o.textContent = v; el.appendChild(o);
+  });
+}
+const all = DATA.pending.concat(DATA.published);
+fillSelect("product", all.flatMap((b) => b.products));
+fillSelect("channel", all.flatMap((b) => b.channels));
+fillSelect("category", all.map((b) => b.category));
+{
+  const rc = {};
+  for (const b of DATA.pending) {
+    for (const c of (b.verification && b.verification.checks) || []) if (!c.ok) rc[c.name] = (rc[c.name] || 0) + 1;
+  }
+  const sel = $("failReason");
+  Object.entries(rc).sort((a, b) => b[1] - a[1]).forEach(([name, n]) => {
+    const o = document.createElement("option"); o.value = name; o.textContent = name + " (" + n + ")"; sel.appendChild(o);
+  });
+}
+
+function renderTabs() {
+  $("tabs").innerHTML = [["published", "검증 통과", DATA.published.length], ["pending", "검증 대기", DATA.pending.length]]
+    .map(([k, l, n]) => '<button data-tab="' + k + '" class="' + (state.tab === k ? "on" : "") + '">' + l + " " + n + "</button>").join("");
+}
+
+function period(b) {
+  // 종료일 없는 혜택은 마지막으로 원문에서 다시 확인한 시각을 같이 (24시간 넘으면 자동으로 내려간다)
+  const seen = b.verification && b.verification.seen_at ? new Date(Date.parse(b.verification.seen_at) + 9 * 3600 * 1000).toISOString().slice(5, 16).replace("-", "/").replace("T", " ") : "";
+  if (!b.valid_until) return '<div class="period">상시' + (b.valid_from ? " (" + b.valid_from.slice(5).replace("-", "/") + "~)" : "") + (seen ? " · " + seen + " 확인" : "") + "</div>";
+  const fmt = (d) => (d ? d.slice(5).replace("-", "/") : "");
+  let html = '<div class="period">' + (b.valid_from ? fmt(b.valid_from) : "") + " ~ " + (b.valid_until ? fmt(b.valid_until) : "미정") + "</div>";
+  if (b.valid_until) {
+    const days = Math.ceil((new Date(b.valid_until + "T23:59:59+09:00") - new Date()) / 86400000);
+    html += '<span class="dday ' + (days < 0 ? "over" : days <= 7 ? "soon" : "") + '">' + (days < 0 ? "종료됨" : days === 0 ? "오늘 종료" : "D-" + days) + "</span>";
+  }
+  return html;
+}
+
+function won(n) {
+  if (n == null) return "-";
+  if (n >= 10000) { const m = Math.floor(n / 10000), r = n % 10000; return m.toLocaleString("ko-KR") + "만" + (r ? " " + r.toLocaleString("ko-KR") : "") + "원"; }
+  return n.toLocaleString("ko-KR") + "원";
+}
+
+function series(b) {
+  const s = b.target_products.flatMap((t) => t.series.concat(t.models));
+  return s.length ? s.slice(0, 3).join(", ") + (s.length > 3 ? " 외" : "") : "";
+}
+
+function evBadge(b) {
+  if (!b.evidence_all) return '<span class="ev none">-</span>';
+  const cls = b.evidence_ok === b.evidence_all ? "good" : b.evidence_ok === 0 ? "part" : "part";
+  return '<span class="ev ' + cls + '">' + (cls === "good" ? "✓ " : "! ") + b.evidence_ok + "/" + b.evidence_all + "</span>";
+}
+
+function row(b) {
+  const methods = b.method.slice(0, 3).map((m) => "<li>" + esc(m) + "</li>").join("") +
+    (b.method.length > 3 ? '<li class="more" style="list-style:none">외 ' + (b.method.length - 3) + "건</li>" : "");
+  return '<tr class="row' + (state.open === b.key ? " open" : "") + '" data-key="' + esc(b.key) + '">' +
+    '<td data-label="혜택"><div class="title">' + esc(b.title) + "</div>" +
+      (b.verification ? (b.verification.verified ? '<span class="badge conf-high">검증됨</span>' + (b.self_verified ? '<span class="badge conf-medium" title="자체 2차 검증 통과 (주의사항 병기)">자체검증</span>' : "") : b.verification.checks.filter((c) => !c.ok).map((c) => '<span class="badge conf-low" title="' + esc(c.detail || "") + '">✗ ' + esc(c.name) + "</span>").join("")) : "") +
+      (false && b.confidence ? '<span class="badge conf-' + esc(b.confidence) + '" title="' + esc(b.confidence_reasons.join(" · ")) + '">신뢰도 ' + ({ high: "높음", medium: "보통", low: "낮음 · 참고용" }[b.confidence] || b.confidence) + "</span>" : "") +
+      (b.duplicates ? '<span class="badge dup">같은 혜택 ' + (b.duplicates + 1) + "건 합침</span>" : "") +
+      (b.warnings.length ? '<span class="badge warn">⚠ 규칙 경고 ' + b.warnings.length + "</span>" : "") +
+      (b.summary ? '<div class="summary">' + esc(b.summary) + "</div>" : "") +
+      '<div class="chips">' + b.channels.map((c) => '<span class="chip ch">' + esc(c) + "</span>").join("") +
+      (b.category ? '<span class="chip cat">' + esc(b.category) + "</span>" : "") + "</div></td>" +
+    '<td data-label="대상 제품">' + (b.linked_models.length
+      ? '<div class="ttext">' + b.linked_models.slice(0, 3).map((m) => esc(m.name || m.code) + ' <span class="series">' + esc(m.code) + "</span>").join("<br>") + "</div>" +
+        '<div class="mcount">' + (b.linked_scope === "confirmed" ? "확정 대상 모델 " : "대상 모델 ") + b.linked_models.length + "개" + (b.linked_models.length > 3 ? " (외 " + (b.linked_models.length - 3) + "개)" : "") + "</div>"
+      : b.target_text.length
+      ? '<div class="ttext">' + b.target_text.slice(0, 3).map(esc).join("<br>") + (b.target_text.length > 3 ? " …" : "") + "</div>"
+      : '<div class="chips" style="margin:0">' + b.products.map((p) => '<span class="chip">' + esc(p) + "</span>").join("") + "</div>") +
+
+      (b.verification && !b.verification.verified && b.verification.checks.some((c) => c.name === "대상 제품" && !c.ok) ? '<div class="series no">대상 제품 미확정</div>' : "") +
+      (series(b) ? '<div class="series">' + esc(series(b)) + "</div>" : "") +
+      (b.excluded.length ? '<div class="series no">제외: ' + esc(b.excluded.slice(0, 2).join(", ")) + "</div>" : "") + "</td>" +
+    '<td data-label="할인 방식"><ul class="method">' + (methods || "<li>-</li>") + "</ul></td>" +
+    '<td data-label="최대 혜택"><span class="max">' + esc(b.max_benefit || "-") + "</span></td>" +
+    '<td data-label="받는 조건">' + (b.requirements.length
+      ? '<ul class="reqs">' + b.requirements.slice(0, 4).map((c) => '<li><span class="rtype">' + esc(c.type) + "</span>" + esc(c.value) + "</li>").join("") +
+        (b.requirements.length > 4 ? '<li class="more">외 ' + (b.requirements.length - 4) + "건</li>" : "") + "</ul>"
+      : '<div class="cond">' + esc(b.conditions || "-") + "</div>") + "</td>" +
+    '<td data-label="기간">' + period(b) + "</td>" +
+    '<td data-label="근거">' + evBadge(b) + "</td>" +
+    '<td><div class="links">' +
+      (b.source_url ? '<a href="' + esc(b.source_url) + '" target="_blank" onclick="event.stopPropagation()">원문 ↗</a>' : "") +
+    "</div></td></tr>" +
+    (state.open === b.key ? detail(b) : "");
+}
+
+function detail(b) {
+  const list = (arr) => (arr.length ? "<ul>" + arr.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>" : "<p>-</p>");
+  const offers = b.offers.length
+    ? '<table class="offers"><tr><th>카드사</th><th>채널</th><th>방식</th><th>내용</th></tr>' +
+      b.offers.map((o) => "<tr><td>" + esc(o.issuer) + "</td><td>" + esc(o.channel) + "</td><td>" + esc(o.kind) + "</td><td>" + esc(o.text) + "</td></tr>").join("") + "</table>"
+    : "<p>카드 조건 없음</p>";
+  const ev = b.evidence.length
+    ? '<table class="evtab"><tr><th></th><th>항목</th><th>값</th><th>원문 인용</th></tr>' +
+      b.evidence.map((e) => '<tr><td class="' + (e.ok ? "ok" : "no") + '">' + (e.ok ? "✓" : "✗") + "</td><td>" + esc(e.field) + "</td><td>" + esc(e.value) + "</td><td>" + esc(e.quote || "(인용 없음)") + "</td></tr>").join("") + "</table>"
+    : "<p>-</p>";
+  const pageTarget = b.target_text.length
+    ? '<div class="box wide"><h4>페이지의 \'' + esc(b.target_heading || "대상 제품") + '\' 안내 (원문)</h4><p>' + b.target_text.map(esc).join("<br>") + "</p>" +
+      (b.target_families.length ? '<p class="series" style="margin-top:6px">모델 계열: ' + esc(b.target_families.join(", ")) + "</p>" : "") + "</div>"
+    : "";
+  const linked = b.linked_models.length
+    ? '<div class="box wide"><h4>' + (b.linked_scope === "page" ? "기획전 상품 (페이지에 대상 제품 안내 칸이 없어 기획전 상품 전체) " : "대상 모델 ") + b.linked_models.length + "개 (페이지 상품 목록 " + b.page_model_count + "개 중)</h4>" +
+      '<table class="offers"><tr><th>모델명</th><th>모델코드</th><th>가전</th><th>판매가</th><th>LGE.COM 최대혜택가</th></tr>' +
+      b.linked_models.map((m) => "<tr><td>" + esc(m.name) + "</td><td>" + esc(m.code) + "</td><td>" + esc(m.product) + "</td><td>" + won(m.price) + "</td><td>" + won(m.best) + "</td></tr>").join("") + "</table></div>"
+    : (b.page_model_count && b.target_text.length ? '<div class="box wide"><h4>연결된 대상 모델 없음</h4><p>페이지 상품 목록 ' + b.page_model_count + "개 중 안내 칸의 모델 계열과 맞는 모델을 찾지 못했어요</p></div>" : "");
+  const targets = b.target_products.length
+    ? '<table class="offers"><tr><th>가전</th><th>시리즈</th><th>모델</th><th>가격 조건</th><th>비고</th></tr>' +
+      b.target_products.map((t) => "<tr><td>" + esc(t.product) + "</td><td>" + esc(t.series.join(", ") || "-") + "</td><td>" + esc(t.models.join(", ") || "-") +
+        "</td><td>" + esc(t.min_price ? t.min_price + " 이상" : "-") + "</td><td>" + esc(t.note || "") + "</td></tr>").join("") + "</table>"
+    : "<p>" + esc(b.products.join(", ")) + (b.products_note ? " — " + esc(b.products_note) : "") + "</p>";
+  const excluded = b.excluded.length ? '<p class="no" style="margin-top:6px">제외: ' + esc(b.excluded.join(", ")) + "</p>" : "";
+  const reqs = b.requirements.length
+    ? '<table class="offers"><tr><th></th><th>유형</th><th>조건</th><th>원문</th></tr>' +
+      b.requirements.map((c) => '<tr><td class="' + (c.quote_ok ? "ok" : "no") + '">' + (c.quote_ok ? "✓" : "?") + "</td><td>" + esc(c.type) + "</td><td>" + esc(c.value) + "</td><td>" + esc(c.quote || "") + "</td></tr>").join("") + "</table>"
+    : "<p>" + esc(b.conditions || "-") + "</p>";
+  const warnBox = b.warnings.length ? '<div class="box wide warn"><h4>규칙 검사 경고</h4><ul>' + b.warnings.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul></div>" : "";
+  const dupBox = b.duplicates ? '<div class="box wide"><h4>같은 혜택 ' + (b.duplicates + 1) + "건을 합쳤어요</h4>" + (b.also_at.length ? "<ul>" + b.also_at.map((u) => '<li><a href="' + esc(u) + '" target="_blank">' + esc(u) + "</a></li>").join("") + "</ul>" : "<p>같은 페이지에서 여러 번 수집됨</p>") + "</div>" : "";
+  const verBox = b.verification ? '<div class="box wide"><h4>검증 결과 ' + (b.verification.verified ? "(통과 — 수집 데이터 API로 나감)" : "(검증 대기 — API로 안 나감, 다음 수집 때 자동 재검증)") + "</h4><ul>" +
+    b.verification.checks.map((c) => '<li class="' + (c.ok ? "ok" : "no") + '">' + (c.ok ? "✓ " : "✗ ") + esc(c.name) + (c.detail ? " — " + esc(c.detail) : "") + "</li>").join("") + "</ul></div>" : "";
+  return '<tr class="detail"><td colspan="8"><div class="detail-grid">' + verBox + pageTarget + linked + warnBox + dupBox +
+    '<div class="box wide"><h4>추출된 대상 제품 (요약)</h4>' + targets + excluded + "</div>" +
+    '<div class="box wide"><h4>받는 조건 (✓ 원문 확인, ? 원문 못 찾음)</h4>' + reqs + "</div>" +
+    '<div class="box"><h4>조건 원문 요약</h4><p>' + esc(b.conditions || "-") + "</p>" +
+      (b.products_note ? '<h4 style="margin-top:10px">대상 제품</h4><p>' + esc(b.products_note) + "</p>" : "") +
+      (b.purchase.length ? '<h4 style="margin-top:10px">구매 방식</h4><p>' + esc(b.purchase.join(", ")) + "</p>" : "") + "</div>" +
+    '<div class="box"><h4>받는 방법</h4>' + list(b.how_to_claim) +
+      (b.stackable ? '<h4 style="margin-top:10px">중복 적용</h4><p>' + esc(b.stackable) + "</p>" : "") + "</div>" +
+    '<div class="box warn"><h4>주의할 점</h4>' + list(b.traps) + "</div>" +
+    '<div class="box wide"><h4>카드별 할인</h4>' + offers + "</div>" +
+    '<div class="box wide"><h4>근거 확인 ' + b.evidence_ok + "/" + b.evidence_all + (b.reason ? " · 대기 사유: " + esc(b.reason) : "") + "</h4>" + ev + "</div>" +
+    "</div></td></tr>";
+}
+
+function render() {
+  renderTabs();
+  const term = $("q").value.trim().toLowerCase();
+  const fp = $("product").value, fc = $("channel").value, fk = $("category").value, weak = $("weak").checked;
+  const frEl = $("failReason");
+  frEl.style.display = state.tab === "pending" ? "" : "none";
+  const fr = state.tab === "pending" ? frEl.value : "";
+  const items = DATA[state.tab].filter((b) =>
+    (!fp || b.products.includes(fp)) && (!fc || b.channels.includes(fc)) && (!fk || b.category === fk) &&
+    (!fr || (b.verification && b.verification.checks.some((c) => !c.ok && c.name === fr))) &&
+    (!weak || b.evidence_ok < b.evidence_all) &&
+    (!term || b.search.includes(term)));
+  $("count").textContent = items.length + "건";
+  $("list").innerHTML = items.length ? items.map(row).join("") : '<tr><td colspan="8" class="empty">조건에 맞는 혜택이 없습니다</td></tr>';
+}
+
+$("tabs").addEventListener("click", (e) => { const t = e.target.closest("button"); if (t) { state.tab = t.dataset.tab; state.open = null; if (state.tab !== "pending") $("failReason").value = ""; render(); } });
+$("list").addEventListener("click", (e) => { const r = e.target.closest("tr.row"); if (r) { state.open = state.open === r.dataset.key ? null : r.dataset.key; render(); } });
+["q", "product", "channel", "category", "failReason", "weak"].forEach((id) => $(id).addEventListener("input", render));
+render();
+</script>
+</body>
+</html>
