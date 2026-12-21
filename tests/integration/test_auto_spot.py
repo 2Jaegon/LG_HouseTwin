@@ -70,3 +70,23 @@ def test_spot_names_the_matching_area(c, pid):
 def test_unknown_sku_is_404(c, pid):
     cl, _ = c
     assert cl.post(f"/api/projects/{pid}/auto-spot", json={"sku": "NOPE"}).status_code == 404
+
+
+@pytest.mark.slow
+@pytest.mark.parametrize("sku", ["27LX6TPGA", "32LX6BPGA"])
+def test_stand_tv_goes_to_the_open_floor_when_the_walls_are_full(tmp_path, sku):
+    """벽을 따라 빈 데가 없어도 방 가운데가 비면 스탠바이미는 거기 놓는다 (12-21 지예: 손으로는 놓이는데 '알맞은 자리에 놓기'는 못 찾았다고 함)."""
+    from core import config as cfg
+    s = Service(storage=tmp_path / "st")
+    pid = s.create_project_from_usdz((cfg.ROOT / "data" / "samples" / "synthetic_room.usdz").read_bytes(), "a.usdz", None, "customer")["project_id"]
+    prod = s._item(sku, None)
+    for _ in range(40):  # 벽 쪽 자리를 같은 제품으로 다 채운다
+        r = s._spot(s.get_room(pid), s.get_project(pid), prod)
+        if r is None:
+            break
+        s.place_at(pid, sku, list(r.pose.center_xz), r.pose.yaw_rad, snap=False, wall_id=r.pose.wall_id)
+    else:
+        pytest.fail("벽 쪽 자리가 끝나지 않았다")
+    assert s.auto_spot(pid, sku)["found"]
+    placed = s.auto_place(pid, sku)["placement"]
+    assert placed["verdict"] != "no_fit" and placed["wall_id"] is None
