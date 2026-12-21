@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import copy
+from itertools import islice
 import json
 import math
 
@@ -13,10 +14,11 @@ from recommender.runs import frame
 
 from . import ai_kitchen_vision as vision
 from .decor import is_flat
+from .kitchen_design import island_program
 from .kitchen_vision_geometry import (
-    PHOTO_FINISH_FEATURES, PHOTO_LAYOUT_FEATURES, align_fridge_door, authored_issues,
-    authored_spec, increase_island_work_clearance, inset_collision_at_run_end, reference_features,
-    reference_match, normalize_layout_label,
+    ISLAND_ROLES, PHOTO_FINISH_FEATURES, PHOTO_LAYOUT_FEATURES, align_fridge_door, authored_issues,
+    authored_spec, increase_island_work_clearance, inset_collision_at_run_end, mixed_island_proposals,
+    normalize_layout_label, reference_features, reference_match,
 )
 from .service_furniture_review import apply_review
 
@@ -227,10 +229,78 @@ class KitchenVisionMixin:
         found, work, checked, failures = {}, {}, set(), []
         blocked = 0
         model_failed = False
+        photo_mixed = (options.get("image") and "mixed" in allowed_islands and "cooktop" in required
+                       and reference.get("shape") == "island"
+                       and reference.get("sink") == reference.get("cooktop") == "island")
+
+        def validate(proposal, *, repair_geometry=True):
+            nonlocal blocked
+            fingerprint = json.dumps(proposal, sort_keys=True, ensure_ascii=False)
+            if fingerprint in checked:
+                return
+            checked.add(fingerprint)
+            try:
+                if proposal["layout"] == "island" and (proposal["island_function"] not in allowed_islands
+                                                      or proposal["island_shape"] not in allowed_shapes):
+                    raise ValueError("고른 아일랜드 기능과 모양을 지켜 주세요")
+                profile_id = selected_profile or proposal.get("profile_id")
+                if profile_id not in visible_profiles:
+                    raise ValueError("적용 가능한 마감 ID를 선택해 주세요")
+                finishes = {key: reference[key] for key in PHOTO_FINISH_FEATURES if key in reference
+                            and (proposal["layout"] == "island" or not key.startswith("island_"))}
+                finished_spec = {**base_spec, "design_profile_id": profile_id, **finishes}
+                if analysis.get("photo_finish_samples"):
+                    finished_spec["photo_finish_samples"] = analysis["photo_finish_samples"]
+                spec = authored_spec(proposal, required_roles=required, wall_options=walls, base_spec=finished_spec)
+            except ValueError as error:
+                failures.append({"proposal": proposal, "issues": [str(error)]})
+                return
+            bad, generated, scene, actual = authored_issues(self, room, project, spec, apps)
+            adjustments = []
+            for _ in range(2 if repair_geometry else 0):
+                if not bad:
+                    break
+                adjusted = (align_fridge_door(proposal, bad, apps)
+                            or inset_collision_at_run_end(proposal, spec, generated)
+                            or increase_island_work_clearance(proposal, bad, generated, walls, apps))
+                if adjusted is None:
+                    break
+                try:
+                    adjusted_spec = authored_spec(adjusted, required_roles=required, wall_options=walls, base_spec=finished_spec)
+                except ValueError:
+                    break
+                adjustments.append("아일랜드" if adjusted.get("island_center_m") != proposal.get("island_center_m") else "벽면 장")
+                proposal, spec = adjusted, adjusted_spec
+                bad, generated, scene, actual = authored_issues(self, room, project, spec, apps)
+            if bad:
+                reasons = [{key: b[key] for key in ("code", "sku", "direction", "obstacle_kind", "short_mm", "need_mm")
+                            if b.get(key) is not None} for b in bad[:5]]
+                failures.append({"proposal": proposal, "issues": [b["label"] for b in bad[:5]], "details": reasons})
+                return
+            plan = self._plan_cand(room, {"spec": actual, "q": scene, "res": generated}, apps, [], existing, start_wall)
+            if adjustments:
+                plan["notes"].append("가전 문이 열리고 사용할 공간을 확보하도록 " + "·".join(dict.fromkeys(adjustments)) + " 간격을 조정했어요.")
+            self._review_summary(project, plan, context["furniture_items"], context["held_existing"], context["selected_zone"])
+            if plan["id"] in found or plan["id"] in work:
+                return
+            if reference:
+                plan["_photo_match"] = reference_match(reference, actual)
+            if photo_mixed and actual.get("island_function") == "mixed":
+                plan["_photo_island_first"] = True
+            keep, _, needs_work, rejected = self._plan_home(room, project, [plan], [], {}, construction)
+            blocked += rejected
+            found.update((c["id"], c) for c in keep)
+            work.update((c["id"], c) for c in needs_work)
+
+        def found_photo_island():
+            return any(c.get("_photo_island_first") and c["assessment"]["installation"]["status"] != "blocked"
+                       for c in found.values())
+
         for attempt in range(3):
             accepted = sorted(found.values(), key=lambda c: -(c.get("_photo_match") or {}).get("score", 0))
             repair = ("통과한 안은 유지한다. 사진에 가까운 안만 추가하고, 막힌 문이나 앞 작업 공간은 위치를 바꾸어 해결한다."
                       if accepted else "설치 가능성이 높은 기본안도 포함해 주세요." if attempt else None)
+            proposals = ()
             try:
                 validated = [{**reference_features(c["spec"]), "match": c.get("_photo_match")} for c in accepted[:4]]
                 feedback = {"repair": repair, "validation_feedback": failures[-6:], "validated_candidates": validated}
@@ -243,73 +313,42 @@ class KitchenVisionMixin:
                     answer = vision.complete(vision.LayoutAnswers, vision.LAYOUT_PROMPT,
                                              {**payload, **feedback},
                                              evidence)
+                proposals = answer.proposals
             except vision.VisionUnavailable:
-                if attempt < 2:
-                    model_failed = True
+                model_failed = True
+                if attempt < 2 and not (photo_mixed and attempt == 0):
                     continue
-                if not found and not work and not failures:
+                if attempt == 2 and not found and not work and not failures:
                     result["ai_error"] = "하우니가 배치안을 만들지 못했어요. 미리보기를 다시 눌러 주세요."
                     return result
+            for candidate in proposals:
+                validate(normalize_layout_label(candidate.model_dump()))
+            if photo_mixed and attempt == 0 and not found_photo_island():
+                shape = next((s for s in ("rectangle", "waterfall", "l_return") if s in allowed_shapes), None)
+                if shape:
+                    items = {"sink": self._asm_item("sink", "sink_800", None, False)}
+                    for role in ("dishwasher", "cooktop"):
+                        if apps.get(role):
+                            items[role] = self._asm_item(role, f"bay_{role}", apps[role]["sku"], False)
+                    wall_roles = [role for role in required if role not in ISLAND_ROLES["mixed"]]
+                    tall = [self._asm_item("fridge", "bay_fridge", app["sku"], False)
+                            for app in apps.get("fridges") or ()]
+                    wall_width = sum(item["w"] + sum(item.get("wall_filler_mm", {}).values()) for item in tall)
+                    order = reference.get("island_order")
+                    program = island_program("mixed", items, shape=shape, role_order=order)
+                    fits = mixed_island_proposals(walls, polygon, payload["room_bounds_midpoint_m"], program=program,
+                                                  wall_width_mm=max(300, wall_width), wall_roles=wall_roles,
+                                                  profile_id=selected_profile or next(iter(visible_profiles)),
+                                                  order=order, direction=reference.get("island_direction"), shape=shape)
+                    for proposal in islice(fits, 32):
+                        validate(proposal, repair_geometry=False)
+                        if found_photo_island():
+                            break
+            if found_photo_island():
                 break
-            for candidate in answer.proposals:
-                proposal = normalize_layout_label(candidate.model_dump())
-                fingerprint = json.dumps(proposal, sort_keys=True, ensure_ascii=False)
-                if fingerprint in checked:
-                    continue
-                checked.add(fingerprint)
-                try:
-                    if proposal["layout"] == "island" and (candidate.island_function not in allowed_islands
-                                                          or candidate.island_shape not in allowed_shapes):
-                        raise ValueError("고른 아일랜드 기능과 모양을 지켜 주세요")
-                    profile_id = selected_profile or candidate.profile_id
-                    if profile_id not in visible_profiles:
-                        raise ValueError("적용 가능한 마감 ID를 선택해 주세요")
-                    finishes = {key: reference[key] for key in PHOTO_FINISH_FEATURES if key in reference
-                                and (proposal["layout"] == "island" or not key.startswith("island_"))}
-                    finished_spec = {**base_spec, "design_profile_id": profile_id, **finishes}
-                    if analysis.get("photo_finish_samples"):
-                        finished_spec["photo_finish_samples"] = analysis["photo_finish_samples"]
-                    spec = authored_spec(proposal, required_roles=required, wall_options=walls, base_spec=finished_spec)
-                except ValueError as error:
-                    failures.append({"proposal": proposal, "issues": [str(error)]})
-                    continue
-                bad, generated, scene, actual = authored_issues(self, room, project, spec, apps)
-                adjustments = []
-                for _ in range(2):
-                    if not bad:
-                        break
-                    adjusted = (align_fridge_door(proposal, bad, apps)
-                                or inset_collision_at_run_end(proposal, spec, generated)
-                                or increase_island_work_clearance(proposal, bad, generated, walls, apps))
-                    if adjusted is None:
-                        break
-                    try:
-                        adjusted_spec = authored_spec(adjusted, required_roles=required, wall_options=walls, base_spec=finished_spec)
-                    except ValueError:
-                        break
-                    adjustments.append("아일랜드" if adjusted.get("island_center_m") != proposal.get("island_center_m") else "벽면 장")
-                    proposal, spec = adjusted, adjusted_spec
-                    bad, generated, scene, actual = authored_issues(self, room, project, spec, apps)
-                if bad:
-                    reasons = [{key: b[key] for key in ("code", "sku", "direction", "obstacle_kind", "short_mm", "need_mm")
-                                if b.get(key) is not None} for b in bad[:5]]
-                    failures.append({"proposal": proposal, "issues": [b["label"] for b in bad[:5]], "details": reasons})
-                    continue
-                plan = self._plan_cand(room, {"spec": actual, "q": scene, "res": generated}, apps, [], existing, start_wall)
-                if adjustments:
-                    plan["notes"].append("가전 문이 열리고 사용할 공간을 확보하도록 " + "·".join(dict.fromkeys(adjustments)) + " 간격을 조정했어요.")
-                self._review_summary(project, plan, context["furniture_items"], context["held_existing"], context["selected_zone"])
-                if plan["id"] in found or plan["id"] in work:
-                    continue
-                if reference:
-                    plan["_photo_match"] = reference_match(reference, actual)
-                keep, _, needs_work, rejected = self._plan_home(room, project, [plan], [], {}, construction)
-                blocked += rejected
-                found.update((c["id"], c) for c in keep)
-                work.update((c["id"], c) for c in needs_work)
             if found and (not reference or any(c["_photo_match"]["score"] == 1 for c in found.values())):
                 break
-            if not answer.proposals and not reference:
+            if not proposals and not reference:
                 break
         result.update(tried=len(checked), attempts=len(checked))
         valid, work = list(found.values()), list(work.values())

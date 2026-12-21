@@ -49,6 +49,54 @@ def reference_match(target, spec):
             "score": round(sum(weights[key] for key in matches) / weight, 4) if weight else 0}
 
 
+def mixed_island_proposals(walls, polygon, center, *, program, wall_width_mm, wall_roles,
+                           profile_id, order, direction, shape):
+    """Fit the photo's island program to measured wall runs and the room outline."""
+    from recommender.pose import rect
+    from .kitchen_area import polygon_inside
+
+    width, depth = program["w"], program["d"]
+    if max(width, depth) > 4200:
+        return
+    runs = []
+    for wall in walls:
+        length = math.dist(wall["start_xz"], wall["end_xz"])
+        if not length:
+            continue
+        along = [(b - a) / length for a, b in zip(wall["start_xz"], wall["end_xz"])]
+        # Keep an anchor wall even when all working roles are on the island.
+        usable = wall["free_runs_mm"]["tall"] if wall_roles else wall["ranges_mm"]
+        for index, (start, end) in enumerate(wall["ranges_mm"]):
+            for lo, hi in usable:
+                lo, hi = max(lo, start), min(hi, end)
+                if hi - lo >= max(300, wall_width_mm):
+                    runs.append((wall, along, index, start, end, lo, hi))
+    runs.sort(key=lambda run: run[6] - run[5], reverse=True)
+    alignments = ("perpendicular", "parallel") if direction == "perpendicular" else ("parallel", "perpendicular")
+    # Start centered, then move toward available floor on either side of either axis.
+    for along_m, inward_m, end_first in (
+        (0, 0, False), (0, 0, True), (0, .35, False), (0, -.35, False),
+        (.35, 0, False), (-.35, 0, False), (.35, 0, True), (-.35, 0, True),
+        (0, .7, False), (0, -.7, False),
+    ):
+        for alignment in alignments:
+            for wall, along, index, start, end, lo, hi in runs:
+                inward = wall["inward_xz"]
+                at = [round(c + along_m * r + inward_m * v, 4) for c, r, v in zip(center, along, inward)]
+                axis = along if alignment == "parallel" else inward
+                yaw = math.atan2(axis[0], -axis[1])
+                if not polygon_inside(rect(at, yaw, width / 1000, depth / 1000), polygon):
+                    continue
+                margin = min(150, (hi - lo - wall_width_mm) / 3)
+                first = max(lo + margin, hi - margin - wall_width_mm) if end_first and wall_roles else lo + margin
+                yield {"layout": "island", "profile_id": profile_id, "island_function": "mixed",
+                       "island_shape": shape, "island_order": order, "island_alignment": alignment,
+                       "island_size_mm": [width, depth], "island_center_m": at,
+                       "walls": [{"wall_id": wall["wall_id"], "range_index": index, "roles": wall_roles,
+                                  "inset_start_mm": round(first - start, 1),
+                                  "inset_end_mm": round(end - hi + margin, 1)}]}
+
+
 def l_counter_gap(scene, walls):
     """Nearest distance between rendered worktops on the two perpendicular runs."""
     from recommender.geometry import distance_to_boundary
