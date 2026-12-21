@@ -1,4 +1,6 @@
-"""The existing editor chat sends main_chat only for typed requests."""
+"""The main Hauni requests run through the model-selected editor path."""
+import math
+
 import pytest
 
 from tests.integration.test_furniture_style_flow import IMAGE, living
@@ -24,13 +26,13 @@ def test_typed_main_chat_uses_the_model_path_without_a_legacy_fallback(living, m
     assert service.get_project(pid) == before
 
 
-def test_photo_and_survey_calls_keep_their_existing_path(living, monkeypatch):
+def test_guided_photo_and_survey_keep_their_existing_path(living, monkeypatch):
     client, service, pid, _ = living
     monkeypatch.setattr(service, "assist", lambda *_, **kw: {"type": "legacy"})
     endpoint = f"/api/projects/{pid}/assist"
     assert client.post(endpoint, json={"prompt": "사용자 버튼"}).json()["type"] == "legacy"
     assert client.post(endpoint, json={"prompt": "이 사진처럼", "image": IMAGE,
-                                      "main_chat": {}}).json()["type"] == "legacy"
+                                      "design": {"area_first": True}}).json()["type"] == "legacy"
 
 
 def model_decision(action, **changes):
@@ -38,7 +40,7 @@ def model_decision(action, **changes):
 
     return Decision.model_validate({
         "action": action, "zone_id": None, "targets": [], "use_focus": False, "bulk_scope": None,
-        "right_cm": None, "forward_cm": None, "turn_deg": None, "wall_color": None, "design": None,
+        "right_cm": None, "forward_cm": None, "turn_deg": None, "current_edit": None, "design": None,
         "catalog": None, "query": None, "message": None, **changes,
     })
 
@@ -159,6 +161,46 @@ def test_main_catalog_request_excludes_the_exact_capacity_boundary(living, monke
     assert "600L 초과" in data["message"]
 
 
+def test_main_catalog_uses_price_and_excludes_unknown_prices(living, monkeypatch):
+    from core import ai_main_hauni
+
+    _, service, _, _ = living
+    dwr = next(p for p in service.catalog.products if p.category == "dishwasher" and p.listed)
+    service.catalog.products = [dwr.model_copy(update={"sku": sku, "name": sku, "price_krw": price}) for sku, price in
+                                [("MATCH", 2_000_000), ("EXPENSIVE", 2_000_001), ("UNKNOWN", None)]]
+    catalog = {"wants_products": True, "also_style": False, "category": "dishwasher", "price_max": 2_000_000}
+    monkeypatch.setattr(ai_main_hauni, "decide", lambda *_: model_decision("catalog", catalog=catalog))
+    assert [row["product"]["sku"] for row in ask(living, "200만원 이하 식기세척기").json()["items"]] == ["MATCH"]
+    monkeypatch.setattr(ai_main_hauni, "decide",
+                        lambda *_: model_decision("catalog", catalog=catalog, query="EXPENSIVE"))
+    assert not ask(living, "EXPENSIVE 검색, 200만원 이하면 보여줘").json()["items"]
+
+
+def test_main_number_moves_one_placed_item_in_centimeters(living, monkeypatch):
+    from core import ai_main_hauni
+
+    _, service, pid, _ = living
+    chair = service.place_at(pid, "decor:chair", [3.2, 1], snap=False, slot=False)["placement"]
+    number = next(row["hash"] for row in service.elements(pid) if row["id"] == chair["placement_id"])
+    before = service.get_project(pid)
+
+    def decide(context, trace):
+        assert context["explicit_targets"] == [f"placement:{chair['placement_id']}"]
+        assert context["focused_target"]["point_editable"]
+        return model_decision("move", use_focus=True, right_cm=-1)
+
+    monkeypatch.setattr(ai_main_hauni, "decide", decide)
+    proposal = ask(living, f"#{number} 왼쪽으로 1cm 옮겨줘").json()
+    assert proposal["status"] == "edit_confirmation", proposal
+    assert service.get_project(pid) == before
+    assert execute(living, proposal["turn_token"]).json()["changed"]
+    item = service.get_project(pid)["scene_state"]["placements"][0]
+    assert item["placement_id"] == chair["placement_id"]
+    yaw = chair["yaw_rad"]
+    assert item["center_xz"] == pytest.approx([chair["center_xz"][0] - .01 * math.sin(yaw),
+                                               chair["center_xz"][1] + .01 * math.cos(yaw)])
+
+
 def test_one_pointed_target_cannot_be_expanded_to_a_second_object(living, monkeypatch):
     from core import ai_main_hauni
 
@@ -177,63 +219,131 @@ def test_one_pointed_target_cannot_be_expanded_to_a_second_object(living, monkey
     assert service.get_project(pid) == before
 
 
-def test_new_wall_request_asks_which_finish_without_mutation(living, monkeypatch):
+def test_number_cannot_edit_a_wall_even_if_model_selects_it(living, monkeypatch):
     from core import ai_main_hauni
 
     _, service, pid, _ = living
     wall = next(row for row in service.elements(pid) if row["kind"] == "wall")
     before = service.get_project(pid)
-
-    def decide(context, trace):
-        assert context["focused_target"]["ref"] == f"wall:{wall['id']}"
-        return model_decision("wall_paint", use_focus=True)
-
-    monkeypatch.setattr(ai_main_hauni, "decide", decide)
-    reply = ask(living, "지금 선택한 벽 새거로 바꿔줘", focus_hash=wall["hash"])
-    assert reply.status_code == 200, reply.text
-    assert reply.json()["status"] == "clarify"
-    assert wall["label"] in reply.json()["message"]
+    monkeypatch.setattr(ai_main_hauni, "decide", lambda *_: model_decision(
+        "move", use_focus=True, targets=[f"wall:{wall['id']}"], right_cm=-30,
+    ))
+    result = ask(living, f"#{wall['hash']} 왼쪽으로 30cm 옮겨줘").json()
+    assert result["status"] == "blocked"
+    assert execute(living, result["turn_token"]).status_code == 409
     assert service.get_project(pid) == before
 
 
-def test_main_bulk_request_confirms_furniture_and_appliances_together(living, monkeypatch):
+def test_main_bulk_confirm_clears_placed_and_scanned_furniture_and_appliances(living, monkeypatch):
     from core import ai_main_hauni
 
     _, service, pid, _ = living
     service.place_at(pid, "DEMO-WM-01", [1.0, 1.2], snap=False, slot=False)
+    service.place_at(pid, "decor:chair", [4, 1.2], snap=False, slot=False)
     service.set_locked(pid, "sofa1")
     before = service.get_project(pid)
+    walls_before = service.get_room(pid).walls
     monkeypatch.setattr(ai_main_hauni, "decide", lambda *_: model_decision("bulk_remove", bulk_scope="both"))
+    blocked = ask(living, "가구랑 가전을 다 치워줘").json()
+    assert blocked["status"] == "blocked"
+    assert "잠금" in blocked["message"]
+    assert service.get_project(pid) == before
+
+    service.set_locked(pid, "sofa1", False)
+    before = service.get_project(pid)
     proposal = ask(living, "가구랑 가전을 다 치워줘").json()
     assert proposal["status"] == "edit_confirmation", proposal
     assert proposal["edit_action"] == "bulk_remove"
-    assert {(row["kind"], row["label"]) for row in proposal["targets"]} >= {("object", "수납장")}
-    assert any(row["appliance"] for row in proposal["targets"])
-    assert any(warn["ref"] == "object:sofa1" and "잠금" in warn["reason"] for warn in proposal["warnings"])
+    assert {"sofa1", "tv1"} <= {row["id"] for row in proposal["targets"]}
+    assert all(row["kind"] in {"object", "placement"} for row in proposal["targets"])
     assert service.get_project(pid) == before
     assert execute(living, proposal["turn_token"]).json()["changed"]
-    after = service.get_project(pid)["scene_state"]
-    assert after["hidden_objects"] == ["tv1"]
-    assert not after["placements"]
+    state = service.get_project(pid)["scene_state"]
+    assert {"sofa1", "tv1"} <= set(state["hidden_objects"])
+    assert not state["placements"]
+    assert service.get_room(pid).walls == walls_before
+    service.assembly_undo(pid)
+    restored = service.get_project(pid)["scene_state"]
+    assert restored["placements"] == before["scene_state"]["placements"]
+    assert not restored.get("hidden_objects")
 
 
-def test_selected_wall_finish_apply_changes_only_that_wall(living, monkeypatch):
+def test_main_photo_failure_keeps_project_and_does_not_call_legacy(living, monkeypatch):
+    client, service, pid, _ = living
+    before = service.get_project(pid)
+    monkeypatch.setattr(service, "_read_photo", lambda *_, **kw: None)
+
+    def legacy(*args, **kwargs):
+        pytest.fail("main photo went to the legacy parser")
+
+    monkeypatch.setattr(service, "assist", legacy)
+    result = client.post(f"/api/projects/{pid}/assist", json={
+        "prompt": "이 사진 분위기로 바꿔줘", "image": IMAGE, "main_chat": {},
+    })
+    assert result.status_code == 200, result.text
+    assert result.json()["status"] == "retry"
+    assert service.get_project(pid) == before
+
+
+def test_main_photo_proposes_current_finish_without_using_guided_photo(living, monkeypatch):
     from core import ai_main_hauni
 
-    _, service, pid, _ = living
-    wall = next(row for row in service.elements(pid) if row["kind"] == "wall")
-    walls_before = service.get_room(pid).walls
+    client, service, pid, zone = living
     before = service.get_project(pid)
-    monkeypatch.setattr(ai_main_hauni, "decide", lambda *_: model_decision(
-        "wall_paint", use_focus=True, wall_color="white",
-    ))
-    proposal = ask(living, "이 벽은 하얀색 벽 마감으로 새로 해 줘", focus_hash=wall["hash"]).json()
-    assert proposal["status"] == "edit_confirmation", proposal
-    assert proposal["edit_action"] == "wall_paint"
+    reference = {"colorPalette": ["#f6f5f1"], "materialPreferences": {"wall": {"hex": "#f6f5f1"}},
+                 "confidence": .9}
+    monkeypatch.setattr(service, "_read_photo", lambda *_, **kw: reference)
+
+    def decide(context, trace):
+        assert context["reference_appearance"]["colorPalette"] == ["#f6f5f1"]
+        assert "data:image" not in repr(context)
+        return model_decision("current_style", zone_id=zone, current_edit={"surfaces": ["wall"]})
+
+    def build(candidate_pid, action, payload, *, version, commit=False):
+        assert (candidate_pid, action, version, commit) == (pid, "current_style", before["version"], False)
+        assert payload == {"style": None, "surfaces": ["wall"], "zone_id": zone, "reference_analysis": reference}
+        return {"can_apply": True, "scene_state": before["scene_state"], "message": "마감 미리보기"}
+
+    monkeypatch.setattr(ai_main_hauni, "decide", decide)
+    monkeypatch.setattr(service, "_main_current_edit", build, raising=False)
+    result = client.post(f"/api/projects/{pid}/assist", json={
+        "prompt": "", "image": IMAGE, "main_chat": {},
+    })
+    assert result.status_code == 200, result.text
+    assert result.json()["status"] == "preview"
     assert service.get_project(pid) == before
-    assert execute(living, proposal["turn_token"]).json()["changed"]
-    assert service.get_room(pid).walls == walls_before
-    assert service.get_project(pid)["scene_state"]["wall_colors"] == {wall["id"]: proposal["finish"]["hex"]}
+
+
+def test_photo_handoff_carries_style_and_keeps_confirmed_appliances(living, monkeypatch):
+    from core import ai_main_hauni
+
+    client, service, pid, zone = living
+    service.db.put("zone", zone, {**service.get_zone(pid, zone), "purpose": "kitchen"}, parent=pid)
+    sku = next(prod.sku for prod in service.catalog.products if prod.category == "refrigerator" and prod.listed)
+    before = service.get_project(pid)
+    monkeypatch.setattr(service, "_read_photo", lambda *_, **__: {
+        "colorPalette": ["#f6f5f1", "#c0a487"], "confidence": .9, "layoutPreferences": {"primary": "island"},
+        "appliancePreferences": ["oven"],
+    })
+
+    def decide(context, trace):
+        observed = context["reference_appearance"]
+        assert observed["colorPalette"] == ["#f6f5f1", "#c0a487"]
+        assert "layoutPreferences" not in observed and "appliancePreferences" not in observed
+        draft = context["drafts"][0]
+        assert draft["current_stage"] == "finish" and draft["skus"] == [sku]
+        return model_decision("design", zone_id=zone, design={"stage": "finish", "style": "nordic",
+                              "construction": None, "priority": None})
+
+    monkeypatch.setattr(ai_main_hauni, "decide", decide)
+    result = client.post(f"/api/projects/{pid}/assist", json={
+        "prompt": "이 사진 느낌으로 집에 맞는 빌트인 배치까지 설계하고 싶어", "image": IMAGE,
+        "main_chat": {"drafts": [{"active": True, "zone_id": zone, "skus": [sku], "appliances_confirmed": True,
+                                  "furniture_review_started": True, "furniture_review_step": "finish", "construction": "keep"}]},
+    }).json()
+    assert (result["status"], result["stage"], result["zone_id"]) == ("design_handoff", "finish", zone)
+    assert result["patch"] == {"finish": ["북유럽"]}
+    assert service.get_project(pid) == before
 
 
 def test_unrequested_main_capabilities_do_not_run_other_tools(living, monkeypatch):

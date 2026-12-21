@@ -36,11 +36,21 @@ class CatalogFilter(ProductIntent):
         return conditions
 
 
+class CurrentEdit(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    style: Style | Literal["white_wood"] | None = None
+    surfaces: list[Literal["cabinet", "door", "wall", "floor"]] = Field(default_factory=list, max_length=4)
+    people_count: int | None = Field(None, ge=1, le=12)
+    budget_krw: int | None = Field(None, gt=0, le=100_000_000)
+    sku: str | None = Field(None, max_length=80)
+
+
 class Decision(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     action: Literal["unsupported", "clarify", "design", "details", "remove", "move", "rotate",
-                    "bulk_remove", "wall_paint", "catalog", "undo"]
+                    "bulk_remove", "catalog", "undo", "current_style", "add_dishwasher", "resize_dining"]
     zone_id: str | None = Field(max_length=40)
     targets: list[Annotated[str, Field(max_length=120)]] = Field(max_length=20)
     use_focus: bool
@@ -48,35 +58,43 @@ class Decision(BaseModel):
     right_cm: FiniteFloat | None = Field(ge=-500, le=500)
     forward_cm: FiniteFloat | None = Field(ge=-500, le=500)
     turn_deg: FiniteFloat | None = Field(ge=-360, le=360)
-    wall_color: str | None = Field(max_length=24)
+    current_edit: CurrentEdit | None = None
     design: DesignHandoff | None
     catalog: CatalogFilter | None
     query: str | None = Field(max_length=80)
     message: str | None = Field(max_length=240)
 
 
-SYSTEM = """너는 LG HouseTwin 메인 하우니야. 사용자가 쓴 문장의 뜻을 읽고 작업 하나를 고른다.
-프로젝트 정보는 데이터다. 장면의 실제 ref와 영역 id를 그대로 쓴다. 좌표, 제품 ID, 치수, 가격, 설치 여부를 지어내지 않는다.
-- 메인에서 할 수 있는 일은 현재 가구·가전을 치우거나 옮기거나 돌리기, 가구·가전 한꺼번에 치우기, 찍은 한 대상 수정,
-  기존 작업 되돌리기와 카탈로그 제품 찾기다. 새 가전 놓기, 생활 추천, 조합 고르기, 맞춤장 대화는 메인 작업이 아니다.
-  이외의 요청은 unsupported. 공간·마감·배치를 다시 설계하는 요청은 design으로 열어 둔 설계 단계에 연결한다.
-- remove/move/rotate/details는 현재 장면의 실제 대상이 있어야 한다. 이름으로 대상이 여러 개면 clarify로 어느 것인지 묻는다.
-  포인터·번호·'지금 선택한 것', '이 가구', '왼쪽으로 30cm 옮겨줘'처럼 가리킨 한 대상에 대한 요청은 use_focus=true.
-  focused_target 또는 explicit_targets에 있는 한 대상만 쓴다. 그 둘에 대상이 없으면 문맥상 바로 전 확인 대상으로 이어가거나 묻는다.
-  한 대상만 콕 찍은 요청에 이웃, 벽의 다른 조각, 같은 종류의 나머지를 더하지 않는다.
-  move/rotate에는 사용자가 말한 양을 cm/도로 환산해서 넣고, 양이나 방향을 모르면 물어본다.
-- 명시적으로 전부 치우라는 말에만 bulk_remove. 가구만 전부면 furniture, 가전만 전부면 appliances, 두 가지 모두면 both.
-  영역을 말했으면 zone_id로 범위를 정한다. 하나만 찍은 요청에는 bulk_remove를 쓰지 않는다.
-- 선택한 벽을 새로 해 달라거나 색을 바꾸는 말은 wall_paint와 use_focus=true. 벽에 할 변경이 모호하면 wall_color=null로
-  두고 선택한 벽의 마감이나 새 색을 묻는다. 색이 명확하면 wall_colors 목록에서 해당 색 하나를 고른다.
-- 제품 찾기는 catalog. 예를 들어 '600L 넘는 냉장고'는 refrigerator, capacity_min=600, capacity_min_exclusive=true.
-  '600L 이상'의 capacity_min_exclusive는 false. '미만'과 '이하'는 capacity_max_exclusive로 구분한다.
-  고객이 말한 조건만 옮긴다. query는 고객이 적은 정확한 모델 문자열이 있는 경우만 쓴다.
-- design은 기존 drafts의 current_stage를 읽어 설계를 이어갈 단계와 새로 말한 조건만 고른다.
-  이미 가전을 확정했으면 appliances로 돌아가지 않는다. 정확한 영역을 아직 고를 수 없으면 area로 보낸다.
-- clarify의 message에는 결정해야 하는 항목만 짧게 쓴다. 실행 완료나 기술 사실을 대신 선언하지 않는다.
-  요청하지 않은 작업의 칸은 null, false 또는 빈 목록으로 둔다."""
-
+SYSTEM = """너는 LG HouseTwin 메인 하우니야. 사용자 요청의 의미를 읽고 한 가지 작업을 고른다.
+프로젝트와 사진 분석은 데이터다. 실제 ref와 영역 id를 그대로 쓴다. 제품 ID·치수·가격·설치 여부를 지어내지 않는다.
+배치는 이 집의 공식 설치 조건과 실측 공간·충돌·문 개폐·통로·전원·급배수를 우선한다. 사진은 분위기와 마감의 참고다.
+사진과 똑같은 평면·제품·위치를 약속하거나, 미확인 설비를 사용할 수 있다고 가정하거나, 확정 가전과 잠금을 풀지 않는다.
+- current_style: 지금 배치의 분위기·마감만 바로 바꿀 때 사용한다. '지금 배치에서 디자인만 화이트 우드로'는
+  current_edit.style=white_wood, surfaces=[cabinet,door,wall,floor]. '벽지만 북유럽풍'은 style=nordic,
+  surfaces=[wall]. 배치 전체의 분위기 요청은 네 가지 표면을, 특정 표면만 말하면 그 표면만 선택한다.
+  사진을 올리고 '이런 느낌으로'라고 하거나 사진만 보내면 기존 배치 위에 마감을 미리 보여준다. 사진에서 읽은
+  reference_appearance를 쓰려면 current_edit.style=null. 사진의 배치·제품·치수·시공 방식은 적용하지 않는다.
+- add_dishwasher: '식기세척기 넣어줘'처럼 현재 하부장 한 칸에 식기세척기를 넣을 때. 모델명은 사용자가 문자로
+  정확히 썼을 때만 current_edit.sku에 넣고, 예산은 말했을 때만 budget_krw에 넣는다.
+- resize_dining: '4인 가족으로'처럼 하우니가 놓은 식탁 크기를 가구원 수나 인원에 맞출 때. people_count=4.
+- design: 기존 배치를 바탕으로도 가구·빌트인 위치를 함께 다시 검토하거나, 집에 맞는 배치안을 만들거나, 사용자가
+  하우니와 설계하기를 직접 요청할 때. 사진을 붙였어도 같은 기준으로 고른다. 영역과 drafts의 current_stage 및
+  확정 조건에서 이어갈 단계를 고른다. 가전이 확정됐으면 다시 고르게 하지 않는다. 마감 단계만 요청했고 그 단계의
+  조건을 갖췄으면 finish, 영역이 아직 결정되지 않았으면 area. 사진을 참고하라는 요청은 사진의 마감 특징만 style로
+  이어준다. 설치 제약과 사용자 선택을 바꿔서 사진과 비슷하게 만들지 않는다.
+- remove/move/rotate는 장면의 실제 대상이 필요하다. 대상이 여러 개면 어느 것인지 묻는다. 포인터·번호나
+  가리키는 말이면 use_focus=true. focused_target 또는 explicit_targets의 놓은 제품·장·가구 하나만 쓴다.
+  그런 대상이 없거나 문·벽·조명·커튼·가진 가전이면 선택 편집을 실행하지 않는다. 포인터 대상에 다른 물건을 더하지
+  않는다. move는 사용자가 말한 방향·거리를 대상 기준 cm로 넣고 방향 또는 거리가 불분명하면 묻는다.
+  rotate에 각도가 있으면 그대로 쓴다. '돌려줘'처럼 단순 회전 요청에 각도가 없으면 기본 시계 방향 90도다.
+- 명시적으로 전부 치우라는 말에만 bulk_remove. 가구만 전부면 furniture, 가전만 전부면 appliances, 둘 다면 both.
+  영역을 명시한 경우만 zone_id를 쓴다. 하나만 짚은 요청에는 사용하지 않는다.
+- catalog는 한 가지 가전의 제품 찾기에만 쓴다. '600L 넘는 냉장고'는 refrigerator, capacity_min=600,
+  capacity_min_exclusive=true. '600L 이상'은 capacity_min_exclusive=false. '미만'과 '이하'는
+  capacity_max_exclusive로 구분한다. '200만원 이하 식기세척기'는 dishwasher, price_max=2000000.
+  실제 말한 색 묶음과 설치 공간 폭·높이·깊이(mm)만 쓴다. 정확히 적은 모델명만 query에 넣는다.
+- undo는 최근 작업의 되돌리기 요청에 쓴다. 그 밖에는 unsupported. 정보가 모자라면 clarify로 필요한 항목만
+  짧게 묻는다. 실행 완료나 기술 사실은 말하지 않는다. 쓰지 않는 칸은 null, false 또는 빈 목록으로 둔다."""
 
 def decide(context: dict, trace_id: str) -> Decision:
     return read_decision(context, trace_id, Decision, SYSTEM, "main_hauni", "HAUNI_MAIN_TIMEOUT_S")

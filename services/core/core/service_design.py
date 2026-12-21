@@ -73,6 +73,11 @@ def _hash(obj) -> str:
 
 
 class DesignMixin:
+    def _main_current_edit(self, pid: str, action: str, payload: dict, *, version: int, commit: bool = False) -> dict:
+        from .hauni_current_edit import current_edit
+
+        return current_edit(self, pid, action, payload, version, commit)
+
     # ---- 해석: 말 → 스타일·공간·인원·평수 ----
     def _design_interpret(self, p: dict, words: list[str]) -> dict:
         if words:

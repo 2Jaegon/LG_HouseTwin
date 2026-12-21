@@ -85,6 +85,8 @@ class Conditions:
     screen_inches: Optional[int] = None  # TV의 판매 규격(예: 65형), 본체나 설치 공간의 폭이 아니다
     capacity_min_exclusive: bool = False
     capacity_max_exclusive: bool = False
+    verified_space: bool = False
+    sku: Optional[str] = None
 
 
 def space_fit(p: Product, space: dict, cfg: FitConfig) -> Optional[dict]:
@@ -109,6 +111,8 @@ def _on_sale(p: Product) -> bool:
 
 
 def _in_scope(p: Product, c: Conditions) -> bool:
+    if c.sku is not None and p.sku != c.sku:
+        return False
     if c.category and p.category != c.category:
         return False
     if c.zone and c.zone not in p.zone_fit:
@@ -248,6 +252,9 @@ def find_products(products: list[Product], cond: Conditions, cfg: FitConfig | No
         if fit is None:
             fit = space_fit(p, space, cfg)
         if cond.fits_only and fit and fit["verdict"] == "no_fit":
+            continue
+        if cond.verified_space and (not fit or "clearance_unknown" in fit.get("notes", ()) or
+                                    any(d["slack_mm"] is None for d in fit.get("dims", {}).values())):
             continue
         rows.append((i, p, fit))
 

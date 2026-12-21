@@ -10,10 +10,12 @@ from recommender.furniture_style import STYLE_KO
 
 from . import ai_main_hauni, hauni_main_scene as scene
 from .accounts import Conflict
-from .ai_products import ProductIntent
+from .combos import parse_photo
 
 LOG = logging.getLogger(__name__)
-EDIT_ACTIONS = {"remove", "move", "rotate", "bulk_remove", "wall_paint", "undo"}
+POINT_ACTIONS = {"remove", "move", "rotate"}
+EDIT_ACTIONS = POINT_ACTIONS | {"bulk_remove", "undo"}
+CURRENT_ACTIONS = {"current_style", "add_dishwasher", "resize_dining"}
 TOKEN_AGE_S = 20 * 60
 MAX_TURNS = 128
 
@@ -25,8 +27,8 @@ def reply(status, message, trace, **kwargs):
 def current_stage(zone, draft):
     if not zone:
         return "area"
-    if kind_of(zone["purpose"]) != "kitchen":
-        return "finish" if not draft.get("finish") else "preview"
+    if kind_of(zone["purpose"]) != "kitchen" or draft.get("no_appliances"):
+        return "finish"
     if not draft.get("appliances_confirmed"):
         return "appliances"
     if not draft.get("furniture_review_started"):
@@ -40,9 +42,6 @@ def current_stage(zone, draft):
 
 
 def design_handoff(decision, zone, draft, trace):
-    if not zone:
-        return reply("design_handoff", "하우니와 설계하기에서 어느 영역을 바꿀지 먼저 골라 주세요.",
-                     trace, zone_id=None, stage="area", patch={}, select_new_area=True)
     requested = decision.design
     stage = current_stage(zone, draft)
     patch = {}
@@ -54,8 +53,14 @@ def design_handoff(decision, zone, draft, trace):
                 patch[key] = getattr(requested, key)
         # The model can advance a stage it just completed in this turn.
         # Prerequisites without a new answer stay in their current stage.
-        if requested.stage in {stage, current_stage(zone, {**draft, **patch})}:
+        allowed = {stage, current_stage(zone, {**draft, **patch})}
+        if zone and kind_of(zone["purpose"]) != "kitchen":
+            allowed.add("furniture")
+        if requested.stage in allowed:
             stage = requested.stage
+    if not zone:
+        return reply("design_handoff", "하우니와 설계하기에서 어느 영역을 바꿀지 먼저 골라 주세요.",
+                     trace, zone_id=None, stage="area", patch=patch, select_new_area=True)
     messages = {
         "appliances": "하우니와 설계하기로 이어서 이 영역에 쓸 가전을 고를게요.",
         "furniture": "가전 선택을 이어받고 기존 가구 검토부터 진행할게요.",
@@ -87,14 +92,27 @@ class MainHauniMixin:
                 turns.popitem(last=False)
         return {**result, "turn_token": token}
 
-    def main_chat_turn(self, pid, prompt, chat):
+    def main_chat_turn(self, pid, prompt, chat, *, image=None):
         from .service import Invalid
 
-        if not (prompt := prompt.strip()):
-            raise Invalid("하우니에게 요청할 내용을 적어 주세요")
+        prompt = prompt.strip()
+        if not prompt and not image:
+            raise Invalid("하우니에게 요청할 내용을 적거나 사진을 붙여 주세요")
         trace = secrets.token_hex(8)
         project = self.get_project(pid)
         version = project["version"]
+        reference = None
+        if image:
+            try:
+                photo = parse_photo(image)
+            except ValueError as error:
+                raise Invalid(str(error)) from None
+            reference = self._read_photo(photo, prompt=prompt)
+            LOG.info("main_hauni model trace=%s phase=photo model=%s result=%s", trace,
+                     ((reference or {}).get("analyzed_by") or {}).get("model", "-"),
+                     "ok" if reference else "failed")
+            if not reference:
+                return reply("retry", "사진을 읽지 못했어요. 현재 화면에서 다시 시도해 주세요.", trace)
         zones = {z["zone_id"]: {"zone_id": z["zone_id"], "purpose": z["purpose"],
                                 "name": z.get("name") or z["purpose"]} for z in self.list_zones(pid)}
         targets = scene.inventory(self, pid, project=project)
@@ -121,7 +139,9 @@ class MainHauniMixin:
             "explicit_targets": [t["ref"] for t in explicit],
             "unresolved_pointer": bool(missing), "previous": previous["context"] if previous else None,
             "focused_target": {k: v for k, v in focus.items() if k not in {"id", "hash"}} if focus else None,
-            "wall_colors": scene.WALL_COLORS,
+            "reference_appearance": {k: reference.get(k) for k in
+                                     ("materialPreferences", "colorPalette", "finishPreferences", "confidence")}
+                                    if reference else None,
             "can_undo": bool((project["scene_state"].get("asm_history") or {}).get("past")),
         }
         try:
@@ -137,8 +157,9 @@ class MainHauniMixin:
         zone = zones.get(decision.zone_id)
         action = decision.action
         command = None
-        if action == "design" and decision.use_focus and focus:
-            result = reply("clarify", f'{focus["label"]}에서 어떤 부분을 바꿀까요?', trace, targets=[focus])
+        if ((explicit or missing or decision.use_focus)
+                and action not in POINT_ACTIONS | {"clarify", "unsupported"}):
+            result = reply("clarify", "번호로 고른 물건은 지우기, 옮기기, 돌리기를 할 수 있어요.", trace)
         elif action == "design":
             draft = drafts.get(decision.zone_id, {})
             if zone is None and (not decision.design or decision.design.stage != "area"):
@@ -147,7 +168,9 @@ class MainHauniMixin:
                     draft = active[0]
                     zone = zones[draft["zone_id"]]
             result = design_handoff(decision, zone, draft, trace)
-        elif action in EDIT_ACTIONS | {"details"}:
+        elif action in CURRENT_ACTIONS:
+            result, command = self._main_current(pid, version, trace, decision, reference, prompt)
+        elif action in EDIT_ACTIONS:
             result, command = self._main_edit(pid, version, trace, decision, targets, by_ref, explicit, missing,
                                               focus, context)
         elif action == "catalog":
@@ -160,8 +183,45 @@ class MainHauniMixin:
         else:
             result = reply("unsupported", "메인 하우니에서는 현재 배치 편집, 가구·가전 치우기, "
                            "가리킨 대상 수정, 제품 찾기를 도와드려요.", trace)
-        LOG.info("main_hauni outcome trace=%s action=%s result=%s", trace, action, result.get("status") or result["type"])
+        LOG.info("main_hauni outcome trace=%s action=%s result=%s items=%d warnings=%d", trace, action,
+                 result.get("status") or result["type"], len(result.get("items", result.get("targets", []))),
+                 len(result.get("warnings", [])))
         return self._main_remember(pid, version, trace, decision, result, command)
+
+    def _main_current(self, pid, version, trace, decision, reference, prompt):
+        from .service import Invalid
+
+        action = decision.action
+        edit = decision.current_edit
+        payload = {"zone_id": decision.zone_id}
+        if action == "current_style":
+            if not edit or not edit.surfaces or not (edit.style or reference):
+                return reply("clarify", "어떤 마감이나 분위기로 바꿀까요?", trace), None
+            payload.update(style=edit.style, surfaces=list(dict.fromkeys(edit.surfaces)))
+            if reference and not edit.style:
+                payload["reference_analysis"] = reference
+        elif action == "add_dishwasher":
+            if edit:
+                if edit.sku and edit.sku.casefold() not in prompt.casefold():
+                    return reply("clarify", "넣을 식기세척기의 모델명을 확인해 주세요.", trace), None
+                sku = next((p.sku for p in self.catalog.products if p.sku.casefold() == edit.sku.casefold()),
+                           edit.sku) if edit.sku else None
+                payload.update(sku=sku, budget_krw=edit.budget_krw)
+        elif not edit or not edit.people_count:
+            return reply("clarify", "몇 명이 쓸 식탁으로 바꿀까요?", trace), None
+        else:
+            payload["people_count"] = edit.people_count
+        try:
+            candidate = self._main_current_edit(pid, action, payload, version=version)
+        except (Conflict, Invalid) as error:
+            return reply("blocked", str(error), trace), None
+        if not candidate.get("can_apply"):
+            return reply("blocked", candidate["message"], trace, warnings=candidate.get("warnings", [])), None
+        if candidate.get("fingerprint"):
+            payload["expected_fingerprint"] = candidate["fingerprint"]
+        return reply("preview", candidate["message"], trace, scene_state=candidate["scene_state"],
+                     changes=candidate.get("changes", []), warnings=candidate.get("warnings", []),
+                     edit_action=action), {"action": action, "payload": payload}
 
     def _main_edit(self, pid, version, trace, decision, targets, by_ref, explicit, missing, focus, context):
         from .service import Invalid
@@ -184,7 +244,21 @@ class MainHauniMixin:
                     focus = by_ref.get(candidates[0])
             if action == "bulk_remove" or not focus or not focus["visible"] or (refs and refs != [focus["ref"]]):
                 return reply("clarify", "화살표로 가리킨 대상 하나를 확인해 주세요.", trace), None
+            if not focus["point_editable"]:
+                return reply("blocked", "번호로는 화면에 놓은 제품·장·가구를 고칠 수 있어요.", trace), None
             refs = [focus["ref"]]
+
+        if action == "bulk_remove" and decision.bulk_scope == "both" and zone is None:
+            try:
+                preview = self._clear_current_scene(pid, expected_version=version, main=True)
+            except (Invalid, Conflict) as error:
+                return reply("blocked", str(error), trace), None
+            if preview["type"] != "scene_clear":
+                return reply("blocked", preview["message"], trace), None
+            picks = set(map(tuple, preview["target_ids"]))
+            return reply("edit_confirmation", preview["message"], trace,
+                         targets=[t for t in targets if (t["kind"], t["id"]) in picks],
+                         edit_action=action), {"action": "clear_all"}
 
         skipped = []
         if action == "bulk_remove":
@@ -202,52 +276,41 @@ class MainHauniMixin:
             picks = [(t["kind"], t["id"]) for t in chosen]
             if not picks:
                 return reply("clarify", "어느 물건인지 이름이나 위치를 말씀해 주세요.", trace), None
-            if action == "wall_paint":
-                if len(chosen) != 1 or not (chosen[0]["kind"] == "wall" or chosen[0].get("wall_surface")):
-                    return reply("clarify", "마감할 벽 하나를 화살표로 짚어 주세요.", trace), None
-                if not decision.wall_color:
-                    wall = chosen[0]
-                    return reply("clarify", f'{wall["label"]}을 골랐어요. 새 벽 마감은 어떤 색으로 할까요?',
-                                 trace, targets=chosen), None
-        if ((action == "move" and not (decision.right_cm or decision.forward_cm))
-                or (action == "rotate" and not decision.turn_deg)):
-            message = "어느 방향으로 몇 cm 옮길까요?" if action == "move" else "어느 방향으로 몇 도 돌릴까요?"
-            return reply("clarify", message, trace), None
+        if action == "move" and not (decision.right_cm or decision.forward_cm):
+            return reply("clarify", "어느 방향으로 몇 cm 옮길까요?", trace), None
+        if action == "rotate" and decision.turn_deg == 0:
+            return reply("clarify", "어느 방향으로 몇 도 돌릴까요?", trace), None
 
         command = {"action": "remove" if action == "bulk_remove" else action, "target_ids": picks,
                    "right_cm": decision.right_cm or 0, "forward_cm": decision.forward_cm or 0,
-                   "turn_deg": decision.turn_deg or 0}
-        if action == "wall_paint":
-            command["wall_color"] = decision.wall_color
+                   "turn_deg": decision.turn_deg if decision.turn_deg is not None else 90,
+                   "pointed": pointed}
         if action == "bulk_remove":
             command["bulk"] = True
         try:
             preview = scene.operate(self, pid, version=version, **command)
         except (Invalid, Conflict) as error:
             return reply("blocked", str(error), trace), None
-        if action == "details" or not preview["ok"]:
-            return reply("reply" if preview["ok"] else "blocked", preview["message"], trace, targets=preview["targets"]), None
+        if not preview["ok"]:
+            return reply("blocked", preview["message"], trace, targets=preview["targets"]), None
         return reply("edit_confirmation", preview["message"], trace, targets=preview["targets"],
-                     warnings=preview["warnings"] + skipped, edit_action=action,
-                     **({"finish": preview["finish"]} if action == "wall_paint" else {})), command
+                     warnings=preview["warnings"] + skipped, edit_action=action), command
 
     def _main_products(self, pid, prompt, trace, decision):
-        intent = decision.catalog or ProductIntent(wants_products=True, also_style=False)
+        intent = decision.catalog
+        if not intent or not intent.category:
+            return reply("clarify", "어떤 종류의 가전을 찾아볼까요?", trace)
         intent.engine = "llm"
-        category = intent.category
-        if query := decision.query:
+        query = decision.query
+        if query is not None:
             if query.casefold() not in prompt.casefold():
                 return reply("clarify", "조회할 제품의 모델명을 알려 주세요.", trace)
-            products = [p for p in self.catalog.search(category=category, query=query, global_model_query=True)
-                        if p.sku.casefold() == query.casefold() and p.listed and not p.withdrawn]
-            if not products:
+            exact = next((p.sku for p in self.catalog.products if p.sku.casefold() == query.casefold()), None)
+            if exact is None:
                 return reply("blocked", "판매 중인 카탈로그에서 해당 모델을 확인하지 못했어요.", trace)
-            prod = products[0]
-            item = {"product": prod.model_dump(), "family_name": prod.name}
-            return {"type": "products", "items": [item], "message": "카탈로그에서 확인한 모델이에요."}
-        if not category:
-            return reply("clarify", "어떤 종류의 가전을 찾아볼까요?", trace)
-        return {"type": "products", **self._chat_products(pid, decision.zone_id, intent)}
+            query = exact
+        return {"type": "products", "trace_id": trace,
+                **self._chat_products(pid, decision.zone_id, intent, verified_space=True, sku=query)}
 
     def main_chat_apply(self, pid, token):
         with self._main_chat_lock:
@@ -260,6 +323,11 @@ class MainHauniMixin:
                 self.assembly_undo(pid, expected_version=version)
                 result = {"type": "target_edit", "changed": True, "undo": False,
                           "message": "최근 설계 작업을 되돌렸어요."}
+            elif command["action"] == "clear_all":
+                result = self._clear_current_scene(pid, expected_version=version, confirmed_version=version, main=True)
+            elif command["action"] in CURRENT_ACTIONS:
+                result = self._main_current_edit(pid, command["action"], command["payload"],
+                                                 version=version, commit=True)
             else:
                 result = scene.operate(self, pid, version=version, commit=True, **command)
             if not result.get("changed"):

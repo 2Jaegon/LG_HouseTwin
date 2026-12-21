@@ -16,12 +16,6 @@ from .service_furniture_review import FIXED_DECOR, SCAN_FURNITURE, _entry_areas
 from .service_home import SCAN_TO_CAT
 
 LABELS = {"move": "이동", "rotate": "회전", "remove": "치우기"}
-WALL_COLORS = {
-    "white": "웜 화이트 톤", "cream": "크림 톤", "beige": "웜 베이지 톤",
-    "gray": "라이트 그레이 톤", "blue": "스카이 블루 톤", "navy": "네이비 톤",
-    "green": "세이지 그린 톤", "mint": "민트 톤", "pink": "블러시 핑크 톤",
-    "yellow": "버터 옐로 톤", "terracotta": "테라코타 톤", "charcoal": "차콜 톤",
-}
 LOOSE_SCAN_APPLIANCES = {"refrigerator", "washer", "washer_dryer", "dryer", "television"}
 
 
@@ -57,6 +51,7 @@ def inventory(svc, pid, *, room=None, project=None):
     placements = {x["placement_id"]: x for x in state["placements"]}
     objects = {o.object_id: o for o in room.objects}
     owned = {o["id"]: o for o in svc._home(project)["owned"]}
+    owned_placements = {o.get("placement_id") for o in owned.values()}
     lights = {x["light_id"]: x for x in state.get("ceiling_lights") or ()}
     joined = {ident for group in room.joined_groups for ident in group.object_ids}
     groups = {g["group_id"]: g["ids"] for g in state.get("groups") or ()}
@@ -66,7 +61,7 @@ def inventory(svc, pid, *, room=None, project=None):
         placement, obj = placements.get(ident) if kind == "placement" else None, objects.get(ident) if kind == "object" else None
         visible = ident not in hidden.get(kind, ())
         editable = removable = furniture = appliance = False
-        wall_surface = kind == "wall"
+        point_editable = False
         center = declared = None
         category = kind
         if placement:
@@ -76,12 +71,12 @@ def inventory(svc, pid, *, room=None, project=None):
             prod = svc._catalog_or_none(sku) if sku and not is_decor(sku) else None
             category = prod.category if prod else svc._fs_placement_cat(placement) or sku.removeprefix(PREFIX)
             appliance = prod is not None
-            furniture = item.get("group") in {"furniture", "storage"}
-            wall_surface = sku in {"decor:wall", "decor:partition"}
+            furniture = bool(placement.get("cab")) or item.get("group") in {"furniture", "storage"} or sku == "decor:basecab"
+            point_editable = (furniture or appliance) and ident not in owned_placements
             independent = not any(placement.get(k) for k in DEPENDENT) and not placement.get("installation_surface")
             stand_alone = prod is None or (prod.install_type != "built_in" and svc._catalog_surface_kind(prod) is None)
             removable = bool((furniture or appliance) and stand_alone and independent and placement.get("size_m")
-                             and sku.removeprefix(PREFIX) not in FIXED_DECOR and not placement.get("cab")
+                             and sku.removeprefix(PREFIX) not in FIXED_DECOR
                              and not svc._sel_refuse(project, placement, {ident}))
             editable = removable and (prod is None or prod.install_type == "freestanding")
         if obj is not None:
@@ -111,7 +106,7 @@ def inventory(svc, pid, *, room=None, project=None):
                      "zone_id": zone.get("zone_id"), "zone_name": zone.get("name") or zone.get("purpose"),
                      "locked": ident in locked, "visible": visible, "appliance": appliance, "furniture": furniture,
                      "editable": editable, "removable": removable, "bulk_removable": removable and (furniture or appliance),
-                     "wall_surface": wall_surface, "connected": protected})
+                     "point_editable": point_editable, "connected": protected})
     by_key = {_key(row): row for row in rows}
     for row in rows:
         if row["kind"] == "group":
@@ -206,31 +201,6 @@ def _units(svc, room, project, rows, action, bulk=False):
     return svc._sel_units(room, project, ids, objects)
 
 
-def _wall_finish(svc, after, rows, color):
-    from .service import Invalid
-
-    if len(rows) != 1 or not rows[0]["wall_surface"]:
-        raise Invalid("색을 바꿀 벽 하나를 화면에서 골라 주세요")
-    row = rows[0]
-    if row["locked"]:
-        raise Invalid("고른 벽의 잠금을 먼저 확인해 주세요")
-    if color not in WALL_COLORS:
-        raise Invalid("고른 벽을 어떤 색으로 칠할까요?")
-    tone_name = WALL_COLORS[color]
-    paint = svc.get_finish("w_paint_colours")
-    tone = next((t for t in paint.tones if t.name == tone_name), None)
-    if tone is None:
-        tone = next((t for f in svc.finishes if f.kind == "wall" for t in f.tones if t.name == tone_name), None)
-    if tone is None:
-        raise Invalid("그 색은 벽 마감 목록에서 찾을 수 없어요")
-    if row["kind"] == "wall":
-        after["scene_state"].setdefault("wall_colors", {})[row["id"]] = tone.hex
-    else:
-        placement = svc._find_placement(after, row["id"])
-        placement["hex"] = tone.hex
-    return {"label": tone.name, "hex": tone.hex}
-
-
 def _movement(svc, room, before, after, ids, objects, action, right_cm, forward_cm, turn_deg):
     from .service import Invalid
 
@@ -282,16 +252,18 @@ def _movement(svc, room, before, after, ids, objects, action, right_cm, forward_
         if any(overlaps(after_shape, lane) and not overlaps(before_shape, lane) for lane in walkway):
             blocked.append({**svc._thing(room, after, ident), "reason": "지정한 통로가 막혀요"})
         if not is_decor(item["sku"]):
-            old_failures = {(r["code"], r.get("ref")) for r in prior.get("reasons") or [] if r["verdict"] == "no_fit"}
-            blocked.extend({**svc._thing(room, after, ident), "reason": r["label"]}
-                           for r in item.get("reasons") or [] if r["verdict"] == "no_fit" and
-                           (r["code"], r.get("ref")) not in old_failures and r["code"] != "door_blocked")
-            warnings.extend({**svc._thing(room, after, ident), "reason": note} for note in item.get("utility_warn") or [])
+            target = svc._thing(room, after, ident)
+            reasons = item.get("reasons") or []
+            failed = [r["label"] for r in reasons if r["verdict"] == "no_fit"]
+            blocked.extend({**target, "reason": note} for note in failed)
+            unknowns = [r["label"] for r in reasons if r["verdict"] in {"conditional", "unknown"}]
+            unknowns.extend(item.get("utility_warn") or [])
+            warnings.extend({**target, "reason": note} for note in dict.fromkeys(unknowns))
     return blocked + more, warnings
 
 
 def operate(svc, pid, action, target_ids, *, version=None, commit=False, right_cm=0, forward_cm=0, turn_deg=0,
-            wall_color=None, bulk=False):
+            bulk=False, pointed=False):
     from .service import Invalid
 
     room, before = svc.get_room(pid), svc.get_project(pid)
@@ -307,21 +279,9 @@ def operate(svc, pid, action, target_ids, *, version=None, commit=False, right_c
     labels = ", ".join(f'#{r["hash"]} {r["label"]}' for r in rows)
     head = {"type": "target_edit", "targets": rows, "version": revision, "ok": True,
             "applied": False, "changed": False, "undo": False, "blocked": [], "warnings": []}
-    if action == "details":
-        return {**head, "message": f"{labels}이에요."}
+    if pointed and (len(rows) != 1 or not rows[0]["point_editable"]):
+        raise Invalid("번호로는 화면에 놓은 제품·장·가구 하나를 고칠 수 있어요")
     after = copy.deepcopy(before)
-    if action == "wall_paint":
-        finish = _wall_finish(svc, after, rows, wall_color)
-        head["finish"] = finish
-        if before["scene_state"] == after["scene_state"]:
-            return {**head, "ok": False, "message": f"{labels}에 이미 그 색이 적용되어 있어요."}
-        summary = f'{labels} · {finish["label"]}'
-        if not commit:
-            return {**head, "message": f"{summary}으로 칠할까요?"}
-        svc._asm_remember(before, after, finishes=True)
-        svc._save_project(after, expected_version=revision)
-        svc._rebuild(pid)
-        return {**head, "applied": True, "changed": True, "undo": True, "message": f"{summary}으로 칠했어요."}
     if action not in LABELS or (bulk and action != "remove"):
         raise Invalid("이 편집기에서 지원하는 작업을 선택해 주세요")
     if bulk:

@@ -1052,9 +1052,9 @@ class AssistIn(BaseModel):
 
 @app.post("/api/projects/{pid}/assist")
 def assist(pid: str, body: AssistIn, s: Service = S):
-    if (body.main_chat is not None and body.design is None and not body.image
+    if (body.main_chat is not None and body.design is None
             and body.photo_confirmation is None and body.categories is None and body.clear_scene_version is None):
-        return s.main_chat_turn(pid, body.prompt, body.main_chat.model_dump())
+        return s.main_chat_turn(pid, body.prompt, body.main_chat.model_dump(), image=body.image)
     if (body.design_text is not None and body.design is not None and body.design.area_first
             and body.image is None and body.photo_confirmation is None and design_text_enabled()):
         return s.design_text_turn(pid, body.prompt, body.design.model_dump(), body.design_text.model_dump())

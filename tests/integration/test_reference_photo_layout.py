@@ -208,3 +208,19 @@ def test_photo_plan_scores_surfaces_that_really_exist(kitchen):
     ids = state["kitchen_assembly"]["island"]["placement_ids"]
     assert any(x.get("cab", {}).get("finish", {}).get("top") == "marble_black"
                for x in state["placements"] if x["placement_id"] in ids)
+
+
+def test_photo_similarity_cannot_override_installation_status():
+    from recommender.plan_select import choose
+
+    def card(name, status, similarity, layout):
+        return {"id": name, "layout": layout, "spec": {}, "island": layout == "island",
+                "walls": [{"wall_id": name, "roles": ["sink"]}],
+                "_photo_match": {"score": similarity}, "assessment": {"installation": {"status": status}}}
+
+    blocked = card("photo-copy", "blocked", 1.0, "island")
+    unknown = card("needs-site-check", "check", .8, "galley")
+    verified = card("fits-home", "pass", .3, "straight")
+    ordered, _ = choose([blocked, unknown, verified])
+    assert [row["id"] for row in ordered] == ["fits-home", "needs-site-check"]
+    assert [row["pick"]["verification"] for row in ordered] == ["checked", "conditional"]

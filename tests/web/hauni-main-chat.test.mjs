@@ -70,10 +70,11 @@ test('a main typed design request goes to the model before any legacy automatic 
     readMainContext: () => ({ drafts: [{ zone_id: 'kitchen', appliances_confirmed: true }] }),
     kit: { active: () => false }, lastCombos: null, pid: 'copy', waitingPhoto: null,
     openHauniDesign: () => assert.fail('legacy keyword route bypassed the model'),
+    clearMainPreview() {},
     post: async (_url, body) => { requests.push(body); return { type: 'main_hauni', status: 'design_handoff', stage: 'construction' }; },
     showMainReply: async (_wait, reply) => replies.push(reply),
   });
-  await ask('주방을 리모델링 설계하고 싶어요', null, {}, null, null, true);
+  await ask('#1ac0b 주방을 리모델링 설계하고 싶어요', null, {}, null, null, true);
   assert.equal(requests[0].main_chat.previous_turn, 'previous');
   assert.equal(requests[0].main_chat.focus_hash, '1ac0b');
   assert.equal(requests[0].main_chat.current_combo_count, undefined);
@@ -82,25 +83,35 @@ test('a main typed design request goes to the model before any legacy automatic 
   assert.equal(replies[0].stage, 'construction');
 });
 
-test('the main arrow selects one individual placement without inserting a house hash into the text', () => {
+test('the main arrow inserts one actual house number for a placed item and skips scanned furniture', () => {
+  const input = { value: '오른쪽으로 30cm 옮겨 줘', selectionStart: 0, selectionEnd: 0,
+    setRangeText(text, from, to) { this.value = this.value.slice(0, from) + text + this.value.slice(to); } };
   const env = {
     aimPick: null, mainApplying: false, botPhoto: null, runEd: null,
+    mainFocus: null, botIn: input, plOf: id => ({ sku: 'decor:chair', placement_id: id }), prodOf: () => null,
+    homeInfo: { owned: [{ placement_id: 'owned-appliance' }] },
+    decorOf: () => ({ group: 'furniture' }),
     aimBtn: { setAttribute() {} }, studio: { classList: { add() {} } }, viewer: { setAimWalls() {} },
     document: { addEventListener() {} }, aimEsc() {}, setHint() {}, syncZones() {}, stopAim() {},
     aimSet: () => assert.fail('the main pointer must not select a group'),
-    aimTarget: hit => [hit.type, hit.id], hashOf: (kind, id) => `${kind}-${id}`,
-    aimLabel: () => '놓은 의자', setMainFocus: focus => { env.focus = focus; },
+    aimTarget: hit => [hit.type, hit.id], hashOf: () => '1ac0b',
+    aimLabel: () => '놓은 의자', setMainFocus: focus => { env.mainFocus = focus; },
   };
   const start = remodel.indexOf('\n  aimBtn.onclick =');
   const end = remodel.indexOf('\n  };', start);
   vm.runInNewContext(remodel.slice(start, end + 5), env);
   env.aimBtn.onclick();
+  env.aimPick({ type: 'object', id: 'scanned-chair' });
+  assert.doesNotMatch(input.value, /#/);
+  env.aimPick({ type: 'placement', id: 'owned-appliance' });
+  assert.doesNotMatch(input.value, /#/);
   env.aimPick({ type: 'placement', id: 'chair-in-group' });
-  assert.equal(env.focus.hash, 'placement-chair-in-group');
-  assert.equal(env.focus.label, '놓은 의자');
+  assert.equal(env.mainFocus.hash, '1ac0b');
+  assert.equal(env.mainFocus.label, '놓은 의자');
+  assert.equal(input.value, '#1ac0b 오른쪽으로 30cm 옮겨 줘');
 });
 
-test('reference photos from file, paste or drop are accepted only in the design editor', async () => {
+test('the main editor and the design editor both accept existing photo attachment sources', async () => {
   const shown = [], messages = [];
   const file = { name: 'reference.jpg' };
   const env = {
@@ -110,11 +121,29 @@ test('reference photos from file, paste or drop are accepted only in the design 
   };
   const take = editorFunction('takePhoto', env);
   await take(file);
-  assert.match(messages[0], /하우니와 설계하기/);
-  assert.deepEqual(shown, []);
+  assert.deepEqual(messages, []);
+  assert.deepEqual(shown, [['data:image/jpeg;base64,fixture', file]]);
   env.runEd = { hauni: () => true };
   await take(file);
-  assert.deepEqual(shown, [['data:image/jpeg;base64,fixture', file]]);
+  assert.equal(shown.length, 2);
+});
+
+test('main photo-only input reaches the main model without the design parser', async () => {
+  const requests = [], wait = { innerHTML: '' };
+  const ask = editorFunction('ask', {
+    botForm: { dataset: {} }, bot: { classList: { add() {}, remove() {} } }, botLog: {},
+    aimAt: {}, runEd: null, mainFocus: null, mainApplying: false, mainPreviousTurn: null, mainTurnNumber: 0,
+    say: () => wait, esc: String, DOTS: '…', project: { version: 5 }, studio: { isConnected: true }, photoEpoch: 1,
+    readMainContext: () => ({ drafts: [] }), kit: { active: () => false }, pid: 'copy', waitingPhoto: null,
+    post: async (_url, request) => { requests.push(request); return { type: 'main_hauni', status: 'preview' }; },
+    showMainReply: async () => {}, clearMainPreview() {},
+  });
+  const photo = 'data:image/jpeg;base64,fixture';
+  await ask('', photo, {}, null, null, true);
+  assert.equal(requests[0].image, photo);
+  assert.equal(requests[0].prompt, '');
+  assert.equal(requests[0].main_chat.previous_turn, null);
+  assert.equal(requests[0].design, undefined);
 });
 
 test('main product search presents verified capacity and opens detail without a placement action', async () => {
@@ -128,7 +157,7 @@ test('main product search presents verified capacity and opens detail without a 
     post: async () => ({ type: 'products', message: '카탈로그에서 찾았어요.', items: [
       { product: { sku: 'R600', name: '냉장고', options: { capacity_l: 601 } } },
     ] }),
-    OPT_SHORT: editorFunction('OPT_SHORT', {}), openDetail: sku => opened.push(sku),
+    OPT_SHORT: editorFunction('OPT_SHORT', {}), openDetail: sku => opened.push(sku), clearMainPreview() {},
   });
   await ask('600리터대 냉장고 찾기', null, {}, null, null, true);
   assert.match(wait.innerHTML, /R600 · 601L/);
@@ -164,4 +193,22 @@ test('blocked main edits report the preserved target and the actual reason', asy
     warnings: [{ label: '거실 소파', reason: '잠겨 있어요.' }] }, {});
   assert.match(wait.innerHTML, /거실 소파 · 잠겨 있어요/);
   assert.doesNotMatch(wait.innerHTML, /\[object Object\]|data-main-apply/);
+});
+
+test('a main 3D preview displays a transient scene and cancels without writing', async () => {
+  const shown = [], dismissed = [], posts = [];
+  const scene = { placements: [{ placement_id: 'selected' }] };
+  const buttons = { '[data-main-apply]': {}, '[data-main-cancel]': {} };
+  const show = editorFunction('showMainReply', {
+    esc: String, mainTurnNumber: 1, mainApplying: false,
+    showMainPreview: (_box, candidate) => { shown.push(candidate); return true; },
+    clearMainPreview: box => dismissed.push(box), post: (...args) => posts.push(args),
+  });
+  const wait = { innerHTML: '', dataset: {}, querySelector: selector => buttons[selector] };
+  await show(wait, { status: 'preview', message: '미리보기', scene_state: scene, turn_token: 'server' }, { current: () => true });
+  assert.deepEqual(shown, [scene]);
+  assert.match(wait.innerHTML, /이대로 바꾸기/);
+  buttons['[data-main-cancel]'].onclick();
+  assert.deepEqual(dismissed, [wait]);
+  assert.deepEqual(posts, []);
 });

@@ -872,6 +872,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     } catch (e) { flowOff(); invalidateFlow(fs); fs.error=e.message || "최신 조건으로 배치안을 다시 만들어 주세요"; ctx.toast(fs.error,true); }
     finally { st.busy = false; st.writing=false; if (!closed) render(); }
   };
+  let pendingAreaHandoff = null;
   const chooseZone = id => {
     const fs=st.flow;if(!fs?.areaFirst||st.writing)return false;
     const zone=(fs.zones||kitchenZones()).find(z=>z.zone_id===id);if(!zone)return false;
@@ -886,6 +887,11 @@ export function openRunEditor(mount, ctx, start = {}) {
       ctx.showDesignPanel?.();
     }
     st.flow.zonePickError=null;
+    if (pendingAreaHandoff) {
+      const { patch, shared } = pendingAreaHandoff;
+      pendingAreaHandoff = null;
+      return !!resumeDesignHandoff({ zone_id: id, stage: 'area', patch }, shared);
+    }
     render();return true;
   };
   const focusAppliances = () => {
@@ -1034,10 +1040,13 @@ export function openRunEditor(mount, ctx, start = {}) {
   };
   const resumeDesignHandoff = ({ zone_id, stage, patch = {}, select_new_area = false }, shared) => {
     if (!st.flow?.hauni || closed || st.writing) return false;
-    if (select_new_area && !zone_id && stage === 'area') { showAreaSelection(); return 'area'; }
     if (zone_id && st.flow.zone?.zone_id !== zone_id && !chooseZone(zone_id)) return false;
     const fs = st.flow;
-    if (!fs.zone) { showAreaSelection(); return 'area'; }
+    if (!fs.zone || (select_new_area && !zone_id && stage === 'area')) {
+      pendingAreaHandoff = Object.keys(patch).length ? { patch, shared } : null;
+      showAreaSelection();
+      return 'area';
+    }
     const fromShared = zone_id && shared?.zone_id === fs.zone.zone_id && guidedKitchen(fs) && shared.skus.every(flowH.product)
       && !fs.no_appliances && fs.pickMode !== 'keep' && !Object.keys(fs.existing || {}).length
       && (!fs.skus.length || JSON.stringify([...fs.skus].sort()) === JSON.stringify([...shared.skus].sort()));

@@ -2169,11 +2169,12 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
 
     CHAT_PRODUCTS = 5
 
-    def _chat_products(self, pid: str, zone_id: str | None, want) -> dict:
+    def _chat_products(self, pid: str, zone_id: str | None, want, *, verified_space=False, sku=None) -> dict:
         """대화에서 읽은 조건으로 찾기. 놓을 자리 치수를 말했으면 거기 들어가는 것만 고른다."""
         conds = want.conditions()
         typed = any(k in conds for k in ("space_w", "space_h", "space_d"))
-        res = self.find(Conditions(**conds, fits_only=typed, sort=want.sort, limit=self.CHAT_PRODUCTS), pid, zone_id)
+        res = self.find(Conditions(**conds, fits_only=typed, verified_space=verified_space and typed,
+                                   sku=sku, sort=want.sort, limit=self.CHAT_PRODUCTS), pid, zone_id)
         return {"engine": want.engine, "conditions": conds, "sort": want.sort, "items": res["items"], "total": res["total"],
                 "zone_id": res["zone_id"], "message": chat_message(conds, res["total"], len(res["items"]), want.sort)}
 
@@ -4076,12 +4077,13 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
                 def zone_fit(p: Product):
                     z = next((z for z in zones if z.purpose in p.zone_fit or kind_of(z.purpose) in p.zone_fit), None)
                     return self._model_fit(room, z, self.catalog.get(p.sku)).to_dict() if z else None
-        visual = [model_review_product(p)[0] for p in self.catalog.products]
-        res = find_products(visual, replace(cond, limit=None), self.fit_cfg, zone_fit)
+        products = (self.catalog.products if cond.verified_space else
+                    [model_review_product(p)[0] for p in self.catalog.products])
+        res = find_products(products, replace(cond, limit=None), self.fit_cfg, zone_fit)
         reviewed = False
         for item in res["items"]:
             prod = self.catalog.get(item["product"]["sku"])
-            review = model_review_for(prod.sku)
+            review = model_review_for(prod.sku) if not cond.verified_space else None
             if review is not None:
                 reviewed = True
                 item["product"] = prod.model_dump()

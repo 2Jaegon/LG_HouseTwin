@@ -635,6 +635,7 @@ export async function customer(pid) {
   let designTextTurn = null;
   let mainPreviousTurn = null, mainTurnNumber = 0, mainApplying = false;
   let mainFocus = null;
+  let mainPreview = null;
   const renderPhotoReferences = new WeakMap();  // Only a live photo design retains its original file.
   let ghost = () => {}, follow = () => {}; // 카탈로그 미리보기 고스트 (아래에서 채운다)
   let routerHint = false; // 공유기 놓기 안내를 3D 위 알약에 띄웠는지
@@ -659,7 +660,7 @@ export async function customer(pid) {
     // 걸어 보기에서 가전을 누르면 문·서랍을 여닫는다 (저장하지 않고, 나오면 되돌린다)
     onWalkTap: (id, part) => { const r = tapDoors(viewer, id, part, prodOf(plOf(id)?.sku)?.category); if (r.message) toast(r.message); return r.used; },
     onWalkStop: () => setTouring(false), // 직접 걷거나 화면을 누르면 이어 보기를 멈춘다
-    canDrag: (id) => !curtainArm && !lightArm && !lightRealState && !laundryRealState && !runEd && !kitReal && mode === "move" && !armed && !armedRouter && !armedStart && (id === selPl || plOf(id)?.in_cab === selPl) && !isLocked(id) && !hungId(id),
+    canDrag: (id) => !mainPreview && !curtainArm && !lightArm && !lightRealState && !laundryRealState && !runEd && !kitReal && mode === "move" && !armed && !armedRouter && !armedStart && (id === selPl || plOf(id)?.in_cab === selPl) && !isLocked(id) && !hungId(id),
     // 고른 물건만 누른 채 끌면 잡힌다 (IKEA·Planner 5D처럼 먼저 눌러 고르고 옮긴다). 안 고른 물건 위에서 끌면 화면이 돈다
     // 고정한 물건은 끌어도 안 움직인다. 잡은 채 휠이나 E+마우스로 돌린다
     canGrab: (hit) => !curtainArm && !lightArm && !lightRealState && !laundryRealState && !runEd && !kitReal && mode === "move" && !armed && !armedRouter && !armedStart && !wallDraw && !wallPicking && !wallMove && !measuring && !furnPick
@@ -742,6 +743,7 @@ export async function customer(pid) {
       renderInspector();
     },
     onClick: ({ hit, point, event }) => {
+      if (mainPreview && !aimPick) return;
       const draftPlacement=catalogDraft?.state();
       if(draftPlacement){
         if(catalogSurfacePick){
@@ -2118,15 +2120,17 @@ export async function customer(pid) {
   const objName = (o) => o.plan_builtin?.label || (o.category === "sink" && ROOMS.bath_sinks?.includes(o.object_id) ? "세면대" : OBJ[o.category]); // 욕실 개수대는 세면대
   const roomFin = () => project?.scene_state.room_finishes || {};
   const roomFloor = () => project?.scene_state.room_floors || {};
-  const finishSet = () => {
-    const out = Object.fromEntries(["wall", "floor"].map((k) => [k, finById(curFinish(k)?.id)]).filter(([, f]) => f));
-    if (project?.scene_state.wall_colors) out.wallColors = project.scene_state.wall_colors;
-    if (out.wall) out.wallTone = curFinish("wall").tone; // 세운 벽(decor:wall)에 바를 집 전체 벽지 톤
+  const finishSet = (scene = project?.scene_state) => {
+    const out = Object.fromEntries(["wall", "floor"].map(k => [k, finById(scene?.finish_ids?.[k]?.id)]).filter(([, f]) => f));
+    if (scene?.wall_colors) out.wallColors = scene.wall_colors;
+    if (scene?.materials?.door) out.doorTone = scene.materials.door;
+    if (out.wall) out.wallTone = scene.finish_ids.wall.tone;
+    if (out.floor) out.floorTone = scene.finish_ids.floor.tone;
     const { places, sides } = PL(), shape = (rid) => places.find((q) => q.room_id === rid)?.polygon;
     const looks = (m) => Object.entries(m).map(([rid, v]) => [rid, finById(v.id) ? { finish: finById(v.id), tone: v.tone } : null]).filter(([rid, v]) => v && shape(rid));
-    const rooms = Object.fromEntries(looks(roomFin()).map(([rid, v]) => [rid, { ...v, polygon: shape(rid) }])); // 모양: 보는 들어 있는 방 벽지
+    const rooms = Object.fromEntries(looks(scene?.room_finishes || {}).map(([rid, v]) => [rid, { ...v, polygon: shape(rid) }])); // 모양: 보는 들어 있는 방 벽지
     if (Object.keys(rooms).length) Object.assign(out, { rooms, sides });
-    const floors = Object.fromEntries(looks(roomFloor()).map(([rid, v]) => [rid, { ...v, polygon: shape(rid) }]));
+    const floors = Object.fromEntries(looks(scene?.room_floors || {}).map(([rid, v]) => [rid, { ...v, polygon: shape(rid) }]));
     if (Object.keys(floors).length) out.floors = floors;
     return out;
   };
@@ -3264,7 +3268,7 @@ export async function customer(pid) {
     svg.setPointerCapture(e.pointerId);
   };
   svg.onpointerdown = (e) => {
-    if (!pv) return;
+    if (!pv || (mainPreview && !aimPick)) return;
     const p = pv.toWorld(e);
     if(curtainArm){const placed=e.target.closest('[data-pl]');curtainArm(placed?{type:'placement',id:placed.dataset.pl}:{});return;} // 평면도에서는 직접 넣은 창만 (스캔 창은 패널 목록·3D에서)
     if(lightArm){const placed=e.target.closest('[data-pl]'),object=e.target.closest('[data-obj]');lightArm(p,placed?{type:'placement',id:placed.dataset.pl}:object?{type:'object',id:object.dataset.obj}:{});return;}
@@ -6158,6 +6162,10 @@ export async function customer(pid) {
   kitBar.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.stopPropagation(); kit.cancel(); design.cancel(); } });
   window.__lgbKit = () => ({ previewing: kit.previewing() || design.previewing(), real: !!kitReal });
   const openBot = (open) => {
+    if (!open && mainPreview) {
+      if (mainApplying) return;
+      clearMainPreview();
+    }
     bot.classList.toggle("open", open);
     botBtn.setAttribute("aria-expanded", open);
     document.getElementById("botPanel").hidden = !open;
@@ -6291,7 +6299,6 @@ export async function customer(pid) {
     photoPrev.hidden = !url;
     photoPrev.innerHTML = url ? `<img src="${url}" alt="붙인 사진"><span data-photo-target>이 사진 느낌으로 꾸며 볼게요</span><button type="button" class="bot-x" id="botPhotoX" aria-label="사진 빼기">×</button>` : "";
     if (url) {
-      if (mainFocus) setMainFocus(null);
       document.getElementById("botPhotoX").onclick = () => { setPhoto(null); botIn.focus(); };
     }
     botIn.placeholder = url ? "더 하고 싶은 말 (없어도 돼요)" : "예) 거실 의자를 오른쪽으로 30cm 옮겨 줘";
@@ -6311,7 +6318,6 @@ export async function customer(pid) {
   const takePhoto = async (file) => {
     if (!file) return;
     const editor = runEd;
-    if (!editor?.hauni?.()) { toast('참고사진은 하우니와 설계하기에서 붙일 수 있어요'); return; }
     const loading = ++photoLoad;
     photoEpoch++;
     try {
@@ -6331,11 +6337,18 @@ export async function customer(pid) {
   const aimBtn = document.getElementById("botAim");
   const aimSelection = document.getElementById('botAimSelection');
   const setMainFocus = focus => {
+    if (!focus && mainFocus) {
+      const mark = new RegExp(`#${mainFocus.hash}(?![0-9a-z])`, 'i').exec(botIn.value);
+      if (mark) botIn.setRangeText('', mark.index, mark.index + mark[0].length, 'preserve');
+    }
     mainFocus = focus;
     aimSelection.hidden = !focus;
     aimSelection.querySelector('span').textContent = focus ? `선택한 대상 · ${focus.label}` : '';
   };
   aimSelection.querySelector('button').onclick = () => { setMainFocus(null); botIn.focus(); };
+  botIn.addEventListener('input', () => {
+    if (mainFocus && !new RegExp(`#${mainFocus.hash}(?![0-9a-z])`, 'i').test(botIn.value)) setMainFocus(null);
+  });
   const hashOf = (kind, id) => houseHashes([
     ...project.scene_state.placements.map((x) => ["placement", x.placement_id]), ...room.objects.map((o) => ["object", o.object_id]),
     ...room.openings.map((o) => ["opening", o.opening_id]), ...room.walls.map((w) => ["wall", w.wall_id]),
@@ -6361,24 +6374,34 @@ export async function customer(pid) {
     if (aimPick) { stopAim(); return; }
     if (mainApplying) { toast('변경이 끝난 뒤 대상을 골라 주세요'); return; }
     const single = !runEd?.hauni?.();
-    aimBtn.setAttribute("aria-pressed", "true"); studio.classList.add("aiming"); viewer.setAimWalls(true);
+    aimBtn.setAttribute("aria-pressed", "true"); studio.classList.add("aiming"); viewer.setAimWalls(!single);
     document.addEventListener("keydown", aimEsc, true);
-    setHint(single ? '하우니에게 알려 줄 물건이나 벽을 하나 누르세요 · Esc 취소'
+    setHint(single ? '직접 놓은 제품·장·가구 하나를 누르세요 · Esc 취소'
       : '하우니에게 알려 줄 대상을 누르세요 · 벽도 골라져요 · 붙인 장은 세트로, Ctrl+클릭은 하나만 · Esc 취소');
     aimPick = (hit, point, e) => {
-      // 붙이기로 묶인 장은 세트 전체. 그냥 누르기와 같이 Ctrl(⌘)을 누르면 그 장 하나만
-      const set = !single && hit?.type === "placement" && !(e?.ctrlKey || e?.metaKey) ? aimSet(hit.id, project.scene_state) : null;
-      const t = set ? ["group", set.group_id] : aimTarget(hit, point), h = t && hashOf(...t);
-      if (!h) { setHint('선택할 대상이 없는 곳이에요. 가구·가전·벽·문을 누르세요 · Esc 취소'); return; }
-      const xz = t[0] === "wall" || t[0] === "opening" ? hit?.xz || point || null : null; // 벽을 누른 쪽 (3D는 벽 면 앞, 평면도는 누른 점)
       if (single) {
-        const object = t[0] === 'object' && room.objects.find(o => o.object_id === t[1]);
-        const wallNumber = t[0] === 'wall' && room.walls.findIndex(w => w.wall_id === t[1]) + 1;
-        const label = (object && objName(object)) || (wallNumber ? `벽 ${wallNumber}` : aimLabel(...t));
-        setMainFocus({ hash: h, label, point: xz });
+        const item = hit?.type === 'placement' ? plOf(hit.id) : null;
+        if (!item || (homeInfo?.owned || []).some(o => o.placement_id === item.placement_id)
+          || !(item.cab || prodOf(item.sku) || ['furniture', 'storage'].includes(decorOf(item.sku)?.group))) {
+          setHint('직접 놓은 제품·장·가구만 번호로 고를 수 있어요 · Esc 취소');
+          return;
+        }
+        const hash = hashOf('placement', hit.id);
+        if (!hash) return;
+        const prior = mainFocus && new RegExp(`#${mainFocus.hash}(?![0-9a-z])`, 'i').exec(botIn.value);
+        const start = prior?.index ?? botIn.selectionStart ?? botIn.value.length;
+        const end = prior ? start + prior[0].length : botIn.selectionEnd ?? start;
+        const prefix = !prior && start && !/\s$/.test(botIn.value.slice(0, start)) ? ' ' : '';
+        botIn.setRangeText(`${prefix}#${hash}${prior ? '' : ' '}`, start, end, 'end');
+        setMainFocus({ hash, label: aimLabel('placement', hit.id) });
         stopAim();
         return;
       }
+      // 붙이기로 묶인 장은 세트 전체. 그냥 누르기와 같이 Ctrl(⌘)을 누르면 그 장 하나만
+      const set = hit?.type === "placement" && !(e?.ctrlKey || e?.metaKey) ? aimSet(hit.id, project.scene_state) : null;
+      const t = set ? ["group", set.group_id] : aimTarget(hit, point), h = t && hashOf(...t);
+      if (!h) { setHint('선택할 대상이 없는 곳이에요. 가구·가전·벽·문을 누르세요 · Esc 취소'); return; }
+      const xz = t[0] === "wall" || t[0] === "opening" ? hit?.xz || point || null : null; // 벽을 누른 쪽 (3D는 벽 면 앞, 평면도는 누른 점)
       if (xz) aimAt[h] = xz; else delete aimAt[h];
       const sideZone = xz && aimTarget(null, xz);
       const at = botIn.selectionStart ?? botIn.value.length, end = botIn.selectionEnd ?? at;
@@ -6402,12 +6425,12 @@ export async function customer(pid) {
   };
   botForm.onsubmit = (e) => {
     e.preventDefault();
-    const prompt = botIn.value.trim(), image = runEd?.hauni?.() ? botPhoto : null;
+    const prompt = botIn.value.trim(), image = botPhoto;
     if ((!prompt && !image) || botForm.dataset.busy) return;
     if (mainApplying) { toast('하우니가 변경을 적용하고 있어요. 잠시 뒤 다시 보내 주세요'); return; }
     if (designTextTurn?.flow?.busy) { toast('미리보기 또는 적용을 마친 뒤 다시 보내 주세요'); return; }
     const textEditor = !image && runEd?.hauni?.() ? runEd : null;
-    const mainInput = !!(prompt && !image && !textEditor);
+    const mainInput = !runEd?.hauni?.();
     botIn.value = "";
     if (!image || !runEd?.designSummary?.()?.area_first) setPhoto(null);
     // "2번", "2번으로 해 줘": 방금 보여 준 조합 가운데 그 번호를 바로 놓는다
@@ -6588,6 +6611,36 @@ export async function customer(pid) {
     });
     return { shared, drafts: mainChatDrafts(saved, available, shared, inventory) };
   };
+  const changeMainPreview = next => {
+    const before = mainPreview?.scene || project.scene_state;
+    mainPreview = next;
+    studio.classList.toggle('main-preview-on', !!next);
+    const scene = next?.scene || project.scene_state;
+    const surfaces = ss => JSON.stringify([ss.finish_ids, ss.materials, ss.room_finishes, ss.room_floors, ss.wall_colors,
+      ss.object_colors, ss.object_part_colors]);
+    if (surfaces(before) !== surfaces(scene)) {
+      viewer.setObjects(room.objects, scene.object_colors, scene.object_part_colors, objectLooks(room.objects, ROOMS.bath_sinks));
+      viewer.setFinishes(finishSet(scene));
+      viewer.load(apiUrl(`/api/projects/${pid}/files/scene.glb`));
+    }
+    draw();
+  };
+  const clearMainPreview = owner => {
+    if (!mainPreview || (owner && owner !== mainPreview.owner)) return;
+    const { owner: box } = mainPreview;
+    changeMainPreview(null);
+    box.querySelector('[data-main-preview-actions]')?.remove();
+    box.querySelector('[data-main-preview-note]')?.remove();
+  };
+  const showMainPreview = (owner, scene) => {
+    if (!room || !Array.isArray(scene?.placements) || runEd || drag || drag3d || catalogDraft?.state()
+        || kitReal || lightRealState || laundryRealState || curtains?.busy()) return false;
+    if (walking) setWalking(false);
+    mainPreview?.owner.querySelector('[data-main-preview-actions]')?.remove();
+    changeMainPreview({ owner, scene });
+    if (studio.dataset.view !== '3d') setView('3d');
+    return true;
+  };
   const showMainReply = async (wait, d, { current, retry, clearFocus }) => {
     wait.dataset.mainHauni = d.status;
     const head = `<p>${esc(d.message).replace(/\n/g, '<br>')}</p>`;
@@ -6628,22 +6681,31 @@ export async function customer(pid) {
       wait.innerHTML += `<ul class="fs-kept">${warnings.map(line => `<li>${esc(line)}</li>`).join('')}</ul>`;
       return;
     }
-    if (d.status !== 'edit_confirmation' || !d.turn_token) return;
+    const preview = d.status === 'preview';
+    if ((!preview && d.status !== 'edit_confirmation') || !d.turn_token) return;
+    if (preview && !showMainPreview(wait, d.scene_state)) {
+      wait.innerHTML += '<p>현재 창에서 미리보기를 열지 못했어요. 다른 편집을 마친 뒤 다시 요청해 주세요.</p>';
+      return;
+    }
     const turn = mainTurnNumber, action = d.edit_action;
-    const label = { remove: '이 가구 치우기', bulk_remove: '가구·가전 치우기', wall_paint: '이 벽에 적용', undo: '이 작업 되돌리기', clear_scene: '모두 치우기' }[action] || '이 변경 적용';
-    const details = [...(d.targets || []).map(target => target.label), ...warnings];
-    if (d.finish?.label) details.push(d.finish.label);
+    const label = preview ? '이대로 바꾸기' : ({ remove: '이 가구 치우기', bulk_remove: '가구·가전 치우기', undo: '이 작업 되돌리기', clear_scene: '모두 치우기' }[action] || '이 변경 적용');
+    const details = [...(d.targets || []).map(target => target.label), ...(d.changes || []).map(change => change.label), ...warnings, ...(d.unknowns || [])];
     if (details.length) wait.innerHTML += `<ul class="fs-kept">${details.map(line => `<li>${esc(line)}</li>`).join('')}</ul>`;
-    wait.innerHTML += `<div class="chips"><button type="button" class="primary small" data-main-apply>${label}</button><button type="button" class="ghost small" data-main-cancel>취소</button></div>`;
+    if (preview) wait.innerHTML += '<p class="hint-sm" data-main-preview-note>3D 미리보기 · 적용 전에는 저장하지 않아요.</p>';
+    const applyButton = d.can_apply === false ? '' : `<button type="button" class="primary small" data-main-apply>${label}</button>`;
+    wait.innerHTML += `<div class="chips"${preview ? ' data-main-preview-actions' : ''}>${applyButton}<button type="button" class="ghost small" data-main-cancel>${preview ? '미리보기 취소' : '취소'}</button></div>`;
     wait.querySelector('[data-main-cancel]').onclick = () => {
       if (mainApplying) return;
+      if (preview) clearMainPreview(wait);
       clearFocus?.();
       wait.innerHTML = '<p>변경을 취소했어요.</p>';
     };
     const apply = wait.querySelector('[data-main-apply]');
+    if (!apply) return;
     apply.onclick = async () => {
       if (botForm.dataset.busy || mainApplying) return;
       if (!current() || turn !== mainTurnNumber) {
+        if (preview) clearMainPreview(wait);
         wait.innerHTML = '<p>편집 상태가 바뀌었어요. 변경할 내용을 다시 말씀해 주세요.</p>';
         return;
       }
@@ -6652,6 +6714,7 @@ export async function customer(pid) {
       apply.disabled = true;
       try {
         const result = await post(`/api/projects/${pid}/assist/main/apply`, { token: d.turn_token });
+        if (preview) clearMainPreview(wait);
         clearFocus?.();
         wait.innerHTML = `<p>${esc(result.message)}</p>`;
         if (result.changed) {
@@ -6662,12 +6725,13 @@ export async function customer(pid) {
           await refresh(true);
         }
       } catch {
+        if (preview) clearMainPreview(wait);
         wait.innerHTML = '<p>변경을 적용하지 못했어요. 현재 편집기에서 다시 요청해 주세요.</p>';
       } finally { mainApplying = false; }
     };
   };
   const ask = async (prompt, image = null, extra = {}, reply = null, textEditor = null, mainInput = false) => {
-    const modelFirst = !!(mainInput && prompt && !image && !runEd?.hauni?.());
+    const modelFirst = !!(mainInput && (prompt || image) && !runEd?.hauni?.());
     if (botForm.dataset.busy || (textEditor && designTextTurn?.flow?.busy) || (modelFirst && mainApplying)) return;
     botForm.dataset.busy = "1"; bot.classList.add("thinking");
     if (!reply) say("me", `${image ? `<img class="msg-photo" src="${image}" alt="붙인 사진">` : ""}${prompt ? esc(prompt) : ""}`);
@@ -6677,7 +6741,6 @@ export async function customer(pid) {
     const marks = [...prompt.matchAll(/#([0-9a-f]{4,8})(?![0-9a-z])/gi)].map((m) => m[1].toLowerCase());
     const aim = Object.fromEntries(marks.filter((h) => aimAt[h]).slice(0, 8).map((h) => [h, aimAt[h]]));
     const focus = modelFirst ? mainFocus : null;
-    if (focus?.point) aim[focus.hash] = focus.point;
     const cabNow = !modelFirst && !image && cabSession && (!runEd || runEd.wallId?.() === cabSession.wall_id) ? cabSession : null;
     if (!modelFirst && !image && !runEd?.hauni?.()) {
       const cabTalk = cabNow || (marks.length && /(맞춤\s*(장|가구)|수납장|붙박이장|(냉장고|오븐|가전|키\s*큰|팬트리|신발|스타일러|세탁기|워시타워|TV|티비)\s*장)/i.test(prompt));
@@ -6689,7 +6752,8 @@ export async function customer(pid) {
     const designText = !!(ed && ed === textEditor && prompt && !image && draft?.area_first);
     const sentVersion = designText ? project?.version : null;
     const mainEditor = modelFirst ? runEd : null, mainVersion = modelFirst ? project.version : null;
-    const mainCurrent = () => studio.isConnected && runEd === mainEditor && project.version === mainVersion && mainFocus === focus;
+    const mainCurrent = () => studio.isConnected && runEd === mainEditor && project.version === mainVersion && mainFocus === focus
+      && (!image || photoEpoch === requestPhotoEpoch);
     const clearMainFocus = () => { if (focus && mainFocus === focus) setMainFocus(null); };
     const textCurrent = () => studio.isConnected && runEd === ed && ed.regionToken() === sentRegion
       && ed.draftRev() === sentRev && project.version === sentVersion;
@@ -6731,16 +6795,19 @@ export async function customer(pid) {
       const mainOptions = modelFirst ? { main_chat: {
         previous_turn: mainPreviousTurn,
         drafts: readMainContext().drafts,
-        ...(focus ? { focus_hash: focus.hash } : {}),
+        ...(focus && marks.includes(focus.hash) ? { focus_hash: focus.hash } : {}),
       } } : {};
       const d = await post(`/api/projects/${pid}/assist`, { prompt, ...(image ? { image } : {}), kitchen_active: kit.active(), ...(draft && (!image || areaPhoto) ? { design: draft } : {}), ...(Object.keys(aim).length ? { aim_at: aim } : {}), ...(cabNow && !marks.length ? { cab: cabNow } : {}), ...extra, ...textOptions, ...mainOptions });
       if (modelFirst) {
         if (!mainCurrent()) { wait.innerHTML = '<p>편집 상태가 바뀌었어요. 현재 상태에서 다시 요청해 주세요.</p>'; return; }
-        if (d.status !== 'retry') mainTurnNumber++;
+        if (d.status !== 'retry') {
+          mainTurnNumber++;
+          if (d.status !== 'preview') clearMainPreview();
+        }
         if (typeof d.turn_token === 'string') mainPreviousTurn = d.turn_token;
         if (d.type === 'main_hauni') {
           await showMainReply(wait, d, { current: mainCurrent, clearFocus: clearMainFocus, retry: () => {
-            if (mainCurrent()) void ask(prompt, null, extra, wait, null, true);
+            if (mainCurrent()) void ask(prompt, image, extra, wait, null, true);
             else toast('편집 상태가 바뀌었어요. 현재 상태에서 다시 요청해 주세요');
           } });
           return;
@@ -7006,12 +7073,18 @@ export async function customer(pid) {
         };
       } else {
         const [best, ...alt] = d.items || [];
-        const row = (it, big) => `<li class="${big ? "best" : ""}"><span class="ph">${it.thumb ? `<img src="${esc(it.thumb)}" alt="" loading="lazy">` : ""}</span>
+        const row = (it, big) => {
+          const p = it.product, dimensions = p.product_dims_mm;
+          const size = dimensions && [dimensions.w, dimensions.h, dimensions.d];
+          const measured = size?.every(value => Number.isFinite(value) && value > 0)
+            ? `폭·높이·깊이 ${size.join(' × ')} mm` : '';
+          return `<li class="${big ? "best" : ""}"><span class="ph">${it.thumb ? `<img src="${esc(it.thumb)}" alt="" loading="lazy">` : ""}</span>
           <span class="nm"><b>${esc(it.family_name || it.product.name)}</b>${it.product.price_krw ? `<small>${priceTagHtml(it.product.price_krw, prodOf(it.product.sku)?.benefit)}</small>` : ""}
-          ${modelFirst ? `<small>${[it.product.sku, OPT_SHORT(it.product)].filter(Boolean).map(esc).join(' · ')}</small>` : ''}
+          ${modelFirst ? `<small>${[p.sku, OPT_SHORT(p), p.cmf_options?.[0]?.color, measured].filter(Boolean).map(esc).join(' · ')}</small>` : ''}
           ${big && it.reasons?.length ? `<small>${esc(it.reasons.slice(0, 2).join(" · "))}</small>` : ""}</span>
           ${modelFirst ? `<button type="button" class="ghost small" data-main-product="${esc(it.product.sku)}">제품 상세</button>`
             : `<button class="small ${big ? "primary" : "ghost"}" data-try="${esc(it.product.sku)}">넣어 보기</button>`}</li>`;
+        };
         wait.innerHTML = `<p>${esc(d.message)}</p>${best ? `<ul class="bot-prods">${row(best, true)}${alt.map((it) => row(it, false)).join("")}</ul>` : ""}`;
         if (modelFirst) {
           wait.querySelectorAll('[data-main-product]').forEach(button => { button.onclick = () => openDetail(button.dataset.mainProduct); });
@@ -7029,7 +7102,7 @@ export async function customer(pid) {
       if (areaPhoto && photoCurrent()) { offerPhotoRetry('사진을 처리하지 못했어요. 다시 첨부하거나 원하는 마감을 글로 알려 주세요.'); return; }
       if (modelFirst && mainCurrent()) {
         await showMainReply(wait, { status: 'retry', message: '하우니가 요청을 처리하지 못했어요. 다시 시도해 주세요.' }, {
-          current: mainCurrent, retry: () => { if (mainCurrent()) void ask(prompt, null, extra, wait, null, true); },
+          current: mainCurrent, retry: () => { if (mainCurrent()) void ask(prompt, image, extra, wait, null, true); },
         });
         return;
       }
@@ -7058,9 +7131,10 @@ export async function customer(pid) {
     syncOutlines();
     if (!project || !room) return; // 집을 다 받기 전에 3D를 누른 경우
     renderPlanBuiltinReviews();
-    const renderScene = furnitureReviewScene(project.scene_state);
-    const draftRoom = realState && realState !== project.scene_state
-      ? previewObjectPoses(room, renderScene.object_poses, realState.object_poses) : { room, offsets: {} };
+    const renderScene = furnitureReviewScene(mainPreview?.scene || project.scene_state);
+    const draftBase = mainPreview ? project.scene_state : realState;
+    const draftRoom = draftBase && draftBase !== renderScene
+      ? previewObjectPoses(room, renderScene.object_poses, draftBase.object_poses) : { room, offsets: {} };
     pv = planView(svg, draftRoom.room, { selectedWall: wallMove?.id || undefined, zones: planZones(), placements: renderScene.placements, hidden: renderScene.hidden_objects, hiddenOpenings: renderScene.hidden_openings,
       selectedPl: selPl, selectedMany: multi.size >= 2 ? [...multi] : [], selectedObj: selObj, overlay: overlay + diningHintSvg(project.scene_state.kitchen_assembly?.dining_reservation), viewDeg: viewTurnDeg(project, room), edgePx: dims?.available ? DIM_EDGE_PX : undefined, northDeg: simOn("daylight") ? project.site?.north_deg ?? 0 : null, hoodCandidates: hoodCands(), pins: homeInfo?.pins });
     svg.classList.toggle("wall-pick", !!(wallMove || wallPicking)); // 벽 고르기: 문짝·여는 호를 눌러도 그 문의 벽 (style.css)
@@ -7079,8 +7153,8 @@ export async function customer(pid) {
     openingDoors?.plan(pv.layer,pv.sw);
     if (!drag3d) viewer.setPlacements(renderScene.placements, selPl);
     viewer.setAssembly(renderScene.kitchen_assembly || null, renderScene.placements);
-    viewer.setCeilingLights(project.scene_state.ceiling_lights||[],lightModels);
-    viewer.setCurtains(project.scene_state.curtains||[],curtainModels);
+    viewer.setCeilingLights(renderScene.ceiling_lights||[],lightModels);
+    viewer.setCurtains(renderScene.curtains||[],curtainModels);
     viewer.selectCeilingLight(selectedLightId);
     viewer.setHoodCandidates(drag3d ? [] : hoodCands());
     syncBanner();
@@ -7719,6 +7793,7 @@ export async function customer(pid) {
       api(`/api/projects/${pid}/floorplan/compare`).catch(() => null), api(`/api/projects/${pid}/closets`).catch(() => null)]);
     if (seen !== editSeq || closetSaving || drag || drag3d || runEd || lightRealState || laundryRealState || curtains?.busy() || inlineAppliances?.state().saving) return; // await 동안 시작한 편집·미리보기는 덮지 않는다
     if (!studio.isConnected) return; // 화면을 떠난 뒤 늦게 온 응답은 그리지 않는다
+    if (mainPreview && v !== project?.version) clearMainPreview();
     version = v;
     [project, room, zones, ROOMS, homeInfo, dims] = got;
     const restored = project.placed_catalog || [];
