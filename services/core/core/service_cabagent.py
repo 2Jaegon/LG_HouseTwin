@@ -16,6 +16,7 @@ import re
 from recommender import bay
 from recommender.areas import PURPOSES, SIDE_RANK, is_dress, room_for, wall_side, wall_sides
 from recommender.cabinet import palette
+from recommender.pose import inside_room
 from recommender.runs import TIERS, _gaps, band, frame, josa, layout, pack_wall, presets
 
 from .ai_products import CATEGORY_KO
@@ -50,6 +51,7 @@ FINISHES = ["warmwhite_matte", "greige_matte", "lightoak", "walnut", "charcoal_m
 LOW_BAYS = ("bay_dishwasher", "bay_cooktop")  # 상판 높이 가전 칸 (부엌이면 하부장과 같이 두는 편이 맞다)
 MAX_APPS = 3
 MAX_MODELS = 3
+MAX_TRIES = 4  # 걸린 자리를 빼고 다시 짜는 횟수
 THING_TOP_MM = 2000  # 벽 앞 물건 중 이보다 낮게 시작하는 것만 장 자리를 막는다 (벽걸이 TV 위쪽 등은 안 막음)
 
 
@@ -81,6 +83,10 @@ class CabAgentMixin:
         if run is not None and run.get("inward_xz"):
             toward = run["inward_xz"]
         side = wall_side(wall["start"], wall["end"], zones, toward)
+        if side and not side.get("zone_id") and not inside_room(room, tuple(side["inward"])):
+            # 바깥벽 바깥 면을 누름 (위에서 볼 때): 집 안쪽으로 (예전엔 방 밖에 짜서 '방 밖'인 채로 저장했다)
+            side = next(({k: x[k] for k in ("zone_id", "purpose", "name", "inward")} for x in wall_sides(wall["start"], wall["end"], zones)
+                         if inside_room(room, tuple(x["inward"]))), None)
         inward = list(side["inward"]) if side else [round(v, 4) for v in wall["inward_hint"]]
         wall["inward_hint"] = tuple(inward)
         fr = frame(wall)
@@ -256,39 +262,72 @@ class CabAgentMixin:
         finish = a.get("finish") if a.get("finish") in pal else None
         at = a.get("at") if a.get("at") in ("left", "right") else "left"
         a.update(fill=fill, finish=finish, at=at, apps=[f["app"]["sku"] for f in fixed])
-        res = pack_wall(sp["lay"], fixed, FILLS[fill]["stretch"], sp["ceiling"], at, FILLS[fill]["upper"])
         side = sp["side"]
         out = {"wall_id": sp["wall"]["wall_id"], "room": kind, "inward_xz": sp["inward"], "run_id": (sp["run"] or {}).get("run_id"),
                "zone": {k: side[k] for k in ("zone_id", "purpose", "name")} if side and side.get("zone_id") else None,
-               "answers": a, "rows": res["rows"], "summary": [], "message": res["reason"] or "",
+               "answers": a, "rows": {"base": [], "wall": []}, "summary": [], "message": "", "blockers": [],
                # more_models: 이 벽에 들어가는 다른 모델이 있나 (없으면 화면이 '다른 OO' 칩을 안 띄운다)
                "apps_info": [{"sku": f["app"]["sku"], "category": c, "label": _ko(c), "more_models": len(self._cab_models(c, sp)) > 1}
                              for f in fixed if (c := self._cat(f["app"]["sku"]))]}
-        rows = res["rows"]
-        if not rows["base"] and not rows["wall"]:
-            out["message"] = res["reason"] or "채울 장이 없어요. 가전이나 수납장을 골라 주세요."
-            return out
+
         def paint(rows):
             if finish:
                 for t in TIERS:
                     for m in rows[t]:
                         m["finish"] = {"front": finish}
-        paint(rows)
-        rep, dropped = self._cab_try(room, p, sp, kind, rows)
-        # 끝에 붙인 가전 칸의 문이 110° 열리다 옆 벽에 걸리면 걸리는 만큼 띄워 다시 짠다 (bay.py door_l·door_r '벽에 걸려요')
-        pad = self._cab_door_pad(rep, at)
-        if pad:
-            res2 = pack_wall(sp["lay"], fixed, FILLS[fill]["stretch"], sp["ceiling"], at, FILLS[fill]["upper"], pad=pad)
-            if res2["rows"]["base"]:
-                rows = res2["rows"]
-                paint(rows)
-                rep, dropped = self._cab_try(room, p, sp, kind, rows)
-            else:
-                pad = 0
+
+        def attempt(lay, fx):
+            res = pack_wall(lay, fx, FILLS[fill]["stretch"], sp["ceiling"], at, FILLS[fill]["upper"])
+            if not res["rows"]["base"] and not res["rows"]["wall"]:
+                return res, None, [], 0
+            paint(res["rows"])
+            rep, cuts, dropped = self._cab_try(room, p, sp, kind, res["rows"])
+            return res, rep, cuts, dropped
+
+        # 놓아 보고 '안 됨'(가구·제품·벽·문 열림·방 밖)인 자리는 빈 자리에서 빼고 다시 짠다. 가전 칸이 들어갈 자리가 없으면 짜지 않는다 (지예 12-22
+        # '설치가 불가능한데 그냥 설치'). 끝에 붙인 가전 칸의 문이 110° 열리다 옆 벽에 걸리면 벽 쪽에 틈막이판을 넣는다 (bay.py door_l·door_r).
+        # 빈 틈으로 띄우면 냉장고 옆면이 드러나고 장이 벽과 어긋나 보인다 (지예 12-22). 한 장짜리 냉장고장의 _cab_mate_rules와 같은 방식
+        lay, why, blockers, pad = copy.deepcopy(sp["lay"]), None, {}, 0
+        for _ in range(MAX_TRIES):
+            res, rep, cuts, dropped = attempt(lay, fixed)
+            if rep is None:
+                break
+            pad, pad_sku = self._cab_door_pad(rep, at)
+            if pad:
+                side_k = f"filler_{'r' if at == 'right' else 'l'}"
+                padded = [{**f, "w": f["w"] + pad, "parts": {side_k: pad}} if f["app"]["sku"] == pad_sku else f for f in fixed]
+                res2, rep2, cuts2, dropped2 = attempt(lay, padded)
+                if rep2 is None:
+                    pad = 0
+                else:
+                    res, rep, cuts, dropped = res2, rep2, cuts2, dropped2
+            why = next((c for c in cuts if c["app"]), None) or why or next(iter(cuts), None)  # 말할 까닭: 가전 칸 것이 먼저
+            for c in cuts:
+                blockers.update({r: None for r in c["refs"]})
+            if not any(c["app"] for c in cuts):
+                break
+            if stuck := next((c for c in cuts if c["app"] and not c["moves"]), None):  # 어디로 옮겨도 안 된다
+                why, rep = stuck, None
+                break
+            for c in cuts:  # 걸린 자리는 빈 자리에서 빼고 다시
+                for t in TIERS:
+                    lay["usage"][t]["free"] = [seg for a0, b0 in lay["usage"][t]["free"] for seg in _cut((a0, b0), (c["s0"], c["s1"]))]
+        else:
+            res, rep = {"rows": {"base": [], "wall": []}, "reason": None}, None
+        rows = res["rows"]
+        known = {o.object_id for o in room.objects}
+        out["blockers"] = [{"id": r, "label": self._thing(room, p, r)["label"]} for r in blockers if r in known]
+        if rep is None or (fixed and not any(m.get("app") for m in rows["base"])):
+            names = "·".join(dict.fromkeys(_ko(self._cat(f["app"]["sku"])) for f in fixed)) or "장"
+            because = (self.AUTO_WHY.get(why["code"]) or why["label"]) if why else res["reason"] or ""
+            out["message"] = (f"이 벽에는 {names} 칸을 둘 자리가 없어요. {because}".strip(" .") + "." if fixed
+                              else res["reason"] or "채울 장이 없어요. 가전이나 수납장을 골라 주세요.")
+            out["blocked"] = {"code": why["code"] if why else None}
+            return out
         out["rows"] = rows
         out["summary"] = self._cab_summary(rep, rows, fill, pal.get(finish), dropped)
         if pad:
-            out["summary"].insert(1, f"냉장고 문이 열리게 벽에서 {pad:,} mm 띄웠어요")
+            out["summary"].insert(1, f"문이 열리게 벽 쪽에 틈막이판 {pad:,} mm")
         n_app = sum(1 for m in rows["base"] if m.get("app"))
         n_cab = len(rows["base"]) - n_app + len(rows["wall"])
         bits = [f"가전 칸 {n_app}개" if n_app else None, f"{FILLS[fill]['label']} {n_cab}칸" if n_cab else None]
@@ -296,24 +335,41 @@ class CabAgentMixin:
         return out
 
     @staticmethod
-    def _cab_door_pad(rep: dict, at: str) -> int:
-        """끝(at)에 붙인 가전 칸의 그 쪽 문이 벽에 걸리면 더 띄울 mm (없으면 0). 판정은 bay.py가 한 것 그대로"""
+    def _cab_door_pad(rep: dict, at: str) -> tuple[int, str | None]:
+        """끝(at)에 붙인 가전 칸의 그 쪽 문이 벽에 걸리면 (벽 쪽에 더 넣을 mm, 그 칸 가전 sku). 없으면 (0, None). 판정은 bay.py가 한 것 그대로"""
         side = "r" if at == "right" else "l"
         mods = [m for m in rep["modules"] if m.get("tier", "base") == "base"]
         if not mods:
-            return 0
+            return 0, None
         end = max(mods, key=lambda m: m["s1"]) if at == "right" else min(mods, key=lambda m: m["s0"])
         items = [i for g in (end.get("bay") or {}).get("groups", []) for i in g["items"]]
         bad = next((i for i in items if i["code"] == f"door_{side}" and i["verdict"] == "no_fit" and "벽에" in (i.get("note") or "")
                     and i.get("need_mm") is not None and i.get("have_mm") is not None), None)
-        return int(-(-(bad["need_mm"] - bad["have_mm"]) // 1)) if bad else 0
+        return (int(-(-(bad["need_mm"] - bad["have_mm"]) // 1)), (end.get("app") or {}).get("sku")) if bad else (0, None)
 
-    def _cab_try(self, room, p: dict, sp: dict, kind: str | None, rows: dict) -> tuple[dict, int]:
-        """사본에 놓아 본다. '안 됨'인 수납장(가전 칸 말고)은 빼고 한 번 더 놓아 본다. 돌려줌: (보고, 뺀 칸 수)"""
+    def _cab_try(self, room, p: dict, sp: dict, kind: str | None, rows: dict) -> tuple[dict, list[dict], int]:
+        """사본에 놓아 본다. '안 됨'인 수납장(가전 칸 말고)은 빼고 한 번 더 놓아 본다.
+        돌려줌: (보고, 걸린 자리 [{s0, s1, code, label, refs(겹친 것 id), app(가전 칸인가), moves(옮기면 풀릴 수 있나)}], 뺀 칸 수).
+        가전 칸: 놓자마자 '불가'가 되는 까닭(AUTO_HARD: 가구·제품·벽·문 열림·방 밖)이나 칸 판정 '불가'는 옮기면 풀릴 수 있다.
+        그 밖의 '안 됨'(천장보다 높음 등)은 어디로 옮겨도 같다."""
         spec = {"wall_id": sp["wall"]["wall_id"], "absolute": True, "room": kind, "inward_xz": sp["inward"], "rows": rows}
         if sp["run"] is not None:
             spec["run_id"] = sp["run"]["run_id"]
         rep = self._run_apply(room, copy.deepcopy(p), spec, commit=False)
+        mods = {m["id"]: m for m in rep["modules"]}
+        cuts = []
+        for i in rep["issues"]:
+            m = mods.get(i.get("id"))
+            if i["level"] != "no" or m is None:
+                continue
+            refs = [r["ref"] for r in m.get("reasons") or [] if r.get("code") in ("overlaps_object", "overlaps_placement") and r.get("ref")]
+            cuts.append({"s0": m["s0"], "s1": m["s1"], "code": i["code"], "label": i.get("label") or "", "refs": refs,
+                         "app": bool(m.get("app")), "moves": i["code"] in self.AUTO_HARD})
+        for f in rep["fit"]:  # 가전 칸 판정 '불가' (문이 옆 장·벽에 걸림 등)
+            m = mods.get(f["id"])
+            if f["verdict"] == "no_fit" and m is not None and m.get("app"):
+                cuts.append({"s0": m["s0"], "s1": m["s1"], "code": "bay_no_fit", "label": f"{f['label']}: {f['summary']}", "refs": [],
+                             "app": True, "moves": True})
         bad = {(i["tier"], round(i["s_mm"])) for i in rep["issues"] if i["level"] == "no" and i.get("tier") and i.get("s_mm") is not None}
         dropped = 0
         for t in TIERS:
@@ -322,7 +378,7 @@ class CabAgentMixin:
             rows[t][:] = keep
         if dropped:
             rep = self._run_apply(room, copy.deepcopy(p), spec, commit=False)
-        return rep, dropped
+        return rep, cuts, dropped
 
     def _cab_summary(self, rep: dict, rows: dict, fill: str, fin: dict | None, dropped: int) -> list[str]:
         """대화에 남길 줄: 숫자·판정만 (자세한 이유는 편집기·툴팁에서)"""

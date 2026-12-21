@@ -140,9 +140,9 @@ def test_a_wall_meeting_the_outer_wall_in_a_t_keeps_cabinets_off_the_cross_wall(
     assert svc.run_set(pid, wid)["reason"] is None  # 침실 쪽 붙박이장도 끝 칸을 빼지 않는다
 
 
-def test_fridge_bay_at_a_wall_end_moves_off_the_wall_so_its_door_opens(svc, house):
+def test_fridge_bay_at_a_wall_end_gets_a_filler_so_its_door_opens(svc, house):
     # 냉장고 칸을 벽 끝에 바짝 붙이면 문이 110° 열리다 옆 벽에 걸려 '불가'였다 (bay.py door_l·door_r).
-    # 걸리는 만큼 띄워 짜고, 얼마나 띄웠는지 줄로 알린다
+    # 걸리는 만큼 벽 쪽에 틈막이판을 넣는다. 예전엔 빈 틈으로 띄워 냉장고 옆면이 드러나고 장이 벽과 어긋나 보였다 (지예 12-22 캡처)
     pid, wid = house
     h = _hash(svc, pid, "wall", wid)
     out = svc.assist(pid, f"#{h} 냉장고를 포함한 맞춤장 설계해 줘", aim_at={h: KITCHEN_SIDE})
@@ -154,8 +154,13 @@ def test_fridge_bay_at_a_wall_end_moves_off_the_wall_so_its_door_opens(svc, hous
         bay = next(m for m in rep["modules"] if (m.get("app") or {}).get("sku") == sku)
         doors = [i for g in (bay.get("bay") or {}).get("groups", []) for i in g["items"] if i["code"] in ("door_l", "door_r")]
         assert doors and all(i["verdict"] == "fit" for i in doors), (at, [(i["code"], i["verdict"], i["note"]) for i in doors])
-        assert any("띄웠어요" in line for line in plan["summary"]), plan["summary"]
-        assert fr["s_mm"] > 0 if at == "left" else True
+        side = "l" if at == "left" else "r"
+        assert (fr.get("parts") or {}).get(f"filler_{side}", 0) > 0, fr
+        assert any("틈막이판" in line for line in plan["summary"]), plan["summary"]
+        ends = [m for m in rep["modules"] if m.get("tier", "base") == "base"]
+        lo, hi = min(m["s0"] for m in ends), max(m["s1"] for m in ends)
+        # 벽 끝에 빈 틈이 없다: 가전 칸(틈막이판 포함)이 그 끝에 붙는다
+        assert (bay["s0"] == lo == 0) if at == "left" else (bay["s1"] == hi == rep["wall"]["length_mm"]), (bay["s0"], bay["s1"], rep["wall"]["length_mm"])
 
 
 def test_other_model_when_only_one_fits_says_so_instead_of_an_empty_question(svc, house, monkeypatch):
@@ -171,3 +176,63 @@ def test_other_model_when_only_one_fits_says_so_instead_of_an_empty_question(svc
     assert other["type"] == "message" and "다른 냉장고 모델이 없어요" in other["message"]
     plan = svc.cab_plan(pid, wid, cab["toward_xz"], cab["answers"])
     assert plan["apps_info"] == [{"sku": sku, "category": "refrigerator", "label": "냉장고", "more_models": False}]
+
+
+HARD = {"overlaps_object", "overlaps_placement", "hits_wall", "outside_room", "door_blocked"}
+
+
+def _hard(svc, pid, wid, plan):
+    rep = svc.preview_run(pid, {"wall_id": wid, "absolute": True, "room": plan["room"], "inward_xz": plan["inward_xz"], "rows": plan["rows"]})
+    return [i for i in rep["issues"] if i["level"] == "no" and i["code"] in HARD]
+
+
+def test_cabinets_go_around_furniture_in_front_of_the_wall_instead_of_through_it(svc, house):
+    # 스캔한 소파가 벽 앞에 있으면 예전엔 냉장고 칸을 그 위에 짜고 '안 됨'인 채로 저장했다 (지예 12-22)
+    pid, wid = house
+    svc.set_objects_hidden(pid, False, ["o2"])  # 주방 쪽 벽 앞에 걸친 소파
+    h = _hash(svc, pid, "wall", wid)
+    out = svc.assist(pid, f"#{h} 냉장고를 포함한 맞춤장 설계해 줘", aim_at={h: KITCHEN_SIDE})
+    sku = _q(out, "model:refrigerator")["choices"][0]["sku"]
+    for at in ("left", "right"):
+        plan = svc.cab_plan(pid, wid, out["cab"]["toward_xz"], {"apps": [sku], "fill": "tall", "at": at})
+        assert any(m.get("app") for m in plan["rows"]["base"]), (at, plan["message"])
+        assert _hard(svc, pid, wid, plan) == [], at
+        assert [b["id"] for b in plan["blockers"]] == ["o2"]  # 치우면 더 넓게 짤 수 있는 가구 (칩)
+
+
+def test_when_nothing_fits_the_bay_is_not_planned_and_hauni_says_why(svc, house):
+    pid, wid = house
+    svc.place_at(pid, "decor:tallcab", [2.95, 1.8], 0.0, snap=False, size_m=[3.3, 2.0, 0.6])  # 벽 앞을 거의 다 막은 긴 장
+    h = _hash(svc, pid, "wall", wid)
+    out = svc.assist(pid, f"#{h} 냉장고를 포함한 맞춤장 설계해 줘", aim_at={h: KITCHEN_SIDE})
+    q = next((q for q in out.get("questions", []) if q["key"].startswith("model:")), None)
+    sku = q["choices"][0]["sku"] if q else "G646GBB341"
+    plan = svc.cab_plan(pid, wid, out["cab"]["toward_xz"], {"apps": [sku], "fill": "tall", "at": "left"})
+    assert not plan["rows"]["base"] and not plan["rows"]["wall"]
+    assert "냉장고 칸을 둘 자리가 없어요" in plan["message"], plan["message"]
+
+
+def test_an_outer_wall_clicked_from_outside_plans_on_the_inside(svc, house):
+    # 위에서 보다 바깥벽 바깥 면을 누르면 예전엔 방 밖에 짜서 '방 밖'인 채로 저장했다
+    from recommender.pose import inside_room
+    pid, _ = house
+    room = svc.get_room(pid)
+    w = max(room.walls, key=lambda x: abs(x.end[0] - x.start[0]))  # 긴 바깥벽 하나
+    (x0, z0), (x1, z1) = w.start, w.end
+    mid = [(x0 + x1) / 2, (z0 + z1) / 2]
+    for sg in (1, -1):
+        tw = [mid[0] + sg * 0.0, mid[1] + sg * 0.4]
+        plan = svc.cab_plan(pid, w.wall_id, tw, {"apps": [], "fill": "tall", "at": "left"})
+        assert inside_room(room, tuple(plan["inward_xz"])), (sg, plan["inward_xz"])
+        assert _hard(svc, pid, w.wall_id, plan) == [], sg
+
+
+def test_a_bay_that_cannot_go_anywhere_on_the_wall_is_not_planned(svc, house):
+    # 천장이 냉장고 칸보다 낮으면 어디로 옮겨도 안 된다: '짰어요'라고 하지 않고 까닭을 말한다
+    pid, wid = house
+    p = svc.get_project(pid)
+    p["scene_state"]["kitchen"] = {"ceiling_mm": 1700}
+    svc._save_project(p)
+    plan = svc.cab_plan(pid, wid, KITCHEN_SIDE, {"apps": ["G646GBB341"], "fill": "tall", "at": "left"})
+    assert not plan["rows"]["base"], plan["summary"]
+    assert "천장" in plan["message"], plan["message"]
