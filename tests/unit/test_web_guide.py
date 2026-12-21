@@ -145,7 +145,7 @@ def test_three_areas_layout_and_feedback():
     assert 'class="dims"' not in REMODEL and "공간에 배치하기" in REMODEL and 'class="model"' in REMODEL and 'class="card-foot"' in REMODEL
     assert 'id="pLo"' in REMODEL and 'id="pHi"' in REMODEL and "setupBudget(pre)" in REMODEL
     # 가운데: 놓으면 그 자리로 시점 이동, 조작 메뉴는 고른 제품 위에 (상세 포함), 안 되면 이유와 고칠 방법
-    assert "viewer.lookAt(r.placement.center_xz)" in REMODEL and 'actBtn("actInfo"' in REMODEL
+    assert "viewer.lookAt(r.placement.center_xz, LOOK_NEAR_M)" in REMODEL and 'actBtn("actInfo"' in REMODEL
     assert "const FIX = {" in REMODEL and ".act-bar.near" in css
     # 오른쪽: 설치 체크(누르면 그 제품으로) · 합계와 신청 (지예: 이것만). 도면은 3D 구석 작은 지도로
     assert '.studio .side #mapSlot, .studio .side #suggSlot, .studio .side #plBox { display: none; }' in css

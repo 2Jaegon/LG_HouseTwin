@@ -48,7 +48,7 @@ import { ensureF2, f2Of } from "./furniture2.js";
 import { createF2Controller, f2Parts } from "./rigs/furniture2.js";
 import { sunLevels } from "./sunlight.js";
 import { coveredSkip, quietSkip } from "./framegate.js";
-import { createEdgePan, perspectiveWorldPerPixel } from "./edgepan.js";
+import { createEdgePan, nearOffset, perspectiveWorldPerPixel } from "./edgepan.js";
 import { createVisibleFloorOrigin } from "./previeworigin.js";
 import { longPress } from "./boxselect.js";
 import { endGrow, slab, slabOfPlacement } from "./wallcorner.js";
@@ -1508,7 +1508,8 @@ export function makeViewer(el, handlers = {}) {
     const hit = ray.intersectObjects([...products.children.filter((c) => c.userData.sku in DOOR_BACK_M), carveG], true).find((h) => h.object.isMesh);
     return hit ? [hit.point.x, hit.point.z] : null;
   };
-  const pointFor = (e) => { const sf = handlers.onSurface?.(); return sf === "wall" ? wallPoint(e) : sf === "slot" ? cabPoint(e) || floorPoint(e) : sf ? surfacePoint(e, sf === true ? "router" : sf) : floorPoint(e); };
+  // 숫자면 그 높이(m) 평면에서 가리킨 자리 (든 조명: 천장·벽등 높이)
+  const pointFor = (e) => { const sf = handlers.onSurface?.(); return typeof sf === "number" ? planePoint(e, sf) || floorPoint(e) : sf === "wall" ? wallPoint(e) : sf === "slot" ? cabPoint(e) || floorPoint(e) : sf ? surfacePoint(e, sf === true ? "router" : sf) : floorPoint(e); };
   // 반투명한 면(창 유리 등, 벽은 이제 안 흐림)은 내려다볼 때는 그 너머를 누른 것으로 치고, 눈높이로 볼 때는 그 벽을 누른 것으로 친다.
   // 벽 고르기(철거·벽 고치기·맞춤가구)와 빈 곳 누르기가 모두 이것으로 본다: 보이는 대로 골라진다
   const wallSeen = () => {
@@ -2867,6 +2868,8 @@ export function makeViewer(el, handlers = {}) {
       return Promise.resolve(pending).then(() => { if (alive && generation === lightSetGeneration) updateLightOcclusion(lights); });
     },
     selectCeilingLight(id){lightingLayer.select(id);},
+    /** 든 조명 미리보기를 가리킨 자리로 옮겨 보인다 (저장 안 함) */
+    moveCeilingLight(id,xz){lightingLayer.moveTo(id,xz);},
     lightInfo(id){return lightingLayer.info(id);},
     /** 이중 커튼 (scene_state.curtains, /api/curtains/models). 이미 있는 커튼은 저장값 쪽으로 천천히 움직인다 */
     setCurtains(curtains, models) { return Promise.resolve(curtainLayer.set(curtains, models)).then(() => { warmNeeded = true; }); },
@@ -3475,10 +3478,10 @@ export function makeViewer(el, handlers = {}) {
       }
       return f ? [f.x, f.z] : null;
     },
-    lookAt([x, z]) {
+    lookAt([x, z], near = Infinity) { // near(m): 그보다 멀리서 보고 있었으면 그 거리까지 다가간다
       if (walk || !Number.isFinite(x) || !Number.isFinite(z)) return;
       const target = new THREE.Vector3(x, 0.8, z);
-      camGlide = { target, pos: target.clone().add(cam.position.clone().sub(ctl.target)) };
+      camGlide = { target, pos: target.clone().add(new THREE.Vector3(...nearOffset(cam.position.clone().sub(ctl.target).toArray(), near))) };
     },
     /** 방 전체 보기의 방향을 평면도와 맞춘다. 아직 방을 안 잡았으면 처음 잡을 때 쓰고, 이미 잡았는데 각도가 바뀌면 다시 잡는다 */
     setTurn(deg) { if (deg === viewTurn) return; viewTurn = deg; if (framed && !keepCam && !walk) frame(); },

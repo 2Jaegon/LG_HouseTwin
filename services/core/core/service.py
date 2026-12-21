@@ -26,7 +26,7 @@ from recommender.fit import FitConfig, Verdict, check_fit
 from recommender.install import install_checklist
 from recommender.feasibility import assess
 from recommender.gaps import fill_width, measure as measure_gaps
-from recommender.pose import SURFACE_MAX_M as PRODUCT_SURFACE_MAX_M, FLOOR_FIRST, HOOD_GAP_M, ISLAND_HOOD, MOUNT_SKUS, _clear, product_size, support_size, WALL_CABS, WALL_HOOD, floats, is_hood, WALL_LIKE, can_sit, needs_counter, settle_on, surface_under, Pose, check_pose, find_spot, snap_door, snap_to_wall, against_wall
+from recommender.pose import SURFACE_MAX_M as PRODUCT_SURFACE_MAX_M, FLOOR_FIRST, OPEN_FLOOR, HOOD_GAP_M, ISLAND_HOOD, MOUNT_SKUS, _clear, product_size, support_size, WALL_CABS, WALL_HOOD, floats, is_hood, WALL_LIKE, can_sit, needs_counter, settle_on, surface_under, Pose, check_pose, find_spot, snap_door, snap_to_wall, against_wall
 from sim.regions import REGIONS
 from recommender.mount import REACH_M as MOUNT_REACH_M, WALL, hang, mount_kind
 from recommender.geometry import point_segment_distance
@@ -2276,8 +2276,9 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             others = [x for x in others if x.get("sku") not in self.CABINETS]
         elif prod.sku in self.CABINETS:
             others = [x for x in others if not self._inset(x.get("sku"))]
+        # 올려 둔 가구(support_id)는 어느 쪽 틈에서도 뺀다: 저장 높이를 mm로 반올림하면 윗면보다 조금 낮아져 옆·뒤 0 mm로 잡힌다
         return measure_gaps(
-            room, prod, pose, self.fit_cfg, others=others, hidden=self._blocked_off(p), base=base,
+            room, prod, pose, self.fit_cfg, others=others, hidden=[*self._blocked_off(p), *([support_id] if support_id else [])], base=base,
             front_requirement=self._front_requirement(prod) if include_front else None,
             excluded_ids=tuple(x for x in (support_id, cabinet_id) if x),
             hidden_openings=p["scene_state"].get("hidden_openings") or (),
@@ -2865,8 +2866,8 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         x = {"placement_id": self.db.next_id("pl"), "sku": sku, "zone_id": None,
              "center_xz": list(pose.center_xz), "yaw_rad": pose.yaw_rad, "size_m": list(r.size_m),
              "wall_id": pose.wall_id, "color": opt.color if opt else None, "hex": opt.hex_approx if opt else None,
-             "verdict": r.verdict.value, "reasons": r.reasons, "base_m": round(r.base_m, 3), "on": r.on,
-             "tabletop": can_sit(prod)}
+             "verdict": r.verdict.value, "reasons": r.reasons, "base_m": r.base_m if r.on else round(r.base_m, 3), "on": r.on,
+             "tabletop": can_sit(prod)}  # 올려 둔 것은 _seat처럼 윗면 높이 그대로 (반올림하면 받침 가구가 옆 가구로 잡힌다)
         if floats(prod):
             x["float" if prod.category == ISLAND_HOOD else "hung"] = True
         if is_decor(sku):
@@ -2997,7 +2998,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         r = (self._spot(room, p, prod, where=where) if floor_first else None) or self._on_top(room, p, prod, where=where)
         if r is None and needs_counter(prod):  # 조리대가 없으면 하부장 자리를 찾아 그 위에 (place_at이 하부장을 같이 놓는다)
             r = self._spot(room, p, decor_product("decor:basecab", self.SINK_CABINET_M), where=where)
-        r = r or self._spot(room, p, prod, where=where) or (self._middle(room, p, prod, where=where) if is_decor(sku) else None)
+        r = r or self._spot(room, p, prod, where=where) or (self._middle(room, p, prod, where=where) if is_decor(sku) or prod.category in OPEN_FLOOR else None)
         if (r is None or self._slot(room, p, prod, r.pose) is None) and (bay := self._bay(room, p, prod, where=where)):
             r = bay  # 장 줄 옆에 빈자리가 없으면 장 한 칸을 내어 그 안에
         return r

@@ -77,16 +77,16 @@ class Host{
   querySelector(selector){return this.querySelectorAll(selector)[0] || null;}
 }
 test('refreshContext preserves typed fields and scroll and ignores older mount responses',async()=>{
-  const {mountLighting}=await ui(),host=new Host(),pending=[];let nextContext=false;
-  const ctx={pid:'p',api:async path=>{if(path.endsWith('/models'))return catalog;if(nextContext)return new Promise(resolve=>pending.push(resolve));return {base:{mm:2600,confirmed:false,src:'scan'},mounts:{walls:[],supports:[]}};},getScene:()=>({ceiling_lights:[]}),arm(){},restore(){},toast(){},disarm(){}};
-  const handle=mountLighting(host,ctx);await handle.ready;
-  host.querySelector('[data-light-model="table1"]').handlers.click();
-  const field=host.querySelector('[data-light-field="row_deg"]');field.value='15';field.handlers.change();host.scrollTop=730;
+  const {mountLighting}=await ui(),x=controller(),pending=[];let nextContext=false;
+  const api=x.ctx.api;x.ctx.api=(path,opts)=>path.endsWith('/ceiling')&&!opts?.method&&nextContext?new Promise(resolve=>pending.push(resolve)):api(path,opts);
+  const handle=mountLighting(x.host,x.ctx);await handle.ready;
+  x.host.querySelector('[data-light-model="table1"]').handlers.click();await x.arm([2,2],{});
+  const field=x.host.querySelector('[data-light-field="row_deg"]');field.value='15';field.handlers.change();await new Promise(r=>setTimeout(r,0));x.host.scrollTop=730;
   nextContext=true;assert.equal(typeof handle.refreshContext,'function');const old=handle.refreshContext(),fresh=handle.refreshContext();
   pending[1]({base:{mm:2600,confirmed:true,src:'measured'},mounts:{walls:[],supports:[{id:'new-table',kind:'surface',label:'새 식탁'}]}});await fresh;
-  assert.match(host.innerHTML,/new-table/);assert.equal(host.querySelector('[data-light-field="row_deg"]').value,'15');assert.equal(host.scrollTop,730);
+  assert.match(x.host.innerHTML,/new-table/);assert.equal(x.host.querySelector('[data-light-field="row_deg"]').value,'15');assert.equal(x.host.scrollTop,730);
   pending[0]({mounts:{walls:[],supports:[{id:'old-table',kind:'surface',label:'옛 식탁'}]}});await old;
-  assert.doesNotMatch(host.innerHTML,/old-table/);handle.dispose();
+  assert.doesNotMatch(x.host.innerHTML,/old-table/);handle.dispose();
 });
 
 function controller(){
@@ -99,41 +99,43 @@ function controller(){
     if(opts?.method==='DELETE')return {applied:true,scene_state:{ceiling_lights:[]}};
     const old=committed.ceiling_lights[0],light={...old,...body,model:body.model||old?.model,light_id:body.dry_run?'preview':'saved',center_xz:body.center_xz||old?.center_xz};
     return {applied:body.dry_run===false,check:{can_place:true,state:'check',issues:[{level:'check',label:'전원 확인 필요'}]},light,scene_state:{ceiling_lights:[light]}};
-  },getScene:()=>scene,onScene:r=>{scene=structuredClone(r.scene_state);if(r.applied)committed=structuredClone(scene);},arm:fn=>{arm=fn;},restore:()=>{restores++;scene=structuredClone(committed);},toast(){},disarm(){},onSelect(){}};
+  },getScene:()=>scene,onScene:r=>{scene=structuredClone(r.scene_state);if(r.applied)committed=structuredClone(scene);},arm:fn=>{arm=fn;},disarm(){arm=null;},restore:()=>{restores++;scene=structuredClone(committed);},toast(){},onSelect(){}};
   return {host,ctx,requests,get arm(){return arm;},get restores(){return restores;},get scene(){return scene;}};
 }
-test('controller previews before apply, invalidates edited input, restores cancellation and deletes saved lights',async()=>{
+test('놓은 조명은 값을 바꾸면 바로 미리보고, 적용·되돌리기·삭제가 된다',async()=>{
   const {mountLighting}=await ui(),x=controller(),handle=mountLighting(x.host,x.ctx);await handle.ready;
-  x.host.querySelector('[data-light-model="floor1"]').handlers.click();x.arm([2,2]);await new Promise(r=>setTimeout(r,0));
-  assert.equal(x.requests.at(-1).body.dry_run,true);assert.equal(x.scene.ceiling_lights[0].light_id,'preview');
-  await x.host.querySelector('[data-light-apply]').handlers.click();assert.equal(x.scene.ceiling_lights[0].light_id,'saved');
-  const row=x.host.querySelector('[data-light-field="row_deg"]');row.value='20';row.handlers.change();assert.match(x.host.innerHTML,/data-light-apply disabled/);
-  await x.host.querySelector('[data-light-preview]').handlers.click();assert.equal(x.requests.at(-1).method,'PATCH');assert.equal(x.requests.at(-1).body.model,undefined);
+  x.host.querySelector('[data-light-model="floor1"]').handlers.click();await x.arm([2,2],{});
+  assert.equal(x.requests.at(-1).body.dry_run,false);assert.equal(x.scene.ceiling_lights[0].light_id,'saved');
+  const row=x.host.querySelector('[data-light-field="row_deg"]');row.value='20';row.handlers.change();await new Promise(r=>setTimeout(r,0));
+  assert.equal(x.requests.at(-1).method,'PATCH');assert.equal(x.requests.at(-1).body.dry_run,true);assert.equal(x.requests.at(-1).body.model,undefined);
+  assert.equal(x.scene.ceiling_lights[0].light_id,'preview');
+  await x.host.querySelector('[data-light-apply]').handlers.click();assert.equal(x.scene.ceiling_lights[0].light_id,'saved');assert.equal(x.host.querySelector('[data-light-apply]'),null);
+  const row2=x.host.querySelector('[data-light-field="row_deg"]');row2.value='40';row2.handlers.change();await new Promise(r=>setTimeout(r,0));
   x.host.querySelector('[data-light-cancel]').handlers.click();assert.equal(x.scene.ceiling_lights[0].light_id,'saved');
   await x.host.querySelector('[data-light-delete]').handlers.click();assert.deepEqual(x.scene.ceiling_lights,[]);
-  handle.dispose();assert.ok(x.restores>=3);
+  handle.dispose();assert.ok(x.restores>=2);
 });
-test('after applying a light the panel offers one more of the same model instead of only moving it',async()=>{
+test('놓은 뒤 판에서 같은 조명을 하나 더 들 수 있다',async()=>{
   const {mountLighting}=await ui(),x=controller(),handle=mountLighting(x.host,x.ctx);await handle.ready;
-  x.host.querySelector('[data-light-model="floor1"]').handlers.click();x.arm([2,2]);await new Promise(r=>setTimeout(r,0));
-  await x.host.querySelector('[data-light-apply]').handlers.click();
-  assert.match(x.host.innerHTML,/<button data-light-arm>이 조명 옮기기</);
+  x.host.querySelector('[data-light-model="floor1"]').handlers.click();await x.arm([2,2],{});
+  assert.ok(x.host.querySelector('[data-light-arm]'),'옮기기');
   const more=x.host.querySelector('[data-light-another]');assert.ok(more,'같은 조명 하나 더 놓기 버튼');
-  more.handlers.click();x.arm([3,1]);await new Promise(r=>setTimeout(r,0));
+  more.handlers.click();await x.arm([3,1],{});
   const last=x.requests.at(-1);
   assert.equal(last.method,'POST');assert.equal(last.path,'/api/projects/p/ceiling-lights');
-  assert.equal(last.body.model,'floor1');assert.deepEqual(last.body.center_xz,[3,1]);assert.equal(last.body.dry_run,true);
+  assert.equal(last.body.model,'floor1');assert.deepEqual(last.body.center_xz,[3,1]);assert.equal(last.body.dry_run,false);
   handle.dispose();
 });
 test('saving ceiling information preserves the already loaded real mounting surfaces',async()=>{
   const {mountLighting}=await ui(),x=controller(),handle=mountLighting(x.host,x.ctx);await handle.ready;
-  x.host.querySelector('[data-light-model="table1"]').handlers.click();assert.match(x.host.innerHTML,/실제 식탁/);
+  x.host.querySelector('[data-light-model="table1"]').handlers.click();await x.arm([2,2],{});assert.match(x.host.innerHTML,/실제 식탁/);
   x.host.querySelector('[data-light-ceiling]').value='2700';x.host.querySelector('[data-light-ceiling-source]').value='measured';x.host.querySelector('[data-light-ceiling-confirmed]').checked=true;
   await x.host.querySelector('[data-light-ceiling-save]').handlers.click();assert.match(x.host.innerHTML,/실제 식탁/);handle.dispose();
 });
 test('an in-flight apply keeps its generation when stale model, field and cancel handlers fire',async()=>{
   const {mountLighting}=await ui(),x=controller(),handle=mountLighting(x.host,x.ctx);await handle.ready;
-  x.host.querySelector('[data-light-model="floor1"]').handlers.click();x.arm([2,2]);await new Promise(r=>setTimeout(r,0));
+  x.host.querySelector('[data-light-model="floor1"]').handlers.click();await x.arm([2,2],{});
+  const row=x.host.querySelector('[data-light-field="row_deg"]');row.value='10';row.handlers.change();await new Promise(r=>setTimeout(r,0));
   const modelClick=x.host.querySelector('[data-light-model="table1"]').handlers.click,input=x.host.querySelector('[data-light-field="row_deg"]'),cancel=x.host.querySelector('[data-light-cancel]').handlers.click;
   const api=x.ctx.api;let finish;x.ctx.api=(path,opts)=>JSON.parse(opts?.body||'{}').dry_run===false?new Promise(r=>{finish=()=>api(path,opts).then(r);}):api(path,opts);
   const applying=x.host.querySelector('[data-light-apply]').handlers.click();
@@ -193,4 +195,61 @@ test('소품 탭은 조명 종류를 접기 대신 분류 버튼으로 고른다
   assert.equal(tiles(curtain),0);assert.deepEqual(pressed(curtain),['curtain']);
   const plain=libraryHtml(catalog);
   assert.doesNotMatch(plain,/data-decor-pick|<details/);assert.equal(tiles(plain),15);
+});
+
+// 조명 놓기 (12-21 지예): 타일을 누르면 조명이 마우스를 따라오고, 누른 자리에 바로 놓인다. 적용 단추를 찾지 않는다
+function holder({canPlace=()=>true}={}){
+  const x=controller(),toasts=[],ghosts=[];
+  const api=x.ctx.api;
+  x.ctx.api=async(path,o)=>{const r=await api(path,o);if(r?.check&&!canPlace(JSON.parse(o.body))){return {applied:false,check:{can_place:false,state:'blocked',issues:[{level:'check',label:'전원 확인 필요'},{level:'no',label:'문이 열리는 자리예요'}]},light:r.light,scene_state:structuredClone(x.scene)};}return r;};
+  x.ctx.arm=(fn,o)=>{x.armFn=fn;x.opts=o;};x.ctx.disarm=()=>{x.armFn=null;};
+  x.ctx.toast=(m,bad)=>toasts.push([m,!!bad]);x.ctx.ghost=l=>ghosts.push(l);x.ctx.ghostMove=()=>{};x.ctx.hint=()=>{};
+  x.toasts=toasts;x.ghosts=ghosts;return x;
+}
+const tick=(ms=0)=>new Promise(r=>setTimeout(r,ms));
+test('조명 타일을 누르면 마우스를 따라오고 누른 자리에 바로 놓인다',async()=>{
+  const {mountLighting}=await ui(),x=holder(),handle=mountLighting(x.host,x.ctx);await handle.ready;
+  x.host.querySelector('[data-light-model="dome1"]').handlers.click();
+  assert.equal(typeof x.opts?.hover,'function','따라오기');assert.equal(x.opts.plane_m,2.6,'천장 높이에서 가리킴');assert.match(x.opts.hint,/천장/);
+  x.opts.hover([1,1],{});await tick(200);
+  assert.equal(x.requests.at(-1).body.dry_run,true);assert.ok(x.ghosts.at(-1),'유령 조명');
+  await x.armFn([2,2],{});
+  const last=x.requests.at(-1);assert.equal(last.method,'POST');assert.equal(last.body.dry_run,false);assert.deepEqual(last.body.center_xz,[2,2]);
+  assert.equal(x.scene.ceiling_lights[0].light_id,'saved');assert.equal(x.armFn,null,'놓으면 손에서 내려놓음');
+  assert.match(x.toasts.at(-1)[0],/놓았/);
+  handle.dispose();
+});
+test('못 놓는 자리를 누르면 까닭을 알리고 계속 들고 있다',async()=>{
+  const {mountLighting}=await ui(),x=holder({canPlace:b=>b.center_xz[0]>2}),handle=mountLighting(x.host,x.ctx);await handle.ready;
+  x.host.querySelector('[data-light-model="floor1"]').handlers.click();
+  await x.armFn([1,1],{});
+  assert.deepEqual(x.toasts.at(-1),['문이 열리는 자리예요',true]);assert.ok(x.armFn,'계속 듦');assert.deepEqual(x.scene.ceiling_lights,[]);
+  await x.armFn([3,1],{});assert.equal(x.scene.ceiling_lights[0].light_id,'saved');
+  handle.dispose();
+});
+test('벽등은 가까운 벽에 붙고, 테이블 램프는 아래 있는 가구 윗면에 놓인다',async()=>{
+  const {mountLighting}=await ui(),x=holder(),handle=mountLighting(x.host,x.ctx);
+  const api=x.ctx.api;x.ctx.api=async(p,o)=>p.endsWith('/ceiling')&&!o?.method?{base:{mm:2600},mounts:{walls:[{id:'w1',a:[0,0],b:[4,0],inward:[0,1],thickness_m:.2}],supports:[{id:'obj:t1',kind:'surface',c:[2,2],yaw:0,w:1.2,d:.8,label:'식탁'}]}}:api(p,o);
+  await handle.ready;await handle.refreshContext();
+  x.host.querySelector('[data-light-model="sconce1"]').handlers.click();await x.armFn([1.5,.4],{});
+  let b=x.requests.at(-1).body;assert.equal(b.wall_id,'w1');assert.equal(b.height_mm,1600,'벽등 처음 높이');assert.ok(Math.abs(b.center_xz[1]-.1)<1e-9);assert.ok(Math.abs(b.center_xz[0]-1.5)<1e-9);
+  x.host.querySelector('[data-light-model="table1"]').handlers.click();await x.armFn([2.3,2.1],{});
+  b=x.requests.at(-1).body;assert.equal(b.support_id,'obj:t1');
+  handle.dispose();
+});
+test('3D에서 끌어 옮긴 조명은 놓은 자리에 바로 저장된다',async()=>{
+  const {mountLighting}=await ui(),x=holder(),handle=mountLighting(x.host,x.ctx);await handle.ready;
+  x.host.querySelector('[data-light-model="floor1"]').handlers.click();await x.armFn([2,2],{});
+  assert.equal(handle.moveTo('saved',[3,3]),true);await tick();
+  const last=x.requests.at(-1);assert.equal(last.method,'PATCH');assert.equal(last.body.dry_run,false);assert.deepEqual(last.body.center_xz,[3,3]);
+  handle.dispose();
+});
+test('Esc로 내려놓으면 유령이 사라지고 손을 놓는다',async()=>{
+  const {mountLighting}=await ui(),x=holder(),handle=mountLighting(x.host,x.ctx);await handle.ready;
+  x.host.querySelector('[data-light-model="floor1"]').handlers.click();handle.cancelHold();
+  assert.equal(x.armFn,null);assert.equal(x.ghosts.at(-1),null);handle.dispose();
+});
+test('사이드바 조명 목록에는 긴 설명 글 대신 툴팁',async()=>{
+  const {libraryHtml}=await ui();const html=libraryHtml(catalog);
+  assert.doesNotMatch(html,/<p class="hint-sm">/);assert.match(html,/title="[^"]*설치 확인 전/);
 });

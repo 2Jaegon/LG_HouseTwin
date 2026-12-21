@@ -76,3 +76,9 @@ export function groundPanDelta(delta, { right, up, worldPerPixel } = {}) {
     ![...right, ...up, worldPerPixel].every(Number.isFinite) || worldPerPixel <= 0) return [0, 0];
   return [clean((right[0] * delta.x - up[0] * delta.y) * worldPerPixel), clean((right[1] * delta.x - up[1] * delta.y) * worldPerPixel)];
 }
+
+/** 시점 옮기기: 보던 방향은 두고 대상과의 거리를 max(m) 안으로. off = 카메라 - 대상 [x, y, z] */
+export function nearOffset(off, max = Infinity) {
+  const d = Math.hypot(...off);
+  return d > max ? off.map((v) => (v * max) / d) : off;
+}

@@ -13,6 +13,7 @@ from .collide import env, span
 from .pose import EPS, WALL_LIKE, Pose, _clear, _nearest_wall, _side_clear, _wall_height, product_size, rect, wall_obstacles, overlaps
 
 BAND_TRIM_M = 0.002   # 띠를 이만큼 줄여서 모서리만 스치는 것(등 뒤 벽 등)은 옆 틈으로 세지 않는다
+TOP_SLACK_M = 0.005   # 올려 둔 제품: 윗면이 밑면보다 이만큼 안으로만 높은 가구는 같은 높이로 이어진 윗면이다 (높이 mm 반올림·스캔 오차)
 OK_TOL_MM = EPS * 1000  # 부동소수 오차만 허용; 표시 반올림을 제조사 설치 여유로 더하지 않는다
 
 
@@ -75,6 +76,7 @@ def _clip(poly: Sequence[g.Pt], axis: int, lo: float, hi: float) -> list[g.Pt]:
 def _obstacles(room: Room, others: Iterable[dict], hidden: Iterable[str], base: float, top: float, hidden_openings):
     """(종류, id, 바닥 사각형, 옆 가전이 요구하는 옆 여유 mm). 높이가 겹치지 않는 것은 뺀다."""
     hidden = set(hidden)
+    floor = base + (TOP_SLACK_M if base > EPS else EPS)  # 이 높이보다 윗면이 높아야 옆 가구다
     openings = [o for o in room.openings if o.opening_id not in hidden_openings]
     out = [("wall", w.wall_id, poly, 0.0) for w in room.walls if w.wall_id not in hidden
            for poly, lo in wall_obstacles(w, openings) if lo < top - EPS]
@@ -82,14 +84,14 @@ def _obstacles(room: Room, others: Iterable[dict], hidden: Iterable[str], base: 
         if o.object_id in hidden:
             continue
         lo, hi = o.position[1] - o.bbox_m.h / 2, o.position[1] + o.bbox_m.h / 2
-        if hi > base + EPS and lo < top - EPS:
+        if hi > floor and lo < top - EPS:
             out.append(("object", o.object_id, rect((o.position[0], o.position[2]), o.yaw_rad, o.bbox_m.w, o.bbox_m.d), 0.0))
     for o in others:
         if (o.get("placement_id") or o.get("sku")) in hidden:
             continue
         sw, sh, sd = o["size_m"]
         lo, hi = span(o)  # 상판에 묻힌 인덕션은 몸통이 상판 아래로 들어간다
-        if hi > base + EPS and lo < top - EPS:
+        if hi > floor and lo < top - EPS:
             out.append(("placement", o.get("placement_id") or o.get("sku"),
                         rect(tuple(o["center_xz"]), o.get("yaw_rad", 0.0) - math.pi / 2, sw, sd),
                         {**o["clearance_mm"], "yaw_rad": o.get("yaw_rad", 0.0)} if o.get("clearance_mm") else float(o.get("side_mm") or 0.0)))

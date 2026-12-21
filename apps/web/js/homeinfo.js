@@ -101,7 +101,7 @@ export function homeEditSvg(s, sw) {
  *  token = 막 만든 집이라 브라우저가 아직 모르는 집 링크 토큰. done은 창이 닫히면 "done"·"skip"으로 풀린다
  *  dock = 편집기 옆 칸에 붙이는 판 (평면도 없이 칸만). 바닥은 본 화면 3D·평면도가 맡는다: 누르기 tap, 끌기 drag·drop, 그림은 onDraw로
  *  넘긴다 ({edit: viewer.setHomeEdit·homeEditSvg, marks: viewer.setHomeMarks}) */
-export function openHomePanel({ pid, room, placements, onChange, first = false, fill = first, onFill = null, token = null, dock = false, onDraw = null, viewDeg = 0, initial = null }) {
+export function openHomePanel({ pid, room, placements, onChange, first = false, fill = first, onFill = null, token = null, dock = false, onDraw = null, viewDeg = 0, initial = null, tab: startTab = null }) {
   const el = document.createElement("section");
   el.className = first ? "hp hp-first" : dock ? "hp hp-dock" : "hp";
   el.setAttribute("role", dock ? "region" : "dialog");
@@ -109,6 +109,7 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
   // 빈 판을 먼저 붙이면 서버를 기다리는 동안 흰 화면만 보인다 (지예 12-17): 편집기가 가진 집 정보로 바로 그리고, 없으면 다 읽은 뒤에 붙인다
   let pinSaving = null, home = initial?.home ? structuredClone(initial.home) : null, zones = initial?.zones ? structuredClone(initial.zones) : [], tool = "select", newStatus = "existing", sel = null, placing = null, drag = null;
   let draft = [], newPurpose = "kitchen", filled = false, tidied = false, tab = "zone"; // tab: 영역·배수·급수·콘센트·기존 가전 중 지금 보는 것
+  if (startTab in PIN_KIND) { tab = startTab; tool = startTab; } // 설비 경고의 '콘센트 찍기': 그 탭을 열고 바로 찍을 수 있게
   const WHERE = dock ? "바닥" : "도면"; // 안내 글: 본 화면에 붙인 판은 3D든 평면도든 바닥을 누른다
   let hist = [], zv = null, press = null; // 이 창에서 한 일(되돌리기용), 확대한 평면 viewBox (다시 그려도 유지)
   let vsel = null; // 고른 영역에서 누른 꼭짓점 번호 (점 지우기)
