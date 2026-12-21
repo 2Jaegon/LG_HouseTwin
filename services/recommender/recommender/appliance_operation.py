@@ -80,6 +80,9 @@ def _lane(floors, solids, x0, x1, radius, front):
                 stopper = min((solid for a, _, solid in before if abs(a-initial) <= EPS),
                               key=lambda solid: solid["id"])
             break
+    if start >= end - EPS and any(a < front - EPS and b >= end - EPS and solid["kind"] == "wall"
+                                 for a, b, solid in before):
+        within_floor = False
     return lo, hi, min(start, end), end, stopper, within_floor
 
 
@@ -180,8 +183,8 @@ def operation_checks(app, row, obstacles, floors, passage_mm, *, against=None, b
         work = [_lane(local_floor, polys, x, x, work_width/2, front) for x in points]
         pass_radius = passage_mm / 2000
         cross = [_lane(local_floor, polys, a, b, pass_radius, front) for a, b in zip(points, points[1:])] if pass_radius > 0 else []
-        # Trim only the aisle ends outside the floor. Missing floor between
-        # usable lanes and solid obstacles still block the crossing.
+        # A floor outline can run under a side wall. Trim the outside lanes at
+        # either end, while retaining any break between usable lanes.
         usable = [i for i, lane in enumerate(cross) if lane[5]]
         if usable:
             cross = cross[usable[0]:usable[-1] + 1]

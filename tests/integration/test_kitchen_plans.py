@@ -19,7 +19,7 @@ _mod = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_mod)
 SPACES = _mod.SPACES
 
-FRIDGE, KIMCHI, DW, DW2, COOK = "G646MEE021", "Z386MEE221", "DUB61TBE", "DUE1BGLE", "BEI3HRBLE"
+FRIDGE, KIMCHI, DW, DW2, COOK = "G646GBB341", "Z330MEEF11", "DUB61TBE", "DUE1BGLE", "BEI3HRBLE"
 
 
 @pytest.fixture
@@ -132,8 +132,8 @@ def test_existing_run_on_other_wall_gives_keep_and_replace_options(env):
     c, home = env
     pid = home("mid")
     # 마주 보는 벽(w3)의 기존 세트: 그 벽을 안 쓰는 안과 바꾸는 안이 둘 다 나온다
-    apply(c, pid, plans(c, pid, "wall", "w3", [KIMCHI])["candidates"][0])
-    r = plans(c, pid, "kitchen", "w1", [FRIDGE, DW, COOK])
+    apply(c, pid, plans(c, pid, "wall", "w3", [FRIDGE])["candidates"][0])
+    r = plans(c, pid, "kitchen", "w1", [DW, COOK])
     keeps = [x for x in r["candidates"] if not x["replaces"]]
     repl = [x for x in r["candidates"] if x["replaces"]]
     assert keeps and repl, [(x["layout"], [w["wall_id"] for w in x["walls"]], x["replaces"]) for x in r["candidates"]]
@@ -150,16 +150,16 @@ def test_keep_plan_does_not_block_the_tall_cabinet_in_the_corner(env):
     from recommender.collide import body, penetration, EPS_M
     c, home = env
     pid = home("mid")
-    corner = next(x for x in plans(c, pid, "wall", "w2", [KIMCHI])["candidates"]
+    corner = next(x for x in plans(c, pid, "wall", "w2", [FRIDGE])["candidates"]
                   if x["spec"]["walls"][0]["tall_side"] == "l")
     apply(c, pid, corner)
     before, state = by_wall(c, pid)
-    old_app = next(p for p in state["placements"] if p["sku"] == KIMCHI)
+    old_app = next(p for p in state["placements"] if p["sku"] == FRIDGE)
     old_host = next(p for p in state["placements"] if p["placement_id"] == old_app["in_cab"])
     assert old_app["center_xz"][1] < 1, "첫 추천 순서가 바뀌어도 실제 아래 코너에 두어야 한다"
     assert old_host["env_m"]["front"] >= .03, "냉장고장 손잡이 30 mm도 검사한다"
     old_ids = {p["placement_id"] for p in state["placements"]}
-    r = plans(c, pid, "kitchen", "w1", [FRIDGE, DW, COOK])
+    r = plans(c, pid, "kitchen", "w1", [DW, COOK])
     assert r["candidates"] and any(x["replaces"] and x["replaces"][0]["wall_id"] == "w2" for x in r["candidates"])
     keeps = [x for x in r["candidates"] if not x["replaces"]]
     assert keeps, "실제 코너를 피해 끝내는 유효 유지안도 검토한다"
@@ -212,7 +212,7 @@ def test_impossible_single_appliance_gets_an_explicit_adjustment_without_saving(
 
 def test_short_source_segments_form_one_usable_wall_face(env, monkeypatch):
     c, home = env
-    room = _mod.rect(2800, 1800, [])
+    room = _mod.rect(2800, 2400, [])
     room.walls[0] = _mod.PlanWall(x1=0, y1=0, x2=500, y2=0, exterior=True)
     room.walls.insert(1, _mod.PlanWall(x1=500, y1=0, x2=2800, y2=0, exterior=True))
     monkeypatch.setitem(SPACES, "split", room)

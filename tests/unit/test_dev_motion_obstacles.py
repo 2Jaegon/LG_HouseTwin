@@ -45,6 +45,14 @@ def test_open_passage_begins_at_the_side_wall_instead_of_extending_through_it():
     checks = operation_checks(APP, MODEL, [island], floor, 600)
     assert {check["code"] for check in checks} == {"appliance_work_space", "appliance_open_passage"}
 
+def test_open_passage_stops_at_the_side_wall_when_the_floor_extends_under_it():
+    floor = [[(-.5, -3.), (3., -3.), (3., 3.), (-.5, 3.)]]
+    side = box("side", "wall", -.5, -.42, -3., 3.)
+    assert operation_checks(APP, MODEL, [side], floor, 600) == []
+    opposing = box("opposing", "wall", -.42, 3., 1.1, 1.2)
+    checks = operation_checks(APP, MODEL, [side, opposing], floor, 600)
+    assert {check["code"] for check in checks} == {"appliance_work_space", "appliance_open_passage"}
+
 
 def test_unmeasured_door_or_lid_has_pending_setup_and_never_a_made_up_distance():
     for category in ("dishwasher","wine_cellar","microwave","styler","shoe_care","humidifier","water_purifier"):

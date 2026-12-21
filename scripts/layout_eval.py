@@ -24,7 +24,8 @@ os.environ.setdefault("SHARE_GATE", "0")
 for _k in ("DATABASE_URL", "DATABASE_PASSWORD", "DB_BACKEND"):
     os.environ[_k] = ""
 
-F, K, DW, COOK = "G646MEE021", "Z321GC3CS", "DUB61TBE", "BEI3HRBLE"
+# The positive layout cases need exact models with verified door-motion paths.
+F, K, DW, COOK = "G646GBB341", "Z330MEEF11", "DUB61TBE", "BEI3HRBLE"
 APPLIANCE_ROLES = ("tall", "sink", "dishwasher", "cooktop")
 
 

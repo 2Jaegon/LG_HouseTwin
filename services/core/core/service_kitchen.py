@@ -102,7 +102,8 @@ class KitchenMixin:
         prods = [p for p in self.catalog.products if p.category in spec["cats"] and p.on_sale and not p.demo_only
                  and p.product_dims_mm.w and p.product_dims_mm.h and p.product_dims_mm.d]
         rank = {"built_in": 0, "built_in_look": 1, "freestanding": 2}
-        prods.sort(key=lambda p: (0 if self.cab_rules.get(p.sku) else 1, rank[p.install_type],
+        prods.sort(key=lambda p: (not self._has_kitchen_motion_evidence(p.sku),
+                                  0 if self.cab_rules.get(p.sku) else 1, rank[p.install_type],
                                   p.price_krw is None, p.price_krw or 0, p.sku))
         out, seen = [], set()
         for p in prods:

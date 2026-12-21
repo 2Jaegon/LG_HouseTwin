@@ -10,7 +10,7 @@ from api import main
 from core.models import Room, RoomObject
 from core.service import Service
 
-FRIDGE, DW, COOK = "G646MEE021", "DUB61TBE", "BEI3HRBLE"
+FRIDGE, DW, COOK = "G646GBB341", "DUB61TBE", "BEI3HRBLE"
 # 벽 1(z=0)에만 닿는 주방. 식탁이 벽 1 앞 통로를 막고 있다.
 ZONE = [[0.3, 0], [5.7, 0], [5.7, 4.0], [0.3, 4.0]]
 TABLE = RoomObject(object_id="table", category="table", position=(3.0, .37, .78), bbox_m={"w": 2.1, "h": .74, "d": .8})

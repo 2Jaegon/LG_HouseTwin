@@ -615,6 +615,8 @@ class LayoutMixin:
 
     def _asm_island(self, room, q: dict, wall_plan: tuple) -> dict | None:
         """일자 줄 앞에 수납형 아일랜드: 가장 긴 작업대 가운데 맞은편에 통로(island_aisle_min)만큼 띄운다. 판정이 막히면 None."""
+        from .kitchen_island import wall_dishwasher_aisle
+
         wid, plan = wall_plan
         fr = frame(self._wall_info(room, wid, q))
         cts = plan["finishes"]["countertops"]
@@ -625,7 +627,8 @@ class LayoutMixin:
         if w < 2 * _d("storage_min_w"):
             return None
         d = _d("island_d")
-        off = WALL_GAP_MM + BASE_D_MM + _d("counter_overhang") + _d("island_aisle_min") + d / 2
+        aisle = max(_d("island_aisle_min"), wall_dishwasher_aisle(self, plan))
+        off = WALL_GAP_MM + BASE_D_MM + _d("counter_overhang") + aisle + d / 2
         cfg = self._cab_cfg({"kind": "island_storage", "outer_mm": {"w": w, "h": 900, "d": d}})
         x = {"placement_id": "asm_island", "sku": "decor:cab_island_storage", "zone_id": None, "color": None, "hex": None,
              "verdict": "unknown", "reasons": [], "on": None, "tabletop": False, "kind": "decor",
@@ -636,7 +639,7 @@ class LayoutMixin:
         if x.get("verdict") == "no_fit":
             q["scene_state"]["placements"].remove(x)
             return None
-        return {"placement_id": "asm_island", "w": w, "d": d, "aisle_mm": _d("island_aisle_min")}
+        return {"placement_id": "asm_island", "w": w, "d": d, "aisle_mm": aisle}
 
     def _metrics(self, room, q: dict, res: dict) -> dict:
         pts, prep, store, fills, front = {}, 0.0, 0.0, [], True

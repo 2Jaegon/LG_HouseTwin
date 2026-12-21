@@ -343,7 +343,8 @@ class PlanMixin:
             footprint = foot(app)
             bottom, top = span(app, outer=True)
             if any(y1 > bottom + EPS and y0 < top - EPS and overlaps(footprint, poly) for poly, y0, y1 in walls):
-                issues.append({"code": "hits_wall", "level": "no", "ref": app["placement_id"],
+                issues.append({"code": "hits_wall", "level": "no", "status": "blocked", "sku": app["sku"],
+                               "placement_id": app["placement_id"], "ref": app["placement_id"],
                                "label": f"{self._label(app)} · 3D 외곽이 벽과 겹쳐요"})
                 continue
             prod = self.catalog.get(app["sku"])

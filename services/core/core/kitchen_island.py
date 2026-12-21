@@ -21,6 +21,14 @@ def _link_island_appliance(service, project, spec, cabinet_id, sku):
     service._run_link(project, cabinet_id, {"id": existing["placement_id"]} if existing else {"sku": sku})
 
 
+def wall_dishwasher_aisle(service, plan):
+    sku = next((m["sku"] for m in plan.get("modules", ()) if m["role"] == "dishwasher" and m.get("sku")), None)
+    if sku is None:
+        return 0
+    front = door_front_requirement(service.catalog.get(sku), service.cab_rules.get(sku))
+    return front["mm"] + service.fit_cfg.passage_mm if front["confirmed"] else 0
+
+
 def build(service, room, project, spec, apps, wall_plan):
     if spec.get("island_shape") or spec.get("island_size_mm"):
         return _build_shaped(service,room,project,spec,apps,wall_plan)
@@ -34,7 +42,8 @@ def build(service, room, project, spec, apps, wall_plan):
     program=island_program(function,items,spec.get("island_seating") or 0)
     width=program["w"]
     configs=[]
-    front_min,front_preferred=1000,1020
+    front_min=max(1000,wall_dishwasher_aisle(service,plan))
+    front_preferred=max(1020,front_min)
     for m in program["modules"]:
         sku=m.get("sku")
         cfg=service._run_cfg({"preset":m["preset"],**({"app":{"sku":sku}} if sku else {})},None,sku)
@@ -180,7 +189,9 @@ def _build_shaped(service,room,project,spec,apps,wall_plan):
     program=island_program(function,items,spec.get("island_seating") or 0,shape=shape,
                            target_size_mm=spec.get("island_size_mm"),variant=spec.get("island_variant"),
                            role_order=spec.get("island_order"))
-    width=program["w"];seating=program["seating"];templates=[];front_min=1067;front_preferred=1067
+    width=program["w"];seating=program["seating"];templates=[]
+    front_min=max(1067,wall_dishwasher_aisle(service,plan))
+    front_preferred=front_min
 
     def config(module,deep=False):
         sku=module.get("sku")

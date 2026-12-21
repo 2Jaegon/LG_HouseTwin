@@ -37,6 +37,13 @@ def new(c):
     return r.json()["project_id"]
 
 
+def roomy_kitchen(svc):
+    from tests.integration.test_spaces_builtin import rect
+
+    return svc.create_project_from_plan(b"\x89PNG\r\n\x1a\n", "roomy.png",
+                                        reader=lambda *_: rect(7000, 5500, []))["project_id"]
+
+
 def onboard(c, pid, **kw):
     body = {"people": "2인", "planned": [{"category": "dishwasher"}], "owned": [{"category": "refrigerator"}],
             "spaces": {"kitchen": {"on": True}, "living": {"on": True}}, **kw}
@@ -213,10 +220,10 @@ def test_photo_picked_in_the_panel_sets_the_shared_style(c):
     assert c.put(f"/api/projects/{pid}/design/style", json={"reference_id": "nope"}).status_code == 422
 
 
-def test_owned_outside_kitchen_slots_is_known_and_notes_are_not_left_out(c):
+def test_owned_outside_kitchen_slots_is_known_and_notes_are_not_left_out(c, svc):
     """가진 정수기도 '쓰시던 걸 그대로'로 확인하고, 4인 가구는 기본 가전에 식기세척기가 들어간다.
     '넣지 못한 것'에는 실제로 빠진 것만 (가정·안내는 notes) — 브라우저 점검에서 찾은 것"""
-    pid = new(c)
+    pid = roomy_kitchen(svc)
     onboard(c, pid, people="4인 이상", planned=[], owned=[{"category": "water_purifier"}])
     d = ask(c, pid, GOAL)["design"]
     assert "정수기는 쓰시던 걸 그대로" in d["known"]["text"]
@@ -254,14 +261,14 @@ def test_saved_plans_are_rebuilt_when_the_design_code_changes(c, monkeypatch):
     assert calls == [1]
 
 
-FRIDGE = "M616GBB0M1"
+FRIDGE = "G646GBB341"
 
 
-def test_a_fridge_you_placed_goes_into_the_plan_instead_of_a_second_one(c):
+def test_a_fridge_you_placed_goes_into_the_plan_instead_of_a_second_one(c, svc):
     """편집기에서 직접 놓은 냉장고와 같은 모델이 설계안에 들어가면 하나 더 만들지 않고 그 냉장고를 장 안으로 옮긴다.
     배포 사이트에서 같은 냉장고가 두 대가 되어 설계안 카드 2,680,000원이 장바구니 5,360,000원이 됐다."""
-    pid = new(c)
-    onboard(c, pid, planned=[{"category": "refrigerator", "sku": FRIDGE}, {"category": "dishwasher"}], owned=[])
+    pid = roomy_kitchen(svc)
+    onboard(c, pid, area_m2=84, planned=[{"category": "refrigerator", "sku": FRIDGE}, {"category": "dishwasher"}], owned=[])
     r = c.post(f"/api/projects/{pid}/auto-place", json={"sku": FRIDGE})
     assert r.status_code == 200, r.text
     mine = next(x for x in project(c, pid)["scene_state"]["placements"] if x["sku"] == FRIDGE)

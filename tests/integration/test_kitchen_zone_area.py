@@ -22,7 +22,7 @@ _mod = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_mod)
 SPACES = _mod.SPACES
 
-FRIDGE, DW, COOK = "G646MEE021", "DUB61TBE", "BEI3HRBLE"
+FRIDGE, DW, COOK = "G646GBB341", "DUB61TBE", "BEI3HRBLE"
 TOL = 0.02  # 계산 오차 (설치 공차 아님)
 
 

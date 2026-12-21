@@ -37,15 +37,17 @@ class AssemblyMixin:
         p["scene_state"]["kitchen_assembly"] = a
         return a
 
-    def _asm_default_apps(self) -> dict:
-        """고른 가전이 없을 때는 개폐 검증이 가능한 모델 중 카탈로그의 우선순위를 따른다."""
+    def _has_kitchen_motion_evidence(self, sku: str) -> bool:
+        """새 추천에 필요한 가전 개폐 자료가 있거나 개폐 검사가 필요 없는 제품이다."""
         from recommender.appliance_motion import models, motion_applicable
 
-        motion = models()
+        return sku in models() or not motion_applicable(self.catalog.get(sku))
+
+    def _asm_default_apps(self) -> dict:
+        """고른 가전이 없을 때는 개폐 검증이 가능한 모델 중 카탈로그의 우선순위를 따른다."""
         out = {}
         for key, (slot, _pre) in APP_SLOTS.items():
-            verified = next((c["sku"] for c in self._candidates(slot)
-                             if c["sku"] in motion or not motion_applicable(self.catalog.get(c["sku"]))), None)
+            verified = next((c["sku"] for c in self._candidates(slot) if self._has_kitchen_motion_evidence(c["sku"])), None)
             out[key] = {"sku": verified, "recommended": True} if verified else None
         return {"fridges": [out["fridge"]] if out["fridge"] else [], "dishwasher": out["dishwasher"], "cooktop": out["cooktop"]}
 

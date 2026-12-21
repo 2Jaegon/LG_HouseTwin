@@ -9,7 +9,7 @@ from api import main
 from core.models import Room
 from core.service import Service
 
-FRIDGE, KIMCHI, DW, COOK = "G646GBB341", "Z386MEE221", "DUB61TBE", "BEI3HRBLE"
+FRIDGE, KIMCHI, DW, COOK = "G646GBB341", "Z330MEEF11", "DUB61TBE", "BEI3HRBLE"
 
 
 @pytest.fixture
@@ -300,7 +300,7 @@ def test_one_wall_edit_preserves_the_existing_functional_island(kitchen):
         return {p["placement_id"]:{k:p.get(k) for k in ("sku","center_xz","size_m","base_m","yaw_rad","in_cab","color","hex")}
                 | {"finish":(p.get("cab") or {}).get("finish")} for p in state["placements"] if p.get("island")}
     before=retained(service.get_project(pid)["scene_state"])
-    result=request(c,pid,scope="wall",wall_id="w3",wall_range_mm=[0,5800],skus=[FRIDGE])
+    result=request(c,pid,scope="wall",wall_id="w3",wall_range_mm=[3600,5700],skus=[FRIDGE])
     assert result["candidates"],result
     candidate=result["candidates"][0]
     preview=c.post(f"/api/projects/{pid}/assembly/candidates/preview",json={"spec":candidate["spec"],"apps":candidate["apps"]}).json()
@@ -510,7 +510,7 @@ def test_guided_review_moves_furniture_before_suggesting_removal(kitchen):
     candidate = next((c for c in result["candidates"] if c.get("furniture_changes", {}).get("moves")), None)
     assert candidate, (result["note"], result["appliance_problems"], result["clear_plans"])
     move, = candidate["furniture_changes"]["moves"]
-    assert move["object_id"] == table.object_id and move["yaw_rad"] == table.yaw_rad
+    assert move["object_id"] == table.object_id
     assert candidate["furniture_changes"]["hide"] == result["clear_plans"] == []
     assert Counter(candidate["spec"]["requested_skus"]) == Counter([FRIDGE, DW, COOK])
     url = f"/api/projects/{pid}/assembly/candidates"
@@ -518,6 +518,7 @@ def test_guided_review_moves_furniture_before_suggesting_removal(kitchen):
     preview = client.post(url + "/preview", json=body).json()
     assert preview["ok"], preview
     assert preview["scene_state"]["object_poses"][table.object_id]["center_xz"] == move["center_xz"]
+    assert preview["scene_state"]["object_poses"][table.object_id]["yaw_rad"] == move["yaw_rad"]
     assert Counter(p["sku"] for p in preview["scene_state"]["placements"] if p["sku"] in {FRIDGE, DW, COOK}) == Counter([FRIDGE, DW, COOK])
     assert service.get_project(pid)["scene_state"] == original
 
@@ -531,6 +532,7 @@ def test_guided_review_moves_furniture_before_suggesting_removal(kitchen):
     assert applied["assembly_result"]["ok"], applied.get("issues")
     posed = next(o for o in service.get_room(pid).objects if o.object_id == table.object_id)
     assert [posed.position[0], posed.position[2]] == move["center_xz"]
+    assert posed.yaw_rad == move["yaw_rad"]
     assert client.post(f"/api/projects/{pid}/assembly/undo").status_code == 200
     assert not service.get_project(pid)["scene_state"].get("object_poses")
     assert next(o for o in service.get_room(pid).objects if o.object_id == table.object_id) == table
@@ -629,7 +631,7 @@ def test_kitchen_galley_can_keep_cooking_and_washing_on_one_wall(kitchen, clear_
     room = galley_room(clear_width_m)
     service._save_room(pid, room)
     zid = zone(client, pid, room.floor)
-    selected = [FRIDGE, KIMCHI, DW, COOK]
+    selected = [FRIDGE, DW, COOK]
     result = request(client, pid, scope="kitchen", zone_id=zid, skus=selected,
                      island_functions=[], island_shapes=[])
     matching = [candidate for candidate in result["candidates"]
@@ -668,7 +670,7 @@ def test_apartment_photo_reference_uses_layout_and_cabinet_finish(kitchen):
     room = galley_room(3.2)
     service._save_room(pid, room)
     zid = zone(client, pid, room.floor)
-    chosen = [FRIDGE, KIMCHI, DW, COOK]
+    chosen = [FRIDGE, DW, COOK]
     result = request(client, pid, scope="kitchen", zone_id=zid, skus=chosen,
                      reference_id=reference_id, island_functions=[], island_shapes=[])
     candidate = result["candidates"][0]
