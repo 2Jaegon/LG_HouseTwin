@@ -15,7 +15,7 @@ import re
 
 from recommender import bay
 from recommender.areas import PURPOSES, SIDE_RANK, is_dress, room_for, wall_side, wall_sides
-from recommender.cabinet import palette
+from recommender.cabinet import UPPER_BAYS, palette
 from recommender.pose import _thick, inside_room
 from recommender.runs import TIERS, _gaps, band, frame, josa, layout, pack_wall, presets, to_s
 
@@ -157,6 +157,7 @@ class CabAgentMixin:
         if not o.get("w"):
             return None
         return {"preset": pre, "w": float(o["w"]), "h": float(o.get("h") or 0), "d": float(o.get("d") or 0), "low": band(cfg) == "base",
+                "kind": cfg["kind"], "upper_h": float(cfg["parts"].get("upper_h") or 0),
                 "rule": bay.is_bay_rule(self.cab_rules.get(sku))}
 
     def _cab_models(self, cat: str, sp: dict, memo: dict | None = None) -> list[dict]:
@@ -291,17 +292,17 @@ class CabAgentMixin:
         room, p = self.get_room(pid), self.get_project(pid)
         sp = self._cab_space(room, p, wall_id, toward)
         a = dict(answers or {})
-        fixed, tall = [], []
+        fixed, tall = [], {}
         for sku in list(dict.fromkeys(a.get("apps") or []))[:MAX_APPS]:
             b = self._cab_bay(sku)
             if b is None:
                 raise Invalid(f"{sku}는 맞춤장 칸에 넣을 수 없는 제품이에요")
             fixed.append({"preset": b["preset"], "w": b["w"], "app": {"sku": sku}, "_low": b["low"]})
             if not b["low"]:
-                tall.append((b["h"], b["d"]))
-        # 냉장고장 같은 키큰 가전 칸이 있으면 옆 키큰장을 그 칸의 깊이·높이로 짠다: 앞면·윗면·천장 마감이 한 줄
-        # (지예 12-22 '옆 장 문이 120 mm 뒤'). shortcut: 키큰 가전 칸이 여럿이면 가장 높은·깊은 값 하나, 서로 다른 칸끼리는 안 맞춘다
-        line = (max(h for h, _ in tall), max(d for _, d in tall)) if tall else None
+                tall[sku] = b
+        # 키큰 가전 칸(냉장고·김치냉장고장)과 옆 키큰장은 가장 깊은·높은 칸에 맞춘다: 앞면·윗면·천장 마감이 한 줄
+        # (지예 12-22 '옆 장 문이 120 mm 뒤', '김치냉장고가 냉장고보다 튀어나온다'). 높이는 위 수납장으로만 맞춰 가전 칸 안쪽은 그대로
+        line = (max(b["h"] for b in tall.values()), max(b["d"] for b in tall.values())) if tall else None
         kind = sp["room"]
         fill = a.get("fill") if a.get("fill") in FILLS else self._cab_default_fill(kind, sp, [f["preset"] for f in fixed])
         pal = {x["id"]: x for x in palette()["panel"]}
@@ -326,8 +327,13 @@ class CabAgentMixin:
             res = pack_wall(lay, fx, FILLS[fill]["stretch"], sp["ceiling"], at, FILLS[fill]["upper"])
             if not res["rows"]["base"] and not res["rows"]["wall"]:
                 return res, None, [], 0
+            ws = {f["app"]["sku"]: f["w"] for f in fx}
             for m in res["rows"]["base"] if line else []:
-                if not m.get("app") and band(presets()["by_id"][m["preset"]]) == "tall":
+                b = tall.get((m.get("app") or {}).get("sku"))
+                if b and b["kind"] in UPPER_BAYS and (b["h"], b["d"]) != line:
+                    m["outer_mm"] = {"w": ws[m["app"]["sku"]], "h": line[0], "d": line[1]}
+                    m["parts"] = {**(m.get("parts") or {}), "upper_h": b["upper_h"] + line[0] - b["h"]}
+                elif not m.get("app") and band(presets()["by_id"][m["preset"]]) == "tall":
                     m["outer_mm"] = {**m["outer_mm"], "h": line[0], "d": line[1]}
             paint(res["rows"])
             rep, cuts, dropped = self._cab_try(room, p, sp, kind, res["rows"])

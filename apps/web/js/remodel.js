@@ -91,6 +91,7 @@ import { personaHtml, bindPersona, addonsHtml } from "./hauni.js";
 import { kitchenFlow } from "./kitchenplan.js";
 import { designFlow } from "./designplan.js";
 import { agentFlow } from "./hauniact.js";
+import { spaceFlow } from "./haunispace.js";
 import { wifiClient } from "./wifi/client.js";
 import { ANTENNA_UP_M } from "./wifi/scene.js";
 import { contourLabels } from "./wifi/contours.js";
@@ -1815,6 +1816,7 @@ export async function customer(pid) {
   window.__lgbCam = (c) => viewer.setCamera(c);
   window.__lgbRoomDoors = () => viewer.roomDoors();
   window.__lgbMulti = () => [...multi]; // 점검용: 같이 골라진 것 (세트·여러 개)
+  window.__lgbHitAt = (x, y) => viewer.hitAt?.(x, y); // 점검용: 화면 한 점에 보이는 것 (하우니 커서가 누른 자리)
   window.__lgbSelect = (id) => { if (!project) return; selPl = id; selObj = null; draw(); renderInspector(); };
   window.__lgbSelectObj = (id) => { if (!project) return; selPl = null; selObj = id === undefined ? room.objects.find((o) => o.plan_builtin)?.object_id ?? null : id; draw(); renderInspector(); return selObj; };
   const endRun = () => { const hd = studio.classList.contains("hd-on") && !studio.classList.contains('hd-photo-only'); runEd = null; cabSession = null; studio.classList.remove("cab-talk"); realState = null; studio.classList.remove("run-on", "hd-on", "hd-chat", "hd-photo-only"); document.getElementById("hdToggle")?.remove();
@@ -6208,8 +6210,18 @@ export async function customer(pid) {
   botBtn.onclick = () => openBot(!bot.classList.contains("open"));
   // ---- 하우니가 직접 놓기 (hauniact.js): 지금 집에서 갈리는 것만 묻고, 가상 커서로 목록에서 찾아 3D 자리에 놓는다 ----
   const shown = (el) => { const r = el?.getBoundingClientRect(); return r && r.width && r.height ? el : null; };
+  // 커서가 가리킬 3D 점: 시점을 옮겼으면 다 옮길 때까지 기다린 뒤 잰다 (전에는 0.5초만 기다려 시점이 도는 중에 재서 어긋났다)
+  const settle = async () => { for (let t = 0; t < 2500 && viewer.gliding?.(); t += 50) await new Promise((ok) => setTimeout(ok, 50)); };
+  const lookSettled = async (xz) => { viewer.lookAt?.(xz); await settle(); };
+  const screenOf = async (xz, y = 0, turn = true) => { // 안 보이면 그쪽으로 돌려 본다. 그래도 안 보이면 null (커서는 움직이지 않는다)
+    let at = viewer.toScreen(xz, y, true);
+    if (!at && turn) { await lookSettled(xz); at = viewer.toScreen(xz, y, true); }
+    return at;
+  };
+  const midY = (x) => (x.base_m || 0) + (x.size_m?.[1] || 0) / 2; // 물건 가운데 높이 (바닥이 아니라)
+  let spaceHold = false; // 하우니 공간 꾸미기가 단계 장면을 보여 주는 동안은 저장된 장면으로 덮지 않는다
   const agent = agentFlow({
-    alive: () => studio.isConnected, openBot, name: nameOf,
+    alive: () => studio.isConnected, openBot, botOpen: () => bot.classList.contains("open"), name: nameOf,
     scroll: () => { botLog.scrollTop = botLog.scrollHeight; },
     spots: (sku, replace) => post(`/api/projects/${pid}/agent-spots`, { sku, replace }),
     libTab: () => shown(document.querySelector('#libTabs [data-tab="lg"]')),
@@ -6217,8 +6229,8 @@ export async function customer(pid) {
     searchBox: () => shown(qEl),
     search: (t) => { const was = qEl.value; qEl.value = t; renderLib(); return was; },
     card: (sku) => shown(document.querySelector(`#lib li.prod[data-sku="${CSS.escape(sku)}"]`) || document.querySelector("#lib li.prod")),
-    spotScreen: async (xz) => { viewer.lookAt?.(xz); await new Promise((ok) => setTimeout(ok, 500)); return viewer.toScreen(xz); },
-    placed: (id) => { const x = plOf(id); return x ? viewer.toScreen(x.center_xz) : null; },
+    spotScreen: (xz) => screenOf(xz, 0.4),
+    placed: (id) => { const x = plOf(id); return x ? screenOf(x.center_xz, midY(x)) : null; },
     remove: async (id) => { rememberRemoval(id); await api(`/api/projects/${pid}/placements/${id}`, { method: "DELETE" }); if (selPl === id) selPl = null; await refresh(true); },
     place: async (sku, s) => {
       const r = await post(`/api/projects/${pid}/placements`, { sku, center_xz: s.pose.center_xz, yaw_rad: s.pose.yaw_rad, snap: false, ...(s.base_m ? { base_m: s.base_m } : {}) });
@@ -6244,13 +6256,8 @@ export async function customer(pid) {
     setCab: (c) => { cabSession = c; studio.classList.toggle("cab-talk", !!c && !!runEd); }, // 설계 창 옆에 대화창을 남긴다
     openPlan: (plan) => openCabPlan(plan),
     // 커서가 장을 하나씩 놓는 자리: 벽 가운데(눈높이)·장 가운데. 벽은 한 번 돌려 보고, 장은 카메라를 그대로 둔다
-    wallScreen: async (wid) => { const w = room?.walls.find((q) => q.wall_id === wid); if (!w) return null; const xz = [(w.start[0] + w.end[0]) / 2, (w.start[1] + w.end[1]) / 2]; viewer.lookAt?.(xz); await new Promise((ok) => setTimeout(ok, 500)); return viewer.toScreen(xz, 1.2); },
-    screenAt: async (spot) => { // 화면 밖이면 그 자리로 돌려 본다 (커서가 보이는 곳에서 놓게)
-      const r = document.getElementById("viewer").getBoundingClientRect(), inView = ([x, y]) => x > r.left + 24 && x < r.right - 24 && y > r.top + 24 && y < r.bottom - 24;
-      let at = viewer.toScreen(spot.xz, spot.y);
-      if (!inView(at)) { viewer.lookAt?.(spot.xz); await new Promise((ok) => setTimeout(ok, 450)); at = viewer.toScreen(spot.xz, spot.y); }
-      return inView(at) ? at : null;
-    },
+    wallScreen: async (wid) => { const w = room?.walls.find((q) => q.wall_id === wid); if (!w) return null; const xz = [(w.start[0] + w.end[0]) / 2, (w.start[1] + w.end[1]) / 2]; await lookSettled(xz); return viewer.toScreen(xz, 1.2, true); },
+    screenAt: (spot) => screenOf(spot.xz, spot.y), // 화면 밖이면 그 자리로 돌려 본다 (커서가 보이는 곳에서 놓게)
     stepPlan: (plan) => runEd?.applyPlan?.(plan, { step: true }),
     verdictBox: async () => { // 판정 줄('들어가요?')을 설계 창에서 보이게 올린 뒤 가리킨다
       const el = shown(document.querySelector("#runEd .re-results section:nth-of-type(2)")) || shown(document.querySelector("#runEd .re-results"));
@@ -6273,6 +6280,29 @@ export async function customer(pid) {
       if (!runEd.dirty()) return { ok: true };
       return (await runEd.saveNow()) ? { ok: true } : { ok: false, reason: "저장하지 못했어요" };
     },
+  });
+  // ---- 하우니로 공간 꾸미기 (haunispace.js): 고른 벽 + '주방 꾸며 줘' → 스타일 → 서버가 치우고 장·마감 → 빈 가전 칸 고르기 ----
+  const space = spaceFlow({
+    alive: () => studio.isConnected, openBot, botOpen: () => bot.classList.contains("open"),
+    scroll: () => { botLog.scrollTop = botLog.scrollHeight; },
+    state: () => project.scene_state,
+    design: (body) => post(`/api/projects/${pid}/space-design`, body),
+    hold: (on) => { spaceHold = on; },
+    frame: async (wid, pts, dir) => { // 치울 것과 놓을 장이 다 보이게, 장 앞쪽에서 한 번만 옮긴다 (단계마다 돌리면 어지럽다)
+      const w = room?.walls.find((q) => q.wall_id === wid);
+      if (pts?.length && viewer.lookAtAll) { viewer.lookAtAll(pts, dir); await settle(); } else if (w) await lookSettled([(w.start[0] + w.end[0]) / 2, (w.start[1] + w.end[1]) / 2]);
+    },
+    screenOf: (xz, y) => screenOf(xz, y, false), // 단계마다 시점을 돌리지 않는다 (벽을 한 번 보여 준 그대로)
+    show: (ss) => { selPl = null; selObj = null; multi = new Set(); project.scene_state = ss; draw(); },
+    remember: () => remember({ kind: "asmUndo" }),
+    refresh: () => refresh(true),
+    setBay: async (id, sku) => {
+      const r = await put(`/api/projects/${pid}/cabinets/${id}/appliance`, { sku, resize: true });
+      const app = (r.scene_state?.placements || []).find((x) => x.in_cab === id);
+      await refresh(true);
+      return { verdict: app?.verdict || "unknown", reason: (app?.reasons || []).find((x) => x.verdict && x.verdict !== "fit")?.label || "" };
+    },
+    otherWall: () => { openBot(true); botIn.value = " 주방 꾸며 줘"; botIn.focus(); botIn.setSelectionRange(0, 0); if (aimBtn.getAttribute("aria-pressed") !== "true") aimBtn.click(); },
   });
   // 하우니와 설계하기 중에는 대화창 X·Esc도 모드 전체를 닫는다 (대화창만 닫으면 오른쪽 칸이 빈 채로 남는다)
   const closeBot = () => {
@@ -6486,14 +6516,14 @@ export async function customer(pid) {
     };
     syncZones(); // 빈 바닥을 누르면 그 영역이 대상이라 영역을 보여 준다
   };
-  // 하우니가 짠 맞춤장을 설계 창에 띄운다. 같은 벽을 여는 중이면 그 창에 바로, 아니면 그 벽으로 연다 (대화창은 닫지 않는다)
+  // 하우니가 짠 맞춤장을 설계 창에 띄운다. 같은 벽을 여는 중이면 그 창에 바로, 아니면 그 벽으로 연다
+  // (대화창은 커서가 끝난 뒤 hauniact가 열려 있던 대로 되돌린다. 계산 중에 닫았으면 닫힌 채로)
   // 열린 설계 창에 저장 안 한 다른 변경이 있으면 버리지 않고 그 창의 '저장하지 않은 변경' 물음을 띄운다
   const openCabPlan = async (plan) => {
     if (runEd?.wallId?.() === plan.wall_id && runEd.applyPlan(plan)) return true;
     if (runEd?.dirty?.()) { runEd.requestClose(); return false; }
     if (studio.dataset.view !== "3d") setView("3d");
     const ok = await openRun({ wall_id: plan.wall_id, toward_xz: plan.inward_xz, room: plan.room, plan });
-    if (ok) openBot(true);
     return !!ok && runEd?.wallId?.() === plan.wall_id;
   };
   botForm.onsubmit = (e) => {
@@ -6657,7 +6687,9 @@ export async function customer(pid) {
     const aim = Object.fromEntries(marks.filter((h) => aimAt[h]).slice(0, 8).map((h) => [h, aimAt[h]]));
     const cabNow = !image && cabSession && (!runEd || runEd.wallId?.() === cabSession.wall_id) ? cabSession : null;
     const cabTalk = cabNow || (marks.length && /(맞춤\s*(장|가구)|수납장|붙박이장|(냉장고|오븐|가전|키\s*큰|팬트리|신발|스타일러|세탁기|워시타워|TV|티비)\s*장)/i.test(prompt));
-    if(!image&&!runEd?.hauni?.()&&!cabTalk&&/(꾸며|꾸미|설계|리모델링|냉장고장|TV장|티비장)/i.test(prompt))await openHauniDesign();
+    // 포인터로 고른 벽에 '주방 꾸며 줘'는 하우니가 대화 카드로 꾸민다(haunispace.js): 설계 창을 먼저 열면 '꾸밀 영역을 눌러 주세요'가 같이 떴다
+    const spaceTalk = !image && marks.some((h) => aimAt[h]) && /(주방|부엌|키친)/.test(prompt);
+    if(!image&&!runEd?.hauni?.()&&!cabTalk&&!spaceTalk&&/(꾸며|꾸미|설계|리모델링|냉장고장|TV장|티비장)/i.test(prompt))await openHauniDesign();
     // 하우니와 설계하기 중이면 지금 초안을 같이 보낸다. 답이 늦게 오면 그 사이 왼쪽에서 바꾼 것은 덮지 않는다 (sentRev)
     const ed = runEd?.hauni?.() ? runEd : null, sentRev = ed ? ed.draftRev() : 0,sentRegion=ed?.regionToken?.();
     const draft = ed?.designSummary?.(), areaPhoto = !!(image && draft?.area_first);
@@ -6684,6 +6716,50 @@ export async function customer(pid) {
     };
     try {
       if(ed?.writing?.()){wait.innerHTML='<p>설계를 적용하고 있어요. 완료된 뒤 다음 요청을 말해 주세요.</p>';return;}
+      if (ed?.kitchenStyleActive?.() && (image || prompt && !cabTalk && !marks.length)) {
+        const styleCurrent = image ? photoCurrent
+          : () => runEd === ed && ed.regionToken() === sentRegion && ed.draftRev() === sentRev;
+        let styleImage = image;
+        const original = sentPhoto?.original;
+        // Send small originals unchanged. The photo-specific samples depend on its exact bytes.
+        if (original && original.size <= 2_200_000 && /^image\/(jpeg|png|webp)$/.test(original.type)) {
+          styleImage = await new Promise(resolve => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result || image);
+            reader.onerror = () => resolve(image);
+            reader.onabort = () => resolve(image);
+            reader.readAsDataURL(original);
+          });
+        }
+        if (!styleCurrent()) {
+          wait.innerHTML = '<p>설계 조건이 바뀌었어요. 현재 마감에서 다시 요청해 주세요.</p>';
+          return;
+        }
+        const style = await ed.requestKitchenStyle(prompt, styleImage, styleCurrent);
+        if (style.status === 'ready') {
+          if (style.design_intent === 'finish_only') {
+            const message = style.preview ? `가전·가구를 제자리에 두고 ‘${style.label}’ 마감만 입혔어요. 3D에서 확인하고 적용해 주세요.` : style.message;
+            wait.innerHTML = `<p>${esc(message)}</p><button type="button" class="ghost small" data-hd-change-layout>배치도 바꾸기</button>`;
+            wait.querySelector('[data-hd-change-layout]').onclick = () => {
+              if (runEd !== ed || ed.regionToken() !== sentRegion || !ed.kitchenStyleActive()) {
+                toast('현재 주방 마감 단계에서 배치 변경을 요청해 주세요');
+                return;
+              }
+              void ask(image ? '가전·가구 배치까지 이 사진처럼 다시 짜 줘' : '이 스타일로 가전·가구 배치도 다시 짜 줘');
+            };
+          } else {
+            wait.innerHTML = `<p>‘${esc(style.label)}’ 마감을 골랐어요. ${style.preview
+              ? '선택한 가전으로 배치안을 만들고 있어요.'
+              : '왼쪽에서 마감을 바꾸거나 미리보기를 눌러 주세요.'}</p>`;
+          }
+          if (image && image === botPhoto && sentPhoto.epoch === photoEpoch) setPhoto(null);
+        } else if (image && style.status === 'retry' && photoCurrent()) {
+          offerPhotoRetry(style.message);
+        } else {
+          wait.innerHTML = `<p>${esc(style.message)}</p>`;
+        }
+        return;
+      }
       if (areaPhoto && !draft.zone_id) {
         waitingPhoto = {editor:ed, prompt, image, extra, epoch:photoEpoch, reply:wait};
         wait.innerHTML = '<p>3D 화면에서 사진을 적용할 영역을 눌러 주세요.</p>';
@@ -6829,6 +6905,8 @@ export async function customer(pid) {
         };
       } else if (d.type === "agent") { // '냉장고 넣어 줘': 묻는 동안에도 다른 말은 받게 기다리지 않는다
         void agent.start(wait, d);
+      } else if (d.type === "space_design") { // 고른 벽 + '주방 꾸며 줘': 스타일 → 치우고 꾸미기 → 빈 가전 칸 (core/service_space.py)
+        void space.start(wait, d);
       } else if (d.type === "message") {
         wait.innerHTML = `<p>${esc(d.message)}</p>`;
       } else if (d.type === "target_edit") { // '#번호'로 집은 대상만 고쳤다 (core/service_target.py)
@@ -7610,14 +7688,14 @@ export async function customer(pid) {
     return (chain = chain.catch((e) => console.error("다시 읽기 실패", e)).then(() => load(force)));
   };
   const load = async (force) => {
-    if (drag || drag3d || runEd || lightRealState || laundryRealState || curtains?.busy()) return; // 미리보기 중에는 저장된 장면으로 덮지 않는다
+    if (drag || drag3d || runEd || lightRealState || laundryRealState || curtains?.busy() || spaceHold) return; // 미리보기 중에는 저장된 장면으로 덮지 않는다
     const seen = editSeq;
     const v = (await api(`/api/projects/${pid}/version`)).version;
     if (!force && v === version) return;
     const got = await Promise.all([api(`/api/projects/${pid}`), api(`/api/projects/${pid}/room`), api(`/api/projects/${pid}/zones`),
       api(`/api/projects/${pid}/rooms`).catch(() => ({ rooms: [], sides: {} })), api(`/api/projects/${pid}/home`).catch(() => null),
       api(`/api/projects/${pid}/floorplan/compare`).catch(() => null), api(`/api/projects/${pid}/closets`).catch(() => null)]);
-    if (seen !== editSeq || closetSaving || drag || drag3d || runEd || lightRealState || laundryRealState || curtains?.busy() || inlineAppliances?.state().saving) return; // await 동안 시작한 편집·미리보기는 덮지 않는다
+    if (seen !== editSeq || closetSaving || drag || drag3d || runEd || lightRealState || laundryRealState || curtains?.busy() || inlineAppliances?.state().saving || (spaceHold && !force)) return; // await 동안 시작한 편집·미리보기는 덮지 않는다
     if (!studio.isConnected) return; // 화면을 떠난 뒤 늦게 온 응답은 그리지 않는다
     version = v;
     [project, room, zones, ROOMS, homeInfo, dims] = got;

@@ -342,6 +342,8 @@ def test_bad_database_url_fails_once_without_leaking_url():
 
 def test_backup_sqlite_makes_a_readable_copy(tmp_path):
     from core.store_migrate import backup_sqlite
+    tmp_path = tmp_path / "서버 백업 #1"
+    tmp_path.mkdir()
     _sqlite_with_data(tmp_path / "app.sqlite3")
     out = backup_sqlite(tmp_path / "app.sqlite3")
     assert out.parent == tmp_path and out.name.startswith("app.sqlite3.pre-postgres-")

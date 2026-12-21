@@ -305,7 +305,7 @@ def test_area_apply_preserves_existing_kitchen_assembly_identity(env, action):
 
 def test_living_apply_preserves_an_actual_installed_kitchen(env):
     svc, c, pid, kitchen, living = env
-    plans = svc.assembly_plans(pid, "kitchen", None, ["G646MEE021"], zone_id=kitchen["zone_id"], reuse_ids=[])
+    plans = svc.assembly_plans(pid, "kitchen", None, ["G646GBB341"], zone_id=kitchen["zone_id"], reuse_ids=[])
     assert plans["candidates"], plans
     cand = plans["candidates"][0]
     result = svc.assembly_apply_candidate(pid, cand["spec"], cand["apps"], True)
@@ -344,7 +344,7 @@ def test_kitchen_candidate_finishes_share_its_preview_apply_and_undo(env):
     p["scene_state"]["room_floors"] = {living["zone_id"]: {"id": "f_dongwha_kang_linea", "tone": "#E2CDB0"}}
     p["scene_state"]["materials"] = {"wall": "#ABCDEF", "floor": "#FEDCBA"}
     svc._save_project(p)
-    plans = svc.assembly_plans(pid, "kitchen", None, ["G646MEE021"], zone_id=kitchen["zone_id"], reuse_ids=[])
+    plans = svc.assembly_plans(pid, "kitchen", None, ["G646GBB341"], zone_id=kitchen["zone_id"], reuse_ids=[])
     assert plans["candidates"], plans
     cand = copy.deepcopy(plans["candidates"][0])
     cand["spec"]["area_finishes"] = FIN
@@ -414,7 +414,7 @@ def test_covered_large_area_finishes_are_explicitly_unsupported(env, kind):
 def test_kitchen_candidate_cannot_claim_finishes_for_a_covered_large_area(env):
     svc, c, pid, kitchen, living = env
     zone = svc.create_zone(pid, "kitchen", [[0, 0], [8, 0], [8, 4.5], [0, 4.5]], name="큰 주방")
-    plans = svc.assembly_plans(pid, "kitchen", None, ["G646MEE021"], zone_id=zone["zone_id"], reuse_ids=[])
+    plans = svc.assembly_plans(pid, "kitchen", None, ["G646GBB341"], zone_id=zone["zone_id"], reuse_ids=[])
     assert plans["candidates"], plans
     cand = plans["candidates"][0]
     cand["spec"]["area_finishes"] = {"floor": FIN["floor"]}
@@ -437,13 +437,13 @@ def test_kitchen_plans_read_zones_once_per_request(env, monkeypatch):
     """미리보기 만들기 한 번에 배치안을 백 번 넘게 따져 보는데, 그때마다 영역을 DB에서 다시 읽어
     운영(원격 DB)에서 5~11초 걸렸다. 한 요청 안에서는 영역을 한 번만 읽고 결과는 그대로여야 한다."""
     svc, c, pid, kitchen, living = env
-    before = svc.assembly_plans(pid, "kitchen", None, ["G646MEE021"], zone_id=kitchen["zone_id"], reuse_ids=[])
+    before = svc.assembly_plans(pid, "kitchen", None, ["G646GBB341"], zone_id=kitchen["zone_id"], reuse_ids=[])
     calls = []
     real = svc.list_zones
     monkeypatch.setattr(svc, "list_zones", lambda p: calls.append(p) or real(p))
-    after = svc.assembly_plans(pid, "kitchen", None, ["G646MEE021"], zone_id=kitchen["zone_id"], reuse_ids=[])
+    after = svc.assembly_plans(pid, "kitchen", None, ["G646GBB341"], zone_id=kitchen["zone_id"], reuse_ids=[])
     assert len(calls) <= 2, len(calls)
     assert after == before
     # 요청이 끝나면 다시 최신 영역을 읽는다 (영역을 고친 뒤 미리보기가 옛 영역을 쓰면 안 된다)
-    svc.assembly_plans(pid, "kitchen", None, ["G646MEE021"], zone_id=kitchen["zone_id"], reuse_ids=[])
+    svc.assembly_plans(pid, "kitchen", None, ["G646GBB341"], zone_id=kitchen["zone_id"], reuse_ids=[])
     assert len(calls) >= 2

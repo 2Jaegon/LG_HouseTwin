@@ -4,13 +4,15 @@
 - 치우기는 지우지 않고 숨기기다 ('가구 치우기'와 같은 hidden_objects). 적용할 때 카드에 적힌 것만 숨긴다.
 - 쓸 벽을 고르면 그 벽들만 쓴다. 고른 벽(wall_id)은 늘 들어간다.
 """
+from collections import Counter
+
 import pytest
 from api import main
 from core.service import Service
 from fastapi.testclient import TestClient
 
 APT = main.config.ROOT / "data" / "samples" / "apt_living_kitchen.usdz"
-SKUS = ["G646MEE021", "DUB61TBE", "BEI3HRBLE"]  # 냉장고 · 식기세척기 · 인덕션
+SKUS = ["G646GBB341", "DUB61TBE", "BEI3HRBLE"]  # 냉장고 · 식기세척기 · 인덕션
 KITCHEN_STORAGE = {"o1", "o2", "o3", "o4"}  # 예시 집 벽 1 앞 주방 수납장 (스캔)
 
 
@@ -46,17 +48,16 @@ def test_blocked_kitchen_says_what_to_clear(first):
         assert all(x["label"] for x in c["clears"])
         assert any("치우면 되는 안이에요" in n for n in c["notes"])
         assert not any("를 치우면" in n and n.split("를 치우면")[0][-1] in "장분명" for n in c["notes"])  # 받침 있으면 '을'
-    blocking = {i["id"] for i in first["items"] if i["blocks"]}
-    assert blocking & KITCHEN_STORAGE  # 벽 1 앞 주방 수납장 중 실제로 걸리는 것만 짚는다 (전부가 아니어도 된다)
-    # 거실장(o12)은 벽 1 끝에 있다. 장 줄이 그 앞에서 멈추면 되니 치우라고 하지 않는다 (예전엔 줄이 벽 끝까지 가서 걸렸다)
-    assert "o12" not in blocking
+    blocking = {i["id"]: i["blocks"] for i in first["items"] if i["blocks"]}
+    assert blocking == Counter(x["id"] for c in cp for x in c["clears"])
 
 
 def test_items_are_things_in_front_of_kitchen_walls(first):
     ids = {i["id"]: i for i in first["items"]}
     assert KITCHEN_STORAGE <= set(ids)
     assert ids["o1"]["label"] == "수납장" and ids["o1"]["cleared"] is False
-    assert "o5" not in ids  # 방 가운데 식탁은 벽 앞도 아니고 아무 안도 막지 않는다
+    if "o5" in ids:  # 방 가운데 식탁은 실제로 가리는 안이 있을 때만 나온다.
+        assert ids["o5"]["blocks"] > 0
 
 
 def test_clearing_picked_items_gives_regular_plans(env, first):

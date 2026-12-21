@@ -202,14 +202,23 @@ def _cabinet_material(cab, role, part_name=""):
         group, selected = finish_role(cab, role, part_name)
         choices = palette()[group]
         f = next((f for f in choices if f["id"] == selected), choices[0])
-        slot = "front" if group == "panel" and role == "front" else group
+        slot = ("front" if role == "front" else "body" if role != "kick" or not cab.get("finish", {}).get("accent") else "kick") if group == "panel" else group
         if tone := finish_tint(cab, slot):
-            f = {**f, "hex": tone}
+            tint = cab["finish_tints"][slot]
+            f = {**f, "hex": tone, **({"sampled": True} if f["kind"] == "metal" else {}),
+                 **{k: tint[k] for k in ("grain", "pattern") if tint.get(k)}}
+            if tint.get("detail_hex"):
+                if f["kind"] == "wood":
+                    f["grain_hex"] = tint["detail_hex"]
+                elif f["kind"] == "stone_veined":
+                    f["vein_hex"] = tint["detail_hex"]
     kind = f["kind"]
     rough = {"gloss": .16, "wood": .62, "stone": .5 if f.get("id") == "ceramic_dark" else .28, "stone_veined": .3,
              "travertine": .55, "metal": .45 if f.get("id") == "black" else .28, "glass": .04, "glass_ribbed": .35}.get(kind, .88)
-    return {"color": f["hex"], "material": {"opacity": f.get("opacity", 1), "roughness": rough,
-            "metallic": (.4 if f.get("id") == "black" else .95) if kind == "metal" else 0,
+    brushed_reference = f.get("sampled") and kind == "metal" and "brushed" in f.get("id", "")
+    return {"color": f["hex"], "appearance": f, "material": {"opacity": f.get("opacity", 1),
+            "roughness": .34 if brushed_reference else rough,
+            "metallic": .8 if brushed_reference else (.4 if f.get("id") == "black" else .95) if kind == "metal" else 0,
             "glass": role == "glass"}}
 
 
@@ -254,7 +263,7 @@ def assembly_finish_boxes(state):
                        "parts":{"holes":counter_holes(box,under)} if kind=="counter" else {},
                        "finish":_plinth_finish(kind, source.get("finish") or {})}
                 if kind == "counter" and (tone := finish_tint(source, "top")):
-                    cfg["finish_tints"] = {"top": {"id": source["finish"]["top"], "hex": tone}}
+                    cfg["finish_tints"] = {"top": {**source["finish_tints"]["top"], "hex": tone}}
                 proxy = {**box,"yaw_rad":box.get("yaw_rad",math.pi/2),"sku":"assembly",
                          "placement_id":f"{run.get('run_id',index)}:{'counter' if kind=='counter' else 'plinth'}{n}","cab":cfg}
                 result.extend(_cabinet_part_boxes(proxy,cabinet_layout(cfg)["parts"],"assembly",{"assembly_finish":kind}))

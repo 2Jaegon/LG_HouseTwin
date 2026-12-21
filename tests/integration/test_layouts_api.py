@@ -94,7 +94,7 @@ def test_multi_wall_layout_when_house_allows(c, pid, cands):
 
 
 # ---- 고른 가전으로 만드는 조합 (주방 탭 '우리 집 추천 조합' 카드) ----
-PICK = ["G646MEE021", "DUB61TBE", "BEI3HRBLE"]  # 냉장고 · 식기세척기 · 인덕션
+PICK = ["G646GBB341", "DUB61TBE", "BEI3HRBLE"]  # 냉장고 · 식기세척기 · 인덕션
 
 
 def test_candidates_use_the_chosen_appliances(c, pid):
@@ -104,7 +104,7 @@ def test_candidates_use_the_chosen_appliances(c, pid):
     assert got["candidates"] and got["not_placed"] == []
     for x in got["candidates"]:
         assert x["apps"]["cooktop"] == {"sku": "BEI3HRBLE", "recommended": False}
-        assert [f["sku"] for f in x["apps"]["fridges"]] == ["G646MEE021"]
+        assert [f["sku"] for f in x["apps"]["fridges"]] == ["G646GBB341"]
         assert x["apps"]["dishwasher"] in ({"sku": "DUB61TBE", "recommended": False}, None)  # 짧은 벽이면 뺀 까닭이 카드에
 
 
@@ -118,4 +118,4 @@ def test_preview_with_the_card_apps_draws_the_chosen_cooktop(c, pid):
     pv = c.post(f"/api/projects/{pid}/assembly/candidates/preview", json={"spec": card["spec"], "apps": card["apps"]}).json()
     assert pv["ok"], pv
     skus = {x["sku"] for x in pv["scene_state"]["placements"] if not x.get("cab")}
-    assert "BEI3HRBLE" in skus and "G646MEE021" in skus
+    assert "BEI3HRBLE" in skus and "G646GBB341" in skus

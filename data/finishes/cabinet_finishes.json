@@ -8,6 +8,7 @@
     {"id": "greige_matte", "label": "그레이지 무광", "hex": "#CFC6B8", "kind": "matte"},
     {"id": "taupe_matte", "label": "토프 무광", "hex": "#A39383", "kind": "matte"},
     {"id": "grey_matte", "label": "그레이 무광", "hex": "#B9BBBD", "kind": "matte"},
+    {"id": "steel_panel_brushed", "label": "브러시드 스테인리스 전면", "hex": "#B7B5B0", "kind": "metal"},
     {"id": "charcoal_matte", "label": "차콜 무광", "hex": "#3F3E3C", "kind": "matte"},
     {"id": "charcoal_gloss", "label": "차콜 유광", "hex": "#3A3A39", "kind": "gloss"},
     {"id": "sage_matte", "label": "세이지 무광", "hex": "#A9B4A0", "kind": "matte"},
