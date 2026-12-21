@@ -50,6 +50,30 @@ def _continues(w: Wall, a, b) -> bool:
     return all(_off(p, w.start, w.end)[1] <= SAME_LINE_M for p in (a, b))
 
 
+SNAP_M = 0.25        # 새 벽 끝이 다른 벽 가운데 줄에서 이 안이면 그 줄 위로 붙인다 (웹 wallsnap.js REACH_M과 같은 값)
+SNAP_SIN = 0.5       # 이만큼은 꺾여 만나는 벽에만 붙인다 (나란히 그린 벽은 그대로)
+
+
+def _snap(p, other, walls: list[Wall]):
+    """손으로 찍은 새 벽 끝 p를 가까운 벽 가운데 줄 위로(벽 끝 가까이면 그 끝점으로) 옮긴다.
+    몇 cm 떠 있으면 ㄱ·T자 모서리에 세로 홈이 남았다 (지예 12-21). other: 새 벽 반대쪽 끝"""
+    L = math.dist(p, other)
+    if L < 1e-6:
+        return p
+    ux, uy = (other[0] - p[0]) / L, (other[1] - p[1]) / L
+    best, gap = p, SNAP_M
+    for w in walls:
+        ex, ey = w.end[0] - w.start[0], w.end[1] - w.start[1]
+        l2 = ex * ex + ey * ey
+        if not l2 or abs(ux * ey - uy * ex) / math.sqrt(l2) < SNAP_SIN:
+            continue
+        t = max(0.0, min(1.0, ((p[0] - w.start[0]) * ex + (p[1] - w.start[1]) * ey) / l2))
+        q = (round(w.start[0] + ex * t, 3), round(w.start[1] + ey * t, 3))
+        if (d := math.dist(p, q)) < gap:
+            best, gap = q, d
+    return best
+
+
 def _dims(walls: list[Wall], a, b) -> tuple[float, float]:
     touching = [w for w in walls if _near(a, w) or _near(b, w)]
     same = next((w for w in touching if _continues(w, a, b)), None)
@@ -75,6 +99,7 @@ def edit_walls(room: Room, remove: set[str], add: list[Seg], unseen: bool = Fals
     new = []
     for a, b in add:
         a, b = (round(float(a[0]), 3), round(float(a[1]), 3)), (round(float(b[0]), 3), round(float(b[1]), 3))
+        a, b = _snap(a, b, keep + new), _snap(b, a, keep + new)
         n += 1
         while f"w{n}" in taken:
             n += 1
