@@ -784,11 +784,12 @@ export async function customer(pid) {
       // 장 안 제품을 누르면 그 제품을 고른다 (문 열어 보기·상세). 끌면 장과 같이 움직인다 (onGrab의 cabHost, 지예 12-17)
       if (wallPicking) { if (hit?.type === "wall") removeAt(hit.id, hit.opening, event); return; }
       if (wallMatPick) { if (hit?.type === "wall") chooseWallMat(hit.id); return; }
+      // 들고 있는 것(공유기·동선 출발 자리·제품·벽 그리기)이 먼저다. 벽지 탭이 열려 있어도 (평면도 클릭과 같은 순서, 시연 리허설 12-21)
+      if (point && floorAction(point)) return;
       if (roomPicking() && !armed && !viewer.held() && !(event?.ctrlKey || event?.metaKey || event?.shiftKey)) { // 벽지 탭: 바닥·벽(세운 벽·스캔 벽)·가구·문 어디를 눌러도 그 자리 영역(방) 전체를 칠할 곳으로
         const id = paintPickAt(hit?.xz || viewer.roomPointAt(event), PL().places, paintRoom); // 고른 곳을 다시 누르거나 밖을 누르면 푼다
         if (id !== undefined) { pickPaintRoom(id); return; }
       }
-      if (point && floorAction(point)) return;
       if (hit?.type === "router") { if (mode === "move" && !armed) setHint("공유기를 누른 채 끌면 옮겨져요"); return; } // 누르기만으로는 들지 않는다 (지예 12-16: 옮기기는 잡고 끌기)
       if (hit?.type === "placement" || hit?.type === "object") { // 누른 곳(등받이·헤드·상판)을 기억해 두면 색 버튼이 그 부위부터 연다
         const same = hit.id === (hit.type === "placement" ? selPl : selObj), key = partHit(hit);
@@ -3047,8 +3048,21 @@ export async function customer(pid) {
     const body = { kind: cabKindOf(sku), ...(at ? { center_xz: at.xz, yaw_rad: at.yaw } : {}), ...(cabSku ? { sku: cabSku } : {}), ...(at && asShown && (!cabSku || cabFit?.sku === cabSku) ? { snap: false } : {}),
       ...(at?.base != null ? { base_mm: Math.round(at.base * 1000) } : {}), ...(at?.d != null && !cabSku ? { outer_mm: { d: Math.round(at.d * 1000) } } : {}) };
     editSeq++; // 그사이 읽던 옛 상태가 새 장을 지우고 선택을 풀지 않게
-    const r = await post(`/api/projects/${pid}/cabinets`, body);
+    let r = await post(`/api/projects/${pid}/cabinets`, body);
     editSeq++;
+    // 다른 장·가전 위에 놓였으면 맞추기로 가까운 빈 자리로 옮기고, 그런 자리가 없으면 놓지 않고 그대로 들고 있는다
+    // (시연 리허설 12-21: 오븐장을 ㄷ자 주방 위에 놓아 하부장·필러·상부장까지 같이 '안 들어가요'가 됐다)
+    if (at && (r.placement.reasons || []).some((x) => x.code === "overlaps_placement" && x.verdict === "no_fit")) {
+      const id = r.placement.placement_id;
+      try {
+        r = await post(`/api/projects/${pid}/placements/${id}/fix`, { stretch: false });
+        r.placement = r.placement || r.scene_state?.placements?.find((q) => q.placement_id === id);
+      } catch (e) {
+        await applyStep({ kind: "remove", id });
+        await refresh(true);
+        throw new Error("다른 장·가전과 겹쳐서 놓지 않았어요. 빈 곳을 눌러 주세요");
+      }
+    }
     remember({ kind: "remove", id: r.placement.placement_id });
     selPl = r.placement.placement_id; selObj = null; armed = null; cabSku = null; cabFit = null; lastHang = null; ghost(null); setTab("sel");
     const chk = r.placement.cab_check;
@@ -3073,7 +3087,9 @@ export async function customer(pid) {
     const fill = (resize) => put(`/api/projects/${pid}/cabinets/${cab.placement_id}/appliance`, { sku, resize });
     editSeq++;
     let r = await fill(false), grew = false;
-    if (r.placement?.cab_check?.verdict === "no_fit" && cab.cab.mode === "new") { r = await fill(true); grew = true; }
+    // 장 판정만이 아니라 가전 판정(LGE.COM 설치 여유)이 '안 들어가요'여도 새 장은 제품 규격대로 키운다 (미리보기 _cabinet_pose_preview와 같은 규칙)
+    const inside = r.scene_state?.placements?.find((q) => q.in_cab === cab.placement_id);
+    if ((r.placement?.cab_check?.verdict === "no_fit" || inside?.verdict === "no_fit") && cab.cab.mode === "new") { r = await fill(true); grew = true; }
     editSeq++;
     remember(grew ? { kind: "multi", steps: [{ kind: "cabApp", id: cab.placement_id, sku: null }, before] } : { kind: "cabApp", id: cab.placement_id, sku: null });
     armed = null; cabSku = null; cabFit = null; lastHang = null; ghost(null); showGaps(null);
@@ -4091,7 +4107,7 @@ export async function customer(pid) {
       <button class="ghost small" id="draftRotate" ${s.saving?'disabled':''}>회전</button>
       ${s.requiredSurface && s.requiredSurface!=='wall'?`<button class="ghost small" id="draftSurface" ${s.saving?'disabled':''}>${esc(label)} 선택</button>`:''}
       <button class="ghost small" id="draftAlign" ${s.saving?'disabled':''}>벽에 붙이기</button>
-      ${s.pose&&!needs&&((checked?.verdict==='no_fit'&&fixable(checked.reasons))||geometry.label===OVERLAP_TEXT)?`<button class="ghost small" id="draftFix" ${s.saving?'disabled':''}>맞추기</button>`:''}
+      ${s.pose&&!needs&&!inCabinet&&((checked?.verdict==='no_fit'&&fixable(checked.reasons))||geometry.label===OVERLAP_TEXT)?`<button class="ghost small" id="draftFix" ${s.saving?'disabled':''}>맞추기</button>`:''}
       <button class="primary small" id="draftConfirm" ${s.saving||!s.pose||(!geometry.okay&&!inCabinet)||needs||blocksPlacement(checked)?'disabled':''}>${s.saving?'확인 중…':'배치 확정'}</button>
       <button class="ghost small" id="draftCancel" ${s.committing?'disabled':''}>취소</button>`;
     document.getElementById('draftCancel').onclick=cancelCatalog;
