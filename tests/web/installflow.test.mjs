@@ -1,7 +1,7 @@
 // 설치 판정 흐름 화면 문구: 한 문장, 숫자 나열 없음, 단계마다 할 일 하나
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { stageLine, flowStepHtml, orderStepHtml, canBuy, newTargets, hauniMeasureText, basisKo, utilityWarnHtml, newUtilityWarns } from "../../apps/web/js/installflow.js";
+import { stageLine, flowStepHtml, orderStepHtml, canBuy, newTargets, hauniMeasureText, basisKo, utilityWarnHtml, newUtilityWarns, utilityToast } from "../../apps/web/js/installflow.js";
 
 const M = (stage, need = null, done = false) => ({ stage, need, done });
 
@@ -109,4 +109,13 @@ test("설비 경고 알림: 처음 한 번만, 문장이 바뀌면 다시", () =
   const seen = new Set(first.map((r) => r.key));
   assert.equal(newUtilityWarns(pls, { o_tub: ["급수·배수 없음"] }, seen).length, 0);
   assert.deepEqual(newUtilityWarns([{ placement_id: "pl_1", utility_warn: ["배수 없음"] }], {}, seen).map((r) => r.line), ["배수 없음"]);
+});
+
+test("방금 놓은 제품의 설비 경고는 '놓았어요' 알림을 지우지 않고 뒤에 붙는다", () => {
+  const placed = { id: "pl_1", text: "LG 스탠바이미 2를 공간에 놓았어요" };
+  assert.equal(utilityToast(placed, { id: "pl_1", line: "근처에 콘센트가 없어요" }, "LG 스탠바이미 2"),
+    "LG 스탠바이미 2를 공간에 놓았어요 · 근처에 콘센트가 없어요");
+  // 다른 것을 옮겨 생긴 경고는 예전처럼 이름: 경고
+  assert.equal(utilityToast(placed, { id: "pl_2", line: "배수 없음" }, "식기세척기"), "식기세척기: 배수 없음");
+  assert.equal(utilityToast(null, { id: "pl_1", line: "배수 없음" }, "식기세척기"), "식기세척기: 배수 없음");
 });

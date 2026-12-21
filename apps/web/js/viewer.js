@@ -48,7 +48,7 @@ import { ensureF2, f2Of } from "./furniture2.js";
 import { createF2Controller, f2Parts } from "./rigs/furniture2.js";
 import { sunLevels } from "./sunlight.js";
 import { coveredSkip, quietSkip } from "./framegate.js";
-import { createEdgePan, perspectiveWorldPerPixel } from "./edgepan.js";
+import { createEdgePan, nearOffset, perspectiveWorldPerPixel } from "./edgepan.js";
 import { createVisibleFloorOrigin } from "./previeworigin.js";
 import { longPress } from "./boxselect.js";
 import { endGrow, slab, slabOfPlacement } from "./wallcorner.js";
@@ -3478,10 +3478,10 @@ export function makeViewer(el, handlers = {}) {
       }
       return f ? [f.x, f.z] : null;
     },
-    lookAt([x, z]) {
+    lookAt([x, z], near = Infinity) { // near(m): 그보다 멀리서 보고 있었으면 그 거리까지 다가간다
       if (walk || !Number.isFinite(x) || !Number.isFinite(z)) return;
       const target = new THREE.Vector3(x, 0.8, z);
-      camGlide = { target, pos: target.clone().add(cam.position.clone().sub(ctl.target)) };
+      camGlide = { target, pos: target.clone().add(new THREE.Vector3(...nearOffset(cam.position.clone().sub(ctl.target).toArray(), near))) };
     },
     /** 방 전체 보기의 방향을 평면도와 맞춘다. 아직 방을 안 잡았으면 처음 잡을 때 쓰고, 이미 잡았는데 각도가 바뀌면 다시 잡는다 */
     setTurn(deg) { if (deg === viewTurn) return; viewTurn = deg; if (framed && !keepCam && !walk) frame(); },
