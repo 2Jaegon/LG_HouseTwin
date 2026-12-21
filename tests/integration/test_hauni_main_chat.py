@@ -11,6 +11,17 @@ def ask(house, prompt, **context):
     return client.post(f"/api/projects/{pid}/assist", json={"prompt": prompt, "main_chat": context})
 
 
+def test_main_finish_schema_offers_white_wood_as_a_style_choice():
+    from core.ai_main_hauni import Decision
+    from core.ai_reference import _gemini_schema
+
+    schema = _gemini_schema(Decision.model_json_schema())
+    style = schema["$defs"]["CurrentEdit"]["properties"]["style"]
+    string_variants = [variant for variant in style["anyOf"] if variant.get("type") == "string"]
+    assert len(string_variants) == 1
+    assert {"white", "white_wood", "nordic"} <= set(string_variants[0]["enum"])
+
+
 def test_typed_main_chat_uses_the_model_path_without_a_legacy_fallback(living, monkeypatch):
     _, service, pid, _ = living
     before = service.get_project(pid)

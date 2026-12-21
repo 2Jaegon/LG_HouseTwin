@@ -1,7 +1,7 @@
 """Decisions for the main editor's Hauni chat."""
 from __future__ import annotations
 
-from typing import Annotated, Literal
+from typing import Annotated, Literal, get_args
 
 from pydantic import BaseModel, ConfigDict, Field, FiniteFloat
 
@@ -11,6 +11,7 @@ from .ai_products import ProductIntent
 Stage = Literal["area", "appliances", "furniture", "construction", "finish", "preview"]
 Style = Literal["nordic", "french_classic", "mediterranean", "modern", "minimal", "natural",
                 "white", "dark", "hotel", "vintage"]
+CurrentStyle = Literal[*get_args(Style), "white_wood"]
 Construction = Literal["keep", "furniture", "utilities"]
 Surface = Literal["cabinet", "door", "wall", "floor"]
 
@@ -40,7 +41,9 @@ class CatalogFilter(ProductIntent):
 class CurrentEdit(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    style: Style | Literal["white_wood"] | None = None
+    style: CurrentStyle | None = Field(
+        None, description="화이트 우드처럼 흰색과 밝은 목재를 함께 쓰는 마감은 white_wood, 흰색만 원하면 white.",
+    )
     surfaces: list[Surface] = Field(default_factory=list, max_length=4)
     people_count: int | None = Field(None, ge=1, le=12)
     budget_krw: int | None = Field(None, gt=0, le=100_000_000)
@@ -77,7 +80,8 @@ SYSTEM = """너는 LG HouseTwin 메인 하우니야. 사용자 요청의 의미�
 배치는 이 집의 공식 설치 조건과 실측 공간·충돌·문 개폐·통로·전원·급배수를 우선한다. 사진은 분위기와 마감의 참고다.
 사진과 똑같은 평면·제품·위치를 약속하거나, 미확인 설비를 사용할 수 있다고 가정하거나, 확정 가전과 잠금을 풀지 않는다.
 - current_style: 지금 배치의 분위기·마감만 바로 바꿀 때 사용한다. '지금 배치에서 디자인만 화이트 우드로'는
-  current_edit.style=white_wood, surfaces=[cabinet,door,wall,floor]. '벽지만 북유럽풍'은 style=nordic,
+  current_edit.style=white_wood, surfaces=[cabinet,door,wall,floor]. '흰색에 밝은 나뭇결'도 white_wood,
+  목재 없이 흰색만 원할 때는 white다. '벽지만 북유럽풍'은 style=nordic,
   surfaces=[wall]. 배치 전체의 분위기 요청은 네 가지 표면을, 특정 표면만 말하면 그 표면만 선택한다.
   요청에서 특정 영역을 말하거나 명시적으로 가리킨 경우에만 해당 zone_id를 쓴다. 영역 없이 '이 사진처럼 전체
   분위기만 바꿔줘' 또는 사진만 보낸 요청은 집 전체로 zone_id=null이다. 현재 열려 있거나 최근에 골랐던 영역과
