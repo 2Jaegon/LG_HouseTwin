@@ -3284,6 +3284,11 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             was = (tuple(x["center_xz"]), x["yaw_rad"])
             x["center_xz"], x["yaw_rad"], x["wall_id"] = list(pose.center_xz), pose.yaw_rad, pose.wall_id
             x["zone_id"] = None  # 옮긴 순간부터 자유 배치
+            if x.get("catalog_strict") and center_xz is not None and can_sit(prod) and not floats(prod):
+                # 확정 배치도 끌어 옮기면 그 자리 윗면(없으면 바닥)으로. 판정은 적어 둔 받침·높이로 하니 여기서 같이 바꾼다
+                host = surface_under(pose.center_xz, self._tops(room, p, prod, placement_id))
+                x["base_m"], x["on"] = (host["top_m"], host["id"]) if host else (0.0, None)
+                x["installation_surface"] = {"kind": "countertop", "id": host["id"]} if host else None
             if self._inset(x["sku"]):  # 같이 놓은 하부장도 따라온다 (같은 장 그대로, 놓인 모양 그대로)
                 cab = next((y for y in p["scene_state"]["placements"] if y.get("host_of") == placement_id), None)
                 if cab is not None and self._undersink(x["sku"]):  # 정수기 하부장은 같은 장 그대로 따라온다
