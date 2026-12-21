@@ -2148,6 +2148,7 @@ export function openRunEditor(mount, ctx, start = {}) {
   return {
     changeAppliances,beginApplianceChange,finishApplianceChange,
     pickWall,requestClose: askClose,
+    dirty: () => !closed && (st.dirty || !!st.pending),
     select: (pid) => {
       if(closed || selectionChange)return;
       const q = modOf(pid);

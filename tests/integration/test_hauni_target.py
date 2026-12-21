@@ -91,6 +91,30 @@ def test_unknown_hash_and_wall_are_told_not_guessed(svc, pid):
     assert len(svc.get_room(pid).walls) == 4
 
 
+def test_wall_hash_with_cabinet_words_opens_cabinet_design_on_that_wall(svc, pid):
+    h = _hash(svc, pid, "wall", "w1")
+    out = svc.assist(pid, f"#{h} 이 벽에 맞춤장 설계해 줘")
+    assert out["type"] == "target_edit" and not out["changed"]
+    assert out["open_run"] == {"wall_id": "w1"} and "맞춤장" in out["message"]
+    assert svc.get_project(pid)["scene_state"]["placements"] == []  # 설계 창만 연다. 장은 화면에서 놓는다
+
+
+def test_opening_hash_with_cabinet_words_designs_on_its_wall(svc, pid):
+    op = next(o for o in svc.get_room(pid).openings if o.opening_id == "d1")
+    out = svc.assist(pid, f"#{_hash(svc, pid, 'opening', 'd1')} 붙박이장 짜 줘")
+    assert out["open_run"] == {"wall_id": op.wall_id}
+
+
+def test_cabinet_words_without_a_wall_ask_for_a_wall(svc, pid):
+    out = svc.assist(pid, f"#{_hash(svc, pid, 'object', 'o2')} 맞춤장 설계해 줘")
+    assert "open_run" not in out and not out["changed"] and "벽" in out["message"]
+
+
+def test_bare_wall_hash_mentions_cabinet_design(svc, pid):
+    out = svc.assist(pid, f"#{_hash(svc, pid, 'wall', 'w1')}")
+    assert "open_run" not in out and "맞춤장" in out["message"]
+
+
 def test_hash_without_action_says_what_it_is(svc, pid):
     h = _hash(svc, pid, "object", "o2")
     out = svc.assist(pid, f"#{h} 이건 뭐야")
