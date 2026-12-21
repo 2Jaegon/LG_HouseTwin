@@ -1012,6 +1012,7 @@ details[open] > summary > .fbox-arrow { transform: rotate(225deg) translate(-2px
 .flow-step b { font-weight: 700; white-space: nowrap; }
 .flow-step span { color: var(--ink); }
 .flow-step small { grid-column: 2; font-size: 11.5px; color: var(--graphite); }
+.flow-step [data-pin-kind] { grid-column: 2; justify-self: start; margin-top: 4px; }
 .flow-step.t-ok { border-left-color: var(--fit); background: var(--fit-bg); } .flow-step.t-ok b { color: var(--fit); }
 .flow-step.t-cond { border-left-color: var(--warn); background: var(--warn-bg); } .flow-step.t-cond b { color: var(--warn); }
 .flow-step.t-bad { border-left-color: var(--nofit); background: var(--nofit-bg); } .flow-step.t-bad b { color: var(--nofit); }

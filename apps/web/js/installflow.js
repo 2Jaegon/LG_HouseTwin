@@ -69,7 +69,20 @@ export function hauniMeasureText(name, m) {
 
 /** 설비 경고 (서버 recommender/utility.py warn_lines): 근처에 표시한 콘센트·급수·배수가 없거나 신설 후보뿐일 때 한 줄씩 */
 export function utilityWarnHtml(lines) {
-  return (lines || []).map((t) => `<div class="flow-step t-cond" data-utility-warn><b>설비 확인</b><span>${esc(t)}</span></div>`).join("");
+  return (lines || []).map((t) => {
+    const a = utilityWarnAct(t); // 판에는 짧은 판정과 바로 찍는 단추만, 서버 문장은 툴팁으로 (지예: 사이드바엔 숫자·판정만)
+    return a ? `<div class="flow-step t-cond" data-utility-warn><b>설비 확인</b><span title="${esc(t)}. 놓기·판정은 막지 않아요">${esc(a.short)}</span><button type="button" class="chip" data-pin-kind="${a.kind}">${a.label}</button></div>`
+      : `<div class="flow-step t-cond" data-utility-warn><b>설비 확인</b><span>${esc(t)}</span></div>`;
+  }).join("");
+}
+
+const PIN_WORDS = [["콘센트", "power"], ["급수", "water"], ["배수", "drain"]];
+/** 설비 경고 한 줄(utility.py warn_lines)의 짧은 판정과 단추: 빠진 설비 첫 종류의 영역·설비 탭을 연다. 설비 말이 없으면 null */
+export function utilityWarnAct(line) {
+  const t = String(line || ""), hit = PIN_WORDS.filter(([w]) => t.includes(w)).sort((a, b) => t.indexOf(a[0]) - t.indexOf(b[0]));
+  if (!hit.length) return null;
+  const names = hit.map(([w]) => w).join("·"), cand = t.includes("후보");
+  return { kind: hit[0][1], short: cand ? `${names} 신설 필요` : `${names} 표시 없음`, label: `${hit[0][0]} ${cand ? "보기" : "찍기"}` };
 }
 
 /** 새로 생긴 설비 경고 (한 번만 알린다). 경고 문장이 바뀌면(콘센트는 찍었는데 급수가 남음 등) 다시 알린다.
