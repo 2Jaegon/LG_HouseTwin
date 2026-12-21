@@ -70,6 +70,7 @@ from .service_combos import ComboMixin
 from .service_cooktop import CooktopMixin
 from .service_design import DesignMixin
 from .service_design_text import DesignTextMixin
+from .service_main_hauni import MainHauniMixin
 from .service_area_design import AreaDesignMixin
 from .service_doors import DoorMixin
 from .service_fix import FixMixin
@@ -228,7 +229,7 @@ PLAN_SCALE_OK = (0.9, 1.1)  # 치수가 적힌 도면: 스캔을 이 배율 밖�
 
 class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin, CatalogPlacementMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin, GroupMixin, SelectionMixin, KitchenMixin,
               AssemblyMixin, ClosetMixin, LayoutMixin, PlanMixin, AreaMixin, AsmEditMixin, ReferenceMixin, HomeMixin, WallMixin, VisitMixin,
-              AlternativesMixin, SiteMixin, TargetMixin, HandoverMixin, AgentMixin, CabAgentMixin, PaintMixin, FurnitureStyleMixin, DesignTextMixin):
+              AlternativesMixin, SiteMixin, TargetMixin, HandoverMixin, AgentMixin, CabAgentMixin, PaintMixin, FurnitureStyleMixin, DesignTextMixin, MainHauniMixin):
     def __init__(self, storage: Path | None = None, catalog: Catalog | None = None, fit_cfg: FitConfig | None = None,
                  stylist=None, product_reader=None, benefit_client: LgbClient | None = None):
         self.root = Path(storage or config.storage_dir())
@@ -243,6 +244,8 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         self.accounts = Accounts(self.db)
         self._design_proposals = OrderedDict()
         self._design_proposals_lock = RLock()
+        self._main_chat_turns = OrderedDict()
+        self._main_chat_lock = RLock()
         self.progress = Progress()  # 3D로 만드는 동안의 단계 (화면 게이지용)
 
     # ---- 경로 ----
@@ -2166,11 +2169,12 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
 
     CHAT_PRODUCTS = 5
 
-    def _chat_products(self, pid: str, zone_id: str | None, want) -> dict:
+    def _chat_products(self, pid: str, zone_id: str | None, want, *, verified_space=False, sku=None) -> dict:
         """대화에서 읽은 조건으로 찾기. 놓을 자리 치수를 말했으면 거기 들어가는 것만 고른다."""
         conds = want.conditions()
         typed = any(k in conds for k in ("space_w", "space_h", "space_d"))
-        res = self.find(Conditions(**conds, fits_only=typed, sort=want.sort, limit=self.CHAT_PRODUCTS), pid, zone_id)
+        res = self.find(Conditions(**conds, fits_only=typed, verified_space=verified_space and typed,
+                                   sku=sku, sort=want.sort, limit=self.CHAT_PRODUCTS), pid, zone_id)
         return {"engine": want.engine, "conditions": conds, "sort": want.sort, "items": res["items"], "total": res["total"],
                 "zone_id": res["zone_id"], "message": chat_message(conds, res["total"], len(res["items"]), want.sort)}
 
@@ -4073,12 +4077,13 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
                 def zone_fit(p: Product):
                     z = next((z for z in zones if z.purpose in p.zone_fit or kind_of(z.purpose) in p.zone_fit), None)
                     return self._model_fit(room, z, self.catalog.get(p.sku)).to_dict() if z else None
-        visual = [model_review_product(p)[0] for p in self.catalog.products]
-        res = find_products(visual, replace(cond, limit=None), self.fit_cfg, zone_fit)
+        products = (self.catalog.products if cond.verified_space else
+                    [model_review_product(p)[0] for p in self.catalog.products])
+        res = find_products(products, replace(cond, limit=None), self.fit_cfg, zone_fit)
         reviewed = False
         for item in res["items"]:
             prod = self.catalog.get(item["product"]["sku"])
-            review = model_review_for(prod.sku)
+            review = model_review_for(prod.sku) if not cond.verified_space else None
             if review is not None:
                 reviewed = True
                 item["product"] = prod.model_dump()

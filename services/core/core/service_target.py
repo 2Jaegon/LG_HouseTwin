@@ -65,25 +65,53 @@ class TargetMixin:
         match = CLEAR_SCENE.fullmatch(prompt)
         if not match or not (match["all_before"] or match["all_after"]):
             return None
+        return self._clear_current_scene(pid, confirmed_version=confirmed_version)
+
+    def _clear_current_scene(self, pid, *, confirmed_version=None, expected_version=None, main=False):
+        from .accounts import Conflict
+        from .hauni_scoped_furniture import locked_ids, validate_survivors
+
         room, before = self.get_room(pid), self.get_project(pid)
+        version = before["version"]
+        if expected_version is not None and version != expected_version:
+            raise Conflict("그 사이 집이 바뀌었어요. 대상을 다시 확인해 주세요")
         state = before["scene_state"]
-        structures = self.FLOOR_STRUCTURES | {"decor:partition"}
-        placements = [x for x in state["placements"] if x.get("sku") not in structures]
-        hidden = set(state.get("hidden_objects") or [])
-        fixtures = {"stairs", "fireplace", "toilet", "bathtub"}
-        objects = [o.object_id for o in room.objects if o.object_id not in hidden and o.category not in fixtures]
-        ids = {x["placement_id"] for x in placements}
+        if main:
+            from .hauni_main_scene import inventory
+
+            rows = [r for r in inventory(self, pid, room=room, project=before) if r["visible"] and
+                    r["kind"] in {"placement", "object"} and (r["furniture"] or r["appliance"])]
+            ids = {r["id"] for r in rows if r["kind"] == "placement"}
+            objects = [r["id"] for r in rows if r["kind"] == "object"]
+            locks = locked_ids(state)
+        else:
+            structures = self.FLOOR_STRUCTURES | {"decor:partition"}
+            ids = {x["placement_id"] for x in state["placements"] if x.get("sku") not in structures}
+            hidden = set(state.get("hidden_objects") or [])
+            fixtures = {"stairs", "fireplace", "toilet", "bathtub"}
+            objects = [o.object_id for o in room.objects if o.object_id not in hidden and o.category not in fixtures]
+            locks = set(state.get("locked") or [])
         count = len(ids) + len(objects)
         if not count:
             return {"type": "message", "message": "3D 화면에 치울 가구와 가전이 없어요."}
-        if (ids | set(objects)) & set(state.get("locked") or []):
-            return {"type": "message", "message": "고정한 가구나 가전이 있어요. 고정을 풀고 다시 요청해 주세요."}
+        if (ids | set(objects)) & locks:
+            return {"type": "message", "message": "잠긴 가구나 가전이 있어요. 잠금을 풀고 다시 요청해 주세요."
+                    if main else "고정한 가구나 가전이 있어요. 고정을 풀고 다시 요청해 주세요."}
 
-        version = before["version"]
+        if main:
+            if any(owned.get("placement_id") in ids or (owned.get("place") or {}).get("host_id") in ids
+                   for owned in self._home(before)["owned"]):
+                return {"type": "message", "message": "가진 가전과 연결된 항목이 있어요. 가전 연결 상태를 먼저 확인해 주세요."}
+            if any((row.get("on") in ids or row.get("stack_on") in ids or row.get("in_cab") in ids)
+                   and row["placement_id"] not in ids for row in state["placements"]):
+                return {"type": "message", "message": "함께 남을 물건이 연결돼 있어요. 연결 상태를 먼저 확인해 주세요."}
         if confirmed_version != version:
             prefix = "그 사이 집이 바뀌었어요. " if confirmed_version is not None else ""
-            return {"type": "scene_clear", "version": version,
-                    "message": f"{prefix}현재 3D의 가구와 가전 {count}개를 모두 치울까요? 벽·문·창은 그대로예요."}
+            proposal = {"type": "scene_clear", "version": version,
+                        "message": f"{prefix}현재 3D의 가구와 가전 {count}개를 모두 치울까요? 벽·문·창은 그대로예요."}
+            if main:
+                proposal["target_ids"] = [(r["kind"], r["id"]) for r in rows]
+            return proposal
 
         after = copy.deepcopy(before)
         state = after["scene_state"]
@@ -97,8 +125,10 @@ class TargetMixin:
         self._hidden(after).extend(objects)
         self._tidy_groups(after)
         self._rejudge_all(room, after)
+        if main:
+            validate_survivors(before, after, [{"op": "remove", "placement_id": ident} for ident in ids])
         self._asm_remember(before, after)
-        self._save_project(after)
+        self._save_project(after, expected_version=expected_version)
         self._rebuild(pid)
         return {"type": "target_edit", "changed": True, "undo": True,
                 "message": f"가구와 가전 {count}개를 치웠어요. 되돌리기로 한 번에 복구할 수 있어요."}

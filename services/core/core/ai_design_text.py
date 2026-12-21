@@ -81,19 +81,22 @@ class ModelFailed(RuntimeError):
 
 def decide(context: dict, trace_id: str, *, retry: bool = False):
     """Model selection uses the existing provider settings. Failure stays a failure."""
+    return read_decision(context, trace_id, RetryDecision if retry else Decision,
+                         RETRY_SYSTEM if retry else SYSTEM, "design_text",
+                         "HAUNI_DESIGN_TEXT_TIMEOUT_S", phase="retry" if retry else "decision")
+
+
+def read_decision(context, trace_id, schema, system, channel, timeout_key, *, phase="decision"):
     log = logging.getLogger(__name__)
     provider = ai_style.pick_provider()
     if provider is None:
-        log.info("design_text model trace=%s result=unavailable", trace_id)
+        log.info("%s model trace=%s result=unavailable", channel, trace_id)
         raise ModelFailed
     model = ai_style.MODEL if provider == "claude" else ai_style.chat_model(provider)
-    schema = RetryDecision if retry else Decision
-    system = RETRY_SYSTEM if retry else SYSTEM
     user = [{"role": "user", "content": json.dumps(context, ensure_ascii=False)}]
-    log.info("design_text model trace=%s provider=%s model=%s phase=%s", trace_id, provider, model,
-             "retry" if retry else "decision")
+    log.info("%s model trace=%s provider=%s model=%s phase=%s", channel, trace_id, provider, model, phase)
     try:
-        timeout = float(os.getenv("HAUNI_DESIGN_TEXT_TIMEOUT_S", "20"))
+        timeout = float(os.getenv(timeout_key, "20"))
         if provider == "claude":
             import anthropic
 
@@ -117,8 +120,8 @@ def decide(context: dict, trace_id: str, *, retry: bool = False):
             )
         result = schema.model_validate(result)
     except Exception as error:
-        log.warning("design_text model trace=%s result=failed error=%s", trace_id, type(error).__name__)
+        log.warning("%s model trace=%s result=failed error=%s", channel, trace_id, type(error).__name__)
         raise ModelFailed from None
     used_model = response.model if re.fullmatch(r"[A-Za-z0-9._:-]{1,100}", response.model or "") else model
-    log.info("design_text model trace=%s result=ok model=%s", trace_id, used_model)
+    log.info("%s model trace=%s result=ok model=%s", channel, trace_id, used_model)
     return result
