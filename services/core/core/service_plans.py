@@ -1008,30 +1008,46 @@ class PlanMixin:
             if island_shapes is not None:
                 island_shapes = [shape for shape in island_shapes if shape != "dining_recess"]
         check = None
+
+        def hold(items):
+            """이동을 허용한 기존 가전 중 지금은 제자리에 둘 것을 held_existing에 적고, 옮겨도 되는 것만 돌려준다."""
+            if not furniture_review:
+                return items
+            from .kitchen_rearrange import hold_reason
+            scene = p0["scene_state"]
+            checks = ((scene.get("kitchen") or {}).get("planning_site") or {}).get("site_checks") or {}
+            locked = set(scene.get("locked") or []) | set(keep_objects)
+            movable = []
+            for p in items:
+                ident, sku = p["placement_id"], p["sku"]
+                reason = None
+                if ident in locked or p.get("locked") or p.get("in_cab") in locked or p.get("stack_on") or p.get("on"):
+                    reason = "고정된 위치 또는 연결된 가전 유지"
+                elif not photo_mode:
+                    # 기존 장 안 빌트인, 급배수·전원 연결 가전은 실측·현장 확인 전에는 옮기지 않는다 (kitchen_rearrange)
+                    reason = hold_reason(self._cat(sku), p, checks)
+                if reason:
+                    held_existing.append({"id": ident, "sku": sku, "reason": reason})
+                else:
+                    movable.append(p)
+            return movable
+
         if selected and kitchen_confirmation is not None:
             check, live_move = kitchen_check(pid, selected, room, p0["scene_state"], kitchen_confirmation, self._cat, clear)
             if check["missing"]:
                 return {"kitchen_check": check}
-            if furniture_review:
-                scene = p0["scene_state"]
-                checks = ((scene.get("kitchen") or {}).get("planning_site") or {}).get("site_checks") or {}
-                locked = set(scene.get("locked") or []) | set(keep_objects)
-                movable = []
-                for p in live_move:
-                    ident, sku = p["placement_id"], p["sku"]
-                    cat = self._cat(sku)
-                    reason = None
-                    if ident in locked or p.get("locked") or p.get("in_cab") in locked or p.get("stack_on") or p.get("on"):
-                        reason = "고정된 위치 또는 연결된 가전 유지"
-                    elif not photo_mode and cat == "dishwasher" and (checks.get("dishwasher_connections") or {}).get("state") != "ok":
-                        reason = "기존 식기세척기 급배수 연결 위치 확인 필요"
-                    if reason:
-                        held_existing.append({"id": ident, "sku": sku, "reason": reason})
-                    else:
-                        movable.append(p)
-                live_move = movable
+            live_move = hold(live_move)
             skus = [*kitchen_confirmation["new_skus"], *(p["sku"] for p in live_move)]
             reuse_ids = [p["placement_id"] for p in live_move]
+        elif furniture_review and reuse_ids:
+            # 확인 질문 없이 reuse_ids를 바로 받은 경우도 같은 보류 규칙. 보류한 기존 가전은 제자리에 두고 새로 한 대 더 넣지 않는다
+            placed = {p["placement_id"]: p for p in p0["scene_state"].get("placements") or []}
+            moving = {p["placement_id"] for p in hold([placed[i] for i in reuse_ids if i in placed])}
+            skus = list(skus)
+            for i in reuse_ids:
+                if i in placed and i not in moving and placed[i]["sku"] in skus:
+                    skus.remove(placed[i]["sku"])
+            reuse_ids = [i for i in reuse_ids if i not in placed or i in moving]
         if furniture_review and reuse_ids is None:
             reuse_ids = []  # 현재 자리에 있는 동일 SKU도 이동에 동의한 경우에만 사용한다.
         photo = None
@@ -1346,6 +1362,11 @@ class PlanMixin:
             if c.get("assessment"):
                 c["score"]["total"]=None
                 c["score"]["ranking"]="installation_movement_aesthetics"
+        if furniture_review and not photo_mode:
+            # 설치·통로·동선·수납이 비슷하면 기존 물건을 덜 옮기는 안이 앞 (plan_select.order_key)
+            from .kitchen_rearrange import with_moves_rank
+            for c in full + cleared:
+                with_moves_rank(c)
         if not_placed:
             full=[]  # 지원하지 못한 추가 수량을 누락한 후보를 정상 추천하지 않는다.
         if scope == "kitchen":

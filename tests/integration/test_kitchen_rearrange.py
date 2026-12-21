@@ -259,6 +259,20 @@ def test_connected_dishwasher_is_held_until_connections_are_confirmed(home):
     unit = next(p for p in preview["scene_state"]["placements"] if p["placement_id"] == dw["placement_id"])
     assert unit["center_xz"] == dw["center_xz"] and not unit.get("in_cab")
 
+    # 확인 질문 없이 reuse_ids만 바로 보내도 같은 보류 규칙을 거친다 (API 직접 호출)
+    direct = client.post(f"/api/projects/{pid}/assembly/plans", json={
+        "scope": "kitchen", "zone_id": zid, "skus": [FRIDGE, COOK, DW], "furniture_review": True,
+        "reuse_ids": [dw["placement_id"]]}).json()
+    assert [x["id"] for x in direct["held_existing"]] == [dw["placement_id"]]
+    assert direct["candidates"], direct["note"]
+    assert not any(x["id"] == dw["placement_id"] for x in direct["candidates"][0]["rearrangement"]["moved"])
+    assert not direct["candidates"][0]["apps"].get("dishwasher")  # 보류한 식기세척기 대신 새 한 대를 넣지 않는다
+
+    # 스캔에서 짐작한 연결은 확인이 아니다
+    service.update_kitchen_planning_context(pid, {"site_checks": {"dishwasher_connections": {
+        "state": "ok", "origin": "scan", "source": "스캔"}}})
+    assert _plans(client, pid, zid, [FRIDGE, COOK], [(dw, "move")])["held_existing"]
+
     service.update_kitchen_planning_context(pid, {"site_checks": {"dishwasher_connections": {
         "state": "ok", "origin": "measured", "source": "현장 확인"}}})
     confirmed = _plans(client, pid, zid, [FRIDGE, COOK], [(dw, "move")])
