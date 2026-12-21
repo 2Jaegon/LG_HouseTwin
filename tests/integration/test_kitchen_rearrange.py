@@ -10,7 +10,7 @@ from api import main
 from core.models import Room, RoomObject
 from core.service import Service
 
-FRIDGE, DW, COOK = "G646MEE021", "DUB61TBE", "BEI3HRBLE"
+FRIDGE, DW, COOK = "G646GBB341", "DUB61TBE", "BEI3HRBLE"
 # 벽 1(z=0)에만 닿는 주방. 식탁이 벽 1 앞 통로를 막고 있다.
 ZONE = [[0.3, 0], [5.7, 0], [5.7, 4.0], [0.3, 4.0]]
 TABLE = RoomObject(object_id="table", category="table", position=(3.0, .37, .78), bbox_m={"w": 2.1, "h": .74, "d": .8})
@@ -46,9 +46,9 @@ def home(tmp_path):
         main.app.dependency_overrides.clear()
 
 
-def _fridge(service, pid, xz=(5.1, 2.2)):
-    service.place_at(pid, FRIDGE, list(xz), yaw_rad=-math.pi / 2, snap=False)
-    return next(p for p in service.get_project(pid)["scene_state"]["placements"] if p["sku"] == FRIDGE)
+def _fridge(service, pid, xz=(5.1, 2.2), sku=FRIDGE):
+    service.place_at(pid, sku, list(xz), yaw_rad=-math.pi / 2, snap=False)
+    return next(p for p in service.get_project(pid)["scene_state"]["placements"] if p["sku"] == sku)
 
 
 def _plans(client, pid, zid, new, existing=(), **extra):
@@ -83,7 +83,7 @@ def test_appliance_choice_preserves_the_existing_unit_when_all_products_fit(home
                for p in preview["scene_state"]["placements"])
 
 
-def test_appliance_choice_previews_both_paths_and_only_replaces_on_apply(tmp_path):
+def test_appliance_choice_previews_keeping_the_fridge_if_no_replacement_fits(tmp_path):
     zone = [[.4, 0], [4.05, 0], [4.05, 3.0], [.4, 3.0]]
     try:
         client, service, pid, zid = _home(tmp_path, [], zone)
@@ -104,20 +104,35 @@ def test_appliance_choice_previews_both_paths_and_only_replaces_on_apply(tmp_pat
         refused = client.post(f"/api/projects/{pid}/assembly/candidates/apply",
                               json={"spec": keep["candidate"]["spec"], "apps": keep["candidate"]["apps"]}).json()
         assert not refused["ok"] and refused["issues"][0]["code"] == "partial_plan"
-        replacement = choice["replacement"]
+        assert choice["replacement"] is None
+        assert service.get_project(pid)["scene_state"] == before
+    finally:
+        main.app.dependency_overrides.clear()
+
+
+def test_appliance_choice_only_replaces_on_apply_with_verified_motion(tmp_path):
+    try:
+        client, service, pid, zid = _home(tmp_path, [], ZONE)
+        original_sku = "G646MEE021"
+        fridge = _fridge(service, pid, sku=original_sku)
+        before = copy.deepcopy(service.get_project(pid)["scene_state"])
+        result = _plans(client, pid, zid, [DW, COOK], [(fridge, "move")], offer_appliance_replacement=True,
+                        island_shapes=[], island_functions=[])
+        assert not result["candidates"]
+        replacement = result["appliance_choice"]["replacement"]
+        assert replacement["sku"] == FRIDGE
         alternative = replacement["candidate"]
-        assert service._modeled_installation(service.catalog.get(replacement["sku"]))
         preview = _preview(client, pid, alternative)
         assert preview["ok"], preview
         planned = {p["sku"] for p in preview["scene_state"]["placements"] if not p.get("cab")}
-        assert {DW, COOK, replacement["sku"]} <= planned and FRIDGE not in planned
+        assert {DW, COOK, FRIDGE} <= planned and original_sku not in planned
         assert service.get_project(pid)["scene_state"] == before
         apply = client.post(f"/api/projects/{pid}/assembly/candidates/apply",
                             json={"spec": alternative["spec"], "apps": alternative["apps"]}).json()
         assert apply["assembly_result"]["ok"], apply
         assert client.post(f"/api/projects/{pid}/assembly/undo").status_code == 200
         restored = service.get_project(pid)["scene_state"]["placements"]
-        assert [(p["placement_id"], p["sku"]) for p in restored] == [(fridge["placement_id"], FRIDGE)]
+        assert [(p["placement_id"], p["sku"]) for p in restored] == [(fridge["placement_id"], original_sku)]
     finally:
         main.app.dependency_overrides.clear()
 

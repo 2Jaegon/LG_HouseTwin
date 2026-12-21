@@ -14,11 +14,21 @@ export function finishRole(cab, role, partName = "") {
 }
 
 export function withSurfaceTint(cab, slot, material) {
-  if (!["front", "top", "side"].includes(slot)) return material;
+  if (!["front", "top", "side", "body"].includes(slot)) return material;
   const tint = cab?.finish_tints?.[slot];
-  return tint && tint.id === cab?.finish?.[slot] && tint.id === material?.id
-    && typeof tint.hex === "string" && /^#[0-9a-f]{6}$/i.test(tint.hex)
-    ? { ...material, hex: tint.hex.toUpperCase() } : material;
+  if (!tint || tint.id !== cab?.finish?.[slot] || tint.id !== material?.id
+    || typeof tint.hex !== "string" || !/^#[0-9a-f]{6}$/i.test(tint.hex)) return material;
+  const appearance = { ...material, hex: tint.hex.toUpperCase() };
+  if (["wood", "metal", "stone_veined"].includes(material.kind)) {
+    if (material.kind === "metal") appearance.sampled = true;
+    if (["h", "v", "diag"].includes(tint.grain)) appearance.grain = tint.grain;
+    if (["fine", "medium", "bold"].includes(tint.pattern)) appearance.pattern = tint.pattern;
+    if (typeof tint.detail_hex === "string" && /^#[0-9a-f]{6}$/i.test(tint.detail_hex)) {
+      if (material.kind === "wood") appearance.grain_hex = tint.detail_hex.toUpperCase();
+      if (material.kind === "stone_veined") appearance.vein_hex = tint.detail_hex.toUpperCase();
+    }
+  }
+  return appearance;
 }
 
 /** 마감 항목 → 재질 값. map은 cabinet3d.js의 캔버스 무늬 이름 (사진 픽셀 없이 코드로 그린 무늬) */
@@ -31,7 +41,13 @@ export function matSpec(f) {
     case "stone_veined": return { type: "physical", roughness: 0.3, metalness: 0, clearcoat: 0.45, map: "vein", transparent: false };
     case "travertine": return { type: "standard", roughness: 0.55, metalness: 0, clearcoat: 0, map: "travertine", transparent: false };
     case "plaster": return { type: "standard", roughness: 0.9, metalness: 0, clearcoat: 0, map: "plaster", transparent: false };
-    case "metal": return { type: "standard", roughness: id === "black" ? 0.45 : 0.28, metalness: id === "black" ? 0.4 : 0.95, clearcoat: 0, map: null, transparent: false };
+    case "metal": {
+      const brushed = Boolean(f?.grain || /^steel.*brushed/.test(id ?? ""));
+      if (f.sampled && brushed) return { type: "physical", roughness: 0.34, metalness: 0.8,
+        anisotropy: 0.55, clearcoat: 0.1, map: "brushed", transparent: false };
+      return { type: "standard", roughness: id === "black" ? 0.45 : 0.28, metalness: id === "black" ? 0.4 : 0.95,
+        clearcoat: 0, map: brushed ? "brushed" : null, transparent: false };
+    }
     case "light": return { type: "standard", roughness: 0.4, metalness: 0, clearcoat: 0, map: null, transparent: false, emissive: true };
     case "glass":
     case "glass_ribbed":

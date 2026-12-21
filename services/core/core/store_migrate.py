@@ -23,7 +23,7 @@ def backup_sqlite(path: Path) -> Path:
     path = Path(path)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     out = path.with_name(f"{path.name}.pre-postgres-{stamp}")
-    src = sqlite3.connect(f"file:{path.as_posix()}?mode=ro", uri=True)
+    src = sqlite3.connect(f"{path.resolve().as_uri()}?mode=ro", uri=True)
     dst = sqlite3.connect(out)
     try:
         src.backup(dst)  # WAL에만 있는 최근 쓰기까지 담는다
@@ -46,7 +46,7 @@ def migrate(sqlite_path: Path, dst, force: bool = False) -> dict:
         if n:
             raise TargetNotEmpty(f"Postgres에 문서가 이미 {n}개 있습니다. 전환 전에 다시 넣을 때만 --force")
     backup = backup_sqlite(sqlite_path)
-    src = sqlite3.connect(f"file:{Path(backup).as_posix()}?mode=ro", uri=True)  # 백업에서 읽어 운영 파일엔 손대지 않음
+    src = sqlite3.connect(f"{backup.resolve().as_uri()}?mode=ro", uri=True)  # 백업에서 읽어 운영 파일엔 손대지 않음
     try:
         docs = src.execute("SELECT kind, id, parent, body, updated_at FROM docs ORDER BY rowid").fetchall()
         counters = src.execute("SELECT name, value FROM counters").fetchall()

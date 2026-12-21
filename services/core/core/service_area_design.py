@@ -9,6 +9,7 @@ import math
 from recommender import style_ref
 from recommender.runs import frame, preset_cfg, presets, to_s
 from .kitchen_area import check_zone, foot, in_poly, poly_area, polygon_inside
+from .service_asm_edit import PROFILE_FINISH_SLOTS
 
 
 def inside_placement(placement, polygon):
@@ -518,9 +519,11 @@ class AreaDesignMixin:
         if why:
             raise Invalid(why)
         action = request["action"]
+        profile_id = request.get("design_profile_id")
+        if any(request.get(k) for k in (*PROFILE_FINISH_SLOTS, "photo_finish_samples")) and (not profile_id or action != "finishes"):
+            raise Invalid("부위별 마감을 적용할 주방 디자인 프로필을 선택해 주세요")
         if action == "cabinet_finishes":
             return self._area_cabinet_finishes(room, p, selected, request, commit)
-        profile_id = request.get("design_profile_id")
         if profile_id and (action != "finishes" or selected["purpose"] != "kitchen"):
             raise Invalid("장 마감 프로필은 주방 영역의 마감 미리보기에서만 쓸 수 있어요")
         fingerprint = self._area_design_fingerprint(room, p, selected, request)
@@ -573,7 +576,7 @@ class AreaDesignMixin:
                 photo_labels.append("선택 영역의 벽 타일 마감 반영")
         if profile_id:
             _, ids = self._asm_apply_profile(q, profile_id, selected,
-                preserve_finishes=request.get("preserve_finishes"), preview=True)
+                preserve_finishes=request.get("preserve_finishes"), preview=True, finish_ids=request)
             assessment = self._profile_rejudge(room, before_finish, q, selected, ids)
             if assessment["installation"]["status"] == "check":
                 issues.append({"code": "installation_check", "level": "check", "label": "바꾼 장의 설치와 문 열림은 현장에서 확인해 주세요"})

@@ -4,7 +4,7 @@ import { josa } from "./wallbuild.js";
 import { kitchenCheckHtml, kitchenQuestions, needsKitchenCheck } from "./kitchencheck.js";
 import { skusOf as appsList } from "./planclient.js";
 // 벽면 맞춤가구 패널의 시작 흐름: 범위 → 벽 → 가전 여러 개 → 배치안 미리보기 → 적용 (docs/builtin-layout/PROGRESS.md 2026-12-03)
-// 사진은 디자인 방향만 고르고 배치·판정은 서버 규칙 엔진(/assembly/plans)이 계산한다. '이 배치안 적용'을 눌러야 저장.
+// 하우니의 마지막 단계에서는 서버가 사진을 읽어 배치를 제안하고 같은 설치 검사를 거친다.
 // 여기는 상태 → HTML (순수 함수, node 테스트용)과 상태 바꾸기만. 서버 호출·3D는 wallrun.js가 한다.
 import { editorHtml, zoneSummaryHtml, zonePickerHtml } from "./kitchenarea.js";
 import { normalizeSite, siteHtml } from "./kitchensite.js";
@@ -151,6 +151,13 @@ export function planRequest(fs) {
   if (fs.hauni) req.reuse_ids = reuseIds(fs); // 고르지 않은 기존 가전은 옮기지 않는다 (서버 _asm_reuse_apps)
   if (fs.scope === "kitchen") {
     const review = usesFurnitureReview(fs);
+    if (furnitureReviewStep(fs) === "finish" && !fs.photoDesign && !fs.kitchen_finish_only) {
+      req.ai_kitchen = {
+        ...(fs.design_profile_id ? { profile_id: fs.design_profile_id } : {}),
+        ...(fs.finish?.length ? { words: [...fs.finish] } : {}),
+        ...fs.aiKitchenStyle,
+      };
+    }
     req.island_functions = [...fs.island_functions];
     const shapes = fs.island_shapes ?? ISLAND_SHAPES.map(([id])=>id);
     req.island_shapes = shapes.filter(id => (fs.island_shapes !== null && !review) ||
@@ -206,7 +213,10 @@ function rearrangementHtml(r) {
   return `<div class="pfl-rearrange">${row("옮긴 기존 물건", moved)}${row("제자리에 둔 물건", kept, true)}${row("새로 넣은 가전·빌트인", addedLabels(r.added))}${asList(r.removed).length ? row("치우는 물건", r.removed.map(x => x.label)) : ""}${asList(r.checks).length ? row("확인 필요", r.checks) : ""}</div>`;
 }
 export const runLabel = (scope) => (scope === "wall" ? "이 벽 배치안 보기" : "주방 전체 배치안 보기");
-export const samePlanRequest = (fs, req) => JSON.stringify(planRequest(fs)) === JSON.stringify(req) && planRequest(fs)._context === req._context;
+export const samePlanRequest = (fs, req) => {
+  const current = planRequest(fs);
+  return current._context === req._context && JSON.stringify(current) === JSON.stringify(req);
+};
 /** ['수납장', '수납장', '거실장'] → '수납장 2개, 거실장' */
 export function countKo(labels) {
   const n = new Map();
@@ -472,13 +482,13 @@ function flowBody(fs, h) {
   const context = `<section class="pfl-step" data-panel-section="site"><h4>${fs.hauni&&fs.areaFirst?"설계 조건":fs.externalAppliances?"배치 조건 확인":"기존 가구·설비 확인"}</h4>${fs.contextError ? `<p class="pfl-err">${esc(fs.contextError)}</p><button class="ghost small" data-pf-context-retry>기존 가구 다시 읽기</button>` : fs.contextLoading ? '<p class="hint-sm">영역의 벽과 기존 가구를 확인하는 중…</p>' : ""}${structure}${fs.externalAppliances?dining:""}${!fs.hauni||!fs.areaFirst||fs.plans?siteHtml(fs):''}${preferences}</section>`;
   const finishPreview = fs.hauni && fs.areaFirst && fs.scope === "kitchen" && fs.areaAction === "finishes"
     && (fs.areaPreview || fs.areaBusy || fs.areaError);
-  const run = (fs.hauni ? h.designPrefs?.() || "" : "") + (finishPreview ? "" : planResultsHtml(fs,h));
+  const run = (fs.hauni ? h.designPrefs?.() || "" : "") + (finishPreview || fs.kitchen_finish_only ? "" : planResultsHtml(fs,h));
   return fs.hauni ? `<div class="pfl">${scope}${selection}${apps}${context}${run}</div>` : `<div class="pfl">${applianceSummary}${scope}${selection}${context}${apps}${run}${manual}</div>`;
 }
 
 function furnitureReviewHtml(fs) {
   const step = furnitureReviewStep(fs);
-  if (!step || step === "construction") return "";
+  if (!step || step === "construction" || (step === "finish" && fs.kitchen_finish_only)) return "";
   const selecting = step === "furniture";
   return `<section class="pfl-step" data-panel-section="furniture-review">
     <button type="button" class="primary" ${selecting ? "data-hd-furniture-complete" : "data-hd-start-preview"}${!planReady(fs)||fs.busy ? " disabled" : ""}>${selecting ? "가구 선택 완료" : "미리보기"}</button>
@@ -567,6 +577,7 @@ export function plansHtml(fs, h) {
   const k = r.conflicts;
   const conflict = !k ? "" : `<div class="pfl-conflict" role="status"><p class="pfl-msg">${esc(k.message)}</p><p class="pfl-sub"><b>함께 걸린 조건</b></p><ul class="pfl-checks">${asList(k.conditions).map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="pfl-sub"><b>이 중 하나를 바꾸면 돼요</b></p><ul class="pfl-checks">${asList(k.relax).map(x=>`<li>${esc(x.label)} <small>${x.verified ? "계산해 본 방법" : "아직 계산하지 않은 제안"}</small></li>`).join("")}</ul></div>`;
   const note = r.note && !k ? `<p class="pfl-msg">${esc(r.note)}</p>` : "";
+  const aiError = typeof r.ai_error === "string" && r.ai_error ? `<p class="pfl-err" role="status">${esc(r.ai_error)}</p>` : "";
   const review = usesFurnitureReview(fs);
   const cp = asList(r.clear_plans);
   const normal = r.candidates.filter(c=>!installationExcluded(c.assessment?.installation));
@@ -584,6 +595,9 @@ export function plansHtml(fs, h) {
   const cards = first.map((c) => cardHtml(c, fs, h, false)).join("")
     + (more.length ? `<button class="ghost small pfl-more" data-pf-more aria-expanded="${open}">${open ? "다른 안 접기" : `다른 안 ${more.length}개 더 보기`}</button>${open ? more.map((c) => cardHtml(c, fs, h, false)).join("") : ""}` : "");
   const order = (r.conditions?.priority === "storage" ? "설치 → 통행 → 수납·작업대 → 동선" : "설치 → 통행 → 동선 → 수납·작업대") + " → 미관(앞선·높이 맞춤)";
+  const comparison = furnitureReviewStep(fs) === "finish" && !fs.photoDesign
+    ? "설치 규격과 문 열림을 먼저 확인해요. 동선은 배치안을 비교할 때 참고해요."
+    : `${order} 순서로 비교해요. 필수 배치 조건을 충족하지 못한 안은 제외해요.${review ? " 비슷한 안이면 기존 물건을 덜 옮기는 안이 앞이에요." : ""}`;
   const part = r.partial.length ? `<details class="pfl-part"${r.candidates.length ? "" : " open"}><summary>일부 가전만 넣은 안 ${r.partial.length}개 <small>고른 가전이 다 들어가지 않아요</small></summary>${r.partial.map((c) => cardHtml(c, fs, h, true)).join("")}</details>` : "";
   const clearPart = cp.length ? `<details class="pfl-part pfl-clear"${(review ? normal : r.candidates).length ? "" : " open"}><summary>치우면 되는 안 ${cp.length}개 <small>${review ? "치울 가구를 확인해 주세요" : "벽 앞 스캔 가구를 숨기고 놓아요"}</small></summary>${cp.map((c) => cardHtml(c, fs, h, false)).join("")}</details>` : "";
   const work = (r.work_plans || []).length ? `<details class="pfl-part"${r.candidates.length ? "" : " open"}><summary>공사 검토안 ${r.work_plans.length}개</summary>${r.work_plans.map(c => cardHtml({ ...c, can_apply: false }, fs, h, false)).join("")}</details>` : "";
@@ -598,7 +612,7 @@ export function plansHtml(fs, h) {
     <ul class="pfl-un">${(c.blocking || []).map(s => `<li>${esc(s)}</li>`).join("")}</ul>
     <ol>${(c.actions || []).map(s => `<li>${esc(s)}</li>`).join("")}</ol></article>`).join("");
   const head = `<p class="pfl-count">배치안 ${completeCount}개${review && cp.length ? ` · 가구를 치우면 가능한 안 ${cp.length}개` : ""}${more.length ? ` · 먼저 ${first.length}개` : ""}${adjustments ? ` · 조정안 ${r.adjustments.length}개` : ""}${r.scope === "kitchen" ? ` · 쓸 수 있는 벽 ${r.walls_allowed.map((w) => h.wallNo(w)).join("·")}${r.walls_from === "zone" ? " (그린 주방 영역)" : r.walls_from === "picked" ? " (직접 고른 벽)" : ""}` : ""}</p>`;
-  return `${head}<p class="hint-sm">${order} 순서로 비교해요. 필수 배치 조건을 충족하지 못한 안은 제외해요.${review ? " 비슷한 안이면 기존 물건을 덜 옮기는 안이 앞이에요." : ""}</p>${review ? clearPart : ""}${draft}${np}${conflict}${note}${searchLimit}${ex}<div class="pfl-cards">${cards}</div>${review ? "" : dining}${problems}${rejectedPlansHtml(rejected,fs,h,!normal.length)}${review ? "" : clearPart}${part}${work}${adjustments}`;
+  return `${head}<p class="hint-sm">${comparison}</p>${review ? clearPart : ""}${draft}${np}${aiError}${conflict}${note}${searchLimit}${ex}<div class="pfl-cards">${cards}</div>${review ? "" : dining}${problems}${rejectedPlansHtml(rejected,fs,h,!normal.length)}${review ? "" : clearPart}${part}${work}${adjustments}`;
 }
 
 /** 카드 id로 카드 찾기 (전체·일부 둘 다) */

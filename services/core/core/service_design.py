@@ -20,7 +20,6 @@ import re
 from functools import lru_cache
 
 from recommender import household, style_ref
-from recommender.appliance_motion import models as motion_models, motion_applicable
 from recommender.cabinet import palette as cab_palette
 from recommender.cmf import delta_e2000, hex_to_lab
 from recommender.finishes import rank_finishes
@@ -123,24 +122,29 @@ class DesignMixin:
             cats = [c for c in household.default_kitchen(household.people_of(h["profile"])[0]) if c not in owned]
             notes.append(f"살 주방 가전을 몰라 {ro('·'.join(SLOTS[CAT_SLOT[c]]['label'] for c in cats))} 골랐어요")
         fixed = {x["category"]: x["sku"] for x in planned if x.get("sku")}
-        moving = motion_models()
         ranked = recommend_appliances(self.catalog.products, planning_context(room, p, None), [])
-        options = {}  # 품목마다 후보: 온보딩에서 고른 모델 하나, 아니면 패널 추천 순서에서 공식 설치 기준 있는 것 먼저 4개
+        price = lambda sku: self.catalog.get(sku).price_krw or 0  # noqa: E731
+        options = {}
         for cat in cats:
             if fixed.get(cat):
                 options[cat] = [fixed[cat]]
                 continue
-            rows = [r["sku"] for r in ranked if r["category"] == cat]
-            # 공식 설치 기준이 있는 모델 먼저, 그다음 문·서랍 움직임 자료가 있는 모델 먼저 (없으면 배치 검토가 '확인 필요'로 막힌다)
-            unseen = lambda x: x not in moving and motion_applicable(self.catalog.get(x))  # noqa: E731
-            options[cat] = sorted(rows, key=lambda x: (not self.cab_rules.get(x), unseen(x)))[:4]
+            rows = [r["sku"] for r in ranked if r["category"] == cat and self._has_kitchen_motion_evidence(r["sku"])]
+            if cat == "cooktop":
+                rows = [sku for sku in rows if self.catalog.get(sku).install_type == "built_in"]
+            if cat in ("refrigerator", "kimchi_refrigerator"):
+                rows = [sku for sku in rows if self.catalog.get(sku).install_type in ("built_in", "built_in_look")]
+            options[cat] = sorted(rows, key=lambda sku: not self.cab_rules.get(sku))[:4]
+            if budget:
+                cheapest = min((sku for sku in rows if price(sku)), key=price, default=None)
+                if cheapest and cheapest not in options[cat]:
+                    options[cat].append(cheapest)
             if not options[cat]:
                 left.append(f"{josa(SLOTS[CAT_SLOT[cat]]['label'], '은는')} 이 집에 맞는 모델이 없어 뺐어요")
                 del options[cat]
-        price = lambda sku: self.catalog.get(sku).price_krw or 0  # noqa: E731
         pick = {c: v[0] for c, v in options.items()}
         if budget and sum(price(x) for x in pick.values()) > budget:
-            # 예산 안에서 추천 순서를 가장 덜 내려가는 조합 (품목 4개까지라 다 따져 본다)
+            # 각 품목의 상위 후보와 최저가를 비교해 예산 안에서 추천 순서를 가장 덜 내려간다.
             from itertools import product as each
             cs = list(options)
             fits = [combo for combo in each(*(range(len(options[c])) for c in cs))

@@ -22,6 +22,16 @@ test("새 무늬 종류는 자기 텍스처를 쓴다", () => {
   assert.equal(matSpec({ kind: "matte" }).map, null);
 });
 
+test("사진의 결 방향·굵기와 석재 결 색은 해당 마감에서만 반영한다", () => {
+  const finish = { id: "marble_white", kind: "stone_veined", hex: "#e2dfdb", vein_hex: "#999999" };
+  const tint = { id: finish.id, hex: "#d6d3cf", grain: "diag", pattern: "bold", detail_hex: "#867b73" };
+  const cab = { finish: { top: finish.id }, finish_tints: { top: tint } };
+  assert.deepEqual(withSurfaceTint(cab, "top", finish),
+    { ...finish, hex: "#D6D3CF", grain: "diag", pattern: "bold", vein_hex: "#867B73" });
+  assert.equal(matSpec({ kind: "metal", id: "steel_panel_brushed" }).map, "brushed");
+  assert.equal(withSurfaceTint({ ...cab, finish: { top: "stone_white" } }, "top", finish), finish);
+});
+
 test("기존 재질 값은 그대로 (거칠기·금속감)", () => {
   assert.equal(matSpec({ kind: "matte" }).roughness, 0.88);
   assert.equal(matSpec({ kind: "gloss" }).roughness, 0.16);

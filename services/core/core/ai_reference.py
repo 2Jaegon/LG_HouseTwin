@@ -92,10 +92,33 @@ def _gemini_response_format() -> dict:
     return {"type": "json_schema", "json_schema": {"name": "PhotoReference", "schema": schema}}
 
 
+def sample_photo_regions(pixels, points, *, unique_surfaces=True):
+    """Return EXIF-aligned patches, or one per visible surface for legacy callers."""
+    from statistics import median_low
+    from PIL import Image
+
+    size = pixels.size
+    radius = max(1, min(8, round(min(size) * .006)))
+    seen, locations = set(), set()
+    for pin in points:
+        x, y = (round(v / 1000 * (n - 1)) for v, n in zip((pin.x, pin.y), size))
+        if (unique_surfaces and pin.surface in seen) or (x, y) in locations:
+            continue
+        crop = pixels.crop((max(0, x-radius), max(0, y-radius),
+                            min(size[0], x+radius+1), min(size[1], y+radius+1)))
+        rgba = crop.get_flattened_data() if hasattr(Image.Image, "get_flattened_data") else crop.getdata()
+        colors = [p[:3] for p in rgba if p[3] >= 192]
+        if not colors:
+            continue
+        seen.add(pin.surface)
+        locations.add((x, y))
+        rgb = tuple(median_low(channel) for channel in zip(*colors))
+        yield pin, "#" + "".join(f"{v:02x}" for v in rgb), colors
+
+
 def analyze_pins(data: bytes, mime: str, ref_id: str, *, request: str | None = None) -> ReferenceAnalysis:
     """Use the vision model for surface locations. Measure the colors in the uploaded image."""
     from io import BytesIO
-    from statistics import median_low
     from typing import Literal, get_args
 
     from PIL import Image, ImageOps
@@ -164,22 +187,9 @@ island_end: 상판과 같은 재질이 끝판을 타고 흘러내리면 waterfal
     if scan is None:
         raise RefAIFailed("사진 분석 결과가 비어 있어요.")
 
-    materials, points, locations = {}, [], set()
-    width, height = pixels.size
-    pixel = pixels.load()
-    radius = max(1, min(8, round(min(width, height) * .006)))
-    for pin in scan.pins if scan.space == "kitchen" else ():
-        x, y = round(pin.x / 1000 * (width - 1)), round(pin.y / 1000 * (height - 1))
-        if pin.surface in materials or (x, y) in locations:
-            continue
-        neighbors = (pixel[px, py] for py in range(max(0, y - radius), min(height, y + radius + 1))
-                     for px in range(max(0, x - radius), min(width, x + radius + 1)))
-        colors = [q[:3] for q in neighbors if q[3] >= 192]
-        if not colors:
-            continue
-        color = "#" + "".join(f"{median_low(channel):02x}" for channel in zip(*colors))
+    materials, points = {}, []
+    for pin, color, _ in sample_photo_regions(pixels, scan.pins if scan.space == "kitchen" else ()):
         points.append(PhotoPin(**pin.model_dump(), hex=color))
-        locations.add((x, y))
         materials[pin.surface] = color
         field = Materials.model_fields.get(pin.surface + "_kind")
         if field and pin.kind in get_args(field.annotation):

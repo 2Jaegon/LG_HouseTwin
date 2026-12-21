@@ -11,7 +11,7 @@ from core.service import Service
 from core.service_assembly import AssemblyMixin
 from recommender.cabinet import KINDS
 
-FRIDGE = "G646MEE021"
+FRIDGE = "G646GBB341"
 RID = "ref_softwhite_display"
 
 

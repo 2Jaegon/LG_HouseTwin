@@ -15,7 +15,7 @@ from recommender import cooktop_install as ci
 
 ROOT = main.config.ROOT
 APT = ROOT / "data" / "samples" / "apt_living_kitchen.usdz"
-SKUS = ["G646MEE021", "DUB61TBE", "BEI3HRBLE"]  # 냉장고 · 식기세척기 · 인덕션
+SKUS = ["G646GBB341", "DUB61TBE", "BEI3HRBLE"]  # 냉장고 · 식기세척기 · 인덕션
 MODELS = ROOT / "apps/web/models/products"
 INDEX = json.loads((MODELS / "index.json").read_text(encoding="utf-8"))["models"]
 HANDOFF = json.loads((MODELS / "handoff.json").read_text(encoding="utf-8"))["models"]
@@ -30,8 +30,11 @@ def applied(tmp_path_factory):
     with open(APT, "rb") as f:
         pid = c.post("/api/projects", files={"file": ("home.usdz", f)}, data={"scanned_by": "customer"}).json()["project_id"]
     r = c.post(f"/api/projects/{pid}/assembly/plans", json={"scope": "kitchen", "wall_id": "w1", "skus": SKUS}).json()
-    cand = (r["candidates"] or r["clear_plans"])[0]
-    assert c.post(f"/api/projects/{pid}/assembly/candidates/apply", json={"spec": cand["spec"], "apps": cand["apps"]}).status_code == 200
+    candidates = r["candidates"] or r["clear_plans"]
+    assert candidates, r.get("note")
+    cand = candidates[0]
+    applied = c.post(f"/api/projects/{pid}/assembly/candidates/apply", json={"spec": cand["spec"], "apps": cand["apps"]})
+    assert applied.status_code == 200 and applied.json()["assembly_result"]["ok"], applied.text
     yield svc, svc.get_project(pid)
     main.app.dependency_overrides.clear()
 

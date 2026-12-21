@@ -39,7 +39,8 @@ def arrangement(c: dict) -> tuple:
         if order or not w.get("modules"):
             walls.append((w["wall_id"], tuple(order) or tuple(sorted(w.get("roles") or []))))
     spec = c.get("spec") or {}
-    return (tuple(sorted(walls)), bool(c.get("island")), spec.get("island_function"), c.get("layout") == "peninsula")
+    return (tuple(sorted(walls)), bool(c.get("island")), spec.get("island_function"), c.get("layout") == "peninsula",
+            spec.get("island_order"))
 
 
 def _movement(c: dict) -> dict:
@@ -80,6 +81,10 @@ def order_key(c: dict, priority: str | None = None, settled: bool = False) -> tu
     moved = (c.get("_moved", 0),) if c.get("_rearrange") else ()
     status, unreachable, narrow = _passage(c)
     photo_match = c.get("_photo_match")
+    if photo_match and photo_match.get("source") == "kitchen_vision":
+        return (status, 0, 0, _utility(c) if settled else 0, -photo_match["score"], unreachable + narrow,
+                *groups, *moved, bool((c.get("spec") or {}).get("storage_split")),
+                round(_walk(c), 2), -(c.get("layout_reference") or {}).get("score", 0), -aesthetics, c["id"])
     return (status, unreachable, 0 if photo_match else narrow, _utility(c) if settled else 0,
             -photo_match["score"] if photo_match else -c.get("_photo_similarity", 0), narrow, *groups, *moved,
             bool((c.get("spec") or {}).get("storage_split")),
@@ -166,7 +171,9 @@ def choose(cands: list[dict], priority: str | None = None, limit: int = 3, settl
     first = "수납·작업대를" if priority == "storage" else "동선을"
     fm = facts(main)
     photo_ranked = bool(main.get("_photo_match"))
-    comparison = ("설치와 접근을 확인한 안 중 사진의 구도와 마감에 가까워요" if photo_ranked or main.get("_photo_similarity")
+    vision_match = (main.get("_photo_match") or {}).get("source") == "kitchen_vision"
+    comparison = ("가전 설치 이격과 문 열림을 확인한 안 중 사진의 배치와 마감에 가까워요" if vision_match
+                  else "설치와 접근을 확인한 안 중 사진의 구도와 마감에 가까워요" if photo_ranked or main.get("_photo_similarity")
                   else f"{first} 먼저 비교한 순서에서 가장 앞이에요")
     picked = [(main, "main", [comparison, fm["walk_m"]["text"], fm["storage_l"]["text"] + " · " + fm["prep_mm"]["text"]])]
     used = {arrangement(main)}
