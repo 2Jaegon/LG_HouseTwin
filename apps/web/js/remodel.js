@@ -3221,6 +3221,11 @@ export async function customer(pid) {
     if(lightArm){const placed=e.target.closest('[data-pl]'),object=e.target.closest('[data-obj]');lightArm(p,placed?{type:'placement',id:placed.dataset.pl}:object?{type:'object',id:object.dataset.obj}:{});return;}
     const onOp = e.target.closest("[data-op]"), opHit = onOp && room.openings.find((o) => o.opening_id === onOp.dataset.op);
     const wallHit = opHit ? opHit.wall_id : e.target.closest("[data-wall]")?.dataset.wall; // 문·창을 눌러도 그 벽 (3D와 같게, 벽 고르는 모든 곳)
+    if (aimPick) { // 하우니 포인터: 평면도에서도 3D와 같이 놓은 것·가구·문·창·벽·영역을 고른다
+      const pl = e.target.closest("[data-pl]"), ob = e.target.closest("[data-obj]");
+      aimPick(pl ? { type: "placement", id: pl.dataset.pl } : ob ? { type: "object", id: ob.dataset.obj } : opHit ? { type: "opening", id: opHit.opening_id } : wallHit ? { type: "wall", id: wallHit } : null, p, e);
+      return;
+    }
     if(runEd){if(wallHit&&runEd.picking())runEd.pickWall(wallHit);else if(!runEd.hauni?.()&&!runEd.furnitureReviewActive?.())runEd.pickZoneAt?.(p);return;}
     if (wallPicking) { if (wallHit) removeAt(wallHit, opHit?.opening_id, e); return; } // 벽 철거: 평면도에서도 고른다
     if (wallMove) { // 확장: 평면에서도 벽을 눌러 고르고, 누른 채 끌어 옮긴다
@@ -6262,7 +6267,7 @@ export async function customer(pid) {
     ...(homeInfo?.owned || []).map((o) => ["owned", o.id]),
   ]).get(`${kind}:${id}`);
   const aimTarget = (hit, point) => {
-    if (hit?.type === "placement" || hit?.type === "object" || hit?.type === "light" || hit?.type === "curtain") return [hit.type, hit.id];
+    if (hit?.type === "placement" || hit?.type === "object" || hit?.type === "light" || hit?.type === "curtain" || hit?.type === "opening") return [hit.type, hit.id];
     if (hit?.type === "wall") return hit.opening ? ["opening", hit.opening] : ["wall", hit.id];
     const z = point && (zones || []).filter((q) => inPoly(point, q.polygon_m)).sort((a, b) => Math.abs(polyArea(a.polygon_m)) - Math.abs(polyArea(b.polygon_m)))[0];
     return z ? ["zone", z.zone_id] : null;
@@ -6270,14 +6275,14 @@ export async function customer(pid) {
   const polyArea = (poly) => poly.reduce((a, [x, y], i) => { const [u, v] = poly[(i + 1) % poly.length]; return a + x * v - u * y; }, 0) / 2;
   const aimEsc = (e) => { if (e.key === "Escape") { e.stopPropagation(); e.preventDefault(); stopAim(); } };
   const stopAim = () => {
-    aimPick = null; aimBtn.setAttribute("aria-pressed", "false"); studio.classList.remove("aiming");
+    aimPick = null; aimBtn.setAttribute("aria-pressed", "false"); studio.classList.remove("aiming"); viewer.setAimWalls(false);
     document.removeEventListener("keydown", aimEsc, true); setHint(); syncZones(); botIn.focus();
   };
   aimBtn.onclick = () => {
     if (aimPick) { stopAim(); return; }
-    aimBtn.setAttribute("aria-pressed", "true"); studio.classList.add("aiming");
+    aimBtn.setAttribute("aria-pressed", "true"); studio.classList.add("aiming"); viewer.setAimWalls(true);
     document.addEventListener("keydown", aimEsc, true);
-    setHint("하우니에게 알려 줄 대상을 3D에서 누르세요 · 붙인 장은 세트로, Ctrl+클릭은 하나만 · Esc 취소");
+    setHint("하우니에게 알려 줄 대상을 누르세요 · 벽도 골라져요 · 붙인 장은 세트로, Ctrl+클릭은 하나만 · Esc 취소");
     aimPick = (hit, point, e) => {
       // 붙이기로 묶인 장은 세트 전체. 그냥 누르기와 같이 Ctrl(⌘)을 누르면 그 장 하나만
       const set = hit?.type === "placement" && !(e?.ctrlKey || e?.metaKey) ? aimSet(hit.id, project.scene_state) : null;
@@ -6290,6 +6295,13 @@ export async function customer(pid) {
       if (set && !runEd && !kitReal) { multi = new Set(set.ids); selPl = hit.id; selObj = null; draw(); renderInspector(); renderPlacements(); } // 3D에서도 세트가 골라진 게 보이게
     };
     syncZones(); // 빈 바닥을 누르면 그 영역이 대상이라 영역을 보여 준다
+  };
+  // 포인터로 고른 벽에 맞춤장 설계 열기. 열린 설계 창에 저장 안 한 변경이 있으면 버리지 않고 그 창의 '저장하지 않은 변경' 물음을 띄운다
+  const aimRun = (wid, wait) => {
+    if (runEd?.picking?.() && !runEd.hauni?.()) { runEd.pickWall(wid); return; }
+    if (runEd?.dirty?.()) { runEd.requestClose(); wait.innerHTML = "<p>설계 창에 저장하지 않은 변경이 있어요. 저장하거나 닫은 뒤 다시 말해 주세요.</p>"; return; }
+    if (studio.dataset.view !== "3d") setView("3d");
+    void openRun({ wall_id: wid });
   };
   botForm.onsubmit = (e) => {
     e.preventDefault();
@@ -6573,6 +6585,7 @@ export async function customer(pid) {
       } else if (d.type === "target_edit") { // '#번호'로 집은 대상만 고쳤다 (core/service_target.py)
         wait.innerHTML = `<p>${esc(d.message)}</p>`;
         if (d.changed) { if (d.undo) remember({ kind: "asmUndo" }); await refresh(true); }
+        if (d.open_run) aimRun(d.open_run.wall_id, wait); // '#벽 맞춤장 설계해 줘': 그 벽의 맞춤가구 편집기 (제품 상세 '맞춤장 만들기'와 같은 길)
       } else if (d.type === "kitchen") {
         // 주방 만들기 중 모델·품목 이야기: 카드로 고른 것과 같은 상태로 (서버가 말 → 고른 상태로만 바꿨다)
         wait.remove();
