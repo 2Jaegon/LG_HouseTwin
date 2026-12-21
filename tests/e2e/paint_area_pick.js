@@ -15,7 +15,7 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
   await ctx.addInitScript(() => { try { localStorage.setItem("lgb.tour.v1", "1"); } catch { /* 안내 건너뛰기 */ } });
   const p = await ctx.newPage();
   const errors = [];
-  p.on("pageerror", (e) => errors.push(String(e.message || e)));
+  p.on("pageerror", (e) => errors.push(String(e.stack || e).slice(0, 400)));
   if (process.env.LOCAL_WEB) await p.route(/\.(css|js)(\?|$)/, async (rt) => {
     const u = new URL(rt.request().url()), f = require("path").join(process.env.LOCAL_WEB, u.pathname);
     if (u.host === new URL(URL_).host && !/config\.js$/.test(f) && require("fs").existsSync(f)) return rt.fulfill({ path: f });
