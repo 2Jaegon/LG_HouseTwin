@@ -69,6 +69,10 @@ def read_target(text: str, targets: list[dict], *, client=None) -> tuple[TargetE
     provider = pick_provider() if client is None else "openai"
     if provider not in CHAT_PROVIDERS:
         return rule_target(text), "rules"
+    t = re.sub(r"#[0-9a-f]{4,8}", " ", text or "", flags=re.I)
+    if (rule := rule_target(text)).action == "cabinet" and not MOVE.search(t) and not ROTATE.search(t):
+        # 장 이름 + 짜기 말(옮기기·돌리기 말 없이)은 뜻이 하나다. AI가 none으로 읽어 맞춤장 대화가 안 열리지 않게
+        return rule, "rules"
     try:
         if client is None:
             client = chat_client(provider, timeout=float(os.getenv("STYLE_AI_TIMEOUT_S", "40")), max_retries=1)

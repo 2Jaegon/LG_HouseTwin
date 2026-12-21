@@ -261,7 +261,9 @@ class CabAgentMixin:
         out = {"wall_id": sp["wall"]["wall_id"], "room": kind, "inward_xz": sp["inward"], "run_id": (sp["run"] or {}).get("run_id"),
                "zone": {k: side[k] for k in ("zone_id", "purpose", "name")} if side and side.get("zone_id") else None,
                "answers": a, "rows": res["rows"], "summary": [], "message": res["reason"] or "",
-               "apps_info": [{"sku": f["app"]["sku"], "category": c, "label": _ko(c)} for f in fixed if (c := self._cat(f["app"]["sku"]))]}
+               # more_models: 이 벽에 들어가는 다른 모델이 있나 (없으면 화면이 '다른 OO' 칩을 안 띄운다)
+               "apps_info": [{"sku": f["app"]["sku"], "category": c, "label": _ko(c), "more_models": len(self._cab_models(c, sp)) > 1}
+                             for f in fixed if (c := self._cat(f["app"]["sku"]))]}
         rows = res["rows"]
         if not rows["base"] and not rows["wall"]:
             out["message"] = res["reason"] or "채울 장이 없어요. 가전이나 수납장을 골라 주세요."
@@ -334,7 +336,8 @@ class CabAgentMixin:
             lines.append(f"{name} 칸 · 폭 {round(w):,} mm · {f['verdict_ko']}")
         base = [m for m in rows["base"] if not m.get("app")]
         if base:
-            lines.append(f"{FILLS[fill]['label']} {len(base)}칸 · {round(sum(m['outer_mm']['w'] for m in base)):,} mm")
+            name = "하부장" if FILLS[fill]["upper"] else FILLS[fill]["label"]  # 상부장은 아래 줄에 따로
+            lines.append(f"{name} {len(base)}칸 · {round(sum(m['outer_mm']['w'] for m in base)):,} mm")
         if rows["wall"]:
             lines.append(f"상부장 {len(rows['wall'])}칸 · {round(sum(m['outer_mm']['w'] for m in rows['wall'])):,} mm")
         if fin:
@@ -378,20 +381,23 @@ class CabAgentMixin:
         if ask:
             room, p = self.get_room(pid), self.get_project(pid)
             sp = self._cab_space(room, p, cab["wall_id"], cab.get("toward_xz"))
-            qs = []
+            qs, none = [], []
             for c in ask:
                 models = self._cab_models(c, sp)
-                if c == other:  # 다른 모델: 지금 것은 빼고 보여 준다 (없으면 지금 것도)
-                    models = [m for m in models if m["sku"] not in skus] or models
+                if c == other:  # 다른 모델: 지금 것은 빼고 보여 준다
+                    models = [m for m in models if m["sku"] not in skus]
                     for i, m in enumerate(models):
                         m["recommended"] = i == 0
                 if models:
                     qs.append({**self._cab_model_q(c, models), "replace": [s for s in skus if cats.get(s) == c]})
+                else:
+                    none.append(f"이 벽에 들어가는 {'다른 ' if c == other else ''}{_ko(c)} 모델이 없어요.")
             if qs:
                 return {**base, "step": "ask", "cab": cab, "answers": ans, "questions": qs,
-                        "message": "어떤 모델로 넣을지 골라 주세요." if not changed else " ".join(changed) + " 이어서 모델을 골라 주세요."}
-            return {**base, "step": "edit", "cab": cab, "answers": ans,
-                    "message": " ".join(changed + [f"이 벽에 들어가는 {'·'.join(_ko(c) for c in ask)} 모델이 더 없어요."])}
+                        "message": " ".join(changed + none + ["어떤 모델로 넣을지 골라 주세요." if not changed else "이어서 모델을 골라 주세요."])}
+            if not changed:  # 바꿀 것이 없다: 지금 안 그대로, 말로만 알린다 (빈 질문을 띄우지 않게)
+                return {"type": "message", "message": " ".join(none)}
+            return {**base, "step": "edit", "cab": cab, "answers": ans, "message": " ".join(changed + none)}
         if changed:
             return {**base, "step": "edit", "cab": cab, "answers": ans, "message": " ".join(changed)}
         if said["save"]:

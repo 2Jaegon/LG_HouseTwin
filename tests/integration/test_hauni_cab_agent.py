@@ -100,6 +100,7 @@ def test_base_fill_puts_upper_cabinets_over_the_base_row(svc, house):
     base = [m for m in plan["rows"]["base"] if m["preset"] != "bay_fridge"]
     assert base and plan["rows"]["wall"]
     assert {m["s_mm"] for m in plan["rows"]["wall"]} <= {m["s_mm"] for m in base}
+    assert any(line.startswith("하부장 ") for line in plan["summary"]) and any(line.startswith("상부장 ") for line in plan["summary"])
     right = svc.cab_plan(pid, wid, out["cab"]["toward_xz"], {"apps": [sku], "fill": "base_wall", "at": "right"})
     fr = next(m for m in right["rows"]["base"] if m["preset"] == "bay_fridge")
     assert fr["s_mm"] > max(m["s_mm"] for m in right["rows"]["base"] if m["preset"] != "bay_fridge")
@@ -155,3 +156,18 @@ def test_fridge_bay_at_a_wall_end_moves_off_the_wall_so_its_door_opens(svc, hous
         assert doors and all(i["verdict"] == "fit" for i in doors), (at, [(i["code"], i["verdict"], i["note"]) for i in doors])
         assert any("띄웠어요" in line for line in plan["summary"]), plan["summary"]
         assert fr["s_mm"] > 0 if at == "left" else True
+
+
+def test_other_model_when_only_one_fits_says_so_instead_of_an_empty_question(svc, house, monkeypatch):
+    # 벽에 들어가는 냉장고가 하나뿐이면 '다른 냉장고'는 빈 질문이 아니라 말로 알리고, 카드에도 그 칩을 안 띄운다
+    pid, wid = house
+    h = _hash(svc, pid, "wall", wid)
+    out = svc.assist(pid, f"#{h} 냉장고를 포함한 맞춤장 설계해 줘", aim_at={h: KITCHEN_SIDE})
+    only = _q(out, "model:refrigerator")["choices"][:1]
+    monkeypatch.setattr(svc, "_cab_models", lambda cat, sp, *a, **k: [dict(m) for m in only] if cat == "refrigerator" else [])
+    sku = only[0]["sku"]
+    cab = {**out["cab"], "answers": {"apps": [sku], "fill": "tall", "finish": None, "at": "left"}}
+    other = svc.assist(pid, "다른 냉장고로 보여 줘", cab=cab)
+    assert other["type"] == "message" and "다른 냉장고 모델이 없어요" in other["message"]
+    plan = svc.cab_plan(pid, wid, cab["toward_xz"], cab["answers"])
+    assert plan["apps_info"] == [{"sku": sku, "category": "refrigerator", "label": "냉장고", "more_models": False}]

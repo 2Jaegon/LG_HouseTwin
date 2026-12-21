@@ -218,7 +218,7 @@ export function agentFlow(deps) {
     const more = (cab.options?.more || []).filter((c) => !cats.some((a) => a.category === c.id));
     const chips = [
       `<button type="button" class="chip ag-rec" data-cab="save">이대로 저장</button>`,
-      ...cats.map((a) => `<button type="button" class="chip" data-cab="say" data-say="다른 ${esc(a.label)} 보여 줘">다른 ${esc(a.label)}</button>`),
+      ...cats.filter((a) => a.more_models !== false).map((a) => `<button type="button" class="chip" data-cab="say" data-say="다른 ${esc(a.label)} 보여 줘">다른 ${esc(a.label)}</button>`),
       cab.options?.fill ? `<button type="button" class="chip" data-cab="fill">채우기 바꾸기</button>` : "",
       cab.options?.finish ? `<button type="button" class="chip" data-cab="finish">문 색 바꾸기</button>` : "",
       ...more.map((c) => `<button type="button" class="chip ghost" data-cab="say" data-say="${esc(c.label)}도 넣어 줘">+ ${esc(c.label)}</button>`),

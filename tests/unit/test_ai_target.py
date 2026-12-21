@@ -34,3 +34,22 @@ def test_rule_target(text, want):
 def test_read_target_without_key_uses_rules():
     r, engine = read_target("#866c2 지워", [{"hash": "866c2", "kind": "placement", "label": "냉장고"}])
     assert (r.action, engine) == ("remove", "rules")
+
+
+def test_cabinet_words_win_before_the_ai_reads_them():
+    # 운영은 AI가 먼저 읽는다. '#벽 냉장고를 포함한 맞춤장 설계해 줘'가 none 등으로 새면 맞춤장 대화가 안 열린다 (지예 12-21)
+    called = []
+
+    class Fake:
+        class chat:
+            class completions:
+                @staticmethod
+                def parse(**_):
+                    called.append(1)
+                    raise RuntimeError("AI")
+    r, engine = read_target("#866c2 냉장고를 포함한 맞춤장 설계해 줘", [{"hash": "866c2", "kind": "wall", "label": "벽 5"}], client=Fake())
+    assert (r.action, engine) == ("cabinet", "rules") and not called
+
+    # '장 오른쪽에 붙여 줘'처럼 옮기는 말이 섞이면 예전처럼 AI가 읽는다
+    read_target("#866c2 장 오른쪽에 붙여 줘", [{"hash": "866c2", "kind": "placement", "label": "맞춤장"}], client=Fake())
+    assert called
