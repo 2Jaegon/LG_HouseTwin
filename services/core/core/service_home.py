@@ -150,11 +150,12 @@ class HomeMixin:
         except Exception:
             return {"owned": [], "pins": []}
         owned, pins = [], []
+        taken = {o.get("object_id") for o in h["owned"]}
         basins = self._bath_sinks(pid) if any(o.category == "sink" for o in room.objects) else set()
         for o in room.objects:
             xz = [round(o.position[0], 4), round(o.position[2], 4)]
             cat = SCAN_TO_CAT.get(o.category)
-            if cat:
+            if cat and o.object_id not in taken:
                 owned.append({"object_id": o.object_id, "category": cat, "center_xz": xz, "yaw_rad": o.yaw_rad,
                               "size_m": [o.bbox_m.w, o.bbox_m.h, o.bbox_m.d], "source": "scan"})
             if o.category == "sink":
@@ -405,6 +406,40 @@ class HomeMixin:
         self._home_store(p, h)
         self._owned_changed(pid)
         return {"item": next(o for o in self._home(self.get_project(pid))["owned"] if o["id"] == oid)}
+
+    def own_scanned(self, pid: str, object_id: str) -> dict:
+        """스캔에서 찾은 가전을 그 자리·크기 그대로 기존 가전(유지)으로 둔다. 이미 고른 것이면 그것을 돌려준다."""
+        from .service import NotFound
+        p = self.get_project(pid)
+        h = self._home(p)
+        same = next((o for o in h["owned"] if o.get("object_id") == object_id), None)
+        if same:
+            return {"item": same}
+        c = next((x for x in self._home_suggestions(pid, {**h, "owned": []})["owned"] if x["object_id"] == object_id), None)
+        if c is None:
+            raise NotFound(f"스캔에서 찾은 가전이 아니에요: {object_id}")
+        if len(h["owned"]) >= OWNED_MAX:
+            raise self._bad(f"보유 가전은 {OWNED_MAX}대까지 등록할 수 있어요")
+        oid = self.db.next_id("own")
+        place = self._check_place({"center_xz": c["center_xz"], "yaw_rad": c["yaw_rad"], "precision": "exact", "source": "scan"}, True)
+        place.update(self._where(pid, place["center_xz"], place.pop("space")))
+        h["owned"].append({"id": oid, "category": c["category"], "sku": None, "model": None, "object_id": object_id,
+                           "size_m": [round(v, 4) for v in c["size_m"]], "dims_known": True, "dims_source": "scan",
+                           "keep": True, "place": place, "plan_place": None})
+        self._home_store(p, h)
+        self._owned_changed(pid)
+        return {"item": next(o for o in self._home(self.get_project(pid))["owned"] if o["id"] == oid)}
+
+    def delete_owned(self, pid: str, oid: str) -> dict:
+        p = self.get_project(pid)
+        h = self._home(p)
+        if not any(o["id"] == oid for o in h["owned"]):
+            from .service import NotFound
+            raise NotFound(f"없는 보유 가전: {oid}")
+        h["owned"] = [o for o in h["owned"] if o["id"] != oid]
+        self._home_store(p, h)
+        self._owned_changed(pid)
+        return {"ok": True}
 
     def _owned_changed(self, pid: str) -> None:
         """보유 가전이 움직이면 다른 배치 판정도 다시 (예전 결과가 남지 않게)."""
