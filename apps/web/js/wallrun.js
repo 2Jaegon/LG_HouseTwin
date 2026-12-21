@@ -635,18 +635,21 @@ export function openRunEditor(mount, ctx, start = {}) {
   const pickingDesignZone = () => !!(st.flow?.hauni && st.flow.areaFirst && st.flow.scope !== 'wall' && (!st.flow.zone || st.hdTab === 'space'));
   const markArea = () => { const f = floorZones(st.flow, pickingDesignZone()); ctx.markZones?.(f.zones, f.picking); ctx.markKitchenArea?.(!cabinetPhotoState() && (st.flow?.scope === "kitchen"||st.flow?.areaFirst)
     ? st.flow.ka ? editPolygon(st.flow.ka) : st.flow.zone?.polygon_m || null : null); };
-  let reviewOverlayKey = JSON.stringify([null, []]);
+  let reviewOverlayKey = JSON.stringify([null, false]);
   const furnitureReviewStage = () => !!(st.flow && usesFurnitureReview(st.flow) && st.flow.furniture_review_started
     && (st.hdTab === "wish" || st.hdTab === "preview"));
   const furnitureReviewActive = () => !!(furnitureReviewStage() && st.hdTab === "wish" && !closed && !selectionChange
     && !st.flow.pickingBaseWall && !st.flow.busy && !st.flow.areaBusy && !st.busy && !st.writing && !st.folded);
+  const canFinishFurnitureReview = () => furnitureReviewActive() && !!st.flow.clear?.length && planReady(st.flow);
   const updateFurnitureReviewScene = () => {
-    const ids = furnitureReviewActive() ? st.flow.clear : null;
-    const suggested = ids && st.reviewSuggestion?.flow === st.flow ? st.reviewSuggestion.ids : [];
-    const key = JSON.stringify([ids, suggested]);
+    const selecting = furnitureReviewActive();
+    const waitingForPreview = furnitureReviewStage() && st.hdTab === "preview" && !closed && !selectionChange
+      && !st.flow.previewId && !st.flow.areaPreview;
+    const ids = selecting || waitingForPreview ? st.flow.clear : null;
+    const key = JSON.stringify([ids, selecting]);
     if (key === reviewOverlayKey) return;
     reviewOverlayKey = key;
-    ctx.markReviewFurniture?.(ids, suggested);
+    ctx.markReviewFurniture?.(ids, selecting);
   };
   const setReviewFurniture = ids => {
     const fs = st.flow;
@@ -659,8 +662,14 @@ export function openRunEditor(mount, ctx, start = {}) {
   const pickReviewFurniture = objectId => {
     if (!furnitureReviewActive()) return false;
     const fs = st.flow;
+    if (fs.clear.includes(objectId)) return false;
     if (!ctx.reviewableFurniture?.(fs.zone)?.some(item => item.id === objectId)) return false;
-    setReviewFurniture(fs.clear.includes(objectId) ? fs.clear.filter(id => id !== objectId) : [...fs.clear, objectId]);
+    setReviewFurniture([...fs.clear, objectId]);
+    return true;
+  };
+  const undoReviewFurniture = () => {
+    if (!furnitureReviewActive() || !st.flow.clear.length) return false;
+    setReviewFurniture(st.flow.clear.slice(0, -1));
     return true;
   };
   const flowRun = async () => {
@@ -987,10 +996,15 @@ export function openRunEditor(mount, ctx, start = {}) {
     const fs = st.flow;
     if (!fs || !usesFurnitureReview(fs) || !planReady(fs) || fs.busy || st.writing) return;
     st.hdTab = 'preview';
-    st.reviewSuggestion = null;
     fs.guide_auto_create = true;
     updateFurnitureReviewScene();
     void flowRun();
+  };
+  const finishFurnitureReview = () => {
+    if (!canFinishFurnitureReview()) return false;
+    startFurniturePreview();
+    ctx.showDesignPanel?.();
+    return true;
   };
   const showDesignFinishes = () => {
     if(!st.flow?.hauni||closed)return;
@@ -1376,7 +1390,6 @@ export function openRunEditor(mount, ctx, start = {}) {
       if (st.writing || fs.busy) return;
       const candidate = findPlan(fs, b.dataset.pfSelectFurniture);
       if (!candidate || !needsRemovalSelection(fs, candidate)) return;
-      st.reviewSuggestion = { flow: fs, ids: candidate.furniture_changes.hide.map(item => item.object_id) };
       if (fs.reviewPreviewLoading) { ++fs.requestSeq; fs.reviewPreviewLoading = false; }
       flowOff();
       st.hdTab = "wish";
@@ -2213,6 +2226,8 @@ export function openRunEditor(mount, ctx, start = {}) {
     completeAppliances,
     furnitureReviewStage,
     furnitureReviewActive,
+    canFinishFurnitureReview,
+    finishFurnitureReview,
     pickReviewFurniture,
     asked: (key) => { if (st.flow?.hauni&&!st.writing) {st.flow.asked = key || null;ctx.drafted?.();} },
     applyPatch: (patch, sentRev, sentRegion) => {
@@ -2255,8 +2270,17 @@ export function openRunEditor(mount, ctx, start = {}) {
     cancel: () => {if(st.writing){ctx.toast('설계를 저장하고 있어요. 잠시만 기다려 주세요');return false;}close();return true;},
     redraw: () => { if (st.rep) { st.doors = ctx.doors(st.rep.scene_state) || []; render(); } },
     assemblyRestored:r=>{const fs=st.flow;if(!fs?.hauni)return;flowOff();ctx.saved(r);showPreview(r.scene_state);const id=fs.scope==='kitchen'?designProfileForZone(r.scene_state.kitchen_assembly,fs.zone?.zone_id):null;fs.design_profile_id=id;fs.design_profile_label=(fs.designProfiles||[]).find(p=>p.profile_id===id)?.label||null;fs.designProfilesKey=null;fs.status=null;fs.designProfileError=null;fs.designProfileNote='저장된 장 마감을 복원했어요';render();},
-    undo: () => st.flow?.hauni&&ctx.assemblyHistory?.().undo?travelDesignProfile(false):travel(hist.past, hist.future, "되돌렸어요"),
-    redo: () => st.flow?.hauni&&ctx.assemblyHistory?.().redo?travelDesignProfile(true):travel(hist.future, hist.past, "다시 했어요"),
-    hist: () => st.writing?{undo:false,redo:false}:st.flow?.hauni&&ctx.assemblyHistory?ctx.assemblyHistory():({ undo: !!st.wall_id && (hist.past.length > 0 || !!st.pending), redo: !!st.wall_id && hist.future.length > 0 }),
+    undo: () => {
+      if (furnitureReviewActive()) return undoReviewFurniture();
+      return st.flow?.hauni&&ctx.assemblyHistory?.().undo?travelDesignProfile(false):travel(hist.past, hist.future, "되돌렸어요");
+    },
+    redo: () => {
+      if (furnitureReviewActive()) return;
+      return st.flow?.hauni&&ctx.assemblyHistory?.().redo?travelDesignProfile(true):travel(hist.future, hist.past, "다시 했어요");
+    },
+    hist: () => {
+      if (furnitureReviewActive()) return { undo: !!st.flow.clear.length, redo: false };
+      return st.writing?{undo:false,redo:false}:st.flow?.hauni&&ctx.assemblyHistory?ctx.assemblyHistory():({ undo: !!st.wall_id && (hist.past.length > 0 || !!st.pending), redo: !!st.wall_id && hist.future.length > 0 });
+    },
   };
 }
