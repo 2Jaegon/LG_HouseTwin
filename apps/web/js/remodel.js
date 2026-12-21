@@ -57,7 +57,7 @@ import { GUIDE_KO, canBuy, flowStepHtml, hauniMeasureText, measureGoal, newTarge
 import { DIM_EDGE_PX, dimChainSvg, openMeasureView, savedText } from "./measureview.js";
 import { openHandover } from "./handoverview.js";
 import { copyOpening, clipSize, clipBody, clipLabel, openingInfo } from "./opclip.js";
-import { pullDistance, snapMove, sashDistance, movedSeg, moveRange, movedWalls, outward, setOutline, fitMove as fitMoveTo, slideOpening, newOpeningAt, openingSpan, lengthEnds, lengthMove, moveNote as sharedMoveNote, mergedText, WIN_STYLES, WIN_PRESETS, wallTopMm, presetMm, presetTitle } from "./wallmove.js";
+import { pullDistance, snapMove, sashDistance, movedSeg, moveRange, movedWalls, outward, setOutline, fitMove as fitMoveTo, slideOpening, newOpeningAt, openingSpan, shownOpenings, lengthEnds, lengthMove, moveNote as sharedMoveNote, mergedText, WIN_STYLES, WIN_PRESETS, wallTopMm, presetMm, presetTitle } from "./wallmove.js";
 import { sectionSvg, wallHeightLimits, opEnds, endsHtml, endsBand, wireEnds, opFromEnds, opFigure } from "./wallsection.js";
 import { swatchUrl, TEXTURE_KO } from "./finishes.js";
 import { askRemove, removeItems } from "./rmchoice.js";
@@ -4539,7 +4539,7 @@ export async function customer(pid) {
   };
   opGhost = (o, d) => {
     const w = wallMove?.arm && o && hoverWallId && wallById(hoverWallId), g = w && armSize(wallMove.arm, w);
-    const off = g && g.w >= OP_MIN.w && g.h >= OP_MIN.h ? newOpeningAt(w, o, d, g.w / 1000, room.walls, room.openings) : null;
+    const off = g && g.w >= OP_MIN.w && g.h >= OP_MIN.h ? newOpeningAt(w, o, d, g.w / 1000, room.walls, liveOps()) : null;
     if (wallMove) wallMove.ghost = off == null ? null : { wall: w.wall_id, off };
     viewer.setEdgeFrame?.(off == null ? null : { key: "new-op", start: w.start, end: w.end, thick: w.thickness_m, rect: { l: off * 1000, r: off * 1000 + g.w, b: g.sill, t: g.sill + g.h }, edges: [] });
   };
@@ -4552,6 +4552,7 @@ export async function customer(pid) {
     setHint(a ? ARM_HINT : OP_HINT);
     renderInspector(); draw();
   };
+  const liveOps = () => shownOpenings(room.openings, project.scene_state.hidden_openings); // 지운 창·문 자리는 비어 있다 (지예 12-22)
   const opSaved = (id) => (project.scene_state.doors || []).find((d) => d.opening_id === id) || null; // 단 문 디자인
   const opCopy = () => { // 고른 창·문을 복사 (지예 12-17: 다른 벽에 똑같이 붙여넣기)
     const o = wallMove?.kind === "op" && room.openings.find((x) => x.opening_id === wallMove.op);
@@ -4578,7 +4579,7 @@ export async function customer(pid) {
   });
   const opPick = (id, opId) => { // 창·문을 누르면 그것을 고르고, 든 창·문이 있으면 누른 벽에 넣는다 (마우스가 없으면 벽 가운데)
     const w = wallById(id);
-    if (opId && room.openings.some((o) => o.opening_id === opId)) { wallMove.op = opId; if (wallMove.arm) opArm(null); else { renderInspector(); draw(); } return; }
+    if (opId && liveOps().some((o) => o.opening_id === opId)) { wallMove.op = opId; if (wallMove.arm) opArm(null); else { renderInspector(); draw(); } return; }
     if (wallMove.arm && w) { placeOpening(w, wallMove.ghost?.wall === id ? wallMove.ghost.off : null); return; }
     wallMove.op = null; setHint(OP_HINT); renderInspector(); draw();
   };
@@ -4601,7 +4602,7 @@ export async function customer(pid) {
     let selHtml = "", selWire = null;
     if (w) {
       const L = Math.round(Math.hypot(w.end[0] - w.start[0], w.end[1] - w.start[1]) * 1000), H = Math.round((w.measured?.height_m || w.scanned.height_m) * 1000);
-      const win = sel.type === "window", door = !win, e0 = opEnds(sel), span = openingSpan(sel, room.walls, room.openings), style = sel.style || "auto";
+      const win = sel.type === "window", door = !win, e0 = opEnds(sel), span = openingSpan(sel, room.walls, liveOps()), style = sel.style || "auto";
       const lim = { span: span ? span.map((v) => Math.round(v * 1000)) : [0, L], top: H, door };
       const name = win ? "창" : "문";
       const cell = (k, label) => `<label class="sz-f">${label}<input type="number" inputmode="numeric" data-endmm="${k}" step="10" aria-label="${name} ${label} (mm)"></label>`;
@@ -5075,7 +5076,7 @@ export async function customer(pid) {
   const slideShow = (id, dt, o = {}) => {
     const op = room.openings.find((q) => q.opening_id === id), w = op && room.walls.find((x) => x.wall_id === op.wall_id);
     if (!w) return null;
-    const step = o.fine ? 0.001 : 0.01, off = slideOpening(op, Math.round((op.offset_m + dt) / step) * step, room.walls, room.openings);
+    const step = o.fine ? 0.001 : 0.01, off = slideOpening(op, Math.round((op.offset_m + dt) / step) * step, room.walls, liveOps());
     if (off == null) return null;
     const L = Math.hypot(w.end[0] - w.start[0], w.end[1] - w.start[1]) || 1, d = off - op.offset_m;
     viewer.setOpeningPreview(id, [(w.end[0] - w.start[0]) / L * d, (w.end[1] - w.start[1]) / L * d]);
@@ -5084,7 +5085,7 @@ export async function customer(pid) {
   // 창·문을 끌다가 다른 벽 위로 가면 그 벽에 들어갈 자리를 테두리로 보여 주고, 놓으면 그 벽으로 옮긴다 (지예 12-16: 옆벽 문이 앞뒤로만 움직였다)
   const hopShow = (op, o = {}) => {
     const w = o.wall && o.wall !== op.wall_id && !(project.scene_state.hidden_walls || []).includes(o.wall) && wallById(o.wall);
-    const off = w ? newOpeningAt(w, o.o, o.d, op.width_m, room.walls, room.openings.filter((q) => q.opening_id !== op.opening_id)) : null;
+    const off = w ? newOpeningAt(w, o.o, o.d, op.width_m, room.walls, liveOps().filter((q) => q.opening_id !== op.opening_id)) : null;
     if (off == null) return null;
     const b = Math.round((op.sill_m || 0) * 1000);
     viewer.setEdgeFrame?.({ key: "hop", start: w.start, end: w.end, thick: w.thickness_m, rect: { l: off * 1000, r: (off + op.width_m) * 1000, b, t: b + op.height_m * 1000 }, edges: [] });
