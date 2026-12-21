@@ -25,7 +25,7 @@ for _k in ("DATABASE_URL", "DATABASE_PASSWORD", "DB_BACKEND"):
     os.environ[_k] = ""
 
 # The positive layout cases need exact models with verified door-motion paths.
-F, K, DW, COOK = "G646GBB341", "Z330MEEF11", "DUB61TBE", "BEI3HRBLE"
+F, DW, COOK = "G646GBB341", "DUB61TBE", "BEI3HRBLE"
 APPLIANCE_ROLES = ("tall", "sink", "dishwasher", "cooktop")
 
 
@@ -171,16 +171,16 @@ KITCHEN = {"scope": "kitchen", "reuse_ids": []}
 SCENARIOS = [
     # (번호, 사례, 집, 미리 할 일, 요청, 기대)
     ("E01", "CASE01·48", "mid", None, {**KITCHEN, "skus": [F, DW, COOK]}, [few, roles_named]),
-    ("E02", "CASE03", "mid", None, {**KITCHEN, "skus": [F, K, DW, COOK]}, [few, has_candidate]),
+    ("E02", "CASE03", "mid", None, {**KITCHEN, "skus": [F, F, DW, COOK]}, [few, has_candidate]),
     ("E03", "CASE08·09", "wide", None, {**KITCHEN, "skus": [F, DW, COOK]}, [few, roles_named]),
-    ("E04", "CASE03·24", "wide", None, {**KITCHEN, "skus": [F, K, DW, COOK]}, [few, storage_split]),
+    ("E04", "CASE03·24", "wide", None, {**KITCHEN, "skus": [F, F, DW, COOK]}, [few, storage_split]),
     ("E05", "CASE06", "square", None, {**KITCHEN, "skus": [F, DW, COOK]}, [few, has_candidate]),
-    ("E06", "CASE02", "square", None, {**KITCHEN, "skus": [F, K, DW, COOK]}, [has_candidate, storage_split]),
+    ("E06", "CASE02", "square", None, {**KITCHEN, "skus": [F, F, DW, COOK]}, [has_candidate, storage_split]),
     ("E07", "CASE07·34", "narrow", None, {**KITCHEN, "skus": [F, DW, COOK]}, [explains_conflict]),
     ("E08", "CASE01", "narrow", None, {**KITCHEN, "skus": [DW]}, [few]),
     ("E09", "CASE34", "tiny", None, {**KITCHEN, "skus": [F, DW, COOK]}, [explains_conflict]),
     ("E10", "CASE01", "mid", None, {"scope": "wall", "wall_id": "w1", "skus": [F], "reuse_ids": []}, [few, has_candidate]),
-    ("E11", "CASE23", "wide", None, {"scope": "wall", "wall_id": "w3", "skus": [F, K], "reuse_ids": []}, [few, has_candidate]),
+    ("E11", "CASE23", "wide", None, {"scope": "wall", "wall_id": "w3", "skus": [F, F], "reuse_ids": []}, [few, has_candidate]),
     ("E12", "CASE19·35", "mid", keep_fridge, {**KITCHEN, "skus": [DW, COOK]}, [has_candidate, fridge_in_flow]),
     ("E13", "CASE04·35", "mid", pins_on_w1, {**KITCHEN, "skus": [DW], "construction": "keep"}, [no_work_in_top]),
     ("E14", "CASE10", "mid", pins_on_w1, {**KITCHEN, "skus": [DW], "construction": "utilities"}, [work_allowed]),

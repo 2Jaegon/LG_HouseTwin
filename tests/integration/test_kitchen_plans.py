@@ -145,11 +145,12 @@ def test_existing_run_on_other_wall_gives_keep_and_replace_options(env):
     assert after["w3"] == before["w3"]  # 안 쓰는 안을 적용하면 기존 벽 세트는 그대로
 
 
-def test_keep_plan_does_not_block_the_tall_cabinet_in_the_corner(env):
+def test_keep_plan_does_not_block_the_tall_cabinet_in_the_corner(env, monkeypatch):
     """순위와 무관하게 실제 코너에 기존 장을 두고, 유지안이 손잡이 외곽까지 피하는지 검사한다."""
     from recommender.collide import body, penetration, EPS_M
     c, home = env
-    pid = home("mid")
+    monkeypatch.setitem(SPACES, "with_kept_corner", _mod.rect(5500, 3800, []))
+    pid = home("with_kept_corner")
     corner = next(x for x in plans(c, pid, "wall", "w2", [FRIDGE])["candidates"]
                   if x["spec"]["walls"][0]["tall_side"] == "l")
     apply(c, pid, corner)

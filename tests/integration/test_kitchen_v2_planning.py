@@ -173,7 +173,9 @@ def test_recommendations_use_selected_zone_and_household_without_saving(kitchen)
 
 def test_dining_hint_is_not_a_table_placement_and_survives_preview_apply(kitchen):
     c, svc, pid, zid = kitchen
-    body = {"scope": "kitchen", "zone_id": zid, "skus": ["G646GBB341", "DUB61TBE", "BEI3HRBLE"],
+    # The optional display cabinet on this wall has room beside the dishwasher
+    # and cooktop. The refrigerator's measured door clearance is covered separately.
+    body = {"scope": "kitchen", "zone_id": zid, "skus": ["DUB61TBE", "BEI3HRBLE"],
             "dining_mode": "separate", "dining_seats": 4, "island_shapes": ["rectangle", "waterfall"],
             "display_tall": "prefer", "hood_style": "hidden"}
     r = c.post(f"/api/projects/{pid}/assembly/plans", json=body)

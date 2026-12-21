@@ -91,9 +91,9 @@ class AssemblyMixin:
         wall = self._wall_info(room, wall_id, p)
         fr = frame(wall)
         lay = layout(wall, {"start_mm": {"base": 0, "wall": 0}, "rows": {}}, {})
-        obstacles = [{"s0": x["s0"], "s1": x["s1"], "y0": x["y0"], "y1": x["y1"]}
-                     for x in self._wall_things(p, fr, lay, skip) if x.get("in_cab") not in skip
-                     and x["id"] not in (spec.get("reuse_ids") or ())]  # 새 장으로 옮길 가전은 제 자리를 막지 않는다
+        things = [x for x in self._wall_things(p, fr, lay, skip) if x.get("in_cab") not in skip
+                  and x["id"] not in (spec.get("reuse_ids") or ())]
+        obstacles = self._asm_obstacles(p, fr, things)
         obstacles += self._scan_things(room, p, fr, lay["length_mm"])
         ceil = wall.get("ceiling") or {}
         talls = [self._asm_item(f"fridge{i + 1}", "bay_fridge", f.get("sku"), bool(f.get("recommended")), ends.get(f"fridge{i + 1}"))
@@ -129,6 +129,27 @@ class AssemblyMixin:
             if key in spec:
                 ctx[key] = spec[key]
         return ctx, wall
+
+    def _asm_obstacles(self, p, fr, things):
+        """기존 코너 냉장고 앞을 가로지르는 새 장은 문이 열린 뒤에도 사용할 자리를 남긴다."""
+        from recommender.appliance_motion import models
+
+        placed = {x["placement_id"]: x for x in p["scene_state"]["placements"]}
+        obstacles = []
+        for thing in things:
+            span = {k: thing[k] for k in ("s0", "s1", "y0", "y1")}
+            if thing.get("in_cab") and thing["kind"] == "fridge":
+                appliance = placed[thing["id"]]
+                yaw = appliance["yaw_rad"]
+                if abs(math.cos(yaw - fr["yaw"])) < .35 and (row := models().get(thing["sku"])) and row["parts"]:
+                    front = max(part["bounds"][3] for part in row["parts"]) + self.fit_cfg.passage_mm
+                    front += ((appliance.get("env_m") or {}).get("front") or 0) * 500
+                    center = appliance["center_xz"]
+                    s, _ = to_s(fr, [center[0] + math.cos(yaw) * front / 1000,
+                                     center[1] + math.sin(yaw) * front / 1000])
+                    span.update(s0=min(span["s0"], s), s1=max(span["s1"], s))
+            obstacles.append(span)
+        return obstacles
 
     def _scan_things(self, room, p: dict, fr: dict, L: float) -> list[dict]:
         """이 벽에 붙은 스캔 가구(숨기지 않은 것)도 빈 자리에서 뺀다. 예전엔 무시하고 채운 뒤 겹침 판정에서 막혀서,

@@ -56,7 +56,8 @@ def _alternatives(service, source):
                              and p.sku != product.sku and p.install_type == product.install_type),
                             key=lambda p: (p.product_dims_mm.w or float("inf"), p.product_dims_mm.d or float("inf"),
                                            p.product_dims_mm.h or float("inf"), p.price_krw or float("inf"), p.sku)):
-        if not plan_eligible(candidate.sku) or not service._modeled_installation(candidate):
+        if (not plan_eligible(candidate.sku) or not service._modeled_installation(candidate)
+                or not service._has_kitchen_motion_evidence(candidate.sku)):
             continue
         dims = candidate.product_dims_mm
         key = (dims.w, dims.h, dims.d, candidate.clearance_mm.model_dump_json(),
