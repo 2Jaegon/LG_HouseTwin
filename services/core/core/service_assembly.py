@@ -15,7 +15,8 @@ from recommender.assembly import (BASE_H, COUNTER_ROLES, ROLE_OF_KIND, SCHEMA_VE
 from recommender.autofill import fill_wall
 from recommender.cabinet import KINDS, counter_height, interior
 from .decor import PREFIX
-from .service_runs import NEAR_WALL_MM, app_keep_home
+from .service_runs import CORNER_GAP_M, NEAR_WALL_MM, app_keep_home
+from recommender.pose import wall_obstacles
 from recommender.runs import TIERS, WALL_GAP_MM, frame, from_s, layout, to_s
 
 PLINTH_T_MM = 18  # 걸레받이 판 두께 (cabinet.js PANEL과 같은 값)
@@ -100,6 +101,7 @@ class AssemblyMixin:
                 base[key] = self._asm_item(key, APP_SLOTS[key][1], a.get("sku"), bool(a.get("recommended")), ends.get(key))
         L = lay["length_mm"]
         obstacles += self._door_sweeps(room, p, wall_id, fr, L)
+        obstacles += self._wall_blocks(room, p, wall, fr, L)
         for side, mm in corner.items():  # 코너: 옆 벽 장이 차지한 자리는 바닥부터 천장까지 비운다
             obstacles.append({"s0": 0 if side == "l" else L - mm, "s1": mm if side == "l" else L, "y0": 0, "y1": 4000})
         for side, mm in (spec.get("reserve") or {}).items():  # 반도형 아일랜드가 벽에 붙을 자리 (그 끝은 열린 끝으로 본다)
@@ -137,6 +139,28 @@ class AssemblyMixin:
                 continue
             out.append({"s0": max(0.0, round(sc - w / 2, 1)), "s1": min(L, round(sc + w / 2, 1)), "y0": 0,
                         "y1": round((o.position[1] * 1000) + h / 2)})
+        return out
+
+    @staticmethod
+    def _wall_blocks(room, p: dict, wall: dict, fr: dict, L: float) -> list[dict]:
+        """이 벽 가운데에서 방 안쪽으로 선 다른 벽(옆 벽·칸막이)이 장 깊이 안에 들어오면 그 구간을 비운다.
+        한 줄로 이어진 벽은 한 벽면으로 묶는데(recommender/wallspan), 스캔에는 옆 벽 너머까지 이어진 짧은 벽 조각이 있어
+        묶인 벽 가운데에 옆 벽이 서기도 한다. 예전엔 그 자리에도 장을 채워 모든 안이 '벽을 뚫고 들어감'으로 떨어졌다.
+        끝에 붙은 모서리 벽은 벽 길이에서 이미 빠져 있고(_wall_info), 벽 뒤쪽에 붙은 벽은 장 자리가 아니라 보지 않는다."""
+        out, lo, hi, gap = [], float(WALL_GAP_MM), WALL_GAP_MM + 600 + 20, CORNER_GAP_M * 1000
+        skip = set(wall.get("wall_ids") or [wall["wall_id"]]) | set(p["scene_state"].get("hidden_walls") or [])
+        for w in room.walls:
+            if w.wall_id in skip:
+                continue
+            for poly, base in wall_obstacles(w, room.openings):
+                pts = [to_s(fr, q) for q in poly]
+                ss = [s for s, off in pts if lo < off < hi]
+                for (s0, o0), (s1, o1) in zip(pts, pts[1:] + pts[:1]):  # 장 깊이 띠(lo~hi) 안에 든 부분만 잰다
+                    ss += [s0 + (s1 - s0) * (c - o0) / (o1 - o0) for c in (lo, hi) if min(o0, o1) < c < max(o0, o1)]
+                if not ss or max(ss) <= 0 or min(ss) >= L:
+                    continue
+                out.append({"s0": round(max(0.0, min(ss) - gap)), "s1": round(min(L, max(ss) + gap)),
+                            "y0": round(base * 1000), "y1": 4000})
         return out
 
     def _door_sweeps(self, room, p: dict, wall_id: str, fr: dict, L: float) -> list[dict]:
