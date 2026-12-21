@@ -102,6 +102,9 @@ class FurnitureStyleMixin:
         zone = self._fs_zone(pid, d.get("zone_id"))
         kitchen = (zone or {}).get("purpose") == "kitchen" or (zone is None and d.get("scope") == "kitchen")
         styled = bool(ask["style"]["words"])
+        if photo is None and d.get("area_first") and not (ask["furniture"] or ask["only"]):
+            if kitchen or not d.get("zone_id") or not styled:
+                return None  # 일반 영역 선택과 주방 스타일 요청은 설계 초안에서 처리한다.
         whole = ask["furniture"] and not ask["only"] and ALL_WORDS.search(prompt or "") is not None
         empty_fill = False
         mood_request = styled and re.search(r"분위기|느낌|스타일|톤", prompt) and re.search(r"해\s*줘|하고 싶|원해|좋겠", prompt)

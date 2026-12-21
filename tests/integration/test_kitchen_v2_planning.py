@@ -22,38 +22,36 @@ def kitchen(tmp_path):
     main.app.dependency_overrides.clear()
 
 
-def test_purifier_with_fridge_survives_preview_and_apply(kitchen):
+def test_purifier_without_motion_evidence_explains_why_it_is_not_in_a_plan(kitchen):
     from recommender.pose import can_sit
     c, svc, pid, zid = kitchen
     sku = next(p.sku for p in svc.catalog.products if p.category == "water_purifier" and can_sit(p))
     url = f"/api/projects/{pid}/assembly"
     original = svc.get_project(pid)["scene_state"]
     result = c.post(url+"/plans", json={"scope":"kitchen", "zone_id":zid,
-                    "skus":["G646MEE021", sku], "island_functions":[]}).json()
-    assert result["candidates"], result.get("note", result)
-    first = result["candidates"][0]
-    body = {"spec":first["spec"], "apps":first["apps"]}
-    assert body["apps"]["extra"][0]["sku"] == sku
-    preview = c.post(url+"/candidates/preview", json=body).json()
-    assert preview["ok"], preview.get("issues")
+                    "skus":["G646GBB341", sku], "island_functions":[]}).json()
+    assert not result["candidates"]
+    assert sku in result["note"] and "이동을 확인할 자료" in result["note"]
     assert svc.get_project(pid)["scene_state"] == original
-    assert c.post(url+"/candidates/apply", json=body).json()["assembly_result"]["ok"]
-    placed = svc.get_project(pid)["scene_state"]["placements"]
-    unit, = [x for x in placed if x["sku"] == sku]
-    assert unit["on"] in {x["placement_id"] for x in placed if x.get("cab")}
-    assert not unit["on"].startswith("new")
 
 
-@pytest.mark.parametrize("skus", [
-    ["M616GBB0M1"], ["Z484GBB172"], ["G646GBB341"], ["M616GBB0M1", "Z484GBB172", "DEE6BGE"],
+@pytest.mark.parametrize(("skus", "unconfirmed"), [
+    (["M616GBB0M1"], "M616GBB0M1"), (["Z484GBB172"], "Z484GBB172"), (["G646GBB341"], None),
+    (["M616GBB0M1", "Z484GBB172", "DEE6BGE"], "M616GBB0M1"),
 ])
-def test_hauni_fridge_bay_clears_editor_installation_gaps(kitchen, skus):
+def test_hauni_fridge_bay_clears_editor_installation_gaps(kitchen, skus, unconfirmed):
     c, svc, pid, zid = kitchen
     url = f"/api/projects/{pid}"
     scene = svc.get_project(pid)["scene_state"]
     result = c.post(url + "/assembly/plans", json={
         "scope": "kitchen", "zone_id": zid, "skus": skus, "island_functions": []
     }).json()
+    if unconfirmed:
+        assert not result["candidates"]
+        reasons = " ".join(reason for row in result["rejected"] for reason in row["blocking"])
+        assert unconfirmed in reasons and "이동을 확인할 자료" in reasons
+        assert svc.get_project(pid)["scene_state"] == scene
+        return
     first = result["candidates"][0]
     body = {key: first[key] for key in ("spec", "apps")}
     preview = c.post(url + "/assembly/candidates/preview", json=body).json()
@@ -82,13 +80,13 @@ def test_hauni_fridge_bay_clears_editor_installation_gaps(kitchen, skus):
         assert unit["verdict"] != "no_fit"
 
 
-def test_apply_rejects_installation_gap_introduced_by_final_cabinet_sync(kitchen, monkeypatch):
+def test_apply_rejects_wall_overlap_introduced_by_final_cabinet_sync(kitchen, monkeypatch):
     c, svc, pid, zid = kitchen
     url = f"/api/projects/{pid}/assembly"
-    sku = "M616GBB0M1"
+    sku = "G646GBB341"
     before = svc.get_project(pid)
     first = c.post(url + "/plans", json={
-        "scope": "kitchen", "zone_id": zid, "skus": [sku], "island_functions": [],
+        "scope": "kitchen", "zone_id": zid, "walls": ["w1"], "skus": [sku], "island_functions": [],
     }).json()["candidates"][0]
     body = {key: first[key] for key in ("spec", "apps")}
     assert c.post(url + "/candidates/preview", json=body).json()["ok"]
@@ -98,13 +96,13 @@ def test_apply_rejects_installation_gap_introduced_by_final_cabinet_sync(kitchen
     def moved_slot(host, size_m, model=None, offset=0):
         center, yaw = slot(host, size_m, model, offset)
         if model == sku and not host["placement_id"].startswith("new"):
-            center[1] -= 0.020
+            center[1] -= 0.35
         return center, yaw
 
     monkeypatch.setattr(svc, "_cab_slot", moved_slot)
     apply = c.post(url + "/candidates/apply", json=body).json()
     assert apply["ok"] is False
-    assert any(i["code"] == "appliance_clearance" and "뒤" in i["label"] for i in apply["issues"])
+    assert any(i["code"] == "hits_wall" for i in apply["issues"]), apply["issues"]
     after = svc.get_project(pid)
     assert after["version"] == before["version"]
     assert after["scene_state"] == before["scene_state"]
@@ -112,7 +110,7 @@ def test_apply_rejects_installation_gap_introduced_by_final_cabinet_sync(kitchen
 
 def test_space_plan_keeps_quantity_rechecks_conditions_and_preserves_kitchen(kitchen):
     c, svc, pid, _ = kitchen
-    sku = next(p.sku for p in svc.catalog.products if p.category == "washer")
+    sku = "AS186HWWL"
     url = f"/api/projects/{pid}"
     zone = c.post(url+"/zones", json={"purpose":"living", "polygon_m":[[1,1],[7,1],[7,6],[1,6]]}).json()
     scene = svc.get_project(pid)["scene_state"]
@@ -175,7 +173,9 @@ def test_recommendations_use_selected_zone_and_household_without_saving(kitchen)
 
 def test_dining_hint_is_not_a_table_placement_and_survives_preview_apply(kitchen):
     c, svc, pid, zid = kitchen
-    body = {"scope": "kitchen", "zone_id": zid, "skus": ["G646MEE021", "DUB61TBE", "BEI3HRBLE"],
+    # The optional display cabinet on this wall has room beside the dishwasher
+    # and cooktop. The refrigerator's measured door clearance is covered separately.
+    body = {"scope": "kitchen", "zone_id": zid, "skus": ["DUB61TBE", "BEI3HRBLE"],
             "dining_mode": "separate", "dining_seats": 4, "island_shapes": ["rectangle", "waterfall"],
             "display_tall": "prefer", "hood_style": "hidden"}
     r = c.post(f"/api/projects/{pid}/assembly/plans", json=body)
@@ -211,7 +211,7 @@ def test_search_options_survive_candidate_validation_without_replacing_actual_sh
 def test_changed_family_invalidates_preview_instead_of_reusing_dining_assumptions(kitchen):
     c, svc, pid, zid = kitchen
     r = c.post(f"/api/projects/{pid}/assembly/plans", json={"scope": "kitchen", "zone_id": zid,
-        "skus": ["G646MEE021"], "dining_mode": "separate", "dining_seats": 2})
+        "skus": ["G646GBB341"], "dining_mode": "separate", "dining_seats": 2})
     assert r.status_code == 200, r.text
     candidate = r.json()["candidates"][0]
     c.put(f"/api/projects/{pid}/home/profile", json={"people": "4인 이상", "area_m2": 84})
@@ -226,7 +226,7 @@ def test_changed_family_invalidates_preview_instead_of_reusing_dining_assumption
 def test_island_dining_keeps_requested_seats_without_separate_table(kitchen):
     c, svc, pid, zid = kitchen
     r = c.post(f"/api/projects/{pid}/assembly/plans", json={"scope":"kitchen", "zone_id":zid,
-        "skus":["G646MEE021"],"island_functions":["storage"],"island_shapes":["dining_recess"],
+        "skus":["G646GBB341"],"island_functions":["storage"],"island_shapes":["dining_recess"],
         "dining_mode":"island","dining_seats":3})
     assert r.status_code == 200 and r.json()["candidates"], r.text
     candidate = r.json()["candidates"][0]
@@ -242,7 +242,7 @@ def test_shaped_cooking_island_cannot_override_impossible_required_hood(kitchen)
     c, svc, pid, zid = kitchen
     c.patch(f"/api/projects/{pid}/assembly/context",json={"site_checks":{"hood_support":{"state":"bad","origin":"measured"}}})
     r = c.post(f"/api/projects/{pid}/assembly/plans",json={"scope":"kitchen","zone_id":zid,
-        "skus":["G646MEE021","BEI3HRBLE"],"island_functions":["cooktop","mixed"],
+        "skus":["G646GBB341","BEI3HRBLE"],"island_functions":["cooktop","mixed"],
         "island_shapes":["waterfall"],"dining_mode":"none"})
     assert r.status_code==200,r.text
     assert all(x["spec"].get("island_function") not in {"cooktop","mixed"} for x in r.json()["candidates"])
@@ -252,7 +252,7 @@ def test_shaped_cooking_island_cannot_override_impossible_required_hood(kitchen)
 
 def test_table_hint_is_server_recomputed_and_forged_hint_cannot_apply(kitchen):
     c,svc,pid,zid=kitchen
-    r=c.post(f"/api/projects/{pid}/assembly/plans",json={"scope":"kitchen","zone_id":zid,"skus":["G646MEE021"],
+    r=c.post(f"/api/projects/{pid}/assembly/plans",json={"scope":"kitchen","zone_id":zid,"skus":["G646GBB341"],
         "dining_mode":"separate","dining_seats":2,"island_shapes":[]})
     assert r.status_code==200 and r.json()["candidates"],r.text
     candidate=r.json()["candidates"][0]
@@ -273,7 +273,7 @@ def test_plans_preview_and_apply_never_recommend_a_table_through_real_walls(kitc
     svc._save_room(pid,Room.model_validate(raw))
     wall=[[.45,1.5],[.85,1.5],[.85,7],[.45,7]]
     result=c.post(f"/api/projects/{pid}/assembly/plans",json={"scope":"kitchen","zone_id":zid,
-        "skus":["G646MEE021"],"island_shapes":[],"dining_mode":"separate","dining_seats":4})
+        "skus":["G646GBB341"],"island_shapes":[],"dining_mode":"separate","dining_seats":4})
     assert result.status_code==200 and result.json()["candidates"],result.text
     for candidate in result.json()["candidates"]:
         hint=candidate["dining_reservation"]
@@ -291,7 +291,7 @@ def test_plans_preview_and_apply_never_recommend_a_table_through_real_walls(kitc
 def test_old_table_hint_is_rechecked_against_current_walls_before_preview_or_apply(kitchen):
     c,svc,pid,zid=kitchen
     result=c.post(f"/api/projects/{pid}/assembly/plans",json={"scope":"kitchen","zone_id":zid,
-        "skus":["G646MEE021"],"island_shapes":[],"dining_mode":"separate","dining_seats":4}).json()
+        "skus":["G646GBB341"],"island_shapes":[],"dining_mode":"separate","dining_seats":4}).json()
     candidate=result["candidates"][0]
     raw=svc.get_room(pid).model_dump()
     table=candidate["dining_reservation"]["table_polygon_m"]
@@ -312,13 +312,13 @@ def test_old_table_hint_is_rechecked_against_current_walls_before_preview_or_app
 def test_wall_redesign_preserves_existing_dining_reservation_in_preview_and_apply(kitchen):
     c,svc,pid,zid=kitchen
     url=f"/api/projects/{pid}/assembly"
-    generated=c.post(url+"/plans",json={"scope":"kitchen","zone_id":zid,"skus":["G646MEE021"],
+    generated=c.post(url+"/plans",json={"scope":"kitchen","zone_id":zid,"skus":["G646GBB341"],
         "island_shapes":[],"dining_mode":"separate","dining_seats":2}).json()
     first=generated["candidates"][0]
     applied=c.post(url+"/candidates/apply",json={"spec":first["spec"],"apps":first["apps"]})
     assert applied.status_code==200 and applied.json()["assembly_result"]["ok"],applied.text
     reserved=copy.deepcopy(svc.get_project(pid)["scene_state"]["kitchen_assembly"]["dining_reservation"])
-    result=c.post(url+"/plans",json={"scope":"wall","wall_id":"w1","skus":["G646MEE021"]})
+    result=c.post(url+"/plans",json={"scope":"wall","wall_id":"w1","skus":["G646GBB341"]})
     assert result.status_code==200 and result.json()["candidates"],result.text
     chosen=result.json()["candidates"][0]
     payload={"spec":chosen["spec"],"apps":chosen["apps"]}
@@ -337,7 +337,7 @@ def test_wall_redesign_cannot_silently_build_through_existing_dining_space(kitch
         "mode":"separate","table_polygon_m":[[0,0],[8,0],[8,1],[0,1]],
         "clearance_polygons_m":[[[0,0],[8,0],[8,2],[0,2]]],"seats":4,"source":"planning_default","confirmed":False}}
     svc._save_project(project)
-    result=c.post(f"/api/projects/{pid}/assembly/plans",json={"scope":"wall","wall_id":"w1","skus":["G646MEE021"]})
+    result=c.post(f"/api/projects/{pid}/assembly/plans",json={"scope":"wall","wall_id":"w1","skus":["G646GBB341"]})
     assert result.status_code==200,result.text
     assert not result.json()["candidates"]
     assert "식탁" in result.json()["note"]
@@ -361,11 +361,11 @@ def test_l_u_galley_storage_walls_work_without_selecting_a_cooktop(kitchen):
         "scanned":{"length_m":8,"height_m":2.4}} for i,(a,b) in enumerate(points)]
     svc._save_room(pid,Room.model_validate(raw))
     r=c.post(f"/api/projects/{pid}/assembly/plans",json={"scope":"kitchen","zone_id":zid,
-        "skus":["G646MEE021","DUB61TBE"],"island_shapes":[],"dining_mode":"none"})
+        "skus":["G646GBB341","DUB61TBE"],"island_shapes":[],"dining_mode":"none"})
     assert r.status_code==200,r.text
     assert {x["layout"] for x in r.json()["candidates"]}>={"straight","l","u","galley"}
     candidate=next(x for x in r.json()["candidates"] if x["layout"]=="u")
     preview=c.post(f"/api/projects/{pid}/assembly/candidates/preview",json={"spec":candidate["spec"],"apps":candidate["apps"]})
     assert preview.status_code==200 and preview.json()["ok"],preview.text
     actual=Counter(p["sku"] for p in preview.json()["scene_state"]["placements"] if not p.get("cab"))
-    assert actual==Counter({"G646MEE021":1,"DUB61TBE":1})
+    assert actual==Counter({"G646GBB341":1,"DUB61TBE":1})

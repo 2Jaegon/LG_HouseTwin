@@ -171,7 +171,7 @@ def _ids(group: str) -> set[str]:
 
 def finish_tint(cab: dict, slot: str) -> str | None:
     """사진에서 읽은 색은 해당 부위에 선택된 마감에만 연결한다."""
-    if slot not in ("front", "top", "side"):
+    if slot not in ("front", "top", "side", "body"):
         return None
     tints = cab.get("finish_tints")
     tint = tints.get(slot) if isinstance(tints, dict) else None
@@ -279,9 +279,21 @@ def normalize(cfg: dict) -> dict:
     if parts.get("door_profile") == "shaker" and finish["handle"] not in MOULDED_HANDLES:
         raise ValueError("몰딩 도어 손잡이는 steel, black, brass 중 하나예요")
     out["finish"] = finish
-    tints = {slot: {"id": finish[slot], "hex": color}
-             for slot in ("front", "top", "side")
-             if (color := finish_tint({**cfg, "finish": finish}, slot))}
+    tints = {}
+    for slot in ("front", "top", "side", "body"):
+        color = finish_tint({**cfg, "finish": finish}, slot)
+        if not color:
+            continue
+        original = cfg["finish_tints"][slot]
+        tint = {"id": finish[slot], "hex": color}
+        if original.get("grain") in ("h", "v", "diag"):
+            tint["grain"] = original["grain"]
+        if original.get("pattern") in ("fine", "medium", "bold"):
+            tint["pattern"] = original["pattern"]
+        detail = original.get("detail_hex")
+        if isinstance(detail, str) and re.fullmatch(r"#[0-9A-Fa-f]{6}", detail):
+            tint["detail_hex"] = detail.upper()
+        tints[slot] = tint
     if tints:
         out["finish_tints"] = tints
     if spec.get("glass"):

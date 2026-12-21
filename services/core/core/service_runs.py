@@ -368,27 +368,28 @@ class RunMixin:
 
     def _wall_things(self, p: dict, fr: dict, lay: dict, skip: set) -> list[dict]:
         """이 벽 앞에 놓인 것(세트 밖): 냉장고·다른 장·가구. 정면도에 그대로 보여 주고 빈 자리에서 뺀다."""
+        from recommender.collide import span
+        from .kitchen_area import foot
+
         out = []
         # '현재 위치 유지'로 찍은 보유 가전도 그 자리를 차지한다 (배치안이 옮기거나 덮지 않게)
         for y in p["scene_state"]["placements"] + self._owned_obstacles(p):
             if y["placement_id"] in skip or not y.get("size_m") or y.get("sku") in ("decor:window", "decor:door", "decor:rug"):
                 continue
-            sc, off = to_s(fr, y["center_xz"])
-            turn = abs(((y["yaw_rad"] - fr["yaw"] + math.pi) % (2 * math.pi)) - math.pi)
-            w, h, d = (v * 1000 for v in y["size_m"])
-            if turn > math.pi / 4 and turn < 3 * math.pi / 4:
-                w, d = d, w
-            if off - d / 2 > NEAR_WALL_MM or off < 0 or sc + w / 2 < 0 or sc - w / 2 > lay["length_mm"]:
+            _, off = to_s(fr, y["center_xz"])
+            along, depth = zip(*(to_s(fr, point) for point in foot(y)))
+            start, end = min(along), max(along)
+            if min(depth) > NEAR_WALL_MM or off < 0 or end < 0 or start > lay["length_mm"]:
                 continue
+            low, high = span(y, outer=True)
+            bounds = {"s0": round(start, 1), "s1": round(end, 1),
+                      "y0": round(low * 1000), "y1": round(high * 1000), "front_mm": round(max(depth), 1)}
             if y.get("owned"):
                 out.append({"id": y["placement_id"], "sku": y["sku"], "label": f"기존 {CAT_KO.get(y['sku'][6:], '가전')} (그대로 둠)",
-                            "s0": round(sc - w / 2, 1), "s1": round(sc + w / 2, 1), "y0": 0, "y1": round(h),
-                            "front_mm": round(off + d / 2, 1), "kind": "thing", "in_cab": None})
+                            **bounds, "kind": "thing", "in_cab": None})
                 continue
             cat = None if str(y["sku"]).startswith(PREFIX) else self._cat(y["sku"])
-            y0 = round((y.get("base_m") or 0) * 1000)
-            out.append({"id": y["placement_id"], "sku": y["sku"], "label": self._thing_label(y), "s0": round(sc - w / 2, 1), "s1": round(sc + w / 2, 1),
-                        "y0": y0, "y1": round(y0 + h), "front_mm": round(off + d / 2, 1),
+            out.append({"id": y["placement_id"], "sku": y["sku"], "label": self._thing_label(y), **bounds,
                         "kind": "fridge" if cat in FRIDGE_CATS else "cab" if y.get("cab") else "app" if cat else "thing",
                         "in_cab": y.get("in_cab")})
         return out

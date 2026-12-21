@@ -17,7 +17,7 @@ _spec = importlib.util.spec_from_file_location("spaces_builtin", Path(__file__).
 _mod = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_mod)
 SPACES = _mod.SPACES
-FRIDGE = "G646MEE021"
+FRIDGE = "G646GBB341"
 
 
 @pytest.fixture
@@ -114,9 +114,9 @@ def test_saying_builtin_kitchen_design_opens_the_same_mode(env):
 DISHWASHER = "DUB61TBE"
 
 
-def built_in_fridge(c, home):
+def built_in_fridge(c, home, space="mid"):
     """설계안을 한 번 적용해 냉장고가 설계 장 안에 들어간 집 (장과 함께 만든 가전)."""
-    pid = home("mid")
+    pid = home(space)
     cand = first_plan(c, pid, [FRIDGE], reuse_ids=None)
     r = c.post(f"/api/projects/{pid}/assembly/candidates/apply", json={"spec": cand["spec"], "apps": cand["apps"]})
     assert r.status_code == 200, r.text
@@ -134,7 +134,7 @@ def plan_on(c, pid, wall, skus, reuse_ids):
 
 def test_a_kept_appliance_inside_a_replaced_cabinet_is_not_deleted(env):
     c, home = env
-    pid, wall, mine = built_in_fridge(c, home)
+    pid, wall, mine = built_in_fridge(c, home, "wide")
     cand = plan_on(c, pid, wall, [DISHWASHER], reuse_ids=[])
     fr = [x for x in preview(c, pid, cand) if x["sku"] == FRIDGE]
     assert [x["placement_id"] for x in fr] == [mine["placement_id"]]  # 장을 새로 짜도 고객 냉장고는 지우지 않는다

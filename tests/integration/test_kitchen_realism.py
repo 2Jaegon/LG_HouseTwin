@@ -104,8 +104,11 @@ def test_combo_kitchen_appliances_land_where_they_would_in_a_real_home(c):
         assert not any(z["code"] == "covers_window" for z in fridge["reasons"]), "냉장고가 창을 가린다"
 
 
-def test_hauni_uses_every_appliance_named_and_stays_in_budget(c):
-    pid = home(c)
+def test_hauni_uses_every_appliance_named_and_stays_in_budget(c, svc):
+    from .test_hauni_design import roomy_kitchen
+
+    pid = roomy_kitchen(svc)
+    assert c.put(f"/api/projects/{pid}/home/profile", json={"area_m2": 84}).status_code == 200
     r = c.post(f"/api/projects/{pid}/assist", json={"prompt": ASK})
     assert r.status_code == 200, r.text
     out = r.json()

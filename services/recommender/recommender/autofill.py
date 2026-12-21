@@ -77,7 +77,9 @@ def _plan_side(c: dict, z: dict, a: float, b: float, side: str, ends: dict) -> d
     # dw_first면 식기세척기를 싱크 앞(키큰장 쪽)에 둔다: 식세기 좌우를 둘 다 비교하려고 (service_plans)
     seq = []
     if ends[near] == "wall":
-        seq.append(_mod(f"fl_base_{near}", "base", "filler", None, "filler", fw, talls[0]["h"] if talls else BASE_H, 20))
+        first = talls[0] if talls else {}
+        filler = max(fw, first.get("wall_filler_mm", {}).get(near, 0))
+        seq.append(_mod(f"fl_base_{near}", "base", "filler", None, "filler", filler, first.get("h", BASE_H), 20))
     dmax = max((t["d"] for t in talls), default=0)
     hosts_h = [t["h"] for t in talls if t["kind"] in ("fridge", "oven_tall")]
     hh = max(hosts_h) if hosts_h else None
@@ -124,7 +126,26 @@ def _plan_side(c: dict, z: dict, a: float, b: float, side: str, ends: dict) -> d
             issues.append({"code": "dead_space", "level": "info", "label": f"{round(G)} mm는 수납장을 두기에 좁아 비워 둬요"})
         return out
     seq += storage(landing)
-    if cook and core and c.get("cooktop_first"):
+    authored = c.get("base_order")
+    if authored is not None:
+        modules = {m["role"]: m for m in core}
+        if cook:
+            modules["cooktop"] = cook
+        if len(authored) != len(modules) or set(authored) != modules.keys():
+            return {"ok": False, "issues": [{"code": "base_order", "level": "no",
+                                            "label": "하부장 순서가 이 벽의 선택 기능과 맞지 않아요"}]}
+        roles = authored if side == "l" else authored[::-1]
+        prep_at = None
+        if prep_min:
+            # Keep a prep surface between the sink (or dishwasher) and cooktop.
+            wash = roles.index("sink" if "sink" in roles else "dishwasher")
+            cook_at = roles.index("cooktop")
+            prep_at = cook_at + int(cook_at < wash)
+        for i, role in enumerate(roles):
+            if i == prep_at:
+                seq += storage(prep, "prep")
+            seq.append(modules[role])
+    elif cook and core and c.get("cooktop_first"):
         seq += [cook, *storage(prep, "prep"), *core]
     else:
         seq += core

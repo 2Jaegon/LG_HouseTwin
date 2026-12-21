@@ -253,6 +253,17 @@ def _front_items(rule: dict, cfg: dict, g: dict, ctx: dict, d_item: dict) -> lis
     return out
 
 
+def fridge_wall_filler(rule: dict, cfg: dict) -> dict[str, int]:
+    """Minimum filler outside a centred appliance bay when its hinge faces a wall."""
+    door = rule["product"].get("door")
+    if not door:
+        return {}
+    gap = geometry(rule, cfg)["gap_mm"]
+    need = door["side_clear_mm"]
+    return {side: max(0, math.ceil(need - gap[side] - _side(cfg["parts"], side)))
+            for side in {leaf["hinge"] for leaf in door["leaves"]}}
+
+
 def _fridge_doors(rule: dict, cfg: dict, g: dict, ctx: dict) -> list[dict]:
     dr = rule["product"]["door"]
     need = dr["side_clear_mm"]
