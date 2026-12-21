@@ -1540,18 +1540,20 @@ export function makeViewer(el, handlers = {}) {
     if (!hit) return null;
     let o = hit.object;
     for(let node=o;node;node=node.parent)if(node===ghost && catalogPreview)return {type:'preview',id:'catalog-preview'};
+    // 누른 자리(평면): 0.25 m 보는 쪽으로 당긴다. 벽지·바닥 탭에서 세운 벽·가구·문을 눌러도 이쪽 영역이 골라지게 (roomPointAt과 같은 거리)
+    const rd = ray.ray.direction, rh = Math.hypot(rd.x, rd.z) || 1, xz = [hit.point.x - (rd.x / rh) * 0.25, hit.point.z - (rd.z / rh) * 0.25];
     const attachedOpening = openingDoors.openingOf(o);
-    if (attachedOpening) return {type:'opening',id:attachedOpening};
+    if (attachedOpening) return {type:'opening',id:attachedOpening,xz};
     if(o.userData.curtainId)return {type:'curtain',id:o.userData.curtainId};
     if(o.userData.lightId)return {type:'light',id:o.userData.lightId};
-    if (['door','window','opening'].includes(o.userData?.kind)) return { type: "opening", id: o.name };
+    if (['door','window','opening'].includes(o.userData?.kind)) return { type: "opening", id: o.name, xz };
     while (o && !o.userData?.placementId && o.userData?.kind !== "object" && !o.userData?.router) o = o.parent;
     if (!o) return null;
     if (o.userData.router) return { type: "router", id: "router" };
     const mat = hit.object.material?.name || null; // 누른 면의 재질: 색 고르기에서 그 부위를 바로 고른다
     const y = hit.point.y; // 누른 점 높이: 끌면 이 높이 평면을 따라가야 누른 점이 커서에 붙어 있다
-    if (o.userData.placementId) return { type: "placement", id: o.userData.placementId, mat, y };
-    return { type: "object", id: o.name, mat, y };
+    if (o.userData.placementId) return { type: "placement", id: o.userData.placementId, mat, y, xz };
+    return { type: "object", id: o.name, mat, y, xz };
   };
   // 하우니 포인터: 누르면 골라질 벽만 옅게 (앞에 물건이 있으면 안 칠한다)
   const aimHover = (e) => {
