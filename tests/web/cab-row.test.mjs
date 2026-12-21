@@ -41,7 +41,7 @@ test('방향키로 조금씩 옮길 때는 옆 장 줄에 붙잡히지 않는다
 const placeEnv=(extra={})=>{
   const sent=[];
   const e={sent,pid:'p_1',editSeq:0,cabSku:null,cabFit:null,armed:null,lastHang:null,selPl:null,selObj:null,cabKindOf:s=>s.slice(10),nameOf:()=>'장',eul:()=>'을',
-    post:async(u,b)=>{sent.push([u,plain(b)]);return {placement:{placement_id:'pl_9'}};},remember(){},ghost(){},setTab(){},toast(){},setHint(){},renderLib(){},renderDecorLib(){},refresh:async()=>{},Math,mm:v=>v,cabinetCheckLabel:()=>'',...extra};
+    post:async(u,b)=>{sent.push([u,plain(b)]);return {placement:{placement_id:'pl_9'}};},remember(){},ghost(){},setTab(){},toast(){},placedToast(){},setHint(){},renderLib(){},renderDecorLib(){},refresh:async()=>{},Math,mm:v=>v,cabinetCheckLabel:()=>'',...extra};
   vm.createContext(e);vm.runInContext(slice('  const placeCab =','\n  // 빈 맞춤장 위에')+';globalThis.placeCab=placeCab',e);return e;
 };
 test('상부장은 미리 보기에 보이던 높이·깊이·자리 그대로 저장을 부탁한다',async()=>{
