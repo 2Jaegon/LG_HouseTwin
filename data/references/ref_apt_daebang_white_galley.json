@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "referenceId": "ref_apt_daebang_white_galley",
+  "title": "웜화이트 11자 · 맞은편 빌트인 가전장",
+  "analyzed_by": {
+    "source": "오늘의집 · 서울 대방주공 21평",
+    "photo_checked": true,
+    "case_type": "curated_kitchen_photo",
+    "evidence": [
+      "싱크·쿡탑·식기세척기를 한쪽 벽에 모았어요",
+      "맞은편 벽에는 냉장고와 가전장이 있어요",
+      "웜화이트 문, 밝은 상판, 상부장 아래 간접조명"
+    ]
+  },
+  "layoutPreferences": {
+    "primary": "galley",
+    "alternatives": [
+      "straight"
+    ],
+    "confidence": 0.95
+  },
+  "wallFill": {
+    "to_ceiling": true,
+    "continuous_front": true,
+    "appliances_integrated": true
+  },
+  "tallUnitPreferences": {
+    "block": true,
+    "position": "side_wall",
+    "contents": [
+      "fridge",
+      "storage"
+    ]
+  },
+  "cabinetRules": {
+    "upper": "to_ceiling",
+    "lower": "mixed",
+    "door_style": "flat",
+    "handle": "handleless"
+  },
+  "appliancePreferences": [
+    "fridge",
+    "dishwasher",
+    "cooktop",
+    "sink"
+  ],
+  "functionalZonePreferences": {
+    "sink_at_window": false,
+    "cooktop_own_wall": false,
+    "island_role": "none"
+  },
+  "counter": {
+    "continuous": true
+  },
+  "materialPreferences": {
+    "upper": "#e6e1d8",
+    "upper_kind": "matte",
+    "lower": "#e5e0d5",
+    "lower_kind": "matte",
+    "tall": "#e4dfd5",
+    "tall_kind": "matte",
+    "counter": "#f0ebe2",
+    "counter_kind": "stone",
+    "backsplash": "#e9e4dc",
+    "floor": "#d0c3b6"
+  },
+  "colorPalette": [
+    "#e5e0d5",
+    "#f0ebe2",
+    "#d0c3b6"
+  ],
+  "finishPreferences": {
+    "matte": true,
+    "indirect_light": true,
+    "notes": [
+      "사진에서 관찰한 색을 미리보기용 근삿값으로 기록했어요"
+    ]
+  },
+  "detailPreferences": {
+    "floor_kind": "tile",
+    "backsplash_pattern": "solid"
+  },
+  "confidence": 0.95,
+  "unknownFields": [
+    "dimensions",
+    "appliance_models",
+    "utilities",
+    "material_product_names"
+  ]
+}

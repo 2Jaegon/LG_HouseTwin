@@ -99,13 +99,21 @@ test('existing appliances can be recorded with an exact model or all three measu
 import { readFileSync, readdirSync } from 'node:fs';
 import { styleThumbnail, styleThumbnailHtml } from '../../apps/web/js/stylesthumbnail.js';
 
-test('every active finish profile and built-in style resolves to a 3:2 WebP', () => {
+test('active finish profiles and built-in references provide a thumbnail or reviewed swatches', () => {
   const root = new URL('../../', import.meta.url);
   const store = JSON.parse(readFileSync(new URL('data/finishes/design_profiles.json', root), 'utf8'));
-  const refs = readdirSync(new URL('data/references/', root)).filter(f => /^ref_.*\.json$/.test(f));
+  const folder = new URL('data/references/', root);
+  const refs = readdirSync(folder).filter(f => /^ref_.*\.json$/.test(f))
+    .map(f => JSON.parse(readFileSync(new URL(f, folder), 'utf8')));
+  const swatchRefs = refs.filter(r => r.analyzed_by?.case_type === 'curated_kitchen_photo');
+  for (const ref of swatchRefs) {
+    assert.equal(ref.analyzed_by.photo_checked, true, ref.referenceId);
+    assert.equal(styleThumbnail(ref.referenceId), null, ref.referenceId);
+    assert.ok(ref.colorPalette.length >= 3 && ref.colorPalette.every(c => /^#[0-9a-f]{6}$/i.test(c)), ref.referenceId);
+  }
   const ids = [
     ...store.profiles.filter(p => p.ready_for_preview).map(p => p.profile_id),
-    ...refs.map(f => f.slice(0, -5)),
+    ...refs.filter(ref => !swatchRefs.includes(ref)).map(ref => ref.referenceId),
   ];
   for (const id of ids) {
     const image = styleThumbnail(id);

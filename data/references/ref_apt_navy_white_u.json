@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "referenceId": "ref_apt_navy_white_u",
+  "title": "네이비·화이트 ㄷ자 · 낮은 대면형 작업대",
+  "analyzed_by": {
+    "source": "대정산업DZ · 10평대 주방 시공 사례",
+    "photo_checked": true,
+    "case_type": "curated_kitchen_photo",
+    "evidence": [
+      "네이비 하부장과 화이트 상부장이 선명하게 나뉘어요",
+      "앞쪽까지 이어지는 ㄷ자 상판이 보여요",
+      "따뜻한 타일 작업벽과 금속 조명이 색 대비를 부드럽게 해요"
+    ]
+  },
+  "layoutPreferences": {
+    "primary": "u",
+    "alternatives": [
+      "peninsula",
+      "l"
+    ],
+    "confidence": 0.83
+  },
+  "wallFill": {},
+  "tallUnitPreferences": {},
+  "cabinetRules": {
+    "upper": "standard",
+    "lower": "mixed",
+    "door_style": "flat",
+    "handle": "unknown"
+  },
+  "appliancePreferences": [
+    "sink",
+    "cooktop"
+  ],
+  "functionalZonePreferences": {
+    "island_role": "prep"
+  },
+  "counter": {
+    "continuous": true,
+    "corner_joined": true
+  },
+  "materialPreferences": {
+    "upper": "#eee9df",
+    "upper_kind": "matte",
+    "lower": "#253e54",
+    "lower_kind": "matte",
+    "counter": "#f0e8dc",
+    "counter_kind": "stone",
+    "island": "#253e54",
+    "island_kind": "matte",
+    "island_counter": "#f0e8dc",
+    "island_counter_kind": "stone",
+    "backsplash": "#a87968",
+    "floor": "#b7ac9a"
+  },
+  "colorPalette": [
+    "#253e54",
+    "#f0e8dc",
+    "#a87968"
+  ],
+  "finishPreferences": {
+    "matte": true,
+    "notes": [
+      "사진에서 관찰한 색을 미리보기용 근삿값으로 기록했어요"
+    ]
+  },
+  "detailPreferences": {
+    "floor_kind": "wood",
+    "end_panel": "panel"
+  },
+  "confidence": 0.83,
+  "unknownFields": [
+    "dimensions",
+    "appliance_models",
+    "utilities",
+    "material_product_names"
+  ]
+}

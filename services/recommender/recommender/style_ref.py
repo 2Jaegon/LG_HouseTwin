@@ -396,6 +396,12 @@ def layout_similarity(ref: ReferenceAnalysis, candidate: dict) -> float:
         score += 0.1
     if ref.tallUnitPreferences.block and any("tall" in w["roles"] for w in c["spec"]["walls"]):
         score += 0.1
+    cooktop_own_wall = ref.functionalZonePreferences.cooktop_own_wall
+    if c["layout"] == lp.primary == "galley" and cooktop_own_wall is not None:
+        cooking = [w["wall_id"] for w in c["spec"]["walls"] if "cooktop" in w["roles"]]
+        washing = [w["wall_id"] for w in c["spec"]["walls"] if "sink" in w["roles"]]
+        if len(cooking) == len(washing) == 1 and (cooking != washing) == cooktop_own_wall:
+            score += 0.18
     if c["spec"].get("dropped"):
         score -= 0.2
     island = c.get("island") or {}

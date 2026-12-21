@@ -580,3 +580,126 @@ def test_guided_review_keeps_existing_built_in_wall_run(kitchen):
              for p in preview["scene_state"]["placements"]}
     assert all(after.get(i) == geometry for i, geometry in before.items())
     assert not second.get("furniture_changes")
+
+def galley_room(clear_width_m):
+    length_m = 4.6
+    return Room.model_validate({"walls": [
+        {"wall_id": "w1", "start": [0, 0], "end": [length_m, 0], "thickness_m": .1,
+         "scanned": {"length_m": length_m, "height_m": 2.4}},
+        {"wall_id": "w2", "start": [length_m, clear_width_m], "end": [0, clear_width_m], "thickness_m": .1,
+         "scanned": {"length_m": length_m, "height_m": 2.4}},
+    ], "floor": [[0, 0], [length_m, 0], [length_m, clear_width_m], [0, clear_width_m]]})
+
+
+@pytest.mark.parametrize("clear_width_m", [3.2, 1.7])
+def test_kitchen_galley_can_keep_cooking_and_washing_on_one_wall(kitchen, clear_width_m):
+    client, service, pid = kitchen
+    room = galley_room(clear_width_m)
+    service._save_room(pid, room)
+    zid = zone(client, pid, room.floor)
+    selected = [FRIDGE, KIMCHI, DW, COOK]
+    result = request(client, pid, scope="kitchen", zone_id=zid, skus=selected,
+                     island_functions=[], island_shapes=[])
+    matching = [candidate for candidate in result["candidates"]
+                if candidate["layout"] == "galley"
+                and {frozenset(w["roles"]) for w in candidate["spec"]["walls"]}
+                == {frozenset(("sink", "dishwasher", "cooktop")), frozenset(("tall",))}]
+    if clear_width_m == 1.7:
+        assert not matching
+        return
+    assert matching, [(c["layout"], c["spec"]["walls"]) for c in result["candidates"]]
+    candidate = matching[0]
+    assert candidate["spec"]["requested_skus"] == selected
+    assert candidate["assessment"]["movement"]["unreachable"] == 0
+    body = {"spec": candidate["spec"], "apps": candidate["apps"]}
+    before = copy.deepcopy(service.get_project(pid)["scene_state"])
+    preview = client.post(f"/api/projects/{pid}/assembly/candidates/preview", json=body)
+    assert preview.status_code == 200 and preview.json()["ok"], preview.text
+    assert service.get_project(pid)["scene_state"] == before
+    applied = client.post(f"/api/projects/{pid}/assembly/candidates/apply", json=body)
+    assert applied.status_code == 200 and applied.json()["assembly_result"]["ok"], applied.text
+    after = service.get_project(pid)["scene_state"]
+    assert Counter(p["sku"] for p in after["placements"] if p["sku"] in selected) == Counter(selected)
+
+
+
+def test_apartment_photo_reference_uses_layout_and_cabinet_finish(kitchen):
+    from recommender.cabinet import palette
+    from recommender.style_ref import finishes_for
+
+    client, service, pid = kitchen
+    reference_id = "ref_apt_daebang_white_galley"
+    listed = client.get("/api/references").json()["references"]
+    record = next((r for r in listed if r["id"] == reference_id), None)
+    assert record and record["photo_checked"] and record["layout"] == "galley"
+    assert record["image"] is None and len(record["colors"]) >= 3
+    room = galley_room(3.2)
+    service._save_room(pid, room)
+    zid = zone(client, pid, room.floor)
+    chosen = [FRIDGE, KIMCHI, DW, COOK]
+    result = request(client, pid, scope="kitchen", zone_id=zid, skus=chosen,
+                     reference_id=reference_id, island_functions=[], island_shapes=[])
+    candidate = result["candidates"][0]
+    assert candidate["layout"] == "galley"
+    assert {frozenset(w["roles"]) for w in candidate["spec"]["walls"]} == {
+        frozenset(("sink", "dishwasher", "cooktop")), frozenset(("tall",)),
+    }
+    assert candidate["spec"]["requested_skus"] == chosen
+    preview = client.post(f"/api/projects/{pid}/assembly/candidates/preview",
+                          json={"spec": candidate["spec"], "apps": candidate["apps"]})
+    assert preview.status_code == 200 and preview.json()["ok"], preview.text
+    expected = finishes_for(service._ref(reference_id, None), palette())["front"]["id"]
+    fronts = {p["cab"]["finish"]["front"] for p in preview.json()["scene_state"]["placements"]
+              if p.get("cab", {}).get("kind") in {"base", "sink", "drawer"}}
+    assert expected in fronts, fronts
+
+
+def test_automatic_single_wall_compares_observed_work_orders_and_saves_choice(kitchen):
+    client, service, pid = kitchen
+    zid = zone(client, pid, [[0, 0], [6, 0], [6, 4.5], [0, 4.5]])
+    selected = [FRIDGE, DW, COOK]
+    result = request(client, pid, scope="kitchen", zone_id=zid, walls=["w1"], skus=selected,
+                     island_functions=[], island_shapes=[])
+
+    def order(candidate):
+        modules = candidate["walls"][0]["modules"]
+        return tuple(dict.fromkeys(m["role"] for m in modules
+                                  if m["tier"] == "base" and m["role"] in {"tall", "sink", "cooktop"}))
+
+    candidates = [c for c in result["candidates"] if c["layout"] == "straight"]
+    assert {("tall", "sink", "cooktop"), ("tall", "cooktop", "sink")} <= {order(c) for c in candidates}
+    top = candidates[:result["top_count"]]
+    assert any(c.get("layout_reference") for c in top)
+    assert {False, True} <= {bool(c["spec"]["walls"][0].get("cooktop_first")) for c in top}
+    reversed_plan = next(c for c in candidates if order(c) == ("tall", "cooktop", "sink"))
+    styles = client.post(f"/api/projects/{pid}/design-profiles", json={"zone_id": zid, "words": ["화이트"]})
+    assert styles.status_code == 200, styles.text
+    profile = next(p for p in styles.json()["profiles"] if p["profile_id"].startswith("dp_apt_"))
+    body = {"spec": {**reversed_plan["spec"], "design_profile_id": profile["profile_id"]}, "apps": reversed_plan["apps"]}
+    preview = client.post(f"/api/projects/{pid}/assembly/candidates/preview", json=body)
+    assert preview.status_code == 200 and preview.json()["ok"], preview.text
+    expected_front = profile["groups"]["lower"]["front"]
+    assert any(p["cab"]["finish"]["front"] == expected_front
+               for p in preview.json()["scene_state"]["placements"] if p.get("cab", {}).get("kind") == "sink")
+    applied = client.post(f"/api/projects/{pid}/assembly/candidates/apply", json=body)
+    assert applied.status_code == 200 and applied.json()["assembly_result"]["ok"], applied.text
+    scene = Service(storage=service.root).get_project(pid)["scene_state"]
+    assert scene["kitchen_assembly"]["design_profile_id"] == profile["profile_id"]
+    run = next(run for run in scene["kitchen_assembly"]["runs"] if run["wall_id"] == "w1")
+    assert run["fill_spec"]["cooktop_first"]
+    preview_points = {p["sku"]: p["center_xz"] for p in preview.json()["scene_state"]["placements"] if p["sku"] in selected}
+    assert {p["sku"]: p["center_xz"] for p in scene["placements"] if p["sku"] in selected} == preview_points
+    assert Counter(x["sku"] for x in scene["placements"] if x["sku"] in selected) == Counter(selected)
+
+
+def test_style_finish_panel_recommends_new_photo_designs_by_style_tag(kitchen):
+    client, service, pid = kitchen
+    zid = zone(client, pid, service.get_room(pid).floor)
+    response = client.post(f"/api/projects/{pid}/design-profiles", json={"zone_id": zid, "words": ["유럽", "우드"]})
+    assert response.status_code == 200, response.text
+    cards = response.json()["profiles"]
+    assert len(cards) <= 3
+    curated = [p for p in cards if p["profile_id"].startswith("dp_apt_")]
+    assert curated and any(p["style_tags"] for p in curated)
+    assert all(p["groups"] for p in curated)
+    assert all("reference_id" not in p and "source" not in p for p in curated)

@@ -300,14 +300,21 @@ function cardHtml(c, fs, h, partial) {
   const actualSize=c.island?.actual_size_mm;
   const actualKnown=Array.isArray(actualSize)&&actualSize.length===2&&actualSize.every(n=>Number.isFinite(n)&&n>0);
   const islandSize=actualKnown?actualSize:c.spec?.island_size_mm;
+  const roleLabels = {tall:"키큰장", sink:"싱크", dishwasher:"식기세척기", prep:"손질대", cooktop:"조리기기"};
+  const workOrder = c.layout === "straight"
+    ? asList(c.walls?.[0]?.modules).filter(m=>m.tier==="base" && roleLabels[m.role])
+        .map(m=>roleLabels[m.role]).filter((label,i,items)=>label!==items[i-1]).join(" → ")
+    : "";
   return `<article class="pfl-card${on ? " on" : ""}${partial ? " part" : ""}" ${previewable && !consent ? `data-pf-card="${esc(c.id)}" tabindex="0" role="button" aria-pressed="${on}"` : 'role="group"'}>
     <header>${c.pick ? `<span class="pfl-role"><span class="kit-tag ${c.pick.role === "main" ? "ok" : "check"}">${esc(c.pick.role_ko)}</span>${c.pick.verification === "conditional" ? '<small>조건부 · 설치 전 확인이 남았어요</small>' : c.pick.verification === "checked" && !c.checks.length ?  '<small>설치 조건 확인 완료</small>' : ""}</span>` : ""}<b>${esc(c.layout_ko)}</b><span class="pfl-walls">${esc(walls)}</span></header>
+    ${workOrder ? `<p class="pfl-note"><b>가전·작업대 순서</b> ${esc(workOrder)}</p>` : ""}
     ${guided?`<div class="pfl-guided-card">
       <p><b>들어간 가전</b> ${photo&&!partial&&fitted.length?`선택한 가전 ${fitted.length}대 · `:""}${names.length ? names.map(esc).join(", ") : "새로 놓는 가전 없음"}</p>
       <p><b>달라지는 것</b> ${[furnitureChange,...(photoChanges.length ? photoChanges : [!furnitureChange && (changed[0] || c.layout_ko || "주방 구성"), omitted!==changed[0] ? omitted : null])].filter(Boolean).map(esc).join("<br>")}</p>
       <p><b>설치 전 확인할 것</b> ${blocked?"필수 설치 조건 위반":verified?"현재 확인된 기준 충족":"현장 정보 확인 필요"}${c.checks.length?` · ${c.checks.length}개`:""}</p>
     </div><details class="pfl-assessment"><summary>배치·설치 상세</summary>`:""}
     ${pickHtml(c)}
+    ${c.layout_reference ? `<p class="pfl-note"><b>참고 배치</b> ${esc(c.layout_reference.label)}</p>` : ""}
     ${islandShape ? `<p class="pfl-note">${esc(ISLAND_SHAPES.find(([id])=>id===islandShape)?.[1]||islandShape)} · ${{compact:'컴팩트',standard:'표준',generous:'여유형'}[c.spec?.island_variant]||'치수 확인 필요'}${islandSize?.length===2?` · ${actualKnown?'생성 치수':'설계 목표'} ${islandSize.map(n=>Number.isFinite(n)?n.toLocaleString('ko-KR'):'?').join(' × ')} mm`:''}</p>` : ''}
     ${dining&&['separate','island'].includes(dining.mode)?`<p class="pfl-note">${dining.mode==='island'?'식탁 겸용 아일랜드':'별도 식사 자리'}${Number.isInteger(dining.seats)?` · ${dining.seats}석`:''}${dining.dimensions_mm?.length===2?` · ${dining.dimensions_mm.map(n=>Number.isFinite(n)?n.toLocaleString('ko-KR'):'?').join(' × ')} mm`:''} · ${dining.confirmed===true?'확인한 예약 공간':'임시 예약 · 현장 확인 필요'}</p>`:''}
     ${furnitureHtml(c.furniture)}

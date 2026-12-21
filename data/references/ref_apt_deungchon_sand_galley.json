@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "referenceId": "ref_apt_deungchon_sand_galley",
+  "title": "샌드베이지 11자 · 세척과 조리를 마주 보게",
+  "analyzed_by": {
+    "source": "LX Z:IN · 서울 등촌 서광 24평",
+    "photo_checked": true,
+    "case_type": "curated_kitchen_photo",
+    "evidence": [
+      "싱크와 쿡탑을 마주 보는 상판에 나눠 놓았어요",
+      "두 작업대 사이 끝에 다용도실 문이 있어요",
+      "샌드베이지 민판과 밝은 상판으로 차분한 톤을 냈어요"
+    ]
+  },
+  "layoutPreferences": {
+    "primary": "galley",
+    "alternatives": [
+      "straight"
+    ],
+    "confidence": 0.95
+  },
+  "wallFill": {},
+  "tallUnitPreferences": {},
+  "cabinetRules": {
+    "upper": "standard",
+    "lower": "mixed",
+    "door_style": "flat",
+    "handle": "groove"
+  },
+  "appliancePreferences": [
+    "sink",
+    "cooktop"
+  ],
+  "functionalZonePreferences": {
+    "cooktop_own_wall": true,
+    "island_role": "none"
+  },
+  "counter": {
+    "continuous": true
+  },
+  "materialPreferences": {
+    "upper": "#d2c4b0",
+    "upper_kind": "matte",
+    "lower": "#d4c8b8",
+    "lower_kind": "matte",
+    "counter": "#ece4d7",
+    "counter_kind": "stone",
+    "backsplash": "#bfb3a4",
+    "floor": "#b5a798"
+  },
+  "colorPalette": [
+    "#d2c4b0",
+    "#ece4d7",
+    "#b5a798"
+  ],
+  "finishPreferences": {
+    "matte": true,
+    "notes": [
+      "사진에서 관찰한 색을 미리보기용 근삿값으로 기록했어요"
+    ]
+  },
+  "detailPreferences": {
+    "backsplash_pattern": "solid"
+  },
+  "confidence": 0.95,
+  "unknownFields": [
+    "dimensions",
+    "appliance_models",
+    "utilities",
+    "material_product_names"
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "referenceId": "ref_apt_yaksu_softwhite_straight",
+  "title": "소프트화이트 일자 · 전자레인지 키큰장과 연속 상판",
+  "analyzed_by": {
+    "source": "오늘의집 · 서울 약수하이츠 24평",
+    "photo_checked": true,
+    "case_type": "curated_kitchen_photo",
+    "evidence": [
+      "일자 벽에 싱크와 조리기기, 상부장을 이어 놓았어요",
+      "끝 키큰장에 전자레인지 자리가 있어요",
+      "소프트화이트 도어와 따뜻한 그레이 작업벽 조합"
+    ]
+  },
+  "layoutPreferences": {
+    "primary": "straight",
+    "alternatives": [
+      "l"
+    ],
+    "confidence": 0.95
+  },
+  "wallFill": {},
+  "tallUnitPreferences": {
+    "block": true,
+    "position": "run_end",
+    "contents": [
+      "microwave",
+      "storage"
+    ]
+  },
+  "cabinetRules": {
+    "upper": "to_ceiling",
+    "lower": "mixed",
+    "door_style": "flat",
+    "handle": "groove"
+  },
+  "appliancePreferences": [
+    "microwave",
+    "sink",
+    "cooktop"
+  ],
+  "functionalZonePreferences": {
+    "sink_at_window": false,
+    "cooktop_own_wall": false,
+    "island_role": "none"
+  },
+  "counter": {
+    "continuous": true
+  },
+  "materialPreferences": {
+    "upper": "#dedbcf",
+    "upper_kind": "matte",
+    "lower": "#dfdbd0",
+    "lower_kind": "matte",
+    "tall": "#dfdbd0",
+    "tall_kind": "matte",
+    "counter": "#eeebe3",
+    "counter_kind": "stone",
+    "backsplash": "#a69e8d"
+  },
+  "colorPalette": [
+    "#dedbcf",
+    "#a69e8d",
+    "#eeebe3"
+  ],
+  "finishPreferences": {
+    "matte": true,
+    "notes": [
+      "사진에서 관찰한 색을 미리보기용 근삿값으로 기록했어요"
+    ]
+  },
+  "detailPreferences": {
+    "backsplash_pattern": "solid",
+    "appliance_niche": true
+  },
+  "confidence": 0.95,
+  "unknownFields": [
+    "dimensions",
+    "appliance_models",
+    "utilities",
+    "material_product_names"
+  ]
+}

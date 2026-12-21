@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "referenceId": "ref_apt_dunchon_cream_u",
+  "title": "크림 톤온톤 ㄷ자 · 식탁 쪽 연결 작업대",
+  "analyzed_by": {
+    "source": "LX Z:IN · 서울 둔촌 경방필 28평",
+    "photo_checked": true,
+    "case_type": "curated_kitchen_photo",
+    "evidence": [
+      "창 아래 작업면과 옆 벽 수납을 연결했어요",
+      "거실 쪽으로 나온 작업대와 식탁을 가까이 뒀어요",
+      "크림 도어와 밝은 석재 느낌 상판의 톤을 맞췄어요"
+    ]
+  },
+  "layoutPreferences": {
+    "primary": "u",
+    "alternatives": [
+      "peninsula",
+      "l"
+    ],
+    "confidence": 0.88
+  },
+  "wallFill": {},
+  "tallUnitPreferences": {},
+  "cabinetRules": {
+    "upper": "to_ceiling",
+    "lower": "mixed",
+    "door_style": "flat",
+    "handle": "handleless"
+  },
+  "appliancePreferences": [
+    "sink"
+  ],
+  "functionalZonePreferences": {
+    "sink_at_window": true,
+    "island_role": "prep"
+  },
+  "counter": {
+    "continuous": true,
+    "corner_joined": true
+  },
+  "materialPreferences": {
+    "upper": "#e1d7c3",
+    "upper_kind": "matte",
+    "lower": "#dfd5c0",
+    "lower_kind": "matte",
+    "counter": "#eee9df",
+    "counter_kind": "stone",
+    "island": "#ded6c6",
+    "island_kind": "matte",
+    "island_counter": "#f0ece2",
+    "island_counter_kind": "stone",
+    "floor": "#beb5a4"
+  },
+  "colorPalette": [
+    "#e1d7c3",
+    "#eee9df",
+    "#beb5a4"
+  ],
+  "finishPreferences": {
+    "matte": true,
+    "notes": [
+      "사진에서 관찰한 색을 미리보기용 근삿값으로 기록했어요"
+    ]
+  },
+  "detailPreferences": {
+    "backsplash_pattern": "solid",
+    "end_panel": "panel"
+  },
+  "confidence": 0.88,
+  "unknownFields": [
+    "dimensions",
+    "appliance_models",
+    "utilities",
+    "material_product_names"
+  ]
+}

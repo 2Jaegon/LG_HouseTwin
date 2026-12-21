@@ -31,6 +31,7 @@ STYLE_WORDS: dict[str, tuple[str, ...]] = {
     "밝은": ("white",),
     "블랙": ("dark",),
     "다크": ("dark",),
+    "네이비": ("dark",),
     "시크": ("dark",),
     "그레이": ("modern",),
     "베이지": ("natural",),
