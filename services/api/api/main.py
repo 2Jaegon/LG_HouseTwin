@@ -26,6 +26,7 @@ from core.decor import decor_items
 from core import google_auth
 from core.accounts import AuthError, Conflict, Forbidden, NeedInfo, is_approved_tech
 from core.service import Invalid, NotFound, Service
+from core.service_design_text import enabled as design_text_enabled
 from core.progress import job_id
 from core.photoreal import Unavailable
 from core.service_photoreal import TooMany
@@ -974,6 +975,20 @@ class PhotoConfirmationIn(BaseModel):
     target_id: str = Field(min_length=1, max_length=120)
 
 
+class ExistingDesignTextIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    id: str = Field(min_length=1, max_length=80)
+    mode: Literal["keep", "move"]
+
+
+class DesignTextIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    previous_turn: Optional[str] = Field(None, min_length=1, max_length=64)
+    existing: list[ExistingDesignTextIn] = Field(default_factory=list, max_length=50)
+
+
 class AssistIn(BaseModel):
     prompt: str = Field("", max_length=500)
     image: Optional[str] = Field(None, max_length=7_500_000)  # 하우니에 붙인 사진 (data URL, 5MB 안). 저장하지 않는다
@@ -984,16 +999,36 @@ class AssistIn(BaseModel):
     budget: Optional[int] = Field(None, ge=100_000, le=100_000_000)  # 생활에 맞는 가전을 고를 때 지킬 LG 가전 합계
     kitchen_active: bool = False  # 하우니 주방 만들기 카드가 열려 있음 (모델 고르는 말만 그 카드로 보낸다)
     design: Optional[DesignDraftIn] = None  # 하우니와 설계하기 모드: 말을 초안 조건으로만 바꾼다 (집은 그대로)
+    design_text: Optional[DesignTextIn] = None
     photo_confirmation: Optional[PhotoConfirmationIn] = None
     clear_scene_version: Optional[int] = Field(None, ge=0)
 
 
 @app.post("/api/projects/{pid}/assist")
 def assist(pid: str, body: AssistIn, s: Service = S):
+    if (body.design_text is not None and body.design is not None and body.design.area_first
+            and body.image is None and body.photo_confirmation is None and design_text_enabled()):
+        return s.design_text_turn(pid, body.prompt, body.design.model_dump(), body.design_text.model_dump())
     return s.assist(pid, body.prompt, body.image, body.categories, body.life.model_dump() if body.life else None, body.budget,
                     kitchen_active=body.kitchen_active, design=body.design.model_dump() if body.design else None,
                     photo_confirmation=body.photo_confirmation.model_dump() if body.photo_confirmation else None,
                     clear_scene_version=body.clear_scene_version)
+
+
+class DesignTextProposalIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    token: str = Field(min_length=1, max_length=64)
+
+
+@app.post("/api/projects/{pid}/design/text/preview")
+def design_text_preview(pid: str, body: DesignTextProposalIn, s: Service = S):
+    return s.design_text_proposal(pid, body.token, apply=False)
+
+
+@app.post("/api/projects/{pid}/design/text/apply")
+def design_text_apply(pid: str, body: DesignTextProposalIn, s: Service = S):
+    return s.design_text_proposal(pid, body.token, apply=True)
 
 
 class DesignApplyIn(BaseModel):

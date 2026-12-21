@@ -2184,6 +2184,9 @@ export function openRunEditor(mount, ctx, start = {}) {
     // 하우니와 설계하기: 채팅이 쓰는 초안 창구
     hauni: () => !!st.flow?.hauni,
     designSummary: () => st.flow?.hauni?designSummary(st.flow,displayedDesignSkus(mount),flowH.peopleCount()):null,
+    designTextExisting: () => flowH.existingList().target
+      .filter(({ id }) => ['keep', 'move'].includes(st.flow?.existing?.[id]?.mode))
+      .slice(0, 50).map(({ id }) => ({ id, mode: st.flow.existing[id].mode })),
     draftRev: () => st.flow?.draftRev || 0,
     regionToken:()=>st.flow?designRegionToken(st.flow):null,
     photoContext:()=>st.flow?JSON.stringify([designRegionToken(st.flow),st.flow.draftRev,st.flow.previewId,draftOf(st.flow)]):null,

@@ -50,7 +50,8 @@ class AsmEditMixin:
             snap["_style"] = copy.deepcopy(p.get("style"))
         return snap
 
-    def _asm_remember(self, p_before: dict, p_after: dict, finishes: bool = False, home: bool = False) -> None:
+    def _asm_remember(self, p_before: dict, p_after: dict, finishes: bool = False, home: bool = False,
+                      *, replace_lights: bool = False) -> None:
         """설계안 작업을 저장할 때: 바꾸기 전 장면을 되돌리기 목록에 쌓고 다시 하기 목록은 비운다.
         숨긴 가구는 이 작업이 숨기거나 꺼낸 것만 적어 둔다 (그 뒤 따로 치운 가구는 되돌려도 그대로)."""
         h = copy.deepcopy(p_before["scene_state"].get("asm_history") or {"past": [], "future": []})
@@ -67,11 +68,14 @@ class AsmEditMixin:
         if old_groups != new_groups:
             snap["_groups"] = True
             snap["groups"] = copy.deepcopy(old_groups)
-        old_lights = {x["light_id"] for x in p_before["scene_state"].get("ceiling_lights") or []}
-        added_lights = [x["light_id"] for x in p_after["scene_state"].get("ceiling_lights") or []
-                        if x["light_id"] not in old_lights]
-        if added_lights:
-            snap["_lights"] = {"remove": added_lights, "add": []}
+        old_lights, new_lights = ({x["light_id"]: x for x in q["scene_state"].get("ceiling_lights") or []}
+                                  for q in (p_before, p_after))
+        removed = [i for i, x in new_lights.items() if i not in old_lights or
+                   (replace_lights and old_lights.get(i) != x)]
+        restored = [copy.deepcopy(x) for i, x in old_lights.items()
+                    if replace_lights and new_lights.get(i) != x]
+        if removed or restored:
+            snap["_lights"] = {"remove": removed, "add": restored}
         h["past"] = (h["past"] + [snap])[-HIST_MAX:]
         h["future"] = []
         p_after["scene_state"]["asm_history"] = h

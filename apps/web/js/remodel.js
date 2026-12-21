@@ -631,6 +631,7 @@ export async function customer(pid) {
   let reviewFurnitureIds = null;
   let runEd = null, realState = null; // 배치·벽 편집 세션 상태 (포인터 핸들러 TDZ 방지)
   let botPhoto = null, botPhotoOriginal = null, waitingPhoto = null, photoEpoch = 0, photoLoad = 0;
+  let designTextTurn = null;
   const renderPhotoReferences = new WeakMap();  // Only a live photo design retains its original file.
   let ghost = () => {}, follow = () => {}; // 카탈로그 미리보기 고스트 (아래에서 채운다)
   let routerHint = false; // 공유기 놓기 안내를 3D 위 알약에 띄웠는지
@@ -1812,6 +1813,7 @@ export async function customer(pid) {
   window.__lgbSelectObj = (id) => { if (!project) return; selPl = null; selObj = id === undefined ? room.objects.find((o) => o.plan_builtin)?.object_id ?? null : id; draw(); renderInspector(); return selObj; };
   const endRun = () => { const hd = studio.classList.contains("hd-on") && !studio.classList.contains('hd-photo-only'); runEd = null; realState = null; studio.classList.remove("run-on", "hd-on", "hd-chat", "hd-photo-only"); document.getElementById("hdToggle")?.remove();
     if (hd && document.getElementById("bot")?.classList.contains("open")) document.getElementById("botClose")?.click(); /* 설계 판이 같이 연 대화창도 같이 닫는다 (닫은 뒤 화면은 열기 전과 같게) */
+    clearDesignTextTurn();
     viewer.setCabInside?.(null); viewer.markWall(null); syncHauniPrompt();setHint(); syncUndo(); }; // 모드 표시를 먼저 푼다: 3D 정리가 실패해도 반쪽만 닫히지 않게
   // 하우니와 설계하기: 설계 초안은 프로젝트마다 하나 (닫았다 열어도 이어 간다. 지우는 건 '처음부터'만)
   const DRAFT_KEY = `lgb-design-draft:${pid}`;
@@ -1913,7 +1915,10 @@ export async function customer(pid) {
       announceFurnitureReview: (message) => { say("hb", `<p>${esc(message)}</p>`); },
       markAreas:()=>{runEd?.cancel();document.getElementById('pinBtn')?.click();},
       browseArea:(tab,zone)=>{runEd?.cancel();manualDesignZone=zone;setLibTab(tab,{reveal:true});viewer.markKitchenArea(zone?.polygon_m||null);toast(`${zone?zoneName(zone):'선택 영역'} 안에서 직접 배치해 주세요`);},
-      drafted:()=>syncHauniPrompt(),
+      drafted: () => {
+        if (designTextTurn && !designTextTurn.current()) clearDesignTextTurn();
+        syncHauniPrompt();
+      },
       showDesign3D:()=>{if(studio.dataset.view!=='3d')setView('3d');},
       showDesignPanel:()=>setHauniView('mine'),
       showDesignChat:()=>setHauniView('chat'),
@@ -6405,6 +6410,7 @@ export async function customer(pid) {
     e.preventDefault();
     const prompt = botIn.value.trim(), image = botPhoto;
     if ((!prompt && !image) || botForm.dataset.busy) return;
+    if (designTextTurn?.flow?.busy) { toast('미리보기 또는 적용을 마친 뒤 다시 보내 주세요'); return; }
     botIn.value = "";
     if (!image || !runEd?.designSummary?.()?.area_first) setPhoto(null);
     // "2번", "2번으로 해 줘": 방금 보여 준 조합 가운데 그 번호를 바로 놓는다
@@ -6412,8 +6418,26 @@ export async function customer(pid) {
     const pickBtn = no && lastCombos?.querySelector(`[data-no="${no[1]}"]`);
     if (pickBtn) { say("me", esc(prompt)); pickBtn.click(); say("hb", `<p>${no[1]}번 배치로 놓을게요.</p>`); return; }
     // 모델 고르기·꾸미기·지금 것 고치기는 서버가 의도로 나눈다 (core/hauni_intent.py). 스타일·예산 말이 '모델 고르기'로 새지 않게
-    ask(prompt, image);
+    ask(prompt, image, {}, null, !image && runEd?.hauni?.() ? runEd : null);
   };
+  function restoreDesignTextScene(turn) {
+    if (turn.scene && runEd === turn.editor && realState && project.scene_state === turn.scene) {
+      const sameDraft = turn.current();
+      setRunScene(sameDraft ? turn.beforeScene : realState);
+      if (sameDraft && turn.beforeReviewIds?.length) markReviewFurniture(turn.beforeReviewIds, turn.beforeReviewPicking);
+      draw();
+    }
+    turn.scene = null;
+  }
+  function clearDesignTextTurn() {
+    const previous = designTextTurn;
+    if (!previous) return;
+    designTextTurn = null;
+    restoreDesignTextScene(previous);
+    previous.box.querySelectorAll('[data-fs-preview],[data-fs-apply],[data-fs-cancel]').forEach(button => { button.disabled = true; });
+    const actions = previous.box.querySelector('[data-fs-actions]');
+    if (actions) actions.hidden = true;
+  }
   function syncHauniPrompt(){
     const summary=runEd?.designSummary?.(),root=document.getElementById('botLog');if(!root)return;
     if (summary?.area_first) {
@@ -6532,8 +6556,8 @@ export async function customer(pid) {
     panel.querySelectorAll('[data-chat-intent]').forEach(b=>b.onclick=()=>{const option=options[+b.dataset.chatIntent],mode=applianceChoiceMode(option);if(mode)showHauniAppliances(mode);else if(option.action==='prepare')runEd?.prepareAppliances(option.mode);else if(option.action==='complete-appliances')runEd?.completeAppliances();else if(option.action==='base-wall')runEd?.startBaseWallPick();else if(option.action==='show-plan')runEd?.showDesignPlan();else if(option.action==='finish-profiles')showHauniDesignFinishes();else if(option.action==='finishes'){showHauniDesignFinishes();const detail=document.querySelector('[data-panel-section="area-finishes"]');if(detail&&!detail.closest('[data-panel-section="design-style"]')){revealPane(detail);detail.open=true;detail.scrollIntoView({block:'nearest'});}}else if(option.action==='browse')runEd?.browseCatalog?.(option.tab);else if(option.say)ask(option.say);});
     botIn.placeholder=!selected?'예) 주방을 꾸며 줘':survey==='products'?'예) 냉장고 1대와 인덕션을 새로 살래요':summary.zone_purpose==='kitchen'?'예) 기존 가전 유지하고 가구와 마감만 바꿔 줘':summary.zone_purpose==='living'?'예) 소파는 유지하고 TV장을 추가하고 싶어':'예) 침대는 유지하고 책상을 고르고 싶어';
   }
-  const ask = async (prompt, image = null, extra = {}, reply = null) => {
-    if (botForm.dataset.busy) return;
+  const ask = async (prompt, image = null, extra = {}, reply = null, textEditor = null) => {
+    if (botForm.dataset.busy || (textEditor && designTextTurn?.flow?.busy)) return;
     botForm.dataset.busy = "1"; bot.classList.add("thinking");
     if (!reply) say("me", `${image ? `<img class="msg-photo" src="${image}" alt="붙인 사진">` : ""}${prompt ? esc(prompt) : ""}`);
     const wait = reply || say("hb", DOTS);
@@ -6542,6 +6566,10 @@ export async function customer(pid) {
     // 하우니와 설계하기 중이면 지금 초안을 같이 보낸다. 답이 늦게 오면 그 사이 왼쪽에서 바꾼 것은 덮지 않는다 (sentRev)
     const ed = runEd?.hauni?.() ? runEd : null, sentRev = ed ? ed.draftRev() : 0,sentRegion=ed?.regionToken?.();
     const draft = ed?.designSummary?.(), areaPhoto = !!(image && draft?.area_first);
+    const designText = !!(ed && ed === textEditor && prompt && !image && draft?.area_first);
+    const sentVersion = designText ? project?.version : null;
+    const textCurrent = () => studio.isConnected && runEd === ed && ed.regionToken() === sentRegion
+      && ed.draftRev() === sentRev && project.version === sentVersion;
     const requestPhotoEpoch = photoEpoch;
     const sentPhoto = areaPhoto ? {
       epoch: photoEpoch, context: ed.photoContext(),
@@ -6571,9 +6599,81 @@ export async function customer(pid) {
         ed.showAreaSelection?.();
         return;
       }
-      const d = await post(`/api/projects/${pid}/assist`, { prompt, ...(image ? { image } : {}), kitchen_active: kit.active(), ...(draft && (!image || areaPhoto) ? { design: draft } : {}), ...extra });
+      const textOptions = designText ? {
+        design_text: {
+          previous_turn: designTextTurn?.current() ? designTextTurn.token : null,
+          existing: ed.designTextExisting(),
+        },
+      } : {};
+      const d = await post(`/api/projects/${pid}/assist`, { prompt, ...(image ? { image } : {}), kitchen_active: kit.active(), ...(draft && (!image || areaPhoto) ? { design: draft } : {}), ...extra, ...textOptions });
       if(ed?.writing?.()){wait.innerHTML='<p>현재 설계를 저장 중이어서 대기 중이던 답은 반영하지 않았어요.</p>';return;}
       if(ed&&(runEd!==ed||ed.regionToken?.()!==sentRegion)){wait.innerHTML='<p>설계 영역이 바뀌어 이전 영역의 답은 반영하지 않았어요.</p>';return;}
+      if (designText && d.type !== 'design_text') clearDesignTextTurn();
+      if (designText && d.type === 'design_text') {
+        if (!textCurrent()) { wait.innerHTML = '<p>설계가 바뀌었어요. 현재 초안에서 다시 요청해 주세요.</p>'; return; }
+        wait.dataset.designText = d.status;
+        if (d.status === 'retry' || d.status === 'stale') {
+          if (d.status === 'stale') {
+            clearDesignTextTurn();
+            if (!botIn.value) botIn.value = prompt;
+          }
+          wait.innerHTML = `<p>${esc(d.message)}</p><button type="button" class="ghost small" data-hd-retry>다시 시도</button>`;
+          wait.querySelector('[data-hd-retry]').onclick = () => {
+            if (textCurrent()) void ask(prompt, null, extra, wait, textEditor);
+            else toast('설계가 바뀌었어요. 현재 초안에서 다시 요청해 주세요');
+          };
+          return;
+        }
+        if (d.status === 'needs_zone') {
+          wait.innerHTML = `<p>${esc(d.message)}</p><button type="button" class="ghost small" data-hd-retry>영역을 고른 뒤 다시 시도</button>`;
+          wait.querySelector('[data-hd-retry]').onclick = () => {
+            if (runEd === ed && ed.designSummary()?.zone_id) void ask(prompt, null, extra, wait, textEditor);
+            else toast('3D 화면에서 설계할 영역을 골라 주세요');
+          };
+          ed.showAreaSelection?.();
+          return;
+        }
+        if (d.zone_id !== draft.zone_id) { wait.innerHTML = '<p>선택한 영역의 답을 받지 못했어요. 다시 요청해 주세요.</p>'; return; }
+        wait.innerHTML = furnitureCardsHtml(d);
+        if (d.status !== 'ready') {
+          if (d.status === 'done' && !d.products?.length) clearDesignTextTurn();
+          return;
+        }
+        clearDesignTextTurn();
+        const turn = { editor: ed, box: wait, token: d.turn_token ?? null, scene: null, current: textCurrent };
+        designTextTurn = turn;
+        const same = () => designTextTurn === turn && turn.current() && !ed.writing() && realState
+          && (!turn.scene || project.scene_state === turn.scene);
+        turn.flow = bindFurnitureCards(wait, d, {
+          pid, post, current: same, available: () => !botForm.dataset.busy,
+          show: (scene) => {
+            if (!same()) return false;
+            if (!turn.scene) {
+              turn.beforeScene = project.scene_state;
+              turn.beforeReviewIds = reviewFurnitureIds;
+              turn.beforeReviewPicking = !document.getElementById('reviewFurnitureStatus').hidden;
+            }
+            turn.scene = scene;
+            turn.token = d.turn_token;
+            markReviewFurniture(null);
+            setRunScene(scene);
+            draw();
+            if (studio.dataset.view !== '3d') setView('3d');
+            return true;
+          },
+          restore: () => restoreDesignTextScene(turn),
+          cancelled: () => { turn.token = null; },
+          applied: (resp) => {
+            if (designTextTurn === turn) designTextTurn = null;
+            if (Number.isInteger(resp.version)) project.version = resp.version;
+            if (runEd) realState = resp.scene_state;
+            if (!runEd || runEd === ed) { setRunScene(resp.scene_state); draw(); }
+            remember({ kind: 'asmUndo' });
+            document.dispatchEvent(new Event('lgb:changed'));
+          },
+        });
+        return;
+      }
       if (image && !areaPhoto && d.type === 'photo_retry') { offerPhotoRetry(d.message); return; }
       if (image && !areaPhoto && d.type === 'photo_pick_area') {
         wait.innerHTML = `<p>${esc(d.message)}</p>${photoPinsHtml(image, d.photo_pins)}<button type="button" class="ghost small" data-pick-photo-area>공간 고르기</button>`;
@@ -6780,7 +6880,7 @@ export async function customer(pid) {
       wait.innerHTML = ed?'<p>요청을 처리하지 못했어요. 기존 선택은 그대로예요.</p>':'<p>앗, 지금은 해석이 안 됐어요. 잠시 뒤 다시 말해 주세요.</p>';
       if(ed&&runEd===ed&&ed.regionToken?.()===sentRegion){
         wait.insertAdjacentHTML('beforeend','<button type="button" class="ghost small" data-hd-retry>다시 시도</button>');
-        wait.querySelector('[data-hd-retry]').onclick=()=>{if(runEd===ed&&ed.regionToken?.()===sentRegion)ask(prompt,image,extra);else toast('영역이 바뀌었어요. 현재 영역에서 다시 요청해 주세요');};
+        wait.querySelector('[data-hd-retry]').onclick=()=>{if(runEd===ed&&ed.regionToken?.()===sentRegion)ask(prompt,image,extra,null,textEditor);else toast('영역이 바뀌었어요. 현재 영역에서 다시 요청해 주세요');};
       }
     } finally {
       delete botForm.dataset.busy; bot.classList.remove("thinking"); botLog.scrollTop = botLog.scrollHeight;

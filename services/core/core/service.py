@@ -15,6 +15,8 @@ import secrets
 import shutil
 import time
 import zipfile
+from collections import OrderedDict
+from threading import RLock
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -67,6 +69,7 @@ from .service_catalog import CatalogPlacementMixin
 from .service_combos import ComboMixin
 from .service_cooktop import CooktopMixin
 from .service_design import DesignMixin
+from .service_design_text import DesignTextMixin
 from .service_area_design import AreaDesignMixin
 from .service_doors import DoorMixin
 from .service_fix import FixMixin
@@ -224,7 +227,7 @@ PLAN_SCALE_OK = (0.9, 1.1)  # 치수가 적힌 도면: 스캔을 이 배율 밖�
 
 class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin, CatalogPlacementMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin, GroupMixin, SelectionMixin, KitchenMixin,
               AssemblyMixin, ClosetMixin, LayoutMixin, PlanMixin, AreaMixin, AsmEditMixin, ReferenceMixin, HomeMixin, WallMixin, VisitMixin,
-              AlternativesMixin, SiteMixin, TargetMixin, HandoverMixin, AgentMixin, PaintMixin, FurnitureStyleMixin):
+              AlternativesMixin, SiteMixin, TargetMixin, HandoverMixin, AgentMixin, PaintMixin, FurnitureStyleMixin, DesignTextMixin):
     def __init__(self, storage: Path | None = None, catalog: Catalog | None = None, fit_cfg: FitConfig | None = None,
                  stylist=None, product_reader=None, benefit_client: LgbClient | None = None):
         self.root = Path(storage or config.storage_dir())
@@ -237,6 +240,8 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         self.product_reader = product_reader or interpret_products  # (prompt) -> ProductIntent
         self.benefit_client = benefit_client or LgbClient()
         self.accounts = Accounts(self.db)
+        self._design_proposals = OrderedDict()
+        self._design_proposals_lock = RLock()
         self.progress = Progress()  # 3D로 만드는 동안의 단계 (화면 게이지용)
 
     # ---- 경로 ----
@@ -590,7 +595,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             if h is not None:
                 y["base_m"] = round((h.get("base_m") or 0) + cavity_floor_mm(h["cab"]) / 1000, 3)
 
-    def _save_project(self, p: dict) -> dict:
+    def _save_project(self, p: dict, *, expected_version: int | None = None) -> dict:
         p = {k: v for k, v in p.items() if k not in ("customer_url", "technician_url")}
         self._capture_plan_builtin_hidden(p)
         self._model_review_placements(p)
@@ -603,7 +608,11 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         self._tidy_groups(p)  # 지운 가구는 그룹에서도 뺀다
         p["version"] = int(p.get("version", 0)) + 1
         p["updated_at"] = now()
-        self.db.put("project", p["project_id"], p)
+        pid = p["project_id"]
+        if expected_version is None:
+            self.db.put("project", pid, p)
+        elif not self.db.replace_project_version(pid, p, expected_version):
+            raise Conflict("그 사이 집이 바뀌었어요. 새 상태에서 다시 요청해 주세요")
         return p
 
     @staticmethod
