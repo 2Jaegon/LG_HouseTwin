@@ -195,10 +195,17 @@ class MainHauniMixin:
         edit = decision.current_edit
         payload = {"zone_id": decision.zone_id}
         if action == "current_style":
-            if not edit or not edit.surfaces or not (edit.style or reference):
+            style = edit.style if edit else None
+            surfaces = edit.surfaces if edit else []
+            if reference and not surfaces:
+                try:
+                    surfaces = ai_main_hauni.photo_finish_surfaces(prompt, trace)
+                except ai_main_hauni.ModelFailed:
+                    return reply("retry", "사진 마감 범위를 확인하지 못했어요. 다시 시도해 주세요.", trace), None
+            if not surfaces or not (style or reference):
                 return reply("clarify", "어떤 마감이나 분위기로 바꿀까요?", trace), None
-            payload.update(style=edit.style, surfaces=list(dict.fromkeys(edit.surfaces)))
-            if reference and not edit.style:
+            payload.update(style=style, surfaces=list(dict.fromkeys(surfaces)))
+            if reference and not style:
                 payload["reference_analysis"] = reference
         elif action == "add_dishwasher":
             if edit:

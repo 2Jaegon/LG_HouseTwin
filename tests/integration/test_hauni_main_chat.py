@@ -321,6 +321,50 @@ def test_main_photo_proposes_current_finish_without_using_guided_photo(living, m
     assert service.get_project(pid) == before
 
 
+@pytest.mark.parametrize(("prompt", "initial_edit", "finished_surfaces"), [
+    ("“이 사진처럼 전체 분위기만 바꿔줘”", None, ["cabinet", "door", "wall", "floor"]),
+    ("거실 벽지만 이 사진처럼", {"surfaces": []}, ["wall"]),
+    ("이 사진 분위기로 바꿔줘", None, None),
+])
+def test_photo_finish_recovers_surface_selection_when_model_omits_it(
+        living, monkeypatch, prompt, initial_edit, finished_surfaces):
+    from core import ai_main_hauni
+
+    client, service, pid, zone = living
+    before = service.get_project(pid)
+    scoped_zone = zone if finished_surfaces == ["wall"] else None
+    reference = {"colorPalette": ["#f6f5f1"], "materialPreferences": {"wall": "#f6f5f1"}}
+    monkeypatch.setattr(service, "_read_photo", lambda *_, **kw: reference)
+    monkeypatch.setattr(ai_main_hauni, "decide", lambda *_: model_decision(
+        "current_style", zone_id=scoped_zone, current_edit=initial_edit,
+    ))
+    attempt_traces = []
+
+    def recover(context, trace, schema, system, channel, timeout_key, *, phase):
+        assert context == {"request": prompt}
+        assert (channel, phase) == ("main_hauni", "photo_surfaces")
+        attempt_traces.append(trace)
+        if finished_surfaces is None:
+            raise ai_main_hauni.ModelFailed
+        return schema.model_validate({"surfaces": finished_surfaces})
+
+    def build(candidate_pid, action, payload, *, version, commit=False):
+        assert finished_surfaces is not None
+        assert (candidate_pid, action, version, commit) == (pid, "current_style", before["version"], False)
+        assert payload == {"style": None, "surfaces": finished_surfaces, "zone_id": scoped_zone,
+                           "reference_analysis": reference}
+        return {"can_apply": True, "scene_state": before["scene_state"], "message": "사진 마감 미리보기"}
+
+    monkeypatch.setattr(ai_main_hauni, "read_decision", recover)
+    monkeypatch.setattr(service, "_main_current_edit", build)
+    data = client.post(f"/api/projects/{pid}/assist", json={
+        "prompt": prompt, "image": IMAGE, "main_chat": {},
+    }).json()
+    assert attempt_traces == [data["trace_id"]]
+    assert data["status"] == ("preview" if finished_surfaces is not None else "retry")
+    assert service.get_project(pid) == before
+
+
 def test_photo_handoff_carries_style_and_keeps_confirmed_appliances(living, monkeypatch):
     from core import ai_main_hauni
 

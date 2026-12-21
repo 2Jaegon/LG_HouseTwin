@@ -12,6 +12,7 @@ Stage = Literal["area", "appliances", "furniture", "construction", "finish", "pr
 Style = Literal["nordic", "french_classic", "mediterranean", "modern", "minimal", "natural",
                 "white", "dark", "hotel", "vintage"]
 Construction = Literal["keep", "furniture", "utilities"]
+Surface = Literal["cabinet", "door", "wall", "floor"]
 
 
 class DesignHandoff(BaseModel):
@@ -40,10 +41,16 @@ class CurrentEdit(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     style: Style | Literal["white_wood"] | None = None
-    surfaces: list[Literal["cabinet", "door", "wall", "floor"]] = Field(default_factory=list, max_length=4)
+    surfaces: list[Surface] = Field(default_factory=list, max_length=4)
     people_count: int | None = Field(None, ge=1, le=12)
     budget_krw: int | None = Field(None, gt=0, le=100_000_000)
     sku: str | None = Field(None, max_length=80)
+
+
+class PhotoFinishSurfaces(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    surfaces: list[Surface] = Field(min_length=1, max_length=4)
 
 
 class Decision(BaseModel):
@@ -76,7 +83,8 @@ SYSTEM = """너는 LG HouseTwin 메인 하우니야. 사용자 요청의 의미�
   분위기만 바꿔줘' 또는 사진만 보낸 요청은 집 전체로 zone_id=null이다. 현재 열려 있거나 최근에 골랐던 영역과
   사진에 등장하는 방만으로 적용 범위를 좁히지 않는다.
   사진을 올리고 '이런 느낌으로'라고 하면 기존 배치 위에 마감을 미리 보여준다. 사진에서 읽은
-  reference_appearance를 쓰려면 current_edit.style=null. 사진의 배치·제품·치수·시공 방식은 적용하지 않는다.
+  reference_appearance를 쓰려면 current_edit.style=null로 두고, current_edit.surfaces에는 바꿀 표면을
+  반드시 적는다. style이 null이어도 current_edit를 생략하지 않는다. 사진의 배치·제품·치수·시공 방식은 적용하지 않는다.
 - add_dishwasher: '식기세척기 넣어줘'처럼 현재 하부장 한 칸에 식기세척기를 넣을 때. 모델명은 사용자가 문자로
   정확히 썼을 때만 current_edit.sku에 넣고, 예산은 말했을 때만 budget_krw에 넣는다.
 - resize_dining: '4인 가족으로'처럼 하우니가 놓은 식탁 크기를 가구원 수나 인원에 맞출 때. people_count=4.
@@ -101,3 +109,17 @@ SYSTEM = """너는 LG HouseTwin 메인 하우니야. 사용자 요청의 의미�
 
 def decide(context: dict, trace_id: str) -> Decision:
     return read_decision(context, trace_id, Decision, SYSTEM, "main_hauni", "HAUNI_MAIN_TIMEOUT_S")
+
+
+PHOTO_SURFACES_SYSTEM = """메인 하우니가 참고 사진으로 현재 배치의 마감을 바꾸는 작업을 골랐다.
+이번 고객 요청에서 바꿀 표면 목록만 고른다. 색상이나 재질은 사진 분석 결과에서 서버가 확인한다.
+- 장은 cabinet, 문은 door, 벽지·벽은 wall, 바닥은 floor.
+- '이 사진처럼 전체 분위기만 바꿔줘', '이 사진처럼', 사진만 보냈을 때는 네 표면을 모두 고른다.
+- '벽지만', '장 문만'처럼 좁혀 말하면 해당 표면만 고른다. 장 문은 cabinet, 방문은 door다.
+- 유지하라고 한 표면은 목록에서 뺀다. 장소와 물건의 배치는 이 작업에서 결정하지 않는다."""
+
+
+def photo_finish_surfaces(prompt: str, trace_id: str) -> list[Surface]:
+    result = read_decision({"request": prompt}, trace_id, PhotoFinishSurfaces, PHOTO_SURFACES_SYSTEM,
+                           "main_hauni", "HAUNI_MAIN_TIMEOUT_S", phase="photo_surfaces")
+    return result.surfaces
