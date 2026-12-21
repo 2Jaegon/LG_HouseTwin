@@ -35,7 +35,7 @@ import { comparisonRequest, comparisonZone, openComparisonBrief } from "./compar
 import { placementWarnings } from "./gapnote.js";
 import { energyBadge } from "./energy.js";
 import { materialLabel } from "./surface.js";
-import { buildWorld, flipHang, hangOf } from "./walk.js";
+import { buildWorld, flipHang, hangOf, houseHeight } from "./walk.js";
 import { planZoom } from "./planzoom.js";
 import { IC, openWallCheck } from "./wallcheck.js";
 import { tourStops, findPath, lookYaw, nearestStop, nearFree } from "./stops.js";
@@ -2721,9 +2721,9 @@ export async function customer(pid) {
     if (wallDraw) { // 가벽: 시작점 전에는 기둥 하나, 시작점을 찍은 뒤에는 시작점부터 마우스까지 벽
       const a = wallDraw.start;
       p = wallAt(p);
-      if (!a) { showFollow(p, Math.PI / 2, [WALL_T, WALL_H, WALL_T], "fit", "decor:wall"); return; }
+      if (!a) { showFollow(p, Math.PI / 2, [WALL_T, wallH(), WALL_T], "fit", "decor:wall"); return; }
       const len = Math.hypot(p[0] - a[0], p[1] - a[1]), ang = Math.atan2(p[1] - a[1], p[0] - a[0]);
-      showFollow([(a[0] + p[0]) / 2, (a[1] + p[1]) / 2], ang + Math.PI / 2, [Math.max(len, WALL_T), WALL_H, WALL_T], len < WALL_MIN ? "no_fit" : "fit", "decor:wall");
+      showFollow([(a[0] + p[0]) / 2, (a[1] + p[1]) / 2], ang + Math.PI / 2, [Math.max(len, WALL_T), wallH(), WALL_T], len < WALL_MIN ? "no_fit" : "fit", "decor:wall");
       return;
     }
     if (!armed) return;
@@ -3221,6 +3221,11 @@ export async function customer(pid) {
     if(lightArm){const placed=e.target.closest('[data-pl]'),object=e.target.closest('[data-obj]');lightArm(p,placed?{type:'placement',id:placed.dataset.pl}:object?{type:'object',id:object.dataset.obj}:{});return;}
     const onOp = e.target.closest("[data-op]"), opHit = onOp && room.openings.find((o) => o.opening_id === onOp.dataset.op);
     const wallHit = opHit ? opHit.wall_id : e.target.closest("[data-wall]")?.dataset.wall; // 문·창을 눌러도 그 벽 (3D와 같게, 벽 고르는 모든 곳)
+    if (aimPick) { // 하우니 포인터: 평면도에서도 3D와 같이 놓은 것·가구·문·창·벽·영역을 고른다
+      const pl = e.target.closest("[data-pl]"), ob = e.target.closest("[data-obj]");
+      aimPick(pl ? { type: "placement", id: pl.dataset.pl } : ob ? { type: "object", id: ob.dataset.obj } : opHit ? { type: "opening", id: opHit.opening_id } : wallHit ? { type: "wall", id: wallHit } : null, p, e);
+      return;
+    }
     if(runEd){if(wallHit&&runEd.picking())runEd.pickWall(wallHit);else if(!runEd.hauni?.()&&!runEd.furnitureReviewActive?.())runEd.pickZoneAt?.(p);return;}
     if (wallPicking) { if (wallHit) removeAt(wallHit, opHit?.opening_id, e); return; } // 벽 철거: 평면도에서도 고른다
     if (wallMove) { // 확장: 평면에서도 벽을 눌러 고르고, 누른 채 끌어 옮긴다
@@ -3965,7 +3970,7 @@ export async function customer(pid) {
     if(!s){viewer.setPlacementPreview?.(null);return;}
     const checked = s.checked, inCabinet = !!checked?.cabinet_id;
     const geo=catalogGeometry(s),verdict=!geo.okay&&!inCabinet?'no_fit':checked?.verdict || 'unknown';
-    const res=s.pose?{sku:s.sku,size_m:inCabinet && checked.size_m ? checked.size_m : s.size_m,pose:inCabinet && checked.pose ? checked.pose : s.pose,base_m:inCabinet ? checked.base_m || 0 : s.base_m || 0,hex:s.hex,verdict,floor_preview:!s.surface && !inCabinet,drop_m:s.checked?.drop_m,env_m:s.checked?.env_m,cab:s.checked?.cab}:null;
+    const res=s.pose?{sku:s.sku,size_m:inCabinet && checked.size_m ? checked.size_m : s.size_m,pose:inCabinet && checked.pose ? checked.pose : s.pose,base_m:inCabinet ? checked.base_m || 0 : s.base_m || 0,hex:s.hex,verdict,floor_preview:!s.surface && !inCabinet,drop_m:s.checked?.drop_m,env_m:s.checked?.env_m,cab:s.checked?.cab,tabletop:tabletop(s.sku) && !s.requiredSurface && !inCabinet}:null; // tabletop: 끌면 장·탁자 윗면을 따라 오르내린다
     viewer.setPlacementPreview?.(res);
     const el=document.getElementById('ghost');
     if(el&&pv)el.innerHTML=res?placedSvg({center_xz:s.pose.center_xz,yaw_rad:s.pose.yaw_rad,size_m:s.size_m,verdict},pv.sw,false,true):'';
@@ -4391,7 +4396,8 @@ export async function customer(pid) {
     await refresh(true);
   });
   // 벽 추가: 바닥에서 시작점과 끝점을 차례로 누르면 그 사이에 가벽을 세운다
-  const WALL_H = 2.4, WALL_T = 0.1, WALL_MIN = 0.3;
+  const WALL_T = 0.1, WALL_MIN = 0.3;
+  const wallH = () => houseHeight(room.walls || []); // 새 벽은 지금 집 높이로 (바꾼 벽 높이·잰 높이까지 따른다)
   const setWallDraw = (on) => {
     if (on && wallMove) moveWallHandlers.set(false);
     wallDraw = on ? {} : null;
@@ -4403,14 +4409,13 @@ export async function customer(pid) {
     if (!wallDraw.start) { wallDraw.start = p; setHint("끝점을 누르세요 · Shift를 누르고 있으면 반듯하게 맞춰져요 · Ctrl+Z 시작점 다시 · Esc 취소"); return; }
     const [a, b] = [wallDraw.start, p], len = Math.hypot(b[0] - a[0], b[1] - a[1]);
     if (len < WALL_MIN) { toast("벽이 너무 짧아요. 30 cm 넘게 떨어진 곳을 눌러 주세요", true); return; }
-    const ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
     setWallDraw(false);
-    const r = await post(`/api/projects/${pid}/placements`, {
-      sku: "decor:wall", center_xz: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], yaw_rad: ang + Math.PI / 2, snap: false, size_m: [len, WALL_H, WALL_T] });
-    remember({ kind: "remove", id: r.placement.placement_id });
-    selPl = r.placement.placement_id; selObj = null;
-    toast(`벽을 세웠어요 (길이 ${mm(len * 1000)} mm). '크기 조절'에서 mm로 바꿀 수 있어요`);
+    // 집 벽(room.walls)으로 세운다: 평면도에 보이고 벽 고치기로 고른다 (지예 12-21: 가벽 배치로 세우면 둘 다 안 됐다). 높이는 서버가 옆 벽·지금 집 높이로
+    const r = await wallOp("add", { start: a, end: b });
     await refresh(true);
+    moveWallHandlers.set(true);
+    moveWallHandlers.pick(r.wall_id);
+    toast(`벽을 세웠어요 (길이 ${mm(len * 1000)} mm, 높이 ${mm(r.height_m * 1000)} mm). 끌어 옮기거나 높이를 바꿀 수 있어요`);
   });
   // 확장 (발코니 확장): 벽을 골라 수직으로 끌거나 mm로 옮긴다. 닿은 벽이 늘고 주는 것·새시와 합치기는 서버가 한다
   // (worker/wall_edit.move_wall). 같은 카드에서 벽 높이를 바꾸고 이 벽에 창을 낸다. 되돌리기는 서버에 남긴 그 전 집으로
@@ -6262,7 +6267,7 @@ export async function customer(pid) {
     ...(homeInfo?.owned || []).map((o) => ["owned", o.id]),
   ]).get(`${kind}:${id}`);
   const aimTarget = (hit, point) => {
-    if (hit?.type === "placement" || hit?.type === "object" || hit?.type === "light" || hit?.type === "curtain") return [hit.type, hit.id];
+    if (hit?.type === "placement" || hit?.type === "object" || hit?.type === "light" || hit?.type === "curtain" || hit?.type === "opening") return [hit.type, hit.id];
     if (hit?.type === "wall") return hit.opening ? ["opening", hit.opening] : ["wall", hit.id];
     const z = point && (zones || []).filter((q) => inPoly(point, q.polygon_m)).sort((a, b) => Math.abs(polyArea(a.polygon_m)) - Math.abs(polyArea(b.polygon_m)))[0];
     return z ? ["zone", z.zone_id] : null;
@@ -6270,14 +6275,14 @@ export async function customer(pid) {
   const polyArea = (poly) => poly.reduce((a, [x, y], i) => { const [u, v] = poly[(i + 1) % poly.length]; return a + x * v - u * y; }, 0) / 2;
   const aimEsc = (e) => { if (e.key === "Escape") { e.stopPropagation(); e.preventDefault(); stopAim(); } };
   const stopAim = () => {
-    aimPick = null; aimBtn.setAttribute("aria-pressed", "false"); studio.classList.remove("aiming");
+    aimPick = null; aimBtn.setAttribute("aria-pressed", "false"); studio.classList.remove("aiming"); viewer.setAimWalls(false);
     document.removeEventListener("keydown", aimEsc, true); setHint(); syncZones(); botIn.focus();
   };
   aimBtn.onclick = () => {
     if (aimPick) { stopAim(); return; }
-    aimBtn.setAttribute("aria-pressed", "true"); studio.classList.add("aiming");
+    aimBtn.setAttribute("aria-pressed", "true"); studio.classList.add("aiming"); viewer.setAimWalls(true);
     document.addEventListener("keydown", aimEsc, true);
-    setHint("하우니에게 알려 줄 대상을 3D에서 누르세요 · 붙인 장은 세트로, Ctrl+클릭은 하나만 · Esc 취소");
+    setHint("하우니에게 알려 줄 대상을 누르세요 · 벽도 골라져요 · 붙인 장은 세트로, Ctrl+클릭은 하나만 · Esc 취소");
     aimPick = (hit, point, e) => {
       // 붙이기로 묶인 장은 세트 전체. 그냥 누르기와 같이 Ctrl(⌘)을 누르면 그 장 하나만
       const set = hit?.type === "placement" && !(e?.ctrlKey || e?.metaKey) ? aimSet(hit.id, project.scene_state) : null;
@@ -6290,6 +6295,13 @@ export async function customer(pid) {
       if (set && !runEd && !kitReal) { multi = new Set(set.ids); selPl = hit.id; selObj = null; draw(); renderInspector(); renderPlacements(); } // 3D에서도 세트가 골라진 게 보이게
     };
     syncZones(); // 빈 바닥을 누르면 그 영역이 대상이라 영역을 보여 준다
+  };
+  // 포인터로 고른 벽에 맞춤장 설계 열기. 열린 설계 창에 저장 안 한 변경이 있으면 버리지 않고 그 창의 '저장하지 않은 변경' 물음을 띄운다
+  const aimRun = (wid, wait) => {
+    if (runEd?.picking?.() && !runEd.hauni?.()) { runEd.pickWall(wid); return; }
+    if (runEd?.dirty?.()) { runEd.requestClose(); wait.innerHTML = "<p>설계 창에 저장하지 않은 변경이 있어요. 저장하거나 닫은 뒤 다시 말해 주세요.</p>"; return; }
+    if (studio.dataset.view !== "3d") setView("3d");
+    void openRun({ wall_id: wid });
   };
   botForm.onsubmit = (e) => {
     e.preventDefault();
@@ -6573,6 +6585,7 @@ export async function customer(pid) {
       } else if (d.type === "target_edit") { // '#번호'로 집은 대상만 고쳤다 (core/service_target.py)
         wait.innerHTML = `<p>${esc(d.message)}</p>`;
         if (d.changed) { if (d.undo) remember({ kind: "asmUndo" }); await refresh(true); }
+        if (d.open_run) aimRun(d.open_run.wall_id, wait); // '#벽 맞춤장 설계해 줘': 그 벽의 맞춤가구 편집기 (제품 상세 '맞춤장 만들기'와 같은 길)
       } else if (d.type === "kitchen") {
         // 주방 만들기 중 모델·품목 이야기: 카드로 고른 것과 같은 상태로 (서버가 말 → 고른 상태로만 바꿨다)
         wait.remove();

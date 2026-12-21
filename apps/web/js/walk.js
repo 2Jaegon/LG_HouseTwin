@@ -18,6 +18,9 @@ export function ceilingHeight(tops) {
   return Math.min(...tops.filter((h) => h >= top - FULL_M));
 }
 
+/** 지금 집 벽 높이 (새 벽 기본 높이): 벽마다 잰 높이가 먼저, 없으면 스캔·도면 높이. 천장 규칙은 ceilingHeight와 같다 */
+export const houseHeight = (walls) => ceilingHeight(walls.map((w) => w.measured?.height_m || w.scanned?.height_m).filter((h) => h > 0));
+
 /** 회전 상자: 가운데 c, 반폭 hw·반깊이 hd, 폭 축 u = (cos a, sin a). glb.py 회전 규칙과 같다. */
 const obb = (c, w, d, a) => ({ c, hw: w / 2, hd: d / 2, u: [Math.cos(a), Math.sin(a)] });
 
