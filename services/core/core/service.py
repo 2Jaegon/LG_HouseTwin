@@ -136,6 +136,7 @@ def _validate_usdz_zip(path: Path) -> None:
 class Catalog:
     def __init__(self, paths: list[Path], lineup: Path | None = None, *, public_skus: set[str] | None = None):
         self.products: list[Product] = []
+        self.public_only = public_skus is not None  # 시연 공개 목록으로 좁힌 카탈로그인가
         for p in paths:
             if not p.exists():
                 continue

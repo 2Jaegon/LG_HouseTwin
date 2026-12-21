@@ -90,7 +90,8 @@ def _requested_styles(words: list[str]) -> list[str]:
     """Reuse the shared style vocabulary, keeping existing colour/material requests intact."""
     # Match leftmost first: a longer suffix such as 유럽풍 must not consume 북유럽풍.
     pattern = re.compile("|".join(re.escape(w) for w in sorted(styles.STYLE_WORDS, key=len, reverse=True)))
-    named = [m.group() for text in words or [] for m in pattern.finditer(text) if m.group() not in WORDS]
+    # '따뜻한'처럼 프로필 낱말('따뜻')을 품은 말은 이미 꼬리표로 읽었다. 스타일 축으로 또 세면 그 축이 없는 색 프로필이 다 빠진다
+    named = [m.group() for text in words or [] for m in pattern.finditer(text) if not any(w in m.group() for w in WORDS)]
     return list(dict.fromkeys(axis for name in named for axis in styles.STYLE_WORDS[name]))
 
 
