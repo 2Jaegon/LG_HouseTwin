@@ -94,6 +94,7 @@ import { ANTENNA_UP_M } from "./wifi/scene.js";
 import { contourLabels } from "./wifi/contours.js";
 import { colorAt, diffColorAt } from "./wifi/palette.js";
 import { paneTabs, paneAttr, wirePaneTabs, revealPane } from "./panetabs.js";
+import { ceilingLine, CEIL_TIP } from "./ceiling.js";
 import { houseHashes } from "./objhash.js";
 import { ENCLOSURE, WIDTHS_MHZ, DEFAULT_WIDTH_MHZ, MATERIALS as WIFI_MATERIALS, WALL_CHOICES as WIFI_WALL_CHOICES } from "./wifi/materials.js";
 import { CAUSES as WIFI_CAUSES, MODES as WIFI_MODES, RANGES as WIFI_RANGES, labelText as wifiLabel, legendHtml as wifiLegend, summarize as wifiSummary,
@@ -628,6 +629,7 @@ export async function customer(pid) {
   let edgeRows = null, edgeNow = null; // 벽 고치기 테두리 손잡이가 움직이는 카드 손잡이(슬라이더)들과 지금 사각형 (mm)
   let opClip = null; // 창·문 모드에서 복사한 창·문 (opclip.copyOpening). 창·문 모드를 껐다 켜도 남는다
   let wallMove = null, moveWallHandlers = {}, hoverWallId = null, opGhost = () => {}; // hoverWallId: 3D에서 마우스가 올라간 벽 (옮길 자리 미리 보기). 확장: {id: 고른 벽 또는 null, d: 끄는 거리 m, stop} (아래에서 채운다)
+  let ceilInfo = null; // GET /ceiling: 집 천장 높이. 벽 고치기 > 천장에서만 고친다 (지예 12-22)
   let hideProbe = () => {}, probeWifi = () => {}; // 와이파이 커서 탐침 (아래에서 채운다)
   let reviewFurnitureIds = null;
   let runEd = null, realState = null; // 배치·벽 편집 세션 상태 (포인터 핸들러 TDZ 방지)
@@ -1915,6 +1917,7 @@ export async function customer(pid) {
       markReviewFurniture,
       announceFurnitureReview: (message) => { say("hb", `<p>${esc(message)}</p>`); },
       markAreas:()=>{runEd?.cancel();document.getElementById('pinBtn')?.click();},
+      editCeiling:()=>{runEd?.cancel();openCeilEdit();},
       browseArea:(tab,zone)=>{runEd?.cancel();manualDesignZone=zone;setLibTab(tab,{reveal:true});viewer.markKitchenArea(zone?.polygon_m||null);toast(`${zone?zoneName(zone):'선택 영역'} 안에서 직접 배치해 주세요`);},
       drafted:()=>syncHauniPrompt(),
       showDesign3D:()=>{if(studio.dataset.view!=='3d')setView('3d');},
@@ -4661,6 +4664,41 @@ export async function customer(pid) {
     box.querySelectorAll("[data-op-arm]").forEach((b) => (b.onclick = () => opArm(wallMove.arm === b.dataset.opArm ? null : b.dataset.opArm)));
     selWire?.();
   };
+  // ---- 집 천장 높이 (벽 고치기 > 천장 탭). 조명·커튼·맞춤장 판은 숫자만 보이고 '바꾸기'를 누르면 여기로 온다 ----
+  const loadCeil = async () => {
+    try { ceilInfo = await api(`/api/projects/${pid}/ceiling`); } catch { ceilInfo = null; }
+    if (wallMove?.kind === "wall") renderInspector();
+  };
+  const ceilSecHtml = (cur) => {
+    const b = ceilInfo?.base, v = b?.mm > 0 ? Math.round(b.mm) : "";
+    return `<section class="wm-sec" ${paneAttr("ceil", cur)} aria-label="천장 높이">
+      <p class="wm-meta" title="${esc(CEIL_TIP)}">${ceilInfo ? esc(ceilingLine(b)) : "천장 높이 읽는 중"}</p>
+      <div class="sz-row"><label class="sz-f"><input type="number" inputmode="numeric" id="wmCeil" min="1800" max="4000" step="10" value="${v}" placeholder="2400" aria-label="천장 높이 (mm)"></label><span class="sz-unit">mm</span><button class="primary small" id="wmCeilGo">저장</button></div>
+      ${v && !b.confirmed ? `<div class="sz-presets"><button class="chip" id="wmCeilOk" title="스캔한 높이가 맞으면 확인해 둬요">${mm(v)} mm가 맞아요</button></div>` : ""}</section>`;
+  };
+  const saveCeil = guard(async (mmv, src = "reported") => {
+    if (!Number.isFinite(mmv) || mmv < 1800 || mmv > 4000) { toast("천장 높이는 1,800~4,000 mm로 넣어 주세요", true); return; }
+    const r = await api(`/api/projects/${pid}/ceiling`, { method: "PUT", body: JSON.stringify({ base_mm: Math.round(mmv), base_source: src, base_confirmed: true }) });
+    ceilInfo = { ...ceilInfo, ...r };
+    project.scene_state = r.scene_state;
+    toast(`천장 높이를 ${mm(mmv)} mm로 저장했어요`);
+    lighting?.refreshContext?.(); curtains?.refresh?.();
+    await refresh(true);
+  });
+  const wireCeil = (box) => {
+    const inp = box.querySelector("#wmCeil");
+    if (!inp) return;
+    inp.onkeydown = (e) => { e.stopPropagation(); if (e.key === "Enter") saveCeil(+inp.value); };
+    box.querySelector("#wmCeilGo").onclick = () => saveCeil(+inp.value);
+    const ok = box.querySelector("#wmCeilOk");
+    if (ok) ok.onclick = () => saveCeil(ceilInfo.base.mm, ceilInfo.base.src === "measured" ? "measured" : "scan");
+  };
+  // 다른 판(조명·커튼·맞춤장)에서 '천장 높이 바꾸기': 벽 고치기를 천장 탭으로 연다
+  const openCeilEdit = () => {
+    if (wallMove?.kind !== "wall") moveWallHandlers.set(true, "wall");
+    wallMove.wtab = "ceil";
+    renderInspector();
+  };
   moveWallHandlers = {
     set: (on, kind = "wall") => { // kind "wall": 벽 고치기, "op": 창·문
       if (on) {
@@ -4672,6 +4710,7 @@ export async function customer(pid) {
       if (openingDoors?.active()) openingDoors.close(); // 문 디자인 창은 창·문 카드에서 연다. 켜고 끌 때 닫는다
       viewer.setEdgeFrame?.(null); edgeRows = null; edgeNow = null;
       wallMove = on ? { id: null, d: 0, stop: null, kind } : null;
+      if (on && kind === "wall") loadCeil();
       for (const [b, k] of [["wallFixBtn", "wall"], ["opFixBtn", "op"]]) { const el = document.getElementById(b), is = !!on && kind === k; el?.classList.toggle("on", is); el?.setAttribute("aria-pressed", String(is)); }
       viewer.setWallPick(!!on, kind === "op" ? false : "one"); // 벽 고치기는 누른 벽 하나만 (같은 줄로 이어진 옆 벽까지 잡지 않게). 창·문 모드는 벽에 색을 입히지 않는다
       viewer.setTape(null);
@@ -4717,8 +4756,13 @@ export async function customer(pid) {
       const planBtn = viewer.planOnly ? "" : `<button class="ghost small" id="wmPlan" title="벽 고치기를 켠 채 보는 화면만 바꿔요">${studio.dataset.view === "plan" ? "3D에서 고치기" : "평면도에서 고치기"}</button>`;
       if (!w) { // 아직 벽을 안 골랐다: 3D에서 누르라고 하고, 평면도로 바꿔 고칠 수도 있게 (지예: 3D 그대로 고치거나 평면도로 바꿔 고치기)
         wallMove.id = null;
+        const t0 = wallMove.wtab === "ceil" ? "ceil" : "draw";
         box.innerHTML = `<div class="wm"><div class="wm-head"><h2 class="insp-name">${title}</h2><button class="ghost small" id="wmClose" aria-label="${title} 그만">닫기</button></div>
-          <div class="sz-presets">${planBtn}<button class="ghost small" id="wmDraw" title="바닥에서 시작점과 끝점을 눌러 벽을 세워요">새 벽 그리기</button></div></div>`;
+          ${paneTabs("벽 고치기", [["draw", "벽", "3D나 평면도에서 벽을 눌러 골라요"], ["ceil", "천장", CEIL_TIP]], t0)}
+          <div class="sz-presets" ${paneAttr("draw", t0)}>${planBtn}<button class="ghost small" id="wmDraw" title="바닥에서 시작점과 끝점을 눌러 벽을 세워요">새 벽 그리기</button></div>
+          ${ceilSecHtml(t0)}</div>`;
+        wirePaneTabs(box, (k) => (wallMove.wtab = k));
+        wireCeil(box);
         box.querySelector("#wmClose").onclick = () => moveWallHandlers.set(false);
         const pb = box.querySelector("#wmPlan"); if (pb) pb.onclick = swapEditView;
         const dr = box.querySelector("#wmDraw"); if (dr) dr.onclick = () => setWallDraw(true);
@@ -4739,12 +4783,12 @@ export async function customer(pid) {
       box.innerHTML = `<div class="wm edge3d">
         <div class="wm-head"><h2 class="insp-name">${title}</h2><span>${planBtn}<button class="ghost small" id="wmClose" aria-label="${title} 그만">닫기</button></span></div>
         <p class="wm-meta">길이 ${mm(L * 1000)} · 높이 ${mm(H * 1000)} · 두께 ${mm((w.thickness_m || 0.1) * 1000)} mm${ops ? ` · 문·창 ${ops}개` : ""}</p>
-        ${paneTabs("벽 고치기", [["move", "옮기기", "벽을 누른 채 끌거나, 맞추고 싶은 나란한 벽을 누르면 그 줄까지 옮겨요. 닿은 벽은 따라 늘고 줄어요."], ["size", "길이·높이", "3D에서 벽 테두리의 동그라미를 잡고 끌어도 바뀌어요"], ["remove", "철거", "3D에서 이 벽을 없애 봐요. Ctrl+Z로 다시 세워요."]], wtab)}
+        ${paneTabs("벽 고치기", [["move", "옮기기", "벽을 누른 채 끌거나, 맞추고 싶은 나란한 벽을 누르면 그 줄까지 옮겨요. 닿은 벽은 따라 늘고 줄어요."], ["size", "길이·높이", "3D에서 벽 테두리의 동그라미를 잡고 끌어도 바뀌어요"], ["remove", "철거", "3D에서 이 벽을 없애 봐요. Ctrl+Z로 다시 세워요."], ["ceil", "천장", CEIL_TIP]], wtab)}
         <section class="wm-sec" ${paneAttr("size", wtab)} aria-label="길이·높이">
           <div class="ws-box"><div id="wsBox"></div></div>
           <div>${lenE.a || lenE.b ? endsHtml("len", "길이", [Math.min(0, lenE.a?.lo ?? 0), Math.max(Lmm, lenE.b?.hi ?? Lmm)], [0, Lmm], { keys: ["a", "b"], only: !lenE.a ? "b" : !lenE.b ? "a" : null, names: ["시작 쪽 끝", "끝 쪽 끝"] }) : ""}
           ${wsRow("h", "", wallHeightLimits(), Math.round(H * 1000), "벽 높이")}
-          <div class="sz-presets"><button class="chip" data-wm-h="900">난간벽 900</button><button class="chip" data-wm-h="1200">허리벽 1,200</button><button class="chip" data-wm-h="${top}">천장까지 ${mm(top)}</button></div></div>
+          <div class="sz-presets"><button class="chip" data-wm-h="900">난간벽 900</button><button class="chip" data-wm-h="1200">허리벽 1,200</button><button class="chip" data-wm-h="${ceilInfo?.base?.mm || top}">천장까지 ${mm(ceilInfo?.base?.mm || top)}</button></div></div>
           </section>
         <section class="wm-sec" ${paneAttr("move", wtab)} aria-label="옮기기">
           <input type="range" class="wm-range" id="wmR" min="${Math.round(rng.min * 1000)}" max="${Math.round(rng.max * 1000)}" step="10" value="${Math.round((wallMove.d || 0) * 1000)}" aria-label="옮길 거리 (왼쪽 안쪽, 오른쪽 바깥쪽)">
@@ -4754,8 +4798,10 @@ export async function customer(pid) {
           <p class="wm-note" id="wmNote" aria-live="polite"></p></section>
         <section class="wm-sec" ${paneAttr("remove", wtab)} aria-label="철거">
           <button class="ghost small" id="wmRemove" title="Ctrl+Z로 다시 세워요">이 벽 철거하기</button></section>
+        ${ceilSecHtml(wtab)}
         <p class="wm-warn" title="실제 공사 전에 꼭 확인하세요. 내력벽은 옮기거나 없앨 수 없고, 발코니 확장은 관리주체 동의와 행위 신고가 필요할 수 있어요.">공사 전 확인: 내력벽은 못 옮겨요 · 확장은 신고가 필요할 수 있어요</p></div>`;
       wirePaneTabs(box, (k) => (wallMove.wtab = k));
+      wireCeil(box);
       const $ = (id) => box.querySelector(`#${id}`);
       $("wmClose").onclick = () => moveWallHandlers.set(false);
       if ($("wmPlan")) $("wmPlan").onclick = swapEditView;
@@ -7588,7 +7634,7 @@ export async function customer(pid) {
   if (!studio.isConnected) return; // 집을 불러오는 동안 다른 화면으로 갔다: 사라진 편집기에 단추·2초 새로 읽기를 달지 않는다
   if (project) {
     lighting=mountLighting(document.getElementById('lightingLib'),{
-      pid,api,toast,getScene:()=>project.scene_state,
+      pid,api,toast,getScene:()=>project.scene_state,editCeiling:()=>openCeilEdit(),
       onModels:rows=>{lightModels=rows;draw();},onPlace:k=>{decorPick=k;saveUiState(pid,{decorPick:k});renderDecorLib();},restore:()=>{restoreLightPreview();viewer.setCeilingLights(project.scene_state.ceiling_lights||[],lightModels);}, // 끌다 놓은 자리가 안 되면 제자리로
       onSelect:id=>{selectedLightId=id;selPl=null;selObj=null;multi=new Set();draw();renderInspector();},
       // 조명도 다른 제품처럼 마우스를 따라오다 누른 자리에 놓인다 (12-21 지예). Esc·오른쪽 클릭 취소
@@ -7605,7 +7651,7 @@ export async function customer(pid) {
     syncLightView();
     cleanup.push(()=>{laundryPanel?.dispose();lighting?.dispose();});
     curtains=mountCurtains(document.getElementById('curtainLib'),{
-      pid,api,toast,viewer,getScene:()=>project.scene_state,
+      pid,api,toast,viewer,getScene:()=>project.scene_state,editCeiling:()=>openCeilEdit(),
       onModels:rows=>{curtainModels=rows;draw();},
       arm:fn=>{if(!cancelCatalog())return;openingDoors?.close();arm(null);viewer.cancelHold();lighting?.select(null);curtainArm=fn;viewer.setWindowPick(true);setHint('커튼을 달 창을 눌러 주세요');},
       disarm:()=>{curtainArm=null;viewer.setWindowPick(false);setHint();},
