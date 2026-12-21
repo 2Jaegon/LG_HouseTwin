@@ -83,6 +83,15 @@ test("setRows: 방 세트 응답을 저장 안 한 장 줄로 (자리·폭·높�
   assert.deepEqual(setRows(null, () => "x"), { base: [], wall: [] });
 });
 
+test("setRows: 하우니 맞춤장 안의 가전 칸(app)·문 색(finish)도 넘긴다. 가전 칸 크기는 서버가 모델로 잰다", async () => {
+  const { setRows } = await import("../../apps/web/js/wallbuild.js");
+  const res = { rows: { base: [{ preset: "bay_fridge", app: { sku: "G646GBB341" }, finish: { front: "lightoak" }, s_mm: 70 },
+                               { preset: "tall_pantry", outer_mm: { w: 600, h: 2200 }, finish: { front: "lightoak" }, s_mm: 1025 }], wall: [] } };
+  const rows = setRows(res, () => "u");
+  assert.deepEqual(rows.base[0], { uid: "u", preset: "bay_fridge", app: { sku: "G646GBB341" }, finish: { front: "lightoak" }, s_mm: 70, fill: true });
+  assert.deepEqual(rows.base[1].finish, { front: "lightoak" });
+});
+
 test("setRows: 천장이 낮아 줄인 가전 칸 위 수납장(parts)도 그대로 넘긴다", async () => {
   const { setRows } = await import("../../apps/web/js/wallbuild.js");
   const res = { rows: { base: [{ preset: "bay_laundry", outer_mm: { w: 800, h: 2240 }, parts: { upper_h: 290 }, s_mm: 0 }], wall: [] } };

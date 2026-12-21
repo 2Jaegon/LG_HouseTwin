@@ -989,6 +989,25 @@ class DesignTextIn(BaseModel):
     existing: list[ExistingDesignTextIn] = Field(default_factory=list, max_length=50)
 
 
+class CabAnswersIn(BaseModel):
+    """하우니와 짜는 맞춤장의 답 (core/service_cabagent.py)"""
+    model_config = {"extra": "ignore"}
+    apps: list[str] = Field(default_factory=list, max_length=3)  # 장에 넣을 모델 SKU
+    fill: Optional[str] = Field(None, max_length=20)  # 남은 벽 채우기 (tall·base_wall·base·none·wardrobe…)
+    finish: Optional[str] = Field(None, max_length=40)  # 문 색 (맞춤장 패널 id)
+    at: Optional[Literal["left", "right"]] = None  # 가전 칸을 붙일 끝
+
+
+class CabSessionIn(BaseModel):
+    """하우니와 짜는 중인 맞춤장. 화면이 받은 cab를 그대로 돌려보낸다 (모르는 값은 버림)"""
+    model_config = {"extra": "ignore"}
+    wall_id: str = Field(max_length=40)
+    toward_xz: Optional[tuple[float, float]] = None
+    label: str = Field("", max_length=80)
+    prompt: str = Field("", max_length=500)
+    answers: CabAnswersIn = Field(default_factory=CabAnswersIn)
+
+
 class AssistIn(BaseModel):
     prompt: str = Field("", max_length=500)
     image: Optional[str] = Field(None, max_length=7_500_000)  # 하우니에 붙인 사진 (data URL, 5MB 안). 저장하지 않는다
@@ -1002,6 +1021,8 @@ class AssistIn(BaseModel):
     design_text: Optional[DesignTextIn] = None
     photo_confirmation: Optional[PhotoConfirmationIn] = None
     clear_scene_version: Optional[int] = Field(None, ge=0)
+    aim_at: Optional[dict[str, tuple[float, float]]] = Field(None, max_length=8)  # {#번호: 포인터로 누른 점 [x, z]}
+    cab: Optional[CabSessionIn] = None  # 하우니와 짜는 중인 맞춤장 (이어서 고치는 말)
 
 
 @app.post("/api/projects/{pid}/assist")
@@ -1012,7 +1033,22 @@ def assist(pid: str, body: AssistIn, s: Service = S):
     return s.assist(pid, body.prompt, body.image, body.categories, body.life.model_dump() if body.life else None, body.budget,
                     kitchen_active=body.kitchen_active, design=body.design.model_dump() if body.design else None,
                     photo_confirmation=body.photo_confirmation.model_dump() if body.photo_confirmation else None,
-                    clear_scene_version=body.clear_scene_version)
+                    clear_scene_version=body.clear_scene_version,
+                    aim_at={k[:8]: list(v) for k, v in body.aim_at.items()} if body.aim_at else None,
+                    cab=body.cab.model_dump() if body.cab else None)
+
+
+class CabPlanIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    wall_id: str = Field(max_length=40)
+    toward_xz: Optional[tuple[float, float]] = None
+    answers: CabAnswersIn = Field(default_factory=CabAnswersIn)
+
+
+@app.post("/api/projects/{pid}/agent-cabinet")
+def agent_cabinet(pid: str, body: CabPlanIn, s: Service = S):
+    """하우니가 고른 답으로 맞춤장 안 계산 (저장 안 함, 화면이 맞춤장 편집기에 띄운다)"""
+    return s.cab_plan(pid, body.wall_id, body.toward_xz, body.answers.model_dump())
 
 
 class DesignTextProposalIn(BaseModel):
@@ -1594,11 +1630,12 @@ class RunSetIn(BaseModel):
     model_config = {"extra": "forbid"}
     wall_id: str = Field(max_length=40)
     set_id: Optional[str] = Field(None, max_length=40, description="cabinet_presets.json starters id. 없으면 그 방 기본 세트")
+    toward_xz: Optional[tuple[float, float]] = None  # 벽을 누른 쪽 점 (양쪽이 다 영역인 벽)
 
 
 @app.post("/api/projects/{pid}/runs/set")
 def run_set(pid: str, body: RunSetIn, s: Service = S):
-    return s.run_set(pid, body.wall_id, body.set_id)
+    return s.run_set(pid, body.wall_id, body.set_id, body.toward_xz)
 
 
 @app.post("/api/projects/{pid}/runs/preview")

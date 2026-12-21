@@ -783,7 +783,7 @@ export async function customer(pid) {
       if (wallMove) { if (hit?.type === "wall") moveWallHandlers.pick?.(hit.id, hit.opening); return; } // 누르면 고르기만. 옮기기는 고른 벽을 잡고 끌 때만 (지예 12-16)
       if (kitReal) return; // 하우니 주방 미리 보기 중: 저장 안 된 장면이라 고치지 않는다 (아래 막대에서 적용·그만 보기)
       if (runEd) { // 벽면 맞춤가구 편집 중: 벽을 누르면 그 벽, 장이나 냉장고(장 안 냉장고도)를 누르면 그것을 고른다
-        if (hit?.type === "wall" && runEd.picking()) runEd.pickWall(hit.id);
+        if (hit?.type === "wall" && runEd.picking()) runEd.pickWall(hit.id, hit.xz || null);
         else if(point&&runEd.pickZoneAt?.(point))return;
         else if (hit?.type === "placement" && runEd.has(hit.id)) runEd.select(hit.id);
         else if (hit?.type === "placement" && runEd.has(cabHost(hit).id)) runEd.select(cabHost(hit).id);
@@ -941,6 +941,8 @@ export async function customer(pid) {
   let homeInfo = null, tourLater = null; // 우리 집 정보 (보유 가전·설비 핀)
   let runZones = { zones: [], picking: false }; // 하우니와 설계하기가 바닥에 보일 영역 (고르는 중이면 모두, 고르면 그 영역)
   let aimPick = null; // 하우니 포인터: 3D에서 누른 대상의 해시번호를 입력란에 넣는 중
+  const aimAt = {}; // 해시번호 → 누른 쪽 점 [x, z]. 벽 양쪽이 다 공간이면 누른 쪽에 맞춤장을 짠다 (지예 12-21)
+  let cabSession = null; // 하우니가 짜는 맞춤장 {wall_id, toward_xz, answers…}: 설계 창이 그 벽을 여는 동안 말을 이어 받는다
   let renderGuide = () => false; // 막 만든 집 첫 맞추기 안내 (아래에서 채운다). 띄웠으면 true
   let finishDesignReady;
   const designReady=new Promise(resolve=>{finishDesignReady=resolve;});
@@ -1806,13 +1808,13 @@ export async function customer(pid) {
   window.__lgbWalkAt = (pos, yaw, pitch) => viewer.walkPlace(pos, yaw, pitch);
   window.__lgbDoors = id => viewer.doorsOf(id);
   window.__lgbWallSpot = (id) => viewer.wallSpot(id);
-  window.__lgbRunPick = (wid) => { if (runEd?.picking()) runEd.pickWall(wid); }; // 3D 벽 클릭과 같은 경로
+  window.__lgbRunPick = (wid, xz = null) => { if (runEd?.picking()) runEd.pickWall(wid, xz); }; // 3D 벽 클릭과 같은 경로
   window.__lgbCam = (c) => viewer.setCamera(c);
   window.__lgbRoomDoors = () => viewer.roomDoors();
   window.__lgbMulti = () => [...multi]; // 점검용: 같이 골라진 것 (세트·여러 개)
   window.__lgbSelect = (id) => { if (!project) return; selPl = id; selObj = null; draw(); renderInspector(); };
   window.__lgbSelectObj = (id) => { if (!project) return; selPl = null; selObj = id === undefined ? room.objects.find((o) => o.plan_builtin)?.object_id ?? null : id; draw(); renderInspector(); return selObj; };
-  const endRun = () => { const hd = studio.classList.contains("hd-on") && !studio.classList.contains('hd-photo-only'); runEd = null; realState = null; studio.classList.remove("run-on", "hd-on", "hd-chat", "hd-photo-only"); document.getElementById("hdToggle")?.remove();
+  const endRun = () => { const hd = studio.classList.contains("hd-on") && !studio.classList.contains('hd-photo-only'); runEd = null; cabSession = null; studio.classList.remove("cab-talk"); realState = null; studio.classList.remove("run-on", "hd-on", "hd-chat", "hd-photo-only"); document.getElementById("hdToggle")?.remove();
     if (hd && document.getElementById("bot")?.classList.contains("open")) document.getElementById("botClose")?.click(); /* 설계 판이 같이 연 대화창도 같이 닫는다 (닫은 뒤 화면은 열기 전과 같게) */
     clearDesignTextTurn();
     viewer.setCabInside?.(null); viewer.markWall(null); syncHauniPrompt();setHint(); syncUndo(); }; // 모드 표시를 먼저 푼다: 3D 정리가 실패해도 반쪽만 닫히지 않게
@@ -3271,7 +3273,7 @@ export async function customer(pid) {
       aimPick(pl ? { type: "placement", id: pl.dataset.pl } : ob ? { type: "object", id: ob.dataset.obj } : opHit ? { type: "opening", id: opHit.opening_id } : (wallHit || near) ? { type: "wall", id: wallHit || near } : null, p, e);
       return;
     }
-    if(runEd){if(wallHit&&runEd.picking())runEd.pickWall(wallHit);else if(!runEd.hauni?.()&&!runEd.furnitureReviewActive?.())runEd.pickZoneAt?.(p);return;}
+    if(runEd){if(wallHit&&runEd.picking())runEd.pickWall(wallHit,p);else if(!runEd.hauni?.()&&!runEd.furnitureReviewActive?.())runEd.pickZoneAt?.(p);return;}
     if (wallPicking) { if (wallHit) removeAt(wallHit, opHit?.opening_id, e); return; } // 벽 철거: 평면도에서도 고른다
     if (wallMove) { // 확장: 평면에서도 벽을 눌러 고르고, 누른 채 끌어 옮긴다
       if (!wallHit) return;
@@ -6190,6 +6192,22 @@ export async function customer(pid) {
     swatch: (fid, hex) => shown(document.querySelector(`#decorLib [data-fin="${CSS.escape(fid)}"][data-tone="${CSS.escape(hex)}"]`)),
     paint: (fid, hex, rid) => paintFinish(fid, hex, rid),
     batch: async (fn) => { const steps = []; captureSteps = steps; try { await fn(); } finally { captureSteps = null; if (steps.length) remember({ kind: "multi", steps: steps.reverse() }); } },
+    // 맞춤장 짜기 (포인터로 고른 벽): 양쪽 중 고른 쪽으로 다시 묻기 → 서버가 짠 안 → 설계 창 → '변경 저장'
+    cabAgain: (c, toward) => post(`/api/projects/${pid}/assist`, { prompt: c.prompt, kitchen_active: kit.active(),
+      aim_at: Object.fromEntries([...c.prompt.matchAll(/#([0-9a-f]{4,8})(?![0-9a-z])/gi)].slice(0, 8).map((m) => [m[1].toLowerCase(), toward])) }),
+    cabPlan: (wall_id, toward_xz, answers) => post(`/api/projects/${pid}/agent-cabinet`, { wall_id, ...(toward_xz ? { toward_xz } : {}), answers }),
+    setCab: (c) => { cabSession = c; studio.classList.toggle("cab-talk", !!c && !!runEd); }, // 설계 창 옆에 대화창을 남긴다
+    openPlan: (plan) => openCabPlan(plan),
+    editing: (wid) => runEd?.wallId?.() === wid,
+    say: (text) => void ask(text),
+    saveButton: () => shown(document.getElementById("reOk")),
+    saveRun: async () => {
+      if (!runEd?.wallId?.() || !await runEd.ready()) return { ok: false, reason: "설계 창이 닫혔어요" };
+      const why = runEd.saveBlock();
+      if (why) return { ok: false, reason: why };
+      if (!runEd.dirty()) return { ok: true };
+      return (await runEd.saveNow()) ? { ok: true } : { ok: false, reason: "저장하지 못했어요" };
+    },
   });
   // 하우니와 설계하기 중에는 대화창 X·Esc도 모드 전체를 닫는다 (대화창만 닫으면 오른쪽 칸이 빈 채로 남는다)
   const closeBot = () => {
@@ -6391,21 +6409,27 @@ export async function customer(pid) {
       const set = hit?.type === "placement" && !(e?.ctrlKey || e?.metaKey) ? aimSet(hit.id, project.scene_state) : null;
       const t = set ? ["group", set.group_id] : aimTarget(hit, point), h = t && hashOf(...t);
       if (!h) { setHint("번호를 붙일 대상이 없는 곳이에요. 가구·가전·벽·문을 누르세요 · Esc 취소"); return; }
+      const xz = t[0] === "wall" || t[0] === "opening" ? hit?.xz || point || null : null; // 벽을 누른 쪽 (3D는 벽 면 앞, 평면도는 누른 점)
+      if (xz) aimAt[h] = xz; else delete aimAt[h];
+      const sideZone = xz && aimTarget(null, xz);
       const at = botIn.selectionStart ?? botIn.value.length, end = botIn.selectionEnd ?? at;
       const pre = botIn.value.slice(0, at), tag = `${pre && !/\s$/.test(pre) ? " " : ""}#${h} `;
       botIn.setRangeText(tag, at, end, "end");
       stopAim();
-      toast(`#${h} ${aimLabel(...t)} 골랐어요`); // 보내기 전에 무엇이 골라졌는지 (벽을 눌렀는데 옆 영역이 잡히면 바로 보이게)
+      toast(`#${h} ${aimLabel(...t)}${sideZone ? ` (${aimLabel(...sideZone)} 쪽)` : ""} 골랐어요`); // 보내기 전에 무엇이 골라졌는지 (벽을 눌렀는데 옆 영역이 잡히면 바로 보이게)
       if (set && !runEd && !kitReal) { multi = new Set(set.ids); selPl = hit.id; selObj = null; draw(); renderInspector(); renderPlacements(); } // 3D에서도 세트가 골라진 게 보이게
     };
     syncZones(); // 빈 바닥을 누르면 그 영역이 대상이라 영역을 보여 준다
   };
-  // 포인터로 고른 벽에 맞춤장 설계 열기. 열린 설계 창에 저장 안 한 변경이 있으면 버리지 않고 그 창의 '저장하지 않은 변경' 물음을 띄운다
-  const aimRun = (wid, wait) => {
-    if (runEd?.picking?.() && !runEd.hauni?.()) { runEd.pickWall(wid); return; }
-    if (runEd?.dirty?.()) { runEd.requestClose(); wait.innerHTML = "<p>설계 창에 저장하지 않은 변경이 있어요. 저장하거나 닫은 뒤 다시 말해 주세요.</p>"; return; }
+  // 하우니가 짠 맞춤장을 설계 창에 띄운다. 같은 벽을 여는 중이면 그 창에 바로, 아니면 그 벽으로 연다 (대화창은 닫지 않는다)
+  // 열린 설계 창에 저장 안 한 다른 변경이 있으면 버리지 않고 그 창의 '저장하지 않은 변경' 물음을 띄운다
+  const openCabPlan = async (plan) => {
+    if (runEd?.wallId?.() === plan.wall_id && runEd.applyPlan(plan)) return true;
+    if (runEd?.dirty?.()) { runEd.requestClose(); return false; }
     if (studio.dataset.view !== "3d") setView("3d");
-    void openRun({ wall_id: wid });
+    const ok = await openRun({ wall_id: plan.wall_id, toward_xz: plan.inward_xz, room: plan.room, plan });
+    if (ok) openBot(true);
+    return !!ok && runEd?.wallId?.() === plan.wall_id;
   };
   botForm.onsubmit = (e) => {
     e.preventDefault();
@@ -6582,7 +6606,12 @@ export async function customer(pid) {
     if (!reply) say("me", `${image ? `<img class="msg-photo" src="${image}" alt="붙인 사진">` : ""}${prompt ? esc(prompt) : ""}`);
     const wait = reply || say("hb", DOTS);
     if (reply) wait.innerHTML = DOTS;
-    if(!image&&!runEd?.hauni?.()&&/(꾸며|꾸미|설계|리모델링|냉장고장|TV장|티비장)/i.test(prompt))await openHauniDesign();
+    // 포인터로 고른 벽에 맞춤장('#벽 냉장고장 짜 줘')이나 짜던 맞춤장 고치기는 하우니가 묻고 짠다: 설계 모드를 열면 그 창이 대화창을 닫는다
+    const marks = [...prompt.matchAll(/#([0-9a-f]{4,8})(?![0-9a-z])/gi)].map((m) => m[1].toLowerCase());
+    const aim = Object.fromEntries(marks.filter((h) => aimAt[h]).slice(0, 8).map((h) => [h, aimAt[h]]));
+    const cabNow = !image && cabSession && (!runEd || runEd.wallId?.() === cabSession.wall_id) ? cabSession : null;
+    const cabTalk = cabNow || (marks.length && /(맞춤\s*(장|가구)|수납장|붙박이장|(냉장고|오븐|가전|키\s*큰|팬트리|신발|스타일러|세탁기|워시타워|TV|티비)\s*장)/i.test(prompt));
+    if(!image&&!runEd?.hauni?.()&&!cabTalk&&/(꾸며|꾸미|설계|리모델링|냉장고장|TV장|티비장)/i.test(prompt))await openHauniDesign();
     // 하우니와 설계하기 중이면 지금 초안을 같이 보낸다. 답이 늦게 오면 그 사이 왼쪽에서 바꾼 것은 덮지 않는다 (sentRev)
     const ed = runEd?.hauni?.() ? runEd : null, sentRev = ed ? ed.draftRev() : 0,sentRegion=ed?.regionToken?.();
     const draft = ed?.designSummary?.(), areaPhoto = !!(image && draft?.area_first);
@@ -6625,7 +6654,7 @@ export async function customer(pid) {
           existing: ed.designTextExisting(),
         },
       } : {};
-      const d = await post(`/api/projects/${pid}/assist`, { prompt, ...(image ? { image } : {}), kitchen_active: kit.active(), ...(draft && (!image || areaPhoto) ? { design: draft } : {}), ...extra, ...textOptions });
+      const d = await post(`/api/projects/${pid}/assist`, { prompt, ...(image ? { image } : {}), kitchen_active: kit.active(), ...(draft && (!image || areaPhoto) ? { design: draft } : {}), ...(Object.keys(aim).length ? { aim_at: aim } : {}), ...(cabNow && !marks.length ? { cab: cabNow } : {}), ...extra, ...textOptions });
       if(ed?.writing?.()){wait.innerHTML='<p>현재 설계를 저장 중이어서 대기 중이던 답은 반영하지 않았어요.</p>';return;}
       if(ed&&(runEd!==ed||ed.regionToken?.()!==sentRegion)){wait.innerHTML='<p>설계 영역이 바뀌어 이전 영역의 답은 반영하지 않았어요.</p>';return;}
       if (designText && d.type !== 'design_text') clearDesignTextTurn();
@@ -6835,7 +6864,6 @@ export async function customer(pid) {
       } else if (d.type === "target_edit") { // '#번호'로 집은 대상만 고쳤다 (core/service_target.py)
         wait.innerHTML = `<p>${esc(d.message)}</p>`;
         if (d.changed) { if (d.undo) remember({ kind: "asmUndo" }); await refresh(true); }
-        if (d.open_run) aimRun(d.open_run.wall_id, wait); // '#벽 맞춤장 설계해 줘': 그 벽의 맞춤가구 편집기 (제품 상세 '맞춤장 만들기'와 같은 길)
       } else if (d.type === "kitchen") {
         // 주방 만들기 중 모델·품목 이야기: 카드로 고른 것과 같은 상태로 (서버가 말 → 고른 상태로만 바꿨다)
         wait.remove();

@@ -195,8 +195,10 @@ export function openRunEditor(mount, ctx, start = {}) {
     // 범위 → 벽 → 가전 → 배치안 (planflow.js). 패널을 그냥 열면 여기서 시작한다. 특정 벽·장으로 열면(제품 상세 '맞춤장 만들기' 등) 바로 편집기
     flow: start.wall_id || start.run || start.rows ? null : newSelectedFlow(), flowKeep: null,
     writing:false, selectionNeedsRecheck:false, loadingWall:false,
+    toward: null, // 벽을 누른 쪽 점 [x, z]: 주방·방이 같이 쓰는 벽은 누른 쪽 영역에 장을 짠다 (지예 12-21)
   };
   let first = start.rows ? TIERS.flatMap((t) => (start.rows[t] || []).map((m) => ({ t, m }))) : [];
+  let firstPlan = start.plan || null; // 하우니가 짠 맞춤장 (service_cabagent.cab_plan): 처음 벽을 열 때 저장 안 한 채로 놓는다
   const panelMemory={};
   const all = () => TIERS.flatMap((t) => st.rows[t].map((m, i) => ({ m, t, i })));
   const find = (u) => all().find((q) => q.m.uid === u);
@@ -2038,14 +2040,17 @@ export function openRunEditor(mount, ctx, start = {}) {
   };
 
   /** 벽 고르기: 그 벽만 정한다. 저장된 장·냉장고는 그대로 불러오고, 새 장은 만들지 않는다 */
-  const loadWall = async (wid, targetId = null) => {
+  const loadWall = async (wid, targetId = null, toward = null) => {
     const epoch=previewEpoch;st.loadingWall=true;
     st.wall_id = wid; st.folded = false; st.sel = null; st.pending = null; st.moves = {}; st.adding = false; st.rep = null; st.dirty = false;
-    st.targetId = targetId; st.kitchen = {}; st.set = null; st.inward = null;
+    st.targetId = targetId; st.kitchen = {}; st.set = null; st.inward = null; st.toward = toward;
     if (st.refit) { st.refit = null; ctx.restore(); } // 다시 맞추기 미리보기 장면을 저장된 장면으로 되돌린다
     const saved = (ctx.runs() || []).find((r) => r.wall_id === wid);
     st.room = saved?.room || start.room || null;
-    const fresh = !saved && !first.length && !targetId && (ctx.zones?.() || []).some((z) => z.purpose !== "kitchen");
+    const plan = firstPlan?.wall_id === wid ? firstPlan : null;
+    firstPlan = null;
+    // 누른 쪽을 알면 주방이어도 서버에 물어 장 정면을 그 쪽으로 (세트는 없다)
+    const fresh = !saved && !first.length && !targetId && !plan && (!!toward || (ctx.zones?.() || []).some((z) => z.purpose !== "kitchen"));
     if (targetId && !saved) st.kitchen.scope = "fridge";
     st.run_id = saved?.run_id || null;
     st.rows = { base: [], wall: [] };
@@ -2067,19 +2072,32 @@ export function openRunEditor(mount, ctx, start = {}) {
     st.loadingWall=false;
     lookPending = wid; // 서버가 계산한 전체 벽면 가운데를 본다 (첫 짧은 원본 구간으로 치우치지 않게)
     histReset();
-    if (fresh) await roomSet(null); // 침실·현관·세탁실·거실 영역 벽: 그 방 기본 세트를 저장 안 한 채로 놓아 본다
+    if (plan) putPlan(plan);
+    else if (fresh) await roomSet(null); // 침실·현관·세탁실·거실 영역 벽: 그 방 기본 세트를 저장 안 한 채로 놓아 본다
     refresh(); render();
+  };
+  /** 하우니 맞춤장 안을 저장 안 한 장 줄로 놓는다 (되돌리기 한 번이면 그 전 모습) */
+  const putPlan = (plan) => {
+    if (st.pending) dropPending(false);
+    if (all().length) remember();
+    st.set = null; st.room = plan.room || st.room; st.inward = plan.run_id ? null : plan.inward_xz || st.inward; st.palRoom = ROOM_KO[st.room] ? st.room : st.palRoom;
+    if (plan.inward_xz) st.toward = plan.inward_xz;
+    st.rows = setRows(plan, uid); st.sel = null; st.adding = false; st.moves = {};
+    st.dirty = core(JSON.parse(snap())) !== hist.saved;
   };
   /** 방 세트 놓아 보기. setId: null=그 방 기본, ""=빈 벽. 영역이 없는 벽·주방은 아무것도 놓지 않는다 */
   const roomSet = async (setId) => {
     const wid = st.wall_id, epoch = previewEpoch;
     let r = { room: st.set?.room, zone: st.set?.zone, sets: st.set?.sets || [], set_id: null, rows: null, reason: null, inward_xz: st.inward };
     if (setId !== "") {
-      try { r = await ctx.api(`/api/projects/${ctx.pid}/runs/set`, { method: "POST", body: JSON.stringify({ wall_id: wid, ...(setId ? { set_id: setId } : {}) }) }); }
+      try { r = await ctx.api(`/api/projects/${ctx.pid}/runs/set`, { method: "POST", body: JSON.stringify({ wall_id: wid, ...(setId ? { set_id: setId } : {}), ...(st.toward ? { toward_xz: st.toward } : {}) }) }); }
       catch (e) { if (setId) ctx.toast(e.message, true); return; }
       if (!currentPreview(epoch) || st.wall_id !== wid) return;
     }
-    if (!r.room || !r.sets?.length) return; // 주방·영역 없는 벽은 예전 그대로
+    if (!r.room || !r.sets?.length) { // 주방·영역 없는 벽은 예전 그대로. 누른 쪽이 주방이면 장 정면만 그 쪽
+      if (r.room && r.inward_xz) { st.room = r.room; st.inward = r.inward_xz; st.palRoom = ROOM_KO[r.room] ? r.room : st.palRoom; }
+      return;
+    }
     st.set = { room: r.room, zone: r.zone, sets: r.sets, id: r.set_id, reason: r.reason };
     st.room = r.room; st.inward = r.inward_xz; st.palRoom = r.room;
     if (st.pending) dropPending(false);
@@ -2099,7 +2117,8 @@ export function openRunEditor(mount, ctx, start = {}) {
       <div class="re-set-c">${s.sets.map((x) => chip(x.id, x.label)).join("")}${chip("", "빈 벽")}</div>
       ${s.reason ? `<p class="hint-sm">${esc(s.reason)}</p>` : ""}</div>`;
   };
-  const pickWall = (wid) => {
+  // toward: 누른 쪽 점 [x, z] (3D 벽 면·평면도 누른 점). 같은 벽도 반대쪽을 누르면 그 쪽으로 다시 연다
+  const pickWall = (wid, toward = null) => {
     if (closed || selectionChange || !ctx.room.walls.some((w) => w.wall_id === wid) || st.busy || st.writing) return;
     if (st.flow) { // 배치안 흐름: 벽만 정하고 표시한다. 장을 만들거나 옮기지 않는다
       if(st.flow.areaFirst){
@@ -2117,8 +2136,15 @@ export function openRunEditor(mount, ctx, start = {}) {
       if (setWall(st.flow, wid)) { ctx.markWall?.(wid); render(); }
       return;
     }
-    if (wid === st.wall_id) return;
-    loadWall(wid);
+    if (wid === st.wall_id && !(toward && !st.run_id && otherSide(wid, toward))) return;
+    loadWall(wid, null, toward);
+  };
+  // 벽의 다른 쪽을 눌렀나 (벽 줄 기준 부호가 지금 장 정면과 반대)
+  const otherSide = (wid, p) => {
+    const w = ctx.room.walls.find((x) => x.wall_id === wid), q = st.inward || st.toward;
+    if (!w || !q) return false;
+    const side = (a) => Math.sign((w.end[0] - w.start[0]) * (a[1] - w.start[1]) - (w.end[1] - w.start[1]) * (a[0] - w.start[0]));
+    return side(p) !== 0 && side(p) !== side(q);
   };
   let closed = false;
   const beginApplianceChange = () => {
@@ -2195,7 +2221,7 @@ export function openRunEditor(mount, ctx, start = {}) {
 
   const wid0 = start.wall_id || start.run?.wall_id;
   render();
-  if (wid0) loadWall(wid0);
+  if (wid0) loadWall(wid0, null, start.toward_xz || null);
   return {
     changeAppliances,beginApplianceChange,finishApplianceChange,
     pickWall,requestClose: askClose,
@@ -2207,6 +2233,16 @@ export function openRunEditor(mount, ctx, start = {}) {
       if (fridgeOf(pid)) selectFridge(pid);
     },
     picking: () => st.picking,
+    // 하우니 맞춤장 (hauniact.js cabRun): 짠 안을 이 편집기에 놓고, 저장은 '변경 저장' 단추로
+    wallId: () => (closed ? null : st.wall_id),
+    applyPlan: (plan) => {
+      if (closed || selectionChange || st.writing || st.flow || plan.wall_id !== st.wall_id) return false;
+      putPlan(plan); refresh(); render(); histSync();
+      return true;
+    },
+    ready: async () => { for (let i = 0; i < 100 && !closed && (st.checking || st.busy || st.loadingWall); i++) await new Promise((r) => setTimeout(r, 100)); return !closed; },
+    saveBlock: () => (closed ? "설계 창이 닫혔어요" : !st.dirty && !st.pending ? null : saveErrors()[0] || null),
+    saveNow: () => save("저장했어요"),
     // 하우니와 설계하기: 채팅이 쓰는 초안 창구
     hauni: () => !!st.flow?.hauni,
     designSummary: () => {

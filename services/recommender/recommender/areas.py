@@ -157,26 +157,45 @@ def room_for(purpose: str | None, name: str | None = None) -> str | None:
     return SET_ROOM.get(PARENT.get(purpose, purpose or ""))
 
 
-def wall_side(start, end, zones: list[dict]) -> dict | None:
-    """벽이 어느 영역에 붙어 있고 어느 쪽이 그 영역 안인지. zones: [{zone_id, purpose, name, polygon_m}].
-    벽 1/4·1/2·3/4 지점에서 양쪽으로 SIDE_M 떨어진 점이 둘 이상 든 영역을 그 쪽의 영역으로 본다.
-    돌려줌: {zone_id, purpose, name, inward: [x, z]} (inward = 그 영역 쪽 점) 또는 None."""
+SIDE_SURE_M = 0.02  # 누른 점이 벽 가운데선에서 이보다 가까우면 어느 쪽인지 모른다
+
+
+def wall_sides(start, end, zones: list[dict]) -> list[dict]:
+    """벽 양쪽: [{sign, zone_id, purpose, name, inward}] 두 개 (그 쪽 영역이 없으면 zone_id 등은 None).
+    벽 1/4·1/2·3/4 지점에서 양쪽으로 SIDE_M 떨어진 점이 둘 이상 든 영역을 그 쪽의 영역으로 본다."""
     dx, dz = end[0] - start[0], end[1] - start[1]
     L = (dx * dx + dz * dz) ** 0.5
     if L < 1e-6:
-        return None
+        return []
     n = (-dz / L, dx / L)
-    found = []
+    out = []
     for sign in (1, -1):
         pts = [(start[0] + dx * t + n[0] * SIDE_M * sign, start[1] + dz * t + n[1] * SIDE_M * sign) for t in (0.25, 0.5, 0.75)]
-        for z in zones:
-            poly = z.get("polygon_m") or []
-            if len(poly) >= 3 and sum(_inside(p, poly) for p in pts) >= 2:
-                kind = PARENT.get(z.get("purpose"), z.get("purpose"))
-                rank = SIDE_RANK.index(kind) if kind in SIDE_RANK else len(SIDE_RANK)
-                found.append((rank, sign, z, pts[1]))
-                break
-    if not found:
+        z = next((z for z in zones if len(z.get("polygon_m") or []) >= 3 and sum(_inside(p, z["polygon_m"]) for p in pts) >= 2), {})
+        out.append({"sign": sign, "zone_id": z.get("zone_id"), "purpose": z.get("purpose"), "name": z.get("name"),
+                    "inward": [round(pts[1][0], 4), round(pts[1][1], 4)]})
+    return out
+
+
+def side_of(start, end, toward) -> int | None:
+    """점 toward가 벽(start→end)의 어느 쪽인지: wall_sides의 sign (1 | -1). 가운데선에 붙어 있으면 None"""
+    dx, dz = end[0] - start[0], end[1] - start[1]
+    L = (dx * dx + dz * dz) ** 0.5
+    if L < 1e-6 or toward is None:
         return None
-    _rank, _sign, z, mid = min(found, key=lambda f: f[0])
-    return {"zone_id": z.get("zone_id"), "purpose": z.get("purpose"), "name": z.get("name"), "inward": [round(mid[0], 4), round(mid[1], 4)]}
+    d = ((toward[0] - start[0]) * -dz + (toward[1] - start[1]) * dx) / L
+    return None if abs(d) < SIDE_SURE_M else (1 if d > 0 else -1)
+
+
+def wall_side(start, end, zones: list[dict], toward=None) -> dict | None:
+    """벽이 어느 영역에 붙어 있고 어느 쪽이 그 영역 안인지. zones: [{zone_id, purpose, name, polygon_m}].
+    toward(누른 쪽 점)가 있으면 그 쪽 (영역이 없어도 그 쪽을 본다, zone_id None). 없으면 영역이 있는 쪽, 둘 다면 SIDE_RANK 순.
+    돌려줌: {zone_id, purpose, name, inward: [x, z]} (inward = 그 쪽 점) 또는 None."""
+    sides = wall_sides(start, end, zones)
+    sign = side_of(start, end, toward)
+    if sign is not None:
+        s = next(s for s in sides if s["sign"] == sign)
+        return {k: s[k] for k in ("zone_id", "purpose", "name", "inward")}
+    rank = lambda s: SIDE_RANK.index(k) if (k := PARENT.get(s["purpose"], s["purpose"])) in SIDE_RANK else len(SIDE_RANK)  # noqa: E731
+    found = sorted((s for s in sides if s["zone_id"]), key=rank)
+    return {k: found[0][k] for k in ("zone_id", "purpose", "name", "inward")} if found else None
