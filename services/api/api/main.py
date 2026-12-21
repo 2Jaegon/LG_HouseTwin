@@ -3018,7 +3018,7 @@ def project_file(pid: str, name: str, s: Service = S):
     if name not in allowed:
         raise HTTPException(404)
     s.get_project(pid)
-    p = s.pdir(pid) / allowed[name]
+    p = s.scene_file(pid) if name == "scene.glb" else s.pdir(pid) / allowed[name]
     if not p.exists():
         raise HTTPException(404, "아직 생성되지 않음")
     return FileResponse(p, headers={"Cache-Control": "no-store"})

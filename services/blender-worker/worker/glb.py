@@ -23,6 +23,9 @@ from .closet_design import object_design
 from .plan_builtin_parts import builtin_parts
 from .wall_gaps import corner_fill, end_grow, slab_of_placement, slabs_of_walls
 
+# 벽 상자 규칙(꼭짓점 메우기 등)을 바꾸면 올린다. 예전 규칙으로 만든 집의 scene.glb는 열 때 다시 만든다 (Service.scene_file)
+RULES = 2
+
 DEFAULT_COLORS = {
     "wall": "#EDEBE7", "floor": "#C9B8A0", "door": "#8A6A4F", "window": "#9EC9E6",
     "opening": "#DDDDDD", "object": "#B9BEC4", "product": "#F4F4F2",
