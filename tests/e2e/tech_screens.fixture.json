@@ -1,0 +1,2446 @@
+{
+"requests": [
+{
+"request_id": "r_001",
+"customer": {
+"name": "김고객",
+"contact": "010-1234-5600"
+},
+"address": "서울 강남구 테헤란로 1",
+"preferred_date": "2026-12-24",
+"preferred_slot": "am",
+"scope": "kitchen",
+"note": "주차는 지하 2층",
+"user_id": null,
+"customer_user_id": null,
+"status": "scanned",
+"technician_id": "u_001",
+"visit_at": "2026-12-24T10:30",
+"agreed_at": "2026-12-22T00:09:05+09:00",
+"log": [
+{
+"status": "requested",
+"at": "2026-12-22T00:09:05+09:00"
+},
+{
+"status": "assigned",
+"at": "2026-12-22T00:09:05+09:00"
+},
+{
+"status": "scheduled",
+"at": "2026-12-22T00:09:05+09:00"
+},
+{
+"status": "scanned",
+"at": "2026-12-22T00:09:06+09:00"
+}
+],
+"created_at": "2026-12-22T00:09:05+09:00",
+"project_id": "p_001",
+"technician": {
+"name": "박시공",
+"center": "시험 센터"
+}
+},
+{
+"request_id": "r_002",
+"customer": {
+"name": "이고객",
+"contact": "010-1234-5601"
+},
+"address": "서울 마포구 월드컵로 2",
+"preferred_date": "2026-12-24",
+"preferred_slot": "am",
+"scope": "full",
+"note": null,
+"user_id": null,
+"customer_user_id": null,
+"status": "assigned",
+"technician_id": "u_001",
+"visit_at": null,
+"agreed_at": "2026-12-22T00:09:05+09:00",
+"log": [
+{
+"status": "requested",
+"at": "2026-12-22T00:09:05+09:00"
+},
+{
+"status": "assigned",
+"at": "2026-12-22T00:09:05+09:00"
+}
+],
+"created_at": "2026-12-22T00:09:05+09:00",
+"technician": {
+"name": "박시공",
+"center": "시험 센터"
+}
+},
+{
+"request_id": "r_003",
+"customer": {
+"name": "최고객",
+"contact": "010-1234-5602"
+},
+"address": "경기 성남시 분당구 3",
+"preferred_date": "2026-12-24",
+"preferred_slot": "am",
+"scope": null,
+"note": "오후만 가능해요",
+"user_id": null,
+"customer_user_id": null,
+"status": "requested",
+"technician_id": null,
+"visit_at": null,
+"agreed_at": "2026-12-22T00:09:05+09:00",
+"log": [
+{
+"status": "requested",
+"at": "2026-12-22T00:09:05+09:00"
+}
+],
+"created_at": "2026-12-22T00:09:05+09:00",
+"technician": null
+},
+{
+"request_id": "r_004",
+"kind": "install",
+"project_id": "p_001",
+"customer": {
+"name": "김고객",
+"contact": "010-1234-5600"
+},
+"address": "서울 강남구 테헤란로 1",
+"preferred_at": null,
+"status": "requested",
+"created_at": "2026-12-22T00:15:06+09:00",
+"products": [
+{
+"placement_id": "pl_001",
+"sku": "G646GBB031",
+"name": "LG 디오스 AI 오브제컬렉션 냉장고 Fit & Max (650L)",
+"status": "blocked",
+"pose": {
+"center_xz": [
+0.6,
+0.4345
+],
+"yaw_rad": 1.5707963267948966,
+"wall_id": "w1"
+},
+"feasibility": {
+"verdict": "부적격",
+"reason": "기존 가구와 겹침",
+"next_action": "다른 자리나 제품을 선택해 주세요",
+"final_approval": false,
+"checks": [
+{
+"type": "overlaps_object",
+"status": "no_fit",
+"input": "o1",
+"required": null,
+"source_url": null,
+"note": "기존 가구와 겹침"
+},
+{
+"type": "overlaps_object",
+"status": "no_fit",
+"input": "o2",
+"required": null,
+"source_url": null,
+"note": "기존 가구와 겹침"
+},
+{
+"type": "covers_window",
+"status": "conditional",
+"input": "win2",
+"required": null,
+"source_url": null,
+"note": "창을 가림"
+},
+{
+"type": "top_clearance",
+"status": "pending",
+"input": null,
+"required": 9,
+"required_condition": true,
+"unit": "mm",
+"method": "scan_or_measure",
+"exception": null,
+"source_url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+"source_checked_at": "2026-11-23",
+"note": "top_clearance · 기사 확인 필요"
+},
+{
+"type": "power",
+"status": "pending",
+"input": null,
+"required": null,
+"required_condition": true,
+"unit": null,
+"method": "technician",
+"exception": null,
+"source_url": null,
+"source_checked_at": null,
+"note": "power · 기사 확인 필요"
+},
+{
+"type": "outlet_capacity",
+"status": "pending",
+"input": null,
+"required": null,
+"required_condition": null,
+"unit": null,
+"method": "site_question",
+"exception": "설치 방식과 모델별 필요 여부를 기사에게 확인",
+"source_url": null,
+"source_checked_at": null,
+"note": "콘센트 위치·전기 용량"
+},
+{
+"type": "floor_level",
+"status": "pending",
+"input": null,
+"required": null,
+"required_condition": null,
+"unit": null,
+"method": "site_question",
+"exception": "설치 방식과 모델별 필요 여부를 기사에게 확인",
+"source_url": null,
+"source_checked_at": null,
+"note": "바닥 수평·하중"
+},
+{
+"type": "ventilation",
+"status": "pending",
+"input": null,
+"required": null,
+"required_condition": null,
+"unit": null,
+"method": "site_question",
+"exception": "설치 방식과 모델별 필요 여부를 기사에게 확인",
+"source_url": null,
+"source_checked_at": null,
+"note": "환기·주변 환경"
+},
+{
+"type": "carry",
+"status": "pending",
+"input": null,
+"required": null,
+"source_url": null,
+"note": "현관·복도·엘리베이터"
+}
+],
+"open": [
+{
+"type": "covers_window",
+"status": "conditional",
+"input": "win2",
+"required": null,
+"source_url": null,
+"note": "창을 가림"
+},
+{
+"type": "top_clearance",
+"status": "pending",
+"input": null,
+"required": 9,
+"required_condition": true,
+"unit": "mm",
+"method": "scan_or_measure",
+"exception": null,
+"source_url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+"source_checked_at": "2026-11-23",
+"note": "top_clearance · 기사 확인 필요"
+},
+{
+"type": "power",
+"status": "pending",
+"input": null,
+"required": null,
+"required_condition": true,
+"unit": null,
+"method": "technician",
+"exception": null,
+"source_url": null,
+"source_checked_at": null,
+"note": "power · 기사 확인 필요"
+},
+{
+"type": "outlet_capacity",
+"status": "pending",
+"input": null,
+"required": null,
+"required_condition": null,
+"unit": null,
+"method": "site_question",
+"exception": "설치 방식과 모델별 필요 여부를 기사에게 확인",
+"source_url": null,
+"source_checked_at": null,
+"note": "콘센트 위치·전기 용량"
+},
+{
+"type": "floor_level",
+"status": "pending",
+"input": null,
+"required": null,
+"required_condition": null,
+"unit": null,
+"method": "site_question",
+"exception": "설치 방식과 모델별 필요 여부를 기사에게 확인",
+"source_url": null,
+"source_checked_at": null,
+"note": "바닥 수평·하중"
+},
+{
+"type": "ventilation",
+"status": "pending",
+"input": null,
+"required": null,
+"required_condition": null,
+"unit": null,
+"method": "site_question",
+"exception": "설치 방식과 모델별 필요 여부를 기사에게 확인",
+"source_url": null,
+"source_checked_at": null,
+"note": "환기·주변 환경"
+},
+{
+"type": "carry",
+"status": "pending",
+"input": null,
+"required": null,
+"source_url": null,
+"note": "현관·복도·엘리베이터"
+}
+]
+},
+"answers": {},
+"measurements": [
+{
+"wall_id": "w1",
+"start": [
+0.0,
+0.0
+],
+"end": [
+7.8,
+0.0
+],
+"thickness_m": 0.1,
+"scanned": {
+"length_m": 7.8,
+"height_m": 2.4
+},
+"measured": null,
+"seen_m": null,
+"face_side": null
+},
+{
+"wall_id": "w2",
+"start": [
+7.8,
+0.0
+],
+"end": [
+7.8,
+4.6
+],
+"thickness_m": 0.1,
+"scanned": {
+"length_m": 4.6,
+"height_m": 2.4
+},
+"measured": null,
+"seen_m": null,
+"face_side": null
+},
+{
+"wall_id": "w3",
+"start": [
+0.0,
+4.6
+],
+"end": [
+7.8,
+4.6
+],
+"thickness_m": 0.1,
+"scanned": {
+"length_m": 7.8,
+"height_m": 2.4
+},
+"measured": null,
+"seen_m": null,
+"face_side": null
+},
+{
+"wall_id": "w4",
+"start": [
+0.0,
+0.0
+],
+"end": [
+0.0,
+4.6
+],
+"thickness_m": 0.1,
+"scanned": {
+"length_m": 4.6,
+"height_m": 2.4
+},
+"measured": null,
+"seen_m": null,
+"face_side": null
+}
+],
+"open": [
+"놓을 자리"
+],
+"source_url": "https://www.lge.co.kr/refrigerators/g646gbb031"
+},
+{
+"placement_id": "pl_002",
+"sku": "DUE6BGE",
+"name": "LG 디오스 오브제컬렉션 식기세척기 (빌트인/14인용)",
+"status": "check",
+"pose": {
+"center_xz": [
+3.0,
+0.3635
+],
+"yaw_rad": 1.5707963267948966,
+"wall_id": "w1"
+},
+"feasibility": {
+"verdict": "확인 필요",
+"reason": "문을 열었을 때 통로가 197 mm 좁아요 (현재 403 / 일반 기준 600 mm)",
+"next_action": "미확인 설비와 반입 경로를 기사와 확인해 주세요",
+"final_approval": false,
+"checks": [
+{
+"type": "passage_narrow",
+"status": "conditional",
+"input": "o8",
+"required": null,
+"source_url": null,
+"note": "문을 열었을 때 통로가 197 mm 좁아요 (현재 403 / 일반 기준 600 mm)"
+},
+{
+"type": "outlet_capacity",
+"status": "pending",
+"input": null,
+"required": null,
+"required_condition": null,
+"unit": null,
+"method": "site_question",
+"exception": "설치 방식과 모델별 필요 여부를 기사에게 확인",
+"source_url": null,
+"source_checked_at": null,
+"note": "콘센트 위치·전기 용량"
+},
+{
+"type": "water",
+"status": "pending",
+"input": null,
+"required": null,
+"required_condition": null,
+"unit": null,
+"method": "site_question",
+"exception": "설치 방식과 모델별 필요 여부를 기사에게 확인",
+"source_url": null,
+"source_checked_at": null,
+"note": "급수 연결"
+},
+{
+"type": "drain",
+"status": "pending",
+"input": null,
+"required": null,
+"required_condition": null,
+"unit": null,
+"method": "site_question",
+"exception": "설치 방식과 모델별 필요 여부를 기사에게 확인",
+"source_url": null,
+"source_checked_at": null,
+"note": "배수 연결"
+},
+{
+"type": "water_pressure",
+"status": "pending",
+"input": null,
+"required": null,
+"required_condition": null,
+"unit": null,
+"method": "site_question",
+"exception": "설치 방식과 모델별 필요 여부를 기사에게 확인",
+"source_url": null,
+"source_checked_at": null,
+"note": "현장 수압"
+},
+{
+"type": "cutout",
+"status": "pending",
+"input": null,
+"required": null,
+"required_condition": null,
+"unit": null,
+"method": "site_question",
+"exception": "설치 방식과 모델별 필요 여부를 기사에게 확인",
+"source_url": null,
+"source_checked_at": null,
+"note": "타공·가구장 가공 가능 여부"
+},
+{
+"type": "carry",
+"status": "pending",
+"input": null,
+"required": null,
+"source_url": null,
+"note": "현관·복도·엘리베이터"
+},
+{
+"type": "power",
+"status": "pending",
+"input": null,
+"required": null,
+"source_url": null,
+"note": "콘센트 위치"
+},
+{
+"type": "official_criteria",
+"status": "pending",
+"input": null,
+"required": null,
+"source_url": null,
+"note": "이 모델의 공식 설치 기준 미확인"
+}
+],
+"open": [
+{
+"type": "passage_narrow",
+"status": "conditional",
+"input": "o8",
+"required": null,
+"source_url": null,
+"note": "문을 열었을 때 통로가 197 mm 좁아요 (현재 403 / 일반 기준 600 mm)"
+},
+{
+"type": "outlet_capacity",
+"status": "pending",
+"input": null,
+"required": null,
+"required_condition": null,
+"unit": null,
+"method": "site_question",
+"exception": "설치 방식과 모델별 필요 여부를 기사에게 확인",
+"source_url": null,
+"source_checked_at": null,
+"note": "콘센트 위치·전기 용량"
+},
+{
+"type": "water",
+"status": "pending",
+"input": null,
+"required": null,
+"required_condition": null,
+"unit": null,
+"method": "site_question",
+"exception": "설치 방식과 모델별 필요 여부를 기사에게 확인",
+"source_url": null,
+"source_checked_at": null,
+"note": "급수 연결"
+},
+{
+"type": "drain",
+"status": "pending",
+"input": null,
+"required": null,
+"required_condition": null,
+"unit": null,
+"method": "site_question",
+"exception": "설치 방식과 모델별 필요 여부를 기사에게 확인",
+"source_url": null,
+"source_checked_at": null,
+"note": "배수 연결"
+},
+{
+"type": "water_pressure",
+"status": "pending",
+"input": null,
+"required": null,
+"required_condition": null,
+"unit": null,
+"method": "site_question",
+"exception": "설치 방식과 모델별 필요 여부를 기사에게 확인",
+"source_url": null,
+"source_checked_at": null,
+"note": "현장 수압"
+},
+{
+"type": "cutout",
+"status": "pending",
+"input": null,
+"required": null,
+"required_condition": null,
+"unit": null,
+"method": "site_question",
+"exception": "설치 방식과 모델별 필요 여부를 기사에게 확인",
+"source_url": null,
+"source_checked_at": null,
+"note": "타공·가구장 가공 가능 여부"
+},
+{
+"type": "carry",
+"status": "pending",
+"input": null,
+"required": null,
+"source_url": null,
+"note": "현관·복도·엘리베이터"
+},
+{
+"type": "power",
+"status": "pending",
+"input": null,
+"required": null,
+"source_url": null,
+"note": "콘센트 위치"
+},
+{
+"type": "official_criteria",
+"status": "pending",
+"input": null,
+"required": null,
+"source_url": null,
+"note": "이 모델의 공식 설치 기준 미확인"
+}
+]
+},
+"answers": {},
+"measurements": [
+{
+"wall_id": "w1",
+"start": [
+0.0,
+0.0
+],
+"end": [
+7.8,
+0.0
+],
+"thickness_m": 0.1,
+"scanned": {
+"length_m": 7.8,
+"height_m": 2.4
+},
+"measured": null,
+"seen_m": null,
+"face_side": null
+},
+{
+"wall_id": "w2",
+"start": [
+7.8,
+0.0
+],
+"end": [
+7.8,
+4.6
+],
+"thickness_m": 0.1,
+"scanned": {
+"length_m": 4.6,
+"height_m": 2.4
+},
+"measured": null,
+"seen_m": null,
+"face_side": null
+},
+{
+"wall_id": "w3",
+"start": [
+0.0,
+4.6
+],
+"end": [
+7.8,
+4.6
+],
+"thickness_m": 0.1,
+"scanned": {
+"length_m": 7.8,
+"height_m": 2.4
+},
+"measured": null,
+"seen_m": null,
+"face_side": null
+},
+{
+"wall_id": "w4",
+"start": [
+0.0,
+0.0
+],
+"end": [
+0.0,
+4.6
+],
+"thickness_m": 0.1,
+"scanned": {
+"length_m": 4.6,
+"height_m": 2.4
+},
+"measured": null,
+"seen_m": null,
+"face_side": null
+}
+],
+"open": [
+"앞 통로"
+],
+"source_url": "https://www.lge.co.kr/dishwashers/due6bge"
+}
+],
+"summary": {
+"products": 2,
+"ok": 0,
+"check": 1,
+"blocked": 1,
+"walls_to_measure": []
+},
+"technician": null
+}
+],
+"project": {
+"project_id": "p_001",
+"name": "김고객 집",
+"request_id": "r_001",
+"created_at": "2026-12-22T00:09:06+09:00",
+"status": "scanned",
+"scan": {
+"source": "ugscan_roomplan_usdz",
+"usdz": "projects\\p_001\\scan\\room.usdz",
+"room_json": "projects\\p_001\\scan\\room.json",
+"scanned_by": "technician"
+},
+"scene": {
+"glb": "projects\\p_001\\scene\\scene.glb",
+"png": null,
+"engine": "blender",
+"built_at": "2026-12-22T00:14:53+09:00",
+"rules": 2
+},
+"scene_state": {
+"materials": {},
+"finish": null,
+"placements": [
+{
+"placement_id": "pl_001",
+"sku": "G646GBB031",
+"zone_id": null,
+"center_xz": [
+0.6,
+0.4345
+],
+"yaw_rad": 1.5707963267948966,
+"size_m": [
+0.914,
+1.86,
+0.709
+],
+"wall_id": "w1",
+"color": "오브제컬렉션 베이지",
+"hex": "#F1EEE9",
+"verdict": "no_fit",
+"reasons": [
+{
+"code": "overlaps_object",
+"label": "기존 가구와 겹침",
+"ref": "o1",
+"verdict": "no_fit"
+},
+{
+"code": "overlaps_object",
+"label": "기존 가구와 겹침",
+"ref": "o2",
+"verdict": "no_fit"
+},
+{
+"code": "covers_window",
+"label": "창을 가림",
+"ref": "win2",
+"verdict": "conditional"
+}
+],
+"base_m": 0.0,
+"on": null,
+"tabletop": false,
+"measure": {
+"need": "built_in",
+"done": false,
+"stage": "hold"
+},
+"utility_warn": [
+"근처에 표시된 콘센트가 없어요. 영역·설비 창에서 찍어 두거나 현장에서 확인해 주세요"
+]
+},
+{
+"placement_id": "pl_002",
+"sku": "DUE6BGE",
+"zone_id": null,
+"center_xz": [
+3.0,
+0.3635
+],
+"yaw_rad": 1.5707963267948966,
+"size_m": [
+0.598,
+0.815,
+0.567
+],
+"wall_id": "w1",
+"color": "네이처 베이지",
+"hex": "#E3DFD7",
+"verdict": "conditional",
+"reasons": [
+{
+"code": "passage_narrow",
+"label": "문을 열었을 때 통로가 197 mm 좁아요 (현재 403 / 일반 기준 600 mm)",
+"ref": "o8",
+"verdict": "conditional",
+"have_mm": 403.0,
+"need_mm": 600.0,
+"short_mm": 197.0,
+"basis": "design"
+}
+],
+"base_m": 0.0,
+"on": null,
+"tabletop": false,
+"measure": {
+"need": "built_in",
+"done": false,
+"stage": "measure"
+},
+"utility_warn": [
+"근처에 표시된 콘센트·급수·배수가 없어요. 영역·설비 창에서 찍어 두거나 현장에서 확인해 주세요"
+]
+}
+],
+"home": {
+"pending": true,
+"profile": {
+"people": "unknown",
+"remodel": "unknown",
+"planned": [],
+"spaces": {
+"kitchen": {
+"on": false,
+"sink": "unknown",
+"utility": "unknown"
+},
+"living": {
+"on": false,
+"utility": "unknown"
+},
+"veranda": {
+"on": false,
+"utility": "unknown"
+},
+"other": {
+"on": false,
+"utility": "unknown"
+}
+}
+},
+"owned": [],
+"pins": []
+},
+"hidden_objects": [],
+"scan_hosts": [
+{
+"placement_id": "o1",
+"center_xz": [
+0.4,
+0.32
+],
+"yaw_rad": 1.5707963267948966,
+"size_m": [
+0.6,
+0.9,
+0.6
+]
+},
+{
+"placement_id": "o2",
+"center_xz": [
+1.0,
+0.32
+],
+"yaw_rad": 1.5707963267948966,
+"size_m": [
+0.6,
+0.9,
+0.6
+]
+},
+{
+"placement_id": "o3",
+"center_xz": [
+1.6,
+0.32
+],
+"yaw_rad": 1.5707963267948966,
+"size_m": [
+0.6,
+0.9,
+0.6
+]
+},
+{
+"placement_id": "o4",
+"center_xz": [
+2.2,
+0.32
+],
+"yaw_rad": 1.5707963267948966,
+"size_m": [
+0.6,
+0.9,
+0.6
+]
+}
+]
+},
+"style": {
+"prompt": null,
+"reference_image": null,
+"palette": [],
+"materials": []
+},
+"share_token": "TOKEN",
+"version": 6,
+"owner_id": null,
+"technician_id": "u_001",
+"updated_at": "2026-12-22T00:15:06+09:00",
+"install_request_id": "r_004",
+"customer_url": "https://lgb.test/#/c/p_001?t=TOKEN",
+"technician_url": "http://localhost:8010/#/t/p_001",
+"placed_catalog": [
+{
+"product": {
+"sku": "G646GBB031",
+"name": "LG 디오스 AI 오브제컬렉션 냉장고 Fit & Max (650L)",
+"category": "refrigerator",
+"zone_fit": [
+"kitchen"
+],
+"install_type": "built_in_look",
+"product_dims_mm": {
+"w": 914.0,
+"h": 1860.0,
+"d": 709.0
+},
+"required_space_mm": {
+"w": null,
+"h": 1869.0,
+"d": 700.0
+},
+"clearance_mm": {
+"side": 4.0,
+"left": null,
+"right": null,
+"side_total": null,
+"top": 9.0,
+"back": null
+},
+"door_swing_mm": null,
+"cutout_mm": {
+"w": null,
+"h": null,
+"d": null
+},
+"spec_notes": [
+"좌우 4mm: 제품 페이지 FAQ 'Fit & Max 냉장고는 … 좌,우 4mm의 공간만 있어도 설치'",
+"필요 공간 높이 최소 1,869 · 깊이 최소 700(권장 720) · 상단 9mm: 설치가이드 '하냉동 600L (26년형・G646)' https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+"깊이 709는 후면 운반핸들 포함(핸들 제외 698)",
+"상냉장/하냉동 600L (26년형・G646): 측면 4mm·도어 상단 9mm 이상, 장 높이 1,869·깊이 700 이상(720 권장): 냉장고 설치가이드 https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide (2026-12-08 확인)"
+],
+"options": {
+"kind": "상냉장/하냉동",
+"doors": "4도어",
+"door_material": "글라스",
+"capacity_l": 650.0
+},
+"cmf_options": [
+{
+"color": "오브제컬렉션 베이지",
+"material": "글라스",
+"finish": null,
+"hex_approx": "#F1EEE9"
+}
+],
+"source_url": "https://www.lge.co.kr/refrigerators/g646gbb031",
+"source_checked_at": "2026-11-19",
+"sale_status": "ACTIVE",
+"sale_checked_at": "2026-11-25",
+"price_krw": 4150000,
+"price_checked_at": "2026-11-25",
+"energy_grade": 1,
+"energy_parts": {},
+"energy_checked_at": "2026-11-25",
+"install_form": null,
+"install_mm": {},
+"needs_drain": null,
+"model_3d": null,
+"demo_only": false,
+"listed": false,
+"withdrawn": true,
+"lineup_family": "LG-fridges-all-handoff-20261202:G646GBB031-interactive",
+"lineup_note": null
+},
+"family": {
+"family_id": "G646GBB031",
+"name": "LG 디오스 AI 오브제컬렉션 냉장고 Fit & Max (650L)",
+"category": "refrigerator",
+"demo_only": false,
+"product_dims_mm": {
+"w": 914.0,
+"h": 1860.0,
+"d": 709.0
+},
+"variants": [
+{
+"sku": "G646GBB031",
+"name": "LG 디오스 AI 오브제컬렉션 냉장고 Fit & Max (650L)",
+"color": "오브제컬렉션 베이지",
+"material": "글라스",
+"hex": "#F1EEE9",
+"install_type": "built_in_look",
+"options": {
+"kind": "상냉장/하냉동",
+"doors": "4도어",
+"door_material": "글라스",
+"capacity_l": 650.0
+},
+"sale_status": "ACTIVE",
+"listed": false,
+"note": null,
+"price_krw": 4150000,
+"energy_grade": 1,
+"energy_parts": {},
+"tabletop": false,
+"slot": true,
+"mount": "flush",
+"thumb": "img/products/G646GBB031.webp",
+"photo_url": "https://www.lge.co.kr/kr/images/refrigerators/md10780848/gallery/medium01.jpg"
+}
+]
+}
+}
+]
+},
+"room": {
+"units": "m",
+"source": "ugscan_roomplan_usdz",
+"walls": [
+{
+"wall_id": "w1",
+"start": [
+0.0,
+0.0
+],
+"end": [
+7.8,
+0.0
+],
+"thickness_m": 0.1,
+"scanned": {
+"length_m": 7.8,
+"height_m": 2.4
+},
+"measured": null,
+"seen_m": null,
+"face_side": null
+},
+{
+"wall_id": "w2",
+"start": [
+7.8,
+0.0
+],
+"end": [
+7.8,
+4.6
+],
+"thickness_m": 0.1,
+"scanned": {
+"length_m": 4.6,
+"height_m": 2.4
+},
+"measured": null,
+"seen_m": null,
+"face_side": null
+},
+{
+"wall_id": "w3",
+"start": [
+0.0,
+4.6
+],
+"end": [
+7.8,
+4.6
+],
+"thickness_m": 0.1,
+"scanned": {
+"length_m": 7.8,
+"height_m": 2.4
+},
+"measured": null,
+"seen_m": null,
+"face_side": null
+},
+{
+"wall_id": "w4",
+"start": [
+0.0,
+0.0
+],
+"end": [
+0.0,
+4.6
+],
+"thickness_m": 0.1,
+"scanned": {
+"length_m": 4.6,
+"height_m": 2.4
+},
+"measured": null,
+"seen_m": null,
+"face_side": null
+}
+],
+"openings": [
+{
+"opening_id": "d1",
+"type": "door",
+"wall_id": "w3",
+"offset_m": 0.75,
+"width_m": 0.9,
+"height_m": 2.1,
+"sill_m": 0.0,
+"hinge": null,
+"swing": null,
+"operation": "swing",
+"style": null,
+"closet": false
+},
+{
+"opening_id": "win1",
+"type": "window",
+"wall_id": "w2",
+"offset_m": 0.9,
+"width_m": 2.8,
+"height_m": 2.0,
+"sill_m": 0.2,
+"hinge": null,
+"swing": null,
+"operation": "swing",
+"style": null,
+"closet": false
+},
+{
+"opening_id": "win2",
+"type": "window",
+"wall_id": "w1",
+"offset_m": 1.0,
+"width_m": 1.0,
+"height_m": 0.7,
+"sill_m": 1.1,
+"hinge": null,
+"swing": null,
+"operation": "swing",
+"style": null,
+"closet": false
+}
+],
+"objects": [
+{
+"object_id": "o1",
+"category": "storage",
+"bbox_m": {
+"w": 0.6,
+"h": 0.9,
+"d": 0.6
+},
+"position": [
+0.4,
+0.45,
+0.32
+],
+"yaw_rad": 0.0,
+"scan_depth_m": null,
+"plan_builtin": null,
+"roomplan_id": null,
+"lidar": null
+},
+{
+"object_id": "o2",
+"category": "storage",
+"bbox_m": {
+"w": 0.6,
+"h": 0.9,
+"d": 0.6
+},
+"position": [
+1.0,
+0.45,
+0.32
+],
+"yaw_rad": 0.0,
+"scan_depth_m": null,
+"plan_builtin": null,
+"roomplan_id": null,
+"lidar": null
+},
+{
+"object_id": "o3",
+"category": "storage",
+"bbox_m": {
+"w": 0.6,
+"h": 0.9,
+"d": 0.6
+},
+"position": [
+1.6,
+0.45,
+0.32
+],
+"yaw_rad": 0.0,
+"scan_depth_m": null,
+"plan_builtin": null,
+"roomplan_id": null,
+"lidar": null
+},
+{
+"object_id": "o4",
+"category": "storage",
+"bbox_m": {
+"w": 0.6,
+"h": 0.9,
+"d": 0.6
+},
+"position": [
+2.2,
+0.45,
+0.32
+],
+"yaw_rad": 0.0,
+"scan_depth_m": null,
+"plan_builtin": null,
+"roomplan_id": null,
+"lidar": null
+},
+{
+"object_id": "o5",
+"category": "table",
+"bbox_m": {
+"w": 1.4,
+"h": 0.74,
+"d": 0.8
+},
+"position": [
+2.3,
+0.37,
+2.5
+],
+"yaw_rad": 0.0,
+"scan_depth_m": null,
+"plan_builtin": null,
+"roomplan_id": null,
+"lidar": null
+},
+{
+"object_id": "o6",
+"category": "table",
+"bbox_m": {
+"w": 1.1,
+"h": 0.4,
+"d": 0.6
+},
+"position": [
+5.7,
+0.2,
+2.95
+],
+"yaw_rad": 0.0,
+"scan_depth_m": null,
+"plan_builtin": null,
+"roomplan_id": null,
+"lidar": null
+},
+{
+"object_id": "o7",
+"category": "chair",
+"bbox_m": {
+"w": 0.45,
+"h": 0.84,
+"d": 0.48
+},
+"position": [
+1.95,
+0.42,
+1.88
+],
+"yaw_rad": 0.0,
+"scan_depth_m": null,
+"plan_builtin": null,
+"roomplan_id": null,
+"lidar": null
+},
+{
+"object_id": "o8",
+"category": "chair",
+"bbox_m": {
+"w": 0.45,
+"h": 0.84,
+"d": 0.48
+},
+"position": [
+2.65,
+0.42,
+1.88
+],
+"yaw_rad": 0.0,
+"scan_depth_m": null,
+"plan_builtin": null,
+"roomplan_id": null,
+"lidar": null
+},
+{
+"object_id": "o9",
+"category": "chair",
+"bbox_m": {
+"w": 0.45,
+"h": 0.84,
+"d": 0.48
+},
+"position": [
+1.95,
+0.42,
+3.12
+],
+"yaw_rad": -3.1416,
+"scan_depth_m": null,
+"plan_builtin": null,
+"roomplan_id": null,
+"lidar": null
+},
+{
+"object_id": "o10",
+"category": "chair",
+"bbox_m": {
+"w": 0.45,
+"h": 0.84,
+"d": 0.48
+},
+"position": [
+2.65,
+0.42,
+3.12
+],
+"yaw_rad": -3.1416,
+"scan_depth_m": null,
+"plan_builtin": null,
+"roomplan_id": null,
+"lidar": null
+},
+{
+"object_id": "o11",
+"category": "sofa",
+"bbox_m": {
+"w": 2.2,
+"h": 0.8,
+"d": 0.9
+},
+"position": [
+5.7,
+0.4,
+4.1
+],
+"yaw_rad": 3.1416,
+"scan_depth_m": null,
+"plan_builtin": null,
+"roomplan_id": null,
+"lidar": null
+},
+{
+"object_id": "o12",
+"category": "tvstand",
+"bbox_m": {
+"w": 1.8,
+"h": 0.45,
+"d": 0.42
+},
+"position": [
+5.7,
+0.225,
+0.27
+],
+"yaw_rad": 0.0,
+"scan_depth_m": null,
+"plan_builtin": null,
+"roomplan_id": null,
+"lidar": null
+},
+{
+"object_id": "o13",
+"category": "plant",
+"bbox_m": {
+"w": 0.5,
+"h": 1.2,
+"d": 0.5
+},
+"position": [
+7.35,
+0.6,
+0.45
+],
+"yaw_rad": 0.0,
+"scan_depth_m": null,
+"plan_builtin": null,
+"roomplan_id": null,
+"lidar": null
+},
+{
+"object_id": "o14",
+"category": "lamp",
+"bbox_m": {
+"w": 0.4,
+"h": 1.6,
+"d": 0.4
+},
+"position": [
+7.2,
+0.8,
+4.2
+],
+"yaw_rad": 3.1416,
+"scan_depth_m": null,
+"plan_builtin": null,
+"roomplan_id": null,
+"lidar": null
+}
+],
+"plan_builtin_reviews": [],
+"labels": [],
+"floor": null,
+"floors": null,
+"beams": null,
+"outline": [
+[
+0.0,
+0.0
+],
+[
+7.8,
+0.0
+],
+[
+7.8,
+4.6
+],
+[
+0.0,
+4.6
+]
+],
+"turned_deg": null,
+"joined_groups": [],
+"lidar_alignment": null,
+"closet_fronts": [],
+"object_homes": {
+"o1": {
+"center_xz": [
+0.4,
+0.32
+],
+"yaw_rad": 0.0
+},
+"o2": {
+"center_xz": [
+1.0,
+0.32
+],
+"yaw_rad": 0.0
+},
+"o3": {
+"center_xz": [
+1.6,
+0.32
+],
+"yaw_rad": 0.0
+},
+"o4": {
+"center_xz": [
+2.2,
+0.32
+],
+"yaw_rad": 0.0
+},
+"o5": {
+"center_xz": [
+2.3,
+2.5
+],
+"yaw_rad": 0.0
+},
+"o6": {
+"center_xz": [
+5.7,
+2.95
+],
+"yaw_rad": 0.0
+},
+"o7": {
+"center_xz": [
+1.95,
+1.88
+],
+"yaw_rad": 0.0
+},
+"o8": {
+"center_xz": [
+2.65,
+1.88
+],
+"yaw_rad": 0.0
+},
+"o9": {
+"center_xz": [
+1.95,
+3.12
+],
+"yaw_rad": -3.1416
+},
+"o10": {
+"center_xz": [
+2.65,
+3.12
+],
+"yaw_rad": -3.1416
+},
+"o11": {
+"center_xz": [
+5.7,
+4.1
+],
+"yaw_rad": 3.1416
+},
+"o12": {
+"center_xz": [
+5.7,
+0.27
+],
+"yaw_rad": 0.0
+},
+"o13": {
+"center_xz": [
+7.35,
+0.45
+],
+"yaw_rad": 0.0
+},
+"o14": {
+"center_xz": [
+7.2,
+4.2
+],
+"yaw_rad": 3.1416
+}
+}
+},
+"zones": [],
+"closets": {
+"closets": {}
+},
+"install_check": {
+"summary": {
+"products": 2,
+"ok": 0,
+"check": 1,
+"blocked": 1,
+"walls_to_measure": []
+},
+"items": [
+{
+"placement_id": "pl_001",
+"sku": "G646GBB031",
+"name": "LG 디오스 AI 오브제컬렉션 냉장고 Fit & Max (650L)",
+"category": "refrigerator",
+"dims_mm": {
+"w": 914.0,
+"h": 1860.0,
+"d": 709.0
+},
+"source_url": "https://www.lge.co.kr/refrigerators/g646gbb031",
+"verdict": "no_fit",
+"wall_id": "w1",
+"status": "blocked",
+"checks": [
+{
+"code": "space",
+"label": "놓을 자리",
+"status": "blocked",
+"detail": "기존 가구와 겹침 · 기존 가구와 겹침 · 창을 가림"
+},
+{
+"code": "entry",
+"label": "방 문 통과",
+"status": "ok",
+"detail": "문 폭 900 mm, 제품 얇은 쪽 709 mm"
+},
+{
+"code": "carry",
+"label": "현관·복도·엘리베이터",
+"status": "site",
+"detail": "폭 709 mm 넘게 비어 있어야 들어와요"
+},
+{
+"code": "power",
+"label": "콘센트 위치",
+"status": "site",
+"detail": ""
+}
+],
+"feasibility": {
+"verdict": "부적격",
+"reason": "기존 가구와 겹침",
+"next_action": "다른 자리나 제품을 선택해 주세요",
+"final_approval": false,
+"checks": [
+{
+"type": "overlaps_object",
+"status": "no_fit",
+"input": "o1",
+"required": null,
+"source_url": null,
+"note": "기존 가구와 겹침"
+},
+{
+"type": "overlaps_object",
+"status": "no_fit",
+"input": "o2",
+"required": null,
+"source_url": null,
+"note": "기존 가구와 겹침"
+},
+{
+"type": "covers_window",
+"status": "conditional",
+"input": "win2",
+"required": null,
+"source_url": null,
+"note": "창을 가림"
+},
+{
+"type": "top_clearance",
+"status": "pending",
+"input": null,
+"required": 9,
+"required_condition": true,
+"unit": "mm",
+"method": "scan_or_measure",
+"exception": null,
+"source_url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+"source_checked_at": "2026-11-23",
+"note": "top_clearance · 기사 확인 필요"
+},
+{
+"type": "power",
+"status": "pending",
+"input": null,
+"required": null,
+"required_condition": true,
+"unit": null,
+"method": "technician",
+"exception": null,
+"source_url": null,
+"source_checked_at": null,
+"note": "power · 기사 확인 필요"
+},
+{
+"type": "outlet_capacity",
+"status": "pending",
+"input": null,
+"required": null,
+"required_condition": null,
+"unit": null,
+"method": "site_question",
+"exception": "설치 방식과 모델별 필요 여부를 기사에게 확인",
+"source_url": null,
+"source_checked_at": null,
+"note": "콘센트 위치·전기 용량"
+},
+{
+"type": "floor_level",
+"status": "pending",
+"input": null,
+"required": null,
+"required_condition": null,
+"unit": null,
+"method": "site_question",
+"exception": "설치 방식과 모델별 필요 여부를 기사에게 확인",
+"source_url": null,
+"source_checked_at": null,
+"note": "바닥 수평·하중"
+},
+{
+"type": "ventilation",
+"status": "pending",
+"input": null,
+"required": null,
+"required_condition": null,
+"unit": null,
+"method": "site_question",
+"exception": "설치 방식과 모델별 필요 여부를 기사에게 확인",
+"source_url": null,
+"source_checked_at": null,
+"note": "환기·주변 환경"
+},
+{
+"type": "carry",
+"status": "pending",
+"input": null,
+"required": null,
+"source_url": null,
+"note": "현관·복도·엘리베이터"
+}
+],
+"open": [
+{
+"type": "covers_window",
+"status": "conditional",
+"input": "win2",
+"required": null,
+"source_url": null,
+"note": "창을 가림"
+},
+{
+"type": "top_clearance",
+"status": "pending",
+"input": null,
+"required": 9,
+"required_condition": true,
+"unit": "mm",
+"method": "scan_or_measure",
+"exception": null,
+"source_url": "https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide",
+"source_checked_at": "2026-11-23",
+"note": "top_clearance · 기사 확인 필요"
+},
+{
+"type": "power",
+"status": "pending",
+"input": null,
+"required": null,
+"required_condition": true,
+"unit": null,
+"method": "technician",
+"exception": null,
+"source_url": null,
+"source_checked_at": null,
+"note": "power · 기사 확인 필요"
+},
+{
+"type": "outlet_capacity",
+"status": "pending",
+"input": null,
+"required": null,
+"required_condition": null,
+"unit": null,
+"method": "site_question",
+"exception": "설치 방식과 모델별 필요 여부를 기사에게 확인",
+"source_url": null,
+"source_checked_at": null,
+"note": "콘센트 위치·전기 용량"
+},
+{
+"type": "floor_level",
+"status": "pending",
+"input": null,
+"required": null,
+"required_condition": null,
+"unit": null,
+"method": "site_question",
+"exception": "설치 방식과 모델별 필요 여부를 기사에게 확인",
+"source_url": null,
+"source_checked_at": null,
+"note": "바닥 수평·하중"
+},
+{
+"type": "ventilation",
+"status": "pending",
+"input": null,
+"required": null,
+"required_condition": null,
+"unit": null,
+"method": "site_question",
+"exception": "설치 방식과 모델별 필요 여부를 기사에게 확인",
+"source_url": null,
+"source_checked_at": null,
+"note": "환기·주변 환경"
+},
+{
+"type": "carry",
+"status": "pending",
+"input": null,
+"required": null,
+"source_url": null,
+"note": "현관·복도·엘리베이터"
+}
+]
+},
+"answers": {},
+"handover": []
+},
+{
+"placement_id": "pl_002",
+"sku": "DUE6BGE",
+"name": "LG 디오스 오브제컬렉션 식기세척기 (빌트인/14인용)",
+"category": "dishwasher",
+"dims_mm": {
+"w": 598.0,
+"h": 815.0,
+"d": 567.0
+},
+"source_url": "https://www.lge.co.kr/dishwashers/due6bge",
+"verdict": "conditional",
+"wall_id": "w1",
+"status": "check",
+"checks": [
+{
+"code": "space",
+"label": "놓을 자리",
+"status": "ok",
+"detail": ""
+},
+{
+"code": "passage",
+"label": "앞 통로",
+"status": "check",
+"detail": "문을 열었을 때 통로가 197 mm 좁아요 (현재 403 / 일반 기준 600 mm)"
+},
+{
+"code": "entry",
+"label": "방 문 통과",
+"status": "ok",
+"detail": "문 폭 900 mm, 제품 얇은 쪽 567 mm"
+},
+{
+"code": "carry",
+"label": "현관·복도·엘리베이터",
+"status": "site",
+"detail": "폭 567 mm 넘게 비어 있어야 들어와요"
+},
+{
+"code": "power",
+"label": "콘센트 위치",
+"status": "site",
+"detail": ""
+},
+{
+"code": "water",
+"label": "급수·배수 연결 위치",
+"status": "site",
+"detail": ""
+}
+],
+"feasibility": {
+"verdict": "확인 필요",
+"reason": "문을 열었을 때 통로가 197 mm 좁아요 (현재 403 / 일반 기준 600 mm)",
+"next_action": "미확인 설비와 반입 경로를 기사와 확인해 주세요",
+"final_approval": false,
+"checks": [
+{
+"type": "passage_narrow",
+"status": "conditional",
+"input": "o8",
+"required": null,
+"source_url": null,
+"note": "문을 열었을 때 통로가 197 mm 좁아요 (현재 403 / 일반 기준 600 mm)"
+},
+{
+"type": "outlet_capacity",
+"status": "pending",
+"input": null,
+"required": null,
+"required_condition": null,
+"unit": null,
+"method": "site_question",
+"exception": "설치 방식과 모델별 필요 여부를 기사에게 확인",
+"source_url": null,
+"source_checked_at": null,
+"note": "콘센트 위치·전기 용량"
+},
+{
+"type": "water",
+"status": "pending",
+"input": null,
+"required": null,
+"required_condition": null,
+"unit": null,
+"method": "site_question",
+"exception": "설치 방식과 모델별 필요 여부를 기사에게 확인",
+"source_url": null,
+"source_checked_at": null,
+"note": "급수 연결"
+},
+{
+"type": "drain",
+"status": "pending",
+"input": null,
+"required": null,
+"required_condition": null,
+"unit": null,
+"method": "site_question",
+"exception": "설치 방식과 모델별 필요 여부를 기사에게 확인",
+"source_url": null,
+"source_checked_at": null,
+"note": "배수 연결"
+},
+{
+"type": "water_pressure",
+"status": "pending",
+"input": null,
+"required": null,
+"required_condition": null,
+"unit": null,
+"method": "site_question",
+"exception": "설치 방식과 모델별 필요 여부를 기사에게 확인",
+"source_url": null,
+"source_checked_at": null,
+"note": "현장 수압"
+},
+{
+"type": "cutout",
+"status": "pending",
+"input": null,
+"required": null,
+"required_condition": null,
+"unit": null,
+"method": "site_question",
+"exception": "설치 방식과 모델별 필요 여부를 기사에게 확인",
+"source_url": null,
+"source_checked_at": null,
+"note": "타공·가구장 가공 가능 여부"
+},
+{
+"type": "carry",
+"status": "pending",
+"input": null,
+"required": null,
+"source_url": null,
+"note": "현관·복도·엘리베이터"
+},
+{
+"type": "power",
+"status": "pending",
+"input": null,
+"required": null,
+"source_url": null,
+"note": "콘센트 위치"
+},
+{
+"type": "official_criteria",
+"status": "pending",
+"input": null,
+"required": null,
+"source_url": null,
+"note": "이 모델의 공식 설치 기준 미확인"
+}
+],
+"open": [
+{
+"type": "passage_narrow",
+"status": "conditional",
+"input": "o8",
+"required": null,
+"source_url": null,
+"note": "문을 열었을 때 통로가 197 mm 좁아요 (현재 403 / 일반 기준 600 mm)"
+},
+{
+"type": "outlet_capacity",
+"status": "pending",
+"input": null,
+"required": null,
+"required_condition": null,
+"unit": null,
+"method": "site_question",
+"exception": "설치 방식과 모델별 필요 여부를 기사에게 확인",
+"source_url": null,
+"source_checked_at": null,
+"note": "콘센트 위치·전기 용량"
+},
+{
+"type": "water",
+"status": "pending",
+"input": null,
+"required": null,
+"required_condition": null,
+"unit": null,
+"method": "site_question",
+"exception": "설치 방식과 모델별 필요 여부를 기사에게 확인",
+"source_url": null,
+"source_checked_at": null,
+"note": "급수 연결"
+},
+{
+"type": "drain",
+"status": "pending",
+"input": null,
+"required": null,
+"required_condition": null,
+"unit": null,
+"method": "site_question",
+"exception": "설치 방식과 모델별 필요 여부를 기사에게 확인",
+"source_url": null,
+"source_checked_at": null,
+"note": "배수 연결"
+},
+{
+"type": "water_pressure",
+"status": "pending",
+"input": null,
+"required": null,
+"required_condition": null,
+"unit": null,
+"method": "site_question",
+"exception": "설치 방식과 모델별 필요 여부를 기사에게 확인",
+"source_url": null,
+"source_checked_at": null,
+"note": "현장 수압"
+},
+{
+"type": "cutout",
+"status": "pending",
+"input": null,
+"required": null,
+"required_condition": null,
+"unit": null,
+"method": "site_question",
+"exception": "설치 방식과 모델별 필요 여부를 기사에게 확인",
+"source_url": null,
+"source_checked_at": null,
+"note": "타공·가구장 가공 가능 여부"
+},
+{
+"type": "carry",
+"status": "pending",
+"input": null,
+"required": null,
+"source_url": null,
+"note": "현관·복도·엘리베이터"
+},
+{
+"type": "power",
+"status": "pending",
+"input": null,
+"required": null,
+"source_url": null,
+"note": "콘센트 위치"
+},
+{
+"type": "official_criteria",
+"status": "pending",
+"input": null,
+"required": null,
+"source_url": null,
+"note": "이 모델의 공식 설치 기준 미확인"
+}
+]
+},
+"answers": {},
+"handover": []
+}
+]
+},
+"handover": {
+"rev": "316446965a523fca",
+"journey": "move_existing",
+"profile": {
+"journey": "move_existing"
+},
+"roles": [
+{
+"role": "installer",
+"name": "시공·설치",
+"link": {
+"lid": "hl_65daf563",
+"role": "installer",
+"token": "SrndO06x2pPNS39e_98dsw",
+"url_hash": "#/s/SrndO06x2pPNS39e_98dsw",
+"with_contact": true,
+"created_at": "2026-12-22T00:15:06+09:00",
+"to": null
+},
+"counts": {
+"open": 18,
+"ok": 0,
+"issue": 0,
+"recheck": 0
+}
+}
+],
+"version": {
+"n": 1,
+"at": "2026-12-22T00:15:06+09:00"
+},
+"drift": [],
+"items": [
+{
+"id": "installer:pl_001:top_clearance",
+"role": "installer",
+"kind": "check",
+"label": "top_clearance",
+"placement_id": "pl_001",
+"check_type": "top_clearance",
+"sig": "78ddfb9499",
+"answers": []
+},
+{
+"id": "installer:pl_001:power",
+"role": "installer",
+"kind": "check",
+"label": "power",
+"placement_id": "pl_001",
+"check_type": "power",
+"sig": "78ddfb9499",
+"answers": []
+},
+{
+"id": "designer:pl_001:power",
+"role": "designer",
+"kind": "check",
+"label": "power",
+"placement_id": "pl_001",
+"check_type": "power",
+"sig": "78ddfb9499",
+"answers": []
+},
+{
+"id": "installer:pl_001:outlet_capacity",
+"role": "installer",
+"kind": "check",
+"label": "콘센트 위치·전기 용량",
+"placement_id": "pl_001",
+"check_type": "outlet_capacity",
+"sig": "78ddfb9499",
+"answers": []
+},
+{
+"id": "designer:pl_001:outlet_capacity",
+"role": "designer",
+"kind": "check",
+"label": "콘센트 위치·전기 용량",
+"placement_id": "pl_001",
+"check_type": "outlet_capacity",
+"sig": "78ddfb9499",
+"answers": []
+},
+{
+"id": "installer:pl_001:floor_level",
+"role": "installer",
+"kind": "check",
+"label": "바닥 수평·하중",
+"placement_id": "pl_001",
+"check_type": "floor_level",
+"sig": "78ddfb9499",
+"answers": []
+},
+{
+"id": "installer:pl_001:ventilation",
+"role": "installer",
+"kind": "check",
+"label": "환기·주변 환경",
+"placement_id": "pl_001",
+"check_type": "ventilation",
+"sig": "78ddfb9499",
+"answers": []
+},
+{
+"id": "installer:pl_001:carry",
+"role": "installer",
+"kind": "carry",
+"label": "현관·복도·엘리베이터",
+"placement_id": "pl_001",
+"check_type": "carry",
+"sig": "965a9f3283",
+"answers": []
+},
+{
+"id": "installer:pl_001:measure",
+"role": "installer",
+"kind": "measure",
+"label": "놓을 자리 폭·높이·깊이",
+"placement_id": "pl_001",
+"check_type": null,
+"sig": "0b576d5388",
+"axes": [
+"w_mm",
+"h_mm"
+],
+"answers": []
+},
+{
+"id": "designer:pl_001:model",
+"role": "designer",
+"kind": "model",
+"label": "모델 G646GBB031",
+"placement_id": "pl_001",
+"check_type": null,
+"sig": "952a76767f",
+"answers": []
+},
+{
+"id": "installer:pl_002:outlet_capacity",
+"role": "installer",
+"kind": "check",
+"label": "콘센트 위치·전기 용량",
+"placement_id": "pl_002",
+"check_type": "outlet_capacity",
+"sig": "157c88806b",
+"answers": []
+},
+{
+"id": "designer:pl_002:outlet_capacity",
+"role": "designer",
+"kind": "check",
+"label": "콘센트 위치·전기 용량",
+"placement_id": "pl_002",
+"check_type": "outlet_capacity",
+"sig": "157c88806b",
+"answers": []
+},
+{
+"id": "installer:pl_002:water",
+"role": "installer",
+"kind": "check",
+"label": "급수 연결",
+"placement_id": "pl_002",
+"check_type": "water",
+"sig": "157c88806b",
+"answers": []
+},
+{
+"id": "designer:pl_002:water",
+"role": "designer",
+"kind": "check",
+"label": "급수 연결",
+"placement_id": "pl_002",
+"check_type": "water",
+"sig": "157c88806b",
+"answers": []
+},
+{
+"id": "installer:pl_002:drain",
+"role": "installer",
+"kind": "check",
+"label": "배수 연결",
+"placement_id": "pl_002",
+"check_type": "drain",
+"sig": "157c88806b",
+"answers": []
+},
+{
+"id": "designer:pl_002:drain",
+"role": "designer",
+"kind": "check",
+"label": "배수 연결",
+"placement_id": "pl_002",
+"check_type": "drain",
+"sig": "157c88806b",
+"answers": []
+},
+{
+"id": "installer:pl_002:water_pressure",
+"role": "installer",
+"kind": "check",
+"label": "현장 수압",
+"placement_id": "pl_002",
+"check_type": "water_pressure",
+"sig": "157c88806b",
+"answers": []
+},
+{
+"id": "designer:pl_002:water_pressure",
+"role": "designer",
+"kind": "check",
+"label": "현장 수압",
+"placement_id": "pl_002",
+"check_type": "water_pressure",
+"sig": "157c88806b",
+"answers": []
+},
+{
+"id": "installer:pl_002:cutout",
+"role": "installer",
+"kind": "check",
+"label": "타공·가구장 가공 가능 여부",
+"placement_id": "pl_002",
+"check_type": "cutout",
+"sig": "157c88806b",
+"answers": []
+},
+{
+"id": "designer:pl_002:cutout",
+"role": "designer",
+"kind": "check",
+"label": "타공·가구장 가공 가능 여부",
+"placement_id": "pl_002",
+"check_type": "cutout",
+"sig": "157c88806b",
+"answers": []
+},
+{
+"id": "installer:pl_002:carry",
+"role": "installer",
+"kind": "carry",
+"label": "현관·복도·엘리베이터",
+"placement_id": "pl_002",
+"check_type": "carry",
+"sig": "678a24da5f",
+"answers": []
+},
+{
+"id": "installer:pl_002:power",
+"role": "installer",
+"kind": "check",
+"label": "콘센트 위치",
+"placement_id": "pl_002",
+"check_type": "power",
+"sig": "157c88806b",
+"answers": []
+},
+{
+"id": "designer:pl_002:power",
+"role": "designer",
+"kind": "check",
+"label": "콘센트 위치",
+"placement_id": "pl_002",
+"check_type": "power",
+"sig": "157c88806b",
+"answers": []
+},
+{
+"id": "designer:pl_002:measure",
+"role": "designer",
+"kind": "measure",
+"label": "놓을 자리 폭·높이·깊이",
+"placement_id": "pl_002",
+"check_type": null,
+"sig": "9a12413bda",
+"axes": [
+"w_mm",
+"h_mm"
+],
+"answers": []
+},
+{
+"id": "installer:pl_002:measure",
+"role": "installer",
+"kind": "measure",
+"label": "놓을 자리 폭·높이·깊이",
+"placement_id": "pl_002",
+"check_type": null,
+"sig": "9a12413bda",
+"axes": [
+"w_mm",
+"h_mm"
+],
+"answers": []
+},
+{
+"id": "designer:pl_002:model",
+"role": "designer",
+"kind": "model",
+"label": "모델 DUE6BGE",
+"placement_id": "pl_002",
+"check_type": null,
+"sig": "72a5108dab",
+"answers": []
+},
+{
+"id": "designer:house:schedule",
+"role": "designer",
+"kind": "schedule",
+"label": "일정",
+"placement_id": null,
+"check_type": null,
+"sig": "d3653ce08b",
+"answers": []
+},
+{
+"id": "installer:house:schedule",
+"role": "installer",
+"kind": "schedule",
+"label": "일정",
+"placement_id": null,
+"check_type": null,
+"sig": "d3653ce08b",
+"answers": []
+},
+{
+"id": "designer:house:access",
+"role": "designer",
+"kind": "access",
+"label": "반입 경로·승강기",
+"placement_id": null,
+"check_type": null,
+"sig": "d44da22510",
+"answers": []
+},
+{
+"id": "installer:house:access",
+"role": "installer",
+"kind": "access",
+"label": "반입 경로·승강기",
+"placement_id": null,
+"check_type": null,
+"sig": "d44da22510",
+"answers": []
+},
+{
+"id": "designer:house:cabinet",
+"role": "designer",
+"kind": "cabinet",
+"label": "기존 장 상태",
+"placement_id": null,
+"check_type": null,
+"sig": "493dbc68fa",
+"answers": []
+},
+{
+"id": "installer:house:cabinet",
+"role": "installer",
+"kind": "cabinet",
+"label": "기존 장 상태",
+"placement_id": null,
+"check_type": null,
+"sig": "493dbc68fa",
+"answers": []
+}
+],
+"products": [
+{
+"placement_id": "pl_001",
+"name": "LG 디오스 AI 오브제컬렉션 냉장고 Fit & Max (650L)"
+},
+{
+"placement_id": "pl_002",
+"name": "LG 디오스 오브제컬렉션 식기세척기 (빌트인/14인용)"
+}
+]
+}
+}
