@@ -413,7 +413,8 @@ class ComboMixin:
             return furn
         if photo is not None and design is not None and design.get("area_first"):
             return self._area_photo_turn(pid, prompt, photo, design, photo_confirmation)
-        if photo is None and (aimed := self._target_turn(pid, prompt, aim_at)) is not None:  # '#번호'로 콕 집은 대상만 고친다
+        if photo is None and (aimed := self._target_turn(
+                pid, prompt, aim_at, design_zone=(design or {}).get("zone_id"))) is not None:
             return aimed
         if design is not None and photo is None:  # 하우니와 설계하기: 말은 왼쪽 초안의 조건으로만 (core/hauni_draft.py)
             self.get_project(pid)

@@ -70,8 +70,8 @@ def inventory(svc, pid, *, room=None, project=None):
             item = DECOR.get(sku.removeprefix(PREFIX), {}) if is_decor(sku) else {}
             prod = svc._catalog_or_none(sku) if sku and not is_decor(sku) else None
             category = prod.category if prod else svc._fs_placement_cat(placement) or sku.removeprefix(PREFIX)
-            appliance = prod is not None
-            furniture = bool(placement.get("cab")) or item.get("group") in {"furniture", "storage"} or sku == "decor:basecab"
+            appliance = prod is not None or bool(placement.get("in_cab"))
+            furniture = bool(placement.get("cab")) or item.get("group") in {"furniture", "storage", "kitchen"}
             point_editable = (furniture or appliance) and ident not in owned_placements
             independent = not any(placement.get(k) for k in DEPENDENT) and not placement.get("installation_surface")
             stand_alone = prod is None or (prod.install_type != "built_in" and svc._catalog_surface_kind(prod) is None)
@@ -83,7 +83,7 @@ def inventory(svc, pid, *, room=None, project=None):
             center = obj.position[0], obj.position[2]
             appliance = obj.category in APPLIANCE_OBJECTS | SCAN_TO_CAT.keys()
             category = svc._fs_scan_cat(obj) or SCAN_TO_CAT.get(obj.category, obj.category)
-            furniture = obj.category in SCAN_FURNITURE and not appliance
+            furniture = (obj.category in SCAN_FURNITURE or bool(obj.plan_builtin)) and not appliance
             loose = (not obj.plan_builtin and obj.scan_depth_m is None and
                      not (obj.lidar and (obj.lidar.slot or obj.lidar.counter_height_m)) and
                      obj.position[1] - obj.bbox_m.h / 2 <= .12 and ident not in joined)
@@ -149,6 +149,40 @@ def bulk_targets(rows, zone_id=None, *, scope="furniture"):
             for member in members & scoped.keys():
                 del scoped[member]
     return [_key(r) for r in scoped.values()]
+
+
+def clear_targets(svc, room, project, scope, zone_id):
+    """Whole-room removal includes cabinetry and the built-ins it carries."""
+    from .service import Invalid
+
+    rows = inventory(svc, project["project_id"], room=room, project=project)
+    selected = {_key(row) for row in _bulk_scope(rows, zone_id, scope)}
+    state = project["scene_state"]
+    per_id = {r["id"]: r for r in rows if r["kind"] == "placement"}
+    runs = [{row["id"] for tier in run["rows"].values() for row in tier} & per_id.keys()
+            for run in svc._runs(project)]
+    ids = {ident for kind, ident in selected if kind == "placement"}
+    objects = {ident for kind, ident in selected if kind == "object"}
+    while True:
+        hosts = ids | objects
+        extra = set()
+        for run in runs:
+            if run & ids:
+                extra.update(run - ids)
+        for item in state["placements"]:
+            ident = item["placement_id"]
+            if ident in ids or item.get("sku") in svc.FLOOR_STRUCTURES | {"decor:partition"}:
+                continue
+            if (item.get("in_cab") in hosts or item.get("host_of") in hosts
+                    or (item.get("on") in hosts and svc._inset(item.get("sku")))):
+                extra.add(ident)
+        if not extra:
+            break
+        if zone_id and any(per_id[i]["zone_id"] not in {None, zone_id} for i in extra):
+            raise Invalid("다른 영역을 함께 쓰는 장이나 빌트인 가전이 있어요. 치울 영역을 다시 확인해 주세요.")
+        ids.update(extra)
+    selected.update(("placement", ident) for ident in ids)
+    return [row for row in rows if _key(row) in selected]
 
 
 def bulk_skipped(rows, zone_id=None, *, scope="furniture"):

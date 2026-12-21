@@ -245,6 +245,37 @@ def test_number_cannot_edit_a_wall_even_if_model_selects_it(living, monkeypatch)
     assert service.get_project(pid) == before
 
 
+@pytest.mark.parametrize(("scope", "scoped"), [("furniture", False), ("both", False), ("both", True)])
+def test_main_clear_includes_fitted_cabinet_and_its_appliance(living, monkeypatch, scope, scoped):
+    from core import ai_main_hauni
+
+    _, svc, pid, zone = living
+    cab = svc.add_cabinet(pid, "fridge", sku="G646GBB341", center_xz=[1.0, 3.7], yaw_rad=0)["placement"]["placement_id"]
+    washer = svc.place_at(pid, "DEMO-WM-01", [5.2, 1.2], snap=False, slot=False)["placement"]["placement_id"]
+    if scoped:
+        svc.update_zone(pid, zone, polygon_m=[[0, 0], [3.4, 0], [3.4, 4.5], [0, 4.5]])
+    room = svc.get_room(pid)
+    before = svc.get_project(pid)
+    child = next(item["placement_id"] for item in before["scene_state"]["placements"] if item.get("in_cab") == cab)
+    monkeypatch.setattr(ai_main_hauni, "decide", lambda *_: model_decision(
+        "bulk_remove", bulk_scope=scope, zone_id=zone if scoped else None,
+    ))
+    prompt = "가구 전체 치워줘" if scope == "furniture" else "가구와 가전 모두 치워줘"
+    proposal = ask(living, prompt).json()
+    assert proposal["status"] == "edit_confirmation", proposal
+    picked = {row["id"] for row in proposal["targets"]}
+    assert {cab, child} <= picked
+    assert (washer in picked) == (scope == "both" and not scoped)
+    assert svc.get_project(pid) == before
+    assert execute(living, proposal["turn_token"]).json()["changed"]
+    remaining = {item["placement_id"] for item in svc.get_project(pid)["scene_state"]["placements"]}
+    assert not remaining & {cab, child}
+    assert (washer in remaining) == (scope == "furniture" or scoped)
+    assert svc.get_room(pid).walls == room.walls and svc.get_room(pid).openings == room.openings
+    svc.assembly_undo(pid)
+    assert svc.get_project(pid)["scene_state"]["placements"] == before["scene_state"]["placements"]
+
+
 def test_main_bulk_confirm_clears_placed_and_scanned_furniture_and_appliances(living, monkeypatch):
     from core import ai_main_hauni
 

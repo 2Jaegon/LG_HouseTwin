@@ -305,9 +305,10 @@ class MainHauniMixin:
                 return reply("blocked", "번호로는 화면에 놓은 제품·장·가구를 고칠 수 있어요.", trace), None
             refs = [focus["ref"]]
 
-        if action == "bulk_remove" and decision.bulk_scope == "both" and zone is None:
+        if action == "bulk_remove" and decision.bulk_scope in {"furniture", "both"}:
+            scope = decision.bulk_scope
             try:
-                preview = self._clear_current_scene(pid, expected_version=version, main=True)
+                preview = self._clear_current_scene(pid, expected_version=version, main=True, scope=scope, zone_id=zone)
             except (Invalid, Conflict) as error:
                 return reply("blocked", str(error), trace), None
             if preview["type"] != "scene_clear":
@@ -315,7 +316,7 @@ class MainHauniMixin:
             picks = set(map(tuple, preview["target_ids"]))
             return reply("edit_confirmation", preview["message"], trace,
                          targets=[t for t in targets if (t["kind"], t["id"]) in picks],
-                         edit_action=action), {"action": "clear_all"}
+                         edit_action=action), {"action": "clear_all", "scope": scope, "zone_id": zone}
 
         skipped = []
         if action == "bulk_remove":
@@ -381,7 +382,8 @@ class MainHauniMixin:
                 result = {"type": "target_edit", "changed": True, "undo": False,
                           "message": "최근 설계 작업을 되돌렸어요."}
             elif command["action"] == "clear_all":
-                result = self._clear_current_scene(pid, expected_version=version, confirmed_version=version, main=True)
+                result = self._clear_current_scene(pid, expected_version=version, confirmed_version=version, main=True,
+                                                   scope=command["scope"], zone_id=command["zone_id"])
             elif command["action"] in CURRENT_ACTIONS:
                 result = self._main_current_edit(pid, command["action"], command["payload"],
                                                  version=version, commit=True)

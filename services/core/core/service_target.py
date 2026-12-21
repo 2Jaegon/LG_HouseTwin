@@ -15,7 +15,7 @@ import math
 import re
 
 from .ai_target import read_target
-from .objhash import fnv1a, resolve, shorten, tokens
+from .objhash import TOKEN, fnv1a, resolve, shorten, tokens
 from .service_groups import OBJECT_KO
 
 KIND_KO = {"placement": "놓은 것", "object": "스캔 가구", "opening": "문·창", "wall": "벽", "zone": "영역", "light": "조명",
@@ -67,7 +67,8 @@ class TargetMixin:
             return None
         return self._clear_current_scene(pid, confirmed_version=confirmed_version)
 
-    def _clear_current_scene(self, pid, *, confirmed_version=None, expected_version=None, main=False):
+    def _clear_current_scene(self, pid, *, confirmed_version=None, expected_version=None, main=False,
+                             scope="both", zone_id=None):
         from .accounts import Conflict
         from .hauni_scoped_furniture import locked_ids, validate_survivors
 
@@ -77,13 +78,14 @@ class TargetMixin:
             raise Conflict("그 사이 집이 바뀌었어요. 대상을 다시 확인해 주세요")
         state = before["scene_state"]
         if main:
-            from .hauni_main_scene import inventory
+            from .hauni_main_scene import clear_targets
 
-            rows = [r for r in inventory(self, pid, room=room, project=before) if r["visible"] and
-                    r["kind"] in {"placement", "object"} and (r["furniture"] or r["appliance"])]
+            rows = clear_targets(self, room, before, scope, zone_id)
             ids = {r["id"] for r in rows if r["kind"] == "placement"}
             objects = [r["id"] for r in rows if r["kind"] == "object"]
             locks = locked_ids(state)
+            locks.update(cab["placement_id"] for run in (state.get("kitchen_assembly") or {}).get("runs", [])
+                         for cab in run.get("cabinets", []) if cab.get("locked") and cab.get("placement_id"))
         else:
             structures = self.FLOOR_STRUCTURES | {"decor:partition"}
             ids = {x["placement_id"] for x in state["placements"] if x.get("sku") not in structures}
@@ -99,31 +101,40 @@ class TargetMixin:
                     if main else "고정한 가구나 가전이 있어요. 고정을 풀고 다시 요청해 주세요."}
 
         if main:
+            from .hauni_scoped_furniture import DEPENDENT
+
             if any(owned.get("placement_id") in ids or (owned.get("place") or {}).get("host_id") in ids
                    for owned in self._home(before)["owned"]):
                 return {"type": "message", "message": "가진 가전과 연결된 항목이 있어요. 가전 연결 상태를 먼저 확인해 주세요."}
-            if any((row.get("on") in ids or row.get("stack_on") in ids or row.get("in_cab") in ids)
+            hosts = ids | set(objects)
+            if any(any(row.get(key) in hosts for key in DEPENDENT)
                    and row["placement_id"] not in ids for row in state["placements"]):
                 return {"type": "message", "message": "함께 남을 물건이 연결돼 있어요. 연결 상태를 먼저 확인해 주세요."}
+        label = "가구와 가전" if not main or scope == "both" else (
+            "가구와 장에 연결된 가전" if any(r["appliance"] for r in rows) else "가구")
         if confirmed_version != version:
             prefix = "그 사이 집이 바뀌었어요. " if confirmed_version is not None else ""
             proposal = {"type": "scene_clear", "version": version,
-                        "message": f"{prefix}현재 3D의 가구와 가전 {count}개를 모두 치울까요? 벽·문·창은 그대로예요."}
+                        "message": f"{prefix}현재 3D의 {label} {count}개를 치울까요? 벽·문·창은 그대로예요."}
             if main:
                 proposal["target_ids"] = [(r["kind"], r["id"]) for r in rows]
             return proposal
 
-        after = copy.deepcopy(before)
-        state = after["scene_state"]
-        state["placements"] = [x for x in state["placements"] if x["placement_id"] not in ids]
-        if ids:
+        if main:
+            after = self._space_cleared(before, rows)
+        else:
+            after = copy.deepcopy(before)
+            after["scene_state"]["placements"] = [x for x in state["placements"] if x["placement_id"] not in ids]
+            self._hidden(after).extend(objects)
+            self._tidy_groups(after)
+        cleared = after["scene_state"]
+        if ids and (not main or (zone_id is None and scope == "both")):
             for key in ("cab_runs", "kitchen_assembly", "kitchen"):
-                state.pop(key, None)
-        for key in ("hauni_design", "hauni_kitchen"):
-            if state.get(key):
-                state[key].pop("applied", None)
-        self._hidden(after).extend(objects)
-        self._tidy_groups(after)
+                cleared.pop(key, None)
+        if not zone_id:
+            for key in ("hauni_design", "hauni_kitchen"):
+                if cleared.get(key):
+                    cleared[key].pop("applied", None)
         self._rejudge_all(room, after)
         if main:
             validate_survivors(before, after, [{"op": "remove", "placement_id": ident} for ident in ids])
@@ -131,9 +142,9 @@ class TargetMixin:
         self._save_project(after, expected_version=expected_version)
         self._rebuild(pid)
         return {"type": "target_edit", "changed": True, "undo": True,
-                "message": f"가구와 가전 {count}개를 치웠어요. 되돌리기로 한 번에 복구할 수 있어요."}
+                "message": f"{label} {count}개를 치웠어요. 되돌리기로 한 번에 복구할 수 있어요."}
 
-    def _target_turn(self, pid: str, prompt: str, aim: dict | None = None) -> dict | None:
+    def _target_turn(self, pid: str, prompt: str, aim: dict | None = None, *, design_zone=None) -> dict | None:
         """'#번호'가 있으면 그 대상 고치기. 없으면 None (예전 하우니 길)"""
         toks = tokens(prompt)
         if not toks:
@@ -147,11 +158,17 @@ class TargetMixin:
         out = {"type": "target_edit", "targets": targets, "changed": False, "undo": False}
         if not targets:
             return {**out, "message": " ".join(notes), "engine": "rules"}
-        if (paint := self._paint_turn(pid, prompt, targets)) is not None:  # 벽·영역 + '벽지 바꿔 줘': 하우니가 직접 칠한다 (service_paint)
-            return {**paint, "message": " ".join([paint["message"], *notes])}
+        act, engine = self.target_reader(prompt, targets)
+        if act.action == "paint" or engine == "rules":
+            kind = act.finish_kind or ("wall" if act.action == "paint" else None)
+            paint = self._paint_turn(pid, prompt, targets, kind=kind,
+                                     temperature=act.finish_temperature, preferred_place=design_zone)
+            if paint is not None:
+                return {**paint, "engine": engine, "message": " ".join([paint["message"], *notes])}
+            if act.action == "paint":
+                return {**out, "engine": engine, "message": "마감을 바꿀 벽이나 영역을 다시 골라 주세요."}
         if (space := self._space_turn(pid, prompt, targets)) is not None:  # 벽 + '주방 꾸며 줘': 그 벽 맞춤장·지우기가 아니라 공간 꾸미기 (service_space)
             return {**space, "message": " ".join([space["message"], *notes])}
-        act, engine = self.target_reader(prompt, targets)
         out["engine"] = engine
         name = lambda t: f"#{t['hash']} {t['label']}"  # noqa: E731
         if act.action == "cabinet":
@@ -160,8 +177,10 @@ class TargetMixin:
         if act.action == "none":
             what = ", ".join(f"{name(t)}({KIND_KO[t['kind']]})" for t in targets)
             tip = " 지우기·옮기기·돌리기를 말해 주세요. 예) 왼쪽으로 30cm 옮겨 줘" if any(t["kind"] in EDITABLE for t in targets) else ""
-            if not tip and any(t["kind"] in ("wall", "opening") for t in targets):
-                tip = " 이 벽에 맞춤장을 짜려면 말해 주세요. 예) 맞춤장 설계해 줘"
+            if not tip and any(t["kind"] in ("wall", "opening", "zone") for t in targets):
+                tip = " 바꿀 마감을 말해 주세요. 예) 벽 색을 따뜻하게 바꿔줘"
+                if not TOKEN.sub("", prompt).strip() and any(t["kind"] in ("wall", "opening") for t in targets):
+                    tip += " 맞춤장을 설계할 수도 있어요."
             return {**out, "message": " ".join([f"{what}예요.{tip}", *notes])}
         if act.action == "move" and not (act.right_cm or act.forward_cm):
             return {**out, "message": "어느 쪽으로 몇 cm 옮길까요? 예) 왼쪽으로 30cm 옮겨 줘"}
