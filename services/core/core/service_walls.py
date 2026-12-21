@@ -145,15 +145,7 @@ class WallMixin:
         missing = [w for w in remove if w not in have]
         if missing:
             raise NotFound(f"벽 없음: {', '.join(missing)}")
-        xs = [q[0] for w in room.walls for q in (w.start, w.end)]
-        ys = [q[1] for w in room.walls for q in (w.start, w.end)]
-        for a, b in add:
-            inside = all(min(xs) - OUTSIDE_M <= q[0] <= max(xs) + OUTSIDE_M and min(ys) - OUTSIDE_M <= q[1] <= max(ys) + OUTSIDE_M
-                         for q in (a, b))
-            if not inside:
-                raise Invalid("새 벽은 집 안이나 바로 옆에 그려 주세요")
-            if math.dist(a, b) < MIN_NEW_WALL_M:
-                raise Invalid(f"새 벽은 {MIN_NEW_WALL_M * 100:.0f} cm보다 길어야 해요")
+        self._check_new_walls(room, add)
         if len(have) - len(remove) + len(add) < MIN_WALLS:
             raise Invalid("벽을 이만큼 지우면 집이 남지 않아요")
         take = list(dict.fromkeys(take))
@@ -430,6 +422,36 @@ class WallMixin:
                 x["zone_id"] = grown[0] if grown else None
         labels = [x for x in fixed.labels if not in_poly(x.at, swept)]
         return fixed if len(labels) == len(fixed.labels) else fixed.model_copy(update={"labels": labels})
+
+    @staticmethod
+    def _check_new_walls(room, add) -> None:
+        from .service import Invalid
+
+        xs = [q[0] for w in room.walls for q in (w.start, w.end)]
+        ys = [q[1] for w in room.walls for q in (w.start, w.end)]
+        for a, b in add:
+            inside = all(min(xs) - OUTSIDE_M <= q[0] <= max(xs) + OUTSIDE_M and min(ys) - OUTSIDE_M <= q[1] <= max(ys) + OUTSIDE_M
+                         for q in (a, b))
+            if not inside:
+                raise Invalid("새 벽은 집 안이나 바로 옆에 그려 주세요")
+            if math.dist(a, b) < MIN_NEW_WALL_M:
+                raise Invalid(f"새 벽은 {MIN_NEW_WALL_M * 100:.0f} cm보다 길어야 해요")
+
+    def add_wall(self, pid: str, start, end) -> dict:
+        """3D 벽 고치기에서 새 벽을 그린다 (도면 집·스캔 집 모두). 두께·높이는 옆 벽을, 안 닿으면 지금 집 높이를 따른다.
+        room.walls에 들어가니 평면도에 보이고 벽 고치기로 고를 수 있다. 되돌리기는 다른 벽 고치기와 같은 서버 기록으로."""
+        room = self._load_room(pid)
+        p = self.get_project(pid)
+        a, b = tuple(start), tuple(end)
+        self._check_new_walls(room, [(a, b)])
+        fixed, [wid] = edit_walls(room, set(), [(a, b)], unseen=p["scan"].get("source") != "floorplan_image")
+        frame = self._drawing_frame(pid, p)
+        if p.get("floorplan") and frame is not None:  # 도면을 다시 맞춰도 남게
+            back = self._inverse(frame)
+            w = fixed.wall(wid)
+            p["floorplan"]["wall_edits"] = log_edit(p["floorplan"].get("wall_edits"), [], [(back(w.start), back(w.end))])
+        self._push_wall_undo(pid, p, room)
+        return self._wall_saved(pid, p, fixed, {"wall_id": wid, "height_m": fixed.wall(wid).scanned.height_m})
 
     def set_wall_height(self, pid: str, wall_id: str, height_m: float) -> dict:
         """벽 높이를 바꾼다 (허리벽·난간벽, 발코니를 막는 벽). 벽 위로 나가는 문·창은 줄이고, 안 남으면 뺀다."""
