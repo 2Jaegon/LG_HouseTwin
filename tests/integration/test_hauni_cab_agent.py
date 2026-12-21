@@ -280,3 +280,6 @@ def test_a_long_wall_split_by_a_room_wall_is_planned_only_in_the_clicked_room(sv
     xs = [s["xz"][0] for s in bed["spots"]]
     assert xs and max(xs) < 2.6, (bed["message"], xs)
     assert bed["room"] == "bedroom"
+    near = svc.cab_plan(pid, long.wall_id, [2.63, inz], {"apps": [], "fill": "tall"})  # 칸막이 바로 옆(벽 두께 안)을 눌러도 가까운 쪽 방만
+    xs = [s["xz"][0] for s in near["spots"]]
+    assert xs and min(xs) > 2.6, (near["message"], xs)

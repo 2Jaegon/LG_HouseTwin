@@ -135,6 +135,9 @@ class CabAgentMixin:
         if not cuts:
             return None
         sc = to_s(fr, toward)[0]
+        for lo, hi in cuts:  # 그 벽 두께 안을 눌렀으면 가까운 쪽 방으로
+            if lo < sc < hi:
+                sc = lo - 1 if sc - lo < hi - sc else hi + 1
         a = max((hi for lo, hi in cuts if hi <= sc), default=0.0)
         b = min((lo for lo, hi in cuts if lo >= sc), default=L)
         return (max(a, 0.0), min(b, L)) if b > a else None

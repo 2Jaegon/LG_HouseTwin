@@ -99,6 +99,14 @@ export function placementErrors(rep, cabs = {}) {
   return [...new Set(errors)];
 }
 
+/** 설치할 수 없는 까닭 하나 (없으면 null): '안 됨' 줄과 가전 칸 판정 '불가'(문이 벽에 걸림 등). 하우니가 저장하기 전에 본다 */
+export function installBlock(rep, cabs = {}) {
+  const no = placementErrors(rep, cabs)[0];
+  if (no) return no;
+  const f = (rep?.fit || []).find((x) => x.verdict === "no_fit");
+  return f ? `${f.label}: ${f.summary}` : null;
+}
+
 /** 방 세트(/runs/set) 응답 → 편집기 장 줄. 저장 전이라 id 없이, 자리·크기는 서버가 정한 그대로 */
 export function setRows(res, uid) {
   const out = { base: [], wall: [] };
