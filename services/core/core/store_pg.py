@@ -193,6 +193,11 @@ class PgStore:
                   (kind, id_, parent, Json(body)))
         return body
 
+    def replace_project_version(self, pid: str, body: dict[str, Any], expected_version: int) -> bool:
+        return self._run(f"UPDATE {self._t('docs')} SET body=%s, updated_at={_NOW} "
+                         "WHERE kind='project' AND id=%s AND body->>'version'=%s",
+                         (Json(body), pid, str(expected_version))) == 1
+
     def put_if_absent(self, kind: str, id_: str, body: dict[str, Any], parent: str | None = None) -> bool:
         return self._run(f"INSERT INTO {self._t('docs')}(kind, id, parent, body) VALUES(%s,%s,%s,%s) "
                          "ON CONFLICT(kind, id) DO NOTHING", (kind, id_, parent, Json(body))) == 1

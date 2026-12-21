@@ -241,11 +241,13 @@ def analyze(data: bytes, mime: str, ref_id: str, client=None, *, request: str | 
                                                {"type": "text", "text": user}]}])
             out = getattr(r, "parsed_output", None)
     except Exception as e:
-        log.warning("레퍼런스 분석 실패: %s", e)
+        log.warning("레퍼런스 분석 실패: %s", type(e).__name__)
         raise RefAIFailed("사진을 분석하지 못했어요. 기본 레퍼런스나 규칙 추천은 그대로 쓸 수 있어요") from None
     if out is None:
         raise RefAIFailed("분석 결과가 비어 있어요")
     data = out.model_dump()
     data["referenceId"] = ref_id
-    data["analyzed_by"] = {"source": "사진 분석", "model": model, "prompt_version": PROMPT_VERSION, "photo_checked": True}
+    used_model = getattr(r, "model", None) or model
+    data["analyzed_by"] = {"source": "사진 분석", "model": used_model,
+                           "prompt_version": PROMPT_VERSION, "photo_checked": True}
     return validate(data)  # 다시 검증한 것만 넘긴다

@@ -215,7 +215,7 @@ class RunMixin:
         return cfg
 
     # ---- 세트 적용 ----
-    def _run_apply(self, room, p: dict, spec: dict, commit: bool) -> dict:
+    def _run_apply(self, room, p: dict, spec: dict, commit: bool, *, temporary_app_ids: bool = False) -> dict:
         runs = self._runs(p)
         rid = spec.get("run_id")
         old_run = next((r for r in runs if r["run_id"] == rid), None) if rid else None
@@ -303,7 +303,7 @@ class RunMixin:
             notes += self._run_anchor(room, run, cfgs, wall, apps, by_id.get(anchor))
         self._run_place(room, p, run, cfgs, wall)
         for mid, app in apps.items():
-            self._run_link(p, mid, app)
+            self._run_link(p, mid, app, temporary_id=temporary_app_ids and not commit)
         self._auto_judge(room, p, fr, run, cfgs, cands)
         self._rejudge_all(room, p)
         notes += self._run_moved(p, apps, before)
@@ -642,7 +642,7 @@ class RunMixin:
                 x.pop("hung", None)
         return lay
 
-    def _run_link(self, p: dict, cab_id: str, app: dict | None) -> None:
+    def _run_link(self, p: dict, cab_id: str, app: dict | None, *, temporary_id: bool = False) -> None:
         """장에 가전: {id} = 이미 놓은 가전을 연결, {sku} = 그 모델을 새로 넣기, None = 빼기."""
         pls = p["scene_state"]["placements"]
         cab = next(x for x in pls if x["placement_id"] == cab_id)
@@ -668,7 +668,11 @@ class RunMixin:
             opt = self._color_option(prod, None)
             size = [d.w / 1000, d.h / 1000, d.d / 1000]
             c, yaw = self._cab_slot(cab, size, app["sku"])
-            pls.append({"placement_id": self.db.next_id("pl") if not cab_id.startswith("new") else f"{cab_id}_app", "sku": app["sku"],
+            if temporary_id:
+                app_id = _fresh(f"new_{cab_id}_app", {x["placement_id"] for x in pls})
+            else:
+                app_id = f"{cab_id}_app" if cab_id.startswith("new") else self.db.next_id("pl")
+            pls.append({"placement_id": app_id, "sku": app["sku"],
                         "zone_id": None, "center_xz": c, "yaw_rad": yaw, "size_m": size, "wall_id": None,
                         "color": opt.color if opt else None, "hex": opt.hex_approx if opt else None, "verdict": "unknown",
                         "reasons": [], "base_m": 0.0, "on": None, "tabletop": False, "in_cab": cab_id, "cab_made": True})

@@ -26,6 +26,7 @@ from core.decor import decor_items
 from core import google_auth
 from core.accounts import AuthError, Conflict, Forbidden, NeedInfo, is_approved_tech
 from core.service import Invalid, NotFound, Service
+from core.service_design_text import enabled as design_text_enabled
 from core.progress import job_id
 from core.photoreal import Unavailable
 from core.service_photoreal import TooMany
@@ -974,6 +975,20 @@ class PhotoConfirmationIn(BaseModel):
     target_id: str = Field(min_length=1, max_length=120)
 
 
+class ExistingDesignTextIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    id: str = Field(min_length=1, max_length=80)
+    mode: Literal["keep", "move"]
+
+
+class DesignTextIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    previous_turn: Optional[str] = Field(None, min_length=1, max_length=64)
+    existing: list[ExistingDesignTextIn] = Field(default_factory=list, max_length=50)
+
+
 class CabAnswersIn(BaseModel):
     """하우니와 짜는 맞춤장의 답 (core/service_cabagent.py)"""
     model_config = {"extra": "ignore"}
@@ -993,6 +1008,30 @@ class CabSessionIn(BaseModel):
     answers: CabAnswersIn = Field(default_factory=CabAnswersIn)
 
 
+class MainChatDraftIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    zone_id: str = Field(min_length=1, max_length=40)
+    active: bool = False
+    skus: list[Annotated[str, Field(min_length=1, max_length=80)]] = Field(default_factory=list, max_length=20)
+    existing_ids: list[Annotated[str, Field(min_length=1, max_length=80)]] = Field(default_factory=list, max_length=50)
+    appliances_confirmed: bool = False
+    furniture_review_started: bool = False
+    furniture_review_step: Optional[Literal["furniture", "construction", "finish"]] = None
+    construction: Optional[Literal["keep", "furniture", "utilities"]] = None
+    priority: Optional[Literal["storage", "flow"]] = None
+    finish: list[Annotated[str, Field(max_length=20)]] = Field(default_factory=list, max_length=6)
+    no_appliances: bool = False
+
+
+class MainChatIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    drafts: list[MainChatDraftIn] = Field(default_factory=list, max_length=40)
+    previous_turn: Optional[str] = Field(None, min_length=1, max_length=64)
+    focus_hash: Optional[str] = Field(None, pattern=r"^[0-9a-f]{4,8}$")
+
+
 class AssistIn(BaseModel):
     prompt: str = Field("", max_length=500)
     image: Optional[str] = Field(None, max_length=7_500_000)  # 하우니에 붙인 사진 (data URL, 5MB 안). 저장하지 않는다
@@ -1003,6 +1042,8 @@ class AssistIn(BaseModel):
     budget: Optional[int] = Field(None, ge=100_000, le=100_000_000)  # 생활에 맞는 가전을 고를 때 지킬 LG 가전 합계
     kitchen_active: bool = False  # 하우니 주방 만들기 카드가 열려 있음 (모델 고르는 말만 그 카드로 보낸다)
     design: Optional[DesignDraftIn] = None  # 하우니와 설계하기 모드: 말을 초안 조건으로만 바꾼다 (집은 그대로)
+    design_text: Optional[DesignTextIn] = None
+    main_chat: Optional[MainChatIn] = None
     photo_confirmation: Optional[PhotoConfirmationIn] = None
     clear_scene_version: Optional[int] = Field(None, ge=0)
     aim_at: Optional[dict[str, tuple[float, float]]] = Field(None, max_length=8)  # {#번호: 포인터로 누른 점 [x, z]}
@@ -1018,11 +1059,17 @@ def hauni_scope(body: ScopeIn):
     """하우니에게 한 말이 범위 밖(서버·키·다른 고객 정보·집과 상관없는 말)인지 규칙으로만 본다. 집은 안 바뀐다"""
     from core.hauni_scope import check
     blocked = check(body.prompt)
-    return {"ok": False, **blocked} if blocked else {"ok": True}
+    return {"ok": False, **blocked} if blocked else {"ok": True, "design_text_enabled": design_text_enabled()}
 
 
 @app.post("/api/projects/{pid}/assist")
 def assist(pid: str, body: AssistIn, s: Service = S):
+    if (body.main_chat is not None and body.design is None
+            and body.photo_confirmation is None and body.categories is None and body.clear_scene_version is None):
+        return s.main_chat_turn(pid, body.prompt, body.main_chat.model_dump(), image=body.image)
+    if (body.design_text is not None and body.design is not None and body.design.area_first
+            and body.image is None and body.photo_confirmation is None and design_text_enabled()):
+        return s.design_text_turn(pid, body.prompt, body.design.model_dump(), body.design_text.model_dump())
     return s.assist(pid, body.prompt, body.image, body.categories, body.life.model_dump() if body.life else None, body.budget,
                     kitchen_active=body.kitchen_active, design=body.design.model_dump() if body.design else None,
                     photo_confirmation=body.photo_confirmation.model_dump() if body.photo_confirmation else None,
@@ -1042,6 +1089,27 @@ class CabPlanIn(BaseModel):
 def agent_cabinet(pid: str, body: CabPlanIn, s: Service = S):
     """하우니가 고른 답으로 맞춤장 안 계산 (저장 안 함, 화면이 맞춤장 편집기에 띄운다)"""
     return s.cab_plan(pid, body.wall_id, body.toward_xz, body.answers.model_dump())
+
+
+class DesignTextProposalIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    token: str = Field(min_length=1, max_length=64)
+
+
+@app.post("/api/projects/{pid}/assist/main/apply")
+def main_chat_apply(pid: str, body: DesignTextProposalIn, s: Service = S):
+    return s.main_chat_apply(pid, body.token)
+
+
+@app.post("/api/projects/{pid}/design/text/preview")
+def design_text_preview(pid: str, body: DesignTextProposalIn, s: Service = S):
+    return s.design_text_proposal(pid, body.token, apply=False)
+
+
+@app.post("/api/projects/{pid}/design/text/apply")
+def design_text_apply(pid: str, body: DesignTextProposalIn, s: Service = S):
+    return s.design_text_proposal(pid, body.token, apply=True)
 
 
 class SpaceDesignIn(BaseModel):

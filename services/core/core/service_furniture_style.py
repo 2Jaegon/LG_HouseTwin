@@ -18,6 +18,8 @@ from functools import lru_cache
 from recommender import furniture_style as fs
 from recommender.areas import PURPOSES, kind_of
 from recommender.furniture_request import read as read_ask
+from recommender.light_policy import _circle, _shape as light_shape
+from recommender.pendant import canopy_points
 from recommender.pose import Pose, can_sit, inside_room, overlaps, rect
 from recommender.styles import STYLES
 
@@ -28,7 +30,7 @@ from .decor import DECOR, PREFIX, decor_product, is_flat
 from .furniture2 import CATALOG as F2_CATALOG
 from .kitchen_area import foot, in_poly, polygon_inside, room_outlines
 from .service_area_design import object_placement
-from .service_furniture_review import review_items
+from .service_furniture_review import apply_review, review_items
 
 # 바꾸고 더하는 차례: 기준 가구(소파·식탁·아일랜드)를 먼저 놓아야 테이블·의자 자리를 정한다
 ORDER = ("sofa", "dining_table", "island", "coffee_table", "armchair", "chair", "tv_console", "storage")
@@ -90,6 +92,15 @@ def _strip(c, yaw, w, d, depth, back=False):
 
 
 class FurnitureStyleMixin:
+    def design_furniture_targets(self, pid: str, zone_id: str) -> list[dict]:
+        from .hauni_scoped_furniture import targets
+        return targets(self, self.get_room(pid), self.get_project(pid), self.get_zone(pid, zone_id))
+
+    def design_furniture_plan(self, pid: str, zone_id: str, operations: list[dict], style: str | None = None,
+                              *, finishes: dict | None = None, alternative: bool = False) -> dict:
+        from .hauni_scoped_furniture import plan
+        return plan(self, pid, zone_id, operations, style, finishes, alternative)
+
     # ---- 대화에서 들어오는 길 ----
     def _furniture_turn(self, pid: str, prompt: str, photo: tuple | None, design: dict | None) -> dict | None:
         """가구를 고르거나 바꾸는 말이면 제안을, 아니면 None (예전 길). 색·마감만은 늘 예전 길."""
@@ -422,6 +433,8 @@ class FurnitureStyleMixin:
             cat, t = slot["cat"], slot.get("target")
             w = fs.want(style=look["style"], seen=self._fs_seen_for(seen, cat))
             ranked = fs.rank(traits, cat, w, exclude={t["variant"]} if t and t.get("variant") else ())
+            if product_id := slot.get("product_id"):
+                ranked = [r for r in ranked if any(s["sku"] == product_id for s in fs.sizes(traits, r["variant"]))]
             if empty_fill and w["style"] and not ranked:
                 candidates = fs.rank(traits, cat, fs.want(), exclude=())
                 for r in candidates:
@@ -436,6 +449,8 @@ class FurnitureStyleMixin:
                 k = next((i for i, r_ in enumerate(ranked) if fam(r_["variant"]) != fam(ranked[0]["variant"])), 1)
                 ranked = ranked[k:] + ranked[:k]
             if not ranked:
+                if "failures" in ask:
+                    ask["failures"]["no_candidate"] += 1
                 if t:
                     kept += [{"id": g["id"], "label": g["label"], "reason": "비슷한 상세 모델이 없어 그대로 둬요"} for g in slot["group"]]
                 else:
@@ -523,16 +538,25 @@ class FurnitureStyleMixin:
     def _fs_find(self, room, scene, poly, slot, ranked, traits, anchors, reserved, ask):
         """비슷한 순으로 모양·크기·자리를 보고 처음 맞는 것. 의자는 식탁 둘레 여러 개. 없으면 None."""
         cat, t = slot["cat"], slot.get("target")
-        for r in ranked[:TRIES]:
-            for size in self._fs_size_order(traits, r["variant"], t):
+        for r in ranked[:None if ask.get("alternative") else TRIES]:
+            sizes = self._fs_size_order(traits, r["variant"], t)
+            if ask.get("alternative"):
+                sizes.sort(key=lambda s: s["size_m"][0] * s["size_m"][2])
+            for size in sizes:
+                if slot.get("product_id") and size["sku"] != slot["product_id"]:
+                    continue
                 if cat == "chair":
                     seats = self._fs_chairs(room, scene, poly, size, anchors.get("dining_table"), reserved)
+                    if ask.get("scoped") and seats:
+                        return [(r, size, *seats[0])]
                     if len(seats) >= 2:
                         return [(r, size, c, yaw, res) for c, yaw, res in seats]
+                    if "failures" in ask:
+                        ask["failures"]["seat_space"] += 1
                     continue
                 maybe = None  # 스캔 여유가 빠듯한(conditional) 자리는 맞는(fit) 자리가 없을 때만
                 for c, yaw in self._fs_poses(room, scene, poly, cat, t, size, anchors, ask):
-                    res = self._fs_fits(room, scene, poly, cat, size, c, yaw, reserved)
+                    res = self._fs_fits(room, scene, poly, cat, size, c, yaw, reserved, ask.get("failures"))
                     if res is not None and res.verdict.value == "fit":
                         return [(r, size, c, yaw, res)]
                     if res is not None and maybe is None:
@@ -718,15 +742,22 @@ class FurnitureStyleMixin:
             out.append(foot(x))
         return out
 
-    def _fs_fits(self, room, scene, poly, cat, size, c, yaw, reserved):
+    def _fs_fits(self, room, scene, poly, cat, size, c, yaw, reserved, failures=None):
         """① 영역 안 ② 남이 쓰는 공간을 막지 않고 내 쓰는 공간이 비어 있음 ③ 벽·겹침·문 판정(_judge). 맞으면 판정 결과."""
         w, h, d = size["size_m"]
         x = {"center_xz": [c[0], c[1]], "size_m": [w, h, d], "yaw_rad": yaw}
         body = foot(x)
         if not polygon_inside(body, poly, tol=.02, interior_tol=.02):
+            if failures is not None:
+                failures["area_boundary"] += 1
+            return None
+        if failures is not None and any(overlaps(body, lane) for lane in scene["scene_state"].get("walkway_polygons_m") or ()):
+            failures["walkway"] += 1
             return None
         for strip, owner in reserved:
             if cat not in PARTNERS.get(owner, ()) and overlaps(body, strip):
+                if failures is not None:
+                    failures["use_space"] += 1
                 return None
         strips = self._fs_strips(cat, size, c, yaw)
         if strips:
@@ -734,10 +765,16 @@ class FurnitureStyleMixin:
             blocks = self._fs_obstacles(room, scene, PARTNERS.get(cat, ()))
             for s in strips:
                 if outlines and not any(polygon_inside(s, o, tol=.02) for o in outlines):
+                    if failures is not None:
+                        failures["use_space"] += 1
                     return None
                 if any(overlaps(s, b) for b in blocks):
+                    if failures is not None:
+                        failures["use_space"] += 1
                     return None
         res = self._judge(room, scene, decor_product(size["sku"], size["size_m"]), Pose((c[0], c[1]), yaw))
+        if failures is not None:
+            failures.update((r["code"], r["label"]) for r in res.reasons if r["verdict"] == "no_fit")
         return res if res.verdict.value in ("fit", "conditional") else None
 
     @staticmethod
@@ -792,32 +829,53 @@ class FurnitureStyleMixin:
                 return {**op, "label": asset["name"], "thumb": asset["thumb"], "glb": asset["glb"]}
         return None
 
-    def _fs_light_at(self, room, scene, poly, op, reserved, light_id="fs-preview-light"):
+    def _fs_light_at(self, room, scene, poly, op, reserved, light_id="fs-preview-light", *, verified=False, failures=None):
         model = self._light_model(op["model"])
         c, yaw = tuple(op["center_xz"]), op.get("yaw_rad") or 0
         if not all(math.isfinite(x) for x in (*c, yaw)) or not in_poly(c, poly):
+            if failures is not None:
+                failures["area_boundary"] += 1
             return None
         ss = scene["scene_state"]
-        if any(in_poly(tuple(light["center_xz"]), poly) for light in ss.get("ceiling_lights") or []):
+        if not verified and any(in_poly(tuple(light["center_xz"]), poly) for light in ss.get("ceiling_lights") or []):
             return None
         light = {"light_id": light_id, "model": model["key"], "place": model["place"], "center_xz": list(c),
                  "row_rad": yaw, "on": True}
         if model["place"] == "pendant":
             table = next((x for x in ss["placements"] if self._fs_placement_cat(x) in ("dining_table", "island")
                           and math.dist(x["center_xz"], c) < .001), None)
-            if table is None:
+            if table is None and not verified:
                 return None
-            light.update(table_id=table["placement_id"], follow=True)
+            if table is not None:
+                light.update(table_id=table["placement_id"], follow=True)
         else:
             w, _, d = (v / 1000 for v in model["bbox_glb_mm"]["size"])
             footprint = rect(c, yaw, w, d)
             walkways = ss.get("walkway_polygons_m") or ()
-            if (not polygon_inside(footprint, poly) or any(overlaps(footprint, border) for border, _ in reserved)
+            if not polygon_inside(footprint, poly):
+                if failures is not None:
+                    failures["area_boundary"] += 1
+                return None
+            if (any(overlaps(footprint, border) for border, _ in reserved)
                     or any(overlaps(footprint, border) for border in walkways)):
+                if failures is not None:
+                    failures["walkway"] += 1
                 return None
         result = self._solve_light(scene, room, light)
         if not result["can_place"]:
+            if failures is not None:
+                failures.update((i["code"], i["label"]) for i in result["issues"] if i["level"] == "no")
             return None
+        if verified and model["place"] == "pendant":
+            for lamp in result["lamps"]:
+                anchor = tuple(lamp["anchor_xz"])
+                shapes = [light_shape(model, anchor, yaw)]
+                shapes.extend(_circle(point, model["canopy_d_mm"] / 2000)
+                              for point in canopy_points(model, anchor, yaw))
+                if any(not polygon_inside(shape, poly, tol=.002) for shape in shapes):
+                    if failures is not None:
+                        failures["area_boundary"] += 1
+                    return None
         self._apply_light(light, result)
         return light
 
@@ -850,27 +908,51 @@ class FurnitureStyleMixin:
             raise Conflict("그 사이 빈 공간 조건이 바뀌었어요. 다시 요청해 주세요")
         return zone
 
-    def furniture_style_preview(self, pid: str, zone_id: str, ops: list[dict]) -> dict:
+    def furniture_style_preview(self, pid: str, zone_id: str, ops: list[dict], *, verified=False,
+                                expected_version=None) -> dict:
         room, p = self.get_room(pid), self.get_project(pid)
+        if verified and expected_version is not None and p["version"] != expected_version:
+            raise Conflict("그 사이 집이 바뀌었어요. 제안을 다시 만들어 주세요")
         zone = self._fs_build_zone(pid, zone_id, room, p)
-        scene = self._fs_build(room, p, zone, ops, final=False)
-        return {"ok": True, "zone_id": zone_id, "scene_state": scene["scene_state"]}
+        scene = self._fs_build(room, p, zone, ops, final=False, verified=verified)
+        out = {"ok": True, "zone_id": zone_id, "scene_state": scene["scene_state"]}
+        if verified:
+            from .hauni_scoped_furniture import unknowns_for
+            out["unknowns"] = unknowns_for(self, room, p, scene, ops)
+        return out
 
-    def furniture_style_apply(self, pid: str, zone_id: str, ops: list[dict]) -> dict:
+    def furniture_style_apply(self, pid: str, zone_id: str, ops: list[dict], *, verified=False,
+                              expected_version=None) -> dict:
         room, p = self.get_room(pid), self.get_project(pid)
+        if verified and expected_version is not None and p["version"] != expected_version:
+            raise Conflict("그 사이 집이 바뀌었어요. 제안을 다시 만들어 주세요")
         zone = self._fs_build_zone(pid, zone_id, room, p)
         before = copy.deepcopy(p)
-        scene = self._fs_build(room, p, zone, ops, final=True)
-        self._asm_remember(before, scene)
-        self._save_project(scene)
+        scene = self._fs_build(room, p, zone, ops, final=True, verified=verified)
+        if verified:
+            self._asm_remember(before, scene, finishes=any(op["op"] == "finish" for op in ops),
+                               replace_lights=any(op["op"] == "light" and op.get("light_id") for op in ops))
+        else:
+            self._asm_remember(before, scene)
+        if verified and self.get_zone(pid, zone_id) != zone:
+            raise Conflict("그 사이 영역이 바뀌었어요. 제안을 다시 만들어 주세요")
+        saved = self._save_project(scene, expected_version=expected_version) if verified else self._save_project(scene)
         out = self._rebuild(pid)
         # 새로 고친 화면도 되돌리기 한 번을 내주게: 저장 번호를 적어 둔다. 그 뒤 무엇이든 저장하면 번호가 달라져 내주지 않는다
         p = self.db.get("project", pid)
-        p["scene_state"]["asm_undo_at"] = int(p.get("version", 0)) + 1
-        p = self._save_project(p)
+        if not verified or p["version"] == saved["version"] + 1:
+            version = p["version"]
+            p["scene_state"]["asm_undo_at"] = version + 1
+            try:
+                p = self._save_project(p, expected_version=version) if verified else self._save_project(p)
+            except Conflict:
+                p = self.get_project(pid)  # 다른 작업이 저장됐으므로 예전 제안에 되돌리기 표시를 붙이지 않는다
+        if verified:
+            from .hauni_scoped_furniture import unknowns_for
+            out["unknowns"] = unknowns_for(self, room, before, saved, ops)
         return {**out, "scene_state": p["scene_state"], "version": p["version"]}
 
-    def _fs_build(self, room, p: dict, zone: dict, ops: list[dict], final: bool) -> dict:
+    def _fs_build(self, room, p: dict, zone: dict, ops: list[dict], final: bool, *, verified=False) -> dict:
         """ops를 최신 장면에 다시 맞춰 본다. 바꿀 가구가 그 사이 움직였거나 새 자리가 막혔으면 거절 (저장하지 않음)."""
         from .service import Invalid
         traits, poly = fs.load(), zone["polygon_m"]
@@ -880,14 +962,15 @@ class FurnitureStyleMixin:
         ss = scene["scene_state"]
         ss.setdefault("hidden_objects", [])
         movable = self._fs_movable(room, p, poly)
+        extra = {"finish", "move", "appliance"} if verified else set()
         # 제안이 바꿀 수 있었던 가구만 (바꿀 상세 모델이 있는 종류, 주방 장·설비와 고정한 가구는 빼고)
         open_ = {t["id"] for t in self._fs_targets(room, p, poly, zone.get("purpose"))[0] if t["category"] and not t["no_model"]}
         done, taken = set(), Counter()
         for op in ops:
             kind = op.get("op")
-            if kind not in ("hide", "remove", "add", "light"):
+            if kind not in {"hide", "remove", "add", "light"} | extra:
                 raise Invalid("알 수 없는 바꾸기")
-            if kind in ("add", "light"):
+            if kind in {"add", "light"} | extra:
                 continue
             i = op.get("object_id") if kind == "hide" else op.get("placement_id")
             if i in done:
@@ -921,6 +1004,17 @@ class FurnitureStyleMixin:
                 ko = CATEGORY_KO[cat]
                 raise Conflict(f"기존 {ko}를 그대로 두고 새 {ko}를 더할 수 없어요. 제안을 다시 만들어 주세요")
         reserved: list[tuple[list, str]] = []
+        if verified:
+            moves = [op for op in ops if op["op"] == "move"]
+            if done.intersection(op["object_id"] for op in moves):
+                raise Invalid("같은 가구를 두 번 바꿀 수 없어요")
+            if moves:
+                room, problem = apply_review(self, room, scene, {"area": [poly], "furniture_moves": moves})
+                if problem:
+                    raise Conflict(problem)
+            for op in ops:
+                if op["op"] == "finish":
+                    self._area_design_finishes(scene, zone, op["finishes"], room)
         n = 0
         for op in ops:
             if op["op"] != "add":
@@ -936,14 +1030,20 @@ class FurnitureStyleMixin:
                 raise Invalid("자리 값이 올바르지 않아요") from None
             if not all(math.isfinite(v) for v in (*c, yaw)):
                 raise Invalid("자리 값이 올바르지 않아요")
-            res = self._fs_fits(room, scene, poly, cat, size, c, yaw, reserved)
+            res = self._fs_fits(room, scene, poly, cat, size, c, yaw, reserved, Counter() if verified else None)
             if res is None:
                 raise Conflict(f"{size.get('sku', '').removeprefix(PREFIX)} 자리에 그 사이 다른 물건이 생겼거나 영역을 벗어나요. 제안을 다시 만들어 주세요")
             n += 1
             ss["placements"].append(self._fs_new(self.db.next_id("pl") if final else f"fs-preview-{n}", size, c, yaw, res))
             reserved += [(s, cat) for s in self._fs_strips(cat, size, c, yaw)]
         lights = [op for op in ops if op["op"] == "light"]
-        if lights:
+        if verified:
+            from .hauni_scoped_furniture import apply_appliance, apply_light, validate_survivors
+            for i, op in enumerate(o for o in ops if o["op"] == "appliance"):
+                apply_appliance(self, room, scene, zone, op, self.db.next_id("pl") if final else f"fs-app-preview-{i}")
+            for i, op in enumerate(lights):
+                apply_light(self, room, scene, zone, op, reserved, self.db.next_id("lt") if final else f"fs-light-preview-{i}")
+        elif lights:
             if len(lights) != 1 or lights[0].get("model") not in {"floor1", "dome1", *DINING_PENDANTS.values()}:
                 raise Invalid("가구 배치에 사용할 조명 한 개를 골라 주세요")
             if not self._fs_empty(room, p, poly) or len(ss.get("ceiling_lights") or []) >= 40:
@@ -956,4 +1056,6 @@ class FurnitureStyleMixin:
                 raise Conflict("조명이 가구 또는 통로와 겹치거나 영역 밖이에요. 다시 요청해 주세요")
             ss.setdefault("ceiling_lights", []).append(light)
         self._rejudge_all(room, scene)
+        if verified:
+            validate_survivors(p, scene, ops)
         return scene
