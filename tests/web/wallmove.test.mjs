@@ -152,6 +152,18 @@ test("새 창·문 자리: 시선이 벽과 만나는 곳을 가운데로, 벽 �
   assert.equal(newOpeningAt(box6[0], ...look(3), 6.5, box6, ops), null);    // 벽보다 넓으면 없음
 });
 
+// 지예 12-22: 지운 창 자리에 다른 창이 안 놓였다. 지운 창(hidden_openings)은 벽으로 메운 자리라 빈 칸으로 본다
+test("지운 창·문 자리는 비어 있다: 새 창이 그 자리 그대로 들어가고 옆 창도 그리로 옮겨진다", async () => {
+  const { newOpeningAt, slideOpening, shownOpenings } = await import("../../apps/web/js/wallmove.js");
+  const all = [O("win1", 0.3, 4), O("win2", 4.5, 1.2)], ops = shownOpenings(all, ["win1"]);
+  assert.deepEqual(ops.map((o) => o.opening_id), ["win2"]);
+  assert.deepEqual(shownOpenings(all, undefined), all);
+  const look = (x) => [[x, 1.2, 2], [0, 0, -1]];
+  assert.equal(newOpeningAt(box6[0], ...look(2), 1.2, box6, all), null); // 지운 창을 그대로 두면 들어갈 칸이 없다 (버그)
+  assert.equal(newOpeningAt(box6[0], ...look(2), 1.2, box6, ops), 1.4);
+  assert.equal(slideOpening(all[1], 1, box6, ops), 1);
+});
+
 // 지예: 발코니 안쪽 벽을 바깥으로 끌면 사라졌다. 양 끝이 같은 줄의 벽에 이어진 벽은 따라 늘 옆 벽이 없어
 // 범위가 6 m였고, 새시를 지나 집 밖으로 나가 보이지 않았다. 나란히 겹친 벽(새시)의 줄까지만 옮긴다.
 const jog = [W("w1", [0, 0], [6, 0]), W("w2", [6, 0], [6, 3]), W("w3a", [6, 3], [4, 3]), W("w3b", [4, 3], [2, 3]), W("w3c", [2, 3], [0, 3]),
