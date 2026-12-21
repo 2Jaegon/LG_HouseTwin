@@ -141,9 +141,11 @@ class Catalog:
             self.products += [Product.model_validate(x) for x in items]
         # 내놓는 모델 목록이 있으면 거기 적힌 것만 목록·추천에 나온다. 나머지는 전에 놓아 둔 집을 열 수 있게 남겨만 둔다
         if lineup and lineup.exists():
-            models = json.loads(lineup.read_text(encoding="utf-8"))["models"]
+            data = json.loads(lineup.read_text(encoding="utf-8"))
+            models, withdrawn = data["models"], data.get("withdrawn", {})
             for p in self.products:
                 m = models.get(p.sku)
+                p.withdrawn = p.sku in withdrawn
                 p.listed = p.demo_only or m is not None
                 if m:
                     p.lineup_family, p.lineup_note = m.get("family_id"), m.get("note")

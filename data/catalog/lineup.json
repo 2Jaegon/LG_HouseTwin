@@ -1,5 +1,5 @@
 {
- "_note": "화면에 내놓는 모델. 전달받은 묶음(LG-WEB-DEVELOPER-01)에 3D 모델이 있고 LGE.COM에서 지금 파는 것만 적는다. 여기 없는 카탈로그 제품은 목록·추천에 나오지 않는다 (.env CATALOG_LINEUP). family_id는 묶음의 제품군(group_id) 2026-12-03: 냉장고 27개는 LG-fridges-all-handoff-20261202, 인덕션 17개는 HouseTwin-LG-Induction-v01 전달본으로 바꿈 (그날 LGE.COM에서 판매 중 확인) 식기세척기 21개는 LG-dishwashers-21-web-20261203 전달본으로 바꿈 김치냉장고 20개는 LG-fridges-and-kimchi-47-handoff-20261203 전달본으로 바꿈 (목록에 없던 6개는 그날 LGE.COM에서 판매 중 확인) 광파오븐 14개는 LG-ovens-20-web-20261203-r2 전달본으로 바꿈 (MLJ32PWSO는 그날 LGE.COM에서 판매 중 확인 후 추가) 세탁기·건조기 4개는 HouseTwin-LG-laundry-web-20261203 전달본으로 바꿈 (FG24EN 새로 올림)",
+ "_note": "화면에 내놓는 모델. 전달받은 묶음(LG-WEB-DEVELOPER-01)에 3D 모델이 있고 LGE.COM에서 지금 파는 것만 적는다. 여기 없는 카탈로그 제품은 목록·추천에 나오지 않는다 (.env CATALOG_LINEUP). family_id는 묶음의 제품군(group_id) 2026-12-03: 냉장고 27개는 LG-fridges-all-handoff-20261202, 인덕션 17개는 HouseTwin-LG-Induction-v01 전달본으로 바꿈 (그날 LGE.COM에서 판매 중 확인) 식기세척기 21개는 LG-dishwashers-21-web-20261203 전달본으로 바꿈 김치냉장고 20개는 LG-fridges-and-kimchi-47-handoff-20261203 전달본으로 바꿈 (목록에 없던 6개는 그날 LGE.COM에서 판매 중 확인) 광파오븐 14개는 LG-ovens-20-web-20261203-r2 전달본으로 바꿈 (MLJ32PWSO는 그날 LGE.COM에서 판매 중 확인 후 추가) 세탁기·건조기 4개는 HouseTwin-LG-laundry-web-20261203 전달본으로 바꿈 (FG24EN 새로 올림) 2026-12-20 가전 감사에서 결함이 나온 29개는 withdrawn으로 옮겨 새로 고르는 목록에서 뺐다. 저장된 집에서는 그대로 열리고, 결함을 고치면 models로 되돌린다",
  "package_id": "LG-WEB-DEVELOPER-01-20261125-485SKU",
  "models": {
   "DUE6BGE": {
@@ -262,16 +262,6 @@
    "handoff_sku": "DUE4BGL1E.AKOR",
    "note": null
   },
-  "G646GBB031": {
-   "family_id": "LG-fridges-all-handoff-20261202:G646GBB031-interactive",
-   "handoff_sku": "G646GBB031.AKOR",
-   "note": null
-  },
-  "G646MEE021": {
-   "family_id": "LG-fridges-all-handoff-20261202:G646MEE021-interactive",
-   "handoff_sku": "G646MEE021.AKOR",
-   "note": null
-  },
   "G646SVV031": {
    "family_id": "handoffs/LG-CONTINUATION-20261124-b22:G646-team-r1",
    "handoff_sku": "G646SVV031.AKOR",
@@ -290,21 +280,6 @@
   "Z386SLL281": {
    "family_id": "LG-fridges-and-kimchi-47-handoff-20261203:Z386SLL281-interactive",
    "handoff_sku": "Z386SLL281.AKOR",
-   "note": null
-  },
-  "M616GBB0M1": {
-   "family_id": "LG-fridges-all-handoff-20261202:M616GBB0M1-interactive",
-   "handoff_sku": "M616GBB0M1.AKOR",
-   "note": null
-  },
-  "D646GBB041": {
-   "family_id": "LG-fridges-all-handoff-20261202:D646GBB041-interactive",
-   "handoff_sku": "D646GBB041.CKOR",
-   "note": null
-  },
-  "Z484GBB172": {
-   "family_id": "LG-fridges-and-kimchi-47-handoff-20261203:Z484GBB172-interactive",
-   "handoff_sku": "Z484GBB172.AKOR",
    "note": null
   },
   "BEI3QKBLOE": {
@@ -517,11 +492,6 @@
    "handoff_sku": "MLJ39KR.CKOR",
    "note": null
   },
-  "AS356NGMA": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b20:AS356NSMA-reuse-r1",
-   "handoff_sku": "AS356NGMA.AKOR",
-   "note": null
-  },
   "DQ235MEGA": {
    "family_id": "handoffs/LG-CONTINUATION-20261124-b20:DQ235MWGA-reuse-r1",
    "handoff_sku": "DQ235MEGA.AKOR",
@@ -610,11 +580,6 @@
   "RD21GSGR": {
    "family_id": "LG-Laundry-R7-56-Web:LD-RD20-Steam-824-r6",
    "handoff_sku": "RD21GSGR.AKOR",
-   "note": null
-  },
-  "HY706RSUAB": {
-   "family_id": "handoffs/LG-CONTINUATION-20261124-b23:HY706RWUAB-reuse-r1",
-   "handoff_sku": "HY706RSUAB.AKOR",
    "note": null
   },
   "BEF3ANHLE": {
@@ -717,16 +682,6 @@
    "handoff_sku": "BEI3QMBLOE.AKOR",
    "note": null
   },
-  "FX23GNGR": {
-   "family_id": "LG-Laundry-R7-56-Web:LW-FX25",
-   "handoff_sku": "FX23GNGR.AKOR2",
-   "note": null
-  },
-  "FX23WNAR": {
-   "family_id": "LG-Laundry-R7-56-Web:LW-FX25",
-   "handoff_sku": "FX23WNAR.AKOR2",
-   "note": null
-  },
   "RD20ENER": {
    "family_id": "LG-Laundry-R7-56-Web:LD-RD20ENER-824",
    "handoff_sku": "RD20ENER.AKOR",
@@ -760,16 +715,6 @@
   "BEI3QRBLE": {
    "family_id": "handoffs/LG-CONTINUATION-20261124-b26-r1:BEI3QRBLE-b26",
    "handoff_sku": "BEI3QRBLE.AKOR",
-   "note": null
-  },
-  "FX25EAR": {
-   "family_id": "LG-Laundry-R7-56-Web:LW-FX25",
-   "handoff_sku": "FX25EAR.AKOR2",
-   "note": null
-  },
-  "FX25GAR": {
-   "family_id": "LG-Laundry-R7-56-Web:LW-FX25",
-   "handoff_sku": "FX25GAR.AKOR2",
    "note": null
   },
   "SC5GMR4ES": {
@@ -1077,16 +1022,6 @@
    "handoff_sku": "D646GBB091.CKOR",
    "note": null
   },
-  "D646MEE021": {
-   "family_id": "LG-fridges-all-handoff-20261202:D646MEE021-interactive",
-   "handoff_sku": "D646MEE021.CKOR",
-   "note": null
-  },
-  "D646SLL041": {
-   "family_id": "LG-fridges-all-handoff-20261202:D646SLL041-interactive",
-   "handoff_sku": "D646SLL041.CKOR",
-   "note": null
-  },
   "D646SLL091": {
    "family_id": "handoffs/LG-CONTINUATION-20261124-b35:D646-b35",
    "handoff_sku": "D646SLL091.CKOR",
@@ -1132,11 +1067,6 @@
    "handoff_sku": "Z484GBB152.AKOR",
    "note": null
   },
-  "Z484GBB173": {
-   "family_id": "LG-fridges-and-kimchi-47-handoff-20261203:Z484GBB173-interactive",
-   "handoff_sku": "Z484GBB173.AKOR",
-   "note": null
-  },
   "Z484GQQ123S": {
    "family_id": "handoffs/LG-CONTINUATION-20261124-b35:Z484-b35",
    "handoff_sku": "Z484GQQ123S.AKOR",
@@ -1145,11 +1075,6 @@
   "Z484SVV123S": {
    "family_id": "handoffs/LG-CONTINUATION-20261124-b35:Z484-b35",
    "handoff_sku": "Z484SVV123S.AKOR",
-   "note": null
-  },
-  "G646GBB021": {
-   "family_id": "LG-fridges-all-handoff-20261202:G646GBB021-interactive",
-   "handoff_sku": "G646GBB021.AKOR",
    "note": null
   },
   "G646GBB032": {
@@ -1190,11 +1115,6 @@
   "G646SVV091": {
    "family_id": "handoffs/LG-CONTINUATION-20261124-b36:G646-b36",
    "handoff_sku": "G646SVV091.AKOR",
-   "note": null
-  },
-  "G646GBB341": {
-   "family_id": "LG-fridges-all-handoff-20261202:G646GBB341-interactive",
-   "handoff_sku": "G646GBB341.AKOR",
    "note": null
   },
   "M516GBB012S": {
@@ -1582,11 +1502,6 @@
    "handoff_sku": "MW23BP.CKOR",
    "note": null
   },
-  "MW23WD": {
-   "family_id": "handoffs/LG-CONTINUATION-20261125-b48:MW23",
-   "handoff_sku": "MW23WD.CKOR",
-   "note": null
-  },
   "MW23FD": {
    "family_id": "handoffs/LG-CONTINUATION-20261125-b48:MW23",
    "handoff_sku": "MW23FD.CKOR",
@@ -1722,11 +1637,6 @@
    "handoff_sku": "AS720WA.CKOR",
    "note": null
   },
-  "F17NTPR": {
-   "family_id": "LG-Laundry-R7-56-Web:LW-F17-650-780-r6",
-   "handoff_sku": "F17NTPR.AKOR1",
-   "note": null
-  },
   "F21VDSKR": {
    "family_id": "LG-Laundry-R7-56-Web:LW-F21-Traditional-770-r6",
    "handoff_sku": "F21VDSKR.AKOR2",
@@ -1735,21 +1645,6 @@
   "F19WDWPR": {
    "family_id": "LG-Laundry-R7-56-Web:LW-F19-WhiteDoor-770-r6",
    "handoff_sku": "F19WDWPR.AKOR2",
-   "note": null
-  },
-  "F24VDSPR": {
-   "family_id": "LG-Laundry-R7-56-Web:LW-F24-Traditional-830-r6",
-   "handoff_sku": "F24VDSPR.AKOR2",
-   "note": null
-  },
-  "F24WDLPR": {
-   "family_id": "LG-Laundry-R7-56-Web:LW-F24-Traditional-830-r6",
-   "handoff_sku": "F24WDLPR.AKOR2",
-   "note": null
-  },
-  "F24WDWPR": {
-   "family_id": "LG-Laundry-R7-56-Web:LW-F24-Traditional-830-r6",
-   "handoff_sku": "F24WDWPR.AKOR2",
    "note": null
   },
   "WU823AS": {
@@ -1957,11 +1852,6 @@
    "handoff_sku": "MLJ32PWSO.CKOR",
    "note": null
   },
-  "FG24EN": {
-   "note": null,
-   "family_id": "LG-Laundry-R7-56-Web:LW-FG24EN",
-   "handoff_sku": "FG24EN.AKOR2"
-  },
   "115QNED90BS": {
    "family_id": "uploaded-20261207:tv:115QNED90-stand:mini LED",
    "handoff_sku": "115QNED90BS.AKRQ",
@@ -2168,14 +2058,6 @@
    "family_id": "LG-Laundry-R7-56-Web:LT-WL-LCD-Recessed-830-r6",
    "handoff_sku": "WL2522EGZUR.AKOR"
   },
-  "W2520WZNM": {
-   "family_id": "LG-Laundry-R7-56-Web:LT-W-Classic-D20-830-r6",
-   "handoff_sku": "W2520WZNM.AKOR3"
-  },
-  "W2321EEAM": {
-   "family_id": "LG-Laundry-R7-56-Web:LT-W-Classic-830-r6",
-   "handoff_sku": "W2321EEAM.AKOR1"
-  },
   "W2420WDR": {
    "family_id": "LG-Laundry-R7-56-Web:LT-W-Classic-D20-830-r6",
    "handoff_sku": "W2420WDR.AKOR1"
@@ -2212,10 +2094,6 @@
    "family_id": "LG-Laundry-R7-56-Web:LD-RD20-Steam-824-r6",
    "handoff_sku": "RD20WSQR.AKOR"
   },
-  "WA2525YMP6R": {
-   "family_id": "LG-Laundry-R7-56-Web:LT-WA-LCD-Flush-830-r6",
-   "handoff_sku": "WA2525YMP6R.AKOR"
-  },
   "RD20VNR": {
    "family_id": "LG-Laundry-R7-56-Web:LD-RD20ENER-824",
    "handoff_sku": "RD20VNR.AKOR"
@@ -2223,10 +2101,6 @@
   "RD25VSR": {
    "family_id": "LG-Laundry-R7-56-Web:LD-RD25-Steam-824-r6",
    "handoff_sku": "RD25VSR.AKOR"
-  },
-  "WA2525TTP6R": {
-   "family_id": "LG-Laundry-R7-56-Web:LT-WA-LCD-Flush-830-r6",
-   "handoff_sku": "WA2525TTP6R.AKOR"
   },
   "RD25ESER": {
    "family_id": "LG-Laundry-R7-56-Web:LD-RD25-Steam-824-r6",
@@ -2236,21 +2110,9 @@
    "family_id": "LG-Laundry-R7-56-Web:LD-RD25-Steam-824-r6",
    "handoff_sku": "RD25TSR.AKOR"
   },
-  "WA2525UUP6R": {
-   "family_id": "LG-Laundry-R7-56-Web:LT-WA-LCD-Flush-830-r6",
-   "handoff_sku": "WA2525UUP6R.AKOR"
-  },
   "W2420EGZR": {
    "family_id": "LG-Laundry-R7-56-Web:LT-W-Classic-D20-830-r6",
    "handoff_sku": "W2420EGZR.AKOR1"
-  },
-  "WA2525TAP6R": {
-   "family_id": "LG-Laundry-R7-56-Web:LT-WA-LCD-Flush-830-r6",
-   "handoff_sku": "WA2525TAP6R.AKOR"
-  },
-  "WA2525EGP6R": {
-   "family_id": "LG-Laundry-R7-56-Web:LT-WA-LCD-Flush-830-r6",
-   "handoff_sku": "WA2525EGP6R.AKOR"
   },
   "RD25GSGR": {
    "family_id": "LG-Laundry-R7-56-Web:LD-RD25-Steam-824-r6",
@@ -2303,6 +2165,146 @@
   "RD25IS": {
    "family_id": "LG-Laundry-R7-56-Web:LD-RD25-Steam-824-r6",
    "handoff_sku": "RD25IS.AKOR"
+  }
+ },
+ "withdrawn": {
+  "G646GBB031": {
+   "family_id": "LG-fridges-all-handoff-20261202:G646GBB031-interactive",
+   "handoff_sku": "G646GBB031.AKOR",
+   "note": null
+  },
+  "G646MEE021": {
+   "family_id": "LG-fridges-all-handoff-20261202:G646MEE021-interactive",
+   "handoff_sku": "G646MEE021.AKOR",
+   "note": null
+  },
+  "M616GBB0M1": {
+   "family_id": "LG-fridges-all-handoff-20261202:M616GBB0M1-interactive",
+   "handoff_sku": "M616GBB0M1.AKOR",
+   "note": null
+  },
+  "D646GBB041": {
+   "family_id": "LG-fridges-all-handoff-20261202:D646GBB041-interactive",
+   "handoff_sku": "D646GBB041.CKOR",
+   "note": null
+  },
+  "Z484GBB172": {
+   "family_id": "LG-fridges-and-kimchi-47-handoff-20261203:Z484GBB172-interactive",
+   "handoff_sku": "Z484GBB172.AKOR",
+   "note": null
+  },
+  "AS356NGMA": {
+   "family_id": "handoffs/LG-CONTINUATION-20261124-b20:AS356NSMA-reuse-r1",
+   "handoff_sku": "AS356NGMA.AKOR",
+   "note": null
+  },
+  "HY706RSUAB": {
+   "family_id": "handoffs/LG-CONTINUATION-20261124-b23:HY706RWUAB-reuse-r1",
+   "handoff_sku": "HY706RSUAB.AKOR",
+   "note": null
+  },
+  "FX23GNGR": {
+   "family_id": "LG-Laundry-R7-56-Web:LW-FX25",
+   "handoff_sku": "FX23GNGR.AKOR2",
+   "note": null
+  },
+  "FX23WNAR": {
+   "family_id": "LG-Laundry-R7-56-Web:LW-FX25",
+   "handoff_sku": "FX23WNAR.AKOR2",
+   "note": null
+  },
+  "FX25EAR": {
+   "family_id": "LG-Laundry-R7-56-Web:LW-FX25",
+   "handoff_sku": "FX25EAR.AKOR2",
+   "note": null
+  },
+  "FX25GAR": {
+   "family_id": "LG-Laundry-R7-56-Web:LW-FX25",
+   "handoff_sku": "FX25GAR.AKOR2",
+   "note": null
+  },
+  "D646MEE021": {
+   "family_id": "LG-fridges-all-handoff-20261202:D646MEE021-interactive",
+   "handoff_sku": "D646MEE021.CKOR",
+   "note": null
+  },
+  "D646SLL041": {
+   "family_id": "LG-fridges-all-handoff-20261202:D646SLL041-interactive",
+   "handoff_sku": "D646SLL041.CKOR",
+   "note": null
+  },
+  "Z484GBB173": {
+   "family_id": "LG-fridges-and-kimchi-47-handoff-20261203:Z484GBB173-interactive",
+   "handoff_sku": "Z484GBB173.AKOR",
+   "note": null
+  },
+  "G646GBB021": {
+   "family_id": "LG-fridges-all-handoff-20261202:G646GBB021-interactive",
+   "handoff_sku": "G646GBB021.AKOR",
+   "note": null
+  },
+  "G646GBB341": {
+   "family_id": "LG-fridges-all-handoff-20261202:G646GBB341-interactive",
+   "handoff_sku": "G646GBB341.AKOR",
+   "note": null
+  },
+  "MW23WD": {
+   "family_id": "handoffs/LG-CONTINUATION-20261125-b48:MW23",
+   "handoff_sku": "MW23WD.CKOR",
+   "note": null
+  },
+  "F17NTPR": {
+   "family_id": "LG-Laundry-R7-56-Web:LW-F17-650-780-r6",
+   "handoff_sku": "F17NTPR.AKOR1",
+   "note": null
+  },
+  "F24VDSPR": {
+   "family_id": "LG-Laundry-R7-56-Web:LW-F24-Traditional-830-r6",
+   "handoff_sku": "F24VDSPR.AKOR2",
+   "note": null
+  },
+  "F24WDLPR": {
+   "family_id": "LG-Laundry-R7-56-Web:LW-F24-Traditional-830-r6",
+   "handoff_sku": "F24WDLPR.AKOR2",
+   "note": null
+  },
+  "F24WDWPR": {
+   "family_id": "LG-Laundry-R7-56-Web:LW-F24-Traditional-830-r6",
+   "handoff_sku": "F24WDWPR.AKOR2",
+   "note": null
+  },
+  "FG24EN": {
+   "note": null,
+   "family_id": "LG-Laundry-R7-56-Web:LW-FG24EN",
+   "handoff_sku": "FG24EN.AKOR2"
+  },
+  "W2520WZNM": {
+   "family_id": "LG-Laundry-R7-56-Web:LT-W-Classic-D20-830-r6",
+   "handoff_sku": "W2520WZNM.AKOR3"
+  },
+  "W2321EEAM": {
+   "family_id": "LG-Laundry-R7-56-Web:LT-W-Classic-830-r6",
+   "handoff_sku": "W2321EEAM.AKOR1"
+  },
+  "WA2525YMP6R": {
+   "family_id": "LG-Laundry-R7-56-Web:LT-WA-LCD-Flush-830-r6",
+   "handoff_sku": "WA2525YMP6R.AKOR"
+  },
+  "WA2525TTP6R": {
+   "family_id": "LG-Laundry-R7-56-Web:LT-WA-LCD-Flush-830-r6",
+   "handoff_sku": "WA2525TTP6R.AKOR"
+  },
+  "WA2525UUP6R": {
+   "family_id": "LG-Laundry-R7-56-Web:LT-WA-LCD-Flush-830-r6",
+   "handoff_sku": "WA2525UUP6R.AKOR"
+  },
+  "WA2525TAP6R": {
+   "family_id": "LG-Laundry-R7-56-Web:LT-WA-LCD-Flush-830-r6",
+   "handoff_sku": "WA2525TAP6R.AKOR"
+  },
+  "WA2525EGP6R": {
+   "family_id": "LG-Laundry-R7-56-Web:LT-WA-LCD-Flush-830-r6",
+   "handoff_sku": "WA2525EGP6R.AKOR"
   }
  }
 }
