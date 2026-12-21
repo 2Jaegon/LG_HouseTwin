@@ -36,6 +36,26 @@ def test_preview_grows_a_new_cabinet_when_the_oven_side_clearance_is_short(home)
     assert svc.get_project(pid)["scene_state"]["placements"][1]["cab"]["outer_mm"]["w"] == 600
 
 
+@pytest.mark.parametrize("side", [1, -1])
+def test_attaching_an_oven_cabinet_grown_to_the_product_keeps_clear_of_the_host(home, side):
+    """붙이기(정면도): 화면이 기본 폭 600 mm로 자리를 잡아 보내면 서버가 제품 규격대로 776 mm로 키운다.
+    키운 만큼 기준 장 반대쪽으로 늘어나야 기준 장과 겹치지 않는다 (리허설: '다른 제품과 겹침', 옆 여유 0 mm)."""
+    import math
+    svc, pid, _ = home
+    host = svc.add_cabinet(pid, "fridge", center_xz=[4.5, 0.4], yaw_rad=0)["placement"]
+    ux, uz = math.cos(host["yaw_rad"] - math.pi / 2), math.sin(host["yaw_rad"] - math.pi / 2)
+    step = side * (host["size_m"][0] + 0.6) / 2
+    c = [host["center_xz"][0] + ux * step, host["center_xz"][1] + uz * step]
+    oven = svc.add_cabinet(pid, "oven_tall", sku=OVEN, center_xz=c, yaw_rad=host["yaw_rad"],
+                           outer_mm={"w": 600, "h": 2300, "d": host["cab"]["outer_mm"]["d"]}, join=host["placement_id"])["placement"]
+    assert oven["cab"]["outer_mm"]["w"] == 776
+    pls = {x["placement_id"]: x for x in svc.get_project(pid)["scene_state"]["placements"]}
+    for pl in (pls[host["placement_id"]], pls[oven["placement_id"]]):
+        assert not [r for r in pl.get("reasons") or [] if r["code"] == "overlaps_placement"], pl["reasons"]
+    app = next(x for x in pls.values() if x.get("in_cab") == oven["placement_id"])
+    assert app["verdict"] != "no_fit", app["reasons"]
+
+
 def test_putting_in_reports_the_appliance_no_fit_so_the_screen_can_grow_the_cabinet(home):
     """화면(putInCab)은 resize 없이 넣어 본 결과에서 장 판정 또는 가전 판정이 '안 들어가요'면 키워서 다시 넣는다."""
     svc, pid, oven = home
@@ -46,3 +66,6 @@ def test_putting_in_reports_the_appliance_no_fit_so_the_screen_can_grow_the_cabi
     app = next(x for x in r["scene_state"]["placements"] if x.get("in_cab") == oven["placement_id"])
     assert app["verdict"] != "no_fit", app["reasons"]
     assert r["placement"]["cab"]["outer_mm"]["w"] >= 540 + 2 * 100 + 36
+    # 붙여 둔 장이 커져도 기준 장(냉장고장)과 겹치지 않는다
+    for pl in r["scene_state"]["placements"]:
+        assert not [x for x in pl.get("reasons") or [] if x["code"] == "overlaps_placement"], (pl["placement_id"], pl["reasons"])

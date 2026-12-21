@@ -545,6 +545,12 @@ class CabinetMixin:
                 if kind in UPPER_BAYS:  # 받은 겉 높이와의 차이는 위 수납장이 가진다
                     parts_["upper_h"] = max(0, min(PART_RANGE["upper_h"][1], parts_["upper_h"] + cfg["outer_mm"]["h"] - fit["outer_mm"]["h"]))
                 fit = self._cab_cfg(self._cab_held({**fit, "outer_mm": {**fit["outer_mm"], **cfg["outer_mm"]}, "parts": parts_}, sku))
+                if join and center_xz is not None:  # 키운 만큼 기준 장 반대쪽·앞으로 (붙은 옆면·뒷면은 그대로. 리허설 12-21: 오븐장이 김치냉장고장과 겹침)
+                    host = self._find_placement(p0, join)
+                    u, f = _uf(yaw_rad)
+                    side = 1 if sum((center_xz[i] - host["center_xz"][i]) * u[i] for i in (0, 1)) >= 0 else -1
+                    dw, dd = ((fit["outer_mm"][a] - cfg["outer_mm"][a]) / 2000 for a in "wd")
+                    center_xz = [center_xz[i] + u[i] * side * dw + f[i] * dd for i in (0, 1)]
             cfg = fit
         size = [cfg["outer_mm"][a] / 1000 for a in "whd"]
         sku_cab = f"{PREFIX}cab_{kind}"
