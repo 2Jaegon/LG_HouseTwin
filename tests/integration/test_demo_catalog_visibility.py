@@ -5,6 +5,7 @@ from fastapi.testclient import TestClient
 
 from api import main
 from core import config
+from core.models import Room
 from core.service import Service
 
 
@@ -45,3 +46,32 @@ def test_demo_publication_filters_all_new_choices_and_keeps_existing_media(tmp_p
             res = client.post(f"/api/projects/{pid}/assembly/plans",
                               json={"scope": "wall", "wall_id": wall_id, "skus": [sku]})
             assert res.status_code == 422 and "새로 고를 수 없는 모델" in res.json()["detail"]
+
+
+def test_guided_three_person_recommendation_accepts_official_bay_rule(tmp_path, monkeypatch):
+    monkeypatch.setenv("CATALOG_VISIBILITY", "demo")
+    service = Service(storage=tmp_path / "app")
+    pid = "qa-3-person-recommendation"
+    corners = [[0, 0], [4.907, 0], [4.907, 5.981], [0, 5.981]]
+    walls = [{"wall_id": f"w{i}", "start": a, "end": corners[(i + 1) % 4], "thickness_m": .1,
+              "scanned": {"height_m": 2.65, "length_m": 4.907 if i % 2 == 0 else 5.981}}
+             for i, a in enumerate(corners)]
+    room = Room.model_validate({"walls": walls, "floor": corners})
+    (service.root / "room.json").write_text(room.model_dump_json(), encoding="utf-8")
+    project = service._new_project(pid, "3인 주방 추천 검수", {"room_json": "room.json"}, None)
+    project["scene_state"]["home"]["profile"]["people_count"] = 3
+    service.db.put("project", pid, project)
+    zone = service.create_zone(pid, "kitchen", corners)
+    monkeypatch.setitem(main.app.dependency_overrides, main.get_service, lambda: service)
+    with TestClient(main.app) as client:
+        result = client.post(f"/api/projects/{pid}/assembly/recommendations", json={
+            "scope": "kitchen", "zone_id": zone["zone_id"], "prefer_install_docs": True, "modeled_only": True,
+            "needs": {"wanted": ["refrigerator", "cooktop", "dishwasher"]},
+        })
+    result.raise_for_status()
+    rows = {row["category"]: row for row in result.json()["recommendations"] if row["rank"] == 1}
+    assert rows["refrigerator"]["sku"] == "G646GBB341"
+    assert rows["refrigerator"]["capacity_l"] == 650
+    assert rows["refrigerator"]["install"] == "check"
+    assert "장 도면" in " ".join(rows["refrigerator"]["reasons"])
+    assert all(rows[cat]["photo_url"].startswith("img/official-products/") for cat in ("refrigerator", "cooktop", "dishwasher"))

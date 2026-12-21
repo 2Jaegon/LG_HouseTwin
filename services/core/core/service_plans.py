@@ -177,6 +177,15 @@ class PlanMixin:
             return None
         if product.category == "dishwasher":
             return "3D 문 열림 · 공식 설치 치수 확인" if self._installation_doc(product) else None
+        if product.category == "refrigerator" and product.install_type == "built_in_look":
+            from recommender.bay import is_bay_rule
+
+            rule = self.cab_rules.get(product.sku)
+            if (is_bay_rule(rule) and rule.get("mode") == "solo"
+                    and rule.get("source_url", "").startswith("https://www.lge.co.kr/")
+                    and all((rule.get("inner", {}).get(axis) or {}).get("src") == "guide"
+                            and (rule["inner"][axis].get("propose") or 0) > 0 for axis in "whd")):
+                return "3D 문 열림 · LG 공식 단독 설치 장 도면 확인"
         gap, space, size = product.clearance_mm, product.required_space_mm, product.product_dims_mm
         envelope = lambda axis: getattr(space, axis) is not None and getattr(size, axis) is not None and getattr(space, axis) > getattr(size, axis)
         lateral = (gap.lateral("left") is not None and gap.lateral("right") is not None) or gap.side_total is not None
