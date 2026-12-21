@@ -191,6 +191,14 @@ def test_keep_word_wins_over_the_photo(living, seen):
     assert "말씀대로" in {k["id"]: k["reason"] for k in out["kept"]}["sofa1"]
 
 
+def test_appliance_next_to_furniture_goes_to_direct_placing(living):
+    """'소파 옆에 공기청정기 놓아 줘'는 가전을 놓는 말이다: 소파 교체 제안이 아니라 하우니 직접 놓기로 (service_agent)."""
+    _, svc, pid, _ = living
+    d = svc.assist(pid, "소파 옆에 공기청정기 놓아 줘")
+    assert (d["type"], d.get("category")) == ("agent", "air_purifier")
+    assert svc.assist(pid, "소파만 바꿔 줘")["type"] == "furniture_style"
+
+
 def test_needs_zone_before_building(living):
     c, svc, pid, zid = living
     r = c.post(f"/api/projects/{pid}/assist", json={"prompt": "소파만 바꿔줘", "design": {"area_first": True, "scope": "space"}})

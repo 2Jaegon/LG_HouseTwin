@@ -36,6 +36,8 @@ KEEP = re.compile(r"그대로|유지|두고|놔두|남겨|남기|빼고|말고|�
 DECORATE = re.compile(r"꾸며|꾸미|꾸민")
 FINISH = re.compile(r"(색|색상|컬러|마감|재질|톤|분위기)\S{0,2}만(?!들)")
 REARRANGE = re.compile(r"배치(도|까지|를|부터)|재배치|위치(도|까지)|자리(도|까지)|옮겨|전체|싹|통째|전부|모두|다시 배치")
+# 가구 말 바로 뒤의 자리 말 ('소파 옆에 공기청정기 놓아 줘'): 바꿀 가구가 아니라 놓을 곳이다. '위치'는 자리 말이 아니다
+PLACE = re.compile(r"\s*(바로\s*)?(옆|앞|뒤|위(?!치)|아래|밑|사이|근처|맞은편|건너편)")
 _STOP = re.compile(r"[,.!?\n]")
 
 
@@ -61,6 +63,8 @@ def read(text: str) -> dict:
     change: list[str] = []
     only_said = keep_all = all_furniture = False
     for n, (_a, b, cat) in enumerate(spans):
+        if PLACE.match(low, b):
+            continue
         stop = _STOP.search(low, b)
         until = stop.start() if stop else len(low)
         own = low[b:min(spans[n + 1][0], until) if n + 1 < len(spans) else until]  # 이 말 바로 뒤 (다음 가구 말 전까지)

@@ -65,3 +65,22 @@ def test_plain_appliance_or_question_is_not_furniture():
     for text in ["냉장고 추천해줘", "식기세척기 넣어줘", "이 집에 맞는 TV 보여줘", "좋아"]:
         r = read(text)
         assert not r["furniture"] and not r["decorate"], text
+
+
+@pytest.mark.parametrize("text", [
+    "소파 옆에 공기청정기 놓아 줘",
+    "TV장 위에 TV 넣어 줘",
+    "식탁 옆에 냉장고 넣어 줘",
+    "소파 맞은편에 TV 놔줘",
+    "TV를 소파 바로 앞에 놓아 줘",
+])
+def test_furniture_named_as_a_place_is_not_what_changes(text):
+    """'소파 옆에'는 자리를 가리킨 말이다. 소파를 바꾸라는 말로 읽으면 하우니 직접 놓기(service_agent)로 갈 말을 가로챈다."""
+    r = read(text)
+    assert not r["furniture"] and r["only"] == [] and r["scope"] is None
+
+
+def test_place_words_do_not_hide_the_furniture_that_changes():
+    assert read("소파 앞에 테이블 놓아 줘")["only"] == ["table"]
+    assert read("소파를 창문 옆에 놓아 줘")["only"] == ["sofa"]
+    assert read("소파 위치도 바꿔 줘")["only"] == ["sofa"]
