@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 globalThis.document ??= { getElementById: () => null, querySelector: () => null, addEventListener: () => {} };
 globalThis.window ??= {};
-const { stagesOf, styleTilesHtml, intentHtml, summaryHtml, bayHtml, spaceFlow } = await import('../../apps/web/js/haunispace.js');
+const { lanesOf, sceneOf, styleTilesHtml, intentHtml, summaryHtml, bayHtml, basisHtml, spaceFlow } = await import('../../apps/web/js/haunispace.js');
 
 const pl = (id, extra = {}) => ({ placement_id: id, sku: 'X', center_xz: [1, 1], size_m: [0.6, 0.9, 0.6], base_m: 0, ...extra });
 const ss0 = { placements: [pl('pl_1'), pl('pl_2', { cab: { kind: 'fridge' } }), pl('pl_3', { in_cab: 'pl_2' }), pl('pl_4')],
@@ -19,31 +19,58 @@ const out = {
   modules: [{ id: 'pl_5', label: '하부장', xz: [1, 3.3], y: 0.45, front: [0, 1] }, { id: 'pl_6', label: '냉장고 칸', xz: [2, 3.3], y: 1.1, front: [0, 1] }],
 };
 
-test('단계: 치운 것 하나씩(장 안 가전은 장과 같이) → 장 하나씩(장 안 가전 같이) → 마지막에 마감·식탁까지 서버 장면 그대로', () => {
-  const st = stagesOf(ss0, out);
-  const ids = (s) => s.ss.placements.map((x) => x.placement_id);
-  assert.deepEqual(st.map((s) => s.kind), ['clear', 'clear', 'clear', 'build', 'build', 'finish']);
-  assert.deepEqual(ids(st[0]), ['pl_2', 'pl_3', 'pl_4']);
-  assert.deepEqual(ids(st[1]), ['pl_4']); // 장을 빼면 장 안 가전도 같이 (원래 자리로 되돌아가지 않는다)
-  assert.deepEqual(st[2].ss.hidden_objects, ['o2']);
-  assert.deepEqual(ids(st[3]), ['pl_4', 'pl_5']);
-  assert.deepEqual(ids(st[4]), ['pl_4', 'pl_5', 'pl_6', 'pl_7']);
-  assert.equal(st[4].ss.materials.wall, 'old'); // 마감은 마지막에
-  assert.equal(st.at(-1).ss, fin);
-  assert.deepEqual(st[0].at, { xz: [1, 3], y: 0.9 }); // 커서는 물건 가운데 높이를 가리킨다
-  assert.match(st[3].say, /하부장 1\/2/);
+const ids = (ss) => ss.placements.map((x) => x.placement_id);
+
+test('두 손으로: 치울 것·하부장 줄·상부장 줄을 따로 세우고, 단계마다 근거 한 줄 (12-22 지예: 여러 커서가 동시에)', () => {
+  const o = { ...out,
+    cleared: out.cleared.map((c) => ({ ...c, why: '새 주방 자리 앞' })),
+    modules: [{ id: 'pl_5', label: '하부장', xz: [1, 3.3], y: 0.45, lane: 'base', why: '수납 600 mm (300~900 mm 안)' },
+      { id: 'pl_6', label: '냉장고 칸', xz: [2, 3.3], y: 1.1, lane: 'base', why: '키큰 가전장은 줄 끝 · 칸 폭 997 mm' },
+      { id: 'pl_9', label: '상부장', xz: [1, 3.4], y: 1.9, lane: 'upper', why: '밑면 1,450 mm · 높이 950 mm' }],
+    scene_state: { ...fin, placements: [...fin.placements, pl('pl_9', { cab: { kind: 'wall' } })] } };
+  const L = lanesOf(ss0, o);
+  assert.deepEqual(L.clear.map((s) => s.ids), [['pl_1'], ['pl_2'], ['o2']]); // 장 안 가전(inside)은 장과 같이 빠지니 따로 안 누른다
+  assert.deepEqual(L.base.map((s) => s.ids), [['pl_5'], ['pl_6']]);
+  assert.deepEqual(L.upper.map((s) => s.ids), [['pl_9']]);
+  assert.equal(L.base[1].why, '키큰 가전장은 줄 끝 · 칸 폭 997 mm');
+  assert.equal(L.clear[0].why, '새 주방 자리 앞');
+  assert.match(L.base[0].say, /하부장 1\/2/);
+  assert.deepEqual(L.upper[0].at, { xz: [1, 3.4], y: 1.9 }); // 커서는 물건 가운데 높이를 가리킨다
+  // 장면: 치우는 중에는 처음 장면에서 뺀 것만, 세우는 중에는 남긴 것 + 지금까지 세운 것(장 안 가전 같이). 마감은 마지막에
+  assert.deepEqual(ids(sceneOf(ss0, o, { gone: new Set(['pl_2']), hid: new Set(), shown: new Set(), building: false })), ['pl_1', 'pl_4']);
+  const mid = sceneOf(ss0, o, { gone: new Set(['pl_1', 'pl_2']), hid: new Set(['o2']), shown: new Set(['pl_6', 'pl_9']), building: true });
+  assert.deepEqual(ids(mid), ['pl_4', 'pl_6', 'pl_7', 'pl_9']);
+  assert.deepEqual(mid.hidden_objects, ['o2']);
+  assert.equal(mid.materials.wall, 'old');
   assert.equal(ss0.placements.length, 4); // 처음 장면은 건드리지 않는다
 });
 
-test('단계가 많으면 묶어서 (치우기 8번·장 12번 안)', () => {
+test('단계가 많으면 묶어서 (치우기 8번·하부장 8번·상부장 6번 안)', () => {
   const many = Array.from({ length: 20 }, (_, i) => ({ kind: 'placement', id: `c${i}`, label: '의자', xz: [i, 0], y: 0.4, inside: false }));
-  const mods = Array.from({ length: 30 }, (_, i) => ({ id: `m${i}`, label: '장', xz: [i, 1], y: 0.4 }));
+  const mods = Array.from({ length: 30 }, (_, i) => ({ id: `m${i}`, label: '장', xz: [i, 1], y: 0.4, lane: i % 3 ? 'base' : 'upper' }));
   const s0 = { placements: many.map((c) => pl(c.id)), hidden_objects: [] };
   const f = { placements: mods.map((m) => pl(m.id, { cab: { kind: 'base' } })), hidden_objects: [] };
-  const st = stagesOf(s0, { ok: true, scene_state: f, cleared: many, modules: mods });
-  assert.ok(st.filter((s) => s.kind === 'clear').length <= 8);
-  assert.ok(st.filter((s) => s.kind === 'build').length <= 12);
-  assert.equal(st.filter((s) => s.kind === 'clear').at(-1).ss.placements.length, 0);
+  const L = lanesOf(s0, { ok: true, scene_state: f, cleared: many, modules: mods });
+  assert.ok(L.clear.length <= 8 && L.base.length <= 8 && L.upper.length <= 6);
+  assert.equal(L.clear.flatMap((s) => s.ids).length, 20);
+  // 설계 규칙으로 자리를 정한 장은 묶지 않고 따로 (근거가 묶음에 가려지지 않게). 수납장만 묶는다
+  const keyed = mods.map((m, i) => ({ ...m, key: i === 4 || i === 5 }));
+  const K = lanesOf(s0, { ok: true, scene_state: f, cleared: [], modules: keyed });
+  assert.ok(K.base.some((s) => s.ids.length === 1 && s.ids[0] === 'm4') && K.base.some((s) => s.ids.length === 1 && s.ids[0] === 'm5'));
+  assert.ok(K.base.length <= 10);
+  assert.equal(K.base.flatMap((s) => s.ids).length, 20);
+  assert.equal(L.base.flatMap((s) => s.ids).length + L.upper.flatMap((s) => s.ids).length, 30);
+});
+
+test('설계 근거: 접힌 목록 하나, 숫자 그대로, 권장과 다른 것은 표시', () => {
+  assert.equal(basisHtml([]), '');
+  const h = basisHtml([{ id: 'triangle', label: '작업 삼각형 (한 변 1.2~2.7 m)', value: '냉장고–싱크 2.7 m · 싱크–인덕션 1.4 m', ok: true, kind: '권장' },
+    { id: 'tall_end', label: '<b>키큰</b> 가전장은 줄 끝', value: '가운데', ok: false, kind: '권장' }]);
+  assert.match(h, /<details class="sp-basis">/);
+  assert.match(h, /설계 근거 2가지/);
+  assert.match(h, /냉장고–싱크 2\.7 m · 싱크–인덕션 1\.4 m/);
+  assert.equal((h.match(/class="no"/g) || []).length, 1);
+  assert.ok(!h.includes('<b>키큰</b>') && h.includes('&lt;b&gt;'));
 });
 
 test('스타일 타일: 추천 하나, 색 띠, 이름 이스케이프, 누를 수 있는 크기', () => {
@@ -122,7 +149,8 @@ test('스타일을 고르면 그 스타일로 꾸미고, 치우기·장 놓기�
   await run;
   assert.deepEqual(calls.find((c) => c[0] === 'design')[1], { space: 'kitchen', wall_id: 'w3', style: 'natural', clear: true, fill: false });
   const order = calls.map((c) => c[0]).filter((k) => ['design', 'remember', 'hold', 'frame', 'show', 'refresh'].includes(k));
-  assert.deepEqual(order.slice(0, 4), ['design', 'remember', 'hold', 'frame']);
+  // 다시 읽기는 꾸미기를 부르기 전에 멈춘다: 서버가 저장한 새 장면을 2초 다시 읽기가 먼저 그리면 커서가 누르기도 전에 냉장고가 사라졌다
+  assert.deepEqual(order.slice(0, 4), ['hold', 'design', 'remember', 'frame']);
   assert.equal(calls.filter((c) => c[0] === 'show').length, 6);
   assert.deepEqual(order.slice(-2), ['hold', 'refresh']);
   // 시점은 한 번: 치울 것과 놓을 장이 다 보이게 그 자리들을 넘긴다
@@ -139,14 +167,35 @@ test('스타일을 고르면 그 스타일로 꾸미고, 치우기·장 놓기�
   assert.match(card.innerHTML, /적합/);
 });
 
-test('"추천대로"면 스타일을 묻지 않고 바로 꾸민다', async () => {
+test('"추천대로"면 스타일을 묻지 않고 바로 꾸미고, 가전은 커서가 카드의 추천 칩을 직접 눌러 넣는다 (사람이 누르는 것과 같은 길)', async () => {
   env();
   const calls = [];
-  const flow = spaceFlow(deps(calls, { ...out, style: { id: 'modern', label: '모던', palette: [] }, summary: [], bays: [], notes: [] }));
+  let isOpen = true;
+  // 카드 안 칩: 누르면 카드의 onclick이 받는다 (진짜 화면과 같은 길)
+  globalThis.document.createElement = () => {
+    const n = node();
+    n.querySelector = (sel) => {
+      const m = /data-id="([^"]+)"\]\[data-sku="([^"]+)"/.exec(sel);
+      if (!m || !n.innerHTML.includes(`data-sku="${m[2]}"`)) return null;
+      const chip = { dataset: { sp: 'bay', id: m[1], sku: m[2] }, disabled: false, scrollIntoView() {}, getBoundingClientRect: () => ({ left: 1, top: 1, width: 2, height: 2 }),
+        click() { calls.push(['chip', m[1], m[2], isOpen]); n.onclick({ target: { closest: () => chip } }); } };
+      return chip;
+    };
+    return n;
+  };
+  const bays = [{ id: 'pl_6', label: '냉장고 칸', w_mm: 997, sku: null, options: [{ sku: 'S8', name: '양문형' }, { sku: 'G646', name: '냉장고', recommended: true }] },
+    { id: 'pl_7', label: '인덕션 칸', w_mm: 800, sku: null, options: [{ sku: 'BEI3', name: '인덕션', recommended: true }] }];
+  const flow = spaceFlow(deps(calls, { ...out, style: { id: 'modern', label: '모던', palette: [] }, summary: [], bays, notes: [] },
+    { openBot: (o) => { isOpen = o; }, botOpen: () => isOpen }));
   const box = node();
   await flow.start(box, { type: 'space_design', step: 'build', message: '', style: { id: 'modern', label: '모던', palette: [] },
     intent: { space: 'kitchen', wall_id: 'w3', label: '#a 벽 3', clear: true, fill: true } });
-  assert.deepEqual(calls.find((c) => c[0] === 'design')[1], { space: 'kitchen', wall_id: 'w3', style: 'modern', clear: true, fill: true });
+  assert.deepEqual(calls.find((c) => c[0] === 'design')[1], { space: 'kitchen', wall_id: 'w3', style: 'modern', clear: true, fill: false });
+  const after = calls.slice(calls.findIndex((c) => c[0] === 'refresh'));
+  assert.deepEqual(after.filter((c) => c[0] === 'chip'), [['chip', 'pl_6', 'G646', true], ['chip', 'pl_7', 'BEI3', true]]); // 대화창이 열린 채 누른다
+  assert.deepEqual(after.filter((c) => c[0] === 'setBay'), [['setBay', 'pl_6', 'G646'], ['setBay', 'pl_7', 'BEI3']]);
+  assert.equal(calls.filter((c) => c[0] === 'remember').length, 1); // 되돌리기는 한 번 그대로
+  assert.match(box.children[0].innerHTML, /적합/);
 });
 
 test('못 꾸미면 까닭과 함께 치우고 다시 꾸미기·다른 벽 고르기 (아무것도 안 바꿨으니 되돌리기는 남기지 않는다)', async () => {

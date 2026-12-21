@@ -197,3 +197,32 @@ def test_with_a_kitchen_zone_only_things_in_that_zone_are_cleared(svc, house):
     gone = {c["id"] for c in out["cleared"]}
     assert fridge in gone and kimchi not in gone
     assert kimchi in {x["placement_id"] for x in svc.get_project(pid)["scene_state"]["placements"]}
+
+
+def test_every_module_says_which_hand_builds_it_and_the_rule_it_follows(svc, house):
+    # 지예 12-22: 하우니가 설계 지식을 근거로 움직이는 걸 보여 달라. 근거 숫자는 코드가 잰다 (싱크 4.68, 인덕션 3.28, 냉장고 2.0)
+    pid, _ = house
+    out = svc.space_design(pid, {"space": "kitchen", "wall_id": "w3", "style": "modern", "clear": True, "fill": False})
+    by_id = {x["placement_id"]: x for x in svc.get_project(pid)["scene_state"]["placements"]}
+    for m in out["modules"]:
+        cab = by_id[m["id"]]["cab"]
+        assert m["lane"] == ("upper" if cab["run"]["tier"] == "wall" else "base"), m
+        assert m["why"], m
+    why = {by_id[m["id"]]["cab"]["kind"]: m["why"] for m in out["modules"]}
+    assert "인덕션 1.4 m" in why["sink"]                                   # 작업 삼각형 한 변
+    assert "600 mm" in why["cooktop_base"] and "600 이상" in why["cooktop_base"]  # 싱크와 사이 손질 작업대 1.4 - 0.4 - 0.4
+    assert "50 mm" in why["filler"] and "벽" in why["filler"]
+    assert "인덕션 바로 위" in why["hood_cab"]
+    assert "줄 끝" in why["fridge"]
+    assert "1,450 mm" in why["wall"]
+    # 설계 규칙으로 자리를 정한 장(싱크·인덕션·냉장고 칸·후드장·틈막이판)은 커서가 따로 하나씩 세운다. 수납장은 묶여도 된다
+    # 빈 냉장고 칸은 가운데를 누르면 칸 너머 벽이 눌린다: 위 수납장(문 달린 400 mm) 가운데를 누른다
+    fr = next(m for m in out["modules"] if by_id[m["id"]]["cab"]["kind"] == "fridge")
+    assert abs(fr["y"] - (by_id[fr["id"]]["size_m"][1] - 0.2)) < 1e-3, fr
+    key = {by_id[m["id"]]["cab"]["kind"]: m["key"] for m in out["modules"]}
+    assert key == {"sink": True, "cooktop_base": True, "fridge": True, "hood_cab": True, "filler": True, "base": False, "wall": False}
+    assert all(c["why"] for c in out["cleared"])
+    basis = {b["id"]: b for b in out["basis"]}
+    assert basis["prep"]["value"] == "600 mm" and basis["prep"]["ok"]
+    assert basis["triangle"]["value"] == "냉장고–싱크 2.7 m · 싱크–인덕션 1.4 m · 인덕션–냉장고 1.3 m" and basis["triangle"]["ok"]
+    assert basis["tall_end"]["ok"] and basis["upper_window"]["ok"]

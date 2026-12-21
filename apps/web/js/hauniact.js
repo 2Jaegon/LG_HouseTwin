@@ -20,7 +20,7 @@ export function questionHtml(q, step, total) {
 export async function runSteps(steps, { cursor, alive = () => true }) {
   for (const s of steps) {
     if (!alive()) throw new Error("cancelled");
-    if (s.say) cursor.say?.(s.say);
+    if (s.say) cursor.say?.(s.say, s.why);
     const at = cursor.skipped ? null : await s.at?.();
     if (at) { await cursor.moveTo(at); await cursor.click(); }
     await s.act?.();
@@ -28,19 +28,26 @@ export async function runSteps(steps, { cursor, alive = () => true }) {
   }
 }
 
-/** 화면 위 가상 커서. at = Element(가운데) | [x, y] */
-export function createCursor(doc = document) {
+/** 화면 위 가상 커서. at = Element(가운데) | [x, y]. name은 이름표 (여러 개 띄울 때 누가 무엇을 하는지),
+ *  say(무엇, 근거): 근거는 이름표 둘째 줄 (서버가 잰 숫자 그대로) */
+export function createCursor(doc = document, name = "하우니", n = 0) {
   const el = doc.createElement("div");
-  el.className = "ag-cursor";
+  el.className = `ag-cursor${n ? ` ag-c${n + 1}` : ""}`;
   el.setAttribute("aria-hidden", "true");
-  el.innerHTML = `<svg viewBox="0 0 24 24" class="ag-arrow"><path d="M4 2.5 19.5 13l-7 1.4 3.9 7.2-2.6 1.4-3.9-7.3L4 20.4z"/></svg><span class="ag-tag"><b>하우니</b><span class="ag-do"></span></span>`;
-  let x = innerWidth * 0.7, y = innerHeight * 0.75;
+  el.innerHTML = `<svg viewBox="0 0 24 24" class="ag-arrow"><path d="M4 2.5 19.5 13l-7 1.4 3.9 7.2-2.6 1.4-3.9-7.3L4 20.4z"/></svg><span class="ag-tag"><span class="ag-line"><b>${esc(name)}</b><span class="ag-do"></span></span><span class="ag-why"></span></span>`;
+  let x = innerWidth * (0.7 - n * 0.12), y = innerHeight * (0.75 - n * 0.1);
   const c = {
-    skipped: false,
+    skipped: false, name, why: "",
     show() { if (!el.isConnected) doc.body.append(el); el.style.transform = `translate(${x}px,${y}px)`; el.classList.add("on"); },
     hide() { el.classList.remove("on"); setTimeout(() => el.remove(), 300); },
     skip() { c.skipped = true; el.classList.remove("on"); },
-    say(text) { const d = el.querySelector?.(".ag-do"); if (d) d.textContent = text || ""; },
+    tag(n) { c.name = n; const b = el.querySelector?.(".ag-line b"); if (b) b.textContent = n; },
+    say(text, why = "") {
+      c.why = why || "";
+      const d = el.querySelector?.(".ag-do"), w = el.querySelector?.(".ag-why");
+      if (d) d.textContent = text || "";
+      if (w) w.textContent = c.why;
+    },
     async moveTo(at) {
       const r = at?.getBoundingClientRect?.();
       const [nx, ny] = r ? [r.left + r.width / 2, r.top + r.height / 2] : at;
@@ -72,19 +79,21 @@ export function answered(q, choice, step, total, note = "") {
 }
 
 /** 커서를 띄우고 fn(cursor)을 한다. 화면을 누르거나 Esc면 움직임을 건너뛰고 일만 마친다.
- *  deps: openBot(open), botOpen() — 계산하는 동안 X로 닫은 대화창은 끝난 뒤에도 닫아 둔다 */
-export async function cursorRun(deps, fn) {
-  const cursor = createCursor();
+ *  deps: openBot(open), botOpen() — 계산하는 동안 X로 닫은 대화창은 끝난 뒤에도 닫아 둔다.
+ *  opt.names: 커서 여러 개를 띄우고 fn(커서 배열)을 한다 (하부장·상부장을 동시에 세우기).
+ *  opt.keepBot: 대화창 안 단추를 누르는 일이라 대화창을 닫지 않고 열어 둔다 */
+export async function cursorRun(deps, fn, opt = {}) {
+  const cursors = (opt.names || [null]).map((name, i) => createCursor(document, name || "하우니", i));
   // 건너뛰기만 한다: 그 누름·Esc가 아래 화면(3D 고르기·창 닫기)까지 가지 않게
-  const skip = (e) => { if (e.type === "pointerdown" || e.key === "Escape") { e.stopPropagation(); e.preventDefault(); cursor.skip(); } };
+  const skip = (e) => { if (e.type === "pointerdown" || e.key === "Escape") { e.stopPropagation(); e.preventDefault(); cursors.forEach((c) => c.skip()); } };
   addEventListener("pointerdown", skip, true); addEventListener("keydown", skip, true);
   const wasOpen = deps.botOpen?.() ?? true;
-  deps.openBot(false); // 휴대폰에서는 대화창이 3D를 가린다
-  cursor.show();
-  try { await fn(cursor); } finally {
+  deps.openBot(!!opt.keepBot); // 휴대폰에서는 대화창이 3D를 가린다
+  cursors.forEach((c) => c.show());
+  try { await fn(opt.names ? cursors : cursors[0]); } finally {
     removeEventListener("pointerdown", skip, true); removeEventListener("keydown", skip, true);
-    cursor.hide();
-    if (wasOpen) deps.openBot(true);
+    cursors.forEach((c) => c.hide());
+    if (wasOpen || opt.keepBot) deps.openBot(true);
   }
 }
 

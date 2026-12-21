@@ -2736,6 +2736,13 @@ button[aria-busy="true"]::after { content: ""; display: inline-block; width: .85
   filter: drop-shadow(0 2px 3px rgba(29, 28, 26, .35)); transition: transform .12s; transform-origin: 4px 3px; }
 .ag-cursor.press .ag-arrow { transform: scale(.82); }
 .ag-tag { position: absolute; left: 18px; top: 20px; padding: 2px 7px; border-radius: 9px; background: var(--ink); color: #fff; font-size: 11px; font-weight: 600; white-space: nowrap; }
+/* 근거 한 줄 (서버가 잰 숫자 그대로: '인덕션 1.4 m (작업 삼각형 한 변 1.2~2.7 m)'). 비면 한 줄짜리 이름표 그대로 */
+.ag-line { display: block; }
+.ag-why { display: block; margin-top: 1px; font-weight: 400; font-size: 10.5px; color: rgba(255, 255, 255, .78); font-variant-numeric: tabular-nums; }
+.ag-why:empty { display: none; }
+/* 둘째 손(상부장): 같은 화살표를 먹색으로, 이름표는 LG 색으로 바꿔 두 손을 가른다 */
+.ag-c2 .ag-arrow { fill: var(--ink); }
+.ag-c2 .ag-tag { background: var(--lg); }
 /* 지금 하는 일 (맞춤장: '냉장고 칸 놓기 1/3'): 브라우저를 대신 조작하듯 무엇을 누르는지 보인다 */
 .ag-do { margin-left: 6px; padding-left: 6px; border-left: 1px solid rgba(255, 255, 255, .35); font-weight: 500; color: rgba(255, 255, 255, .88); font-variant-numeric: tabular-nums; }
 .ag-do:empty { display: none; }
@@ -2802,6 +2809,14 @@ button[aria-busy="true"]::after { content: ""; display: inline-block; width: .85
 .sp-v.v-no_fit { background: var(--nofit-bg); color: var(--nofit); }
 .sp-v.v-unknown { background: none; border: 1px solid var(--line); color: var(--graphite); }
 .sp-why { margin: -2px 0 6px !important; font-size: 12px; color: var(--graphite); }
+/* 설계 근거: 접어 두고, 펼치면 기준과 잰 값 한 줄씩. 권장과 다른 줄만 표시 */
+.sp-basis { font-size: 12px; }
+.sp-basis summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; color: var(--graphite); }
+.sp-basis ul { margin: 0; padding: 0; list-style: none; }
+.sp-basis li { display: grid; gap: 1px; padding: 4px 0; border-top: 1px dashed var(--line); }
+.sp-basis li span { color: var(--graphite); }
+.sp-basis li b { font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
+.sp-basis li em { font-style: normal; font-size: 11px; color: var(--cond); }
 .sp-opts .chip { height: auto; min-height: 36px; max-width: 100%; white-space: normal; text-align: left; }
 .sp-opts .chip em { display: block; font-style: normal; font-size: 11px; color: var(--graphite); font-variant-numeric: tabular-nums; }
 .sp-opts .chip small { margin-left: 4px; font-size: 10.5px; font-weight: 600; color: var(--lg); }

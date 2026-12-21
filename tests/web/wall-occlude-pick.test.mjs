@@ -62,3 +62,20 @@ test("숨긴 묶음 안의 벽도 안 가린다", () => {
   model.updateMatrixWorld(true);
   assert.equal(wallBlocks(model, rayAt(-1, 1), 3.2), false);
 });
+
+test("놓은 물건 면은 그 물건 id로: 리그 달린 가전은 그룹에만 id가 있다, 숨긴 것은 빼고 (하우니 커서·치우기 ✕가 냉장고를 못 맞혔다)", async () => {
+  const { placementMeshes } = await import("../../apps/web/js/room3d.js");
+  const products = new THREE.Group();
+  const rigged = new THREE.Group(); rigged.userData.placementId = "pl_1";
+  const door = new THREE.Group(), body = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1)), leaf = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1));
+  door.add(leaf); rigged.add(body, door);
+  const plain = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1)); plain.userData.placementId = "pl_2";
+  const gone = new THREE.Group(); gone.userData.placementId = "pl_3"; gone.visible = false; gone.add(new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1)));
+  const helper = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1));
+  products.add(rigged, plain, gone, helper);
+  const m = placementMeshes(products);
+  assert.equal(m.get(body), "pl_1");
+  assert.equal(m.get(leaf), "pl_1");
+  assert.equal(m.get(plain), "pl_2");
+  assert.equal(m.size, 3, "숨긴 물건·id 없는 도우미 면은 빼고");
+});

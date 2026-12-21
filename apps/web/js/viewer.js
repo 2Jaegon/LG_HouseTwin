@@ -52,7 +52,7 @@ import { createEdgePan, nearOffset, perspectiveWorldPerPixel } from "./edgepan.j
 import { createVisibleFloorOrigin } from "./previeworigin.js";
 import { longPress } from "./boxselect.js";
 import { endGrow, slab, slabOfPlacement } from "./wallcorner.js";
-import { builtWallLook, finishMaterial, dressRoom, furnish, swapCloset, shadowShell, cutWalls, wallUnderRay, wallBlocks, wallPieces, piecesGeometry, outlineGeometry, furnitureTemplate, fitFurniture, fitDoor, tintFurniture, glassLook, WIDE_DOOR_M, WIDE_WINDOW_M } from "./room3d.js";
+import { builtWallLook, finishMaterial, dressRoom, furnish, swapCloset, shadowShell, cutWalls, wallUnderRay, wallBlocks, placementMeshes, wallPieces, piecesGeometry, outlineGeometry, furnitureTemplate, fitFurniture, fitDoor, tintFurniture, glassLook, WIDE_DOOR_M, WIDE_WINDOW_M } from "./room3d.js";
 
 // 가구 모델·무늬를 받는 중인지 (3D를 다 그렸는지 알릴 때 쓴다)
 let assetsLoading = false;
@@ -1588,9 +1588,10 @@ export function makeViewer(el, handlers = {}) {
     setNdc(e);
     const targets = [];
     model?.traverse((o) => { if (o.isMesh && o.visible && !o.userData.shared && !o.userData.replaced && (o.userData?.kind === "object" || o.userData?.kind === "window")) targets.push(o); });
-    products.traverse((o) => { if (o.isMesh && o.visible && o.userData.placementId) targets.push(o); }); // 놓은 가구도 (치울 수 있는지는 화면이 정한다)
+    const owner = placementMeshes(products); // 놓은 가구도 (치울 수 있는지는 화면이 정한다). 리그 달린 가전은 그룹에만 id가 있다
+    targets.push(...owner.keys());
     const h = ray.intersectObjects(targets, false)[0], o = h && !(model && wallBlocks(model, ray.ray, h.distance, wallSeen())) ? h.object : null; // 벽 건너편은 ✕ 안 띄움
-    if (o?.userData.placementId) return { type: "placement", id: o.userData.placementId };
+    if (owner.has(o)) return { type: "placement", id: owner.get(o) };
     return o ? { type: o.userData.kind, id: o.name, top: [o.position.x, o.position.y + o.scale.y / 2, o.position.z] } : null;
   };
   // ---- 회전 고리 끌기 ----
