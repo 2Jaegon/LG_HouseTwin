@@ -13,6 +13,7 @@ import math
 import os
 import time
 from collections import OrderedDict
+from pathlib import Path
 from typing import Literal
 
 from pydantic import BaseModel, Field
@@ -698,10 +699,11 @@ READ_CACHE: OrderedDict[str, PlanRead] = OrderedDict()
 READ_CACHE_MAX = 32
 
 
-def read_plan_cached(data: bytes, content_type: str, filename: str = "floorplan") -> PlanRead:
+def read_plan_cached(data: bytes, content_type: str, filename: str = "floorplan", cache_dir: Path | None = None) -> PlanRead:
     """같은 도면 파일을 또 올리면 AI에 다시 묻지 않고 전에 읽은 결과를 쓴다 (한 번에 1분 가까이 걸린다).
 
     파일 이름은 보지 않고 내용과 읽는 설정(모델·생각 정도·다시 보기)만 본다. 못 읽은 결과는 남기지 않는다.
+    cache_dir를 주면 디스크에도 둔다. 머지마다 서버가 다시 켜져 메모리 캐시가 비면 같은 도면도 2~5분씩 다시 읽었다 (2026-12-21 운영).
     """
     key = hashlib.sha256(data).hexdigest() + "|px5-builtins|" + "|".join(os.getenv(k) or "" for k in (
         "STYLE_AI_PROVIDER", "PLAN_AI_MODEL", "PLAN_AI_OPENAI_MODEL", "PLAN_AI_OPENAI_EFFORT", "PLAN_AI_GEMINI_MODEL",
@@ -710,9 +712,26 @@ def read_plan_cached(data: bytes, content_type: str, filename: str = "floorplan"
     if key in READ_CACHE:
         READ_CACHE.move_to_end(key)
         return READ_CACHE[key].model_copy(deep=True)
-    out = read_plan(data, content_type, filename)
+    disk = Path(cache_dir) / f"{hashlib.sha256(key.encode()).hexdigest()}.json" if cache_dir else None
+    out = None
+    if disk is not None and disk.exists():
+        try:
+            out = PlanRead.model_validate_json(disk.read_text(encoding="utf-8"))
+        except Exception as e:  # noqa: BLE001 - 깨진 파일은 없는 것으로 보고 새로 읽는다
+            log.warning("도면 읽기 캐시 파일을 못 읽어 새로 읽어요 (%s): %s", disk.name, e)
+    fresh = out is None
+    if fresh:
+        out = read_plan(data, content_type, filename)
     if out.readable and out.walls and NAMES_FAILED_NOTE not in out.notes:  # 혼잡으로 못 읽은 방 이름은 다음에 다시 묻는다
         READ_CACHE[key] = out.model_copy(deep=True)
         while len(READ_CACHE) > READ_CACHE_MAX:
             READ_CACHE.popitem(last=False)
+        if fresh and disk is not None:
+            try:
+                disk.parent.mkdir(parents=True, exist_ok=True)
+                tmp = disk.with_suffix(".tmp")
+                tmp.write_text(out.model_dump_json(), encoding="utf-8")
+                tmp.replace(disk)
+            except OSError as e:  # 못 적어도 집은 만든다
+                log.warning("도면 읽기 캐시 파일을 못 적었어요: %s", e)
     return out
