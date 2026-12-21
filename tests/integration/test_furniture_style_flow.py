@@ -94,6 +94,72 @@ def visible_sofas(svc, pid, scene):
     return len(scanned) + len(placed)
 
 
+def test_empty_room_can_be_furnished_from_chat_without_a_drawn_zone(living):
+    c, svc, pid, zid = living
+    svc._save_room(pid, _room(8, 6))
+    svc.db.delete("zone", zid)
+    url = f"/api/projects/{pid}"
+    old = svc.get_project(pid)
+    looks = []
+    for prompt in ("북유럽풍 거실로 꾸며줘", "모던한 거실로 꾸며줘"):
+        r = c.post(url + "/assist", json={"prompt": prompt})
+        assert r.status_code == 200, r.text
+        out = r.json()
+        assert out["type"] == "furniture_style" and out["status"] == "ready", out
+        prop = out["proposals"][0]
+        assert {"sofa", "coffee_table"} <= {o["category"] for o in adds(prop)}
+        assert all(o["sku"] in CANDIDATE_SKUS for o in adds(prop))
+        assert any(o["op"] == "light" for o in prop["ops"])
+        looks.append({o["sku"] for o in adds(prop)})
+    assert looks[0] != looks[1]
+    payload = {"zone_id": out["zone_id"], "ops": prop["ops"]}
+    preview = c.post(url + "/design/furniture/preview", json=payload)
+    assert preview.status_code == 200, preview.text
+    assert preview.json()["scene_state"]["ceiling_lights"]
+    assert svc.get_project(pid) == old
+    applied = c.post(url + "/design/furniture/apply", json=payload)
+    assert applied.status_code == 200, applied.text
+    state = c.get(url).json()["scene_state"]
+    assert state["placements"] and state["ceiling_lights"]
+    assert not state["ceiling_lights"][0]["installation_verified"]
+    # An old proposal cannot add another set to the now occupied room.
+    assert c.post(url + "/design/furniture/apply", json=payload).status_code == 409
+    assert c.post(url + "/assembly/undo", json={}).status_code == 200
+    restored = c.get(url).json()["scene_state"]
+    assert not restored["placements"] and not restored.get("ceiling_lights")
+    assert c.post(url + "/assembly/redo", json={}).status_code == 200
+    redone = c.get(url).json()["scene_state"]
+    assert redone["placements"] == state["placements"]
+    assert redone["ceiling_lights"] == state["ceiling_lights"]
+
+
+def test_empty_living_area_adds_only_explicitly_requested_furniture(living):
+    c, svc, pid, zid = living
+    svc._save_room(pid, _room())
+    out = ask(c, pid, zid, "북유럽풍 소파만 골라 배치해줘")
+    assert out["type"] == "furniture_style" and out["proposals"], out
+    assert all({o["category"] for o in prop["ops"]} == {"sofa"} for prop in out["proposals"])
+
+
+def test_empty_dining_puts_modeled_pendant_above_the_modeled_table(living):
+    c, svc, pid, zid = living
+    svc._save_room(pid, _room())
+    zone = svc.get_zone(pid, zid)
+    svc.db.put("zone", zid, {**zone, "purpose": "dining"}, parent=pid)
+    out = ask(c, pid, zid, "아늑한 우드 식당으로 꾸며줘")
+    assert out["proposals"], out
+    proposal = out["proposals"][0]
+    assert {"dining_table", "chair", "light"} <= {o["category"] for o in proposal["ops"]}
+    response = c.post(f"/api/projects/{pid}/design/furniture/apply",
+                      json={"zone_id": zid, "ops": proposal["ops"]})
+    assert response.status_code == 200, response.text
+    scene = response.json()["scene_state"]
+    light, = scene["ceiling_lights"]
+    assert light["place"] == "pendant"
+    table = next(o for o in scene["placements"] if o["placement_id"] == light["table_id"])
+    assert light["center_xz"] == table["center_xz"]
+
+
 def test_classic_and_nordic_pick_different_model_ids(living):
     c, svc, pid, zid = living
     before = svc.get_project(pid)

@@ -217,6 +217,7 @@ def place_extras(service, room, q, spec, extra):
             front_mm = prod.door_swing_mm or service.fit_cfg.front_default_mm
         metadata = service._catalog_model_metadata(prod, size, 0) if size else {}
         problem = None
+        operation_issue = None
         attempts, reverse = [0, 0], 0
         seen = set()
         for group, (at, yaw, base, surface) in chain(((0, s) for s in spots), ((1, s) for s in forward)):
@@ -244,6 +245,10 @@ def place_extras(service, room, q, spec, extra):
                  service._catalog_pose_result(room, q, prod, at, yaw, base, surface))
             if r.verdict == Verdict.NO_FIT or not r.size_m:
                 problem = next((v["label"] for v in r.reasons if v["verdict"] == "no_fit"), None)
+                front = next((v for v in r.reasons if v["code"] == "front_blocked" and v["verdict"] == "no_fit"), None)
+                if front and front.get("need_mm") is not None:
+                    operation_issue = {**front, "sku": prod.sku, "direction": "front", "obstacle_id": front.get("ref"),
+                                       "status": "blocked", "level": "no", "label": f"{prod.sku} · {front['label']}"}
                 continue
             opt = service._color_option(prod, None)
             x.update(wall_id=r.pose.wall_id, color=opt.color if opt else None, hex=opt.hex_approx if opt else None,
@@ -265,5 +270,6 @@ def place_extras(service, room, q, spec, extra):
         else:
             note = ("제품 규격 확인 필요" if not size else "사용 가능한 하부장이 필요해요" if inset else
                     "제품을 받칠 수 있는 상판이 필요해요" if tabletop else "선택 범위 안에 설치할 자리가 없어요")
-            issues.append({"code": "appliance_space", "level": "no", "label": f"{prod.sku} · {problem or note}"})
+            issues.append(operation_issue or
+                          {"code": "appliance_space", "level": "no", "label": f"{prod.sku} · {problem or note}"})
     return placed, issues

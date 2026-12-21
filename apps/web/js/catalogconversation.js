@@ -34,8 +34,32 @@ export function catalogMatches(products,query='',category=''){
 }
 export const productDimensions=p=>p?.product_dims_mm&&['w','h','d'].some(k=>Number.isFinite(p.product_dims_mm[k])&&p.product_dims_mm[k]>0)?['w','h','d'].map(k=>Number.isFinite(p.product_dims_mm[k])&&p.product_dims_mm[k]>0?Math.round(p.product_dims_mm[k]).toLocaleString('ko-KR'):'?').join(' × ')+' mm':'치수 확인 필요';
 export const productColor=p=>p?.color||(p?.cmf_options||[]).map(c=>c.color).filter(Boolean).join(' / ');
-// 공식 사진은 정확 SKU로만 조회한다. 렌더·비슷한 모델 사진을 대신 쓰지 않는다.
-export const productPhoto=(p,h={})=>h.photo?.(p.sku)||p.photo_url||null;
+// 공식 사진과 3D 썸네일은 같은 SKU에서만 가져온다.
+export const productPhoto=(p,h={})=>p.photo_url||h.photo?.(p.sku)||null;
+export function productImageHtml(p,h={}){
+ const photo=productPhoto(p,h);
+ const modeled=p.model_3d||p.capabilities?.model_3d;
+ const thumb=p.thumb||h.thumb?.(p.sku)||(modeled&&/^[A-Za-z0-9_.-]+$/.test(p.sku)?`img/products/${p.sku}.webp`:null);
+ const render=thumb?.split(/[?#]/,1)[0].split('/').at(-1)===`${p.sku}.webp`?thumb:null;
+ const file=photo||render, fallback=photo&&render&&render!==photo?render:null;
+ if(!file)return '<span>이미지 준비 중</span>';
+ const alt=`${p.name||p.sku} ${productColor(p)}`.trim();
+ return `<span>이미지 준비 중</span><img src="${esc(file)}" alt="${esc(alt)}${photo?'':' · 3D 모델'}" loading="lazy" decoding="async" data-hd-product-image${fallback?` data-hd-image-fallback="${esc(fallback)}"`:''}>`;
+}
+export function bindProductImages(root){
+ root.querySelectorAll('[data-hd-product-image]').forEach(img=>{
+  const recover=()=>{
+   const fallback=img.dataset.hdImageFallback;
+   if(fallback){
+    delete img.dataset.hdImageFallback;
+    img.alt+=' · 3D 모델';
+    img.src=fallback;
+   }else img.hidden=true;
+  };
+  img.addEventListener('error',recover);
+  if(img.complete&&!img.naturalWidth)recover();
+ });
+}
 export function productSpecs(p){
  const o=p.options||{},install={built_in:'빌트인',built_in_look:'빌트인 핏',freestanding:'프리스탠딩'}[p.install_type];
  const capacity=o.capacity_l?`${o.capacity_l} L`:o.capacity;
@@ -48,8 +72,8 @@ export function productSpecs(p){
 }
 const won=n=>Number.isFinite(n)&&n>0?`${Math.round(n).toLocaleString('ko-KR')}원`:'가격 확인 필요';
 export function productCard(p,fs,h={},reason='',label=''){
- const sku=p.sku,img=productPhoto(p,h),specs=productSpecs(p),price=p.price_krw??h.price?.(sku),unavailable=p.purchase_eligible===false||p.listed===false||['discontinued','DISCONTINUED'].includes(p.sale_status);
- return `<li class="hd-product-card" data-hd-product="${esc(sku)}"><button type="button" class="hd-product-photo" data-hd-detail="${esc(sku)}" aria-label="${esc(p.name||sku)} 사진과 상세"><span>이미지 준비 중</span>${img?`<img src="${esc(img)}" alt="${esc(p.name||sku)} ${esc(productColor(p))}" loading="lazy" decoding="async" data-hd-product-image>`:''}</button><div class="hd-product-info">${label?`<em class="hd-cat">${esc(label)}</em>`:''}<button type="button" class="hd-product-name" data-hd-detail="${esc(sku)}">${esc(p.name||sku)}</button>${specs?`<small class="hd-product-specs">${esc(specs)}</small>`:""}<small>${esc(sku)}${productColor(p)?` · ${esc(productColor(p))}`:''}</small><small>${productDimensions(p)}</small><b class="hd-product-price">${won(price)}</b>${p.quantity>1?`<small>${p.quantity}대 · 합계 ${Number.isFinite(p.line_total_krw)?won(p.line_total_krw):"가격 확인 필요"}</small>`:""}${p.price_kind&&!["regular","public"].includes(p.price_kind)?`<small>${esc({coupon:"쿠폰 적용가",card:"카드 조건가",unknown:"가격 확인 필요"}[p.price_kind]||"조건부 가격")}${p.price_condition?` · ${esc(p.price_condition)}`:""}</small>`:""}${p.install||p.body_fit!=null?`<small>${(p.body_fit===true||p.body_fit==="pass")&&[...(fs.needs?.dimensions?.[p.category]||[]),...(fs.needs?.dimensions?.["*"]||[])].some(r=>r.kind==="body")?"요청한 본체 치수 충족 · ":""}설치 확인 필요</small>`:""}${reason?`<small>${esc(reason)}</small>`:''}${unavailable?'<small>제품 정보 조회 · 구매 가능 여부 확인 필요</small>':''}${p.capabilities?.auto_layout===false?'<small>현재 공간 자동 배치 미지원 · 수동 배치 확인</small>':''}<button type="button" class="primary small" data-pf-add="${esc(sku)}"${fs.skus.length>=12||unavailable?' disabled':''}>설계에 추가</button></div></li>`;
+ const sku=p.sku,specs=productSpecs(p),price=p.price_krw??h.price?.(sku),unavailable=p.purchase_eligible===false||p.listed===false||['discontinued','DISCONTINUED'].includes(p.sale_status);
+ return `<li class="hd-product-card" data-hd-product="${esc(sku)}"><button type="button" class="hd-product-photo" data-hd-detail="${esc(sku)}" aria-label="${esc(p.name||sku)} 사진과 상세">${productImageHtml(p,h)}</button><div class="hd-product-info">${label?`<em class="hd-cat">${esc(label)}</em>`:''}<button type="button" class="hd-product-name" data-hd-detail="${esc(sku)}">${esc(p.name||sku)}</button>${specs?`<small class="hd-product-specs">${esc(specs)}</small>`:""}<small>${esc(sku)}${productColor(p)?` · ${esc(productColor(p))}`:''}</small><small>${productDimensions(p)}</small><b class="hd-product-price">${won(price)}</b>${p.quantity>1?`<small>${p.quantity}대 · 합계 ${Number.isFinite(p.line_total_krw)?won(p.line_total_krw):"가격 확인 필요"}</small>`:""}${p.price_kind&&!["regular","public"].includes(p.price_kind)?`<small>${esc({coupon:"쿠폰 적용가",card:"카드 조건가",unknown:"가격 확인 필요"}[p.price_kind]||"조건부 가격")}${p.price_condition?` · ${esc(p.price_condition)}`:""}</small>`:""}${p.install||p.body_fit!=null?`<small>${(p.body_fit===true||p.body_fit==="pass")&&[...(fs.needs?.dimensions?.[p.category]||[]),...(fs.needs?.dimensions?.["*"]||[])].some(r=>r.kind==="body")?"요청한 본체 치수 충족 · ":""}설치 확인 필요</small>`:""}${reason?`<small>${esc(reason)}</small>`:''}${unavailable?'<small>제품 정보 조회 · 구매 가능 여부 확인 필요</small>':''}${p.capabilities?.auto_layout===false?'<small>현재 공간 자동 배치 미지원 · 수동 배치 확인</small>':''}<button type="button" class="primary small" data-pf-add="${esc(sku)}"${fs.skus.length>=12||unavailable?' disabled':''}>설계에 추가</button></div></li>`;
 }
 export function catalogView(fs){
  const c=fs.catalogComparison;if(!c)return fs;

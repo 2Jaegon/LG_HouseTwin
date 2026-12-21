@@ -1,4 +1,4 @@
-import { cloneNeeds, cloneValue, catalogView } from "./catalogconversation.js";
+import { bindProductImages, cloneNeeds, cloneValue, catalogView } from "./catalogconversation.js";
 // 벽면 맞춤가구 편집기: 벽을 고르면 그 벽만 정하고, 장은 하나씩 골라 '미리보기 → 여기에 놓기'로 넣는다 (docs/specs/wall-run.md).
 // 고칠 때마다 서버 미리보기(/runs/preview)를 받아 3D에 그대로 보여 준다. 장을 놓거나 '저장'을 눌러야 저장된다.
 // 자리·사용 폭·문제·판정·필수 구성은 서버가 계산한다. 여기서는 그리고, 고친 값을 모아 보낸다.
@@ -596,7 +596,7 @@ export function openRunEditor(mount, ctx, start = {}) {
   const flowH = {
     nameOf: (s) => ctx.nameOf(s), wallNo: (w) => ctx.room.walls.findIndex((q) => q.wall_id === w) + 1,
     allWalls: () => ctx.room.walls.map((w) => w.wall_id), room: () => ctx.room,
-    products: (cat) => ctx.planProducts?.(cat?[cat]:null) || [], allProducts:()=>ctx.planProducts?.(null)||[], categoryLabel:cat=>ctx.categoryLabel?.(cat), product: (s) => (ctx.planProducts?.(null) || []).find((p) => p.sku === s),
+    products: (cat) => ctx.planProducts?.(cat?[cat]:null) || [], allProducts:()=>ctx.planProducts?.(null)||[], categoryLabel:cat=>ctx.categoryLabel?.(cat), product: (s) => (ctx.planProducts?.(null) || []).find((p) => p.sku === s) || ctx.productOf?.(s),
     // 하우니와 설계하기: 내 설계 요약·가전 상세·기존 가전 고르기·원하는 구성
     category: (s) => ctx.category(s), price: (s) => hauni?.info?.(s)?.price_krw ?? null, info: (s) => hauni?.info?.(s) || null, photo: (s) => hauni?.photo?.(s) || null, thumb: (s) => hauni?.thumb?.(s) || null,
     previous: () => hauni?.previous?.() || [],
@@ -1409,7 +1409,7 @@ export function openRunEditor(mount, ctx, start = {}) {
     on("[data-hd-model-more]","click",()=>{fs.manualLimit=(fs.manualLimit||30)+30;render();});
     on("[data-hd-adopt]","click",()=>{if(adoptCatalogComparison(fs))render();});
     on("[data-hd-comparison-close]","click",()=>{fs.catalogComparison=null;render();});
-    mount.querySelectorAll("[data-hd-product-image]").forEach(img=>{img.addEventListener("error",()=>{img.hidden=true;});if(img.complete&&!img.naturalWidth)img.hidden=true;});
+    bindProductImages(mount);
     on("[data-hd-pick]", "click", (el,e) => {
       if(e.detail>1||el.disabled)return;
       el.disabled=true;flowOff();

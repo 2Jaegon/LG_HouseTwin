@@ -2,7 +2,7 @@
 // 카드를 누르면 지금 집 3D에 미리 보이고(저장 안 함), 취소하면 원래 장면으로, '이 안 적용'만 저장한다.
 // 적용은 서버가 최신 장면으로 다시 확인한 뒤 한 번에 저장하고, 되돌리기 한 번(asmUndo)으로 돌아간다.
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-const OP_KEYS = ["op", "object_id", "placement_id", "sku", "center_xz", "yaw_rad", "expect"];
+const OP_KEYS = ["op", "object_id", "placement_id", "sku", "model", "center_xz", "yaw_rad", "expect"];
 const PLAIN = "그대로 둬요";
 
 // 서버에 다시 보내는 것은 바꿀 대상과 자리뿐. 크기·판정은 서버가 후보 표에서 다시 정한다 (줄이거나 바꿔 보낼 수 없다)
@@ -27,11 +27,16 @@ export function furnitureCardsHtml(d) {
   if (d.status !== "ready" || !d.proposals?.length) return head + keptAll;
   const shared = new Set(kept.map((k) => k.id));
   const cards = d.proposals.map((p, n) => {
-    const adds = p.ops.filter((o) => o.op === "add");
+    const adds = new Map();
+    for (const op of p.ops) {
+      if (op.op !== "add" && op.op !== "light") continue;
+      const key = op.sku || op.model || op.label;
+      adds.set(key, { ...op, quantity: (adds.get(key)?.quantity || 0) + 1 });
+    }
     const own = (p.kept || []).filter((k) => k.reason !== PLAIN && !shared.has(k.id)); // 이 안에서만 둔 까닭
     return `<li class="combo fs-card" data-fs-card="${n}">
       <header><b>${n + 1}. ${esc(p.title)}</b></header>
-      ${adds.length ? `<ul class="fs-thumbs">${adds.map((o) => `<li>${o.thumb ? `<img src="${esc(o.thumb)}" alt="" loading="lazy">` : ""}<small>${esc(o.label)}</small></li>`).join("")}</ul>` : ""}
+      ${adds.size ? `<ul class="fs-thumbs">${[...adds.values()].map((o) => `<li>${o.thumb ? `<img src="${esc(o.thumb)}" alt="" loading="lazy">` : ""}<small>${esc(o.label)}${o.quantity > 1 ? ` · ${o.quantity}개` : ""}</small></li>`).join("")}</ul>` : ""}
       <p class="why">${esc(p.summary)}</p>
       ${own.length ? keptList(own) : ""}
       ${p.left_out?.length ? `<p class="hint-sm">${esc(p.left_out.join(" · "))}</p>` : ""}
