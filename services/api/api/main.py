@@ -1132,6 +1132,18 @@ def auto_spot(pid: str, body: AutoPlaceIn, s: Service = S):
     return s.auto_spot(pid, body.sku, body.size_m)
 
 
+class AgentSpotsIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    sku: str
+    replace: list[str] = Field(default_factory=list, max_length=20)
+
+
+@app.post("/api/projects/{pid}/agent-spots")
+def agent_spots(pid: str, body: AgentSpotsIn, s: Service = S):
+    """하우니가 직접 놓을 때 고를 자리(영역마다 하나)와 색. 저장하지 않는다."""
+    return s.agent_spots(pid, body.sku, body.replace)
+
+
 class AlignSpotIn(BaseModel):
     model_config = {"extra": "forbid"}
     sku: str
