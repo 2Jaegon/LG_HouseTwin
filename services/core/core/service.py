@@ -15,6 +15,8 @@ import secrets
 import shutil
 import time
 import zipfile
+from collections import OrderedDict
+from threading import RLock
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -67,6 +69,9 @@ from .service_catalog import CatalogPlacementMixin
 from .service_combos import ComboMixin
 from .service_cooktop import CooktopMixin
 from .service_design import DesignMixin
+from .service_design_text import DesignTextMixin
+from .service_main_hauni import PHOTO_FINISH_KIND, MainHauniMixin
+
 from .service_kitchen_vision import KitchenVisionMixin
 from .service_area_design import AreaDesignMixin
 from .service_doors import DoorMixin
@@ -228,7 +233,7 @@ PLAN_SCALE_OK = (0.9, 1.1)  # 치수가 적힌 도면: 스캔을 이 배율 밖�
 class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, CurtainMixin, DesignMixin, DoorMixin, CatalogPlacementMixin, LightMixin, LaundryMixin, ComboMixin, PhotorealMixin, LifeMixin, AddonMixin, CabinetMixin, RunMixin, CooktopMixin, GroupMixin, SelectionMixin, KitchenMixin,
               AssemblyMixin, ClosetMixin, LayoutMixin, PlanMixin, AreaMixin, AsmEditMixin, ReferenceMixin, HomeMixin, WallMixin, VisitMixin,
               AlternativesMixin, SiteMixin, TargetMixin, HandoverMixin, AgentMixin, CabAgentMixin, PaintMixin, FurnitureStyleMixin,
-              SpaceMixin, KitchenVisionMixin):
+              SpaceMixin, KitchenVisionMixin, DesignTextMixin, MainHauniMixin):
     def __init__(self, storage: Path | None = None, catalog: Catalog | None = None, fit_cfg: FitConfig | None = None,
                  stylist=None, product_reader=None, benefit_client: LgbClient | None = None):
         self.root = Path(storage or config.storage_dir())
@@ -241,6 +246,10 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         self.product_reader = product_reader or interpret_products  # (prompt) -> ProductIntent
         self.benefit_client = benefit_client or LgbClient()
         self.accounts = Accounts(self.db)
+        self._design_proposals = OrderedDict()
+        self._design_proposals_lock = RLock()
+        self._main_chat_turns = OrderedDict()
+        self._main_chat_lock = RLock()
         self.progress = Progress()  # 3D로 만드는 동안의 단계 (화면 게이지용)
 
     # ---- 경로 ----
@@ -463,6 +472,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         with self._ho_lock(pid):  # 역할 링크도 같이 끊는다. 보내는 중이면 다 보낸 뒤에 지운다
             self._ho_drop(pid)
             self.db.delete("project", pid)
+            self.db.delete_by_parent(PHOTO_FINISH_KIND, pid)
         self.db.audit("project_deleted", user["user_id"] if user else None, {"project_id": pid})
         shutil.rmtree(self.pdir(pid), ignore_errors=True)
 
@@ -595,7 +605,7 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             if h is not None:
                 y["base_m"] = round((h.get("base_m") or 0) + cavity_floor_mm(h["cab"]) / 1000, 3)
 
-    def _save_project(self, p: dict) -> dict:
+    def _save_project(self, p: dict, *, expected_version: int | None = None) -> dict:
         p = {k: v for k, v in p.items() if k not in ("customer_url", "technician_url")}
         self._capture_plan_builtin_hidden(p)
         self._model_review_placements(p)
@@ -608,7 +618,11 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         self._tidy_groups(p)  # 지운 가구는 그룹에서도 뺀다
         p["version"] = int(p.get("version", 0)) + 1
         p["updated_at"] = now()
-        self.db.put("project", p["project_id"], p)
+        pid = p["project_id"]
+        if expected_version is None:
+            self.db.put("project", pid, p)
+        elif not self.db.replace_project_version(pid, p, expected_version):
+            raise Conflict("그 사이 집이 바뀌었어요. 새 상태에서 다시 요청해 주세요")
         return p
 
     @staticmethod
@@ -2158,6 +2172,9 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         if len(prompt) > 500:
             raise Invalid("500자 안으로 적어 주세요")
         self.get_project(pid)
+        from .hauni_scope import check as scope_check
+        if (blocked := scope_check(prompt)) is not None:  # 하우니 범위 밖 말은 AI에 보내지 않는다
+            return blocked
         with ThreadPoolExecutor(max_workers=2) as pool:   # 두 해석을 같이 보내 기다리는 시간을 줄인다
             want_f = pool.submit(self.product_reader, prompt)
             style_f = pool.submit(self.stylist, prompt, catalog_brief=self.finishes_brief())
@@ -2191,11 +2208,12 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
 
     CHAT_PRODUCTS = 5
 
-    def _chat_products(self, pid: str, zone_id: str | None, want) -> dict:
+    def _chat_products(self, pid: str, zone_id: str | None, want, *, verified_space=False, sku=None) -> dict:
         """대화에서 읽은 조건으로 찾기. 놓을 자리 치수를 말했으면 거기 들어가는 것만 고른다."""
         conds = want.conditions()
         typed = any(k in conds for k in ("space_w", "space_h", "space_d"))
-        res = self.find(Conditions(**conds, fits_only=typed, sort=want.sort, limit=self.CHAT_PRODUCTS), pid, zone_id)
+        res = self.find(Conditions(**conds, fits_only=typed, verified_space=verified_space and typed,
+                                   sku=sku, sort=want.sort, limit=self.CHAT_PRODUCTS), pid, zone_id)
         return {"engine": want.engine, "conditions": conds, "sort": want.sort, "items": res["items"], "total": res["total"],
                 "zone_id": res["zone_id"], "message": chat_message(conds, res["total"], len(res["items"]), want.sort)}
 
@@ -4109,12 +4127,13 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
                 def zone_fit(p: Product):
                     z = next((z for z in zones if z.purpose in p.zone_fit or kind_of(z.purpose) in p.zone_fit), None)
                     return self._model_fit(room, z, self.catalog.get(p.sku)).to_dict() if z else None
-        visual = [model_review_product(p)[0] for p in self.catalog.products]
-        res = find_products(visual, replace(cond, limit=None), self.fit_cfg, zone_fit)
+        products = (self.catalog.products if cond.verified_space else
+                    [model_review_product(p)[0] for p in self.catalog.products])
+        res = find_products(products, replace(cond, limit=None), self.fit_cfg, zone_fit)
         reviewed = False
         for item in res["items"]:
             prod = self.catalog.get(item["product"]["sku"])
-            review = model_review_for(prod.sku)
+            review = model_review_for(prod.sku) if not cond.verified_space else None
             if review is not None:
                 reviewed = True
                 item["product"] = prod.model_dump()

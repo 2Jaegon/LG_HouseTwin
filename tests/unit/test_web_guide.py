@@ -406,16 +406,16 @@ def test_docked_panels_keep_keyboard_focus():
     assert "focusDocked(" in REMODEL and 'focusDocked("#actDoor")' in REMODEL
 
 
-def test_people_choices_are_one_list_for_onboarding_and_hauni():
-    """온보딩(1인~4인 이상)과 하우니(1인~5인 이상)가 따로 고르던 가구원 수를 한 목록으로 (docs/hauni-flow/PLAN.md P0-3).
-    하우니는 집 정보에 있는 답을 미리 눌러 두고 다시 묻지 않는다. 우리 집 질문 창은 12-17에 뺐다."""
+def test_household_options_stay_shared_after_removing_the_main_chat_shortcut():
+    """가구원 수는 공통 목록을 쓰고, 메인 하우니의 빠른 버튼은 설계하기를 연다."""
     people = (WEB / "js" / "people.js").read_text(encoding="utf-8")
     assert 'PEOPLE_OPTIONS = ["1인", "2인", "3인", "4인 이상"]' in people
     for name in ("hauni.js",):
         js = (WEB / "js" / name).read_text(encoding="utf-8")
         assert 'from "./people.js"' in js and "PEOPLE_OPTIONS" in js, name
         assert "5인 이상" not in js, name
-    assert "personaHtml(homeInfo?.profile?.people)" in REMODEL
+    quick_actions = REMODEL.split('id="botEx"', 1)[1].split("</div>", 1)[0]
+    assert re.findall(r'data-act="([^"]+)"', quick_actions) == ["design"]
 
 
 def test_hauni_hint_bubble_hides_while_previewing_a_plan():

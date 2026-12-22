@@ -313,3 +313,7 @@ def label_of(kind: str) -> str:
 
 __all__ = ["Category", "Idea", "Ideas", "PLAN_FACTOR", "PLAN_KO", "PURPOSE_KO", "Slot", "ask_ideas", "detect_purpose",
            "label_of", "plain_ko", "room_brief", "rule_ideas", "slot_sku"]
+
+
+from .hauni_scope import SCOPE_RULE  # noqa: E402  하우니 범위 밖 말은 따르지 않는다 (지예 12-22)
+SYSTEM = SYSTEM + "\n" + SCOPE_RULE

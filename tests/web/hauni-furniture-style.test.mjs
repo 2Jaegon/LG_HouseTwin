@@ -102,3 +102,52 @@ test('the same kept label and reason are listed once with a count', () => {
   assert.equal(html.match(/주방 장·설비는 주방 설계에서 바꿔요/g).length, 1);
   assert.match(html, /주방 장·설비 4개<\/b>/);
 });
+
+const designText = {
+  type: 'design_text', status: 'ready', zone_id: 'z1', message: '이 영역의 조명을 바꿀 수 있어요.',
+  unknowns: ['전원 위치 <확인 필요>'],
+  proposals: [{ title: '조명 변경', summary: '테이블은 원래대로 유지', token: 'server-proposal' }],
+};
+
+test('design text reuses the 3D card controls and displays unverified installation conditions', () => {
+  const html = furnitureCardsHtml(designText);
+  assert.match(html, /테이블은 원래대로 유지/);
+  assert.match(html, /전원 위치 &lt;확인 필요&gt;/);
+  assert.match(html, /data-fs-actions hidden/);
+});
+
+test('design text sends only the verified proposal receipt at preview and explicit apply', async () => {
+  const calls = [];
+  const { flow: legacy } = harness();
+  const flow = furnitureFlow(designText, {
+    pid: 'p1', current: () => true,
+    post: async (url, body) => { calls.push([url, body]); return { scene_state: {} }; },
+    show: () => true, restore: () => {}, applied: () => {},
+  });
+  assert.equal((await flow.apply()).why, 'none');
+  assert.equal((await flow.preview(0)).ok, true);
+  assert.deepEqual(calls, [['/api/projects/p1/design/text/preview', { token: 'server-proposal' }]]);
+  assert.equal((await flow.apply()).ok, true);
+  assert.deepEqual(calls.at(-1), ['/api/projects/p1/design/text/apply', { token: 'server-proposal' }]);
+  assert.equal(legacy.shown, null);
+});
+
+test('a newer text request can suspend actions without dropping the previous preview', async () => {
+  let available = true;
+  const calls = [];
+  const flow = furnitureFlow(designText, {
+    pid: 'p1', current: () => true, available: () => available,
+    post: async () => { calls.push('server'); return { scene_state: {} }; },
+    show: () => true, restore: () => calls.push('restore'), applied: () => {},
+    cancelled: () => calls.push('cancelled'),
+  });
+  await flow.preview(0);
+  available = false;
+  assert.equal((await flow.apply()).why, 'busy');
+  assert.equal(flow.cancel(), false);
+  assert.equal(flow.shown, 0);
+  assert.deepEqual(calls, ['server']);
+  available = true;
+  assert.equal(flow.cancel(), true);
+  assert.deepEqual(calls, ['server', 'restore', 'cancelled']);
+});

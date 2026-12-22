@@ -125,6 +125,15 @@ class Store:
             )
         return body
 
+    def replace_project_version(self, pid: str, body: dict[str, Any], expected_version: int) -> bool:
+        with self._conn(immediate=True) as c:
+            cur = c.execute(
+                "UPDATE docs SET body=?, updated_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') "
+                "WHERE kind='project' AND id=? AND json_extract(body, '$.version')=?",
+                (json.dumps(body, ensure_ascii=False), pid, expected_version),
+            )
+            return cur.rowcount == 1
+
     def put_if_absent(self, kind: str, id_: str, body: dict[str, Any], parent: str | None = None) -> bool:
         with self._conn(immediate=True) as c:
             cur = c.execute(
