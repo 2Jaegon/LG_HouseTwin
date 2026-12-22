@@ -21,6 +21,7 @@ COLOR_WORDS = {"흰": "화이트", "하얀": "화이트", "화이트": "화이�
                "핑크": "핑크", "노란": "옐로", "노랑": "옐로", "옐로": "옐로", "갈색": "모카", "모카": "모카", "브라운": "모카",
                "아이보리": "아이보리", "크림": "크림", "샌드": "샌드", "검정": "Silhouette", "어두운": "Silhouette",
                "테라코타": "테라코타", "카라멜": "카라멜", "오크": "오크", "스톤": "스톤", "마블": "마블", "린넨": "린넨"}
+TEMPERATURE_TONES = {"warm": {"크림", "아이보리", "베이지", "샌드"}, "cool": {"블루", "그레이", "그린"}}
 TONES_SHOWN = 4
 DISTINCT_DE = 10  # 색 칩끼리 이만큼(ΔE2000)은 달라야 다른 색으로 보인다
 MIN_REACH_M = 0.3  # 벽 끝이 살짝 닿기만 한 곳(모서리 너머 방)은 칠할 곳으로 묻지 않는다
@@ -52,11 +53,12 @@ def _line_walls(walls, head):
 
 
 class PaintMixin:
-    def _paint_turn(self, pid: str, prompt: str, targets: list[dict]) -> dict | None:
+    def _paint_turn(self, pid: str, prompt: str, targets: list[dict], *,
+                    kind=None, temperature=None, preferred_place=None) -> dict | None:
         """칠할 수 있는 대상(벽·문·창·영역)이 있고 칠하자는 말이면 질문을 돌려준다. 아니면 None (예전 길)"""
-        if not wants_paint(prompt) or not any(t["kind"] in ("wall", "opening", "zone") for t in targets):
+        if not (kind or wants_paint(prompt)) or not any(t["kind"] in ("wall", "opening", "zone") for t in targets):
             return None
-        kind = "floor" if FLOOR.search(prompt) and not re.search(r"벽지|도배|벽\s*색|벽을|벽에", prompt) else "wall"
+        kind = kind or ("floor" if FLOOR.search(prompt) and not re.search(r"벽지|도배|벽\s*색|벽을|벽에", prompt) else "wall")
         names, length = self._paint_places(pid)
         reach: dict[str, float] = {}
         for t in targets:
@@ -68,6 +70,9 @@ class PaintMixin:
         order = sorted((rid for rid in reach if rid in names and (rid in zones or reach[rid] >= MIN_REACH_M)), key=lambda rid: -reach[rid])
         if said:
             order = [said] + [rid for rid in order if rid != said]
+        elif preferred_place in order:
+            order.remove(preferred_place)
+            order.insert(0, preferred_place)
         if not order:
             return None
         pick = order[0]
@@ -75,7 +80,8 @@ class PaintMixin:
                  "choices": [{"id": rid, "label": names[rid], "recommended": rid == pick,
                               **({"meta": f"닿은 벽 {reach[rid]:.1f} m"} if reach.get(rid) and any(t["kind"] != "zone" for t in targets) else {})}
                              for rid in order]}
-        tone = {"key": "tone", "question": f"{'벽지' if kind == 'wall' else '바닥'} 색은요?", "choices": self._paint_tones(pid, prompt, kind)}
+        tone = {"key": "tone", "question": f"{'벽지' if kind == 'wall' else '바닥'} 색은요?",
+                "choices": self._paint_tones(pid, prompt, kind, temperature)}
         what = "벽지" if kind == "wall" else "바닥"
         head = f"{names[pick]} {what}를" if len(order) == 1 else f"{what}를"
         return {"type": "agent", "action": "paint", "kind": kind, "targets": targets, "questions": [place, tone],
@@ -108,10 +114,10 @@ class PaintMixin:
                     out[rid] = out.get(rid, 0.0) + (b - a) * ln
         return out
 
-    def _paint_tones(self, pid: str, prompt: str, kind: str) -> list[dict]:
+    def _paint_tones(self, pid: str, prompt: str, kind: str, temperature=None) -> list[dict]:
         """색 칩: 말한 색과 맞는 톤 먼저, 아니면 집 스타일 순위. 첫 칩이 추천"""
         pairs = [(f, t) for f in self.finishes if f.kind == kind for t in f.tones]
-        want = {v for k, v in COLOR_WORDS.items() if k in prompt}
+        want = {v for k, v in COLOR_WORDS.items() if k in prompt} or TEMPERATURE_TONES.get(temperature, set())
         said = [(f, t) for f, t in pairs if any(w in t.name for w in want)]
         if said:
             pick = said[:TONES_SHOWN]

@@ -369,6 +369,44 @@ def set_my_prefs(body: PrefsIn, u: dict = ME, s: Service = S):
         raise HTTPException(422, str(e))
 
 
+class BelongingFromIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    pid: Optional[str] = Field(None, max_length=60)
+    object_id: Optional[str] = Field(None, max_length=60)
+    owned_id: Optional[str] = Field(None, max_length=60)
+    home: Optional[str] = Field(None, max_length=60)
+
+
+class BelongingIn(BaseModel):
+    """내 짐 하나: 스캔에서 담은 것(scan), 보유 가전에서 담은 것(owned), 치수로 만든 모의 가전(custom)."""
+    model_config = {"extra": "forbid"}
+    id: str = Field(min_length=1, max_length=40)
+    kind: Literal["scan", "owned", "custom"]
+    category: str = Field(max_length=40)
+    label: str = Field(min_length=1, max_length=40)
+    size_m: list[float] = Field(min_length=3, max_length=3)
+    from_: Optional[BelongingFromIn] = Field(None, alias="from")
+    added_at: Optional[str] = Field(None, max_length=40)
+
+
+class BelongingsIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    items: list[BelongingIn] = Field(max_length=200)
+
+
+@app.get("/api/me/belongings")
+def my_belongings(u: dict = ME, s: Service = S):
+    return s.accounts.belongings(u["user_id"])
+
+
+@app.put("/api/me/belongings")
+def set_my_belongings(body: BelongingsIn, u: dict = ME, s: Service = S):
+    try:
+        return s.accounts.set_belongings(u["user_id"], [i.model_dump(by_alias=True, exclude_none=True) for i in body.items])
+    except ValueError as e:
+        raise HTTPException(422, str(e))
+
+
 @app.post("/api/auth/logout", status_code=204)
 def logout(authorization: Optional[str] = Header(None), s: Service = S):
     tok = _bearer(authorization)
@@ -510,6 +548,13 @@ class InstallationSurfaceIn(BaseModel):
     id: str = Field(min_length=1, max_length=100)
 
 
+class MineIn(BaseModel):
+    """내 짐을 놓을 때: 짐 번호와 이름 (core/accounts.py belongings)."""
+    model_config = {"extra": "forbid"}
+    id: str = Field(min_length=1, max_length=40)
+    label: str = Field(min_length=1, max_length=40)
+
+
 class PlaceIn(BaseModel):
     """zone_id를 주면 영역 안 자동 배치, center_xz를 주면 그 자리에 놓기."""
     model_config = {"extra": "forbid"}
@@ -524,6 +569,7 @@ class PlaceIn(BaseModel):
     slot: bool = Field(True, description="빌트인을 가까운 장 줄에 끼워 넣기 (겹친 장은 칸을 내준다)")
     strict: bool = Field(False, strict=True)
     installation_surface: Optional[InstallationSurfaceIn] = None
+    mine: Optional[MineIn] = None
 
 
 class PoseIn(BaseModel):
@@ -1276,7 +1322,7 @@ def place(pid: str, body: PlaceIn, s: Service = S):
     if body.center_xz is not None:
         exact = {"strict": True, "installation_surface": body.installation_surface.model_dump() if body.installation_surface else None} if body.strict else {}
         return s.place_at(pid, body.sku, body.center_xz, body.yaw_rad, body.snap, body.color, size_m=body.size_m, base_m=body.base_m, slot=body.slot,
-                          **exact)
+                          mine=body.mine.model_dump() if body.mine else None, **exact)
     if body.strict:
         raise HTTPException(422, "확정할 위치를 먼저 선택해 주세요")
     if body.zone_id is None:
@@ -1289,11 +1335,12 @@ class AutoPlaceIn(BaseModel):
     sku: str
     color: Optional[str] = None
     size_m: Optional[list[float]] = Field(None, min_length=3, max_length=3, description="꾸미기 가구 크기 (m, 폭·높이·깊이)")
+    mine: Optional[MineIn] = None
 
 
 @app.post("/api/projects/{pid}/auto-place")
 def auto_place(pid: str, body: AutoPlaceIn, s: Service = S):
-    return s.auto_place(pid, body.sku, body.color, body.size_m)
+    return s.auto_place(pid, body.sku, body.color, body.size_m, mine=body.mine.model_dump() if body.mine else None)
 
 
 @app.post("/api/projects/{pid}/auto-spot")

@@ -1,12 +1,12 @@
 // 보기만 분류한다. 상품·설계 선택·실제 배치 데이터는 이곳에서 바꾸지 않는다.
-export const LIBRARY_TABS=[['cart','담은 것'],['all','전체'],['lg','LG 가전'],['furniture','가구'],['builtin','빌트인'],['decor','소품'],['finish','벽지·바닥']];
+export const LIBRARY_TABS=[['cart','담은 것'],['mine','내 짐'],['all','전체'],['lg','LG 가전'],['furniture','가구'],['builtin','빌트인'],['decor','소품'],['finish','벽지·바닥']];
 export const BUILTIN_GROUPS=[['cabinets','가전 맞춤장'],['furniture','빌트인 가구'],['appliances','빌트인 가전']];
 export const FURNITURE_GROUPS=[['all','전체 가구'],['furniture','일반 가구'],['storage','수납·선반']];
-// '담은 것'은 탭 줄이 아니라 하우니 입구 옆 단추 (일곱 개는 PC 왼쪽 판 한 줄에 안 들어간다)
-export const libraryTabsHtml=()=>LIBRARY_TABS.filter(([id])=>id!=='cart').map(([id,label])=>`<button role="tab" data-tab="${id}">${label}</button>`).join('');
+// '담은 것'·'내 짐'은 탭 줄이 아니라 하우니 입구 옆 단추 (일곱 개는 PC 왼쪽 판 한 줄에 안 들어간다)
+export const libraryTabsHtml=()=>LIBRARY_TABS.filter(([id])=>!['cart','mine'].includes(id)).map(([id,label])=>`<button role="tab" data-tab="${id}">${label}</button>`).join('');
 
 // 카테고리와 가전 선택 수량에 관계없이 같은 하우니 초안으로 들어간다.
-export const catalogDesignEntryHtml=()=>`<button type="button" class="run-cta" data-hd-open disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M4 20V11h7v9M13 20V4h7v16M4 15h7M16 9v2M7 13v1"/></svg><span><b>하우니와 설계하기</b></span></button><button type="button" class="cart-cta" data-tab="cart" aria-selected="false">담은 것</button>`;
+export const catalogDesignEntryHtml=()=>`<button type="button" class="run-cta" data-hd-open disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M4 20V11h7v9M13 20V4h7v16M4 15h7M16 9v2M7 13v1"/></svg><span><b>하우니와 설계하기</b></span></button><button type="button" class="cart-cta" data-tab="cart" aria-selected="false">담은 것</button><button type="button" class="cart-cta" data-tab="mine" aria-selected="false" title="내 짐: 스캔에서 찾은 가구·가전, 보유 가전, 치수로 만든 모의 가전을 모아 다른 집에도 놓아요">내 짐</button>`;
 
 // 같은 노드를 옮겨 카드의 이벤트·선택을 보존한다. 로딩 순서는 표시 순서가 아니다.
 export function arrangeCatalogSections(tab,{body,side,products,decor,lighting,curtain},ready=true){
