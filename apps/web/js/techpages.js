@@ -301,7 +301,7 @@ export async function technician(pid) {
   viewer.setAimWalls?.(true); // 벽도 눌러 고른다 (앞에 물건이 있으면 그 물건)
   cleanup.push(() => viewer.dispose());
   // 고객이 고른 꾸밈(맞춤장 마감·벽지·바닥·조명·커튼·문 디자인)을 고객 편집기와 같은 자료로 그린다. 마감표를 안 받으면 맞춤장이 기본색으로 나왔다 (지예 12-22)
-  const looks = Promise.all(["/api/cabinet/kinds", "/api/finishes", "/api/ceiling-lights/models", "/api/curtains/models"].map((u) => api(u).catch(() => null)));
+  const looks = Promise.all([api("/api/cabinet/kinds"), api("/api/finishes"), api("/api/ceiling-lights/models"), api("/api/curtains/models")].map((q) => q.catch(() => null)));
   let FIN = [], lightModels = [], curtainModels = [], cabLabel = {}, rooms = { rooms: [], sides: {} }, zoneList = [];
   const doors = mountDoors({ pid, viewer, project: () => p, room: () => room, refresh: () => load(), draw: () => { if (p && room) drawScene(); },
     renderInspector: () => {}, labelOf: (x) => x.placement_id ? x.name || x.sku : OBJ[x.category] || x.category || x.object_id, closed: () => {} });
