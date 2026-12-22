@@ -1906,6 +1906,16 @@ export async function customer(pid) {
       viewer.load(apiUrl(`/api/projects/${pid}/files/scene.glb`));
     }
   };
+  const saveRunScene = (resp) => {
+    const owned = resp.scene_state.home?.owned;
+    if (homeInfo && owned && JSON.stringify(owned) !== JSON.stringify(realState?.home?.owned)) {
+      homeInfo = { ...homeInfo, owned };
+    }
+    realState = resp.scene_state;
+    setRunScene(realState);
+    if (Number.isInteger(resp.version)) project.version = resp.version;
+    document.dispatchEvent(new Event("lgb:changed"));
+  };
   const openSelectedRun = (start = {}, opts = {}) => {
     if (!cabPresets || !project || !room) { toast("맞춤가구 목록을 아직 못 불러왔어요", true); return; }
     start=planningEntryStart(start);
@@ -1962,7 +1972,7 @@ export async function customer(pid) {
       inside: (id, box) => viewer.setCabInside?.(id, box),
       restore: (end) => { try { if (end) markReviewFurniture(null); if (realState) setRunScene(realState); draw(); } finally { if (end) endRun(); } },
       // 모듈 하나를 놓거나 저장할 때마다: 저장된 장면을 원래 장면으로 삼는다 (취소해도 이미 놓은 것은 남는다)
-      saved: (resp) => { realState = resp.scene_state; setRunScene(realState); if(Number.isInteger(resp.version))project.version=resp.version;document.dispatchEvent(new Event("lgb:changed")); },
+      saved: saveRunScene,
       runs: () => (realState || project.scene_state).cab_runs || [],
       assembly: () => (realState || project.scene_state).kitchen_assembly || null,
       confirmed: async (_resp, msg) => {
@@ -6879,7 +6889,7 @@ export async function customer(pid) {
     if (studio.dataset.view !== '3d') setView('3d');
     return true;
   };
-  const showMainReply = async (wait, d, { current, retry, clearFocus }) => {
+  const showMainReply = async (wait, d, { current, retry, clearFocus, guidedEditor = null }) => {
     wait.dataset.mainHauni = d.status;
     const head = `<p>${esc(d.message).replace(/\n/g, '<br>')}</p>`;
     const warnings = (d.warnings || []).map(w => typeof w === 'string' ? w : [w.label, w.reason || w.message].filter(Boolean).join(' · '));
@@ -6926,7 +6936,8 @@ export async function customer(pid) {
       return;
     }
     const turn = mainTurnNumber, action = d.edit_action;
-    const label = preview ? '이대로 바꾸기' : ({ remove: '이 가구 치우기', bulk_remove: '가구·가전 치우기', undo: '이 작업 되돌리기', clear_scene: '모두 치우기' }[action] || '이 변경 적용');
+    const bulkLabel = d.bulk_scope === 'appliances' ? '가전 치우기' : '가구·가전 치우기';
+    const label = preview ? '이대로 바꾸기' : ({ remove: '이 가구 치우기', bulk_remove: bulkLabel, undo: '이 작업 되돌리기', clear_scene: '모두 치우기' }[action] || '이 변경 적용');
     const details = [...(d.targets || []).map(target => target.label), ...(d.changes || []).map(change => change.label), ...warnings, ...(d.unknowns || [])];
     if (details.length) wait.innerHTML += `<ul class="fs-kept">${details.map(line => `<li>${esc(line)}</li>`).join('')}</ul>`;
     if (preview) wait.innerHTML += '<p class="hint-sm" data-main-preview-note>3D 미리보기 · 적용 전에는 저장하지 않아요.</p>';
@@ -6947,7 +6958,10 @@ export async function customer(pid) {
         wait.innerHTML = '<p>편집 상태가 바뀌었어요. 변경할 내용을 다시 말씀해 주세요.</p>';
         return;
       }
-      if (runEd) { toast('열린 편집기를 닫고 변경할 내용을 다시 말씀해 주세요'); return; }
+      if (runEd && (runEd !== guidedEditor || runEd.writing?.())) {
+        toast('열린 편집기의 작업을 마친 뒤 변경할 내용을 다시 말씀해 주세요');
+        return;
+      }
       mainApplying = true;
       apply.disabled = true;
       try {
@@ -6960,7 +6974,12 @@ export async function customer(pid) {
           else if (action === 'undo' && undoStack.at(-1)?.kind === 'asmUndo') {
             undoStack.pop(); redoStack.push({ kind: 'asmRedo' }); syncUndo();
           }
-          await refresh(true);
+          if (guidedEditor && runEd === guidedEditor && result.scene_state) {
+            clearDesignTextTurn();
+            saveRunScene(result);
+            guidedEditor.refreshPlanningContext?.();
+            draw();
+          } else await refresh(true);
         }
       } catch {
         if (preview) clearMainPreview(wait);
@@ -7031,7 +7050,7 @@ export async function customer(pid) {
     };
     try {
       if(ed?.writing?.()){wait.innerHTML='<p>설계를 적용하고 있어요. 완료된 뒤 다음 요청을 말해 주세요.</p>';return;}
-      const useDesignText = designText && scope?.design_text_enabled !== false;
+      const useDesignText = designText && (scope?.design_text_enabled !== false || scope?.guided_clear);
       if (ed?.kitchenStyleActive?.() && (image || prompt && !useDesignText && !cabTalk && !marks.length)) {
         const styleCurrent = image ? photoCurrent
           : () => runEd === ed && ed.regionToken() === sentRegion && ed.draftRev() === sentRev;
@@ -7095,6 +7114,15 @@ export async function customer(pid) {
       } } : {};
       const d = await post(`/api/projects/${pid}/assist`, { prompt, ...(image ? { image } : {}), kitchen_active: kit.active(), ...(draft && (!image || areaPhoto) ? { design: draft } : {}), ...(Object.keys(aim).length ? { aim_at: aim } : {}), ...(cabNow && !marks.length ? { cab: cabNow } : {}), ...extra, ...textOptions, ...mainOptions });
       if (isOutOfScope(d)) { showScope(wait, d); return; }
+      if (designText && d.guided_clear && d.type === 'main_hauni') {
+        if (!textCurrent()) { wait.innerHTML = '<p>영역이나 설계 조건이 바뀌었어요. 현재 초안에서 다시 요청해 주세요.</p>'; return; }
+        if (d.status !== 'retry') mainTurnNumber++;
+        await showMainReply(wait, d, { current: textCurrent, guidedEditor: ed, retry: () => {
+          if (textCurrent()) void ask(prompt, null, extra, wait, ed);
+          else toast('영역이나 설계 조건이 바뀌었어요. 현재 초안에서 다시 요청해 주세요');
+        } });
+        return;
+      }
       if (modelFirst) {
         if (!mainCurrent()) { wait.innerHTML = '<p>편집 상태가 바뀌었어요. 현재 상태에서 다시 요청해 주세요.</p>'; return; }
         if (d.status !== 'retry') {

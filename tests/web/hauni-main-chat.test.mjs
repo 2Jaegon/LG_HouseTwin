@@ -197,6 +197,28 @@ test('blocked main edits report the preserved target and the actual reason', asy
   assert.doesNotMatch(wait.innerHTML, /\[object Object\]|data-main-apply/);
 });
 
+test('guided appliance removal confirms first and refreshes the scene inside the same draft', async () => {
+  const calls = [];
+  const buttons = { '[data-main-apply]': {}, '[data-main-cancel]': {} };
+  const editor = { skus: ['FRIDGE'], writing: () => false, refreshPlanningContext: () => calls.push('context') };
+  const scene = { placements: [] };
+  const show = editorFunction('showMainReply', {
+    esc: String, pid: 'copy', runEd: editor, mainTurnNumber: 1, mainApplying: false, botForm: { dataset: {} },
+    post: async (_path, body) => { calls.push(body.token); return { changed: true, undo: true, scene_state: scene }; },
+    remember: item => calls.push(item.kind), refresh: () => assert.fail('saved scene can update the open editor'),
+    clearDesignTextTurn: () => calls.push('cancel-preview'), saveRunScene: result => calls.push(result.scene_state),
+    draw: () => calls.push('draw'),
+  });
+  const wait = { innerHTML: '', dataset: {}, querySelector: selector => buttons[selector] };
+  await show(wait, { status: 'edit_confirmation', message: '주방 가전을 치울까요?', edit_action: 'bulk_remove',
+    bulk_scope: 'appliances', turn_token: 'scoped' }, { guidedEditor: editor, current: () => true });
+  assert.match(wait.innerHTML, />가전 치우기</);
+  assert.deepEqual(calls, []);
+  await buttons['[data-main-apply]'].onclick();
+  assert.deepEqual(calls, ['scoped', 'asmUndo', 'cancel-preview', scene, 'context', 'draw']);
+  assert.deepEqual(editor.skus, ['FRIDGE']);
+});
+
 test('a main 3D preview displays a transient scene and cancels without writing', async () => {
   const shown = [], dismissed = [], posts = [];
   const scene = { placements: [{ placement_id: 'selected' }] };

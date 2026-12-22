@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
+import re
 import secrets
 import time
 
@@ -13,6 +14,7 @@ from recommender.furniture_style import STYLE_KO
 from . import ai_main_hauni, hauni_main_scene as scene, hauni_scope
 from .accounts import Conflict
 from .combos import parse_photo
+from .objhash import tokens
 
 LOG = logging.getLogger(__name__)
 POINT_ACTIONS = {"remove", "move", "rotate"}
@@ -25,6 +27,14 @@ PHOTO_FINISH_KIND = "main_photo_finish"
 
 def reply(status, message, trace, **kwargs):
     return {"type": "main_hauni", "status": status, "message": message, "trace_id": trace, **kwargs}
+
+
+def guided_appliance_clear_request(prompt):
+    """Send likely scene removal to the model without intercepting appliance selection answers."""
+    return (not tokens(prompt)
+            and bool(re.search(r"가전|전자\s*제품|appliances?", prompt, re.I))
+            and bool(re.search(r"치우|치워|제거|삭제|없애|비워|빼|remove|clear", prompt, re.I))
+            and not re.search(r"목록|후보|추천(?:한|받은)?\s*가전|담은\s*가전|고른\s*가전|선택한\s*가전", prompt))
 
 
 def _photo_finish_key(pid, prompt, photo):
@@ -115,7 +125,7 @@ class MainHauniMixin:
                 turns.popitem(last=False)
         return {**result, "turn_token": token}
 
-    def main_chat_turn(self, pid, prompt, chat, *, image=None):
+    def main_chat_turn(self, pid, prompt, chat, *, image=None, guided_clear=None):
         from .service import Invalid
 
         prompt = prompt.strip()
@@ -128,6 +138,8 @@ class MainHauniMixin:
         version = project["version"]
         zones = {z["zone_id"]: {"zone_id": z["zone_id"], "purpose": z["purpose"],
                                 "name": z.get("name") or z["purpose"]} for z in self.list_zones(pid)}
+        if guided_clear is not None and guided_clear["zone_id"] not in zones:
+            return reply("clarify", "기존 가전을 치울 영역을 먼저 골라 주세요.", trace)
         reference = photo_key = None
         if image:
             try:
@@ -173,6 +185,8 @@ class MainHauniMixin:
                                     if reference else None,
             "can_undo": bool((project["scene_state"].get("asm_history") or {}).get("past")),
         }
+        if guided_clear is not None:
+            context["guided_clear_zone"] = zones[guided_clear["zone_id"]]
         try:
             decision = ai_main_hauni.decide(context, trace)
         except ai_main_hauni.ModelFailed:
@@ -181,6 +195,13 @@ class MainHauniMixin:
                  len(decision.targets), decision.design.stage if decision.design else "-")
         if self.get_project(pid)["version"] != version:
             return reply("retry", "그 사이 집 상태가 바뀌었어요. 현재 화면에서 다시 시도해 주세요.", trace)
+        if guided_clear is not None:
+            zone_id = guided_clear["zone_id"]
+            if decision.action != "bulk_remove" or decision.bulk_scope not in {"appliances", "both"}:
+                return reply("clarify", "현재 3D에 놓인 가전을 모두 치울지 말씀해 주세요.", trace)
+            if decision.zone_id not in (None, zone_id):
+                return reply("clarify", "가전을 치울 영역을 3D에서 먼저 골라 주세요.", trace)
+            decision = decision.model_copy(update={"zone_id": zone_id})
         if decision.zone_id and decision.zone_id not in zones:
             return reply("clarify", "이 집에 등록된 영역 중에서 어디를 바꿀지 골라 주세요.", trace)
         zone = zones.get(decision.zone_id)
@@ -305,8 +326,10 @@ class MainHauniMixin:
                 return reply("blocked", "번호로는 화면에 놓은 제품·장·가구를 고칠 수 있어요.", trace), None
             refs = [focus["ref"]]
 
-        if action == "bulk_remove" and decision.bulk_scope in {"furniture", "both"}:
+        if action == "bulk_remove":
             scope = decision.bulk_scope
+            if not scope:
+                return reply("clarify", "가구만, 가전만, 아니면 둘 다 치울까요?", trace), None
             try:
                 preview = self._clear_current_scene(pid, expected_version=version, main=True, scope=scope, zone_id=zone)
             except (Invalid, Conflict) as error:
@@ -316,35 +339,23 @@ class MainHauniMixin:
             picks = set(map(tuple, preview["target_ids"]))
             return reply("edit_confirmation", preview["message"], trace,
                          targets=[t for t in targets if (t["kind"], t["id"]) in picks],
-                         edit_action=action), {"action": "clear_all", "scope": scope, "zone_id": zone}
+                         edit_action=action, bulk_scope=scope), {"action": "clear_all", "scope": scope, "zone_id": zone}
 
-        skipped = []
-        if action == "bulk_remove":
-            if not decision.bulk_scope:
-                return reply("clarify", "가구만, 가전만, 아니면 둘 다 치울까요?", trace), None
-            picks = scene.bulk_targets(targets, zone, scope=decision.bulk_scope)
-            skipped = scene.bulk_skipped(targets, zone, scope=decision.bulk_scope)
-            if not picks:
-                message = "선택한 범위에서 바로 치울 수 있는 대상이 없어요."
-                return reply("blocked", message, trace, warnings=skipped), None
-        else:
-            chosen = [by_ref[ref] for ref in refs if ref in by_ref and by_ref[ref]["visible"]]
-            if len(chosen) != len(refs) or (zone and any(t["zone_id"] not in (zone, None) for t in chosen)):
-                return reply("clarify", "선택한 영역 안에 있는 대상을 말씀해 주세요.", trace), None
-            picks = [(t["kind"], t["id"]) for t in chosen]
-            if not picks:
-                return reply("clarify", "어느 물건인지 이름이나 위치를 말씀해 주세요.", trace), None
+        chosen = [by_ref[ref] for ref in refs if ref in by_ref and by_ref[ref]["visible"]]
+        if len(chosen) != len(refs) or (zone and any(t["zone_id"] not in (zone, None) for t in chosen)):
+            return reply("clarify", "선택한 영역 안에 있는 대상을 말씀해 주세요.", trace), None
+        picks = [(t["kind"], t["id"]) for t in chosen]
+        if not picks:
+            return reply("clarify", "어느 물건인지 이름이나 위치를 말씀해 주세요.", trace), None
         if action == "move" and not (decision.right_cm or decision.forward_cm):
             return reply("clarify", "어느 방향으로 몇 cm 옮길까요?", trace), None
         if action == "rotate" and decision.turn_deg == 0:
             return reply("clarify", "어느 방향으로 몇 도 돌릴까요?", trace), None
 
-        command = {"action": "remove" if action == "bulk_remove" else action, "target_ids": picks,
+        command = {"action": action, "target_ids": picks,
                    "right_cm": decision.right_cm or 0, "forward_cm": decision.forward_cm or 0,
                    "turn_deg": decision.turn_deg if decision.turn_deg is not None else 90,
                    "pointed": pointed}
-        if action == "bulk_remove":
-            command["bulk"] = True
         try:
             preview = scene.operate(self, pid, version=version, **command)
         except (Invalid, Conflict) as error:
@@ -352,7 +363,7 @@ class MainHauniMixin:
         if not preview["ok"]:
             return reply("blocked", preview["message"], trace, targets=preview["targets"]), None
         return reply("edit_confirmation", preview["message"], trace, targets=preview["targets"],
-                     warnings=preview["warnings"] + skipped, edit_action=action), command
+                     warnings=preview["warnings"], edit_action=action), command
 
     def _main_products(self, pid, prompt, trace, decision):
         intent = decision.catalog
