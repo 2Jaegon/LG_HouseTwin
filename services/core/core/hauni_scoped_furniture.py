@@ -33,10 +33,10 @@ def issue(code, message, target_id=None):
     return {"code": code, "message": message, **({"target_id": target_id} if target_id else {})}
 
 
-def locked_ids(state):
+def locked_ids(state, *, keep_owned=True):
     locked = set(state.get("locked") or ())
     for owned in (state.get("home") or {}).get("owned") or []:
-        if owned.get("keep") or owned.get("locked"):
+        if owned.get("locked") or (keep_owned and owned.get("keep")):
             locked.update(owned[k] for k in ("id", "object_id", "placement_id") if owned.get(k))
     locked.update(x["placement_id"] for x in state["placements"] if x.get("locked"))
     return locked

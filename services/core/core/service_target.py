@@ -77,13 +77,17 @@ class TargetMixin:
         if expected_version is not None and version != expected_version:
             raise Conflict("그 사이 집이 바뀌었어요. 대상을 다시 확인해 주세요")
         state = before["scene_state"]
+        owned_ids = set()
+        owned_count = 0
         if main:
             from .hauni_main_scene import clear_targets
 
             rows = clear_targets(self, room, before, scope, zone_id)
             ids = {r["id"] for r in rows if r["kind"] == "placement"}
             objects = [r["id"] for r in rows if r["kind"] == "object"]
-            locks = locked_ids(state)
+            owned_ids = {r["id"] for r in rows if r["kind"] == "owned"}
+            owned_count = sum(r["kind"] == "owned" and not r["represents_selected_item"] for r in rows)
+            locks = locked_ids(state, keep_owned=scope == "furniture")
             locks.update(cab["placement_id"] for run in (state.get("kitchen_assembly") or {}).get("runs", [])
                          for cab in run.get("cabinets", []) if cab.get("locked") and cab.get("placement_id"))
         else:
@@ -93,28 +97,31 @@ class TargetMixin:
             fixtures = {"stairs", "fireplace", "toilet", "bathtub"}
             objects = [o.object_id for o in room.objects if o.object_id not in hidden and o.category not in fixtures]
             locks = set(state.get("locked") or [])
-        count = len(ids) + len(objects)
+        count = len(ids) + len(objects) + owned_count
         if not count:
             return {"type": "message", "message": "선택한 범위에 치울 물건이 없어요."
                     if main else "3D 화면에 치울 가구와 가전이 없어요."}
-        if (ids | set(objects)) & locks:
+        if (ids | set(objects) | owned_ids) & locks:
             return {"type": "message", "message": "잠긴 물건이 있어요. 잠금을 풀고 다시 요청해 주세요."
                     if main else "고정한 가구나 가전이 있어요. 고정을 풀고 다시 요청해 주세요."}
 
         if main:
             from .hauni_scoped_furniture import DEPENDENT
 
-            if any(owned.get("placement_id") in ids or (owned.get("place") or {}).get("host_id") in ids
+            if any(owned["id"] not in owned_ids and (
+                    owned.get("placement_id") in ids or owned.get("object_id") in objects
+                    or (owned.get("place") or {}).get("host_id") in ids)
                    for owned in self._home(before)["owned"]):
                 return {"type": "message", "message": "가진 가전과 연결된 항목이 있어요. 가전 연결 상태를 먼저 확인해 주세요."}
             hosts = ids | set(objects)
-            if any(any(row.get(key) in hosts for key in DEPENDENT)
+            guarded = DEPENDENT if scope != "appliances" else tuple(k for k in DEPENDENT if k != "host_of")
+            if any(any(row.get(key) in hosts for key in guarded)
                    and row["placement_id"] not in ids for row in state["placements"]):
                 return {"type": "message", "message": "함께 남을 물건이 연결돼 있어요. 연결 상태를 먼저 확인해 주세요."}
         label = "가구와 가전"
         if main:
-            kinds = ["가구"]
-            if scope == "both":
+            kinds = [] if scope == "appliances" else ["가구"]
+            if scope in {"appliances", "both"}:
                 kinds.append("가전")
             elif any(r["appliance"] for r in rows):
                 kinds.append("장에 연결된 가전")
@@ -123,11 +130,16 @@ class TargetMixin:
             label = "·".join(kinds)
         if confirmed_version != version:
             prefix = "그 사이 집이 바뀌었어요. " if confirmed_version is not None else ""
+            area = "현재 3D"
+            if zone_id:
+                area = self.get_zone(pid, zone_id).get("name") or "선택 영역"
             proposal = {"type": "scene_clear", "version": version,
-                        "message": f"{prefix}현재 3D의 {label} {count}개를 치울까요? "
+                        "message": f"{prefix}{area}의 {label} {count}개를 치울까요? "
                                    f"{'도면의 ' if main else ''}벽·문·창은 그대로예요."}
             if main:
-                proposal["target_ids"] = [(r["kind"], r["id"]) for r in rows]
+                proposal["target_ids"] = [(r["kind"], r["id"]) for r in rows if not r.get("represents_selected_item")]
+            if owned_ids:
+                proposal["message"] += " 보유 가전의 등록 정보는 그대로예요."
             return proposal
 
         if main:
@@ -138,6 +150,16 @@ class TargetMixin:
             self._hidden(after).extend(objects)
             self._tidy_groups(after)
         cleared = after["scene_state"]
+        if scope == "appliances":
+            for row in cleared["placements"]:
+                if row.get("host_of") in ids:
+                    row.pop("host_of")
+        if owned_ids:
+            for owned in cleared["home"]["owned"]:
+                if owned["id"] in owned_ids:
+                    owned["place"] = None
+                    owned.pop("placement_id", None)
+                    owned.pop("object_id", None)
         if ids and (not main or (zone_id is None and scope == "both")):
             for key in ("cab_runs", "kitchen_assembly", "kitchen"):
                 cleared.pop(key, None)
@@ -148,11 +170,15 @@ class TargetMixin:
         self._rejudge_all(room, after)
         if main:
             validate_survivors(before, after, [{"op": "remove", "placement_id": ident} for ident in ids])
-        self._asm_remember(before, after)
+        self._asm_remember(before, after, home=bool(owned_ids))
         self._save_project(after, expected_version=expected_version)
         self._rebuild(pid)
-        return {"type": "target_edit", "changed": True, "undo": True,
-                "message": f"{label} {count}개를 치웠어요. 되돌리기로 한 번에 복구할 수 있어요."}
+        result = {"type": "target_edit", "changed": True, "undo": True,
+                  "message": f"{label} {count}개를 치웠어요. 되돌리기로 한 번에 복구할 수 있어요."}
+        if main:
+            current = self.get_project(pid)
+            result.update(version=current["version"], scene_state=current["scene_state"])
+        return result
 
     def _target_turn(self, pid: str, prompt: str, aim: dict | None = None, *, design_zone=None) -> dict | None:
         """'#번호'가 있으면 그 대상 고치기. 없으면 None (예전 하우니 길)"""

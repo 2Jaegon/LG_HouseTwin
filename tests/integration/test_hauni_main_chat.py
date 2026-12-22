@@ -329,6 +329,77 @@ def test_main_bulk_confirm_clears_placed_and_scanned_furniture_and_appliances(li
     assert not restored.get("hidden_objects")
 
 
+@pytest.mark.parametrize("guided", [False, True])
+def test_appliance_clear_removes_fixed_appliances_and_keeps_the_draft_and_cabinets(living, monkeypatch, guided):
+    from core import ai_main_hauni
+    from core.models import RoomObject
+
+    client, svc, pid, zone = living
+    cabinet = svc.add_cabinet(pid, "fridge", sku="G646GBB341", center_xz=[1.0, 3.7], yaw_rad=0)["placement"]["placement_id"]
+    washer = svc.place_at(pid, "DEMO-WM-01", [5.15, 1.2], snap=False, slot=False)["placement"]["placement_id"]
+    room = svc.get_room(pid)
+    oven = RoomObject.model_validate({
+        "object_id": "scan_oven", "category": "oven", "bbox_m": {"w": .6, "h": .6, "d": .55},
+        "position": [1.8, 1.2, 3.9], "yaw_rad": 0,
+    })
+    svc._save_room(pid, room.model_copy(update={"objects": [*room.objects, oven]}))
+    if guided:
+        svc.update_zone(pid, zone, polygon_m=[[0, 0], [3.4, 0], [3.4, 4.5], [0, 4.5]])
+    project = svc.get_project(pid)
+    state = project["scene_state"]
+    inside = next(item["placement_id"] for item in state["placements"] if item.get("in_cab") == cabinet)
+    planned = [{"sku": "G646GBB341", "category": "refrigerator"}]
+    home = svc._home(project)
+    home["profile"]["planned"] = planned
+    home["owned"].append({"id": "owned_oven", "category": "oven", "keep": True, "object_id": oven.object_id,
+                          "place": {"center_xz": [1.8, 3.9], "yaw_rad": 0, "zone_id": zone}})
+    state["home"] = home
+    svc._save_project(project)
+    monkeypatch.setenv("HAUNI_LLM_DESIGN_DEV", "0")
+
+    def decide(context, _):
+        if guided:
+            assert context["guided_clear_zone"]["zone_id"] == zone
+        return model_decision("bulk_remove", bulk_scope="appliances")
+
+    monkeypatch.setattr(ai_main_hauni, "decide", decide)
+    draft = {"area_first": True, "scope": "space", "zone_id": zone, "skus": ["G646GBB341"]}
+    payload = {"design": draft, "design_text": {}} if guided else {"main_chat": {}}
+
+    def send():
+        res = client.post(f"/api/projects/{pid}/assist", json={
+            "prompt": "고정된 가전도 전부 치워줘", **payload,
+        })
+        assert res.status_code == 200, res.text
+        return res.json()
+
+    svc.set_locked(pid, inside)
+    locked = svc.get_project(pid)
+    assert send()["status"] == "blocked"
+    assert svc.get_project(pid) == locked
+    svc.set_locked(pid, inside, False)
+    before = svc.get_project(pid)["scene_state"]
+    pending = send()
+    assert pending.get("guided_clear", False) == guided
+    assert (pending["status"], pending["bulk_scope"]) == ("edit_confirmation", "appliances"), pending
+    assert {inside, oven.object_id} <= {row["id"] for row in pending["targets"]}
+    assert svc.get_project(pid)["scene_state"] == before
+    applied = execute(living, pending["turn_token"])
+    assert applied.status_code == 200, applied.text
+    after = applied.json()["scene_state"]
+    ids = {row["placement_id"] for row in after["placements"]}
+    assert cabinet in ids and inside not in ids
+    assert (washer in ids) == guided
+    assert oven.object_id in after["hidden_objects"] and "sofa1" not in after["hidden_objects"]
+    assert after["home"]["profile"]["planned"] == planned
+    assert after["home"]["owned"][0]["id"] == "owned_oven" and after["home"]["owned"][0]["place"] is None
+    svc.assembly_undo(pid)
+    restored = svc.get_project(pid)["scene_state"]
+    assert restored["placements"] == before["placements"]
+    assert restored["home"] == before["home"]
+    assert oven.object_id not in restored.get("hidden_objects", ())
+
+
 def test_main_photo_failure_keeps_project_and_does_not_call_legacy(living, monkeypatch):
     client, service, pid, _ = living
     before = service.get_project(pid)

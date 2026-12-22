@@ -106,6 +106,8 @@ SYSTEM = """너는 LG HouseTwin 메인 하우니야. 사용자 요청의 의미�
   '가전 전부 치워줘'는 appliances, '가구 가전 치워줘'나 '가구와 가전 모두 치워줘'는 both다.
   가구 전체 치우기에는 붙박이장·아일랜드와 3D에 놓인 고정 구조물도 들어간다.
   장과 함께 치울 빌트인 가전은 서버가 판정한다. 도면의 벽·문·창을 치우는 요청으로 바꾸지 않는다.
+  '고정돼 있는 가전까지 다 빼줘'는 appliances다. guided_clear_zone이 있으면 그 영역의 3D 배치를 해석한다.
+  설문이나 추천 카드에 고른 제품을 빼 달라는 말은 3D 치우기가 아니므로 clarify로 확인한다.
   영역을 명시한 경우만 zone_id를 쓴다. 하나만 짚은 요청에는 사용하지 않는다.
 - catalog는 한 가지 가전의 제품 찾기에만 쓴다. '600L 넘는 냉장고'는 refrigerator, capacity_min=600,
   capacity_min_exclusive=true. '600L 이상'은 capacity_min_exclusive=false. '미만'과 '이하'는
