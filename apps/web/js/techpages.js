@@ -12,6 +12,10 @@ import { planView } from "./plan.js";
 import { viewTurnDeg } from "./planmath.js";
 import { withZoneNames, wallNames, wallLength } from "./wallnames.js";
 import { homeMarks, PIN_KIND, PIN_STATUS } from "./homeinfo.js";
+import { setCabinetKinds } from "./cabinet3d.js";
+import { finishLook } from "./areas.js";
+import { objectLooks } from "./furncolors.js";
+import { mountDoors } from "./doors.js";
 import { installCheck, wallTable, WALL_HEAD, floorplanBox, uploadFloorplan, PLAN_ACCEPT, BY } from "./pages.js";
 
 const OPEN = ["requested", "assigned", "scheduled"], DONE = ["scanned", "designed", "installed"];
@@ -296,15 +300,21 @@ export async function technician(pid) {
   });
   viewer.setAimWalls?.(true); // 벽도 눌러 고른다 (앞에 물건이 있으면 그 물건)
   cleanup.push(() => viewer.dispose());
+  // 고객이 고른 꾸밈(맞춤장 마감·벽지·바닥·조명·커튼·문 디자인)을 고객 편집기와 같은 자료로 그린다. 마감표를 안 받으면 맞춤장이 기본색으로 나왔다 (지예 12-22)
+  const looks = Promise.all(["/api/cabinet/kinds", "/api/finishes", "/api/ceiling-lights/models", "/api/curtains/models"].map((u) => api(u).catch(() => null)));
+  let FIN = [], lightModels = [], curtainModels = [], cabLabel = {}, rooms = { rooms: [], sides: {} }, zoneList = [];
+  const doors = mountDoors({ pid, viewer, project: () => p, room: () => room, refresh: () => load(), draw: () => { if (p && room) drawScene(); },
+    renderInspector: () => {}, labelOf: (x) => x.placement_id ? x.name || x.sku : OBJ[x.category] || x.category || x.object_id, closed: () => {} });
   const setN = (k, n, tone = "") => { const s = document.querySelector(`[data-n="${k}"]`); if (s) { s.textContent = n ?? ""; s.className = `tab-n${tone ? ` ${tone}` : ""}`; } };
   const side = document.getElementById("side");
   let p = null, room = null, deg = 0, names = {}, ic = null, notes = [], sel = null, stage = "3d", focusWall = false, home = null, utilOnly = false;
   const placements = () => p?.scene_state.placements || [];
   const icItem = (id) => ic?.items?.find((x) => x.placement_id === id);
+  const plName = (x) => icItem(x?.placement_id)?.name || x?.name || cabLabel[x?.cab?.kind] || x?.sku; // 맞춤장은 decor:cab_… 대신 '하부장'처럼
   /** 요소 이름 (메모에 같이 남긴다: 벽을 고쳐 id가 바뀌어도 어디였는지 알게) */
   const labelOf = ({ kind, id }) => {
     if (kind === "wall") return names[id]?.name || "벽";
-    if (kind === "placement") { const x = placements().find((q) => q.placement_id === id); return icItem(id)?.name || x?.name || x?.sku || "제품"; }
+    if (kind === "placement") { const x = placements().find((q) => q.placement_id === id); return plName(x) || "제품"; }
     if (kind === "object") { const o = room.objects.find((q) => q.object_id === id); return OBJ[o?.category] || o?.category || "가구"; }
     const o = room.openings.find((q) => q.opening_id === id);
     return `${OPENING_KO[o?.type] || "문·창"}${o?.wall_id && names[o.wall_id] ? ` (${names[o.wall_id].name})` : ""}`;
@@ -321,6 +331,9 @@ export async function technician(pid) {
     document.getElementById("viewer").dataset.placed = String(shown.length); // e2e: 3D에 넘긴 제품 수
     viewer.setAssembly?.(utilOnly ? null : ss.kitchen_assembly || null, shown);
     viewer.setHomeMarks?.(utilOnly ? { pins: pins() } : {});
+    viewer.setCeilingLights?.(utilOnly ? [] : ss.ceiling_lights || [], lightModels);
+    viewer.setCurtains?.(utilOnly ? [] : ss.curtains || [], curtainModels);
+    doors.sync();
     planView(document.getElementById("plan"), utilOnly ? { ...room, objects: [] } : room, { viewDeg: deg, placements: shown, hidden: ss.hidden_objects, hiddenOpenings: ss.hidden_openings,
       pins: utilOnly ? pins() : undefined, selectedWall: sel?.kind === "wall" ? sel.id : undefined, selectedPl: pl, selectedObj: sel?.kind === "object" ? sel.id : null });
     wallTable(document.getElementById("walls"), pid, room, { by: "technician", sel: sel?.kind === "wall" ? sel.id : null, onChange: load, deg });
@@ -336,7 +349,7 @@ export async function technician(pid) {
       <textarea id="noteText" name="text" rows="2" maxlength="500" placeholder="다음 작업 때 볼 것"></textarea><button class="small primary">메모 남기기</button></form>`;
   const productRow = (x) => {
     const it = icItem(x.placement_id), v = it?.feasibility?.verdict, n = notesOf({ kind: "placement", id: x.placement_id }).filter((q) => !q.done_at).length;
-    return `<li><button type="button" class="side-row" data-pick="placement:${esc(x.placement_id)}"><span>${esc(it?.name || x.sku)}</span>
+    return `<li><button type="button" class="side-row" data-pick="placement:${esc(x.placement_id)}"><span>${esc(plName(x))}</span>
       ${n ? `<span class="badge note">메모 ${n}</span>` : ""}${v ? `<span class="badge ${VERDICT_TONE[v] || "conditional"}">${esc(v)}</span>` : ""}</button></li>`;
   };
   const pinRows = () => {
@@ -502,8 +515,11 @@ export async function technician(pid) {
 
   let first = true;
   const load = async () => {
-    const [proj, raw, zones, h] = await Promise.all([api(`/api/projects/${pid}`), api(`/api/projects/${pid}/room`), api(`/api/projects/${pid}/zones`).catch(() => []), api(`/api/projects/${pid}/home`).catch(() => null)]);
+    const [proj, raw, zones, h, rs, [kinds, fin, lm, cm]] = await Promise.all([api(`/api/projects/${pid}`), api(`/api/projects/${pid}/room`), api(`/api/projects/${pid}/zones`).catch(() => []), api(`/api/projects/${pid}/home`).catch(() => null),
+      api(`/api/projects/${pid}/rooms`).catch(() => null), looks]);
     p = proj; home = h; room = withZoneNames(raw, zones); deg = viewTurnDeg(p, room); // 고객 화면 영역 창과 같은 방 번호
+    rooms = rs || rooms; zoneList = zones || [];
+    if (first) { setCabinetKinds(kinds); FIN = fin?.finishes || []; lightModels = lm?.models || []; curtainModels = cm?.models || []; cabLabel = Object.fromEntries((kinds?.kinds || []).map((k) => [k.kind, k.label])); } // 장을 그리기 전에 마감표부터
     names = wallNames(room, deg);
     document.getElementById("hName").textContent = p.name && p.name !== "room" ? p.name : "고객 집";
     const sub = document.getElementById("sub");
@@ -518,7 +534,8 @@ export async function technician(pid) {
       first = false;
       api("/api/requests").then(showCustomer).catch(() => {});
       handoverPanel(document.getElementById("hoBox"), pid);
-      viewer.setObjects?.(room.objects, p.scene_state.object_colors, p.scene_state.object_part_colors);
+      viewer.setObjects?.(room.objects, p.scene_state.object_colors, p.scene_state.object_part_colors, objectLooks(room.objects, rooms.bath_sinks));
+      viewer.setFinishes?.(finishLook(p.scene_state, FIN, rooms, zoneList));
       viewer.setClosets((await api(`/api/projects/${pid}/closets`).catch(() => null))?.closets); // 고객이 고른 붙박이장 디자인대로
       viewer.load(apiUrl(`/api/projects/${pid}/files/scene.glb`));
       document.getElementById("hud").textContent = "드래그 회전 · 휠 확대 · 누르면 고르기";
