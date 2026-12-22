@@ -150,15 +150,17 @@ def _new_id(taken: set[str]) -> str:
 REPLACE_M = 0.05  # 새로 넣은 문·창과 벽 따라 이만큼 넘게 겹친 원래 문·창은 바꾼다 (웹 walk.js replacedOpenings와 같은 값)
 
 
-def edit_openings(room: Room, put: list[tuple] = (), take: set[str] = frozenset()) -> tuple[Room, list[str]]:
+def edit_openings(room: Room, put: list[tuple] = (), take: set[str] = frozenset(),
+                  reserved: set[str] = frozenset()) -> tuple[Room, list[str]]:
     """고객이 벽 확인에서 넣은 문·창을 세우고(put), 잘못 읽힌 문·창을 뺀다(take). (고친 집, 새 문·창 id).
 
     put: [(벽 id, "door" | "window", 벽 start에서 m, 폭 m)]. 벽 끝을 넘으면 안으로 들이고, 닿는 벽은 비켜
     가까운 빈자리로 조금 옮긴다(tidy). 같은 벽에서 REPLACE_M 넘게 겹친 원래 문·창은 새 것으로 바꾼다.
-    들어갈 자리가 없으면 NoRoom, 없는 벽이면 KeyError."""
+    들어갈 자리가 없으면 NoRoom, 없는 벽이면 KeyError.
+    reserved: 새 문·창이 받지 않을 번호 (지운 문·창 번호: 다시 받으면 새 것이 지운 것으로 숨는다)."""
     walls = {w.wall_id: w for w in room.walls}
     openings = [o for o in room.openings if o.opening_id not in take]
-    taken = {o.opening_id for o in room.openings}
+    taken = {o.opening_id for o in room.openings} | set(reserved)
     new = []
     for wid, kind, offset, width in put:
         if kind not in ("door", "window"):
