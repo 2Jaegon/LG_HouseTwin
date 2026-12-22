@@ -115,6 +115,27 @@ def test_kitchen_line_fridge_bay_still_meets_the_install_spec(svc, big):
     assert {"sink", "cooktop_base", "wall"} <= kinds, kinds
 
 
+@pytest.mark.parametrize("sku,bay", [("Z330MEEF11", "bay_fridge"), ("MLJ32ERS", "bay_oven"), ("DUE6BGE", "bay_dishwasher")])
+def test_the_card_chips_add_an_appliance_bay_to_the_kitchen_line_within_the_install_spec(svc, big, sku, bay):
+    # 카드의 '+ 김치냉장고·+ 오븐·+ 식기세척기'도 주방 한 줄 그대로 (예전 키큰장 채우기로 내려가지 않는다), 규격도 그대로
+    pid, wid, toward = big
+    plan = svc.cab_plan(pid, wid, toward, {"apps": [FRIDGE, sku], "fill": "kitchen", "at": "left"})
+    base = _presets(plan, "base")
+    assert "못 놓아" not in " ".join(plan["summary"]) and "sink_800" in base, (plan["summary"], base)
+    assert base.count("bay_fridge") == (2 if bay == "bay_fridge" else 1) and bay in base, base
+    if bay == "bay_dishwasher":  # 식기세척기는 싱크 바로 옆
+        assert abs(base.index("bay_dishwasher") - base.index("sink_800")) == 1, base
+    svc.confirm_run(pid, {"wall_id": plan["wall_id"], "absolute": True, "room": plan["room"],
+                          "inward_xz": plan["inward_xz"], "rows": plan["rows"]})
+    pl = svc.get_project(pid)["scene_state"]["placements"]
+    for want in (FRIDGE, sku):
+        y = next(y for y in pl if y.get("sku") == want)
+        r = svc.pose_check(pid, want, y["center_xz"], y["yaw_rad"], placement_id=y["placement_id"])
+        assert all(g.get("ok") is not False for g in r["gaps"].values()), (want, r["gaps"])
+        left = [c["code"] for c in r["placement_checks"] if c.get("status") not in ("ok", "fit", "na")]
+        assert not {"cabinet_w", "front_l", "front_r"} & set(left), (want, left)
+
+
 def test_a_short_kitchen_wall_keeps_the_sink_and_leaves_the_cooktop_out_with_a_reason(svc, small):
     # 방 사이 벽이 나눈 바깥 벽의 주방 쪽 2.6 m에 냉장고 칸 + 싱크 + 조리대 + 인덕션을 다 넣을 수 없으면:
     # 고르지 않은 인덕션 칸만 빼고 까닭을 말한다 (고른 냉장고는 빼지 않는다)

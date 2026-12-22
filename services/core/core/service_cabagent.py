@@ -458,6 +458,7 @@ class CabAgentMixin:
                 why = why or next((x["label"] for x in plan["issues"] if x.get("level") == "no"), "")
                 continue
             rows = self._asm_rows(plan, {}, {})
+            self._cab_line_up(rows, fixed)
             if not uppers:  # '상부장 빼 줘': 인덕션 위 후드장만 남긴다
                 rows["wall"] = [r for r in rows["wall"] if r.get("preset") == "bay_hood"]
             paint(rows)
@@ -471,6 +472,24 @@ class CabAgentMixin:
                  if sd != want else [])
             return {"rows": rows, "rep": rep, "dropped": dropped, "notes": notes}
         return {"rows": None, "why": why or ""}
+
+    def _cab_line_up(self, rows: dict, fixed: list[dict]) -> None:
+        """주방 한 줄의 키큰장 블록(냉장고·김치냉장고 칸, 옆 키큰장)을 가장 깊은·높은 칸에 맞춘다. 예전 채우기(cab_plan attempt)와 같은 규칙:
+        깊이가 다른 두 냉장고 칸을 나란히 두면 얕은 쪽 문 앞면이 들어가고 그 문이 옆 칸에 걸린다 (지예 12-22 '김치냉장고가 튀어나온다').
+        높이는 위 수납장(upper_h)으로만 맞춰 가전 칸 안쪽은 그대로"""
+        tall = {f["app"]["sku"]: b for f in fixed if not f["_low"] and (b := self._cab_bay(f["app"]["sku"]))}
+        if not tall:
+            return
+        line = (max(b["h"] for b in tall.values()), max(b["d"] for b in tall.values()))
+        by = presets()["by_id"]
+        for m in rows["base"]:
+            b = tall.get((m.get("app") or {}).get("sku"))
+            if b and b["kind"] in UPPER_BAYS and (b["h"], b["d"]) != line:
+                m["outer_mm"] = {"w": (m.get("outer_mm") or {}).get("w") or b["w"], "h": line[0], "d": line[1]}
+                m["parts"] = {**(m.get("parts") or {}), "upper_h": b["upper_h"] + line[0] - b["h"]}
+            elif not m.get("app") and (m.get("preset") in by and band(by[m["preset"]]) == "tall"
+                                       or m.get("kind") == "filler" and (m.get("outer_mm") or {}).get("h", 0) > 1200):  # 키큰장 옆 틈막이판도
+                m["outer_mm"] = {**(m.get("outer_mm") or {}), "h": line[0], "d": line[1]}
 
     def _cab_spots(self, rep: dict, rows: dict) -> list[dict]:
         """하우니 커서가 장을 하나씩 놓을 3D 자리: 장 줄 순서(하부 → 상부)대로 {tier, xz, y(m), label}"""
