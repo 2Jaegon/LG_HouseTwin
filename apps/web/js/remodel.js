@@ -1688,8 +1688,8 @@ export async function customer(pid) {
   const cabHostKind = (p) => (!p || !cabFitSkus.has(p.sku) ? null
     : cabInfo.kinds.find((k) => k.stage === 1 && k.host.includes(p.category))?.kind || null);
   const cabCandidates = (kind, mode) => {
-    const hosts = cabKind(kind)?.host || [];
-    return cabinetCandidates(catalog, hosts, cabKind(kind)?.fixed ? "existing" : mode, ruleSkus).map( // 일반 가구장은 일반형 냉장고도(r) => { // 사진·색·종류 이름은 LG 제품 목록 카드와 같은 곳에서
+    const hosts = cabKind(kind)?.host || []; // 일반 가구장은 일반형 냉장고도 (existing 목록)
+    return cabinetCandidates(catalog, hosts, cabKind(kind)?.fixed ? "existing" : mode, ruleSkus).map((r) => { // 사진·색·종류 이름은 LG 제품 목록 카드와 같은 곳에서
       const v = familyOf(r.sku)?.variants.find((q) => q.sku === r.sku);
       return { ...r, thumb: v?.thumb || null, hex: v?.hex || null, cat: CATEGORY[prodOf(r.sku)?.category] || "" };
     });
