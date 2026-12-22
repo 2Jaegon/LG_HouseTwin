@@ -1476,6 +1476,8 @@ body:has(.studio) .onb :is(p, label, legend, .onb-chip) { word-break: keep-all; 
   /* 하우니 동그라미: 도구줄이 한 줄(52px)이 된 만큼 올린다 */
   .studio.app:not(.hd-on):not(.run-on):not(.walking) .bot:not(.open) { top: calc(var(--topbar) + 52px + 52px + 8px); }
   .studio.app.walking:not(.hd-on):not(.run-on) .bot:not(.open) { top: calc(var(--topbar) + 52px + 8px); }
+  /* 걸어 보기 안내 글이 왼쪽 보기 단추(위에서·걸어 보기) 뒤로 숨던 것: 단추 오른쪽에 두 줄까지 */
+  .studio.app.walking:not(.hd-on):not(.run-on) .walk-hud { left: 92px !important; right: 8px !important; transform: none !important; white-space: normal; text-align: left !important; }
 }
 /* 첫 화면(휴대폰): 제목·소개를 줄이고 사진은 올리기 칸 아래로. '3D로 만들기'가 첫 화면 안에 들어온다 */
 @media (max-width: 760px) {
