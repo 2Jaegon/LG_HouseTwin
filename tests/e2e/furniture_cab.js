@@ -14,6 +14,7 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: "block" });
   await ctx.addInitScript(() => { try { localStorage.setItem("lgb.tour.v1", "1"); } catch { /* 안내만 건너뛴다 */ } });
   const page = await ctx.newPage();
+  page.on("pageerror", (e) => console.log("page error:", e.message));
   await page.goto(`${BASE}/#/new`, { waitUntil: "domcontentloaded" });
   const API = await page.evaluate(() => window.LGB_API || location.origin);
   let pid, token;
@@ -26,7 +27,7 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
   const shot = async (n) => { if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `${n}.png`) }); };
   try {
     const cat = await api("/api/catalog");
-    const big = (c) => cat.filter((p) => p.category === c && p.product_dims_mm?.w && p.listed !== false).sort((a, b) => b.product_dims_mm.w - a.product_dims_mm.w)[0]?.sku;
+    const big = (c) => cat.filter((p) => p.category === c && p.product_dims_mm?.w && p.listed !== false && !p.demo_only).sort((a, b) => b.product_dims_mm.w - a.product_dims_mm.w)[0]?.sku;
     const FRIDGE = big("refrigerator"), OTHER = big("wash_tower") || big("washer") || cat.filter((p) => p.category === "refrigerator").map((p) => p.sku).find((s) => s !== FRIDGE);
     const form = new FormData();
     form.append("file", new Blob([fs.readFileSync(SCAN)]), "furniture-cab.usdz");
@@ -39,8 +40,13 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
     const pls = async () => (await api(`/api/projects/${pid}`)).scene_state.placements;
 
     await page.goto(`${BASE}/#/c/${pid}?t=${token}`, { waitUntil: "domcontentloaded" });
-    await page.waitForFunction(() => window.__lgbToScreen && document.querySelector('[data-decor="decor:cab_furniture"]'), null, { timeout: 120000 });
+    await page.reload({ waitUntil: "domcontentloaded" }); // 해시만 바뀌면 편집기를 새로 안 연다
+    await page.waitForFunction(() => window.__lgbToScreen, null, { timeout: 120000 });
     await page.waitForTimeout(4000);
+    await page.evaluate(() => document.querySelector('#libTabs [data-tab="builtin"]')?.click());
+    await page.waitForTimeout(500);
+    await page.evaluate(() => document.querySelector('[data-builtin-group="cabinets"]')?.click());
+    await page.waitForFunction(() => document.querySelector('[data-decor="decor:cab_furniture"]'), null, { timeout: 15000 });
 
     // 1) 타일: 제품 고르기 없이 빈 장
     await page.evaluate(() => document.querySelector('[data-decor="decor:cab_furniture"]').click());
@@ -95,7 +101,7 @@ const check = (name, ok, info = "") => { if (!ok) failed += 1; console.log(`${ok
     check("설치 불가", c2.cab_check?.verdict === "no_fit", c2.cab_check?.summary);
     await shot("3-put-in");
   } catch (e) {
-    failed += 1; console.log("FAIL ", e.message);
+    failed += 1; console.log("FAIL ", e.message, page.url()); await shot("fail").catch(() => {});
   } finally {
     if (pid) await api(`/api/projects/${pid}`, null, "DELETE").then(() => console.log("시험 집 지움", pid)).catch((e) => console.log("지우기 실패", e.message));
     await browser.close();
