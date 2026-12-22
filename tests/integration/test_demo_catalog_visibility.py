@@ -48,7 +48,13 @@ def test_demo_publication_filters_all_new_choices_and_keeps_existing_media(tmp_p
         assert set(variants) == approved | {showcase}
         assert variants[showcase]["thumb"] == f"img/demo/{showcase}.webp"
         assert variants[showcase]["photo_url"] is None
-        assert all(variants[sku]["photo_url"] == f"img/official-products/{sku}.webp" for sku in approved)
+        restored = living | air_clean
+        assert all(variants[sku]["photo_url"] == f"img/official-products/{sku}.webp"
+                   for sku in approved - restored)
+        for sku in restored:
+            thumb = f"img/products/{sku}.webp"
+            assert variants[sku]["thumb"] == thumb
+            assert (config.ROOT / "apps/web" / thumb).is_file()
         assert client.get("/api/catalog", params={"q": "Q405MEE133"}).json() == []
         opened = client.get(f"/api/projects/{pid}").json()
         assert {x["sku"] for x in opened["scene_state"]["placements"]} == hidden
