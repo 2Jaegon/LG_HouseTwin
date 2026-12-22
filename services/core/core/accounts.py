@@ -18,6 +18,7 @@ from .store import Store
 
 EMAIL_RE = re.compile(r"^[^@\s]{1,64}@[^@\s]{1,190}\.[^@\s]{2,24}$")
 ROLES = ("customer", "designer", "technician")
+BELONGING_GROUPS = ("mine", "furniture", "storage")  # 내 짐으로 둘 수 있는 가구 묶음 (core/decor.py group)
 PURPOSES = ("move", "remodel", "appliance", "browse")  # 가입 설문: 이사·입주, 리모델링, 가전 바꾸기, 둘러보기
 TECH_STATUSES = ("pending", "approved", "suspended", "rejected")
 SESSION_DAYS = 30
@@ -212,6 +213,27 @@ class Accounts:
         u["prefs"] = {"purpose": purpose, "interests": picked}
         self.db.put("user", uid, u)
         return public(u)
+
+    # ---- 내 짐 (스캔 물건·보유 가전·모의 가전을 집을 넘어 들고 다닌다) ----
+    def belongings(self, uid: str) -> dict:
+        """계정에 모아 둔 짐. 계정 문서와 따로 둔다 (통째로 다시 쓰다 그사이 바뀐 로그인 상태를 되돌리지 않게)."""
+        return {"items": list((self.db.get("belongings", uid) or {}).get("items") or [])}
+
+    def set_belongings(self, uid: str, items: list[dict]) -> dict:
+        """짐 목록을 통째로 바꾼다. 놓을 모양이 있는 종류, 5 cm~5 m 크기만 받는다."""
+        from .decor import DECOR
+        self.get(uid)
+        seen = set()
+        for it in items:
+            if it["category"] not in DECOR or DECOR[it["category"]]["group"] not in BELONGING_GROUPS:
+                raise ValueError("놓을 수 없는 종류예요")
+            if not all(isinstance(v, (int, float)) and 0.05 <= v <= 5 for v in it["size_m"]):
+                raise ValueError("크기는 5 cm에서 5 m 사이여야 해요")
+            if it["id"] in seen:
+                raise ValueError("같은 짐 번호가 두 번 있어요")
+            seen.add(it["id"])
+        self.db.put("belongings", uid, {"items": items})
+        return {"items": items}
 
     # ---- 받는 사람 코드 (함께 보기) ----
     def handover_code(self, uid: str) -> str:

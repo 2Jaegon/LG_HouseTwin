@@ -54,6 +54,11 @@ DECOR: dict[str, dict] = {
     "rug": {"label": "러그", "group": "decor", "model": "rug", "size_mm": (2000, 12, 1400), "flat": True},
     "lamp": {"label": "조명", "group": "decor", "model": "lamp", "size_mm": (400, 1600, 400)},
     "plant": {"label": "식물", "group": "decor", "model": "plant", "size_mm": (500, 1200, 500)},
+    # 내 짐 가전: 스캔에서 담은 가전이나 치수로 만든 모의 가전을 다른 집에 놓을 때. 모양은 스캔 물건 모델 그대로, 목록에는 안 보인다
+    **{k: {"label": label, "group": "mine", "model": k, "size_mm": size, "listed": False} for k, label, size in (
+        ("refrigerator", "냉장고", (912, 1860, 930)), ("dishwasher", "식기세척기", (600, 850, 600)),
+        ("oven", "오븐", (600, 600, 560)), ("stove", "쿡탑", (600, 60, 520)),
+        ("washer_dryer", "세탁기", (686, 990, 830)), ("television", "TV", (1450, 830, 60)))},
 }
 # v2 가구 (apps/web/models/furniture2/catalog.json, docs/furniture-v2.md): 크기마다 하나씩, sku = "decor:<v2 id>".
 # line="v2"는 모델을 늘이지 않고 그대로 그린다. 목록은 웹이 같은 catalog.json으로 만든다

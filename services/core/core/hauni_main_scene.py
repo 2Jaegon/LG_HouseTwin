@@ -14,6 +14,7 @@ from .kitchen_area import in_poly
 from .objhash import fnv1a, resolve, tokens
 from .service_furniture_review import FIXED_DECOR, SCAN_FURNITURE, _entry_areas
 from .service_home import SCAN_TO_CAT
+from .service_space import FIXTURES
 
 LABELS = {"move": "이동", "rotate": "회전", "remove": "치우기"}
 LOOSE_SCAN_APPLIANCES = {"refrigerator", "washer", "washer_dryer", "dryer", "television"}
@@ -70,8 +71,8 @@ def inventory(svc, pid, *, room=None, project=None):
             item = DECOR.get(sku.removeprefix(PREFIX), {}) if is_decor(sku) else {}
             prod = svc._catalog_or_none(sku) if sku and not is_decor(sku) else None
             category = prod.category if prod else svc._fs_placement_cat(placement) or sku.removeprefix(PREFIX)
-            appliance = prod is not None
-            furniture = bool(placement.get("cab")) or item.get("group") in {"furniture", "storage"} or sku == "decor:basecab"
+            appliance = prod is not None or bool(placement.get("in_cab")) or sku in {"decor:hood", "decor:islandhood"}
+            furniture = bool(placement.get("cab")) or item.get("group") in {"furniture", "storage", "kitchen"}
             point_editable = (furniture or appliance) and ident not in owned_placements
             independent = not any(placement.get(k) for k in DEPENDENT) and not placement.get("installation_surface")
             stand_alone = prod is None or (prod.install_type != "built_in" and svc._catalog_surface_kind(prod) is None)
@@ -83,7 +84,7 @@ def inventory(svc, pid, *, room=None, project=None):
             center = obj.position[0], obj.position[2]
             appliance = obj.category in APPLIANCE_OBJECTS | SCAN_TO_CAT.keys()
             category = svc._fs_scan_cat(obj) or SCAN_TO_CAT.get(obj.category, obj.category)
-            furniture = obj.category in SCAN_FURNITURE and not appliance
+            furniture = (obj.category in SCAN_FURNITURE or bool(obj.plan_builtin)) and not appliance
             loose = (not obj.plan_builtin and obj.scan_depth_m is None and
                      not (obj.lidar and (obj.lidar.slot or obj.lidar.counter_height_m)) and
                      obj.position[1] - obj.bbox_m.h / 2 <= .12 and ident not in joined)
@@ -91,8 +92,9 @@ def inventory(svc, pid, *, room=None, project=None):
             removable = loose and (furniture or obj.category in LOOSE_SCAN_APPLIANCES)
         if kind == "owned" and (row := owned.get(ident)):
             appliance, category = True, row["category"]
-            center = (row.get("place") or {}).get("center_xz")
-            declared = row.get("confirmed_zone_id")
+            place = row.get("place") or {}
+            center = place.get("center_xz")
+            declared = place.get("zone_id") or row.get("confirmed_zone_id")
         if kind == "light" and (row := lights.get(ident)):
             center = row["center_xz"]
         if kind == "zone":
@@ -149,6 +151,63 @@ def bulk_targets(rows, zone_id=None, *, scope="furniture"):
             for member in members & scoped.keys():
                 del scoped[member]
     return [_key(r) for r in scoped.values()]
+
+
+def clear_targets(svc, room, project, scope, zone_id):
+    """Bulk furniture removal includes placed structures and scanned fixtures."""
+    from .service import Invalid
+
+    state = project["scene_state"]
+    fixtures = {
+        ("placement", item["placement_id"]) for item in state["placements"]
+        if item.get("sku") in svc.FLOOR_STRUCTURES
+        or DECOR.get((item.get("sku") or "").removeprefix(PREFIX), {}).get("group") == "structure"
+    }
+    fixtures.update(("object", obj.object_id) for obj in room.objects if obj.category in FIXTURES | {"sink"})
+    rows = inventory(svc, project["project_id"], room=room, project=project)
+    per_id = {r["id"]: r for r in rows if r["kind"] == "placement"}
+    for row in rows:
+        if _key(row) in fixtures:
+            row.update(furniture=True, fixed_structure=True)
+    placements = state["placements"]
+    for item in placements:
+        if item.get("in_cab") in per_id:
+            host = per_id[item["in_cab"]]
+            if host["zone_id"]:
+                per_id[item["placement_id"]].update(zone_id=host["zone_id"], zone_name=host["zone_name"])
+    selected = {_key(row) for row in _bulk_scope(rows, zone_id, scope)}
+    runs = [{row["id"] for tier in run["rows"].values() for row in tier} & per_id.keys()
+            for run in svc._runs(project)]
+    ids = {ident for kind, ident in selected if kind == "placement"}
+    objects = {ident for kind, ident in selected if kind == "object"}
+    while True:
+        hosts = ids | objects
+        extra = set()
+        for run in runs:
+            if run & ids:
+                extra.update(run - ids)
+        for item in placements:
+            ident = item["placement_id"]
+            if ident in ids:
+                continue
+            if (item.get("in_cab") in hosts or (scope != "appliances" and item.get("host_of") in hosts)
+                    or (item.get("on") in hosts and svc._inset(item.get("sku")))):
+                extra.add(ident)
+        if not extra:
+            break
+        if zone_id and any(per_id[i]["zone_id"] not in {None, zone_id} for i in extra):
+            raise Invalid("다른 영역을 함께 쓰는 장이나 빌트인 가전이 있어요. 치울 영역을 다시 확인해 주세요.")
+        ids.update(extra)
+    selected.update(("placement", ident) for ident in ids)
+    if scope in {"appliances", "both"}:
+        owned_rows = {r["id"]: r for r in rows if r["kind"] == "owned"}
+        for item in svc._home(project)["owned"]:
+            row = owned_rows[item["id"]]
+            linked = item.get("placement_id") in ids or item.get("object_id") in objects
+            if linked or (item.get("place") and (zone_id is None or row["zone_id"] == zone_id)):
+                row["represents_selected_item"] = linked
+                selected.add(("owned", row["id"]))
+    return [row for row in rows if _key(row) in selected]
 
 
 def bulk_skipped(rows, zone_id=None, *, scope="furniture"):

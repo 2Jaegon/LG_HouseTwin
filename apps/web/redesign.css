@@ -1412,3 +1412,27 @@ body:has(.studio) .onb :is(p, label, legend, .onb-chip) { word-break: keep-all; 
 /* 하우니와 설계하기 판 탭 (12-17, ui-rules.md 12장): 탭이 단계 번호를 대신한다 */
 .run-ed > .pane-tabs { margin: 12px 0; }
 .run-ed .hd-panes .pfl-step[data-panel-section] > h4::before { content: none; }
+/* 내 짐: 담은 것과 같은 줄 모양. 그림칸에는 짐의 앞모습 비율(폭 × 높이)을 같은 축척으로 그려 크기를 한눈에 견준다 */
+.lib .mine-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 16px 0 8px; }
+.lib .mine-head:first-child { margin-top: 2px; }
+.lib .mine-head h3 { margin: 0; font-size: 14px; font-weight: 700; color: var(--ink); cursor: help; }
+.lib .mine-head .count { margin-left: 2px; font-weight: 600; color: var(--graphite); font-variant-numeric: tabular-nums; }
+.lib .mine-head button { min-height: 32px; margin: 0; }
+.lib .mine-box { display: flex; align-items: flex-end; justify-content: center; width: 44px; height: 44px; padding-bottom: 4px; box-sizing: border-box; border-radius: 8px; background: var(--drafting); }
+.lib .mine-box b { display: block; box-sizing: border-box; border: 1.5px solid var(--ink); border-radius: 2px; background: var(--sheet); }
+/* 짐 줄: 이름·크기를 한 줄로 읽히게 단추는 아랫줄로 (보기·치우기·빼기가 다 들어가도 글이 쪼개지지 않게) */
+.lib .mine-row { grid-template-columns: 44px minmax(0, 1fr); row-gap: 6px; }
+.lib .mine-row .cart-act { grid-column: 2; gap: 6px; }
+.lib .mine-row .cart-act button { min-height: 32px; }
+.lib .mine-row .cart-act .mine-x { margin-left: auto; min-width: 32px; padding: 0 8px; color: var(--graphite); }
+.lib .mine-row .cart-act .mine-x:hover { color: var(--nofit); border-color: var(--nofit); }
+.lib .mine-new { margin-top: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--sheet); }
+.lib .mine-new summary { cursor: pointer; padding: 11px 12px; font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.lib .mine-form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 0 12px 12px; }
+.lib .mine-f { display: grid; gap: 4px; margin: 0; font-size: 12px; color: var(--graphite); }
+.lib .mine-wide { grid-column: 1 / -1; }
+.lib .mine-f select, .lib .mine-wide input { width: 100%; min-height: 36px; margin: 0; box-sizing: border-box; }
+.lib .mine-f .won-in { min-height: 36px; padding: 6px 8px; align-items: center; }
+.lib .mine-err { grid-column: 1 / -1; margin: 0; font-size: 12.5px; color: var(--nofit); }
+.lib .mine-go { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 6px; }
+.lib .mine-go button { margin: 0; }
