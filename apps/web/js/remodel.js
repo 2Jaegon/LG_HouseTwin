@@ -51,7 +51,7 @@ import { loadFailInfo } from "./loadfail.js";
 import { floorplanBox, installRequestBox, installCheck } from "./pages.js";
 import { viewTurnDeg } from "./planmath.js";
 import { openPlanFit, resultSentence } from "./planfit.js";
-import { ZONE_HEX, paintPickAt, paintPlaces, placedText, roomGroups, spotText, wallNear } from "./areas.js";
+import { ZONE_HEX, finishLook, paintPickAt, paintPlaces, placedText, roomGroups, spotText, wallNear } from "./areas.js";
 import { homeMarks, openHomePanel, utilityOrderHtml, utilitySideHtml, wireUtilityOrder } from "./homeinfo.js";
 import { MADE } from "./sceneready.js";
 import { guideHtml, guideState, zonesOrFill } from "./setupguide.js";
@@ -2162,20 +2162,7 @@ export async function customer(pid) {
   const objName = (o) => o.plan_builtin?.label || (o.category === "sink" && ROOMS.bath_sinks?.includes(o.object_id) ? "세면대" : OBJ[o.category]); // 욕실 개수대는 세면대
   const roomFin = () => project?.scene_state.room_finishes || {};
   const roomFloor = () => project?.scene_state.room_floors || {};
-  const finishSet = (scene = project?.scene_state) => {
-    const out = Object.fromEntries(["wall", "floor"].map(k => [k, finById(scene?.finish_ids?.[k]?.id)]).filter(([, f]) => f));
-    if (scene?.wall_colors) out.wallColors = scene.wall_colors;
-    if (scene?.materials?.door) out.doorTone = scene.materials.door;
-    if (out.wall) out.wallTone = scene.finish_ids.wall.tone;
-    if (out.floor) out.floorTone = scene.finish_ids.floor.tone;
-    const { places, sides } = PL(), shape = (rid) => places.find((q) => q.room_id === rid)?.polygon;
-    const looks = (m) => Object.entries(m).map(([rid, v]) => [rid, finById(v.id) ? { finish: finById(v.id), tone: v.tone } : null]).filter(([rid, v]) => v && shape(rid));
-    const rooms = Object.fromEntries(looks(scene?.room_finishes || {}).map(([rid, v]) => [rid, { ...v, polygon: shape(rid) }])); // 모양: 보는 들어 있는 방 벽지
-    if (Object.keys(rooms).length) Object.assign(out, { rooms, sides });
-    const floors = Object.fromEntries(looks(scene?.room_floors || {}).map(([rid, v]) => [rid, { ...v, polygon: shape(rid) }]));
-    if (Object.keys(floors).length) out.floors = floors;
-    return out;
-  };
+  const finishSet = (scene = project?.scene_state) => finishLook(scene, FIN, ROOMS, zones || []);
   const inPoly = ([x, y], poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [ax, ay] = poly[i], [bx, by] = poly[j]; if ((ay > y) !== (by > y) && x < ax + ((y - ay) * (bx - ax)) / (by - ay)) c = !c; } return c; };
   const manyPlaces = () => { const { places, zoned } = PL(); return places.length > (zoned ? 0 : 1); }; // 영역은 하나만 그려도 '집 전체'와 나눠 칠한다
   const roomPicking = () => libTab === "finish" && manyPlaces();
