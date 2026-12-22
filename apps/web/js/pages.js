@@ -71,7 +71,10 @@ export async function selfScan() {
               ${slotHtml("scan", ICON_SCAN, "스캔 파일", "", "RoomPlan USDZ나 전용 앱 스캔 묶음(zip). 룸스캔 정보 파일(json)도 같이 고를 수 있어요", ".usdz,.usd,.usda,.usdc,.zip,.json")}
             </div>
             <p class="slots-note" id="slotsNote">${SLOT_NOTE.none}</p>
-            <label class="slot-remember"><input type="checkbox" id="rememberUpload" disabled> 이 브라우저에서 파일 기억하기</label>
+            <div class="slot-remember">
+              <label><input type="checkbox" id="rememberUpload" disabled> 이 브라우저에서 파일 기억하기</label>
+              <span id="rememberUploadStatus" role="status"></span>
+            </div>
             <div class="start-foot"><a class="quiet" href="#/r">스캔이 어렵다면 기사 방문 신청</a>
               <button class="primary" id="go" disabled>3D로 만들기</button></div>
           </section>
@@ -104,6 +107,7 @@ export async function selfScan() {
   const picked = { scan: null, plan: null, info: null }; // info: 룸스캔 정보 파일(RoomScan-housetwin.json), 스캔과 같이 고른 것만
   const go = document.getElementById("go");
   const remember = document.getElementById("rememberUpload");
+  const rememberStatus = document.getElementById("rememberUploadStatus");
   const noteEl = document.getElementById("slotsNote");
   const slots = startEl.querySelectorAll("[data-slot]");
   const OK = { scan: /\.(usdz|usd|usda|usdc|zip)$/i, plan: /\.(png|jpe?g|webp|pdf)$/i };
@@ -124,11 +128,20 @@ export async function selfScan() {
     if (!draft || !go.isConnected) return;
     Object.assign(picked, draft);
     remember.checked = true;
+    rememberStatus.textContent = "저장됨";
     renderPicked();
   }).catch(() => {}).finally(() => { remember.disabled = false; });
-  const saveDraft = () => writeUploadDraft(remember.checked ? { ...picked } : null).catch(() => {
-    toast("이 브라우저에 파일 선택을 저장하지 못했어요", true);
-  });
+  let writeRevision = 0;
+  const saveDraft = async () => {
+    const revision = ++writeRevision, keep = remember.checked;
+    rememberStatus.textContent = keep ? "저장 중…" : "해제 중…";
+    try {
+      await writeUploadDraft(keep ? { ...picked } : null);
+      if (revision === writeRevision) rememberStatus.textContent = keep ? "저장됨" : "기억 해제됨";
+    } catch {
+      if (revision === writeRevision) rememberStatus.textContent = keep ? "저장 실패" : "해제 실패";
+    }
+  };
   remember.onchange = saveDraft;
 
   let planRevision = 0;

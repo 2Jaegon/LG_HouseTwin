@@ -879,7 +879,8 @@ table.techs td { vertical-align: middle; }
 .slot-t em.need { color: #fff; background: var(--lg); }
 .slot-hint { font-size: var(--t-xs); color: var(--graphite); line-height: 1.45; }
 .slots-note { margin: 10px 2px 0; font-size: var(--t-xs); color: var(--graphite); line-height: 1.5; }
-.slot-remember { display: flex; align-items: center; gap: 6px; font-size: var(--t-xs); color: var(--graphite); }
+.slot-remember { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: var(--t-xs); color: var(--graphite); }
+.slot-remember label { display: flex; align-items: center; gap: 6px; }
 .slot.has .slot-hint { display: none; }
 .slot-file { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; padding: 3px 4px 3px 10px; border-radius: 999px; background: var(--drafting); font-size: var(--t-xs); }
 .slot-file[hidden] { display: none; }

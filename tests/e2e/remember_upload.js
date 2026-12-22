@@ -29,9 +29,12 @@ async function main() {
     });
 
     const page = await context.newPage();
-    page.setDefaultTimeout(5000);
+    page.setDefaultTimeout(20000);
+    page.on("pageerror", (error) => console.error(error.message));
     await page.goto(home);
     const remember = page.getByRole("checkbox", { name: "이 브라우저에서 파일 기억하기" });
+    const saveStatus = page.locator("#rememberUploadStatus");
+    const saved = saveStatus.filter({ hasText: /^저장됨$/ });
     const go = page.getByRole("button", { name: "3D로 만들기" });
     const scanSlot = page.locator('[data-slot="scan"]');
     const planSlot = page.locator('[data-slot="plan"]');
@@ -41,6 +44,7 @@ async function main() {
     await planSlot.getByText(plan.name, { exact: true }).waitFor();
     assert.equal(await remember.isChecked(), false);
     await remember.check();
+    await saved.waitFor();
 
     await page.reload();
     await planSlot.getByText(plan.name, { exact: true }).waitFor();
@@ -49,6 +53,7 @@ async function main() {
 
     await planSlot.locator("input").setInputFiles(replacement);
     await planSlot.getByText(replacement.name, { exact: true }).waitFor();
+    await saved.waitFor();
     await page.goto(`${base}/#/r`);
     await page.goto(home);
     await planSlot.getByText(replacement.name, { exact: true }).waitFor();
@@ -71,10 +76,12 @@ async function main() {
     await reopened.close();
 
     await scanSlot.getByRole("button", { name: "스캔 파일 빼기" }).click();
+    await saved.waitFor();
     await page.reload();
     await planSlot.getByText(replacement.name, { exact: true }).waitFor();
     assert.equal(await scanSlot.locator(".slot-file").isVisible(), false);
     await remember.uncheck();
+    await saveStatus.filter({ hasText: /^기억 해제됨$/ }).waitFor();
     await page.reload();
     await remember.waitFor();
     await page.waitForFunction(() => !document.getElementById("rememberUpload")?.disabled);

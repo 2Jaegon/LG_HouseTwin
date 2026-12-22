@@ -21,6 +21,7 @@ async function draftTransaction(mode, action) {
     const request = action(tx.objectStore("drafts"));
     tx.oncomplete = () => resolve(request.result);
     tx.onabort = () => reject(tx.error);
+    if (mode === "readwrite") tx.commit?.();
   });
 }
 
