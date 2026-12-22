@@ -81,14 +81,15 @@ class AssemblyMixin:
         return item
 
     def _asm_ctx(self, room, p: dict, wall_id: str, apps: dict, tall_side: str | None, skip: set,
-                 ends: dict | None = None, spec: dict | None = None) -> tuple[dict, dict]:
+                 ends: dict | None = None, spec: dict | None = None, wall: dict | None = None) -> tuple[dict, dict]:
         """spec: 이 벽이 맡을 기능(roles: tall·sink·dishwasher·cooktop, 없으면 전부), 코너(corner: {l|r: 옆 벽 장이 차지한 mm}),
         코너에서 시작하는 줄이면 lead. 여러 벽 레이아웃(ㄱ·ㄷ·11자)은 벽마다 이 spec으로 나눠 채운다.
-        fridges: 이 벽이 맡을 냉장고 번호(apps.fridges의 순서, 없으면 전부). 보관 구역을 두 벽으로 나눌 때 쓴다. dw_first: 식세기를 싱크 앞에."""
+        fridges: 이 벽이 맡을 냉장고 번호(apps.fridges의 순서, 없으면 전부). 보관 구역을 두 벽으로 나눌 때 쓴다. dw_first: 식세기를 싱크 앞에.
+        wall: 장 정면 쪽을 이미 정한 벽 정보 (하우니 맞춤장이 누른 쪽으로 정한 것). 없으면 벽 기본 쪽"""
         ends, spec = ends or {}, spec or {}
         roles = set(ROLES if spec.get("roles") is None else spec["roles"])
         corner = spec.get("corner") or {}
-        wall = self._wall_info(room, wall_id, p)
+        wall = wall or self._wall_info(room, wall_id, p)
         fr = frame(wall)
         lay = layout(wall, {"start_mm": {"base": 0, "wall": 0}, "rows": {}}, {})
         things = [x for x in self._wall_things(p, fr, lay, skip) if x.get("in_cab") not in skip
@@ -118,11 +119,15 @@ class AssemblyMixin:
         if lim:
             obstacles += [{"s0": 0, "s1": lim[0], "y0": 0, "y1": 4000}, {"s0": lim[1], "s1": L, "y0": 0, "y1": 4000}]
         ctx = {"length_mm": L, "openings": lay["openings"], "obstacles": obstacles,
-               "ends": {s: "corner" if s in corner else "open" if lim and (lim[0] > LIMIT_END_MM if s == "l" else lim[1] < L - LIMIT_END_MM)
+               # limit_wall: 구간 끝이 방 사이 벽(하우니 맞춤장이 누른 방 구간)이면 열린 끝이 아니라 벽 (가전 문 쪽 틈막이판)
+               "ends": {s: "corner" if s in corner else "wall" if s in (spec.get("limit_wall") or ())
+                        else "open" if lim and (lim[0] > LIMIT_END_MM if s == "l" else lim[1] < L - LIMIT_END_MM)
                         else "wall" if fr["left" if s == "l" else "right"] > 0 else "open" for s in ("l", "r")},
                "corner_mm": corner, "lead": bool(spec.get("lead")), "dw_first": bool(spec.get("dw_first")),
                "cooktop_first": bool(spec.get("cooktop_first")),
                "ceiling": {"mm": ceil.get("mm"), "ok": bool(ceil.get("ok")), "confirmed": ceil.get("confirmed", True)}, "tall": talls, "base": base, "tall_side": tall_side}
+        if lim and spec.get("limit_wall"):
+            ctx["wall_ends_mm"] = {sd: lim[0] if sd == "l" else lim[1] for sd in spec["limit_wall"]}
         if spec.get("composition") is not None:
             ctx["composition"] = copy.deepcopy(spec["composition"])
         for key in ("essential_only", "extra_storage_mm", "optional_uppers", "base_order"):
@@ -392,6 +397,19 @@ class AssemblyMixin:
             break
         return out
 
+    def _asm_plan(self, room, p: dict, wall_id: str, apps: dict, tall_side: str | None, skip: set,
+                  spec: dict | None = None, wall: dict | None = None) -> tuple[dict, dict]:
+        """벽 하나 자동 채움 계산만 (저장·판정 없음). 하우니 맞춤장(service_cabagent)도 이것으로 주방 한 줄을 짠다."""
+        ctx, _ = self._asm_ctx(room, p, wall_id, apps, tall_side, skip, spec=spec, wall=wall)
+        plan = fill_wall(ctx)
+        # 가전 장에 측면 마감판이 붙으면 외경이 그만큼 커진다: 그 폭으로 한 번 더 채운다 (같은 쪽·같은 순서)
+        ends = {m["key"]: {f"end_{s}": 18 for s in ("l", "r") if m.get(f"end_{s}")} for m in plan["modules"]
+                if m["kind"] in KINDS and KINDS[m["kind"]].get("host") and (m.get("end_l") or m.get("end_r"))}
+        if plan["ok"] and ends:
+            ctx, _ = self._asm_ctx(room, p, wall_id, apps, plan["tall_side"], skip, ends, spec, wall)
+            plan = fill_wall(ctx)
+        return (self._asm_washing_corner(plan, ctx) if plan["ok"] else plan), ctx
+
     def _asm_fill(self, room, p: dict, wall_id: str, apps: dict | None, tall_side: str | None, commit: bool,
                   spec: dict | None = None) -> dict:
         wall_id = self._wall_info(room, wall_id, p)["wall_id"]
@@ -407,17 +425,9 @@ class AssemblyMixin:
         skip = {r["id"] for t in TIERS for r in old["rows"][t]} if old else set()
         if (spec or {}).get("reuse_ids") is not None:
             self._asm_free_apps(p, skip)
-        ctx, wall = self._asm_ctx(room, p, wall_id, apps, tall_side, skip, spec=spec)
-        plan = fill_wall(ctx)
-        # 가전 장에 측면 마감판이 붙으면 외경이 그만큼 커진다: 그 폭으로 한 번 더 채운다 (같은 쪽·같은 순서)
-        ends = {m["key"]: {f"end_{s}": 18 for s in ("l", "r") if m.get(f"end_{s}")} for m in plan["modules"]
-                if m["kind"] in KINDS and KINDS[m["kind"]].get("host") and (m.get("end_l") or m.get("end_r"))}
-        if plan["ok"] and ends:
-            ctx, wall = self._asm_ctx(room, p, wall_id, apps, plan["tall_side"], skip, ends, spec)
-            plan = fill_wall(ctx)
+        plan, _ = self._asm_plan(room, p, wall_id, apps, tall_side, skip, spec)
         if not plan["ok"]:
             return {"ok": False, "plan": plan, "apps": apps}
-        plan = self._asm_washing_corner(plan, ctx)
         old_ids = {c["module_id"]: c["placement_id"] for c in (old_ar or {}).get("cabinets", []) if c.get("placement_id")}
         by = {x["placement_id"]: x for x in p["scene_state"]["placements"]}
         old_cabs = {i: (by.get(i) or {}).get("cab") or {} for i in old_ids.values()}

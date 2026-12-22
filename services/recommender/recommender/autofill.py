@@ -8,7 +8,8 @@ docs/builtin-layout/PLAN.md §Phase 2 · RULES.md. 순수 계산만 한다 (LLM�
   length_mm, openings[{id,type,s0,s1,y0,y1}], obstacles[{s0,s1,y0,y1}], ends{l,r: wall|open}, ceiling{mm, ok},
   tall[{key,preset,kind,w,h,d,sku?}] (키큰장 블록, 벽 끝 쪽부터),
   base{sink, dishwasher?, cooktop?} (각 {key,preset,kind,w,h,d,sku?,cutout_mm?}),
-  tall_side: l|r|None (None이면 둘 다 해 보고 채움률이 높은 쪽, 같으면 l)
+  tall_side: l|r|None (None이면 둘 다 해 보고 채움률이 높은 쪽, 같으면 l),
+  wall_ends_mm{l?, r?}: 벽 중간에 선 다른 벽 자리 (그 앞까지만 쓸 때 그 끝은 벽 끝)
 """
 from __future__ import annotations
 
@@ -270,9 +271,10 @@ def _fill_wall(c: dict) -> dict:
     a, b = max(z["base"], key=lambda s: (s[1] - s[0], -s[0]))
     # 끝: wall(옆 벽 → 틈막이판) · corner(옆 벽 장과 이어지는 코너 → 아무것도 안 붙임) · open(문·창 쪽 → 측면 마감판)
     # 코너 쪽은 옆 벽 장 깊이만큼 비워 둔 채(corner_mm, 부르는 쪽이 장애물로 넣는다) 그 자리에서 시작한다
-    want, cm = c.get("ends") or {}, c.get("corner_mm") or {}
-    ends = {"l": want.get("l", "wall") if a <= cm.get("l", 0) + 0.5 else "open",
-            "r": want.get("r", "wall") if b >= L - cm.get("r", 0) - 0.5 else "open"}
+    # wall_ends_mm: 벽 중간에 선 다른 벽(방 사이 벽) 자리 {l|r: s}. 빈 구간이 거기서 끝나면 열린 끝이 아니라 벽 끝
+    want, cm, we = c.get("ends") or {}, c.get("corner_mm") or {}, c.get("wall_ends_mm") or {}
+    ends = {"l": want.get("l", "wall") if a <= max(cm.get("l", 0), we.get("l", 0)) + 0.5 else "open",
+            "r": want.get("r", "wall") if b >= min(L - cm.get("r", 0), we.get("r", L)) - 0.5 else "open"}
     sides = [c["tall_side"]] if c.get("tall_side") in ("l", "r") else ["l", "r"]
     best, fails = None, []
     for side in sides:

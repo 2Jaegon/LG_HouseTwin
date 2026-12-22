@@ -3,6 +3,8 @@
 1) 벽의 어느 쪽(주방·방)인지: 누른 쪽 점(toward) → 말한 공간('주방 쪽에') → 한쪽만 영역이면 그쪽 → 그래도 모르면 묻는다.
 2) 정할 것만 하나씩 묻는다 (_cab_agent): 넣을 가전 모델, 더 넣을 가전, 남은 벽 채우기, 문 색, 가전 칸 자리. 말한 것은 묻지 않는다.
 3) 답으로 장을 계산한다 (cab_plan): 가전 칸을 빈 벽 한쪽 끝에 붙이고 남은 폭을 고른 장으로 채운다(recommender.runs.pack_wall).
+   주방 벽의 기본 '주방 한 줄'은 공간 꾸미기·빌트인 자동 채움과 같은 엔진(recommender.autofill, _asm_plan)으로
+   가전 칸 → 첫 작업대 → 싱크 → 조리대 → 인덕션 칸 → 수납, 위에 상부장·후드장을 짠다 (지예 12-22 '냉장고에 키큰 장만 나열').
    놓아 보고(미리보기) '안 됨'인 수납장은 뺀다. 저장은 하지 않는다. 화면이 맞춤장 편집기에 띄우고 고객이 저장한다.
 4) 만든 뒤 '상부장 빼 줘'·'우드로'·'다른 냉장고'·'저장해 줘' 같은 말로 이어서 고친다 (_cab_followup).
 
@@ -34,6 +36,7 @@ ROOM_APPS = {"kitchen": ["refrigerator", "kimchi_refrigerator", "oven", "dishwas
 OTHER_APPS = ["refrigerator", "kimchi_refrigerator", "oven", "dishwasher", "styler"]
 # 남은 벽 채우기: 늘리는 장(폭 옵션으로 채움) + 그 위 상부장
 FILLS = {
+    "kitchen": {"label": "주방 한 줄", "stretch": [], "upper": "wall_door", "sub": "싱크·조리대·서랍장, 위에 상부장과 후드장"},
     "tall": {"label": "키큰 수납장", "stretch": ["tall_pantry"], "upper": None, "sub": "가전 칸 옆을 천장까지 팬트리로"},
     "base_wall": {"label": "하부장 + 상부장", "stretch": ["base_door", "base_drawer3"], "upper": "wall_door", "sub": "상판 있는 하부장과 그 위 상부장"},
     "base": {"label": "하부장만", "stretch": ["base_door", "base_drawer3"], "upper": None, "sub": "위는 비워 두기"},
@@ -44,11 +47,12 @@ FILLS = {
     "laundry": {"label": "세탁실 키큰장", "stretch": ["laundry_tall"], "upper": None},
     "storage": {"label": "수납 벽면", "stretch": ["living_tall_door", "living_bookshelf", "living_glass"], "upper": None},
 }
-ROOM_FILLS = {"kitchen": ["tall", "base_wall", "base", "none"], "bedroom": ["wardrobe", "dressroom", "none"],
+ROOM_FILLS = {"kitchen": ["kitchen", "tall", "base_wall", "base", "none"], "bedroom": ["wardrobe", "dressroom", "none"],
               "entrance": ["shoes", "none"], "utility": ["laundry", "none"], "living": ["storage", "tall", "none"],
               None: ["tall", "base_wall", "base", "none"]}
 FINISHES = ["warmwhite_matte", "greige_matte", "lightoak", "walnut", "charcoal_matte"]
 LOW_BAYS = ("bay_dishwasher", "bay_cooktop")  # 상판 높이 가전 칸 (부엌이면 하부장과 같이 두는 편이 맞다)
+LINE_APPS = {"bay_fridge": "fridges", "bay_oven": "oven", "bay_dishwasher": "dishwasher", "bay_cooktop": "cooktop"}  # 주방 한 줄이 맡는 가전 칸
 MAX_APPS = 3
 MAX_MODELS = 3
 MAX_TRIES = 4  # 걸린 자리를 빼고 다시 짜는 횟수
@@ -110,7 +114,8 @@ class CabAgentMixin:
                     lay["usage"][t]["free"] = [seg for a, b in lay["usage"][t]["free"] for seg in _cut((a, b), (x["s0"], x["s1"]))]
         gaps = _gaps(lay, "tall")
         return {"wall": wall, "run": run, "side": side, "room": _side_room(side) if side else None, "inward": inward,
-                "lay": lay, "ceiling": (wall.get("ceiling") or {}).get("mm"), "gap": max((b - a for a, b in gaps), default=0.0)}
+                "lay": lay, "ceiling": (wall.get("ceiling") or {}).get("mm"), "gap": max((b - a for a, b in gaps), default=0.0),
+                "seg": seg, "skip": skip}
 
     @staticmethod
     def _cab_segment(room, wall: dict, fr: dict, toward) -> tuple[float, float] | None:
@@ -208,6 +213,8 @@ class CabAgentMixin:
                 return self._cab_side_q(wall, zoned, said, prompt, label)
         sp = self._cab_space(room, p, wall_id, toward)
         kind, memo = sp["room"], {}
+        if kind is None and "kitchen" in said["spaces"]:  # 영역이 없는 집에서 '주방 벽에…': 주방으로 짠다
+            kind = "kitchen"
         hostable = [c for c in said["apps"] if c in BAY_FOR][:MAX_APPS]
         notes = [f"{josa(_ko(c), '은는')} 장에 넣는 칸이 없어 뺐어요." for c in said["apps"] if c not in BAY_FOR]
         questions, apps_said = [], []
@@ -274,13 +281,15 @@ class CabAgentMixin:
                 "questions": [{"key": "side", "question": "벽 양쪽이 다 공간이에요. 어느 쪽에 짤까요?", "choices": choices}],
                 "message": f"{label + ' ' if label else ''}벽은 {' · '.join(c['label'] for c in choices)} 사이에 있어요."}
 
-    def _cab_default_fill(self, kind: str | None, sp: dict, bays: list[str]) -> str:
+    def _cab_default_fill(self, kind: str | None, sp: dict, bays: list[str], line: bool = True) -> str:
         fills = ROOM_FILLS.get(kind, ROOM_FILLS[None])
         if kind == "bedroom" and sp["side"] and is_dress(sp["side"].get("name")):
             return "dressroom"
+        if "kitchen" in fills and line:
+            return "kitchen"
         if "base_wall" in fills and any(b in LOW_BAYS for b in bays):
             return "base_wall"
-        return fills[0]
+        return next(f for f in fills if f != "kitchen")
 
     # ---- 2차: 계산 ----
     def cab_plan(self, pid: str, wall_id: str, toward, answers: dict | None) -> dict:
@@ -322,6 +331,30 @@ class CabAgentMixin:
                 for t in TIERS:
                     for m in rows[t]:
                         m["finish"] = {"front": finish}
+
+        notes = []
+        if fill == "kitchen":
+            got = self._cab_line(room, p, sp, kind, fixed, at, a.get("uppers") is not False, paint)
+            if got.get("rows") is not None:
+                rows, rep = got["rows"], got["rep"]
+                out.update(room=kind or "kitchen", rows=rows, spots=self._cab_spots(rep, rows),
+                           summary=self._cab_summary(rep, rows, fill, pal.get(finish), got["dropped"]) + got["notes"])
+                by = presets()["by_id"]
+                tall = lambda m: m.get("preset") in by and band(by[m["preset"]]) == "tall"  # noqa: E731
+                n_app = sum(1 for m in rows["base"] if m.get("app"))
+                n_tall = sum(1 for m in rows["base"] if not m.get("app") and tall(m))
+                n_low = sum(1 for m in rows["base"] if not m.get("app") and m.get("kind") != "filler" and not tall(m))
+                n_up = sum(1 for m in rows["wall"] if m.get("kind") != "filler" and m.get("preset") != "bay_hood")
+                hood = any(m.get("preset") == "bay_hood" for m in rows["wall"])
+                bits = [f"가전 칸 {n_app}개" if n_app else None, f"키큰장 {n_tall}칸" if n_tall else None,
+                        f"싱크·하부장 {n_low}칸" if n_low else None, f"상부장 {n_up}칸" if n_up else None,
+                        "후드장" if hood and not n_up else None]  # 상부장을 뺐으면 인덕션 위 후드장만
+                out["message"] = f"{_where(side)}에 {josa(' + '.join(b for b in bits if b), ('으로', '로'))} 짰어요."
+                return out
+            # 주방 한 줄이 안 들어가는 벽 (짧거나 문·창이 막음): 예전 채우기로 짜고 까닭을 남긴다
+            fill = self._cab_default_fill(kind, sp, [f["preset"] for f in fixed], line=False)
+            a["fill"] = fill
+            notes.append(f"싱크까지 든 주방 한 줄은 못 놓아 {FILLS[fill]['label']}으로 짰어요. {got['why']}".strip())
 
         def attempt(lay, fx):
             res = pack_wall(lay, fx, FILLS[fill]["stretch"], sp["ceiling"], at, FILLS[fill]["upper"])
@@ -381,7 +414,7 @@ class CabAgentMixin:
             out["blocked"] = {"code": why["code"] if why else None}
             return out
         out["rows"] = rows
-        out["summary"] = self._cab_summary(rep, rows, fill, pal.get(finish), dropped)
+        out["summary"] = self._cab_summary(rep, rows, fill, pal.get(finish), dropped) + notes
         out["spots"] = self._cab_spots(rep, rows)
         for mm, what in sorted({v for x in pads.values() for v in x.values()}, reverse=True):
             out["summary"].insert(1, f"문이 열리게 {what} 쪽에 틈막이판 {mm:,} mm")
@@ -390,6 +423,54 @@ class CabAgentMixin:
         bits = [f"가전 칸 {n_app}개" if n_app else None, f"{FILLS[fill]['label']} {n_cab}칸" if n_cab else None]
         out["message"] = f"{_where(side)}에 {josa(' + '.join(b for b in bits if b), ('으로', '로'))} 짰어요."  # 끝이 '칸'·'개'라 ㄹ 받침은 없다
         return out
+
+    def _cab_line(self, room, p: dict, sp: dict, kind: str | None, fixed: list[dict], at: str, uppers: bool, paint) -> dict:
+        """주방 한 줄: 공간 꾸미기·빌트인 자동 채움 엔진(_asm_plan → recommender.autofill.fill_wall)으로 짜고 맞춤장 판정으로 놓아 본다.
+        가전 칸 크기는 그 엔진이 모델 공식 기준으로 잰 것 그대로 (줄이거나 판정을 끄지 않는다).
+        고르지 않은 인덕션은 빈 인덕션 칸으로 두고, 벽이 짧아 안 들어가면 그 칸만 빼고 알린다. 고른 가전은 빼지 않는다.
+        돌려줌: {rows, rep, dropped, notes} | {rows: None, why}"""
+        apps: dict = {"fridges": []}
+        for f in fixed:
+            key = LINE_APPS.get(f["preset"])
+            if key is None or (key != "fridges" and apps.get(key)):
+                return {"rows": None, "why": f"{josa(_ko(self._cat(f['app']['sku'])), '은는')} 주방 한 줄에 넣는 칸이 없어요."}
+            if key == "fridges":
+                apps["fridges"].append({"sku": f["app"]["sku"]})
+            else:
+                apps[key] = {"sku": f["app"]["sku"]}
+        # 방 사이 벽이 나눈 긴 벽: 누른 방 구간만. 구간 끝은 그 방 사이 벽이라 '벽' 끝 (가전 칸 문이 열리게 틈막이판)
+        seg, L = sp.get("seg"), frame(sp["wall"])["L"] * 1000
+        spec = {"limit": [round(v, 1) for v in seg], "limit_wall": [s for s, inner in (("l", seg[0] > 5), ("r", seg[1] < L - 5)) if inner]} \
+            if seg else None
+        want = "r" if at == "right" else "l"  # 가전 칸 끝 (벽을 바라볼 때 왼쪽 = 벽 s 작은 쪽, pack_wall과 같다)
+        tall = bool(apps["fridges"] or apps.get("oven"))
+        sides = [want, "l" if want == "r" else "r"] if tall else [want]
+        # 인덕션 칸 > 팬트리 > 고른 끝. 팬트리: 냉장고 칸 바로 옆에 하부장을 두면 그 문이 냉장고 문보다 140 mm쯤 뒤로 들어가
+        # 설치 판정이 '확인 필요'(front_l·front_r)가 된다. 냉장고 칸 깊이·높이에 맞춘 키큰장을 사이에 둔다 (공간 꾸미기 안과 같다)
+        # 고른 끝에 창이 있어 키큰 가전 칸이 안 서면 반대 끝, 그래도 안 되면 고르지 않은 인덕션 칸만 뺀다
+        tries = [(c, pt, sd) for c in ([apps.get("cooktop")] if apps.get("cooktop") else [{"sku": None}, None])
+                 for pt in ([True, False] if apps["fridges"] else [False]) for sd in sides]
+        why = None  # 말할 까닭: 처음 안이 안 된 까닭 (가전 칸 판정이 먼저)
+        for cook, pt, sd in tries:
+            plan, _ = self._asm_plan(room, p, sp["wall"]["wall_id"], {**apps, "cooktop": cook, "pantry": pt}, sd, set(sp["skip"]),
+                                     spec, sp["wall"])
+            if not plan["ok"]:
+                why = why or next((x["label"] for x in plan["issues"] if x.get("level") == "no"), "")
+                continue
+            rows = self._asm_rows(plan, {}, {})
+            if not uppers:  # '상부장 빼 줘': 인덕션 위 후드장만 남긴다
+                rows["wall"] = [r for r in rows["wall"] if r.get("preset") == "bay_hood"]
+            paint(rows)
+            rep, cuts, dropped = self._cab_try(room, p, sp, kind or "kitchen", rows)
+            bad = next((c for c in cuts if c["app"]), None)
+            if bad or not (rows["base"] or rows["wall"]):  # 가전 칸이 놓자마자 안 됨(문이 벽에 걸림 등): 다음 안으로
+                why = (self.AUTO_WHY.get(bad["code"], "").split(". ")[0] or bad["label"]).strip(" .") + "." if bad else why
+                continue
+            notes = (["벽이 짧아 인덕션 칸은 뺐어요"] if cook is None else []) + \
+                ([f"{'왼' if want == 'l' else '오른'}쪽 끝은 창·물건·문 때문에 가전 칸을 {'오른' if want == 'l' else '왼'}쪽 끝에 뒀어요"]
+                 if sd != want else [])
+            return {"rows": rows, "rep": rep, "dropped": dropped, "notes": notes}
+        return {"rows": None, "why": why or ""}
 
     def _cab_spots(self, rep: dict, rows: dict) -> list[dict]:
         """하우니 커서가 장을 하나씩 놓을 3D 자리: 장 줄 순서(하부 → 상부)대로 {tier, xz, y(m), label}"""
@@ -457,18 +538,29 @@ class CabAgentMixin:
         """대화에 남길 줄: 숫자·판정만 (자세한 이유는 편집기·툴팁에서)"""
         lines = []
         mods = {m["id"]: m for m in rep["modules"]}
+        wide = {(m["tier"], round(m["s0"])): m["s1"] - m["s0"] for m in rep["modules"]}  # 놓아 본 폭 (줄에 폭이 없는 싱크·후드장도)
+
+        def mm(ms):
+            return round(sum((m.get("outer_mm") or {}).get("w") or wide.get((t, round(m["s_mm"])), 0) for t, m in ms))
+
         for f in rep["fit"]:
             m = mods.get(f["id"]) or {}
             sku = (m.get("app") or {}).get("sku")
             name = _ko(self._cat(sku)) if sku else f["label"]
             w = m.get("w") or (m.get("s1", 0) - m.get("s0", 0))
             lines.append(f"{name} 칸 · 폭 {round(w):,} mm · {f['verdict_ko']}")
-        base = [m for m in rows["base"] if not m.get("app")]
+        by = presets()["by_id"]
+        talls = [m for m in rows["base"] if fill == "kitchen" and not m.get("app") and m.get("preset") in by and band(by[m["preset"]]) == "tall"]
+        if talls:
+            lines.append(f"키큰장 {len(talls)}칸 · {mm(('base', m) for m in talls):,} mm")
+        base = [m for m in rows["base"] if not m.get("app") and m.get("kind") != "filler" and m not in talls]
         if base:
-            name = "하부장" if FILLS[fill]["upper"] else FILLS[fill]["label"]  # 상부장은 아래 줄에 따로
-            lines.append(f"{name} {len(base)}칸 · {round(sum(m['outer_mm']['w'] for m in base)):,} mm")
-        if rows["wall"]:
-            lines.append(f"상부장 {len(rows['wall'])}칸 · {round(sum(m['outer_mm']['w'] for m in rows['wall'])):,} mm")
+            name = "싱크·하부장" if fill == "kitchen" else "하부장" if FILLS[fill]["upper"] else FILLS[fill]["label"]  # 상부장은 아래 줄에 따로
+            lines.append(f"{name} {len(base)}칸 · {mm(('base', m) for m in base):,} mm")
+        ups = [m for m in rows["wall"] if m.get("kind") != "filler" and m.get("preset") != "bay_hood"]
+        if ups:
+            lines.append(f"상부장 {len(ups)}칸 · {mm(('wall', m) for m in ups):,} mm"
+                         + (" · 인덕션 위 후드장" if any(m.get("preset") == "bay_hood" for m in rows["wall"]) else ""))
         if fin:
             lines.append(f"문 색 {fin['label']}")
         if dropped:
@@ -497,6 +589,11 @@ class CabAgentMixin:
             skus = [s for s in skus if s not in gone]
             changed += [f"{josa(_ko(cats[s]), '을를')} 뺐어요" for s in gone]
         for k, word in (("fill", "채우기"), ("finish", "문 색"), ("at", "가전 칸 자리")):
+            if k == "fill" and ans.get("fill") == "kitchen" and said[k] in ("base", "base_wall"):
+                # 주방 한 줄에서 '상부장 빼 줘'·'상부장 달아 줘': 싱크·하부장은 두고 상부장만 (하부장만 채우기로 바꾸면 싱크가 빠진다)
+                ans["uppers"] = said[k] == "base_wall"
+                changed.append("상부장을 달았어요" if ans["uppers"] else "상부장을 뺐어요")
+                continue
             if said[k] is not None and (k != "fill" or said[k] in FILLS):
                 ans[k] = said[k]
                 changed.append(f"{josa(word, '을를')} 바꿨어요")
