@@ -454,7 +454,7 @@ class PlanMixin:
                 blocked.append(f"{self._label(x)} · 제품에 맞는 전용 장에 설치해야 해요")
         if "requested_skus" in spec and actual != Counter(spec["requested_skus"]):
             blocked.append("선택한 가전 모델과 수량을 모두 배치하지 못했어요")
-        blocked += [self._label(x)+": 가구 본체·문 열림·설치 공간이 겹쳐요" for x in owned if x.get("verdict")=="no_fit"]
+        blocked += [self._label(x)+": 가구 본체·문 열림·설치 공간이 겹쳐요" for x in owned if self.space_verdict(x)=="no_fit"]
         installation["blocked_reasons"]=list(dict.fromkeys(installation["blocked_reasons"]+blocked))
         if installation["blocked_reasons"]:
             installation["status"]="blocked"

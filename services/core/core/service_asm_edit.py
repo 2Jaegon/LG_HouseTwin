@@ -659,7 +659,7 @@ class AsmEditMixin:
         newly_blocked = [s for s in now["installation"]["blocked_reasons"] if s not in old_bad]
         old = {x["placement_id"]: x for x in baseline["scene_state"]["placements"]}
         for x in p["scene_state"]["placements"]:
-            if x.get("verdict") == "no_fit" and (old.get(x["placement_id"], {}).get("verdict") != "no_fit" or
+            if self.space_verdict(x) == "no_fit" and (self.space_verdict(old.get(x["placement_id"], {})) != "no_fit" or
                     x.get("reasons") != old.get(x["placement_id"], {}).get("reasons")):
                 newly_blocked.extend(r.get("label", "설치 공간 충돌") for r in x.get("reasons", []))
         movement_keys = ("unreachable", "operation_unreachable", "narrow_count", "operation_narrow_count")
