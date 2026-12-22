@@ -20,7 +20,7 @@ from recommender.areas import is_dress, room_for, wall_side
 from recommender.cabinet_fit import borrow_need, size_bay
 from recommender.runs import (TIERS, WALL_GAP_MM, align_counter, band, fit_set, fit_spots, frame, from_s, josa, layout, preset_cfg, presets,
                               sets_for, to_s)
-from recommender.wallspan import wall_chains, span_openings
+from recommender.wallspan import wall_chains, span_openings, face_span
 
 from .decor import PREFIX
 from .service_home import CAT_KO
@@ -100,8 +100,8 @@ class RunMixin:
                 kk["ceiling_mm"] = round(k["ceiling_mm"])
                 ceil["base"] = {"mm": kk["ceiling_mm"], "ok": True, "confirmed": True, "src": "reported"}
 
-    def _wall_span(self, room, wall_id: str, p: dict | None = None) -> dict:
-        """New runs use the whole face. Saved runs retain their original member set/origin."""
+    def _wall_span(self, room, wall_id: str, p: dict | None = None, toward=None) -> dict:
+        """New runs use the whole face (toward: 누른 쪽 점이면 그 쪽으로 뻗은 벽에서 끊긴 벽면). Saved runs retain their original member set/origin."""
         room.wall(wall_id)
         runs = (p or {}).get("scene_state", {}).get("cab_runs", [])
         saved = next((r for r in runs if wall_id in r.get("wall_ids", [r["wall_id"]])), None)
@@ -127,11 +127,13 @@ class RunMixin:
         if span is None:
             w = room.wall(wall_id)
             return {"wall_id": wall_id, "wall_ids": [wall_id], "start": list(w.start), "end": list(w.end)}
+        if saved is None and toward is not None:  # 주방 벽을 눌렀는데 발코니 쪽까지 한 벽이 되지 않게 (지예 12-22)
+            span = face_span(span, [w.model_dump() for w in walls], toward)
         return span
 
-    def _wall_info(self, room, wall_id: str, p: dict | None = None) -> dict:
+    def _wall_info(self, room, wall_id: str, p: dict | None = None, toward=None) -> dict:
         try:
-            span = self._wall_span(room, wall_id, p)
+            span = self._wall_span(room, wall_id, p, toward)
             w = room.wall(span["wall_id"])
         except KeyError:
             raise self._invalid(f"없는 벽: {wall_id}") from None
@@ -232,7 +234,9 @@ class RunMixin:
         ceil_before = (p["scene_state"].get("kitchen") or {}).get("ceiling_mm")
         self._kitchen_apply(p, spec.get("kitchen"))
         ceil_changed = (p["scene_state"].get("kitchen") or {}).get("ceiling_mm") != ceil_before
-        wall = self._wall_info(room, spec["wall_id"], p)
+        # 새 세트: 누른 쪽 벽면만 (주방 벽이 발코니 쪽 토막까지 이어지지 않게). 저장한 세트는 저장한 벽 그대로
+        toward = None if old_run is not None else spec.get("toward_xz")
+        wall = self._wall_info(room, spec["wall_id"], p, toward)
         if old_run is None and absolute and any(r["wall_id"] == wall["wall_id"] for r in runs):
             raise self._invalid("이 벽에는 이미 맞춤가구가 있어요. 그 벽을 다시 눌러 불러온 뒤 고쳐 주세요")
         inward = (old_run or {}).get("inward_xz") or (spec.get("inward_xz") if old_run is None else None)
@@ -828,7 +832,7 @@ class RunMixin:
         toward: 누른 쪽 점 (벽 양쪽이 다 영역일 때 누른 쪽, 지예 12-21 '주방에서 골랐는데 방 벽으로'). 없으면 SIDE_RANK 순.
         돌려줌: {room, zone, inward_xz, set_id, sets, rows, span, reason}. 주방·영역 없는 벽·이미 세트가 있는 벽은 rows가 비어 있다."""
         room, p = self.get_room(pid), self.get_project(pid)
-        wall = self._wall_info(room, wall_id, p)
+        wall = self._wall_info(room, wall_id, p, toward)
         if any(wall["wall_id"] in r.get("wall_ids", [r["wall_id"]]) for r in self._runs(p)):
             raise self._invalid("이 벽에는 이미 맞춤가구가 있어요")
         side = wall_side(wall["start"], wall["end"], self.list_zones(pid), toward)

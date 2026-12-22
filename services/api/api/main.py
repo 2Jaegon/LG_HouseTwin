@@ -1719,6 +1719,7 @@ class RunIn(BaseModel):
     wall_id: str = Field(max_length=40)
     room: Optional[Literal["kitchen", "living", "storage", "bedroom", "entrance", "utility"]] = None
     inward_xz: Optional[tuple[Annotated[float, Field(ge=-1000, le=1000, allow_inf_nan=False)], Annotated[float, Field(ge=-1000, le=1000, allow_inf_nan=False)]]] = Field(None, description="장 정면 쪽 점 (방 세트가 영역에서 정함, 세트에 저장)")
+    toward_xz: Optional[tuple[Annotated[float, Field(ge=-1000, le=1000, allow_inf_nan=False)], Annotated[float, Field(ge=-1000, le=1000, allow_inf_nan=False)]]] = Field(None, description="벽을 누른 쪽 점. 새 세트는 그 쪽으로 뻗은 벽에서 끊긴 벽면에 놓는다")
     start_mm: RunStart = Field(default_factory=RunStart)
     rows: RunRows = Field(default_factory=RunRows)
     align: bool = Field(False, description="하부 장 상판 높이를 다리 높이로 맞추기 (가전 매입부는 그대로)")
