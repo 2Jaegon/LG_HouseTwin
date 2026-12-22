@@ -1,5 +1,5 @@
 // 기사 화면(#/t 목록, #/t/<집> 한 집)을 기능별 탭으로 나눈 뒤 깨지기 쉬운 곳: 탭 전환, 주소로 바로 열기,
-// 다른 탭으로 보내는 단추(스캔 올리기·평면도 벽), 휴대폰 가로 스크롤.
+// 다른 탭으로 보내는 단추(스캔 올리기·평면도 벽), 3D에 넘긴 제품, 고른 요소의 판정·메모, 휴대폰 가로 스크롤.
 // API 답은 tech_screens.fixture.json(내 PC 시험 서버에서 받아 둔 것)으로 지어 준다. 진짜 집·계정은 건드리지 않는다.
 //   node tests/e2e/tech_screens.js                                  화면 파일은 apps/web에서 그대로
 //   node tests/e2e/tech_screens.js https://lg-housetwin.pages.dev   배포된 화면 파일 + 같은 가짜 API
@@ -20,8 +20,9 @@ const API = {
   "/api/requests": FX.requests, "/api/projects/p_001": FX.project, "/api/projects/p_001/room": FX.room,
   "/api/projects/p_001/zones": FX.zones, "/api/projects/p_001/closets": FX.closets,
   "/api/projects/p_001/install-check": FX.install_check, "/api/projects/p_001/handover": FX.handover,
-  "/api/auth/me": TECH,
+  "/api/auth/me": TECH, "/api/projects/p_001/notes": FX.notes, "/api/me/handovers": FX.handovers, "/api/notes/counts": FX.note_counts,
 };
+const posted = []; // 화면이 보낸 POST·PATCH (메모 남기기 등). 답은 빈 값
 
 (async () => {
   const browser = await pw.chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
@@ -34,6 +35,12 @@ const API = {
     await c.route("**/*", async (r) => {
       const u = new URL(r.request().url());
       if (u.pathname.startsWith("/api/")) {
+        if (r.request().method() !== "GET") {
+          let body = null;
+          try { body = r.request().postDataJSON(); } catch {}
+          posted.push([r.request().method(), u.pathname, body]);
+          return r.fulfill({ status: 201, contentType: "application/json", body: "{}" });
+        }
         const body = API[u.pathname];
         return body === undefined ? r.fulfill({ status: 404, contentType: "application/json", body: "{}" }) : r.fulfill({ contentType: "application/json", body: JSON.stringify(body) });
       }
@@ -53,18 +60,23 @@ const API = {
   await step("기사 목록", async () => {
     const { p, c, errors } = await open("#/t");
     await p.waitForSelector('[data-pane-tab="visits"]');
-    check("목록: 탭 넷 (내 방문·새 신청·설치 신청·스캔 올리기)", (await p.$$eval("[data-pane-tab]", (b) => b.map((x) => x.dataset.paneTab).join())) === "visits,new,installs,scan");
-    check("목록: 탭에 건수", /1/.test(await tabText(p, "visits")) && /1/.test(await tabText(p, "new")) && /1/.test(await tabText(p, "installs")), [await tabText(p, "visits"), await tabText(p, "new")].join("|"));
-    check("목록: 처음엔 내 방문만", (await shown(p, "visits")) && !(await shown(p, "new")) && !(await shown(p, "scan")));
-    check("목록: 스캔 끝난 방문은 그 집으로", !!(await p.$('[data-pane="visits"] a[href="#/t/p_001"]')));
+    check("목록: 탭 넷 (내 일정·새 신청·받은 집·스캔 올리기)", (await p.$$eval("[data-pane-tab]", (b) => b.map((x) => x.dataset.paneTab).join())) === "visits,new,sent,scan");
+    check("목록: 탭에 건수", /1/.test(await tabText(p, "visits")) && /2/.test(await tabText(p, "new")) && /1/.test(await tabText(p, "sent")), [await tabText(p, "visits"), await tabText(p, "new"), await tabText(p, "sent")].join("|"));
+    check("목록: 처음엔 내 일정만", (await shown(p, "visits")) && !(await shown(p, "new")) && !(await shown(p, "scan")));
+    check("목록: 끝난 방문은 그 집으로", !!(await p.$('[data-pane="visits"] a[href="#/t/p_001"]')));
+    check("목록: 집에 남긴 메모 수", /메모 1/.test(await p.$eval('[data-pane="visits"]', (e) => e.textContent)));
     await p.click('[data-pane-tab="new"]');
-    check("목록: 새 신청 탭", (await shown(p, "new")) && !(await shown(p, "visits")) && !!(await p.$('[data-pane="new"] [data-take="r_003"]')));
+    check("목록: 새 신청 탭에 방문·설치 모두 맡기", (await shown(p, "new")) && !(await shown(p, "visits")) && !!(await p.$('[data-pane="new"] [data-take="r_003"]')) && !!(await p.$('[data-pane="new"] [data-take="r_004"]')));
+    check("목록: 설치 신청은 그 집을 볼 수 있음", !!(await p.$('[data-pane="new"] [data-rid="r_004"] a[href="#/t/p_001"]')));
     check("목록: 고른 탭이 주소에 남음", /[?&]tab=new/.test(await p.evaluate(() => location.hash)));
     await p.click('[data-pane-tab="visits"]');
     await p.click('[data-pick-rid="r_002"]');
     check("목록: 스캔 올리기 단추는 스캔 탭을 그 신청으로", (await shown(p, "scan")) && (await p.inputValue("#rid")) === "r_002");
-    await p.click('[data-pane-tab="installs"]');
-    check("목록: 설치 신청은 그 집 설치 확인으로", !!(await p.$('[data-pane="installs"] a[href="#/t/p_001?tab=check"]')));
+    await p.click('[data-pane-tab="sent"]');
+    check("목록: 기사 모두에게 온 집은 맡기 단추", !!(await p.$('[data-pane="sent"] [data-take-ho="TOKEN"]')));
+    await p.click('[data-take-ho="TOKEN"]');
+    await p.waitForTimeout(300);
+    check("목록: 맡기는 그 집을 맡는 요청", posted.some(([m, u]) => m === "POST" && u === "/api/me/handovers/TOKEN/take"), JSON.stringify(posted));
     check("목록: 설명 문단 없음", !(await p.$('[data-pane="scan"] p.sub')));
     check("목록: 화면 오류 없음", !errors.length, errors[0]);
     await c.close();
@@ -82,15 +94,34 @@ const API = {
     await p.waitForSelector("#plan [data-wall]", { state: "attached" });
     const h1 = await p.textContent("h1");
     check("한 집: 제목은 집 이름 (내부 번호 아님)", h1.includes("김고객 집") && !h1.includes("p_001"), h1);
-    check("한 집: 탭 다섯", (await p.$$eval("[data-pane-tab]", (b) => b.map((x) => x.dataset.paneTab).join())) === "view,check,walls,handover,plan");
-    check("한 집: 처음엔 집 보기 (평면도·3D)", (await shown(p, "view")) && !!(await p.$('[data-pane="view"] #viewer')) && !(await shown(p, "walls")));
+    check("한 집: 탭 여섯", (await p.$$eval("[data-pane-tab]", (b) => b.map((x) => x.dataset.paneTab).join())) === "view,check,walls,notes,handover,plan");
+    check("한 집: 처음엔 집 보기 (3D)", (await shown(p, "view")) && !!(await p.$('[data-pane="view"] #viewer')) && !(await shown(p, "walls")));
+    await p.waitForFunction(() => !document.getElementById("cust").hidden, null, { timeout: 5000 }).catch(() => {});
+    check("한 집: 고객 이름·전화가 머리에", /김고객/.test(await p.textContent("#cust")) && !!(await p.$('#cust a[href^="tel:"]')));
     await p.waitForFunction(() => /2/.test(document.querySelector('[data-pane-tab="check"]')?.textContent || ""), null, { timeout: 5000 }).catch(() => {});
     check("한 집: 설치 확인 탭에 걸린 수", /2/.test(await tabText(p, "check")), await tabText(p, "check"));
     check("한 집: 벽 실측 탭에 잰 벽 수", /0\s*\/\s*4/.test(await tabText(p, "walls")), await tabText(p, "walls"));
+    await p.waitForFunction(() => /1/.test(document.querySelector('[data-pane-tab="notes"]')?.textContent || ""), null, { timeout: 5000 }).catch(() => {});
+    check("한 집: 메모 탭에 안 끝낸 메모 수", /1/.test(await tabText(p, "notes")), await tabText(p, "notes"));
+    const n = FX.project.scene_state.placements.length;
+    check("한 집: 놓은 제품을 3D에 모두 넘김", (await p.getAttribute("#viewer", "data-placed")) === String(n));
+    check("한 집: 평면도에도 놓은 제품", (await p.$$("#plan [data-pl]")).length >= n);
+    check("한 집: 옆 칸 제품 목록에 판정", (await p.$$('#side [data-pick^="placement:"] .badge')).length >= n);
+    await p.click('#side [data-pick^="placement:"]');
+    check("한 집: 제품을 고르면 판정·남은 확인", /부적격|확인 필요|사전 적격/.test(await p.textContent("#side")) && !!(await p.$("#side .ic-checks")));
+    await p.fill("#noteText", "문 열림 방향 다시 보기");
+    await p.click("#noteAdd button");
+    await p.waitForTimeout(300);
+    const note = posted.find(([m, u]) => m === "POST" && u === "/api/projects/p_001/notes");
+    check("한 집: 고른 제품에 메모 남기기", !!note && note[2]?.kind === "placement" && note[2]?.text === "문 열림 방향 다시 보기" && !!note[2]?.label, JSON.stringify(note));
+    await p.click('[data-stage="plan"]');
     await p.$eval('#plan [data-wall="w1"]', (e) => e.dispatchEvent(new MouseEvent("click", { bubbles: true })));
-    await p.waitForFunction(() => !document.querySelector('[data-pane="walls"]').hidden, null, { timeout: 4000 }).catch(() => {});
-    check("한 집: 평면도 벽을 누르면 벽 실측 탭의 그 벽", (await shown(p, "walls")) && (await p.evaluate(() => document.activeElement?.closest("[data-row]")?.dataset.row)) === "w1");
+    check("한 집: 평면도 벽을 누르면 옆 칸에 그 벽과 메모", /벽/.test(await p.textContent("#side .side-h")) && /배관/.test(await p.textContent("#side")));
+    await p.click("[data-go-wall]");
+    check("한 집: 벽 칸에서 실측 탭의 그 벽으로", (await shown(p, "walls")) && (await p.evaluate(() => document.activeElement?.closest("[data-row]")?.dataset.row)) === "w1");
     check("한 집: 고른 탭이 주소에 남음", /[?&]tab=walls/.test(await p.evaluate(() => location.hash)));
+    await p.click('[data-pane-tab="notes"]');
+    check("한 집: 메모 탭은 요소마다, 없어진 요소 표시", (await p.$$("#noteBox .note-group")).length === 2 && /없어진 요소/.test(await p.textContent("#noteBox")));
     check("한 집: 화면 오류 없음", !errors.length, errors[0]);
     await c.close();
   });
@@ -102,7 +133,7 @@ const API = {
     await c.close();
   });
 
-  for (const [hash, tab] of [["#/t", "visits"], ["#/t?tab=scan", "scan"], ["#/t/p_001?tab=walls", "walls"], ["#/t/p_001?tab=check", "check"]]) {
+  for (const [hash, tab] of [["#/t", "visits"], ["#/t?tab=scan", "scan"], ["#/t?tab=sent", "sent"], ["#/t/p_001", "view"], ["#/t/p_001?tab=walls", "walls"], ["#/t/p_001?tab=check", "check"], ["#/t/p_001?tab=notes", "notes"]]) {
     await step(`휴대폰 ${hash}`, async () => {
       const { p, c } = await open(hash, 390);
       await p.waitForSelector(`[data-pane="${tab}"]`, { state: "attached" });

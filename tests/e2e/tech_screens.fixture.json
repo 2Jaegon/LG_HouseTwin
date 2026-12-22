@@ -2442,5 +2442,65 @@
 "name": "LG 디오스 오브제컬렉션 식기세척기 (빌트인/14인용)"
 }
 ]
+},
+"notes": {
+"notes": [
+{
+"nid": "n_1",
+"pid": "p_001",
+"kind": "wall",
+"id": "w1",
+"label": "바깥벽 1",
+"xz": null,
+"text": "콘센트 뒤 배관, 타공 조심",
+"by": {
+"user_id": "u_001",
+"name": "박시공"
+},
+"at": "2026-12-22T10:00:00+09:00",
+"done_at": null,
+"gone": false
+},
+{
+"nid": "n_2",
+"pid": "p_001",
+"kind": "wall",
+"id": "w_old",
+"label": "예전 벽",
+"xz": null,
+"text": "보강 필요",
+"by": {
+"user_id": "u_001",
+"name": "박시공"
+},
+"at": "2026-12-21T10:00:00+09:00",
+"done_at": "2026-12-21T12:00:00+09:00",
+"gone": true
+}
+]
+},
+"handovers": {
+"code": "TEGKUQ",
+"items": [
+{
+"url_hash": "#/s/TOKEN",
+"token": "TOKEN",
+"project_id": "p_001",
+"project_name": "김고객 집",
+"open": true,
+"role_name": "시공·설치",
+"n": 1,
+"at": "2026-12-22T10:00:00+09:00",
+"counts": {
+"open": 5,
+"ok": 0,
+"issue": 0,
+"recheck": 0
+}
+}
+]
+},
+"note_counts": {
+"p_001": 1
 }
 }

@@ -491,7 +491,8 @@ class VisitPatchIn(BaseModel):
     model_config = {"extra": "forbid"}
     technician_id: Optional[str] = Field(default=None, max_length=64)
     visit_at: Optional[str] = Field(default=None, max_length=16)
-    status: Optional[Literal["canceled"]] = None
+    status: Optional[Literal["canceled", "installed"]] = None
+    report: Optional[str] = Field(default=None, max_length=1000)
 
 
 class MeasureIn(BaseModel):
@@ -3088,6 +3089,7 @@ class HandoverLinkIn(BaseModel):
     role: Literal["designer", "installer"]
     with_contact: Optional[bool] = None
     code: Optional[str] = Field(default=None, min_length=1, max_length=20)
+    direct: bool = False  # 코드 없이 기사에게 바로 (집을 맡은 기사, 없으면 승인된 기사 모두가 보고 한 명이 맡는다)
 
 
 class HoValuesIn(BaseModel):
@@ -3128,6 +3130,53 @@ def my_handovers(u: dict = ME, s: Service = S):
     return s.my_handovers(u)
 
 
+@app.post("/api/me/handovers/{token}/take")
+def take_handover(token: str = Path(max_length=64), u: dict = TECH, s: Service = S):
+    """기사 모두에게 온 집을 내가 맡는다"""
+    return s.take_handover(token, u)
+
+
+# ---- 기사 메모 (요소마다, 고객에게는 안 보임) ----
+class NoteIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    kind: Literal["wall", "opening", "object", "placement"]
+    id: str = Field(min_length=1, max_length=80)
+    label: Optional[str] = Field(default=None, max_length=80)
+    xz: Optional[list[float]] = Field(default=None, min_length=2, max_length=2)
+    text: str = Field(max_length=500)
+
+
+class NotePatchIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    done: bool
+
+
+@app.get("/api/projects/{pid}/notes")
+def list_notes(pid: str, u: dict = TECH, s: Service = S):
+    return s.list_notes(pid, u)
+
+
+@app.post("/api/projects/{pid}/notes", status_code=201)
+def add_note(pid: str, body: NoteIn, u: dict = TECH, s: Service = S):
+    return s.add_note(pid, u, body.kind, body.id, body.text, label=body.label, xz=body.xz)
+
+
+@app.patch("/api/projects/{pid}/notes/{nid}")
+def patch_note(pid: str, nid: str, body: NotePatchIn, u: dict = TECH, s: Service = S):
+    return s.set_note_done(pid, nid, u, body.done)
+
+
+@app.delete("/api/projects/{pid}/notes/{nid}", status_code=204)
+def delete_note(pid: str, nid: str, u: dict = TECH, s: Service = S):
+    s.delete_note(pid, nid, u)
+
+
+@app.get("/api/notes/counts")
+def note_counts(u: dict = TECH, s: Service = S):
+    """집마다 안 끝낸 기사 메모 수"""
+    return s.note_counts()
+
+
 @app.put("/api/projects/{pid}/handover/profile")
 def handover_profile(pid: str, body: HandoverProfileIn, s: Service = S):
     return s.set_handover_profile(pid, body.model_dump(exclude_unset=True))
@@ -3140,7 +3189,7 @@ def handover_freeze(pid: str, s: Service = S):
 
 @app.post("/api/projects/{pid}/handover/links")
 def handover_link(pid: str, body: HandoverLinkIn, s: Service = S):
-    return s.create_handover_link(pid, body.role, body.with_contact, body.code)
+    return s.create_handover_link(pid, body.role, body.with_contact, body.code, direct=body.direct)
 
 
 @app.delete("/api/projects/{pid}/handover/links/{lid}", status_code=204)
