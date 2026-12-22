@@ -59,6 +59,62 @@ def wall_chains(walls: list[dict]) -> list[dict]:
     return out
 
 
+# 벽면을 나누는 벽: 벽면에서 이만큼 안에 닿고, 이만큼 넘게 뻗어 나온 벽. 양 끝 이만큼 안은 모서리 벽 (service_cabagent._cab_segment와 같은 값)
+FACE_TOUCH_M = 0.15
+FACE_REACH_M = 0.3
+FACE_END_M = 0.15
+
+
+def face_span(span: dict, walls: list[dict], toward) -> dict:
+    """span 가운데 누른 쪽 점(toward)이 든 벽면. 그 쪽으로 뻗어 나온 다른 벽(주방·발코니 사이 벽 등)이 벽면을 나눈다.
+    뒤쪽(반대편 방)에만 붙은 벽은 나누지 않는다. toward가 없거나 나누는 벽이 없으면 span 그대로"""
+    a, b = span["start"], span["end"]
+    length = math.dist(a, b)
+    if toward is None or length < 1e-9:
+        return span
+    u = ((b[0] - a[0]) / length, (b[1] - a[1]) / length)
+    along = lambda p: (p[0] - a[0]) * u[0] + (p[1] - a[1]) * u[1]
+    off = lambda p: u[0] * (p[1] - a[1]) - u[1] * (p[0] - a[0])
+    side = 1 if off(toward) > 0 else -1 if off(toward) < 0 else 0
+    if not side:
+        return span
+    ids = set(span["wall_ids"])
+    half = max((w.get("thickness_m") or .1) for w in walls if w["wall_id"] in ids) / 2
+    touch, reach = half + FACE_TOUCH_M, half + FACE_REACH_M
+    cuts = []
+    for w in walls:
+        if w["wall_id"] in ids:
+            continue
+        (s0, d0), (s1, d1) = [(along(q), side * off(q)) for q in (w["start"], w["end"])]
+        if min(d0, d1) > touch or max(d0, d1) < reach:  # 이 벽면에 닿아 누른 쪽으로 뻗은 벽만
+            continue
+        if abs(d1 - d0) > 1e-6:  # 벽면 앞 띠(0 ~ reach) 안에서 차지하는 자리
+            ss = [s0 + (s1 - s0) * (min(max(d, min(d0, d1)), max(d0, d1)) - d0) / (d1 - d0) for d in (0.0, reach)]
+        else:
+            ss = [s0, s1]
+        h = (w.get("thickness_m") or .1) / 2
+        lo, hi = min(ss) - h, max(ss) + h
+        if hi > FACE_END_M and lo < length - FACE_END_M:
+            cuts.append((lo, hi))
+    if not cuts:
+        return span
+    sc = min(max(along(toward), 0.0), length)
+    for lo, hi in cuts:  # 나누는 벽 두께 안을 눌렀으면 가까운 쪽
+        if lo < sc < hi:
+            sc = lo - 1e-6 if sc - lo < hi - sc else hi + 1e-6
+    # 끝은 나누는 벽 가운데 선: 모서리 벽과 같게 그 벽 두께 반은 _wall_info의 inset이 뺀다
+    lo = max(((x + y) / 2 for x, y in cuts if y <= sc), default=0.0)
+    hi = min(((x + y) / 2 for x, y in cuts if x >= sc), default=length)
+    by_id = {w["wall_id"]: w for w in walls}
+    members = [i for i in span["wall_ids"]
+               if min(max(along(by_id[i]["start"]), along(by_id[i]["end"])), hi)
+               - max(min(along(by_id[i]["start"]), along(by_id[i]["end"])), lo) > 0.01]
+    if not members or hi - lo < 0.01:
+        return span
+    return {"wall_id": members[0], "wall_ids": members,
+            "start": [a[0] + lo * u[0], a[1] + lo * u[1]], "end": [a[0] + hi * u[0], a[1] + hi * u[1]]}
+
+
 def span_openings(span: dict, walls: list[dict], openings: list[dict]) -> list[dict]:
     """Project member openings onto the full span without moving their world positions."""
     by_id = {w["wall_id"]: w for w in walls}

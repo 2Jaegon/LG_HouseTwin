@@ -71,3 +71,20 @@ def test_autofill_from_second_segment_keeps_one_wall_id_when_refitted(home):
     assert refit.json()["kept"] == []
     assert [r["run_id"] for r in refit.json()["scene_state"]["cab_runs"]] == [run["run_id"]]
     assert svc.get_project(pid)["scene_state"] == saved
+
+
+def test_new_run_picked_from_one_side_stops_at_the_divider_on_that_side(home):
+    """주방 벽을 눌렀는데 발코니 쪽 토막까지 한 벽이 되던 것 (지예 12-22): 누른 쪽으로 뻗은 칸막이(x=2)에서 끊긴다"""
+    c, svc, pid = home
+    room = svc.get_room(pid)
+    room = Room.model_validate({**room.model_dump(), "walls": [*room.model_dump()["walls"], {
+        "wall_id": "div", "start": [2, 0], "end": [2, 3], "thickness_m": .1, "scanned": {"length_m": 3, "height_m": 2.4}}]})
+    svc._save_room(pid, room)
+    spec = {"wall_id": "w1", "absolute": True, "toward_xz": [3.5, 1], "rows": {"base": [{"preset": "base_door", "s_mm": 500}], "wall": []}}
+    preview = c.post(f"/api/projects/{pid}/runs/preview", json=spec)
+    assert preview.status_code == 200, preview.text
+    assert preview.json()["wall"]["wall_id"] == "w1"
+    run = c.post(f"/api/projects/{pid}/runs", json=spec).json()["run"]["run"]
+    assert run["wall_ids"] == ["w1"]
+    no_side = {k: v for k, v in spec.items() if k != "toward_xz"}
+    assert c.post(f"/api/projects/{pid}/runs/preview", json={**no_side, "wall_id": "w0"}).json()["wall"]["wall_id"] == "w0"
