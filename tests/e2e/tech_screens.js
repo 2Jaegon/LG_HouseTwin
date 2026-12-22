@@ -21,7 +21,13 @@ const API = {
   "/api/projects/p_001/zones": FX.zones, "/api/projects/p_001/closets": FX.closets,
   "/api/projects/p_001/install-check": FX.install_check, "/api/projects/p_001/handover": FX.handover,
   "/api/auth/me": TECH, "/api/projects/p_001/notes": FX.notes, "/api/projects/p_001/home": FX.home, "/api/me/handovers": FX.handovers, "/api/notes/counts": FX.note_counts,
+  "/api/cabinet/kinds": FX.cabinet_kinds, "/api/finishes": { finishes: [] }, "/api/projects/p_001/rooms": { rooms: [], sides: {} },
+  "/api/ceiling-lights/models": { models: [] }, "/api/curtains/models": { models: [] }, "/api/doors/models": { models: [] },
+  // p_002: 고객이 맞춤장을 남색으로 고른 집 (함께 보기로 받은 집에서 색이 빠지던 것, 지예 12-22). 나머지 답은 p_001과 같다
+  "/api/projects/p_002": { ...FX.project, project_id: "p_002", scene_state: { ...FX.project.scene_state, placements: [...FX.project.scene_state.placements, FX.cab_placement] } },
 };
+const answer = (p) => API[p] ?? API[p.replace("/p_002/", "/p_001/")];
+const got = []; // 화면이 GET한 주소
 const posted = []; // 화면이 보낸 POST·PATCH (메모 남기기 등). 답은 빈 값
 
 (async () => {
@@ -41,7 +47,8 @@ const posted = []; // 화면이 보낸 POST·PATCH (메모 남기기 등). 답�
           posted.push([r.request().method(), u.pathname, body]);
           return r.fulfill({ status: 201, contentType: "application/json", body: "{}" });
         }
-        const body = API[u.pathname];
+        got.push(u.pathname);
+        const body = answer(u.pathname);
         return body === undefined ? r.fulfill({ status: 404, contentType: "application/json", body: "{}" }) : r.fulfill({ contentType: "application/json", body: JSON.stringify(body) });
       }
       if (SITE) return u.origin === new URL(SITE).origin ? r.continue() : r.abort();
@@ -133,6 +140,25 @@ const posted = []; // 화면이 보낸 POST·PATCH (메모 남기기 등). 답�
     await p.click('[data-pane-tab="notes"]');
     check("한 집: 메모 탭은 요소마다, 없어진 요소 표시", (await p.$$("#noteBox .note-group")).length === 2 && /없어진 요소/.test(await p.textContent("#noteBox")));
     check("한 집: 화면 오류 없음", !errors.length, errors[0]);
+    await c.close();
+  });
+
+  await step("고객이 고른 꾸밈", async () => {
+    const { p, c, errors } = await open("#/t/p_002");
+    await p.waitForSelector("#plan [data-wall]", { state: "attached" });
+    // 맞춤장 앞판 재질이 고객이 고른 마감색(남색 무광)이어야 한다. 마감표를 안 받으면 기본 #eeeeee로 그려졌다
+    const front = await p.waitForFunction(() => {
+      let hex = null;
+      document.getElementById("viewer")?.viewer?.scene?.traverse((o) => { if (!hex && o.isMesh && o.material?.name === "cab_front") hex = "#" + o.material.color.getHexString(); });
+      return hex;
+    }, null, { timeout: 8000 }).then((h) => h.jsonValue()).catch(() => null);
+    const want = FX.cabinet_kinds.finishes.panel.find((f) => f.id === "navy_matte").hex.toLowerCase();
+    check("꾸밈: 맞춤장 앞판이 고객이 고른 색", front === want, `${front} ≠ ${want}`);
+    check("꾸밈: 옆 칸에 맞춤장 이름 (decor:cab_… 아님)", /하부장/.test(await p.textContent("#side")) && !/decor:cab_/.test(await p.textContent("#side")), await p.textContent("#side"));
+    await p.waitForTimeout(500);
+    for (const u of ["/api/cabinet/kinds", "/api/finishes", "/api/projects/p_002/rooms", "/api/ceiling-lights/models", "/api/curtains/models", "/api/doors/models"])
+      check(`꾸밈: ${u} 받음 (벽지·바닥·조명·커튼·문 디자인도 고객 화면처럼)`, got.includes(u));
+    check("꾸밈: 화면 오류 없음", !errors.length, errors[0]);
     await c.close();
   });
 
