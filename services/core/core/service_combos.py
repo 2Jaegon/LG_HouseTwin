@@ -407,13 +407,16 @@ class ComboMixin:
                 raise Invalid(str(e)) from None
         if not prompt and not photo:
             raise Invalid("원하는 것을 적거나 사진을 붙여 주세요")
-        if cab and photo is None and not tokens(prompt) and (follow := self._cab_followup(pid, prompt, cab)) is not None:
+        guided = bool(design and design.get("guided_kitchen"))
+        if guided and photo is not None:
+            return {"type": "message", "message": "스타일·마감 단계에서 주방 사진을 보내 주세요."}
+        if not guided and cab and photo is None and not tokens(prompt) and (follow := self._cab_followup(pid, prompt, cab)) is not None:
             return follow  # '상부장 빼 줘'·'저장해 줘': 하우니와 짜는 맞춤장을 이어서 고친다
-        if (furn := self._furniture_turn(pid, prompt, photo, design)) is not None:  # 상세 가구 고르기·바꾸기 (service_furniture_style)
+        if not guided and (furn := self._furniture_turn(pid, prompt, photo, design)) is not None:  # 상세 가구 고르기·바꾸기 (service_furniture_style)
             return furn
         if photo is not None and design is not None and design.get("area_first"):
             return self._area_photo_turn(pid, prompt, photo, design, photo_confirmation)
-        if photo is None and (aimed := self._target_turn(pid, prompt, aim_at)) is not None:  # '#번호'로 콕 집은 대상만 고친다
+        if not guided and photo is None and (aimed := self._target_turn(pid, prompt, aim_at)) is not None:  # '#번호'로 콕 집은 대상만 고친다
             return aimed
         if design is not None and photo is None:  # 하우니와 설계하기: 말은 왼쪽 초안의 조건으로만 (core/hauni_draft.py)
             self.get_project(pid)

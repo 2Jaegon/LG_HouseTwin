@@ -57,12 +57,12 @@ test("design conditions expose scope before style and preview, including chat an
   assert.match(designStyleHtml(design({ pickMode: "none", no_appliances: true, design_profile_id: "x" }), h, "", ""), /data-hd-style-preview/);
 });
 
-test("completion announces once, 3D selection is reversible, and Preview starts exactly one calculation", () => {
+test("appliance completion starts reversible 3D furniture review before Preview", () => {
   const path = new URL("../../apps/web/js/wallrun.js", import.meta.url);
   const source = readFileSync(path, "utf8");
   const section = name => source.slice(source.indexOf(`  const ${name} =`), source.indexOf("\n  };", source.indexOf(`  const ${name} =`)) + 5);
   const flow = design({ furniture_review_started: false });
-  const st = { flow, hdTab: "apps" }, messages = [], hidden = [];
+  const st = { flow, hdTab: "apps" }, hidden = [];
   let runs = 0, shown;
   const env = {
     st, closed: false, selectionChange: null, usesFurnitureReview: () => true, planReady: () => true,
@@ -70,7 +70,6 @@ test("completion announces once, 3D selection is reversible, and Preview starts 
     showReviewSection: name => { shown = name; env.review.updateFurnitureReviewScene(); },
     ctx: {
       reviewableFurniture: () => [{ id: "chair", name: "식탁 의자" }],
-      announceFurnitureReview: message => messages.push(message),
       markReviewFurniture: ids => hidden.push(ids === null ? null : [...ids]),
     },
     flowOff() {}, invalidateFlow() {}, touch() {}, render: () => env.review.updateFurnitureReviewScene(),
@@ -83,10 +82,10 @@ test("completion announces once, 3D selection is reversible, and Preview starts 
   env.review.completeAppliances();
   env.review.completeAppliances();
   assert.equal(st.hdTab, "wish");
-  assert.equal(messages.length, 1);
-  assert.deepEqual(messages, ["3D 화면에서 치울 가구를 선택해 주세요."]);
+  assert.equal(flow.furniture_review_started, true);
+  assert.equal(env.review.furnitureReviewActive(), true);
   assert.equal(runs, 0);
-  assert.equal(env.review.canFinishFurnitureReview(), false);
+  assert.equal(env.review.canFinishFurnitureReview(), true);
   assert.equal(env.review.pickReviewFurniture("another-area"), false);
   assert.equal(env.review.pickReviewFurniture("chair"), true);
   assert.deepEqual(Array.from(flow.clear), ["chair"]);
@@ -97,7 +96,7 @@ test("completion announces once, 3D selection is reversible, and Preview starts 
   assert.deepEqual(Array.from(flow.clear), []);
   assert.deepEqual(hidden.at(-1), []);
   assert.equal(env.review.undoReviewFurniture(), false);
-  assert.equal(env.review.canFinishFurnitureReview(), false);
+  assert.equal(env.review.canFinishFurnitureReview(), true);
   assert.equal(env.review.pickReviewFurniture("chair"), true);
   assert.equal(env.review.finishFurnitureReview(), true);
   assert.equal(env.review.finishFurnitureReview(), false);

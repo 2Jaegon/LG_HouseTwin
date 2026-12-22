@@ -14,7 +14,8 @@ from .service_area_design import inside_placement, object_placement
 
 SCAN_FURNITURE = frozenset({"table", "chair", "sofa", "bed", "storage", "shelf", "desk", "seat",
                             "bookcase", "dresser", "cabinet", "tvstand"})
-FIXED_DECOR = frozenset({"sink", "basecab", "island", "hood", "islandhood"})
+CLEARABLE_BUILT_INS = frozenset({"sink", "basecab", "island"})
+FIXED_DECOR = CLEARABLE_BUILT_INS | {"hood", "islandhood"}
 REVIEW_TRIES = 44
 PROBE_TRIES = 12
 REVIEW_OBJECT_LIMIT = 8
@@ -22,7 +23,7 @@ COMPARE_TRIES = 18
 JOINT_COMPARE_TRIES = 6
 
 
-def review_items(service, room, project, polygon, keep=()):
+def review_items(service, room, project, polygon, keep=(), *, include_built_ins=False):
     scene = project["scene_state"]
     locked = set(scene.get("locked") or ()) | set(keep)
     hidden = set(scene.get("hidden_objects") or ())
@@ -37,9 +38,11 @@ def review_items(service, room, project, polygon, keep=()):
     joined = {i for group in room.joined_groups for i in group.object_ids}
     items = {}
     for o in room.objects:
-        if (o.object_id in locked | hidden | joined or o.category.lower() not in SCAN_FURNITURE
-                or o.plan_builtin or o.scan_depth_m is not None or o.lidar and (o.lidar.slot or o.lidar.counter_height_m)
-                or o.position[1] - o.bbox_m.h / 2 > .12):
+        built_in = (o.object_id in joined or o.plan_builtin or o.scan_depth_m is not None
+                    or o.lidar and (o.lidar.slot or o.lidar.counter_height_m))
+        if o.object_id in locked | hidden or o.category.lower() not in SCAN_FURNITURE:
+            continue
+        if built_in and not include_built_ins or not built_in and o.position[1] - o.bbox_m.h / 2 > .12:
             continue
         if inside_placement(object_placement(o), polygon):
             items[o.object_id] = {"label": service._thing(room, project, o.object_id)["label"],
@@ -48,10 +51,13 @@ def review_items(service, room, project, polygon, keep=()):
         i, sku = p["placement_id"], p.get("sku") or ""
         kind = sku.removeprefix(PREFIX)
         d = DECOR.get(kind, {}) if sku.startswith(PREFIX) else {}
-        if (i not in locked and d.get("group") in {"furniture", "storage"} and kind not in FIXED_DECOR
-                and not any(p.get(key) for key in ("cab", "on", "hung", "float", "host_of", "in_cab", "stack_on", "locked"))
-                and (p.get("base_m") or 0) <= .08 and inside_placement(p, polygon)):
-            items[i] = {"label": d["label"], "body": body(p), "source": p, "placement": True}
+        built_in = bool(p.get("cab")) or kind in CLEARABLE_BUILT_INS
+        movable = d.get("group") in {"furniture", "storage"} and kind not in FIXED_DECOR and not built_in
+        if (i not in locked and not any(p.get(key) for key in ("on", "float", "host_of", "in_cab", "stack_on", "locked"))
+                and (built_in and include_built_ins or movable and not p.get("hung") and (p.get("base_m") or 0) <= .08)
+                and inside_placement(p, polygon)):
+            items[i] = {"label": service._label(p) if built_in else d["label"],
+                        "body": body(p), "source": p, "placement": True}
     return items
 
 
@@ -98,20 +104,32 @@ def apply_review(service, room, project, spec):
         return room, "가구를 검토할 주방 영역을 다시 선택해 주세요"
     poly = areas[0]
     scene = project["scene_state"]
-    items = review_items(service, room, project, poly, spec.get("keep_objects") or ())
-    clears = list(spec.get("clear_objects") or ()) + list(spec.get("furniture_hide") or ())
+    keep = spec.get("keep_objects") or ()
+    movable = review_items(service, room, project, poly, keep)
+    selected = list(spec.get("clear_objects") or ())
+    extra = list(spec.get("furniture_hide") or ())
+    clears = selected + extra
     moves = spec.get("furniture_moves") or []
     ids = clears + [m["object_id"] for m in moves]
-    if len(set(ids)) != len(ids) or any(i not in items for i in ids):
-        return room, "현재 영역에서 이동하거나 치울 수 있는 일반 가구를 다시 선택해 주세요"
     if not ids:
         return room, None
+    items = review_items(service, room, project, poly, keep, include_built_ins=True) if selected else movable
+    if (len(set(ids)) != len(ids) or any(i not in items for i in selected)
+            or any(i not in movable for i in extra) or any(m["object_id"] not in movable for m in moves)):
+        return room, "현재 주방에서 이동하거나 치울 가구를 다시 선택해 주세요"
     scan_hide = [i for i in clears if not items[i]["placement"]]
     placed_hide = {i for i in clears if items[i]["placement"]}
     if scan_hide:
         service._hidden(project).extend(scan_hide)
     if placed_hide:
+        detached = [p for p in scene["placements"]
+                    if p["placement_id"] in placed_hide and (p.get("cab") or {}).get("run")]
+        for placement in detached:
+            service._run_detach(project, placement)
         scene["placements"] = [p for p in scene["placements"] if p["placement_id"] not in placed_hide]
+        if detached:
+            scene["cab_runs"] = [run for run in service._runs(project) if any(run["rows"].values())]
+            service._asm_refresh(room, project)
     if not moves:
         return room, None
     entries = list(_entry_areas(room, scene))
