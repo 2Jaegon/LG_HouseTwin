@@ -57,7 +57,7 @@ import { MADE } from "./sceneready.js";
 import { guideHtml, guideState, zonesOrFill } from "./setupguide.js";
 import { readLength, fmtMm, cardSpot } from "./measure.js";
 import { mountSiteMeasure, siteBody, wallSpot } from "./sitemeasure.js";
-import { GUIDE_KO, canBuy, flowStepHtml, hauniMeasureText, measureGoal, newTargets, newUtilityWarns, orderStepHtml, spreadTags, toldKey, utilityToast, utilityWarnAct, utilityWarnHtml } from "./installflow.js";
+import { GUIDE_KO, canBuy, flowStepHtml, hauniMeasureText, measureGoal, newTargets, newUtilityWarns, orderStepHtml, spreadTags, toldKey, utilityToast, utilityWarnAct, utilityWarnHtml, withUtility } from "./installflow.js";
 import { DIM_EDGE_PX, dimChainSvg, openMeasureView, savedText } from "./measureview.js";
 import { openHandover } from "./handoverview.js";
 import { copyOpening, clipSize, clipBody, clipLabel, openingInfo } from "./opclip.js";
@@ -6126,6 +6126,7 @@ export async function customer(pid) {
   const FIX = {
     hits_wall: "벽에서 조금 떼거나 '벽에 붙이기'를 눌러 보세요", outside_room: "방 안쪽으로 옮겨 주세요",
     overlaps_object: "가구를 옮기거나 '가구 치우기'로 치워 보세요", overlaps_placement: "다른 제품과 겹쳐요. 한쪽을 옮겨 주세요",
+    utility_missing: "영역·설비 창에서 핀을 찍으면 다시 판정해요",
     not_on_wall: "벽이나 가벽 가까이를 누르면 벽에 달려요",
     no_window_wall: "창이 있던 벽으로 옮겨 주세요",
     needs_wall: "벽 가까이 가져가면 착 붙어요",
@@ -7631,12 +7632,12 @@ export async function customer(pid) {
       showGaps(r);
       if (x.kind !== "decor") viewer.setNeed(r.required, r.base_m || 0);
       if (x.kind !== "decor" && !x.cab) {
-        needCheck = { selection, result: r };
+        needCheck = { selection, result: withUtility(r, x) }; // 자리 판정(pose-check)은 공간만 보니, 저장된 설비 핀 없음(설치 불가)을 얹는다
         renderAct();
         const card = document.getElementById("placementFitCard");
         if (card?.dataset?.placementId === selection) {
           const cook = project.scene_state.cooktops?.[x.placement_id];
-          card.innerHTML = cook && x.verdict !== "no_fit" && !placementWarnings(r).length ? "" : fitCardHtml(x, null, r);
+          card.innerHTML = cook && x.verdict !== "no_fit" && !placementWarnings(needCheck.result).length ? "" : fitCardHtml(x, null, needCheck.result);
         }
       }
     } catch {
