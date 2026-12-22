@@ -14,6 +14,7 @@ from .kitchen_area import in_poly
 from .objhash import fnv1a, resolve, tokens
 from .service_furniture_review import FIXED_DECOR, SCAN_FURNITURE, _entry_areas
 from .service_home import SCAN_TO_CAT
+from .service_space import FIXTURES
 
 LABELS = {"move": "이동", "rotate": "회전", "remove": "치우기"}
 LOOSE_SCAN_APPLIANCES = {"refrigerator", "washer", "washer_dryer", "dryer", "television"}
@@ -152,12 +153,21 @@ def bulk_targets(rows, zone_id=None, *, scope="furniture"):
 
 
 def clear_targets(svc, room, project, scope, zone_id):
-    """Whole-room removal includes cabinetry and the built-ins it carries."""
+    """Bulk furniture removal includes placed structures and scanned fixtures."""
     from .service import Invalid
 
-    rows = inventory(svc, project["project_id"], room=room, project=project)
-    selected = {_key(row) for row in _bulk_scope(rows, zone_id, scope)}
     state = project["scene_state"]
+    fixtures = {
+        ("placement", item["placement_id"]) for item in state["placements"]
+        if item.get("sku") in svc.FLOOR_STRUCTURES
+        or DECOR.get((item.get("sku") or "").removeprefix(PREFIX), {}).get("group") == "structure"
+    }
+    fixtures.update(("object", obj.object_id) for obj in room.objects if obj.category in FIXTURES | {"sink"})
+    rows = inventory(svc, project["project_id"], room=room, project=project)
+    for row in rows:
+        if _key(row) in fixtures:
+            row.update(furniture=True, fixed_structure=True)
+    selected = {_key(row) for row in _bulk_scope(rows, zone_id, scope)}
     per_id = {r["id"]: r for r in rows if r["kind"] == "placement"}
     runs = [{row["id"] for tier in run["rows"].values() for row in tier} & per_id.keys()
             for run in svc._runs(project)]
@@ -171,7 +181,7 @@ def clear_targets(svc, room, project, scope, zone_id):
                 extra.update(run - ids)
         for item in state["placements"]:
             ident = item["placement_id"]
-            if ident in ids or item.get("sku") in svc.FLOOR_STRUCTURES | {"decor:partition"}:
+            if ident in ids:
                 continue
             if (item.get("in_cab") in hosts or item.get("host_of") in hosts
                     or (item.get("on") in hosts and svc._inset(item.get("sku")))):

@@ -95,9 +95,10 @@ class TargetMixin:
             locks = set(state.get("locked") or [])
         count = len(ids) + len(objects)
         if not count:
-            return {"type": "message", "message": "3D 화면에 치울 가구와 가전이 없어요."}
+            return {"type": "message", "message": "선택한 범위에 치울 물건이 없어요."
+                    if main else "3D 화면에 치울 가구와 가전이 없어요."}
         if (ids | set(objects)) & locks:
-            return {"type": "message", "message": "잠긴 가구나 가전이 있어요. 잠금을 풀고 다시 요청해 주세요."
+            return {"type": "message", "message": "잠긴 물건이 있어요. 잠금을 풀고 다시 요청해 주세요."
                     if main else "고정한 가구나 가전이 있어요. 고정을 풀고 다시 요청해 주세요."}
 
         if main:
@@ -110,12 +111,21 @@ class TargetMixin:
             if any(any(row.get(key) in hosts for key in DEPENDENT)
                    and row["placement_id"] not in ids for row in state["placements"]):
                 return {"type": "message", "message": "함께 남을 물건이 연결돼 있어요. 연결 상태를 먼저 확인해 주세요."}
-        label = "가구와 가전" if not main or scope == "both" else (
-            "가구와 장에 연결된 가전" if any(r["appliance"] for r in rows) else "가구")
+        label = "가구와 가전"
+        if main:
+            kinds = ["가구"]
+            if scope == "both":
+                kinds.append("가전")
+            elif any(r["appliance"] for r in rows):
+                kinds.append("장에 연결된 가전")
+            if any(r.get("fixed_structure") for r in rows):
+                kinds.append("고정 구조물")
+            label = "·".join(kinds)
         if confirmed_version != version:
             prefix = "그 사이 집이 바뀌었어요. " if confirmed_version is not None else ""
             proposal = {"type": "scene_clear", "version": version,
-                        "message": f"{prefix}현재 3D의 {label} {count}개를 치울까요? 벽·문·창은 그대로예요."}
+                        "message": f"{prefix}현재 3D의 {label} {count}개를 치울까요? "
+                                   f"{'도면의 ' if main else ''}벽·문·창은 그대로예요."}
             if main:
                 proposal["target_ids"] = [(r["kind"], r["id"]) for r in rows]
             return proposal
