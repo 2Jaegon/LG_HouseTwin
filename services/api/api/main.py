@@ -27,6 +27,7 @@ from core import google_auth
 from core.accounts import AuthError, Conflict, Forbidden, NeedInfo, is_approved_tech
 from core.service import Invalid, NotFound, Service
 from core.service_design_text import enabled as design_text_enabled
+from core.service_main_hauni import guided_appliance_clear_request
 from core.progress import job_id
 from core.photoreal import Unavailable
 from core.service_photoreal import TooMany
@@ -1105,7 +1106,10 @@ def hauni_scope(body: ScopeIn):
     """하우니에게 한 말이 범위 밖(서버·키·다른 고객 정보·집과 상관없는 말)인지 규칙으로만 본다. 집은 안 바뀐다"""
     from core.hauni_scope import check
     blocked = check(body.prompt)
-    return {"ok": False, **blocked} if blocked else {"ok": True, "design_text_enabled": design_text_enabled()}
+    return {"ok": False, **blocked} if blocked else {
+        "ok": True, "design_text_enabled": design_text_enabled(),
+        **({"guided_clear": True} if guided_appliance_clear_request(body.prompt) else {}),
+    }
 
 
 @app.post("/api/projects/{pid}/assist")
@@ -1114,8 +1118,12 @@ def assist(pid: str, body: AssistIn, s: Service = S):
             and body.photo_confirmation is None and body.categories is None and body.clear_scene_version is None):
         return s.main_chat_turn(pid, body.prompt, body.main_chat.model_dump(), image=body.image)
     if (body.design_text is not None and body.design is not None and body.design.area_first and not body.design.guided_kitchen
-            and body.image is None and body.photo_confirmation is None and design_text_enabled()):
-        return s.design_text_turn(pid, body.prompt, body.design.model_dump(), body.design_text.model_dump())
+            and body.image is None and body.photo_confirmation is None):
+        if body.categories is None and guided_appliance_clear_request(body.prompt):
+            reply = s.main_chat_turn(pid, body.prompt, {}, guided_clear={"zone_id": body.design.zone_id})
+            return {**reply, "guided_clear": True}
+        if design_text_enabled():
+            return s.design_text_turn(pid, body.prompt, body.design.model_dump(), body.design_text.model_dump())
     return s.assist(pid, body.prompt, body.image, body.categories, body.life.model_dump() if body.life else None, body.budget,
                     kitchen_active=body.kitchen_active, design=body.design.model_dump() if body.design else None,
                     photo_confirmation=body.photo_confirmation.model_dump() if body.photo_confirmation else None,

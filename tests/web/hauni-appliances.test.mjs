@@ -101,6 +101,8 @@ test('the general area editor uses design text and guided kitchens use fixed con
  const flow = fresh();
  const requests = [];
  const kitchenStyles = [];
+ const guidedRemovals = [];
+ const clearPrompt = '고정된 가전도 전부 치워줘';
  let designTextEnabled = true;
  let guided = false, styleActive = true;
  const wait = { innerHTML: '', dataset: {}, querySelector: () => ({}) };
@@ -119,9 +121,12 @@ test('the general area editor uses design text and guided kitchens use fixed con
   bot: { classList: { add() {}, remove() {} } }, say: () => wait, esc: String, DOTS: '…',
   runEd: editor, syncHauniPrompt() {}, kit: { active: () => false }, botLog: {}, botPhoto: null,
   designTextTurn: { token: 'previous-receipt', current: () => true },
-  scopeOf: () => ({ ok: true, design_text_enabled: designTextEnabled }),
+  scopeOf: prompt => ({ ok: true, design_text_enabled: designTextEnabled, guided_clear: prompt === clearPrompt }),
+  mainTurnNumber: 0,
+  showMainReply: (_box, response, opts) => { guidedRemovals.push({ response, opts }); },
   post: async (_url, body) => {
    requests.push(body);
+   if (body.design_text && body.prompt === clearPrompt) return { type: 'main_hauni', status: 'edit_confirmation', guided_clear: true };
    return body.design_text ? { type: 'design_text', status: 'retry', message: '다시 시도해 주세요.' }
     : { type: 'message', message: '기존 응답' };
   },
@@ -136,6 +141,9 @@ test('the general area editor uses design text and guided kitchens use fixed con
  styleActive = false;
  await ask('가구 변경만', null, {}, null, editor);
  assert.equal(requests.at(-1).design_text, undefined);
+ await ask(clearPrompt, null, {}, null, editor);
+ assert.equal(requests.at(-1).design_text, undefined);
+ assert.equal(guidedRemovals.length, 0);
  assert.deepEqual(kitchenStyles, []);
  styleActive = true;
  await ask('따뜻한 우드로 바꿔줘', null, {}, null, editor);
@@ -145,7 +153,13 @@ test('the general area editor uses design text and guided kitchens use fixed con
  designTextEnabled = false;
  await ask('화이트 우드로 바꿔줘', null, {}, null, editor);
  assert.deepEqual(kitchenStyles.at(-1), { prompt: '화이트 우드로 바꿔줘', image: null });
- assert.equal(requests.length, 2);
+ assert.equal(requests.length, 3);
+ guided = false;
+ await ask(clearPrompt, null, {}, null, editor);
+ assert.ok(requests.at(-1).design_text);
+ assert.equal(kitchenStyles.length, 3);
+ assert.equal(guidedRemovals[0].opts.guidedEditor, editor);
+ assert.ok(guidedRemovals[0].opts.current());
  assert.equal(flow.existing.old.mode, 'keep');
 });
 test('상세는 알려진 설치 치수만 표시하고 미확인 조건을 적합으로 바꾸지 않는다',()=>{
