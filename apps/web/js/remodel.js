@@ -5389,7 +5389,8 @@ export async function customer(pid) {
   // 옮기면 풀릴 수 있는 까닭만 '맞추기'를 띄운다 (천장 낮음·설치면 미선택은 옮겨도 그대로. 서버 service_fix.MOVABLE과 같게)
   const MOVABLE = new Set(["hits_wall", "overlaps_object", "overlaps_placement", "clearance_blocked", "front_blocked", "door_blocked",
     "outside_room", "needs_wall", "not_on_wall", "geometry_overlap", "outside_floor", "surface_overhang", "covers_window"]);
-  const fixable = (reasons) => { const bad = (reasons || []).filter((r) => r.verdict === "no_fit"); return bad.length > 0 && bad.every((r) => MOVABLE.has(r.code)); };
+  // 설비 핀 없음(utility_missing)은 옮겨서 풀 일이 아니라 맞추기 판단에서 뺀다
+  const fixable = (reasons) => { const bad = (reasons || []).filter((r) => r.verdict === "no_fit" && r.code !== "utility_missing"); return bad.length > 0 && bad.every((r) => MOVABLE.has(r.code)); };
   const fixSel = guard(async (plid) => {
     const x = plOf(plid);
     if (!x) return;

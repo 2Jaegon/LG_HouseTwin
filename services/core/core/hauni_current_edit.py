@@ -205,7 +205,7 @@ def _run_dishwasher(svc, room, before, spec, removed, *, commit=False):
     item = next((x for x in trial["scene_state"]["placements"] if x.get("in_cab") == removed), None)
     cabinet = next(x for x in trial["scene_state"]["placements"] if x["placement_id"] == removed)
     check = cabinet.get("cab_check") or {}
-    if item is None or item.get("verdict") == "no_fit" or check.get("verdict") in {None, "unknown", "no_fit"}:
+    if item is None or svc.space_verdict(item) == "no_fit" or check.get("verdict") in {None, "unknown", "no_fit"}:
         return None, None, check.get("summary") or "식기세척기 설치 규격을 확인할 수 없어요."
     if any(overlaps(foot(cabinet), lane) for lane in trial["scene_state"].get("walkway_polygons_m") or []):
         return None, None, "식기세척기 칸이 지정한 통로와 겹쳐요."
@@ -340,7 +340,7 @@ def _dining(svc, room, before, after, payload, zone):
                                        after["scene_state"].get("walkway_polygons_m") or []):
         return [], "지금 크기로 바꾸면 영역 경계를 벗어나거나 지정 통로와 겹쳐요."
     svc._rejudge_all(room, after)
-    if updated.get("verdict") == "no_fit":
+    if svc.space_verdict(updated) == "no_fit":
         reason = next((r["label"] for r in updated.get("reasons") or [] if r["verdict"] == "no_fit"), None)
         return [], reason or "가구나 문 개폐 공간을 유지하는 크기로 바꿀 수 없어요."
     try:
