@@ -48,6 +48,41 @@ test('3D review clicks consume the hit before any area switching or editing', ()
   assert.match(remodel.slice(review,route), /"object"[^\n]+"placement"[^\n]+pickReviewFurniture/);
 });
 
+test('kitchen review can select built-ins but leaves walls and attached appliances in place', () => {
+  const upper = {object_id:"upper",category:"cabinet",plan_builtin:{},position:[1,1.8,1],bbox_m:{h:.5}};
+  const joined = {object_id:"joined",category:"storage",position:[2,1.3,1],bbox_m:{h:.5}};
+  const absent = {object_id:"outside",category:"cabinet",plan_builtin:{},position:[4,1.8,1],bbox_m:{h:.5}};
+  const wall = {object_id:"structure",category:"wall",position:[2,1,1],bbox_m:{h:2}};
+  const builtIn = {placement_id:"cab",sku:"decor:cab_base",size_m:[1,.9,.6],cab:{}};
+  const sink = {placement_id:"sink",sku:"decor:sink",size_m:[1,.9,.7]};
+  const host = {placement_id:"fridge-host",sku:"decor:cab_fridge",size_m:[1,2,.7],cab:{}};
+  const fridge = {placement_id:"fridge",sku:"fridge",size_m:[.9,1.9,.7],in_cab:"fridge-host"};
+  const room = {objects:[upper,joined,absent,wall],joined_groups:[{object_ids:["joined"]}]};
+  const scene = {placements:[builtIn,sink,host,fridge],hidden_objects:[]};
+  const reviewable = vm.runInNewContext(extract(remodel,"reviewableFurniture")+"\nreviewableFurniture",{
+    room,realState:null,project:{scene_state:scene},
+    fitsFloor:([body])=>body.id!=="outside",
+    bodyOf:({o})=>({id:o.object_id}),colBody:p=>({id:p.placement_id}),
+    objName:o=>o.object_id,nameOf:String,clearablePl:()=>false,decorOf:()=>null,
+  });
+  assert.deepEqual(plain(reviewable({polygon_m:[]}).map(x=>x.id)),["upper","joined","cab","sink"]);
+});
+
+test('choosing a built-in immediately hides the overlapping assembled countertop in review', () => {
+  const cab = id=>({placement_id:id,cab:{asm:{counter:true}}});
+  const run = {cabinets:[{placement_id:"take",tier:"base"},{placement_id:"keep",tier:"base"}],
+    finishes:{countertops:[{box:{}}]}};
+  const original = {placements:[cab("take"),cab("keep")],kitchen_assembly:{runs:[run]},hidden_objects:[]};
+  const scene = vm.runInNewContext(extract(remodel,"furnitureReviewScene")+"\nfurnitureReviewScene",{
+    reviewFurnitureIds:["take"],
+  })(original);
+  assert.deepEqual(plain(scene.placements.map(x=>x.placement_id)),["keep"]);
+  assert.equal(scene.placements[0].cab.asm,undefined);
+  assert.equal(scene.kitchen_assembly.runs.length,0);
+  assert.equal(original.kitchen_assembly.runs[0],run);
+  assert.equal(original.placements[1].cab.asm.counter,true);
+});
+
 test('scan previews transform only the moved object from the saved posed room', () => {
   const base = {table:{center_xz:[2,3],yaw_rad:1},other:{center_xz:[0,1],yaw_rad:2}};
   const poses = {...base,table:{center_xz:[5,1],yaw_rad:2}};

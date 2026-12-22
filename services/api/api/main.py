@@ -1118,7 +1118,7 @@ def assist(pid: str, body: AssistIn, s: Service = S):
     if (body.main_chat is not None and body.design is None
             and body.photo_confirmation is None and body.categories is None and body.clear_scene_version is None):
         return s.main_chat_turn(pid, body.prompt, body.main_chat.model_dump(), image=body.image)
-    if (body.design_text is not None and body.design is not None and body.design.area_first
+    if (body.design_text is not None and body.design is not None and body.design.area_first and not body.design.guided_kitchen
             and body.image is None and body.photo_confirmation is None):
         if body.categories is None and guided_appliance_clear_request(body.prompt):
             reply = s.main_chat_turn(pid, body.prompt, {}, guided_clear={"zone_id": body.design.zone_id})
