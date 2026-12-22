@@ -26,7 +26,7 @@ export function regions(cab) {
   const v = (k) => p[k] ?? 0, zb = -d / 2, back = v("back");
   const xl = -w / 2 + v("filler_l") + v("end_l") + v("side_l"), xr = w / 2 - v("filler_r") - v("end_r") - v("side_r");
   const fx0 = -w / 2 + v("filler_l") + v("end_l") + 1, fx1 = w / 2 - v("filler_r") - v("end_r") - 1;
-  if (kind === "fridge" || kind === "appliance_tall") {
+  if (kind === "fridge" || kind === "appliance_tall" || kind === "furniture") {
     const uh = v("upper_h");
     return uh > 2 * PANEL ? { up: shelf([xl, h - uh + PANEL, zb + BACK, xr, h - PANEL, d / 2 - DOOR - 4], 0, "upper_") } : {};
   }

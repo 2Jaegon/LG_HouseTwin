@@ -14,7 +14,7 @@ export const FRIDGES = new Set(["refrigerator", "kimchi_refrigerator", "freezer"
 const PAIR_MIN_W = 800;
 
 export const KIND_LABEL = {
-  fridge: "냉장고장", appliance_tall: "가전 키큰장", dishwasher: "식기세척기 자리", sink: "싱크 하부장", drawer: "서랍형 하부장", wall: "상부장",
+  fridge: "냉장고장", appliance_tall: "가전 키큰장", furniture: "일반 가구장", dishwasher: "식기세척기 자리", sink: "싱크 하부장", drawer: "서랍형 하부장", wall: "상부장",
   pantry: "키큰 팬트리장", glass_wall: "유리 상부장", counter: "연속 상판", filler: "틈막이판", end_panel: "측면 마감판",
   base: "하부장", tall: "키큰장", glass_tall: "유리 키큰장", low: "낮은 수납장", low_wall: "벽걸이 하부장", corner: "코너장",
   island_storage: "수납형 아일랜드", tvwall: "TV월", oven_tall: "오븐·전자레인지 키큰장", cooktop_base: "인덕션 하부장", hood_cab: "후드 상부장",
@@ -172,7 +172,7 @@ function layoutBody(cab) {
   const kind = cab.kind;
   if (kind === "counter") return { parts: slabPieces(W, H, D, cab.parts?.holes), cavity: null };
   if (kind === "filler" || kind === "end_panel") return { parts: [bx(kind, "body", [-W / 2, 0, zb, W / 2, H, D / 2])], cavity: null };
-  if (kind === "fridge" || kind === "appliance_tall") { // 바닥부터 열린 가전 칸 + 위 수납장
+  if (kind === "fridge" || kind === "appliance_tall" || kind === "furniture") { // 바닥부터 열린 가전 칸 + 위 수납장
     const uh = P(cab, "upper_h");
     const [xl, xr] = frame(cab, out, 0, H, zb, D / 2);
     const back = P(cab, "back");

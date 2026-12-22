@@ -108,16 +108,22 @@ KINDS: dict[str, dict] = {
     "counter": {"label": "연속 상판", "stage": 1, "outer": (1800, 30, 620), "base": 820, "parts": {}},
     "filler": {"label": "틈막이판", "stage": 1, "band": "base", "outer": (50, 850, 20), "parts": {}},
     "end_panel": {"label": "측면 마감판", "stage": 1, "band": "base", "outer": (20, 880, 620), "parts": {}},
+    # 일반 가구장 (지예 12-22): 크기가 정해진 장. 가전을 넣어도 장이 커지지 않아 안 들어가면 그대로 설치 불가로 보인다 (fixed).
+    # 가전 맞춤장과 같은 열린 칸 + 위 수납장. host는 큰 가전 전부, 종류 목록 맨 끝이라 제품의 기본 장으로 뽑히지 않는다
+    "furniture": {"label": "일반 가구장", "stage": 1, "band": "tall", "fixed": True,
+                  "host": ("refrigerator", "kimchi_refrigerator", "freezer", "wash_tower", "washer", "dryer", "washer_dryer",
+                           "styler", "shoe_care", "dishwasher", "oven", "microwave"),
+                  "outer": (800, 2100, 600), "parts": {**FRAME, "back": 9, "upper_h": 300, "doors": 2}},
 }
 # 웹·GLB 모두 네 테두리 도어를 지원하는 모듈. 특수 형상·서랍 전용은 제외한다.
-DOOR_PROFILE_KINDS = frozenset({"fridge", "appliance_tall", "sink", "base", "wall", "pantry", "tall",
+DOOR_PROFILE_KINDS = frozenset({"fridge", "appliance_tall", "furniture", "sink", "base", "wall", "pantry", "tall",
                                 "glass_wall", "glass_tall", "low", "low_wall", "oven_tall", "hood_cab"})
 MOULDED_HANDLES = frozenset({"steel", "black", "brass"})
 NO_MOULDED_STYLES = frozenset({"drawer", "open", "pullout", "flap", "rail", "rail2"})
 
 # 가전을 넣는 장의 빈 공간 (부재 계산식이 다른 것)
 HOSTS = {k for k, v in KINDS.items() if v.get("host")}
-UPPER_BAYS = ("fridge", "appliance_tall")  # 바닥부터 열린 가전 칸 + 위 수납장(upper_h)
+UPPER_BAYS = ("fridge", "appliance_tall", "furniture")  # 바닥부터 열린 가전 칸 + 위 수납장(upper_h)
 
 # 본체 밖 부재 (apps/web/js/cabinet.js layout과 같은 값, tests/unit/test_cabinet_envelope.py가 견준다).
 # 손잡이는 문 앞면에서 30 mm(HANDLE_OUT). 상판이 있는 하부장은 문 앞면이 상판 끝에서 20 mm(OVERHANG) 들어가 있어 10 mm 나온다
@@ -478,5 +484,5 @@ def kinds_list() -> list[dict]:
     """웹 목록용: 종류·이름·단계·기본 크기·부재 기본값."""
     return [{"kind": k, "label": v["label"], "stage": v["stage"], "host": list(v.get("host", ())),
              "outer_mm": dict(zip("whd", v["outer"])), "parts": copy.deepcopy(v["parts"]), "glass": bool(v.get("glass")),
-             "hang_mm": v.get("hang"), "base_mm": v.get("base"), "band": v.get("band"), "shape": v.get("shape"),
+             "hang_mm": v.get("hang"), "base_mm": v.get("base"), "band": v.get("band"), "shape": v.get("shape"), "fixed": bool(v.get("fixed")),
              "styles": list(STYLES.get(k, ())), "door_profiles": ["flat", "shaker"] if k in DOOR_PROFILE_KINDS else []} for k, v in KINDS.items()]

@@ -1396,7 +1396,7 @@ def decor_list():
 
 
 # ---- 빌트인 주방 맞춤장 (docs/specs/builtin-kitchen.md) ----
-CabKind = Literal["fridge", "appliance_tall", "dishwasher", "sink", "drawer", "base", "wall", "pantry", "tall", "glass_wall", "glass_tall", "low", "low_wall",
+CabKind = Literal["fridge", "appliance_tall", "furniture", "dishwasher", "sink", "drawer", "base", "wall", "pantry", "tall", "glass_wall", "glass_tall", "low", "low_wall",
                   "corner", "island_storage", "tvwall", "oven_tall", "cooktop_base", "hood_cab", "counter", "filler", "end_panel"]
 Mm = Annotated[float, Field(ge=0, le=4000)]
 

@@ -86,7 +86,7 @@ class CabinetMixin:
                 slack = max(0.0, (o["w"] - left - right) / 2 - size_m[0] * 500)
                 du += max(-slack, min(slack, skew)) / 1000
             df = (-o["d"] / 2 + p.get("back", 0)) / 1000 + size_m[2] / 2
-            if c["kind"] in ("appliance_tall", "oven_tall", "dishwasher") and sku:  # 등 뒤 설치 여유만큼 띄운다 (지예 12-17)
+            if c["kind"] in ("appliance_tall", "furniture", "oven_tall", "dishwasher") and sku:  # 등 뒤 설치 여유만큼 띄운다 (지예 12-17)
                 df += self._cab_back_gap(self.catalog.get(sku), o["d"] - p.get("back", 0) - size_m[2] * 1000) / 1000
             if c["kind"] == "fridge" and sku:
                 prod = self.catalog.get(sku)
@@ -381,7 +381,7 @@ class CabinetMixin:
     def _cab_held(self, cfg: dict, sku: str | None) -> dict:
         """제품이 든 새 장이 그 제품 설치 규격보다 작아지지(식기세척기는 커지지도) 않게 한 설정 (지예 12-19).
         벽면 세트는 줄 전체를 다시 나누는 규칙이 따로 있고, 기존 장은 잰 값이라 건드리지 않는다."""
-        if not sku or cfg.get("run"):
+        if not sku or cfg.get("run") or KINDS[cfg["kind"]].get("fixed"):  # 일반 가구장은 고른 크기 그대로 (판정이 알린다)
             return cfg
         prod, rule = self.catalog.get(sku), self.cab_rules.get(sku)
         return hold_bay(cfg, prod, rule, None if rule else borrow_need(prod, self.catalog.products))
@@ -537,7 +537,7 @@ class CabinetMixin:
         if glass:
             base["glass"] = glass
         cfg = self._cab_cfg(base)
-        if mode == "new" and sku:
+        if mode == "new" and sku and not KINDS[kind].get("fixed"):
             # 옆에 붙이기·정면도처럼 겉 크기를 받아도 부재(위 수납장·가전 칸 높이)는 제품 규격으로 잡는다 (지예 12-19: 붙인 장이 설치 불가)
             fit = self._cab_fit(kind, sku, cfg)
             if outer_mm:
@@ -855,7 +855,7 @@ class CabinetMixin:
         if not sku:
             return None
         prod = self._cab_category_ok(kind, sku)
-        if resize and cab["cab"]["mode"] == "new":
+        if resize and cab["cab"]["mode"] == "new" and not KINDS[kind].get("fixed"):  # 일반 가구장은 안 키운다 (지예 12-22)
             cfg = self._cab_fit(kind, sku, cab["cab"])
             if cfg:
                 was = (list(cab["center_xz"]), cab["size_m"][0])
@@ -898,7 +898,7 @@ class CabinetMixin:
         self._cabinets_sync(shadow, room)
         pose, result = judged(app)
         # 새 장은 장 판정만이 아니라 LGE.COM 설치 여유(광파오븐 옆 100 mm 등)가 모자라도 제품 규격대로 키운다 (넣기 화면 putInCab과 같은 규칙)
-        if fresh and cab["cab"]["mode"] == "new" and Verdict.NO_FIT in (Verdict(cab["cab_check"]["verdict"]), result.verdict):
+        if fresh and cab["cab"]["mode"] == "new" and not KINDS[cab["cab"]["kind"]].get("fixed") and Verdict.NO_FIT in (Verdict(cab["cab_check"]["verdict"]), result.verdict):
             app = self._cabinet_appliance_candidate(room, shadow, cab, prod.sku, True, lambda: "__cabinet_preview__")
             self._cabinets_sync(shadow, room)
             pose, result = judged(app)

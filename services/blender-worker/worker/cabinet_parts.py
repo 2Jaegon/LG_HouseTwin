@@ -11,7 +11,7 @@ import math
 from recommender.cab_inner import boards, drawer_fronts, regions
 
 PANEL, DOOR, GAP, OVERHANG = 18, 18, 2, 20
-SUPPORTED = frozenset({"counter", "filler", "end_panel", "fridge", "appliance_tall", "dishwasher", "sink", "drawer", "pantry",
+SUPPORTED = frozenset({"counter", "filler", "end_panel", "fridge", "appliance_tall", "furniture", "dishwasher", "sink", "drawer", "pantry",
                        "glass_wall", "base", "wall", "tall", "glass_tall", "low", "low_wall", "oven_tall",
                        "cooktop_base", "hood_cab"})
 NEW = frozenset({"base", "wall", "tall", "glass_tall", "low", "low_wall", "oven_tall", "cooktop_base", "hood_cab"})
@@ -197,7 +197,7 @@ def _body(cab):
         return {"parts": [_bx(kind, "body", [-w / 2, 0, zb, w / 2, h, d / 2])], "cavity": None}
     if kind == "hood_cab":
         return hood_parts(cab)
-    if kind in {"fridge", "dishwasher", "appliance_tall"}:  # 바닥부터 열린 가전 칸 (냉장고장·가전 키큰장은 위 수납장)
+    if kind in {"fridge", "dishwasher", "appliance_tall", "furniture"}:  # 바닥부터 열린 가전 칸 (냉장고장·가전 키큰장은 위 수납장)
         fridge, uh, ct, back = kind != "dishwasher", p.get("upper_h", 0), p.get("counter", 0), p.get("back", 0)
         xl, xr = _frame(cab, out, 0, h if fridge else h - ct, zb, d / 2)
         if not fridge and ct > 0:
