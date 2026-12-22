@@ -111,6 +111,7 @@ export function installBlock(rep, cabs = {}) {
 export function setRows(res, uid) {
   const out = { base: [], wall: [] };
   // app: 장에 넣을 가전(하우니 맞춤장의 가전 칸), finish: 문 색. 없으면 프리셋 그대로
-  for (const t of ["base", "wall"]) for (const m of res?.rows?.[t] || []) out[t].push({ uid: uid(), preset: m.preset, ...(m.outer_mm ? { outer_mm: m.outer_mm } : {}), ...(m.parts ? { parts: m.parts } : {}), ...(m.app ? { app: m.app } : {}), ...(m.finish ? { finish: m.finish } : {}), s_mm: m.s_mm, fill: true });
+  // kind: 프리셋 없는 틈막이판, base_mm: 상부장·후드장 밑면 높이, fill: 천장까지 마감 (안 오면 예전처럼 마감)
+  for (const t of ["base", "wall"]) for (const m of res?.rows?.[t] || []) out[t].push({ uid: uid(), ...(m.preset ? { preset: m.preset } : { kind: m.kind }), ...(m.outer_mm ? { outer_mm: m.outer_mm } : {}), ...(m.parts ? { parts: m.parts } : {}), ...(m.app ? { app: m.app } : {}), ...(m.finish ? { finish: m.finish } : {}), ...(m.base_mm != null ? { base_mm: m.base_mm } : {}), s_mm: m.s_mm, fill: m.fill ?? true });
   return out;
 }
