@@ -2,7 +2,8 @@
 // 지예 12-22: 한 화면에 몰지 말고 기능별로, 보이는 글은 숫자·판정만(설명은 title). ui-rules.md 13장
 // 지예 12-22 둘째: 기사도 3D로 보고 판단하고, 요소마다 메모를 남겨 다음 작업 때 본다. 고객이 보내면 코드 없이 기사에게 바로 온다
 // 탭은 칸을 모두 그려 두고 고른 칸만 보인다(panetabs). 고른 탭은 주소 ?tab=에 남기되 hashchange 없이(replaceState) 바꿔 3D를 다시 부르지 않는다
-import { $app, cleanup, esc, api, apiUrl, toast, guard, currentUser, mm, OBJ } from "./core.js";
+import { $app, cleanup, esc, api, apiUrl, toast, guard, currentUser, mm, OBJ, put } from "./core.js";
+import { readLength } from "./measure.js";
 import { VISIT_STATUS, scopeLabel, formatPreferred, formatVisitTime } from "./visit.js";
 import { wirePaneTabs, paneAttr } from "./panetabs.js";
 import { makeViewer } from "./viewer.js";
@@ -10,7 +11,8 @@ import { handoverPanel } from "./handoverview.js";
 import { planView } from "./plan.js";
 import { viewTurnDeg } from "./planmath.js";
 import { withZoneNames, wallNames, wallLength } from "./wallnames.js";
-import { installCheck, wallTable, WALL_HEAD, floorplanBox, uploadFloorplan, PLAN_ACCEPT } from "./pages.js";
+import { homeMarks, PIN_KIND, PIN_STATUS } from "./homeinfo.js";
+import { installCheck, wallTable, WALL_HEAD, floorplanBox, uploadFloorplan, PLAN_ACCEPT, BY } from "./pages.js";
 
 const OPEN = ["requested", "assigned", "scheduled"], DONE = ["scanned", "designed", "installed"];
 const when = (r) => String(r.visit_at || r.preferred_date || r.preferred_at || "");
@@ -273,6 +275,7 @@ export async function technician(pid) {
       <div class="tech-work">
         <div class="panel tech-stage">
           <div class="tech-seg" role="group" aria-label="보기"><button type="button" data-stage="3d" aria-pressed="true">3D</button><button type="button" data-stage="plan" aria-pressed="false">평면도</button></div>
+          <button type="button" class="tech-util" id="utilOnly" aria-pressed="false" title="가구·가전을 잠깐 숨기고 콘센트·급수·배수 표시만 봐요">설비만 보기</button>
           <div class="viewer" id="viewer"><span class="hud" id="hud"></span></div>
           <div class="tech-planbox" id="planBox" hidden><svg class="plan" id="plan" aria-label="평면도"></svg></div>
         </div>
@@ -295,7 +298,7 @@ export async function technician(pid) {
   cleanup.push(() => viewer.dispose());
   const setN = (k, n, tone = "") => { const s = document.querySelector(`[data-n="${k}"]`); if (s) { s.textContent = n ?? ""; s.className = `tab-n${tone ? ` ${tone}` : ""}`; } };
   const side = document.getElementById("side");
-  let p = null, room = null, deg = 0, names = {}, ic = null, notes = [], sel = null, stage = "3d";
+  let p = null, room = null, deg = 0, names = {}, ic = null, notes = [], sel = null, stage = "3d", focusWall = false, home = null, utilOnly = false;
   const placements = () => p?.scene_state.placements || [];
   const icItem = (id) => ic?.items?.find((x) => x.placement_id === id);
   /** 요소 이름 (메모에 같이 남긴다: 벽을 고쳐 id가 바뀌어도 어디였는지 알게) */
@@ -309,14 +312,17 @@ export async function technician(pid) {
   const notesOf = (t) => notes.filter((n) => n.kind === t.kind && n.id === t.id);
 
   /** 3D·평면도에 고른 것 표시 (고른 제품은 3D에서 테두리) */
+  const pins = () => homeMarks(home).pins;
+  /** 3D·평면도에 고른 것 표시. 설비만 보기면 가구·가전·맞춤장을 잠깐 숨기고 콘센트·급수·배수 핀만 (지예 12-22). 집 데이터는 안 바꾼다 */
   const drawScene = () => {
-    const ss = p.scene_state, pl = sel?.kind === "placement" ? sel.id : null;
-    viewer.setSceneVisibility?.(ss);
-    viewer.setPlacements(placements(), pl);
-    document.getElementById("viewer").dataset.placed = String(placements().length); // e2e: 3D에 넘긴 제품 수
-    viewer.setAssembly?.(ss.kitchen_assembly || null, placements());
-    planView(document.getElementById("plan"), room, { viewDeg: deg, placements: placements(), hidden: ss.hidden_objects, hiddenOpenings: ss.hidden_openings,
-      selectedWall: sel?.kind === "wall" ? sel.id : undefined, selectedPl: pl, selectedObj: sel?.kind === "object" ? sel.id : null });
+    const ss = p.scene_state, pl = sel?.kind === "placement" ? sel.id : null, shown = utilOnly ? [] : placements();
+    viewer.setSceneVisibility?.(utilOnly ? { ...ss, hidden_objects: room.objects.map((o) => o.object_id) } : ss);
+    viewer.setPlacements(shown, pl);
+    document.getElementById("viewer").dataset.placed = String(shown.length); // e2e: 3D에 넘긴 제품 수
+    viewer.setAssembly?.(utilOnly ? null : ss.kitchen_assembly || null, shown);
+    viewer.setHomeMarks?.(utilOnly ? { pins: pins() } : {});
+    planView(document.getElementById("plan"), utilOnly ? { ...room, objects: [] } : room, { viewDeg: deg, placements: shown, hidden: ss.hidden_objects, hiddenOpenings: ss.hidden_openings,
+      pins: utilOnly ? pins() : undefined, selectedWall: sel?.kind === "wall" ? sel.id : undefined, selectedPl: pl, selectedObj: sel?.kind === "object" ? sel.id : null });
     wallTable(document.getElementById("walls"), pid, room, { by: "technician", sel: sel?.kind === "wall" ? sel.id : null, onChange: load, deg });
     setN("walls", `${room.walls.filter((w) => w.measured && w.measured.by !== "reference").length}/${room.walls.length}`);
   };
@@ -333,7 +339,20 @@ export async function technician(pid) {
     return `<li><button type="button" class="side-row" data-pick="placement:${esc(x.placement_id)}"><span>${esc(it?.name || x.sku)}</span>
       ${n ? `<span class="badge note">메모 ${n}</span>` : ""}${v ? `<span class="badge ${VERDICT_TONE[v] || "conditional"}">${esc(v)}</span>` : ""}</button></li>`;
   };
+  const pinRows = () => {
+    const list = pins();
+    if (!list.length) return `<p class="muted" title="고객이나 설계가 영역·설비 창에서 콘센트·급수·배수 자리를 표시하면 여기에 나와요">표시한 설비 0개</p>`;
+    return Object.entries(PIN_KIND).map(([k, name]) => {
+      const of = list.filter((q) => q.kind === k);
+      return of.length ? `<h3 class="side-h sm">${name} <span class="tab-n">${of.length}</span></h3><ul class="side-list">${of.map((q, i) => `<li><button type="button" class="side-row" data-pin-at="${q.xz[0]},${q.xz[1]}"><span>${name} ${i + 1}</span><span class="badge ${q.status === "existing" ? "fit" : q.status === "candidate" ? "src" : "conditional"}">${esc(PIN_STATUS[q.status] || q.status)}</span></button></li>`).join("")}</ul>` : "";
+    }).join("");
+  };
   const renderSide = () => {
+    if (!sel && utilOnly) {
+      side.innerHTML = `<h2 class="side-h">설비 <span class="tab-n">${pins().length}</span></h2>${pinRows()}`;
+      side.querySelectorAll("[data-pin-at]").forEach((b) => (b.onclick = () => { if (stage === "3d") viewer.lookAt?.(b.dataset.pinAt.split(",").map(Number), 5); }));
+      return;
+    }
     if (!sel) {
       const list = placements();
       const elsewhere = groupNotes(notes).filter((g) => g.kind !== "placement" && g.open);
@@ -352,8 +371,14 @@ export async function technician(pid) {
           <button type="button" class="small" data-go-check="${esc(t.id)}">설치 확인에서 답하기</button>` : `<p class="muted">판정 없음</p>`;
       } else if (t.kind === "wall") {
         const w = room.walls.find((x) => x.wall_id === t.id);
-        body = w ? `<p class="mono">스캔 ${mm(w.scanned.length_m * 1000)} mm${w.measured?.length_m ? ` · 잰 값 ${mm(w.measured.length_m * 1000)} mm` : ""}</p>
-          <button type="button" class="small" data-go-wall="${esc(t.id)}">${w.measured ? "실측 고치기" : "줄자로 잰 값 넣기"}</button>` : `<p class="muted">없어진 벽</p>`;
+        // 벽을 누르면 바로 줄자로 잰 값을 넣는다 (지예 12-22). 저장 규칙은 벽 실측 탭(wallTable)과 같다
+        const own = w?.measured && w.measured.by !== "reference" ? w.measured : null;
+        const cell = (name, label, scanM) => `<label class="wm-cell"><span>${label}</span><input class="mono" name="${name}" inputmode="numeric" autocomplete="off" value="${own?.[name] ? Math.round(own[name] * 1000) : ""}"
+            placeholder="${scanM ? Math.round((w.measured?.by === "reference" && name === "length_m" ? w.measured.length_m : scanM) * 1000) : ""}" aria-label="${label} 실측 (mm)"></label>`;
+        body = w ? `<p class="mono">스캔 ${mm(w.scanned.length_m * 1000)} × ${mm(w.scanned.height_m * 1000)} mm${own ? ` <span class="badge src">${esc(BY[own.by] || own.by)} 실측</span>` : ""}</p>
+          <form class="wall-measure" id="wallMeasure" title="mm로 넣어요. 줄자 눈금대로 cm·m로 넣어도 스캔 길이에 맞춰 읽어요. 실측 여유 5 mm로 다시 판정해요">
+            <div class="wm-row">${cell("length_m", "길이", w.scanned.length_m)}${cell("height_m", "높이", w.scanned.height_m)}${cell("depth_m", "앞 깊이", 0)}</div>
+            <div class="row wm-act"><button class="small primary">실측 저장</button>${own ? `<button type="button" class="small ghost" data-clear-wall>지우기</button>` : ""}</div></form>` : `<p class="muted">없어진 벽</p>`;
       } else if (t.kind === "object") {
         const o = room.objects.find((x) => x.object_id === t.id);
         body = o ? `<p class="mono">${mm(o.bbox_m.w * 1000)} × ${mm(o.bbox_m.h * 1000)} × ${mm(o.bbox_m.d * 1000)} mm</p>` : `<p class="muted">없어진 가구</p>`;
@@ -375,7 +400,30 @@ export async function technician(pid) {
         await loadNotes();
       });
       side.querySelector("[data-go-check]")?.addEventListener("click", () => { pickTab("check"); document.querySelector(`#icBox [data-pl="${t.id}"]`)?.closest(".ic-item")?.scrollIntoView({ block: "start" }); });
-      side.querySelector("[data-go-wall]")?.addEventListener("click", () => { pickTab("walls"); document.querySelector(`[data-row="${t.id}"] input`)?.focus(); });
+      const wf = side.querySelector("#wallMeasure");
+      if (wf) {
+        const w = room.walls.find((x) => x.wall_id === t.id);
+        wf.onsubmit = guard(async (e) => {
+          e.preventDefault();
+          const body = { by: "technician" };
+          for (const i of wf.querySelectorAll("input")) {
+            if (i.value.trim() === "") continue;
+            const m = readLength(i.value, i.name === "length_m" ? w.scanned.length_m : i.name === "height_m" ? w.scanned.height_m : 0);
+            if (m == null) { toast("mm 숫자로 넣어 주세요 (예: 2946)", true); i.focus(); return; }
+            body[i.name] = m;
+          }
+          if (Object.keys(body).length === 1) { toast("값을 하나 이상 넣어 주세요", true); wf.elements.length_m.focus(); return; }
+          await put(`/api/projects/${pid}/walls/${t.id}/measured`, body);
+          toast(`${label} 실측값 저장`);
+          await load();
+        });
+        side.querySelector("[data-clear-wall]")?.addEventListener("click", guard(async () => {
+          await api(`/api/projects/${pid}/walls/${t.id}/measured`, { method: "DELETE" });
+          toast(`${label} 실측값을 지웠어요`);
+          await load();
+        }));
+        if (focusWall) { focusWall = false; if (!matchMedia("(pointer: coarse)").matches) wf.elements.length_m.focus({ preventScroll: true }); }
+      }
     }
     wireNotes(side);
     side.querySelectorAll("[data-pick]").forEach((b) => (b.onclick = () => { const [kind, ...rest] = b.dataset.pick.split(":"); select({ kind, id: rest.join(":") }); }));
@@ -409,6 +457,7 @@ export async function technician(pid) {
   };
   function select(t) {
     sel = t;
+    focusWall = t?.kind === "wall"; // 벽을 누르면 길이 칸에 바로 커서
     if (t && !t.xz) { // 목록에서 고르면 3D가 그쪽을 본다
       const x = t.kind === "placement" ? placements().find((q) => q.placement_id === t.id)?.center_xz
         : t.kind === "object" ? (([a, , b]) => [a, b])(room.objects.find((q) => q.object_id === t.id)?.position || [])
@@ -421,6 +470,14 @@ export async function technician(pid) {
     if (t && matchMedia("(max-width: 720px)").matches) side.scrollIntoView({ block: "start", behavior: "smooth" }); // 휴대폰은 옆 칸이 3D 아래
   }
   // 3D·평면도 바꾸기 (둘 다 그려 두고 하나만 보인다)
+  const utilBtn = document.getElementById("utilOnly");
+  utilBtn.onclick = () => {
+    utilOnly = !utilOnly;
+    utilBtn.setAttribute("aria-pressed", String(utilOnly));
+    if (utilOnly && sel && sel.kind !== "wall" && sel.kind !== "opening") sel = null; // 숨긴 가구·제품을 고른 채로 두지 않는다
+    drawScene();
+    renderSide();
+  };
   $app.querySelectorAll("[data-stage]").forEach((b) => (b.onclick = () => {
     stage = b.dataset.stage;
     $app.querySelectorAll("[data-stage]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
@@ -445,8 +502,8 @@ export async function technician(pid) {
 
   let first = true;
   const load = async () => {
-    const [proj, raw, zones] = await Promise.all([api(`/api/projects/${pid}`), api(`/api/projects/${pid}/room`), api(`/api/projects/${pid}/zones`).catch(() => [])]);
-    p = proj; room = withZoneNames(raw, zones); deg = viewTurnDeg(p, room); // 고객 화면 영역 창과 같은 방 번호
+    const [proj, raw, zones, h] = await Promise.all([api(`/api/projects/${pid}`), api(`/api/projects/${pid}/room`), api(`/api/projects/${pid}/zones`).catch(() => []), api(`/api/projects/${pid}/home`).catch(() => null)]);
+    p = proj; home = h; room = withZoneNames(raw, zones); deg = viewTurnDeg(p, room); // 고객 화면 영역 창과 같은 방 번호
     names = wallNames(room, deg);
     document.getElementById("hName").textContent = p.name && p.name !== "room" ? p.name : "고객 집";
     const sub = document.getElementById("sub");
