@@ -129,3 +129,14 @@ test("방금 놓은 제품의 설비 경고는 '놓았어요' 알림을 지우�
   assert.equal(utilityToast(placed, { id: "pl_2", line: "배수 없음" }, "식기세척기"), "식기세척기: 배수 없음");
   assert.equal(utilityToast(null, { id: "pl_1", line: "배수 없음" }, "식기세척기"), "식기세척기: 배수 없음");
 });
+
+test("고른 제품 판정 카드: 공간만 본 pose-check 결과에 저장된 설비 핀 없음(설치 불가)을 얹는다", async () => {
+  const { withUtility } = await import("../../apps/web/js/installflow.js");
+  const u = { code: "utility_missing", label: "근처에 콘센트 표시 없음", verdict: "no_fit", ref: null };
+  const r = { verdict: "conditional", reasons: [{ code: "tight", verdict: "conditional", label: "여유" }], required: [1] };
+  const out = withUtility(r, { verdict: "no_fit", reasons: [u] });
+  assert.equal(out.verdict, "no_fit");
+  assert.deepEqual(out.reasons.map((q) => q.code), ["tight", "utility_missing"]);
+  assert.deepEqual(out.required, [1]);
+  assert.equal(withUtility(r, { verdict: "conditional", reasons: [] }), r); // 핀이 있으면 그대로
+});

@@ -111,3 +111,10 @@ export function spreadTags(pts, h = 26) {
 export function utilityToast(placed, r, name) {
   return placed?.id === r.id ? `${placed.text} · ${r.line}` : `${name}: ${r.line}`;
 }
+
+/** 고른 제품 판정 카드용: 자리 판정(pose-check)은 공간만 보니, 저장된 배치의 설비 핀 없음(설치 불가, utility_missing)을 얹는다.
+ * 핀을 찍으면 서버가 이 이유를 떼므로 그때는 r 그대로 */
+export function withUtility(r, x) {
+  const u = (x?.reasons || []).find((q) => q.code === "utility_missing");
+  return u && r ? { ...r, verdict: "no_fit", reasons: [...(r.reasons || []), u] } : r;
+}
