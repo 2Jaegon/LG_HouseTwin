@@ -214,6 +214,7 @@ export function openRunEditor(mount, ctx, start = {}) {
   const spec = () => ({
     ...(st.run_id ? { run_id: st.run_id } : {}), wall_id: st.wall_id, absolute: true, ...(st.room ? { room: st.room } : {}),
     ...(st.inward && !st.run_id ? { inward_xz: st.inward } : {}), // 방 세트: 장 정면은 영역 쪽 (저장하면 세트에 남는다)
+    ...(st.face && !st.run_id ? { toward_xz: st.face } : {}), // 새 세트: 누른 쪽 벽면만 (주방 벽이 발코니 토막까지 이어지지 않게, 지예 12-22)
     ...(Object.keys(st.kitchen).length ? { kitchen: st.kitchen } : {}),
     moves: Object.entries(st.moves).map(([id, s]) => ({ id, s_mm: s })),
     rows: Object.fromEntries(TIERS.map((t) => [t, st.rows[t].map(({ uid: _u, _pid, ...m }) => m)])),
@@ -2172,10 +2173,11 @@ export function openRunEditor(mount, ctx, start = {}) {
   };
 
   /** 벽 고르기: 그 벽만 정한다. 저장된 장·냉장고는 그대로 불러오고, 새 장은 만들지 않는다 */
-  const loadWall = async (wid, targetId = null, toward = null) => {
+  // face: 사람이 벽을 눌러 고른 것 (누른 쪽 벽면에 새 세트). 하우니 안처럼 서버가 벽 전체 기준으로 짠 자리는 아니다
+  const loadWall = async (wid, targetId = null, toward = null, face = false) => {
     const epoch=previewEpoch;st.loadingWall=true;
     st.wall_id = wid; st.folded = false; st.sel = null; st.pending = null; st.moves = {}; st.adding = false; st.rep = null; st.dirty = false;
-    st.targetId = targetId; st.kitchen = {}; st.set = null; st.inward = null; st.toward = toward;
+    st.targetId = targetId; st.kitchen = {}; st.set = null; st.inward = null; st.toward = toward; st.face = face ? toward : null;
     if (st.refit) { st.refit = null; ctx.restore(); } // 다시 맞추기 미리보기 장면을 저장된 장면으로 되돌린다
     const saved = (ctx.runs() || []).find((r) => r.wall_id === wid);
     st.room = saved?.room || start.room || null;
@@ -2212,7 +2214,7 @@ export function openRunEditor(mount, ctx, start = {}) {
   const putPlan = (plan, step = false) => {
     if (st.pending) dropPending(false);
     if (!step && all().length) remember();
-    st.set = null; st.room = plan.room || st.room; st.inward = plan.run_id ? null : plan.inward_xz || st.inward; st.palRoom = ROOM_KO[st.room] ? st.room : st.palRoom;
+    st.set = null; st.face = null; st.room = plan.room || st.room; st.inward = plan.run_id ? null : plan.inward_xz || st.inward; st.palRoom = ROOM_KO[st.room] ? st.room : st.palRoom;
     if (plan.inward_xz) st.toward = plan.inward_xz;
     st.rows = setRows(plan, uid); st.sel = null; st.adding = false; st.moves = {};
     st.dirty = core(JSON.parse(snap())) !== hist.saved;
@@ -2269,7 +2271,7 @@ export function openRunEditor(mount, ctx, start = {}) {
       return;
     }
     if (wid === st.wall_id && !(toward && !st.run_id && otherSide(wid, toward))) return;
-    loadWall(wid, null, toward);
+    loadWall(wid, null, toward, true);
   };
   // 벽의 다른 쪽을 눌렀나 (벽 줄 기준 부호가 지금 장 정면과 반대)
   const otherSide = (wid, p) => {
