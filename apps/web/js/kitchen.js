@@ -34,7 +34,7 @@ export function cabinetCandidates(catalog, hosts, mode, ruleSkus) {
     .map(p => ({sku:p.sku, name:p.name, rule:ruleSkus.has(p.sku), dims:p.product_dims_mm}))
     .sort((a,b) => b.rule-a.rule || a.name.localeCompare(b.name, "ko"));
 }
-const HOST_KINDS = new Set(["fridge", "dishwasher", "oven_tall", "cooktop_base", "tvwall", "appliance_tall"]);
+const HOST_KINDS = new Set(["fridge", "dishwasher", "oven_tall", "cooktop_base", "tvwall", "appliance_tall", "furniture"]);
 const VERDICT_KO = { fit: "적합", conditional: "조건부", no_fit: "불가", unknown: "판정 불가" };
 const MARK = { fit: "✓", conditional: "!", no_fit: "✕", unknown: "?" };
 const CHECK_KO = { ok: "맞음", blocked: "불가", check: "확인 필요", site: "현장 확인", none: "공식 자료 없음" };
@@ -64,6 +64,7 @@ const ICON = {
   oven_tall: `<rect x="14" y="4" width="20" height="40" rx="1"/><path d="M14 16h20M14 30h20M17 19h14v8H17zM14 37h20"/>`,
   cooktop_base: `<path d="M6 16h36"/><rect x="9" y="18" width="30" height="22" rx="1"/><circle cx="18" cy="14" r="2.5"/><circle cx="30" cy="14" r="2.5"/><path d="M9 29h30"/>`,
   hood_cab: `<rect x="12" y="6" width="24" height="12" rx="1"/><path d="M16 18h16l6 10H10z"/>`,
+  furniture: `<rect x="10" y="4" width="28" height="40" rx="1"/><path d="M10 13h28M24 4v9M21 8.5h-1M28 8.5h-1"/>`,
 };
 export function kitchenLibHtml(kinds, section = "all") {
   const tile = (k) => `<button class="dtile cab-tile" data-decor="${CAB_PREFIX}${k.kind}" title="${esc(k.label)} 놓기">
@@ -216,7 +217,7 @@ function doorHtml(r) {
 export const ATTACH_OPEN = [["base:open", "오픈 하부장"], ["wall:open", "오픈 상부장"], ["tall:open", "오픈 키큰장"]]; // 문 없는 칸 (지예 12-17)
 export const ATTACH_KINDS = [["drawer", "서랍장"], ["sink", "싱크장"], ["base", "하부장"], ["tall", "키큰장"], ["pantry", "팬트리장"], ["glass_tall", "유리장"], ["wall", "상부장"]];
 // 빌트인 가전 장: 빈 장으로 붙이고, 제품 탭에서 넣을 제품을 고른다
-export const ATTACH_BUILT = [["fridge", "냉장고장"], ["dishwasher", "식기세척기장"], ["oven_tall", "오븐장"], ["appliance_tall", "세탁·가전장"], ["cooktop_base", "인덕션장"], ["hood_cab", "후드장"]]; // 후드장: 인덕션장 위에 (지예 12-17)
+export const ATTACH_BUILT = [["fridge", "냉장고장"], ["dishwasher", "식기세척기장"], ["oven_tall", "오븐장"], ["appliance_tall", "세탁·가전장"], ["cooktop_base", "인덕션장"], ["hood_cab", "후드장"], ["furniture", "일반 가구장"]]; // 후드장: 인덕션장 위에 (지예 12-17)
 const CAB_TABS = [["product", "제품"], ["size", "치수"], ["inner", "안쪽"], ["finish", "마감"], ["set", "붙이기"]];
 
 /** 맞춤장 패널. x = 장 배치, app = 안에 넣은 가전 배치, product = 그 가전 카탈로그, kind = 종류 정보,
@@ -248,7 +249,7 @@ export function cabPanelHtml({ x, app, product, kind, finishes, candidates = [],
       ${outerFigHtml(c)}
       ${host && (existing || app) ? `<p class="cab-sub" title="줄자로 잰 장 안쪽 폭·높이·깊이 셋을 다 넣으면 잰 치수로 최종 판정해요${existing ? "" : ". 넣으면 기존 장으로 바뀌어요"}">장 안쪽 실측</p><form class="cab-measure"><div class="cab-grid">${["w", "h", "d"].map((a) => numIn(`m${a}`, c.measured_mm?.[a], `안쪽 ${{ w: "폭", h: "높이", d: "깊이" }[a]}`, !existing && inside?.[a] != null ? `placeholder="${Math.round(inside[a])}"` : "")).join("")}</div><button class="small" type="submit">잰 값 넣기</button></form>` : ""}
       ${host && !existing && inside ? `<p class="cab-sub" title="가전이 들어가는 칸의 안쪽이에요. 바꾸면 겉 크기(또는 그 칸 높이)가 판재만큼 따라가요">가전 칸 안쪽</p><div class="cab-grid cab-inside">${["w", "h", "d"].map((a) => numIn(`i${a}`, inside[a] ? Math.round(inside[a]) : "", `안쪽 ${{ w: "폭", h: "높이", d: "깊이" }[a]}`)).join("")}</div>` : ""}
-      ${host && !existing && app ? `<button class="ghost small cab-fitbtn" id="cabSuggest" title="${rule(app.sku) ? "LG 공식 권장 안쪽 치수로" : "제품 몸체와 설치 여유로"} 장 크기를 다시 잡아요">이 제품에 맞추기</button>` : ""}
+      ${host && !existing && app && !kind?.fixed ? `<button class="ghost small cab-fitbtn" id="cabSuggest" title="${rule(app.sku) ? "LG 공식 권장 안쪽 치수로" : "제품 몸체와 설치 여유로"} 장 크기를 다시 잡아요">이 제품에 맞추기</button>` : ""}
       ${"base_mm" in c && c.kind !== "counter" ? `<div class="cab-grid">${numIn("base", c.base_mm, "바닥에서 밑면까지")}</div>` : ""}
       ${parts.length || counts.length || enums.length || toggles.length ? `<details class="cab-sec"><summary>부재·구성</summary>
       ${parts.length ? `<div class="cab-grid parts">${parts.map(([k, l]) => numIn(`p-${k}`, c.parts[k], l)).join("")}</div>` : ""}

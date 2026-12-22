@@ -1689,7 +1689,7 @@ export async function customer(pid) {
     : cabInfo.kinds.find((k) => k.stage === 1 && k.host.includes(p.category))?.kind || null);
   const cabCandidates = (kind, mode) => {
     const hosts = cabKind(kind)?.host || [];
-    return cabinetCandidates(catalog, hosts, mode, ruleSkus).map((r) => { // 사진·색·종류 이름은 LG 제품 목록 카드와 같은 곳에서
+    return cabinetCandidates(catalog, hosts, cabKind(kind)?.fixed ? "existing" : mode, ruleSkus).map( // 일반 가구장은 일반형 냉장고도(r) => { // 사진·색·종류 이름은 LG 제품 목록 카드와 같은 곳에서
       const v = familyOf(r.sku)?.variants.find((q) => q.sku === r.sku);
       return { ...r, thumb: v?.thumb || null, hex: v?.hex || null, cat: CATEGORY[prodOf(r.sku)?.category] || "" };
     });
@@ -2399,7 +2399,7 @@ export async function customer(pid) {
         endCabPick(null);
         if (!b.closest("[data-cab-keep]")) { cabSku = null; cabFit = null; }
         const ck = cabKindOf(b.dataset.decor);
-        if (ck && cabKind(ck)?.host?.length && !b.closest("[data-cab-keep]")) { pickForCab(b.dataset.decor, b); return; } // 가전 장: 넣을 제품부터
+        if (ck && cabKind(ck)?.host?.length && !cabKind(ck).fixed && !b.closest("[data-cab-keep]")) { pickForCab(b.dataset.decor, b); return; } // 가전 장: 넣을 제품부터
         startPlace(b.dataset.decor);
       };
       b.ondragstart = (e) => e.dataTransfer.setData("text/sku", b.dataset.decor);
@@ -3282,7 +3282,7 @@ export async function customer(pid) {
     let r = await fill(false), grew = false;
     // 장 판정만이 아니라 가전 판정(LGE.COM 설치 여유)이 '안 들어가요'여도 새 장은 제품 규격대로 키운다 (미리보기 _cabinet_pose_preview와 같은 규칙)
     const inside = r.scene_state?.placements?.find((q) => q.in_cab === cab.placement_id);
-    if ((r.placement?.cab_check?.verdict === "no_fit" || inside?.verdict === "no_fit") && cab.cab.mode === "new") { r = await fill(true); grew = true; }
+    if ((r.placement?.cab_check?.verdict === "no_fit" || inside?.verdict === "no_fit") && cab.cab.mode === "new" && !cabKind(cab.cab.kind)?.fixed) { r = await fill(true); grew = true; } // 일반 가구장은 안 키운다 (지예 12-22)
     editSeq++;
     remember(grew ? { kind: "multi", steps: [{ kind: "cabApp", id: cab.placement_id, sku: null }, before] } : { kind: "cabApp", id: cab.placement_id, sku: null });
     armed = null; cabSku = null; cabFit = null; lastHang = null; ghost(null); showGaps(null);
@@ -3828,7 +3828,7 @@ export async function customer(pid) {
       if (cabArm?.v === v) { cabArm = null; renderInspector(); return; } // 한 번 더 누르면 그만
       const from = x.placement_id;
       let got = null;
-      if (sp.k.host?.length && !sp.style) { // 빌트인 가전 장은 넣을 제품부터 (지예 12-17)
+      if (sp.k.host?.length && !sp.k.fixed && !sp.style) { // 빌트인 가전 장은 넣을 제품부터 (지예 12-17). 일반 가구장은 빈 장으로
         cabArm = null;
         got = await askCabProduct(sp.kind, opener);
         selPl = from; cabPage = "set";
@@ -5620,11 +5620,11 @@ export async function customer(pid) {
     wireCabPanel(box, x, {
       close: () => { selPl = null; draw(); renderInspector(); renderPlacements(); },
       patch: (body) => cabCall(async () => { if (body.outer_mm || body.inside_mm || body.parts) remember(cabSnap(body.parts && !body.outer_mm && !body.inside_mm ? [x.placement_id] : setMates([x.placement_id]))); else rememberPlacement(x.placement_id); const got = await api(`/api/projects/${pid}/cabinets/${x.placement_id}`, { method: "PATCH", body: JSON.stringify(body) }); if (got?.held) toast(got.held); }),
-      appliance: (sku, resize) => cabCall(() => { // 되돌리면 제품과 장 크기·자리를 세트 옆 장까지 그때대로
+      appliance: (sku, resize) => (resize = resize && !cabKind(x.cab.kind)?.fixed, cabCall(() => { // 일반 가구장은 크기 그대로. 되돌리면 제품과 장 크기·자리를 세트 옆 장까지 그때대로
         const back = { kind: "cabApp", id: x.placement_id, sku: app?.sku || null };
         remember(resize ? { kind: "multi", steps: [back, ...cabSnap(setMates([x.placement_id])).steps] } : back);
         return put(`/api/projects/${pid}/cabinets/${x.placement_id}/appliance`, { sku, resize }); },
-        resize ? `${nameOf(sku)} 설치 규격대로 장 크기를 맞췄어요` : sku ? `${nameOf(sku)}${eul(nameOf(sku))} 장에 넣었어요. 장 크기는 그대로예요` : "제품을 뺐어요. 빈 장에 다른 제품을 넣어 볼 수 있어요"),
+        resize ? `${nameOf(sku)} 설치 규격대로 장 크기를 맞췄어요` : sku ? `${nameOf(sku)}${eul(nameOf(sku))} 장에 넣었어요. 장 크기는 그대로예요` : "제품을 뺐어요. 빈 장에 다른 제품을 넣어 볼 수 있어요")),
       appSku: () => app?.sku || null,
       cabOnly: () => removeCabOnly(x),
       finish: (part, finish) => cabCall(() => post(`/api/projects/${pid}/cabinets/finish`, { ids: [x.placement_id, ...cabAlso], part, finish })),
@@ -5638,7 +5638,7 @@ export async function customer(pid) {
         if (elevArm) return elevArm(v, opener);
         const [kind, style] = v.split(":"), k = cabKind(kind), from = x.placement_id;
         let got = null;
-        if (k?.host?.length && !style) { // 빌트인 가전 장은 넣을 제품부터
+        if (k?.host?.length && !k.fixed && !style) { // 빌트인 가전 장은 넣을 제품부터
           got = await askCabProduct(kind, opener);
           selPl = from;
           if (!got || !plOf(from)) { renderInspector(); return; }

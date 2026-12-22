@@ -49,7 +49,7 @@ def regions(cab: dict) -> dict[str, dict]:
     fx0, fx1 = -w / 2 + p.get("filler_l", 0) + p.get("end_l", 0) + 1, w / 2 - p.get("filler_r", 0) - p.get("end_r", 0) - 1
     if kind in NONE:
         return {}
-    if kind in ("fridge", "appliance_tall"):
+    if kind in ("fridge", "appliance_tall", "furniture"):
         uh = p.get("upper_h", 0)
         return {"up": _shelf([xl, h - uh + PANEL, zb + BACK, xr, h - PANEL, d / 2 - DOOR - 4], 0, "upper_")} if uh > 2 * PANEL else {}
     counter = kind in ("base", "cooktop_base", "corner", "sink", "drawer", "island_storage")

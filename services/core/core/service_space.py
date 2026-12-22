@@ -173,7 +173,7 @@ def space_reasons(room, placements: list[dict], runs: list[dict], tri: dict | No
 
 def _aim_y(x: dict) -> float:
     """커서가 누를 높이: 몸 가운데. 바닥부터 열린 가전 칸(냉장고장·가전 키큰장)은 비어 있으면 가운데를 누르면 칸 너머 벽이 눌려서 위 수납장 가운데"""
-    up = ((x.get("cab") or {}).get("parts") or {}).get("upper_h") if x.get("cab", {}).get("kind") in ("fridge", "appliance_tall") else 0
+    up = ((x.get("cab") or {}).get("parts") or {}).get("upper_h") if x.get("cab", {}).get("kind") in ("fridge", "appliance_tall", "furniture") else 0
     return (x.get("base_m") or 0) + (x["size_m"][1] - up / 2000 if up else x["size_m"][1] / 2)
 
 

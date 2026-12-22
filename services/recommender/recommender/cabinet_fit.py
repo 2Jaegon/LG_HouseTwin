@@ -402,6 +402,9 @@ def judge(product: Product, cab: dict, rule: dict | None, neighbours: dict | Non
         off = _r(pd["d"] - inside["d"])
         front = {"offset_mm": off, "state": "flush" if abs(off) <= FLUSH_MM else "protrudes" if off > 0 else "recessed"}
     base = {"sku": product.sku, "mode": cab["mode"], "inside_mm": inside, "outline": outline, "front": front}
+    if cab["kind"] == "furniture":  # 일반 가구장: 빌트인 기준 칸이 아니라 몸체 + LG 설치가이드 여유가 안쪽에 들어가는지 (지예 12-22)
+        out = (_fridge_clearance if product.category in ("refrigerator", "kimchi_refrigerator", "freezer") else _bay_clearance)(product, inside)
+        return {**base, **out, "scope": "일반 가구장이라 가전 몸체와 LG 설치가이드 여유만 장 안쪽과 견줬어요"}
     if rule is None and cab["kind"] == "fridge" and product.install_type == "freestanding":
         return {**base, **_fridge_clearance(product, inside)}
     if rule is None and cab["kind"] == "appliance_tall":
