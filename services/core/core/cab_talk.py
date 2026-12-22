@@ -15,7 +15,9 @@ DROP = re.compile(r"\s*(?:[은는을를도]\s*)?(?:빼|없애|치워|제외|말�
 FILL_WORDS: list[tuple[str, re.Pattern]] = [
     ("base", re.compile(r"상부장\s*(?:[은는을를]\s*)?(?:빼|없이|없애|말고|제외)|하부장\s*만")),
     ("none", re.compile(r"가전\s*(?:칸|장|자리)\s*만|수납장?\s*(?:[은는을를]\s*)?(?:빼|없이|말고)")),
-    ("base_wall", re.compile(r"하부장|상부장|싱크|상판|조리대")),
+    # 싱크·조리대가 든 주방 한 줄 (하우니 맞춤장 주방 벽 기본, 지예 12-22). '하부장·상부장'만 말하면 싱크 없는 하부장 + 상부장
+    ("kitchen", re.compile(r"싱크|개수대|조리대|상판|주방\s*(?:가구|한\s*줄)|인덕션\s*하부")),
+    ("base_wall", re.compile(r"하부장|상부장")),
     ("tall", re.compile(r"키\s*큰\s*장|키큰|팬트리|큰\s*수납|수납장으로|수납장\s*채워")),
     ("dressroom", re.compile(r"드레스")),
     ("wardrobe", re.compile(r"옷장|붙박이|옷\s*걸")),

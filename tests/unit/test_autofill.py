@@ -306,3 +306,19 @@ def test_appliance_first_fill_can_add_storage_without_repositioning_essentials(s
     assert [(m["key"], m["s0"], m["w"]) for m in essentials["modules"] if m["role"] in needed] == [
         (m["key"], m["s0"], m["w"]) for m in expanded["modules"] if m["role"] in needed
     ]
+
+
+def test_a_room_wall_inside_the_span_is_a_wall_end_with_a_filler():
+    # 방 사이 벽이 긴 벽을 나누면 (하우니 맞춤장: 누른 방 구간만) 그 벽 앞은 열린 끝이 아니라 벽 끝:
+    # 냉장고 칸 문이 그 벽에 걸리지 않게 틈막이판을 둔다 (예전엔 열린 끝으로 보고 틈막이판 없이 붙였다)
+    fridge = {**FRIDGE, "wall_filler_mm": {"l": 120, "r": 120}}
+    c = ctx(5200, tall=[fridge], base={"sink": dict(SINK)}, obstacles=[{"s0": 0, "s1": 2600, "y0": 0, "y1": 4000}],
+            wall_ends_mm={"l": 2600})
+    p = fill_wall(c)
+    assert p["ok"], p["issues"]
+    base = row(p)
+    assert base[0]["role"] == "filler" and base[0]["s0"] == pytest.approx(2600) and base[0]["w"] == 120
+    assert base[1]["key"] == "fridge1" and not base[1].get("end_l")
+    # 표시가 없으면 예전 그대로 열린 끝 (측면 마감판)
+    q = fill_wall({k: v for k, v in c.items() if k != "wall_ends_mm"})
+    assert row(q)[0]["key"] == "fridge1" and row(q)[0].get("end_l")

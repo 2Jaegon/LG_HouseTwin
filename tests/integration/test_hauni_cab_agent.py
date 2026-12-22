@@ -61,7 +61,7 @@ def test_pointer_on_the_kitchen_side_with_fridge_words_asks_then_plans_on_the_ki
     assert model and model["choices"] and all(c["sku"] for c in model["choices"])
     assert sum(c["recommended"] for c in model["choices"]) == 1
     fill = _q(out, "fill")
-    assert [c["id"] for c in fill["choices"]][:3] == ["tall", "base_wall", "base"]
+    assert [c["id"] for c in fill["choices"]][:4] == ["kitchen", "tall", "base_wall", "base"]  # 주방은 싱크가 든 주방 한 줄이 먼저
     assert _q(out, "finish")["choices"][0]["hex"]
     assert svc.get_project(pid)["scene_state"]["placements"] == []  # 묻는 동안 집은 그대로
 
