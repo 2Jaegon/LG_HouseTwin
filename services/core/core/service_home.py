@@ -92,28 +92,52 @@ class HomeMixin:
 
     def _home_store(self, p: dict, h: dict) -> dict:
         p["scene_state"]["home"] = h
-        self._utility_sync(p, self.get_room(p["project_id"]))  # 핀을 찍거나 옮기면 놓은 것의 설비 경고도 바로 다시
+        room = self.get_room(p["project_id"])
+        self._utility_sync(p, room)  # 핀을 찍거나 옮기면 놓은 것의 설비 경고·설치 불가도 바로 다시
+        self._measure_sync(room, p)  # 설치 불가가 바뀌면 구매·실측 단계도
         return self._save_project(p)
 
     # 물 쓰는 꾸미기 가구 (맞춤장 싱크대·싱크대 가구)는 싱크대 조건으로 본다
     WATER_DECOR = {"decor:cab_sink": "sink", "decor:sink": "sink"}
+
+    UTILITY_CODE = "utility_missing"
+
+    @classmethod
+    def _utility_unblock(cls, x: dict) -> None:
+        """설비 때문에 붙인 설치 불가를 떼고 공간 판정으로 되돌린다. 그사이 다시 판정했으면(이유가 없으면) 남은 값만 지운다."""
+        reasons = x.get("reasons") or []
+        if any(r.get("code") == cls.UTILITY_CODE for r in reasons):
+            x["verdict"] = x.get("space_verdict") or x.get("verdict")
+            x["reasons"] = [r for r in reasons if r.get("code") != cls.UTILITY_CODE]
+        x.pop("space_verdict", None)
+
+    @staticmethod
+    def space_verdict(x: dict) -> str | None:
+        """설비 핀을 빼고 본 공간 판정. 자리·크기를 바꿔도 되는지 볼 때는 이것을 쓴다."""
+        return x.get("space_verdict") or x.get("verdict")
 
     def _utility_sync(self, p: dict, room=None) -> None:
         """놓은 가전·싱크대, 옮긴 스캔 설비(욕조·변기·싱크대…)마다 근처에 표시한 설비가 없으면 경고 (recommender.utility.warn_lines).
         배치는 placement.utility_warn, 스캔 가구는 scene_state.object_warn[id]. 경고가 없으면 키를 뺀다."""
         pins = self._home(p)["pins"]
         for x in p["scene_state"].get("placements") or []:
+            self._utility_unblock(x)
             sku = x.get("sku") or ""
             prod = {"sku": sku, "category": self.WATER_DECOR[sku]} if sku in self.WATER_DECOR else None
             if prod is None and ":" not in sku and (c := self._catalog_or_none(sku)) is not None:
                 prod = {"sku": sku, "category": c.category, "name": c.name, "needs_drain": c.needs_drain}
-            lines = U.warn_lines(prod, {"placement_id": x["placement_id"], "center_xz": x["center_xz"],
-                                        "yaw_rad": x.get("yaw_rad") or 0.0, "size_m": x["size_m"]}, pins) \
-                if prod and x.get("size_m") else []
+            at = {"placement_id": x["placement_id"], "center_xz": x["center_xz"],
+                  "yaw_rad": x.get("yaw_rad") or 0.0, "size_m": x.get("size_m")}
+            lines = U.warn_lines(prod, at, pins) if prod and x.get("size_m") else []
             if lines:
                 x["utility_warn"] = lines
             else:
                 x.pop("utility_warn", None)
+            # 제품(카탈로그)만: 필요한 설비 핀이 근처에 하나도 없으면 설치 불가 (지예 12-22). 핀을 찍으면 위에서 되돌린다
+            if lines and ":" not in sku and x.get("verdict") and (need := U.missing(prod, at, pins)):
+                x["space_verdict"], x["verdict"] = x["verdict"], "no_fit"
+                x["reasons"] = [*(x.get("reasons") or []), {"code": self.UTILITY_CODE, "label": f"근처에 {'·'.join(need)} 표시 없음",
+                                                           "ref": None, "verdict": "no_fit", "kinds": need}]
         moved = p["scene_state"].get("object_poses") or {}
         table = U._table()["categories"]
         warn = {}
@@ -594,7 +618,7 @@ class HomeMixin:
             space = self._space_of(prod.category)
             moves = [o for o in self._owned_overlaps(h, x) if not o.get("keep")]
             out.append({"placement_id": x["placement_id"], "sku": sku, "name": prod.name, "category": prod.category,
-                        "space": space, "verdict": x.get("verdict"), "headline": U.headline(x.get("verdict"), r), "utility": r,
+                        "space": space, "verdict": x.get("verdict"), "headline": U.headline(self.space_verdict(x), r), "utility": r,
                         "default_hidden": U.default_hidden(r, h["profile"]["spaces"][space]),
                         "owned_moves": [{"id": o["id"], "category": o["category"],
                                          "label": f"기존 {CAT_KO.get(o['category'], o['category'])}를 옮겨야 해요"} for o in moves]})

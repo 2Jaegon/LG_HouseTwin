@@ -592,3 +592,58 @@ def test_owned_appliance_can_be_removed_and_scan_suggests_it_again(env):
     h = get_home(c, pid)
     assert h["owned"] == [] and [s["object_id"] for s in h["suggestions"]["owned"]] == ["scan_oven"]
     assert c.delete(f"/api/projects/{pid}/owned/{oid}").status_code == 404
+
+
+# ---- 필요한 설비 핀이 없으면 설치 불가 (지예 12-22). 핀을 찍으면 원래 판정으로 돌아온다 ----
+def _pl(c, pid, plid):
+    return next(p for p in c.get(f"/api/projects/{pid}").json()["scene_state"]["placements"] if p["placement_id"] == plid)
+
+
+def test_missing_outlet_pin_makes_product_no_fit_and_pin_restores_it(env):
+    c, home, svc = env
+    pid = home()
+    at, yaw = wall_point(c, pid, "w2", 0.5, 0.3)
+    air = next(p.sku for p in svc.catalog.products if p.category == "air_purifier" and not getattr(p, "demo_only", False))
+    x = place(c, pid, air, at, yaw)
+    space = x["space_verdict"]
+    assert x["verdict"] == "no_fit" and space in ("fit", "conditional")
+    why = [r for r in x["reasons"] if r["code"] == "utility_missing"]
+    assert len(why) == 1 and why[0]["verdict"] == "no_fit" and "콘센트" in why[0]["label"]
+    assert x.get("measure", {}).get("stage", "hold") == "hold"
+    p = pin(c, pid, kind="power", status="existing", source="user", xz=at)
+    got = _pl(c, pid, x["placement_id"])
+    assert got["verdict"] == space and "space_verdict" not in got
+    assert not any(r["code"] == "utility_missing" for r in got["reasons"])
+    assert c.delete(f"/api/projects/{pid}/pins/{p['pin_id']}").status_code == 200
+    got = _pl(c, pid, x["placement_id"])
+    assert got["verdict"] == "no_fit" and got["space_verdict"] == space
+    assert sum(r["code"] == "utility_missing" for r in got["reasons"]) == 1  # 두 번 돌려도 하나
+
+
+def test_candidate_pin_only_is_not_no_fit(env):
+    c, home, svc = env
+    pid = home()
+    at, yaw = wall_point(c, pid, "w2", 0.5, 0.3)
+    pin(c, pid, kind="power", status="candidate", source="user", xz=at)
+    air = next(p.sku for p in svc.catalog.products if p.category == "air_purifier" and not getattr(p, "demo_only", False))
+    x = place(c, pid, air, at, yaw)
+    assert x["verdict"] != "no_fit" and "space_verdict" not in x
+    assert x["utility_warn"] == ["근처 콘센트는 신설·이설 후보뿐이라 공사가 필요해요"]
+
+
+def test_sink_furniture_keeps_warning_only(env):
+    c, home, _ = env
+    pid = home()
+    x = c.post(f"/api/projects/{pid}/auto-place", json={"sku": "decor:sink"}).json()["placement"]
+    assert x["utility_warn"] and "space_verdict" not in x
+    assert not any(r["code"] == "utility_missing" for r in x.get("reasons") or [])
+
+
+def test_utility_check_headline_keeps_space_verdict(env):
+    c, home, svc = env
+    pid = home()
+    at, yaw = wall_point(c, pid, "w2", 0.5, 0.3)
+    air = next(p.sku for p in svc.catalog.products if p.category == "air_purifier" and not getattr(p, "demo_only", False))
+    x = place(c, pid, air, at, yaw)
+    it, _ = items_of(check(c, pid), x["placement_id"])
+    assert it["verdict"] == "no_fit" and it["headline"].startswith("공간 배치 가능")
