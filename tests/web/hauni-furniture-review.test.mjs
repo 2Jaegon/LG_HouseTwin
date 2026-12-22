@@ -125,6 +125,12 @@ test("review state and hidden furniture stay in the matching area draft", () => 
   assert.deepEqual(restored.clear, ["chair"]);
 });
 
+test("the furniture tab stays available without a left completion button", () => {
+  const html = flowHtml(design(), h);
+  assert.match(html, /data-panel-section="furniture-review"/);
+  assert.doesNotMatch(html, /data-hd-furniture-complete|가구 선택 완료/);
+});
+
 test("results name the moved items and require an explicit button to preview extra removals", () => {
   const candidate = (id, furniture_changes) => ({ id, layout_ko: "일자형", apps: { fridges: [{ sku: "cold" }] }, furniture_changes });
   const html = plansHtml(design({ plans: {
