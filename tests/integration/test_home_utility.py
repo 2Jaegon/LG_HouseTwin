@@ -595,11 +595,17 @@ def test_owned_appliance_can_be_removed_and_scan_suggests_it_again(env):
 
 
 # ---- 필요한 설비 핀이 없으면 설치 불가 (지예 12-22). 핀을 찍으면 원래 판정으로 돌아온다 ----
+@pytest.fixture
+def pin_block(monkeypatch):
+    """운영처럼 '설비 핀 없으면 설치 불가'를 켠다 (tests/conftest.py는 끔)."""
+    monkeypatch.setenv("UTILITY_PIN_BLOCK", "1")
+
+
 def _pl(c, pid, plid):
     return next(p for p in c.get(f"/api/projects/{pid}").json()["scene_state"]["placements"] if p["placement_id"] == plid)
 
 
-def test_missing_outlet_pin_makes_product_no_fit_and_pin_restores_it(env):
+def test_missing_outlet_pin_makes_product_no_fit_and_pin_restores_it(env, pin_block):
     c, home, svc = env
     pid = home()
     at, yaw = wall_point(c, pid, "w2", 0.5, 0.3)
@@ -620,7 +626,7 @@ def test_missing_outlet_pin_makes_product_no_fit_and_pin_restores_it(env):
     assert sum(r["code"] == "utility_missing" for r in got["reasons"]) == 1  # 두 번 돌려도 하나
 
 
-def test_candidate_pin_only_is_not_no_fit(env):
+def test_candidate_pin_only_is_not_no_fit(env, pin_block):
     c, home, svc = env
     pid = home()
     at, yaw = wall_point(c, pid, "w2", 0.5, 0.3)
@@ -631,7 +637,7 @@ def test_candidate_pin_only_is_not_no_fit(env):
     assert x["utility_warn"] == ["근처 콘센트는 신설·이설 후보뿐이라 공사가 필요해요"]
 
 
-def test_sink_furniture_keeps_warning_only(env):
+def test_sink_furniture_keeps_warning_only(env, pin_block):
     c, home, _ = env
     pid = home()
     x = c.post(f"/api/projects/{pid}/auto-place", json={"sku": "decor:sink"}).json()["placement"]
@@ -639,7 +645,7 @@ def test_sink_furniture_keeps_warning_only(env):
     assert not any(r["code"] == "utility_missing" for r in x.get("reasons") or [])
 
 
-def test_utility_check_headline_keeps_space_verdict(env):
+def test_utility_check_headline_keeps_space_verdict(env, pin_block):
     c, home, svc = env
     pid = home()
     at, yaw = wall_point(c, pid, "w2", 0.5, 0.3)

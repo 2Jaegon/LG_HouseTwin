@@ -60,6 +60,7 @@
   자리·크기를 바꿔도 되는지 보는 코드(하우니 설계, 맞춤장 크기, 맞추기 옆 장 등)는 `Service.space_verdict(x)`를 본다.
 - 끌어 옮기는 중 미리보기와 하우니가 자리를 찾을 때는 공간만 본다. 놓은 뒤 판정에서 설치 불가가 붙는다.
 - `_rejudge_all`에서 실측·구매 단계(`_measure_sync`)보다 먼저 돌아서 설치 불가면 단계가 '배치 보류'가 된다.
+- 테스트(`tests/conftest.py`)는 핀 없는 시험 집에서 공간 판정을 보려고 `UTILITY_PIN_BLOCK=0`으로 끈다. 켜고 보는 테스트는 `test_home_utility.py`의 `pin_block`.
 
 ## 보유 가전
 

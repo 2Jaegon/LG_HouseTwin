@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import copy
 import math
+import os
 import statistics
 
 from recommender.areas import kind_of
@@ -120,6 +121,7 @@ class HomeMixin:
         """놓은 가전·싱크대, 옮긴 스캔 설비(욕조·변기·싱크대…)마다 근처에 표시한 설비가 없으면 경고 (recommender.utility.warn_lines).
         배치는 placement.utility_warn, 스캔 가구는 scene_state.object_warn[id]. 경고가 없으면 키를 뺀다."""
         pins = self._home(p)["pins"]
+        block = os.getenv("UTILITY_PIN_BLOCK", "1") != "0"  # 테스트만 끈다 (tests/conftest.py)
         for x in p["scene_state"].get("placements") or []:
             self._utility_unblock(x)
             sku = x.get("sku") or ""
@@ -134,7 +136,7 @@ class HomeMixin:
             else:
                 x.pop("utility_warn", None)
             # 제품(카탈로그)만: 필요한 설비 핀이 근처에 하나도 없으면 설치 불가 (지예 12-22). 핀을 찍으면 위에서 되돌린다
-            if lines and ":" not in sku and x.get("verdict") and (need := U.missing(prod, at, pins)):
+            if block and lines and ":" not in sku and x.get("verdict") and (need := U.missing(prod, at, pins)):
                 x["space_verdict"], x["verdict"] = x["verdict"], "no_fit"
                 x["reasons"] = [*(x.get("reasons") or []), {"code": self.UTILITY_CODE, "label": f"근처에 {'·'.join(need)} 표시 없음",
                                                            "ref": None, "verdict": "no_fit", "kinds": need}]
