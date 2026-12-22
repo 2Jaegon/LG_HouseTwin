@@ -20,7 +20,7 @@ const API = {
   "/api/requests": FX.requests, "/api/projects/p_001": FX.project, "/api/projects/p_001/room": FX.room,
   "/api/projects/p_001/zones": FX.zones, "/api/projects/p_001/closets": FX.closets,
   "/api/projects/p_001/install-check": FX.install_check, "/api/projects/p_001/handover": FX.handover,
-  "/api/auth/me": TECH, "/api/projects/p_001/notes": FX.notes, "/api/me/handovers": FX.handovers, "/api/notes/counts": FX.note_counts,
+  "/api/auth/me": TECH, "/api/projects/p_001/notes": FX.notes, "/api/projects/p_001/home": FX.home, "/api/me/handovers": FX.handovers, "/api/notes/counts": FX.note_counts,
 };
 const posted = []; // 화면이 보낸 POST·PATCH (메모 남기기 등). 답은 빈 값
 
@@ -114,11 +114,21 @@ const posted = []; // 화면이 보낸 POST·PATCH (메모 남기기 등). 답�
     await p.waitForTimeout(300);
     const note = posted.find(([m, u]) => m === "POST" && u === "/api/projects/p_001/notes");
     check("한 집: 고른 제품에 메모 남기기", !!note && note[2]?.kind === "placement" && note[2]?.text === "문 열림 방향 다시 보기" && !!note[2]?.label, JSON.stringify(note));
+    await p.click("#utilOnly");
+    check("한 집: 설비만 보기는 가구·제품을 숨김", (await p.getAttribute("#viewer", "data-placed")) === "0" && (await p.$$("#plan [data-pl]")).length === 0 && (await p.$$("#plan [data-obj]")).length === 0);
+    check("한 집: 설비만 보기는 콘센트·급수·배수 핀만", (await p.$$("#plan [data-pin]")).length === FX.home.pins.length && /설비\s*3/.test(await p.textContent("#side .side-h")), await p.textContent("#side"));
+    await p.click("#utilOnly");
+    check("한 집: 설비만 보기를 끄면 그대로", (await p.getAttribute("#viewer", "data-placed")) === String(n) && (await p.$$("#plan [data-pin]")).length === 0);
     await p.click('[data-stage="plan"]');
     await p.$eval('#plan [data-wall="w1"]', (e) => e.dispatchEvent(new MouseEvent("click", { bubbles: true })));
     check("한 집: 평면도 벽을 누르면 옆 칸에 그 벽과 메모", /벽/.test(await p.textContent("#side .side-h")) && /배관/.test(await p.textContent("#side")));
-    await p.click("[data-go-wall]");
-    check("한 집: 벽 칸에서 실측 탭의 그 벽으로", (await shown(p, "walls")) && (await p.evaluate(() => document.activeElement?.closest("[data-row]")?.dataset.row)) === "w1");
+    check("한 집: 벽을 누르면 길이 칸에 바로 커서", (await p.evaluate(() => document.activeElement?.name)) === "length_m");
+    await p.keyboard.type("2950");
+    await p.keyboard.press("Enter");
+    await p.waitForTimeout(300);
+    const wm = posted.find(([m, u]) => m === "PUT" && u === "/api/projects/p_001/walls/w1/measured");
+    check("한 집: 집 보기에서 바로 실측 저장", !!wm && wm[2]?.length_m === 2.95 && wm[2]?.by === "technician", JSON.stringify(wm));
+    await p.click('[data-pane-tab="walls"]');
     check("한 집: 고른 탭이 주소에 남음", /[?&]tab=walls/.test(await p.evaluate(() => location.hash)));
     await p.click('[data-pane-tab="notes"]');
     check("한 집: 메모 탭은 요소마다, 없어진 요소 표시", (await p.$$("#noteBox .note-group")).length === 2 && /없어진 요소/.test(await p.textContent("#noteBox")));
