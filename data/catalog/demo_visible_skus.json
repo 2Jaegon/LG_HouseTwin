@@ -1,5 +1,14 @@
 {
   "models": [
+    "32LX6BPGA",
+    "55NU850BENA",
+    "65QNED65BBA",
+    "86MRGB83BEA",
+    "AS076MWHC",
+    "AS186HWWL",
+    "AS206NSHA",
+    "AS305DWWL",
+    "AS356NSMA",
     "BEI3ANBLE",
     "BEI3ANHLE",
     "BEI3ANPLE",
@@ -34,6 +43,7 @@
     "MLJ32HWS",
     "MLJ32MRS",
     "MLJ32PWSO",
+    "OLED77C6QW",
     "RD20ENER",
     "RD20GNGR",
     "RD20KNR",

@@ -11,7 +11,7 @@ import { EYE_H, RUN, WALK, easeVel, isBlocked, moveVector, spawnPoint, step } fr
 import { lookYaw } from "./stops.js";
 import { viewToWorld } from "./planmath.js";
 import { wallFade } from "./cutaway.js";
-import { selectableWallChains } from "./wallspan.js";
+import { selectableWallChains, faceSpan } from "./wallspan.js";
 import { pointerAngle, turnTo, snapTurn, degLabel } from "./rotring.js";
 import { reachOf, HANDLE_OUT_M } from "./stretch.js";
 import { alongWallMm } from "./wallsection.js";
@@ -1558,7 +1558,9 @@ export function makeViewer(el, handlers = {}) {
       // 벽 철거 고르기: 벽만 맞힌다. 문·창·트인 곳 구멍을 눌러도 그 벽, 문·창 상자는 handlers.openingWall로 그 벽 (room3d.wallUnderRay)
       const at = {}, w = wallUnderRay(model, ray.ray, handlers.openingWall, at, wallSeen()), name = w?.name;
       if (at.opening && handlers.openingDrag?.(at.opening)) return { type: "opening", id: at.opening }; // 벽 고치기에서 고른 창·문은 잡아 끈다
-      return name ? { type: "wall", id: wallChainMode ? wallChainInfo().byId.get(name)?.wall_id || name : name, opening: at.opening, xz: wallSide(w) } : null;
+      if (!name) return null;
+      const xz = wallSide(w);
+      return { type: "wall", id: wallChainMode ? faceOf(name, xz, true).wall_id : name, opening: at.opening, xz };
     }
     // 면만 맞힌다: 고른 물건의 테두리 선은 1 m 밖에서도 맞은 것으로 쳐서, 옆 물건을 눌러도 고른 물건이 다시 잡혔다
     let hit = ray.intersectObjects(targets, true).find((h) => {
@@ -1569,7 +1571,7 @@ export function makeViewer(el, handlers = {}) {
     if (hit && model && wallBlocks(model, ray.ray, hit.distance, wallSeen())) hit = null; // 벽에 가려진 건너편 물건은 안 골라진다 (지예 12-22)
     // 하우니 포인터: 벽도 고른다. 앞에 놓인 물건이 더 가까우면 그 물건, 문·창 구멍을 누르면 그 문·창
     const aimed = aimWalls && model && aimWall(hit);
-    if (aimed) return { type: "wall", id: chainId(aimed.w.name), opening: aimed.at.opening, xz: wallSide(aimed.w) };
+    if (aimed) { const xz = wallSide(aimed.w); return { type: "wall", id: faceOf(aimed.w.name, xz, true).wall_id, opening: aimed.at.opening, xz }; }
     if (!hit) return null;
     let o = hit.object;
     for(let node=o;node;node=node.parent)if(node===ghost && catalogPreview)return {type:'preview',id:'catalog-preview'};
@@ -1600,17 +1602,24 @@ export function makeViewer(el, handlers = {}) {
     aimHoverAt = performance.now();
     const h = pick(e);
     let w = null;
-    if (h?.type === "wall") model.traverse((o) => { if (!w && o.isMesh && o.userData?.kind === "wall" && o.visible && chainId(o.name) === h.id) w = o; });
-    hoverWall(w);
+    if (h?.type === "wall") model.traverse((o) => { if (!w && o.isMesh && o.userData?.kind === "wall" && o.visible && o.name === h.id) w = o; });
+    hoverWall(w, h?.xz);
   };
-  // 포인터가 가리키는 벽 (물건이 벽보다 앞이면 null). 이어진 벽 토막은 맞춤가구 벽 고르기와 같은 한 벽(chainId)
+  // 포인터가 가리키는 벽 (물건이 벽보다 앞이면 null). 이어진 벽 토막은 맞춤가구 벽 고르기와 같은 한 벽면(faceOf)
   const aimWall = (hit) => {
     const at = {}, w = wallUnderRay(model, ray.ray, handlers.openingWall, at, wallSeen());
     if (!w) return null;
     const d = ray.intersectObject(w, false)[0]?.distance;
     return !hit || (d != null && d < hit.distance) ? { w, at } : null;
   };
-  const chainId = (name) => wallChainInfo().byId.get(name)?.wall_id || name;
+  // 이어진 벽 토막 중 누른 쪽(xz) 벽면: 그 쪽으로 뻗은 벽(주방·발코니 사이 벽)에서 끊는다 (지예 12-22). 누른 벽면(picked)은 markWall이 쓴다
+  let pickedFace = null;
+  const faceOf = (name, xz, picked = false) => {
+    const info = wallChainInfo(), chain = info.byId.get(name);
+    const face = chain ? faceSpan(chain, info.data, xz) : { wall_id: name, wall_ids: [name] };
+    if (picked) pickedFace = face;
+    return face;
+  };
   // 치우기에서 마우스가 올라간 스캔 가구·창. top = ✕를 띄울 자리(위쪽 가운데)
   const hoverHit = (e) => {
     setNdc(e);
@@ -1984,9 +1993,9 @@ export function makeViewer(el, handlers = {}) {
     }
     if (!k && o.userData.pickMat) { [].concat(o.material).forEach((m) => m.dispose()); o.material = o.userData.pickMat; delete o.userData.pickMat; }
   };
-  const hoverWall = (o) => {
+  const hoverWall = (o, xz = null) => {
     const info = o && wallChainMode ? wallChainInfo() : null;
-    const ids = info?.byId.get(o.name)?.wall_ids || [];
+    const ids = info ? faceOf(o.name, xz).wall_ids : [];
     const pieces = () => { const out = []; model?.traverse((m) => { if (m.isMesh && m.userData?.kind === "wall" && m.visible && m.name === o.name) out.push(m); }); return out; }; // 문·창 둘레로 나뉜 조각까지
     const next = info ? info.meshes.filter((m) => ids.includes(m.name)) : o && wallHoverMode ? pieces() : o ? [o] : [];
     if (hovered.length === next.length && hovered.every((m, i) => m === next[i])) return;
@@ -2126,9 +2135,9 @@ export function makeViewer(el, handlers = {}) {
     if (wallHoverMode && model && !e.buttons) {
       setNdc(e);
       // 누를 때(pick)와 같이 문·창 구멍도 그 벽으로 본다: 새시처럼 거의 창인 벽도 가리키면 그 벽 (안 그러면 미리 보기와 누른 결과가 다르다)
-      const w = wallUnderRay(model, ray.ray, handlers.openingWall, null, wallSeen()), name = w?.name;
-      hoverWall(w);
-      handlers.onWallHover?.(name ? (wallChainMode ? wallChainInfo().byId.get(name)?.wall_id || name : name) : null);
+      const w = wallUnderRay(model, ray.ray, handlers.openingWall, null, wallSeen()), name = w?.name, xz = w ? wallSide(w) : null;
+      hoverWall(w, xz);
+      handlers.onWallHover?.(name ? (wallChainMode ? faceOf(name, xz).wall_id : name) : null);
     }
     if (edgeDrag) { moveEdge(e); return; }
     if (insideDrag) { moveInside(e); return; }
@@ -3459,7 +3468,7 @@ export function makeViewer(el, handlers = {}) {
       if (wallChainMode) {
         const info = wallChainInfo(), near = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) < .002;
         const member = info.data.find((w) => (near(w.start, seg.start) && near(w.end, seg.end)) || (near(w.start, seg.end) && near(w.end, seg.start)));
-        seg = member && info.byId.get(member.wall_id) || seg;
+        seg = member && (pickedFace?.wall_ids.includes(member.wall_id) && pickedFace.start ? pickedFace : info.byId.get(member.wall_id)) || seg;
       }
       const [ax, az] = seg.start, [bx, bz] = seg.end, len = Math.hypot(bx - ax, bz - az);
       const m = new THREE.Mesh(new THREE.BoxGeometry(len, 0.02, 0.12), wallMarkMat);
