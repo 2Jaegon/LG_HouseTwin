@@ -9,6 +9,9 @@ from pathlib import Path
 CONDITIONS = Path(__file__).resolve().parents[3] / "data/catalog/install_conditions.json"
 BLOCKING = {"no_fit"}
 MISSING = {"unknown", "dims_unknown"}
+# 조건 파일에 label이 없는 규칙의 이름 (기사·업체 화면에 영어 키가 그대로 뜨지 않게)
+TYPE_LABEL = {"top_clearance": "위쪽 여유 공간", "power": "전원·콘센트", "water": "급수 연결", "drain": "배수 연결",
+              "faucet_hole_diameter": "수전 타공 지름"}
 
 
 @lru_cache(maxsize=1)
@@ -68,7 +71,7 @@ def assess(placement: dict, product, checklist: dict, answers: dict | None = Non
                        "required": rule["value"], "required_condition": rule["required"],
                        "unit": rule["unit"], "method": rule["method"], "exception": rule["exception"], "source_url": rule["source_url"],
                        "source_checked_at": rule["source_checked_at"],
-                       "note": rule.get("label", key) + " · " + ("기사 확인 필요" if not trusted else "현장 확인")})
+                       "note": (rule.get("label") or TYPE_LABEL.get(key, key)) + " · " + ("기사 확인 필요" if not trusted else "현장 확인")})
     for question in questions:
         # 포터블 인덕션의 일반 질문에 매립용 타공·장 고정 키트를 요구하지 않는다.
         # 위에서 평가한 정확 SKU 규칙은 보존하며 전원·설치 근거 미확인은 계속 남긴다.

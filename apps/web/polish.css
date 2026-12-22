@@ -526,6 +526,56 @@ button.link:hover { background: none; color: var(--lg-deep); }
 .wall-act { white-space: nowrap; text-align: right; }
 .wall-act > button + button { margin-left: 6px; }
 
+/* 집 보기: 왼쪽 3D(또는 평면도), 오른쪽 고른 것(판정·치수·메모). 3D가 주인공이라 옆 칸은 좁게 */
+.tech-cust { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 6px 0 0; font-size: var(--t-sm); }
+.tech-cust b { font-size: 15px; }
+.tech-work { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; align-items: start; }
+.tech-stage { position: relative; padding: 10px; }
+.tech-stage .viewer { height: clamp(420px, 64vh, 720px); }
+.tech-stage .viewer[hidden], .tech-planbox[hidden] { display: none; }
+.tech-planbox .plan { width: 100%; height: clamp(420px, 64vh, 720px); }
+.tech-seg { position: absolute; z-index: 2; top: 20px; left: 20px; display: inline-flex; padding: 3px; gap: 2px; background: var(--sheet); border-radius: 999px; box-shadow: var(--shadow-sheet); }
+.tech-seg button { min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: none; color: var(--graphite); font-weight: 600; }
+.tech-seg button[aria-pressed="true"] { background: var(--ink); color: var(--sheet); }
+.tech-side { padding: 16px; max-height: calc(clamp(420px, 64vh, 720px) + 20px); overflow: auto; }
+.side-h { display: flex; align-items: baseline; gap: 6px; margin: 0 0 10px; font-size: 16px; font-weight: 700; word-break: keep-all; }
+.side-h.sm { margin-top: 18px; font-size: var(--t-sm); }
+.side-h + .side-list + .side-h { margin-top: 18px; }
+.side-kind { flex: none; font-size: var(--t-xs); font-weight: 600; color: var(--graphite); }
+.side-back { margin-bottom: 10px; min-height: 32px !important; }
+.side-list { list-style: none; margin: 0; padding: 0; }
+.side-row { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 44px; padding: 8px 0; background: none; border: 0; border-top: 1px solid var(--line-soft); border-radius: 0; text-align: left; color: var(--ink); font-weight: 500; }
+.side-row > span:first-child { flex: 1; min-width: 0; font-size: var(--t-sm); word-break: keep-all; }
+.side-list li:first-child .side-row { border-top: 0; }
+.side-row:hover { background: none; color: var(--lg); }
+.side-verdict { margin: 0 0 6px; font-size: var(--t-sm); word-break: keep-all; }
+.tech-side .ic-checks { margin: 8px 0 12px; }
+.tech-side p.mono { margin: 0 0 10px; font-size: var(--t-sm); }
+.badge.kind { background: var(--line-soft); color: var(--graphite); }
+.badge.kind.inst { background: var(--ink); color: var(--sheet); }
+.badge.note { background: var(--sheet); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); } /* 판정색과 헷갈리지 않게 무채색 */
+/* 메모: 쓴 글이 주인공, 누가·언제는 작게. 끝낸 메모는 흐리게 */
+.notes { list-style: none; margin: 0 0 10px; padding: 0; }
+.note { padding: 10px 0; border-top: 1px solid var(--line-soft); }
+.note:first-child { border-top: 0; padding-top: 0; }
+.note p { margin: 0 0 4px; font-size: var(--t-sm); white-space: pre-wrap; word-break: keep-all; }
+.note.done p { color: var(--graphite); text-decoration: line-through; }
+.note-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.note-meta button.link { font-size: var(--t-xs); min-height: 32px; }
+.note-add { display: grid; gap: 8px; }
+.note-add textarea { width: 100%; resize: vertical; }
+.note-groups { list-style: none; margin: 0; padding: 0; }
+.note-group { padding: 14px 0; border-top: 1px solid var(--line-soft); }
+.note-group:first-child { border-top: 0; padding-top: 0; }
+.note-group.gone .note-head b { color: var(--graphite); }
+.note-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 8px; }
+.note-head .btn, .note-head button { margin-left: auto; }
+.job-finish { flex: 1 1 100%; }
+.job-finish > summary { list-style: none; display: inline-flex; cursor: pointer; }
+.job-finish > summary::-webkit-details-marker { display: none; }
+.job-finish[open] > summary { margin-bottom: 8px; }
+.job-finish form { display: grid; gap: 8px; }
+
 @media (max-width: 720px) {
   .job { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 14px 16px; }
   .job-when { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
@@ -542,6 +592,10 @@ button.link:hover { background: none; color: var(--lg-deep); }
   .tech-head-act > * { flex: 1 1 0; text-align: center; }
   .tech-pane.panel { padding: 16px; }
   .tech-view { grid-template-columns: minmax(0, 1fr); }
+  .tech-work { grid-template-columns: minmax(0, 1fr); }
+  .tech-stage .viewer, .tech-planbox .plan { height: 56vh; }
+  .tech-side { max-height: none; }
+  .tech-seg { top: 16px; left: 16px; }
   /* 벽 표는 벽마다 한 묶음: 이름 / 스캔 두 값 / 잴 값 셋 / 저장 */
   .wall-table thead { display: none; }
   .wall-table, .wall-table tbody { display: block; }

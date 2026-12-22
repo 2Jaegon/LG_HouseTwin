@@ -213,7 +213,11 @@
 /* 영역·설비 창을 바로 열고 영역을 채우는 동안 (지예 12-17): 흰 빈 판 대신 창 안 한 줄, 도구는 잠깐 잠금 */
 .hp-wait :is(.hp-tools, .hp-stage) { opacity: .45; cursor: progress; }
 .hp-wait :is(.hp-tools, .hp-stage) > * { pointer-events: none; }
-.hp-loading { display: grid; justify-items: center; gap: 10px; margin: 28px 0 8px; color: var(--graphite); font-size: 14px; text-align: center; word-break: keep-all; animation: hp-load-in .2s .25s both; }
+/* 채우는 중 그림은 오른쪽 칸 구석이 아니라 평면도·오른쪽 칸을 덮고 가운데에 크게 (지예 12-22) */
+.hp-main { position: relative; }
+.hp-loading { position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: 18px; padding: 24px; background: color-mix(in srgb, var(--sheet) 78%, transparent); color: var(--ink); font-size: 17px; font-weight: 600; text-align: center; word-break: keep-all; animation: hp-load-in .2s .25s both; }
+.hp-loading .zf-art { width: clamp(240px, 46vmin, 460px); }
+.hp-loading .iso-line { stroke-width: 1.1px; }
 @keyframes hp-load-in { from { opacity: 0; } } /* 금방 끝나면 번쩍이지 않게 조금 뒤에 */
 /* 작은 집 모형(js/zonefillart.js, anatomy 키트 그림): 방 바닥이 차례로 영역 색으로 칠해졌다 빠진다 */
 .zf-art { width: 168px; height: auto; overflow: visible; }

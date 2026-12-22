@@ -337,7 +337,7 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
     const at = tabOf(sel, home.pins);
     if (at && (at !== "owned" || showOwned)) tab = at; // 도면에서 고른 것의 탭으로
     const counts = { zone: zones.length, owned: home.owned.length, ...Object.fromEntries(Object.keys(PIN_KIND).map((k) => [k, home.pins.filter((p) => p.kind === k).length])) };
-    const wait = pending && !zones.length; // 막 만든 집: 영역을 채우는 동안 빈 목록에 그리지 않게 도구를 잠그고 창 안에 채우는 중을 보인다
+    const wait = pending && !zones.length; // 막 만든 집: 영역을 채우는 동안 빈 목록에 그리지 않게 도구를 잠그고 창 가운데에 채우는 중을 크게 보인다 (지예 12-22)
     el.classList.toggle("hp-wait", wait);
     const scrolled = el.querySelector(".hp-side")?.scrollTop || 0; // 다시 그려도 오른쪽 목록은 보던 자리 그대로
     el.innerHTML = `<div class="hp-card">
@@ -353,14 +353,14 @@ export function openHomePanel({ pid, room, placements, onChange, first = false, 
           <button type="button" id="hpUndo" title="되돌리기 (Ctrl+Z)"${undoTarget(draft, hist) ? "" : " disabled"}>${IC.undo}되돌리기</button>
         </div>
       </div>
-      <div class="hp-main">${dock ? "" : `<div class="hp-stage"><svg class="plan hp-plan" id="hpPlan" aria-label="평면도"></svg>
+      <div class="hp-main">${wait ? `<div class="hp-loading" role="status">${ZONE_FILL_ART}<span>${first ? "도면 방 이름으로 영역을 채우고 있어요" : "영역을 불러오고 있어요"}</span></div>` : ""}${dock ? "" : `<div class="hp-stage"><svg class="plan hp-plan" id="hpPlan" aria-label="평면도"></svg>
         <div class="wc-zoom" role="group" aria-label="크게·작게">
           <button type="button" data-hpzoom="0.8" aria-label="크게 보기" title="크게 보기">${IC.plus}</button>
           <button type="button" data-hpzoom="1.25" aria-label="작게 보기" title="작게 보기">${IC.minus}</button>
           <button type="button" data-hpzoom="fit" aria-label="집 전체 보기" title="집 전체 보기">${IC.fit}</button>
         </div></div>`}
         <aside class="hp-side" role="tabpanel"${wait ? ' aria-busy="true"' : ""} aria-label="${esc(HP_TAB_NAME[tab])}">
-          ${wait ? `<p class="hp-loading" role="status">${ZONE_FILL_ART}<span>${first ? "도면 방 이름으로 영역을 채우고 있어요" : "영역을 불러오고 있어요"}</span></p>` : tab === "zone" ? zoneSide() : tab === "owned" ? `<h3>지금 쓰는 가전 <span class="count">${home.owned.length}</span></h3>
+          ${wait ? "" : tab === "zone" ? zoneSide() : tab === "owned" ? `<h3>지금 쓰는 가전 <span class="count">${home.owned.length}</span></h3>
           ${home.owned.length ? `<ul class="hp-owned">${home.owned.map(ownedRow).join("")}</ul>` : `<p class="hint-sm">표시할 기존 가전이 없어요.</p>`}` : pinSide(tab)}
           ${tab === "owned" && unl.length ? `<p class="hp-warn">기존 가전 위치 확인 필요: ${unl.map((o) => esc(catKo(o.category))).join(", ")}. 자리를 몰라 다른 배치와 겹치는지 아직 못 봐요 (자동으로 놓지 않아요).</p>` : ""}
           ${sugg()}

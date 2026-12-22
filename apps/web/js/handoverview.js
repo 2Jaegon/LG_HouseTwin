@@ -1,9 +1,9 @@
 // 함께 보는 기준본 화면 넷 (설계: docs/superpowers/specs/2026-12-19-handover-design.md)
 // - rolePage(token): 업체가 여는 #/s/<token>. 로그인 없이 자기 몫만 보고 확인을 남긴다. 휴대폰 먼저
-// - openHandover(pid): 고객 '함께 보기' 창. 코드나 링크로 보내기·끊기, 확인 현황, 집 정보
+// - openHandover(pid): 고객 '함께 보기' 창. 기사에게 바로·설계는 코드·링크로 보내기·끊기, 확인 현황, 집 정보
 // - receivedHomes(el): 설계·기사 계정의 받은 집 목록과 내 코드
 // - handoverPanel(el, pid): 기사 화면에서 읽기만
-import { $app, LABEL, api, cleanup, esc, guard, mm, post, put, toast } from "./core.js";
+import { $app, LABEL, api, cleanup, currentUser, esc, guard, mm, post, put, toast } from "./core.js";
 import { placedSvg, planView } from "./plan.js";
 import { withZoneNames } from "./wallnames.js";
 import { ELEVATOR, JOURNEY, STATE, codeText, drafts, follow, groupItems, inboxHtml, remaining, roleTabs, typingIn, verDate } from "./handover.js";
@@ -131,7 +131,12 @@ export async function rolePage(token) {
 /** 설계·기사 계정의 '받은 집'. 고객이 보내면 바로 뜬다 */
 export function receivedHomes(el) {
   let box = null, next;
+  const tech = currentUser()?.role === "technician"; // 기사는 고객이 코드 없이 바로 보낸다. 맡기·보기는 기사 화면 받은 집 탭에서
   const draw = () => {
+    if (tech) {
+      el.innerHTML = `<p class="ho-code"><span>받은 집 ${box.items.length}</span><a class="btn small primary" href="#/t?tab=sent">기사 화면에서 보기</a></p>`;
+      return;
+    }
     el.innerHTML = `<div class="ho-code"><span>내 코드</span><b>${esc(codeText(box.code))}</b><button type="button" class="ghost small">복사</button></div>${inboxHtml(box.items, esc)}`;
     el.querySelector("button").onclick = () => navigator.clipboard.writeText(box.code).then(() => toast("코드를 복사했어요"), () => toast(box.code));
   };
@@ -213,7 +218,8 @@ export async function openHandover(pid, onChange = () => {}) {
   const roleRow = (r) => {
     const c = r.counts, total = c.open + c.ok + c.issue + c.recheck;
     const tally = r.link ? [`확인 ${c.ok}/${total}`, c.issue ? `문제 ${c.issue}` : "", c.recheck ? `다시 확인 ${c.recheck}` : ""].filter(Boolean).join(", ") : "";
-    const byCode = `<form class="ho-btns" data-send="${r.role}"><input name="code" aria-label="${esc(r.name)} 받는 사람 코드" placeholder="받는 사람 코드" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="primary small">보내기</button></form>`;
+    // 기사는 코드 없이 바로 (이 집 기사, 없으면 기사 모두가 보고 먼저 맡은 기사). 설계는 받는 사람 코드로 (지예 12-22)
+    const byCode = r.role === "installer" ? `<div class="ho-btns"><button type="button" class="primary small" data-direct="${r.role}">기사에게 보내기</button></div>` : `<form class="ho-btns" data-send="${r.role}"><input name="code" aria-label="${esc(r.name)} 받는 사람 코드" placeholder="받는 사람 코드" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="primary small">보내기</button></form>`;
     return `<li class="ho-role" data-role="${r.role}" data-draft="${r.role}"><div class="ho-line"><b>${esc(r.name)}</b>${r.link?.to ? `<span>${esc(r.link.to)}님</span>` : ""}${tally ? `<span class="ho-tally">${esc(tally)}</span>` : ""}</div>
       ${r.link?.to ? "" : byCode}
       ${r.link ? `<div class="ho-btns"><button type="button" class="ghost small" data-copy="${esc(r.link.url_hash)}">링크 복사</button>
@@ -283,6 +289,12 @@ export async function openHandover(pid, onChange = () => {}) {
       if (!code) { toast("받는 사람 코드를 넣어 주세요", true); return; }
       const lk = await post(`/api/projects/${pid}/handover/links`, { role, code, with_contact: !!root.querySelector(`[data-contact="${role}"]`)?.checked });
       toast(`${lk.to}님에게 보냈어요`);
+      await reload(`${role}/code`);
+    })));
+    root.querySelectorAll("[data-direct]").forEach((b) => (b.onclick = guard(async () => {
+      const role = b.dataset.direct;
+      const lk = await post(`/api/projects/${pid}/handover/links`, { role, direct: true, with_contact: !!root.querySelector(`[data-contact="${role}"]`)?.checked });
+      toast(lk.to === "기사" ? "기사에게 보냈어요. 먼저 맡은 기사가 받아요" : `${lk.to}님에게 보냈어요`);
       await reload(`${role}/code`);
     })));
     root.querySelectorAll("[data-copy]").forEach((b) => (b.onclick = () =>

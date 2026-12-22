@@ -16,7 +16,7 @@ globalThis.document ??= { getElementById: () => null, querySelector: () => null,
 globalThis.window ??= globalThis;
 globalThis.localStorage ??= { getItem: () => null, setItem() {}, removeItem() {}, key: () => null, length: 0 };
 globalThis.location ??= { hash: "", search: "", pathname: "/" };
-const { techLists, homeTab, splitWhen } = await import("../../apps/web/js/techpages.js");
+const { techLists, homeTab, splitWhen, dayGroup, groupNotes } = await import("../../apps/web/js/techpages.js");
 
 const me = { user_id: "u_1", role: "technician" };
 const R = (id, o) => ({ request_id: id, customer: { name: "고객", contact: "010" }, address: "주소", status: "requested", technician_id: null, ...o });
@@ -28,30 +28,47 @@ const reqs = [
   R("r_5", { status: "scanned", technician_id: "u_1", project_id: "p_1" }),
   R("r_6", { status: "canceled", technician_id: "u_1" }),
   R("r_7", { kind: "install", project_id: "p_1" }),
+  R("r_8", { kind: "install", project_id: "p_2", status: "scheduled", technician_id: "u_1", visit_at: "2026-12-23T09:00" }),
+  R("r_9", { kind: "install", project_id: "p_3", status: "installed", technician_id: "u_1", visit_at: "2026-12-20T09:00" }),
 ];
 
-test("내 방문은 날짜순, 남의 배정·취소는 빠지고 스캔 끝난 건 따로", () => {
+test("내 일정은 방문·설치를 날짜순으로 함께, 남의 배정·취소는 빠지고 끝난 건 따로", () => {
   const L = techLists(reqs, me);
-  assert.deepEqual(L.mine.map((r) => r.request_id), ["r_2", "r_1"]);
-  assert.deepEqual(L.done.map((r) => r.request_id), ["r_5"]);
-  assert.deepEqual(L.free.map((r) => r.request_id), ["r_3"]);
-  assert.deepEqual(L.installs.map((r) => r.request_id), ["r_7"]);
-  assert.deepEqual(L.pickable.map((r) => r.request_id), ["r_2", "r_1", "r_3"]);
+  assert.deepEqual(L.mine.map((r) => r.request_id), ["r_2", "r_8", "r_1"]);
+  assert.deepEqual(L.done.map((r) => r.request_id), ["r_9", "r_5"]); // 최근 것 먼저, 날짜 없는 건 끝
+  assert.deepEqual(L.free.map((r) => r.request_id), ["r_7", "r_3"]);
+  assert.deepEqual(L.pickable.map((r) => r.request_id), ["r_2", "r_1", "r_3"]); // 스캔은 방문 신청으로만 올린다
 });
 
-test("관리자는 열린 신청을 모두 스캔에 고를 수 있다", () => {
+test("관리자는 열린 방문 신청을 모두 스캔에 고를 수 있다", () => {
   const L = techLists(reqs, { user_id: "a", role: "admin" });
   assert.deepEqual(L.pickable.map((r) => r.request_id).sort(), ["r_1", "r_2", "r_3", "r_4"]);
 });
 
 test("처음 열 탭: 주소 > 신청 번호 > 할 일이 있는 첫 탭", () => {
   const L = techLists(reqs, me), none = techLists([], me);
-  assert.equal(homeTab(L, "installs", ""), "installs");
+  assert.equal(homeTab(L, "sent", ""), "sent");
   assert.equal(homeTab(L, "엉뚱", "r_2"), "scan");
   assert.equal(homeTab(L, null, ""), "visits");
   assert.equal(homeTab({ ...none, free: [1] }, null, ""), "new");
-  assert.equal(homeTab({ ...none, installs: [1] }, null, ""), "installs");
+  assert.equal(homeTab(none, null, "", 1), "sent");
   assert.equal(homeTab(none, null, ""), "visits");
+});
+
+test("일정 묶음: 오늘·내일·이후·지난 날·날짜 미정", () => {
+  const today = "2026-12-22";
+  assert.equal(dayGroup({ visit_at: "2026-12-22T15:00" }, today), "오늘");
+  assert.equal(dayGroup({ preferred_date: "2026-12-23" }, today), "내일");
+  assert.equal(dayGroup({ preferred_at: "2026-12-30T14:00:00+09:00" }, today), "이후");
+  assert.equal(dayGroup({ visit_at: "2026-12-20T09:00" }, today), "지난 날");
+  assert.equal(dayGroup({}, today), "날짜 미정");
+});
+
+test("메모는 요소마다 묶고, 안 끝낸 메모가 있는 요소가 먼저·최근 것 먼저", () => {
+  const N = (nid, kind, id, o) => ({ nid, kind, id, label: id, at: nid, done_at: null, gone: false, ...o });
+  const g = groupNotes([N("1", "wall", "w1", { done_at: "x" }), N("2", "placement", "pl_1"), N("3", "wall", "w1"), N("4", "wall", "w9", { gone: true, done_at: "x" })]);
+  assert.deepEqual(g.map((x) => [x.key, x.open, x.notes.map((n) => n.nid)]), [["wall:w1", 1, ["3", "1"]], ["placement:pl_1", 1, ["2"]], ["wall:w9", 0, ["4"]]]);
+  assert.equal(g[2].gone, true);
 });
 
 test("시간 칸: 날짜와 시각을 나누고 희망 시간은 '희망'", () => {
