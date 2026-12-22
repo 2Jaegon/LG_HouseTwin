@@ -175,3 +175,19 @@ def test_direct_send_is_only_for_installers(home):
     c, svc, pid, tok = home
     r = c.post(f"/api/projects/{pid}/handover/links", json={"role": "designer", "direct": True}, headers={"X-Share-Token": tok})
     assert r.status_code == 422
+
+
+@pytest.mark.parametrize("how", ["cut", "delete"])
+def test_pool_send_that_was_cut_or_whose_home_was_deleted_drops_out(home, how):
+    c, svc, pid, tok = home
+    adm = admin(c)
+    _, a = tech(c, "a@t.test", adm)
+    lk = c.post(f"/api/projects/{pid}/handover/links", json={"role": "installer", "direct": True}, headers={"X-Share-Token": tok}).json()
+    assert len(c.get("/api/me/handovers", headers=a).json()["items"]) == 1
+    if how == "cut":
+        assert c.delete(f"/api/projects/{pid}/handover/links/{lk['lid']}", headers={"X-Share-Token": tok}).status_code in (200, 204)
+    else:
+        assert c.delete(f"/api/projects/{pid}", headers={"X-Share-Token": tok}).status_code == 204
+    r = c.get("/api/me/handovers", headers=a)
+    assert r.status_code == 200 and r.json()["items"] == []
+    assert c.post(f"/api/me/handovers/{lk['token']}/take", headers=a).status_code in (404, 409, 410)
