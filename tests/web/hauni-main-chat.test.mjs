@@ -66,7 +66,7 @@ test('a main typed design request goes to the model before any legacy automatic 
   const requests = [], replies = [], wait = { innerHTML: '' };
   const ask = editorFunction('ask', {
     botForm: { dataset: {} }, bot: { classList: { add() {}, remove() {} } }, botLog: {},
-    aimAt: {}, runEd: null, cabSession: { wall_id: 'w1' }, mainFocus: { hash: '1ac0b' },
+    aimAt: {}, aimKind: {}, runEd: null, cabSession: { wall_id: 'w1' }, mainFocus: { hash: '1ac0b' },
     mainApplying: false, mainPreviousTurn: 'previous', mainTurnNumber: 1,
     say: () => wait, esc: String, DOTS: '…', project: { version: 5 }, studio: { isConnected: true }, photoEpoch: 0,
     readMainContext: () => ({ drafts: [{ zone_id: 'kitchen', appliances_confirmed: true }] }),
@@ -118,7 +118,7 @@ test('the main arrow also picks walls and scanned furniture, and walls are hitta
     setRangeText(text, from, to) { this.value = this.value.slice(0, from) + text + this.value.slice(to); } };
   const walls = [], toasts = [], hints = [];
   const env = {
-    aimPick: null, mainApplying: false, runEd: null, kitReal: null, mainFocus: null, botIn: input, aimAt: {},
+    aimPick: null, mainApplying: false, runEd: null, kitReal: null, mainFocus: null, botIn: input, aimAt: {}, aimKind: {},
     aimBtn: { setAttribute() {} }, studio: { classList: { add() {} } }, viewer: { setAimWalls: on => walls.push(on) },
     document: { addEventListener() {} }, aimEsc() {}, setHint: h => hints.push(h), syncZones() {}, stopAim() {},
     toast: m => toasts.push(m), aimSet: () => null,
@@ -143,16 +143,20 @@ test('the main arrow also picks walls and scanned furniture, and walls are hitta
   env.aimPick(null, [4, 4]);
   assert.match(input.value, /#5f00a $/);
   assert.equal(toasts.length, 3);
+  // 무엇을 골랐는지 남긴다: 벽·영역·스캔 가구는 메인 하우니 목록(놓은 것)에 없어 고치기 길로 보낸다
+  assert.equal(JSON.stringify(env.aimKind), JSON.stringify({ '2d9ab': 'wall', '0c1e3': 'object', '5f00a': 'zone' }));
 });
 
 // 포인터로 고른 벽에 '주방 꾸며 줘'·맞춤장 말은 메인 하우니 모델이 아니라 공간 꾸미기·맞춤장 길(/assist의 aim_at)로 간다
+// 지예 12-22: 단어 목록에 없는 말('가구장', 벽지, 창)도 메인 하우니로 새면 "번호로 고른 물건은 지우기, 옮기기, 돌리기…"만 나왔다.
+// 그래서 말이 아니라 포인터로 무엇을 골랐는지로 길을 고른다
 for (const say of ['#2d9ab 해당 벽을 포함해서 주방 꾸미고 싶어. 현재 배치되어 있는 오브젝트는 제거하고 모두 너의 추천대로 배치해줘',
-  '#2d9ab 냉장고장 짜 줘']) {
+  '#2d9ab 냉장고장 짜 줘', '#2d9ab 여기에 가구장 넣어 줘', '#2d9ab 창문 제거하고 하나의 통창으로 바꿔 줘', '#2d9ab 벽지 밝게 바꿔 줘']) {
   test(`a pointer wall with kitchen or cabinet words skips the main model: ${say.slice(7, 20)}`, async () => {
     const requests = [], wait = { innerHTML: '' };
     const ask = editorFunction('ask', {
       botForm: { dataset: {} }, bot: { classList: { add() {}, remove() {} } }, botLog: {},
-      aimAt: { '2d9ab': [1, 2] }, runEd: null, cabSession: null, mainFocus: null,
+      aimAt: { '2d9ab': [1, 2] }, aimKind: { '2d9ab': 'wall' }, runEd: null, cabSession: null, mainFocus: null,
       mainApplying: false, mainPreviousTurn: null, mainTurnNumber: 1, toast() {},
       say: () => wait, esc: String, DOTS: '…', project: { version: 5 }, studio: { isConnected: true }, photoEpoch: 0,
       readMainContext: () => ({ drafts: [] }), kit: { active: () => false }, lastCombos: null, pid: 'p', waitingPhoto: null,
@@ -164,6 +168,26 @@ for (const say of ['#2d9ab 해당 벽을 포함해서 주방 꾸미고 싶어. �
     assert.equal(requests.length, 1);
     assert.equal(requests[0].main_chat, undefined);
     assert.equal(JSON.stringify(requests[0].aim_at), JSON.stringify({ '2d9ab': [1, 2] })); // vm 안에서 만든 객체라 값으로 비교
+  });
+}
+
+// 바닥(영역)·스캔 가구를 고른 말도 메인 하우니 목록에 없는 대상이라 고치기 길로 (영역 벽지, 스캔 가구 치우기)
+for (const [say, kind] of [['#5f00a 벽지 따뜻하게 바꿔 줘', 'zone'], ['#0c1e3 치워 줘', 'object']]) {
+  test(`a pointer ${kind} skips the main model`, async () => {
+    const requests = [], wait = { innerHTML: '' };
+    const ask = editorFunction('ask', {
+      botForm: { dataset: {} }, bot: { classList: { add() {}, remove() {} } }, botLog: {},
+      aimAt: {}, aimKind: { [say.slice(1, 6)]: kind }, runEd: null, cabSession: null, mainFocus: null,
+      mainApplying: false, mainPreviousTurn: null, mainTurnNumber: 1, toast() {},
+      say: () => wait, esc: String, DOTS: '…', project: { version: 5 }, studio: { isConnected: true }, photoEpoch: 0,
+      readMainContext: () => ({ drafts: [] }), kit: { active: () => false }, lastCombos: null, pid: 'p', waitingPhoto: null,
+      openHauniDesign: () => assert.fail('not a design request'),
+      post: async (_url, body) => { requests.push(body); throw new Error('stop after the request'); },
+      showMainReply: async () => assert.fail('not a main model reply'),
+    });
+    await ask(say, null, {}, null, null, true);
+    assert.equal(requests.length, 1);
+    assert.equal(requests[0].main_chat, undefined);
   });
 }
 
