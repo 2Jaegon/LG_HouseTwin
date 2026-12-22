@@ -460,7 +460,7 @@ export function designStyleHtml(fs, h, profiles, reference) {
   const step = furnitureReviewStep(fs);
   if (step === "furniture" || step === "construction") return "";
   const choices = [...new Set(["모던", ...FINISHES, "네이비", "내추럴", ...(fs.finish || [])])];
-  const changed = fs.design_profile_id || Object.keys(fs.selected_finishes || {}).length > 0;
+  const changed = fs.generated_design || fs.design_profile_id || Object.keys(fs.selected_finishes || {}).length > 0;
   return `<section class="pfl-step hd-styling" data-panel-section="design-style"><h4>스타일·마감</h4>
     ${finishChoices(fs,choices)}${profiles || ""}${guidedKitchen(fs)?"":reference || ""}${areaFinishHtml(fs,h,{compact:true})}
     ${changed&&(!usesFurnitureReview(fs)||!fs.furniture_review_started||step==="finish"||fs.asked==='finish_profiles')?`<button type="button" class="primary small" data-hd-style-preview${fs.areaBusy||fs.busy?" disabled":""}>마감 미리보기</button>`:""}

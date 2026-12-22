@@ -5,7 +5,8 @@ const copy=v=>JSON.parse(JSON.stringify(v));
 const fields=['kitchenCheckAnswers','viewed_skus','preserve_finishes','scope','wall_id','wall_range_mm','walls','skus','existing','wanted','needs','construction','priority','finish','skipped','budget_krw','pickMode','keepExisting','reference_id','style_label','clear','no_appliances','interests','selected_finishes','island_functions','island_seating','island_shapes','dining_mode','dining_seats','dining_mode_edited','dining_seats_edited','display_tall','hood_style','needs_wall','design_profile_id','design_profile_label'];
 const defaults={kitchenCheckAnswers:{},viewed_skus:[],preserve_finishes:[],scope:null,wall_id:null,wall_range_mm:null,walls:null,skus:[],existing:{},wanted:[],needs:null,construction:null,priority:null,finish:[],skipped:[],budget_krw:null,pickMode:null,keepExisting:null,reference_id:null,style_label:null,clear:[],no_appliances:false,interests:[],selected_finishes:{},island_functions:['storage','sink','cooktop','mixed'],island_seating:0,island_shapes:null,dining_mode:'separate',dining_seats:2,display_tall:'prefer',hood_style:'hidden',needs_wall:false,design_profile_id:null,design_profile_label:null};
 const surveyFields=['guide_survey','guide_budget_done','guide_fit','guide_fit_done'];
-fields.push('furniture_review_started','furniture_review_step','kitchen_finish_only','kitchen_photo_finishes');
+fields.push('generated_design','furniture_review_started','furniture_review_step','kitchen_finish_only','kitchen_photo_finishes');
+defaults.generated_design=null;
 defaults.furniture_review_started=false;
 defaults.furniture_review_step=null;
 defaults.kitchen_finish_only=false;
@@ -35,6 +36,7 @@ export const designProfileForZone=(assembly,zoneId)=>{
  return typeof id==='string'&&id?id:null;
 };
 export function clearKitchenStyleSuggestion(fs){
+ fs.generated_design=null;
  fs.aiKitchenStyle=null;
  fs.kitchen_photo_finishes=null;
  if(furnitureReviewStep(fs)==='finish'&&!fs.photoDesign){
@@ -181,7 +183,7 @@ export function candidateDesignSpec(fs,candidate){
  const spec={...candidate.spec};if(!fs.areaFirst||fs.scope!=='kitchen')return spec;
  if(!fs.zone?.zone_id||spec.zone_id!==fs.zone.zone_id)throw new Error('선택 영역이 미리보기와 달라요. 배치안을 다시 만들어 주세요');
  if(Object.keys(fs.selected_finishes||{}).length)spec.area_finishes={...spec.area_finishes,...copy(fs.selected_finishes)};
- if(fs.design_profile_id&&!fs.photoDesign&&!(spec.design_profile_id&&furnitureReviewStep(fs)==='finish')){
+ if(fs.design_profile_id&&!fs.generated_design&&!fs.photoDesign&&!(spec.design_profile_id&&furnitureReviewStep(fs)==='finish')){
   spec.design_profile_id=fs.design_profile_id;
  }
  if(fs.preserve_finishes?.length)spec.preserve_finishes=[...fs.preserve_finishes];

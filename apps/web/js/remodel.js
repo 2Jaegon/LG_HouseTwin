@@ -6813,6 +6813,17 @@ export async function customer(pid) {
       return;
     }
     const result=summary.guided_kitchen&&runEd?.designPlanState?.();
+    const failedPlan=summary.guided_kitchen&&runEd?.designPlanFailure?.();
+    if (failedPlan) {
+      panel.innerHTML=`<b>${esc(failedPlan.message)}</b>${failedPlan.reasons?.length?`<ul>${failedPlan.reasons.slice(0,3).map(reason=>`<li>${esc(reason)}</li>`).join('')}</ul>`:''}<p>설치 조건을 통과한 배치안이 없어 3D에는 놓지 않았어요. 조건을 확인하거나 다시 시도해 주세요.</p><div class="chips"><button type="button" class="chip" data-chat-plan-details>조건·실패 이유 보기</button><button type="button" class="chip" data-chat-plan-retry>다시 배치안 만들기</button></div>`;
+      const owner=runEd,zone=summary.zone_id;
+      const current=()=>runEd===owner&&owner.designSummary?.()?.zone_id===zone;
+      panel.querySelector('[data-chat-plan-details]').onclick=()=>{if(current())owner.showDesignPlan?.();};
+      panel.querySelector('[data-chat-plan-retry]').onclick=()=>{if(current())owner.retryDesignPlan?.();};
+      botIn.placeholder='예) 냉장고 문 앞 동선을 넓혀서 다시 배치해 줘';
+      if (followLatest) root.scrollTop=root.scrollHeight;
+      return;
+    }
     const reviewStep = runEd?.reviewConditionStep?.();
     if (reviewStep === 'construction' || reviewStep === 'finish') {
       if (reviewStep === 'construction') {
@@ -6825,7 +6836,7 @@ export async function customer(pid) {
         });
         botIn.placeholder = '예) 가구만 바꿔 줘';
       } else {
-        panel.innerHTML = '<b>스타일·마감을 골라 주세요.</b><div class="chips"><button type="button" class="chip" data-chat-review-finishes>왼쪽에서 마감 고르기</button></div>';
+        panel.innerHTML = '<b>스타일·마감을 골라 주세요.</b><p>왼쪽에서 고르거나 채팅으로 원하는 스타일·마감을 적어 주세요.</p><div class="chips"><button type="button" class="chip" data-chat-review-finishes>왼쪽에서 마감 고르기</button></div>';
         panel.querySelector('[data-chat-review-finishes]').onclick = showHauniDesignFinishes;
         botIn.placeholder = '예) 모던한 화이트에 우드';
       }
@@ -7138,9 +7149,9 @@ export async function customer(pid) {
               void ask(image ? '가전·가구 배치까지 이 사진처럼 다시 짜 줘' : '이 스타일로 가전·가구 배치도 다시 짜 줘');
             };
           } else {
-            wait.innerHTML = `<p>‘${esc(style.label)}’ 마감을 골랐어요. ${style.preview
+            wait.innerHTML = `<p>‘${esc(style.label)}’ ${style.generated?"디자인을 새로 구성했어요.":"마감을 골랐어요."} ${style.preview
               ? '선택한 가전으로 배치안을 만들고 있어요.'
-              : '왼쪽에서 마감을 바꾸거나 미리보기를 눌러 주세요.'}</p>`;
+              : '왼쪽에서 세부 조건을 바꾸거나 미리보기를 눌러 주세요.'}</p>${style.rationale?`<p>${esc(style.rationale)}</p>`:''}`;
           }
           if (image && image === botPhoto && sentPhoto.epoch === photoEpoch) setPhoto(null);
         } else if (image && style.status === 'retry' && photoCurrent()) {

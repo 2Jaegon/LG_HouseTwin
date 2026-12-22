@@ -520,7 +520,16 @@ class AreaDesignMixin:
             raise Invalid(why)
         action = request["action"]
         profile_id = request.get("design_profile_id")
-        if any(request.get(k) for k in (*PROFILE_FINISH_SLOTS, "photo_finish_samples")) and (not profile_id or action != "finishes"):
+        generated = request.get("generated_design")
+        if generated:
+            from .generated_kitchen_design import clean_design
+            if profile_id or action != "finishes" or selected["purpose"] != "kitchen":
+                raise Invalid("생성 디자인 마감은 선택한 주방 영역에만 적용해 주세요")
+            try:
+                generated = clean_design(generated)
+            except ValueError:
+                raise Invalid("생성한 부위별 디자인 조건을 다시 확인해 주세요") from None
+        if any(request.get(k) for k in (*PROFILE_FINISH_SLOTS, "photo_finish_samples")) and (not (profile_id or generated) or action != "finishes"):
             raise Invalid("부위별 마감을 적용할 주방 디자인 프로필을 선택해 주세요")
         if action == "cabinet_finishes":
             return self._area_cabinet_finishes(room, p, selected, request, commit)
@@ -580,9 +589,24 @@ class AreaDesignMixin:
             assessment = self._profile_rejudge(room, before_finish, q, selected, ids)
             if assessment["installation"]["status"] == "check":
                 issues.append({"code": "installation_check", "level": "check", "label": "바꾼 장의 설치와 문 열림은 현장에서 확인해 주세요"})
+        if generated:
+            from .generated_kitchen_design import apply_design
+            from recommender.assembly import new_assembly
+            ids = {i for rows in self._profile_members(q, selected).values() for i in rows}
+            if not ids:
+                raise Invalid("선택한 영역 안에 마감을 적용할 장이 없어요. 먼저 배치안을 만들어 주세요")
+            if self._asm(q) is None:
+                q["scene_state"]["kitchen_assembly"] = new_assembly("asm_new")
+            report = apply_design(self, room, q, {**request, "scope": "kitchen", "generated_design": generated},
+                                  placement_ids=ids, source_project=p, finish_only=True)
+            assessment = self._profile_rejudge(room, before_finish, q, selected, ids, generated_visuals=True)
+            issues.extend({"code": "generated_design_detail", "level": "check", "label": text} for text in report["unavailable"])
+            issues.extend(report["checks"])
+            if assessment["installation"]["status"] == "check":
+                issues.append({"code": "installation_check", "level": "check", "label": "바꾼 장과 조명의 설치 조건은 현장에서 확인해 주세요"})
         if removal and removal["remove_ids"] and not (profile_id or photo_ids):
             self._profile_rejudge(room, before_finish, q, selected, ())
-        if action == "finishes" and not (count or profile_id or photo_labels or removal):
+        if action == "finishes" and not (count or profile_id or generated or photo_labels or removal):
             raise Invalid("사진에서 이 영역에 적용할 수 있는 마감을 찾지 못했어요" if material else "영역에 적용할 벽지·바닥 마감을 골라 주세요")
         bad = zone_scene_issues(room, p, q, selected["polygon_m"])
         if bad:
@@ -590,6 +614,9 @@ class AreaDesignMixin:
         out = {"ok": True, "preview": not commit, "zone_id": selected["zone_id"], "fingerprint": fingerprint,
                "issues": issues, "installation_status": "check" if issues else "ok", "preset": preset,
                "notes": ["기존 가구는 유지해요. 새 TV장만 영역 안에 추가해요."] if preset else []}
+        if generated:
+            out["generated_design_report"] = report
+            out["notes"].extend([generated["label"], generated["rationale"], *report["unavailable"]])
         if profile_id:
             out["notes"].append("장 마감과 부위별 선택을 함께 확인해요." if count else "선택한 영역의 장 마감이에요.")
         if removal:
@@ -615,9 +642,9 @@ class AreaDesignMixin:
             if (latest["version"] != p["version"] or self.get_zone(pid, selected["zone_id"]) != selected
                     or self.get_room(pid) != room):
                 raise Conflict("영역·가구·설비 조건이 바뀌었어요. 미리보기를 다시 만들어 주세요")
-            if profile_id and not self._asm(p):
+            if (profile_id or generated) and not self._asm(p):
                 q["scene_state"]["kitchen_assembly"]["assembly_id"] = self.db.next_id("asm")
-        self._asm_remember(p, q, finishes=True)
+        self._asm_remember(p, q, finishes=True, replace_lights=bool(generated))
         p["scene_state"] = q["scene_state"]
         self._save_project(p)
         result = self._rebuild(pid)

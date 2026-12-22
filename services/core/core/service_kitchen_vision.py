@@ -12,6 +12,7 @@ from recommender.autofill import zones
 from recommender.layout_score import score
 from recommender.runs import frame
 
+from .generated_kitchen_design import clean_design
 from . import ai_kitchen_vision as vision
 from .decor import is_flat
 from .hauni_scope import check as scope_check
@@ -95,7 +96,7 @@ def corner_pairs(walls):
 
 
 class KitchenVisionMixin:
-    def kitchen_vision_style(self, pid, zone_id, prompt, image):
+    def kitchen_vision_style(self, pid, zone_id, prompt, image, *, generate_design=False):
         project = self.get_project(pid)
         if (blocked := scope_check(prompt)) is not None:  # 하우니 범위 밖 말은 AI에 보내지 않는다 (core/hauni_scope.py)
             return {**blocked, "status": "out_of_scope"}
@@ -108,10 +109,11 @@ class KitchenVisionMixin:
         photos = [_uploaded_photo(self, image)] if image else _photos(self, [prompt], None)
         members = self._profile_members(project, zone)
         intent_context = {"request": prompt, "has_customer_photo": bool(image),
-                          "existing_kitchen": {"built_ins": any(members.values()), "island": bool(members["island"])}}
+                          "existing_kitchen": {"built_ins": any(members.values()), "island": bool(members["island"])},
+                          "generate_design": generate_design}
         for _ in range(2):
             try:
-                intent = vision.complete(vision.IntentAnswer, vision.INTENT_PROMPT, intent_context, []).design_intent
+                intent = vision.complete(vision.IntentAnswer, vision.INTENT_PROMPT + ("\ngenerate_design=true는 새 주방 설계 단계다. 배치 유지·마감만 변경을 명시하지 않은 스타일 요청은 layout이다. 응답은 design_intent 하나만 반환한다." if generate_design else ""), intent_context, []).design_intent
                 break
             except vision.VisionUnavailable:
                 continue
@@ -121,16 +123,35 @@ class KitchenVisionMixin:
             profiles = {key: row for key, row in profiles.items() if self._profile_scope(row, members)}
         context = {**intent_context, "design_intent": intent, "profiles": _profile_choices(profiles),
                    "finish_choices": _finish_choices()}
+        if generate_design:
+            context.pop("profiles", None)
         for images in (photos, photos[:2]):
             try:
-                choice = vision.complete(vision.FinishAnswer, vision.FINISH_PROMPT, context, images)
+                choice = vision.complete(vision.FinishAnswer, vision.FINISH_PROMPT + (vision.GENERATED_DESIGN_PROMPT if generate_design else ""), context, images)
+                if generate_design:
+                    try:
+                        if choice.generated_design is None:
+                            raise ValueError("generated_design is required")
+                        generated = clean_design(choice.generated_design.model_dump(exclude_none=True))
+                    except ValueError:
+                        context["validation_feedback"] = "새 디자인을 생성해 주세요. finish_choices의 실제 재질 ID와 지원되는 도어·손잡이 조합만 사용하고 generated_design을 반환해 주세요."
+                        continue
                 break
             except vision.VisionUnavailable:
                 continue
         else:
-            return {"status": "retry", "message": "마감을 읽지 못했어요. 다시 요청하거나 추천 스타일에서 골라 주세요."}
+            return {"status": "retry", "message": "새 디자인 조합을 만들지 못했어요. 원하는 분위기를 다시 적어 주세요." if generate_design else "마감을 읽지 못했어요. 다시 요청하거나 추천 스타일에서 골라 주세요."}
         analysis = _observed_features(choice.model_dump())
         samples = vision.cabinet_samples(photos[0], choice.surface_points, choice.skip_photo_surfaces) if image else []
+        if generate_design:
+            if not image:
+                analysis = {key: value for key, value in analysis.items() if key in PHOTO_FINISH_FEATURES}
+            elif samples:
+                analysis["photo_finish_samples"] = samples
+            return {"status": "ready", "profile_id": None, "generated_design": generated,
+                    "label": generated["label"], "design_intent": intent,
+                    "words": [w.strip()[:40] for w in choice.words if w.strip()],
+                    "reference_analysis": {"summary": choice.summary, "design_intent": intent, **analysis}}
         profile_id = choice.profile_id
         if profile_id not in profiles and (samples or any(key in analysis for key in PHOTO_FINISH_FEATURES)):
             assembly = self._asm(project) or {}
@@ -191,8 +212,11 @@ class KitchenVisionMixin:
             result["ai_error"] = "현재 주방에서 선택한 가전의 설치 조건과 벽 구간을 먼저 확인해 주세요."
             return result
 
+        generated_style = clean_design(options["generated_design"]) if options.get("generated_design") else None
         profiles = _profiles()
         selected_profile = options.get("profile_id")
+        if generated_style and selected_profile:
+            raise self._invalid("생성 디자인과 수동 프로필 중 하나만 사용해 주세요")
         if selected_profile:
             self._design_profile(selected_profile)
         request_words = list(options.get("words") or ())
@@ -200,7 +224,7 @@ class KitchenVisionMixin:
         visible_profiles = ({selected_profile: profiles[selected_profile]} if selected_profile
                             else {row["profile_id"]: profiles[row["profile_id"]] for row in ranked} or profiles)
         photos = _photos(self, request_words, options.get("image"))
-        if not photos:
+        if not photos and not generated_style:
             result["ai_error"] = "비교할 주방 사진이 부족해요. 주방 레퍼런스를 등록한 뒤 다시 시도해 주세요."
             return result
 
@@ -228,7 +252,10 @@ class KitchenVisionMixin:
                    "request": options.get("prompt"), "words": request_words,
                    "photo_brief": analysis.get("summary"), "reference_target": reference,
                    "allowed_island_functions": sorted(allowed_islands), "allowed_island_shapes": sorted(allowed_shapes),
-                   "appliances": [self._vision_appliance(sku) for sku in skus]}
+                   "appliances": [self._vision_appliance(sku) for sku in skus],
+                   **({"generated_design": generated_style} if generated_style else {})}
+        if generated_style:
+            payload["profiles"] = []
         found, work, checked, failures = {}, {}, set(), []
         blocked = 0
         model_failed = False
@@ -247,11 +274,15 @@ class KitchenVisionMixin:
                                                       or proposal["island_shape"] not in allowed_shapes):
                     raise ValueError("고른 아일랜드 기능과 모양을 지켜 주세요")
                 profile_id = selected_profile or proposal.get("profile_id")
-                if profile_id not in visible_profiles:
+                if not generated_style and profile_id not in visible_profiles:
                     raise ValueError("적용 가능한 마감 ID를 선택해 주세요")
                 finishes = {key: reference[key] for key in PHOTO_FINISH_FEATURES if key in reference
                             and (proposal["layout"] == "island" or not key.startswith("island_"))}
-                finished_spec = {**base_spec, "design_profile_id": profile_id, **finishes}
+                finished_spec = {**base_spec, **finishes}
+                if generated_style:
+                    finished_spec.update(generated_design=generated_style, composition=generated_style["composition"])
+                else:
+                    finished_spec["design_profile_id"] = profile_id
                 if analysis.get("photo_finish_samples"):
                     finished_spec["photo_finish_samples"] = analysis["photo_finish_samples"]
                 spec = authored_spec(proposal, required_roles=required, wall_options=walls, base_spec=finished_spec)
@@ -358,7 +389,7 @@ class KitchenVisionMixin:
         max_storage = max((c["_m"]["storage_l"] for c in valid + work), default=0)
         for plan in valid + work:
             plan["score"] = {**score(plan["_m"], {"storage_l": max_storage}), "total": None,
-                             "ranking": "installation_photo_movement" if reference else "installation_movement_aesthetics"}
+                             "ranking": "installation_movement_photo" if reference else "installation_movement_aesthetics"}
         chosen, top_count = self._plan_top(valid, self._plan_pick(valid), priority, construction)
         result.update(candidates=[self._plan_out(c) for c in chosen], top_count=top_count, blocked_by_owned=blocked,
                       work_plans=[self._plan_out(c) for c in self._plan_pick(work)[:2]])

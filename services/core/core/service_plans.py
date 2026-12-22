@@ -1202,6 +1202,8 @@ class PlanMixin:
         if hidden := self._hidden_new_models(p0, skus, reuse_ids):
             raise Invalid(f"새로 고를 수 없는 모델이에요: {', '.join(hidden)}")
         apps, not_placed = self._plan_apps(skus)
+        if not skus and ai_kitchen and ai_kitchen.get("generated_design"):
+            apps = {"fridges": [], "dishwasher": None, "cooktop": None}
         if scope == "space":
             from .plan_eligibility import plan_eligible
             apps = {"extra": [{"sku": sku, "recommended": False} for sku in skus if self._cat(sku) and plan_eligible(sku)]}
@@ -1218,7 +1220,7 @@ class PlanMixin:
                         "depth_mm":round((max(x[1] for x in selected["polygon_m"])-min(x[1] for x in selected["polygon_m"]))*1000)} if selected else None),
                     "wall_options":self._planning_wall_options(room,p0,selected),"planning_context":planning,
                     **({"kitchen_check": check} if check is not None else {})}
-        if not skus and selected:
+        if not skus and selected and ai_kitchen is None:
             return {**context,"scope":scope,"wall_id":None,"walls_allowed":walls,"items":self._area_items(room,p0,walls,clear,{}),
                     "candidates":[],"top_count":0,"conflicts":None,"conditions":{"construction":construction,"priority":priority},"partial":[],"work_plans":[],"clear_plans":[],"excluded":[],"not_placed":[],"note":None,
                     **({"furniture_items": reviewed_furniture, "held_existing": held_existing} if furniture_review else {})}
@@ -1681,6 +1683,7 @@ class PlanMixin:
                                                         for m in sorted(pl["modules"], key=lambda m: m["s0"])]} for wid, pl in res["plans"]],
                 "assessment":res.get("assessment"),"furniture":furniture,
                 "reference_result":copy.deepcopy(res.get("reference_result") or {}),
+                "generated_design_report":copy.deepcopy(res.get("generated_design_report")),
                 "dining_reservation":copy.deepcopy((q["scene_state"].get("kitchen_assembly") or {}).get("dining_reservation")),
                 "composition":[pl["composition"] for _,pl in res["plans"] if pl.get("composition")]}
 
@@ -1862,6 +1865,7 @@ class PlanMixin:
                 **({"furniture_changes": c["furniture_changes"]} if c.get("furniture_changes") else {}),
                 **({"rearrangement": c["rearrangement"]} if c.get("rearrangement") else {}),
                 "reference":reference,"reference_result":copy.deepcopy(c.get("reference_result") or {}),
+                "generated_design_report":copy.deepcopy(c.get("generated_design_report")),
                 **({"layout_reference": c["layout_reference"]} if c.get("layout_reference") else {}),
                 **({"photo_match": c["_photo_match"]} if c.get("_photo_match") else {}),
                 "assessment":c.get("assessment"),"can_preview":True,"can_apply":not bool(c["unplaced"]),

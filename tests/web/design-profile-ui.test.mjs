@@ -81,7 +81,7 @@ test('마감 단계 채팅은 전용 경로를 쓰고, 사진으로 고르면 �
  const style=actual('requestKitchenStyle',e);
  const text=await style('모던한 베이지');
  assert.equal(text.status,'ready');
- assert.deepEqual(e.calls[0],{path:'/api/projects/p/assembly/ai-style',body:{zone_id:'k',prompt:'모던한 베이지'}});
+ assert.deepEqual(e.calls[0],{path:'/api/projects/p/assembly/ai-style',body:{zone_id:'k',prompt:'모던한 베이지',generate_design:true}});
  assert.equal(e.calls[1],'manual');
  await style('이런 느낌으로 해줘',image);
  assert.equal(e.calls[2].body.image,image);
