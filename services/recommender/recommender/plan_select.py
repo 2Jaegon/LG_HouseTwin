@@ -82,7 +82,8 @@ def order_key(c: dict, priority: str | None = None, settled: bool = False) -> tu
     status, unreachable, narrow = _passage(c)
     photo_match = c.get("_photo_match")
     if photo_match and photo_match.get("source") == "kitchen_vision":
-        return (status, 0, 0, _utility(c) if settled else 0, -photo_match["score"], unreachable + narrow,
+        photo_island = -1 if status < 2 and c.get("_photo_island_first") else status
+        return (photo_island, 0, 0, _utility(c) if settled else 0, -photo_match["score"], unreachable + narrow,
                 *groups, *moved, bool((c.get("spec") or {}).get("storage_split")),
                 round(_walk(c), 2), -(c.get("layout_reference") or {}).get("score", 0), -aesthetics, c["id"])
     return (status, unreachable, 0 if photo_match else narrow, _utility(c) if settled else 0,

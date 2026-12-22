@@ -555,6 +555,57 @@ def test_guided_review_does_not_hide_fixed_furniture(kitchen):
     assert attempt.status_code == 422
 
 
+def test_guided_review_only_removes_built_ins_on_explicit_selection(kitchen):
+    from core.models import RoomObject
+    from core.service_furniture_review import review_items
+
+    client, service, pid = kitchen
+    room = service.get_room(pid)
+    cupboard = RoomObject(object_id="wall-cupboard", category="cabinet", position=(3.0, 1.5, 3.0),
+                          bbox_m={"w": .8, "h": .6, "d": .4}, scan_depth_m=.4)
+    service._save_room(pid, room.model_copy(update={"objects": [cupboard]}))
+    service.place_at(pid, "decor:sink", [4.3, 3.2], yaw_rad=0, snap=False)
+    original = service.get_project(pid)
+    sink = next(p for p in original["scene_state"]["placements"] if p["sku"] == "decor:sink")
+    polygon = [[0, 0], [6, 0], [6, 4.5], [0, 4.5]]
+    zid = zone(client, pid, polygon)
+    options = {"scope": "kitchen", "zone_id": zid, "walls": ["w1"], "skus": [FRIDGE, DW, COOK],
+               "furniture_review": True}
+    clear = [cupboard.object_id, sink["placement_id"]]
+    assert not set(clear).intersection(review_items(service, service.get_room(pid), original, polygon))
+    result = request(client, pid, **options, clear=clear)
+    candidate = result["candidates"][0]
+    before = service.get_project(pid)
+    preview = client.post(f"/api/projects/{pid}/assembly/candidates/preview",
+                          json={"spec": candidate["spec"], "apps": candidate["apps"]}).json()
+    assert preview["ok"], preview
+    state = preview["scene_state"]
+    assert cupboard.object_id in state["hidden_objects"]
+    assert all(p["placement_id"] != sink["placement_id"] for p in state["placements"])
+    assert Counter(p["sku"] for p in state["placements"] if p["sku"] in {FRIDGE, DW, COOK}) == Counter([FRIDGE, DW, COOK])
+    assert service.get_project(pid) == before
+
+
+def test_guided_kitchen_construction_chat_uses_the_fixed_steps_even_with_design_text_enabled(kitchen, monkeypatch):
+    client, service, pid = kitchen
+    zid = zone(client, pid, [[0, 0], [6, 0], [6, 4.5], [0, 4.5]])
+    monkeypatch.setenv("HAUNI_LLM_DESIGN_DEV", "1")
+
+    def unexpected(*_args, **_kwargs):
+        pytest.fail("The guided kitchen steps must use the regular condition parser")
+
+    monkeypatch.setattr(service, "design_text_turn", unexpected)
+    monkeypatch.setattr(service, "_furniture_turn", unexpected)
+    response = client.post(f"/api/projects/{pid}/assist", json={
+        "prompt": "가구 변경만 해줘",
+        "design": {"area_first": True, "guided_kitchen": True, "scope": "kitchen", "zone_id": zid,
+                   "furniture_review_started": True, "asked": "construction", "skus": [FRIDGE, DW, COOK]},
+        "design_text": {},
+    })
+    assert response.status_code == 200, response.text
+    assert response.json()["patch"]["construction"] == "furniture"
+
+
 def test_guided_review_only_suggests_hiding_a_proven_placed_obstacle(kitchen):
     client, service, pid = kitchen
     # A 90-degree turn must not create a viable alternative in this fixture.

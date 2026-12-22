@@ -214,6 +214,63 @@ def test_valid_first_layout_is_kept_while_ai_improves_photo_match(kitchen, monke
         assert out["candidates"][0]["spec"]["walls"][0]["roles"] == original
 
 
+def test_photo_with_sink_and_cooktop_on_island_gets_mixed_island_before_straight(kitchen, monkeypatch):
+    from core import ai_kitchen_vision
+    from core.kitchen_area import foot
+    from recommender.appliance_motion import scene_walls
+    from recommender.pose import overlaps
+
+    client, service, pid = kitchen
+    zid = zone(client, pid, [[0, 0], [6, 0], [6, 4.5], [0, 4.5]])
+    prompt = "이 사진처럼 배치까지 바꿔줘"
+    image = "data:image/jpeg;base64," + base64.b64encode(photo("brown")).decode()
+
+    def model(schema, system, context, images):
+        if schema is ai_kitchen_vision.IntentAnswer:
+            return schema(design_intent="layout")
+        if schema is ai_kitchen_vision.FinishAnswer:
+            assert images and context["request"] == prompt
+            return schema(profile_id="dp_k05", words=["우드"], summary="싱크와 인덕션이 있는 아일랜드",
+                          shape="island", sink="island", cooktop="island", island_order="cooktop_then_sink",
+                          island_direction="parallel", island_front_id="steel_panel_brushed",
+                          island_top_id="steel_brushed")
+        return schema.model_validate({"proposals": [{
+            "layout": "straight", "profile_id": "dp_k05",
+            "walls": [{"wall_id": "w1", "roles": ["tall", "cooktop", "sink", "dishwasher"],
+                       "inset_start_mm": 250, "inset_end_mm": 250}],
+            **dict.fromkeys(("island_function", "island_shape", "island_size_mm", "island_center_m", "island_alignment")),
+        }]})
+
+    monkeypatch.setattr(ai_kitchen_vision, "complete", model)
+    original = service.get_project(pid)
+    style = client.post(f"/api/projects/{pid}/assembly/ai-style",
+                        json={"zone_id": zid, "prompt": prompt, "image": image}).json()
+    out = request(client, pid, scope="kitchen", zone_id=zid, skus=FIT_MAX_SELECTION,
+                  construction="utilities", furniture_review=True,
+                  ai_kitchen={"profile_id": style["profile_id"], "prompt": prompt, "image": image,
+                              "reference_analysis": style["reference_analysis"]})
+    candidate = out["candidates"][0]
+    spec = candidate["spec"]
+    assert spec["layout"] == "island" and spec["island_function"] == "mixed"
+    assert spec["island_order"] == "cooktop_then_sink"
+    assert spec["island_front_id"] == "steel_panel_brushed" and spec["island_top_id"] == "steel_brushed"
+    assert any(c["spec"]["layout"] == "straight" for c in out["candidates"])
+    preview = client.post(f"/api/projects/{pid}/assembly/candidates/preview",
+                          json={"spec": spec, "apps": candidate["apps"]}).json()
+    assert preview["ok"] and not preview.get("issues")
+    assert preview["installation"]["status"] != "blocked"
+    assert not any(check.get("exclude_from_candidate") or check["status"] == "blocked"
+                   for check in preview["installation"]["checks"])
+    scene = preview["scene_state"]
+    appliances = [p for p in scene["placements"] if p["sku"] in FIT_MAX_SELECTION]
+    assert Counter(p["sku"] for p in appliances) == Counter(FIT_MAX_SELECTION)
+    island_ids = set(candidate["island"]["placement_ids"])
+    assert all((p.get("in_cab") in island_ids) == (p["sku"] != FIT_MAX_SELECTION[0]) for p in appliances)
+    assert not any(overlaps(foot(p), wall["poly"]) for p in appliances
+                   for wall in scene_walls(service.get_room(pid), scene) if wall.get("poly"))
+    assert service.get_project(pid) == original
+
+
 def test_finish_only_description_stays_finish_only_even_with_island_photo(kitchen, monkeypatch):
     from core import ai_kitchen_vision
 

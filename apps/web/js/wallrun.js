@@ -640,7 +640,7 @@ export function openRunEditor(mount, ctx, start = {}) {
   const furnitureReviewActive = () => !!(furnitureReviewStage() && furnitureReviewStep(st.flow) === "furniture"
     && st.hdTab === "wish" && !closed && !selectionChange
     && !st.flow.pickingBaseWall && !st.flow.busy && !st.flow.areaBusy && !st.busy && !st.writing && !st.folded);
-  const canFinishFurnitureReview = () => furnitureReviewActive() && !!st.flow.clear?.length && planReady(st.flow);
+  const canFinishFurnitureReview = () => furnitureReviewActive() && planReady(st.flow);
   const updateFurnitureReviewScene = () => {
     const selecting = furnitureReviewActive();
     const reviewingConditions = furnitureReviewStage() && furnitureReviewStep(st.flow) !== "furniture" && st.hdTab === "wish";
@@ -989,16 +989,14 @@ export function openRunEditor(mount, ctx, start = {}) {
     flowOff();
     st.hdTab='wish';
     fs.asked = null;
-    const announce = !fs.furniture_review_started;
     fs.furniture_review_step = null;
-    if (announce) {
+    if (!fs.furniture_review_started) {
       fs.furniture_review_started = true;
       touch(fs,'furniture_review_started');
     }
     render();
     ctx.showDesignPanel?.();
     ctx.showDesign3D?.();
-    if (announce && ctx.reviewableFurniture?.(fs.zone)?.length) ctx.announceFurnitureReview?.('3D 화면에서 치울 가구를 선택해 주세요.');
   };
   const startFurniturePreview = () => {
     const fs = st.flow;
@@ -1427,7 +1425,6 @@ export function openRunEditor(mount, ctx, start = {}) {
     mount.querySelectorAll('[data-hd-zone]').forEach(b=>b.addEventListener('click',()=>chooseZone(b.dataset.hdZone)));
     mount.querySelectorAll('[data-hd-prepare]').forEach(b=>b.addEventListener('click',()=>prepareAppliances(b.dataset.hdPrepare)));
     mount.querySelector('[data-hd-complete]')?.addEventListener('click',completeAppliances);
-    mount.querySelector('[data-hd-furniture-complete]')?.addEventListener('click',finishFurnitureReview);
     mount.querySelector('[data-hd-start-preview]')?.addEventListener('click',startFurniturePreview);
     mount.querySelector('[data-hd-show-survey]')?.addEventListener('click',()=>ctx.showDesignChat?.());
     const peopleForm = mount.querySelector('[data-hd-people-form]');

@@ -1104,12 +1104,12 @@ class PlanMixin:
             from .service_furniture_review import review_items
             keep_objects = list(dict.fromkeys(keep_objects or []))
             clear = list(dict.fromkeys(clear or []))
-            eligible = review_items(self, room, p0, selected["polygon_m"], keep_objects)
+            eligible = review_items(self, room, p0, selected["polygon_m"], keep_objects, include_built_ins=True)
             reviewed_furniture = [{"id": ident, "label": item["label"], "keep": ident in keep_objects}
                                   for ident, item in review_items(self, room, p0, selected["polygon_m"]).items()
                                   if ident not in clear]
             if set(clear).difference(eligible):
-                raise Invalid("현재 영역에서 치울 수 있는 일반 가구를 다시 선택해 주세요")
+                raise Invalid("현재 주방에서 치울 가구를 다시 선택해 주세요")
             review = {"furniture_review": True, "keep_objects": keep_objects}
             dining_mode, dining_seats, dining_required, island_seating = "none", None, False, 0
             if island_shapes is not None:
