@@ -13,7 +13,7 @@ GUIDE = (WEB / "js" / "guide.js").read_text(encoding="utf-8")
 REMODEL = (WEB / "js" / "remodel.js").read_text(encoding="utf-8")
 CATALOG_SECTIONS = (WEB / "js" / "catalogsections.js").read_text(encoding="utf-8")
 # 탭 줄에 보이는 탭만 ('담은 것'은 탭 줄이 아니라 하우니 입구 옆 단추)
-LIBRARY_TABS = [t for t in re.findall(r"\['([^']+)','([^']+)'\]", CATALOG_SECTIONS.split("LIBRARY_TABS=", 1)[1].split(";", 1)[0]) if t[0] != "cart"]
+LIBRARY_TABS = [t for t in re.findall(r"\['([^']+)','([^']+)'\]", CATALOG_SECTIONS.split("LIBRARY_TABS=", 1)[1].split(";", 1)[0]) if t[0] not in ("cart", "mine")]  # 담은 것·내 짐은 탭 줄이 아니라 하우니 입구 옆 단추
 APPLIANCE_ENTRY = (WEB / "js" / "applianceentry.js").read_text(encoding="utf-8")
 
 
