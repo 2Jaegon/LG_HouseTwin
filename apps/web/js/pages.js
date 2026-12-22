@@ -14,6 +14,7 @@ import { openPlanFit, resultSentence } from "./planfit.js";
 import { openLogin } from "./account.js";
 import { makeHome } from "./makeflow.js";
 import { startPlan } from "./prefs.js";
+import { readUploadDraft, writeUploadDraft } from "./uploaddraft.js";
 
 // 도면 파일: 확장자만 적어 두면 폰(안드로이드 파일 앱·아이폰 사진)이나 확장자가 다른 사진(.jfif, 이름만 있는 사진)이
 // 골라지지 않거나 걸러진다. 그래서 그림 전체(image/*)를 받고, 올리기 전에 서버가 받는 확장자로 맞춘다.
@@ -70,6 +71,10 @@ export async function selfScan() {
               ${slotHtml("scan", ICON_SCAN, "스캔 파일", "", "RoomPlan USDZ나 전용 앱 스캔 묶음(zip). 룸스캔 정보 파일(json)도 같이 고를 수 있어요", ".usdz,.usd,.usda,.usdc,.zip,.json")}
             </div>
             <p class="slots-note" id="slotsNote">${SLOT_NOTE.none}</p>
+            <div class="slot-remember">
+              <label><input type="checkbox" id="rememberUpload" disabled> 이 브라우저에서 파일 기억하기</label>
+              <span id="rememberUploadStatus" role="status"></span>
+            </div>
             <div class="start-foot"><a class="quiet" href="#/r">스캔이 어렵다면 기사 방문 신청</a>
               <button class="primary" id="go" disabled>3D로 만들기</button></div>
           </section>
@@ -101,39 +106,74 @@ export async function selfScan() {
   // ---- 올리기: 스캔 파일(필수)과 도면(선택)을 칸을 나눠 받는다 ----
   const picked = { scan: null, plan: null, info: null }; // info: 룸스캔 정보 파일(RoomScan-housetwin.json), 스캔과 같이 고른 것만
   const go = document.getElementById("go");
+  const remember = document.getElementById("rememberUpload");
+  const rememberStatus = document.getElementById("rememberUploadStatus");
+  const noteEl = document.getElementById("slotsNote");
+  const slots = startEl.querySelectorAll("[data-slot]");
   const OK = { scan: /\.(usdz|usd|usda|usdc|zip)$/i, plan: /\.(png|jpe?g|webp|pdf)$/i };
-  const setSlot = async (kind, f) => {
-    if (f && kind === "plan") f = (await planFile(f)) || f;
-    if (f && !OK[kind].test(f.name)) { toast(kind === "scan" ? "USDZ 파일이나 스캔 묶음(zip)을 올려 주세요" : "도면은 이미지나 PDF로 올려 주세요", true); return; }
-    picked[kind] = f || null;
-    if (kind === "scan" && !f) picked.info = null;
-    const el = document.querySelector(`[data-slot="${kind}"]`);
-    el.classList.toggle("has", !!f);
-    el.querySelector(".slot-name").textContent = f ? (kind === "scan" && picked.info ? `${f.name} + ${picked.info.name}` : f.name) : "";
-    el.querySelector(".slot-file").hidden = !f;
-    if (!f) el.querySelector("input").value = "";
+  const renderPicked = () => {
+    for (const el of slots) {
+      const kind = el.dataset.slot, f = picked[kind];
+      el.classList.toggle("has", !!f);
+      el.querySelector(".slot-name").textContent = f ? (kind === "scan" && picked.info ? `${f.name} + ${picked.info.name}` : f.name) : "";
+      el.querySelector(".slot-file").hidden = !f;
+      if (!f) el.querySelector("input").value = "";
+    }
     go.disabled = !picked.scan && !picked.plan;
     const mode = picked.scan ? (picked.plan ? "both" : "scan") : picked.plan ? "plan" : "none";
-    const noteEl = document.getElementById("slotsNote");
     noteEl.dataset.mode = mode;
     noteEl.textContent = mode === "none" ? noteNone : (SLOT_NOTE[mode] || "");
   };
+  const restored = readUploadDraft().then((draft) => {
+    if (!draft || !go.isConnected) return;
+    Object.assign(picked, draft);
+    remember.checked = true;
+    rememberStatus.textContent = "저장됨";
+    renderPicked();
+  }).catch(() => {}).finally(() => { remember.disabled = false; });
+  let writeRevision = 0;
+  const saveDraft = async () => {
+    const revision = ++writeRevision, keep = remember.checked;
+    rememberStatus.textContent = keep ? "저장 중…" : "해제 중…";
+    try {
+      await writeUploadDraft(keep ? { ...picked } : null);
+      if (revision === writeRevision) rememberStatus.textContent = keep ? "저장됨" : "기억 해제됨";
+    } catch {
+      if (revision === writeRevision) rememberStatus.textContent = keep ? "저장 실패" : "해제 실패";
+    }
+  };
+  remember.onchange = saveDraft;
+
+  let planRevision = 0;
+  const setSlot = async (kind, f, info = null) => {
+    if (kind === "plan") {
+      const revision = ++planRevision;
+      if (f) f = (await planFile(f)) || f;
+      if (revision !== planRevision) return;
+    }
+    if (!go.isConnected) return;
+    if (f && !OK[kind].test(f.name)) { toast(kind === "scan" ? "USDZ 파일이나 스캔 묶음(zip)을 올려 주세요" : "도면은 이미지나 PDF로 올려 주세요", true); return; }
+    picked[kind] = f || null;
+    if (kind === "scan") picked.info = info;
+    renderPicked();
+    if (remember.checked) await saveDraft();
+  };
   // 스캔 칸은 USDZ와 룸스캔 정보 파일(json)을 같이 받는다. json만 고르면 이미 고른 스캔에 붙인다
-  const pickFiles = (kind, files) => {
+  const pickFiles = async (kind, files) => {
     const list = [...files];
+    await restored;
     if (kind !== "scan") return setSlot(kind, list[0]);
     const info = list.find((f) => /\.json$/i.test(f.name)), scan = list.find((f) => !/\.json$/i.test(f.name));
     if (!scan && !picked.scan) { toast("룸스캔 정보 파일은 USDZ와 같이 골라 주세요", true); return; }
-    if (info || scan) picked.info = info || null; // 새 스캔만 고르면 예전 정보 파일은 뺀다
-    return setSlot("scan", scan || picked.scan);
+    return setSlot("scan", scan || picked.scan, info || null);
   };
-  document.querySelectorAll("[data-slot]").forEach((el) => {
+  slots.forEach((el) => {
     const kind = el.dataset.slot, input = el.querySelector("input");
     el.onclick = (e) => { if (!e.target.closest(".slot-x")) input.click(); };
     el.onkeydown = (e) => { if ((e.key === "Enter" || e.key === " ") && e.target === el) { e.preventDefault(); input.click(); } };
     input.onclick = (e) => e.stopPropagation();
     input.onchange = () => input.files.length && pickFiles(kind, input.files);
-    el.querySelector(".slot-x").onclick = () => setSlot(kind, null);
+    el.querySelector(".slot-x").onclick = async () => { await restored; return setSlot(kind, null); };
     el.ondragover = (e) => { e.preventDefault(); el.classList.add("over"); };
     el.ondragleave = () => el.classList.remove("over");
     el.ondrop = (e) => { e.preventDefault(); el.classList.remove("over"); if (e.dataTransfer.files.length) pickFiles(kind, e.dataTransfer.files); };
