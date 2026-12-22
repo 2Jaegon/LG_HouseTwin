@@ -147,16 +147,16 @@ test('사용자 메시지와 답변은 현재 질문 바로 앞에 쌓인다', (
   assert.equal(botLog.scrollTop, 400);
 });
 
-test('3D에서 가구를 골랐을 때만 채팅에서 선택을 완료한다', () => {
+test('다시 열어도 채팅에서 안내와 완료 버튼을 제공하고 3D 가구 선택을 유지한다', () => {
   const summary = {zone_id:'k', zone_name:'주방', zone_purpose:'kitchen', area_first:true, guided_kitchen:true};
   const button = {}, messages = [], root = {scrollTop:0, scrollHeight:400, clientHeight:400};
   const panel = {innerHTML:'', replaceChildren(){this.innerHTML='';},
-    querySelector:selector=>selector==='[data-chat-furniture-done]' && panel.innerHTML.includes('data-chat-furniture-done') ? button : null};
-  let chosen = false, runs = 0;
-  const env = {runEd:{designSummary:()=>summary, furnitureReviewStage:()=>true,
-    canFinishFurnitureReview:()=>chosen, finishFurnitureReview:()=>{
-      if (!chosen) return false;
-      chosen = false;
+    querySelector:selector=>panel.innerHTML.includes(selector.slice(1,-1)) ? button : null};
+  let reviewing = true, runs = 0;
+  const env = {runEd:{designSummary:()=>reviewing ? summary : null, furnitureReviewStage:()=>reviewing,
+    canFinishFurnitureReview:()=>reviewing, finishFurnitureReview:()=>{
+      if (!reviewing) return false;
+      reviewing = false;
       runs++;
       render();
       return true;
@@ -167,16 +167,11 @@ test('3D에서 가구를 골랐을 때만 채팅에서 선택을 완료한다', 
   const render = vm.runInNewContext(sync+'\nsyncHauniPrompt',env);
 
   render();
-  assert.equal(panel.hidden,true);
-  chosen = true;
+  assert.equal(panel.hidden,false);
+  assert.match(panel.innerHTML,/3D 화면에서 치울 가구를 선택해 주세요/);
+  assert.match(panel.innerHTML,/data-chat-furniture-done>다 했어요\./);
   render();
   assert.equal(panel.hidden,false);
-  assert.match(panel.innerHTML,/data-chat-furniture-done>다 했어요\./);
-  chosen = false;
-  render();
-  assert.equal(panel.hidden,true);
-  chosen = true;
-  render();
   button.onclick();
   button.onclick();
   assert.equal(panel.hidden,true);

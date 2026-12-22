@@ -1856,9 +1856,20 @@ export async function customer(pid) {
   const furnitureReviewScene = scene => {
     if (!reviewFurnitureIds?.length) return scene;
     const cleared = new Set(reviewFurnitureIds);
+    const assembly = scene.kitchen_assembly;
+    const changedRuns = (assembly?.runs || []).filter(run =>
+      (run.cabinets || []).some(cabinet => cabinet.tier === "base" && cleared.has(cabinet.placement_id)));
+    const separateFinishes = new Set(changedRuns.flatMap(run =>
+      (run.cabinets || []).map(cabinet => cabinet.placement_id)));
     return {
       ...scene,
-      placements: scene.placements.filter(item => !cleared.has(item.placement_id)),
+      placements: scene.placements.filter(item => !cleared.has(item.placement_id)).map(item =>
+        separateFinishes.has(item.placement_id) && item.cab?.asm
+          ? { ...item, cab: { ...item.cab, asm: undefined } }
+          : item),
+      ...(changedRuns.length ? { kitchen_assembly: {
+        ...assembly, runs: assembly.runs.filter(run => !changedRuns.includes(run)),
+      } } : {}),
       hidden_objects: [...new Set([...(scene.hidden_objects || []), ...cleared])],
     };
   };
@@ -1866,21 +1877,29 @@ export async function customer(pid) {
     if (!zone) return [];
     const scene = realState || project.scene_state;
     const fixed = new Set([...(scene.hidden_objects || []), ...(scene.locked || []),
-      ...(room.joined_groups || []).flatMap(group => group.object_ids),
       ...scene.placements.flatMap(item => [item.on, item.in_cab, item.host_of, item.stack_on].filter(Boolean)),
       ...(scene.home?.owned || []).filter(item => item.keep || item.locked).flatMap(item => [item.object_id, item.placement_id].filter(Boolean))]);
+    const joined = new Set((room.joined_groups || []).flatMap(group => group.object_ids));
     const categories = new Set(["table","chair","sofa","bed","storage","shelf","desk","seat","bookcase","dresser","cabinet","tvstand"]);
-    const fixedDecor = new Set(["decor:sink","decor:basecab","decor:island","decor:hood","decor:islandhood"]);
+    const builtInDecor = new Set(["decor:sink","decor:basecab","decor:island"]);
+    const fixedDecor = new Set(["decor:hood","decor:islandhood"]);
     const inside = body => fitsFloor([body], [0,0], [zone.polygon_m]);
     return [
       ...room.objects.filter(object => {
-        return categories.has(object.category.toLowerCase()) && !fixed.has(object.object_id) && !object.plan_builtin
-          && !object.lidar?.slot && !object.lidar?.counter_height_m && object.scan_depth_m == null
-          && object.position[1] - object.bbox_m.h / 2 <= 0.12 && inside(bodyOf({ kind: "object", o: object }));
+        const builtIn = joined.has(object.object_id) || object.plan_builtin || object.scan_depth_m != null
+          || object.lidar?.slot || object.lidar?.counter_height_m;
+        return categories.has(object.category.toLowerCase()) && !fixed.has(object.object_id)
+          && (builtIn || object.position[1] - object.bbox_m.h / 2 <= 0.12)
+          && inside(bodyOf({ kind: "object", o: object }));
       }).map(object => ({ id: object.object_id, name: objName(object) || "가구" })),
-      ...scene.placements.filter(item => clearablePl(item) && !fixed.has(item.placement_id) && !fixedDecor.has(item.sku)
-        && ["furniture", "storage"].includes(decorOf(item.sku)?.group) && (item.base_m || 0) <= 0.08
-        && !item.locked && !item.on && !item.hung && !item.float && !item.stack_on && inside(colBody(item)))
+      ...scene.placements.filter(item => {
+        const builtIn = item.cab || builtInDecor.has(item.sku);
+        const movable = clearablePl(item) && ["furniture", "storage"].includes(decorOf(item.sku)?.group)
+          && !item.hung && (item.base_m || 0) <= 0.08;
+        return !!item.size_m && !fixed.has(item.placement_id) && !fixedDecor.has(item.sku)
+          && !item.locked && !item.on && !item.in_cab && !item.host_of && !item.float && !item.stack_on
+          && (builtIn || movable) && inside(colBody(item));
+      })
         .map(item => ({ id: item.placement_id, name: nameOf(item.sku) })),
     ];
   };
@@ -1940,7 +1959,6 @@ export async function customer(pid) {
       ]:[],
       reviewableFurniture,
       markReviewFurniture,
-      announceFurnitureReview: (message) => { say("hb", `<p>${esc(message)}</p>`); },
       markAreas:()=>{runEd?.cancel();document.getElementById('pinBtn')?.click();},
       editCeiling:()=>{runEd?.cancel();openCeilEdit();},
       browseArea:(tab,zone)=>{runEd?.cancel();manualDesignZone=zone;setLibTab(tab,{reveal:true});viewer.markKitchenArea(zone?.polygon_m||null);toast(`${zone?zoneName(zone):'선택 영역'} 안에서 직접 배치해 주세요`);},
@@ -6683,6 +6701,11 @@ export async function customer(pid) {
     const mainInput = !runEd?.hauni?.();
     botIn.value = "";
     if (!image || !runEd?.designSummary?.()?.area_first) setPhoto(null);
+    if (!image && /^(?:다\s*(?:했어요|골랐어요)|치울\s*가구\s*없어요)[.!]?$/.test(prompt)
+        && runEd?.finishFurnitureReview?.()) {
+      say("me", esc(prompt));
+      return;
+    }
     // "2번", "2번으로 해 줘": 방금 보여 준 조합 가운데 그 번호를 바로 놓는다
     const no = !mainInput && !image && prompt.match(/^([1-3])\s*번?(\s*(으로|로))?(\s*(해|꾸며|놓아|배치)\S*(\s*(줘|주세요))?)?$/);
     const pickBtn = no && lastCombos?.querySelector(`[data-no="${no[1]}"]`);
@@ -6789,11 +6812,12 @@ export async function customer(pid) {
     }
     const confirmFurniture = runEd?.canFinishFurnitureReview?.();
     if (confirmFurniture || (runEd?.furnitureReviewStage?.() && !summary.needs_wall && summary.asked !== 'finish_profiles' && !result)) {
-      panel.hidden = !confirmFurniture;
-      if (!confirmFurniture) panel.replaceChildren();
-      else if (!panel.querySelector('[data-chat-furniture-done]')) {
-        panel.innerHTML = '<div class="chips"><button type="button" class="chip" data-chat-furniture-done>다 했어요.</button></div>';
-        panel.querySelector('[data-chat-furniture-done]').onclick = () => {
+      const hasButton = !!panel.querySelector('[data-chat-furniture-done]');
+      if (!panel.querySelector('[data-chat-furniture-guide]') || hasButton !== !!confirmFurniture) {
+        panel.innerHTML = '<p data-chat-furniture-guide>3D 화면에서 치울 가구를 선택해 주세요. 빌트인 가구도 고를 수 있어요.</p>' +
+          (confirmFurniture ? '<div class="chips"><button type="button" class="chip" data-chat-furniture-done>다 했어요.</button></div>' : '');
+        const button = panel.querySelector('[data-chat-furniture-done]');
+        if (button) button.onclick = () => {
           if (runEd?.finishFurnitureReview?.()) say('me', '다 했어요.');
         };
         if (followLatest) root.scrollTop = root.scrollHeight;
@@ -7024,7 +7048,7 @@ export async function customer(pid) {
     // 하우니와 설계하기 중이면 지금 초안을 같이 보낸다. 답이 늦게 오면 그 사이 왼쪽에서 바꾼 것은 덮지 않는다 (sentRev)
     const ed = runEd?.hauni?.() ? runEd : null, sentRev = ed ? ed.draftRev() : 0,sentRegion=ed?.regionToken?.();
     const draft = ed?.designSummary?.(), areaPhoto = !!(image && draft?.area_first);
-    const designText = !!(ed && ed === textEditor && prompt && !image && draft?.area_first);
+    const designText = !!(ed && ed === textEditor && prompt && !image && draft?.area_first && !draft.guided_kitchen);
     const sentVersion = designText ? project?.version : null;
     const mainEditor = modelFirst ? runEd : null, mainVersion = modelFirst ? project.version : null;
     const mainCurrent = () => studio.isConnected && runEd === mainEditor && project.version === mainVersion && mainFocus === focus

@@ -488,10 +488,10 @@ function flowBody(fs, h) {
 
 function furnitureReviewHtml(fs) {
   const step = furnitureReviewStep(fs);
-  if (!step || step === "construction" || (step === "finish" && fs.kitchen_finish_only)) return "";
-  const selecting = step === "furniture";
+  if (step === "furniture") return '<div data-panel-section="furniture-review"></div>';
+  if (step !== "finish" || fs.kitchen_finish_only) return "";
   return `<section class="pfl-step" data-panel-section="furniture-review">
-    <button type="button" class="primary" ${selecting ? "data-hd-furniture-complete" : "data-hd-start-preview"}${!planReady(fs)||fs.busy ? " disabled" : ""}>${selecting ? "가구 선택 완료" : "미리보기"}</button>
+    <button type="button" class="primary" data-hd-start-preview${!planReady(fs)||fs.busy ? " disabled" : ""}>미리보기</button>
     </section>`;
 }
 
