@@ -1,7 +1,8 @@
 """기사 방문 스캔 신청: 상태·배정·고객 확인 (docs/superpowers/specs/2026-12-09-visit-booking-design.md).
 
 상태: requested(접수) → assigned(기사 배정) → scheduled(방문 예정) → scanned(완료). 끝나기 전엔 canceled(취소).
-예전 데이터의 designed(스캔 뒤 스타일까지 정함)도 끝난 것으로 본다. 설치 상담(kind=install)은 여기 규칙을 안 쓴다.
+예전 데이터의 designed(스캔 뒤 스타일까지 정함)도 끝난 것으로 본다.
+설치 상담(kind=install)도 기사가 맡고 시간을 잡는 건 같고, 끝은 installed(설치 완료, 기사 보고 글과 함께)다.
 """
 from __future__ import annotations
 
@@ -11,7 +12,8 @@ from datetime import date, datetime, timedelta
 
 from .accounts import Conflict, Forbidden, is_approved_tech
 
-DONE = ("scanned", "designed", "canceled")
+DONE = ("scanned", "designed", "canceled", "installed")
+MAX_REPORT = 1000
 SLOTS = ("am", "pm")
 DAYS_AHEAD = 14  # 희망 날짜는 오늘부터 2주 안
 _DT = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$")
@@ -106,19 +108,19 @@ class VisitMixin:
 
     # ---- 목록 ----
     def list_requests(self, user: dict | None = None) -> list[dict]:
-        """관리자는 전부, 기사는 설치 상담 + 내 배정 + 아직 아무도 안 맡은 방문 신청만."""
+        """관리자는 전부, 기사는 내 배정 + 아직 아무도 안 맡은 신청(방문·설치)만."""
         uid = user["user_id"] if user and user.get("role") != "admin" else None
-        rows = [r for r in self.db.list("request")
-                if uid is None or not _is_visit(r) or r.get("technician_id") in (None, uid)]
+        rows = [r for r in self.db.list("request") if uid is None or r.get("technician_id") in (None, uid)]
         return [self._visit_view(r) for r in rows]
 
     # ---- 배정·일정 (기사·관리자) ----
     def update_request(self, rid: str, user: dict, changes: dict) -> dict:
-        """changes: technician_id(None이면 배정 풀기)·visit_at("YYYY-MM-DDTHH:MM", 한국 시간)·status("canceled")."""
-        from .service import Invalid, NotFound
+        """changes: technician_id(None이면 배정 풀기)·visit_at("YYYY-MM-DDTHH:MM", 한국 시간)·status("canceled").
+        설치 상담은 status="installed"(맡은 기사·관리자)와 report(보고 글)로 끝낸다."""
+        from .service import Invalid, NotFound, now
 
         r = self.db.get("request", rid)
-        if not r or not _is_visit(r):
+        if not r:
             raise NotFound("신청을 찾을 수 없어요")
         is_admin, uid = user["role"] == "admin", user["user_id"]
         if not is_admin and r.get("technician_id") not in (None, uid):
@@ -126,6 +128,16 @@ class VisitMixin:
         if r["status"] in DONE:
             raise Conflict("이미 끝났거나 취소된 신청이에요")
 
+        if changes.get("status") == "installed":
+            if _is_visit(r):
+                raise Invalid("설치 완료는 설치 신청에만 있어요")
+            if not r.get("technician_id"):
+                raise Invalid("맡은 기사가 있어야 설치 완료로 바꿀 수 있어요")
+            text = (changes.get("report") or "").strip()
+            if len(text) > MAX_REPORT:
+                raise Invalid(f"보고는 {MAX_REPORT}자 안으로 써 주세요")
+            r["report"] = {"text": text or None, "by": user["name"], "at": now()}
+            return self._visit_view(self._move(r, "installed"))
         if changes.get("status") is not None:
             if changes["status"] != "canceled":
                 raise Invalid("바꿀 수 있는 상태는 취소뿐이에요")

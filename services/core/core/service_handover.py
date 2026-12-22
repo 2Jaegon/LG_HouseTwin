@@ -16,6 +16,7 @@ import secrets
 import threading
 from collections import defaultdict
 
+from .accounts import Conflict, is_approved_tech
 from .handover import JOURNEYS, ROLES, changes, item_state, items_for, snapshot
 
 log = logging.getLogger(__name__)
@@ -25,7 +26,9 @@ log = logging.getLogger(__name__)
 _LOCKS: dict[str, threading.RLock] = defaultdict(threading.RLock)
 
 CONTACT_DEFAULT = {"installer"}
-ACCOUNT = {"designer": "designer", "technician": "installer"}  # 계정 종류 → 받는 역할
+ACCOUNT = {"designer": "designer", "technician": "installer"}
+POOL = object()  # 받는 사람 자리: 기사 모두
+POOL_PARENT = "pool:installer"  # 계정 종류 → 받는 역할
 # 역할 화면에 보여 줄 집 정보 칸 (연락처는 링크마다 고객이 켠 때만 따로)
 PROFILE_SHARE = ("journey", "move_date", "work_from", "work_to", "access", "cabinet", "drain_h_mm")
 ELEVATORS = ("passenger", "freight", "ladder", "stairs")
@@ -209,18 +212,30 @@ class HandoverMixin:
             self._ho_save(pid, h)
             return {"n": n, "at": at}
 
-    def create_handover_link(self, pid: str, role: str, with_contact: bool | None = None, code: str | None = None) -> dict:
-        """역할 링크 만들기. code(받는 사람 코드)가 있으면 그 계정의 '받은 집'에도 넣는다. 이미 있는 링크면 그 링크를 쓴다."""
+    def create_handover_link(self, pid: str, role: str, with_contact: bool | None = None, code: str | None = None,
+                             direct: bool = False) -> dict:
+        """역할 링크 만들기. code(받는 사람 코드)가 있으면 그 계정의 '받은 집'에도 넣는다. 이미 있는 링크면 그 링크를 쓴다.
+        direct: 코드 없이 기사에게 바로. 이 집을 맡은 기사가 있으면 그 기사, 없으면 승인된 기사 모두가 보고 먼저 맡는 사람이 받는다."""
         from .service import now
 
         if role not in ROLES:
             raise _bad("모르는 역할이에요")
+        if direct and role != "installer":
+            raise _bad("코드 없이 바로 보내기는 기사(시공·설치)에게만 돼요")
         to = self._ho_receiver(role, code) if code is not None else None
         with self._ho_lock(pid):
-            self.get_project(pid)  # 잠근 뒤에 본다: 보내는 사이 지운 집에 링크가 남지 않게
+            p = self.get_project(pid)  # 잠근 뒤에 본다: 보내는 사이 지운 집에 링크가 남지 않게
+            if direct and to is None:
+                t = self.accounts.get(p["technician_id"]) if p.get("technician_id") else None
+                to = t if t and is_approved_tech(t) else POOL
             h = self._ho(pid)
             live = next((x for x in h["links"] if x["role"] == role and not x.get("revoked_at")), None)
             if live:
+                if to is POOL:
+                    if not live.get("to_uid") and not live.get("pool"):
+                        self._ho_send(pid, live, to)
+                        self._ho_save(pid, h)
+                    return self._link_out(live)
                 if to and live.get("to_uid") not in (None, to["user_id"]):
                     raise _bad(f"이미 {live['to_name']}님에게 보냈어요. 다른 사람에게 보내려면 먼저 끊어 주세요")
                 if to:
@@ -249,8 +264,27 @@ class HandoverMixin:
         return u
 
     def _ho_send(self, pid: str, lk: dict, to: dict) -> None:
-        lk.update(to_uid=to["user_id"], to_name=to["name"])
+        if to is POOL:  # 기사 모두가 보는 칸. 한 명이 맡으면(take_handover) 그 기사에게 옮긴다
+            lk.update(to_uid=None, to_name="기사", pool=True)
+            self.db.put("handover_inbox", lk["token"], {"pid": pid, "token": lk["token"]}, parent=POOL_PARENT)
+            return
+        lk.update(to_uid=to["user_id"], to_name=to["name"], pool=False)
         self.db.put("handover_inbox", lk["token"], {"pid": pid, "token": lk["token"]}, parent=to["user_id"])
+
+    def take_handover(self, token: str, user: dict) -> dict:
+        """기사 모두에게 온 집을 내가 맡는다. 먼저 맡은 기사가 있으면 받지 않는다."""
+        from .accounts import Forbidden
+
+        if not is_approved_tech(user):
+            raise Forbidden("승인된 기사만 맡을 수 있어요")
+        pid = self._ho_link(token)[0]
+        with self._ho_lock(pid):
+            _, h, lk = self._ho_link(token)
+            if not lk.get("pool") or lk.get("to_uid"):
+                raise Conflict("이미 다른 기사가 맡았어요")
+            self._ho_send(pid, lk, user)
+            self._ho_save(pid, h)
+        return self._inbox_row(token)
 
     @staticmethod
     def _link_out(lk: dict) -> dict:
@@ -364,7 +398,10 @@ class HandoverMixin:
         if user["role"] not in ACCOUNT:
             raise Forbidden("설계·기사 계정에서만 볼 수 있어요")
         items = []
-        for x in self.db.list("handover_inbox", parent=user["user_id"]):
+        rows = self.db.list("handover_inbox", parent=user["user_id"])
+        if ACCOUNT[user["role"]] == "installer" and is_approved_tech(user):
+            rows += self.db.list("handover_inbox", parent=POOL_PARENT)
+        for x in rows:
             try:
                 items.append(self._inbox_row(x["token"]))
             except (Gone, NotFound):  # 끊거나 지운 집
@@ -381,7 +418,8 @@ class HandoverMixin:
         for it in last["items"]:
             if it["role"] == lk["role"]:
                 counts[item_state(latest.get(it["id"]), it)] += 1
-        return {"url_hash": f"#/s/{lk['token']}", "project_name": self.get_project(pid).get("name") or "우리 집",
+        return {"url_hash": f"#/s/{lk['token']}", "token": lk["token"], "project_id": pid,
+                "project_name": self.get_project(pid).get("name") or "우리 집", "open": bool(lk.get("pool")) and not lk.get("to_uid"),
                 "role_name": ROLES[lk["role"]], "n": last["n"], "at": last["at"], "counts": counts}
 
     # ---- 역할 링크 ----

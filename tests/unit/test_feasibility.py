@@ -65,3 +65,12 @@ def test_every_catalog_product_reaches_a_traceable_assessment():
         result = assess({"verdict": "fit", "reasons": []}, p, CHECKLIST)
         assert result["verdict"] == "확인 필요", product["sku"]
         assert result["open"] and result["final_approval"] is False
+
+
+def test_rules_without_a_label_still_read_in_korean():
+    """기사 확인 화면에 top_clearance·power 같은 영어 키가 그대로 뜨지 않게"""
+    rules = [RULE, {**RULE, "type": "power", "value": None, "method": "technician", "source_url": None},
+             {**RULE, "type": "water", "value": None, "method": "technician", "source_url": None}]
+    result = assess({"verdict": "fit", "reasons": []}, PRODUCT, CHECKLIST, {}, rules)
+    notes = {c["type"]: c["note"].split(" · ")[0] for c in result["checks"] if c["type"] in ("top_clearance", "power", "water")}
+    assert all(n and n.isascii() is False for n in notes.values()), notes
