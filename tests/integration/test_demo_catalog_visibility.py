@@ -18,7 +18,11 @@ def test_demo_publication_filters_all_new_choices_and_keeps_existing_media(tmp_p
     approved = config.catalog_public_skus()
     showcase = "DEMO-WM-01"
     island_appliances = {"S836MDS002", "ML39BW", "BEI3HRBLE", "DUB61TBE"}
-    assert len(approved) == 55 and hidden.isdisjoint(approved)
+    living = {"OLED77C6QW", "65QNED65BBA", "55NU850BENA", "86MRGB83BEA", "32LX6BPGA"}
+    air_clean = {"AS305DWWL", "AS356NSMA", "AS186HWWL", "DQ235MWGA", "AS720WA"}
+    assert len(approved) == 65 and hidden.isdisjoint(approved)
+    assert living | air_clean <= approved
+    assert {"OLED55B6ENA", "AS186HWWA", "AS520WA"}.isdisjoint(approved)
     assert island_appliances <= approved
     assert showcase not in approved
     assert {p.sku for p in service.catalog.search()} == approved | {showcase}
