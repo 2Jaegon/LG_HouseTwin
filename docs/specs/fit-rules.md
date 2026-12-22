@@ -395,7 +395,7 @@ LG 제품의 설치 허용 오차가 아니다.
 
 ## 전원·급배수 연결 조건은 따로 (2026-12-03)
 
-공간 판정(fit/conditional/no_fit)과 설비 판정은 섞지 않는다. 설비 판정 규칙은 `docs/specs/utility-pins.md`.
+공간 판정(fit/conditional/no_fit)과 설비 판정은 섞지 않는다. 설비 판정 규칙은 `docs/specs/utility-pins.md`. 단, 필요한 설비 핀이 근처에 하나도 없는 가전은 배치 판정을 설치 불가로 바꾼다(공간 판정은 `space_verdict`에, 2026-12-22).
 '현재 위치 유지'로 위치를 찍은 보유 가전은 다른 배치와 겹침(`overlaps_placement`, ref = 보유 가전 id)으로 본다.
 
 ## 대안 추천 (2026-12-07)

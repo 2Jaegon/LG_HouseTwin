@@ -9,6 +9,7 @@ os.environ["CATALOG_LINEUP"] = "all"
 os.environ["CATALOG_VISIBILITY"] = "all"
 # 집을 바꾸는 API의 링크 확인(api/gate.py)은 test_share_gate.py에서 켜고 본다. 다른 테스트는 예전처럼 끈다
 os.environ.setdefault("SHARE_GATE", "0")
+os.environ.setdefault("UTILITY_PIN_BLOCK", "0")  # 핀 없는 시험 집에서 공간 판정을 보려고 끈다. 켜고 보는 건 test_home_utility.py (pin_block)
 # 테스트는 운영 DB(Supabase)를 절대 쓰지 않는다. .env보다 먼저 비워 둔다 (config는 setdefault로 읽음)
 os.environ["DATABASE_URL"] = ""
 os.environ["DATABASE_PASSWORD"] = ""

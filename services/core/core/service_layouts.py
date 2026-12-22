@@ -824,7 +824,7 @@ class LayoutMixin:
             issues.extend(self._planned_appliance_clearance(room, q, owned))
             issues.extend({"code": "installation_blocked", "level": "no", "ref": x["placement_id"],
                            "label": f"{self._label(x)} · 최종 자리에서 가구 본체·문 열림·설치 공간이 겹쳐요"}
-                          for x in owned if x.get("verdict") == "no_fit")
+                          for x in owned if self.space_verdict(x) == "no_fit")
         if issues:
             return {"ok": False, "issues": issues}
         self._asm_remember(p0, q, finishes=bool(spec.get("area_finishes")), replace_lights=bool(spec.get("generated_design")))  # 선택 영역 마감도 같은 되돌리기에 포함
