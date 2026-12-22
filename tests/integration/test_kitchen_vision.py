@@ -207,14 +207,18 @@ def test_valid_first_layout_is_kept_while_ai_improves_photo_match(kitchen, monke
     assert seen[1][0]["match"]["matched"] == 1
     if second_layout_available:
         assert len(seen) == 2
-        assert [c["spec"]["walls"][0]["roles"] for c in out["candidates"]][:2] == [closer, original]
-        assert out["candidates"][0]["photo_match"]["matched"] == 2
+        candidates = out["candidates"]
+        assert {tuple(c["spec"]["walls"][0]["roles"]) for c in candidates} == {tuple(closer), tuple(original)}
+        matched = next(c for c in candidates if c["spec"]["walls"][0]["roles"] == closer)
+        assert matched["photo_match"]["matched"] == 2
+        assert candidates[0]["spec"]["walls"][0]["roles"] == original
+        assert candidates[0]["assessment"]["rank_key"][:5] < matched["assessment"]["rank_key"][:5]
     else:
         assert len(seen) == 3 and not out.get("ai_error")
         assert out["candidates"][0]["spec"]["walls"][0]["roles"] == original
 
 
-def test_photo_with_sink_and_cooktop_on_island_gets_mixed_island_before_straight(kitchen, monkeypatch):
+def test_photo_with_sink_and_cooktop_retains_mixed_island_after_better_movement(kitchen, monkeypatch):
     from core import ai_kitchen_vision
     from core.kitchen_area import foot
     from recommender.appliance_motion import scene_walls
@@ -249,8 +253,10 @@ def test_photo_with_sink_and_cooktop_on_island_gets_mixed_island_before_straight
                   construction="utilities", furniture_review=True,
                   ai_kitchen={"profile_id": style["profile_id"], "prompt": prompt, "image": image,
                               "reference_analysis": style["reference_analysis"]})
-    candidate = out["candidates"][0]
+    candidate = next(c for c in out["candidates"] if c["spec"].get("island_function") == "mixed")
     spec = candidate["spec"]
+    assert out["candidates"][0]["spec"]["layout"] == "straight"
+    assert out["candidates"][0]["assessment"]["rank_key"][:5] < candidate["assessment"]["rank_key"][:5]
     assert spec["layout"] == "island" and spec["island_function"] == "mixed"
     assert spec["island_order"] == "cooktop_then_sink"
     assert spec["island_front_id"] == "steel_panel_brushed" and spec["island_top_id"] == "steel_brushed"

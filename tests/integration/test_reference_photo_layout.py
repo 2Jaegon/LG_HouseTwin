@@ -152,7 +152,7 @@ def test_photo_shrinks_overlong_island_and_keeps_all_selected_appliances(kitchen
     result = request(client, pid, scope="kitchen", zone_id=zid, skus=SKUS, reuse_ids=[], walls=["w1"],
                      construction="keep", dining_mode="none", photo_mode="layout",
                      island_functions=["storage"], reference_analysis=ref.model_dump(mode="json"))
-    card = result["candidates"][0]
+    card = next(c for c in result["candidates"] if c["layout"] in ("island", "peninsula"))
     assert card["layout"] in ("island", "peninsula")
     assert card["island"]["w"] < 4000  # a 4.2 m body + two 1 m paths cannot fit in 6 m
     assert Counter(sku for _, sku in service._app_skus(card["apps"])) == Counter(SKUS)
@@ -188,6 +188,8 @@ def test_photo_prefers_dark_stone_and_the_actual_material_match():
 
     first = {"id": "first", "_photo_match": {"score": 0.9}, "assessment": {"movement": {"narrow_count": 1}}}
     second = {"id": "second", "_photo_match": {"score": 0.55}, "assessment": {"movement": {}}}
+    assert plan_select.order_key(second) < plan_select.order_key(first)
+    first["assessment"]["movement"]["narrow_count"] = 0
     assert plan_select.order_key(first) < plan_select.order_key(second)
     first["assessment"]["movement"]["unreachable"] = 1
     assert plan_select.order_key(second) < plan_select.order_key(first)
@@ -204,7 +206,7 @@ def test_photo_plan_scores_surfaces_that_really_exist(kitchen):
     result = request(client, pid, scope="kitchen", zone_id=zid, skus=SKUS, reuse_ids=[], walls=["w1"],
                      dining_mode="none", photo_mode="layout", island_functions=["storage"],
                      reference_analysis=ref.model_dump(mode="json"))
-    card = result["candidates"][0]
+    card = next(c for c in result["candidates"] if c["island"])
     scores = {row["surface"]: row for row in card["photo_match"]["materials"]}
     assert scores["island_counter"]["finishes"] == ["블랙 결 석재"]
     rows = [row for row in result["candidates"] if not row["island"]]

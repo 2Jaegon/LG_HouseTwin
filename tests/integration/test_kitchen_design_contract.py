@@ -724,7 +724,7 @@ def test_apartment_photo_reference_uses_layout_and_cabinet_finish(kitchen):
     chosen = [FRIDGE, DW, COOK]
     result = request(client, pid, scope="kitchen", zone_id=zid, skus=chosen,
                      reference_id=reference_id, island_functions=[], island_shapes=[])
-    candidate = result["candidates"][0]
+    candidate = next(c for c in result["candidates"] if c["layout"] == "galley")
     assert candidate["layout"] == "galley"
     assert {frozenset(w["roles"]) for w in candidate["spec"]["walls"]} == {
         frozenset(("sink", "dishwasher", "cooktop")), frozenset(("tall",)),

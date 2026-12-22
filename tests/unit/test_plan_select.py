@@ -130,3 +130,47 @@ def test_conflicts_mention_construction_when_work_plans_exist():
     labels = [r["label"] for r in k["relax"]]
     assert any("공사 범위" in c for c in k["conditions"])
     assert any("변경 검토" in x and "2개" in x for x in labels) and any("치우면" in x for x in labels)
+
+
+def test_photo_mixed_island_does_not_outrank_installation_pass():
+    passed = cand("passed", status="pass", walk=30)
+    island = cand("island", layout="island", status="check", walk=5, island={"w": 3000})
+    for c, match in ((passed, .2), (island, 1.0)):
+        c["_photo_match"] = {"source": "kitchen_vision", "score": match}
+    island["_photo_island_first"] = True
+    ordered, _ = ps.choose([island, passed])
+    assert ids(ordered)[0] == "passed"
+
+
+def test_photo_mixed_island_does_not_outrank_better_movement():
+    for movement in ({"unreachable": 1}, {"narrow_count": 1}, {"sequence_penalty": 1},
+                     {"length_m": 20}, {"operation_unreachable": 1},
+                     {"operation_narrow_count": 1}, {"operation_length_m": 20}):
+        clear = cand("clear", status="pass", walk=10)
+        island = cand("island", layout="island", status="pass", walk=10, island={"w": 3000})
+        for c, match in ((clear, .2), (island, 1.0)):
+            c["_photo_match"] = {"source": "kitchen_vision", "score": match}
+        island["_photo_island_first"] = True
+        island["assessment"]["movement"].update(movement)
+        ordered, _ = ps.choose([island, clear])
+        assert ids(ordered)[0] == "clear", movement
+
+
+def test_photo_similarity_only_breaks_equal_installation_and_movement():
+    for movement in ({"unreachable": 1}, {"narrow_count": 1}, {"sequence_penalty": 1}, {"length_m": 20}):
+        clear = cand("clear", status="pass", walk=10)
+        closer = cand("closer", status="pass", walk=10)
+        clear["_photo_match"] = {"source": "kitchen_vision", "score": .2}
+        closer["_photo_match"] = {"source": "kitchen_vision", "score": 1.0}
+        closer["assessment"]["movement"].update(movement)
+        assert ps.order_key(clear) < ps.order_key(closer), movement
+
+
+def test_photo_mixed_island_remains_preferred_when_installation_and_movement_tie():
+    straight = cand("straight", status="pass", walk=10)
+    island = cand("island", layout="island", status="pass", walk=10, island={"w": 3000})
+    for c in (straight, island):
+        c["_photo_match"] = {"source": "kitchen_vision", "score": 1.0}
+    island["_photo_island_first"] = True
+    ordered, _ = ps.choose([straight, island])
+    assert ids(ordered)[0] == "island"

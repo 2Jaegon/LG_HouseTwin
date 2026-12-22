@@ -545,6 +545,7 @@ class AsmEditMixin:
         asm["design_profile_id"] = profile_id
         asm["design_profile_zone_id"] = zone["zone_id"]
         asm.setdefault("design_profiles_by_zone", {})[zone["zone_id"]] = profile_id
+        asm.get("generated_designs_by_zone", {}).pop(zone["zone_id"], None)
         return counts, ids
 
     def _apply_profile_photo_samples(self, project, members, samples, preserve):
@@ -633,7 +634,7 @@ class AsmEditMixin:
         owned = [x for x in p["scene_state"]["placements"] if x["placement_id"] in ids or x.get("in_cab") in ids]
         return self._candidate_assessment(room, p, spec, {"reports": reports, "blocking": []}, placements=owned)
 
-    def _profile_rejudge(self, room, before, p, zone, ids, *, movement_advisory=False):
+    def _profile_rejudge(self, room, before, p, zone, ids, *, movement_advisory=False, generated_visuals=False):
         """Recompute handle envelopes before the existing collision, door and walking-path checks."""
         baseline = copy.deepcopy(before)
         # _rejudge_all judges in placement order: every other object's envelope must already
@@ -648,7 +649,16 @@ class AsmEditMixin:
         self._rejudge_all(room, baseline)
         was = self._profile_assessment(room, baseline, zone)
         self._rejudge_all(room, p)
-        if self._profile_geometry(p) != self._profile_geometry(before):
+        current_geometry, old_geometry = self._profile_geometry(p), self._profile_geometry(before)
+        if generated_visuals:
+            # Only validated appearance switches may differ; structural parts, poses and SKUs remain immutable.
+            for geometry in (current_geometry, old_geometry):
+                for ident in ids:
+                    parts = (geometry.get(ident) or {}).get("parts")
+                    if parts is not None:
+                        for key in ("door_profile", "internal_light", "display"):
+                            parts.pop(key, None)
+        if current_geometry != old_geometry:
             raise self._invalid("장 위치·치수가 바뀌어 마감 적용을 보류했어요. 배치안을 다시 확인해 주세요")
         from .kitchen_area import foot_inside
         if any(not foot_inside(x, [zone["polygon_m"]]) for x in p["scene_state"]["placements"]

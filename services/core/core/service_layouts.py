@@ -223,6 +223,18 @@ class LayoutMixin:
         spec.scope(범위 → 벽 → 가전 흐름)가 있으면 이전 설계안을 통째로 빼지 않는다: 쓰는 벽의 세트만 새로 채우고 나머지 벽은 그대로."""
         from .kitchen_vision_geometry import authored_problem
 
+        if spec.get("generated_design"):
+            from .generated_kitchen_design import clean_design
+            try:
+                if (spec.get("scope") != "kitchen" or not spec.get("zone_id") or not spec.get("furniture_review")
+                        or not spec.get("conditions_revision") or not self._selected_kitchen_zone(p0, spec["zone_id"])):
+                    raise ValueError("생성 디자인은 선택한 주방의 검증된 배치안에만 적용할 수 있어요")
+                if spec.get("design_profile_id"):
+                    raise ValueError("생성 디자인과 수동 프로필은 함께 적용할 수 없어요")
+                spec["generated_design"] = clean_design(spec["generated_design"])
+                spec["composition"] = spec["generated_design"]["composition"]
+            except ValueError as error:
+                return {"ok": False, "issues": [{"code": "generated_design", "level": "no", "label": str(error)}]}, None
         problem = authored_problem(self, room, p0, spec, apps)
         if problem:
             return {"ok": False, "issues": [problem]}, None
@@ -550,8 +562,19 @@ class LayoutMixin:
         bad = [i for i in extra_issues if i["level"] == "no"]
         if bad:
             return {"ok": False, "issues": bad}, None
+        generated_report = None
+        if spec.get("generated_design"):
+            from .generated_kitchen_design import apply_design
+            try:
+                generated_report = apply_design(self, room, q, spec, source_project=p0)
+                self._rejudge_all(room, q)
+            except ValueError as error:
+                return {"ok": False, "issues": [{"code": "generated_design", "level": "no", "label": str(error)}]}, None
         reps = [self._run_report(room, q, next(r for r in self._runs(q) if r["run_id"] == rep["run"]["run_id"]),
                                  self._wall_info(room, wid, q), []) for (wid, _), rep in zip(plans, reps)]  # 다른 벽까지 다 놓은 뒤 다시 판정
+        if generated_report and reps:
+            reps[0]["issues"].extend({"code": "generated_design_detail", "level": "check", "label": text} for text in generated_report["unavailable"])
+            reps[0]["issues"].extend(generated_report["checks"])
         for (_,plan),rep in zip(plans,reps):
             known={(i["code"],i["label"]) for i in rep["issues"]}
             rep["issues"].extend(copy.deepcopy(i) for i in plan.get("issues") or [] if i.get("level")=="check" and (i["code"],i["label"]) not in known)
@@ -568,6 +591,8 @@ class LayoutMixin:
         bad = [i["label"] for r in reps for i in r["issues"] if i["level"] == "no"]
         bad += [f"{f['label']}: {f['summary']}" for r in reps for f in r["fit"] if f["verdict"] == "no_fit"]
         res={"ok": True, "plans": plans, "reports": reps, "blocking": sorted(set(bad)), "island": island}
+        if generated_report:
+            res["generated_design_report"] = generated_report
         if reference_design:res["reference_result"]=reference_design["report"]
         if photo:
             report = res.setdefault("reference_result", {"applied": [], "changed": [], "excluded": [], "unknown": []})
@@ -802,7 +827,7 @@ class LayoutMixin:
                           for x in owned if x.get("verdict") == "no_fit")
         if issues:
             return {"ok": False, "issues": issues}
-        self._asm_remember(p0, q, finishes=bool(spec.get("area_finishes")))  # 선택 영역 마감도 같은 되돌리기에 포함
+        self._asm_remember(p0, q, finishes=bool(spec.get("area_finishes")), replace_lights=bool(spec.get("generated_design")))  # 선택 영역 마감도 같은 되돌리기에 포함
         p0["scene_state"] = q["scene_state"]
         self._save_project(p0)
         out = self._rebuild(pid)
@@ -928,6 +953,16 @@ class LayoutMixin:
         latest_install=self._kitchen_install_review(effective_room,q,spec,placements=self._candidate_placements(q,spec))
         if apps.get("extra") and not spec.get("design_profile_id"):
             latest_install = res["assessment"]["installation"]
+        if generated_report := res.get("generated_design_report"):
+            details = [{"code": issue["code"], "label": issue["label"], "status": "check"}
+                       for issue in generated_report["checks"]]
+            details.extend({"code": "generated_design_detail", "label": text, "status": "check"}
+                           for text in generated_report["unavailable"])
+            for check in details:
+                if check not in latest_install["checks"]:
+                    latest_install["checks"].append(check)
+            if details and latest_install["status"] == "pass":
+                latest_install["status"] = "check"
         if latest_install["status"]=="blocked":
             return [{"code":"installation_blocked","level":"no","label":x} for x in latest_install["blocked_reasons"]], res, None, latest_install, spec
         return None, res, q, latest_install, spec
@@ -950,6 +985,10 @@ class LayoutMixin:
             run = (x.get("cab") or {}).get("run")
             if run:
                 run["id"] = rruns.get(run["id"], run["id"])
+        for light in ss.get("ceiling_lights") or []:
+            for key in ("support_id", "table_id"):
+                if light.get(key) in ren:
+                    light[key] = ren[light[key]]
         for r in ss.get("cab_runs") or []:
             r["run_id"] = rruns.get(r["run_id"], r["run_id"])
             for t in TIERS:

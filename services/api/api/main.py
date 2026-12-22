@@ -21,6 +21,7 @@ from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, FiniteFloat, model_validator
 
+from core.generated_kitchen_design import GeneratedDesign
 from core import config
 from core.decor import decor_items
 from core import google_auth
@@ -1208,6 +1209,7 @@ class ProfileFinishIdsIn(BaseModel):
 
 class AreaDesignIn(ProfileFinishIdsIn):
     model_config = {"extra": "forbid"}
+    generated_design: Optional[GeneratedDesign] = None
     zone_id: str = Field(min_length=1, max_length=40)
     action: Literal["tv_storage", "finishes", "cabinet_finishes"]
     reference_id: Optional[str] = Field(None, max_length=64)
@@ -1892,6 +1894,7 @@ class ReplacementApplianceIn(BaseModel):
 
 class CandSpecIn(ProfileFinishIdsIn):
     model_config = {"extra": "forbid"}
+    generated_design: Optional[GeneratedDesign] = None
     layout: Literal["straight", "l", "u", "galley", "island", "peninsula", "distributed"]
     walls: list[CandWallIn] = Field(max_length=3)
     appliance_only: bool = False
@@ -2017,6 +2020,7 @@ class KitchenVisionBriefIn(ProfileFinishIdsIn):
 
 class KitchenVisionIn(BaseModel):
     model_config = {"extra": "forbid"}
+    generated_design: Optional[GeneratedDesign] = None
     profile_id: Optional[str] = Field(None, max_length=60)
     words: list[Annotated[str, Field(max_length=40)]] = Field(default_factory=list, max_length=12)
     prompt: Optional[str] = Field(None, max_length=1000)
@@ -2026,6 +2030,7 @@ class KitchenVisionIn(BaseModel):
 
 class KitchenVisionStyleIn(BaseModel):
     model_config = {"extra": "forbid"}
+    generate_design: bool = Field(False, strict=True)
     zone_id: str = Field(min_length=1, max_length=40)
     prompt: str = Field(default="", max_length=1000)
     image: Optional[KitchenVisionImage] = None
@@ -2112,7 +2117,7 @@ def assembly_plans(pid: str, body: PlansIn, s: Service = S):
 
 @app.post("/api/projects/{pid}/assembly/ai-style")
 def assembly_ai_style(pid: str, body: KitchenVisionStyleIn, s: Service = S):
-    return s.kitchen_vision_style(pid, body.zone_id, body.prompt, body.image)
+    return s.kitchen_vision_style(pid, body.zone_id, body.prompt, body.image, generate_design=body.generate_design)
 
 
 class SiteCheckIn(BaseModel):

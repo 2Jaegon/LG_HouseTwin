@@ -1,7 +1,7 @@
 """배치안 고르기·설명 (docs/hauni-flow/LAYOUT_PLAN.md 5-2, 5-5, 5-6). 순수 계산이고 모델 판단을 부르지 않는다.
 
 - 순서: 설치 → 못 가는 곳 → 좁은 곳은 늘 앞. 그 뒤 동선 묶음(작업 순서·걷는 거리)과 수납·작업대 묶음의 순서만
-  고객이 고른 우선에 따라 바뀐다. 사진 요청은 설치와 접근 가능성을 확인한 뒤 구도·마감으로 순위를 정한다.
+  고객이 고른 우선에 따라 바뀐다. 사진 요청도 설치·통행·동선을 먼저 비교하고 구도·마감은 뒤에서 비교한다.
 - 걷는 거리 1 m, 수납 50 L, 작업대 300 mm보다 작은 차이는 같은 칸으로 본다. 그래야 뒤 묶음이 순서에 쓰인다 (프로젝트 계획값).
 - 처음에 보이는 것은 최대 3개: 주 추천, 설비 유지안, 편의 개선안(주 추천이 덜 본 쪽이 더 나은 안: 수납 우선안 또는 동선 우선안).
   서로 다른 배치(벽 역할·가전 순서·아일랜드 유무)여야 하고,
@@ -81,13 +81,11 @@ def order_key(c: dict, priority: str | None = None, settled: bool = False) -> tu
     moved = (c.get("_moved", 0),) if c.get("_rearrange") else ()
     status, unreachable, narrow = _passage(c)
     photo_match = c.get("_photo_match")
-    if photo_match and photo_match.get("source") == "kitchen_vision":
-        photo_island = -1 if status < 2 and c.get("_photo_island_first") else status
-        return (photo_island, 0, 0, _utility(c) if settled else 0, -photo_match["score"], unreachable + narrow,
-                *groups, *moved, bool((c.get("spec") or {}).get("storage_split")),
-                round(_walk(c), 2), -(c.get("layout_reference") or {}).get("score", 0), -aesthetics, c["id"])
-    return (status, unreachable, 0 if photo_match else narrow, _utility(c) if settled else 0,
-            -photo_match["score"] if photo_match else -c.get("_photo_similarity", 0), narrow, *groups, *moved,
+    # 사진의 복합형 아일랜드도 설치·통행·동선이 같은 안 사이에서만 우선한다.
+    photo_island = -int(bool(photo_match and photo_match.get("source") == "kitchen_vision"
+                             and c.get("_photo_island_first")))
+    return (status, unreachable, narrow, _utility(c) if settled else 0, *groups,
+            photo_island, -photo_match["score"] if photo_match else -c.get("_photo_similarity", 0), *moved,
             bool((c.get("spec") or {}).get("storage_split")),
             round(_walk(c), 2), -(c.get("layout_reference") or {}).get("score", 0), -aesthetics, c["id"])
 
@@ -173,8 +171,8 @@ def choose(cands: list[dict], priority: str | None = None, limit: int = 3, settl
     fm = facts(main)
     photo_ranked = bool(main.get("_photo_match"))
     vision_match = (main.get("_photo_match") or {}).get("source") == "kitchen_vision"
-    comparison = ("가전 설치 이격과 문 열림을 확인한 안 중 사진의 배치와 마감에 가까워요" if vision_match
-                  else "설치와 접근을 확인한 안 중 사진의 구도와 마감에 가까워요" if photo_ranked or main.get("_photo_similarity")
+    comparison = ("가전 설치 이격·문 열림·동선을 먼저 비교하고 사진의 배치와 마감을 비교했어요" if vision_match
+                  else "설치·통행·동선을 먼저 비교하고 사진의 구도와 마감을 비교했어요" if photo_ranked or main.get("_photo_similarity")
                   else f"{first} 먼저 비교한 순서에서 가장 앞이에요")
     picked = [(main, "main", [comparison, fm["walk_m"]["text"], fm["storage_l"]["text"] + " · " + fm["prep_mm"]["text"]])]
     used = {arrangement(main)}

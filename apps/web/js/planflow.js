@@ -1,5 +1,5 @@
 import { CATEGORY, catalogCategories, catalogMatches, catalogView, productCard } from "./catalogconversation.js";
-import { usesFurnitureReview, furnitureReviewStep } from "./hauniguided.js";
+import { guidedKitchen, usesFurnitureReview, furnitureReviewStep } from "./hauniguided.js";
 import { josa } from "./wallbuild.js";
 import { kitchenCheckHtml, kitchenQuestions, needsKitchenCheck } from "./kitchencheck.js";
 import { skusOf as appsList } from "./planclient.js";
@@ -113,7 +113,7 @@ export function photoSkus(fs, changes = fs.photoDesign?.objectChanges) {
   });
 }
 export const planSkus = (fs, changes) => [...photoSkus(fs, changes), ...reuseIds(fs).map(id => fs.existing[id].sku)];
-export const planReady = fs => !!locationReady(fs) && (!fs.areaFirst||!fs.needs_wall) && (planSkus(fs).length > 0 || !!fs.hauni && Object.keys(fs.existing || {}).length > 0 || needsKitchenCheck(fs)) && !fs.siteDirty && !fs.siteSaving && !fs.ka;
+export const planReady = fs => !!locationReady(fs) && (!fs.areaFirst||!fs.needs_wall) && (planSkus(fs).length > 0 || !!fs.generated_design && guidedKitchen(fs) && fs.no_appliances && fs.pickMode === 'none' || !!fs.hauni && Object.keys(fs.existing || {}).length > 0 || needsKitchenCheck(fs)) && !fs.siteDirty && !fs.siteSaving && !fs.ka;
 const areaOf = (fs) => fs.plans && fs.plans.scope === "kitchen"
   ? { auto: fs.plans.walls_auto || fs.plans.walls_allowed || [], allowed: fs.plans.walls_allowed || [], items: fs.plans.items || [] } : fs.area;
 /** 주방 전체에서 쓸 벽 켜고 끄기. 시작 벽은 늘 쓴다. 바뀌면 배치안을 지운다 (부르는 쪽이 다시 계산) */
@@ -150,12 +150,13 @@ export function planRequest(fs) {
   const req = { scope: fs.scope, ...(fs.scope === "wall" ? { wall_id: fs.wall_id, ...(fs.wall_range_mm ? { wall_range_mm: [...fs.wall_range_mm] } : {}) } : fs.zone?.zone_id ? { zone_id: fs.zone.zone_id } : {}), skus: planSkus(fs) };
   if (fs.hauni) req.reuse_ids = reuseIds(fs); // 고르지 않은 기존 가전은 옮기지 않는다 (서버 _asm_reuse_apps)
   if (fs.scope === "kitchen") {
-    const review = usesFurnitureReview(fs);
-    if (furnitureReviewStep(fs) === "finish" && !fs.photoDesign && !fs.kitchen_finish_only) {
+    const review = usesFurnitureReview(fs) || !!fs.generated_design;
+    if ((furnitureReviewStep(fs) === "finish" || fs.generated_design && fs.no_appliances) && !fs.photoDesign && !fs.kitchen_finish_only) {
       req.ai_kitchen = {
-        ...(fs.design_profile_id ? { profile_id: fs.design_profile_id } : {}),
+        ...(fs.design_profile_id && !fs.generated_design ? { profile_id: fs.design_profile_id } : {}),
         ...(fs.finish?.length ? { words: [...fs.finish] } : {}),
         ...fs.aiKitchenStyle,
+        ...(fs.generated_design ? { generated_design: fs.generated_design } : {}),
       };
     }
     req.island_functions = [...fs.island_functions];
@@ -443,7 +444,7 @@ function flowBody(fs, h) {
     const preview = planSkus(fs).length ? planResultsHtml(fs,h) : "";
     return `<div class="pfl">${scope}${apps}${preview}${spaceFlowHtml(fs,h)}</div>`;
   }
-  if(fs.areaFirst&&fs.no_appliances)return `<div class="pfl">${scope}${h.designApps?.()||''}${h.designPrefs?.()||''}</div>`;
+  if(fs.areaFirst&&fs.no_appliances)return `<div class="pfl">${scope}${h.designApps?.()||''}${h.designPrefs?.()||''}${fs.generated_design&&!fs.kitchen_finish_only?planResultsHtml(fs,h):''}</div>`;
   if(fs.hauni&&fs.areaFirst&&fs.scope==='kitchen'&&(!fs.pickMode||fs.pickMode==='buy')&&!fs.catalogComparison)
     return `<div class="pfl">${scope}${h.designApps?.()||''}${fs.design_profile_id||fs.finish?.length?h.designPrefs?.()||'':''}</div>`;
   const manual = `<p class="pfl-manual"><button class="link" data-pf-manual>배치안 없이 벽 하나를 직접 고칠래요</button></p>`;
@@ -562,6 +563,20 @@ function rejectedPlansHtml(candidates, fs, h, open) {
   if (!unique.length) return "";
   const title = unique.some(c=>hasOperationExclusion(c.assessment?.installation)) ? "배치 조건으로 제외한 안" : "설치불가로 제외한 안";
   return `<details class="pfl-part"${open ? " open" : ""}><summary>${title} ${unique.length}개</summary>${unique.map(c=>cardHtml({...c,can_preview:false,can_apply:false},fs,h,false)).join("")}</details>`;
+}
+
+/** 실제로 미리 볼 배치가 없으면 같은 실패 근거를 채팅에도 전달한다. */
+export function planFailure(fs) {
+  if (!fs || fs.busy) return null;
+  if (fs.error) return {message:'배치안을 불러오지 못했어요.',reasons:[String(fs.error)]};
+  const r=fs.plans;
+  if (!r || r.appliance_choice) return null;
+  const options=[...asList(r.candidates),...asList(r.clear_plans)];
+  if (options.some(c=>c.can_preview!==false&&!installationExcluded(c.assessment?.installation))) return null;
+  const reasons=[r.ai_error,...asList(r.excluded).map(x=>x.why),
+    ...asList(r.adjustments).flatMap(x=>asList(x.blocking)),...asList(r.not_placed).map(x=>x.why)]
+    .filter(x=>typeof x==='string'&&x.trim());
+  return {message:'지금 조건에 맞는 배치안을 아직 찾지 못했어요.',reasons:[...new Set(reasons)]};
 }
 
 export function plansHtml(fs, h) {
