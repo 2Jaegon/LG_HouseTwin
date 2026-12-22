@@ -195,6 +195,24 @@ export function paintPlaces(rs = {}, zones = []) {
   return { places: places.filter((p) => covered(p, places) < 0.5), sides: rs.zone_sides || {}, zoned: true };
 }
 
+/** 3D에 넘길 벽지·바닥·벽 색·문 톤 (viewer.setFinishes). 고객 편집기와 기사 화면이 같이 쓴다.
+ *  scene = scene_state, fin = GET /api/finishes, rs = GET /rooms, zones = 그린 영역 */
+export function finishLook(scene, fin = [], rs = {}, zones = []) {
+  const byId = (id) => fin.find((f) => f.id === id);
+  const out = Object.fromEntries(["wall", "floor"].map((k) => [k, byId(scene?.finish_ids?.[k]?.id)]).filter(([, f]) => f));
+  if (scene?.wall_colors) out.wallColors = scene.wall_colors;
+  if (scene?.materials?.door) out.doorTone = scene.materials.door;
+  if (out.wall) out.wallTone = scene.finish_ids.wall.tone;
+  if (out.floor) out.floorTone = scene.finish_ids.floor.tone;
+  const { places, sides } = paintPlaces(rs, zones), shape = (rid) => places.find((q) => q.room_id === rid)?.polygon;
+  const looks = (m) => Object.entries(m).map(([rid, v]) => [rid, byId(v.id) ? { finish: byId(v.id), tone: v.tone } : null]).filter(([rid, v]) => v && shape(rid));
+  const rooms = Object.fromEntries(looks(scene?.room_finishes || {}).map(([rid, v]) => [rid, { ...v, polygon: shape(rid) }])); // 모양: 보는 들어 있는 방 벽지
+  if (Object.keys(rooms).length) Object.assign(out, { rooms, sides });
+  const floors = Object.fromEntries(looks(scene?.room_floors || {}).map(([rid, v]) => [rid, { ...v, polygon: shape(rid) }]));
+  if (Object.keys(floors).length) out.floors = floors;
+  return out;
+}
+
 /** 영역 p 넓이 가운데 그보다 작은 다른 영역들이 덮은 몫 (0~1). 20 cm 격자로 센다. 도면 이름으로 미리 만든 큰 영역 안에 주방·거실을 따로 그리면 큰 것은 칠할 곳에서 뺀다 */
 function covered(p, all) {
   const others = all.filter((q) => q !== p && q.area_m2 < p.area_m2);

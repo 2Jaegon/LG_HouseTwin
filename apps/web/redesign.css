@@ -1240,21 +1240,30 @@ body:has(.studio) .onb :is(p, label, legend, .onb-chip) { word-break: keep-all; 
   .editor-top .acct-btn.on { min-width: 44px; width: 44px; height: 44px; padding: 4px; }
 }
 @media (max-width: 699px) {
-  body[data-route="c"]:has(> .editor-top) { --topbar: 112px; }
+  /* 휴대폰 앱 배치(12-22): 머리는 한 줄 56px. 로고 · 도면·실측 · ⋯ · 함께 보기(그림만) · 저장 · 로그인.
+     앱 설치는 첫 화면에만 둔다. 예전 두 줄(112px)이 3D를 56px 가렸다. */
+  body[data-route="c"]:has(> .editor-top) { --topbar: 56px; }
   .top.editor-top {
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    grid-template-rows: 56px 56px; column-gap: 12px;
-    height: var(--topbar); padding: env(safe-area-inset-top) 12px 0;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: 56px; column-gap: 6px;
+    height: var(--topbar); padding: env(safe-area-inset-top) 8px 0;
   }
   .top.editor-top > .brand { grid-column: 1; grid-row: 1; }
-  .top.editor-top > .acct { grid-column: 2; grid-row: 1; }
-  .top.editor-top > .install-wrap { grid-column: 3; grid-row: 1; }
-  .top.editor-top > .studio-head {
-    grid-column: 1 / -1; grid-row: 2; padding: 0; border-left: 0;
-    border-top: 1px solid var(--line);
-  }
-  .editor-top .file-bar { flex: 1; justify-content: flex-end; }
+  .top.editor-top > .studio-head { grid-column: 2; grid-row: 1; padding: 0; border-left: 0; }
+  .top.editor-top > .acct { grid-column: 3; grid-row: 1; }
+  .top.editor-top > .install-wrap { display: none; }
+  .editor-top .file-bar { flex: 1; justify-content: flex-end; gap: 4px; }
+  .editor-top .file-bar > .fbtn:not(.icon-only) { padding: 0 10px; }
+  .editor-top .file-bar > .fbtn.primary { padding: 0 14px; }
+  .editor-top #handoverBtn { width: 44px; padding: 0; justify-content: center; gap: 0; font-size: 0; }
+  .editor-top #handoverBtn .ic { display: block; width: 20px; height: 20px; }
+  .editor-top #acctLogin { padding: 0 10px; }
   .editor-top .file-menu { left: auto; right: 0; }
+}
+@media (max-width: 370px) {
+  .top.editor-top { column-gap: 4px; padding-left: 6px; padding-right: 6px; }
+  .editor-top .file-bar { gap: 2px; }
+  .editor-top .file-bar > .fbtn:not(.icon-only) { padding: 0 8px; }
 }
 
 /* ===== 조작부 크기 (12-15 화면 점검): 누르는 것은 PC 36px·휴대폰 44px, 글자는 12px 아래로 쓰지 않는다 =====
@@ -1436,3 +1445,45 @@ body:has(.studio) .onb :is(p, label, legend, .onb-chip) { word-break: keep-all; 
 .lib .mine-err { grid-column: 1 / -1; margin: 0; font-size: 12.5px; color: var(--nofit); }
 .lib .mine-go { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 6px; }
 .lib .mine-go button { margin: 0; }
+
+/* ===== 휴대폰 앱 배치 (2026-12-22) =====
+   위쪽 띠가 머리 두 줄 + 도구 두 줄 + 보기 띠로 290px를 먹어 3D가 화면의 1/3뿐이었다.
+   머리 한 줄(위 editor-top 묶음), 도구는 한 줄(옆으로 밀기, 되돌리기·다시 실행이 맨 앞),
+   보기 단추·살아 보기 스위치는 3D 위에 칩만 띄운다(띠 바탕 없음). PC(700px 이상)는 그대로. */
+@media (max-width: 699px) {
+  .studio.app:not(.hd-on):not(.run-on) .stage > .toolbar {
+    flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none;
+    gap: 4px; row-gap: 0; padding: 4px 8px;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+  }
+  .studio.app:not(.hd-on):not(.run-on) .stage > .toolbar::-webkit-scrollbar { display: none; }
+  .studio.app:not(.hd-on):not(.run-on) .stage > .toolbar :is(.tool-main, .icon-row) { display: contents; }
+  .studio.app:not(.hd-on):not(.run-on) .stage > .toolbar .spacer { display: none; }
+  .studio.app:not(.hd-on):not(.run-on) .stage > .toolbar :is(.furn-btn, .icon-btn) { flex: none; height: 44px; min-height: 44px; }
+  .studio.app:not(.hd-on):not(.run-on) .stage > .toolbar .icon-btn[data-l] {
+    flex-direction: row; gap: 6px; width: auto; min-width: 0; padding: 0 10px; border-radius: 10px;
+  }
+  .studio.app:not(.hd-on):not(.run-on) .stage > .toolbar .icon-btn[data-l]::after { font-size: 13px; }
+  /* 되돌리기·다시 실행은 줄 맨 앞 (못 누를 때 흐려지는 단추라 위에 고정해 두면 뒤 글이 비친다) */
+  .studio.app:not(.hd-on):not(.run-on) .stage > .toolbar :is(#undo, #redo) { order: -1; width: 44px; min-width: 44px; }
+  .studio.app:not(.hd-on):not(.run-on) .stage > .toolbar #redo { margin-right: 4px; border-radius: 0; box-shadow: 1px 0 0 var(--line); }
+
+  .studio.app:not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .view-stack {
+    background: none; border-bottom: 0; pointer-events: none;
+  }
+  .studio.app:not(.hd-on):not(.run-on):not(.walking)[data-view="3d"] .view-stack > * { pointer-events: auto; }
+  /* 하우니 동그라미: 도구줄이 한 줄(52px)이 된 만큼 올린다 */
+  .studio.app:not(.hd-on):not(.run-on):not(.walking) .bot:not(.open) { top: calc(var(--topbar) + 52px + 52px + 8px); }
+  .studio.app.walking:not(.hd-on):not(.run-on) .bot:not(.open) { top: calc(var(--topbar) + 52px + 8px); }
+  /* 걸어 보기 안내 글이 왼쪽 보기 단추(위에서·걸어 보기) 뒤로 숨던 것: 단추 오른쪽에 두 줄까지 */
+  .studio.app.walking:not(.hd-on):not(.run-on) .walk-hud { left: 92px !important; right: 8px !important; transform: none !important; white-space: normal; text-align: left !important; }
+}
+/* 첫 화면(휴대폰): 제목·소개를 줄이고 사진은 올리기 칸 아래로. '3D로 만들기'가 첫 화면 안에 들어온다 */
+@media (max-width: 760px) {
+  body[data-route="home"] .hero { padding-top: calc(var(--topbar) + 16px); }
+  body[data-route="home"] .hero h1 { font-size: 30px; line-height: 1.25; margin-bottom: 10px; }
+  body[data-route="home"] .lede { font-size: 15px; line-height: 1.55; margin-bottom: 16px; }
+  body[data-route="home"] .lede span + span { margin-top: 4px; }
+  body[data-route="home"] .hero-bg { order: 3; margin-top: 14px; }
+}

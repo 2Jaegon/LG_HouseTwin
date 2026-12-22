@@ -218,3 +218,27 @@ test('평면도 벽 고르기 여유: 벽 면에서 여유 안이면 그 벽, �
   assert.equal(wallNear(walls, [6, 0], 0.1), null);       // 벽 끝 밖
   assert.equal(wallNear(walls, [2, -0.5], 0.1), null);
 });
+
+test('벽지·바닥 꾸밈(finishLook): 고객 편집기와 기사 화면이 같은 규칙으로 3D에 넘긴다', async () => {
+  const { finishLook } = await import('../../apps/web/js/areas.js');
+  const FIN = [{ id: 'silk', kind: 'wall' }, { id: 'oak', kind: 'floor' }];
+  const sq = [[0, 0], [3, 0], [3, 3], [0, 3]];
+  const rooms = { rooms: [{ room_id: 'r1', name: '안방', polygon: sq }], sides: { w1: 'r1' } };
+  const scene = {
+    finish_ids: { wall: { id: 'silk', tone: '#EEEEEE' }, floor: { id: 'oak', tone: '#AA8866' } },
+    wall_colors: { w1: '#112233' }, materials: { door: 'walnut' },
+    room_finishes: { r1: { id: 'silk', tone: '#DDEEFF' }, gone: { id: 'silk', tone: '#000000' } },
+    room_floors: { r1: { id: 'nope', tone: '#000000' } },
+  };
+  const out = finishLook(scene, FIN, rooms, []);
+  assert.equal(out.wall.id, 'silk'); assert.equal(out.wallTone, '#EEEEEE');
+  assert.equal(out.floor.id, 'oak'); assert.equal(out.floorTone, '#AA8866');
+  assert.deepEqual(out.wallColors, { w1: '#112233' });
+  assert.equal(out.doorTone, 'walnut');
+  assert.deepEqual(Object.keys(out.rooms), ['r1']); // 없는 방은 뺀다
+  assert.equal(out.rooms.r1.tone, '#DDEEFF'); assert.deepEqual(out.rooms.r1.polygon, sq);
+  assert.deepEqual(out.sides, { w1: 'r1' });
+  assert.equal(out.floors, undefined); // 모르는 마감은 뺀다
+  assert.deepEqual(finishLook(null, FIN, rooms, []), {});
+  assert.deepEqual(finishLook(scene, [], rooms, []), { wallColors: { w1: '#112233' }, doorTone: 'walnut' }); // 마감표를 아직 못 받았으면 색만
+});
