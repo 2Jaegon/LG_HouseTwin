@@ -34,10 +34,14 @@ export function hauniPanes(mount, st, onChange) {
   if (footer) kids.push([footer, "wish"]);
   const present = HD_TABS.map(([k]) => k).filter((k) => kids.some(([, x]) => x === k));
   if (present.length < 2) return;
-  const cur = hdPick(present, st.hdTab || (st.flow && furnitureReviewStep(st.flow) ? "wish" : null), !!zone);
+  const step = st.flow && furnitureReviewStep(st.flow);
+  const cur = hdPick(present, st.hdTab || (step ? "wish" : null), !!zone);
   kids.forEach(([el, k]) => { el.dataset.pane = k; el.hidden = k !== cur; });
   pfl.classList.add("hd-panes");
-  pfl.insertAdjacentHTML("beforebegin", paneTabs("하우니와 설계하기", HD_TABS.filter(([k]) => present.includes(k)), cur));
+  const wishLabel = { furniture: "가구 선택", construction: "배치 조건", finish: "스타일·마감" }[step];
+  const tabs = HD_TABS.filter(([k]) => present.includes(k)).map(tab =>
+    tab[0] === "wish" && wishLabel ? ["wish", wishLabel] : tab);
+  pfl.insertAdjacentHTML("beforebegin", paneTabs("하우니와 설계하기", tabs, cur));
   // 설명 문장 → 그 칸 제목(h4·summary)의 title
   pfl.querySelectorAll("p.hint-sm, .pfl-sub > small, .hd-existing > p > small, .pfl-step > p:not([class]), .pfl-step > header small").forEach((p) => {
     const t = p.textContent.trim();
