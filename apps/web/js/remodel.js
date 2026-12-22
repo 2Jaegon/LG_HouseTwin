@@ -954,6 +954,7 @@ export async function customer(pid) {
   let runZones = { zones: [], picking: false }; // 하우니와 설계하기가 바닥에 보일 영역 (고르는 중이면 모두, 고르면 그 영역)
   let aimPick = null; // 하우니 포인터: 3D에서 누른 대상의 해시번호를 입력란에 넣는 중
   const aimAt = {}; // 해시번호 → 누른 쪽 점 [x, z]. 벽 양쪽이 다 공간이면 누른 쪽에 맞춤장을 짠다 (지예 12-21)
+  const aimKind = {}; // 해시번호 → 포인터로 고른 것의 종류 (wall·opening·zone·object…). 메인 하우니로 보낼지 고르는 데 쓴다
   let cabSession = null; // 하우니가 짜는 맞춤장 {wall_id, toward_xz, answers…}: 설계 창이 그 벽을 여는 동안 말을 이어 받는다
   let renderGuide = () => false; // 막 만든 집 첫 맞추기 안내 (아래에서 채운다). 띄웠으면 true
   let finishDesignReady;
@@ -6671,6 +6672,7 @@ export async function customer(pid) {
       if (!h) { setHint('선택할 대상이 없는 곳이에요. 가구·가전·벽·문을 누르세요 · Esc 취소'); return; }
       const xz = t[0] === "wall" || t[0] === "opening" ? hit?.xz || point || null : null; // 벽을 누른 쪽 (3D는 벽 면 앞, 평면도는 누른 점)
       if (xz) aimAt[h] = xz; else delete aimAt[h];
+      aimKind[h] = t[0];
       const sideZone = xz && aimTarget(null, xz);
       const at = botIn.selectionStart ?? botIn.value.length, end = botIn.selectionEnd ?? at;
       const pre = botIn.value.slice(0, at), tag = `${pre && !/\s$/.test(pre) ? " " : ""}#${h} `;
@@ -7023,9 +7025,13 @@ export async function customer(pid) {
     // 이 둘은 메인 하우니 모델이 아니라 /assist의 aim_at 길로 간다
     const marks = [...prompt.matchAll(/#([0-9a-f]{4,8})(?![0-9a-z])/gi)].map((m) => m[1].toLowerCase());
     const aimed = !image && marks.some((h) => aimAt[h]);
-    const cabWords = /(맞춤\s*(장|가구)|수납장|붙박이장|(냉장고|오븐|가전|키\s*큰|팬트리|신발|스타일러|세탁기|워시타워|TV|티비)\s*장)/i.test(prompt);
+    // 포인터로 고른 벽·창·영역·스캔 가구는 메인 하우니가 고치는 목록(놓은 것)에 없어, 그 모델로 보내면 무슨 말이든
+    // "번호로 고른 물건은 지우기, 옮기기, 돌리기…"만 돌아왔다 (지예 12-22 '가구장 넣기'·'통창'). 말이 아니라 고른 것으로 길을 고른다
+    const picked = !image && marks.some((h) => aimKind[h] && aimKind[h] !== "placement");
+    // 장 이름 (서버 core/ai_target.py CABINET과 같은 낱말)
+    const cabWords = /(맞춤\s*(장|가구)|수납장|붙박이|빌트인|(^|\s)장|가구\s*장|(냉장고|오븐|가전|키\s*큰|팬트리|신발|스타일러|세탁기|워시타워|상부|하부|싱크|장식|TV|티비)\s*장)/i.test(prompt);
     const spaceTalk = aimed && /(주방|부엌|키친)/.test(prompt);
-    const modelFirst = !!(mainInput && (prompt || image) && !runEd?.hauni?.() && !spaceTalk && !(aimed && cabWords));
+    const modelFirst = !!(mainInput && (prompt || image) && !runEd?.hauni?.() && !picked);
     if (botForm.dataset.busy || (textEditor && designTextTurn?.flow?.busy) || (modelFirst && mainApplying)) return;
     botForm.dataset.busy = "1"; bot.classList.add("thinking");
     if (!reply) say("me", `${image ? `<img class="msg-photo" src="${image}" alt="붙인 사진">` : ""}${prompt ? esc(prompt) : ""}`);
