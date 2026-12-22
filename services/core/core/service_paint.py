@@ -1,7 +1,7 @@
 """하우니 포인터로 고른 벽·영역에 벽지(바닥) 칠하기 (12-21 지예).
 
-'#번호 벽지 바꿔 줘': 칠할 곳과 색을 칩으로 묻고(추천 하나), 웹이 벽지·바닥 탭을 직접 눌러 칠한다 (js/hauniact.js).
-- 벽을 골랐으면 그 벽이 닿은 곳(영역, 없으면 방)이 후보다. 포인터는 이어진 벽의 첫 토막을 보내므로 한 줄로 이어진 토막을 모두 본다.
+- 벽 번호를 골랐으면 그 벽의 색을 묻는다. 방·영역 마감 요청은 칠할 곳과 색을 물어 벽지·바닥 탭에서 칠한다 (js/hauniact.js).
+- 방·영역 마감에서 벽을 단서로 쓸 때는 한 줄로 이어진 벽 토막에 닿은 곳을 후보로 삼는다.
 - 말에 영역 이름이 있으면 그곳을 추천한다. 포인터가 옆 방을 잡았어도 그 이름이 먼저 나온다.
 - 색은 말한 색 이름과 맞는 톤, 없으면 집 스타일로 순위를 매긴다 (recommender.finishes). 계산은 코드가 한다.
 """
@@ -54,18 +54,31 @@ def _line_walls(walls, head):
 
 class PaintMixin:
     def _paint_turn(self, pid: str, prompt: str, targets: list[dict], *,
-                    kind=None, temperature=None, preferred_place=None) -> dict | None:
+                    kind=None, temperature=None, scope=None, preferred_place=None) -> dict | None:
         """칠할 수 있는 대상(벽·문·창·영역)이 있고 칠하자는 말이면 질문을 돌려준다. 아니면 None (예전 길)"""
         if not (kind or wants_paint(prompt)) or not any(t["kind"] in ("wall", "opening", "zone") for t in targets):
             return None
         kind = kind or ("floor" if FLOOR.search(prompt) and not re.search(r"벽지|도배|벽\s*색|벽을|벽에", prompt) else "wall")
-        names, length = self._paint_places(pid)
+        wall = targets[0] if kind == "wall" and len(targets) == 1 and targets[0]["kind"] == "wall" else None
+        if kind == "wall" and scope == "wall" and wall is None:
+            return None
+        said = None
+        if not (wall and scope == "wall"):
+            names, length = self._paint_places(pid)
+            # 긴 이름부터: '침실 4'가 '침실'보다 먼저
+            said = next((rid for rid, name in sorted(names.items(), key=lambda kv: -len(kv[1]))
+                         if name and name.replace(" ", "") in prompt.replace(" ", "")), None)
+        if wall and (scope == "wall" or (scope is None and not said)):
+            if wall["id"] in (self.get_project(pid)["scene_state"].get("hidden_walls") or []):
+                return None
+            tone = {"key": "tone", "question": "이 벽을 어떤 색으로 바꿀까요?",
+                    "choices": self._paint_tones(pid, prompt, kind, temperature)}
+            return {"type": "agent", "action": "paint", "kind": kind, "wall_id": wall["id"], "targets": targets,
+                    "questions": [tone], "message": f"#{wall['hash']} {wall['label']}만 바꿀게요."}
         reach: dict[str, float] = {}
         for t in targets:
             for rid, m in self._paint_reach(pid, t, length).items():
                 reach[rid] = reach.get(rid, 0.0) + m
-        named = [rid for rid, n in sorted(names.items(), key=lambda kv: -len(kv[1])) if n and n.replace(" ", "") in prompt.replace(" ", "")]
-        said = named[0] if named else None  # 긴 이름부터: '침실 4'가 '침실'보다 먼저
         zones = {t["id"] for t in targets if t["kind"] == "zone"}
         order = sorted((rid for rid in reach if rid in names and (rid in zones or reach[rid] >= MIN_REACH_M)), key=lambda rid: -reach[rid])
         if said:

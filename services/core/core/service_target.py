@@ -198,7 +198,7 @@ class TargetMixin:
         if act.action == "paint" or engine == "rules":
             kind = act.finish_kind or ("wall" if act.action == "paint" else None)
             paint = self._paint_turn(pid, prompt, targets, kind=kind,
-                                     temperature=act.finish_temperature, preferred_place=design_zone)
+                                     temperature=act.finish_temperature, scope=act.finish_scope, preferred_place=design_zone)
             if paint is not None:
                 return {**paint, "engine": engine, "message": " ".join([paint["message"], *notes])}
             if act.action == "paint":

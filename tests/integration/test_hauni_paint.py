@@ -85,21 +85,24 @@ def test_zone_pick_against_named_room_asks_instead_of_painting_the_wrong_room(ho
     assert place["choices"][0]["recommended"]
 
 
-def test_guided_wall_number_uses_the_model_to_offer_warm_finishes(home, monkeypatch):
+@pytest.mark.parametrize("request_text", ["이 벽 색 따뜻하게 바꿔줘", "거실 쪽에 있는 이 벽만 포근한 색으로 해줘"])
+def test_guided_wall_number_uses_the_model_to_paint_only_that_wall(home, monkeypatch, request_text):
     from core.ai_target import TargetEdit
     from core.service_paint import wants_paint
 
     client, service, pid = home
     wall = tag(service, pid, "wall", "w5")
-    prompt = f"{wall} 벽 색 따뜻하게 바꿔줘"
+    prompt = f"{wall} {request_text}"
     assert not wants_paint(prompt)
 
     def decide(text, targets):
         assert text == prompt and [row["id"] for row in targets] == ["w5"]
-        return TargetEdit(action="paint", finish_kind="wall", finish_temperature="warm"), "gemini"
+        return TargetEdit(action="paint", finish_kind="wall", finish_scope="wall", finish_temperature="warm"), "gemini"
 
     monkeypatch.setattr(service, "target_reader", decide)
     bedroom = zone_id(service, pid, "침실")
+    service.apply_material(pid, "wall", "#334455", wall_id="w6")
+    service.apply_finish(pid, "w_lx_bestti_fabric", "#AEB9C2", room_id=bedroom)
     before = service.get_project(pid)
     result = client.post(f"/api/projects/{pid}/assist", json={
         "prompt": prompt, "design": {"area_first": True, "scope": "space", "zone_id": bedroom},
@@ -107,10 +110,32 @@ def test_guided_wall_number_uses_the_model_to_offer_warm_finishes(home, monkeypa
     assert result.status_code == 200, result.text
     paint = result.json()
     assert (paint["type"], paint["action"], paint["kind"], paint["engine"]) == ("agent", "paint", "wall", "gemini")
-    assert question(paint, "place")["choices"][0]["id"] == bedroom
+    assert paint["wall_id"] == "w5"
+    assert [q["key"] for q in paint["questions"]] == ["tone"]
     assert all(any(tone in c["label"] for tone in ("크림", "아이보리", "베이지", "샌드"))
                for c in question(paint, "tone")["choices"])
     assert service.get_project(pid) == before
+    tone = next(c for c in question(paint, "tone")["choices"] if c["recommended"])
+    finish_endpoint = f"/api/projects/{pid}/finishes"
+    body = {"finish_id": tone["finish_id"], "tone": tone["hex"], "wall_id": "w5", "remember": True}
+    for bad in [{"wall_id": "missing"}, {"room_id": bedroom}, {"tone": "#123456"}]:
+        assert client.post(finish_endpoint, json={**body, **bad}).status_code in (400, 404, 422)
+    assert service.get_project(pid) == before
+    applied = client.post(finish_endpoint, json=body)
+    assert applied.status_code == 200, applied.text
+    assert applied.json()["version"] == service.get_project(pid)["version"]
+
+    def surfaces(s):
+        return {key: s.get(key) for key in ("wall_colors", "room_finishes", "finish_ids", "materials", "room_floors")}
+
+    previous = surfaces(before["scene_state"])
+    assert surfaces(applied.json()["scene_state"]) == {**previous, "wall_colors": {"w5": tone["hex"], "w6": "#334455"}}
+    undone = client.post(f"/api/projects/{pid}/assembly/undo", json={})
+    assert undone.status_code == 200, undone.text
+    assert surfaces(undone.json()["scene_state"]) == previous
+    redone = client.post(f"/api/projects/{pid}/assembly/redo", json={})
+    assert redone.status_code == 200, redone.text
+    assert surfaces(redone.json()["scene_state"]) == surfaces(applied.json()["scene_state"])
 
 
 def test_zone_pick_alone_needs_no_place_question(home):
