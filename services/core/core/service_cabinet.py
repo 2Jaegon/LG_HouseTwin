@@ -719,7 +719,7 @@ class CabinetMixin:
             raise self._invalid("같은 벽 한 줄에 선 장끼리만 맞춰요")
         pls = p["scene_state"]["placements"]
         app_of = lambda x: next((y for y in pls if y.get("in_cab") == x["placement_id"]), None)  # noqa: E731
-        was = {x["placement_id"]: (copy.deepcopy(x["cab"]), list(x["center_xz"]), list(x["size_m"]), (app_of(x) or {}).get("verdict"), x.get("base_m"), x.get("verdict")) for x in xs}
+        was = {x["placement_id"]: (copy.deepcopy(x["cab"]), list(x["center_xz"]), list(x["size_m"]), self.space_verdict(app_of(x) or {}), x.get("base_m"), self.space_verdict(x)) for x in xs}
         picked, hung = xs, []
         if what == "h":
             hung = [x for x in xs if x.get("hung")]
@@ -787,11 +787,11 @@ class CabinetMixin:
             self._cab_mate_rules(room, p)
         self._rejudge_all(room, p)
         # 장 안 가전 설치 규격을 깨는 장은 맞추지 않는다 (지예 12-17: 장은 제품 설치 규격을 따른다)
-        broke = [x for x in picked if (a := app_of(x)) and a.get("verdict") == "no_fit" and was[x["placement_id"]][3] != "no_fit"]
+        broke = [x for x in picked if (a := app_of(x)) and self.space_verdict(a) == "no_fit" and was[x["placement_id"]][3] != "no_fit"]
         if broke and what == "w":
             raise self._invalid(f"{self._label(app_of(broke[0]))} 설치 규격에 안 맞는 너비가 돼요. 양옆 장을 옮기거나 고른 장을 바꿔 주세요")
         # 올리거나 깊게 해서 벽·다른 가구와 겹치게 된 장도 그대로 둔다
-        broke += [x for x in (xs if what == "d" else hung) if x not in broke and x.get("verdict") == "no_fit" and was[x["placement_id"]][5] != "no_fit"]
+        broke += [x for x in (xs if what == "d" else hung) if x not in broke and self.space_verdict(x) == "no_fit" and was[x["placement_id"]][5] != "no_fit"]
         for x in broke:
             x["cab"], x["center_xz"], x["size_m"] = was[x["placement_id"]][:3]
             x["base_m"] = was[x["placement_id"]][4]

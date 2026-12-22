@@ -57,7 +57,7 @@ import { MADE } from "./sceneready.js";
 import { guideHtml, guideState, zonesOrFill } from "./setupguide.js";
 import { readLength, fmtMm, cardSpot } from "./measure.js";
 import { mountSiteMeasure, siteBody, wallSpot } from "./sitemeasure.js";
-import { GUIDE_KO, canBuy, flowStepHtml, hauniMeasureText, measureGoal, newTargets, newUtilityWarns, orderStepHtml, spreadTags, toldKey, utilityToast, utilityWarnAct, utilityWarnHtml } from "./installflow.js";
+import { GUIDE_KO, canBuy, flowStepHtml, hauniMeasureText, measureGoal, newTargets, newUtilityWarns, orderStepHtml, spreadTags, toldKey, utilityToast, utilityWarnAct, utilityWarnHtml, withUtility } from "./installflow.js";
 import { DIM_EDGE_PX, dimChainSvg, openMeasureView, savedText } from "./measureview.js";
 import { openHandover } from "./handoverview.js";
 import { copyOpening, clipSize, clipBody, clipLabel, openingInfo } from "./opclip.js";
@@ -5389,7 +5389,8 @@ export async function customer(pid) {
   // 옮기면 풀릴 수 있는 까닭만 '맞추기'를 띄운다 (천장 낮음·설치면 미선택은 옮겨도 그대로. 서버 service_fix.MOVABLE과 같게)
   const MOVABLE = new Set(["hits_wall", "overlaps_object", "overlaps_placement", "clearance_blocked", "front_blocked", "door_blocked",
     "outside_room", "needs_wall", "not_on_wall", "geometry_overlap", "outside_floor", "surface_overhang", "covers_window"]);
-  const fixable = (reasons) => { const bad = (reasons || []).filter((r) => r.verdict === "no_fit"); return bad.length > 0 && bad.every((r) => MOVABLE.has(r.code)); };
+  // 설비 핀 없음(utility_missing)은 옮겨서 풀 일이 아니라 맞추기 판단에서 뺀다
+  const fixable = (reasons) => { const bad = (reasons || []).filter((r) => r.verdict === "no_fit" && r.code !== "utility_missing"); return bad.length > 0 && bad.every((r) => MOVABLE.has(r.code)); };
   const fixSel = guard(async (plid) => {
     const x = plOf(plid);
     if (!x) return;
@@ -6125,6 +6126,7 @@ export async function customer(pid) {
   const FIX = {
     hits_wall: "벽에서 조금 떼거나 '벽에 붙이기'를 눌러 보세요", outside_room: "방 안쪽으로 옮겨 주세요",
     overlaps_object: "가구를 옮기거나 '가구 치우기'로 치워 보세요", overlaps_placement: "다른 제품과 겹쳐요. 한쪽을 옮겨 주세요",
+    utility_missing: "영역·설비 창에서 핀을 찍으면 다시 판정해요",
     not_on_wall: "벽이나 가벽 가까이를 누르면 벽에 달려요",
     no_window_wall: "창이 있던 벽으로 옮겨 주세요",
     needs_wall: "벽 가까이 가져가면 착 붙어요",
@@ -7048,9 +7050,10 @@ export async function customer(pid) {
     // "번호로 고른 물건은 지우기, 옮기기, 돌리기…"만 돌아왔다 (지예 12-22 '가구장 넣기'·'통창'). 말이 아니라 고른 것으로 길을 고른다
     const picked = !image && marks.some((h) => aimKind[h] && aimKind[h] !== "placement");
     // 장 이름 (서버 core/ai_target.py CABINET과 같은 낱말)
-    const cabWords = /(맞춤\s*(장|가구)|수납장|붙박이|빌트인|(^|\s)장|가구\s*장|(냉장고|오븐|가전|키\s*큰|팬트리|신발|스타일러|세탁기|워시타워|상부|하부|싱크|장식|TV|티비)\s*장)/i.test(prompt);
+    const cabWords = /(맞춤\s*(장|가구)|수납장|붙박이|빌트인|(^|\s)장|가구\s*장|싱크\s*대|개수대|조리대|주방\s*가구|(냉장고|오븐|가전|키\s*큰|팬트리|신발|스타일러|세탁기|워시타워|상부|하부|싱크|장식|TV|티비)\s*장)/i.test(prompt);
     const spaceTalk = aimed && /(주방|부엌|키친)/.test(prompt);
-    const modelFirst = !!(mainInput && (prompt || image) && !runEd?.hauni?.() && !picked);
+    // 하우니가 짠 맞춤장의 설계 창이 열려 있으면(설계 창 옆 대화) 그 말은 짜던 맞춤장을 이어 고친다 ('상부장 빼 줘')
+    const modelFirst = !!(mainInput && (prompt || image) && !runEd?.hauni?.() && !picked && !(runEd && cabSession && runEd.wallId?.() === cabSession.wall_id));
     if (botForm.dataset.busy || (textEditor && designTextTurn?.flow?.busy) || (modelFirst && mainApplying)) return;
     botForm.dataset.busy = "1"; bot.classList.add("thinking");
     if (!reply) say("me", `${image ? `<img class="msg-photo" src="${image}" alt="붙인 사진">` : ""}${prompt ? esc(prompt) : ""}`);
@@ -7630,12 +7633,12 @@ export async function customer(pid) {
       showGaps(r);
       if (x.kind !== "decor") viewer.setNeed(r.required, r.base_m || 0);
       if (x.kind !== "decor" && !x.cab) {
-        needCheck = { selection, result: r };
+        needCheck = { selection, result: withUtility(r, x) }; // 자리 판정(pose-check)은 공간만 보니, 저장된 설비 핀 없음(설치 불가)을 얹는다
         renderAct();
         const card = document.getElementById("placementFitCard");
         if (card?.dataset?.placementId === selection) {
           const cook = project.scene_state.cooktops?.[x.placement_id];
-          card.innerHTML = cook && x.verdict !== "no_fit" && !placementWarnings(r).length ? "" : fitCardHtml(x, null, r);
+          card.innerHTML = cook && x.verdict !== "no_fit" && !placementWarnings(needCheck.result).length ? "" : fitCardHtml(x, null, needCheck.result);
         }
       }
     } catch {

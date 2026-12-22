@@ -1044,6 +1044,7 @@ class CabAnswersIn(BaseModel):
     fill: Optional[str] = Field(None, max_length=20)  # 남은 벽 채우기 (tall·base_wall·base·none·wardrobe…)
     finish: Optional[str] = Field(None, max_length=40)  # 문 색 (맞춤장 패널 id)
     at: Optional[Literal["left", "right"]] = None  # 가전 칸을 붙일 끝
+    uppers: Optional[bool] = None  # 주방 한 줄에서 상부장을 뺐으면 False (싱크·하부장은 그대로)
 
 
 class CabSessionIn(BaseModel):

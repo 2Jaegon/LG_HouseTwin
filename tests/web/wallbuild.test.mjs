@@ -98,6 +98,18 @@ test("setRows: 천장이 낮아 줄인 가전 칸 위 수납장(parts)도 그대
   assert.deepEqual(setRows(res, () => "u").base[0], { uid: "u", preset: "bay_laundry", outer_mm: { w: 800, h: 2240 }, parts: { upper_h: 290 }, s_mm: 0, fill: true });
 });
 
+test("setRows: 주방 한 줄의 틈막이판(kind)·상부장 높이(base_mm)·천장 마감 여부(fill)도 서버 값 그대로", async () => {
+  const { setRows } = await import("../../apps/web/js/wallbuild.js");
+  const res = { rows: {
+    base: [{ kind: "filler", outer_mm: { w: 50, h: 870, d: 600 }, s_mm: 0, fill: false },
+           { preset: "sink_800", parts: { end_l: 0 }, s_mm: 50, fill: false }],
+    wall: [{ preset: "bay_hood", base_mm: 1600, s_mm: 1650, fill: false }] } };
+  const rows = setRows(res, () => "u");
+  assert.deepEqual(rows.base[0], { uid: "u", kind: "filler", outer_mm: { w: 50, h: 870, d: 600 }, s_mm: 0, fill: false });
+  assert.equal(rows.base[1].fill, false);
+  assert.deepEqual(rows.wall[0], { uid: "u", preset: "bay_hood", base_mm: 1600, s_mm: 1650, fill: false });
+});
+
 test("장 안 가전만 옮기는 단추는 그 가전 이름을 쓴다 (식기세척기 장에 '냉장고'가 뜨지 않게)", async () => {
   const { moveOutLabel } = await import("../../apps/web/js/wallbuild.js");
   assert.equal(moveOutLabel("식기세척기"), "식기세척기만 옮기기");

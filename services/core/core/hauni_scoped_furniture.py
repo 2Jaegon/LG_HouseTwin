@@ -351,7 +351,7 @@ def validate_survivors(before, after, ops):
         new = current.get(old["placement_id"])
         if not new or any(old.get(k) != new.get(k) for k in ("center_xz", "yaw_rad", "sku", "size_m", "base_m", "on")):
             raise Conflict("그대로 두기로 한 가구나 가전의 자리가 달라져요")
-        if new.get("verdict") == "no_fit" and old.get("verdict") != "no_fit":
+        if (new.get("space_verdict") or new.get("verdict")) == "no_fit" and (old.get("space_verdict") or old.get("verdict")) != "no_fit":
             why = next((r["label"] for r in new["reasons"] if r["verdict"] == "no_fit"), "설치 공간이 막혀요")
             raise Conflict(f"기존 제품을 그대로 사용하려면 확인이 필요해요. {why}")
 

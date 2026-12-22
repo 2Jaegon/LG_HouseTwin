@@ -176,9 +176,8 @@ def judge(product: dict, at: dict, pins: list[dict], hose_limit_mm: dict | None 
             "plan_kind": kind, "work": sorted(set(work)), "work_ko": [WORK_KO[w] for w in sorted(set(work))]}
 
 
-def warn_lines(product: dict, at: dict, pins: list[dict]) -> list[str]:
-    """놓을 때 바로 띄우는 경고. 필요한 설비가 근처에 표시돼 있지 않거나 신설·이설 후보뿐일 때만.
-    핀이 없다는 건 '표시를 안 했다'는 뜻이라 설비가 없다고 단정하지 않는다 (추정 핀도 표시한 것으로 본다)."""
+def _marked(product: dict, at: dict, pins: list[dict]) -> tuple[list[str], list[str]]:
+    """(근처에 표시한 핀이 없는 설비, 신설·이설 후보뿐인 설비). 추정 핀도 표시한 것으로 본다."""
     none, cand = [], []
     for kind in needs_for(product)["needs"]:
         p = _pin_for(kind, at, pins)
@@ -186,6 +185,17 @@ def warn_lines(product: dict, at: dict, pins: list[dict]) -> list[str]:
             none.append(KIND_KO[kind])
         elif p.get("status") == "candidate":
             cand.append(KIND_KO[kind])
+    return none, cand
+
+
+def missing(product: dict, at: dict, pins: list[dict]) -> list[str]:
+    """제품 판정을 설치 불가로 만드는 설비: 근처에 표시한 핀이 아예 없는 것 (지예 12-22). 후보 핀은 공사 필요라 넣지 않는다."""
+    return _marked(product, at, pins)[0]
+
+
+def warn_lines(product: dict, at: dict, pins: list[dict]) -> list[str]:
+    """놓을 때 바로 띄우는 경고. 필요한 설비가 근처에 표시돼 있지 않거나 신설·이설 후보뿐일 때만."""
+    none, cand = _marked(product, at, pins)
     out = []
     if none:  # 콘센트·급수·배수 모두 모음으로 끝나 조사는 '가'
         out.append(f"근처에 표시된 {'·'.join(none)}가 없어요. 영역·설비 창에서 찍어 두거나 현장에서 확인해 주세요")

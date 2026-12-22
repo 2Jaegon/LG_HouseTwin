@@ -261,3 +261,11 @@ def test_water_things_warn_per_missing_kind():
 
 def test_candidate_only_means_work_not_existing():
     assert U.warn_lines(FRIDGE, AT, [pin("power", "candidate")]) == ["근처 콘센트는 신설·이설 후보뿐이라 공사가 필요해요"]
+
+
+# ---- 설치 불가로 보는 설비 (missing): 근처에 표시한 핀이 아예 없는 것만. 신설·이설 후보는 공사 필요라 빼지 않는다 ----
+def test_missing_lists_unmarked_needs_only():
+    assert U.missing(DW, AT, []) == ["콘센트", "급수", "배수"]
+    assert U.missing(DW, AT, [pin("power"), pin("water", "estimated")]) == ["배수"]
+    assert U.missing(DW, AT, [pin("power"), pin("water"), pin("drain", "candidate")]) == []
+    assert U.missing(FRIDGE, AT, [pin("power", xz=(5.0, 5.0))]) == ["콘센트"]

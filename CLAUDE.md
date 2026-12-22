@@ -31,7 +31,7 @@ uv run python -m worker.converter X.usdz  # USDZ → room.json 출력
   `uv run pytest tests/unit/test_fit.py -n0` · 이름으로 고르기 `-k cabinet` · 방금 실패한 것만 `--lf` · 실패한 것부터 `--ff`
 - 느린 테스트(도면 이미지 읽기·실사·실제 스캔)는 `@pytest.mark.slow`가 붙어 있어 그냥 `uv run pytest`에선 빠진다 (2분 18초 → 1분). 테스트 파일을 골라 돌리면 그 파일의 느린 테스트도 돈다. 새로 만든 테스트가 몇 초씩 걸리면 slow를 붙인다.
 - 느린 테스트까지 전부(`uv run pytest --all`)는 커밋·PR 전에 한 번만 돌린다. print·breakpoint로 디버깅할 때도 `-n0`.
-- 테스트는 켠 서버와 설정이 다르다. `tests/conftest.py`가 가상 카탈로그(`CATALOG_INCLUDE_DEMO=1`), 카탈로그 전체(`CATALOG_LINEUP=all`), 쓰기 문지기 끔(`SHARE_GATE=0`)으로 두고 `GEMINI_API_KEY`를 지운다. 테스트는 통과하는데 켠 서버에서만 다르면 이 차이부터 본다.
+- 테스트는 켠 서버와 설정이 다르다. `tests/conftest.py`가 가상 카탈로그(`CATALOG_INCLUDE_DEMO=1`), 카탈로그 전체(`CATALOG_LINEUP=all`), 쓰기 문지기 끔(`SHARE_GATE=0`), 설비 핀 없음 설치 불가 끔(`UTILITY_PIN_BLOCK=0`)으로 두고 `GEMINI_API_KEY`를 지운다. 테스트는 통과하는데 켠 서버에서만 다르면 이 차이부터 본다.
 - Windows에서 `tests/integration/test_deploy.py`가 실패하면 `bash`가 WSL로 잡힌 것이다. `C:\Program Files\Git\bin`을 PATH 앞에 둔다. 서버가 켜져 있어 `uv sync`가 막히면 `uv run --no-sync pytest`.
 - 코드 구조를 알아볼 때는 파일을 열거나 grep하기 전에 graphify 그래프부터 본다. 그래프가 가리킨 줄만 연다. 하위 에이전트에 탐색을 맡길 때도 이 규칙을 같이 적는다.
   `graphify query "질문"` · `graphify explain "이름"` · `graphify def 이름` · `graphify callers 이름` · `graphify tests 이름` · `graphify path "A" "B"` · 전체 구조는 `graphify-out/GRAPH_REPORT.md`
