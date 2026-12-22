@@ -118,7 +118,7 @@ export function mountLighting(host,ctx){
     finally{if(mine===generation){busy=false;render();}}
   };
   const startNew=key=>{if(busy)return;invalidate();endHold();selected=null;active=key;seed(null);ctx.onSelect?.(null);render();hold();};
-  const number=(key,label)=>`<label>${label}<input type="number" step="any" data-light-field="${key}" value="${esc(fields[key] ?? '')}"></label>`;
+  const number=(key,label)=>`<label data-orig="light:${esc(selected||active||'new')}">${label}<input type="number" step="any" data-light-field="${key}" value="${esc(fields[key] ?? '')}"></label>`;
   const choose=(key,label,options)=>`<label>${label}<select data-light-field="${key}"><option value="">선택해 주세요</option>${options.map(x=>`<option value="${esc(x.id)}"${fields[key]===x.id?' selected':''}>${esc(x.label || x.id)}</option>`).join('')}</select></label>`;
   const verdict=check=>{
     if(!check)return '';const all=(check.issues || []).map(i=>i.label).join('\n'),no=(check.issues || []).filter(i=>i.level==='no');

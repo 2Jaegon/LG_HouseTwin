@@ -805,7 +805,7 @@ export function makeViewer(el, handlers = {}) {
   const edgePanTick = (dt) => {
     if (!edgePan.active()) return false;
     const moving = (held?.byDrag && !held.dropping) || dragging?.moved || externalEdgeDrag;
-    if (!alive || walk || !moving || rotKey || ringDrag || stretchDrag || edgeDrag || lightDrag || wallDrag || markDrag || opDrag) { stopEdgePan(); return false; }
+    if (!alive || walk || !moving || rotKey || ringDrag || stretchDrag || insideDrag || edgeDrag || lightDrag || wallDrag || markDrag || opDrag) { stopEdgePan(); return false; }
     if (!edgePointer) return false;
     const full = renderer.domElement.getBoundingClientRect(), viewport = handlers.editorViewport?.(full) || {};
     const usable = viewport.rect || viewport.usableRect || (viewport.left != null ? viewport : full);
@@ -1274,11 +1274,39 @@ export function makeViewer(el, handlers = {}) {
   };
   let addonView = { volumes: false, open: 0 };
   let insideId = null, insideBox = null; // '안쪽' 탭에서 보는 장과 고른 칸 (장 좌표 mm)
+  let insideAxes = null, insideOnAxis = null, insideDrag = null; // 고른 칸의 X·Y·Z 축 손잡이 (cabinnerpanel.js innerAxes)와 끌 때 부를 함수
+  const insideGrips = [];
+  const AXIS_HEX = { w: 0xd9363e, h: 0x2a9d5c, d: 0x2f6fde }, AXIS_KO = { w: "너비", h: "높이", d: "깊이" };
+  const drawInsideAxes = (o) => { // 고른 칸의 움직이는 면마다 화살표 (X 빨강·Y 초록·Z 파랑). 가려도 보이게 맨 위에 그린다
+    const old = o.getObjectByName("insideAxes");
+    if (old) { old.removeFromParent(); old.traverse((m) => { m.geometry?.dispose(); m.material?.dispose(); }); }
+    if (!insideBox || !insideAxes || !insideOnAxis) return;
+    const g = new THREE.Group(), up = new THREE.Vector3(0, 1, 0);
+    g.name = "insideAxes";
+    for (const a of ["w", "h", "d"]) {
+      const ax = insideAxes[a];
+      if (!ax) continue;
+      const hg = new THREE.Group(), mat = new THREE.MeshBasicMaterial({ color: AXIS_HEX[a], depthTest: false, depthWrite: false, transparent: true });
+      hg.position.set(...ax.at.map((v) => v / 1000));
+      hg.quaternion.setFromUnitVectors(up, new THREE.Vector3(...ax.dir));
+      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 0.17, 12), mat), tip = new THREE.Mesh(new THREE.ConeGeometry(0.034, 0.07, 18), mat);
+      const dot = new THREE.Mesh(new THREE.SphereGeometry(0.022, 16, 12), mat), grip = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.28, 8), new THREE.MeshBasicMaterial({ visible: false }));
+      shaft.position.y = 0.085; tip.position.y = 0.205; grip.position.y = 0.13;
+      grip.userData.innerAxis = a;
+      for (const m of [shaft, tip, dot, grip]) { m.raycast = () => {}; m.renderOrder = 8; m.userData.ownMaterial = true; } // 고르기에는 안 걸리고 insideAxisAt만 본다
+      hg.add(shaft, tip, dot, grip);
+      g.add(hg);
+      insideGrips.push(grip);
+    }
+    o.add(g);
+  };
   const drawInsideCell = () => { // 고른 칸을 옅은 상자로. 고르기(raycast)에 걸리지 않는다
+    insideGrips.length = 0;
     products.traverse((o) => {
       if (!o.userData.cab || !o.userData.inside) return;
       const old = o.getObjectByName("insideCell");
       if (old) { old.removeFromParent(); old.geometry.dispose(); old.material.dispose(); }
+      drawInsideAxes(o);
       if (!insideBox) return;
       const [x0, y0, z0, x1, y1, z1] = insideBox.map((v) => v / 1000);
       const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0 - 0.004, y1 - y0 - 0.004, z1 - z0 - 0.004),
@@ -1290,10 +1318,10 @@ export function makeViewer(el, handlers = {}) {
     wakeAt = performance.now() + 500;
   };
   const closedCab = (shoot) => { // 사진에는 '안쪽' 탭에서 떼어 둔 문을 달고 찍는다
-    const id = insideId, box = insideBox;
+    const id = insideId, box = insideBox, axes = insideAxes, onAxis = insideOnAxis;
     if (!id) return shoot();
     api.setCabInside(null);
-    try { return shoot(); } finally { api.setCabInside(id, box); }
+    try { return shoot(); } finally { api.setCabInside(id, box, axes, onAxis); }
   };
   const productBox = (p, { selected = false, preview = false } = {}) => {
     const [w, h, d] = p.size_m;
@@ -1781,6 +1809,53 @@ export function makeViewer(el, handlers = {}) {
     knobRimMat.color.setHex(RING_HEX);
     if (g.moved && g.now) handlers.onStretchEnd?.(g.base, g.now, g.axis);
   };
+  // ---- 맞춤장 안쪽 칸 축 손잡이 끌기: 축을 따라 끈 거리만큼 그 치수가 바뀐다 (5 mm씩, Alt는 1 mm) ----
+  const insideAxisAt = (e) => {
+    if (!insideGrips.length || !insideOnAxis || walk) return null;
+    setNdc(e);
+    const hits = [];
+    for (const g of insideGrips) if (g.parent?.parent?.parent) THREE.Mesh.prototype.raycast.call(g, ray, hits);
+    hits.sort((p, q) => p.distance - q.distance);
+    return hits[0]?.object.userData.innerAxis || null;
+  };
+  const axisT = (e, o, d) => { // 커서 광선과 축 직선이 가장 가까운 축 위 자리 (m). 축을 똑바로 보고 있으면 null
+    setNdc(e);
+    const r = ray.ray, w0 = r.origin.clone().sub(o), b = r.direction.dot(d), den = 1 - b * b;
+    return den < 1e-4 ? null : (w0.dot(d) - b * w0.dot(r.direction)) / den;
+  };
+  const startInside = (e, a) => {
+    const grip = insideGrips.find((g) => g.userData.innerAxis === a), ax = insideAxes?.[a];
+    if (!grip || !ax) return;
+    grip.updateWorldMatrix(true, false);
+    const o = grip.parent.getWorldPosition(new THREE.Vector3()), d = new THREE.Vector3(0, 1, 0).applyQuaternion(grip.parent.getWorldQuaternion(new THREE.Quaternion())).normalize();
+    const t0 = axisT(e, o, d);
+    if (t0 == null) return;
+    insideDrag = { a, o, d, t0, ax: { ...ax }, v: ax.mm, moved: false };
+    ctl.enabled = false;
+    renderer.domElement.setPointerCapture?.(e.pointerId);
+    renderer.domElement.style.cursor = "grabbing";
+  };
+  const moveInside = (e) => {
+    const g = insideDrag, t = axisT(e, g.o, g.d);
+    if (t == null) return;
+    const raw = g.ax.mm + (t - g.t0) * 1000, v = Math.min(g.ax.max, Math.max(g.ax.min, e.altKey ? Math.round(raw) : Math.round(raw / 5) * 5));
+    const box = el.getBoundingClientRect(), f = (n) => Math.round(n).toLocaleString("ko-KR");
+    ringChip.textContent = `${AXIS_KO[g.a]} ${f(v)} mm${v !== g.ax.orig ? ` · 원래 ${f(g.ax.orig)}` : ""}`;
+    ringChip.style.left = `${e.clientX - box.left + 16}px`;
+    ringChip.style.top = `${e.clientY - box.top - 34}px`;
+    ringChip.hidden = false;
+    if (v === g.v) return;
+    g.v = v; g.moved = true;
+    insideOnAxis?.(g.a, v, false);
+  };
+  const endInside = () => {
+    const g = insideDrag;
+    insideDrag = null;
+    ctl.enabled = true;
+    ringChip.hidden = true;
+    renderer.domElement.style.cursor = "";
+    if (g.moved) insideOnAxis?.(g.a, g.v, true);
+  };
   // ---- 벽 고치기 테두리 손잡이: 고른 창·문·벽의 테두리를 잡고 끌어 크기를 바꾼다 (지예 12-15: 슬라이더 말고) ----
   // f: {key, start:[x,z], end:[x,z], thick, rect:{l,r,b,t} mm (벽 시작에서 벽 따라, 바닥에서), edges:["l","r","b","t"] 중 끌 수 있는 변}
   const edgeG = new THREE.Group();
@@ -1941,6 +2016,8 @@ export function makeViewer(el, handlers = {}) {
     if (held) { down = { x: e.clientX, y: e.clientY, hit: null, p: null, held: true }; return; }
     const edge = edgeAt(e);
     if (edge) { e.preventDefault(); startEdge(e, edge); return; }
+    const axisHit = insideAxisAt(e);
+    if (axisHit) { e.preventDefault(); startInside(e, axisHit); if (insideDrag) return; }
     const end = stretchAt(e);
     if (end) { e.preventDefault(); startStretch(e, end); return; }
     if (ringAt(e)) { e.preventDefault(); startRing(e); return; }
@@ -2054,6 +2131,7 @@ export function makeViewer(el, handlers = {}) {
       handlers.onWallHover?.(name ? (wallChainMode ? wallChainInfo().byId.get(name)?.wall_id || name : name) : null);
     }
     if (edgeDrag) { moveEdge(e); return; }
+    if (insideDrag) { moveInside(e); return; }
     if (stretchDrag) { moveStretch(e); return; }
     if (ringDrag) { moveRing(e); return; }
     if (lightDrag) {
@@ -2179,6 +2257,7 @@ export function makeViewer(el, handlers = {}) {
       return;
     }
     if (edgeDrag) { down = null; endEdge(); return; }
+    if (insideDrag) { down = null; endInside(); return; }
     if (stretchDrag) { down = null; endStretch(); return; }
     if (ringDrag) { down = null; endRing(); return; }
     if (opDrag) {
@@ -2427,11 +2506,13 @@ export function makeViewer(el, handlers = {}) {
       if (changed || moved) invalidateOcclusion();
       if (insideId && changed) drawInsideCell();
     },
-    /** 맞춤장 하나를 문·서랍 앞판 없이 보여 주고 고른 칸(box, 장 좌표 mm)을 표시한다. id가 null이면 원래대로 */
-    setCabInside(id, box = null) {
-      if (id === insideId && JSON.stringify(box) === JSON.stringify(insideBox)) return;
+    /** 맞춤장 하나를 문·서랍 앞판 없이 보여 주고 고른 칸(box, 장 좌표 mm)을 표시한다. id가 null이면 원래대로.
+     *  axes(cabinnerpanel.js innerAxes)와 onAxis(축, mm, 놓았나)가 있으면 칸에 X·Y·Z 축 손잡이를 달아 끌어서 고친다 (지예 12-22) */
+    setCabInside(id, box = null, axes = null, onAxis = null) {
+      insideOnAxis = id ? onAxis : null;
+      if (id === insideId && JSON.stringify(box) === JSON.stringify(insideBox) && JSON.stringify(axes) === JSON.stringify(insideAxes)) return;
       const swap = id !== insideId;
-      insideId = id; insideBox = box;
+      insideId = id; insideBox = box; insideAxes = id ? axes : null;
       if (swap && last?.list) this.setPlacements(last.list, last.selectedId);
       drawInsideCell();
     },

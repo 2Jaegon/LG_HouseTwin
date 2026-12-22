@@ -3,6 +3,7 @@
 // 보던 자리·고른 칸·저장 전 값은 부르는 쪽이 들고 있는 st {key, line, cell, draft}에 둔다 (판을 다시 그려도 그대로).
 import { cells, evenly, linesOf, maxCount, maxDepth, maxSize, MIN_MM, regions, setCount, setDepth, setSize, withLines } from "./cabinner.js";
 import { esc } from "./core.js";
+import { origOf } from "./origval.js";
 
 const n0 = (v) => Math.round(v).toLocaleString("ko-KR");
 const REGION = { main: "안쪽", drawers: "서랍", niche: "오픈 칸", up: "위 칸", low: "아래 칸", l: "왼쪽", r: "오른쪽", u: "위 칸", m: "TV 아래", front: "앞쪽", back: "뒤쪽" };
@@ -27,6 +28,39 @@ export function innerBox(cab, st) {
   if (!c) return null;
   const z1 = s.region.box[5], z0 = s.region.box[2], back = s.region.dir < 0, m = s.region.box[0] + s.region.box[3];
   return back ? [m - c.x1, c.y0, z0, m - c.x0, c.y1, z0 + c.d] : [c.x0, c.y0, z1 - c.d, c.x1, c.y1, z1];
+}
+
+/** 처음 값을 기억할 범위: 장·자리·칸마다 (origval.js) */
+const origScope = (st, s) => `cab:${st?.id ?? "-"}:in:${s.key}:${s.line}-${s.cell}`;
+
+/** 3D 축 손잡이로 고칠 수 있는 고른 칸의 치수 (지예 12-22: 장 안쪽은 X·Y·Z 축을 끌어서).
+ *  {w, h, d}: 칸이 하나라 장을 따라가는 축은 null, 아니면 {mm 지금, min, max, orig 처음 값, dir 값이 커질 때 움직이는 쪽, at 손잡이 자리 (장 좌표 mm)}
+ *  선반 칸은 위에서부터, 서랍 단도 위에서부터 쌓여 높이를 키우면 밑면이 내려가고, 너비는 왼쪽부터라 오른쪽 면이, 깊이는 앞에서부터라 뒷면이 움직인다 (뒤쪽 서랍은 거울) */
+export function innerAxes(cab, st = {}) {
+  const s = innerSel(cab, st), b = s && innerBox(cab, st);
+  if (!b) return null;
+  const c = s.all.find((q) => q.line === s.line && q.cell === s.cell), isShelf = s.region.type === "shelf", back = s.region.dir < 0;
+  const n = { [isShelf ? "w" : "h"]: [s.lines.length, maxSize(s.region, s.lines)], [isShelf ? "h" : "w"]: [s.lines[s.line].cells.length, maxSize(s.region, s.lines, s.line)] };
+  const cx = (b[0] + b[3]) / 2, cy = (b[1] + b[4]) / 2, zf = back ? b[2] : b[5], scope = origScope(st, s);
+  const one = (a, max, dir, at) => { const mm = Math.round(c[a]); return { mm, min: MIN_MM, max: Math.floor(max), orig: origOf(scope, `ci-mm=${a}`) ?? mm, dir, at }; };
+  return {
+    w: n.w[0] < 2 ? null : one("w", n.w[1], [back ? -1 : 1, 0, 0], [back ? b[0] : b[3], cy, zf]),
+    h: n.h[0] < 2 ? null : one("h", n.h[1], [0, -1, 0], [cx, b[1], zf]),
+    d: one("d", maxDepth(s.region), [0, 0, back ? 1 : -1], [cx, cy, back ? b[5] : b[2]]),
+  };
+}
+
+/** 고른 칸의 한 치수를 v mm로 바꾼 새 inner (숫자 칸과 같은 계산). 못 바꾸면 null */
+function cellEdit(cab, st, a, v) {
+  const s = innerSel(cab, st), big = (s.region.type === "shelf") === (a === "w");
+  const lines = a === "d" ? setDepth(s.region, s.lines, v, s.line, s.cell) : big ? setSize(s.region, s.lines, v, s.line) : setSize(s.region, s.lines, v, s.cell, s.line);
+  return lines ? withLines(s.cab, s.key, lines) : null;
+}
+
+/** 3D 축 끌기: 범위 밖이면 끝 값에 붙인다. 장을 따라가는 축이면 null */
+export function innerAxisEdit(cab, st, a, v) {
+  const ax = innerAxes(cab, st)?.[a];
+  return ax ? cellEdit(cab, st, a, Math.min(ax.max, Math.max(ax.min, Math.round(v)))) : null;
 }
 
 // 장 정면 그림 (크기 비율 그대로). sel이 있으면 그 자리의 칸을 누를 수 있다
@@ -105,7 +139,7 @@ export function cabInnerHtml(cab, st = {}) {
     <div class="ci-steps">${isShelf
       ? step("line", "가로 칸", s.lines.length, maxCount(s.region, s.lines), "세로판을 세워 옆으로 나눠요") + step("cell", many ? `${s.line + 1}번째 줄 세로 칸` : "세로 칸", ln.cells.length, maxCount(s.region, s.lines, s.line), "선반을 놓아 위아래로 나눠요")
       : step("line", "서랍 단", s.lines.length, maxCount(s.region, s.lines), "서랍을 위아래로 나눠요") + step("cell", many ? `${s.line + 1}번째 단 좌우 칸` : "좌우 칸", ln.cells.length, maxCount(s.region, s.lines, s.line), "이 단을 옆으로 나눠요")}</div>
-    <div class="ci-fields" role="group" aria-label="고른 칸 치수">${field("w", "너비")}${field("h", "높이")}${field("d", "깊이")}</div>
+    <div class="ci-fields" role="group" aria-label="고른 칸 치수" data-orig="${esc(origScope(st, s))}">${field("w", "너비")}${field("h", "높이")}${field("d", "깊이")}</div>
     <div class="ci-acts"><button type="button" class="ghost small" data-ci-even title="칸 수는 두고 모든 칸을 같은 크기로 맞춰요">고르게 나누기</button><button type="button" class="ghost small" data-ci-reset title="이 장의 기본 칸으로 되돌려요"${s.cab.parts?.inner?.[s.key] ? "" : " disabled"}>처음대로</button></div>
   </div>`;
 }
@@ -153,13 +187,21 @@ export function wireCabInner(slot, cab, st, on) {
     })));
     slot.querySelectorAll("[data-ci-mm]").forEach((el) => (el.onchange = () => setTimeout(() => { // 다음 칸으로 초점이 옮겨 간 뒤에 다시 그린다
       if (!el.isConnected) return; // 판이 다시 그려지며 떨어져 나온 칸. 치던 값은 새 칸이 이어받았다
-      const a = el.dataset.ciMm, v = el.value === "" ? null : Number(el.value), s = innerSel(cab, st), big = (s.region.type === "shelf") === (a === "w");
-      const ok = edit(() => a === "d" ? setDepth(s.region, s.lines, v, s.line, s.cell) : big ? setSize(s.region, s.lines, v, s.line) : setSize(s.region, s.lines, v, s.cell, s.line));
-      if (!ok) { const f = slot.querySelector(`[data-ci-mm="${a}"]`); if (f) f.value = f.defaultValue; on.toast(`${MIN_MM}~${el.max} mm 사이로 넣어 주세요`, true); }
+      const a = el.dataset.ciMm, inner = cellEdit(cab, st, a, el.value === "" ? null : Number(el.value));
+      if (inner) save(inner); else draw();
+      if (!inner) { const f = slot.querySelector(`[data-ci-mm="${a}"]`); if (f) f.value = f.defaultValue; on.toast(`${MIN_MM}~${el.max} mm 사이로 넣어 주세요`, true); }
     })));
     const even = slot.querySelector("[data-ci-even]"), reset = slot.querySelector("[data-ci-reset]");
     if (even) even.onclick = () => edit((s) => evenly(s.region, s.lines));
     if (reset) reset.onclick = () => { const s = innerSel(cab, st); save(withLines(s.cab, s.key, null)); };
+  };
+  // 3D 축 손잡이 (viewer.setCabInside의 onAxis): 끄는 동안은 그림만, 놓으면 저장
+  st.axis = (a, v, done) => {
+    const inner = innerAxisEdit(cab, st, a, v);
+    if (!inner) return;
+    if (done) { save(inner); return; }
+    clearTimeout(st.timer);
+    st.draft = inner; draw(); on.view?.();
   };
   wire();
 }

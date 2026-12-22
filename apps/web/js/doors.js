@@ -199,7 +199,7 @@ export function mountDoors(ctx) {
       : seg("open_to", draft.open_to, [["start", "벽 시작 쪽"], ["end", "벽 끝 쪽"]]);
     const faceSeg = seg("face", draft.face, [["left", "왼쪽 면"], ["right", "오른쪽 면"]]);
     const pk = draft.pocket || {};
-    const pocketHtml = draft.operation === "pocket" ? `<div class="dr-pocket"><b>포켓 공간 (현장에서 확인한 값만)</b>
+    const pocketHtml = draft.operation === "pocket" ? `<div class="dr-pocket" data-orig="door:${esc(openId)}"><b>포켓 공간 (현장에서 확인한 값만)</b>
       <label>포켓 길이 <input type="number" data-pk="length_mm" min="100" max="6000" step="10" value="${esc(pk.length_mm ?? "")}"> mm</label>
       <label>포켓 안쪽 폭 <input type="number" data-pk="depth_mm" min="10" max="400" step="1" value="${esc(pk.depth_mm ?? "")}"> mm <span class="dr-note">(문짝 길 ${Math.round(m.pocket?.slot_w || 0)} mm 이상)</span></label>
       <label><input type="checkbox" data-pk="structure_ok" ${pk.structure_ok ? "checked" : ""}> 벽 속 빈 공간·구조를 확인했어요</label>

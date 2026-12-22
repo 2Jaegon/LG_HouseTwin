@@ -259,7 +259,7 @@ export function cabPanelHtml({ x, app, product, kind, finishes, candidates = [],
       <p class="cab-sub">수납장</p><div class="cab-attach" title="고른 쪽에 붙여 한 세트로 묶어요. 하나를 끌면 같이 움직여요">${ATTACH_KINDS.map(([k, l]) => `<button class="ghost small" data-attach="${k}">${l}</button>`).join("")}</div>
       <p class="cab-sub">문 없는 오픈 칸</p><div class="cab-attach open" title="문 없이 깊이만 있는 칸이에요">${ATTACH_OPEN.map(([k, l]) => `<button class="ghost small" data-attach="${k}">${l}</button>`).join("")}</div>
       <p class="cab-sub">빌트인 가전 장</p><div class="cab-attach built" title="넣을 제품부터 고르면 그 설치 규격대로 장 크기를 정해요">${ATTACH_BUILT.map(([k, l]) => `<button class="ghost small" data-attach="${k}">${l}</button>`).join("")}</div>`;
-  return `<div class="cab-panel">
+  return `<div class="cab-panel" data-orig="cab:${esc(x.placement_id)}">
     <div class="cab-head"><div><span class="cab-kicker">맞춤장</span><h2 class="insp-name">${esc(kind?.label || KIND_LABEL[c.kind])}</h2></div>
       <button class="ghost small insp-close" id="inspClose" aria-label="선택 풀기">닫기</button></div>
     ${paneTabs("맞춤장 편집", tabs, on)}
