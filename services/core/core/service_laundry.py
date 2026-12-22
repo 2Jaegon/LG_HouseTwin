@@ -131,7 +131,7 @@ class LaundryMixin:
         self._rejudge_all(room,p)
         for item in (lower,upper):
             for reason in item.get("reasons") or []:
-                if reason.get("verdict")=="no_fit":
+                if reason.get("verdict")=="no_fit" and reason.get("code")!=self.UTILITY_CODE:  # 설비 핀 없음은 적층을 막지 않는다 (판정에만)
                     review["checks"].append({**reason,"status":"blocked"})
                     review["status"]="blocked"
         if review["status"]=="blocked":

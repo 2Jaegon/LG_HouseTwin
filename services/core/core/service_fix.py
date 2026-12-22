@@ -54,7 +54,7 @@ class FixMixin:
             mine["env_m"] = env
         q["scene_state"]["placements"] = pls + [mine]
         for y in pls:
-            if (y.get("verdict") == "no_fit" or not y.get("size_m") or is_flat(y.get("sku"))
+            if (self.space_verdict(y) == "no_fit" or not y.get("size_m") or is_flat(y.get("sku"))
                     or (pid_self and pid_self in (y.get("on"), y.get("in_cab"), y.get("host_of"), y.get("stack_on")))
                     or math.dist(y["center_xz"], me["center_xz"]) > NEIGHBOUR_M):
                 continue
