@@ -2502,5 +2502,45 @@
 },
 "note_counts": {
 "p_001": 1
+},
+"home": {
+"pending": false,
+"profile": {},
+"owned": [],
+"pins": [
+{
+"pin_id": "pin_1",
+"kind": "power",
+"status": "existing",
+"xz": [
+2.9,
+0.1
+],
+"height_m": 0.3,
+"space": "kitchen"
+},
+{
+"pin_id": "pin_2",
+"kind": "water",
+"status": "estimated",
+"xz": [
+3.9,
+0.1
+],
+"height_m": 0.5,
+"space": "kitchen"
+},
+{
+"pin_id": "pin_3",
+"kind": "drain",
+"status": "candidate",
+"xz": [
+4.3,
+0.1
+],
+"height_m": 0.4,
+"space": "kitchen"
+}
+]
 }
 }

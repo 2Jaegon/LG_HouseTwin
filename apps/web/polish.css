@@ -537,6 +537,8 @@ button.link:hover { background: none; color: var(--lg-deep); }
 .tech-seg { position: absolute; z-index: 2; top: 20px; left: 20px; display: inline-flex; padding: 3px; gap: 2px; background: var(--sheet); border-radius: 999px; box-shadow: var(--shadow-sheet); }
 .tech-seg button { min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: none; color: var(--graphite); font-weight: 600; }
 .tech-seg button[aria-pressed="true"] { background: var(--ink); color: var(--sheet); }
+.tech-util { position: absolute; z-index: 2; top: 20px; right: 20px; min-height: 42px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--sheet); color: var(--ink); font-weight: 600; box-shadow: var(--shadow-sheet); }
+.tech-util[aria-pressed="true"] { background: var(--ink); color: var(--sheet); }
 .tech-side { padding: 16px; max-height: calc(clamp(420px, 64vh, 720px) + 20px); overflow: auto; }
 .side-h { display: flex; align-items: baseline; gap: 6px; margin: 0 0 10px; font-size: 16px; font-weight: 700; word-break: keep-all; }
 .side-h.sm { margin-top: 18px; font-size: var(--t-sm); }
@@ -551,6 +553,11 @@ button.link:hover { background: none; color: var(--lg-deep); }
 .side-verdict { margin: 0 0 6px; font-size: var(--t-sm); word-break: keep-all; }
 .tech-side .ic-checks { margin: 8px 0 12px; }
 .tech-side p.mono { margin: 0 0 10px; font-size: var(--t-sm); }
+.wall-measure { margin: 4px 0 6px; }
+.wm-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.wm-cell { display: grid; gap: 4px; margin: 0; font-size: var(--t-xs); color: var(--graphite); }
+.wm-cell input { width: 100%; min-width: 0; min-height: 44px; }
+.wm-act { gap: 8px; margin-top: 10px; }
 .badge.kind { background: var(--line-soft); color: var(--graphite); }
 .badge.kind.inst { background: var(--ink); color: var(--sheet); }
 .badge.note { background: var(--sheet); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); } /* 판정색과 헷갈리지 않게 무채색 */
@@ -596,6 +603,7 @@ button.link:hover { background: none; color: var(--lg-deep); }
   .tech-stage .viewer, .tech-planbox .plan { height: 56vh; }
   .tech-side { max-height: none; }
   .tech-seg { top: 16px; left: 16px; }
+  .tech-util { top: 16px; right: 16px; }
   /* 벽 표는 벽마다 한 묶음: 이름 / 스캔 두 값 / 잴 값 셋 / 저장 */
   .wall-table thead { display: none; }
   .wall-table, .wall-table tbody { display: block; }
