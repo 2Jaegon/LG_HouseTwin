@@ -76,6 +76,10 @@ test("막 만든 집처럼 가진 영역이 없으면 창 안에 채우는 중 �
   const p = openHomePanel({ pid: "p1", room, placements: [], first: true, initial: { home, zones: [] } });
   assert.equal(body.length, 1, "창은 바로 붙는다");
   assert.match(body[0].innerHTML, /hp-loading/, "영역을 채우는 동안은 채우는 중 표시");
+  // 지예(12-22): 채우는 중 그림은 오른쪽 칸 구석이 아니라 창 가운데에 크게
+  const side = body[0].innerHTML.match(/<aside class="hp-side"[\s\S]*?<\/aside>/)?.[0] || "";
+  assert.doesNotMatch(side, /hp-loading/, "채우는 중 그림은 오른쪽 칸 안에 두지 않는다");
+  assert.match(body[0].innerHTML, /<div class="hp-main">[\s\S]*class="hp-loading"/, "평면도·오른쪽 칸을 덮는 가운데 덮개로 띄운다");
   let n = 0;
   answer = () => [home, [], { zones }][n++];
   await serve();
