@@ -1906,13 +1906,13 @@ export async function customer(pid) {
       viewer.load(apiUrl(`/api/projects/${pid}/files/scene.glb`));
     }
   };
-  const saveRunScene = (resp) => {
+  const saveRunScene = (resp, { wallColorsOnly = false } = {}) => {
     const owned = resp.scene_state.home?.owned;
     if (homeInfo && owned && JSON.stringify(owned) !== JSON.stringify(realState?.home?.owned)) {
       homeInfo = { ...homeInfo, owned };
     }
     realState = resp.scene_state;
-    setRunScene(realState);
+    setRunScene(wallColorsOnly ? { ...project.scene_state, wall_colors: realState.wall_colors } : realState);
     if (Number.isInteger(resp.version)) project.version = resp.version;
     document.dispatchEvent(new Event("lgb:changed"));
   };
@@ -3065,8 +3065,14 @@ export async function customer(pid) {
     }
     if (step.kind === "asmUndo" || step.kind === "asmRedo") { // 하우니 안 적용: 서버에 남긴 그 전 주방으로 한 번에 (치운 장까지)
       const redo = step.kind === "asmRedo";
-      const ok = await post(`/api/projects/${pid}/assembly/${redo ? "redo" : "undo"}`, {}).then(r=>{runEd?.assemblyRestored?.(r);return true;}, () => false);
-      return ok ? { kind: redo ? "asmUndo" : "asmRedo" } : null;
+      const ok = await post(`/api/projects/${pid}/assembly/${redo ? "redo" : "undo"}`, {}).then(r => {
+        if (runEd && step.wallPaint) {
+          saveRunScene(r, { wallColorsOnly: true });
+          draw();
+        } else runEd?.assemblyRestored?.(r);
+        return true;
+      }, () => false);
+      return ok ? { ...step, kind: redo ? "asmUndo" : "asmRedo" } : null;
     }
     let id = liveId(step.id);
     if (step.plan_builtin_source) {
@@ -3210,7 +3216,7 @@ export async function customer(pid) {
     viewer.cancelHold(); selBad = null; dropNudge();
     const outcome = {};
     const back = await applyStep(step, outcome);
-    if(fromAssemblyEditor&&!back){toast('장 마감을 복원하지 못했어요. 다시 시도해 주세요',true);return false;}
+    if(fromAssemblyEditor&&!back){toast(step.wallPaint?'벽 색을 복원하지 못했어요. 다시 시도해 주세요':'장 마감을 복원하지 못했어요. 다시 시도해 주세요',true);return false;}
     if(fromAssemblyEditor)from.pop();
     if (back) { to.push(back); if (to.length > UNDO_MAX) to.shift(); }
     syncUndo();
@@ -6309,6 +6315,14 @@ export async function customer(pid) {
     toast(name ? `${name} ${what} 색을 바꿨어요` : manyPlaces() ? `집 전체 ${what} 색을 바꿨어요` : `${what} 색을 바꿨어요`);
     await refresh(true);
   };
+  const paintWall = async (finish_id, tone, wall_id) => {
+    const result = await post(`/api/projects/${pid}/finishes`, { finish_id, tone, wall_id, remember: true });
+    remember({ kind: "asmUndo", wallPaint: true });
+    if (runEd) {
+      saveRunScene(result, { wallColorsOnly: true });
+      draw();
+    } else await refresh(true);
+  };
   // 칠할 곳 이름: 영역 이름, 영역이 없으면 방 이름 (roomGroups)
   const roomLabel = (rid) => roomGroups(PL().places, zones || []).flatMap((g) => g.items).find((i) => i.room_id === rid)?.name || "";
   const pickPaintRoom = (rid) => {
@@ -6412,6 +6426,7 @@ export async function customer(pid) {
     showKind: (kind) => { if (finTab !== kind) document.querySelector(`#decorLib [data-pane-tab="${kind}"]`)?.click(); },
     swatch: (fid, hex) => shown(document.querySelector(`#decorLib [data-fin="${CSS.escape(fid)}"][data-tone="${CSS.escape(hex)}"]`)),
     paint: (fid, hex, rid) => paintFinish(fid, hex, rid),
+    paintWall,
     batch: async (fn) => { const steps = []; captureSteps = steps; try { await fn(); } finally { captureSteps = null; if (steps.length) remember({ kind: "multi", steps: steps.reverse() }); } },
     // 맞춤장 짜기 (포인터로 고른 벽): 양쪽 중 고른 쪽으로 다시 묻기 → 서버가 짠 안 → 설계 창 → '변경 저장'
     cabAgain: (c, toward) => post(`/api/projects/${pid}/assist`, { prompt: c.prompt, kitchen_active: kit.active(),

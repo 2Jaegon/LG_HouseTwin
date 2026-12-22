@@ -104,6 +104,25 @@ test('벽지 칠하기: 탭·칠할 곳·벽지·색 차례로 누르고 고른 
   assert.match(box.innerHTML, /거실 벽지를 칠했어요/);
 });
 
+test('벽 하나는 색 칩을 눌렀을 때만 고른 벽 ID로 칠한다', async () => {
+  const button = { dataset: { ag: '0' } };
+  const box = { innerHTML: '', append(slot) { this.slot = slot; }, insertAdjacentHTML(_, h) { this.innerHTML += h; } };
+  globalThis.document.createElement = () => ({ querySelectorAll: () => [button], querySelector: () => ({}) });
+  const calls = [];
+  const flow = agentFlow({ paintWall: (...args) => calls.push(args) });
+  const pending = flow.start(box, { action: 'paint', wall_id: 'w5', message: '이 벽만 바꿀게요.', questions: [
+    { key: 'tone', question: '이 벽을 어떤 색으로 바꿀까요?', choices: [
+      { id: 'w1:#AB927C', finish_id: 'w1', hex: '#AB927C', label: '웜 베이지', recommended: true },
+    ] },
+  ] });
+  assert.match(box.slot.innerHTML, /어떤 색/);
+  assert.deepEqual(calls, []);
+  button.onclick();
+  await pending;
+  assert.deepEqual(calls, [['w1', '#AB927C', 'w5']]);
+  assert.match(box.innerHTML, /선택한 벽을 웜 베이지/);
+});
+
 // 포인터로 고른 벽 "#벽 냉장고를 포함한 맞춤장": 묻고(고를 게 하나면 바로) → 서버가 짠 안 → 커서가 설계 창에 장을 하나씩 놓고 판정을 본 뒤, 대화는 이어 간다
 const cabNode = () => ({ innerHTML: '', className: '', style: {}, children: [], classList: { add() {}, remove() {} }, isConnected: false,
   setAttribute() {}, remove() {}, append(c) { this.children.push(c); }, insertAdjacentHTML(_, h) { this.innerHTML += h; },

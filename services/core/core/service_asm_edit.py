@@ -149,6 +149,7 @@ class AsmEditMixin:
         self._rejudge_all(room, p)
         self._save_project(p, expected_version=expected_version)
         out = self._rebuild(pid)
+        out["version"] = self.get_project(pid)["version"]
         out["history"] = {"undo": len(h["past"]), "redo": len(h["future"])}
         return out
 

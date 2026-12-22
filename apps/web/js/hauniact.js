@@ -103,7 +103,7 @@ export async function cursorRun(deps, fn, opt = {}) {
  *  spotScreen(xz) 3D 자리의 화면 좌표(보이게 돌린 뒤), placed(id) 화면 좌표, remove(id), place(sku, spot) → 배치, batch(fn) 되돌리기 한 번,
  *  name(sku) 제품 이름.
  *  칠하기: finishTab()·openFinish() 벽지·바닥 탭, placeChip(id)·pickPlace(id) 칠할 곳, kindTab(kind)·showKind(kind) 벽지/바닥,
- *  swatch(finish, hex) 색 칩, paint(finish, hex, place) 칠하기(되돌리기 한 번) */
+ *  swatch(finish, hex) 색 칩, paint(finish, hex, place) 영역 칠하기, paintWall(finish, hex, wallId) 벽 하나 칠하기 */
 export function agentFlow(deps) {
   let acting = false, drop = null; // drop: 묻던 질문을 버린다 (답 안 하고 새로 말하면)
   const ask = (box, q, step, total) => new Promise((ok, no) => {
@@ -179,6 +179,14 @@ export function agentFlow(deps) {
 
   // 벽지·바닥 칠하기: 칠할 곳·색을 묻고, 커서가 벽지·바닥 탭 → 칠할 곳 → 벽지/바닥 → 색을 차례로 누른다
   async function paintRun(box, d) {
+    if (d.wall_id) {
+      const { choice: tone } = await ask(box, d.questions[0], 1, 1);
+      if (deps.alive?.() === false) return;
+      acting = true;
+      await deps.paintWall(tone.finish_id, tone.hex, d.wall_id);
+      box.insertAdjacentHTML("beforeend", `<p>선택한 벽을 ${esc(tone.label)} 색으로 바꿨어요. 되돌리기 한 번이면 원래대로 돌아가요.</p>`);
+      return;
+    }
     const { picked, answer } = answerer(box);
     const total = d.questions.length;
     let n = 0;

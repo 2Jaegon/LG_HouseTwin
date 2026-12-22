@@ -26,6 +26,7 @@ class TargetEdit(BaseModel):
     forward_cm: float = Field(0, ge=-1000, le=1000, description="대상 앞쪽 +, 뒤쪽(등 쪽) - (cm)")
     turn_deg: float = Field(0, ge=-360, le=360, description="위에서 볼 때 시계 방향 +, 반시계 - (도)")
     finish_kind: Literal["wall", "floor"] | None = Field(None, description="paint에서 바꿀 벽 또는 바닥")
+    finish_scope: Literal["wall", "area"] | None = Field(None, description="번호로 고른 벽만 또는 명시적으로 요청한 방·영역 전체")
     finish_temperature: Literal["warm", "cool"] | None = Field(None, description="의도한 색감이 따뜻한지 차가운지")
 
 
@@ -34,6 +35,8 @@ SYSTEM = """고객이 집 3D 화면에서 고른 대상(#번호)을 어떻게 �
 cabinet(그 자리에 맞춤장·수납장·붙박이장을 설계하거나 만들기), paint(벽·바닥의 색이나 마감 변경), 그 밖은 none.
 벽·문·창·영역을 가리키며 '벽 색 따뜻하게 바꿔줘', '이 벽을 좀 더 포근한 톤으로'라고 하면
 paint, finish_kind=wall, finish_temperature=warm을 반환한다. 바닥재를 바꾸라는 말이면 finish_kind=floor다.
+벽을 하나 골랐고 '이 벽' 또는 고른 벽의 색을 말하면 finish_scope=wall이다. 방·영역 전체 벽지를
+바꾸라는 말이면 finish_scope=area다. 벽의 위치를 설명하는 방 이름만으로 범위를 넓히지 않는다.
 색·마감만 바꾸는 요청에서 cabinet을 고르지 않는다. 가전이나 장을 고른 경우 그 자체의 색은 paint 범위가 아니다.
 move는 말한 거리만 cm로. 왼쪽·오른쪽은 대상 앞에 서서 볼 때 기준. 거리를 말하지 않았으면 0.
 rotate는 말한 각도. 각도를 말하지 않았으면 90, 반대로·뒤로 돌리면 180, 왼쪽(반시계)으로 돌리면 음수.

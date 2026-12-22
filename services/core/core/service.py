@@ -2119,9 +2119,10 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         return [o for o in sinks if o.object_id not in basins]
 
     def apply_finish(self, pid: str, finish_id: str, tone: str | None = None, room_id: str | None = None,
-                     remember: bool = False) -> dict:
+                     remember: bool = False, *, wall_id: str | None = None) -> dict:
         """실제 벽지·바닥재를 집 전체(벽·바닥) 또는 방·그린 영역 하나에 적용. 3D 색은 그 톤(근사색), 질감은 웹이 finish_ids로 그린다.
         room_id(방 또는 영역 id)가 있으면 벽지는 그곳 벽면만(scene_state.room_finishes), 바닥재는 그곳 바닥만(room_floors).
+        wall_id가 있으면 지정한 벽 하나의 색만(scene_state.wall_colors) 바꾼다.
         집 전체로 칠하면 방마다 칠한 것은 지운다.
         remember면 칠하기 전 마감을 되돌리기 목록(asm_history)에 쌓는다: 웹 되돌리기 한 번에 원래 벽지·세운 벽 색으로."""
         f = self.get_finish(finish_id)
@@ -2132,7 +2133,13 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
         p = self.get_project(pid)
         st = p["scene_state"]
         before = copy.deepcopy(p) if remember else None
-        if room_id:
+        if wall_id is not None:
+            if room_id is not None or f.kind != "wall":
+                raise Invalid("벽 하나에는 벽 색만 적용할 수 있어요")
+            if wall_id in (st.get("hidden_walls") or []) or not any(w.wall_id == wall_id for w in self.get_room(pid).walls):
+                raise NotFound("선택한 벽을 찾을 수 없어요. 벽을 다시 골라 주세요")
+            st.setdefault("wall_colors", {})[wall_id] = t.hex
+        elif room_id:
             shapes = {r["room_id"]: r["polygon"] for r in self.rooms(pid)["rooms"]} | {z["zone_id"]: z.get("polygon_m") for z in self.list_zones(pid)}
             if room_id not in shapes:
                 raise NotFound(f"방·영역 없음: {room_id}")
@@ -2140,22 +2147,22 @@ class Service(FixMixin, ApplianceInstallMixin, RefLibMixin, AreaDesignMixin, Cur
             st.setdefault(key, {})[room_id] = {"id": f.id, "tone": t.hex}
             if f.kind == "wall":
                 unpaint_built_walls(st, shapes[room_id])
-            if before:
-                self._asm_remember(before, p, finishes=True)
-            self._save_project(p)
-            return self._rebuild(pid)
-        st.setdefault("finish_ids", {})[f.kind] = {"id": f.id, "tone": t.hex}
-        st["materials"][f.kind] = t.hex
-        if f.kind == "wall":
-            st.pop("wall_colors", None)  # 벽마다 칠한 색보다 벽지가 우선
-            unpaint_built_walls(st)
-            st.pop("room_finishes", None)  # 집 전체로 칠하면 방마다 칠한 것도 같이 바뀐다
         else:
-            st.pop("room_floors", None)
+            st.setdefault("finish_ids", {})[f.kind] = {"id": f.id, "tone": t.hex}
+            st["materials"][f.kind] = t.hex
+            if f.kind == "wall":
+                st.pop("wall_colors", None)  # 벽마다 칠한 색보다 벽지가 우선
+                unpaint_built_walls(st)
+                st.pop("room_finishes", None)  # 집 전체로 칠하면 방마다 칠한 것도 같이 바뀐다
+            else:
+                st.pop("room_floors", None)
         if before:
             self._asm_remember(before, p, finishes=True)
         self._save_project(p)
-        return self._rebuild(pid)
+        result = self._rebuild(pid)
+        if wall_id is not None:
+            result["version"] = self.get_project(pid)["version"]
+        return result
 
     def finishes_brief(self) -> str:
         return "\n".join(f"- [{'벽' if f.kind == 'wall' else '바닥'}] {f.brand} {f.name} ({TEXTURE_KO[f.texture]}): {f.trend or ''}"
