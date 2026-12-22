@@ -85,6 +85,34 @@ def test_zone_pick_against_named_room_asks_instead_of_painting_the_wrong_room(ho
     assert place["choices"][0]["recommended"]
 
 
+def test_guided_wall_number_uses_the_model_to_offer_warm_finishes(home, monkeypatch):
+    from core.ai_target import TargetEdit
+    from core.service_paint import wants_paint
+
+    client, service, pid = home
+    wall = tag(service, pid, "wall", "w5")
+    prompt = f"{wall} 벽 색 따뜻하게 바꿔줘"
+    assert not wants_paint(prompt)
+
+    def decide(text, targets):
+        assert text == prompt and [row["id"] for row in targets] == ["w5"]
+        return TargetEdit(action="paint", finish_kind="wall", finish_temperature="warm"), "gemini"
+
+    monkeypatch.setattr(service, "target_reader", decide)
+    bedroom = zone_id(service, pid, "침실")
+    before = service.get_project(pid)
+    result = client.post(f"/api/projects/{pid}/assist", json={
+        "prompt": prompt, "design": {"area_first": True, "scope": "space", "zone_id": bedroom},
+    })
+    assert result.status_code == 200, result.text
+    paint = result.json()
+    assert (paint["type"], paint["action"], paint["kind"], paint["engine"]) == ("agent", "paint", "wall", "gemini")
+    assert question(paint, "place")["choices"][0]["id"] == bedroom
+    assert all(any(tone in c["label"] for tone in ("크림", "아이보리", "베이지", "샌드"))
+               for c in question(paint, "tone")["choices"])
+    assert service.get_project(pid) == before
+
+
 def test_zone_pick_alone_needs_no_place_question(home):
     client, service, pid = home
     d = ask(client, pid, f"{tag(service, pid, 'zone', zone_id(service, pid, '침실'))} 벽지 바꿔 줘")
