@@ -13,6 +13,7 @@ import { fmtMm, readLength } from "./measure.js";
 import { openPlanFit, resultSentence } from "./planfit.js";
 import { openLogin } from "./account.js";
 import { makeHome } from "./makeflow.js";
+import { loadPresets } from "./preset.js";
 import { startPlan } from "./prefs.js";
 
 // 도면 파일: 확장자만 적어 두면 폰(안드로이드 파일 앱·아이폰 사진)이나 확장자가 다른 사진(.jfif, 이름만 있는 사진)이
@@ -138,6 +139,10 @@ export async function selfScan() {
     el.ondragleave = () => el.classList.remove("over");
     el.ondrop = (e) => { e.preventDefault(); el.classList.remove("over"); if (e.dataTransfer.files.length) pickFiles(kind, e.dataTransfer.files); };
   });
+  // 들어오면 도면·스캔 칸에 미리 올려 둔다 (preset.js). 그새 직접 고른 칸은 그대로 둔다
+  loadPresets().then((list) => list.forEach(({ kind, file }) => {
+    if (go.isConnected && !picked[kind]) setSlot(kind, file);
+  }));
   const create = async (blob, filename, name) => {
     const fd = new FormData();
     fd.append("file", blob, filename);

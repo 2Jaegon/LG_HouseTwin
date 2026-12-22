@@ -25,6 +25,11 @@ from core.ai_target import read_target, rule_target
     ("#866c2 이 벽에 붙박이장 두고 싶어요", ("cabinet", 0, 0, 0)),
     ("#866c2 맞춤장 왼쪽으로 30cm 옮겨 줘", ("move", -30, 0, 0)),
     ("#866c2 수납장 돌려 줘", ("rotate", 0, 0, 90)),
+    # 지예 12-22: '가구장'·'상부장'처럼 흔히 쓰는 장 이름도 맞춤장 (전에는 none으로 새 "번호로 고른 물건은…"만 나왔다)
+    ("#866c2 여기에 가구장 넣어 줘", ("cabinet", 0, 0, 0)),
+    ("#866c2 상부장 달아 줘", ("cabinet", 0, 0, 0)),
+    ("#866c2 하부장 짜 줘", ("cabinet", 0, 0, 0)),
+    ("#866c2 TV장 만들어 줘", ("cabinet", 0, 0, 0)),
 ])
 def test_rule_target(text, want):
     r = rule_target(text)
@@ -53,3 +58,17 @@ def test_cabinet_words_win_before_the_ai_reads_them():
     # '장 오른쪽에 붙여 줘'처럼 옮기는 말이 섞이면 예전처럼 AI가 읽는다
     read_target("#866c2 장 오른쪽에 붙여 줘", [{"hash": "866c2", "kind": "placement", "label": "맞춤장"}], client=Fake())
     assert called
+
+
+def test_common_cabinet_names_win_before_the_ai_too():
+    called = []
+
+    class Fake:
+        class chat:
+            class completions:
+                @staticmethod
+                def parse(**_):
+                    called.append(1)
+                    raise RuntimeError("AI")
+    r, engine = read_target("#866c2 가구장 넣어 줘", [{"hash": "866c2", "kind": "wall", "label": "벽 5"}], client=Fake())
+    assert (r.action, engine) == ("cabinet", "rules") and not called

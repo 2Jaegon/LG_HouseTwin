@@ -194,6 +194,10 @@ class TargetMixin:
         out = {"type": "target_edit", "targets": targets, "changed": False, "undo": False}
         if not targets:
             return {**out, "message": " ".join(notes), "engine": "rules"}
+        if (win := self._window_turn(pid, prompt, targets, aim or {})) is not None:
+            # 벽·창 + '창 지우고 통창으로': 지울 창·넣을 창을 계산하고 화면 커서가 창·문 모드 API로 고친다 (service_window).
+            # '지워'·'바꿔'가 지우기·마감 바꾸기로 읽히기 전에 (지예 12-22)
+            return {**win, "message": " ".join([win["message"], *notes])}
         act, engine = self.target_reader(prompt, targets)
         if act.action == "paint" or engine == "rules":
             kind = act.finish_kind or ("wall" if act.action == "paint" else None)

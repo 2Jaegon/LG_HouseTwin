@@ -226,3 +226,16 @@ def test_dragged_window_can_land_on_another_wall_and_go_back(c, pid):
     assert (back["wall_id"], back["offset_m"]) == (win["wall_id"], pytest.approx(win["offset_m"], abs=1e-3))
     assert c.put(f"/api/projects/{pid}/openings/win1/size", json={"wall_id": "nope", "offset_m": 0.3}).status_code == 404
     assert c.put(f"/api/projects/{pid}/openings/win1/size", json={"wall_id": other["wall_id"]}).status_code in (400, 422)
+
+
+def test_new_window_never_reuses_a_removed_windows_number(c, pid):
+    # 하우니 통창 점검에서 찾음 (12-22): 지운 창은 자리를 셀 때 빼서, 새 창이 그 번호(c1)를 다시 받으면
+    # 지운 목록(hidden_openings)에 있는 번호라 새 창이 넣자마자 숨었다. 지운 창이 자리를 내주고 빠진 뒤에도 번호는 비워 둔다
+    r = c.post(f"/api/projects/{pid}/walls/w1/openings", json={"type": "window", "width_m": 1.0, "offset_m": 3.5})
+    old = r.json()["opening_id"]
+    c.put(f"/api/projects/{pid}/openings/{old}/hidden", json={"hidden": True})
+    for off in (3.5, 5.5):  # 지운 창 자리에 하나, 다른 자리에 하나
+        r = c.post(f"/api/projects/{pid}/walls/w1/openings", json={"type": "window", "width_m": 1.0, "offset_m": off})
+        assert r.status_code == 200, r.text
+        new = r.json()["opening_id"]
+        assert new != old and new not in state(c, pid)["hidden_openings"] and new in _ops(c, pid)

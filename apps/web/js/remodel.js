@@ -94,6 +94,7 @@ import { kitchenFlow } from "./kitchenplan.js";
 import { designFlow } from "./designplan.js";
 import { agentFlow } from "./hauniact.js";
 import { spaceFlow } from "./haunispace.js";
+import { windowFlow } from "./hauniwin.js";
 import { wifiClient } from "./wifi/client.js";
 import { ANTENNA_UP_M } from "./wifi/scene.js";
 import { contourLabels } from "./wifi/contours.js";
@@ -954,6 +955,7 @@ export async function customer(pid) {
   let runZones = { zones: [], picking: false }; // 하우니와 설계하기가 바닥에 보일 영역 (고르는 중이면 모두, 고르면 그 영역)
   let aimPick = null; // 하우니 포인터: 3D에서 누른 대상의 해시번호를 입력란에 넣는 중
   const aimAt = {}; // 해시번호 → 누른 쪽 점 [x, z]. 벽 양쪽이 다 공간이면 누른 쪽에 맞춤장을 짠다 (지예 12-21)
+  const aimKind = {}; // 해시번호 → 포인터로 고른 것의 종류 (wall·opening·zone·object…). 메인 하우니로 보낼지 고르는 데 쓴다
   let cabSession = null; // 하우니가 짜는 맞춤장 {wall_id, toward_xz, answers…}: 설계 창이 그 벽을 여는 동안 말을 이어 받는다
   let renderGuide = () => false; // 막 만든 집 첫 맞추기 안내 (아래에서 채운다). 띄웠으면 true
   let finishDesignReady;
@@ -6402,6 +6404,8 @@ export async function customer(pid) {
   };
   const midY = (x) => (x.base_m || 0) + (x.size_m?.[1] || 0) / 2; // 물건 가운데 높이 (바닥이 아니라)
   let spaceHold = false; // 하우니 공간 꾸미기가 단계 장면을 보여 주는 동안은 저장된 장면으로 덮지 않는다
+  // 여러 단계를 되돌리기 한 번으로 묶는다 (하우니 커서가 한 일)
+  const undoBatch = async (fn) => { const steps = []; captureSteps = steps; try { await fn(); } finally { captureSteps = null; if (steps.length) remember({ kind: "multi", steps: steps.reverse() }); } };
   const agent = agentFlow({
     alive: () => studio.isConnected, openBot, botOpen: () => bot.classList.contains("open"), name: nameOf,
     scroll: () => { botLog.scrollTop = botLog.scrollHeight; },
@@ -6430,7 +6434,7 @@ export async function customer(pid) {
     showKind: (kind) => { if (finTab !== kind) document.querySelector(`#decorLib [data-pane-tab="${kind}"]`)?.click(); },
     swatch: (fid, hex) => shown(document.querySelector(`#decorLib [data-fin="${CSS.escape(fid)}"][data-tone="${CSS.escape(hex)}"]`)),
     paint: (fid, hex, rid) => paintFinish(fid, hex, rid),
-    batch: async (fn) => { const steps = []; captureSteps = steps; try { await fn(); } finally { captureSteps = null; if (steps.length) remember({ kind: "multi", steps: steps.reverse() }); } },
+    batch: undoBatch,
     // 맞춤장 짜기 (포인터로 고른 벽): 양쪽 중 고른 쪽으로 다시 묻기 → 서버가 짠 안 → 설계 창 → '변경 저장'
     cabAgain: (c, toward) => post(`/api/projects/${pid}/assist`, { prompt: c.prompt, kitchen_active: kit.active(),
       aim_at: Object.fromEntries([...c.prompt.matchAll(/#([0-9a-f]{4,8})(?![0-9a-z])/gi)].slice(0, 8).map((m) => [m[1].toLowerCase(), toward])) }),
@@ -6485,6 +6489,22 @@ export async function customer(pid) {
       return { verdict: app?.verdict || "unknown", reason: (app?.reasons || []).find((x) => x.verdict && x.verdict !== "fit")?.label || "" };
     },
     otherWall: () => { openBot(true); botIn.value = " 주방 꾸며 줘"; botIn.focus(); botIn.setSelectionRange(0, 0); if (aimBtn.getAttribute("aria-pressed") !== "true") aimBtn.click(); },
+  });
+  // ---- 하우니가 창 고치기 (hauniwin.js): 고른 벽 + '창문 지우고 통창으로' → 서버가 계산한 대로 커서가 창을 지우고 통창을 끌어 넣는다 ----
+  // 일은 창·문 모드와 같은 API로 (지우기 = 3D '제거하기', 넣기 = 창·문 넣기), 되돌리기 한 번에 원래대로
+  const winFlow = windowFlow({
+    alive: () => studio.isConnected, openBot, botOpen: () => bot.classList.contains("open"),
+    scroll: () => { botLog.scrollTop = botLog.scrollHeight; },
+    frame: async (wid, pts) => {
+      const w = room?.walls.find((q) => q.wall_id === wid);
+      if (pts?.length && viewer.lookAtAll) { viewer.lookAtAll(pts); await settle(); } else if (w) await lookSettled([(w.start[0] + w.end[0]) / 2, (w.start[1] + w.end[1]) / 2]);
+    },
+    screenOf: (xz, y) => screenOf(xz, y, false),
+    hide: async (id) => { await put(`/api/projects/${pid}/openings/${id}/hidden`, { hidden: true }); remember({ kind: "winShow", id }); await refresh(true); },
+    add: async (wid, body) => { await wallOp(`${wid}/openings`, body); await refresh(true); },
+    batch: undoBatch,
+    refresh: () => refresh(true),
+    undo: () => undoBtn.click(),
   });
   // 하우니와 설계하기 중에는 대화창 X·Esc도 모드 전체를 닫는다 (대화창만 닫으면 오른쪽 칸이 빈 채로 남는다)
   const closeBot = () => {
@@ -6671,6 +6691,7 @@ export async function customer(pid) {
       if (!h) { setHint('선택할 대상이 없는 곳이에요. 가구·가전·벽·문을 누르세요 · Esc 취소'); return; }
       const xz = t[0] === "wall" || t[0] === "opening" ? hit?.xz || point || null : null; // 벽을 누른 쪽 (3D는 벽 면 앞, 평면도는 누른 점)
       if (xz) aimAt[h] = xz; else delete aimAt[h];
+      aimKind[h] = t[0];
       const sideZone = xz && aimTarget(null, xz);
       const at = botIn.selectionStart ?? botIn.value.length, end = botIn.selectionEnd ?? at;
       const pre = botIn.value.slice(0, at), tag = `${pre && !/\s$/.test(pre) ? " " : ""}#${h} `;
@@ -7023,9 +7044,13 @@ export async function customer(pid) {
     // 이 둘은 메인 하우니 모델이 아니라 /assist의 aim_at 길로 간다
     const marks = [...prompt.matchAll(/#([0-9a-f]{4,8})(?![0-9a-z])/gi)].map((m) => m[1].toLowerCase());
     const aimed = !image && marks.some((h) => aimAt[h]);
-    const cabWords = /(맞춤\s*(장|가구)|수납장|붙박이장|(냉장고|오븐|가전|키\s*큰|팬트리|신발|스타일러|세탁기|워시타워|TV|티비)\s*장)/i.test(prompt);
+    // 포인터로 고른 벽·창·영역·스캔 가구는 메인 하우니가 고치는 목록(놓은 것)에 없어, 그 모델로 보내면 무슨 말이든
+    // "번호로 고른 물건은 지우기, 옮기기, 돌리기…"만 돌아왔다 (지예 12-22 '가구장 넣기'·'통창'). 말이 아니라 고른 것으로 길을 고른다
+    const picked = !image && marks.some((h) => aimKind[h] && aimKind[h] !== "placement");
+    // 장 이름 (서버 core/ai_target.py CABINET과 같은 낱말)
+    const cabWords = /(맞춤\s*(장|가구)|수납장|붙박이|빌트인|(^|\s)장|가구\s*장|(냉장고|오븐|가전|키\s*큰|팬트리|신발|스타일러|세탁기|워시타워|상부|하부|싱크|장식|TV|티비)\s*장)/i.test(prompt);
     const spaceTalk = aimed && /(주방|부엌|키친)/.test(prompt);
-    const modelFirst = !!(mainInput && (prompt || image) && !runEd?.hauni?.() && !spaceTalk && !(aimed && cabWords));
+    const modelFirst = !!(mainInput && (prompt || image) && !runEd?.hauni?.() && !picked);
     if (botForm.dataset.busy || (textEditor && designTextTurn?.flow?.busy) || (modelFirst && mainApplying)) return;
     botForm.dataset.busy = "1"; bot.classList.add("thinking");
     if (!reply) say("me", `${image ? `<img class="msg-photo" src="${image}" alt="붙인 사진">` : ""}${prompt ? esc(prompt) : ""}`);
@@ -7378,6 +7403,8 @@ export async function customer(pid) {
         void agent.start(wait, d);
       } else if (d.type === "space_design") { // 고른 벽 + '주방 꾸며 줘': 스타일 → 치우고 꾸미기 → 빈 가전 칸 (core/service_space.py)
         void space.start(wait, d);
+      } else if (d.type === "window_edit") { // 고른 벽·창 + '창 지우고 통창으로': 커서가 창·문 모드로 고친다 (core/service_window.py)
+        void winFlow.start(wait, d);
       } else if (d.type === "message") {
         wait.innerHTML = `<p>${esc(d.message)}</p>`;
       } else if (d.type === "target_edit") { // '#번호'로 집은 대상만 고쳤다 (core/service_target.py)

@@ -179,7 +179,7 @@ class WallMixin:
         fixed, added = edit_walls(room, set(remove), add, unseen=p["scan"].get("source") != "floorplan_image")
         try:
             fixed, put_ids = edit_openings(fixed, [(added[r] if isinstance(r, int) else r, kind, off, wid) for r, kind, off, wid in put],
-                                           set(take))
+                                           set(take), reserved=set(p["scene_state"].get("hidden_openings") or []))
         except NoRoom:
             raise Invalid("그 벽에는 문·창이 들어갈 자리가 모자라요. 더 긴 벽이나 빈 곳에 넣어 주세요")
         if p.get("floorplan"):
@@ -497,7 +497,7 @@ class WallMixin:
         off = (L - width_m) / 2 if offset_m is None else offset_m
         live, hidden = hidden_aside(room, p)
         try:
-            fixed, [oid] = edit_openings(live, put=[(wall_id, kind, off, width_m)])
+            fixed, [oid] = edit_openings(live, put=[(wall_id, kind, off, width_m)], reserved=set(p["scene_state"].get("hidden_openings") or []))
             if height_m is not None or sill_m is not None or style:
                 fixed = resize_opening(fixed, oid, None, height_m, sill_m, style)
             if kind == "door" and (operation or hinge or swing):
