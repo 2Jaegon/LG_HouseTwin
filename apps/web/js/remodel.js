@@ -6622,12 +6622,14 @@ export async function customer(pid) {
     if (aimPick) { stopAim(); return; }
     if (mainApplying) { toast('변경이 끝난 뒤 대상을 골라 주세요'); return; }
     const single = !runEd?.hauni?.();
-    aimBtn.setAttribute("aria-pressed", "true"); studio.classList.add("aiming"); viewer.setAimWalls(!single);
+    aimBtn.setAttribute("aria-pressed", "true"); studio.classList.add("aiming"); viewer.setAimWalls(true);
     document.addEventListener("keydown", aimEsc, true);
-    setHint(single ? '직접 놓은 제품·장·가구 하나를 누르세요 · Esc 취소'
+    setHint(single ? '하우니에게 알려 줄 대상을 누르세요 · 벽·창문·바닥(영역)도 골라져요 · Esc 취소'
       : '하우니에게 알려 줄 대상을 누르세요 · 벽도 골라져요 · 붙인 장은 세트로, Ctrl+클릭은 하나만 · Esc 취소');
     aimPick = (hit, point, e) => {
-      if (single) {
+      // 메인 화면에서 놓은 제품은 메인 하우니가 고칠 대상(포커스) 하나. 벽·창문·영역·스캔 가구는 아래처럼 번호만 넣는다
+      // (놓은 게 없는 집은 이것들이 전부라, 막으면 포인터로 아무것도 안 골라졌다)
+      if (single && hit?.type === 'placement') {
         const item = hit?.type === 'placement' ? plOf(hit.id) : null;
         if (!item || (homeInfo?.owned || []).some(o => o.placement_id === item.placement_id)
           || !(item.cab || prodOf(item.sku) || ['furniture', 'storage'].includes(decorOf(item.sku)?.group))) {
@@ -6993,7 +6995,13 @@ export async function customer(pid) {
     box.querySelectorAll("[data-scope-say]").forEach((b) => (b.onclick = () => { if (!botForm.dataset.busy) void ask(b.dataset.scopeSay, null, {}, null, null, true); }));
   };
   const ask = async (prompt, image = null, extra = {}, reply = null, textEditor = null, mainInput = false) => {
-    const modelFirst = !!(mainInput && (prompt || image) && !runEd?.hauni?.());
+    // 포인터로 고른 벽에 '주방 꾸며 줘'는 하우니가 대화 카드로 꾸민다(haunispace.js), 맞춤장 말은 하우니가 묻고 짠다(service_cabagent).
+    // 이 둘은 메인 하우니 모델이 아니라 /assist의 aim_at 길로 간다
+    const marks = [...prompt.matchAll(/#([0-9a-f]{4,8})(?![0-9a-z])/gi)].map((m) => m[1].toLowerCase());
+    const aimed = !image && marks.some((h) => aimAt[h]);
+    const cabWords = /(맞춤\s*(장|가구)|수납장|붙박이장|(냉장고|오븐|가전|키\s*큰|팬트리|신발|스타일러|세탁기|워시타워|TV|티비)\s*장)/i.test(prompt);
+    const spaceTalk = aimed && /(주방|부엌|키친)/.test(prompt);
+    const modelFirst = !!(mainInput && (prompt || image) && !runEd?.hauni?.() && !spaceTalk && !(aimed && cabWords));
     if (botForm.dataset.busy || (textEditor && designTextTurn?.flow?.busy) || (modelFirst && mainApplying)) return;
     botForm.dataset.busy = "1"; bot.classList.add("thinking");
     if (!reply) say("me", `${image ? `<img class="msg-photo" src="${image}" alt="붙인 사진">` : ""}${prompt ? esc(prompt) : ""}`);
@@ -7008,13 +7016,10 @@ export async function customer(pid) {
       return;
     }
     // 포인터로 고른 벽에 맞춤장('#벽 냉장고장 짜 줘')이나 짜던 맞춤장 고치기는 하우니가 묻고 짠다: 설계 모드를 열면 그 창이 대화창을 닫는다
-    const marks = [...prompt.matchAll(/#([0-9a-f]{4,8})(?![0-9a-z])/gi)].map((m) => m[1].toLowerCase());
     const aim = Object.fromEntries(marks.filter((h) => aimAt[h]).slice(0, 8).map((h) => [h, aimAt[h]]));
     const focus = modelFirst ? mainFocus : null;
     const cabNow = !modelFirst && !image && cabSession && (!runEd || runEd.wallId?.() === cabSession.wall_id) ? cabSession : null;
-    const cabTalk = cabNow || (marks.length && /(맞춤\s*(장|가구)|수납장|붙박이장|(냉장고|오븐|가전|키\s*큰|팬트리|신발|스타일러|세탁기|워시타워|TV|티비)\s*장)/i.test(prompt));
-    // 포인터로 고른 벽에 '주방 꾸며 줘'는 하우니가 대화 카드로 꾸민다(haunispace.js): 설계 창을 먼저 열면 '꾸밀 영역을 눌러 주세요'가 같이 떴다
-    const spaceTalk = !image && marks.some((h) => aimAt[h]) && /(주방|부엌|키친)/.test(prompt);
+    const cabTalk = cabNow || (marks.length && cabWords);
     if(!modelFirst&&!image&&!runEd?.hauni?.()&&!cabTalk&&!spaceTalk&&/(꾸며|꾸미|설계|리모델링|냉장고장|TV장|티비장)/i.test(prompt))await openHauniDesign();
     // 하우니와 설계하기 중이면 지금 초안을 같이 보낸다. 답이 늦게 오면 그 사이 왼쪽에서 바꾼 것은 덮지 않는다 (sentRev)
     const ed = runEd?.hauni?.() ? runEd : null, sentRev = ed ? ed.draftRev() : 0,sentRegion=ed?.regionToken?.();

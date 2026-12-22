@@ -85,7 +85,7 @@ test('a main typed design request goes to the model before any legacy automatic 
   assert.equal(replies[0].stage, 'construction');
 });
 
-test('the main arrow inserts one actual house number for a placed item and skips scanned furniture', () => {
+test('the main arrow inserts one actual house number for a placed item and skips owned appliances', () => {
   const input = { value: '오른쪽으로 30cm 옮겨 줘', selectionStart: 0, selectionEnd: 0,
     setRangeText(text, from, to) { this.value = this.value.slice(0, from) + text + this.value.slice(to); } };
   const env = {
@@ -103,8 +103,6 @@ test('the main arrow inserts one actual house number for a placed item and skips
   const end = remodel.indexOf('\n  };', start);
   vm.runInNewContext(remodel.slice(start, end + 5), env);
   env.aimBtn.onclick();
-  env.aimPick({ type: 'object', id: 'scanned-chair' });
-  assert.doesNotMatch(input.value, /#/);
   env.aimPick({ type: 'placement', id: 'owned-appliance' });
   assert.doesNotMatch(input.value, /#/);
   env.aimPick({ type: 'placement', id: 'chair-in-group' });
@@ -112,6 +110,62 @@ test('the main arrow inserts one actual house number for a placed item and skips
   assert.equal(env.mainFocus.label, '놓은 의자');
   assert.equal(input.value, '#1ac0b 오른쪽으로 30cm 옮겨 줘');
 });
+
+// 지예 12-22: 메인 화면 포인터로 아무것도 안 골라진다. 놓은 제품이 없는 집은 벽·창문·영역·스캔 가구가 전부라
+// 메인 포인터도 이것들을 고르고(벽은 누른 쪽까지 aimAt에), 놓은 제품만 위처럼 메인 하우니 포커스로 둔다
+test('the main arrow also picks walls and scanned furniture, and walls are hittable', () => {
+  const input = { value: '주방 꾸며 줘', selectionStart: 0, selectionEnd: 0,
+    setRangeText(text, from, to) { this.value = this.value.slice(0, from) + text + this.value.slice(to); } };
+  const walls = [], toasts = [], hints = [];
+  const env = {
+    aimPick: null, mainApplying: false, runEd: null, kitReal: null, mainFocus: null, botIn: input, aimAt: {},
+    aimBtn: { setAttribute() {} }, studio: { classList: { add() {} } }, viewer: { setAimWalls: on => walls.push(on) },
+    document: { addEventListener() {} }, aimEsc() {}, setHint: h => hints.push(h), syncZones() {}, stopAim() {},
+    toast: m => toasts.push(m), aimSet: () => null,
+    aimTarget: (hit, point) => hit ? [hit.type, hit.id] : point ? ['zone', 'z1'] : null,
+    hashOf: (kind, id) => ({ 'wall:w4': '2d9ab', 'object:chair': '0c1e3', 'zone:z1': '5f00a' })[`${kind}:${id}`],
+    aimLabel: kind => ({ wall: '벽', object: '가구', zone: '주방' })[kind], setMainFocus: () => assert.fail('only placed items become the main focus'),
+  };
+  const start = remodel.indexOf('\n  aimBtn.onclick =');
+  const end = remodel.indexOf('\n  };', start);
+  vm.runInNewContext(remodel.slice(start, end + 5), env);
+  env.aimBtn.onclick();
+  assert.deepEqual(walls, [true]);
+  env.aimPick({ type: 'wall', id: 'w4', xz: [1, 2] }, [1, 2.1]);
+  assert.equal(input.value, '#2d9ab 주방 꾸며 줘');
+  assert.deepEqual(env.aimAt['2d9ab'], [1, 2]);
+  env.aimBtn.onclick();
+  input.selectionStart = input.selectionEnd = input.value.length;
+  env.aimPick({ type: 'object', id: 'chair' }, [3, 3]);
+  assert.match(input.value, /#0c1e3 $/);
+  env.aimBtn.onclick();
+  input.selectionStart = input.selectionEnd = input.value.length;
+  env.aimPick(null, [4, 4]);
+  assert.match(input.value, /#5f00a $/);
+  assert.equal(toasts.length, 3);
+});
+
+// 포인터로 고른 벽에 '주방 꾸며 줘'·맞춤장 말은 메인 하우니 모델이 아니라 공간 꾸미기·맞춤장 길(/assist의 aim_at)로 간다
+for (const say of ['#2d9ab 해당 벽을 포함해서 주방 꾸미고 싶어. 현재 배치되어 있는 오브젝트는 제거하고 모두 너의 추천대로 배치해줘',
+  '#2d9ab 냉장고장 짜 줘']) {
+  test(`a pointer wall with kitchen or cabinet words skips the main model: ${say.slice(7, 20)}`, async () => {
+    const requests = [], wait = { innerHTML: '' };
+    const ask = editorFunction('ask', {
+      botForm: { dataset: {} }, bot: { classList: { add() {}, remove() {} } }, botLog: {},
+      aimAt: { '2d9ab': [1, 2] }, runEd: null, cabSession: null, mainFocus: null,
+      mainApplying: false, mainPreviousTurn: null, mainTurnNumber: 1, toast() {},
+      say: () => wait, esc: String, DOTS: '…', project: { version: 5 }, studio: { isConnected: true }, photoEpoch: 0,
+      readMainContext: () => ({ drafts: [] }), kit: { active: () => false }, lastCombos: null, pid: 'p', waitingPhoto: null,
+      openHauniDesign: () => assert.fail('the pointer wall flow must not open the design editor'),
+      post: async (_url, body) => { requests.push(body); throw new Error('stop after the request'); },
+      showMainReply: async () => assert.fail('not a main model reply'),
+    });
+    await ask(say, null, {}, null, null, true);
+    assert.equal(requests.length, 1);
+    assert.equal(requests[0].main_chat, undefined);
+    assert.equal(JSON.stringify(requests[0].aim_at), JSON.stringify({ '2d9ab': [1, 2] })); // vm 안에서 만든 객체라 값으로 비교
+  });
+}
 
 test('the main editor and the design editor both accept existing photo attachment sources', async () => {
   const shown = [], messages = [];
