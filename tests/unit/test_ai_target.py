@@ -30,6 +30,10 @@ from core.ai_target import read_target, rule_target
     ("#866c2 상부장 달아 줘", ("cabinet", 0, 0, 0)),
     ("#866c2 하부장 짜 줘", ("cabinet", 0, 0, 0)),
     ("#866c2 TV장 만들어 줘", ("cabinet", 0, 0, 0)),
+    # 지예 12-22: 주방 벽은 싱크대·조리대까지 든 주방 한 줄로 짠다. '장'이 안 붙은 주방 가구 이름도 맞춤장
+    ("#866c2 싱크대 넣어 줘", ("cabinet", 0, 0, 0)),
+    ("#866c2 조리대랑 개수대 놓고 싶어", ("cabinet", 0, 0, 0)),
+    ("#866c2 주방 가구 짜 줘", ("cabinet", 0, 0, 0)),
 ])
 def test_rule_target(text, want):
     r = rule_target(text)

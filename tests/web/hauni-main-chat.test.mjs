@@ -314,3 +314,23 @@ test('a main 3D preview displays a transient scene and cancels without writing',
   assert.deepEqual(dismissed, [wait]);
   assert.deepEqual(posts, []);
 });
+
+// 지예 12-22: 하우니가 짠 맞춤장 카드에 '말로도 고쳐요 (예: 상부장 빼 줘)'라고 하는데, 설계 창 옆 대화에서 그렇게 말하면
+// 메인 하우니 모델로 가서 "요청을 읽지 못했어요"만 나왔다. 그 벽 설계 창이 열린 동안의 말은 짜던 맞춤장(cab)으로 이어 고친다
+test('a typed follow-up while the cabinet plan of that wall is open edits the plan, not the main model', async () => {
+  const requests = [], wait = { innerHTML: '' };
+  const ask = editorFunction('ask', {
+    botForm: { dataset: {} }, bot: { classList: { add() {}, remove() {} } }, botLog: {},
+    aimAt: {}, aimKind: {}, runEd: { wallId: () => 'w1', hauni: () => false }, cabSession: { wall_id: 'w1', answers: { fill: 'kitchen' } },
+    mainFocus: null, mainApplying: false, mainPreviousTurn: null, mainTurnNumber: 1, toast() {},
+    say: () => wait, esc: String, DOTS: '…', project: { version: 5 }, studio: { isConnected: true }, photoEpoch: 0,
+    readMainContext: () => ({ drafts: [] }), kit: { active: () => false }, lastCombos: null, pid: 'p', waitingPhoto: null,
+    openHauniDesign: () => assert.fail('a cabinet follow-up must not open the design editor'),
+    post: async (_url, body) => { requests.push(body); throw new Error('stop after the request'); },
+    showMainReply: async () => assert.fail('not a main model reply'),
+  });
+  await ask('상부장은 빼 줘', null, {}, null, null, true);
+  assert.equal(requests.length, 1);
+  assert.equal(requests[0].main_chat, undefined);
+  assert.equal(requests[0].cab.wall_id, 'w1');
+});
